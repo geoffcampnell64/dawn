@@ -1,6 +1,10 @@
 renders/
 gen/
-edit/
+/edit/**/*.mp4
+/edit/**/*.mov
+/edit/**/*.wav
+/edit/proxy/
+/edit/*.kdenlive.bak
 vo/*.wav
 node_modules/
 motion/out/
