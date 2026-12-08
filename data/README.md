@@ -14,3 +14,4 @@
 - wetbulb_uncompensable_hours_2p0_2p3_land.nc: Kong et al. 2026 (Zenodo 10.5281/zenodo.19898481, GPL-3.0): annual hours of humid heat beyond what the body can compensate, ensemble mean of 15 CMIP6 models, by age group, at 2C and 2.3C (2.3C linearly interpolated between the published 2C and 3C layers). P6-006.
 - raw/cse/: IIASA Climate Solutions Explorer v0.4 (Zenodo 10.5281/zenodo.10868066, CC BY 4.0): wet-bulb heatwave events (>=10 days above the local historical 97th percentile) at 1.2-3.5C warming. Alternative for P6-006.
 - Not downloadable: IHME causes of death and cervical cancer deaths (non-redistributable on OWID); P3-034/035 need WHO GHE or the IHME results tool.
+- co2_emissions_incl_land_use_world_gcp.csv: GCP total CO2 incl. land-use change, world (Gt), via OWID. Same basis as the simulation's net CO2 (42 Gt in 2027). P6-003.
