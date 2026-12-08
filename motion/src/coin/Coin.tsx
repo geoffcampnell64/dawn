@@ -6,6 +6,7 @@
 // It turns very slowly end over end: still in the air.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {hand, skull} from './Emblems';
 import * as THREE from 'three';
 import {FPS, H, W} from '../lib/theme';
 import {rng} from '../abstract/Network';
@@ -34,7 +35,7 @@ const legend = (g: CanvasRenderingContext2D, text: string, r: number, bottom: bo
   g.restore();
 };
 
-export const face = (side: 'good' | 'bad') => {
+export const face = (side: 'good' | 'bad', v = 1) => {
   const c = document.createElement('canvas'); c.width = c.height = S;
   const g = c.getContext('2d')!;
   const r = rng(side === 'good' ? 11 : 29);
@@ -51,6 +52,7 @@ export const face = (side: 'good' | 'bad') => {
 
   // emblem, clipped to the inner disc
   g.save(); g.beginPath(); g.arc(S / 2, S / 2, R * 0.69, 0, Math.PI * 2); g.clip();
+  if (v === 2) { (side === 'good' ? hand : skull)(g, R); g.restore(); return soften(c); }
   const hy = S / 2 + R * 0.12; // horizon
   const sx = S / 2, sr = R * 0.27;
   if (side === 'good') {
@@ -112,7 +114,10 @@ export const face = (side: 'good' | 'bad') => {
     }
   }
   g.restore();
-  // round every edge: the relief is struck, not cut
+  return soften(c);
+};
+// round every edge: the relief is struck, not cut
+const soften = (c: HTMLCanvasElement) => {
   const out = document.createElement('canvas'); out.width = out.height = S;
   const o = out.getContext('2d')!;
   o.filter = 'blur(5px)'; o.drawImage(c, 0, 0); o.filter = 'none'; o.globalAlpha = 0.5; o.filter = 'blur(1.5px)'; o.drawImage(c, 0, 0);
