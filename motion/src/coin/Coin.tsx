@@ -4,8 +4,8 @@
 //   tails = the version that does not: the machine's network eclipsing that sun over cracked, empty ground.
 // Stark light from screen right (light comes from the future), a faint cool rim from behind-left, no flares, no bloom.
 // It turns very slowly end over end: still in the air.
-import React, {useLayoutEffect, useMemo, useRef} from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import React, {useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import {hand, skull} from './Emblems';
 import * as THREE from 'three';
 import {FPS, H, W} from '../lib/theme';
@@ -200,10 +200,37 @@ const build = () => {
   return {renderer, scene, camera, coin, pivot};
 };
 
-export const Coin: React.FC<{dur?: number}> = ({dur = 12}) => {
+// v3 faces: relief taken from Geoff's two photos (tools/coin/photo_relief.py): height -> bump, patina -> albedo (dark hollows,
+// worn bright high points), polish mask -> the ball of light is mirror-smooth so it catches the key instead of glowing.
+const loadImg = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const v3Faces = async (coin: THREE.Mesh) => {
+  const [hh, hp, hpol, th, tp] = await Promise.all(['heads_height', 'heads_patina', 'heads_polish', 'tails_height', 'tails_patina'].map((n) => loadImg(staticFile(`coin/${n}.png`))));
+  const cv = (img: HTMLImageElement, fn?: (d: Uint8ClampedArray) => void) => {
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d')!; g.drawImage(img, 0, 0);
+    if (fn) { const d = g.getImageData(0, 0, c.width, c.height); fn(d.data); g.putImageData(d, 0, 0); }
+    return c;
+  };
+  const rough = cv(hpol, (d) => { for (let i = 0; i < d.length; i += 4) { const v = d[i] > 127 ? 12 : 130; d[i] = d[i + 1] = d[i + 2] = v; } });
+  const mat = (h: HTMLImageElement, p: HTMLImageElement, rot: number, r?: HTMLCanvasElement) => {
+    const albedo = tex(cv(p), rot); albedo.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshStandardMaterial({color: '#D2C7B5', metalness: 1, roughness: r ? 1 : 0.5, roughnessMap: r ? tex(r, rot) : undefined,
+      map: albedo, bumpMap: tex(cv(h), rot), bumpScale: 10, envMapIntensity: 1.0});
+  };
+  const mats = coin.material as THREE.Material[];
+  coin.material = [mats[0], mat(hh, hp, -Math.PI / 2, rough), mat(th, tp, Math.PI / 2)];
+};
+
+export const Coin: React.FC<{dur?: number; faces?: number}> = ({dur = 12, faces = 1}) => {
   const frame = useCurrentFrame();
   const host = useRef<HTMLDivElement>(null);
   const rig = useMemo(build, []);
+  const [ready, setReady] = useState(faces !== 3);
+  const [handle] = useState(() => (faces === 3 ? delayRender('coin faces v3') : null));
+  useLayoutEffect(() => {
+    if (faces !== 3) return;
+    v3Faces(rig.coin).then(() => setReady(true));
+  }, [rig, faces]);
+  useLayoutEffect(() => { if (ready && handle !== null) continueRender(handle); }, [ready, handle]);
   useLayoutEffect(() => {
     const el = rig.renderer.domElement;
     el.style.width = '100%'; el.style.height = '100%';
@@ -218,6 +245,6 @@ export const Coin: React.FC<{dur?: number}> = ({dur = 12}) => {
     pivot.rotation.set(-0.25 + u * Math.PI * 1.25, 0.5 + 0.1 * Math.sin(u * 2.2), 0.1 * Math.sin(u * 3.1));
     pivot.position.set(0.25 - 0.15 * u, 0.06 * Math.sin(u * 2.4), 0.3 * u); // drifting a little toward us
     renderer.render(scene, camera);
-  }, [frame, rig, dur]);
+  }, [frame, rig, dur, ready]);
   return <AbsoluteFill style={{background: '#0A0807'}}><div ref={host} style={{position: 'absolute', inset: 0}} /></AbsoluteFill>;
 };
