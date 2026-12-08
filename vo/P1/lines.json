@@ -1,0 +1,42 @@
+{
+ "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
+ "model": "eleven_v4",
+ "note": "TTS text = script text, except METR spoken as 'Meter' and years written out as words",
+ "lines": [
+  {
+   "line": "L1",
+   "file": "L01.mp3",
+   "credits": 412,
+   "start": 15.0,
+   "dur": 21.708
+  },
+  {
+   "line": "L3",
+   "file": "L03.mp3",
+   "credits": 261,
+   "start": 37.708,
+   "dur": 15.804
+  },
+  {
+   "line": "L5",
+   "file": "L05.mp3",
+   "credits": 480,
+   "start": 54.512,
+   "dur": 29.388
+  },
+  {
+   "line": "L7",
+   "file": "L07.mp3",
+   "credits": 384,
+   "start": 84.9,
+   "dur": 24.111
+  },
+  {
+   "line": "L9",
+   "file": "L09.mp3",
+   "credits": 368,
+   "start": 110.011,
+   "dur": 22.047
+  }
+ ]
+}

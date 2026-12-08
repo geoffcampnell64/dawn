@@ -1,7 +1,12 @@
 date,shot_id,tool,model,prompt_id,credits,kept,notes
-2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Archel iLODXmmvhNvcXUUOnMgO,127,pending,vo/tests/r1_archel_v4.mp3
-2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Alden s87qk6FXMZ7DioZFB0a8,127,pending,vo/tests/r1_alden_v4.mp3
-2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Owen 83MXTnoLsr3jX4Sl4gL4,127,pending,vo/tests/r1_owen_v4.mp3
-2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Nikita FFWn2gkdfM9NuC7y9yVZ,127,pending,vo/tests/r1_nikita_v4.mp3
-2026-12-08,VO-TEST-R2,ElevenLabs,eleven_multilingual_v2,model test L25 excerpt (128 chars) · Nikita,127,pending,vo/tests/r2_nikita_multilingual_v2.mp3
-2026-12-08,VO-TEST-R2,ElevenLabs,eleven_v3,model test L25 excerpt (128 chars) · Nikita,127,pending,vo/tests/r2_nikita_v3.mp3
+2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Archel iLODXmmvhNvcXUUOnMgO,127,n,vo/tests/r1_archel_v4.mp3
+2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Alden s87qk6FXMZ7DioZFB0a8,127,n,vo/tests/r1_alden_v4.mp3
+2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Owen 83MXTnoLsr3jX4Sl4gL4,127,n,vo/tests/r1_owen_v4.mp3
+2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Nikita FFWn2gkdfM9NuC7y9yVZ,127,y,vo/tests/r1_nikita_v4.mp3
+2026-12-08,VO-TEST-R2,ElevenLabs,eleven_multilingual_v2,model test L25 excerpt (128 chars) · Nikita,127,n,vo/tests/r2_nikita_multilingual_v2.mp3
+2026-12-08,VO-TEST-R2,ElevenLabs,eleven_v3,model test L25 excerpt (128 chars) · Nikita,127,n,vo/tests/r2_nikita_v3.mp3
+2026-12-08,P1 L1,ElevenLabs,eleven_v4,Nikita · script L1,412,y,vo/P1/L01.mp3
+2026-12-08,P1 L3,ElevenLabs,eleven_v4,Nikita · script L3,261,y,vo/P1/L03.mp3
+2026-12-08,P1 L5,ElevenLabs,eleven_v4,Nikita · script L5 (years as words),480,y,vo/P1/L05.mp3
+2026-12-08,P1 L7,ElevenLabs,eleven_v4,Nikita · script L7 (METR as Meter),384,y,vo/P1/L07.mp3
+2026-12-08,P1 L9,ElevenLabs,eleven_v4,Nikita · script L9 (METR as Meter; years as words),368,y,vo/P1/L09.mp3

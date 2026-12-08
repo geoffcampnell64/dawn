@@ -48,6 +48,34 @@ def slate(r, path):
     im.save(path, quality=88); return 'slate'
 
 rows = list(csv.DictReader(open(ROOT / 'shots/film_shots.csv')))
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'dawn_v01.kdenlive'
+# ---------- voiceover: place recorded lines, then time each shot to where its cue is spoken ----------
+import subprocess
+GAP = 1.0  # seconds of air between script lines
+vo = json.load(open(ROOT / 'vo/P1/lines.json')) if (ROOT / 'vo/P1/lines.json').exists() else {'lines': []}
+script = {m.group(1): m.group(2) for m in (re.match(r'^(L\d+):\s*(.*)', l.strip()) for l in open(ROOT / 'script/parts/00_cold_open_and_part1.txt')) if m}
+dur = lambda f: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)]).decode())
+lead = sum(int(r['est_sec']) for r in rows if r['part'] == 'P1' and r['script_line'] == 'pre')  # Wells card + burst before the first word
+t, LINE = float(lead), {}
+for L in vo['lines']:
+    d = dur(ROOT / 'vo/P1' / L['file']); LINE[L['line']] = (t, d); L['start'] = round(t, 3); L['dur'] = round(d, 3); t += d + GAP
+VO_END = t
+def cue_time(r):
+    st, d = LINE[r['script_line']]; text = script[r['script_line']].lower(); cue = re.sub(r'[“”"…]', '', r['vo_cue']).lower().strip()
+    i = text.find(cue[:40]); return st + (d * i / max(1, len(text)) if i > 0 else 0)
+voiced = [i for i, r in enumerate(rows) if r['script_line'] in LINE]
+starts = {i: cue_time(rows[i]) for i in voiced}
+SECS = {}
+for k, i in enumerate(voiced):
+    nxt = starts[voiced[k + 1]] if k + 1 < len(voiced) else VO_END
+    SECS[rows[i]['shot_id']] = max(1.0, nxt - starts[i])
+if vo['lines']:  # one continuous draft track for Part One: silence, then each line at its start
+    parts, filt = [], []
+    for k, L in enumerate(vo['lines']):
+        parts += ['-i', str(ROOT / 'vo/P1' / L['file'])]; filt.append(f"[{k}:a]adelay={int(L['start'] * 1000)}|{int(L['start'] * 1000)}[a{k}]")
+    mix = ''.join(f'[a{k}]' for k in range(len(vo['lines']))) + f'amix=inputs={len(vo["lines"])}:normalize=0'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *parts, '-filter_complex', ';'.join(filt) + ';' + mix, '-ar', '48000', '-ac', '2', str(ROOT / 'vo/P1/P1_vo_draft.flac')], check=True)
+    json.dump(vo, open(ROOT / 'vo/P1/lines.json', 'w'), indent=1)
 kinds = {}
 for r in rows:
     kinds[r['shot_id']] = slate(r, SL / f"{r['shot_id']}.jpg")
@@ -58,7 +86,7 @@ tc = lambda frames: f"{frames // (3600 * FPS):02d}:{frames // (60 * FPS) % 60:02
 pstart = re.search(r' <producer id="producer1".*?</producer>\n', t, re.S); ptpl = pstart.group(0)
 prods, entries, bin_entries, guides, acc, part = [], [], [], [], 0, None
 for i, r in enumerate(rows):
-    n = int(r['est_sec'] or 5) * FPS
+    n = round(SECS.get(r['shot_id'], int(r['est_sec'] or 5)) * FPS)
     if r['part'] != part:
         part = r['part']; guides.append({'comment': PARTS[part], 'pos': acc, 'type': 0})
     rel = f"slates/{r['shot_id']}.jpg"; f = E / rel; data = f.read_bytes()
@@ -94,5 +122,28 @@ t = re.sub(r'(<property name="kdenlive:sequenceproperties.zoneout">)[^<]*', rf'\
 t = re.sub(r'(<property name="kdenlive:docproperties.documentid">)[^<]*', r'\g<1>1796770700001', t)
 t = re.sub(r'(<property name="kdenlive:docproperties.enableproxy">)[^<]*', r'\g<1>1', t)
 t = re.sub(r'(<property name="kdenlive:docproperties.generateimageproxy">)[^<]*', r'\g<1>0', t)
-(E / 'dawn_v01.kdenlive').write_text(t, encoding='utf-8')
-print(len(rows), 'shots', f'{acc / FPS / 60:.1f} min', sum(1 for k in kinds.values() if k == 'render'), 'with renders', len(guides), 'guides')
+if vo['lines']:
+    fl = ROOT / 'vo/P1/P1_vo_draft.flac'; fd = fl.read_bytes(); an = round(dur(fl) * FPS)
+    ap = f''' <chain id="chain9000" out="{tc(an - 1)}">
+  <property name="length">{an}</property>
+  <property name="eof">pause</property>
+  <property name="resource">../vo/P1/P1_vo_draft.flac</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="seekable">1</property>
+  <property name="audio_index">0</property>
+  <property name="video_index">-1</property>
+  <property name="kdenlive:clipname">VO Part One (draft, Nikita v4)</property>
+  <property name="kdenlive:clip_type">1</property>
+  <property name="kdenlive:id">9000</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:control_uuid">{{{uuid.uuid4()}}}</property>
+  <property name="kdenlive:file_size">{len(fd)}</property>
+  <property name="kdenlive:file_hash">{hashlib.md5(fd).hexdigest()}</property>
+ </chain>
+'''
+    t = t.replace(' <playlist id="playlist0">', ap + ' <playlist id="playlist0">', 1)
+    t = re.sub(r'( <playlist id="playlist0">\n  <property name="kdenlive:audio_track">1</property>\n)', lambda m: m.group(1) + f'  <entry in="00:00:00.000" out="{tc(an - 1)}" producer="chain9000">\n   <property name="kdenlive:id">9000</property>\n  </entry>\n', t, count=1)
+    t = t.replace(' <playlist id="main_bin">', ' <playlist id="main_bin">', 1)
+    t = re.sub(r'(<playlist id="main_bin">.*?)(\n </playlist>)', lambda m: m.group(1) + f'\n  <entry in="00:00:00.000" out="{tc(an - 1)}" producer="chain9000"/>' + m.group(2), t, count=1, flags=re.S)
+(E / OUT).write_text(t, encoding='utf-8')
+print(OUT, len(rows), 'shots', f'{acc / FPS / 60:.1f} min', sum(1 for k in kinds.values() if k == 'render'), 'with renders', len(guides), 'guides')
