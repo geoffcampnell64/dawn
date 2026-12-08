@@ -3,3 +3,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Alden s87qk6FXMZ7DioZFB0a8,127,pending,vo/tests/r1_alden_v4.mp3
 2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Owen 83MXTnoLsr3jX4Sl4gL4,127,pending,vo/tests/r1_owen_v4.mp3
 2026-12-08,VO-TEST-R1,ElevenLabs,eleven_v4,voice test L25 excerpt (128 chars) · Nikita FFWn2gkdfM9NuC7y9yVZ,127,pending,vo/tests/r1_nikita_v4.mp3
+2026-12-08,VO-TEST-R2,ElevenLabs,eleven_multilingual_v2,model test L25 excerpt (128 chars) · Nikita,127,pending,vo/tests/r2_nikita_multilingual_v2.mp3
+2026-12-08,VO-TEST-R2,ElevenLabs,eleven_v3,model test L25 excerpt (128 chars) · Nikita,127,pending,vo/tests/r2_nikita_v3.mp3
