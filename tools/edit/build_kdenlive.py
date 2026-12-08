@@ -111,6 +111,7 @@ for k in range(len(voiced) - 1):
     LINES[lk]['ins'][pos] = LINES[lk]['ins'].get(pos, 0) + need
     holds.append((rows[i]['shot_id'], round(need, 2)))
 starts = {i: film_time(*cue[i]) for i in voiced}
+if voiced: starts[voiced[0]] = float(lead)  # the first narrated shot starts when the picture does, not when its words do
 VO_END = film_time(len(LINES) - 1, LINES[-1]['dur']) + GAP
 SECS = {}
 for k, i in enumerate(voiced):

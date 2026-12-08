@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mlt LC_NUMERIC="en_US.UTF-8" producer="main_bin" root="C:/Users/Geoff Campbell/Desktop/dawn/edit" version="7.43.0">
  <profile colorspace="709" description="HD 1080p 24 fps" display_aspect_den="9" display_aspect_num="16" frame_rate_den="1" frame_rate_num="24" height="1080" progressive="1" sample_aspect_den="1" sample_aspect_num="1" width="1920"/>
- <producer id="producer0" in="00:00:00.000" out="00:47:47.250">
+ <producer id="producer0" in="00:00:00.000" out="00:47:51.417">
   <property name="length">2147483647</property>
   <property name="eof">continue</property>
   <property name="resource">black</property>
@@ -23,7 +23,7 @@
   <property name="kdenlive:clip_type">1</property>
   <property name="kdenlive:id">9000</property>
   <property name="kdenlive:folderid">-1</property>
-  <property name="kdenlive:control_uuid">{0092c327-4134-4775-b3e3-fa6036054e3f}</property>
+  <property name="kdenlive:control_uuid">{b19272c8-8237-4fd0-8072-e2226b5fbb96}</property>
   <property name="kdenlive:file_size">9005185</property>
   <property name="kdenlive:file_hash">4b39ab8ee0b2199cad6260912e2d7d74</property>
  </chain>
@@ -124,7 +124,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">100</property>
-  <property name="kdenlive:control_uuid">{dee6fc38-8dc4-4fd2-888b-18d822943b4f}</property>
+  <property name="kdenlive:control_uuid">{715853b3-4d35-49c7-9c1b-5fc7ae84a81c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">319667</property>
   <property name="kdenlive:file_hash">6a3f9ddde3cd7fd0a1c7a8020315e822</property>
@@ -147,15 +147,15 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">101</property>
-  <property name="kdenlive:control_uuid">{7f91626a-d1cc-4ab9-bd56-65056f522f82}</property>
+  <property name="kdenlive:control_uuid">{9defaef3-5944-4472-9a40-431f21374920}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">131568</property>
   <property name="kdenlive:file_hash">63a2858923c0870b77492f814af11624</property>
   <property name="kdenlive:kextractor">1</property>
    <property name="kdenlive:clipname">P1-001a</property>
  </producer>
- <producer id="producer102" in="00:00:00.000" out="00:00:02.792">
-  <property name="length">00:00:02.833</property>
+ <producer id="producer102" in="00:00:00.000" out="00:00:06.958">
+  <property name="length">00:00:07.000</property>
   <property name="eof">pause</property>
   <property name="resource">slates/P1-002.jpg</property>
   <property name="ttl">25</property>
@@ -166,11 +166,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:00:02.833</property>
+  <property name="kdenlive:duration">00:00:07.000</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">102</property>
-  <property name="kdenlive:control_uuid">{03c24585-3bf3-47c4-abf7-554f693cae6d}</property>
+  <property name="kdenlive:control_uuid">{b6e6bd80-3b39-4fc6-9df8-fad3d244ed63}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87005</property>
   <property name="kdenlive:file_hash">b549f1afaca020510c1ce02fa8c942af</property>
@@ -193,7 +193,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">103</property>
-  <property name="kdenlive:control_uuid">{65289afc-a5b2-40f3-af11-f79e33aa4454}</property>
+  <property name="kdenlive:control_uuid">{6e87af7a-12ef-4dd9-a633-c63856bc1510}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">276834</property>
   <property name="kdenlive:file_hash">e34584760e293fb1d19609d8eaae2d29</property>
@@ -216,7 +216,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">104</property>
-  <property name="kdenlive:control_uuid">{df5f6017-3e23-437c-83d4-697d447114cf}</property>
+  <property name="kdenlive:control_uuid">{c8391a29-bc4d-4f36-8662-f0f61115a091}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88491</property>
   <property name="kdenlive:file_hash">cf29048f7a69329a0f6cc7380c7019fb</property>
@@ -239,7 +239,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">105</property>
-  <property name="kdenlive:control_uuid">{df4f55a2-030a-40f6-a9d9-eab2790e30b0}</property>
+  <property name="kdenlive:control_uuid">{1bc65556-8705-419f-a5d5-987b9739f880}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">175872</property>
   <property name="kdenlive:file_hash">116e4ba6b79b95c5b97a46817d478894</property>
@@ -262,7 +262,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">106</property>
-  <property name="kdenlive:control_uuid">{622f68c9-f537-4ae8-9a38-f6122115d992}</property>
+  <property name="kdenlive:control_uuid">{8e10308d-c144-411b-aaef-89173354f523}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79198</property>
   <property name="kdenlive:file_hash">e7786db956d4c6bb81f6c47ec233ec72</property>
@@ -285,7 +285,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">107</property>
-  <property name="kdenlive:control_uuid">{9873f441-9550-481b-9062-b44ff9c596b4}</property>
+  <property name="kdenlive:control_uuid">{faef1664-d3f4-4b91-9f8c-e88c71d400b8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88417</property>
   <property name="kdenlive:file_hash">43e1033e5d5cda4859cb4dba12b7ca70</property>
@@ -304,11 +304,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">108</property>
-  <property name="kdenlive:control_uuid">{abc5a9d3-0cb1-47f4-8d15-bb1976d21061}</property>
+  <property name="kdenlive:control_uuid">{f28aab82-6e10-443a-8903-487de2317481}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">257778</property>
   <property name="kdenlive:file_hash">60897d8dbeacb37d459de343adf8f19e</property>
@@ -331,7 +331,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">109</property>
-  <property name="kdenlive:control_uuid">{8b83e8d3-652e-4934-8d08-b0868b5fd671}</property>
+  <property name="kdenlive:control_uuid">{3a9e9fcc-8d02-4675-8edc-67c3a8e343c0}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87939</property>
   <property name="kdenlive:file_hash">ee91810bb641631a5686887bcc4a6a77</property>
@@ -354,7 +354,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">110</property>
-  <property name="kdenlive:control_uuid">{1062a9d8-7005-4c6a-bffa-ec8976d011f5}</property>
+  <property name="kdenlive:control_uuid">{c57ab93d-125b-4b8e-bb26-d0ef84905c2f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">84836</property>
   <property name="kdenlive:file_hash">73b30a5eccfc4d5fded3f45cdd407a5b</property>
@@ -377,7 +377,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">111</property>
-  <property name="kdenlive:control_uuid">{1fbd5696-5e14-4d46-849a-600dd6550f47}</property>
+  <property name="kdenlive:control_uuid">{baddc1c9-adc8-4840-bdb9-767992aa4e61}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82082</property>
   <property name="kdenlive:file_hash">5f55b88b08162011b51489c059a1acc9</property>
@@ -400,7 +400,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">112</property>
-  <property name="kdenlive:control_uuid">{6f598e19-d209-4cd8-be51-5e5fdabb993b}</property>
+  <property name="kdenlive:control_uuid">{af52f81c-1049-440a-b62d-169a9e4e08d0}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">66166</property>
   <property name="kdenlive:file_hash">edfd2bf7fb7724616f61a9c51723b107</property>
@@ -423,7 +423,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">113</property>
-  <property name="kdenlive:control_uuid">{a1a926c2-cd90-4f8b-922c-60ac646150d4}</property>
+  <property name="kdenlive:control_uuid">{3946e218-383b-456d-b0a1-6b2f2d643de1}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">89588</property>
   <property name="kdenlive:file_hash">a2f81dd6895424d092eba27d04e33625</property>
@@ -446,7 +446,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">114</property>
-  <property name="kdenlive:control_uuid">{a8a9d368-2747-4326-846a-f5a49208e8c2}</property>
+  <property name="kdenlive:control_uuid">{32d37858-f94b-4367-89a1-3907b8a17ea8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77452</property>
   <property name="kdenlive:file_hash">62b64aae8840754463b3ec9ebf433a5b</property>
@@ -469,7 +469,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">115</property>
-  <property name="kdenlive:control_uuid">{5dc9ed2d-ec9e-41c3-bf63-6061bda316af}</property>
+  <property name="kdenlive:control_uuid">{08cca8b5-0de3-4726-83ca-c541e26c0e53}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82002</property>
   <property name="kdenlive:file_hash">becb8ac8c9e13916acc328d85cd22f95</property>
@@ -492,7 +492,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">116</property>
-  <property name="kdenlive:control_uuid">{792dc54a-789e-44d0-b631-8c988324e348}</property>
+  <property name="kdenlive:control_uuid">{f6b4df2f-1c2d-44c7-b109-07ea3e0f811c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82746</property>
   <property name="kdenlive:file_hash">289af8bd936949fd761f1cf7fd4870b3</property>
@@ -515,7 +515,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">117</property>
-  <property name="kdenlive:control_uuid">{339588d3-0614-46fd-bc76-0f69e2b57bde}</property>
+  <property name="kdenlive:control_uuid">{23392787-277f-4194-b162-3662e91ba48b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83397</property>
   <property name="kdenlive:file_hash">edf0aed4200d6f552183ad93af3056d2</property>
@@ -538,7 +538,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">118</property>
-  <property name="kdenlive:control_uuid">{21514468-39b8-42ba-8a13-5f06a759f946}</property>
+  <property name="kdenlive:control_uuid">{14bcc4f2-6c0b-42de-8666-91a867ac63df}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78948</property>
   <property name="kdenlive:file_hash">5ec0aa820e73908b4060cb3651485a09</property>
@@ -561,7 +561,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">119</property>
-  <property name="kdenlive:control_uuid">{c1bf7887-c4c2-41bd-acaa-8f4b7c140e67}</property>
+  <property name="kdenlive:control_uuid">{e2529e1f-2242-45fb-8049-99892083709c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88506</property>
   <property name="kdenlive:file_hash">be6045289871e02843714b133cffe840</property>
@@ -584,7 +584,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">120</property>
-  <property name="kdenlive:control_uuid">{3ddec09f-bb3a-40be-afd9-ef7c6ad8f469}</property>
+  <property name="kdenlive:control_uuid">{93353368-42c6-4102-acfd-8884b9496aad}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">190154</property>
   <property name="kdenlive:file_hash">7d303613c633ca8edfe958afb5a472c8</property>
@@ -607,7 +607,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">121</property>
-  <property name="kdenlive:control_uuid">{3c8fa4a1-9b62-4d00-9b24-7ec438ad23c5}</property>
+  <property name="kdenlive:control_uuid">{8fe07a1f-5ed3-4901-8657-247536ced9e2}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">96997</property>
   <property name="kdenlive:file_hash">23bd083b3cbba6c2a5dcf01b6acf8f24</property>
@@ -630,7 +630,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">122</property>
-  <property name="kdenlive:control_uuid">{6bfefcaf-396c-490a-882d-108edccb634f}</property>
+  <property name="kdenlive:control_uuid">{8ff4458c-bb3f-4f13-9a07-eeedf733f4f5}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83140</property>
   <property name="kdenlive:file_hash">78ee082a82e28c2d663e297f9a98ceec</property>
@@ -653,7 +653,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">123</property>
-  <property name="kdenlive:control_uuid">{93f73369-a79e-4d60-9c72-7c12a1529544}</property>
+  <property name="kdenlive:control_uuid">{33542c71-6724-4190-8c70-bb773ad6ce53}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">91710</property>
   <property name="kdenlive:file_hash">acbfce2154a30c0c7fc274715164b3d6</property>
@@ -676,7 +676,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">124</property>
-  <property name="kdenlive:control_uuid">{52666855-4ffa-4bfb-9d1d-cb40971bf56e}</property>
+  <property name="kdenlive:control_uuid">{3783daaa-4a5e-4e49-8c5c-0c68a0894c1d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">105601</property>
   <property name="kdenlive:file_hash">6762e408a99f4950b35ba8ed0fe85e11</property>
@@ -695,11 +695,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">125</property>
-  <property name="kdenlive:control_uuid">{c9d8e2db-3b50-469e-bc89-9a9aaab5b17b}</property>
+  <property name="kdenlive:control_uuid">{010d3db9-e374-4cd8-a668-e85e5428ad15}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">259005</property>
   <property name="kdenlive:file_hash">1943ca100b722cf3c8209421eb4c2f57</property>
@@ -722,7 +722,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">126</property>
-  <property name="kdenlive:control_uuid">{be0801b8-d301-4ae2-8e91-93179cf38dd2}</property>
+  <property name="kdenlive:control_uuid">{1fd10def-220c-49bf-808c-cac75ea9c8d8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80257</property>
   <property name="kdenlive:file_hash">e5e365dffd24cf3215f4eae5ac145dda</property>
@@ -745,7 +745,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">127</property>
-  <property name="kdenlive:control_uuid">{90a3a2d8-4905-4cab-be16-4a0f76f800dc}</property>
+  <property name="kdenlive:control_uuid">{5acfbec9-0fd8-4498-b986-6659310fcb46}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77847</property>
   <property name="kdenlive:file_hash">73792d79c8a06d4a3020c22d573d41ba</property>
@@ -768,7 +768,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">128</property>
-  <property name="kdenlive:control_uuid">{708e5e1f-e516-4c01-9d05-1c1c26d3ddd8}</property>
+  <property name="kdenlive:control_uuid">{4ae807ca-2756-41db-85ac-3a33dc28ce76}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83812</property>
   <property name="kdenlive:file_hash">da51246fde841fb44ad01adbcc5dd332</property>
@@ -791,7 +791,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">129</property>
-  <property name="kdenlive:control_uuid">{3d78d7b6-b77b-4f8d-9a15-20625328c5ae}</property>
+  <property name="kdenlive:control_uuid">{6839469e-3b13-4882-9aed-8cf635196f0f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">86360</property>
   <property name="kdenlive:file_hash">642970d153c393456974df432adb50b2</property>
@@ -814,7 +814,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">130</property>
-  <property name="kdenlive:control_uuid">{16de6889-6a27-4c1c-8681-f6035020b2f6}</property>
+  <property name="kdenlive:control_uuid">{7dbcf606-8798-4824-931b-763f8d679755}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82824</property>
   <property name="kdenlive:file_hash">404a300d77713d4cbbcddc2151add32e</property>
@@ -837,7 +837,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">131</property>
-  <property name="kdenlive:control_uuid">{a37f64b9-70bf-44a6-ae99-6a0b4d7a2328}</property>
+  <property name="kdenlive:control_uuid">{754ee4b4-029c-4e90-9294-71f44b26ea88}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">85778</property>
   <property name="kdenlive:file_hash">ab3564a1e4a3419ef1bb01611b6f06be</property>
@@ -860,7 +860,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">132</property>
-  <property name="kdenlive:control_uuid">{97ce004a-e78d-43be-bca1-f19cfdd31597}</property>
+  <property name="kdenlive:control_uuid">{4a050db7-2a63-4a2e-9d7c-a1ad52efc747}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">256685</property>
   <property name="kdenlive:file_hash">31994e695aea3346e1b8f34a7dc17e94</property>
@@ -883,7 +883,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">133</property>
-  <property name="kdenlive:control_uuid">{235d5196-2ee7-4789-8632-006b1a50c347}</property>
+  <property name="kdenlive:control_uuid">{60073694-42c3-48ff-8b8c-8bed3f9930d8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">113154</property>
   <property name="kdenlive:file_hash">32670d2583d84a0de0165d5edcf933b1</property>
@@ -906,7 +906,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">134</property>
-  <property name="kdenlive:control_uuid">{8219a9ef-02cf-4d68-9e58-0fe7d38980a5}</property>
+  <property name="kdenlive:control_uuid">{05621827-962f-4e7a-a48b-784f47be5316}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">227916</property>
   <property name="kdenlive:file_hash">289c9d9c08b84436555d472fde6aba3c</property>
@@ -929,7 +929,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">135</property>
-  <property name="kdenlive:control_uuid">{add3e0ab-be54-40a0-a6c2-ee61cf3de37c}</property>
+  <property name="kdenlive:control_uuid">{0f9da089-fb50-4660-ab36-ac2aebe99bd2}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">262627</property>
   <property name="kdenlive:file_hash">615e5b6f793cdb74c9f4a4f6ea45f309</property>
@@ -952,7 +952,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">136</property>
-  <property name="kdenlive:control_uuid">{83ab04bd-897f-4529-a8a5-752a9f8befb2}</property>
+  <property name="kdenlive:control_uuid">{533c611e-ed7d-4d3b-903d-b50d827abdab}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">90155</property>
   <property name="kdenlive:file_hash">4eb25e43d53362238b0a44cd9714aed6</property>
@@ -975,7 +975,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">137</property>
-  <property name="kdenlive:control_uuid">{f4b32a15-eed6-4bf3-a210-14e1aa6dcce0}</property>
+  <property name="kdenlive:control_uuid">{88e3c88b-6cb0-4500-8a5d-420e1920f14a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">99909</property>
   <property name="kdenlive:file_hash">9820e9db9be87c585d5f35185a3d54bb</property>
@@ -998,7 +998,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">138</property>
-  <property name="kdenlive:control_uuid">{02b107e6-70a5-49ac-9f0f-fe4263ee303d}</property>
+  <property name="kdenlive:control_uuid">{dd4026f5-d866-4766-a8f8-cc1df346c05d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">105147</property>
   <property name="kdenlive:file_hash">e9233819977076b2a077649313caf5b5</property>
@@ -1021,7 +1021,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">139</property>
-  <property name="kdenlive:control_uuid">{1e2c6447-6a4e-49d8-98b0-d5bbe81b3ae3}</property>
+  <property name="kdenlive:control_uuid">{74cc38f0-69a2-481f-a945-6acb8d9a5c98}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80649</property>
   <property name="kdenlive:file_hash">6192e6c701081c8fcbf2e907c96c551a</property>
@@ -1044,7 +1044,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">140</property>
-  <property name="kdenlive:control_uuid">{406e3248-ec98-4eac-8edb-381e57b4162e}</property>
+  <property name="kdenlive:control_uuid">{7bbbd46a-dab2-4348-9f00-1b815b5e11bf}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">306303</property>
   <property name="kdenlive:file_hash">0e6891002e0ef240cea7b05df8c781e3</property>
@@ -1067,7 +1067,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">141</property>
-  <property name="kdenlive:control_uuid">{148c4691-317c-4e4b-808c-00f2ed351622}</property>
+  <property name="kdenlive:control_uuid">{fe7df840-8754-4068-8634-b5d9a179af45}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79386</property>
   <property name="kdenlive:file_hash">f71b5821048a94133c4c58180ed5db56</property>
@@ -1090,7 +1090,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">142</property>
-  <property name="kdenlive:control_uuid">{23c91dca-67ab-42cb-80a3-eda9af2cca97}</property>
+  <property name="kdenlive:control_uuid">{3641a5d6-7293-4cda-b31b-fe0cf93300c8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80951</property>
   <property name="kdenlive:file_hash">01c354e09081d205a29b16169f857f81</property>
@@ -1113,7 +1113,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">143</property>
-  <property name="kdenlive:control_uuid">{5ac976f7-9abc-42c5-97fa-3f37b2e355ab}</property>
+  <property name="kdenlive:control_uuid">{48c13364-63a9-4ea5-a469-ba82be7b79be}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76461</property>
   <property name="kdenlive:file_hash">c9818de47c5f3125a0c2bf8d0acbf1b7</property>
@@ -1136,7 +1136,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">144</property>
-  <property name="kdenlive:control_uuid">{e05a9c0d-6015-46b2-a82c-16b0f86dd498}</property>
+  <property name="kdenlive:control_uuid">{66414f09-dd05-4014-9a8d-108e3ddbadb9}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">218447</property>
   <property name="kdenlive:file_hash">daf94c944db15af5b69823a3a00a0564</property>
@@ -1159,7 +1159,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">145</property>
-  <property name="kdenlive:control_uuid">{572a36f3-bc60-4c9b-831a-37cb953df845}</property>
+  <property name="kdenlive:control_uuid">{7fe9bdd7-3c1f-436b-a459-a59b4b115a55}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83312</property>
   <property name="kdenlive:file_hash">b05313c37d5c102b73b987bc80a9e0bc</property>
@@ -1182,7 +1182,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">146</property>
-  <property name="kdenlive:control_uuid">{5aab6de9-b2ee-4257-8266-3e23c5e133b7}</property>
+  <property name="kdenlive:control_uuid">{23b9f880-76a8-4573-a964-67a76803b991}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81764</property>
   <property name="kdenlive:file_hash">4364d59ea6cef15d9ef1780deda1fa7b</property>
@@ -1205,7 +1205,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">147</property>
-  <property name="kdenlive:control_uuid">{20430107-44a9-48ae-a7ef-e61127381940}</property>
+  <property name="kdenlive:control_uuid">{1626ed93-028b-4c31-861e-9ba873351e05}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88680</property>
   <property name="kdenlive:file_hash">eec8c90946caf137ca4454655c2a21db</property>
@@ -1228,7 +1228,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">148</property>
-  <property name="kdenlive:control_uuid">{c73d01a3-13a5-4bbf-b0ef-92933e57b2dd}</property>
+  <property name="kdenlive:control_uuid">{3b5e71f1-ed82-4ac2-a2c1-7b3e9f1bcc9e}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79423</property>
   <property name="kdenlive:file_hash">6803de142d0fac49c2504af6c496363c</property>
@@ -1251,7 +1251,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">149</property>
-  <property name="kdenlive:control_uuid">{0af6622b-7586-4b46-af9c-1a3c2576f3c2}</property>
+  <property name="kdenlive:control_uuid">{20297e47-07cb-4973-8683-8542f481e3a9}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77958</property>
   <property name="kdenlive:file_hash">276a1dc3fffb92a0e7b170dd2e6fb365</property>
@@ -1274,7 +1274,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">150</property>
-  <property name="kdenlive:control_uuid">{dfbacd5b-0f68-45ee-b9ca-c066f9784b0a}</property>
+  <property name="kdenlive:control_uuid">{4e683d21-cd14-460d-890c-10c7ab0c55b5}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">75923</property>
   <property name="kdenlive:file_hash">4d1c9b424516f92dcb6745a4ff57d843</property>
@@ -1293,11 +1293,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">151</property>
-  <property name="kdenlive:control_uuid">{c0b1d481-24cb-40fe-8675-a69f24f8622f}</property>
+  <property name="kdenlive:control_uuid">{deaa2c90-a92f-43a4-9071-c1477fa03f38}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">260849</property>
   <property name="kdenlive:file_hash">792f09c23f7b435ea2cea8f3a2da1441</property>
@@ -1320,7 +1320,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">152</property>
-  <property name="kdenlive:control_uuid">{17522918-36e9-4e16-b88c-f2c46955fc9b}</property>
+  <property name="kdenlive:control_uuid">{8663847e-85ef-4d25-9f91-cb7b26d18545}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76011</property>
   <property name="kdenlive:file_hash">a80707ca6dbf5d39929df1c372de9403</property>
@@ -1343,7 +1343,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">153</property>
-  <property name="kdenlive:control_uuid">{adbddf1d-1262-4ff4-81bc-754cac40e8a9}</property>
+  <property name="kdenlive:control_uuid">{57aeb0bd-9396-4a42-9d2e-082828b5fd02}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87252</property>
   <property name="kdenlive:file_hash">b8a8312f31a0a399a0829603ac49a619</property>
@@ -1366,7 +1366,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">154</property>
-  <property name="kdenlive:control_uuid">{84989f66-f922-40c3-b39f-904b7b6db444}</property>
+  <property name="kdenlive:control_uuid">{e894a79f-97cf-4827-8971-70d54b998599}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">95876</property>
   <property name="kdenlive:file_hash">f0aceca1e81f117990f2d36531a11813</property>
@@ -1389,7 +1389,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">155</property>
-  <property name="kdenlive:control_uuid">{44897282-9c01-47c4-abb9-fe5ffbea93ea}</property>
+  <property name="kdenlive:control_uuid">{6a82067e-60b8-4254-ba71-a577b77fc29b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">92260</property>
   <property name="kdenlive:file_hash">3a49555fb5cf82bc19bbdd27351d4399</property>
@@ -1412,7 +1412,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">156</property>
-  <property name="kdenlive:control_uuid">{6fd87e19-6992-4422-ad04-8c7117edaca0}</property>
+  <property name="kdenlive:control_uuid">{ba72d3fe-39cc-4960-8445-a9143a59cf74}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">94454</property>
   <property name="kdenlive:file_hash">7e8c24e78d9e71148aba60d3c753de64</property>
@@ -1435,7 +1435,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">157</property>
-  <property name="kdenlive:control_uuid">{a49a15f4-afaf-4be5-ac3e-4267b841d17a}</property>
+  <property name="kdenlive:control_uuid">{cd8b96c3-196d-4971-8e68-fc5acc7f1ab3}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">92414</property>
   <property name="kdenlive:file_hash">7b427a606ad1e9e4701fe107b4fdb258</property>
@@ -1458,7 +1458,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">158</property>
-  <property name="kdenlive:control_uuid">{7a2624cb-bc79-48a3-aa5b-53576eeb275e}</property>
+  <property name="kdenlive:control_uuid">{5024d409-4021-45ae-92a5-b20b7c59a578}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">94958</property>
   <property name="kdenlive:file_hash">d8782614eefec28d4c48e55a048e18b6</property>
@@ -1481,7 +1481,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">159</property>
-  <property name="kdenlive:control_uuid">{d2bb7765-2459-47b1-b0fe-d93cef0f90fb}</property>
+  <property name="kdenlive:control_uuid">{4d3d9886-814c-42b4-b292-84f4313a9334}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83761</property>
   <property name="kdenlive:file_hash">9cb295fbf76ae5f0bcf2b52b07108e77</property>
@@ -1504,7 +1504,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">160</property>
-  <property name="kdenlive:control_uuid">{46ef6010-3224-4a7d-a86e-21bf52c3b720}</property>
+  <property name="kdenlive:control_uuid">{abd1700c-dbcf-4d55-bc2d-38c9dbed32ca}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">89553</property>
   <property name="kdenlive:file_hash">2f6e570946106bf9201d81d4edf2d736</property>
@@ -1527,7 +1527,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">161</property>
-  <property name="kdenlive:control_uuid">{e1a20537-b8ce-409a-b8bd-950ffe1162f2}</property>
+  <property name="kdenlive:control_uuid">{b80cdd11-28bb-4430-acf6-a3b8e7faf9ec}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">90906</property>
   <property name="kdenlive:file_hash">c411e45271def0fb4fe8a73abb3d3504</property>
@@ -1550,7 +1550,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">162</property>
-  <property name="kdenlive:control_uuid">{0695a9db-eb8c-4c67-9520-bd1c1a8b3ba8}</property>
+  <property name="kdenlive:control_uuid">{6d1d792e-e3af-4c08-aeba-f1e04ac42bc1}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79457</property>
   <property name="kdenlive:file_hash">8eded417ee8f882f8a38152ed1f3ba38</property>
@@ -1573,7 +1573,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">163</property>
-  <property name="kdenlive:control_uuid">{c713105a-06ec-45a2-8eaa-b0a3c7ca0f31}</property>
+  <property name="kdenlive:control_uuid">{2eeb2c56-ecaa-432c-b677-628519aa303a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">99238</property>
   <property name="kdenlive:file_hash">aa9e71700edf13dac502384b2e994dc7</property>
@@ -1596,7 +1596,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">164</property>
-  <property name="kdenlive:control_uuid">{180d78be-88ca-40a7-a48b-392adf83ad0b}</property>
+  <property name="kdenlive:control_uuid">{f6fee495-a0bc-4ed1-9f3f-6d8b229a6712}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79732</property>
   <property name="kdenlive:file_hash">40e2b5254ae73270f42620073da77d0d</property>
@@ -1619,7 +1619,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">165</property>
-  <property name="kdenlive:control_uuid">{136458d6-b70c-4552-9d3a-5aa8b571f73c}</property>
+  <property name="kdenlive:control_uuid">{0f7a0ec8-c427-4c3f-be99-f54dcd2a4f5b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88525</property>
   <property name="kdenlive:file_hash">d34b4366d2fdc040bb386572df2f24a1</property>
@@ -1642,7 +1642,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">166</property>
-  <property name="kdenlive:control_uuid">{7d12bf91-0666-441a-8b06-e55cf7f5a2f0}</property>
+  <property name="kdenlive:control_uuid">{913cae4f-ddd2-475c-b27c-de0912631ff9}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77376</property>
   <property name="kdenlive:file_hash">e37385c0e51e6cb0ec3607873e5a4c72</property>
@@ -1665,7 +1665,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">167</property>
-  <property name="kdenlive:control_uuid">{6555f93d-8692-474b-b04a-0818aaa44598}</property>
+  <property name="kdenlive:control_uuid">{a005e0f6-b208-4f96-8b29-6c8d89fb8a45}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">89549</property>
   <property name="kdenlive:file_hash">ba76f6139c21988961c40b2c20220b38</property>
@@ -1688,7 +1688,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">168</property>
-  <property name="kdenlive:control_uuid">{1675e79f-5c00-42f9-8c75-1c70d42ec838}</property>
+  <property name="kdenlive:control_uuid">{c997996e-ab39-4795-9bf4-27cb3e8d5df8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78012</property>
   <property name="kdenlive:file_hash">55bb2b50694e5c7f21b86f3bf420de9a</property>
@@ -1711,7 +1711,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">169</property>
-  <property name="kdenlive:control_uuid">{8c5844dc-ae6b-468a-bbfd-157ff230d748}</property>
+  <property name="kdenlive:control_uuid">{bd58c726-9015-41d6-8e0a-bc51f138e773}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">93636</property>
   <property name="kdenlive:file_hash">48d67abb2c5b468911a4069a9f27bf53</property>
@@ -1734,7 +1734,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">170</property>
-  <property name="kdenlive:control_uuid">{26ba1395-31e2-4e92-b709-d48ba30a6b60}</property>
+  <property name="kdenlive:control_uuid">{f26a8ba6-9199-481d-985d-043bc47bf9e8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80196</property>
   <property name="kdenlive:file_hash">5f1036bae8b8d71b9c2b6038933dd038</property>
@@ -1757,7 +1757,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">171</property>
-  <property name="kdenlive:control_uuid">{f77170c4-8ddf-4ec0-b5b0-14475d398d8b}</property>
+  <property name="kdenlive:control_uuid">{34581055-4dc9-4931-bc6e-78aee40704ab}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">91813</property>
   <property name="kdenlive:file_hash">880da4606a3b8bbf776077d97fded98e</property>
@@ -1780,7 +1780,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">172</property>
-  <property name="kdenlive:control_uuid">{d62d983b-fcb6-484f-9a4a-b845cf0006e2}</property>
+  <property name="kdenlive:control_uuid">{1b670d0d-7357-4de4-931c-1bdce5f405e7}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87458</property>
   <property name="kdenlive:file_hash">ac85ba6a89c7bdbd2e2a8a754cdb87f9</property>
@@ -1803,7 +1803,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">173</property>
-  <property name="kdenlive:control_uuid">{f448f704-638b-42c8-9d18-7783a821beb2}</property>
+  <property name="kdenlive:control_uuid">{dc7a6e9a-2a80-4c57-b7ce-f421f66cb9b7}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">92268</property>
   <property name="kdenlive:file_hash">68e661ed1efb0bacfd68cf101af1e411</property>
@@ -1826,7 +1826,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">174</property>
-  <property name="kdenlive:control_uuid">{c9c96f50-8b4e-48be-8708-595913f37dcc}</property>
+  <property name="kdenlive:control_uuid">{81cb1c8a-8181-4a5a-9504-035072317aa5}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">75095</property>
   <property name="kdenlive:file_hash">c78443397d37544998839db0b1c80bd3</property>
@@ -1849,7 +1849,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">175</property>
-  <property name="kdenlive:control_uuid">{0953cacf-c026-454e-ba8f-3b35d5209703}</property>
+  <property name="kdenlive:control_uuid">{93afec8c-4907-4b9f-a626-64d7a7447692}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">85919</property>
   <property name="kdenlive:file_hash">938b1721360775b0a0d9f728b5552316</property>
@@ -1872,7 +1872,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">176</property>
-  <property name="kdenlive:control_uuid">{2720de00-229f-4310-927a-ee9f67e51861}</property>
+  <property name="kdenlive:control_uuid">{cd104e2e-54e1-4f56-9942-62ec47c50b52}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">90209</property>
   <property name="kdenlive:file_hash">38fd3760682ed92a9add84837243812c</property>
@@ -1895,7 +1895,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">177</property>
-  <property name="kdenlive:control_uuid">{6d1de0a4-8bd7-4e98-b6c1-ccbc345b1b16}</property>
+  <property name="kdenlive:control_uuid">{4919902e-21f3-428b-85bf-d3501981937f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">89375</property>
   <property name="kdenlive:file_hash">43f0a3653eed1fb25fd0dddb16fbd2eb</property>
@@ -1918,7 +1918,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">178</property>
-  <property name="kdenlive:control_uuid">{d0353175-b223-4fce-a8d5-5a17d8d77996}</property>
+  <property name="kdenlive:control_uuid">{c86bee62-a383-4b9a-a02c-757b885baada}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">90287</property>
   <property name="kdenlive:file_hash">7904335fafc2d7e2e6b1a4d9aa5bdf08</property>
@@ -1941,7 +1941,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">179</property>
-  <property name="kdenlive:control_uuid">{29f69c11-d2c0-4505-980b-ca6e0edc876c}</property>
+  <property name="kdenlive:control_uuid">{76d0d234-4de6-49b0-8754-2a216fb80913}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88227</property>
   <property name="kdenlive:file_hash">08d987de1ad7849b6dd5e874a10aa7f5</property>
@@ -1964,7 +1964,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">180</property>
-  <property name="kdenlive:control_uuid">{e70d89b2-382b-4007-a9a9-b401d9e8f7ee}</property>
+  <property name="kdenlive:control_uuid">{97de3fa8-3844-41c0-980c-d9a5701c4657}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">85252</property>
   <property name="kdenlive:file_hash">f05b9eef4a0e44e7443e36542a72d0d6</property>
@@ -1987,7 +1987,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">181</property>
-  <property name="kdenlive:control_uuid">{ffecae7b-34ba-4420-bada-8b1cac440218}</property>
+  <property name="kdenlive:control_uuid">{f53775c0-3403-402c-81f7-825e851daeca}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">94502</property>
   <property name="kdenlive:file_hash">2609b8adddbee5abcc7f6d59771ddaca</property>
@@ -2010,7 +2010,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">182</property>
-  <property name="kdenlive:control_uuid">{1daba4d2-fc4a-499a-bbed-8193d9039aea}</property>
+  <property name="kdenlive:control_uuid">{5e49077a-4da3-4902-bc1c-cab1555d1e82}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78457</property>
   <property name="kdenlive:file_hash">382d49b958d5669b85ff21958db27d38</property>
@@ -2033,7 +2033,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">183</property>
-  <property name="kdenlive:control_uuid">{9314c30d-9108-48bc-b74e-d5bc63d870c5}</property>
+  <property name="kdenlive:control_uuid">{5d86235f-cee4-450a-9c4f-9193c5171cb7}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88558</property>
   <property name="kdenlive:file_hash">760f5d353f39733c598f50409d904351</property>
@@ -2056,7 +2056,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">184</property>
-  <property name="kdenlive:control_uuid">{1b4745cb-05a2-4a22-aeb2-944193119d1e}</property>
+  <property name="kdenlive:control_uuid">{ce9e4059-75c0-4f19-8118-918bcfb0853b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81394</property>
   <property name="kdenlive:file_hash">06b7f0446696ff01993100723c5282f6</property>
@@ -2079,7 +2079,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">185</property>
-  <property name="kdenlive:control_uuid">{e4dde4ee-ded2-467a-b5a1-ead51b6e66c6}</property>
+  <property name="kdenlive:control_uuid">{af61e3a3-e378-4021-8df0-f43a2c6be7f9}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83953</property>
   <property name="kdenlive:file_hash">4cdd3f47cb30e42617c5d44d9e09aa30</property>
@@ -2102,7 +2102,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">186</property>
-  <property name="kdenlive:control_uuid">{15c62d08-a1bd-437a-b7ae-b5ce6c11e8e3}</property>
+  <property name="kdenlive:control_uuid">{06eb9452-c530-4f9a-b6da-d8891f577c19}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80754</property>
   <property name="kdenlive:file_hash">dad0e8311418d3630a7f0856df151d34</property>
@@ -2125,7 +2125,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">187</property>
-  <property name="kdenlive:control_uuid">{3eb3d85f-4844-47fc-8c56-630ac3afa22f}</property>
+  <property name="kdenlive:control_uuid">{3f7c8156-1b5e-433d-a37c-0c157f1b8875}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81742</property>
   <property name="kdenlive:file_hash">e5c4b483f510fdef51137110dccb3e31</property>
@@ -2148,7 +2148,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">188</property>
-  <property name="kdenlive:control_uuid">{6c88dc71-3527-4188-bc41-8adafdc8b8d7}</property>
+  <property name="kdenlive:control_uuid">{690d46be-f98b-4763-b8ae-eeafaf31eb1f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">86198</property>
   <property name="kdenlive:file_hash">285424ef85f8b7528d0d322ab108d920</property>
@@ -2171,7 +2171,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">189</property>
-  <property name="kdenlive:control_uuid">{bb103c1c-c9cd-443f-a208-bb6570474201}</property>
+  <property name="kdenlive:control_uuid">{6a58f34d-195c-418c-ac5b-8cf81f50e77c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82432</property>
   <property name="kdenlive:file_hash">286ac33b54870f2d9655f6398b538d6d</property>
@@ -2194,7 +2194,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">190</property>
-  <property name="kdenlive:control_uuid">{d5dcf4e4-18da-4688-890f-1f6680fff621}</property>
+  <property name="kdenlive:control_uuid">{19488195-e902-4e14-a4ec-62e4fdc61f3a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78332</property>
   <property name="kdenlive:file_hash">ad6d2e66dd11927b78352bd41985befc</property>
@@ -2217,7 +2217,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">191</property>
-  <property name="kdenlive:control_uuid">{1fc1ce34-e41e-46cd-b6a6-b5ee4199734a}</property>
+  <property name="kdenlive:control_uuid">{05e8a0c1-0b15-461e-a6c6-68ea99755f88}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">84816</property>
   <property name="kdenlive:file_hash">137de0f5f1439638332f047e2d707616</property>
@@ -2240,7 +2240,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">192</property>
-  <property name="kdenlive:control_uuid">{cef92918-8901-481e-ab90-c5884d3c4de9}</property>
+  <property name="kdenlive:control_uuid">{21e94890-5cff-463d-9943-fbee59f73dea}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">92291</property>
   <property name="kdenlive:file_hash">9c8c1612775aee33a9e6b006abc77b3e</property>
@@ -2263,7 +2263,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">193</property>
-  <property name="kdenlive:control_uuid">{e4b1aabf-2805-4079-a9f2-4da1b74e2904}</property>
+  <property name="kdenlive:control_uuid">{77c50475-53a1-4aed-bab9-a44657523da8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81612</property>
   <property name="kdenlive:file_hash">7c68e1f6081d2a675fa1d5f6f98e7afa</property>
@@ -2286,7 +2286,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">194</property>
-  <property name="kdenlive:control_uuid">{f01785ca-8df6-40d6-8d66-45c5c6479ae7}</property>
+  <property name="kdenlive:control_uuid">{e99278da-4f0e-4740-835b-a75dc2ae3c8b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81782</property>
   <property name="kdenlive:file_hash">b713fe0d6c18ca0897aefcebd5ae2e0e</property>
@@ -2309,7 +2309,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">195</property>
-  <property name="kdenlive:control_uuid">{8ff57920-23d8-4cd9-ba9e-d001b70a8c8d}</property>
+  <property name="kdenlive:control_uuid">{bad92443-9729-48d8-9cb2-67c604a801d6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">205679</property>
   <property name="kdenlive:file_hash">8321e517729859b8fa43dc8156b37285</property>
@@ -2332,7 +2332,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">196</property>
-  <property name="kdenlive:control_uuid">{a458eab8-951b-4c3a-9d89-2dc0dae04c8e}</property>
+  <property name="kdenlive:control_uuid">{8a49a3f5-a494-419a-a860-e69171b8651b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88270</property>
   <property name="kdenlive:file_hash">6ae322a18466af1c88fd889cce053dd0</property>
@@ -2355,7 +2355,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">197</property>
-  <property name="kdenlive:control_uuid">{472ebb77-dd36-4d92-832a-de5670c2d2ec}</property>
+  <property name="kdenlive:control_uuid">{d2565c8e-670a-4c6c-afaa-949412a69331}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79401</property>
   <property name="kdenlive:file_hash">266f3f80822e08875d7fa8200b037f64</property>
@@ -2378,7 +2378,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">198</property>
-  <property name="kdenlive:control_uuid">{9edc22f2-b564-465d-b57d-e97391a87a9b}</property>
+  <property name="kdenlive:control_uuid">{ba36d72c-6e1a-48ad-aa09-561aad48eb61}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78502</property>
   <property name="kdenlive:file_hash">60601d66f47106f119b2f0082204c154</property>
@@ -2401,7 +2401,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">199</property>
-  <property name="kdenlive:control_uuid">{547a3ad5-c5b1-442a-b052-2e65b9ae4f75}</property>
+  <property name="kdenlive:control_uuid">{cd6fab53-c06e-4ec7-8c86-d5b6b449bc68}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">84204</property>
   <property name="kdenlive:file_hash">49a5584855ace95a19e420d1c3f1690f</property>
@@ -2420,11 +2420,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">200</property>
-  <property name="kdenlive:control_uuid">{574b18f3-0d2b-4f60-b583-6cf0beb633ad}</property>
+  <property name="kdenlive:control_uuid">{74301c93-61e5-4752-bd36-19fdba5de7ae}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">248336</property>
   <property name="kdenlive:file_hash">7f0d4139f5fb1cad6ee477ecfc3eb93c</property>
@@ -2443,11 +2443,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">201</property>
-  <property name="kdenlive:control_uuid">{1f9bae9a-bdbf-48c8-b291-e893b7394154}</property>
+  <property name="kdenlive:control_uuid">{40471cef-d29e-448f-ad68-d2be9cad90b5}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">96469</property>
   <property name="kdenlive:file_hash">8b61f06886276faed3cd5054c3489a47</property>
@@ -2470,7 +2470,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">202</property>
-  <property name="kdenlive:control_uuid">{fd8de10f-e3eb-42a3-b6e0-e49c7de5fa4b}</property>
+  <property name="kdenlive:control_uuid">{306eea83-d34f-4b83-bc34-b28ca080e531}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77315</property>
   <property name="kdenlive:file_hash">41805e291774d8d59f33c922f3f3fdbc</property>
@@ -2493,7 +2493,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">203</property>
-  <property name="kdenlive:control_uuid">{30c5141a-c545-4b31-820d-261026663e7e}</property>
+  <property name="kdenlive:control_uuid">{c62c0e47-3668-4ea7-b3d4-06dbd245ab60}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87351</property>
   <property name="kdenlive:file_hash">f3c5eb4ca3d8aa96e5a2dbbaf1e1b7a5</property>
@@ -2516,7 +2516,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">204</property>
-  <property name="kdenlive:control_uuid">{e9e9b985-7555-4ed3-8f4f-1ecd6c1c6f3a}</property>
+  <property name="kdenlive:control_uuid">{8aa268c8-bc49-491c-a7bb-7cbe419794b3}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">93908</property>
   <property name="kdenlive:file_hash">5d93088d0b478f9ae26decd720b6b782</property>
@@ -2539,7 +2539,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">205</property>
-  <property name="kdenlive:control_uuid">{32c1f0e6-958e-4367-86f5-2194c419a34c}</property>
+  <property name="kdenlive:control_uuid">{3227d674-0507-4283-960d-e967cafd5078}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82976</property>
   <property name="kdenlive:file_hash">a6b3c4edfbfeef8887b8f92dbe8db754</property>
@@ -2562,7 +2562,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">206</property>
-  <property name="kdenlive:control_uuid">{699eb352-ca2f-46f2-bcf4-0d525d1e4ae4}</property>
+  <property name="kdenlive:control_uuid">{2ad36b1c-4e06-4bfd-9033-7c89640272c2}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">74186</property>
   <property name="kdenlive:file_hash">47d9fda3403af596fc33bcdf14795e78</property>
@@ -2585,7 +2585,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">207</property>
-  <property name="kdenlive:control_uuid">{987c80c1-98e3-42bd-a2d5-a7470f50e916}</property>
+  <property name="kdenlive:control_uuid">{051b5b3a-f19c-4b3b-9aa8-964c2ff9f1c4}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83139</property>
   <property name="kdenlive:file_hash">d2d60d1419d12d702996107a758c346e</property>
@@ -2608,7 +2608,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">208</property>
-  <property name="kdenlive:control_uuid">{20c12034-5bc1-4889-82d1-8ed878ac928a}</property>
+  <property name="kdenlive:control_uuid">{27dee4bd-90b4-4140-8660-190c2b9062d1}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">93151</property>
   <property name="kdenlive:file_hash">5bf427600ba10cda1b734bbca01f5926</property>
@@ -2631,7 +2631,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">209</property>
-  <property name="kdenlive:control_uuid">{c2748351-f63d-461e-9b95-942f8efcfa6f}</property>
+  <property name="kdenlive:control_uuid">{4b04ef52-5f30-4fe9-aa24-b28ebbcbf965}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">98529</property>
   <property name="kdenlive:file_hash">d631fcdf90ea87815a5f3fc59d901d1b</property>
@@ -2654,7 +2654,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">210</property>
-  <property name="kdenlive:control_uuid">{499c51c7-3b53-4c5b-a744-ffe35a825fd1}</property>
+  <property name="kdenlive:control_uuid">{29133a56-a7c7-49d7-b0cd-ec0f360c12d0}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83284</property>
   <property name="kdenlive:file_hash">3420508f00173e7f60e10dfd76aac3fe</property>
@@ -2677,7 +2677,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">211</property>
-  <property name="kdenlive:control_uuid">{20b7fdde-cf93-47e3-96bc-69712d3ae306}</property>
+  <property name="kdenlive:control_uuid">{63bf841d-b77b-486a-b4d6-078ed07b1f40}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81074</property>
   <property name="kdenlive:file_hash">211f911f6db9917177ba143e4aaf7f60</property>
@@ -2700,7 +2700,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">212</property>
-  <property name="kdenlive:control_uuid">{872ed8f3-9d5d-48a9-86c0-f758508e0851}</property>
+  <property name="kdenlive:control_uuid">{ba95b83b-5ec5-4c0e-8dd9-ac7a0d34c4c6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82033</property>
   <property name="kdenlive:file_hash">80b6531b193fbf7fd1278f434cd70a08</property>
@@ -2723,7 +2723,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">213</property>
-  <property name="kdenlive:control_uuid">{fcfc6e8f-8bff-415f-97d6-b78267427f9d}</property>
+  <property name="kdenlive:control_uuid">{2adf3e7f-ad38-4123-804a-ff0683b3ccdc}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">90532</property>
   <property name="kdenlive:file_hash">64aabea4065924ad2423f45b666043d5</property>
@@ -2746,7 +2746,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">214</property>
-  <property name="kdenlive:control_uuid">{5fec79dc-6b5e-4bfc-9fd3-c191c41a7202}</property>
+  <property name="kdenlive:control_uuid">{eb5c41d6-7c53-4881-9e04-276d0c1a1c26}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82156</property>
   <property name="kdenlive:file_hash">6e361cd833b503b4ec1a87d2c54627f6</property>
@@ -2769,7 +2769,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">215</property>
-  <property name="kdenlive:control_uuid">{ef720e39-de75-4acf-a66d-45c643fa0f9e}</property>
+  <property name="kdenlive:control_uuid">{aac8e10e-4509-484d-97a0-1e32b08cac16}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">89856</property>
   <property name="kdenlive:file_hash">4b53810523f92ca06f19b7bc87157d74</property>
@@ -2792,7 +2792,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">216</property>
-  <property name="kdenlive:control_uuid">{3f3154d9-0e5f-400d-afee-e566f090011b}</property>
+  <property name="kdenlive:control_uuid">{0bf78bc4-daeb-4e63-86ec-2732186f5519}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76954</property>
   <property name="kdenlive:file_hash">4346a6c3bb90d5d58bbd4e22a3b23766</property>
@@ -2815,7 +2815,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">217</property>
-  <property name="kdenlive:control_uuid">{ca8a3c6a-bb58-4bf6-a895-4eb8433e2646}</property>
+  <property name="kdenlive:control_uuid">{2ee19a17-c2d4-459f-932d-0c56dc28297c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">90246</property>
   <property name="kdenlive:file_hash">c987f5067c1bc1a5e58f5d76b8fe391f</property>
@@ -2838,7 +2838,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">218</property>
-  <property name="kdenlive:control_uuid">{063dd2c6-714a-4e0b-9ab7-277a594361bc}</property>
+  <property name="kdenlive:control_uuid">{0a5e4d9e-5e48-472c-98c5-b41aa7ae8088}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">86800</property>
   <property name="kdenlive:file_hash">baf9709fbbc11570565150c50c3fc363</property>
@@ -2861,7 +2861,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">219</property>
-  <property name="kdenlive:control_uuid">{c6869efc-9a8c-436a-a4db-68e0370e938e}</property>
+  <property name="kdenlive:control_uuid">{d74fb9e6-cae7-414a-9c64-e58864b95749}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87547</property>
   <property name="kdenlive:file_hash">6b2c64d2f5dafa165acb6d4ff89daaee</property>
@@ -2884,7 +2884,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">220</property>
-  <property name="kdenlive:control_uuid">{0af576e8-b60b-4dcd-987a-3c08022cc83c}</property>
+  <property name="kdenlive:control_uuid">{a6674c60-2c45-4454-b2ed-7897184f3ce0}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83598</property>
   <property name="kdenlive:file_hash">75d0416169f3f4420295b58f8ed21c3c</property>
@@ -2907,7 +2907,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">221</property>
-  <property name="kdenlive:control_uuid">{6ecc610d-b9ba-43b2-884a-3adfc8ff1423}</property>
+  <property name="kdenlive:control_uuid">{56b7cf97-be18-480d-8338-da94be5080de}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">72398</property>
   <property name="kdenlive:file_hash">0349d554209a20ce112f4b9d6e7c03a9</property>
@@ -2930,7 +2930,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">222</property>
-  <property name="kdenlive:control_uuid">{4babe71e-4574-455c-8f92-55a6a57d62e4}</property>
+  <property name="kdenlive:control_uuid">{a9acccf6-34b5-4347-a783-061614db86ea}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87002</property>
   <property name="kdenlive:file_hash">01233d18add4e8eb6acbd2691b3335ac</property>
@@ -2953,7 +2953,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">223</property>
-  <property name="kdenlive:control_uuid">{3bf1a5b1-fca4-4e00-b2ca-61963d545e2f}</property>
+  <property name="kdenlive:control_uuid">{10a7d1b2-951c-4e25-bc1e-acc66de6872d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76099</property>
   <property name="kdenlive:file_hash">265ed1acf6b0f2b345bc828a173a2400</property>
@@ -2976,7 +2976,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">224</property>
-  <property name="kdenlive:control_uuid">{78093cfa-351e-423f-8c6f-f0dc1d14876a}</property>
+  <property name="kdenlive:control_uuid">{22c061f0-6d5f-4cf4-a5a6-00b375953c86}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83104</property>
   <property name="kdenlive:file_hash">e6c3303d206f143522cc49109a0908a9</property>
@@ -2999,7 +2999,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">225</property>
-  <property name="kdenlive:control_uuid">{afb79c75-0555-4438-8205-eaa4a82248a5}</property>
+  <property name="kdenlive:control_uuid">{c3ba77ab-fcc2-48f1-9d67-75c2b9052467}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">70420</property>
   <property name="kdenlive:file_hash">c785538de5ea77441e0c73e6f9462a0d</property>
@@ -3022,7 +3022,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">226</property>
-  <property name="kdenlive:control_uuid">{d30056c7-a10a-4167-ae8f-5e41399cb8ec}</property>
+  <property name="kdenlive:control_uuid">{98e6dd1f-b490-426b-8fce-b456f7c4fa8b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83596</property>
   <property name="kdenlive:file_hash">a3f9690ce32dd04a56234c6695b16ddf</property>
@@ -3045,7 +3045,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">227</property>
-  <property name="kdenlive:control_uuid">{412b088d-382e-4ab7-b039-50888d4e163d}</property>
+  <property name="kdenlive:control_uuid">{d089a283-aee5-4c7d-801a-885bb114408c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78460</property>
   <property name="kdenlive:file_hash">9d20f5a2d4df2beac2aebca3c1b30de1</property>
@@ -3068,7 +3068,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">228</property>
-  <property name="kdenlive:control_uuid">{1d1bd993-7da1-46cf-aff2-a8f03e479c00}</property>
+  <property name="kdenlive:control_uuid">{9bdd74a9-075b-44fa-acd4-bf49c8e685f8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88136</property>
   <property name="kdenlive:file_hash">22babe7993f46236a8f78fa7673a7336</property>
@@ -3091,7 +3091,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">229</property>
-  <property name="kdenlive:control_uuid">{020bc660-be56-4499-a6a3-943bf342f656}</property>
+  <property name="kdenlive:control_uuid">{110d14a1-cfd5-465d-a3ad-62b6a1a6d3f6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">98749</property>
   <property name="kdenlive:file_hash">21afacb6f11b04a13c6b98f857e8a2a8</property>
@@ -3114,7 +3114,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">230</property>
-  <property name="kdenlive:control_uuid">{b8258d24-8eaf-4346-bcdf-36ae4627ff75}</property>
+  <property name="kdenlive:control_uuid">{1e94465e-cb33-49bf-88a7-cb91395ae6cc}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82143</property>
   <property name="kdenlive:file_hash">04f7593124e679ef6e3fed44c197c507</property>
@@ -3137,7 +3137,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">231</property>
-  <property name="kdenlive:control_uuid">{1a324752-8c3a-487a-a8c2-7a7a9b1ba06a}</property>
+  <property name="kdenlive:control_uuid">{139c8520-baa9-4967-b11f-d14da8f3628a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79722</property>
   <property name="kdenlive:file_hash">9f39e0b6df87dfed580f85bc4cf0436d</property>
@@ -3160,7 +3160,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">232</property>
-  <property name="kdenlive:control_uuid">{00e8c0de-7244-4be5-b908-4dee70be6e24}</property>
+  <property name="kdenlive:control_uuid">{a713433e-ec0a-47ec-ae1b-47b532cf67c4}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">74465</property>
   <property name="kdenlive:file_hash">873d62b5a5485a42ab2dbd358607115d</property>
@@ -3183,7 +3183,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">233</property>
-  <property name="kdenlive:control_uuid">{309bd55d-cd51-4b65-b78c-c0d82f4e67ef}</property>
+  <property name="kdenlive:control_uuid">{0cbb0753-3e60-4beb-a8f9-e62da8db1164}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82804</property>
   <property name="kdenlive:file_hash">1ced5c42a469ff80b72cbb24a7278502</property>
@@ -3206,7 +3206,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">234</property>
-  <property name="kdenlive:control_uuid">{68c34783-5ca9-4c5b-b77b-320d8c253a07}</property>
+  <property name="kdenlive:control_uuid">{f769bc5e-040e-464d-b922-787d0433aeee}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">89412</property>
   <property name="kdenlive:file_hash">a017982dfb333dad3f68e2ce0700f9be</property>
@@ -3229,7 +3229,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">235</property>
-  <property name="kdenlive:control_uuid">{894ba5dc-937c-4b4f-9173-fba5c319bf94}</property>
+  <property name="kdenlive:control_uuid">{05be5f81-0f18-4d5b-a163-6ee626f04c8d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77299</property>
   <property name="kdenlive:file_hash">7919b47f32d9b298df1e3aff89d8db21</property>
@@ -3252,7 +3252,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">236</property>
-  <property name="kdenlive:control_uuid">{ab0f0534-52e0-44af-ae1c-297f8101cef5}</property>
+  <property name="kdenlive:control_uuid">{a813658f-b468-438c-ab35-f63d76de5480}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">89084</property>
   <property name="kdenlive:file_hash">e0e1564fa504a97452db74a497dcaa5f</property>
@@ -3275,7 +3275,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">237</property>
-  <property name="kdenlive:control_uuid">{ae429a82-facd-480b-8301-67ac098ee7e5}</property>
+  <property name="kdenlive:control_uuid">{52215e53-369a-4b0e-8e76-3209a2110c8b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76644</property>
   <property name="kdenlive:file_hash">5f40d12ff63e72dedc82d73fc0839457</property>
@@ -3298,7 +3298,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">238</property>
-  <property name="kdenlive:control_uuid">{49e92047-7c45-4a01-8238-fe619e940373}</property>
+  <property name="kdenlive:control_uuid">{406e2f0f-618a-4fe0-86fa-8a919e512e57}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78993</property>
   <property name="kdenlive:file_hash">13beee3bc3d0b0cf86624905967c14be</property>
@@ -3321,7 +3321,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">239</property>
-  <property name="kdenlive:control_uuid">{fa2a8b96-a88e-44dd-9fb1-960df95144c7}</property>
+  <property name="kdenlive:control_uuid">{fcd6311f-41e9-4aac-89b4-4d55cc6444e7}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81704</property>
   <property name="kdenlive:file_hash">3044c7e94f4b8ca7529afc47dd42adb4</property>
@@ -3344,7 +3344,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">240</property>
-  <property name="kdenlive:control_uuid">{91b95830-ca4c-4675-9305-d97a6c736aef}</property>
+  <property name="kdenlive:control_uuid">{5e9acc0b-e366-4d7b-92ea-6a2e0aaa9dbd}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">86451</property>
   <property name="kdenlive:file_hash">00c79603667199530c242687a1c8f720</property>
@@ -3367,7 +3367,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">241</property>
-  <property name="kdenlive:control_uuid">{684a0595-efa4-4417-9c35-acd323376334}</property>
+  <property name="kdenlive:control_uuid">{34d151e8-b06f-4877-9e97-d7fdce24a2ad}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80027</property>
   <property name="kdenlive:file_hash">b0210dd8f90cb422dbda6bb07b590b3b</property>
@@ -3390,7 +3390,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">242</property>
-  <property name="kdenlive:control_uuid">{d1c555c7-1e26-48fc-9587-db677dfc537d}</property>
+  <property name="kdenlive:control_uuid">{1c13a73e-a418-478e-925d-3ce2e64cd7c5}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">74080</property>
   <property name="kdenlive:file_hash">81fcb34ea73ca8e3d73b5bdfc1e87a41</property>
@@ -3413,7 +3413,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">243</property>
-  <property name="kdenlive:control_uuid">{683dc500-2a5f-4689-9e2d-3b165140fdff}</property>
+  <property name="kdenlive:control_uuid">{ae311727-568c-4829-9d35-c1cf28ff4f10}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79967</property>
   <property name="kdenlive:file_hash">92b1c204121643a736e3aa69cbf41eb7</property>
@@ -3436,7 +3436,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">244</property>
-  <property name="kdenlive:control_uuid">{0b813da6-2f3f-41b5-a192-f30e082b8ac1}</property>
+  <property name="kdenlive:control_uuid">{01919b40-81c1-4ac5-9ea4-4101a3bf1f88}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82025</property>
   <property name="kdenlive:file_hash">ffe0b0aa846681559d881c6e924d3fd7</property>
@@ -3455,11 +3455,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">245</property>
-  <property name="kdenlive:control_uuid">{732259e0-7faf-41ae-9bd4-45130e706438}</property>
+  <property name="kdenlive:control_uuid">{ca251afe-d49e-45b1-88cc-c9166e861885}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">257544</property>
   <property name="kdenlive:file_hash">915d91b4cbe80099057bdc255cf65a14</property>
@@ -3482,7 +3482,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">246</property>
-  <property name="kdenlive:control_uuid">{2d92cd46-7f10-4062-b2bb-e98edf6bfe5d}</property>
+  <property name="kdenlive:control_uuid">{754bd4dd-4f7b-49d6-a632-9555770f10e4}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83335</property>
   <property name="kdenlive:file_hash">a710aebfff9b3c1a15b5d8292708c294</property>
@@ -3505,7 +3505,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">247</property>
-  <property name="kdenlive:control_uuid">{210fd643-23e3-4eb6-9504-c06faa119eb1}</property>
+  <property name="kdenlive:control_uuid">{eb41d241-e990-419d-8b9c-0a60ff4a6873}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87321</property>
   <property name="kdenlive:file_hash">ed2af46dc2d6b618c2940c8faff00934</property>
@@ -3528,7 +3528,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">248</property>
-  <property name="kdenlive:control_uuid">{39d0ea37-57a8-474e-8ea9-0f5bb7522fee}</property>
+  <property name="kdenlive:control_uuid">{0eeff4d3-f805-489e-9e23-942d1dc05b2e}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">264137</property>
   <property name="kdenlive:file_hash">cba1ac2eaa24c9d95b63857152f99056</property>
@@ -3551,7 +3551,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">249</property>
-  <property name="kdenlive:control_uuid">{e8b6b700-aebc-460a-9f25-5f7c3506278f}</property>
+  <property name="kdenlive:control_uuid">{54eabadd-37d9-43f8-ad86-95a06fcb1d5f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88784</property>
   <property name="kdenlive:file_hash">dfea7af69fbe8120cc8ce890734a72a8</property>
@@ -3574,7 +3574,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">250</property>
-  <property name="kdenlive:control_uuid">{9995b0ba-43ef-4b5c-b4ca-84c6deaec7ab}</property>
+  <property name="kdenlive:control_uuid">{b701b5b9-0c44-40fe-af5b-c2f957200017}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83538</property>
   <property name="kdenlive:file_hash">da042823c73dc2791aaa221ed6069a52</property>
@@ -3597,7 +3597,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">251</property>
-  <property name="kdenlive:control_uuid">{57c54fbd-0953-42d5-a70a-cacf06f00a3e}</property>
+  <property name="kdenlive:control_uuid">{700917d9-bcf7-4b9b-8d84-6b5a5fa846c4}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76402</property>
   <property name="kdenlive:file_hash">385441997799ad09c18a9749ba963f8b</property>
@@ -3620,7 +3620,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">252</property>
-  <property name="kdenlive:control_uuid">{c237c227-e2cd-4b89-bc5e-8e336fd7fd2b}</property>
+  <property name="kdenlive:control_uuid">{6386dba9-284b-4304-8248-ca3275d1e2f9}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80414</property>
   <property name="kdenlive:file_hash">b1f535d21cc7036bf4e224cbaf99cf39</property>
@@ -3643,7 +3643,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">253</property>
-  <property name="kdenlive:control_uuid">{dd2e6c9d-10cd-44a7-8ba9-aead866c2bc6}</property>
+  <property name="kdenlive:control_uuid">{b512288b-c06e-4763-82c6-3bcb11bc5bf0}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79664</property>
   <property name="kdenlive:file_hash">ae8cd39b1522768e8163917d940e34ca</property>
@@ -3666,7 +3666,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">254</property>
-  <property name="kdenlive:control_uuid">{86ab6990-3c55-42c2-8b96-41ca7c7640d3}</property>
+  <property name="kdenlive:control_uuid">{cc6353ba-ad05-4493-9a38-bf2c498eaf2f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77951</property>
   <property name="kdenlive:file_hash">3bd521dc10eb09af3d76b242eff8c8e3</property>
@@ -3689,7 +3689,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">255</property>
-  <property name="kdenlive:control_uuid">{83b95eab-3840-49a6-92e3-50611f13b6e7}</property>
+  <property name="kdenlive:control_uuid">{0a6ca421-ed9e-4470-b310-274a84d99687}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81072</property>
   <property name="kdenlive:file_hash">a21013bab53205b5d7ef43c050dd1159</property>
@@ -3712,7 +3712,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">256</property>
-  <property name="kdenlive:control_uuid">{f14b9aa9-4bcf-4bdc-af38-0c47bd50f2bf}</property>
+  <property name="kdenlive:control_uuid">{cfb833be-3d76-4c3e-8795-c0ac2424599a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77707</property>
   <property name="kdenlive:file_hash">dd428207efdcc27c57084a19ba746237</property>
@@ -3735,7 +3735,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">257</property>
-  <property name="kdenlive:control_uuid">{70dc031e-1cc7-40a5-8d33-db1e036bd2dc}</property>
+  <property name="kdenlive:control_uuid">{85dcc5dd-8d9f-486b-8dad-a65081c78e71}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88893</property>
   <property name="kdenlive:file_hash">f75d0b9d09b0e14d11b2790aa01a48d3</property>
@@ -3758,7 +3758,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">258</property>
-  <property name="kdenlive:control_uuid">{c935d329-0720-467b-a8f2-9892c82d9b18}</property>
+  <property name="kdenlive:control_uuid">{685a7ac9-53b1-406e-a4b5-5c1d93f8b1e7}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">73151</property>
   <property name="kdenlive:file_hash">5b72adce2f152a5781f12329d99b2390</property>
@@ -3781,7 +3781,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">259</property>
-  <property name="kdenlive:control_uuid">{5db43d73-538f-41c9-8dd2-86a8f4f06e83}</property>
+  <property name="kdenlive:control_uuid">{72249e77-ac82-4335-a3b4-6919a67a2488}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">86847</property>
   <property name="kdenlive:file_hash">9f1a339ad25dd0712a47c487d7bdebe3</property>
@@ -3804,7 +3804,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">260</property>
-  <property name="kdenlive:control_uuid">{d8311f0d-7cfb-4f61-a803-c500a1d7d3ed}</property>
+  <property name="kdenlive:control_uuid">{a477bedc-0c83-4317-b693-cfa840fb16c9}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77568</property>
   <property name="kdenlive:file_hash">5ad0e676d53cf748853411637d64a8c6</property>
@@ -3827,7 +3827,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">261</property>
-  <property name="kdenlive:control_uuid">{81ce45a1-b9c5-43a1-8503-a311e5e806a4}</property>
+  <property name="kdenlive:control_uuid">{90c5d9e3-58ab-4e51-8561-fb012363c214}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">93188</property>
   <property name="kdenlive:file_hash">d7729cd3e4e59b9a6f893c6616968853</property>
@@ -3850,7 +3850,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">262</property>
-  <property name="kdenlive:control_uuid">{836e543a-9bb8-443e-8f9b-37996c73692e}</property>
+  <property name="kdenlive:control_uuid">{10341a41-5580-43d6-9a69-32fff5feb2db}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">74248</property>
   <property name="kdenlive:file_hash">25b779e5c0862dda5c8d1938ce0d2ccb</property>
@@ -3873,7 +3873,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">263</property>
-  <property name="kdenlive:control_uuid">{0540975b-8e10-4a05-b51f-69b45d53e8a6}</property>
+  <property name="kdenlive:control_uuid">{aa08a800-a789-4be6-80c6-37295ae8b791}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87248</property>
   <property name="kdenlive:file_hash">fef1105aea75f849a28d9686ca4d934c</property>
@@ -3896,7 +3896,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">264</property>
-  <property name="kdenlive:control_uuid">{f7f6e844-c633-4320-857f-ed74624fbba0}</property>
+  <property name="kdenlive:control_uuid">{1e9c93a2-8a77-4cbf-bd76-c1bbd7644419}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80753</property>
   <property name="kdenlive:file_hash">cdcbb806fe71fe86ac2540db8e589098</property>
@@ -3919,7 +3919,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">265</property>
-  <property name="kdenlive:control_uuid">{4b23d554-96d2-4f0e-8b44-d10c0c6ad0d8}</property>
+  <property name="kdenlive:control_uuid">{da4d0270-cf94-4490-a0c2-cf512e80b126}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80103</property>
   <property name="kdenlive:file_hash">0f00e1cdd6a370c798481b9347dba2fe</property>
@@ -3942,7 +3942,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">266</property>
-  <property name="kdenlive:control_uuid">{4cdf5d1e-ea8c-4139-98e1-7a68cda61e9e}</property>
+  <property name="kdenlive:control_uuid">{6c1a914a-327d-4c39-90a1-8808a915917a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">92649</property>
   <property name="kdenlive:file_hash">c6315e9c18420eb96138da93df9b4566</property>
@@ -3965,7 +3965,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">267</property>
-  <property name="kdenlive:control_uuid">{1a8c34de-cd0e-4c57-a4bc-c7be3d6c4c62}</property>
+  <property name="kdenlive:control_uuid">{c8619c93-f9c1-4fec-a5d0-338b438d1a34}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">75473</property>
   <property name="kdenlive:file_hash">546e5ef0f59806ff47047b8f8eda5efa</property>
@@ -3988,7 +3988,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">268</property>
-  <property name="kdenlive:control_uuid">{67dc39c8-b8d5-4233-8b6e-de3e1e766ad5}</property>
+  <property name="kdenlive:control_uuid">{b901765d-0568-47da-a3c1-cda79dac8fde}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83686</property>
   <property name="kdenlive:file_hash">df56a238171fc634b26aa1e5390d171d</property>
@@ -4011,7 +4011,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">269</property>
-  <property name="kdenlive:control_uuid">{91d82366-8844-4a5f-9980-e58f4201bbd5}</property>
+  <property name="kdenlive:control_uuid">{df26e0a6-e3e0-404e-ba16-c0206b0edfb6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76137</property>
   <property name="kdenlive:file_hash">2d459e2149003a15005a81b0d944b267</property>
@@ -4034,7 +4034,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">270</property>
-  <property name="kdenlive:control_uuid">{3d36ada2-f140-4d11-a58d-533532d3030f}</property>
+  <property name="kdenlive:control_uuid">{5b200745-8741-4b9a-b1b0-e9fe26bfe743}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">85107</property>
   <property name="kdenlive:file_hash">5e89320b4f7d04d3889fdc6d5fb5b7bb</property>
@@ -4057,7 +4057,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">271</property>
-  <property name="kdenlive:control_uuid">{ddaaa3cf-be09-4bb0-957d-c0f76d43eaac}</property>
+  <property name="kdenlive:control_uuid">{1e7a007b-231a-4937-8d88-bf97be9caddc}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">73889</property>
   <property name="kdenlive:file_hash">5186db0f75904f73d61286edf6d314b1</property>
@@ -4080,7 +4080,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">272</property>
-  <property name="kdenlive:control_uuid">{3dff3cdc-47b2-4bd0-9370-b69f3708cc50}</property>
+  <property name="kdenlive:control_uuid">{f6530405-7e84-48b3-a087-454c2b39c69c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87406</property>
   <property name="kdenlive:file_hash">052f3ed5c02d6c9948850030baeb48d6</property>
@@ -4099,11 +4099,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">273</property>
-  <property name="kdenlive:control_uuid">{1059dc4a-7f41-4b8d-8867-a6fecd0989b9}</property>
+  <property name="kdenlive:control_uuid">{39b56104-f002-4b07-b31f-1ddbdef2077d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">261714</property>
   <property name="kdenlive:file_hash">e76cdfd251797b173ad5019d4b6abaf2</property>
@@ -4126,7 +4126,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">274</property>
-  <property name="kdenlive:control_uuid">{0279406a-75c3-4fb5-a83b-153065aff323}</property>
+  <property name="kdenlive:control_uuid">{cc2c5fcb-2301-48d3-90c3-7b77fca5052c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">85071</property>
   <property name="kdenlive:file_hash">d436a86d8c77cea6a43244c43bbaa2fa</property>
@@ -4149,7 +4149,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">275</property>
-  <property name="kdenlive:control_uuid">{7a901303-18be-4c70-9ee2-0788a1c66217}</property>
+  <property name="kdenlive:control_uuid">{42472320-b134-4291-95c7-6d7199cf0890}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88215</property>
   <property name="kdenlive:file_hash">3f96a59c345681de8adce550f4e7e44b</property>
@@ -4172,7 +4172,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">276</property>
-  <property name="kdenlive:control_uuid">{62e2bdcd-aca9-4a43-9cb3-0ac7ef34322b}</property>
+  <property name="kdenlive:control_uuid">{2a625071-c23b-4f34-9208-5f068ac88b95}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">93527</property>
   <property name="kdenlive:file_hash">e224dbe3d2dc90e7b0a832b901d2044d</property>
@@ -4195,7 +4195,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">277</property>
-  <property name="kdenlive:control_uuid">{02851050-5100-4c46-a0d3-4ded3002a58d}</property>
+  <property name="kdenlive:control_uuid">{075483da-777e-4b44-8ab4-05a1261af83d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">85451</property>
   <property name="kdenlive:file_hash">fa1f297ed64ddfbdcf6d0d08c35774b4</property>
@@ -4218,7 +4218,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">278</property>
-  <property name="kdenlive:control_uuid">{11acbbcb-05bb-4404-bb4e-d5af50f56e29}</property>
+  <property name="kdenlive:control_uuid">{bf757e12-1d8b-4260-8a77-52b666078422}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81575</property>
   <property name="kdenlive:file_hash">c1f2a83f84e8d1d44ca7cdd78e680c6e</property>
@@ -4241,7 +4241,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">279</property>
-  <property name="kdenlive:control_uuid">{1e353600-a35b-495f-8281-efd01f896861}</property>
+  <property name="kdenlive:control_uuid">{0a77f041-edb0-4aa0-9b7a-80e3723dfe5c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76914</property>
   <property name="kdenlive:file_hash">d03ddd03bcc30619b6a25466dfd8797d</property>
@@ -4264,7 +4264,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">280</property>
-  <property name="kdenlive:control_uuid">{1a747416-e3c4-4550-9e61-f28895893aba}</property>
+  <property name="kdenlive:control_uuid">{a9112a53-b76e-497e-9e51-7b46ed9658ce}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78904</property>
   <property name="kdenlive:file_hash">d91487c8195512e527c179e8754ce415</property>
@@ -4287,7 +4287,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">281</property>
-  <property name="kdenlive:control_uuid">{c00bab44-cd1f-4305-982e-6ed569d9f9fa}</property>
+  <property name="kdenlive:control_uuid">{2cb1704f-8b67-4463-9f80-d104ea648a89}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88667</property>
   <property name="kdenlive:file_hash">7d88426c477d1d8539535268bc1597a2</property>
@@ -4310,7 +4310,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">282</property>
-  <property name="kdenlive:control_uuid">{cbb82276-cd02-4813-8bc9-01835de86d6a}</property>
+  <property name="kdenlive:control_uuid">{57038184-5638-42d7-87fd-197a16da73f7}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">86710</property>
   <property name="kdenlive:file_hash">4e4816e1c73a772f3f73caad23deb53d</property>
@@ -4333,7 +4333,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">283</property>
-  <property name="kdenlive:control_uuid">{c7ef82db-a7fa-4032-8b46-0e173d2c7254}</property>
+  <property name="kdenlive:control_uuid">{ba69d17d-7a67-4d7b-8838-77ed560c9399}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81062</property>
   <property name="kdenlive:file_hash">8919b4e4f78ab249809bd7136f9b304a</property>
@@ -4356,7 +4356,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">284</property>
-  <property name="kdenlive:control_uuid">{023b7cfc-d939-4b6e-979c-19c36861cd2c}</property>
+  <property name="kdenlive:control_uuid">{abdc7251-d893-435a-8b70-3bf89352f518}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81887</property>
   <property name="kdenlive:file_hash">40f223dcb85cdf1b30ff3fea7fc9a287</property>
@@ -4379,7 +4379,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">285</property>
-  <property name="kdenlive:control_uuid">{23ac11e8-908b-4b4a-8f35-09a09f98dfef}</property>
+  <property name="kdenlive:control_uuid">{bfff8c11-6d8b-40d0-8263-a708feb9106b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">86039</property>
   <property name="kdenlive:file_hash">bc0efb85cb6db8886336007f98b65aa7</property>
@@ -4402,7 +4402,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">286</property>
-  <property name="kdenlive:control_uuid">{0d306e91-4b41-410d-aedd-23a775f65721}</property>
+  <property name="kdenlive:control_uuid">{ceea2a60-5a9b-4fdc-b655-afe9e748bb9a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">66762</property>
   <property name="kdenlive:file_hash">6af507cfa6ef4e5cb4488939d4c2f8cc</property>
@@ -4425,7 +4425,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">287</property>
-  <property name="kdenlive:control_uuid">{526efa32-9001-42f5-86f6-94ca5cd3c546}</property>
+  <property name="kdenlive:control_uuid">{106aea67-973c-4327-a202-fc2f714140e1}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78507</property>
   <property name="kdenlive:file_hash">80b62733f85423013d5260e7485b19ff</property>
@@ -4448,7 +4448,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">288</property>
-  <property name="kdenlive:control_uuid">{a2b16bdf-623c-4dca-9366-47f0f90c0572}</property>
+  <property name="kdenlive:control_uuid">{86f533d1-ad46-418c-9931-bbff41c5b757}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">95603</property>
   <property name="kdenlive:file_hash">b0029bf37dd68311c975b4111c935443</property>
@@ -4471,7 +4471,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">289</property>
-  <property name="kdenlive:control_uuid">{83650fe0-e901-4139-b06e-3ea0bf6d2057}</property>
+  <property name="kdenlive:control_uuid">{04aa360f-60d3-4b89-91b3-0bd3cce53300}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">229431</property>
   <property name="kdenlive:file_hash">b5d51bc9fccab0764ade989a3e451440</property>
@@ -4494,7 +4494,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">290</property>
-  <property name="kdenlive:control_uuid">{95f22b9e-37b0-4598-965a-f097a3ac61ed}</property>
+  <property name="kdenlive:control_uuid">{e5fbaafc-d79b-4160-a76b-7e4bc51b3128}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">88210</property>
   <property name="kdenlive:file_hash">b1e2b203ac4923bb4c8d8fd348146fda</property>
@@ -4517,7 +4517,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">291</property>
-  <property name="kdenlive:control_uuid">{8b5b0d5e-ab05-493e-a2e7-d628c8f128f7}</property>
+  <property name="kdenlive:control_uuid">{dcc73a0c-763f-4b7c-9f17-43dc6468297b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87101</property>
   <property name="kdenlive:file_hash">cf99863f49840111120ea0010dba8a17</property>
@@ -4540,7 +4540,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">292</property>
-  <property name="kdenlive:control_uuid">{ca69fdf0-af5c-4873-9ce2-e71eaddb16d7}</property>
+  <property name="kdenlive:control_uuid">{cc5f7ca5-7b23-40a7-9878-132f5b63e752}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76802</property>
   <property name="kdenlive:file_hash">8a264c9041f5bdc7271fd390f71417d6</property>
@@ -4563,7 +4563,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">293</property>
-  <property name="kdenlive:control_uuid">{8be90252-84b5-4f50-9b3a-c7c1e077f589}</property>
+  <property name="kdenlive:control_uuid">{8e9ca31b-6b2e-42f3-b48b-cb6f8516fd58}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79559</property>
   <property name="kdenlive:file_hash">fdbe44e564398141649bcf4a5f9066b6</property>
@@ -4586,7 +4586,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">294</property>
-  <property name="kdenlive:control_uuid">{0c687599-7561-4dab-ba5a-e68f167655df}</property>
+  <property name="kdenlive:control_uuid">{9a7e9d60-4143-4db7-bace-3b74b25e0112}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77527</property>
   <property name="kdenlive:file_hash">d6f41aca1c79721bb4e4afe57cceb947</property>
@@ -4609,7 +4609,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">295</property>
-  <property name="kdenlive:control_uuid">{65d0e697-cbfe-4090-b8e5-c16d01e3ee1c}</property>
+  <property name="kdenlive:control_uuid">{372aed24-715a-41a5-bf0f-9e475fef02d1}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">72510</property>
   <property name="kdenlive:file_hash">9b33d88d9a089fe501b4b1c7b36664d3</property>
@@ -4632,7 +4632,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">296</property>
-  <property name="kdenlive:control_uuid">{1a066af7-e4c0-4aae-bd5a-77220855805a}</property>
+  <property name="kdenlive:control_uuid">{1bac141e-62bc-46f1-abce-d44b94f9a5b1}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78423</property>
   <property name="kdenlive:file_hash">d1ade3ae62f58857a66ce100b98fb3eb</property>
@@ -4655,7 +4655,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">297</property>
-  <property name="kdenlive:control_uuid">{6f5f4935-8856-42a6-964d-2ed93c7a9eb9}</property>
+  <property name="kdenlive:control_uuid">{60536923-5957-4c19-be80-ccd38d47cdab}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">72912</property>
   <property name="kdenlive:file_hash">7c097190be864b13969c2dd1937b3523</property>
@@ -4678,7 +4678,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">298</property>
-  <property name="kdenlive:control_uuid">{6daeaf4c-e2d5-42be-b272-edc89c36c2c7}</property>
+  <property name="kdenlive:control_uuid">{cd27a273-3bf4-4546-a4dd-390124079e50}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82923</property>
   <property name="kdenlive:file_hash">380efac654e449010f276542268a8cab</property>
@@ -4701,7 +4701,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">299</property>
-  <property name="kdenlive:control_uuid">{f10f8f79-86d3-47f6-951c-ffb309c82975}</property>
+  <property name="kdenlive:control_uuid">{9856702f-281e-4351-87d5-54c9fd32c428}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78695</property>
   <property name="kdenlive:file_hash">787532d03a08f9ac9462c5c76ce8bde9</property>
@@ -4724,7 +4724,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">300</property>
-  <property name="kdenlive:control_uuid">{2529d2f5-0173-4309-acff-29e0a0c3197a}</property>
+  <property name="kdenlive:control_uuid">{fa1a8187-d82e-448a-b790-272825e72717}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87288</property>
   <property name="kdenlive:file_hash">a34ff37f5bbc3c211d687997c2bfb91f</property>
@@ -4747,7 +4747,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">301</property>
-  <property name="kdenlive:control_uuid">{09636edd-0d93-4994-8f6b-f86118d1e266}</property>
+  <property name="kdenlive:control_uuid">{6180e6d6-b9c4-4217-885b-da21b0a2ea9f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79008</property>
   <property name="kdenlive:file_hash">5fac91355b237d015916109e4d0f1adf</property>
@@ -4770,7 +4770,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">302</property>
-  <property name="kdenlive:control_uuid">{f897e8b8-7add-452f-8a2a-1d26266bb484}</property>
+  <property name="kdenlive:control_uuid">{024b10a6-1a97-41d5-ab6a-6684a0f02684}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78942</property>
   <property name="kdenlive:file_hash">e3b0077e7b6a12377ea52ccd997822b8</property>
@@ -4793,7 +4793,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">303</property>
-  <property name="kdenlive:control_uuid">{e062d6ae-b880-4e78-b461-eb881cc0cb8f}</property>
+  <property name="kdenlive:control_uuid">{61f32bf8-13be-4a55-bbfd-a4ee0c8cc704}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">85362</property>
   <property name="kdenlive:file_hash">d88d786014d0efbfa916f678dc1ff536</property>
@@ -4816,7 +4816,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">304</property>
-  <property name="kdenlive:control_uuid">{cf044fbd-46f1-442d-bfd7-a17f6d9eab78}</property>
+  <property name="kdenlive:control_uuid">{be2335b5-8c7d-4644-83b2-d4b53f506375}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79897</property>
   <property name="kdenlive:file_hash">a1e3099d729494110dad0aaab7871e7b</property>
@@ -4835,11 +4835,11 @@
   <property name="meta.media.width">1920</property>
   <property name="meta.media.height">1080</property>
   <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">305</property>
-  <property name="kdenlive:control_uuid">{a1e3f79f-94ae-48f9-8be0-59c7c6705106}</property>
+  <property name="kdenlive:control_uuid">{3a978930-40b0-4f90-aae0-1307179d392f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">260793</property>
   <property name="kdenlive:file_hash">0f433f54321eddc1520357f4d4f5d8fa</property>
@@ -4862,7 +4862,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">306</property>
-  <property name="kdenlive:control_uuid">{0aee3d16-5374-47b9-a6f9-693adce91191}</property>
+  <property name="kdenlive:control_uuid">{30ad50bb-506c-497a-8e30-b4df4a72370a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81624</property>
   <property name="kdenlive:file_hash">1cb87b53ec0c40e03c776777999595cf</property>
@@ -4885,7 +4885,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">307</property>
-  <property name="kdenlive:control_uuid">{600a3457-c43b-4163-a0b9-61169f90025a}</property>
+  <property name="kdenlive:control_uuid">{c854bc07-2893-4e9a-b4c6-d13901775a19}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">281453</property>
   <property name="kdenlive:file_hash">c03c63e74bb241b30cd782e2965b639e</property>
@@ -4908,7 +4908,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">308</property>
-  <property name="kdenlive:control_uuid">{01c60281-0764-460a-a8b0-0cbd2cd4d442}</property>
+  <property name="kdenlive:control_uuid">{87f60324-12f6-403d-9d7c-b318404e125a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79130</property>
   <property name="kdenlive:file_hash">ed1c4bb1fb5e18bd23d09995a3dcff08</property>
@@ -4931,7 +4931,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">309</property>
-  <property name="kdenlive:control_uuid">{158309e7-9adc-4508-955e-9b9ce9cee16d}</property>
+  <property name="kdenlive:control_uuid">{d5408d93-c6b1-40d6-8292-1147217e46b1}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">74451</property>
   <property name="kdenlive:file_hash">364f7f8402e877f14ea4c5d5f9d151c0</property>
@@ -4954,7 +4954,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">310</property>
-  <property name="kdenlive:control_uuid">{e008b879-eb6f-4c24-8bf2-de34e4f23bff}</property>
+  <property name="kdenlive:control_uuid">{657f388b-9162-4c2c-a70b-de7f0de74245}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">302087</property>
   <property name="kdenlive:file_hash">f61b3b133dcd55d5e3c7534423a1fcdc</property>
@@ -4977,7 +4977,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">311</property>
-  <property name="kdenlive:control_uuid">{27633d2d-ddf7-428d-b6c1-cfd47c9420c6}</property>
+  <property name="kdenlive:control_uuid">{653c2591-c05d-49fd-942c-770d79582ff6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87671</property>
   <property name="kdenlive:file_hash">76bb3c4db27394e1dcad5a7f76055ad0</property>
@@ -5000,7 +5000,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">312</property>
-  <property name="kdenlive:control_uuid">{8b95f565-776b-4c27-b303-304dd1ceefd0}</property>
+  <property name="kdenlive:control_uuid">{8360b89d-9208-48d7-8608-cde127ff9133}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">95436</property>
   <property name="kdenlive:file_hash">7ae14391061679704067987825725fe9</property>
@@ -5023,7 +5023,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">313</property>
-  <property name="kdenlive:control_uuid">{ebe0fc76-7798-46f8-ac21-f703d09122ed}</property>
+  <property name="kdenlive:control_uuid">{79f81c3f-31b5-4149-aa6c-8bbb00189247}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">85583</property>
   <property name="kdenlive:file_hash">f0e46bd5d9c68e9bf7e6972dce408352</property>
@@ -5046,7 +5046,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">314</property>
-  <property name="kdenlive:control_uuid">{2fbaff0a-b52f-4826-9cbf-67b712ccc96e}</property>
+  <property name="kdenlive:control_uuid">{f891620a-377e-426c-970e-3aec02d158e6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">75377</property>
   <property name="kdenlive:file_hash">e60df8aedb4da57a754f59fb1162cefb</property>
@@ -5069,7 +5069,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">315</property>
-  <property name="kdenlive:control_uuid">{3b0534b0-90c6-4c6d-82fa-ef1d0009490f}</property>
+  <property name="kdenlive:control_uuid">{35b43077-2364-45e0-91bb-e9e78cffaa5c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">74951</property>
   <property name="kdenlive:file_hash">b4017653f4baebd8a6d24154782ff623</property>
@@ -5092,7 +5092,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">316</property>
-  <property name="kdenlive:control_uuid">{f90c1e31-101c-4724-afc1-e5587bb8a157}</property>
+  <property name="kdenlive:control_uuid">{c3127ca4-41c8-4b79-8f7f-ffc88b1086ab}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77877</property>
   <property name="kdenlive:file_hash">b7f6f2057122585d6cf27c9cc8c15a1c</property>
@@ -5115,7 +5115,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">317</property>
-  <property name="kdenlive:control_uuid">{68666170-ac2c-4879-bea3-97ea89a3e660}</property>
+  <property name="kdenlive:control_uuid">{611a5df4-7bf6-4a4f-86ea-9887bf3d3402}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78941</property>
   <property name="kdenlive:file_hash">d74bba8ac17179a77aa1e1748ec9342c</property>
@@ -5138,7 +5138,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">318</property>
-  <property name="kdenlive:control_uuid">{1033763c-ae75-4943-8baf-16082d618c74}</property>
+  <property name="kdenlive:control_uuid">{58fb5637-a05c-4c3d-9ea5-f0f3711ec3c6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80333</property>
   <property name="kdenlive:file_hash">cfb807eadfe1203a90ee2065ca29ca66</property>
@@ -5161,7 +5161,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">319</property>
-  <property name="kdenlive:control_uuid">{7e72af35-37e7-4dc0-aafb-0e948007ad27}</property>
+  <property name="kdenlive:control_uuid">{5425aaa8-6565-4f79-a546-a3df1d86807d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">75839</property>
   <property name="kdenlive:file_hash">2094c25163f48332a7714cf3973bbe40</property>
@@ -5184,7 +5184,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">320</property>
-  <property name="kdenlive:control_uuid">{ba6f53b0-b3c5-4417-befb-ceb265c30c52}</property>
+  <property name="kdenlive:control_uuid">{450f8f3e-df04-48b5-ac98-20293257f41e}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80828</property>
   <property name="kdenlive:file_hash">78e781c9a5d247e35c063a6ba7d8114c</property>
@@ -5207,7 +5207,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">321</property>
-  <property name="kdenlive:control_uuid">{698f2fbf-b78d-462a-ac67-b8ffb95b6893}</property>
+  <property name="kdenlive:control_uuid">{3c6bd2ed-00e2-46c0-9387-8fd662365ffb}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81047</property>
   <property name="kdenlive:file_hash">66e24bf37dea19a397ffa0e8b82e849d</property>
@@ -5230,7 +5230,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">322</property>
-  <property name="kdenlive:control_uuid">{0a8d505e-1ba1-4864-9c48-e8c9b35f6c19}</property>
+  <property name="kdenlive:control_uuid">{3d3306f7-e7d1-4bb4-985a-0e1738318bc1}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">72980</property>
   <property name="kdenlive:file_hash">0a6d014076b785796f97be7444afb53a</property>
@@ -5253,7 +5253,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">323</property>
-  <property name="kdenlive:control_uuid">{9cd3a4d7-83e8-4149-a0a0-fb42ef2e8c88}</property>
+  <property name="kdenlive:control_uuid">{caaccb76-2d31-471a-aa39-ca1a83f70e7a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">74484</property>
   <property name="kdenlive:file_hash">19836ea1f507a48245840c11bec936d4</property>
@@ -5276,7 +5276,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">324</property>
-  <property name="kdenlive:control_uuid">{eac7e42a-9e6c-4183-9d28-260753aa2a46}</property>
+  <property name="kdenlive:control_uuid">{b87b49d2-efae-4850-aff8-72e85a3673eb}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">73047</property>
   <property name="kdenlive:file_hash">7711d740f86d50ef104c53d6fa485670</property>
@@ -5299,7 +5299,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">325</property>
-  <property name="kdenlive:control_uuid">{0f88d15f-664e-47d1-a3df-4baf2c08fe6f}</property>
+  <property name="kdenlive:control_uuid">{184740c2-b23c-470d-960c-b2eb74fee078}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">74128</property>
   <property name="kdenlive:file_hash">c0cf57c02cfc16c3625c7127716a4ff0</property>
@@ -5322,7 +5322,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">326</property>
-  <property name="kdenlive:control_uuid">{e42d12ea-6d7e-4ba3-b34e-30c466c3feea}</property>
+  <property name="kdenlive:control_uuid">{5a6ed44d-c4fb-4f74-9f07-1dd1b591600d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">84423</property>
   <property name="kdenlive:file_hash">781e6423aec8645b69b1ae92537c78b7</property>
@@ -5345,7 +5345,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">327</property>
-  <property name="kdenlive:control_uuid">{5abdd2b9-15dc-43b1-ac2a-28f13950ee09}</property>
+  <property name="kdenlive:control_uuid">{1901f21a-5e9a-44c3-973a-559bc37cc2e5}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76054</property>
   <property name="kdenlive:file_hash">0e3629036895c0ad874e74545231edc7</property>
@@ -5368,7 +5368,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">328</property>
-  <property name="kdenlive:control_uuid">{94f96083-3d1d-4a66-b3fd-6d8044bcbbe9}</property>
+  <property name="kdenlive:control_uuid">{d3bf0b59-339c-4dce-aabe-0893cfc7ac99}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">261032</property>
   <property name="kdenlive:file_hash">59c8dc1f7a07fc4e285d95eba62f901d</property>
@@ -5391,7 +5391,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">329</property>
-  <property name="kdenlive:control_uuid">{1ba3d7b5-5796-4c4e-b06e-d770042a01c9}</property>
+  <property name="kdenlive:control_uuid">{6b9558ae-a8c4-46db-8a4c-22a3a6dcea3a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">87328</property>
   <property name="kdenlive:file_hash">2167edb918c0059e9e0e134f3f1a14ca</property>
@@ -5414,7 +5414,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">330</property>
-  <property name="kdenlive:control_uuid">{436c5699-49d4-4ac8-81c4-85b8810927aa}</property>
+  <property name="kdenlive:control_uuid">{79a0744b-a547-4891-b1e0-e1d275e1bd98}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82666</property>
   <property name="kdenlive:file_hash">57bb0dc2852caba08645748a77bc994b</property>
@@ -5437,7 +5437,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">331</property>
-  <property name="kdenlive:control_uuid">{ba45070c-fc6f-4d51-a942-ecdd15b93534}</property>
+  <property name="kdenlive:control_uuid">{bb41fd65-3e6b-4a8b-95eb-5ab63af06ad7}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">64135</property>
   <property name="kdenlive:file_hash">431e4c7d702a18575c991838426920d1</property>
@@ -5460,7 +5460,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">332</property>
-  <property name="kdenlive:control_uuid">{f952f2a1-9b04-449d-9b2c-b3d3f7b14d6c}</property>
+  <property name="kdenlive:control_uuid">{a0bde1c9-d012-438d-bf35-e1e1a9453f97}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">73217</property>
   <property name="kdenlive:file_hash">db7e640656cca3f964a12faee55789c0</property>
@@ -5483,7 +5483,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">333</property>
-  <property name="kdenlive:control_uuid">{38360b1b-0723-4db4-8303-c6cfdef66f55}</property>
+  <property name="kdenlive:control_uuid">{31bfd1fd-e7ea-4ee1-800a-9c4b8cda5f3a}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">75065</property>
   <property name="kdenlive:file_hash">43b55a28fb4361fc27484eb654ddeedb</property>
@@ -5506,7 +5506,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">334</property>
-  <property name="kdenlive:control_uuid">{eaad9081-1ac1-4961-967e-33c34e439dd1}</property>
+  <property name="kdenlive:control_uuid">{7381edae-beef-469f-8108-a88f974dd5da}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">69058</property>
   <property name="kdenlive:file_hash">5709b8284b61ed705352de71c5ae0108</property>
@@ -5529,7 +5529,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">335</property>
-  <property name="kdenlive:control_uuid">{b5e8626b-3dd5-416f-8d89-943af9ae7d33}</property>
+  <property name="kdenlive:control_uuid">{788b8691-7e5a-4218-a95d-1968c2704919}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83933</property>
   <property name="kdenlive:file_hash">9eff6dcfd91da668868e5fc2df37cb06</property>
@@ -5552,7 +5552,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">336</property>
-  <property name="kdenlive:control_uuid">{4561013a-1d0b-468a-9bd6-0b36b4e189ef}</property>
+  <property name="kdenlive:control_uuid">{b990a865-375a-48d6-ad9a-7ef25189a41e}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81443</property>
   <property name="kdenlive:file_hash">517bdc7b803a79edd4727e4bf1b58502</property>
@@ -5575,7 +5575,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">337</property>
-  <property name="kdenlive:control_uuid">{80aaecfc-228e-445f-9ca6-09bd11efeb18}</property>
+  <property name="kdenlive:control_uuid">{0b1c1305-d02b-4c01-91b6-f6939e27adf4}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76705</property>
   <property name="kdenlive:file_hash">f473028a537769e6cc9ae14d422b3af7</property>
@@ -5598,7 +5598,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">338</property>
-  <property name="kdenlive:control_uuid">{f15a18e7-81d7-49a1-9d4d-47b7885be537}</property>
+  <property name="kdenlive:control_uuid">{fcfb0c99-6fdc-4ec6-9496-2772029f51fe}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78863</property>
   <property name="kdenlive:file_hash">7f6105ec3dc5cbce1aae5e517740d83b</property>
@@ -5621,7 +5621,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">339</property>
-  <property name="kdenlive:control_uuid">{5460e499-6155-4b99-b395-024159fa4d86}</property>
+  <property name="kdenlive:control_uuid">{f2502b57-1e1c-4ec4-88ed-b1bbbe38141d}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79827</property>
   <property name="kdenlive:file_hash">e86f64b5f42cca3a209aab05febc64fc</property>
@@ -5644,7 +5644,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">340</property>
-  <property name="kdenlive:control_uuid">{f5bf1acd-1268-4e97-ac60-46ebcd11dc3c}</property>
+  <property name="kdenlive:control_uuid">{536e1b58-2e00-4c4b-84a9-25dc3f0da469}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82384</property>
   <property name="kdenlive:file_hash">9a773c70506d2d6e2bf3cc98e6309d43</property>
@@ -5667,7 +5667,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">341</property>
-  <property name="kdenlive:control_uuid">{37ade805-87c2-4a40-b07a-3040dd2b6e07}</property>
+  <property name="kdenlive:control_uuid">{da5d78ec-9468-477d-97ac-84f8efd9e11b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81589</property>
   <property name="kdenlive:file_hash">3a904d1f00b7a41c4542f7f82b5b4ff4</property>
@@ -5690,7 +5690,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">342</property>
-  <property name="kdenlive:control_uuid">{8f8e77ef-a3e7-410c-99d6-4b56dd87f59f}</property>
+  <property name="kdenlive:control_uuid">{c6e6ba99-ddbc-4905-a47d-80a2f22e76ab}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77512</property>
   <property name="kdenlive:file_hash">8875c7eb58e1c8b81281f0613a517da3</property>
@@ -5713,7 +5713,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">343</property>
-  <property name="kdenlive:control_uuid">{75f8c1f6-6db3-44d0-afe1-d6d661052848}</property>
+  <property name="kdenlive:control_uuid">{fa49240a-3de4-415c-a6cc-2a3ec3240d66}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">68730</property>
   <property name="kdenlive:file_hash">061074c7c4ca0dafb670709fb6a16266</property>
@@ -5736,7 +5736,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">344</property>
-  <property name="kdenlive:control_uuid">{1cf5a019-624d-440f-b9a3-141c231adbfb}</property>
+  <property name="kdenlive:control_uuid">{273861f9-b002-495a-8af9-b0f5847906e7}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">75365</property>
   <property name="kdenlive:file_hash">bdff48c7460ca220fa0fb3a16ff547ea</property>
@@ -5759,7 +5759,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">345</property>
-  <property name="kdenlive:control_uuid">{93f51940-f08e-4211-821a-c5ce330bf72a}</property>
+  <property name="kdenlive:control_uuid">{9f441a93-f252-46d7-918c-7ae430317bc2}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">78640</property>
   <property name="kdenlive:file_hash">998c7f57312cdb0b2e4f45c3529799b4</property>
@@ -5782,7 +5782,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">346</property>
-  <property name="kdenlive:control_uuid">{4d6ae967-f5b2-4a77-af3b-c93e8618bed5}</property>
+  <property name="kdenlive:control_uuid">{cbee9b86-ba5a-4349-9789-bdfe41ccf1fd}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">71428</property>
   <property name="kdenlive:file_hash">a77121405fc1fa28a7fbcef427fdb720</property>
@@ -5805,7 +5805,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">347</property>
-  <property name="kdenlive:control_uuid">{2312f591-bfbb-45dc-b708-eea6b552bae4}</property>
+  <property name="kdenlive:control_uuid">{64473de8-8490-4f24-8621-e5d8ccf86bb9}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">76619</property>
   <property name="kdenlive:file_hash">723751b197d9da8e8683985a9c051774</property>
@@ -5828,7 +5828,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">348</property>
-  <property name="kdenlive:control_uuid">{c40e6443-51f0-4861-82de-a09fac436377}</property>
+  <property name="kdenlive:control_uuid">{08a4fa85-2b5e-42d3-ac64-5b5979dd0f50}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">86895</property>
   <property name="kdenlive:file_hash">e70333f120a5a542a35ccbb75b21b62b</property>
@@ -5851,7 +5851,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">349</property>
-  <property name="kdenlive:control_uuid">{52f03ef6-0c38-4adc-b09c-7ba2037f83d3}</property>
+  <property name="kdenlive:control_uuid">{b6730c52-8847-4eeb-9dcf-3153e719dd96}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">83283</property>
   <property name="kdenlive:file_hash">c006b25ad9aa1eccc85912ccdc517bc5</property>
@@ -5874,7 +5874,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">350</property>
-  <property name="kdenlive:control_uuid">{642d99b1-dc65-4674-9f8f-a072e835bee1}</property>
+  <property name="kdenlive:control_uuid">{c27c5aed-2d60-4480-97b3-e3303c8e27a2}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80026</property>
   <property name="kdenlive:file_hash">62b8492a3337bde8e6cd54bffe231912</property>
@@ -5897,7 +5897,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">351</property>
-  <property name="kdenlive:control_uuid">{865cae72-4675-4b8a-bcf6-918445c3ddcf}</property>
+  <property name="kdenlive:control_uuid">{a4aed80f-cb77-48a2-b619-db45dd986e9b}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">80845</property>
   <property name="kdenlive:file_hash">bf25d22172482c692d3cec13ecf44c80</property>
@@ -5920,7 +5920,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">352</property>
-  <property name="kdenlive:control_uuid">{44a9c4f9-4a59-4a61-81c6-3aca466d8017}</property>
+  <property name="kdenlive:control_uuid">{aabd31c1-0d78-43e0-8bd7-47ee4d737a9e}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">73908</property>
   <property name="kdenlive:file_hash">230145c9ddce7b195c78869ab2bb47fb</property>
@@ -5943,7 +5943,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">353</property>
-  <property name="kdenlive:control_uuid">{269fe7a6-c82c-47f7-b4f2-fd2b6af5abce}</property>
+  <property name="kdenlive:control_uuid">{9f6ab84d-740c-4265-8547-689ee1ce43c6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">75315</property>
   <property name="kdenlive:file_hash">ec0edd95a0bd8952955c6c8108655737</property>
@@ -5966,7 +5966,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">354</property>
-  <property name="kdenlive:control_uuid">{99c87962-3b8b-49d7-b8ca-3af9560c58c3}</property>
+  <property name="kdenlive:control_uuid">{b998146d-59bc-4231-94eb-d91624bcde7f}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">81214</property>
   <property name="kdenlive:file_hash">24622983f8efeb01b3ef674ca429e11e</property>
@@ -5989,7 +5989,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">355</property>
-  <property name="kdenlive:control_uuid">{4c60240d-7077-4bce-92c7-5a4c6178fcbd}</property>
+  <property name="kdenlive:control_uuid">{a876c8ca-9c7f-4b7e-898e-87b417294dea}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">79731</property>
   <property name="kdenlive:file_hash">59f0638f2fb471f24bff697b78ae737d</property>
@@ -6012,7 +6012,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">356</property>
-  <property name="kdenlive:control_uuid">{08742cef-66d1-477e-ae92-0bb462b20621}</property>
+  <property name="kdenlive:control_uuid">{daab2250-9451-42bb-a39c-e05b99685d33}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">77080</property>
   <property name="kdenlive:file_hash">e80dbb3e092883520f8d0090ef7c89ea</property>
@@ -6035,7 +6035,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">357</property>
-  <property name="kdenlive:control_uuid">{bffff3cd-6eec-4f32-bf66-880ae368d863}</property>
+  <property name="kdenlive:control_uuid">{338836cd-10e9-4a41-a9f0-37c95f16bb72}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">73880</property>
   <property name="kdenlive:file_hash">095464672daca40f85c08a660a4a68fb</property>
@@ -6058,7 +6058,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">358</property>
-  <property name="kdenlive:control_uuid">{0b118da2-2fe4-4c0b-83ce-442329e09c49}</property>
+  <property name="kdenlive:control_uuid">{b5558876-556c-4f0b-ab99-0956f4a11b9c}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">82546</property>
   <property name="kdenlive:file_hash">94ffe399b63ca1876862633eea22b4c3</property>
@@ -6081,7 +6081,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">359</property>
-  <property name="kdenlive:control_uuid">{ca58ab1f-e536-4f4a-aa0d-5a91e5279f2d}</property>
+  <property name="kdenlive:control_uuid">{4e852c88-5f04-459a-b5c3-ce794ec49913}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">134353</property>
   <property name="kdenlive:file_hash">2a3449c442487e533953c4784e046bca</property>
@@ -6104,7 +6104,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">360</property>
-  <property name="kdenlive:control_uuid">{37cd8f36-d7b0-477b-ba86-ae6b71e1283b}</property>
+  <property name="kdenlive:control_uuid">{3b07df82-489e-4a4a-beb7-00d79d7a75d8}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">65236</property>
   <property name="kdenlive:file_hash">143831b896aeeed2968684a3250d4d6b</property>
@@ -6127,7 +6127,7 @@
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
   <property name="kdenlive:id">361</property>
-  <property name="kdenlive:control_uuid">{59d0f052-64c8-4d3f-b131-ef2bf048cdbb}</property>
+  <property name="kdenlive:control_uuid">{385d469b-8fc8-4869-b3a4-660fefdafcc6}</property>
   <property name="kdenlive:clip_type">2</property>
   <property name="kdenlive:file_size">63764</property>
   <property name="kdenlive:file_hash">f563add7adad14940efbcef65a5f9c23</property>
@@ -6141,7 +6141,7 @@
   <entry in="00:00:00.000" out="00:00:05.958" producer="producer101">
    <property name="kdenlive:id">101</property>
   </entry>
-  <entry in="00:00:00.000" out="00:00:02.792" producer="producer102">
+  <entry in="00:00:00.000" out="00:00:06.958" producer="producer102">
    <property name="kdenlive:id">102</property>
   </entry>
   <entry in="00:00:00.000" out="00:00:04.250" producer="producer103">
@@ -6923,7 +6923,7 @@
   </entry>
  </playlist>
  <playlist id="playlist5"/>
- <tractor id="tractor2" in="00:00:00.000" out="00:47:47.250">
+ <tractor id="tractor2" in="00:00:00.000" out="00:47:51.417">
   <property name="kdenlive:trackheight">84</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
@@ -6943,7 +6943,7 @@
   <track hide="audio" producer="playlist6"/>
   <track hide="audio" producer="playlist7"/>
  </tractor>
- <tractor id="{b0cc2987-839e-4eb8-b892-8eacbbdec1c7}" in="00:00:00.000" out="00:47:47.250">
+ <tractor id="{b0cc2987-839e-4eb8-b892-8eacbbdec1c7}" in="00:00:00.000" out="00:47:51.417">
   <property name="kdenlive:uuid">{b0cc2987-839e-4eb8-b892-8eacbbdec1c7}</property>
   <property name="kdenlive:clipname">Sequence 1</property>
   <property name="kdenlive:sequenceproperties.hasAudio">1</property>
@@ -6952,7 +6952,7 @@
   <property name="kdenlive:sequenceproperties.tracksCount">4</property>
   <property name="kdenlive:sequenceproperties.documentuuid">{b0cc2987-839e-4eb8-b892-8eacbbdec1c7}</property>
   <property name="kdenlive:control_uuid">{b0cc2987-839e-4eb8-b892-8eacbbdec1c7}</property>
-  <property name="kdenlive:duration">00:47:47.292</property>
+  <property name="kdenlive:duration">00:47:51.458</property>
   <property name="kdenlive:maxduration">120</property>
   <property name="kdenlive:producer_type">17</property>
   <property name="kdenlive:id">3</property>
@@ -6967,7 +6967,7 @@
   <property name="kdenlive:sequenceproperties.verticalzoom">1</property>
   <property name="kdenlive:sequenceproperties.videoTarget">2</property>
   <property name="kdenlive:sequenceproperties.zonein">0</property>
-  <property name="kdenlive:sequenceproperties.zoneout">68815</property>
+  <property name="kdenlive:sequenceproperties.zoneout">68915</property>
   <property name="kdenlive:sequenceproperties.zoom">8</property>
   <property name="kdenlive:sequenceproperties.groups">[
 ]
@@ -6980,32 +6980,32 @@
     },
     {
         "comment": "Part Two \u00b7 The Takeoff and the Pact",
-        "pos": 12463,
+        "pos": 12563,
         "type": 0
     },
     {
         "comment": "Part Three \u00b7 The Mind",
-        "pos": 25303,
+        "pos": 25403,
         "type": 0
     },
     {
         "comment": "Part Four \u00b7 The Engine",
-        "pos": 37279,
+        "pos": 37379,
         "type": 0
     },
     {
         "comment": "Part Five \u00b7 The Hands",
-        "pos": 44815,
+        "pos": 44915,
         "type": 0
     },
     {
         "comment": "Part Six \u00b7 The Home",
-        "pos": 53455,
+        "pos": 53555,
         "type": 0
     },
     {
         "comment": "Ending",
-        "pos": 60511,
+        "pos": 60611,
         "type": 0
     }
 ]
@@ -8239,7 +8239,7 @@
   <entry in="00:00:00.000" out="00:00:00.000" producer="{b0cc2987-839e-4eb8-b892-8eacbbdec1c7}"/>
   <entry in="00:00:00.000" out="00:00:08.958" producer="producer100"/>
   <entry in="00:00:00.000" out="00:00:05.958" producer="producer101"/>
-  <entry in="00:00:00.000" out="00:00:02.792" producer="producer102"/>
+  <entry in="00:00:00.000" out="00:00:06.958" producer="producer102"/>
   <entry in="00:00:00.000" out="00:00:04.250" producer="producer103"/>
   <entry in="00:00:00.000" out="00:00:09.083" producer="producer104"/>
   <entry in="00:00:00.000" out="00:00:07.958" producer="producer105"/>
@@ -8501,8 +8501,8 @@
   <entry in="00:00:00.000" out="00:00:11.958" producer="producer361"/>
   <entry in="00:00:00.000" out="00:02:27.458" producer="chain9000"/>
  </playlist>
- <tractor id="tractor4" in="00:00:00.000" out="00:47:47.250">
+ <tractor id="tractor4" in="00:00:00.000" out="00:47:51.417">
   <property name="kdenlive:projectTractor">1</property>
-  <track in="00:00:00.000" out="00:47:47.250" producer="{b0cc2987-839e-4eb8-b892-8eacbbdec1c7}"/>
+  <track in="00:00:00.000" out="00:47:51.417" producer="{b0cc2987-839e-4eb8-b892-8eacbbdec1c7}"/>
  </tractor>
 </mlt>
