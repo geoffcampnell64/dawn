@@ -56,25 +56,78 @@ vo = json.load(open(ROOT / 'vo/P1/lines.json')) if (ROOT / 'vo/P1/lines.json').e
 script = {m.group(1): m.group(2) for m in (re.match(r'^(L\d+):\s*(.*)', l.strip()) for l in open(ROOT / 'script/parts/00_cold_open_and_part1.txt')) if m}
 dur = lambda f: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)]).decode())
 lead = sum(int(r['est_sec']) for r in rows if r['part'] == 'P1' and r['script_line'] == 'pre')  # Wells card + burst before the first word
-t, LINE = float(lead), {}
+# Minimum holds: an important picture gets the time it needs. When its words are shorter than its hold, silence is
+# added at the next natural pause in the voiceover (a breath between sentences, found with silencedetect), never mid-word.
+def min_hold(r):
+    d = r['description']
+    if r['shot_id'] in ('P1-002',): return 7.0                 # the film's opening image
+    if 'PERSON MOMENT' in d: return 12.0
+    if r['track'] == 'CODE-3D': return 8.0                    # the coin is slow motion
+    if 'HERO' in d: return 10.0
+    if r['track'] == 'ARCHIVE' or d.startswith('TITLE'): return 8.0
+    if r['track'] == 'CODE-TYPE': return 5.0
+    return 4.0
+def pauses(f):
+    out = subprocess.run(['ffmpeg', '-i', str(f), '-af', 'silencedetect=noise=-38dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    ends = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', out)]
+    return ends[:-1]  # the last one is the end of the file
+def sentence_pauses(text, d, ps):
+    # breaths that fall at the end of a sentence (or a semicolon): map each sentence end to time, keep the nearest pause
+    ends = [m.end() / len(text) * d for m in re.finditer(r'[.;?!](\s|$)', text)]
+    return sorted({min(ps, key=lambda p: abs(p - e)) for e in ends[:-1] if ps and min(abs(p - e) for p in ps) < 1.2})
+LINES = []
 for L in vo['lines']:
-    d = dur(ROOT / 'vo/P1' / L['file']); LINE[L['line']] = (t, d); L['start'] = round(t, 3); L['dur'] = round(d, 3); t += d + GAP
-VO_END = t
-def cue_time(r):
-    st, d = LINE[r['script_line']]; text = script[r['script_line']].lower(); cue = re.sub(r'[“”"…]', '', r['vo_cue']).lower().strip()
-    i = text.find(cue[:40]); return st + (d * i / max(1, len(text)) if i > 0 else 0)
-voiced = [i for i, r in enumerate(rows) if r['script_line'] in LINE]
-starts = {i: cue_time(rows[i]) for i in voiced}
+    f = ROOT / 'vo/P1' / L['file']; d = dur(f); ps = pauses(f)
+    LINES.append({'id': L['line'], 'file': f, 'dur': d, 'pauses': sentence_pauses(script[L['line']], d, ps), 'ins': {}})
+LIX = {l['id']: k for k, l in enumerate(LINES)}
+def film_time(k, rel):
+    """time on the film of a moment `rel` seconds into line k, with every inserted silence so far"""
+    t = float(lead)
+    for j in range(k):
+        t += LINES[j]['dur'] + GAP + sum(LINES[j]['ins'].values())
+    return t + rel + sum(e for pos, e in LINES[k]['ins'].items() if pos <= rel)
+def cue_rel(r):
+    L = LINES[LIX[r['script_line']]]; text = script[r['script_line']].lower(); cue = re.sub(r'[“”"…]', '', r['vo_cue']).lower().strip()
+    i = text.find(cue[:40]); rel = L['dur'] * i / max(1, len(text)) if i > 0 else 0.0
+    # snap to the pause just before the cue, so a cut lands on a breath rather than mid-word
+    prior = [p for p in L['pauses'] if p <= rel + 0.4]
+    return max(prior) if (prior and i > 0 and rel - max(prior) < 2.5) else rel
+voiced = [i for i, r in enumerate(rows) if r['script_line'] in LIX]
+cue = {i: (LIX[rows[i]['script_line']], cue_rel(rows[i])) for i in voiced}
+holds = []
+for k in range(len(voiced) - 1):
+    i, j = voiced[k], voiced[k + 1]
+    need = min_hold(rows[i]) - (film_time(*cue[j]) - film_time(*cue[i]))
+    if need <= 0.05: continue
+    lj, cj = cue[j]; li, ci = cue[i]
+    # where to add the silence: the first pause after shot i starts and at or before shot j's cue (same line as j),
+    # else the gap before line j
+    # 1) a sentence break after shot i starts and at or before shot j's cue; 2) the gap before line j;
+    # 3) otherwise hold the picture BEFORE shot i's words: silence at shot i's own cue (image first, then narration)
+    cands = [p for p in LINES[lj]['pauses'] if p <= cj + 1e-6 and (lj != li or p > ci + 1e-6)]
+    if cands: lk, pos = lj, min(cands)
+    elif lj != li: lk, pos = lj, 0.0
+    else: lk, pos = li, ci
+    LINES[lk]['ins'][pos] = LINES[lk]['ins'].get(pos, 0) + need
+    holds.append((rows[i]['shot_id'], round(need, 2)))
+starts = {i: film_time(*cue[i]) for i in voiced}
+VO_END = film_time(len(LINES) - 1, LINES[-1]['dur']) + GAP
 SECS = {}
 for k, i in enumerate(voiced):
     nxt = starts[voiced[k + 1]] if k + 1 < len(voiced) else VO_END
     SECS[rows[i]['shot_id']] = max(1.0, nxt - starts[i])
-if vo['lines']:  # one continuous draft track for Part One: silence, then each line at its start
-    parts, filt = [], []
-    for k, L in enumerate(vo['lines']):
-        parts += ['-i', str(ROOT / 'vo/P1' / L['file'])]; filt.append(f"[{k}:a]adelay={int(L['start'] * 1000)}|{int(L['start'] * 1000)}[a{k}]")
-    mix = ''.join(f'[a{k}]' for k in range(len(vo['lines']))) + f'amix=inputs={len(vo["lines"])}:normalize=0'
+for L, LL in zip(vo['lines'], LINES):
+    L['start'] = round(film_time(LIX[L['line']], 0), 3); L['dur'] = round(LL['dur'], 3); L['holds'] = {f'{p:.2f}': round(e, 2) for p, e in sorted(LL['ins'].items())}
+if vo['lines']:  # one continuous draft track: each line cut at its breaths, each piece placed at its film time
+    parts, filt, n = [], [], 0
+    for k, LL in enumerate(LINES):
+        cuts = sorted(p for p in LL['ins'] if p > 0); edges = [0.0] + cuts + [LL['dur'] + 0.5]
+        for a2, b2 in zip(edges, edges[1:]):
+            parts += ['-i', str(LL['file'])]; ms = int(film_time(k, a2) * 1000)
+            filt.append(f"[{n}:a]atrim={a2:.3f}:{b2:.3f},asetpts=PTS-STARTPTS,adelay={ms}|{ms}[a{n}]"); n += 1
+    mix = ''.join(f'[a{k}]' for k in range(n)) + f'amix=inputs={n}:normalize=0'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *parts, '-filter_complex', ';'.join(filt) + ';' + mix, '-ar', '48000', '-ac', '2', str(ROOT / 'vo/P1/P1_vo_draft.flac')], check=True)
+    print('holds added:', holds)
     json.dump(vo, open(ROOT / 'vo/P1/lines.json', 'w'), indent=1)
 kinds = {}
 for r in rows:

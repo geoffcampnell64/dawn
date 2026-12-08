@@ -7,36 +7,48 @@
    "line": "L1",
    "file": "L01.mp3",
    "credits": 412,
-   "start": 15.0,
-   "dur": 21.708
+   "start": 19.155,
+   "dur": 21.708,
+   "holds": {
+    "0.00": 4.15,
+    "17.82": 6.46
+   }
   },
   {
    "line": "L3",
    "file": "L03.mp3",
    "credits": 261,
-   "start": 37.708,
-   "dur": 15.804
+   "start": 51.436,
+   "dur": 15.804,
+   "holds": {
+    "0.00": 3.11
+   }
   },
   {
    "line": "L5",
    "file": "L05.mp3",
    "credits": 480,
-   "start": 54.512,
-   "dur": 29.388
+   "start": 69.983,
+   "dur": 29.388,
+   "holds": {
+    "0.00": 1.74
+   }
   },
   {
    "line": "L7",
    "file": "L07.mp3",
    "credits": 384,
-   "start": 84.9,
-   "dur": 24.111
+   "start": 100.371,
+   "dur": 24.111,
+   "holds": {}
   },
   {
    "line": "L9",
    "file": "L09.mp3",
    "credits": 368,
-   "start": 110.011,
-   "dur": 22.047
+   "start": 125.482,
+   "dur": 22.047,
+   "holds": {}
   }
  ]
 }
