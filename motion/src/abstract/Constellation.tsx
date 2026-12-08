@@ -1,156 +1,265 @@
 // P1-003 · L1 "doing more of its physical work" (cold open)
-// Track CODE-ABSTRACT · Look C (refs ROS3, ROS6, ROS10, DOG1) · neural constellation forming out of darkness
+// Track CODE-ABSTRACT · Look C (refs ROS1, ROS4, ROS7 "Neurones", ROS9, DOG1, DOG8)
+// v02: an alien intelligence growing out of darkness. Dendritic tendrils branch out from a few seeds,
+// the whole structure writhes and twists, cross-links rewire themselves, colour waves pass through it.
+// Palette stays on the cool side of the colour axis (cyan -> blue -> violet -> magenta), with rare gold sparks.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, FPS, H, W} from '../lib/theme';
 
-// deterministic RNG so every render is identical
+// ---- deterministic RNG --------------------------------------------------------
 const rng = (seed: number) => () => {
   seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
-const gauss = (r: () => number) => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math.PI * r());
+type V3 = [number, number, number];
+const norm = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+const randUnit = (r: () => number): V3 => { const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u); return [s * Math.cos(th), u, s * Math.sin(th)]; };
+const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
-type Node = {x: number; y: number; z: number; born: number; size: number; hot: boolean};
-type Edge = {a: number; b: number; born: number; phase: number; speed: number};
+// lineage hues (deg): cyan, electric blue, violet, magenta, teal-green, deep blue
+const HUES = [192, 222, 262, 300, 168, 238];
 
-const N = 1500;
-const K = 3; // neighbours per node
+type Node = {base: V3; parent: number; born: number; gen: number; lin: number; tip: boolean; spark: boolean};
+type Link = {a: number; b: number; on: number; off: number; speed: number; phase: number};
 
-const build = () => {
-  const r = rng(20261207);
-  // clusters on and inside a sphere, like the Spherism refs
-  const centers = Array.from({length: 9}, () => {
-    const u = r() * 2 - 1, th = r() * Math.PI * 2, rad = 0.35 + r() * 0.55;
-    const s = Math.sqrt(1 - u * u);
-    return {x: s * Math.cos(th) * rad, y: u * rad, z: s * Math.sin(th) * rad, spread: 0.07 + r() * 0.12};
-  });
+const MAX = 3600;
+const DURATION = 11;
+
+export const build = () => {
+  const r = rng(20261208);
   const nodes: Node[] = [];
-  for (let i = 0; i < N; i++) {
-    let x, y, z;
-    if (r() < 0.78) {
-      const c = centers[Math.floor(r() * centers.length)];
-      x = c.x + gauss(r) * c.spread; y = c.y + gauss(r) * c.spread; z = c.z + gauss(r) * c.spread;
-    } else {
-      const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u), rad = 0.98 + r() * 0.04;
-      x = s * Math.cos(th) * rad; y = u * rad; z = s * Math.sin(th) * rad; // shell
+  const dirs: V3[] = [];
+  const spins: V3[] = [];
+  // seeds: loose, off-centre, not on any sphere
+  const seeds = 6;
+  for (let i = 0; i < seeds; i++) {
+    const p = randUnit(r).map((c) => c * (0.08 + r() * 0.18)) as V3;
+    nodes.push({base: p, parent: -1, born: 0, gen: 0, lin: i, tip: false, spark: false});
+    dirs.push(norm(p));
+    spins.push(randUnit(r));
+  }
+  // grow breadth-first: tendrils persist in direction, curl around a per-lineage axis, and branch
+  for (let i = 0; i < nodes.length && nodes.length < MAX; i++) {
+    const n = nodes[i];
+    const d = dirs[i];
+    const dist = Math.hypot(...n.base);
+    const branchP = n.gen < 3 ? 0.55 : 0.022 * Math.exp(-dist * 0.6);
+    const contP = dist > 1.45 ? 0.5 : 0.996;
+    const kids = (r() < contP ? 1 : 0) + (r() < branchP ? 1 : 0) + (n.gen < 2 && r() < 0.5 ? 1 : 0);
+    for (let k = 0; k < kids && nodes.length < MAX; k++) {
+      const spin = spins[n.lin];
+      const curl = cross(d, spin);
+      const jitter = randUnit(r);
+      const bend = k === 0 ? 0.28 : 0.85; // branches peel away harder
+      const nd = norm([
+        d[0] + curl[0] * 0.18 + jitter[0] * bend,
+        d[1] + curl[1] * 0.18 + jitter[1] * bend,
+        d[2] + curl[2] * 0.18 + jitter[2] * bend,
+      ]);
+      const len = 0.022 + r() * 0.03;
+      const p: V3 = [n.base[0] + nd[0] * len, n.base[1] + nd[1] * len * 0.85, n.base[2] + nd[2] * len];
+      nodes.push({base: p, parent: i, born: n.born + 1, gen: n.gen + 1, lin: n.lin, tip: false, spark: r() < 0.012});
+      dirs.push(nd);
     }
-    const d = Math.hypot(x, y, z);
-    // birth spreads outward from the core, with jitter
-    const born = 0.4 + d * 5.2 + r() * 2.2;
-    nodes.push({x, y, z, born, size: 0.6 + Math.pow(r(), 6) * 3.2, hot: r() < 0.035});
   }
-  const edges: Edge[] = [];
-  for (let i = 0; i < N; i++) {
-    const near: [number, number][] = [];
-    for (let j = 0; j < N; j++) {
-      if (i === j) continue;
-      const a = nodes[i], b = nodes[j];
-      const d = (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2;
-      if (near.length < K) { near.push([d, j]); near.sort((p, q) => p[0] - q[0]); }
-      else if (d < near[K - 1][0]) { near[K - 1] = [d, j]; near.sort((p, q) => p[0] - q[0]); }
+  // tips = nodes with no children
+  const hasKid = new Uint8Array(nodes.length);
+  for (const n of nodes) if (n.parent >= 0) hasKid[n.parent] = 1;
+  nodes.forEach((n, i) => (n.tip = !hasKid[i]));
+  // birth times: rank order (parents always before children), growth that keeps accelerating
+  const N = nodes.length;
+  nodes.forEach((n, i) => (n.born = 0.6 + 8.6 * Math.pow(i / N, 0.75)));
+
+  // cross-links that switch on and off (the system rewiring itself)
+  const links: Link[] = [];
+  for (let k = 0; k < 900; k++) {
+    const a = Math.floor(r() * N);
+    let best = -1, bd = 1e9;
+    for (let c = 0; c < 50; c++) {
+      const b = Math.floor(r() * N);
+      if (b === a || nodes[b].lin === nodes[a].lin && r() < 0.7) continue;
+      const pa = nodes[a].base, pb = nodes[b].base;
+      const d = (pa[0] - pb[0]) ** 2 + (pa[1] - pb[1]) ** 2 + (pa[2] - pb[2]) ** 2;
+      if (d < bd && d > 0.01) { bd = d; best = b; }
     }
-    for (const [, j] of near) if (j > i || r() < 0.5)
-      edges.push({a: i, b: j, born: Math.max(nodes[i].born, nodes[j].born) + 0.3 + r() * 0.8, phase: r(), speed: 0.25 + r() * 0.6});
+    if (best < 0) continue;
+    const on = Math.max(nodes[a].born, nodes[best].born) + r() * 3;
+    links.push({a, b: best, on, off: on + 1.2 + r() * 3.5, speed: 0.4 + r() * 0.9, phase: r()});
   }
-  // a few long-range "streams" between clusters
-  for (let k = 0; k < 70; k++) {
-    const a = Math.floor(r() * N), b = Math.floor(r() * N);
-    edges.push({a, b, born: 4 + r() * 5, phase: r(), speed: 0.12 + r() * 0.2});
-  }
-  return {nodes, edges};
+  return {nodes, links};
 };
 
-const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+const sm = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+const hsla = (h: number, s: number, l: number, a: number) => `hsla(${h.toFixed(1)},${s}%,${l.toFixed(1)}%,${a.toFixed(3)})`;
 
 export const Constellation: React.FC = () => {
   const frame = useCurrentFrame();
   const ref = useRef<HTMLCanvasElement>(null);
-  const {nodes, edges} = useMemo(build, []);
+  const {nodes, links} = useMemo(build, []);
 
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
     const s = frame / FPS;
+    const N = nodes.length;
+
+    // background: near-black with faint coloured nebula for depth
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = C.ink;
     ctx.fillRect(0, 0, W, H);
+    const neb = (x: number, y: number, rad: number, col: string) => {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+      g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    };
+    const grow = sm(s / 7);
+    neb(W * (0.42 + 0.03 * Math.sin(s * 0.3)), H * 0.45, H * 0.9, `rgba(40,30,110,${0.35 * grow})`);
+    neb(W * (0.62 - 0.03 * Math.sin(s * 0.25)), H * 0.58, H * 0.7, `rgba(15,90,120,${0.3 * grow})`);
+    neb(W * 0.3, H * 0.7, H * 0.5, `rgba(110,20,110,${0.18 * grow})`);
 
-    // slow orbit + push-in
-    const yaw = 0.35 + s * 0.045, pitch = -0.22 + s * 0.006;
-    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const camDist = 3.1 - s * 0.03;
-    const scale = H * 1.05;
-    const proj = nodes.map((n) => {
-      const x1 = n.x * cy - n.z * sy, z1 = n.x * sy + n.z * cy;
-      const y2 = n.y * cp - z1 * sp, z2 = n.y * sp + z1 * cp;
-      const k = scale / (camDist + z2);
-      return {px: W * 0.5 + x1 * k, py: H * 0.52 + y2 * k, depth: z2, k};
-    });
-    const depthFade = (z: number) => 0.35 + 0.65 * smooth((1.2 - z) / 2.4);
-
-    // faint orbit ring (ROS refs)
-    ctx.globalCompositeOperation = 'lighter';
-    const ringO = 0.10 * smooth((s - 1.5) / 4);
-    if (ringO > 0) {
-      ctx.strokeStyle = `rgba(175,183,194,${ringO})`;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.ellipse(W * 0.5, H * 0.52, scale / camDist * 1.12, scale / camDist * 1.12 * 0.98, 0, 0, Math.PI * 2);
-      ctx.stroke();
+    // ---- live positions: grow-in from parent, then writhe in a flow field and twist ----
+    const pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const n = nodes[i];
+      const [bx, by, bz] = n.base;
+      const rad = Math.hypot(bx, by, bz);
+      // twist: outer parts rotate more, direction slowly reverses -> the shape keeps re-forming
+      const tw = 0.55 * rad * Math.sin(s * 0.33 + rad * 2.2);
+      const ct = Math.cos(tw), st = Math.sin(tw);
+      let x = bx * ct - bz * st, z = bx * st + bz * ct, y = by;
+      // organic flow field
+      const A = 0.09 * rad + 0.01;
+      x += A * Math.sin(y * 3.1 + s * 0.9 + n.lin);
+      y += A * Math.sin(z * 2.7 + s * 0.7) * 1.2;
+      z += A * Math.sin(x * 2.9 + s * 0.8 + 1.3);
+      // breathing
+      const br = 1 + 0.06 * Math.sin(s * 0.8 + n.lin * 1.7);
+      x *= br; y *= br; z *= br;
+      // grow out of the parent
+      const g = sm((s - n.born) / 0.45);
+      if (n.parent >= 0 && g < 1) {
+        const p = n.parent * 3;
+        x = pos[p] + (x - pos[p]) * g; y = pos[p + 1] + (y - pos[p + 1]) * g; z = pos[p + 2] + (z - pos[p + 2]) * g;
+      }
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
     }
 
-    // edges
-    for (const e of edges) {
-      const t = smooth((s - e.born) / 1.4);
-      if (t <= 0) continue;
-      const a = proj[e.a], b = proj[e.b];
-      const f = depthFade((a.depth + b.depth) / 2);
-      ctx.strokeStyle = `rgba(63,167,201,${0.22 * t * f})`;
+    // ---- camera: slow orbit, push-in, gentle drift ----
+    const yaw = 0.4 + s * 0.07, pitch = -0.25 + 0.08 * Math.sin(s * 0.2);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const camDist = 3.4 - s * 0.09;
+    const scale = H * 1.25;
+    const ox = W * (0.5 + 0.02 * Math.sin(s * 0.15)), oy = H * 0.5;
+    const px = new Float32Array(N), py = new Float32Array(N), pz = new Float32Array(N), pk = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+      const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      const k = scale / (camDist + z2);
+      px[i] = ox + x1 * k; py[i] = oy + y2 * k; pz[i] = z2; pk[i] = k / scale;
+    }
+    const depthF = (z: number) => 0.3 + 0.7 * sm((1.6 - z) / 3.2);
+
+    // colour: lineage hue drifting over time and along generations; a few waves of light run outward
+    const hueOf = (i: number) => {
+      const n = nodes[i];
+      return HUES[n.lin] + 38 * Math.sin(s * 0.42 + n.lin * 1.9 + n.gen * 0.045) + n.gen * 0.35;
+    };
+    const maxGen = 95;
+    const wave = (gen: number) => {
+      let w = 0;
+      for (let k = 0; k < 3; k++) {
+        const front = ((s * 22 + k * 47) % (maxGen + 30)) - 15;
+        w += Math.exp(-((gen - front) ** 2) / 30);
+      }
+      return w;
+    };
+
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+
+    // ---- tendrils (tree edges) ----
+    for (let i = 0; i < N; i++) {
+      const n = nodes[i];
+      if (n.parent < 0 || s < n.born) continue;
+      const p = n.parent;
+      const f = depthF((pz[i] + pz[p]) / 2);
+      const w = wave(n.gen);
+      const h = hueOf(i);
+      const width = (0.7 + 3.2 * Math.exp(-n.gen / 18)) * pk[i] * 3.3;
+      ctx.strokeStyle = hsla(h, 90, 52 + 22 * w, (0.38 + 0.5 * w) * f);
+      ctx.lineWidth = width * (1 + 0.6 * w);
+      ctx.beginPath(); ctx.moveTo(px[p], py[p]); ctx.lineTo(px[i], py[i]); ctx.stroke();
+    }
+
+    // ---- rewiring cross-links with travelling sparks ----
+    for (const L of links) {
+      const life = sm((s - L.on) / 0.6) * (1 - sm((s - L.off) / 0.8));
+      if (life <= 0.001) continue;
+      const a = L.a, b = L.b;
+      const f = depthF((pz[a] + pz[b]) / 2);
+      const h = (hueOf(a) + hueOf(b)) / 2;
+      const grow = sm((s - L.on) / 0.6);
+      const ex = px[a] + (px[b] - px[a]) * grow, ey = py[a] + (py[b] - py[a]) * grow;
+      // slight curve through a midpoint pushed sideways: more organic than a straight wire
+      const mx = (px[a] + ex) / 2 + (ey - py[a]) * 0.12, my = (py[a] + ey) / 2 - (ex - px[a]) * 0.12;
+      ctx.strokeStyle = hsla(h + 20, 85, 65, 0.16 * life * f);
       ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      ctx.moveTo(a.px, a.py);
-      ctx.lineTo(a.px + (b.px - a.px) * t, a.py + (b.py - a.py) * t);
-      ctx.stroke();
-      // a pulse of light travelling the edge
-      if (t >= 1) {
-        const p = (e.phase + s * e.speed) % 1;
-        const x = a.px + (b.px - a.px) * p, y = a.py + (b.py - a.py) * p;
-        ctx.fillStyle = `rgba(143,227,255,${0.55 * f})`;
-        ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(px[a], py[a]); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
+      const q = (L.phase + s * L.speed) % 1;
+      const qx = (1 - q) * (1 - q) * px[a] + 2 * (1 - q) * q * mx + q * q * ex;
+      const qy = (1 - q) * (1 - q) * py[a] + 2 * (1 - q) * q * my + q * q * ey;
+      ctx.fillStyle = hsla(h + 20, 100, 80, 0.7 * life * f);
+      ctx.beginPath(); ctx.arc(qx, qy, 1.8, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // ---- nodes: growing tips flare, branch points and sparks glow ----
+    for (let i = 0; i < N; i++) {
+      const n = nodes[i];
+      const age = s - n.born;
+      if (age < 0) continue;
+      const f = depthF(pz[i]);
+      const h = hueOf(i);
+      const fresh = Math.exp(-age / 0.5); // the growing front is bright
+      const w = wave(n.gen);
+      const rad = pk[i] * 3.3;
+      const glowR = (n.tip ? 7 : 3.2) * rad * (1 + 2.2 * fresh + w);
+      const alpha = (n.tip ? 0.5 : 0.18) * f + 0.6 * fresh * f;
+      if (alpha > 0.02 && (n.tip || fresh > 0.05 || w > 0.3 || n.spark)) {
+        const col = n.spark ? '232,166,74' : null; // rare gold sparks
+        const g = ctx.createRadialGradient(px[i], py[i], 0, px[i], py[i], glowR * (n.spark ? 2.2 : 1));
+        g.addColorStop(0, col ? `rgba(${col},${0.7 * f})` : hsla(h, 95, 68, alpha));
+        g.addColorStop(1, col ? `rgba(${col},0)` : hsla(h, 95, 50, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(px[i], py[i], glowR * (n.spark ? 2.2 : 1), 0, Math.PI * 2); ctx.fill();
+      }
+      if (n.tip || fresh > 0.2) {
+        ctx.fillStyle = hsla(h, 60, 92, Math.min(1, (0.55 + fresh) * f));
+        ctx.beginPath(); ctx.arc(px[i], py[i], Math.max(0.9, rad * (n.tip ? 1.5 : 1)), 0, Math.PI * 2); ctx.fill();
       }
     }
 
-    // nodes (glow + core)
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i], q = proj[i];
-      const t = smooth((s - n.born) / 1.1);
-      if (t <= 0) continue;
-      const flick = 0.85 + 0.15 * Math.sin(s * 2.1 + i * 1.7);
-      const f = depthFade(q.depth) * t * flick;
-      const r = n.size * (q.k / scale) * 3.2;
-      const glow = n.hot ? '143,227,255' : '63,167,201';
-      const g = ctx.createRadialGradient(q.px, q.py, 0, q.px, q.py, r * 6);
-      g.addColorStop(0, `rgba(${glow},${0.35 * f})`);
-      g.addColorStop(1, `rgba(${glow},0)`);
+    // seeds: hot cores
+    for (let i = 0; i < 6; i++) {
+      const r = 60 * pk[i] * 3.3 * (1 + 0.15 * Math.sin(s * 1.3 + i));
+      const g = ctx.createRadialGradient(px[i], py[i], 0, px[i], py[i], r);
+      g.addColorStop(0, hsla(hueOf(i), 80, 85, 0.5 * sm(s / 1.5)));
+      g.addColorStop(1, hsla(hueOf(i), 90, 50, 0));
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(q.px, q.py, r * 6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = n.hot ? `rgba(242,242,238,${f})` : `rgba(175,183,194,${0.85 * f})`;
-      ctx.beginPath(); ctx.arc(q.px, q.py, Math.max(0.8, r), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px[i], py[i], r, 0, Math.PI * 2); ctx.fill();
     }
 
-    // vignette back to black
+    // vignette + fade up from darkness
     ctx.globalCompositeOperation = 'source-over';
-    const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.05);
+    const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 1.1);
     v.addColorStop(0, 'rgba(11,13,18,0)');
-    v.addColorStop(1, 'rgba(11,13,18,0.85)');
-    ctx.fillStyle = v;
-    ctx.fillRect(0, 0, W, H);
-    // fade up from darkness
-    const up = smooth(s / 1.5);
+    v.addColorStop(1, 'rgba(11,13,18,0.9)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    const up = sm(s / 1.2);
     if (up < 1) { ctx.fillStyle = `rgba(11,13,18,${1 - up})`; ctx.fillRect(0, 0, W, H); }
-  }, [frame, nodes, edges]);
+  }, [frame, nodes, links]);
 
   return (
     <AbsoluteFill style={{backgroundColor: C.ink}}>
@@ -158,3 +267,5 @@ export const Constellation: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const CONSTELLATION_SEC = DURATION;
