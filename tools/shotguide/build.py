@@ -16,8 +16,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 import data as D  # noqa: E402
 
 TRACKS = ['CODE-CHART', 'CODE-ABSTRACT', 'CODE-TYPE', 'BLENDER', 'HF-STILL', 'HF-VIDEO', 'ARCHIVE']
-LOOK_COL = {'A': '#6F8FB3', 'B': '#D5DCE3', 'C': '#A9C4F0', 'D': '#E0592A', 'E': '#E8A64A', 'F': '#2FA39A', 'spine': '#E9E7E2', 'TYPE': '#8C8680'}
-LOOK_NAME = {'A': 'A Stark orbit', 'B': 'B Glass machine', 'C': 'C Network', 'D': 'D Heat field', 'E': 'E Golden-hour industry', 'F': 'F Micro world', 'spine': 'Cube studio', 'TYPE': 'Type'}
+LOOK_COL = {'A': '#5E666E', 'B': '#B3BAC1', 'C': '#111110', 'D': 'ink', 'E': '#9A9184', 'F': '#B89BD8', 'spine': '#FFFFFF', 'TYPE': 'ink'}
+LOOK_NAME = {'A': 'A Orbit (photo)', 'B': 'B Glass machine', 'C': 'C Network', 'D': 'D Print chart', 'E': 'E Working world (photo)', 'F': 'F Micro world', 'spine': 'Cube studio', 'TYPE': 'Type (print)'}
+PART_INK = {k: (c if c.startswith('#') else '#111110') for k, c, _, _ in D.INKS}
+def look_col(s):
+    c = LOOK_COL[s['look']]
+    return PART_INK[s['part']] if c == 'ink' else c
 
 shots = [dict(zip(['id', 'line', 'cue', 'sec', 'track', 'look', 'desc', 'cam', 'refs', 'data'], s)) for s in D.S]
 ids = [s['id'] for s in shots]
@@ -50,9 +54,11 @@ heroes = [s['id'] for s in shots if s['desc'].startswith('HERO')]
 md = ['# Shot guide (whole film)', '',
       f'Generated from `tools/shotguide/data.py` by `build.py`. **{len(shots)} shots · {total/60:.0f} min · {code/len(shots):.0%} made in code.** '
       'The shot list for every Part is `shots/film_shots.csv`; it supersedes `shots/part1_shots.csv` (Part One IDs kept).', '',
-      '## The idea: one long sunrise', '',
-      'The film runs from night to day. Each Part has a time of day and the grade follows it: night (cold open), pre-dawn (Part One), '
-      'deepest dark (Part Two), first light (Mind), sunrise (Engine), golden morning (Hands), noon heat (Home), the next dawn (Ending).', '',
+      '## The idea: the world is photographed, the future is printed', '',
+      'Photographs are true colour and lit by the hour of the story, night to the next dawn. Everything made in code is print: bone paper or true black, '
+      'black ink and one flat spot ink per Part. Nothing glows; things arrive on a frame and snap. No colour means human or machine.', '',
+      '## Inks', '', '| Part | Ink | Hex | Refs |', '|---|---|---|---|'] + [f'| {k} | {n} | {c if c.startswith("#") else "spectrum"} | {r} |' for k, c, n, r in D.INKS] + [
+      '', '## Influences', '', '| Source | Who / where | What we take |', '|---|---|---|'] + [f'| {a} | {b} | {c} |' for a, b, c in D.INFLUENCES] + ['',
       '## Rules', '']
 for t, d in D.RULES:
     md.append(f'- **{t}.** {d}')
@@ -92,16 +98,15 @@ for r in used_refs:
     im.thumbnail((480, 360))
     im.save(site / 'img' / f'ref_{r}.jpg', quality=84)
 FRAMES = [
-    ('P1-003_CODE-ABSTRACT_v03_frame.png', 'P1-003', 'P1-003 · the network forming (v03)'),
-    ('P1-015a_CODE-ABSTRACT_v01_frame.png', 'P1-015a', 'P1-015a · pulling out to the grid of networks'),
-    ('P1-027_CODE-CHART_v03_frame.png', 'P1-027', 'P1-027 · thinking crossover, heat curtain (v03)'),
-    ('P1-027_CODE-CHART_v03_end.png', 'P1-027', 'P1-027 · after the zoom-out'),
-    ('P1-019.png', 'type', 'P1-019 · title over the code-drawn limb'),
-    ('TYPE-part3.png', 'type', 'Part card with the Gap Ruler'),
-    ('TYPE-number.png', 'type', 'P1-029a · number card'),
-    ('P1-001.png', 'type', 'P1-001 · Wells, the Archive voice'),
-    ('TYPE-part6.png', 'type', 'Part Six card, heat field'),
-    ('P7-HALDANE.png', 'type', 'P7-029 · Haldane over the full sunrise'),
+    ('P1-003_CODE-ABSTRACT_v04_frame.png', 'P1-003', 'P1-003 v04 · the network searching: lines grow, die and re-route; found paths snap bold'),
+    ('TYPE-part3_v02.png', 'type', 'Part card v02 · paper, spot ink, Gap Ruler v2'),
+    ('TYPE-number_v02.png', 'type', 'Number card v02 · sizes true to the ratio (108,000 vs 9.2)'),
+    ('TYPE-part5_v02.png', 'type', 'Part Five card · fluoro pink'),
+    ('P1-019_v02.png', 'type', 'P1-019 v02 · title; real NASA plate goes behind (stand-in shown)'),
+    ('TYPE-part1_v02.png', 'type', 'Part One card · vermilion'),
+    ('P1-015a_CODE-ABSTRACT_v01_frame.png', 'P1-015a', 'P1-015a · pulling out to the grid of networks (v03 network; to update)'),
+    ('P1-001.png', 'type', 'P1-001 · Wells, the Archive voice (to restyle: no glow line)'),
+    ('P1-027_CODE-CHART_v03_frame.png', 'P1-027', 'P1-027 v03 · retired look: v04 moves to paper'),
 ]
 frames = []
 for fn, folder, cap in FRAMES:
@@ -118,7 +123,7 @@ part_meta = {p['key']: p for p in D.PARTS}
 band = []
 t = 0
 for s in shots:
-    band.append({'id': s['id'], 't': t, 'd': s['sec'], 'c': LOOK_COL[s['look']], 'sun': part_meta[s['part']]['sun'],
+    band.append({'id': s['id'], 't': t, 'd': s['sec'], 'c': look_col(s), 'sun': part_meta[s['part']]['sun'],
                  'p': s['part'], 'person': s['id'] in persons, 'hero': s['id'] in heroes,
                  'k': s['track'], 'l': LOOK_NAME[s['look']], 'x': s['desc'], 'q': s['cue']})
     t += s['sec']
@@ -136,7 +141,7 @@ for p in D.PARTS:
 def shot_rows(ss):
     return ''.join(
         f"<tr><td class=id>{e(s['id'])}</td><td>{e(s['line'])}</td><td class=cue>{e(s['cue'])}</td><td class=n>{s['sec']}</td>"
-        f"<td><span class=trk data-t=\"{e(s['track'])}\">{e(s['track'])}</span></td><td><i class=sw style=\"background:{LOOK_COL[s['look']]}\"></i>{e(s['look'])}</td>"
+        f"<td><span class=trk data-t=\"{e(s['track'])}\">{e(s['track'])}</span></td><td><i class=sw style=\"background:{look_col(s)}\"></i>{e(s['look'])}</td>"
         f"<td class=desc>{e(s['desc'])}</td><td>{e(s['cam'])}</td><td>{e(s['refs'])}</td><td>{e(s['data'])}</td></tr>" for s in ss)
 
 parts_html = []
@@ -149,7 +154,7 @@ for i, p in enumerate(D.PARTS):
     refs = ''.join(f'<figure><img src="img/ref_{r}.jpg" alt="Reference {e(r)}" loading="lazy"><figcaption>{e(r)}</figcaption></figure>' for r in p['refs'])
     sigs = ''.join(f"<li><b>{e(s['id'])}</b> {e(s['desc'])}</li>" for s in sig)
     parts_html.append(f'''
-<section class="band part" id="{p['key'].lower()}" style="--sun:{p['sun']}">
+<section class="band part" id="{p['key'].lower()}" style="--pink:{dict((k, c) for k, c, _, _ in D.INKS)[p['key']]}">
   <div class="ph">
     <div>
       <p class="lines">{e(p['lines'])} · {e(p['hour'])}</p>
@@ -204,6 +209,8 @@ page = (tpl
         .replace('%%TRACKHEAD%%', ''.join(f'<th class=n>{e(t)}</th>' for t in TRACKS))
         .replace('%%PARTNAV%%', ''.join(f'<a href="#{p["key"].lower()}">{e(p["title"] or "Ending")}</a>' for p in D.PARTS))
         .replace('%%PARTSHTML%%', ''.join(parts_html))
+        .replace('%%INKS%%', ''.join(f'<div class=inkc><i style="background:{c}"></i><b>{e(n)}</b><span>{e(k.replace("P7", "Ending").replace("P", "Part "))} · {e(r)}</span></div>' for k, c, n, r in D.INKS))
+        .replace('%%INFL%%', ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b_)}</td><td>{e(c)}</td></tr>' for a, b_, c in D.INFLUENCES))
         .replace('%%DECISIONS%%', ''.join(f'<li>{e(d)}</li>' for d in D.DECISIONS)))
 assert '%%' not in page, re.findall('%%[A-Z]+%%', page)
 (site / 'index.html').write_text(page)

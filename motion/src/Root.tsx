@@ -7,7 +7,9 @@ import {ThinkingCrossoverV3} from './charts/ThinkingCrossoverV3';
 import {Constellation} from './abstract/Constellation';
 import {Organism} from './abstract/Organism';
 import {NetworkGrid} from './abstract/NetworkGrid';
+import {Neural} from './abstract/Neural';
 import {TypeFrames} from './type/TypeFrames';
+import {PrintFrames} from './type/PrintFrames';
 
 export const Root: React.FC = () => (
   <>
@@ -15,13 +17,17 @@ export const Root: React.FC = () => (
     <Composition id="P1-027" component={ThinkingCrossoverV3} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-027-v01" component={ThinkingCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{bg: 'black' as const}} />
     <Composition id="P1-027-v02" component={ThinkingCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{bg: 'heat' as const}} />
-    <Composition id="P1-003" component={Constellation} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-003" component={Neural} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-003-v03" component={Constellation} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-003-v02" component={Organism} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-015a" component={NetworkGrid} durationInFrames={15 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-001" component={TypeFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'wells' as const}} />
-    <Composition id="P1-019" component={TypeFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'title' as const}} />
-    <Composition id="TYPE-part" component={TypeFrames} durationInFrames={6 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'part' as const, part: 3}} />
-    <Composition id="TYPE-number" component={TypeFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'number' as const}} />
+    <Composition id="P1-019" component={PrintFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'title' as const}} />
+    <Composition id="P1-019-v01" component={TypeFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'title' as const}} />
+    <Composition id="TYPE-part" component={PrintFrames} durationInFrames={6 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'part' as const, part: 3}} />
+    <Composition id="TYPE-part-v01" component={TypeFrames} durationInFrames={6 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'part' as const, part: 3}} />
+    <Composition id="TYPE-number" component={PrintFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'number' as const}} />
+    <Composition id="TYPE-number-v01" component={TypeFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'number' as const}} />
     <Composition id="P7-HALDANE" component={TypeFrames} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'haldane' as const}} />
   </>
 );
