@@ -54,9 +54,9 @@ A glass-and-aluminium gripper suspended in a black void, one hard key from scree
 
 ### P1-004 · 10s · CODE-3D · “around a coin flip”
 
-THE COIN (three.js, v01 rendered): brushed steel, milled edge, beaded rim. Heads, polished: the sun rising over ploughed fields, small figures walking toward it, legend THE VERSION THAT GOES WELL. Tails, matte: the network eclipsing that sun over cracked empty ground, THE VERSION THAT DOES NOT. One raking key from screen right, no flares; turning end over end in slow motion.
+THE COIN (three.js): brushed steel, milled edge, beaded rim. Heads: an open hand holding a small sphere of light; the sphere is mirror-polished, so it is the brightest point on the coin and reads as light. Tails: a real human skull, embossed from a photograph (frontal, depth-mapped), matte. Legends on the rim TBC. One raking key from screen right, no flares; turning end over end in slow motion.
 
-- **Frame:** The coin dead centre in black space, about 40% of frame height, 85 mm. A thin scatter of single-pixel stars far behind.
+- **Frame:** The coin dead centre in black space, about 40% of frame height, 85 mm. A thin scatter of single-pixel stars far behind. Heads: an open hand holding a mirror-polished ball of light. Tails: a real skull, embossed from a photograph.
 - **Move:** Turns end over end, slowly, as if in slow motion: one full turn in 10 s. Faces pass the camera; the edge passes the key. A slight wobble so it never feels mechanical.
 - **Light:** One hard white key from screen right, a top rake and a faint back rim. Steel. No flare, no bloom. Black stays black.
 - **On screen:** None.
@@ -194,13 +194,13 @@ One week as a small block; a second block stretches ×10 (speed), then ×4 (neve
 
 ### P1-015a · 15s · CODE-ABSTRACT · “hire as many copies as your chips can run”
 
-Hold on one mind, then pull out in steps to hundreds of minds in depth, every one different (own seed, cluster count, ink order, spin; MINDS test v01). Hairline links flicker between neighbours.
+THE DEEP NETWORK. Start inside one mind (Void, MINDS v01 style). The camera pulls back, and keeps pulling back, in hard steps: the mind becomes one of a team, the team one knot in a lattice of minds, until a deep network fills every direction: above, below and behind the camera, layers receding into black like a city seen at night from inside. Every mind its own seed; distant ones simplified to a few points but never copied. Links between minds are the only structure; a bold relay path crosses the whole volume once. 15 s. Real 3D (three.js point cloud, depth fog to black, no glow).
 
-- **Frame:** Black. One mind centre frame.
-- **Move:** Hold 4 s, then pull out in stepped jumps to reveal hundreds of minds in depth. Every one is different: its own seed, cluster count, ink order and spin. None is a copy. Hairline links flicker between neighbours.
-- **Light:** Void inks on true black. Distant minds shrink to points but keep their own colour mix.
+- **Frame:** Start inside one mind: its clusters fill the frame edge to edge, the camera among the neurons, 35 mm equivalent.
+- **Move:** Hold 3 s, then pull back in hard steps (each a 4-frame snap, a beat apart): the mind becomes one of a team, the team one knot in a lattice, and the lattice a deep network that fills every direction, above, below and behind us, layers receding to black. Every mind is its own seed; distant ones are drawn as a few points but never copied. In the last 3 s one bold relay path crosses the whole volume.
+- **Light:** Void: true black, flat stark inks, depth fades each mind toward black (fog to black, never to grey). No glow.
 - **On screen:** None.
-- **Cut & sound:** A layered click texture that thickens with every step out.
+- **Cut & sound:** Each step out adds a layer to the click texture until it becomes a dense hiss; the relay path is one clean tone. Cut on the tone.
 
 ### P1-016 · 13s · CODE-ABSTRACT · “Each generation then improves the next”
 
@@ -374,13 +374,13 @@ One mind finds a new path; in a wave across the field every other mind takes it 
 
 ### P1-031 · 14s · CODE-ABSTRACT · “millions of them can work on one problem”
 
-Millions of grid instances lean toward a single point; their links converge.
+Continues from the P1-015a volume: millions of minds in every direction lean toward a single point ahead of the camera; their links converge into one dense knot of lines. Push in.
 
-- **Frame:** Wide field of minds.
-- **Move:** Every mind leans toward one point at centre; their links converge there in steps until one bright knot of lines remains.
-- **Light:** Void: true black, flat stark inks, no glow, no blur.
+- **Frame:** Inside the P1-015a volume, minds in every direction.
+- **Move:** Push forward; every mind leans toward one point ahead of camera and their links converge, step by step, into one dense knot of lines at the centre.
+- **Light:** Void inks; the knot is the only dense, bright place in the frame.
 - **On screen:** None.
-- **Cut & sound:** Building clicks resolving into one sustained tone.
+- **Cut & sound:** Clicks gathering into one sustained tone.
 
 ### P1-032 · 12s · HF-STILL · “Physical work runs on a slower clock”
 
@@ -2574,13 +2574,13 @@ BURST: THE CLOSE. Every circle of the film in reverse order, slowing from 4 fram
 
 ### P7-028 · 16s · CODE-3D · “the coin is still in the air”
 
-THE COIN over the NASA limb from the title (iss061e123823): title plate and coin in one frame, still turning. Held.
+THE COIN, still turning, the last time we see it. The camera does not follow it: it pans slowly up and away (tilt + drift, 16 s) off the coin into open space, the coin sliding out of the bottom of frame mid-turn, until the frame holds only black space above the NASA limb (iss061e123823). The film's title lands there in Archivo wide light, as in P1-019. We never see the coin land.
 
-- **Frame:** THE COIN over the NASA limb from the title.
-- **Move:** Still turning. Held 16 s.
-- **Light:** Real plate below; the coin's hard key from the right.
-- **On screen:** None.
-- **Cut & sound:** The coin ring, held.
+- **Frame:** THE COIN centre frame, turning, over the NASA limb (iss061e123823) low in frame.
+- **Move:** Hold 4 s on the coin mid-turn. Then the camera tilts up and drifts away from it, slowly, over 12 s: the coin slides out of the bottom of frame still turning, and the frame settles on black space above the limb. At 13 s the title lands in the space. The coin is never seen to land.
+- **Light:** The coin's hard key from the right; the real plate below; black space above, no stars added, no flare.
+- **On screen:** THE DAWN OF THE SUPERINTELLIGENCE ERA, Archivo wide light, tracked, as in P1-019.
+- **Cut & sound:** The coin ring, unresolved, fades under the final chord, which lands with the title. Hold, then cut to the Haldane card.
 
 ### P7-029 · 10s · CODE-TYPE · “(card)”
 
