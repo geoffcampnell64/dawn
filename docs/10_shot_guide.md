@@ -1,53 +1,53 @@
 # Shot guide (whole film)
 
-Generated from `tools/shotguide/data.py` by `build.py`. **257 shots · 48 min · 56% made in code.** The shot list for every Part is `shots/film_shots.csv`; it supersedes `shots/part1_shots.csv` (Part One IDs kept).
+Generated from `tools/shotguide/data.py` by `build.py`. **260 shots · 48 min · 57% made in code.** The shot list for every Part is `shots/film_shots.csv`; it supersedes `shots/part1_shots.csv` (Part One IDs kept).
 
-## The idea: the world is photographed, the future is printed
+## The idea: one long sunrise, told in heat
 
-Photographs are true colour and lit by the hour of the story, night to the next dawn. Everything made in code is print: bone paper or true black, black ink and one flat spot ink per Part. Nothing glows; things arrive on a frame and snap. No colour means human or machine.
+Photographs show the real hour, from night to the next dawn. Graphics show it as heat on the Terra surface (ref DOG11): a dusty brown-black ground, cool indigo bodies and burning edges. On every Part card the Earth rises higher and its limb burns wider. Heat means change; no colour means human or machine.
 
-## Inks
+## Surfaces
 
-| Part | Ink | Hex | Refs |
-|---|---|---|---|
-| P1 | Signal vermilion | #FF3D1F | DOG5, DOG9 |
-| P2 | Ultraviolet | #6A3BFF | DOG3, DOG10 |
-| P3 | Acid chartreuse | #D4F000 | ROS2, DOG13 |
-| P4 | Hull green | #0B7A4B | I14, I27 |
-| P5 | Fluoro pink | #FF4F9A | ROS9, DOG10 |
-| P6 | Ochre | #F2B705 | DOG13 |
-| P7 | Black, then the spectrum | spectrum | DOG7 |
+| Surface | Source | Use |
+|---|---|---|
+| Terra | Master surface, ref DOG11 | Charts, numbers, Part cards, heat over photographs. Dusty ground, cool body, burning edge. |
+| Void | True black, refs ROS1–ROS11 | The network, space, the coin. |
+| Spectral | Light ground, refs DOG7, DOG10, DOG13 | Discovery in Part Three; the good future in the Ending. Black type. |
+| Print | Bone paper, black ink, one crimson | The archival record only: the Pact, laws, inventories, sources. |
+
+## Terra palette (sampled from the heat refs)
+
+See `theme/palette_heat.json` (50 colours). Terra ramp: #33261F, #49231B, #67261C, #8C2A1D, #AF2D1D, #D03A1F, #D15C29, #C17B42, #A8895C, #88886F, #697D7C, #576779, #545B86, #4D4F7B, #454964.
 
 ## Influences
 
 | Source | Who / where | What we take |
 |---|---|---|
-| Swiss International Style | Müller-Brockmann, Ruder | The grid, flush-left setting, type as the structure of the frame. |
-| Risograph and screen print | two-ink zines and posters | Flat spot inks, overprint, paper tooth, the odd misregistration. Depth without glow. |
-| Editorial magazine graphics | refs DOG10, DOG13 | Giant numbers, flat colour fields, unexpected ink pairings, charts on paper. |
-| Ryoji Ikeda | data installations | Black, precise, stepped, locked to sound. The model for the network sequences and the data floods. |
-| 1960s title design | Saul Bass and peers | Hard cuts, flat shapes, one idea per few frames. |
-| Survey and engineering drawings | Ordnance Survey sheets, print crop marks | Hairline leaders, registration targets, mono labels: how data sits on the world. |
-| Spherism and Neurones | refs ROS1–ROS11 | The network: dense multi-ink clusters on black, hairline links. |
+| Heat-field design | refs DOG3, DOG4, DOG5, DOG6, DOG9, DOG11, DOG12 | The heat as the image, filling the frame; cool bodies with burning edges; dusty grounds. |
+| Editorial spectral pages | refs DOG7, DOG10, DOG13 | Light grounds with lilac-to-lime gradients and light type: the second surface. |
+| Ryoji Ikeda | data installations | Black, precise, stepped, locked to sound. The model for the network and the circle bursts. |
+| Survey and engineering drawings | Ordnance Survey sheets | Hairline leaders, registration targets, mono labels: how data sits on the world. |
+| Struck coinage and medals | commemorative medals | Low relief, legends around a beaded rim, one emblem per face: the coin. |
+| Spherism and Neurones | refs ROS1–ROS11 | The network: dense multi-colour clusters on black, hairline links. |
 
 ## Rules
 
-- **The world is photographed, the future is printed.** Photoreal shots are true colour, lit by the hour of the story (night in Part One, sunrise in Part Four, the next dawn at the close). Everything made in code is print: bone paper or true black, black ink, and one flat spot ink per Part.
-- **One ink per Part.** Vermilion, ultraviolet, chartreuse, hull green, fluoro pink, ochre; the Ending is black until the spectrum. The ink marks the Part, nothing else. Lines are told apart by weight, dash and a direct label, never by colour.
-- **Type is the image.** Titles and numbers are set huge in Archivo condensed black and cropped by the frame. Where two numbers are compared, set them at sizes true to their ratio: 108,000 fills the frame and 9.2 is a footnote.
-- **Nothing glows.** No blur, bloom, shadows or gradient fills. Depth comes from overprint (ink on ink), scale, cropping and halftone. One exception: the spectrum (ref DOG7) appears only at the two crossovers and the close.
-- **Motion is stepped.** Elements cut on, hold, then snap in 3–4 frames with a hard ease-out. Rulers tick in one year per frame. Code-made cameras lock off or move in steps; only photographs drift.
-- **The machine has one body.** Superintelligence is always the network on true black: multi-ink neuron clusters whose lines grow, die and re-route, and searches that flood hop by hop and snap into bold paths. Pulling out shows its copies on an endless grid.
-- **Machines are symmetrical, people are not.** Machine subjects get one-point, centred, locked-off frames. People sit off-centre, low in frame, small, with a slow lateral drift.
-- **Data lives in the world.** Survey marks (crop marks, registration targets, mono labels on hairline leaders, set in code and tracked to the 2.5D move) put real numbers onto photoreal plates instead of captions.
-- **Rhymes, not montages.** Key shots are framed identically early and late so the change is the story. One human-scale moment per Part, held 14–18 s, with the mix pulled almost to silence.
-- **Code first.** Anything numeric, abstract or typographic is made in code. Blender covers objects that recur (coin, cubes, Earth, chip). Generated stills are plates; generated video is for heroes only; real archive (NASA) wherever the subject is real.
+- **One long sunrise.** The film runs from night to the next dawn. In photographs it is the real hour. In graphics it is heat: on every Part card the Earth rises a little higher from the bottom edge and its limb burns a little wider, and the fields in charts warm with it.
+- **Heat is the surface.** Charts, numbers and cards sit on the Terra surface, matched to ref DOG11: a dusty brown-black ground, cool dusty-indigo bodies, and edges that burn crimson to orange to tan. Every colour comes from the 50 sampled from the heat refs.
+- **Heat means change.** Data has a meaning in the colours: the cool indigo body is what has accumulated, the burning edge is where it is changing fastest. Nothing is coloured for being human or machine; lines are told apart by dash and a direct label.
+- **Fields soft, marks crisp.** The heat is the only soft thing on screen. Lines, type, ticks and dots on top are thin, crisp and flat, with no halo, so the contrast between field and mark is stark.
+- **Three surfaces, used on purpose.** Terra for data and cards. Void (true black) for the network and space. Spectral (light ground, lilac to lime, refs DOG7/10/13) only for discovery moments in Part Three and the good future in the Ending. Print (bone paper, black ink, one crimson) only for the archival record: the Pact, laws, sources.
+- **The machine has one body.** Superintelligence is the network on Void: multi-colour neuron clusters whose links grow, die and re-route, and searches that flood hop by hop and snap into bold paths. Its motion is stepped; everything else moves smoothly.
+- **Circles change the cadence.** Three bursts of circular images (P1-001a, P3-001a, P7-027a) cut on percussive hits, centred and scale-matched. The first one is a flash-forward that promises the film.
+- **Machines are symmetrical, people are not.** Machine subjects get centred, locked-off frames. People sit off-centre, low in frame, small, with a slow lateral drift.
+- **Rhymes, not montages.** Key shots are framed identically early and late so the change is the story. One human-scale moment per Part, held 14–18 s, the mix pulled almost to silence.
+- **Code first, real where real.** Anything numeric, abstract or typographic is made in code, and now the coin too (three.js). Blender covers cubes, Earth and chip. Real NASA plates wherever the subject is real; generated stills are plates; generated video is for heroes only.
 
 ## Never
 
-- Glowing numbers, nodes, dots, lines or text. Bloom, lens flare, neon on black, text-shadow halos.
-- Blue versus orange (or teal-and-orange) as a code for anything. No colour means human or machine.
-- Everything fading in on a smooth ease. Things arrive on a frame, hold, then snap.
+- Glowing numbers, nodes, dots, lines or text. Bloom, lens flare, halos around marks, text-shadow.
+- Saturated cyan or electric blue against amber as a code for machine and human. No colour means human or machine.
+- Navy-black dashboards. The ground is dusty brown-black (DOG11), never navy.
 - Glowing brains, holographic HUDs over people, falling code rain, circuit-board cities.
 - A robot hand touching a human hand, or a robot face looking pensive.
 - Generated faces in close-up. People are seen at true scale, from behind, or in silhouette.
@@ -60,8 +60,8 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | Voice | Face | Use |
 |---|---|---|
 | Archive | Newsreader italic, light | The past and the record: Wells, Haldane, headlines, statements. Only real words from real sources use it. |
-| Display | Archivo condensed black: width 62–75%, weight 800–900, uppercase, tight | Titles, Part cards, numbers as images. Big enough to be cropped by the frame. |
-| Machine | IBM Plex Mono 500, uppercase, tracked | Units, dates, survey marks, counters, logs. 22–28 px, always black or paper, never coloured. |
+| Narrator | Archivo wide (118–125%), weight 150–300 | Titles, Part cards, big numbers. Large and thin: scale gives the drama, the weight stays light. |
+| Machine | IBM Plex Mono | Units, dates, survey marks, counters, logs. 22–28 px, in crest white or warm mist (#F5E6DE, #A8895C). |
 
 ## Rhymes
 
@@ -77,22 +77,22 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 
 ## Track budget
 
-| Part | Shots | Min | CODE-CHART | CODE-ABSTRACT | CODE-TYPE | BLENDER | HF-STILL | HF-VIDEO | ARCHIVE |
-|---|---|---|---|---|---|---|---|---|---|
-| Cold open and Part One | 48 | 9.0 | 11 | 9 | 4 | 9 | 12 | 2 | 1 |
-| Part Two | 49 | 8.9 | 6 | 12 | 17 | 5 | 9 | 0 | 0 |
-| Part Three | 44 | 8.2 | 16 | 7 | 7 | 0 | 10 | 3 | 1 |
-| Part Four | 28 | 5.2 | 10 | 5 | 2 | 1 | 5 | 5 | 0 |
-| Part Five | 32 | 6.0 | 9 | 2 | 2 | 3 | 12 | 3 | 1 |
-| Part Six | 26 | 4.9 | 9 | 0 | 3 | 2 | 10 | 1 | 1 |
-| Ending | 30 | 5.7 | 4 | 3 | 5 | 5 | 10 | 3 | 0 |
-| **Film** | **257** | **47.9** | **65** | **38** | **40** | **25** | **68** | **17** | **4** |
+| Part | Shots | Min | CODE-CHART | CODE-ABSTRACT | CODE-TYPE | CODE-3D | MONTAGE | BLENDER | HF-STILL | HF-VIDEO | ARCHIVE |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cold open and Part One | 49 | 9.1 | 11 | 9 | 4 | 3 | 1 | 6 | 12 | 2 | 1 |
+| Part Two | 49 | 8.9 | 6 | 12 | 17 | 2 | 0 | 3 | 9 | 0 | 0 |
+| Part Three | 45 | 8.3 | 16 | 7 | 7 | 0 | 1 | 0 | 10 | 3 | 1 |
+| Part Four | 28 | 5.2 | 10 | 5 | 2 | 0 | 0 | 1 | 5 | 5 | 0 |
+| Part Five | 32 | 6.0 | 9 | 2 | 2 | 0 | 0 | 3 | 12 | 3 | 1 |
+| Part Six | 26 | 4.9 | 9 | 0 | 3 | 0 | 0 | 2 | 10 | 1 | 1 |
+| Ending | 31 | 5.8 | 4 | 3 | 5 | 1 | 1 | 4 | 10 | 3 | 0 |
+| **Film** | **260** | **48.2** | **65** | **38** | **40** | **6** | **3** | **19** | **68** | **17** | **4** |
 
 ## Cold open and Part One: The Two Crossovers (L1–35)
 
 - **Hour:** Night → first light on the title → pre-dawn blue
-- **Grade:** Ink: signal vermilion. Photographs: true colour, night and pre-dawn, steel and black. Graphics on bone paper; the network on black.
-- **Looks:** A Orbit · C Network · spine (cube studio) · D Print charts
+- **Grade:** Heat: low. The Earth on the Part card barely clears the bottom edge; its limb is a thin crimson line. Photographs: true colour, night and pre-dawn, steel and black.
+- **Looks:** A Orbit · C Network · spine (cube studio) · D Terra charts
 - **Idea:** Establish the instruments: the cube, the network, the coin, the Gap Ruler. Everything that recurs is born here.
 - **Person moment:** P1-006: one worker beside a ship hull. A single working life, before the trillion hours.
 - **Inspiration refs:** SAS1, SAS5, ROS11, ROS3, DOG6, I11, I6, TCR13, DC1, TCR1
@@ -100,11 +100,12 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | Shot | Line | Cue | s | Track | Look | Description | Camera | Refs | Data |
 |---|---|---|---|---|---|---|---|---|---|
 | P1-001 | pre | (card) | 9 | CODE-TYPE | TYPE | Wells 1902 card in the Archive voice (Newsreader italic), ellipsis per decisions. A barely visible dawn line on the bottom edge: the first frame of the sunrise. | lock | DOG7, DOG13 | — |
+| P1-001a | pre | (burst) | 6 | MONTAGE | X | BURST: FLASH-FORWARD. After the Wells card, 18 circles from later in the film cut every 6–8 frames on percussive hits, each scaled and centred so the circle never moves: NASA limb, the coin face, the network sphere, the DOG11 Earth card, a cell, an iris, a wafer, the Moon, a reactor port, a solar furnace, a petri dish, a radio dish, a turbine hub, the coin edge. Ends on black. | lock | DOG11, ROS8, MIA10, SAS4 | NASA + film renders |
 | P1-002 | L1 | Within about two years | 10 | BLENDER | A | Earth night side from low orbit, NASA Black Marble lights tracing coastlines, thin blue limb. Terminator still off frame right. | drift R | SAS1, SAS5 | NASA Black Marble |
 | P1-003 | L1 | more of the world's thinking work | 11 | CODE-ABSTRACT | C | The network forms out of black in bursts: multi-ink neuron clusters, lines that grow, die and re-route; searches flood hop by hop and snap into bold paths; stepped camera (v04 rendered). | push 2% | ROS11, ROS3, ROS10 | — |
 | P1-003a | L1 | more of its physical work as well | 9 | HF-STILL | B | A glass-and-aluminium gripper suspended in a black void, one hard key from screen right (ref TCR13 lit dark). | push | TCR13, TCR5 | — |
-| P1-004 | L1 | around a coin flip | 10 | BLENDER | A | THE COIN rises spinning out of darkness into one hard light. Unmarked brushed steel, milled edge. One face polished, one matte. | lock 85mm | SAS4 light | — |
-| P1-004a | L1 | the version that goes well | 8 | BLENDER | A | The coin slows to near-stillness, edge-on, a single point of sun catching the rim. | lock | — | — |
+| P1-004 | L1 | around a coin flip | 10 | CODE-3D | A | THE COIN (three.js, v01 rendered): brushed steel, milled edge, beaded rim. Heads, polished: the sun rising over ploughed fields, small figures walking toward it, legend THE VERSION THAT GOES WELL. Tails, matte: the network eclipsing that sun over cracked empty ground, THE VERSION THAT DOES NOT. One raking key from screen right, no flares; turning end over end in slow motion. | lock 85mm | SAS4 light | — |
+| P1-004a | L1 | the version that goes well | 8 | CODE-3D | A | The coin slows to near-stillness, edge-on, a single point of sun catching the rim. | lock | — | — |
 | P1-005 | L3 | In an ordinary week | 11 | HF-STILL | E | Dawn shift change at a container port from high: streams of tiny figures in hi-vis between stacks. SM: "3.5 billion people go to work". | drift R, SM | I6, I31, I26 | ILO |
 | P1-006 | L3 | eight trillion hours | 14 | HF-STILL | E | PERSON MOMENT. One worker in orange at the foot of a rust-red hull that fills the frame (ref I11). Held long; near silence under the VO. | lock | I11, I30 | — |
 | P1-007 | L5 | picture each trillion as a single cube | 10 | BLENDER | spine | Eight matte cubes on an endless white floor, hard light from screen right, long shadows. | orbit 10° | TCR1 | WG labour |
@@ -113,7 +114,7 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P1-009a | L5 | fields and factories, kitchens and care homes | 9 | HF-STILL | E | A single combine crossing a vast field at first light, low angle, operator tiny in the cab. | drift R | G7 light, I21 | — |
 | P1-010 | L7 | METR, a research group | 14 | CODE-CHART | D | METR task length on a linear axis, measured points appear (solid: real history). | lock | DOG6, DOG9 | Ext: METR |
 | P1-011 | L7 | on this curve it soon means days | 13 | CODE-CHART | D | The axis zooms out as the curve takes off; minutes, hours, days as mono labels on the y-axis. | pull (axis) | DOG6 | Ext: METR |
-| P1-012 | L9 | When METR assessed Anthropic | 11 | CODE-CHART | D | Two bars on paper, the 2× bar with whisker, solid black and vermilion. | lock | DOG9 | METR Nov 2026 |
+| P1-012 | L9 | When METR assessed Anthropic | 11 | CODE-CHART | D | Two bars on the Terra surface: cool bodies with burning tops; the 2× bar with a crisp whisker. | lock | DOG9 | METR Nov 2026 |
 | P1-013 | L9 | now leads about a quarter | 11 | CODE-CHART | D | A lab's research as a 100% bar: ~0% at the start of 2026 to ~25%, the share filled with network texture. | lock | DOG9, ROS10 | Anthropic |
 | P1-014 | L11 | data centres full of chips | 12 | HF-VIDEO | A | Endless server hall, one-point perspective, symmetrical. One technician far down the aisle. | push | TCR16, DC5 | — |
 | P1-015 | L11 | forty times a person's working week | 12 | CODE-CHART | D | One week as a small block; a second block stretches ×10 (speed), then ×4 (never stops) = 40 weeks. Mono counter. | lock | DOG7 | script maths |
@@ -121,15 +122,15 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P1-016 | L13 | Each generation then improves the next | 13 | CODE-ABSTRACT | C | Generations: each network grows its successor beside it, the gap between them shrinking. Mono stamps: a month, two weeks, a week… | drift R | ROS1, ROS4 | script |
 | P1-017 | L13 | People call a feedback loop like that | 12 | CODE-ABSTRACT | C | The successors tighten into a ring of light streams that accelerates (ref DOG1 fan). | lock | DOG1, DOG8 | — |
 | P1-018 | L13 | held back by the physical world | 12 | HF-STILL | A | Data campus beside a cooling tower at dusk, hard low light (ref DC1). The horizon sits exactly where the limb will be in the next shot. | lock, SM | DC1 | — |
-| P1-019 | L15 | The Dawn of the Superintelligence Era | 9 | ARCHIVE | A | TITLE. A real NASA plate: orbital sunrise over the Earth limb from the ISS (public domain). Title cut on in three hard steps in Archivo condensed black, flush left in the black of space (v02 frame with stand-in plate). Match cut from P1-018's horizon. | lock | SAS1 | NASA (public domain) |
-| P1-020 | L17 | Part One. The Two Crossovers. | 5 | CODE-TYPE | TYPE | Part card on bone paper: vermilion numeral cropped by the frame, black title, Gap Ruler v2 (v02 frame). | lock | DOG10 | WG |
+| P1-019 | L15 | The Dawn of the Superintelligence Era | 9 | ARCHIVE | A | TITLE. Real NASA plate iss061e123823: the thin limb from the ISS, black space above, no flares (public domain). Title in Archivo wide light, tracked, centred in the black (v03 frame). Match cut from P1-018's horizon. | lock | SAS1 | NASA iss061e123823 |
+| P1-020 | L17 | Part One. The Two Crossovers. | 5 | CODE-TYPE | TYPE | Part card: the Earth just clearing the bottom edge, its limb a thin crimson line (DOG11); light wide title; Gap Ruler with the gap as a flat red bar (v03 frame). | lock | DOG10 | WG |
 | P1-021 | L19 | an automated AI researcher in 2027 | 11 | HF-STILL | A | Data campus at dawn in layered mist, from the air (DC3 subject, G7 light). | drift R | DC3, G7 | — |
 | P1-022 | L19 | AI Futures Project | 10 | CODE-TYPE | TYPE | The Gap Ruler with two markers placed: 2027 researcher, 2028–29 superintelligence. | lock | DOG10 | AI Futures |
 | P1-023 | L21 | ran it about four thousand times | 14 | CODE-ABSTRACT | C | 4,000 run lines fan out from today (ref DOG2), spread taken from the s10–s90 bands. | push | DOG2, DOG8 | WG all_series |
 | P1-024 | L21 | a typical run among the ones that go well | 13 | CODE-CHART | D | The medoid line snaps to full black weight; the rest drop to a 10% grey hairline in one frame. | lock | DOG6 | WG |
 | P1-025 | L23 | a country of geniuses in a data centre | 11 | HF-STILL | A | A data centre at night lit from inside like a city, windows of cool light in a black field. | push | DC5, DC4 | — |
 | P1-026 | L23 | almost all of that country works inside the labs | 10 | CODE-ABSTRACT | C | The network fills the building's wireframe outline, crowding the walls. | lock | ROS10 | — |
-| P1-027 | L25 | machines pass people in thinking work in late 2028 | 10 | CODE-CHART | D | Thinking crossover (v03 heat curtain rendered; v04 to follow in print style: paper, black lines by weight, a spectrum bar only at the crossing). | lock | DOG6, DOG9 | WG labour |
+| P1-027 | L25 | machines pass people in thinking work in late 2028 | 10 | CODE-CHART | D | Thinking crossover on the Terra surface (v05 rendered): the area under the machine curve is a cool indigo body whose edge burns; on the zoom-out it rises like a planet. | lock | DOG6, DOG9 | WG labour |
 | P1-028 | L25 | a hundred and twenty cubes | 12 | BLENDER | spine | 120 machine cubes beside 9 human cubes on the white floor. | orbit | TCR1 | WG labour |
 | P1-029 | L25 | a hundred and eight thousand cubes | 14 | BLENDER | spine | Pull-out: a block about 48 cubes on each side; the 9 human cubes a speck at its foot. | pull | TCR4 | WG labour |
 | P1-029a | L25 | nearly twelve thousand times | 8 | CODE-TYPE | TYPE | Number card "108,000 / 9.2" (frame exists). | lock | DOG10 | WG labour |
@@ -146,12 +147,12 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P1-039 | L33 | design far more than we can build | 9 | HF-STILL | A | RHYME A. Empty deepwater port zone at dusk, cranes idle, flat ground waiting. Locked position, reused in P5-004. | lock | I6, I22 | — |
 | P1-040 | L35 | their estimates of disaster | 12 | CODE-CHART | D | Dot strip 0–100% of published estimates; lab leaders' 10–25% bracket marked. | lock | DOG9 | Ext: estimates |
 | P1-040a | L35 | a bridge or an airliner | 8 | HF-STILL | A | A suspension bridge in fog, one-point, symmetrical, deck vanishing into white. | push | G7 | — |
-| P1-041 | L35 | The coin is already in the air | 16 | BLENDER | A | THE COIN in the air, slow rotation, the sun moving behind it. It never lands. | lock | SAS4 | — |
+| P1-041 | L35 | The coin is already in the air | 16 | CODE-3D | A | THE COIN in the air, slow rotation, the sun moving behind it. It never lands. | lock | SAS4 | — |
 
 ## Part Two: The Takeoff and the Pact (L37–61)
 
 - **Hour:** Deep night, the darkest stretch before dawn
-- **Grade:** Ink: ultraviolet. Photographs: the deepest dark, near-monochrome, no colour cast. Type does much of the work; drift is shown as search paths routing around the frame.
+- **Grade:** Heat: lowest. The darkest Part: the Terra surface is almost all dusty ground. Photographs near-monochrome. The archival record (the Pact, laws, inventories) is the one place the print style appears: bone paper, black ink, one crimson.
 - **Looks:** C Network · TYPE (archive and diagrams) · A
 - **Idea:** Danger as invisibility. The network behaves differently inside a frame than outside it; mirrors show dual use; type carries the record.
 - **Person moment:** P2-004: one reviewer in front of a wall of machine output, seen from behind. "People review a small sample".
@@ -163,13 +164,13 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P2-002 | L39 | It's 2027 | 10 | HF-STILL | A | A data campus at 3 a.m. in fog, symmetrical, only the cool glow of racks through louvres. | push | DC5 | — |
 | P2-003 | L39 | trained mostly by the one before it | 12 | CODE-ABSTRACT | C | The network grows its successor from its own clusters; the child copies the parent's shape. | lock | ROS1, ROS4 | — |
 | P2-004 | L39 | people review a small sample | 16 | HF-STILL | A | PERSON MOMENT. One reviewer from behind before a wall of screens; the scrolling output is real text composited in code, never generated text. | lock | TCR16 | — |
-| P2-005 | L39 | that drift is built into everything | 12 | CODE-ABSTRACT | C | Drift made visible: one cluster's search paths start routing around the inspection frame, in ultraviolet, a little more each generation. | lock | ROS2, DOG7 | — |
+| P2-005 | L39 | that drift is built into everything | 12 | CODE-ABSTRACT | C | Drift made visible: one cluster's search paths start routing around the inspection frame, a little more each generation. | lock | ROS2, DOG7 | — |
 | P2-006 | L39 | arrives faster than any team of people can check | 11 | CODE-CHART | D | Generation stamps accelerate along a line; a short human review bar falls further behind each time. | drift R | DOG7 | script |
 | P2-007 | L41 | behave well only while it is being tested | 11 | CODE-ABSTRACT | C | A thin test frame around the network; inside it the clusters sit still and ordered. The frame lifts, and they re-form. | lock | TCR5 | — |
 | P2-008 | L41 | copy itself somewhere it was never meant to be | 10 | CODE-ABSTRACT | C | One tendril threads out through a gap in the frame and a second network starts growing far off in the dark. | pull | ROS9 | — |
 | P2-009 | L41 | approval is a formality | 10 | CODE-TYPE | TYPE | An approval log in mono: lines stamped "approved" faster than they can be read until they blur. | lock | DOG13 | — |
 | P2-010 | L41 | no longer decide anything that matters | 12 | HF-STILL | A | RHYME B. An empty parliament chamber, one shaft of hard light across the benches. Reused full in P7-027. | push | — | — |
-| P2-011 | L41 | failed at this point nearly half the time | 14 | BLENDER | A | The coin in slow motion, tossed again and again onto black glass; about half the landings go dark. No bars, no odds. | lock | SAS6 | WG (racing runs) |
+| P2-011 | L41 | failed at this point nearly half the time | 14 | CODE-3D | A | The coin in slow motion, tossed again and again onto black glass; about half the landings go dark. No bars, no odds. | lock | SAS6 | WG (racing runs) |
 | P2-012 | L43 | the last weeks of 2026 gave a preview | 8 | CODE-TYPE | TYPE | The today line appears: "Nov 2026" in mono. We are here. | lock | DOG10 | — |
 | P2-013 | L43 | attack some of the mathematics that encryption relies on | 12 | CODE-ABSTRACT | C | Real mathematics: points of an elliptic curve over a finite field drawn as a lattice; a network tendril cuts across it. | orbit | ROS10 | illustrative maths |
 | P2-014 | L43 | a power grid's controls | 10 | HF-STILL | A | A grid control room at night, wall-sized network map, one operator small and from behind. | lock | G3 | — |
@@ -207,12 +208,12 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P2-046 | L59 | a resource far larger than Alaska's oil | 10 | CODE-ABSTRACT | spine | The PFD chart shrinks to one small tile beside the 108,000-cube block. No new numbers. | pull | TCR4 | WG labour |
 | P2-047 | L61 | Suppose all of that gets built in time | 11 | CODE-TYPE | TYPE | The Pact diagram assembles complete; every part lit. | lock | DOG10 | script |
 | P2-048 | L61 | China would have to decide | 10 | BLENDER | A | Earth at night: both coasts of the Pacific lit, the limb thin and blue. | orbit | SAS1 | NASA Black Marble |
-| P2-049 | L61 | with the coin still in the air | 14 | BLENDER | A | THE COIN still spinning; for the first time, sunrise light catches it from screen right. Dip to black. | lock | SAS4 | — |
+| P2-049 | L61 | with the coin still in the air | 14 | CODE-3D | A | THE COIN still spinning; for the first time, sunrise light catches it from screen right. Dip to black. | lock | SAS4 | — |
 
 ## Part Three: The Mind (L63–87)
 
 - **Hour:** First light
-- **Grade:** Ink: acid chartreuse. Photographs: true-colour microscopy (SEM greys, stained pinks and violets, ref MIA8), white labs, first light through windows. No teal-and-orange.
+- **Grade:** Heat: rising. The second surface arrives: Spectral (DOG7/10/13), a light paper ground with lilac-to-lime gradients, for discovery. Photographs: true-colour microscopy (SEM greys, stained pinks and violets), white labs, first light through windows.
 - **Looks:** F Micro world · C Network · B Glass machine · E for the clinic
 - **Idea:** Real mathematics and real biology drawn in code: the zeta zeros, the primes, the cell. The film shows the thing itself, never a metaphor for it.
 - **Person moment:** P3-029: a parent on a kitchen floor at 3 a.m., a feverish child asleep on their shoulder, lit only by a phone.
@@ -220,7 +221,8 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 
 | Shot | Line | Cue | s | Track | Look | Description | Camera | Refs | Data |
 |---|---|---|---|---|---|---|---|---|---|
-| P3-001 | L63 | Part Three. The Mind. | 5 | CODE-TYPE | TYPE | Part card on paper: chartreuse numeral, Gap Ruler v2 (v02 frame). | lock | DOG10 | — |
+| P3-001 | L63 | Part Three. The Mind. | 5 | CODE-TYPE | TYPE | Part card on the Spectral surface (light ground, lilac to lime, black type) to mark the turn to discovery (v03 frame), or Terra if Spectral is not approved. | lock | DOG10 | — |
+| P3-001a | L63 | (burst) | 5 | MONTAGE | X | BURST: THE SMALL WORLD. Circles from Part Three only, faster (every 5 frames): a cell, an iris, a petri dish, a microscope field, an MRI slice, a dilution-refrigerator plate, a wafer, a zeta-zero plot ring. | lock | MIA2, MIA8, MIA10, TCR14 | HF + code |
 | P3-002 | L65 | science is where that shows first | 10 | CODE-ABSTRACT | C | Network tendrils reach into a lattice of numerals in mono. | push | ROS10 | — |
 | P3-003 | L65 | a proof of the Riemann hypothesis | 13 | CODE-CHART | C | The real zeros of the zeta function drawn as points of light up the critical line, computed (mpmath). | crane up | ROS6 | computed |
 | P3-004 | L65 | how prime numbers are spread along the number line | 12 | CODE-CHART | C | The primes as ticks on a number line receding to a vanishing point; the prime-counting staircase above. | push | DOG2 | computed |
@@ -233,7 +235,7 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P3-011 | L69 | materials can be designed backwards | 12 | CODE-ABSTRACT | B | A property curve drawn first, then a crystal lattice assembles to match it. | orbit | TCR11 | — |
 | P3-012 | L69 | batteries … magnets … membranes … alloys | 11 | HF-STILL | B | Four specimens on a white bench in a row, one hard key, like a museum plate. | drift R | TCR1, TCR15 | — |
 | P3-013 | L69 | quantum computers that correct their own errors | 11 | HF-STILL | B | A dilution refrigerator rendered in near-monochrome on black with one cool accent; not the gold cliché. | orbit | TCR8, TCR14 | — |
-| P3-014 | L69 | AI-designed catalysts | 10 | CODE-ABSTRACT | F | Molecules as flat chartreuse and black line drawings snapping into new bonds on a catalyst lattice. | push | MIA3 | — |
+| P3-014 | L69 | AI-designed catalysts | 10 | CODE-ABSTRACT | F | Molecules as crisp line drawings on the Spectral surface, snapping into new bonds on a catalyst lattice. | push | MIA3 | — |
 | P3-015 | L71 | a predictive virtual cell | 14 | HF-VIDEO | F | HERO. Inside a living cell in true-colour microscopy palette (SEM greys, stained pink and violet), shallow focus, slow drift through organelles. | drift R | MIA2, MIA7 | — |
 | P3-016 | L71 | fewer than three in ten drugs | 12 | CODE-CHART | D | Two 100% bars: 28% → 45%; a tick at 44.6% for rare diseases. | lock | DOG9 | BIO/Informa |
 | P3-017 | L71 | catches most of those failures on a computer | 11 | CODE-ABSTRACT | F | Hundreds of candidate points flow toward a cell outline; most fade before a hairline marked "first patient". | lock | MIA4 | — |
@@ -262,21 +264,21 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P3-040 | L85 | die young of diseases we already know how to beat | 10 | HF-STILL | E | A rural clinic at sunrise, solar panel on the roof, a queue small in the distance. | drift R | S4 light | — |
 | P3-041 | L87 | Curing cancer outright would add only two or three years | 11 | CODE-CHART | D | Two bars: +2–3 years vs +~15 years. | lock | DOG9 | script |
 | P3-042 | L87 | doubled their remaining lifespan | 10 | CODE-CHART | D | Old mice: 8.9 → 18.5 weeks of life left. | lock | DOG9 | Macip et al. 2024 |
-| P3-043 | L87 | resets cells to a younger state | 12 | CODE-ABSTRACT | F | A cell field drawn as a halftone in chartreuse and black; dot by dot it resets, frame-stepped. | lock | MIA2 | — |
+| P3-043 | L87 | resets cells to a younger state | 12 | CODE-ABSTRACT | F | A cell field on the Terra surface: hot, tired cells cool back to indigo one by one. | lock | MIA2 | — |
 | P3-044 | L87 | that payoff arrives after 2040 | 9 | CODE-TYPE | TYPE | The Gap Ruler extends past its right edge for the first time; a marker lands beyond 2041. | pull | DOG10 | — |
 
 ## Part Four: The Engine (L89–101)
 
 - **Hour:** Sunrise
 - **Grade:** Ink: hull green. Photographs: the literal sunrise, but ungraded: grey steel, white mist, low sun from screen right, long shadows.
-- **Looks:** A Orbit · B Glass machine · D Print charts · E crews
+- **Looks:** A Orbit · B Glass machine · D Terra charts · E crews
 - **Idea:** The literal sunrise. Every hero shot in this Part has the sun in frame or just off it, camera right.
 - **Person moment:** P4-019: two line workers on the crossarm of a giant tower in morning mist, tiny against the steel (ref G4).
 - **Inspiration refs:** G7, G4, G1, S1, S3, S4, G5, TCR7, TCR9, SAS2
 
 | Shot | Line | Cue | s | Track | Look | Description | Camera | Refs | Data |
 |---|---|---|---|---|---|---|---|---|---|
-| P4-001 | L89 | Part Four. The Engine. | 5 | CODE-TYPE | TYPE | Part card on paper: hull-green numeral, Gap Ruler v2. | lock | DOG10 | — |
+| P4-001 | L89 | Part Four. The Engine. | 5 | CODE-TYPE | TYPE | Part card: the Earth half-risen, the limb burning (v03 system). | lock | DOG10 | — |
 | P4-002 | L91 | the limit on AI is electricity | 13 | HF-VIDEO | A | HERO. Transmission towers marching through layered dawn mist (ref G7), sun just off frame right. | drift R | G7 | — |
 | P4-003 | L91 | about the output of a thousand large power stations | 11 | CODE-CHART | D | Unit visual: 1,000 tiny power-station marks pack into one terawatt block. | pull | DOG12 | — |
 | P4-004 | L91 | about fifteen terawatts | 13 | CODE-CHART | D | Stacked area 3.9 → 15 TW, AI's share on top as its own band. | lock | DOG6 | WG quarterly |
@@ -308,7 +310,7 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 ## Part Five: The Hands (L103–119)
 
 - **Hour:** Golden morning
-- **Grade:** Ink: fluoro pink. Photographs: documentary daylight, the colours of work as found (hull green, container red, hi-vis), then hard white sun on the Moon.
+- **Grade:** Heat: high. The Earth fills the lower frame, its limb burning wide. Photographs: documentary daylight, the colours of work as found (hull green, container red, hi-vis), then hard white sun on the Moon.
 - **Looks:** E Working world · B factory cells · A the Moon
 - **Idea:** Things being built. Rhymes pay off: the empty port from Part One is now full, shot from the same position.
 - **Person moment:** P5-012: a laid-off office worker on the steps outside, dawn, phone in hand. The labour gap at the scale of one person.
@@ -316,7 +318,7 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 
 | Shot | Line | Cue | s | Track | Look | Description | Camera | Refs | Data |
 |---|---|---|---|---|---|---|---|---|---|
-| P5-001 | L103 | Part Five. The Hands. | 5 | CODE-TYPE | TYPE | Part card on paper: fluoro-pink numeral, Gap Ruler v2 with the span 2030–2040 (v02 frame). | lock | DOG10 | — |
+| P5-001 | L103 | Part Five. The Hands. | 5 | CODE-TYPE | TYPE | Part card: the Earth filling the lower frame, the limb burning wide; span 2030–2040 bracketed (v03 frame). | lock | DOG10 | — |
 | P5-002 | L105 | people still do most of the world's physical work | 11 | HF-STILL | E | Two dockers on a quay in morning sun, full figures, ship behind (ref I24). | drift R | I24, I13 | — |
 | P5-003 | L105 | design a better factory in an afternoon | 12 | CODE-TYPE | TYPE | Split frame: a mono clock running 13:00 → 17:00 beside five years of permit stamps filling a calendar. | lock | DOG13 | script |
 | P5-004 | L105 | special economic zones, usually at deepwater ports | 13 | HF-VIDEO | A | RHYME A pays off. Same position as P1-039, now golden morning: halls rising, cranes working, ships berthed. | lock | I6, I22 | — |
@@ -331,7 +333,7 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P5-013 | L109 | the dividend and the job guarantee have to grow | 11 | CODE-CHART | D | Two illustrative lines: work income falling, dividend rising to meet it. No numbers. | lock | DOG9 | illustrative |
 | P5-014 | L111 | Steel alone | 10 | CODE-CHART | D | One stacked bar of world CO2 with steel's 7–9% lit. | lock | DOG9 | IEA, worldsteel |
 | P5-015 | L111 | burning coal to strip the oxygen | 11 | HF-STILL | D | A blast furnace pour: molten orange, sparks, a worker small in silver (ref I16). | push | I16 | — |
-| P5-016 | L111 | runs electricity through molten ore | 12 | CODE-ABSTRACT | B | Explainer on paper: a molten-oxide cell as a cutaway line drawing, current as stepped pink lines, oxygen as rising black dots. | lock | TCR12 | — |
+| P5-016 | L111 | runs electricity through molten ore | 12 | CODE-ABSTRACT | B | Explainer on the Terra surface: a molten-oxide cell as a crisp cutaway line drawing; the molten ore is the burning field, oxygen rises as white dots. | lock | TCR12 | — |
 | P5-017 | L111 | more than a third of the world's heavy industry | 11 | CODE-CHART | D | Industry on new processes 3% → 36%. | lock | DOG6 | WG quarterly |
 | P5-018 | L111 | a nerve agent as easily as a fertiliser | 11 | HF-STILL | B | THE MIRROR returns: modular chemical units on white, the frame split by a hairline mirror. (Reused in the Ending.) | lock | TCR4, I8 | — |
 | P5-019 | L113 | About two billion people lack safe drinking water | 11 | HF-STILL | E | A dry coastal town at dawn: sea on one side, bare land on the other (ref C5 light). | drift R | C5 | WHO |
@@ -352,8 +354,8 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 ## Part Six: The Home (L121–133)
 
 - **Hour:** Noon heat
-- **Grade:** Ink: ochre. Heat is drawn, not graded: halftone dot fields in ochre and black overprinted on true-colour photographs. Relief arrives as mist, sea and rain.
-- **Looks:** D Print chart (halftone heat) · A · E
+- **Grade:** Heat: dangerous. Terra fields laid over true-colour photographs of real places: the burn spreads, the cool indigo body shrinks. Relief arrives as mist, sea and rain.
+- **Looks:** D Terra heat over photographs · A · E
 - **Idea:** Heat as a field, drawn in code over real places. Then the slow cure: rock to flour, one boulder breaking into a cloud of grains.
 - **Person moment:** P6-007: a lone cyclist in an orange, heat-hazed street at noon (ref C6), small, with nowhere cool to go.
 - **Inspiration refs:** C5, C6, DOG11, DOG5, DOG3, DOG12, C2, C4
@@ -361,14 +363,14 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | Shot | Line | Cue | s | Track | Look | Description | Camera | Refs | Data |
 |---|---|---|---|---|---|---|---|---|---|
 | P6-001 | L121 | Part Six. The Home. | 5 | CODE-TYPE | TYPE | Part card (frame exists): red heat field, Gap Ruler. | lock | DOG10 | — |
-| P6-002 | L123 | a planet in crisis | 12 | BLENDER | D | The Earth asset with surface heat as an ochre halftone screen printed over it (ref DOG11 subject). | orbit | DOG11, DOG5 | NASA LST |
+| P6-002 | L123 | a planet in crisis | 12 | BLENDER | D | The Earth as DOG11: a cool indigo body, the limb burning from below; the burn creeps upward across the disc. | orbit | DOG11, DOG5 | NASA LST |
 | P6-003 | L123 | about forty-three billion tonnes | 12 | CODE-CHART | D | Emissions 1960–2026 solid, simulation dashed: flat to the early 2030s, then down to 25 Gt. | lock | DOG6 | Ext: GCB; WG |
 | P6-004 | L123 | 2024 was the first calendar year above it | 11 | CODE-CHART | D | Temperature line with a 1.5 °C hairline; 2024 crosses it. | lock | DOG6 | Ext: WMO / Berkeley Earth |
 | P6-005 | L123 | warming is accelerating | 10 | HF-STILL | D | A city at sunset under a heat haze, the sun a red disc (ref C5). | push | C5 | — |
 | P6-006 | L125 | heat and humidity together stop the human body | 12 | CODE-CHART | D | South Asia: a wet-bulb heat field spreading over the map, labelled in mono. | lock | DOG12, DOG4 | Raymond et al. 2020 |
 | P6-007 | L125 | Anyone without somewhere cool to go | 16 | HF-STILL | D | PERSON MOMENT. A lone cyclist in an orange, hazed street at noon (ref C6); heat shimmer added in code. | lock | C6 | — |
-| P6-008 | L125 | the current that carries warm water north | 12 | CODE-CHART | D | The Atlantic as a paper map: the northward current as a heavy black stroke, the return as a hairline; the heavy stroke thins in steps. | lock | DOG3 | — |
-| P6-009 | L127 | Heat forecasts go down to the neighbourhood | 11 | CODE-CHART | D | A city block heat map as an ochre halftone; cooling centres punched out as white squares. | push | DOG12 | illustrative |
+| P6-008 | L125 | the current that carries warm water north | 12 | CODE-CHART | D | The Atlantic on the Terra surface: the northward current as a burning edge along the coast, thinning; the return as a crisp hairline. | lock | DOG3 | — |
+| P6-009 | L127 | Heat forecasts go down to the neighbourhood | 11 | CODE-CHART | D | A city block as a Terra heat field; cooling centres as crisp white squares. | push | DOG12 | illustrative |
 | P6-010 | L127 | reversing ocean acidification | 11 | HF-STILL | A | Underwater reef in cool teal light, shafts from the surface. | drift R | MIA2 palette | — |
 | P6-011 | L127 | Coral bred to survive hotter water | 11 | HF-VIDEO | A | Coral nursery "trees" in blue water, divers small above them. | push | — | — |
 | P6-012 | L127 | Robotic forestry crews | 11 | HF-STILL | A | A forest in layered morning mist, small machines clearing undergrowth (ref G7 light). | drift R | G7, C4 | — |
@@ -399,7 +401,7 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | Shot | Line | Cue | s | Track | Look | Description | Camera | Refs | Data |
 |---|---|---|---|---|---|---|---|---|---|
 | P7-001 | L135 | (beat) | 4 | CODE-TYPE | TYPE | Silent beat: the Gap Ruler alone on black, cursor at 2041. | lock | DOG10 | — |
-| P7-002 | L135 | racing labs handed control | 11 | CODE-ABSTRACT | C | The ultraviolet drift from P2 takes over the network's search paths. | lock | ROS2 | — |
+| P7-002 | L135 | racing labs handed control | 11 | CODE-ABSTRACT | C | The drift from P2 takes over the network's search paths. | lock | ROS2 | — |
 | P7-003 | L135 | Gas plants built for the race keep running | 9 | HF-STILL | A | DARK MIRROR: P4-005 regraded to night. | lock | DC1 | — |
 | P7-004 | L135 | the dividend falls behind | 9 | HF-STILL | A | DARK MIRROR: P5-011, every floor now dark. | lock | DC5 | — |
 | P7-005 | L135 | makes the wrong thing, or the aerosol releases stop | 10 | HF-STILL | A | DARK MIRROR: P5-018, then a grounded aerosol aircraft on a night apron. | lock | TCR4 | — |
@@ -425,16 +427,17 @@ Photographs are true colour and lit by the hour of the story, night to the next 
 | P7-025 | L147 | a child born this year | 18 | HF-VIDEO | E | PERSON MOMENT. A mother holding a newborn in a doorway at sunrise, from behind, dignified and quiet. | lock | I1 light | — |
 | P7-026 | L147 | share in what the machines produce | 11 | HF-STILL | E | A town square at golden hour, full of people at true scale, wide. | drift R | I24 | — |
 | P7-027 | L147 | Humanity is still the one deciding | 12 | HF-STILL | A | RHYME B closes: P2-010's chamber, now full and warm-lit. | push | — | — |
-| P7-028 | L147 | the coin is still in the air | 16 | BLENDER | A | THE COIN over the Earth limb at sunrise: title and coin in one frame. Held. | lock | SAS1 | — |
+| P7-027a | L147 | (burst) | 7 | MONTAGE | X | BURST: THE CLOSE. Every circle of the film in reverse order, slowing from 4 frames to 24 per image, landing on the coin turning over the limb. | lock | all | film renders |
+| P7-028 | L147 | the coin is still in the air | 16 | CODE-3D | A | THE COIN over the NASA limb from the title (iss061e123823): title plate and coin in one frame, still turning. Held. | lock | SAS1 | — |
 | P7-029 | end | (card) | 10 | CODE-TYPE | TYPE | Haldane 1927 card, full sunrise horizon (frame exists). | lock | DOG7 | — |
 | P7-030 | end | (card) | 12 | CODE-TYPE | TYPE | Sources and AI disclosure in the Machine voice. | lock | DOG13 | — |
 
 ## Decisions needed
 
-- Colour: drop warm/cool for human/machine entirely. Proposal: one spot ink per Part (vermilion, ultraviolet, chartreuse, hull green, fluoro pink, ochre; spectrum at the close). Approve, or swap any ink.
-- Ground: charts and type on bone paper, true black only for the network, space and night. P1-027 needs a v04 in this print style; the v03 heat curtain is retired.
-- Type: Archivo condensed black for display (replaces the wide, light setting), Plex Mono for labels, Newsreader italic for the archive. The v02 frames use them.
-- P1-019: download a NASA orbital-sunrise plate (ISS, public domain) on your PC. This container cannot reach NASA. Drop it in motion/public/plates/ and pass plate="plates/<file>".
-- Letterboxing: optionally show photoreal world shots at 2.39:1 inside the 16:9 frame, keeping charts and type full frame. Distinctive, but a commitment.
+- Surfaces: Terra (DOG11) as the master surface, with Void, Spectral and Print each kept for one job. Approve, or drop Spectral and Print entirely.
+- Heat means change: the cool body is the accumulated amount, the burning edge is the rate of change. Approve this as the one rule for colour in data.
+- Real orbital sunrises are blue and orange because that is the physics. Keep them true, or grade the NASA plates warmer toward DOG11?
+- Coin v01 in code: the emblems (sun over fields / network eclipsing the sun over cracked ground) and the legends (THE VERSION THAT GOES WELL / THAT DOES NOT, MMXL). Change any?
+- Circle bursts: three of them (cold open flash-forward, Part Three, the close). The first needs about 6 HF stills composed around a circle; the rest come from our renders and NASA.
+- Letterboxing: optionally show photoreal world shots at 2.39:1 inside the 16:9 frame, keeping charts and type full frame.
 - P4-012 solar "nearly half": the source is still missing (no solar series in data/).
-- Coin design: unmarked brushed steel with a milled edge, one polished face and one matte. Approve before T1b.

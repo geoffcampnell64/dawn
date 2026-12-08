@@ -1,5 +1,5 @@
-# Status
-- 2026-12-08: T0 partly done in cloud (git, Remotion 4 in `motion/`); on Windows still: Node, ffmpeg, Blender, Resolve, MCPs, `npm i` in motion/.
-- 2026-12-08: v04 direction: print system (paper/black, one spot ink per Part, no glow, stepped motion, Archivo condensed black). `motion/src/type/PrintFrames.tsx` (Part cards, number, P1-019 title over a NASA plate), `abstract/Neural.tsx` (P1-003 v04 searching network).
-- 2026-12-08: Shot guide v2 (print restyle): 257 shots, 47.9 min, 56% code. Source `tools/shotguide/data.py` → `build.py` → `shots/film_shots.csv`, `docs/10_shot_guide.md`, `docs/shot_guide_site/` (artifact "Dawn shot guide").
-- Next: Geoff approves inks → P1-027 v04 on paper, P1-015a grid with v04 network, restyle Wells/Haldane; NASA plate for P1-019; then T1b Blender.
+# STATUS (2026-12-08)
+- v05 look: Terra heat surface sampled from ref DOG11 (motion/src/lib/thermal.ts, theme/palette_heat.json); thin wide type; Print kept only for archival record. Guide restyled dark (tools/shotguide, artifact fb4168e2).
+- Made in code: P1-027 v05 chart, HeatFrames (Part/number/Wells/title cards), P1-003 v04 Neural network, P1-004 three.js coin v01 (Coin.tsx). P1-019 title on NASA plate iss061e123823 (motion/public/plates).
+- NASA hosts are allowed in the Default environment. New shot tracks: CODE-3D (coin), MONTAGE (circle bursts P1-001a, P3-001a, P7-027a).
+- Next: Geoff to approve surfaces and coin emblems; build the circle-burst montage composition; 6 HF stills for burst 1 (ask before paying).

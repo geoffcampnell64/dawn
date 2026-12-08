@@ -1,0 +1,108 @@
+// Thermal fields: the film's main graphic surface (refs DOG3, DOG4, DOG6, DOG9, DOG11, DOG12).
+// A scalar field (0..1) is computed on a low-res grid and mapped through a ramp, then scaled up smoothly.
+// The heat IS the image. Marks drawn on top (lines, type, ticks) stay crisp and thin and never get a halo.
+
+export type Stop = [number, string];
+
+// Every stop below is one of the 50 colours sampled from the heat refs (theme/palette_heat.json).
+// EMBER (default; DOG5, DOG6, DOG9): dusty black -> ember -> maroon -> red -> orange -> peach -> white crest.
+export const EMBER: Stop[] = [
+  [0.0, '#080707'], [0.1, '#0F0C0C'], [0.18, '#18110F'], [0.26, '#250E09'], [0.34, '#301C16'], [0.42, '#490E09'],
+  [0.5, '#6D241C'], [0.58, '#8C2A1F'], [0.66, '#AE2E1F'], [0.73, '#CD3313'], [0.8, '#DE531E'], [0.86, '#E46C26'],
+  [0.91, '#C78953'], [0.95, '#C09972'], [1.0, '#FEFEFE'],
+];
+// TERRA (MASTER; ref DOG11): dusty brown-black ground -> maroon -> crimson -> red -> orange -> amber -> tan -> khaki -> sage
+// -> blotchy dusty indigo body. A cool body whose edge burns. Every stop is sampled from DOG11.
+export const TERRA: Stop[] = [
+  [0.0, '#33261F'], [0.06, '#362A21'], [0.12, '#3B2E25'], [0.2, '#49231B'], [0.3, '#67261C'], [0.4, '#8C2A1D'], [0.5, '#AF2D1D'],
+  [0.58, '#D03A1F'], [0.65, '#D15C29'], [0.71, '#C17B42'], [0.77, '#A8895C'], [0.83, '#88886F'], [0.88, '#697D7C'],
+  [0.92, '#576779'], [0.95, '#545B86'], [0.975, '#4D4F7B'], [1.0, '#454964'],
+];
+export const THERMAL = TERRA;
+// Field value for a burning body. sd = signed distance (px), positive inside the body. heat 0..1 = how hard that edge burns.
+// heat 0: a crisp cool edge on the ground (DOG11 top). heat 1: the full rim, red at the edge, haze falling off outside.
+export const rim = (sd: number, heatIn: number, inner = 110, outer = 70) => {
+  const heat = Math.max(0.3, heatIn);
+  if (sd >= 0) { const e = 1 - 0.43 * heat; return 1 - (1 - e) * Math.exp(-sd / (inner * (0.4 + 0.6 * heat) + 1)); }
+  return 0.57 * heat * Math.exp(sd / outer);
+};
+// ground: a flat dusty brown-black with very slight variation
+export const groundV = (x: number, y: number, t: number) => 0.02 + 0.08 * fbm(x / 420 + t * 0.01, y / 380);
+// body blotches (continents): push the interior between slate, indigo and sage
+const h2 = (i: number, j: number) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const vn = (x: number, y: number) => {
+  const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
+  const a = h2(i, j), b = h2(i + 1, j), c = h2(i, j + 1), d = h2(i + 1, j + 1);
+  return a + (b - a) * su + (c - a) * sv + (a - b - c + d) * su * sv;
+};
+export const fbm = (x: number, y: number) => 0.5 * vn(x, y) + 0.25 * vn(x * 2.1 + 5, y * 2.1 + 3) + 0.125 * vn(x * 4.3 + 9, y * 4.3 + 1) + 0.0625 * vn(x * 8.7, y * 8.7);
+const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// continents: soft lighter slate/sage patches in the indigo body, drifting very slowly
+export const blotch = (x: number, y: number, t: number) => -0.075 * sstep(0.45, 0.68, fbm(x / 210 + t * 0.01, y / 190)) - 0.012 * fbm(x / 40, y / 40);
+// SLATE (DOG4, DOG11, DOG12): a hot body ringed by a pale rim and a dusty slate halo, on dusty black. Use sparingly.
+export const SLATE: Stop[] = [
+  [0.0, '#0C0908'], [0.14, '#302420'], [0.28, '#424961'], [0.38, '#4C5374'], [0.46, '#606C72'], [0.53, '#929690'],
+  [0.58, '#AFA287'], [0.62, '#FEFEFE'], [0.68, '#E46C26'], [0.8, '#DE531E'], [0.9, '#CD3313'], [1.0, '#AE2E1F'],
+];
+// Text and marks, also from the refs: crest white and warm mist.
+export const MARK = {white: '#F5E6DE', mist: '#A8895C', ground: '#33261F'};
+// SPECTRAL: the "possibility" surface (refs DOG7, DOG10, DOG13): paper -> lilac -> violet -> pink -> orange -> yellow -> acid lime.
+export const SPECTRAL: Stop[] = [
+  [0.0, '#EDEAE3'], [0.2, '#D2C4F2'], [0.4, '#7C52FF'], [0.56, '#FF5C9E'], [0.7, '#FF9440'], [0.84, '#FFE04A'], [1.0, '#D6FF3D'],
+];
+
+const hex = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+export const lut = (stops: Stop[]) => {
+  const out = new Uint8ClampedArray(1024 * 3);
+  for (let i = 0; i < 1024; i++) {
+    const t = i / 1023;
+    let k = 0;
+    while (k < stops.length - 2 && t > stops[k + 1][0]) k++;
+    const [t0, c0] = stops[k], [t1, c1] = stops[k + 1];
+    const u = Math.min(1, Math.max(0, (t - t0) / (t1 - t0)));
+    const a = hex(c0), b = hex(c1);
+    for (let j = 0; j < 3; j++) out[i * 3 + j] = a[j] + (b[j] - a[j]) * u;
+  }
+  return out;
+};
+export const rampCss = (stops: Stop[]) => `linear-gradient(90deg, ${stops.map(([t, c]) => `${c} ${(t * 100).toFixed(0)}%`).join(', ')})`;
+
+// cheap smooth noise for slow heat shimmer
+export const vnoise = (x: number, y: number, t: number) =>
+  0.5 * Math.sin(x * 1.7 + t * 0.6 + Math.sin(y * 1.3 - t * 0.4)) * Math.cos(y * 1.1 - t * 0.3 + Math.sin(x * 0.9 + t * 0.2)) +
+  0.25 * Math.sin(x * 3.9 - y * 2.7 + t * 0.9);
+
+const pool = new Map<string, HTMLCanvasElement>();
+// Paint field f(x, y) (x, y in output pixels) into ctx at full size. `res` = output pixels per field sample.
+export const paintField = (ctx: CanvasRenderingContext2D, w: number, h: number, f: (x: number, y: number) => number, stops: Stop[], res = 6, table?: Uint8ClampedArray) => {
+  const gw = Math.ceil(w / res) + 1, gh = Math.ceil(h / res) + 1;
+  const key = `${gw}x${gh}`;
+  let off = pool.get(key);
+  if (!off) { off = document.createElement('canvas'); off.width = gw; off.height = gh; pool.set(key, off); }
+  const octx = off.getContext('2d')!;
+  const img = octx.createImageData(gw, gh);
+  const L = table ?? lut(stops);
+  for (let j = 0; j < gh; j++) {
+    for (let i = 0; i < gw; i++) {
+      const v = Math.min(1, Math.max(0, f(i * res, j * res)));
+      const k = Math.round(v * 1023) * 3, p = (j * gw + i) * 4;
+      img.data[p] = L[k]; img.data[p + 1] = L[k + 1]; img.data[p + 2] = L[k + 2]; img.data[p + 3] = 255;
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(off, 0, 0, gw, gh, 0, 0, gw * res, gh * res);
+};
+
+// film grain on top of a field (fine, monochrome, very low)
+export const grain = (ctx: CanvasRenderingContext2D, w: number, h: number, seed: number, amt = 10) => {
+  const img = ctx.getImageData(0, 0, w, h);
+  let s = seed | 0;
+  for (let p = 0; p < img.data.length; p += 4) {
+    s = (s * 1664525 + 1013904223) | 0;
+    const n = ((s >>> 24) / 255 - 0.5) * amt;
+    img.data[p] += n; img.data[p + 1] += n; img.data[p + 2] += n;
+  }
+  ctx.putImageData(img, 0, 0);
+};

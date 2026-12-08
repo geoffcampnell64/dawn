@@ -15,9 +15,9 @@ ROOT = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(Path(__file__).parent))
 import data as D  # noqa: E402
 
-TRACKS = ['CODE-CHART', 'CODE-ABSTRACT', 'CODE-TYPE', 'BLENDER', 'HF-STILL', 'HF-VIDEO', 'ARCHIVE']
-LOOK_COL = {'A': '#5E666E', 'B': '#B3BAC1', 'C': '#111110', 'D': 'ink', 'E': '#9A9184', 'F': '#B89BD8', 'spine': '#FFFFFF', 'TYPE': 'ink'}
-LOOK_NAME = {'A': 'A Orbit (photo)', 'B': 'B Glass machine', 'C': 'C Network', 'D': 'D Print chart', 'E': 'E Working world (photo)', 'F': 'F Micro world', 'spine': 'Cube studio', 'TYPE': 'Type (print)'}
+TRACKS = ['CODE-CHART', 'CODE-ABSTRACT', 'CODE-TYPE', 'CODE-3D', 'MONTAGE', 'BLENDER', 'HF-STILL', 'HF-VIDEO', 'ARCHIVE']
+LOOK_COL = {'A': '#576779', 'B': '#88886F', 'C': '#545B86', 'D': '#D03A1F', 'E': '#C17B42', 'F': '#697D7C', 'spine': '#F5E6DE', 'TYPE': '#AF2D1D', 'X': '#F5E6DE'}
+LOOK_NAME = {'A': 'A Orbit (photo)', 'B': 'B Glass machine', 'C': 'C Network (Void)', 'D': 'D Terra chart', 'E': 'E Working world (photo)', 'F': 'F Micro world', 'spine': 'Cube studio', 'TYPE': 'Type on Terra', 'X': 'Circle burst'}
 PART_INK = {k: (c if c.startswith('#') else '#111110') for k, c, _, _ in D.INKS}
 def look_col(s):
     c = LOOK_COL[s['look']]
@@ -54,10 +54,11 @@ heroes = [s['id'] for s in shots if s['desc'].startswith('HERO')]
 md = ['# Shot guide (whole film)', '',
       f'Generated from `tools/shotguide/data.py` by `build.py`. **{len(shots)} shots · {total/60:.0f} min · {code/len(shots):.0%} made in code.** '
       'The shot list for every Part is `shots/film_shots.csv`; it supersedes `shots/part1_shots.csv` (Part One IDs kept).', '',
-      '## The idea: the world is photographed, the future is printed', '',
-      'Photographs are true colour and lit by the hour of the story, night to the next dawn. Everything made in code is print: bone paper or true black, '
-      'black ink and one flat spot ink per Part. Nothing glows; things arrive on a frame and snap. No colour means human or machine.', '',
-      '## Inks', '', '| Part | Ink | Hex | Refs |', '|---|---|---|---|'] + [f'| {k} | {n} | {c if c.startswith("#") else "spectrum"} | {r} |' for k, c, n, r in D.INKS] + [
+      '## The idea: one long sunrise, told in heat', '',
+      'Photographs show the real hour, from night to the next dawn. Graphics show it as heat on the Terra surface (ref DOG11): a dusty brown-black ground, '
+      'cool indigo bodies and burning edges. On every Part card the Earth rises higher and its limb burns wider. Heat means change; no colour means human or machine.', '',
+      '## Surfaces', '', '| Surface | Source | Use |', '|---|---|---|'] + [f'| {a} | {c} | {d} |' for a, _, c, d in D.SURFACES] + [
+      '', '## Terra palette (sampled from the heat refs)', '', 'See `theme/palette_heat.json` (50 colours). Terra ramp: ' + ', '.join(['#33261F', '#49231B', '#67261C', '#8C2A1D', '#AF2D1D', '#D03A1F', '#D15C29', '#C17B42', '#A8895C', '#88886F', '#697D7C', '#576779', '#545B86', '#4D4F7B', '#454964']) + '.',
       '', '## Influences', '', '| Source | Who / where | What we take |', '|---|---|---|'] + [f'| {a} | {b} | {c} |' for a, b, c in D.INFLUENCES] + ['',
       '## Rules', '']
 for t, d in D.RULES:
@@ -98,15 +99,17 @@ for r in used_refs:
     im.thumbnail((480, 360))
     im.save(site / 'img' / f'ref_{r}.jpg', quality=84)
 FRAMES = [
-    ('P1-003_CODE-ABSTRACT_v04_frame.png', 'P1-003', 'P1-003 v04 · the network searching: lines grow, die and re-route; found paths snap bold'),
-    ('TYPE-part3_v02.png', 'type', 'Part card v02 · paper, spot ink, Gap Ruler v2'),
-    ('TYPE-number_v02.png', 'type', 'Number card v02 · sizes true to the ratio (108,000 vs 9.2)'),
-    ('TYPE-part5_v02.png', 'type', 'Part Five card · fluoro pink'),
-    ('P1-019_v02.png', 'type', 'P1-019 v02 · title; real NASA plate goes behind (stand-in shown)'),
-    ('TYPE-part1_v02.png', 'type', 'Part One card · vermilion'),
-    ('P1-015a_CODE-ABSTRACT_v01_frame.png', 'P1-015a', 'P1-015a · pulling out to the grid of networks (v03 network; to update)'),
-    ('P1-001.png', 'type', 'P1-001 · Wells, the Archive voice (to restyle: no glow line)'),
-    ('P1-027_CODE-CHART_v03_frame.png', 'P1-027', 'P1-027 v03 · retired look: v04 moves to paper'),
+    ('P1-027_CODE-CHART_v05_f236.png', 'P1-027', 'P1-027 v05 · the machine curve as a DOG11 body: cool indigo, burning edge'),
+    ('TYPE-part5_v03.png', 'type', 'Part Five card · the Earth risen high, the limb burning wide'),
+    ('P1-019_v03.png', 'type', 'P1-019 · title over NASA iss061e123823 (real plate, public domain)'),
+    ('P1-004_coin_v01_f0.png', 'P1-004', 'P1-004 · THE COIN in code, heads: the version that goes well'),
+    ('P1-027_CODE-CHART_v05_f140.png', 'P1-027', 'P1-027 v05 · late 2028, the crossing'),
+    ('TYPE-number_v03.png', 'type', 'Number card · 108,000 and 9.2 as bodies at true area ratio'),
+    ('TYPE-part1_v03.png', 'type', 'Part One card · the Earth barely clearing the edge'),
+    ('TYPE-part3_spectral.png', 'type', 'Part Three card · the Spectral surface, for discovery'),
+    ('P1-003_CODE-ABSTRACT_v04_frame.png', 'P1-003', 'P1-003 v04 · the network on Void, searching'),
+    ('P1-001_v02.png', 'type', 'P1-001 · Wells, a thin burning limb at the bottom edge'),
+    ('TYPE-part6_v03.png', 'type', 'Part Six card · heat at its most dangerous'),
 ]
 frames = []
 for fn, folder, cap in FRAMES:
@@ -154,7 +157,7 @@ for i, p in enumerate(D.PARTS):
     refs = ''.join(f'<figure><img src="img/ref_{r}.jpg" alt="Reference {e(r)}" loading="lazy"><figcaption>{e(r)}</figcaption></figure>' for r in p['refs'])
     sigs = ''.join(f"<li><b>{e(s['id'])}</b> {e(s['desc'])}</li>" for s in sig)
     parts_html.append(f'''
-<section class="band part" id="{p['key'].lower()}" style="--pink:{dict((k, c) for k, c, _, _ in D.INKS)[p['key']]}">
+<section class="band part" id="{p['key'].lower()}" style="--sun:{p['sun']}">
   <div class="ph">
     <div>
       <p class="lines">{e(p['lines'])} · {e(p['hour'])}</p>
@@ -209,7 +212,7 @@ page = (tpl
         .replace('%%TRACKHEAD%%', ''.join(f'<th class=n>{e(t)}</th>' for t in TRACKS))
         .replace('%%PARTNAV%%', ''.join(f'<a href="#{p["key"].lower()}">{e(p["title"] or "Ending")}</a>' for p in D.PARTS))
         .replace('%%PARTSHTML%%', ''.join(parts_html))
-        .replace('%%INKS%%', ''.join(f'<div class=inkc><i style="background:{c}"></i><b>{e(n)}</b><span>{e(k.replace("P7", "Ending").replace("P", "Part "))} · {e(r)}</span></div>' for k, c, n, r in D.INKS))
+        .replace('%%INKS%%', ''.join(f'<div class=inkc><i style="background:{c}"></i><b>{e(a)}</b><span>{e(src)}</span><p>{e(use)}</p></div>' for a, c, src, use in D.SURFACES))
         .replace('%%INFL%%', ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b_)}</td><td>{e(c)}</td></tr>' for a, b_, c in D.INFLUENCES))
         .replace('%%DECISIONS%%', ''.join(f'<li>{e(d)}</li>' for d in D.DECISIONS)))
 assert '%%' not in page, re.findall('%%[A-Z]+%%', page)

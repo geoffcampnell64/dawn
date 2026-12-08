@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dawn shot guide</title>
-<meta name="claude:search" content="A cinematographer's shot guide for a 45-minute narrated video essay about the superintelligence era: a colour script of every shot at true time scale, visual rules, a three-voice type system, rhymes, a track budget and a shot table per part with reference images. Printed-lookbook styling: bone paper, black ink, one spot ink per part.">
+<meta name="claude:search" content="A cinematographer's shot guide for a 45-minute narrated video essay about the superintelligence era: a colour script of every shot at true time scale, visual rules, a three-voice type system, rhymes, a track budget and a shot table per part with reference images. Dark lookbook on the film's DOG11 heat palette: dusty brown-black, indigo and burning crimson.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap" rel="stylesheet">
 <style>
 /* VOICE    work: a production bible for one film, read by its maker and crew
-   IDEA     the guide is printed the way the film's graphics are: bone paper, black ink, one spot ink per Part
-   PICTURE  the colour script: every shot at true time scale, coloured by its Part ink (print) or grey (photo), hour line above, rhyme arcs below
-   COLOUR   paper ground in both themes; black ink; Part inks only as flat fields and stripes
-   TYPE     Archivo condensed black (Display) + IBM Plex Mono (Machine) + Newsreader italic (Archive)
+   IDEA     a cinematographer's lookbook printed on black, the way the film itself sits on black
+   PICTURE  the colour script: every shot at true time scale, lit by its Part's daylight, sun curve above, rhyme arcs below
+   COLOUR   DOG11 dusty brown-black ground; crest white ink; burning crimson/orange marks heat; dusty indigo for cool
+   TYPE     Archivo wide (the film's Narrator voice) + IBM Plex Mono (Machine) + Newsreader italic (Archive)
    LAYOUT   title and thesis across the top, colour script full width beneath, figures in a row; Parts as full-width bands */
-:root{color-scheme:light;--bg:#E8E5DC;--bg2:#DDD9CE;--ink:#111110;--mute:#5F5B54;--line:#C9C4B8;--gold:#111110;--cool:#111110;--pink:#111110}
+:root{color-scheme:dark;--bg:#1C1512;--bg2:#2A201B;--ink:#F5E6DE;--mute:#A8895C;--line:#3B2E25;--gold:#D15C29;--cool:#8F96C4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-weight:900;font-stretch:62%;letter-spacing:-.02em;line-height:.9;margin:0;text-transform:uppercase}
-h1{font-size:clamp(48px,9vw,132px);text-wrap:balance}
-h2{font-size:clamp(40px,5.4vw,76px)}
-h2 span{display:block;color:var(--mute);font-size:max(15px,.24em);font-weight:500;font-stretch:100%;text-transform:none;letter-spacing:0;line-height:1.3;margin-top:.6em}
-h3{font-size:17px;font-weight:700;font-stretch:100%;letter-spacing:0;line-height:1.2;text-transform:none;margin:1.4em 0 .3em}
+h1,h2,h3{font-weight:300;font-stretch:118%;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h2 span{display:block;color:var(--mute);font-size:.62em;margin-top:.2em}
+h3{font-size:17px;font-weight:600;font-stretch:100%;letter-spacing:0;margin:1.4em 0 .3em}
 p{margin:.4em 0}
 .mono,.lines,dt,.trk,td.id,.facts dd,.figs dd,figcaption,.read{font-family:"IBM Plex Mono",monospace}
-.lede{font-size:19px;max-width:66ch;color:var(--ink);margin-top:18px}
+.lede{font-size:18px;max-width:68ch;color:#E6D6CC}
 .nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:18px;font-size:15px}
 .nav a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
 .nav a:hover{color:var(--ink);border-color:var(--gold)}
@@ -39,7 +39,7 @@ p{margin:.4em 0}
 .read b{color:var(--ink);font-weight:500}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .figs dt{font-size:13px;color:var(--mute)}
-.figs dd{margin:0;font-size:clamp(34px,4vw,56px);font-family:"Archivo";font-stretch:62%;font-weight:900;line-height:1}
+.figs dd{margin:0;font-size:clamp(28px,3.2vw,40px);font-family:"Archivo";font-stretch:118%;font-weight:300}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 figure{margin:0}
 figure img{display:block;width:100%;height:auto;border-radius:2px;background:#000}
@@ -48,13 +48,13 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .rules{list-style:none;padding:0;margin:0;counter-reset:r}
 .rules li{padding:12px 0;border-top:1px solid var(--line)}
 .rules b{font-weight:600}
-.donts{padding-left:1.1em;margin:0}
+.donts{padding-left:1.1em;margin:0;color:#E6D6CC}
 .donts li{margin:.45em 0}
 .voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
 .voice{border-top:1px solid var(--line);padding-top:12px}
 .voice .vn{font-size:34px;line-height:1.1;margin:0}
 .v0 .vn{font-family:"Newsreader",serif;font-style:italic;font-weight:300}
-.v1 .vn{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:44px}
+.v1 .vn{font-stretch:125%;font-weight:250}
 .v2 .vn{font-family:"IBM Plex Mono",monospace;font-size:28px}
 .vf{color:var(--gold);font-size:14px;font-family:"IBM Plex Mono",monospace}
 .scroll{overflow-x:auto}
@@ -65,24 +65,26 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.id{white-space:nowrap;color:var(--ink)}
 td.nw{white-space:nowrap}
 tr.tot td{font-weight:600;border-top:1px solid var(--mute)}
-.shots td{color:var(--ink)}
+.shots td{color:#E6D6CC}
 .shots .desc{min-width:22em}
 .shots .cue{font-style:italic;font-family:"Newsreader",serif;font-size:15px;min-width:10em}
-.sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:0;outline:1px solid var(--line)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 .trk{font-size:12px;white-space:nowrap;padding:2px 6px;border:1px solid var(--line);border-radius:2px}
-.trk[data-t^="CODE"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.trk[data-t="BLENDER"]{border-color:var(--ink)}
-.part{border-top:14px solid var(--pink)}
+.trk[data-t^="CODE"]{border-color:#4D4F7B;color:var(--cool)}
+.trk[data-t^="HF"]{border-color:#8C2A1D;color:var(--gold)}
+.trk[data-t="BLENDER"]{border-color:#555;color:#E9E7E2}
+.trk[data-t="MONTAGE"]{border-color:#8C2A1D;color:#F5E6DE}
+.part{border-top:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,#AF2D1D calc(var(--sun)*16%),var(--bg)) 0,var(--bg) 360px)}
 .part .wrap>*{max-width:100%}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-.lines{color:var(--ink);font-size:13px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em}
-.idea{font-size:18px;max-width:62ch;margin-top:16px}
+.lines{color:var(--gold);font-size:14px;margin-bottom:10px}
+.idea{font-size:18px;max-width:62ch;color:#E6D6CC;margin-top:14px}
 .facts{display:flex;gap:26px;margin:0}
 .facts dt{font-size:13px;color:var(--mute)}
-.facts dd{margin:0;font-size:40px;font-family:"Archivo";font-stretch:62%;font-weight:900;line-height:1}
+.facts dd{margin:0;font-size:30px;font-family:"Archivo";font-stretch:118%;font-weight:300}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px)}
-.cols p{max-width:62ch}
-.sig{padding-left:1.1em;margin:0}
+.cols p{color:#E6D6CC;max-width:62ch}
+.sig{padding-left:1.1em;margin:0;color:#E6D6CC}
 .sig li{margin:.5em 0}
 .sig b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink);font-size:14px;margin-right:4px}
 .refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -90,11 +92,12 @@ tr.tot td{font-weight:600;border-top:1px solid var(--mute)}
 details{margin-top:26px;border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.dec{padding-left:1.1em}
-.inks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:20px}
-.inkc i{display:block;height:120px;margin-bottom:8px}
-.inkc b{display:block;font-stretch:62%;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1}
+.dec{padding-left:1.1em;color:#E6D6CC}
+.inks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:20px}
+.inkc i{display:block;height:90px;margin-bottom:10px}
+.inkc b{display:block;font-stretch:125%;font-weight:300;font-size:26px;line-height:1.1}
 .inkc span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute)}
+.inkc p{font-size:14px;margin-top:6px;color:#E6D6CC}
 .dec li{margin:.5em 0}
 svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 @media(max-width:860px){.two,.cols{grid-template-columns:minmax(0,1fr)}.voices{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:minmax(0,1fr)}}
@@ -105,10 +108,10 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 <body>
 <header class="band"><div class="wrap">
   <p class="lines">The Dawn of the Superintelligence Era · shot guide</p>
-  <h1>The world is photographed. The future is printed.</h1>
-  <p class="lede">Photographs are true colour, lit by the hour of the story, from night to the next dawn. Everything made in code is print: bone paper or true black, black ink, and one flat spot ink per Part. Nothing glows. Type is the image. Things arrive on a frame and snap. No colour means human or machine; the machine has one body, a network that searches.</p>
+  <h1>The film is one long sunrise, told in heat</h1>
+  <p class="lede">Photographs show the real hour, night to the next dawn. Graphics show it as heat on the Terra surface, matched to ref DOG11: a dusty brown-black ground, cool indigo bodies and burning edges, every colour sampled from the references. The heat is soft; every mark on it is crisp and thin. Nothing glows. Heat means change, and no colour means human or machine.</p>
   <div class="fig" id="cs" role="img" aria-label="Colour script of every shot in the film at true time scale"></div>
-  <p class="read" id="read">Hover or tap a shot to read it. Colour = the Part's ink for charts and type, black for the network, greys for photographs. Line above = the hour of the story. Ticks = person moments, squares = hero shots, arcs = rhymes.</p>
+  <p class="read" id="read">Hover or tap a shot to read it. Height of the line above = the hour (heat) of that Part. White ticks = person moments, orange dots = hero shots, arcs = rhymes.</p>
   <dl class="figs">
     <div><dt>Shots</dt><dd>%%NSHOTS%%</dd></div>
     <div><dt>Running time</dt><dd>%%MIN%% min</dd></div>
@@ -117,16 +120,16 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
     <div><dt>Generated stills</dt><dd>%%HFS%%</dd></div>
     <div><dt>Generated video</dt><dd>%%HFV%%</dd></div>
   </dl>
-  <nav class="nav"><a href="#frames">Style frames</a><a href="#inks">Inks</a><a href="#rules">Rules</a><a href="#infl">Influences</a><a href="#type">Type</a><a href="#rhymes">Rhymes</a><a href="#budget">Budget</a>%%PARTNAV%%<a href="#decide">Decisions</a></nav>
+  <nav class="nav"><a href="#frames">Style frames</a><a href="#surfaces">Surfaces</a><a href="#rules">Rules</a><a href="#infl">Influences</a><a href="#type">Type</a><a href="#rhymes">Rhymes</a><a href="#budget">Budget</a>%%PARTNAV%%<a href="#decide">Decisions</a></nav>
 </div></header>
 
 <section class="band" id="frames"><div class="wrap">
-  <h2>Style frames so far<span>Rendered in Remotion on the CPU. v04 network and v02 print frames first; older frames marked for restyling</span></h2>
+  <h2>Style frames so far<span>Rendered in code on the CPU (Remotion, three.js for the coin). Terra frames first</span></h2>
   <div class="gallery" style="margin-top:22px">%%FRAMES%%</div>
 </div></section>
 
-<section class="band" id="inks"><div class="wrap">
-  <h2>One ink per Part<span>Flat spot colours from the inspiration, printed on paper or black. They mark the Part, never a meaning.</span></h2>
+<section class="band" id="surfaces"><div class="wrap">
+  <h2>Surfaces<span>One master and three used for one job each. Terra is sampled from ref DOG11.</span></h2>
   <div class="inks">%%INKS%%</div>
 </div></section>
 
@@ -141,7 +144,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 </div></section>
 
 <section class="band" id="type"><div class="wrap">
-  <h2>Three voices of type<span>The past in serif italic, the display in condensed black, the machine in mono</span></h2>
+  <h2>Three voices of type<span>The past in serif italic, the narrator in a wide light grotesk, the machine in mono</span></h2>
   <div class="voices">%%VOICES%%</div>
 </div></section>
 
@@ -176,18 +179,18 @@ const draw=()=>{
   let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
   // sun curve
   let d='';PARTS.forEach((p,i)=>{const x0=x(p.t),x1=i+1<PARTS.length?x(PARTS[i+1].t):W,y=top-6-(top-30)*p.sun;d+=(i?'L':'M')+x0.toFixed(1)+','+y.toFixed(1)+'L'+x1.toFixed(1)+','+y.toFixed(1)});
-  s+=`<path d="${d}" fill="none" stroke="#111110" stroke-width="1.5"/>`;
-  PARTS.forEach((p,i)=>{const x0=x(p.t);s+=`<line x1="${x0}" x2="${x0}" y1="16" y2="${by+bh+8}" stroke="#C9C4B8"/>`;
-    if(!narrow||i%2===0)s+=`<text x="${x0+5}" y="14" fill="#5F5B54" font-size="12" font-family="IBM Plex Mono">${esc(p.name)}</text>`});
+  s+=`<path d="${d}" fill="none" stroke="#D15C29" stroke-width="1.5" opacity=".9"/>`;
+  PARTS.forEach((p,i)=>{const x0=x(p.t);s+=`<line x1="${x0}" x2="${x0}" y1="16" y2="${by+bh+8}" stroke="#3B2E25"/>`;
+    if(!narrow||i%2===0)s+=`<text x="${x0+5}" y="14" fill="#9A968F" font-size="12" font-family="IBM Plex Mono">${esc(p.name)}</text>`});
   // shots
-  BAND.forEach(b=>{s+=`<rect data-id="${b.id}" x="${x(b.t).toFixed(2)}" y="${by}" width="${Math.max(0.6,x(b.d)-0.5).toFixed(2)}" height="${bh}" fill="${b.c}"/>`;
-    if(b.person)s+=`<rect x="${(x(b.t+b.d/2)-1).toFixed(1)}" y="${by-12}" width="2" height="10" fill="#111110"/>`;
-    if(b.hero)s+=`<rect x="${(x(b.t+b.d/2)-3).toFixed(1)}" y="${by-10}" width="6" height="6" fill="#111110"/>`});
+  BAND.forEach(b=>{const k=0.28+0.72*b.sun;s+=`<rect data-id="${b.id}" x="${x(b.t).toFixed(2)}" y="${by}" width="${Math.max(0.6,x(b.d)-0.5).toFixed(2)}" height="${bh}" fill="${mix(b.c,k)}"/>`;
+    if(b.person)s+=`<rect x="${(x(b.t+b.d/2)-1).toFixed(1)}" y="${by-10}" width="2" height="8" fill="#F2EFE8"/>`;
+    if(b.hero)s+=`<circle cx="${x(b.t+b.d/2).toFixed(1)}" cy="${by-6}" r="2.6" fill="#D15C29"/>`});
   // rhyme arcs
   const base=by+bh+4;
   RHYMES.forEach(([k,a,c])=>{const A=byId[a],C=byId[c];if(!A||!C)return;const xa=x(A.t+A.d/2),xc=x(C.t+C.d/2),h=Math.min(H-base-14,(xc-xa)*0.22+10);
-    s+=`<path d="M${xa},${base} C${xa},${base+h} ${xc},${base+h} ${xc},${base}" fill="none" stroke="#111110" stroke-width="1" opacity=".5"/>`;
-    s+=`<text x="${((xa+xc)/2).toFixed(1)}" y="${(base+h*0.78+4).toFixed(1)}" fill="#111110" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">${k}</text>`});
+    s+=`<path d="M${xa},${base} C${xa},${base+h} ${xc},${base+h} ${xc},${base}" fill="none" stroke="#8F96C4" stroke-width="1" opacity=".6"/>`;
+    s+=`<text x="${((xa+xc)/2).toFixed(1)}" y="${(base+h*0.78+4).toFixed(1)}" fill="#8F96C4" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">${k}</text>`});
   s+='</svg>';host.innerHTML=s;
 };
 const ro=new ResizeObserver(draw);ro.observe(host);
