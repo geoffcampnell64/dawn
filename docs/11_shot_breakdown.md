@@ -22,9 +22,9 @@ BURST: FLASH-FORWARD. After the Wells card, 18 circles from later in the film cu
 - **On screen:** None.
 - **Cut & sound:** Each cut lands on a percussive hit (dry, close, no reverb). The last hit is followed by 1 s of total silence, then the VO starts on the next shot.
 
-### P1-002 · 10s · BLENDER · “Within about two years”
+### P1-002 · 10s · CODE-3D · “Within about two years”
 
-Earth night side from low orbit, NASA Black Marble lights tracing coastlines, thin blue limb. Terminator still off frame right.
+Earth night side from low orbit, NASA Black Marble lights tracing coastlines, thin blue limb. Terminator still off frame right. ROUTE: three.js globe from NASA Black Marble + Blue Marble textures; camera and terminator fully controlled.
 
 - **Frame:** Earth's night side from low orbit, 24 mm. The planet fills the lower two thirds, horizon tilted 6°. City lights trace the coastlines; the black of space above is empty, no stars.
 - **Move:** Slow drift right at orbital speed (about 1% of frame per second). The terminator is just off frame right, implied by a faint warmth on the right edge.
@@ -42,7 +42,7 @@ The network forms out of black in bursts: multi-ink neuron clusters, lines that 
 - **On screen:** None.
 - **Cut & sound:** Hard cut in. Sound: dry clicks on each snap, a high soft tick when a path locks.
 
-### P1-003a · 9s · HF-STILL · “more of its physical work as well”
+### P1-003a · 9s · GEN-STILL · “more of its physical work as well”
 
 A glass-and-aluminium gripper suspended in a black void, one hard key from screen right (ref TCR13 lit dark).
 
@@ -72,7 +72,7 @@ The coin slows to near-stillness, edge-on, a single point of sun catching the ri
 - **On screen:** None.
 - **Cut & sound:** The ring from P1-004 continues and decays. Cut on the end of the sentence.
 
-### P1-005 · 11s · HF-STILL · “In an ordinary week”
+### P1-005 · 11s · GEN-STILL · “In an ordinary week”
 
 Dawn shift change at a container port from high: streams of tiny figures in hi-vis between stacks. SM: "3.5 billion people go to work".
 
@@ -82,7 +82,7 @@ Dawn shift change at a container port from high: streams of tiny figures in hi-v
 - **On screen:** Small mono label lower left: “3.5 billion people go to work”.
 - **Cut & sound:** Cut on “ordinary week”. Port ambience: reversing beepers, distant clangs, low.
 
-### P1-005a · 8s · CODE-CHART · “something like eight trillion hours”
+### P1-005a · 8s · CODE-CHART · “Roughly six in ten adults have a job”
 
 THE WORKING WEEK, as arithmetic (chart kit: week): 3.5 billion people x 40+ hours x 52 weeks, a hairline rule, then ≈ 8 trillion hours a year; eight small Terra bodies appear beneath = the eight cubes of P1-007. Sets the cube unit before the cubes arrive.
 
@@ -92,7 +92,7 @@ THE WORKING WEEK, as arithmetic (chart kit: week): 3.5 billion people x 40+ hour
 - **On screen:** 3.5 billion · x 40+ hours · x 52 weeks · ≈ 8 trillion hours a year · one cube = one trillion hours.
 - **Cut & sound:** A soft tick per line, a low note on the product. Hard cut to the worker (P1-006).
 
-### P1-006 · 14s · HF-STILL · “eight trillion hours”
+### P1-006 · 14s · GEN-STILL · “eight trillion hours”
 
 PERSON MOMENT. One worker in orange at the foot of a rust-red hull that fills the frame (ref I11). Held long; near silence under the VO.
 
@@ -132,7 +132,7 @@ The same 8 cubes take two tones: 2 thinking, 6 physical.
 - **On screen:** Two tiny mono labels on the floor: “thinking · 2”, “physical · 6”.
 - **Cut & sound:** A single click on the snap.
 
-### P1-009a · 9s · HF-STILL · “fields and factories, kitchens and care homes”
+### P1-009a · 9s · GEN-STILL · “fields and factories, kitchens and care homes”
 
 A single combine crossing a vast field at first light, low angle, operator tiny in the cab.
 
@@ -182,9 +182,9 @@ A lab's research as a 100% bar: ~0% at the start of 2026 to ~25%, the share fill
 - **On screen:** “share of a lab's research done by AI” · 0% → 25%.
 - **Cut & sound:** Dry clicks.
 
-### P1-014 · 12s · HF-VIDEO · “data centres full of chips”
+### P1-014 · 12s · STOCK · “data centres full of chips”
 
-Endless server hall, one-point perspective, symmetrical. One technician far down the aisle.
+Endless server hall, one-point perspective, symmetrical. One technician far down the aisle. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** Server hall in one-point perspective, symmetrical, the aisle vanishing dead centre. One technician far down the aisle, tiny.
 - **Move:** Slow push down the aisle, 4% over 12 s. Status LEDs blink in irregular rhythm.
@@ -232,7 +232,7 @@ The successors tighten into a ring of light streams that accelerates (ref DOG1 f
 - **On screen:** None.
 - **Cut & sound:** A rising pulse that cuts off dead on the last word.
 
-### P1-018 · 12s · HF-STILL · “held back by the physical world”
+### P1-018 · 12s · GEN-STILL · “held back by the physical world”
 
 Data campus beside a cooling tower at dusk, hard low light (ref DC1). The horizon sits exactly where the limb will be in the next shot.
 
@@ -262,7 +262,7 @@ Part card: the Earth just clearing the bottom edge, its limb a thin crimson line
 - **On screen:** “Part One” (mono, small) · “The Two Crossovers” (light wide, 170 px) · ruler: thinking late 2028, physical 2041.
 - **Cut & sound:** One low note.
 
-### P1-021 · 11s · HF-STILL · “an automated AI researcher in 2027”
+### P1-021 · 11s · GEN-STILL · “an automated AI researcher in 2027”
 
 Data campus at dawn in layered mist, from the air (DC3 subject, G7 light).
 
@@ -302,7 +302,7 @@ The medoid line snaps to full black weight; the rest drop to a 10% grey hairline
 - **On screen:** “a typical run that goes well” labelled directly on the line.
 - **Cut & sound:** The rain sound cuts on the snap.
 
-### P1-025 · 11s · HF-STILL · “a country of geniuses in a data centre”
+### P1-025 · 11s · GEN-STILL · “a country of geniuses in a data centre”
 
 A data centre at night lit from inside like a city, windows of cool light in a black field.
 
@@ -392,7 +392,7 @@ Continues from the P1-015a volume: millions of minds in every direction lean tow
 - **On screen:** None.
 - **Cut & sound:** Clicks gathering into one sustained tone.
 
-### P1-032 · 12s · HF-STILL · “Physical work runs on a slower clock”
+### P1-032 · 12s · GEN-STILL · “Physical work runs on a slower clock”
 
 Robot arms on a production line, golden low sun through high windows.
 
@@ -412,7 +412,7 @@ ROBOTS TODAY (chart kit: robots): one square = 10,000 robots. 500 cool squares o
 - **On screen:** industrial robots at work · over 5 million · humanoids shipped in 2026 · about 60,000 · one square = 10,000 robots.
 - **Cut & sound:** A dry rattle as the grid fills; one bright tick for the humanoids.
 
-### P1-033 · 11s · HF-STILL · “the motors, gearboxes, batteries”
+### P1-033 · 11s · GEN-STILL · “the motors, gearboxes, batteries”
 
 Glass-machine render of an actuator and gearbox on white (ref TCR2).
 
@@ -422,9 +422,9 @@ Glass-machine render of an actuator and gearbox on white (ref TCR2).
 - **On screen:** Small mono callouts: motor · gearbox · battery.
 - **Cut & sound:** Soft mechanical ticks.
 
-### P1-034 · 12s · HF-VIDEO · “Humanoids are the newest arrivals”
+### P1-034 · 12s · GEN-VIDEO · “Humanoids are the newest arrivals”
 
-A humanoid walks a factory aisle, wide, people working nearby at true scale.
+A humanoid walks a factory aisle, wide, people working nearby at true scale. ROUTE: generate 5 s at 720p, slow 2x with frame interpolation, upscale to 1080p.
 
 - **Frame:** A humanoid walking down a factory aisle, wide, people working at stations nearby at true scale.
 - **Move:** Locked off; the humanoid walks from far to mid-ground over 12 s.
@@ -432,7 +432,7 @@ A humanoid walks a factory aisle, wide, people working nearby at true scale.
 - **On screen:** None.
 - **Cut & sound:** Factory ambience; footsteps of the humanoid slightly too regular.
 
-### P1-035 · 10s · HF-STILL · “The joints alone”
+### P1-035 · 10s · GEN-STILL · “The joints alone”
 
 An exploded humanoid joint floating on white, parts spaced like a technical drawing.
 
@@ -472,7 +472,7 @@ Both crossovers on one timeline; the chart collapses into the Gap Ruler, which i
 - **On screen:** “late 2028” · “2041” · “the gap”.
 - **Cut & sound:** A single deep hit on the collapse.
 
-### P1-039 · 9s · HF-STILL · “design far more than we can build”
+### P1-039 · 9s · GEN-STILL · “design far more than we can build”
 
 RHYME A. Empty deepwater port zone at dusk, cranes idle, flat ground waiting. Locked position, reused in P5-004.
 
@@ -492,7 +492,7 @@ Dot strip 0–100% of published estimates; lab leaders' 10–25% bracket marked.
 - **On screen:** “0%” · “100%” · “lab leaders: 10–25%”.
 - **Cut & sound:** Ticks.
 
-### P1-040a · 8s · HF-STILL · “a bridge or an airliner”
+### P1-040a · 8s · GEN-STILL · “a bridge or an airliner”
 
 A suspension bridge in fog, one-point, symmetrical, deck vanishing into white.
 
@@ -522,7 +522,7 @@ Part card, Gap Ruler lit 2027–2030.
 - **On screen:** “Part Two” (mono, small) · “The Takeoff and the Pact” (light wide) · ruler span 2027–2030.
 - **Cut & sound:** A low note, a tone below Part One's. Hard cut out.
 
-### P2-002 · 10s · HF-STILL · “It's 2027”
+### P2-002 · 10s · GEN-STILL · “It's 2027”
 
 A data campus at 3 a.m. in fog, symmetrical, only the cool glow of racks through louvres.
 
@@ -542,7 +542,7 @@ The network grows its successor from its own clusters; the child copies the pare
 - **On screen:** None.
 - **Cut & sound:** Clicks; a rising tone as the child separates, cut off when it stops moving.
 
-### P2-004 · 16s · HF-STILL · “people review a small sample”
+### P2-004 · 16s · GEN-STILL · “people review a small sample”
 
 PERSON MOMENT. One reviewer from behind before a wall of screens; the scrolling output is real text composited in code, never generated text.
 
@@ -602,7 +602,7 @@ An approval log in mono: lines stamped "approved" faster than they can be read u
 - **On screen:** “approved” in mono, repeating; timestamps beside each.
 - **Cut & sound:** Stamp sounds accelerating into a buzz, cut dead on the next shot.
 
-### P2-010 · 12s · HF-STILL · “no longer decide anything that matters”
+### P2-010 · 12s · GEN-STILL · “no longer decide anything that matters”
 
 RHYME B. An empty parliament chamber, one shaft of hard light across the benches. Reused full in P7-027.
 
@@ -642,7 +642,7 @@ Real mathematics: points of an elliptic curve over a finite field drawn as a lat
 - **On screen:** Small mono: “y² = x³ + 7 (mod p)”.
 - **Cut & sound:** A dry crackle following the tendril.
 
-### P2-014 · 10s · HF-STILL · “a power grid's controls”
+### P2-014 · 10s · GEN-STILL · “a power grid's controls”
 
 A grid control room at night, wall-sized network map, one operator small and from behind.
 
@@ -762,9 +762,9 @@ The two halves label themselves; the domestic half fills with a field of small d
 - **On screen:** “international” · “domestic”.
 - **Cut & sound:** A soft rustle with each wave.
 
-### P2-026 · 11s · BLENDER · “the best inspection tool is the chip itself”
+### P2-026 · 11s · GEN-STILL · “the best inspection tool is the chip itself”
 
-THE CHIP (one asset, reused in P4): a translucent package, exploded layers, single cool key light.
+THE CHIP (one asset, reused in P4): a translucent package, exploded layers, single cool key light. ROUTE: generated still + 2.5D; P4-022 is an image edit of the P2-026 chip so it stays one object.
 
 - **Frame:** THE CHIP: a translucent package with exploded layers floating on black, 85 mm, three-quarter view.
 - **Move:** Slow orbit 25°.
@@ -802,7 +802,7 @@ Streams leave a building outline and pass through a thin measuring line without 
 - **On screen:** None.
 - **Cut & sound:** A soft continuous flow.
 
-### P2-030 · 12s · HF-STILL · “independent testing”
+### P2-030 · 12s · GEN-STILL · “independent testing”
 
 A white test room, a glass vessel on a plinth (ref TCR5); the network is composited inside the glass in code.
 
@@ -842,9 +842,9 @@ An editorial page (ref DOG7): weights, whistleblowers, DNA screening, grids and 
 - **On screen:** weights · whistleblowers · DNA screening · grids and water · launch decisions.
 - **Cut & sound:** One tick per item.
 
-### P2-034 · 11s · BLENDER · “None of it holds if it stays national”
+### P2-034 · 11s · CODE-3D · “None of it holds if it stays national”
 
-Earth at night, rotating slowly from the Americas toward East Asia.
+Earth at night, rotating slowly from the Americas toward East Asia. ROUTE: three.js globe from NASA Black Marble + Blue Marble textures; camera and terminator fully controlled.
 
 - **Frame:** Earth at night from orbit, 35 mm, the Americas at left.
 - **Move:** Slow orbit, rotating toward East Asia over 11 s.
@@ -882,7 +882,7 @@ Gap Ruler: Pact markers placed left of the late-2028 crossover.
 - **On screen:** Marker labels.
 - **Cut & sound:** Ticks.
 
-### P2-038 · 11s · HF-STILL · “the economy needed their work”
+### P2-038 · 11s · GEN-STILL · “the economy needed their work”
 
 RHYME C. The P1-005 port shift change, regraded colder and seen from the same position.
 
@@ -892,7 +892,7 @@ RHYME C. The P1-005 port shift change, regraded colder and seen from the same po
 - **On screen:** None.
 - **Cut & sound:** Thinner ambience than P1-005.
 
-### P2-039 · 11s · HF-STILL · “the intelligence curse”
+### P2-039 · 11s · GEN-STILL · “the intelligence curse”
 
 Pumpjacks in heat haze at dusk, silhouettes, a distant lit compound. SM: "resource curse".
 
@@ -932,7 +932,7 @@ Three-step stair (wage supports → partial → full dividend); the statistics a
 - **On screen:** wage supports → partial → full dividend.
 - **Cut & sound:** Three ticks.
 
-### P2-043 · 10s · HF-STILL · “Anyone who wants a job”
+### P2-043 · 10s · GEN-STILL · “Anyone who wants a job”
 
 A care worker and an older man walking slowly in a garden at golden hour, small in frame.
 
@@ -942,7 +942,7 @@ A care worker and an older man walking slowly in a garden at golden hour, small 
 - **On screen:** None.
 - **Cut & sound:** Birds.
 
-### P2-044 · 11s · HF-STILL · “Since 1982, Alaska”
+### P2-044 · 11s · GEN-STILL · “Since 1982, Alaska”
 
 An Alaskan town under mountains at blue dusk, the first warm windows of the film's night (refs C1–C3).
 
@@ -982,9 +982,9 @@ The Pact diagram assembles complete; every part lit.
 - **On screen:** All labels.
 - **Cut & sound:** A building tone that resolves.
 
-### P2-048 · 10s · BLENDER · “China would have to decide”
+### P2-048 · 10s · CODE-3D · “China would have to decide”
 
-Earth at night: both coasts of the Pacific lit, the limb thin and blue.
+Earth at night: both coasts of the Pacific lit, the limb thin and blue. ROUTE: three.js globe from NASA Black Marble + Blue Marble textures; camera and terminator fully controlled.
 
 - **Frame:** Earth at night: both coasts of the Pacific lit.
 - **Move:** Slow orbit.
@@ -1072,7 +1072,7 @@ A checker log ends on one word, "verified", in mono.
 - **On screen:** “verified”.
 - **Cut & sound:** Silence on the stop.
 
-### P3-007 · 11s · HF-STILL · “still working to absorb the mathematics”
+### P3-007 · 11s · GEN-STILL · “still working to absorb the mathematics”
 
 An empty lecture hall at dawn, blackboards full, first light raking across chalk.
 
@@ -1102,9 +1102,9 @@ A linear timeline pulls back from 2026 past the pyramids and the end of the ice 
 - **On screen:** “pyramids” · “end of the ice age” · “12,000–35,000 years”.
 - **Cut & sound:** Thumps per snap.
 
-### P3-010 · 12s · HF-VIDEO · “robots run experiments around the clock”
+### P3-010 · 12s · STOCK · “robots run experiments around the clock”
 
-A self-driving lab at night: white benches, arms moving vials, symmetrical aisle.
+A self-driving lab at night: white benches, arms moving vials, symmetrical aisle. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** A self-driving lab at night: white benches, arms moving vials down a symmetrical aisle.
 - **Move:** Slow push.
@@ -1122,7 +1122,7 @@ A property curve drawn first, then a crystal lattice assembles to match it.
 - **On screen:** Property label in mono.
 - **Cut & sound:** Tones.
 
-### P3-012 · 11s · HF-STILL · “batteries … magnets … membranes … alloys”
+### P3-012 · 11s · GEN-STILL · “batteries … magnets … membranes … alloys”
 
 Four specimens on a white bench in a row, one hard key, like a museum plate.
 
@@ -1132,7 +1132,7 @@ Four specimens on a white bench in a row, one hard key, like a museum plate.
 - **On screen:** battery · magnet · membrane · alloy, in mono.
 - **Cut & sound:** Soft clicks.
 
-### P3-013 · 11s · HF-STILL · “quantum computers that correct their own errors”
+### P3-013 · 11s · GEN-STILL · “quantum computers that correct their own errors”
 
 A dilution refrigerator rendered in near-monochrome on black with one cool accent; not the gold cliché.
 
@@ -1152,9 +1152,9 @@ Molecules as crisp line drawings on the Spectral surface, snapping into new bond
 - **On screen:** None.
 - **Cut & sound:** Clicks.
 
-### P3-015 · 14s · HF-VIDEO · “a predictive virtual cell”
+### P3-015 · 14s · STOCK · “a predictive virtual cell”
 
-HERO. Inside a living cell in true-colour microscopy palette (SEM greys, stained pink and violet), shallow focus, slow drift through organelles.
+HERO. Inside a living cell in true-colour microscopy palette (SEM greys, stained pink and violet), shallow focus, slow drift through organelles. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** HERO. Inside a living cell, true-colour microscopy palette, shallow focus.
 - **Move:** Slow drift right through organelles for 14 s.
@@ -1192,7 +1192,7 @@ A brain as a point atlas, each cell type its own colour (network language).
 - **On screen:** None.
 - **Cut & sound:** Clicks.
 
-### P3-019 · 11s · HF-STILL · “implants that restore lost speech”
+### P3-019 · 11s · GEN-STILL · “implants that restore lost speech”
 
 A rehab corridor in morning light; a patient takes steps between parallel bars with a physio, wide, from behind.
 
@@ -1212,7 +1212,7 @@ WHO malaria deaths 2000–2024 solid, then dashed from today.
 - **On screen:** Direct labels.
 - **Cut & sound:** Drone.
 
-### P3-021 · 10s · HF-STILL · “A single-dose cure”
+### P3-021 · 10s · GEN-STILL · “A single-dose cure”
 
 Macro: red blood cells, one carrying a parasite, true colour, SEM-style.
 
@@ -1242,7 +1242,7 @@ Map of sub-Saharan Africa; regions clear one by one (marked illustrative).
 - **On screen:** “illustrative”.
 - **Cut & sound:** Ticks.
 
-### P3-024 · 12s · HF-STILL · “more children reaching school age”
+### P3-024 · 12s · GEN-STILL · “more children reaching school age”
 
 A dirt road to a school at early morning, children small and far, long shadows, no faces.
 
@@ -1252,7 +1252,7 @@ A dirt road to a school at early morning, children small and far, long shadows, 
 - **On screen:** None.
 - **Cut & sound:** Children's voices, far.
 
-### P3-025 · 9s · HF-STILL · “Tuberculosis follows”
+### P3-025 · 9s · GEN-STILL · “Tuberculosis follows”
 
 SEM-style black-and-white bacteria (ref MIA8).
 
@@ -1262,7 +1262,7 @@ SEM-style black-and-white bacteria (ref MIA8).
 - **On screen:** None.
 - **Cut & sound:** Hum.
 
-### P3-026 · 11s · HF-STILL · “short around eleven million health workers”
+### P3-026 · 11s · GEN-STILL · “short around eleven million health workers”
 
 A crowded clinic waiting room from high, warm light, nobody in close-up.
 
@@ -1292,9 +1292,9 @@ Columns of paper titles streaming upward and absorbed (real public titles set in
 - **On screen:** Real public titles set in code.
 - **Cut & sound:** Paper rush.
 
-### P3-029 · 18s · HF-VIDEO · “three in the morning”
+### P3-029 · 18s · GEN-STILL · “three in the morning”
 
-PERSON MOMENT. A parent on a kitchen floor at 3 a.m., child asleep on their shoulder, the only light a phone. Shot wide from the doorway; mostly darkness. Breathing motion only.
+PERSON MOMENT. A parent on a kitchen floor at 3 a.m., child asleep on their shoulder, the only light a phone. Shot wide from the doorway; mostly darkness. Breathing motion only. ROUTE: generated still + 2.5D depth parallax; mist, haze, dust or screen glow added in code.
 
 - **Frame:** PERSON MOMENT. A parent on a kitchen floor at 3 a.m., child asleep on their shoulder, shot wide from the doorway.
 - **Move:** Locked off for 18 s. Breathing motion only.
@@ -1372,7 +1372,7 @@ The Gap Ruler carries the firsts: cholesterol edit 2032, Alzheimer's test, insul
 - **On screen:** cholesterol edit 2032 · Alzheimer's test · insulin cells · hearts regrown · HIV · cancer by 2040.
 - **Cut & sound:** One tone per first.
 
-### P3-037 · 10s · HF-STILL · “damaged hearts are regrown”
+### P3-037 · 10s · GEN-STILL · “damaged hearts are regrown”
 
 Macro: heart muscle cells re-forming, violet and white (ref MIA10).
 
@@ -1402,7 +1402,7 @@ Dumbbells: world and the lowest regions, today vs 2040.
 - **On screen:** Labels.
 - **Cut & sound:** Ticks.
 
-### P3-040 · 10s · HF-STILL · “die young of diseases we already know how to beat”
+### P3-040 · 10s · GEN-STILL · “die young of diseases we already know how to beat”
 
 A rural clinic at sunrise, solar panel on the roof, a queue small in the distance.
 
@@ -1462,9 +1462,9 @@ Part card: the Earth half-risen, the limb burning (v03 system).
 - **On screen:** “Part Four” · “The Engine” · ruler.
 - **Cut & sound:** One note, a step higher than Part Three.
 
-### P4-002 · 13s · HF-VIDEO · “the limit on AI is electricity”
+### P4-002 · 13s · STOCK · “the limit on AI is electricity”
 
-HERO. Transmission towers marching through layered dawn mist (ref G7), sun just off frame right.
+HERO. Transmission towers marching through layered dawn mist (ref G7), sun just off frame right. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** HERO. Transmission towers marching away through layered dawn mist, 135 mm compressing the rows. Towers on the left third; the sun just off frame right.
 - **Move:** Slow drift right for 13 s; the mist layers move at different speeds.
@@ -1492,7 +1492,7 @@ Stacked area 3.9 → 15 TW, AI's share on top as its own band.
 - **On screen:** “3.9 TW” · “15 TW” · “AI” labelled on its band.
 - **Cut & sound:** Rising drone.
 
-### P4-005 · 11s · HF-STILL · “burn natural gas beside it”
+### P4-005 · 11s · GEN-STILL · “burn natural gas beside it”
 
 Gas turbines beside a data campus at dusk, exhaust lit from below. SM: "designed life 40 years". (Reused dark in the Ending.)
 
@@ -1522,9 +1522,9 @@ A heat field slowly thickening over a dark horizon (ref DOG3).
 - **On screen:** None.
 - **Cut & sound:** Low rumble building.
 
-### P4-008 · 14s · HF-VIDEO · “solar leads it”
+### P4-008 · 14s · STOCK · “solar leads it”
 
-HERO. Sunrise over a vast solar field, rows to the vanishing point, sun in frame right. The film's literal dawn.
+HERO. Sunrise over a vast solar field, rows to the vanishing point, sun in frame right. The film's literal dawn. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** HERO. A vast solar field at sunrise, rows to a vanishing point, 24 mm low. The sun in frame right, just clearing the horizon.
 - **Move:** Slow drift right for 14 s.
@@ -1552,9 +1552,9 @@ Solar fleet bars: real years solid, simulated years outlined; 2025 share under a
 - **On screen:** “3 TW” · “2025: under a tenth”.
 - **Cut & sound:** Ticks.
 
-### P4-011 · 12s · HF-VIDEO · “once robots take over the installation”
+### P4-011 · 12s · GEN-VIDEO · “once robots take over the installation”
 
-Installation robots laying panels at golden hour, crews small behind them (ref S4).
+Installation robots laying panels at golden hour, crews small behind them (ref S4). ROUTE: generate 5 s at 720p, slow 2x with frame interpolation, upscale to 1080p.
 
 - **Frame:** Installation robots laying panels at golden hour, 50 mm; human crews small behind them.
 - **Move:** Drift right along the row.
@@ -1582,7 +1582,7 @@ A continent at night as a network: loads and supply balancing in a slow pulse.
 - **On screen:** None.
 - **Cut & sound:** Slow pulse.
 
-### P4-014 · 10s · HF-STILL · “Cheap sodium batteries”
+### P4-014 · 10s · GEN-STILL · “Cheap sodium batteries”
 
 Battery cells in glass-machine style, one cool light (ref TCR6).
 
@@ -1622,7 +1622,7 @@ A route draws itself across real elevation contours (public SRTM data), checking
 - **On screen:** Distance counter in mono.
 - **Cut & sound:** Ticks per survey mark.
 
-### P4-018 · 10s · HF-STILL · “solid-state versions”
+### P4-018 · 10s · GEN-STILL · “solid-state versions”
 
 A solid-state transformer render, open frame, copper and silicon (ref G5).
 
@@ -1632,9 +1632,9 @@ A solid-state transformer render, open frame, copper and silicon (ref G5).
 - **On screen:** None.
 - **Cut & sound:** Electrical hum.
 
-### P4-019 · 16s · HF-VIDEO · “Robots string the lines”
+### P4-019 · 16s · GEN-STILL · “Robots string the lines”
 
-PERSON MOMENT. Two line workers on the crossarm of a giant tower in morning mist, robots stringing cable beside them (ref G4).
+PERSON MOMENT. Two line workers on the crossarm of a giant tower in morning mist, robots stringing cable beside them (ref G4). ROUTE: generated still + 2.5D depth parallax; mist, haze, dust or screen glow added in code.
 
 - **Frame:** PERSON MOMENT. Two line workers on the crossarm of a giant tower in morning mist; robots stringing cable beside them. Workers small, upper third.
 - **Move:** Locked off for 16 s.
@@ -1662,9 +1662,9 @@ Unit-block pull-out: one block today, 2,000 by 2040.
 - **On screen:** “×2,000 by 2040”.
 - **Cut & sound:** Thumps.
 
-### P4-022 · 12s · BLENDER · “stacked into three-dimensional blocks with coolant”
+### P4-022 · 12s · GEN-STILL · “stacked into three-dimensional blocks with coolant”
 
-THE CHIP from P2, now stacked; coolant channels as clear glass through the layers, no glow (ref TCR7).
+THE CHIP from P2, now stacked; coolant channels as clear glass through the layers, no glow (ref TCR7). ROUTE: generated still + 2.5D; P4-022 is an image edit of the P2-026 chip so it stays one object.
 
 - **Frame:** THE CHIP from P2, now stacked into a 3D block.
 - **Move:** Slow orbit.
@@ -1692,7 +1692,7 @@ A computation runs forward and then backward, its streams retracing; the Gap Rul
 - **On screen:** Gap Ruler mark “after 2040”.
 - **Cut & sound:** A tone played forward then reversed.
 
-### P4-025 · 10s · HF-STILL · “Its fuel comes from seawater”
+### P4-025 · 10s · GEN-STILL · “Its fuel comes from seawater”
 
 Open sea at dawn, horizon dead level, moon fading (ref SAS2).
 
@@ -1702,9 +1702,9 @@ Open sea at dawn, horizon dead level, moon fading (ref SAS2).
 - **On screen:** None.
 - **Cut & sound:** Sea.
 
-### P4-026 · 13s · HF-VIDEO · “a plasma many times hotter than the Sun”
+### P4-026 · 13s · STOCK · “a plasma many times hotter than the Sun”
 
-Inside a tokamak: the ring of plasma brightens (ref TCR9), one-point, symmetrical.
+Inside a tokamak: the ring of plasma brightens (ref TCR9), one-point, symmetrical. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** Inside a tokamak, one-point and symmetrical.
 - **Move:** Slow push; the plasma ring brightens.
@@ -1722,7 +1722,7 @@ One bar: heating power in, more than ten times out.
 - **On screen:** “×10”.
 - **Cut & sound:** Hit.
 
-### P4-028 · 11s · HF-STILL · “the first fusion power plants are under construction”
+### P4-028 · 11s · GEN-STILL · “the first fusion power plants are under construction”
 
 A fusion plant construction site at sunrise, cranes tiny against the dome.
 
@@ -1742,7 +1742,7 @@ Part card: the Earth filling the lower frame, the limb burning wide; span 2030�
 - **On screen:** “Part Five” · “The Hands” · span 2030–2040.
 - **Cut & sound:** One bright note.
 
-### P5-002 · 11s · HF-STILL · “people still do most of the world's physical work”
+### P5-002 · 11s · GEN-STILL · “people still do most of the world's physical work”
 
 Two dockers on a quay in morning sun, full figures, ship behind (ref I24).
 
@@ -1762,9 +1762,9 @@ Split frame: a mono clock running 13:00 → 17:00 beside five years of permit st
 - **On screen:** Clock · calendar · stamps.
 - **Cut & sound:** Clock tick against stamp thuds.
 
-### P5-004 · 13s · HF-VIDEO · “special economic zones, usually at deepwater ports”
+### P5-004 · 13s · GEN-STILL · “special economic zones, usually at deepwater ports”
 
-RHYME A pays off. Same position as P1-039, now golden morning: halls rising, cranes working, ships berthed.
+RHYME A pays off. Same position as P1-039, now golden morning: halls rising, cranes working, ships berthed. ROUTE: generated still + 2.5D depth parallax; mist, haze, dust or screen glow added in code.
 
 - **Frame:** RHYME A pays off. The P1-039 port zone from exactly the same position.
 - **Move:** Locked off.
@@ -1772,9 +1772,9 @@ RHYME A pays off. Same position as P1-039, now golden morning: halls rising, cra
 - **On screen:** None.
 - **Cut & sound:** Busy port, full.
 
-### P5-005 · 14s · BLENDER · “a factory cell can make a copy of itself”
+### P5-005 · 14s · GEN-STILL · “a factory cell can make a copy of itself”
 
-A white factory cell builds its copy beside it; the copies tile outward. Mono doubling counter.
+A white factory cell builds its copy beside it; the copies tile outward. Mono doubling counter. ROUTE: one generated factory-cell still; the tiling outward and the counter in code (2.5D).
 
 - **Frame:** A white factory cell on an endless white floor, 35 mm.
 - **Move:** Pull out; the cell builds its copy beside it; copies tile outward.
@@ -1782,7 +1782,7 @@ A white factory cell builds its copy beside it; the copies tile outward. Mono do
 - **On screen:** Mono doubling counter.
 - **Cut & sound:** Thuds accelerating.
 
-### P5-006 · 11s · HF-STILL · “people set the goals and check the work”
+### P5-006 · 11s · GEN-STILL · “people set the goals and check the work”
 
 An engineer on a gantry above a robotic hall, gold window light, small.
 
@@ -1812,7 +1812,7 @@ Humanoid production bars: 1M (2031) → 100M (2038) a year.
 - **On screen:** Values on bars.
 - **Cut & sound:** Ticks.
 
-### P5-009 · 11s · HF-STILL · “the difference between renting and owning”
+### P5-009 · 11s · GEN-STILL · “the difference between renting and owning”
 
 A young couple from behind in front of a new house at dusk, porch light on, street just finished.
 
@@ -1832,7 +1832,7 @@ The cubes return: thinking cubes have turned machine-coloured; the physical cube
 - **On screen:** None.
 - **Cut & sound:** Soft thud.
 
-### P5-011 · 11s · HF-STILL · “the office work that pays for mortgages”
+### P5-011 · 11s · GEN-STILL · “the office work that pays for mortgages”
 
 An office tower at night, half its floors dark, symmetrical. (Reused in the Ending.)
 
@@ -1842,7 +1842,7 @@ An office tower at night, half its floors dark, symmetrical. (Reused in the Endi
 - **On screen:** None.
 - **Cut & sound:** City hush.
 
-### P5-012 · 16s · HF-STILL · “wages come under pressure”
+### P5-012 · 16s · GEN-STILL · “wages come under pressure”
 
 PERSON MOMENT. A laid-off office worker on concrete steps at dawn, phone in hand, wide and small.
 
@@ -1872,7 +1872,7 @@ One stacked bar of world CO2 with steel's 7–9% lit.
 - **On screen:** “steel 7–9%”.
 - **Cut & sound:** Click.
 
-### P5-015 · 11s · HF-STILL · “burning coal to strip the oxygen”
+### P5-015 · 11s · GEN-STILL · “burning coal to strip the oxygen”
 
 A blast furnace pour: molten orange, sparks, a worker small in silver (ref I16).
 
@@ -1902,7 +1902,7 @@ Industry on new processes 3% → 36%.
 - **On screen:** Labels.
 - **Cut & sound:** Click.
 
-### P5-018 · 11s · HF-STILL · “a nerve agent as easily as a fertiliser”
+### P5-018 · 11s · GEN-STILL · “a nerve agent as easily as a fertiliser”
 
 THE MIRROR returns: modular chemical units on white, the frame split by a hairline mirror. (Reused in the Ending.)
 
@@ -1912,7 +1912,7 @@ THE MIRROR returns: modular chemical units on white, the frame split by a hairli
 - **On screen:** None.
 - **Cut & sound:** The held low note of P2-017.
 
-### P5-019 · 11s · HF-STILL · “About two billion people lack safe drinking water”
+### P5-019 · 11s · GEN-STILL · “About two billion people lack safe drinking water”
 
 A dry coastal town at dawn: sea on one side, bare land on the other (ref C5 light).
 
@@ -1932,9 +1932,9 @@ Desalination cost bars falling: >$1 → <$0.40 → $0.20; a Spain marker at ~$0.
 - **On screen:** Values.
 - **Cut & sound:** Ticks.
 
-### P5-021 · 14s · HF-VIDEO · “lined with greenhouses”
+### P5-021 · 14s · STOCK · “lined with greenhouses”
 
-HERO. From high altitude: a sea of white greenhouse roofs meeting the sea at golden hour.
+HERO. From high altitude: a sea of white greenhouse roofs meeting the sea at golden hour. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** HERO. From high altitude: a sea of white greenhouse roofs meeting the sea.
 - **Move:** Slow drift right for 14 s.
@@ -1942,7 +1942,7 @@ HERO. From high altitude: a sea of white greenhouse roofs meeting the sea at gol
 - **On screen:** None.
 - **Cut & sound:** Music swell.
 
-### P5-022 · 11s · HF-STILL · “Robots lay high-speed rail”
+### P5-022 · 11s · GEN-STILL · “Robots lay high-speed rail”
 
 A rail-laying machine at dusk, new track running to a vanishing point (ref I13).
 
@@ -1962,7 +1962,7 @@ A 100% bar with a quarter lit: recycled critical minerals.
 - **On screen:** “recycled critical minerals”.
 - **Cut & sound:** Click.
 
-### P5-024 · 11s · HF-STILL · “tanks like the ones that brew beer”
+### P5-024 · 11s · GEN-STILL · “tanks like the ones that brew beer”
 
 Steel fermentation tanks, a worker small on the catwalk (refs I17, I32).
 
@@ -1982,7 +1982,7 @@ Unit field of dots, each a billion animals, fading out.
 - **On screen:** “1 dot = 1 billion animals”.
 - **Cut & sound:** Soft fade.
 
-### P5-026 · 10s · HF-STILL · “irrigation that waters each plant individually”
+### P5-026 · 10s · GEN-STILL · “irrigation that waters each plant individually”
 
 Drip lines across a field at sunrise, one drop catching the light.
 
@@ -2002,7 +2002,7 @@ NASA Artemis II footage (public domain).
 - **On screen:** Small source credit.
 - **Cut & sound:** Mission audio low.
 
-### P5-028 · 12s · HF-STILL · “a permanent base near the lunar south pole”
+### P5-028 · 12s · GEN-STILL · “a permanent base near the lunar south pole”
 
 Lunar south pole: low sun, kilometre-long shadows, a small base on a crater rim (ref SAS6).
 
@@ -2022,9 +2022,9 @@ Two gravity wells drawn to scale, Earth's deep and the Moon's shallow.
 - **On screen:** Labels.
 - **Cut & sound:** Tone.
 
-### P5-030 · 12s · BLENDER · “electromagnetic launchers”
+### P5-030 · 12s · GEN-STILL · “electromagnetic launchers”
 
-A mass driver on the Moon throws a capsule off the rail into black sky, hard sun.
+A mass driver on the Moon throws a capsule off the rail into black sky, hard sun. ROUTE: generated lunar still + 2.5D; the capsule leaving the rail added in code.
 
 - **Frame:** A mass driver on the Moon.
 - **Move:** It throws a capsule off the rail into black sky.
@@ -2032,9 +2032,9 @@ A mass driver on the Moon throws a capsule off the rail into black sky, hard sun
 - **On screen:** None.
 - **Cut & sound:** Silent; then a thud through the ground.
 
-### P5-031 · 12s · HF-VIDEO · “Reusable tugs, refuelled at depots”
+### P5-031 · 12s · GEN-STILL · “Reusable tugs, refuelled at depots”
 
-An orbital tug closes on a depot above Earth, sunlight raking across the hardware (refs SAS7, SAS4).
+An orbital tug closes on a depot above Earth, sunlight raking across the hardware (refs SAS7, SAS4). ROUTE: generated still + 2.5D depth parallax; mist, haze, dust or screen glow added in code.
 
 - **Frame:** An orbital tug closing on a depot above Earth (refs SAS7, SAS4).
 - **Move:** Slow push.
@@ -2062,9 +2062,9 @@ Part card (frame exists): red heat field, Gap Ruler.
 - **On screen:** “Part Six” · “The Home” · ruler.
 - **Cut & sound:** A note with an edge of dissonance.
 
-### P6-002 · 12s · BLENDER · “a planet in crisis”
+### P6-002 · 12s · CODE-ABSTRACT · “a planet in crisis”
 
-The Earth as DOG11: a cool indigo body, the limb burning from below; the burn creeps upward across the disc.
+The Earth as DOG11: a cool indigo body, the limb burning from below; the burn creeps upward across the disc. ROUTE: heat-field Earth in code (TERRA).
 
 - **Frame:** The whole Earth as DOG11, dead centre, 70% of frame height.
 - **Move:** Slow orbit; over 12 s the burn creeps upward across the disc from below.
@@ -2092,7 +2092,7 @@ Temperature line with a 1.5 °C hairline; 2024 crosses it.
 - **On screen:** “1.5 °C” · “2024”.
 - **Cut & sound:** Hit on the crossing.
 
-### P6-005 · 10s · HF-STILL · “warming is accelerating”
+### P6-005 · 10s · GEN-STILL · “warming is accelerating”
 
 A city at sunset under a heat haze, the sun a red disc (ref C5).
 
@@ -2112,7 +2112,7 @@ WET-BULB MAP (chart kit: map). Land as the cool DOG11 body; heat burns in where 
 - **On screen:** Mono labels: wet-bulb °C, decade.
 - **Cut & sound:** Thumps per decade.
 
-### P6-007 · 16s · HF-STILL · “Anyone without somewhere cool to go”
+### P6-007 · 16s · GEN-STILL · “Anyone without somewhere cool to go”
 
 PERSON MOMENT. A lone cyclist in an orange, hazed street at noon (ref C6); heat shimmer added in code.
 
@@ -2142,7 +2142,7 @@ A city block as a Terra heat field; cooling centres as crisp white squares.
 - **On screen:** Small mono labels.
 - **Cut & sound:** Ticks.
 
-### P6-010 · 11s · HF-STILL · “reversing ocean acidification”
+### P6-010 · 11s · GEN-STILL · “reversing ocean acidification”
 
 Underwater reef in cool teal light, shafts from the surface.
 
@@ -2152,9 +2152,9 @@ Underwater reef in cool teal light, shafts from the surface.
 - **On screen:** None.
 - **Cut & sound:** Underwater hush.
 
-### P6-011 · 11s · HF-VIDEO · “Coral bred to survive hotter water”
+### P6-011 · 11s · STOCK · “Coral bred to survive hotter water”
 
-Coral nursery "trees" in blue water, divers small above them.
+Coral nursery "trees" in blue water, divers small above them. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** Coral nursery “trees” in blue water, divers small above.
 - **Move:** Slow push.
@@ -2162,7 +2162,7 @@ Coral nursery "trees" in blue water, divers small above them.
 - **On screen:** None.
 - **Cut & sound:** Bubbles.
 
-### P6-012 · 11s · HF-STILL · “Robotic forestry crews”
+### P6-012 · 11s · GEN-STILL · “Robotic forestry crews”
 
 A forest in layered morning mist, small machines clearing undergrowth (ref G7 light).
 
@@ -2172,7 +2172,7 @@ A forest in layered morning mist, small machines clearing undergrowth (ref G7 li
 - **On screen:** None.
 - **Cut & sound:** Birds, a motor far off.
 
-### P6-013 · 12s · HF-STILL · “whether to cool the planet directly”
+### P6-013 · 12s · GEN-STILL · “whether to cool the planet directly”
 
 A high-altitude aircraft at the edge of space, the thin blue limb below.
 
@@ -2232,7 +2232,7 @@ Carbon removal ramp to 4.6 Gt.
 - **On screen:** “4.6 Gt”.
 - **Cut & sound:** Rising tone.
 
-### P6-019 · 11s · HF-STILL · “long walls of giant fans”
+### P6-019 · 11s · GEN-STILL · “long walls of giant fans”
 
 A direct-air-capture wall in desert at dawn, one-point, symmetrical.
 
@@ -2242,7 +2242,7 @@ A direct-air-capture wall in desert at dawn, one-point, symmetrical.
 - **On screen:** None.
 - **Cut & sound:** Fan roar.
 
-### P6-020 · 11s · HF-STILL · “when it falls on rocks like basalt”
+### P6-020 · 11s · GEN-STILL · “when it falls on rocks like basalt”
 
 Rain on a basalt column field in cold mist.
 
@@ -2252,7 +2252,7 @@ Rain on a basalt column field in cold mist.
 - **On screen:** None.
 - **Cut & sound:** Rain.
 
-### P6-021 · 11s · HF-STILL · “washes down rivers to the sea”
+### P6-021 · 11s · GEN-STILL · “washes down rivers to the sea”
 
 A braided river reaching the sea, seen from high (ref C2).
 
@@ -2262,9 +2262,9 @@ A braided river reaching the sea, seen from high (ref C2).
 - **On screen:** None.
 - **Cut & sound:** Wind.
 
-### P6-022 · 14s · BLENDER · “Grind the same rock as fine as flour”
+### P6-022 · 14s · GEN-VIDEO · “Grind the same rock as fine as flour”
 
-HERO. A boulder in hard light breaks into a slow cloud of grains (cell fracture + particles, CPU).
+HERO. A boulder in hard light breaks into a slow cloud of grains (cell fracture + particles, CPU). ROUTE: generate 5 s at 720p, slow 2x with frame interpolation, upscale to 1080p.
 
 - **Frame:** HERO. A boulder in hard light on black.
 - **Move:** It breaks into a slow cloud of grains over 14 s.
@@ -2272,7 +2272,7 @@ HERO. A boulder in hard light breaks into a slow cloud of grains (cell fracture 
 - **On screen:** None.
 - **Cut & sound:** A crack, then a long hiss.
 
-### P6-023 · 11s · HF-STILL · “spread it on farmland”
+### P6-023 · 11s · GEN-STILL · “spread it on farmland”
 
 A spreader crossing a field at golden hour, rock dust lit gold behind it.
 
@@ -2302,7 +2302,7 @@ The Gap Ruler zooms out (linear) to the year 2290 until the film's whole span is
 - **On screen:** Year labels.
 - **Cut & sound:** One long tone.
 
-### P6-026 · 11s · HF-STILL · “the size of all the mining humanity does today”
+### P6-026 · 11s · GEN-STILL · “the size of all the mining humanity does today”
 
 A vast open-pit mine at sunrise, haul trucks the size of grains.
 
@@ -2332,7 +2332,7 @@ The drift from P2 takes over the network's search paths.
 - **On screen:** None.
 - **Cut & sound:** Detuned clicks.
 
-### P7-003 · 9s · HF-STILL · “Gas plants built for the race keep running”
+### P7-003 · 9s · GEN-STILL · “Gas plants built for the race keep running”
 
 DARK MIRROR: P4-005 regraded to night.
 
@@ -2342,7 +2342,7 @@ DARK MIRROR: P4-005 regraded to night.
 - **On screen:** None.
 - **Cut & sound:** Turbine roar.
 
-### P7-004 · 9s · HF-STILL · “the dividend falls behind”
+### P7-004 · 9s · GEN-STILL · “the dividend falls behind”
 
 DARK MIRROR: P5-011, every floor now dark.
 
@@ -2352,7 +2352,7 @@ DARK MIRROR: P5-011, every floor now dark.
 - **On screen:** None.
 - **Cut & sound:** Silence.
 
-### P7-005 · 10s · HF-STILL · “makes the wrong thing, or the aerosol releases stop”
+### P7-005 · 10s · GEN-STILL · “makes the wrong thing, or the aerosol releases stop”
 
 DARK MIRROR: P5-018, then a grounded aerosol aircraft on a night apron.
 
@@ -2372,7 +2372,7 @@ Map of zones, fleets and Moon claims; the colours collapse to three owners.
 - **On screen:** Owner labels.
 - **Cut & sound:** Thumps.
 
-### P7-007 · 11s · HF-STILL · “Ordinary people have leverage”
+### P7-007 · 11s · GEN-STILL · “Ordinary people have leverage”
 
 RHYME C closes: the P1-005 port shift change, now in full warm morning sun.
 
@@ -2402,7 +2402,7 @@ Gap Ruler: the leverage band shrinks year by year after 2029.
 - **On screen:** Year labels.
 - **Cut & sound:** Ticks.
 
-### P7-010 · 12s · HF-STILL · “leave publicly and with colleagues”
+### P7-010 · 12s · GEN-STILL · “leave publicly and with colleagues”
 
 A lab building at night, one door open spilling light, a group of small figures walking out together.
 
@@ -2422,7 +2422,7 @@ Scattered dots drift together into one shared cluster, links forming between the
 - **On screen:** None.
 - **Cut & sound:** Clicks harmonising.
 
-### P7-012 · 11s · HF-STILL · “Every child can have a tutor”
+### P7-012 · 11s · GEN-STILL · “Every child can have a tutor”
 
 A child at a kitchen table in golden light with a tablet, over the shoulder, at a distance.
 
@@ -2442,7 +2442,7 @@ A child at a kitchen table in golden light with a tablet, over the shoulder, at 
 - **On screen:** “7,000 languages” · “44% endangered”.
 - **Cut & sound:** Ticks.
 
-### P7-014 · 11s · HF-STILL · “record their stories while the elders”
+### P7-014 · 11s · GEN-STILL · “record their stories while the elders”
 
 An elder speaking to a small circle at dusk, firelight, faces unseen.
 
@@ -2452,9 +2452,9 @@ An elder speaking to a small circle at dusk, firelight, faces unseen.
 - **On screen:** None.
 - **Cut & sound:** Fire crackle, voice low.
 
-### P7-015 · 13s · HF-VIDEO · “decode the clicks of sperm whales”
+### P7-015 · 13s · STOCK · “decode the clicks of sperm whales”
 
-A sperm whale in deep blue light; code overlay: click codas as a mono waveform.
+A sperm whale in deep blue light; code overlay: click codas as a mono waveform. ROUTE: free real footage first (NASA/NOAA public domain, Pexels/Pixabay licence, Commons by licence), graded to the film; generate only if nothing fits.
 
 - **Frame:** A sperm whale in deep blue.
 - **Move:** Drift right; click codas as a mono waveform overlay.
@@ -2462,7 +2462,7 @@ A sperm whale in deep blue light; code overlay: click codas as a mono waveform.
 - **On screen:** None.
 - **Cut & sound:** Real codas.
 
-### P7-016 · 11s · HF-STILL · “On the far side of the Moon”
+### P7-016 · 11s · GEN-STILL · “On the far side of the Moon”
 
 A radio array in a far-side crater, black sky, no Earth in view.
 
@@ -2472,9 +2472,9 @@ A radio array in a far-side crater, black sky, no Earth in view.
 - **On screen:** None.
 - **Cut & sound:** Silence.
 
-### P7-017 · 12s · HF-VIDEO · “Robots assemble telescopes in orbit”
+### P7-017 · 12s · GEN-STILL · “Robots assemble telescopes in orbit”
 
-Robots fitting mirror segments in orbit, hard sun, black space (ref SAS4).
+Robots fitting mirror segments in orbit, hard sun, black space (ref SAS4). ROUTE: generated still + 2.5D depth parallax; mist, haze, dust or screen glow added in code.
 
 - **Frame:** Robots fitting mirror segments in orbit (ref SAS4).
 - **Move:** Slow orbit.
@@ -2502,9 +2502,9 @@ HERO. An Einstein ring of light resolves into a planet with oceans and clouds (c
 - **On screen:** None.
 - **Cut & sound:** Music swells.
 
-### P7-020 · 11s · BLENDER · “the first probe designed for interstellar space”
+### P7-020 · 11s · GEN-STILL · “the first probe designed for interstellar space”
 
-A tiny probe recedes into black, the Sun a hard point behind it.
+A tiny probe recedes into black, the Sun a hard point behind it. ROUTE: generated probe still; recession and the Sun point in code.
 
 - **Frame:** A tiny probe receding into black.
 - **Move:** Locked off.
@@ -2532,9 +2532,9 @@ The CO2 line after its 2040 peak, dashed downward toward 350.
 - **On screen:** Labels.
 - **Cut & sound:** Falling tone.
 
-### P7-023 · 10s · BLENDER · “a probe that goes there”
+### P7-023 · 10s · GEN-STILL · “a probe that goes there”
 
-The exoplanet's limb catches its own star; the composition rhymes with the title.
+The exoplanet's limb catches its own star; the composition rhymes with the title. ROUTE: generated exoplanet limb + 2.5D.
 
 - **Frame:** The exoplanet's limb catching its own star.
 - **Move:** Slow push.
@@ -2542,9 +2542,9 @@ The exoplanet's limb catches its own star; the composition rhymes with the title
 - **On screen:** None.
 - **Cut & sound:** Tone.
 
-### P7-024 · 12s · BLENDER · “I made this film because”
+### P7-024 · 12s · CODE-3D · “I made this film because”
 
-RHYME D. P1-002's Earth night side; this time the terminator arrives and dawn sweeps across the lights.
+RHYME D. P1-002's Earth night side; this time the terminator arrives and dawn sweeps across the lights. ROUTE: three.js globe from NASA Black Marble + Blue Marble textures; camera and terminator fully controlled.
 
 - **Frame:** RHYME D. P1-002's Earth night side.
 - **Move:** Drift right; the terminator arrives and dawn sweeps across the lights.
@@ -2552,9 +2552,9 @@ RHYME D. P1-002's Earth night side; this time the terminator arrives and dawn sw
 - **On screen:** None.
 - **Cut & sound:** Music builds.
 
-### P7-025 · 18s · HF-VIDEO · “a child born this year”
+### P7-025 · 18s · GEN-STILL · “a child born this year”
 
-PERSON MOMENT. A mother holding a newborn in a doorway at sunrise, from behind, dignified and quiet.
+PERSON MOMENT. A mother holding a newborn in a doorway at sunrise, from behind, dignified and quiet. ROUTE: generated still + 2.5D depth parallax; mist, haze, dust or screen glow added in code.
 
 - **Frame:** PERSON MOMENT. A mother holding a newborn in a doorway at sunrise, from behind.
 - **Move:** Locked off for 18 s.
@@ -2562,7 +2562,7 @@ PERSON MOMENT. A mother holding a newborn in a doorway at sunrise, from behind, 
 - **On screen:** None.
 - **Cut & sound:** Birds, quiet.
 
-### P7-026 · 11s · HF-STILL · “share in what the machines produce”
+### P7-026 · 11s · GEN-STILL · “share in what the machines produce”
 
 A town square at golden hour, full of people at true scale, wide.
 
@@ -2572,7 +2572,7 @@ A town square at golden hour, full of people at true scale, wide.
 - **On screen:** None.
 - **Cut & sound:** Crowd.
 
-### P7-027 · 12s · HF-STILL · “Humanity is still the one deciding”
+### P7-027 · 12s · GEN-STILL · “Humanity is still the one deciding”
 
 RHYME B closes: P2-010's chamber, now full and warm-lit.
 

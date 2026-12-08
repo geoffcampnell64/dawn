@@ -21,8 +21,8 @@ Read `docs/06_roadmap.md` for the current task. Read `STATUS.md` (create it if m
 - Use Sonnet for routine coding and renders. Switch to Opus for look decisions and shot breakdowns.
 
 ## Money rules
-- Higgsfield and ElevenLabs calls cost credits. Ask before any batch of more than 5 generations.
-- Explore on Higgsfield's web app (unlimited plans apply there); use the MCP only for final batches.
+- fal.ai (images, HappyWan video) and ElevenLabs calls cost money. Ask before any batch of more than 5 generations. Target: under $20 total for generated images and video.
+- Route each shot by the cheapest fit: free real footage/photos (NASA, NOAA, Pexels/Pixabay, Commons by licence) → code → generated still + 2.5D → generated video (rare: 5 s at 720p, slowed and upscaled). Blender only for the cubes.
 - Log every paid generation in `ledger/generations.csv`: date, shot_id, tool, model, prompt_id, credits, kept(y/n).
 
 ## Machine
@@ -33,4 +33,4 @@ Read `docs/06_roadmap.md` for the current task. Read `STATUS.md` (create it if m
 - Linear axes only; zoom out instead of using log scales. Measured history solid, simulation dashed from a Dec 2026 "today" marker.
 - Human work = warm, machine work = cool, everywhere in the film. Label lines directly, no legends.
 - Average shot 8–12 s, slow camera. Quotes are cards only, never narrated. Use "thinking work" and "physical work".
-- The coin is the main recurring image; it is one Blender asset reused, never regenerated.
+- The coin is the main recurring image; it is one asset reused, never regenerated.

@@ -15,7 +15,7 @@ ROOT = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(Path(__file__).parent))
 import data as D  # noqa: E402
 
-TRACKS = ['CODE-CHART', 'CODE-ABSTRACT', 'CODE-TYPE', 'CODE-3D', 'MONTAGE', 'BLENDER', 'HF-STILL', 'HF-VIDEO', 'ARCHIVE']
+TRACKS = ['CODE-CHART', 'CODE-ABSTRACT', 'CODE-TYPE', 'CODE-3D', 'MONTAGE', 'BLENDER', 'STOCK', 'GEN-STILL', 'GEN-VIDEO', 'ARCHIVE']
 LOOK_COL = {'A': '#576779', 'B': '#88886F', 'C': '#545B86', 'D': '#D03A1F', 'E': '#C17B42', 'F': '#697D7C', 'spine': '#F5E6DE', 'TYPE': '#AF2D1D', 'X': '#F5E6DE'}
 LOOK_NAME = {'A': 'A Orbit (photo)', 'B': 'B Glass machine', 'C': 'C Network (Void)', 'D': 'D Terra chart', 'E': 'E Working world (photo)', 'F': 'F Micro world', 'spine': 'Cube studio', 'TYPE': 'Type on Terra', 'X': 'Circle burst'}
 PART_INK = {k: (c if c.startswith('#') else '#111110') for k, c, _, _ in D.INKS}
@@ -200,8 +200,8 @@ page = (tpl
         .replace('%%NSHOTS%%', str(len(shots)))
         .replace('%%MIN%%', f'{total/60:.0f}')
         .replace('%%CODE%%', f'{code/len(shots):.0%}')
-        .replace('%%HFV%%', str(tc.get('HF-VIDEO', 0)))
-        .replace('%%HFS%%', str(tc.get('HF-STILL', 0)))
+        .replace('%%HFV%%', str(tc.get('GEN-VIDEO', 0)))
+        .replace('%%HFS%%', str(tc.get('GEN-STILL', 0)))
         .replace('%%BLENDER%%', str(tc.get('BLENDER', 0)))
         .replace('%%FRAMES%%', ''.join(f'<figure><img src="img/{f}" alt="{e(c)}" loading="lazy"><figcaption>{e(c)}</figcaption></figure>' for f, c in frames))
         .replace('%%RULES%%', ''.join(f'<li><b>{e(a)}.</b> {e(b)}</li>' for a, b in D.RULES))
