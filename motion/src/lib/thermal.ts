@@ -40,9 +40,20 @@ const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.
 // continents: soft lighter slate/sage patches in the indigo body, drifting very slowly
 export const blotch = (x: number, y: number, t: number) => -0.075 * sstep(0.45, 0.68, fbm(x / 210 + t * 0.01, y / 190)) - 0.012 * fbm(x / 40, y / 40);
 // SLATE (DOG4, DOG11, DOG12): a hot body ringed by a pale rim and a dusty slate halo, on dusty black. Use sparingly.
-export const SLATE: Stop[] = [
-  [0.0, '#0C0908'], [0.14, '#302420'], [0.28, '#424961'], [0.38, '#4C5374'], [0.46, '#606C72'], [0.53, '#929690'],
-  [0.58, '#AFA287'], [0.62, '#FEFEFE'], [0.68, '#E46C26'], [0.8, '#DE531E'], [0.9, '#CD3313'], [1.0, '#AE2E1F'],
+export const SLATE: Stop[] = [ // haze stays dusty brown (no blue halo); slate and the pale rim live inside the body
+  [0.0, '#0C0908'], [0.3, '#302420'], [0.45, '#424961'], [0.55, '#4C5374'], [0.62, '#606C72'], [0.68, '#929690'],
+  [0.72, '#AFA287'], [0.76, '#FEFEFE'], [0.82, '#E46C26'], [0.9, '#DE531E'], [0.95, '#CD3313'], [1.0, '#AE2E1F'],
+]
+// ---- THE SURFACE RIPENS: one ramp per Part, all sampled from the heat refs (theme/palette_heat.json) ----
+// P1 night = EMBER (embers on black) · P2 deepest night = DEEP · P3 = SPECTRAL · P4 = TERRA · P5 = SLATE · P6 = FURNACE · Ending = DAWN
+export const DEEP: Stop[] = [
+  [0.0, '#000000'], [0.15, '#050102'], [0.3, '#160202'], [0.45, '#250E09'], [0.6, '#3D1F19'], [0.72, '#490E09'], [0.84, '#6D241C'], [0.93, '#8C2A1F'], [1.0, '#AE2E1F'],
+];
+export const FURNACE: Stop[] = [ // DOG9: the most intense; crimson through orange to a white crest
+  [0.0, '#000000'], [0.12, '#0F0C0C'], [0.25, '#250E09'], [0.38, '#490E09'], [0.5, '#8C2A1F'], [0.6, '#AE2E1F'], [0.7, '#CD3313'], [0.8, '#DE531E'], [0.88, '#E46C26'], [0.95, '#C78953'], [1.0, '#FEFEFE'],
+];
+export const DAWN: Stop[] = [ // the ending: dusty dark lifting through sand to lilac and first gold
+  [0.0, '#0F0C0C'], [0.25, '#2D1A14'], [0.45, '#784C41'], [0.6, '#8F674D'], [0.72, '#C09972'], [0.84, '#D2C4F2'], [0.93, '#EDEAE3'], [1.0, '#FFE04A'],
 ];
 // Text and marks, also from the refs: crest white and warm mist.
 export const MARK = {white: '#F5E6DE', mist: '#A8895C', ground: '#33261F'};
@@ -85,7 +96,11 @@ const boxBlur = (a: Float32Array, w: number, h: number, r: number) => {
     for (let j = -r; j <= r; j++) acc += t[Math.min(h - 1, Math.max(0, j)) * w + i];
     for (let j = 0; j < h; j++) { a[j * w + i] = acc / (2 * r + 1); acc += t[Math.min(h - 1, j + r + 1) * w + i] - t[Math.max(0, j - r) * w + i]; } }
 };
-export const paintField = (ctx: CanvasRenderingContext2D, w: number, h: number, f: (x: number, y: number) => number, stops: Stop[], res = 6, table?: Uint8ClampedArray, radiate = 0) => {
+export type Form = 'field' | 'contour' | 'dots';
+export type FieldOpts = {radiate?: number; form?: Form; levels?: number; pitch?: number};
+export const paintField = (ctx: CanvasRenderingContext2D, w: number, h: number, f: (x: number, y: number) => number, stops: Stop[], res = 6, table?: Uint8ClampedArray, opt: number | FieldOpts = 0) => {
+  const o: FieldOpts = typeof opt === 'number' ? {radiate: opt} : opt;
+  const radiate = o.radiate ?? 0, form = o.form ?? 'field';
   const gw = Math.ceil(w / res) + 1, gh = Math.ceil(h / res) + 1;
   const key = `${gw}x${gh}`;
   let off = pool.get(key);
@@ -105,8 +120,22 @@ export const paintField = (ctx: CanvasRenderingContext2D, w: number, h: number, 
   for (let q = 0; q < V.length; q++) {
     const v = V[q], k = Math.round(v * 1023) * 3, p = q * 4;
     let m = 1;
-    if (Hm) { const lit = Math.min(1, Math.sqrt(Hm[q] * 2.2)); const ground = 1 - sstep(0.1, 0.24, v); m = 1 - ground * (1 - (0.06 + 0.94 * lit)); }
+    if (form === 'contour') { // isotherms: thin lines at even steps; between them the field is a faint ghost
+      const lv = (o.levels ?? 14) * v, fr = lv - Math.floor(lv), line = fr < 0.12 || fr > 0.94;
+      m = v < 0.12 ? 0 : line ? 1 : 0.13;
+    }
+    if (Hm && form !== 'contour') { const lit = Math.min(1, Math.sqrt(Hm[q] * 2.2)); const ground = 1 - sstep(0.1, 0.24, v); m = 1 - ground * (1 - (0.06 + 0.94 * lit)); }
     img.data[p] = L[k] * m; img.data[p + 1] = L[k + 1] * m; img.data[p + 2] = L[k + 2] * m; img.data[p + 3] = 255;
+  }
+  if (form === 'dots') { // a grid of crisp dots: colour and size from the field, nothing between them
+    const P = o.pitch ?? 24; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+    for (let y = P / 2; y < h; y += P) for (let x = P / 2; x < w; x += P) {
+      const v = V[Math.min(gh - 1, Math.round(y / res)) * gw + Math.min(gw - 1, Math.round(x / res))];
+      if (v < 0.08) continue;
+      const k = Math.round(v * 1023) * 3; ctx.fillStyle = `rgb(${L[k]},${L[k + 1]},${L[k + 2]})`;
+      ctx.beginPath(); ctx.arc(x, y, P * (0.12 + 0.3 * v), 0, Math.PI * 2); ctx.fill();
+    }
+    return;
   }
   octx.putImageData(img, 0, 0);
   ctx.imageSmoothingEnabled = true;

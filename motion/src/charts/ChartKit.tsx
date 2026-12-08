@@ -10,9 +10,20 @@ import land110 from 'world-atlas/land-110m.json';
 import labour from '../data/labour.json';
 import wg4 from '../data/wg4.json';
 import {F_MACHINE, F_NARRATOR, H, W} from '../lib/theme';
-import {TERRA, blotch, grain, groundV, lut, paintField, rim} from '../lib/thermal';
+import {DAWN, DEEP, EMBER, FURNACE, FieldOpts, SLATE, SPECTRAL, Stop, TERRA, blotch, fbm, grain, groundV, lut, paintField, rim} from '../lib/thermal';
+import real from '../data/real.json';
 
-const TABLE = lut(TERRA);
+// the surface for this render (set by ChartKit from its `surface` prop): the ramp and the form ripen Part by Part
+let SURF: {stops: Stop[]; table: Uint8ClampedArray; opts: FieldOpts} = {stops: TERRA, table: lut(TERRA), opts: {radiate: 520}};
+export const SURFACES: Record<string, {stops: Stop[]; opts: FieldOpts; label: string}> = {
+  p1: {stops: EMBER, opts: {radiate: 520}, label: 'Part One · night · EMBER · bodies'},
+  p2: {stops: DEEP, opts: {radiate: 380}, label: 'Part Two · deepest night · DEEP · bodies, barely lit'},
+  p3: {stops: SPECTRAL, opts: {form: 'dots', pitch: 22}, label: 'Part Three · discovery · SPECTRAL · dots'},
+  p4: {stops: TERRA, opts: {form: 'contour', levels: 16}, label: 'Part Four · TERRA (DOG11) · contours'},
+  p5: {stops: SLATE, opts: {radiate: 520}, label: 'Part Five · SLATE (DOG4/12) · bodies with a pale rim'},
+  p6: {stops: FURNACE, opts: {radiate: 600}, label: 'Part Six · FURNACE (DOG9) · open field'},
+  p7: {stops: DAWN, opts: {radiate: 600}, label: 'Ending · DAWN · bodies lifting to first light'},
+};
 const K = {white: '#F5E6DE', mist: '#A8895C', line: '#6B5546'};
 type Rect = {x0: number; y0: number; x1: number; y1: number; heat: number};
 
@@ -22,7 +33,7 @@ const bodyV = (r: Rect, x: number, y: number) => {
   const outer = Math.min(18 + 40 * r.heat, 0.12 * Math.min(w, h) + 2); // small marks stay crisp: haze scales with the body
   if (x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1) {
     let v = Math.min(rim(y - r.y0, r.heat, inner, outer), rim(Math.min(x - r.x0, r.x1 - x), 0.25, 5, 12), rim(r.y1 - y, 0.5, 6, 16));
-    if (v > 0.88) v += blotch(x, y, 0);
+    if (v > 0.88 && SURF.opts.form !== 'contour') v += blotch(x, y, 0);
     return v;
   }
   const d = Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.y0 - y, 0, y - r.y1));
@@ -36,7 +47,7 @@ const rectsField = (rs: Rect[]) => (x: number, y: number) => {
 
 const Field: React.FC<{f: (x: number, y: number) => number}> = ({f}) => {
   const ref = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; paintField(ctx, W, H, f, TERRA, 3, TABLE, 520); grain(ctx, W, H, 7, 9); }, [f]);
+  useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; paintField(ctx, W, H, f, SURF.stops, 3, SURF.table, SURF.opts); grain(ctx, W, H, 7, 9); }, [f]);
   return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />;
 };
 
@@ -84,7 +95,7 @@ const Area: React.FC = () => {
     const yt = yp(at(tot, x)), ya = yp(at(tot, x) - at(ai, x)), band = Math.max(10, ya - yt);
     let v = 0;
     if (y > P.b) v = rim(P.b - y, 0.5, 8, 20);
-    else if (y >= yt) { v = Math.min(rim(y - yt, 1, band * 1.4, 50), rim(P.b - y, 0.5, 8, 20)); if (v > 0.88) v += blotch(x, y, 0); }
+    else if (y >= yt) { v = Math.min(rim(y - yt, 1, band * 1.4, 50), rim(P.b - y, 0.5, 8, 20)); if (v > 0.88 && SURF.opts.form !== 'contour') v += blotch(x, y, 0); }
     else v = rim(y - yt, 0.9, band, 50);
     return Math.max(g, v);
   }, []); // eslint-disable-line
@@ -226,5 +237,90 @@ const MapF: React.FC = () => {
   </Svg><Title t="The map" sub="land is the cool body; heat burns in from its coasts where things change" />{STYLE('CHART KIT · map · hot region is a placeholder, not data')}</AbsoluteFill>;
 };
 
-const KIT: Record<string, React.FC> = {bars: Bars, area: Area, band: Band, share: Share, units: Units, robots: Robots, week: Week, map: MapF};
-export const ChartKit: React.FC<{type?: string}> = ({type = 'bars'}) => { const C = KIT[type]; return <C />; };
+// ---------- P2: Alaska dividend per person, real history (bars) ----------
+const Pfd: React.FC = () => {
+  const rows = (real.pfd as number[][]).filter(([y]) => y >= 1982);
+  const P = {l: 170, r: W - 140, t: 250, b: 900}, max = 3400, bw = (P.r - P.l) / rows.length;
+  const rects: Rect[] = rows.map(([, v], i) => ({x0: P.l + i * bw + bw * 0.15, x1: P.l + (i + 1) * bw - bw * 0.15, y0: P.b - (v / max) * (P.b - P.t), y1: P.b, heat: 0.45}));
+  const f = useMemo(() => rectsField(rects), []); // eslint-disable-line
+  const at = (y: number) => rows.findIndex((r) => r[0] === y);
+  return <AbsoluteFill style={{background: '#000'}}><Field f={f} /><Svg>
+    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
+    {[1982, 1990, 2000, 2010, 2020, 2025].map((y) => <Tag key={y} x={P.l + (at(y) + 0.5) * bw} y={P.b + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
+    {[[2008, 'energy rebate year'], [2022, '$3,284 · highest']].map(([y, t]) => { const i = at(y as number); return <Tag key={String(y)} x={P.l + (i + 0.5) * bw} y={rects[i].y0 - 16} t={t as string} size={20} anchor="middle" mono />; })}
+  </Svg><Title t="Alaska's dividend" sub="dollars per resident, every year since 1982 · pfd.alaska.gov" /></AbsoluteFill>;
+};
+
+// ---------- P3: open problems as dots on a gradient (Spectral) ----------
+const Problems: React.FC = () => {
+  const cols = 30, rows = 10, pitch = 50, gx = (W - cols * pitch) / 2 + pitch / 2, gy = 330;
+  const r = rnd(5), lit = new Set<number>();
+  [...Array(100).keys()].sort(() => r() - 0.5).slice(0, 32).forEach((i) => lit.add(i));
+  [...Array(200).keys()].map((i) => i + 100).sort(() => r() - 0.5).slice(0, 63).forEach((i) => lit.add(i));
+  const L = lut(SPECTRAL), col = (v: number) => { const k = Math.round(Math.min(1, Math.max(0, v)) * 1023) * 3; return `rgb(${L[k]},${L[k + 1]},${L[k + 2]})`; };
+  return <AbsoluteFill style={{background: '#EDEAE3'}}><Svg>
+    {[...Array(cols * rows).keys()].map((i) => {
+      const c = i % cols, w = Math.floor(i / cols), x = gx + c * pitch, y = gy + w * pitch;
+      const v = 0.3 + 0.75 * fbm(x / 520, y / 380); // one smooth gradient across the grid; solved problems take its colour
+      return lit.has(i) ? <circle key={i} cx={x} cy={y} r={17} fill={col(v)} /> : <circle key={i} cx={x} cy={y} r={3} fill="#9A9184" />;
+    })}
+    <line x1={gx - pitch / 2} x2={gx + (cols - 0.5) * pitch} y1={gy + 3.5 * pitch - 25 + pitch / 2 - 25} y2={gy + 3.5 * pitch - 25 + pitch / 2 - 25} stroke="#111110" strokeWidth={1} strokeDasharray="3 6" opacity={0} />
+    <text x={gx - pitch / 2} y={gy - 50} fill="#111110" fontSize={22} fontFamily={F_MACHINE}>300 most-studied open problems · solved since May 2026: about a third (32 of the top 100)</text>
+    <text x={110} y={110} fill="#111110" fontSize={64} fontFamily={F_NARRATOR} fontWeight={200} style={{fontStretch: '125%'}}>Open problems, solved</text>
+  </Svg></AbsoluteFill>;
+};
+
+// ---------- P6: wet-bulb map, REAL DATA (Kong et al. 2026), open field ----------
+const WetBulb: React.FC = () => {
+  const wb = real.wetbulb as {lat0: number; dlat: number; lon0: number; dlon: number; w: number; h: number; v: number[]};
+  const land = feature(land110 as any, (land110 as any).objects.land) as any;
+  const proj = geoEqualEarth().fitExtent([[110, 200], [W - 110, H - 60]], land);
+  const d = geoPath(proj)(land) ?? '';
+  const f = useMemo(() => (x: number, y: number) => {
+    const ll = proj.invert!([x, y]); if (!ll) return 0;
+    const i = Math.round((ll[1] - wb.lat0) / wb.dlat), j = Math.round((ll[0] - wb.lon0) / wb.dlon);
+    if (i < 0 || i >= wb.h || j < 0 || j >= wb.w) return 0;
+    const v = wb.v[i * wb.w + j]; if (v < 0) return 0.0;
+    return 0.24 + 0.76 * Math.sqrt(Math.min(1, v / 700)); // land is lit; hours beyond the body's limit burn
+  }, [d]); // eslint-disable-line
+  return <AbsoluteFill style={{background: '#000'}}><Field f={f} /><Svg>
+    <path d={d} fill="none" stroke={K.white} strokeWidth={0.6} opacity={0.35} />
+  </Svg><Title t="Heat the body cannot shed" sub="hours a year beyond human limits · adults · 2.3°C of warming (interpolated) · Kong et al. 2026" /></AbsoluteFill>;
+};
+
+// ---------- Ending: CO2 in the air, real + simulation, levelling off ----------
+const Ppm: React.FC = () => {
+  const K0 = real.keeling as number[][], Y = wg4.years as number[], ppm = wg4.ppm as {s10: number[]; s50: number[]; s90: number[]};
+  const off = (K0[K0.length - 1][1] + 2.6 * 2) - ppm.s50[0]; // rebase: simulation starts from the real 2027 trend
+  const P = {l: 170, r: W - 420, t: 240, b: 900}, x0 = 1959, x1 = 2041, lo = 300, hi = 470;
+  const xp = (y: number) => P.l + ((y - x0) / (x1 - x0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - lo) / (hi - lo)) * (P.b - P.t);
+  const series: [number, number][] = [...K0.map(([y, v]) => [y + 0.5, v] as [number, number]), ...Y.map((y, i) => [y, ppm.s50[i] + off] as [number, number])];
+  const at = (x: number) => { let k = 0; while (k < series.length - 2 && xp(series[k + 1][0]) < x) k++; const [a, b] = [series[k], series[k + 1]]; const u = (x - xp(a[0])) / (xp(b[0]) - xp(a[0]) || 1); return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, u)); };
+  const f = useMemo(() => (x: number, y: number) => {
+    const g = groundV(x, y, 0); if (x < P.l || x > xp(2040.75)) return g;
+    const yt = yp(at(x)); let v;
+    if (y > P.b) v = rim(P.b - y, 0.5, 8, 20); else if (y >= yt) { v = Math.min(rim(y - yt, 0.8, 70, 40), rim(P.b - y, 0.5, 8, 20)); if (v > 0.88) v += blotch(x, y, 0); } else v = rim(y - yt, 0.8, 40, 40);
+    return Math.max(g, v);
+  }, []); // eslint-disable-line
+  const path = (pts: [number, number][]) => pts.map(([a, b], i) => `${i ? 'L' : 'M'}${xp(a).toFixed(1)},${yp(b).toFixed(1)}`).join('');
+  const sim = Y.map((y, i) => [y, ppm.s50[i] + off] as [number, number]);
+  return <AbsoluteFill style={{background: '#000'}}><Field f={f} /><Svg>
+    <path d={path(K0.map(([y, v]) => [y + 0.5, v]))} fill="none" stroke={K.white} strokeWidth={2} />
+    <path d={path(sim)} fill="none" stroke={K.white} strokeWidth={2} strokeDasharray="10 7" />
+    <line x1={xp(2026.9)} x2={xp(2026.9)} y1={P.t} y2={P.b} stroke={K.white} strokeWidth={1} opacity={0.6} />
+    <Tag x={xp(2026.9) + 10} y={P.t + 20} t="today" size={20} c={K.mist} mono />
+    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
+    {[1960, 1980, 2000, 2020, 2040].map((y) => <Tag key={y} x={xp(y)} y={P.b + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
+    <Tag x={xp(1959) + 10} y={yp(K0[0][1]) - 16} t={`${K0[0][1].toFixed(0)} ppm · 1959`} size={22} mono />
+    <Tag x={xp(2040.75) + 18} y={yp(sim[sim.length - 1][1]) + 8} t={`${sim[sim.length - 1][1].toFixed(0)} ppm`} size={30} /><Tag x={xp(2040.75) + 18} y={yp(sim[sim.length - 1][1]) + 40} t="levelling off" size={20} c={K.mist} mono />
+    <Tag x={P.l} y={P.b + 80} t={`Mauna Loa (NOAA) solid · simulation median dashed, rebased to the real trend (+${off.toFixed(1)} ppm)`} size={18} c={K.mist} mono />
+  </Svg><Title t="Carbon dioxide in the air" sub="parts per million" /></AbsoluteFill>;
+};
+
+const KIT: Record<string, React.FC> = {bars: Bars, area: Area, band: Band, share: Share, units: Units, robots: Robots, week: Week, map: MapF, pfd: Pfd, problems: Problems, wetbulb: WetBulb, ppm: Ppm};
+export const ChartKit: React.FC<{type?: string; surface?: string}> = ({type = 'bars', surface}) => {
+  const S = SURFACES[surface ?? ''];
+  SURF = S ? {stops: S.stops, table: lut(S.stops), opts: S.opts} : {stops: TERRA, table: lut(TERRA), opts: {radiate: 520}};
+  const C = KIT[type];
+  return <><C />{S && <div style={{position: 'absolute', left: 110, bottom: 28, fontFamily: F_MACHINE, fontSize: 20, color: type === 'problems' ? '#111110' : K.mist}}>{S.label}</div>}</>;
+};
