@@ -4,14 +4,42 @@ Blender 5.3 at `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. GP
 
 Look rules (see docs/10_shot_guide.md): no glow, no bloom, no lens flare, nothing emissive except a real light source. One hard key from screen right (time runs right). Ground: dusty brown-black #33261F near the subject, falling to true black away from it. Light is reflection, never emission.
 
-## 1. THE CUBES (P1-007/008/009, P1-028, P1-029, P2-046, P5-010, P7-021)
-One cube = one trillion hours of work a year. **Every stack shares one footprint: a 3×3 square.**
-- Human work today (≈8 trillion hours): a 3×3 square on the ground **with one cube missing** (8 cubes). 2040 human (≈9.2): the full 3×3 (9).
-- Machine work stacks **upward on the same 3×3 footprint**: height in layers = count ÷ 9. P1-028: 120 cubes ≈ 13 layers. P1-029: 108,000 cubes = 12,000 layers. At 1 m per cube that is a 12 km column: through the clouds, to the edge of space. The script's "nearly twelve thousand times" becomes literal height.
-- P1-029 shot: start at ground level on the human square (8 cubes) beside the column's base, then a long, slow tilt up the column, through cloud, until the frame is the column's top against the Earth's limb at dawn. Do not try to show 108,000 separate cubes up close in one frame: model the column as instanced cubes near camera and a textured column (cube seams as a normal/bump texture) far away.
-- Materials: human = matte unglazed bone ceramic (#E6D6CC, roughness ~0.85). Thinking-work cubes slightly darker bone (#8C7A6E). Machine = dark oiled metal with a restrained thin-film sheen (bronze → magenta → indigo only at grazing angles; never green or teal; never neon). Tiny per-cube tone variation so no two cubes match.
-- Floor: dusty #33261F around the base, falling to black; the floor warms (dull maroon, never red neon) under large stacks.
-- Reference for what NOT to do: renders/cubes/*_v01 (three.js test). A cube-shaped block hides the scale; a tower shows it.
+## 1. THE CUBES: a sundial for the film (P1-007/008/009, P1-028, P1-029, P2-046, P5-010, P7-021)
+Direction: the cubes live in ONE place, a vast dark plain at the edge of dawn, and every time the film returns to them the sun has moved. They are the film's scale bar and its sundial. One cube = one trillion hours of work a year (script L5, L25). Cube = 1 m.
+
+**The idea in one image (P1-029):** at ground level the human cubes stand in pre-dawn shadow. The machine column on the same footprint rises 12 km, and its top is already in direct sunlight: at 12 km the horizon dips ~3.5°, so the top sees the sun minutes before the ground does. That is physically true, and it is the film's argument: the machines are already in the sunrise; we are still in the dark.
+
+**Counts (all on one 3×3 footprint, height = count ÷ 9):**
+- Today's human work ≈ 8 cubes: the 3×3 square with **one missing**. 2 of the 8 are thinking work (L5: "about a quarter"), 6 physical.
+- P1-008 history, four footprints left → right (time runs right): 1800 = 1 cube · 1900 = 1½ (a cube and a half-cube) · today = 8 · 2040 = 9.2 (full square + a 0.2 slice). Honest fractions as cut cubes, never rounded.
+- P1-028 (L25, 2030): machine 120 = 13 full layers + 3 cubes. Seen from ~200 m on a long lens, beside the human square.
+- P1-029 (L25, 2040): machine 108,000 = 12,000 layers = 12 km. Human 9.2. Ratio ≈ 11,740, the script's "nearly twelve thousand times".
+
+**World:** a dark dusty plain (volcanic playa, DOG11 ground #33261F near the cubes, falling to black with distance), horizon on the lower third, no other objects. The sky *is* the master gradient: Blender's physical sky (Nishita) with the sun below the horizon, screen right, graded toward DOG11: black zenith → dusty indigo → a thin crimson band → orange at the horizon. No sun disc until late; no bloom, no flare, no fake glow. Atmospheric perspective only where physically real (mist pass in the compositor).
+
+**Light by Part (the sundial):**
+| Shot | Hour | Sun | Look |
+|---|---|---|---|
+| P1-007/008/009 | pre-dawn | −6° | cubes lit only by the sky; a warm rim on right edges |
+| P1-028/029 | pre-dawn | −4° | ground in shadow; the column's upper reach in direct copper light |
+| P2-046 | deepest night | −18° | stars; the column a silhouette against a faint maroon horizon |
+| P5-010 | morning | +5° | first direct light on the ground, long hard shadows to the left |
+| P7-021 | sunrise complete | +15° | warm light across the plain; the matched physical cubes |
+
+**Materials:**
+- Human: unglazed bone ceramic (#E6D6CC; thinking cubes darker #8C7A6E), matte, a touch of subsurface, and **made by hand**: very slightly irregular edges, tiny chips. Human work is imperfect; no two human cubes alike.
+- Machine: perfect, identical precision. Dark anodised metal / basalt glass, crisp small bevel, restrained thin film only at grazing angles (bronze → magenta → indigo; never green, never neon). The column's faces mirror the sky, so it carries the Terra gradient by reflection, not paint.
+- From far, the column's cube seams are a bump texture of fine lines: you can see it is made of cubes but you cannot count them. That is the point.
+
+**Camera (one move per shot, slow, locked otherwise):**
+- P1-007/009: 35 mm at standing eye height (1.6 m), 6 m from the human square; the cubes reach hip height, they feel like ours. Slow 10° orbit.
+- P1-008: 50 mm, low, the four footprints left to right; crane up 2 m.
+- P1-028: 135 mm from ~200 m: human square and 13-layer column compressed together on the horizon.
+- P1-029 (the reveal, 18 s, longer than average on purpose): starts at eye height on the human square in shadow; tilts and cranes up the column continuously: indigo shadow → a cloud deck passes → the line where sunlight hits the column → copper-lit column → the top against the curved limb of the Earth at dawn. Final frame rhymes with the title plate (P1-019): limb across the lower frame, black above.
+- P5-010 / P7-021: return to the exact P1-007 camera position (a rhyme) at later hours.
+
+**Rendering (Intel UHD 620 laptop):** Cycles on CPU, 64 samples + OpenImageDenoise, adaptive sampling. Physical sky (cheap). Instanced cubes within ~300 m of camera; beyond that one tall box with the seam bump texture and the same shader. Clouds as one or two noise-textured planes, not volumes. Test first: three stills at 960×540, 32 samples: (a) ground square pre-dawn, (b) mid-column at the sunlight line, (c) the top with the limb. Then an animatic of the P1-029 move at 480p, 12 fps. Final 1080p renders overnight; save the .blend and scripts in `blender/`.
+- Reference for what not to do: renders/cubes/*_v01 (three.js test): a cube-shaped block hides the scale.
 
 ## 2. THE COIN (P1-004, P1-004a, P1-041, P2-011, P2-049, P7-028) — parked, do after the cubes
 Model it; do not use photo depth maps (v03 depth maps rejected).

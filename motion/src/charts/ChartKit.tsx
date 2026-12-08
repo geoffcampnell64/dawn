@@ -10,7 +10,7 @@ import land110 from 'world-atlas/land-110m.json';
 import labour from '../data/labour.json';
 import wg4 from '../data/wg4.json';
 import {F_MACHINE, F_NARRATOR, H, W} from '../lib/theme';
-import {DAWN, DEEP, EMBER, FURNACE, FieldOpts, SLATE, SPECTRAL, Stop, TERRA, blotch, fbm, grain, groundV, lut, paintField, rim} from '../lib/thermal';
+import {TERRA_DAWN, DAWN, DEEP, EMBER, FURNACE, FieldOpts, SLATE, SPECTRAL, Stop, TERRA, blotch, fbm, grain, groundV, lut, paintField, rim} from '../lib/thermal';
 import real from '../data/real.json';
 
 // the surface for this render (set by ChartKit from its `surface` prop): the ramp and the form ripen Part by Part
@@ -23,6 +23,8 @@ export const SURFACES: Record<string, {stops: Stop[]; opts: FieldOpts; label: st
   p5: {stops: SLATE, opts: {radiate: 520}, label: 'Part Five · SLATE (DOG4/12) · bodies with a pale rim'},
   p6: {stops: FURNACE, opts: {radiate: 600}, label: 'Part Six · FURNACE (DOG9) · open field'},
   p7: {stops: DAWN, opts: {radiate: 600}, label: 'Ending · DAWN · bodies lifting to first light'},
+  terra: {stops: TERRA, opts: {radiate: 560}, label: 'TERRA (DOG11) · the master gradient'},
+  terra_dawn: {stops: TERRA_DAWN, opts: {radiate: 0}, label: 'Ending · TERRA lifted to morning'},
 };
 const K = {white: '#F5E6DE', mist: '#A8895C', line: '#6B5546'};
 type Rect = {x0: number; y0: number; x1: number; y1: number; heat: number};
@@ -276,15 +278,36 @@ const WetBulb: React.FC = () => {
   const land = feature(land110 as any, (land110 as any).objects.land) as any;
   const proj = geoEqualEarth().fitExtent([[110, 200], [W - 110, H - 60]], land);
   const d = geoPath(proj)(land) ?? '';
-  const f = useMemo(() => (x: number, y: number) => {
-    const ll = proj.invert!([x, y]); if (!ll) return 0;
-    const i = Math.round((ll[1] - wb.lat0) / wb.dlat), j = Math.round((ll[0] - wb.lon0) / wb.dlon);
-    if (i < 0 || i >= wb.h || j < 0 || j >= wb.w) return 0;
-    const v = wb.v[i * wb.w + j]; if (v < 0) return 0.0;
-    return 0.24 + 0.76 * Math.sqrt(Math.min(1, v / 700)); // land is lit; hours beyond the body's limit burn
+  const f = useMemo(() => {
+    const res = 3, gw = Math.ceil(W / res) + 1, gh = Math.ceil(H / res) + 1;
+    const c = document.createElement('canvas'); c.width = gw; c.height = gh; const g = c.getContext('2d')!;
+    g.scale(1 / res, 1 / res); g.fillStyle = '#fff'; g.fill(new Path2D(d));
+    const m = g.getImageData(0, 0, gw, gh).data, N = gw * gh, din = new Float32Array(N), dout = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const inL = m[i * 4] > 127; din[i] = inL ? 1e6 : 0; dout[i] = inL ? 0 : 1e6; }
+    const chamfer = (D: Float32Array) => {
+      for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const i = y * gw + x; let v = D[i]; if (x) v = Math.min(v, D[i - 1] + 1); if (y) v = Math.min(v, D[i - gw] + 1); if (x && y) v = Math.min(v, D[i - gw - 1] + 1.414); if (y && x < gw - 1) v = Math.min(v, D[i - gw + 1] + 1.414); D[i] = v; }
+      for (let y = gh - 1; y >= 0; y--) for (let x = gw - 1; x >= 0; x--) { const i = y * gw + x; let v = D[i]; if (x < gw - 1) v = Math.min(v, D[i + 1] + 1); if (y < gh - 1) v = Math.min(v, D[i + gw] + 1); if (x < gw - 1 && y < gh - 1) v = Math.min(v, D[i + gw + 1] + 1.414); if (y < gh - 1 && x) v = Math.min(v, D[i + gw - 1] + 1.414); D[i] = v; }
+    };
+    chamfer(din); chamfer(dout);
+    // data heat per grid cell, smoothed a little so it reads as a field, not pixels
+    const hot = new Float32Array(N);
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+      const i = y * gw + x; if (!din[i]) continue;
+      const ll = proj.invert!([x * res, y * res]); if (!ll) continue;
+      const a = Math.round((ll[1] - wb.lat0) / wb.dlat), b = Math.round((ll[0] - wb.lon0) / wb.dlon);
+      const v = a >= 0 && a < wb.h && b >= 0 && b < wb.w ? wb.v[a * wb.w + b] : 0; hot[i] = Math.sqrt(Math.max(0, v) / 450);
+    }
+    return (x: number, y: number) => {
+      const i = Math.min(gh - 1, Math.round(y / res)) * gw + Math.min(gw - 1, Math.round(x / res));
+      const sd = din[i] > 0 ? din[i] * res : -dout[i] * res, h = Math.min(1, hot[i]);
+      // land is the cool DOG11 body; where humid heat passes the body's limit, the burn reaches far inland
+      let v = sd > 0 ? Math.min(rim(sd, 0.42 + 0.58 * h, 12 + 260 * h, 24), 1 - 0.62 * h) : rim(sd, 0.42, 12, 22);
+      if (v > 0.88) v += blotch(x, y, 0);
+      return Math.max(groundV(x, y, 0), v);
+    };
   }, [d]); // eslint-disable-line
   return <AbsoluteFill style={{background: '#000'}}><Field f={f} /><Svg>
-    <path d={d} fill="none" stroke={K.white} strokeWidth={0.6} opacity={0.35} />
+    <path d={d} fill="none" stroke={K.white} strokeWidth={0.6} opacity={0.4} />
   </Svg><Title t="Heat the body cannot shed" sub="hours a year beyond human limits · adults · 2.3°C of warming (interpolated) · Kong et al. 2026" /></AbsoluteFill>;
 };
 
@@ -317,7 +340,34 @@ const Ppm: React.FC = () => {
   </Svg><Title t="Carbon dioxide in the air" sub="parts per million" /></AbsoluteFill>;
 };
 
-const KIT: Record<string, React.FC> = {bars: Bars, area: Area, band: Band, share: Share, units: Units, robots: Robots, week: Week, map: MapF, pfd: Pfd, problems: Problems, wetbulb: WetBulb, ppm: Ppm};
+const Emis: React.FC = () => {
+  const R0 = (real.emis_luc as number[][]).filter(([y]) => y >= 1900), Y = wg4.years as number[], m = wg4.emis.s50 as number[];
+  const off = R0[R0.length - 1][1] - m[0]; // the simulation's first year starts from the real 2025 value
+  const P = {l: 170, r: W - 380, t: 240, b: 900}, x0 = 1900, x1 = 2041, max = 50;
+  const xp = (y: number) => P.l + ((y - x0) / (x1 - x0)) * (P.r - P.l), yp = (v: number) => P.b - (v / max) * (P.b - P.t);
+  const series: [number, number][] = [...R0.map(([y, v]) => [y, v] as [number, number]), ...Y.map((y, i) => [y, m[i] + off] as [number, number])];
+  const at = (x: number) => { let k = 0; while (k < series.length - 2 && xp(series[k + 1][0]) < x) k++; const [a, b] = [series[k], series[k + 1]]; const u = (x - xp(a[0])) / (xp(b[0]) - xp(a[0]) || 1); return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, u)); };
+  const f = useMemo(() => (x: number, y: number) => {
+    const g = groundV(x, y, 0); if (x < P.l || x > xp(2040.75)) return g;
+    const yt = yp(at(x)), slope = Math.abs(yp(at(x + 60)) - yp(at(x - 60))) / 120, heat = Math.min(1, 0.45 + slope * 3); // the edge burns where emissions change fastest
+    let v; if (y > P.b) v = rim(P.b - y, 0.5, 8, 20); else if (y >= yt) { v = Math.min(rim(y - yt, heat, 60, 40), rim(P.b - y, 0.5, 8, 20)); if (v > 0.88) v += blotch(x, y, 0); } else v = rim(y - yt, heat, 40, 40);
+    return Math.max(g, v);
+  }, []); // eslint-disable-line
+  const path = (pts: [number, number][]) => pts.map(([a, b], i) => `${i ? 'L' : 'M'}${xp(a).toFixed(1)},${yp(b).toFixed(1)}`).join('');
+  const sim = Y.map((y, i) => [y, m[i] + off] as [number, number]), last = R0[R0.length - 1];
+  return <AbsoluteFill style={{background: '#000'}}><Field f={f} /><Svg>
+    <path d={path(R0 as [number, number][])} fill="none" stroke={K.white} strokeWidth={2} />
+    <path d={path([[last[0], last[1]] as [number, number], ...sim])} fill="none" stroke={K.white} strokeWidth={2} strokeDasharray="10 7" />
+    <line x1={xp(2026.9)} x2={xp(2026.9)} y1={P.t} y2={P.b} stroke={K.white} strokeWidth={1} opacity={0.6} /><Tag x={xp(2026.9) - 10} y={P.t + 20} t="today" size={20} c={K.mist} mono anchor="end" />
+    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
+    {[1900, 1950, 2000, 2025, 2040].map((y) => <Tag key={y} x={xp(y)} y={P.b + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
+    <Tag x={xp(last[0]) - 14} y={yp(last[1]) - 18} t={`${last[1].toFixed(1)} Gt · 2025, a record`} size={24} anchor="end" />
+    <Tag x={xp(2040.75) + 18} y={yp(sim[sim.length - 1][1]) + 8} t={`${sim[sim.length - 1][1].toFixed(0)} Gt`} size={30} /><Tag x={xp(2040.75) + 18} y={yp(sim[sim.length - 1][1]) + 40} t="2040, simulation" size={20} c={K.mist} mono />
+    <Tag x={P.l} y={P.b + 80} t={`Global Carbon Project, fossil + land use (solid) · simulation median dashed, started from the real 2025 value (+${off.toFixed(1)} Gt)`} size={18} c={K.mist} mono />
+  </Svg><Title t="Carbon dioxide we add each year" sub="billion tonnes" /></AbsoluteFill>;
+};
+
+const KIT: Record<string, React.FC> = {emis: Emis, bars: Bars, area: Area, band: Band, share: Share, units: Units, robots: Robots, week: Week, map: MapF, pfd: Pfd, problems: Problems, wetbulb: WetBulb, ppm: Ppm};
 export const ChartKit: React.FC<{type?: string; surface?: string}> = ({type = 'bars', surface}) => {
   const S = SURFACES[surface ?? ''];
   SURF = S ? {stops: S.stops, table: lut(S.stops), opts: S.opts} : {stops: TERRA, table: lut(TERRA), opts: {radiate: 520}};

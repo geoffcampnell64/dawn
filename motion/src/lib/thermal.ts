@@ -55,6 +55,12 @@ export const FURNACE: Stop[] = [ // DOG9: the most intense; crimson through oran
 export const DAWN: Stop[] = [ // the ending: dusty dark lifting through sand to lilac and first gold
   [0.0, '#0F0C0C'], [0.25, '#2D1A14'], [0.45, '#784C41'], [0.6, '#8F674D'], [0.72, '#C09972'], [0.84, '#D2C4F2'], [0.93, '#EDEAE3'], [1.0, '#FFE04A'],
 ];
+// One form everywhere (bodies and fields); only the gradient drifts with the hour. Ramps are small shifts of TERRA, never new styles.
+// TERRA_DAWN (Ending): the same Terra order, but the ground is lifted (dusty, never black) and the edge runs to amber and sand: morning, not candy.
+export const TERRA_DAWN: Stop[] = [
+  [0.0, '#3B2E25'], [0.1, '#49352A'], [0.2, '#5B3C41'], [0.3, '#784C41'], [0.4, '#8C2A1D'], [0.5, '#AF2D1D'], [0.58, '#D03A1F'], [0.65, '#D15C29'],
+  [0.71, '#C17B42'], [0.77, '#A8895C'], [0.83, '#88886F'], [0.88, '#697D7C'], [0.92, '#576779'], [0.96, '#545B86'], [1.0, '#4D4F7B'],
+];
 // Text and marks, also from the refs: crest white and warm mist.
 export const MARK = {white: '#F5E6DE', mist: '#A8895C', ground: '#33261F'};
 // SPECTRAL: the "possibility" surface (refs DOG7, DOG10, DOG13): paper -> lilac -> violet -> pink -> orange -> yellow -> acid lime.
