@@ -2104,7 +2104,7 @@ A city at sunset under a heat haze, the sun a red disc (ref C5).
 
 ### P6-006 · 12s · CODE-CHART · “heat and humidity together stop the human body”
 
-South Asia: a wet-bulb heat field spreading over the map, labelled in mono.
+WET-BULB MAP (chart kit: map). Land as the cool DOG11 body; heat burns in where humid heat passes what the human body can compensate. Data: Kong et al. 2026 (Zenodo 19898481), yearly hours beyond the limit, 15-model CMIP6 mean, at 2C and 2.3C warming (2.3C interpolated; labelled). Opens on the world, then pushes into South Asia and the Gulf, where the burn is widest. Alt: IIASA CSE 10-day wet-bulb heatwaves at 2.0/2.5C.
 
 - **Frame:** Terra map of South Asia.
 - **Move:** A wet-bulb heat field spreads over the map in snaps by decade.

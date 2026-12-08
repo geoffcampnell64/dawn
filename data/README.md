@@ -1,3 +1,16 @@
 - wargame_labour_by_year.csv: thinking/physical hours (trillions), human vs machine, robot fleet (millions), 2027-2045. Drives cubes and crossovers.
 - wargame_medoid_quarterly.csv: electricity, AI power, compute, CO2, removal, ppm, deaths averted, industry share, 2027-2040.
 - wargame_round4_all_series.js: 21 series with s10/s50/s90 bands + no-action twin. 548 KB: extract with a script, never read whole. Ignore `odds`. No solar series exists.
+
+## Real history and external datasets (downloaded 2026-12-08; raw copies in data/raw/)
+- metr_time_horizon_p50_v1_1.csv: METR Time Horizon v1.1, p50 horizon (minutes) by model and release date (metr.org/assets/benchmark_results_1_1.yaml). P1-010/011.
+- malaria_deaths_world_who.csv: WHO GHO estimated malaria deaths, world, via Our World in Data. P3-020.
+- co2_emissions_world_gcp.csv: Global Carbon Project annual CO2, world (t), via OWID. P6-003.
+- temperature_anomaly_world.csv: near-surface temperature anomaly, world, via OWID. P6-004/015.
+- life_expectancy_world.csv: life expectancy at birth, world, via OWID (UN WPP). P3-039.
+- solar_pv_module_price.csv: solar PV module price ($/W), via OWID (IRENA/Nemet). P4-009.
+- co2_ppm_mauna_loa_noaa.csv: NOAA GML Mauna Loa annual mean CO2 (ppm). P6-024.
+- alaska_pfd_amount_by_year.csv: Alaska Permanent Fund Dividend per person, 1982-2025 (pfd.alaska.gov). P2-045.
+- wetbulb_uncompensable_hours_2p0_2p3_land.nc: Kong et al. 2026 (Zenodo 10.5281/zenodo.19898481, GPL-3.0): annual hours of humid heat beyond what the body can compensate, ensemble mean of 15 CMIP6 models, by age group, at 2C and 2.3C (2.3C linearly interpolated between the published 2C and 3C layers). P6-006.
+- raw/cse/: IIASA Climate Solutions Explorer v0.4 (Zenodo 10.5281/zenodo.10868066, CC BY 4.0): wet-bulb heatwave events (>=10 days above the local historical 97th percentile) at 1.2-3.5C warming. Alternative for P6-006.
+- Not downloadable: IHME causes of death and cervical cancer deaths (non-redistributable on OWID); P3-034/035 need WHO GHE or the IHME results tool.
