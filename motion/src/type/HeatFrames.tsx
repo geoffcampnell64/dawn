@@ -23,7 +23,7 @@ const Field: React.FC<{f: (x: number, y: number) => number; stops: Stop[]; table
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
-    paintField(ctx, W, H, f, stops, 3, table);
+    paintField(ctx, W, H, f, stops, 3, table, stops === SPECTRAL ? 0 : 560);
     grain(ctx, W, H, frame * 7919 + 1, 9);
   }, deps); // eslint-disable-line react-hooks/exhaustive-deps
   return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />;

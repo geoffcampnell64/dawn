@@ -89,7 +89,7 @@ export const ThinkingCrossoverV5: React.FC = () => {
       else v = 0;
       if (v > 0.88) v += blotch(x, y, s);
       return Math.max(g, v);
-    }, THERMAL, 3, TABLE);
+    }, THERMAL, 3, TABLE, 480);
     grain(ctx, W, H, frame * 7919, 9);
   }, [frame, head, yMax, depth, on, hx, s]);
 

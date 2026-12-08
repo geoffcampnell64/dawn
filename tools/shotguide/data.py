@@ -83,7 +83,7 @@ add(
  ('P1-013','L9','now leads about a quarter',11,'CODE-CHART','D','A lab\'s research as a 100% bar: ~0% at the start of 2026 to ~25%, the share filled with network texture.','lock','DOG9, ROS10','Anthropic'),
  ('P1-014','L11','data centres full of chips',12,'HF-VIDEO','A','Endless server hall, one-point perspective, symmetrical. One technician far down the aisle.','push','TCR16, DC5','—'),
  ('P1-015','L11',"forty times a person's working week",12,'CODE-CHART','D','One week as a small block; a second block stretches ×10 (speed), then ×4 (never stops) = 40 weeks. Mono counter.','lock','DOG7','script maths'),
- ('P1-015a','L11','hire as many copies as your chips can run',15,'CODE-ABSTRACT','C','Hold on one network, then pull out to a near-infinite grid of networks pulsing together (v01).','pull','ROS5, ROS8','—'),
+ ('P1-015a','L11','hire as many copies as your chips can run',15,'CODE-ABSTRACT','C','Hold on one mind, then pull out in steps to hundreds of minds in depth, every one different (own seed, cluster count, ink order, spin; MINDS test v01). Hairline links flicker between neighbours.','pull','ROS5, ROS8','—'),
  ('P1-016','L13','Each generation then improves the next',13,'CODE-ABSTRACT','C','Generations: each network grows its successor beside it, the gap between them shrinking. Mono stamps: a month, two weeks, a week…','drift R','ROS1, ROS4','script'),
  ('P1-017','L13','People call a feedback loop like that',12,'CODE-ABSTRACT','C','The successors tighten into a ring of light streams that accelerates (ref DOG1 fan).','lock','DOG1, DOG8','—'),
  ('P1-018','L13','held back by the physical world',12,'HF-STILL','A','Data campus beside a cooling tower at dusk, hard low light (ref DC1). The horizon sits exactly where the limb will be in the next shot.','lock, SM','DC1','—'),
@@ -100,7 +100,7 @@ add(
  ('P1-029','L25','a hundred and eight thousand cubes',14,'BLENDER','spine','Pull-out: a block about 48 cubes on each side; the 9 human cubes a speck at its foot.','pull','TCR4','WG labour'),
  ('P1-029a','L25','nearly twelve thousand times',8,'CODE-TYPE','TYPE','Number card "108,000 / 9.2" (frame exists).','lock','DOG10','WG labour'),
  ('P1-029b','L25','more than five thousand for every person alive',10,'CODE-ABSTRACT','C','One white dot (a person) and 5,000 network dots around it, the ring filling outward.','pull','ROS5','script'),
- ('P1-030','L27','Even those numbers understate the change',14,'CODE-ABSTRACT','C','One network brightens and every copy across the grid inherits its pattern in a wave.','lock','ROS8','—'),
+ ('P1-030','L27','Even those numbers understate the change',14,'CODE-ABSTRACT','C','One mind finds a new path; in a wave across the field every other mind takes it up, each in its own shape. They share what they learn; none is a copy.','lock','ROS8','—'),
  ('P1-031','L27','millions of them can work on one problem',14,'CODE-ABSTRACT','C','Millions of grid instances lean toward a single point; their links converge.','push','ROS9','—'),
  ('P1-032','L29','Physical work runs on a slower clock',12,'HF-STILL','E','Robot arms on a production line, golden low sun through high windows.','drift R','I17, I18','—'),
  ('P1-033','L29','the motors, gearboxes, batteries',11,'HF-STILL','B','Glass-machine render of an actuator and gearbox on white (ref TCR2).','push','TCR2, TCR10','—'),
@@ -363,6 +363,7 @@ DONTS = [
     'Generated faces in close-up. People are seen at true scale, from behind, or in silhouette.',
     'Text inside generated images. All words on screen are set in code.',
     'Morph transitions and particles assembling into words. Drone fly-throughs over generic skylines.',
+    'Duplicate minds. In any group every mind is its own seed (at the very least a different rotation); a crowd of copies reads as wallpaper, not as minds working together.',
     'A generated still used raw. Every HF plate gets a 2.5D move, true-colour grade, grain, and usually survey marks.',
 ]
 

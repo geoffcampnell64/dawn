@@ -13,6 +13,8 @@ import {TypeFrames} from './type/TypeFrames';
 import {PrintFrames} from './type/PrintFrames';
 import {HeatFrames} from './type/HeatFrames';
 import {Coin} from './coin/Coin';
+import {CoinFaces} from './coin/CoinFaces';
+import {Minds} from './abstract/Minds';
 
 export const Root: React.FC = () => (
   <>
@@ -21,6 +23,8 @@ export const Root: React.FC = () => (
     <Composition id="P1-027-v03" component={ThinkingCrossoverV3} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-027-v01" component={ThinkingCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{bg: 'black' as const}} />
     <Composition id="P1-027-v02" component={ThinkingCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{bg: 'heat' as const}} />
+    <Composition id="MINDS-test" component={Minds} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="COIN-faces" component={CoinFaces} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="P1-004" component={Coin} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-003" component={Neural} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-003-v03" component={Constellation} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />

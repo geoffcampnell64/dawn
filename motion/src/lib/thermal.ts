@@ -74,7 +74,18 @@ export const vnoise = (x: number, y: number, t: number) =>
 
 const pool = new Map<string, HTMLCanvasElement>();
 // Paint field f(x, y) (x, y in output pixels) into ctx at full size. `res` = output pixels per field sample.
-export const paintField = (ctx: CanvasRenderingContext2D, w: number, h: number, f: (x: number, y: number) => number, stops: Stop[], res = 6, table?: Uint8ClampedArray) => {
+// radiate (output px): the dusty ground is lit only by the heat. Near a hot body it stays dusty brown-black;
+// further away it falls off, slowly, to true black. Not a vignette: the falloff follows the heat, not the frame.
+const boxBlur = (a: Float32Array, w: number, h: number, r: number) => {
+  const t = new Float32Array(a.length);
+  for (let j = 0; j < h; j++) { let acc = 0; const o = j * w;
+    for (let i = -r; i <= r; i++) acc += a[o + Math.min(w - 1, Math.max(0, i))];
+    for (let i = 0; i < w; i++) { t[o + i] = acc / (2 * r + 1); acc += a[o + Math.min(w - 1, i + r + 1)] - a[o + Math.max(0, i - r)]; } }
+  for (let i = 0; i < w; i++) { let acc = 0;
+    for (let j = -r; j <= r; j++) acc += t[Math.min(h - 1, Math.max(0, j)) * w + i];
+    for (let j = 0; j < h; j++) { a[j * w + i] = acc / (2 * r + 1); acc += t[Math.min(h - 1, j + r + 1) * w + i] - t[Math.max(0, j - r) * w + i]; } }
+};
+export const paintField = (ctx: CanvasRenderingContext2D, w: number, h: number, f: (x: number, y: number) => number, stops: Stop[], res = 6, table?: Uint8ClampedArray, radiate = 0) => {
   const gw = Math.ceil(w / res) + 1, gh = Math.ceil(h / res) + 1;
   const key = `${gw}x${gh}`;
   let off = pool.get(key);
@@ -82,12 +93,20 @@ export const paintField = (ctx: CanvasRenderingContext2D, w: number, h: number, 
   const octx = off.getContext('2d')!;
   const img = octx.createImageData(gw, gh);
   const L = table ?? lut(stops);
-  for (let j = 0; j < gh; j++) {
-    for (let i = 0; i < gw; i++) {
-      const v = Math.min(1, Math.max(0, f(i * res, j * res)));
-      const k = Math.round(v * 1023) * 3, p = (j * gw + i) * 4;
-      img.data[p] = L[k]; img.data[p + 1] = L[k + 1]; img.data[p + 2] = L[k + 2]; img.data[p + 3] = 255;
-    }
+  const V = new Float32Array(gw * gh);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) V[j * gw + i] = Math.min(1, Math.max(0, f(i * res, j * res)));
+  let Hm: Float32Array | null = null;
+  if (radiate > 0) {
+    Hm = new Float32Array(gw * gh);
+    for (let p = 0; p < V.length; p++) Hm[p] = sstep(0.16, 0.6, V[p]);
+    const r = Math.max(2, Math.round(radiate / res / 2.2));
+    boxBlur(Hm, gw, gh, r); boxBlur(Hm, gw, gh, r); boxBlur(Hm, gw, gh, r);
+  }
+  for (let q = 0; q < V.length; q++) {
+    const v = V[q], k = Math.round(v * 1023) * 3, p = q * 4;
+    let m = 1;
+    if (Hm) { const lit = Math.min(1, Math.sqrt(Hm[q] * 2.2)); const ground = 1 - sstep(0.1, 0.24, v); m = 1 - ground * (1 - (0.06 + 0.94 * lit)); }
+    img.data[p] = L[k] * m; img.data[p + 1] = L[k + 1] * m; img.data[p + 2] = L[k + 2] * m; img.data[p + 3] = 255;
   }
   octx.putImageData(img, 0, 0);
   ctx.imageSmoothingEnabled = true;

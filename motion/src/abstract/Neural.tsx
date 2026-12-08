@@ -22,11 +22,13 @@ type Mind = {
   epochs: number[]; // start times (s) of each epoch
 };
 
-export const buildMind = (seed: number, nNeuron = 2600, nDust = 7000, dur = 12): Mind => {
+// vary: each seed also gets its own cluster count, ink order and shape, so no two minds in a group are alike (P1-003 keeps vary=false)
+export const buildMind = (seed: number, nNeuron = 2600, nDust = 7000, dur = 12, vary = false): Mind => {
   const r = rng(seed);
-  const nc = 11;
+  const nc = vary ? 4 + Math.floor(r() * 9) : 11;
+  const inkOff = vary ? Math.floor(r() * 6) : 0, flat = vary ? 0.45 + r() * 0.9 : 0.75;
   const anchors = Array.from({length: nc}, () => {
-    const p = () => { const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u), rad = 0.2 + r() * 0.72; return [s * Math.cos(th) * rad, u * rad * 0.75, s * Math.sin(th) * rad]; };
+    const p = () => { const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u), rad = 0.2 + r() * 0.72; return [s * Math.cos(th) * rad, u * rad * flat, s * Math.sin(th) * rad]; };
     const a = [p()];
     for (let k = 1; k < 40; k++) { const q = a[k - 1]; a.push(q.map((c) => c * 0.85 + gauss(r) * 0.09)); }
     return a;
@@ -34,7 +36,7 @@ export const buildMind = (seed: number, nNeuron = 2600, nDust = 7000, dur = 12):
   const n = nNeuron + nDust;
   const px = new Float32Array(n), py = new Float32Array(n), pz = new Float32Array(n);
   const cl = new Int16Array(n), col = new Uint8Array(n), neuron = new Uint8Array(n), born = new Float32Array(n);
-  const clCol = Array.from({length: nc}, (_, c) => (c === 0 ? 0 : 1 + ((c - 1) % (INKS.length - 1))));
+  const clCol = Array.from({length: nc}, (_, c) => (c === 0 ? 0 : 1 + ((c - 1 + inkOff) % (INKS.length - 1))));
   const spread = Array.from({length: nc}, () => 0.05 + r() * 0.11);
   for (let i = 0; i < n; i++) {
     const isN = i < nNeuron;
@@ -63,7 +65,7 @@ export const buildMind = (seed: number, nNeuron = 2600, nDust = 7000, dur = 12):
     const k = 2 + (r() < 0.5 ? 1 : 0);
     for (let q = 0; q < Math.min(k, cand.length); q++) { ea.push(i); eb.push(cand[q][1]); elong.push(0); }
   }
-  for (let t = 0; t < 420; t++) {
+  for (let t = 0; t < Math.round(420 * nNeuron / 2600); t++) {
     const a = Math.floor(r() * nNeuron), b = Math.floor(r() * nNeuron);
     if (cl[a] !== cl[b]) { ea.push(a); eb.push(b); elong.push(1); }
   }

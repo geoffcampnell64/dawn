@@ -34,7 +34,7 @@ const legend = (g: CanvasRenderingContext2D, text: string, r: number, bottom: bo
   g.restore();
 };
 
-const face = (side: 'good' | 'bad') => {
+export const face = (side: 'good' | 'bad') => {
   const c = document.createElement('canvas'); c.width = c.height = S;
   const g = c.getContext('2d')!;
   const r = rng(side === 'good' ? 11 : 29);
