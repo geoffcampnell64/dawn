@@ -1,7 +1,6 @@
 # Status
-- 2026-12-07: Handoff package created. Look bible v0, Part One shot list (41 shots), refs indexed (111).
-- 2026-12-08: T0 partly done in a cloud session (git, Remotion 4 in `motion/`, ffmpeg); still to do on Windows: Node, ffmpeg, Blender, Resolve, MCPs, `npm i` in motion/.
-- 2026-12-08: T1a rendered: P1-027 crossover (crossing 2028.8, y-axis zooms 0–10 → 0–970 by 2031; black + heat bg frames) and P1-003 constellation. Fonts: Inter + JetBrains Mono (placeholders).
-- 2026-12-08: v02 per Geoff: chart in full look D (heat-field bg, gradient ribbons, heat fills, 3D tilt, reflection); P1-003 now a growing, writhing alien organism (cyan→violet→magenta, gold sparks).
-- Next: Geoff's notes on v02 → T1b Blender cubes + coin.
-- Decisions pending: typeface, grain, chart background (black vs heat), coin-flip dot strip names, solar "nearly half" source.
+- 2026-12-08: T0 partly done in cloud (git, Remotion 4 in `motion/`); on Windows still: Node, ffmpeg, Blender, Resolve, MCPs, `npm i` in motion/.
+- 2026-12-08: v03 frames: P1-027 (heat curtain, no glow), P1-003 ROS-style network on black, P1-015a infinite-grid pull-out. Type frames P1-001/019, Part cards, number, Haldane.
+- 2026-12-08: Shot guide: 257 shots, 47.9 min, 56% code. Source `tools/shotguide/data.py` → `build.py` → `shots/film_shots.csv`, `docs/10_shot_guide.md`, `docs/shot_guide_site/` (artifact "Dawn shot guide").
+- Next: Geoff's notes on guide → T1b Blender cubes + coin.
+- Decisions pending: colour meaning, 3 type voices, acid lime for drift, letterbox, coin design, solar "nearly half" source.
