@@ -1,0 +1,6 @@
+renders/
+gen/
+edit/
+vo/*.wav
+node_modules/
+motion/out/

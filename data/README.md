@@ -1,0 +1,3 @@
+- wargame_labour_by_year.csv: thinking/physical hours (trillions), human vs machine, robot fleet (millions), 2027-2045. Drives cubes and crossovers.
+- wargame_medoid_quarterly.csv: electricity, AI power, compute, CO2, removal, ppm, deaths averted, industry share, 2027-2040.
+- wargame_round4_all_series.js: 21 series with s10/s50/s90 bands + no-action twin. 548 KB: extract with a script, never read whole. Ignore `odds`. No solar series exists.
