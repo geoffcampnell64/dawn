@@ -15,7 +15,9 @@ Run on the PC (quote the paths, they contain spaces):
 Modes:
   check : two orthographic, evenly lit frontal stills (heads, tails) to compare with the designs -> assets/coin/checks/check_*.png
   hero  : one dramatic still, raking key from screen right on black -> assets/coin/checks/hero.png
-  flip  : P1-004 slow-motion flip, 10 s at 24 fps, raking key, 85 mm -> renders/coin/flip/####.png (render with --frames)
+  flip  : (old test) slow-motion flip, 10 s
+  P1-004 / P1-004a : the intro's two coin shots (see SHOTS). Add --test for three half-size stills -> assets/coin/checks/;
+                     without --test the full sequence renders to renders/coin/<shot>/####.png (optionally --frames a-b)
 """
 import math, os, sys
 import bpy, bmesh
@@ -245,7 +247,7 @@ def look(o, target=(0, 0, 0)):
 if MODE == 'check':
     # evenly lit, orthographic, straight on: compare with assets/coin/face_*_v2.png
     cam_data.type = 'ORTHO'; cam_data.ortho_scale = 2.05 * R; sc.render.resolution_x = sc.render.resolution_y = 1400
-    for k, (x, y) in enumerate([(-1, 1), (1, 1), (0, -1.2)]): area(f'soft{k}', (x * 0.08, y * 0.08, 0.12), 0.12, 6)
+    for k, (x, y) in enumerate([(-1, 1), (1, 1), (0, -1.2)]): area(f'soft{k}', (x * 0.08, y * 0.08, 0.12), 0.12, 1.5)
     for side, rx in [('heads', 0.0), ('tails', math.pi)]:
         coin.rotation_euler = (rx, 0, 0)                      # turn the coin over about X (end over end)
         cam.location = (0, 0, 0.2); cam.rotation_euler = (0, 0, 0)
@@ -263,6 +265,65 @@ if MODE == 'hero':
     coin.rotation_euler = (math.radians(90 - 18), 0, math.radians(8))   # heads toward camera, tilted into the key
     sc.render.filepath = os.path.join(OUT, 'hero.png')
     if bpy.app.background: bpy.ops.render.render(write_still=True); sys.exit(0)
+
+# ---------- the intro's two coin shots (cold open, L1) ----------
+# Times are film times from the edit (vo/P1/words.json): "Several" 21.42 s, "coin flip." 26.50 s, "This" 27.72 s, "goes well" 29.40 s,
+# "there." ends 31.44 s, L3 starts 32.11 s. Each shot renders 0.5 s of handle before and after its slot.
+# Rotation is about X only (end over end), so both faces come round upright: heads faces the camera at theta = 90 deg (+360 k).
+SHOTS = {
+    # P1-004 THE FLICK: slot 21.3-27.6 s. Low angle, 100 mm, f/2.8. High-speed slow motion: 0.5 -> 0.3 turns/s.
+    # The coin rises into frame already spinning (the flick happened just below frame: the ping sits on the cut),
+    # decelerating as it climbs; heads squares up to the lens on "coin flip" (26.50 s = shot time 5.70 s).
+    'P1-004': dict(frames=175, lens=100, fstop=2.8, cam=(0.035, -0.30, -0.045), aim=(0, 0, 0.004), push=0.03,
+                   theta=[(0.0, 90 - 840.75, 180), (5.70, 90, 115), (7.25, 265, 105)],
+                   z=[(0.0, -0.030), (4.5, -0.002), (7.29, 0.004)], wob=6),
+    # P1-004a THE HANG: slot 27.6-32.1 s. A new angle: level, three-quarter from screen left, 150 mm, f/2.0.
+    # The coin hangs at its apex; time slows further. Heads turns to face us on "goes well" (29.40 s = shot time 2.30 s),
+    # then it keeps slowing until it is edge-on (theta 180) with one bright line of light on the reeded rim. It never lands.
+    'P1-004a': dict(frames=132, lens=150, fstop=2.0, cam=(-0.20, -0.30, 0.012), aim=(0, 0, 0.0), push=0.02,
+                    theta=[(0.0, 90 - 146, 85), (2.30, 90, 42), (5.46, 172, 5)],
+                    z=[(0.0, 0.0015), (5.5, 0.0025)], wob=3),
+}
+def hermite(keys, t):
+    """Smooth curve through (time, value, slope-per-second) keys; slopes taken from the keys (cubic Hermite)."""
+    for (t0, v0, m0), (t1, v1, m1) in zip(keys, keys[1:]):
+        if t <= t1 or (t1, v1, m1) == keys[-1]:
+            h = t1 - t0; u = min(max((t - t0) / h, 0), 1)
+            h00, h10, h01, h11 = 2*u**3 - 3*u**2 + 1, u**3 - 2*u**2 + u, -2*u**3 + 3*u**2, u**3 - u**2
+            return h00 * v0 + h10 * h * m0 + h01 * v1 + h11 * h * m1
+def lin(keys, t):
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        if t <= t1 or (t1, v1) == keys[-1]: u = min(max((t - t0) / (t1 - t0), 0), 1); return v0 + (v1 - v0) * (u * u * (3 - 2 * u))
+
+if MODE in SHOTS:
+    S = SHOTS[MODE]; TEST = '--test' in args
+    sc.frame_start, sc.frame_end = 1, S['frames']
+    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5            # 180-degree shutter
+    cam_data.lens = S['lens']; cam_data.dof.aperture_fstop = S['fstop']
+    c0 = Vector(S['cam']); aim = Vector(S['aim'])
+    for f in range(1, S['frames'] + 1):
+        t = (f - 1) / 24
+        sc.frame_set(f)
+        th = hermite(S['theta'], t); wob = S['wob'] * math.sin(t * 0.9)                # slight precession: the edge catches light differently
+        coin.rotation_euler = (math.radians(th), 0, math.radians(wob)); coin.location.z = lin(S['z'], t)
+        coin.keyframe_insert('rotation_euler'); coin.keyframe_insert('location')
+        k = 1 - S['push'] * (t / ((S['frames'] - 1) / 24))                               # a slow push in
+        cam.location = aim + (c0 - aim) * k; look(cam, aim)
+        cam.keyframe_insert('location'); cam.keyframe_insert('rotation_euler')
+    for fc in list(coin.animation_data.action.fcurves) + list(cam.animation_data.action.fcurves):
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    out = os.path.join(ROOT, 'renders', 'coin', MODE); os.makedirs(out, exist_ok=True)
+    if TEST:   # three stills at half size, 32 samples: start, the word beat, end -> assets/coin/checks/ (tracked)
+        sc.render.resolution_percentage = 50; sc.cycles.samples = 32
+        beats = {'P1-004': [1, 137, 175], 'P1-004a': [1, 55, 132]}[MODE]
+        for f in beats:
+            sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f'{MODE}_test_f{f:03d}.png'); bpy.ops.render.render(write_still=True)
+        sys.exit(0) if bpy.app.background else None
+    else:
+        sc.render.filepath = os.path.join(out, '####')
+        if bpy.app.background:
+            if FRAMES: a2, b2 = (int(v) for v in FRAMES.split('-')); sc.frame_start, sc.frame_end = a2, b2
+            bpy.ops.render.render(animation=True); sys.exit(0)
 
 if MODE == 'flip':
     # P1-004: slow motion. The coin turns end over end about X (heads up at 90 deg, tails up at 270 deg, both upright),
