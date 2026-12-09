@@ -9,7 +9,7 @@ R = lambda *n: [str(ROOT / 'refs' / 'crops' / f'{x}.jpg') for x in n]
 CLIPS = [
     ('a01_walkers',  'A01_6387.mp4',      6387,  2.0, 6.0, R('I6', 'I5'),            0.45),   # top-down walkers (go to work)
     ('a02_welder',   'A02w_135849.mp4', 135849,  2.0, 5.0, R('I15', 'I16'),          0.35),   # welder in the dark, sparks the only light (real, 2022; the first pick was AI)
-    ('a03_city',     'A03_86350.mp4',    86350,  5.0, 6.0, R('I6', 'I9'),            0.35),   # city at night, the hour count
+    ('a03_city',     'A03_86350.mp4',    86350,  5.0, 7.5, R('I6', 'I9'),            0.35),   # city at night, the hour count
     ('a08_combine',  'A08_86119.mp4',    86119,  3.0, 3.0, R('I6', 'I4'),            0.40),   # fields
     ('a08_laser',    'A08d_88226.mp4',   88226,  8.6, 3.0, R('I16', 'I8'),           0.35),   # factories (laser sparks)
     ('a08_wok',      'A08_24999.mp4',    24999,  1.2, 3.0, R('I16', 'I6'),           0.35),   # kitchens (and care homes)

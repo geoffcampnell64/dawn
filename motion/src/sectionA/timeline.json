@@ -1,0 +1,146 @@
+{
+ "shots": [
+  {
+   "at": 0,
+   "dur": 4.56,
+   "kind": "clip",
+   "src": "sectionA/a01_walkers.mp4"
+  },
+  {
+   "at": 4.56,
+   "dur": 2.34,
+   "kind": "comp",
+   "src": "A02-blackboard"
+  },
+  {
+   "at": 6.9,
+   "dur": 2.52,
+   "kind": "clip",
+   "src": "sectionA/a02_welder.mp4"
+  },
+  {
+   "at": 9.42,
+   "dur": 6.66,
+   "kind": "city",
+   "src": "sectionA/a03_city.mp4"
+  },
+  {
+   "at": 16.08,
+   "dur": 23.88,
+   "kind": "comp",
+   "src": "A04-field"
+  },
+  {
+   "at": 39.96,
+   "dur": 2.52,
+   "kind": "clip",
+   "src": "sectionA/a08_combine.mp4"
+  },
+  {
+   "at": 42.48,
+   "dur": 1.42,
+   "kind": "clip",
+   "src": "sectionA/a08_laser.mp4"
+  },
+  {
+   "at": 43.9,
+   "dur": 1.76,
+   "kind": "clip",
+   "src": "sectionA/a08_wok.mp4"
+  },
+  {
+   "at": 45.66,
+   "dur": 4.8,
+   "kind": "comp",
+   "src": "A09-field"
+  },
+  {
+   "at": 50.46,
+   "dur": 11.74,
+   "kind": "comp",
+   "src": "A10-paper"
+  },
+  {
+   "at": 62.2,
+   "dur": 7.56,
+   "kind": "comp",
+   "src": "A11-metr"
+  },
+  {
+   "at": 69.76,
+   "dur": 14.24,
+   "kind": "comp",
+   "src": "A12-paper"
+  },
+  {
+   "at": 84.0,
+   "dur": 7.84,
+   "kind": "comp",
+   "src": "A13-share"
+  },
+  {
+   "at": 91.84,
+   "dur": 4.8,
+   "kind": "clip",
+   "src": "sectionA/a14_campus.mp4"
+  },
+  {
+   "at": 96.64,
+   "dur": 2.14,
+   "kind": "clip",
+   "src": "sectionA/a14_wafer.mp4"
+  },
+  {
+   "at": 98.78,
+   "dur": 11.32,
+   "kind": "comp",
+   "src": "A15-weeks"
+  },
+  {
+   "at": 110.1,
+   "dur": 3.74,
+   "kind": "clip",
+   "src": "sectionA/a16_hall.mp4"
+  },
+  {
+   "at": 113.84,
+   "dur": 27.14,
+   "kind": "comp",
+   "src": "A17-loop"
+  },
+  {
+   "at": 140.98,
+   "dur": 3.54,
+   "kind": "clip",
+   "src": "sectionA/a20_towers.mp4"
+  }
+ ],
+ "audio": [
+  {
+   "at": 0,
+   "src": "vo/L03.mp3"
+  },
+  {
+   "at": 16.08,
+   "src": "vo/L05.mp3"
+  },
+  {
+   "at": 45.66,
+   "src": "vo/L07.mp3"
+  },
+  {
+   "at": 69.76,
+   "src": "vo/L09.mp3"
+  },
+  {
+   "at": 91.84,
+   "src": "vo/L11.mp3"
+  },
+  {
+   "at": 113.84,
+   "src": "vo/L13.mp3"
+  }
+ ],
+ "total": 144.52,
+ "city_eight": 1.96
+}

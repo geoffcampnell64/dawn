@@ -7,8 +7,9 @@ import {easeInOut, FPS} from '../lib/theme';
 
 const PW = 1800, PH = 2330;
 type Hl = {x: number; y: number; w: number; h: number; t: number; d: number};     // page px; start and sweep time (s)
-type Page = {src: string; x: number; y: number; w: number; rot: number; hl?: Hl[]};
-type Beat = {pages: Page[]; push: number; origin: [number, number]; drift: [number, number]};
+type Page = {src: string; x: number; y: number; w: number; rot: number; hl?: Hl[]; dof?: [number, number, number]};   // dof: sharp band y0-y1 (page px), blur outside
+type Cam = {t: number; x: number; y: number; k: number};           // camera keyframe: centre on (x, y) at scale k
+type Beat = {pages: Page[]; push: number; origin: [number, number]; drift: [number, number]; k0?: number; cam?: Cam[]};
 
 const PageEl: React.FC<{p: Page; s: number; z: number}> = ({p, s, z}) => {
   const k = p.w / PW;
@@ -20,25 +21,42 @@ const PageEl: React.FC<{p: Page; s: number; z: number}> = ({p, s, z}) => {
       return <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 4) * k, width: (h.w + 16) * k * u, height: (h.h + 8) * k,
         background: 'rgba(240,150,60,0.62)', mixBlendMode: 'multiply', borderRadius: 4 * k}} />;
     })}
+    {p.dof && <>                                                     {/* shallow focus: only the band that matters is sharp */}
+      <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: p.dof[0] * k, backdropFilter: `blur(${p.dof[2]}px)`}} />
+      <div style={{position: 'absolute', left: 0, top: p.dof[1] * k, width: '100%', bottom: 0, backdropFilter: `blur(${p.dof[2]}px)`}} />
+    </>}
   </div>;
+};
+
+const camStyle = (cam: Cam[], s: number): React.CSSProperties => {
+  let i = 0; while (i < cam.length - 2 && s > cam[i + 1].t) i++;
+  const a = cam[i], b = cam[i + 1], u = easeInOut(Math.max(0, Math.min(1, (s - a.t) / (b.t - a.t))));
+  const x = a.x + (b.x - a.x) * u, y = a.y + (b.y - a.y) * u, k = a.k + (b.k - a.k) * u;
+  return {transform: `translate(${960 - x * k}px, ${540 - y * k}px) scale(${k})`, transformOrigin: '0 0'};
 };
 
 const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = f / FPS, u = easeInOut(f / Math.max(1, durationInFrames - 1));
-  const k = 1 + beat.push * u;
+  const k = (beat.k0 ?? 1) + beat.push * u;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `translate(${beat.drift[0] * u}px, ${beat.drift[1] * u}px) scale(${k})`, transformOrigin: `${beat.origin[0]}px ${beat.origin[1]}px`}}>
+    <AbsoluteFill style={beat.cam ? camStyle(beat.cam, s) : {transform: `translate(${beat.drift[0] * u}px, ${beat.drift[1] * u}px) scale(${k})`, transformOrigin: `${beat.origin[0]}px ${beat.origin[1]}px`}}>
       {beat.pages.map((p, i) => <PageEl key={i} p={p} s={s} z={i + 1} />)}
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
   </AbsoluteFill>;
 };
 
-// A10 (L7 4.8 -> 13.66 s): METR's task-length page; the title is highlighted on "METR" (2.4 s into the shot)
+// A10 (L7 4.8 -> 16.54 s): METR's task-length paper (its title lights on "METR", 2.4 s in), then the camera moves to METR's
+// Time Horizon 1.1 post on top of the pile, where "the doubling time since 2024: … 109 days … falls to 89 days" lights on
+// "doubles" (8.86 s in). (The 7-month figure on the first page is the 2019-2025 average; we stay on the title.)
 export const BEAT_A10: Beat = {
-  pages: [{src: 'paper/metr_tasks_p1.png', x: 470, y: 60, w: 980, rot: -1.5,
-    hl: [{x: 397, y: 301, w: 1012, h: 96, t: 2.4, d: 1.0}, {x: 200, y: 420, w: 1405, h: 97, t: 3.3, d: 1.2}]}],
-  push: 0.55, origin: [960, 230], drift: [0, 40],
+  pages: [{src: 'paper/metr_tasks_p1.png', x: 120, y: 60, w: 900, rot: -3,
+      hl: [{x: 397, y: 301, w: 1012, h: 96, t: 2.4, d: 1.0}, {x: 200, y: 420, w: 1405, h: 97, t: 3.3, d: 1.2}]},
+    {src: 'paper/metr_th11_p1.png', x: 1020, y: -40, w: 760, rot: 5},
+    {src: 'paper/metr_th11_p2.png', x: 1000, y: 330, w: 900, rot: -1.5,
+      hl: [{x: 275, y: 1056, w: 1457, h: 44, t: 8.8, d: 1.2}, {x: 30, y: 1112, w: 40, h: 44, t: 10.0, d: 0.2}]}],
+  push: 0, origin: [960, 540], drift: [0, 0],
+  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: 6.6, x: 585, y: 155, k: 2.28}, {t: 8.2, x: 1501, y: 869, k: 1.9}, {t: 11.8, x: 1501, y: 869, k: 2.05}],   // title framed low: the 7-month line sits below frame
 };
 // A12 (L9 0 -> 14.24 s): METR's assessment of Anthropic; page 1 (title) behind, page 2 in front; "twice the rate" lights on
 // "twice" (9.08 s), and "A majority of this acceleration … use of AI to do R&D" on "mostly because AI" (11.12 s)

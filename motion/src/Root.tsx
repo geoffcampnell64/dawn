@@ -22,6 +22,8 @@ import {Wells} from './type/Wells';
 import {WellsEarth} from './type/WellsEarth';
 import {Burst, TitleMove, OpenBurstTitle, BURST_FRAMES} from './open/OpenBurst';
 import {NetSphere} from './abstract/NetSphere';
+import {SectionA, SECTION_A_FRAMES} from './sectionA/SectionA';
+import {ChartMetr, ChartShare, ChartWeeks} from './sectionA/Charts';
 import {PaperA10, PaperA12} from './sectionA/PaperPages';
 import {FeedbackLoop} from './sectionA/FeedbackLoop';
 import {CubeField} from './sectionA/CubeField';
@@ -68,7 +70,11 @@ export const Root: React.FC = () => (
     <Composition id="P1-019-move" component={TitleMove} durationInFrames={6 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="OPEN-burst-title" component={OpenBurstTitle} durationInFrames={BURST_FRAMES + 6 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NET-sphere" component={NetSphere} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} />
-    <Composition id="A10-paper" component={PaperA10} durationInFrames={Math.round((13.66 - 4.8) * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="SECTION-A" component={SectionA} durationInFrames={SECTION_A_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="A11-metr" component={ChartMetr} durationInFrames={Math.round(7.6 * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="A13-share" component={ChartShare} durationInFrames={Math.round(7.9 * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="A15-weeks" component={ChartWeeks} durationInFrames={Math.round(11.5 * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="A10-paper" component={PaperA10} durationInFrames={Math.round((16.54 - 4.8) * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A12-paper" component={PaperA12} durationInFrames={Math.round(14.24 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A17-loop" component={FeedbackLoop} durationInFrames={Math.round(27.14 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A04-field" component={CubeField} durationInFrames={Math.round(23.9 * FPS)} fps={FPS} width={W} height={H} defaultProps={{part: 'L5' as const}} />
