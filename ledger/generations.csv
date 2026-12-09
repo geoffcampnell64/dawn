@@ -39,5 +39,8 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-003,fal,bytedance/seedream/v5.5/edit,seedream_ref_v1,~$0.03,y
 2026-12-09,P1-003,fal,alibaba/happy-wan/image-to-video,happywan_plate_v1,~$0.125,y
 2026-12-09,P1-004,elevenlabs,eleven_text_to_sound_v3,coin_ping_v1,17,pending
-2026-12-09,P1-004,elevenlabs,eleven_text_to_sound_v3,coin_whoosh_v1,17,pending
+2026-12-09,P1-004,elevenlabs,eleven_text_to_sound_v3,coin_whoosh_v1,17,n
 2026-12-09,P1-004,elevenlabs,eleven_text_to_sound_v3,coin_hang_v1,17,pending
+2026-12-09,COIN,fal,bytedance/seedream/v5.5/edit,face_heads_v1,~$0.03,pending
+2026-12-09,P1-004,elevenlabs,eleven_text_to_sound_v3,slowmo_whoosh_v2,17,pending
+2026-12-09,COIN,fal,bytedance/seedream/v5.5/edit,face_tails_v1,~$0.03,pending

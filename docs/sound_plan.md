@@ -10,7 +10,7 @@
 | Moment | Sound (all ElevenLabs) |
 |---|---|
 | Flick | a thumbnail flick and a bright **ping**: steel ringing with a long shimmering decay (the motif) |
-| Each rotation in slow motion | a soft, airy **whoosh** with a slight Doppler shift, one per half-turn (an ElevenLabs set of 3–4 whooshes, placed in the edit on the coin's actual half-turns so they slow as it slows) |
+| Each rotation in slow motion (sounds are always slow-motion in feel; prompts never say "coin", which the model hears as one rolling on a table) | a soft, airy **whoosh** with a slight Doppler shift, one per half-turn (an ElevenLabs set of 3–4 whooshes, placed in the edit on the coin's actual half-turns so they slow as it slows) |
 | It slows edge-on (P1-004a, "the version that goes well") | the whooshes stretch apart; under them a low **sub-bass hum**, the coin hanging |
 | It never lands | **no landing sound, ever.** At P1-041 ("the coin is already in the air") the ping's tail sustains under the line and never resolves |
 
