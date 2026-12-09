@@ -1,6 +1,7 @@
 # Sound plan (effects), intro first
 
 ## Principles
+- **Picture first, then sound.** A shot's effects are generated only after its picture is locked, and are written to its timing. (The coin set v1 was generated too early; it's on hold until the coin footage exists.)
 - **Restrained and hyper-real.** Every sound is a little closer and cleaner than life, and every sound earns its place. Silence is a tool: the loudest moment in the intro is the silence after the title.
 - **Four layers, always in this order of priority:** the voice, then the music, then ambience (a bed per place), then foley and signature sounds. The voice always wins: music and effects duck under it.
 - **Signature sounds recur like the coin does.** One asset reused, never regenerated. **The coin's ping is the film's sound motif.** It's tuned to the score's root note, so the music can answer it.
