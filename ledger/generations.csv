@@ -106,3 +106,7 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-A14,fal,bytedance/seedream/v5.5/edit,datacentre_v1,~$0.03,test
 2026-12-09,P1-A14,fal,seedream5.5-edit,datacentre_v1,0.03 USD,pending,gen/sectionA (refs: NASA Pleiades, TCR10, SAS1)
 2026-12-09,VO-L35,ElevenLabs,eleven_v4,L35 v10 (odds not fixed yet) Nikita FFWn2gkdfM9NuC7y9yVZ,449,y,vo/P1/L35.mp3 (old take L35_v8_coin.mp3)
+2026-12-09,P1-A14,fal,bytedance/seedream/v5.5/edit,dc_campus_v1,~$0.03,test
+2026-12-09,P1-A16,fal,bytedance/seedream/v5.5/edit,dc_hall_v1,~$0.03,test
+2026-12-09,P1-A14,fal,seedream5.5-edit,dc_campus_v1,0.03 USD,pending,gen/sectionA
+2026-12-09,P1-A16,fal,seedream5.5-edit,dc_hall_v1,0.03 USD,pending,gen/sectionA
