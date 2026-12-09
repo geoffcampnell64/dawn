@@ -73,11 +73,11 @@ The touchstones are Jóhann Jóhannsson (*Arrival*), Max Richter and Ólafur Arn
 
 **Needed:** music generation is **not** in the ElevenLabs connector we have, which is speech-only. Add the full one in Settings → Connectors → Add custom connector, at `https://api.elevenlabs.io/v1/mcp`. Then I generate **one 30 s test of M4** first and check the cost before generating the rest.
 
-## 5. The coin (separate track, hero asset)
+## 5. The coin (separate track, hero asset; Blender 5.3.1 on Geoff's PC)
 - I write a Blender Python script that builds it from your exact coin photos: relief from the photos, a milled edge, a beaded rim, brushed steel, a polished sphere of light on the heads side.
 - I also set up a turntable light rig and a flip animation.
 - You run the script on your PC and render a short test. We iterate on stills first.
-- **Needed from you:** the coin photos in the repo (`refs/originals/coin/`) and your Blender version.
+- Source photos (Geoff's, with permission) are already in the repo: `refs/coin/hand_orb_stock_ref.webp` (heads) and `refs/coin/skull_crowd_coin_ref.webp` (tails). The v03 three.js coin with depth-guessed relief was rejected, so the Blender build models the relief properly rather than guessing it from depth.
 
 ## Build order
 1. Typeface comparison (stills).
