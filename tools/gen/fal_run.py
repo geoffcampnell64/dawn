@@ -1,12 +1,18 @@
 """Run fal queue jobs in parallel, download the outputs, log each to ledger/generations.csv.
 The fal key is injected by the network proxy (no env var needed).
-Usage: python3 -I tools/gen/fal_run.py ROOT jobs.json OUTDIR
+Usage: python3 -I tools/gen/fal_run.py ROOT jobs.json OUTDIR   |   cancel queued jobs: python3 -I tools/gen/fal_run.py ROOT --cancel
 jobs.json: [{"shot": "P1-003", "endpoint": "...", "input": {...}, "tag": "short-name", "est_usd": 0.03}]
 Reference images (inspo photos, a previous plate): write any input value as "@file:relative/or/absolute/path.jpg" (also inside lists,
 e.g. "image_urls": ["@file:refs/originals/I11.jpg"]); it is sent inline as a data URI, resized to <= 2048 px, so no upload host is needed."""
 import base64, csv, datetime, io, json, subprocess, sys, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+if len(sys.argv) > 2 and sys.argv[2] == '--cancel':   # cancel every recorded request that is still queued
+    ROOT = Path(sys.argv[1]); pf = ROOT / 'gen' / 'fal_pending.jsonl'
+    for line in (pf.read_text().splitlines() if pf.exists() else []):
+        r = json.loads(line)
+        if r.get('cancel_url'): print(r['tag'], subprocess.run(['curl', '-sS', '-m', '30', '-X', 'PUT', r['cancel_url']], capture_output=True, text=True).stdout[:200])
+    sys.exit(0)
 ROOT, JOBS, OUT = Path(sys.argv[1]), json.load(open(sys.argv[2])), Path(sys.argv[3]); OUT.mkdir(parents=True, exist_ok=True)
 def inline(v):
     if isinstance(v, str) and v.startswith('@file:'):
@@ -33,6 +39,9 @@ def urls(o):
 def run(j):
     t0 = time.time(); sub = http('POST', f"https://queue.fal.run/{j['endpoint']}", inline(j['input']))
     if 'status_url' not in sub: return j, None, f'submit failed: {sub}'
+    # record the request at once, so it can be cancelled while queued: python3 -I tools/gen/fal_run.py ROOT --cancel
+    with open(ROOT / 'gen' / 'fal_pending.jsonl', 'a') as pf: pf.write(json.dumps({'tag': j['tag'], 'endpoint': j['endpoint'], 'cancel_url': sub.get('cancel_url'), 'status_url': sub['status_url']}) + '\n')
+    print('submitted', j['tag'], sub.get('request_id'), flush=True)
     while True:
         st = http('GET', sub['status_url'])
         if st.get('status') == 'COMPLETED': break

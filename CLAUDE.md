@@ -32,7 +32,7 @@ Read `docs/06_roadmap.md` for the current task. Read `STATUS.md` (create it if m
 3. One still per shot (Flux 3.1, $0.03). Check it at full size (straight lines, hands, text, scale). Max 2 retries. No model comparisons.
 4. Screens, UI and data are never left to the model: render them in code into the still before any motion.
 5. Motion defaults to 2.5D in code. Generated video only where a subject must really move: one HappyWan 5 s 720p (~$0.13), then RIFE + upscale + our grade and grain.
-6. Before generating, list the batch with a cost per shot; caps: $0.10 per still shot, $0.25 per video shot.
+6. Still first, then STOP: show Geoff the still and wait for his OK before any video generation (never chain still → video in one step). Before generating, list the batch with a cost per shot; caps: $0.10 per still shot, $0.25 per video shot.
 
 ## Machine
 - Windows PC, **no strong GPU**. Everything must render on the CPU: Remotion, ffmpeg, Blender (EEVEE or low-sample Cycles).
