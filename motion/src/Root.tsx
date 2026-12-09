@@ -17,6 +17,8 @@ import {CoinFaces} from './coin/CoinFaces';
 import {Minds} from './abstract/Minds';
 import {Cubes} from './cubes/Cubes';
 import {Parallax} from './parallax/Parallax';
+import {Earth} from './earth/Earth';
+import {Wells} from './type/Wells';
 import {ChartKit} from './charts/ChartKit';
 import {Metr, TwiceAsFast, ResearchShare, FortyWeeks, PremiseRuler, Runs, PhysicalCrossover, TwoCrossovers, Odds} from './charts/P1Charts';
 
@@ -39,6 +41,9 @@ export const Root: React.FC = () => (
     <Composition id="P1-038" component={TwoCrossovers} durationInFrames={13 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-040" component={Odds} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="CHART-kit" component={ChartKit} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{type: "bars"}} />
+    <Composition id="P1-001" component={Wells} durationInFrames={9 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-002" component={Earth} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{lat: 28, lon: 22, alt: 0.32, pitch: 38, heading: 10, decl: -20, sunLon: 150, dLon: 4, grade: 0.15}} />
+    <Composition id="EARTH-test" component={Earth} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{lat: 10, lon: 40, alt: 2.2, pitch: 0, heading: 0, decl: -20, sunLon: 120, grade: 0}} />
     <Composition id="P1-014" component={Parallax} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/ARC-2008-ACD08-0272-007.jpg", depth: "parallax/ARC-2008-ACD08-0272-007_depth.png", push: 0.07, drift: [0.008, 0.0] as [number, number], fog: 0, grade: 0.55}} />
     <Composition id="P1-005" component={Parallax} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/iss011e07380.jpg", depth: "parallax/iss011e07380_depth.png", push: 0.04, drift: [0.03, 0.0] as [number, number], fog: 0, grade: 0.45}} />
     <Composition id="P1-025" component={Parallax} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/iss030e099324.jpg", depth: "parallax/iss030e099324_depth.png", push: 0.05, drift: [0.012, 0.0] as [number, number], fog: 0, grade: 0.25}} />
@@ -51,7 +56,7 @@ export const Root: React.FC = () => (
     <Composition id="P1-003-v03" component={Constellation} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-003-v02" component={Organism} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-015a" component={NetworkGrid} durationInFrames={15 * FPS} fps={FPS} width={W} height={H} />
-    <Composition id="P1-001" component={HeatFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'wells' as const}} />
+    <Composition id="P1-001-old" component={HeatFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'wells' as const}} />
     <Composition id="P1-001-v01" component={TypeFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'wells' as const}} />
     <Composition id="P1-019" component={HeatFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'title' as const, plate: 'plates/iss061e123823.jpg'}} />
     <Composition id="P1-019-print" component={PrintFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'title' as const}} />
