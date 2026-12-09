@@ -23,3 +23,16 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1 L31,ElevenLabs,eleven_v4,Nikita · script L31 (years as words),467,y,vo/P1/L31.mp3
 2026-12-09,P1 L33,ElevenLabs,eleven_v4,Nikita · script L33 (years as words),298,y,vo/P1/L33.mp3
 2026-12-09,P1 L35,ElevenLabs,eleven_v4,Nikita · script L35,379,y,vo/P1/L35.mp3
+2026-12-09,P1-019,elevenlabs,eleven_v4,L15_title_a,77,n
+2026-12-09,P1-019,elevenlabs,eleven_v4,L15_title_b,77,n
+2026-12-09,P1-019,elevenlabs,eleven_v4,L15_title_c,84,n
+2026-12-09,P1-019,elevenlabs,eleven_v4,L15_title_d,84,n
+2026-12-09,P1-003,fal,blackforestlabs/flux-3.1/text-to-image,flux31,~$0.03,test
+2026-12-09,P1-003,fal,bytedance/seedream/v5.5/text-to-image,seedream55,~$0.03,test
+2026-12-09,P1-003,fal,openai/gpt-image-2.6/flare/text-to-image,gptimg26,~$0.1,test
+2026-12-09,P1-003,fal,alibaba/qwen-image-3/text-to-image,qwen3,~$0.03,test
+2026-12-09,P1-003,fal,kling/v4/text-to-image,kling4,~$0.063,test
+2026-12-09,P1-003,fal,alibaba/happy-wan/image-to-video,v_happywan,~$0.125,test
+2026-12-09,P1-003,fal,bytedance/seedance-2.5/flash/image-to-video,v_seedance25f,~$0.1,test
+2026-12-09,P1-003,fal,minimax/h3-max-turbo/image-to-video,v_h3turbo,~$0.125,test
+2026-12-09,P1-003,fal,lightricks/ltx-2.5/image-to-video/pro,v_ltx25pro,~$0.1,test

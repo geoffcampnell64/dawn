@@ -19,6 +19,8 @@ import {Cubes} from './cubes/Cubes';
 import {Parallax} from './parallax/Parallax';
 import {Earth} from './earth/Earth';
 import {Wells} from './type/Wells';
+import {MachineTwiceAsFast, MachineResearchShare} from './charts/NodeCharts';
+import {SimGrid} from './charts/SimGrid';
 import {ChartKit} from './charts/ChartKit';
 import {Metr, TwiceAsFast, ResearchShare, FortyWeeks, PremiseRuler, Runs, PhysicalCrossover, TwoCrossovers, Odds} from './charts/P1Charts';
 
@@ -42,6 +44,10 @@ export const Root: React.FC = () => (
     <Composition id="P1-040" component={Odds} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="CHART-kit" component={ChartKit} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{type: "bars"}} />
     <Composition id="P1-001" component={Wells} durationInFrames={9 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-012-node" component={MachineTwiceAsFast} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-013-node" component={MachineResearchShare} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-023-grid" component={SimGrid} durationInFrames={14 * FPS} fps={FPS} width={W} height={H} defaultProps={{phase: "a" as const}} />
+    <Composition id="P1-024-grid" component={SimGrid} durationInFrames={13 * FPS} fps={FPS} width={W} height={H} defaultProps={{phase: "b" as const}} />
     <Composition id="P1-002" component={Earth} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{lat: 28, lon: 22, alt: 0.32, pitch: 38, heading: 10, decl: -20, sunLon: 150, dLon: 4, grade: 0.15}} />
     <Composition id="EARTH-test" component={Earth} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{lat: 10, lon: 40, alt: 2.2, pitch: 0, heading: 0, decl: -20, sunLon: 120, grade: 0}} />
     <Composition id="P1-014" component={Parallax} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/ARC-2008-ACD08-0272-007.jpg", depth: "parallax/ARC-2008-ACD08-0272-007_depth.png", push: 0.07, drift: [0.008, 0.0] as [number, number], fog: 0, grade: 0.55}} />

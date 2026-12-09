@@ -7,7 +7,7 @@
    "line": "L1",
    "file": "L01.mp3",
    "credits": 412,
-   "start": 9.0,
+   "start": 10.0,
    "dur": 21.708,
    "holds": {}
   },
@@ -15,7 +15,7 @@
    "line": "L3",
    "file": "L03.mp3",
    "credits": 261,
-   "start": 31.108,
+   "start": 32.108,
    "dur": 15.804,
    "holds": {}
   },
@@ -23,7 +23,7 @@
    "line": "L5",
    "file": "L05.mp3",
    "credits": 480,
-   "start": 47.312,
+   "start": 48.312,
    "dur": 29.388,
    "holds": {}
   },
@@ -31,7 +31,7 @@
    "line": "L7",
    "file": "L07.mp3",
    "credits": 384,
-   "start": 77.1,
+   "start": 78.1,
    "dur": 24.111,
    "holds": {}
   },
@@ -39,7 +39,7 @@
    "line": "L9",
    "file": "L09.mp3",
    "credits": 368,
-   "start": 101.611,
+   "start": 102.611,
    "dur": 22.047,
    "holds": {}
   },
@@ -47,7 +47,7 @@
    "line": "L11",
    "file": "L11.mp3",
    "credits": 352,
-   "start": 124.058,
+   "start": 125.058,
    "dur": 21.786,
    "holds": {}
   },
@@ -55,7 +55,7 @@
    "line": "L13",
    "file": "L13.mp3",
    "credits": 509,
-   "start": 146.244,
+   "start": 147.244,
    "dur": 29.727,
    "holds": {}
   },
@@ -63,7 +63,7 @@
    "line": "L15",
    "file": "L15.mp3",
    "credits": 38,
-   "start": 177.671,
+   "start": 178.671,
    "dur": 2.586,
    "holds": {}
   },
@@ -71,7 +71,7 @@
    "line": "L17",
    "file": "L17.mp3",
    "credits": 29,
-   "start": 181.358,
+   "start": 182.358,
    "dur": 2.586,
    "holds": {}
   },
@@ -79,7 +79,7 @@
    "line": "L19",
    "file": "L19.mp3",
    "credits": 379,
-   "start": 184.344,
+   "start": 185.344,
    "dur": 22.204,
    "holds": {}
   },
@@ -87,7 +87,7 @@
    "line": "L21",
    "file": "L21.mp3",
    "credits": 450,
-   "start": 206.948,
+   "start": 207.948,
    "dur": 25.391,
    "holds": {}
   },
@@ -95,7 +95,7 @@
    "line": "L23",
    "file": "L23.mp3",
    "credits": 295,
-   "start": 232.739,
+   "start": 233.739,
    "dur": 17.241,
    "holds": {}
   },
@@ -103,7 +103,7 @@
    "line": "L25",
    "file": "L25.mp3",
    "credits": 563,
-   "start": 250.38,
+   "start": 251.38,
    "dur": 33.489,
    "holds": {}
   },
@@ -111,7 +111,7 @@
    "line": "L27",
    "file": "L27.mp3",
    "credits": 460,
-   "start": 284.269,
+   "start": 285.269,
    "dur": 26.358,
    "holds": {}
   },
@@ -119,7 +119,7 @@
    "line": "L29",
    "file": "L29.mp3",
    "credits": 584,
-   "start": 311.026,
+   "start": 312.026,
    "dur": 34.351,
    "holds": {}
   },
@@ -127,7 +127,7 @@
    "line": "L31",
    "file": "L31.mp3",
    "credits": 467,
-   "start": 345.777,
+   "start": 346.777,
    "dur": 26.201,
    "holds": {}
   },
@@ -135,7 +135,7 @@
    "line": "L33",
    "file": "L33.mp3",
    "credits": 298,
-   "start": 372.378,
+   "start": 373.378,
    "dur": 17.633,
    "holds": {}
   },
@@ -143,7 +143,7 @@
    "line": "L35",
    "file": "L35.mp3",
    "credits": 379,
-   "start": 390.411,
+   "start": 391.411,
    "dur": 20.846,
    "holds": {}
   }
