@@ -34,6 +34,9 @@ Read `docs/06_roadmap.md` for the current task. Read `STATUS.md` (create it if m
 5. Motion defaults to 2.5D in code. Generated video only where a subject must really move: one HappyWan 5 s 720p (~$0.13), then RIFE + upscale + our grade and grain.
 6. Still first, then STOP. Every video clip is Geoff's call: show him the still AND the exact motion prompt, and generate only after his explicit yes for that clip (never chain still → video in one step; he judges industry and infrastructure realism and the look). Before generating, list the batch with a cost per shot; caps: $0.10 per still shot, $0.25 per video shot.
 
+## Reality brief (industry, infrastructure, technology shots)
+Before any still of industry or technology, send Geoff a 5-line brief and wait for his OK: (1) the real operation and a named place it happens, (2) the real equipment: type, how it is mounted or moves, how it holds the load, (3) what people really do there: position, PPE, safety rules (exclusion zones, never under or touching a suspended load), (4) only objects that belong there (no invented props), (5) a real reference photo or source. No free-standing robots on carts, no machines doing tasks no industry does.
+
 ## Machine
 - Windows PC, **no strong GPU**. Everything must render on the CPU: Remotion, ffmpeg, Blender (EEVEE or low-sample Cycles).
 - Paths contain spaces: always quote them.

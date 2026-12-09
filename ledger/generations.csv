@@ -49,5 +49,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,COIN,fal,hitem3d/hi3d/image-to-relief,relief_heads,~$0.02,y
 2026-12-09,COIN,fal,hitem3d/hi3d/image-to-relief,relief_tails,~$0.02,y
 2026-12-09,MUSIC,elevenlabs,eleven_text_to_sound_v3,test_M4_sfxmodel_v1,17,pending
-2026-12-09,P1-003a,fal,bytedance/seedream/v5.5/edit,quay_v1,~$0.03,test
-2026-12-09,P1-003a,fal,alibaba/happy-wan/image-to-video,happywan_quay_v1,~$0.125,held (generated before Geoff OK)
+2026-12-09,P1-003a,fal,bytedance/seedream/v5.5/edit,quay_v1,~$0.03,n
+2026-12-09,P1-003a,fal,alibaba/happy-wan/image-to-video,happywan_quay_v1,~$0.125,n
