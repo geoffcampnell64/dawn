@@ -1,5 +1,5 @@
-# Status (2026-12-09)
-- Edit v05 (edit/dawn_v05.kdenlive): word-timed cues from vo/P1/words.json (tools/edit/align_words.py, run with HF_HUB_DISABLE_XET=1), 0.4 s gaps, title beats, mp4 renders on V1; narration at 9 s, Part One 6:52.
-- New code shots: P1-001 Wells over the limb (src/type/Wells.tsx), P1-002 night Earth (src/earth/Earth.tsx). Renders in renders/P1/*_v02.mp4.
-- fal: key saved for queue.fal.run (proxy-injected), fal.media hosts allowed. No paid generations yet.
-- Waiting on Geoff: docs/part1_creative_plan.md (changeover pair, work montage, paper beats, node charts, sim option A, title re-record).
+# Status (2026-12-09 evening)
+- Intro (P1-001–P1-020) plan + render queue: docs/intro_plan.md. Done: P1-001, 002, 003 (HappyWan v02), 010/011, 015a. Edit v05 = word-timed VO, burst 3 s.
+- Coin: faces v2 + height maps in assets/coin; tools/coin/blender_coin.py has SHOTS P1-004 (flick) and P1-004a (hang), timed to VO; the PC renders them (docs/blender_coin_shots_prompt.md).
+- Rules added in CLAUDE.md: generation protocol (Geoff's ref crops → Seedream edit → match_look → finish_clip), SFX only from ElevenLabs, sound after picture lock. Charts: human = ember, machine = A2b inks.
+- Next here: network on P1-003 screens, P1-003a quay ($0.155), work-montage stills for OK, the field (P1-007–009), paper beats, A2b charts. Music needs the full ElevenLabs connector.
