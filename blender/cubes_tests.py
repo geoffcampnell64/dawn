@@ -1,4 +1,4 @@
-﻿"""THE CUBES, test stills for P1-029 (docs/blender_brief.md section 1).
+"""THE CUBES, test stills for P1-029 (docs/blender_brief.md section 1).
 
 Run headless:
   blender.exe -b --factory-startup -P blender/cubes_tests.py -- --still a b c [--res 960 540] [--samples 32]
@@ -437,39 +437,45 @@ def setup_render():
 EXPOSURE = {"a": 2.4, "b": 1.3, "c": 0.2}
 
 # ---------------------------------------------------------------- main
-os.makedirs(OUT, exist_ok=True)
-for still in STILLS:
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    addon_utils.enable("cycles", default_set=True, persistent=True)
-    scene = bpy.context.scene
-    setup_render()
-    build_earth()
-    build_human_square()
-    cam, cam_z = camera_for(still)
-    scene.camera = cam
-    build_column(cam_z)
-    build_world(cam_z)
-    build_sun()
-    if "--diag" in argv:
-        dg = bpy.context.evaluated_depsgraph_get()
-        e, a = math.radians(SUN_ELEV), math.radians(SUN_AZ)
-        to_sun = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)))
-        def lit(h):
-            hit = scene.ray_cast(dg, Vector((COL_CX + 1.6, COL_CY, h)), to_sun)
-            return not hit[0] or hit[4].name != "Earth", (hit[4].name if hit[0] else None, round((hit[1] - Vector((COL_CX, COL_CY, h))).length) if hit[0] else None)
-        for h in (1000, 5000, 8000, 8600, 8700, 8743, 8800, 9000, 11000):
-            print("[diag] h", h, "lit", lit(h), flush=True)
-        lo, hi = 0.0, 20000.0
-        for _ in range(40):
-            mid = (lo + hi) / 2
-            lo, hi = (lo, mid) if lit(mid)[0] else (mid, hi)
-        print("[diag] sunlight line at", round(hi, 1), "m; analytic", round(R_EARTH * (1 / math.cos(e) - 1), 1), flush=True)
-        continue
-    scene.view_settings.exposure = float(arg(f"--exp{still}", default=str(EXPOSURE[still])))
-    path = os.path.join(OUT, f"P1-029_test_{still}_{SUFFIX}.png")
-    scene.render.filepath = path
-    print(f"[cubes] rendering still {still} -> {path}", flush=True)
-    bpy.ops.render.render(write_still=True)
-    if "--save-blend" in argv:
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, f"P1-029_test_{still}.blend"))
-print("[cubes] done", flush=True)
+def main():
+    global scene
+    os.makedirs(OUT, exist_ok=True)
+    for still in STILLS:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        addon_utils.enable("cycles", default_set=True, persistent=True)
+        scene = bpy.context.scene
+        setup_render()
+        build_earth()
+        build_human_square()
+        cam, cam_z = camera_for(still)
+        scene.camera = cam
+        build_column(cam_z)
+        build_world(cam_z)
+        build_sun()
+        if "--diag" in argv:
+            dg = bpy.context.evaluated_depsgraph_get()
+            e, a = math.radians(SUN_ELEV), math.radians(SUN_AZ)
+            to_sun = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)))
+            def lit(h):
+                hit = scene.ray_cast(dg, Vector((COL_CX + 1.6, COL_CY, h)), to_sun)
+                return not hit[0] or hit[4].name != "Earth", (hit[4].name if hit[0] else None, round((hit[1] - Vector((COL_CX, COL_CY, h))).length) if hit[0] else None)
+            for h in (1000, 5000, 8000, 8600, 8700, 8743, 8800, 9000, 11000):
+                print("[diag] h", h, "lit", lit(h), flush=True)
+            lo, hi = 0.0, 20000.0
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                lo, hi = (lo, mid) if lit(mid)[0] else (mid, hi)
+            print("[diag] sunlight line at", round(hi, 1), "m; analytic", round(R_EARTH * (1 / math.cos(e) - 1), 1), flush=True)
+            continue
+        scene.view_settings.exposure = float(arg(f"--exp{still}", default=str(EXPOSURE[still])))
+        path = os.path.join(OUT, f"P1-029_test_{still}_{SUFFIX}.png")
+        scene.render.filepath = path
+        print(f"[cubes] rendering still {still} -> {path}", flush=True)
+        bpy.ops.render.render(write_still=True)
+        if "--save-blend" in argv:
+            bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, f"P1-029_test_{still}.blend"))
+    print("[cubes] done", flush=True)
+
+
+if __name__ == "__main__":   # importable: blender/p1029_animatic.py reuses the builders
+    main()
