@@ -98,3 +98,7 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_actuator,~$0.04,test
 2026-12-09,P1-001a,fal,seedvr+seedream5.5+bria-expand,burst v2 (3 up, 5 gen, 8 expand),0.48 USD,y,new burst shots
 2026-12-09,OPEN,elevenlabs,music_v1,OPEN_score_v3,,y,retimed to 23-shot burst
+2026-12-09,P1-A20,fal,bytedance/seedream/v5.5/edit,wafer_macro_v1,~$0.03,test
+2026-12-09,P1-A02,fal,bytedance/seedream/v5.5/text-to-image,blackboard_v1,~$0.03,test
+2026-12-09,P1-A20,fal,seedream5.5-edit,wafer_macro_v1,0.03 USD,pending,gen/sectionA
+2026-12-09,P1-A02,fal,seedream5.5-t2i,blackboard_v1,0.03 USD,pending,gen/sectionA
