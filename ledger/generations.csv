@@ -118,3 +118,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-A14,fal,seedream5.5-edit,dc_campus_v3 (2x scale),0.03 USD,pending,from v2
 2026-12-09,P1-A14,fal,bytedance/seedream/v5.5/edit,dc_campus_v4,~$0.03,test
 2026-12-09,P1-A14,fal,seedream5.5-edit,dc_campus_v4 (vast, 800 m),0.03 USD,pending,refs v2 DC2 DC4
+2026-12-09,P1-A14,fal,bytedance/seedream/v5.5/edit,dc_campus_v5,~$0.03,test
+2026-12-09,P1-A14,fal,seedream5.5-edit,dc_campus_v5 (no nuclear, gas plant, one block),0.03 USD,pending,refs v4 DC2
