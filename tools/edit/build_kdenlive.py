@@ -173,6 +173,8 @@ for i, r in enumerate(rows):
   <property name="resource">{vrel}</property>
   <property name="mlt_service">avformat-novalidate</property>
   <property name="seekable">1</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
   <property name="audio_index">-1</property>
   <property name="video_index">0</property>
   <property name="kdenlive:clipname">{r['shot_id']}</property>
