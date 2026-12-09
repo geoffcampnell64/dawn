@@ -11,7 +11,7 @@ import {FPS} from '../lib/theme';
 import {WellsEarth} from '../type/WellsEarth';
 import {HeatFrames} from '../type/HeatFrames';
 import {PaperBeat} from './PaperBeat';
-import {Burst, TitleMove, BURST_FRAMES} from './OpenBurst';
+import {Burst, TitleMove, BURST_FRAMES, HOLDS} from './OpenBurst';
 
 const sec = (s: number) => Math.round(s * FPS);
 export const L1 = 9.0;                                         // the narration starts under the Wells line (it steps on it ~1.5 s)
@@ -31,10 +31,11 @@ export const OpeningFull: React.FC = () => {
     {seg(L1 + CUT.port, L1 + CUT.phys, <OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted startFrom={sec(1.2)} />)}
     {seg(L1 + CUT.phys, L1 + CUT.paper, <OffthreadVideo src={staticFile('open/P1-003a_v02.mp4')} muted playbackRate={0.91} />)}
     {seg(L1 + CUT.paper, L1 + CUT.coin, <PaperBeat />)}
-    {/* one continuous coin (P1-004 time-remapped, tools/edit/coin_remap.py): flicked up from below, slowing to a stop on heads,
-        centred at 720 px; its last frame is the burst's first circle */}
-    {seg(L1 + CUT.coin, BURST_AT, <OffthreadVideo src={staticFile('open/coin_cont.mp4')} muted />)}
+    {/* one continuous coin (P1-004 time-remapped, tools/edit/coin_remap.py): flicked up from below, slowing to a coast on heads
+        (never a full stop), centred at 720 px, growing with the burst through its first beat */}
     {seg(BURST_AT, TITLE_AT, <Burst />)}
+    {/* over the burst's first beat: the coin never quite stops, still coasting when the network cuts in */}
+    <Sequence from={at(L1 + CUT.coin)} durationInFrames={span(L1 + CUT.coin, BURST_AT) + HOLDS[0]}><OffthreadVideo src={staticFile('open/coin_cont.mp4')} muted /></Sequence>
     {/* no cut: the title's Earth slides into the Part card's place and heat vision blooms out of its limb; the Part One
         type and ruler come up over it */}
     {seg(TITLE_AT, END, <TitleMove titleAt={L15_AT - TITLE_AT} outAt={L17_AT - XF - 1.0 - TITLE_AT} heatAt={L17_AT - XF - TITLE_AT} />)}

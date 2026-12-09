@@ -9,13 +9,17 @@ import numpy as np
 from PIL import Image
 src, tail, out, endpng = sys.argv[1:5]
 T0 = 112
-FPS, N = 24, 104                          # output frames (CUT.coin -> BURST_AT)
-LAST = 134                                # heads, lit and readable (slightly oval), render frame
+FPS, NB, HOLD0 = 24, 104, 10              # frames CUT.coin -> BURST_AT; the burst's first beat (the coin), which this clip now plays over
+N = NB + HOLD0
+LAST = 133                                # where the coast is at BURST_AT: heads, lit and readable (slightly oval)
+VE = 0.25 * 24                            # it never stops: still turning at 1/4 speed (render frames per second) at BURST_AT,
+TAU = 1.0                                 # then easing off a little more (time constant, s) until the cut to the network
 P = 1.2                                   # deceleration shape
 G = 0.05                                  # the burst's growth (per second)
 C0, D0 = (961.5, 606.0), 679.0            # the coin face in render frame 134 (measured; width)
 C1, D1 = (960.0, 540.0), 720.0            # the burst's shared circle
-T = (N - 1) / FPS
+T, TP = (NB - 1) / FPS, NB / FPS          # remap end (frame 103); the push reaches 720 px on the burst's frame 0
+V0 = VE + (LAST - VE * T) * (P + 1) / T   # start speed, so the integral lands on LAST
 def read(path):
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     fr = []
@@ -31,20 +35,23 @@ TE = 1.25                                 # push duration
 L1 = math.log(D1 / D0)
 for i in range(N):
     u = i / FPS
-    s = LAST * (1 - (1 - min(u, T) / T) ** (P + 1))
-    if s < T0: buf = frames[int(round(s))]
-    else: buf = tails[min(len(tails) - 1, int(round((s - T0) * 4)))]
-    im = Image.frombytes('RGB', (1920, 1080), buf)
-    x = min(1.0, max(0.0, (u - (T - TE)) / TE))
-    # log-scale Hermite: 0 -> L1, start slope 0, end slope G (continues into the burst's growth)
-    L = (-2 * x**3 + 3 * x**2) * L1 + (x**3 - x**2) * TE * G
+    if u <= T: s = VE * u + (V0 - VE) * T / (P + 1) * (1 - (1 - u / T) ** (P + 1))   # v = VE + (V0-VE)(1-u/T)^P
+    else: s = LAST + VE * TAU * (1 - math.exp(-(u - T) / TAU))                         # coasting, never quite stopping
+    if s < T0: im = Image.frombytes('RGB', (1920, 1080), frames[int(round(s))])
+    else:                                 # slow end: blend the two nearest 96 fps frames (no repeated frames at low speed)
+        q = min(len(tails) - 1.001, (s - T0) * 4); j = int(q); w = q - j
+        a, b = (Image.frombytes('RGB', (1920, 1080), tails[k]) for k in (j, j + 1))
+        im = Image.blend(a, b, w)
+    x = min(1.0, max(0.0, (u - (TP - TE)) / TE))
+    # log-scale Hermite: 0 -> L1, start slope 0, end slope G; then the burst's own growth (720 px * e^(G t))
+    L = (-2 * x**3 + 3 * x**2) * L1 + (x**3 - x**2) * TE * G if u <= TP else L1 + G * (u - TP)
     e = 3 * x**2 - 2 * x**3
     k = math.exp(L)
     cx, cy = C0[0] + (C1[0] - C0[0]) * e, C0[1] + (C1[1] - C0[1]) * e
     # map: out = (in - C0)*k + (cx,cy)  ->  in = (out - (cx,cy))/k + C0
     a = 1 / k
     im = im.transform((1920, 1080), Image.AFFINE, (a, 0, C0[0] - cx * a, 0, a, C0[1] - cy * a), resample=Image.BICUBIC)
-    if i == N - 1: im.save(endpng)
+    if i == NB: im.save(endpng)           # = the burst's frame 0 (underlay)
     enc.stdin.write(im.tobytes())
 enc.stdin.close(); enc.wait()
 print('done', out)
