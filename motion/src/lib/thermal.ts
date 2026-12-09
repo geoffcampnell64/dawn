@@ -19,6 +19,11 @@ export const TERRA: Stop[] = [
   [0.92, '#576779'], [0.95, '#545B86'], [0.975, '#4D4F7B'], [1.0, '#454964'],
 ];
 export const THERMAL = TERRA;
+// SPACE (Part cards, 9 Dec, Geoff: black space, not tan): TERRA's body and burning edge on a near-black ground; the haze
+// fades through maroon into black.
+export const SPACE: Stop[] = [
+  [0.0, '#040404'], [0.06, '#060505'], [0.12, '#0A0707'], [0.2, '#24110D'], [0.3, '#57201A'], ...TERRA.filter(([t]) => t >= 0.4),
+];
 // Field value for a burning body. sd = signed distance (px), positive inside the body. heat 0..1 = how hard that edge burns.
 // heat 0: a crisp cool edge on the ground (DOG11 top). heat 1: the full rim, red at the edge, haze falling off outside.
 export const rim = (sd: number, heatIn: number, inner = 110, outer = 70) => {

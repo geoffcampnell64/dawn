@@ -10,10 +10,10 @@ from PIL import Image
 src, tail, out, endpng = sys.argv[1:5]
 T0 = 112
 FPS, N = 24, 104                          # output frames (CUT.coin -> BURST_AT)
-LAST = 137                                # heads square (render frame)
+LAST = 134                                # heads, lit and readable (slightly oval), render frame
 P = 1.2                                   # deceleration shape
 G = 0.05                                  # the burst's growth (per second)
-C0, D0 = (962.5, 599.5), 676.0            # the coin face in render frame 137 (measured)
+C0, D0 = (961.5, 606.0), 679.0            # the coin face in render frame 134 (measured; width)
 C1, D1 = (960.0, 540.0), 720.0            # the burst's shared circle
 T = (N - 1) / FPS
 def read(path):

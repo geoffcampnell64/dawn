@@ -7,7 +7,7 @@ import React, {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {H, W} from '../lib/theme';
-import {THERMAL, lut} from '../lib/thermal';
+import {SPACE, lut} from '../lib/thermal';
 
 const frag = `
 precision highp float;
@@ -104,7 +104,7 @@ const unit = (lat: number, lon: number) =>
 
 // the Part cards' thermal palette as a 1-D texture (sRGB values, applied after the gamma)
 const heatTex = () => {
-  const L = lut(THERMAL), px = new Uint8Array(1024 * 4);
+  const L = lut(SPACE), px = new Uint8Array(1024 * 4);
   for (let i = 0; i < 1024; i++) { px[i * 4] = L[i * 3]; px[i * 4 + 1] = L[i * 3 + 1]; px[i * 4 + 2] = L[i * 3 + 2]; px[i * 4 + 3] = 255; }
   const t = new THREE.DataTexture(px, 1024, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 };
