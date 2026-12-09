@@ -51,3 +51,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,MUSIC,elevenlabs,eleven_text_to_sound_v3,test_M4_sfxmodel_v1,17,pending
 2026-12-09,P1-003a,fal,bytedance/seedream/v5.5/edit,quay_v1,~$0.03,n
 2026-12-09,P1-003a,fal,alibaba/happy-wan/image-to-video,happywan_quay_v1,~$0.125,n
+2026-12-09,P1-003a,fal,bytedance/seedream/v5.5/edit,palletising_v1,~$0.03,pending
