@@ -9,7 +9,7 @@ import {Earth} from '../earth/Earth';
 import {FPS} from '../lib/theme';
 
 const KEEP = 'All this world is heavy with the promise of greater things';
-const REST = ', and a day will come, one day in the unending succession of days, when beings, beings who are now latent in our thoughts and hidden in our loins, shall stand upon this earth as one stands upon a footstool, and shall laugh and reach out their hands amidst the stars.';
+const REST = ', and a day will come, one day in the unending succession of days, when beings, beings who are now latent in our thoughts … shall stand upon this earth as one stands upon a footstool, and shall laugh and reach out their hands amidst the stars.';
 const F = '"Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif';
 
 export const Wells: React.FC<{full?: number; fade?: number}> = ({full = 5.2, fade = 1.2}) => {

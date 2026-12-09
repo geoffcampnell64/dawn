@@ -77,3 +77,6 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_sun_v2,~$0.04,y
 2026-12-09,MUSIC-M4,elevenlabs-api,music (v1 endpoint),M4_test_v1 (60 s),unknown (no cost header),n
 2026-12-09,MUSIC-OPEN,elevenlabs-api,music (composition plan, 6 sections),OPEN_score_v1 (39.1 s),unknown (no cost header),pending
+2026-12-09,OPEN,elevenlabs,music_v1,OPEN_score_v2,,pending
+2026-12-09,OPEN,elevenlabs,sound-generation,burst_tick_v1,17,pending
+2026-12-09,OPEN,elevenlabs,sound-generation,burst_tick_v2,17,pending

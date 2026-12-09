@@ -46,19 +46,23 @@ export const Burst: React.FC = () => {
 };
 
 // the title move: per-frame camera in our Earth; starts with the disc where the burst left it
-export const TitleMove: React.FC<{titleAt?: number}> = ({titleAt = 1.1}) => {
+// heatAt: the Earth slides toward the Part card's place and heat vision blooms out of its limb (title -> Part One)
+export const TitleMove: React.FC<{titleAt?: number; outAt?: number; heatAt?: number}> = ({titleAt = 1.1, outAt = 99, heatAt = 99}) => {
   const f = useCurrentFrame(), s = f / FPS;
   // the zoom continues the burst's: log-size follows a Hermite curve that starts at the burst's speed (G) and eases into the
   // final framing; the tilt (which sinks the Earth into the limb) eases in a moment later, so nothing jolts at the cut
   const T1 = 2.4, x = Math.min(1, s / T1), Lt = Math.log(D_LIMB / END_DIAM);
   const L = (2 * x ** 3 - 3 * x ** 2 + 1) * 0 + (x ** 3 - 2 * x ** 2 + x) * T1 * G + (-2 * x ** 3 + 3 * x ** 2) * Lt;
   const alt = altFor(END_DIAM * Math.exp(L)), pitch = 53 * easeInOut(Math.min(1, Math.max(0, (s - 0.35) / 2.2)));
-  const sunLon = interpolate(s, [0, 2.4, 6], [160, 146, 143.5], clamp);       // the sun rises behind the limb
+  const sunLon = interpolate(s, [0, 2.4, 6, 11], [160, 146, 143.5, 141.5], clamp);       // the sun rises behind the limb
   const dawn = interpolate(s, [0.6, 2.2], [0, 1.4], clamp);
-  const a = interpolate(s, [titleAt, titleAt + 0.9], [0, 1], clamp), b = interpolate(s, [titleAt + 0.6, titleAt + 1.7], [0, 1], clamp);
+  const out = interpolate(s, [outAt, outAt + 0.8], [1, 0], clamp);
+  const slide = easeInOut(Math.min(1, Math.max(0, (s - heatAt + 0.4) / 2.8)));   // the glide into the Part card's place
+  const a = interpolate(s, [titleAt, titleAt + 0.9], [0, 1], clamp) * out, b = interpolate(s, [titleAt + 0.6, titleAt + 1.7], [0, 1], clamp) * out;
   const wide = (wght: number): React.CSSProperties => ({fontFamily: F_NARRATOR, fontWeight: wght, fontStretch: '125%'});
   return <AbsoluteFill style={{background: '#000'}}>
-    <Earth lat={0} lon={0} alt={alt} pitch={pitch} heading={90} decl={0} sunLon={sunLon} dLon={0} dSun={0} grade={0} dawn={dawn} lights={1} />
+    <Earth lat={0} lon={0} alt={alt} pitch={pitch} heading={90} decl={0} sunLon={sunLon} dLon={0} dSun={0} grade={0} dawn={dawn} lights={1}
+      heat={1} heatR={1.45 * easeInOut(Math.min(1, Math.max(0, (s - heatAt) / 2.6)))} shiftX={330 * slide} shiftY={30 * slide} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', ...wide(250), fontSize: 30, letterSpacing: '0.62em', paddingLeft: '0.62em', color: '#C9CDD2', opacity: a}}>THE DAWN OF THE</div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 382, textAlign: 'center', ...wide(300), fontSize: 82, letterSpacing: '0.16em', paddingLeft: '0.16em', color: '#F5E6DE', opacity: b}}>SUPERINTELLIGENCE ERA</div>
   </AbsoluteFill>;

@@ -62,7 +62,8 @@ const Ruler: React.FC<{s: number; part: number; y: number; ink: string; dim: str
 };
 
 export type HeatVariant = 'part' | 'number' | 'title' | 'wells';
-export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: 'thermal' | 'spectral'; plate?: string}> = ({variant, part = 3, mode = 'thermal', plate}) => {
+// overlay: the Part card's type and ruler only (no field), over a live heat-vision Earth (the opening's title -> Part One)
+export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: 'thermal' | 'spectral'; plate?: string; overlay?: boolean}> = ({variant, part = 3, mode = 'thermal', plate, overlay = false}) => {
   const frame = useCurrentFrame();
   const s = frame / FPS;
 
@@ -96,8 +97,8 @@ export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: '
     };
     const ink = spectral ? '#111110' : '#F5E6DE', dim = spectral ? '#3A3540' : '#A8895C';
     return (
-      <AbsoluteFill style={{background: spectral ? '#EDEAE3' : '#33261F'}}>
-        <Field f={f} stops={spectral ? SPECTRAL : THERMAL} table={spectral ? S_LUT : T_LUT} frame={frame} deps={[frame, part, mode]} />
+      <AbsoluteFill style={{background: overlay ? 'transparent' : spectral ? '#EDEAE3' : '#33261F'}}>
+        {!overlay && <Field f={f} stops={spectral ? SPECTRAL : THERMAL} table={spectral ? S_LUT : T_LUT} frame={frame} deps={[frame, part, mode]} />}
         <div style={{position: 'absolute', left: 160, top: 250, ...mono, color: dim, opacity: fade(s, 0.2, 1.0)}}>Part {WORDS[part]}</div>
         <div style={{position: 'absolute', left: 150, top: 300, width: 1500, ...wide(200), fontSize: 170, lineHeight: 1.0, letterSpacing: '-0.03em',
           color: ink, opacity: fade(s, 0.3, 1.6)}}>

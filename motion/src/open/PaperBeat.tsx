@@ -11,16 +11,32 @@ const Page: React.FC<{src: string; x: number; y: number; w: number; rot: number;
     boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)', filter: 'brightness(0.96) contrast(1.02)'}} />
 );
 
+// page 1's title, in page pixels (1275 x 1650 scan): the two lines a highlighter sweeps across
+const HL = [{x: 146, y: 200, w: 1004, h: 50}, {x: 458, y: 250, w: 356, h: 50}];
+const Page1: React.FC<{x: number; y: number; w: number; rot: number; hl: number}> = ({x, y, w, rot, hl}) => {
+  const k = w / 1275;
+  return <div style={{position: 'absolute', left: x, top: y, width: w, height: 1650 * k, transform: `rotate(${rot}deg)`, zIndex: 3,
+    boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)'}}>
+    <Img src={staticFile('paper/espai_p1-01.png')} style={{width: '100%', filter: 'brightness(0.96) contrast(1.02)'}} />
+    {HL.map((r, i) => {
+      const t = Math.max(0, Math.min(1, hl * 2 - i * 0.8));                   // line 1, then line 2
+      return <div key={i} style={{position: 'absolute', left: r.x * k, top: r.y * k, width: r.w * k * easeInOut(t), height: r.h * k,
+        background: 'rgba(240,150,60,0.62)', mixBlendMode: 'multiply', borderRadius: 3 * k}} />;
+    })}
+  </div>;
+};
+
 export const PaperBeat: React.FC = () => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = easeInOut(f / Math.max(1, durationInFrames - 1));
-  const k = 1.0 + 0.22 * u, tx = -120 * u, ty = -60 * u;                         // slide right-to-left, push in on Figure 13
-  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 70% 40%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: '60% 45%'}}>
-      <Page src="paper/espai_p23-23.png" x={1060} y={40} w={760} rot={5} z={1} />
-      <Page src="paper/espai_p22-22.png" x={620} y={70} w={800} rot={-2} z={2} />
-      <Page src="paper/espai_p1-01.png" x={120} y={150} w={760} rot={-7} z={3} />
+  const k = 1.0 + 0.55 * u, tx = -40 * u, ty = 60 * u;                          // push in on the title
+  const hl = Math.max(0, Math.min(1, (f / FPS - 0.7) / 1.6));                  // the highlighter sweeps the title
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: '50% 30%'}}>
+      <Page src="paper/espai_p23-23.png" x={1180} y={90} w={720} rot={6} z={1} />
+      <Page src="paper/espai_p22-22.png" x={40} y={140} w={720} rot={-6} z={2} />
+      <Page1 x={460} y={150} w={1000} rot={-2} hl={hl} />
     </AbsoluteFill>
     {/* one raking light from the right: the far side of the table falls off into shadow */}
-    <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.25) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
   </AbsoluteFill>;
 };

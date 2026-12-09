@@ -6,7 +6,7 @@
 //   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "well" 19.40 · "there." ends 21.44
 // Coin: P1-004 (Blender) rendered; P1-004a (the hang) is its last test still until rendered.
 import React from 'react';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {FPS} from '../lib/theme';
 import {WellsEarth} from '../type/WellsEarth';
 import {HeatFrames} from '../type/HeatFrames';
@@ -15,11 +15,12 @@ import {Burst, TitleMove, BURST_FRAMES} from './OpenBurst';
 
 const sec = (s: number) => Math.round(s * FPS);
 export const L1 = 9.0;                                         // the narration starts under the Wells line (it steps on it ~1.5 s)
-const CUT = {think: 1.80, port: 4.0, phys: 5.90, paper: 11.42, coin: 15.10, burst: 19.40, lineEnd: 21.44};
+const CUT = {think: 1.80, port: 4.0, phys: 7.71, paper: 11.42, coin: 15.10, burst: 19.40, lineEnd: 21.44};
 const PAUSE = 2.0;
 export const BURST_AT = L1 + CUT.burst, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
 export const L15_AT = L1 + CUT.lineEnd + PAUSE;                // the title is spoken after exactly 2 s of no speech
-export const L17_AT = L15_AT + 2.6 + 0.5, END = L17_AT + 2.6 + 1.0;
+export const L17_AT = L15_AT + 5.6, END = L17_AT + 2.6 + 1.0;     // the title holds ~3.5 s after it is spoken
+const XF = 1.2;                                                // title -> Part One: the heat bloom starts this long before L17
 export const OPENING_FRAMES = sec(END);
 
 export const OpeningFull: React.FC = () => {
@@ -27,17 +28,18 @@ export const OpeningFull: React.FC = () => {
   const seg = (a: number, b: number, el: React.ReactNode) => <Sequence from={at(a)} durationInFrames={span(a, b)}>{el}</Sequence>;
   return <AbsoluteFill style={{background: '#000'}}>
     {seg(0, L1 + CUT.think, <WellsEarth />)}
-    {seg(L1 + CUT.think, L1 + CUT.port, <OffthreadVideo src={staticFile('open/thinking_mcc.mp4')} muted />)}
-    {seg(L1 + CUT.port, L1 + CUT.phys, <OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted startFrom={sec(1.5)} />)}
+    {seg(L1 + CUT.think, L1 + CUT.port, <OffthreadVideo src={staticFile('open/thinking_mcc_v2.mp4')} muted />)}
+    {seg(L1 + CUT.port, L1 + CUT.phys, <OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted startFrom={sec(1.2)} />)}
     {seg(L1 + CUT.phys, L1 + CUT.paper, <OffthreadVideo src={staticFile('open/P1-003a_v02.mp4')} muted playbackRate={0.91} />)}
     {seg(L1 + CUT.paper, L1 + CUT.coin, <PaperBeat />)}
-    {/* the flick (P1-004, Blender): heads squares up to the lens (render 5.70 s) on "flip" (L1 16.72 s), then the hang's
-        last frame (the full face, 720 px; a still until P1-004a is rendered) carries into the burst */}
-    {seg(L1 + CUT.coin, L1 + CUT.coin + (7.29 - (5.70 - (16.72 - CUT.coin))), <OffthreadVideo src={staticFile('open/P1-004_v01.mp4')} muted startFrom={sec(5.70 - (16.72 - CUT.coin))} />)}
-    {seg(L1 + CUT.coin + (7.29 - (5.70 - (16.72 - CUT.coin))), BURST_AT, <Img src={staticFile('open/coin_face_still.png')} style={{width: '100%', height: '100%'}} />)}
+    {/* one continuous coin (P1-004 time-remapped, tools/edit/coin_remap.py): flicked up from below, slowing to a stop on heads,
+        centred at 720 px; its last frame is the burst's first circle */}
+    {seg(L1 + CUT.coin, BURST_AT, <OffthreadVideo src={staticFile('open/coin_cont.mp4')} muted />)}
     {seg(BURST_AT, TITLE_AT, <Burst />)}
-    {seg(TITLE_AT, L17_AT, <TitleMove titleAt={L15_AT - TITLE_AT} />)}
-    {seg(L17_AT, END, <HeatFrames variant="part" part={1} mode="thermal" />)}
+    {/* no cut: the title's Earth slides into the Part card's place and heat vision blooms out of its limb; the Part One
+        type and ruler come up over it */}
+    {seg(TITLE_AT, END, <TitleMove titleAt={L15_AT - TITLE_AT} outAt={L17_AT - XF - 1.0 - TITLE_AT} heatAt={L17_AT - XF - TITLE_AT} />)}
+    {seg(L17_AT - 0.3, END, <HeatFrames variant="part" part={1} mode="thermal" overlay />)}
     <Sequence from={at(L1)}><Audio src={staticFile('open/L01.mp3')} /></Sequence>
     <Sequence from={at(L15_AT)}><Audio src={staticFile('open/L15.mp3')} /></Sequence>
     <Sequence from={at(L17_AT)}><Audio src={staticFile('open/L17.mp3')} /></Sequence>

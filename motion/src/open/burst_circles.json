@@ -121,14 +121,12 @@
   "r": 124.2
  },
  "coin_face": {
-  "file": "burst/full_coin_face.png",
-  "w": 960,
-  "h": 540,
-  "cx": 480.0,
-  "cy": 270.0,
-  "r": 180.0,
-  "onBlack": true,
-  "d": 720
+  "file": "burst/x_coin_end.png",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "netsphere": {
   "file": "",

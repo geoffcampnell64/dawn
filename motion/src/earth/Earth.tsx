@@ -7,10 +7,12 @@ import React, {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {H, W} from '../lib/theme';
+import {THERMAL, lut} from '../lib/thermal';
 
 const frag = `
 precision highp float;
-uniform sampler2D day; uniform sampler2D night;
+uniform sampler2D day; uniform sampler2D night; uniform sampler2D heatLut;
+uniform float heat; uniform float heatR; uniform vec2 shift;
 uniform vec3 camPos; uniform mat3 camRot; uniform float fov; uniform float aspect;
 uniform vec3 sun; uniform float t; uniform float grade; uniform float lights; uniform float exposure; uniform float dawn;
 in vec2 vUv; out vec4 outColor;
@@ -26,12 +28,15 @@ vec4 eq(sampler2D s, vec3 n){
   return textureGrad(s, uv, dx, dy);
 }
 void main(){
-  vec2 p = (vUv * 2. - 1.) * vec2(aspect, 1.) * tan(fov * .5);
+  vec2 q = vUv - shift;                                         // lens shift: slides the picture, no perspective change
+  vec2 p = (q * 2. - 1.) * vec2(aspect, 1.) * tan(fov * .5);
   vec3 rd = normalize(camRot * normalize(vec3(p, -1.)));
   vec3 ro = camPos;
   float b = dot(ro, rd), c = dot(ro, ro) - 1., disc = b * b - c;
   vec3 col = vec3(0.);
   vec3 moon = vec3(0.);
+  float hv = .08;                                                // heat value: the dusty ground
+  float hm = 0.;                                                 // heat mask (the bloom)
   // closest approach of the ray to the centre, for the atmosphere shell
   float tc = max(-b, 0.); vec3 pc = ro + rd * tc; float hgt = length(pc) - 1.;
   vec3 sN = normalize(pc);
@@ -54,6 +59,14 @@ void main(){
     vec3 air = vec3(.30, .52, 1.) * haze * (lit * .55 + twilight * .2);
     moon = d * vec3(.55, .7, 1.) * .018 * darkness;                  // faint moonlit land so coasts read
     col = moon + dayc * (1. - haze * .4) + cityL * (1. - haze * .7) + air;
+    // heat vision of the same Earth: the edge burns red, the body is the photo's own albedo (land/cloud sage, ocean indigo),
+    // city lights run hot. The bloom starts at the limb and spreads inward with heatR.
+    float al = smoothstep(.03, .38, dot(pow(d, vec3(1. / 2.2)), vec3(.299, .587, .114)));
+    float body = .985 - .2 * al;
+    body = mix(body, .69, clamp(dot(nl, vec3(.33)) * lights * 1.4, 0., 1.) * darkness);
+    float depth = 1. - pow(1. - view, .5);                           // 0 at the limb, 1 at the centre of the disc
+    hv = mix(.57, body, smoothstep(0., .35, depth));
+    hm = smoothstep(heatR, heatR - .25, depth);
   }
   // the limb: a thin shell, blue on the day side, deep red at the terminator, almost nothing at night
   float shell = exp(-max(hgt, 0.) / .010) * step(0., hgt);
@@ -71,6 +84,14 @@ void main(){
   col = mix(col, mix(vec3(lum * .8, lum * .9, lum * 1.05), col, smoothstep(.2, .7, lum)), grade);
   col = col / (1. + col * .35);                                 // soft shoulder, no clipping
   col = pow(col, vec3(1. / 2.2));
+  if (heat > 0.) {
+    if (disc <= 0. || -b - sqrt(disc) <= 0.) {                   // outside: the haze above the burning edge, then the ground
+      hv = max(.08, .57 * exp(-max(hgt, 0.) / .05));
+      hm = smoothstep(.15, 1.1, heatR);
+    }
+    vec3 hc = texture(heatLut, vec2(clamp(hv, .002, .998), .5)).rgb;
+    col = mix(col, hc, clamp(hm * heat, 0., 1.));
+  }
   col += (h(vUv * vec2(1920., 1080.) + t * 91.7) - .5) * .03;   // grain
   outColor = vec4(col, 1.);
 }`;
@@ -81,16 +102,25 @@ const rad = (d: number) => (d * Math.PI) / 180;
 const unit = (lat: number, lon: number) =>
   new THREE.Vector3(-Math.cos(rad(lat)) * Math.sin(rad(lon)), Math.sin(rad(lat)), -Math.cos(rad(lat)) * Math.cos(rad(lon)));
 
+// the Part cards' thermal palette as a 1-D texture (sRGB values, applied after the gamma)
+const heatTex = () => {
+  const L = lut(THERMAL), px = new Uint8Array(1024 * 4);
+  for (let i = 0; i < 1024; i++) { px[i * 4] = L[i * 3]; px[i * 4 + 1] = L[i * 3 + 1]; px[i * 4 + 2] = L[i * 3 + 2]; px[i * 4 + 3] = 255; }
+  const t = new THREE.DataTexture(px, 1024, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+};
+
 export type EarthProps = {
   lat?: number; lon?: number; alt?: number; pitch?: number; heading?: number; roll?: number; fov?: number;
   decl?: number; sunLon?: number;
   dLon?: number; dSun?: number; dAlt?: number; dPitch?: number;   // change over the shot
   grade?: number; lights?: number; exposure?: number; dawn?: number;
+  heat?: number; heatR?: number; shiftX?: number; shiftY?: number;   // heat vision (0..1), its bloom front (0 limb .. 1.3 all), lens shift (px)
 };
 
 export const Earth: React.FC<EarthProps> = ({
   lat = 30, lon = 20, alt = 0.08, pitch = 58, heading = 90, roll = 0, fov = 50,
   decl = -20, sunLon = 115, dLon = 3, dSun = 0, dAlt = 0, dPitch = 0, grade = 0.4, lights = 1, exposure = 1, dawn = 0,
+  heat = 0, heatR = 0, shiftX = 0, shiftY = 0,
 }) => {
   const frame = useCurrentFrame(); const {durationInFrames} = useVideoConfig();
   const host = useRef<HTMLDivElement>(null);
@@ -100,7 +130,8 @@ export const Earth: React.FC<EarthProps> = ({
     const renderer = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setSize(W, H, false);
     const uni = {day: {value: null as THREE.Texture | null}, night: {value: null as THREE.Texture | null},
       camPos: {value: new THREE.Vector3()}, camRot: {value: new THREE.Matrix3()}, fov: {value: rad(fov)}, aspect: {value: W / H},
-      sun: {value: new THREE.Vector3()}, t: {value: 0}, grade: {value: grade}, lights: {value: lights}, exposure: {value: exposure}, dawn: {value: dawn}};
+      sun: {value: new THREE.Vector3()}, t: {value: 0}, grade: {value: grade}, lights: {value: lights}, exposure: {value: exposure}, dawn: {value: dawn},
+      heat: {value: 0}, heatR: {value: 0}, shift: {value: new THREE.Vector2()}, heatLut: {value: heatTex()}};
     const mat = new THREE.ShaderMaterial({uniforms: uni, vertexShader: vert, fragmentShader: frag, glslVersion: THREE.GLSL3});
     const scene = new THREE.Scene(); scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
     return {renderer, scene, camera: new THREE.Camera(), uni};
@@ -134,7 +165,8 @@ export const Earth: React.FC<EarthProps> = ({
     rig.uni.camRot.value.set(right.x, up.x, -fwd.x, right.y, up.y, -fwd.y, right.z, up.z, -fwd.z);
     rig.uni.sun.value.copy(unit(decl, sunLon + dSun * e));
     rig.uni.t.value = frame / 24; rig.uni.grade.value = grade; rig.uni.lights.value = lights; rig.uni.exposure.value = exposure; rig.uni.dawn.value = dawn;
+    rig.uni.heat.value = heat; rig.uni.heatR.value = heatR; rig.uni.shift.value.set(shiftX / W, -shiftY / H);
     rig.renderer.render(rig.scene, rig.camera);
-  }, [frame, ready, rig, lat, lon, alt, pitch, heading, roll, decl, sunLon, dLon, dSun, dAlt, dPitch, durationInFrames, grade, lights, exposure, dawn]);
+  }, [frame, ready, rig, lat, lon, alt, pitch, heading, roll, decl, sunLon, dLon, dSun, dAlt, dPitch, durationInFrames, grade, lights, exposure, dawn, heat, heatR, shiftX, shiftY]);
   return <AbsoluteFill style={{background: '#000'}}><div ref={host} style={{position: 'absolute', inset: 0}} /></AbsoluteFill>;
 };
