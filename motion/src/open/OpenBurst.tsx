@@ -16,7 +16,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 // a star on Earth, life itself, industry -> the Sun; then the Earth and dawn (the title move).
 export const ORDER = ['coin_face', 'netsphere', 'steel_ladle', 'tokamak', 'reactor', 'radio_dish', 'moon',
   'petri', 'wafer', 'lens', 'cells', 'iris_gold', 'sun'];
-const HOLDS = [18, 16, 14, 12, 10, 9, 8, 7, 6, 5, 4, 4, 3];                // flatter at the start, a touch more acceleration at the end
+const HOLDS = [12, 11, 10, 9, 8, 7, 6, 5, 4, 4, 3, 3, 3];                 // 85 frames: from "well" through the line and most of the 2 s pause
 export const BURST_FRAMES = HOLDS.reduce((a, b) => a + b, 0);
 type Circ = {file: string; w: number; h: number; cx: number; cy: number; r: number; onBlack?: boolean; d?: number};
 const CIRC = circles as Record<string, Circ>;
@@ -46,7 +46,7 @@ export const Burst: React.FC = () => {
 };
 
 // the title move: per-frame camera in our Earth; starts with the disc where the burst left it
-export const TitleMove: React.FC = () => {
+export const TitleMove: React.FC<{titleAt?: number}> = ({titleAt = 1.1}) => {
   const f = useCurrentFrame(), s = f / FPS;
   // the zoom continues the burst's: log-size follows a Hermite curve that starts at the burst's speed (G) and eases into the
   // final framing; the tilt (which sinks the Earth into the limb) eases in a moment later, so nothing jolts at the cut
@@ -55,7 +55,7 @@ export const TitleMove: React.FC = () => {
   const alt = altFor(END_DIAM * Math.exp(L)), pitch = 53 * easeInOut(Math.min(1, Math.max(0, (s - 0.35) / 2.2)));
   const sunLon = interpolate(s, [0, 2.4, 6], [160, 146, 143.5], clamp);       // the sun rises behind the limb
   const dawn = interpolate(s, [0.6, 2.2], [0, 1.4], clamp);
-  const a = interpolate(s, [1.1, 2.0], [0, 1], clamp), b = interpolate(s, [1.7, 2.8], [0, 1], clamp);
+  const a = interpolate(s, [titleAt, titleAt + 0.9], [0, 1], clamp), b = interpolate(s, [titleAt + 0.6, titleAt + 1.7], [0, 1], clamp);
   const wide = (wght: number): React.CSSProperties => ({fontFamily: F_NARRATOR, fontWeight: wght, fontStretch: '125%'});
   return <AbsoluteFill style={{background: '#000'}}>
     <Earth lat={0} lon={0} alt={alt} pitch={pitch} heading={90} decl={0} sunLon={sunLon} dLon={0} dSun={0} grade={0} dawn={dawn} lights={1} />

@@ -1,36 +1,40 @@
-// The full opening, with the voice (revised order, 9 Dec): Wells -> L1 premise -> coin -> BURST -> TITLE (L15) -> Part One (L17).
-// Cut points come from the recorded L1's word timings (vo/P1/words.json, seconds into L01.mp3):
-//   "more (of the world's thinking work)" 1.80 · "A decade" 5.90 · "Several" 11.42 · "This (film)" 17.72 · "goes well" 19.40 · "there." ends 21.44
-// Coin shots are placeholders until the Blender renders land (P1-004: old three.js flip; P1-004a: the hero still).
+// The full opening, with the voice (re-cut 9 Dec per Geoff):
+// Wells over the dawn limb -> (same shot) the night side as L1 begins -> Mission Control (thinking) -> the port control room
+// -> palletising (physical) -> the researchers' survey (paper beat) -> the coin enters on "around" -> the burst starts on
+// "well" and runs through the 2 s of no speech -> the Earth takes over and the title appears as L15 is spoken -> Part One.
+// Cut points are seconds into L01.mp3 from its word timings (vo/P1/words.json):
+//   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "well" 19.40 · "there." ends 21.44
+// Coin flick is a placeholder until the Blender render lands.
 import React from 'react';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {FPS} from '../lib/theme';
-import {Wells} from '../type/Wells';
+import {WellsEarth} from '../type/WellsEarth';
 import {HeatFrames} from '../type/HeatFrames';
+import {PaperBeat} from './PaperBeat';
 import {Burst, TitleMove, BURST_FRAMES} from './OpenBurst';
 
 const sec = (s: number) => Math.round(s * FPS);
-export const WELLS = 4.0, L1 = WELLS;                         // L1 starts when the Wells card ends
-const CUT = {earth: 0, think: 1.80, phys: 5.90, flick: 11.42, hang: 17.10, burst: 20.55};   // seconds into L1
+export const L1 = 9.0;                                         // the narration starts under the Wells line (it steps on it ~1.5 s)
+const CUT = {think: 1.80, port: 4.0, phys: 5.90, paper: 11.42, coin: 15.10, burst: 19.40, lineEnd: 21.44};
+const PAUSE = 2.0;
 export const BURST_AT = L1 + CUT.burst, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
-export const L15_AT = TITLE_AT + 1.0, L17_AT = L15_AT + 2.6 + 0.5, END = L17_AT + 2.6 + 1.0;
+export const L15_AT = L1 + CUT.lineEnd + PAUSE;                // the title is spoken after exactly 2 s of no speech
+export const L17_AT = L15_AT + 2.6 + 0.5, END = L17_AT + 2.6 + 1.0;
 export const OPENING_FRAMES = sec(END);
 
-const Hang: React.FC = () => { const s = useCurrentFrame() / FPS;              // placeholder: the hero still, a slow push
-  return <AbsoluteFill style={{background: '#000'}}><Img src={staticFile('open/hang_placeholder.png')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1 + 0.04 * s})`}} /></AbsoluteFill>; };
-
 export const OpeningFull: React.FC = () => {
-  const at = (s: number) => sec(s), span = (a: number, b: number) => sec(b) - sec(a);
+  const at = (x: number) => sec(x), span = (a: number, b: number) => sec(b) - sec(a);
+  const seg = (a: number, b: number, el: React.ReactNode) => <Sequence from={at(a)} durationInFrames={span(a, b)}>{el}</Sequence>;
   return <AbsoluteFill style={{background: '#000'}}>
-    <Sequence durationInFrames={sec(WELLS)}><Wells full={2.0} fade={0.7} /></Sequence>
-    <Sequence from={at(L1 + CUT.earth)} durationInFrames={span(L1 + CUT.earth, L1 + CUT.think)}><OffthreadVideo src={staticFile('open/P1-002_v02.mp4')} muted /></Sequence>
-    <Sequence from={at(L1 + CUT.think)} durationInFrames={span(L1 + CUT.think, L1 + CUT.phys)}><OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted /></Sequence>
-    <Sequence from={at(L1 + CUT.phys)} durationInFrames={span(L1 + CUT.phys, L1 + CUT.flick)}><OffthreadVideo src={staticFile('open/P1-003a_v02.mp4')} muted playbackRate={0.9} /></Sequence>
-    <Sequence from={at(L1 + CUT.flick)} durationInFrames={span(L1 + CUT.flick, L1 + CUT.hang)}><OffthreadVideo src={staticFile('open/coin_placeholder.mp4')} muted /></Sequence>
-    <Sequence from={at(L1 + CUT.hang)} durationInFrames={span(L1 + CUT.hang, BURST_AT)}><Hang /></Sequence>
-    <Sequence from={at(BURST_AT)} durationInFrames={BURST_FRAMES}><Burst /></Sequence>
-    <Sequence from={at(TITLE_AT)} durationInFrames={span(TITLE_AT, L17_AT)}><TitleMove /></Sequence>
-    <Sequence from={at(L17_AT)} durationInFrames={span(L17_AT, END)}><HeatFrames variant="part" part={1} mode="thermal" /></Sequence>
+    {seg(0, L1 + CUT.think, <WellsEarth />)}
+    {seg(L1 + CUT.think, L1 + CUT.port, <OffthreadVideo src={staticFile('open/thinking_mcc.mp4')} muted />)}
+    {seg(L1 + CUT.port, L1 + CUT.phys, <OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted startFrom={sec(1.5)} />)}
+    {seg(L1 + CUT.phys, L1 + CUT.paper, <OffthreadVideo src={staticFile('open/P1-003a_v02.mp4')} muted playbackRate={0.91} />)}
+    {seg(L1 + CUT.paper, L1 + CUT.coin, <PaperBeat />)}
+    {seg(L1 + CUT.coin, BURST_AT, <OffthreadVideo src={staticFile('open/coin_placeholder.mp4')} muted />)}
+    {seg(BURST_AT, TITLE_AT, <Burst />)}
+    {seg(TITLE_AT, L17_AT, <TitleMove titleAt={L15_AT - TITLE_AT} />)}
+    {seg(L17_AT, END, <HeatFrames variant="part" part={1} mode="thermal" />)}
     <Sequence from={at(L1)}><Audio src={staticFile('open/L01.mp3')} /></Sequence>
     <Sequence from={at(L15_AT)}><Audio src={staticFile('open/L15.mp3')} /></Sequence>
     <Sequence from={at(L17_AT)}><Audio src={staticFile('open/L17.mp3')} /></Sequence>
