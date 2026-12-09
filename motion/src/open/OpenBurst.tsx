@@ -7,21 +7,22 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Earth} from '../earth/Earth';
+import {NetSphere} from '../abstract/NetSphere';
 import {easeInOut, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import circles from './burst_circles.json';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-// Geoff's order (9 Dec): the full coin face (P1-004a ends square on to it) -> the mind -> seeing, the eye, listening, life made, power, reach, the chip,
+// Geoff's order (9 Dec, by distinctiveness: long holds first, quick flashes last): the coin face -> the network sphere -> molten steel, first plasma, the reactor, the dish, the Moon -> petri, wafer, lens, cells, the iris -> the Sun. Was: the mind -> seeing, the eye, listening, life made, power, reach, the chip,
 // a star on Earth, life itself, industry -> the Sun; then the Earth and dawn (the title move).
-export const ORDER = ['coin_face', 'minds', 'lens', 'iris_gold', 'radio_dish', 'petri', 'reactor', 'moon', 'wafer',
-  'fusion_w7x', 'cells', 'steel_ladle', 'sun'];
-const HOLDS = [30, 22, 16, 12, 9, 7, 5, 4, 3, 3, 2, 2, 2];                       // slow, then accelerating to 2 frames
+export const ORDER = ['coin_face', 'netsphere', 'steel_ladle', 'fusion_w7x', 'reactor', 'radio_dish', 'moon',
+  'petri', 'wafer', 'lens', 'cells', 'iris_gold', 'sun'];
+const HOLDS = [28, 22, 18, 15, 12, 10, 8, 6, 5, 4, 4, 3, 3];                 // slower ramp; the most distinctive images hold longest, nothing under 3 frames
 export const BURST_FRAMES = HOLDS.reduce((a, b) => a + b, 0);
-type Circ = {file: string; w: number; h: number; cx: number; cy: number; r: number; onBlack?: boolean};
+type Circ = {file: string; w: number; h: number; cx: number; cy: number; r: number; onBlack?: boolean; d?: number};
 const CIRC = circles as Record<string, Circ>;
 // every photo fills the frame: the shared circle (centred) must be at least this big for this photo to cover 1920x1080
-const COIN_D = 600;   // P1-004a ends with the coin face about 600 px across, centred, on black
-const need = (c: Circ) => c.onBlack ? COIN_D : 2 * c.r * Math.max((W / 2) / c.cx, (W / 2) / (c.w - c.cx), (H / 2) / c.cy, (H / 2) / (c.h - c.cy));
+// circles on black (the coin face, the network sphere) set their own size; photos must fill the frame
+const need = (c: Circ) => c.onBlack ? (c.d ?? 600) : 2 * c.r * Math.max((W / 2) / c.cx, (W / 2) / (c.w - c.cx), (H / 2) / c.cy, (H / 2) / (c.h - c.cy));
 // the shared circle's diameter per photo: the running maximum, so the circle only ever grows (a step on each cut, hidden by the cut)
 const DIAM = (() => { let m = 0; return ORDER.map((n) => (m = Math.max(m, need(CIRC[n]) * 1.01))); })();
 export const END_DIAM = DIAM[DIAM.length - 1] * 1.03;
@@ -33,6 +34,7 @@ export const Burst: React.FC = () => {
   const n = ORDER[idx], c = CIRC[n], u = (f - acc) / HOLDS[idx];
   const d = DIAM[idx] * (1 + 0.03 * u);                                          // a slow push inside each hold
   const k = (d / 2) / c.r;                                                        // scale so this photo's circle is the shared circle
+  if (n === 'netsphere') return <NetSphere diameter={d} />;                       // the network, shaped as a sphere (live)
   return <AbsoluteFill style={{background: '#000'}}>
     <Img src={staticFile(c.file)} style={{position: 'absolute', width: c.w * k, height: c.h * k, left: W / 2 - c.cx * k, top: H / 2 - c.cy * k}} />
   </AbsoluteFill>;

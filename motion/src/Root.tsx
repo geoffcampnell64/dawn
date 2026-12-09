@@ -20,6 +20,7 @@ import {Parallax} from './parallax/Parallax';
 import {Earth} from './earth/Earth';
 import {Wells} from './type/Wells';
 import {Burst, TitleMove, OpenBurstTitle, BURST_FRAMES} from './open/OpenBurst';
+import {NetSphere} from './abstract/NetSphere';
 import {FontCompare} from './type/FontCompare';
 import {MachineTwiceAsFast, MachineResearchShare} from './charts/NodeCharts';
 import {SimGrid} from './charts/SimGrid';
@@ -59,6 +60,7 @@ export const Root: React.FC = () => (
     <Composition id="P1-001a" component={Burst} durationInFrames={BURST_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="P1-019-move" component={TitleMove} durationInFrames={6 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="OPEN-burst-title" component={OpenBurstTitle} durationInFrames={BURST_FRAMES + 6 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="NET-sphere" component={NetSphere} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-002" component={Earth} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{lat: 28, lon: 22, alt: 0.32, pitch: 38, heading: 10, decl: -20, sunLon: 150, dLon: 4, grade: 0.15}} />
     <Composition id="EARTH-test" component={Earth} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{lat: 10, lon: 40, alt: 2.2, pitch: 0, heading: 0, decl: -20, sunLon: 120, grade: 0}} />
     <Composition id="P1-014" component={Parallax} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/ARC-2008-ACD08-0272-007.jpg", depth: "parallax/ARC-2008-ACD08-0272-007_depth.png", push: 0.07, drift: [0.008, 0.0] as [number, number], fog: 0, grade: 0.55}} />
