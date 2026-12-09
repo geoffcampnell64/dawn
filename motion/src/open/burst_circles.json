@@ -1,0 +1,122 @@
+{
+ "iris_gold": {
+  "file": "burst/full_iris_gold.jpg",
+  "w": 600,
+  "h": 375,
+  "cx": 300.0,
+  "cy": 176.25,
+  "r": 165.0
+ },
+ "cells": {
+  "file": "burst/full_cells.jpg",
+  "w": 600,
+  "h": 451,
+  "cx": 300.0,
+  "cy": 225.5,
+  "r": 225.5
+ },
+ "petri": {
+  "file": "burst/full_petri.jpg",
+  "w": 600,
+  "h": 449,
+  "cx": 258.75,
+  "cy": 278.25,
+  "r": 166.85000610351562
+ },
+ "wafer": {
+  "file": "burst/full_wafer.jpg",
+  "w": 600,
+  "h": 399,
+  "cx": 234.75,
+  "cy": 227.25,
+  "r": 168.75
+ },
+ "lens": {
+  "file": "burst/full_lens.jpg",
+  "w": 600,
+  "h": 449,
+  "cx": 296.25,
+  "cy": 255.75,
+  "r": 148.62900238037108
+ },
+ "lens2": {
+  "file": "burst/full_lens2.jpg",
+  "w": 600,
+  "h": 449,
+  "cx": 282.75,
+  "cy": 153.75,
+  "r": 138.60099243164063
+ },
+ "radio_dish": {
+  "file": "burst/full_radio_dish.jpg",
+  "w": 600,
+  "h": 449,
+  "cx": 299.25,
+  "cy": 165.75,
+  "r": 177.1999969482422
+ },
+ "moon": {
+  "file": "burst/full_moon.jpg",
+  "w": 1920,
+  "h": 1280,
+  "cx": 911.25,
+  "cy": 668.25,
+  "r": 618.2000122070312
+ },
+ "sun": {
+  "file": "burst/full_sun.jpg",
+  "w": 1920,
+  "h": 1920,
+  "cx": 959.25,
+  "cy": 957.75,
+  "r": 747.3499755859375
+ },
+ "reactor": {
+  "file": "burst/full_reactor.jpg",
+  "w": 600,
+  "h": 400,
+  "cx": 300.0,
+  "cy": 188.0,
+  "r": 200.0
+ },
+ "cupola": {
+  "file": "burst/full_cupola.jpg",
+  "w": 1920,
+  "h": 1275,
+  "cx": 960.0,
+  "cy": 599.25,
+  "r": 293.25
+ },
+ "fusion_w7x": {
+  "file": "burst/full_fusion_w7x.jpg",
+  "w": 500,
+  "h": 375,
+  "cx": 250.0,
+  "cy": 187.5,
+  "r": 187.5
+ },
+ "steel_ladle": {
+  "file": "burst/full_steel_ladle.jpg",
+  "w": 2048,
+  "h": 2048,
+  "cx": 1059.75,
+  "cy": 992.25,
+  "r": 882.9000244140625
+ },
+ "minds": {
+  "file": "burst/full_minds.png",
+  "w": 1920,
+  "h": 1080,
+  "cx": 1152.0,
+  "cy": 453.59999999999997,
+  "r": 237.6
+ },
+ "sphere_placeholder": {
+  "file": "burst/full_sphere_placeholder.png",
+  "w": 1920,
+  "h": 1080,
+  "cx": 1121.28,
+  "cy": 336.96,
+  "r": 124.2
+ }
+}
