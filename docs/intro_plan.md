@@ -107,3 +107,26 @@ The coin and music run in parallel once you've added the connector and the photo
 | **Paid, about $1.25** | P1-003a quay ($0.155) · work montage ×5 ($0.78) · P1-006 hull ($0.155) · P1-018 data campus plate ($0.05) · P1-009a ($0–0.16) |
 | **After picture lock** | effects per shot (ElevenLabs), music (needs the full ElevenLabs connector) |
 | **Then** | edit v06 and the intro preview (P1-001 to P1-020) |
+
+## The burst (P1-001a): 18 circles, 4 frames each, 3 s, small to large
+Each circle is centred at the same size, so the cuts land like match cuts. It's a flash-forward to images from later in the film, ordered as a "powers of ten" build. Free sources first; generate only the gaps ($0.03 each).
+| # | Circle | Source |
+|---|---|---|
+| 1 | an atom-like glowing sphere (the orb of the coin, macro) | the coin height and render |
+| 2 | a living cell | NIH / Openverse (CC) |
+| 3 | a petri dish | Openverse |
+| 4 | an iris | Openverse |
+| 5 | a silicon wafer | Openverse |
+| 6 | a lens or a camera aperture | Openverse |
+| 7 | the network sphere (minds) | our render |
+| 8 | a turbine hub | Openverse |
+| 9 | a reactor port / tokamak view | Openverse / generated |
+| 10 | a solar furnace mirror field from above | Openverse / generated |
+| 11 | a radio dish | NASA / Openverse |
+| 12 | a centrifuge or roundabout from above | generated |
+| 13 | the Moon | NASA |
+| 14 | the Sun (SDO) | NASA |
+| 15 | the DOG11 Earth card | our render |
+| 16 | the night Earth | our render (P1-002) |
+| 17 | **the coin: heads, straight on, the sphere catching light** (it plants the coin about 10 s before the flick; a different view from both coin shots) | the PC's check render |
+| 18 | the Earth's limb at first light | our render (P1-001) → black |
