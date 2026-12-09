@@ -8,12 +8,11 @@ R = lambda *n: [str(ROOT / 'refs' / 'crops' / f'{x}.jpg') for x in n]
 #   out name          source file            pixabay id  in(s) dur(s)  refs                     strength
 CLIPS = [
     ('a01_walkers',  'A01_6387.mp4',      6387,  2.0, 6.0, R('I6', 'I5'),            0.45),   # top-down walkers (go to work)
-    ('a02_welder',   'A02_376591.mp4',  376591, 11.0, 5.0, R('I15', 'I16'),          0.35),   # welder on the frame over the sea
+    ('a02_welder',   'A02w_135849.mp4', 135849,  2.0, 5.0, R('I15', 'I16'),          0.35),   # welder in the dark, sparks the only light (real, 2022; the first pick was AI)
     ('a03_city',     'A03_86350.mp4',    86350,  5.0, 6.0, R('I6', 'I9'),            0.35),   # city at night, the hour count
     ('a08_combine',  'A08_86119.mp4',    86119,  3.0, 3.0, R('I6', 'I4'),            0.40),   # fields
     ('a08_laser',    'A08d_88226.mp4',   88226,  8.6, 3.0, R('I16', 'I8'),           0.35),   # factories (laser sparks)
     ('a08_wok',      'A08_24999.mp4',    24999,  1.2, 3.0, R('I16', 'I6'),           0.35),   # kitchens (and care homes)
-    ('a14_dc',       'A14_242599.mp4',  242599,  0.0, 5.0, R('SAS1', 'TCR9', 'TCR10'), 0.55), # data-centre hall
     ('a20_towers',   'A20_28444.mp4',    28444,  1.5, 5.0, R('SAS2', 'S1'),          0.45),   # cooling towers
 ]
 def fetch(name, pid):
@@ -22,7 +21,19 @@ def fetch(name, pid):
     key = os.environ['PIXABAY_API_KEY']
     h = json.loads(subprocess.check_output(['curl', '-sS', 'https://pixabay.com/api/videos/?' + urllib.parse.urlencode({'key': key, 'id': pid})]))['hits'][0]
     subprocess.run(['curl', '-sS', '-L', h['videos']['large']['url'], '-o', str(f)], check=True); return f
+# NASA stills given a slow push toward the vanishing point (public domain): (out, file, crop x,y,w,h, vanishing point fx,fy, secs, zoom, refs, k)
+STILLS = [
+    # (the NASA Pleiades aisle was tried for A14 and dropped: too evenly lit; A14 is a generated still awaiting Geoff's motion choice)
+]
+for out, f, (cx, cy, cw, ch), (fx, fy), secs, zoom, refs, k in STILLS:
+    n = int(secs * 24); tmp = OUT / f'_{out}.mp4'; dst = OUT / f'{out}.mp4'
+    vf = (f"crop={cw}:{ch}:{cx}:{cy},scale=3840:2160,zoompan=z='1+{zoom - 1}*on/{n}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}'"
+          f":d={n}:s=1920x1080:fps=24")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(SRC / f), '-vf', vf, '-frames:v', str(n), '-c:v', 'libx264', '-crf', '12', str(tmp)], check=True)
+    subprocess.run([sys.executable, '-I', str(ROOT / 'tools' / 'gen' / 'finish_clip.py'), str(tmp), str(dst), str(k), *refs], check=True, capture_output=True)
+    tmp.unlink(); print(dst.name)
 for out, name, pid, t0, dur, refs, k in CLIPS:
+    if (OUT / f'{out}.mp4').exists() and '--all' not in sys.argv: continue
     src = fetch(name, pid); tmp = OUT / f'_{out}.mp4'; dst = OUT / f'{out}.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-i', str(src), '-t', str(dur), '-an', '-vf', 'scale=1920:1080:flags=lanczos',
                     '-c:v', 'libx264', '-crf', '12', str(tmp)], check=True)

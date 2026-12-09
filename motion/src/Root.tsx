@@ -22,6 +22,7 @@ import {Wells} from './type/Wells';
 import {WellsEarth} from './type/WellsEarth';
 import {Burst, TitleMove, OpenBurstTitle, BURST_FRAMES} from './open/OpenBurst';
 import {NetSphere} from './abstract/NetSphere';
+import {CubeField} from './sectionA/CubeField';
 import {Blackboard} from './sectionA/Blackboard';
 import {PaperBeatDoom} from './open/DoomPage';
 import {OpeningFull, OPENING_FRAMES} from './open/OpeningFull';
@@ -65,6 +66,8 @@ export const Root: React.FC = () => (
     <Composition id="P1-019-move" component={TitleMove} durationInFrames={6 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="OPEN-burst-title" component={OpenBurstTitle} durationInFrames={BURST_FRAMES + 6 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NET-sphere" component={NetSphere} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="A04-field" component={CubeField} durationInFrames={Math.round(23.9 * FPS)} fps={FPS} width={W} height={H} defaultProps={{part: 'L5' as const}} />
+    <Composition id="A09-field" component={CubeField} durationInFrames={Math.round(4.8 * FPS)} fps={FPS} width={W} height={H} defaultProps={{part: 'L7' as const}} />
     <Composition id="A02-blackboard" component={Blackboard} durationInFrames={72} fps={FPS} width={W} height={H} />
     <Composition id="PAPER-doom" component={PaperBeatDoom} durationInFrames={88} fps={FPS} width={W} height={H} />
     <Composition id="OPENING" component={OpeningFull} durationInFrames={OPENING_FRAMES} fps={FPS} width={W} height={H} />

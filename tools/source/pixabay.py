@@ -1,4 +1,4 @@
-"""Search Pixabay videos (free licence, no attribution required; we credit anyway) and make a contact sheet to pick from.
+"""Search Pixabay videos (AI-tagged clips are dropped; uploads with id >= 200000, after realistic AI video arrived, are marked NEW: check them hard) (free licence, no attribution required; we credit anyway) and make a contact sheet to pick from.
 The key is read from the environment variable PIXABAY_API_KEY (Pixabay only accepts it in the query string); it is never printed.
 Usage:
   python3 -I tools/source/pixabay.py ROOT SHOT "query" ["query 2" ...]   ->  gen/broll/<SHOT>/sheet.jpg + cands.json
@@ -26,6 +26,8 @@ for q in ARGS:
     url = 'https://pixabay.com/api/videos/?' + urllib.parse.urlencode({'key': KEY, 'q': q, 'per_page': int(os.environ.get('PER', 30)), 'safesearch': 'true', 'order': 'popular'})
     for h in json.loads(get(url)).get('hits', []):
         big = max(v.get('width', 0) for v in h['videos'].values())
+        ai = 'generated' in h['tags'].lower() or 'ai ' in (h['tags'].lower() + ' ')
+        if ai: continue                                            # Pixabay tags AI clips "ai generated": never use them
         if big >= 1920 and all(h['id'] != c['id'] for c in cands): h['q'] = q; cands.append(h)   # 1080p minimum
 json.dump(cands, open(D / 'cands.json', 'w'), indent=1)
 W, H, C = 320, 180, 6
@@ -36,7 +38,7 @@ for i, h in enumerate(cands):
         im.thumbnail((W, H)); t = Image.new('RGB', (W, H)); t.paste(im, ((W - im.width) // 2, (H - im.height) // 2))
     except Exception: t = Image.new('RGB', (W, H), (40, 0, 0))
     big = max(v.get('width', 0) for v in h['videos'].values())
-    ImageDraw.Draw(t).text((4, 4), f"{i:02d}  {h['duration']}s  {big}p", fill=(255, 255, 0))
+    ImageDraw.Draw(t).text((4, 4), f"{i:02d}  {h['duration']}s  {big}p" + ('  NEW' if h['id'] >= 200000 else ''), fill=(255, 120, 120) if h['id'] >= 200000 else (255, 255, 0))
     sheet.paste(t, ((i % C) * W, (i // C) * H))
 sheet.save(D / 'sheet.jpg', quality=85)
 print(D / 'sheet.jpg', len(cands), 'candidates')
