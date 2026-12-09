@@ -23,9 +23,15 @@ const CIRC = circles as Record<string, Circ>;
 // ONE shared circle for every cut: 720 px across, centred, with a slow push across the whole burst (continuous, so the
 // circles stay stacked at every cut). Photos were extended (Bria expand, original pixels kept) to fill 16:9 at this size;
 // the Moon and the Sun sit on their own black; the coin face and the network sphere are built at this size.
-export const D0 = 720, PUSH = 0.06;
-const diam = (f: number) => D0 * (1 + PUSH * f / BURST_FRAMES);
-export const END_DIAM = D0 * (1 + PUSH);
+// One continuous approach to the Earth drives the whole opening: the shared circle grows at a steady G per second through
+// the burst (as if the camera is already drifting in), and at the cut the Earth takes over at the same size and speed.
+export const D0 = 720, G = 0.05;                                                   // 720 px at the coin face; +5% per second
+const diam = (f: number) => D0 * Math.exp(G * f / FPS);
+export const END_DIAM = diam(BURST_FRAMES);
+const FOV = 50;                                                                    // the Earth camera's vertical field of view
+// the Earth's apparent diameter (px) <-> the camera's altitude (Earth radii)
+const altFor = (d: number) => 1 / Math.sin(Math.atan(((d / 2) / (H / 2)) * Math.tan((FOV / 2) * Math.PI / 180))) - 1;
+const D_LIMB = 2 * (H / 2) * Math.tan(Math.asin(1 / 1.6)) / Math.tan((FOV / 2) * Math.PI / 180);   // the disc at alt 0.6 (final framing)
 
 export const Burst: React.FC = () => {
   const f = useCurrentFrame();
@@ -42,10 +48,11 @@ export const Burst: React.FC = () => {
 // the title move: per-frame camera in our Earth; starts with the disc where the burst left it
 export const TitleMove: React.FC = () => {
   const f = useCurrentFrame(), s = f / FPS;
-  const u = easeInOut(Math.min(1, s / 2.0));
-  // start: the Earth's disc exactly where the burst's last circle was (centred, END_DIAM across); pitch 0 = looking at its centre
-  const a0 = Math.atan(((END_DIAM / 2) / (H / 2)) * Math.tan((50 / 2) * Math.PI / 180)), alt0 = 1 / Math.sin(a0) - 1;
-  const alt = alt0 + (0.6 - alt0) * u, pitch = 53 * u;                          // it sinks and grows into the limb
+  // the zoom continues the burst's: log-size follows a Hermite curve that starts at the burst's speed (G) and eases into the
+  // final framing; the tilt (which sinks the Earth into the limb) eases in a moment later, so nothing jolts at the cut
+  const T1 = 2.4, x = Math.min(1, s / T1), Lt = Math.log(D_LIMB / END_DIAM);
+  const L = (2 * x ** 3 - 3 * x ** 2 + 1) * 0 + (x ** 3 - 2 * x ** 2 + x) * T1 * G + (-2 * x ** 3 + 3 * x ** 2) * Lt;
+  const alt = altFor(END_DIAM * Math.exp(L)), pitch = 53 * easeInOut(Math.min(1, Math.max(0, (s - 0.35) / 2.2)));
   const sunLon = interpolate(s, [0, 2.4, 6], [160, 146, 143.5], clamp);       // the sun rises behind the limb
   const dawn = interpolate(s, [0.6, 2.2], [0, 1.4], clamp);
   const a = interpolate(s, [1.1, 2.0], [0, 1], clamp), b = interpolate(s, [1.7, 2.8], [0, 1], clamp);
