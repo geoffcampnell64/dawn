@@ -36,3 +36,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-003,fal,bytedance/seedance-2.5/flash/image-to-video,v_seedance25f,~$0.1,test
 2026-12-09,P1-003,fal,minimax/h3-max-turbo/image-to-video,v_h3turbo,~$0.125,test
 2026-12-09,P1-003,fal,lightricks/ltx-2.5/image-to-video/pro,v_ltx25pro,~$0.1,test
+2026-12-09,P1-003,fal,bytedance/seedream/v5.5/edit,seedream_ref_v1,~$0.03,y

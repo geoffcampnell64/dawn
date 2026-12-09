@@ -1,5 +1,5 @@
-renders/
-gen/
+/renders/
+/gen/
 /edit/**/*.mp4
 /edit/**/*.mov
 /edit/**/*.wav

@@ -27,7 +27,7 @@ Read `docs/06_roadmap.md` for the current task. Read `STATUS.md` (create it if m
 
 ## Generation protocol (from the P1-003 test)
 1. Real first: search real photos (tools/source/openverse.py, NASA) and use one as the shot (+2.5D) if its licence allows. No generation.
-2. Ground every generation: 1–3 real reference photos per shot (Openverse, Geoff's inspo in refs/originals/), sent with the job (@file:). The prompt states real-world facts from them (straight desks, real layouts, scale); never invent shapes (no "curved desk").
+2. Ground every generation in Geoff's references by default: crop the closest 1–2 tiles from refs/sheets/ into refs/crops/ and send them as style refs (Seedream 5.5 edit, flat $0.03; Flux edit bills the refs too). Add a real content photo (Openverse) only when needed. After generating, run tools/gen/match_look.py (strength 0.5) against the same crops. The prompt states real-world facts from them (straight desks, real layouts, scale); never invent shapes (no "curved desk").
 3. One still per shot (Flux 3.1, $0.03). Check it at full size (straight lines, hands, text, scale). Max 2 retries. No model comparisons.
 4. Screens, UI and data are never left to the model: render them in code into the still before any motion.
 5. Motion defaults to 2.5D in code. Generated video only where a subject must really move: one HappyWan 5 s 720p (~$0.13), then RIFE + upscale + our grade and grain.

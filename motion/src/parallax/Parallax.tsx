@@ -36,8 +36,8 @@ void main(){
 }`;
 const vert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 
-export const Parallax: React.FC<{image?: string; depth?: string; push?: number; drift?: [number, number]; fogY?: number; fogH?: number; fog?: number; grade?: number}> = ({
-  image = 'parallax/ksc_fog.jpg', depth = 'parallax/ksc_fog_depth.png', push = 0.05, drift = [0.03, 0.006], fogY = 0.45, fogH = 0.07, fog = 0.35, grade = 0,
+export const Parallax: React.FC<{image?: string; depth?: string; push?: number; drift?: [number, number]; fogY?: number; fogH?: number; fog?: number; grade?: number; aspect?: number}> = ({
+  image = 'parallax/ksc_fog.jpg', depth = 'parallax/ksc_fog_depth.png', push = 0.05, drift = [0.03, 0.006], fogY = 0.45, fogH = 0.07, fog = 0.35, grade = 0, aspect = 1.5,
 }) => {
   const frame = useCurrentFrame(); const {durationInFrames} = useVideoConfig();
   const host = useRef<HTMLDivElement>(null);
@@ -46,11 +46,11 @@ export const Parallax: React.FC<{image?: string; depth?: string; push?: number; 
   const rig = useMemo(() => {
     const renderer = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setSize(W, H, false);
     const uni = {img: {value: null as THREE.Texture | null}, dep: {value: null as THREE.Texture | null}, t: {value: 0}, zoom: {value: 1}, cam: {value: new THREE.Vector2()},
-      crop: {value: (1920 / 1280) / (W / H)}, fogY: {value: fogY}, fogH: {value: fogH}, fogAmt: {value: fog}, seed: {value: 3.1}, grade: {value: grade}};
+      crop: {value: aspect / (W / H)}, fogY: {value: fogY}, fogH: {value: fogH}, fogAmt: {value: fog}, seed: {value: 3.1}, grade: {value: grade}};
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({uniforms: uni, vertexShader: vert, fragmentShader: frag}));
     const scene = new THREE.Scene(); scene.add(mesh);
     return {renderer, scene, camera: new THREE.Camera(), uni};
-  }, [fogY, fogH, fog, grade]);
+  }, [fogY, fogH, fog, grade, aspect]);
   useLayoutEffect(() => {
     const L = new THREE.TextureLoader();
     Promise.all([L.loadAsync(staticFile(image)), L.loadAsync(staticFile(depth))]).then(([a, b]) => {
