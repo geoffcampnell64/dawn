@@ -124,3 +124,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-A16,fal,bytedance/seedream/v5.5/edit,dc_hall_v3,~$0.03,test
 2026-12-09,P1-A14,fal,happy-wan i2v 720p 5s,happywan_campus_v1,0.125 USD,pending,from dc_campus_v5
 2026-12-09,P1-A16,fal,seedream5.5-edit,dc_hall_v3 (bigger),0.03 USD,pending,refs hall v2 NASA
+2026-12-09,P1-A16,fal,happy-wan i2v 720p 5s,happywan_hall_v1,0.125 USD,pending,from dc_hall_v3
+2026-12-09,P1-A16,fal,alibaba/happy-wan/image-to-video,happywan_hall_v1,~$0.125,test

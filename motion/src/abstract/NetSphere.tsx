@@ -11,7 +11,7 @@ const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0
 const gauss = (r: () => number) => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math.PI * r());
 type Net = {p: [number, number, number][]; col: number[]; links: [number, number][]; relay: number[][]};
 
-const build = (seed: number): Net => {
+export const buildNet = (seed: number): Net => {
   const r = rng(seed), nc = 26, p: [number, number, number][] = [], col: number[] = [], cl: number[] = [];
   const centres = Array.from({length: nc}, (_, c) => {   // cluster centres: mostly on the shell, a few inside
     const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u), rad = c < 20 ? 0.9 + r() * 0.08 : 0.35 + r() * 0.4;
@@ -52,29 +52,35 @@ const build = (seed: number): Net => {
   return {p, col, links, relay};
 };
 
+// draw one network sphere centred at (cx, cy), radius R, turned by angle a (radians); alpha fades it; small ones skip detail
+export const drawNet = (ctx: CanvasRenderingContext2D, net: Net, cx: number, cy: number, R: number, a: number, alpha = 1, rings = true, tSec = 0) => {
+  const tilt = 0.35, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
+  const proj = net.p.map(([x, y, z]) => { const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y1 = y * ct - z1 * st, z2 = y * st + z1 * ct;
+    const k = 1 / (1 + 0.25 * z2); return [cx + x1 * R * k, cy - y1 * R * k, z2]; });
+  ctx.lineWidth = 1; ctx.strokeStyle = `rgba(244,244,240,${0.18 * alpha})`; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  if (rings) for (let k = 0; k < 3; k++) { ctx.strokeStyle = `rgba(244,244,240,${(0.1 - k * 0.025) * alpha})`; ctx.beginPath(); ctx.ellipse(cx, cy, R * (1.18 + k * 0.16), R * (0.22 + k * 0.07), -0.35 + k * 0.25 + tSec * 0.02, 0, 7); ctx.stroke(); }
+  const depth = (z: number) => 0.35 + 0.65 * (1 - (z + 1) / 2);
+  const small = R < 70;
+  if (!small) { ctx.lineWidth = 0.6;
+    for (const [i, j] of net.links) { const A = proj[i], B = proj[j]; ctx.globalAlpha = 0.35 * depth(A[2]) * alpha; ctx.strokeStyle = INKS[net.col[i]];
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); } }
+  const dotK = Math.min(1, Math.max(0.45, R / 380));
+  net.p.forEach((_, i) => { if (small && i % 3) return; const P = proj[i]; ctx.globalAlpha = depth(P[2]) * alpha; ctx.fillStyle = INKS[net.col[i]];
+    ctx.beginPath(); ctx.arc(P[0], P[1], (net.col[i] === 0 ? 0.8 : 1.2 + (i % 5) * 0.25) * dotK, 0, 7); ctx.fill(); });
+  ctx.globalAlpha = alpha; ctx.lineWidth = Math.max(1.2, 2.5 * dotK);
+  net.relay.forEach((path, k) => { ctx.strokeStyle = INKS[(k * 2 + 1) % INKS.length]; ctx.beginPath();
+    path.forEach((i, h) => (h ? ctx.lineTo(proj[i][0], proj[i][1]) : ctx.moveTo(proj[i][0], proj[i][1]))); ctx.stroke();
+    ctx.fillStyle = ctx.strokeStyle as string; const q = 3.5 * dotK; path.forEach((i) => ctx.fillRect(proj[i][0] - q, proj[i][1] - q, 2 * q, 2 * q)); });
+  ctx.globalAlpha = 1;
+};
+
 export const NetSphere: React.FC<{diameter?: number; seed?: number; spin?: number}> = ({diameter = 760, seed = 7, spin = 0.12}) => {
   const f = useCurrentFrame(), s = f / FPS;
-  const net = useMemo(() => build(seed), [seed]);
+  const net = useMemo(() => buildNet(seed), [seed]);
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-    const R = diameter / 2, cx = W / 2, cy = H / 2, a = s * spin * 2 * Math.PI, tilt = 0.35;
-    const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
-    const proj = net.p.map(([x, y, z]) => { const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y1 = y * ct - z1 * st, z2 = y * st + z1 * ct;
-      const k = 1 / (1 + 0.25 * z2); return [cx + x1 * R * k, cy - y1 * R * k, z2]; });
-    // sphere outline and orbit rings
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(244,244,240,0.18)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
-    for (let k = 0; k < 3; k++) { ctx.strokeStyle = `rgba(244,244,240,${0.1 - k * 0.025})`; ctx.beginPath(); ctx.ellipse(cx, cy, R * (1.18 + k * 0.16), R * (0.22 + k * 0.07), -0.35 + k * 0.25 + s * 0.02, 0, 7); ctx.stroke(); }
-    const depth = (z: number) => 0.35 + 0.65 * (1 - (z + 1) / 2);                       // the near side is brighter
-    ctx.lineWidth = 0.6;
-    for (const [i, j] of net.links) { const A = proj[i], B = proj[j]; ctx.globalAlpha = 0.35 * depth(A[2]); ctx.strokeStyle = INKS[net.col[i]];
-      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); }
-    net.p.forEach((_, i) => { const P = proj[i]; ctx.globalAlpha = depth(P[2]); ctx.fillStyle = INKS[net.col[i]];
-      ctx.beginPath(); ctx.arc(P[0], P[1], net.col[i] === 0 ? 0.8 : 1.2 + (i % 5) * 0.25, 0, 7); ctx.fill(); });
-    ctx.globalAlpha = 1; ctx.lineWidth = 2.5;
-    net.relay.forEach((path, k) => { ctx.strokeStyle = INKS[(k * 2 + 1) % INKS.length]; ctx.beginPath();
-      path.forEach((i, h) => (h ? ctx.lineTo(proj[i][0], proj[i][1]) : ctx.moveTo(proj[i][0], proj[i][1]))); ctx.stroke();
-      ctx.fillStyle = ctx.strokeStyle as string; path.forEach((i) => ctx.fillRect(proj[i][0] - 3.5, proj[i][1] - 3.5, 7, 7)); });
+    drawNet(ctx, net, W / 2, H / 2, diameter / 2, s * spin * 2 * Math.PI, 1, true, s);
   }, [f, diameter]); // eslint-disable-line
   return <AbsoluteFill style={{background: '#000'}}><canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} /></AbsoluteFill>;
 };
