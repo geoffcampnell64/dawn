@@ -114,3 +114,7 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-A16,fal,bytedance/seedream/v5.5/edit,dc_hall_v2,~$0.03,test
 2026-12-09,P1-A14,fal,seedream5.5-edit,dc_campus_v2,0.03 USD,pending,refs DC1 DC3 DC5 I6
 2026-12-09,P1-A16,fal,seedream5.5-edit,dc_hall_v2,0.03 USD,pending,refs NASA Pleiades TCR4
+2026-12-09,P1-A14,fal,bytedance/seedream/v5.5/edit,dc_campus_v3,~$0.03,test
+2026-12-09,P1-A14,fal,seedream5.5-edit,dc_campus_v3 (2x scale),0.03 USD,pending,from v2
+2026-12-09,P1-A14,fal,bytedance/seedream/v5.5/edit,dc_campus_v4,~$0.03,test
+2026-12-09,P1-A14,fal,seedream5.5-edit,dc_campus_v4 (vast, 800 m),0.03 USD,pending,refs v2 DC2 DC4
