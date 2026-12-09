@@ -1,5 +1,5 @@
 # Status (2026-12-09 evening)
-- Intro (P1-001–P1-020) plan + render queue: docs/intro_plan.md. Done: P1-001, 002, 003 (HappyWan v02), 010/011, 015a. Edit v05 = word-timed VO, burst 3 s.
-- Coin: faces v2 + height maps in assets/coin; tools/coin/blender_coin.py has SHOTS P1-004 (flick) and P1-004a (hang), timed to VO; the PC renders them (docs/blender_coin_shots_prompt.md).
-- Rules added in CLAUDE.md: generation protocol (Geoff's ref crops → Seedream edit → match_look → finish_clip), SFX only from ElevenLabs, sound after picture lock. Charts: human = ember, machine = A2b inks.
-- Next here: network on P1-003 screens, P1-003a quay ($0.155), work-montage stills for OK, the field (P1-007–009), paper beats, A2b charts. Music needs the full ElevenLabs connector.
+- Opening (renders/P1/OPENING_v02.mp4, motion/src/open/OpeningFull.tsx): Wells+Earth one shot, NASA Mission Control, port, palletising, survey paper, coin (placeholder), burst on "well", 2 s pause, title on L15 at 32.4 s, Part One card.
+- Burst: 13 full-frame photos on one 720 px circle (Bria-extended, upscaled), continuous zoom into the Earth; tokamak still generated (ST40 ref, ref-only).
+- Waiting: Blender coin renders from the PC (P1-004 flick; P1-004a ends square on the coin face at 720 px) -> replace placeholders, coin_face circle.
+- Next: music + SFX for the opening (after picture lock; music needs a session with ElevenLabs music), then the rest of the intro (montage, field, charts).
