@@ -80,14 +80,14 @@ See `theme/palette_heat.json` (50 colours). Terra ramp: #33261F, #49231B, #67261
 
 | Part | Shots | Min | CODE-CHART | CODE-ABSTRACT | CODE-TYPE | CODE-3D | MONTAGE | BLENDER | STOCK | GEN-STILL | GEN-VIDEO | ARCHIVE |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cold open and Part One | 51 | 9.4 | 13 | 9 | 4 | 4 | 1 | 5 | 1 | 12 | 1 | 1 |
+| Cold open and Part One | 51 | 9.3 | 13 | 9 | 4 | 4 | 1 | 5 | 1 | 12 | 1 | 1 |
 | Part Two | 49 | 8.9 | 6 | 12 | 17 | 4 | 0 | 0 | 0 | 10 | 0 | 0 |
 | Part Three | 45 | 8.3 | 16 | 7 | 7 | 0 | 1 | 0 | 2 | 11 | 0 | 1 |
 | Part Four | 28 | 5.2 | 10 | 5 | 2 | 0 | 0 | 0 | 3 | 7 | 1 | 0 |
 | Part Five | 32 | 6.0 | 9 | 2 | 2 | 0 | 0 | 1 | 1 | 16 | 0 | 1 |
 | Part Six | 26 | 4.9 | 9 | 1 | 3 | 0 | 0 | 0 | 1 | 10 | 1 | 1 |
 | Ending | 31 | 5.8 | 4 | 3 | 5 | 2 | 1 | 1 | 1 | 14 | 0 | 0 |
-| **Film** | **262** | **48.5** | **67** | **39** | **40** | **10** | **3** | **7** | **9** | **80** | **3** | **4** |
+| **Film** | **262** | **48.4** | **67** | **39** | **40** | **10** | **3** | **7** | **9** | **80** | **3** | **4** |
 
 ## Cold open and Part One: The Two Crossovers (L1–35)
 
@@ -100,8 +100,8 @@ See `theme/palette_heat.json` (50 colours). Terra ramp: #33261F, #49231B, #67261
 
 | Shot | Line | Cue | s | Track | Look | Description | Camera | Refs | Data |
 |---|---|---|---|---|---|---|---|---|---|
-| P1-001 | pre | (card) | 9 | CODE-TYPE | TYPE | Wells 1902 card in the Archive voice (Newsreader italic), ellipsis per decisions. A barely visible dawn line on the bottom edge: the first frame of the sunrise. | lock | DOG7, DOG13 | — |
-| P1-001a | pre | (burst) | 6 | MONTAGE | X | BURST: FLASH-FORWARD. After the Wells card, 18 circles from later in the film cut every 6–8 frames on percussive hits, each scaled and centred so the circle never moves: NASA limb, the coin face, the network sphere, the DOG11 Earth card, a cell, an iris, a wafer, the Moon, a reactor port, a solar furnace, a petri dish, a radio dish, a turbine hub, the coin edge. Ends on black. | lock | DOG11, ROS8, MIA10, SAS4 | NASA + film renders |
+| P1-001 | pre | (card) | 7 | CODE-TYPE | TYPE | Wells 1902 over the Earth's limb at first light (three.js Earth, sun just behind the limb). Inter Tight Light, no quotation marks. The full passage first; then all of it fades except "All this world is heavy with the promise of greater things", which drifts to centre and grows a little; "H. G. Wells, 1902" larger beneath. Rendered v02. | drift | DOG7, DOG13, SAS1 | NASA Blue/Black Marble |
+| P1-001a | pre | (burst) | 2 | MONTAGE | X | BURST: FLASH-FORWARD. After the Wells card, about 10 circles from later in the film cut every 5 frames (2 s total, narration starts straight after) on percussive hits, each scaled and centred so the circle never moves: NASA limb, the coin face, the network sphere, the DOG11 Earth card, a cell, an iris, a wafer, the Moon, a reactor port, a solar furnace, a petri dish, a radio dish, a turbine hub, the coin edge. Ends on black. | lock | DOG11, ROS8, MIA10, SAS4 | NASA + film renders |
 | P1-002 | L1 | Within about two years | 10 | CODE-3D | A | Earth night side from low orbit, NASA Black Marble lights tracing coastlines, thin blue limb. Terminator still off frame right. ROUTE: three.js globe from NASA Black Marble + Blue Marble textures; camera and terminator fully controlled. | drift R | SAS1, SAS5 | NASA Black Marble |
 | P1-003 | L1 | more of the world's thinking work | 11 | CODE-ABSTRACT | C | The network forms out of black in bursts: multi-ink neuron clusters, lines that grow, die and re-route; searches flood hop by hop and snap into bold paths; stepped camera (v04 rendered). | push 2% | ROS11, ROS3, ROS10 | — |
 | P1-003a | L1 | more of its physical work as well | 9 | GEN-STILL | B | A glass-and-aluminium gripper suspended in a black void, one hard key from screen right (ref TCR13 lit dark). | push | TCR13, TCR5 | — |

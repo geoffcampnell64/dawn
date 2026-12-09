@@ -51,22 +51,21 @@ rows = list(csv.DictReader(open(ROOT / 'shots/film_shots.csv')))
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'dawn_v01.kdenlive'
 # ---------- voiceover: place recorded lines, then time each shot to where its cue is spoken ----------
 import subprocess
-GAP = 1.0  # seconds of air between script lines
+PRE = {'L15': 1.3, 'L17': 0.7}  # deliberate beats: silence before the title, and before the Part card
+GAP = 0.4  # seconds of air between script lines (little dead air; holds only where a picture needs it)
 vo = json.load(open(ROOT / 'vo/P1/lines.json')) if (ROOT / 'vo/P1/lines.json').exists() else {'lines': []}
 script = {m.group(1): m.group(2) for m in (re.match(r'^(L\d+):\s*(.*)', l.strip()) for l in open(ROOT / 'script/parts/00_cold_open_and_part1.txt')) if m}
 dur = lambda f: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)]).decode())
-lead = sum(int(r['est_sec']) for r in rows if r['part'] == 'P1' and r['script_line'] == 'pre')  # Wells card + burst before the first word
+lead = sum(float(r['est_sec']) for r in rows if r['part'] == 'P1' and r['script_line'] == 'pre')  # Wells card + burst before the first word
 # Minimum holds: an important picture gets the time it needs. When its words are shorter than its hold, silence is
 # added at the next natural pause in the voiceover (a breath between sentences, found with silencedetect), never mid-word.
 def min_hold(r):
+    # every shot moves, so short holds are fine; silence is added only where a picture must be read or felt
     d = r['description']
-    if r['shot_id'] in ('P1-002',): return 7.0                 # the film's opening image
-    if 'PERSON MOMENT' in d: return 12.0
-    if r['track'] == 'CODE-3D': return 8.0                    # the coin is slow motion
-    if 'HERO' in d: return 10.0
-    if r['track'] == 'ARCHIVE' or d.startswith('TITLE'): return 8.0
-    if r['track'] == 'CODE-TYPE': return 5.0
-    return 4.0
+    if r['shot_id'] in ('P1-002',): return 2.5                 # the first narrated image (voice starts straight after the burst)
+    if 'PERSON MOMENT' in d: return 6.0
+    if r['track'] in ('CODE-TYPE', 'ARCHIVE'): return 2.5       # a card needs reading time
+    return 2.0
 def pauses(f):
     out = subprocess.run(['ffmpeg', '-i', str(f), '-af', 'silencedetect=noise=-38dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr
     ends = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', out)]
@@ -84,11 +83,26 @@ def film_time(k, rel):
     """time on the film of a moment `rel` seconds into line k, with every inserted silence so far"""
     t = float(lead)
     for j in range(k):
-        t += LINES[j]['dur'] + GAP + sum(LINES[j]['ins'].values())
+        t += LINES[j]['dur'] + GAP + sum(LINES[j]['ins'].values()) + PRE.get(LINES[j + 1]['id'], 0)
     return t + rel + sum(e for pos, e in LINES[k]['ins'].items() if pos <= rel)
+WORDS = json.load(open(ROOT / 'vo/P1/words.json')) if (ROOT / 'vo/P1/words.json').exists() else {}
+norm = lambda w: re.sub(r"[^a-z0-9]", '', w.lower())
+def cue_words(r, est):
+    # the cue's first words found in the recorded line (local Whisper timings); start just before the first word
+    ws = WORDS.get(r['script_line']); toks = [norm(w) for w in r['vo_cue'].split() if norm(w)][:4]
+    if not ws or not toks: return None
+    lw = [norm(w[0]) for w in ws]; best = None
+    for k in range(len(lw)):
+        sc = sum(1 for a, b in zip(lw[k:k + len(toks)], toks) if a == b)
+        if sc >= min(2, len(toks)) and (best is None or (sc, -abs(ws[k][1] - est)) > (best[0], -abs(ws[best[1]][1] - est))):
+            best = (sc, k)
+    return None if best is None else max(0.0, ws[best[1]][1] - 0.12)
 def cue_rel(r):
     L = LINES[LIX[r['script_line']]]; text = script[r['script_line']].lower(); cue = re.sub(r'[“”"…]', '', r['vo_cue']).lower().strip()
     i = text.find(cue[:40]); rel = L['dur'] * i / max(1, len(text)) if i > 0 else 0.0
+    if i > 0:
+        w = cue_words(r, rel)
+        if w is not None: return w
     # snap to the pause just before the cue, so a cut lands on a breath rather than mid-word
     prior = [p for p in L['pauses'] if p <= rel + 0.4]
     return max(prior) if (prior and i > 0 and rel - max(prior) < 2.5) else rel
@@ -130,6 +144,12 @@ if vo['lines']:  # one continuous draft track: each line cut at its breaths, eac
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *parts, '-filter_complex', ';'.join(filt) + ';' + mix, '-ar', '48000', '-ac', '2', str(ROOT / 'vo/P1/P1_vo_draft.flac')], check=True)
     print('holds added:', holds)
     json.dump(vo, open(ROOT / 'vo/P1/lines.json', 'w'), indent=1)
+# latest video render per shot (renders/P1/<id>_vNN.mp4 or renders/<id>/<id>_*_vNN.mp4), placed on V1 instead of its slate
+RENDERS = {}
+for f in sorted(R.glob('P*/*.mp4')):
+    m = re.match(r'(P\d-\d{3}[a-z]?)_(?:.*_)?v(\d+)\.mp4$', f.name)
+    if m and (m.group(1) not in RENDERS or int(m.group(2)) >= RENDERS[m.group(1)][1]): RENDERS[m.group(1)] = (f, int(m.group(2)))
+nframes = lambda f: int(subprocess.check_output(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(f)]).decode().strip().strip(','))
 kinds = {}
 for r in rows:
     kinds[r['shot_id']] = slate(r, SL / f"{r['shot_id']}.jpg")
@@ -145,6 +165,26 @@ for i, r in enumerate(rows):
         part = r['part']; guides.append({'comment': PARTS[part], 'pos': acc, 'type': 0})
     rel = f"slates/{r['shot_id']}.jpg"; f = E / rel; data = f.read_bytes()
     pid, kid = f'producer{100 + i}', str(100 + i)
+    if r['shot_id'] in RENDERS:
+        vf = RENDERS[r['shot_id']][0]; rn = nframes(vf); vrel = '../' + str(vf.relative_to(ROOT)); kinds[r['shot_id']] = 'video'
+        prods.append(f''' <chain id="{pid}" out="{tc(n - 1)}">
+  <property name="length">{max(n, rn)}</property>
+  <property name="eof">pause</property>
+  <property name="resource">{vrel}</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="seekable">1</property>
+  <property name="audio_index">-1</property>
+  <property name="video_index">0</property>
+  <property name="kdenlive:clipname">{r['shot_id']}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:id">{kid}</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:control_uuid">{{{uuid.uuid4()}}}</property>
+ </chain>
+''')
+        entries.append(f'  <entry in="00:00:00.000" out="{tc(n - 1)}" producer="{pid}">\n   <property name="kdenlive:id">{kid}</property>\n  </entry>\n')
+        bin_entries.append(f'  <entry in="00:00:00.000" out="{tc(n - 1)}" producer="{pid}"/>\n')
+        acc += n; continue
     p = ptpl.replace('id="producer1"', f'id="{pid}"')
     p = re.sub(r'out="[^"]*"', f'out="{tc(n - 1)}"', p, count=1)
     p = re.sub(r'(<property name="length">)[^<]*', rf'\g<1>{tc(n)}', p)
@@ -200,4 +240,4 @@ if vo['lines']:
     t = t.replace(' <playlist id="main_bin">', ' <playlist id="main_bin">', 1)
     t = re.sub(r'(<playlist id="main_bin">.*?)(\n </playlist>)', lambda m: m.group(1) + f'\n  <entry in="00:00:00.000" out="{tc(an - 1)}" producer="chain9000"/>' + m.group(2), t, count=1, flags=re.S)
 (E / OUT).write_text(t, encoding='utf-8')
-print(OUT, len(rows), 'shots', f'{acc / FPS / 60:.1f} min', sum(1 for k in kinds.values() if k == 'render'), 'with renders', len(guides), 'guides')
+print(OUT, len(rows), 'shots', f'{acc / FPS / 60:.1f} min', sum(1 for k in kinds.values() if k == 'video'), 'video renders', sum(1 for k in kinds.values() if k == 'render'), 'render stills', len(guides), 'guides')

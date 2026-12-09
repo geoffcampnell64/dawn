@@ -7,38 +7,31 @@
    "line": "L1",
    "file": "L01.mp3",
    "credits": 412,
-   "start": 19.155,
+   "start": 9.0,
    "dur": 21.708,
-   "holds": {
-    "0.00": 4.15,
-    "17.82": 6.46
-   }
+   "holds": {}
   },
   {
    "line": "L3",
    "file": "L03.mp3",
    "credits": 261,
-   "start": 51.436,
+   "start": 31.108,
    "dur": 15.804,
-   "holds": {
-    "0.00": 3.11
-   }
+   "holds": {}
   },
   {
    "line": "L5",
    "file": "L05.mp3",
    "credits": 480,
-   "start": 69.983,
+   "start": 47.312,
    "dur": 29.388,
-   "holds": {
-    "0.00": 1.74
-   }
+   "holds": {}
   },
   {
    "line": "L7",
    "file": "L07.mp3",
    "credits": 384,
-   "start": 100.371,
+   "start": 77.1,
    "dur": 24.111,
    "holds": {}
   },
@@ -46,7 +39,7 @@
    "line": "L9",
    "file": "L09.mp3",
    "credits": 368,
-   "start": 125.482,
+   "start": 101.611,
    "dur": 22.047,
    "holds": {}
   },
@@ -54,17 +47,15 @@
    "line": "L11",
    "file": "L11.mp3",
    "credits": 352,
-   "start": 148.529,
+   "start": 124.058,
    "dur": 21.786,
-   "holds": {
-    "18.13": 0.41
-   }
+   "holds": {}
   },
   {
    "line": "L13",
    "file": "L13.mp3",
    "credits": 509,
-   "start": 171.726,
+   "start": 146.244,
    "dur": 29.727,
    "holds": {}
   },
@@ -72,7 +63,7 @@
    "line": "L15",
    "file": "L15.mp3",
    "credits": 38,
-   "start": 202.453,
+   "start": 177.671,
    "dur": 2.586,
    "holds": {}
   },
@@ -80,17 +71,15 @@
    "line": "L17",
    "file": "L17.mp3",
    "credits": 29,
-   "start": 210.453,
+   "start": 181.358,
    "dur": 2.586,
-   "holds": {
-    "0.00": 4.41
-   }
+   "holds": {}
   },
   {
    "line": "L19",
    "file": "L19.mp3",
    "credits": 379,
-   "start": 214.039,
+   "start": 184.344,
    "dur": 22.204,
    "holds": {}
   },
@@ -98,7 +87,7 @@
    "line": "L21",
    "file": "L21.mp3",
    "credits": 450,
-   "start": 237.243,
+   "start": 206.948,
    "dur": 25.391,
    "holds": {}
   },
@@ -106,28 +95,23 @@
    "line": "L23",
    "file": "L23.mp3",
    "credits": 295,
-   "start": 263.634,
+   "start": 232.739,
    "dur": 17.241,
-   "holds": {
-    "6.66": 1.08
-   }
+   "holds": {}
   },
   {
    "line": "L25",
    "file": "L25.mp3",
    "credits": 563,
-   "start": 282.951,
+   "start": 250.38,
    "dur": 33.489,
-   "holds": {
-    "5.09": 0.11,
-    "9.91": 1.11
-   }
+   "holds": {}
   },
   {
    "line": "L27",
    "file": "L27.mp3",
    "credits": 460,
-   "start": 318.656,
+   "start": 284.269,
    "dur": 26.358,
    "holds": {}
   },
@@ -135,7 +119,7 @@
    "line": "L29",
    "file": "L29.mp3",
    "credits": 584,
-   "start": 346.014,
+   "start": 311.026,
    "dur": 34.351,
    "holds": {}
   },
@@ -143,7 +127,7 @@
    "line": "L31",
    "file": "L31.mp3",
    "credits": 467,
-   "start": 381.365,
+   "start": 345.777,
    "dur": 26.201,
    "holds": {}
   },
@@ -151,22 +135,17 @@
    "line": "L33",
    "file": "L33.mp3",
    "credits": 298,
-   "start": 409.152,
+   "start": 372.378,
    "dur": 17.633,
-   "holds": {
-    "0.00": 0.59
-   }
+   "holds": {}
   },
   {
    "line": "L35",
    "file": "L35.mp3",
    "credits": 379,
-   "start": 427.784,
+   "start": 390.411,
    "dur": 20.846,
-   "holds": {
-    "11.79": 0.18,
-    "15.06": 0.73
-   }
+   "holds": {}
   }
  ]
 }
