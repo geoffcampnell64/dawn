@@ -16,7 +16,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 // a star on Earth, life itself, industry -> the Sun; then the Earth and dawn (the title move).
 export const ORDER = ['coin_face', 'netsphere', 'steel_ladle', 'tokamak', 'reactor', 'radio_dish', 'moon',
   'petri', 'wafer', 'lens', 'cells', 'iris_gold', 'sun'];
-const HOLDS = [18, 16, 14, 12, 10, 9, 8, 7, 6, 6, 5, 5, 5];               // flatter ramp: less at the start, more at the end
+const HOLDS = [18, 16, 14, 12, 10, 9, 8, 7, 6, 5, 4, 4, 3];                // flatter at the start, a touch more acceleration at the end
 export const BURST_FRAMES = HOLDS.reduce((a, b) => a + b, 0);
 type Circ = {file: string; w: number; h: number; cx: number; cy: number; r: number; onBlack?: boolean; d?: number};
 const CIRC = circles as Record<string, Circ>;

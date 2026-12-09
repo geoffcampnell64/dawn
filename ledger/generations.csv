@@ -73,3 +73,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_cells,~$0.04,y
 2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_iris_gold,~$0.04,y
 2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_tokamak,~$0.04,y
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_sun,~$0.04,n
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_sun_v2,~$0.04,y

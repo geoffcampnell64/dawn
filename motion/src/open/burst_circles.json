@@ -65,13 +65,12 @@
   "onBlack": true
  },
  "sun": {
-  "file": "burst/full_sun.jpg",
+  "file": "burst/x_sun.jpg",
   "w": 1920,
-  "h": 1920,
-  "cx": 959.25,
-  "cy": 957.75,
-  "r": 747.3499755859375,
-  "onBlack": true
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "reactor": {
   "file": "burst/x_reactor.jpg",
