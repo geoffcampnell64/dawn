@@ -1,0 +1,9 @@
+iris_gold.jpg | 'Human iris' by Latente 囧 www.latente.it | by-sa 2.0 | https://www.flickr.com/photos/33423611@N00/8362155143
+cells.jpg | 'BPAE cells' by CodonAUG | by 2.0 | https://www.flickr.com/photos/63450246@N03/6126222546
+wafer.jpg | 'Silicon Wafer' by Quics | by-sa 2.0 | https://www.flickr.com/photos/36338618@N02/32126624767
+radio_dish.jpg | 'CSIRO Parkes Radio Telescope' by amandabhslater | by-sa 2.0 | https://www.flickr.com/photos/15181848@N02/3448685200
+petri.jpg | 'Body site TSA petri dish incorrectly labeled 'slant'' by tayea1 | by 2.0 | https://www.flickr.com/photos/38805720@N08/6194204818
+lens.jpg | '2015/365/14 What The Lens Sees' by cogdogblog | cc0 1.0 | https://www.flickr.com/photos/37996646802@N01/16258611366
+lens2.jpg | 'Camera lens and aperture' by nayukim | by 2.0 | https://www.flickr.com/photos/41506934@N03/3969530649
+sun.jpg | NASA/SDO PIA26681 | public domain (NASA) | https://images.nasa.gov/details/PIA26681
+moon.jpg | NASA art002e009276 'Even Closer Now' (Artemis II, April 2026) | public domain (NASA) | https://images.nasa.gov/details/art002e009276
