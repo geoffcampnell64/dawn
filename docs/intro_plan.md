@@ -97,3 +97,13 @@ The touchstones are Jóhann Jóhannsson (*Arrival*), Max Richter and Ólafur Arn
 12. Intro preview render.
 
 The coin and music run in parallel once you've added the connector and the photos.
+
+## Render queue (9 Dec, evening)
+| Status | Shots |
+|---|---|
+| **Done** | P1-001 Wells v02 · P1-002 night Earth v02 · P1-003 control room v02 (HappyWan) · P1-010/011 METR · P1-015a deep network |
+| **In Blender on the PC** | P1-004 "the flick" + P1-004a "the hang" (`docs/blender_coin_shots_prompt.md`): test stills, then the full render |
+| **Code here, free** | the network on P1-003's screens · P1-005a working week (ember) · P1-007–009 the field · paper beats before P1-010 and P1-012 · P1-012 (A2b), P1-013 and P1-015 (ember + inks) · P1-016/017 network generations and ring · P1-014 layered 2.5D · P1-019 title (v03, Archivo, + motion and the hit) · P1-020 Part card · P1-001a burst (last) |
+| **Paid, about $1.25** | P1-003a quay ($0.155) · work montage ×5 ($0.78) · P1-006 hull ($0.155) · P1-018 data campus plate ($0.05) · P1-009a ($0–0.16) |
+| **After picture lock** | effects per shot (ElevenLabs), music (needs the full ElevenLabs connector) |
+| **Then** | edit v06 and the intro preview (P1-001 to P1-020) |
