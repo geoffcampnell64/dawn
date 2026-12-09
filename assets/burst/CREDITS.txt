@@ -11,3 +11,13 @@ reactor.jpg | 'HFIR Refueling: July 2015' by oakridgelabnews (Oak Ridge National
 cupola.jpg | NASA iss028e028791 'Earth Observation through Cupola Windows' | public domain (NASA) | https://images.nasa.gov/details/iss028e028791
 fusion_w7x.jpg | 'Primer plasma en Wendelstein 7-X' by Kanijoman | by 2.0 | https://www.flickr.com/photos/23925401@N06/23178521893
 steel_ladle.jpg | generated (Seedream 5.5 edit) from real steelworks references in refs/real/ | ours
+atlas (x_atlas.jpg) | 'The Large Hadron Collider/ATLAS at CERN' by Image Editor | by 2.0 | https://live.staticflickr.com/2326/2046228644_05507000b3.jpg (upscaled, Bria-extended)
+brain (x_brain.jpg) | 'MRI Scan' by National Institutes of Health (NIH) | pdm 1.0 | https://live.staticflickr.com/5538/30805878966_19824f12fd_b.jpg (upscaled, extended)
+turbine (x_turbine.jpg) | 'Wind Turbine Blades, Freeport, Texas' by Patrick Feller | by 2.0 | https://live.staticflickr.com/4066/4418467904_1063a72f91_b.jpg (upscaled, extended)
+nozzle (x_nozzle.jpg) | NASA KSC-20261117-PH-KLS02_0013 'Artemis III Crew Visit VAB' (RS-25 test article) | public domain (NASA) | https://images.nasa.gov/details/KSC-20261117-PH-KLS02_0013
+jwst (x_jwst.jpg) | NASA GSFC_20171208_Archive_e000368 'JWST's Golden Mirror Revealed' | public domain (NASA) | https://images.nasa.gov/details/GSFC_20171208_Archive_e000368
+quantum (x_quantum.jpg) | generated (Seedream 5.5 edit) from '50 qbit quantum computer' by epredator (by 2.0) as reference | ours
+solar (x_solar.jpg) | generated (Seedream 5.5 edit) from Crescent Dunes photos by dsearls (by 2.0) as reference | ours
+tower (x_tower.jpg) | generated (Seedream 5.5 edit) from 'Cooling tower' by Pavel Tcholakov and 'Powerplant IM Cooling Tower' by Lennart Tange (by 2.0) as reference | ours
+actuator (x_actuator.jpg) | generated (Seedream 5.5 text-to-image) | ours
+fibre (x_fibre.jpg) | generated (Seedream 5.5 text-to-image) | ours

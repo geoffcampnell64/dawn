@@ -145,5 +145,85 @@
   "cx": 960,
   "cy": 540,
   "r": 360
+ },
+ "atlas": {
+  "file": "burst/x_atlas.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
+ },
+ "brain": {
+  "file": "burst/x_brain.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
+ },
+ "turbine": {
+  "file": "burst/x_turbine.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
+ },
+ "nozzle": {
+  "file": "burst/x_nozzle.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
+ },
+ "jwst": {
+  "file": "burst/x_jwst.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
+ },
+ "quantum": {
+  "file": "burst/x_quantum.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
+ },
+ "solar": {
+  "file": "burst/x_solar.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 955,
+  "cy": 595,
+  "r": 322
+ },
+ "tower": {
+  "file": "burst/x_tower.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
+ },
+ "actuator": {
+  "file": "burst/x_actuator.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
+ },
+ "fibre": {
+  "file": "burst/x_fibre.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  }
 }

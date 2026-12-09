@@ -80,3 +80,21 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,OPEN,elevenlabs,music_v1,OPEN_score_v2,,pending
 2026-12-09,OPEN,elevenlabs,sound-generation,burst_tick_v1,17,pending
 2026-12-09,OPEN,elevenlabs,sound-generation,burst_tick_v2,17,pending
+2026-12-09,P1-001a,fal,fal-ai/seedvr/upscale/image,up_atlas,~$0.004,test
+2026-12-09,P1-001a,fal,fal-ai/seedvr/upscale/image,up_brain,~$0.004,test
+2026-12-09,P1-001a,fal,fal-ai/seedvr/upscale/image,up_turbine,~$0.004,test
+2026-12-09,P1-001a,fal,bytedance/seedream/v5.5/edit,burst_quantum_v1,~$0.03,test
+2026-12-09,P1-001a,fal,bytedance/seedream/v5.5/edit,burst_solar_v1,~$0.03,test
+2026-12-09,P1-001a,fal,bytedance/seedream/v5.5/edit,burst_tower_v1,~$0.03,test
+2026-12-09,P1-001a,fal,bytedance/seedream/v5.5/text-to-image,burst_actuator_v1,~$0.03,test
+2026-12-09,P1-001a,fal,bytedance/seedream/v5.5/text-to-image,burst_fibre_v1,~$0.03,test
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_atlas,~$0.04,test
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_brain,~$0.04,test
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_turbine,~$0.04,test
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_nozzle,~$0.04,test
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_jwst,~$0.04,test
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_solar,~$0.04,test
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_tower,~$0.04,test
+2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_actuator,~$0.04,test
+2026-12-09,P1-001a,fal,seedvr+seedream5.5+bria-expand,burst v2 (3 up, 5 gen, 8 expand),0.48 USD,y,new burst shots
+2026-12-09,OPEN,elevenlabs,music_v1,OPEN_score_v3,,y,retimed to 23-shot burst

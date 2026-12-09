@@ -12,11 +12,11 @@ import {easeInOut, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import circles from './burst_circles.json';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-// Geoff's order (9 Dec, by distinctiveness: long holds first, quick flashes last): the coin face -> the network sphere -> molten steel, first plasma, the reactor, the dish, the Moon -> petri, wafer, lens, cells, the iris -> the Sun. Was: the mind -> seeing, the eye, listening, life made, power, reach, the chip,
+// Order (9 Dec v2, Geoff: add exotic high tech; most exotic gets the long early holds, familiar images flash last): coin -> network sphere -> tokamak, ATLAS, quantum, rocket nozzle, reactor, steel, solar tower, Webb -> dish, turbine, cooling tower, actuator, brain, wafer, fibre -> Moon, petri, cells, lens, iris -> the Sun.
 // a star on Earth, life itself, industry -> the Sun; then the Earth and dawn (the title move).
-export const ORDER = ['coin_face', 'netsphere', 'steel_ladle', 'tokamak', 'reactor', 'radio_dish', 'moon',
-  'petri', 'wafer', 'lens', 'cells', 'iris_gold', 'sun'];
-const HOLDS = [12, 11, 10, 9, 8, 7, 6, 5, 4, 4, 3, 3, 3];                 // 85 frames: from "well" through the line and most of the 2 s pause
+export const ORDER = ['coin_face', 'netsphere', 'tokamak', 'atlas', 'quantum', 'nozzle', 'reactor', 'steel_ladle', 'solar',
+  'jwst', 'radio_dish', 'turbine', 'tower', 'actuator', 'brain', 'wafer', 'fibre', 'moon', 'petri', 'cells', 'lens', 'iris_gold', 'sun'];
+export const HOLDS = [10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 3];   // 113 frames (4.7 s): 23 shots, exotic tech first, quick flashes last
 export const BURST_FRAMES = HOLDS.reduce((a, b) => a + b, 0);
 type Circ = {file: string; w: number; h: number; cx: number; cy: number; r: number; onBlack?: boolean; d?: number};
 const CIRC = circles as Record<string, Circ>;

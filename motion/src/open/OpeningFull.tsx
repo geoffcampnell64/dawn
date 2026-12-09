@@ -16,9 +16,8 @@ import {Burst, TitleMove, BURST_FRAMES} from './OpenBurst';
 const sec = (s: number) => Math.round(s * FPS);
 export const L1 = 9.0;                                         // the narration starts under the Wells line (it steps on it ~1.5 s)
 const CUT = {think: 1.80, port: 4.0, phys: 7.71, paper: 11.42, coin: 15.10, burst: 19.40, lineEnd: 21.44};
-const PAUSE = 2.0;
 export const BURST_AT = L1 + CUT.burst, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
-export const L15_AT = L1 + CUT.lineEnd + PAUSE;                // the title is spoken after exactly 2 s of no speech
+export const L15_AT = TITLE_AT + 0.5;                          // the title is spoken 0.5 s into the Earth (after ~3.2 s of no speech)
 export const L17_AT = L15_AT + 5.6, END = L17_AT + 2.6 + 1.0;     // the title holds ~3.5 s after it is spoken
 const XF = 1.2;                                                // title -> Part One: the heat bloom starts this long before L17
 export const OPENING_FRAMES = sec(END);
