@@ -9,7 +9,7 @@ Render the cold open's two coin shots in Blender 5.3. Everything is set up in `t
 | Shot | Frames (24 fps) | What it is |
 |---|---|---|
 | `P1-004` "The flick" | 175 (7.3 s, 0.5 s handles) | low angle, 100 mm, f/2.8; the coin rises into frame spinning end over end in slow motion; heads squares up to the lens at frame 137 |
-| `P1-004a` "The hang, into the sphere" | 92 (3.8 s) | a new angle, level, three-quarter from the left, 150 mm, f/2.0; the coin hangs and slows; heads faces us at frame 56, then the camera pushes in until the sphere fills the frame (frame 80 on); that last frame is the first circle of the burst |
+| `P1-004a` "The hang, into the sphere" | 92 (3.8 s) | a new angle, level, three-quarter from the left, 150 mm, f/2.0; the coin hangs and slows; heads faces us at frame 56, then the camera swings round to face the coin straight on, ending with the full coin face centred, upright and about 600 px across (frame 84 on); that last frame is the first circle of the burst |
 
 1. `git pull --rebase`.
 2. **Test stills first** (half size, 32 samples, three frames each):

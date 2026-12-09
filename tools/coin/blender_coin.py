@@ -304,7 +304,8 @@ SHOTS = {
     'P1-004a': dict(frames=92, lens=150, fstop=4.0, cam=(-0.344, -0.516, 0.021), aim=(0, 0, 0.0), push=0.02, exposure=-0.7,
                     theta=[(0.0, 90 - 146, 85), (2.30, 90, 30), (3.80, 92, 1)],
                     z=[(0.0, 0.0015), (3.8, 0.0020)], wob=3,
-                    into=(2.30, 3.45, 0.10)),      # push into the sphere: start, end (shot s), final camera distance (m)
+                    face=(2.30, 3.45, 0.507)),     # swing round to face the coin straight on: start, end (shot s), final distance (m)
+                                                   # 0.507 m at 150 mm -> the coin is about 600 px across, centred and upright
 }
 def hermite(keys, t):
     """Smooth curve through (time, value, slope-per-second) keys; slopes taken from the keys (cubic Hermite)."""
@@ -333,15 +334,14 @@ if MODE in SHOTS:
         coin.keyframe_insert('rotation_euler'); coin.keyframe_insert('location')
         k = 1 - S['push'] * (t / ((S['frames'] - 1) / 24))                               # a slow push in
         base = aim + (c0 - aim) * k; tgt = aim.copy()
-        if 'into' in S and t > S['into'][0]:
-            # the sphere's centre on the heads face (design coords 0.677, 0.273 -> local mm), carried by the coin's pose
-            rf = R - RIM_W + 0.05 * mm; span = 2 * rf / FIELD['heads']
-            orb = Vector(((0.677 - 0.5) * span, (0.5 - 0.273) * span, T / 2 + ORB_TOP * RELIEF * 0.6))
-            orb_w = Euler((math.radians(th), 0, math.radians(wob)), 'XYZ').to_matrix() @ orb + coin.location
-            u = min(1, (t - S['into'][0]) / (S['into'][1] - S['into'][0])); u = u * u * (3 - 2 * u)
-            tgt = aim.lerp(orb_w, u); d0 = (base - aim).length
-            base = tgt + (base - aim).normalized() * (d0 + (S['into'][2] - d0) * u)
-            cam_data.dof.focus_object = None; cam_data.dof.focus_distance = (base - tgt).length
+        if 'face' in S and t > S['face'][0]:
+            # swing round to look straight at the heads face: the camera ends on the face's normal, the coin centred and upright.
+            # That last frame (the full coin face) is the first circle of the burst (P1-001a).
+            nrm = Euler((math.radians(th), 0, math.radians(wob)), 'XYZ').to_matrix() @ Vector((0, 0, 1))
+            u = min(1, (t - S['face'][0]) / (S['face'][1] - S['face'][0])); u = u * u * (3 - 2 * u)
+            end = coin.location + nrm * S['face'][2]
+            tgt = aim.lerp(coin.location.copy(), u); base = base.lerp(end, u)
+            cam_data.dof.focus_object = None; cam_data.dof.focus_distance = (base - coin.location).length
             cam_data.dof.keyframe_insert('focus_distance')
         cam.location = base; look(cam, tgt)
         cam.keyframe_insert('location'); cam.keyframe_insert('rotation_euler')
