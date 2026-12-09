@@ -19,6 +19,7 @@ import {Cubes} from './cubes/Cubes';
 import {Parallax} from './parallax/Parallax';
 import {Earth} from './earth/Earth';
 import {Wells} from './type/Wells';
+import {FontCompare} from './type/FontCompare';
 import {MachineTwiceAsFast, MachineResearchShare} from './charts/NodeCharts';
 import {SimGrid} from './charts/SimGrid';
 import {MachineStyles} from './charts/MachineStyles';
@@ -53,6 +54,7 @@ export const Root: React.FC = () => (
     <Composition id="STYLE-machine" component={MachineStyles} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: "a" as const}} />
     <Composition id="STYLE-machineA" component={MachineStylesA} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: "a1" as const}} />
     <Composition id="P1-003-plate" component={Parallax} durationInFrames={5 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/P1-003_v1.jpg", depth: "parallax/P1-003_v1_depth.png", push: 0.05, drift: [0.02, 0.0] as [number, number], fogY: 0.42, fogH: 0.08, fog: 0.25, grade: 0, aspect: 16 / 9}} />
+    <Composition id="FONT-compare" component={FontCompare} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{font: "inter" as const, card: "title" as const}} />
     <Composition id="P1-002" component={Earth} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{lat: 28, lon: 22, alt: 0.32, pitch: 38, heading: 10, decl: -20, sunLon: 150, dLon: 4, grade: 0.15}} />
     <Composition id="EARTH-test" component={Earth} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{lat: 10, lon: 40, alt: 2.2, pitch: 0, heading: 0, decl: -20, sunLon: 120, grade: 0}} />
     <Composition id="P1-014" component={Parallax} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/ARC-2008-ACD08-0272-007.jpg", depth: "parallax/ARC-2008-ACD08-0272-007_depth.png", push: 0.07, drift: [0.008, 0.0] as [number, number], fog: 0, grade: 0.55}} />
