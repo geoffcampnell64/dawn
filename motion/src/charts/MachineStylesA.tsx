@@ -8,6 +8,7 @@ import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {H, W} from '../lib/theme';
 import {K, Svg, Tag, Title} from './ChartKit';
+import {INKS} from '../abstract/Neural';
 
 const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 type C3 = number[];
@@ -91,9 +92,46 @@ const drawA2 = (ctx: CanvasRenderingContext2D) => {
   web(XA, 1, 5, 0.35); web(XB, 2, 12, 0.5);
 };
 
-export const MachineStylesA: React.FC<{v?: 'a1' | 'a2' | 'a3'}> = ({v = 'a1'}) => {
+
+// a2b: A2's structure (Spherism web + orbit arcs) with the minds' stark flat inks (INKS from the MINDS render): each cluster
+// mixes inks around a dominant one, hairline links in node colour, no glow; a bold relay path hops between clusters.
+const drawA2b = (ctx: CanvasRenderingContext2D) => {
+  ctx.lineWidth = 1;
+  for (let k = 0; k < 4; k++) { ctx.strokeStyle = `rgba(228,231,232,${0.08 - k * 0.014})`; ctx.beginPath(); ctx.ellipse(W / 2 + 60, BASE - U, 520 + k * 140, 330 + k * 70, -0.18 + k * 0.1, 0, 7); ctx.stroke(); }
+  const web = (x0: number, units: number, seed: number) => {
+    const r = rng(seed), top = BASE - units * U, inside = (x: number, y: number) => x >= x0 && x <= x0 + BW && y >= top && y <= BASE;
+    const nC = Math.round(8 * units), centres: {x: number; y: number}[] = [];
+    // sparse pale base web filling the bar
+    const base: number[][] = []; for (let i = 0; i < 260 * units; i++) base.push([x0 + r() * BW, top + r() * (BASE - top)]);
+    ctx.strokeStyle = 'rgba(244,244,240,0.10)'; ctx.lineWidth = 0.5;
+    base.forEach((p, i) => { const q = base[(i * 13 + 5) % base.length]; if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 50) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } });
+    base.forEach((p) => dot(ctx, p[0], p[1], 0.8, hex('#F4F4F0'), 0.55));
+    for (let c = 0; c < nC; c++) {
+      const cx = x0 + 20 + ((c % 3) + r()) * (BW - 40) / 3, cy = top + 25 + ((Math.floor(c / 3) + r()) / Math.ceil(nC / 3)) * (BASE - top - 50); centres.push({x: cx, y: cy});
+      const dom = Math.floor(r() * INKS.length), pts: {x: number; y: number; col: string}[] = [], R = 34 + r() * 30;
+      for (let i = 0; i < 90 + r() * 90; i++) {
+        const a = r() * 6.28, d = Math.pow(r(), 0.8) * R, x = cx + Math.cos(a) * d * 1.2, y = cy + Math.sin(a) * d;
+        if (!inside(x, y)) continue; pts.push({x, y, col: INKS[r() < 0.55 ? dom : Math.floor(r() * INKS.length)]});
+      }
+      ctx.lineWidth = 0.6;
+      pts.forEach((p) => { const near = pts.map((q) => [q, (q.x - p.x) ** 2 + (q.y - p.y) ** 2] as const).sort((a, b) => a[1] - b[1]).slice(1, 3);
+        for (const [q] of near) { ctx.strokeStyle = p.col; ctx.globalAlpha = 0.4; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } });
+      ctx.globalAlpha = 1;
+      pts.forEach((p) => { ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 0.9 + r() * 1.8, 0, 7); ctx.fill(); });
+    }
+    // hairline links between clusters, and one bold relay path hopping cluster to cluster
+    ctx.lineWidth = 0.6; ctx.globalAlpha = 0.35;
+    centres.forEach((a, i) => { const b = centres[(i + 2) % centres.length]; ctx.strokeStyle = INKS[i % INKS.length]; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); });
+    ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.strokeStyle = INKS[seed % INKS.length]; ctx.beginPath();
+    centres.slice(0, Math.min(4, centres.length)).sort((a, b) => b.y - a.y).forEach((c, i) => (i ? ctx.lineTo(c.x, c.y) : ctx.moveTo(c.x, c.y))); ctx.stroke();
+    centres.slice(0, 4).forEach((c) => { ctx.fillStyle = ctx.strokeStyle as string; ctx.fillRect(c.x - 4, c.y - 4, 8, 8); });
+  };
+  web(XA, 1, 5); web(XB, 2, 12);
+};
+
+export const MachineStylesA: React.FC<{v?: 'a1' | 'a2' | 'a2b' | 'a3'}> = ({v = 'a1'}) => {
   const ref = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ({a1: drawA1, a2: drawA2, a3: drawA3})[v](ctx); }, [v]);
+  useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ({a1: drawA1, a2: drawA2, a2b: drawA2b, a3: drawA3})[v](ctx); }, [v]);
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
