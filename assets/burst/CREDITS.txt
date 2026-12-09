@@ -7,3 +7,5 @@ lens.jpg | '2015/365/14 What The Lens Sees' by cogdogblog | cc0 1.0 | https://ww
 lens2.jpg | 'Camera lens and aperture' by nayukim | by 2.0 | https://www.flickr.com/photos/41506934@N03/3969530649
 sun.jpg | NASA/SDO PIA26681 | public domain (NASA) | https://images.nasa.gov/details/PIA26681
 moon.jpg | NASA art002e009276 'Even Closer Now' (Artemis II, April 2026) | public domain (NASA) | https://images.nasa.gov/details/art002e009276
+reactor.jpg | 'HFIR Refueling: July 2015' by oakridgelabnews (Oak Ridge National Laboratory) | by 2.0 | https://www.flickr.com/photos/37940997@N05/19783046450
+cupola.jpg | NASA iss028e028791 'Earth Observation through Cupola Windows' | public domain (NASA) | https://images.nasa.gov/details/iss028e028791
