@@ -21,7 +21,7 @@ Modes:
 """
 import math, os, sys
 import bpy, bmesh
-from mathutils import Vector
+from mathutils import Vector, Euler
 
 # ---------- settings ----------
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -277,12 +277,14 @@ SHOTS = {
     'P1-004': dict(frames=175, lens=100, fstop=2.8, cam=(0.035, -0.30, -0.045), aim=(0, 0, 0.004), push=0.03,
                    theta=[(0.0, 90 - 840.75, 180), (5.70, 90, 115), (7.25, 265, 105)],
                    z=[(0.0, -0.030), (4.5, -0.002), (7.29, 0.004)], wob=6),
-    # P1-004a THE HANG: slot 27.6-32.1 s. A new angle: level, three-quarter from screen left, 150 mm, f/2.0.
-    # The coin hangs at its apex; time slows further. Heads turns to face us on "goes well" (29.40 s = shot time 2.30 s),
-    # then it keeps slowing until it is edge-on (theta 180) with one bright line of light on the reeded rim. It never lands.
-    'P1-004a': dict(frames=132, lens=150, fstop=2.0, cam=(-0.20, -0.30, 0.012), aim=(0, 0, 0.0), push=0.02,
-                    theta=[(0.0, 90 - 146, 85), (2.30, 90, 42), (5.46, 172, 5)],
-                    z=[(0.0, 0.0015), (5.5, 0.0025)], wob=3),
+    # P1-004a THE HANG -> INTO THE SPHERE (revised 9 Dec): slot from "This film is about" to the burst. A new angle: level,
+    # three-quarter from screen left, 150 mm, f/2.0. The coin hangs; heads turns to face us on "goes well" (shot time 2.30 s),
+    # settles, and the camera pushes in until the sphere fills the frame (shot time 3.30 s). That last frame is the first
+    # circle of the burst (P1-001a), which carries on from it under "...and what it would take to get there."
+    'P1-004a': dict(frames=92, lens=150, fstop=2.0, cam=(-0.20, -0.30, 0.012), aim=(0, 0, 0.0), push=0.02,
+                    theta=[(0.0, 90 - 146, 85), (2.30, 90, 30), (3.80, 92, 1)],
+                    z=[(0.0, 0.0015), (3.8, 0.0020)], wob=3,
+                    into=(2.30, 3.30, 0.10)),      # push into the sphere: start, end (shot s), final camera distance (m)
 }
 def hermite(keys, t):
     """Smooth curve through (time, value, slope-per-second) keys; slopes taken from the keys (cubic Hermite)."""
@@ -308,7 +310,18 @@ if MODE in SHOTS:
         coin.rotation_euler = (math.radians(th), 0, math.radians(wob)); coin.location.z = lin(S['z'], t)
         coin.keyframe_insert('rotation_euler'); coin.keyframe_insert('location')
         k = 1 - S['push'] * (t / ((S['frames'] - 1) / 24))                               # a slow push in
-        cam.location = aim + (c0 - aim) * k; look(cam, aim)
+        base = aim + (c0 - aim) * k; tgt = aim.copy()
+        if 'into' in S and t > S['into'][0]:
+            # the sphere's centre on the heads face (design coords 0.677, 0.273 -> local mm), carried by the coin's pose
+            rf = R - RIM_W + 0.05 * mm; span = 2 * rf / FIELD['heads']
+            orb = Vector(((0.677 - 0.5) * span, (0.5 - 0.273) * span, T / 2 + ORB_TOP * RELIEF * 0.6))
+            orb_w = Euler((math.radians(th), 0, math.radians(wob)), 'XYZ').to_matrix() @ orb + coin.location
+            u = min(1, (t - S['into'][0]) / (S['into'][1] - S['into'][0])); u = u * u * (3 - 2 * u)
+            tgt = aim.lerp(orb_w, u); d0 = (base - aim).length
+            base = tgt + (base - aim).normalized() * (d0 + (S['into'][2] - d0) * u)
+            cam_data.dof.focus_object = None; cam_data.dof.focus_distance = (base - tgt).length
+            cam_data.dof.keyframe_insert('focus_distance')
+        cam.location = base; look(cam, tgt)
         cam.keyframe_insert('location'); cam.keyframe_insert('rotation_euler')
     def fcurves(ob):   # Blender 5: actions are layered; F-curves live in the channelbag of the object's slot
         ad = ob.animation_data
@@ -320,7 +333,7 @@ if MODE in SHOTS:
     out = os.path.join(ROOT, 'renders', 'coin', MODE); os.makedirs(out, exist_ok=True)
     if TEST:   # three stills at half size, 32 samples: start, the word beat, end -> assets/coin/checks/ (tracked)
         sc.render.resolution_percentage = 50; sc.cycles.samples = 32
-        beats = {'P1-004': [1, 137, 175], 'P1-004a': [1, 55, 132]}[MODE]
+        beats = {'P1-004': [1, 137, 175], 'P1-004a': [1, 56, 92]}[MODE]
         for f in beats:
             sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f'{MODE}_test_f{f:03d}.png'); bpy.ops.render.render(write_still=True)
         sys.exit(0) if bpy.app.background else None

@@ -130,3 +130,15 @@ Each circle is centred at the same size, so the cuts land like match cuts. It's 
 | 16 | the night Earth | our render (P1-002) |
 | 17 | **the coin: heads, straight on, the sphere catching light** (it plants the coin about 10 s before the flick; a different view from both coin shots) | the PC's check render |
 | 18 | the Earth's limb at first light | our render (P1-001) → black |
+
+## Revised opening (9 Dec, Geoff): quote, premise, burst, title, Part One card
+| Time | Words | Picture |
+|---|---|---|
+| 0-5 s | (none) | Wells over the limb (shortened to 5 s) |
+| 5-24 s | L1, the premise | night Earth, P1-003 control room, P1-003a palletising, P1-004 flick |
+| 22.7-25.4 s | "This film is about the version that goes well" | P1-004a: heads turns to us on "goes well", the camera pushes into the sphere |
+| 25.4-28.5 s | "…and what it would take to get there." | **the burst** grows out of the sphere: centred circles, slow then accelerating to 2 frames, sinking and growing, landing on the Earth as the limb |
+| 28.5-32 s | L15 "The Dawn of the Superintelligence Era." (the original take) | **title, option B:** one continuous move in our Earth, the sun rises behind the limb, the title in Archivo (styled like v03) |
+| 32-35 s | L17 "Part One. The Two Crossovers." | Part One card |
+| 35 s on | L3 "In an ordinary week…" (L13 then flows straight into L19) | as planned |
+No words change; only the order of recorded lines. The coin face leaves the burst (the burst now starts from the sphere and ends on the Earth).
