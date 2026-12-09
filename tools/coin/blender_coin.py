@@ -16,6 +16,7 @@ Modes:
   check : two orthographic, evenly lit frontal stills (heads, tails) to compare with the designs -> assets/coin/checks/check_*.png
   hero  : one dramatic still, raking key from screen right on black -> assets/coin/checks/hero.png
   flip  : (old test) slow-motion flip, 10 s
+  encode : --shot P1-004 -> assets/coin/shots/P1-004_v01.mp4 from renders/coin/P1-004/*.png (Blender's own encoder)
   P1-004 / P1-004a : the intro's two coin shots (see SHOTS). Add --test for three half-size stills -> assets/coin/checks/;
                      without --test the full sequence renders to renders/coin/<shot>/####.png (optionally --frames a-b)
 """
@@ -44,6 +45,24 @@ REEDS, REED_D = 160, 0.10 * mm              # milled edge
 FIELD = {'heads': 0.910, 'tails': 0.890}    # field radius as a fraction of the image half-width (from build_height.py)
 OUT = os.path.join(ROOT, 'assets', 'coin', 'checks'); os.makedirs(OUT, exist_ok=True)   # small stills, tracked in git
 FLIP = os.path.join(ROOT, 'renders', 'coin', 'flip')                                  # frames stay local
+
+if MODE == 'encode':
+    # PNG frames -> H.264 MP4 with Blender's built-in encoder (no separate ffmpeg needed). The frames are already graded:
+    # the view transform is set to Standard so nothing is applied twice.
+    shot = opt('--shot', 'P1-004'); src = os.path.join(ROOT, 'renders', 'coin', shot)
+    files = sorted(f for f in os.listdir(src) if f.endswith('.png'))
+    dst = os.path.join(ROOT, 'assets', 'coin', 'shots'); os.makedirs(dst, exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True); e = bpy.context.scene
+    se = e.sequence_editor_create(); col = getattr(se, 'strips', None) or se.sequences
+    st = col.new_image(name=shot, filepath=os.path.join(src, files[0]), channel=1, frame_start=1)
+    for f in files[1:]: st.elements.append(f)
+    e.frame_start, e.frame_end = 1, len(files); e.render.fps = 24
+    e.render.resolution_x, e.render.resolution_y, e.render.resolution_percentage = 1920, 1080, 100
+    e.view_settings.view_transform = 'Standard'; e.render.use_sequencer = True
+    e.render.image_settings.file_format = 'FFMPEG'; e.render.ffmpeg.format = 'MPEG4'; e.render.ffmpeg.codec = 'H264'
+    e.render.ffmpeg.constant_rate_factor = 'HIGH'; e.render.ffmpeg.ffmpeg_preset = 'GOOD'
+    e.render.filepath = os.path.join(dst, f'{shot}_v01.mp4')
+    bpy.ops.render.render(animation=True); sys.exit(0)
 
 # ---------- scene ----------
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -278,13 +297,13 @@ SHOTS = {
                    theta=[(0.0, 90 - 840.75, 180), (5.70, 90, 115), (7.25, 265, 105)],
                    z=[(0.0, -0.030), (4.5, -0.002), (7.29, 0.004)], wob=6),
     # P1-004a THE HANG -> INTO THE SPHERE (revised 9 Dec): slot from "This film is about" to the burst. A new angle: level,
-    # three-quarter from screen left, 150 mm, f/2.0. The coin hangs; heads turns to face us on "goes well" (shot time 2.30 s),
+    # three-quarter from screen left, 150 mm, f/4 (coin about 45% of frame height; exposure -0.7 so heads does not blow out). The coin hangs; heads turns to face us on "goes well" (shot time 2.30 s),
     # settles, and the camera pushes in until the sphere fills the frame (shot time 3.30 s). That last frame is the first
     # circle of the burst (P1-001a), which carries on from it under "...and what it would take to get there."
-    'P1-004a': dict(frames=92, lens=150, fstop=2.0, cam=(-0.20, -0.30, 0.012), aim=(0, 0, 0.0), push=0.02,
+    'P1-004a': dict(frames=92, lens=150, fstop=4.0, cam=(-0.344, -0.516, 0.021), aim=(0, 0, 0.0), push=0.02, exposure=-0.7,
                     theta=[(0.0, 90 - 146, 85), (2.30, 90, 30), (3.80, 92, 1)],
                     z=[(0.0, 0.0015), (3.8, 0.0020)], wob=3,
-                    into=(2.30, 3.30, 0.10)),      # push into the sphere: start, end (shot s), final camera distance (m)
+                    into=(2.30, 3.45, 0.10)),      # push into the sphere: start, end (shot s), final camera distance (m)
 }
 def hermite(keys, t):
     """Smooth curve through (time, value, slope-per-second) keys; slopes taken from the keys (cubic Hermite)."""
@@ -301,6 +320,8 @@ if MODE in SHOTS:
     S = SHOTS[MODE]; TEST = '--test' in args
     sc.frame_start, sc.frame_end = 1, S['frames']
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5            # 180-degree shutter
+    sc.view_settings.exposure = S.get('exposure', 0.0)
+    sc.render.use_persistent_data = True                                            # don't rebuild the scene every frame
     cam_data.lens = S['lens']; cam_data.dof.aperture_fstop = S['fstop']
     c0 = Vector(S['cam']); aim = Vector(S['aim'])
     for f in range(1, S['frames'] + 1):
