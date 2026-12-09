@@ -25,6 +25,14 @@ Read `docs/06_roadmap.md` for the current task. Read `STATUS.md` (create it if m
 - Route each shot by the cheapest fit: free real footage/photos (NASA, NOAA, Pexels/Pixabay, Commons by licence) → code → generated still + 2.5D → generated video (rare: 5 s at 720p, slowed and upscaled). Blender only for the cubes.
 - Log every paid generation in `ledger/generations.csv`: date, shot_id, tool, model, prompt_id, credits, kept(y/n).
 
+## Generation protocol (from the P1-003 test)
+1. Real first: search real photos (tools/source/openverse.py, NASA) and use one as the shot (+2.5D) if its licence allows. No generation.
+2. Ground every generation: 1–3 real reference photos per shot (Openverse, Geoff's inspo in refs/originals/), sent with the job (@file:). The prompt states real-world facts from them (straight desks, real layouts, scale); never invent shapes (no "curved desk").
+3. One still per shot (Flux 3.1, $0.03). Check it at full size (straight lines, hands, text, scale). Max 2 retries. No model comparisons.
+4. Screens, UI and data are never left to the model: render them in code into the still before any motion.
+5. Motion defaults to 2.5D in code. Generated video only where a subject must really move: one HappyWan 5 s 720p (~$0.13), then RIFE + upscale + our grade and grain.
+6. Before generating, list the batch with a cost per shot; caps: $0.10 per still shot, $0.25 per video shot.
+
 ## Machine
 - Windows PC, **no strong GPU**. Everything must render on the CPU: Remotion, ffmpeg, Blender (EEVEE or low-sample Cycles).
 - Paths contain spaces: always quote them.
