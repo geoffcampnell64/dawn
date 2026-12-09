@@ -23,6 +23,7 @@ Read `docs/06_roadmap.md` for the current task. Read `STATUS.md` (create it if m
 ## Money rules
 - fal.ai (images, HappyWan video) and ElevenLabs calls cost money. Ask before any batch of more than 5 generations. Target: under $20 total for generated images and video.
 - Route each shot by the cheapest fit: free real footage/photos (NASA, NOAA, Pexels/Pixabay, Commons by licence) → code → generated still + 2.5D → generated video (rare: 5 s at 720p, slowed and upscaled). Blender only for the cubes.
+- Sound effects come only from ElevenLabs Sound Effects (one take each, reused from `sfx/`); never synthesise sound in code. Music: ElevenLabs (full connector).
 - Log every paid generation in `ledger/generations.csv`: date, shot_id, tool, model, prompt_id, credits, kept(y/n).
 
 ## Generation protocol (from the P1-003 test)
