@@ -7,8 +7,8 @@ Decisions from the interview (9 Dec):
 - **Work montage:** video clips.
 - **Paper beats:** METR, twice.
 - **Cubes:** build the Powers-of-Ten field now.
-- **A2b:** decide chart by chart, with my case for each (§2).
-- **Music:** decide the direction first, then generate it with ElevenLabs (§4).
+- **A2b:** decided chart by chart (§2), and Geoff approved the mixed charts: human work in ember, machine work in the minds' inks.
+- **Music:** direction approved (§4); generate it with ElevenLabs. Effects plan: docs/sound_plan.md.
 
 ## 1. Shot map
 Times are from the v05 edit. Cost is new paid spend only.
@@ -37,7 +37,7 @@ Times are from the v05 edit. Cost is new paid spend only.
 | P1-016 | Each generation improves the next | network generations (minds) | to do | 0 |
 | P1-017 | a feedback loop… singularity | ring of streams accelerating (minds) | to do | 0 |
 | P1-018 | held back by the physical world | data campus + cooling tower at dusk; still from refs + layered 2.5D | to do | about $0.05 |
-| P1-019 | The Dawn of the Superintelligence Era | title over the Earth's limb (three.js, like the Wells card) | rebuild in our Earth + chosen font | 0 |
+| P1-019 | The Dawn of the Superintelligence Era | **keep the previous title (v03): Archivo over the real NASA limb plate** (Geoff's pick), add 2.5D motion + the title hit | refine | 0 |
 | P1-020 | Part One. The Two Crossovers. | Part card, limb at the bottom edge | rebuild | 0 |
 
 **Paid total for the intro:** about $1.35 (8 HappyWan clips and their stills, plus 2 layered plates). The running total stays well under $20.
@@ -54,8 +54,8 @@ I'd extend the house rule rather than break it. Human work stays **ember** (warm
 | P1-015 forty weeks | One person's week (one ember square) becomes forty weeks of machine work (forty ink clusters). The same handover, shown in colour. | **ember → A2b** |
 | P1-016/017 | Abstract network shots, the minds family. | **A2b inks** |
 
-## 3. Typeface comparison (next, free)
-The title card (P1-019) and one chart (P1-012) as stills, each in Archivo (current) and Inter Tight, side by side.
+## 3. Typeface (decided)
+Archivo stays for titles, cards and chart labels (Geoff preferred it to Inter Tight, and the previous title most). Inter Tight is used only for the Wells quote card. IBM Plex Mono stays for numbers.
 
 ## 4. Music direction (proposal)
 Sparse and patient, built from one theme that grows across the film. A quiet rising piano figure (the "dawn" motif) sits over a low drone. The music leaves space for the voice, and it goes to silence on purpose.
