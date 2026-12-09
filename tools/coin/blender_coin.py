@@ -310,7 +310,12 @@ if MODE in SHOTS:
         k = 1 - S['push'] * (t / ((S['frames'] - 1) / 24))                               # a slow push in
         cam.location = aim + (c0 - aim) * k; look(cam, aim)
         cam.keyframe_insert('location'); cam.keyframe_insert('rotation_euler')
-    for fc in list(coin.animation_data.action.fcurves) + list(cam.animation_data.action.fcurves):
+    def fcurves(ob):   # Blender 5: actions are layered; F-curves live in the channelbag of the object's slot
+        ad = ob.animation_data
+        if hasattr(ad.action, 'fcurves'): return list(ad.action.fcurves)
+        from bpy_extras import anim_utils
+        return list(anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot).fcurves)
+    for fc in fcurves(coin) + fcurves(cam):
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
     out = os.path.join(ROOT, 'renders', 'coin', MODE); os.makedirs(out, exist_ok=True)
     if TEST:   # three stills at half size, 32 samples: start, the word beat, end -> assets/coin/checks/ (tracked)
