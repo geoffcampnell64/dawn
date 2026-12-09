@@ -16,6 +16,7 @@ import {Coin} from './coin/Coin';
 import {CoinFaces} from './coin/CoinFaces';
 import {Minds} from './abstract/Minds';
 import {Cubes} from './cubes/Cubes';
+import {Parallax} from './parallax/Parallax';
 import {ChartKit} from './charts/ChartKit';
 
 export const Root: React.FC = () => (
@@ -26,6 +27,7 @@ export const Root: React.FC = () => (
     <Composition id="P1-027-v01" component={ThinkingCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{bg: 'black' as const}} />
     <Composition id="P1-027-v02" component={ThinkingCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{bg: 'heat' as const}} />
     <Composition id="CHART-kit" component={ChartKit} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{type: "bars"}} />
+    <Composition id="PARALLAX-test" component={Parallax} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="CUBES" component={Cubes} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{shot: "P1-009"}} />
     <Composition id="MINDS-test" component={Minds} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="COIN-faces" component={CoinFaces} durationInFrames={1} fps={FPS} width={W} height={H} />
