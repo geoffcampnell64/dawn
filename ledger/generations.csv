@@ -53,4 +53,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-003a,fal,alibaba/happy-wan/image-to-video,happywan_quay_v1,~$0.125,n
 2026-12-09,P1-003a,fal,bytedance/seedream/v5.5/edit,palletising_v1,~$0.03,n
 2026-12-09,P1-003a,fal,bytedance/seedream/v5.5/edit,palletising_v2_curtain,~$0.03,y
-2026-12-09,P1-003a,fal,alibaba/happy-wan/image-to-video,happywan_pal_v1,~$0.125,pending
+2026-12-09,P1-003a,fal,alibaba/happy-wan/image-to-video,happywan_pal_v1,~$0.125,y
