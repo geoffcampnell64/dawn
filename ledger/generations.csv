@@ -75,3 +75,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_tokamak,~$0.04,y
 2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_sun,~$0.04,n
 2026-12-09,P1-001a,fal,bria/fibo-edit-1.5/expand,expand_sun_v2,~$0.04,y
+2026-12-09,MUSIC-M4,elevenlabs-api,music (v1 endpoint),M4_test_v1 (60 s),unknown (no cost header),pending
