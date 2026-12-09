@@ -4,9 +4,9 @@
 // "well" and runs through the 2 s of no speech -> the Earth takes over and the title appears as L15 is spoken -> Part One.
 // Cut points are seconds into L01.mp3 from its word timings (vo/P1/words.json):
 //   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "well" 19.40 · "there." ends 21.44
-// Coin flick is a placeholder until the Blender render lands.
+// Coin: P1-004 (Blender) rendered; P1-004a (the hang) is its last test still until rendered.
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {FPS} from '../lib/theme';
 import {WellsEarth} from '../type/WellsEarth';
 import {HeatFrames} from '../type/HeatFrames';
@@ -31,7 +31,10 @@ export const OpeningFull: React.FC = () => {
     {seg(L1 + CUT.port, L1 + CUT.phys, <OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted startFrom={sec(1.5)} />)}
     {seg(L1 + CUT.phys, L1 + CUT.paper, <OffthreadVideo src={staticFile('open/P1-003a_v02.mp4')} muted playbackRate={0.91} />)}
     {seg(L1 + CUT.paper, L1 + CUT.coin, <PaperBeat />)}
-    {seg(L1 + CUT.coin, BURST_AT, <OffthreadVideo src={staticFile('open/coin_placeholder.mp4')} muted />)}
+    {/* the flick (P1-004, Blender): heads squares up to the lens (render 5.70 s) on "flip" (L1 16.72 s), then the hang's
+        last frame (the full face, 720 px; a still until P1-004a is rendered) carries into the burst */}
+    {seg(L1 + CUT.coin, L1 + CUT.coin + (7.29 - (5.70 - (16.72 - CUT.coin))), <OffthreadVideo src={staticFile('open/P1-004_v01.mp4')} muted startFrom={sec(5.70 - (16.72 - CUT.coin))} />)}
+    {seg(L1 + CUT.coin + (7.29 - (5.70 - (16.72 - CUT.coin))), BURST_AT, <Img src={staticFile('open/coin_face_still.png')} style={{width: '100%', height: '100%'}} />)}
     {seg(BURST_AT, TITLE_AT, <Burst />)}
     {seg(TITLE_AT, L17_AT, <TitleMove titleAt={L15_AT - TITLE_AT} />)}
     {seg(L17_AT, END, <HeatFrames variant="part" part={1} mode="thermal" />)}
