@@ -13,6 +13,8 @@ Q = {  # shot: (nasa queries, commons queries)
  'P1-018': ([], ['data center cooling tower', 'data centre campus aerial']),
  'P1-021': ([], ['data center aerial fog', 'data centre aerial view']),
  'P1-039': ([], ['container terminal empty cranes dusk', 'port cranes dusk']),
+ 'P1-025': ([], ['data center at night', 'data centre night lights']),
+ 'P1-032': ([], ['industrial robots production line', 'car factory robots welding']),
  'P1-005': ([], ['container terminal aerial', 'container port aerial view']),
  'P1-009a': ([], ['combine harvester field sunrise', 'combine harvester wheat field']),
  'P1-040a': ([], ['suspension bridge fog', 'bridge in fog']),
@@ -58,11 +60,11 @@ import time
 def get(url, tries=5):
     for k in range(tries):
         try:
-            time.sleep(0.8)  # be gentle with the APIs
+            time.sleep(3.0)  # be gentle with the APIs (Commons throttles)
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read()
         except urllib.error.HTTPError as e:
             if e.code != 429 or k == tries - 1: raise
-            time.sleep(10 * (k + 1))
+            time.sleep(30 * (k + 1))
 
 def nasa(q):
     d = json.loads(get('https://images-api.nasa.gov/search?' + urllib.parse.urlencode({'q': q, 'media_type': 'image', 'page_size': 6})))

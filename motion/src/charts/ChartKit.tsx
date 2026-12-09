@@ -14,7 +14,7 @@ import {TERRA_DAWN, DAWN, DEEP, EMBER, FURNACE, FieldOpts, SLATE, SPECTRAL, Stop
 import real from '../data/real.json';
 
 // the surface for this render (set by ChartKit from its `surface` prop): the ramp and the form ripen Part by Part
-let SURF: {stops: Stop[]; table: Uint8ClampedArray; opts: FieldOpts} = {stops: TERRA, table: lut(TERRA), opts: {radiate: 520}};
+export let SURF: {stops: Stop[]; table: Uint8ClampedArray; opts: FieldOpts} = {stops: TERRA, table: lut(TERRA), opts: {radiate: 520}};
 export const SURFACES: Record<string, {stops: Stop[]; opts: FieldOpts; label: string}> = {
   p1: {stops: EMBER, opts: {radiate: 520}, label: 'Part One · night · EMBER · bodies'},
   p2: {stops: DEEP, opts: {radiate: 380}, label: 'Part Two · deepest night · DEEP · bodies, barely lit'},
@@ -26,11 +26,11 @@ export const SURFACES: Record<string, {stops: Stop[]; opts: FieldOpts; label: st
   terra: {stops: TERRA, opts: {radiate: 560}, label: 'TERRA (DOG11) · the master gradient'},
   terra_dawn: {stops: TERRA_DAWN, opts: {radiate: 0}, label: 'Ending · TERRA lifted to morning'},
 };
-const K = {white: '#F5E6DE', mist: '#A8895C', line: '#6B5546'};
-type Rect = {x0: number; y0: number; x1: number; y1: number; heat: number};
+export const K = {white: '#F5E6DE', mist: '#A8895C', line: '#6B5546'};
+export type Rect = {x0: number; y0: number; x1: number; y1: number; heat: number};
 
 // one body per rect: burning top edge (heat), crisp sides, a floor; haze outside
-const bodyV = (r: Rect, x: number, y: number) => {
+export const bodyV = (r: Rect, x: number, y: number) => {
   const h = r.y1 - r.y0, w = r.x1 - r.x0, inner = Math.min(110, 0.45 * h + 4);
   const outer = Math.min(18 + 40 * r.heat, 0.12 * Math.min(w, h) + 2); // small marks stay crisp: haze scales with the body
   if (x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1) {
@@ -41,28 +41,28 @@ const bodyV = (r: Rect, x: number, y: number) => {
   const d = Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.y0 - y, 0, y - r.y1));
   return d > outer * 5 ? 0 : rim(-d, r.heat * 0.9, inner, outer);
 };
-const rectsField = (rs: Rect[]) => (x: number, y: number) => {
+export const rectsField = (rs: Rect[]) => (x: number, y: number) => {
   let v = groundV(x, y, 0);
   for (const r of rs) { if (x < r.x0 - 250 || x > r.x1 + 250 || y < r.y0 - 250 || y > r.y1 + 250) continue; v = Math.max(v, bodyV(r, x, y)); }
   return v;
 };
 
-const Field: React.FC<{f: (x: number, y: number) => number}> = ({f}) => {
+export const Field: React.FC<{f: (x: number, y: number) => number}> = ({f}) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; paintField(ctx, W, H, f, SURF.stops, 3, SURF.table, SURF.opts); grain(ctx, W, H, 7, 9); }, [f]);
   return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />;
 };
 
-const Title: React.FC<{t: string; sub: string}> = ({t, sub}) => (
+export const Title: React.FC<{t: string; sub: string}> = ({t, sub}) => (
   <div style={{position: 'absolute', left: 110, top: 64}}>
     <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 64, color: K.white, letterSpacing: '-0.01em'}}>{t}</div>
     <div style={{fontFamily: F_MACHINE, fontSize: 24, color: K.mist, marginTop: 6}}>{sub}</div>
   </div>
 );
-const Tag: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean}> = ({x, y, t, size = 26, c = K.white, anchor = 'start', mono}) => (
+export const Tag: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean}> = ({x, y, t, size = 26, c = K.white, anchor = 'start', mono}) => (
   <text x={x} y={y} fill={c} fontSize={size} textAnchor={anchor} fontFamily={mono ? F_MACHINE : F_NARRATOR} fontWeight={mono ? 400 : 300} style={{fontStretch: mono ? undefined : '125%'}}>{t}</text>
 );
-const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>{children}</svg>;
+export const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>{children}</svg>;
 const STYLE = (t: string) => <div style={{position: 'absolute', right: 40, bottom: 28, fontFamily: F_MACHINE, fontSize: 18, color: K.mist, opacity: 0.8}}>{t}</div>;
 
 // ---------- 1. bars: robot fleet (simulation medoid, millions) ----------
@@ -368,6 +368,7 @@ const Emis: React.FC = () => {
 };
 
 const KIT: Record<string, React.FC> = {emis: Emis, bars: Bars, area: Area, band: Band, share: Share, units: Units, robots: Robots, week: Week, map: MapF, pfd: Pfd, problems: Problems, wetbulb: WetBulb, ppm: Ppm};
+export const setSurface = (id: string) => { const S = SURFACES[id]; SURF = S ? {stops: S.stops, table: lut(S.stops), opts: S.opts} : SURF; };
 export const ChartKit: React.FC<{type?: string; surface?: string}> = ({type = 'bars', surface}) => {
   const S = SURFACES[surface ?? ''];
   SURF = S ? {stops: S.stops, table: lut(S.stops), opts: S.opts} : {stops: TERRA, table: lut(TERRA), opts: {radiate: 520}};

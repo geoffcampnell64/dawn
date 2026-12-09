@@ -9,7 +9,7 @@ import {H, W} from '../lib/theme';
 const frag = `
 precision highp float;
 uniform sampler2D img; uniform sampler2D dep; uniform float t; uniform float zoom; uniform vec2 cam; uniform float crop;
-uniform float fogY; uniform float fogH; uniform float fogAmt; uniform float seed;
+uniform float fogY; uniform float fogH; uniform float fogAmt; uniform float seed; uniform float grade;
 varying vec2 vUv;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.-2.*f);
@@ -26,14 +26,18 @@ void main(){
   float band = smoothstep(fogH, 0., abs(vUv.y - fogY)) * (1. - smoothstep(.15, .45, d));
   float f = fbm(vec2(vUv.x * 3.2 - t * .35, vUv.y * 9. + seed)) * fbm(vec2(vUv.x * 1.3 - t * .18 + 4., vUv.y * 4.));
   c = mix(c, vec3(.80, .78, .76), clamp(band * f * fogAmt * 2.2, 0., .55));
+  // pre-dawn grade (Part One): cooler, lower, blacks kept black; warm lights survive
+  float lum = dot(c, vec3(.299, .587, .114));
+  vec3 cool = vec3(lum * .80, lum * .88, lum * 1.02) * .78;
+  c = mix(c, mix(cool, c, smoothstep(.55, .95, lum) * .65), grade);
   // fine grain, film-like
   c += (h(vUv * vec2(1920., 1080.) + t * 91.7) - .5) * .035;
   gl_FragColor = vec4(c, 1.);
 }`;
 const vert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 
-export const Parallax: React.FC<{image?: string; depth?: string; push?: number; drift?: [number, number]; fogY?: number; fogH?: number; fog?: number}> = ({
-  image = 'parallax/ksc_fog.jpg', depth = 'parallax/ksc_fog_depth.png', push = 0.05, drift = [0.03, 0.006], fogY = 0.45, fogH = 0.07, fog = 0.35,
+export const Parallax: React.FC<{image?: string; depth?: string; push?: number; drift?: [number, number]; fogY?: number; fogH?: number; fog?: number; grade?: number}> = ({
+  image = 'parallax/ksc_fog.jpg', depth = 'parallax/ksc_fog_depth.png', push = 0.05, drift = [0.03, 0.006], fogY = 0.45, fogH = 0.07, fog = 0.35, grade = 0,
 }) => {
   const frame = useCurrentFrame(); const {durationInFrames} = useVideoConfig();
   const host = useRef<HTMLDivElement>(null);
@@ -42,11 +46,11 @@ export const Parallax: React.FC<{image?: string; depth?: string; push?: number; 
   const rig = useMemo(() => {
     const renderer = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setSize(W, H, false);
     const uni = {img: {value: null as THREE.Texture | null}, dep: {value: null as THREE.Texture | null}, t: {value: 0}, zoom: {value: 1}, cam: {value: new THREE.Vector2()},
-      crop: {value: (1920 / 1280) / (W / H)}, fogY: {value: fogY}, fogH: {value: fogH}, fogAmt: {value: fog}, seed: {value: 3.1}};
+      crop: {value: (1920 / 1280) / (W / H)}, fogY: {value: fogY}, fogH: {value: fogH}, fogAmt: {value: fog}, seed: {value: 3.1}, grade: {value: grade}};
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({uniforms: uni, vertexShader: vert, fragmentShader: frag}));
     const scene = new THREE.Scene(); scene.add(mesh);
     return {renderer, scene, camera: new THREE.Camera(), uni};
-  }, [fogY, fogH, fog]);
+  }, [fogY, fogH, fog, grade]);
   useLayoutEffect(() => {
     const L = new THREE.TextureLoader();
     Promise.all([L.loadAsync(staticFile(image)), L.loadAsync(staticFile(depth))]).then(([a, b]) => {

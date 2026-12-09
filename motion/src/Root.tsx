@@ -18,6 +18,7 @@ import {Minds} from './abstract/Minds';
 import {Cubes} from './cubes/Cubes';
 import {Parallax} from './parallax/Parallax';
 import {ChartKit} from './charts/ChartKit';
+import {Metr, TwiceAsFast, ResearchShare, FortyWeeks, PremiseRuler, Runs, PhysicalCrossover, TwoCrossovers, Odds} from './charts/P1Charts';
 
 export const Root: React.FC = () => (
   <>
@@ -26,7 +27,21 @@ export const Root: React.FC = () => (
     <Composition id="P1-027-v03" component={ThinkingCrossoverV3} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="P1-027-v01" component={ThinkingCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{bg: 'black' as const}} />
     <Composition id="P1-027-v02" component={ThinkingCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{bg: 'heat' as const}} />
+    <Composition id="P1-010" component={Metr} durationInFrames={14 * FPS} fps={FPS} width={W} height={H} defaultProps={{phase: "a"}} />
+    <Composition id="P1-011" component={Metr} durationInFrames={13 * FPS} fps={FPS} width={W} height={H} defaultProps={{phase: "b"}} />
+    <Composition id="P1-012" component={TwiceAsFast} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-013" component={ResearchShare} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-015" component={FortyWeeks} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-022" component={PremiseRuler} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-023" component={Runs} durationInFrames={14 * FPS} fps={FPS} width={W} height={H} defaultProps={{phase: "a"}} />
+    <Composition id="P1-024" component={Runs} durationInFrames={13 * FPS} fps={FPS} width={W} height={H} defaultProps={{phase: "b"}} />
+    <Composition id="P1-037" component={PhysicalCrossover} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-038" component={TwoCrossovers} durationInFrames={13 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="P1-040" component={Odds} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="CHART-kit" component={ChartKit} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{type: "bars"}} />
+    <Composition id="P1-014" component={Parallax} durationInFrames={12 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/ARC-2008-ACD08-0272-007.jpg", depth: "parallax/ARC-2008-ACD08-0272-007_depth.png", push: 0.07, drift: [0.008, 0.0] as [number, number], fog: 0, grade: 0.55}} />
+    <Composition id="P1-005" component={Parallax} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/iss011e07380.jpg", depth: "parallax/iss011e07380_depth.png", push: 0.04, drift: [0.03, 0.0] as [number, number], fog: 0, grade: 0.45}} />
+    <Composition id="P1-025" component={Parallax} durationInFrames={11 * FPS} fps={FPS} width={W} height={H} defaultProps={{image: "parallax/iss030e099324.jpg", depth: "parallax/iss030e099324_depth.png", push: 0.05, drift: [0.012, 0.0] as [number, number], fog: 0, grade: 0.25}} />
     <Composition id="PARALLAX-test" component={Parallax} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="CUBES" component={Cubes} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{shot: "P1-009"}} />
     <Composition id="MINDS-test" component={Minds} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} />
