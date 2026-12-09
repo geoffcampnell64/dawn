@@ -104,7 +104,7 @@ export const Earth: React.FC<EarthProps> = ({
     const mat = new THREE.ShaderMaterial({uniforms: uni, vertexShader: vert, fragmentShader: frag, glslVersion: THREE.GLSL3});
     const scene = new THREE.Scene(); scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
     return {renderer, scene, camera: new THREE.Camera(), uni};
-  }, [fov, grade, lights, exposure, dawn]);
+  }, [fov]);   // the renderer is built once; per-frame values are uniforms (rebuilding it every frame made the move stutter)
   useLayoutEffect(() => {
     const L = new THREE.TextureLoader();
     Promise.all([L.loadAsync(staticFile('earth/earth-blue-marble.jpg')), L.loadAsync(staticFile('earth/earth-night.jpg'))]).then(([a, b]) => {
@@ -133,8 +133,8 @@ export const Earth: React.FC<EarthProps> = ({
     rig.uni.camPos.value.copy(N.multiplyScalar(1 + a));
     rig.uni.camRot.value.set(right.x, up.x, -fwd.x, right.y, up.y, -fwd.y, right.z, up.z, -fwd.z);
     rig.uni.sun.value.copy(unit(decl, sunLon + dSun * e));
-    rig.uni.t.value = frame / 24;
+    rig.uni.t.value = frame / 24; rig.uni.grade.value = grade; rig.uni.lights.value = lights; rig.uni.exposure.value = exposure; rig.uni.dawn.value = dawn;
     rig.renderer.render(rig.scene, rig.camera);
-  }, [frame, ready, rig, lat, lon, alt, pitch, heading, roll, decl, sunLon, dLon, dSun, dAlt, dPitch, durationInFrames]);
+  }, [frame, ready, rig, lat, lon, alt, pitch, heading, roll, decl, sunLon, dLon, dSun, dAlt, dPitch, durationInFrames, grade, lights, exposure, dawn]);
   return <AbsoluteFill style={{background: '#000'}}><div ref={host} style={{position: 'absolute', inset: 0}} /></AbsoluteFill>;
 };

@@ -11,37 +11,29 @@ import {easeInOut, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import circles from './burst_circles.json';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-// small to large: the sphere (the coin's "atom"), life, the eye, the lens, the chip, the mind, energy, industry, the sky, space
-export const ORDER = ['sphere_placeholder', 'cells', 'petri', 'iris_gold', 'lens2', 'wafer', 'minds', 'reactor', 'fusion_w7x',
-  'steel_ladle', 'radio_dish', 'cupola', 'moon', 'sun'];
-export const BURST_FRAMES = 74;
-// cut lengths: a geometric ramp from slow to 2 frames that sums to BURST_FRAMES
-const durations = (() => {
-  const n = ORDER.length; let best: number[] = [];
-  for (let d0 = 6; d0 <= 30; d0 += 0.25) {
-    const r = Math.pow(2 / d0, 1 / (n - 1)); const d = [...Array(n).keys()].map((i) => Math.max(2, Math.round(d0 * Math.pow(r, i))));
-    const sum = d.reduce((a, b) => a + b, 0); if (sum <= BURST_FRAMES) best = d;
-  }
-  const short = BURST_FRAMES - best.reduce((a, b) => a + b, 0); best[0] += short; return best;
-})();
-// circle path over the burst: centred, then sinking and growing as the cuts speed up (ends where the title move begins)
-export const START = {cy: H / 2, d: 440}, END = {cy: H / 2 + 220, d: 760};
-const path = (f: number) => { const u = Math.min(1, f / BURST_FRAMES), e = u * u; return {cy: START.cy + (END.cy - START.cy) * e, d: START.d + (END.d - START.d) * e}; };
-
-// Full photographs, uncropped, layered: each new photo is placed so its natural circle lands on the shared circle (same
-// centre, same size) and laid over the ones before it; earlier photos stay visible around smaller ones.
+// Geoff's order (9 Dec): the sphere (the atom) -> the mind -> seeing, the eye, listening, life made, power, reach, the chip,
+// a star on Earth, life itself, industry -> the Sun; then the Earth and dawn (the title move).
+export const ORDER = ['sphere_placeholder', 'minds', 'lens', 'iris_gold', 'radio_dish', 'petri', 'reactor', 'moon', 'wafer',
+  'fusion_w7x', 'cells', 'steel_ladle', 'sun'];
+const HOLDS = [30, 22, 16, 12, 9, 7, 5, 4, 3, 3, 2, 2, 2];                       // slow, then accelerating to 2 frames
+export const BURST_FRAMES = HOLDS.reduce((a, b) => a + b, 0);
 type Circ = {file: string; w: number; h: number; cx: number; cy: number; r: number};
 const CIRC = circles as Record<string, Circ>;
+// every photo fills the frame: the shared circle (centred) must be at least this big for this photo to cover 1920x1080
+const need = (c: Circ) => 2 * c.r * Math.max((W / 2) / c.cx, (W / 2) / (c.w - c.cx), (H / 2) / c.cy, (H / 2) / (c.h - c.cy));
+// the shared circle's diameter per photo: the running maximum, so the circle only ever grows (a step on each cut, hidden by the cut)
+const DIAM = (() => { let m = 0; return ORDER.map((n) => (m = Math.max(m, need(CIRC[n]) * 1.01))); })();
+export const END_DIAM = DIAM[DIAM.length - 1] * 1.03;
+
 export const Burst: React.FC = () => {
   const f = useCurrentFrame();
   let acc = 0, idx = 0;
-  for (let i = 0; i < durations.length; i++) { if (f < acc + durations[i]) { idx = i; break; } acc += durations[i]; idx = i; }
-  const {cy, d} = path(f);
+  for (let i = 0; i < HOLDS.length; i++) { if (f < acc + HOLDS[i]) { idx = i; break; } acc += HOLDS[i]; idx = i; }
+  const n = ORDER[idx], c = CIRC[n], u = (f - acc) / HOLDS[idx];
+  const d = DIAM[idx] * (1 + 0.03 * u);                                          // a slow push inside each hold
+  const k = (d / 2) / c.r;                                                        // scale so this photo's circle is the shared circle
   return <AbsoluteFill style={{background: '#000'}}>
-    {ORDER.slice(0, idx + 1).map((n) => {
-      const c = CIRC[n], k = (d / 2) / c.r;                                   // scale so this photo's circle matches the shared one
-      return <Img key={n} src={staticFile(c.file)} style={{position: 'absolute', width: c.w * k, height: c.h * k, left: W / 2 - c.cx * k, top: cy - c.cy * k}} />;
-    })}
+    <Img src={staticFile(c.file)} style={{position: 'absolute', width: c.w * k, height: c.h * k, left: W / 2 - c.cx * k, top: H / 2 - c.cy * k}} />
   </AbsoluteFill>;
 };
 
@@ -49,7 +41,9 @@ export const Burst: React.FC = () => {
 export const TitleMove: React.FC = () => {
   const f = useCurrentFrame(), s = f / FPS;
   const u = easeInOut(Math.min(1, s / 2.0));
-  const alt = 2.2 + (0.6 - 2.2) * u, pitch = 10.8 + (53 - 10.8) * u;          // disc sinks and grows into the limb
+  // start: the Earth's disc exactly where the burst's last circle was (centred, END_DIAM across); pitch 0 = looking at its centre
+  const a0 = Math.atan(((END_DIAM / 2) / (H / 2)) * Math.tan((50 / 2) * Math.PI / 180)), alt0 = 1 / Math.sin(a0) - 1;
+  const alt = alt0 + (0.6 - alt0) * u, pitch = 53 * u;                          // it sinks and grows into the limb
   const sunLon = interpolate(s, [0, 2.4, 6], [160, 146, 143.5], clamp);       // the sun rises behind the limb
   const dawn = interpolate(s, [0.6, 2.2], [0, 1.4], clamp);
   const a = interpolate(s, [1.1, 2.0], [0, 1], clamp), b = interpolate(s, [1.7, 2.8], [0, 1], clamp);
