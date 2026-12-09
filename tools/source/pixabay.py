@@ -23,9 +23,10 @@ if ARGS and ARGS[0] == '--get':
 
 cands = []
 for q in ARGS:
-    url = 'https://pixabay.com/api/videos/?' + urllib.parse.urlencode({'key': KEY, 'q': q, 'per_page': 12, 'safesearch': 'true', 'order': 'popular'})
+    url = 'https://pixabay.com/api/videos/?' + urllib.parse.urlencode({'key': KEY, 'q': q, 'per_page': int(os.environ.get('PER', 30)), 'safesearch': 'true', 'order': 'popular'})
     for h in json.loads(get(url)).get('hits', []):
-        if all(h['id'] != c['id'] for c in cands): h['q'] = q; cands.append(h)
+        big = max(v.get('width', 0) for v in h['videos'].values())
+        if big >= 1920 and all(h['id'] != c['id'] for c in cands): h['q'] = q; cands.append(h)   # 1080p minimum
 json.dump(cands, open(D / 'cands.json', 'w'), indent=1)
 W, H, C = 320, 180, 6
 sheet = Image.new('RGB', (W * C, H * ((len(cands) + C - 1) // C or 1)))
