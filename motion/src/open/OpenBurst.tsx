@@ -14,25 +14,24 @@ import circles from './burst_circles.json';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 // Geoff's order (9 Dec, by distinctiveness: long holds first, quick flashes last): the coin face -> the network sphere -> molten steel, first plasma, the reactor, the dish, the Moon -> petri, wafer, lens, cells, the iris -> the Sun. Was: the mind -> seeing, the eye, listening, life made, power, reach, the chip,
 // a star on Earth, life itself, industry -> the Sun; then the Earth and dawn (the title move).
-export const ORDER = ['coin_face', 'netsphere', 'steel_ladle', 'fusion_w7x', 'reactor', 'radio_dish', 'moon',
+export const ORDER = ['coin_face', 'netsphere', 'steel_ladle', 'tokamak', 'reactor', 'radio_dish', 'moon',
   'petri', 'wafer', 'lens', 'cells', 'iris_gold', 'sun'];
-const HOLDS = [28, 22, 18, 15, 12, 10, 8, 6, 5, 4, 4, 3, 3];                 // slower ramp; the most distinctive images hold longest, nothing under 3 frames
+const HOLDS = [18, 16, 14, 12, 10, 9, 8, 7, 6, 6, 5, 5, 5];               // flatter ramp: less at the start, more at the end
 export const BURST_FRAMES = HOLDS.reduce((a, b) => a + b, 0);
 type Circ = {file: string; w: number; h: number; cx: number; cy: number; r: number; onBlack?: boolean; d?: number};
 const CIRC = circles as Record<string, Circ>;
-// every photo fills the frame: the shared circle (centred) must be at least this big for this photo to cover 1920x1080
-// circles on black (the coin face, the network sphere) set their own size; photos must fill the frame
-const need = (c: Circ) => c.onBlack ? (c.d ?? 600) : 2 * c.r * Math.max((W / 2) / c.cx, (W / 2) / (c.w - c.cx), (H / 2) / c.cy, (H / 2) / (c.h - c.cy));
-// the shared circle's diameter per photo: the running maximum, so the circle only ever grows (a step on each cut, hidden by the cut)
-const DIAM = (() => { let m = 0; return ORDER.map((n) => (m = Math.max(m, need(CIRC[n]) * 1.01))); })();
-export const END_DIAM = DIAM[DIAM.length - 1] * 1.03;
+// ONE shared circle for every cut: 720 px across, centred, with a slow push across the whole burst (continuous, so the
+// circles stay stacked at every cut). Photos were extended (Bria expand, original pixels kept) to fill 16:9 at this size;
+// the Moon and the Sun sit on their own black; the coin face and the network sphere are built at this size.
+export const D0 = 720, PUSH = 0.06;
+const diam = (f: number) => D0 * (1 + PUSH * f / BURST_FRAMES);
+export const END_DIAM = D0 * (1 + PUSH);
 
 export const Burst: React.FC = () => {
   const f = useCurrentFrame();
   let acc = 0, idx = 0;
   for (let i = 0; i < HOLDS.length; i++) { if (f < acc + HOLDS[i]) { idx = i; break; } acc += HOLDS[i]; idx = i; }
-  const n = ORDER[idx], c = CIRC[n], u = (f - acc) / HOLDS[idx];
-  const d = DIAM[idx] * (1 + 0.03 * u);                                          // a slow push inside each hold
+  const n = ORDER[idx], c = CIRC[n], d = diam(f);
   const k = (d / 2) / c.r;                                                        // scale so this photo's circle is the shared circle
   if (n === 'netsphere') return <NetSphere diameter={d} />;                       // the network, shaped as a sphere (live)
   return <AbsoluteFill style={{background: '#000'}}>

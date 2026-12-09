@@ -1,43 +1,43 @@
 {
  "iris_gold": {
-  "file": "burst/full_iris_gold.jpg",
-  "w": 600,
-  "h": 375,
-  "cx": 300.0,
-  "cy": 176.25,
-  "r": 165.0
+  "file": "burst/x_iris_gold.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "cells": {
-  "file": "burst/full_cells.jpg",
-  "w": 600,
-  "h": 451,
-  "cx": 300.0,
-  "cy": 225.5,
-  "r": 225.5
+  "file": "burst/x_cells.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "petri": {
-  "file": "burst/full_petri.jpg",
-  "w": 600,
-  "h": 449,
-  "cx": 267.75,
-  "cy": 278.25,
-  "r": 173.52400634765627
+  "file": "burst/x_petri.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "wafer": {
-  "file": "burst/full_wafer.jpg",
-  "w": 600,
-  "h": 399,
-  "cx": 234.75,
-  "cy": 227.25,
-  "r": 168.75
+  "file": "burst/x_wafer.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "lens": {
-  "file": "burst/full_lens.jpg",
-  "w": 600,
-  "h": 449,
-  "cx": 296.25,
-  "cy": 255.75,
-  "r": 166.4644826660156
+  "file": "burst/x_lens.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "lens2": {
   "file": "burst/full_lens2.jpg",
@@ -48,12 +48,12 @@
   "r": 138.60099243164063
  },
  "radio_dish": {
-  "file": "burst/full_radio_dish.jpg",
-  "w": 600,
-  "h": 449,
-  "cx": 299.25,
-  "cy": 165.75,
-  "r": 177.1999969482422
+  "file": "burst/x_radio_dish.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "moon": {
   "file": "burst/full_moon.jpg",
@@ -61,7 +61,8 @@
   "h": 1280,
   "cx": 911.25,
   "cy": 668.25,
-  "r": 618.2000122070312
+  "r": 618.2000122070312,
+  "onBlack": true
  },
  "sun": {
   "file": "burst/full_sun.jpg",
@@ -69,15 +70,16 @@
   "h": 1920,
   "cx": 959.25,
   "cy": 957.75,
-  "r": 747.3499755859375
+  "r": 747.3499755859375,
+  "onBlack": true
  },
  "reactor": {
-  "file": "burst/full_reactor.jpg",
-  "w": 600,
-  "h": 400,
-  "cx": 300.0,
-  "cy": 188.0,
-  "r": 200.0
+  "file": "burst/x_reactor.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "cupola": {
   "file": "burst/full_cupola.jpg",
@@ -96,12 +98,12 @@
   "r": 187.5
  },
  "steel_ladle": {
-  "file": "burst/full_steel_ladle.jpg",
-  "w": 2048,
-  "h": 2048,
-  "cx": 1059.75,
-  "cy": 992.25,
-  "r": 882.9000244140625
+  "file": "burst/x_steel_ladle.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  },
  "minds": {
   "file": "burst/full_minds.png",
@@ -127,7 +129,7 @@
   "cy": 700.0,
   "r": 682.9268292682927,
   "onBlack": true,
-  "d": 600
+  "d": 720
  },
  "netsphere": {
   "file": "",
@@ -138,5 +140,13 @@
   "r": 360,
   "onBlack": true,
   "d": 720
+ },
+ "tokamak": {
+  "file": "burst/x_tokamak.jpg",
+  "w": 1920,
+  "h": 1080,
+  "cx": 960,
+  "cy": 540,
+  "r": 360
  }
 }

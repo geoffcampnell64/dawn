@@ -304,8 +304,8 @@ SHOTS = {
     'P1-004a': dict(frames=92, lens=150, fstop=4.0, cam=(-0.344, -0.516, 0.021), aim=(0, 0, 0.0), push=0.02, exposure=-0.7,
                     theta=[(0.0, 90 - 146, 85), (2.30, 90, 30), (3.80, 92, 1)],
                     z=[(0.0, 0.0015), (3.8, 0.0020)], wob=3,
-                    face=(2.30, 3.45, 0.507)),     # swing round to face the coin straight on: start, end (shot s), final distance (m)
-                                                   # 0.507 m at 150 mm -> the coin is about 600 px across, centred and upright
+                    face=(2.30, 3.45, 0.4225)),    # swing round to face the coin straight on: start, end (shot s), final distance (m)
+                                                   # 0.4225 m at 150 mm -> the coin is 720 px across (the burst's shared circle), centred and upright
 }
 def hermite(keys, t):
     """Smooth curve through (time, value, slope-per-second) keys; slopes taken from the keys (cubic Hermite)."""
