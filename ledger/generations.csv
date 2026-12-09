@@ -102,3 +102,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-A02,fal,bytedance/seedream/v5.5/text-to-image,blackboard_v1,~$0.03,test
 2026-12-09,P1-A20,fal,seedream5.5-edit,wafer_macro_v1,0.03 USD,pending,gen/sectionA
 2026-12-09,P1-A02,fal,seedream5.5-t2i,blackboard_v1,0.03 USD,pending,gen/sectionA
+2026-12-09,P1-A02,fal,bytedance/seedream/v5.5/edit,blackboard_clean_v1,~$0.03,test
