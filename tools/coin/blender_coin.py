@@ -53,12 +53,13 @@ if MODE == 'encode':
     files = sorted(f for f in os.listdir(src) if f.endswith('.png'))
     dst = os.path.join(ROOT, 'assets', 'coin', 'shots'); os.makedirs(dst, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True); e = bpy.context.scene
-    se = e.sequence_editor_create(); col = getattr(se, 'strips', None) or se.sequences
+    se = e.sequence_editor_create(); col = se.strips if hasattr(se, 'strips') else se.sequences   # Blender 5: strips (an empty one is falsy)
     st = col.new_image(name=shot, filepath=os.path.join(src, files[0]), channel=1, frame_start=1)
     for f in files[1:]: st.elements.append(f)
     e.frame_start, e.frame_end = 1, len(files); e.render.fps = 24
     e.render.resolution_x, e.render.resolution_y, e.render.resolution_percentage = 1920, 1080, 100
     e.view_settings.view_transform = 'Standard'; e.render.use_sequencer = True
+    if hasattr(e.render.image_settings, 'media_type'): e.render.image_settings.media_type = 'VIDEO'   # Blender 5: video formats sit under media_type
     e.render.image_settings.file_format = 'FFMPEG'; e.render.ffmpeg.format = 'MPEG4'; e.render.ffmpeg.codec = 'H264'
     e.render.ffmpeg.constant_rate_factor = 'HIGH'; e.render.ffmpeg.ffmpeg_preset = 'GOOD'
     e.render.filepath = os.path.join(dst, f'{shot}_v01.mp4')
