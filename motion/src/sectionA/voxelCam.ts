@@ -61,11 +61,11 @@ export const yearB = (u: number) => {
 export const machB = (u: number) => Math.min(108200, machine(yearB(u)));    // trillion h (= cubes)
 
 const A_END = poseA(CUT);
-const LEAP_R = 0.98, LEAP_S = 1.2, END_S = [W * 0.27, H * 0.81];
+const LEAP_R = 1.25, LEAP_S = 0.75, END_S = [W * 0.27, H * 0.81];
 export const SCHED_B: RateSched = {t0: 0, lnd0: lnDist(SCHED_A, CUT), r0: rateAt(SCHED_A, CUT), steps: [
   [KBb.by - 0.9, 1.6, 0.22],             // 2028.8 -> 2030: out to the 11 x 11 square
   [KBb.n120 + 0.1, 1.4, -0.17],          // the 2030 hold: a slow drift
-  [T_LEAP0 - 1.0, 1.2, LEAP_R],          // the leap: x10 in width about every 2.3 s, leading the carpet
+  [T_LEAP0 - 0.9, 1.0, LEAP_R],          // the leap: x10 in width about every 2.3 s, leading the carpet
   [T_LEAP0 + LEAP_S, 2.6, -LEAP_R - 0.054], // and the long settle onto a drift for the payoff
 ]};
 export const carpetCentre = new THREE.Vector3(MX0 + 329 * PM / 2, 0.5, ZF - 329 * PM / 2);
