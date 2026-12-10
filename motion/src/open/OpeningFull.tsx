@@ -6,7 +6,7 @@
 //   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "well" 19.40 · "there." ends 21.44
 // Coin: P1-004 (Blender) rendered; P1-004a (the hang) is its last test still until rendered.
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FPS} from '../lib/theme';
 import {WellsEarth} from '../type/WellsEarth';
 import {HeatFrames} from '../type/HeatFrames';
@@ -22,6 +22,12 @@ export const L17_AT = L15_AT + 5.6, END = L17_AT + 2.6 + 1.0;     // the title h
 const XF = 1.2;                                                // title -> Part One: the heat bloom starts this long before L17
 export const OPENING_FRAMES = sec(END);
 
+// a slow push (1.00 -> 1.10) toward the lower left, where the cutting head and the molten cut are
+const SlowPush: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), k = 1 + 0.1 * f / Math.max(1, durationInFrames - 1);
+  return <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '30% 45%'}}>{children}</AbsoluteFill>;
+};
+
 export const OpeningFull: React.FC = () => {
   const at = (x: number) => sec(x), span = (a: number, b: number) => sec(b) - sec(a);
   const seg = (a: number, b: number, el: React.ReactNode) => <Sequence from={at(a)} durationInFrames={span(a, b)}>{el}</Sequence>;
@@ -29,7 +35,7 @@ export const OpeningFull: React.FC = () => {
     {seg(0, L1 + CUT.think, <WellsEarth />)}
     {seg(L1 + CUT.think, L1 + CUT.port, <OffthreadVideo src={staticFile('open/thinking_mcc_v2.mp4')} muted />)}
     {seg(L1 + CUT.port, L1 + CUT.phys, <OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted startFrom={sec(1.2)} />)}
-    {seg(L1 + CUT.phys, L1 + CUT.paper, <OffthreadVideo src={staticFile('open/P1-003a_v02.mp4')} muted playbackRate={0.91} />)}
+    {seg(L1 + CUT.phys, L1 + CUT.paper, <SlowPush><OffthreadVideo src={staticFile('open/physical_flamecut.mp4')} muted /></SlowPush>)}  {/* real: robotic flame-cutting of steel girders (FERROFLEX AG, CC BY 3.0, Wikimedia Commons); replaced the generated palletising shot */}
     {seg(L1 + CUT.paper, L1 + CUT.coin, <PaperBeat />)}
     {/* one continuous coin (P1-004 time-remapped, tools/edit/coin_remap.py): flicked up from below, slowing to a coast on heads
         (never a full stop), centred at 720 px, growing with the burst through its first beat */}
