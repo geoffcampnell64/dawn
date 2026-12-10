@@ -306,6 +306,13 @@ SHOTS = {
                     z=[(0.0, 0.0015), (3.8, 0.0020)], wob=3,
                     face=(2.30, 3.45, 0.4225)),    # swing round to face the coin straight on: start, end (shot s), final distance (m)
                                                    # 0.4225 m at 150 mm -> the coin is 720 px across (the burst's shared circle), centred and upright
+    # COIN-TURN (10 Dec): the master for every later coin appearance (end of Part One L35, end of Part Two, the close).
+    # Same camera, lens and key as P1-004 at its end position. The coin turns end over end at a CONSTANT 60 deg/s (one turn
+    # per 6 s) and never settles; heads faces the lens at 3.0 s and 9.0 s, tails at 6.0 s and 12.0 s, edge-on in between.
+    # 14 s. Each later scene cuts a different stretch of it under its own grade. --alpha renders RGBA (transparent film).
+    'COIN-TURN': dict(frames=336, lens=100, fstop=2.8, cam=(0.035, -0.30, -0.045), aim=(0, 0, 0.004), push=0.02,
+                      theta=[(0.0, -90, 60), (14.0, 750, 60)],
+                      z=[(0.0, 0.0040), (14.0, 0.0070)], wob=4),
 }
 def hermite(keys, t):
     """Smooth curve through (time, value, slope-per-second) keys; slopes taken from the keys (cubic Hermite)."""
@@ -324,6 +331,8 @@ if MODE in SHOTS:
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5            # 180-degree shutter
     sc.view_settings.exposure = S.get('exposure', 0.0)
     sc.render.use_persistent_data = True                                            # don't rebuild the scene every frame
+    if '--alpha' in args:                                                           # RGBA: the coin over other plates (the close)
+        sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'
     cam_data.lens = S['lens']; cam_data.dof.aperture_fstop = S['fstop']
     c0 = Vector(S['cam']); aim = Vector(S['aim'])
     for f in range(1, S['frames'] + 1):
@@ -355,7 +364,7 @@ if MODE in SHOTS:
     out = os.path.join(ROOT, 'renders', 'coin', MODE); os.makedirs(out, exist_ok=True)
     if TEST:   # three stills at half size, 32 samples: start, the word beat, end -> assets/coin/checks/ (tracked)
         sc.render.resolution_percentage = 50; sc.cycles.samples = 32
-        beats = {'P1-004': [1, 137, 175], 'P1-004a': [1, 56, 92]}[MODE]
+        beats = {'P1-004': [1, 137, 175], 'P1-004a': [1, 56, 92], 'COIN-TURN': [1, 73, 109, 145]}[MODE]
         for f in beats:
             sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f'{MODE}_test_f{f:03d}.png'); bpy.ops.render.render(write_still=True)
         sys.exit(0) if bpy.app.background else None

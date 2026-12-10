@@ -70,7 +70,7 @@ Render 1080p at 24 fps (or 12 fps + RIFE if Q0 says so), with the passes beauty,
 - **P5-010:** the same camera as the P1 "today" frame, sun +8°. The 2 ivory cubes are now glass and the 6 ember cubes are unchanged. Slow 10° orbit, 10 s.
 - **P7-021:** the same camera, sun +20°. Machine physical work matches the human ember cubes (2041). 10 s.
 
-## Q5 · Coin master turn · GATED (needs: Geoff's yes; it is the same model and camera as P1-004, with more frames, not a new angle)
+## Q5 · Coin master turn · APPROVED 10 Dec (tools/coin/blender_coin.py --mode COIN-TURN --alpha)
 Section C's coin (end of Part One) and the close need a coin that **turns and never settles**. The plan is to slow P1-004 with interpolation, which can smear the relief. A native render is cleaner:
 - **Clip:** the P1-004 camera and key, the coin in the coast phase turning end over end at a constant speed, never squaring up. 12 s, rendered at **96 fps** (1,152 frames) and played at 24 fps for real slow motion.
 - **Alpha:** add `--alpha` for an RGBA version, so the close can sit the coin over the NASA limb plate.
