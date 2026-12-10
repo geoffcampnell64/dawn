@@ -4,6 +4,7 @@
 import React from 'react';
 import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {F_MACHINE, FPS} from '../lib/theme';
+import {onScreen} from '../credits';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));       // hard ease-out (the minds' snap)
@@ -21,7 +22,7 @@ export const usePt = (at: number) => at + useCurrentFrame() / FPS;
 // small mono source caption, bottom-left (house rule)
 export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false}) => (
   <div style={{position: 'absolute', left: 64, bottom: 44, maxWidth: 1500, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.88 * o,
-    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent'}}>{t}</div>
+    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent'}}>{onScreen(t)}</div>
 );
 
 // real footage: a slow push (house rule: slow camera) toward `origin`; `from` = seconds into the source

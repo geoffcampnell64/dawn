@@ -9,6 +9,7 @@ import wordsJson from '../../../vo/P2/words.json';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {useLayoutEffect, useRef} from 'react';
 import {H as HH, W as WW} from '../lib/theme';
+import {onScreen} from '../credits';
 
 export const P2B_AT = 203.963;
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -27,7 +28,7 @@ export const useT = (at: number) => at + useCurrentFrame() / FPS;
 // small mono source caption, bottom-left (house rule)
 export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false}) => (
   <div style={{position: 'absolute', left: 64, bottom: 44, maxWidth: 1600, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
-    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{t}</div>
+    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>
 );
 // a direct label on footage (narrator voice), bottom-left above the caption
 export const Label: React.FC<{t: string; o?: number; y?: number}> = ({t, o = 1, y = 104}) => (

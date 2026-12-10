@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {F_MACHINE, F_NARRATOR, H, W} from '../lib/theme';
 import {Odo} from './cubeKit';
 import {lin, project, smooth, VC, VWorld} from './voxelWorld';
+import {onScreen} from '../credits';
 
 export const fade = (T: number, a: number, b = 1e9, d = 0.35) => Math.min(lin(T, a, a + d), 1 - lin(T, b, b + d));
 export const wipe = (T: number, a: number, d = 0.4) => lin(T, a - 0.05, a - 0.05 + d);
@@ -93,7 +94,7 @@ export const Key: React.FC<{op?: number; voxel?: number}> = ({op = 1, voxel = 1}
   <Txt x={1848} y={70} s={26} a="right" op={op}>1 cube = 1 trillion hours of work a year</Txt>
   <Txt x={1848} y={106} s={22} c={VC.dim} a="right" op={op * voxel}>1 voxel = 1 billion hours</Txt>
 </>;
-export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <Txt x={120} y={1056} s={18} c={VC.dim} op={op}>{text}</Txt>;
+export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <Txt x={120} y={1056} s={18} c={VC.dim} op={op}>{onScreen(text)}</Txt>;
 
 // a leader from a projected point up to a label
 export const Leader: React.FC<{from: [number, number]; to: [number, number]; c: string; op: number; p?: number}> = ({from, to, c, op, p = 1}) => {

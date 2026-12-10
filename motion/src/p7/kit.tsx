@@ -7,6 +7,7 @@ import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
 import linesJson from '../../../vo/P7/lines.json';
 import wordsJson from '../../../vo/P7/words.json';
+import {onScreen} from '../credits';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
@@ -39,7 +40,7 @@ export const cue = (L: string, w: string, n = 1, end = false) => {
 // small mono source caption, bottom-left (house rule)
 export const Caption: React.FC<{t: string; o?: number; c?: string}> = ({t, o = 1, c = '#C9C2B6'}) => (
   <div style={{position: 'absolute', left: 64, bottom: 44, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
-    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{t}</div>
+    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>
 );
 // a direct label on footage (narrator voice), bottom-left above the caption
 export const Label: React.FC<{t: string; o?: number; y?: number; size?: number}> = ({t, o = 1, y = 104, size = 40}) => (

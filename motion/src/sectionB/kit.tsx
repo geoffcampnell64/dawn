@@ -9,6 +9,7 @@ import words from '../../../vo/P1/words.json';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {cueIn} from './spoken';
+import {onScreen} from '../credits';
 
 export {INKS};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -39,7 +40,7 @@ export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: u
 
 // ---- small mono caption, bottom-left (sources, "simulation", "illustrative") ----
 export const Caption: React.FC<{t: string; o?: number; y?: number}> = ({t, o = 1, y = 34}) => (
-  <div style={{position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{t}</div>);
+  <div style={{position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>);
 
 // ---- the living ink web: nodes scattered in a region (rects), drifting, snapping each epoch; links form and break ----
 export type LiveWeb = {x: Float32Array; y: Float32Array; c: Uint8Array; ph: Float32Array; cl: Int32Array; nb: Int32Array; n: number};

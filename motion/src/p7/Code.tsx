@@ -81,7 +81,7 @@ export const Drift: React.FC<{at: number}> = ({at}) => {
     }
     ctx.globalAlpha = 1;
   }, [t]);
-  const yr = Math.floor(lerp(2029, 2040, u01(t, C.slower + 0.2, at + 6.4)));
+  const yr = Math.floor(lerp(2029, 2040, u01(t, C.slower + 0.2, C.years + 0.6)));
   return <AbsoluteFill style={{opacity: fade(t, at, at + 0.5)}}>
     {canvas}
     <Lab x={110} y={80} t="the runs that went badly" size={40} o={fade(t, at, at + 0.6) * (1 - fade(t, C.slower - 0.4, C.slower))} />

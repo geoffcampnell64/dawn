@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
+import {onScreen} from '../credits';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
@@ -37,7 +38,7 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
 export const Source: React.FC<{t: string; dark?: boolean}> = ({t, dark}) => {
   const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9);
   return <div style={{position: 'absolute', left: 64, bottom: 40, maxWidth: 1500, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.92,
-    textShadow: dark ? undefined : '0 1px 3px rgba(0,0,0,0.9)'}}>{t}</div>;
+    textShadow: dark ? undefined : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
 };
 
 // a number line that lands on its word (narrator face, lower left, over a soft floor so it reads on footage)

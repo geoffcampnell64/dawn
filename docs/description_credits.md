@@ -1,0 +1,155 @@
+# Video description credits (stock footage not credited on screen)
+
+Footage and photos from Pixabay (Pixabay Content License), including:
+
+- Pixabay
+- Pixabay 10176
+- Pixabay 121043
+- Pixabay 141268
+- Pixabay 141581
+- Pixabay 170134, fernando_Batista35
+- Pixabay 17794
+- Pixabay 17794 (ChristianZ001
+- Pixabay 182082
+- Pixabay 239282 (InOldNews
+- Pixabay 243610, ammarvid
+- Pixabay 243809
+- Pixabay 29342 (Pentapfel
+- Pixabay 29342 by Pentapfel
+- Pixabay 41825, LadislavBur
+- Pixabay 41825, the drone's next pass
+- Pixabay 41826
+- Pixabay 62022
+- Pixabay 76395
+- Pixabay 76395 (lumosajans
+- Pixabay Content License
+- Pixabay Content License | https://pixabay.com/videos/id-102907/ | 1
+- Pixabay Content License | https://pixabay.com/videos/id-106705/ | 1
+- Pixabay Content License | https://pixabay.com/videos/id-135849/ | r
+- Pixabay Content License | https://pixabay.com/videos/id-140071/ | 3
+- Pixabay Content License | https://pixabay.com/videos/id-17794/ | sl
+- Pixabay Content License | https://pixabay.com/videos/id-17799/
+- Pixabay Content License | https://pixabay.com/videos/id-271463/ | 3
+- Pixabay Content License | https://pixabay.com/videos/id-29342/ | gr
+- Pixabay Content License | https://pixabay.com/videos/id-41825/ | 25
+- Pixabay Content License | used in P2B
+- Pixabay photo 2382186 by yassineexo | Pixabay Content License | htt
+- Pixabay photo 2560454 | Pixabay Content License
+- Pixabay photo 5055929 by Mrdidg | Pixabay Content License | https:/
+- Pixabay photo 647399 by zephylwer0 | Pixabay Content License | http
+- Pixabay photo 6704176 by HansLinde | Pixabay Content License | http
+- Pixabay video 10000 by PolishSights | Pixabay Content License | htt
+- Pixabay video 100339 by YuriiKarpenko | Pixabay Content License | h
+- Pixabay video 10176 by chayka1270 | Pixabay Content License | https
+- Pixabay video 10176 by chayka1270 | Pixabay Content License | used
+- Pixabay video 102907 by PaftDrunk (commuters on station escalator
+- Pixabay video 10447 by 2427999 | Pixabay Content License | https://
+- Pixabay video 104696 by Amirirani | Pixabay Content License | https
+- Pixabay video 106705 by AlexKopeykin (teacher with her class, prima
+- Pixabay video 109166 by mplace_911 | Pixabay Content License | http
+- Pixabay video 119349 by JamesReaJr | Pixabay Content License | http
+- Pixabay video 119924 by terryvalle | Pixabay Content License | http
+- Pixabay video 119925 by terryvalle | Pixabay Content License | http
+- Pixabay video 121043 by suinlim5 | Pixabay Content License | https:
+- Pixabay video 121043 by suinlim5 | Pixabay Content License | used i
+- Pixabay video 121849 by Ambient_Nature_Atmosphere | Pixabay Content
+- Pixabay video 130239 by RizqiPandu | Pixabay Content License | http
+- Pixabay video 135849 by messden (welder, black shop
+- Pixabay video 135849 by messden | Pixabay Content License | https:/
+- Pixabay video 135892 by TRAPHITHO | Pixabay Content License | https
+- Pixabay video 140071 by u_s0iw77zbfj (Hong Kong, Central
+- Pixabay video 141268 by JuliusH | Pixabay Content License | https:/
+- Pixabay video 141268 by JuliusH | Pixabay Content License | used in
+- Pixabay video 141581 by we-o_rd35pxa9_zqvu1rca | Pixabay Content Li
+- Pixabay video 142196 by 31166478 | Pixabay Content License | https:
+- Pixabay video 143379 (Amorn_mimi
+- Pixabay video 143379 by Amorn_mimi | Pixabay Content License
+- Pixabay video 143379 by Amorn_mimi | Pixabay Content License | http
+- Pixabay video 152367 by 五小鱼 | Pixabay Content License | https://pix
+- Pixabay video 152624 (MarandaP
+- Pixabay video 152624 by MarandaP | Pixabay Content License | https:
+- Pixabay video 159457 by roserpetrus | Pixabay Content License | htt
+- Pixabay video 159678 by CreativeCommonsCentral | Pixabay Content Li
+- Pixabay video 16707 by RoyBuri | Pixabay Content License | https://
+- Pixabay video 170134 by fernando_Batista35 | Pixabay Content Licens
+- Pixabay video 17794 by ChristianZ001 | Pixabay Content License | ht
+- Pixabay video 17794 by ChristianZ001, beating human cardiomyocytes
+- Pixabay video 17799 (ChristianZ001
+- Pixabay video 17799 by ChristianZ001 (cardiomyocyte microtissue
+- Pixabay video 17799 by ChristianZ001 | Pixabay Content License | ht
+- Pixabay video 182082 by HieuNghiaMini | Pixabay Content License | h
+- Pixabay video 182082 | Pixabay Content License | used in P6 P6-010
+- Pixabay video 199001 by Matthias_Groeneveld | Pixabay Content Licen
+- Pixabay video 199788 by 19168820 | Pixabay Content License | https:
+- Pixabay video 208788 by Ian5152 | Pixabay Content License | https:/
+- Pixabay video 21175 (ChristianBodhi
+- Pixabay video 21175 by ChristianBodhi | Pixabay Content License | h
+- Pixabay video 2151 (FindingFootage
+- Pixabay video 2151 by FindingFootage | Pixabay Content License | ht
+- Pixabay video 216315 by Radds | Pixabay Content License | https://p
+- Pixabay video 223170 by useche360 | Pixabay Content License | https
+- Pixabay video 23008 by bellergy | Pixabay Content License | https:/
+- Pixabay video 23759 by bellergy | Pixabay Content License | https:/
+- Pixabay video 239282 by InOldNews | Pixabay Content License | https
+- Pixabay video 242599 by lazarosv | Pixabay Content License | https:
+- Pixabay video 243610 by ammarvid | Pixabay Content License | https:
+- Pixabay video 243809 by ammarvid | Pixabay Content License | https:
+- Pixabay video 243809 by ammarvid | Pixabay Content License | used i
+- Pixabay video 24999 by Engin_Akyurt | Pixabay Content License | htt
+- Pixabay video 262188 by Kost9n4 | Pixabay Content License | https:/
+- Pixabay video 262464 by EqualStock | Pixabay Content License | http
+- Pixabay video 262471 by EqualStock | Pixabay Content License | http
+- Pixabay video 265360 by EqualStock | Pixabay Content License | http
+- Pixabay video 271463 by EqualStock (textile line worker at her mach
+- Pixabay video 28444 by Mickey579 | Pixabay Content License | https:
+- Pixabay video 29021 by postcardtrip | Pixabay Content License | htt
+- Pixabay video 29342 by Pentapfel | Pixabay Content License | https:
+- Pixabay video 29342 by Pentapfel, Roque de los Muchachos Observator
+- Pixabay video 29413 by adege | Pixabay Content License | https://pi
+- Pixabay video 3134 by Life-Of-Vids | Pixabay Content License | http
+- Pixabay video 337950 by TPMotion | Pixabay Content License | https:
+- Pixabay video 37359 by MasterProdigy | Pixabay Content License | ht
+- Pixabay video 376591 by doktorkleinmusic | Pixabay Content License
+- Pixabay video 377880 by mignic | Pixabay Content License | https://
+- Pixabay video 381808 by The_Cheese_Burger | Pixabay Content License
+- Pixabay video 41825 by LadislavBur (same site and day as Part One C
+- Pixabay video 41826 by LadislavBur | Pixabay Content License | http
+- Pixabay video 43043 by xat-ch | Pixabay Content License | https://p
+- Pixabay video 44765 by FreeCreativeStuff | Pixabay Content License
+- Pixabay video 44887 by LadislavBur | Pixabay Content License | http
+- Pixabay video 47023 by bhumitt | Pixabay Content License | https://
+- Pixabay video 49815 (Hassas_Arts
+- Pixabay video 49815 by Hassas_Arts | Pixabay Content License | http
+- Pixabay video 49816 (Hassas_Arts
+- Pixabay video 49816 by Hassas_Arts | Pixabay Content License | http
+- Pixabay video 50352 by meztravel | Pixabay Content License | https:
+- Pixabay video 50568 by MingMedia | Pixabay Content License | https:
+- Pixabay video 53364 (Close-UpStock
+- Pixabay video 53364 by Close-UpStock | Pixabay Content License | ht
+- Pixabay video 5858
+- Pixabay video 5858 (solar trackers at sunrise
+- Pixabay video 5858 by 3444753 | Pixabay Content License | https://p
+- Pixabay video 6096
+- Pixabay video 6096 by 3593622 | Pixabay Content License | https://p
+- Pixabay video 62022 by Neugiernase | Pixabay Content License | http
+- Pixabay video 62022 by Neugiernase | Pixabay Content License | used
+- Pixabay video 6387 by Coverr-Free-Footage | Pixabay Content License
+- Pixabay video 66598 by AlexKopeykin | Pixabay Content License | htt
+- Pixabay video 76395 by lumosajans | Pixabay Content License | https
+- Pixabay video 76396 by lumosajans | Pixabay Content License | https
+- Pixabay video 78363 by FnBTV | Pixabay Content License | https://pi
+- Pixabay video 83596 (tomalauphi
+- Pixabay video 83596 by tomalauphi | Pixabay Content License | https
+- Pixabay video 86119 by Thomas-Ritter | Pixabay Content License | ht
+- Pixabay video 86350 by skyscrappers | Pixabay Content License | htt
+- Pixabay video 88220 by Digital_Expert | Pixabay Content License | h
+- Pixabay video 88223 by Digital_Expert | Pixabay Content License | h
+- Pixabay video 88226 by Digital_Expert | Pixabay Content License | h
+- Pixabay, HansLinde
+- Pixabay, Mrdidg
+- Pixabay, same
+- Pixabay, yassineexo
+- Pixabay, zephylwer0
+- Pixabay; the same build as Part One's foundation pour
+
+CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here with author, title and licence; see assets/broll/CREDITS.txt for the full list.

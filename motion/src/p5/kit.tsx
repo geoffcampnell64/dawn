@@ -8,6 +8,7 @@ import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
 import linesJson from '../../../vo/P5/lines.json';
 import wordsJson from '../../../vo/P5/words.json';
+import {onScreen} from '../credits';
 
 export {FPS, W, H, F_MACHINE, F_NARRATOR};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -48,7 +49,7 @@ export const useT = (at: number) => at + useCurrentFrame() / FPS;
 // small mono source caption, bottom-left (house rule: every real image and chart states its source)
 export const Caption: React.FC<{t: string; o?: number; c?: string}> = ({t, o = 1, c = '#D8D2CA'}) => (
   <div style={{position: 'absolute', left: 64, bottom: 40, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.92 * o,
-    textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{t}</div>
+    textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>
 );
 // a soft floor so type reads on footage (no glow; only darkens the bottom)
 export const Floor: React.FC<{o?: number; from?: number}> = ({o = 1, from = 58}) =>

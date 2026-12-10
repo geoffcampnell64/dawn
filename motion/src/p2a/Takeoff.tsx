@@ -194,7 +194,7 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
     {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, 13.6, 14.2) * M, 22)}
     {lab(si.x - 150, si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * M, 26)}
     {lab(sx(GX[0] - 330) + 4, sy(-430) - 44, 'one private company', '#F5E6DE', fence, 28)}
-    {lab(sx(GX[0] - 330) + 4, sy(560) + 16, 'its leaders: elected by nobody', '#F5E6DE', smooth(u01(t, ELECT_AT, ELECT_AT + 0.4)), 26)}
+    {lab(sx(GX[0] - 330) + 4, sy(560) + 16, 'whose leaders nobody elected', '#F5E6DE', smooth(u01(t, ELECT_AT, ELECT_AT + 0.4)), 26)}
   </AbsoluteFill>;
 };
 
@@ -216,7 +216,8 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   const kc = checking(t), kcx = gx(kc);
   const mk = {x: AX0 - 120, y: IY};                                                          // the makers, at the root of the intent line
   const nb = mpos(NG - 1);
-  return <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}>
+  return <><Caption o={ax * L} t="Illustrative, not simulation output: one mind = one model generation; spacing, sizes and drift are drawn to show the argument" />
+  <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}>
     {/* time axis (linear), the whole lineage on Jan 2027 - Jul 2028 */}
     <g opacity={ax}>
       <line x1={AX0} x2={AX1} y1={AY} y2={AY} stroke={MIST} strokeWidth={1} />
@@ -227,8 +228,8 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     <g opacity={intent}>{[0, 1, 2].map((p) => <rect key={p} x={mk.x - 8 + (p % 2) * 16} y={IY - 18 + p * 12} width={11} height={11} fill={HOT} />)}</g>
     {mono(AX0 + 40, IY - 22, 'what its makers intended', HOT, fadeAt(C_MAKERS, C_EVEN - 0.3), 26)}
     {mono(AX0 + 40, IY - 22, 'what its makers intend, exactly', HOT, fadeAt(C_EXACTLY, C_WHOSE - 0.2), 26)}
-    {mono(mk.x - 20, IY + 58, 'its makers', HOT, fadeAt(C_WHOSE, L_OUT0), 24)}
-    {mono(mk.x - 20, IY + 90, 'whose intentions?', WHITE, fadeAt(C_INTENTIONS, L_OUT0), 28)}
+    {mono(mk.x - 20, IY + 58, 'its makers', HOT, fadeAt(C_WHOSE, C_PEOPLE2 - 0.2), 24)}
+    {mono(mk.x - 20, IY + 90, 'whose intentions?', WHITE, fadeAt(C_INTENTIONS, C_PEOPLE2 - 0.2), 28)}
     {/* "People have never agreed on what counts as good": a crowd, each with its own line of good */}
     {CROWD.map((p, k) => { const o = smooth(u01(t, C_PEOPLE2 + p.d * 0.12, C_PEOPLE2 + p.d * 0.12 + 0.3)), ln = smooth(u01(t, C_AGREED + p.d * 0.1, C_AGREED + p.d * 0.1 + 0.9));
       return o > 0 && <g key={k} opacity={o * 0.9}><rect x={p.x} y={p.y - 5} width={10} height={10} fill={HOT} />
@@ -240,15 +241,16 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
       <rect x={gx(i) - 11} y={AY - OUT[i] * grow(i)} width={22} height={OUT[i] * grow(i)} fill={COOL} opacity={0.85} />
       <rect x={gx(i) - 11} y={AY - REV} width={22} height={REV} fill={HOT} opacity={i < 2 ? smooth(u01(t, C_SAMPLE, C_SAMPLE + 0.3)) : 1} />
     </g>)}
-    {mono(gx(0) + 24, AY - OUT[0] + 18, 'what it produces', COOL_G, fadeAt(C_PRODUCES, C_EACH), 24)}
+    {mono(gx(0) + 22, AY - OUT[0] - 14, 'what it produces', COOL_G, fadeAt(C_PRODUCES, C_EACH), 24)}
     {/* people: a few ember squares reviewing a small sample (the warm slice); later they fall behind, still on an old generation */}
     <g opacity={smooth(u01(t, C_PEOPLE, C_PEOPLE + 0.3))}>
-      {[0, 1, 2, 3, 4, 5].map((p) => { const x = kcx + 24 + (p % 3) * 15, y = AY - 44 + Math.floor(p / 3) * 15, k = snap(u01(t, C_SAMPLE + p * 0.08, C_SAMPLE + p * 0.08 + 0.3));
+      {[0, 1, 2, 3, 4, 5].map((p) => { const x = kcx - 70 + (p % 3) * 15, y = AY - 27 + Math.floor(p / 3) * 15, k = snap(u01(t, C_SAMPLE + p * 0.08, C_SAMPLE + p * 0.08 + 0.3));
         return <g key={p}><rect x={x} y={y} width={10} height={10} fill={HOT} />
-          {p === 0 && <line x1={x} y1={y + 10} x2={x + (kcx + 6 - x) * k} y2={y + 10 + (AY - REV / 2 - y - 10) * k} stroke={HOT} strokeWidth={1.2} />}</g>; })}
+          {p === 2 && <line x1={x + 10} y1={y + 5} x2={x + 10 + (kcx - 12 - x - 10) * k} y2={y + 5 + (AY - REV / 2 - y - 5) * k} stroke={HOT} strokeWidth={1.2} />}</g>; })}
     </g>
-    {mono(gx(0) + 24, AY - 58, 'people review a small sample', HOT, fadeAt(C_SAMPLE, C_EACH), 24)}
-    {mono(kcx + 24, AY - 58, 'people: still checking generation ' + (kc + 1), HOT, fadeAt(C_CHECK, C_VISIBLE), 24)}
+    {mono(gx(0) + 22, AY - 4, 'people review a small sample', HOT, fadeAt(C_SAMPLE, C_EACH), 24)}
+    <g opacity={fadeAt(C_CHECK, C_VISIBLE)}><line x1={kcx - 55} x2={kcx - 55} y1={622} y2={AY - 34} stroke={HOT} strokeWidth={1} opacity={0.7} />
+      {mono(kcx - 70, 610, 'people: still checking generation ' + (kc + 1), HOT, 1, 24)}</g>
     {/* the goal line (DRIFT ink): through each mind; it slips a little further below the intent at each hand-down */}
     <g opacity={goalVis}>
       <polyline points={[`${gx(0) - 95},${IY + drOff(0, t)}`, ...MON.slice(0, last + 1).map((_, i) => `${gx(i)},${IY + drOff(i, t)}`)].join(' ')} fill="none" stroke={DRIFT} strokeWidth={2.2} opacity={0.95} />
@@ -257,11 +259,11 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     </g>
     {/* hand-downs: arcs gen i -> i+1. The first carries everything it hands down, in the drift ink */}
     {MON.slice(0, NG - 1).map((_, i) => { const a = mpos(i), b = mpos(i + 1), o = i === 0 ? ax : born[i + 1]; if (o <= 0) return null;
-      const h = Math.min(90, (b.x - a.x) * 0.45), col = i === 0 && t < C_DRIFT ? STEEL : DRIFT, op = i === 0 && t < C_DRIFT ? 0.5 : 0.8 * outside;
+      const h = Math.min(50, (b.x - a.x) * 0.45), col = i === 0 && t < C_DRIFT ? STEEL : DRIFT, op = i === 0 && t < C_DRIFT ? 0.5 : 0.8 * outside;
       return <path key={i} d={`M ${a.x + 8} ${a.y - 46} Q ${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 46 - h} ${b.x - 6} ${b.y - 42}`} fill="none" stroke={col} strokeWidth={i === 0 ? 2 : 1.4} opacity={op * o} />; })}
-    {mono((gx(0) + gx(1)) / 2, IY - 150, 'trains', STEEL, fadeAt(L_IN1, C_DRIFT), 22, 'middle')}
-    {RELAY_L.map((s, q) => mono((gx(0) + gx(1)) / 2, IY - 236 + q * 26, s, DRIFT, fadeAt(C_EVERY + q * 0.18, C_EACH), 22, 'middle'))}
-    {mono((gx(0) + gx(1)) / 2, IY - 262, 'everything it hands down:', '#9FEFFF', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
+    {mono((gx(0) + gx(1)) / 2, IY - 100, 'trains', STEEL, fadeAt(L_IN1, C_DRIFT), 22, 'middle')}
+    {RELAY_L.map((s, q) => mono((gx(0) + gx(1)) / 2, IY - 152 + q * 23, s, DRIFT, fadeAt(C_EVERY + q * 0.18, C_EACH), 22, 'middle'))}
+    {mono((gx(0) + gx(1)) / 2, IY - 178, 'everything it hands down:', '#9FEFFF', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
     {mono(gx(1) + 50, IY + DR[1] + 40, 'generation 2 learns it', DRIFT, fadeAt(C_LEARNS, C_EACH + 0.3), 24)}
     {/* gaps between generations: months -> weeks */}
     {gaps.map(([i, s, at]) => { const o = smooth(u01(t, Math.max(at, BORN[i + 1]), Math.max(at, BORN[i + 1]) + 0.3)); return o > 0 && <g key={i} opacity={o}>
@@ -279,11 +281,9 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
       <line x1={nb.x + 54} x2={nb.x + 66} y1={IY} y2={IY} stroke={DRIFT} strokeWidth={2} /><line x1={nb.x + 54} x2={nb.x + 66} y1={IY + DR[NG - 1]} y2={IY + DR[NG - 1]} stroke={DRIFT} strokeWidth={2} />
       {mono(nb.x + 76, IY + DR[NG - 1] / 2 + 12, 'misaligned', DRIFT, 1, 34)}
     </g>
-    {mono(nb.x + 76, IY + 58, 'from outside, the drift', STEEL, fadeAt(C_OUTSIDE, C_EVEN), 24)}
-    {mono(nb.x + 76, IY + 86, 'does not show', STEEL, fadeAt(C_OUTSIDE, C_EVEN), 24)}
+    {mono(1870, 200, 'from outside, the drift does not show', STEEL, fadeAt(C_OUTSIDE, C_EVEN), 26, 'end')}
     {/* header */}
-    <g opacity={ax}>{mono(110, 92, 'A lineage of models, each trained by the one before it', WHITE, 1, 30)}
-      {mono(110, 128, 'illustrative · one mind = one generation · bars: its output (cool), what people review (warm)', MIST, 1, 22)}</g>
-    <foreignObject x={0} y={0} width={W} height={H}><Caption o={ax} t="Illustrative, not simulation output: spacing, sizes and drift are drawn to show the argument" /></foreignObject>
-  </svg>;
+    <g opacity={ax}>{mono(110, 84, 'A lineage of models, each trained by the one before it', WHITE, 1, 30)}
+      {mono(1060, 84, '· illustrative', MIST, 1, 24)}</g>
+  </svg></>;
 };

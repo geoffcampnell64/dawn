@@ -155,8 +155,9 @@ const SITES = (() => {
 const SQ = {A: [1547, 489], u: [-70, 11], v: [53, 30], h: [-7, 75]};   // B8's first-frame machine cube, measured (render of CubesB8 f0)
 const CUBE_C = [1536, 549];
 const PSTAR: [number, number] = [1530, 676];             // the person whose job it is (below the cube)
-const HUBS: [number, number][] = [[1232, 640], [1388, 398], [1712, 352], [1846, 584], [1716, 846], [1402, 872], [1640, 720]];
-const LINKS: [number, number][] = [[0, 1], [0, 5], [0, 6], [1, 2], [2, 3], [3, 4], [4, 5], [6, 3], [6, 4]];
+// an open mesh that runs on past the right and bottom edges (the internet is far bigger than the frame)
+const HUBS: [number, number][] = [[1232, 640], [1400, 384], [1702, 304], [1866, 476], [1772, 872], [1418, 904], [1640, 724], [2010, 706], [1600, 1130], [2010, 250]];
+const LINKS: [number, number][] = [[0, 1], [0, 6], [0, 5], [1, 2], [2, 9], [2, 3], [3, 7], [6, 3], [6, 4], [4, 7], [4, 8], [5, 8]];
 const GW = 0;                                             // the gateway hub: where the cable lands
 // metro routing: diagonal first, then straight
 const metro = (a: [number, number], b: [number, number]): [number, number][] => {
@@ -171,10 +172,10 @@ const inCube = (x: number, y: number) => x > 1440 && x < 1630 && y > 460 && y < 
 const LEAVES = (() => {
   const r = rng(77), a: {x: number; y: number; hub: number}[] = [];
   HUBS.forEach((hb, k) => {
-    const n = k === GW ? 10 : 16 + Math.floor(r() * 8);
+    const n = k === GW ? 12 : 20 + Math.floor(r() * 10);
     for (let q = 0; q < n * 3 && a.filter((l) => l.hub === k).length < n; q++) {
       const th = r() * 6.283, rad = 30 + r() * 62, x = hb[0] + Math.cos(th) * rad, y = hb[1] + Math.sin(th) * rad * 0.9;
-      if (inCube(x, y) || x > W - 30 || y < 250 || y > H - 90 || Math.hypot(x - PSTAR[0], y - PSTAR[1]) < 24) continue;
+      if (inCube(x, y) || x > W - 12 || y < 250 || y > H - 12 || Math.hypot(x - PSTAR[0], y - PSTAR[1]) < 24) continue;
       a.push({x, y, hub: k});
     }
   });
@@ -443,7 +444,7 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       ctx.save(); ctx.translate(1560 + netX, 610); ctx.scale(1, 0.85); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 470);
       g.addColorStop(0, `rgba(0,0,0,${0.9 * netA})`); g.addColorStop(0.7, `rgba(0,0,0,${0.82 * netA})`); g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g; ctx.fillRect(-470, -470, 940, 940); ctx.restore();
-      const hubIn = (k: number) => snap((u - U.that - 0.35 - 0.12 * k) / 0.3) * netA;
+      const hubIn = (k: number) => snap((u - U.that - 0.35 - 0.06 * k) / 0.3) * netA;
       // backbones
       ctx.strokeStyle = STEEL; ctx.lineCap = 'round';
       LINKS.forEach(([a, b], e) => {
@@ -456,7 +457,7 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       const ep = Math.floor(u / 0.6);
       ctx.lineWidth = 0.8;
       for (let l = 0; l < NL; l++) {
-        const L = LEAVES[l], al = hubIn(L.hub) * snap((u - U.that - 0.55 - 0.12 * L.hub - hash(l, 2) * 0.4) / 0.25); if (al <= 0) continue;
+        const L = LEAVES[l], al = hubIn(L.hub) * snap((u - U.that - 0.45 - 0.06 * L.hub - hash(l, 2) * 0.3) / 0.25); if (al <= 0) continue;
         const p = leafXY(l), hb = hubXY(L.hub), jx = Math.sin(u * 0.9 + l) * 1.5, jy = Math.cos(u * 0.7 + l * 1.3) * 1.5;
         ctx.globalAlpha = 0.35 * al; ctx.strokeStyle = EMBER; ctx.beginPath();
         if (VR === 'D') { ctx.moveTo(hb[0], hb[1]); ctx.lineTo(p[0] + jx, p[1] + jy); }

@@ -7,6 +7,7 @@ import {F_MACHINE, F_NARRATOR, easeInOut} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {FPS, L} from './timing';
 import brain from './brain.json';
+import {onScreen} from '../credits';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ramp = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {...clamp, easing: easeInOut});
@@ -27,7 +28,7 @@ const Txt: React.FC<{x: number; y: number; size: number; o: number; c?: string; 
     fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '118%', fontVariantNumeric: 'tabular-nums'}}>{children}</div>;
 const Source: React.FC<{children: React.ReactNode; o?: number}> = ({children, o = 1}) => <>
   <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 16%)', opacity: o}} />
-  <Txt x={110} y={1036} size={18} o={o} mono c={MIST} w={1700}>{children}</Txt>
+  <Txt x={110} y={1036} size={18} o={o} mono c={MIST} w={1700}>{typeof children === 'string' ? onScreen(children) : children}</Txt>
 </>;
 const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) => {
   const ref = useRef<HTMLCanvasElement>(null);

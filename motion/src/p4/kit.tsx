@@ -7,6 +7,7 @@ import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
 import P4_WORDS from '../../../vo/P4/words.json';
 import P4_LINES from '../../../vo/P4/lines.json';
+import {onScreen} from '../credits';
 
 export {W, H, FPS, F_MACHINE, F_NARRATOR};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -33,7 +34,7 @@ export const useU = () => { const f = useCurrentFrame(), {durationInFrames} = us
 export const Source: React.FC<{t: string; c?: string}> = ({t, c = '#C9C2B6'}) => {
   const o = fade(useCurrentFrame() / FPS, 0.3, 0.9);
   return <div style={{position: 'absolute', left: 64, bottom: 40, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
-    textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{t}</div>;
+    textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{onScreen(t)}</div>;
 };
 // a direct label on footage (narrator face), bottom-left above the caption, landing on its word
 export const Label: React.FC<{at: number; t: string; sub?: string; until?: number; y?: number}> = ({at, t, sub, until = 1e9, y = 96}) => {
