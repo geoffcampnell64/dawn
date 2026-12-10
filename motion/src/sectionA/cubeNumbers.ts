@@ -62,7 +62,7 @@ export const WARGAME_V5_PENDING: CubeNumbers = {
   y2040: {data: 190000, cubes: 190000, say: '190,000'},
   ratio: {data: 20000, cubes: 0, say: 'nearly 20,000'},
   fullTime: {data: 80, cubes: 0, say: '80 trillion'},
-  perPerson: {data: 8700, cubes: 0, say: 'more than 8,000'},                // 80 trillion ÷ 9.2 billion: CHECK the new L25 wording
+  perPerson: {data: 9100, cubes: 0, say: 'about 9,000'},                    // v5 table: 83 trillion ÷ 9.2 billion ≈ 9,100 (L25 "about nine thousand")
   src: {...WARGAME_V4.src,
     sim: 'machine work in human-equivalent hours · this film\'s simulation (v5), typical run',
     ratio: 'simulation v5, 2040: machine hours ÷ all human work',
