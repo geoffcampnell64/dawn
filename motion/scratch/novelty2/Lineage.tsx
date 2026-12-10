@@ -15,10 +15,10 @@ const AT = 21.6;
 const MON = [0, 5, 8.5, 11, 12.8, 14.1, 15.0, 15.65, 16.1];          // months from Jan 2027 (illustrative)
 const BORN = [21.6, 22.4, 32.9, 33.6, 34.3, 34.9, 35.4, 35.85, 36.25];   // Part s: the accelerating run lands on "Each generation arrives faster ... check the last"
 const NG = MON.length;
-const AX0 = 170, AX1 = 1750, AY = 940, PXM = (AX1 - AX0) / 18;
+const AX0 = 170, AX1 = 1750, AY = 870, PXM = (AX1 - AX0) / 18;
 const gx = (i: number) => AX0 + MON[i] * PXM;
-const OUT = Array.from({length: NG}, (_, i) => 64 * Math.pow(1.31, i)), REV = 11;
-const DR = [0, 4, 9, 15, 22, 30, 39, 49, 60], IY = 236;
+const OUT = Array.from({length: NG}, (_, i) => 56 * Math.pow(1.28, i)), REV = 13;
+const DR = [0, 4, 9, 15, 22, 30, 39, 49, 60], IY = 330;
 const COOL = '#3FA7C9', COOL_G = '#8FE3FF', MIST = '#A8895C', WHITE = '#F5E6DE', STEEL = '#AFB7C2';
 
 export const Lineage: React.FC = () => {
@@ -29,7 +29,7 @@ export const Lineage: React.FC = () => {
   const born = BORN.map((b) => snap(u01(t, b, b + 0.35)));
   React.useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-    for (let i = 0; i < NG; i++) if (born[i] > 0) drawWith(ctx, minds[i], dIdx[i], i > 0, 8 + t + i * 1.7, gx(i), IY + DR[i], (44 - 2.4 * i) * born[i]);
+    for (let i = 0; i < NG; i++) if (born[i] > 0) drawWith(ctx, minds[i], dIdx[i], i > 0, 8 + t + i * 1.7, gx(i), IY + DR[i], (58 - 3 * i) * born[i]);
   }, [t]); // eslint-disable-line
   const ax = snap(u01(t, AT, AT + 0.6));
   const ticks = [[0, 'Jan 2027'], [6, 'Jul 2027'], [12, 'Jan 2028'], [18, 'Jul 2028']] as const;
@@ -40,7 +40,7 @@ export const Lineage: React.FC = () => {
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         {/* the makers' intent: warm (people), dashed reference */}
         <line x1={AX0 - 60} x2={AX1 + 30} y1={IY} y2={IY} stroke={EMB.hot} strokeWidth={1.5} strokeDasharray="6 8" opacity={0.75 * ax} />
-        <text x={AX0 - 60} y={IY - 74} fill={EMB.hot} fontFamily={F_MACHINE} fontSize={22} opacity={ax}>what its makers intended</text>
+        <text x={AX0 + 70} y={IY + 40} fill={EMB.hot} fontFamily={F_MACHINE} fontSize={22} opacity={ax}>what its makers intended</text>
         {/* bars: output (cool) with the people's review (warm) at its foot; hairline down from each mind */}
         {MON.map((_, i) => born[i] > 0 && <g key={i} opacity={born[i]}>
           <line x1={gx(i)} x2={gx(i)} y1={IY + DR[i] + 46} y2={AY - OUT[i] * born[i] - 6} stroke={STEEL} strokeWidth={1} opacity={0.22} />
@@ -51,7 +51,7 @@ export const Lineage: React.FC = () => {
         <polyline points={MON.slice(0, last + 1).map((_, i) => `${gx(i)},${IY + DR[i]}`).join(' ')} fill="none" stroke={DRIFT} strokeWidth={2} opacity={0.9} />
         {/* hand-downs: small arcs gen i -> i+1 */}
         {MON.slice(0, last).map((_, i) => { const a = gx(i), b = gx(i + 1), h = Math.min(70, (b - a) * 0.45); return <path key={i} d={`M ${a + 8} ${IY + DR[i] - 40} Q ${(a + b) / 2} ${IY + DR[i] - 40 - h} ${b - 6} ${IY + DR[i + 1] - 36}`} fill="none" stroke={STEEL} strokeWidth={1} opacity={0.5 * born[i + 1]} />; })}
-        <text x={(gx(0) + gx(1)) / 2} y={IY - 92} fill={STEEL} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle" opacity={0.8 * born[1]}>trains</text>
+        <text x={(gx(0) + gx(1)) / 2} y={IY - 96} fill={STEEL} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle" opacity={0.8 * born[1]}>trains</text>
         {/* intervals, months -> weeks */}
         {gaps.map(([i, s]) => born[i + 1] > 0 && <g key={i} opacity={born[i + 1]}>
           <line x1={gx(i)} x2={gx(i + 1)} y1={AY + 58} y2={AY + 58} stroke={WHITE} strokeWidth={1} opacity={0.6} />
@@ -80,6 +80,6 @@ export const Lineage: React.FC = () => {
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 60, color: WHITE}}>Each new model is trained by the one before it</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 24, color: MIST, marginTop: 6}}>illustrative · one mind = one generation · bars: its output (cool) and the part people review (warm)</div>
     </div>
-    <Caption t="Illustrative, not simulation output: generation spacing, output sizes and drift are drawn to show the argument (generations arrive faster; the review stays the same size)" />
+    <Caption t="Illustrative, not simulation output: spacing, sizes and drift are drawn to show the argument" />
   </AbsoluteFill>;
 };

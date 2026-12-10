@@ -13,7 +13,7 @@ import D from './noact_loc.json';
 const AT = 92.51;
 const C_SIM = 93.0, C_RUNS = 93.8, C_LOST = 96.12, C_NEARLY = 96.91, C_HALF = 97.23;
 const TODAY = 2026 + 11.5 / 12, END = 2041.0;
-const PL = 190, PR = 1560, PT = 232, PB = 852;
+const PL = 190, PR = 1560, PT = 300, PB = 860;
 const xp = (y: number) => PL + (y - TODAY) / (END - TODAY) * (PR - PL);
 const N = 10000;
 const COOL = '#8FE3FF', COOL_D = '#3FA7C9', THREAD = '244,244,240', STEEL = '#AFB7C2', MIST = '#A8895C', WHITE = '#F5E6DE';
@@ -44,9 +44,9 @@ export const Threads: React.FC = () => {
     for (let r = 0; r < N; r++) {
       const y0 = rowY(r), e = Math.min(ROWS.end[r], pen), i = ROWS.run[r];
       if (e <= TODAY) continue;
-      const bright = hash(i, 11) < 0.025;
-      ctx.strokeStyle = `rgba(${THREAD},${(bright ? 0.22 : 0.045) * grow})`; ctx.lineWidth = bright ? 0.8 : 1;
-      const amp = 1.6 + 2.2 * hash(i, 2), ph = 6.28 * hash(i, 3), fr = 0.9 + 1.4 * hash(i, 4);
+      const bright = hash(i, 11) < 0.04;
+      ctx.strokeStyle = `rgba(${THREAD},${(bright ? 0.2 : 0.016) * grow})`; ctx.lineWidth = bright ? 0.8 : 1;
+      const amp = 3 + 6 * hash(i, 2), ph = 6.28 * hash(i, 3), fr = 0.9 + 1.4 * hash(i, 4);
       ctx.beginPath();
       for (let x = TODAY; x <= e + 1e-6; x = Math.min(e, x + 0.5)) {
         const X = xp(x), Y = y0 + amp * Math.sin(ph + fr * x + 0.35 * t) * (x - TODAY) / (END - TODAY);
@@ -78,7 +78,7 @@ export const Threads: React.FC = () => {
         <g opacity={ax}>
           <line x1={PL} x2={PR} y1={PB + 8} y2={PB + 8} stroke={MIST} strokeWidth={1} opacity={0.7} />
           {years.map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={PB + 8} y2={PB + 18} stroke={MIST} />
-            {(y % 2 === 1 || y === 2040) && <text x={xp(y)} y={PB + 44} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{y}</text>}</g>)}
+            {[2027, 2030, 2035, 2040].includes(y) && <text x={xp(y)} y={PB + 44} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{y}</text>}</g>)}
           <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT - 30} y2={PB + 18} stroke={WHITE} strokeDasharray="3 5" opacity={0.55} />
           <text x={xp(TODAY) - 6} y={PT - 40} fill={MIST} fontFamily={F_MACHINE} fontSize={20}>today · Dec 2026</text>
         </g>
