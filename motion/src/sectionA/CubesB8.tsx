@@ -42,7 +42,7 @@ const Y_PASS = machineYear(V_PASS);                                 // 2028.79, 
 const T_PASS = K.y2028 - 0.08;                                      // the glass equals the ivory on "late 2028"
 const T_RUN1 = K.by + 0.1, T_120 = K.n120, T_RUN2 = K.by2, T_108 = K.n108;
 export const yearAt = (T: number) => {
-  if (T < T_PASS) return 2027 + (Y_PASS - 2027) * smooth(lin(T, 0.3, T_PASS));
+  if (T < T_PASS) return 2028 + (Y_PASS - 2028) * smooth(lin(T, 0.3, T_PASS));   // starts at 2028.0: B7 (the hall) ends on 2028
   if (T < T_RUN1) return Y_PASS;
   if (T < T_120) return Y_PASS + (2030 - Y_PASS) * smooth(lin(T, T_RUN1, T_120));
   if (T < T_RUN2) return 2030;
@@ -249,7 +249,7 @@ export const CubesB8: React.FC = () => {
       </Type>
     </>}
     {/* A's speck label, carried over the cut, then handed to the readout */}
-    <Type x={gc[0] - 40} base={gc[1] + 104} size={30} color={COL.glassEdge} op={1 - lin(T, 0.6, 1.2)}>machine thinking work · 2027 · simulation</Type>
+    <Type x={gc[0] - 40} base={gc[1] + 104} size={30} color={COL.glassEdge} op={1 - lin(T, 0.6, 1.2)}>machine thinking work · 2028 · simulation</Type>
 
     {/* ---- the readout, top right in the sky (A's first sum line has cleared from there) ---- */}
     <Type x={RX} base={64} size={44} color={COL.paper} op={colOp} align="right"><Odo v={yearShown} mask="####" /></Type>

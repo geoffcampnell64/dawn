@@ -7,10 +7,8 @@ import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
 import {Placeholder, lineStart} from './kit';
 import {Premise} from './Premise';
-import {Corridor} from './Corridor';
-import {Labs} from './Labs';
+import {Hall} from './Hall';           // B6-B7: docs/design_dc.md, one continuous shot L23 -> L25 (replaces Corridor + Labs)
 import {Crowd} from './Crowd';
-import {cue} from './kit';
 import {CubesB8} from '../sectionA/CubesB8';   // B8-B9: the cube world, continued from A03-cubezone
 
 export const B_START = lineStart('L19');
@@ -21,8 +19,7 @@ export const B_VO = ['L19', 'L21', 'L23', 'L25', 'L27'];
 // [id, absolute start, component]
 export const B_SHOTS: [string, number, React.FC<{t0: number}> | null][] = [
   ['B1-B5 premise', lineStart('L19'), Premise],     // docs/design_premise.md: one continuous shot, L19 -> L23
-  ['B6 corridor', lineStart('L23'), Corridor],
-  ['B7 labs', cue('L23', 'For'), Labs],
+  ['B6-B7 hall', lineStart('L23'), Hall],
   ['B8-B9 cubes', lineStart('L25'), CubesB8],
   ['B10-B11 crowd', lineStart('L27'), Crowd],
 ];

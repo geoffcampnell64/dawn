@@ -8,10 +8,29 @@ R = lambda *n: [str(ROOT / 'refs' / 'crops' / f'{x}.jpg') for x in n]
 CLIPS = [
     ('c01_hall',    'BC_88220.mp4',    2.0,  7.0,  R('SAS2', 'S1'),     0.35),   # C1 "Physical work runs on a slower clock": factory hall, people small
     ('c03_power',   'BC_121849.mp4',   2.0,  4.5,  R('I6', 'I9'),       0.30),   # C3 "the factories ... and the power those factories run on": power plant at sunset (alt: BC_10447 steelworks 10-14.5 s)
-    ('c06_frame',   'BC_109166.mp4',  20.0,  6.2,  R('I6', 'I9'),       0.35),   # C6 "supply chains ... take years to expand": steel frame, crews in hi-vis
+    ('c06_port',    'C/bottleneck/pixabay_23008.mp4', 3.0, 5.6, R('I6', 'I9'), 0.35),   # C6 "supply chains set the pace ...": Kwai Chung container terminal, drone push (v2 note d; was c06_frame BC_109166 skyscraper)
     ('c10_site',    'BC_41826.mp4',    3.0,  5.8,  R('I6', 'I4'),       0.35),   # C10 "what gets built first and who it's for": site, people small
 ]
-# C5: real humanoid in a space built for people (US Navy SAFFiR walking a ship passageway, public domain). The usable take is
+# Pre-grade before the reference transfer (clip -> ffmpeg filters). C6 is hazy daylight: cooler and down (plan_sectionC_v2.md).
+PRE = {'c06_port': 'eq=brightness=-0.05:saturation=0.82:gamma=0.92,colorbalance=rs=-0.04:gs=-0.01:bs=0.05:rm=-0.03:bm=0.03'}
+
+# ---- Geoff-sourced slots (docs/plan_sectionC_v2.md C1, C5) -----------------------------------------------------------------
+# Paths are relative to assets/. While a slot's source is NOT under incoming/, the cut shows it with its placeholder label
+# (this script writes motion/src/sectionC/slots.json, which SectionC.tsx reads). TO SWAP IN GEOFF'S CLIP: drop it in
+# assets/incoming/, change that ONE line below to ('incoming/<file>', <in s>, <dur s>), then run
+#   python3 -I tools/edit/sectionBC_broll.py /home/user/Dawn c01_build   (or c05_humanoid)
+# The label disappears by itself. Shot lengths: C1 6.42 s, C5 6.21 s (keep dur >= these).
+SLOTS = {
+    'c01_build':    ('broll/C/robots_built/pixabay_141581.mp4', 8.0, 6.6),    # C1 robots being built. Interim: Pixabay 141581 (arms at work, not being built)
+    'c05_humanoid': ('broll/C/robots_built/pixabay_141581.mp4', 14.6, 6.4),   # C5 humanoid on a line. Interim: 141581, a second take (never SAFFiR, never generated)
+}
+LABELS = {'c01_build': ('ROBOTS BEING BUILT: Geoff sourcing', 'interim: Pixabay 141581 (robot arms at work, not being built)'),
+          'c05_humanoid': ('HUMANOID ON LINE: Geoff sourcing', 'interim: Pixabay 141581, second take (no humanoid)')}
+import json
+(ROOT / 'motion' / 'src' / 'sectionC' / 'slots.json').write_text(json.dumps(
+    {k: (None if src.startswith('incoming/') else {'label': LABELS[k][0], 'note': LABELS[k][1]}) for k, (src, _, _) in SLOTS.items()}, indent=1) + '\n')
+
+# C5 (v1, dropped in v2): real humanoid in a space built for people (US Navy SAFFiR walking a ship passageway, public domain). The usable take is
 # 3.9 s (30.2-34.1 s); slowed to 0.62x with motion interpolation to fill the line.
 SLOW = {'c05_saffir': ('COMMONS_SAFFiR_1080p.webm', 30.2, 3.9, 0.62, R('SAS2', 'S1'), 0.25)}
 POST = 'colorlevels=rimin=0.06:gimin=0.06:bimin=0.06,eq=contrast=1.05'          # true blacks (never lifted)
@@ -23,11 +42,12 @@ for out, (name, t0, dur, sp, refs, k) in SLOW.items():
                     '-vf', f'setpts=PTS/{sp},minterpolate=fps=24:mi_mode=mci,scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-crf', '12', str(tmp)], check=True)
     subprocess.run([sys.executable, '-I', str(ROOT / 'tools' / 'gen' / 'finish_clip.py'), str(tmp), str(dst), str(k), *refs], check=True, capture_output=True)
     tmp.unlink(); print(dst.name)
+CLIPS += [(k, Path('..') / src, t0, dur, R('SAS2', 'S1'), 0.30) for k, (src, t0, dur) in SLOTS.items()]
 for out, name, t0, dur, refs, k in CLIPS:
     if ONLY and out not in ONLY: continue
     tmp, dst = OUT / f'_{out}.mp4', OUT / f'{out}.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-i', str(SRC / name), '-t', str(dur), '-an',
-                    '-vf', 'fps=24,scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-crf', '12', str(tmp)], check=True)
+                    '-vf', ','.join(filter(None, [PRE.get(out), 'fps=24,scale=1920:1080:flags=lanczos'])), '-c:v', 'libx264', '-crf', '12', str(tmp)], check=True)
     subprocess.run([sys.executable, '-I', str(ROOT / 'tools' / 'gen' / 'finish_clip.py'), str(tmp), str(dst), str(k), *refs], check=True, capture_output=True)
     tmp.unlink()
     fixed = OUT / f'_{out}_post.mp4'

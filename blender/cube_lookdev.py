@@ -44,9 +44,9 @@ CITY_W, CITY_H = 36, 31           # block grid bound (1,082 blocks fill 36 x 30 
 
 # ------------------------------------------------------------------ camera law (closed form, one ray, fixed orientation)
 LENS, SENSOR = 50.0, 36.0
-PITCH = 60.0                      # degrees below horizontal, looking north; no yaw, no roll
+PITCH = 55.0                      # degrees below horizontal, looking north; no yaw, no roll
 ANCHOR = Vector((0.0, 0.0, 0.0))  # front-left corner of the 1800 tray
-ANCHOR_SCREEN = (0.15, 0.80)      # where the anchor sits on screen (from left, from top), for the whole shot
+ANCHOR_SCREEN = (0.15, 0.86)      # where the anchor sits on screen (from left, from top), for the whole shot
 A_DECADE = 40.0                   # section A: x10 frame width every 40 s
 A_W0, A_T0, A_END = 38.0, -0.5, 42.9
 B_LEAP, B_DRIFT = 3.5, 300.0      # section B: x10 per 3.5 s at the leap, x10 per 300 s drift
@@ -105,11 +105,12 @@ MOMENTS = {
     "m3": dict(sec="A", t=35.0, label="today: thinking / physical",
                lanes={"1800": [("ember", 1.293)], "1900": [("ember", 2.140)], "2026": [("ivory", 1.911), ("ember", 5.834)]},
                glass=0, ref=True),
+    # from 2027 the people lane follows the simulation (csv): at the late-2028 crossing glass = thinking = 2.087
     "m4": dict(sec="B", t=5.0, label="machines pass, late 2028",
-               lanes={"1800": [("ember", 1.293)], "1900": [("ember", 2.140)], "2026": [("ivory", 1.911), ("ember", 5.834)]},
-               glass=1.911, ref=True),
+               lanes={"1800": [("ember", 1.293)], "1900": [("ember", 2.140)], "2026": [("ivory", 2.087), ("ember", 6.263)]},
+               glass=2.087, ref=True),
     "m5": dict(sec="B", t=8.5, label="2030: 123 cubes",
-               lanes={"1800": [("ember", 1.293)], "1900": [("ember", 2.140)], "2026": [("ivory", 1.911), ("ember", 5.834)]},
+               lanes={"1800": [("ember", 1.293)], "1900": [("ember", 2.140)], "2026": [("ivory", 2.110), ("ember", 6.329)]},
                glass=mach_count(2030.0), ref=True),
     "m6": dict(sec="B", t=20.0, label="2040: 108,200 cubes",
                lanes={"1800": [("ember", 1.293)], "1900": [("ember", 2.140)], "2026": [("ivory", 2.298), ("ember", 6.893)]},
@@ -118,15 +119,15 @@ MOMENTS = {
 
 # ------------------------------------------------------------------ variants (see docs/cubes_v4_final.md, Materials)
 VARIANTS = {
-    "A": dict(name="Port daylight", sun_elev=22.0, sun_az=30.0, sun_K=4300, sun_str=4.0, world="sky", sky_str=0.12,
+    "A": dict(name="Port daylight", sun_elev=30.0, sun_az=120.0, sun_K=4300, sun_str=4.0, world="sky", sky_str=0.12,
               ember=(0xB8, 0x56, 0x2C), ivory=(0xE9, 0xE2, 0xD3), ground=(0x33, 0x26, 0x1F), ground_rough=0.92,
-              glass_tint=(0x3F, 0xA7, 0xC9), glass_dens=0.035, chamfer_rough=0.02, base=(0xD8, 0xE4, 0xE8), thin_film=0.0, strata=1.0, exposure=-0.4),
-    "B": dict(name="Glass studio", sun_elev=35.0, sun_az=40.0, sun_K=5600, sun_str=4.5, world="studio", sky_str=0.0,
-              ember=(0xB0, 0x52, 0x2C), ivory=(0xEC, 0xE8, 0xE0), ground=(0x16, 0x16, 0x18), ground_rough=0.45,
-              glass_tint=(0xC8, 0xCE, 0xD2), glass_dens=0.012, chamfer_rough=0.45, base=(0xEE, 0xEE, 0xEE), thin_film=0.0, strata=0.25, exposure=-0.2),
+              glass_tint=(0x3F, 0xA7, 0xC9), glass_dens=0.035, chamfer_rough=0.02, base=(0xD8, 0xE4, 0xE8), thin_film=0.0, strata=1.0, exposure=0.0),
+    "B": dict(name="Glass studio", sun_elev=40.0, sun_az=110.0, sun_K=5600, sun_str=4.5, world="studio", sky_str=0.0,
+              ember=(0xB0, 0x52, 0x2C), ivory=(0xEC, 0xE8, 0xE0), ground=(0x16, 0x16, 0x18), ground_rough=0.6,
+              glass_tint=(0xC8, 0xCE, 0xD2), glass_dens=0.012, chamfer_rough=0.45, base=(0xA8, 0xB4, 0xBC), thin_film=0.0, strata=0.25, exposure=0.0),
     "C": dict(name="First light", sun_elev=8.0, sun_az=15.0, sun_K=3000, sun_str=3.2, world="sky", sky_str=0.25,
               ember=(0xA8, 0x4C, 0x28), ivory=(0xE6, 0xD6, 0xCC), ground=(0x33, 0x26, 0x1F), ground_rough=0.95,
-              glass_tint=(0x8F, 0xE3, 0xFF), glass_dens=0.02, chamfer_rough=0.08, base=(0xC8, 0xC4, 0xD8), thin_film=420.0, strata=0.6, exposure=0.0),
+              glass_tint=(0x8F, 0xE3, 0xFF), glass_dens=0.02, chamfer_rough=0.08, base=(0xC8, 0xC4, 0xD8), thin_film=420.0, strata=0.6, exposure=0.3),
 }
 
 
@@ -181,7 +182,7 @@ def mat_human(kind, V):
     wave = N(nt, "ShaderNodeTexWave", _wave_type="BANDS", _bands_direction="Z", Scale=0.9 if kind == "ember" else 6.0,
              Distortion=3.0 if kind == "ember" else 0.6, Detail=4.0)
     L(nt, tc.outputs["Object"], wave.inputs["Vector"])
-    mix = N(nt, "ShaderNodeMix", _data_type="RGBA", _blend_type="MULTIPLY", Factor=0.18 * V["strata"])
+    mix = N(nt, "ShaderNodeMix", _data_type="RGBA", _blend_type="MULTIPLY", Factor=0.35 * V["strata"])
     L(nt, col, mix.inputs[6]); L(nt, wave.outputs["Color"], mix.inputs[7])
     L(nt, mix.outputs[2], bs.inputs["Base Color"])
     noise = N(nt, "ShaderNodeTexNoise", Scale=1.5, Detail=8.0, Roughness=0.65)
@@ -252,7 +253,7 @@ def mat_ground(V, focus, radius):
     sub = N(nt, "ShaderNodeVectorMath", _operation="SUBTRACT"); sub.inputs[1].default_value = focus
     L(nt, tc.outputs["Object"], sub.inputs[0])
     ln = N(nt, "ShaderNodeVectorMath", _operation="LENGTH"); L(nt, sub.outputs[0], ln.inputs[0])
-    fall = N(nt, "ShaderNodeMapRange", **{"From Min": 0.35 * radius, "From Max": 1.1 * radius, "To Min": 1.0, "To Max": 0.0},
+    fall = N(nt, "ShaderNodeMapRange", **{"From Min": 0.25 * radius, "From Max": 0.85 * radius, "To Min": 1.0, "To Max": 0.0},
              _interpolation_type="SMOOTHSTEP")
     L(nt, ln.outputs["Value"], fall.inputs["Value"])
     f = N(nt, "ShaderNodeMath", _operation="MULTIPLY"); L(nt, crack, f.inputs[0]); L(nt, nmr.outputs["Result"], f.inputs[1])
@@ -429,15 +430,16 @@ def build_world(V):
         tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
         ramp = nt.nodes.new("ShaderNodeValToRGB")
         ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
-        ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = (0.06, 0.065, 0.07, 1)
+        ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = (0.025, 0.027, 0.03, 1)
         L(nt, tc.outputs["Generated"], sep.inputs[0]); L(nt, sep.outputs["Z"], ramp.inputs["Fac"])
         L(nt, ramp.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 1.0
     L(nt, bg.outputs[0], out.inputs["Surface"])
 
 
 def build_sun(V):
-    """One hard key from the upper right of frame (north-east, ahead of the camera): shadows fall toward camera-left,
-    into the open foreground and never across another lane."""
+    """One hard key from screen right. A/B: three-quarter front-right (south-east), shadows fall up-left into the lane gaps
+    (gaps are 15-21.5 m; shadow reach stays under them at these elevations). C: low backlight from the north-east,
+    long shadows toward camera-left into the empty foreground. Never across another lane."""
     ld = bpy.data.lights.new("sun", "SUN"); ld.energy = V["sun_str"]; ld.angle = math.radians(0.53)
     k = V["sun_K"]   # approximate blackbody tint
     ld.color = (1.0, min(1.0, 0.39 * math.log(k / 100) - 0.63 + 0.02), min(1.0, max(0.0, 0.54 * math.log(k / 100 - 10) - 1.19)))
@@ -509,7 +511,8 @@ def render_one(mid, vid):
             "container": mat_flat("container", (0x8E, 0x3A, 0x26), 0.7)}
     gp = bpy.data.meshes.new("ground"); s = max(2000.0, W * 30)
     gp.from_pydata([(-s, -s, 0), (s, -s, 0), (s, s, 0), (-s, s, 0)], [], [(0, 1, 2, 3)])
-    g = link(bpy.data.objects.new("ground", gp)); g.data.materials.append(mat_ground(V, focus, 1.15 * W))
+    g = link(bpy.data.objects.new("ground", gp)); g.location.z = -0.03   # just under the cube bases: no coplanar faces
+    g.data.materials.append(mat_ground(V, focus, 0.95 * W))
     for key in LANE_X:
         build_lane(key, M["lanes"].get(key, []), mats, rng)
     build_time_road(mats)
