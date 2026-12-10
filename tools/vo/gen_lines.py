@@ -1,5 +1,5 @@
 """Re-record VO lines: ONE ElevenLabs take per line id (paid; no retries), text read from script/parts/*.txt.
-Usage: python3 -I tools/vo/gen_lines.py [--dry] [--prompt-id v5] L21 L25 ...
+Usage: python3 -I tools/vo/gen_lines.py [--dry] [--prompt-id v5] [--keep-as v4] L21 L25 ...
   --dry   print the folder, TTS text and character count for each line; no API call, nothing written.
   --match-only   redo the loudness match (step 5) from the raw take in the scratchpad; no API call.
 
@@ -102,11 +102,11 @@ def words_from(al):
     return [[w, round(a, 3), round(b, 3)] for w, a, b in words]
 
 
-def gen(lid, prompt_id):
+def gen(lid, prompt_id, keep='v4'):
     folder, fname = part_of(lid)
     stem = Path(fname).stem
     mp3, wj = folder / fname, folder / f'{stem}.words.json'
-    old_mp3, old_wj = folder / f'{stem}_v4.mp3', folder / f'{stem}_v4.words.json'
+    old_mp3, old_wj = folder / f'{stem}_{keep}.mp3', folder / f'{stem}_{keep}.words.json'
     if old_mp3.exists():
         print(f'{lid}: {old_mp3.name} exists, already re-recorded; skipped (no call)'); return None
     text = tts(script_line(lid))
@@ -151,11 +151,12 @@ def main():
     args = sys.argv[1:]
     dry = '--dry' in args
     prompt_id = args[args.index('--prompt-id') + 1] if '--prompt-id' in args else 'v5'
+    keep = args[args.index('--keep-as') + 1] if '--keep-as' in args else 'v4'   # suffix for the old take (a line re-recorded twice: --keep-as v5)
     ids = [a for a in args if re.fullmatch(r'L\d+', a)]
     if '--match-only' in args:   # redo step 5 from the raw take kept in the scratchpad (free, no API call)
         for lid in ids:
             folder, fname = part_of(lid); stem = Path(fname).stem
-            r = match(SCRATCH / f'{lid}.raw.mp3', folder / f'{stem}_v4.mp3', folder / fname)
+            r = match(SCRATCH / f'{lid}.raw.mp3', folder / f'{stem}_{keep}.mp3', folder / fname)
             print(lid, 'I_old %.2f I_raw %.2f gain %.2f' % r, 'I_final %.2f TP %.2f' % loudness(folder / fname))
         return
     if dry:
@@ -164,7 +165,7 @@ def main():
             print(f'{lid} -> {folder.relative_to(ROOT)}/{fname} ({len(t)} chars)\n  {t}')
         print('total chars', sum(len(tts(script_line(l))) for l in ids))
         return
-    for lid in ids: gen(lid, prompt_id)
+    for lid in ids: gen(lid, prompt_id, keep)
 
 
 if __name__ == '__main__':
