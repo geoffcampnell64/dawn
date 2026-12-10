@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawn review 3</title>
+<meta name="claude:search" content="A review page for a documentary rough cut: open questions first, then every rendered shot in film order with its narration, each with verdict buttons and a notes box that saves automatically. Dark screening-room look with an ember accent. Also called a review sheet, notes log or dailies feedback form.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: dailies notes, quiet and quick
+   IDEA: the director's notes sheet clipped beside the monitor
+   PICTURE: the shot itself, large, notes under it
+   COLOUR and TYPE: the film's ink black, ember for decisions, Archivo
+   LAYOUT: top bar (jump, counter, saved state), the item, the notes block, prev/next */
+:root{color-scheme:dark;--bg:#0B0D12;--ink:#E9E7E1;--mut:#9aa2b1;--line:#232835;--em:#F06A2A;--cool:#3FA7C9;--card:#131720}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px max(3vw,12px);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0;font-weight:800}
+.sp{flex:1}
+button,select{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--em);color:#111;border-color:var(--em)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+#cnt,#saved{color:var(--mut);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+main{flex:1;overflow-y:auto;padding:14px max(3vw,12px) 20px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.frame{width:100%;aspect-ratio:16/9;background:#000;max-height:calc(100vh - 380px)}
+.q+.frame{margin-top:4px}
+.frame video{width:100%;height:100%;object-fit:contain;display:block}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,28px)}
+.q h2{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.meta b{color:var(--ink)}
+.nar{font-size:clamp(16px,1.6vw,19px);line-height:1.45;margin:0}
+.nar:empty::before{content:"(no narration over this shot)";color:var(--mut);font-style:italic}
+.notes{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+textarea{font:inherit;font-size:16px;width:100%;min-height:110px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#0f1219;color:var(--ink);resize:vertical}
+.nav{display:flex;gap:8px;justify-content:center;padding:8px;border-top:1px solid var(--line)}
+.warn{color:#f3b27a;font-size:13px}
+.tip{color:var(--mut);font-size:13px;padding:6px max(3vw,12px);border-bottom:1px solid var(--line)}
+.tarow{display:flex;gap:8px;align-items:flex-start}
+.tarow textarea{flex:1}
+.mic{min-width:44px;padding:0 10px;font-size:20px;line-height:1}
+.mic[aria-pressed=true]{background:#d93636;border-color:#d93636;color:#fff}
+.dict{min-height:18px;font-size:14px}
+.interim{color:var(--mut);opacity:.6;font-style:italic}
+.mhint{color:#f3b27a;font-size:13px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--em);margin-left:6px;vertical-align:middle}
+</style></head><body>
+<header>
+<h1>Dawn: review 3</h1>
+<select id="jump" aria-label="Jump to section"></select>
+<span class="sp"></span>
+<span id="saved" aria-live="polite"></span>
+<span id="cnt"></span>
+</header>
+<div class="tip">Tip: tap 🎤 to dictate, or press Win+H.</div>
+<main id="main"><div class="wrap" id="wrap"></div></main>
+<div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<script>{
+const ITEMS=/*ITEMS*/[];
+const PN={"Q":"Questions","1":"Part One","2":"Part Two","3":"Part Three","4":"Part Four","5":"Part Five","6":"Part Six","7":"Ending"};
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wrap=document.getElementById("wrap"),cnt=document.getElementById("cnt"),saved=document.getElementById("saved"),jump=document.getElementById("jump");
+const firsts={};ITEMS.forEach((it,i)=>{if(!(it.group in firsts))firsts[it.group]=i});
+jump.innerHTML=Object.entries(firsts).map(([g,i])=>`<option value="${i}">${PN[g]||g}</option>`).join("");
+let cur=0,db=null,notes={},dirty=false,timer=null;
+try{const s=JSON.parse(localStorage.getItem("dawn-notes-3")||"{}");notes=s}catch(e){}
+const VERD=["Keep","Change","Cut"];
+function render(){
+ stopMic();
+ const it=ITEMS[cur],n=notes[it.id]||{};const opts=it.options||VERD;
+ let top;
+ if(it.kind==="q") top=`<div class="q"><div class="meta"><b>Question ${it.qn}</b></div><h2>${esc(it.title)}</h2><p class="nar">${esc(it.body)}</p></div>`+(it.clips||[]).map(c=>`<div class="frame"><video playsinline controls preload="auto" src="${esc(c.src)}#t=${c.s}" data-s="${c.s}" data-e="${c.e}"></video></div><div class="meta"><span>${esc(c.cap)}</span></div><p class="nar">${esc(c.text)}</p>`).join("");
+ else top=`<div class="frame"><video playsinline controls preload="auto" src="${esc(it.src)}#t=${it.s}" data-s="${it.s}" data-e="${it.e}"></video></div>
+  <div class="meta"><span><b>${PN[it.group]}</b> · ${esc(it.sec)}</span><span>${esc(it.t)} · ${it.dur} s</span><span>${esc((it.lines||[]).join(", "))}</span></div>
+  <p class="nar">${esc(it.text)}</p>`;
+ wrap.innerHTML=top+`<div class="notes"><div class="chips" role="group" aria-label="Verdict">${opts.map(o=>`<button data-v="${esc(o)}" aria-pressed="${n.verdict===o}">${esc(o)}</button>`).join("")}</div>
+  <div class="tarow"><textarea id="ta" aria-label="Your notes" placeholder="Your thoughts on this ${it.kind==="q"?"question":"shot"}… (saves automatically)">${esc(n.text||"")}</textarea>
+  <button id="mic" class="mic" type="button" aria-pressed="false" aria-label="Dictate notes" title="Dictate (click again to stop)">🎤</button></div>
+  <div class="dict"><span id="interim" class="interim"></span><span id="mhint" class="mhint"${SR?" hidden":""}>Mic blocked here: press Win+H to dictate</span></div></div>`;
+ cnt.textContent=`${cur+1} / ${ITEMS.length}`;
+ let g="Q";for(const [k,v] of Object.entries(firsts))if(cur>=v)g=k;jump.value=firsts[g];
+ for(const v of wrap.querySelectorAll("video")){v.addEventListener("loadedmetadata",()=>{v.currentTime=+v.dataset.s},{once:true});
+  v.addEventListener("timeupdate",()=>{if(v.currentTime>=+v.dataset.e){v.pause();v.currentTime=+v.dataset.e-0.04}});
+  v.addEventListener("play",()=>{if(v.currentTime<+v.dataset.s-0.05||v.currentTime>=+v.dataset.e-0.05)v.currentTime=+v.dataset.s})}
+ const ta=document.getElementById("ta");
+ ta.addEventListener("input",()=>{set(it,{text:ta.value})});
+ const mic=document.getElementById("mic");mic.onclick=()=>{if(rec)stopMic();else startMic(it,ta,mic)};
+ wrap.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{const val=(notes[it.id]||{}).verdict===b.dataset.v?"":b.dataset.v;set(it,{verdict:val});wrap.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===val))});
+}
+// ---- voice typing (Web Speech API); falls back to a hint when missing or blocked (e.g. sandboxed iframe)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function micHint(){const h=document.getElementById("mhint");if(h)h.hidden=false}
+function stopMic(){const r=rec;rec=null;if(r){try{r.stop()}catch(e){}}const m=document.getElementById("mic");if(m)m.setAttribute("aria-pressed","false");const im=document.getElementById("interim");if(im)im.textContent=""}
+function startMic(it,ta,mic){
+ if(!SR){micHint();return}
+ let r;try{r=new SR()}catch(e){micHint();return}
+ r.continuous=true;r.interimResults=true;r.lang="en-US";
+ const im=document.getElementById("interim");
+ r.onresult=e=>{if(rec!==r)return;let interim="";
+  for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;
+   if(e.results[i].isFinal){const add=t.trim();if(add){ta.value+=(ta.value&&!/\s$/.test(ta.value)?" ":"")+add;set(it,{text:ta.value})}}
+   else interim+=t}
+  im.textContent=interim};
+ r.onerror=e=>{if(["not-allowed","service-not-allowed","audio-capture"].includes(e.error))micHint();if(rec===r)stopMic()};
+ r.onend=()=>{if(rec===r)stopMic()};
+ rec=r;mic.setAttribute("aria-pressed","true");
+ try{r.start()}catch(e){micHint();stopMic()}}
+function set(it,patch){notes[it.id]=Object.assign({},notes[it.id]||{},patch,{item:it.label,at:new Date().toString()});dirty=it.id;
+ try{localStorage.setItem("dawn-notes-3",JSON.stringify(notes))}catch(e){}
+ saved.textContent="Saving…";clearTimeout(timer);timer=setTimeout(flush,700)}
+async function flush(){if(!dirty)return;const id=dirty;dirty=false;
+ if(!db){saved.textContent="Saved in this browser";return}
+ try{await db.doc("notes/"+id).set(notes[id]);saved.textContent="Saved"}catch(e){saved.textContent="Not saved to Claude yet: "+(e.message||e);dirty=id}}
+async function go(i){stopMic();await flush();cur=Math.max(0,Math.min(ITEMS.length-1,i));render();document.getElementById("main").scrollTop=0}
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>go(cur+1);
+jump.onchange=()=>go(+jump.value);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1)});
+window.addEventListener("pagehide",flush);
+render();
+(async()=>{try{const c=window.claude;if(!c||!c.use){saved.textContent="Saving in this browser only";return}
+ const d=await c.use("db");if(!d){saved.textContent="Saving in this browser only";return}db=d;
+ const t=setTimeout(()=>{saved.textContent="Connecting…"},10000);
+ const snap=await db.collection("notes").get();clearTimeout(t);
+ for(const s of snap.docs){if(!(s.id in notes)||!notes[s.id].text&&!notes[s.id].verdict)notes[s.id]=Object.assign({},s.data())}
+ // push anything typed before the connection came up
+ for(const id of Object.keys(notes)){const remote=snap.docs.find(s=>s.id===id);if(!remote||JSON.stringify(remote.data())!==JSON.stringify(notes[id]))await db.doc("notes/"+id).set(notes[id])}
+ saved.textContent="Connected · saves automatically";render()}catch(e){saved.textContent="Saving in this browser only"}})();
+}</script></body></html>

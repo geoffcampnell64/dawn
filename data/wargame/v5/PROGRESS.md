@@ -19,9 +19,10 @@ Do not touch v4 (must still verify: `cd ../v4/code && python verify.py`).
 - [x] FULL EXPORT (done 10k x 12 arms, ~3 min): `cd code && nice -n 10 python export.py` (skips finished chunks; writes data/outcomes.csv.gz at end)
 - [x] results_v5.py -> data/classes.csv, film_numbers.csv, medoids.csv, labour_summary.csv, aggregates.json
 - [x] sensitivity_v5.py -> data/sensitivity.csv, stability.csv (seed 777, n 2000)
-- [ ] verify.py, README.md, docs/wargame_review/V5_RESULTS.md
+- [x] verify.py, README.md, docs/wargame_review/V5_RESULTS.md
 - [x] verify.py: ALL IDENTICAL (12 arms + single-run medoid reproduction, ~1 min); v4 verify still IDENTICAL
 - [x] tables.py -> reference/*.csv (tests.csv text updated for v5); stale v4 scripts removed from v5/code
 - Build decomposition (went-well medians, 2040): v4-rules ACT 15.2 TW/2,177x -> +recentring ACT 16.1/2,913x -> Pact 17.3/4,469x
-- [ ] README.md, then docs/wargame_review/V5_RESULTS.md
+- [x] README.md, docs/wargame_review/V5_RESULTS.md (final verify ALL IDENTICAL)
 - [x] tables drafted at /tmp/claude-0/s/986688174226/scratchpad/tables.md (regenerable from data/*.csv)
+- DONE. Not committed (parent commits). Open: build-out calibration arm (ACT vs Pact), judging window for film odds, test-7 dividend-weight knife-edge.

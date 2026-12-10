@@ -1,0 +1,13 @@
+[
+ {"id": "r3-c-open", "title": "Section C · New opening", "body": "The steel hall now opens Section C. The yellow-robot clip moved to \"the factories that make them\".", "options": ["Keep new opening", "Restore old first shot"], "clips": [["Physical work runs", 3]]},
+ {"id": "r3-c-models", "title": "Section C · Robot models", "body": "KUKA KR 10 arm (yellow, \"1.42 m reach\") and Apptronik Apollo humanoid (\"1.73 m\"). Blender turntables, 8 s loops.", "options": ["Good", "Swap model", "Change motion"], "clips": [["robot arms on production lines", 1]]},
+ {"id": "r3-c-order", "title": "Section C · Order", "body": "Steel hall → actuator → factories → power plant → C4.", "options": ["Good", "Change"], "clips": [["Physical work runs", 5]]},
+ {"id": "r3-premise", "title": "Premise · \"The bend\" (Section B v09)", "body": "Climb band now inside the chart. Climb copy lands on \"limit of today's chips\", then hands off to the chip curve.", "options": ["Good", "Change"], "clips": [["The premise", 3]]},
+ {"id": "r3-hall", "title": "The hall", "body": "Minds now inside pods, a fibre bundle, end square matches the next shot.", "options": ["Good", "Change"], "clips": [["country of geniuses", 2]]},
+ {"id": "r3-cubes", "title": "Voxel cubes + METR counter (Section A v07)", "body": "Voxel cubes for hours of work; task-length counter on the METR curve.", "options": ["Good", "Change"], "clips": [["picture each trillion", 3], ["The clearest evidence", 3]]},
+ {"id": "r3-river", "title": "Timeline River maths (P3A v03)", "body": "Binder's problems as a river to the falls of 2026, with the researcher-years inset.", "options": ["Good", "Change"], "clips": [["Damon Binder", 3]]},
+ {"id": "r3-p4", "title": "Part Four · The Engine (new, whole Part)", "body": "First render of Part Four.", "options": ["Good", "Notes"], "clips": [["Part Four", 200]]},
+ {"id": "r3-p6", "title": "Part Six · Globe", "body": "Slower orbit, smoothed data.", "options": ["Good", "Change"], "clips": [["Part Six", 200]]},
+ {"id": "r3-p7", "title": "Part Seven · Ending (whole Part)", "body": "", "options": ["Good", "Notes"], "clips": [["The runs that went badly", 200]]},
+ {"id": "r3-cards", "title": "Part card exits", "body": "Cool-down plus a 4% push on the Part cards.", "options": ["Good", "Change"], "clips": [["Part Two. The Takeoff", 1], ["Part Three. The Mind", 1], ["Part Four", 1], ["Part Five", 1], ["Part Six", 1]]}
+]
