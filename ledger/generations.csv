@@ -203,3 +203,6 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-10,P4-012,fal,bytedance/seedream/v5.5/text-to-image,p4_bess_yard_v1,~$0.03,y
 2026-12-10,P4-017,fal,bytedance/seedream/v5.5/text-to-image,p4_transformer_haul_v1,~$0.03,y
 2026-12-10,VO-P1-L23v2,elevenlabs,eleven_v4 Nikita,L23 (Amodei pronunciation),,y
+2026-12-10,VO-P1-L23-takeA,ElevenLabs,eleven_v4,Nikita · L23 Amodei spelled "Ah-moh-DAY" (Geoff picks by ear),132,pending,vo/P1v2/L23_takeA.mp3
+2026-12-10,VO-P1-L23-takeB,ElevenLabs,eleven_v4,Nikita · L23 Amodei spelled "Amo-day" (Geoff picks by ear),130,pending,vo/P1v2/L23_takeB.mp3
+2026-12-10,VO-P1-L23-takeC,ElevenLabs,eleven_v4,Nikita · L23 Amodei spelled "Uh-mo-DAY" (Geoff picks by ear),131,pending,vo/P1v2/L23_takeC.mp3

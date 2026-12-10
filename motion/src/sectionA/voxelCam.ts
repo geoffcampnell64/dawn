@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {FPS, H, W} from '../lib/theme';
 import L5W from '../../../vo/P1v2/L05.words.json';
 import P1W from '../../../vo/P1/words.json';
+import {CN} from './cubeNumbers';
 import {AZ0, AZ_RATE, EL_A, lnDist, MX0, PM, Pose, RateSched, rateAt, smooth, lin, machine, machineYear, ZF} from './voxelWorld';
 
 // ================= A (comp clock t: frame 0 = the cut from the welder, on "hours," of L5) =================
@@ -47,8 +48,9 @@ export const KB = {
   n48: w25('48'), full: w25('full'), more: w25('more'), n5: w25('5'), alive: w25('alive'), by3: w25('by', 3),
 };
 const KBb = KB;
-export const V_PASS = 1.911;                                  // human thinking work today (ILO 2026), the glass's mark
-export const Y_PASS = machineYear(V_PASS);                    // 2028.79: "late 2028" in the simulation
+export const V_PASS = CN.today.thinkData;                     // human thinking work today (ILO 2026, 1.911): the data's crossing
+// 2028.79: "late 2028" in the simulation; held below .8 so the big date never freezes mid-roll (its digits roll in .8-1)
+export const Y_PASS = Math.min(machineYear(V_PASS), Math.floor(machineYear(V_PASS)) + 0.78);
 export const T_PASS = KBb.y2028 - 0.05;
 export const T_LEAP0 = KBb.by2, T_LEAP1 = KBb.n000 - 0.1;     // 2030 -> 2040
 export const yearB = (u: number) => {
@@ -58,7 +60,22 @@ export const yearB = (u: number) => {
   if (u < T_LEAP0) return 2030;
   return 2030 + 10 * smooth(lin(u, T_LEAP0, T_LEAP1));
 };
-export const machB = (u: number) => Math.min(108200, machine(yearB(u)));    // trillion h (= cubes)
+// What the frame SHOWS of machine work, in cubes: the simulation's curve, corrected in log space so each held beat is the
+// spoken whole number (cubeNumbers.ts): the pass = people's thinking cubes (2), 2030 = "about 120", 2040 = "108,000".
+// The correction is interpolated against ln(value) between beats, so the count stays monotone and only moves while it runs.
+const BEATS: [number, number][] = [[V_PASS, CN.today.think], [CN.series.find((p) => p[0] === 2030)![1], CN.y2030.cubes],
+  [CN.series[CN.series.length - 1][1], CN.y2040.cubes]];
+const corr = (v: number) => {
+  const lv = Math.log(Math.max(v, 1e-9)), pts = BEATS.map(([d, c]) => [Math.log(d), Math.log(c / d)]);
+  if (lv <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (lv <= pts[i][0]) return pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * (lv - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]);
+  return pts[pts.length - 1][1];
+};
+export const shownMachine = (v: number) => Math.min(CN.y2040.cubes, v * Math.exp(corr(v)));
+export const machB = (u: number) => {                                                     // cubes shown (1 cube = 1 trillion h)
+  const y = yearB(u);
+  return shownMachine(y >= Y_PASS - 1e-9 && u < KBb.by ? V_PASS : machine(y));            // the pass hold: exactly people's thinking
+};
 
 const A_END = poseA(CUT);
 const LEAP_R = 1.3, LEAP_S = 0.64, END_S = [W * 0.27, H * 0.81];
@@ -68,7 +85,8 @@ export const SCHED_B: RateSched = {t0: 0, lnd0: lnDist(SCHED_A, CUT), r0: rateAt
   [T_LEAP0 - 0.95, 1.0, LEAP_R],          // the leap: x10 in width about every 2.3 s, leading the carpet
   [T_LEAP0 + LEAP_S, 2.2, -LEAP_R - 0.054], // and the long settle onto a drift for the payoff
 ]};
-export const carpetCentre = new THREE.Vector3(MX0 + 329 * PM / 2, 0.5, ZF - 329 * PM / 2);
+const CSIDE = Math.ceil(Math.sqrt(CN.y2040.cubes));
+export const carpetCentre = new THREE.Vector3(MX0 + CSIDE * PM / 2, 0.5, ZF - CSIDE * PM / 2);
 export const poseB = (u: number): Pose => {
   const e = smooth(lin(u, T_LEAP0 - 0.6, T_LEAP0 + 2.6));
   const P = new THREE.Vector3(0, 0, ZF);                                  // the zoom stays about the humans' corner

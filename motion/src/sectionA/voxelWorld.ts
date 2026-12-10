@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import {H, W} from '../lib/theme';
 import {clamp01, lin, smooth} from './cubeWorld';
+import {CN} from './cubeNumbers';
 export {clamp01, lin, smooth, histN, machine, machineYear, pop} from './cubeWorld';
 
 export const VC = {
@@ -76,8 +77,8 @@ export const AZ0 = -14, AZ_RATE = -0.16, EL_A = 24;          // degrees, degrees
 // ---- deterministic hash ----
 export const hash01 = (i: number, s = 1) => { let h = (i * 374761393 + s * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 
-// ---- today's split (ILO 2026): 7,745 voxels of which 1,911 thinking and 5,834 physical ----
-export const N_TODAY = 7745, N_THINK = 1911, N_PHYS = N_TODAY - N_THINK;
+// ---- today's split, in WHOLE cubes as spoken (cubeNumbers.ts): "nearly eight", "about a quarter" -> 8 = 2 thinking + 6 physical ----
+export const N_TODAY = CN.today.cubes * 1000, N_THINK = CN.today.think * 1000, N_PHYS = N_TODAY - N_THINK;
 export const THINK = (() => {        // which of today's voxels are thinking work (a spread quarter), and each voxel's index in its group
   const ord = Array.from({length: N_TODAY}, (_, i) => i).sort((a, b) => hash01(a, 3) - hash01(b, 3));
   const isT = new Uint8Array(N_TODAY); for (let q = 0; q < N_THINK; q++) isT[ord[q]] = 1;
@@ -101,7 +102,8 @@ export type VWorld = {
   renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera;
   hum: THREE.InstancedMesh; mvox: THREE.InstancedMesh; mcube: THREE.InstancedMesh; cores: THREE.InstancedMesh;
 };
-export const HUM_CAP = 9400, MVOX_CAP = 123000, MCUBE_CAP = 108200;
+export const HUM_CAP = (CN.people2040.think + CN.people2040.phys) * 1000 + 400;
+export const MVOX_CAP = CN.y2030.cubes * 1000 + 1000, MCUBE_CAP = CN.y2040.cubes;
 export const buildVWorld = (withMachines: boolean): VWorld => {
   const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
   renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
@@ -135,8 +137,31 @@ export const setInst = (m: THREE.InstancedMesh, i: number, x: number, y: number,
   a[o + 8] = 0; a[o + 9] = 0; a[o + 10] = s; a[o + 11] = 0; a[o + 12] = x; a[o + 13] = y; a[o + 14] = z; a[o + 15] = 1;
 };
 // the arrival of item i when the count is n: 0 (not yet) .. 1 (placed). ramp in items, scaled with n for exponential counts
-export const arrive = (n: number, i: number, rampMin = 1, rampFrac = 0.15, rampMax = 140) => clamp01((n - i) / Math.min(rampMax, Math.max(rampMin, rampFrac * n)));
-export const arriveLog = (n: number, i: number, w = 0.35) => clamp01(Math.log(Math.max(n, 1e-9) / (i + 1)) / w + 1);
+// Landing is TIME-based (fix, review 3: "elements don't land all the way; they pause midway"). The old rule tied an item's
+// progress to how far the running count had moved past it (arrive: n - i over a ramp of up to 140 items; arriveLog: items up
+// to 1.35 n in flight), so whenever a count stopped on a beat its last items froze mid-drop and stayed there. Now item i
+// LAUNCHES when the count first passes i and always lands LAND_D seconds later, whatever the count does next.
+export const LAND_D = 0.45;
+export type Launches = {t0: number; dt: number; n: Float64Array};
+// sample a count n(t) on [t0, t1] (made monotone) so launch times can be inverted per item
+export const launchTable = (count: (t: number) => number, t0: number, t1: number, dt = 1 / 240): Launches => {
+  const N = Math.ceil((t1 - t0) / dt) + 1, n = new Float64Array(N); let mx = -Infinity;
+  for (let k = 0; k < N; k++) { mx = Math.max(mx, count(t0 + k * dt)); n[k] = mx; }
+  return {t0, dt, n};
+};
+export const countAt = (L: Launches, t: number) => {
+  const f = (t - L.t0) / L.dt; if (f <= 0) return L.n[0]; if (f >= L.n.length - 1) return L.n[L.n.length - 1];
+  const k = Math.floor(f); return L.n[k] + (L.n[k + 1] - L.n[k]) * (f - k);
+};
+// the time the count first exceeds i (item i launches)
+export const launchAt = (L: Launches, i: number) => {
+  const n = L.n; if (n[0] > i) return L.t0 - 1e3; if (n[n.length - 1] <= i) return Infinity;
+  let lo = 0, hi = n.length - 1;                         // n[lo] <= i < n[hi]
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (n[m] > i) hi = m; else lo = m; }
+  return L.t0 + L.dt * (lo + (i - n[lo]) / Math.max(1e-12, n[hi] - n[lo]));
+};
+// landing progress 0..1 of item i at time t; `landed` = items certainly down (pass countAt(L, t - LAND_D)) to skip the search
+export const landP = (L: Launches, t: number, i: number, landed: number) => (i < Math.floor(landed) ? 1 : clamp01((t - launchAt(L, i)) / LAND_D));
 export const easeOut = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 
 // a dark core inside a cube's completed layers, so the gaps between voxels read as depth, not as holes to the black
