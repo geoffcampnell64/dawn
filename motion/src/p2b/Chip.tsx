@@ -16,7 +16,7 @@ export const Chip: React.FC = () => {
   const u = (t - AT) / (END - AT);
   const light = smooth(u01(t, AT, AT + 2.6));
   const sweep = -0.4 + 1.8 * smooth(u01(t, AT + 0.2, AT + 4.0));          // the hard light's band, left to right
-  const rotY = -9 + 12 * u, rotX = 7 - 3 * u, sc = 1.02 + 0.06 * u;
+  const rotY = -5 + 7 * u, rotX = 2 - 1.5 * u, sc = 0.86 + 0.05 * u;
   const row = (x: number) => snap(u01(t, x, x + 0.3));
   const tick = Math.floor(t * 12);
   const lat = (45.5946 + (hash(tick, 1) - 0.5) * 0.0004).toFixed(4), lon = (122.6731 + (hash(tick, 2) - 0.5) * 0.0004).toFixed(4);
@@ -26,15 +26,17 @@ export const Chip: React.FC = () => {
   const panelX = 1180, panelY = 300;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{perspective: 1800}}>
-      <AbsoluteFill style={{transform: `translateX(-180px) scale(${sc}) rotateY(${rotY}deg) rotateX(${rotX}deg)`, transformStyle: 'preserve-3d'}}>
+      <AbsoluteFill style={{transform: `translateX(-300px) translateY(40px) scale(${sc}) rotateY(${rotY}deg) rotateX(${rotX}deg)`, transformStyle: 'preserve-3d'}}>
         <Img src={staticFile(CHIP.src)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: `brightness(${0.18 + 0.82 * light}) contrast(1.08)`}} />
         {/* the moving specular band of one hard light: brightens what is already lit, keeps blacks black */}
+        {/* one hard light from above: the white table falls away into black */}
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.75) 78%, #000 96%)'}} />
         <AbsoluteFill style={{background: `linear-gradient(105deg, rgba(255,255,255,0) ${(sweep - 0.18) * 100}%, rgba(255,255,255,0.55) ${sweep * 100}%, rgba(255,255,255,0) ${(sweep + 0.18) * 100}%)`, mixBlendMode: 'overlay'}} />
       </AbsoluteFill>
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.78) 62%, rgba(0,0,0,0.9) 100%)', opacity: row(cWhere - 0.4)}} />
     <Head t="Verification" sub="the international half" o={smooth(u01(t, cVer, cVer + 0.4))} />
-    <Lab x={CHIP.lx} y={CHIP.ly} t="the chip itself" o={smooth(u01(t, cChip, cChip + 0.4)) * (1 - smooth(u01(t, cWhere, cWhere + 0.4)))} />
+    <Lab x={CHIP.lx} y={CHIP.ly} t="the chip itself · an NVIDIA H100" o={smooth(u01(t, cChip, cChip + 0.4)) * (1 - smooth(u01(t, cWhere, cWhere + 0.4)))} />
     {/* the read-out: a hairline from the chip to the block */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <line x1={CHIP.px} y1={CHIP.py} x2={CHIP.px + (panelX - 20 - CHIP.px) * row(cWhere - 0.3)} y2={CHIP.py + (panelY + 40 - CHIP.py) * row(cWhere - 0.3)} stroke={WHITE} strokeWidth={1.2} opacity={0.8} />

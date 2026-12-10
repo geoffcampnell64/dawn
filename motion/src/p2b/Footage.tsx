@@ -43,8 +43,8 @@ export const Pentagon: React.FC = () => {
 const ITEMS = ['securing model weights', 'protecting whistleblowers', 'screening DNA orders', 'grids and water software', 'launch decisions in human hands'];
 const List: React.FC<{k: number}> = ({k}) => {
   const f = useCurrentFrame();
-  return <div style={{position: 'absolute', right: 70, top: 60, fontFamily: F_MACHINE, fontSize: 20, lineHeight: 1.6, textAlign: 'right', padding: '10px 14px', background: 'rgba(0,0,0,0.5)'}}>
-    {ITEMS.map((s, i) => <div key={s} style={{color: i === k ? WHITE : MIST, opacity: i < k ? 0.75 : i === k ? fadeIn(f, 0, 8) : 0.35}}>{i < k ? '✓ ' : i === k ? '› ' : '  '}{s}</div>)}
+  return <div style={{position: 'absolute', right: 70, top: 60, fontFamily: F_MACHINE, fontSize: 23, lineHeight: 1.6, textAlign: 'right', padding: '12px 16px', background: 'rgba(0,0,0,0.62)'}}>
+    {ITEMS.map((s, i) => <div key={s} style={{color: i === k ? WHITE : MIST, opacity: i < k ? 0.8 : i === k ? fadeIn(f, 0, 8) : 0.5}}>{i < k ? '✓ ' : i === k ? '› ' : '  '}{s}</div>)}
   </div>;
 };
 const Item: React.FC<{k: number; label: string; cap: string; children: React.ReactNode; labelAt?: number}> = ({k, label, cap, children, labelAt = 0}) => {

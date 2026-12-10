@@ -12,8 +12,8 @@ import {buildMind} from '../abstract/Neural';
 import {Caption, EMB, Head, Lab, MIST, WHITE, cue, drawWith, driftIndex, hash, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const AT = 75.2;
-const M = {x: 600, y: 520, R: 430}, S = {x: 1520, y: 500, R: 250}, GATE = 1130;
-const CO = {x: 150, y: 150, w: 900, h: 760};     // the company
+const M = {x: 600, y: 540, R: 400}, S = {x: 1530, y: 470, R: 230}, GATE = 1130;
+const CO = {x: 150, y: 220, w: 900, h: 640};     // the company
 
 export const Testing: React.FC = () => {
   const t = useT(AT);
@@ -54,7 +54,7 @@ export const Testing: React.FC = () => {
     // the people: ember squares from outside the company, each checking one node at a time (slower than the machines)
     if (ppl > 0) {
       for (let p = 0; p < 6; p++) {
-        const px = 300 + p * 120, py = CO.y + CO.h + 70 - 60 * (1 - ppl) + (p % 2) * 18;
+        const px = 260 + p * 120, py = CO.y + CO.h + 62 - 60 * (1 - ppl) + (p % 2) * 16;
         ctx.globalAlpha = ppl; ctx.fillStyle = EMB.hot; ctx.fillRect(px - 7, py - 7, 14, 14);
         const ce = Math.floor((t - c.out + p * 0.41) / 1.3), ct = (t - c.out + p * 0.41) - ce * 1.3;
         if (t > c.out + 0.6) {
@@ -71,7 +71,7 @@ export const Testing: React.FC = () => {
     // the capability trace: flat, then a jump (marked by the evaluators)
     const tr = smooth(u01(t, c.abil - 0.5, c.abil)), jmp = snap(u01(t, c.jump, c.jump + 0.25));
     if (tr > 0) {
-      const x0 = 1180, x1 = 1460, y0 = 860;
+      const x0 = 760, x1 = 1020, y0 = 830;
       ctx.globalAlpha = tr; ctx.strokeStyle = WHITE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0);
       ctx.lineTo(x0 + 170, y0 - 14); ctx.lineTo(x0 + 170, y0 - 14 - 70 * jmp); ctx.lineTo(x0 + 170 + (x1 - x0 - 170) * jmp, y0 - 18 - 70 * jmp); ctx.stroke();
       if (jmp > 0.9) { ctx.strokeStyle = EMB.hot; ctx.lineWidth = 2; ctx.strokeRect(x0 + 150, y0 - 104, 44, 100); }
@@ -79,7 +79,7 @@ export const Testing: React.FC = () => {
     }
     // sixty day-cells under the gate
     if (t > c.sixty - 0.2) {
-      const a = smooth(u01(t, c.sixty - 0.2, c.sixty + 0.3)), X0 = GATE - 300, Y0 = 958;
+      const a = smooth(u01(t, c.sixty - 0.2, c.sixty + 0.3)), X0 = 1235, Y0 = 860;
       for (let d = 0; d < 60; d++) { const x = X0 + d * 10; ctx.globalAlpha = a; if (d < days) { ctx.fillStyle = EMB.ember; ctx.fillRect(x, Y0, 7, 18); } else { ctx.strokeStyle = MIST; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, Y0 + 0.5, 6, 17); } }
       ctx.globalAlpha = 1;
     }
@@ -89,12 +89,12 @@ export const Testing: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Head t="Independent testing" sub="before any model builds its successor" o={a(AT, 0.01)} />
-    <Lab x={CO.x + 8} y={CO.y - 30} t="the company" size={20} mono c={MIST} />
+    <Lab x={CO.x + 12} y={CO.y + 8} t="the company" size={20} mono c={MIST} />
     <Lab x={S.x} y={S.y + S.R + 10} t={open > 0.5 ? 'successor: may now be built' : 'successor: waits'} size={30} center o={a(c.succ - 0.3)} />
-    <Lab x={300} y={CO.y + CO.h + 100} t="outside evaluators" size={30} o={ppl} />
+    <Lab x={980} y={CO.y + CO.h + 52} t="outside evaluators" size={30} o={ppl} />
     <Lab x={M.x + 250} y={M.y - 215} t="different when watched?" size={22} mono c={EMB.hot} o={a(c.wat - 0.2) * (1 - a(c.abil + 1.4))} />
-    <Lab x={1180} y={706} t="abilities jumped?" size={22} mono c={EMB.hot} o={a(c.jump + 0.2)} />
-    <Lab x={GATE + 320} y={952} t={`this plan: about sixty days · day ${days}`} size={22} mono c={WHITE} o={a(c.sixty - 0.2)} />
+    <Lab x={760} y={692} t="abilities jumped?" size={22} mono c={EMB.hot} o={a(c.jump + 0.2)} />
+    <Lab x={1235} y={820} t={`this plan: about sixty days · day ${days}`} size={22} mono c={WHITE} o={a(c.sixty - 0.2)} />
     <Caption t="Illustrative. About sixty days is this film's plan, not an existing rule." o={a(AT, 0.3)} />
   </AbsoluteFill>;
 };

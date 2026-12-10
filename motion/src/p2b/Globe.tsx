@@ -46,7 +46,7 @@ const arc = (a: V3, b: V3, lift: number, n = 64): V3[] => {
 };
 
 const US = unit(37.4, -122.1), CN = unit(31.2, 121.5);
-const G = {lat: 27, lon: -163, alt: 3.0, fov: 50, dLon: -12};
+const G = {lat: 31, lon: -171, alt: 2.0, fov: 50, dLon: -10};
 
 export const PactGlobe: React.FC = () => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), AT = 119.7, t = AT + f / 24;
@@ -55,7 +55,7 @@ export const PactGlobe: React.FC = () => {
   const c = useMemo(() => ({core: cue('L55', 'core'), acc: cue('L55', 'access'), ver: cue('L55', 'verification'), chip: cue('L55', 'chip'), insp: cue('L55', 'inspected'),
     china: cue('L55', 'China'), guar: cue('L55', 'guaranteed'), rev: cue('L55', 'revenue'), fixed: cue('L55', 'fixed'), clim: cue('L55', 'climate')}), []);
   const A = useMemo(() => arc(US, CN, 0.42), []), V = useMemo(() => arc(CN, US, 0.16), []);
-  const CL: V3 = useMemo(() => mul(unit(62, -170), 1.95), []);
+  const CL: V3 = useMemo(() => mul(unit(14, -176), 1.2), []);
   const draw = (pts: V3[], k: number) => {
     const n = Math.floor((pts.length - 1) * k); let d = '';
     for (let i = 0; i <= n; i++) { const [x, y, h] = P(pts[i]); d += (i === 0 || h ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' '; }
@@ -75,7 +75,7 @@ export const PactGlobe: React.FC = () => {
   const [ux, uy] = P(mul(US, 1)), [cx, cy] = P(mul(CN, 1)), [kx, ky] = P(CL), [ax, ay] = P(crest), [vx, vy] = P(V[Math.floor(V.length / 2)]);
   const lab = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   return <AbsoluteFill style={{background: '#000'}}>
-    <Earth lat={G.lat} lon={G.lon} alt={G.alt} pitch={0} heading={0} fov={G.fov} decl={-22} sunLon={20} dLon={G.dLon} grade={0.25} lights={1.15} exposure={1.1} />
+    <Earth lat={G.lat} lon={G.lon} alt={G.alt} pitch={0} heading={0} fov={G.fov} decl={-22} sunLon={20} dLon={G.dLon} grade={0.25} lights={1.7} exposure={1.4} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <path d={draw(A, kA)} fill="none" stroke={INKS[1]} strokeWidth={2.4} />
       <path d={draw(V, kV)} fill="none" stroke={WHITE} strokeWidth={1.6} />
@@ -91,7 +91,7 @@ export const PactGlobe: React.FC = () => {
     <Lab x={ux + 26} y={uy + 6} t="United States" size={22} mono c={MIST} o={lab(AT + 0.3)} />
     <Lab x={cx - 26} y={cy + 6} t="China" size={22} mono c={t > c.china ? WHITE : MIST} o={lab(AT + 0.3)} right />
     <Lab x={ax} y={ay - 70} t="access: computing power, models, a share of revenue" size={26} center o={lab(c.acc + 0.4)} />
-    <Lab x={vx} y={vy + 18} t="verification: chip accounting, inspected data centres" size={26} center o={lab(c.ver + 0.4)} />
+    <Lab x={vx} y={vy + 64} t="verification: chip accounting, inspected data centres" size={26} center o={lab(c.ver + 0.4)} />
     <Lab x={kx + 20} y={ky - 46} t="climate" size={32} o={lab(c.clim - 0.6)} />
     <Lab x={kx + 20} y={ky - 4} t="a fixed share of computing" size={20} mono c={MIST} o={lab(c.fixed + 0.8)} />
     <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: lab(c.core)}}>The Pact's core · access in exchange for verification</div>
@@ -101,6 +101,6 @@ export const PactGlobe: React.FC = () => {
 
 // P2-048 · first light over the Pacific, sweeping west toward China
 export const DawnGlobe: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
-  <Earth lat={30} lon={150} alt={1.7} pitch={0} heading={0} fov={50} decl={-22} sunLon={252} dSun={-26} dLon={-4} grade={0.1} lights={1.1} exposure={1.05} dawn={1} />
+  <Earth lat={30} lon={150} alt={1.7} pitch={0} heading={0} fov={50} decl={-22} sunLon={242} dSun={-22} dLon={-4} grade={0.1} lights={1.3} exposure={1.5} dawn={1} />
   <Caption t="Earth: NASA Blue Marble and Black Marble" />
 </AbsoluteFill>;

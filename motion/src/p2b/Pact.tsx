@@ -14,12 +14,13 @@ import {Caption, EMB, MIST, WHITE, cue, drawWith, hash, smooth, snap, u01, useCa
 
 type Stage = 'intro' | 'domestic' | 'complete';
 const L0 = 110, MID = 960, R0 = 1810, T0 = 250, B0 = 930;
-const MX = 535, MY = 600;
+const MX = 535;
 const INTL = ['chips that prove where they are', 'data centres open to inspection', 'outside testing before a successor', 'access in exchange for verification', 'a fixed share of computing for climate'];
 const DOM = ['a national AI dividend fund', 'payments that step up automatically', 'a job for anyone who wants one', 'laws passed before 2030'];
 
 export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
   const t = useT(at);
+  const MY = stage === 'intro' ? 600 : 470, MR = stage === 'intro' ? 330 : 250, BW = stage === 'intro' ? 640 : 470, BH = stage === 'intro' ? 520 : 360;
   const mind = useMemo(() => buildMind(4100 + 9 * 977, 1400, 2800, 60, true), []);     // the takeoff's last generation (as in L39-L41)
   const C = useMemo(() => {
     if (stage === 'intro') return {frame: cue('L49', 'set'), pact: cue('L49', 'Pact'), intl: cue('L49', 'international'), ctrl: cue('L49', 'under'), dom: cue('L49', 'domestic'), share: cue('L49', 'shares')};
@@ -31,7 +32,7 @@ export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
   const split = on(C.intl, 0.5), ctrl = stage === 'intro' ? snap(u01(t, C.ctrl - 0.1, C.ctrl + 0.5)) : 1;
   const domOn = on(C.dom), share = on(C.share, 0.8);
   const dimL = stage === 'domestic' ? 1 - 0.55 * smooth(u01(t, C.dom, C.dom + 0.6)) : 1;
-  const feel = stage === 'domestic' ? smooth(u01(t, (C as {feel: number}).feel - 0.3, (C as {feel: number}).feel + 0.3)) : stage === 'complete' ? 1 : 0;
+  const feel = stage === 'intro' ? smooth(u01(t, C.share, C.share + 1.0)) : stage === 'domestic' ? smooth(u01(t, (C as {feel: number}).feel - 0.3, (C as {feel: number}).feel + 0.3)) : stage === 'complete' ? 1 : 0;
   const canvas = useCanvas((ctx) => {
     const ep = Math.floor(t / 0.8), te = t - ep * 0.8;
     // the frame (the agreements) and its split
@@ -48,30 +49,30 @@ export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
     // people: ember squares in the domestic half, each lit by what reaches it
     const lit = stage === 'intro' ? share : 1;
     if (domOn > 0) {
-      for (let r = 0; r < 11; r++) for (let c = 0; c < 17; c++) {
+      for (let r = 0; r < (stage === 'complete' ? 7 : 11); r++) for (let c = 0; c < 17; c++) {
         const i = r * 17 + c, x = MID + 90 + c * 44 + (r % 2) * 14, y = T0 + 200 + r * 44;
         const got = hash(i, 7) < lit * 1.05, tw = hash(i, ep) < 0.08 ? 0.6 : 1;
         ctx.globalAlpha = domOn * (got ? (0.55 + 0.45 * feel) * tw : 0.28);
-        ctx.fillStyle = got ? (hash(i, 3) < 0.5 ? EMB.hot : EMB.ember) : EMB.dim; ctx.fillRect(x - 4, y - 4, 8, 8);
+        ctx.fillStyle = got ? (hash(i, 3) < 0.5 ? EMB.hot : EMB.ember) : EMB.dim; ctx.fillRect(x - 5, y - 5, 10, 10);
       }
       ctx.globalAlpha = 1;
     }
     // what flows across: ink packets from the mind to people, once the halves share
     if (lit > 0 && domOn > 0) {
-      for (let q = 0; q < 14; q++) {
-        const ph = ((t * 0.45 + hash(q, 1)) % 1), r = Math.floor(hash(q, 2) * 11), c = Math.floor(hash(q, 4) * 17);
+      for (let q = 0; q < 24; q++) {
+        const ph = ((t * 0.45 + hash(q, 1)) % 1), r = Math.floor(hash(q, 2) * (stage === 'complete' ? 7 : 11)), c = Math.floor(hash(q, 4) * 17);
         const x1 = MID + 90 + c * 44 + (r % 2) * 14, y1 = T0 + 200 + r * 44, x0 = MX + 210, y0 = MY + (hash(q, 5) - 0.5) * 160;
         const x = x0 + (x1 - x0) * ph, y = y0 + (y1 - y0) * ph + Math.sin(ph * 3.14) * -40;
-        ctx.globalAlpha = lit * 0.9 * Math.sin(ph * 3.14); ctx.fillStyle = INKS[1 + (q % 6)]; ctx.fillRect(x - 3, y - 3, 6, 6);
+        ctx.globalAlpha = lit * Math.min(1, Math.sin(ph * 3.14) * 2); ctx.fillStyle = INKS[1 + (q % 6)]; ctx.fillRect(x - 4, y - 4, 8, 8);
       }
       ctx.globalAlpha = 1;
     }
     // the takeoff (international half): one mind, always alive
     ctx.globalAlpha = dimL;
-    drawWith(ctx, mind, 0, false, t + 14, MX, MY + 30, 330);
+    drawWith(ctx, mind, 0, false, t + 14, MX, MY + 30, MR);
     // its boundary: kept under control
     if (ctrl > 0) {
-      const w = 640 - 120 * ctrl, h = 520 - 80 * ctrl;
+      const w = BW - 120 * ctrl, h = BH - 80 * ctrl;
       ctx.strokeStyle = WHITE; ctx.lineWidth = 1.6; ctx.globalAlpha = dimL * (0.3 + 0.6 * ctrl);
       ctx.strokeRect(MX - w / 2, MY + 30 - h / 2, w, h);
       // relay checks: a bold hop along the boundary each epoch (the verification, alive)

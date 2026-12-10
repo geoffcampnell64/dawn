@@ -29,7 +29,7 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     for (let i = 0; i < web.length; i++) { const p = web[i]; for (const j of [(i + 1) % web.length, (i + 7) % web.length]) { const q = web[j]; if (Math.hypot(p.x - q.x, p.y - q.y) > 70 || hash(i * 5 + j, ep) > 0.6) continue; ctx.globalAlpha = 0.4; ctx.strokeStyle = INKS[p.c]; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }
     for (const p of web) { ctx.globalAlpha = 1; ctx.fillStyle = INKS[p.c]; ctx.fillRect(p.x + Math.sin(t + p.ph) * 2 - 1.5, p.y + Math.cos(t * 0.8 + p.ph) * 2 - 1.5, 3, 3); }
     const path = Array.from({length: 5}, (_, h) => web[Math.floor(hash(h, ep) * web.length)]).sort((a, b) => a.x - b.x), shown = Math.min(4, Math.floor(te / 0.08));
-    ctx.strokeStyle = INKS[1 + (ep % 6)]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y); for (let h = 1; h <= shown; h++) ctx.lineTo(path[h].x, path[h].y); ctx.stroke();
+    ctx.strokeStyle = INKS[[1, 2, 3, 5, 6][ep % 5]]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y); for (let h = 1; h <= shown; h++) ctx.lineTo(path[h].x, path[h].y); ctx.stroke();
     ctx.globalAlpha = 1;
     // people's leverage (laws stage): ember, high today, draining as the band arrives (illustrative shape)
     if (stage === 'laws') {
@@ -64,7 +64,8 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     <Head t={pc ? 'Before it arrives' : 'While people still have leverage'} sub="linear axis" o={a(at, 0.01)} />
     <Lab x={BAND.x + BAND.w + 20} y={Y0 - BAND.h - 4} t="superintelligence · 2028 or 2029" size={30} />
     <Lab x={BAND.x + BAND.w + 20} y={Y0 - BAND.h + 40} t="this film's premise" size={20} mono c={MIST} />
-    {pc && <Lab x={xp(TODAY) + 52} y={Y0 - 150} t="the Pact today: almost none of it exists" size={26} o={a(pc.none)} />}
+    {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 150} t="the Pact today:" size={24} o={a(pc.none)} right />}
+    {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 116} t="almost none exists" size={24} o={a(pc.none)} right />}
     {pc && <Lab x={xp(TODAY) + 52} y={Y0 - 240} t="has to be in place before" size={30} o={a(pc.before + 0.5)} />}
     {lc && <Lab x={xp(TODAY) + 30} y={Y0 - 370} t="people's leverage: their work (illustrative)" size={24} c={EMB.hot} o={a(at + 0.4)} />}
     {lc && <Lab x={xp(TODAY) + 20} y={Y0 - 470} t="laws on sharing the gains: passed before 2030" size={30} o={a(lc.laws)} />}

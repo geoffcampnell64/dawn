@@ -94,10 +94,10 @@ export const Egress: React.FC = () => {
     ctx.globalAlpha = 1;
     // the streams: packets leaving along lanes, passing the line untouched
     lanes.forEach((y, li) => {
-      for (let q = 0; q < 9; q++) {
+      for (let q = 0; q < 16; q++) {
         const sp = 260 + hash(li, q) * 120, ph = ((t - AT) * sp + hash(q, li + 3) * 1400) % 1400, x = DC.x + DC.w + ph;
         if (x > 1880) continue;
-        ctx.fillStyle = INKS[1 + ((li + q) % 6)]; ctx.fillRect(x, y + (hash(q, li) - 0.5) * 16 - 3, 14, 6);
+        ctx.fillStyle = INKS[1 + ((li + q) % 6)]; ctx.fillRect(x, y + (hash(q, li) - 0.5) * 16 - 4, 22, 8);
         // each pass leaves a tick on the meter (it counts, it does not touch)
         if (meter > 0 && x > LX - 2 && x < LX + 24) { ctx.fillStyle = WHITE; ctx.globalAlpha = meter; ctx.fillRect(LX - 16, y - 1, 8, 2); ctx.globalAlpha = 1; }
       }

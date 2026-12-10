@@ -9,10 +9,10 @@ import {INKS} from '../abstract/Neural';
 import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const AT = 182.7;
-const FUND = {x: 840, y: 250, w: 200, h: 170};
-const SRC = [{x: 140, y: 205, w: 300, h: 90}, {x: 140, y: 375, w: 300, h: 90}];
-const CIT = {x: 1300, y: 205, w: 500, h: 260};
-const CH = {l: 300, r: 1640, t: 590, b: 930};
+const FUND = {x: 840, y: 285, w: 200, h: 170};
+const SRC = [{x: 140, y: 250, w: 300, h: 90}, {x: 140, y: 410, w: 300, h: 90}];
+const CIT = {x: 1300, y: 245, w: 500, h: 260};
+const CH = {l: 300, r: 1640, t: 650, b: 940};
 
 export const Dividend: React.FC = () => {
   const t = useT(AT);
@@ -50,7 +50,7 @@ export const Dividend: React.FC = () => {
     for (let r = 0; r < 7; r++) for (let k = 0; k < 13; k++) {
       const i = r * 13 + k, x = CIT.x + k * 38 + (r % 2) * 12, y = CIT.y + 10 + r * 36;
       const lit = payOn > 0 && hash(i, 5) < payOn * 1.02;
-      ctx.globalAlpha = fundOn * (lit ? 0.45 + 0.55 * step : 0.25); ctx.fillStyle = lit ? EMB.hot : EMB.dim; const s = 7 + 5 * (lit ? step : 0); ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      ctx.globalAlpha = lit ? 0.45 + 0.55 * step : 0.4; ctx.fillStyle = lit ? EMB.hot : EMB.dim; const s = 7 + 5 * (lit ? step : 0); ctx.fillRect(x - s / 2, y - s / 2, s, s);
     }
     // payments out of the fund
     if (payOn > 0) for (let q = 0; q < 10; q++) { const ph = (t * 0.5 + hash(q, 9)) % 1, x0 = FUND.x + FUND.w + 8, y0 = FUND.y + FUND.h / 2, x1 = CIT.x - 20, y1 = CIT.y + 20 + hash(q, 4) * (CIT.h - 40);
