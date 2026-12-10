@@ -119,3 +119,11 @@
 4. **Only objects that belong:** enclosures, skids, cable trays, gravel aisles, a fence, the substation, solar rows; no text, no logos, no glow beyond small status lights.
 5. **Reference:** published aerials of Edwards & Sanborn and Moss Landing (Vistra) battery yards; look: dusk, warm last light on the enclosure tops, deep blue sky, sharp detail.
 - Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push.
+
+## P4-017 (L97 "the giant custom-built transformers that take years to arrive"): a large power transformer on a heavy-haul road transporter, look E
+1. **Operation and place:** road delivery of a large power transformer (300-500 t) from rail siding to substation, as routinely done in the US West (e.g., Arizona and Nevada "mega loads") and Europe.
+2. **Equipment:** the transformer main tank (tall steel box with stiffening ribs, bushings removed and shipped separately, nitrogen-filled) slung between the two halves of a multi-axle girder-bed / Schnabel-style hydraulic platform trailer with dozens of axle lines, pulled by one heavy tractor and pushed by another; escort vehicles ahead.
+3. **People:** none in frame; in reality a small crew walks beside the axles and pilot cars escort the load, with a clear exclusion zone around it.
+4. **Only objects that belong:** the transformer tank, the multi-axle trailer, two heavy-haul tractors, a two-lane desert highway, roadside reflector posts, distant hills; no text, no logos, no glow.
+5. **Reference:** the Commons photograph "Transformer Mega Load In Cow Canyon" (CC BY 3.0, queued but rate-limited) and utility/contractor press photographs of transformer moves; look: low golden sun, long shadows, grand scale.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push.

@@ -15,7 +15,7 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill} from 'remotion';
 import * as THREE from 'three';
 import {C, FPS, H, W} from '../lib/theme';
-import {K, Svg, Tag} from '../charts/ChartKit';
+import {Svg, Tag} from '../charts/ChartKit';
 import {Caption, cue, snap, useT} from '../sectionB/kit';
 
 const TAU = Math.PI * 2, D2R = Math.PI / 180;

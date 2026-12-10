@@ -40,7 +40,7 @@ export const Site: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L107
 export const Office: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/office.mp4" push={0.03} /><Floor />
     <Label t="office work" o={fade(s, at + 0.6, at + 1.1)} />
-    <Caption t="Office towers at night (Pixabay)" o={fade(s, at + 0.4, at + 1)} /></F>; };
+    <Caption t="Downtown office towers at night (Pixabay)" o={fade(s, at + 0.4, at + 1)} /></F>; };
 
 // L109 "Millions of people end up competing for the work that's left"
 export const JobFair: React.FC<P> = ({at}) => { const s = useT(at);
@@ -81,9 +81,9 @@ export const AlmeriaIss: React.FC<P> = ({at}) => { const s = useT(at), t60 = cue
     <Label t="about 60 ¢ a cubic metre" sub="desalinated water for farms, Almería" o={fade(s, t60 - 0.2, t60 + 0.3)} />
     <Caption t="Greenhouses of Almería from the International Space Station, ISS008 (NASA, public domain) · 60 ¢: about €0.45-0.53/m³ (University of Almería; Carboneras plant)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
 export const Almeria: React.FC<P> = ({at}) => { const s = useT(at), tL = cue('L113', 'lined');
-  return <F><Still25 img="p5/almeria_2023.jpg" push={0.1} drift={[0.01, 0.006]} /><Floor />
+  return <F><Still25 img="p5/almeria_eo.jpg" push={0.1} drift={[0.01, 0.006]} /><Floor />
     <Label t="North Africa to the Gulf" sub="bare sand today, in this version lined with greenhouses" o={fade(s, tL - 0.2, tL + 0.4)} />
-    <Caption t="Poniente Almeriense, Spain: about 30,000 hectares of greenhouses, Landsat 9, 2023 (NASA Earth Observatory, public domain)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+    <Caption t="Almería's sea of greenhouses: over 40,000 hectares on the Campo de Dalías, Landsat 9, 24 May 2022 (NASA Earth Observatory, Lauren Dauphin; public domain)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
 
 // L115
 export const Rail: React.FC<P> = ({at}) => { const s = useT(at);

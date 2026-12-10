@@ -46,3 +46,4 @@ Score = rubric /14 (docs/broll_rubric.md), judged from a 3-frame strip in `gen/b
 
 ## Commons queue (for a later retry)
 Every "queued" title in this file and docs/sources_P4.md (30 files) is listed in `gen/broll/commons_queue_P4P5.txt` as `dest_dir|File:Title`. Fetch originals only (thumbnails redirect to thumb.wikimedia.org, which the proxy blocks), one request every 25 s or more, and check for 3.5 KB HTML 429 pages before use. All attempts this session (about 40 over 90 minutes) returned 429.
+- P5 build update: P5-011 office now uses Pixabay video 3134 (real night office towers; 50352 dropped as likely CG) → office.mp4. P5-021b hero now uses NASA Earth Observatory 150070 "Almería's Sea of Greenhouses" (Landsat 9 OLI-2, 24 May 2022, PD; almeria_oli2_2022144_lrg.jpg from assets.science.nasa.gov) → almeria_eo.jpg. The job-fair photo could not be fetched (Commons and Flickr rate-limit this machine), so P5-012 is the courier clip alone.

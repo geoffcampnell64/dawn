@@ -7,6 +7,7 @@ import {Clip, Label, Push, Source, Still25} from './kit';
 import {Forecast, Route, Supergrid} from './Grid';
 import {Chips, Reversible} from './Compute';
 import {SunPeople} from './SunPeople';
+import {Hot, Steer} from './Fusion';
 import {Bet, Capacity, ComputeBlocks, Fits, Gain, Grid80, Price, WhKg} from './Charts';
 
 const last = lines.lines[lines.lines.length - 1];
@@ -19,6 +20,10 @@ export const SHOTS: Shot[] = [
   {id: '002', at: 5.55, end: 13.25, el: () => <><Clip src="p4/lines_plants.mp4" push={0.05} /><Source t="Transmission lines and a power station at sunset · Pixabay video 2151 (FindingFootage), slowed" /></>},
   // "Today the world's data centres ... About a fifth of it goes to AI." (one continuous unit chart)
   {id: '003', at: 13.25, end: 36.35, el: () => <Units />},
+  // L93 "The early build-out is dirty. The fastest way to power a data centre today is to burn natural gas beside it ..."
+  {id: '004', at: 36.35, end: 46.7, el: () => <><Still25 img="p4/gas_campus.jpg" push={0.08} drift={[0.016, 0.004]} />
+    <Label at={41.7} t="gas turbines beside a data centre" sub="as at xAI's Colossus (Memphis) and the Stargate campus (Abilene, Texas)" until={46.6} />
+    <Source t="Generated still (Seedream 5.5, no people) after press aerials of on-site gas generation at AI campuses · illustrative" /></>},
   // L93 "The bet is ... the carbon from the takeoff stays in the air for centuries."
   {id: '005', at: 46.7, end: 65.35, el: () => <Bet />},
   // L95 "In this version the clean build-out comes fast, and solar leads it."
@@ -37,6 +42,10 @@ export const SHOTS: Shot[] = [
     <Source t="Solar farm · Pixabay video 152624 (MarandaP)" /></>},
   // "Hour by hour, AI forecasts weather and demand, and it balances that much sunshine against millions of loads every second."
   {id: '011', at: 105.6, end: 113.85, el: () => <Forecast />},
+  // "Cheap sodium batteries, built from one of the most abundant elements on Earth, carry the power through the night."
+  {id: '012', at: 113.85, end: 119.95, el: () => <><Still25 img="p4/bess.jpg" push={0.07} drift={[0.012, 0.003]} />
+    <Label at={114.3} t="sodium-ion batteries" sub="sodium: about 2.4% of Earth's crust, extracted from salt" until={119.9} />
+    <Source t="Generated still (Seedream 5.5, no people) of a grid battery yard at dusk, after Edwards & Sanborn and Moss Landing aerials · illustrative" /></>},
   // "By the mid-2030s the best batteries hold twice as much energy per kilogram ... a full shift."
   {id: '013', at: 119.95, end: 129.95, el: () => <WhKg />},
   // L97 "The grid costs almost as much as the panels ... the sunniest land is rarely where people live."
@@ -67,6 +76,10 @@ export const SHOTS: Shot[] = [
   {id: '027', at: 228.6, end: 233.0, el: () => <><Push img="p4/atacama.jpg" k0={1.02} k1={1.1} />
     <Label at={228.9} t="lithium evaporation ponds, Salar de Atacama, Chile" until={232.9} />
     <Source t="NASA/JPL ASTER image PIA23420 (2019), public domain" /></>},
+  // "The hard parts are holding a plasma many times hotter than the Sun's core and building walls that survive it."
+  {id: '028', at: 233.0, end: 239.5, el: () => <Hot />},
+  // "AI already steers plasma in experimental reactors, and ... designs the magnets, the materials and the control systems."
+  {id: '029', at: 239.5, end: 249.2, el: () => <Steer />},
   // L101 "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics."
   {id: '030', at: 249.2, end: 257.0, el: () => <Gain />},
   // "and in the 2040s they start feeding the grid." (+2 s tail)
