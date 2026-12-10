@@ -1,28 +1,33 @@
-// B6-B7 (L23, new take vo/P1v2/L23.mp3): "The hall fills" (docs/design_dc.md, revision 3, Geoff's 10 Dec notes). One continuous shot, L23 -> L25.
-// The approved hall still (P1-A16_dc_hall_v3) with a solved camera (tools/edit/sectionB_hall.py -> hall.json): a slow push that is a
-// pure zoom, so the steel wire model stays locked while it draws block by block in stepper snaps. The photo dims to black and the
-// camera rises over the campus: the photo's hall plus 12 more like it, receding. The minds live INSIDE each pod's wireframe (the black
-// cubes): a 6 x 6 x 2 lattice per pod, minds blooming into it and packing it (1 mark = 20,000 engineer-equivalents, simulation medoid:
-// 319 M at the start of 2027 -> 974 M at the start of 2028, quarterly = 15,950 -> 48,700 marks of 55,224 slots). Every mind is alive
-// (MINDS style: inks, hairlines forming and breaking, relays). Relays run pod to pod toward each hall's centre; in the photo's hall they
-// end at the next model. On "That changes" the left wall's joints snap and a fibre bundle runs out of the gap: work leaving the hall,
-// pulses few and slow at first, then accelerating. On "start to finish" one bold relay runs through the gap to a small square exactly
-// where B8's glass speck is (match-cut). Word times: vo/P1v2/L23.words.json (seconds into L23).
+// B6-B7 (L23, take A since 10 Dec: vo/P1v2/L23.mp3 = L23_takeA, "Ah-moh-DAY"; the previous take is L23_v1): "The hall", one continuous
+// shot, L23 -> L25. Two variants for Geoff to compare (docs/design_premise_hall_v2.md), chosen by the `variant` prop:
+//  'A' "Quiet field, bright core" (default, used by SECTION-B): v09's opening (the approved hall still, a pure-zoom push, the steel wire
+//      drawing block by block, the rise over the 13-hall campus while the count rolls). From "inside the labs" the field of minds calms
+//      to a low-contrast texture; a cleared court at hall 0's centre holds the next model, large, on a black keyline; relays are the
+//      only bright marks and converge on it. On "That changes" ONE fibre cable (one smooth curve, constant weight, black keyline,
+//      steel strands, sparse pulses that accelerate) leaves hall 0's near-right wall, curves round, passes through the job square
+//      (B8's speck position, 1540,591) and runs on off-frame.
+//  'C' "Two scales, to Earth": the same opening; on "works inside the labs" the camera pushes in close on hall 0 (court, large model);
+//      on "That changes" a high pull-back reveals the campus and Earth's warm limb (heat = planet) rises at the top; the cable runs from
+//      the model out of the hall, through the job square, up and over the horizon to the limb. The readout fades on "That changes".
+// Minds live INSIDE each pod's wireframe (a 6 x 6 x 2 lattice per pod; 1 mark = 25,000 engineer-equivalents; simulation v5, Pact
+// typical good run 4316, `eng`, end of quarter: 322 M (Mar 2027) -> 1,161 M (Dec 2027)). Every mind is alive (MINDS style).
+// Word times: vo/P1v2/L23.words.json (seconds into L23), robust cues (spoken.ts).
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {FPS, H, W} from '../lib/theme';
 import {buildMind, drawMind} from '../abstract/Neural';
 import {K, Svg, Tag} from '../charts/ChartKit';
 import {Caption, INKS, hash, rng, smooth, snap, useCanvas} from './kit';
+import {cueIn, Word} from './spoken';
 import hall from './hall.json';
 import l23 from '../../../vo/P1v2/L23.words.json';
 
 // ---- word cues, seconds into L23 (new take) ----
-const WD = l23 as unknown as [string, number, number][];
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-const w = (word: string, n = 1) => { let k = 0; for (const [t, a] of WD) if (norm(t).startsWith(norm(word)) && ++k === n) return a; throw new Error(`L23 v2 cue: ${word} ${n}`); };
-const U = {country: w('country'), data: w('data'), works: w('works'), inside: w('inside'), building: w('building'), next: w('next'),
-  that: w('that', 2), once: w('once'), start: w('start'), finish: w('finish')};
+const WD = l23 as unknown as Word[];
+const w = (word: string, n = 1) => cueIn(WD, 'L23 (vo/P1v2)', word, n);
+const U = {country: w('country'), data: w('data'), first: w('first'), works: w('works'), inside: w('inside'), building: w('building'), next: w('next'),
+  that: w('that changes'), once: w('once'), start: w('start'), finish: w('finish')};
+export type HallVariant = 'A' | 'C';
 
 // ---- 3D ----
 type V = [number, number, number];
@@ -56,14 +61,24 @@ const T0 = add(C0, mul(R0[2], 40));
 const ROLL0 = (() => { const L = lookAt(C0, T0, 0); return Math.atan2(dot(R0[0], L[1]), dot(R0[0], L[0])); })();
 const C1: V = [-75, 105, 80], T1: V = [30, 0, -50];
 const ZOOM = 0.012;                                   // the push on the still: +1.2% a second, a pure zoom
-const RISE0 = 6.95, RISE1 = 9.9;
-const camAt = (u: number): Cam => {
+const RISE0 = U.first - 0.45, RISE1 = RISE0 + 2.95;                   // the rise starts just before "first year or two"
+// variant C: in close on hall 0 for "works inside the labs ... the next model", then a high pull-back on "That changes"
+const C_IN: V = [-48, 59, 56], T_IN: V = [26, 0, -30], C_OUT: V = [-162, 234, 206], T_OUT: V = [60, 0, -90];
+const IN0 = U.works - 0.5, IN1 = U.building + 0.2, OUT0 = U.that, OUT1 = U.that + 2.4;
+const camAt = (u: number, vr: HallVariant = 'A'): Cam => {
   const zs = 1 + ZOOM * Math.min(u, RISE0), k = smooth((u - RISE0) / (RISE1 - RISE0));
-  const T = lerp(T0, T1, k);
+  let T = lerp(T0, T1, k);
   let C = lerp(C0, C1, k);
+  if (vr === 'C') {
+    const ki = smooth((u - IN0) / (IN1 - IN0)), ko = smooth((u - OUT0) / (OUT1 - OUT0));
+    C = lerp(lerp(C, C_IN, ki), C_OUT, ko); T = lerp(lerp(T, T_IN, ki), T_OUT, ko);
+    const az = 0.0035 * Math.max(0, u - RISE0) * k, d = sub(C, T), ca = Math.cos(az), sa = Math.sin(az);
+    C = add(T, [d[0] * ca - d[2] * sa, d[1], d[0] * sa + d[2] * ca]);
+    return {C, R: lookAt(C, T, ROLL0 * (1 - k)), f: F0 * zs + (F0 - F0 * zs) * k};
+  }
   const az = 0.0035 * Math.max(0, u - RISE0) * k;                                     // a slow orbit keeps the camera alive
   const d = sub(C, T), ca = Math.cos(az), sa = Math.sin(az);
-  C = add(T, mul([d[0] * ca - d[2] * sa, d[1], d[0] * sa + d[2] * ca], 1 + 0.08 * smooth((u - U.that) / 1.7)));   // eases back 8%
+  C = add(T, mul([d[0] * ca - d[2] * sa, d[1], d[0] * sa + d[2] * ca], 1 + 0.08 * smooth((u - U.that) / 1.7)));   // eases back 8% on "That changes"
   return {C, R: lookAt(C, T, ROLL0 * (1 - k)), f: F0 * zs + (F0 - F0 * zs) * k};
 };
 
@@ -89,28 +104,31 @@ const NEXT = POD0.map((p, i) => {
   POD0.forEach((_, j) => { const d = podC(j); if (Math.hypot(d[0] - c[0], d[2] - c[2]) < 9 && Math.hypot(d[0] - CENTRE[0], d[2] - CENTRE[2]) < dc - 2) opts.push(j); });
   return opts.length ? opts[Math.floor(hash(i, 77) * opts.length)] : -1;
 });
+// the cleared court at hall 0's centre (both variants): pods within COURT m of the centre pod's centre hold no minds and no wire
+const COURT = 10;
+const IN_COURT = POD0.map((_, i) => { const c = podC(i); return Math.hypot(c[0] - CENTRE[0], c[2] - CENTRE[2]) < COURT; });
 const PDC = POD0.map((_, i) => { const c = podC(i); return Math.hypot(c[0] - CENTRE[0], c[2] - CENTRE[2]); });
 // walls of hall 0: 0 left (x = x0, opens), 1 far-left (z = z0), 2 far-right (x = x1), 3 near (z = z1); 12 segments each
 const WALLS: {A: V; B: V; n: V}[] = [
   {A: [HL.x0, 0, HL.z1], B: [HL.x0, 0, HL.z0], n: [-1, 0, 0]}, {A: [HL.x0, 0, HL.z0], B: [HL.x1, 0, HL.z0], n: [0, 0, -1]},
   {A: [HL.x1, 0, HL.z0], B: [HL.x1, 0, HL.z1], n: [1, 0, 0]}, {A: [HL.x1, 0, HL.z1], B: [HL.x0, 0, HL.z1], n: [0, 0, 1]}];
-const NSEG = 12, OPEN = [5, 10];                       // wall 0 segments 5..10 swing out; joints 6..11 snap
-const jointT = (j: number) => U.that + 0.06 * (j - 6);
+const NSEG = 12;
 // hall 0's wire is drawn block by block, nearest to the still's camera first: one block a snap (3 frames) for the first ten, then four
 type Item = {kind: 'pod' | 'tray' | 'wall'; i: number; d: number};
 const ITEMS: Item[] = [
-  ...POD0.map((p, i) => ({kind: 'pod' as const, i, d: Math.hypot((p[0] + p[2]) / 2 - C0[0], (p[1] + p[3]) / 2 - C0[2])})),
+  ...POD0.map((p, i) => ({kind: 'pod' as const, i, d: IN_COURT[i] ? 1e9 : Math.hypot((p[0] + p[2]) / 2 - C0[0], (p[1] + p[3]) / 2 - C0[2])})),
   ...hall.trays.map((t, i) => ({kind: 'tray' as const, i, d: Math.hypot((t[0][0] + t[1][0]) / 2 - C0[0], (t[0][2] + t[1][2]) / 2 - C0[2]) * 0.6})),
   ...WALLS.map((wl, i) => ({kind: 'wall' as const, i, d: 1000 + Math.hypot((wl.A[0] + wl.B[0]) / 2 - C0[0], (wl.A[2] + wl.B[2]) / 2 - C0[2])})),
 ].sort((a, b) => a.d - b.d);
 const itemT = (k: number) => U.country + (3 / FPS) * (k < 10 ? k : 10 + Math.floor((k - 10) / 4));
 
-// ---- the count (simulation medoid, `eng`, wargame_round4_all_series.js; quarterly); 1 mark = 20,000 engineer-equivalents ----
-const PER = 20000;
+// ---- the count (simulation v5, Pact typical good run 4316, `eng`, end of quarter; data/wargame/v5 timeseries_Pact_2) ----
+// 1 mark = 25,000 engineer-equivalents. Rolls quarter by quarter during "For the first year or two".
+const PER = 25000;
 const STEPS: [number, number, string, string][] = [            // [time, millions, readout, date]
-  [0, 319, '≈ 320 million', 'start of 2027'], [7.6, 426, '≈ 430 million', 'April 2027'], [8.15, 570, '≈ 570 million', 'July 2027'],
-  [8.7, 755, '≈ 760 million', 'October 2027'], [9.25, 974, '≈ 970 million', 'start of 2028']];
-const MK = STEPS.map((s) => Math.round((s[1] * 1e6) / PER));   // 15,950 ... 48,700 marks
+  [0, 322, '≈ 320 million', 'end of March 2027'], [U.first + 0.2, 495, '≈ 500 million', 'end of June 2027'],
+  [U.first + 0.85, 762, '≈ 760 million', 'end of September 2027'], [U.first + 1.5, 1161, '≈ 1.2 billion', 'end of 2027']];
+const MK = STEPS.map((s) => Math.round((s[1] * 1e6) / PER));   // 12,880 ... 46,440 marks
 
 // ---- the minds: a jittered 6 x 6 x 2 lattice inside every pod; each pod fills evenly as the count grows ----
 const LX = 6, LY = 2, SLOT = LX * LX * LY, NS = PODS.length * SLOT, PITCH = 6.4 / LX;
@@ -126,6 +144,7 @@ const SITES = (() => {
       ink[i] = r() < 0.12 ? 0 : 1 + Math.floor(r() * (INKS.length - 1)); off[i] = r() * 5;
       if (ix < LX - 1) nb[i * 3] = i + 1; if (iz < LX - 1) nb[i * 3 + 1] = i + LX; if (iy < LY - 1) nb[i * 3 + 2] = i + LX * LX;
       key[i] = (perm[s] + r()) / SLOT;
+      if (p < NPOD && IN_COURT[p]) key[i] = 9;                     // the court: these slots rank last and are never filled
     }
   }
   const ord = Array.from({length: NS}, (_, i) => i).sort((a, b) => key[a] - key[b]);
@@ -140,30 +159,62 @@ const SITES = (() => {
 const NS0 = NPOD * SLOT;                                         // hall 0's sites come first
 
 // the next model's radius (m): a step each 1.2 s epoch from "building", each step snapping in 4 frames
-const modelRm = (u: number) => { const t = u - U.building; if (t < 1.2) return 3.6; const st = Math.floor(t / 1.2); return 3.6 + 1.15 * (st - 1 + snap((t - st * 1.2) / 0.17)); };
-const NFIB = 36;
+const modelRm = (u: number) => { const t = u - U.building; if (t < 1.2) return 4.4; const st = Math.min(4, Math.floor(t / 1.2)); return 4.4 + 0.7 * (st - 1 + (st < 4 ? snap((t - st * 1.2) / 0.17) : 1)); };   // fills the 10 m court
 
-export const Hall: React.FC<{t0: number}> = () => {
-  const frame = useCurrentFrame(), u = frame / FPS;
-  const cam = camAt(u);
+// the fibre cable: a bundle of steel strands along one smooth curve (Catmull-Rom through screen points) on a black keyline; it
+// reaches out from the wall in ~1 s; pulses few and slow at first, then accelerating (Geoff: "a curve, a fibre-optic cable")
+const cable = (ctx: CanvasRenderingContext2D, pts: [number, number][], u: number, nStr = 18, width = 14) => {
+  const cr = (p0: number[], p1: number[], p2: number[], p3: number[], t: number) => [0, 1].map((i) => 0.5 * ((2 * p1[i]) + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t * t + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t * t * t));
+  const S: number[][] = [], ext = [pts[0], ...pts, pts[pts.length - 1]];
+  for (let i = 1; i < ext.length - 2; i++) for (let k = 0; k < 24; k++) S.push(cr(ext[i - 1], ext[i], ext[i + 1], ext[i + 2], k / 24));
+  S.push(pts[pts.length - 1]);
+  const cum = [0]; for (let i = 1; i < S.length; i++) cum.push(cum[i - 1] + Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1]));
+  const L = cum[cum.length - 1];
+  const nrm = S.map((_, i) => { const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; });
+  const reach = smooth((u - U.that - 0.1) / 1.0);
+  const strand = (o: number, s0: number, s1: number) => { ctx.beginPath(); let st = false;
+    for (let i = 0; i < S.length; i++) { const s = cum[i] / L; if (s < s0 || s > s1) continue; const fan = 1 - Math.min(1, s / 0.12), off = o * (width / 2) * (0.35 + 0.65 * fan * 2.2);
+      const x = S[i][0] + nrm[i][0] * off, y = S[i][1] + nrm[i][1] * off; if (st) ctx.lineTo(x, y); else ctx.moveTo(x, y); st = true; } ctx.stroke(); };
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#000'; ctx.lineWidth = width + 8; ctx.globalAlpha = 0.9; strand(0, 0, reach);
+  ctx.strokeStyle = STEEL; ctx.lineWidth = 1;
+  for (let f = 0; f < nStr; f++) { ctx.globalAlpha = 0.5; strand((f / (nStr - 1)) * 2 - 1, 0, reach); }
+  const t = u - U.that - 0.5;
+  if (t > 0) { ctx.lineWidth = 2.2; ctx.globalAlpha = 1;
+    for (let f = 0; f < nStr; f += 2) for (let j = 0; j < 40; j++) { const te = 1.6 * Math.log(1 + (j + hash(f, 7)) / 1.4); if (te > t) break;
+      const v = 0.18 * Math.exp((t - te) / 1.6), s = 0.18 * 1.6 * (Math.exp((t - te) / 1.6) - 1); if (s > 1.1) continue; const len = Math.min(0.12, 0.02 + 0.03 * v);
+      ctx.strokeStyle = INKS[1 + Math.floor(hash(f * 61 + j, 8) * (INKS.length - 1))]; strand((f / (nStr - 1)) * 2 - 1, Math.max(0, s - len), Math.min(reach, s)); } }
+  ctx.globalAlpha = 1; ctx.lineCap = 'butt';
+};
+const SQ = {x: 1540, y: 591, s: 84};                                              // B8's glass speck at its first frame (match-cut)
+// the job square ("a skilled professional's job, start to finish"): appears on "start"; its network lands on "finish"
+const jobSquare = (ctx: CanvasRenderingContext2D, u: number, speck: ReturnType<typeof buildMind>) => {
+  if (u < U.start) return; const sq = snap((u - U.start) / 0.25);
+  ctx.globalAlpha = sq; ctx.strokeStyle = GLASS; ctx.lineWidth = 1.5; ctx.fillStyle = '#000';
+  ctx.fillRect(SQ.x - SQ.s / 2, SQ.y - SQ.s / 2, SQ.s, SQ.s); ctx.strokeRect(SQ.x - SQ.s / 2, SQ.y - SQ.s / 2, SQ.s, SQ.s); ctx.globalAlpha = 1;
+  const land = snap((u - U.finish) / 0.3); if (land > 0) drawMind(ctx, speck, 3 + u, SQ.x, SQ.y, 30 * land);
+};
+
+export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'A'}) => {
+  const frame = useCurrentFrame(), u = frame / FPS, VR = variant;
+  const cam = camAt(u, VR);
   const tpl = useMemo(() => Array.from({length: 48}, (_, i) => buildMind(9000 + i * 7919, 12, 16, 40, true)), []);
   const model = useMemo(() => buildMind(20261223, 900, 1800, 40, true), []);
   const speck = useMemo(() => buildMind(2027, 60, 150, 120, true), []);           // B8's speck network (CubesB8 mindA)
   const buf = useMemo(() => ({X: new Float32Array(NS), Y: new Float32Array(NS), Z: new Float32Array(NS)}), []);
-  // the fibres start at minds in the pods along the opening
-  const zA0 = HL.z1 + (HL.z0 - HL.z1) * (OPEN[0] / NSEG), zB0 = HL.z1 + (HL.z0 - HL.z1) * ((OPEN[1] + 1) / NSEG);
-  const fibSrc = useMemo(() => {
-    const c: number[] = [];
-    for (let i = 0; i < NS0; i++) if (SITES.born[i] < U.that && SITES.x[i] < HL.x0 + 12 && SITES.z[i] < zA0 - 1 && SITES.z[i] > zB0 + 1) c.push(i);
-    return Array.from({length: NFIB}, (_, f) => c[Math.floor(hash(f, 41) * c.length)]);
-  }, []);
-
   const photo = 1 - smooth((u - U.data) / 1.2);
   const zs = 1 + ZOOM * Math.min(u, RISE0);
-  const stepK = STEPS.reduce((k, s, j) => (u >= s[0] ? j : k), 0), rd = snap((u - 6.55) / 0.4);
-  const SQ = {x: 1540, y: 591, s: 84};                                              // B8's glass speck at its first frame (Voxel rebuild, ~(1540,591))
+  const stepK = STEPS.reduce((k, s, j) => (u >= s[0] ? j : k), 0), rd = snap((u - (U.first - 0.85)) / 0.4) * (VR === 'C' ? 1 - smooth((u - U.that) / 0.6) : 1);
 
   const canvas = useCanvas((ctx) => {
+    // variant C: Earth's warm limb rises at the top with the pull-back (heat = planet)
+    const kOut = VR === 'C' ? smooth((u - OUT0) / (OUT1 - OUT0)) : 0;
+    if (kOut > 0) {
+      const R = 2600, cx = 1250, cy = -R + 250 * kOut, g = ctx.createRadialGradient(cx, cy, R - 110, cx, cy, R + 4);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.62, `rgba(109,36,28,${0.45 * kOut})`); g.addColorStop(0.9, `rgba(222,83,30,${0.8 * kOut})`);
+      g.addColorStop(0.985, `rgba(240,170,90,${kOut})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.fill();
+    }
     // LEDs on the still: most steady (the photo shows them), some blink in whole frames, a few flicker
     if (photo > 0) {
       (hall.leds as number[][]).forEach(([x, y, r0], i) => {
@@ -220,13 +271,9 @@ export const Hall: React.FC<{t0: number}> = () => {
       if (it.kind === 'pod') podBox(POD0[it.i]);
       else if (it.kind === 'tray') { const t = hall.trays[it.i] as V[]; seg(ctx, cam, t[0], t[1]); }
       else {
-        const J = joints[it.i], wl = WALLS[it.i], d = unit(sub(wl.B, wl.A)), Ls = Math.hypot(...sub(wl.B, wl.A)) / NSEG;
+        const J = joints[it.i];
         for (let s = 0; s < NSEG; s++) {
-          const a = J[s]; let b = J[s + 1];
-          if (it.i === 0 && s >= OPEN[0] && s <= OPEN[1]) {                         // a leaf: hinged at its near joint, swings out
-            const th = (Math.PI * 0.44) * snap((u - jointT(s + 1) - 4 / FPS) / 0.6);
-            if (th > 0) b = add(a, add(mul(d, Ls * Math.cos(th)), mul(wl.n, Ls * Math.sin(th))));
-          }
+          const a = J[s], b = J[s + 1];
           const top: V = [0, HL.h, 0];
           seg(ctx, cam, a, b); seg(ctx, cam, add(a, top), add(b, top)); seg(ctx, cam, b, add(b, top));
           if (s === 0) seg(ctx, cam, a, add(a, top));
@@ -234,11 +281,6 @@ export const Hall: React.FC<{t0: number}> = () => {
       }
     });
     ctx.stroke(); ctx.globalAlpha = 1;
-    for (let j = OPEN[0] + 1; j <= OPEN[1] + 1; j++) {                               // joints snapping: a lime square for 4 frames each
-      const t = u - jointT(j); if (t < 0 || t > 4 / FPS) continue;
-      const P = proj(cam, add(joints[0][j], [0, HL.h / 2, 0])); if (!P) continue;
-      ctx.fillStyle = INKS[1]; ctx.fillRect(P[0] - 6, P[1] - 6, 12, 12);
-    }
 
     // ---- the minds ----
     const sp = (i: number) => (cam.f * PITCH) / Z[i];                                 // lattice spacing on screen (px)
@@ -289,6 +331,9 @@ export const Hall: React.FC<{t0: number}> = () => {
     }
     ctx.globalAlpha = 1;
     for (const i of near) drawMind(ctx, tpl[i % tpl.length], 5 + u + off[i], X[i], Y[i], Math.min(80, sp(i) * 0.75) * (0.15 + 0.85 * bloomOf(i)));
+    // "works inside the labs": the field calms to a low-contrast texture, so the relays, the model and the cable read on top
+    const calm = smooth((u - U.works) / 1.2);
+    if (calm > 0) { ctx.globalAlpha = 0.62 * calm; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
 
     // ---- relays pod to pod toward each hall's centre pod (from "works"); in hall 0 from "building" they end at the next model ----
     if (u >= U.works) {
@@ -318,64 +363,24 @@ export const Hall: React.FC<{t0: number}> = () => {
       }
       ctx.globalAlpha = 1;
     }
-    // ---- the next model: grows a step each 1.2 s epoch from "building", held through the pause ----
-    if (u >= U.building - 0.4) {
-      const P = proj(cam, add(CENTRE, [0, 3, 0]));
-      if (P) {
-        const bloom = snap((u - U.building + 0.4) / 0.5);
-        drawMind(ctx, model, 6 + u, P[0], P[1], ((1.4 * modelRm(u) * cam.f) / P[2]) * (0.15 + 0.85 * bloom));
-      }
+    // ---- the next model, in the court: grows a step each 1.2 s epoch from "building", on a black keyline disc ----
+    const MP = proj(cam, add(CENTRE, [0, 3, 0]));
+    if (u >= U.building - 0.4 && MP) {
+      const bloom = snap((u - U.building + 0.4) / 0.5), R = ((1.4 * modelRm(u) * cam.f) / MP[2]) * (0.15 + 0.85 * bloom);
+      ctx.fillStyle = '#000'; ctx.globalAlpha = 0.92; ctx.beginPath(); ctx.ellipse(MP[0], MP[1], R * 1.18, R * 0.86, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      drawMind(ctx, model, 6 + u, MP[0], MP[1], R);
     }
-
-    // ---- the opening: a fibre bundle runs out of the gap; pulses few and slow at first, then accelerating ----
-    const zA = joints[0][OPEN[0]][2], zB = joints[0][OPEN[1] + 1][2];
-    const gate = proj(cam, [HL.x0, 1.3, (zA + zB) / 2]);
-    if (u >= U.that && gate) {
-      const E: [number, number] = [-80, gate[1] - 330], dE = [E[0] - gate[0], E[1] - gate[1]], LE = Math.hypot(dE[0], dE[1]);
-      const nx = -dE[1] / LE, ny = dE[0] / LE;
-      const reach = smooth((u - U.that - 0.15) / 0.9);
-      const t = u - U.that - 0.6, TV = 1.5, V0 = 0.2;                                // speed (fibre lengths a second) grows e-fold each 1.5 s
-      const phi = (x: number) => V0 * TV * (Math.exp(x / TV) - 1), vel = V0 * Math.exp(Math.max(0, t) / TV);
-      const traffic = Math.min(1, Math.max(0, t) / 4);
-      for (let f = 0; f < NFIB; f++) {
-        const i = fibSrc[f]; if (i === undefined || Z[i] < 0) continue;
-        const o = (f - (NFIB - 1) / 2) / ((NFIB - 1) / 2);
-        const zo = zA + (zB - zA) * (0.15 + 0.7 * hash(f, 2)), P1 = proj(cam, [HL.x0, 0.5 + hash(f, 3) * 1.3, zo]); if (!P1) continue;
-        const N2: [number, number] = [gate[0] + dE[0] * 0.25 + nx * o * 9, gate[1] + dE[1] * 0.25 + ny * o * 9];
-        const P3: [number, number] = [E[0] + nx * o * 26, E[1] + ny * o * 26];
-        const pts: [number, number][] = [[X[i], Y[i]], [P1[0], P1[1]]];
-        for (let k = 1; k <= 24; k++) { const s = k / 24, a = (1 - s) * (1 - s), b = 2 * s * (1 - s), c = s * s; pts.push([a * P1[0] + b * N2[0] + c * P3[0], a * P1[1] + b * N2[1] + c * P3[1]]); }
-        const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
-        const L = cum[cum.length - 1];
-        const at = (s: number): [number, number] => { const d = Math.max(0, Math.min(1, s)) * L; let k = 1; while (k < cum.length - 1 && cum[k] < d) k++; const g = (d - cum[k - 1]) / Math.max(1e-6, cum[k] - cum[k - 1]); return [pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * g, pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * g]; };
-        const span = (s0: number, s1: number) => { const A = at(s0); ctx.moveTo(A[0], A[1]); for (let k = 1; k < pts.length; k++) { const s = cum[k] / L; if (s <= s0) continue; if (s >= s1) break; ctx.lineTo(pts[k][0], pts[k][1]); } const B = at(s1); ctx.lineTo(B[0], B[1]); };
-        ctx.strokeStyle = STEEL; ctx.globalAlpha = 0.28 + 0.3 * traffic; ctx.lineWidth = 1; ctx.beginPath(); span(0, reach); ctx.stroke();
-        if (t <= 0) continue;
-        ctx.globalAlpha = 1; ctx.lineWidth = 2.4;
-        const len = Math.min(0.3, 0.025 + 0.022 * vel);
-        for (let j = 0; j < 60; j++) {                                                  // pulse j leaves at te (ever more often)
-          const te = 1.1 * Math.log(1 + (j + hash(f, 7)) / 0.45); if (te > t) break;
-          const s = phi(t) - phi(te); if (s - len > 1) continue;
-          ctx.strokeStyle = INKS[1 + Math.floor(hash(f * 61 + j, 8) * (INKS.length - 1))]; ctx.beginPath(); span(Math.max(0, s - len), Math.min(reach, s)); ctx.stroke();
-        }
+    // ---- "That changes": ONE fibre cable out of hall 0's near-right wall, through the job square, then on (A: off-frame right;
+    //      C: up and over the horizon to Earth's limb) ----
+    if (u >= U.that) {
+      const zc = (HL.z0 + HL.z1) / 2 + 6, gate = proj(cam, [HL.x1, 1.2, zc]), src = VR === 'C' && MP ? [MP[0], MP[1]] : proj(cam, [HL.x1 - 14, 1, zc]);
+      if (gate && src) {
+        const pts: [number, number][] = VR === 'C'
+          ? [[src[0], src[1]], [gate[0], gate[1]], [gate[0] + 150, gate[1] + 50], [SQ.x - 70, SQ.y + 50], [SQ.x, SQ.y], [SQ.x + 110, SQ.y - 190], [1560, 250 * kOut - 30]]
+          : [[src[0], src[1]], [gate[0], gate[1]], [gate[0] + 110, gate[1] + 160], [1330, 790], [SQ.x - 40, SQ.y + 120], [SQ.x, SQ.y], [SQ.x + 120, SQ.y - 150], [W + 80, 260]];
+        cable(ctx, pts, u);
       }
-      ctx.globalAlpha = 1;
-      // ---- "start to finish": one bold lime relay from a mind inside, through the gap, to the job square ----
-      if (u >= U.start) {
-        const nearS = (x: number) => { let src = 0, bd = 1e9; for (let i = 0; i < NS0; i++) { if (Z[i] < 0 || born[i] > U.start) continue; const d = Math.hypot(sx[i] - x, sz[i] - (zA + zB) / 2); if (d < bd) { bd = d; src = i; } } return [X[src], Y[src]]; };
-        const A = nearS(HL.x0 + 18), A2 = nearS(HL.x0 + 6);
-        const pts: [number, number][] = [[A[0], A[1]], [A2[0], A2[1]], [gate[0], gate[1]], [SQ.x + SQ.s / 2, SQ.y]];
-        const Lr = Math.min(3, ((u - U.start) / (U.finish - U.start)) * 3);
-        ctx.strokeStyle = INKS[1]; ctx.fillStyle = INKS[1]; ctx.lineWidth = 5; ctx.lineJoin = 'miter';
-        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let h = 1; h <= 3; h++) { const f = snap(Math.min(1, Math.max(0, Lr - (h - 1)))); if (f <= 0) break; ctx.lineTo(pts[h - 1][0] + (pts[h][0] - pts[h - 1][0]) * f, pts[h - 1][1] + (pts[h][1] - pts[h - 1][1]) * f); }
-        ctx.stroke(); for (let h = 0; h < 3; h++) if (Lr >= h) ctx.fillRect(pts[h][0] - 7, pts[h][1] - 7, 14, 14);
-        // the square (B8's glass speck), and its network once the relay lands
-        const sq = snap((u - U.start) / 0.25);
-        ctx.globalAlpha = sq; ctx.strokeStyle = GLASS; ctx.lineWidth = 1.5; ctx.strokeRect(SQ.x - SQ.s / 2, SQ.y - SQ.s / 2, SQ.s, SQ.s); ctx.globalAlpha = 1;
-        const land = snap((u - U.finish) / 0.3);
-        if (land > 0) drawMind(ctx, speck, 3 + u, SQ.x, SQ.y, 30 * land);
-      }
+      jobSquare(ctx, u, speck);
     }
     // a soft black field behind the readout, so the far halls never cross the numbers
     if (rd > 0) {
@@ -385,11 +390,13 @@ export const Hall: React.FC<{t0: number}> = () => {
     }
   }, [frame]);
 
-  // ---- labels ----
+  // ---- labels (black-keyed so they read over the field) ----
+  const KT: React.FC<React.ComponentProps<typeof Tag> & {o?: number}> = ({o = 1, ...p}) =>
+    <g opacity={o} stroke="#000" strokeWidth={7} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
   const [, , val, date] = STEPS[stepK];
-  const labsP = proj(cam, [HL.x0, HL.h, HL.z0]), modelP = proj(cam, add(CENTRE, [0, 3, 0]));
+  const labsP = proj(cam, [HL.x0, HL.h * 0.35, HL.z1]), modelP = proj(cam, add(CENTRE, [0, 3, 0]));
   const modelR = modelP ? (1.4 * modelRm(u) * cam.f) / modelP[2] : 0;
-  const capA = 1 - snap((u - 6.2) / 0.3), capB = snap((u - 6.6) / 0.4);
+  const capA = 1 - snap((u - (U.first - 1.2)) / 0.3), capB = snap((u - (U.first - 0.8)) / 0.4);
   const tagJob = snap((u - U.start) / 0.3);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     {photo > 0 && <AbsoluteFill style={{transform: `scale(${zs})`, transformOrigin: '50% 50%', opacity: photo}}>
@@ -402,11 +409,11 @@ export const Hall: React.FC<{t0: number}> = () => {
         <Tag x={66} y={146} t={`engineer-equivalents · ${date}`} size={24} c={K.mist} mono />
         <Tag x={66} y={196} t="United States: 340 million people" size={24} c={EMBER_T} mono />
       </g>
-      {labsP && u >= U.inside && <g opacity={snap((u - U.inside) / 0.3)}><Tag x={labsP[0] - 14} y={labsP[1] - 18} t="the labs" size={28} anchor="end" /></g>}
-      {modelP && u >= U.next && <g opacity={snap((u - U.next) / 0.3)}><Tag x={modelP[0]} y={modelP[1] + modelR + 34} t="the next model" size={26} anchor="middle" /></g>}
-      {tagJob > 0 && <g opacity={tagJob}><Tag x={1880} y={SQ.y + 96} t="a skilled professional's job," size={26} anchor="end" /><Tag x={1880} y={SQ.y + 130} t="start to finish" size={26} anchor="end" /></g>}
+      {labsP && u >= U.inside && <KT x={Math.max(240, Math.min(1860, labsP[0] - 10))} y={Math.min(1030, labsP[1] + 40)} t="the labs" size={28} anchor="end" o={snap((u - U.inside) / 0.3) * (VR === 'C' ? 1 - smooth((u - OUT0) / 0.8) : 1)} />}
+      {modelP && u >= U.next && <KT x={modelP[0] - modelR * 1.2 - 18} y={modelP[1] - modelR * 0.6} t="the next model" size={28} anchor="end" o={snap((u - U.next) / 0.3)} />}
+      {tagJob > 0 && <><KT x={1880} y={SQ.y + 100} t="a skilled professional's job," size={26} anchor="end" o={tagJob} /><KT x={1880} y={SQ.y + 134} t="start to finish" size={26} anchor="end" o={tagJob} /></>}
     </Svg>
     <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
-    <Caption t={`simulation, typical run · 1 mark = ${PER.toLocaleString('en-US')} engineer-equivalents (work, not copies) · campus layout illustrative`} o={capB} />
+    <Caption t={`simulation (v5), typical run that goes well · 1 mark = ${PER.toLocaleString('en-US')} engineer-equivalents (work, not copies) · campus layout illustrative`} o={capB} />
   </AbsoluteFill>;
 };

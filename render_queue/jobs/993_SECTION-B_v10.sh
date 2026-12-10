@@ -4,13 +4,16 @@
 # spoken in L25: the pass = 2 cubes (= people's 2 thinking cubes), 2030 = 120 ('about 120'), 2040 = 108,000; readout hidden until
 # '120'; labels say 'nearly 12,000 x', '48 trillion', 'more than 5,000'; exact simulation values only in the source line.
 # Numbers: motion/src/sectionA/cubeNumbers.ts (CN = WARGAME_V4). Everything else as v09.
+# 10 Dec (VO v5 + Geoff's picks): B1-B5 premise = option A (Premise.tsx v10: year line -> axis, all 10,000 real v5 runs);
+# B6-B7 hall = variant A (Hall.tsx; L23 take A muxed below); B8-B9 cubes = v5 (about 200 / nearly 190,000 / roughly 20,000 x /
+# more than 80 trillion / about 9,000). Renders the Part One preview entry src/p1/entry.tsx (same SECTION-B).
 set -euo pipefail
 cd /home/user/Dawn/motion
 BR=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 OUT=/home/user/Dawn/renders/P1; mkdir -p "$OUT"
 SIL="$OUT/_SECTION-B_v10_silent.mp4"
 bash /home/user/Dawn/render_queue/cpu_gate.sh
-npx remotion render src/index.ts SECTION-B "$SIL" --concurrency 3 --gl=swangle --browser-executable=$BR --muted --timeout=120000 --log=info
+npx remotion render src/p1/entry.tsx SECTION-B "$SIL" --concurrency 3 --gl=swangle --browser-executable=$BR --muted --timeout=120000 --log=info
 cd /home/user/Dawn
 ARGS=$(python3 - <<'PY'
 import json

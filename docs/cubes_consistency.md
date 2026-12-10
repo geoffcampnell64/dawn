@@ -53,3 +53,6 @@ Every number the sequence uses is in `motion/src/sectionA/cubeNumbers.ts`: peopl
 ## 5. The landing bug (fixed)
 
 Cause: an item's drop progress was `(count − index) / ramp` (`arrive`, ramp up to 140 items) or a log ramp reaching 1.35 × count (`arriveLog`). When a count stopped on a beat, the last ramp's items stopped too: frozen mid-drop, half-scale, 0.3 cube up. Fix (`voxelWorld.ts`): each item launches when the count first passes it (inverted from a sampled table of the count) and always lands `LAND_D` = 0.45 s later. Also: the gold wave now reaches the far end of the row before the split (v07 left the last voxels 75% gold, then snapped), and the pass year is held below .8 so the big date can never freeze mid-roll. Stills after each landing beat: `review/options/cubes_v08/` (v07 before vs v08).
+
+## 5. v5 switched (10 Dec, L25 re-take)
+`CN = WARGAME_V5`. Beats: pass "in 2028" (2028.18) = 2 cubes; start of 2030 "about two hundred" = 200 whole cubes (data 224.6); 2040 "nearly a hundred and ninety thousand" = 190,000 (data 187,700); "roughly 20,000 ×" (20,400); "more than 80 trillion" (83.4); "about 9,000" (9,070). 2027 speck (A) = 6 whole voxels, labelled "a few voxels" (v5 2027 = 6.5 billion h). Population labels under 1800/1900 cut. L25 cues are phrase cues robust to digits/words (voxelCam.ts KB, sectionB/spoken.ts).
