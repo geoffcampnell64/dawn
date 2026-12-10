@@ -83,3 +83,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - 10 Dec picks (artifact "Dawn: four picks"): Amodei = take A; premise = option A (timeline, then the fan); hall = wants full renders of A and C to compare; cut the unspoken "bn people" labels.
 - 10 Dec: Never just "gas" for power plants: use a technical term (natural gas power plants / gas turbines / baseload vs peaker as accurate). Applies to narration and on-screen labels.
 - 10 Dec: P7 opening "machines no one controls" graphic: redesign via expert data-viz + realism thinking, depict the real scenario in house style. Wants visual novelty across the film: fewer cube-like repeats, new ways to depict things.
+- 10 Dec decisions 2: L107 new wording (≈1 M/yr 2031; nearly 500 M/yr by 2038); gas = "natural gas power plants" (+ "burn natural gas in turbines beside it") in L93, L135 and labels; keep "a few voxels" at 2027.
