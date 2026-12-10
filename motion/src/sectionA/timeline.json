@@ -62,54 +62,54 @@
   },
   {
    "at": 62.2,
-   "dur": 7.56,
+   "dur": 9.6,
    "kind": "comp",
    "src": "A11-metr"
   },
   {
-   "at": 69.76,
+   "at": 71.8,
    "dur": 14.24,
    "kind": "comp",
    "src": "A12-paper"
   },
   {
-   "at": 84.0,
+   "at": 86.04,
    "dur": 7.84,
    "kind": "comp",
    "src": "A13-share"
   },
   {
-   "at": 91.84,
+   "at": 93.88,
    "dur": 4.8,
    "kind": "clip",
    "src": "sectionA/a14_campus.mp4"
   },
   {
-   "at": 96.64,
+   "at": 98.68,
    "dur": 2.14,
    "kind": "clip",
    "src": "sectionA/a14_wafer.mp4"
   },
   {
-   "at": 98.78,
+   "at": 100.82,
    "dur": 11.32,
    "kind": "comp",
    "src": "A15-weeks"
   },
   {
-   "at": 110.1,
+   "at": 112.14,
    "dur": 3.74,
    "kind": "clip",
    "src": "sectionA/a16_hall.mp4"
   },
   {
-   "at": 113.84,
+   "at": 115.88,
    "dur": 27.14,
    "kind": "comp",
    "src": "A17-loop"
   },
   {
-   "at": 140.98,
+   "at": 143.02,
    "dur": 3.54,
    "kind": "clip",
    "src": "sectionA/a20_towers.mp4"
@@ -129,18 +129,18 @@
    "src": "vo/L07.mp3"
   },
   {
-   "at": 69.76,
+   "at": 71.8,
    "src": "vo/L09.mp3"
   },
   {
-   "at": 91.84,
+   "at": 93.88,
    "src": "vo/L11.mp3"
   },
   {
-   "at": 113.84,
+   "at": 115.88,
    "src": "vo/L13.mp3"
   }
  ],
- "total": 144.52,
+ "total": 146.56,
  "city_eight": 1.96
 }

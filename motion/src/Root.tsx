@@ -71,7 +71,7 @@ export const Root: React.FC = () => (
     <Composition id="OPEN-burst-title" component={OpenBurstTitle} durationInFrames={BURST_FRAMES + 6 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NET-sphere" component={NetSphere} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SECTION-A" component={SectionA} durationInFrames={SECTION_A_FRAMES} fps={FPS} width={W} height={H} />
-    <Composition id="A11-metr" component={ChartMetr} durationInFrames={Math.round(7.6 * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="A11-metr" component={ChartMetr} durationInFrames={Math.round(9.6 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A13-share" component={ChartShare} durationInFrames={Math.round(7.9 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A15-weeks" component={ChartWeeks} durationInFrames={Math.round(11.5 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A10-paper" component={PaperA10} durationInFrames={Math.round((16.54 - 4.8) * FPS)} fps={FPS} width={W} height={H} />
