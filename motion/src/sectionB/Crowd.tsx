@@ -28,8 +28,8 @@ const MX = (i: number) => (i === TR ? 1780 : 1360 + i * 140);             // min
 const PROB = {x0: 882, y0: 50, cs: 13, n: 12};                            // the problem: screen-fixed, top-centre
 const PCX = PROB.x0 + PROB.cs * 6, PCY = PROB.y0 + PROB.cs * 6;
 const cellC = (c: number): [number, number] => [PROB.x0 + (c % 12 + 0.5) * PROB.cs, PROB.y0 + (Math.floor(c / 12) + 0.5) * PROB.cs];
-const FACE = {x: 900, y: 450, R: 430};                                    // B9's last frame: the network across the glass block
-const HULL = [[560, 196], [1160, 176], [1260, 212], [1244, 630], [1100, 816], [580, 730]];
+const FACE = {x: 743, y: 494, R: 400};                                    // B9's last frame: the network across the glass block
+const HULL = [[336, 368], [890, 175], [1176, 595], [543, 864]];          // B9's last frame: the voxel carpet's outline (CubesB8)
 const ROLES = ['teacher', 'nurse', 'clerk', 'manager'];             // short, so five fit side by side
 const VIS = [-2, -1, 0, 1, 2];                                            // the five in each group before the newcomers
 const FP = [[-0.5, 0.3], [-0.3, 0.02], [-0.06, 0.14], [0.14, -0.16], [0.36, -0.04], [0.55, -0.3]]; // the first mind's new path (unit coords)
@@ -171,7 +171,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       if (f <= 0) {                                                        // the glass: hairlines growing past the frame
         ctx.globalAlpha = 0.45 * (1 - e * 0.6); ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2 + e;
         ctx.beginPath(); hl.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath();
-        const [a1, a2] = [P([1100, 206]), P([1100, 816])]; ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke(); ctx.globalAlpha = 1;
+        const [a1, a2] = [P([543, 864]), P([1176, 595])]; ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke(); ctx.globalAlpha = 1;
       }
     }
     // ---- 1. the sky: 4,200 copies as flickering square specks, revealed by the zoom ----

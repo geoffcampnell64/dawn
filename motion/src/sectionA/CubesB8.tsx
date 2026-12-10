@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import {FPS, H, W} from '../lib/theme';
 import {buildMind, drawMind} from '../abstract/Neural';
 import lines from '../../../vo/P1/lines.json';
-import {applyPose, arrive, arriveLog, boxCorners, buildVWorld, cellOf, cellX, cellZ, easeOut, hash01, hull, lin, MCUBE_CAP, MVOX_CAP, MX0, N_PHYS, N_THINK,
+import {applyPose, arrive, arriveLog, CORE_K, setCore, boxCorners, buildVWorld, cellOf, cellX, cellZ, easeOut, hash01, hull, lin, MCUBE_CAP, MVOX_CAP, MX0, N_PHYS, N_THINK,
   PH, physX0, PM, project, setInst, smooth, VC, voxIn, VWorld, ZF} from './voxelWorld';
 import {KB, machB, poseB, T_LEAP0, T_LEAP1, T_PASS, Y_PASS, yearB} from './voxelCam';
 import {BigDate, fade, Key, Leader, ScaleBar, Source, Timeline, Txt, VHost, wipe} from './voxelKit';
@@ -55,6 +55,10 @@ export const CubesB8: React.FC = () => {
       }
     }
     hum.count = k; hum.instanceMatrix.needsUpdate = true; hum.instanceColor!.needsUpdate = true;
+    let kc = 0; const cc = new THREE.Color();
+    const pT = Math.max(N_THINK, Math.floor(hb.t - 40)), pP = Math.max(N_PHYS, Math.floor(hb.p - 40));
+    for (let s = 0; s * 1000 < pT; s++) kc = setCore(world.cores, kc, s * PH, ZF, pT - s * 1000, cc.copy(cG).multiplyScalar(CORE_K));
+    for (let s = 0; s * 1000 < pP; s++) kc = setCore(world.cores, kc, hb.px0 + s * PH, ZF, pP - s * 1000, cc.copy(cE).multiplyScalar(CORE_K));
     // machines: voxels until the 2030 hold, then whole cubes
     if (u < SWAP) {
       const nv = m * 1000, n = Math.min(MVOX_CAP, Math.ceil(nv) + 1); let q = 0;
@@ -64,6 +68,8 @@ export const CubesB8: React.FC = () => {
         setInst(mvox, q, cellX(ci) + dx, dy + (1 - easeOut(p)) * 0.25, cellZ(ck) + dz, 0.25 + 0.75 * easeOut(p)); q++;
       }
       mvox.count = q; mvox.instanceMatrix.needsUpdate = true; mcube.count = 0;
+      const placed = Math.floor(nv), ci = new THREE.Color(VC.ink).multiplyScalar(CORE_K);
+      for (let s = 0; s * 1000 < placed && kc < 60; s++) { const [a, b] = cellOf(s); kc = setCore(world.cores, kc, cellX(a), cellZ(b), placed - s * 1000, ci); }
     } else {
       const n = Math.min(MCUBE_CAP, Math.ceil(m) + 1); let q = 0;
       for (let i = 0; i < n; i++) {
@@ -73,6 +79,7 @@ export const CubesB8: React.FC = () => {
       }
       mcube.count = q; mcube.instanceMatrix.needsUpdate = true; mvox.count = 0;
     }
+    world.cores.count = kc; world.cores.instanceMatrix.needsUpdate = true; if (world.cores.instanceColor) world.cores.instanceColor.needsUpdate = true;
     world.renderer.render(world.scene, cam);
     // the network across the carpet ("by then": the work is alive), clipped to the carpet's outline
     const ctx = ink.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
@@ -124,8 +131,11 @@ export const CubesB8: React.FC = () => {
     <Txt x={RX} y={566} s={40} c={VC.ember} a="right" op={fade(u, K.n48)} p={wipe(u, K.n48 + 0.25, 0.5)}>48 trillion</Txt>
     <Txt x={RX} y={640} s={34} c={VC.paper} a="right" op={fade(u, K.n5)} p={wipe(u, K.n5, 0.5)}>{'> 5,000 for every person alive'}</Txt>
     {/* the humans, a speck at the carpet's corner */}
-    <Leader from={[humFoot[0] - 14, humFoot[1] + 6]} to={[humFoot[0] - 70, humFoot[1] + 34]} c={VC.ember} op={fade(u, K.nearly - 0.2)} p={lin(u, K.nearly - 0.2, K.nearly + 0.3)} />
-    <Txt x={humFoot[0] - 80} y={humFoot[1] + 46} s={26} c={VC.ember} a="right" op={fade(u, K.nearly)} p={wipe(u, K.nearly, 0.5)}>all human work · 9.2 in 2040</Txt>
+    {fade(u, K.nearly - 0.2) > 0 && <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      <circle cx={humFoot[0]} cy={humFoot[1] - 4} r={26} fill="none" stroke={VC.ember} strokeWidth={2.5} opacity={fade(u, K.nearly - 0.2)}
+        strokeDasharray={`${2 * Math.PI * 26 * lin(u, K.nearly - 0.2, K.nearly + 0.4)} 400`} transform={`rotate(-90 ${humFoot[0]} ${humFoot[1] - 4})`} /></svg>}
+    <Leader from={[humFoot[0] - 28, humFoot[1] - 4]} to={[humFoot[0] - 70, humFoot[1] - 4]} c={VC.ember} op={fade(u, K.nearly - 0.2)} p={lin(u, K.nearly, K.nearly + 0.3)} />
+    <Txt x={humFoot[0] - 80} y={humFoot[1] + 5} s={26} c={VC.ember} a="right" op={fade(u, K.nearly)} p={wipe(u, K.nearly, 0.5)}>all human work · 9.2 in 2040</Txt>
     <ScaleBar cam={cam} />
     <Timeline win={win} year={year} events={events} />
     {sources.map(([a, b, s], i) => <Source key={i} text={s} op={a < 0 ? 1 - lin(u, b, b + 0.35) : fade(u, a, b)} />)}

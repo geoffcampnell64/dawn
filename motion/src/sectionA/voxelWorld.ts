@@ -99,7 +99,7 @@ const voxelFaceTex = () => {       // a cube face ruled into 10 x 10 voxels with
 
 export type VWorld = {
   renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera;
-  hum: THREE.InstancedMesh; mvox: THREE.InstancedMesh; mcube: THREE.InstancedMesh;
+  hum: THREE.InstancedMesh; mvox: THREE.InstancedMesh; mcube: THREE.InstancedMesh; cores: THREE.InstancedMesh;
 };
 export const HUM_CAP = 9400, MVOX_CAP = 123000, MCUBE_CAP = 108200;
 export const buildVWorld = (withMachines: boolean): VWorld => {
@@ -117,15 +117,16 @@ export const buildVWorld = (withMachines: boolean): VWorld => {
   };
   const hum = mk(vgeo, new THREE.MeshLambertMaterial({color: '#FFFFFF'}), HUM_CAP);
   const mvox = mk(vgeo, new THREE.MeshLambertMaterial({color: '#FFFFFF'}), withMachines ? MVOX_CAP : 1);
+  const cores = mk(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({color: '#FFFFFF'}), 64);
   const mcube = mk(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({color: '#FFFFFF', map: voxelFaceTex()}), withMachines ? MCUBE_CAP : 1);
   // per-instance colours that never change: machine voxels and cubes (ink with value jitter)
   if (withMachines) {
     const c = new THREE.Color(), ink = new THREE.Color(VC.ink);
     for (let i = 0; i < MVOX_CAP; i++) { c.copy(ink).multiplyScalar(0.72 + 0.42 * hash01(i, 5)); mvox.setColorAt(i, c); }
-    for (let i = 0; i < MCUBE_CAP; i++) { c.copy(ink).multiplyScalar(0.92 + 0.22 * hash01(i, 6)); mcube.setColorAt(i, c); }
+    for (let i = 0; i < MCUBE_CAP; i++) { c.copy(ink).multiplyScalar(0.6 + 0.6 * hash01(i, 6)); mcube.setColorAt(i, c); }
     mvox.instanceColor!.needsUpdate = true; mcube.instanceColor!.needsUpdate = true;
   }
-  return {renderer, scene, camera, hum, mvox, mcube};
+  return {renderer, scene, camera, hum, mvox, mcube, cores};
 };
 // write a translation + uniform scale instance matrix straight into the buffer
 export const setInst = (m: THREE.InstancedMesh, i: number, x: number, y: number, z: number, s: number, sy = s) => {
@@ -137,3 +138,14 @@ export const setInst = (m: THREE.InstancedMesh, i: number, x: number, y: number,
 export const arrive = (n: number, i: number, rampMin = 1, rampFrac = 0.15, rampMax = 140) => clamp01((n - i) / Math.min(rampMax, Math.max(rampMin, rampFrac * n)));
 export const arriveLog = (n: number, i: number, w = 0.35) => clamp01(Math.log(Math.max(n, 1e-9) / (i + 1)) / w + 1);
 export const easeOut = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
+
+// a dark core inside a cube's completed layers, so the gaps between voxels read as depth, not as holes to the black
+// (x0, zf: the cube's left edge and front face; placed: voxels of this cube already in place)
+export const CORE_K = 0.34;
+export const setCore = (m: THREE.InstancedMesh, k: number, x0: number, zf: number, placed: number, col: THREE.Color) => {
+  const h = Math.floor(Math.max(0, Math.min(1000, placed)) / 100) * VOX; if (h <= 0) return k;
+  const e = 0.012, w = 1 - 2 * e, hh = h - e;
+  const a = m.instanceMatrix.array as Float32Array, o = k * 16;
+  a.fill(0, o, o + 16); a[o] = w; a[o + 5] = hh; a[o + 10] = w; a[o + 12] = x0 + 0.5; a[o + 13] = hh / 2; a[o + 14] = zf - 0.5; a[o + 15] = 1;
+  m.setColorAt(k, col); return k + 1;
+};

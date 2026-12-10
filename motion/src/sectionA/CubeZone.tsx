@@ -8,7 +8,7 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {F_NARRATOR, FPS} from '../lib/theme';
-import {applyPose, arrive, buildVWorld, clamp01, easeOut, hash01, histN, lin, MX0, N_THINK, N_TODAY, PH, physX0, pop, project, setInst, smooth,
+import {applyPose, arrive, buildVWorld, CORE_K, setCore, clamp01, easeOut, hash01, histN, lin, MX0, N_THINK, N_TODAY, PH, physX0, pop, project, setInst, smooth,
   THINK, VC, voxIn, VOX, VWorld, ZF} from './voxelWorld';
 import {CUT, KEYS, poseA} from './voxelCam';
 import {BigDate, fade, Key, Leader, ScaleBar, Source, Timeline, Txt, VHost, wipe} from './voxelKit';
@@ -68,6 +68,14 @@ export const CubeZone: React.FC = () => {
       c.copy(cE).lerp(cG, g).multiplyScalar(jit); hum.setColorAt(k, c); k++;
     }
     hum.count = k; hum.instanceMatrix.needsUpdate = true; if (hum.instanceColor) hum.instanceColor.needsUpdate = true;
+    // dark cores in the completed layers: the row's cubes before the split, the two groups after it
+    let kc = 0; const cc = new THREE.Color(), ramp = Math.min(140, Math.max(1, 0.15 * nv)), placed = Math.floor(nv - ramp);
+    if (T < FLY0) for (let s = 0; s * 1000 < placed; s++) kc = setCore(world.cores, kc, s * PH, ZF, placed - s * 1000, cc.copy(cE).multiplyScalar(CORE_K));
+    else if (T > FLY0 + FLY_SPREAD + FLY_D) {
+      for (let s = 0; s < 2; s++) kc = setCore(world.cores, kc, s * PH, ZF, N_THINK - s * 1000, cc.copy(cG).multiplyScalar(CORE_K));
+      for (let s = 0; s < 6; s++) kc = setCore(world.cores, kc, px0 + s * PH, ZF, N_TODAY - N_THINK - s * 1000, cc.copy(cE).multiplyScalar(CORE_K));
+    }
+    world.cores.count = kc; world.cores.instanceMatrix.needsUpdate = true; if (world.cores.instanceColor) world.cores.instanceColor.needsUpdate = true;
     // the machines' 2027 work: one speck, less than a voxel
     const sp = easeOut(lin(T, K.machines, K.machines + 0.5));
     if (sp > 0) {
