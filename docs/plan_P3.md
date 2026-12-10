@@ -18,7 +18,7 @@
 | 006 | REPLACE | "Don't fake a log." | "confirmed it within a day" → PB: the maintainers' confirmation post. |
 | 007 | REPLACE | "Still too static." (P4) | "still working to absorb the mathematics" → the Part One Riemann board (Blackboard.tsx, chalk_math.py). Chalk writes itself stroke by stroke (reveal polylines by length), dust drifts in the light shaft, the shaft slides. |
 | 008 | KEEP, fix | "Build on the words; hold." (P5) | 300 squares: "one percent" → 3 lit; "almost a third" → ~100 light in sequence; "thirty-two of the top hundred" → top row ringed beside the three-decades count. Held, sourced. |
-| 009 | REPLACE | "Researcher-years on a calendar is false." (P5) | "twelve thousand and thirty-five thousand years" → 40-year careers filling rows: 300 → 875 careers, linear zoom-out (if Binder means effort). |
+| 009 | REPLACE | "Researcher-years on a calendar is false." (P5) | "twelve thousand and thirty-five thousand years" → 40-year careers filling rows: 300 → 875 careers, linear zoom-out. |
 | 010 | KEEP | "Real lab." (P3) | "robots run experiments around the clock" → R: Berkeley Lab A-Lab / Argonne Polybot footage (licence). Reality brief. |
 | 011 | KEEP | "Alive?" (P4) | "designed backwards" → C: property curve first, then a real Materials Project structure (CC BY) assembles; atoms vibrate. |
 | 012 | CHANGE | "Real objects." (P3) | "batteries… magnets… membranes… alloys" → G: four real specimens, one key light; code light sweep lights each on its word. |
@@ -31,7 +31,7 @@
 | 020 | CHANGE | "Where is that dashed line from?" (P10) | "six hundred thousand" → WHO 2000-2024 solid (864k → 610k, data file); no invented forecast, only "cure ~2030" and "vaccine" markers after today. |
 | 021 | REPLACE | "Fake SEM." (P1) | "single-dose cure" → R: NIAID SEM of infected red cells (CC BY) or CC BY egress video. |
 | 022 | KEEP | "Licence?" | "sort out the males with machine vision" → R: Debug footage with permission, else IAEA sterile-insect footage (CC BY). Caption "Aedes aegypti". |
-| 023 | REPLACE | "Illustrative map implies facts." (P5) | "one region at a time" → C: countries certified malaria-free light in order (Egypt, Cabo Verde 2024; Georgia, Suriname 2025; WHO list). |
+| 023 | REPLACE | "Illustrative map implies facts." (P5) | "one region at a time" → C: countries certified malaria-free light in order (WHO list, e.g. Egypt 2024). |
 | 024 | REPLACE | "Generated children." (P1) | "children reaching school age" → R: children walking to school, morning, wide (Pixabay, FCDO CC BY). |
 | 025 | REPLACE | "Fake SEM." (P1) | "Tuberculosis follows" → R: CDC PHIL M. tuberculosis SEM (PD) or CC BY timelapse. |
 | 026 | REPLACE | "Real clinic." (P1, P2) | "eleven million health workers" → R: DVIDS/USAID PD footage of a crowded clinic; nurses and community health workers. |
