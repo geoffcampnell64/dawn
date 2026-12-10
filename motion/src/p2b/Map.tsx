@@ -24,7 +24,7 @@ const isCentroid = (r: Row) => { const c = CENTROIDS[r[3]]; return !!c && c[0] =
 const HIDDEN: [number, number] = [44.1, -103.2];   // illustrative: an unlisted site
 
 export const Clusters: React.FC = () => {
-  const AT = 59.0, t = useT(AT);
+  const AT = 72.453, t = useT(AT);
   const cEvery = cue('L51', 'every'), cSecret = cue('L51', 'secret'), cCompany = cue('L51', 'company'), cCountry = cue('L51', 'country'), cTreaty = cue('L51', 'treaty');
   const {pts, groups} = useMemo(() => {
     const rows = clusters as Row[];
@@ -77,7 +77,7 @@ export const Clusters: React.FC = () => {
 };
 
 export const Egress: React.FC = () => {
-  const AT = 69.9, t = useT(AT);
+  const AT = 83.353, t = useT(AT);
   const cWatch = cue('L51', 'watch'), cWithout = cue('L51', 'without'), cTouch = cue('L51', 'touch');
   const DC = {x: 180, y: 360, w: 520, h: 380}, LX = 1180;
   const lanes = [430, 490, 550, 610, 670];

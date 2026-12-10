@@ -1,11 +1,11 @@
 // The Pact: one living two-half diagram, ink (the takeoff, kept under control) and ember (people, sharing what it produces).
 // It appears three times and is never the same twice (plan_P2 024+025 / 047):
-//  'intro'    P2-024, L49 (span 32.4 -> 45.3): the takeoff; a hairline frame (the agreements); "the Pact"; it splits into
+//  'intro'    P2-024, L49 (span 46.7 -> 58.753): the takeoff; a hairline frame (the agreements); "the Pact"; it splits into
 //             the international half (a boundary closes round the mind: under control) and the domestic half (people lit by
 //             what flows across).
-//  'domestic' L57 opening (span 154.0 -> 157.9): the international half now carries its parts (named since L51) and dims;
+//  'domestic' L57 opening (span 167.453 -> 171.303): the international half now carries its parts (named since L51) and dims;
 //             the domestic half lights fully, still empty of parts.
-//  'complete' P2-047, L61 (span 228.4 -> 238.5): every part ticks on its word and the whole Pact is held, lit.
+//  'complete' P2-047, L61 (span 241.853 -> 251.953): every part ticks on its word and the whole Pact is held, lit.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';

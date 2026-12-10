@@ -93,11 +93,13 @@ const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, frame: number)
   return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />;
 };
 
-// ---- A11 (L7 16.54 s -> end, + 2 s held): METR task length on a linear axis.
-// The measured points arrive one by one ("a few years ago … a few minutes" 0.3-2.2 s; "now it means hours" 3.1-3.9 s), the axis
-// zooming out minutes -> hours on "hours" (3.9 s). Then a trend FITTED to the 2024-26 frontier points draws itself (solid over the
-// fitted window, dashed beyond the last measurement), passing the "Dec 2026 · today" marker, and the axis zooms out to days on
-// "days" (6.6 s). The days payoff holds ~2.5 s after the line ends.
+// ---- A11 (L7 16.20 s -> end, + 2 s held; VO 10 Dec RSI re-take): METR task length on a linear axis.
+// The measured points arrive one by one ("a few years ago … a few minutes" 0.2-2.3 s; "now it means more than two working days"
+// 3.1-5.1 s), the axis zooming out minutes -> hours -> working days, and the readout counts up with them, stopping at the LAST
+// MEASUREMENT (Apr 2026, 17.4 h) and landing on "more than two working days" on "days," (5.12 s). Then METR's own trend (doubling
+// every 128.7 days ≈ 4 months, fitted from 2023; METR excludes points above 16 h, so the fit is anchored on the 2023-25 points) draws
+// itself (solid over the measured years, dashed beyond the last measurement), passing "Dec 2026 · today", and the axis zooms out
+// on "it soon means weeks" (6.7-7.9 s). The payoff (weeks, mid-2027, if the trend holds) holds ~2.4 s. Nothing on screen says "a week".
 const yr = (d: string) => { const [a, m, dd] = d.split('-').map(Number); return a + (m - 1) / 12 + (dd - 1) / 365; };
 // 95% CIs from data/metr_time_horizon_p50_v1_1.csv (p50 minutes, frontier rows)
 const CI: Record<string, [number, number]> = {gpt2: [0.01, 0.142], davinci_002: [0.093, 0.221], gpt_3_5_turbo_instruct: [0.255, 1.116], gpt_4: [1.933, 7.995], gpt_4_1106_inspect: [1.867, 8.443],
@@ -106,27 +108,33 @@ const CI: Record<string, [number, number]> = {gpt2: [0.01, 0.142], davinci_002: 
   gpt_5_2: [198.067, 815.177], claude_opus_4_6_inspect: [316.686, 3633.786], claude_mythos_preview_early_inspect: [508.877, 3304.261]};
 const PTS = (metr as [string, string, number][]).map(([n, d, v]) => ({n, x: yr(d), v, lo: CI[n]?.[0] ?? v, hi: CI[n]?.[1] ?? v}));
 const LAST = PTS[PTS.length - 1];
-const FIT = (() => {                                                                   // least squares on log2(minutes), 2024 on
-  const P = PTS.filter((p) => p.x >= 2024), n = P.length, mx = P.reduce((a, p) => a + p.x, 0) / n, my = P.reduce((a, p) => a + Math.log2(p.v), 0) / n;
-  const b = P.reduce((a, p) => a + (p.x - mx) * (Math.log2(p.v) - my), 0) / P.reduce((a, p) => a + (p.x - mx) ** 2, 0);
-  return {mx, my, b};
+// METR's published trend (metr.org benchmark_results_1_1.yaml: doubling_time_in_days, from_2023_on = 128.744, CI 104-158; METR's
+// fit leaves out points above 16 h): slope fixed to METR's, level = least squares on log2(minutes) over the 2023+ points <= 16 h
+const METR_DOUBLING_DAYS = 128.744;
+const FIT = (() => {
+  const b = 365.25 / METR_DOUBLING_DAYS, P = PTS.filter((p) => p.x >= 2023 && p.v <= 960), mx = 2025;
+  return {mx, my: P.reduce((a, p) => a + Math.log2(p.v) - b * (p.x - mx), 0) / P.length, b};
 })();
 const fit = (x: number) => Math.pow(2, FIT.my + FIT.b * (x - FIT.mx));
-const DOUBLING_MO = 12 / FIT.b;                                                          // ≈ 3.4 months
-const TODAY = 2026 + 11 / 12 + 9 / 365, X0 = 2019, X1 = 2027.45, X_END = 2027.25;
-const fmt = (m: number) => (m < 90 ? `${Math.round(m)} minutes` : m < 60 * 36 ? `${Math.round(m / 60)} hours` : `${Math.round(m / 1440)} days`);
+const FIT_X0 = PTS.find((p) => p.x >= 2023)!.x;                                         // GPT-4, Mar 2023
+const TODAY = 2026 + 11 / 12 + 9 / 365, X0 = 2019, X1 = 2027.7, X_END = 2027.5;
+const WD = 480;                                                                          // a working day = 8 hours (minutes)
+const fmt = (m: number) => (m < 90 ? `${Math.round(m)} minutes` : `${Math.round(m / 60)} hours`);
 // A11 v04 (docs/design_metr.md, "the living reach"): the area under the MEASURED frontier is "task lengths within reach" (a range,
 // not a sum), filled with the live ink web locked to the data: six generations of the web, each built for a y scale Z_k = 45·3^k
 // minutes, ride the axis (clusters keep their data position and shrink with the zoom; the generation nearest the current scale
 // pops in cluster by cluster in 4-frame snaps, the outgoing one thins out). Under the dashed extrapolation: unlinked dots only.
 // Only the data moves the camera: each arriving point pushes yMax to v/0.86 (eased in log over 0.35 s); from 5.95 s the dashed head
 // (linear in time, Apr 2026 -> Apr 2027) pulls it, held at 86% height. The gridline ladder rides in data space, so nothing swaps.
-const A11_ARR = [0.30, 0.62, 0.95, 1.55, 1.75, 2.45, 2.60, 2.75, 2.90, 3.05, 3.25, 3.395, 3.54, 3.685, 3.83, 3.975, 4.12, 4.265];
+// new L7 words, shot time (L7 - 16.20): few 0.12 · years 0.40 · ago 0.64 · meant 1.12 · tasks 1.44 · minutes 2.32 · now 3.08 · means 3.64 ·
+// more 3.88 · two 4.28 · working 4.52 · days 5.12 · and 5.76 · curve 6.20 · it 6.76 · soon 7.04 · means 7.28 · weeks 7.48 (ends 8.28)
+const A11_ARR = [0.20, 0.45, 0.70, 1.45, 1.65, 2.50, 2.65, 2.80, 2.95, 3.10, 3.40, 3.58, 3.76, 3.94, 4.12, 4.30, 4.48, 4.66];
+const T_LAND = 5.12, T_LAST = 4.80, T_FIT = 5.70;                                        // readout lands on "days,"; last-measured label; trend draws
 const MP = {l: 230, r: W - 170, t: 250, b: 880}, MH = MP.b - MP.t, TOPV = 1 + 24 / MH;     // plot box; data shows up to 24 px above P.t
 const mxp = (x: number) => MP.l + ((x - X0) / (X1 - X0)) * (MP.r - MP.l), myr = (px: number) => X0 + ((px - MP.l) / (MP.r - MP.l)) * (X1 - X0);
 const sstep = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const STEPS = (() => { let top = Math.log(45); return PTS.map((p, i) => { const L = Math.log(Math.max(45, p.v / 0.86)), d = Math.max(0, L - top); top = Math.max(top, L); return {t: A11_ARR[i], d}; }); })();
-const D0 = 5.95, D1 = 6.96;
+const D0 = 6.70, D1 = 7.90;
 const ramp = (u: number) => { const e = 0.08; u = c01(u); return u < e ? (u * u) / (2 * e) / (1 - e) : u > 1 - e ? 1 - ((1 - u) ** 2) / (2 * e) / (1 - e) : (u - e / 2) / (1 - e); };
 const dashHeadAt = (s: number) => LAST.x + (X_END - LAST.x) * ramp((s - D0) / (D1 - D0));
 const yMaxAt = (s: number) => {
@@ -142,13 +150,13 @@ const buildGens = (): Gen[] => GZ.map((Z, k) => {
   for (let i = 0; i < n; i++) { const q = web.cl[i]; if (q >= 0) { ox[i] = web.x[i] - web.cx[q]; oy[i] = web.y[i] - web.cy[q]; } bx[i] = myr(web.x[i]); bv[i] = ((MP.b - web.y[i]) / MH) * Z; }
   return {web, k, Z, ox, oy, bx, bv, cxr: web.cx.map(myr), cv: web.cy.map((cy) => ((MP.b - cy) / MH) * Z)};
 });
-const LADDER: [number, string][] = [[15, '15 minutes'], [30, '30 minutes'], [45, '45 minutes'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours'], [480, '8 hours'],
-  [960, '16 hours'], [1440, '1 day'], [2880, '2 days'], [4320, '3 days'], [10080, '1 week']];
+const LADDER: [number, string][] = [[15, '15 minutes'], [30, '30 minutes'], [45, '45 minutes'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours'],
+  [WD, '1 working day'], [2 * WD, '2 working days'], [4 * WD, '4 working days'], [8 * WD, '8 working days'], [16 * WD, '16 working days']];
 // a label with a black keyline so it reads over marks
 const KTag: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean; o?: number}> = ({o = 1, ...p}) =>
   <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
 // the live readout (Geoff, 10 Dec): top-left box with the task length at the line's head, ticking as the head climbs (each measured
-// point rolls in with its segment; the dashed trend head then runs it up hours -> days) and landing on the payoff at D1.
+// point rolls in with its segment, so it accelerates) and stopping at the last measurement: "more than two working days" (17.4 h).
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monTxt = (x: number) => `${MON[Math.min(11, Math.floor((x - Math.floor(x)) * 12))]} ${Math.floor(x)}`;
 const tickTxt = (m: number) => { const sec = m * 60, h = m / 60, d = m / 1440;
@@ -156,8 +164,12 @@ const tickTxt = (m: number) => { const sec = m * 60, h = m / 60, d = m / 1440;
   if (m < 59.5) return Math.round(m) === 1 ? '1 minute' : `${Math.round(m)} minutes`;
   if (h < 47.5) return Math.round(h) === 1 ? '1 hour' : `${Math.round(h)} hours`;
   return `${d.toFixed(1)} days`; };
-const RB = {x: MP.l + 30, y: MP.t + 20, w: 520, h: 150};
-export const A11_SECONDS = 9.6;
+const RB = {x: MP.l + 30, y: MP.t + 20, w: 520, w1: 790, h: 150};
+export const A11_SECONDS = 10.28;
+const WEEKS_END = fit(X_END) / (5 * WD);                                                 // ≈ 2.7 working weeks at mid-2027
+const PAYOFF = `nearly ${Math.ceil(WEEKS_END)} working weeks by mid-2027`;
+if (WEEKS_END < 2.5 || WEEKS_END >= 3) throw new Error(`A11 payoff wording: ${WEEKS_END.toFixed(2)} working weeks`);
+if (LAST.v < 2 * WD) throw new Error('A11: last measurement is not more than two working days');
 export const ChartMetr: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS, P = MP;
   const gens = useMemo(buildGens, []);
@@ -167,7 +179,7 @@ export const ChartMetr: React.FC = () => {
   const arrived = PTS.map((p, i) => ({p, a: c01((s - A11_ARR[i]) / 0.12)})).filter((q) => q.a > 0);
   const poly = arrived.map(({p, a}, j) => { if (a >= 1 || j === 0) return {x: p.x, v: p.v}; const b = arrived[j - 1].p; return {x: b.x + (p.x - b.x) * a, v: b.v + (p.v - b.v) * a}; });
   const polyV = (x: number) => { for (let j = 1; j < poly.length; j++) if (x <= poly[j].x) { const a = poly[j - 1], b = poly[j]; return x < a.x ? -1 : a.v + ((b.v - a.v) * (x - a.x)) / (b.x - a.x); } return -1; };
-  const f1 = c01((s - 5.0) / 0.7), fitHead = 2024 + (LAST.x - 2024) * (1 - Math.pow(1 - f1, 2));
+  const f1 = c01((s - T_FIT) / 0.7), fitHead = FIT_X0 + (LAST.x - FIT_X0) * (1 - Math.pow(1 - f1, 2));
   const dashOn = s >= D0, dashHead = dashOn ? dashHeadAt(s) : LAST.x;
   const canvas = useCanvas((ctx) => {
     if (poly.length < 2 && !dashOn) return;
@@ -207,12 +219,13 @@ export const ChartMetr: React.FC = () => {
   const polyD = poly.map((p, j) => `${j ? 'L' : 'M'}${xp(p.x).toFixed(1)},${yp(p.v).toFixed(1)}`).join('');
   const gpt4 = PTS[3], todayA = 0.3 + 0.7 * c01((dashHead - TODAY) / 0.03);
   const vTop = z * TOPV, gl = (v: number) => (v / z > 1.04 ? 0 : c01((v / z - 0.10) / 0.10));
-  const stage1 = s >= 3.25 && s < D0;
-  // readout: the measured head, then the dashed head once the trend passes the last measurement (never ticks backwards)
-  const hd = poly.length ? poly[poly.length - 1] : null, trendOn = dashOn && fit(dashHead) > LAST.v, landed = s >= D1;
-  const rv = trendOn ? fit(dashHead) : hd ? hd.v : 0, rx = trendOn ? dashHead : hd ? hd.x : X0;
-  const rTxt = landed ? 'about a week' : tickTxt(rv), rSub = landed ? 'spring 2027 · if the trend holds' : trendOn ? `${monTxt(rx)} · trend, if it holds` : `${monTxt(rx)} · measured`;
-  const rA = c01((s - A11_ARR[0]) / 0.15), rPop = landed ? 1 + 0.06 * (1 - snap((s - D1) / 0.25)) : 1;
+  const stage1 = s >= 3.40 && s < D0;
+  // readout: the measured head only; it stops at the last measurement and lands on "more than two working days"
+  const hd = poly.length ? poly[poly.length - 1] : null, landed = s >= T_LAND;
+  const rv = hd ? hd.v : 0, rx = hd ? hd.x : X0;
+  const rTxt = landed ? 'more than two working days' : tickTxt(rv), rSub = landed ? `${(LAST.v / 60).toFixed(1)} hours · ${monTxt(LAST.x)} · last measured` : `${monTxt(rx)} · measured`;
+  const rA = c01((s - A11_ARR[0]) / 0.15), rPop = landed ? 1 + 0.06 * (1 - snap((s - T_LAND) / 0.25)) : 1;
+  const rW = landed ? RB.w + (RB.w1 - RB.w) * snap((s - T_LAND) / 0.2) : RB.w;
   return <AbsoluteFill style={{background: '#000'}}>
     <Svg>
       {LADDER.map(([v, t]) => { const a = gl(v); return a > 0 && <g key={t} opacity={a}><line x1={P.l - 12} x2={P.l} y1={yp(v)} y2={yp(v)} stroke={K.mist} />
@@ -230,7 +243,7 @@ export const ChartMetr: React.FC = () => {
           return <g key={'w' + p.n}><line x1={xp(p.x)} x2={xp(p.x)} y1={yp(p.lo)} y2={y2} stroke="#000" strokeWidth={4} />
             <line x1={xp(p.x)} x2={xp(p.x)} y1={yp(p.lo)} y2={y2} stroke={K.white} strokeOpacity={0.45} strokeWidth={1.5} />
             {out && <path d={`M${xp(p.x) - 7},${P.t - 12} L${xp(p.x)},${P.t - 20} L${xp(p.x) + 7},${P.t - 12}`} fill="none" stroke={K.white} strokeOpacity={0.7} strokeWidth={2} />}</g>; })}
-        {f1 > 0 && <><path d={path(2024, fitHead)} fill="none" stroke="#000" strokeWidth={7} /><path d={path(2024, fitHead)} fill="none" stroke={INKS[1]} strokeWidth={3} /></>}
+        {f1 > 0 && <><path d={path(FIT_X0, fitHead)} fill="none" stroke="#000" strokeWidth={7} /><path d={path(FIT_X0, fitHead)} fill="none" stroke={INKS[1]} strokeWidth={3} /></>}
         {dashOn && <><path d={path(LAST.x, dashHead, 80)} fill="none" stroke="#000" strokeWidth={7} />
           <path d={path(LAST.x, dashHead, 80)} fill="none" stroke={INKS[1]} strokeWidth={3} strokeDasharray="12 8" />
           {s < D1 && <rect x={xp(dashHead) - 6} y={yp(fit(dashHead)) - 6} width={12} height={12} fill={INKS[1]} stroke="#000" strokeWidth={2} />}</>}
@@ -238,28 +251,29 @@ export const ChartMetr: React.FC = () => {
           return <rect key={p.n} x={xp(p.x) - 5} y={y - 5} width={10} height={10} fill={K.white} stroke="#000" strokeWidth={2} opacity={a} />; })}
       </g>
       {/* labels */}
-      {s > 2.18 && <g opacity={c01((s - 2.18) / 0.15) * (1 - c01((s - 3.3) / 0.3))}>
+      {s > 2.32 && <g opacity={c01((s - 2.32) / 0.15) * (1 - c01((s - 3.4) / 0.3))}>
         <line x1={xp(gpt4.x) - 8} y1={yp(gpt4.v) - 8} x2={xp(gpt4.x) - 30} y2={yp(gpt4.v) - 46} stroke={K.white} strokeOpacity={0.6} />
         <KTag x={xp(gpt4.x) - 36} y={yp(gpt4.v) - 54} t="4 minutes · GPT-4, March 2023" size={28} anchor="end" /></g>}
-      {s > 4.35 && <KTag x={xp(LAST.x) - 20} y={stage1 ? yp(LAST.v) + 9 : yp(LAST.v) - 16} t={`${fmt(LAST.v)} · April 2026, last measured`} size={stage1 ? 28 : 24}
-        c={stage1 ? K.white : K.mist} anchor="end" o={c01((s - 4.35) / 0.15)} />}
+      {s > T_LAST && <KTag x={xp(LAST.x) - 20} y={stage1 ? yp(LAST.v) + 9 : yp(LAST.v) - 16} t={`${fmt(LAST.v)} · April 2026, last measured`} size={stage1 ? 28 : 24}
+        c={stage1 ? K.white : K.mist} anchor="end" o={c01((s - T_LAST) / 0.15)} />}
       {rA > 0 && <g opacity={rA}>
-        <rect x={RB.x} y={RB.y} width={RB.w} height={RB.h} fill="#000" fillOpacity={0.9} stroke={trendOn || landed ? INKS[1] : K.line} strokeWidth={1.5} />
+        <rect x={RB.x} y={RB.y} width={rW} height={RB.h} fill="#000" fillOpacity={0.9} stroke={landed ? K.white : K.line} strokeWidth={1.5} />
         <Tag x={RB.x + 24} y={RB.y + 36} t="task length AI can finish" size={20} c={K.mist} mono />
-        <text x={RB.x + 22} y={RB.y + 100} fill={trendOn || landed ? INKS[1] : K.white} fontFamily={F_NARRATOR} fontWeight={300} fontSize={60 * rPop}
+        <text x={RB.x + 22} y={RB.y + 100} fill={K.white} fontFamily={F_NARRATOR} fontWeight={300} fontSize={(landed ? 50 : 60) * rPop}
           style={{fontStretch: '125%', fontVariantNumeric: 'tabular-nums'}}>{rTxt}</text>
         <text x={RB.x + 24} y={RB.y + 134} fill={K.mist} fontFamily={F_MACHINE} fontSize={20}>{rSub}</text></g>}
-      {f1 > 0.6 && <KTag x={P.l + 30} y={RB.y + RB.h + 44} t={`fitted to 2024–26: doubles every ${DOUBLING_MO.toFixed(1)} months`} size={24} c={INKS[1]} mono o={c01((f1 - 0.6) / 0.3)} />}
+      {f1 > 0.6 && <KTag x={P.l + 30} y={RB.y + RB.h + 44} t="doubles about every 4 months (METR, since 2023)" size={24} c={INKS[1]} mono o={c01((f1 - 0.6) / 0.3)} />}
       <g opacity={todayA}>                                                                {/* today: nothing to the right is measured */}
         <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 20} y2={P.b} stroke={K.mist} strokeWidth={1} />
         {todayA >= 0.99 && <KTag x={xp(TODAY) - 10} y={P.t - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" />}</g>
-      {s > D1 && <KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 10} t={`about ${fmt(fit(X_END))} by spring 2027, if the trend holds`} size={30} anchor="end" o={c01((s - D1) / 0.12)} />}
-      <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success, bars = 95% CI · linear axis',
-        `trend fitted to the 2024–26 frontier models (doubling ≈${DOUBLING_MO.toFixed(1)} months) · dashed and dots = extrapolation · network = task lengths within reach`]} />
+      {s > D1 && <><KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 10} t={PAYOFF} size={30} anchor="end" o={c01((s - D1) / 0.12)} />
+        <KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 40} t="if the trend holds" size={22} c={K.mist} anchor="end" o={c01((s - D1) / 0.12)} /></>}
+      <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success, bars = 95% CI · linear axis · working day = 8 hours of a skilled person',
+        `trend: METR's fit since 2023, doubling every ${Math.round(METR_DOUBLING_DAYS)} days (about 4 months) · dashed and dots = extrapolation · network = task lengths within reach`]} />
     </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
 };
 
-// ---- A13 (L9 14.24 s ->, 7.84 s): Claude's share of the work inside Anthropic, as a trend on a LINEAR time axis (Jan 2025 ->
+// ---- A13 (L9 14.24 s ->, 7.84 s on the old take; see A13_MAP): Claude's share of the work inside Anthropic, as a trend on a LINEAR time axis (Jan 2025 ->
 // Jan 2027, Dec 2026 "today" marker). Two different measures, never joined into one line (docs/sources_A13.md):
 //  * LEAD (the narrated measure, white squares + white line, ink web beneath it = machine work): Anthropic R&D Automation Index,
 //    share of R&D staff time on tasks Claude leads with people supervising: the monthly series Aug 2025 -> Aug 2026 read from
@@ -293,8 +307,14 @@ const CODE = {range: {x: mo(2025, 2), lo: 1, hi: 4, t: 0.25}, may: {x: mo(2026, 
 const TODAY_X = 2026 + 11 / 12 + 9 / 365;
 const HC_PX = 0.04, HC_BW = 92, HC_X = [1500, 1660], HC_T = [3.55, 4.4];
 const HEAD = [{n: 3800, date: 'early 2026'}, {n: 5300, date: 'Sep 2026'}];
+// VO 10 Dec RSI re-take: the shot now starts on L9 13.24 s ("Anthropic") and lasts 8.03 s; the beats above (timed on the old take, shot
+// 0 = old L9 14.24) are mapped word by word onto the new take: new shot time -> old shot time (says, AI, Claude, quarter, research,
+// none, start, end of shot).
+const A13_MAP: [number, number][] = [[0, 0], [0.56, 0.20], [1.08, 0.70], [1.68, 1.38], [3.32, 2.88], [4.20, 3.64], [5.88, 5.26], [6.44, 6.12], [8.03, 7.84]];
+const a13t = (x: number) => { if (x <= 0) return x; for (let i = 1; i < A13_MAP.length; i++) if (x <= A13_MAP[i][0]) { const [a, b] = A13_MAP[i - 1], [c, d] = A13_MAP[i]; return b + ((d - b) * (x - a)) / (c - a); }
+  const [c, d] = A13_MAP[A13_MAP.length - 1]; return d + (x - c); };
 export const ChartShare: React.FC = () => {
-  const frame = useCurrentFrame(), s = frame / FPS;
+  const frame = useCurrentFrame(), s = a13t(frame / FPS);
   const web = useMemo(() => makeWeb(tx(F.x) - 10, py(A.hi!) - 14, tx(A.x) - tx(F.x) + 24, A.hi! * PCT_PX + 24, 77, 4.2), []);
   const g = s < 1.38 ? 0 : 1, headX = headAt(s), headV = valAt(headX);
   const lead = [...LEAD.filter((p) => p.x < headX), {x: headX, v: headV}];          // real points passed + the head

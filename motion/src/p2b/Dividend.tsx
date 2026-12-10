@@ -8,7 +8,7 @@ import {AbsoluteFill} from 'remotion';
 import {INKS} from '../abstract/Neural';
 import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
-const AT = 182.7;
+const AT = 196.153;
 const FUND = {x: 840, y: 285, w: 200, h: 170};
 const SRC = [{x: 140, y: 250, w: 300, h: 90}, {x: 140, y: 410, w: 300, h: 90}];
 const CIT = {x: 1300, y: 245, w: 500, h: 260};

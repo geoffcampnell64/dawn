@@ -1,4 +1,4 @@
-// P2-021 · L47 "The encryption episode is a useful template…" (span 0 -> 11.1 s).
+// P2-021 · L47 "The encryption episode is a useful template…" (span 0 -> 11.02 s).
 // A living timeline that never stops: the main line of AI development grows left to right the whole shot (minds' inks,
 // hairlines forming and breaking, a bold relay near its head). On "capability" one thread branches off and the real page
 // already seen in L43 slides in beside it; on "pause" a hairline gate drops across the thread, which halts there, pulsing;
@@ -11,7 +11,7 @@ import {Caption, MIST, PageCard, STEEL, WHITE, hash, rng, snap, smooth, u01, use
 
 const W_CAP = 3.76, W_PAUSE = 6.56, W_UP = 8.08, W_REST = 9.0;
 const X0 = 90, X1 = 1830, Y = 640;
-const head = (t: number) => 360 + (1720 - 360) * (1 - Math.exp(-t / 9)) / (1 - Math.exp(-11.1 / 9));
+const head = (t: number) => 360 + (1720 - 360) * (1 - Math.exp(-t / 9)) / (1 - Math.exp(-11.02 / 9));
 const BX = head(W_CAP), GATE_Y = 430, DY = 860;
 
 type Nd = {x: number; y: number; c: number; a: number; b: number};

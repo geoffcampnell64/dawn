@@ -8,7 +8,7 @@ import {F_MACHINE} from '../lib/theme';
 import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useT} from './kit';
 import {CHIP} from './media';
 
-const AT = 45.3, END = 59.0;
+const AT = 58.753, END = 72.453;
 
 export const Chip: React.FC = () => {
   const t = useT(AT);

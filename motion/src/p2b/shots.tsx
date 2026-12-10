@@ -1,7 +1,8 @@
-// The P2B cut: one row per shot, a/b = start/end in span seconds (Part time - 203.963), cut on the recorded words.
+// The P2B cut: one row per shot, a/b = start/end in span seconds (Part time - 203.963), cut on the recorded words. L47 re-take (RSI paper, +13.453 s): L47 cuts remapped to the new take's words, P2-023b pacing chart added, every later shot +13.453 s.
 import React from 'react';
 import {Template} from './Template';
 import {Gate} from './Gate';
+import {Pacing} from './Pacing';
 import {Pact} from './Pact';
 import {Chip} from './Chip';
 import {Clusters, Egress} from './Map';
@@ -15,33 +16,34 @@ import {Coin, Commerce, Dna, Juneau, Launch, Pentagon, Plant, Pumpjack, Trail, W
 type Shot = {id: string; a: number; b: number; C: React.FC};
 
 export const SHOTS: Shot[] = [
-  {id: 'P2-021 template', a: 0, b: 11.1, C: Template},
-  {id: 'P2-022a government', a: 11.1, b: 15.0, C: WhiteHouse},
-  {id: 'P2-022b export controls', a: 15.0, b: 18.7, C: Commerce},
-  {id: 'P2-022c permits', a: 18.7, b: 20.65, C: Plant},
-  {id: 'P2-022d contracts', a: 20.65, b: 23.8, C: Pentagon},
-  {id: 'P2-023 gate', a: 23.8, b: 32.4, C: Gate},
-  {id: 'P2-024 pact', a: 32.4, b: 45.3, C: () => <Pact stage="intro" at={32.4} />},
-  {id: 'P2-026 chip', a: 45.3, b: 59.0, C: Chip},
-  {id: 'P2-028 clusters', a: 59.0, b: 69.9, C: Clusters},
-  {id: 'P2-029 egress', a: 69.9, b: 75.2, C: Egress},
-  {id: 'P2-030 testing', a: 75.2, b: 100.0, C: Testing},
-  {id: 'P2-033a weights', a: 100.0, b: 105.55, C: Weights},
-  {id: 'P2-033b whistleblowers', a: 105.55, b: 108.8, C: Whistle},
-  {id: 'P2-033c dna', a: 108.8, b: 111.75, C: Dna},
-  {id: 'P2-033d grids water', a: 111.75, b: 116.2, C: Water},
-  {id: 'P2-033e launch', a: 116.2, b: 119.7, C: Launch},
-  {id: 'P2-034 globe', a: 119.7, b: 148.4, C: PactGlobe},
-  {id: 'P2-037 ruler', a: 148.4, b: 154.0, C: () => <Ruler stage="pact" at={148.4} />},
-  {id: 'P2-038a pact domestic', a: 154.0, b: 157.85, C: () => <Pact stage="domestic" at={154.0} />},
-  {id: 'P2-038b work', a: 157.85, b: 165.9, C: () => <Work cuts={[3.0, 5.6]} />},
-  {id: 'P2-039 pumpjacks', a: 165.9, b: 173.8, C: Pumpjack},
-  {id: 'P2-040 ruler 2030', a: 173.8, b: 182.7, C: () => <Ruler stage="laws" at={173.8} />},
-  {id: 'P2-041 dividend', a: 182.7, b: 207.1, C: Dividend},
-  {id: 'P2-043 trail crew', a: 207.1, b: 212.35, C: Trail},
-  {id: 'P2-044 alaska', a: 212.35, b: 216.5, C: Juneau},
-  {id: 'P2-045 pfd', a: 216.5, b: 228.4, C: Pfd},
-  {id: 'P2-047 pact complete', a: 228.4, b: 238.5, C: () => <Pact stage="complete" at={228.4} />},
-  {id: 'P2-048 globe dawn', a: 238.5, b: 246.4, C: DawnGlobe},
-  {id: 'P2-049 coin', a: 246.4, b: 251.38, C: Coin},
+  {id: 'P2-021 template', a: 0, b: 11.02, C: Template},
+  {id: 'P2-022a government', a: 11.02, b: 14.76, C: WhiteHouse},
+  {id: 'P2-022b export controls', a: 14.76, b: 18.55, C: Commerce},
+  {id: 'P2-022c permits', a: 18.55, b: 20.41, C: Plant},
+  {id: 'P2-022d contracts', a: 20.41, b: 23.6, C: Pentagon},
+  {id: 'P2-023 gate', a: 23.6, b: 32.1, C: Gate},
+  {id: 'P2-023b pacing', a: 32.1, b: 46.7, C: Pacing},
+  {id: 'P2-024 pact', a: 46.7, b: 58.753, C: () => <Pact stage="intro" at={46.7} />},
+  {id: 'P2-026 chip', a: 58.753, b: 72.453, C: Chip},
+  {id: 'P2-028 clusters', a: 72.453, b: 83.353, C: Clusters},
+  {id: 'P2-029 egress', a: 83.353, b: 88.653, C: Egress},
+  {id: 'P2-030 testing', a: 88.653, b: 113.453, C: Testing},
+  {id: 'P2-033a weights', a: 113.453, b: 119.003, C: Weights},
+  {id: 'P2-033b whistleblowers', a: 119.003, b: 122.253, C: Whistle},
+  {id: 'P2-033c dna', a: 122.253, b: 125.203, C: Dna},
+  {id: 'P2-033d grids water', a: 125.203, b: 129.653, C: Water},
+  {id: 'P2-033e launch', a: 129.653, b: 133.153, C: Launch},
+  {id: 'P2-034 globe', a: 133.153, b: 161.853, C: PactGlobe},
+  {id: 'P2-037 ruler', a: 161.853, b: 167.453, C: () => <Ruler stage="pact" at={161.853} />},
+  {id: 'P2-038a pact domestic', a: 167.453, b: 171.303, C: () => <Pact stage="domestic" at={167.453} />},
+  {id: 'P2-038b work', a: 171.303, b: 179.353, C: () => <Work cuts={[3.0, 5.6]} />},
+  {id: 'P2-039 pumpjacks', a: 179.353, b: 187.253, C: Pumpjack},
+  {id: 'P2-040 ruler 2030', a: 187.253, b: 196.153, C: () => <Ruler stage="laws" at={187.253} />},
+  {id: 'P2-041 dividend', a: 196.153, b: 220.553, C: Dividend},
+  {id: 'P2-043 trail crew', a: 220.553, b: 225.803, C: Trail},
+  {id: 'P2-044 alaska', a: 225.803, b: 229.953, C: Juneau},
+  {id: 'P2-045 pfd', a: 229.953, b: 241.853, C: Pfd},
+  {id: 'P2-047 pact complete', a: 241.853, b: 251.953, C: () => <Pact stage="complete" at={241.853} />},
+  {id: 'P2-048 globe dawn', a: 251.953, b: 259.853, C: DawnGlobe},
+  {id: 'P2-049 coin', a: 259.853, b: 264.833, C: Coin},
 ];

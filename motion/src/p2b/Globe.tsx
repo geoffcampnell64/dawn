@@ -49,7 +49,7 @@ const US = unit(37.4, -122.1), CN = unit(31.2, 121.5);
 const G = {lat: 31, lon: -171, alt: 2.0, fov: 50, dLon: -10};
 
 export const PactGlobe: React.FC = () => {
-  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), AT = 119.7, t = AT + f / 24;
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), AT = 133.153, t = AT + f / 24;
   const u = f / Math.max(1, durationInFrames - 1), e = u * u * (3 - 2 * u) * 0.5 + u * 0.5;
   const P = camera(G.lat, G.lon + G.dLon * e, G.alt, G.fov);
   const c = useMemo(() => ({core: cue('L55', 'core'), acc: cue('L55', 'access'), ver: cue('L55', 'verification'), chip: cue('L55', 'chip'), insp: cue('L55', 'inspected'),

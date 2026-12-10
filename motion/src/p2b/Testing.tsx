@@ -11,7 +11,7 @@ import {AbsoluteFill} from 'remotion';
 import {buildMind} from '../abstract/Neural';
 import {Caption, EMB, Head, Lab, MIST, WHITE, cue, drawWith, driftIndex, hash, smooth, snap, u01, useCanvas, useT} from './kit';
 
-const AT = 75.2;
+const AT = 88.653;
 const M = {x: 600, y: 540, R: 400}, S = {x: 1530, y: 470, R: 230}, GATE = 1130;
 const CO = {x: 150, y: 220, w: 900, h: 640};     // the company
 

@@ -1,5 +1,5 @@
 // P2-023 · L47 "The harder job is writing rules that trigger pauses like this as a matter of course, with room for a broader
-// slowdown whenever the safety tools aren't ready." (span 23.8 -> 32.4). One continuous MINDS shot.
+// slowdown whenever the safety tools aren't ready." (span 23.6 -> 32.1). One continuous MINDS shot.
 // Generations of minds spawn left to right. A written rule stands as a dashed hairline ahead of the newest one. On "trigger
 // pauses" a dangerous capability lights in the newest mind and the rule snaps solid: the next generation waits at the line as
 // a pulsing grey outline. On "as a matter of course" the defences are ready, the line lifts, and it spawns. On "broader
@@ -10,7 +10,7 @@ import {AbsoluteFill} from 'remotion';
 import {buildMind, INKS} from '../abstract/Neural';
 import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, drawWith, hash, smooth, snap, u01, useCanvas, useT} from './kit';
 
-const AT = 23.8;
+const AT = 23.6;
 const GX = [210, 470, 760, 1080, 1420, 1760], GY = [560, 520, 560, 520, 555, 525], GR = [95, 110, 125, 140, 150, 160];
 const RULE_X = 1250;
 
