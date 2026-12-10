@@ -14,51 +14,51 @@ Original: 26 rows, 11 generated stills/video; real footage only for Pinatubo and
 | Wet-bulb | Kong, S. Asia, middle-aged: 29% of land >100 h/yr at 2 °C (old: 72%) | 2.3 °C is **our interpolation**: use published 1.5 → 2.0 (raw/kong2026) |
 
 ## Shot by shot
-**P6-001 L121 Part card. KEEP, CHANGE.** *"Why does this card differ from the others?"* (8). The row says "red heat field, Gap Ruler". Use the approved heat-vision Earth on black, like every other Part card.
+**P6-001 L121 Part card. KEEP, CHANGE.** *"Why does this card differ from the others?"* (8). Row says "red heat field"; use the approved heat-vision Earth like other cards.
 
-**P6-002 "All of this happens on a planet in crisis" (L123). REPLACE.** *"A burn creeping up the disc is mood, not data. What is it measuring?"* (3, 5). One continuous move out of the card Earth; its heat becomes **NASA GISTEMP gridded anomalies**, 1880 → 2025 (public domain; to download), year counter in the corner, label "measured".
+**P6-002 "All of this happens on a planet in crisis" (L123). REPLACE.** *"A burn creeping up the disc is mood, not data. What is it measuring?"* (3, 5). One continuous move out of the card Earth; its heat becomes **NASA GISTEMP gridded anomalies**, 1880 → 2025 (to download), year counter, label "measured".
 
 **P6-003 "about forty-three billion tonnes…" REPLACE with P6-003a (history only).** *"Why 1960? Start where the data starts."* (5). a linear line from 1850 draws to 2025, with "43 Gt" held 2 s. Source on screen: Global Carbon Budget 2025.
 
-**P6-004 "Overshooting one and a half degrees… 2024 was the first calendar year above it". CHANGE.** *"Don't end the line on the record."* (5). anomaly 1850 → 2026, a 1.5 °C hairline, the 2024 dot lands on "2024" with the label "1.55 °C WMO / 1.60 Copernicus". 2025-26 are drawn, and the partial year is marked. Hold.
+**P6-004 "Overshooting one and a half degrees… 2024 was the first calendar year above it". CHANGE.** *"Don't end the line on the record."* (5). anomaly 1850 → 2026, 1.5 °C hairline; 2024 dot lands on "2024" ("1.55 WMO / 1.60 Copernicus"); 2025-26 drawn, partial year marked; hold.
 
-**P6-005 "Hansen… warming is accelerating". REPLACE (generated city haze).** *"A sunset isn't acceleration. Generated, gloomy."* (1, 2, 3). **paper beat.** Hansen et al. 2025, "Global warming has accelerated" (Environment: Sci. & Policy for Sust. Dev.). Yellow highlighter on the title or abstract line, the whole line in frame, slow push.
+**P6-005 "Hansen… warming is accelerating". REPLACE (generated city haze).** *"A sunset isn't acceleration. Generated, gloomy."* (1, 2, 3). **paper beat.** Hansen et al. 2025, "Global warming has accelerated" (Environment: Sci. & Policy for Sust. Dev.). Yellow highlight, line fully in frame.
 
-**P6-003b "In the simulation… twenty-five billion tonnes". NEW: the emissions chart continues.** *"You cut away and came back."* (6, risk). Mitigation: it comes back changed. A Dec 2026 "today" marker, then a dashed line flat to 2032 that falls to 25 (end 2040), plus a ghost bracket "more than half of today" held 2 s. Label "simulation". The gap in 2026 is shown, not bridged.
+**P6-003b "In the simulation… twenty-five billion tonnes". NEW: the emissions chart continues.** *"You cut away and came back."* (6, risk). It returns changed: Dec 2026 "today" marker, dashed flat to 2032, down to 25 (end 2040), bracket "more than half of today" held 2 s; label "simulation"; 2026 gap shown, not bridged.
 
-**P6-006 "heat and humidity together stop the human body…" (L125). CHANGE.** *"Is this today or the future? Which body?"* (5, 10). Kong map, world → push into **India, Pakistan, Bangladesh only**. The Gulf is cut because the line doesn't name it. The layer builds 1.5 → 2.0 °C and the 2.3 interpolation is dropped. Label: "Projection: hours a year beyond what an adult's body can cool, 15 climate models". Living: the heat breathes through the season (Hourly_probability file). Source and the physiology on screen: Vecellio et al. 2022.
+**P6-006 "heat and humidity together stop the human body…" (L125). CHANGE.** *"Is this today or the future? Which body?"* (5, 10). Kong map, world → push into **India, Pakistan, Bangladesh only**. The layer builds 1.5 → 2.0 °C and the 2.3 interpolation is dropped. Label: "Projection: hours a year beyond what an adult's body can cool, 15 climate models". Living: the heat breathes through the season (Hourly_probability file). Physiology source: Vecellio 2022.
 
 **P6-007 "Anyone without somewhere cool to go…" REPLACE (generated cyclist).** *"Generated person. Never."* (1). **real footage only**: a Delhi or Ahmedabad midday street, a traffic officer under a shade canopy, workers resting in shade, a public water point, a cooled shelter. Sources: Pixabay (AI-filtered), Commons, Pexels. Dignified, ordinary; no cracked earth, begging or slum tourism. Rubric 11/14.
 
 **P6-008 "the current that carries warm water north…" REPLACE (invented code current).** *"An invented map of a contested measurement."* (5, 10). **NASA SVS "Perpetual Ocean"** (ECCO2, public domain): the Gulf Stream in motion, graded look A. Caption: "Weakening: early, disputed evidence (IPCC AR6)".
 
-**P6-009 "Heat forecasts go down to the neighbourhood…" (L127). CHANGE.** *"Illustrative block = made up."* (5). a real **NASA ECOSTRESS / Landsat land-surface-temperature** image of an Indian city (public domain). White squares for cooling centres pop in, labelled "illustrative".
+**P6-009 "Heat forecasts go down to the neighbourhood…" (L127). CHANGE.** *"Illustrative block = made up."* (5). a real **NASA ECOSTRESS/Landsat** heat image of an Indian city; cooling-centre squares labelled "illustrative".
 
-**P6-010 "ocean acidification along coastlines". REPLACE (generated reef).** *"A reef is generic for chemistry."* (2). real field trial footage, e.g. WHOI LOC-NESS 2025 alkalinity release with dye (check licence), labelled "2025 field trial". Fallback: NOAA coastal and acidification monitoring footage.
+**P6-010 "ocean acidification along coastlines". REPLACE (generated reef).** *"A reef is generic for chemistry."* (2). real trial footage (WHOI LOC-NESS 2025, licence check), labelled "2025 field trial"; fallback NOAA.
 
 **P6-011 coral nursery. KEEP.** *"Good, if real."* (8). NOAA Mission: Iconic Reefs or Coral Restoration Foundation footage, divers small, slow drift.
 
 **P6-012 "Robotic forestry crews…" REPLACE (generated forest + machines).** *"Machines doing what no industry does. Reality brief?"* (CLAUDE.md, 2). real **US Forest Service** fuel-reduction thinning footage (harvester or masticator; public domain), morning light.
 
-**P6-013 "cool the planet directly" (L129). REPLACE (generated aircraft).** *"Real exists."* (1, 8). NASA **ER-2 / WB-57** high-altitude research aircraft footage (these planes really sample stratospheric aerosols), then the ISS limb.
+**P6-013 "cool the planet directly" (L129). REPLACE (generated aircraft).** *"Real exists."* (1, 8). NASA **ER-2 / WB-57** high-altitude research aircraft footage (real stratospheric aerosol samplers), then the ISS limb.
 
 **P6-014 Pinatubo. KEEP, CHANGE motion.** *"A push on a photo is dead."* (4). USGS eruption video if it exists, otherwise photos plus parallax and a living ash layer.
 
 **P6-015 "cooled the planet by about half a degree". REPLACE (chart).** *"Your chart shows 0.2."* (5, 10). **NASA SAGE II aerosol veil** maps 1991-92 spreading round the globe (NASA Earth Observatory). Caption "≈0.5 °C peak cooling, 1992 (NASA; USGS)".
 
-**P6-016 termination shock. KEEP, CHANGE.** *"Clearly illustrative? Payoff long enough?"* (5). x axis "years after start", no calendar dates. A dashed curve, labelled "Illustrative, after Trisos et al. 2018 / Parker & Irvine 2018". The jump back lands on "within a few years", then a 2 s hold.
+**P6-016 termination shock. KEEP, CHANGE.** *"Clearly illustrative? Payoff long enough?"* (5). x = "years after start", no dates; dashed, "Illustrative, after Trisos 2018 / Parker & Irvine 2018"; jump lands on "within a few years", 2 s hold.
 
-**P6-017 the Pact returns. KEEP.** *"Diagram alive?"* (4). The Pact diagram keeps moving the whole time, and cooling takes its place.
+**P6-017 the Pact returns. KEEP.** *"Diagram alive?"* (4). Diagram alive throughout; cooling takes its place.
 
 **P6-018 "four and a half billion tonnes" (L131). CHANGE.** *"On its own axis 4.5 looks huge."* (5). removal draws on **the emissions chart's own 0-45 Gt axis**, below the dashed 25. Dashed, label "simulation, end 2040: 4.6".
 
-**P6-019 "long walls of giant fans". CHANGE route.** *"Ground it in a real plant."* (3). Climeworks Mammoth (Iceland) press footage, editorial licence. If that is refused: a generated still from Mammoth photos plus a reality brief, no people, fans turning in code.
+**P6-019 "long walls of giant fans". CHANGE route.** *"Ground it in a real plant."* (3). Climeworks Mammoth press footage; else a generated still from Mammoth photos + reality brief, fans turning in code.
 
-**P6-020 rain on basalt. REPLACE route.** real rain on basalt columns (Pixabay/Commons, Iceland or Giant's Causeway).
+**P6-020 rain on basalt. REPLACE route.** Real footage (Pixabay/Commons).
 
-**P6-021 rivers to the sea. REPLACE route.** NASA ISS Earth-view footage or a Landsat delta (public domain).
+**P6-021 rivers to the sea. REPLACE route.** NASA ISS or Landsat delta.
 
-**P6-022 "Grind the same rock as fine as flour". REPLACE (gen video).** *"Pretty, but does it explain surface?"* (7). one code shot, look B. A basalt cube splits ×8, ×64…, with an exposed-surface counter climbing (real arithmetic) as "very little surface" turns into "flour". Then real quarry crusher footage.
+**P6-022 "Grind the same rock as fine as flour". REPLACE (gen video).** *"Pretty, but does it explain surface?"* (7). one code shot, look B. Basalt cube splits ×8, ×64… with an exposed-surface counter (real arithmetic) to "flour"; then real crusher footage.
 
 **P6-023 "spread it on farmland". REPLACE route.** real footage of a lime or rock-dust spreader (Pixabay), golden hour.
 
@@ -88,14 +88,14 @@ Original: 26 rows, 11 generated stills/video; real footage only for Pinatubo and
 ## Top 10 predicted objections
 1. Generated cyclist in the heat beat (pattern 1).
 2. Pinatubo chart contradicts "half a degree".
-3. Wet-bulb map uses our own 2.3 °C interpolation, includes the Gulf, and isn't labelled as a projection.
-4. Emissions chart window starts in 1960; the temperature line stops at the record.
-5. Emissions chart cut away and returned (6). Must visibly continue.
+3. Wet-bulb: our 2.3 °C interpolation, the Gulf, no projection label.
+4. Emissions from 1960; temperature stops at the record.
+5. Emissions chart cut-and-return (6).
 6. "Then start to fall": not in the data.
 7. Removal on its own axis exaggerates 4.5 Gt.
 8. AMOC animation invents a measured weakening.
-9. Mood stills (sunset haze, misty reef/forest) in place of the literal subject.
-10. Forestry and DAC machines without reality briefs; "100-250 years" unsourced.
+9. Mood stills (haze, misty reef/forest) as stand-ins.
+10. No reality briefs; "100-250 years" unsourced.
 
 ## Paid generations
 Target **0**. Worst case 2 stills (DAC wall if no licence; spreader), Seedream edit $0.03 each, ≤ $0.10. No video.

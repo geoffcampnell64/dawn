@@ -20,34 +20,19 @@ Sources: shots/film_shots.csv (262 rows, the original plan), script/parts (v10),
 | **Paper beats** | Liked in P1 | 2–3 per Part, always real pages with a yellow highlighter: P2 the joint statement and the CISA/NSA guidance (replace P2-015/016 type), P3 Binder and Macip 2024, P4 the IEA grids report, P6 Hansen 2023 and Raymond 2020, Ending Tessler et al. 2024 (*Science*, AI mediation). Vary the page action so the beats don't repeat. |
 | **Bursts** | P1 open, P3-001a, P7-027a | **Cut P3-001a**: it reuses the opening's cells, iris and petri dish and spoils the close. Keep the close reversed, which works only if each circle has appeared as a real shot by then. |
 
-**The 23 burst images (OpenBurst ORDER) and where each must pay off as a real shot:**
-| Burst | Payoff shot | Burst | Payoff shot |
-|---|---|---|---|
-| coin_face | coin (P1/P2/close) ✓ | jwst | P7-017 orbital telescopes (L143) |
-| netsphere | burst only (OK) | radio_dish | P7-016 far-side array (L143) |
-| tokamak | P4-026 fusion (L101) | turbine | P4-005 gas turbines (L93) |
-| **atlas** | **no line about it: orphan.** Swap it, or keep it only as "science" | tower (cooling) | P4-005 / P7-003 |
-| quantum | P3-013 dilution fridge (L69) | actuator | P1 C2 ✓ |
-| nozzle (RS-25) | P5-027 Artemis II/SLS (L119) | brain | P3-018 brain atlas (L73) |
-| **reactor** | **no shot planned**: add one for L115 (nuclear ships) or L101 | wafer | P1-A20 ✓, P2-026, P4-022 |
-| steel_ladle | P5-015 steel pour (L111) | fibre | P4-023 light between chips (L99) |
-| solar | P4-008 solar field (L95) | moon | P5-028 (L119) |
-| petri / cells | P3-015 cell, L71/L75 | lens / sun | P7-019 Einstein ring, P7-020 probe |
-| iris_gold | P3 L87 (eye-disease trials) | | |
-
-Rule: each payoff uses **the same image** (or its source photo), so the viewer recognises it.
+**Burst payoffs (OpenBurst ORDER, 23 images).** Each must return later as a real shot built from the same image: tokamak→P4-026 · quantum→P3-013 · nozzle→P5-027 Artemis · steel_ladle→P5-015 · solar→P4-008 · jwst→P7-017 · radio_dish→P7-016 · turbine, tower→P4-005/P7-003 · brain→P3-018 · wafer→P2-026/P4-022 · fibre→P4-023 · moon→P5-028 · petri, cells→P3-015 · iris_gold→P3 L87 · lens, sun→P7-019/020. Already paid off: coin_face, actuator (P1 C2); netsphere stays burst-only. **Orphans:** *atlas* (no line about it) and *reactor* (nothing planned; add a shot at L115 or L101, or swap the image).
 
 ## 2. Chart system
 **Inventory (67 CODE-CHART rows, plus the type diagrams), by type:**
 | Type | Charts |
 |---|---|
-| Line, measured → simulation | METR, both crossovers (P1); malaria P3-020; cervical cancer P3-034; deaths averted P3-038; module price P4-009; heavy industry P5-017; emissions P6-003; temperature P6-004/015; removal P6-018; Keeling P6-024; CO2 after the peak P7-022 |
-| Bars by year | robot fleet (P1), Alaska PFD P2-045, solar fleet P4-010, zone capacity P5-007, humanoids/yr P5-008 |
-| Two-state / share bars | P3-016, 032, 041, 042; P4-012, 016, 027; P5-014, 020, 023; causes of death P3-035; dumbbells P3-039 |
-| Unit grids | cubes, robot squares, P3-008 (300), P4-003 (TW), P4-021 (2,000×), P5-025 (animals), P7-013 (7,170) |
-| Maps | P2-028, P3-023, P3-031, P4-015, P4-017, P4-020, P6-006, P6-008, P6-009, P7-006 |
-| Distance/time zoom-outs | P3-009, P5-029, P6-025, P7-018 |
-| Illustrative | P2-036, P3-023, P3-030/031, P5-013, P6-016, SimGrid |
+| Line, solid → dashed | P1 METR and both crossovers; P3-020, 034, 038; P4-009; P5-017; P6-003, 004, 015, 018, 024; P7-022 |
+| Bars by year | P1 robot fleet; P2-045 PFD; P4-010 solar; P5-007, 008 |
+| Two-state / share | P3-016, 032, 035, 039, 041, 042; P4-012, 016, 027; P5-014, 020, 023 |
+| Unit grids | cubes, P1 robot squares, P3-008, P4-003, P4-021, P5-025, P7-013 |
+| Maps | P2-028, P3-023, 031, P4-015, 017, 020, P6-006, 008, 009, P7-006 |
+| Zoom-outs | P3-009, P5-029, P6-025, P7-018 |
+| Illustrative | P2-036, P3-023, 030, 031, P5-013, P6-016, SimGrid |
 
 **Shared rules (one kit, motion/src/charts):**
 - Colour: ember for human work and people; the inks for machine work and AI compute. Two more roles need Geoff's OK: **heat (look D) = the planet** (emissions, temperature, CO2) and **steel = neutral quantities** (money, TW, price). Without these, climate charts have no rule to follow.
@@ -65,9 +50,7 @@ Rule: each payoff uses **the same image** (or its source photo), so the viewer r
 | P6-004 / P6-015 / P6-016 | Three temperature lines; P6-016 illustrative would be appended to measured data | One measured chart (Pinatubo dip annotated, 1.5 °C rule), then a **separate** labelled illustrative panel |
 | P6-024 / P7-022 | Same CO2 chart | P7-022 continues it (held), not rebuilt |
 | P5-013 income vs dividend | Implies the lines meet | Mark it illustrative or cut it (L109 says "have to", not "do") |
-| P4-027 fusion gain | "Ten times out" means plasma gain, not plant output | Label "power used to heat the plasma" |
-| P2-036 climate slice | Share unspecified | Mark illustrative |
-| P1-family robot bars vs P5-008 | Same form | P5 shows **production per year**, P1 the fleet; label which is which |
+| P4-027, P2-036 | Plasma gain read as plant output; climate share has no number | Label "heating power"; mark P2-036 illustrative |
 
 ## 3. Sourcing and budget
 | Part | Shots | GEN-STILL | GEN-VIDEO | STOCK + ARCHIVE | CODE (all) | Gen with people (predicted rejects) |
@@ -82,7 +65,7 @@ Rule: each payoff uses **the same image** (or its source photo), so the viewer r
 
 Predicted: **about 26 of the 70 remaining generated shots will go to real footage.** Many unpeopled places are also real and free (Alaska, pumpjacks, Pinatubo/USGS, reef, braided river/Landsat, basalt, open-pit mine, Almería, rail).
 
-**Real sources per Part:** P2: DVIDS (drones and swarms for L45/L46, submarines), NOAA buoys, EP/Commons chambers, Commons Alaska. P3: NIH/NIAID image galleries (cells, parasites), Commons labs, Debug/Verily (licence), CDC PHIL. P4: DOE/NREL, Commons transmission and solar, EUROfusion/JET (check the licence). P5: NASA (Artemis II, lunar south pole LRO), Commons Almería, Pixabay ports, steel works and rail (AI-filtered). P6: NOAA coral, USGS Pinatubo, NASA Earth Observatory, Pixabay heat and cities. Ending: NOAA/Project CETI whales (licence), NASA, Internet Archive. Real footage comes first everywhere; Pixabay needs the AI filter and a 4-frame strip check.
+**Real sources:** P2 DVIDS (drones, submarines for L45/46), NOAA buoys, EP/Commons chambers and Alaska · P3 NIH/NIAID, CDC PHIL, Commons labs, Debug (licence) · P4 DOE/NREL, Commons grid and solar, EUROfusion (licence) · P5 NASA (Artemis, LRO), Commons Almería, Pixabay ports and steel · P6 NOAA coral, USGS Pinatubo, NASA Earth Observatory · Ending NOAA/CETI whales, NASA, Internet Archive. Pixabay always goes through the AI filter and a 4-frame strip check.
 
 **Money:** fal spend so far is **about $3.01** (73 calls, including about $1.08 of video; 39 of the calls were model tests). The ledger double-logs many calls (an API "~$" row plus a manual "USD" row, and the "burst v2 0.48" row repeats 16 rows), so it should be de-duplicated. Remaining estimate: about 28 generated stills (future objects only: chip, factory cell, SST, lunar base, mass driver, tug, orbital assembly, far-side array, probe, exoplanet, DAC wall, modular chemical units, fusion site) × ~2.5 tries × $0.03 + expands ≈ **$3.5**, plus about 8 videos × 1.5 × $0.125 ≈ **$1.5**. Projected total **≈ $8–9, under the $20 target.** The constraint is Geoff's review time, not money. ElevenLabs is a separate budget: Part One's VO took about 6.7k credits, so the remaining ~5.5k words need about 31k credits plus retakes, and roughly 200 SFX need about 11k.
 
