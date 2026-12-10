@@ -26,7 +26,7 @@ const fmt = (v: number) => v < 10 ? '×' + v.toFixed(1) : v < 100 ? '×' + Math.
 // fan samples: today, then each quarter 2027 .. 2040
 const XS = [TODAY, ...Array.from({length: 53}, (_, k) => 2027 + k / 4)], NK = XS.length;
 const STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
-const DIG = 0.69;                               // digit advance (em) of Archivo at wdth 125, weight 300
+const DIG = 0.56;                               // digit advance (em) of Archivo at wdth 125, weight 300
 
 export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const T = useT(t0);
@@ -50,7 +50,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
 
   // ---- data, built once ----
   const dots = useMemo(makeDots, []);
-  const web = useMemo(() => makeLive([{x: 0, y: 0, w: (2040.2 - TODAY) * 250, h: 300}], 1.1, 23), []);
+  const web = useMemo(() => makeLive([{x: 0, y: 0, w: (2040.2 - TODAY) * 250, h: 300}], 2.4, 23), []);
   const webUV = useMemo(() => { const u = new Float32Array(web.n), v = new Float32Array(web.n), cv = new Float32Array(web.n);
     for (let i = 0; i < web.n; i++) { u[i] = TODAY + web.x[i] / 250; v[i] = 0.03 + 0.88 * (web.y[i] / 300); cv[i] = val(u[i]); } return {u, v, cv}; }, [web]);
   const fan = useMemo(() => {
@@ -131,7 +131,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const big = (x: number, y: number, t: React.ReactNode, o: number, anchor: 'start' | 'middle' = 'middle', s = 1) =>
     <text x={x} y={y} fill={K.white} fontSize={dS} textAnchor={anchor} fontFamily={F_NARRATOR} fontWeight={300} opacity={o * mo}
       style={{fontStretch: '125%'}} transform={`translate(${x},${y}) scale(${s}) translate(${-x},${-y})`}>{t}</text>;
-  const w2028 = 4 * DIG * dS;
+  const w2028 = 4 * DIG * dS, x27 = Math.max(PL + 20, xp(2027) - w2028 / 2);   // 2027 stays clear of the y labels
   // y gridlines: 1-2-5 steps, the finest that fits ≤ 7.4 lines fading as it gets too dense
   const fine = STEPS.find((s) => yMax / s <= 7.4) ?? 2000, coarse = STEPS[STEPS.indexOf(fine) + 1] ?? 5000;
   const fineA = Math.min(1, Math.max(0, (7.4 - yMax / fine) / 0.8));
@@ -178,9 +178,9 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           {/* 2027: an automated AI researcher */}
           {a27 > 0 && <g>
             <line x1={xp(2027)} x2={xp(2027)} y1={Y27 + 14} y2={Y0} stroke={STEEL} strokeOpacity={0.35 * a27} strokeWidth={1} />
-            {big(xp(2027), Y27, '2027', a27, 'middle', 0.9 + 0.1 * a27)}
-            <Tag x={xp(2027) - 0.5 * 4 * DIG * dS} y={sub27} t="an automated AI researcher" size={sS} c={K.white} />
-            <g opacity={a27}><Tag x={xp(2027) - 0.5 * 4 * DIG * dS} y={sub27 - sS - 10} t="this film’s premise" size={19} c={MISTC} mono /></g>
+            {big(x27, Y27, '2027', a27, 'start', 0.9 + 0.1 * a27)}
+            <Tag x={x27} y={sub27} t="an automated AI researcher" size={sS} c={K.white} />
+            <g opacity={a27}><Tag x={x27} y={sub27 - sS - 10} t="this film’s premise" size={19} c={MISTC} mono /></g>
           </g>}
           {/* 2028-29: superintelligence, bracket over 2028-2030 */}
           {aSup > 0 && <g opacity={Math.min(1, aSup * 1.5)}>
