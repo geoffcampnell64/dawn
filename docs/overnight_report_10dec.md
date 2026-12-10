@@ -7,7 +7,7 @@
 |---|---|---|
 | Cold open (unchanged, v08 with score) | renders/P1/OPENING_v08_score.mp4 | 0:43 |
 | Part One A (new L3/L5, cube zone, fixed charts) | renders/P1/SECTION-A_v02.mp4 | 2:29 |
-| Part One B (B v02 with the real cubes is rendering; v01 has a placeholder) | renders/P1/SECTION-B_v01.mp4 | 2:07 |
+| Part One B (with the real cubes) | renders/P1/SECTION-B_v02.mp4 | 2:07 |
 | Part One C (coin from P1-004) | renders/P1/SECTION-C_v01.mp4 | 1:46 |
 | Part Two | renders/P2/P2A_v01.mp4 + P2B_v01.mp4 | 3:24 + 4:11 |
 | Part Three | renders/P3/P3A_v01.mp4 + P3B_v01.mp4 | 3:16 + 4:21 |
