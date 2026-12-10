@@ -24,7 +24,7 @@ const C = {takeoff: cue('L135', 'takeoff'), racing: cue('L135', 'racing'), hande
   systems: cue('L135', 'systems'), nobody: cue('L135', 'nobody'), check: cue('L135', 'check'), slower: cue('L135', 'slower'), years: cue('L135', 'years')};
 
 type Bin = {d: number; loc: number; war: number; nuc: number; sei: number; mis: number};
-const P = prof as {bad: number; in_takeoff: number; loc_first: number; before_lo: number; lo: number; hi: number; bins: Bin[]};
+const P = prof as {bad: number; in_takeoff: number; loc_first: number; before_lo: number; before_loc: number; lo: number; hi: number; bins: Bin[]};
 const other = (b: Bin) => b.war + b.nuc + b.sei + b.mis;
 const pct = (n: number) => `${Math.round(100 * n / P.bad)}%`;
 const fmt = (n: number) => n.toLocaleString('en-GB');
@@ -78,9 +78,9 @@ export const OptA: React.FC = () => {
     <Lab x={sx(xs(3) + 30)} y={sy(ys(150))} t={`lost control: ${pct(P.loc_first)}`} size={34} c={COOL} o={oLoc} />
     <Lab x={sx(xs(3) + 30)} y={sy(ys(150) + 44)} t="handed to systems nobody could check" size={22} mono c={COOL} o={oLoc} />
     <Lab x={sx(xs(3) + 30)} y={sy(ys(85))} t={`wars, nuclear use, power seizures`} size={22} mono c={WARM} o={fade(t, C.nobody, C.nobody + 0.5)} />
-    <Lab x={sx(xs(7.2))} y={sy(ys(110))} t={`the slower failures: ${pct(tailN)}, over years`} size={34} o={oTail} />
-    <Lab x={sx(xs(0)) - 4} y={sy(BASE + 26)} t="superintelligence" size={20} mono c={MIST} o={fade(t, AT + 0.2, AT + 0.8)} />
-    {[-2, 2, 4, 6, 8, 10, 12].map((d) => <Lab key={d} x={sx(xs(d)) - 8} y={sy(BASE + 26)} t={d > 0 ? `+${d}` : `${d}`} size={20} mono c={MIST} o={fade(t, AT + 0.2, AT + 0.8)} />)}
+    <Lab x={sx(xs(5.2))} y={sy(ys(115))} t={`the slower failures: ${pct(tailN)}, over years`} size={34} o={oTail} />
+    <Lab x={sx(xs(0))} y={sy(BASE + 26)} center t="superintelligence" size={20} mono c={MIST} o={fade(t, AT + 0.2, AT + 0.8)} />
+    {[-2, 4, 6, 8, 10, 12].map((d) => <Lab key={d} x={sx(xs(d)) - 8} y={sy(BASE + 26)} t={d > 0 ? `+${d}` : `${d}`} size={20} mono c={MIST} o={fade(t, AT + 0.2, AT + 0.8)} />)}
     <Lab x={sx(X1)} y={sy(BASE + 58)} t="years after superintelligence (each run's own)" size={20} mono c={MIST} right o={fade(t, AT + 0.2, AT + 0.8)} />
     <Lab x={sx(X0) - 12} y={sy(ys(200)) - 12} t="200 runs a quarter" size={18} mono c={MIST} right o={fade(t, AT + 0.2, AT + 0.8)} />
     <Caption t={`${SRC} · ${P.before_lo} earlier failures off the left edge`} o={fade(t, AT + 0.3, AT + 0.8)} />
@@ -123,6 +123,8 @@ export const OptB: React.FC = () => {
     ctx.strokeStyle = hand > 0.5 ? COOL : WARM; poly(ctx, approve);
     ctx.strokeStyle = STEEL; poly(ctx, act);
     ctx.globalAlpha = 1 - 0.7 * weak; ctx.strokeStyle = WARM; if (weak > 0.2) ctx.setLineDash([6, 14]); poly(ctx, report); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    // where the people's approval used to come from: a dashed steel ghost after the handover
+    if (hand > 0.5) { ctx.strokeStyle = STEEL; ctx.globalAlpha = 0.35; ctx.setLineDash([4, 10]); poly(ctx, [[PE[0], PE[1] + 40], [PE[0], SY[1]], [MON[0] - 14, SY[1]]]); ctx.setLineDash([]); ctx.globalAlpha = 1; }
     // the systems' own loop
     ctx.strokeStyle = COOL; ctx.globalAlpha = 0.55; poly(ctx, measure); ctx.globalAlpha = 1;
     // pulses. People's pace: one lap of the outer loop every 3.2 s (slower still once only summaries arrive)
@@ -151,6 +153,7 @@ export const OptB: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}>
     {cv}
     <Lab x={sx(PE[0] - 60)} y={sy(PE[1] - 70)} t="the lab's people" size={30} c={WARM} />
+    <Lab x={sx(PE[0] - 60)} y={sy(PE[1] + 40)} t="nominally in charge" size={20} mono c={WARM} o={fade(t, C.control, C.control + 0.5)} />
     <Lab x={sx(SY[0])} y={sy(SY[1] + 150 + nSys * 0.2)} t="its AI systems" size={30} c={STEEL} center />
     <Lab x={sx(WO[0] - 20)} y={sy(WO[1] - 70)} t="chips · code · money · labs" size={22} mono c={STEEL} />
     <Lab x={sx(src[0] + 14)} y={sy(470)} t={hand > 0.5 ? 'approved by a system' : 'approve'} size={22} mono c={hand > 0.5 ? COOL : WARM} />
@@ -204,30 +207,30 @@ export const OptC: React.FC = () => {
     const t1 = trace((b) => b.loc, Y1, COOL), t2 = trace(other, Y2, WARM);
     // the pens: steel arms from a carriage on the right
     ctx.strokeStyle = STEEL; ctx.lineWidth = 2;
-    for (const [y0, yt] of [[Y1, t1], [Y2, t2]]) { ctx.beginPath(); ctx.moveTo(1860, y0); ctx.lineTo(XP + 6, yt); ctx.stroke(); ctx.fillStyle = STEEL; ctx.fillRect(XP - 3, yt - 3, 6, 6); }
-    ctx.fillStyle = '#1A1714'; ctx.fillRect(1846, 220, 28, 730);
+    for (const [y0, yt] of [[Y1, t1], [Y2, t2]]) { ctx.beginPath(); ctx.moveTo(1700, y0); ctx.lineTo(XP + 6, yt); ctx.stroke(); ctx.fillStyle = STEEL; ctx.fillRect(XP - 3, yt - 3, 6, 6); }
+    ctx.fillStyle = '#1A1714'; ctx.fillRect(1700, 220, 24, 730);
     // amplitude scale: 100 runs
-    ctx.strokeStyle = MIST; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1890, Y1 - 50 * A); ctx.lineTo(1890, Y1 + 50 * A); ctx.stroke();
+    ctx.strokeStyle = MIST; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1760, Y1 - 50 * A); ctx.lineTo(1760, Y1 + 50 * A); ctx.stroke();
   }, [t]);
   // cumulative shares so far (of all bad runs)
-  let cl = 0, co = 0; for (const b of P.bins) { if (b.d + 0.125 > tau) break; cl += b.loc; co += other(b); }
+  let cl = P.before_loc, co = P.before_lo - P.before_loc; for (const b of P.bins) { if (b.d + 0.125 > tau) break; cl += b.loc; co += other(b); }
   const tk = xd(1), o59 = fade(t, C.nobody, C.nobody + 0.5);
   const yrLab = (d: number) => (d === 0 ? 'superintelligence' : d > 0 ? `+${d} yr` : `${d} yr`);
   return <AbsoluteFill style={{background: '#000'}}>
     {cv}
     <Lab x={110} y={70} t="The runs that went badly" size={46} o={fade(t, AT, AT + 0.6)} />
     <Lab x={110} y={132} t={`${fmt(P.bad)} of 10,000 simulated futures · the first failure of each, as it happened`} size={22} mono c={MIST} o={fade(t, AT + 0.2, AT + 0.8)} />
-    {[-2, -1, 0, 1, 2, 3, 4, 6, 8, 10, 12].filter((d) => d <= tau && xd(d) > 40).map((d) => <Lab key={d} x={xd(d) + 6} y={922} t={yrLab(d)} size={18} mono c={d === 0 ? WHITE : MIST} />)}
+    {[-2, 0, 3, 6, 9, 12].filter((d) => d <= tau && xd(d) > 40).map((d) => <Lab key={d} x={xd(d) + 6} y={922} t={yrLab(d)} size={18} mono c={d === 0 ? WHITE : MIST} />)}
     {tau > -1 && <Lab x={Math.max(xd(-1), 20) + 8} y={222} t="the takeoff" size={28} c={STEEL} />}
-    <Lab x={tk - 60} y={258} t={`${pct(P.in_takeoff)} of failures`} size={38} o={o59 * (tau > 3 ? 1 : 0)} />
+    <Lab x={Math.max(xd(-1), 20) + 190} y={214} t={`${pct(P.in_takeoff)} of failures`} size={38} o={o59 * (tau > 3 ? 1 : 0)} />
     <Lab x={36} y={Y1 - 200} t="lost control" size={34} c={COOL} o={fade(t, AT + 0.3, AT + 0.8)} />
     <Lab x={36} y={Y1 - 158} t="to systems nobody could check" size={22} mono c={COOL} o={fade(t, C.systems, C.systems + 0.5)} />
     <Lab x={36} y={Y2 - 150} t="wars, nuclear use, power seizures" size={30} c={WARM} o={fade(t, AT + 0.3, AT + 0.8)} />
-    <Lab x={XP - 20} y={Y1 + 170} t={pct(cl)} size={40} c={COOL} right />
-    <Lab x={XP - 20} y={Y2 + 120} t={pct(co)} size={40} c={WARM} right />
-    <Lab x={XP - 20} y={Y2 + 168} t="of the bad runs, so far" size={18} mono c={MIST} right />
-    <Lab x={1880} y={Y1 + 44} t="100 runs" size={16} mono c={MIST} right />
-    <Lab x={xd(7)} y={Y2 - 120} t="the slower failures" size={34} o={fade(t, C.slower + 0.2, C.slower + 0.8)} />
-    <Caption t={`${SRC} · one stroke per quarter, height = runs · ${P.before_lo} earlier failures not drawn`} o={fade(t, AT + 0.3, AT + 0.8)} />
+    <Lab x={1890} y={Y1 + 60} t={pct(cl)} size={40} c={COOL} right />
+    <Lab x={1890} y={Y2 + 70} t={pct(co)} size={40} c={WARM} right />
+    <Lab x={1890} y={Y2 + 118} t="of the bad runs, so far" size={18} mono c={MIST} right />
+    <Lab x={1772} y={Y1 - 12} t="100 runs" size={16} mono c={MIST} right />
+    <Lab x={xd(6.5)} y={Y2 - 130} t="the slower failures, over years" size={34} o={fade(t, C.slower + 0.2, C.slower + 0.8)} />
+    <Caption t={`${SRC} · one stroke per quarter, height = runs · ${P.before_lo} earlier failures counted, not drawn`} o={fade(t, AT + 0.3, AT + 0.8)} />
   </AbsoluteFill>;
 };
