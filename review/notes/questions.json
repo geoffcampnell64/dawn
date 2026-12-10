@@ -1,5 +1,15 @@
 [
  {
+  "id": "q-odds",
+  "title": "NEW · Odds that match the coin flip (needs your data)",
+  "body": "Design (docs/design_odds.md): every run in the 4,000-run grid becomes a coin. The hand face means it goes well (701), the skull face means it goes badly wrong (catastrophe: loss of control, war, misuse, power seizure), and edge-on means it falls short. The grid sorts left to right, so it reads as a 0–100% scale, the same as the odds strip at the end of Part One. Part Two reuses it: 1,807 racing runs flip. This fixes a real inconsistency: the grid now implies 82% go badly, which contradicts the coin flip (L1) and 10–25% (L35). BLOCKER: our data stores failure rates per test, not an outcome per run. Can you export per-run outcome classes from the simulation (for each of the 4,000 runs with and without the policies: good / catastrophe type / falls short)? Until then the skull share can only be shown as a range (32–56%).",
+  "options": [
+   "I'll export the data",
+   "Use the range for now",
+   "Different approach"
+  ]
+ },
+ {
   "id": "q-aifutures",
   "title": "NEW · L19–L21: the AI Futures claim",
   "body": "The narration says the premise (an automated AI researcher in 2027, superintelligence by 2028 or 2029) matches the AI Futures Project's forecasts. Their site today shows medians of 2029.75–2031.5 for fully automating software engineering, not 2027. For now the dates appear on screen labelled \"this film's premise\", with no attribution. Options: rewrite the attribution (e.g. \"close to the more aggressive forecasts\"), cite a different source, or drop it. Re-recording would be needed.",
