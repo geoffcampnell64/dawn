@@ -52,3 +52,7 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - DVIDS: skip.
 - Brain implants: use the real CC BY Nature videos (hosts now allowed).
 - Actuator C2: weak; rebuild in code as a real strain-wave actuator in motion (Geoff). Rhymes A-C: rebuild on new Part One shots (Geoff).
+- Colour roles approved: heat = planet, steel = neutral (with ember = people, inks = machines).
+- Part Three burst: cut.
+- Music/SFX: wait for picture lock.
+- Part cards: the fade IN is liked; the exit must not hard-cut. Options being designed (docs/card_out_options.md).
