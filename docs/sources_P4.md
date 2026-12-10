@@ -38,5 +38,5 @@ Not sourced here (code or other shots): 001, 003-004, 006-007, 009-010, 013, 015
 - Terabase: DOE SETO award (2019) for the Terafab field factory (energy.gov page above). AES Maximo: ~100 MW installed by robot at Bellefield, reported March 2026 (Electrek, 29 Mar 2026; caption only, no image licence).
 - Atacama: PIA23420 is ASTER; if Geoff wants the EO "lithium ponds" Landsat image, it needs `assets.science.nasa.gov` allowed.
 
-## Commons queue (re-run later: `python3 -I cdl.py list.txt`, one request every 25 s)
-See the "Commons queue" section in docs/sources_P5.md for the shared list and script path.
+## Commons queue
+The "queued" titles are in `gen/broll/commons_queue_P4P5.txt` (shared with Part Five); see the note at the end of docs/sources_P5.md.

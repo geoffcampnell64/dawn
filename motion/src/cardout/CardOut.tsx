@@ -27,10 +27,10 @@ const out = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 // the P2 card's Earth (p2a/Card.tsx), its drift written against Part time so it can run past the old cut
-type Cam = {alt?: number; pitch?: number; heading?: number; shiftX?: number; shiftY?: number; lon?: number; lat?: number; heat?: number; heatR?: number; dawn?: number; sunLon?: number};
-const CardEarth: React.FC<{t: number} & Cam> = ({t, alt = 0.62, pitch = 52, heading = 78, shiftX = 330, shiftY = 30, lon = 0, lat = 28, heat = 1, heatR = 1.45, dawn = 0, sunLon = -38}) =>
+type Cam = {alt?: number; pitch?: number; heading?: number; shiftX?: number; shiftY?: number; lon?: number; lat?: number; heat?: number; heatR?: number; dawn?: number; sunLon?: number; lights?: number};
+const CardEarth: React.FC<{t: number} & Cam> = ({t, alt = 0.62, pitch = 52, heading = 78, shiftX = 330, shiftY = 30, lon = 0, lat = 28, heat = 1, heatR = 1.45, dawn = 0, sunLon = -38, lights = 1}) =>
   <Earth lat={lat} lon={112 + 2.2 * t / 6.3 + lon} alt={alt} pitch={pitch} heading={heading} decl={0} sunLon={sunLon} dLon={0} dSun={0} grade={0}
-    dawn={dawn} lights={1} heat={heat} heatR={heatR} shiftX={shiftX} shiftY={shiftY} />;
+    dawn={dawn} lights={lights} heat={heat} heatR={heatR} shiftX={shiftX} shiftY={shiftY} />;
 
 // the card's type + Gap Ruler on Part time (HeatFrames counts from its own frame 0 = Part time 0)
 const CardType: React.FC<{o: number; scale?: number}> = ({o, scale = 1}) => <AbsoluteFill style={{opacity: o, transform: `scale(${scale})`, transformOrigin: '30% 40%'}}>
@@ -128,7 +128,7 @@ const Opt4: React.FC = () => {
   const shot = io(t, 5.75, 6.55);
   const sunK = io(t, 3.9, 4.8);                                  // as option 1: first light behind the limb, under the heat
   return <AbsoluteFill style={{background: '#000'}}>
-    {shot < 1 && <CardEarth t={t} alt={Math.exp(lerp(Math.log(0.62), Math.log(0.15), m))} pitch={lerp(52, 39, m)}
+    {shot < 1 && <CardEarth t={t} alt={Math.exp(lerp(Math.log(0.62), Math.log(0.15), m))} pitch={lerp(52, 37.5, m)} lights={1 - 0.9 * m}
       shiftX={lerp(330, 0, m)} shiftY={lerp(30, 0, m)} lon={3 * m} heat={heat} sunLon={lerp(-38, SUN_BEHIND, sunK)} dawn={1.4 * sunK} />}
     {typeO > 0 && <CardType o={typeO} scale={typeS} />}
     <AbsoluteFill style={{opacity: shot}}><Campus t={t} tIn={5.75} push0={1.03} /></AbsoluteFill>

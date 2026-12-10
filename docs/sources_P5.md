@@ -45,38 +45,4 @@ Score = rubric /14 (docs/broll_rubric.md), judged from a 3-frame strip in `gen/b
 - ISS008-E-14686 caption (NASA): "Over the past 50 years, the small coastal plain (campo), some 30 kilometers southwest of the city of Almeria, has been intensively developed…"
 
 ## Commons queue (for a later retry)
-All titles above marked "queued" (P4 and P5) are in one list; the spaced downloader (`cdl.py`, one request per 25 s, 6 passes) was left running from the session scratchpad. Anything it gets lands in the shot folders as `commons_<name>`; check for 3.5 KB HTML files (429 pages) before use.
-
-## P5 build (builder, 10 Dec 2026): what the P5 composition uses
-Processed by tools/edit/p5_media.py into motion/public/p5/ (one ffmpeg pass per clip: trim, 24 fps, 1080p, true blacks).
-| Shot | File (public/p5) | Source | Licence |
-|---|---|---|---|
-| P5-002 workers | workers.mp4 | Pixabay video 135892 (concrete slab pour, Colombia) | Pixabay Content License |
-| P5-004 port (rhyme A) | port.mp4 | Pixabay video 216315 (deepwater container terminal, aerial) | Pixabay Content License |
-| P5-005 factory cell | michoud_vac.mp4 | NASA, "MAF_20231218_CS3_LOX AftDome_VAC-Load-TL" (images.nasa.gov) | Public domain (NASA) |
-| P5-006 technicians | technicians.jpg | NASA MAF_20260812_CS6_SRTRing04 (sourcing agent, 006/) | Public domain (NASA) |
-| P5-009 house site (rhyme C) | site.mp4 | Pixabay video 44887 (LadislavBur; same build as Section C's C10, Pixabay 41826) | Pixabay Content License |
-| P5-011 office | office.mp4 | Pixabay video 50352 | Pixabay Content License |
-| P5-012 courier | courier.mp4 | Pixabay video 159457 | Pixabay Content License |
-| P5-014a steelworks | steelmill.mp4 | Pixabay video 337950 | Pixabay Content License |
-| P5-015 molten iron | furnace.jpg | Pixabay photo 647399 (zephylwer0), 1280 px web size | Pixabay Content License |
-| P5-016b cement | cement.jpg | Pixabay photo 6704176 (HansLinde), 1280 px | Pixabay Content License |
-| P5-018 units | units.jpg | Generated (Seedream 5.5, $0.03), objects only; reality brief in docs/reality_briefs_overnight.md | own |
-| P5-019 water | water.mp4 | Pixabay video 78363 | Pixabay Content License |
-| P5-021a Almería | almeria_iss.jpg | NASA ISS008 astronaut photo iss008e14686 (sourcing agent, 021/) | Public domain (NASA) |
-| P5-021b Almería hero | almeria_2023.jpg | NASA Earth Observatory PIA25791, Landsat 2023 (021/) | Public domain (NASA) |
-| P5-022a rail | rail.mp4 | Pixabay video 43043 | Pixabay Content License |
-| P5-022b shipyard | shipyard.mp4 | Pixabay video 119349 (Belfast) | Pixabay Content License |
-| P5-023a recycling | scrap.mp4 | Pixabay video 223170 | Pixabay Content License |
-| P5-024a lab | lab.mp4 | Pixabay video 262464 | Pixabay Content License |
-| P5-024b tanks | tanks.jpg | Pixabay photo 5055929 (Mrdidg), 1280 px | Pixabay Content License |
-| P5-025a cell culture | petri.mp4 | Pixabay video 262188 | Pixabay Content License |
-| P5-026 drip line | drip.jpg | Pixabay photo 2382186 (yassineexo), 1280 px | Pixabay Content License |
-| P5-027a launch | launch.mp4 | NASA "KSC ART II Cause Way Launch low angle" (images.nasa.gov) | Public domain (NASA) |
-| P5-027b Orion + Moon | orion.mp4 | NASA jsc2026m000073 Artemis II Flight Day 6 highlights, 19:10-19:15 | Public domain (NASA) |
-| P5-028 south pole | south_pole.jpg | NASA/GSFC/ASU LRO mosaic PIA13523 | Public domain (NASA) |
-| P5-030a RASSOR | rassor.mp4 | NASA KSC-20190605 RASSOR testing B-roll | Public domain (NASA) |
-| P5-030b mass driver | massdriver.jpg | Generated (Seedream 5.5, $0.03), no people | own |
-| P5-031 tug + depot | tug.jpg | Generated (Seedream 5.5, $0.03), no people | own |
-| P5-012a job fair (not yet in) | jobfair.jpg | "More Than 1,000 Applicants Attend NYC Transit Job Fair in Brooklyn" (MTA, Flickr 53525292745, Wikimedia Commons) | CC BY 2.0; download blocked by Commons rate limit tonight |
-Data and claims on screen: CEQ EIS Timelines 2020 (4.5 yr); GCP 2025 via OWID (39 Gt); worldsteel/IEA (steel 7-9 %); DEWA Hassyan ($0.365/m³); World Bank 2019 (>$1/m³); University of Almería (€0.45-0.53/m³); WHO/UNICEF JMP 2025 (2.1 bn); FAOSTAT 2022 (~80 bn land animals); NASA fact sheets (escape energies). Simulation: data/wargame_labour_by_year.csv, data/wargame_medoid_quarterly.csv.
+Every "queued" title in this file and docs/sources_P4.md (30 files) is listed in `gen/broll/commons_queue_P4P5.txt` as `dest_dir|File:Title`. Fetch originals only (thumbnails redirect to thumb.wikimedia.org, which the proxy blocks), one request every 25 s or more, and check for 3.5 KB HTML 429 pages before use. All attempts this session (about 40 over 90 minutes) returned 429.

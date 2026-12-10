@@ -3,7 +3,7 @@ import React from 'react';
 import lines from '../../../vo/P4/lines.json';
 import {PartCard} from './PartCard';
 import {Units} from './Units';
-import {Clip, Source} from './kit';
+import {Clip, Label, Push, Source, Still25} from './kit';
 import {Forecast, Route, Supergrid} from './Grid';
 import {Chips, Reversible} from './Compute';
 import {SunPeople} from './SunPeople';
@@ -21,10 +21,20 @@ export const SHOTS: Shot[] = [
   {id: '003', at: 13.25, end: 36.35, el: () => <Units />},
   // L93 "The bet is ... the carbon from the takeoff stays in the air for centuries."
   {id: '005', at: 46.7, end: 65.35, el: () => <Bet />},
+  // L95 "In this version the clean build-out comes fast, and solar leads it."
+  {id: '006', at: 65.35, end: 70.15, el: () => <><Clip src="p4/solar_dawn.mp4" push={0.04} /><Source t="Solar trackers at sunrise · Pixabay video 5858" /></>},
   // L95 "A solar panel is a factory product ... the cheapest electricity there has ever been."
   {id: '007', at: 70.15, end: 80.35, el: () => <Price />},
   // "The world's solar fleet passed three terawatts ... under a tenth of the world's electricity in 2025."
   {id: '008', at: 80.35, end: 93.4, el: () => <Capacity />},
+  // "In the simulation, once robots take over the installation, the amount built each year grows about tenfold by 2040,"
+  {id: '009', at: 93.4, end: 100.35, el: () => <><Still25 img="p4/terabase.jpg" push={0.07} drift={[0.014, 0.004]} />
+    <Label at={94.6} t="robots install solar" sub="today: early systems like this one · tenfold by 2040 in the simulation" until={100.3} />
+    <Source t="Terabase Energy's autonomous installation rover carrying a pre-assembled module string, DOE Solar Energy Technologies Office · photo Terabase (editorial use)" /></>},
+  // "and solar becomes the world's largest source of electricity, supplying nearly half of it."
+  {id: '010', at: 100.35, end: 105.6, el: () => <><Clip src="p4/solar_field.mp4" push={0.05} />
+    <Label at={100.9} t="solar: the largest source of electricity" sub="nearly half, by 2040 · simulation" until={105.55} />
+    <Source t="Solar farm · Pixabay video 152624 (MarandaP)" /></>},
   // "Hour by hour, AI forecasts weather and demand, and it balances that much sunshine against millions of loads every second."
   {id: '011', at: 105.6, end: 113.85, el: () => <Forecast />},
   // "By the mid-2030s the best batteries hold twice as much energy per kilogram ... a full shift."
@@ -35,6 +45,12 @@ export const SHOTS: Shot[] = [
   {id: '015', at: 137.35, end: 149.25, el: () => <Grid80 />},
   // "A single new line can take a decade to approve. Superintelligence goes after the slow parts ... take years."
   {id: '016', at: 149.25, end: 162.85, el: () => <Route />},
+  // "From around 2030, the giant custom-built transformers ... built from power electronics on ordinary assembly lines."
+  {id: '018', at: 168.0, end: 173.1, el: () => <><Still25 img="p4/sst_line.jpg" push={0.07} drift={[0.01, 0.003]} />
+    <Source t="Generated still (Seedream 5.5, no people) of a power-electronics assembly line, after SMA and Tesla factory photographs · illustrative" /></>},
+  // "Robots string the lines,"
+  {id: '019', at: 173.1, end: 175.9, el: () => <><Still25 img="p4/drone_stringing.jpg" push={0.06} drift={[-0.012, 0.003]} />
+    <Source t="Generated still (Seedream 5.5): a drone pulls a pilot line between towers, as line contractors already do · illustrative" /></>},
   // "... high-voltage cables over land and under the sea join national grids into continental supergrids."
   {id: '020', at: 175.9, end: 181.1, el: () => <Supergrid />},
   // L99 "By the end of 2040 there's about two thousand times as much computing power in the world as there is today."
@@ -45,6 +61,14 @@ export const SHOTS: Shot[] = [
   {id: '024', at: 208.5, end: 214.2, el: () => <Fits />},
   // "Further out, after 2040, is the reversible computer ... throw away as heat."
   {id: '025', at: 214.2, end: 224.35, el: () => <Reversible />},
+  // L101 "Fusion is the longer-term prize. Its fuel comes from seawater"
+  {id: '026', at: 224.35, end: 228.6, el: () => <><Clip src="p4/sea.mp4" push={0.04} /><Source t="The sea at sunrise · Pixabay video 21175 (ChristianBodhi)" /></>},
+  // "and lithium, and it produces no carbon and very little long-lived waste."
+  {id: '027', at: 228.6, end: 233.0, el: () => <><Push img="p4/atacama.jpg" k0={1.02} k1={1.1} />
+    <Label at={228.9} t="lithium evaporation ponds, Salar de Atacama, Chile" until={232.9} />
+    <Source t="NASA/JPL ASTER image PIA23420 (2019), public domain" /></>},
   // L101 "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics."
   {id: '030', at: 249.2, end: 257.0, el: () => <Gain />},
+  // "and in the 2040s they start feeding the grid." (+2 s tail)
+  {id: '032', at: 260.6, end: P4_END, el: () => <><Clip src="p4/lines_gold.mp4" push={0.04} /><Source t="Transmission tower at sunset · Pixabay video 53364 (Close-UpStock)" /></>},
 ];

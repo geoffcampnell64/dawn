@@ -79,3 +79,43 @@
 4. **Only objects that belong:** towers, insulators, stringing blocks, the drone, the pilot rope, open hills and a cleared right-of-way; no helicopters, no text, no logos, no glow.
 5. **Reference:** published contractor photographs of drone pilot-line stringing (e.g., State Grid Corporation of China press photos; Hydro-Québec line-robotics pages for the robot-on-the-line practice); look: low golden sun, hard shadows, grand scale, clear air.
 - Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push.
+
+## P7-016b (L143 "a telescope is set to listen for the era before the first stars formed"): a LuSEE-Night-type radio antenna on the far side of the Moon, look A
+1. **Operation and place:** LuSEE-Night (NASA and the US Department of Energy; Berkeley Lab and Brookhaven) is a low-frequency radio telescope to be set down on the lunar far side by Firefly's Blue Ghost Mission 2, shielded from Earth's radio noise, to listen for the faint signal of the cosmic "dark ages" during the lunar night.
+2. **Equipment:** a compact instrument box on a motorised turntable about a metre above the ground, with four thin 3 m antenna rods held out horizontally in a cross (two crossed dipoles), its own solar panel and a battery to survive the two-week night; it is lowered onto the regolith beside the lander.
+3. **People:** none: an uncrewed robotic mission, operated from Earth through a relay satellite.
+4. **Only objects that belong:** the antenna unit, grey regolith, rocks, small craters, a black sky; no Earth in the sky (it never rises over the far side), no astronauts, no text, no logos, no glow.
+5. **Reference:** NASA/DOE LuSEE-Night project descriptions and Firefly's Blue Ghost Mission 1 surface photographs (Mare Crisium, March 2025) for the real look of lander-era hardware on regolith under a low hard sun; Apollo surface photos for the regolith.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push. Captioned as an illustration.
+
+## P7-020 (L143 "the first probe designed for interstellar space is on its way"): an interstellar probe receding from the Sun, look A
+1. **Operation and place:** the Johns Hopkins APL "Interstellar Probe" mission concept (NASA-funded study, 2019-2021): a spacecraft launched on a fast trajectory out of the solar system to reach the interstellar medium; in this film's simulation the first such probe launches before 2040.
+2. **Equipment:** a spin-stabilised spacecraft with a large high-gain dish antenna (about 5 m) facing back toward the Sun and Earth, a hexagonal bus behind it, radioisotope power units on short struts, a long thin magnetometer boom and smaller instrument booms; no solar panels (too far from the Sun).
+3. **People:** none.
+4. **Only objects that belong:** the probe, black space, the Sun as a small hard point of light far behind, faint stars; no planets close by, no text, no logos, no lens flare, no glow.
+5. **Reference:** APL's Interstellar Probe study report figures (2021) and NASA photographs of New Horizons and Voyager hardware for the dish-forward layout and materials.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); recession and the Sun point in code. Captioned as an illustration of a concept.
+
+## P7-023 (L145 "a probe that goes there"): another world's limb with its star rising, look A
+1. **Operation and place:** an illustration of the destination: a rocky planet with oceans and clouds around another star, seen from orbit as its star rises over the limb; no real image of such a planet exists, so it is captioned as an illustration.
+2. **Equipment:** none (no spacecraft in frame).
+3. **People:** none.
+4. **Only objects that belong:** the planet's curved limb, a thin atmosphere band, cloud decks and a dark ocean, the star rising as a small hard disc, black space; no rings, no moons crowding the frame, no text, no glow or flare.
+5. **Reference:** NASA ISS photographs of Earth's limb at orbital sunrise (e.g. iss061e123823, the film's own title plate), so the composition rhymes with the title; the planet's colours kept distinct from Earth (different cloud pattern, a slightly warmer star).
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push. Captioned as an illustration.
+
+## P4-004 (L93 "The fastest way to power a data centre today is to burn natural gas beside it"): gas turbines beside a data-centre campus, look E
+1. **Operation and place:** on-site gas generation for AI data centres, as at xAI's Colossus in Memphis, Tennessee (trailer-mounted gas turbines beside the hall, 2024-25) and the Stargate campus at Abilene, Texas (on-site gas plant).
+2. **Equipment:** a row of packaged aeroderivative gas turbine units (each a long steel enclosure with an exhaust stack and air-intake filter house), step-up transformers, a gas pipeline header and a fenced switchyard, beside long low windowless data-hall buildings with rooftop chillers.
+3. **People:** none in frame; in reality a few operators in hi-vis and hard hats work the switchyard and turbine controls, inside fenced zones.
+4. **Only objects that belong:** turbines, stacks, transformers, pipework, switchyard, data halls, chillers, perimeter fence, flat Texas scrubland; no smoke plumes, no text, no logos, no glow.
+5. **Reference:** SELC and press aerial photographs of xAI Colossus (Memphis) with its turbines; Crusoe/OpenAI Stargate Abilene construction aerials; look: golden-hour low sun, long shadows, grand scale, clear air.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push. Real Commons CCGT photos are queued (rate-limited); if one arrives it replaces this.
+
+## P4-012 (L95 "Cheap sodium batteries ... carry the power through the night"): a grid battery yard at dusk, look A/E
+1. **Operation and place:** grid-scale battery energy storage beside a solar farm, charging by day and discharging after sunset, as at Moss Landing (California) or the Edwards & Sanborn solar-plus-storage site (Mojave, California).
+2. **Equipment:** long straight rows of identical white 20-foot battery enclosures (containerised battery racks) on concrete pads with HVAC units on their ends, inverter/transformer skids between rows, cable trays, a substation at the end of the yard; solar trackers beyond.
+3. **People:** none in frame; in reality technicians in hi-vis inspect from the gravel aisles; access is fenced.
+4. **Only objects that belong:** enclosures, skids, cable trays, gravel aisles, a fence, the substation, solar rows; no text, no logos, no glow beyond small status lights.
+5. **Reference:** published aerials of Edwards & Sanborn and Moss Landing (Vistra) battery yards; look: dusk, warm last light on the enclosure tops, deep blue sky, sharp detail.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push.

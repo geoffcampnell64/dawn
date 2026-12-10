@@ -266,15 +266,17 @@ const pose = (rig: Rig, u: number) => {
     Q.setFromUnitVectors(YV, D3); M4.compose(P3.set(41 * Math.cos(a), 41 * Math.sin(a), 13), Q, S1); rig.rollers.setMatrixAt(i, M4);
   }
   rig.rollers.instanceMatrix.needsUpdate = true;
+  // the cell is brought in from the left along its own axis and settles on "batteries"
+  rig.cell.position.x = CELL_AT[0] - 300 * (1 - ease((u - 0.75) / 1.0));
   // camera: long lens, from the rear three-quarter; eases back and drifts a few degrees as the stack opens
-  const x = ease(u / 2.3), az = (58 + 4 * (u / 3.3)) * D2R, el = 17 * D2R, dist = 560 + 230 * x;
+  const x = ease(u / 2.3), az = (58 + 4 * (u / 3.3)) * D2R, el = 17 * D2R, dist = 560 + 170 * x;
   const tx = 45 + 50 * x;                                          // look-at slides to the middle of the opened stack (world x = axial mm)
   const cam = rig.camera;
   cam.position.set(tx + dist * Math.cos(el) * Math.cos(az), dist * Math.sin(el), dist * Math.cos(el) * Math.sin(az));
   cam.lookAt(tx, 0, 0); cam.updateMatrixWorld();
 };
 
-const CELL_AT: [number, number, number] = [-25, -80, 80];
+const CELL_AT: [number, number, number] = [-22, -70, 70];
 const SUB = 4, SHUTTER = 0.5;                                       // motion blur: 4 sub-frames over half a frame
 
 export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
