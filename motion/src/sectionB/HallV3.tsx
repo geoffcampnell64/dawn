@@ -77,7 +77,6 @@ const HALLS: {dx: number; dz: number; fw: number; lt: number; t: number}[] = (()
   return a.sort((p, q) => p.t - q.t);
 })();
 const NH = HALLS.length;
-const NEARH = HALLS.map((hl, h) => (h > 0 && hl.fw <= 6.5 ? h : -1)).filter((h) => h > 0);
 const hallC = (h: number): V => [H0C[0] + HALLS[h].dx, PH, H0C[2] + HALLS[h].dz];
 // each pod's next hop toward its hall's centre pod (relays)
 const podC = (p: number): V => [(POD_FULL[p][0] + POD_FULL[p][2]) / 2, PH, (POD_FULL[p][1] + POD_FULL[p][3]) / 2];
@@ -105,7 +104,7 @@ const GATE: V = [HL.x1 - 9, 1.5, HL.z1];                 // the gate in hall 0's
 const T0 = add(C0, mul(R0[2], 40));
 const ROLL0 = (() => { const L = lookAt(C0, T0, 0); return Math.atan2(dot(R0[0], L[1]), dot(R0[0], L[0])); })();
 const ZOOM = 0.012;
-const C1 = add(add(H0C, mul(FWD, -250)), add(mul(UP, 290), mul(LAT, 10))), T1 = add(H0C, add(mul(FWD, 70), mul(LAT, 10)));
+const C1 = add(add(H0C, mul(FWD, -230)), add(mul(UP, 250), mul(LAT, 10))), T1 = add(H0C, add(mul(FWD, 110), mul(LAT, 10)));
 const TR0 = U.that, TR1 = U.that + 2.4;
 const camAt = (u: number): Cam => {
   const zs = 1 + ZOOM * Math.min(u, RISE0), k = smooth((u - RISE0) / (RISE1 - RISE0));
@@ -190,7 +189,7 @@ const HUBPATH = (() => {
   return HUBS.map((_, i) => { const p = [i]; while (p[p.length - 1] !== GW) p.push(par[p[p.length - 1]]); return p; });
 })();
 
-const fadeZ = (q: number) => Math.max(0, Math.min(1, 1.3 - q / 1250)) ** 1.25;
+const fadeZ = (q: number) => Math.max(0, Math.min(1, 1.35 - q / 1300)) ** 1.15;
 
 // a polyline sampler: points + cumulative length
 type PL = {P: [number, number][]; c: number[]; L: number};
@@ -320,7 +319,7 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       const bd = a < 0.4 ? 0 : a < 0.8 ? 1 : 2, P = bands[ink[i]][bd], b = bloomOf(i);
       if (b <= 0) { if (u >= born[i] - 0.3) P.rect(X[i] - 1, Y[i] - 1, 2, 2); continue; }
       if (s >= 28) { near.push(i); continue; }
-      const wd = Math.min(4.5, Math.max(1.4, s * 0.3)) * (0.4 + 0.6 * b);
+      const wd = Math.min(4.5, Math.max(1.8, s * 0.3)) * (0.4 + 0.6 * b);
       P.rect(X[i] - wd / 2, Y[i] - wd / 2, wd, wd);
       if (s >= 9) {
         const ep = Math.floor((u + off[i]) / 0.7), te = (u + off[i]) - ep * 0.7, k = snap(te / (4 / FPS));
@@ -331,12 +330,12 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
         }
       }
     }
-    INKS.forEach((c, pc) => { ctx.fillStyle = c; [0.3, 0.6, 0.95].forEach((al, bd) => { ctx.globalAlpha = al; ctx.fill(bands[pc][bd]); }); });
+    INKS.forEach((c, pc) => { ctx.fillStyle = c; [0.42, 0.68, 0.95].forEach((al, bd) => { ctx.globalAlpha = al; ctx.fill(bands[pc][bd]); }); });
     ctx.globalAlpha = 1;
     for (const i of near) drawMind(ctx, tpl[i % tpl.length], 5 + u + off[i], X[i], Y[i], Math.min(80, pitchOf(i) * 0.75) * (0.15 + 0.85 * bloomOf(i)));
     // from "works inside the labs" the field calms (still alive), so the streams and the model lead
     const calm = smooth((u - U.works + 0.3) / 1.0);
-    if (calm > 0) { ctx.globalAlpha = 0.45 * calm; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    if (calm > 0) { ctx.globalAlpha = 0.3 * calm; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
 
     // ---- relays inside each hall, pod to pod toward its centre (always alive) ----
     const siteIn = (h: number, p: number, salt: number) => {
@@ -371,25 +370,22 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
     //      it streams to the gate instead ----
     const MP = proj(cam, MC), GP = proj(cam, GATE);
     if (u >= U.works - 0.2) {
-      const NSTR = 26;
+      // each stream: an arc from a hall's centre pod up into the model (3D quadratic, apex above the midpoint); a bright head runs
+      // along it over a faint trail. After "That changes" the arcs thin out and land on the gate instead.
+      const NSTR = 44;
       for (let q = 0; q < NSTR; q++) {
-        const cyc = 1.3, ph = hash(q, 41) * cyc, rep = Math.floor((u - U.works + ph) / cyc), te = (u - U.works + ph) - rep * cyc;
-        const cand = NEARH[Math.floor(hash(q * 17 + 3, rep) * NEARH.length)], hl = HALLS[cand];
-        if (u < hl.t + 0.3 || (u - te >= U.that && q % 3)) continue;
-        let i = Math.round(hl.dx / SPACE), j = Math.round(-hl.dz / SPACE);
-        const pts: V[] = [hallC(cand)];
-        while (i || j) { if (Math.abs(i) >= Math.abs(j) && i) i -= Math.sign(i); else j -= Math.sign(j); pts.push([H0C[0] + i * SPACE, PH, H0C[2] - j * SPACE]); }
-        const toGate = u - te >= U.that;
-        if (toGate) pts.push(GATE); else pts.push(MC);
-        const S = pts.map((p) => proj(cam, p)); if (S.some((p) => !p)) continue;
-        const shown = Math.min(S.length - 1, te / 0.09), fh = Math.floor(shown), fr = snap(shown - fh), life = 1 - smooth((te - (S.length - 1) * 0.09 - 0.15) / 0.3);
-        if (life <= 0) continue;
-        ctx.globalAlpha = life * (toGate ? 0.9 : 1) * (u < U.works ? 0 : 1); ctx.strokeStyle = INKS[1 + ((q + rep) % (INKS.length - 1))]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.moveTo(S[0]![0], S[0]![1]);
-        for (let k = 1; k <= fh; k++) ctx.lineTo(S[k]![0], S[k]![1]);
-        if (fh < S.length - 1) ctx.lineTo(S[fh]![0] + (S[fh + 1]![0] - S[fh]![0]) * fr, S[fh]![1] + (S[fh + 1]![1] - S[fh]![1]) * fr);
-        ctx.stroke();
-        for (let k = 0; k <= Math.min(fh, S.length - 2); k++) ctx.fillRect(S[k]![0] - 2.5, S[k]![1] - 2.5, 5, 5);
+        const cyc = 1.1 + 0.4 * hash(q, 5), ph = hash(q, 41) * cyc, rep = Math.floor((u - U.works + ph) / cyc), te = (u - U.works + ph) - rep * cyc;
+        const start = u - te, toGate = start >= U.that; if (start < U.works - 0.05 || (toGate && q % 4)) continue;
+        const cand = 1 + Math.floor(hash(q * 17 + 3, rep) * (NH - 1)), hl = HALLS[cand]; if (start < hl.t + 0.3) continue;
+        const A = hallC(cand), B = toGate ? GATE : MC, M = add(lerp(A, B, 0.5), [0, (toGate ? 30 : 60) + 0.12 * Math.hypot(A[0] - B[0], A[2] - B[2]), 0]);
+        const S: [number, number][] = []; let ok = true;
+        for (let k = 0; k <= 20; k++) { const t = k / 20, p = add(add(mul(A, (1 - t) ** 2), mul(M, 2 * (1 - t) * t)), mul(B, t * t)), P = proj(cam, p); if (!P) { ok = false; break; } S.push([P[0], P[1]]); }
+        if (!ok) continue;
+        const path = pl(S), dur = 0.75, hd = smooth(te / dur) * path.L, life = 1 - smooth((te - dur) / 0.25); if (life <= 0) continue;
+        const fz = fadeZ(proj(cam, A)![2]), col = INKS[1 + ((q + rep) % (INKS.length - 1))];
+        ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.globalAlpha = 0.22 * life * Math.max(0.35, fz); ctx.beginPath(); strokePart(ctx, path, 0, hd); ctx.stroke();
+        ctx.lineWidth = 2.4; ctx.globalAlpha = life * Math.max(0.5, fz); ctx.beginPath(); strokePart(ctx, path, Math.max(0, hd - 0.12 * path.L), hd); ctx.stroke();
+        const h0 = at(path, 0); ctx.fillStyle = col; ctx.fillRect(h0[0] - 2.5, h0[1] - 2.5, 5, 5);
       }
       ctx.globalAlpha = 1;
     }
