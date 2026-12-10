@@ -32,3 +32,7 @@
 | Real-ESRGAN realesr-animevideov3 (video model) | 1 frame, 720p to 2× | **10.4 s per frame**. Trained on animation, so check the look on real footage before use. |
 
 - **Verdict:** RIFE is practical locally, about 40 min for a 1,000-frame clip. Real-ESRGAN x4plus is not. For upscaling, use animevideov3 at 2× after a look test, or keep fal SeedVR for the few clips that matter.
+
+## Step 3 result
+COIN-TURN master: 336/336 frames, 32 samples, 75% res (1440x810, scaled to 1920x1080 on encode), ~50 s/frame. COIN-TURN_v01.mp4 3.9 MB, COIN-TURN_v01_alpha.webm 6.0 MB.
+Step 4 full-size cube stills + S2 benchmark: NOT done (usage limit reached). Small 960x540 tests only.
