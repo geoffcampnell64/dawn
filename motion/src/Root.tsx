@@ -43,6 +43,7 @@ import {P3A, P3A_FRAMES} from './p3a/P3A';
 
 import {P2A, P2A_FRAMES} from './p2a/P2A';
 import {P3B, P3B_FRAMES} from './p3b/P3B';
+import {P2B, P2B_FRAMES} from './p2b/P2B';
 
 export const Root: React.FC = () => (
   <>
@@ -120,5 +121,6 @@ export const Root: React.FC = () => (
     <Composition id="P2A" component={P2A} durationInFrames={P2A_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="P3B" component={P3B} durationInFrames={P3B_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="P3A" component={P3A} durationInFrames={P3A_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="P2B" component={P2B} durationInFrames={P2B_FRAMES} fps={FPS} width={W} height={H} />
   </>
 );

@@ -11,7 +11,7 @@ import {Clip, Source, fade, snap} from './kit';
 // pupae in the 1920 x 1080 frame (from the footage), and the class the overlay gives each
 const P = [
   {x: 160, y: 255, w: 400, h: 345, m: false}, {x: 640, y: 255, w: 270, h: 300, m: true}, {x: 1060, y: 280, w: 370, h: 285, m: false},
-  {x: 1450, y: 300, w: 350, h: 290, m: true}, {x: 0, y: 240, w: 150, h: 300, m: true},
+  {x: 1450, y: 300, w: 350, h: 290, m: true}, {x: 0, y: 240, w: 150, h: 260, m: true},
 ];
 export const Sorting: React.FC<{at: number}> = ({at}) => {
   const s = useCurrentFrame() / FPS + at;
@@ -26,7 +26,7 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
         const out = p.m ? 0 : fade(s, 17.9, 18.4), keep = p.m ? fade(s, 18.1, 18.3) : 0;
         const ink = p.m ? INKS[1] : INKS[2], jx = Math.sin(s * 1.3 + i) * 3, jy = Math.cos(s * 1.1 + i * 2) * 3;   // the boxes track the drifting pupae
         if (on <= 0) return null;
-        const x = p.x + jx + (1 - on) * p.w * 0.08, y = p.y + jy + (1 - on) * p.h * 0.08, w = p.w * (1 - (1 - on) * 0.16), h = p.h * (1 - (1 - on) * 0.16), c = 26;
+        const x = p.x + jx + (1 - on) * p.w * 0.08, y = p.y + jy + (1 - on) * p.h * 0.08, w = p.w * (1 - (1 - on) * 0.16), h = p.h * (1 - (1 - on) * 0.16), c = 40;
         return <g key={i} opacity={1 - out * 0.85}>
           <path d={`M${x},${y + c} V${y} H${x + c} M${x + w - c},${y} H${x + w} V${y + c} M${x + w},${y + h - c} V${y + h} H${x + w - c} M${x + c},${y + h} H${x} V${y + h - c}`}
             fill="none" stroke={ink} strokeWidth={keep ? 4 : 2.5} />

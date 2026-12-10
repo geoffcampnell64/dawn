@@ -24,9 +24,17 @@ NASA_iss030e148260.jpg | NASA, Robonaut 2 humanoid holds an air-velocity meter i
 P3A-010_76395.mp4 | Pixabay video 76395 by lumosajans | Pixabay Content License | https://pixabay.com/videos/id-76395/ | 3840x2160 13s
 P3A-010_88223.mp4 | Pixabay video 88223 by Digital_Expert | Pixabay Content License | https://pixabay.com/videos/id-88223/ | 3840x2160 20s
 P3A-015_17794.mp4 | Pixabay video 17794 by ChristianZ001 | Pixabay Content License | https://pixabay.com/videos/id-17794/ | 1920x1080 8s
-L3_line_271463.mp4 | Pixabay video 271463 by EqualStock | Pixabay Content License | https://pixabay.com/videos/id-271463/ | 3840x2160 16s
-L3_teacher_106705.mp4 | Pixabay video 106705 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-106705/ | 1920x1080 21s
 P3B-clinic_143379.mp4 | Pixabay video 143379 by Amorn_mimi | Pixabay Content License | https://pixabay.com/videos/id-143379/ | 2560x1440 34s
 P3B-elderly_6096.mp4 | Pixabay video 6096 by 3593622 | Pixabay Content License | https://pixabay.com/videos/id-6096/ | 1920x1080 29s
 P2A-sub2_16707.mp4 | Pixabay video 16707 by RoyBuri | Pixabay Content License | https://pixabay.com/videos/id-16707/ | 3840x2160 12s
 P2A-lab_76395.mp4 | Pixabay video 76395 by lumosajans | Pixabay Content License | https://pixabay.com/videos/id-76395/ | 3840x2160 13s
+COMMONS_SAFFiR.ogv | U.S. Navy (Office of Naval Research), 'Shipboard Autonomous Firefighting Robot - SAFFiR' | public domain | https://commons.wikimedia.org/wiki/File:Shipboard_Autonomous_Firefighting_Robot_-_SAFFiR.ogv
+BC_121849.mp4 | Pixabay video 121849 by Ambient_Nature_Atmosphere | Pixabay Content License | https://pixabay.com/videos/id-121849/ | 3840x2160 15s
+P2/033c/P2_033c_px208788.mp4 | Pixabay video 208788 by Ian5152 | Pixabay Content License | https://pixabay.com/videos/id-208788/ | 3840x2160 20s
+P2/022/P2_022_px29413.mp4 | Pixabay video 29413 by adege | Pixabay Content License | https://pixabay.com/videos/id-29413/ | 3840x2160 6s
+P2/044/P2_044_px100339.mp4 | Pixabay video 100339 by YuriiKarpenko | Pixabay Content License | https://pixabay.com/videos/id-100339/ | 2560x1440 14s
+P2/010b/P2_010b_px37359.mp4 | Pixabay video 37359 by MasterProdigy | Pixabay Content License | https://pixabay.com/videos/id-37359/ | 3840x2160 8s
+P2/033a/P2_033a_px377880.mp4 | Pixabay video 377880 by mignic | Pixabay Content License | https://pixabay.com/videos/id-377880/ | 1920x1080 31s
+COMMONS_SAFFiR_1080p.webm | U.S. Navy / Office of Naval Research, 'Shipboard Autonomous Firefighting Robot - SAFFiR' (2015), Commons 1080p transcode | public domain | https://commons.wikimedia.org/wiki/File:Shipboard_Autonomous_Firefighting_Robot_-_SAFFiR.ogv
+L3_teacher_106705.mp4 | Pixabay video 106705 by AlexKopeykin (teacher with her class, primary classroom) | Pixabay Content License | https://pixabay.com/videos/id-106705/ | 1920x1080 21s | used in Section A L3 v2 (a01v2_teacher, 4.0-7.4 s)
+L3_line_271463.mp4 | Pixabay video 271463 by EqualStock (textile line worker at her machine, India) | Pixabay Content License | https://pixabay.com/videos/id-271463/ | 3840x2160 16s | used in Section A L3 v2 (a01v2_line, 2.0-4.7 s)

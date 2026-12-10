@@ -29,8 +29,8 @@ const FONT = `${F_NARRATOR}, "Noto Sans Devanagari", "Nirmala UI", "FreeSans", s
 
 export const Night: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = f / FPS + at, u = easeInOut(f / Math.max(1, durationInFrames - 1));
-  const k = 0.78 + 0.16 * u;                                               // 2560-wide still shown at 1920: push from 1.04x toward the phone
-  const ox = 1560, oy = 900;                                                // push origin: the phone
+  const k = 1.02 + 0.55 * u;                                                // 2560-wide still shown at 1920: push from 1.04x toward the phone
+  const ox = 1530, oy = 905;                                                // push origin: the phone
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <div style={{position: 'absolute', left: 0, top: 0, width: 2560, height: 1440, transformOrigin: `${ox}px ${oy}px`,
       transform: `translate(${960 - ox}px, ${540 - oy}px) scale(${k})`}}>

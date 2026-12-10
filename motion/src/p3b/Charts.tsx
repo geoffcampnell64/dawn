@@ -136,7 +136,7 @@ export const LifeExp: React.FC<{at: number}> = ({at}) => {
     <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 10} y2={P.b} stroke={K.white} strokeWidth={1} strokeDasharray="3 6" opacity={0.7} />
     <Tag x={xp(TODAY) - 12} y={P.t - 22} t="Dec 2026 · today" size={20} anchor="end" mono />
     <g clipPath="url(#lec)"><path d={md} fill="none" stroke={EMBER} strokeWidth={3.5} /></g>
-    {mEnd > 2022 && <Tag x={xp(2023) - 14} y={yp(73.2) + 44} t="73 years" size={28} anchor="end" />}
+    {mEnd > 2022 && <Tag x={xp(2023) + 16} y={yp(73.17) + 46} t="73 years · 2023" size={26} />}
     {/* forecast band: +3 to +4 years over today by 2040 */}
     {f > 0 && <path d={`M${xp(TODAY)},${yp(now)} L${xp(fx)},${yp(now + 4 * (fx - TODAY) / (2041 - TODAY))} L${xp(fx)},${yp(now + 3 * (fx - TODAY) / (2041 - TODAY))} Z`} fill="rgba(228,108,38,0.28)" stroke={EMBER} strokeWidth={2} strokeDasharray="10 7" />}
     {f > 0.9 && <><Tag x={xe + 60} y={yp(now + 3.5) + 4} t="3 to 4 years more" size={36} /><Tag x={xe + 60} y={yp(now + 3.5) + 36} t="this film's forecast, 2040" size={20} c={K.mist} mono /></>}

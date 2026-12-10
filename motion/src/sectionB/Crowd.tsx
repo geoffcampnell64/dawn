@@ -24,7 +24,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const T = useT(t0), u = T - t0;
   const cCrowd = cue('L27', 'crowd'), cOnce = cue('L27', 'Once'), cThink = cue('L27', 'think'), cWorth = cue('L27', 'worth');
   const cSkip = cue('L27', 'skip'), cDec = cue('L27', 'decades'), cEvery = cue('L27', 'Every'), cMil = cue('L27', 'millions'), cOne = cue('L27', 'one', 2), cOneEnd = cue('L27', 'problem', 1, true);
-  const white = useMemo(() => Array.from({length: COLS * ROWS}, (_, i) => { const m = buildMind(7000 + i * 13, 110, 150, 40, true); m.col.fill(0); return m; }), []);
+  const white = useMemo(() => Array.from({length: COLS * ROWS}, (_, i) => { const m = buildMind(7000 + i * 13, i === STAR ? 520 : 110, i === STAR ? 900 : 150, 40, true); m.col.fill(0); return m; }), []);
   const big = useMemo(() => buildMind(20261227, 1100, 2000, 40, true), []);
   const specks = useMemo(() => { const r = rng(88), a: number[][] = []; for (let i = 0; i < 4200; i++) { const ang = r() * 6.283, d = 520 + Math.pow(r(), 0.6) * 3600; a.push([TGT.x + Math.cos(ang) * d * 1.25, TGT.y + Math.sin(ang) * d * 0.8, Math.floor(r() * INKS.length), r()]); } return a; }, []);
   const grow = snap((T - cThink) / 0.35);                       // the one mind steps out and grows
@@ -33,13 +33,16 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const copies = lin(T, cEvery, cEvery + 4 / 24);
   const pull = smooth(lin(T, cMil - 0.1, cOne));                // pull back to the speck field
   const zoomIn = smooth(lin(T, t0, cCrowd));                   // opening: from inside one mind out to the crowd
+  const layer = useMemo(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }, []);
+  const layer2 = useMemo(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }, []);
   const canvas = useCanvas((ctx) => {
     // camera: k (scale) about a focus point
     const [sx, sy] = gpos(STAR);
     let k = 1, fx = W / 2, fy = H / 2;
-    if (T < cCrowd) { k = 7 - 6 * zoomIn; fx = sx + (W / 2 - sx) * zoomIn; fy = sy + (H / 2 - sy) * zoomIn; }
+    if (T < cCrowd) { k = 6 - 5 * zoomIn; fx = sx + (W / 2 - sx) * zoomIn; fy = sy + (H / 2 - sy) * zoomIn; }
     if (pull > 0) { k = 1 - 0.8 * pull; fx = W / 2 + (TGT.x - W / 2) * pull * 0.6; fy = H / 2; }
     ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-fx, -fy);
+    const dm = (c2: CanvasRenderingContext2D, m: ReturnType<typeof buildMind>, s: number, x: number, y: number, R: number) => { c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0); drawMind(c2, m, s, W / 2 + (x - fx) * k, H / 2 + (y - fy) * k, R * k); c2.restore(); };
     const crowdA = T < cEvery ? 1 : 1 - 0.7 * smooth(lin(T, cEvery, cEvery + 1));
     // ---- the speck field (thousands of copies), revealed by the pull-back ----
     if (pull > 0) {
@@ -50,10 +53,10 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       }
       // every relay converges on the target, arrivals synchronised on "one problem"
       const arrive = cOneEnd - 0.15, V = 2600;
-      for (let i = 0; i < specks.length; i += 18) {
+      for (let i = 0; i < specks.length; i += 30) {
         const [x, y, c] = specks[i], Ld = Math.hypot(TGT.x - x, TGT.y - y), st = arrive - Ld / V; if (T < st) continue;
         const f = Math.min(1, (T - st) * V / Ld);
-        ctx.globalAlpha = 0.85; ctx.strokeStyle = INKS[c]; ctx.lineWidth = 2.2 / Math.max(0.3, k);
+        ctx.globalAlpha = 0.6; ctx.strokeStyle = INKS[c]; ctx.lineWidth = 1.6 / Math.max(0.3, k);
         ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (TGT.x - x) * f, y + (TGT.y - y) * f); ctx.stroke();
       }
       ctx.globalAlpha = 1;
@@ -74,17 +77,20 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     }
     ctx.globalAlpha = 1;
     // ---- the crowd (one ink) ----
+    const lc = layer.getContext('2d')!; lc.globalCompositeOperation = 'source-over'; lc.clearRect(0, 0, W, H);
     for (let i = 0; i < COLS * ROWS; i++) {
       if (i === STAR && grow > 0) continue;
-      const [x, y] = gpos(i); ctx.globalAlpha = crowdA; drawMind(ctx, white[i], 3.5 + u + hash(i, 3) * 0.6, x, y, 36);
+      const [x, y] = gpos(i); dm(lc, white[i], 3.5 + u + hash(i, 3) * 0.6, x, y, 36);
     }
+    lc.globalCompositeOperation = 'source-in'; lc.fillStyle = '#F4F4F0'; lc.fillRect(0, 0, W, H);     // one ink: white
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = crowdA; ctx.drawImage(layer, 0, 0); ctx.restore();
     ctx.globalAlpha = 1;
     // ---- the one mind: white and small in the crowd, then out, 5x, all inks, faster ----
     const sBig = grow > 0 ? 3.5 + (cThink - t0) + (T - cThink) * 1.7 : 3.5 + u;
-    if (grow <= 0) { const [x, y] = gpos(STAR); drawMind(ctx, white[STAR], 3.5 + u, x, y, 36); }
+    if (grow <= 0) { const [x, y] = gpos(STAR); const l2 = layer2.getContext('2d')!; l2.globalCompositeOperation = 'source-over'; l2.clearRect(0, 0, W, H); dm(l2, white[STAR], 3.5 + u, x, y, 36); l2.globalCompositeOperation = 'source-in'; l2.fillStyle = '#F4F4F0'; l2.fillRect(0, 0, W, H); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer2, 0, 0); ctx.restore(); }
     else {
       const [x0, y0] = gpos(STAR), x = x0 + (BIG.x - x0) * grow, y = y0 + (BIG.y - y0) * grow;
-      drawMind(ctx, big, sBig, x, y, 36 + (180 - 36) * grow);
+      dm(ctx, big, sBig, x, y, 36 + (180 - 36) * grow);
       // the solved path: one epoch, bold, held
       if (worth) {
         const f = snap((T - cWorth) / 0.5); ctx.strokeStyle = INKS[2]; ctx.fillStyle = INKS[2]; ctx.lineWidth = 6;
@@ -95,7 +101,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       }
       // copies: the same seed and the same clock, so they find the parent's paths in the same epoch (inherit)
       const nC = copies > 0 ? COPIES.length : copy1 > 0 ? 1 : 0;
-      for (let c = 0; c < nC; c++) { const a = c === 0 ? copy1 : copies; drawMind(ctx, big, sBig, COPIES[c][0], COPIES[c][1], 105 * a); }
+      for (let c = 0; c < nC; c++) { const a = c === 0 ? copy1 : copies; dm(ctx, big, sBig, COPIES[c][0], COPIES[c][1], 105 * a); }
     }
     // ---- the target ----
     if (T >= cOnce) { const a = snap((T - cOnce) / 0.3); ctx.globalAlpha = a; ctx.strokeStyle = '#F5E6DE'; ctx.lineWidth = 2 / Math.max(0.3, k); ctx.strokeRect(TGT.x - TGT.s / 2, TGT.y - TGT.s / 2, TGT.s, TGT.s);
@@ -105,7 +111,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     if (T >= cSkip) { const w = 760 * smooth(lin(T, cDec, cDec + 7)); drawEmber(ctx, GX0, 900, w, 26, 1 - pull); }
   }, [T]);
   const labA = (t: number, d = 0.35) => snap((T - t) / d);
-  const hide = 1 - pull;
+  const hide = 1 - snap(pull / 0.12);
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Svg>

@@ -96,7 +96,7 @@ export const Team: React.FC<{at: number}> = ({at}) => {
       const t = TITLES[(i * 7 + Math.floor((s - 78.4) * 1.3 + row)) % TITLES.length];
       const x = ((s - 78.4) * sp * (0.8 + hash(i, 1) * 0.5) + hash(i, 2) * 300) % 700;
       return <div key={i} style={{position: 'absolute', top: y, left: left ? -420 + x : undefined, right: left ? undefined : -420 + x, whiteSpace: 'nowrap',
-        fontFamily: F_MACHINE, fontSize: 17, color: PAPER, opacity: lit * (0.35 + hash(i, 3) * 0.35)}}>{t}</div>;
+        fontFamily: F_MACHINE, fontSize: 17, color: PAPER, opacity: lit * (0.2 + hash(i, 3) * 0.25)}}>{t}</div>;
     })}
     <Cap t="Machine specialists in the minds' inks, the person in ember · titles of real published papers" />
   </AbsoluteFill>;

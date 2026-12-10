@@ -66,7 +66,8 @@ export const PaperLattice: React.FC<{at: number}> = ({at}) => <Table at={at}
 // 3. The industry statement (2 Dec): the nine names on "major tech companies", "We strongly support the" on "backing".
 // Boxes: pdftotext -bbox for the PDF (points x 1800/612); the web pages' own DOM rects (CDP getClientRects, 2x).
 const GW = 900, GK = GW / PW, GX0 = 0, GY0 = 0;
-const LW = 820, LK = LW / PW, LX = 1040, LY = 60, RW = 820, RK = RW / PW, RX = 1960, RY = 120;
+const NW = 860, NK = NW / PW, NX = 990, NY = 70;
+const LW = 820, LK = LW / PW, LX = 1950, LY = 60, RW = 820, RK = RW / PW, RX = 2870, RY = 120;
 export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at}
   pages={[
     {src: 'p2a/paper_wh_dec2_p2.png', ph: L, x: GX0 + 60, y: GY0 + 120, w: GW, rot: 3},
@@ -76,7 +77,11 @@ export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at}
       {x: 212, y: 147, w: 749, h: 39, t: 123.17, d: 0.7},                 // OFFICE OF THE NATIONAL CYBER DIRECTOR
       {x: 212, y: 241, w: 1027, h: 39, t: 125.01, d: 0.9},                // CYBERSECURITY AND INFRASTRUCTURE SECURITY AGENCY
       {x: 747, y: 1871, w: 817, h: 39, t: 127.97, d: 0.9}, {x: 212, y: 1918, w: 194, h: 39, t: 128.87, d: 0.35},   // do not present an immediate and widespread threat …
-      {x: 1086, y: 1965, w: 469, h: 39, t: 134.37, d: 0.5}, {x: 212, y: 2012, w: 904, h: 39, t: 134.87, d: 0.8}]},  // to work together to expeditiously upgrade our digital infrastructure …
+    ]},
+    // NSA press release, 2 Dec (nsa.gov, captured by the sourcing pass): "NSA advises National Security Systems (NSS) owners,
+    // operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC)." from "operators"
+    {src: 'p2a/paper_nsa_dec2.png', ph: 1707, x: NX, y: NY, w: NW, rot: 1.2, hl: [
+      {x: 349, y: 566, w: 1314, h: 33, t: 131.57, d: 2.7}, {x: 90, y: 607, w: 577, h: 33, t: 134.37, d: 0.7}]},
     {src: 'p2a/paper_labs_dec5.png', ph: 2900, x: LX, y: LY, w: LW, rot: -1.5, hl: [
       {x: 364, y: 1026, w: 330, h: 40, t: 139.73, d: 0.6},                // "Anthropic and OpenAI"
       {x: 1174, y: 2535, w: 129, h: 40, t: 141.41, d: 0.25}, {x: 364, y: 2585, w: 512, h: 40, t: 141.66, d: 0.6}]},   // We have restricted access to these findings
@@ -84,11 +89,13 @@ export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at}
       {x: 710, y: 976, w: 581, h: 40, t: 143.41, d: 0.5}, {x: 364, y: 1026, w: 678, h: 40, t: 143.9, d: 0.55},       // the nine companies
       {x: 364, y: 1116, w: 367, h: 40, t: 146.25, d: 0.45}]}]}                                                       // We strongly support the
   cam={[{t: 121.3, x: GX0 + 450, y: GY0 + 175, k: 1.62}, {t: 125.9, x: GX0 + 455, y: GY0 + 185, k: 1.66},
-    {t: 127.6, x: GX0 + 455, y: GY0 + 960, k: 1.6}, {t: 135.9, x: GX0 + 460, y: GY0 + 990, k: 1.66},
+    {t: 127.6, x: GX0 + 455, y: GY0 + 960, k: 1.6}, {t: 130.0, x: GX0 + 458, y: GY0 + 975, k: 1.63},
+    {t: 131.3, x: NX + 430, y: NY + 560 * NK, k: 1.55}, {t: 136.0, x: NX + 435, y: NY + 575 * NK, k: 1.6},
     {t: 138.0, x: LX + 400, y: LY + 1026 * LK, k: 1.55}, {t: 139.9, x: LX + 405, y: LY + 1026 * LK + 10, k: 1.58},
     {t: 141.0, x: LX + 410, y: LY + 2560 * LK - 60, k: 1.5}, {t: 142.6, x: LX + 420, y: LY + 2560 * LK - 70, k: 1.52},
     {t: 143.3, x: RX + 420, y: RY + 1040 * RK + 20, k: 1.5}, {t: 147.4, x: RX + 420, y: RY + 1070 * RK + 20, k: 1.6}]}
-  caps={[{t0: 121.5, t1: 136.6, s: 'Joint statement by ONCD, NSA and CISA, 2 Dec 2026 (whitehouse.gov) · the NSA\'s separate advisory to national-security-system operators is not shown'},
+  caps={[{t0: 121.5, t1: 130.4, s: 'Joint statement by ONCD, NSA and CISA, 2 Dec 2026 (whitehouse.gov)'},
+    {t0: 131.0, t1: 136.6, s: 'NSA press release, 2 Dec 2026 (nsa.gov)'},
     {t0: 137.0, t1: 142.9, s: 'The NSA request was reported by The New York Times (Dec 2026) · the labs\' joint statement, anthropic.com, 5 Dec 2026'},
     {t0: 143.1, t1: 147.4, s: 'Joint statement on transition to post-quantum cryptography · Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle · 2 Dec 2026'}]}
 />;

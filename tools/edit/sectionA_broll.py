@@ -13,6 +13,8 @@ CLIPS = [
     ('a08_combine',  'A08_86119.mp4',    86119,  3.0, 3.0, R('I6', 'I4'),            0.40),   # fields
     ('a08_laser',    'A08d_88226.mp4',   88226,  8.6, 3.0, R('I16', 'I8'),           0.35),   # factories (laser sparks)
     ('a08_wok',      'A08_24999.mp4',    24999,  1.2, 3.0, R('I16', 'I6'),           0.35),   # kitchens (and care homes)
+    ('a01v2_teacher', 'L3_teacher_106705.mp4', 106705, 4.0, 3.4, R('I6', 'I5'),       0.45),   # L3 v2: a teacher with the class (real classroom)
+    ('a01v2_line',   'L3_line_271463.mp4', 271463,  2.0, 2.7, R('I6', 'I5'),         0.45),   # L3 v2: a line worker at her machine (textile line)
     ('a20_towers',   'A20_28444.mp4',    28444,  1.5, 5.0, R('SAS2', 'S1'),          0.45),   # cooling towers
 ]
 def fetch(name, pid):
@@ -23,6 +25,9 @@ def fetch(name, pid):
     subprocess.run(['curl', '-sS', '-L', h['videos']['large']['url'], '-o', str(f)], check=True); return f
 # extra per-clip finishing after the grade (black point etc.)
 POST = {'a02_welder': 'colorlevels=rimin=0.10:gimin=0.10:bimin=0.10,eq=contrast=1.06:saturation=1.05'}   # Geoff: the welder's blacks read grey
+# L3 v2 people: deep blacks, golden warmth (both sources are flat fluorescent interiors)
+GOLD = "curves=all='0/0 0.10/0.035 0.5/0.47 0.85/0.86 1/0.98',colortemperature=temperature=4300:mix=0.7,eq=saturation=1.12,vignette=angle=PI/6"
+POST.update({'a01v2_teacher': GOLD, 'a01v2_line': GOLD})
 # NASA stills given a slow push toward the vanishing point (public domain): (out, file, crop x,y,w,h, vanishing point fx,fy, secs, zoom, refs, k)
 STILLS = [
     # (the NASA Pleiades aisle was tried for A14 and dropped: too evenly lit; A14 is a generated still awaiting Geoff's motion choice)
