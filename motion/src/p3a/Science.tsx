@@ -2,7 +2,7 @@
 // Each shot is word-timed from vo/P3/words.json (Part Three seconds: line start + word time). Colour rule: human work ember,
 // machine work the minds' inks; measured solid, forecast dashed and labelled. Every still moves; every graphic is alive.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
-import {AbsoluteFill, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, easeInOut} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {FPS, L} from './timing';
@@ -314,9 +314,14 @@ export const Trials: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// ---- P3-018 + P3-019 the brain gets a map; then the implants. One continuous shot: the MNI152 brain as ~30k points coloured by
-// region (the seven inks), turning slowly, links forming and breaking; on "implants" the camera turns to the left motor cortex:
-// a speech array (ventral precentral) and a leg-area array with a relay down the spinal cord (as in Lorach 2023).
+// ---- P3-018 + P3-019 the brain gets a map; then the implants. The MNI152 brain as ~30k points coloured by region (the seven
+// inks), turning slowly, links forming and breaking, to "...the organ they're trying to repair." Then two real clips, cut on the
+// words (L73): "Brain implants that restore lost speech" -> Willett et al. 2023 Supplementary Video 1 (participant T12 attempts a
+// sentence; the decoded words appear under the green square), cut 0.14 s before "Brain"; "...let a few paralysed people walk
+// again" -> Lorach et al. 2023 Supplementary Video 2 (walking outdoors with the brain-spine interface), cut on "let" and held
+// through "In the twenty thirties they become routine." Both CC BY 4.0, cut and graded by one ffmpeg pass each
+// (assets/broll/P3/implants/, docs/sources_P3.md). Metzger et al. 2023 (avatar) is not open access: not used.
+const CUT_SPEECH = 11.7, CUT_WALK = 14.9;                                   // seconds into L73
 const BR = brain as [number, number, number, string][];
 // each point gets a cell class: the region sets the mix (cortex: excitatory and inhibitory neurons, astrocytes, microglia;
 // white matter: oligodendrocytes; cerebellum: granule cells ...), one ink per class
@@ -328,16 +333,16 @@ const CLASS_INK = BR.map(([, , , r], i) => {
   return ({hip: 5, str: 3, thal: 6, bs: 3} as Record<string, number>)[r] ?? 1;
 });
 export const Brain: React.FC = () => {
-  const t = useT('brain'), s = t - L.L73;
+  const t = useT('brain'), s = t - L.L73, mapOn = s < CUT_SPEECH;
   const fill = interpolate(t, [w73(0.6), w73(4.4)], [0, 1], clamp);       // "a map of its own ... catalogued"
-  const turn = ramp(t, w73(10.6), w73(12.8));                              // to the motor cortex, for the implants
-  const imp = ramp(t, w73(12.9), w73(13.6)), walk = ramp(t, w73(15.8), w73(16.6)), routine = ramp(t, w73(18.6), w73(19.6));
+  const routine = ramp(t, w73(18.6), w73(19.6));
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);
-    // the left side of the brain, front to the left; a slow turn, then a push toward the motor cortex
-    const yaw = -Math.PI / 2 + 0.38 * Math.sin(s * 0.16 - 0.4) * (1 - turn) + 0.1 * turn, pitch = 0.12 + 0.12 * turn;
-    const zoom = 5.0 + 1.7 * turn, cx = 960 + 40 * turn, cy = 560 + 150 * turn;
+    if (!mapOn) return;
+    // the left side of the brain, front to the left, turning slowly
+    const yaw = -Math.PI / 2 + 0.38 * Math.sin(s * 0.16 - 0.4), pitch = 0.12;
+    const zoom = 5.0, cx = 960, cy = 560;
     const pr = (x: number, y: number, z: number) => {
       const x1 = x * Math.cos(yaw) + y * Math.sin(yaw), y1 = -x * Math.sin(yaw) + y * Math.cos(yaw);
       const z1 = z * Math.cos(pitch) - y1 * Math.sin(pitch), d = y1 * Math.cos(pitch) + z * Math.sin(pitch);
@@ -364,32 +369,26 @@ export const Brain: React.FC = () => {
       ctx.globalAlpha = 0.5; ctx.strokeStyle = INKS[CLASS_INK[i]]; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    // implants: electrode arrays on the left motor cortex (speech: ventral precentral; walking: the leg area at the top)
-    const arr = (x: number, y: number, z: number, o: number) => {
-      const [X, Y] = pr(x, y, z); if (o <= 0) return [X, Y];
-      ctx.globalAlpha = o; ctx.fillStyle = '#000'; ctx.fillRect(X - 19, Y - 19, 38, 38); ctx.strokeStyle = WHITE; ctx.lineWidth = 2.5; ctx.strokeRect(X - 19, Y - 19, 38, 38);
-      ctx.fillStyle = WHITE; for (let a = 0; a < 5; a++) for (let b = 0; b < 5; b++) ctx.fillRect(X - 14 + a * 7, Y - 14 + b * 7, 2.5, 2.5);
-      ctx.globalAlpha = 1; return [X, Y];
-    };
-    const sp = arr(-62, -2, 28, imp), lg = arr(-12, -30, 76, walk);
-    ctx.font = '26px "IBM Plex Mono"';
-    if (imp > 0) { ctx.globalAlpha = imp; ctx.strokeStyle = INKS[2]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sp[0] - 20, sp[1] + 10); ctx.lineTo(sp[0] - 20 - 260 * imp, sp[1] + 110); ctx.stroke();
-      ctx.fillStyle = INKS[2]; ctx.textAlign = 'right'; ctx.fillText('restore lost speech', sp[0] - 290, sp[1] + 120); }
-    if (walk > 0) { const [mx, my] = pr(-4, -30, 10), [bx, by] = pr(-2, -36, -58); ctx.globalAlpha = walk; ctx.strokeStyle = INKS[1]; ctx.lineWidth = 3;
-      const L1 = Math.min(1, walk * 1.5);
-      ctx.beginPath(); ctx.moveTo(lg[0], lg[1] + 20); ctx.lineTo(lg[0] + (mx - lg[0]) * L1, lg[1] + 20 + (my - lg[1] - 20) * L1);
-      if (walk > 0.66) { ctx.lineTo(bx, by); ctx.lineTo(bx, 1080); } ctx.stroke();
-      ctx.fillStyle = INKS[1]; ctx.textAlign = 'right'; ctx.fillText('walk again: a relay to the spinal cord', lg[0] - 40, lg[1] - 30); }
-    ctx.globalAlpha = 1; ctx.textAlign = 'left';
-  }, [s, fill, turn, imp, walk]);
+  }, [s, fill, mapOn]);
+  const f = (x: number) => Math.round(x * FPS), total = f(L.L75 - L.L73);
+  const push = (a: number, b: number) => 1.02 + 0.05 * Math.min(1, Math.max(0, (s - a) / (b - a)));
+  const clip = (src: string, a: number, b: number, origin: string) => <Sequence from={f(a)} durationInFrames={f(b) - f(a)}>
+    <AbsoluteFill style={{overflow: 'hidden'}}><AbsoluteFill style={{transform: `scale(${push(a, b)})`, transformOrigin: origin}}>
+      <OffthreadVideo src={staticFile(src)} muted /></AbsoluteFill></AbsoluteFill></Sequence>;
+  const speech = s >= CUT_SPEECH && s < CUT_WALK, walk = s >= CUT_WALK;
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
+    {clip('p3a/clips/implant_speech_willett2023.mp4', CUT_SPEECH, CUT_WALK, '30% 40%')}
+    {clip('p3a/clips/implant_walk_lorach2023.mp4', CUT_WALK, total / FPS, '52% 45%')}
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 22%)'}} />
-    <Txt x={110} y={64} size={44} o={ramp(t, w73(0.7), w73(1.5)) * (1 - turn)}>A map of the human brain, cell by cell</Txt>
-    <Txt x={112} y={126} size={22} o={ramp(t, w73(2.4), w73(3.4)) * (1 - turn)} mono c={MIST} w={1600}>a first draft today: over 3,000 cell subtypes from about 3 million cells · each class its own ink</Txt>
-    <Txt x={110} y={64} size={44} o={imp}>Brain implants that already exist</Txt>
-    <Txt x={112} y={126} size={24} o={routine} mono c={WHITE} w={1500}>in the 2030s: routine · forecast</Txt>
-    <Source o={1 - imp}>Brain: MNI ICBM152 template (McConnell Brain Imaging Centre) · cell atlas: Siletti et al., Science 2023 · illustration</Source>
-    <Source o={imp}>Speech: Willett et al. 2023 and Metzger et al. 2023 · walking: Lorach et al. 2023 (all Nature) · where the implants sit, illustrated</Source>
+    <Txt x={110} y={64} size={44} o={ramp(t, w73(0.7), w73(1.5)) * (mapOn ? 1 : 0)}>A map of the human brain, cell by cell</Txt>
+    <Txt x={112} y={126} size={22} o={ramp(t, w73(2.4), w73(3.4)) * (mapOn ? 1 : 0)} mono c={MIST} w={1600}>a first draft today: over 3,000 cell subtypes from about 3 million cells · each class its own ink</Txt>
+    <Txt x={110} y={64} size={44} o={mapOn ? 0 : 1}>Brain implants that already exist</Txt>
+    <Txt x={112} y={126} size={24} o={speech ? 1 : 0} mono c={WHITE} w={1500}>restoring speech: the words appear as she tries to say them</Txt>
+    <Txt x={112} y={126} size={24} o={walk ? 1 - routine : 0} mono c={WHITE} w={1500}>walking again: a brain–spine interface</Txt>
+    <Txt x={112} y={126} size={24} o={walk ? routine : 0} mono c={WHITE} w={1500}>in the 2030s: routine · forecast</Txt>
+    <Source o={mapOn ? 1 : 0}>Brain: MNI ICBM152 template (McConnell Brain Imaging Centre) · cell atlas: Siletti et al., Science 2023 · illustration</Source>
+    <Source o={speech ? 1 : 0}>Willett et al., A high-performance speech neuroprosthesis, Nature 2023 · Supplementary Video 1 · CC BY 4.0</Source>
+    <Source o={walk ? 1 : 0}>Lorach et al., Walking naturally after spinal cord injury using a brain–spine interface, Nature 2023 · Supplementary Video 2 · CC BY 4.0</Source>
   </AbsoluteFill>;
 };

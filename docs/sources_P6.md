@@ -56,3 +56,12 @@ Pixabay lines are in assets/broll/CREDITS.txt (written by tools/source/pixabay.p
 - P6-014 "Pinatubo91eruption plume.jpg", "Eruption of Mount Pinatubo, June 15, 1991 (original resolution).jpg" (USGS, PD, ~1000 px).
 - P6-019 "Climeworks-Anlage.jpg" (1980x1356, CC BY-SA 4.0). No Mammoth/Orca video on Commons.
 - P6-011 coral nursery: Commons video search returned nothing; Pixabay has only reefs and aquariums. **No real nursery footage found.**
+
+## Builder additions (P6 v01, 10 Dec)
+| Shot | Pick | Source | Licence | Note |
+|---|---|---|---|---|
+| 010 | assets/broll/P6/010/010_182082.mp4 (3840x2160, 12 s), used 0-9.2 s | Pixabay 182082 (aerial: fishing boat casting a net in coastal water) | Pixabay CL | Stand-in for "reefs and fisheries"; no alkalinity-trial footage reachable (WHOI not allowed). Label says the additions are this film's scenario. |
+| 011 | gen/P6/P6-011_p6_coral_nursery_v1_0.png (2560x1440) | generated, Seedream 5.5 ($0.03); reality brief in docs/reality_briefs_overnight.md | — | No real nursery footage found; object/place only, no people. Pixabay 130239 (tourist divers waving) downloaded to 011/ and rejected. |
+| 019 | gen/P6/P6-019_p6_dac_wall_v2_0.png | generated, Seedream 5.5 ($0.03 + $0.03 for a rejected v1 with invented rails); reality brief written | — | Commons "Climeworks-Anlage.jpg" could not be fetched (429). Fans turn in code. |
+| 005 | — | page blocked (tandfonline, columbia.edu) | — | Built as data instead: the temperature chart continues with least-squares trends 1970-2010 (+0.19 °C/decade) and 2010-2025 (+0.33) and the record years; Hansen et al. 2025 cited in the caption. |
+| 012, 014 | Commons FWPP thinning video, USGS plume photos | Commons | PD | Still 429 from this session; v01 uses Pixabay 141268 (chipper) and NASA sts046-75-79a. |

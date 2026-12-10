@@ -119,3 +119,24 @@ P5/build/P5-022b_119349.mp4 | Pixabay video 119349 by JamesReaJr | Pixabay Conte
 P5/build/P5-023_223170.mp4 | Pixabay video 223170 by useche360 | Pixabay Content License | https://pixabay.com/videos/id-223170/ | 2560x1440 30s
 P5/build/P5-025_262189.mp4 | Pixabay video 262189 by Kost9n4 | Pixabay Content License | https://pixabay.com/videos/id-262189/ | 2730x1439 29s
 P5/build/P5-026_44765.mp4 | Pixabay video 44765 by FreeCreativeStuff | Pixabay Content License | https://pixabay.com/videos/id-44765/ | 1920x1080 23s
+P6 street.mp4 | Pixabay video 243809 by ammarvid | Pixabay Content License | used in P6 P6-007
+P6 ocean.mp4 | NASA Scientific Visualization Studio 5425, Perpetual Ocean 2 (ECCO) | Public domain | used in P6 P6-008
+P6 gistemp/ | NASA SVS 5603, GISTEMP v4 anomalies 1880-2025 (NASA GISS) | Public domain | used in P6 P6-002
+P6 ecostress.jpg | NASA/JPL-Caltech PIA24987, ECOSTRESS heat islands, Delhi, 5 May 2022 | Public domain | used in P6 P6-009
+P6 coast.mp4 | Pixabay video 182082 | Pixabay Content License | used in P6 P6-010
+P6 forestry_alt.mp4 | Pixabay video 141268 by JuliusH | Pixabay Content License | used in P6 P6-012
+P6 er2_climb.mp4, er2_cockpit.mp4 | NASA Armstrong AFRC_2023_13906 (ER-2 IMPACTS B-roll, Jacob Shaw) | Public domain | used in P6 P6-013
+P6 limb_sun.jpg | NASA JSC sts052-15-007 | Public domain | used in P6 P6-013b
+P6 pinatubo92.jpg | NASA JSC sts046-75-79a | Public domain | used in P6 P6-014
+P6 limb_veil.jpg | NASA JSC STS047-54-018 | Public domain | used in P6 P6-015
+P6 basalt.mp4 | Pixabay video 62022 by Neugiernase | Pixabay Content License | used in P6 P6-020
+P6 rain.mp4 | Pixabay video 121043 by suinlim5 | Pixabay Content License | used in P6 P6-020
+P6 delta.jpg | NASA ISS iss073e1197819 | Public domain | used in P6 P6-021
+P6 spread.mp4 | Pixabay video 10176 by chayka1270 | Pixabay Content License | used in P6 P6-023
+P6 bingham.jpg | NASA ISS iss015e29867 | Public domain | used in P6 P6-026
+P6 kong/ | Kong et al. 2026, Zenodo 10.5281/zenodo.19898481 (data, GPL-3.0), rendered by us | used in P6 P6-006
+P6 coral.jpg, dac.jpg | generated (fal Seedream 5.5), no people; reality briefs in docs/reality_briefs_overnight.md | used in P6 P6-011, P6-019
+P5/build/P5-015_img647399.jpg | Pixabay photo 647399 by zephylwer0 | Pixabay Content License | https://pixabay.com/photos/industry-stole-iron-blast-furnace-647399/ | 1280 px web size (original 5616x3744)
+P5/build/P5-016_img6704176.jpg | Pixabay photo 6704176 by HansLinde | Pixabay Content License | https://pixabay.com/photos/industrial-plant-cement-plant-6704176/ | 1280 px web size (original 5565x3705)
+P5/build/P5-024_img5055929.jpg | Pixabay photo 5055929 by Mrdidg | Pixabay Content License | https://pixabay.com/photos/tanks-brewery-fermentation-5055929/ | 1280 px web size (original 5472x3842)
+P5/build/P5-026_img2382186.jpg | Pixabay photo 2382186 by yassineexo | Pixabay Content License | https://pixabay.com/photos/agriculture-organic-farm-power-2382186/ | 1280 px web size (original 5184x3456)
