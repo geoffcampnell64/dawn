@@ -17,7 +17,9 @@ const PFD: [number, number][] = [[1982, 1000], [1983, 386.15], [1984, 331.29], [
   [2015, 2072], [2016, 1022], [2017, 1100], [2018, 1600], [2019, 1606], [2020, 992], [2021, 1114], [2022, 3284], [2023, 1312], [2024, 1702], [2025, 1000], [2026, 1200]];
 const ONEOFF: Record<number, {v: number; on: boolean; t: string}> = {2008: {v: 1200, on: true, t: '+ $1,200 one-off energy rebate'}, 2022: {v: 662, on: false, t: 'incl. $662 one-off energy relief'}, 2026: {v: 200, on: false, t: '2026: $1,200 incl. $200 energy relief'}};
 const P = {l: 230, r: 1680, t: 300, b: 900}, YMAX = 3500;
-const APF = 80e9, LABOUR = 58e12;   // see caption: both approximate
+// APFC: audited total fund balance $91.9 bn at 30 Jun 2026 (APFC press release, 2 Sep 2026). World labour income 2024 (estimate):
+// ILOSTAT labour income share of GDP, World, 2024 = 52.5% (SDG_1041_NOC_RT_A) x World Bank world GDP 2024 ≈ $111.3 tn = ≈ $58.4 tn.
+const APF = 91.9e9, LABOUR = 0.525 * 111.3e12;
 
 export const Pfd: React.FC = () => {
   const t = useT(AT);
@@ -62,9 +64,9 @@ export const Pfd: React.FC = () => {
         {(() => { const off = LABOUR > axMax, h = off ? 880 : bh(LABOUR); return <g opacity={smooth(u01(t, cRes - 0.4, cRes))}><rect x={1140} y={880 - h} width={260} height={h} fill={EMB.ember} opacity={0.9} />{off && <text x={1270} y={60} fill={WHITE} fontSize={22} textAnchor="middle" fontFamily="IBM Plex Mono">↑ off the scale</text>}</g>; })()}
         <text x={300} y={880 - 560 - 14} fill={MIST} fontSize={20} fontFamily="IBM Plex Mono">axis top: ${axMax >= 1e12 ? (axMax / 1e12).toFixed(1) + ' trillion' : (axMax / 1e9).toFixed(0) + ' billion'}</text>
       </svg>
-      <div style={{position: 'absolute', left: 520, top: 900, width: 560, fontFamily: F_MACHINE, fontSize: 22, color: WHITE}}>Alaska Permanent Fund, all of it<br /><span style={{color: MIST}}>about $80 billion</span></div>
-      <div style={{position: 'absolute', left: 1140, top: 900, width: 600, fontFamily: F_MACHINE, fontSize: 22, color: WHITE, opacity: smooth(u01(t, cRes, cRes + 0.5))}}>the world's labour income, one year<br /><span style={{color: MIST}}>about $58 trillion (estimate)</span></div>
-      <Caption t="Alaska Permanent Fund Corporation (fund value, 2025). World labour income: ILO labour share of GDP (~52%) × World Bank world GDP (2024), estimate." />
+      <div style={{position: 'absolute', left: 520, top: 900, width: 560, fontFamily: F_MACHINE, fontSize: 22, color: WHITE}}>Alaska Permanent Fund, all of it<br /><span style={{color: MIST}}>$91.9 billion (30 June 2026)</span></div>
+      <div style={{position: 'absolute', left: 1140, top: 900, width: 600, fontFamily: F_MACHINE, fontSize: 22, color: WHITE, opacity: smooth(u01(t, cRes, cRes + 0.5))}}>the world's labour income, one year<br /><span style={{color: MIST}}>about $58 trillion (2024, estimate)</span></div>
+      <Caption t="Fund: Alaska Permanent Fund Corporation, audited fund balance, 30 June 2026. Labour income: ILO labour income share 2024 (52.5%) × World Bank world GDP 2024 ($111.3 trillion), estimate." />
     </div>}
   </AbsoluteFill>;
 };

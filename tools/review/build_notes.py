@@ -20,7 +20,7 @@ for i, q in enumerate(qs, 1):
 os.makedirs(R + 'review/notes/media', exist_ok=True)
 for s in slides:
     if s['kind'] != 'video': continue
-    base = re.sub(r'_[0-9a-f]{6}\.mp4$', '', os.path.basename(s['src']))
+    base = re.sub(r'_v\d+$', '', re.sub(r'_[0-9a-f]{6}\.mp4$', '', os.path.basename(s['src'])))
     sid = f"{base}@{s['s']:.1f}"
     src = R + 'review/deck/' + s['src']; dst = R + 'review/notes/' + s['src']
     if not os.path.exists(dst): shutil.copy(src, dst)

@@ -79,7 +79,7 @@ export const Pumpjack: React.FC = () => {
   return <AbsoluteFill><Still src="pumpjack" push={0.07} drift={[0.04, 0.004]} />{shade}
     <Label t="the intelligence curse" o={smooth(u01(s, 1.8, 2.3)) * (1 - smooth(u01(s, 3.1, 3.5)))} />
     <Label t="after the resource curse" o={smooth(u01(s, 3.3, 3.8))} />
-    <Caption t="An oil pumpjack (Wikimedia Commons, CC BY-SA 4.0) · 'The Intelligence Curse', L. Drago and R. Laine (2025)" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption t="Oil pumpjack near Lyleton, Manitoba · 'Lyleton pumpjacks', Words in the Wind, Wikimedia Commons, CC BY-SA 4.0 (cropped) · 'The Intelligence Curse', L. Drago and R. Laine (2025)" o={fadeIn(f, 2)} shade /></AbsoluteFill>;
 };
 
 // ---------- L59: a guaranteed job; Alaska ----------

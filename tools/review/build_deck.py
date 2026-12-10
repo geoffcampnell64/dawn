@@ -24,7 +24,7 @@ def span(lines, a, b):   # lines between ids a..b with starts relative to the fi
 def rel(lines, t0, wj):
     return [(l['line'], l['start'] - t0, wj, l['line']) for l in lines]
 P1L = {l['line']: l for l in json.load(open(R + 'vo/P1/lines.json'))['lines']}
-secA2 = os.path.exists(R + 'renders/P1/SECTION-A_v02.mp4')
+secA_latest = latest('renders/P1/SECTION-A_v0[2-9].mp4'); secA2 = secA_latest is not None
 SOURCES = [
  ('1', 'Cold open', 'renders/P1/OPENING_v08_score.mp4', [('L1', 9.0, 'vo/P1/words.json', 'L1'), ('L15', 33.59, 'vo/P1/words.json', 'L15'), ('L17', 39.19, 'vo/P1/words.json', 'L17')]),
 ]
@@ -35,7 +35,7 @@ if secA2:
         m = re.search(r'L0?(\d+)(v2)?', a['src']); L = 'L' + m.group(1)
         wj = 'vo/P1v2/L%02d.words.json' % int(m.group(1)) if m.group(2) else 'vo/P1/words.json'
         aud.append((L, a['at'], wj, L, a.get('from', 0) / 24, a.get('to', 10**6) / 24))
-    SOURCES.append(('1', 'Section A (v02)', 'renders/P1/SECTION-A_v02.mp4', aud))
+    SOURCES.append(('1', 'Section A', secA_latest[len(R):], aud))
 else:
     SOURCES.append(('1', 'Section A (v01, before tonight\'s fixes)', 'renders/P1/SECTION-A_v01.mp4',
         [(L, at, 'vo/P1/words.json', L) for L, at in [('L3', 0), ('L5', 16.08), ('L7', 45.66), ('L9', 69.76), ('L11', 91.84), ('L13', 113.84)]]))
