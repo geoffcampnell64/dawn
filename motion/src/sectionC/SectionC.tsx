@@ -1,7 +1,9 @@
 // Part One, Section C (L29-L35): the cut, from the plan (docs/plan_sectionC.md; v04 opening re-plan: docs/plan_sectionC_v2.md,
-// option A: robots being built -> actuator -> power -> steel hall (0.4 s dissolve into the chart) -> chart with spinning models
-// -> humanoid on a line -> container terminal) and the recorded word timings.
-// C1 and C5 are Geoff-sourced slots: interim real footage with a placeholder label from slots.json, written by
+// option A) and the recorded word timings. v05 (Geoff's v04 review): steel hall on "Physical work runs on a slower clock ... behind it,"
+// -> actuator on "the motors, gearboxes, batteries and sensors," -> yellow robot arms assembling (Pixabay 141581, the old C1 clip,
+// kept, label gone) on "the factories that make them" -> power plant on "the power those factories run on" (0.4 s dissolve into
+// the chart) -> chart with the Blender turntable models -> humanoid on a line -> container terminal.
+// C5 is a Geoff-sourced slot: interim real footage with a placeholder label from slots.json, written by
 // tools/edit/sectionBC_broll.py (SLOTS: swap a slot's source to assets/incoming/<file> there, one line, and the label goes).
 // The composition starts at the Part One time of L29 (vo/P1/lines.json), so the VO lays in at (line start - C_START).
 // Real clips are graded by tools/edit/sectionBC_broll.py (credits: assets/broll/CREDITS.txt); the coin is an edit of the
@@ -42,13 +44,13 @@ const slot = (name: keyof typeof slots): React.FC<{t0: number}> => () => <Absolu
 const FadeOut: React.FC<{at: number; frames: number; children: React.ReactNode}> = ({at, frames, children}) =>
   <AbsoluteFill style={{opacity: interpolate(useCurrentFrame(), [at, at + frames], [1, 0], clamp)}}>{children}</AbsoluteFill>;
 
-const tC2 = cue('L29', 'the'), tC3 = cue('L29', 'the', 2), tC3b = cue('L29', 'on', 2), tC4 = cue('L29', 'more'), tC5 = cue('L29', 'They'), tC6 = lineStart('L31');
+const tC2 = cue('L29', 'the'), tC3 = cue('L29', 'the', 2), tC3b = cue('L29', 'the', 3), tC4 = cue('L29', 'more'), tC5 = cue('L29', 'They'), tC6 = lineStart('L31');
 const tC7 = cue('L31', 'joints') - 0.02, tC10 = cue('L33', 'decisions') - 0.08, tC11 = lineStart('L35'), tC12 = cue('L35', 'Those');
 export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
-  ['C1 robots built', C_START, slot('c01_build')],
+  ['C1 steel hall', C_START, clip('sectionC/c01_hall.mp4')],
   ['C2 actuator', tC2, ({t0}) => <Actuator t0={t0} t1={tC3} />],
-  ['C3 power', tC3, clip('sectionC/c03_power.mp4')],
-  ['C3b hall', tC3b, clip('sectionC/c01_hall.mp4'), 0.4],
+  ['C3a robots building', tC3, clip('sectionC/c01_build.mp4')],
+  ['C3b power', tC3b, clip('sectionC/c03_power.mp4'), 0.4],
   ['C4 robots today', tC4, RobotsToday],
   ['C5 humanoid', tC5, slot('c05_humanoid')],
   ['C6 port', tC6, clip('sectionC/c06_port.mp4')],

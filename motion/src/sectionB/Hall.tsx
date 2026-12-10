@@ -78,7 +78,7 @@ const HALLS: [number, number][] = (() => {
   return a.sort((p, q) => Math.hypot(p[0], p[1]) - Math.hypot(q[0], q[1]));
 })();
 const NH = HALLS.length;
-const hallT = (h: number) => 5.9 + 0.12 * (h - 1);                        // halls 1.. draw in snaps as the photo dims
+const hallT = (h: number) => RISE0 + 0.09 * (h - 1);                       // halls 1.. draw in snaps as the camera rises
 const PODS: [number, number, number, number][] = HALLS.flatMap(([dx, dz]) => POD0.map((p) => [p[0] + dx, p[1] + dz, p[2] + dx, p[3] + dz] as [number, number, number, number]));
 const podC = (p: number): V => [(PODS[p][0] + PODS[p][2]) / 2, PH, (PODS[p][1] + PODS[p][3]) / 2];
 const CI = (() => { let best = 0, bd = 1e9; POD0.forEach((p, i) => { const d = Math.hypot((p[0] + p[2]) / 2 - (HL.x0 + HL.x1) / 2, (p[1] + p[3]) / 2 - (HL.z0 + HL.z1) / 2); if (d < bd) { bd = d; best = i; } }); return best; })();
@@ -132,7 +132,8 @@ const SITES = (() => {
   ord.forEach((i, rk) => {
     const k = MK.findIndex((m) => rk < m); if (k < 0) return;
     const h = Math.floor(i / SLOT / NPOD);
-    born[i] = k > 0 ? STEPS[k][0] + hash(i, 3) * 0.3 : h === 0 ? U.data + hash(i, 1) * 0.95 : hallT(h) + 0.1 + hash(i, 1) * 0.5;
+    born[i] = k > 0 ? STEPS[k][0] + hash(i, 3) * 0.3 : h === 0 ? U.data + hash(i, 1) * 0.95 : 0;
+    if (h > 0) born[i] = Math.max(born[i], hallT(h) + 0.1 + hash(i, 1) * 0.5);
   });
   return {x, y, z, born, ink, off, nb};
 })();
@@ -159,7 +160,7 @@ export const Hall: React.FC<{t0: number}> = () => {
 
   const photo = 1 - smooth((u - U.data) / 1.2);
   const zs = 1 + ZOOM * Math.min(u, RISE0);
-  const stepK = STEPS.reduce((k, s, j) => (u >= s[0] ? j : k), 0);
+  const stepK = STEPS.reduce((k, s, j) => (u >= s[0] ? j : k), 0), rd = snap((u - 6.55) / 0.4);
   const SQ = {x: 620, y: 692, s: 84};                                               // B8's glass speck at its first frame
 
   const canvas = useCanvas((ctx) => {
@@ -184,7 +185,7 @@ export const Hall: React.FC<{t0: number}> = () => {
       if (X[i] < -80 || X[i] > W + 80 || Y[i] < -80 || Y[i] > H + 80) Z[i] = -1;
     }
     const bloomOf = (i: number) => snap((u - born[i]) / 0.35);
-    const fade = (q: number) => Math.max(0.28, Math.min(1, 1.3 - q / 380));          // distance falls toward black
+    const fade = (q: number) => Math.max(0.35, Math.min(1, 1.35 - q / 400));          // distance falls toward black
     // the wall bow: local density (hall 0's minds within 9 m of a joint), <= 3% of the wall's length at the densest joint
     const dens = (p: V) => { let c = 0; for (let i = 0; i < NS0; i++) if (u >= born[i] && (sx[i] - p[0]) ** 2 + (sz[i] - p[2]) ** 2 < 81) c++; return c; };
     const DMAX = 110;
@@ -207,13 +208,13 @@ export const Hall: React.FC<{t0: number}> = () => {
     for (let h = 1; h < NH; h++) {
       const a = snap((u - hallT(h)) / (3 / FPS)); if (a <= 0) continue;
       const [dx, dz] = HALLS[h], q = toCam(cam, [(HL.x0 + HL.x1) / 2 + dx, 0, (HL.z0 + HL.z1) / 2 + dz])[2];
-      ctx.globalAlpha = a * 0.75 * fade(q); ctx.beginPath();
+      ctx.globalAlpha = a * 0.42 * fade(q); ctx.beginPath();
       for (let p = 0; p < NPOD; p++) podBox(PODS[h * NPOD + p]);
       const c: V[] = [[HL.x0 + dx, 0, HL.z0 + dz], [HL.x1 + dx, 0, HL.z0 + dz], [HL.x1 + dx, 0, HL.z1 + dz], [HL.x0 + dx, 0, HL.z1 + dz]];
       for (let k = 0; k < 4; k++) { const A = c[k], B = c[(k + 1) % 4]; seg(ctx, cam, A, B); seg(ctx, cam, add(A, [0, HL.h, 0]), add(B, [0, HL.h, 0])); seg(ctx, cam, A, add(A, [0, HL.h, 0])); }
       ctx.stroke();
     }
-    ctx.globalAlpha = 0.9 - 0.25 * (1 - photo); ctx.beginPath();
+    ctx.globalAlpha = 0.9 - 0.35 * (1 - photo); ctx.beginPath();
     ITEMS.forEach((it, k) => {
       if (u < itemT(k)) return;
       if (it.kind === 'pod') podBox(POD0[it.i]);
@@ -260,7 +261,7 @@ export const Hall: React.FC<{t0: number}> = () => {
     }
     // far minds: flickering squares of their ink; mid: a small mind (a node and three satellites that snap about); near: full minds
     const near: number[] = [];
-    for (let i = 0; i < NS; i++) if (Z[i] > 0 && u > born[i] && sp(i) >= 40) near.push(i);
+    for (let i = 0; i < NS; i++) if (Z[i] > 0 && u > born[i] && sp(i) >= 28) near.push(i);
     for (let pc = 0; pc < INKS.length; pc++) {
       ctx.fillStyle = INKS[pc]; ctx.strokeStyle = INKS[pc];
       for (const band of [0, 1, 2]) {
@@ -271,14 +272,14 @@ export const Hall: React.FC<{t0: number}> = () => {
           if (bd !== band) continue;
           const b = bloomOf(i);
           if (b <= 0) { if (u >= born[i] - 0.3) ctx.rect(X[i] - 1, Y[i] - 1, 2, 2); continue; }          // the LED point before it blooms
-          if (s >= 40) continue;
-          const w = Math.max(1.3, s * 0.13) * (0.4 + 0.6 * b);
+          if (s >= 28) continue;
+          const w = Math.min(4.5, Math.max(2.2, s * 0.26)) * (0.4 + 0.6 * b);
           ctx.rect(X[i] - w / 2, Y[i] - w / 2, w, w);
           if (s >= 9) {                                                                // the satellites
             const ep = Math.floor((u + off[i]) / 0.7), te = (u + off[i]) - ep * 0.7, k = snap(te / (4 / FPS));
             for (let q = 0; q < 3; q++) {
               const mv = hash(i * 7 + q, ep) < 0.4, A = (q / 3) * 6.283 + hash(i, q) * 2, ja = mv ? hash(i * 7 + q, ep - 1) : hash(i * 7 + q, ep);
-              const th = A + (ja + (hash(i * 7 + q, ep) - ja) * k) * 1.4, rr = s * (0.18 + 0.12 * hash(i, q + 5)) * b, ww = w * 0.6;
+              const th = A + (ja + (hash(i * 7 + q, ep) - ja) * k) * 1.4, rr = s * (0.24 + 0.14 * hash(i, q + 5)) * b, ww = w * 0.62;
               ctx.rect(X[i] + Math.cos(th) * rr - ww / 2, Y[i] + Math.sin(th) * rr * 0.75 - ww / 2, ww, ww);
             }
           }
@@ -287,7 +288,7 @@ export const Hall: React.FC<{t0: number}> = () => {
       }
     }
     ctx.globalAlpha = 1;
-    for (const i of near) drawMind(ctx, tpl[i % tpl.length], 5 + u + off[i], X[i], Y[i], Math.min(70, sp(i) * 0.42) * (0.15 + 0.85 * bloomOf(i)));
+    for (const i of near) drawMind(ctx, tpl[i % tpl.length], 5 + u + off[i], X[i], Y[i], Math.min(80, sp(i) * 0.75) * (0.15 + 0.85 * bloomOf(i)));
 
     // ---- relays pod to pod toward each hall's centre pod (from "works"); in hall 0 from "building" they end at the next model ----
     if (u >= U.works) {
@@ -322,7 +323,7 @@ export const Hall: React.FC<{t0: number}> = () => {
       const P = proj(cam, add(CENTRE, [0, 3, 0]));
       if (P) {
         const bloom = snap((u - U.building + 0.4) / 0.5);
-        drawMind(ctx, model, 6 + u, P[0], P[1], ((modelRm(u) * cam.f) / P[2]) * (0.15 + 0.85 * bloom));
+        drawMind(ctx, model, 6 + u, P[0], P[1], ((1.4 * modelRm(u) * cam.f) / P[2]) * (0.15 + 0.85 * bloom));
       }
     }
 
@@ -330,7 +331,7 @@ export const Hall: React.FC<{t0: number}> = () => {
     const zA = joints[0][OPEN[0]][2], zB = joints[0][OPEN[1] + 1][2];
     const gate = proj(cam, [HL.x0, 1.3, (zA + zB) / 2]);
     if (u >= U.that && gate) {
-      const E: [number, number] = [-80, gate[1] - 40], dE = [E[0] - gate[0], E[1] - gate[1]], LE = Math.hypot(dE[0], dE[1]);
+      const E: [number, number] = [-80, gate[1] - 330], dE = [E[0] - gate[0], E[1] - gate[1]], LE = Math.hypot(dE[0], dE[1]);
       const nx = -dE[1] / LE, ny = dE[0] / LE;
       const reach = smooth((u - U.that - 0.15) / 0.9);
       const t = u - U.that - 0.6, TV = 1.5, V0 = 0.2;                                // speed (fibre lengths a second) grows e-fold each 1.5 s
@@ -376,12 +377,18 @@ export const Hall: React.FC<{t0: number}> = () => {
         if (land > 0) drawMind(ctx, speck, 3 + u, SQ.x, SQ.y, 30 * land);
       }
     }
+    // a soft black field behind the readout, so the far halls never cross the numbers
+    if (rd > 0) {
+      ctx.save(); ctx.translate(330, 140); ctx.scale(1, 0.36); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 520);
+      g.addColorStop(0, `rgba(0,0,0,${0.92 * rd})`); g.addColorStop(0.62, `rgba(0,0,0,${0.85 * rd})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(-520, -520, 1040, 1040); ctx.restore();
+    }
   }, [frame]);
 
   // ---- labels ----
-  const rd = snap((u - 6.55) / 0.4), [, , val, date] = STEPS[stepK];
+  const [, , val, date] = STEPS[stepK];
   const labsP = proj(cam, [HL.x0, HL.h, HL.z0]), modelP = proj(cam, add(CENTRE, [0, 3, 0]));
-  const modelR = modelP ? (modelRm(u) * cam.f) / modelP[2] : 0;
+  const modelR = modelP ? (1.4 * modelRm(u) * cam.f) / modelP[2] : 0;
   const capA = 1 - snap((u - 6.2) / 0.3), capB = snap((u - 6.6) / 0.4);
   const tagJob = snap((u - U.start) / 0.3);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>

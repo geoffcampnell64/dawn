@@ -10,22 +10,23 @@ CLIPS = [
     ('c03_power',   'BC_121849.mp4',   2.0,  4.5,  R('I6', 'I9'),       0.30),   # C3 "the factories ... and the power those factories run on": power plant at sunset (alt: BC_10447 steelworks 10-14.5 s)
     ('c06_port',    'C/bottleneck/pixabay_23008.mp4', 3.0, 5.6, R('I6', 'I9'), 0.35),   # C6 "supply chains set the pace ...": Kwai Chung container terminal, drone push (v2 note d; was c06_frame BC_109166 skyscraper)
     ('c10_site',    'BC_41826.mp4',    3.0,  5.8,  R('I6', 'I4'),       0.35),   # C10 "what gets built first and who it's for": site, people small
+    # C3a "the factories that make them": yellow robot arms assembling (Pixabay 141581). Was the C1 Geoff-sourced slot; Geoff kept
+    # it (v04 review: "we don't have to refind the very first shot"), so no placeholder label. Same take and grade as before.
+    ('c01_build',   'C/robots_built/pixabay_141581.mp4', 8.0, 6.6, R('SAS2', 'S1'), 0.30),
 ]
 # Pre-grade before the reference transfer (clip -> ffmpeg filters). C6 is hazy daylight: cooler and down (plan_sectionC_v2.md).
 PRE = {'c06_port': 'eq=brightness=-0.05:saturation=0.82:gamma=0.92,colorbalance=rs=-0.04:gs=-0.01:bs=0.05:rm=-0.03:bm=0.03'}
 
-# ---- Geoff-sourced slots (docs/plan_sectionC_v2.md C1, C5) -----------------------------------------------------------------
+# ---- Geoff-sourced slots (docs/plan_sectionC_v2.md C5; C1 was kept as c01_build above) -----------------------------------------------------------------
 # Paths are relative to assets/. While a slot's source is NOT under incoming/, the cut shows it with its placeholder label
 # (this script writes motion/src/sectionC/slots.json, which SectionC.tsx reads). TO SWAP IN GEOFF'S CLIP: drop it in
 # assets/incoming/, change that ONE line below to ('incoming/<file>', <in s>, <dur s>), then run
-#   python3 -I tools/edit/sectionBC_broll.py /home/user/Dawn c01_build   (or c05_humanoid)
-# The label disappears by itself. Shot lengths: C1 6.42 s, C5 6.21 s (keep dur >= these).
+#   python3 -I tools/edit/sectionBC_broll.py /home/user/Dawn c05_humanoid
+# The label disappears by itself. Shot length: C5 6.21 s (keep dur >= this).
 SLOTS = {
-    'c01_build':    ('broll/C/robots_built/pixabay_141581.mp4', 8.0, 6.6),    # C1 robots being built. Interim: Pixabay 141581 (arms at work, not being built)
     'c05_humanoid': ('broll/C/robots_built/pixabay_141581.mp4', 14.6, 6.4),   # C5 humanoid on a line. Interim: 141581, a second take (never SAFFiR, never generated)
 }
-LABELS = {'c01_build': ('ROBOTS BEING BUILT: Geoff sourcing', 'interim: Pixabay 141581 (robot arms at work, not being built)'),
-          'c05_humanoid': ('HUMANOID ON LINE: Geoff sourcing', 'interim: Pixabay 141581, second take (no humanoid)')}
+LABELS = {'c05_humanoid': ('HUMANOID ON LINE: Geoff sourcing', 'interim: Pixabay 141581, second take (no humanoid)')}
 import json
 (ROOT / 'motion' / 'src' / 'sectionC' / 'slots.json').write_text(json.dumps(
     {k: (None if src.startswith('incoming/') else {'label': LABELS[k][0], 'note': LABELS[k][1]}) for k, (src, _, _) in SLOTS.items()}, indent=1) + '\n')

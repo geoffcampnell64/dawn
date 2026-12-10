@@ -1,13 +1,14 @@
-// B10-B11 (L27), "Papers and relays": one continuous shot (docs/design_people.md §3-4, Rev 2). People are FIGURES (People.tsx:
-// ember, curves, ease, papers handed on); machines are MINDS (Neural.tsx: inks, squares, snap). Continues from B9's block:
-// push into the glass until its face network fills frame; on "because" it snaps into a row of minds, a steel "1 h" tick
-// under each; on "crowd" figures ease up onto the desk, one under each mind ("=", 1-for-1); on "Once" the problem (12x12
+// B10-B11 (L27), "Papers and relays": one continuous shot (docs/design_people.md §3-4, Rev 3, Geoff 10 Dec: two groups side by side,
+// no "1 h" / "=" labels). People are FIGURES (People.tsx: ember, curves, ease, papers handed on); machines are MINDS (Neural.tsx: inks,
+// squares, snap). Continues from B9's block: push into the glass until its face network fills frame; on "because" it snaps into the
+// minds' group (right: five minds); on "crowd" five figures ease up onto their desk (left), 1-for-1; on "Once" the problem (12x12
 // hairline cells) draws top-centre; on "think better" every mind snaps up (1.3x size, 2.5x neurons, 1.6x faster epochs);
 // an hour arc sweeps, each person finishes a page (one ember cell), each mind's relay fills 3-6 cells on "worth"; on "skip"
-// a new pair opens at right: a figure learning (head filling, decades bar, time-lapse) beside a copy that snaps in 4 frames;
-// on "copy" the first mind's new path shows in every mind on one frame while the person's paper goes hand to hand; copies
-// double above the row; on "millions" the camera scales about the ground row to 1/6: 4,200 flickering square specks fill
-// the sky; relays hop speck to speck and land together on "one problem". The figures keep working to the cut.
+// a newcomer joins each group: a figure learning at the left end (head filling, decades bar, time-lapse), a copy that snaps in
+// at the right end in 4 frames; on "copy" the first mind's new path shows in every mind on one frame while the person's paper goes
+// hand to hand; copies double above the minds; on "millions" the camera scales to 1/6 about the people's desk: the five figures stay
+// a small group at left while the minds' cohort (4,200 flickering square specks) fills the frame to the right; relays hop speck to
+// speck and land together on "one problem". The figures keep working to the cut.
 // Times are word cues from vo/P1/words.json (cue()). One Canvas 2D camera: scale k about (W/2, ground y), never backwards.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -19,16 +20,18 @@ import {K, Svg, Tag} from '../charts/ChartKit';
 import {EMBER, INKS, cue, drawEmber, hash, lin, lineStart, rng, smooth, snap, useCanvas, useT} from './kit';
 
 const STEEL = '#AFB7C2';
-const GY = 800, PH = 190, SP = 240, MY = 400, R0 = 120, R1 = 156;          // ground line, figure height, pair spacing, mind row
-const N = 24, TR = 3, FIRST = 2;                                          // slots -N..N; the trainee's slot; the first mind (its neighbour)
-const SX = (i: number) => 960 + i * SP;
+const GY = 820, PH = 170, MY = 650, R0 = 66, R1 = 84;                     // desk line, figure height, minds' row, mind radius
+const N = 3, TR = -3, FIRST = 2;                                          // slots -2..2 in each group; the newcomers' slot; the first mind
+const PIV = 560;                                                         // the zoom's pivot: the people's desk
+const PX = (i: number) => PIV + i * 150;                                  // people: left group (the trainee joins at the left end)
+const MX = (i: number) => (i === TR ? 1780 : 1360 + i * 140);             // minds: right group (the copy snaps in at the right end)
 const PROB = {x0: 882, y0: 50, cs: 13, n: 12};                            // the problem: screen-fixed, top-centre
 const PCX = PROB.x0 + PROB.cs * 6, PCY = PROB.y0 + PROB.cs * 6;
 const cellC = (c: number): [number, number] => [PROB.x0 + (c % 12 + 0.5) * PROB.cs, PROB.y0 + (Math.floor(c / 12) + 0.5) * PROB.cs];
 const FACE = {x: 900, y: 450, R: 430};                                    // B9's last frame: the network across the glass block
 const HULL = [[560, 196], [1160, 176], [1260, 212], [1244, 630], [1100, 816], [580, 730]];
-const ROLES = ['teacher', 'nurse', 'office worker', 'manager'];
-const VIS = [-4, -3, -2, -1, 0, 1, 2, 4];                                 // the pairs in frame before the zoom (slot 3 is the empty desk)
+const ROLES = ['teacher', 'nurse', 'clerk', 'manager'];             // short, so five fit side by side
+const VIS = [-2, -1, 0, 1, 2];                                            // the five in each group before the newcomers
 const FP = [[-0.5, 0.3], [-0.3, 0.02], [-0.06, 0.14], [0.14, -0.16], [0.36, -0.04], [0.55, -0.3]]; // the first mind's new path (unit coords)
 const L0 = lineStart('L27');
 const q = (w: string, n = 1, end = false) => cue('L27', w, n, end) - L0;   // seconds from the L27 start
@@ -46,8 +49,8 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const S4 = 4 / FPS, TA = c.probEnd - 0.04;                               // a 4-frame snap; synchronised arrival on "one problem"
   // ---- builds ----
   const seed = (i: number) => 3100 + (i + N) * 17;
-  const lo = useMemo(() => new Map(Array.from({length: 37}, (_, k) => k - 18).map((i) => [i, buildMind(seed(i), 300, 500, 40, true)])), []);
-  const hi = useMemo(() => new Map(Array.from({length: 15}, (_, k) => k - 7).map((i) => [i, buildMind(seed(i), 750, 1200, 40, true)])), []);
+  const lo = useMemo(() => new Map(Array.from({length: 7}, (_, k) => k - 3).map((i) => [i, buildMind(seed(i), 300, 500, 40, true)])), []);
+  const hi = useMemo(() => new Map(Array.from({length: 7}, (_, k) => k - 3).map((i) => [i, buildMind(seed(i), 750, 1200, 40, true)])), []);
   const face = useMemo(() => buildMind(2040, 900, 2400, 60, true), []);   // B9's mindB, same seed and clock
   const cp = useMemo(() => buildMind(seed(FIRST), 80, 140, 40, true), []);
   const ink = useMemo(() => { const m = new Map<number, number>(); for (const [i, b] of lo) { const h = new Array(INKS.length).fill(0); for (let p = 0; p < 300; p++) if (b.col[p]) h[b.col[p]]++; m.set(i, h.indexOf(Math.max(...h))); } return m; }, [lo]);
@@ -58,7 +61,8 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     for (let t = 0; t < 20000 && pts.length < 64; t++) {
       const x = 40 + r() * 1840, y = 52 + r() * 196;
       if (x > 830 && x < 1230 && y < 245) continue;                        // the problem and its label
-      if (x < 360 && y > 200) continue;                                    // "shared at once"
+      if (x < 1000 || y > 520) continue;                                   // the minds' side, above the row
+      if (x > 1500 && y < 110) continue;                                   // "shared at once"
       if (pts.some(([a, b]) => Math.hypot(a - x, b - y) < (t < 15000 ? 64 : 48))) continue;
       pts.push([x, y]);
     }
@@ -67,9 +71,10 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const specks = useMemo(() => {                                           // world positions, outside the k = 1 frame
     const r = rng(88), a: number[][] = [];
     while (a.length < 4200) {
-      const x = 960 + (r() * 2 - 1) * 5900, y = GY - 330 - r() * 4520, ph = r(), ci = Math.floor(r() * INKS.length);
-      if (x > -70 && x < W + 70 && y > -70) continue;
-      const fx = 960 + (x - 960) / 6, fy = GY + (y - GY) / 6;
+      const fx = 760 + r() * 1160, fy = 30 + r() * 1040, ph = r(), ci = Math.floor(r() * INKS.length);   // where it lands after the zoom
+      if (r() > (fx - 760) / 300 + 0.15) continue;                          // a ragged left edge, not a wall
+      const x = PIV + (fx - PIV) * 6, y = GY + (fy - GY) * 6;
+      if (x > -70 && x < W + 70 && y > -70 && y < H + 70) continue;        // the k = 1 frame (the two groups) stays clear
       if (fx > PROB.x0 - 16 && fx < PROB.x0 + 172 && fy > PROB.y0 - 16 && fy < PROB.y0 + 172) continue;
       if (fx > 1060 && fx < 1290 && fy > 104 && fy < 150) continue;      // "the problem" label
       a.push([x, y, ci, ph]);
@@ -86,7 +91,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     return {pers, minds, rest: ord.slice(k)};
   }, []);
   const chains = useMemo(() => {                                           // speck relays toward the problem: short hops, no spokes
-    const fs = specks.map(([x, y]) => [960 + (x - 960) / 6, GY + (y - GY) / 6]);
+    const fs = specks.map(([x, y]) => [PIV + (x - PIV) / 6, GY + (y - GY) / 6]);
     const r = rng(2029), out: {nodes: number[]; ci: number; cell: number}[] = [];
     let tries = 0;
     while (out.length < 60 && tries++ < 4000) {
@@ -111,15 +116,15 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const tracks = useMemo<Track[]>(() => [
     {from: 1, tIn: 6.5, tOut: 10.2, hops: [[2, 7.3]]},
     {from: -2, tIn: 6.8, tOut: 10.2, hops: [[-1, 8.0]]},
-    {from: -4, tIn: 7.0, tOut: 10.2, hops: [[-3, 8.8]]},
+    {from: 0, tIn: 7.0, tOut: 10.2, hops: [[1, 8.8]]},
     ...VIS.map((i) => ({from: i, tIn: 10.3, tOut: 14.4, hops: [] as [number, number][], wr: [c.hour, cells.pers.get(i)!.t] as [number, number]})),
-    {from: -3, tIn: c.every - 0.3, tOut: 99, hops: [[-2, c.every + 0.4], [-1, c.every + 0.4 + HOP_LEN], [0, c.without + 1.2]], wr: [c.every, c.every + 0.4]},
+    {from: -2, tIn: c.every - 0.3, tOut: 99, hops: [[-1, c.every + 0.4], [0, c.every + 0.4 + HOP_LEN], [1, c.without + 1.2]], wr: [c.every, c.every + 0.4]},
   ], [c, cells]);
 
   // ---- camera ----
   const zoom = smooth(lin(u, c.mil, c.mil + 1.4));
   const k = Math.exp(Math.log(1 / 6) * zoom);
-  const wx = (x: number) => 960 + (x - 960) * k, wy = (y: number) => GY + (y - GY) * k;
+  const wx = (x: number) => PIV + (x - PIV) * k, wy = (y: number) => GY + (y - GY) * k;
   const near = 1 - lin(u, c.mil, c.mil + 0.35);                            // k = 1 furniture (labels, ticks) fades as the zoom starts
   const clk = (x: number) => (x < c.think ? x : c.think + 1.6 * (x - c.think));
   const sOf = (i: number) => 6 + hash(i + 30, 5) * 4 + clk(u);
@@ -132,12 +137,12 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   // paper state for a track at time u
   const trackAt = (tr: Track) => {
     if (u < tr.tIn || u > tr.tOut + 0.4) return null;
-    let holder = tr.from, x = SX(tr.from); const arms: {slot: number; ext: number; dir: number}[] = []; let read: {slot: number; v: number} | null = null;
+    let holder = tr.from, x = PX(tr.from); const arms: {slot: number; ext: number; dir: number}[] = []; let read: {slot: number; v: number} | null = null;
     for (let h = 0; h < tr.hops.length; h++) {
       const [to, t] = tr.hops[h]; if (u < t) break;
-      const st = paperHop(u - t, SX(holder), SX(to));
+      const st = paperHop(u - t, PX(holder), PX(to));
       if (u - t < HOP_ARRIVE) { x = st.x; arms.length = 0; arms.push({slot: holder, ext: st.give, dir: 1}, {slot: to, ext: st.take, dir: -1}); }
-      else { x = SX(to); arms.length = 0; if (st.take > 0) arms.push({slot: to, ext: st.take, dir: -1}); }
+      else { x = PX(to); arms.length = 0; if (st.take > 0) arms.push({slot: to, ext: st.take, dir: -1}); }
       if (st.read > 0) read = {slot: to, v: st.read};
       if (u - t >= HOP_ARRIVE) holder = to;
     }
@@ -161,7 +166,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       const s0 = B8_FRAMES / FPS + 4 + u;
       ctx.save();
       if (f <= 0) { ctx.beginPath(); hl.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); }
-      dm(face, s0, cx + (SX(0) - cx) * f, cy + (MY - cy) * f, FACE.R * z + (R0 - FACE.R * z) * f);
+      dm(face, s0, cx + (MX(0) - cx) * f, cy + (MY - cy) * f, FACE.R * z + (R0 - FACE.R * z) * f);
       ctx.restore();
       if (f <= 0) {                                                        // the glass: hairlines growing past the frame
         ctx.globalAlpha = 0.45 * (1 - e * 0.6); ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2 + e;
@@ -186,7 +191,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     const sF = sOf(FIRST);
     const copyPos = (j: number): [number, number] => {
       const gen = j < 2 ? 0 : Math.floor(Math.log2(j)), tb = c.copy + 0.6 * gen, a = snap((u - tb) / S4);
-      const par: [number, number] = j < 2 ? [SX(TR), MY] : copyPos(j - 2 ** gen);
+      const par: [number, number] = j < 2 ? [MX(TR), MY] : copyPos(j - 2 ** gen);
       return [par[0] + (sky[j][0] - par[0]) * a, par[1] + (sky[j][1] - par[1]) * a];
     };
     const nCopies = u < c.copy ? 0 : Math.min(sky.length, 2 ** (1 + Math.floor((u - c.copy) / 0.6)));
@@ -204,32 +209,25 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     }
     // ---- 3. the row of minds (and the copy over the new desk) ----
     if (rowA > 0) {
-      for (let i = -N; i <= N; i++) {
+      for (const i of [...VIS, TR]) {
         const isCopy = i === TR; if (isCopy && copyA <= 0) continue;
-        const sx = wx(SX(i)), sy = wy(MY), R = Rm * k * (isCopy ? copyA : rowA); if (sx + R < -20 || sx - R > W + 20) continue;
+        const sx = wx(MX(i)), sy = wy(MY), R = Rm * k * (isCopy ? copyA : rowA); if (sx + R < -20 || sx - R > W + 20) continue;
         const src = isCopy ? FIRST : i, s = sOf(src);
-        if (R >= 70 && Math.abs(src) <= 7) dm(u >= c.think ? hi.get(src)! : lo.get(src)!, s, sx, sy, R);
-        else if (R >= 26 && Math.abs(src) <= 18) dm(lo.get(src)!, s, sx, sy, R);
+        if (R >= 40) dm(u >= c.think ? hi.get(src)! : lo.get(src)!, s, sx, sy, R);
+        else if (R >= 18) dm(lo.get(src)!, s, sx, sy, R);
         else { const w = Math.max(6, R * 0.5); ctx.fillStyle = INKS[inkOf(src)]; ctx.fillRect(sx - w / 2, sy - w / 2, w, w); continue; }
         if (u >= c.every && (i === FIRST || showFind)) finding(sx, sy, R, i === FIRST && !showFind ? Math.min(FP.length, 1 + Math.floor((u - c.every) / 0.04)) : FP.length);
       }
     }
-    // ---- 4. ground line, "1 h" ticks, "=" per pair (steel) ----
-    ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2;
-    const gl = smooth(lin(u, c.crowd - 0.3, c.crowd + 0.3)); if (gl > 0) { ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(W / 2 - W / 2 * gl, GY); ctx.lineTo(W / 2 + W / 2 * gl, GY); ctx.stroke(); }
-    if (near > 0) {
-      for (const i of [...VIS, TR]) {
-        const x = wx(SX(i));
-        const tk = i === TR ? copyA : snap((u - c.because - 0.15) / S4); if (tk > 0) { ctx.globalAlpha = 0.7 * near * tk; ctx.beginPath(); ctx.moveTo(x, wy(535)); ctx.lineTo(x, wy(555)); ctx.stroke(); }
-        const eq = i === TR ? 0 : smooth(lin(u, c.crowd + 0.5, c.crowd + 0.9)); if (eq > 0) { ctx.globalAlpha = 0.8 * near * eq; ctx.beginPath(); ctx.moveTo(x - 13 * k, wy(580)); ctx.lineTo(x + 13 * k, wy(580)); ctx.moveTo(x - 13 * k, wy(591)); ctx.lineTo(x + 13 * k, wy(591)); ctx.stroke(); }
-      }
-    }
+    // ---- 4. the people's desk line (steel) ----
+    const gl = smooth(lin(u, c.crowd - 0.3, c.crowd + 0.3));
+    if (gl > 0) { const xa = wx(PX(TR) - 90), xb = wx(PX(2) + 90), xm = wx(PX(0)); ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(xm + (xa - xm) * gl, GY); ctx.lineTo(xm + (xb - xm) * gl, GY); ctx.stroke(); }
     ctx.globalAlpha = 1;
     // ---- 5. the people: seated at the desk (clipped at the desk line), papers handed on ----
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, GY); ctx.clip();
-    for (let i = -N; i <= N; i++) {
+    for (const i of [...VIS, TR]) {
       const rs = rise(i); if (rs <= 0) continue;
-      const x = wx(SX(i)); if (x < -60 || x > W + 60) continue;
+      const x = wx(PX(i)); if (x < -60 || x > W + 60) continue;
       const p = people.get(i)! as Person, h = PH * k * (i === TR ? 0.78 : 1), y = GY + (1 - rs) * h * 1.15;
       const o: PersonOpts = {turn: idleTurn(p, u, i) * rs, write: u > c.prof ? idleWrite(p, u + i) : 0};
       for (const st of ts) {
@@ -244,13 +242,13 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     }
     for (const st of ts) { if (!st || st.vis <= 0) continue; const x = wx(st.x); if (x < -30 || x > W + 30) continue; drawPaper(ctx, x, GY - 2 + (1 - st.vis) * 34 * k, k, st.written); }
     // speech between neighbours: three dots arcing head to head
-    for (const [a, t] of [[0, 8.6], [-4, 15.9], [1, c.without + 0.4]] as [number, number][]) {
-      const hy = wy(GY - PH * 0.9); drawSpeech(ctx, wx(SX(a)) + 20 * k, hy, wx(SX(a + 1)) - 20 * k, hy, u - t, k);
+    for (const [a, t] of [[-1, 8.6], [0, 15.9], [1, c.without + 0.4]] as [number, number][]) {
+      const hy = wy(GY - PH * 0.9); drawSpeech(ctx, wx(PX(a)) + 20 * k, hy, wx(PX(a + 1)) - 20 * k, hy, u - t, k);
     }
     ctx.restore();
     // ---- 6. learning: the person's decades of training, time-lapse (an ember bar under the desk, filling with the head) ----
     if (u >= c.skip) {
-      const x = wx(SX(TR)), a = smooth(lin(u, c.skip, c.skip + 0.5)) * near, bw = 330 * k, y = wy(GY + 52);
+      const x = wx(PX(TR)) + 40 * k, a = smooth(lin(u, c.skip, c.skip + 0.5)) * near, bw = 200 * k, y = wy(GY + 62);
       ctx.globalAlpha = 0.6 * a; ctx.strokeStyle = STEEL; ctx.lineWidth = 1; ctx.strokeRect(x - bw / 2, y, bw, 16 * k);
       drawEmber(ctx, x - bw / 2, y, bw * (0.6 * lin(u, c.skip, c.end)) / 0.6 * 0.6, 16 * k, a);
     }
@@ -273,7 +271,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     const rlA = 1 - lin(u, 14.5, 14.8);
     if (u >= c.worth && rlA > 0) {
       for (const i of VIS) {
-        const cl = cells.minds.get(i)!, [tx, ty] = cellC(cl[0]), x0 = SX(i) + (hash(i, 3) - 0.5) * 30, y0 = MY - 45;
+        const cl = cells.minds.get(i)!, [tx, ty] = cellC(cl[0]), x0 = MX(i) + (hash(i, 3) - 0.5) * 20, y0 = MY - 25;
         const pts = [[x0, y0]]; for (const f of [0.3, 0.55, 0.8]) { const nx = -(ty - y0), ny = tx - x0, L = Math.hypot(nx, ny); const j = (hash(i, f * 10) - 0.5) * 90; pts.push([x0 + (tx - x0) * f + nx / L * j, y0 + (ty - y0) * f + ny / L * j]); }
         pts.push([tx, ty]);
         const shown = Math.min(4, (u - c.worth) / 0.08);
@@ -306,17 +304,13 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Svg>
-      <g opacity={fa(c.sup, c.once)}><Tag x={64} y={120} t="a superintelligence, counted in hours" size={32} /></g>
-      {u > c.because && near > 0 && VIS.concat(u > c.dec ? [TR] : []).map((i) => <g key={'h' + i} opacity={near * (i === TR ? copyA : snap((u - c.because - 0.15) / S4))}><Tag x={SX(i) + 10} y={557} t="1 h" size={28} c={STEEL} mono /></g>)}
-      {roleA > 0 && VIS.map((i, j) => <g key={'r' + i} opacity={smooth(lin(u, c.ord + j * 0.05, c.ord + j * 0.05 + 0.4)) * near}><Tag x={SX(i)} y={GY + 40} t={ROLES[((i % 4) + 4) % 4]} size={28} c={K.mist} mono anchor="middle" /></g>)}
-      <g opacity={fa(c.crowd, c.once + 0.4)}><Tag x={W / 2} y={1000} t="1 figure = 1 professional · 1 mind = 1 AI copy · an hour each" size={28} c={K.mist} mono anchor="middle" /></g>
+      {roleA > 0 && VIS.map((i, j) => <g key={'r' + i} opacity={smooth(lin(u, c.ord + j * 0.05, c.ord + j * 0.05 + 0.4)) * near}><Tag x={PX(i)} y={GY + 40} t={ROLES[((i % 4) + 4) % 4]} size={28} c={K.mist} mono anchor="middle" /></g>)}
       {u > c.once && <g opacity={smooth(lin(u, c.once, c.once + 0.4))}><Tag x={1090} y={138} t="the problem" size={28} c={K.white} mono /></g>}
-      <g opacity={fa(c.worth, 14.5)}><Tag x={W / 2} y={1000} t="worth per hour: not measured" size={28} c={K.mist} mono anchor="middle" /></g>
-      <g opacity={fa(c.skip, c.mil) * near}><Tag x={1890} y={GY + 104} t="decades of training (time-lapse)" size={28} c={K.mist} mono anchor="end" /></g>
-      <g opacity={fa(c.dec, c.copy - 0.3)}><Tag x={SX(TR)} y={MY - R1 - 14} t="a copy: no training" size={28} c={K.mist} mono anchor="middle" /></g>
-      <g opacity={fa(c.copy, c.mil)}><Tag x={64} y={250} t="shared at once" size={28} c={K.white} mono /></g>
-      {fin && <g opacity={fa(c.every + 0.3, c.mil) + fa(c.without + 0.3, 99)}><Tag x={960 + (fin.x - 960) * k} y={GY + (u < c.mil ? 104 : 56)} t="hand to hand" size={28} c={K.white} mono anchor="middle" /></g>}
-      <g opacity={fa(c.mil + 0.6, 99)}><Tag x={W / 2} y={1000} t="thousands shown; the line says millions" size={28} c={K.mist} mono anchor="middle" /></g>
+      <g opacity={fa(c.skip, c.mil) * near}><Tag x={40} y={GY + 116} t="decades of training (time-lapse)" size={28} c={K.mist} mono /></g>
+      <g opacity={fa(c.dec, c.copy - 0.3)}><Tag x={1890} y={MY + R1 + 50} t="a copy: no training" size={28} c={K.mist} mono anchor="end" /></g>
+      <g opacity={fa(c.copy, c.mil)}><Tag x={1890} y={84} t="shared at once" size={28} c={K.white} mono anchor="end" /></g>
+      {fin && <g opacity={fa(c.every + 0.3, c.mil) + fa(c.without + 0.3, 99)}><Tag x={wx(fin.x)} y={GY + (u < c.mil ? 170 : 56)} t="hand to hand" size={28} c={K.white} mono anchor="middle" /></g>}
+      <g opacity={fa(c.mil + 0.6, 99)}><Tag x={64} y={1000} t="thousands shown; the line says millions" size={28} c={K.mist} mono /></g>
       <Tag x={64} y={1050} t="illustrative" size={28} c={K.mist} mono />
     </Svg>
   </AbsoluteFill>;

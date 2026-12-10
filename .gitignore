@@ -25,3 +25,6 @@ motion/public/open/*.mp4
 /review/deck/media/
 /review/notes/media/
 /review/notes2/media/
+/assets/models/**/*.stl
+/assets/models/**/*.STL
+/assets/models/**/*.npz
