@@ -64,7 +64,7 @@ const POD_FULL: [number, number, number, number][] = (() => {
 })();
 const NPOD = POD_FULL.length, NPOD0 = POD0.length;
 const SPACE = 84;
-const RISE0 = U.first - 0.45, RISE1 = RISE0 + 3.3;
+const RISE0 = U.first - 0.45, RISE1 = RISE0 + 4.0;
 // the wedge: hall 0 alone at the apex, every other hall at least 0.6 spacings further AWAY, spreading wide to left and right
 const HALLS: {dx: number; dz: number; fw: number; lt: number; t: number}[] = (() => {
   const a: {dx: number; dz: number; fw: number; lt: number; t: number}[] = [{dx: 0, dz: 0, fw: 0, lt: 0, t: 0}];
@@ -77,6 +77,7 @@ const HALLS: {dx: number; dz: number; fw: number; lt: number; t: number}[] = (()
   return a.sort((p, q) => p.t - q.t);
 })();
 const NH = HALLS.length;
+const NEARH = HALLS.map((hl, h) => (h > 0 && hl.fw <= 6.5 ? h : -1)).filter((h) => h > 0);
 const hallC = (h: number): V => [H0C[0] + HALLS[h].dx, PH, H0C[2] + HALLS[h].dz];
 // each pod's next hop toward its hall's centre pod (relays)
 const podC = (p: number): V => [(POD_FULL[p][0] + POD_FULL[p][2]) / 2, PH, (POD_FULL[p][1] + POD_FULL[p][3]) / 2];
@@ -104,15 +105,15 @@ const GATE: V = [HL.x1 - 9, 1.5, HL.z1];                 // the gate in hall 0's
 const T0 = add(C0, mul(R0[2], 40));
 const ROLL0 = (() => { const L = lookAt(C0, T0, 0); return Math.atan2(dot(R0[0], L[1]), dot(R0[0], L[0])); })();
 const ZOOM = 0.012;
-const C1 = add(add(H0C, mul(FWD, -150)), add(mul(UP, 150), mul(LAT, -20))), T1 = add(H0C, add(mul(FWD, 120), mul(LAT, -10)));
-const TR0 = U.that, TR1 = U.that + 2.3;
+const C1 = add(add(H0C, mul(FWD, -250)), add(mul(UP, 290), mul(LAT, 10))), T1 = add(H0C, add(mul(FWD, 70), mul(LAT, 10)));
+const TR0 = U.that, TR1 = U.that + 2.4;
 const camAt = (u: number): Cam => {
   const zs = 1 + ZOOM * Math.min(u, RISE0), k = smooth((u - RISE0) / (RISE1 - RISE0));
   let C = lerp(C0, C1, k), T = lerp(T0, T1, k);
-  const back = 0.07 * smooth((u - RISE1 + 0.8) / (TR0 - RISE1 + 0.8)) + 0.16 * smooth((u - TR0) / (TR1 - TR0)) + 0.025 * smooth((u - TR1) / 3);
+  const back = 0.05 * smooth((u - RISE1 + 1.2) / (TR0 - RISE1 + 1.2)) + 0.08 * smooth((u - TR0) / (TR1 - TR0)) + 0.015 * smooth((u - TR1) / 3);
   C = add(T, mul(sub(C, T), 1 + back));
-  const tr = smooth((u - TR0) / (TR1 - TR0)) + 0.06 * smooth((u - TR1) / 3);
-  C = add(C, mul(LAT, 150 * tr)); T = add(T, mul(LAT, 205 * tr));
+  const tr = smooth((u - TR0) / (TR1 - TR0)) + 0.04 * smooth((u - TR1) / 3);
+  C = add(C, mul(LAT, 95 * tr)); T = add(T, mul(LAT, 95 * tr));
   return {C, R: lookAt(C, T, ROLL0 * (1 - k)), f: F0 * zs + (F0 * 0.92 - F0 * zs) * k};
 };
 
@@ -120,7 +121,7 @@ const camAt = (u: number): Cam => {
 const GEN = [U.works + 0.1, U.works + 0.9, U.building + 0.45, U.building + 1.25];       // illustrative; steps land with the count
 const STEPS: [number, number, string, string][] = [[0, 322, '≈ 320 million', 'end of March 2027'], [GEN[1], 495, '≈ 500 million', 'end of June 2027'],
   [GEN[2], 762, '≈ 760 million', 'end of September 2027'], [GEN[3], 1161, '≈ 1.2 billion', 'end of 2027']];
-const GR = [7, 12, 20, 33];                               // radius (m) of generation g: ~x1.7 a step
+const GR = [8, 14, 24, 40];                               // radius (m) of generation g: ~x1.7 a step
 
 // ---- the minds: a jittered lattice in every pod (hall 0: 6 x 6 x 2; the field: 3 x 3), filled in rank order as the count grows ----
 const SITES = (() => {
@@ -227,8 +228,12 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
   // the model: generation g and the growth within its step
   const gNow = GEN.reduce((k, t, j) => (u >= t ? j : k), -1);
   const gK = gNow < 0 ? 0 : snap((u - GEN[gNow]) / 0.3);
-  const MC: V = VR === 'D' ? add(H0C, [0, 44, 0]) : add(H0C, [0, 12, 0]);
+  const MC: V = VR === 'D' ? add(H0C, [0, 80, 0]) : add(H0C, [0, 12, 0]);
   const modelDim = 1 - 0.4 * smooth((u - U.that - 0.4) / 1.0);
+  // the cable, gate -> the internet's gateway hub (screen space)
+  const GP0 = proj(cam, GATE), GWp: [number, number] = [HUBS[GW][0] + netX, HUBS[GW][1]];
+  const CAB = GP0 ? pl(catmull([[GP0[0], GP0[1]], [GP0[0] + 40, GP0[1] + 30], [GP0[0] + 0.5 * (GWp[0] - GP0[0]), Math.max(GP0[1], GWp[1]) + 60], [GWp[0] - 60, GWp[1] + 16], GWp], 14)) : null;
+  const tagAt = CAB ? at(CAB, CAB.L * 0.5) : [0, 0];
 
   const canvas = useCanvas((ctx) => {
     // LEDs on the still
@@ -366,11 +371,11 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
     //      it streams to the gate instead ----
     const MP = proj(cam, MC), GP = proj(cam, GATE);
     if (u >= U.works - 0.2) {
-      const NSTR = 34;
+      const NSTR = 26;
       for (let q = 0; q < NSTR; q++) {
         const cyc = 1.3, ph = hash(q, 41) * cyc, rep = Math.floor((u - U.works + ph) / cyc), te = (u - U.works + ph) - rep * cyc;
-        const cand = 1 + Math.floor(hash(q * 17 + 3, rep) * (NH - 1)), hl = HALLS[cand];
-        if (u < hl.t + 0.3) continue;
+        const cand = NEARH[Math.floor(hash(q * 17 + 3, rep) * NEARH.length)], hl = HALLS[cand];
+        if (u < hl.t + 0.3 || (u - te >= U.that && q % 3)) continue;
         let i = Math.round(hl.dx / SPACE), j = Math.round(-hl.dz / SPACE);
         const pts: V[] = [hallC(cand)];
         while (i || j) { if (Math.abs(i) >= Math.abs(j) && i) i -= Math.sign(i); else j -= Math.sign(j); pts.push([H0C[0] + i * SPACE, PH, H0C[2] - j * SPACE]); }
@@ -394,16 +399,16 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       const pxm = cam.f / MP[2], appear = snap((u - GEN[0]) / 0.4);
       if (VR === 'D') {
         const R = (GR[Math.max(0, gNow - 1)] + (GR[gNow] - GR[Math.max(0, gNow - 1)]) * (gNow ? gK : 1)) * pxm * (0.2 + 0.8 * appear);
-        // the rings: every earlier generation's size, hairline, the newest ring on top
-        for (let g = 0; g < gNow; g++) {
-          ctx.globalAlpha = 0.55 * modelDim; ctx.strokeStyle = STEEL; ctx.lineWidth = 1.1;
-          ctx.beginPath(); ctx.arc(MP[0], MP[1], GR[g] * pxm * 1.08, 0, 6.3); ctx.stroke();
-        }
-        if (gNow > 0 && gK < 1) { ctx.globalAlpha = (1 - gK) * 0.9; ctx.strokeStyle = GLASS; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(MP[0], MP[1], R * (1.08 + 0.25 * gK), 0, 6.3); ctx.stroke(); }
-        ctx.globalAlpha = 0.9; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(MP[0], MP[1], R * 1.04, 0, 6.3); ctx.fill();
-        ctx.globalAlpha = 1; ctx.strokeStyle = STEEL; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(MP[0], MP[1], R * 1.08, 0, 6.3); ctx.stroke();
+        ctx.globalAlpha = 0.9 - 0.35 * (1 - modelDim) / 0.4; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(MP[0], MP[1], R * 1.04, 0, 6.3); ctx.fill();
         ctx.globalAlpha = (0.55 + 0.15 * gNow) * modelDim;
         drawMind(ctx, gens[gNow], 6 + u, MP[0], MP[1], R * 0.95);
+        // the rings: every earlier generation's size stays as a hairline (tree rings), the current edge in steel
+        for (let g = 0; g < gNow; g++) {
+          ctx.globalAlpha = 0.7 * modelDim; ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(MP[0], MP[1], GR[g] * pxm * 1.08, 0, 6.3); ctx.stroke();
+        }
+        ctx.globalAlpha = modelDim; ctx.strokeStyle = STEEL; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(MP[0], MP[1], R * 1.08, 0, 6.3); ctx.stroke();
+        if (gNow > 0 && gK < 1) { ctx.globalAlpha = (1 - gK) * 0.9; ctx.strokeStyle = GLASS; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(MP[0], MP[1], R * (1.08 + 0.2 * gK), 0, 6.3); ctx.stroke(); }
         ctx.globalAlpha = 1;
       } else {
         // the stack: plate g sits on plate g-1, each wider; older plates dim but alive
@@ -426,10 +431,8 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
     // ---- "That changes": the cable from the gate to the internet's gateway; queries in (warm), work out (inks) ----
     const hubXY = (k: number): [number, number] => [HUBS[k][0] + netX, HUBS[k][1]];
     const leafXY = (l: number): [number, number] => [LEAVES[l].x + netX, LEAVES[l].y];
-    let cableP: PL | null = null;
-    if (u >= U.that && GP) {
-      const G = hubXY(GW), mid: [number, number] = [GP[0] + 0.45 * (G[0] - GP[0]), Math.max(GP[1], G[1]) + 70];
-      cableP = pl(catmull([[GP[0], GP[1]], [GP[0] + 40, GP[1] + 34], mid, [G[0] - 60, G[1] + 18], G], 14));
+    const cableP = u >= U.that ? CAB : null;
+    if (cableP && GP) {
       const reach = smooth((u - U.that - 0.05) / 0.9) * cableP.L;
       ctx.lineCap = 'round';
       ctx.strokeStyle = '#000'; ctx.lineWidth = 16; ctx.globalAlpha = 0.9; ctx.beginPath(); strokePart(ctx, cableP, 0, reach); ctx.stroke();
@@ -439,8 +442,11 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       // the gate: a small cool mark where the link leaves the hall
       ctx.strokeStyle = GLASS; ctx.lineWidth = 1.6; ctx.globalAlpha = gateOpen; ctx.strokeRect(GP[0] - 6, GP[1] - 6, 12, 12); ctx.globalAlpha = 1;
     }
-    // the internet
+    // the internet, on a soft black ground so the field never runs through it
     if (netA > 0) {
+      ctx.save(); ctx.translate(1560 + netX, 610); ctx.scale(1, 0.85); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 470);
+      g.addColorStop(0, `rgba(0,0,0,${0.9 * netA})`); g.addColorStop(0.7, `rgba(0,0,0,${0.82 * netA})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(-470, -470, 940, 940); ctx.restore();
       const hubIn = (k: number) => snap((u - U.that - 0.35 - 0.12 * k) / 0.3) * netA;
       // backbones
       ctx.strokeStyle = STEEL; ctx.lineCap = 'round';
@@ -563,7 +569,6 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
   const mR = MPl ? (VR === 'D' ? GR[Math.max(0, gNow)] * 1.1 : GR[Math.max(0, gNow)]) * cam.f / MPl[2] : 0;
   const tagModel = snap((u - U.next) / 0.3) * (1 - smooth((u - U.that - 0.3) / 0.6));
   const tagNet = snap((u - U.that - 1.0) / 0.4), tagQW = snap((u - U.once) / 0.3) * (1 - smooth((u - U.skilled - 0.3) / 0.5));
-  const G = [HUBS[GW][0] + netX, HUBS[GW][1]];
   const capA = 1 - snap((u - (U.first - 1.2)) / 0.3), capB = snap((u - (U.first - 0.8)) / 0.4) * (1 - snap((u - U.that - 0.6) / 0.3)), capC = snap((u - U.that - 0.9) / 0.3);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     {photo > 0 && <AbsoluteFill style={{transform: `scale(${zs})`, transformOrigin: '50% 50%', opacity: photo}}>
@@ -580,7 +585,7 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
         ? <KT x={MPl[0] - mR - 22} y={MPl[1] + 9} t="the next model" size={30} anchor="end" o={tagModel} />
         : <KT x={MPl[0] - mR * 1.1 - 22} y={MPl[1] - 10} t="the next model" size={30} anchor="end" o={tagModel} />)}
       {tagNet > 0 && <KT x={HUBS[1][0] + netX - 40} y={318} t="the internet" size={30} o={tagNet} />}
-      {tagQW > 0 && <><KT x={G[0] - 120} y={G[1] + 118} t="queries" size={24} c={GOLD} mono o={tagQW} /><KT x={G[0] - 120} y={G[1] + 148} t="work" size={24} c={GLASS} mono o={tagQW} /></>}
+      {tagQW > 0 && <><KT x={tagAt[0]} y={tagAt[1] - 26} t="queries in" size={24} c={GOLD} mono anchor="middle" o={tagQW} /><KT x={tagAt[0]} y={tagAt[1] + 44} t="work out" size={24} c={GLASS} mono anchor="middle" o={tagQW} /></>}
     </Svg>
     <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
     <Caption t="simulation (v5), typical run that goes well · halls and model generations illustrative" o={capB} />
