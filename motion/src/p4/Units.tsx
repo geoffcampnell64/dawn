@@ -116,7 +116,6 @@ export const Units: React.FC = () => {
   const lW = fade(s, 19.42, 19.82) * (1 - fade(s, 25.48, 26.19));
   const [wx, wy] = toS(X0 + 3.52 * (BW + G) - G, Y0 + BH);
   const lTW = fade(s, 21.84, 22.3) * (1 - fade(s, 25.48, 26.19));
-  const [ex, ey] = toS(...slot(Math.max(0, total - 1)));
   const l15 = fade(s, 29.6, 30.35), l4 = fade(s, 32.25, 33.15), lAI = fade(s, 35.21, 35.79);
     const [qx, qy] = toS(X0, Y0);
   const [q2x] = toS(X0 + 3.52 * (BW + G) - G, 0);
@@ -139,14 +138,13 @@ export const Units: React.FC = () => {
         <Tag x={b1x} y={b1y + 52} t="1 terawatt = 1,000 dots" size={30} anchor="middle" />
         <Tag x={b1x} y={b1y + 84} t="about a thousand large power stations" size={21} anchor="middle" c={K.mist} mono />
       </g>
+      {/* the year counter; once the count is done it gives way to the total (the grid is full, so the total sits here) */}
       {simOn && <g opacity={fade(s, 26.02, 26.48)}>
-        <Tag x={W - 110} y={196} t={yearShown} size={44} anchor="end" mono />
-        <Tag x={W - 110} y={226} t="simulation" size={20} anchor="end" c={K.mist} mono />
+        <g opacity={1 - l15}><Tag x={W - 110} y={196} t={yearShown} size={44} anchor="end" mono />
+          <Tag x={W - 110} y={226} t="simulation" size={20} anchor="end" c={K.mist} mono /></g>
+        <g opacity={l15}><Tag x={W - 110} y={196} t="about 17 TW" size={44} anchor="end" />
+          <Tag x={W - 110} y={226} t="end of 2040 · simulation" size={20} anchor="end" c={K.mist} mono /></g>
       </g>}
-      <g opacity={l15}>
-        <Tag x={Math.min(ex + 30, W - 330)} y={ey + 64} t="about 17 TW" size={44} />
-        <Tag x={Math.min(ex + 30, W - 330)} y={ey + 96} t="end of 2040 · simulation" size={20} c={K.mist} mono />
-      </g>
       <g opacity={l4}>
         <path d={`M${qx},${qy - 14} V${qy - 26} H${q2x} V${qy - 14}`} fill="none" stroke={K.white} strokeWidth={1.5} />
         <Tag x={(qx + q2x) / 2} y={qy - 40} t="today: about 3.5 TW" size={22} anchor="middle" c={K.mist} mono />
