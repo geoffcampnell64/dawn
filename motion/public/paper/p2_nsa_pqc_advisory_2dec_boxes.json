@@ -1,0 +1,62 @@
+{
+ "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+ "status": 200,
+ "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems > National Security Agency/Central Security Service > Press Release View",
+ "captured": "2026-12-10T03:41:44.755Z",
+ "viewport": "1920 wide, DPR 1",
+ "p2_nsa_pqc_advisory_2dec_full.png": {
+  "highlight": [
+   {
+    "text": "NSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC).",
+    "bbox": {
+     "x": 438,
+     "y": 365,
+     "w": 1014,
+     "h": 47
+    },
+    "lines": [
+     {
+      "x": 605,
+      "y": 365,
+      "w": 847,
+      "h": 21
+     },
+     {
+      "x": 438,
+      "y": 391,
+      "w": 372,
+      "h": 21
+     }
+    ]
+   }
+  ]
+ },
+ "p2_nsa_pqc_advisory_2dec_1080.png": {
+  "clip_top_page_y": 0,
+  "highlight": [
+   {
+    "text": "NSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC).",
+    "bbox": {
+     "x": 438,
+     "y": 365,
+     "w": 1014,
+     "h": 47
+    },
+    "lines": [
+     {
+      "x": 605,
+      "y": 365,
+      "w": 847,
+      "h": 21
+     },
+     {
+      "x": 438,
+      "y": 391,
+      "w": 372,
+      "h": 21
+     }
+    ]
+   }
+  ]
+ }
+}

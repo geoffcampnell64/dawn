@@ -1,0 +1,86 @@
+{
+ "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+ "status": 200,
+ "title": "Joint statement on transition to post-quantum cryptography \\ Anthropic",
+ "captured": "2026-12-10T03:41:55.224Z",
+ "viewport": "1920 wide, DPR 1",
+ "p2_industry_pqc_joint_2dec_full.png": {
+  "highlight": [
+   {
+    "text": "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible.",
+    "bbox": {
+     "x": 593,
+     "y": 384,
+     "w": 713,
+     "h": 99
+    },
+    "lines": [
+     {
+      "x": 593,
+      "y": 384,
+      "w": 698,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 410,
+      "w": 713,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 436,
+      "w": 660,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 462,
+      "w": 70,
+      "h": 21
+     }
+    ]
+   }
+  ]
+ },
+ "p2_industry_pqc_joint_2dec_1080.png": {
+  "clip_top_page_y": 0,
+  "highlight": [
+   {
+    "text": "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible.",
+    "bbox": {
+     "x": 593,
+     "y": 384,
+     "w": 713,
+     "h": 99
+    },
+    "lines": [
+     {
+      "x": 593,
+      "y": 384,
+      "w": 698,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 410,
+      "w": 713,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 436,
+      "w": 660,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 462,
+      "w": 70,
+      "h": 21
+     }
+    ]
+   }
+  ]
+ }
+}

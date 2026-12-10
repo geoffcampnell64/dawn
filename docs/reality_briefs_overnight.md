@@ -7,3 +7,11 @@
 4. **Only objects that belong:** the parts above and nothing else; no free-floating screws cloud, no text, no logos, no invented parts; parts spaced evenly along one horizontal axis like a technical drawing.
 5. **Reference:** Harmonic Drive CSD/SHG component sets and their published exploded drawings (harmonicdrive.net); frameless motor kits (Kollmorgen KBM); humanoid joint teardowns (humanoid.guide actuator report). Look: refs TCR1 / TCR15 (translucent glass-machine renders on black, one hard key).
 - Route: one Seedream 5.5 text-to-image still (approved, cap $0.10), checked at full size; 2.5D move and part labels in code on their words.
+
+## P3-029 (L77 "there at three in the morning, in any language, when a child's fever won't come down"): bedside at night, no people
+1. **Operation and place:** a parent at home with a feverish child at 3 a.m., asking a phone for help; any ordinary home (e.g. a flat in Nairobi, Delhi or Madrid). Shown as the bedside only: the parent and child are not shown (no generated people).
+2. **Equipment:** an ordinary smartphone lying face-up on a bedside table, screen lit (its content is drawn in code: the answer in Swahili, Hindi and Spanish); a digital stick thermometer; a glass of water; a small bottle of children's paracetamol syrup with a plastic oral dosing syringe (no readable labels).
+3. **People:** none in frame. In reality a parent sits on the bed edge; the child sleeps under the blanket out of frame.
+4. **Only objects that belong:** bedside table, the items above, the edge of a child's bed with a rumpled cotton blanket; nothing else; no glow, no fog, the phone screen is the only light.
+5. **Reference:** ordinary household items (digital thermometers, paracetamol oral suspension bottles with 5 ml dosing syringes as sold by pharmacies); look E "3 a.m. moment" in the look bible (deep blacks, one hard light source).
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot), checked at full size; slow 2.5D push; the phone's answer is rendered in code onto the screen.

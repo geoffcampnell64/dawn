@@ -1,8 +1,8 @@
 Within about two years, machines will likely be doing more of the world's thinking work than every person on Earth combined. A decade or so after that, they will be doing more of its physical work as well. Several of the researchers who have studied this the longest put the chance of it going badly wrong at around a coin flip. This film is about the version that goes well, and what it would take to get there.
 
-In an ordinary week, about three and a half billion people go to work. Roughly six in ten adults have a job, and they work a little over forty hours a week. Over a year that comes to something like eight trillion hours, which is the paid work the world runs on.
+In an ordinary week, most of the world's adults go to work.
 
-A trillion hours is impossible to picture, so picture each trillion as a single cube. The world's working year fills about eight of them. In 1800 it filled roughly one, and in 1900 about one and a half, and the total has grown mostly because there are more of us. About a quarter of it is mainly thinking, the work of managers, professionals, technicians and clerks. The rest is physical or done in person, in fields and factories, kitchens and care homes.
+Count that work in hours, and picture each trillion hours as a single cube. A rough estimate puts the world's working year in 1800 at a little over one cube. By 1900, the estimate is about two cubes. Today about three point six billion people work, on average a little over forty hours a week. Over a year, that comes to nearly eight trillion hours. The total has grown because there are more of us. About a quarter of it is mainly thinking, the work of teachers, nurses, office workers and managers. The rest is physical or done in person, in fields and factories, kitchens and care homes.
 
 Machines will overtake people at thinking work first, and quickly. The clearest evidence is a measurement. METR, a research group that tests how long a task an AI system can finish on its own, finds that the length of those tasks doubles about every three and a half months. A few years ago that meant tasks of a few minutes; now it means hours, and on this curve it soon means days.
 

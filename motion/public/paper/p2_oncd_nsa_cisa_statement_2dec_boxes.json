@@ -1,0 +1,62 @@
+{
+ "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+ "status": 200,
+ "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities | CISA",
+ "captured": "2026-12-10T03:41:38.340Z",
+ "viewport": "1920 wide, DPR 1",
+ "p2_oncd_nsa_cisa_statement_2dec_full.png": {
+  "highlight": [
+   {
+    "text": "Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.",
+    "bbox": {
+     "x": 292,
+     "y": 1343,
+     "w": 1328,
+     "h": 55
+    },
+    "lines": [
+     {
+      "x": 1150,
+      "y": 1343,
+      "w": 470,
+      "h": 23
+     },
+     {
+      "x": 292,
+      "y": 1374,
+      "w": 838,
+      "h": 23
+     }
+    ]
+   }
+  ]
+ },
+ "p2_oncd_nsa_cisa_statement_2dec_1080.png": {
+  "clip_top_page_y": 831,
+  "highlight": [
+   {
+    "text": "Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.",
+    "bbox": {
+     "x": 292,
+     "y": 512,
+     "w": 1328,
+     "h": 55
+    },
+    "lines": [
+     {
+      "x": 1150,
+      "y": 512,
+      "w": 470,
+      "h": 23
+     },
+     {
+      "x": 292,
+      "y": 543,
+      "w": 838,
+      "h": 23
+     }
+    ]
+   }
+  ]
+ }
+}

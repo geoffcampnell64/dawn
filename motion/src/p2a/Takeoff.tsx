@@ -17,7 +17,7 @@ const NG = 10;
 // spawn times (Part s): gen 2 on "trained", then the accelerating run from "Each generation arrives faster" (33.39)
 const BORN = [-20, 13.0, 33.4, 34.45, 35.3, 35.95, 36.5, 36.95, 37.32, 37.62];
 const GR = Array.from({length: NG}, (_, i) => 175 + 9 * i);                       // each generation a little bigger
-const GX = (() => { const x = [0]; for (let i = 1; i < NG; i++) x.push(x[i - 1] + (i === 1 ? 720 : 590)); return x; })();
+const GX = (() => { const x = [0]; for (let i = 1; i < NG; i++) x.push(x[i - 1] + (i === 1 ? 720 : 470)); return x; })();
 const GY = Array.from({length: NG}, (_, i) => (i % 2 ? 40 : -30) * (i > 1 ? 1 : 0.4));
 const RELAY_T = [16.99, 18.35, 18.99, 20.83];                                     // data, tasks, grades, safety tests
 const RELAY_L = ['training data', 'practice tasks', 'grades', 'safety tests'];
@@ -27,7 +27,7 @@ const DRIFT_AT = 25.9, CARRY_AT = 28.43, LEARN_AT = 31.87, SAMPLE_AT = 22.63, FE
 // camera keyframes: Part time -> world centre and zoom (eased between)
 const CAM: [number, number, number, number][] = [
   [10.6, 0, 0, 1.18], [12.7, 40, 0, 1.12], [14.6, 360, 10, 0.98], [32.6, 372, 10, 1.0],
-  [38.6, (GX[NG - 1]) / 2, 0, 0.305], [57.8, GX[NG - 1] / 2, -6, 0.322],
+  [38.6, GX[NG - 1] / 2 + 15, 40, 0.318], [57.8, GX[NG - 1] / 2 + 15, 40, 0.334],
 ];
 const cam = (t: number) => {
   let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
@@ -36,22 +36,34 @@ const cam = (t: number) => {
   return {x: a[1] + (b[1] - a[1]) * u, y: a[2] + (b[2] - a[2]) * u, k: Math.exp(Math.log(a[3]) + (Math.log(b[3]) - Math.log(a[3])) * u)};
 };
 // the ink index that drifts in each mind: its least-used cluster ink that still holds >= 6% of the neurons
-const driftIndex = (m: ReturnType<typeof buildMind>) => {
+export const driftIndex = (m: ReturnType<typeof buildMind>) => {
   const cnt = new Array(INKS.length).fill(0); let n = 0;
   for (let i = 0; i < m.col.length; i++) if (m.neuron[i]) { cnt[m.col[i]]++; n++; }
   const c = [...cnt.keys()].filter((k) => k > 0 && cnt[k] > n * 0.06).sort((a, b) => cnt[a] - cnt[b]);
   return c[0] ?? 1;
 };
-const drawWith = (ctx: CanvasRenderingContext2D, m: ReturnType<typeof buildMind>, d: number, drifted: boolean, s: number, x: number, y: number, R: number) => {
+export const drawWith = (ctx: CanvasRenderingContext2D, m: ReturnType<typeof buildMind>, d: number, drifted: boolean, s: number, x: number, y: number, R: number) => {
   const keep = INKS[d]; if (drifted) INKS[d] = DRIFT;
   drawMind(ctx, m, s, x, y, R);
   INKS[d] = keep;
 };
 
+// a relay's hops in world space: from inside gen i to inside gen i+1, its lane (q) kept, endpoints re-picked each epoch
+const relayPts = (i: number, q: number, ep: number): [number, number][] => {
+  const pts: [number, number][] = [], hop = 4, lane = (q - 1.5) * 74;
+  for (let h = 0; h <= hop; h++) {
+    const u = h / hop, x = GX[i] + (GX[i + 1] - GX[i]) * u, y = GY[i] + (GY[i + 1] - GY[i]) * u, end = h === 0 || h === hop;
+    const R = h === 0 ? GR[i] : GR[i + 1];
+    pts.push(end ? [x + (hash(q * 13 + h, ep + i * 101) - 0.5) * R * 0.6, y + lane * 0.6 + (hash(q * 17 + h, ep * 3 + i) - 0.5) * R * 0.5]
+      : [x + (hash(q * 19 + h, ep + i) - 0.5) * 40, y + lane + (hash(q * 23 + h, ep * 5 + i) - 0.5) * 22]);
+  }
+  return pts;
+};
+
 export const Takeoff: React.FC = () => {
   const f = useCurrentFrame(), t = AT + f / FPS;
   const ref = useRef<HTMLCanvasElement>(null);
-  const minds = useMemo(() => GR.map((R, i) => buildMind(4100 + i * 977, Math.round(260 + R * 2.6), Math.round(500 + R * 5), 70, true)), []);
+  const minds = useMemo(() => GR.map((R, i) => buildMind(4100 + i * 977, Math.round(300 + R * 3.4), Math.round(600 + R * 6), 70, true)), []);
   const dIdx = useMemo(() => minds.map(driftIndex), [minds]);
   const c = cam(t);
   const sx = (x: number) => (x - c.x) * c.k + W / 2, sy = (y: number) => (y - c.y) * c.k + H / 2 + 20;
@@ -77,13 +89,7 @@ export const Takeoff: React.FC = () => {
     // the bold relays: gen 1 -> gen 2 (four, on their words), then one per later generation. Alive: endpoints re-pick each epoch.
     const relay = (i: number, q: number, startT: number, ink: string) => {
       if (t < startT) return;
-      const pts: [number, number][] = [];
-      const hop = 4;
-      for (let h = 0; h <= hop; h++) {
-        const u = h / hop, x = GX[i] + (GX[i + 1] - GX[i]) * u, y = GY[i] + (GY[i + 1] - GY[i]) * u;
-        const j = h === 0 || h === hop ? 0.55 : 0.9, R = h === 0 ? GR[i] : h === hop ? GR[i + 1] : 150;
-        pts.push([x + (hash(q * 13 + h, ep + i * 101) - 0.5) * R * j * (h === 0 || h === hop ? 1 : 0.4), y + (hash(q * 17 + h, ep * 3 + i) - 0.5) * R * j + (q - 1.5) * 46 * (h === 0 || h === hop ? 0.3 : 1)]);
-      }
+      const hop = 4, pts = relayPts(i, q, ep);
       const shown = Math.min(hop, (t - startT) / 0.09);                     // drawn hop by hop as it first lands
       ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = Math.max(2, 3 * Math.min(1, c.k * 1.4)); ctx.lineJoin = 'miter';
       ctx.beginPath(); ctx.moveTo(sx(pts[0][0]), sy(pts[0][1]));
@@ -101,7 +107,7 @@ export const Takeoff: React.FC = () => {
       if (!alive(i)) continue;
       const drifted = i === 0 ? t >= DRIFT_AT : i === 1 ? t >= LEARN_AT : true;
       const local = t - BORN[i] + (i === 0 ? 0 : 0);
-      drawWith(ctx, minds[i], dIdx[i], drifted, i === 0 ? t + 8 : local, sx(GX[i]), sy(GY[i]), GR[i] * 1.6 * c.k);
+      drawWith(ctx, minds[i], dIdx[i], drifted, i === 0 ? t + 8 : local, sx(GX[i]), sy(GY[i]), GR[i] * 2.1 * c.k);
     }
     // the people: a few ember squares checking a handful of nodes; from "Each generation arrives faster" they move on
     // down the chain at a person's pace and fall behind
@@ -140,11 +146,11 @@ export const Takeoff: React.FC = () => {
   const fence = smooth(u01(t, FENCE_AT + 0.5, FENCE_AT + 1.3));
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-    {RELAY_T.map((rt, q) => lab(sx((GX[0] + GX[1]) / 2) - 70, sy(-250 + q * 0) - 10 + q * 36 - 70, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, 26.6, 27.4)), 24))}
+    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, 26.6, 27.4)), 24))}
     {lab(sx(GX[1]) - 150, sy(GY[1] + GR[1] * 1.45 + 30) + 30, 'people check a small sample', EMB.hot, u01(t, SAMPLE_AT, SAMPLE_AT + 0.3) * (1 - u01(t, 31.0, 31.8)), 24)}
     {lab(sx(GX[0]) - 120, sy(GY[0] - GR[0] * 1.05) - 40, 'goals drift slightly', DRIFT, u01(t, DRIFT_AT, DRIFT_AT + 0.3) * (1 - u01(t, 31.0, 31.8)), 24)}
-    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 2.0) - 58, 'generation 1', '#C9C2B6', u01(t, 10.8, 11.6) * (1 - u01(t, 32.6, 33.2)), 22)}
-    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 2.0) - 58, 'generation 2', '#C9C2B6', u01(t, 13.6, 14.2) * (1 - u01(t, 32.6, 33.2)), 22)}
+    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, 10.8, 11.6) * (1 - u01(t, 32.6, 33.2)), 22)}
+    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, 13.6, 14.2) * (1 - u01(t, 32.6, 33.2)), 22)}
     {lab(sx(GX[0] - 330) + 4, sy(-430) - 44, 'one private company', '#F5E6DE', fence, 28)}
   </AbsoluteFill>;
 };

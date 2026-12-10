@@ -37,8 +37,10 @@ import {MachineStyles} from './charts/MachineStyles';
 import {MachineStylesA} from './charts/MachineStylesA';
 import {ChartKit} from './charts/ChartKit';
 import {Metr, TwiceAsFast, ResearchShare, FortyWeeks, PremiseRuler, Runs, PhysicalCrossover, TwoCrossovers, Odds} from './charts/P1Charts';
+import {P3A, P3A_FRAMES} from './p3a/P3A';
 
 import {P2A, P2A_FRAMES} from './p2a/P2A';
+import {P3B, P3B_FRAMES} from './p3b/P3B';
 
 export const Root: React.FC = () => (
   <>
@@ -112,5 +114,7 @@ export const Root: React.FC = () => (
     <Composition id="TYPE-number-v01" component={TypeFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'number' as const}} />
     <Composition id="P7-HALDANE" component={TypeFrames} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'haldane' as const}} />
     <Composition id="P2A" component={P2A} durationInFrames={P2A_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="P3B" component={P3B} durationInFrames={P3B_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="P3A" component={P3A} durationInFrames={P3A_FRAMES} fps={FPS} width={W} height={H} />
   </>
 );

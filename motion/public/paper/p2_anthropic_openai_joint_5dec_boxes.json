@@ -1,0 +1,62 @@
+{
+ "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+ "status": 200,
+ "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography \\ Anthropic",
+ "captured": "2026-12-10T03:41:50.615Z",
+ "viewport": "1920 wide, DPR 1",
+ "p2_anthropic_openai_joint_5dec_full.png": {
+  "highlight": [
+   {
+    "text": "In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet.",
+    "bbox": {
+     "x": 593,
+     "y": 312,
+     "w": 702,
+     "h": 47
+    },
+    "lines": [
+     {
+      "x": 593,
+      "y": 312,
+      "w": 702,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 338,
+      "w": 663,
+      "h": 21
+     }
+    ]
+   }
+  ]
+ },
+ "p2_anthropic_openai_joint_5dec_1080.png": {
+  "clip_top_page_y": 0,
+  "highlight": [
+   {
+    "text": "In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet.",
+    "bbox": {
+     "x": 593,
+     "y": 312,
+     "w": 702,
+     "h": 47
+    },
+    "lines": [
+     {
+      "x": 593,
+      "y": 312,
+      "w": 702,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 338,
+      "w": 663,
+      "h": 21
+     }
+    ]
+   }
+  ]
+ }
+}

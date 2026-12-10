@@ -1,0 +1,86 @@
+{
+ "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+ "status": 200,
+ "title": "Discovering cryptographic weaknesses with Claude \\ Anthropic",
+ "captured": "2026-12-10T03:42:00.989Z",
+ "viewport": "1920 wide, DPR 1",
+ "p2_anthropic_crypto_research_28jul_full.png": {
+  "highlight": [
+   {
+    "text": "Now, we have found that Claude is able to find mathematical flaws in the algorithms themselves.",
+    "bbox": {
+     "x": 593,
+     "y": 1415,
+     "w": 658,
+     "h": 47
+    },
+    "lines": [
+     {
+      "x": 593,
+      "y": 1415,
+      "w": 658,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 1441,
+      "w": 90,
+      "h": 21
+     },
+     {
+      "x": 1117,
+      "y": 1415,
+      "w": 134,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 1441,
+      "w": 94,
+      "h": 21
+     }
+    ]
+   }
+  ]
+ },
+ "p2_anthropic_crypto_research_28jul_1080.png": {
+  "clip_top_page_y": 899,
+  "highlight": [
+   {
+    "text": "Now, we have found that Claude is able to find mathematical flaws in the algorithms themselves.",
+    "bbox": {
+     "x": 593,
+     "y": 516,
+     "w": 658,
+     "h": 47
+    },
+    "lines": [
+     {
+      "x": 593,
+      "y": 516,
+      "w": 658,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 542,
+      "w": 90,
+      "h": 21
+     },
+     {
+      "x": 1117,
+      "y": 516,
+      "w": 134,
+      "h": 21
+     },
+     {
+      "x": 593,
+      "y": 542,
+      "w": 94,
+      "h": 21
+     }
+    ]
+   }
+  ]
+ }
+}

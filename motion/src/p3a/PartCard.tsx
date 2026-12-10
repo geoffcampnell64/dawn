@@ -1,0 +1,13 @@
+// P3-001: "Part Three. The Mind." The approved Part card, reused: the heat-vision Earth (earth/Earth.tsx, as the opening's
+// title move leaves it for Part One) with the Part card type and Gap Ruler over it (type/HeatFrames, overlay). Part Three's
+// face is Africa (docs/plan_film_wide.md, Earth motif): the camera sits over the Gulf of Guinea looking east across the continent.
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {Earth} from '../earth/Earth';
+import {HeatFrames} from '../type/HeatFrames';
+
+export const PartCard: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
+  <Earth lat={3} lon={8} alt={0.6} pitch={53} heading={90} decl={0} sunLon={141.5} dLon={1.4} dSun={0} grade={0} dawn={1.4} lights={1}
+    heat={1} heatR={1.45} shiftX={330} shiftY={30} />
+  <HeatFrames variant="part" part={3} mode="thermal" overlay />
+</AbsoluteFill>;

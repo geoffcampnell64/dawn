@@ -107,7 +107,7 @@ def fbm(rs, h, w, scales):
 
 def slate_base(seed, w, h, frame=True):
     rs = np.random.RandomState(seed)
-    base = np.array([33, 37, 36], np.float32)
+    base = np.array([46, 51, 49], np.float32)
     cloud = fbm(rs, h, w, [(w / 10, 1.0), (w / 40, 0.5), (w / 160, 0.25)])
     dust = np.clip(cloud * 0.5 + 0.1, 0, None)
     img = base[None, None] + dust[..., None] * np.array([18, 19, 19], np.float32)
