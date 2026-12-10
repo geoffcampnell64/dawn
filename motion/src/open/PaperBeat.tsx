@@ -20,8 +20,10 @@ const Page1: React.FC<{x: number; y: number; w: number; rot: number; hl: number}
     <Img src={staticFile('paper/espai_p1-01.png')} style={{width: '100%', filter: 'brightness(0.96) contrast(1.02)'}} />
     {HL.map((r, i) => {
       const t = Math.max(0, Math.min(1, hl * 2 - i * 0.8));                   // line 1, then line 2
-      return <div key={i} style={{position: 'absolute', left: r.x * k, top: r.y * k, width: r.w * k * easeInOut(t), height: r.h * k,
-        background: 'rgba(255,234,0,0.62)', mixBlendMode: 'multiply', borderRadius: 3 * k}} />;
+      // the film's highlighter (sectionA/PaperPages.tsx): fluorescent yellow multiplied onto the paper, the pen's tip a
+      // little wider than the type (8/4 px on the 1800 px METR pages = 6/3 px on this 1275 px scan)
+      return <div key={i} style={{position: 'absolute', left: (r.x - 6) * k, top: (r.y - 3) * k, width: (r.w + 12) * k * easeInOut(t), height: (r.h + 6) * k,
+        background: 'rgba(255,234,0,0.62)', mixBlendMode: 'multiply', borderRadius: 4 * k}} />;
     })}
   </div>;
 };
@@ -29,7 +31,7 @@ const Page1: React.FC<{x: number; y: number; w: number; rot: number; hl: number}
 export const PaperBeat: React.FC = () => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = easeInOut(f / Math.max(1, durationInFrames - 1));
   const k = 1.0 + 0.55 * u, tx = -40 * u, ty = 60 * u;                          // push in on the title
-  const hl = Math.max(0, Math.min(1, (f / FPS - 0.7) / 1.6));                  // the highlighter sweeps the title
+  const hl = Math.max(0, Math.min(1, (f / FPS - 0.5) / 1.6));                  // the highlighter lands on "researchers" (0.52 s in) and sweeps the title
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: '50% 30%'}}>
       <Page src="paper/espai_p23-23.png" x={1180} y={90} w={720} rot={6} z={1} />

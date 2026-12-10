@@ -1,11 +1,13 @@
-// B6-B7 (L23, new take vo/P1v2/L23.mp3): "The hall fills" (docs/design_dc.md, revision 2). One continuous shot, L23 -> L25.
-// The approved hall still (P1-A16_dc_hall_v3) with a solved camera (tools/edit/sectionB_hall.py -> hall.json): a slow push that is
-// a pure zoom about the principal point, so the steel wire model stays locked while it draws block by block in stepper snaps.
-// The photo dims to black, the camera rises until all four walls are in frame, and the LEDs bloom into marks (1 mark = 1 million
-// engineer-equivalents, simulation medoid: 319 M at the start of 2027 -> 974 M at the start of 2028, quarterly). The walls bow by
-// local density (<= 3%). Relays converge on the centre block, where the next model grows. On "That changes" the left wall's joints
-// snap and its segments swing out; minds flow into the black. On "start to finish" one bold relay runs through the gap to a small
-// square that sits exactly where B8's glass speck is (match-cut). Word times: vo/P1v2/L23.words.json (seconds into L23).
+// B6-B7 (L23, new take vo/P1v2/L23.mp3): "The hall fills" (docs/design_dc.md, revision 3, Geoff's 10 Dec notes). One continuous shot, L23 -> L25.
+// The approved hall still (P1-A16_dc_hall_v3) with a solved camera (tools/edit/sectionB_hall.py -> hall.json): a slow push that is a
+// pure zoom, so the steel wire model stays locked while it draws block by block in stepper snaps. The photo dims to black and the
+// camera rises over the campus: the photo's hall plus 12 more like it, receding. The minds live INSIDE each pod's wireframe (the black
+// cubes): a 6 x 6 x 2 lattice per pod, minds blooming into it and packing it (1 mark = 20,000 engineer-equivalents, simulation medoid:
+// 319 M at the start of 2027 -> 974 M at the start of 2028, quarterly = 15,950 -> 48,700 marks of 55,224 slots). Every mind is alive
+// (MINDS style: inks, hairlines forming and breaking, relays). Relays run pod to pod toward each hall's centre; in the photo's hall they
+// end at the next model. On "That changes" the left wall's joints snap and a fibre bundle runs out of the gap: work leaving the hall,
+// pulses few and slow at first, then accelerating. On "start to finish" one bold relay runs through the gap to a small square exactly
+// where B8's glass speck is (match-cut). Word times: vo/P1v2/L23.words.json (seconds into L23).
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {FPS, H, W} from '../lib/theme';
@@ -52,7 +54,7 @@ const seg = (ctx: CanvasRenderingContext2D, cam: Cam, a: V, b: V) => {
 const CAM0 = hall.camera, F0 = CAM0.f, C0 = CAM0.C as V, R0 = CAM0.R as V[];
 const T0 = add(C0, mul(R0[2], 40));
 const ROLL0 = (() => { const L = lookAt(C0, T0, 0); return Math.atan2(dot(R0[0], L[1]), dot(R0[0], L[0])); })();
-const C1: V = [-60, 95, 75], T1: V = [15, 0, -36];
+const C1: V = [-75, 105, 80], T1: V = [30, 0, -50];
 const ZOOM = 0.012;                                   // the push on the still: +1.2% a second, a pure zoom
 const RISE0 = 6.95, RISE1 = 9.9;
 const camAt = (u: number): Cam => {
@@ -65,74 +67,95 @@ const camAt = (u: number): Cam => {
   return {C, R: lookAt(C, T, ROLL0 * (1 - k)), f: F0 * zs + (F0 - F0 * zs) * k};
 };
 
-// ---- the hall model ----
+
+// ---- the campus: the photo's hall (0) and 12 more like it, 84 m apart, nearest first ----
 const HL = hall.hall, PH = hall.pod.h, STEEL = '#AFB7C2', GLASS = '#8FE3FF', EMBER_T = '#F06A2A';
-const PODS = hall.pods as [number, number, number, number][];
-const CENTRE: V = (() => { let best = PODS[0], bd = 1e9; for (const p of PODS) { const d = Math.hypot((p[0] + p[2]) / 2 - (HL.x0 + HL.x1) / 2, (p[1] + p[3]) / 2 - (HL.z0 + HL.z1) / 2); if (d < bd) { bd = d; best = p; } } return [(best[0] + best[2]) / 2, PH, (best[1] + best[3]) / 2]; })();
-// walls: 0 left (x = x0, opens), 1 far-left (z = z0), 2 far-right (x = x1), 3 near (z = z1); 12 segments each
+const POD0 = hall.pods as [number, number, number, number][], NPOD = POD0.length;
+const SPACE = 84;
+const HALLS: [number, number][] = (() => {
+  const a: [number, number][] = [];
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (![[0, 2], [0, 3], [1, 3]].some(([p, q]) => p === i && q === j)) a.push([i * SPACE, -j * SPACE]);
+  return a.sort((p, q) => Math.hypot(p[0], p[1]) - Math.hypot(q[0], q[1]));
+})();
+const NH = HALLS.length;
+const hallT = (h: number) => 5.9 + 0.12 * (h - 1);                        // halls 1.. draw in snaps as the photo dims
+const PODS: [number, number, number, number][] = HALLS.flatMap(([dx, dz]) => POD0.map((p) => [p[0] + dx, p[1] + dz, p[2] + dx, p[3] + dz] as [number, number, number, number]));
+const podC = (p: number): V => [(PODS[p][0] + PODS[p][2]) / 2, PH, (PODS[p][1] + PODS[p][3]) / 2];
+const CI = (() => { let best = 0, bd = 1e9; POD0.forEach((p, i) => { const d = Math.hypot((p[0] + p[2]) / 2 - (HL.x0 + HL.x1) / 2, (p[1] + p[3]) / 2 - (HL.z0 + HL.z1) / 2); if (d < bd) { bd = d; best = i; } }); return best; })();
+const CENTRE = podC(CI);
+// relay graph: each pod's next hop, an adjacent pod (<= 9 m) closer to its hall's centre pod
+const NEXT = POD0.map((p, i) => {
+  const c = podC(i), dc = Math.hypot(c[0] - CENTRE[0], c[2] - CENTRE[2]), opts: number[] = [];
+  POD0.forEach((_, j) => { const d = podC(j); if (Math.hypot(d[0] - c[0], d[2] - c[2]) < 9 && Math.hypot(d[0] - CENTRE[0], d[2] - CENTRE[2]) < dc - 2) opts.push(j); });
+  return opts.length ? opts[Math.floor(hash(i, 77) * opts.length)] : -1;
+});
+const PDC = POD0.map((_, i) => { const c = podC(i); return Math.hypot(c[0] - CENTRE[0], c[2] - CENTRE[2]); });
+// walls of hall 0: 0 left (x = x0, opens), 1 far-left (z = z0), 2 far-right (x = x1), 3 near (z = z1); 12 segments each
 const WALLS: {A: V; B: V; n: V}[] = [
   {A: [HL.x0, 0, HL.z1], B: [HL.x0, 0, HL.z0], n: [-1, 0, 0]}, {A: [HL.x0, 0, HL.z0], B: [HL.x1, 0, HL.z0], n: [0, 0, -1]},
   {A: [HL.x1, 0, HL.z0], B: [HL.x1, 0, HL.z1], n: [1, 0, 0]}, {A: [HL.x1, 0, HL.z1], B: [HL.x0, 0, HL.z1], n: [0, 0, 1]}];
 const NSEG = 12, OPEN = [5, 10];                       // wall 0 segments 5..10 swing out; joints 6..11 snap
 const jointT = (j: number) => U.that + 0.06 * (j - 6);
-// the wire is drawn block by block, nearest to the still's camera first: one block a snap (3 frames) for the first ten, then four
+// hall 0's wire is drawn block by block, nearest to the still's camera first: one block a snap (3 frames) for the first ten, then four
 type Item = {kind: 'pod' | 'tray' | 'wall'; i: number; d: number};
 const ITEMS: Item[] = [
-  ...PODS.map((p, i) => ({kind: 'pod' as const, i, d: Math.hypot((p[0] + p[2]) / 2 - C0[0], (p[1] + p[3]) / 2 - C0[2])})),
+  ...POD0.map((p, i) => ({kind: 'pod' as const, i, d: Math.hypot((p[0] + p[2]) / 2 - C0[0], (p[1] + p[3]) / 2 - C0[2])})),
   ...hall.trays.map((t, i) => ({kind: 'tray' as const, i, d: Math.hypot((t[0][0] + t[1][0]) / 2 - C0[0], (t[0][2] + t[1][2]) / 2 - C0[2]) * 0.6})),
   ...WALLS.map((wl, i) => ({kind: 'wall' as const, i, d: 1000 + Math.hypot((wl.A[0] + wl.B[0]) / 2 - C0[0], (wl.A[2] + wl.B[2]) / 2 - C0[2])})),
 ].sort((a, b) => a.d - b.d);
 const itemT = (k: number) => U.country + (3 / FPS) * (k < 10 ? k : 10 + Math.floor((k - 10) / 4));
 
-// ---- the count (simulation medoid, `eng`, wargame_round4_all_series.js; quarterly) ----
-const STEPS: [number, number, string, string][] = [            // [time, marks, readout, date]
+// ---- the count (simulation medoid, `eng`, wargame_round4_all_series.js; quarterly); 1 mark = 20,000 engineer-equivalents ----
+const PER = 20000;
+const STEPS: [number, number, string, string][] = [            // [time, millions, readout, date]
   [0, 319, '≈ 320 million', 'start of 2027'], [7.6, 426, '≈ 430 million', 'April 2027'], [8.15, 570, '≈ 570 million', 'July 2027'],
   [8.7, 755, '≈ 760 million', 'October 2027'], [9.25, 974, '≈ 970 million', 'start of 2028']];
-const NMARK = 974, NBIG = 24, NOUT = 230;
+const MK = STEPS.map((s) => Math.round((s[1] * 1e6) / PER));   // 15,950 ... 48,700 marks
 
-type Mark = {p: V; R: number; seed: number; off: number; born: number; dC: number; nb: [number, number]; hop: number};
+// ---- the minds: a jittered 6 x 6 x 2 lattice inside every pod; each pod fills evenly as the count grows ----
+const LX = 6, LY = 2, SLOT = LX * LX * LY, NS = PODS.length * SLOT, PITCH = 6.4 / LX;
+const SITES = (() => {
+  const r = rng(2027), x = new Float32Array(NS), y = new Float32Array(NS), z = new Float32Array(NS), born = new Float32Array(NS).fill(1e9);
+  const ink = new Uint8Array(NS), off = new Float32Array(NS), nb = new Int32Array(NS * 3).fill(-1), key = new Float32Array(NS);
+  for (let p = 0; p < PODS.length; p++) {
+    const [x0, z0] = PODS[p], perm = Array.from({length: SLOT}, (_, i) => i);
+    for (let i = SLOT - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+    for (let s = 0; s < SLOT; s++) {
+      const i = p * SLOT + s, ix = s % LX, iz = Math.floor(s / LX) % LX, iy = Math.floor(s / (LX * LX));
+      x[i] = x0 + (ix + 0.5) * PITCH + (r() - 0.5) * 0.4; z[i] = z0 + (iz + 0.5) * PITCH + (r() - 0.5) * 0.4; y[i] = 0.5 + iy + (r() - 0.5) * 0.3;
+      ink[i] = r() < 0.12 ? 0 : 1 + Math.floor(r() * (INKS.length - 1)); off[i] = r() * 5;
+      if (ix < LX - 1) nb[i * 3] = i + 1; if (iz < LX - 1) nb[i * 3 + 1] = i + LX; if (iy < LY - 1) nb[i * 3 + 2] = i + LX * LX;
+      key[i] = (perm[s] + r()) / SLOT;
+    }
+  }
+  const ord = Array.from({length: NS}, (_, i) => i).sort((a, b) => key[a] - key[b]);
+  ord.forEach((i, rk) => {
+    const k = MK.findIndex((m) => rk < m); if (k < 0) return;
+    const h = Math.floor(i / SLOT / NPOD);
+    born[i] = k > 0 ? STEPS[k][0] + hash(i, 3) * 0.3 : h === 0 ? U.data + hash(i, 1) * 0.95 : hallT(h) + 0.1 + hash(i, 1) * 0.5;
+  });
+  return {x, y, z, born, ink, off, nb};
+})();
+const NS0 = NPOD * SLOT;                                         // hall 0's sites come first
+
 // the next model's radius (m): a step each 1.2 s epoch from "building", each step snapping in 4 frames
 const modelRm = (u: number) => { const t = u - U.building; if (t < 1.2) return 3.6; const st = Math.floor(t / 1.2); return 3.6 + 1.15 * (st - 1 + snap((t - st * 1.2) / 0.17)); };
-const inPod = (x: number, z: number, m: number) => PODS.some((p) => x > p[0] - m && x < p[2] + m && z > p[1] - m && z < p[3] + m);
+const NFIB = 36;
 
 export const Hall: React.FC<{t0: number}> = () => {
   const frame = useCurrentFrame(), u = frame / FPS;
   const cam = camAt(u);
-
-  // marks: Poisson disc in the aisles; the first 319 hug the racks (where the LEDs are), later ones pack the aisle middles
-  const marks = useMemo(() => {
-    const r = rng(2027), pts: {x: number; z: number; s: number}[] = [];
-    for (let t = 0; t < 40000 && pts.length < NMARK + NBIG; t++) {
-      const x = HL.x0 + 0.9 + r() * (HL.x1 - HL.x0 - 1.8), z = HL.z0 + 0.9 + r() * (HL.z1 - HL.z0 - 1.8);
-      if (inPod(x, z, 0.35) || pts.some((q) => (q.x - x) ** 2 + (q.z - z) ** 2 < 1.05 * 1.05)) continue;
-      let dp = 1e9; for (const p of PODS) dp = Math.min(dp, Math.hypot(Math.max(p[0] - x, 0, x - p[2]), Math.max(p[1] - z, 0, z - p[3])));
-      pts.push({x, z, s: dp + r() * 1.2});
-    }
-    // the 24 nearest the risen camera's corner are full minds; the rest are marks in fill order
-    const byNear = [...pts].sort((a, b) => Math.hypot(a.x - HL.x0, a.z - HL.z1) - Math.hypot(b.x - HL.x0, b.z - HL.z1));
-    const big = new Set(byNear.slice(0, NBIG));
-    const small = pts.filter((q) => !big.has(q)).sort((a, b) => a.s - b.s).slice(0, NMARK);
-    const all = [...small, ...byNear.slice(0, NBIG)];
-    const out: Mark[] = all.map((q, i) => {
-      const big1 = i >= small.length, k = big1 ? 0 : STEPS.findIndex((s, j) => j + 1 === STEPS.length || i < STEPS[j][1]);
-      const born = big1 ? U.data + hash(i, 2) * 0.9 : k === 0 ? U.data + hash(i, 1) * 0.95 : STEPS[k][0] + hash(i, 3) * 0.3;
-      return {p: [q.x, 0.9 + r() * 0.9, q.z], R: big1 ? 1.25 : 0.5 + r() * 0.16, seed: 9000 + i * 7919, off: r() * 3, born,
-        dC: Math.hypot(q.x - CENTRE[0], q.z - CENTRE[2]), nb: [-1, -1], hop: -1};
-    });
-    for (let i = 0; i < out.length; i++) {
-      const c: [number, number][] = [];
-      for (let j = 0; j < out.length; j++) if (j !== i && (out[i].p[0] - out[j].p[0]) ** 2 + (out[i].p[2] - out[j].p[2]) ** 2 < 100) c.push([(out[i].p[0] - out[j].p[0]) ** 2 + (out[i].p[2] - out[j].p[2]) ** 2, j]);
-      c.sort((a, b) => a[0] - b[0]); out[i].nb = [c[0] ? c[0][1] : -1, c[1] ? c[1][1] : -1];
-      let best = -1, bs = 1e9;                                   // the next relay hop: a neighbour within 7 m that is closer to the centre
-      for (let q = 0; q < Math.min(40, c.length) && c[q][0] < 49; q++) { const j = c[q][1], s = out[j].dC + hash(i, j) * 2.5; if (out[j].dC < out[i].dC - 1.5 && s < bs) { bs = s; best = j; } }
-      out[i].hop = best;
-    }
-    return out;
-  }, []);
-  const minds = useMemo(() => marks.map((m, i) => (i >= NMARK ? buildMind(m.seed, 110, 160, 40, true) : buildMind(m.seed, 12, 16, 40, true))), [marks]);
-  const outMinds = useMemo(() => Array.from({length: NOUT}, (_, i) => buildMind(77000 + i * 131, 12, 16, 40, true)), []);
+  const tpl = useMemo(() => Array.from({length: 48}, (_, i) => buildMind(9000 + i * 7919, 12, 16, 40, true)), []);
   const model = useMemo(() => buildMind(20261223, 900, 1800, 40, true), []);
   const speck = useMemo(() => buildMind(2027, 60, 150, 120, true), []);           // B8's speck network (CubesB8 mindA)
+  const buf = useMemo(() => ({X: new Float32Array(NS), Y: new Float32Array(NS), Z: new Float32Array(NS)}), []);
+  // the fibres start at minds in the pods along the opening
+  const zA0 = HL.z1 + (HL.z0 - HL.z1) * (OPEN[0] / NSEG), zB0 = HL.z1 + (HL.z0 - HL.z1) * ((OPEN[1] + 1) / NSEG);
+  const fibSrc = useMemo(() => {
+    const c: number[] = [];
+    for (let i = 0; i < NS0; i++) if (SITES.born[i] < U.that && SITES.x[i] < HL.x0 + 12 && SITES.z[i] < zA0 - 1 && SITES.z[i] > zB0 + 1) c.push(i);
+    return Array.from({length: NFIB}, (_, f) => c[Math.floor(hash(f, 41) * c.length)]);
+  }, []);
 
   const photo = 1 - smooth((u - U.data) / 1.2);
   const zs = 1 + ZOOM * Math.min(u, RISE0);
@@ -150,11 +173,21 @@ export const Hall: React.FC<{t0: number}> = () => {
       });
       ctx.globalAlpha = 1;
     }
-    // shown marks and the wall bow: local density (marks within 9 m of a joint), <= 3% of the wall's length at the densest joint
-    const shown = (i: number) => u >= marks[i].born;
-    const bloomOf = (i: number) => snap((u - marks[i].born) / 0.35);
-    const dens = (p: V) => { let c = 0; for (let i = 0; i < marks.length; i++) if (shown(i) && (marks[i].p[0] - p[0]) ** 2 + (marks[i].p[2] - p[2]) ** 2 < 81) c++; return c; };
-    const DMAX = 26;
+    // ---- project every site once ----
+    const {X, Y, Z} = buf, {x: sx, y: sy, z: sz, born, ink, off, nb} = SITES;
+    const [r0, r1, r2] = cam.R, [cx, cy, cz] = cam.C;
+    for (let i = 0; i < NS; i++) {
+      if (u < born[i] - 0.3) { Z[i] = -1; continue; }
+      const dx = sx[i] - cx, dy = sy[i] - cy, dz = sz[i] - cz, q = r2[0] * dx + r2[1] * dy + r2[2] * dz;
+      if (q <= NEAR) { Z[i] = -1; continue; }
+      X[i] = W / 2 + (cam.f * (r0[0] * dx + r0[1] * dy + r0[2] * dz)) / q; Y[i] = H / 2 + (cam.f * (r1[0] * dx + r1[1] * dy + r1[2] * dz)) / q; Z[i] = q;
+      if (X[i] < -80 || X[i] > W + 80 || Y[i] < -80 || Y[i] > H + 80) Z[i] = -1;
+    }
+    const bloomOf = (i: number) => snap((u - born[i]) / 0.35);
+    const fade = (q: number) => Math.max(0.28, Math.min(1, 1.3 - q / 380));          // distance falls toward black
+    // the wall bow: local density (hall 0's minds within 9 m of a joint), <= 3% of the wall's length at the densest joint
+    const dens = (p: V) => { let c = 0; for (let i = 0; i < NS0; i++) if (u >= born[i] && (sx[i] - p[0]) ** 2 + (sz[i] - p[2]) ** 2 < 81) c++; return c; };
+    const DMAX = 110;
     const joints = WALLS.map((wl) => {
       const L = Math.hypot(...sub(wl.B, wl.A));
       return Array.from({length: NSEG + 1}, (_, j) => {
@@ -162,21 +195,33 @@ export const Hall: React.FC<{t0: number}> = () => {
         return add(base, mul(wl.n, b));
       });
     });
-    // ---- the steel wire, block by block ----
-    ctx.strokeStyle = STEEL; ctx.lineWidth = 1.1; ctx.globalAlpha = 0.9 - 0.25 * (1 - photo); ctx.beginPath();
+    const podBox = (p: [number, number, number, number]) => {
+      const [x0, z0, x1, z1] = p, c: [number, number][] = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+      for (let q = 0; q < 4; q++) {
+        const [ax, az] = c[q], [bx, bz] = c[(q + 1) % 4];
+        seg(ctx, cam, [ax, 0, az], [bx, 0, bz]); seg(ctx, cam, [ax, PH, az], [bx, PH, bz]); seg(ctx, cam, [ax, 0, az], [ax, PH, az]);
+      }
+    };
+    // ---- the steel wire: hall 0 block by block; the other halls each in one snap, fading with distance ----
+    ctx.strokeStyle = STEEL; ctx.lineWidth = 1.1;
+    for (let h = 1; h < NH; h++) {
+      const a = snap((u - hallT(h)) / (3 / FPS)); if (a <= 0) continue;
+      const [dx, dz] = HALLS[h], q = toCam(cam, [(HL.x0 + HL.x1) / 2 + dx, 0, (HL.z0 + HL.z1) / 2 + dz])[2];
+      ctx.globalAlpha = a * 0.75 * fade(q); ctx.beginPath();
+      for (let p = 0; p < NPOD; p++) podBox(PODS[h * NPOD + p]);
+      const c: V[] = [[HL.x0 + dx, 0, HL.z0 + dz], [HL.x1 + dx, 0, HL.z0 + dz], [HL.x1 + dx, 0, HL.z1 + dz], [HL.x0 + dx, 0, HL.z1 + dz]];
+      for (let k = 0; k < 4; k++) { const A = c[k], B = c[(k + 1) % 4]; seg(ctx, cam, A, B); seg(ctx, cam, add(A, [0, HL.h, 0]), add(B, [0, HL.h, 0])); seg(ctx, cam, A, add(A, [0, HL.h, 0])); }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 0.9 - 0.25 * (1 - photo); ctx.beginPath();
     ITEMS.forEach((it, k) => {
       if (u < itemT(k)) return;
-      if (it.kind === 'pod') {
-        const [x0, z0, x1, z1] = PODS[it.i], c: [number, number][] = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
-        for (let q = 0; q < 4; q++) {
-          const [ax, az] = c[q], [bx, bz] = c[(q + 1) % 4];
-          seg(ctx, cam, [ax, 0, az], [bx, 0, bz]); seg(ctx, cam, [ax, PH, az], [bx, PH, bz]); seg(ctx, cam, [ax, 0, az], [ax, PH, az]);
-        }
-      } else if (it.kind === 'tray') { const t = hall.trays[it.i] as V[]; seg(ctx, cam, t[0], t[1]); }
+      if (it.kind === 'pod') podBox(POD0[it.i]);
+      else if (it.kind === 'tray') { const t = hall.trays[it.i] as V[]; seg(ctx, cam, t[0], t[1]); }
       else {
         const J = joints[it.i], wl = WALLS[it.i], d = unit(sub(wl.B, wl.A)), Ls = Math.hypot(...sub(wl.B, wl.A)) / NSEG;
         for (let s = 0; s < NSEG; s++) {
-          let a = J[s], b = J[s + 1];
+          const a = J[s]; let b = J[s + 1];
           if (it.i === 0 && s >= OPEN[0] && s <= OPEN[1]) {                         // a leaf: hinged at its near joint, swings out
             const th = (Math.PI * 0.44) * snap((u - jointT(s + 1) - 4 / FPS) / 0.6);
             if (th > 0) b = add(a, add(mul(d, Ls * Math.cos(th)), mul(wl.n, Ls * Math.sin(th))));
@@ -188,60 +233,89 @@ export const Hall: React.FC<{t0: number}> = () => {
       }
     });
     ctx.stroke(); ctx.globalAlpha = 1;
-    // joints snapping: a lime square for 4 frames each
-    for (let j = OPEN[0] + 1; j <= OPEN[1] + 1; j++) {
+    for (let j = OPEN[0] + 1; j <= OPEN[1] + 1; j++) {                               // joints snapping: a lime square for 4 frames each
       const t = u - jointT(j); if (t < 0 || t > 4 / FPS) continue;
       const P = proj(cam, add(joints[0][j], [0, HL.h / 2, 0])); if (!P) continue;
       ctx.fillStyle = INKS[1]; ctx.fillRect(P[0] - 6, P[1] - 6, 12, 12);
     }
 
-    // ---- projected marks ----
-    const S = marks.map((m) => proj(cam, m.p));
-    // hairlines between neighbouring minds, forming and breaking each epoch
-    const ep = Math.floor(u / 0.7), te = u - ep * 0.7;
+    // ---- the minds ----
+    const sp = (i: number) => (cam.f * PITCH) / Z[i];                                 // lattice spacing on screen (px)
+    // hairlines between lattice neighbours, forming and breaking on each mind's own epoch
     ctx.lineWidth = 0.8;
     for (let pc = 0; pc < INKS.length; pc++) {
-      ctx.strokeStyle = INKS[pc]; ctx.globalAlpha = pc === 0 ? 0.16 : 0.32; ctx.beginPath();
-      for (let i = 0; i < marks.length; i++) {
-        if (i % INKS.length !== pc || !S[i] || bloomOf(i) < 1) continue;
-        for (let q = 0; q < 2; q++) {
-          const j = marks[i].nb[q]; if (!S[j] || bloomOf(j) < 1) continue;
-          const now = hash(i * 5 + q, ep) < 0.55, was = hash(i * 5 + q, ep - 1) < 0.55;
+      ctx.strokeStyle = INKS[pc]; ctx.globalAlpha = pc === 0 ? 0.18 : 0.34; ctx.beginPath();
+      for (let i = 0; i < NS; i++) {
+        if (ink[i] !== pc || Z[i] < 0 || u < born[i] + 0.35) continue;
+        const s = sp(i); if (s < 4.5) continue;
+        const ep = Math.floor((u + off[i]) / 0.7), te = (u + off[i]) - ep * 0.7;
+        for (let q = 0; q < 3; q++) {
+          const j = nb[i * 3 + q]; if (j < 0 || Z[j] < 0 || u < born[j] + 0.35) continue;
+          const now = hash(i * 3 + q, ep) < 0.45, was = hash(i * 3 + q, ep - 1) < 0.45;
           const f = now && was ? 1 : now ? snap(te / 0.25) : was ? 1 - snap(te / 0.12) : 0; if (f <= 0) continue;
-          ctx.moveTo(S[i]![0], S[i]![1]); ctx.lineTo(S[i]![0] + (S[j]![0] - S[i]![0]) * f, S[i]![1] + (S[j]![1] - S[i]![1]) * f);
+          ctx.moveTo(X[i], Y[i]); ctx.lineTo(X[i] + (X[j] - X[i]) * f, Y[i] + (Y[j] - Y[i]) * f);
         }
       }
       ctx.stroke();
     }
-    ctx.globalAlpha = 1;
-    // the minds (LED points first, then bloom)
-    marks.forEach((m, i) => {
-      const P = S[i]; if (!P || u < m.born - 0.3) return;
-      const b = bloomOf(i), Rpx = Math.min(i >= NMARK ? 60 : 30, (m.R * cam.f) / P[2]);
-      if (b < 1) { ctx.globalAlpha = 1 - b; ctx.fillStyle = '#EAF4FF'; ctx.fillRect(P[0] - 1.5, P[1] - 1.5, 3, 3); ctx.globalAlpha = 1; }
-      if (b > 0) drawMind(ctx, minds[i], 5 + u + m.off, P[0], P[1], Rpx * (0.15 + 0.85 * b));
-    });
-
-    // ---- relays toward the centre block (from "works"); from "building" all of them end there ----
-    const PC = proj(cam, CENTRE);
-    if (u >= U.works && PC) {
-      const rep = Math.floor((u - U.works) / 0.6), rte = (u - U.works) - rep * 0.6;
-      for (let q = 0; q < 6; q++) {
-        let cur = -1;
-        for (let t = 0; t < 30 && cur < 0; t++) { const c = Math.floor(hash(q * 31 + t, rep) * NMARK); if (marks[c].dC > 16 && marks[c].hop >= 0) cur = c; }
-        if (cur < 0) continue;
-        const path: [number, number][] = [];
-        for (let h = 0; h < 7 && cur >= 0 && S[cur]; h++) { path.push([S[cur]![0], S[cur]![1]]); cur = marks[cur].hop; if (cur >= 0 && marks[cur].dC < 6) break; }
-        if (u >= U.building) path.push([PC[0], PC[1]]); else path.splice(4);
-        const shown = Math.min(path.length - 1, rte / 0.07);
-        ctx.strokeStyle = INKS[1 + ((rep + q * 2) % (INKS.length - 1))]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2.4;
-        ctx.beginPath(); ctx.moveTo(path[0][0], path[0][1]);
-        const fh = Math.floor(shown), fr = snap(shown - fh);
-        for (let h = 1; h <= fh; h++) ctx.lineTo(path[h][0], path[h][1]);
-        if (fh < path.length - 1) ctx.lineTo(path[fh][0] + (path[fh + 1][0] - path[fh][0]) * fr, path[fh][1] + (path[fh + 1][1] - path[fh][1]) * fr);
-        ctx.stroke();
-        for (let h = 0; h <= fh; h++) ctx.fillRect(path[h][0] - 3.5, path[h][1] - 3.5, 7, 7);
+    // far minds: flickering squares of their ink; mid: a small mind (a node and three satellites that snap about); near: full minds
+    const near: number[] = [];
+    for (let i = 0; i < NS; i++) if (Z[i] > 0 && u > born[i] && sp(i) >= 40) near.push(i);
+    for (let pc = 0; pc < INKS.length; pc++) {
+      ctx.fillStyle = INKS[pc]; ctx.strokeStyle = INKS[pc];
+      for (const band of [0, 1, 2]) {
+        ctx.globalAlpha = [0.45, 0.7, 1][band]; ctx.beginPath();
+        for (let i = 0; i < NS; i++) {
+          if (ink[i] !== pc || Z[i] < 0) continue;
+          const s = sp(i), a = fade(Z[i]) * (hash(i, Math.floor((u + off[i]) * 5)) < 0.85 ? 1 : 0.45), bd = a < 0.5 ? 0 : a < 0.85 ? 1 : 2;
+          if (bd !== band) continue;
+          const b = bloomOf(i);
+          if (b <= 0) { if (u >= born[i] - 0.3) ctx.rect(X[i] - 1, Y[i] - 1, 2, 2); continue; }          // the LED point before it blooms
+          if (s >= 40) continue;
+          const w = Math.max(1.3, s * 0.13) * (0.4 + 0.6 * b);
+          ctx.rect(X[i] - w / 2, Y[i] - w / 2, w, w);
+          if (s >= 9) {                                                                // the satellites
+            const ep = Math.floor((u + off[i]) / 0.7), te = (u + off[i]) - ep * 0.7, k = snap(te / (4 / FPS));
+            for (let q = 0; q < 3; q++) {
+              const mv = hash(i * 7 + q, ep) < 0.4, A = (q / 3) * 6.283 + hash(i, q) * 2, ja = mv ? hash(i * 7 + q, ep - 1) : hash(i * 7 + q, ep);
+              const th = A + (ja + (hash(i * 7 + q, ep) - ja) * k) * 1.4, rr = s * (0.18 + 0.12 * hash(i, q + 5)) * b, ww = w * 0.6;
+              ctx.rect(X[i] + Math.cos(th) * rr - ww / 2, Y[i] + Math.sin(th) * rr * 0.75 - ww / 2, ww, ww);
+            }
+          }
+        }
+        ctx.fill();
       }
+    }
+    ctx.globalAlpha = 1;
+    for (const i of near) drawMind(ctx, tpl[i % tpl.length], 5 + u + off[i], X[i], Y[i], Math.min(70, sp(i) * 0.42) * (0.15 + 0.85 * bloomOf(i)));
+
+    // ---- relays pod to pod toward each hall's centre pod (from "works"); in hall 0 from "building" they end at the next model ----
+    if (u >= U.works) {
+      const siteIn = (p: number, salt: number) => { for (let t = 0; t < 12; t++) { const i = p * SLOT + Math.floor(hash(p * 13 + t, salt) * SLOT); if (u >= born[i] + 0.35 && Z[i] > 0) return i; } return -1; };
+      const PC = proj(cam, CENTRE);
+      for (let h = 0; h < NH; h++) {
+        const per = h === 0 ? 6 : 2, cyc = 0.6 + h * 0.03, rep = Math.floor((u - U.works) / cyc + hash(h, 9)), rte = (u - U.works) + hash(h, 9) * cyc - rep * cyc;
+        if (h > 0 && u < hallT(h) + 0.5) continue;
+        const hc = toCam(cam, add(CENTRE, [HALLS[h][0], 0, HALLS[h][1]])); if (hc[2] <= NEAR) continue;
+        for (let q = 0; q < per; q++) {
+          let p0 = -1; for (let t = 0; t < 20 && p0 < 0; t++) { const c = Math.floor(hash(q * 31 + t + h * 101, rep) * NPOD); if (PDC[c] > 16 && NEXT[c] >= 0) p0 = c; }
+          if (p0 < 0) continue;
+          const path: [number, number][] = [];
+          for (let k = 0, p = p0; k < 7 && p >= 0; k++, p = NEXT[p]) { const i = siteIn(h * NPOD + p, rep * 7 + q); if (i >= 0) path.push([X[i], Y[i]]); if (PDC[p] < 6) break; }
+          if (h === 0 && u >= U.building && PC) path.push([PC[0], PC[1]]);
+          if (path.length < 2) continue;
+          const shown = Math.min(path.length - 1, rte / 0.07);
+          ctx.globalAlpha = h === 0 ? 1 : 0.8 * fade(hc[2]);
+          ctx.strokeStyle = INKS[1 + ((rep + q * 2 + h) % (INKS.length - 1))]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = h === 0 ? 2.4 : 1.6;
+          ctx.beginPath(); ctx.moveTo(path[0][0], path[0][1]);
+          const fh = Math.floor(shown), fr = snap(shown - fh);
+          for (let k = 1; k <= fh; k++) ctx.lineTo(path[k][0], path[k][1]);
+          if (fh < path.length - 1) ctx.lineTo(path[fh][0] + (path[fh + 1][0] - path[fh][0]) * fr, path[fh][1] + (path[fh + 1][1] - path[fh][1]) * fr);
+          ctx.stroke();
+          const ws = h === 0 ? 7 : 4; for (let k = 0; k <= fh; k++) ctx.fillRect(path[k][0] - ws / 2, path[k][1] - ws / 2, ws, ws);
+        }
+      }
+      ctx.globalAlpha = 1;
     }
     // ---- the next model: grows a step each 1.2 s epoch from "building", held through the pause ----
     if (u >= U.building - 0.4) {
@@ -252,46 +326,49 @@ export const Hall: React.FC<{t0: number}> = () => {
       }
     }
 
-    // ---- the opening: outflow through the gap, hairlines to the frame edges ----
+    // ---- the opening: a fibre bundle runs out of the gap; pulses few and slow at first, then accelerating ----
     const zA = joints[0][OPEN[0]][2], zB = joints[0][OPEN[1] + 1][2];
-    if (u >= U.that) {
-      for (let i = 0; i < NOUT; i++) {
-        const ts = U.that + 0.3 + (i / NOUT) * 4.4 + hash(i, 1) * 0.2, t = u - ts; if (t < 0) continue;
-        const th = (0.55 + hash(i, 2) * 0.95), sp = 30 + hash(i, 3) * 90;
-        const z = zA + (zB - zA) * (0.1 + 0.8 * hash(i, 4)), D = sp * (1 - Math.exp(-t / 2.2));
-        const p: V = [HL.x0 + 1.2 - D * Math.cos(th), 0.9 + hash(i, 5) * 0.9, z - D * Math.sin(th)];
-        const P = proj(cam, p); if (!P) continue;
-        if (Math.hypot(P[0] - SQ.x, P[1] - SQ.y) < 150) continue;                    // the job square stays in clear black
-        drawMind(ctx, outMinds[i], 5 + u + hash(i, 6) * 3, P[0], P[1], Math.min(30, (0.55 * cam.f) / P[2]) * (0.15 + 0.85 * snap(t / 0.3)));
-      }
-      const gate = proj(cam, [HL.x0, 1.3, (zA + zB) / 2]);
-      const reach = smooth((u - U.that - 0.3) / 2.2), hep = Math.floor(u / 0.7);
-      if (gate && reach > 0) {
-        ctx.lineWidth = 1;
-        for (let q = 0; q < 22; q++) {
-          if (hash(q, hep) > 0.75) continue;
-          let src = -1; for (let t = 0; t < 40 && src < 0; t++) { const c = Math.floor(hash(q * 13 + t, 5) * NMARK); if (marks[c].p[0] < HL.x0 + 14 && marks[c].p[2] < zA && marks[c].p[2] > zB - 6 && S[c]) src = c; }
-          if (src < 0) continue;
-          const A = S[src]!, e = hash(q, 9), E: [number, number] = e < 0.55 ? [-20, 40 + e / 0.55 * 480] : [((e - 0.55) / 0.45) * 900, -20];
-          const k = Math.min(1, reach * (0.6 + hash(q, 3) * 0.8)), p1 = Math.min(1, k * 2), p2 = Math.max(0, k * 2 - 1);
-          ctx.strokeStyle = INKS[Math.floor(hash(q, 11) * INKS.length)]; ctx.globalAlpha = 0.5;
-          ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(A[0] + (gate[0] - A[0]) * p1, A[1] + (gate[1] - A[1]) * p1);
-          if (p2 > 0) ctx.lineTo(gate[0] + (E[0] - gate[0]) * p2, gate[1] + (E[1] - gate[1]) * p2);
-          ctx.stroke();
+    const gate = proj(cam, [HL.x0, 1.3, (zA + zB) / 2]);
+    if (u >= U.that && gate) {
+      const E: [number, number] = [-80, gate[1] - 40], dE = [E[0] - gate[0], E[1] - gate[1]], LE = Math.hypot(dE[0], dE[1]);
+      const nx = -dE[1] / LE, ny = dE[0] / LE;
+      const reach = smooth((u - U.that - 0.15) / 0.9);
+      const t = u - U.that - 0.6, TV = 1.5, V0 = 0.2;                                // speed (fibre lengths a second) grows e-fold each 1.5 s
+      const phi = (x: number) => V0 * TV * (Math.exp(x / TV) - 1), vel = V0 * Math.exp(Math.max(0, t) / TV);
+      const traffic = Math.min(1, Math.max(0, t) / 4);
+      for (let f = 0; f < NFIB; f++) {
+        const i = fibSrc[f]; if (i === undefined || Z[i] < 0) continue;
+        const o = (f - (NFIB - 1) / 2) / ((NFIB - 1) / 2);
+        const zo = zA + (zB - zA) * (0.15 + 0.7 * hash(f, 2)), P1 = proj(cam, [HL.x0, 0.5 + hash(f, 3) * 1.3, zo]); if (!P1) continue;
+        const N2: [number, number] = [gate[0] + dE[0] * 0.25 + nx * o * 9, gate[1] + dE[1] * 0.25 + ny * o * 9];
+        const P3: [number, number] = [E[0] + nx * o * 26, E[1] + ny * o * 26];
+        const pts: [number, number][] = [[X[i], Y[i]], [P1[0], P1[1]]];
+        for (let k = 1; k <= 24; k++) { const s = k / 24, a = (1 - s) * (1 - s), b = 2 * s * (1 - s), c = s * s; pts.push([a * P1[0] + b * N2[0] + c * P3[0], a * P1[1] + b * N2[1] + c * P3[1]]); }
+        const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+        const L = cum[cum.length - 1];
+        const at = (s: number): [number, number] => { const d = Math.max(0, Math.min(1, s)) * L; let k = 1; while (k < cum.length - 1 && cum[k] < d) k++; const g = (d - cum[k - 1]) / Math.max(1e-6, cum[k] - cum[k - 1]); return [pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * g, pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * g]; };
+        const span = (s0: number, s1: number) => { const A = at(s0); ctx.moveTo(A[0], A[1]); for (let k = 1; k < pts.length; k++) { const s = cum[k] / L; if (s <= s0) continue; if (s >= s1) break; ctx.lineTo(pts[k][0], pts[k][1]); } const B = at(s1); ctx.lineTo(B[0], B[1]); };
+        ctx.strokeStyle = STEEL; ctx.globalAlpha = 0.28 + 0.3 * traffic; ctx.lineWidth = 1; ctx.beginPath(); span(0, reach); ctx.stroke();
+        if (t <= 0) continue;
+        ctx.globalAlpha = 1; ctx.lineWidth = 2.4;
+        const len = Math.min(0.3, 0.025 + 0.022 * vel);
+        for (let j = 0; j < 60; j++) {                                                  // pulse j leaves at te (ever more often)
+          const te = 1.1 * Math.log(1 + (j + hash(f, 7)) / 0.45); if (te > t) break;
+          const s = phi(t) - phi(te); if (s - len > 1) continue;
+          ctx.strokeStyle = INKS[1 + Math.floor(hash(f * 61 + j, 8) * (INKS.length - 1))]; ctx.beginPath(); span(Math.max(0, s - len), Math.min(reach, s)); ctx.stroke();
         }
-        ctx.globalAlpha = 1;
       }
+      ctx.globalAlpha = 1;
       // ---- "start to finish": one bold lime relay from a mind inside, through the gap, to the job square ----
-      if (gate && u >= U.start) {
-        const near = (x: number) => { let src = 0, bd = 1e9; for (let i = 0; i < NMARK; i++) { const d = Math.hypot(marks[i].p[0] - x, marks[i].p[2] - (zA + zB) / 2); if (d < bd) { bd = d; src = i; } } return S[src]; };
-        const A = near(HL.x0 + 18), A2 = near(HL.x0 + 8); if (A && A2) {
-          const pts: [number, number][] = [[A[0], A[1]], [A2[0], A2[1]], [gate[0], gate[1]], [SQ.x + SQ.s / 2, SQ.y]];
-          const L = Math.min(3, ((u - U.start) / (U.finish - U.start)) * 3);
-          ctx.strokeStyle = INKS[1]; ctx.fillStyle = INKS[1]; ctx.lineWidth = 5; ctx.lineJoin = 'miter';
-          ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-          for (let h = 1; h <= 3; h++) { const f = snap(Math.min(1, Math.max(0, L - (h - 1)))); if (f <= 0) break; ctx.lineTo(pts[h - 1][0] + (pts[h][0] - pts[h - 1][0]) * f, pts[h - 1][1] + (pts[h][1] - pts[h - 1][1]) * f); }
-          ctx.stroke(); for (let h = 0; h < 3; h++) if (L >= h) ctx.fillRect(pts[h][0] - 7, pts[h][1] - 7, 14, 14);
-        }
+      if (u >= U.start) {
+        const nearS = (x: number) => { let src = 0, bd = 1e9; for (let i = 0; i < NS0; i++) { if (Z[i] < 0 || born[i] > U.start) continue; const d = Math.hypot(sx[i] - x, sz[i] - (zA + zB) / 2); if (d < bd) { bd = d; src = i; } } return [X[src], Y[src]]; };
+        const A = nearS(HL.x0 + 18), A2 = nearS(HL.x0 + 6);
+        const pts: [number, number][] = [[A[0], A[1]], [A2[0], A2[1]], [gate[0], gate[1]], [SQ.x + SQ.s / 2, SQ.y]];
+        const Lr = Math.min(3, ((u - U.start) / (U.finish - U.start)) * 3);
+        ctx.strokeStyle = INKS[1]; ctx.fillStyle = INKS[1]; ctx.lineWidth = 5; ctx.lineJoin = 'miter';
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let h = 1; h <= 3; h++) { const f = snap(Math.min(1, Math.max(0, Lr - (h - 1)))); if (f <= 0) break; ctx.lineTo(pts[h - 1][0] + (pts[h][0] - pts[h - 1][0]) * f, pts[h - 1][1] + (pts[h][1] - pts[h - 1][1]) * f); }
+        ctx.stroke(); for (let h = 0; h < 3; h++) if (Lr >= h) ctx.fillRect(pts[h][0] - 7, pts[h][1] - 7, 14, 14);
         // the square (B8's glass speck), and its network once the relay lands
         const sq = snap((u - U.start) / 0.25);
         ctx.globalAlpha = sq; ctx.strokeStyle = GLASS; ctx.lineWidth = 1.5; ctx.strokeRect(SQ.x - SQ.s / 2, SQ.y - SQ.s / 2, SQ.s, SQ.s); ctx.globalAlpha = 1;
@@ -303,8 +380,7 @@ export const Hall: React.FC<{t0: number}> = () => {
 
   // ---- labels ----
   const rd = snap((u - 6.55) / 0.4), [, , val, date] = STEPS[stepK];
-  const tagAt = (p: V) => proj(cam, p);
-  const labsP = tagAt([HL.x0, HL.h, HL.z0]), modelP = tagAt(add(CENTRE, [0, 3, 0]));
+  const labsP = proj(cam, [HL.x0, HL.h, HL.z0]), modelP = proj(cam, add(CENTRE, [0, 3, 0]));
   const modelR = modelP ? (modelRm(u) * cam.f) / modelP[2] : 0;
   const capA = 1 - snap((u - 6.2) / 0.3), capB = snap((u - 6.6) / 0.4);
   const tagJob = snap((u - U.start) / 0.3);
@@ -324,6 +400,6 @@ export const Hall: React.FC<{t0: number}> = () => {
       {tagJob > 0 && <g opacity={tagJob}><Tag x={SQ.x - 40} y={SQ.y + 104} t="a skilled professional's job, start to finish" size={26} /></g>}
     </Svg>
     <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
-    <Caption t="simulation, typical run · 1 mark = 1 million engineer-equivalents (work, not copies) · layout illustrative" o={capB} />
+    <Caption t={`simulation, typical run · 1 mark = ${PER.toLocaleString('en-US')} engineer-equivalents (work, not copies) · campus layout illustrative`} o={capB} />
   </AbsoluteFill>;
 };
