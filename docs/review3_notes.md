@@ -1,0 +1,9 @@
+# Geoff's Review 3 notes (10 Dec, verbatim summary; source: artifact db "notes", ids r3-*)
+- Cold open (r3-OPENING): review showed v08 (deck bug, fixed to v09). Wants: Earth continuously moving from nothing, gradually ramping up (not holding through the quote); key bit of the quote becomes bold gradually, then the rest of the text fades away gradually, with a shine/emphasis on the key bit. "Think hard, follow artistic guiding."
+- Section C opening + order (r3-c-open, r3-c-order): open on the steel hall; steel hall and robots shot each take ~50% of the old opening shot's time. Steel hall on "physical work runs on a slower clock" -> robots assembling (yellow robots, Pixabay 141581) on "Behind it" -> actuator on the motors/gearboxes/batteries/sensors/"the factories that make them" line -> power plant on "the power". Order: steel hall, factories, actuators, power plant.
+- Robot models (r3-c-models): Good.
+- Premise "The bend" (r3-premise): too busy; dislikes the second graph in a box; likes the white lines going off into the distance. Wants an expert data-viz agent + an art-style agent to produce a series of effective alternatives.
+- Hall (r3-hall): likes it. Amodei still pronounced wrong. Outgoing pipeline should be a curve, a fibre-optic cable connecting to the rest of the world. Agents building the next model sit on a messy background: hard to read. Re-evaluate the information and find the best layout.
+- Cubes (r3-cubes): voxel style great, but many box elements don't land (pause midway). If showing a partial cube, narration must say the decimal: pick one way and be consistent; run viewer analysis.
+- Timeline River (r3-river): really good, but much text is small; viewer analysis of what a typical viewer picks up; iterate to the ideal.
+- Part card exits (r3-cards): likes each, but they should progress gradually from the first card to the last (e.g. showing more of the Earth each time).

@@ -26,7 +26,7 @@ def rel(lines, t0, wj):
 P1L = {l['line']: l for l in json.load(open(R + 'vo/P1/lines.json'))['lines']}
 secA_latest = latest('renders/P1/SECTION-A_v0[2-9].mp4'); secA2 = secA_latest is not None
 SOURCES = [
- ('1', 'Cold open', 'renders/P1/OPENING_v08_score.mp4', [('L1', 9.0, 'vo/P1/words.json', 'L1'), ('L15', 33.59, 'vo/P1/words.json', 'L15'), ('L17', 39.19, 'vo/P1/words.json', 'L17')]),
+ ('1', 'Cold open', 'renders/P1/OPENING_v09_score.mp4', [('L1', 9.0, 'vo/P1/words.json', 'L1'), ('L15', 33.59, 'vo/P1/words.json', 'L15'), ('L17', 39.19, 'vo/P1/words.json', 'L17')]),
 ]
 if secA2:
     tl = json.load(open(R + 'motion/src/sectionA/timeline.json'))
