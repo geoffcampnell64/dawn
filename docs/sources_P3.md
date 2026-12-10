@@ -43,7 +43,7 @@ __ROWS__
 | P3-015 cell | L71 | Pixabay video 17794 (ChristianZ001), beating human cardiomyocytes, phase contrast | Pixabay CL | slowed 0.64x; may overlap P3-037 "hearts regrown" in p3b: check |
 | P3-016+017 trials | L71 | BIO, Informa Pharma Intelligence & QLS, "Clinical Development Success Rates 2011-2020" (2021): phase II→III 28.9%; rare disease 44.6% (figure from docs/plan_P3.md, not re-verified here) | caption | 45 = forecast (dashed, ink) |
 | P3-018 brain | L73 | MNI ICBM152 2009a template (bundled with nilearn; McConnell Brain Imaging Centre) · Siletti et al., Science 2023 (cell atlas, "over 3,000 subtypes, ~3 million cells") | free with acknowledgement / caption | points coloured by region-based class mix: illustrative |
-| P3-019 implants | L73 | Willett et al. 2023, Metzger et al. 2023, Lorach et al. 2023 (Nature) as captions only | — | the CC BY Nature videos could not be fetched (nature.com and springer hosts blocked; DVIDS key rejected): shown as an illustration on the brain map instead |
+| P3-019 implants | L73 | Willett et al. 2023 Supplementary Video 1 (doi 10.1038/s41586-023-06377-x) -> motion/public/p3a/clips/implant_speech_willett2023.mp4 (src 16.9-20.4 s), on "Brain implants that restore lost speech" · Lorach et al. 2023 Supplementary Video 2 (doi 10.1038/s41586-023-06094-5) -> implant_walk_lorach2023.mp4 (src 247.3-254.2 s, cropped to drop the lab's header and logo), on "let a few paralysed people walk again" through "routine" | CC BY 4.0 (both, confirmed on the article pages 10 Dec 2026) | replaces the brain-map illustration; one ffmpeg pass each (trim, 24 fps, crush blacks, desat 0.82, warm, vignette, grain). **Metzger et al. 2023 (10.1038/s41586-023-06443-4) is NOT open access** ("© The Author(s), under exclusive licence to Springer Nature"): its avatar videos were not downloaded or used |
 
 ## P3B builder (L75-L87, motion/src/p3b/): sources used on screen
 | Shot | Line | Source | Licence | Notes |
@@ -73,3 +73,11 @@ __ROWS__
 | P3-042 mice | L87 | Macip et al. 2024 (Cellular Reprogramming), 8.9 → 18.5 weeks | caption | no paper beat: no page captured (paper beats rare) |
 | P3-043 eye | L87 | National Eye Institute, "Fundus photograph-normal retina EDA06" (Commons, 900x630) | PD | shown as the round fundus on black (too small to fill frame); trial year per script (ER-100 not re-verified) |
 | P3-041/044 | L87 | Olshansky, Carnes & Cassel, Science 1990 (cancer +2-3 yrs); +15 yrs = film's arithmetic; Gap Ruler | caption | estimates |
+
+## P3-019 implant videos (assets/broll/P3/implants/, downloaded 10 Dec 2026 from static-content.springer.com)
+| File | Article | Licence (checked on www.nature.com article page) |
+|---|---|---|
+| lorach2023_SV1_design.mp4 ... SV4_home_use.mp4 (Supplementary Videos 1-4; MOESM2-5) | Lorach H. et al., "Walking naturally after spinal cord injury using a brain–spine interface", Nature 618, 126-133 (published 24 May 2023), doi 10.1038/s41586-023-06094-5 | CC BY 4.0, "This article is licensed under a Creative Commons Attribution 4.0 International License" |
+| willett2023_SV1_realtime_speech.mp4, willett2023_SV2_silent_speech.mp4 (Supplementary Videos 1-2; MOESM4-5) | Willett F.R. et al., "A high-performance speech neuroprosthesis", Nature 620, 1031-1036 (published 23 Aug 2023), doi 10.1038/s41586-023-06377-x | CC BY 4.0 (same wording) |
+| none | Metzger S.L. et al., "A high-performance neuroprosthesis for speech decoding and avatar control", Nature 620, 1037-1046 (23 Aug 2023), doi 10.1038/s41586-023-06443-4 | **not CC BY**: subscription article, "under exclusive licence to Springer Nature". Avatar clips need permission from Springer Nature / UCSF (Chang lab) if wanted. |
+Other picks for later: Lorach SV2 84-156 s (overground walking with crutches, B&W split-screen with decoder panel), SV4 140-148 s (independent use at a bar counter), Willett SV2 (silent speech).

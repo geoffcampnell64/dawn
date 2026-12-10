@@ -140,3 +140,9 @@ P5/build/P5-015_img647399.jpg | Pixabay photo 647399 by zephylwer0 | Pixabay Con
 P5/build/P5-016_img6704176.jpg | Pixabay photo 6704176 by HansLinde | Pixabay Content License | https://pixabay.com/photos/industrial-plant-cement-plant-6704176/ | 1280 px web size (original 5565x3705)
 P5/build/P5-024_img5055929.jpg | Pixabay photo 5055929 by Mrdidg | Pixabay Content License | https://pixabay.com/photos/tanks-brewery-fermentation-5055929/ | 1280 px web size (original 5472x3842)
 P5/build/P5-026_img2382186.jpg | Pixabay photo 2382186 by yassineexo | Pixabay Content License | https://pixabay.com/photos/agriculture-organic-farm-power-2382186/ | 1280 px web size (original 5184x3456)
+P3/implants/lorach2023_SV1_design.mp4 | Lorach et al. 2023, Nature, Supplementary Video 1 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06094-5 | 1920x1080 88s
+P3/implants/lorach2023_SV2_implementation.mp4 | Lorach et al. 2023, Nature, Supplementary Video 2 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06094-5 | 1920x1080 290s
+P3/implants/lorach2023_SV3_rehabilitation.mp4 | Lorach et al. 2023, Nature, Supplementary Video 3 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06094-5 | 1920x1080 77s
+P3/implants/lorach2023_SV4_home_use.mp4 | Lorach et al. 2023, Nature, Supplementary Video 4 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06094-5 | 1920x1080 147s
+P3/implants/willett2023_SV1_realtime_speech.mp4 | Willett et al. 2023, Nature, Supplementary Video 1 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06377-x | 1920x1080 65s
+P3/implants/willett2023_SV2_silent_speech.mp4 | Willett et al. 2023, Nature, Supplementary Video 2 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06377-x | 1920x1080 54s

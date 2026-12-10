@@ -72,7 +72,7 @@ const inCut = (a: number) => Math.abs(((((a - CUT_C) % TAU) + TAU + Math.PI) % T
 const EX0 = 0.2, EX1 = 1.95;                                   // assembled hold, then the axial separation
 const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 // part groups: explode offset along the axis (mm, + = toward the rear / camera) and a small stagger
-const OFF = {out: [-70, 0.1], brg: [-38, 0.05], gear: [0, 0], wg: [4, 0.15], hous: [40, 0.0], rot: [80, 0.05], enc: [118, 0.1], cover: [152, 0.0]} as const;
+const OFF = {out: [-72, 0.1], brg: [-38, 0.05], gear: [0, 0], wg: [4, 0.15], hous: [48, 0.0], rot: [100, 0.05], enc: [140, 0.1], cover: [176, 0.0]} as const;
 type GroupName = keyof typeof OFF;
 
 const tex = (c: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; };
@@ -124,7 +124,7 @@ const build = () => {
   scene.environment = pm.fromScene(env, 0.03).texture;
 
   // the one hard key: high, from the rear-right, raking across the gear faces
-  const key = new THREE.DirectionalLight('#F6F7F8', 4.2);
+  const key = new THREE.DirectionalLight('#F6F7F8', 6.0);
   key.position.set(260, 300, 170); key.castShadow = true;
   key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.25;
   Object.assign(key.shadow.camera, {left: -260, right: 260, top: 200, bottom: -200, near: 10, far: 1200});
@@ -132,9 +132,9 @@ const build = () => {
 
   // ---- materials (matte machined metals, dark anodising) ----
   const std = (c: string, metal: number, rough: number, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({color: c, metalness: metal, roughness: rough, ...extra});
-  const anod = std('#202429', 0.55, 0.5), steel = std('#9DA3A9', 1, 0.36), bright = std('#C4C8CC', 1, 0.24), blackOx = std('#33373C', 0.85, 0.42);
+  const anod = std('#262A30', 0.3, 0.5), steel = std('#A4AAB0', 0.6, 0.38), bright = std('#C8CCD0', 0.9, 0.25), blackOx = std('#3A3E44', 0.45, 0.44);
   const lam = lamTex(); lam.repeat.set(1, 0.6);
-  const stat = std('#4A4F55', 0.8, 0.48, {bumpMap: lam, bumpScale: 0.6}), copper = std('#7C5A45', 1, 0.42), magnet = std('#AEB3B8', 1, 0.3), plastic = std('#141619', 0, 0.62);
+  const stat = std('#50555B', 0.45, 0.5, {bumpMap: lam, bumpScale: 0.6}), copper = std('#7C5A45', 0.7, 0.42), magnet = std('#AEB3B8', 0.7, 0.32), plastic = std('#141619', 0, 0.62);
   const encMat = std('#ffffff', 0.9, 0.22, {map: encoderTex()}); (encMat.map as THREE.Texture).colorSpace = THREE.SRGBColorSpace;
 
   const asm = new THREE.Group(); asm.rotation.y = Math.PI / 2; scene.add(asm);   // local +Z (toward the rear) -> world +X
@@ -176,7 +176,9 @@ const build = () => {
   add(wgSpin, ext(ring(circ(12.5), circ(10.2)), 48, 50), steel);             // hub / coupling to the motor shaft
   const balls = new THREE.InstancedMesh(new THREE.SphereGeometry(1.25, 18, 12), bright, 30); balls.castShadow = true; G.wg.add(balls);
   // housing (dark anodised, sectioned) with the wound stator pressed into it
-  add(G.hous, ext(ring(circ(55), circ(50), true), 20, 82), anod);
+  add(G.gear, ext(ring(circ(55), circ(50), true), 20, 39), anod);                 // front casing between bearing and spline
+  add(G.gear, ext(ring(circ(55), circ(37.2), true), 43, 49), anod);
+  add(G.hous, ext(ring(circ(55), circ(50), true), 50, 82), anod);
   add(G.hous, ext(ring(circ(55), circ(49.8), true), 80, 82), anod);
   add(G.hous, ext(ring(statorBoreOuter(), statorBore(36, 38.6, 40.0, 46.5, 2.2, 1.6), true), 56, 72), stat);
   // concentrated coils around each tooth: copper racetracks, end turns standing proud of the stack (omitted in the section)
@@ -259,11 +261,11 @@ const pose = (rig: Rig, u: number) => {
   }
   rig.rollers.instanceMatrix.needsUpdate = true;
   // camera: long lens, from the rear three-quarter; eases back and drifts a few degrees as the stack opens
-  const x = ease(u / 2.3), az = (52 + 4 * (u / 3.3)) * D2R, el = 17 * D2R, dist = 560 + 300 * x;
-  const tx = -12 + 70 * x;                                         // look-at slides toward the middle of the opened stack (world x = axial)
+  const x = ease(u / 2.3), az = (58 + 4 * (u / 3.3)) * D2R, el = 17 * D2R, dist = 560 + 300 * x;
+  const tx = 45 + 50 * x;                                          // look-at slides to the middle of the opened stack (world x = axial mm)
   const cam = rig.camera;
-  cam.position.set(tx - 45 + dist * Math.cos(el) * Math.cos(az), dist * Math.sin(el) - 4, dist * Math.cos(el) * Math.sin(az));
-  cam.lookAt(tx - 45, -4, 0); cam.updateMatrixWorld();
+  cam.position.set(tx + dist * Math.cos(el) * Math.cos(az), dist * Math.sin(el), dist * Math.cos(el) * Math.sin(az));
+  cam.lookAt(tx, 0, 0); cam.updateMatrixWorld();
 };
 
 const SUB = 4, SHUTTER = 0.5;                                       // motion blur: 4 sub-frames over half a frame

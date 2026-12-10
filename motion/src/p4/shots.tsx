@@ -4,6 +4,7 @@ import lines from '../../../vo/P4/lines.json';
 import {PartCard} from './PartCard';
 import {Units} from './Units';
 import {Clip, Source} from './kit';
+import {Forecast, Route, Supergrid} from './Grid';
 import {Bet, Capacity, ComputeBlocks, Fits, Gain, Grid80, Price, WhKg} from './Charts';
 
 const last = lines.lines[lines.lines.length - 1];
@@ -22,10 +23,16 @@ export const SHOTS: Shot[] = [
   {id: '007', at: 70.15, end: 80.35, el: () => <Price />},
   // "The world's solar fleet passed three terawatts ... under a tenth of the world's electricity in 2025."
   {id: '008', at: 80.35, end: 93.4, el: () => <Capacity />},
+  // "Hour by hour, AI forecasts weather and demand, and it balances that much sunshine against millions of loads every second."
+  {id: '011', at: 105.6, end: 113.85, el: () => <Forecast />},
   // "By the mid-2030s the best batteries hold twice as much energy per kilogram ... a full shift."
   {id: '013', at: 119.95, end: 129.95, el: () => <WhKg />},
   // L97 "The International Energy Agency estimates ... as much as the entire grid that exists now."
   {id: '015', at: 137.35, end: 149.25, el: () => <Grid80 />},
+  // "A single new line can take a decade to approve. Superintelligence goes after the slow parts ... take years."
+  {id: '016', at: 149.25, end: 162.85, el: () => <Route />},
+  // "... high-voltage cables over land and under the sea join national grids into continental supergrids."
+  {id: '020', at: 175.9, end: 181.1, el: () => <Supergrid />},
   // L99 "By the end of 2040 there's about two thousand times as much computing power in the world as there is today."
   {id: '021', at: 181.1, end: 187.7, el: () => <ComputeBlocks />},
   // "Better design and light are how that much computing fits into AI's share of the world's power."
