@@ -129,8 +129,8 @@ GULF_WAR_PENALTY = (0.5, 'ASSUMED: if the Iran war runs past 2028, Gulf 2040 sha
 
 # ---------------- gate definitions ----------------
 GATES = {1: 'Control through recursive self-improvement', 2: 'No great-power war', 3: 'No catastrophic misuse (>=10k deaths or >=$1T)',
-         4: 'No power seizure + dividend or broad access by 2035', 5: 'Build-out reaches round 3 2035 level (1.5 TW AI, 9 TW world) by 2040',
-         6: 'Net CO2 emissions peak by 2032, removal >=1 Gt/yr by 2040, no SRM shock', 7: 'No national AI moratorium >2y; US concern <60% in 2040',
+         4: 'No AI-enabled power seizure (v5; v4 also required a dividend by 2035)', 5: 'Build-out reaches round 3 2035 level (1.5 TW AI, 9 TW world) by 2040',
+         6: 'Net CO2 emissions peak by 2032, removal >=1 Gt/yr by 2040, no SRM shock', 7: 'No national AI moratorium >2y; US concern <60% at the end of the horizon (v5: 2045 Q4)',
          8: 'No systemic financial crisis', 9: 'No nuclear use'}
 G5_AI_GW, G5_WORLD_TW = 1500, 9.0
 

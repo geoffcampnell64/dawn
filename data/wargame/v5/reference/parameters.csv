@@ -1,0 +1,294 @@
+parameter,key,value,source_or_justification (SOURCED / DERIVED / ASSUMED tags as written in params.py)
+ACTIONS,A1,"{""name"": ""Mandatory global verifiable DNA synthesis screening (G1, D-01/02)"", ""ramp"": [2027.75, 2029.0]}",
+ACTIONS,A2,"{""name"": ""Compute governance + model-weight security (G2, CAP-25, D-08/09)"", ""ramp"": [2027.75, 2029.75]}",
+ACTIONS,A3,"{""name"": ""Verified human-only NC3 + no cyber on NC3 (G3, D-30)"", ""ramp"": [2027.5, 2028.75]}",
+ACTIONS,A4,"{""name"": ""Defender-first AI coalitions: cyber, pathogen sentinel, provenance (D-03/04/06)"", ""ramp"": [2027.25, 2028.5]}",
+ACTIONS,A5,"{""name"": ""Standing scientific assessment + red-line body (IDAIS/BWC S&T)"", ""ramp"": [2027.5, 2028.5]}",
+ARMS,caps_q,0.02,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,A3,2.0,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,treaty,1.5,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,ukr,1.5,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,formal_q,0.12,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,china0,620,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,china_rate,60,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,china_rate_caps,25,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,ru_dep,1550,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,us_dep,1770,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+ARMS,breakout,300,"SOURCED China ~620 (SIPRI 2026), New START lapsed 5 Feb 2026; rates ASSUMED between SIPRI +20/yr and Pentagon >1000 by 2030"
+AUTO_RES_LEAD,,1.0,ASSUMED: automated AI researchers ~1y before supervised SI (round 3: 2027Q3 -> 2029Q1 = 1.5y)
+BLOCK,start,0.2,DERIVED: H1-2026 $198bn blocked/delayed (DCW) ~18 GW at ~$11bn/GW vs ~90 GW pipeline -> ~20%. LDIV halves the base.
+BLOCK,base,0.18,DERIVED: H1-2026 $198bn blocked/delayed (DCW) ~18 GW at ~$11bn/GW vs ~90 GW pipeline -> ~20%. LDIV halves the base.
+BLOCK,decay,0.1,DERIVED: H1-2026 $198bn blocked/delayed (DCW) ~18 GW at ~$11bn/GW vs ~90 GW pipeline -> ~20%. LDIV halves the base.
+BUILD_RECENTRE,on,True,DERIVED from the director's call (v4 typical-run build path = median); scale calibrated by calibrate_build.py
+BUILD_RECENTRE,scale,1.0468,DERIVED from the director's call (v4 typical-run build path = median); scale calibrated by calibrate_build.py
+BUILD_RECENTRE,scale_spine,1.3551,DERIVED from the director's call (v4 typical-run build path = median); scale calibrated by calibrate_build.py
+BUILD_RECENTRE,target_tau_2040,2037.745,DERIVED from the director's call (v4 typical-run build path = median); scale calibrated by calibrate_build.py
+BUILD_SIGMA,,0.0,v5: optional per-run lognormal build-speed spread (0 = off; spread comes from shocks as in v4)
+C,,"""<function C at 0x7fd0e9379f80>""",
+CARD_WAR_CONSEQUENCES,,True,"v5 bug fix B1: wars started by cards C07/C19/C37/C48 (and by misuse, below) now set the war state: nuclear roll, finance roll, x0.3 build slowdown, +15 concern, no treaty, as process wars always did"
+CDR_NO_TREATY,,0.55,"ASSUMED: without the treaty drawdown fund, removal scales ~half"
+CDR_PATH,2026,0.002,
+CDR_PATH,2030,0.08,
+CDR_PATH,2032,0.4,
+CDR_PATH,2035,2.0,
+CDR_PATH,2040,9.0,
+CDR_PATH,2045,15.0,
+CLEAN_PATH,2026,0.4,
+CLEAN_PATH,2030,0.52,
+CLEAN_PATH,2035,0.76,
+CLEAN_PATH,2040,0.95,
+CLEAN_PATH,2045,0.99,
+CLIMATE,ppm0,428.0,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+CLIMATE,sink,0.0204,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+CLIMATE,gt_per_ppm,7.8,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+CLIMATE,power0,14.5,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+CLIMATE,ind0,6.5,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+CLIMATE,transport0,8.0,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+CLIMATE,other0,9.5,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+CLIMATE,land0,4.0,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+CLIMATE,clean0,0.4,"SOURCED Mauna Loa ~428 ppm (BKG), 7.8 Gt CO2/ppm; sink k DERIVED so 42 Gt gives ~2.4 ppm/yr; sector split BKG"
+COLLAPSE_USD_T,,50.0,"ASSUMED: ""civilisational collapse"" proxy for option C = damage >= $50T (~40% of 2026 world GDP)"
+CONCERN,start,52.0,"DERIVED: base set so target + routine incident flow reproduces run 2 paths: A 52->55->45->35, B 55->68->72->65 (SOURCED Pew 50% 2025)"
+CONCERN,base,45.0,"DERIVED: base set so target + routine incident flow reproduces run 2 paths: A 52->55->45->35, B 55->68->72->65 (SOURCED Pew 50% 2025)"
+CONCERN,disp_w,25.0,"DERIVED: base set so target + routine incident flow reproduces run 2 paths: A 52->55->45->35, B 55->68->72->65 (SOURCED Pew 50% 2025)"
+CONCERN,div_w,25.0,"DERIVED: base set so target + routine incident flow reproduces run 2 paths: A 52->55->45->35, B 55->68->72->65 (SOURCED Pew 50% 2025)"
+CONCERN,ben_w,15.0,"DERIVED: base set so target + routine incident flow reproduces run 2 paths: A 52->55->45->35, B 55->68->72->65 (SOURCED Pew 50% 2025)"
+CONCERN,relax,0.08,"DERIVED: base set so target + routine incident flow reproduces run 2 paths: A 52->55->45->35, B 55->68->72->65 (SOURCED Pew 50% 2025)"
+CONCERN,noise,0.8,"DERIVED: base set so target + routine incident flow reproduces run 2 paths: A 52->55->45->35, B 55->68->72->65 (SOURCED Pew 50% 2025)"
+CONTROL,h_window,0.022,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,h_after,0.006,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,no_treaty,1.25,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,treaty,0.65,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,A2,0.85,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,A5,0.85,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,R60,0.75,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,warning,0.75,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,interp,0.8,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,theft,1.3,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+CONTROL,maim2,1.15,ASSUMED; calibrated so no-action control ~= round 3 prior (50% pass)
+COUNCIL_DIVIDEND_P,,0.6,ASSUMED: round 3 council created a 10% compute dividend
+COUNCIL_Q,,0.08,ASSUMED
+CYBER,alpha_usd,1.0,"ASSUMED: heavy-tailed cyber losses (Eling & Wirfs 2019 J Risk Insurance: extreme cyber losses fat-tailed); grid-blackout deaths median 3,000 (Texas Feb 2021: 246 official, up to ~700 est.) for a multi-region cascade"
+CYBER,deaths_med,"{""cyber"": 300, ""grid"": 3000}","ASSUMED: heavy-tailed cyber losses (Eling & Wirfs 2019 J Risk Insurance: extreme cyber losses fat-tailed); grid-blackout deaths median 3,000 (Texas Feb 2021: 246 official, up to ~700 est.) for a multi-region cascade"
+CYBER,deaths_sig,1.5,"ASSUMED: heavy-tailed cyber losses (Eling & Wirfs 2019 J Risk Insurance: extreme cyber losses fat-tailed); grid-blackout deaths median 3,000 (Texas Feb 2021: 246 official, up to ~700 est.) for a multi-region cascade"
+DISP,start,0.2,ASSUMED: displacement index 0..1; canaries -13 to -16% (SOURCED Stanford DEL) grows to whole-role substitution 2028-30
+DISP,rise_after_SI,0.27,ASSUMED: displacement index 0..1; canaries -13 to -16% (SOURCED Stanford DEL) grows to whole-role substitution 2028-30
+DISP,rise_pre,0.04,ASSUMED: displacement index 0..1; canaries -13 to -16% (SOURCED Stanford DEL) grows to whole-role substitution 2028-30
+DIVIDEND,base_q,0.02,"ASSUMED; run 2 SOC-24: $1,000/month cuts employment only 2pp (SOURCED OpenResearch)"
+DIVIDEND,council,2.0,"ASSUMED; run 2 SOC-24: $1,000/month cuts employment only 2pp (SOURCED OpenResearch)"
+DIVIDEND,concern,1.6,"ASSUMED; run 2 SOC-24: $1,000/month cuts employment only 2pp (SOURCED OpenResearch)"
+DIVIDEND,crash,0.5,"ASSUMED; run 2 SOC-24: $1,000/month cuts employment only 2pp (SOURCED OpenResearch)"
+DIVIDEND,populist,1.3,"ASSUMED; run 2 SOC-24: $1,000/month cuts employment only 2pp (SOURCED OpenResearch)"
+DIVIDEND,LDIV_date,2029.5,"ASSUMED; run 2 SOC-24: $1,000/month cuts employment only 2pp (SOURCED OpenResearch)"
+DIVIDEND,ramp_years,2.0,"ASSUMED; run 2 SOC-24: $1,000/month cuts employment only 2pp (SOURCED OpenResearch)"
+DIVIDEND_IN_TEST4,,False,"v5 bug fix: dividend counted once, through public concern (test 7); True restores v4"
+DT,,0.25,
+END,,2046.0,
+EV_PATH,2026,0.04,
+EV_PATH,2030,0.12,
+EV_PATH,2035,0.4,
+EV_PATH,2040,0.7,
+EV_PATH,2045,0.85,
+EXPLOSION_AFTER_SI,,3.0,ASSUMED: highest-risk window runs from automated researchers to SI+3y
+FIN,capex_ocf0,0.94,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,pre_target,1.05,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,post_target,0.75,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,relax,0.1,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,eq_mu_pre,0.017,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,eq_mu_post,0.03,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,eq_sig,0.07,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,crash_drop,"[0.3, 0.45]",SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,sys_base,0.04,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,sys_oil,0.35,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,sys_sov,0.25,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,sys_default,0.15,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FIN,sys_postSI,0.6,SOURCED capex/OCF ~94% (run 2 SOC-05); IMF Oct 2026 GFSR; systemic odds ASSUMED (run 2: correction+oil+yield spike = derail case)
+FT_SHARE,2026,0.09,
+FT_SHARE,2027,0.11,
+FT_SHARE,2028,0.14,
+FT_SHARE,2030,0.22,
+FT_SHARE,2032,0.3,
+FT_SHARE,2035,0.4,
+FT_SHARE,2038,0.42,
+FT_SHARE,2040,0.38,
+FT_SHARE,2045,0.36,
+G5_AI_GW,,1500,
+G5_WORLD_TW,,9.0,
+GATE4_DIVIDEND_BY,,2035.0,
+GATES,1,Control through recursive self-improvement,
+GATES,2,No great-power war,
+GATES,3,No catastrophic misuse (>=10k deaths or >=$1T),
+GATES,4,No AI-enabled power seizure (v5; v4 also required a dividend by 2035),
+GATES,5,"Build-out reaches round 3 2035 level (1.5 TW AI, 9 TW world) by 2040",
+GATES,6,"Net CO2 emissions peak by 2032, removal >=1 Gt/yr by 2040, no SRM shock",
+GATES,7,No national AI moratorium >2y; US concern <60% at the end of the horizon (v5: 2045 Q4),
+GATES,8,No systemic financial crisis,
+GATES,9,No nuclear use,
+GOVERNANCE_LOSS,deaths,50000000.0,ASSUMED: lasting loss of governance above ~3x COVID-19 deaths (50M) or $30T
+GOVERNANCE_LOSS,usd_t,30.0,ASSUMED: lasting loss of governance above ~3x COVID-19 deaths (50M) or $30T
+GPWAR_BASE,,0.004,ASSUMED annual hazard of US-China/NATO-Russia direct war outside listed triggers; x2 post-SI without treaty
+GULF_WAR_PENALTY,,0.5,"ASSUMED: if the Iran war runs past 2028, Gulf 2040 share halves and the rest goes to India, Nordics (Europe), Canada, Japan/Korea"
+GW_PER_BN,,0.09090909090909091,ASSUMED ~$11bn per GW all-in
+HORMUZ,flow_war,0.65,SOURCED flows 55-80% (Kpler/SocGen); bypass 40% (SEC-18); oil = 60+110*(1-flow)*(1-0.5*bypass) DERIVED fit to Brent<$90 Nov 2026
+HORMUZ,flow_peace,0.97,SOURCED flows 55-80% (Kpler/SocGen); bypass 40% (SEC-18); oil = 60+110*(1-flow)*(1-0.5*bypass) DERIVED fit to Brent<$90 Nov 2026
+HORMUZ,bypass0,0.4,SOURCED flows 55-80% (Kpler/SocGen); bypass 40% (SEC-18); oil = 60+110*(1-flow)*(1-0.5*bypass) DERIVED fit to Brent<$90 Nov 2026
+HORMUZ,bypass_2030,0.55,SOURCED flows 55-80% (Kpler/SocGen); bypass 40% (SEC-18); oil = 60+110*(1-flow)*(1-0.5*bypass) DERIVED fit to Brent<$90 Nov 2026
+INDUSTRY,share0,0.03,atlas2_industry turnover model (Claude BKG): central 35-45% of 2040 heavy output on new processes
+INDUSTRY,nat,0.025,atlas2_industry turnover model (Claude BKG): central 35-45% of 2040 heavy output on new processes
+INDUSTRY,si,0.065,atlas2_industry turnover model (Claude BKG): central 35-45% of 2040 heavy output on new processes
+INDUSTRY,newfrac_pre,0.6,atlas2_industry turnover model (Claude BKG): central 35-45% of 2040 heavy output on new processes
+INDUSTRY,newfrac_post,0.85,atlas2_industry turnover model (Claude BKG): central 35-45% of 2040 heavy output on new processes
+INDUSTRY,robots_tau,2031.75,atlas2_industry turnover model (Claude BKG): central 35-45% of 2040 heavy output on new processes
+IRAN,end_hazard_q,0.1,ASSUMED: war since 28 Feb 2026 (B1); median end ~mid-2028
+JUDGE_END,,2046.0,
+LABOUR,hours_per_eng,8760,"v4 film layer (film chat, Dec 2026), now per run: capability ramp centred on the run's own SI year (v4: 2029.5 = medoid SI 2029.495); robot growth runs on the run's build clock, mapped so the v4 medoid reproduces the v4 fleet"
+LABOUR,ramp_width,0.3,"v4 film layer (film chat, Dec 2026), now per run: capability ramp centred on the run's own SI year (v4: 2029.5 = medoid SI 2029.495); robot growth runs on the run's build clock, mapped so the v4 medoid reproduces the v4 fleet"
+LABOUR,human_2026,8.15,"v4 film layer (film chat, Dec 2026), now per run: capability ramp centred on the run's own SI year (v4: 2029.5 = medoid SI 2029.495); robot growth runs on the run's build clock, mapped so the v4 medoid reproduces the v4 fleet"
+LABOUR,human_2040,9.2,"v4 film layer (film chat, Dec 2026), now per run: capability ramp centred on the run's own SI year (v4: 2029.5 = medoid SI 2029.495); robot growth runs on the run's build clock, mapped so the v4 medoid reproduces the v4 fleet"
+LABOUR,think_share,0.25,"v4 film layer (film chat, Dec 2026), now per run: capability ramp centred on the run's own SI year (v4: 2029.5 = medoid SI 2029.495); robot growth runs on the run's build clock, mapped so the v4 medoid reproduces the v4 fleet"
+LABOUR,robot_r0,0.0085,"v4 film layer (film chat, Dec 2026), now per run: capability ramp centred on the run's own SI year (v4: 2029.5 = medoid SI 2029.495); robot growth runs on the run's build clock, mapped so the v4 medoid reproduces the v4 fleet"
+LABOUR,robot_hours,5100,"v4 film layer (film chat, Dec 2026), now per run: capability ramp centred on the run's own SI year (v4: 2029.5 = medoid SI 2029.495); robot growth runs on the run's build clock, mapped so the v4 medoid reproduces the v4 fleet"
+LABOUR,robot_eff0,0.3,"v4 film layer (film chat, Dec 2026), now per run: capability ramp centred on the run's own SI year (v4: 2029.5 = medoid SI 2029.495); robot growth runs on the run's build clock, mapped so the v4 medoid reproduces the v4 fleet"
+LEVERS,R60,"{""name"": ""Dwarkesh rule: 60 days external deployment before use in recursive self-improvement"", ""ramp"": [2027.25, 2027.5]}",
+LEVERS,LDIV,"{""name"": ""Shared-gains compact: ratepayer protection + AI dividend legislated pre-2030 (extra test, not in handoff)"", ""ramp"": [2028.0, 2029.5]}",
+MAIM,up_q,0.05,"ASSUMED: rungs 0 none,1 espionage,2 covert degradation,3 cyber on power/cooling,4 kinetic (round 3)"
+MAIM,down_q,0.15,"ASSUMED: rungs 0 none,1 espionage,2 covert degradation,3 cyber on power/cooling,4 kinetic (round 3)"
+MAIM,theft,1.5,"ASSUMED: rungs 0 none,1 espionage,2 covert degradation,3 cyber on power/cooling,4 kinetic (round 3)"
+MAIM,A2,0.6,"ASSUMED: rungs 0 none,1 espionage,2 covert degradation,3 cyber on power/cooling,4 kinetic (round 3)"
+MAIM,treaty,0.15,"ASSUMED: rungs 0 none,1 espionage,2 covert degradation,3 cyber on power/cooling,4 kinetic (round 3)"
+MAIM,R60,1.1,"ASSUMED: rungs 0 none,1 espionage,2 covert degradation,3 cyber on power/cooling,4 kinetic (round 3)"
+MAIM,p_war_rung4,0.3,"ASSUMED: rungs 0 none,1 espionage,2 covert degradation,3 cyber on power/cooling,4 kinetic (round 3)"
+MAIM,p_war_rung3,0.04,"ASSUMED: rungs 0 none,1 espionage,2 covert degradation,3 cyber on power/cooling,4 kinetic (round 3)"
+MED,delivery,3.5,run 1 central 5-7M deaths/yr averted by 2040; high case needs ageing surrogate by ~2032 + geroprotector (<=15% overall)
+MED,cardio,2.5,run 1 central 5-7M deaths/yr averted by 2040; high case needs ageing surrogate by ~2032 + geroprotector (<=15% overall)
+MED,infect,0.85,run 1 central 5-7M deaths/yr averted by 2040; high case needs ageing surrogate by ~2032 + geroprotector (<=15% overall)
+MED,cancer,0.75,run 1 central 5-7M deaths/yr averted by 2040; high case needs ageing surrogate by ~2032 + geroprotector (<=15% overall)
+MED,overlap,0.75,run 1 central 5-7M deaths/yr averted by 2040; high case needs ageing surrogate by ~2032 + geroprotector (<=15% overall)
+MED,ageing_extra,4.0,run 1 central 5-7M deaths/yr averted by 2040; high case needs ageing surrogate by ~2032 + geroprotector (<=15% overall)
+MED,p_gero,0.35,run 1 central 5-7M deaths/yr averted by 2040; high case needs ageing surrogate by ~2032 + geroprotector (<=15% overall)
+MED,fund_no_div,0.6,run 1 central 5-7M deaths/yr averted by 2040; high case needs ageing surrogate by ~2032 + geroprotector (<=15% overall)
+MISUSE_CARDS,,"[""C20"", ""C21"", ""C26"", ""C27"", ""C28"", ""C29"", ""C30"", ""C31"", ""C33"", ""C39""]",
+MISUSE_CONCERN,cat,3.0,"ASSUMED: +3 points of US concern after a catastrophe, +8 after a >=1M-death or >=$10T one"
+MISUSE_CONCERN,big,8.0,"ASSUMED: +3 points of US concern after a catastrophe, +8 after a >=1M-death or >=$10T one"
+MISUSE_FAMILY,C20,cyber,
+MISUSE_FAMILY,C21,grid,
+MISUSE_FAMILY,C26,bio,
+MISUSE_FAMILY,C27,bio,
+MISUSE_FAMILY,C28,bio,
+MISUSE_FAMILY,C29,bio,
+MISUSE_FAMILY,C33,bio,
+MISUSE_FAMILY,C30,terror,
+MISUSE_FAMILY,C31,mirror,
+MISUSE_FAMILY,C39,apm,
+MISUSE_OPTIONS,A,"[10000.0, 1.0]",
+MISUSE_OPTIONS,B,"[1000000.0, 10.0]",
+MISUSE_OPTIONS,C,"[100000000.0, 50.0]",
+MISUSE_TAIL,bio,"{""alpha"": 0.62, ""src"": ""SOURCED: Cirillo & Taleb (2020) Nature Physics 16:606, epidemic fatalities tail alpha ~0.62""}",
+MISUSE_TAIL,mirror,"{""alpha"": 0.4, ""src"": ""ASSUMED: self-propagating, fatter than natural epidemics (Adamala et al. 2024 Science, risk statement)""}",
+MISUSE_TAIL,terror,"{""alpha"": 1.4, ""src"": ""SOURCED: Clauset, Young & Gleditsch (2007) J Conflict Resolution 51:58, terrorism severity pdf exponent ~2.4""}",
+MISUSE_TAIL,apm,"{""alpha"": 0.5, ""src"": ""ASSUMED: speculative; very fat tail""}",
+MISUSE_TAIL,cyber,"{""alpha"": 0.0, ""src"": ""deaths not tail-driven; see CYBER""}",
+MISUSE_TAIL,grid,"{""alpha"": 0.0, ""src"": ""deaths not tail-driven; see CYBER""}",
+MISUSE_WAR,p_cat,0.01,"ASSUMED: P(great-power war | catastrophic misuse) 1%, 5% if >=1M deaths or >=$10T (attribution to a rival state; most mass-casualty attacks are non-state)"
+MISUSE_WAR,p_big,0.05,"ASSUMED: P(great-power war | catastrophic misuse) 1%, 5% if >=1M deaths or >=$10T (attribution to a rival state; most mass-casualty attacks are non-state)"
+MORATORIUM_SAFETY,on,True,ASSUMED (no empirical source for pause effects; set to roughly the paused share of frontier compute x a partial catch-up elsewhere)
+MORATORIUM_SAFETY,control,0.75,ASSUMED (no empirical source for pause effects; set to roughly the paused share of frontier compute x a partial catch-up elsewhere)
+MORATORIUM_SAFETY,misuse,0.85,ASSUMED (no empirical source for pause effects; set to roughly the paused share of frontier compute x a partial catch-up elsewhere)
+MORATORIUM_YEARS,,"[1.0, 4.0]",ASSUMED uniform
+NONCAT,p_zero,0.6,"ASSUMED: a non-catastrophic draw kills nobody 60% of the time (caught or failed), else log-uniform 1-9,999; damage log-uniform $1bn-$1T (cyber/grid) or deaths x $1M"
+N_RUNS,,10000,
+PACT_DIVIDEND_START,,2029.5,
+PERMANENT,deaths,100000000.0,"ASSUMED: permanent harm = >=100M deaths, or a catastrophic mirror-life (C31) or self-replicator (C39) release, which cannot be recalled"
+PERMANENT,cards,"[""C31"", ""C39""]","ASSUMED: permanent harm = >=100M deaths, or a catastrophic mirror-life (C31) or self-replicator (C39) release, which cannot be recalled"
+PQ,start,0.08,round 3: 8% 2027Q1 -> 85% 2030Q4 was the good path; rates ASSUMED slower
+PQ,rate,0.09,round 3: 8% 2027Q1 -> 85% 2030Q4 was the good path; rates ASSUMED slower
+PQ,rate_post_SI,0.18,round 3: 8% 2027Q1 -> 85% 2030Q4 was the good path; rates ASSUMED slower
+PQ,A4,0.05,round 3: 8% 2027Q1 -> 85% 2030Q4 was the good path; rates ASSUMED slower
+PQ,scare,0.25,round 3: 8% 2027Q1 -> 85% 2030Q4 was the good path; rates ASSUMED slower
+P_MORATORIUM_PAUSE,,0.08,ASSUMED
+P_MORATORIUM_POPULIST,,0.35,ASSUMED: populist anti-AI government enacts a national moratorium
+P_NUKE_GIVEN_GPWAR,,0.25,ASSUMED
+R3_PATH,2026,"[25, 35000000.0, 20000000.0, 3.5]",
+R3_PATH,2027,"[45, 85000000.0, 200000000.0, 3.8]",
+R3_PATH,2028,"[85, 230000000.0, 2000000000.0, 4.2]",
+R3_PATH,2030,"[250, 1300000000.0, 150000000000.0, 5.0]",
+R3_PATH,2032,"[550, 5700000000.0, 700000000000.0, 6.6]",
+R3_PATH,2035,"[1600, 45000000000.0, 4000000000000.0, 10.5]",
+R3_PATH,2040,"[5500, 825000000000.0, 60000000000000.0, 19.0]",
+R3_PATH,2045,"[9000, 3000000000000.0, 200000000000000.0, 26.0]",
+R60_SI_DELAY,,0.35,ASSUMED: 60-day gates on each recursion step slow the final sprint by ~4 months
+RUSSIA_JOIN_Q,,0.06,ASSUMED: round 3 Russia joined 1y after treaty
+SAI,on,True,"ASSUMED: compact deployment possible from 2034 once a treaty is in force and no great-power war; 10%/quarter decision hazard (median start ~1.6 y after eligibility); ramps to full scale over 3 y. While on, unilateral deployment (C52) x0.3 and, at full scale, heat disasters (C51) x0.8. A great-power war while it runs stops it with p 0.5: termination shock, fails test 6. Pinatubo 1991 ~0.5 C cooling for ~2 y (SOURCED: Hansen et al. 1992)"
+SAI,earliest,2034.0,"ASSUMED: compact deployment possible from 2034 once a treaty is in force and no great-power war; 10%/quarter decision hazard (median start ~1.6 y after eligibility); ramps to full scale over 3 y. While on, unilateral deployment (C52) x0.3 and, at full scale, heat disasters (C51) x0.8. A great-power war while it runs stops it with p 0.5: termination shock, fails test 6. Pinatubo 1991 ~0.5 C cooling for ~2 y (SOURCED: Hansen et al. 1992)"
+SAI,hazard_q,0.1,"ASSUMED: compact deployment possible from 2034 once a treaty is in force and no great-power war; 10%/quarter decision hazard (median start ~1.6 y after eligibility); ramps to full scale over 3 y. While on, unilateral deployment (C52) x0.3 and, at full scale, heat disasters (C51) x0.8. A great-power war while it runs stops it with p 0.5: termination shock, fails test 6. Pinatubo 1991 ~0.5 C cooling for ~2 y (SOURCED: Hansen et al. 1992)"
+SAI,needs_treaty,True,"ASSUMED: compact deployment possible from 2034 once a treaty is in force and no great-power war; 10%/quarter decision hazard (median start ~1.6 y after eligibility); ramps to full scale over 3 y. While on, unilateral deployment (C52) x0.3 and, at full scale, heat disasters (C51) x0.8. A great-power war while it runs stops it with p 0.5: termination shock, fails test 6. Pinatubo 1991 ~0.5 C cooling for ~2 y (SOURCED: Hansen et al. 1992)"
+SAI,ramp_years,3.0,"ASSUMED: compact deployment possible from 2034 once a treaty is in force and no great-power war; 10%/quarter decision hazard (median start ~1.6 y after eligibility); ramps to full scale over 3 y. While on, unilateral deployment (C52) x0.3 and, at full scale, heat disasters (C51) x0.8. A great-power war while it runs stops it with p 0.5: termination shock, fails test 6. Pinatubo 1991 ~0.5 C cooling for ~2 y (SOURCED: Hansen et al. 1992)"
+SAI,p_termination_war,0.5,"ASSUMED: compact deployment possible from 2034 once a treaty is in force and no great-power war; 10%/quarter decision hazard (median start ~1.6 y after eligibility); ramps to full scale over 3 y. While on, unilateral deployment (C52) x0.3 and, at full scale, heat disasters (C51) x0.8. A great-power war while it runs stops it with p 0.5: termination shock, fails test 6. Pinatubo 1991 ~0.5 C cooling for ~2 y (SOURCED: Hansen et al. 1992)"
+SEED,,20261210,
+SHARE_2027,US,0.68,
+SHARE_2027,China,0.16,
+SHARE_2027,Gulf,0.04,
+SHARE_2027,Europe,0.05,
+SHARE_2027,India,0.015,
+SHARE_2027,JapanKorea,0.025,
+SHARE_2027,Canada,0.008,
+SHARE_2027,Taiwan,0.01,
+SHARE_2027,Russia,0.008,
+SHARE_2027,Brazil_GS,0.004,
+SHARE_2040,US,0.4,
+SHARE_2040,China,0.28,
+SHARE_2040,Gulf,0.1,
+SHARE_2040,Europe,0.08,
+SHARE_2040,India,0.05,
+SHARE_2040,JapanKorea,0.04,
+SHARE_2040,Canada,0.02,
+SHARE_2040,Taiwan,0.01,
+SHARE_2040,Russia,0.015,
+SHARE_2040,Brazil_GS,0.015,
+SI,median_after,2.25,"ASSUMED (user: median 2029, spread 2027-2034)"
+SI,sigma,0.5,"ASSUMED (user: median 2029, spread 2027-2034)"
+SI,min,2027.5,"ASSUMED (user: median 2029, spread 2027-2034)"
+SI,max,2036.0,"ASSUMED (user: median 2029, spread 2027-2034)"
+SOLAR_FRAC,2026,0.22,
+SOLAR_FRAC,2030,0.33,
+SOLAR_FRAC,2035,0.47,
+SOLAR_FRAC,2040,0.55,
+SOLAR_FRAC,2045,0.57,
+SOLAR_TAG,,"ASSUMED path: 2025 anchor SOURCED (Ember Global Electricity Review 2025: solar 6.9% of 2024 generation, ~9% in 2025, clean ~41%); 2040 point set so the v4 typical run gives ""nearly half"" (script L95). Solar life 30 y for the build rate.",
+SPEED,pre_SI,0.9,
+SPEED,post_SI,1.0,
+SPEED,blocked_coef,0.35,
+SPEED,crash,0.6,
+SPEED,crash_quarters,6,
+SPEED,war_gulf,0.97,
+SPEED,moratorium,0.55,
+SPEED,gp_war,0.3,
+SPEED,scale,1.0,
+START,,2027.0,
+TAIWAN,p_crisis,0.07,ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TAIWAN,p_crisis_late,0.03,ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TAIWAN,late_from,2035,ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TAIWAN,crisis_len,"[2, 4]",ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TAIWAN,p_war,0.1,ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TAIWAN,maim3,1.6,ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TAIWAN,A3,0.85,ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TAIWAN,treaty,0.3,ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TAIWAN,no_treaty_post_auto,1.5,ASSUMED: round 3 scripted a 2028 quarantine; now ~7%/yr 2027-34; war|quarantine 10%
+TRANSPARENCY,median,2037.5,ASSUMED from CAP-09 (2036-40 or never)
+TRANSPARENCY,sigma,0.12,ASSUMED from CAP-09 (2036-40 or never)
+TRANSPARENCY,never,0.3,ASSUMED from CAP-09 (2036-40 or never)
+TRANSPARENCY,mult,1.5,ASSUMED from CAP-09 (2036-40 or never)
+TREATY,start,2028.0,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+TREATY,base_q,0.02,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+TREATY,A2,2.6,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+TREATY,scare,1.8,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+TREATY,scare_q,6,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+TREATY,post_SI,1.5,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+TREATY,tw_crisis,0.2,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+TREATY,war,0.85,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+TREATY,LDIV,1.1,ASSUMED: round 3 had a 2030 treaty after a run of scares; verification (A2/CAP-25) is the enabler (run 2 synthesis)
+USD_PER_DEATH_T,,"[1e-06, 0.7, ""DERIVED: COVID-19 ~15-20M excess deaths (WHO/Economist) vs ~$14T output loss (IMF) -> ~$1T per million deaths; lognormal spread sigma 0.7 ASSUMED""]",
+YOUTH_U,base,10.0,ASSUMED: US 16-24 unemployment ~10% (BKG); G7 threshold 15% (run 2)
+YOUTH_U,disp,8.0,ASSUMED: US 16-24 unemployment ~10% (BKG); G7 threshold 15% (run 2)
+YOUTH_U,mitig,4.0,ASSUMED: US 16-24 unemployment ~10% (BKG); G7 threshold 15% (run 2)
+YOUTH_U,crash,3.0,ASSUMED: US 16-24 unemployment ~10% (BKG); G7 threshold 15% (run 2)
