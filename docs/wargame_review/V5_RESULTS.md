@@ -224,3 +224,12 @@ Medoid by the 16 v4 features, among runs that went well ("good") and among all r
 | First badly-wrong event: loss of control / war / nuclear / seizure / misuse (share of bad runs, B) | — | 55 / 26 / 11 / 7 / 1 | 55 / 26 / 11 / 7 / 1 | 52 / 19 / 9 / 17 / 2 |
 
 Test 8 and test 9 rise because card-started wars now carry a finance and a nuclear roll, and because hazards run to 2045.
+
+## Open questions for Geoff
+
+| # | Question | Options |
+|---|---|---|
+| 1 | Build-out recentring was calibrated on ACT, where v4's typical run sat at the 75th percentile. The film's Pact runs then build faster: 17 TW, 4,500× compute. | (a) Keep, and update L91, L99 and L131. (b) Recalibrate so the typical Pact good run matches v4 (about 15 TW, 2,000×). (c) Use the other reading, "round 3's path on calendar time is the median": Pact median build clock 2042.0 at end-2040, about 22 TW. |
+| 2 | Which window do the film's odds use? | To 2045 (v5 horizon): Pact 17.8 / 25.6 / 56.6. To 2040 (L21 "years to 2040"): 25.0 / 25.5 / 49.5. |
+| 3 | Test 7 decides "went well". With the dividend's assumed weight on concern set to zero, no run goes well. | Keep, and treat as an ASSUMED knife-edge (as in the README). Or source the weight. |
+| 4 | Cubes at 2030 and the thinking crossover depend on the typical run's SI year. | Keep the typical run's figures, or use the good-run medians (174 cubes, mid-2028). |
