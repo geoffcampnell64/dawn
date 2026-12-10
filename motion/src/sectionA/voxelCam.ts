@@ -61,7 +61,7 @@ export const yearB = (u: number) => {
 export const machB = (u: number) => Math.min(108200, machine(yearB(u)));    // trillion h (= cubes)
 
 const A_END = poseA(CUT);
-const LEAP_R = 0.98, LEAP_S = 1.2, END_S = [W * 0.43, H * 0.52];
+const LEAP_R = 0.98, LEAP_S = 1.2, END_S = [W * 0.27, H * 0.81];
 export const SCHED_B: RateSched = {t0: 0, lnd0: lnDist(SCHED_A, CUT), r0: rateAt(SCHED_A, CUT), steps: [
   [KBb.by - 0.9, 1.6, 0.22],             // 2028.8 -> 2030: out to the 11 x 11 square
   [KBb.n120 + 0.1, 1.4, -0.17],          // the 2030 hold: a slow drift
@@ -71,8 +71,7 @@ export const SCHED_B: RateSched = {t0: 0, lnd0: lnDist(SCHED_A, CUT), r0: rateAt
 export const carpetCentre = new THREE.Vector3(MX0 + 329 * PM / 2, 0.5, ZF - 329 * PM / 2);
 export const poseB = (u: number): Pose => {
   const e = smooth(lin(u, T_LEAP0 - 0.6, T_LEAP0 + 2.6));
-  const h = Math.sqrt(Math.max(1, machB(u))) * PM / 2;                   // the carpet's live centre (continuous in its count)
-  const P = new THREE.Vector3(0, 0, ZF).lerp(new THREE.Vector3(MX0 + h, 0.5, ZF - h), e);
+  const P = new THREE.Vector3(0, 0, ZF);                                  // the zoom stays about the humans' corner
   return {az: AZ0 + AZ_RATE * (CUT + u), el: A_END.el + 8 * smooth(lin(u, KBb.by - 0.6, KBb.n120 + 1)) + 22 * e, d: Math.exp(lnDist(SCHED_B, u)), P,
     sx: A_END.sx + (END_S[0] - A_END.sx) * e, sy: A_END.sy + (END_S[1] - A_END.sy) * e};
 };
