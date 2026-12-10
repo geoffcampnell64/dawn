@@ -68,7 +68,7 @@ const targetFor = (v: number, d: number) => {
   return TARGET0.clone().add(ctr(Math.min(sx, cap), Math.min(sy, cap), Math.min(sz, cap)).sub(C0));
 };
 // what must stay in frame at volume v: the glass block's outer box (or the single cube) and the human block
-const FIT_M = 56, S_MAX = 1.5;                                                    // margin (px); top pull-back speed (ln d per s)
+const FIT_M = 48, S_MAX = 2.4;                                                    // margin (px); top pull-back speed (ln d per s)
 const FIT_CAM = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 4000);
 const keepIn = (v: number) => {
   const hum = boxCorners(-2.325, 1.05, 0, 2.05, -1.05, 1.05);
@@ -94,8 +94,9 @@ const LND = (() => {
   const env = base.map((b, f) => Math.max(b, need[f]));
   const fJ = Math.min(n - 1, Math.ceil(T_108 * FPS)), fS = Math.min(n - 1, Math.round(T_STOP * FPS)), lEnd = Math.max(base[n - 1], env[fJ]);
   for (let f = fJ; f < n; f++) { const u = Math.min(1, (f - fJ) / Math.max(1, fS - fJ)); env[f] = Math.max(env[f], env[fJ] + (lEnd - env[fJ]) * (1 - (1 - u) * (1 - u))); }
-  let D = env.map((e, f) => e - base[f]);                                         // smooth only the extra (frame 0 stays A's cut)
-  for (let pass = 0; pass < 2; pass++) D = D.map((_, f) => { let s = 0, c = 0; for (let k = -9; k <= 9; k++) { const j = f + k; if (j >= 0 && j < n) { s += D[j]; c++; } } return s / c; });
+  let D = env.map((e, f) => e - base[f]);                                         // smooth only the extra (frame 0 stays A's cut):
+  D = D.map((_, f) => Math.max(...D.slice(Math.max(0, f - 12), f + 13)));         // widen first, so the two 13-frame means stay >= it
+  for (let pass = 0; pass < 2; pass++) D = D.map((_, f) => { let s = 0, c = 0; for (let k = -6; k <= 6; k++) { const j = f + k; if (j >= 0 && j < n) { s += D[j]; c++; } } return s / c; });
   const out = base.map((b, f) => b + D[f]);
   for (let f = 1; f < n; f++) out[f] = Math.max(out[f], out[f - 1]);              // never reversing
   return out;
