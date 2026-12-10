@@ -7,3 +7,4 @@ A08_24999.mp4 | Pixabay video 24999 by Engin_Akyurt | Pixabay Content License | 
 A14_242599.mp4 | Pixabay video 242599 by lazarosv | Pixabay Content License | https://pixabay.com/videos/id-242599/ | 1920x1080 5s
 A20_28444.mp4 | Pixabay video 28444 by Mickey579 | Pixabay Content License | https://pixabay.com/videos/id-28444/ | 1920x1080 11s
 A02w_135849.mp4 | Pixabay video 135849 by messden | Pixabay Content License | https://pixabay.com/videos/id-135849/ | 1920x1080 10s
+O3_commons_flamecut_seg296.webm | 'Wabenträger brennen aus IPE450 Stahlträger' by FERROFLEX AG Rothrist (2014), Wikimedia Commons | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Wabentr%C3%A4ger_brennen_aus_IPE450_Stahltr%C3%A4ger_-_no_sound.webm | 1920x1080, 14 s from 296 s
