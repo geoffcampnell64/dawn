@@ -108,3 +108,7 @@
 20:40:20 start 75_P5_v02
 20:40:45 done  75_P5_v02
 20:45 note: 75_P5_v02 reused the old picture (no card change); deleted. P5 v03 (chunked) is the real re-render.
+21:59:17 start 80_OPENING_v10
+21:59:23 FAIL  80_OPENING_v10
+21:59:23 start 83_P5_v03
+21:59:38 FAIL  83_P5_v03
