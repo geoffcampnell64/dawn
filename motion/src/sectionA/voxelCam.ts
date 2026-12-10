@@ -34,9 +34,9 @@ export const SCHED_A: RateSched = {t0: 0, lnd0: Math.log(0.5), r0: 0.25, steps: 
   [K.eight - 1.8, 2.4, -0.085], // the hold: almost still, never stopped
 ]};
 export const poseA = (t: number): Pose => {
-  const u = smooth(lin(t, 1.6, 8.5));
+  const u = smooth(lin(t, 3.9, 9.5));
   return {az: AZ0 + AZ_RATE * t, el: EL_A, d: Math.exp(lnDist(SCHED_A, t)), P: new THREE.Vector3(0, 0, ZF),
-    sx: W * (0.38 + (0.12 - 0.38) * u), sy: H * (0.62 + (0.79 - 0.62) * u)};
+    sx: W * (0.38 + (0.12 - 0.38) * u), sy: H * (0.68 + (0.79 - 0.68) * u)};
 };
 
 // ================= B (comp clock u: frame 0 = the start of L25) =================
@@ -61,12 +61,12 @@ export const yearB = (u: number) => {
 export const machB = (u: number) => Math.min(108200, machine(yearB(u)));    // trillion h (= cubes)
 
 const A_END = poseA(CUT);
-const LEAP_R = 1.25, LEAP_S = 0.75, END_S = [W * 0.27, H * 0.81];
+const LEAP_R = 1.3, LEAP_S = 0.64, END_S = [W * 0.27, H * 0.81];
 export const SCHED_B: RateSched = {t0: 0, lnd0: lnDist(SCHED_A, CUT), r0: rateAt(SCHED_A, CUT), steps: [
   [KBb.by - 0.9, 1.6, 0.22],             // 2028.8 -> 2030: out to the 11 x 11 square
   [KBb.n120 + 0.1, 1.4, -0.17],          // the 2030 hold: a slow drift
-  [T_LEAP0 - 0.9, 1.0, LEAP_R],          // the leap: x10 in width about every 2.3 s, leading the carpet
-  [T_LEAP0 + LEAP_S, 2.6, -LEAP_R - 0.054], // and the long settle onto a drift for the payoff
+  [T_LEAP0 - 0.95, 1.0, LEAP_R],          // the leap: x10 in width about every 2.3 s, leading the carpet
+  [T_LEAP0 + LEAP_S, 2.2, -LEAP_R - 0.054], // and the long settle onto a drift for the payoff
 ]};
 export const carpetCentre = new THREE.Vector3(MX0 + 329 * PM / 2, 0.5, ZF - 329 * PM / 2);
 export const poseB = (u: number): Pose => {

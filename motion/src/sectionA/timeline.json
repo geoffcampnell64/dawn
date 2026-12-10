@@ -1,88 +1,88 @@
 {
- "_note": "v02 (10 Dec): L3 people shots -> A03-cubezone -> A10 on. Clip 'from' = seconds into the source; audio 'from'/'to' = frames into the file (L05v2 split in the silence after 'hours.' to hold the sum); comp 'lead' = frames its first frame is held before its own clock starts (A10 starts 0.38 s before 'The'). L07 and later keep their v01 relative spacing (+69 frames).",
+ "_note": "v03 (10 Dec, Geoff: dead air after L3): L05v2 now starts 0.62 s after L03v2's audio ends (was 3.8 s); everything from L05v2 on moved 77 frames (3.2083 s) earlier. The people shots are 1.875 / 1.625 / 1.958 s; A03-cubezone (VOXEL) cuts in on 'hours,' 0.75 s into L05v2. Clip 'from' = seconds into the source; audio 'from'/'to' = frames into the file (L05v2 split in the silence after 'hours.' to hold the sum 1.2 s); comp 'lead' = frames its first frame is held before its own clock starts.",
  "shots": [
   {
    "at": 0,
-   "dur": 2.875,
+   "dur": 1.875,
    "kind": "clip",
    "src": "sectionA/a01v2_teacher.mp4"
   },
   {
-   "at": 2.875,
-   "dur": 2.5,
+   "at": 1.875,
+   "dur": 1.625,
    "kind": "clip",
    "src": "sectionA/a01v2_line.mp4"
   },
   {
-   "at": 5.375,
-   "dur": 2.375,
+   "at": 3.5,
+   "dur": 1.9583,
    "kind": "clip",
    "src": "sectionA/a02_welder.mp4",
    "from": 2.6
   },
   {
-   "at": 7.75,
-   "dur": 45.2083,
+   "at": 5.4583,
+   "dur": 44.2917,
    "kind": "comp",
    "src": "A03-cubezone"
   },
   {
-   "at": 52.9583,
+   "at": 49.75,
    "dur": 12.1167,
    "kind": "comp",
    "src": "A10-paper",
    "lead": 9
   },
   {
-   "at": 65.075,
+   "at": 61.8667,
    "dur": 9.6,
    "kind": "comp",
    "src": "A11-metr"
   },
   {
-   "at": 74.675,
+   "at": 71.4667,
    "dur": 14.24,
    "kind": "comp",
    "src": "A12-paper"
   },
   {
-   "at": 88.915,
+   "at": 85.7067,
    "dur": 7.84,
    "kind": "comp",
    "src": "A13-share"
   },
   {
-   "at": 96.755,
+   "at": 93.5467,
    "dur": 4.8,
    "kind": "clip",
    "src": "sectionA/a14_campus.mp4"
   },
   {
-   "at": 101.555,
+   "at": 98.3467,
    "dur": 2.14,
    "kind": "clip",
    "src": "sectionA/a14_wafer.mp4"
   },
   {
-   "at": 103.695,
+   "at": 100.4867,
    "dur": 11.32,
    "kind": "comp",
    "src": "A15-weeks"
   },
   {
-   "at": 115.015,
+   "at": 111.8067,
    "dur": 3.74,
    "kind": "clip",
    "src": "sectionA/a16_hall.mp4"
   },
   {
-   "at": 118.755,
+   "at": 115.5467,
    "dur": 27.14,
    "kind": "comp",
    "src": "A17-loop"
   },
   {
-   "at": 145.895,
+   "at": 142.6867,
    "dur": 3.54,
    "kind": "clip",
    "src": "sectionA/a20_towers.mp4"
@@ -94,32 +94,32 @@
    "src": "vo/L03v2.mp3"
   },
   {
-   "at": 7.9167,
+   "at": 4.7084,
    "src": "vo/L05v2.mp3",
    "to": 566
   },
   {
-   "at": 32.7083,
+   "at": 29.5,
    "src": "vo/L05v2.mp3",
    "from": 566
   },
   {
-   "at": 48.535,
+   "at": 45.3267,
    "src": "vo/L07.mp3"
   },
   {
-   "at": 74.675,
+   "at": 71.4667,
    "src": "vo/L09.mp3"
   },
   {
-   "at": 96.755,
+   "at": 93.5467,
    "src": "vo/L11.mp3"
   },
   {
-   "at": 118.755,
+   "at": 115.5467,
    "src": "vo/L13.mp3"
   }
  ],
- "total": 149.435,
+ "total": 146.2267,
  "city_eight": 1.96
 }

@@ -13,7 +13,7 @@ export const VC = {
 };
 
 // ---- layout (world units: 1 = one cube edge; x right along the row, z toward the camera, y up) ----
-export const VOX = 0.1, VGAP = 0.018;
+export const VOX = 0.1, VGAP = 0.009;
 export const PH = 1.2;                        // slot pitch of the human row
 export const GROUP_GAP = 0.6;                 // thinking | physical
 export const MX0 = 14.0, PM = 1.2;            // the machine carpet: first cell's left edge, pitch
@@ -108,8 +108,8 @@ export const buildVWorld = (withMachines: boolean): VWorld => {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOVV, W / H, 0.01, 1000);
-  scene.add(new THREE.AmbientLight('#FFFFFF', 1.1));
-  const dl = new THREE.DirectionalLight('#FFFFFF', 2.4); dl.position.set(-3, 8, 5); scene.add(dl);
+  scene.add(new THREE.AmbientLight('#FFFFFF', 0.85));
+  const dl = new THREE.DirectionalLight('#FFFFFF', 2.7); dl.position.set(-2.5, 9, 4); scene.add(dl);
   const vgeo = new THREE.BoxGeometry(VOX - VGAP, VOX - VGAP, VOX - VGAP);
   const mk = (geo: THREE.BufferGeometry, mat: THREE.Material, cap: number) => {
     const m = new THREE.InstancedMesh(geo, mat, cap); m.count = 0; m.frustumCulled = false;
