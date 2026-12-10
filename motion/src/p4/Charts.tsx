@@ -241,12 +241,14 @@ export const ComputeBlocks: React.FC = () => {
   }
   const done = fade(s, 186.6, 187.1);                                     // after "... thousand times"
   return <AbsoluteFill style={{background: '#000'}}><Svg>
-    {cells}
+    {/* the grid keeps clear of the labels on the right while it zooms out */}
+    <defs><clipPath id="cgrid"><rect x={0} y={0} width={110 + 1240 + 20} height={H} /></clipPath></defs>
+    <g clipPath="url(#cgrid)">{cells}</g>
     <g opacity={1 - done}><Tag x={W - 110} y={330} t={`× ${n.toLocaleString('en-US')}`} size={56} anchor="end" mono /></g>
-    <Tag x={W - 110} y={366} t={yr >= 2040.74 ? 'end of 2040 · simulation' : `${Math.floor(yr)} · simulation`} size={22} anchor="end" c={K.mist} mono />
+    <Tag x={W - 110} y={lerp(366, 420, done)} t={yr >= 2040.74 ? 'end of 2040 · simulation' : `${Math.floor(yr)} · simulation`} size={22} anchor="end" c={K.mist} mono />
     {n === 1 && <Tag x={W / 2 + 170} y={gy + 160} t="all the world's AI computing power, start of 2027" size={26} />}
-    <g opacity={done}><Tag x={W - 110} y={450} t="about 4,500 times" size={40} anchor="end" />
-      <Tag x={W - 110} y={494} t="as much" size={40} anchor="end" /></g>
+    <g opacity={done}><Tag x={W - 110} y={330} t="about 4,500 times" size={40} anchor="end" />
+      <Tag x={W - 110} y={374} t="as much" size={40} anchor="end" /></g>
   </Svg>
     <Title t="Computing power" sub="one square = the world's AI computing at the start of 2027" />
     <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · H100-equivalents, ×${Math.round(M1).toLocaleString('en-US')} between the start of 2027 and the last quarter of 2040 · linear`} /></Svg>

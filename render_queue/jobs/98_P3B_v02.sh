@@ -13,7 +13,9 @@ N=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of defa
 if [ "$N" != "6268" ]; then
   T=$(mktemp -d); cd $ROOT/motion
   bash $ROOT/render_queue/cpu_gate.sh
-  npx remotion bundle src/p3b/entry.tsx --out-dir $T/bundle --log=error
+  # slim public dir (hardlinks, no extra disk): the bundle copies only what P3B reads, not all 3 GB of motion/public
+  mkdir -p $T/public; for d in p3b parallax plates paper logos coin earth; do cp -al public/$d $T/public/; done
+  npx remotion bundle src/p3b/entry.tsx --public-dir $T/public --out-dir $T/bundle --log=error
   npx remotion render $T/bundle P3B $ROOT/$PIC --concurrency 4 --muted --gl=swangle --timeout=120000 --browser-executable=$BROWSER --log=error
   cd $ROOT; rm -rf $T
   N=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of default=nw=1:nk=1 $PIC)
