@@ -77,3 +77,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - Misuse threshold and robots/solar: options sent to Geoff, awaiting pick. v5 logs magnitudes so the threshold is a post-processing choice.
 - Wants voice typing in the next review artifact.
 - L65: Geoff wants the 76,000-line rewrite (5 days later) in as a "we will conquer this" beat. Proposal sent 10 Dec; pending yes. All rewrites follow the writing guide.
+- L65 approved 10 Dec: names Lean + adds the 76,000-line rewrite. Applied to script v11 and parts. Re-record batch (after v5): L65 + v5-driven lines (L21 etc.), list goes to Geoff first.
