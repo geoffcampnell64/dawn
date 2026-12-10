@@ -1,9 +1,10 @@
 // B8-cubes (Section B, B8-B9): the cube world resumes exactly as A03-cubezone leaves it (docs/cubes_zone_final.md §4,
 // docs/plan_sectionB.md B8-B9). Frame 0 = the start of L25 ("In the simulation, …"), the Sequence SectionB gives it.
 // The human cubes stay as A leaves them (1.91 ivory / 5.83 ember, ILO 2026). Only the glass grows: one glass cube passes
-// the ivory column's volume on "late 2028", divides into trillion-hour cubes, 120 by 2030, 108,000 (instanced, exact) by
+// the ivory column's volume on "late 2028", divides into trillion-hour cubes, 123 by 2030 (the data value; the
+// readout says "≈ 123" while the narration rounds to 120), 108,000 (instanced, exact) by
 // 2040. The camera keeps A's rule (yaw 25, pitch 10, horizon at y 304) and rise rate, then eases into a faster rise
-// (always rising, never reversing) and stops on "By then" for the held payoff. Machine hours are human-equivalent
+// (always rising, never reversing; on the 2030 -> 2040 jump fast enough to keep the whole block in frame) and stops on "By then" for the held payoff. Machine hours are human-equivalent
 // hours from this film's simulation (data/wargame_labour_by_year.csv).
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
@@ -13,7 +14,7 @@ import {buildMind, drawMind} from '../abstract/Neural';
 import lines from '../../../vo/P1/lines.json';
 import P1W from '../../../vo/P1/words.json';
 import {
-  boxCorners, blockExtent, buildGlassBlock, buildWorld, cellOrigin, COL, dRule, glassCentre, glassCorners, GLASS_ANCHOR, GLASS_CELLS, hull,
+  boxCorners, blockExtent, DIR, FOV, buildGlassBlock, buildWorld, cellOrigin, COL, dRule, glassCentre, glassCorners, GLASS_ANCHOR, GLASS_CELLS, hull,
   HUMANS_END, IVORY_X, lin, machine, machineYear, pathOf, perimeter, PITCH_CELL, project, setCamera, setGlass, setGlassBlock, setHumans, smooth,
   TARGET0, tokenEase, World,
 } from './cubeWorld';
@@ -50,20 +51,57 @@ export const yearAt = (T: number) => {
 export const glassV = (T: number) => Math.min(108000, machine(yearAt(T)));
 const SPLIT_A = T_RUN1 - 0.05, SPLIT_B = T_RUN1 + 0.35;              // the one glass cube divides into trillion-hour cubes
 
-// camera: d keeps A's rule (k = 0.0075) and eases into a faster rise; the target follows what there is to frame
+// camera: d keeps A's rule (k = 0.0075) and eases into a faster rise; the target follows what there is to frame. On the
+// 2030 -> 2040 jump the rule alone falls far behind the block (it would overflow the frame for seconds), so d is also held
+// above the distance that keeps the whole glass block and the human cubes inside the frame (FIT_M px clear of every edge):
+// the pull-back starts early, at a bounded speed, and once the block is complete it drifts on to the planned rest on
+// "By then". Always rising, never reversing (checked frame by frame).
 const R1 = 0.2, R2 = 0.12, T_STOP = K.by3;
 const rate = (T: number) => 0.0075 + (R1 - 0.0075) * smooth(lin(T, 3.9, 6.2)) + (R2 - R1) * smooth(lin(T, T_RUN2, T_RUN2 + 1.7)) - R2 * smooth(lin(T, T_STOP - 4.4, T_STOP));
-const LND = (() => { const out = [Math.log(dRule(A_CUT))]; for (let f = 1; f <= B8_FRAMES + 1; f++) out.push(out[f - 1] + rate((f - 0.5) / FPS) / FPS); return out; })();
-export const dAt = (T: number) => { const f = T * FPS, a = Math.max(0, Math.min(LND.length - 2, Math.floor(f))); return Math.exp(LND[a] + (LND[a + 1] - LND[a]) * (f - a)); };
 const sideOf = (v: number) => (v < 1 ? Math.cbrt(v) : blockExtent(Math.ceil(v)).map((c) => c * PITCH_CELL - 0.05));
 // frame centre: the middle of humans + glass, aimed a little low so the block sits high and the human speck clears the captions
 const ctr = (sx: number, sy: number, sz: number) => new THREE.Vector3((Math.min(-2.325, GLASS_ANCHOR.x - sx) + 1.05) / 2, Math.max(2.1, sy) * 0.33, (Math.min(-1.05, GLASS_ANCHOR.z - sz) + 1.05) / 2);
 const C0 = (() => { const e = machine(2027) ** (1 / 3); return ctr(e, e, e); })();
-export const targetAt = (T: number) => {
-  const v = glassV(T), s = sideOf(v), cap = 0.4 * dAt(T);
+const targetFor = (v: number, d: number) => {
+  const s = sideOf(v), cap = 0.4 * d;
   const [sx, sy, sz] = typeof s === 'number' ? [s, s, s] : s;
   return TARGET0.clone().add(ctr(Math.min(sx, cap), Math.min(sy, cap), Math.min(sz, cap)).sub(C0));
 };
+// what must stay in frame at volume v: the glass block's outer box (or the single cube) and the human block
+const FIT_M = 56, S_MAX = 1.5;                                                    // margin (px); top pull-back speed (ln d per s)
+const FIT_CAM = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 4000);
+const keepIn = (v: number) => {
+  const hum = boxCorners(-2.325, 1.05, 0, 2.05, -1.05, 1.05);
+  if (v < 1) { const e = Math.cbrt(Math.max(v, 1e-6)); return hum.concat(boxCorners(GLASS_ANCHOR.x - e, GLASS_ANCHOR.x, 0, e, GLASS_ANCHOR.z - e, GLASS_ANCHOR.z)); }
+  const [ni, nj, nk] = blockExtent(Math.ceil(v)), x1 = GLASS_ANCHOR.x, z1 = GLASS_ANCHOR.z;
+  return hum.concat(boxCorners(x1 - ni * PITCH_CELL + 0.05, x1, 0, nj * PITCH_CELL - 0.05, z1 - nk * PITCH_CELL + 0.05, z1));
+};
+export const framed = (v: number, d: number, m: number, pts = keepIn(v)) => {
+  const t = targetFor(v, d); FIT_CAM.position.copy(t).addScaledVector(DIR, d); FIT_CAM.lookAt(t); FIT_CAM.updateMatrixWorld();
+  return pts.every((p) => { const [x, y] = project(FIT_CAM, p); return x >= m && x <= W - m && y >= m && y <= H - m; });
+};
+const lnNeed = (v: number) => {                                                   // the nearest d (as ln d) that frames v
+  const pts = keepIn(v); let lo = Math.log(2), hi = Math.log(2000);
+  if (framed(v, Math.exp(lo), FIT_M, pts)) return lo;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (framed(v, Math.exp(m), FIT_M, pts)) hi = m; else lo = m; }
+  return hi;
+};
+const LND = (() => {
+  const n = B8_FRAMES + 2, base = [Math.log(dRule(A_CUT))];
+  for (let f = 1; f < n; f++) base.push(base[f - 1] + rate((f - 0.5) / FPS) / FPS);
+  const need = Array.from({length: n}, (_, f) => lnNeed(glassV(f / FPS)));
+  for (let f = n - 2; f >= 0; f--) need[f] = Math.max(need[f], need[f + 1] - S_MAX / FPS);   // start pulling back in time
+  const env = base.map((b, f) => Math.max(b, need[f]));
+  const fJ = Math.min(n - 1, Math.ceil(T_108 * FPS)), fS = Math.min(n - 1, Math.round(T_STOP * FPS)), lEnd = Math.max(base[n - 1], env[fJ]);
+  for (let f = fJ; f < n; f++) { const u = Math.min(1, (f - fJ) / Math.max(1, fS - fJ)); env[f] = Math.max(env[f], env[fJ] + (lEnd - env[fJ]) * (1 - (1 - u) * (1 - u))); }
+  let D = env.map((e, f) => e - base[f]);                                         // smooth only the extra (frame 0 stays A's cut)
+  for (let pass = 0; pass < 2; pass++) D = D.map((_, f) => { let s = 0, c = 0; for (let k = -9; k <= 9; k++) { const j = f + k; if (j >= 0 && j < n) { s += D[j]; c++; } } return s / c; });
+  const out = base.map((b, f) => b + D[f]);
+  for (let f = 1; f < n; f++) out[f] = Math.max(out[f], out[f - 1]);              // never reversing
+  return out;
+})();
+export const dAt = (T: number) => { const f = T * FPS, a = Math.max(0, Math.min(LND.length - 2, Math.floor(f))); return Math.exp(LND[a] + (LND[a + 1] - LND[a]) * (f - a)); };
+export const targetAt = (T: number) => targetFor(glassV(T), dAt(T));
 
 const fade = (T: number, a: number, b = 1e9, d = 0.35) => Math.min(lin(T, a, a + d), 1 - lin(T, b, b + d));
 const wipe = (T: number, a: number, d = 0.35) => lin(T, a - 0.05, a - 0.05 + d);
@@ -153,7 +191,7 @@ export const CubesB8: React.FC = () => {
   const humanFoot = P(0.525, 0, 1.025);
   const skyRef = (1 - 0.6 * lin(T, 0, 0.8)) * (1 - lin(T, T_RUN1, T_RUN1 + 1.0));  // A's sky at 40% as the reference, then gone
   const colOp = fade(T, 0.5, 1e9, 0.5);
-  const big = T < T_RUN1 ? fmt(v) : T < T_RUN2 + 0.2 && Math.abs(v - machine(2030)) < 0.6 ? '≈ 120' : fmt(T >= T_108 ? 108000 : v);
+  const big = T < T_RUN1 ? fmt(v) : T < T_RUN2 + 0.2 && Math.abs(v - machine(2030)) < 0.6 ? '≈ 123' : fmt(T >= T_108 ? 108000 : v);
   const unitTxt = T < T_RUN1 ? 'trillion h a year' : 'cubes = trillion h a year';
   const scrim = lin(T, T_RUN2, T_RUN2 + 0.8);
   const RX = 1800;
@@ -189,7 +227,7 @@ export const CubesB8: React.FC = () => {
       {fade(T, K.all - 0.2) > 0 && <path d={`M${humanFoot[0] - 30},${humanFoot[1] + 8} L${humanFoot[0] - 60},${humanFoot[1] + 34}`} stroke={COL.ember} strokeWidth={1.5}
         opacity={0.85 * fade(T, K.all - 0.2)} />}
     </svg>
-    {/* a soft dark field behind the right-hand readout while the glass overflows the frame */}
+    {/* a soft dark field behind the right-hand readout once the glass block fills the frame */}
     <div style={{position: 'absolute', right: 0, top: 0, width: 760, height: H, opacity: scrim,
       background: 'linear-gradient(90deg, rgba(11,13,18,0) 0%, rgba(11,13,18,0.62) 30%, rgba(11,13,18,0.78) 100%)'}} />
 

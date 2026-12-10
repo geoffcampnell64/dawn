@@ -1,0 +1,56 @@
+{
+ "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
+ "model": "eleven_v4",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit.",
+ "lines": [
+  {
+   "line": "L135",
+   "file": "L135.mp3",
+   "start": 1.0,
+   "dur": 40.673,
+   "holds": {}
+  },
+  {
+   "line": "L137",
+   "file": "L137.mp3",
+   "start": 42.373,
+   "dur": 29.388,
+   "holds": {}
+  },
+  {
+   "line": "L139",
+   "file": "L139.mp3",
+   "start": 72.46,
+   "dur": 9.482,
+   "holds": {}
+  },
+  {
+   "line": "L141",
+   "file": "L141.mp3",
+   "start": 82.643,
+   "dur": 38.844,
+   "holds": {}
+  },
+  {
+   "line": "L143",
+   "file": "L143.mp3",
+   "start": 122.187,
+   "dur": 52.611,
+   "holds": {}
+  },
+  {
+   "line": "L145",
+   "file": "L145.mp3",
+   "start": 175.498,
+   "dur": 16.666,
+   "holds": {}
+  },
+  {
+   "line": "L147",
+   "file": "L147.mp3",
+   "start": 192.864,
+   "dur": 30.276,
+   "holds": {}
+  }
+ ]
+}

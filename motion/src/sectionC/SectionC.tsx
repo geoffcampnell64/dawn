@@ -1,7 +1,7 @@
 // Part One, Section C (L29-L35): the cut, from the plan (docs/plan_sectionC.md) and the recorded word timings.
 // The composition starts at the Part One time of L29 (vo/P1/lines.json), so the VO lays in at (line start - C_START).
-// Real clips are graded by tools/edit/sectionBC_broll.py (credits: assets/broll/CREDITS.txt); the coin is an edit of P1-004
-// (tools/edit/coin_c12.py): constant turn, edge-on on "took", never settling.
+// Real clips are graded by tools/edit/sectionBC_broll.py (credits: assets/broll/CREDITS.txt); the coin is an edit of the
+// COIN-TURN_v01 master (tools/edit/coin_c12.py: render frames ~9-125 at 0.45x, cool grade): constant turn, edge-on on "took", never settling.
 import React from 'react';
 import {AbsoluteFill, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {FPS} from '../lib/theme';
