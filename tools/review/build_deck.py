@@ -88,12 +88,13 @@ for part, title, f, aud in SOURCES:
 
 # ---- planned shots for Parts not rendered yet (and parts of Parts)
 rows = json.loads(re.search(r'const R=(\[.*?\]);\n', open(R + 'review/film_plan_v2.html').read(), re.S).group(1).replace('<\\/', '</'))
-done_parts = {s[0] for s in SOURCES if os.path.exists(R + s[2])}
-have = {(s[0], s[1]) for s in SOURCES}
+covered = {(s[0], a[0]) for s in SOURCES if os.path.exists(R + s[2]) for a in s[3]}
 for r in rows:
     p = r['part']
     if p == '1': continue
-    if p in ('2', '3') and sum(1 for s in SOURCES if s[0] == p) == 2: continue
+    if (p, r['line']) in covered: continue
     slides.append(dict(part=p, sec='Plan (not rendered yet)', kind='plan', id=r['id'], line=r['line'], words=r['words'], now=r['now'], v=r['v']))
 json.dump(slides, open(OUT + 'slides.json', 'w'))
+tpl = open(R + 'tools/review/deck_template.html').read()
+open(OUT + 'index.html', 'w').write(tpl.replace('/*SLIDES*/[]', json.dumps(slides).replace('</', '<\\/')))
 print(len(slides), 'slides', sum(1 for s in slides if s['kind'] == 'video'), 'videos')

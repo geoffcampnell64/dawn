@@ -4,3 +4,5 @@
 - PC overnight queue: docs/local_render_queue.md + paste prompt docs/local_prompt_tonight.md (Q0, Q1, Q6 READY; rest GATED).
 - Waiting on Geoff: 8 decisions in FILM_PLAN_v2 (Section A v2 + L5, script fact edits, no generated people, colour roles, rhymes, P3 burst, coin count, PC jobs).
 - Nothing rebuilt or re-recorded until approval. B/C B-roll scout agent still running.
+- Overnight pipeline: render_queue/ (runner.sh, one render at a time; jobs NN_name.sh). Deck: tools/review/build_deck.py → review/deck/, artifact slug c09ca7cb-b603-4c29-985a-95afe3b0676c (republish with publish_files, base_version from last publish).
+- Builders queued: cube zone + A v02 (job 10, 15), B/C (11, 12); next P2A (20), P2B (25), P3A (30), P3B (35); briefs in scratchpad *_q.txt.

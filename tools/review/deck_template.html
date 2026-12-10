@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawn rough cut deck</title>
+<meta name="claude:search" content="A slide-by-slide rough cut of a documentary film: every rendered shot as a short video with the narration spoken over it, and planned shots as text cards, in film order. Readers flick through with arrows or play it through like a film. Dark screening-room look with an ember accent. Also called a review reel, storyboard deck or animatic.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a screening-room review reel, quiet and exact
+   IDEA: the editor's flip-book: one shot per page, picture first, words under it
+   PICTURE: the shot itself, as large as the frame allows
+   COLOUR and TYPE: the film's ink black, one ember accent, Archivo
+   LAYOUT: a top bar (part jump, counter, play-through), the slide, the narration */
+:root{color-scheme:dark;--bg:#0B0D12;--ink:#E9E7E1;--mut:#9aa2b1;--line:#232835;--em:#F06A2A;--cool:#3FA7C9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px max(3vw,12px);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0;font-weight:800}
+.sp{flex:1}
+button,select{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:#151922;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+#cnt{color:var(--mut);font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;padding:14px max(3vw,12px) 10px;gap:10px;overflow-y:auto}
+.frame{width:min(100%,calc((100vh - 260px) * 16 / 9));aspect-ratio:16/9;background:#000;position:relative;flex:none}
+.frame video,.frame img{width:100%;height:100%;object-fit:contain;display:block}
+.card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,4vw,48px);background:repeating-linear-gradient(135deg,#10131a 0 14px,#0d1016 14px 28px);gap:10px}
+.card .tag{color:var(--em);font-weight:600;font-size:14px}
+.card .now{font-size:clamp(15px,1.6vw,20px);max-width:70ch}
+.meta{width:min(100%,calc((100vh - 260px) * 16 / 9));display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.meta b{color:var(--ink)}
+.nar{width:min(100%,calc((100vh - 260px) * 16 / 9));font-size:clamp(16px,1.5vw,19px);line-height:1.45;max-width:none}
+.nar:empty::before{content:"(no narration over this shot)";color:var(--mut);font-style:italic}
+.nav{display:flex;gap:8px;justify-content:center;padding:8px;border-top:1px solid var(--line)}
+@media(max-width:600px){header h1{font-size:16px}.frame,.meta,.nar{width:100%}}
+</style></head><body>
+<header>
+<h1>Dawn: rough cut, shot by shot</h1>
+<select id="part" aria-label="Jump to part"></select>
+<span class="sp"></span>
+<button id="auto" aria-pressed="false" title="Play each shot and move on when it ends">Play through</button>
+<span id="cnt"></span>
+</header>
+<main class="deck" id="deck" tabindex="-1"></main>
+<div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<script>{
+const S=/*SLIDES*/[];
+const PN={"1":"Part One","2":"Part Two","3":"Part Three","4":"Part Four","5":"Part Five","6":"Part Six","7":"Ending"};
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const deck=document.getElementById("deck"),cnt=document.getElementById("cnt"),sel=document.getElementById("part"),auto=document.getElementById("auto");
+deck.innerHTML=S.map((s,i)=>{
+ if(s.kind==="video") return `<section class="s" data-i="${i}"><div class="frame"><video preload="none" playsinline controls poster="${esc(s.poster)}" data-src="${esc(s.src)}"></video></div>
+  <div class="meta"><span><b>${PN[s.part]}</b> · ${esc(s.sec)}</span><span>${esc(s.t)} · ${s.dur} s</span><span>${esc((s.lines||[]).join(", "))}</span></div>
+  <p class="nar">${esc(s.text)}</p></section>`;
+ return `<section class="s" data-i="${i}"><div class="frame"><div class="card"><span class="tag">${esc(s.id)} · ${esc(s.line)} · planned, not rendered yet</span><div class="now">${s.now}</div></div></div>
+  <div class="meta"><span><b>${PN[s.part]}</b> · ${esc(s.sec)}</span></div><p class="nar">${s.words}</p></section>`;}).join("");
+const secs=[...deck.children];
+const firsts={};S.forEach((s,i)=>{if(!(s.part in firsts))firsts[s.part]=i});
+sel.innerHTML=Object.entries(firsts).map(([p,i])=>`<option value="${i}">${PN[p]}</option>`).join("");
+let cur=0;
+function vid(i){return secs[i]?.querySelector("video")}
+function load(i){const v=vid(i);if(v&&!v.src)v.src=v.dataset.src}
+function go(i,play){i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"});setCur(i,play)}
+function setCur(i,play){if(i!==cur){const o=vid(cur);if(o)o.pause()}cur=i;load(i);load(i+1);
+ cnt.textContent=`${i+1} / ${secs.length}`;
+ let p="1";for(const [k,v] of Object.entries(firsts))if(i>=v)p=k;sel.value=firsts[p];
+ const v=vid(i);if(v&&play){v.play().catch(()=>{})}else if(!v&&play&&auto.getAttribute("aria-pressed")==="true"){clearTimeout(window._t);window._t=setTimeout(()=>{if(cur===i)go(i+1,true)},6000)}}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){const i=+e.target.dataset.i;if(i!==cur)setCur(i,false)}},{root:deck,threshold:[.6]});
+secs.forEach(s=>io.observe(s));
+deck.addEventListener("ended",e=>{if(auto.getAttribute("aria-pressed")==="true")go(cur+1,true)},true);
+document.getElementById("prev").onclick=()=>go(cur-1,true);
+document.getElementById("next").onclick=()=>go(cur+1,true);
+sel.onchange=()=>go(+sel.value,false);
+auto.onclick=()=>{const on=auto.getAttribute("aria-pressed")!=="true";auto.setAttribute("aria-pressed",on);if(on){const v=vid(cur);v?v.play().catch(()=>{}):go(cur+1,true)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="ArrowRight"){e.preventDefault();go(cur+1,true)}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1,true)}});
+setCur(0,false);
+}</script></body></html>
