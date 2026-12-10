@@ -97,7 +97,7 @@ def simulate(arm, n=None, keep=True, run_ids=None, seed=None):
     # v5 state
     for k in ['sai_start', 'sai_term', 'misuse_war']: X[k] = np.zeros((Q, n), bool)
     mis_d = np.full((len(P.MISUSE_CARDS), Q, n), np.nan, np.float32); mis_u = np.full_like(mis_d, np.nan); mis_w = np.zeros(mis_d.shape, bool)
-    war_nuke = np.zeros(n, bool); war_route = np.full(n, '', dtype=object); nodiv35 = np.zeros(n, bool)
+    seize_q = np.full(n, -1); war_nuke = np.zeros(n, bool); war_route = np.full(n, '', dtype=object); nodiv35 = np.zeros(n, bool)
     sai_on = np.zeros(n, bool); sai_y = np.full(n, np.nan); sai_lvl = np.zeros(n); sai_dead = np.zeros(n, bool)
     bspeed = np.exp(P.BUILD_SIGMA[0] * S.z('build_speed', (n,))) * (P.BUILD_RECENTRE['scale'] if P.BUILD_RECENTRE['on'] else 1.0)
     H = {k: np.zeros((Q, n), np.float32) for k in ['mor_active', 'crash_active', 'tau','ai_gw','compute','eng','elec','emis','ppm','cdr','pq','maim','concern','yu','blocked_gw',
@@ -150,6 +150,7 @@ def simulate(arm, n=None, keep=True, run_ids=None, seed=None):
                     if g == 6: srm_cat |= hit
                     if g == 2: cardwar |= hit; cw_cause[hit & (cw_cause == '')] = 'card ' + c['id']   # v5: B1
                     if g == 3: hit3 = hit
+                    if g == 4: seize_q[hit & (seize_q < 0)] = q
             if c['id'] in MIS:   # v5: misuse magnitudes (deaths, $T) for every draw; catastrophe = the v4 roll (hit3)
                 deaths, usd = misuse_size(c['id'], hit3, S, q)
                 mi = MIS[c['id']]; mis_d[mi, q, d] = deaths[d]; mis_u[mi, q, d] = usd[d]
@@ -357,7 +358,7 @@ def simulate(arm, n=None, keep=True, run_ids=None, seed=None):
     res = dict(arm=sorted(arm), n=n, all9=all9, gfail=gfail[:, 1:], gq=gq[:, 1:], gcause=gcause[:, 1:], H=H, si=si, treaty_y=treaty_y, div_y=div_y,
                council_y=council_y, peak_year=peak_year, tw_count=tw_count, maim_peak=maim_peak, ncrash=ncrash, heat_n=heat_n, gpwar=gpwar,
                mor_max=mor_max, russia=russia, gulf_pen=gulf_pen, drawn=drawn, catlog=catlog, fired=fired, X=X, mor_years=mor_years,
-               run_ids=run_ids, run_seed=rseed, mis_d=mis_d, mis_u=mis_u, mis_w=mis_w, war_nuke=war_nuke, war_route=war_route.astype(str),
+               run_ids=run_ids, run_seed=rseed, seize_q=seize_q, mis_d=mis_d, mis_u=mis_u, mis_w=mis_w, war_nuke=war_nuke, war_route=war_route.astype(str),
                nodiv35=nodiv35, sai_y=sai_y, term40=term40, peak_year_2040=peak_year_2040)
     return res
 

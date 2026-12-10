@@ -231,10 +231,12 @@ JUDGE_END = 2046.0   # v5: tests are judged on 2027Q1-2045Q4 (v4: 2040Q4). Dated
 # ---- 1. build-out recentring (Geoff, 10 Dec) ----
 # The v4 typical run (medoid, run 34) reached build clock 2037.75 at 2040 Q4: the 75th percentile of all v4 ACT runs (p25/50/75 =
 # 2036.6 / 2037.3 / 2037.9). Geoff: that path is the realistic MEDIAN. SPEED['scale'] multiplies every build speed; it is calibrated
-# (calibrate_build.py) so the median Pact-arm run reaches build clock 2037.75 at 2040 Q4, i.e. the v4 typical run's path is the median.
-# The spread is the model's own (shocks, blocking, crashes, wars, moratoria), plus BUILD_SIGMA below.
-BUILD_RECENTRE = dict(on=True, scale=1.031, target_tau_2040=2037.745,
-                      tag='DERIVED from the director\'s call (v4 medoid build path = median); scale calibrated by calibrate_build.py')
+# (calibrate_build.py, 10,000 runs) so the median ACT-arm run reaches build clock 2037.745 at 2040 Q4, i.e. the v4 typical run's path is
+# the median. Calibrated on ACT (where v4's typical run sat at the 75th percentile), so the Pact dividend's own build benefit (LDIV halves
+# blocked siting) stays a policy effect: the Pact arm's median ends up a little above the target. Spread = the model's own shocks.
+# scale_spine: the alternative reading (round 3's path itself on calendar time is the median: median ACT build clock 2041.0 at 2040 Q4).
+BUILD_RECENTRE = dict(on=True, scale=1.0468, scale_spine=1.3551, target_tau_2040=2037.745,
+                      tag='DERIVED from the director\'s call (v4 typical-run build path = median); scale calibrated by calibrate_build.py')
 BUILD_SIGMA = (0.0, 'v5: optional per-run lognormal build-speed spread (0 = off; spread comes from shocks as in v4)')
 
 # ---- 2a. every great-power war has consequences ----
