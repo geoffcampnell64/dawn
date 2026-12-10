@@ -168,3 +168,6 @@ P4 | Global Solar Atlas 2.0 world GHI map, World Bank / ESMAP / Solargis | CC BY
 P4 | NASA/JPL ASTER PIA23420 Salar de Atacama | public domain
 P4 | SRTM terrain via AWS Terrain Tiles | public domain / open data
 P4 | Terabase Energy rover photo via US DOE SETO | editorial, credit Terabase
+C/bottleneck/pixabay_23008.mp4 | Pixabay video 23008 by bellergy | Pixabay Content License | https://pixabay.com/videos/id-23008/ | 3840x2160 20s
+C/bottleneck/pixabay_29021.mp4 | Pixabay video 29021 by postcardtrip | Pixabay Content License | https://pixabay.com/videos/id-29021/ | 3840x2160 60s
+C/robots_built/pixabay_141581.mp4 | Pixabay video 141581 by we-o_rd35pxa9_zqvu1rca | Pixabay Content License | https://pixabay.com/videos/id-141581/ | 3840x2160 21s

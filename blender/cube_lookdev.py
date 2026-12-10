@@ -118,15 +118,15 @@ MOMENTS = {
 
 # ------------------------------------------------------------------ variants (see docs/cubes_v4_final.md, Materials)
 VARIANTS = {
-    "A": dict(name="Port daylight", sun_elev=22.0, sun_az=30.0, sun_K=4300, sun_str=4.0, world="sky", sky_str=0.35,
+    "A": dict(name="Port daylight", sun_elev=22.0, sun_az=30.0, sun_K=4300, sun_str=4.0, world="sky", sky_str=0.12,
               ember=(0xB8, 0x56, 0x2C), ivory=(0xE9, 0xE2, 0xD3), ground=(0x33, 0x26, 0x1F), ground_rough=0.92,
-              glass_tint=(0x3F, 0xA7, 0xC9), glass_dens=0.035, chamfer_rough=0.02, thin_film=0.0, strata=1.0, exposure=-0.4),
+              glass_tint=(0x3F, 0xA7, 0xC9), glass_dens=0.035, chamfer_rough=0.02, base=(0xD8, 0xE4, 0xE8), thin_film=0.0, strata=1.0, exposure=-0.4),
     "B": dict(name="Glass studio", sun_elev=35.0, sun_az=40.0, sun_K=5600, sun_str=4.5, world="studio", sky_str=0.0,
               ember=(0xB0, 0x52, 0x2C), ivory=(0xEC, 0xE8, 0xE0), ground=(0x16, 0x16, 0x18), ground_rough=0.45,
-              glass_tint=(0xC8, 0xCE, 0xD2), glass_dens=0.012, chamfer_rough=0.45, thin_film=0.0, strata=0.25, exposure=-0.2),
-    "C": dict(name="First light", sun_elev=8.0, sun_az=15.0, sun_K=3000, sun_str=3.2, world="sky", sky_str=0.6,
+              glass_tint=(0xC8, 0xCE, 0xD2), glass_dens=0.012, chamfer_rough=0.45, base=(0xEE, 0xEE, 0xEE), thin_film=0.0, strata=0.25, exposure=-0.2),
+    "C": dict(name="First light", sun_elev=8.0, sun_az=15.0, sun_K=3000, sun_str=3.2, world="sky", sky_str=0.25,
               ember=(0xA8, 0x4C, 0x28), ivory=(0xE6, 0xD6, 0xCC), ground=(0x33, 0x26, 0x1F), ground_rough=0.95,
-              glass_tint=(0x8F, 0xE3, 0xFF), glass_dens=0.02, chamfer_rough=0.08, thin_film=420.0, strata=0.6, exposure=0.0),
+              glass_tint=(0x8F, 0xE3, 0xFF), glass_dens=0.02, chamfer_rough=0.08, base=(0xC8, 0xC4, 0xD8), thin_film=420.0, strata=0.6, exposure=0.0),
 }
 
 
@@ -218,6 +218,15 @@ def mat_glass(V, chamfer=False):
     return m
 
 
+def mat_base(V):
+    """Frosted white base plate under each glass cube (like TCR acrylic on a light table): sunlight that passes through
+    10 m of glass lands on it, so from above the glass reads as lit, tinted volume rather than black. Not emissive."""
+    m, nt, out = new_mat(f"glass_base_{V['name']}")
+    bs = N(nt, "ShaderNodeBsdfPrincipled", Roughness=0.6); bs.inputs["Base Color"].default_value = srgb(V["base"])
+    L(nt, bs.outputs[0], out.inputs["Surface"])
+    return m
+
+
 def mat_ground(V, focus, radius):
     """Basalt playa: cracks at three scales, #33261F near the lanes, falling to true black away from the focus."""
     m, nt, out = new_mat(f"ground_{V['name']}")
@@ -225,10 +234,10 @@ def mat_ground(V, focus, radius):
     tc = N(nt, "ShaderNodeTexCoord")
     base = srgb(V["ground"])
     crack = None
-    for i, sc in enumerate((0.5, 8.0, 120.0)):            # crack cell sizes in metres
+    for sc, depth in ((0.5, 0.55), (8.0, 0.6), (120.0, 0.8)):     # crack cell sizes (m) and how dark their seams are
         vo = N(nt, "ShaderNodeTexVoronoi", _feature="DISTANCE_TO_EDGE", Scale=1.0 / sc)
         L(nt, tc.outputs["Object"], vo.inputs["Vector"])
-        mr = N(nt, "ShaderNodeMapRange", **{"From Min": 0.0, "From Max": 0.04, "To Min": 0.55, "To Max": 1.0})
+        mr = N(nt, "ShaderNodeMapRange", **{"From Min": 0.0, "From Max": 0.04, "To Min": depth, "To Max": 1.0})
         L(nt, vo.outputs["Distance"], mr.inputs["Value"])
         if crack is None:
             crack = mr.outputs["Result"]
@@ -254,7 +263,11 @@ def mat_ground(V, focus, radius):
     L(nt, mix.outputs[2], bs.inputs["Base Color"])
     bump = N(nt, "ShaderNodeBump", Strength=0.25, Distance=0.02); L(nt, crack, bump.inputs["Height"])
     L(nt, bump.outputs["Normal"], bs.inputs["Normal"])
-    L(nt, bs.outputs[0], out.inputs["Surface"])
+    # the falloff also kills the playa's specular sheen: true black (albedo 0, no reflection) at the frame edge
+    black = N(nt, "ShaderNodeBsdfDiffuse", Color=(0, 0, 0, 1))
+    mx = N(nt, "ShaderNodeMixShader")
+    L(nt, fall.outputs["Result"], mx.inputs["Fac"]); L(nt, black.outputs[0], mx.inputs[1]); L(nt, bs.outputs[0], mx.inputs[2])
+    L(nt, mx.outputs[0], out.inputs["Surface"])
     return m
 
 
@@ -342,10 +355,11 @@ def glass_points(n):
 def build_glass(n, V, W):
     if n <= 0: return
     pts, nxt = glass_points(n)
-    gm, gc = mat_glass(V), mat_glass(V, chamfer=True)
+    gm, gc, gb = mat_glass(V), mat_glass(V, chamfer=True), mat_base(V)
     near = W < 3000            # LOD: bevelled proto with a chamfer when cubes are >= ~5 px, plain box beyond
     proto = link(bpy.data.objects.new("glass_proto", box_mesh("glass_proto", CUBE, CUBE, CUBE)))
-    proto.data.materials.append(gm); proto.data.materials.append(gc)
+    proto.data.materials.append(gm); proto.data.materials.append(gc); proto.data.materials.append(gb)
+    proto.data.polygons[4].material_index = 2      # the bottom face: frosted base plate (box_mesh face 4 is z = 0)
     if near: bevelled(proto, 0.3, segments=1, chamfer_slot=1)
     proto.location = (0, 0, -1000); proto.hide_render = True; proto.pass_index = 1
     if len(pts):
@@ -362,11 +376,12 @@ def build_glass(n, V, W):
         ng.links.new(gi.outputs[0], inst.inputs["Points"]); ng.links.new(info.outputs["Geometry"], inst.inputs["Instance"])
         ng.links.new(inst.outputs["Instances"], go.inputs[0])
         mod = ob.modifiers.new("instances", "NODES"); mod.node_group = ng
-        ob.data.materials.append(gm); ob.data.materials.append(gc)
     if nxt:   # the front cube, cut to its fraction
         x, y, f = nxt
         sl = link(bpy.data.objects.new("glass_slice", box_mesh("glass_slice", CUBE, f * CUBE, CUBE)))
-        sl.location = (x, y, 0); sl.data.materials.append(gm); sl.data.materials.append(gc); sl.pass_index = 1
+        sl.location = (x, y, 0); sl.pass_index = 1
+        for mm in (gm, gc, gb): sl.data.materials.append(mm)
+        sl.data.polygons[4].material_index = 2
         if near: bevelled(sl, min(0.3, f * CUBE * 0.3), segments=1, chamfer_slot=1)
 
 
@@ -384,7 +399,7 @@ def build_scale_ref(kind, mats):
     if kind == "container":   # ISO 40 ft: 12.19 x 2.44 x 2.59 m, weathered red (I sheets I3, I31)
         ob = add_box("container", -6.0, -4.0, 0.0, 2.44, 12.19, 2.59, mats["container"], bevel=0.05)
         ob.rotation_euler = (0, 0, math.radians(-8)); return
-    steel = mats["figure"]; x, y = -2.6, 3.0
+    steel = mats["figure"]; x, y = 12.6, 4.0   # on the sunlit side, its shadow falls toward camera-left
     def cyl(name, r, h, loc, rot=(0, 0, 0)):
         bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=r, depth=h, location=loc, rotation=rot)
         o = bpy.context.active_object; o.name = name; o.data.materials.append(steel); o.pass_index = 4
@@ -489,7 +504,7 @@ def render_one(mid, vid):
     rng = random.Random(7)
     focus = (ANCHOR.x + 0.4 * W, ANCHOR.y + 0.35 * W, 0.0)
     mats = {"ember": mat_human("ember", V), "ivory": mat_human("ivory", V),
-            "tray": mat_flat("tray", tuple(int(c * 0.55) for c in V["ground"]), 0.6),
+            "tray": mat_flat("tray", tuple(int(c * 0.4) for c in V["ground"]), 0.85),
             "chalk": mat_flat("chalk", (0x8A, 0x84, 0x7A), 0.95), "figure": mat_flat("figure", (0x7A, 0x84, 0x98), 0.55),
             "container": mat_flat("container", (0x8E, 0x3A, 0x26), 0.7)}
     gp = bpy.data.meshes.new("ground"); s = max(2000.0, W * 30)
