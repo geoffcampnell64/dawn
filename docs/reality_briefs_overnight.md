@@ -55,3 +55,11 @@
 4. **Only objects that belong:** the trees, hanging coral fragments (branching staghorn, tan-brown), sand, blue water, a few reef fish; no text, no logos, no signs, no divers, no machinery.
 5. **Reference:** Coral Restoration Foundation and NOAA Fisheries photographs of coral tree nurseries (Florida Keys); look: sunlight from above, deep blue falling to dark at depth, one hard light.
 - Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push plus drifting particles in code.
+
+## P6-019 (L131 "pulled straight out of the air by long walls of giant fans"): a direct-air-capture plant, look A/E
+1. **Operation and place:** direct air capture of CO2 at Climeworks' Mammoth plant (opened 2024) beside the Hellisheiði geothermal power station, Iceland; captured CO2 is injected underground by Carbfix and mineralised in basalt.
+2. **Equipment:** modular CO2 collector units the size of shipping containers, stacked two high in long straight rows; each unit's long face is a grid of large circular fans behind black grilles that pull air through sorbent filters; steel walkways and stairs between rows; insulated pipework to a processing building.
+3. **People:** none in frame. In reality technicians in hi-vis and hard hats inspect the collectors from the walkways.
+4. **Only objects that belong:** the collector rows, pipework, a low processing hall, moss-covered lava field, mountains; geothermal steam in the far distance only; no text, no logos, no people, no robots.
+5. **Reference:** Climeworks' published photographs of Mammoth and Orca (Hellisheiði, 2021-2024); look: low golden sun raking along the fan faces, deep shadows, wide one-point view down a row.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push.
