@@ -219,8 +219,13 @@ const build = () => {
   add(G.cover, ext(ring(circ(55), circ(12), true), 86, 91), anod);
   add(G.cover, ext(ring(circ(55), circ(51), true), 82, 86), anod);
 
+  // a battery cell at true scale (21700 Li-ion, 21 x 70 mm), lying apart: it is not in the joint, the pack sits in the torso
+  const cell = new THREE.Group(); cell.position.set(...CELL_AT); cell.rotation.z = Math.PI / 2; scene.add(cell);
+  const cyl = (r: number, h: number, y: number, mat: THREE.Material) => { const g = new THREE.CylinderGeometry(r, r, h, 64); g.translate(0, y, 0); return add(cell, g, mat); };
+  cyl(10.5, 69, 0, std('#1D2227', 0, 0.55)); cyl(9.6, 0.8, 34.8, steel); cyl(4.2, 1.6, 35.6, bright); cyl(9.8, 0.6, -34.8, steel);
+
   const camera = new THREE.PerspectiveCamera(19, W / H, 20, 4000);
-  return {renderer, scene, camera, G, outSpin, brgSpin, fsSpin, wgSpin, rotSpin, encSpin, rollers, balls, fsGeos, fsBase, key};
+  return {renderer, scene, camera, G, outSpin, brgSpin, fsSpin, wgSpin, rotSpin, encSpin, rollers, balls, fsGeos, fsBase, key, cell};
 };
 // stator back: plain circle that sits inside the housing bore
 function statorBoreOuter(): Prof { return circ(49.8); }
@@ -262,13 +267,14 @@ const pose = (rig: Rig, u: number) => {
   }
   rig.rollers.instanceMatrix.needsUpdate = true;
   // camera: long lens, from the rear three-quarter; eases back and drifts a few degrees as the stack opens
-  const x = ease(u / 2.3), az = (58 + 4 * (u / 3.3)) * D2R, el = 17 * D2R, dist = 560 + 300 * x;
+  const x = ease(u / 2.3), az = (58 + 4 * (u / 3.3)) * D2R, el = 17 * D2R, dist = 560 + 230 * x;
   const tx = 45 + 50 * x;                                          // look-at slides to the middle of the opened stack (world x = axial mm)
   const cam = rig.camera;
   cam.position.set(tx + dist * Math.cos(el) * Math.cos(az), dist * Math.sin(el), dist * Math.cos(el) * Math.sin(az));
-  cam.position.set(49 + 200 * Math.cos(0.25), 0, 200 * Math.sin(0.25)); cam.lookAt(46, 0, 0); cam.updateMatrixWorld(); rig.G.rot.visible = rig.G.enc.visible = rig.G.cover.visible = rig.G.hous.visible = false;
+  cam.lookAt(tx, 0, 0); cam.updateMatrixWorld();
 };
 
+const CELL_AT: [number, number, number] = [175, -92, 70];
 const SUB = 4, SHUTTER = 0.5;                                       // motion blur: 4 sub-frames over half a frame
 
 export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
@@ -310,7 +316,8 @@ export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     <Svg>
       {label(cMot, proj(rig.G.hous, 75 * D2R, 44, 76), -150, 'frameless torque motor', 'wound stator · magnet rotor')}
-      {label(cGear, proj(rig.G.gear, 100 * D2R, 37, 49), -170, 'strain-wave gear · 100:1', '200 flexspline teeth in 202')}
+      {label(cGear, proj(rig.G.gear, -95 * D2R, 37, 49), 190, 'strain-wave gear · 100:1', 'flexspline: 200 teeth · circular spline: 202')}
+      {label(cBat, proj(rig.cell, 0, 0, 0), 120, 'battery cell', 'Li-ion · the pack sits in the torso')}
       {label(cSens, proj(rig.G.enc, 62 * D2R, 44, 80), -120, 'encoder: the position sensor', 'disc and optical read head')}
     </Svg>
     <Caption t="one humanoid joint actuator, running · illustration in code: speeds slowed, flex exaggerated ×6; tooth counts and the 100:1 ratio are real" />

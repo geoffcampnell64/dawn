@@ -48,7 +48,7 @@ export const Chips: React.FC = () => {
   const tilt = smooth((s - 189.6) / 1.6);
   const back = smooth((s - 195.9) / 1.8), push = smooth((s - 204.2) / 1.4);
   const k = lerp(lerp(1.55, 1.25, tilt), 0.42, back);
-  const c: Cam = {t: tilt, k, ox: W / 2 + lerp(0, -260, back), oy: lerp(560, 640, tilt)};
+  const c: Cam = {t: tilt, k, ox: W / 2 + lerp(0, -260, back), oy: lerp(lerp(560, 640, tilt), 470, back)};
   const layers = 4, gap = 46, stackN = Math.min(layers, 1 + Math.floor(Math.max(0, s - 190.4) / 0.45));
   const cool = fade(s, 192.3, 192.8);
   const dist = fade(s, 193.8, 194.3) * (1 - back);

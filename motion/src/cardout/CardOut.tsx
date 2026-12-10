@@ -122,13 +122,14 @@ const Opt3: React.FC = () => {
 // ---------------------------------------------------------------- 4 Descent (push through the card; the limb becomes the horizon)
 const Opt4: React.FC = () => {
   const t = usePt();
-  const m = io(t, 3.9, 6.5);                                     // the move: starts as "Pact." ends, eases into the shot
+  const m = io(t, 3.9, 6.5);                                     // the move: starts as "Pact." ends; down (alt 0.62 -> 0.15) and tilting toward the ground until the limb sits on the campus's horizon
   const typeO = 1 - io(t, 4.0, 4.9), typeS = 1 + 0.12 * io(t, 3.9, 5.2);
   const heat = 1 - io(t, 4.5, 5.9);                              // the heat cools on the way down
   const shot = io(t, 5.75, 6.55);
+  const sunK = io(t, 3.9, 4.8);                                  // as option 1: first light behind the limb, under the heat
   return <AbsoluteFill style={{background: '#000'}}>
-    {shot < 1 && <CardEarth t={t} alt={Math.exp(lerp(Math.log(0.62), Math.log(0.05), m))} pitch={lerp(52, 54, m)} heading={lerp(78, 70, m)}
-      shiftX={lerp(330, 0, m)} shiftY={lerp(30, 0, m)} lon={6 * m} heat={heat} dawn={1.2 * m} />}
+    {shot < 1 && <CardEarth t={t} alt={Math.exp(lerp(Math.log(0.62), Math.log(0.15), m))} pitch={lerp(52, 39, m)}
+      shiftX={lerp(330, 0, m)} shiftY={lerp(30, 0, m)} lon={3 * m} heat={heat} sunLon={lerp(-38, SUN_BEHIND, sunK)} dawn={1.4 * sunK} />}
     {typeO > 0 && <CardType o={typeO} scale={typeS} />}
     <AbsoluteFill style={{opacity: shot}}><Campus t={t} tIn={5.75} push0={1.03} /></AbsoluteFill>
     <Label n={4} t="descent" />

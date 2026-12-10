@@ -148,3 +148,4 @@ P3/implants/willett2023_SV2_silent_speech.mp4 | Willett et al. 2023, Nature, Sup
 P5/build/P5-024a_262464.mp4 | Pixabay video 262464 by EqualStock | Pixabay Content License | https://pixabay.com/videos/id-262464/ | 2560x1440 21s
 P5/build/P5-025_262188.mp4 | Pixabay video 262188 by Kost9n4 | Pixabay Content License | https://pixabay.com/videos/id-262188/ | 2730x1439 14s
 012c_159457.mp4 | Pixabay video 159457 by roserpetrus | Pixabay Content License | https://pixabay.com/videos/id-159457/ | 3840x2160 8s
+P7/012/P7_012_243610.mp4 | Pixabay video 243610 by ammarvid | Pixabay Content License | https://pixabay.com/videos/id-243610/ | 3840x2160 9s

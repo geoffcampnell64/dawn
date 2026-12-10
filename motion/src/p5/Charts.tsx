@@ -208,7 +208,7 @@ export const Industry: React.FC<{at: number; series?: number[]}> = ({at, series}
 // ======================= P5-020 · desalination cost, US$ per cubic metre (bars land on their words) =======================
 export const Desal: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  const t40 = cue('L113', 'forty'), t1 = cue('L113', 'dollar'), t20 = cue('L113', 'twenty', 2), tAff = cue('L113', 'afford');
+  const t40 = cue('L113', 'forty'), t1 = cue('L113', 'dollar'), t20 = cue('L113', 'twenty', 1), tAff = cue('L113', 'afford');
   const P = {l: 520, r: 1640, y0: 330, gap: 175, h: 96}, X1 = 1.25, xp = (v: number) => P.l + (v / X1) * (P.r - P.l);
   const rows: {t: number; v: number; lab: string; sub: string; sim?: boolean; more?: boolean}[] = [
     {t: t40, v: 0.365, lab: 'best plants today', sub: 'under 40 ¢ · Hassyan, Dubai: 36.5 ¢'},
