@@ -304,16 +304,13 @@ export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = '
         for (let k = 0; k < 4; k++) seg(ctx, cam, c[k], c[(k + 1) % 4]);
         ctx.stroke();
       }
-      for (let pc = 1; pc < INKS.length; pc++) {
-        ctx.fillStyle = INKS[pc]; ctx.beginPath();
-        for (const v of vis) {
-          const ws = Math.max(1.4, Math.min(3, v.s / 70)); ctx.globalAlpha = 0.55 * v.a;
-          POD_FULL.forEach((p, pi) => { for (let k = 0; k < 4; k++) {
-            const hs = hash(pi * 4 + k + v.dx * 3.1 + v.dz * 7.7, 11); if (1 + Math.floor(hs * (INKS.length - 1)) !== pc) continue;
-            if (hash(pi * 4 + k + v.dx, Math.floor(u * 5 + hs * 9)) > 0.85) continue;
-            const P = proj(cam, [p[0] + v.dx + 1.6 + (k % 2) * 3.2, 1, p[1] + v.dz + 1.6 + Math.floor(k / 2) * 3.2]); if (P) ctx.rect(P[0] - ws / 2, P[1] - ws / 2, ws, ws); } });
-        }
-        ctx.fill();
+      for (const v of vis) {
+        const ws = Math.max(1.4, Math.min(3, v.s / 70)), paths = INKS.map(() => new Path2D()), seed = v.dx * 3 + v.dz * 7;
+        POD_FULL.forEach((p, pi) => { for (let k = 0; k < 4; k++) {
+          const id = pi * 4 + k, hs = hash(id + seed, 11); if (hash(id + seed, Math.floor(u * 5 + hs * 9)) > 0.85) continue;
+          const P = proj(cam, [p[0] + v.dx + 1.6 + (k % 2) * 3.2, 1, p[1] + v.dz + 1.6 + Math.floor(k / 2) * 3.2]);
+          if (P) paths[1 + Math.floor(hs * (INKS.length - 1))].rect(P[0] - ws / 2, P[1] - ws / 2, ws, ws); } });
+        ctx.globalAlpha = 0.55 * v.a; for (let pc = 1; pc < INKS.length; pc++) { ctx.fillStyle = INKS[pc]; ctx.fill(paths[pc]); }
       }
       ctx.globalAlpha = 1;
     }
