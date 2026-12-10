@@ -137,7 +137,7 @@ const GZ = [0, 1, 2, 3, 4, 5].map((k) => 45 * Math.pow(3, k));
 const genW = (z: number, k: number) => (k === 0 && z <= GZ[0]) || (k === GZ.length - 1 && z >= GZ[k]) ? 1 : Math.max(0, 1 - Math.abs(Math.log(z / GZ[k]) / Math.log(3)));
 type Gen = {web: Web; k: number; Z: number; ox: Float32Array; oy: Float32Array; bx: Float32Array; bv: Float32Array; cxr: number[]; cv: number[]};
 const buildGens = (): Gen[] => GZ.map((Z, k) => {
-  const web = makeWeb(MP.l, MP.t - 0.15 * MH, MP.r - MP.l, 1.15 * MH, 41 + k, 1.1), n = web.x.length;
+  const web = makeWeb(MP.l, MP.t - 0.15 * MH, MP.r - MP.l, 1.15 * MH, 41 + k, 3.2), n = web.x.length;
   const ox = new Float32Array(n), oy = new Float32Array(n), bx = new Float32Array(n), bv = new Float32Array(n);
   for (let i = 0; i < n; i++) { const q = web.cl[i]; if (q >= 0) { ox[i] = web.x[i] - web.cx[q]; oy[i] = web.y[i] - web.cy[q]; } bx[i] = myr(web.x[i]); bv[i] = ((MP.b - web.y[i]) / MH) * Z; }
   return {web, k, Z, ox, oy, bx, bv, cxr: web.cx.map(myr), cv: web.cy.map((cy) => ((MP.b - cy) / MH) * Z)};
