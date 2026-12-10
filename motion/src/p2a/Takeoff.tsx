@@ -40,11 +40,16 @@ const CARRY_AT = 28.43, FENCE_AT = 54.27, SI_AT = 52.67, ELECT_AT = 56.15;
 // ---- the lineage (illustrative) --------------------------------------------------------------------------------------
 const L_IN0 = 21.63, L_IN1 = 22.75, L_OUT0 = 51.99, L_OUT1 = 53.0;
 const lam = (t: number) => smooth(u01(t, L_IN0, L_IN1)) * (1 - smooth(u01(t, L_OUT0, L_OUT1)));
+// the Minds-only marks (links, relays, people, labels) clear quickly as the lineage forms and return once the minds are home
+const mOnly = (t: number) => (t < 40 ? 1 - smooth(u01(t, L_IN0, L_IN0 + 0.3)) : smooth(u01(t, L_OUT1 - 0.35, L_OUT1)));
+// lineage camera: framed on generations 1-2, then pulled back to the whole axis as "Each generation arrives faster"
+const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)); return {s: 1.35 + (1 - 1.35) * u, cx: 600 + (960 - 600) * u, cy: 563 + (540 - 563) * u}; };
+const V = (t: number, x: number, y: number) => { const c = lcam(t); return {x: (x - c.cx) * c.s + W / 2, y: (y - c.cy) * c.s + H / 2, s: c.s}; };
 const MON = [0, 5, 8.5, 11, 12.8, 14.1, 15.05, 15.75, 16.25, 16.7];               // months from Jan 2027 (gaps 5 -> ½)
-const AX0 = 210, AX1 = 1650, AY = 900, IY = 312, PXM = (AX1 - AX0) / 18;
+const AX0 = 210, AX1 = 1650, AY = 860, IY = 380, PXM = (AX1 - AX0) / 18;
 const gx = (i: number) => AX0 + MON[i] * PXM;
 const RL = Array.from({length: NG}, (_, i) => 66 - 2.2 * i);                      // lineage mind size (drawMind R)
-const OUT = Array.from({length: NG}, (_, i) => 46 * Math.pow(1.28, i)), REV = 15; // output grows; review stays the same
+const OUT = Array.from({length: NG}, (_, i) => 36 * Math.pow(1.28, i)), REV = 13; // output grows; review stays the same
 const DR = [7, 14, 21, 29, 38, 48, 59, 71, 84, 98];                               // goal offset below the intent line (px)
 const C_PEOPLE = 21.87, C_SAMPLE = 22.63, C_PRODUCES = 23.39, C_GOALS = 25.07, C_DRIFTED = 25.51, C_INTENDED = 26.59,
   C_MAKERS = 26.99, C_DRIFT = 28.43, C_EVERY = 29.63, C_LEARNS = 31.87, C_EACH = 32.91, C_FASTER = 34.32, C_TEAM = 35.23,
@@ -110,7 +115,9 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
   const c = cam(t), L = lam(t), M = 1 - L;
   const sx = (x: number) => (x - c.x) * c.k + W / 2, sy = (y: number) => (y - c.y) * c.k + H / 2 + 20;
   // a mind's place: the Minds camera blended into its spot on the lineage
-  const mpos = (i: number) => ({x: sx(GX[i]) * M + gx(i) * L, y: sy(GY[i]) * M + (IY + drOff(i, t)) * L, R: GR[i] * 2.1 * c.k * M + RL[i] * L});
+  const mpos = (i: number) => { const v = V(t, gx(i), IY + drOff(i, t)); return {x: sx(GX[i]) * M + v.x * L, y: sy(GY[i]) * M + v.y * L, R: GR[i] * 2.1 * c.k * M + RL[i] * v.s * L}; };
+  const lpos = (i: number) => ({x: gx(i), y: IY + drOff(i, t), R: RL[i]});        // the same, in lineage world units
+  const Mo = mOnly(t);
   const ep = Math.floor(t / 0.8), te = t - ep * 0.8;
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
@@ -118,24 +125,24 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
     const alive = (i: number) => t >= BORN[i];
     // hairline links between neighbouring generations: form and break each epoch (Minds)
     ctx.lineWidth = 1;
-    if (M > 0.01) for (let i = 0; i + 1 < NG; i++) {
+    if (Mo > 0.01) for (let i = 0; i + 1 < NG; i++) {
       if (!alive(i + 1)) continue;
       for (let q = 0; q < 5; q++) {
         if (hash(i * 31 + q, ep) > 0.55) continue;
         const k = snap(te / 0.17);
         const ax = GX[i] + (hash(i * 7 + q, ep * 3) - 0.5) * GR[i] * 0.9, ay = GY[i] + (hash(i * 5 + q, ep * 5) - 0.5) * GR[i] * 0.9;
         const bx = GX[i + 1] + (hash(i * 3 + q, ep * 7) - 0.5) * GR[i + 1] * 0.9, by = GY[i + 1] + (hash(i * 11 + q, ep * 11) - 0.5) * GR[i + 1] * 0.9;
-        ctx.strokeStyle = INKS[Math.floor(hash(i + q, ep) * INKS.length)]; ctx.globalAlpha = 0.45 * M;
+        ctx.strokeStyle = INKS[Math.floor(hash(i + q, ep) * INKS.length)]; ctx.globalAlpha = 0.45 * Mo;
         ctx.beginPath(); ctx.moveTo(sx(ax), sy(ay)); ctx.lineTo(sx(ax + (bx - ax) * k), sy(ay + (by - ay) * k)); ctx.stroke();
       }
     }
     ctx.globalAlpha = 1;
     // the bold relays: gen 1 -> gen 2 (four, on their words), then one per later generation. Alive: endpoints re-pick each epoch.
     const relay = (i: number, q: number, startT: number, ink: string) => {
-      if (t < startT || M < 0.01) return;
+      if (t < startT || Mo < 0.01) return;
       const hop = 4, pts = relayPts(i, q, ep);
       const shown = Math.min(hop, (t - startT) / 0.09);                     // drawn hop by hop as it first lands
-      ctx.globalAlpha = M; ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = Math.max(2, 3 * Math.min(1, c.k * 1.4)); ctx.lineJoin = 'miter';
+      ctx.globalAlpha = Mo; ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = Math.max(2, 3 * Math.min(1, c.k * 1.4)); ctx.lineJoin = 'miter';
       ctx.beginPath(); ctx.moveTo(sx(pts[0][0]), sy(pts[0][1]));
       for (let h = 1; h <= Math.ceil(shown); h++) { const p = pts[h - 1], n = pts[h], u = Math.min(1, shown - (h - 1)); ctx.lineTo(sx(p[0] + (n[0] - p[0]) * u), sy(p[1] + (n[1] - p[1]) * u)); }
       ctx.stroke();
@@ -153,19 +160,19 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
       drawWith(ctx, minds[i], dIdx[i], driftedAt(i, t), i === 0 ? t + 8 : t - BORN[i], p.x, p.y, p.R);
     }
     // MINDS parts only: a few ember squares (people) checking a handful of nodes, falling behind down the chain
-    if (M > 0.01 && t >= 33.0) {
+    if (Mo > 0.01 && t >= 33.0) {
       const nP = 6;
       for (let p = 0; p < nP; p++) {
         const tgt = Math.min(NG - 1, 1 + Math.floor(Math.max(0, t - 33.0 - p * 0.6) / 4.2));
         const prog = Math.min(1, Math.max(0, t - 33.0 - p * 0.6) / 4.2 % 1 * 1.6);
         const from = Math.max(1, tgt - 1), gxw = GX[from] + (GX[tgt] - GX[from]) * smooth(prog), gy = GY[tgt];
         const px = gxw + (p - (nP - 1) / 2) * 62, py = gy + GR[tgt] * 1.45 + 30 + (p % 2) * 22;
-        ctx.globalAlpha = M; ctx.fillStyle = EMB.hot; ctx.fillRect(sx(px) - 6, sy(py) - 6, 12, 12);
+        ctx.globalAlpha = Mo; ctx.fillStyle = EMB.hot; ctx.fillRect(sx(px) - 6, sy(py) - 6, 12, 12);
         const ce = Math.floor((t + p * 0.37) / 1.4), ct = (t + p * 0.37) - ce * 1.4;
         if (prog >= 0.99) {
           const nx = GX[tgt] + (hash(p * 7, ce) - 0.5) * GR[tgt] * 0.9, ny = GY[tgt] + (hash(p * 9, ce) - 0.5) * GR[tgt] * 0.7;
           const k = snap(ct / 0.3);
-          ctx.strokeStyle = EMB.ember; ctx.lineWidth = 1.2; ctx.globalAlpha = M * 0.85;
+          ctx.strokeStyle = EMB.ember; ctx.lineWidth = 1.2; ctx.globalAlpha = Mo * 0.85;
           ctx.beginPath(); ctx.moveTo(sx(px), sy(py)); ctx.lineTo(sx(px + (nx - px) * k), sy(py + (ny - py) * k)); ctx.stroke();
           if (k > 0.98) { ctx.lineWidth = 2; ctx.strokeRect(sx(nx) - 7, sy(ny) - 7, 14, 14); }
         }
@@ -188,11 +195,11 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
   const si = mpos(NG - 1);
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-    {L > 0.005 && <Lineage t={t} L={L} mpos={mpos} />}
-    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * M, 24))}
-    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, 10.8, 11.6) * M, 22)}
-    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, 13.6, 14.2) * M, 22)}
-    {lab(si.x - 150, si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * M, 26)}
+    {L > 0.005 && <Lineage t={t} L={L} mpos={lpos} />}
+    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, 26.6, 27.4)) * Mo, 24))}
+    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, 10.8, 11.6) * (1 - u01(t, 32.6, 33.2)) * Mo, 22)}
+    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, 13.6, 14.2) * (1 - u01(t, 32.6, 33.2)) * Mo, 22)}
+    {lab(Math.min(si.x - 150, W - 470), si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * Mo, 26)}
     {lab(sx(GX[0] - 330) + 4, sy(-430) - 44, 'one private company', '#F5E6DE', fence, 28)}
     {lab(sx(GX[0] - 330) + 4, sy(560) + 16, 'whose leaders nobody elected', '#F5E6DE', smooth(u01(t, ELECT_AT, ELECT_AT + 0.4)), 26)}
   </AbsoluteFill>;
@@ -215,9 +222,9 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   const gaps: [number, string, number][] = [[0, '5 months', C_FASTER], [1, '3½ months', C_FASTER + 0.15], [2, '2½ months', C_FASTER + 0.3], [8, '2 weeks', BORN[9]]];
   const kc = checking(t), kcx = gx(kc);
   const mk = {x: AX0 - 120, y: IY};                                                          // the makers, at the root of the intent line
-  const nb = mpos(NG - 1);
+  const nb = mpos(NG - 1), lc = lcam(t);
   return <><Caption o={ax * L} t="Illustrative, not simulation output: one mind = one model generation; spacing, sizes and drift are drawn to show the argument" />
-  <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}>
+  <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}><g transform={`translate(${W / 2 - lc.cx * lc.s} ${H / 2 - lc.cy * lc.s}) scale(${lc.s})`}>
     {/* time axis (linear), the whole lineage on Jan 2027 - Jul 2028 */}
     <g opacity={ax}>
       <line x1={AX0} x2={AX1} y1={AY} y2={AY} stroke={MIST} strokeWidth={1} />
@@ -283,7 +290,5 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     </g>
     {mono(1870, 200, 'from outside, the drift does not show', STEEL, fadeAt(C_OUTSIDE, C_EVEN), 26, 'end')}
     {/* header */}
-    <g opacity={ax}>{mono(110, 84, 'A lineage of models, each trained by the one before it', WHITE, 1, 30)}
-      {mono(1060, 84, '· illustrative', MIST, 1, 24)}</g>
-  </svg></>;
+  </g></svg></>;
 };

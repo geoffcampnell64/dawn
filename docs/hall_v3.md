@@ -75,11 +75,31 @@ A country of minds working in a field of data halls. At first the whole country 
 
 Caption, rise to "That changes": "simulation (v5), typical run that goes well · halls and model generations illustrative". After that: "illustrative · the internet, simplified".
 
-## The two concepts (mocked as 3 stills each: f250 ≈ 10.4 s, f300 = 12.5 s, f412 = 17.2 s)
-- **D · Rings + metro internet.** The model is one living mind over hall 0. Each generation replaces it with a bigger one, and the earlier sizes stay as concentric hairline rings, like tree rings. The internet is a clean, metro-map node graph: 45° backbones, hubs as rings, warm endpoints on short spokes.
-- **E · Stack + organic internet.** Each generation is a horizontal plate of mind, stacked above hall 0, every plate wider than the one below: a tower that widens upward. The internet is organic: warm city clusters with forming and breaking links, and curved backbones.
+## The two concepts (mocked as 3 stills each, at f250 = 10.4 s, f300 = 12.5 s and f412 = 17.2 s)
+- **D · Rings + metro internet.** The model is one living mind over hall 0. Each generation replaces it with a bigger one, and the earlier sizes stay as concentric hairline rings, like tree rings. The internet is a clean metro-map node graph: 45° backbones, hubs as rings, warm endpoints on short spokes.
+- **E · Stack + organic internet.** Each generation is a horizontal plate of mind, stacked above hall 0, every plate wider than the one below. The internet is organic: warm city clusters with forming and breaking links, and curved backbones.
 
-## Pick
-**D**, the rings and metro internet, now the default `variant` of Hall.tsx. E stays as a flag.
-- The rings read as "bigger and bigger" without the stack's ambiguity. In the mocks the stack's plates read as a building or a lamp.
-- The metro graph reads as a network at first glance. E's organic clusters read as cities at night, close to the Earth Geoff rejected.
+## Pick: D
+D is now the default `variant` of Hall.tsx; E stays as a flag. Stills: `review/options/hall_v3/HallE_f250/300/412.jpg` against `HallD_*`.
+- **The model.** From the high camera, E's plates collapse into one disc and the stack doesn't read. D's rings show all four generations at once, so "bigger and bigger" reads.
+- **The internet.** E's curved backbones close into a loop that reads as an orbit. D's straight backbones read as a network diagram at a glance.
+
+Two changes came out of the D stills:
+- The internet became an **open mesh running off the right and bottom edges**. A closed hexagon read as a badge or box.
+- The convergence became **arcs from every hall up into the model**. Staircase routes along the aisles read as random wires.
+
+## Build notes (D)
+- **Camera:**
+  1. the photo's solved camera with a +1.2%/s push;
+  2. a 4 s rise and pull-back from "first" to ~250 m up and 230 m back;
+  3. a slow 5% drift;
+  4. on "That changes", a 95 m truck right plus 8% back, so hall 0 stays nearest, lower left.
+
+  Nothing reverses.
+- **Field:** 1 + ~250 halls in a wedge. Hall 0 sits alone at the apex; every other hall is at least 0.6 spacings farther away, spreading ±(1.4 + 1.55 × depth) to the sides and fading to black with depth.
+- **Minds:**
+  - hall 0 has a 6 × 6 × 2 lattice per pod; every other hall has 3 × 3;
+  - pods fill in rank order with the count, so every hall gets denser at each step;
+  - links form and break, relays run in every hall big enough to see, and far pods are thinned (no glitter).
+- **Count:** simulation v5 as before (320 M → 500 M → 760 M → 1.2 B), now stepping with model generations 2-4. "1 mark = 25,000" was dropped: the halls are illustrative and the caption says so.
+- **The match:** the last frame's cube is B8 f0's cube to within ~2 px, with the same face colours and the 3-voxel sliver beside it (`review/options/hall_v3/match_f422_vs_B8f0.jpg`).

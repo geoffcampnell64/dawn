@@ -5,7 +5,7 @@
 # '120'; labels say 'nearly 12,000 x', '48 trillion', 'more than 5,000'; exact simulation values only in the source line.
 # Numbers: motion/src/sectionA/cubeNumbers.ts (CN = WARGAME_V4). Everything else as v09.
 # 10 Dec (VO v5 + Geoff's picks): B1-B5 premise = option A (Premise.tsx v10: year line -> axis, all 10,000 real v5 runs);
-# B6-B7 hall = variant C2 (Hall.tsx default since 10 Dec: Earth to the side, outward tiled field, square on B8's cube; L23 take A muxed below); B8-B9 cubes = v5 (about 200 / nearly 190,000 / roughly 20,000 x /
+# B6-B7 hall = variant v3 (variant D) (Hall.tsx default since 10 Dec: Earth to the side, outward tiled field, square on B8's cube; L23 take A muxed below); B8-B9 cubes = v5 (about 200 / nearly 190,000 / roughly 20,000 x /
 # more than 80 trillion / about 9,000). Renders the Part One preview entry src/p1/entry.tsx (same SECTION-B).
 # 10 Dec (RSI-paper VO re-take L19, +12.3 s): Premise keeps one continuous shot; two small source tags (AI Futures under 2027;
 # Anthropic economists under end of 2028, the 2028 half of the bracket brightens). Everything after L19 is cue-timed (shifted +11.835 s).

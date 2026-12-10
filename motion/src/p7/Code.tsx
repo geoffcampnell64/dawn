@@ -350,28 +350,4 @@ export const Common: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ======================= P7-013 · "More than four in ten of the world's seven thousand languages are endangered." 7,000 squares fill in
-// rows; on "four in ten" the endangered ones light (drawn at exactly 4 in 10, labelled "more than": the published share is a little higher).
-export const Languages: React.FC<{at: number}> = ({at}) => {
-  const t = useT(at);
-  const C = useMemo(() => ({four: cue('L141', 'four'), seven: cue('L141', 'seven'), endangered: cue('L141', 'endangered', 1, true), record: cue('L141', 'record')}), []);
-  const lit = useMemo(() => { const r = rng(7000); const a = Array.from({length: 7000}, (_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    const s = new Uint8Array(7000); a.slice(0, 2800).forEach((i) => (s[i] = 1)); return s; }, []);
-  const COLS = 125, ROWS = 56, S = 10, G = 2.2, X0 = 960 - (COLS * (S + G)) / 2, Y0 = 236;
-  const fill = u01(t, at + 0.1, C.seven + 0.4), litK = u01(t, C.four - 0.1, C.four + 0.9);
-  const canvas = useCanvas((ctx) => {
-    for (let i = 0; i < 7000; i++) {
-      const c = i % COLS, rr = Math.floor(i / COLS); if (rr / ROWS > fill) break;
-      const isLit = lit[i] && hash(i, 3) < litK;
-      ctx.fillStyle = isLit ? EMB.hot : '#3A3430'; ctx.globalAlpha = isLit ? 0.85 + 0.15 * Math.sin(t * 2 + i) : 1;
-      ctx.fillRect(X0 + c * (S + G), Y0 + rr * (S + G), S, S);
-    }
-    ctx.globalAlpha = 1;
-  }, [t]);
-  return <AbsoluteFill>{canvas}
-    <Head t="About 7,000 living languages" sub="1 square = 1 language" o={fade(t, at, at + 0.5)} />
-    <Lab x={X0} y={Y0 + ROWS * (S + G) + 18} t="more than 4 in 10 endangered" size={36} c={EMB.hot} o={fade(t, C.four + 0.2, C.endangered) * (1 - fade(t, C.record - 0.4, C.record))} />
-    <Lab x={X0} y={Y0 + ROWS * (S + G) + 18} t="their own tutors; their stories recorded while the elders are alive" size={32} o={fade(t, C.record, C.record + 0.5)} />
-    <Caption t="Ethnologue (SIL International), living languages by vitality status · lit squares drawn at 4 in 10" o={fade(t, at + 0.3, at + 0.8)} />
-  </AbsoluteFill>;
-};
+// P7-013/014 languages: now the real map, ./Languages.tsx (v03).

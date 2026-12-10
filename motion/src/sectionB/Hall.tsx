@@ -1,6 +1,11 @@
 // B6-B7 (L23, take A since 10 Dec: vo/P1v2/L23.mp3 = L23_takeA, "Ah-moh-DAY"; the previous take is L23_v1): "The hall", one continuous
-// shot, L23 -> L25. Two variants for Geoff to compare (docs/design_premise_hall_v2.md), chosen by the `variant` prop:
-//  'C' (default since 10 Dec, Geoff's pick with changes) "Two scales, to Earth": v09's opening; on "works inside the labs" the camera
+// shot, L23 -> L25. Variants, chosen by the `variant` prop:
+//  'D' (default since 10 Dec, hall v3: docs/hall_v3.md; code in HallV3.tsx) "Rings + metro internet": a data centre with a link to the
+//      outside world. The field of halls tiles AWAY from us (hall 0 nearest, wide left and right), minds alive in every hall; all work
+//      converges on the next model, which grows a generation at a time (earlier sizes left as rings); "That changes": a gate opens,
+//      one cable to a simplified internet, queries in (warm) and work out (inks); one person's job ends as B8's first cube.
+//  'E' (v3 alternative, HallV3.tsx) "Stack + organic internet".
+//  'C' (C2, superseded 10 Dec) "Two scales, to Earth": v09's opening; on "works inside the labs" the camera
 //      pushes in close on hall 0 (court, large model); on "That changes" a high pull-back, then a slow drift out to the cut. On the
 //      pull-back more halls of the same grid keep snapping in ring by ring, outward over a large field that fades with depth (no
 //      horizon line; illustrative, not counted, and the caption says so). Earth sits to the side (upper right) in the film's own
@@ -9,7 +14,7 @@
 //      Only hall 0 lacks the photo's corner pods and has the cleared court; every tiled hall is the full 8 x 8 grid.
 //  'A' "Quiet field, bright core": the same opening; from "inside the labs" the field calms; relays converge on the model in a
 //      cleared court; on "That changes" ONE fibre cable leaves hall 0's near-right wall, passes through the job square, runs off-frame.
-// Minds live INSIDE each pod's wireframe (a 6 x 6 x 2 lattice per pod; 1 mark = 25,000 engineer-equivalents; simulation v5, Pact
+// (A and C:) // Minds live INSIDE each pod's wireframe (a 6 x 6 x 2 lattice per pod; 1 mark = 25,000 engineer-equivalents; simulation v5, Pact
 // typical good run 4316, `eng`, end of quarter: 322 M (Mar 2027) -> 1,161 M (Dec 2027)). Every mind is alive (MINDS style).
 // Word times: vo/P1v2/L23.words.json (seconds into L23), robust cues (spoken.ts).
 import React, {useMemo} from 'react';
@@ -222,7 +227,7 @@ const jobSquare = (ctx: CanvasRenderingContext2D, u: number, speck: ReturnType<t
   const land = snap((u - U.finish) / 0.3); if (land > 0) drawMind(ctx, speck, 3 + u, SQ.x, SQ.y, 30 * land);
 };
 
-export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'C', t0}) =>
+export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'D', t0}) =>
   variant === 'D' || variant === 'E' ? <HallV3 variant={variant} /> : <HallAC t0={t0} variant={variant} />;
 const HallAC: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'C'}) => {
   const frame = useCurrentFrame(), u = frame / FPS, VR = variant;

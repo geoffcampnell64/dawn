@@ -508,7 +508,7 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
     // ---- one job: the person's query (a larger warm pulse) runs in; the work streams back and B8's cube builds beside them ----
     if (cableP && u >= U.skilled - 0.1) {
       const ps = leafXY(LSTAR), ring = snap((u - U.skilled + 0.1) / 0.3);
-      ctx.globalAlpha = ring; ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ps[0], ps[1], 13 + 4 * Math.sin(u * 6), 0, 6.3); ctx.stroke();
+      ctx.globalAlpha = ring; ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(ps[0], ps[1], 17 + 3 * Math.sin(u * 6), 0, 6.3); ctx.stroke();
       const route = pl([...routeOf(LSTAR), ...[...cableP.P].reverse()]), SPDQ = 1500, tq = U.skilled + 0.1;
       const sq = (u - tq) * SPDQ;
       if (sq > 0 && sq < route.L) { const p = at(route, sq); ctx.globalAlpha = 1; ctx.fillStyle = GOLD; ctx.fillRect(p[0] - 6, p[1] - 6, 12, 12); }
@@ -538,14 +538,26 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
         const vox: [number, number, number][] = [];
         for (let k = 0; k < nv; k++) { const layer = 9 - Math.floor(k / 100), r = k % 100; vox.push([Math.floor(r / 10), r % 10, layer]); }
         vox.sort((p, q) => (q[2] - p[2]) || (p[0] + p[1] - q[0] - q[1]));
-        const col = (c: number[], j: number) => { const m = 0.9 + 0.2 * j; return `rgb(${Math.round(c[0] * m)},${Math.round(c[1] * m)},${Math.round(c[2] * m)})`; };
-        ctx.globalAlpha = 1; ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(0,40,28,0.55)';
+        const col = (c: number[], j: number) => { const m = 0.86 + 0.24 * j; return `rgb(${Math.round(c[0] * m)},${Math.round(c[1] * m)},${Math.round(c[2] * m)})`; };
+        ctx.globalAlpha = 1; ctx.lineWidth = 0.5; ctx.strokeStyle = 'rgba(0,40,28,0.3)';
         for (const [a, b, c] of vox) {
           const j = hash(a * 100 + b * 10 + c, 3), a0 = a / 10, b0 = b / 10, c0 = c / 10, d = 0.1;
           const face = (pts: number[][], fill: string) => { ctx.fillStyle = fill; ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fill(); ctx.stroke(); };
           face([P(a0, b0, c0), P(a0 + d, b0, c0), P(a0 + d, b0 + d, c0), P(a0, b0 + d, c0)], col(B8G.top, j));
           face([P(a0 + d, b0, c0), P(a0 + d, b0 + d, c0), P(a0 + d, b0 + d, c0 + d), P(a0 + d, b0, c0 + d)], col(B8G.left, j));
           face([P(a0, b0 + d, c0), P(a0 + d, b0 + d, c0), P(a0 + d, b0 + d, c0 + d), P(a0, b0 + d, c0 + d)], col(B8G.right, j));
+        }
+      }
+      // B8's first frame also shows the next cube's first voxels landing beside it (a 3-voxel sliver, bottom right): the next job
+      const sl = snap((u - U.finish - 0.45) / 0.15);
+      if (sl > 0) {
+        const A2 = [1612, 513], Q = (a: number, b: number, c: number) => [A2[0] + cu[0] * a + cv[0] * b + ch[0] * c, A2[1] + cu[1] * a + cv[1] * b + ch[1] * c];
+        ctx.globalAlpha = sl;
+        for (let b = 0; b < 3; b++) {
+          const b0 = b / 10, d = 0.1, fill = (pts: number[][], c: number[]) => { ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fill(); };
+          fill([Q(0, b0, 0.9), Q(d, b0, 0.9), Q(d, b0 + d, 0.9), Q(0, b0 + d, 0.9)], B8G.top);
+          fill([Q(d, b0, 0.9), Q(d, b0 + d, 0.9), Q(d, b0 + d, 1), Q(d, b0, 1)], B8G.left);
+          fill([Q(0, b0 + d, 0.9), Q(d, b0 + d, 0.9), Q(d, b0 + d, 1), Q(0, b0 + d, 1)], B8G.right);
         }
       }
       ctx.globalAlpha = 1;
