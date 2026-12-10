@@ -81,3 +81,5 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - 10 Dec access: Pexels is closed to new signups; never ask Geoff for a Pexels key. No DVIDS. No music until visuals are done. Hosts added: NIST, Poly Haven, Sketchfab (token optional, Geoff may add later).
 - 10 Dec: Geoff approved my four v5 recommendations (judge to 2040; keep build recentring; "in 2028"/"about two hundred cubes"; keep dividend weight + disclose). Re-record waits: he hears every changed line with context first (docs/rerecord_v5_lines.md).
 - 10 Dec picks (artifact "Dawn: four picks"): Amodei = take A; premise = option A (timeline, then the fan); hall = wants full renders of A and C to compare; cut the unspoken "bn people" labels.
+- 10 Dec: Never just "gas" for power plants: use a technical term (natural gas power plants / gas turbines / baseload vs peaker as accurate). Applies to narration and on-screen labels.
+- 10 Dec: P7 opening "machines no one controls" graphic: redesign via expert data-viz + realism thinking, depict the real scenario in house style. Wants visual novelty across the film: fewer cube-like repeats, new ways to depict things.

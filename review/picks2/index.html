@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawn: decisions 2</title>
+<style>
+:root{--bg:#0d0f12;--card:#16191e;--line:#2a2f37;--fg:#e8e6e1;--mut:#9aa1ab;--acc:#b6f24a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 80px}h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 18px}
+h2{font-size:20px;margin:0 0 6px}.ctx{color:var(--mut);font-size:14px;margin:0 0 12px}.ctx q{color:var(--fg)}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.opt{border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}.opt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.opt h3{margin:0 0 6px;font-size:16px}.opt p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.strip{display:flex;gap:4px}.strip img{width:33.33%;min-width:0;border-radius:4px;display:block}
+img.full{width:100%;border-radius:6px;display:block}audio{width:100%;margin-top:6px}
+.rec{color:var(--acc);font-size:12px;font-weight:600;margin-left:6px}
+textarea{width:100%;min-height:60px;margin-top:10px;background:#0f1216;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+.row{display:flex;gap:8px;align-items:center}.mic{background:#222831;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}.mic.on{background:#a3262a}
+#saved{position:fixed;right:12px;bottom:10px;font-size:12px;color:var(--mut)}
+.extra{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+</style></head><body><main>
+<h1>Dawn: decisions 2</h1>
+<p class="sub">Tap an option to pick it. Notes are optional (🎤, or Win+H if the mic is blocked). Everything saves automatically.</p>
+
+<section data-q="L107">
+<h2>1 · Line 107, robot production (Part Five)</h2>
+<p class="ctx">v5 builds robots much faster in the late 2030s: about 476 million added in 2038, not 100 million. The chart already shows the v5 figure, so screen and narration currently disagree. One re-record.</p>
+<p class="ctx">Before: <q>The copy then does the same, so capacity grows as fast as machines can build machines, and by the late 2030s capacity in the zones doubles roughly every year.</q></p>
+<p class="ctx">Old: <q>Humanoid robot production goes from about a million a year in 2031 to about a hundred million by 2038.</q></p>
+<p class="ctx">After: <q>By the mid-2030s housing and infrastructure cost thirty to fifty percent less to build, which for many young families is the difference between renting and owning.</q></p>
+<audio controls preload="none" src="media/L107_now.mp3"></audio>
+<div class="opts" style="margin-top:10px">
+<div class="opt" data-v="New"><h3>New wording <span class="rec">RECOMMENDED</span></h3><p style="color:var(--fg)">"Humanoid robot production is about a million a year in 2031. By 2038 it reaches nearly five hundred million a year."</p><p>Two sentences, two numbers each; matches the data (≈1 M in 2031, 476 M in 2038) and L31's "nearly one and a half billion" fleet by 2040.</p></div>
+<div class="opt" data-v="Keep"><h3>Keep the old line</h3><p>Then the chart must be changed to agree with "a hundred million", which v5 no longer supports.</p></div>
+</div></section>
+
+<section data-q="gas">
+<h2>2 · Saying exactly what kind of gas plant</h2>
+<p class="ctx">"Gas" appears three times. What's really being built for AI: gas turbines on site at the campuses (xAI's Colossus in Memphis, Stargate in Abilene) and new gas-fired plants running around the clock. "Peaker plants" would be wrong here: peakers run only at demand peaks, and AI campuses run 24/7. Applies to narration (L93, L135) and the on-screen labels. Two re-records.</p>
+<p class="ctx">L93 now: <q>The fastest way to power a data centre today is to burn natural gas beside it… If it isn't, the gas plants built for the race keep running for the forty years they're designed to last…</q><br>L135 now: <q>Gas plants built for the race keep running, the dividend falls behind the jobs that disappear…</q></p>
+<div class="opts">
+<div class="opt" data-v="Natural gas power plants"><h3>A · "natural gas power plants" <span class="rec">RECOMMENDED</span></h3><p style="color:var(--fg)">L93: "…is to burn natural gas in turbines beside it… the natural gas power plants built for the race keep running for the forty years…"<br>L135: "Natural gas power plants built for the race keep running…"</p><p>Exact and plain for any viewer; "in turbines" names the real on-site equipment.</p></div>
+<div class="opt" data-v="Gas-fired baseload plants"><h3>B · "gas-fired baseload plants"</h3><p style="color:var(--fg)">L93: "…the gas-fired baseload plants built for the race keep running…"<br>L135: "Gas-fired baseload plants built for the race keep running…"</p><p>Most technical: "baseload" explains why they run around the clock for decades. Risk: jargon some viewers won't know.</p></div>
+<div class="opt" data-v="Gas turbines"><h3>C · "gas turbines"</h3><p style="color:var(--fg)">L93: "…the gas turbines built for the race keep running…"<br>L135: "Gas turbines built for the race keep running…"</p><p>Matches the on-site reality at AI campuses; less clear that these are power plants.</p></div>
+</div></section>
+
+<section data-q="voxels2027">
+<h2>3 · Machine work in 2027 (cubes, Part One)</h2>
+<p class="ctx">In v5, machines in 2027 do 6.5 voxels of work (it was under one). The shot now shows 6 voxels labelled "a few voxels". The narration doesn't give a number here.</p>
+<img class="full" src="media/voxels_2027.jpg" alt="cubes 2027">
+<div class="opts" style="margin-top:12px">
+<div class="opt" data-v="Keep a few voxels"><h3>Keep "a few voxels" <span class="rec">RECOMMENDED</span></h3><p>True to the data without a spoken number; "few" isn't a figure the narration contradicts.</p></div>
+<div class="opt" data-v="No label"><h3>Show the voxels, no label</h3><p>Strictest reading of "show what is said".</p></div>
+</div></section>
+</main><div id="saved">Saving in this browser only</div>
+<script>
+const KEY="dawn-picks-2";let picks={};try{picks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let db=null;const saved=document.getElementById("saved");
+async function save(q){picks[q].at=new Date().toString();try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}
+ if(db){try{await db.doc("picks2/"+q).set(picks[q]);saved.textContent="Saved"}catch(e){saved.textContent="Not saved to Claude yet"}}}
+document.querySelectorAll("section[data-q]").forEach(sec=>{const q=sec.dataset.q;picks[q]=picks[q]||{};
+ const ta=document.createElement("textarea");ta.placeholder="Notes (optional)";ta.value=picks[q].text||"";
+ const row=document.createElement("div");row.className="row";const mic=document.createElement("button");mic.className="mic";mic.textContent="🎤";row.append(mic);
+ sec.append(ta,row);let tmr;ta.oninput=()=>{picks[q].text=ta.value;clearTimeout(tmr);tmr=setTimeout(()=>save(q),600)};
+ const opts=sec.querySelectorAll(".opt");const paint=()=>opts.forEach(o=>o.classList.toggle("sel",o.dataset.v===picks[q].pick));paint();
+ opts.forEach(o=>o.addEventListener("click",e=>{if(e.target.tagName==="AUDIO")return;picks[q].pick=o.dataset.v;paint();save(q)}));
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+ mic.onclick=()=>{if(!SR){mic.textContent="Mic blocked here: press Win+H";return}
+  if(rec){rec.stop();return}rec=new SR();rec.lang="en-US";rec.continuous=true;rec.interimResults=false;
+  rec.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal){ta.value=(ta.value?ta.value+" ":"")+ev.results[i][0].transcript.trim();ta.oninput()}};
+  rec.onerror=()=>{mic.textContent="Mic blocked here: press Win+H"};rec.onend=()=>{rec=null;mic.classList.remove("on")};
+  try{rec.start();mic.classList.add("on")}catch(e){mic.textContent="Mic blocked here: press Win+H"}};});
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const d=await c.use("db");if(!d)return;db=d;
+ const snap=await db.collection("picks2").get();for(const s of snap.docs){const r=s.data();if(!picks[s.id]||!picks[s.id].pick&&!picks[s.id].text){picks[s.id]=r;
+  const sec=document.querySelector('section[data-q="'+s.id+'"]');if(sec){sec.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o.dataset.v===r.pick));sec.querySelector("textarea").value=r.text||""}}}
+ for(const q of Object.keys(picks))if(picks[q].pick||picks[q].text)await db.doc("picks2/"+q).set(picks[q]);
+ saved.textContent="Connected · saves automatically"}catch(e){saved.textContent="Saving in this browser only"}})();
+</script></body></html>
