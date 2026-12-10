@@ -1,6 +1,6 @@
 # Part Two (L37-L61): critique and re-plan
 
-Nothing here is built until Geoff approves. Pn means pattern n in director_notes.md. [web] marks a source found in a news search on 10 Dec; open and check it before use.
+Pn = pattern n (director_notes.md). [web] = news search 10 Dec; verify before use.
 
 **Overall:** 49 shots, 19 of them type cards. Expect about half rejected.
 
