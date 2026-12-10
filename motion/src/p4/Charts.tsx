@@ -219,42 +219,11 @@ export const Grid80: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// ---------------- 021 (L99) computing power: one block for the start of 2027, ~4,500 blocks by the end of 2040 ----------------
+// simulation series for Fits: [year, world TW, AI TW, compute x]
 // p4/sim.json = wargame v5, Pact typical run that went well (run 4316): x4,556. On screen what is said ("roughly four and a half thousand").
 const SIM = sim as [number, number, number, number][];
 const M1 = SIM[SIM.length - 1][3];                                     // the final multiple: the grid is sized so it fits 1,240 x 735 px
 const G_COLS = Math.round(Math.sqrt(M1 * 1240 / 735)), G_P = Math.min(1240 / G_COLS, 735 / Math.ceil(M1 / G_COLS));
-export const ComputeBlocks: React.FC = () => {
-  const s = useT();
-  const u = smooth((s - 184.87) / 3.4);
-  const yr = lerp(2027, 2040.75, u);
-  let m = 1; for (let i = 0; i < SIM.length - 1; i++) if (yr >= SIM[i][0]) m = lerp(SIM[i][3], SIM[i + 1][3], Math.min(1, (yr - SIM[i][0]) / 0.25));
-  if (yr >= 2040.75) m = SIM[SIM.length - 1][3];
-  const n = Math.round(m), COLS = G_COLS, pitch = Math.min(300, G_P * Math.sqrt(M1 / Math.max(1, m))), kz = (300 - pitch) / (300 - G_P);
-  const gx = lerp(W / 2 - 150, 110, kz), gy = lerp(H / 2 - 130, 250, kz);
-  const cells: React.ReactNode[] = [];
-  for (let i = 0; i < n; i++) {
-    const x = (i % COLS) * pitch, y = Math.floor(i / COLS) * pitch;
-    if (gy + y > H + 40) break;
-    const c = INKS[1 + ((i * 7 + Math.floor(i / COLS) * 3) % 6)];
-    cells.push(<rect key={i} x={gx + x} y={gy + y} width={pitch * 0.78} height={pitch * 0.78} fill={i === 0 ? '#F4F4F0' : 'none'} stroke={i === 0 ? 'none' : c} strokeWidth={pitch > 60 ? 2 : 1.1} opacity={0.9} />);
-  }
-  const done = fade(s, 187.91, 188.39);                                     // after "... thousand times"
-  return <AbsoluteFill style={{background: '#000'}}><Svg>
-    {/* the grid keeps clear of the labels on the right while it zooms out */}
-    <defs><clipPath id="cgrid"><rect x={0} y={0} width={110 + 1240 + 20} height={H} /></clipPath></defs>
-    <g clipPath="url(#cgrid)">{cells}</g>
-    <g opacity={1 - done}><Tag x={W - 110} y={330} t={`× ${n.toLocaleString('en-US')}`} size={56} anchor="end" mono /></g>
-    <Tag x={W - 110} y={lerp(366, 420, done)} t={yr >= 2040.74 ? 'end of 2040 · simulation' : `${Math.floor(yr)} · simulation`} size={22} anchor="end" c={K.mist} mono />
-    {n === 1 && <Tag x={W / 2 + 170} y={gy + 160} t="all the world's AI computing power, start of 2027" size={26} />}
-    <g opacity={done}><Tag x={W - 110} y={330} t="about 4,500 times" size={40} anchor="end" />
-      <Tag x={W - 110} y={374} t="as much" size={40} anchor="end" /></g>
-  </Svg>
-    <Title t="Computing power" sub="one square = the world's AI computing at the start of 2027" />
-    <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · H100-equivalents, ×${Math.round(M1).toLocaleString('en-US')} between the start of 2027 and the last quarter of 2040 · linear`} /></Svg>
-  </AbsoluteFill>;
-};
-
 // ---------------- (L99) how it fits: computing ×4,556 against AI's electricity ×85, 2027 -> end of 2040 (labels rounded; exact in the source line) ----------------
 export const Fits: React.FC = () => {
   const s = useT(), l = 560, r = W - 260, xp = (v: number) => l + (v / 4800) * (r - l), y1 = 400, y2 = 600, bh = 100;

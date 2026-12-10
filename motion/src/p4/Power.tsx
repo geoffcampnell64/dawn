@@ -151,7 +151,7 @@ export const Power: React.FC = () => {
   const lDC = fade(s, CUE.tenth - 0.2, CUE.tenth + 0.4) * (1 - fade(s, CUE.tw - 0.3, CUE.tw + 0.2));
   const lPct = fade(s, CUE.pct, CUE.pct + 0.5) * (1 - fade(s, CUE.tw - 0.3, CUE.tw + 0.2));
   const l17 = fade(s, CUE.seventeen, CUE.seventeen + 0.5), l4 = fade(s, CUE.four, CUE.four + 0.6), lAI = fade(s, CUE.quarter, CUE.quarter + 0.6);
-  const lOne = fade(s, CUE.by + 1.4, CUE.by + 1.9) * (1 - 0.6 * l4);
+  const lOne = fade(s, CUE.by + 1.4, CUE.by + 1.9) * (1 - l4);
   return <AbsoluteFill style={{background: '#000'}}>
     {/* the night Earth; its lights come up on "the electricity humanity generates" */}
     <Img src={staticFile('p4/blackmarble.jpg')} style={{position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, transformOrigin: '0 0',
@@ -168,15 +168,15 @@ export const Power: React.FC = () => {
       <g opacity={hubs}>{HUBS.map(([n, lon, lat], i) => { const [x, y] = toS(geo(lon, lat)), a = fade(s, CUE.dc + i * 0.05, CUE.dc + 0.4 + i * 0.05);
         return <g key={n} opacity={a}><circle cx={x} cy={y} r={7} fill={COOL} fillOpacity={0.25} /><circle cx={x} cy={y} r={2.6} fill={COOL_G} /></g>; })}</g>
       <g opacity={lDC}>
-        <Tag x={W - 110} y={190} t="draw: under 0.1 TW" size={40} anchor="end" c={COOL_G} />
-        <Tag x={W - 110} y={226} t="about 47 GW · the output of 47 large power stations" size={22} anchor="end" c={K.mist} mono />
+        <Tag x={W - 110} y={156} t="draw: under 0.1 TW" size={40} anchor="end" c={COOL_G} />
+        <Tag x={W - 110} y={190} t="about 47 GW · the output of 47 large power stations" size={22} anchor="end" c={K.mist} mono />
       </g>
-      <g opacity={lPct}><Tag x={W - 110} y={290} t="1–2% of the electricity humanity generates" size={30} anchor="end" /></g>
+      <g opacity={lPct}><Tag x={W - 110} y={228} t="1–2% of the electricity humanity generates" size={28} anchor="end" /></g>
       {/* the sweep and its counter */}
       <g opacity={lCount}>
         <line x1={sx} x2={sx} y1={mapTop - 30} y2={mapBot - 40} stroke={K.white} strokeWidth={1.2} strokeOpacity={0.8} />
-        <Tag x={sx + 14} y={mapTop - 2} t={nCount.toLocaleString('en-US')} size={54} />
-        <g opacity={fade(s, CUE.stations - 0.4, CUE.stations)}><Tag x={sx + 16} y={mapTop + 30} t="large power stations ≈ 1 TW" size={24} c={RING} mono /></g>
+        <Tag x={sx + (sx > 1300 ? -14 : 14)} y={mapTop - 2} t={nCount.toLocaleString('en-US')} size={54} anchor={sx > 1300 ? 'end' : 'start'} />
+        <g opacity={fade(s, CUE.stations - 0.4, CUE.stations)}><Tag x={sx + (sx > 1300 ? -16 : 16)} y={mapTop + 30} t="large power stations ≈ 1 TW" size={24} c={RING} mono anchor={sx > 1300 ? 'end' : 'start'} /></g>
       </g>
       {/* the column */}
       <g opacity={col}>
@@ -198,8 +198,11 @@ export const Power: React.FC = () => {
         <path d={`M${CX0 - 10},${cy(END[1])} H${CX0 - 22} V${cy(END[1] - END[2])} H${CX0 - 10}`} fill="none" stroke={K.white} strokeWidth={1.5} />
         <Tag x={CX0 - 30} y={cy(END[1] - END[2] / 2) + 12} t="AI: about a quarter" size={34} anchor="end" />
       </g>
-      <Tag x={110} y={H - 40} t={s < CUE.by ? `Power stations ≥ 1 GW: WRI Global Power Plant Database v1.3 (2021), CC BY 4.0 · the 1,000 counted = ${(CAP_1000 / 1000).toFixed(2)} TW of capacity, about 1 TW of output · data centres: IEA, Energy and AI (2025), 415 TWh in 2024 · Night lights: NASA Black Marble 2016, public domain`
-        : `Simulation (Pact) · typical run that went well · not a forecast · end of 2040: ${END[1].toFixed(1)} TW, AI ${END[2].toFixed(2)} TW (${Math.round(END[2] / END[1] * 100)}%) · now: Ember, ~30,900 TWh generated in 2024 · map: NASA Black Marble · WRI GPPD, CC BY 4.0`} size={17} c={K.mist} mono />
+      {(s < CUE.by ? [`Power stations of 1 GW or more: WRI Global Power Plant Database v1.3 (2021), CC BY 4.0 · the 1,000 counted: ${(CAP_1000 / 1000).toFixed(2)} TW of capacity, about 1 TW of output`,
+        'Data centres: IEA, Energy and AI (2025), 415 TWh in 2024 · cool rings placed near the largest data-centre markets (CBRE 2024) · Night lights: NASA Black Marble 2016, public domain']
+        : [`Simulation (Pact) · typical run that went well · not a forecast · end of 2040: ${END[1].toFixed(1)} TW, AI ${END[2].toFixed(2)} TW (${Math.round(END[2] / END[1] * 100)}%)`,
+        'Now: Ember, about 30,900 TWh generated in 2024 · Map: NASA Black Marble 2016 · Power stations: WRI Global Power Plant Database, CC BY 4.0']).map((t, i) =>
+        <Tag key={i} x={110} y={H - 62 + i * 24} t={t} size={17} c={K.mist} mono />)}
     </Svg>
     <Title t={title[0]} sub={title[1]} />
   </AbsoluteFill>;

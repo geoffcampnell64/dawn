@@ -5,10 +5,11 @@ import {PartCard, CARD_END, NEXT_IN} from './PartCard';
 import {Power} from './Power';
 import {Clip, Label, Push, Source, Still25} from './kit';
 import {Forecast, Route, Supergrid} from './Grid';
-import {Chips, Reversible} from './Compute';
+import {Reversible} from './Compute';
+import {Chip, CUE as CHIP, Times} from './Chip';
 import {SunPeople} from './SunPeople';
 import {Hot, Steer} from './Fusion';
-import {Bet, Capacity, ComputeBlocks, Fits, Gain, Grid80, Price, WhKg} from './Charts';
+import {Bet, Capacity, Fits, Gain, Grid80, Price, WhKg} from './Charts';
 
 const last = lines.lines[lines.lines.length - 1];
 export const P4_END = Math.round((last.start + last.dur + 2) * 24) / 24;             // end of L101 + 2 s
@@ -67,11 +68,12 @@ export const SHOTS: Shot[] = [
   // "... high-voltage cables over land and under the sea join national grids into continental supergrids."
   {id: '020', at: 178.78, end: 183.98, el: () => <Supergrid />},
   // L99 "By the end of 2040 there's roughly four and a half thousand times as much computing power in the world as there is today."
-  {id: '021', at: 183.98, end: 191.2, el: () => <ComputeBlocks />},
-  // "AI helps lay out chips ... By the early 2030s some processors do their arithmetic with light." (one continuous move)
-  {id: '022', at: 191.2, end: 213.44, el: () => <Chips />},
-  // "Better design and light are how that much computing fits into AI's share of the world's power."
-  {id: '024', at: 213.44, end: 219.57, el: () => <Fits />},
+  {id: '021', at: 183.98, end: CHIP.ai - 0.17, el: () => <Times />},
+  // "AI helps lay out chips ... By the early 2030s some processors do their arithmetic optically." (cut-away to the chip, then the light;
+  // cues by word in Chip.tsx CUE)
+  {id: '022', at: CHIP.ai - 0.17, end: CHIP.better - 0.37, el: () => <Chip />},
+  // "Better design and photonics are how that much computing fits into AI's share of the world's power."
+  {id: '024', at: CHIP.better - 0.37, end: 219.57, el: () => <Fits />},
   // "Further out, after 2040, is the reversible computer ... throw away as heat."
   {id: '025', at: 219.57, end: 229.87, el: () => <Reversible />},
   // L101 "Fusion is the longer-term prize. Its fuel comes from seawater"

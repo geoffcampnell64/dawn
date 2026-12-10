@@ -162,7 +162,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
   const cap = T >= cM + 0.7 ? 'simulation (v5): the Pact’s policies, 10,000 runs · one dot = one run · brightness = its AI computing power in 2040 · ring: the typical run that goes well (run 4316)'
     : T >= cL21 + 0.5 ? 'simulation (v5): AI computing power, × today (104 million H100-equivalents, 2027 Q1) · white hairlines: all 10,000 runs of the Pact’s policies\ndashed: the typical run that goes well (run 4316), simulated from today (Dec 2026) · linear axes'
-    : T >= cEcon && T < cSlip - 0.3 ? 'this film’s premise · lime: the climb, as shown earlier (illustrative model) · tags: AI Futures Project (Nov 2026); Jones et al., Anthropic Institute Working Paper 2026-04 (10 Dec 2026)'
+    : T >= cEcon && T < cSlip - 0.3 ? 'this film’s premise · lime: the climb (illustrative model) · tags: AI Futures Project, Nov 2026; Jones et al., Anthropic Institute WP 2026-04, 10 Dec 2026'
     : T >= cFut && T < cSlip - 0.3 ? 'this film’s premise · lime: the climb, as shown earlier (illustrative model) · tag: AI Futures Project forecasts (Nov 2026)'
     : T >= c27 - 0.2 ? 'this film’s premise · lime: the climb, as shown earlier (illustrative model)' : '';
 
@@ -205,7 +205,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           <Tag x={xp(2027) + 12} y={TY + 118} t="AI Futures Project forecasters" size={22} c={K.white} />
           <Tag x={xp(2027) + 12} y={TY + 146} t="as of Nov 2026" size={18} c={STEEL} mono />
         </g>}
-        {e28A > 0.01 && <line x1={xp(2028)} x2={xp(2029)} y1={TY - 46} y2={TY - 46} stroke={K.white} strokeWidth={3} opacity={e28A} />}
+        {e28A > 0.01 && <line x1={xp(2028)} x2={xp(2029)} y1={TY - 46} y2={TY - 46} stroke={K.white} strokeWidth={5} opacity={e28A} />}
         {econA > 0.01 && <g opacity={econA}>
           <line x1={xp(2029)} x2={xp(2029)} y1={TY + 94} y2={TY + 154} stroke={STEEL} strokeWidth={1.5} />
           <Tag x={xp(2029) + 12} y={TY + 118} t="Anthropic economists, Dec 2026" size={22} c={K.white} />
