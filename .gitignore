@@ -23,3 +23,4 @@ motion/public/open/*.mp4
 /render_queue/logs/
 /render_queue/running_*
 /review/deck/media/
+/review/notes/media/

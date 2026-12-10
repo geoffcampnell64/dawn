@@ -151,19 +151,26 @@ export const ChartMetr: React.FC = () => {
   </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
 };
 
-// ---- A13 (L9 14.24 s ->): Anthropic's staff time, Feb and Aug 2026. Bar height = staff (people's worth of time); the ink top
-// = time on work Claude leads (people supervising), the ember base = work people lead or share. Feb grows from frame 0; Aug's
-// people part grows on "Claude, now leads" (1.5 s), its ink part lands on "quarter" (2.9 s); Feb's "under 1%" on "almost none" (5.1 s).
-const STAFF_PX = 0.105, BASE = 900, BW = 250;
-const BARS = [{x: 600, staff: 3800, claude: 0.008, date: 'Feb 2026', tE: [-0.15, 0.85], tI: [0.75, 1.0]}, {x: 1120, staff: 5300, claude: 0.26, date: 'Aug 2026', tE: [1.5, 2.25], tI: [2.2, 2.95]}];
+// ---- A13 (L9 14.24 s ->): Anthropic's R&D staff time, Feb vs Aug 2026, on a 0-100% axis labelled as a SHARE of R&D staff time
+// (the only denominator Anthropic published). Ink top = time on tasks Claude leads (people supervising); ember base = tasks people
+// lead or share. Shares sum to 100% in each month, so a separate headcount readout beside them ("the team also grew", ≈3,800 ->
+// ≈5,300, company-wide) keeps the chart from implying people did less: the same shares sit on a bigger team. Feb grows from
+// frame 0; Aug's people part on "Claude, now leads" (1.5 s), its ink part lands on "quarter" (2.9 s); the headcount readout builds
+// on "its research work" (3.6-4.4 s) and holds to the end; Feb's "under 1%" on "almost none" (5.1 s).
+const PCT_PX = 5.6, BASE = 880, BW = 230, TOP = BASE - 100 * PCT_PX;
+const BARS = [{x: 470, claude: 0.008, date: 'Feb 2026', tE: [-0.15, 0.85], tI: [0.75, 1.0]}, {x: 900, claude: 0.26, date: 'Aug 2026', tE: [1.5, 2.25], tI: [2.2, 2.95]}];
+const HC_PX = 0.04, HC_BW = 92, HC_X = [1500, 1660], HC_T = [3.55, 4.4];
+const HEAD = [{n: 3800, date: 'early 2026'}, {n: 5300, date: 'Sep 2026'}];
 export const ChartShare: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS;
-  const web = useMemo(() => makeWeb(560, BASE - 5600 * STAFF_PX, 860, 5600 * STAFF_PX, 77, 3.2), []);
+  const web = useMemo(() => makeWeb(450, TOP - 10, 700, 26 * PCT_PX + 20, 77, 3.2), []);
   const geo = BARS.map((b) => { const gE = snap((s - b.tE[0]) / (b.tE[1] - b.tE[0])), gI = snap((s - b.tI[0]) / (b.tI[1] - b.tI[0]));
-    const hE = b.staff * (1 - b.claude) * STAFF_PX * gE, hI = Math.max(gI > 0 ? 2.5 : 0, b.staff * b.claude * STAFF_PX * gI);
+    const hE = 100 * (1 - b.claude) * PCT_PX * gE, hI = Math.max(gI > 0 ? 2.5 : 0, 100 * b.claude * PCT_PX * gI);
     return {...b, gE, gI, hE, hI, yE: BASE - hE, yI: BASE - hE - hI}; });
+  const hc = HEAD.map((h, i) => { const g = snap((s - HC_T[0] - i * 0.35) / (HC_T[1] - HC_T[0] - 0.35)); return {...h, x: HC_X[i], g, hh: h.n * HC_PX * g}; });
   const canvas = useCanvas((ctx) => {
     for (const g of geo) drawEmber(ctx, g.x, g.yE, BW, g.hE);
+    for (const h of hc) drawEmber(ctx, h.x, BASE - h.hh, HC_BW, h.hh);
     const ink = geo.filter((g) => g.hI > 0).map((g) => [g.x, g.yI, BW, g.hI] as [number, number, number, number]);
     if (!ink.length) return;
     ctx.save(); clipRects(ctx, ink); ctx.fillStyle = '#000'; ink.forEach(([a, b, w, h]) => ctx.fillRect(a, b, w, h));
@@ -172,25 +179,29 @@ export const ChartShare: React.FC = () => {
   const [F, A] = geo, aug = A;
   const lab = (t0: number) => c01((s - t0) / 0.25);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}<Svg>
-    <line x1={470} x2={1530} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} />
-    {[2000, 4000, 6000].map((v) => <g key={v}><line x1={470} x2={1530} y1={BASE - v * STAFF_PX} y2={BASE - v * STAFF_PX} stroke={K.line} strokeOpacity={0.35} strokeDasharray="2 6" />
-      <Tag x={455} y={BASE - v * STAFF_PX + 7} t={v.toLocaleString('en-US')} size={20} c={K.mist} mono anchor="end" /></g>)}
-    <Tag x={455} y={BASE + 7} t="0" size={20} c={K.mist} mono anchor="end" />
-    <Tag x={455} y={BASE - 6000 * STAFF_PX - 36} t="staff (people's worth of work time)" size={20} c={K.mist} mono anchor="start" />
+    <line x1={360} x2={1200} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} />
+    {[25, 50, 75, 100].map((v) => <g key={v}><line x1={360} x2={1200} y1={BASE - v * PCT_PX} y2={BASE - v * PCT_PX} stroke={K.line} strokeOpacity={0.35} strokeDasharray="2 6" />
+      <Tag x={345} y={BASE - v * PCT_PX + 7} t={`${v}%`} size={20} c={K.mist} mono anchor="end" /></g>)}
+    <Tag x={345} y={BASE + 7} t="0" size={20} c={K.mist} mono anchor="end" />
+    <Tag x={345} y={TOP - 34} t="share of Anthropic's R&D staff time" size={20} c={K.mist} mono anchor="start" />
     {geo.map((g) => g.hI > 0 && <rect key={g.date} x={g.x} y={g.yI} width={BW} height={g.hI} fill="none" stroke={K.white} strokeOpacity={0.5} strokeWidth={1} />)}
-    {geo.map((g, i) => <g key={g.date} opacity={lab(i ? 2.25 : 0.85)}>
-      <Tag x={g.x + BW / 2} y={g.yI - 22} t={`≈${g.staff.toLocaleString('en-US')} staff`} size={32} anchor="middle" />
-      <Tag x={g.x + BW / 2} y={BASE + 42} t={g.date} size={24} c={K.mist} mono anchor="middle" /></g>)}
+    {geo.map((g, i) => <g key={g.date} opacity={lab(i ? 2.25 : 0.85)}><Tag x={g.x + BW / 2} y={BASE + 42} t={g.date} size={24} c={K.mist} mono anchor="middle" /></g>)}
     <g opacity={lab(2.95)}><line x1={aug.x + BW + 8} x2={aug.x + BW + 28} y1={aug.yI + aug.hI / 2} y2={aug.yI + aug.hI / 2} stroke={K.white} strokeOpacity={0.6} />
-      <Tag x={aug.x + BW + 36} y={aug.yI + aug.hI / 2 - 4} t="26%: time on work Claude leads" size={28} />
+      <Tag x={aug.x + BW + 36} y={aug.yI + aug.hI / 2 - 4} t="26%: Claude leads" size={28} />
       <Tag x={aug.x + BW + 36} y={aug.yI + aug.hI / 2 + 26} t="people supervising" size={20} c={K.mist} mono /></g>
-    <g opacity={lab(3.4)}><Tag x={aug.x + BW + 36} y={aug.yE + aug.hE / 2 + 8} t="74%: work people lead or share" size={28} /></g>
-    <g opacity={lab(5.05)}><polyline points={`${F.x - 6},${F.yI + 1} ${F.x - 30},${F.yI + 1} ${F.x - 30},${F.yI + 62}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
-      <Tag x={F.x - 40} y={F.yI + 70} t="under 1%: Claude leads" size={28} anchor="end" />
-      <Tag x={F.x - 40} y={F.yI + 100} t="the rest: people lead or share" size={20} c={K.mist} mono anchor="end" /></g>
-    <Caption lines={['Anthropic, Measurements for understanding the pace of AI development, Aug 2026 · staff-time shares',
-      'staff: company-wide, ≈3,800 early 2026 (Revelio Labs estimate), ≈5,300 Sep 2026 (S-1) · splits are estimates of time, not research output']} />
-  </Svg><Title t="Work led by Claude, inside Anthropic" sub="all staff work time · human work in ember, machine work in ink" /></AbsoluteFill>;
+    <g opacity={lab(3.4)}><Tag x={aug.x + BW + 36} y={aug.yE + aug.hE / 2 + 8} t="74%: people lead" size={28} />
+      <Tag x={aug.x + BW + 36} y={aug.yE + aug.hE / 2 + 38} t="or share with Claude" size={20} c={K.mist} mono /></g>
+    <g opacity={lab(5.05)}><polyline points={`${F.x + BW / 2},${F.yI - 6} ${F.x + BW / 2},${F.yI - 30}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
+      <Tag x={F.x + BW / 2} y={F.yI - 40} t="under 1%: Claude leads" size={28} anchor="middle" /></g>
+    <g opacity={lab(HC_T[0])}><Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 92} t="the team also grew" size={28} />
+      <Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 64} t="Anthropic staff, company-wide" size={20} c={K.mist} mono />
+      <line x1={HC_X[0] - 20} x2={HC_X[1] + HC_BW + 20} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} /></g>
+    {hc.map((h, i) => <g key={h.date} opacity={lab(HC_T[0] + i * 0.35 + 0.3)}>
+      <Tag x={h.x + HC_BW / 2} y={BASE - h.n * HC_PX - 14} t={`≈${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
+      <Tag x={h.x + HC_BW / 2} y={BASE + 42} t={h.date} size={20} c={K.mist} mono anchor="middle" /></g>)}
+    <Caption lines={['Anthropic, Measurements for understanding the pace of AI development, Aug 2026 · share of R&D staff time on tasks Claude leads',
+      'staff: company-wide, ≈3,800 early 2026 (Revelio Labs estimate), ≈5,300 Sep 2026 (S-1) · shares are estimates of time, not research output']} />
+  </Svg><Title t="Work led by Claude, inside Anthropic" sub="share of R&D staff time · human work in ember, machine work in ink" /></AbsoluteFill>;
 };
 
 // ---- A15 (L11 6.94 s ->): one person's working week (ember, on screen from the first frame) -> ten times faster (ten ink weeks
