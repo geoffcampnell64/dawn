@@ -3,7 +3,7 @@
 // NNN = year - 1880), drawn on the same sphere in NASA's own colours. The globe reads public/p6/gistemp_s5/: the same frames with
 // the 2-degree cells smoothed (masked Gaussian, no-data grey kept apart, coast/border hairlines re-laid softly) and averaged over
 // five years (the year shown and the four before), so a fast year run reads as a tide, not a flicker. `year` may be fractional:
-// the shader cross-fades the two neighbouring years. Every value is set per frame by the caller (no internal
+// the shader cross-fades the two neighbouring years (or year -> year2 by yearT). Every value is set per frame by the caller (no internal
 // easing), so one continuous camera move can run from the Part card out to the whole measured planet.
 import React, {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
@@ -113,9 +113,9 @@ const prep = (x: THREE.Texture) => { x.colorSpace = THREE.NoColorSpace; x.minFil
 
 export type GlobeProps = {
   lat: number; lon: number; alt: number; pitch: number; heading: number; fov?: number; decl: number; sunLon: number;
-  heat: number; heatR: number; shiftX: number; shiftY: number; lights?: number; dawn?: number; anomMix: number; year: number;
+  heat: number; heatR: number; shiftX: number; shiftY: number; lights?: number; dawn?: number; anomMix: number; year: number; year2?: number; yearT?: number;
 };
-export const Globe: React.FC<GlobeProps> = ({lat, lon, alt, pitch, heading, fov = 50, decl, sunLon, heat, heatR, shiftX, shiftY, lights = 1, dawn = 0, anomMix, year}) => {
+export const Globe: React.FC<GlobeProps> = ({lat, lon, alt, pitch, heading, fov = 50, decl, sunLon, heat, heatR, shiftX, shiftY, lights = 1, dawn = 0, anomMix, year, year2, yearT}) => {
   const frame = useCurrentFrame();
   const host = useRef<HTMLDivElement>(null);
   const [handle] = useState(() => delayRender('p6 globe textures'));
@@ -142,8 +142,12 @@ export const Globe: React.FC<GlobeProps> = ({lat, lon, alt, pitch, heading, fov 
     if (host.current && !host.current.contains(el)) host.current.appendChild(el);
   }, [rig]);
   // the two anomaly frames around this (fractional) year, loaded on demand, a few kept
-  const yf = Math.max(0, Math.min(145, year - 1880));
-  const yi = Math.floor(yf), yj = Math.min(145, yi + 1), yt = yf - yi;
+  // (or, with year2/yearT, a dissolve between any two years)
+  const cl = (y: number) => Math.max(0, Math.min(145, y - 1880));
+  const yf = cl(year);
+  const yi = year2 === undefined ? Math.floor(yf) : Math.round(yf);
+  const yj = year2 === undefined ? Math.min(145, yi + 1) : Math.round(cl(year2));
+  const yt = year2 === undefined ? yf - yi : (yearT ?? 0);
   const [texReady, setTexReady] = useState(-1);
   useLayoutEffect(() => {
     if (anomMix <= 0) return;
