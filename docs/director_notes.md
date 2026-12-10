@@ -70,3 +70,9 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - (10 Dec) Outcomes: benevolent takeover = badly wrong; caught warning shots don't count; great-power war without nukes = badly wrong; moratorium/backlash = not bad; misuse thresholds to be mapped; coin flip stays; grid kept simple. Plan: export the full wargame model + all runs from the wargame Claude (docs/wargame_export_request.md), then do our own final run as the single source for every outcome number. Odds visuals paused until then.
 - (10 Dec) Q9: racing arm in Part One, flips to the Pact in Part Two (confirm after the wargame rerun). L135: wait for the run's failure timing, then write the line the data supports and re-record once.
 - (10 Dec) Wargame v5: 10,000 runs per arm (L21 '4,000' must be re-recorded as 'ten thousand' once v5 numbers are final).
+
+## 10 Dec, wargame v5 answers
+- Build-out: the old 75th-percentile ("fast") path is really the median. Recalibrate v5 so that path is the median; drop the "fast" label.
+- Headline moves >2 pts: mostly adopt the new number, but every change goes to Geoff first.
+- Misuse threshold and robots/solar: options sent to Geoff, awaiting pick. v5 logs magnitudes so the threshold is a post-processing choice.
+- Wants voice typing in the next review artifact.
