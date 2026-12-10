@@ -162,3 +162,9 @@ motion/public/p7/wasp.mp4 | NASA SVS 14947, Webb WASP-39b spectrum animation (NA
 motion/public/p7/ring.mp4 | NASA SVS 13924, Einstein ring GAL-CLUS-022058s (NASA/ESA Hubble) | public domain | https://svs.gsfc.nasa.gov/13924
 motion/public/p7/er2.mp4 | NASA Armstrong AFRC2023-13906 ER-2 IMPACTS B-roll (file assets/broll/P6/013) | public domain | https://images.nasa.gov
 motion/public/p7/flame.mp4 | FERROFLEX AG Rothrist, 'Wabenträger brennen aus IPE450 Stahlträger' (seg from 296 s, 8-13 s; file O3_commons_flamecut_seg296.webm) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Wabentr%C3%A4ger_brennen_aus_IPE450_Stahltr%C3%A4ger_-_no_sound.webm
+motion/public/p7/vote.jpg | European Parliament, 'Voting session at the European Parliament' (September 2024 plenary, Strasbourg), Wikimedia Commons (EP Flickr) | CC BY 2.0 (credit: © European Union 2024 - Source: EP) | https://commons.wikimedia.org/wiki/File:Voting_session_at_the_European_Parliament.jpg | 1920 px thumbnail
+P4 | Pixabay video 5858 (solar trackers at sunrise) | Pixabay Content License
+P4 | Global Solar Atlas 2.0 world GHI map, World Bank / ESMAP / Solargis | CC BY 4.0 | Wikimedia Commons
+P4 | NASA/JPL ASTER PIA23420 Salar de Atacama | public domain
+P4 | SRTM terrain via AWS Terrain Tiles | public domain / open data
+P4 | Terabase Energy rover photo via US DOE SETO | editorial, credit Terabase

@@ -4,16 +4,17 @@ import {Card, CARD_END} from './Card';
 import {Common, Drift, Lab139, Languages, Leverage, Question, Treaty, Zones} from './Code';
 import {Co2, Distance, GapCloses, Probe, RingEarth} from './Space';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
-import {Baby, Dextre, Er2, EpicMoon, ExoLimb, Flame, Gas, Grid, Lusee, Ring, School, Site, Units, Utah, Wasp, Whale} from './Footage';
+import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Flame, Gas, Grid, Lusee, Ring, School, Site, Units, Utah, Wasp, Whale} from './Footage';
 import {FPS} from './kit';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const at = (a: number, El: React.FC<{at: number}>): React.FC => () => <El at={a} />;
 
 // the close: the shot before the burst, the burst (its first frames iris that shot into the circle), then the coin
-export const PRE_BURST = 205.2;                       // P7-026 (the chamber is not in yet: the burst irises out of the flame-cutting)
+export const PRE_BURST = 209.7;                       // P7-027 the chamber, voting
 export const BURST_AT = 211.8, COIN_AT = BURST_AT + BURST_REV_FRAMES / FPS;
-const PreBurst: React.FC<{at: number}> = Flame;
+const PreBurst: React.FC<{at: number}> = ({at}) => <Chamber at={at} src="p7/vote.jpg" still
+  credit="Members of the European Parliament voting, Strasbourg, September 2024 (European Parliament, Wikimedia Commons, CC BY 2.0)" />;
 
 export const SHOTS: Shot[] = [
   {id: 'P7-001 card', a: 0, b: CARD_END, C: Card},
@@ -46,7 +47,8 @@ export const SHOTS: Shot[] = [
   {id: 'P7-023 another world', a: 186.0, b: 192.7, C: at(186.0, ExoLimb)},
   {id: 'P7-024 dawn', a: 192.7, b: 199.5, C: at(192.7, Dawn)},
   {id: 'P7-025 newborn', a: 199.5, b: 205.2, C: at(199.5, Baby)},
-  {id: 'P7-026 flame-cutting (rhyme B)', a: PRE_BURST, b: BURST_AT, C: at(PRE_BURST, PreBurst)},
+  {id: 'P7-026 flame-cutting (rhyme B)', a: 205.2, b: PRE_BURST, C: at(205.2, Flame)},
+  {id: 'P7-027 the chamber votes', a: PRE_BURST, b: BURST_AT, C: at(PRE_BURST, PreBurst)},
   {id: 'P7-027a burst reversed', a: BURST_AT, b: COIN_AT, C: () => <BurstRev chamber={<PreBurst at={PRE_BURST} />} />},
   {id: 'P7-028 coin + title', a: COIN_AT, b: 999, C: at(COIN_AT, CoinClose)},
 ];

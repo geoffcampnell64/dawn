@@ -57,3 +57,5 @@ Access notes are the same as docs/sources_P6.md (Earth Observatory, epic.gsfc.na
 | 026 | flame.mp4 (8-13 s of the seg296 take, warmed) | FERROFLEX AG, Commons | CC BY 3.0 | Rhyme B: same machine as the cold open. |
 | 010 | — | SB 53 (leginfo.legislature.ca.gov) and righttowarn.ai | — | Both hosts blocked by the network policy: no page beat; code shot with the sources in the caption. |
 | 013 | — | Ethnologue (ethnologue.com blocked) | — | Squares drawn at exactly 4 in 10, labelled "more than 4 in 10", no unverified count on screen. |
+| 027 | vote.jpg (2.5D, then irises into the reversed burst) | Commons "Voting session at the European Parliament.jpg" (EP, Sept 2024) | CC BY 2.0 | MEPs from behind pressing vote buttons; not the wide full hemicycle. EP plenary webm never downloaded (Commons 429). |
+| 014 | — | Wikitongues on Commons | CC BY-SA 4.0 | Best elder candidate: "WIKITONGUES- Sedang speaking Iban.webm" (older woman, 1080p); download throttled (429) all night. The languages grid holds through the line instead. |

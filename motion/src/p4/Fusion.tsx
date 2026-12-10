@@ -53,7 +53,7 @@ export const Steer: React.FC = () => {
   const ku = idx === nxt ? 0 : snap(((t % 1.7) - 1.25) / 0.45);
   const A = SHAPES[idx], B = SHAPES[nxt], cur: S = {a: lerp(A.a, B.a, ku), k: lerp(A.k, B.k, ku), d: lerp(A.d, B.d, ku), two: lerp(A.two, B.two, ku)};
   // vessel geometry (metres, TCV-like: R 0.62-1.14 m, Z ±0.77 m) -> screen
-  const sc = 620, cx = W / 2 - 120 - 0.88 * sc, cy = 590, X = (R: number) => cx + R * sc, Y = (Z: number) => cy - Z * sc;
+  const sc = 460, cx = W / 2 - 160 - 0.88 * sc, cy = 610, X = (R: number) => cx + R * sc, Y = (Z: number) => cy - Z * sc;
   const path = (pts: [number, number][]) => pts.map(([R, Z], i) => `${i ? 'L' : 'M'}${X(R).toFixed(1)},${Y(Z).toFixed(1)}`).join('') + 'Z';
   const R0 = 0.88, mag = fade(s, 245.8, 246.2), mat = fade(s, 246.5, 246.9), ctl = fade(s, 247.7, 248.1);
   const ep = Math.floor(s / 0.5);
@@ -71,7 +71,7 @@ export const Steer: React.FC = () => {
     {/* the plasma: nested flux surfaces */}
     {plasmas.map((pts, j) => [1, 0.72, 0.45, 0.2].map((f, q) => <path key={`${j}_${q}`} d={path(pts.map(([R, Z]) => [R0 + (R - R0) * f, (j ? (cur.two > 0.5 ? -0.24 : 0) : (cur.two > 0.5 ? 0.24 : 0)) + (Z - (cur.two > 0.5 ? (j ? -0.24 : 0.24) : 0)) * f] as [number, number]))}
       fill={q === 0 ? 'rgba(255,61,127,0.16)' : 'none'} stroke={INKS[2]} strokeWidth={q === 0 ? 2.5 : 1} opacity={q === 0 ? 1 : 0.7} />))}
-    <Tag x={X(R0)} y={Y(-0.77) + 60} t={`${SNAMES[ku > 0.5 ? nxt : idx]}`} size={26} anchor="middle" mono c={s > 240.4 ? K.white : 'transparent'} />
+    <Tag x={X(1.26) + 50} y={Y(0) + 8} t={`${SNAMES[ku > 0.5 ? nxt : idx]}`} size={24} mono c={s > 240.4 ? K.white : 'transparent'} />
     {/* the controller: a small living ink network, relay lines to the coils every epoch */}
     <g opacity={fade(s, 240.0, 240.6)}>
       {nodes.map(([x, y], i) => nodes.slice(i + 1).map(([x2, y2], j) => hash(i * 31 + j, ep) > 0.8 && Math.hypot(x2 - x, y2 - y) < 200 ?
@@ -83,8 +83,8 @@ export const Steer: React.FC = () => {
       <Tag x={W - 520} y={700} t="AI controller" size={26} />
       <Tag x={W - 520} y={730} t="sets 19 coil currents, 10,000 times a second" size={19} c={K.mist} mono />
     </g>
-    <g opacity={mag}><Tag x={X(1.26) + 40} y={Y(0.7) - 40} t="the magnets" size={28} c={INKS[1]} /></g>
-    <g opacity={mat}><Tag x={X(0.62)} y={Y(0.77) - 16} t="the wall materials" size={28} /></g>
+    <g opacity={mag}><Tag x={X(1.26) + 50} y={Y(0.7) + 8} t="the magnets" size={28} c={INKS[1]} /></g>
+    <g opacity={mat}><Tag x={X(0.5) - 40} y={Y(0) + 8} t="the wall materials" size={28} anchor="end" /></g>
     <g opacity={ctl}><Tag x={W - 520} y={280} t="the control systems" size={28} /></g>
   </Svg>
     <Title t="AI already steers plasma" sub="TCV tokamak, Lausanne · cross-section, redrawn" />

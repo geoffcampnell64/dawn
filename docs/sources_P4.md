@@ -40,3 +40,20 @@ Not sourced here (code or other shots): 001, 003-004, 006-007, 009-010, 013, 015
 
 ## Commons queue
 The "queued" titles are in `gen/broll/commons_queue_P4P5.txt` (shared with Part Five); see the note at the end of docs/sources_P5.md.
+
+## Used in P4 v01 (builder, 10 Dec)
+| Shot | Asset | Source | Licence |
+|---|---|---|---|
+| 002 | motion/public/p4/lines_plants.mp4 | Pixabay video 2151 (FindingFootage), 0-4.2 s at half speed | Pixabay CL |
+| 006 | solar_dawn.mp4 | Pixabay 5858 | Pixabay CL |
+| 009 | terabase.jpg | Terabase Terafab rover, energy.gov SETO success story | editorial, credit Terabase (confirm) |
+| 010 | solar_field.mp4 | Pixabay 152624 (MarandaP) | Pixabay CL |
+| 014 | ghi.png | "World GHI Solar-resource-map GlobalSolarAtlas World-Bank-Esmap-Solargis.png" (Commons, 1280 px), data area only | CC BY 4.0 (World Bank/ESMAP/Solargis) |
+| 014 | lights.png | NASA Black Marble (motion/public/earth/earth-night.jpg), resampled to the GHI map geometry | PD (NASA) |
+| 016 | sunzia_terrain.jpg | SRTM via AWS Terrain Tiles (terrarium z8), contours/hillshade in code | PD / open (AWS Open Data) |
+| 026 | sea.mp4 | Pixabay 21175 (ChristianBodhi) | Pixabay CL |
+| 027 | atacama.jpg | NASA/JPL PIA23420 | PD |
+| 031 | lines_gold.mp4 | Pixabay 53364 (Close-UpStock) | Pixabay CL |
+| 004, 012, 017, 018, 019 | gas_campus, bess, transformer, sst_line, drone_stringing | Seedream 5.5 stills, no people (reality briefs in docs/reality_briefs_overnight.md) | generated, $0.15 total |
+Data: IEA Energy and AI (2025); Ember (2024 generation); OWID/IRENA/Nemet module prices; SolarPower Europe GMO capacity (2025 est.); IEA Grids report (2023); CEQ EIS timelines (2020); simulation medoid (data/wargame_medoid_quarterly.csv); JET 1997 (EUROfusion); Degrave et al. 2022.
+Commons downloads of real gas CCGT, transformer mega load, JET plasma, ITER aerials, die shot and cable ship stayed 429 all session (queue: scratchpad p4/q3.txt); swap them in for 004/017/028/031 when they arrive.
