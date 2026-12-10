@@ -21,7 +21,7 @@ const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at, s}) => {
   if (s >= on + run) return <Img src={staticFile(p.src.replace('.mp4', '_end.jpg'))} style={st} />;
   return <Sequence from={Math.round((on - at) * FPS)} layout="none"><OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={p.rate ?? 1} muted style={st} /></Sequence>;
 };
-const GAP = 900, PW = 760, PH = 470, Y0 = 200;
+const GAP = 1150, PW = 1000, PH = 600, Y0 = 130;
 
 export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) => {
   const f = useCurrentFrame(), s = f / FPS + at;

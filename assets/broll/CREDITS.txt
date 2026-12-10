@@ -49,3 +49,20 @@ p3a perovskite | Materials Project mp-5229 (SrTiO3) | CC BY 4.0 | https://materi
 P2/P2A_commons_perdix_DOD103983712.webm | US Department of Defense (SCO / NAVAIR), "Perdix Swarm Demonstration", China Lake, 25 Oct 2016, DVIDS 103983712 via Wikimedia Commons | Public domain (US gov) | https://commons.wikimedia.org/wiki/File:DOD_103983712-1024x576-1769k.webm | 1024x576 211s
 A02w_135849.mp4 | Pixabay video 135849 by messden (welder, black shop) | Pixabay Content License | https://pixabay.com/videos/id-135849/ | reused in Section A L3 v2 (a02_welder, black point fixed, last 2.4 s); docs/cubes_zone_final.md cites it as 135851
 P3B-heart_17799.mp4 | Pixabay video 17799 by ChristianZ001 | Pixabay Content License | https://pixabay.com/videos/id-17799/ | 1920x1080 9s
+p3b/rbc_sem.jpg | NIAID, red blood cell infected with malaria parasites, SEM | public domain | assets/broll/P3/021
+p3b/pupae.mp4 | CDC, Aedes aegypti pupae (cdc_aedes_highres_1080.webm via Wikimedia Commons) | public domain
+p3b/anopheles.mp4 | Dunpharlain, Anopheles feeding, Wikimedia Commons | CC BY-SA 4.0
+p3b/embryos.jpg | Vanaciass, Aedes aegypti embryos for injection, Wikimedia Commons | CC BY 4.0
+p3b/school.jpg | Stibej, children walking to school, Nigeria, Wikimedia Commons | CC BY-SA 4.0
+p3b/tb_sem.jpg | CDC PHIL / Janice Carr, Mycobacterium tuberculosis SEM | public domain
+p3b/air.jpg | hpgruesen, Pixabay photo 2560454 | Pixabay Content License
+p3b/bp.mp4 | Pixabay video 49815 by Hassas_Arts | Pixabay Content License | https://pixabay.com/videos/id-49815/
+p3b/vaccination.jpg | DFID, Community health worker gives a vaccination in Odisha state, India (8380317750), Wikimedia Commons | CC BY-SA 2.0
+p3b/f_liver.jpg | Mikael Häggström, Histology of liver tissue from a gallbladder resection, Wikimedia Commons | CC0
+p3b/f_blood.mp4 | Pixabay video 143379 by Amorn_mimi | Pixabay Content License
+p3b/f_islet.jpg | Afferent, Human pancreatic islet, Wikimedia Commons | CC BY-SA 3.0
+p3b/f_heart.mp4 | Pixabay video 17799 by ChristianZ001 (cardiomyocyte microtissue) | Pixabay Content License | https://pixabay.com/videos/id-17799/
+p3b/f_hiv.jpg | NIH, HIV H9 T-cell II, Wikimedia Commons | public domain
+p3b/f_cancer.jpg | Dr. Cecil Fox, National Cancer Institute, Cancer cells, Wikimedia Commons | public domain
+p3b/rdt.jpg | US President's Malaria Initiative, community health worker treats a child | public domain
+p3b/retina.jpg | National Eye Institute, Fundus photograph-normal retina EDA06, Wikimedia Commons | public domain

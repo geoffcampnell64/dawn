@@ -36,7 +36,7 @@ const SHOTS: Shot[] = [
   // "Tuberculosis follows in the early 2030s, with a cure that takes one or two months instead of four to six ..."
   {at: 46.7, end: 58.75, el: () => <><Still25 img="p3b/tb_sem.jpg" push={0.08} drift={[-0.014, 0.006]} />
     <Says at={50.5} big="4–6 months → 1–2 months" small="tuberculosis treatment, today → forecast" until={58.6} />
-    <Source t="Mycobacterium tuberculosis, scanning electron micrograph · NIAID" /></>},
+    <Source t="Mycobacterium tuberculosis, scanning electron micrograph · CDC PHIL (Janice Carr), public domain" /></>},
   // L77 "Ordinary care changes even more. The world is short around eleven million health workers ..."
   {at: 58.75, end: 69.7, el: () => <><Clip src="p3b/clinic.mp4" from={0} rate={0.95} push={0.03} />
     <Says at={62.5} big="11 million" small="health workers short by 2030 · WHO projection" until={68.0} />

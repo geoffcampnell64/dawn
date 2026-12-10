@@ -44,3 +44,32 @@ __ROWS__
 | P3-016+017 trials | L71 | BIO, Informa Pharma Intelligence & QLS, "Clinical Development Success Rates 2011-2020" (2021): phase II→III 28.9%; rare disease 44.6% (figure from docs/plan_P3.md, not re-verified here) | caption | 45 = forecast (dashed, ink) |
 | P3-018 brain | L73 | MNI ICBM152 2009a template (bundled with nilearn; McConnell Brain Imaging Centre) · Siletti et al., Science 2023 (cell atlas, "over 3,000 subtypes, ~3 million cells") | free with acknowledgement / caption | points coloured by region-based class mix: illustrative |
 | P3-019 implants | L73 | Willett et al. 2023, Metzger et al. 2023, Lorach et al. 2023 (Nature) as captions only | — | the CC BY Nature videos could not be fetched (nature.com and springer hosts blocked; DVIDS key rejected): shown as an illustration on the brain map instead |
+
+## P3B builder (L75-L87, motion/src/p3b/): sources used on screen
+| Shot | Line | Source | Licence | Notes |
+|---|---|---|---|---|
+| P3-021 cure | L75 | NIAID SEM, red blood cell infected with malaria parasites (assets/broll/P3/021/niaid_rbc_malaria_sem_PD.jpg) | PD | 2.5D; "610,000" from WHO World Malaria Report (2024 deaths) as a caption; the malaria forecast chart and region map are dropped (no source) |
+| P3-022 sorting | L75 | CDC, Aedes aegypti pupae (assets/broll/P3/p3b/cdc_aedes_highres_1080.webm) | PD | machine-vision overlay is illustrative; Debug: Crawford et al., Nat Biotech 2020 (caption) |
+| P3-023 region | L75 | Dunpharlain, Anopheles feeding (Commons, anopheles_feeding_dunpharlain.webm) | CC BY-SA 4.0 | replaces the dropped map |
+| gene drives | L75 | Vanaciass, Aedes aegypti embryos lined up for injection (Commons) | CC BY 4.0 | 2.5D |
+| P3-024 school | L75 | Stibej, children walking to school, Nigeria (Commons) | CC BY-SA 4.0 | 2.5D |
+| P3-025 TB | L75 | CDC PHIL, M. tuberculosis SEM, Janice Carr (assets/broll/P3/025) | PD | "4-6 → 1-2 months" caption = script forecast |
+| P3-026 clinic | L77 | Pixabay video 83596 (tomalauphi) | Pixabay CL | no DVIDS/USAID clinic footage (DVIDS key invalid); "11 million … by 2030 · WHO projection" caption |
+| P3-027-028 team | L77 | code (Minds inks); titles of real published papers (NEJM, Nature, Lancet…) | own | |
+| P3-029 3 a.m. | L77 | generated still, no people (Seedream 5.5, $0.03, reality brief logged); phone screen in code | own (paid) | no real parent-and-feverish-child night footage found |
+| P3-030-031 sensors | L77 | code; world-atlas land-110m | own / PD | labelled illustrative |
+| air | L77 | hpgruesen, air-handling units on a roof (Pixabay photo 2560454) | Pixabay CL | 2.5D |
+| L79 women | L79 | Pixabay video 49816 (Hassas_Arts), gynaecology consultation | Pixabay CL | patient is pregnant: weak fit for endometriosis; swap if a better clip is found |
+| P3-032+033 endo | L79 | WHO endometriosis fact sheet (2023); 7-10 yr delay as reported (e.g. Agarwal et al., AJOG 2019) | caption | visits illustrative; "months" = forecast |
+| P3-034 cervical | L79 | DFID, "Community health worker gives a vaccination in Odisha state, India" (Commons 8380317750) | CC BY-SA 2.0 | 2.5D; "350,000 a year · WHO 2022" caption; no Canfell forecast line drawn (kept as words, not dashed) |
+| P3-035 killers | L81 | WHO Global Health Estimates 2021 | caption | bars |
+| P3-035 BP | L81 | Pixabay video 49815 (Hassas_Arts), blood-pressure check | Pixabay CL | "1 in 5 controlled · WHO 2023"; "1 in 2" forecast |
+| P3-036 firsts | L83 | liver: Mikael Häggström, "Histology of liver tissue from a gallbladder resection" (Commons) CC0 · blood tubes: Pixabay video 143379 (Amorn_mimi) · islet: Afferent, "Human pancreatic islet" (Commons) CC BY-SA 3.0 · HIV: NIH, "HIV H9 T-cell II" (Commons) PD · cancer: Dr. Cecil Fox, NCI, "Cancer cells" (Commons) PD | as listed | years are the script's forecasts |
+| P3-037 heart | L83 | Pixabay video 17799 (ChristianZ001), beating cardiomyocyte microtissue | Pixabay CL | different clip from P3A's 17794; Commons CC BY iPSC videos (Eng et al. 2016) were rate-limited (429) |
+| P3-038 averted | L85 | data/wargame_medoid_quarterly.csv (deaths_averted_M_per_yr) | own simulation | dashed from Dec 2026; 5.5 M only at end-2040; 36.8 M cumulative |
+| P3-039 life exp. | L85 | UN WPP 2024 via Our World in Data (measured); WPP 2024 medium (on course) | CC BY 4.0 (OWID) | line chart with zoom instead of dumbbells |
+| P3-040 die young | L85 | US President's Malaria Initiative, community health worker treats a child (assets/broll/P3/p3b/chw_treats_child_pmi.jpg) | PD | 2.5D |
+| L87 ageing | L87 | Pixabay video 6096, elderly couple in a park | Pixabay CL | |
+| P3-042 mice | L87 | Macip et al. 2024 (Cellular Reprogramming), 8.9 → 18.5 weeks | caption | no paper beat: no page captured (paper beats rare) |
+| P3-043 eye | L87 | National Eye Institute, "Fundus photograph-normal retina EDA06" (Commons, 900x630) | PD | shown as the round fundus on black (too small to fill frame); trial year per script (ER-100 not re-verified) |
+| P3-041/044 | L87 | Olshansky, Carnes & Cassel, Science 1990 (cancer +2-3 yrs); +15 yrs = film's arithmetic; Gap Ruler | caption | estimates |
