@@ -5,6 +5,8 @@ import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
+import P4_WORDS from '../../../vo/P4/words.json';
+import P4_LINES from '../../../vo/P4/lines.json';
 
 export {W, H, FPS, F_MACHINE, F_NARRATOR};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -64,3 +66,17 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
     <Img src={staticFile(img)} style={{width: '100%', height: '100%', objectFit: 'cover', filter, transform: `translate(${lerp(x0, x1, u)}px, ${lerp(y0, y1, u)}px) scale(${lerp(k0, k1, u)})`, transformOrigin: origin}} />
   </AbsoluteFill>;
 };
+
+// word cues: the Part time a recorded word starts (vo/P4/words.json + lines.json). cue('L99', 'replaces') = first "replaces";
+// cue('L99', 'chips', 2) = second "chips"; cueEnd() = when it ends. Matching ignores case and punctuation. A missing word throws
+// (so a re-recorded line that dropped a cue word fails loudly instead of drifting).
+const normW = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+const cueW = (line: string, word: string, nth: number) => {
+  const ws = (P4_WORDS as Record<string, [string, number, number][]>)[line], st = P4_LINES.lines.find((l) => l.line === line)?.start;
+  if (!ws || st === undefined) throw new Error(`cue: no line ${line}`);
+  const hits = ws.filter((w) => normW(w[0]) === normW(word));
+  if (hits.length < nth) throw new Error(`cue: "${word}" #${nth} not in ${line}`);
+  return [st + hits[nth - 1][1], st + hits[nth - 1][2]];
+};
+export const cue = (line: string, word: string, nth = 1) => cueW(line, word, nth)[0];
+export const cueEnd = (line: string, word: string, nth = 1) => cueW(line, word, nth)[1];
