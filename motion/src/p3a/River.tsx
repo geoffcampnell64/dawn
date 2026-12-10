@@ -147,6 +147,21 @@ const cam = (t: number) => ({cx: camX(t), cy: camY(t), z: Math.exp(camZ(t))});
 const FLOW: number[] = [0];
 for (let f = 1; f < 2400; f++) FLOW.push(FLOW[f - 1] + 55 / cam(A - 1 + f / FPS).z / FPS);
 const flowAt = (t: number) => { const f = cl((t - (A - 1)) * FPS, 0, 2398), i = Math.floor(f); return FLOW[i] + (FLOW[i + 1] - FLOW[i]) * (f - i); };
+// v06 (docs/p3_intro_fix.md): the river draws itself from "mathematics" on, not before. A sweep year runs from 1735 (Goldbach
+// springs at once) and eases, over 3 s, onto a front that stays just past the camera's right edge (running max, so it never
+// goes back), so every thread visibly flows in from its spring as the narrator says "mathematics … checked without a
+// laboratory", and the rest of the river is complete before the camera ever sees it.
+const T_MATH = w('mathematics,'), SW0 = 1735, SW_RAMP = 3.0;
+const SWR: number[] = [];
+for (let f = 0, m = -Infinity; f < 2400; f++) {
+  const tt = T_MATH + f / FPS, c = cam(tt), right = T0 + ((c.cx + 960 / c.z - XL) * (TE - T0)) / (XR - XL) + 25;
+  m = Math.max(m, right); SWR.push(m);
+}
+export const sweepYear = (t: number) => {
+  if (t < T_MATH) return -Infinity;
+  const f = Math.min(2399, Math.floor((t - T_MATH) * FPS)), front = Math.max(SW0, SWR[f]);
+  return Math.min(TE + 1, SW0 + (front - SW0) * sm((t - T_MATH) / SW_RAMP));
+};
 
 const at = (th: Th, s: number): [number, number, number] => {                       // point + heading at arc length s
   let lo = 0, hi = th.cum.length - 1;
@@ -228,18 +243,24 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     });
   }
 
-  // ---- the river of named, dated problems
+  // ---- the river of named, dated problems (drawn up to the sweep front from "mathematics" on)
+  const swY = sweepYear(t), swX = swY > TE ? Infinity : X(swY);
   RIVER.forEach((th, i) => {
+    if (th.pts[0][0] > swX) return;
     const hero = th === RH ? 1 - 0.35 * rp(t, B, B + 2) : 0;
     const o = dimOf(th.rank) * (0.5 + 0.4 * hero + 0.1 * Number(th.rank <= 10));
     ctx.strokeStyle = rgba(PAPER, o); ctx.lineWidth = (th.rank <= 10 ? 1.5 : 1.0) * wl + 0.8 * hero;
-    ctx.beginPath(); th.pts.forEach((p, k) => (k ? ctx.lineTo(SX(p[0]), SY(p[1])) : ctx.moveTo(SX(p[0]), SY(p[1])))); ctx.stroke();
+    ctx.beginPath(); let hx = 0, hy = 0;
+    for (let k = 0; k < th.pts.length; k++) { const p = th.pts[k]; if (p[0] > swX) break; hx = SX(p[0]); hy = SY(p[1]); if (k) ctx.lineTo(hx, hy); else ctx.moveTo(hx, hy); }
+    ctx.stroke();
+    if (swX < th.end[0]) { ctx.fillStyle = rgba('#FFFFFF', 0.95); ctx.beginPath(); ctx.arc(hx, hy, 2.4 * wl, 0, 6.283); ctx.fill(); }   // the drawing head
     // flowing particles: a sparse layer always, a dense one when close
     const dense = rp(z, 2.6, 4);
     for (const [sp, oo, ln] of [[110, 0.9, 7], [26, 0.55 * dense, 4]] as [number, number, number][]) {
       if (oo <= 0) continue;
       for (let s = (flow + hash(i * 3 + sp) * sp) % sp; s < th.len; s += sp) {
         const [x, y, a] = at(th, s), X0 = SX(x), Y0 = SY(y);
+        if (x > swX) break;
         if (X0 < -20 || X0 > 1940 || Y0 < -20 || Y0 > 1100) continue;
         ctx.strokeStyle = rgba(PAPER, oo * o * 1.4); ctx.lineWidth = 1.6 * wl;
         ctx.beginPath(); ctx.moveTo(X0 - Math.cos(a) * ln, Y0 - Math.sin(a) * ln); ctx.lineTo(X0, Y0); ctx.stroke();
@@ -286,9 +307,10 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     text(ctx, s, SX(x) - 2, SY(y) + 62, TY.body, PAPER, o, {w: 500});
     if (sub) text(ctx, sub, SX(x) - 2, SY(y) + 102, TY.body, PAPER, o * subOn, {mono: true});
   };
-  const mathOn = rp(t, w('mathematics,'), w('mathematics,') + 0.7);
-  spring(RIVER[0], 'Goldbach', mathOn, '1742', 1);
-  if (RIVER[1].name.startsWith('Waring')) spring(RIVER[1], "Waring's problem", mathOn, '1770', 1);
+  // each spring is named as the sweep passes it (Goldbach on "mathematics", Waring's problem about "proof")
+  const springOn = (th: Th) => cl((swY - th.year! - 1) / 9);
+  spring(RIVER[0], 'Goldbach', springOn(RIVER[0]), String(RIVER[0].year), 1);
+  if (RIVER[1].name.startsWith('Waring')) spring(RIVER[1], "Waring's problem", springOn(RIVER[1]), String(RIVER[1].year), 1);
   spring(RH, 'Riemann hypothesis', rp(t, w('Riemann'), w('Riemann') + 0.5) * (1 - rp(t, w('The', 1) - 0.04, w('The', 1) + 0.56)), 'posed 1859', rp(t, w('eighteen'), w('eighteen') + 0.5));
   {
     const o = close * (1 - rp(t, w('The', 1) - 0.14, w('The', 1) + 0.46));
