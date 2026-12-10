@@ -64,13 +64,14 @@ export const Doubling: React.FC<{at: number}> = ({at}) => {
 // ======================= P5-008 · robots added each year (simulation, dashed outlines) =======================
 // ../data/labour.json (= data/wargame_labour_by_year.csv, wargame v5 Pact run 4316) robot_fleet_millions, the fleet at 1 Jan of each year.
 // Added during year Y = fleet(1 Jan Y+1) - fleet(1 Jan Y): 1.0 (2031) … 476 (2038). All types: the model has no humanoid-only series.
-// v5 note: L107 says "about a hundred million by 2038"; v5 adds ~100 M a year in 2036 and 476 M in 2038 (v4: 101 M). Flagged for Geoff.
+// L107 (v6 take): "about a million a year in 2031. By 2038 it reaches nearly five hundred million a year." = v5's 1.0 and 476 M.
 const FLEET: Record<number, number> = Object.fromEntries((labour as {year: number; robot_fleet_millions: number}[]).map((r) => [r.year, r.robot_fleet_millions]));
 export const Robots: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const YRS = [2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038], V = YRS.map((y) => +(FLEET[y + 1] - FLEET[y]).toFixed(1));
-  const t31 = cue('L107', 'million'), t38a = cue('L107', 'to', 1), t38 = cue('L107', 'thirty-eight');
-  const land = YRS.map((_, k) => (k === 0 ? t31 : lerp(t38a + 0.1, t38 - 0.1, (k - 1) / 6)));
+  // 2031 lands on "a million"; 2032-2038 climb across "By 2038 it reaches", the 2038 bar on "reaches"; its label on "nearly"
+  const t31 = cue('L107', 'million'), t38a = cue('L107', 'by', 3), t38 = cue('L107', 'reaches'), tNear = cue('L107', 'nearly');
+  const land = YRS.map((_, k) => (k === 0 ? t31 : lerp(t38a, t38, (k - 1) / 6)));
   const P = {l: 300, r: 1480, t: 250, b: 860};
   const max = zoom(s, [[0, 0, 2], [land[3] - 0.1, land[7] + 0.4, Math.max(...V) * 1.15]]);
   const yp = (v: number) => P.b - (Math.min(v, max * 1.02) / max) * (P.b - P.t), bw = (P.r - P.l) / YRS.length;
@@ -92,7 +93,7 @@ export const Robots: React.FC<{at: number}> = ({at}) => {
         return <rect key={y} x={x0} y={top} width={w} height={P.b - top} fill="rgba(212,240,0,0.08)" stroke={INKS[1]} strokeWidth={2} strokeDasharray="9 6" />; })}
       <g opacity={fade(s, land[0] + 0.2, land[0] + 0.6) * (1 - fade(s, land[3], land[3] + 0.3))}><T x={P.l + bw * 0.5} y={yp(V[0]) - 18} t={`about ${Math.round(V[0])} million`} size={30} anchor="middle" /></g>
       <g opacity={fade(s, land[0] + 0.6, land[0] + 0.9)}><T x={P.l + bw * 0.5} y={P.b + 76} t={`${V[0].toFixed(1)} M`} size={20} c={WHITE} anchor="middle" mono /></g>
-      <g opacity={fade(s, land[7] + 0.3, land[7] + 0.7)}><T x={P.l + bw * 7.5} y={yp(V[7]) - 18} t={`about ${Math.round(V[7] / 10) * 10} million`} size={34} anchor="middle" />
+      <g opacity={fade(s, tNear, tNear + 0.4)}><T x={P.l + bw * 7.5} y={yp(V[7]) - 18} t={`nearly ${Math.ceil(V[7] / 100) * 100} million a year`} size={34} anchor="middle" />
         <T x={P.r + 30} y={yp(V[7]) + 60} t="robots added" size={22} c={MIST} mono /><T x={P.r + 30} y={yp(V[7]) + 88} t="in 2038" size={22} c={MIST} mono /></g>
     </Svg>
     <Head t="Robots added each year" sub="millions · simulation (all dashed: every year here is after Dec 2026)" o={fade(s, at + 0.1, at + 0.6)} />

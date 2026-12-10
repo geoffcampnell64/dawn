@@ -45,15 +45,15 @@ const Die: React.FC<{c: Cam; z: number; s: number; placeAt: number; i: number; l
 export const Chips: React.FC = () => {
   const s = useT();
   // camera: top view -> isometric stack -> pull back to a board -> push in to one photonic processor
-  const tilt = smooth((s - 191.76) / 1.6);
-  const back = smooth((s - 197.94) / 1.8), push = smooth((s - 206.07) / 1.4);
+  const tilt = smooth((s - 193.2) / 1.6);
+  const back = smooth((s - 199.38) / 1.8), push = smooth((s - 207.51) / 1.4);
   const k = lerp(lerp(1.55, 1.25, tilt), 0.42, back);
   const c: Cam = {t: tilt, k, ox: W / 2 + lerp(0, -260, back), oy: lerp(lerp(560, 640, tilt), 470, back)};
-  const layers = 4, gap = 46, stackN = Math.min(layers, 1 + Math.floor(Math.max(0, s - 192.56) / 0.45));
-  const cool = fade(s, 194.46, 194.96);
-  const dist = fade(s, 195.96, 196.41) * (1 - back);
+  const layers = 4, gap = 46, stackN = Math.min(layers, 1 + Math.floor(Math.max(0, s - 194.0) / 0.45));
+  const cool = fade(s, 195.9, 196.4);
+  const dist = fade(s, 197.4, 197.85) * (1 - back);
   // board: four stacks, links copper -> light
-  const swap = smooth((s - 199.02) / 1.2), photo = push;
+  const swap = smooth((s - 200.46) / 1.2), photo = push;
   const stacks: [number, number][] = [[0, 0], [1, 0], [0, 1], [1, 1]];
   const off = 900;
   const view = (x: number, y: number, z: number, si: number) => { const [sx, sy] = stacks[si]; return P(c, x + sx * off, y + sy * off, z); };
@@ -76,12 +76,12 @@ export const Chips: React.FC = () => {
         </g>; })}
       {/* the stack itself (stack 0) */}
       {Array.from({length: stackN}, (_, L) => {
-        const z = L * gap, rise = L === 0 ? 1 : snap((s - (192.56 + L * 0.45)) / 0.4), zz = lerp(z + 120, z, rise) * tilt;
+        const z = L * gap, rise = L === 0 ? 1 : snap((s - (194.0 + L * 0.45)) / 0.4), zz = lerp(z + 120, z, rise) * tilt;
         return <g key={L} opacity={L === 0 ? 1 : rise}>
           {L > 0 && cool > 0 && <g opacity={cool}>{Array.from({length: 6}, (_, ch) => {
             const y = 40 + ch * 64, zc = zz - gap / 2, [x0, y0] = view(0, y, zc, 0), [x1, y1] = view(400, y, zc, 0);
             return <line key={ch} x1={x0} y1={y0} x2={x1} y2={y1} stroke={COOL} strokeWidth={2.5} strokeDasharray="14 10" strokeDashoffset={-s * 60} />; })}</g>}
-          <Die c={{...c, ox: c.ox, oy: c.oy}} z={zz} s={s} placeAt={L === 0 ? 190.11 : -1} i={L} lit={L === stackN - 1 ? 1 : 0.4} />
+          <Die c={{...c, ox: c.ox, oy: c.oy}} z={zz} s={s} placeAt={L === 0 ? 191.55 : -1} i={L} lit={L === stackN - 1 ? 1 : 0.4} />
         </g>; })}
       {/* millimetres vs centimetres */}
       <g opacity={dist}>
@@ -92,14 +92,14 @@ export const Chips: React.FC = () => {
           <line x1={ax - 30} y1={ay + 40} x2={ax - 330} y2={ay + 40} stroke={COPPER} strokeWidth={2} strokeDasharray="6 5" />
           <Tag x={ax - 340} y={ay + 80} t="across a board: centimetres" size={28} /></g>; })()}
       </g>
-      <g opacity={fade(s, 190.16, 190.56) * (1 - tilt)}><Tag x={W - 110} y={200} t="blocks placed by AI" size={28} anchor="end" /></g>
+      <g opacity={fade(s, 191.6, 192.0) * (1 - tilt)}><Tag x={W - 110} y={200} t="blocks placed by AI" size={28} anchor="end" /></g>
       <g opacity={cool * (1 - back)}><Tag x={W - 110} y={250} t="coolant runs between the layers" size={26} anchor="end" c={COOL} /></g>
-      <g opacity={fade(s, 199.36, 199.82)}><Tag x={W - 110} y={250} t={swap > 0.5 ? 'links between chips: light' : 'links between chips: copper'} size={28} anchor="end" />
+      <g opacity={fade(s, 200.8, 201.26)}><Tag x={W - 110} y={250} t={swap > 0.5 ? 'links between chips: light' : 'links between chips: copper'} size={28} anchor="end" />
         <Tag x={W - 110} y={284} t="copper sheds heat · light wastes far less" size={20} anchor="end" c={K.mist} mono /></g>
     </Svg></AbsoluteFill>
     {photo > 0 && <Photonic s={s} o={photo} />}
-    <Title t={s < 198.49 ? 'Chips, stacked' : s < 206.74 ? 'Between chips' : 'Arithmetic with light'} sub="illustrative" />
-    <Svg><Src t={s < 206.37 ? 'AI-assisted chip placement: Mirhoseini et al., Nature 2021 (method debated) · 3D stacking with in-layer cooling and co-packaged optics: industry roadmaps · drawing illustrative'
+    <Title t={s < 199.93 ? 'Chips, stacked' : s < 208.18 ? 'Between chips' : 'Arithmetic with light'} sub="illustrative" />
+    <Svg><Src t={s < 207.81 ? 'AI-assisted chip placement: Mirhoseini et al., Nature 2021 (method debated) · 3D stacking with in-layer cooling and co-packaged optics: industry roadmaps · drawing illustrative'
       : 'Photonic processor running AI models: Ahmed et al. (Lightmatter), Nature 2025 · mesh of interferometers drawn illustratively'} /></Svg>
   </AbsoluteFill>;
 };
@@ -117,7 +117,7 @@ const Photonic: React.FC<{s: number; o: number}> = ({s, o}) => {
     els.push(<rect key={`h${cI}_${i}`} x={cx - 8} y={(a + b) / 2 - 8} width={16} height={16} fill="none" stroke={INKS[1 + ((cI + i) % 6)]} strokeWidth={1.5} />);
   }
   // pulses: each input carries a value (brightness); as it passes columns it mixes with its neighbour (illustrative)
-  const ph = (s - 206.8) * 0.55;
+  const ph = (s - 208.24) * 0.55;
   for (let i = 0; i < N; i++) for (let p = 0; p < 3; p++) {
     const u = ((ph + p / 3 + i * 0.02) % 1 + 1) % 1, x = lerp(x0 - 140, x1 + 140, u), col = Math.floor((x - x0) / cw);
     const j = col >= 0 && col < cols ? (col % 2 === i % 2 ? Math.min(N - 1, i + 1) : Math.max(0, i - 1)) : i;
@@ -134,12 +134,12 @@ const Photonic: React.FC<{s: number; o: number}> = ({s, o}) => {
 // ---------------- reversible computing ----------------
 export const Reversible: React.FC = () => {
   const s = useT();
-  const rev = smooth((s - 220.62) / 0.8);                                // the second half of the frame: the reversible chip
-  const back = s >= 222.74;                                              // "run backwards"
+  const rev = smooth((s - 222.06) / 0.8);                                // the second half of the frame: the reversible chip
+  const back = s >= 224.18;                                              // "run backwards"
   const N = 10, y0 = 420, y1 = 760, l = 240, r = W - 240, gw = (r - l) / N;
   const els: React.ReactNode[] = [];
   // top row: an ordinary chip. Bits run left to right; at each gate a bit is erased and leaves as heat
-  const tF = (s - 217.0) * 1.3;
+  const tF = (s - 218.44) * 1.3;
   for (let g = 0; g < N; g++) {
     const x = l + (g + 0.5) * gw;
     els.push(<rect key={'a' + g} x={x - 26} y={y0 - 26} width={52} height={52} fill="none" stroke={STEEL} strokeWidth={1.5} />);
@@ -147,7 +147,7 @@ export const Reversible: React.FC = () => {
     // heat from the ordinary gate: a stream of ember motes rising
     for (let m = 0; m < 4; m++) {
       const u = ((tF + hash(g, m)) % 1 + 1) % 1;
-      if (s < 217.21) continue;
+      if (s < 218.65) continue;
       els.push(<circle key={`h${g}_${m}`} cx={x + (hash(g * 3, m) - 0.5) * 30} cy={y0 - 40 - u * 120} r={4} fill={EMB.ember} opacity={(1 - u) * 0.9} />);
     }
   }
@@ -155,8 +155,8 @@ export const Reversible: React.FC = () => {
   els.push(<line key="lb" x1={l - 40} x2={r + 40} y1={y1} y2={y1} stroke={STEEL_D} strokeWidth={1} opacity={rev} />);
   // bits on the ordinary chip
   for (let b = 0; b < 6; b++) { const u = ((tF * 0.35 + b / 6) % 1); els.push(<rect key={'ba' + b} x={lerp(l - 40, r + 40, u) - 6} y={y0 - 6} width={12} height={12} fill={INKS[1 + (b % 6)]} />); }
-  // reversible chip: a computation runs forward (220.94-222.74), then backwards (222.74-224.94); energy (cool) is handed back
-  const fw = Math.max(0, Math.min(1, (s - 220.94) / 1.8)), bw = back ? Math.max(0, Math.min(1, (s - 222.74) / 2.3)) : 0, pos = fw - bw;
+  // reversible chip: a computation runs forward (222.38-224.18), then backwards (224.18-226.38); energy (cool) is handed back
+  const fw = Math.max(0, Math.min(1, (s - 222.38) / 1.8)), bw = back ? Math.max(0, Math.min(1, (s - 224.18) / 2.3)) : 0, pos = fw - bw;
   if (rev > 0) for (let b = 0; b < 6; b++) {
     const u = Math.max(0, Math.min(1, pos * 1.2 - b * 0.04));
     els.push(<rect key={'bb' + b} x={lerp(l - 40, r + 40, u) - 6} y={y1 - 6 + (b - 2.5) * 16} width={12} height={12} fill={INKS[1 + (b % 6)]} opacity={rev} />);
@@ -166,7 +166,7 @@ export const Reversible: React.FC = () => {
     const x = l + (g + 0.5) * gw, gx = (x - l) / (r - l), borrowed = pos > gx ? 1 : 0;
     els.push(<rect key={'e' + g} x={x - 5} y={y1 - 70 - 30 * borrowed} width={10} height={10 + 30 * borrowed} fill={COOL} opacity={rev * (0.25 + 0.75 * borrowed)} />);
   }
-  const recov = fade(s, 223.45, 224.16);
+  const recov = fade(s, 224.89, 225.6);
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     {els}
     <Tag x={l - 40} y={y0 - 190} t="today's chips: every erased bit leaves as heat" size={30} />

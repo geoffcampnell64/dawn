@@ -6,12 +6,12 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import {Caption, Clip, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, u01, useT} from './kit';
 
-// ---------- P7-003 "Gas plants built for the race keep running ... the climate share of computing never gets paid for" ----------
+// ---------- P7-003 "Natural gas power plants built for the race keep running ... the climate share of computing never gets paid for" ----------
 export const Gas: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const gas = cue('L135', 'Gas'), climate = cue('L135', 'climate');
+  const gas = cue('L135', 'Natural'), climate = cue('L135', 'climate');
   return <AbsoluteFill><Still25 src="p7/gas.jpg" push={0.07} drift={[0.025, 0.004]} aspect={4 / 3} /><Shade />
-    <Label t="gas plants built for the race keep running" o={fade(t, gas, gas + 0.5) * (1 - fade(t, climate - 0.4, climate))} size={36} />
+    <Label t="natural gas power plants built for the race keep running" o={fade(t, gas, gas + 0.5) * (1 - fade(t, climate - 0.4, climate))} size={36} />
     <Label t="the climate share of computing, never paid" o={fade(t, climate, climate + 0.5)} size={36} />
     <Caption t="A natural-gas combined-cycle power plant (Wikimedia Commons, 'A view from a natural gas combined cycle power plant', CC BY-SA 4.0)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
