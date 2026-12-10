@@ -179,7 +179,7 @@ export const Grind: React.FC<{at: number}> = ({at}) => {
   const ex = lvl === 0 ? 0 : snap(u01(s, steps[lvl - 1], steps[lvl - 1] + 0.22));
   const flour = smooth(u01(s, C.flour - 0.35, C.flourE));
   const area = flour > 0 ? lerp(6 * 16, 300000, Math.pow(flour, 3)) : 6 * n;
-  const L = 380, push = 1 + 0.06 * u01(s, at, at + 8);
+  const L = 330, push = 1 + 0.06 * u01(s, at, at + 8);
   const canvas = useCanvas((ctx) => {
     ctx.translate(W * 0.58, H * 0.56); ctx.scale(push, push);
     const c30 = Math.cos(Math.PI / 6), s30 = 0.5;
@@ -192,7 +192,7 @@ export const Grind: React.FC<{at: number}> = ({at}) => {
       const y = ((s * sp / 1000 + ph) % 1) * 1100 - 750; ctx.globalAlpha = 0.25 * rainO; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 - 6, y + 34); ctx.stroke(); }
     ctx.globalAlpha = 1;
     if (flour < 0.6) {
-      const m = n, d = L / m, g = lvl === 0 ? 0 : ex * d * 0.38;
+      const m = n, d = L / m, g = lvl === 0 ? 0 : ex * d * Math.min(0.38, 1.6 / m);
       const span = m * d + (m - 1) * g, o = -span / 2;
       const cells: [number, number, number][] = [];
       for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) for (let k = 0; k < m; k++) cells.push([i, j, k]);

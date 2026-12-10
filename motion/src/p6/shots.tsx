@@ -6,7 +6,7 @@ import {Card, CARD_END} from './Card';
 import {Emissions, Ppm, Temp} from './Charts';
 import {Heat} from './Heat';
 import {Grind, PactCooling, Ruler2290, Termination} from './Code';
-import {Basalt, City, Coast, Delta, Er2, Forest, Limb, Mine, Ocean, Pinatubo, Rain, Spread, Street, Veil, Coral} from './Footage';
+import {Basalt, City, Coast, Delta, Er2, Forest, Limb, Mine, Ocean, Pinatubo, Rain, Spread, Street, Veil, Coral, Dac} from './Footage';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const Todo = (label: string): React.FC => () => <AbsoluteFill style={{background: '#000', color: '#777', fontFamily: F_MACHINE, fontSize: 30, alignItems: 'center', justifyContent: 'center'}}>{label}</AbsoluteFill>;
@@ -31,7 +31,7 @@ export const SHOTS: Shot[] = [
   {id: 'P6-016 termination (illustrative)', a: 125.45, b: 150.9, C: at(125.45, Termination)},
   {id: 'P6-017 Pact', a: 150.9, b: 157.1, C: at(150.9, PactCooling)},
   {id: 'P6-018 removal', a: 157.1, b: 167.55, C: () => <Emissions stage="removal" at={157.1} />},
-  {id: 'P6-019 fans', a: 167.55, b: 171.05, C: Todo('P6-019')},
+  {id: 'P6-019 fans', a: 167.55, b: 171.05, C: at(167.55, Dac)},
   {id: 'P6-020a basalt', a: 171.05, b: 176.05, C: at(171.05, Basalt)},
   {id: 'P6-020b rain', a: 176.05, b: 183.4, C: at(176.05, Rain)},
   {id: 'P6-021 river to sea', a: 183.4, b: 189.4, C: at(183.4, Delta)},

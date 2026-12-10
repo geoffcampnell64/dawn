@@ -224,6 +224,6 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(1988) + 16} y={yp(350) + 16} t="350 · 1988" size={30} o={fade(s, C.late, C.eighties)} />
     <Lab x={xp(2041.3) + 22} y={yp(400) - 20} t="far harder" size={28} o={fade(s, C.far, C.harder)} />
     <Lab x={P.l + 14} y={yp(280) - 40} t="280 · pre-industrial" size={20} mono c={MIST} o={fade(s, at + 0.4, at + 0.9)} />
-    <Caption t="NOAA GML Mauna Loa annual means, 1959-2025 · dashed: this film's simulation (typical good run, not a forecast) · axis from the pre-industrial 280 ppm · linear" o={fade(s, at, at + 0.4)} />
+    <Caption t="NOAA GML Mauna Loa annual means, 1959-2025 · dashed: this film's simulation (typical good run, not a forecast) · axis starts at pre-industrial 280 ppm" o={fade(s, at, at + 0.4)} />
   </AbsoluteFill>;
 };

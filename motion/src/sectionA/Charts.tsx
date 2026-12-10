@@ -151,57 +151,93 @@ export const ChartMetr: React.FC = () => {
   </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
 };
 
-// ---- A13 (L9 14.24 s ->): Anthropic's R&D staff time, Feb vs Aug 2026, on a 0-100% axis labelled as a SHARE of R&D staff time
-// (the only denominator Anthropic published). Ink top = time on tasks Claude leads (people supervising); ember base = tasks people
-// lead or share. Shares sum to 100% in each month, so a separate headcount readout beside them ("the team also grew", ≈3,800 ->
-// ≈5,300, company-wide) keeps the chart from implying people did less: the same shares sit on a bigger team. Feb grows from
-// frame 0; Aug's people part on "Claude, now leads" (1.5 s), its ink part lands on "quarter" (2.9 s); the headcount readout builds
-// on "its research work" (3.6-4.4 s) and holds to the end; Feb's "under 1%" on "almost none" (5.1 s).
-const PCT_PX = 5.6, BASE = 880, BW = 230, TOP = BASE - 100 * PCT_PX;
-const BARS = [{x: 470, claude: 0.008, date: 'Feb 2026', tE: [-0.15, 0.85], tI: [0.75, 1.0]}, {x: 900, claude: 0.26, date: 'Aug 2026', tE: [1.5, 2.25], tI: [2.2, 2.95]}];
+// ---- A13 (L9 14.24 s ->, 7.84 s): Claude's share of the work inside Anthropic, as a trend on a LINEAR time axis (Jan 2025 ->
+// Jan 2027, Dec 2026 "today" marker). Two different measures, never joined into one line (docs/sources_A13.md):
+//  * LEAD (the narrated measure, white squares + white line, ink web beneath it = machine work): Anthropic R&D Automation Index,
+//    share of R&D staff time on tasks Claude leads with people supervising. Published points only: Feb 2026 under 1%, Aug 2026 26%.
+//    Anthropic's own chart is reported to be a monthly series; add any month read from it to LEAD and the line follows.
+//  * CODE (context, mist hollow circles, thin line only between points of the same measure): share of code merged into
+//    Anthropic's codebase written by Claude: Feb 2025 "low single digits" (drawn as a 1-4% range), May 2026 ">80%"; Nov 2026
+//    ">90% of changes merged into the core codebase" is a different count, so it is its own unjoined diamond.
+// Word timing (L9, shot starts at 14.24 s): code context draws under "Anthropic says its AI" (0.25-1.2 s); the Feb 2026 lead
+// point on "Claude," (1.38); the lead line grows on "now leads about a quarter", landing 26% on "quarter" (2.95) and held; the
+// headcount readout (ember, human work) on "its research work" (3.55-4.4); "under 1%" on "almost none" (5.05); the Jan 2026
+// tick lights on "start of 2026" (6.12).
+const SHOW_CODE = true;
+const PCT_PX = 5.6, BASE = 880, TOP = BASE - 100 * PCT_PX, PL = 250, PR = 1240, TX0 = 2025, TX1 = 2027;
+const tx = (y: number) => PL + ((y - TX0) / (TX1 - TX0)) * (PR - PL), py = (v: number) => BASE - v * PCT_PX;
+const mo = (y: number, m: number) => y + (m - 0.5) / 12;                               // mid-month
+const LEAD = [{x: mo(2026, 2), v: 0.5, t: 1.38}, {x: mo(2026, 8), v: 26, t: 2.95}];   // Feb "under 1%" drawn at 0.5%
+const LEAD_GROW = [2.1, 2.95];
+const CODE = {range: {x: mo(2025, 2), lo: 1, hi: 4, t: 0.25}, may: {x: mo(2026, 5), v: 80, t: 0.9}, nov: {x: mo(2026, 11), v: 90, t: 1.15}};
+const TODAY_X = 2026 + 11 / 12 + 9 / 365;
 const HC_PX = 0.04, HC_BW = 92, HC_X = [1500, 1660], HC_T = [3.55, 4.4];
 const HEAD = [{n: 3800, date: 'early 2026'}, {n: 5300, date: 'Sep 2026'}];
 export const ChartShare: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS;
-  const web = useMemo(() => makeWeb(450, TOP - 10, 700, 26 * PCT_PX + 20, 77, 3.2), []);
-  const geo = BARS.map((b) => { const gE = snap((s - b.tE[0]) / (b.tE[1] - b.tE[0])), gI = snap((s - b.tI[0]) / (b.tI[1] - b.tI[0]));
-    const hE = 100 * (1 - b.claude) * PCT_PX * gE, hI = Math.max(gI > 0 ? 2.5 : 0, 100 * b.claude * PCT_PX * gI);
-    return {...b, gE, gI, hE, hI, yE: BASE - hE, yI: BASE - hE - hI}; });
-  const hc = HEAD.map((h, i) => { const g = snap((s - HC_T[0] - i * 0.35) / (HC_T[1] - HC_T[0] - 0.35)); return {...h, x: HC_X[i], g, hh: h.n * HC_PX * g}; });
+  const [F, A] = LEAD;
+  const web = useMemo(() => makeWeb(tx(F.x) - 10, py(A.v) - 14, tx(A.x) - tx(F.x) + 24, A.v * PCT_PX + 24, 77, 4.2), []); // eslint-disable-line
+  // the lead line's head: from Feb toward Aug, eased, landing on "quarter"
+  const g = snap((s - LEAD_GROW[0]) / (LEAD_GROW[1] - LEAD_GROW[0]));
+  const headX = F.x + (A.x - F.x) * g, headV = F.v + (A.v - F.v) * g;
+  const lead = [...LEAD.filter((p) => p.x < headX), {x: headX, v: headV}];          // real points passed + the head
+  const hc = HEAD.map((h, i) => { const k = snap((s - HC_T[0] - i * 0.35) / (HC_T[1] - HC_T[0] - 0.35)); return {...h, x: HC_X[i], hh: h.n * HC_PX * k}; });
   const canvas = useCanvas((ctx) => {
-    for (const g of geo) drawEmber(ctx, g.x, g.yE, BW, g.hE);
     for (const h of hc) drawEmber(ctx, h.x, BASE - h.hh, HC_BW, h.hh);
-    const ink = geo.filter((g) => g.hI > 0).map((g) => [g.x, g.yI, BW, g.hI] as [number, number, number, number]);
-    if (!ink.length) return;
-    ctx.save(); clipRects(ctx, ink); ctx.fillStyle = '#000'; ink.forEach(([a, b, w, h]) => ctx.fillRect(a, b, w, h));
-    drawWeb(ctx, web, (x, y) => ink.some(([a, b, w, h]) => x >= a - 6 && x <= a + w + 6 && y >= b - 6 && y <= b + h + 6), s, 5); ctx.restore();
+    if (g <= 0) return;
+    const poly = () => { ctx.beginPath(); ctx.moveTo(tx(F.x), BASE); for (const p of lead) ctx.lineTo(tx(p.x), py(p.v)); ctx.lineTo(tx(headX), BASE); ctx.closePath(); };
+    ctx.save(); poly(); ctx.clip(); ctx.fillStyle = '#000'; ctx.fillRect(PL, TOP, PR - PL, BASE - TOP);
+    drawWeb(ctx, web, (x) => x >= tx(F.x) - 6 && x <= tx(headX) + 6, s, 5); ctx.restore();
   }, frame);
-  const [F, A] = geo, aug = A;
   const lab = (t0: number) => c01((s - t0) / 0.25);
+  const pop = (t0: number) => c01((s - t0) / 0.12);
+  const cr = CODE.range, cm = CODE.may, cn = CODE.nov;
+  const codeLine = c01((s - cr.t - 0.05) / (cm.t - cr.t - 0.05));                    // Feb 2025 -> May 2026, same measure
+  const cx = cr.x + (cm.x - cr.x) * snap(codeLine), cv = (cr.lo + cr.hi) / 2 + (cm.v - (cr.lo + cr.hi) / 2) * snap(codeLine);
+  const jan26 = lab(6.12);
+  const ticks: [number, string][] = [[2025, 'Jan 2025'], [2025.5, 'Jul 2025'], [2026, 'Jan 2026'], [2026.5, 'Jul 2026'], [2027, 'Jan 2027']];
+  const hollow = (x: number, y: number, r = 7) => <circle cx={x} cy={y} r={r} fill="#000" stroke={K.mist} strokeWidth={2} />;
   return <AbsoluteFill style={{background: '#000'}}>{canvas}<Svg>
-    <line x1={360} x2={1200} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} />
-    {[25, 50, 75, 100].map((v) => <g key={v}><line x1={360} x2={1200} y1={BASE - v * PCT_PX} y2={BASE - v * PCT_PX} stroke={K.line} strokeOpacity={0.35} strokeDasharray="2 6" />
-      <Tag x={345} y={BASE - v * PCT_PX + 7} t={`${v}%`} size={20} c={K.mist} mono anchor="end" /></g>)}
-    <Tag x={345} y={BASE + 7} t="0" size={20} c={K.mist} mono anchor="end" />
-    <g transform={`translate(262 ${(BASE + TOP) / 2}) rotate(-90)`}><Tag x={0} y={0} t="share of Anthropic's R&D staff time" size={20} c={K.mist} mono anchor="middle" /></g>
-    {geo.map((g) => g.hI > 0 && <rect key={g.date} x={g.x} y={g.yI} width={BW} height={g.hI} fill="none" stroke={K.white} strokeOpacity={0.5} strokeWidth={1} />)}
-    {geo.map((g, i) => <g key={g.date} opacity={lab(i ? 2.25 : 0.85)}><Tag x={g.x + BW / 2} y={BASE + 42} t={g.date} size={24} c={K.mist} mono anchor="middle" /></g>)}
-    <g opacity={lab(2.95)}><line x1={aug.x + BW + 8} x2={aug.x + BW + 28} y1={aug.yI + aug.hI / 2} y2={aug.yI + aug.hI / 2} stroke={K.white} strokeOpacity={0.6} />
-      <Tag x={aug.x + BW + 36} y={aug.yI + aug.hI / 2 - 4} t="26%: Claude leads" size={28} />
-      <Tag x={aug.x + BW + 36} y={aug.yI + aug.hI / 2 + 26} t="people supervising" size={20} c={K.mist} mono /></g>
-    <g opacity={lab(3.4)}><Tag x={aug.x + BW + 36} y={aug.yE + aug.hE / 2 + 8} t="74%: people lead" size={28} />
-      <Tag x={aug.x + BW + 36} y={aug.yE + aug.hE / 2 + 38} t="or share with Claude" size={20} c={K.mist} mono /></g>
-    <g opacity={lab(5.05)}><polyline points={`${F.x + BW / 2},${F.yI - 6} ${F.x + BW / 2},${F.yI - 30}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
-      <Tag x={F.x + BW / 2} y={F.yI - 40} t="under 1%: Claude leads" size={28} anchor="middle" /></g>
+    <line x1={PL} x2={PR} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} />
+    <line x1={PL} x2={PL} y1={TOP - 20} y2={BASE} stroke={K.line} strokeWidth={1} />
+    {[25, 50, 75, 100].map((v) => <g key={v}><line x1={PL} x2={PR} y1={py(v)} y2={py(v)} stroke={K.line} strokeOpacity={0.35} strokeDasharray="2 6" />
+      <Tag x={PL - 15} y={py(v) + 7} t={`${v}%`} size={20} c={K.mist} mono anchor="end" /></g>)}
+    <Tag x={PL - 15} y={BASE + 7} t="0" size={20} c={K.mist} mono anchor="end" />
+    {ticks.map(([y, t]) => { const hi = y === 2026 ? jan26 : 0; return <g key={t}>
+      <line x1={tx(y)} x2={tx(y)} y1={BASE} y2={BASE + 10} stroke={hi ? K.white : K.mist} strokeOpacity={0.6 + 0.4 * hi} strokeWidth={1 + hi} />
+      <Tag x={tx(y)} y={BASE + 40} t={t} size={20 + 4 * hi} c={hi > 0.5 ? K.white : K.mist} mono anchor="middle" /></g>; })}
+    <g>{/* today: nothing to the right is measured */}
+      <line x1={tx(TODAY_X)} x2={tx(TODAY_X)} y1={TOP - 20} y2={BASE} stroke={K.mist} strokeWidth={1} strokeOpacity={0.7} />
+      <Tag x={tx(TODAY_X) - 10} y={TOP - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" /></g>
+    {SHOW_CODE && <g>                                                                     {/* context: code merged, a different measure */}
+      {pop(cr.t) > 0 && <g opacity={pop(cr.t)}><line x1={tx(cr.x)} x2={tx(cr.x)} y1={py(cr.lo)} y2={py(cr.hi)} stroke={K.mist} strokeWidth={10} strokeLinecap="round" /></g>}
+      {codeLine > 0 && <line x1={tx(cr.x)} y1={py((cr.lo + cr.hi) / 2)} x2={tx(cx)} y2={py(cv)} stroke={K.mist} strokeWidth={1.5} strokeOpacity={0.8} />}
+      {pop(cm.t) > 0 && <g opacity={pop(cm.t)}>{hollow(tx(cm.x), py(cm.v))}</g>}
+      {pop(cn.t) > 0 && <g opacity={pop(cn.t)}><path d={`M${tx(cn.x)},${py(cn.v) - 9} l9,9 l-9,9 l-9,-9 z`} fill="#000" stroke={K.mist} strokeWidth={2} /></g>}
+      <g opacity={lab(0.95)}>
+        <Tag x={tx(cr.x) + 18} y={py(cr.hi) - 12} t="low single digits · Feb 2025" size={18} c={K.mist} mono />
+        <Tag x={tx(cm.x) - 18} y={py(cm.v) + 7} t="over 80% · May 2026" size={18} c={K.mist} mono anchor="end" />
+        <Tag x={tx(cn.x) - 20} y={py(cn.v) - 2} t="over 90% of changes, core code · Nov 2026" size={18} c={K.mist} mono anchor="end" />
+        <Tag x={tx(cr.x) + 4} y={py(62)} t="code merged into Anthropic's codebase" size={24} c={K.mist} />
+        <Tag x={tx(cr.x) + 4} y={py(62) + 28} t="share written by Claude · a different measure" size={18} c={K.mist} mono /></g></g>}
+    {g > 0 && <polyline points={lead.map((p) => `${tx(p.x).toFixed(1)},${py(p.v).toFixed(1)}`).join(' ')} fill="none" stroke={K.white} strokeWidth={3} />}
+    {LEAD.map((p) => { const a = pop(p.t); if (a <= 0) return null; const y = py(p.v) + (1 - snap(a)) * -24;
+      return <rect key={p.x} opacity={a} x={tx(p.x) - 6} y={y - 6} width={12} height={12} fill={K.white} />; })}
+    <g opacity={lab(A.t)}>
+      <Tag x={tx(A.x)} y={py(A.v) - 58} t="26%: Claude leads" size={30} anchor="middle" />
+      <Tag x={tx(A.x)} y={py(A.v) - 28} t="R&D staff time · Aug 2026" size={20} c={K.mist} mono anchor="middle" /></g>
+    <g opacity={lab(5.05)}><polyline points={`${tx(F.x) - 8},${py(F.v) - 10} ${tx(F.x) - 40},${py(F.v) - 62}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
+      <Tag x={tx(F.x) - 46} y={py(F.v) - 68} t="under 1% · Feb 2026" size={26} anchor="end" /></g>
     <g opacity={lab(HC_T[0])}><Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 92} t="the team also grew" size={28} />
       <Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 64} t="Anthropic staff, company-wide" size={20} c={K.mist} mono />
       <line x1={HC_X[0] - 20} x2={HC_X[1] + HC_BW + 20} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} /></g>
     {hc.map((h, i) => <g key={h.date} opacity={lab(HC_T[0] + i * 0.35 + 0.3)}>
       <Tag x={h.x + HC_BW / 2} y={BASE - h.n * HC_PX - 14} t={`≈${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
       <Tag x={h.x + HC_BW / 2} y={BASE + 42} t={h.date} size={20} c={K.mist} mono anchor="middle" /></g>)}
-    <Caption lines={['Anthropic, Measurements for understanding the pace of AI development, Aug 2026 · share of R&D staff time on tasks Claude leads',
-      'staff: company-wide, ≈3,800 early 2026 (Revelio Labs estimate), ≈5,300 Sep 2026 (S-1) · shares are estimates of time, not research output']} />
-  </Svg><Title t="Work led by Claude, inside Anthropic" sub="share of R&D staff time · human work in ember, machine work in ink" /></AbsoluteFill>;
+    <Caption lines={['white: Anthropic R&D Automation Index (17 Sep 2026), share of R&D staff time on tasks Claude leads, people supervising · published points only',
+      SHOW_CODE ? 'grey: share of merged code written by Claude (Anthropic, 4 Jun 2026; Nov 2026: changes to the core codebase, 9 Nov 2026) · not joined to the white line' : '',
+      'staff: ≈3,800 early 2026 (Revelio Labs estimate), ≈5,300 Sep 2026 (S-1) · shares are estimates of time, not research output'].filter(Boolean)} />
+  </Svg><Title t="Claude's share of the work inside Anthropic" sub="machine work in ink, human work in ember · linear time axis" /></AbsoluteFill>;
 };
 
 // ---- A15 (L11 6.94 s ->): one person's working week (ember, on screen from the first frame) -> ten times faster (ten ink weeks

@@ -4,7 +4,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {easeInOut} from '../lib/theme';
-import {Caption, Clip, FPS, H, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, rng, useT} from './kit';
+import {Caption, Clip, FPS, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, rng, useT} from './kit';
 
 // ---------- P6-007 L125 "Anyone without somewhere cool to go is then in danger within hours" ----------
 export const Street: React.FC = () => {
@@ -30,7 +30,7 @@ const S0 = IW / 3376;                                              // original p
 const at0 = (keys: Key[], t: number) => { let i = 0; while (i < keys.length - 2 && t > keys[i + 1].t) i++;
   const a = keys[i], b = keys[i + 1], u = easeInOut(Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t)))); return {x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), k: lerp(a.k, b.k, u)}; };
 // cooling centres (illustrative): squares on the hottest built-up blocks of Delhi (original-image px)
-const CENTRES: [number, number][] = [[2453, 2161], [2540, 2248], [2645, 2091], [2767, 2405], [3046, 2318], [3150, 2371]];
+const CENTRES: [number, number][] = [[2443, 2054], [2524, 2250], [2742, 2225], [2791, 2150], [2989, 2250]];   // file px: centres of the hottest blobs
 export const City: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = {heat: cue('L127', 'Heat'), nb: cue('L127', 'neighbourhood'), cool: cue('L127', 'cooling'), farm: cue('L127', 'farmers'), months: cue('L127', 'months'), ahead: cue('L127', 'ahead.', 1, true)};
@@ -45,12 +45,13 @@ export const City: React.FC<{at: number}> = ({at}) => {
     <div style={{position: 'absolute', left: 0, top: 0, width: IW, height: IH, transform: `translate(${tx}px, ${ty}px) scale(${K})`, transformOrigin: '0 0'}}>
       <Img src={staticFile('p6/ecostress.jpg')} style={{width: IW, height: IH}} />
       {CENTRES.map(([x, y], i) => { const o = fade(s, C.cool + i * 0.08, C.cool + 0.25 + i * 0.08);
-        return <div key={i} style={{position: 'absolute', left: x * S0 - 24, top: y * S0 - 24, width: 48, height: 48, border: `${2.5 / K}px solid ${WHITE}`, background: 'rgba(255,255,255,0.18)', opacity: o}} />; })}
+        return <div key={i} style={{position: 'absolute', left: x - 24, top: y - 24, width: 48, height: 48, border: `${2.5 / K}px solid ${WHITE}`, background: 'rgba(255,255,255,0.18)', opacity: o}} />; })}
     </div>
     <Shade />
-    <Label t="heat at the scale of a neighbourhood" o={fade(s, C.nb - 0.3, C.nb + 0.3) * (1 - fade(s, C.farm, C.farm + 0.4))} size={34} y={140} />
-    <Label t="cooling centres · illustrative" o={fade(s, C.cool, C.cool + 0.5) * (1 - fade(s, C.farm, C.farm + 0.4))} size={26} y={100} />
-    <Label t="farmland: seasonal forecasts, months ahead" o={fade(s, C.months - 0.3, C.months + 0.3)} size={34} y={120} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 26%)'}} />
+    <Lab x={64} y={56} t="heat at the scale of a neighbourhood" o={fade(s, C.nb - 0.3, C.nb + 0.3) * (1 - fade(s, C.farm, C.farm + 0.4))} size={36} shadow />
+    <Lab x={64} y={108} t="cooling centres · illustrative" o={fade(s, C.cool, C.cool + 0.5) * (1 - fade(s, C.farm, C.farm + 0.4))} size={26} shadow />
+    <Lab x={64} y={56} t="farmland: seasonal forecasts, months ahead" o={fade(s, C.months - 0.3, C.months + 0.3)} size={36} shadow />
     <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15-35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
@@ -151,4 +152,26 @@ export const Coral: React.FC<{at: number}> = ({at}) => {
     <Shade />
     <Label t="coral grown in a nursery, then replanted" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />
     <Caption t="Generated image of a coral tree nursery, modelled on Coral Restoration Foundation and NOAA Mission: Iconic Reefs nurseries, Florida Keys" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+};
+
+// ---------- P6-019 L131 "long walls of giant fans" (generated still, an object/place without people; the fans turn in code) ----------
+// fan hubs in still px (2560x1440) with the ellipse radii of the blades (the wall is seen at an angle)
+const FANS: [number, number, number, number][] = [];
+([[550, 75, 88, [257, 452, 683, 885]], [737, 62, 78, [320, 495, 700, 885]], [909, 52, 68, [378, 535, 722, 885]], [1034, 42, 58, [418, 562, 735, 885]]] as [number, number, number, number[]][])
+  .forEach(([x, rx, ry, ys]) => ys.forEach((y) => FANS.push([x, y, rx, ry])));
+export const Dac: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at), u = (s - at) / 4;
+  const k = (W / 2560) * (1.02 + 0.05 * u);
+  const img = staticFile('p6/dac.jpg');
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <div style={{position: 'absolute', left: 0, top: 0, width: 2560, height: 1440, transform: `translate(${-20 * u}px, ${-10 * u}px) scale(${k})`, transformOrigin: '0 0'}}>
+      <Img src={img} style={{position: 'absolute', left: 0, top: 0, width: 2560, height: 1440}} />
+      {FANS.map(([x, y, rx, ry], i) => { const a = rx / ry, R = 0.9, th = (s * 0.35 + i * 0.13) * 360;
+        return <div key={i} style={{position: 'absolute', left: x - rx * R, top: y - ry * R, width: 2 * rx * R, height: 2 * ry * R, borderRadius: '50%', overflow: 'hidden',
+          transformOrigin: '50% 50%', transform: `scaleX(${a}) rotate(${th}deg) scaleX(${1 / a})`,
+          backgroundImage: `url(${img})`, backgroundSize: '2560px 1440px', backgroundPosition: `${-(x - rx * R)}px ${-(y - ry * R)}px`}} />; })}
+    </div>
+    <Shade />
+    <Label t="a wall of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />
+    <Caption t="Generated image of a direct-air-capture plant, modelled on Climeworks' Orca and Mammoth plants, Hellisheiði, Iceland" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };
