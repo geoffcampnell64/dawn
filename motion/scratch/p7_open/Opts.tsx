@@ -126,7 +126,7 @@ export const OptB: React.FC = () => {
     // the systems' own loop
     ctx.strokeStyle = COOL; ctx.globalAlpha = 0.55; poly(ctx, measure); ctx.globalAlpha = 1;
     // pulses. People's pace: one lap of the outer loop every 3.2 s (slower still once only summaries arrive)
-    const outer: Pt[] = [...report.slice().reverse().reverse(), ...[[PE[0], PE[1] + 40] as Pt], ...approve, ...act];
+    const outer: Pt[] = [[PE[0], PE[1] + 40], ...approve, ...act, ...report];
     const up = ((t - AT) / 3.2) % 1; const p = along(outer, up);
     ctx.fillStyle = WARM; ctx.fillRect(p[0] - 7, p[1] - 7, 14, 14);
     // machine pace: pulses on the inner loop (act + measure); dense enough becomes a stream
@@ -147,7 +147,7 @@ export const OptB: React.FC = () => {
   }, [t]);
   const sx = (x: number) => (x - 960) * k + 960, sy = (y: number) => (y - 540) * k + 540;
   const yr = Math.floor(lerp(2030, 2040, u01(t, C.slower + 0.2, END)));
-  const rTxt = ratio < 10 ? ratio.toFixed(0) : fmt(Math.round(ratio / Math.pow(10, Math.floor(lg) - 0)) * Math.pow(10, Math.floor(lg) - 0));
+  const m10 = Math.pow(10, Math.floor(lg)), rTxt = fmt(Math.round(ratio / m10) * m10);
   return <AbsoluteFill style={{background: '#000'}}>
     {cv}
     <Lab x={sx(PE[0] - 60)} y={sy(PE[1] - 70)} t="the lab's people" size={30} c={WARM} />

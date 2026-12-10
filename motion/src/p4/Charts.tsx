@@ -59,7 +59,7 @@ export const Bet: React.FC = () => {
     </g>}
   </Svg>
     <Title t="The bet" sub="natural gas now, clean later · illustrative timeline" />
-    <Svg><Src t="Natural gas power plant design life ~40 years (IEA) · CO₂ lifetime: 15–40% of an emitted pulse remains after 1,000 years (IPCC AR6 WG1, ch. 5) · linear time axis, zoomed out" /></Svg>
+    <Svg><Src t="Natural gas power plant design life ~40 years (IEA) · 15–40% of emitted CO₂ remains after 1,000 years (IPCC AR6 WG1, ch. 5) · linear time axis, zoomed out" /></Svg>
   </AbsoluteFill>;
 };
 

@@ -1,6 +1,6 @@
 #!/bin/bash
-# P5_v03 (card progression k = 0.6 (as failed job 83) + v5 labour data: robots added per year, heavy-industry share and the 2033 robot sliver from wargame v5 Pact run 4316 (narration unchanged)). Picture rendered (muted, chunked/resumable) from the Part's own entry (src/p5/entry.tsx, same component
-# as Root.tsx's P5; Root may fail to load while other folders await their VO v5 retime), frame count checked (7360 frames),
+# P5_v03 (card progression k = 0.6 (as failed job 83) + v5 labour data: robots added per year, heavy-industry share and the 2033 robot sliver from wargame v5 Pact run 4316; VO v6: L107 re-take (+1.045 s, "nearly five hundred million a year" by 2038), L109+ shifted). Picture rendered (muted, chunked/resumable) from the Part's own entry (src/p5/entry.tsx, same component
+# as Root.tsx's P5; Root may fail to load while other folders await their VO v5 retime), frame count checked (7385 frames),
 # then the VO lines muxed in at their vo/P5/lines.json starts. Output: renders/P5/P5_v03.mp4
 set -euo pipefail
 ROOT=/home/user/Dawn; cd $ROOT
@@ -12,7 +12,7 @@ rm -rf $ROOT/renders/_chunks/bundle-$HASH          # a bundle of the same source
 $ROOT/tools/render_chunked.sh src/p5/entry.tsx P5 $ROOT/$SILENT --gl=swangle
 rm -rf $ROOT/renders/_chunks/bundle-$HASH
 N=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of default=nw=1:nk=1 $SILENT)
-[ "$N" = "7360" ] || { echo "picture has $N frames, expected 7360"; exit 1; }
+[ "$N" = "7385" ] || { echo "picture has $N frames, expected 7385"; exit 1; }
 bash $ROOT/render_queue/cpu_gate.sh
 python3 -I - "$ROOT" "$SILENT" "$OUT" "vo/P5" <<'PY'
 import json, subprocess, sys
