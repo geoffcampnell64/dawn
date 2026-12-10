@@ -15,3 +15,11 @@
 4. **Only objects that belong:** bedside table, the items above, the edge of a child's bed with a rumpled cotton blanket; nothing else; no glow, no fog, the phone screen is the only light.
 5. **Reference:** ordinary household items (digital thermometers, paracetamol oral suspension bottles with 5 ml dosing syringes as sold by pharmacies); look E "3 a.m. moment" in the look bible (deep blacks, one hard light source).
 - Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot), checked at full size; slow 2.5D push; the phone's answer is rendered in code onto the screen.
+
+## P3-012 (L69 "batteries … magnets without rare earths … membranes … alloys … fusion reactor"): four material specimens, look B
+1. **Operation and place:** materials-testing samples as they sit in a materials lab before characterisation (e.g. Berkeley Lab's A-Lab and the Materials Project, US; UKAEA's Materials Research Facility, Culham, for fusion alloys). Shown as four specimens on a bench, not an operation.
+2. **Equipment:** (a) a cylindrical lithium-ion cell (21700 format, plain metal can, no label); (b) a sintered ferrite permanent magnet block (dark grey ceramic, the common rare-earth-free magnet); (c) a coupon of flat-sheet reverse-osmosis membrane (thin white polymer film on a fabric backing), cut square; (d) a polished tungsten test tile of the kind used for fusion plasma-facing tests (matte grey metal, square, a few mm thick).
+3. **People:** none. In reality technicians handle such samples with nitrile gloves and tweezers at clean benches.
+4. **Only objects that belong:** the four specimens in one row on a plain dark lab bench (phenolic resin top), evenly spaced, nothing else; no labels, no text, no props, no glassware.
+5. **Reference:** standard 21700 cells (product photos of bare cans), ferrite magnet blocks (supplier catalogues), RO membrane flat-sheet coupons (DuPont FilmTec sample coupons), ITER/UKAEA tungsten monoblock and tile test pieces. Look: refs TCR1/TCR15 (one hard key on black).
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot), checked at full size; 2.5D push; a light sweep in code lands on each specimen on its word, with a mono label.

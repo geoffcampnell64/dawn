@@ -155,3 +155,6 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-10,VO-P3-L87,elevenlabs,eleven_v4 Nikita,L87,,y
 2026-12-10,P1-C02,fal,bytedance/seedream/v5.5/text-to-image,actuator_exploded_v1 (reality brief: docs/reality_briefs_overnight.md),0.03 USD,y
 2026-12-10,P3-029,fal,bytedance/seedream/v5.5/text-to-image,p3b_bedside_night_v1 (reality brief: docs/reality_briefs_overnight.md),~$0.03,y
+2026-12-10,VO-P1-L3v2,elevenlabs,eleven_v4 Nikita,L3,,y
+2026-12-10,VO-P1-L5v2,elevenlabs,eleven_v4 Nikita,L5,,y
+2026-12-10,P3-012,fal,bytedance/seedream/v5.5/text-to-image,p3a_specimens_v1 (reality brief: docs/reality_briefs_overnight.md),~$0.03,y

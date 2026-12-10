@@ -22,7 +22,7 @@ const W_END = WIDTH(Y[Y.length - 1]);
 const RAMP = lut(EMBER);
 const col = (v: number) => { const i = Math.round(Math.min(1, Math.max(0, v)) * 1023) * 3; return [RAMP[i], RAMP[i + 1], RAMP[i + 2]]; };
 type Dot = {q: number; w1: number; w2: number; ok: boolean; home: number; dest: number; med: boolean};
-const GX = 162, GY = 300, PITCH = 16;
+const GX = 150, GY = 300, PITCH = 14;
 const pos = (k: number) => [GX + (k % COLS) * PITCH, GY + Math.floor(k / COLS) * PITCH];
 
 export const SimRuns: React.FC<{t0: number}> = ({t0}) => {
@@ -86,7 +86,7 @@ export const SimRuns: React.FC<{t0: number}> = ({t0}) => {
       </Svg>
     </AbsoluteFill>
     {/* the five areas, landing as type on their words; then the expert-forecast note */}
-    {areasOn && <div style={{position: 'absolute', right: 70, top: 300, width: 330, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: K.white, lineHeight: 1.6, opacity: interpolate(T, [cSort, cSort + 0.5], [1, 0], clamp)}}>
+    {areasOn && <div style={{position: 'absolute', left: 1600, top: 300, width: 300, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 27, color: K.white, lineHeight: 1.6, opacity: interpolate(T, [cSort, cSort + 0.5], [1, 0], clamp)}}>
       {AREAS.map(([t, c]) => <div key={t} style={{opacity: snap((T - c) / 0.25), transform: `translateY(${(1 - snap((T - c) / 0.25)) * 10}px)`}}>{t}</div>)}
       {T > cExp && <div style={{marginTop: 26, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.45, color: K.mist, opacity: snap((T - cExp) / 0.3)}}>science, medicine, space:<br />expert forecasts, not simulated</div>}
     </div>}

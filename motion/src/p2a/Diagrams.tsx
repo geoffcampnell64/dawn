@@ -104,7 +104,7 @@ export const Racing: React.FC<{at: number}> = ({at}) => {
 const B1 = [212, 47], B2 = [331, 118];                                                  // det = 212*118 - 47*331 = 9459
 export const Lattice: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS, s = t - at;
-  const rot = (-8 + 3.2 * s) * Math.PI / 180, k = 1 + 0.05 * s;
+  const rot = (-8 + 3.2 * s) * Math.PI / 180, k = 1.75 * (1 + 0.05 * s);
   const P = (a: number, b: number) => { const x = a * B1[0] + b * B2[0], y = a * B1[1] + b * B2[1]; return [x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot)].map((v) => v * k); };
   // the shortest nonzero vector, by enumeration
   const best = useMemo(() => { let bv = [0, 0], bl = 1e9; for (let a = -12; a <= 12; a++) for (let b = -12; b <= 12; b++) { if (!a && !b) continue; const x = a * B1[0] + b * B2[0], y = a * B1[1] + b * B2[1], l = Math.hypot(x, y); if (l < bl) { bl = l; bv = [a, b]; } } return bv; }, []);
@@ -112,8 +112,8 @@ export const Lattice: React.FC<{at: number}> = ({at}) => {
   const path = useMemo(() => { const p: number[][] = [[1, 0]]; let [a, b] = [1, 0]; const tgt = best;
     for (let i = 0; i < 6 && (a !== tgt[0] || b !== tgt[1]); i++) { a += Math.sign(tgt[0] - a); b += Math.sign(tgt[1] - b); p.push([a, b]); } return p; }, [best]);
   const pts: number[][] = [];
-  for (let a = -16; a <= 16; a++) for (let b = -10; b <= 10; b++) { const [x, y] = P(a, b); if (Math.abs(x) < 1100 && Math.abs(y) < 640) pts.push([x, y]); }
-  const cx = W / 2 - 120, cy = H / 2 + 40, hops = Math.min(path.length - 1, Math.max(0, (t - 113.7) / 0.22)), found = t >= 113.7 + (path.length - 1) * 0.22;
+  for (let a = -16; a <= 16; a++) for (let b = -10; b <= 10; b++) { const [x, y] = P(a, b); if (Math.abs(x) < 1300 && Math.abs(y) < 760) pts.push([x, y]); }
+  const cx = W / 2 - 330, cy = H / 2 + 120, hops = Math.min(path.length - 1, Math.max(0, (t - 113.7) / 0.22)), found = t >= 113.7 + (path.length - 1) * 0.22;
   const [sx, sy] = P(best[0], best[1]), [e1x, e1y] = P(1, 0), [e2x, e2y] = P(0, 1);
   const rel = (i: number) => P(path[i][0], path[i][1]);
   return <AbsoluteFill style={{background: '#000'}}>

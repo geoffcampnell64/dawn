@@ -23,6 +23,8 @@ import {WellsEarth} from './type/WellsEarth';
 import {Burst, TitleMove, OpenBurstTitle, BURST_FRAMES} from './open/OpenBurst';
 import {NetSphere} from './abstract/NetSphere';
 import {SectionA, SECTION_A_FRAMES} from './sectionA/SectionA';
+import {SectionB, SECTION_B_FRAMES} from './sectionB/SectionB';
+import {SectionC, SECTION_C_FRAMES} from './sectionC/SectionC';
 import {ChartMetr, ChartShare, ChartWeeks} from './sectionA/Charts';
 import {PaperA10, PaperA12} from './sectionA/PaperPages';
 import {FeedbackLoop} from './sectionA/FeedbackLoop';
@@ -75,6 +77,8 @@ export const Root: React.FC = () => (
     <Composition id="OPEN-burst-title" component={OpenBurstTitle} durationInFrames={BURST_FRAMES + 6 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NET-sphere" component={NetSphere} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SECTION-A" component={SectionA} durationInFrames={SECTION_A_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="SECTION-B" component={SectionB} durationInFrames={SECTION_B_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="SECTION-C" component={SectionC} durationInFrames={SECTION_C_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="A11-metr" component={ChartMetr} durationInFrames={Math.round(9.6 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A13-share" component={ChartShare} durationInFrames={Math.round(7.9 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A15-weeks" component={ChartWeeks} durationInFrames={Math.round(11.5 * FPS)} fps={FPS} width={W} height={H} />

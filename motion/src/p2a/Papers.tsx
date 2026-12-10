@@ -57,23 +57,38 @@ export const PaperLattice: React.FC<{at: number}> = ({at}) => <Table at={at}
   caps={[{t0: 100.2, t1: 112.9, s: 'Anthropic · four papers on lattice problems, November 2026 · github.com/anthropics/formal-math · the attacks are theoretical ("not practical for the parameter sets of ML-KEM")'}]}
 />;
 
-// P2-015b (136.9 -> 147.4): the labs' own statement (Anthropic and OpenAI, 5 Dec) on the left, the industry statement (2 Dec)
-// on the right; the camera travels left to right. "two leading American labs" -> "Anthropic and OpenAI" (139.73);
-// "pause that line of research" -> "We have restricted access to these findings…" (141.41); "major tech companies" -> the
-// nine names (143.41); "backing the upgrade" -> "We strongly support the guidance" (146.25). Phrase boxes come from the
-// page's own DOM (tools: CDP getClientRects at 2x).
-const LW = 820, LK = LW / PW, RW = 820, RK = RW / PW, LX = 120, LY = 40, RX = 1010, RY = 120;
+// P2-015 (121.3 -> 147.4): ONE chronological paper sequence, a slow pan left to right across the table.
+// 1. The government's joint statement (ONCD, NSA, CISA; 2 Dec 2026; the PDF on whitehouse.gov): the date on "Days later",
+//    the three agencies as the narrator names them, "do not present an immediate and widespread threat" on "no immediate,
+//    widespread threat", "to expeditiously upgrade our digital infrastructure" on "hurry their move".
+// 2. The labs' own statement (Anthropic and OpenAI, 5 Dec): "Anthropic and OpenAI" on "two leading American labs",
+//    "We have restricted access to these findings" on "pause that line of research" (the NYT report itself is cited, not shown).
+// 3. The industry statement (2 Dec): the nine names on "major tech companies", "We strongly support the" on "backing".
+// Boxes: pdftotext -bbox for the PDF (points x 1800/612); the web pages' own DOM rects (CDP getClientRects, 2x).
+const GW = 900, GK = GW / PW, GX0 = 0, GY0 = 0;
+const LW = 820, LK = LW / PW, LX = 1040, LY = 60, RW = 820, RK = RW / PW, RX = 1960, RY = 120;
 export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at}
   pages={[
+    {src: 'p2a/paper_wh_dec2_p2.png', ph: L, x: GX0 + 60, y: GY0 + 120, w: GW, rot: 3},
+    {src: 'p2a/paper_wh_dec2_p1.png', ph: L, x: GX0, y: GY0, w: GW, rot: -0.8, hl: [
+      {x: 212, y: 386, w: 259, h: 39, t: 121.45, d: 0.45},                // December 2, 2026
+      {x: 212, y: 194, w: 511, h: 39, t: 122.37, d: 0.5},                 // NATIONAL SECURITY AGENCY
+      {x: 212, y: 147, w: 749, h: 39, t: 123.17, d: 0.7},                 // OFFICE OF THE NATIONAL CYBER DIRECTOR
+      {x: 212, y: 241, w: 1027, h: 39, t: 125.01, d: 0.9},                // CYBERSECURITY AND INFRASTRUCTURE SECURITY AGENCY
+      {x: 747, y: 1871, w: 817, h: 39, t: 127.97, d: 0.9}, {x: 212, y: 1918, w: 194, h: 39, t: 128.87, d: 0.35},   // do not present an immediate and widespread threat …
+      {x: 1086, y: 1965, w: 469, h: 39, t: 134.37, d: 0.5}, {x: 212, y: 2012, w: 904, h: 39, t: 134.87, d: 0.8}]},  // to work together to expeditiously upgrade our digital infrastructure …
     {src: 'p2a/paper_labs_dec5.png', ph: 2900, x: LX, y: LY, w: LW, rot: -1.5, hl: [
       {x: 364, y: 1026, w: 330, h: 40, t: 139.73, d: 0.6},                // "Anthropic and OpenAI"
       {x: 1174, y: 2535, w: 129, h: 40, t: 141.41, d: 0.25}, {x: 364, y: 2585, w: 512, h: 40, t: 141.66, d: 0.6}]},   // We have restricted access to these findings
     {src: 'p2a/paper_companies_dec2.png', ph: 1629, x: RX, y: RY, w: RW, rot: 2, hl: [
       {x: 710, y: 976, w: 581, h: 40, t: 143.41, d: 0.5}, {x: 364, y: 1026, w: 678, h: 40, t: 143.9, d: 0.55},       // the nine companies
       {x: 364, y: 1116, w: 367, h: 40, t: 146.25, d: 0.45}]}]}                                                       // We strongly support the
-  cam={[{t: 136.9, x: LX + 400, y: LY + 520 * LK + 120, k: 1.3}, {t: 139.0, x: LX + 400, y: LY + 1026 * LK, k: 1.55},
-    {t: 140.6, x: LX + 410, y: LY + 2560 * LK - 60, k: 1.5}, {t: 142.6, x: LX + 420, y: LY + 2560 * LK - 80, k: 1.5},
+  cam={[{t: 121.3, x: GX0 + 450, y: GY0 + 175, k: 1.62}, {t: 125.9, x: GX0 + 455, y: GY0 + 185, k: 1.66},
+    {t: 127.6, x: GX0 + 455, y: GY0 + 960, k: 1.6}, {t: 135.9, x: GX0 + 460, y: GY0 + 990, k: 1.66},
+    {t: 138.0, x: LX + 400, y: LY + 1026 * LK, k: 1.55}, {t: 139.9, x: LX + 405, y: LY + 1026 * LK + 10, k: 1.58},
+    {t: 141.0, x: LX + 410, y: LY + 2560 * LK - 60, k: 1.5}, {t: 142.6, x: LX + 420, y: LY + 2560 * LK - 70, k: 1.52},
     {t: 143.3, x: RX + 420, y: RY + 1040 * RK + 20, k: 1.5}, {t: 147.4, x: RX + 420, y: RY + 1070 * RK + 20, k: 1.6}]}
-  caps={[{t0: 137.0, t1: 142.9, s: 'The NSA request was reported by The New York Times (Dec 2026) · the labs\' joint statement, anthropic.com, 5 Dec 2026'},
+  caps={[{t0: 121.5, t1: 136.6, s: 'Joint statement by ONCD, NSA and CISA, 2 Dec 2026 (whitehouse.gov) · the NSA\'s separate advisory to national-security-system operators is not shown'},
+    {t0: 137.0, t1: 142.9, s: 'The NSA request was reported by The New York Times (Dec 2026) · the labs\' joint statement, anthropic.com, 5 Dec 2026'},
     {t0: 143.1, t1: 147.4, s: 'Joint statement on transition to post-quantum cryptography · Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle · 2 Dec 2026'}]}
 />;
