@@ -16,3 +16,19 @@
 - **The master renders at 1440×810.** The script is unchanged. A wrapper (`coin_res75.py`, in the session scratchpad, not committed) adds `sc.render.resolution_percentage = 75` just after the sequence's filepath line, then runs the script as it is.
 - The encode scales the frames to 1920×1080.
 - Estimate for 336 frames: about 4.5 h.
+
+### 5. Upscale and interpolation tools (Q6 steps 1–2; downloaded early, during the coin render, because they use the network and the Intel GPU, not the CPU)
+- From the official GitHub releases into `C:\tools\`:
+  - `rife-ncnn-vulkan-20221029-windows` (nihui/rife-ncnn-vulkan 20221029)
+  - `realesrgan-ncnn-vulkan` (xinntao/Real-ESRGAN v0.2.5.0, build 20220424; v0.3.0 has no Windows build)
+  - The zips are in `C:\tools\_dl`.
+- Test clip: `assets/broll/O3_commons_flamecut_seg296.webm` (1920×1080, 25 fps). Frames were extracted with Blender (there is no ffmpeg). Both tools run on the Intel UHD 620 through Vulkan.
+- The Real-ESRGAN test ran while the coin was rendering on the CPU.
+
+| Tool | Test | Time |
+|---|---|---|
+| RIFE v4.6 (2× frames) | 6 frames at 1080p become 12 | 19.8 s in total, **about 1.7 s per output frame** (including model load) |
+| Real-ESRGAN realesrgan-x4plus (photo model) | 4 frames, 720p to 4× | 980 s, **about 245 s per frame**. Too slow for batches on this GPU. |
+| Real-ESRGAN realesr-animevideov3 (video model) | 1 frame, 720p to 2× | **10.4 s per frame**. Trained on animation, so check the look on real footage before use. |
+
+- **Verdict:** RIFE is practical locally, about 40 min for a 1,000-frame clip. Real-ESRGAN x4plus is not. For upscaling, use animevideov3 at 2× after a look test, or keep fal SeedVR for the few clips that matter.
