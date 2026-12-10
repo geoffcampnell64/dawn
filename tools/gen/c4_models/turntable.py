@@ -1,6 +1,8 @@
 # C4 turntable loops (Part One Section C): render one baked FK loop (export_fk.py -> .npz) as an RGBA PNG sequence.
 # One hard key (sun, 0.5 deg), ambient 0.12, matte (roughness 0.9), EEVEE, film transparent, Standard view transform.
-# Camera matches the old three.js stage: FOV 18 deg, tilt 8 deg, target 0.85 m, 170 px/m at the target (512 px = 3.01 m).
+# Camera: tilt 8 deg, target 0.85 m, aimed at the old three.js stage (FOV 18, 170 px/m). cam.data.angle sets the lens from the
+# 36 mm sensor width while the fit is vertical (24 mm), so the frame is 1.5x tighter: 255 px/m at the target (512 px = 2.0 m).
+# RobotsToday.tsx shows the PNGs at 2/3 size, which gives the chart's 170 px/m (supersampled).
 # Usage: [SAMPLES=16] blender -b -P turntable.py -- MODEL.npz OUTDIR KIND(arm|hum) [FRAME | A:B]
 import bpy, os, sys, math, json, numpy as np
 from mathutils import Matrix, Vector
@@ -49,6 +51,6 @@ except Exception: pass
 sc.frame_start, sc.frame_end = 1, N
 bpy.context.view_layer.update()
 p = world_to_camera_view(sc, cam, Vector((0, 0, 0)))                # base centre on the frame (px from top left)
-json.dump({'frames': N, 'size': RES, 'pxm': PXM, 'base': [p.x * RES, (1 - p.y) * RES]}, open(f'{out}/meta.json', 'w'))
+json.dump({'frames': N, 'size': RES, 'pxm': PXM * 36 / 24, 'base': [p.x * RES, (1 - p.y) * RES]}, open(f'{out}/meta.json', 'w'))
 for f in (range(N) if rng_ is None else range(rng_[0], rng_[-1] + 1)):
     pose(f); bpy.context.view_layer.update(); r.filepath = f'{out}/{f + 1:04d}.png'; bpy.ops.render.render(write_still=True)

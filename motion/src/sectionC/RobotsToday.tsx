@@ -7,7 +7,7 @@
 // hairline drops from each to its cohort.
 // v05 (Geoff, v04 review: real downloaded models, rendered in Blender once and repeated, each moving a little): the three.js
 // primitives are replaced by two pre-rendered 8 s seamless turntable loops (RGBA PNG, 512 px, EEVEE, one hard key, ambient 0.12,
-// matte, 1 rev / 8 s, same camera as before: FOV 18, tilt 8, 170 px/m): a KUKA KR 10 R1420 (ROS-Industrial meshes, recoloured
+// matte, 1 rev / 8 s, tilt 8 as before, shown at 170 px/m): a KUKA KR 10 R1420 (ROS-Industrial meshes, recoloured
 // safety yellow) with its six joints swaying, and an Apptronik Apollo (MuJoCo Menagerie) shifting its weight. Made by
 // tools/gen/c4_models/ (export_fk.py bakes the joint motion, turntable.py renders); licences in assets/broll/CREDITS.txt.
 import React, {useMemo} from 'react';
@@ -21,8 +21,9 @@ const CELL = 24, COLS = 25, GX = 200, GY = 470, HX = 1300, HY = 926;
 const BASE_Y = GY - 30, ARM_X = GX + (COLS * CELL) / 2, HUM_X = HX + 3 * CELL;   // model bases (screen px)
 const HAIR = 'rgba(245,230,222,0.3)';
 
-// the two loops (motion/public/sectionC/c4_arm|c4_hum/0001-0192.png, meta.json): 512 px square, the base centre at (256, 468)
-const LOOP = 192, SIZE = 512, BASE = [256, 468], PXM = 170;
+// the two loops (motion/public/sectionC/c4_arm|c4_hum/0001-0192.png, meta.json): 512 px square rendered at 255 px/m, the base
+// centre at (256, 468); shown at 2/3 size (170 px/m)
+const LOOP = 192, K3 = 170 / 255, SIZE = 512 * K3, BASE = [256 * K3, 468 * K3], PXM = 170;
 const Loop: React.FC<{dir: string; x: number; a: number; rise: number; f: number}> = ({dir, x, a, rise, f}) => {
   if (a <= 0) return null;
   const i = ((Math.floor(f) % LOOP) + LOOP) % LOOP;
