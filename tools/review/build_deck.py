@@ -5,7 +5,7 @@ Output: review/deck/ (index.html + media/). Usage: python3 tools/review/build_de
 import json, os, re, subprocess, glob, html, hashlib
 R = '/home/user/Dawn/'
 OUT = R + 'review/deck/'; MED = OUT + 'media/'
-os.makedirs(MED, exist_ok=True)
+import shutil; shutil.rmtree(MED, ignore_errors=True); os.makedirs(MED, exist_ok=True)
 
 def words(path, line):
     w = json.load(open(R + path))
@@ -52,7 +52,7 @@ for part, name, lines, a, b in (('2', 'P2A', p2, 'L37', 'L46'), ('2', 'P2B', p2,
     SOURCES.append((part, name, f[len(R):], [(l['line'], l['start'] - t0, f'vo/P{part}/words.json', l['line']) for l in ls]))
 
 def cuts(f):
-    out = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-vf', "scale=320:-2,select='gt(scene,0.32)',showinfo", '-an', '-f', 'null', '-'],
+    out = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-vf', "scale=320:-2,select='gt(scene,0.16)',showinfo", '-an', '-f', 'null', '-'],
                          capture_output=True, text=True).stderr
     return [float(m) for m in re.findall(r'pts_time:([0-9.]+)', out)]
 
@@ -66,6 +66,11 @@ for part, title, f, aud in SOURCES:
         if c - b[-1] >= 1.8: b.append(c)
     if D - b[-1] < 1.5 and len(b) > 1: b.pop()
     b.append(D)
+    nb = [b[0]]                      # split long stretches into ~10 s slides
+    for x, y in zip(b, b[1:]):
+        k = int((y - x) // 12)
+        nb += [x + (y - x) * j / (k + 1) for j in range(1, k + 1)] + [y]
+    b = nb
     # narration per segment
     allw = []
     for L, at, wj, key in aud:

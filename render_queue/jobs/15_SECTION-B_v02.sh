@@ -21,6 +21,7 @@ print(' '.join(ins) + ' -filter_complex ' + ';'.join(fl + [mix]))
 PY
 )
 echo "B start from lines.json L19; mux: $ARGS"
+set -f   # no globbing of the filter graph
 ffmpeg -y -v error -i "$SIL" $ARGS -map 0:v:0 -map "[aout]" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart renders/P1/SECTION-B_v02.mp4
 rm -f "$SIL"
 ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 renders/P1/SECTION-B_v02.mp4
