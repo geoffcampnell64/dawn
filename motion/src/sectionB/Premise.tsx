@@ -11,9 +11,9 @@
 //  - The machine fill is The climb's: live minds ON the line (newest six as minds sized by height, older as squares, a hand-over
 //    relay to each newborn, a crest relay hopping into the head) and a bloom of minds filling the area under the line, all
 //    computed from the line's current head every frame (no lag), on a clock that speeds up while the line climbs.
-// Honest labels: chip curve = simulation (round 4, typical good run); the climb = illustrative model, own scale, not a forecast.
+// Honest labels: chip curve = simulation (v5, Pact typical good run 4316); the climb = illustrative model, own scale, not a forecast.
 // Forecasters' bracket: not shown (aifutures.org does not support "all ... 2027"; the premise dates stand as "this film's premise").
-// Numbers: wg4.json compute (= data/wargame_medoid_quarterly.csv compute_H100e; × today = ÷ 104,047,536, the 2027 Q1 base).
+// Numbers: data/wg5_compute.json (v5 Pact: all-run 10/50/90% and run 4316; tools/data/export_wg5_runs.py; × today = ÷ medoid[0]).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_NARRATOR, FPS, H, W} from '../lib/theme';
@@ -83,8 +83,8 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const T = useT(t0);
   // ---- cues (absolute Part One seconds) ----
   const c27 = cue('L19', '2027'), cSup = cue('L19', 'super'), c28 = cue('L19', '2028'), c29 = cue('L19', '2029'), c29e = cue('L19', '2029', 1, true);
-  const cSlip = cue('L19', 'slip'), cL21 = lineStart('L21'), c2040 = cue('L21', '2040');
-  const c4k = cue('L21', '4'), cShock = cue('L21', 'shocks'), cM = cue('L21', 'simulation', 2), gc = gridCues();
+  const cSlip = cue('L19', 'slip'), cL21 = lineStart('L21'), c2040 = cue('L21', 'twenty');
+  const c4k = cue('L21', 'ten'), cShock = cue('L21', 'shocks'), cM = cue('L21', 'simulation', 2), gc = gridCues();
   const zEnd = cL21 + 3.25;                     // x window and label shrink: 207.95 -> 211.2
   const cHold = zEnd;
   const tSlam = c29e + 0.1, tFold = cSlip - 1.0; // the climb slams into the limit as "2028-29" completes; the lens folds before "slip"
@@ -215,11 +215,11 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
       for (let x = TODAY; x <= 2030.001; x += 1 / 24) { const X = xp(x + 2 * slide), Yy = yp(val(x)); x === TODAY ? ctx.moveTo(X, Yy) : ctx.lineTo(X, Yy); }
       ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     }
-    // 4. the 4,000 runs: four waves of white hairlines (α 0.06), kinks on "shocks", retracting as their ends fly
+    // 4. the 10,000 runs: four waves of white hairlines (α 0.035), kinks on "shocks", retracting as their ends fly
     const retract = smooth(lin(T, cM, cM + 0.9));
     if (T >= c4k && retract < 1) {
       const PX = XS.map(xp);
-      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(244,244,240,0.06)';
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(244,244,240,0.035)';
       for (let w = 0; w < 4; w++) {
         const pw = smooth(lin(T, c4k + w * 0.4, c4k + w * 0.4 + 1.0)); if (pw <= 0) continue;
         const xe = Math.min(TODAY + (2040 - TODAY) * pw, xr);
@@ -227,7 +227,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
         let kmax = 0; while (kmax + 1 < NK && XS[kmax + 1] <= xe) kmax++;
         const fr = kmax + 1 < NK ? (xe - XS[kmax]) / (XS[kmax + 1] - XS[kmax]) : 0;
         ctx.beginPath();
-        for (let i = w * 1000; i < (w + 1) * 1000; i++) {
+        for (let i = w * N / 4; i < (w + 1) * N / 4; i++) {
           const o = i * NK;
           for (let k = 0; k <= kmax; k++) { const v = fan.base[o + k] + (fan.kink[o + k] - fan.base[o + k]) * kb, Yy = yp(v); k ? ctx.lineTo(PX[k], Yy) : ctx.moveTo(PX[k], Yy); }
           if (fr > 0) { const a = fan.base[o + kmax] + (fan.kink[o + kmax] - fan.base[o + kmax]) * kb, b = fan.base[o + kmax + 1] + (fan.kink[o + kmax + 1] - fan.base[o + kmax + 1]) * kb; ctx.lineTo(PX[kmax] + (PX[kmax + 1] - PX[kmax]) * fr, yp(a + (b - a) * fr)); }
@@ -391,9 +391,9 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const morphStart = T >= cM;
 
   // ---- captions (small mono, bottom-left) ----
-  const cap = T >= cM + 0.7 ? 'simulation (round 4) · one dot = one run · brightness = its AI computing power in 2040, drawn from the simulation’s 10–90% range (per-run data not stored)'
-    : T >= cHold ? 'simulation (round 4): typical good run, 104 million → 151 billion H100-equivalents, start 2027 → 2040; spread = 10–90% of 4,000 runs; single lines illustrative (per-run traces not stored) · lime band: the climb, illustrative model'
-    : T >= c27 - 0.25 ? 'white: simulation (round 4), typical good run · × today = × 104 million H100-equivalents (2027 Q1) · dashed = simulated, from today (Dec 2026)\nlime: the climb, illustrative model (as shown earlier), its own axes; not a forecast' : '';
+  const cap = T >= cM + 0.7 ? 'simulation (v5): the Pact’s policies, 10,000 runs · one dot = one run · brightness = its AI computing power in 2040 · ring: the typical run that goes well (run 4316)'
+    : T >= cHold ? 'simulation (v5): typical good run, 104 million → 476 billion H100-equivalents, start 2027 → 2040; spread = 10–90% of the 10,000 Pact runs; single lines illustrative · lime band: the climb, illustrative model'
+    : T >= c27 - 0.25 ? 'white: simulation (v5), typical good run · × today = × 104 million H100-equivalents (2027 Q1) · dashed = simulated, from today (Dec 2026)\nlime: the climb, illustrative model (as shown earlier), its own axes; not a forecast' : '';
   // the climb's labels: band tag, the lens's own axes, and the hand-over to the chip curve
   const bandA = snap(lin(T, c27 - 0.1, c27 + 0.3)) * mo * (1 - 0.4 * fanA);
   const lensTxt = Math.min(1, lk * 1.4) * mo;
@@ -477,7 +477,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           </g>}
           {/* the runs: the real 10-90% band at 2040 */}
           {fanA > 0 && <g opacity={fanA}>
-            <Tag x={xp(2040)} y={fy(s90) - 30} t="4,000 runs" size={34} anchor="end" />
+            <Tag x={xp(2040)} y={fy(s90) - 30} t="10,000 runs" size={34} anchor="end" />
             <line x1={xp(2040) + 4} x2={xp(2040) + 12} y1={fy(s90)} y2={fy(s90)} stroke={MISTC} />
             <line x1={xp(2040) + 4} x2={xp(2040) + 12} y1={fy(s10)} y2={fy(s10)} stroke={MISTC} />
             <Tag x={xp(2040) + 16} y={fy(s90) + 7} t={'×' + Math.round(s90).toLocaleString('en-US')} size={20} c={MISTC} mono />
@@ -490,7 +490,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     </AbsoluteFill>
     <GridAreas T={T} c={gc} />
     <div style={{opacity: mo}}><Title t="The premise" sub="simulation · linear axes · the climb shaded in lime" /></div>
-    <div style={{opacity: morph}}><Title t="About four thousand runs" sub="one dot = one simulated future · brightness = AI computing power in 2040" /></div>
+    <div style={{opacity: morph}}><Title t="Ten thousand runs" sub="one set of policy choices · one dot = one simulated future · brightness = AI computing power in 2040" /></div>
     <Caption t={cap} />
   </AbsoluteFill>;
 };

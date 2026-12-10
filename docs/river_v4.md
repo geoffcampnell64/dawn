@@ -49,3 +49,6 @@ What a viewer now catches, beat by beat: open problems as lines from the year po
 ## L65 re-record slot (76,000 lines)
 
 `export const L65_76K` in River.tsx (null = off). Set it to the new take's word time of "Five" ("Five days later, another team rewrote it in seventy-six thousand lines"): under "confirmed within a day" a short mint bar appears at true scale (76,000 lines = 7.6% of one 1,000,000-line strand) with "5 days later: 76,000 lines / another team's rewrite" (48/28 px). Preview: `review/options/river/v04_slot76k_preview_f1041.jpg`. After the re-record, re-sync the L65 `A + s` times that follow "day" (reader at A+36.76, caption fades) and L67's start from `vo/P3/lines.json`.
+
+## v05: VO v5 re-take of L65 (10 Dec)
+L65 is 5.93 s longer; every L65 cue now reads the take's word times (`w(word, n)` from vo/P3/L65.words.json), so a new take re-syncs. "lines of Lean, a language for proofs that a computer can check" (32 px) names Lean as spoken. `L65_76K = w('Five')`: "5 days later, another team’s rewrite:" (32 px) on "Five"; "rewrote" → "thousand" a copy of the 17 strands squeezes into one true-scale bar (76,000 = 7.6% of one 1,000,000-line strand) while the 17,000,000 dims to a ghost; "76,000 lines" (48 px) on "seventy-six"; the reader then crawls the ghost on "Alpöge". Stills: `review/options/river/v05_*` (P3A frames, half size).

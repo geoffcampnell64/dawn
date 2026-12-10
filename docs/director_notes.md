@@ -80,3 +80,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - L65 approved 10 Dec: names Lean + adds the 76,000-line rewrite. Applied to script v11 and parts. Re-record batch (after v5): L65 + v5-driven lines (L21 etc.), list goes to Geoff first.
 - 10 Dec access: Pexels is closed to new signups; never ask Geoff for a Pexels key. No DVIDS. No music until visuals are done. Hosts added: NIST, Poly Haven, Sketchfab (token optional, Geoff may add later).
 - 10 Dec: Geoff approved my four v5 recommendations (judge to 2040; keep build recentring; "in 2028"/"about two hundred cubes"; keep dividend weight + disclose). Re-record waits: he hears every changed line with context first (docs/rerecord_v5_lines.md).
+- 10 Dec picks (artifact "Dawn: four picks"): Amodei = take A; premise = option A (timeline, then the fan); hall = wants full renders of A and C to compare; cut the unspoken "bn people" labels.

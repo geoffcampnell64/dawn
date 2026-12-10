@@ -31,3 +31,20 @@ out['typical_good_run'] = {'arm': 'Pact', 'run_id': 4316, 'note': 'V5_RESULTS me
 assert out['arms']['Pact']['cls'][4316] == 'w'
 OUT.write_text(json.dumps(out, separators=(',', ':')))
 print(OUT, {k: v['counts'] for k, v in out['arms'].items()})
+
+# ---- the Premise fan (Section B, L21): Pact AI computing power per quarter 2027 Q1-2040 Q4, 10/50/90% of runs and the
+#      typical good run 4316 (same keys as wg4.json's compute block) -> motion/src/data/wg5_compute.json
+import numpy as np
+parts = [pd.read_csv(ROOT / f'data/wargame/v5/data/timeseries_Pact_{k}.csv.gz', usecols=['run_id', 'quarter', 'compute']) for k in range(4)]
+ts = pd.concat(parts)
+ts['quarter'] = ts.quarter.str[:4].astype(int) + (ts.quarter.str[-1].astype(int) - 1) / 4   # 2027Q1 -> 2027.0 (as wg4.json)
+ts = ts[ts.quarter < 2041.0]
+piv = ts.pivot(index='quarter', columns='run_id', values='compute').sort_index()
+assert piv.shape[1] == 10000, piv.shape
+yrs = [float(q) for q in piv.index]
+q = lambda p: [round(float(v)) for v in np.percentile(piv.values, p, axis=1)]
+OUT2 = ROOT / 'motion/src/data/wg5_compute.json'
+OUT2.write_text(json.dumps({'source': 'data/wargame/v5 timeseries_Pact_*.csv.gz, compute (H100-equivalents, end of quarter); medoid = Pact typical good run 4316 · tools/data/export_wg5_runs.py',
+                            'years': yrs, 'compute': {'k': 'compute', 'name': 'Compute', 'unit': 'H100-equivalents', 's10': q(10), 's50': q(50), 's90': q(90),
+                                                      'medoid': [round(float(v)) for v in piv[4316].values]}}, separators=(',', ':')))
+print(OUT2, len(yrs), yrs[0], yrs[-1], piv[4316].values[0], piv[4316].values[-1])

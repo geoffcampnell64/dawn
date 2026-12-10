@@ -38,7 +38,8 @@ const fmt = (n: number) => Math.round(n).toLocaleString('en-GB');
 // type scale (screen px at 1920 x 1080): nothing a viewer must read is under 28 px; the source line is the only small text
 const TY = {src: 18, label: 28, body: 32, title: 32, key: 48, hero: 72};
 // L65 re-record (VO v5: "...confirmed it within a day. Five days later, another team rewrote it in seventy-six thousand lines.").
-// Part time of "Five"; null switches the beat off. On "rewrote" the 17 strands compress into one 76,000-line bar at true scale.
+// Part time of "Five"; null switches the beat off. "rewrote" -> "thousand": the 17 strands compress into one 76,000-line bar at
+// true scale; "5 days later, another team's rewrite:" lands on "Five", "76,000 lines" (48 px) on "seventy-six".
 export const L65_76K: number | null = w('Five');
 const rgba = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${cl(a).toFixed(3)})`;
 
@@ -310,7 +311,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     // the 76,000-line rewrite: on "rewrote ... lines." a copy of the 17 strands squeezes into one bar at true scale (one strand =
     // 1,000,000 lines = H px, so 76,000 lines = 7.6% of one strand); the 17,000,000 stays behind as a dimmer ghost.
     const on76 = L65_76K !== null, hh = H * 0.076, rx = ox + (17 * 30 + 44) * s, bx = rx, by = oy + 404 * s;
-    const cu = on76 ? sm((t - w('rewrote')) / (w('lines.') - w('rewrote'))) : 0, ghost = 1 - 0.55 * cu;
+    const cu = on76 ? sm((t - w('rewrote')) / (w('thousand') - w('rewrote'))) : 0, ghost = 1 - 0.55 * cu;
     const strand = (k: number, h: number, x0: number, y0: number, sx: number, sy: number, a: (yy: number) => string | null) => {
       const base = Math.floor(scroll / 4), frac = scroll % 4;
       for (let j = 0; j * 4 < h; j++) {
