@@ -2,6 +2,9 @@
 //  - L19: a bare year line, no y axis, no box. "2027": an automated AI researcher (a small living mind on the line); "2028 or 2029":
 //    superintelligence, a bracket over 2028-29 with a larger living mind. The climb (shown earlier in A17-A19) is a lime dotted stretch
 //    of the line itself, 2027 -> 2029, labelled illustrative. "slip": mist copies of both marks slide two years right.
+//  - L19 sources (VO 10 Dec RSI re-take, same continuous shot): on "AI Futures Project" a small tag pins under 2027; on "economists" a
+//    second small tag pins under the end of 2028 (the 2028 half of the bracket brightens on "end of 2028"). Both leave on "If the
+//    dates slip", before the slip marks come in.
 //  - L21: the line drops to become the x axis and the window opens out to 2040 ("the years to 2040"); a linear y axis rises out of it
 //    and the typical good run (white, dashed from today) draws to 2040. The big dates shrink to two mono tags on the axis.
 //    "ten thousand times": the 10,000 runs of the Pact's policies grow out of today to 2040 as white hairlines, in four waves (the runs
@@ -59,6 +62,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const cSlip = cue('L19', 'slip'), cLater = cue('L19', 'later', 1, true), cL21 = lineStart('L21'), c2040 = cue('L21', '2040');
   const c10k = cue('L21', ['ten thousand', '4,000', 'four thousand']), cShock = cue('L21', 'shocks'), cM = cue('L21', 'simulation', 2), gc = gridCues();
   const tL23 = lineStart('L23');
+  const cFut = cue('L19', 'futures'), cEcon = cue('L19', 'economists'), cBet = cue('L19', 'better'), cEnd28 = cue('L19', 'end');
 
   // ---- scales (pure functions of T) ----
   const drop = smooth(lin(T, cL21, cL21 + 1.4));                       // the year line drops to become the x axis
@@ -80,6 +84,9 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const laterA = snap(lin(T, cLater - 0.3, cLater)) * (1 - smooth(lin(T, cL21, cL21 + 0.8)));
   const bigA = 1 - smooth(lin(T, cL21, cL21 + 0.9));                  // the big dates hand over to small tags on the axis
   const fanA = snap(lin(T, c10k, c10k + 0.4)) * mo;
+  const srcOut = 1 - smooth(lin(T, cSlip - 0.9, cSlip - 0.3));       // the two source tags leave on "If the dates slip"
+  const futA = snap(lin(T, cFut, cFut + 0.35)) * srcOut, econA = snap(lin(T, cEcon, cEcon + 0.35)) * srcOut;
+  const betA = snap(lin(T, cBet, cBet + 0.35)) * srcOut, e28A = smooth(lin(T, cEnd28, cEnd28 + 0.6)) * srcOut;
 
   const dots = useMemo(makeDots, []);
   const mR = useMemo(() => buildMind(2027, 420, 800, 120, true), []), mS = useMemo(() => buildMind(2029, 900, 1600, 120, true), []);
@@ -155,6 +162,8 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
   const cap = T >= cM + 0.7 ? 'simulation (v5): the Pact’s policies, 10,000 runs · one dot = one run · brightness = its AI computing power in 2040 · ring: the typical run that goes well (run 4316)'
     : T >= cL21 + 0.5 ? 'simulation (v5): AI computing power, × today (104 million H100-equivalents, 2027 Q1) · white hairlines: all 10,000 runs of the Pact’s policies\ndashed: the typical run that goes well (run 4316), simulated from today (Dec 2026) · linear axes'
+    : T >= cEcon && T < cSlip - 0.3 ? 'this film’s premise · lime: the climb, as shown earlier (illustrative model) · tags: AI Futures Project (Nov 2026); Jones et al., Anthropic Institute Working Paper 2026-04 (10 Dec 2026)'
+    : T >= cFut && T < cSlip - 0.3 ? 'this film’s premise · lime: the climb, as shown earlier (illustrative model) · tag: AI Futures Project forecasts (Nov 2026)'
     : T >= c27 - 0.2 ? 'this film’s premise · lime: the climb, as shown earlier (illustrative model)' : '';
 
   return <AbsoluteFill style={{background: '#000'}}>
@@ -190,6 +199,18 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
         {a28 > 0 && bigA > 0 && <text x={mid} y={TY - 70} opacity={bigA} fill={K.white} fontSize={dS} textAnchor="middle" fontFamily={F_NARRATOR} fontWeight={300} style={{fontStretch: '125%'}}>
           <tspan opacity={a28}>2028</tspan><tspan opacity={a29}>–29</tspan></text>}
         {climb > 0.2 && bigA > 0 && <g opacity={bigA}><Tag x={xp(2027)} y={TY + 76} t="the climb, as shown earlier · illustrative" size={19} c={LIME} mono /></g>}
+        {/* the two sources, small tags pinned under their dates */}
+        {futA > 0.01 && <g opacity={futA}>
+          <line x1={xp(2027)} x2={xp(2027)} y1={TY + 94} y2={TY + 154} stroke={STEEL} strokeWidth={1.5} />
+          <Tag x={xp(2027) + 12} y={TY + 118} t="AI Futures Project forecasters" size={22} c={K.white} />
+          <Tag x={xp(2027) + 12} y={TY + 146} t="as of Nov 2026" size={18} c={STEEL} mono />
+        </g>}
+        {e28A > 0.01 && <line x1={xp(2028)} x2={xp(2029)} y1={TY - 46} y2={TY - 46} stroke={K.white} strokeWidth={3} opacity={e28A} />}
+        {econA > 0.01 && <g opacity={econA}>
+          <line x1={xp(2029)} x2={xp(2029)} y1={TY + 94} y2={TY + 154} stroke={STEEL} strokeWidth={1.5} />
+          <Tag x={xp(2029) + 12} y={TY + 118} t="Anthropic economists, Dec 2026" size={22} c={K.white} />
+          <g opacity={betA}><Tag x={xp(2029) + 12} y={TY + 146} t="better than even, by end of 2028" size={18} c={STEEL} mono /></g>
+        </g>}
         {/* the slip: both marks, two years later (illustrative) */}
         {gA > 0.01 && <g opacity={gA}>
           <g stroke={MISTC} strokeDasharray="6 6" strokeWidth={1.5} fill="none">

@@ -21,7 +21,7 @@ const MACH = Y2030.machine_thinking_Thr, PEOP = Y2030.human_thinking_Thr;     //
 // ---- shot boundaries (Part time). The card dissolves out over ThinkingWork (cardout/CardExit); the footage arrives just before
 // "science"; the River dissolves in so that it is fully up, and starts drawing, on "mathematics".
 export const SCI_IN = w65('science') - 0.25, SCI_X = 0.3;                      // footage dissolve: SCI_IN -> SCI_IN + SCI_X
-export const RIV_IN = w65('mathematics,') - 0.35, RIV_X = 0.45;              // River dissolve: RIV_IN -> RIV_IN + RIV_X
+export const RIV_IN = w65('mathematics,') - 0.25, RIV_X = 0.35;              // River dissolve: RIV_IN -> RIV_IN + RIV_X
 
 // Option for "far more thinking work than all the people on Earth combined" (stills: review/options/p3_intro/):
 //   'lines'  one line = 1 trillion hours of thinking work a year: 225 mint lines flow in and widen into a band (machines), then
@@ -76,7 +76,7 @@ const drawLines = (ctx: CanvasRenderingContext2D, t: number) => {
     const head = 1980 * eo(u), y = MY0 + k * GAP;
     ctx.fillStyle = rgba(MINT, 0.42); ctx.fillRect(-20, y, head + 20, 1);
     ctx.fillStyle = rgba(MINT, 0.95);
-    for (let x = (flow * (0.85 + 0.3 * hash(k)) + hash(k + 9) * 140) % 140 - 20; x < head; x += 140) ctx.fillRect(x, y - 0.3, 9, 1.6);
+    for (let x = (flow + hash(k + 9) * 230) % 230 - 20; x < head; x += 230) ctx.fillRect(x, y - 0.3, 10, 1.6);
     if (u < 1) { ctx.fillStyle = rgba('#FFFFFF', 0.9); ctx.fillRect(head - 3, y - 0.5, 4, 2); }
   }
   // people: filaments converge into NP lines; after "combined" only the two lines remain, brighter
@@ -114,7 +114,7 @@ const drawLines = (ctx: CanvasRenderingContext2D, t: number) => {
   text(ctx, 'machines', 1840, MY0 - 22, TY.key, MINT, rp(t, T_MACH - 0.05, T_MACH + 0.45), {w: 600, align: 'right'});
   text(ctx, 'all the people on Earth', 1840, PY - 26, TY.key, EMBER, rp(t, T_PEOPLE - 0.2, T_EARTH + 0.1), {w: 600, align: 'right'});
   text(ctx, 'combined', 1840, PY + 44, TY.label, EMBER, rp(t, T_COMB, T_COMB + 0.5), {align: 'right'});
-  text(ctx, `Start of 2030, a year’s thinking work: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation) · people ${PEOP.toFixed(1)} trillion (ILO 2026 thinking-work share, projected)`,
+  text(ctx, `Thinking work a year at the start of 2030: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation) · people ${PEOP.toFixed(1)} trillion (ILO 2026 share)`,
     80, 1058, TY.src, STEEL, 0.9 * rp(t, T_MACH, T_MACH + 0.5), {mono: true});
 };
 

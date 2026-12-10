@@ -148,10 +148,10 @@ const FLOW: number[] = [0];
 for (let f = 1; f < 2400; f++) FLOW.push(FLOW[f - 1] + 55 / cam(A - 1 + f / FPS).z / FPS);
 const flowAt = (t: number) => { const f = cl((t - (A - 1)) * FPS, 0, 2398), i = Math.floor(f); return FLOW[i] + (FLOW[i + 1] - FLOW[i]) * (f - i); };
 // v06 (docs/p3_intro_fix.md): the river draws itself from "mathematics" on, not before. A sweep year runs from 1735 (Goldbach
-// springs at once) and eases, over 3 s, onto a front that stays just past the camera's right edge (running max, so it never
-// goes back), so every thread visibly flows in from its spring as the narrator says "mathematics … checked without a
-// laboratory", and the rest of the river is complete before the camera ever sees it.
-const T_MATH = w('mathematics,'), SW0 = 1735, SW_RAMP = 3.0;
+// springs at once) and runs steadily, from "mathematics" to the end of "laboratory", to a front that stays just past the
+// camera's right edge (running max, so it never goes back): the thread heads cross the frame as the narrator says
+// "… checked without a laboratory", and the rest of the river is complete before the camera ever sees it.
+const T_MATH = w('mathematics,'), SW0 = 1735, SW_RAMP = w('laboratory.') + 0.9 - w('mathematics,');
 const SWR: number[] = [];
 for (let f = 0, m = -Infinity; f < 2400; f++) {
   const tt = T_MATH + f / FPS, c = cam(tt), right = T0 + ((c.cx + 960 / c.z - XL) * (TE - T0)) / (XR - XL) + 25;
@@ -160,7 +160,8 @@ for (let f = 0, m = -Infinity; f < 2400; f++) {
 export const sweepYear = (t: number) => {
   if (t < T_MATH) return -Infinity;
   const f = Math.min(2399, Math.floor((t - T_MATH) * FPS)), front = Math.max(SW0, SWR[f]);
-  return Math.min(TE + 1, SW0 + (front - SW0) * sm((t - T_MATH) / SW_RAMP));
+  const u = cl((t - T_MATH) / SW_RAMP), g = u < 0.12 ? (u * u) / 0.24 : u - 0.06;            // soft start, then steady
+  return Math.min(TE + 1, SW0 + (front - SW0) * (g / 0.94));
 };
 
 const at = (th: Th, s: number): [number, number, number] => {                       // point + heading at arc length s

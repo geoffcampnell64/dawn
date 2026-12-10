@@ -1,5 +1,5 @@
 {
- "_note": "v03 (10 Dec, Geoff: dead air after L3): L05v2 now starts 0.62 s after L03v2's audio ends (was 3.8 s); everything from L05v2 on moved 77 frames (3.2083 s) earlier. The people shots are 1.875 / 1.625 / 1.958 s; A03-cubezone (VOXEL) cuts in on 'hours,' 0.75 s into L05v2. Clip 'from' = seconds into the source; audio 'from'/'to' = frames into the file (L05v2 split in the silence after 'hours.' to hold the sum 1.2 s); comp 'lead' = frames its first frame is held before its own clock starts.",
+ "_note": "v03 (10 Dec, Geoff: dead air after L3): L05v2 now starts 0.62 s after L03v2's audio ends (was 3.8 s); everything from L05v2 on moved 77 frames (3.2083 s) earlier. The people shots are 1.875 / 1.625 / 1.958 s; A03-cubezone (VOXEL) cuts in on 'hours,' 0.75 s into L05v2. Clip 'from' = seconds into the source; audio 'from'/'to' = frames into the file (L05v2 split in the silence after 'hours.' to hold the sum 1.2 s); comp 'lead' = frames its first frame is held before its own clock starts. v04 (10 Dec, RSI-paper VO re-takes L07/L09): A10 ends on the new L7 'A' (16.20 s into L7); A11 10.22 s (2.3 s hold after 'weeks', same pause as before); L09 at 71.7467 (+0.28); A12 = the RSI working-paper beat, 13.24 s to 'Anthropic says'; A13 8.06 s; L11 on (same 0.34 s pause after L9's speech) moved 0.50 s earlier.",
  "shots": [
   {
    "at": 0,
@@ -28,61 +28,61 @@
   },
   {
    "at": 49.75,
-   "dur": 12.1167,
+   "dur": 11.7767,
    "kind": "comp",
    "src": "A10-paper",
    "lead": 9
   },
   {
-   "at": 61.8667,
-   "dur": 9.6,
+   "at": 61.5267,
+   "dur": 10.22,
    "kind": "comp",
    "src": "A11-metr"
   },
   {
-   "at": 71.4667,
-   "dur": 14.24,
+   "at": 71.7467,
+   "dur": 13.24,
    "kind": "comp",
    "src": "A12-paper"
   },
   {
-   "at": 85.7067,
-   "dur": 7.84,
+   "at": 84.9867,
+   "dur": 8.06,
    "kind": "comp",
    "src": "A13-share"
   },
   {
-   "at": 93.5467,
+   "at": 93.0467,
    "dur": 4.8,
    "kind": "clip",
    "src": "sectionA/a14_campus.mp4"
   },
   {
-   "at": 98.3467,
+   "at": 97.8467,
    "dur": 2.14,
    "kind": "clip",
    "src": "sectionA/a14_wafer.mp4"
   },
   {
-   "at": 100.4867,
+   "at": 99.9867,
    "dur": 11.32,
    "kind": "comp",
    "src": "A15-weeks"
   },
   {
-   "at": 111.8067,
+   "at": 111.3067,
    "dur": 3.74,
    "kind": "clip",
    "src": "sectionA/a16_hall.mp4"
   },
   {
-   "at": 115.5467,
+   "at": 115.0467,
    "dur": 27.14,
    "kind": "comp",
    "src": "A17-loop"
   },
   {
-   "at": 142.6867,
+   "at": 142.1867,
    "dur": 3.54,
    "kind": "clip",
    "src": "sectionA/a20_towers.mp4"
@@ -108,18 +108,18 @@
    "src": "vo/L07.mp3"
   },
   {
-   "at": 71.4667,
+   "at": 71.7467,
    "src": "vo/L09.mp3"
   },
   {
-   "at": 93.5467,
+   "at": 93.0467,
    "src": "vo/L11.mp3"
   },
   {
-   "at": 115.5467,
+   "at": 115.0467,
    "src": "vo/L13.mp3"
   }
  ],
- "total": 146.2267,
+ "total": 145.7267,
  "city_eight": 1.96
 }

@@ -129,7 +129,7 @@ const fmt = (m: number) => (m < 90 ? `${Math.round(m)} minutes` : `${Math.round(
 // new L7 words, shot time (L7 - 16.20): few 0.12 · years 0.40 · ago 0.64 · meant 1.12 · tasks 1.44 · minutes 2.32 · now 3.08 · means 3.64 ·
 // more 3.88 · two 4.28 · working 4.52 · days 5.12 · and 5.76 · curve 6.20 · it 6.76 · soon 7.04 · means 7.28 · weeks 7.48 (ends 8.28)
 const A11_ARR = [0.20, 0.45, 0.70, 1.45, 1.65, 2.50, 2.65, 2.80, 2.95, 3.10, 3.40, 3.58, 3.76, 3.94, 4.12, 4.30, 4.48, 4.66];
-const T_LAND = 5.12, T_LAST = 4.80, T_FIT = 5.70;                                        // readout lands on "days,"; last-measured label; trend draws
+const M_LAND = 5.12, T_LAST = 4.80, T_FIT = 5.70;                                        // readout lands on "days,"; last-measured label; trend draws
 const MP = {l: 230, r: W - 170, t: 250, b: 880}, MH = MP.b - MP.t, TOPV = 1 + 24 / MH;     // plot box; data shows up to 24 px above P.t
 const mxp = (x: number) => MP.l + ((x - X0) / (X1 - X0)) * (MP.r - MP.l), myr = (px: number) => X0 + ((px - MP.l) / (MP.r - MP.l)) * (X1 - X0);
 const sstep = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -165,7 +165,7 @@ const tickTxt = (m: number) => { const sec = m * 60, h = m / 60, d = m / 1440;
   if (h < 47.5) return Math.round(h) === 1 ? '1 hour' : `${Math.round(h)} hours`;
   return `${d.toFixed(1)} days`; };
 const RB = {x: MP.l + 30, y: MP.t + 20, w: 520, w1: 790, h: 150};
-export const A11_SECONDS = 10.28;
+export const A11_SECONDS = 10.22;
 const WEEKS_END = fit(X_END) / (5 * WD);                                                 // ≈ 2.7 working weeks at mid-2027
 const PAYOFF = `nearly ${Math.ceil(WEEKS_END)} working weeks by mid-2027`;
 if (WEEKS_END < 2.5 || WEEKS_END >= 3) throw new Error(`A11 payoff wording: ${WEEKS_END.toFixed(2)} working weeks`);
@@ -221,11 +221,11 @@ export const ChartMetr: React.FC = () => {
   const vTop = z * TOPV, gl = (v: number) => (v / z > 1.04 ? 0 : c01((v / z - 0.10) / 0.10));
   const stage1 = s >= 3.40 && s < D0;
   // readout: the measured head only; it stops at the last measurement and lands on "more than two working days"
-  const hd = poly.length ? poly[poly.length - 1] : null, landed = s >= T_LAND;
+  const hd = poly.length ? poly[poly.length - 1] : null, landed = s >= M_LAND;
   const rv = hd ? hd.v : 0, rx = hd ? hd.x : X0;
   const rTxt = landed ? 'more than two working days' : tickTxt(rv), rSub = landed ? `${(LAST.v / 60).toFixed(1)} hours · ${monTxt(LAST.x)} · last measured` : `${monTxt(rx)} · measured`;
-  const rA = c01((s - A11_ARR[0]) / 0.15), rPop = landed ? 1 + 0.06 * (1 - snap((s - T_LAND) / 0.25)) : 1;
-  const rW = landed ? RB.w + (RB.w1 - RB.w) * snap((s - T_LAND) / 0.2) : RB.w;
+  const rA = c01((s - A11_ARR[0]) / 0.15), rPop = landed ? 1 + 0.06 * (1 - snap((s - M_LAND) / 0.25)) : 1;
+  const rW = landed ? RB.w + (RB.w1 - RB.w) * snap((s - M_LAND) / 0.2) : RB.w;
   return <AbsoluteFill style={{background: '#000'}}>
     <Svg>
       {LADDER.map(([v, t]) => { const a = gl(v); return a > 0 && <g key={t} opacity={a}><line x1={P.l - 12} x2={P.l} y1={yp(v)} y2={yp(v)} stroke={K.mist} />
@@ -307,10 +307,10 @@ const CODE = {range: {x: mo(2025, 2), lo: 1, hi: 4, t: 0.25}, may: {x: mo(2026, 
 const TODAY_X = 2026 + 11 / 12 + 9 / 365;
 const HC_PX = 0.04, HC_BW = 92, HC_X = [1500, 1660], HC_T = [3.55, 4.4];
 const HEAD = [{n: 3800, date: 'early 2026'}, {n: 5300, date: 'Sep 2026'}];
-// VO 10 Dec RSI re-take: the shot now starts on L9 13.24 s ("Anthropic") and lasts 8.03 s; the beats above (timed on the old take, shot
+// VO 10 Dec RSI re-take: the shot now starts on L9 13.24 s ("Anthropic") and lasts 8.06 s; the beats above (timed on the old take, shot
 // 0 = old L9 14.24) are mapped word by word onto the new take: new shot time -> old shot time (says, AI, Claude, quarter, research,
 // none, start, end of shot).
-const A13_MAP: [number, number][] = [[0, 0], [0.56, 0.20], [1.08, 0.70], [1.68, 1.38], [3.32, 2.88], [4.20, 3.64], [5.88, 5.26], [6.44, 6.12], [8.03, 7.84]];
+const A13_MAP: [number, number][] = [[0, 0], [0.56, 0.20], [1.08, 0.70], [1.68, 1.38], [3.32, 2.88], [4.20, 3.64], [5.88, 5.26], [6.44, 6.12], [8.06, 7.84]];
 const a13t = (x: number) => { if (x <= 0) return x; for (let i = 1; i < A13_MAP.length; i++) if (x <= A13_MAP[i][0]) { const [a, b] = A13_MAP[i - 1], [c, d] = A13_MAP[i]; return b + ((d - b) * (x - a)) / (c - a); }
   const [c, d] = A13_MAP[A13_MAP.length - 1]; return d + (x - c); };
 export const ChartShare: React.FC = () => {
