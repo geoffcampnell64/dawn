@@ -183,7 +183,7 @@ export const ChartShare: React.FC = () => {
     {[25, 50, 75, 100].map((v) => <g key={v}><line x1={360} x2={1200} y1={BASE - v * PCT_PX} y2={BASE - v * PCT_PX} stroke={K.line} strokeOpacity={0.35} strokeDasharray="2 6" />
       <Tag x={345} y={BASE - v * PCT_PX + 7} t={`${v}%`} size={20} c={K.mist} mono anchor="end" /></g>)}
     <Tag x={345} y={BASE + 7} t="0" size={20} c={K.mist} mono anchor="end" />
-    <Tag x={345} y={TOP - 34} t="share of Anthropic's R&D staff time" size={20} c={K.mist} mono anchor="start" />
+    <g transform={`translate(262 ${(BASE + TOP) / 2}) rotate(-90)`}><Tag x={0} y={0} t="share of Anthropic's R&D staff time" size={20} c={K.mist} mono anchor="middle" /></g>
     {geo.map((g) => g.hI > 0 && <rect key={g.date} x={g.x} y={g.yI} width={BW} height={g.hI} fill="none" stroke={K.white} strokeOpacity={0.5} strokeWidth={1} />)}
     {geo.map((g, i) => <g key={g.date} opacity={lab(i ? 2.25 : 0.85)}><Tag x={g.x + BW / 2} y={BASE + 42} t={g.date} size={24} c={K.mist} mono anchor="middle" /></g>)}
     <g opacity={lab(2.95)}><line x1={aug.x + BW + 8} x2={aug.x + BW + 28} y1={aug.yI + aug.hI / 2} y2={aug.yI + aug.hI / 2} stroke={K.white} strokeOpacity={0.6} />
