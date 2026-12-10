@@ -8,6 +8,7 @@ import lines from '../../../vo/P1/lines.json';
 import words from '../../../vo/P1/words.json';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
+import {cueIn} from './spoken';
 
 export {INKS};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -23,13 +24,9 @@ export const IVORY = '#F5E6DE', MIST = '#A8895C', LINE = '#6B5546', HAIR = 'rgba
 const START: Record<string, number> = Object.fromEntries((lines as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
 const WORDS = words as unknown as Record<string, [string, number, number][]>;
 export const lineStart = (L: string) => START[L];
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9,]/g, '');
-/** absolute start time of the n-th word in line L that starts with `w` (case/punctuation ignored) */
-export const cue = (L: string, w: string, n = 1, end = false) => {
-  const ws = WORDS[L]; let k = 0;
-  for (const [t, a, b] of ws) if (norm(t).startsWith(norm(w)) && ++k === n) return START[L] + (end ? b : a);
-  throw new Error(`cue not found: ${L} ${w} ${n}`);
-};
+/** absolute start time of the n-th occurrence of word/phrase `w` in line L (digits or spelled-out numbers both match; see
+ *  spoken.ts); `w` may be a list of alternatives, the first found wins */
+export const cue = (L: string, w: string | string[], n = 1, end = false) => START[L] + cueIn(WORDS[L], L, w, n, end);
 export const lineEnd = (L: string) => { const ws = WORDS[L]; return START[L] + ws[ws.length - 1][2]; };
 
 export const useT = (t0: number) => t0 + useCurrentFrame() / FPS;
