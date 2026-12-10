@@ -194,3 +194,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-10,P6-011,fal,bytedance/seedream/v5.5/text-to-image,p6_coral_nursery_v1,~$0.03,y
 2026-12-10,P6-019,fal,bytedance/seedream/v5.5/text-to-image,p6_dac_wall_v1,~$0.03,n
 2026-12-10,P6-019,fal,bytedance/seedream/v5.5/text-to-image,p6_dac_wall_v2,~$0.03,y
+2026-12-10,P4-018b,fal,bytedance/seedream/v5.5/text-to-image,p4_sst_line_v1,~$0.03,test
+2026-12-10,P4-019,fal,bytedance/seedream/v5.5/text-to-image,p4_drone_stringing_v1,~$0.03,test

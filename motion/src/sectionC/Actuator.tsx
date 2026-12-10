@@ -317,8 +317,8 @@ export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
     <Svg>
       {label(cMot, proj(rig.G.hous, 75 * D2R, 44, 76), -150, 'frameless torque motor', 'wound stator · magnet rotor')}
       {label(cGear, proj(rig.G.gear, -95 * D2R, 37, 49), 190, 'strain-wave gear · 100:1', 'flexspline: 200 teeth · circular spline: 202')}
-      {label(cBat, proj(rig.cell, 0, 0, 0), -150, 'battery cell', 'Li-ion · the pack sits in the torso', true)}
-      {label(cSens, proj(rig.G.enc, 62 * D2R, 44, 80), -120, 'encoder: the position sensor', 'disc and optical read head', true)}
+      {label(cBat, proj(rig.cell, 0, 0, 0), 90, 'battery cell', 'Li-ion · the pack is in the torso')}
+      {label(cSens, proj(rig.G.enc, 62 * D2R, 44, 80), -120, 'encoder', 'position sensor: disc + read head')}
     </Svg>
     <Caption t="one humanoid joint actuator, running · illustration in code: speeds slowed, flex exaggerated ×6; tooth counts and the 100:1 ratio are real" />
   </AbsoluteFill>;
