@@ -290,6 +290,15 @@
   ]
  },
  {
+  "id": "d-curves",
+  "title": "Decision · One curve language for the three growth charts",
+  "body": "The three curves are different things: METR = how long a task AI can finish; \"The climb\" = how much today's chips can do as software improves; \"The bend\" (premise) = how many chips exist (in H100-equivalents). Each gets its own colour, line style, axis label and a shared \"today\" marker, and all three use the same network fill bound tightly to the line. The premise chart is already fixed (rendering as v07). Apply the same treatment to the METR and climb charts? Details: https://github.com/geoffcampnell64/dawn/blob/main/docs/design_curves.md",
+  "options": [
+   "Yes, apply to all",
+   "Premise only"
+  ]
+ },
+ {
   "id": "d-clips",
   "title": "Action · Two clips I need from you",
   "body": "(1) A modern humanoid working on a production line (Figure at BMW, Apptronik at Mercedes, UBTech Walker S at Zeekr/BYD, Agility Digit). (2) Robots being built (FANUC/ABB/KUKA robot factory). Licence: CC0, CC BY, public domain, or written permission. Put them in assets/incoming/ and push, or send me a link. Details: docs/sources_C.md",
