@@ -93,8 +93,7 @@ def build(r, arm, seed):
     df['industry_new_process_share_2040'] = H['ind_share'][M.Q40]; df['post_quantum_share_2040'] = H['pq'][M.Q40]
     # ---- labour layer, option B (per run, no feedback) ----
     lab = LB.run_labour(H['eng'], H['tau'], H['elec'], r['si'], M.YEARS)
-    for k_, v in lab.items(): df[k_] = v
-    return df
+    return pd.concat([df.copy(), pd.DataFrame({k_: v for k_, v in lab.items()}, index=df.index)], axis=1)
 
 def events(r, arm):
     dr, cl = r['drawn'], r['catlog']

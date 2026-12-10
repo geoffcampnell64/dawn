@@ -11,8 +11,8 @@ DIR=$ROOT/renders/_chunks/$COMP-$HASH; mkdir -p $DIR
 cd $ROOT/motion
 B=$ROOT/renders/_chunks/bundle-$HASH
 [ -f $B/index.html ] || { rm -rf $B; npx remotion bundle $ENTRY --out-dir $B --log=error; }
-N=$(npx remotion compositions $B --browser-executable=$BROWSER --log=error "$@" 2>/dev/null | awk -v c="$COMP" '$1==c{for(i=1;i<=NF;i++) if($i ~ /^[0-9]+$/ && $(i+1) ~ /\(/) print $i}' | head -1)
-[ -n "$N" ] || N=$(npx remotion compositions $B --browser-executable=$BROWSER --log=error 2>/dev/null | grep -E "^$COMP " | grep -oE "[0-9]+ \(" | head -1 | tr -dc 0-9)
+N=$(npx remotion compositions $B --browser-executable=$BROWSER "$@" 2>/dev/null | awk -v c="$COMP" '$1==c{for(i=1;i<=NF;i++) if($i ~ /^[0-9]+$/ && $(i+1) ~ /\(/) print $i}' | head -1 || true)
+[ -n "$N" ] || N=$(npx remotion compositions $B --browser-executable=$BROWSER 2>/dev/null | grep -E "^$COMP " | grep -oE "[0-9]+ \(" | head -1 | tr -dc 0-9 || true)
 [ -n "$N" ] || { echo "could not read duration of $COMP"; exit 1; }
 echo "$COMP: $N frames in chunks of $CH -> $DIR"
 : > $DIR/list.txt

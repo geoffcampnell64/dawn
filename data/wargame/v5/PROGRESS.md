@@ -13,3 +13,7 @@ Do not touch v4 (must still verify: `cd ../v4/code && python verify.py`).
 - Coordinator: suggested wording must follow film writing guide: sentences <=35 words; <=2 numbers/sentence; each number once; numbers as spoken words; no aphorisms; no "not X but Y"; end each line on a fact; minimal changes (only words the new number forces).
 - [x] model.py v5 edits done (hash per-run streams, horizon 2045, card wars, misuse sizes+war link, moratorium safety, SAI, dividend once)
 - [ ] calibrate_build.py running (scale for median Pact tau 2040Q4 = 2037.745)
+- [x] build scale calibrated on ACT: 1.0468 (median ACT tau 2040Q4 = 2037.745); alt "spine on calendar" scale 1.3551 (sensitivity)
+- [x] classes.py, labour.py (v4 medoid check reproduces 123 cubes v4conv, 18.3M/757M robots), outcomes.py, export.py (chunked, resumable)
+- [x] .gitignore: added /data/wargame/v5/data/**/*.gz etc.
+- [ ] FULL EXPORT: `cd code && nice -n 10 python export.py` (skips finished chunks; writes data/outcomes.csv.gz at end)
