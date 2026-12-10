@@ -106,7 +106,7 @@ export const OptA: React.FC = () => {
       <Tag x={xp(TODAY) - 8} y={TY - 34} t="today · Dec 2026" size={19} c={STEEL} mono anchor="end" />
       {/* y axis on L21 */}
       {yA > 0 && <g opacity={yA}>
-        {niceTicks(yMax).map((v) => { return <g key={f}><line x1={PL} x2={PR} y1={yp(v)} y2={yp(v)} stroke={STEEL} strokeOpacity={0.12} />
+        {niceTicks(yMax).map((v) => { return <g key={v}><line x1={PL} x2={PR} y1={yp(v)} y2={yp(v)} stroke={STEEL} strokeOpacity={0.12} />
           <Tag x={PL - 12} y={yp(v) + 7} t={'×' + v.toLocaleString('en-US')} size={19} c={STEEL} mono anchor="end" /></g>; })}
         <Tag x={PL - 40} y={210} t="AI computing power, × start of 2027 · simulation" size={20} c={STEEL} mono />
       </g>}
