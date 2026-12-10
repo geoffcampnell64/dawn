@@ -51,22 +51,28 @@ export const WARGAME_V4: CubeNumbers = {
   },
 };
 
-// ---- PENDING Geoff's approval: wargame v5 rerun (approximate; L25 must be re-recorded with these words first) ----
-// TODO on approval: replace SERIES_V5 with the v5 csv (data/wargame_labour_by_year.csv), fill `data` and the source lines
-// from it, check every `say` against the re-recorded L25 word for word, then set CN = WARGAME_V5.
-export const WARGAME_V5_PENDING: CubeNumbers = {
-  ...WARGAME_V4,
-  run: 'wargame v5 (PENDING)',
-  series: SERIES_V4,                                                        // placeholder: the beats below are hit regardless
-  y2030: {data: 200, cubes: 200, say: 'about 200'},
-  y2040: {data: 190000, cubes: 190000, say: '190,000'},
-  ratio: {data: 20000, cubes: 0, say: 'nearly 20,000'},
-  fullTime: {data: 80, cubes: 0, say: '80 trillion'},
-  perPerson: {data: 9100, cubes: 0, say: 'about 9,000'},                    // v5 table: 83 trillion ÷ 9.2 billion ≈ 9,100 (L25 "about nine thousand")
+// ---- CURRENT: wargame v5 (data/wargame_labour_by_year.csv: v5 Pact run 4316, the typical run among the good ones; yearly
+// rates at 1 Jan), the run L25 was re-recorded to (10 Dec): "in 2028", "by the start of 2030 ... about two hundred cubes",
+// "by 2040 ... nearly a hundred and ninety thousand cubes", "roughly twenty thousand times", "more than eighty trillion",
+// "about nine thousand for every person alive". Check: docs/wargame_review/V5_RESULTS.md (L25 rows).
+const SERIES_V5: [number, number][] = [[2027, 0.006476], [2028, 0.9583], [2029, 40.52], [2030, 224.6], [2031, 718.8], [2032, 2036], [2033, 3921],
+  [2034, 7669], [2035, 13450], [2036, 22710], [2037, 39510], [2038, 63930], [2039, 109800], [2040, 187700]];
+export const WARGAME_V5: CubeNumbers = {
+  ...WARGAME_V4,                                                            // 1800, 1900, today: historical + ILO, unchanged
+  run: 'wargame v5',
+  people2040: {data: 9.200, think: 2, phys: 7},                             // 2.300 + 6.900 in the simulation (not spoken)
+  series: SERIES_V5,
+  passSay: '2028',                                                          // "pass people in thinking work in 2028" (2028.18)
+  y2030: {data: 224.6, cubes: 200, say: 'about 200'},                       // "about two hundred cubes"
+  y2040: {data: 187700, cubes: 190000, say: 'nearly 190,000'},              // "nearly a hundred and ninety thousand cubes"
+  ratio: {data: 20400, cubes: 0, say: 'roughly 20,000'},                    // "roughly twenty thousand times all the work humanity does"
+  fullTime: {data: 83.4, cubes: 0, say: 'more than 80 trillion'},           // "more than eighty trillion of them working full time"
+  perPerson: {data: 9070, cubes: 0, say: 'about 9,000'},                    // "about nine thousand for every person alive"
   src: {...WARGAME_V4.src,
-    sim: 'machine work in human-equivalent hours · this film\'s simulation (v5), typical run',
-    ratio: 'simulation v5, 2040: machine hours ÷ all human work',
-    fullTime: '80 trillion = 190,000 trillion h ÷ 2,250 h a year (full-time) · 2040 population 9.2 billion (UN WPP 2024, medium) · simulation v5'},
+    sim: 'machine work in human-equivalent hours · this film\'s simulation, typical run: 225 trillion h a year at the start of 2030, 187,700 in 2040',
+    ratio: 'simulation, 2040: 187,700 trillion h ÷ 9.2 trillion h of all human work = 20,400',
+    fullTime: '83 trillion = 187,700 trillion h ÷ 2,250 h a year (full-time) · ÷ 9.2 billion people in 2040 (UN WPP 2024, medium) = 9,070 each · simulation',
+  },
 };
 
-export const CN: CubeNumbers = WARGAME_V4;
+export const CN: CubeNumbers = WARGAME_V5;

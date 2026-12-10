@@ -119,3 +119,4 @@
 22:10:52 start 97_P3A_v04
 22:11:11 FAIL  97_P3A_v04
 22:12:31 start 95_P2A_v03
+22:14 note: 80_OPENING_v10 requeued as 94a_OPENING_v10 (Root L25 cue throw fixed, robust cues sectionB/spoken.ts)

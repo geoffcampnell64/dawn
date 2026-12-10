@@ -10,7 +10,7 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {F_NARRATOR, FPS} from '../lib/theme';
-import {applyPose, buildVWorld, countAt, LAND_D, landP, launchTable, CORE_K, setCore, clamp01, easeOut, hash01, histN, lin, MX0, N_THINK, N_TODAY, PH, physX0, pop, project, setInst, smooth,
+import {applyPose, buildVWorld, countAt, LAND_D, landP, launchTable, CORE_K, setCore, clamp01, easeOut, hash01, histN, lin, MX0, N_THINK, N_TODAY, PH, physX0, project, setInst, smooth,
   THINK, VC, voxIn, VOX, VWorld, ZF} from './voxelWorld';
 import {CUT, KEYS, poseA} from './voxelCam';
 import {CN} from './cubeNumbers';
@@ -37,7 +37,11 @@ export const yearA = (T: number) => {
 };
 const LA = launchTable(voxCount, -1, CUT + 1);                                     // each voxel launches as the count passes it
 const WAVE0 = K.quarter, WAVE1 = K.thinking + 0.4, FLY0 = K.thinking + 0.55, FLY_SPREAD = 1.4, FLY_D = 0.9;
-const SPECK = Math.cbrt(Math.min(0.95, CN.series[0][1] * 1000));                   // 2027: 0.00067 trillion h = 0.67 voxel (a speck, no number shown)
+// 2027 (1 Jan, the simulation's start): v5 = 0.0065 trillion h = 6.5 voxels -> 6 whole voxels in a 3 x 2 patch (no number shown);
+// a run under one voxel (v4: 0.67) shows one speck scaled to its share instead.
+const V27 = CN.series[0][1] * 1000, NSPECK = V27 < 1 ? 1 : Math.round(V27), SPECK = V27 < 1 ? Math.cbrt(Math.max(0.3, V27)) : 1;
+const specAt = (i: number): [number, number] => [i % 3, Math.floor(i / 3)];
+const SPECK_SAY = V27 < 1 ? 'less than one voxel' : 'a few voxels';
 const fmtInt = (v: number) => Math.round(v).toLocaleString('en-US');
 
 export const CubeZone: React.FC = () => {
@@ -88,8 +92,12 @@ export const CubeZone: React.FC = () => {
     // the machines' 2027 work: one speck, less than a voxel
     const sp = easeOut(lin(T, K.machines, K.machines + 0.5));
     if (sp > 0) {
-      setInst(mvox, 0, MX0 + VOX / 2, VOX * SPECK / 2, ZF - VOX / 2, SPECK * sp);
-      mvox.setColorAt(0, c.set(VC.ink)); mvox.count = 1; mvox.instanceMatrix.needsUpdate = true; mvox.instanceColor!.needsUpdate = true;
+      for (let i = 0; i < NSPECK; i++) {
+        const [ix, iz] = specAt(i), si = easeOut(lin(T, K.machines + 0.08 * i, K.machines + 0.5 + 0.08 * i));
+        setInst(mvox, i, MX0 + VOX / 2 + ix * VOX, VOX * SPECK / 2, ZF - VOX / 2 - iz * VOX, SPECK * si);
+        mvox.setColorAt(i, c.set(VC.ink).multiplyScalar(0.8 + 0.35 * hash01(i, 5)));
+      }
+      mvox.count = NSPECK; mvox.instanceMatrix.needsUpdate = true; mvox.instanceColor!.needsUpdate = true;
     } else mvox.count = 0;
     world.renderer.render(world.scene, cam);
   }, [frame, world]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -105,13 +113,12 @@ export const CubeZone: React.FC = () => {
   // labels on the 3D
   const thinkTop = P((CN.today.think - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5), physTop = P(physX0(CN.today.think) + (CN.today.phys - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5);
   const labT = fade(T, FLY0 + FLY_SPREAD + FLY_D - 0.2), labP = fade(T, K.physical);
-  const sp = P(MX0 + VOX / 2, VOX * SPECK / 2, ZF - VOX / 2);
+  const sp = P(MX0 + VOX * (NSPECK > 1 ? 1.5 : 0.5), VOX * SPECK / 2, ZF - VOX * (NSPECK > 3 ? 1 : 0.5));
   const ring = lin(T, K.machines, K.machines + 0.6);
-  // the timeline's events (human totals; population on "more of us")
-  const popOp = fade(T, K.more - 0.1);
+  // the timeline's events (human totals)
   const events = [
-    {y: 1800, top: `${CN.y1800.say}*`, bottom: popOp > 0 ? `${pop(1800).toFixed(1)} bn people` : undefined, c: VC.ember, op: fade(T, K.cube2)},
-    {y: 1900, top: `${CN.y1900.say}*`, bottom: popOp > 0 ? `${pop(1900).toFixed(1)} bn people` : undefined, c: VC.ember, op: fade(T, K.two)},
+    {y: 1800, top: `${CN.y1800.say}*`, c: VC.ember, op: fade(T, K.cube2)},                 // no population labels (unspoken; Geoff 10 Dec)
+    {y: 1900, top: `${CN.y1900.say}*`, c: VC.ember, op: fade(T, K.two)},
     {y: 2026, top: CN.today.say, bottom: undefined, c: VC.ember, op: fade(T, K.eight)},
   ];
   const sources: [number, number, string][] = [
@@ -149,7 +156,7 @@ export const CubeZone: React.FC = () => {
     </svg>}
     <Leader from={[sp[0], sp[1] - 34]} to={[sp[0], sp[1] - 120]} c={VC.ink} op={lin(T, K.machines + 0.4, K.machines + 0.8)} />
     <Txt x={sp[0]} y={sp[1] - 172} s={32} c={VC.ink} a="center" op={fade(T, K.machines + 0.6)} p={wipe(T, K.machines + 0.6, 0.5)}>machines · 2027</Txt>
-    <Txt x={sp[0]} y={sp[1] - 134} s={24} c={VC.ink} a="center" op={fade(T, K.thinking7)} p={wipe(T, K.thinking7, 0.5)}>less than one voxel</Txt>
+    <Txt x={sp[0]} y={sp[1] - 134} s={24} c={VC.ink} a="center" op={fade(T, K.thinking7)} p={wipe(T, K.thinking7, 0.5)}>{SPECK_SAY}</Txt>
     <ScaleBar cam={cam} op={lin(T, 0.3, 0.9)} />
     <Timeline win={[1790, 2050]} year={Math.max(1800, year)} events={events} op={lin(T, K.rough - 0.2, K.rough + 0.6)} />
     {sources.map(([a, b, s], i) => <Source key={i} text={s} op={fade(T, a, b)} />)}

@@ -5,6 +5,8 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {INKS} from '../abstract/Neural';
+import labour from '../data/labour.json';
+import wg4 from '../data/wg4.json';
 import {Caption, COOL, EMB, H, HEAT, Head, LINE, MIST, STEEL, STEEL_D, Svg, T, TODAY, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const grid = 'rgba(255,255,255,0.07)';
@@ -60,16 +62,17 @@ export const Doubling: React.FC<{at: number}> = ({at}) => {
 };
 
 // ======================= P5-008 · robots added each year (simulation, dashed outlines) =======================
-// data/wargame_labour_by_year.csv robot_fleet_millions (end of year): 2030 6.6, 2031 7.2 … 2037 72.6, 2038 173.5.
-// Added in year Y = fleet(Y) - fleet(Y-1): 0.6 (2031) … 100.9 (2038). All types: the model has no humanoid-only series.
-const FLEET: Record<number, number> = {2030: 6.6, 2031: 7.2, 2032: 8.1, 2033: 9.6, 2034: 12.3, 2035: 18.3, 2036: 33.2, 2037: 72.6, 2038: 173.5};
+// ../data/labour.json (= data/wargame_labour_by_year.csv, wargame v5 Pact run 4316) robot_fleet_millions, the fleet at 1 Jan of each year.
+// Added during year Y = fleet(1 Jan Y+1) - fleet(1 Jan Y): 1.0 (2031) … 476 (2038). All types: the model has no humanoid-only series.
+// v5 note: L107 says "about a hundred million by 2038"; v5 adds ~100 M a year in 2036 and 476 M in 2038 (v4: 101 M). Flagged for Geoff.
+const FLEET: Record<number, number> = Object.fromEntries((labour as {year: number; robot_fleet_millions: number}[]).map((r) => [r.year, r.robot_fleet_millions]));
 export const Robots: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  const YRS = [2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038], V = YRS.map((y) => +(FLEET[y] - FLEET[y - 1]).toFixed(1));
+  const YRS = [2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038], V = YRS.map((y) => +(FLEET[y + 1] - FLEET[y]).toFixed(1));
   const t31 = cue('L107', 'million'), t38a = cue('L107', 'to', 1), t38 = cue('L107', 'thirty-eight');
   const land = YRS.map((_, k) => (k === 0 ? t31 : lerp(t38a + 0.1, t38 - 0.1, (k - 1) / 6)));
   const P = {l: 300, r: 1480, t: 250, b: 860};
-  const max = zoom(s, [[0, 0, 2], [land[3] - 0.1, land[7] + 0.4, 120]]);
+  const max = zoom(s, [[0, 0, 2], [land[3] - 0.1, land[7] + 0.4, Math.max(...V) * 1.15]]);
   const yp = (v: number) => P.b - (Math.min(v, max * 1.02) / max) * (P.b - P.t), bw = (P.r - P.l) / YRS.length;
   const canvas = useCanvas((ctx) => {                                    // inside each bar: a few ink nodes alive (machines)
     YRS.forEach((_, k) => {
@@ -87,13 +90,13 @@ export const Robots: React.FC<{at: number}> = ({at}) => {
       {YRS.map((y, k) => <T key={y} x={P.l + bw * (k + 0.5)} y={P.b + 40} t={String(y)} size={20} c={MIST} anchor="middle" mono />)}
       {YRS.map((y, k) => { if (s < land[k]) return null; const g = snap((s - land[k]) / 0.45), x0 = P.l + bw * k + bw * 0.18, w = bw * 0.64, top = lerp(P.b, yp(V[k]), g);
         return <rect key={y} x={x0} y={top} width={w} height={P.b - top} fill="rgba(212,240,0,0.08)" stroke={INKS[1]} strokeWidth={2} strokeDasharray="9 6" />; })}
-      <g opacity={fade(s, land[0] + 0.2, land[0] + 0.6) * (1 - fade(s, land[3], land[3] + 0.3))}><T x={P.l + bw * 0.5} y={yp(V[0]) - 18} t="0.6 million" size={30} anchor="middle" /></g>
-      <g opacity={fade(s, land[0] + 0.6, land[0] + 0.9)}><T x={P.l + bw * 0.5} y={P.b + 76} t="0.6 M" size={20} c={WHITE} anchor="middle" mono /></g>
-      <g opacity={fade(s, land[7] + 0.3, land[7] + 0.7)}><T x={P.l + bw * 7.5} y={yp(V[7]) - 18} t="101 million" size={34} anchor="middle" />
+      <g opacity={fade(s, land[0] + 0.2, land[0] + 0.6) * (1 - fade(s, land[3], land[3] + 0.3))}><T x={P.l + bw * 0.5} y={yp(V[0]) - 18} t={`about ${Math.round(V[0])} million`} size={30} anchor="middle" /></g>
+      <g opacity={fade(s, land[0] + 0.6, land[0] + 0.9)}><T x={P.l + bw * 0.5} y={P.b + 76} t={`${V[0].toFixed(1)} M`} size={20} c={WHITE} anchor="middle" mono /></g>
+      <g opacity={fade(s, land[7] + 0.3, land[7] + 0.7)}><T x={P.l + bw * 7.5} y={yp(V[7]) - 18} t={`about ${Math.round(V[7] / 10) * 10} million`} size={34} anchor="middle" />
         <T x={P.r + 30} y={yp(V[7]) + 60} t="robots added" size={22} c={MIST} mono /><T x={P.r + 30} y={yp(V[7]) + 88} t="in 2038" size={22} c={MIST} mono /></g>
     </Svg>
     <Head t="Robots added each year" sub="millions · simulation (all dashed: every year here is after Dec 2026)" o={fade(s, at + 0.1, at + 0.6)} />
-    <Src t="Simulation · typical good run · not a forecast · growth of the world robot fleet, all types: the model has no humanoid-only series" />
+    <Src t={`Simulation (Pact) · typical run that went well · not a forecast · growth of the world robot fleet, all types (the model has no humanoid-only series) · ${V[7].toFixed(1)} M added in 2038`} />
   </AbsoluteFill>;
 };
 
@@ -172,7 +175,8 @@ export const Steel: React.FC<{at: number}> = ({at}) => {
 };
 
 // ======================= P5-017 · heavy industry on new, cleaner processes (simulation, quarterly), to the start of 2040 =======================
-const IND = [3.288, 3.482, 3.655, 3.85, 4.007, 4.189, 4.424, 4.64, 4.886, 5.108, 5.345, 5.575, 5.813, 6.043, 6.261, 6.521, 6.77, 7.016, 7.254, 7.505, 7.759, 8.04, 8.311, 8.545, 8.796, 9.065, 9.27, 9.495, 9.696, 10.627, 11.643, 12.9, 14.1, 15.4, 16.8, 18.2, 19.6, 21.0, 22.3, 23.6, 25.0, 26.4, 27.8, 29.2, 30.5, 31.6, 32.7, 33.2, 33.6];
+// ../data/wg4.json ind_share medoid = wargame v5 Pact run 4316 (row k = year 2027 + k/4, as the v4 table it replaces). On screen: what is said.
+const IND = wg4.ind_share.medoid as number[];
 export const Industry: React.FC<{at: number; series?: number[]}> = ({at, series}) => {
   const S = series ?? IND, s = useT(at);
   const v = (x: number) => { const i = (x - 2027) * 4, k = Math.max(0, Math.min(S.length - 2, Math.floor(i))); return lerp(S[k], S[k + 1], Math.max(0, Math.min(1, i - k))); };
@@ -196,12 +200,12 @@ export const Industry: React.FC<{at: number; series?: number[]}> = ({at, series}
       <g clipPath="url(#inc)"><path d={d} fill="none" stroke={INKS[5]} strokeWidth={4} strokeDasharray="14 9" /></g>
       <circle cx={xp(2027)} cy={yp(S[0])} r={6} fill={INKS[5]} />
       <g opacity={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, at + 6.5, at + 7.0))}><T x={xp(2027) + 14} y={yp(S[0]) - 18} t="3 % · 2027" size={26} /></g>
-      <g opacity={payoff}><circle cx={xp(2040)} cy={yp(v(2040))} r={8} fill={INKS[5]} /><T x={xp(2040) + 18} y={yp(v(2040)) + 10} t="33.6 %" size={44} />
+      <g opacity={payoff}><circle cx={xp(2040)} cy={yp(v(2040))} r={8} fill={INKS[5]} /><T x={xp(2040) + 18} y={yp(v(2040)) + 10} t="more than a third" size={40} />
         <T x={xp(2040) + 18} y={yp(v(2040)) + 44} t="start of 2040" size={21} c={MIST} mono /></g>
       <g opacity={fade(s, t40 + 1.2, t40 + 1.8)}><T x={xp(2031)} y={yp(24)} t="share of the world's heavy industry" size={26} c={WHITE} /><T x={xp(2031)} y={yp(24) + 34} t="running on new, cleaner processes" size={26} c={WHITE} /></g>
     </Svg>
     <Head t="Heavy industry on new processes" sub="share of world output · simulation dashed from today · linear axis, zooming out" o={fade(s, at + 0.1, at + 0.6)} />
-    <Src t="Simulation · typical good run (medoid), quarterly · not a forecast · 33.6 % at the start of 2040 (36 % by its end)" />
+    <Src t={`Simulation (Pact) · typical run that went well, quarterly · not a forecast · ${IND[52].toFixed(1)} % at the start of 2040 (${IND[55].toFixed(1)} % by its end)`} />
   </AbsoluteFill>;
 };
 

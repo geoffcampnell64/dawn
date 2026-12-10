@@ -118,7 +118,7 @@ export const buildVWorld = (withMachines: boolean): VWorld => {
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.setColorAt(0, new THREE.Color('#fff')); scene.add(m); return m;
   };
   const hum = mk(vgeo, new THREE.MeshLambertMaterial({color: '#FFFFFF'}), HUM_CAP);
-  const mvox = mk(vgeo, new THREE.MeshLambertMaterial({color: '#FFFFFF'}), withMachines ? MVOX_CAP : 1);
+  const mvox = mk(vgeo, new THREE.MeshLambertMaterial({color: '#FFFFFF'}), withMachines ? MVOX_CAP : 8);
   const cores = mk(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({color: '#FFFFFF'}), 64);
   const mcube = mk(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({color: '#FFFFFF', map: voxelFaceTex()}), withMachines ? MCUBE_CAP : 1);
   // per-instance colours that never change: machine voxels and cubes (ink with value jitter)

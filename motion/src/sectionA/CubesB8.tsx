@@ -109,16 +109,16 @@ export const CubesB8: React.FC = () => {
   const RX = 1848;
   // the readout says only what the narrator says: nothing before "120"; "about 120 cubes"; the count running; "108,000 cubes"
   const readout = u < T_LEAP0 + 0.2 ? `${CN.y2030.say} cubes` : m >= CN.y2040.cubes - 0.5 ? `${CN.y2040.say} cubes` : `${fmt(m)} cubes`;
-  const readOp = fade(u, K.n120 - 0.1);
+  const readOp = fade(u, K.n2030 - 0.1);
   const events = [
     {y: Y_PASS, bottom: 'passes', c: VC.ink, op: fade(u, T_PASS)},               // below the axis: never collides with 2030's label
-    {y: 2030, top: CN.y2030.say, c: VC.ink, op: fade(u, K.n120)},
-    {y: 2040, top: CN.y2040.say, c: VC.ink, op: fade(u, K.n108)},
+    {y: 2030, top: CN.y2030.say, c: VC.ink, op: fade(u, K.n2030)},
+    {y: 2040, top: CN.y2040.say, c: VC.ink, op: fade(u, K.n2040)},
   ];
   const sources: [number, number, string][] = [
-    [-1, K.n12 - 0.3, CN.src.sim],
-    [K.n12 - 0.3, K.n48 - 0.3, CN.src.ratio],
-    [K.n48 - 0.3, 99, CN.src.fullTime],
+    [-1, K.nRatio - 0.3, CN.src.sim],
+    [K.nRatio - 0.3, K.nFull - 0.3, CN.src.ratio],
+    [K.nFull - 0.3, 99, CN.src.fullTime],
   ];
 
   return <AbsoluteFill style={{background: VC.bg}}>
@@ -137,16 +137,16 @@ export const CubesB8: React.FC = () => {
     <Txt x={(tTop[0] + mTop[0]) / 2} y={Math.min(tTop[1], mTop[1]) - 170} s={36} c={VC.paper} a="center" op={passOp} p={wipe(u, T_PASS, 0.5)}>machines pass people at thinking work</Txt>
     <Txt x={(tTop[0] + mTop[0]) / 2} y={Math.min(tTop[1], mTop[1]) - 128} s={28} c={VC.ink} a="center" op={passOp} p={wipe(u, T_PASS + 0.2, 0.5)}>{`${CN.passSay} · simulation`}</Txt>
     {/* the payoff, right column */}
-    <Txt x={RX} y={420} s={34} c={VC.paper} a="right" op={fade(u, K.n12)} p={wipe(u, K.n12, 0.5)}>{`${CN.ratio.say} × all human work`}</Txt>
-    <Txt x={RX} y={520} s={30} c={VC.steel} a="right" op={fade(u, K.n48)} p={wipe(u, K.n48, 0.5)}>as people working full-time:</Txt>
-    <Txt x={RX} y={566} s={40} c={VC.ember} a="right" op={fade(u, K.n48)} p={wipe(u, K.n48 + 0.25, 0.5)}>{CN.fullTime.say}</Txt>
-    <Txt x={RX} y={640} s={34} c={VC.paper} a="right" op={fade(u, K.n5)} p={wipe(u, K.n5, 0.5)}>{`${CN.perPerson.say} for every person alive`}</Txt>
+    <Txt x={RX} y={420} s={34} c={VC.paper} a="right" op={fade(u, K.nRatio)} p={wipe(u, K.nRatio, 0.5)}>{`${CN.ratio.say} × all human work`}</Txt>
+    <Txt x={RX} y={520} s={30} c={VC.steel} a="right" op={fade(u, K.nFull)} p={wipe(u, K.nFull, 0.5)}>as people working full-time:</Txt>
+    <Txt x={RX} y={566} s={40} c={VC.ember} a="right" op={fade(u, K.nFull)} p={wipe(u, K.nFull + 0.25, 0.5)}>{CN.fullTime.say}</Txt>
+    <Txt x={RX} y={640} s={34} c={VC.paper} a="right" op={fade(u, K.nPer)} p={wipe(u, K.nPer, 0.5)}>{`${CN.perPerson.say} for every person alive`}</Txt>
     {/* the humans, a speck at the carpet's corner */}
-    {fade(u, K.nearly - 0.2) > 0 && <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <circle cx={humFoot[0]} cy={humFoot[1] - 4} r={26} fill="none" stroke={VC.ember} strokeWidth={2.5} opacity={fade(u, K.nearly - 0.2)}
-        strokeDasharray={`${2 * Math.PI * 26 * lin(u, K.nearly - 0.2, K.nearly + 0.4)} 400`} transform={`rotate(-90 ${humFoot[0]} ${humFoot[1] - 4})`} /></svg>}
-    <Leader from={[humFoot[0] - 28, humFoot[1] - 4]} to={[humFoot[0] - 70, humFoot[1] - 4]} c={VC.ember} op={fade(u, K.nearly - 0.2)} p={lin(u, K.nearly, K.nearly + 0.3)} />
-    <Txt x={humFoot[0] - 80} y={humFoot[1] + 5} s={26} c={VC.ember} a="right" op={fade(u, K.nearly)} p={wipe(u, K.nearly, 0.5)}>all human work · 2040</Txt>
+    {fade(u, K.ratio - 0.2) > 0 && <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      <circle cx={humFoot[0]} cy={humFoot[1] - 4} r={26} fill="none" stroke={VC.ember} strokeWidth={2.5} opacity={fade(u, K.ratio - 0.2)}
+        strokeDasharray={`${2 * Math.PI * 26 * lin(u, K.ratio - 0.2, K.ratio + 0.4)} 400`} transform={`rotate(-90 ${humFoot[0]} ${humFoot[1] - 4})`} /></svg>}
+    <Leader from={[humFoot[0] - 28, humFoot[1] - 4]} to={[humFoot[0] - 70, humFoot[1] - 4]} c={VC.ember} op={fade(u, K.ratio - 0.2)} p={lin(u, K.ratio, K.ratio + 0.3)} />
+    <Txt x={humFoot[0] - 80} y={humFoot[1] + 5} s={26} c={VC.ember} a="right" op={fade(u, K.ratio)} p={wipe(u, K.ratio, 0.5)}>all human work · 2040</Txt>
     <ScaleBar cam={cam} />
     <Timeline win={win} year={year} events={events} />
     {sources.map(([a, b, s], i) => <Source key={i} text={s} op={a < 0 ? 1 - lin(u, b, b + 0.35) : fade(u, a, b)} />)}

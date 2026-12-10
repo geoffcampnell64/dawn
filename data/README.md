@@ -1,5 +1,6 @@
-- wargame_labour_by_year.csv: thinking/physical hours (trillions), human vs machine, robot fleet (millions), 2027-2045. Drives cubes and crossovers.
-- wargame_medoid_quarterly.csv: electricity, AI power, compute, CO2, removal, ppm, deaths averted, industry share, 2027-2040.
+- wargame_labour_by_year.csv: thinking/physical hours (trillions), human vs machine, robot fleet (millions), 2027-2045. Drives cubes and crossovers. v5 (run 4316): values at 1 Jan of each year; v4 kept as wargame_labour_by_year_v4.csv.
+- wargame_medoid_quarterly.csv: electricity, AI power, compute, CO2, removal, ppm, deaths averted, industry share, 2027Q1-2045Q4 (end-of-quarter values). Since 10 Dec 2026: wargame v5, Pact typical run that went well (run 4316), written by data/wargame/v5/code/film_export.py; v4 run 34 kept as *_v4.csv.
+- wargame_bands_quarterly.csv (v5): s10/s50/s90 across the 1,782 Pact runs that went well + the film run, per series and quarter (feeds motion/src/data/wg4.json).
 - wargame_round4_all_series.js: 21 series with s10/s50/s90 bands + no-action twin. 548 KB: extract with a script, never read whole. Ignore `odds`. No solar series exists.
 
 ## Real history and external datasets (downloaded 2026-12-08; raw copies in data/raw/)

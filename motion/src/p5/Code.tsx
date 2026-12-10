@@ -9,6 +9,7 @@ import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {COL, HUMANS_END, IVORY_X, buildWorld, hull, project, setGlass, setHumans, World} from '../sectionA/cubeWorld';
 import {RigHost, Sky} from '../sectionA/cubeKit';
+import labour from '../data/labour.json';
 import {Caption, Clip, EMB, LINES, F_MACHINE, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 // ======================= P5-001 · "Part Five. The Hands." The approved heat-vision Earth card =======================
@@ -118,7 +119,8 @@ export const CellCopy: React.FC<{at: number}> = ({at}) => {
 // ======================= P5-010 · the cubes return (same world, same materials): thinking now carried by machines =======================
 // The human block as Part One left it (1.91 ivory thinking, 5.83 ember physical; 1 cube = 1 trillion hours a year). Between the
 // crossovers: glass (machine) takes the thinking column over, an ink mind inside; the physical cubes stay ember. Next to them, the
-// robots' physical work in 2033 at true scale: 0.03 trillion hours, a sliver (data/wargame_labour_by_year.csv).
+// robots' physical work in 2033 at true scale: 0.033 trillion hours (1 Jan 2033), a sliver (../data/labour.json = data/wargame_labour_by_year.csv, v5 run 4316).
+const ROB33 = (labour as {year: number; robot_physical_Thr: number}[]).find((r) => r.year === 2033)!.robot_physical_Thr;
 export const CubesReturn: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), f = useCurrentFrame();
   const world = useMemo<World>(buildWorld, []);
@@ -144,7 +146,7 @@ export const CubesReturn: React.FC<{at: number}> = ({at}) => {
     world.fill.position.set(target.x + 9, target.y + 3, target.z - 2); world.fill.target.position.copy(target); world.fill.target.updateMatrixWorld();
     const h = 1.96 * take, {sheath, robot: rb} = extra;
     for (const o of [sheath.m, sheath.e]) { o.visible = take > 0.01; o.position.set(IVORY_X, 0, 0.525); o.scale.set(1.08, Math.max(0.01, h), 1.08); }
-    const e = Math.cbrt(0.03) * robot;
+    const e = Math.cbrt(ROB33) * robot;
     for (const o of [rb.m, rb.e]) { o.visible = robot > 0.01; o.position.set(1.75, 0, 0.6); o.scale.set(Math.max(0.01, e), Math.max(0.01, e), Math.max(0.01, e)); }
     world.renderer.render(world.scene, cam);
     const ctx = ink.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
@@ -165,10 +167,10 @@ export const CubesReturn: React.FC<{at: number}> = ({at}) => {
       <g opacity={fade(s, at + 0.4, at + 1.0)}><T x={tx} y={ty - 20} t="thinking work" size={30} anchor="middle" /><T x={tx} y={ty + 10} t={take > 0.6 ? 'machines take on much of it' : 'people · 1.9'} size={20} c={MIST} anchor="middle" mono /></g>
       <g opacity={fade(s, at + 0.8, at + 1.4)}><T x={ex + 40} y={ey - 20} t="physical work" size={30} anchor="middle" /><T x={ex + 40} y={ey + 10} t="still people · 5.8" size={20} c={MIST} anchor="middle" mono /></g>
       <g opacity={robot * fade(s, tFrom - 0.6, tFrom - 0.1)}><line x1={rx} x2={rx + 70} y1={ry - 10} y2={ry - 90} stroke={COL.glassEdge} strokeWidth={1} />
-        <T x={rx + 76} y={ry - 98} t="robots · 0.03" size={22} c={COL.glassEdge} mono /><T x={rx + 76} y={ry - 70} t="(2033)" size={20} c={MIST} mono /></g>
+        <T x={rx + 76} y={ry - 98} t={`robots · ${ROB33.toFixed(2)}`} size={22} c={COL.glassEdge} mono /><T x={rx + 76} y={ry - 70} t="(2033)" size={20} c={MIST} mono /></g>
     </Svg>
     <div style={{position: 'absolute', left: 120, top: 70, fontFamily: F_MACHINE, fontSize: 22, color: 'rgba(175,183,194,0.8)'}}>1 cube = 1 trillion hours of work a year</div>
-    <Caption t="Simulation · typical good run · people's hours: ILO 2026 · robots' physical work in 2033: 0.03 trillion hours · machine thinking in human-equivalent hours" c={MIST} o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tFew + 1.5, tFew + 2.0))} />
+    <Caption t={`Simulation (Pact) · typical run that went well · people's hours: ILO 2026 · robots' physical work at the start of 2033: ${ROB33.toFixed(3)} trillion hours · machine thinking in human-equivalent hours`} c={MIST} o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tFew + 1.5, tFew + 2.0))} />
   </AbsoluteFill>;
 };
 

@@ -4,6 +4,7 @@ import {FPS, H, W} from '../lib/theme';
 import L5W from '../../../vo/P1v2/L05.words.json';
 import P1W from '../../../vo/P1/words.json';
 import {CN} from './cubeNumbers';
+import {cueIn, Word} from '../sectionB/spoken';
 import {AZ0, AZ_RATE, EL_A, lnDist, MX0, PM, Pose, RateSched, rateAt, smooth, lin, machine, machineYear, ZF} from './voxelWorld';
 
 // ================= A (comp clock t: frame 0 = the cut from the welder, on "hours," of L5) =================
@@ -41,11 +42,15 @@ export const poseA = (t: number): Pose => {
 };
 
 // ================= B (comp clock u: frame 0 = the start of L25) =================
-const w25 = (w: string, n = 1) => { let k = 0; for (const [t, a] of P1.L25) if (norm(t) === w && ++k === n) return a; throw new Error('no L25 word ' + w); };
+// L25 cues (seconds into L25), robust to digits vs spelled-out numbers (sectionB/spoken.ts); keys name the BEAT, not the word,
+// so a re-take with new numbers only changes the phrases here (v5 take: "in 2028", "about two hundred", "nearly a hundred and
+// ninety thousand", "roughly twenty thousand", "more than eighty trillion", "about nine thousand").
+const w25 = (w: string | string[], n = 1, end = false) => cueIn(P1.L25 as Word[], 'L25', w, n, end);
 export const KB = {
-  machines: w25('machines'), late: w25('late'), y2028: w25('2028'), by: w25('by'), y2030: w25('2030'), n120: w25('120'), cubes: w25('cubes'),
-  by2: w25('by', 2), y2040: w25('2040'), n108: w25('108'), n000: w25('000'), cubes2: w25('cubes', 2), nearly: w25('nearly'), n12: w25('12'), all: w25('all'),
-  n48: w25('48'), full: w25('full'), more: w25('more'), n5: w25('5'), alive: w25('alive'), by3: w25('by', 3),
+  machines: w25('machines'), y2028: w25('2028'), by: w25('by'), y2030: w25('2030'), n2030: w25(['two hundred', '120']), cubes: w25('cubes'),
+  by2: w25('by', 2), y2040: w25('2040'), n2040: w25(['nearly', 'ninety thousand', '108']), n000: w25(['thousand', '000']), cubes2: w25('cubes', 2),
+  ratio: w25(['roughly', 'nearly']), nRatio: w25(['twenty thousand', '12']), all: w25('all'),
+  nFull: w25(['eighty', '48']), full: w25('full'), more: w25('more'), nPer: w25(['nine thousand', '5']), alive: w25('alive'), by3: w25('by', 3),
 };
 const KBb = KB;
 export const V_PASS = CN.today.thinkData;                     // human thinking work today (ILO 2026, 1.911): the data's crossing
@@ -56,7 +61,7 @@ export const T_LEAP0 = KBb.by2, T_LEAP1 = KBb.n000 - 0.1;     // 2030 -> 2040
 export const yearB = (u: number) => {
   if (u < T_PASS) return 2028 + (Y_PASS - 2028) * smooth(lin(u, 0.2, T_PASS));
   if (u < KBb.by) return Y_PASS;
-  if (u < KBb.n120) return Y_PASS + (2030 - Y_PASS) * smooth(lin(u, KBb.by, KBb.n120));
+  if (u < KBb.n2030) return Y_PASS + (2030 - Y_PASS) * smooth(lin(u, KBb.by, KBb.n2030));
   if (u < T_LEAP0) return 2030;
   return 2030 + 10 * smooth(lin(u, T_LEAP0, T_LEAP1));
 };
@@ -80,8 +85,8 @@ export const machB = (u: number) => {                                           
 const A_END = poseA(CUT);
 const LEAP_R = 1.3, LEAP_S = 0.64, END_S = [W * 0.27, H * 0.81];
 export const SCHED_B: RateSched = {t0: 0, lnd0: lnDist(SCHED_A, CUT), r0: rateAt(SCHED_A, CUT), steps: [
-  [KBb.by - 0.9, 1.6, 0.22],             // 2028.8 -> 2030: out to the 11 x 11 square
-  [KBb.n120 + 0.1, 1.4, -0.17],          // the 2030 hold: a slow drift
+  [KBb.by - 0.9, 1.6, 0.29],             // the pass -> 2030: out to the 15 x 15 square (200 cubes)
+  [KBb.n2030 + 0.1, 1.4, -0.24],          // the 2030 hold: a slow drift
   [T_LEAP0 - 0.95, 1.0, LEAP_R],          // the leap: x10 in width about every 2.3 s, leading the carpet
   [T_LEAP0 + LEAP_S, 2.2, -LEAP_R - 0.054], // and the long settle onto a drift for the payoff
 ]};
@@ -90,7 +95,7 @@ export const carpetCentre = new THREE.Vector3(MX0 + CSIDE * PM / 2, 0.5, ZF - CS
 export const poseB = (u: number): Pose => {
   const e = smooth(lin(u, T_LEAP0 - 0.6, T_LEAP0 + 2.6));
   const P = new THREE.Vector3(0, 0, ZF);                                  // the zoom stays about the humans' corner
-  return {az: AZ0 + AZ_RATE * (CUT + u), el: A_END.el + 8 * smooth(lin(u, KBb.by - 0.6, KBb.n120 + 1)) + 22 * e, d: Math.exp(lnDist(SCHED_B, u)), P,
+  return {az: AZ0 + AZ_RATE * (CUT + u), el: A_END.el + 8 * smooth(lin(u, KBb.by - 0.6, KBb.n2030 + 1)) + 22 * e, d: Math.exp(lnDist(SCHED_B, u)), P,
     sx: A_END.sx + (END_S[0] - A_END.sx) * e, sy: A_END.sy + (END_S[1] - A_END.sy) * e};
 };
 export {machine, PM, MX0};

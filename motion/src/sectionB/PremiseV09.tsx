@@ -1,3 +1,4 @@
+// SUPERSEDED (10 Dec, Geoff picked option A): kept for reference only, not imported. The film uses Premise.tsx.
 // B1-B5 (L19-L21) "The bend" v09 (docs/design_premise.md, docs/design_curves.md): one continuous shot from the Part One card to B6.
 // Geoff (after v06/v08): the curves didn't contain the singularity; one cohesive story; the web lagged and didn't move.
 // v09 tells ONE story in The climb's grammar (sectionA/FeedbackLoop.tsx):
