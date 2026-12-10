@@ -353,7 +353,7 @@ const CAL_KN: [number, number][] = (() => {                                // ca
   k.push([8.46, 177]); return k;
 })();
 const calAt = (t: number) => { if (t <= 0) return 9 + (0.5 / 4.32) * t; for (let i = 1; i < CAL_KN.length; i++) if (t <= CAL_KN[i][0]) { const [a, ca] = CAL_KN[i - 1], [b, cb] = CAL_KN[i]; return ca + ((cb - ca) * (t - a)) / (b - a); }
-  return 177 + (t - 8.46) * 127 / 0.92 * 0.25; };                              // after the landing the calendar keeps creeping on
+  return 177; };                                                                 // the clock lands on Mon 09:00 and holds
 const workAt = (c: number) => { const d = Math.floor(c / 24), h = c - d * 24; return d % 7 < 5 && h >= 9 && h < 17 ? 1 : 0; };
 const paceAI = (t: number) => 1 + 9 * snap((t - 4.32) / 0.68);
 const WK = (() => {
@@ -412,7 +412,7 @@ export const ChartWeeks: React.FC = () => {
       ctx.save(); clipRects(ctx, [[COLA, WFLOOR - hA, COLW, hA]]); ctx.fillStyle = '#05050a'; ctx.fillRect(COLA, WFLOOR - hA, COLW, hA);
       drawWeb(ctx, web, (x, y) => y >= WFLOOR - hA - 4, tau, 7, hA > 60);
       // hairlines every 40 h: the AI's output in person-weeks
-      const step = (40 / z) * WH; if (step < WH && step >= 6) { ctx.fillStyle = '#000'; for (let y = WFLOOR - step; y > WFLOOR - hA; y -= step) ctx.fillRect(COLA, y - 1, COLW, 2); }
+      const step = (40 / z) * WH; if (step < WH && step >= 6) { ctx.fillStyle = 'rgba(244,244,240,0.3)'; for (let y = WFLOOR - step; y > WFLOOR - hA; y -= step) ctx.fillRect(COLA, y - 0.5, COLW, 1); }
       ctx.restore();
       ctx.strokeStyle = 'rgba(244,244,240,0.35)'; ctx.lineWidth = 1; ctx.strokeRect(COLA + 0.5, WFLOOR - hA + 0.5, COLW - 1, hA - 1);
     }
@@ -441,14 +441,14 @@ export const ChartWeeks: React.FC = () => {
     {hiA && <g><path d={`M${COLA + 28},${WTOP - 6} L${COLA + 40},${WTOP - 18} L${COLA + 52},${WTOP - 6}`} fill="none" stroke={K.white} strokeWidth={2} />
       <KTag x={COLA + COLW / 2} y={WTOP - 30} t={`↑ ${hrs(wA)}`} size={24} anchor="middle" mono /></g>}
     {/* the shared clock */}
-    <KTag x={W / 2} y={262} t={clockTxt(cal)} size={40} anchor="middle" mono />
-    <g opacity={lab(5.6)}><Tag x={W / 2} y={292} t="the week, sped up" size={22} c={K.mist} anchor="middle" mono /></g>
+    <KTag x={W / 2} y={222} t={clockTxt(cal)} size={40} anchor="middle" mono />
+    <g opacity={lab(5.6)}><Tag x={W / 2} y={252} t="the week, sped up" size={22} c={K.mist} anchor="middle" mono /></g>
     {[[DP, '#F5E6DE'], [DA, INKS[1]]].map(([c]) => DAYS.map((d, i) => { const p = c as typeof DP, a = ringAng(9 + 24 * i + 12);
       return <Tag key={p.x + d} x={p.x + Math.cos(a) * (DR + 62)} y={p.y + Math.sin(a) * (DR + 62) + 7} t={d[0]} size={20} c={K.mist} mono anchor="middle" />; }))}
     {/* who is who */}
     <g opacity={lab(1.84)}>
-      <KTag x={DP.x} y={DP.y + DR + 104} t="one of the best researchers · ×1" size={26} anchor="middle" />
-      <KTag x={DA.x} y={DA.y + DR + 104} t={`AI researcher · ×${Math.round(pA)}`} size={26} anchor="middle" c={pA > 1.05 ? INKS[1] : K.white} /></g>
+      <KTag x={DP.x} y={DP.y + DR + 104} t="one of the best researchers · ×1" size={24} anchor="middle" mono />
+      <KTag x={DA.x} y={DA.y + DR + 104} t={`AI researcher · ×${Math.round(pA)}`} size={24} anchor="middle" mono c={pA > 1.05 ? INKS[1] : K.white} /></g>
     <g opacity={lab(6.34)}><KTag x={DP.x} y={DP.y + DR + 136} t="9 to 5, Mon–Fri" size={24} anchor="middle" mono c={K.mist} /></g>
     <g opacity={lab(6.66)}><KTag x={DA.x} y={DA.y + DR + 136} t="24/7" size={24} anchor="middle" mono c={K.mist} /></g>
     {/* running totals under the columns */}
@@ -461,7 +461,7 @@ export const ChartWeeks: React.FC = () => {
     {s > T_REL - 0.2 && <g opacity={lab(T_REL - 0.2)}>
       <line x1={COLP + COLW} x2={COLA} y1={WFLOOR - step40} y2={WFLOOR - step40} stroke={EMBER[4]} strokeWidth={2} strokeDasharray="6 6" />
       <rect x={COLA - 2} y={WFLOOR - step40} width={COLW + 4} height={step40} fill="none" stroke={EMBER[4]} strokeWidth={2} />
-      <KTag x={(COLP + COLW + COLA) / 2 + 120} y={WFLOOR - step40 - 14} t="40 h = one working week" size={22} anchor="middle" mono c={EMBER[4]} /></g>}
+      <KTag x={(COLP + COLW + COLA) / 2 - 150} y={WFLOOR - step40 - 14} t="40 h = one working week" size={22} anchor="middle" mono c={EMBER[4]} /></g>}
     {nBlk > 0 && s < T_REL1 + 0.1 && <KTag x={COLA + COLW + 16} y={WFLOOR - (nBlk - 0.5) * step40 + 9} t={String(nBlk)} size={26} mono c={INKS[6]} />}
     <g opacity={lab(T_REL1)}>
       <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 6} t="≈42" size={44} c={INKS[6]} />

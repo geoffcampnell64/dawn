@@ -136,7 +136,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const fine = STEPS.find((s) => yMax / s <= 7.4) ?? 2000, coarse = STEPS[STEPS.indexOf(fine) + 1] ?? 5000;
   const fineA = Math.min(1, Math.max(0, (7.4 - yMax / fine) / 0.8));
   const ylab = new Map<number, number>();
-  for (let v = coarse; v <= yMax; v += coarse) ylab.set(v, 1);
+  for (let v = coarse; v <= yMax; v += coarse) ylab.set(v, 1 - fineA);   // crossfade, no 4-5-6 clutter
   for (let v = fine; v <= yMax; v += fine) ylab.set(v, Math.max(ylab.get(v) ?? 0, fineA));
   const years: number[] = []; for (let y = 2027; y <= Math.floor(x1); y++) years.push(y);
   const slide = smooth(lin(T, cSlip, cSlip + 2.4)), gA = 0.6 * snap(lin(T, cSlip, cSlip + 0.3)) * (1 - smooth(lin(T, cL21, 208.5)));
@@ -155,7 +155,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     : T >= c27 - 0.25 ? 'simulation (round 4): typical good run · × today = × 104 million H100-equivalents (2027 Q1) · dashed = simulated, from today (Dec 2026)' : '';
 
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '1300px 560px'}}>
+    <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '600px 560px'}}>
       {/* axes: steel-light hairlines, white/steel type */}
       <Svg>
         <g opacity={mo}>
@@ -164,12 +164,12 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
             <Tag x={PL - 14} y={yp(v) + 7} t={'×' + v.toLocaleString('en-US')} size={19} c={STEEL} mono anchor="end" />
           </g>)}
           <Tag x={PL - 14} y={Y0 + 7} t="0" size={19} c={STEEL} mono anchor="end" />
-          <Tag x={PL - 14} y={PT - 34} t="AI computing power, × today" size={20} c={STEEL} mono />
+          <Tag x={PL - 14} y={PT - 48} t="AI computing power, × today" size={20} c={STEEL} mono />
           <line x1={PL} x2={PR} y1={Y0} y2={Y0} stroke={STEEL} strokeWidth={1.5} />
           {years.map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={Y0} y2={Y0 + 10} stroke={STEEL} />
             <Tag x={xp(y)} y={Y0 + 38} t={String(y)} size={19} c={y === 2040 && T > c2040 ? K.white : STEEL} mono anchor="middle" /></g>)}
           <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT} y2={Y0} stroke={STEEL} strokeOpacity={0.55} strokeWidth={1} />
-          <Tag x={xp(TODAY) - 8} y={PT + 16} t="today · Dec 2026" size={19} c={STEEL} mono anchor="end" />
+          <Tag x={xp(TODAY) - 8} y={PT - 12} t="today · Dec 2026" size={19} c={STEEL} mono anchor="end" />
         </g>
       </Svg>
       <AbsoluteFill>{canvas}</AbsoluteFill>

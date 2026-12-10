@@ -141,8 +141,8 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
     <Head t="Who owns the build-out" sub="each colour is one owner" o={fade(t, at, at + 0.5) * (1 - fade(t, C.few - 0.2, C.few + 0.2))} />
     <Head t="A few owners" sub="three colours left" o={fade(t, C.few + 0.6, C.few + 1.1)} />
     <Lab x={1700} y={470} t="the Moon" size={22} mono c={MIST} center o={fade(t, C.moon - 0.8, C.moon - 0.3)} />
-    <Lab x={110} y={990} t="zones at deepwater ports · robot fleets · lunar bases" size={22} mono c={MIST} o={fade(t, at + 0.6, at + 1.2)} />
-    <Lab x={1240} y={990} t="people: the largest cities" size={22} mono c={EMB.hot} o={fade(t, at + 0.9, at + 1.4)} />
+    <Lab x={110} y={930} t="zones at deepwater ports · robot fleets · lunar bases" size={22} mono c={MIST} o={fade(t, at + 0.6, at + 1.2)} />
+    <Lab x={1240} y={930} t="people: the largest cities" size={22} mono c={EMB.hot} o={fade(t, at + 0.9, at + 1.4)} />
     <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners unnamed" o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };

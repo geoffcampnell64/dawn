@@ -66,9 +66,9 @@ export const Site: React.FC<{at: number}> = ({at}) => {
 export const Grid: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const grid = cue('L137', 'grid');
-  return <AbsoluteFill><Clip src="p7/grid.mp4" push={0.03} /><Shade />
+  return <AbsoluteFill><Still25 src="p7/lineman.jpg" push={0.07} drift={[0.02, -0.006]} /><Shade />
     <Label t="permitting and grid reforms" size={36} o={fade(t, grid - 0.5, grid)} />
-    <Caption t="Overhead power-line maintenance, REN, Portugal, 2018 (Wikimedia Commons, CC BY 2.0)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A WAPA lineman restoring power lines in Puerto Rico after Hurricane Maria, 2017 (US Department of Energy, public domain)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 

@@ -1,5 +1,21 @@
 [
  {
+  "id": "q-aifutures",
+  "title": "NEW · L19–L21: the AI Futures claim",
+  "body": "The narration says the premise (an automated AI researcher in 2027, superintelligence by 2028 or 2029) matches the AI Futures Project's forecasts. Their site today shows medians of 2029.75–2031.5 for fully automating software engineering, not 2027. For now the dates appear on screen labelled \"this film's premise\", with no attribution. Options: rewrite the attribution (e.g. \"close to the more aggressive forecasts\"), cite a different source, or drop it. Re-recording would be needed.",
+  "options": [
+   "Rewrite the line",
+   "Drop the attribution",
+   "Keep as is"
+  ],
+  "clips": [
+   [
+    "The premise",
+    2
+   ]
+  ]
+ },
+ {
   "id": "q-cube-v3",
   "title": "NEW · Cube sequence v3: the merged plan",
   "body": "Three designers and a judge, three rounds. 1800, 1900 and today become three bars on one ground line, each one cube deep, so no cube can ever be hidden. A linear timeline rail with a large rolling year runs across the top. One slow camera move travels from the past to the present. Materials get bevels, roughness and a single hard key light. 1800/1900 stay, marked as estimates with range whiskers and a caption. No re-record: the existing L5 take is used, with three pauses lengthened. Full plan: https://github.com/geoffcampnell64/dawn/blob/main/docs/cubes_v3_final.md. Approve the build, or say what to change.",

@@ -48,7 +48,7 @@ Access notes are the same as docs/sources_P6.md (Earth Observatory, epic.gsfc.na
 | 005b | er2.mp4 (P6/013 file, 4.0-7.2 s) | NASA AFRC2023-13906 | PD | |
 | 006a | utah.jpg (2.5D + code light sweep) | Commons "EFF photograph of NSA's Utah Data Center.jpg" (1920 px thumb) | CC0 | Golden-hour aerial. |
 | 007 | site.mp4 (21.5-28.5 s, warmed) | Pixabay 41825, LadislavBur: the same site and pour as Part One C10 (41826) | Pixabay CL | Rhyme C. Same day as C10: the "later light" is a warmer grade, not a later shoot. |
-| 009b | grid.mp4 | Commons "REN overhead power line maintenance PT 2018 E.webm" (P4/019 file) | CC BY 2.0 | Real line crew. |
+| 009b | lineman.jpg (2.5D) | DOE/WAPA photo, P4/019 file (energygov_37495815834) | PD | Real lineman; 1024 px source, upscaled (REN webm never downloaded). |
 | 012 | school.mp4 | Pixabay 243610, ammarvid (courtyard school, Pakistan; phone footage, looks real) | Pixabay CL | Soft light. |
 | 015 | whale.jpg (2.5D + schematic coda marks) | Commons "Mother and baby sperm whale.jpg", Gabriel Barathieu (Mauritius) | CC BY-SA 2.0 (re-confirm) | No sperm-whale video reachable (NOAA OE blocked). |
 | 016a/016b/017/019a | EPIC Moon transit png, Dextre iss073e0695937, SVS 14947 (2-7 s, background crushed), SVS 13924 (9-13.2 s) | NASA | PD | from the sourcing agent's picks |

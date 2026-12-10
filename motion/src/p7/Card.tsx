@@ -45,8 +45,8 @@ export const Card: React.FC = () => {
   const sink = 1 - fade(s, CARD_END - 0.7, CARD_END);                   // then the Earth goes to black
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{opacity: sink}}>
-      <Earth lat={18} lon={4} alt={0.95} pitch={40} heading={95} decl={-20} sunLon={70} dLon={1.2} dSun={0} grade={0} dawn={1.2} lights={1}
-        heat={1} heatR={1.45} shiftX={330} shiftY={60} />
+      <Earth lat={14} lon={6} alt={1.1} pitch={22} heading={95} decl={-20} sunLon={70} dLon={1.2} dSun={0} grade={0} dawn={1.2} lights={1}
+        heat={1} heatR={1.45} shiftX={360} shiftY={-40} />
     </AbsoluteFill>
     <AbsoluteFill style={{opacity: out}}>
       <div style={{position: 'absolute', left: 160, top: 250, ...mono, color: DIM, opacity: fade(s, 0.2, 1.0)}}>Part Seven</div>
