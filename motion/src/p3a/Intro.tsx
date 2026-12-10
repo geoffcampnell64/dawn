@@ -56,7 +56,7 @@ const T_2030 = w65('twenty'), T_MACH = w65('machines'), T_THINK = w65('thinking'
   T_EARTH = w65('Earth'), T_COMB = w65('combined,');
 
 // ======================= option 'lines' =======================
-const NM = Math.round(MACH), NP = Math.round(PEOP), GAP = 2.6;                // 225 and 2 lines
+const NM = 200, NP = Math.round(PEOP), GAP = 2.6;  // 200 lines, matching Part One's spoken "about two hundred cubes" (data: 225); people 2
 const MY0 = 268, MY1 = MY0 + (NM - 1) * GAP, PY = 958;                        // machine band 268..850; people lines at 958
 const PX_MERGE = 760;                                                          // the people's filaments have merged by here
 // machine lines join from the band's centre outward, from "machines" to the end of "work"
