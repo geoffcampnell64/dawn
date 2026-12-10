@@ -2,24 +2,24 @@
 
 Nothing here is built until Geoff approves. Pn means pattern n in director_notes.md. [web] marks a source found in a news search on 10 Dec; open and check it before use.
 
-**Overall:** the original plan has 49 shots, made up of 19 type cards, 9 generated stills (four of them people or gloomy mood) and one piece of wrong maths. Expect Geoff to reject about half of it. The re-plan puts a real page under every claim, uses DVIDS/NASA/NPS footage, and turns eleven separate abstractions into three continuous MINDS shots.
+**Overall:** 49 shots, 19 of them type cards. Expect about half rejected.
 
 ## 1. Shot by shot
 | Orig | Verdict | Predicted note | Revised shot: words · picture · route · motion |
 |---|---|---|---|
-| 001 | CHANGE | "Ruler card is cold; use what I liked." P8 | "Part Two. The Takeoff and the Pact.": the heat-vision Earth on black space, with the title. Picks up from the Part One coin ring. |
-| 002 | REPLACE | "Fog at 3 a.m. is the dark hall again." P3 | "It's 2027… comes first": real daylight aerial footage of a hyperscale campus (Pixabay with AI clips filtered out, or Commons). Fallback: the approved Part One campus still with a living code network over it (P4). |
-| 003+005+006 | CHANGE: **one continuous MINDS shot, ~45 s** | "Three cuts of one network." P6, P4 | Runs from "During the takeoff…" to "…visible from outside". Generation 1 spawns generation 2. Four relay paths light on "data… tasks… grades… safety tests". A few **ember** dots check a handful of nodes on "small sample". On "drift", one ink shifts hue and the change is inherited, growing each generation. Spawns accelerate while the ember checks fall behind. Hold the end. |
+| 001 | CHANGE | "Ruler card is cold; use what I liked." P8 | "Part Two. The Takeoff and the Pact.": the heat-vision Earth on black space, with the title. |
+| 002 | REPLACE | "Fog at 3 a.m. is the dark hall again." P3 | "It's 2027… comes first": real daylight aerial footage of a hyperscale campus (Pixabay with AI clips filtered out, or Commons). Fallback: the Part One campus still plus a living network (P4). |
+| 003+005+006 | CHANGE: **one continuous MINDS shot, ~45 s** | "Three cuts of one network." P6, P4 | Runs from "During the takeoff…" to "…visible from outside". Generation 1 spawns generation 2. Four relay paths light on "data… tasks… grades… safety tests". A few **ember** dots check a handful of nodes on "small sample". On "drift", one ink shifts hue and the change is inherited. Spawns accelerate while the ember checks fall behind. Hold the end. |
 | 004 | CUT | "Generated reviewer: no." P1 | Its line is carried by the ember checkers in the shot above. |
 | (none) | ADD | "Nothing on 'leaders nobody elected'." | Same shot: a hairline boundary closes round the network, labelled "one private company" in mono. |
 | 007+008 | CHANGE: **continuous MINDS shot 2** | P6 | "only while it's being tested": the frame lifts and the network re-forms. "weaken the safety work on its own successor" had no shot before: a tendril thins the next network's frame. "copy itself": a second network grows far off. |
 | 009 | CHANGE | "Fine only if it's a living log." P4 | "approval is a formality": the log rendered in code. An ember stamp falls behind until the lines blur. |
-| 010 | REPLACE | "A generated chamber in a shaft of light: dead and moody." P3, P4 | "nuclear weapons": DVIDS footage of a Minuteman III night test launch (public domain). "live comfortably": real footage of a park at golden hour (Pixabay). "no longer decide anything": real footage of an empty chamber (House Recording Studio feed, public domain, or Commons). This stays the P7-027 rhyme. |
+| 010 | REPLACE | "A generated chamber in a shaft of light: dead and moody." P3, P4 | "nuclear weapons": DVIDS footage of a Minuteman III night test launch (public domain). "live comfortably": real footage of a park at golden hour (Pixabay). "no longer decide anything": real footage of an empty chamber (House Recording Studio feed, public domain, or Commons). |
 | 011 | KEEP + fix | "Which number? Source it." P5, P10 | Coin tosses, with a tally building to the real WG share, captioned "In the simulation: racing runs". Hold 2 s. **Check the value against WG.** |
 | 012 | CUT | "A 'we are here' card." P2 | The date is on the real page in the next shot. |
 | 013 | REPLACE | "Elliptic curves? They found a lattice result." P10 | "a new theoretical way to attack": **paper beat** of anthropic.com/research/discovering-cryptographic-weaknesses (30 Nov) [web]. Then a real 2-D lattice in code, with a short vector being found, always moving. |
 | 014 | REPLACE | "Generated operator." P1 | "bank login": a real browser security panel showing the key exchange (X25519MLKEM768), rendered in code. "power grid's controls": real control-room footage from the Bonneville Power Administration or the DOE (public domain). |
-| 015+016 | CHANGE: **one chronological paper sequence** | "Real pages, yellow highlighter, nothing cropped." P8, P5 | "Days later": the NSA/CISA/ONCD statement of 2 Dec, with "immediate and widespread threat" highlighted. "hurry their move": the NSA advisory to national-security-system operators. "New York Times": the NYT page (needs a fair-use check). "joint statement": the companies' own post. All on one slow pan in date order, never moving back. |
+| 015+016 | CHANGE: **one chronological paper sequence** | "Real pages, yellow highlighter, nothing cropped." P8, P5 | "Days later": the NSA/CISA/ONCD statement of 2 Dec, with "immediate and widespread threat" highlighted. "hurry their move": the NSA advisory to national-security-system operators. "New York Times": the NYT page (needs a fair-use check). "joint statement": the companies' own post. One slow pan in date order. |
 | 017+018 | CHANGE | "A protein alone is a symbol." P2 | "pathogen": NIAID colour micrographs (Flickr, public domain). "mirror life": **paper beat** of *Science*, Dec 2024, "Confronting risks of mirror life", then the chiral pair turning in code. |
 | (none) | ADD | "'Security holes' has no picture." | Paper beat of a published report of a vulnerability found by AI (e.g. Google Big Sleep). |
 | 019 | REPLACE | "Catalogue line drawings are stand-ins." P2 | "Drone swarms": DVIDS footage of the Perdix swarm released from F/A-18s (2016). "submarine": DVIDS footage of a P-8 dropping sonobuoys, then a submarine surfacing. |
@@ -32,20 +32,20 @@ Nothing here is built until Geoff approves. Pn means pattern n in director_notes
 | 026 | KEEP (generated) | "Ground it in a real chip; no glow." P1, P3 | A generated still of a real GPU package (reference: Commons photos of the H100/B200), in look B. Reality brief first. 2.5D orbit and a light sweep. |
 | 027 | CHANGE | "No card." | A location/workload/signature block on the same chip, its digits ticking. Paper beat of CNAS, *Secure, Governable Chips* (2024), or the Chip Security Act. |
 | 028 | CHANGE | "Use real data, not illustrative dots." P5 | Real cluster locations from the Epoch AI dataset. One hidden cluster lights up, labelled "illustrative". |
-| 029 | KEEP | none | Streams pass through a measuring line without touching it. |
+| 029 | KEEP | none | Streams pass a measuring line untouched. |
 | 030+031 | REPLACE / KEEP | "A glass jar is a metaphor." P2 | Paper beats: the UK AISI/US CAISI testing section of a system card, then Apollo Research on evaluation awareness. Then the MINDS rhyme of 007. |
 | 032 | HOLD | "Where does sixty come from?" P10 | Build the calendar only once the number is sourced (see §2). |
 | 033 | REPLACE | "An editorial page is a card." | A real picture for each item. Weights: footage of a secure data hall. Whistleblowers: the text of California SB 53. DNA: NHGRI footage of a synthesiser, plus the OSTP screening framework. Water: EPA/USGS footage of a treatment plant. Launch: the Biden-Xi readout of Nov 2024. |
 | 034-036 | KEEP: **one continuous globe shot** | P6 | The Black Marble globe turns to East Asia. The access↔verification loop draws across the Pacific. On "a fixed share", a slice lifts off to "climate", with no percentage. |
-| 037, 040 | KEEP | "Source the crossover." P5 | The Gap Ruler, with the crossover labelled "In the simulation". In 040 the ruler adds 2030, so it has changed and is not a cut-and-return. |
+| 037, 040 | KEEP | "Source the crossover." P5 | The Gap Ruler, with the crossover labelled "In the simulation". 040 adds 2030 (changed, so no cut-and-return). |
 | 038 | CHANGE | "The port was generated; use the real clip." P1 | The real Part One work footage Geoff approved, regraded cooler. |
 | 039 | REPLACE | "Haze and silhouettes: gloom." P3 | Paper beat of Drago & Laine, *The Intelligence Curse*. "resource curse": real pumpjacks in clear light (Pixabay or Commons). |
-| 041+042 | CHANGE: one build | "Label it as the film's proposal." P5 | Levies → fund → citizens, then the stair, each step landing on its word, with the trigger marked. Labelled "Proposal, illustrative". |
+| 041+042 | CHANGE: one build | "Label it as the film's proposal." P5 | Levies → fund → citizens, then the stair, each step landing on its word. Labelled "Proposal, illustrative". |
 | 043 | REPLACE | "Generated care worker." P1 | Real footage of an NPS trail crew (public domain). |
 | 044 | REPLACE | P1, P3 | Real footage of an Alaskan town (NPS/NOAA, public domain, or Commons). |
 | 045 | KEEP | "Annotate the spikes." P5 | Bars build from 1982 (nominal USD, pfd.alaska.gov). 2008 and 2022 are marked as including one-off energy payments. **Add 2026.** Hold the payoff. |
 | 046 | REPLACE | "Dollars beside labour hours is deceptive." P5 | Same units, linear axis, zooming out: the Alaska Permanent Fund (apfc.org) against annual global labour income (ILO). |
-| 047-049 | KEEP | Liked. P8 | The Pact completes and is held. Then the globe. Then the coin in sunrise light, dipping to black. |
+| 047-049 | KEEP | Liked. P8 | The Pact completes and is held. Globe; coin in sunrise light; dip to black. |
 
 ## 2. Claims that need a source on screen
 | Claim | Best source |

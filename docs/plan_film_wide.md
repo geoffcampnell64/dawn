@@ -85,11 +85,9 @@ Estimates ran ~20% long: plan ~15% fewer shots per Part. Risks: **P2 is 80% code
 **Sound:** VO → picture lock → SFX (ElevenLabs, reused from sfx/) → one ElevenLabs cue per sequence. Arc: P2 organ + ticking pulse, P3 glassy arpeggios, P4 orchestra + synth ostinato, P5 horns, P6 organ swells, Ending reprises OPEN_score_v3 and answers the coin ping. No piano, drums or minor key.
 
 ## 5. Production order
-1. **Cross-film kits before any Part:** the chart kit with the colour roles, the Earth Part-card template (all six cards in one pass), network behaviours, the paper-beat template.
-2. **VO re-records:** L39, L41, L46, L135, and L61 if the coin is cut. Then words.json.
-3. **P2** (the coin and SimGrid decision, plus the rhyme B chamber).
-4. **P3**, **P4**, **P5**, **P6**, in that order.
-5. **Ending last**: its dark mirrors need P4-005, P5-011 and P5-018, and its burst needs every payoff shot. Those three should be unpeopled generated or real stills that can be regraded to night.
-6. **Music and the final mix** per Part as each locks.
+1. Cross-film kits first: chart kit, all six Earth cards in one pass, network behaviours, paper-beat template.
+2. VO re-records (L39, L41, L46, L135, L61), then words.json.
+3. P2 → P3 → P4 → P5 → P6, music and mix per Part as each locks.
+4. Ending last: its dark mirrors regrade P4-005, P5-011, P5-018 (keep them unpeopled), and its burst needs every payoff shot.
 
 **Decisions for Geoff now:** (a) L61 coin words; (b) SimGrid instead of the mid-P2 coin; (c) Earth face per card; (d) heat/steel roles and simulated-bar style; (e) rhymes A–C real or dropped; (f) Gap Ruler cut to ~6; (g) atlas/reactor orphans; (h) cut the P3 burst; (i) no generated people at all: real or cut, so no stills are made for those 26 shots.
