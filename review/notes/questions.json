@@ -1,5 +1,18 @@
 [
  {
+  "id": "q-cardout",
+  "title": "NEW · Part card exits: pick one",
+  "body": "The video below plays the Part Two card exit four times, once per option. 1 Cool-down (recommended): the heat recedes into the limb, true colour returns, then a slow dissolve. 2 Breath: fade to black for 6 frames. 3 Isotherms: the next shot arrives in the heat palette and cools. 4 Descent: the camera pushes through the title down to the next shot's horizon (only fits some Parts).",
+  "options": [
+   "1 Cool-down",
+   "2 Breath",
+   "3 Isotherms",
+   "4 Descent"
+  ],
+  "file": "renders/review/CARD-OUT-TEST_v01.mp4",
+  "filecap": "Options 1–4 in order"
+ },
+ {
   "id": "q-odds",
   "title": "NEW · Odds that match the coin flip (needs your data)",
   "body": "Design (docs/design_odds.md): every run in the 4,000-run grid becomes a coin. The hand face means it goes well (701), the skull face means it goes badly wrong (catastrophe: loss of control, war, misuse, power seizure), and edge-on means it falls short. The grid sorts left to right, so it reads as a 0–100% scale, the same as the odds strip at the end of Part One. Part Two reuses it: 1,807 racing runs flip. This fixes a real inconsistency: the grid now implies 82% go badly, which contradicts the coin flip (L1) and 10–25% (L35). BLOCKER: our data stores failure rates per test, not an outcome per run. Can you export per-run outcome classes from the simulation (for each of the 4,000 runs with and without the policies: good / catastrophe type / falls short)? Until then the skull share can only be shown as a range (32–56%).",

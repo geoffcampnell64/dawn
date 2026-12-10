@@ -51,6 +51,12 @@ for part, name, lines, a, b in (('2', 'P2A', p2, 'L37', 'L46'), ('2', 'P2B', p2,
     ls = span(lines, a, b); t0 = 0.0 if a in ('L37', 'L63') else ls[0]['start']
     SOURCES.append((part, name, f[len(R):], [(l['line'], l['start'] - t0, f'vo/P{part}/words.json', l['line']) for l in ls]))
 
+for n in ('4', '5', '6', '7'):
+    f = latest(f'renders/P{n}/P{n}_v*.mp4')
+    if not f: continue
+    ls = json.load(open(R + f'vo/P{n}/lines.json'))['lines']
+    SOURCES.append((n, f'Part {n}' if n != '7' else 'Ending', f[len(R):], [(l['line'], l['start'], f'vo/P{n}/words.json', l['line']) for l in ls]))
+
 def cuts(f):
     out = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-vf', "scale=320:-2,select='gt(scene,0.16)',showinfo", '-an', '-f', 'null', '-'],
                          capture_output=True, text=True).stderr

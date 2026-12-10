@@ -49,7 +49,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:110px;padding:10px 12
 <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 <script>{
 const ITEMS=/*ITEMS*/[];
-const PN={"Q":"Questions","1":"Part One","2":"Part Two","3":"Part Three"};
+const PN={"Q":"Questions","1":"Part One","2":"Part Two","3":"Part Three","4":"Part Four","5":"Part Five","6":"Part Six","7":"Ending"};
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wrap=document.getElementById("wrap"),cnt=document.getElementById("cnt"),saved=document.getElementById("saved"),jump=document.getElementById("jump");
 const firsts={};ITEMS.forEach((it,i)=>{if(!(it.group in firsts))firsts[it.group]=i});

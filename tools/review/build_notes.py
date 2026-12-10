@@ -1,5 +1,5 @@
 """Build the notes/review page (review/notes/) from review/deck/slides.json + review/notes/questions.json."""
-import json, os, re, shutil
+import json, os, re, shutil, subprocess
 R = '/home/user/Dawn/'
 slides = json.load(open(R + 'review/deck/slides.json'))
 qs = json.load(open(R + 'review/notes/questions.json'))
@@ -15,7 +15,15 @@ def clips_for(spec):
                         text=' '.join(g['text'] for g in grp)))
     return out
 for i, q in enumerate(qs, 1):
-    items.append(dict(kind='q', group='Q', qn=i, id=q['id'], title=q['title'], body=q['body'], options=q.get('options'), clips=clips_for(q.get('clips', [])),
+    cl = clips_for(q.get('clips', []))
+    if q.get('file') and os.path.exists(R + q['file']):
+        prox = 'media/' + os.path.basename(q['file'])
+        if not os.path.exists(R + 'review/notes/' + prox):
+            import subprocess
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + q['file'], '-vf', 'scale=640:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', R + 'review/notes/' + prox], check=True)
+        d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', R + 'review/notes/' + prox]).decode()) if True else 0
+        cl = [dict(src=prox, s=0, e=round(d, 2), cap=q.get('filecap', ''), text='')] + cl
+    items.append(dict(kind='q', group='Q', qn=i, id=q['id'], title=q['title'], body=q['body'], options=q.get('options'), clips=cl,
                       label='Question ' + str(i) + ': ' + q['title']))
 os.makedirs(R + 'review/notes/media', exist_ok=True)
 for s in slides:
@@ -26,7 +34,7 @@ for s in slides:
     if not os.path.exists(dst): shutil.copy(src, dst)
     items.append(dict(kind='shot', group=s['part'], id=sid.replace('/', '_'), src=s['src'], s=s['s'], e=s['e'], t=s['t'], dur=s['dur'], sec=s['sec'],
                       lines=s['lines'], text=s['text'], label=f"{s['sec']} {s['t']}: {s['text'][:70]}"))
-used = {os.path.basename(x['src']) for x in items if 'src' in x}
+used = {os.path.basename(x['src']) for x in items if 'src' in x} | {os.path.basename(c['src']) for x in items for c in x.get('clips', [])}
 for f in os.listdir(R + 'review/notes/media'):
     if f not in used: os.remove(R + 'review/notes/media/' + f)
 tpl = open(R + 'tools/review/notes_template.html').read()
