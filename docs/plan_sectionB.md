@@ -1,0 +1,36 @@
+# Section B plan: L19-L27 (3:07.0-5:12.0). For Geoff's review; nothing built.
+
+Absolute times from vo/P1/words.json. Narration abridged with "…"; full text in script L19-L27.
+
+| # | Time | Narration | Picture · route · motion | Build and payoff · continuity |
+|---|---|---|---|---|
+| B1 | 3:07.0-3:15.3 | "The premise… automated AI researcher in 2027 and superintelligence by 2028 or 2029." | **Premise ruler** (CODE, `PremiseRuler`): linear 2026-2042 axis on black, "today, Dec 2026" marker; slow push. | "automated AI researcher · 2027" lands on *2027* (3:10.1); the 2028-29 band rises on *superintelligence* (3:11.5), held 1.5 s. Replaces the dawn-campus still (no third data-centre image). |
+| B2 | 3:15.3-3:25.1 | "That matches the AI Futures Project… as of November 2026, all put the first superhuman AI researcher somewhere in 2027." | **Paper beat**, real page (see note 1). Slow push; yellow highlighter wipes the line. | Highlight starts on *all put* (3:20.6) and finishes on *2027* (3:23.8). Line fully in frame; held 1.3 s. |
+| B3 | 3:25.1-3:29.5 | "If the dates slip, most of what follows still happens, only later." | **Back to the ruler, developed**: both marks slide right two years, leaving dashed ghosts; tag "illustrative". | The slide runs on *slip* to *later*. A return with development. |
+| B4 | 3:29.5-3:49.4 | "…ran it about 4,000 times… covers computing power, electricity, robots, factories and emissions. Dates for science, medicine and space come from expert forecasts…" | **SimGrid phase a** (CODE, approved), retimed from 14 s to 20 s. One tone, spreading as the years run; dots always pulse. | "4,000 runs" on *4,000* (3:34.0); years 2027→2040 from *shocks* to *emissions*; the five areas land as type on their words (3:38.7-3:42.7); on *expert forecasts* (3:46.6): "science, medicine, space: expert forecasts, not simulated". Subtitle keeps "colour = computing power". |
+| B5 | 3:49.4-3:55.2 | "…a typical run, among the ones that go well, we'll get to the ones that don't." | **SimGrid phase b**, same render, no cut; sort compressed: starts 3:49.4, "go well" label on *go well* (3:52.4), ring 3:52.9, "don't" dims on *don't* (3:54.2). | Ring held 2.3 s (into the gap). Real split 701 / 4,000. |
+| B6 | 3:55.2-4:01.9 | "…a country of geniuses in a data centre." | **Corridor still** (P1-A14_datacentre_v1, approved), slow 2.5D push; rack LEDs blink in code. Source line: "Dario Amodei, *Machines of Loving Grace*, 2024". | The push continues into B7. |
+| B7 | 4:01.9-4:12.0 | "…works inside the labs, building the next model. That changes once… a skilled professional's job from start to finish." | **MINDS** (CODE). Match-cut: LEDs become ~40 small minds in a hairline rectangle, "the labs"; every relay ends at a central mind, "the next model", growing each epoch. | *That changes* (4:07.6): the wall opens, hairlines reach out; *start to finish*: a bold relay runs to the edge, held. |
+| B8 | 4:12.6-4:17.6 | "In the simulation, machines pass people in thinking work in late 2028." | **Cube world resumes** (CODE, A's rig and materials): 2 ivory (thinking, 2.07 Thr), 6 matte ember, one glass ink cube growing from a speck; year 2027→2028; camera rising at A's constant rate. | Glass volume equals the ivory pair on *late 2028* (4:15.9); readout "machine thinking passes human thinking · late 2028 · simulation"; held 1.5 s. |
+| B9 | 4:17.6-4:45.7 | "By 2030… 120 cubes. By 2040… 108,000… nearly 12,000 times… 48 trillion… more than 5,000 for every person alive. By then, almost any task done at a desk…" | **Same shot continues (Powers of Ten).** Glass cubes (1 = 1 trillion hours) multiply; constant-rate rise; by 2040 a 48×48×48 block, the 9 human cubes (2.3 ivory, 6.9 ember) a speck at its foot. A MINDS network moves across the block's faces; near cubes show their own ink. | **120** on *120* (4:20.3), held 2 s; 2030→2040 over 4:22.3-4:24.0; **108,000** (4:24.0); "≈ 11,800× all human work" (4:26.6); "people needed: 48 trillion full-time" (4:33.2); "> 5,000 per person alive (2040)" (4:36.4). Rise stops 4:39.0; block held, alive, 6.7 s (payoff). |
+| B10 | 4:46.3-5:04.3 | "…a very large crowd of ordinary professionals. Once these systems think better… worth far more than an hour of ours. They skip the decades of training…" | **MINDS**. Push into one glass cube; its ink fills frame. **Crowd**: a grid of ~60 equal small minds, one ink (white), all busy. **One mind**: on *think better* (4:54.6) the centre mind grows 5×, all seven inks, faster epochs. A target square (the problem) at right. | *Worth far more* (4:57.0): the crowd's relays stall short; the big mind's reaches the target in one epoch, bold, held. It outshines by scale, density and the solved path, **not glow**. *Skip the decades* (5:00.9): an ember bar "decades of training" draws slowly while a copy snaps into being in 4 frames. |
+| B11 | 5:04.3-5:12.0 | "Every new copy starts with everything the last one learned, and millions… on one problem without the friction…" | **MINDS**, continuous. Identical copies (same seed) snap out; a path found in the parent appears in every copy within one epoch (inherit). *Millions* (5:07.3): pull back, thousands of copies become flickering specks; all relays converge on the target. | Converges on *one problem* (5:08.7), arrivals synchronised, no collisions; held to 5:12.6, cut to L29 robot arms. |
+
+## Notes
+1. **Paper beat: source unverified (blocker).** The Nov 2026 AI Futures page is on aifutures.org, which this network blocks. Reachable ai-2027.com does not support the line: its nearest sentence, "All forecasters place 2027 as one of the most likely years in which an SC might be developed", is Apr 2025, about the superhuman *coder*, with "(added Dec 2025… e.g. Eli's was 2030)". Its SAR date, "Jul 2027", is a scenario date. Highlight the real Nov 2026 sentence giving each forecaster's SAR year; if none says "all… 2027", the line cannot be shown honestly. Need the URL or allow aifutures.org.
+2. **Numbers vs data/wargame_labour_by_year.csv:**
+
+   | Claim | Data | |
+   |---|---|---|
+   | 120 cubes, 2030 | 123.0 Thr | ✓ |
+   | 108,000, 2040 | 108,200 | ✓ |
+   | nearly 12,000× | 108,200 ÷ 9.191 = 11,770 | ✓ |
+   | late 2028 | log-interpolated ≈ 2028.8 | ✓ if yearly values are year-start points (else 2029); confirm |
+   | 48 trillion | implies ≈2,250 h a year; A's 44 h × 52 gives 47.3 | OK; state hours on screen |
+   | >5,000 each | needs 2040 population ≈9.2 bn (not in repo) | cite UN WPP |
+   | 4,000 runs; SI 2028-29 | n 4,000 (701 good); typical run SI 2029.5 | ✓ |
+
+3. **Conflict with Section A:** A ends with glass passing ivory "today", so B8 (2027 speck) would go backwards. A should end with glass arriving and growing; the pass belongs to *late 2028*.
+4. Machine hours are human-equivalent hours; label them so.
+5. **Unsupportable:** "almost any task at a desk… cheaper" (not in data: hold the block, no claim); "millions" (thousands of specks, "illustrative"); science/medicine/space dates (labelled not simulated).
+6. **Risks:** corridor haze breaks "no fog indoors" (grade down or one $0.03 retry). 108,000 live glass cubes on CPU: instanced, ink only in ~200 nearest plus one shared face network; test 2 s first. B5 hold only 2.3 s. VO transcript reads "an hour of hours" (script: "ours"); listen. B7/B10/B11 keep moving through every hold.
