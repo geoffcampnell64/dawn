@@ -4,8 +4,19 @@ R = '/home/user/Dawn/'
 slides = json.load(open(R + 'review/deck/slides.json'))
 qs = json.load(open(R + 'review/notes/questions.json'))
 items = []
+vids = [x for x in slides if x['kind'] == 'video']
+def clips_for(spec):
+    out = []
+    for sub, n in spec:
+        hit = next((i for i, x in enumerate(vids) if sub.lower() in x['text'].lower()), None)
+        if hit is None: continue
+        grp = vids[hit:hit + n]; grp = [g for g in grp if g['src'] == vids[hit]['src']]
+        out.append(dict(src=grp[0]['src'], s=grp[0]['s'], e=grp[-1]['e'], cap=f"{grp[0]['sec']} · {grp[0]['t'].split('–')[0]}–{grp[-1]['t'].split('–')[1]}",
+                        text=' '.join(g['text'] for g in grp)))
+    return out
 for i, q in enumerate(qs, 1):
-    items.append(dict(kind='q', group='Q', qn=i, id=q['id'], title=q['title'], body=q['body'], options=q.get('options'), label='Question ' + str(i) + ': ' + q['title']))
+    items.append(dict(kind='q', group='Q', qn=i, id=q['id'], title=q['title'], body=q['body'], options=q.get('options'), clips=clips_for(q.get('clips', [])),
+                      label='Question ' + str(i) + ': ' + q['title']))
 os.makedirs(R + 'review/notes/media', exist_ok=True)
 for s in slides:
     if s['kind'] != 'video': continue
