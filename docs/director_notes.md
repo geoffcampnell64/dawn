@@ -26,3 +26,16 @@
 
 ## Script
 - Script changes follow the writing guide (sentences ≤35 words, ≤2 numbers a sentence, each number said once, no aphorisms or "not X but Y", end on fact). Re-record only approved lines. Present changes before applying them, with narration and timings.
+
+## Patterns in Geoff's edits so far (use these to predict his notes on shots not yet built)
+Original plan (shots/film_shots.csv, docs/11_shot_breakdown.md) vs what he changed in Part One:
+1. **Generated people → real footage or cut.** Generated scenes of people (quay worker, palletising, the welder that turned out to be AI) were all replaced by real footage. Generated *objects and machines* survived (wafer, data-centre campus, hall).
+2. **Stand-ins → literal subjects.** A blackboard standing for "people go to work", a robot for "factories", programmers for "thinking work": all rejected. The picture must be the thing said, represented by who really does it (teachers, line workers).
+3. **Mood → truth.** Gloomy, foggy, dystopian versions (the dark data hall) were rejected for industrial realism based on real reference photos, in good light, at grand scale ("twice the size", "even bigger").
+4. **Stills feel dead.** A push on a still (the blackboard) is not enough; it needs real motion (video, or living code). Every network/node graphic moves on its own, always.
+5. **Charts are judged hardest.** Rejected for: implying something false (fixed 100% bar), appearing fully formed, payoffs too short, black gaps, cropped text, wrong highlighter colour. He wants build-up, a held payoff, honest form, sourced numbers.
+6. **No backwards, no cut-and-return.** A developing idea is one continuous shot (the cubes); the order of what is shown follows time and the argument.
+7. **Show, don't tell.** He cut the spoken "coin" where the picture can carry it; script edits are minimal and follow the writing guide.
+8. **Liked and kept:** the paper beats with real pages; the Minds network style; the SimGrid dot grid; real NASA/Commons footage with hard practical light; the heat-vision Earth for Part cards on black space; the burst; the coin.
+9. **Process:** every decision shown with its narration and timing; real first; small paid steps with his yes; reality briefs before technology stills.
+10. **Data:** he expects the numbers checked against real sources and discrepancies flagged (METR 7 vs 3.5 months; ILO 24.7%).
