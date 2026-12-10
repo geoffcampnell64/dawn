@@ -255,7 +255,7 @@ export const ChartMetr: React.FC = () => {
         <line x1={xp(gpt4.x) - 8} y1={yp(gpt4.v) - 8} x2={xp(gpt4.x) - 30} y2={yp(gpt4.v) - 46} stroke={K.white} strokeOpacity={0.6} />
         <KTag x={xp(gpt4.x) - 36} y={yp(gpt4.v) - 54} t="4 minutes · GPT-4, March 2023" size={28} anchor="end" /></g>}
       {s > T_LAST && <KTag x={xp(LAST.x) - 20} y={stage1 ? yp(LAST.v) + 9 : yp(LAST.v) - 16} t={`${fmt(LAST.v)} · April 2026, last measured`} size={stage1 ? 28 : 24}
-        c={stage1 ? K.white : K.mist} anchor="end" o={c01((s - T_LAST) / 0.15)} />}
+        c={stage1 ? K.white : K.mist} anchor="end" o={stage1 ? c01((s - T_LAST) / 0.15) * (1 - c01((s - M_LAND) / 0.15)) : c01((s - D0) / 0.3)} />}
       {rA > 0 && <g opacity={rA}>
         <rect x={RB.x} y={RB.y} width={rW} height={RB.h} fill="#000" fillOpacity={0.9} stroke={landed ? K.white : K.line} strokeWidth={1.5} />
         <Tag x={RB.x + 24} y={RB.y + 36} t="task length AI can finish" size={20} c={K.mist} mono />
@@ -266,8 +266,8 @@ export const ChartMetr: React.FC = () => {
       <g opacity={todayA}>                                                                {/* today: nothing to the right is measured */}
         <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 20} y2={P.b} stroke={K.mist} strokeWidth={1} />
         {todayA >= 0.99 && <KTag x={xp(TODAY) - 10} y={P.t - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" />}</g>
-      {s > D1 && <><KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 10} t={PAYOFF} size={30} anchor="end" o={c01((s - D1) / 0.12)} />
-        <KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 40} t="if the trend holds" size={22} c={K.mist} anchor="end" o={c01((s - D1) / 0.12)} /></>}
+      {s > D1 && <><KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 132} t={PAYOFF} size={30} anchor="end" o={c01((s - D1) / 0.12)} />
+        <KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 162} t="if the trend holds" size={22} c={K.mist} anchor="end" o={c01((s - D1) / 0.12)} /></>}
       <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success, bars = 95% CI · linear axis · working day = 8 hours of a skilled person',
         `trend: METR's fit since 2023, doubling every ${Math.round(METR_DOUBLING_DAYS)} days (about 4 months) · dashed and dots = extrapolation · network = task lengths within reach`]} />
     </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
