@@ -11,3 +11,4 @@
 - Notes artifact last version 1796922879-b2de
 - 10 Dec: A13 rebuilt as linear-time trend (monthly Claude-leads series Aug 2025-Aug 2026 read from Anthropic chart + merged-code context; docs/sources_A13.md). P3-019 implants = real CC BY clips (Willett speech, Lorach walking; Metzger not OA). Jobs 46_SECTION-A_v04, 47_P3A_v02 queued.
 - 10 Dec: B1-B5 rebuilt as one shot "The bend" (motion/src/sectionB/Premise.tsx; SimRuns.tsx now grid helpers, dots white ink). AI Futures bracket dropped: aifutures.org shows undated software-automation distributions (medians >2027), not "all 2027"; dates labelled "this film's premise". Job 52_SECTION-B_v04 queued (L23 = vo/P1v2).
+- Review 2 artifact: slug 5c6f0ea2-8e94-47f2-8376-09e1f03e1f12 (db notes; build tools/review/build_notes2.py; questions review/notes2/questions.json)
