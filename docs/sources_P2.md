@@ -64,3 +64,26 @@ Not obtained (blocked): Minuteman III (IA DOD104670452, PD), Perdix (Commons, 57
 | L46c (198.1-204.433) | code (MINDS rivals) | own | No command-centre footage reachable. |
 | park / lab | re-graded (previous grades were truncated files): Pixabay 37359 in 0 s, Pixabay 76395 in 0 s | Pixabay CL | single ffmpeg pass (lanczos 1080p, deep-black curve, light grain). |
 Blocked this pass: DVIDS API key rejected ("not in a valid format"); DVIDS web pages load but the video host (d34w7g4gy10iej.cloudfront.net) is refused by the session proxy; upload.wikimedia.org still 429 (USV demonstration 968332, Minuteman III, chamber).
+
+## P2B builder (L47-L61, span = Part time - 204.433 s) · what the cut uses (appended 10 Dec 2026)
+| Shot (span s) | Source | Licence | Notes |
+|---|---|---|---|
+| P2-022a White House (11.1-15.0) | Pixabay 239282 (InOldNews), in 2.0 s -> motion/public/p2b/whitehouse.mp4 | Pixabay CL | "The same government". |
+| P2-022b Commerce (15.0-18.7) | Commons "United States Department of Commerce - Herbert C. Hoover Building - Washington D.C..jpg" (Tony Webster) -> p2b/commerce.jpg + depth | CC BY 2.0 | 2.5D. BIS named in caption only (page beat dropped per rule). |
+| P2-022c plant (18.7-20.65) | Pixabay 29413 (adege), nuclear plant time-lapse, in 0.5 s -> p2b/plant.mp4 | Pixabay CL | Outdoor valley mist (not indoor fog). |
+| P2-022d Pentagon (20.65-23.8) | Commons curid 155138685, "An aerial view of the Pentagon, 15 May 2023" (DoD, SSgt John Wright) -> p2b/pentagon.jpg | US gov (DoD); Commons lists CC BY 4.0 | CDAO July 2025 awards in caption. |
+| P2-026 chip (45.3-59.0) | Commons "NVIDIA H100 (极客湾Geekerwan) 018.png" (crop, watermark cropped out) -> p2b/chip.jpg | CC BY 3.0 (极客湾 Geekerwan) | Licensed real chip photo, so no Seedream still was made ($0). Read-out drawn in code, illustrative. |
+| P2-028 clusters (59.0-69.9) | Epoch AI "GPU Clusters" dataset (418 rows) -> motion/src/p2b/clusters.json | CC BY 4.0 | Rows without a published site (they sit on country centroids in the data: China 188, US 50, Japan 11, Russia 3) drawn as one dashed ring per country. Hidden run illustrative. |
+| P2-033a weights (100.0-105.55) | Commons "Frontier supercomputer (10).jpg" (ORNL) -> p2b/hall.jpg | CC BY 2.0 | |
+| P2-033b whistleblowers (105.55-108.8) | Commons "Sacramento,-California---State-Capitol.jpg" (Andre m) -> p2b/capitol.jpg | CC BY-SA 3.0 | SB 53 in caption. |
+| P2-033c DNA (108.8-111.75) | Pixabay 76396 (lumosajans), gloved hands with pipette racks, in 1.0 s -> p2b/lab.mp4 | Pixabay CL | No DNA-synthesiser footage reachable. |
+| P2-033d water (111.75-116.2) | Pixabay 208788 (Ian5152), clarifier, in 2.0 s -> p2b/water.mp4 | Pixabay CL | |
+| P2-033e launch (116.2-119.7) | Commons "121102-D-BW835-*" (Minot AFB launch control centre, 2 Nov 2012, DoD photo by Erin A. Kirk-Cuomo) -> p2b/launch.jpg | Public domain (US DoD) | Real officers' hands on the console. |
+| P2-034 / P2-048 globes | earth/Earth.tsx (NASA Blue Marble + Black Marble) | NASA, public domain | |
+| P2-038b work (157.85-165.9) | Part One clips a01v2_teacher (Pixabay 106705), a01v2_line (Pixabay 271463), a02_welder (Pixabay 135849), regraded cooler -> p2b/work_*.mp4 | Pixabay CL | Plan: "the real Part One work footage, regraded cooler". |
+| P2-039 pumpjack (165.9-173.8) | Commons, probably "Lyleton pumpjacks.jpg" (Words in the Wind) -> p2b/pumpjack.jpg | CC BY-SA 4.0 | Matched by pixel size only (6000x4000): **verify** before release. |
+| P2-043 trail crew (207.1-212.35) | Commons "Trail Crew (52034081239).jpg" (NPS, Santa Monica Mountains NRA) -> p2b/trail.jpg | Public domain | |
+| P2-044 Juneau (212.35-216.5) | Commons "Downtown Juneau, Alaska from the Goldbelt Tram.jpg" (Cullen328) -> p2b/juneau.jpg | CC BY-SA 4.0 | Chosen over Pixabay 100339 (overcast, murky water). |
+| P2-045 PFD (216.5-228.4) | data/alaska_pfd_amount_by_year.csv (pfd.alaska.gov) + 2026 = $1,200 incl. $200 energy relief (pfd.alaska.gov home page, 21 Sep 2026). 2008 Alaska Resource Rebate $1,200 and 2022 energy relief $662 marked. | public data | |
+| P2-046 zoom-out | Alaska Permanent Fund ~$80 bn (APFC, 2025) vs world labour income ~$58 tn (ILO labour share ~52% x World Bank world GDP 2024) | — | **Both from memory, not fetched** (apfc.org blocked by the proxy): verify the two numbers. |
+| P2-049 coin (246.4-251.38) | assets/coin/shots/COIN-TURN_v01.mp4 frames 163-284 (hand-and-sun face at ~2.5 s, turning on), warm sunrise grade -> p2b/coin.mp4 | own | Never lands; dips to black. |

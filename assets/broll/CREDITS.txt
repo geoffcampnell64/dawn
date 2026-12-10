@@ -66,3 +66,14 @@ p3b/f_hiv.jpg | NIH, HIV H9 T-cell II, Wikimedia Commons | public domain
 p3b/f_cancer.jpg | Dr. Cecil Fox, National Cancer Institute, Cancer cells, Wikimedia Commons | public domain
 p3b/rdt.jpg | US President's Malaria Initiative, community health worker treats a child | public domain
 p3b/retina.jpg | National Eye Institute, Fundus photograph-normal retina EDA06, Wikimedia Commons | public domain
+P2B commerce.jpg | Wikimedia Commons "United States Department of Commerce - Herbert C. Hoover Building - Washington D.C..jpg" by Tony Webster | CC BY 2.0 | used in P2B P2-022b
+P2B pentagon.jpg | Wikimedia Commons curid 155138685, "An aerial view of the Pentagon, Washington, D.C., May 15, 2023" (DoD photo by U.S. Air Force Staff Sgt. John Wright) | US gov work (Commons lists CC BY 4.0) | used in P2B P2-022d
+P2B chip.jpg | Wikimedia Commons "NVIDIA H100 (极客湾Geekerwan) 018.png" by 极客湾 Geekerwan | CC BY 3.0 | used in P2B P2-026
+P2B hall.jpg | Wikimedia Commons "Frontier supercomputer (10).jpg" by Oak Ridge National Laboratory | CC BY 2.0 | used in P2B P2-033a
+P2B capitol.jpg | Wikimedia Commons "Sacramento,-California---State-Capitol.jpg" by Andre m | CC BY-SA 3.0 | used in P2B P2-033b
+P2B launch.jpg | Wikimedia Commons "121102-D-BW835-*" (DoD photo by Erin A. Kirk-Cuomo, Minot AFB, 2 Nov 2012) | Public domain | used in P2B P2-033e
+P2B pumpjack.jpg | Wikimedia Commons, probably "Lyleton pumpjacks.jpg" by Words in the Wind (match by size; verify) | CC BY-SA 4.0 | used in P2B P2-039
+P2B trail.jpg | Wikimedia Commons "Trail Crew (52034081239).jpg", Santa Monica Mountains National Recreation Area (NPS) | Public domain | used in P2B P2-043
+P2B juneau.jpg | Wikimedia Commons "Downtown Juneau, Alaska from the Goldbelt Tram.jpg" by Cullen328 | CC BY-SA 4.0 | used in P2B P2-044
+P2B whitehouse/plant/lab/water.mp4 | Pixabay 239282 (InOldNews), 29413 (adege), 76396 (lumosajans), 208788 (Ian5152) | Pixabay Content License | used in P2B
+P2B GPU clusters | Epoch AI, GPU Clusters dataset | CC BY 4.0 | used in P2B P2-028

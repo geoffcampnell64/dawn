@@ -25,7 +25,7 @@ export const Commerce: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Still src="commerce" push={0.07} drift={[0.025, 0.004]} />{shade}
     <Label t="export controls" o={fadeIn(f, 2)} />
-    <Caption t="US Department of Commerce, Washington · its Bureau of Industry and Security sets AI chip and model-weight export rules (Federal Register, Jan 2025)" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 export const Plant: React.FC = () => {
   const f = useCurrentFrame();
@@ -36,7 +36,7 @@ export const Pentagon: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Still src="pentagon" push={0.06} drift={[0.02, 0.01]} />{shade}
     <Label t="defence contracts" o={fadeIn(f, 2)} />
-    <Caption t="The Pentagon, 15 May 2023 (DoD photo) · CDAO frontier-AI awards to four labs, July 2025" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption t="The Pentagon, 15 May 2023 (DoD photo, Staff Sgt. John Wright) · CDAO frontier-AI awards to four labs, July 2025" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 
 // ---------- L53: the longer list (each item lights in a running list, top right) ----------
@@ -53,7 +53,7 @@ const Item: React.FC<{k: number; label: string; cap: string; children: React.Rea
 };
 export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
   <Still src="hall" push={0.08} drift={[0.035, 0.004]} /></Item>;
-export const Whistle: React.FC = () => <Item k={1} label="protecting whistleblowers" cap="California State Capitol, Sacramento · California's SB 53 (2025) protects whistleblowers at frontier AI labs">
+export const Whistle: React.FC = () => <Item k={1} label="protecting whistleblowers" cap="California State Capitol, Sacramento (photo: Andre m, CC BY-SA 3.0) · California's SB 53 (2025) protects whistleblowers at frontier AI labs">
   <Still src="capitol" push={0.06} drift={[0.03, 0.006]} /></Item>;
 export const Dna: React.FC = () => <Item k={2} label="screening every order for synthetic DNA" cap="Lab work with pipette racks · US framework for nucleic-acid synthesis screening (OSTP, 2024)">
   <Clip src="p2b/lab.mp4" push={0.04} /></Item>;
@@ -79,19 +79,19 @@ export const Pumpjack: React.FC = () => {
   return <AbsoluteFill><Still src="pumpjack" push={0.07} drift={[0.04, 0.004]} />{shade}
     <Label t="the intelligence curse" o={smooth(u01(s, 1.8, 2.3)) * (1 - smooth(u01(s, 3.1, 3.5)))} />
     <Label t="after the resource curse" o={smooth(u01(s, 3.3, 3.8))} />
-    <Caption t="An oil pumpjack · 'The Intelligence Curse', L. Drago and R. Laine (2025)" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption t="An oil pumpjack (Wikimedia Commons, CC BY-SA 4.0) · 'The Intelligence Curse', L. Drago and R. Laine (2025)" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 
 // ---------- L59: a guaranteed job; Alaska ----------
 export const Trail: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Still src="trail" push={0.06} drift={[0.03, 0.006]} />{shade}
-    <Caption t="A trail crew at work" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption t="A National Park Service trail crew, Santa Monica Mountains (public domain)" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 export const Juneau: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Still src="juneau" push={0.07} drift={[0.03, 0.01]} />{shade}
-    <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption t="Juneau, Alaska" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 
 // ---------- P2-049: the coin, in first sunrise light; it never lands; dip to black ----------

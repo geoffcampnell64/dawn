@@ -101,6 +101,6 @@ export const PactGlobe: React.FC = () => {
 
 // P2-048 · first light over the Pacific, sweeping west toward China
 export const DawnGlobe: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
-  <Earth lat={30} lon={150} alt={1.7} pitch={0} heading={0} fov={50} decl={-22} sunLon={242} dSun={-22} dLon={-4} grade={0.1} lights={1.3} exposure={1.5} dawn={1} />
+  <Earth lat={30} lon={150} alt={1.7} pitch={0} heading={0} fov={50} decl={-22} sunLon={232} dSun={-22} dLon={-4} grade={0.1} lights={1.3} exposure={1.5} dawn={1} />
   <Caption t="Earth: NASA Blue Marble and Black Marble" />
 </AbsoluteFill>;
