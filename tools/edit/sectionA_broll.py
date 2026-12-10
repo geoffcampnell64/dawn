@@ -21,6 +21,8 @@ def fetch(name, pid):
     key = os.environ['PIXABAY_API_KEY']
     h = json.loads(subprocess.check_output(['curl', '-sS', 'https://pixabay.com/api/videos/?' + urllib.parse.urlencode({'key': key, 'id': pid})]))['hits'][0]
     subprocess.run(['curl', '-sS', '-L', h['videos']['large']['url'], '-o', str(f)], check=True); return f
+# extra per-clip finishing after the grade (black point etc.)
+POST = {'a02_welder': 'colorlevels=rimin=0.10:gimin=0.10:bimin=0.10,eq=contrast=1.06:saturation=1.05'}   # Geoff: the welder's blacks read grey
 # NASA stills given a slow push toward the vanishing point (public domain): (out, file, crop x,y,w,h, vanishing point fx,fy, secs, zoom, refs, k)
 STILLS = [
     # (the NASA Pleiades aisle was tried for A14 and dropped: too evenly lit; A14 is a generated still awaiting Geoff's motion choice)
@@ -31,11 +33,21 @@ for out, f, (cx, cy, cw, ch), (fx, fy), secs, zoom, refs, k in STILLS:
           f":d={n}:s=1920x1080:fps=24")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(SRC / f), '-vf', vf, '-frames:v', str(n), '-c:v', 'libx264', '-crf', '12', str(tmp)], check=True)
     subprocess.run([sys.executable, '-I', str(ROOT / 'tools' / 'gen' / 'finish_clip.py'), str(tmp), str(dst), str(k), *refs], check=True, capture_output=True)
-    tmp.unlink(); print(dst.name)
+    tmp.unlink()
+    if out in POST:
+        fixed = OUT / f'_{out}_post.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(dst), '-vf', POST[out], '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', str(fixed)], check=True)
+        fixed.replace(dst)
+    print(dst.name)
 for out, name, pid, t0, dur, refs, k in CLIPS:
     if (OUT / f'{out}.mp4').exists() and '--all' not in sys.argv: continue
     src = fetch(name, pid); tmp = OUT / f'_{out}.mp4'; dst = OUT / f'{out}.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-i', str(src), '-t', str(dur), '-an', '-vf', 'scale=1920:1080:flags=lanczos',
                     '-c:v', 'libx264', '-crf', '12', str(tmp)], check=True)
     subprocess.run([sys.executable, '-I', str(ROOT / 'tools' / 'gen' / 'finish_clip.py'), str(tmp), str(dst), str(k), *refs], check=True, capture_output=True)
-    tmp.unlink(); print(dst.name)
+    tmp.unlink()
+    if out in POST:
+        fixed = OUT / f'_{out}_post.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(dst), '-vf', POST[out], '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', str(fixed)], check=True)
+        fixed.replace(dst)
+    print(dst.name)
