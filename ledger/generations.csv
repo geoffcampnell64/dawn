@@ -206,3 +206,15 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-10,VO-P1-L23-takeA,ElevenLabs,eleven_v4,Nikita · L23 Amodei spelled "Ah-moh-DAY" (Geoff picks by ear),132,pending,vo/P1v2/L23_takeA.mp3
 2026-12-10,VO-P1-L23-takeB,ElevenLabs,eleven_v4,Nikita · L23 Amodei spelled "Amo-day" (Geoff picks by ear),130,pending,vo/P1v2/L23_takeB.mp3
 2026-12-10,VO-P1-L23-takeC,ElevenLabs,eleven_v4,Nikita · L23 Amodei spelled "Uh-mo-DAY" (Geoff picks by ear),131,pending,vo/P1v2/L23_takeC.mp3
+2026-12-10,VO-L21,elevenlabs,eleven_v4,v5,201,y,vo/P1/L21.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L21_v4.mp3
+2026-12-10,VO-L25,elevenlabs,eleven_v4,v5,249,y,vo/P1/L25.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L25_v4.mp3
+2026-12-10,VO-L31,elevenlabs,eleven_v4,v5,202,y,vo/P1/L31.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L31_v4.mp3
+2026-12-10,VO-L33,elevenlabs,eleven_v4,v5,129,y,vo/P1/L33.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L33_v4.mp3
+2026-12-10,VO-L41,elevenlabs,eleven_v4,v5,314,y,vo/P2/L41.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L41_v4.mp3
+2026-12-10,VO-L65,elevenlabs,eleven_v4,v5,348,y,vo/P3/L65.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L65_v4.mp3
+2026-12-10,VO-L91,elevenlabs,eleven_v4,v5,228,y,vo/P4/L91.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L91_v4.mp3
+2026-12-10,VO-L95,elevenlabs,eleven_v4,v5,474,y,vo/P4/L95.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L95_v4.mp3
+2026-12-10,VO-L99,elevenlabs,eleven_v4,v5,331,y,vo/P4/L99.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L99_v4.mp3
+2026-12-10,VO-L123,elevenlabs,eleven_v4,v5,293,y,vo/P6/L123.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L123_v4.mp3
+2026-12-10,VO-L131,elevenlabs,eleven_v4,v5,340,y,vo/P6/L131.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L131_v4.mp3
+2026-12-10,VO-L133,elevenlabs,eleven_v4,v5,267,y,vo/P6/L133.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L133_v4.mp3

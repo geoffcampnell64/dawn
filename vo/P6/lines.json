@@ -14,42 +14,42 @@
    "line": "L123",
    "file": "L123.mp3",
    "start": 5.694,
-   "dur": 38.113,
+   "dur": 38.844,
    "holds": {}
   },
   {
    "line": "L125",
    "file": "L125.mp3",
-   "start": 44.507,
+   "start": 45.238,
    "dur": 27.951,
    "holds": {}
   },
   {
    "line": "L127",
    "file": "L127.mp3",
-   "start": 73.158,
+   "start": 73.889,
    "dur": 34.194,
    "holds": {}
   },
   {
    "line": "L129",
    "file": "L129.mp3",
-   "start": 108.052,
+   "start": 108.784,
    "dur": 48.431,
    "holds": {}
   },
   {
    "line": "L131",
    "file": "L131.mp3",
-   "start": 157.183,
-   "dur": 45.166,
+   "start": 157.915,
+   "dur": 44.931,
    "holds": {}
   },
   {
    "line": "L133",
    "file": "L133.mp3",
-   "start": 203.049,
-   "dur": 33.567,
+   "start": 203.545,
+   "dur": 34.351,
    "holds": {}
   }
  ]
