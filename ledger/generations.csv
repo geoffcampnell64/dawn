@@ -188,3 +188,6 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-10,VO-P7-L143,elevenlabs,eleven_v4 Nikita,L143,,y
 2026-12-10,VO-P7-L145,elevenlabs,eleven_v4 Nikita,L145,,y
 2026-12-10,VO-P7-L147,elevenlabs,eleven_v4 Nikita,L147,,y
+2026-12-10,P5-018,fal,bytedance/seedream/v5.5/text-to-image,p5-018-units,~$0.03,y
+2026-12-10,P5-030,fal,bytedance/seedream/v5.5/text-to-image,p5-030-massdriver,~$0.03,y
+2026-12-10,P5-031,fal,bytedance/seedream/v5.5/text-to-image,p5-031-tugdepot,~$0.03,y

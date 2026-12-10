@@ -23,3 +23,27 @@
 4. **Only objects that belong:** the four specimens in one row on a plain dark lab bench (phenolic resin top), evenly spaced, nothing else; no labels, no text, no props, no glassware.
 5. **Reference:** standard 21700 cells (product photos of bare cans), ferrite magnet blocks (supplier catalogues), RO membrane flat-sheet coupons (DuPont FilmTec sample coupons), ITER/UKAEA tungsten monoblock and tile test pieces. Look: refs TCR1/TCR15 (one hard key on black).
 - Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot), checked at full size; 2.5D push; a light sweep in code lands on each specimen on its word, with a mono label.
+
+## P5-018 (L111 "Chemical plants become modular … built from standard units in a factory"): modular chemical units, look B
+1. **Operation and place:** factory fabrication of skid-mounted modular process units before shipment (e.g. modular chemical and fertiliser micro-plants built in fabrication halls in Texas and Louisiana, US, and Rotterdam, NL).
+2. **Equipment:** standard steel-frame skids (~3 × 12 m, ISO-container footprint) carrying a stainless reactor vessel, a plate heat exchanger, centrifugal pumps, flanged piping, valves and instrument cabling; moved by overhead crane and set on the floor on blocks.
+3. **People:** none in frame. In reality fitters and inspectors work around the skids in hard hats, gloves and glasses; no one under a suspended load.
+4. **Only objects that belong:** identical units in a row on a clean painted hall floor, overhead crane rails, high windows; no text, no logos, no robots, no props.
+5. **Reference:** published photos of skid-mounted modular process units in fabrication yards (modular plant fabricators' project galleries); look B refs TCR1/TCR4 (one hard key, clean ground).
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); the mirror (one picture and its reflection) is done in code.
+
+## P5-030 (L119 "electromagnetic launchers throw the material into space without rockets"): lunar mass driver, look A
+1. **Operation and place:** a lunar mass driver as studied by NASA (Ames 1975 summer study; Princeton/Space Studies Institute mass-driver prototypes, 1977-1983): a long straight electromagnetic track that accelerates payload "buckets" to lunar escape speed (~2.4 km/s), near the south pole in this film's version.
+2. **Equipment:** a straight track of drive-coil rings on low lattice supports, kilometres long, a small loading and processing plant with solar arrays at the near end; no rockets.
+3. **People:** none; the plant is run by machines (no astronauts).
+4. **Only objects that belong:** grey regolith, crater rims, the track, the plant, arrays; black sky, hard low sun with long shadows; no Earth, no text, no glow.
+5. **Reference:** NASA concept art of lunar mass drivers (Rick Guidice, NASA Ames, 1970s); Apollo surface photography for light and regolith.
+- Route: one Seedream 5.5 still ($0.03, cap $0.10); the capsule leaving the rail is drawn in code.
+
+## P5-031 (L119 "Reusable tugs, refuelled at depots in space"): orbital tug at a propellant depot, look A
+1. **Operation and place:** propellant transfer in low Earth orbit between a depot and a reusable orbital transfer vehicle (NASA Cryogenic Fluid Management demonstrations; ULA's distributed-launch depot concept).
+2. **Equipment:** a cylindrical cryogenic depot tank in white multilayer insulation with docking ports and solar arrays; a compact tug with engine bells, radiators and a docking adapter, docked end-to-end.
+3. **People:** none (uncrewed).
+4. **Only objects that belong:** the two spacecraft, Earth's limb below, black space, hard sunlight from one side; no text, logos or glow.
+5. **Reference:** ULA "ACES/distributed launch" depot concept art; NASA CFM depot concept renderings; ISS photography for real hardware light.
+- Route: one Seedream 5.5 still ($0.03, cap $0.10); 2.5D push.

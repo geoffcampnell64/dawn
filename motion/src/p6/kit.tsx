@@ -1,0 +1,95 @@
+// P6 kit (Part Six, L121-L133). Frame 0 of P6 = Part Six time 0 (vo/P6/lines.json). All times here are Part seconds.
+// Same caption, footage and chart grammar as p2b/p3b (copied, not imported, so the folders stay independent).
+// Colour roles: heat = the planet (CO2, temperature), ember = people, inks = machines, steel = neutral.
+import React, {useLayoutEffect, useRef} from 'react';
+import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
+import {Parallax} from '../parallax/Parallax';
+import linesJson from '../../../vo/P6/lines.json';
+import wordsJson from '../../../vo/P6/words.json';
+
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
+export const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const u01 = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+export const fade = (t: number, a: number, b: number) => smooth(u01(t, a, b));
+export const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+export const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+export const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+export const WHITE = '#F5E6DE', MIST = '#A8895C', LINE = '#6B5546';
+export const HEAT = {hot: '#E46C26', red: '#CD3313', deep: '#8C2A1F', dim: '#490E09', crest: '#F5D3A0'};   // the planet
+export const EMB = {hot: '#E46C26', ember: '#DE531E', red: '#AE2E1F', dim: '#6D241C'};                      // people
+export const STEEL = '#AFB7C2', STEEL_D = '#7A8498';                                                         // neutral
+export const TODAY = 2026 + 11.5 / 12;                                                                       // Dec 2026
+
+// Part seconds of the current frame inside a shot that starts at `at`
+export const useT = (at: number) => at + useCurrentFrame() / FPS;
+
+// ---- word cues: Part seconds of the n-th word in line L starting with `w` ----
+const START: Record<string, number> = Object.fromEntries((linesJson as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
+const WORDS = wordsJson as unknown as Record<string, [string, number, number][]>;
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const cue = (L: string, w: string, n = 1, end = false) => {
+  let k = 0;
+  for (const [t, a, b] of WORDS[L]) if (norm(t).startsWith(norm(w)) && ++k === n) return START[L] + (end ? b : a);
+  throw new Error(`cue not found: ${L} ${w} ${n}`);
+};
+
+// small mono source caption, bottom-left (house rule)
+export const Caption: React.FC<{t: string; o?: number; c?: string}> = ({t, o = 1, c = '#C9C2B6'}) => (
+  <div style={{position: 'absolute', left: 64, bottom: 44, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
+    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{t}</div>
+);
+// a direct label on footage (narrator voice), bottom-left above the caption
+export const Label: React.FC<{t: string; o?: number; y?: number; size?: number}> = ({t, o = 1, y = 104, size = 40}) => (
+  <div style={{position: 'absolute', left: 64, bottom: y, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: size, color: WHITE, opacity: o,
+    textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>{t}</div>
+);
+// narrator-voice title, top-left
+export const Head: React.FC<{t: string; sub?: string; o?: number}> = ({t, sub, o = 1}) => (
+  <div style={{position: 'absolute', left: 110, top: 64, opacity: o}}>
+    <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 60, color: WHITE}}>{t}</div>
+    {sub && <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{sub}</div>}
+  </div>
+);
+// a direct label at (x, y): narrator voice; `mono` for small machine labels
+export const Lab: React.FC<{x: number; y: number; t: string; o?: number; size?: number; c?: string; mono?: boolean; right?: boolean; center?: boolean; shadow?: boolean}> = ({x, y, t, o = 1, size = 34, c = WHITE, mono, right, center, shadow}) => (
+  <div style={{position: 'absolute', ...(right ? {right: W - x} : {left: x}), top: y, transform: center ? 'translateX(-50%)' : undefined, opacity: o, color: c, whiteSpace: 'nowrap',
+    fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '125%', fontSize: size,
+    textShadow: shadow ? '0 2px 8px rgba(0,0,0,0.9)' : undefined, fontVariantNumeric: 'tabular-nums'}}>{t}</div>
+);
+// bottom shade so captions read on footage
+export const Shade: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.62) 100%)'}} />;
+
+// real footage: slow push (house rule: slow camera); `from` = seconds into the (pre-trimmed) source
+export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; x?: number}> = ({src, from = 0, push = 0.05, origin = '50% 50%', rate = 1, x = 0}) => {
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = f / Math.max(1, durationInFrames - 1);
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translateX(${x * u}px) scale(${1 + push * u})`, transformOrigin: origin}}>
+      <OffthreadVideo src={staticFile(src)} startFrom={Math.round(from * FPS)} playbackRate={rate} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+    </AbsoluteFill>
+  </AbsoluteFill>;
+};
+// a real photo with depth (Depth Anything V2): slow push and a small lateral drift (near layers slide over far ones)
+export const Still25: React.FC<{src: string; push?: number; drift?: [number, number]}> = ({src, push = 0.06, drift = [0.02, 0.004]}) => (
+  <Parallax image={src} depth={src.replace(/\.(jpg|png)$/, '_depth.png')} aspect={16 / 9} fog={0} grade={0} push={push} drift={drift} />
+);
+// a plain still with a slow push (pictures without depth: orbital photos, maps)
+export const Push: React.FC<{src: string; k0?: number; k1?: number; origin?: string; dx?: number; dy?: number; filter?: string}> = ({src, k0 = 1.02, k1 = 1.1, origin = '50% 50%', dx = 0, dy = 0, filter}) => {
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = easeInOut(f / Math.max(1, durationInFrames - 1));
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <Img src={staticFile(src)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: origin, filter,
+      transform: `translate(${dx * u}px, ${dy * u}px) scale(${k0 + (k1 - k0) * u})`}} />
+  </AbsoluteFill>;
+};
+
+// a canvas redrawn every frame (black ground)
+export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[], clear = '#000') => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    if (clear) { ctx.fillStyle = clear; ctx.fillRect(0, 0, W, H); } else ctx.clearRect(0, 0, W, H); draw(ctx); }, deps); // eslint-disable-line
+  return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />;
+};
+export const mono = (size = 20, c = MIST): React.CSSProperties => ({fontFamily: F_MACHINE, fontSize: size, fill: c} as React.CSSProperties);
+export {F_MACHINE, F_NARRATOR, FPS, H, W};

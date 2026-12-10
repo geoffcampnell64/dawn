@@ -77,3 +77,33 @@ P2B trail.jpg | Wikimedia Commons "Trail Crew (52034081239).jpg", Santa Monica M
 P2B juneau.jpg | Wikimedia Commons "Downtown Juneau, Alaska from the Goldbelt Tram.jpg" by Cullen328 | CC BY-SA 4.0 | used in P2B P2-044
 P2B whitehouse/plant/lab/water.mp4 | Pixabay 239282 (InOldNews), 29413 (adege), 76396 (lumosajans), 208788 (Ian5152) | Pixabay Content License | used in P2B
 P2B GPU clusters | Epoch AI, GPU Clusters dataset | CC BY 4.0 | used in P2B P2-028
+P6/007/007_142196.mp4 | Pixabay video 142196 by 31166478 | Pixabay Content License | https://pixabay.com/videos/id-142196/ | 3840x2160 51s
+P6/007/007c_243809.mp4 | Pixabay video 243809 by ammarvid | Pixabay Content License | https://pixabay.com/videos/id-243809/ | 3840x2160 17s
+P6/007/007c_47023.mp4 | Pixabay video 47023 by bhumitt | Pixabay Content License | https://pixabay.com/videos/id-47023/ | 1920x1080 16s
+P6/020/020_121043.mp4 | Pixabay video 121043 by suinlim5 | Pixabay Content License | https://pixabay.com/videos/id-121043/ | 1920x1080 19s
+P6/020/020_62022.mp4 | Pixabay video 62022 by Neugiernase | Pixabay Content License | https://pixabay.com/videos/id-62022/ | 3840x2160 53s
+P6/022/022_119924.mp4 | Pixabay video 119924 by terryvalle | Pixabay Content License | https://pixabay.com/videos/id-119924/ | 3840x2160 6s
+P6/022/022_119925.mp4 | Pixabay video 119925 by terryvalle | Pixabay Content License | https://pixabay.com/videos/id-119925/ | 3840x2160 13s
+P6/023/023_10176.mp4 | Pixabay video 10176 by chayka1270 | Pixabay Content License | https://pixabay.com/videos/id-10176/ | 1920x1080 7s
+P6/012/012b_141268.mp4 | Pixabay video 141268 by JuliusH | Pixabay Content License | https://pixabay.com/videos/id-141268/ | 1920x1080 40s
+P6/012/012b_381808.mp4 | Pixabay video 381808 by The_Cheese_Burger | Pixabay Content License | https://pixabay.com/videos/id-381808/ | 1920x1080 20s
+P7/026/026_262471.mp4 | Pixabay video 262471 by EqualStock | Pixabay Content License | https://pixabay.com/videos/id-262471/ | 3840x2160 26s
+P7/026/026_265360.mp4 | Pixabay video 265360 by EqualStock | Pixabay Content License | https://pixabay.com/videos/id-265360/ | 3840x2160 19s
+P7/003/003_10000.mp4 | Pixabay video 10000 by PolishSights | Pixabay Content License | https://pixabay.com/videos/id-10000/ | 1920x1080 8s
+P7/003/003_199788.mp4 | Pixabay video 199788 by 19168820 | Pixabay Content License | https://pixabay.com/videos/id-199788/ | 3840x2160 17s
+P6/026/026_104696.mp4 | Pixabay video 104696 by Amirirani | Pixabay Content License | https://pixabay.com/videos/id-104696/ | 3840x2160 50s
+P7/025/025_66598.mp4 | Pixabay video 66598 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-66598/ | 3840x2160 19s
+P4-002_2151.mp4 | Pixabay video 2151 by FindingFootage | Pixabay Content License | https://pixabay.com/videos/id-2151/ | 1920x1080 19s
+P4-028_53364.mp4 | Pixabay video 53364 by Close-UpStock | Pixabay Content License | https://pixabay.com/videos/id-53364/ | 1920x1080 38s
+P4-008_152624.mp4 | Pixabay video 152624 by MarandaP | Pixabay Content License | https://pixabay.com/videos/id-152624/ | 1920x1080 28s
+P4-025_21175.mp4 | Pixabay video 21175 by ChristianBodhi | Pixabay Content License | https://pixabay.com/videos/id-21175/ | 3840x2160 13s
+002_159678.mp4 | Pixabay video 159678 by CreativeCommonsCentral | Pixabay Content License | https://pixabay.com/videos/id-159678/ | 1920x1080 25s
+002_53364.mp4 | Pixabay video 53364 by Close-UpStock | Pixabay Content License | https://pixabay.com/videos/id-53364/ | 1920x1080 38s
+008_152367.mp4 | Pixabay video 152367 by 五小鱼 | Pixabay Content License | https://pixabay.com/videos/id-152367/ | 3840x2160 12s
+008_50568.mp4 | Pixabay video 50568 by MingMedia | Pixabay Content License | https://pixabay.com/videos/id-50568/ | 3840x2160 20s
+004_23759.mp4 | Pixabay video 23759 by bellergy | Pixabay Content License | https://pixabay.com/videos/id-23759/ | 3840x2160 19s
+019_78363.mp4 | Pixabay video 78363 by FnBTV | Pixabay Content License | https://pixabay.com/videos/id-78363/ | 1920x1080 13s
+010_182082.mp4 | Pixabay video 182082 by HieuNghiaMini | Pixabay Content License | https://pixabay.com/videos/id-182082/ | 3840x2160 12s
+011_130239.mp4 | Pixabay video 130239 by RizqiPandu | Pixabay Content License | https://pixabay.com/videos/id-130239/ | 1920x1080 38s
+025_199001.mp4 | Pixabay video 199001 by Matthias_Groeneveld | Pixabay Content License | https://pixabay.com/videos/id-199001/ | 4096x2160 54s
+008b_5858.mp4 | Pixabay video 5858 by 3444753 | Pixabay Content License | https://pixabay.com/videos/id-5858/ | 1920x1080 15s

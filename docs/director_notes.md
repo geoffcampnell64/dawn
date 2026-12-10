@@ -42,3 +42,12 @@ Original plan (shots/film_shots.csv, docs/11_shot_breakdown.md) vs what he chang
 
 ## Paper beats are rare (Geoff, 10 Dec)
 Minimise papers and web pages on screen. Use one only where the claim really matters and is contested or surprising (e.g. METR's doubling, the Pact-defining events). Where the line is about a thing we can show (a desalination plant, greenhouses, a factory), show the thing; the source goes in a small caption or the description, not a page on screen.
+
+## Notes from the review page (10 Dec, Geoff)
+- Cube sequence: new cubes hide behind earlier ones (fix); obvious on-screen dates + a timeline figure; more (composed) motion; better texture/material quality matching the look bible and colour guide. History beat (1800/1900): weigh flow, viewer experience, information and composition with multiple agents.
+- A13: show more than two data points so the trend reads.
+- Maths (L65-L67): drop the blackboard entirely; a much more engaging code-rendered visual; iterate a couple of concepts.
+- L43 "end of November": confirmed (papers released 30 Nov 2026). Keep.
+- Thinking roles "teachers, nurses, office workers and managers": keep.
+- DVIDS: skip.
+- Brain implants: use the real CC BY Nature videos (hosts now allowed).
