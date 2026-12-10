@@ -81,10 +81,10 @@ const Floorplan: React.FC<{s: number}> = ({s}) => {
 
 // --- B-D: the memory stack in cross-section, to scale (µm). JEDEC HBM3: a 12-high stack is at most 720 µm tall. ---
 const S = 0.75;                                   // px per µm (1 mm = 750 px)
-const SX0 = 150, SW = 1800, BASE_Y = 880;         // section left (px), section width (µm), bottom of the logic die (px)
+const SX0 = 150, SW = 1800, BASE_Y = 860;         // section left (px), section width (µm), bottom of the logic die (px)
 const LOGIC = 60, DRAM = 45, BOND = 10, NDIE = 12, COOLH = 34;
 const TSV_X = [260, 310, 360, 410, 460, 960, 1010, 1060, 1110, 1610, 1660, 1710];   // µm across the section (three TSV arrays)
-const CH_X = Array.from({length: 13}, (_, i) => 60 + i * 150).filter((x) => !TSV_X.some((t) => Math.abs(t - x) < 45));
+const CH_X = Array.from({length: 13}, (_, i) => 60 + i * 150).filter((x) => x < SW - 50 && !TSV_X.some((t) => Math.abs(t - x) < 45));
 const COOL_AFTER = [3, 6, 9];                     // a cooling layer above these dies once the coolant arrives
 
 // layer list (bottom up) for a given coolant opening u (0..1)
@@ -167,20 +167,21 @@ const Stack: React.FC<{s: number}> = ({s}) => {
   const top = BASE_Y - H_ * S, mm = smooth(u01(s, CUE.mm - 0.1, CUE.mm + 0.5)), cm = smooth(u01(s, CUE.cm - 0.1, CUE.cm + 1.2));
   const lab = fade(s, CUE.blocks - 0.1, CUE.blocks + 0.4) * (1 - 0.6 * fade(s, CUE.so, CUE.so + 0.4));
   const lCool = fade(s, CUE.coolant + 0.1, CUE.coolant + 0.6) * (1 - 0.6 * fade(s, CUE.so, CUE.so + 0.4));
-  const coolY = BASE_Y - (LOGIC + 6 * (BOND + DRAM) + COOLH * cu * 1.5) * S;
+  const coolY = BASE_Y - (LOGIC + 9 * (BOND + DRAM) + COOLH * cu * 2.5) * S;
   const RX = SX0 + SW * S + 60;
   return <>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
       <g opacity={lab}>
-        <line x1={SX0 + 1060 * S} x2={SX0 + 1060 * S} y1={top - 6} y2={top - 34} stroke={K.white} strokeWidth={1} />
-        <Tag x={SX0 + 1060 * S + 10} y={top - 40} t="copper through-silicon vias: wiring straight down the stack" size={22} mono />
-        <Tag x={RX + 34} y={BASE_Y - (LOGIC + 6 * (BOND + DRAM)) * S} t="12 memory chips" size={30} c={K.white} />
-        <Tag x={RX + 34} y={BASE_Y - (LOGIC + 6 * (BOND + DRAM)) * S + 30} t="each about 45 µm thick" size={19} c={K.mist} mono />
+        <line x1={SX0 + 410 * S} x2={SX0 + 410 * S} y1={top - 6} y2={top - 30} stroke={K.white} strokeWidth={1} />
+        <Tag x={SX0 + 410 * S + 10} y={top - 34} t="copper through-silicon vias: wiring straight down the stack" size={22} mono />
+        <Tag x={RX + 34} y={BASE_Y - (LOGIC + 2 * (BOND + DRAM)) * S - 40} t="12 memory chips" size={30} c={K.white} />
+        <Tag x={RX + 34} y={BASE_Y - (LOGIC + 2 * (BOND + DRAM)) * S - 10} t="each about 45 µm thick" size={19} c={K.white} mono />
         <Tag x={RX + 34} y={BASE_Y - 14} t="logic chip" size={24} c={COOL_G} />
       </g>
-      <g opacity={lCool}><Tag x={SX0 + 20} y={coolY - 14} t="coolant channels between the layers" size={26} c={COOL_G} />
-        <Tag x={SX0 + 20} y={coolY + 14} t="in development" size={19} c={K.mist} mono /></g>
+      <g opacity={lCool}><line x1={SX0 + SW * S - 40} x2={RX + 28} y1={coolY} y2={coolY} stroke={COOL_G} strokeWidth={1} />
+        <Tag x={RX + 34} y={coolY + 8} t="coolant channels" size={28} c={COOL_G} />
+        <Tag x={RX + 34} y={coolY + 36} t="between the layers · in development" size={18} c={COOL_G} mono /></g>
       {/* 1 mm, up the stack */}
       <g opacity={mm}>
         <line x1={RX} x2={RX} y1={BASE_Y} y2={BASE_Y - 1000 * S * mm} stroke={COOL_G} strokeWidth={3} />

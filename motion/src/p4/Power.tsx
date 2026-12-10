@@ -28,7 +28,7 @@ const COOL = '#3FA7C9', COOL_G = '#8FE3FF', RING = '#E6ECF2';
 // every cue of the shot in one table (Part seconds)
 const CUE = {
   dc: cue('L91', 'data'), draw: cue('L91', 'draw'), tenth: cue('L91', 'tenth'), pct: cue('L91', 'between'), humanity: cue('L91', 'humanity'),
-  tw: cue('L91', 'terawatt', 2), output: cue('L91', 'output'), thousand: cue('L91', 'thousand'), stations: cueEnd('L91', 'stations.'),
+  tw: cue('L91', 'terawatt', 2), output: cue('L91', 'output'), thousand: cue('L91', 'thousand'), stations: cue('L91', 'stations.'),
   by: cue('L91', 'by'), sim: cue('L91', 'simulation,'), seventeen: cue('L91', 'seventeen'),
   four: cue('L91', 'four'), now: cue('L91', 'now.'), quarter: cue('L91', 'quarter'), ai: cue('L91', 'AI.', 2),
 };
@@ -74,7 +74,7 @@ export const Power: React.FC = () => {
   const dcR = u01(s, CUE.tenth - 0.6, CUE.tenth + 0.6);                    // the 47 rings draw in on "tenth"
   const lights = lerp(0.42, 1.0, smooth(u01(s, CUE.pct + 0.3, CUE.humanity + 0.6)));
   const all = fade(s, CUE.tw - 0.05, CUE.tw + 0.7);
-  const nCount = Math.round(N_COUNT * smooth(u01(s, CUE.output, CUE.stations - 0.05)));
+  const nCount = Math.round(N_COUNT * smooth(u01(s, CUE.output, CUE.stations + 0.15)));
   const counting = s >= CUE.output && s < CUE.by + 0.4;
   const pour = u01(s, CUE.by, CUE.by + 2.0);                               // the counted rings fly into the 1 TW block
   const col = fade(s, CUE.by + 0.2, CUE.by + 0.9);
@@ -176,7 +176,7 @@ export const Power: React.FC = () => {
       <g opacity={lCount}>
         <line x1={sx} x2={sx} y1={mapTop - 30} y2={mapBot - 40} stroke={K.white} strokeWidth={1.2} strokeOpacity={0.8} />
         <Tag x={sx + (sx > 1300 ? -14 : 14)} y={mapTop - 2} t={nCount.toLocaleString('en-US')} size={54} anchor={sx > 1300 ? 'end' : 'start'} />
-        <g opacity={fade(s, CUE.stations - 0.4, CUE.stations)}><Tag x={sx + (sx > 1300 ? -16 : 16)} y={mapTop + 30} t="large power stations ≈ 1 TW" size={24} c={RING} mono anchor={sx > 1300 ? 'end' : 'start'} /></g>
+        <g opacity={fade(s, CUE.stations - 0.1, CUE.stations + 0.3)}><Tag x={sx + (sx > 1300 ? -16 : 16)} y={mapTop + 30} t="large power stations ≈ 1 TW" size={24} c={RING} mono anchor={sx > 1300 ? 'end' : 'start'} /></g>
       </g>
       {/* the column */}
       <g opacity={col}>
@@ -193,13 +193,17 @@ export const Power: React.FC = () => {
         <path d={`M${CX0 - 10},${cy(0)} H${CX0 - 22} V${cy(NOW_TW)} H${CX0 - 10}`} fill="none" stroke={K.white} strokeWidth={1.5} />
         <Tag x={CX0 - 30} y={cy(NOW_TW / 2) + 2} t="now: about 3.5 TW" size={24} anchor="end" mono />
         <Tag x={CX0 - 30} y={cy(NOW_TW / 2) + 30} t="more than four times as much" size={20} anchor="end" c={K.mist} mono />
+        {/* today's amount, stacked four times inside the 2040 total */}
+        {[2, 3, 4].map((m) => <g key={m} opacity={fade(s, CUE.four + 0.1 * m, CUE.four + 0.3 + 0.1 * m)}>
+          <line x1={CX0} x2={CX1} y1={cy(NOW_TW * m)} y2={cy(NOW_TW * m)} stroke={K.white} strokeWidth={1.2} strokeDasharray="3 4" />
+          <Tag x={CX1 - 8} y={cy(NOW_TW * m) + 22} t={`×${m}`} size={18} anchor="end" c={K.white} mono /></g>)}
       </g>
       <g opacity={lAI}>
         <path d={`M${CX0 - 10},${cy(END[1])} H${CX0 - 22} V${cy(END[1] - END[2])} H${CX0 - 10}`} fill="none" stroke={K.white} strokeWidth={1.5} />
         <Tag x={CX0 - 30} y={cy(END[1] - END[2] / 2) + 12} t="AI: about a quarter" size={34} anchor="end" />
       </g>
       {(s < CUE.by ? [`Power stations of 1 GW or more: WRI Global Power Plant Database v1.3 (2021), CC BY 4.0 · the 1,000 counted: ${(CAP_1000 / 1000).toFixed(2)} TW of capacity, about 1 TW of output`,
-        'Data centres: IEA, Energy and AI (2025), 415 TWh in 2024 · cool rings placed near the largest data-centre markets (CBRE 2024) · Night lights: NASA Black Marble 2016, public domain']
+        'Data centres: IEA, Energy and AI (2025), 415 TWh in 2024 · cool rings: near the largest data-centre markets · Night lights: NASA Black Marble 2016, public domain']
         : [`Simulation (Pact) · typical run that went well · not a forecast · end of 2040: ${END[1].toFixed(1)} TW, AI ${END[2].toFixed(2)} TW (${Math.round(END[2] / END[1] * 100)}%)`,
         'Now: Ember, about 30,900 TWh generated in 2024 · Map: NASA Black Marble 2016 · Power stations: WRI Global Power Plant Database, CC BY 4.0']).map((t, i) =>
         <Tag key={i} x={110} y={H - 62 + i * 24} t={t} size={17} c={K.mist} mono />)}

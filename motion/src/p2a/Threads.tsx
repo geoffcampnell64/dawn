@@ -68,44 +68,74 @@ const pieces = (a: number, b: number, e: number, tail: number): [number, number,
 };                                        // a lost thread's tail (past its loss) goes dark this fast
 
 // ---- the three looks ------------------------------------------------------------------------------------------------
-const drawTrail = (ctx: CanvasRenderingContext2D, off: HTMLCanvasElement, t: number) => {
-  const o = off.getContext('2d')!; o.clearRect(0, 0, W, H); o.globalCompositeOperation = 'lighter'; o.lineWidth = 1;
-  const pen = racePen(t), NB = 14;
-  const paths: Path2D[][] = Array.from({length: NB}, () => []);
-  const tc = R.end.map((e, r) => (r < R.NL ? cutTime(e) : 1e9));
+// ---- trail + paper: every thread splatted into a float density buffer (no 8-bit banding), then tone-mapped --------------
+// A thread's weight = its own gain (heavy-tailed: most threads faint, a few glow, so it reads as fibres) x its run's AI
+// computing power at that date (interpolated between half-year samples). All threads leave one knot at "today" and fan out
+// to their rows by mid 2027 (one present, many futures); rows are only an ordering, never a value.
+const X0 = Math.ceil(xp(TODAY)), X1 = Math.floor(xp(END)), NX = X1 - X0 + 1, YC = (PT + PB) / 2;
+const COL = (() => {          // per pixel column: year, half-year sample index + fraction, fan
+  const yr = new Float32Array(NX), k0 = new Int32Array(NX), fk = new Float32Array(NX), fan = new Float32Array(NX);
+  for (let j = 0; j < NX; j++) {
+    const y = TODAY + (X0 + j - PL) / (PR - PL) * (END - TODAY); yr[j] = y;
+    const s = Math.max(0, Math.min(NS - 1.001, (y - 2027.5) * 2)); k0[j] = Math.floor(s); fk[j] = s - k0[j];
+    fan[j] = smooth(u01(y, TODAY, 2027.7));
+  }
+  return {yr, k0, fk, fan};
+})();
+const TH = (() => {           // per thread: gain, wobble, knot offset
+  const g = new Float32Array(N), amp = new Float32Array(N), ph = new Float32Array(N), fr = new Float32Array(N), kn = new Float32Array(N);
+  for (let r = 0; r < N; r++) { const i = R.run[r]; g[r] = 0.22 + 3.2 * Math.pow(hash(i, 11), 7); amp[r] = 1.5 + 6 * hash(i, 2); ph[r] = 6.28 * hash(i, 3); fr[r] = 0.9 + 1.4 * hash(i, 4); kn[r] = (hash(i, 6) - 0.5) * 14; }
+  return {g, amp, ph, fr, kn};
+})();
+const lerpHex = (stops: [number, string][]) => {   // 256-entry LUT from colour stops
+  const rgb = (h: string) => [1, 3, 5].map((o) => parseInt(h.slice(o, o + 2), 16));
+  const L = new Uint8ClampedArray(256 * 3);
+  for (let v = 0; v < 256; v++) { const x = v / 255; let k = 0; while (k < stops.length - 2 && x > stops[k + 1][0]) k++;
+    const [a, ca] = stops[k], [b, cb] = stops[k + 1], u = Math.max(0, Math.min(1, (x - a) / (b - a))), A = rgb(ca), B = rgb(cb);
+    for (let c = 0; c < 3; c++) L[v * 3 + c] = A[c] + (B[c] - A[c]) * u; }
+  return L;
+};
+const LUT_TRAIL = lerpHex([[0, '#030406'], [0.18, '#062634'], [0.42, '#16698C'], [0.66, '#3FA7C9'], [0.84, '#8FE3FF'], [1, '#F4FDFF']]);
+const LUT_PAPER = lerpHex([[0, '#EDEBE4'], [0.25, '#BDBDB8'], [0.55, '#6E7378'], [0.8, '#2A2F37'], [1, '#0B0D12']]);
+let BUF: Float32Array | null = null, IMG: ImageData | null = null;
+
+const drawDensity = (ctx: CanvasRenderingContext2D, off: HTMLCanvasElement, t: number, mode: 'trail' | 'paper') => {
+  if (!BUF) BUF = new Float32Array(W * H); BUF.fill(0);
+  const pen = racePen(t), jPen = Math.min(NX - 1, Math.floor(xp(pen) - X0)), tw = 0.35 * t;
   for (let r = 0; r < N; r++) {
-    const i = R.run[r], y0 = rowY(r), amp = 2 + 7 * hash(i, 2), ph = 6.28 * hash(i, 3), fr = 0.9 + 1.4 * hash(i, 4);
-    const bright = hash(i, 11) < 0.03 ? 3.2 : 1, lostR = r < R.NL, tail = lostR ? 1 - u01(t, tc[r], tc[r] + TAIL_FADE) : 1;
-    const wy = (x: number) => y0 + amp * Math.sin(ph + fr * x + 0.35 * t) * (x - TODAY) / (END - TODAY);
-    for (let k = 0; k < NS; k++) {
-      const a0 = SEG[k]; if (a0 >= pen) break;
-      const b0 = Math.min(SEG[k + 1], pen), I = R.I[r * NS + k];
-      // split at the loss point: before it the thread is whole; past it (the tail) it goes dark once the cut has passed
-      for (const [a, b, fade] of pieces(a0, b0, lostR ? R.end[r] : 1e9, tail)) {
-        const al = (0.0035 + 0.085 * Math.pow(I, 2.4)) * bright * fade;
-        const bi = Math.min(NB - 1, Math.floor(Math.sqrt(al / 0.3) * NB));
-        let p = paths[bi][k]; if (!p) p = paths[bi][k] = new Path2D();
-        const m = (a + b) / 2; p.moveTo(xp(a), wy(a)); p.lineTo(xp(m), wy(m)); p.lineTo(xp(b), wy(b));
-      }
+    const lostR = r < R.NL, e = R.end[r], tc = lostR ? cutTime(e) : 1e9, tail = lostR ? 1 - u01(t, tc, tc + TAIL_FADE) : 1;
+    const jEnd = lostR && tail <= 0.01 ? Math.min(jPen, Math.floor(xp(e) - X0)) : jPen, jLoss = lostR ? xp(e) - X0 : 1e9;
+    const y0 = rowY(r), yk = YC + TH.kn[r], g = TH.g[r], amp = TH.amp[r], ph = TH.ph[r] + tw, fr = TH.fr[r], base = r * NS;
+    for (let j = 0; j <= jEnd; j++) {
+      const k = COL.k0[j], I = R.I[base + k] + (R.I[base + Math.min(NS - 1, k + 1)] - R.I[base + k]) * COL.fk[j];
+      const head = 1 + 2.2 * Math.exp(-(jPen - j) / 18) * (pen < END - 0.01 ? 1 : 0);         // the racing front glows
+      const w = g * (0.05 + I * I * 1.1) * (j > jLoss ? tail : 1) * head;
+      const yy = yk + (y0 - yk) * COL.fan[j] + amp * Math.sin(ph + fr * COL.yr[j]) * COL.fan[j];
+      const iy = yy | 0, fy = yy - iy, p = iy * W + X0 + j;
+      BUF[p] += w * (1 - fy); BUF[p + W] += w * fy;
     }
   }
-  for (let bi = 0; bi < NB; bi++) {
-    const al = Math.pow((bi + 0.5) / NB, 2) * 0.3;
-    o.strokeStyle = `rgba(80,175,255,${al})`;
-    for (const p of paths[bi]) if (p) o.stroke(p);
+  if (!IMG) IMG = new ImageData(W, H);
+  const d = IMG.data, L = mode === 'trail' ? LUT_TRAIL : LUT_PAPER, G = mode === 'trail' ? 0.16 : 0.12;
+  for (let p = 0; p < W * H; p++) {
+    const v = BUF[p]; if (v <= 0) { d[p * 4 + 3] = 0; continue; }
+    const a = Math.min(255, Math.round(255 * (1 - Math.exp(-v * G)))), q = a * 3;
+    d[p * 4] = L[q]; d[p * 4 + 1] = L[q + 1]; d[p * 4 + 2] = L[q + 2]; d[p * 4 + 3] = mode === 'trail' ? 255 : Math.min(255, a * 3);
   }
-  // sparks where lost runs stop
+  const o = off.getContext('2d')!; o.putImageData(IMG, 0, 0);
+  if (mode === 'trail') {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.filter = 'blur(10px)'; ctx.globalAlpha = 0.7; ctx.drawImage(off, 0, 0);
+    ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.drawImage(off, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+  } else { ctx.drawImage(off, 0, 0); }
+  // where each lost run stops: a spark (trail) or an ink nick (paper), bright as the cut passes, then settled
   for (let r = 0; r < R.NL; r++) {
-    if (t < tc[r]) continue;
-    const age = (t - tc[r]) / 0.5, fl = Math.max(0, 1 - age), x = xp(R.end[r]), y = rowY(r);
-    o.fillStyle = `rgba(200,245,255,${0.08 + 0.5 * fl})`; const s = 1.4 + 3.5 * fl; o.fillRect(x - s / 2, y - s / 2, s, s);
+    const tc = cutTime(R.end[r]); if (t < tc) continue;
+    const fl = Math.max(0, 1 - (t - tc) / 0.5), x = xp(R.end[r]), y = rowY(r), s = 1.3 + 3 * fl;
+    ctx.fillStyle = mode === 'trail' ? `rgba(200,245,255,${0.12 + 0.6 * fl})` : `rgba(31,127,166,${0.35 + 0.55 * fl})`;
+    ctx.fillRect(x - s / 2, y - s / 2, s, s);
   }
-  o.globalCompositeOperation = 'source-over';
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.filter = 'blur(9px)'; ctx.globalAlpha = 0.85; ctx.drawImage(off, 0, 0);
-  ctx.filter = 'blur(2px)'; ctx.globalAlpha = 0.6; ctx.drawImage(off, 0, 0);
-  ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.drawImage(off, 0, 0);
-  ctx.globalCompositeOperation = 'source-over';
 };
 
 const YARN = 50, NY = N / YARN, YP = (PB - PT) / NY;           // 200 yarns of 50 runs each, 2.8 px apart
@@ -145,31 +175,6 @@ const drawLoom = (ctx: CanvasRenderingContext2D, t: number) => {
   }
 };
 
-const drawPaper = (ctx: CanvasRenderingContext2D, t: number) => {
-  const pen = racePen(t), NB = 10;
-  const paths: Path2D[] = Array.from({length: NB}, () => new Path2D());
-  for (let r = 0; r < N; r++) {
-    const i = R.run[r], y0 = rowY(r), amp = 1.5 + 5 * hash(i, 2), ph = 6.28 * hash(i, 3), fr = 0.9 + 1.4 * hash(i, 4);
-    const tc = r < R.NL ? cutTime(R.end[r]) : 1e9, tail = 1 - u01(t, tc, tc + TAIL_FADE);
-    const wy = (x: number) => y0 + amp * Math.sin(ph + fr * x + 0.35 * t) * (x - TODAY) / (END - TODAY);
-    for (let k = 0; k < NS; k++) {
-      const a0 = SEG[k]; if (a0 >= pen) break;
-      const b0 = Math.min(SEG[k + 1], pen), I = R.I[r * NS + k];
-      for (const [a, b, fade] of pieces(a0, b0, r < R.NL ? R.end[r] : 1e9, tail)) {
-        const bi = Math.min(NB - 1, Math.floor((0.25 + 0.75 * I) * fade * NB)); if (bi < 1 && fade < 0.1) continue;
-        paths[bi].moveTo(xp(a), wy(a)); paths[bi].lineTo(xp(b), wy(b));
-      }
-    }
-  }
-  ctx.lineWidth = 0.8;
-  for (let bi = 0; bi < NB; bi++) { ctx.strokeStyle = `rgba(11,13,18,${0.012 + 0.05 * (bi + 0.5) / NB})`; ctx.stroke(paths[bi]); }
-  for (let r = 0; r < R.NL; r++) {
-    const tc = cutTime(R.end[r]); if (t < tc) continue;
-    const fl = Math.max(0, 1 - (t - tc) / 0.5); ctx.fillStyle = `rgba(31,127,166,${0.45 + 0.5 * fl})`;
-    ctx.fillRect(xp(R.end[r]) - 0.8, rowY(r) - 1.4, 1.6 + 2 * fl, 2.8);
-  }
-};
-
 // paper grain (fixed): fine fibres + mottling, drawn once
 const grain = (() => { let c: HTMLCanvasElement | null = null; return () => {
   if (c) return c; c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d')!;
@@ -184,7 +189,7 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
     if (variant === 'paper') ctx.drawImage(grain(), 0, 0); else { ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H); }
-    if (variant === 'trail') drawTrail(ctx, off, t); else if (variant === 'loom') drawLoom(ctx, t); else drawPaper(ctx, t);
+    if (variant === 'loom') drawLoom(ctx, t); else drawDensity(ctx, off, t, variant);
     const cp = cutPen(t);       // the cut: a fine line sweeping through
     if (t > CUT0 && cp < END - 0.02) { ctx.strokeStyle = variant === 'paper' ? 'rgba(11,13,18,0.6)' : 'rgba(232,251,255,0.7)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(xp(cp), PT - 14); ctx.lineTo(xp(cp), PB + 6); ctx.stroke(); }
   }, [f, variant]); // eslint-disable-line
