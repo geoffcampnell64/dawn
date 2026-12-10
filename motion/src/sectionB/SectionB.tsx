@@ -6,8 +6,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
 import {Placeholder, lineStart} from './kit';
-import {Ruler} from './Ruler';
-import {SimRuns} from './SimRuns';
+import {Premise} from './Premise';
 import {Corridor} from './Corridor';
 import {Labs} from './Labs';
 import {Crowd} from './Crowd';
@@ -21,8 +20,7 @@ export const B_VO = ['L19', 'L21', 'L23', 'L25', 'L27'];
 
 // [id, absolute start, component]
 export const B_SHOTS: [string, number, React.FC<{t0: number}> | null][] = [
-  ['B1-B3 ruler', lineStart('L19'), Ruler],
-  ['B4-B5 runs', lineStart('L21'), SimRuns],
+  ['B1-B5 premise', lineStart('L19'), Premise],     // docs/design_premise.md: one continuous shot, L19 -> L23
   ['B6 corridor', lineStart('L23'), Corridor],
   ['B7 labs', cue('L23', 'For'), Labs],
   ['B8-B9 cubes', lineStart('L25'), CubesB8],

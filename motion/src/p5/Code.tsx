@@ -227,8 +227,8 @@ export const Mirror: React.FC<{at: number; img: string}> = ({at, img}) => {
   const s = useT(at), f = useCurrentFrame(), tFert = cue('L111', 'fertiliser'), tNerve = cue('L111', 'nerve'), tDays = cue('L111', 'days');
   const tUnits = cue('L111', 'units'), tPact = cue('L111', 'Pact');
   const split = smooth(u01(s, tPact - 0.4, tPact + 0.8)), k = 1.03 + 0.05 * (s - at) / 12;
-  const half = (flip: boolean) => <div style={{position: 'absolute', top: 0, height: H, width: W / 2, left: flip ? W / 2 : 0, overflow: 'hidden'}}>
-    <Img src={staticFile(img)} style={{position: 'absolute', top: 0, left: flip ? -W / 2 : 0, width: W, height: H, objectFit: 'cover', transform: `scale(${k}) ${flip ? 'scaleX(-1)' : ''}`, transformOrigin: flip ? '0% 50%' : '100% 50%'}} />
+  const half = (flip: boolean) => <div style={{position: 'absolute', top: 0, height: H, width: W / 2, left: flip ? W / 2 : 0, overflow: 'hidden', transform: flip ? 'scaleX(-1)' : undefined}}>
+    <Img src={staticFile(img)} style={{position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '50% 50%'}} />
   </div>;
   void f;
   return <AbsoluteFill style={{background: '#000'}}>

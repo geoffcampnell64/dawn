@@ -2,7 +2,7 @@
 
 Geoff wants the networky fill back, "matching scale". In v01 (3e908ad) the web was fixed in screen pixels, and the audit cut it as implying "an accumulated quantity". Here the fill has an honest meaning and is locked to the data.
 
-**v03 as rendered (1:05–1:14.7, 0.5 s frames):** the first 0.5 s is bare axes. Each stage is mostly empty black, with early points flat on the floor. The GPT-4 label collides with the 2024 points. The 2.6 s hold is a dead still (pattern 4).
+**v03 as rendered (1:05–1:14.7, 0.5 s frames):** each stage is mostly empty black, with early points flat on the floor. The GPT-4 label collides with the 2024 points. The 2.6 s hold is a dead still (pattern 4).
 
 ## Process
 **Concept 1:** v01's web under the fit to spring 2027, one web per zoom stage, cross-faded; fixed 0.6 s zooms.

@@ -152,3 +152,13 @@ P7/012/P7_012_243610.mp4 | Pixabay video 243610 by ammarvid | Pixabay Content Li
 P7/025/P7_025_170134.mp4 | Pixabay video 170134 by fernando_Batista35 | Pixabay Content License | https://pixabay.com/videos/id-170134/ | 3840x2160 10s
 P7/007/007_41825.mp4 | Pixabay video 41825 by LadislavBur (same site and day as Part One C10, Pixabay 41826) | Pixabay Content License | https://pixabay.com/videos/id-41825/ | 2560x1440 41s
 P5/build/P5-011_3134.mp4 | Pixabay video 3134 by Life-Of-Vids | Pixabay Content License | https://pixabay.com/videos/id-3134/ | 1920x1080 54s
+motion/public/p7/gas.jpg | Wikimedia Commons 'A view from a natural gas combined cycle power plant.jpg' (author per Commons page) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:A_view_from_a_natural_gas_combined_cycle_power_plant.jpg | 1280 px thumbnail
+motion/public/p7/utah.jpg | EFF, 'EFF photograph of NSA's Utah Data Center' (2014), Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:EFF_photograph_of_NSA%27s_Utah_Data_Center.jpg | 1920 px thumbnail
+motion/public/p7/whale.jpg | Gabriel Barathieu, 'Mother and baby sperm whale' (Mauritius), Wikimedia Commons | CC BY-SA 2.0 (licence to re-confirm on the Commons page; API rate-limited tonight) | https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg | 1920 px thumbnail
+motion/public/p7/grid.mp4 | REN (Redes Energéticas Nacionais), 'REN overhead power line maintenance PT 2018 E', Wikimedia Commons (file assets/broll/P4/019) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:REN_overhead_power_line_maintenance_PT_2018_E.webm | 1920x1080 8 s
+motion/public/p7/dextre.jpg | NASA ISS iss073e0695937, Canadarm2 with Dextre above Cambodia (1 Sep 2025) | public domain | https://images.nasa.gov/details/iss073e0695937
+motion/public/p7/epic_moon.jpg, epic_earth.jpg | NASA/NOAA DSCOVR EPIC (16 Jul 2015 Moon transit; 6 Jul 2015 Africa and Europe) | public domain | https://images.nasa.gov
+motion/public/p7/wasp.mp4 | NASA SVS 14947, Webb WASP-39b spectrum animation (NASA, ESA, CSA, STScI) | public domain | https://svs.gsfc.nasa.gov/14947
+motion/public/p7/ring.mp4 | NASA SVS 13924, Einstein ring GAL-CLUS-022058s (NASA/ESA Hubble) | public domain | https://svs.gsfc.nasa.gov/13924
+motion/public/p7/er2.mp4 | NASA Armstrong AFRC2023-13906 ER-2 IMPACTS B-roll (file assets/broll/P6/013) | public domain | https://images.nasa.gov
+motion/public/p7/flame.mp4 | FERROFLEX AG Rothrist, 'Wabenträger brennen aus IPE450 Stahlträger' (seg from 296 s, 8-13 s; file O3_commons_flamecut_seg296.webm) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Wabentr%C3%A4ger_brennen_aus_IPE450_Stahltr%C3%A4ger_-_no_sound.webm

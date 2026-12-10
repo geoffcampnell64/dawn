@@ -248,6 +248,7 @@ export const Tonnes: React.FC<{at: number}> = ({at}) => {
       if (r() > rec) continue; ctx.globalAlpha = 0.9; ctx.fillStyle = c; ctx.fillRect(px + Math.sin(s * 1.3 + ph) * 2.5, py + Math.cos(s * 1.1 + ph) * 2.5, 4, 4); }
   }, [s, rec], false);
   return <AbsoluteFill style={{background: '#000'}}>
+    {canvas}
     <Svg>
       {[0, 1, 2, 3].map((k) => { const d = drop(k), x = x0 + k * (B + gap), y = y0 - (1 - d) * 80;
         return <g key={k} opacity={d}>

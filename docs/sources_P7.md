@@ -40,3 +40,20 @@ Access notes are the same as docs/sources_P6.md (Earth Observatory, epic.gsfc.na
 - P7-016 **"EPIC View of Moon Transiting the Earth.webm"** (1080p, PD) and "Dscovrepicmoontransitfull.gif": the real moving far-side transit.
 - P7-006a "EFF photograph of NSA's Utah Data Center.jpg" (5184x3456, CC0, daylight); also "Utah Data Center Panorama.jpg" (CC BY-SA 3.0).
 - P7-015 sperm whale, P7-025 newborn, P7-012 classroom video: Commons searches not completed.
+
+## P7 builder (10 Dec, evening): what the cut uses (renders/P7/P7_v01.mp4, job 65_P7_v01)
+| Shot | Used | Source | Licence | Note |
+|---|---|---|---|---|
+| 003 | gas.jpg (2.5D) | Commons "A view from a natural gas combined cycle power plant.jpg" (1280 px thumb) | CC BY-SA 4.0 | Confirmed gas (CCGT, HRSG stacks with plume); flat overcast light. Pixabay 10000 not used (fuel unconfirmed). |
+| 005b | er2.mp4 (P6/013 file, 4.0-7.2 s) | NASA AFRC2023-13906 | PD | |
+| 006a | utah.jpg (2.5D + code light sweep) | Commons "EFF photograph of NSA's Utah Data Center.jpg" (1920 px thumb) | CC0 | Golden-hour aerial. |
+| 007 | site.mp4 (21.5-28.5 s, warmed) | Pixabay 41825, LadislavBur: the same site and pour as Part One C10 (41826) | Pixabay CL | Rhyme C. Same day as C10: the "later light" is a warmer grade, not a later shoot. |
+| 009b | grid.mp4 | Commons "REN overhead power line maintenance PT 2018 E.webm" (P4/019 file) | CC BY 2.0 | Real line crew. |
+| 012 | school.mp4 | Pixabay 243610, ammarvid (courtyard school, Pakistan; phone footage, looks real) | Pixabay CL | Soft light. |
+| 015 | whale.jpg (2.5D + schematic coda marks) | Commons "Mother and baby sperm whale.jpg", Gabriel Barathieu (Mauritius) | CC BY-SA 2.0 (re-confirm) | No sperm-whale video reachable (NOAA OE blocked). |
+| 016a/016b/017/019a | EPIC Moon transit png, Dextre iss073e0695937, SVS 14947 (2-7 s, background crushed), SVS 13924 (9-13.2 s) | NASA | PD | from the sourcing agent's picks |
+| 016b, 020, 023 | lusee.jpg, probe.jpg, exolimb.jpg | Seedream 5.5 ($0.03 each), reality briefs in docs/reality_briefs_overnight.md | generated (objects/places, no people) | captioned "Illustration" |
+| 025 | baby.mp4 | Pixabay 170134, fernando_Batista35 (newborn asleep, close) | Pixabay CL | Not placed in a poor country: nothing better found (Pixabay, Commons throttled). |
+| 026 | flame.mp4 (8-13 s of the seg296 take, warmed) | FERROFLEX AG, Commons | CC BY 3.0 | Rhyme B: same machine as the cold open. |
+| 010 | — | SB 53 (leginfo.legislature.ca.gov) and righttowarn.ai | — | Both hosts blocked by the network policy: no page beat; code shot with the sources in the caption. |
+| 013 | — | Ethnologue (ethnologue.com blocked) | — | Squares drawn at exactly 4 in 10, labelled "more than 4 in 10", no unverified count on screen. |

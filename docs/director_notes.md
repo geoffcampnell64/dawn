@@ -60,3 +60,9 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - METR A11: bring back the live network texture filling the area under the curve, scaling with the axis.
 - A15 researcher vs AI week: show OUTPUT: two clocks start equal, the AI's speeds up; its stack of work skyrockets; its network activity accelerates in lockstep.
 - Section B premise: put the two rough dates on screen when said (AI researcher ~2027; superintelligence 2028-29); replace the flat ruler with a vivid, honest depiction of rapid change.
+- (10 Dec, chat) Odds: the simulation's good vs bad vs neither runs must be depicted consistently with L1's coin flip and the coin conceit.
+- Amodei is pronounced "Dario Ah-moh-day" (L23 re-recorded: vo/P1v2/L23.mp3).
+- B6-B7: data centre -> wireframe -> superintelligent minds inside pushing on the walls, bursting; a country's population of minds; options + iterate.
+- Cubes: fully rethink (camera stutter on the pull-back; overlapping wireframes look bad; textures from the reference sheets; a compact cube hides scale -> Powers of Ten). Final renders in Blender on Geoff's PC.
+- People vs minds: people drawn as simplified figures or brains passing papers/messages, not node networks; a film-wide art style for people vs machines; 1-for-1 pairs, then learning and communication efficiency, then a zoom-out to a huge cohort of minds.
+- Section C order: robots being built -> power plant -> steel hall. Robot counts: a spinning yellow industrial arm and a spinning humanoid floating over their unit boxes. Replace the weak humanoid with a modern humanoid on a production line (Geoff will source if needed). Replace the skyscraper with a real production/logistics bottleneck.

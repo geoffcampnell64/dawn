@@ -54,6 +54,10 @@ export const SHOTS: Shot[] = [
   {id: '015', at: 137.35, end: 149.25, el: () => <Grid80 />},
   // "A single new line can take a decade to approve. Superintelligence goes after the slow parts ... take years."
   {id: '016', at: 149.25, end: 162.85, el: () => <Route />},
+  // "From around 2030, the giant custom-built transformers that take years to arrive"
+  {id: '017', at: 162.85, end: 168.0, el: () => <><Still25 img="p4/transformer.jpg" push={0.07} drift={[0.014, 0.003]} />
+    <Label at={164.6} t="large power transformers: years to deliver" sub="each one custom-built" until={167.95} />
+    <Source t="Generated still (Seedream 5.5, no people) after photographs of transformer 'mega load' road moves in Arizona · illustrative" /></>},
   // "From around 2030, the giant custom-built transformers ... built from power electronics on ordinary assembly lines."
   {id: '018', at: 168.0, end: 173.1, el: () => <><Still25 img="p4/sst_line.jpg" push={0.07} drift={[0.01, 0.003]} />
     <Source t="Generated still (Seedream 5.5, no people) of a power-electronics assembly line, after SMA and Tesla factory photographs · illustrative" /></>},
@@ -82,6 +86,8 @@ export const SHOTS: Shot[] = [
   {id: '029', at: 239.5, end: 249.2, el: () => <Steer />},
   // L101 "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics."
   {id: '030', at: 249.2, end: 257.0, el: () => <Gain />},
-  // "and in the 2040s they start feeding the grid." (+2 s tail)
-  {id: '032', at: 260.6, end: P4_END, el: () => <><Clip src="p4/lines_gold.mp4" push={0.04} /><Source t="Transmission tower at sunset · Pixabay video 53364 (Close-UpStock)" /></>},
+  // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail)
+  {id: '031', at: 257.0, end: P4_END, el: () => <><Clip src="p4/lines_gold.mp4" push={0.05} />
+    <Label at={257.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s · forecast" until={264.6} />
+    <Source t="Transmission tower at sunset · Pixabay video 53364 (Close-UpStock)" /></>},
 ];

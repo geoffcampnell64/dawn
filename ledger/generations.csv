@@ -202,3 +202,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-10,P4-004,fal,bytedance/seedream/v5.5/text-to-image,p4_gas_campus_v1,~$0.03,y
 2026-12-10,P4-012,fal,bytedance/seedream/v5.5/text-to-image,p4_bess_yard_v1,~$0.03,y
 2026-12-10,P4-017,fal,bytedance/seedream/v5.5/text-to-image,p4_transformer_haul_v1,~$0.03,y
+2026-12-10,VO-P1-L23v2,elevenlabs,eleven_v4 Nikita,L23 (Amodei pronunciation),,y

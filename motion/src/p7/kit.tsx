@@ -72,8 +72,8 @@ export const Clip: React.FC<{src: string; from?: number; push?: number; origin?:
   </AbsoluteFill>;
 };
 // a real photo with depth (Depth Anything V2): slow push and a small lateral drift (near layers slide over far ones)
-export const Still25: React.FC<{src: string; push?: number; drift?: [number, number]}> = ({src, push = 0.06, drift = [0.02, 0.004]}) => (
-  <Parallax image={src} depth={src.replace(/\.(jpg|png)$/, '_depth.png')} aspect={16 / 9} fog={0} grade={0} push={push} drift={drift} />
+export const Still25: React.FC<{src: string; push?: number; drift?: [number, number]; aspect?: number}> = ({src, push = 0.06, drift = [0.02, 0.004], aspect = 16 / 9}) => (
+  <Parallax image={src} depth={src.replace(/\.(jpg|png)$/, '_depth.png')} aspect={aspect} fog={0} grade={0} push={push} drift={drift} />
 );
 // a plain still with a slow push (pictures without depth: orbital photos, maps)
 export const Push: React.FC<{src: string; k0?: number; k1?: number; origin?: string; dx?: number; dy?: number; filter?: string}> = ({src, k0 = 1.02, k1 = 1.1, origin = '50% 50%', dx = 0, dy = 0, filter}) => {
