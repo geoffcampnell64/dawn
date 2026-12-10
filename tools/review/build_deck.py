@@ -5,7 +5,7 @@ Output: review/deck/ (index.html + media/). Usage: python3 tools/review/build_de
 import json, os, re, subprocess, glob, html, hashlib
 R = '/home/user/Dawn/'
 OUT = R + 'review/deck/'; MED = OUT + 'media/'
-import shutil; shutil.rmtree(MED, ignore_errors=True); os.makedirs(MED, exist_ok=True)
+os.makedirs(MED, exist_ok=True)
 
 def words(path, line):
     w = json.load(open(R + path))
@@ -34,7 +34,7 @@ if secA2:
     for a in tl['audio']:
         m = re.search(r'L0?(\d+)(v2)?', a['src']); L = 'L' + m.group(1)
         wj = 'vo/P1v2/L%02d.words.json' % int(m.group(1)) if m.group(2) else 'vo/P1/words.json'
-        aud.append((L, a['at'], wj, L))
+        aud.append((L, a['at'], wj, L, a.get('from', 0) / 24, a.get('to', 10**6) / 24))
     SOURCES.append(('1', 'Section A (v02)', 'renders/P1/SECTION-A_v02.mp4', aud))
 else:
     SOURCES.append(('1', 'Section A (v01, before tonight\'s fixes)', 'renders/P1/SECTION-A_v01.mp4',
@@ -73,9 +73,10 @@ for part, title, f, aud in SOURCES:
     b = nb
     # narration per segment
     allw = []
-    for L, at, wj, key in aud:
+    for a in aud:
+        L, at, wj, key = a[:4]; f0, f1 = (a[4], a[5]) if len(a) > 4 else (0, 10**6)
         for w in words(wj, key) if not wj.endswith('.words.json') else json.load(open(R + wj)):
-            allw.append((w[0], at + w[1], at + w[2], L))
+            if f0 <= w[1] < f1: allw.append((w[0], at + w[1] - f0, at + w[2] - f0, L))
     tag = hashlib.md5((f + str(os.path.getmtime(path))).encode()).hexdigest()[:6]
     for i, (s, e) in enumerate(zip(b, b[1:])):
         name = f'{os.path.basename(f)[:-4]}_{tag}_{i:03d}'
@@ -100,6 +101,9 @@ for r in rows:
     if (p, r['line']) in covered: continue
     slides.append(dict(part=p, sec='Plan (not rendered yet)', kind='plan', id=r['id'], line=r['line'], words=r['words'], now=r['now'], v=r['v']))
 json.dump(slides, open(OUT + 'slides.json', 'w'))
+used = {os.path.basename(x[k]) for x in slides for k in ('src', 'poster') if k in x}
+for f in os.listdir(MED):
+    if f not in used: os.remove(MED + f)
 tpl = open(R + 'tools/review/deck_template.html').read()
 open(OUT + 'index.html', 'w').write(tpl.replace('/*SLIDES*/[]', json.dumps(slides).replace('</', '<\\/')))
 print(len(slides), 'slides', sum(1 for s in slides if s['kind'] == 'video'), 'videos')

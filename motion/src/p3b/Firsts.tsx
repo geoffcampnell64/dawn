@@ -1,19 +1,26 @@
 // L83 "Then comes a run of firsts ..." One continuous move along a rail of years, left to right, never back: each first is a real
 // image (micrograph, lab footage) that the camera arrives at on its words. Only the years the narration says are marked.
 import React from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {EMBER, MIST, PAPER, fade} from './kit';
 
-type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; year?: string; label: string; src2: string; fit?: string};
+type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
 export const PANELS: P[] = [
-  {t: 165.0, src: 'p3b/f_liver.jpg', year: '2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells'},
-  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 2, label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples'},
-  {t: 176.1, src: 'p3b/f_islet.jpg', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet'},
-  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, label: 'damaged hearts regrown', src2: 'beating heart-muscle cells grown from stem cells'},
-  {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'late 2030s', label: 'a functional cure for HIV', src2: 'HIV on a T cell'},
-  {t: 187.5, src: 'p3b/f_cancer.jpg', year: '2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells'},
+  {t: 165.0, src: 'p3b/f_liver.jpg', year: '2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works', cr: 'Human liver tissue, H&E stain · Mikael Häggström, Wikimedia Commons, CC0'},
+  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 0, rate: 0.6, on: 162.8, len: 10.0, label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
+  {t: 176.1, src: 'p3b/f_islet.jpg', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet', cr: 'Human pancreatic islet, stained · Afferent, Wikimedia Commons, CC BY-SA 3.0'},
+  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, rate: 0.7, on: 174.6, len: 9.2, label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
+  {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'late 2030s', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
+  {t: 187.5, src: 'p3b/f_cancer.jpg', year: '2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
 ];
+// a footage panel plays only while it can be on screen (from p.on, slowed by p.rate); outside that window it holds the clip's
+// first or last frame (extracted to *_end.jpg), so it never runs past its end
+const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at, s}) => {
+  const on = p.on ?? at, run = ((p.len ?? 10) - (p.from ?? 0)) / (p.rate ?? 1) - 0.15, st = {width: '100%', height: '100%', objectFit: 'cover'} as const;
+  if (s >= on + run) return <Img src={staticFile(p.src.replace('.mp4', '_end.jpg'))} style={st} />;
+  return <Sequence from={Math.round((on - at) * FPS)} layout="none"><OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={p.rate ?? 1} muted style={st} /></Sequence>;
+};
 const GAP = 900, PW = 760, PH = 470, Y0 = 200;
 
 export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) => {
@@ -39,8 +46,7 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
       return <div key={i} style={{position: 'absolute', left: x - PW / 2, top: Y0, width: PW, height: PH, overflow: 'hidden', opacity: Math.max(0.15, lit),
         outline: `1.5px solid ${on > 0.5 && past < 0.5 ? EMBER : 'rgba(245,230,222,0.25)'}`}}>
         <div style={{width: '100%', height: '100%', transform: `scale(${k})`}}>
-          {p.vid ? <OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={p.rate ?? 1} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-            : <Img src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}
+          {p.vid ? <VidPanel p={p} at={at} s={s} /> : <Img src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}
         </div>
       </div>;
     })}
@@ -49,6 +55,7 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
         <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, color: PAPER, lineHeight: 1.2}}>{p.label}</div>
         <div style={{fontFamily: F_MACHINE, fontSize: 18, color: MIST, marginTop: 8}}>{p.src2}</div>
       </div>; })}
-    <div style={{position: 'absolute', left: 64, bottom: 40, fontFamily: F_MACHINE, fontSize: 19, color: MIST}}>{credits ?? ''}</div>
+    {(() => { let i = 0; while (i < PANELS.length - 1 && s >= PANELS[i + 1].t - 0.7) i++;
+      return <div style={{position: 'absolute', left: 64, bottom: 40, fontFamily: F_MACHINE, fontSize: 19, color: MIST}}>{credits ?? `${PANELS[i].cr ?? ''} · forecast years: this film`}</div>; })()}
   </AbsoluteFill>;
 };

@@ -48,3 +48,4 @@ p3a brain points | MNI ICBM152 2009a nonlinear symmetric template, McConnell Bra
 p3a perovskite | Materials Project mp-5229 (SrTiO3) | CC BY 4.0 | https://materialsproject.org
 P2/P2A_commons_perdix_DOD103983712.webm | US Department of Defense (SCO / NAVAIR), "Perdix Swarm Demonstration", China Lake, 25 Oct 2016, DVIDS 103983712 via Wikimedia Commons | Public domain (US gov) | https://commons.wikimedia.org/wiki/File:DOD_103983712-1024x576-1769k.webm | 1024x576 211s
 A02w_135849.mp4 | Pixabay video 135849 by messden (welder, black shop) | Pixabay Content License | https://pixabay.com/videos/id-135849/ | reused in Section A L3 v2 (a02_welder, black point fixed, last 2.4 s); docs/cubes_zone_final.md cites it as 135851
+P3B-heart_17799.mp4 | Pixabay video 17799 by ChristianZ001 | Pixabay Content License | https://pixabay.com/videos/id-17799/ | 1920x1080 9s

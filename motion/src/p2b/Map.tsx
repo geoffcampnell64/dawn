@@ -1,0 +1,120 @@
+// P2-028 · L51 "If every advanced chip can do that, a large secret training run becomes very hard to hide …" (span 59.0 -> 69.9)
+// Real cluster locations: Epoch AI's GPU clusters dataset (418 entries; dot area = H100-equivalents). Entries without a
+// published site sit at their country's centroid in the data: they are drawn as one ring per country with the count, not
+// as fake points. On "every advanced chip" each cluster starts reporting (a tick per epoch). On "secret" a hidden cluster
+// (illustrative) surfaces as its own chips report. On "treaty" the tally lands.
+// P2-029 · "Inspectors can also watch the data leaving a data centre without being able to touch it." (span 69.9 -> 75.2)
+// Streams leave a data centre and pass a thin measuring line that counts them without touching them.
+import React, {useMemo} from 'react';
+import {AbsoluteFill} from 'remotion';
+import {geoEqualEarth, geoPath} from 'd3-geo';
+import {feature} from 'topojson-client';
+import land110 from 'world-atlas/land-110m.json';
+import {F_MACHINE} from '../lib/theme';
+import {INKS} from '../abstract/Neural';
+import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT} from './kit';
+import clusters from './clusters.json';
+
+const land = feature(land110 as never, (land110 as never as {objects: {land: never}}).objects.land) as never;
+const proj = geoEqualEarth().fitExtent([[90, 170], [1830, 1010]], land);
+const landPath = new Path2D(geoPath(proj)(land) ?? '');
+type Row = [number, number, number, string];
+const CENTROIDS: Record<string, [number, number]> = {China: [35.49, 101.9], 'United States of Ame': [39.38, -97.92], Japan: [36.39, 138.59], Russia: [61.99, 96.67]};
+const isCentroid = (r: Row) => { const c = CENTROIDS[r[3]]; return !!c && c[0] === r[0] && c[1] === r[1]; };
+const HIDDEN: [number, number] = [44.1, -103.2];   // illustrative: an unlisted site
+
+export const Clusters: React.FC = () => {
+  const AT = 59.0, t = useT(AT);
+  const cEvery = cue('L51', 'every'), cSecret = cue('L51', 'secret'), cCompany = cue('L51', 'company'), cCountry = cue('L51', 'country'), cTreaty = cue('L51', 'treaty');
+  const {pts, groups} = useMemo(() => {
+    const rows = clusters as Row[];
+    const pts = rows.filter((r) => !isCentroid(r)).map((r, i) => { const [x, y] = proj([r[1], r[0]])!; return {x, y, n: r[2], i}; }).sort((a, b) => b.n - a.n);
+    const groups = Object.entries(CENTROIDS).map(([k, [la, lo]]) => { const g = rows.filter((r) => r[3] === k && isCentroid(r)); const [x, y] = proj([lo, la])!; return {k, x, y, count: g.length, n: g.reduce((s, r) => s + r[2], 0)}; }).filter((g) => g.count > 0);
+    return {pts, groups};
+  }, []);
+  const [hx, hy] = proj([HIDDEN[1], HIDDEN[0]])!;
+  const rep = smooth(u01(t, cEvery, cEvery + 0.6)), hid = smooth(u01(t, cSecret, cSecret + 1.6)), tally = smooth(u01(t, cTreaty, cTreaty + 0.5));
+  const canvas = useCanvas((ctx) => {
+    ctx.fillStyle = '#17130f'; ctx.fill(landPath); ctx.strokeStyle = '#4a4038'; ctx.lineWidth = 1; ctx.stroke(landPath);
+    const ep = Math.floor(t / 0.7), te = t - ep * 0.7;
+    const r = (n: number) => Math.max(2.2, Math.sqrt(n / 275796) * 26);
+    const build = u01(t, AT, AT + 1.4);
+    pts.forEach((p, k) => {
+      if (k / pts.length > build) return;
+      ctx.globalAlpha = 0.85; ctx.fillStyle = INKS[1]; const R = r(p.n); ctx.fillRect(p.x - R / 2, p.y - R / 2, R, R);
+      if (rep > 0 && hash(p.i, ep) < 0.35) { const k2 = snap(te / 0.2); ctx.globalAlpha = rep * (1 - te / 0.7); ctx.strokeStyle = WHITE; ctx.lineWidth = 1; const q = R + 6 + 8 * k2; ctx.strokeRect(p.x - q / 2, p.y - q / 2, q, q); }
+    });
+    // countries whose sites are not published: one dashed ring each, sized by total chips
+    groups.forEach((g, k) => {
+      ctx.globalAlpha = smooth(u01(t, AT + 0.6 + k * 0.1, AT + 1.2 + k * 0.1)); ctx.strokeStyle = INKS[1]; ctx.setLineDash([4, 5]); ctx.lineWidth = 1.5;
+      const R = Math.max(10, Math.sqrt(g.n / 275796) * 26); ctx.beginPath(); ctx.arc(g.x, g.y, R, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+      if (rep > 0 && hash(k + 900, ep) < 0.5) { ctx.globalAlpha = rep * (1 - te / 0.7); ctx.strokeStyle = WHITE; ctx.beginPath(); ctx.arc(g.x, g.y, R + 5 + 8 * snap(te / 0.2), 0, 6.283); ctx.stroke(); }
+    });
+    // the hidden run: its chips report one after another, so it cannot stay hidden
+    if (hid > 0) {
+      for (let q = 0; q < 26; q++) {
+        if (q / 26 > hid) continue;
+        const x = hx + (hash(q, 1) - 0.5) * 34, y = hy + (hash(q, 2) - 0.5) * 22;
+        ctx.globalAlpha = 1; ctx.fillStyle = INKS[2]; ctx.fillRect(x - 2.5, y - 2.5, 5, 5);
+        if (hash(q, ep) < 0.4) { ctx.globalAlpha = 1 - te / 0.7; ctx.strokeStyle = INKS[2]; ctx.lineWidth = 1; ctx.strokeRect(x - 6, y - 6, 12, 12); }
+      }
+      ctx.globalAlpha = snap(u01(t, cSecret + 1.2, cSecret + 1.6)); ctx.strokeStyle = INKS[2]; ctx.lineWidth = 2; ctx.strokeRect(hx - 34, hy - 28, 68, 56);
+    }
+    ctx.globalAlpha = 1;
+  }, [t]);
+  const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
+  const cn = groups.find((g) => g.k === 'China')!;
+  return <AbsoluteFill style={{background: '#000'}}>
+    {canvas}
+    <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01)} />
+    <Lab x={cn.x + 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={MIST} o={a(AT + 1.2)} />
+    <Lab x={hx + 44} y={hy - 62} t="a secret training run" size={30} o={a(cSecret + 1.0)} />
+    <Lab x={hx + 44} y={hy - 22} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={MIST} o={a(cCompany) } />
+    <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: tally}}>
+      {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting<br /><span style={{color: MIST, fontSize: 20}}>a treaty can rest on evidence</span></div>
+    <Caption t="Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; dashed rings = sites not in the data, counted per country. Hidden run: illustrative." o={a(AT, 0.3)} />
+  </AbsoluteFill>;
+};
+
+export const Egress: React.FC = () => {
+  const AT = 69.9, t = useT(AT);
+  const cWatch = cue('L51', 'watch'), cWithout = cue('L51', 'without'), cTouch = cue('L51', 'touch');
+  const DC = {x: 180, y: 360, w: 520, h: 380}, LX = 1180;
+  const lanes = [430, 490, 550, 610, 670];
+  const meter = smooth(u01(t, cWatch - 0.3, cWatch + 0.3));
+  const count = Math.floor(Math.max(0, t - cWatch) * 41.7 * 10) / 10;
+  const canvas = useCanvas((ctx) => {
+    // the data centre: a steel outline with its halls, alive inside (racks blinking per epoch)
+    const ep = Math.floor(t / 0.6);
+    ctx.strokeStyle = STEEL; ctx.lineWidth = 1.5; ctx.strokeRect(DC.x, DC.y, DC.w, DC.h);
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 14; c++) {
+      const x = DC.x + 30 + c * 34, y = DC.y + 40 + r * 52;
+      ctx.globalAlpha = hash(r * 14 + c, ep) < 0.3 ? 0.9 : 0.35; ctx.fillStyle = INKS[1 + ((r + c) % 6)]; ctx.fillRect(x, y, 22, 30);
+    }
+    ctx.globalAlpha = 1;
+    // the streams: packets leaving along lanes, passing the line untouched
+    lanes.forEach((y, li) => {
+      for (let q = 0; q < 9; q++) {
+        const sp = 260 + hash(li, q) * 120, ph = ((t - AT) * sp + hash(q, li + 3) * 1400) % 1400, x = DC.x + DC.w + ph;
+        if (x > 1880) continue;
+        ctx.fillStyle = INKS[1 + ((li + q) % 6)]; ctx.fillRect(x, y + (hash(q, li) - 0.5) * 16 - 3, 14, 6);
+        // each pass leaves a tick on the meter (it counts, it does not touch)
+        if (meter > 0 && x > LX - 2 && x < LX + 24) { ctx.fillStyle = WHITE; ctx.globalAlpha = meter; ctx.fillRect(LX - 16, y - 1, 8, 2); ctx.globalAlpha = 1; }
+      }
+    });
+    // the measuring line: thin, with a clear gap round every lane
+    ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.85 * meter; ctx.lineWidth = 1.2; ctx.beginPath();
+    let y0 = 300; for (const y of lanes) { ctx.moveTo(LX, y0); ctx.lineTo(LX, y - 16); y0 = y + 16; } ctx.moveTo(LX, y0); ctx.lineTo(LX, 800); ctx.stroke(); ctx.globalAlpha = 1;
+  }, [t]);
+  const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
+  return <AbsoluteFill style={{background: '#000'}}>
+    {canvas}
+    <Head t="Watching what leaves" sub="illustrative" o={a(AT, 0.01)} />
+    <Lab x={DC.x} y={DC.y + DC.h + 16} t="a data centre" size={30} />
+    <Lab x={LX} y={232} t="the inspectors' meter" size={30} o={meter} center />
+    <div style={{position: 'absolute', left: LX - 160, top: 820, width: 320, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: meter}}>
+      outbound {count.toFixed(1)} TB<br /><span style={{color: MIST, fontSize: 20}}>{t > cWithout ? 'counted, never touched' : 'measuring'}</span></div>
+    <Lab x={1520} y={320} t="untouched" size={22} mono c={MIST} o={a(cTouch - 0.3)} />
+    <Caption t="Illustrative: inspectors measure a data centre's outbound traffic without access to its contents" o={a(AT, 0.3)} />
+  </AbsoluteFill>;
+};

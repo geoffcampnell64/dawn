@@ -4,6 +4,11 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
+import linesJson from '../../../vo/P2/lines.json';
+import wordsJson from '../../../vo/P2/words.json';
+import {INKS, buildMind, drawMind} from '../abstract/Neural';
+import {useLayoutEffect, useRef} from 'react';
+import {H as HH, W as WW} from '../lib/theme';
 
 export const P2B_AT = 204.433;
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -48,3 +53,47 @@ export const PageCard: React.FC<{src: string; crop: [number, number, number, num
     <Img src={staticFile(src)} style={{position: 'absolute', left: -cx * k, top: -cy * k, width: 1920 * k, filter: 'brightness(0.92)'}} />
   </div>;
 };
+
+// ---- word cues on the P2B span: span seconds of the n-th word in line L starting with `w` ----
+const START: Record<string, number> = Object.fromEntries((linesJson as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
+const WORDS = wordsJson as unknown as Record<string, [string, number, number][]>;
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const cue = (L: string, w: string, n = 1, end = false) => {
+  let k = 0;
+  for (const [t, a, b] of WORDS[L]) if (norm(t).startsWith(norm(w)) && ++k === n) return START[L] - P2B_AT + (end ? b : a);
+  throw new Error(`cue not found: ${L} ${w} ${n}`);
+};
+
+// the drifted-goal ink and the mind helpers (copied from p2a/Takeoff so the rhyme uses the same rule; folders stay independent)
+export const DRIFT = '#00D4FF';
+export const driftIndex = (m: ReturnType<typeof buildMind>) => {
+  const cnt = new Array(INKS.length).fill(0); let n = 0;
+  for (let i = 0; i < m.col.length; i++) if (m.neuron[i]) { cnt[m.col[i]]++; n++; }
+  const c = [...cnt.keys()].filter((k) => k > 0 && cnt[k] > n * 0.06).sort((a, b) => cnt[a] - cnt[b]);
+  return c[0] ?? 1;
+};
+export const drawWith = (ctx: CanvasRenderingContext2D, m: ReturnType<typeof buildMind>, d: number, drifted: boolean, s: number, x: number, y: number, R: number) => {
+  const keep = INKS[d]; if (drifted) INKS[d] = DRIFT;
+  drawMind(ctx, m, s, x, y, R);
+  INKS[d] = keep;
+};
+
+// a canvas redrawn every frame
+export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, WW, HH); draw(ctx); }, deps); // eslint-disable-line
+  return <canvas ref={ref} width={WW} height={HH} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />;
+};
+
+// narrator-voice title, top-left (same as the Template shot)
+export const Head: React.FC<{t: string; sub?: string; o?: number}> = ({t, sub, o = 1}) => (
+  <div style={{position: 'absolute', left: 110, top: 64, opacity: o}}>
+    <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 60, color: WHITE}}>{t}</div>
+    {sub && <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{sub}</div>}
+  </div>
+);
+// a direct label at (x, y): narrator voice; `mono` for small machine labels
+export const Lab: React.FC<{x: number; y: number; t: string; o?: number; size?: number; c?: string; mono?: boolean; right?: boolean; center?: boolean}> = ({x, y, t, o = 1, size = 34, c = WHITE, mono, right, center}) => (
+  <div style={{position: 'absolute', ...(right ? {right: WW - x} : {left: x}), top: y, transform: center ? 'translateX(-50%)' : undefined, opacity: o, color: c, whiteSpace: 'nowrap',
+    fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '125%', fontSize: size}}>{t}</div>
+);

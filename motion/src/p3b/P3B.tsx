@@ -4,12 +4,13 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
-import {Clip, Says, Source, Still25} from './kit';
+import {Clip, Says, ShotStart, Source, Still25} from './kit';
 import {Ageing, Averted, Causes, Endo, LifeExp, Mice} from './Charts';
 import {Sensors, Team} from './Codes';
 import {Firsts} from './Firsts';
 import {Sorting} from './Sorting';
 import {Night} from './Night';
+import {Retina} from './Retina';
 
 export const P3B_START = 195.682;                                   // L75 start on the Part timeline
 export const P3B_SECONDS = 261.18;                                  // to the end of L87 (259.18) + 2 s tail
@@ -37,7 +38,7 @@ const SHOTS: Shot[] = [
     <Says at={50.5} big="4–6 months → 1–2 months" small="tuberculosis treatment, today → forecast" until={58.6} />
     <Source t="Mycobacterium tuberculosis, scanning electron micrograph · NIAID" /></>},
   // L77 "Ordinary care changes even more. The world is short around eleven million health workers ..."
-  {at: 58.75, end: 69.7, el: () => <><Clip src="p3b/clinic.mp4" from={0} push={0.03} />
+  {at: 58.75, end: 69.7, el: () => <><Clip src="p3b/clinic.mp4" from={0} rate={0.95} push={0.03} />
     <Says at={62.5} big="11 million" small="health workers short by 2030 · WHO projection" until={68.0} />
     <Source t="A busy clinic · Pixabay video 83596 (tomalauphi)" /></>},
   // "By 2030, anyone with a phone also has access to advanced telehealth, something like a team of world-class specialists ..."
@@ -78,11 +79,11 @@ const SHOTS: Shot[] = [
   // "In very old mice, a gene therapy that resets cells to a younger state has already doubled their remaining lifespan."
   {at: 233.1, end: 240.1, el: (at) => <Mice at={at} />},
   // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."
-  {at: 240.1, end: 249.0, el: () => <><Still25 img="p3b/retina.jpg" push={0.08} drift={[0.012, -0.004]} /><Source t="Human retina (fundus photograph) · National Eye Institute, public domain" /></>},
+  {at: 240.1, end: 249.0, el: (at) => <Retina at={at} />},
   // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (+2 s tail)
   {at: 249.0, end: P3B_SECONDS, el: (at) => <Ageing at={at} />},
 ];
 
 export const P3B: React.FC<{only?: number}> = ({only}) => <AbsoluteFill style={{background: '#000'}}>
-  {SHOTS.map((sh, i) => (only === undefined || only === i) && <Sequence key={i} from={Math.round(sh.at * FPS)} durationInFrames={Math.round(sh.end * FPS) - Math.round(sh.at * FPS)}>{sh.el(sh.at)}</Sequence>)}
+  {SHOTS.map((sh, i) => (only === undefined || only === i) && <Sequence key={i} from={Math.round(sh.at * FPS)} durationInFrames={Math.round(sh.end * FPS) - Math.round(sh.at * FPS)}><ShotStart.Provider value={Math.round(sh.at * FPS) / FPS}>{sh.el(sh.at)}</ShotStart.Provider></Sequence>)}
 </AbsoluteFill>;
