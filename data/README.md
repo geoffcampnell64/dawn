@@ -17,4 +17,4 @@
 - co2_emissions_incl_land_use_world_gcp.csv: GCP total CO2 incl. land-use change, world (Gt), via OWID. Same basis as the simulation's net CO2 (42 Gt in 2027). P6-003.
 
 ## ilo_employment_by_occupation_world.csv
-ILO modelled estimates, ILOSTAT series EMP_2EMP_SEX_OCU_NB (World, both sexes, thousands), fetched 10 Dec 2026 from rplumber.ilo.org. 2026: 3,638.7 million employed; ISCO-08 major groups 1-4 = 24.7%% (managers 3.5, professionals 10.5, technicians 5.9, clerks 4.7).
+ILO modelled estimates, ILOSTAT series EMP_2EMP_SEX_OCU_NB (World, both sexes, thousands), fetched 10 Dec 2026 from rplumber.ilo.org. 2026: 3,638.7 million employed; ISCO-08 major groups 1-4 = 24.7% (managers 3.5, professionals 10.5, technicians 5.9, clerks 4.7).
