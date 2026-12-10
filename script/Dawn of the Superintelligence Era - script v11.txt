@@ -4,9 +4,9 @@ In an ordinary week, most of the world's adults go to work.
 
 Count that work in hours, and picture each trillion hours as a single cube. A rough estimate puts the world's working year in 1800 at a little over one cube. By 1900, the estimate is about two cubes. Today about three point six billion people work, on average a little over forty hours a week. Over a year, that comes to nearly eight trillion hours. The total has grown because there are more of us. About a quarter of it is mainly thinking, the work of teachers, nurses, office workers and managers. The rest is physical or done in person, in fields and factories, kitchens and care homes.
 
-Machines will overtake people at thinking work first, and quickly. The clearest evidence is a measurement. METR, a research group that tests how long a task an AI system can finish on its own, finds that the length of those tasks doubles about every three and a half months. A few years ago that meant tasks of a few minutes; now it means hours, and on this curve it soon means days.
+Machines will overtake people at thinking work first, and quickly. The clearest evidence is a measurement. METR, a research group that tests how long a task an AI system can finish on its own, finds that the length of those tasks doubles about every four months. A few years ago that meant tasks of a few minutes; now it means more than two working days, and on this curve it soon means weeks.
 
-AI has also started to speed up its own development. When METR assessed Anthropic in November 2026, it found the company's models were improving about twice as fast as before, mostly because AI was helping to build them. Anthropic says its AI, Claude, now leads about a quarter of its research work, up from almost none at the start of 2026.
+AI has also started to speed up its own development. In November 2026, METR reported that Anthropic's models were improving about twice as fast as before, mostly because AI was helping to build them. Anthropic says its AI, Claude, now leads about a quarter of its research work, up from almost none at the start of 2026.
 
 AI research happens almost entirely on computers, in data centres full of chips that already exist. Once an AI system can do that research as well as the best people, it works about ten times faster than they do and never stops. That comes to roughly forty times a person's working week. Now imagine you could hire as many copies as your chips can run.
 
@@ -16,7 +16,7 @@ The Dawn of the Superintelligence Era.
 
 Part One. The Two Crossovers.
 
-The premise of this film is an automated AI researcher in 2027 and superintelligence by 2028 or 2029. That matches the AI Futures Project, whose forecasters, as of November 2026, all put the first superhuman AI researcher somewhere in 2027. If the dates slip, most of what follows still happens, only later.
+The premise of this film is an automated AI researcher in 2027 and superintelligence by 2028 or 2029. That matches the AI Futures Project, whose forecasters, as of November 2026, all put the first superhuman AI researcher somewhere in 2027. This month, economists at Anthropic put better than even odds on AI being far more capable than the best humans at most thinking work by the end of 2028, unless progress is deliberately slowed. If the dates slip, most of what follows still happens, only later.
 
 From that starting point I built a simulation of the years to 2040. I ran each set of policy choices ten thousand times, with different random shocks each time. The simulation covers computing power, electricity, robots, factories and emissions. Dates for science, medicine and space come from expert forecasts read against this timeline. The numbers that follow come from a typical run among the ones that go well. We'll get to the ones that don't.
 
@@ -46,7 +46,7 @@ Encryption is one case of a general problem. An AI that can design a new drug ca
 
 Militaries now have to decide whether a machine may choose for itself to kill. A war that sends no soldiers home dead is far easier to start, and once a rival hands that choice to a superintelligence, no country can afford to keep it in human hands.
 
-The encryption episode is a useful template. A specific dangerous capability appeared, the government asked the labs to pause it, and the defences were upgraded while the rest of AI development carried on. The labs had every reason to listen. The same government can use export controls to hold back the release of their most capable models, approves their power-plant permits and awards the defence contracts many of them now hold. The harder job is writing rules that trigger pauses like this as a matter of course, with room for a broader slowdown whenever the safety tools aren't ready.
+The encryption episode is a useful template. A specific dangerous capability appeared, the government asked the labs to pause it, and the defences were upgraded while the rest of AI development carried on. The labs had every reason to listen. The same government can use export controls to hold back the release of their most capable models, approves their power-plant permits and awards the defence contracts many of them now hold. The harder job is writing rules that trigger pauses like this as a matter of course, with room for a broader slowdown whenever the safety tools aren't ready. In an economic model published by Anthropic this month, freezing computing power and staff delayed the fastest takeoffs by only about three months. Waiting three months before using each new model to build the next delayed them by about eight.
 
 What would make the takeoff safe enough is a set of agreements this film calls the Pact. It has an international half, which keeps the takeoff under control, and a domestic half, which shares what the takeoff produces.
 

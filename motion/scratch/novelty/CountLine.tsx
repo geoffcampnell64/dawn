@@ -58,8 +58,10 @@ export const CountLine: React.FC = () => {
       <path d={`M${ISO(575, -100)[0] + 10},${ISO(575, -100)[1] - 7} L${ISO(560, -100)[0]},${ISO(560, -100)[1]} L${ISO(575, -100)[0] + 1},${ISO(575, -100)[1] + 12}`} fill="none" stroke={COOL_GLOW} strokeWidth={1.4} />
     </svg>
     <Head t="Robots building robots" sub="the number made each year grows with the fleet itself" />
-    <Lab x={ISO(900, -110)[0]} y={ISO(900, -110)[1] - 46} t="some of the fleet goes back to the line" size={22} mono c="#C8D3DC" />
-    <Lab x={ISO(L1 + 40, 30)[0] + 14} y={ISO(L1 + 40, 30)[1] + 18} t="each one: a robot made" size={22} mono c="#C8D3DC" />
+    <Lab x={ISO(900, -110)[0]} y={ISO(900, -110)[1] - 46} t="robots from the fleet work the line" size={22} mono c="#C8D3DC" />
+    <Lab x={ISO(L1 + 60, 30)[0] - 250} y={ISO(L1 + 60, 30)[1] + 40} t="each one: a robot made" size={22} mono c="#C8D3DC" />
+    <Lab x={ISO(L1 + 60, 30)[0] - 250} y={ISO(L1 + 60, 30)[1] + 68} t="closer together = made faster" size={22} mono c="#C8D3DC" />
+    <Lab x={1500} y={930} t="into the fleet →" size={22} mono c="#C8D3DC" />
     <div style={{position: 'absolute', right: 110, top: 74, textAlign: 'right'}}>
       <div style={{fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 64, color: WHITE}}>about 30 million</div>
       <div style={{fontFamily: '"IBM Plex Mono", monospace', fontSize: 22, color: '#C8D3DC', marginTop: 4}}>the fleet by 2035 · simulation</div>
