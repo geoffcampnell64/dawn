@@ -485,11 +485,11 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       }
       return P;
     };
-    if (cableP && u >= U.that + 0.9) {
+    if (cableP && u >= U.that + 0.6) {
       const cabRev = [...cableP.P].reverse();
-      const T0q = U.that + 0.9, SPD = 900;
-      for (let e = 0; e < 140; e++) {
-        const te = T0q + 3.2 * Math.log(1 + e / 5) / Math.log(1 + 140 / 5) * 1.6; if (te > u) break;
+      const T0q = U.that + 0.6, SPD = 1100;
+      for (let e = 0; e < 170; e++) {
+        const te = T0q + (-6 + Math.sqrt(36 + 24 * e)) / 12; if (te > u) break;          // 12 in the first second, then faster and faster
         const l = Math.floor(hash(e, 71) * (NL - 1)), route = pl([...routeOf(l), ...cabRev]);
         const sq = (u - te) * SPD;
         if (sq < route.L) {                                    // the query, warm, inbound
@@ -581,7 +581,7 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       {MPl && tagModel > 0 && (VR === 'D'
         ? <KT x={MPl[0] - mR - 22} y={MPl[1] + 9} t="the next model" size={30} anchor="end" o={tagModel} />
         : <KT x={MPl[0] - mR * 1.1 - 22} y={MPl[1] - 10} t="the next model" size={30} anchor="end" o={tagModel} />)}
-      {tagNet > 0 && <KT x={HUBS[1][0] + netX - 40} y={318} t="the internet" size={30} o={tagNet} />}
+      {tagNet > 0 && <KT x={HUBS[1][0] + netX - 34} y={HUBS[1][1] - 6} t="the internet" size={30} anchor="end" o={tagNet} />}
       {tagQW > 0 && <><KT x={tagAt[0]} y={tagAt[1] - 26} t="queries in" size={24} c={GOLD} mono anchor="middle" o={tagQW} /><KT x={tagAt[0]} y={tagAt[1] + 44} t="work out" size={24} c={GLASS} mono anchor="middle" o={tagQW} /></>}
     </Svg>
     <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
