@@ -1,5 +1,16 @@
 [
  {
+  "id": "q-cubelook",
+  "title": "NEW · Cube look, round 3 (single Blender frames)",
+  "body": "Six key moments, rendered in Blender at low quality: (1) one cube with workers for scale; (2) 1800, 1900 and today; (3) thinking (ivory paper) vs physical (ember); (4) machines pass in late 2028 (glass); (5) 2030; (6) 2040, glass to the horizon. Low warm sun, long shadows, sky left clean for the big dates. My critique: the sky is too bright, the ember is too plasticky, and the glass reads like solar panels. What do you like, and what should change (materials, light, glass, ground, scale cues)?",
+  "options": [
+   "Close, refine",
+   "Wrong direction"
+  ],
+  "file": "renders/review/CUBE-LOOKDEV-r3.mp4",
+  "filecap": "Round 3: six moments (left to right, top to bottom)"
+ },
+ {
   "id": "q-cardout",
   "title": "NEW · Part card exits: pick one",
   "body": "The video below plays the Part Two card exit four times, once per option. 1 Cool-down (recommended): the heat recedes into the limb, true colour returns, then a slow dissolve. 2 Breath: fade to black for 6 frames. 3 Isotherms: the next shot arrives in the heat palette and cools. 4 Descent: the camera pushes through the title down to the next shot's horizon (only fits some Parts).",

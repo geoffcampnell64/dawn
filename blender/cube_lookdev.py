@@ -3,7 +3,7 @@
 Builds the Decimal Plain (one cube = 10 m = one trillion hours of work a year) on a golden-hour playa that runs to a real
 horizon, and renders the six key moments of the one continuous shot. Defaults reproduce round 3:
 
-  blender -b --factory-startup -P blender/cube_lookdev.py -- [--moments m1 m2 ...] [--variants G3]
+  blender -b --factory-startup -P blender/cube_lookdev.py -- [--moments m1 m2 ...] [--variants R3]
           [--res 960 540] [--samples 24] [--engine CYCLES|EEVEE] [--out review/cubes/r3] [--scale-ref figure|container|none]
           [--framing] [--no-stamp] [--no-sheet]
 
@@ -15,10 +15,10 @@ Moments (times are word times; A = vo/P1v2/L05.words.json with L7 placed at 38.5
   m3 A 35.0  today split: ivory 1.91 + ember 5.83        m6 B 20.0  2040: 108,200 glass to the horizon; people 9.19
 Variants: G golden side key (I sheets: low sun behind camera-right, long shadows forward-left);
           R rim / contre-jour (C1-C4, SAS: low sun ahead-right, rim-lit edges, shadows toward camera);
-          G3 round 3: G refined (the default).
+          R3 round 3, the default: R's low raking key moved to the west-north-west (screen left), long shadows screen-right.
 Per-moment framing (target, distance, pitch, heading, lens): the subject fills the frame and the sky keeps the top of
 frame clean for the Remotion dates. A continuous move must later be re-derived through these framings.
-Procedural only: no external assets. Nothing emissive; one hard warm sun; AgX; true blacks in the shadows.
+Procedural only: no external assets. Nothing emissive; one hard warm low sun; AgX Medium High Contrast; true blacks in the shadows.
 --framing renders a quick Workbench pass to check composition only.
 """
 import bpy, math, os, sys, time, json, random, argparse
@@ -29,7 +29,7 @@ from mathutils import Vector, Euler
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser(prog="cube_lookdev.py")
 ap.add_argument("--moments", nargs="+", default=["m1", "m2", "m3", "m4", "m5", "m6"])
-ap.add_argument("--variants", nargs="+", default=["G3"])
+ap.add_argument("--variants", nargs="+", default=["R3"])
 ap.add_argument("--res", nargs=2, type=int, default=[960, 540])
 ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--engine", default="CYCLES", choices=["CYCLES", "EEVEE"])
@@ -48,7 +48,8 @@ LANE_X = {"1800": 0.0, "1900": 25.0, "2026": 56.5}   # linear time road: 0.25 m 
 MACH_X = 86.5                     # machine field starts after a 20 m avenue (not on the time road)
 BLOCK, STREET, AVENUE = 100.0, 10.0, 40.0            # ten columns of ten = a block; 10 m streets; 40 m avenue every 10 blocks
 CITY_W, CITY_H = 36, 31           # block grid bound (1,082 blocks fill 36 x 30 + 2)
-PYLON_X, PYLON_SPAN = -260.0, 380.0                  # far scale landmark: a 45 m lattice power line running north to the horizon
+PYLON_X, PYLON_SPAN = -150.0, 380.0
+HAZE_DEPTH = 60000.0               # aerial perspective: f = haze_max * (1 - exp(-haze_k * depth / HAZE_DEPTH))                  # far scale landmark: a 45 m lattice power line running north to the horizon
 
 # ------------------------------------------------------------------ R1 camera law (kept for the overlay timeline; R2+ frames below)
 LENS, SENSOR = 50.0, 36.0
@@ -91,7 +92,7 @@ def mach_count(year):
 HIST = {"1800": [("ember", 1.293)], "1900": [("ember", 2.140)]}
 MOMENTS = {
     "m1": dict(sec="A", t=5.0, label="person + one cube", lanes={"1800": [("ember", 1.0)]}, glass=0,
-               cam=dict(target=(5.0, 4.0, 4.0), dist=36.0, pitch=3.0, heading=16.0, lens=32.0)),
+               cam=dict(target=(3.0, 4.0, 4.0), dist=36.0, pitch=3.0, heading=16.0, lens=32.0)),
     "m2": dict(sec="A", t=23.0, label="1800 . 1900 . today", lanes={**HIST, "2026": [("ember", 7.745)]}, glass=0,
                cam=dict(target=(34.0, 34.0, 0.0), dist=88.0, pitch=13.0, heading=20.0, lens=30.0)),
     "m3": dict(sec="A", t=35.0, label="today: thinking / physical", lanes={**HIST, "2026": [("ivory", 1.911), ("ember", 5.834)]},
@@ -103,7 +104,7 @@ MOMENTS = {
                glass=mach_count(2030.0), cam=dict(target=(112.0, 48.0, 0.0), dist=230.0, pitch=13.0, heading=22.0, lens=30.0)),
     # 2040: low oblique from the south-west, the people lanes a small ember strip near camera, glass to the horizon
     "m6": dict(sec="B", t=20.0, label="2040: 108,200 cubes", lanes={**HIST, "2026": [("ivory", 2.298), ("ember", 6.893)]},
-               glass=mach_count(2040.0), cam=dict(target=(40.0, 46.0, 0.0), dist=190.0, pitch=7.0, heading=48.0, lens=35.0)),
+               glass=mach_count(2040.0), cam=dict(pos=(-120.0, -110.0, 53.0), pitch=4.5, heading=45.0, lens=40.0)),
 }
 
 # ------------------------------------------------------------------ looks
@@ -112,15 +113,21 @@ VARIANTS = {
     "G": dict(name="Golden side key", sun_elev=11.0, sun_az=168.0, sun_K=3300, sun_str=5.0, sky_cam=0.30, sky_fill=0.04,
               aerosol=0.8, look="AgX - Medium High Contrast", exposure=-0.2,
               ember=(0xB4, 0x44, 0x1A), ivory=(0xEE, 0xE7, 0xD8), ground=(0x6A, 0x58, 0x46), tray=(0x1A, 0x17, 0x15),
-              glass_tint=(0x3F, 0xA7, 0xC9), glass_dens=0.10, glass_base=(0x0E, 0x1E, 0x26), spec_tint=(0x8F, 0xE3, 0xFF),
+              glass_tint=(0x3F, 0xA7, 0xC9), glass_dens=0.10, glass_base=(0x0E, 0x1E, 0x26), spec_tint=(0x5F, 0xC4, 0xE6),
               edge=(0xB8, 0xD8, 0xE2), edge_mix=0.2, haze=(0xD8, 0xB8, 0x98), haze_max=0.75, haze_k=14.0),
     "R": dict(name="Rim contre-jour", sun_elev=8.0, sun_az=52.0, sun_K=2900, sun_str=6.0, sky_cam=0.30, sky_fill=0.05,
               aerosol=1.2, look="AgX - Medium High Contrast", exposure=0.2,
               ember=(0xB4, 0x44, 0x1A), ivory=(0xEE, 0xE7, 0xD8), ground=(0x4E, 0x44, 0x3C), tray=(0x16, 0x14, 0x13),
-              glass_tint=(0x3F, 0xA7, 0xC9), glass_dens=0.10, glass_base=(0x0E, 0x1E, 0x26), spec_tint=(0x8F, 0xE3, 0xFF),
+              glass_tint=(0x3F, 0xA7, 0xC9), glass_dens=0.10, glass_base=(0x0E, 0x1E, 0x26), spec_tint=(0x5F, 0xC4, 0xE6),
               edge=(0xB8, 0xD8, 0xE2), edge_mix=0.2, haze=(0xE0, 0xB0, 0x88), haze_max=0.8, haze_k=14.0),
 }
-VARIANTS["G3"] = dict(VARIANTS["G"], name="Golden side key R3")
+# Round 3: R refined. The low sun moves to the west-north-west (screen left, slightly ahead), so it lights the long west
+# sides of the bars that these cameras see, and the long shadows fall screen-right toward camera. More fill (ember stays ember); glass without the ink plate and
+# with 85 % shadow transmission (the ground under and behind it stays lit, so the cube reads clear with a teal core);
+# stronger cool reflections; matte trays that no longer mirror the sky; more ceramic grain and mottling.
+VARIANTS["R3"] = dict(VARIANTS["R"], name="Low key R3", sun_elev=10.0, sun_az=300.0, sky_fill=0.08, exposure=0.25,
+                      glass_base=None, shadow_T=0.85, glass_dens=0.12, spec_tint=(0x3F, 0xA7, 0xC9), edge_mix=0.3,
+                      tray_spec=0.05, grain=0.35, mottle=0.18, bars_unshadowed=True)
 
 
 def srgb(c):
@@ -172,13 +179,13 @@ def mat_ember(V):
     tc = N(nt, "ShaderNodeTexCoord")
     mott = N(nt, "ShaderNodeTexNoise", Scale=0.18, Detail=3.0, Roughness=0.5)
     L(nt, tc.outputs["Object"], mott.inputs["Vector"])
-    mr = N(nt, "ShaderNodeMapRange", **{"To Min": 0.86, "To Max": 1.12}); L(nt, mott.outputs["Fac"], mr.inputs["Value"])
+    mr = N(nt, "ShaderNodeMapRange", **{"To Min": 1 - V.get("mottle", 0.13), "To Max": 1 + V.get("mottle", 0.13) * 0.9}); L(nt, mott.outputs["Fac"], mr.inputs["Value"])
     mix = N(nt, "ShaderNodeMix", _data_type="RGBA", _blend_type="MULTIPLY", Factor=1.0)
     L(nt, col, mix.inputs[6]); L(nt, mr.outputs["Result"], mix.inputs[7])
     L(nt, mix.outputs[2], bs.inputs["Base Color"])
     grain = N(nt, "ShaderNodeTexNoise", Scale=6.0, Detail=10.0, Roughness=0.7)
     L(nt, tc.outputs["Object"], grain.inputs["Vector"])
-    bump = N(nt, "ShaderNodeBump", Strength=0.18, Distance=0.03)
+    bump = N(nt, "ShaderNodeBump", Strength=V.get("grain", 0.18), Distance=0.03)
     L(nt, grain.outputs["Fac"], bump.inputs["Height"]); L(nt, bump.outputs["Normal"], bs.inputs["Normal"])
     L(nt, bs.outputs[0], out.inputs["Surface"])
     return m
@@ -203,22 +210,27 @@ def mat_ivory(V):
 
 
 def mat_glass(V, chamfer=False):
-    """Machine work: identical optical glass with a dark ink core (deep teal absorption over a black ink base plate) and
-    bright edges (the chamfer is frosted: part diffuse white, so it catches the sun from any view).
-    Shadow rays see a tinted transparent BSDF: glass lays a cool tinted pool instead of a black shadow."""
+    """Machine work: identical optical glass. A Fresnel shell (tinted transparent + cool coated reflection, no refraction:
+    Cycles' refraction through 10 m bars traps rays by total internal reflection and renders them black) over a deep teal
+    absorbing volume, so the cube is clear at its faces and darkens toward its core. The chamfer is frosted (rougher
+    reflection plus some diffuse white), so the edges catch the light from any view. Shadow rays see shadow_T of the
+    light, tinted: glass lays a cool pool, not a black shadow."""
     m, nt, out = new_mat(f"glass{'_chamfer' if chamfer else ''}")
     tint = srgb(V["glass_tint"])
-    g = N(nt, "ShaderNodeBsdfPrincipled", IOR=1.5, Roughness=0.3 if chamfer else 0.0)
-    g.inputs["Transmission Weight"].default_value = 1.0
-    g.inputs["Base Color"].default_value = (1, 1, 1, 1)
-    g.inputs["Specular Tint"].default_value = srgb(V["spec_tint"])     # cool coated reflections: machine reads as ink, not as sky
-    surf = g.outputs[0]
+    fr = N(nt, "ShaderNodeFresnel", IOR=1.5)
+    tr_cam = N(nt, "ShaderNodeBsdfTransparent", Color=(0.96, 0.99, 1.0, 1.0))
+    gl = N(nt, "ShaderNodeBsdfGlossy", Roughness=0.25 if chamfer else 0.02)
+    gl.inputs["Color"].default_value = srgb(V["spec_tint"])
+    shell = N(nt, "ShaderNodeMixShader")
+    L(nt, fr.outputs[0], shell.inputs["Fac"]); L(nt, tr_cam.outputs[0], shell.inputs[1]); L(nt, gl.outputs[0], shell.inputs[2])
+    surf = shell.outputs[0]
     if chamfer:
         d = N(nt, "ShaderNodeBsdfDiffuse", Color=srgb(V["edge"]))
-        mc = N(nt, "ShaderNodeMixShader", Fac=V["edge_mix"]); L(nt, g.outputs[0], mc.inputs[1]); L(nt, d.outputs[0], mc.inputs[2])
+        mc = N(nt, "ShaderNodeMixShader", Fac=V["edge_mix"]); L(nt, surf, mc.inputs[1]); L(nt, d.outputs[0], mc.inputs[2])
         surf = mc.outputs[0]
     lp = N(nt, "ShaderNodeLightPath")
-    tr = N(nt, "ShaderNodeBsdfTransparent", Color=tuple(0.35 + 0.5 * c for c in tint[:3]) + (1,))
+    sT = V.get("shadow_T", 0.62)
+    tr = N(nt, "ShaderNodeBsdfTransparent", Color=tuple(sT + (1 - sT) * c for c in tint[:3]) + (1,))
     mx = N(nt, "ShaderNodeMixShader")
     L(nt, lp.outputs["Is Shadow Ray"], mx.inputs["Fac"]); L(nt, surf, mx.inputs[1]); L(nt, tr.outputs[0], mx.inputs[2])
     L(nt, mx.outputs[0], out.inputs["Surface"])
@@ -228,9 +240,10 @@ def mat_glass(V, chamfer=False):
     return m
 
 
-def mat_flat(name, rgb, rough=0.8, metal=0.0):
+def mat_flat(name, rgb, rough=0.8, metal=0.0, spec=0.5):
     m, nt, out = new_mat(name)
     bs = N(nt, "ShaderNodeBsdfPrincipled", Roughness=rough, Metallic=metal); bs.inputs["Base Color"].default_value = srgb(rgb)
+    bs.inputs["Specular IOR Level"].default_value = spec
     L(nt, bs.outputs[0], out.inputs["Surface"])
     return m
 
@@ -251,7 +264,7 @@ def mat_container(rgb):
 
 def mat_ground(V):
     """Dusty playa: cracks at three scales and broad tonal drift. No falloff to black: it runs to the horizon
-    (aerial perspective comes from the mist pass in the compositor)."""
+    (aerial perspective comes from the depth pass in the compositor)."""
     m, nt, out = new_mat("ground")
     bs = N(nt, "ShaderNodeBsdfPrincipled", Roughness=0.97)
     bs.inputs["Specular IOR Level"].default_value = 0.12
@@ -364,7 +377,8 @@ def glass_points(n):
 def build_glass(n, V):
     if n <= 0: return
     pts, nxt = glass_points(n)
-    gm, gc, gb = mat_glass(V), mat_glass(V, chamfer=True), mat_flat("glass_base", V["glass_base"], 0.35)
+    gm, gc = mat_glass(V), mat_glass(V, chamfer=True)
+    gb = mat_flat("glass_base", V["glass_base"], 0.35) if V.get("glass_base") else gm   # R3: no plate, the ground shows through
     proto = link(bpy.data.objects.new("glass_proto", box_mesh("glass_proto", CUBE, CUBE, CUBE)))
     for mm in (gm, gc, gb): proto.data.materials.append(mm)
     proto.data.polygons[4].material_index = 2      # the bottom face: black ink base plate (the dark core seen from above)
@@ -484,7 +498,7 @@ def build_scale_refs(kind, mats):
     the lanes, a second worker at the stack. Far scale: the power line (build_pylons)."""
     if kind == "none": return
     if kind in ("figure", "container"):
-        build_figure(mats, 12.6, -2.2, 10.0)
+        build_figure(mats, -3.6, -2.6, 10.0)      # west of the cube, in the sun; its shadow runs toward the cube
     for i, (x, y, z, r) in enumerate(((-22.0, 4.0, 0.0, 0.0), (-18.9, 4.6, 0.0, 0.0), (-20.4, 4.3, 2.59, 1.5))):
         ob = add_box(f"container_{i}", x, y, z, 2.44, 12.19, 2.59, mats["container"], bevel=0.04, segments=1)
         ob.rotation_euler = (0, 0, math.radians(r))
@@ -517,7 +531,6 @@ def build_world(V):
     mx = nt.nodes.new("ShaderNodeMixShader")
     L(nt, lp.outputs["Is Diffuse Ray"], mx.inputs["Fac"]); L(nt, b_cam.outputs[0], mx.inputs[1]); L(nt, b_fill.outputs[0], mx.inputs[2])
     L(nt, mx.outputs[0], out.inputs["Surface"])
-    w.mist_settings.start = 0.0; w.mist_settings.depth = 60000.0; w.mist_settings.falloff = "LINEAR"
 
 
 def build_sun(V):
@@ -526,27 +539,43 @@ def build_sun(V):
     ld.color = (1.0, min(1.0, 0.39 * math.log(k / 100) - 0.63 + 0.02), min(1.0, max(0.0, 0.54 * math.log(k / 100 - 10) - 1.19)))
     ob = link(bpy.data.objects.new("sun", ld))
     ob.rotation_euler = sun_dir(V).to_track_quat("Z", "Y").to_euler()
+    if V.get("bars_unshadowed"):
+        # The long low-sun shadows would fall across the neighbouring lanes and read as notches cut out of the data
+        # bars. Light linking (Cycles): this sun lights everything but the bars; an identical twin lights only the
+        # bars and nothing blocks it. The ground keeps every shadow; the bars keep their face shading.
+        not_bars, bars = bpy.data.collections.new("not_bars"), bpy.data.collections.new("bars")
+        for o in bpy.context.scene.objects:
+            if "_ember_" in o.name or "_ivory_" in o.name: not_bars.objects.link(o); bars.objects.link(o)
+        ob.light_linking.receiver_collection = not_bars
+        for co in not_bars.collection_objects: co.light_linking.link_state = "EXCLUDE"
+        twin = link(bpy.data.objects.new("sun_bars", ld)); twin.rotation_euler = ob.rotation_euler
+        twin.light_linking.receiver_collection = bars
+        none = bpy.data.collections.new("no_blockers")
+        dummy = link(bpy.data.objects.new("no_blocker", box_mesh("no_blocker", 0.01, 0.01, 0.01)))
+        dummy.location = (0, 0, -500); none.objects.link(dummy)
+        twin.light_linking.blocker_collection = none
 
 
 def build_compositor(V):
-    """Aerial perspective: mix toward a warm haze colour by the mist pass, f = haze_max * (1 - exp(-k * mist)),
-    mist linear over 60 km (the ground plane); the sky itself is left untouched. Distance reads as scale; the ground and the far glass fade into the horizon."""
+    """Aerial perspective: mix toward a warm haze colour by depth, f = haze_max * (1 - exp(-k * depth / 60 km));
+    the sky itself (depth beyond the 60 km ground) is left untouched. Distance reads as scale; the ground and the far glass fade into the horizon."""
     sc = bpy.context.scene
-    sc.view_layers[0].use_pass_mist = True
+    vl = sc.view_layers[0]; vl.use_pass_z = True
+    vl.pass_alpha_threshold = 0.0      # depth of the first surface, glass included (the mist pass sees through the glass shell)
     ng = bpy.data.node_groups.new("comp", "CompositorNodeTree")
     ng.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     rl = ng.nodes.new("CompositorNodeRLayers"); go = ng.nodes.new("NodeGroupOutput")
-    m1 = ng.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; m1.inputs[1].default_value = -V["haze_k"]
+    m1 = ng.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; m1.inputs[1].default_value = -V["haze_k"] / HAZE_DEPTH
     ex = ng.nodes.new("ShaderNodeMath"); ex.operation = "EXPONENT"
     m2 = ng.nodes.new("ShaderNodeMath"); m2.operation = "MULTIPLY_ADD"
     m2.inputs[1].default_value = -V["haze_max"]; m2.inputs[2].default_value = V["haze_max"]
     mix = ng.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MIX"
     hz = srgb(V["haze"]); s = V["sky_cam"] / 0.3 * 0.55
     mix.inputs[7].default_value = (hz[0] * s, hz[1] * s, hz[2] * s, 1.0)
-    ng.links.new(rl.outputs["Mist"], m1.inputs[0]); ng.links.new(m1.outputs[0], ex.inputs[0])
-    lt = ng.nodes.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0.9999   # the sky is not hazed
+    ng.links.new(rl.outputs["Depth"], m1.inputs[0]); ng.links.new(m1.outputs[0], ex.inputs[0])
+    lt = ng.nodes.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = HAZE_DEPTH   # the sky is not hazed
     m3 = ng.nodes.new("ShaderNodeMath"); m3.operation = "MULTIPLY"
-    ng.links.new(rl.outputs["Mist"], lt.inputs[0])
+    ng.links.new(rl.outputs["Depth"], lt.inputs[0])
     ng.links.new(ex.outputs[0], m2.inputs[0]); ng.links.new(m2.outputs[0], m3.inputs[0]); ng.links.new(lt.outputs[0], m3.inputs[1])
     ng.links.new(m3.outputs[0], mix.inputs[0])
     ng.links.new(rl.outputs["Image"], mix.inputs[6]); ng.links.new(mix.outputs[2], go.inputs[0])
@@ -558,7 +587,7 @@ def build_camera(C):
     cd = bpy.data.cameras.new("cam"); cd.lens = C["lens"]; cd.sensor_width = 36.0; cd.sensor_fit = "HORIZONTAL"
     p, h = math.radians(C["pitch"]), math.radians(C["heading"])
     fwd = Vector((math.sin(h) * math.cos(p), math.cos(h) * math.cos(p), -math.sin(p)))
-    pos = Vector(C["target"]) - fwd * C["dist"]
+    pos = Vector(C["pos"]) if "pos" in C else Vector(C["target"]) - fwd * C["dist"]
     cd.clip_start = 0.1; cd.clip_end = 80000.0
     ob = link(bpy.data.objects.new("cam", cd)); ob.location = pos
     ob.rotation_euler = Euler((math.pi / 2 - p, 0.0, -h), "XYZ")
@@ -613,7 +642,7 @@ def render_one(mid, vid):
     label = f"{mid} {vid} | {M['label']} | {V['name']} | {M['sec']} t={M['t']}s"
     setup_render(V, label)
     rng = random.Random(7)
-    mats = {"ember": mat_ember(V), "ivory": mat_ivory(V), "tray": mat_flat("tray", V["tray"], 0.95),
+    mats = {"ember": mat_ember(V), "ivory": mat_ivory(V), "tray": mat_flat("tray", V["tray"], 1.0, spec=V.get("tray_spec", 0.5)),
             "chalk": mat_flat("chalk", (0xB8, 0xB0, 0xA2), 0.95), "steel": mat_flat("steel", (0x8A, 0x90, 0x96), 0.45, 0.8),
             "wire": mat_flat("wire", (0x50, 0x54, 0x58), 0.4, 0.9), "container": mat_container((0x3C, 0x55, 0x66)),
             "workwear": mat_flat("workwear", (0x26, 0x2A, 0x33), 0.8), "vest": mat_flat("vest", (0xF0, 0x6A, 0x2A), 0.6),

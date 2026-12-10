@@ -164,3 +164,27 @@ Each renders in A/B/C; review the contact sheet.
 1. The variant per material.
 2. The scale figure: a faceless steel architectural figure, or the fallback, a 40 ft container (`--scale-ref container`).
 3. Whether the crossing reads at 42-60 px cubes, or A should slow to ×10 per 50 s.
+
+## Appendix: Lookdev R2-R3 (10 Dec)
+
+The script `blender/cube_lookdev.py` now defaults to R3: `blender -b --factory-startup -P blender/cube_lookdev.py`. That is 6 frames, Cycles at 24 spp, 960×540, about 3 min here. R2 is `-- --variants G R --out review/cubes/r2`; its cameras have since changed slightly.
+
+| | R1 | R3 |
+|---|---|---|
+| Camera | Closed-form zoom, pitch 55° | Per-moment framing (target, distance, pitch 3-13°, heading, 30-40 mm). A real horizon, with the sky as clean top space for the dates. **The continuous move must be re-derived through these framings.** `cam_width()` is kept for labels only. |
+| Light | Sun 30-40°, dim sky, ground falls to black | One low warm sun: 10°, 2900 K, from the WNW (screen left, slightly ahead). Long shadows run screen-right. The physical sky is seen at full strength but lights only weakly as fill, so the shadows stay true black. Aerial-perspective haze comes from the depth pass. |
+| Ember | Strata bands (read as wood) | Matte unglazed ceramic, #B4441A, with mottling and grain |
+| Ivory | Banded block | Twenty 0.5 m paper reams per cube, each nudged, so the ream edges read |
+| Glass | Refractive, ink base plate | A Fresnel shell (clear, teal-coated reflections) over a teal absorbing volume, giving a dark core. The chamfer is frosted, so the edges are bright. Cycles' refraction went black inside 10 m bars, so the shell has no refraction. |
+| Scale | Steel figure | Workers in hi-vis and a white hat, three 40 ft containers, and a 45 m pylon line running north to the horizon |
+| 2040 | Flat blue tile | A low oblique from the SW at 53 m: the lanes are an ember strip near camera, and the glass runs to the horizon |
+
+**Light linking:** the bars are lit by a twin of the sun that nothing shadows. The long shadows still fall on the ground, but never cut notches into another lane's bar.
+
+**R2 picks:** R (low raking key) beat G (sun behind camera, shadows hidden).
+
+**Open for R4:**
+- From above, glass tops read as a blue roof (risk: "solar farm").
+- At m4 the glass core is very dark.
+- The pylons are small before m5.
+- Mild perspective size bias between lanes (nearer lanes look larger).
