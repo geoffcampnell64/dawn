@@ -63,3 +63,19 @@
 4. **Only objects that belong:** the collector rows, pipework, a low processing hall, moss-covered lava field, mountains; geothermal steam in the far distance only; no text, no logos, no people, no robots.
 5. **Reference:** Climeworks' published photographs of Mammoth and Orca (Hellisheiði, 2021-2024); look: low golden sun raking along the fan faces, deep shadows, wide one-point view down a row.
 - Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push.
+
+## P4-018b (L97 "solid-state versions, built from power electronics on ordinary assembly lines"): a power-electronics assembly line, look B/E
+1. **Operation and place:** series assembly of grid power-electronics cabinets (inverter and converter modules of the kind solid-state transformers are built from), as on SMA's inverter lines at Niestetal, Germany, or Tesla's Megapack line at Lathrop, California.
+2. **Equipment:** a straight powered roller/pallet conveyor carrying identical grey steel cabinets with open doors showing racked power modules, busbars and cooling fans; overhead LED strip lighting, yellow floor markings, tool balancers on rails; each cabinet sits on its own pallet.
+3. **People:** none in frame. In reality technicians in ESD smocks and safety shoes work at stations beside the conveyor; nothing is lifted over anyone.
+4. **Only objects that belong:** the conveyor, cabinets, module racks, station benches, floor markings, overhead lights; no robots on carts, no text, no logos, no glow.
+5. **Reference:** SMA and Tesla published factory photographs (inverter and Megapack lines); look: bright clean hall, one-point perspective down the line, hard practical light, deep shadows under the cabinets.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push.
+
+## P4-019 (L97 "Robots string the lines"): a drone pulling a pilot line between transmission towers, look A/E
+1. **Operation and place:** drone-assisted stringing: an unmanned multirotor carries a light pilot rope from tower to tower so that the heavier pulling rope and conductors can be drawn in by tensioner and puller machines; used by State Grid (China) and line contractors in Europe and North America.
+2. **Equipment:** a large industrial hexacopter (about 1.5 m across) towing a thin synthetic pilot line; steel lattice 400 kV suspension towers with insulator strings and stringing blocks (pulleys) hanging from the cross-arms; no conductors yet on the new circuit.
+3. **People:** none in frame; in reality the pilot stands at a ground station far outside the drop zone, and nobody is under the drone or the rope.
+4. **Only objects that belong:** towers, insulators, stringing blocks, the drone, the pilot rope, open hills and a cleared right-of-way; no helicopters, no text, no logos, no glow.
+5. **Reference:** published contractor photographs of drone pilot-line stringing (e.g., State Grid Corporation of China press photos; Hydro-Québec line-robotics pages for the robot-on-the-line practice); look: low golden sun, hard shadows, grand scale, clear air.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push.

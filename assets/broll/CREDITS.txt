@@ -149,3 +149,5 @@ P5/build/P5-024a_262464.mp4 | Pixabay video 262464 by EqualStock | Pixabay Conte
 P5/build/P5-025_262188.mp4 | Pixabay video 262188 by Kost9n4 | Pixabay Content License | https://pixabay.com/videos/id-262188/ | 2730x1439 14s
 012c_159457.mp4 | Pixabay video 159457 by roserpetrus | Pixabay Content License | https://pixabay.com/videos/id-159457/ | 3840x2160 8s
 P7/012/P7_012_243610.mp4 | Pixabay video 243610 by ammarvid | Pixabay Content License | https://pixabay.com/videos/id-243610/ | 3840x2160 9s
+P7/025/P7_025_170134.mp4 | Pixabay video 170134 by fernando_Batista35 | Pixabay Content License | https://pixabay.com/videos/id-170134/ | 3840x2160 10s
+P7/007/007_41825.mp4 | Pixabay video 41825 by LadislavBur (same site and day as Part One C10, Pixabay 41826) | Pixabay Content License | https://pixabay.com/videos/id-41825/ | 2560x1440 41s
