@@ -138,11 +138,11 @@ export const CubeZone: React.FC = () => {
     <Txt x={74} y={498} s={36} op={fade(T, K.thinking)} p={wipe(T, K.thinking, 0.6)}>
       {'= '}<span style={{color: VC.gold}}>{CN.today.thinkSay} thinking</span>{' + '}<span style={{color: VC.ember}}>{CN.today.physSay} physical</span>
     </Txt>
-    {/* group labels */}
+    {/* group labels: names only; the spoken shares ("about a quarter", "the rest") are on the sum line above */}
     <Leader from={[thinkTop[0], thinkTop[1] - 10]} to={[thinkTop[0], thinkTop[1] - 40]} c={VC.gold} op={labT} />
-    <Txt x={thinkTop[0]} y={thinkTop[1] - 54} s={30} c={VC.gold} a="center" op={labT}>{`thinking · ${CN.today.thinkSay}`}</Txt>
+    <Txt x={thinkTop[0]} y={thinkTop[1] - 54} s={30} c={VC.gold} a="center" op={labT}>thinking</Txt>
     <Leader from={[physTop[0], physTop[1] - 10]} to={[physTop[0], physTop[1] - 40]} c={VC.ember} op={labP} />
-    <Txt x={physTop[0]} y={physTop[1] - 54} s={30} c={VC.ember} a="center" op={labP}>{`physical or in person · ${CN.today.physSay}`}</Txt>
+    <Txt x={physTop[0]} y={physTop[1] - 54} s={30} c={VC.ember} a="center" op={labP}>physical or in person</Txt>
     {/* the machines' speck */}
     {ring > 0 && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <circle cx={sp[0]} cy={sp[1]} r={34} fill="none" stroke={VC.ink} strokeWidth={2.5} strokeDasharray={`${2 * Math.PI * 34 * ring} 400`} transform={`rotate(-90 ${sp[0]} ${sp[1]})`} />

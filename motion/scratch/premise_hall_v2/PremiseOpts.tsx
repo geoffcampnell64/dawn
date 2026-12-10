@@ -53,7 +53,7 @@ export const OptA: React.FC = () => {
   const mR = useMemo(() => buildMind(2027, 420, 800, 120, true), []), mS = useMemo(() => buildMind(2029, 900, 1600, 120, true), []);
   const PL = 200, PR = 1720, Y0 = 860;
   const drop = smooth(lin(T, q.cL21, q.cL21 + 1.4)), zk = smooth(lin(T, q.cL21, q.cL21 + 3.25));
-  const TY = 600 + (Y0 - 600) * drop, x1 = 2032.5 + 8 * zk;
+  const TY = 600 + (Y0 - 600) * drop, x1 = 2031.5 + 9 * zk;
   const xp = (x: number) => PL + ((x - 2026.5) / (x1 - 2026.5)) * (PR - PL);
   const pen = T < q.cL21 ? 2027 : 2027 + 13 * smooth(lin(T, q.cL21 + 0.6, q.c2040 + 0.1));
   const yMax = Math.max(6, val(Math.min(pen, 2040.75)) / 0.62) * (T > q.c4k ? 1 : 1), PH = Y0 - 230;
@@ -62,7 +62,7 @@ export const OptA: React.FC = () => {
   const a27 = snap((T - q.c27) / 0.3), aS = snap((T - q.cSup) / 0.4), a28 = snap((T - q.c28) / 0.3), a29 = snap((T - q.c29) / 0.25);
   const climb = smooth(lin(T, q.c27 + 0.2, q.c29e));
   const slide = smooth(lin(T, q.cSlip, q.cSlip + 2.4)), gA = 0.7 * snap(lin(T, q.cSlip, q.cSlip + 0.3)) * (1 - smooth(lin(T, q.cL21, q.cL21 + 0.8)));
-  const dS = 130 * (1 - zk) + 40 * zk;                               // the date labels shrink onto the axis on L21
+  const dS = 110, bigA = 1 - smooth(lin(T, q.cL21, q.cL21 + 0.9));   // the big dates hand over to small axis tags on L21
   const canvas = useCanvas((ctx) => {
     // the climb: a lime dotted hop under the line, 2027 -> 2028-29 (illustrative, shown earlier)
     if (climb > 0 && zk < 1) {
@@ -106,22 +106,22 @@ export const OptA: React.FC = () => {
       <Tag x={xp(TODAY) - 8} y={TY - 34} t="today · Dec 2026" size={19} c={STEEL} mono anchor="end" />
       {/* y axis on L21 */}
       {yA > 0 && <g opacity={yA}>
-        {[0.25, 0.5, 0.75, 1].map((f) => { const v = Number((yMax * f).toPrecision(1)); return <g key={f}><line x1={PL} x2={PR} y1={yp(v)} y2={yp(v)} stroke={STEEL} strokeOpacity={0.12} />
+        {niceTicks(yMax).map((v) => { return <g key={f}><line x1={PL} x2={PR} y1={yp(v)} y2={yp(v)} stroke={STEEL} strokeOpacity={0.12} />
           <Tag x={PL - 12} y={yp(v) + 7} t={'×' + v.toLocaleString('en-US')} size={19} c={STEEL} mono anchor="end" /></g>; })}
         <Tag x={PL - 40} y={210} t="AI computing power, × start of 2027 · simulation" size={20} c={STEEL} mono />
       </g>}
       {/* the events */}
       {a27 > 0 && <g opacity={a27}>
         <line x1={xp(2027)} x2={xp(2027)} y1={TY - 40 * (1 - zk)} y2={TY} stroke={STEEL} />
-        <Big x={xp(2027) - 8} y={TY - 70 * (1 - zk) - 14 * zk} t="2027" s={dS} anchor="start" />
-        {zk < 0.99 && <Tag x={xp(2027) - 4} y={TY - 70 - 0.74 * dS - 22} t="an automated AI researcher" size={36} o={1 - zk} />}
+        <Big x={xp(2027) - 8} y={TY - 70} t="2027" s={dS} anchor="start" o={bigA} />
+        <g opacity={bigA}><Tag x={xp(2027) - 4} y={TY - 70 - 0.74 * dS - 22} t="an automated AI researcher" size={32} /></g>
       </g>}
       {aS > 0 && <g opacity={aS * (1 - zk)}>
         <line x1={mid - h * aS} x2={mid + h * aS} y1={TY - 46} y2={TY - 46} stroke={STEEL} strokeWidth={1.5} />
         <line x1={mid - h} x2={mid - h} y1={TY - 46} y2={TY} stroke={STEEL} strokeOpacity={0.5} /><line x1={mid + h} x2={mid + h} y1={TY - 46} y2={TY} stroke={STEEL} strokeOpacity={0.5} />
-        <Tag x={mid} y={TY - 70 - 0.74 * 130 - 22} t="superintelligence" size={36} anchor="middle" />
+        <Tag x={mid} y={TY - 70 - 0.74 * 110 - 22} t="superintelligence" size={32} anchor="middle" />
       </g>}
-      {a28 > 0 && <text x={zk > 0 ? xp(2028) : mid} y={TY - 70 * (1 - zk) - 14 * zk} fill={K.white} fontSize={dS} textAnchor={zk > 0 ? 'start' : 'middle'} fontFamily={F_NARRATOR} fontWeight={300} style={{fontStretch: '125%'}}>
+      {a28 > 0 && bigA > 0 && <text x={mid} y={TY - 70} opacity={bigA} fill={K.white} fontSize={dS} textAnchor="middle" fontFamily={F_NARRATOR} fontWeight={300} style={{fontStretch: '125%'}}>
         <tspan opacity={a28}>2028</tspan><tspan opacity={a29}>–29</tspan></text>}
       {climb > 0.2 && zk < 0.9 && <Tag x={(xp(2027) + xp(2029)) / 2} y={TY + 168} t="the climb · same chips, better software (shown earlier) · illustrative" size={19} c={LIME} mono anchor="middle" o={1 - zk} />}
       {/* the slip */}
@@ -145,15 +145,18 @@ export const OptA: React.FC = () => {
         <Tag x={xe + 16} y={yp(s90) + 7} t={'×' + Math.round(s90).toLocaleString('en-US')} size={19} c={MIST} mono />
         <Tag x={xe + 16} y={yp(s10) + 7} t={'×' + Math.round(s10).toLocaleString('en-US')} size={19} c={MIST} mono />
       </g>; })()}
-      {zk > 0.5 && <g opacity={zk}>
-        <Tag x={xp(2028)} y={Y0 - 60} t="superintelligence" size={20} c={K.white} mono />
-        <Tag x={xp(2027) + 4} y={Y0 - 92} t="automated AI researcher" size={20} c={K.white} mono />
+      {zk > 0.3 && <g opacity={smooth(lin(zk, 0.3, 0.8))}>
+        <line x1={xp(2027)} x2={xp(2027)} y1={Y0 - 150} y2={Y0} stroke={STEEL} strokeOpacity={0.5} />
+        <rect x={xp(2028)} y={Y0 - 96} width={xp(2030) - xp(2028)} height={96} fill={STEEL} fillOpacity={0.07} />
+        <KT x={xp(2027) + 8} y={Y0 - 132} t="2027 · automated AI researcher" size={20} mono />
+        <KT x={xp(2028) + 8} y={Y0 - 74} t="2028–29 · superintelligence" size={20} mono />
       </g>}
     </Svg>
     <Caption t={T < q.cL21 ? 'this film’s premise' : 'simulation (round 4) · dashed = simulated, from today · spread = 10–90% of 4,000 runs (single lines illustrative)'} />
   </AbsoluteFill>;
 };
 const DASHL = [2, 7];
+const niceTicks = (m: number) => { const raw = m / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 5, 10].map((k) => k * p).find((k) => k >= raw)!; const o: number[] = []; for (let v = st; v <= m; v += st) o.push(v); return o; };
 
 // ======================================================================================= B
 export const OptB: React.FC = () => {
@@ -185,7 +188,7 @@ export const OptB: React.FC = () => {
   }, [T]);
   const mid = (xp(2028) + xp(2030)) / 2, hh = (xp(2030) - xp(2028)) / 2, BY = 300;
   const s90 = at(C.s90, 2040) / BASE, s10 = at(C.s10, 2040) / BASE, fo = snap(lin(T, q.c4k, q.c4k + 0.4));
-  const ticks = [0.25, 0.5, 0.75, 1].map((f) => Number((yMax * f).toPrecision(1)));
+  const ticks = niceTicks(yMax);
   return <AbsoluteFill style={{background: '#000'}}>
     <Svg>
       {ticks.map((v) => <g key={v}><line x1={PL} x2={PR} y1={yp(v)} y2={yp(v)} stroke={STEEL} strokeOpacity={0.12} /><Tag x={PL - 12} y={yp(v) + 7} t={'×' + v.toLocaleString('en-US')} size={19} c={STEEL} mono anchor="end" /></g>)}
@@ -223,13 +226,13 @@ export const OptC: React.FC = () => {
   const T = lineStart('L19') + useCurrentFrame() / FPS, q = useCues(), fan = useFan();
   const head = useMemo(() => buildMind(2028, 900, 1600, 120, true), []);
   const order = useMemo(() => { const o = [...Array(N).keys()].sort((a, b) => fan.base[a * NK + NK - 1] - fan.base[b * NK + NK - 1]); const r = new Float32Array(N); o.forEach((i, k) => { r[i] = k / (N - 1); }); return r; }, [fan]);
-  const zk = smooth(lin(T, q.cL21, q.cL21 + 3.25)), x1 = 2032.5 + 8 * zk;
+  const zk = smooth(lin(T, q.cL21, q.cL21 + 3.25)), x1 = 2031.5 + 9 * zk;
   const pen = T < q.c27 ? TODAY : T < q.c29e ? 2027 + 3 * lin(T, q.c27, q.c29e) : T < q.cL21 ? 2030 : 2030 + 10 * smooth(lin(T, q.cL21, q.c2040 + 0.05));
   const yMax = Math.max(6, val(Math.min(pen, 2040)) / 0.62);
   // world: x in [0, 100] across the window; y in [0, 50]; z in [0, 140] (depth of the run sheet)
   const X = (yr: number) => ((yr - 2026.5) / (x1 - 2026.5)) * 100, Yv = (v: number) => (v / yMax) * 50, ZD = 140;
   // camera: long lens from front-left, slightly above; slow drift as the sheet grows
-  const camC: V3 = [-60 + 10 * zk, 38, 150 + 20 * zk], camT: V3 = [55, 12, -40], f = 1750;
+  const camC: V3 = [50, 34, 175 + 15 * zk], camT: V3 = [50, 16, -60], f = 2600;   // one-point: the year axis stays parallel to the screen
   const Fw = norm(sub(camT, camC)), Rt = norm(cross(Fw, [0, 1, 0])), Dn = cross(Fw, Rt);
   const P = (p: V3): [number, number] => { const d = sub([p[0], p[1], -p[2]], camC), z = dot(d, Fw); return [W / 2 + (f * dot(d, Rt)) / z, H / 2 + 60 + (f * dot(d, Dn)) / z]; };
   const a27 = snap((T - q.c27) / 0.3), aS = snap((T - q.cSup) / 0.4), a28 = snap((T - q.c28) / 0.3), a29 = snap((T - q.c29) / 0.25);
@@ -253,7 +256,7 @@ export const OptC: React.FC = () => {
     if (T >= q.c4k) {
       const kb = snap(lin(T, q.cShock, q.cShock + 4 / 24));
       for (let w = 0; w < 4; w++) { const pw = smooth(lin(T, q.c4k + w * 0.4, q.c4k + w * 0.4 + 1.0)); if (pw <= 0) continue; const xe = TODAY + (2040 - TODAY) * pw;
-        for (let band = 0; band < 4; band++) { ctx.strokeStyle = `rgba(244,244,240,${[0.16, 0.11, 0.07, 0.045][band]})`; ctx.lineWidth = 1; ctx.beginPath();
+        for (let band = 0; band < 4; band++) { ctx.strokeStyle = `rgba(244,244,240,${[0.07, 0.05, 0.035, 0.025][band]})`; ctx.lineWidth = 1; ctx.beginPath();
           for (let i = w * 1000; i < (w + 1) * 1000; i++) { const z = 8 + order[i] * (ZD - 10); if (Math.min(3, Math.floor(order[i] * 4)) !== band) continue; const o = i * NK;
             for (let k = 0; k < NK && XS[k] <= xe; k += 2) { const v = fan.base[o + k] + (fan.kink[o + k] - fan.base[o + k]) * kb, p = P([X(XS[k]), Yv(v), z]); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } }
           ctx.stroke(); }
@@ -266,13 +269,16 @@ export const OptC: React.FC = () => {
       drawMind(ctx, head, 6 + T * 1.4, p[0], p[1], T < q.cL21 ? 20 + 26 * smooth(lin(pen, 2027, 2030)) : 46 - 22 * zk); }
   }, [T]);
   const L27 = P([X(2027), 34, 0]), L28 = P([X(2029), 34, 0]), L40 = P([X(2040), Yv(val(2040)), 0]);
-  const dS = 130 * (1 - zk) + 48 * zk;
+  const dS = 110 * (1 - zk) + 44 * zk;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Svg>
-      {a27 > 0 && <g opacity={a27}><Big x={L27[0]} y={L27[1] - 20} t="2027" s={dS} anchor="middle" />{zk < 0.9 && <Tag x={L27[0]} y={L27[1] - 20 - 0.74 * dS - 18} t="an automated AI researcher" size={34} anchor="middle" o={1 - zk} />}</g>}
-      {a28 > 0 && <text x={L28[0]} y={L28[1] - 20} fill={K.white} fontSize={dS} textAnchor="middle" fontFamily={F_NARRATOR} fontWeight={300} style={{fontStretch: '125%'}}><tspan opacity={a28}>2028</tspan><tspan opacity={a29}>–29</tspan></text>}
-      {aS > 0 && zk < 0.9 && <Tag x={L28[0]} y={L28[1] - 20 - 0.74 * dS - 18} t="superintelligence" size={34} anchor="middle" o={aS * (1 - zk)} />}
+      {zk > 0.3 && (() => { const a = P([X(2027), 0, 0]), b = P([X(2028), 0, 0]); return <g opacity={smooth(lin(zk, 0.3, 0.8))}>
+        <KT x={a[0] + 6} y={a[1] - 130} t="2027 · automated AI researcher" size={20} mono /><line x1={a[0]} x2={a[0]} y1={a[1] - 150} y2={a[1]} stroke={STEEL} strokeOpacity={0.5} />
+        <KT x={b[0] + 6} y={b[1] - 74} t="2028–29 · superintelligence" size={20} mono /></g>; })()}
+      {a27 > 0 && zk < 0.6 && <g opacity={a27 * (1 - smooth(lin(zk, 0, 0.5)))}><Big x={L27[0]} y={L27[1] - 20} t="2027" s={dS} anchor="middle" />{zk < 0.9 && <Tag x={L27[0]} y={L27[1] - 20 - 0.74 * dS - 18} t="an automated AI researcher" size={30} anchor="middle" o={1 - zk} />}</g>}
+      {a28 > 0 && zk < 0.6 && <text opacity={1 - smooth(lin(zk, 0, 0.5))} x={L28[0]} y={L28[1] - 20} fill={K.white} fontSize={dS} textAnchor="middle" fontFamily={F_NARRATOR} fontWeight={300} style={{fontStretch: '125%'}}><tspan opacity={a28}>2028</tspan><tspan opacity={a29}>–29</tspan></text>}
+      {aS > 0 && zk < 0.9 && <Tag x={L28[0]} y={L28[1] - 20 - 0.74 * dS - 18} t="superintelligence" size={30} anchor="middle" o={aS * (1 - zk)} />}
       {gA > 0.01 && <Tag x={P([X(2030), 0, 0])[0]} y={P([X(2030), 0, 0])[1] + 56} t="if the dates slip: the same story, two years later" size={20} c={MIST} mono anchor="middle" o={gA} />}
       {(() => { const y0 = P([X(2027), 0, 0]); return Array.from({length: Math.floor(x1) - 2026}, (_, i) => 2027 + i).map((y) => { const p = P([X(y), 0, 0]); return <Tag key={y} x={p[0]} y={p[1] + 30} t={String(y)} size={19} c={STEEL} mono anchor="middle" />; }).concat(<Tag key="t" x={y0[0] - 20} y={y0[1] + 60} t="today · Dec 2026" size={19} c={STEEL} mono anchor="end" />); })()}
       {T >= q.c4k && <g opacity={snap(lin(T, q.c4k, q.c4k + 0.4))}>

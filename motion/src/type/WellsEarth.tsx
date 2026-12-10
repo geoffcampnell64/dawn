@@ -12,8 +12,8 @@
 //     0.2-1.0  the passage fades in (Light 300)
 //     2.4-5.4  the key line bolds 300 -> 620 and lifts a little in tone, slowly enough to watch
 //     5.3-6.9  one light sweep crosses it left to right (a crisp highlight + a soft warm halo, clipped to the letters)
-//     5.9-8.5  the rest dissolves word by word in reading order, draining away from the key line (each word over 1.2 s)
-//     8.5-dur  the key line holds alone (the narration steps on it at 9.0 s), then fades with the attribution over the last 0.9 s
+//     5.8-8.8  the rest dissolves word by word in reading order, draining away from the key line (each word over 1.8 s)
+//     8.8-dur  the key line holds alone (the narration steps on it at 9.0 s), then fades with the attribution over the last 0.9 s
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import '@fontsource-variable/inter-tight';
@@ -37,7 +37,7 @@ const move = (s: number, dur: number) => {
   return x < 1 ? V * RAMP * (x ** 3 - x ** 4 / 2) : V * (RAMP / 2 + (s - RAMP));
 };
 
-const T = {bold: [2.4, 5.4], shine: [5.3, 6.9], rest0: 5.9, rest1: 7.3, restFade: 1.2, out: 0.9};
+const T = {bold: [2.4, 5.4], shine: [5.3, 6.9], rest0: 5.8, rest1: 7.0, restFade: 1.8, out: 0.9};
 const W0 = 300, W1 = 620;
 const BASE = [226, 220, 212], LIFT = [236, 230, 222], LIT = [250, 246, 240];   // the light leaves the line a touch brighter
 

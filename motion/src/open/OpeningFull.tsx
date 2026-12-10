@@ -5,6 +5,8 @@
 // Cut points are seconds into L01.mp3 from its word timings (vo/P1/words.json):
 //   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "well" 19.40 · "there." ends 21.44
 // Coin: P1-004 (Blender) rendered; P1-004a (the hang) is its last test still until rendered.
+// v10 (Geoff, review 3): the Wells shot rebuilt so both moves are plain to see (type/WellsEarth: one camera move from frame 0,
+// ease-in to a constant rate; the key line bolds on a variable weight, a light sweep, then the rest dissolves word by word).
 // v09 (Geoff, 10 Dec): the Wells line bolds then brightens; the Earth eases into a constant slow spin; the survey's yellow
 // highlighter as in Section A; the coin holds 3 frames longer into the burst (taken from the next holds, so the VO is unmoved).
 import React from 'react';
