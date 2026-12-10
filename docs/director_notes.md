@@ -76,3 +76,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - Headline moves >2 pts: mostly adopt the new number, but every change goes to Geoff first.
 - Misuse threshold and robots/solar: options sent to Geoff, awaiting pick. v5 logs magnitudes so the threshold is a post-processing choice.
 - Wants voice typing in the next review artifact.
+- L65: Geoff wants the 76,000-line rewrite (5 days later) in as a "we will conquer this" beat. Proposal sent 10 Dec; pending yes. All rewrites follow the writing guide.

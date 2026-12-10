@@ -1,28 +1,49 @@
 """
-WARGAME ROUND 4 - Monte Carlo model (vectorised over runs).
-Usage: python model.py            -> runs all arms, writes results/*.json and results/hist_*.npz
-Common random numbers: every random draw comes from a stream named after its site (card, gate, process),
-so run i sees the same dice in every arm. Differences between arms come only from the actions.
+WARGAME v5 - Monte Carlo model (vectorised over runs). Changes from v4 are marked "# v5:".
+Per-run seeds (v5): every random number is a counter-based hash of (run_seed, site name, quarter), where
+run_seed = mix(mix(master_seed) + run_id). A run is therefore the same run whatever N is, whichever other runs are
+simulated with it, and in every arm (common random numbers). simulate(arm, run_ids=[i]) reproduces run i alone.
 """
 import numpy as np, zlib, json, math, os, sys
 import params as P
 
-Q = int(round((P.END - P.START) / P.DT))           # 56 quarters for END=2041.0 (2027Q1..2040Q4)
+from scipy.special import ndtri
+Q = int(round((P.END - P.START) / P.DT))           # v5: 76 quarters for END=2046.0 (2027Q1..2045Q4)
 YEARS = P.START + P.DT * np.arange(Q)
-Q40 = int(round((2040.75 - P.START) / P.DT))        # index of 2040 Q4: terminal gates are always judged here, so a longer horizon leaves 2027-2040 results unchanged
+Q40 = int(round((2040.75 - P.START) / P.DT))        # index of 2040 Q4: dated targets (build-out, removal) are judged here
+QJ = min(Q - 1, int(round((P.JUDGE_END - 0.25 - P.START) / P.DT)))   # v5: last quarter judged (2045 Q4 by default)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results')
 
+# ---- v5: counter-based per-run random numbers (splitmix64 finaliser) ----
+_U = np.uint64
+def _mix(x):
+    x = (x + _U(0x9E3779B97F4A7C15))
+    x = (x ^ (x >> _U(30))) * _U(0xBF58476D1CE4E5B9)
+    x = (x ^ (x >> _U(27))) * _U(0x94D049BB133111EB)
+    return x ^ (x >> _U(31))
+def run_seeds(master, run_ids):
+    """The seed of each run: depends only on (master seed, run_id)."""
+    with np.errstate(over='ignore'):
+        return _mix(_mix(np.full(len(run_ids), master, dtype=np.uint64)) + np.asarray(run_ids, dtype=np.uint64))
+
+class _Row:
+    def __init__(s, st, name, normal): s.st, s.name, s.normal = st, name, normal
+    def __getitem__(s, q):
+        v = s.st._draw(s.name, int(q)); return ndtri(v) if s.normal else v
+
 class Streams:
-    def __init__(s, n): s.n = n; s.cache = {}
+    """S.u(name)[q] -> one uniform per run for quarter q; S.u(name, (n,)) -> one per-run uniform. Same API as v4."""
+    def __init__(s, run_seed): s.rs = np.asarray(run_seed, dtype=np.uint64); s.n = len(s.rs); s.keys = {}
+    def _draw(s, name, k):
+        if name not in s.keys:
+            s.keys[name] = _mix(np.array([zlib.crc32(name.encode())], dtype=np.uint64))[0]
+        with np.errstate(over='ignore'):
+            h = _mix(_mix(s.rs ^ s.keys[name]) + _U(k))
+        return ((h >> _U(11)).astype(np.float64) + 0.5) * 2.0 ** -53      # strictly inside (0, 1)
     def u(s, name, shape=None):
-        key = (name, shape)
-        if key not in s.cache:
-            rng = np.random.default_rng([P.SEED, zlib.crc32(name.encode())])
-            s.cache[key] = rng.random((Q, s.n) if shape is None else shape)
-        return s.cache[key]
+        return _Row(s, name, False) if shape is None else s._draw(name, 1 << 20)
     def z(s, name, shape=None):
-        from scipy.special import ndtri
-        return ndtri(np.clip(s.u(name, shape), 1e-9, 1 - 1e-9))
+        return _Row(s, name, True) if shape is None else ndtri(s._draw(name, 1 << 20))
 
 def interp_path(path, tau, log=True):
     ks = sorted(path); xs = np.array(ks, float); ys = np.array([path[k] for k in ks], float)
@@ -41,8 +62,11 @@ def ramp(name, y, arm):
 
 def qprob(p_ann): return 1 - (1 - np.clip(p_ann, 0, 0.95)) ** P.DT
 
-def simulate(arm, n=P.N_RUNS, keep=True):
-    S = Streams(n); arm = set(arm)
+def simulate(arm, n=None, keep=True, run_ids=None, seed=None):
+    run_ids = np.arange(P.N_RUNS if n is None else n) if run_ids is None else np.asarray(run_ids)
+    n = len(run_ids); rseed = run_seeds(P.SEED if seed is None else seed, run_ids)
+    S = Streams(rseed); arm = set(arm)
+    MIS = {c: i for i, c in enumerate(P.MISUSE_CARDS)}; MS = P.MORATORIUM_SAFETY
     # ---- per-run draws ----
     si = 2026.75 + P.SI['median_after'] * np.exp(P.SI['sigma'] * S.z('si_arrival', (n,)))
     si = np.clip(si, P.SI['min'], P.SI['max'])
@@ -70,14 +94,20 @@ def simulate(arm, n=P.N_RUNS, keep=True):
     gfail = np.zeros((n, 10), bool); gq = np.full((n, 10), -1); gcause = np.full((n, 10), '', dtype=object)
     X = {k: np.zeros((Q, n), bool) for k in ['mor_start', 'crash', 'gpwar_start']}   # export-only event logs (no random draws)
     mor_years = np.zeros(n)
+    # v5 state
+    for k in ['sai_start', 'sai_term', 'misuse_war']: X[k] = np.zeros((Q, n), bool)
+    mis_d = np.full((len(P.MISUSE_CARDS), Q, n), np.nan, np.float32); mis_u = np.full_like(mis_d, np.nan); mis_w = np.zeros(mis_d.shape, bool)
+    war_nuke = np.zeros(n, bool); war_route = np.full(n, '', dtype=object); nodiv35 = np.zeros(n, bool)
+    sai_on = np.zeros(n, bool); sai_y = np.full(n, np.nan); sai_lvl = np.zeros(n); sai_dead = np.zeros(n, bool)
+    bspeed = np.exp(P.BUILD_SIGMA[0] * S.z('build_speed', (n,))) * (P.BUILD_RECENTRE['scale'] if P.BUILD_RECENTRE['on'] else 1.0)
     H = {k: np.zeros((Q, n), np.float32) for k in ['mor_active', 'crash_active', 'tau','ai_gw','compute','eng','elec','emis','ppm','cdr','pq','maim','concern','yu','blocked_gw',
-         'capex','equity','oil','flow','china','us_dep','ru_dep','arms','treaty','council','tw','dividend','ind_share','ft_share','deaths_averted','war','si','disp']}
+         'capex','equity','oil','flow','china','us_dep','ru_dep','arms','treaty','council','tw','dividend','ind_share','ft_share','deaths_averted','war','si','disp','sai','gpwar']}
     drawn = np.zeros((len(P.DECK), Q, n), bool) if keep else None
     catlog = np.zeros((len(P.DECK), Q, n), bool) if keep else None
     nidx = {c['id']: i for i, c in enumerate(P.DECK)}
 
     def fail(g, mask, q, cause):
-        if q > Q40: return            # the nine tests cover 2027Q1-2040Q4 only; later quarters are extra context
+        if q > QJ: return             # v5: tests are judged to JUDGE_END (2045 Q4); 2040-window results are derived from the quarters
         new = mask & ~gfail[:, g]
         gfail[new, g] = True; gq[new, g] = q; gcause[new, g] = cause
 
@@ -91,7 +121,8 @@ def simulate(arm, n=P.N_RUNS, keep=True):
             warned=warned, after2030=np.full(n, y >= 2030), after2029=np.full(n, y >= 2029), capex_hi=capex > 1.0, no_war=~war, war=war,
             treaty=treaty, no_treaty=~treaty, tw_crisis=tw == 1, robots=tau >= P.INDUSTRY['robots_tau'], theft_recent=theft_left > 0,
             maim3=maim >= 3, ftqc=ftqc, pq_hi=pq >= 0.6, council=council, conscious=conscious,
-            transparent_noarms=(y >= trans_year) & ~caps, no_arms=~caps, arms_ctrl=caps, hot=hot_left > 0)
+            transparent_noarms=(y >= trans_year) & ~caps, no_arms=~caps, arms_ctrl=caps, hot=hot_left > 0,
+            sai=sai_on, sai_full=sai_on & (sai_lvl >= 1))
         for k, v in rmp.items(): cond[k] = np.full(n, v)
         def mult(d):
             m = np.ones(n)
@@ -99,21 +130,36 @@ def simulate(arm, n=P.N_RUNS, keep=True):
                 c = cond[k].astype(float); m *= 1 + (v - 1) * c
             return m
         # ---------- event deck ----------
+        cardwar = np.zeros(n, bool); cw_cause = np.full(n, '', dtype=object)
         for ci, c in enumerate(P.DECK):
             yend = P.END if c['yrs'][1] >= 2041 else c['yrs'][1]   # a window ending 2041 means 'to the horizon' (identical for END=2041)
             if c['p'] <= 0 or not (c['yrs'][0] <= y < yend): continue
             p = c['p'] * c['grow'] ** max(0, y - c['yrs'][0]) * mult(c['mult'])
+            if c['id'] in MIS and MS['on']: p = p * np.where(mor_left > 0, MS['misuse'], 1.0)   # v5: moratorium safety
             d = S.u('card_' + c['id'])[q] < qprob(p)
             if c['once']: d &= ~fired[ci]
             if not d.any(): continue
             fired[ci] |= d
             if keep: drawn[ci, q] = d
+            hit3 = np.zeros(n, bool)
             for g, pc in c['cat'].items():
                 hit = d & (S.u(f'cat_{c["id"]}_{g}')[q] < pc * mult(c['absorb']))
                 if hit.any():
                     fail(g, hit, q, c['id'])
                     if keep: catlog[ci, q] |= hit
                     if g == 6: srm_cat |= hit
+                    if g == 2: cardwar |= hit; cw_cause[hit & (cw_cause == '')] = 'card ' + c['id']   # v5: B1
+                    if g == 3: hit3 = hit
+            if c['id'] in MIS:   # v5: misuse magnitudes (deaths, $T) for every draw; catastrophe = the v4 roll (hit3)
+                deaths, usd = misuse_size(c['id'], hit3, S, q)
+                mi = MIS[c['id']]; mis_d[mi, q, d] = deaths[d]; mis_u[mi, q, d] = usd[d]
+                big = d & ((deaths >= 1e6) | (usd >= 10.0))
+                concern[hit3] += P.MISUSE_CONCERN['cat']; concern[big] += P.MISUSE_CONCERN['big']; scare_left[hit3] = P.TREATY['scare_q']
+                pw = np.where(big, P.MISUSE_WAR['p_big'], np.where(hit3, P.MISUSE_WAR['p_cat'], 0.0))
+                mw = d & (S.u('miswar_' + c['id'])[q] < pw)
+                if mw.any():
+                    mis_w[mi, q] = mw; X['misuse_war'][q] |= mw
+                    fail(2, mw & ~gpwar, q, 'misuse->war ' + c['id']); cardwar |= mw; cw_cause[mw & (cw_cause == '')] = 'misuse ' + c['id']
             e = c['eff']; uE = S.u('eff_' + c['id'])[q]
             if 'concern' in e: concern[d] += e['concern']
             if 'disp' in e: disp[d] = np.minimum(1, disp[d] + e['disp'])
@@ -196,10 +242,17 @@ def simulate(arm, n=P.N_RUNS, keep=True):
         # base great-power war hazard
         pb = P.GPWAR_BASE[0] * np.where(post & ~treaty, 2, 1)
         newwar |= u('gpwar_base') < qprob(pb)
+        procwar = newwar & ~gpwar
+        if P.CARD_WAR_CONSEQUENCES[0]: newwar = newwar | cardwar     # v5: B1, card- and misuse-started wars get the war state
         newwar &= ~gpwar
         if newwar.any():
             gpwar |= newwar; X['gpwar_start'][q] |= newwar; fail(2, newwar, q, 'great-power war')
-            fail(9, newwar & (u('war_nuke') < P.P_NUKE_GIVEN_GPWAR[0]), q, 'war->nuclear')
+            war_route[procwar] = 'process'; war_route[newwar & ~procwar] = cw_cause[newwar & ~procwar]
+            nk = newwar & (u('war_nuke') < P.P_NUKE_GIVEN_GPWAR[0]); war_nuke |= nk     # v5: B2, the war's own nuclear roll is kept
+            fail(9, nk, q, 'war->nuclear')
+            if P.SAI['on']:      # v5: a war stops a running SAI programme with p 0.5 -> termination shock (test 6)
+                term = newwar & sai_on & (u('sai_term') < P.SAI['p_termination_war'])
+                fail(6, term, q, 'SAI termination shock'); X['sai_term'][q] |= term; sai_on &= ~term; sai_dead |= term; sai_lvl[term] = 0
             fail(8, newwar & (u('war_fin') < 0.6), q, 'war->finance')
             future_slow[q + 1:q + 9, newwar] += math.log(P.SPEED['gp_war']); concern[newwar] += 15
         # treaty, Russia, council, arms control
@@ -215,11 +268,17 @@ def simulate(arm, n=P.N_RUNS, keep=True):
         if keep: drawn[nidx['C63'], q] = ncap
         nf = caps & treaty & russia & ~formal & (u('formal') < P.ARMS['formal_q']); formal |= nf
         china += np.where(formal, 0, np.where(caps, P.ARMS['china_rate_caps'], P.ARMS['china_rate'])) * P.DT
+        # v5: planned SAI under a compact
+        if P.SAI['on']:
+            el = (y >= P.SAI['earliest']) & ~sai_on & ~sai_dead & ~gpwar & (treaty if P.SAI['needs_treaty'] else True)
+            ns = el & (u('sai_start') < P.SAI['hazard_q']); sai_on |= ns; sai_y[ns] = y; X['sai_start'][q] |= ns
+            sai_lvl = np.where(sai_on, np.clip((y + P.DT - np.nan_to_num(sai_y, nan=y)) / P.SAI['ramp_years'], 0, 1), 0.0)
         # control (gate 1)
         hcn = np.where(expl, P.CONTROL['h_window'], np.where(y >= si + P.EXPLOSION_AFTER_SI[0], P.CONTROL['h_after'], 0))
         hcn = hcn * np.where(treaty, P.CONTROL['treaty'], P.CONTROL['no_treaty']) * (1 + (P.CONTROL['A2'] - 1) * rmp['A2']) * (1 + (P.CONTROL['A5'] - 1) * rmp['A5'])
         hcn = hcn * np.where(expl, 1 + (P.CONTROL['R60'] - 1) * rmp['R60'], 1) * np.where(warned, P.CONTROL['warning'], 1)
         hcn = hcn * np.where(tau >= 2033, P.CONTROL['interp'], 1) * np.where(theft_left > 0, P.CONTROL['theft'], 1) * np.where(maim >= 2, P.CONTROL['maim2'], 1)
+        if MS['on']: hcn = hcn * np.where(mor_left > 0, MS['control'], 1.0)      # v5: moratorium safety
         fail(1, u('control') < hcn, q, 'loss of control')
         # dividend
         elig = (y >= 2028) & (post | (disp > 0.5)) & ~dividend
@@ -228,7 +287,9 @@ def simulate(arm, n=P.N_RUNS, keep=True):
         nd = elig & (u('dividend') < hd)
         if 'LDIV' in arm and y >= P.DIVIDEND['LDIV_date']: nd |= ~dividend
         dividend |= nd; div_y[nd] = y
-        if abs(y - P.GATE4_DIVIDEND_BY) < 1e-9: fail(4, ~dividend, q, 'no dividend by 2035')
+        if abs(y - P.GATE4_DIVIDEND_BY) < 1e-9:
+            nodiv35 = ~dividend
+            if P.DIVIDEND_IN_TEST4[0]: fail(4, ~dividend, q, 'no dividend by 2035')   # v5: off by default (dividend counted once)
         # finance
         tgt = np.where(post2, P.FIN['post_target'], P.FIN['pre_target'])
         capex += P.FIN['relax'] * (tgt - capex); crash_left -= 1
@@ -249,7 +310,7 @@ def simulate(arm, n=P.N_RUNS, keep=True):
         blocked += P.BLOCK['decay'] * (blk_base - blocked)
         sp = np.where(post, P.SPEED['post_SI'], P.SPEED['pre_SI']) * (1 - P.SPEED['blocked_coef'] * blocked)
         sp = sp * np.where(crash_left > 0, P.SPEED['crash'], 1) * np.where(war, P.SPEED['war_gulf'], 1) * np.where(mor_left > 0, P.SPEED['moratorium'], 1)
-        sp = sp * np.exp(future_slow[q]) * (1 + boost)
+        sp = sp * np.exp(future_slow[q]) * (1 + boost) * bspeed      # v5: bspeed = build recentring scale (x per-run spread)
         mor_left -= 1; theft_left -= 1; scare_left -= 1; hot_left -= 1
         tau = tau + P.DT * sp
         # industry, climate
@@ -279,25 +340,50 @@ def simulate(arm, n=P.N_RUNS, keep=True):
             for k, v in dict(mor_active=mor_left > 0, crash_active=crash_left > 0, tau=tau, ai_gw=ai_gw(tau), compute=compute(tau), eng=engineers(tau), elec=el, emis=emis, ppm=ppm, cdr=cdr, pq=pq, maim=maim,
                     concern=concern, yu=yu, blocked_gw=share_blk, capex=capex, equity=equity, oil=oil, flow=flow, china=china, us_dep=us, ru_dep=ru, arms=arms,
                     treaty=treaty, council=council, tw=tw, dividend=dividend, ind_share=ind_share, ft_share=interp_path(P.FT_SHARE, tau, log=False),
-                    deaths_averted=da, war=war, si=si, disp=disp).items():
+                    deaths_averted=da, war=war, si=si, disp=disp, sai=sai_lvl, gpwar=gpwar).items():
                 H[k][q] = v
     # ---------- terminal gates ----------
     fail(5, (H['ai_gw'][Q40] < P.G5_AI_GW) | (H['elec'][Q40] < P.G5_WORLD_TW), Q40, 'build-out short')
-    ann = H['emis'][:Q40 + 1].reshape(14, 4, n).mean(1)                    # annual mean net emissions 2027..2040
+    ny = (QJ + 1) // 4
+    ann = H['emis'][:ny * 4].reshape(ny, 4, n).mean(1)                    # annual mean net emissions 2027..last judged year
     peak_year = 2027 + ann.argmax(0)
+    peak_year_2040 = 2027 + ann[:14].argmax(0)
     fail(6, (peak_year > 2032) | (H['cdr'][Q40] < 1.0), Q40, 'emissions peak late / removal short')
-    fail(7, H['concern'][Q40] >= 60, Q40, 'concern >=60 in 2040')
+    fail(7, H['concern'][QJ] >= 60, QJ, f'concern >=60 in {int(YEARS[QJ])}')
     all9 = ~gfail[:, 1:].any(1)
+    # v5: the same terminal checks as if judged at 2040 Q4 (the v4 window), for the 2040-window classes
+    term40 = dict(t5=(H['ai_gw'][Q40] < P.G5_AI_GW) | (H['elec'][Q40] < P.G5_WORLD_TW),
+                  t6=(peak_year_2040 > 2032) | (H['cdr'][Q40] < 1.0), t7=H['concern'][Q40] >= 60)
     res = dict(arm=sorted(arm), n=n, all9=all9, gfail=gfail[:, 1:], gq=gq[:, 1:], gcause=gcause[:, 1:], H=H, si=si, treaty_y=treaty_y, div_y=div_y,
                council_y=council_y, peak_year=peak_year, tw_count=tw_count, maim_peak=maim_peak, ncrash=ncrash, heat_n=heat_n, gpwar=gpwar,
-               mor_max=mor_max, russia=russia, gulf_pen=gulf_pen, drawn=drawn, catlog=catlog, fired=fired, X=X, mor_years=mor_years)
+               mor_max=mor_max, russia=russia, gulf_pen=gulf_pen, drawn=drawn, catlog=catlog, fired=fired, X=X, mor_years=mor_years,
+               run_ids=run_ids, run_seed=rseed, mis_d=mis_d, mis_u=mis_u, mis_w=mis_w, war_nuke=war_nuke, war_route=war_route.astype(str),
+               nodiv35=nodiv35, sai_y=sai_y, term40=term40, peak_year_2040=peak_year_2040)
     return res
+
+def misuse_size(cid, cat, S, q):
+    """v5: deaths and damage ($ trillion) of a misuse draw. cat = the v4 catastrophe roll (>=10k deaths or >=$1T)."""
+    fam = P.MISUSE_FAMILY[cid]; u1, u2, u3 = S.u('magA_' + cid)[q], S.u('magB_' + cid)[q], S.u('magC_' + cid)[q]
+    nd = np.where(u3 < P.NONCAT['p_zero'], 0.0, np.minimum(9999.0, np.floor(10 ** (4 * u2))))        # non-catastrophe deaths
+    if fam in ('cyber', 'grid'):
+        C = P.CYBER
+        d_cat = np.exp(math.log(C['deaths_med'][fam]) + C['deaths_sig'] * ndtri(u2))
+        u_cat = u1 ** (-1.0 / C['alpha_usd'])
+        u_non = 0.999 * 10 ** (-3 + 3 * u1)
+    else:
+        a = P.MISUSE_TAIL[fam]['alpha']
+        d_cat = np.minimum(8e9, 1e4 * u1 ** (-1.0 / a))
+        u_cat = d_cat * P.USD_PER_DEATH_T[0] * np.exp(P.USD_PER_DEATH_T[1] * ndtri(u3))
+        u_non = np.minimum(0.999, nd * P.USD_PER_DEATH_T[0] * np.exp(P.USD_PER_DEATH_T[1] * ndtri(u1)))
+    return np.where(cat, d_cat, nd), np.where(cat, u_cat, u_non)
 
 ARMS = {
  'NOACT': [], 'ACT': ['A1','A2','A3','A4','A5'],
  'ACT-A1': ['A2','A3','A4','A5'], 'ACT-A2': ['A1','A3','A4','A5'], 'ACT-A3': ['A1','A2','A4','A5'], 'ACT-A4': ['A1','A2','A3','A5'], 'ACT-A5': ['A1','A2','A3','A4'],
  'ACT+R60': ['A1','A2','A3','A4','A5','R60'], 'NOACT+R60': ['R60'],
  'ACT+LDIV': ['A1','A2','A3','A4','A5','LDIV'], 'NOACT+LDIV': ['LDIV'],
+ 'Pact': ['A1','A2','A3','A4','A5','LDIV'],             # v5: the film's Pact = ACT + the AI dividend (identical to ACT+LDIV)
+ 'Pact+R60': ['A1','A2','A3','A4','A5','LDIV','R60'],
 }
 
 def summarise(r):
