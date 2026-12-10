@@ -49,8 +49,8 @@ export const Card: React.FC<{id: string; title: string; children: React.ReactNod
     </div>
     <div style={{position: 'absolute', left: 56, bottom: 22, fontFamily: FM, fontSize: 15, lineHeight: '21px', color: STEEL, letterSpacing: 0.3}}>
       <div>
-        <span style={{color: MINT}}>●</span> solved since May 2026, AI involved · <span style={{color: STEEL}}>●</span> solved, solver not named
-        (seat illustrative within its band) · <span style={{color: STEEL_L}}>○</span> open
+        <span style={{color: MINT, fontSize: 20}}>●</span> solved since May 2026, AI involved · <span style={{color: STEEL, fontSize: 20}}>●</span> solved, solver not named
+        (seat illustrative within its band) · <span style={{color: STEEL_L, fontSize: 20}}>○</span> open
       </div>
       <div>Source: Damon Binder, LessWrong, 2 Dec 2026{note ? ` · ${note}` : ''}</div>
     </div>

@@ -83,13 +83,13 @@ const cubePoints = (it: Item, n: number, c: string, size: number, spr: THREE.Tex
   const hh = it.s * it.h;
   for (let i = 0; i < n; i++) {
     const r = rnd(); let u = rnd(), v = rnd(), w = rnd();
-    if (r < 0.5) { // edges
+    if (r < 0.16) { // edges
       const e = Math.floor(rnd() * 12), t = rnd(); const ax = e >> 2, a = e & 1, b = (e >> 1) & 1;
       [u, v, w] = ax === 0 ? [t, a, b] : ax === 1 ? [a, t, b] : [a, b, t];
       u += (rnd() - 0.5) * 0.02; v += (rnd() - 0.5) * 0.02; w += (rnd() - 0.5) * 0.02;
-    } else if (r < 0.85) { const f = Math.floor(rnd() * 6); const ax = f >> 1, s = f & 1; if (ax === 0) u = s; else if (ax === 1) v = s; else w = s; }
+    } else if (r < 0.6) { const f = Math.floor(rnd() * 6); const ax = f >> 1, s = f & 1; if (ax === 0) u = s; else if (ax === 1) v = s; else w = s; }
     pos.push(it.x + u * it.s, v * hh, it.z + w * it.s);
-    const m = base.clone().lerp(hi, r < 0.5 ? 0.35 * rnd() : 0); const k = r < 0.5 ? 1 : r < 0.85 ? 0.55 : 0.3; cs.push(m.r * k, m.g * k, m.b * k);
+    const m = base.clone().lerp(hi, r < 0.16 ? 0.3 * rnd() : 0); const k = r < 0.16 ? 0.9 : r < 0.6 ? 0.7 : 0.45 + 0.4 * rnd(); cs.push(m.r * k, m.g * k, m.b * k);
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cs, 3));
   return new THREE.Points(g, new THREE.PointsMaterial({size, map: spr, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true}));
@@ -122,7 +122,7 @@ const S2: Style = {
     const grp = new THREE.Group();
     for (const it of items) {
       const g = box(it), c = this.pal[it.k];
-      const m = new THREE.MeshBasicMaterial({color: shade(c, 0.07), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1});
+      const m = new THREE.MeshBasicMaterial({color: shade(c, 0.035), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1});
       grp.add(new THREE.Mesh(g, m)); grp.add(lines(g, c, it.s < 0.5 ? 1.6 : inset ? 1.6 : 3.2));
     }
     scene.add(grp);
@@ -138,11 +138,11 @@ const S3: Style = {
   pal: {think: '#FFC23A', phys: '#FF3D0A', mach: '#22C8FF'}, bg: '#000', ink: '#FFFFFF', azim: -24, elev: 26, ortho: false, fov: 28, insetElev: 30,
   build(scene, items, inset) {
     const cx = inset ? -24 : 6;
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({color: '#3A3D44', roughness: 0.95}));
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({color: '#16171B', roughness: 0.95}));
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-    const sp = new THREE.SpotLight('#FFF4E6', inset ? 9 : 7.5, 0, inset ? 0.9 : 0.62, 0.35, 0);
-    if (inset) sp.position.set(cx - 50, 120, -40); else sp.position.set(cx - 9, 16, -7);
-    sp.target.position.set(inset ? -10 : cx + 1, 0, inset ? 10 : 1.5); scene.add(sp, sp.target);
+    const sp = new THREE.SpotLight('#FFF4E6', inset ? 6 : 5.5, 0, inset ? 0.45 : 0.42, 0.4, 0);
+    if (inset) sp.position.set(cx - 60, 120, 70); else sp.position.set(cx - 7, 15, 9);
+    sp.target.position.set(inset ? -10 : cx + 1, 0, inset ? 0 : -0.5); scene.add(sp, sp.target);
     sp.castShadow = true; sp.shadow.mapSize.set(4096, 4096); sp.shadow.bias = -0.0004; sp.shadow.radius = 1;
     scene.add(new THREE.AmbientLight('#FFFFFF', 0.12));
     for (const it of items) {
@@ -159,7 +159,7 @@ const S3: Style = {
 };
 const S4: Style = {
   n: 4, name: 'VOXEL', line: 'every cube is 10 x 10 x 10 voxels · 1 voxel = 1 billion hours · machines 2027 < 1 voxel', glow: 0.1, glowR: 14,
-  pal: {think: '#FFD166', phys: '#FF5A1F', mach: '#19E3A1'}, bg: '#000', ink: '#FFFFFF', azim: -30, elev: 30, ortho: true, pixelInset: true,
+  pal: {think: '#FFD166', phys: '#FF5A1F', mach: '#19E3A1'}, bg: '#000', ink: '#FFFFFF', azim: -20, elev: 28, ortho: true, pixelInset: true,
   build(scene, items, inset) {
     scene.add(new THREE.AmbientLight('#FFFFFF', 1.1)); const dl = new THREE.DirectionalLight('#FFFFFF', 2.4); dl.position.set(-3, 8, 5); scene.add(dl);
     for (const it of items) {
@@ -167,12 +167,12 @@ const S4: Style = {
       if (inset || it.k === 'mach') { // speck / tiny: a single voxel
         scene.add(new THREE.Mesh(box(it), new THREE.MeshLambertMaterial({color: c, emissive: it.k === 'mach' ? c : '#000', emissiveIntensity: 0.6}))); continue;
       }
-      const layers = Math.round(it.h * 10), n = 100 * layers, v = 0.1 * it.s, gap = 0.012;
+      const layers = Math.round(it.h * 10), n = 100 * layers, v = 0.1 * it.s, gap = 0.018;
       const im = new THREE.InstancedMesh(new THREE.BoxGeometry(v - gap, v - gap, v - gap), new THREE.MeshLambertMaterial({color: '#FFFFFF'}), n);
       const mtx = new THREE.Matrix4(), cc = new THREE.Color(); let k = 0;
       for (let y = 0; y < layers; y++) for (let a = 0; a < 10; a++) for (let b = 0; b < 10; b++) {
         mtx.makeTranslation(it.x + (a + 0.5) * v, (y + 0.5) * v, it.z + (b + 0.5) * v); im.setMatrixAt(k, mtx);
-        const j = 0.86 + rnd() * 0.24; cc.set(c).multiplyScalar(j); im.setColorAt(k, cc); k++;
+        const j = 0.72 + rnd() * 0.42; cc.set(c).multiplyScalar(j); im.setColorAt(k, cc); k++;
       }
       scene.add(im);
     }
@@ -190,7 +190,7 @@ const S5: Style = {
       const c = this.pal[it.k];
       if (it.k === 'mach') { machStar(scene, it, c, spr, 0.55); continue; }
       if (inset) { scene.add(cubePoints(it, 400, c, 0.9, spr)); continue; }
-      scene.add(cubePoints(it, Math.round(9000 * it.h), c, 0.05, spr));
+      scene.add(cubePoints(it, Math.round(16000 * it.h), c, 0.045, spr));
       const ref = cubePoints(it, Math.round(2500 * it.h), c, 0.05, spr); ref.scale.y = -1; (ref.material as THREE.PointsMaterial).opacity = 0.18; scene.add(ref);
     }
   },
@@ -198,14 +198,14 @@ const S5: Style = {
     const spr = sprite(); const pos: number[] = []; seed = 5;
     for (let y = 0; y < 30; y++) for (let a = 0; a < 60; a++) for (let b = 0; b < 60; b++) pos.push(-BLOCK.w + 6 + a + 0.5 + (rnd() - 0.5) * 0.5, y + 0.5 + (rnd() - 0.5) * 0.5, -BLOCK.d + 30 + b + 0.5 + (rnd() - 0.5) * 0.5);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    scene.add(new THREE.Points(g, new THREE.PointsMaterial({size: 0.9, map: spr, color: '#2F9CC8', transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending})));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({size: 0.75, map: spr, color: '#7FD8FF', transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending})));
   },
 };
 const S6: Style = {
   n: 6, name: 'WHITE MODEL', line: 'architectural model · white plaster blocks, painted tops · one raking light', glow: 0.08, glowR: 16,
   pal: {think: '#FFB21E', phys: '#FF3F0F', mach: '#1FC2FF'}, bg: '#000', ink: '#FFFFFF', azim: -34, elev: 15, ortho: false, fov: 26, insetElev: 22, tone: true,
   build(scene, items, inset) {
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({color: '#202124', roughness: 1}));
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({color: '#141416', roughness: 1}));
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
     const sp = new THREE.SpotLight('#FFFFFF', inset ? 7 : 6, 0, inset ? 0.7 : 0.5, 0.6, 0);
     if (inset) sp.position.set(90, 45, 60); else sp.position.set(22, 6.5, 8);
@@ -262,7 +262,7 @@ const makeCam = (st: Style, pts: THREE.Vector3[], rect: Rect, cw: number, ch: nu
 };
 
 // ---------- layout ----------
-const MAIN: Rect = [110, 400, 1620, 320];
+const MAIN: Rect = [110, 470, 1620, 300];
 const INS = {x: 1268, y: 712, w: 592, h: 333};
 type Labels = {think: number[]; phys: number[]; glass: number[]; people: number[]};
 
@@ -283,24 +283,24 @@ export const ArtCube: React.FC<{v: number}> = ({v}) => {
     const scene = new THREE.Scene(); st.build(scene, [...TODAY, GLASS], false);
     const cam = makeCam(st, corners([...TODAY, GLASS]), MAIN.map((x) => x * SS) as Rect, cw, ch, st.azim, st.elev);
     r.setClearColor(0x000000, 0); r.render(scene, cam);
-    const draw = (src: CanvasImageSource, x: number, y: number, w: number, h: number) => {
-      out.drawImage(src, x, y, w, h);
-      if (st.glow > 0) { out.save(); out.globalCompositeOperation = 'lighter'; out.globalAlpha = st.glow; out.filter = `blur(${st.glowR}px)`; out.drawImage(src, x, y, w, h); out.globalAlpha = st.glow * 0.5; out.filter = `blur(${st.glowR * 4}px)`; out.drawImage(src, x, y, w, h); out.restore(); }
+    const draw = (src: CanvasImageSource, x: number, y: number, w: number, h: number, gk = 1) => {
+      out.drawImage(src, x, y, w, h); const gl = st.glow * gk;
+      if (gl > 0) { out.save(); out.globalCompositeOperation = 'lighter'; out.globalAlpha = gl; out.filter = `blur(${st.glowR}px)`; out.drawImage(src, x, y, w, h); out.globalAlpha = gl * 0.5; out.filter = `blur(${st.glowR * 4}px)`; out.drawImage(src, x, y, w, h); out.restore(); }
     };
     draw(r.domElement, 0, 0, W, H);
     const P2 = (p: THREE.Vector3) => toPx(cam, p, W, H);
-    const think = P2(new THREE.Vector3(1.15, 1.08, 0.5)), phys = P2(new THREE.Vector3(2.95 + 2.5 * P + 0.5, 1.08, 0.5));
+    const think = P2(new THREE.Vector3(1.15, 1.08, 0.5)), phys = P2(new THREE.Vector3(2.95 + 1.5 * P + 0.5, 1.08, 0.5));
     const glass = P2(new THREE.Vector3(GLASS.x + GLASS.s / 2, GLASS.s / 2, GLASS.s / 2));
     // inset: 2040
     const iw = INS.w * SS, ih = INS.h * SS; const pix = st.pixelInset ? 0.25 : 1;
     r.setSize(Math.round(iw * pix), Math.round(ih * pix), false);
     const sc2 = new THREE.Scene(); st.build(sc2, PEOPLE40, true); st.block(sc2);
     const bpts = [new THREE.Vector3(-54, 0, -30), new THREE.Vector3(6, 0, -30), new THREE.Vector3(-54, 0, 30), new THREE.Vector3(6, 0, 30), new THREE.Vector3(-54, 30, -30), new THREE.Vector3(6, 30, -30), new THREE.Vector3(-54, 30, 30), new THREE.Vector3(6, 30, 30)];
-    const icam = makeCam(st, corners(PEOPLE40, bpts), [60 * pix * SS, 74 * pix * SS, (INS.w - 120) * pix * SS, (INS.h - 112) * pix * SS], Math.round(iw * pix), Math.round(ih * pix), st.insetAzim ?? st.azim, st.insetElev ?? st.elev);
+    const icam = makeCam(st, corners(PEOPLE40, bpts), [50 * pix * SS, 96 * pix * SS, (INS.w - 170) * pix * SS, (INS.h - 126) * pix * SS], Math.round(iw * pix), Math.round(ih * pix), st.insetAzim ?? st.azim, st.insetElev ?? st.elev);
     if (st.n === 2 || st.n === 3 || st.n === 6) { /* lines need the inset resolution */ sc2.traverse((o) => { const m = (o as THREE.Mesh).material; if (m instanceof LineMaterial) m.resolution.set(iw * pix, ih * pix); }); }
     r.render(sc2, icam);
     out.save(); out.beginPath(); out.rect(INS.x, INS.y, INS.w, INS.h); out.clip(); out.fillStyle = '#000'; out.fillRect(INS.x, INS.y, INS.w, INS.h);
-    out.imageSmoothingEnabled = !st.pixelInset; draw(r.domElement, INS.x, INS.y, INS.w, INS.h); out.restore(); out.imageSmoothingEnabled = true;
+    out.imageSmoothingEnabled = !st.pixelInset; draw(r.domElement, INS.x, INS.y, INS.w, INS.h, st.n === 5 ? 0.3 : 1); out.restore(); out.imageSmoothingEnabled = true;
     const pp = toPx(icam, new THREE.Vector3(-44 + 5.5, 0.5, 42.5), INS.w, INS.h);
     r.dispose();
     setLab({think, phys, glass, people: [INS.x + pp[0], INS.y + pp[1]]});
@@ -317,8 +317,8 @@ export const ArtCube: React.FC<{v: number}> = ({v}) => {
     <T x={70} y={94} s={64} w={600} f={F_NARRATOR} ls={1}>{st.name}</T>
     <T x={72} y={172} s={24} c={steel}>{st.line}</T>
     {/* the date */}
-    <T x={1850} y={50} s={150} w={500} a="right" ls={-4}>2026</T>
-    <T x={1850} y={214} s={30} c={steel} a="right">today · 7.7 trillion hours of work a year</T>
+    <T x={62} y={226} s={150} w={500} ls={-4}>2026</T>
+    <T x={72} y={390} s={30} c={steel}>today · 7.7 trillion hours of work a year</T>
     {lab && <>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <path d={`M${lab.think[0]},${lab.think[1] - 18} L${lab.think[0]},${lab.think[1] - 62}`} stroke={st.pal.think} strokeWidth={2} />
@@ -327,15 +327,15 @@ export const ArtCube: React.FC<{v: number}> = ({v}) => {
         <path d={`M${lab.glass[0]},${lab.glass[1] - 30} L${lab.glass[0]},${lab.glass[1] - 112}`} stroke={st.pal.mach} strokeWidth={2} />
         <rect x={INS.x} y={INS.y} width={INS.w} height={INS.h} fill="none" stroke="#FFFFFF33" strokeWidth={1.5} />
         <circle cx={lab.people[0]} cy={lab.people[1]} r={16} fill="none" stroke={st.pal.phys} strokeWidth={2} />
-        <path d={`M${lab.people[0] - 16},${lab.people[1] + 4} L${INS.x + 24},${INS.y + INS.h - 52}`} stroke={st.pal.phys} strokeWidth={1.5} />
       </svg>
       <T x={lab.think[0]} y={lab.think[1] - 104} s={30} c={st.pal.think} a="center">thinking 1.9</T>
       <T x={lab.phys[0]} y={lab.phys[1] - 104} s={30} c={st.pal.phys} a="center">physical 5.8</T>
       <T x={Math.min(lab.glass[0] + 34, 1850)} y={lab.glass[1] - 186} s={30} c={st.pal.mach} a="right">machines arrive</T>
       <T x={Math.min(lab.glass[0] + 34, 1850)} y={lab.glass[1] - 150} s={30} c={st.pal.mach} a="right">2027 · simulation</T>
       <T x={INS.x + 24} y={INS.y + 20} s={40} w={500}>2040</T>
-      <T x={INS.x + 128} y={INS.y + 30} s={24} c={st.pal.mach}>machines ≈ 108,000 cubes</T>
-      <T x={INS.x + 24} y={INS.y + INS.h - 40} s={24} c={st.pal.phys}>people ≈ 9  ·  simulation</T>
+      <T x={INS.x + 128} y={INS.y + 22} s={24} c={st.pal.mach}>machines ≈ 108,000 cubes</T>
+      <T x={INS.x + 128} y={INS.y + 52} s={20} c={steel}>simulation · same scale as today</T>
+      <T x={lab.people[0] + 26} y={lab.people[1] - 10} s={24} c={st.pal.phys}>people ≈ 9</T>
     </>}
     <T x={72} y={990} s={28} c={steel}>1 cube = 1 trillion hours of work a year</T>
     <T x={72} y={1030} s={20} c="#6E7686">history: rough estimates · 2027 on: simulation (data/wargame_labour_by_year.csv)</T>

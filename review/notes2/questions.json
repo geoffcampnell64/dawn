@@ -1,5 +1,21 @@
 [
  {
+  "id": "d-cubecards",
+  "title": "Decision · Cube art direction: pick one (or mix)",
+  "body": "Six directions rendered in code on black, each showing the same moment (2026: 1.9 thinking + 5.8 physical cubes, the first machine glass arriving, a 2040 inset of 108,000 vs ~9), 3 s each in order: 1 POSTER (flat isometric), 2 NEON INK, 3 HARD LIGHT, 4 VOXEL, 5 CONSTELLATION, 6 WHITE MODEL. Say which you like, or what to combine. Write-up: https://github.com/geoffcampnell64/dawn/blob/main/docs/artcards_cubes.md",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "Mix"
+  ],
+  "file": "renders/review/ARTCARDS-cubes.mp4",
+  "filecap": "Cards 1–6, 3 s each"
+ },
+ {
   "id": "r-premise",
   "title": "Review · Premise \"The bend\" (Section B start)",
   "body": "The dates 2027 and 2028–29 appear large as they're spoken. The simulation's computing curve bends upward (dashed from today), 4,000 runs fan out, then they fly into the run grid. Your notes on the lagging web fill and on the curves being confused are being fixed now (v07). Anything else here?",
