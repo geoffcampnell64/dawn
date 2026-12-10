@@ -14,3 +14,9 @@ Dawn_shot_guide.zip
 motion/public/open/*.mp4
 /assets/broll/*.mp4
 /motion/public/sectionA/*.mp4
+/assets/broll/**/*.mp4
+/assets/broll/**/*.mov
+/assets/broll/**/*.webm
+/assets/broll/**/*.mkv
+/motion/public/**/*.mp4
+!/motion/public/vo/**

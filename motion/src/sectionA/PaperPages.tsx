@@ -54,9 +54,9 @@ export const BEAT_A10: Beat = {
       hl: [{x: 397, y: 301, w: 1012, h: 96, t: 2.4, d: 1.0}, {x: 200, y: 420, w: 1405, h: 97, t: 3.3, d: 1.2}]},
     {src: 'paper/metr_th11_p1.png', x: 1020, y: -40, w: 760, rot: 5},
     {src: 'paper/metr_th11_p2.png', x: 1000, y: 330, w: 900, rot: -1.5,
-      hl: [{x: 275, y: 1056, w: 1457, h: 44, t: 8.8, d: 1.2}, {x: 30, y: 1112, w: 40, h: 44, t: 10.0, d: 0.2}]}],
+      hl: [{x: 275, y: 1056, w: 1457, h: 44, t: 8.8, d: 1.2}, {x: 30, y: 1112, w: 56, h: 44, t: 10.0, d: 0.2}]}],
   push: 0, origin: [960, 540], drift: [0, 0],
-  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: 6.6, x: 585, y: 155, k: 2.28}, {t: 8.2, x: 1501, y: 869, k: 1.9}, {t: 11.8, x: 1501, y: 869, k: 2.05}],   // title framed low: the 7-month line sits below frame
+  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: 6.6, x: 585, y: 155, k: 2.28}, {t: 8.2, x: 1440, y: 872, k: 1.6}, {t: 11.8, x: 1440, y: 872, k: 1.7}],   // title framed low: the 7-month line sits below frame
 };
 // A12 (L9 0 -> 14.24 s): METR's assessment of Anthropic; page 1 (title) behind, page 2 in front; "twice the rate" lights on
 // "twice" (9.08 s), and "A majority of this acceleration … use of AI to do R&D" on "mostly because AI" (11.12 s)

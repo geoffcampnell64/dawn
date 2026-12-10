@@ -7,7 +7,7 @@ import {Earth} from '../earth/Earth';
 import {HeatFrames} from '../type/HeatFrames';
 
 export const Card: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
-  <Earth lat={18} lon={-178} alt={0.62} pitch={52} heading={68} decl={0} sunLon={-38} dLon={2.2} dSun={0} grade={0} dawn={0} lights={1}
+  <Earth lat={28} lon={112} alt={0.62} pitch={52} heading={78} decl={0} sunLon={-38} dLon={2.2} dSun={0} grade={0} dawn={0} lights={1}
     heat={1} heatR={1.45} shiftX={330} shiftY={30} />
   <HeatFrames variant="part" part={2} mode="thermal" overlay />
 </AbsoluteFill>;
