@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS, L, P3A_END} from './timing';
-import {Wall, WALL_AT, WALL_END} from './Wall';
+import {Wall, WALL_END} from './Wall';
 import {PartCard, CARD_END, NEXT_IN} from './PartCard';
 import {Brain, Catalyst, Cell, Design, Lab, Quantum, SHOTS, Specimens, Trials} from './Science';
 

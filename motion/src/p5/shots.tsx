@@ -1,7 +1,7 @@
 // The P5 cut: one row per shot, a/b = start/end in Part Five seconds (= span seconds; frame 0 = Part time 0), cut on the
 // recorded words (vo/P5/words.json). Hard cuts; nothing returns to an earlier picture.
 import React from 'react';
-import {Afternoon, CellCopy, CubesReturn, MassDriver, Mirror, Moe, Orbit, PartCard, SouthPole, Tug} from './Code';
+import {Afternoon, CARD_END, CellCopy, CubesReturn, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard, SouthPole, Tug} from './Code';
 import {Animals, Desal, Dividend, Doubling, Industry, Robots, Steel, Tonnes, Wells} from './Charts';
 import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Port, Rail, Rassor, Scrap, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water, Workers} from './Footage';
@@ -15,8 +15,8 @@ export const HAVE_JOBFAIR = false;
 const RAIL: [number, number, number, number] = [619, 673, 1650, 401];   // the mass driver's track in the generated still (px)
 
 export const SHOTS: Shot[] = [
-  {id: 'P5-001 part card', a: 0, b: 5.70, C: () => <PartCard />},
-  {id: 'P5-002 workers', a: 5.70, b: 14.40, C: Workers},
+  {id: 'P5-001 part card', a: 0, b: CARD_END, C: () => <PartCard />},     // exit: cool-down + micro-descent (cardout/CardExit), on top of P5-002
+  {id: 'P5-002 workers', a: NEXT_IN, b: 14.40, C: Workers},
   {id: 'P5-003 afternoon / five years', a: 14.40, b: 24.80, C: Afternoon},
   {id: 'P5-004 port (rhyme A)', a: 24.80, b: 36.00, C: Port},
   {id: 'P5-005 factory cell copies', a: 36.00, b: 47.30, C: CellCopy},

@@ -1,6 +1,6 @@
 // The P7 cut: one row per shot, a/b = start/end in Part seconds, cut on the recorded words (vo/P7/words.json).
 import React from 'react';
-import {Card, CARD_END} from './Card';
+import {Card, CARD_END, NEXT_IN} from './Card';
 import {Common, Drift, Lab139, Languages, Leverage, Question, Treaty, Zones} from './Code';
 import {Co2, Distance, GapCloses, Probe, RingEarth} from './Space';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
@@ -17,8 +17,8 @@ const PreBurst: React.FC<{at: number}> = ({at}) => <Chamber at={at} src="p7/vote
   credit="Members of the European Parliament voting, Strasbourg, September 2024 (European Parliament, Wikimedia Commons, CC BY 2.0)" />;
 
 export const SHOTS: Shot[] = [
-  {id: 'P7-001 card', a: 0, b: CARD_END, C: Card},
-  {id: 'P7-002 drift', a: CARD_END, b: 11.2, C: at(CARD_END, Drift)},
+  {id: 'P7-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent (cardout/CardExit), on top of P7-002
+  {id: 'P7-002 drift', a: NEXT_IN, b: 11.2, C: at(NEXT_IN, Drift)},
   {id: 'P7-003 gas', a: 11.2, b: 19.3, C: at(11.2, Gas)},
   {id: 'P7-005a units', a: 19.3, b: 21.8, C: at(19.3, Units)},
   {id: 'P7-005b ER-2', a: 21.8, b: 24.5, C: at(21.8, Er2)},

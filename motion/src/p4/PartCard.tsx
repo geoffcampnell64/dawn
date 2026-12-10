@@ -2,13 +2,18 @@
 // the Part card type and Gap Ruler over it (type/HeatFrames, overlay). Part Four's face is the Sahara at dawn
 // (docs/plan_film_wide.md, Earth motif): the camera sits off the West African coast looking east across the desert as the
 // terminator crosses it.
+// Exit: cardout/CardExit (cool-down + micro-descent) into the power lines at sunset.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
-import {Earth} from '../earth/Earth';
 import {HeatFrames} from '../type/HeatFrames';
+import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
+import lines from '../../../vo/P4/lines.json';
 
-export const PartCard: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
-  <Earth lat={21} lon={-6} alt={0.6} pitch={53} heading={90} decl={-20} sunLon={100} dLon={1.4} dSun={0} grade={0} dawn={1.4} lights={1}
-    heat={1} heatR={1.45} shiftX={330} shiftY={30} />
+const L = Object.fromEntries(lines.lines.map((l) => [l.line, l]));
+export const CARD_E = L.L89.start + L.L89.dur, CARD_N = L.L91.start;    // "...The Engine." ends; L91 starts
+export const CARD_END = cardEnd(CARD_N), NEXT_IN = nextIn(CARD_N);
+
+export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={5.55}
+  earth={{lat: 21, lon: -6, alt: 0.6, pitch: 53, heading: 90, decl: -20, sunLon: 100, dLon: 1.4, dSun: 0, grade: 0, dawn: 1.4, lights: 1,
+    heat: 1, heatR: 1.45, shiftX: 330, shiftY: 30}}>
   <HeatFrames variant="part" part={4} mode="thermal" overlay />
-</AbsoluteFill>;
+</CardExit>;

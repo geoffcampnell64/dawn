@@ -2,10 +2,11 @@
 // Gap Ruler over it, as type/HeatFrames draws them; copied here because HeatFrames only knows Parts 1-6). The Ending's face:
 // the heat-vision Earth fully risen (the Part's hour is late morning: the camera sits back so most of the disc is up), over
 // Africa and Europe, the night side the close returns to (P7-024). The ruler's cursor stands at 2041, where the gap closes.
-// Exit (Geoff: no hard cut out of a card): the type goes first, then the Earth sinks to black under the first network.
+// Exit: cardout/CardExit (cool-down + micro-descent) into the first network (P7-002). The card has no line of its own (L135
+// starts under it at 1.0 s), so its breath is set on the picture: E = 3.2 s (the ruler's cursor has reached 2041), N = 5.7 s.
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {Earth} from '../earth/Earth';
+import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
 import {ease, F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -14,7 +15,8 @@ const wide = (wght: number, wdth = 125): React.CSSProperties => ({fontFamily: F_
 const mono: React.CSSProperties = {fontFamily: F_MACHINE, fontSize: 26, letterSpacing: '0.02em'};
 const INK = '#F5E6DE', DIM = '#A8895C', GAP = '#D03A1F';
 
-export const CARD_END = 5.0;
+const CARD_E = 3.2, CARD_N = 5.7;
+export const CARD_END = cardEnd(CARD_N), NEXT_IN = nextIn(CARD_N);   // the card layer ends; P7-002 starts under its dissolve
 
 // the Gap Ruler (type/HeatFrames' Ruler, copied): 2026-2042, the red gap between the crossovers; the Ending's cursor at 2041
 const Ruler: React.FC<{s: number; y: number}> = ({s, y}) => {
@@ -39,20 +41,19 @@ const Ruler: React.FC<{s: number; y: number}> = ({s, y}) => {
   </svg>;
 };
 
-export const Card: React.FC = () => {
+// the type (it starts with the card; CardExit fades it)
+const Type: React.FC = () => {
   const s = useCurrentFrame() / FPS;
-  const out = 1 - fade(s, CARD_END - 1.1, CARD_END - 0.5);           // the type leaves first
-  const sink = 1 - fade(s, CARD_END - 0.7, CARD_END);                   // then the Earth goes to black
-  return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{opacity: sink}}>
-      <Earth lat={14} lon={6} alt={1.1} pitch={22} heading={95} decl={-20} sunLon={70} dLon={1.2} dSun={0} grade={0} dawn={1.2} lights={1}
-        heat={1} heatR={1.45} shiftX={360} shiftY={-40} />
-    </AbsoluteFill>
-    <AbsoluteFill style={{opacity: out}}>
-      <div style={{position: 'absolute', left: 160, top: 250, ...mono, color: DIM, opacity: fade(s, 0.2, 1.0)}}>Part Seven</div>
-      <div style={{position: 'absolute', left: 150, top: 300, width: 1500, ...wide(200), fontSize: 170, lineHeight: 1.0, letterSpacing: '-0.03em',
-        color: INK, opacity: fade(s, 0.3, 1.6)}}>The Ending</div>
-      <Ruler s={s} y={900} />
-    </AbsoluteFill>
+  return <AbsoluteFill>
+    <div style={{position: 'absolute', left: 160, top: 250, ...mono, color: DIM, opacity: fade(s, 0.2, 1.0)}}>Part Seven</div>
+    <div style={{position: 'absolute', left: 150, top: 300, width: 1500, ...wide(200), fontSize: 170, lineHeight: 1.0, letterSpacing: '-0.03em',
+      color: INK, opacity: fade(s, 0.3, 1.6)}}>The Ending</div>
+    <Ruler s={s} y={900} />
   </AbsoluteFill>;
 };
+
+export const Card: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={5.0} origin="62% 70%"
+  earth={{lat: 14, lon: 6, alt: 1.1, pitch: 22, heading: 95, decl: -20, sunLon: 70, dLon: 1.2, dSun: 0, grade: 0, dawn: 1.2, lights: 1,
+    heat: 1, heatR: 1.45, shiftX: 360, shiftY: -40}}>
+  <Type />
+</CardExit>;

@@ -5,19 +5,24 @@ import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {Earth} from '../earth/Earth';
 import {HeatFrames} from '../type/HeatFrames';
+import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {COL, HUMANS_END, IVORY_X, buildWorld, hull, project, setGlass, setHumans, World} from '../sectionA/cubeWorld';
 import {RigHost, Sky} from '../sectionA/cubeKit';
-import {Caption, Clip, EMB, F_MACHINE, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, Clip, EMB, LINES, F_MACHINE, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 // ======================= P5-001 · "Part Five. The Hands." The approved heat-vision Earth card =======================
 // Face for Part Five (plan_film_wide, Earth motif): a port coast; the camera sits west of the Strait of Gibraltar looking east
 // along the Mediterranean, Tanger Med and Algeciras on the two shores. Same rig and type as P2/P3 (earth/Earth + type/HeatFrames).
-export const PartCard: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
-  <Earth lat={33} lon={-14} alt={0.6} pitch={53} heading={82} decl={0} sunLon={95} dLon={1.6} dSun={0} grade={0} dawn={1.2} lights={1}
-    heat={1} heatR={1.45} shiftX={330} shiftY={30} />
+// Exit: cardout/CardExit (cool-down + micro-descent) into the workers at low sun.
+const L5 = Object.fromEntries(LINES.map((l) => [l.line, l]));
+export const CARD_E = L5.L103.start + L5.L103.dur, CARD_N = L5.L105.start;    // "...The Hands." ends; L105 starts
+export const CARD_END = cardEnd(CARD_N), NEXT_IN = nextIn(CARD_N);
+export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={5.70}
+  earth={{lat: 33, lon: -14, alt: 0.6, pitch: 53, heading: 82, decl: 0, sunLon: 95, dLon: 1.6, dSun: 0, grade: 0, dawn: 1.2, lights: 1,
+    heat: 1, heatR: 1.45, shiftX: 330, shiftY: 30}}>
   <HeatFrames variant="part" part={5} mode="thermal" overlay />
-</AbsoluteFill>;
+</CardExit>;
 
 // ======================= P5-003 · an afternoon, then five years (one continuous shot; linear time axis that zooms out) =======================
 // "A superintelligence can design a better factory in an afternoon" → a factory floor plan draws itself (machine inks) while a

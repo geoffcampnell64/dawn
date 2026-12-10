@@ -10,12 +10,13 @@
 // Numbers: wg4.json compute (= data/wargame_medoid_quarterly.csv compute_H100e; × today = ÷ 104,047,536, the 2027 Q1 base).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {F_NARRATOR} from '../lib/theme';
+import {F_NARRATOR, FPS} from '../lib/theme';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
-import {Caption, INKS, cue, drawLive, hash, lin, lineStart, makeLive, smooth, snap, useCanvas, useT} from './kit';
+import {Caption, cue, drawCurveWeb, hash, lin, lineStart, makeCurveWeb, smooth, snap, useCanvas, useT} from './kit';
+import {CURVE, DASH, TODAY_TAG} from '../charts/curves';
 import {C, Dot, GridAreas, GridTags, N, Y, at, drawGrid, gridCues, makeDots, ratio} from './SimRuns';
 
-const STEEL = '#AFB7C2', MISTC = '#A8895C', INK_W = INKS[0];
+const STEEL = '#AFB7C2', MISTC = '#A8895C', INK_W = CURVE.compute.ink;
 const PL = 200, PR = 1720, PT = 250, Y0 = 840, PH = Y0 - PT, X0 = 2026.5;
 const TODAY = 2026 + 11.5 / 12;
 const BASE = C.medoid[0];
@@ -38,8 +39,9 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const cHold = zEnd;
 
   // ---- scales ----
-  const pen = T < c27 - 0.25 ? TODAY : T < c27 ? TODAY + (2027 - TODAY) * lin(T, c27 - 0.25, c27) : T < c28 ? 2027 + lin(T, c27, c28)
+  const penAt = (T: number) => T < c27 - 0.25 ? TODAY : T < c27 ? TODAY + (2027 - TODAY) * lin(T, c27 - 0.25, c27) : T < c28 ? 2027 + lin(T, c27, c28)
     : T < c29e ? 2028 + 2 * (1 - Math.pow(1 - lin(T, c28, c29e), 1.3)) : T < cL21 ? 2030 : 2030 + 10 * smooth(lin(T, cL21, c2040 + 0.05));
+  const pen = penAt(T);
   const zk = smooth(lin(T, cL21, zEnd));
   const x1 = 2032.5 + 8 * zk;
   const yMax = Math.max(6, val(pen) / 0.55);
@@ -50,9 +52,21 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
 
   // ---- data, built once ----
   const dots = useMemo(makeDots, []);
-  const web = useMemo(() => makeLive([{x: 0, y: 0, w: (2040.2 - TODAY) * 250, h: 300}], 2.4, 23), []);
-  const webUV = useMemo(() => { const u = new Float32Array(web.n), v = new Float32Array(web.n), cv = new Float32Array(web.n);
-    for (let i = 0; i < web.n; i++) { u[i] = TODAY + web.x[i] / 250; v[i] = 0.03 + 0.88 * (web.y[i] / 300); cv[i] = val(u[i]); } return {u, v, cv}; }, [web]);
+  // the curve web: nodes in (year, depth below the line), biased to the line (docs/design_curves.md)
+  const cweb = useMemo(() => makeCurveWeb(TODAY, 2040.2, 250, 3.4, 23, 1.8), []);
+  // the web's clock runs faster while the curve climbs (tempo = 1.25 + the pen's log-growth and year speed per second, ≤ 3.6),
+  // integrated per frame so it never jumps; activity moves in lockstep with the line, and is still alive in every hold
+  const tau = useMemo(() => {
+    const nF = Math.ceil((lineStart('L23') - t0) * FPS) + 4, out = new Float64Array(nF), h = 0.5 / FPS;
+    let acc = 0;
+    for (let f = 0; f < nF; f++) {
+      const t = t0 + f / FPS, pa = penAt(t - h), pb = penAt(t + h);
+      const g = (Math.log(val(pb)) - Math.log(val(pa))) / (2 * h), y = (pb - pa) / (2 * h);
+      out[f] = acc; acc += Math.min(3.6, 1.25 + 1.6 * g + 0.4 * y) / FPS;
+    }
+    return out;
+  }, [t0]);  // eslint-disable-line react-hooks/exhaustive-deps
+  const s = tau[Math.max(0, Math.min(tau.length - 1, Math.round((T - t0) * FPS)))];
   const fan = useMemo(() => {
     const base = new Float32Array(N * NK), kink = new Float32Array(N * NK);
     for (let i = 0; i < N; i++) {
@@ -71,15 +85,12 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
 
   // ---- canvas: ink, ghost, fan, typical run, dots ----
   const canvas = useCanvas((ctx) => {
-    // living ink under the curve: a small mind at today, filling to the pen on "or 2029"; dims under the fan
-    const inkFront = Math.max(TODAY + 0.2, T < c29 ? 0 : T < c29e ? TODAY + 0.2 + (pen - TODAY - 0.2) * snap(lin(T, c29, c29e)) : pen);
+    const retract = smooth(lin(T, cM, cM + 0.9)), xr = 2040 - (2040 - TODAY) * retract;
+    // the curve web: bound to the typical run, filled exactly to the pen on every frame (a seed mind at today before the line
+    // starts), mapped through this frame's scales so it rides every zoom; dims under the fan, retracts with the line
     const inkA = (1 - 0.65 * smooth(lin(T, c4k, c4k + 0.6))) * mo;
-    if (inkA > 0.01) {
-      // nodes live in data space (u = year, v = fraction of the curve's height), mapped each frame so they compress with the zoom
-      const X = new Float32Array(web.n), Yv = new Float32Array(web.n), xf = xp(inkFront);
-      for (let i = 0; i < web.n; i++) { X[i] = xp(webUV.u[i]); Yv[i] = Y0 - webUV.v[i] * (Y0 - yp(webUV.cv[i])); }
-      drawLive(ctx, {...web, x: X, y: Yv}, T, (x) => x <= xf, inkA, true);
-    }
+    drawCurveWeb(ctx, cweb, {s, xOf: xp, yLine: (u) => yp(val(u)), yBase: Y0, uStart: TODAY, uEnd: Math.min(Math.max(pen, TODAY + 0.15), xr),
+      alpha: inkA, amp: 1.8, relays: 3, epochLen: 0.6, minH: 6, crest: 2});
     // slip ghost: dashed mist copy of the curve, sliding two years right; fades by 208.5
     const slide = smooth(lin(T, cSlip, cSlip + 2.4)), gA = 0.6 * snap(lin(T, cSlip, cSlip + 0.3)) * (1 - smooth(lin(T, cL21, 208.5)));
     if (gA > 0.01) {
@@ -88,7 +99,6 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
       ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     }
     // the 4,000 runs: four waves of white hairlines (α 0.06), kinks on "shocks", retracting as their ends fly
-    const retract = smooth(lin(T, cM, cM + 0.9)), xr = 2040 - (2040 - TODAY) * retract;
     if (T >= c4k && retract < 1) {
       const PX = XS.map(xp);
       ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(244,244,240,0.06)';
@@ -107,15 +117,15 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
         ctx.stroke();
       }
     }
-    // the typical run: white, 4 px, dashed 12/8 from today; retracts with the runs
+    // the typical run: white (compute), 4 px, dashed 12/8 from today (simulation); retracts with the runs. The pen sits at
+    // today ×1 from the first frame.
     const xEnd = Math.min(pen, xr);
     if (T >= c27 - 0.25 && xEnd > TODAY && retract < 1) {
-      ctx.strokeStyle = INK_W; ctx.lineWidth = 4; ctx.setLineDash([12, 8]); ctx.lineDashOffset = 0; ctx.lineCap = 'butt'; ctx.beginPath();
-      ctx.moveTo(xp(TODAY), yp(1));
-      for (let x = 2027; x < xEnd; x += 1 / 24) ctx.lineTo(xp(x), yp(val(x)));
-      ctx.lineTo(xp(xEnd), yp(val(xEnd))); ctx.stroke(); ctx.setLineDash([]);
-      if (T < cM) { ctx.fillStyle = INK_W; ctx.beginPath(); ctx.arc(xp(xEnd), yp(val(xEnd)), 5, 0, 7); ctx.fill(); }   // the pen
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 8; ctx.lineCap = 'butt'; ctx.globalAlpha = 0.85; ctx.beginPath();          // keyline over the web
+      ctx.moveTo(xp(TODAY), yp(1)); for (let x = 2027; x < xEnd; x += 1 / 24) ctx.lineTo(xp(x), yp(val(x))); ctx.lineTo(xp(xEnd), yp(val(xEnd))); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.strokeStyle = INK_W; ctx.lineWidth = 4; ctx.setLineDash(DASH.simulated); ctx.lineDashOffset = 0; ctx.stroke(); ctx.setLineDash([]);
     }
+    if (T < cM) { ctx.fillStyle = INK_W; ctx.beginPath(); ctx.arc(xp(xEnd), yp(val(xEnd)), 5, 0, 7); ctx.fill(); }   // the pen
     // the grid: from "The simulation" each run's 2040 end flies home, staggered
     if (T >= cM) {
       const sx = xp(2040);
@@ -164,12 +174,12 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
             <Tag x={PL - 14} y={yp(v) + 7} t={'×' + v.toLocaleString('en-US')} size={19} c={STEEL} mono anchor="end" />
           </g>)}
           <Tag x={PL - 14} y={Y0 + 7} t="0" size={19} c={STEEL} mono anchor="end" />
-          <Tag x={PL - 14} y={PT - 48} t="AI computing power, × today" size={20} c={STEEL} mono />
+          <Tag x={PL - 14} y={PT - 48} t={`${CURVE.compute.y}, × today`} size={20} c={STEEL} mono />
           <line x1={PL} x2={PR} y1={Y0} y2={Y0} stroke={STEEL} strokeWidth={1.5} />
           {years.map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={Y0} y2={Y0 + 10} stroke={STEEL} />
             <Tag x={xp(y)} y={Y0 + 38} t={String(y)} size={19} c={y === 2040 && T > c2040 ? K.white : STEEL} mono anchor="middle" /></g>)}
           <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT} y2={Y0} stroke={STEEL} strokeOpacity={0.55} strokeWidth={1} />
-          <Tag x={xp(TODAY) - 8} y={PT - 12} t="today · Dec 2026" size={19} c={STEEL} mono anchor="end" />
+          <Tag x={xp(TODAY) - 8} y={PT - 12} t={TODAY_TAG} size={19} c={STEEL} mono anchor="end" />
         </g>
       </Svg>
       <AbsoluteFill>{canvas}</AbsoluteFill>
@@ -230,7 +240,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
       {morphStart && <GridTags T={T} dots={dots} c={gc} o={smooth(lin(T, cM + 0.6, cM + 1.2))} />}
     </AbsoluteFill>
     <GridAreas T={T} c={gc} />
-    <div style={{opacity: mo}}><Title t="The premise" sub="linear axes · machine work in ink" /></div>
+    <div style={{opacity: mo}}><Title t="The premise" sub="simulation · linear axes · machine work in ink" /></div>
     <div style={{opacity: morph}}><Title t="About four thousand runs" sub="one dot = one simulated future · brightness = AI computing power in 2040" /></div>
     <Caption t={cap} />
   </AbsoluteFill>;

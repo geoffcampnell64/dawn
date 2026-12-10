@@ -12,7 +12,7 @@
 // (e) "thirty-two of the top hundred": the front five rows hold, the rest dims; 19 named ticks + 13 more = 32.
 // (f) "twelve thousand and thirty-five thousand researcher-years": the ticked slates drain into a stack of researcher-year
 //     units (ember: human work), 12,000 solid (straight-line estimate) then to 35,000 (logarithmic fit), held into L69.
-// Times are seconds on the Part Three timeline (vo/P3/lines.json); frame 0 of this component = WALL_AT.
+// Times are seconds on the Part Three timeline (vo/P3/lines.json); frame 0 of this component = its `at` (default WALL_AT).
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, easeInOut} from '../lib/theme';
