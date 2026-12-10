@@ -72,7 +72,7 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
 // (so a re-recorded line that dropped a cue word fails loudly instead of drifting).
 const normW = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
 const cueW = (line: string, word: string, nth: number) => {
-  const ws = (P4_WORDS as Record<string, [string, number, number][]>)[line], st = P4_LINES.lines.find((l) => l.line === line)?.start;
+  const ws = (P4_WORDS as unknown as Record<string, [string, number, number][]>)[line], st = P4_LINES.lines.find((l) => l.line === line)?.start;
   if (!ws || st === undefined) throw new Error(`cue: no line ${line}`);
   const hits = ws.filter((w) => normW(w[0]) === normW(word));
   if (hits.length < nth) throw new Error(`cue: "${word}" #${nth} not in ${line}`);

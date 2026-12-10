@@ -82,7 +82,7 @@ const RSI2: Page = {src: 'paper/rsi_wp2026-04_p2.png', x: 800, y: 40, w: 1000, r
 export const BEAT_A12: Beat = {
   pages: [RSI1, RSI2], push: 0, origin: [960, 540], drift: [0, 0],
   cam: [at(0, onPage(RSI1, 912, 500, 1.25)), at(3.4, onPage(RSI1, 912, 500, 1.32)), at(6.0, onPage(RSI2, 900, 800, 1.75)),
-    at(7.7, onPage(RSI2, 910, 800, 1.85)), at(9.3, onPage(RSI2, 1010, 740, 2.2)), at(13.24, onPage(RSI2, 1120, 690, 2.35))],
+    at(7.7, onPage(RSI2, 910, 800, 1.85)), at(9.3, onPage(RSI2, 1010, 740, 2.2)), at(13.24, onPage(RSI2, 1080, 700, 2.2))],
   source: "Anthropic's capability index, the trend METR assessed · Jones et al., Anthropic Institute, 10 Dec 2026",
 };
 export const PaperA10: React.FC = () => <PaperPages beat={BEAT_A10} />;
