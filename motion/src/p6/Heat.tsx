@@ -1,4 +1,4 @@
-// P6-006 (L125, 44.4 -> 60.15): where humid heat passes what an adult body can cool by sweating. Kong et al. 2026 (Zenodo
+// P6-006 (L125, 45.13 -> 60.88): where humid heat passes what an adult body can cool by sweating. Kong et al. 2026 (Zenodo
 // 19898481): annual hours beyond the middle-aged limit, mean of 15 CMIP6 models, at 1.5 and 2.0 °C of global warming (the
 // published layers; no interpolation). World -> a push into India, Pakistan and Bangladesh only (each lit on its name); the layer
 // builds 1.5 -> 2.0 on "approaching the point". Alive: a slow push, and Delhi's season plays in an inset (the same paper's hourly
