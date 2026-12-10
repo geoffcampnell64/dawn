@@ -10,3 +10,6 @@ Do not touch v4 (must still verify: `cd ../v4/code && python verify.py`).
 - Coordinator (Geoff): headline misuse option = B (>=1M deaths or $10T bad; 10k-1M fell short; <10k not counted); A,C,D as sensitivity rows.
   Labour = option B. V5_RESULTS.md needs a "What changed v4 -> v5 and why" section and a COMPLETE film-line table (old wording, new wording, reason).
 - [x] params.py v5 blocks added (JUDGE_END, BUILD_RECENTRE, CARD_WAR_CONSEQUENCES, DIVIDEND_IN_TEST4, MORATORIUM_SAFETY, misuse magnitudes, SAI, LABOUR, SOLAR_FRAC, PACT_DIVIDEND_START)
+- Coordinator: suggested wording must follow film writing guide: sentences <=35 words; <=2 numbers/sentence; each number once; numbers as spoken words; no aphorisms; no "not X but Y"; end each line on a fact; minimal changes (only words the new number forces).
+- [x] model.py v5 edits done (hash per-run streams, horizon 2045, card wars, misuse sizes+war link, moratorium safety, SAI, dividend once)
+- [ ] calibrate_build.py running (scale for median Pact tau 2040Q4 = 2037.745)
