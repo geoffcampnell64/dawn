@@ -16,7 +16,8 @@ export const smooth = (x: number) => { x = clamp01(x); return x * x * (3 - 2 * x
 export const easeOut = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 // the token ease, cubic-bezier(0.22, 1, 0.36, 1), solved numerically
 export const tokenEase = (x: number) => {
-  x = clamp01(x); let lo = 0, hi = 1;
+  x = clamp01(x); if (x === 0 || x === 1) return x;
+  let lo = 0, hi = 1;
   const bx = (u: number) => 3 * u * (1 - u) * (1 - u) * 0.22 + 3 * u * u * (1 - u) * 0.36 + u * u * u;
   for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (bx(m) < x) lo = m; else hi = m; }
   const u = (lo + hi) / 2; return 3 * u * (1 - u) * (1 - u) * 1 + 3 * u * u * (1 - u) * 1 + u * u * u;

@@ -55,3 +55,12 @@ Each has `_full.png` (whole page), `_1080.png` (1920x1080 crop centred on the li
 | L46a (188.7-197.95) | NASA AV-6 Global Hawk landing, Wallops 2013: images-assets.nasa.gov/video/ARC-20130816-AAV3521-Drone-Returns-After-Studying-Atlantic-Storms (assets/broll/P2/P2A_nasa_globalhawk_AV6.mp4) -> motion/public/p2a/drone.mp4 | NASA, public domain | Stand-in for DVIDS uncrewed-vessel trials. |
 | Code shots | MINDS (Takeoff, Tested, Crowd, Rivals), approval log, racing SimGrid (WG4 NOACT gate 1 = 0.45175), lattice, TLS panel, alanine pair, code listing, Earth control net, swarm/sensor map (Natural Earth coastlines) | own | Illustrative ones are captioned so. |
 Not obtained (blocked): Minuteman III (IA DOD104670452, PD), Perdix (Commons, 576p), P-8/submarine, NIAID micrograph, USV demonstration (Commons 968332), empty chamber. All need Commons downloads (429 on this IP) or a valid DVIDS key.
+
+## P2A builder, resume pass (10 Dec 2026, appended)
+| Shot (Part s) | Source | Licence | Notes |
+|---|---|---|---|
+| L46a autonomy (188.7-194.0) | DoD "Perdix Swarm Demonstration", China Lake, 25 Oct 2016 (DVIDS 103983712), Commons file "DOD 103983712-1024x576-1769k.webm" (assets/broll/P2/P2A_commons_perdix_DOD103983712.webm), in 49.3 s, out 55.0 s: three F/A-18Fs releasing the swarm -> motion/public/p2a/perdix.mp4 | Public domain (US DoD) | Real autonomous-system test. **1024x576 source, upscaled** (below the 1080p rule; only copy reachable). DoD Directive 3000.09 (25 Jan 2023) cited in the caption only. |
+| L46b uncrewed (194.0-198.1) | NASA ARC-20130816-AAV3521 (AV-6 Global Hawk landing, Wallops), in 12.5 s -> motion/public/p2a/drone.mp4 | Public domain (NASA) | 1280x720 source, upscaled. |
+| L46c (198.1-204.433) | code (MINDS rivals) | own | No command-centre footage reachable. |
+| park / lab | re-graded (previous grades were truncated files): Pixabay 37359 in 0 s, Pixabay 76395 in 0 s | Pixabay CL | single ffmpeg pass (lanczos 1080p, deep-black curve, light grain). |
+Blocked this pass: DVIDS API key rejected ("not in a valid format"); DVIDS web pages load but the video host (d34w7g4gy10iej.cloudfront.net) is refused by the session proxy; upload.wikimedia.org still 429 (USV demonstration 968332, Minuteman III, chamber).

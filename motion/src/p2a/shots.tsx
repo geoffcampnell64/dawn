@@ -7,7 +7,7 @@ import {Tested} from './Tested';
 import {ApprovalLog, Lattice, Racing, Tls} from './Diagrams';
 import {Crowd, Holes, Mirror} from './Diagrams2';
 import {PaperLattice, PaperStatements} from './Papers';
-import {Control, Rivals, SwarmSea, Uncrewed} from './Fallbacks';
+import {Autonomy, Control, Rivals, SwarmSea, Uncrewed} from './Fallbacks';
 import {Caption, Clip} from './kit';
 
 // real footage, graded with tools/gen/finish_clip.py into public/p2a (sources: docs/sources_P2.md)
@@ -38,6 +38,7 @@ export const SHOTS: Shot[] = [
   {id: 'P2-019a holes', a: 164.55, b: 171.95, C: Holes},
   {id: 'P2-019b swarm+sea', a: 171.95, b: 179.95, C: SwarmSea},
   {id: 'P2-020 crowd', a: 179.95, b: 188.7, C: Crowd},
-  {id: 'L46a uncrewed', a: 188.7, b: 197.95, C: Uncrewed},
-  {id: 'L46c command', a: 197.95, b: 204.433, C: Rivals},
+  {id: 'L46a perdix', a: 188.7, b: 194.0, C: Autonomy},
+  {id: 'L46b uncrewed', a: 194.0, b: 198.1, C: Uncrewed},
+  {id: 'L46c rivals', a: 198.1, b: 204.433, C: Rivals},
 ];

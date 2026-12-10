@@ -114,7 +114,7 @@ export const Crowd: React.FC<{at: number}> = ({at}) => {
   const mind = useMemo(() => buildMind(5555, 1100, 2200, 20, true), []);
   const people = useMemo(() => { const r = rng(808), a: number[][] = []; while (a.length < 520) { const x = 90 + r() * (W - 180), y = 460 + Math.pow(r(), 0.8) * 470; if (Math.hypot(x - 1350, y - 820) > 90) a.push([x, y, r()]); }
     for (let i = 0; i < 6; i++) a.push([1350 + Math.cos(i) * 42, 820 + Math.sin(i * 1.7) * 30, 2]); return a; }, []);
-  const MX = W / 2, MY = 220;
+  const MX = W / 2, MY = 300;
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     const ep = Math.floor(t / 0.8);
@@ -127,7 +127,7 @@ export const Crowd: React.FC<{at: number}> = ({at}) => {
       ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + (x - sx) * k, sy + (y - sy) * k); ctx.stroke();
     });
     ctx.globalAlpha = 1;
-    drawMind(ctx, mind, t - at + 4, MX, MY, 330);
+    drawMind(ctx, mind, t - at + 4, MX, MY, 280);
     // the planning relay to the small group
     if (t >= 183.63) {
       const pts = [[MX + 80, MY + 90], [MX + 260, MY + 260], [1180, 560], [1290, 700], [1350, 800]];

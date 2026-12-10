@@ -46,3 +46,4 @@ p3a/clips/cells_cardiomyocytes.mp4 (from P3A-015_17794.mp4) | Pixabay video 1779
 p3a/fridge.jpg | UCL London Centre for Nanotechnology, dilution refrigerator (via assets/broll/P3/013) | CC BY 2.0 | see docs/sources_P3.md
 p3a brain points | MNI ICBM152 2009a nonlinear symmetric template, McConnell Brain Imaging Centre (Fonov et al. 2011), via nilearn | free use with acknowledgement
 p3a perovskite | Materials Project mp-5229 (SrTiO3) | CC BY 4.0 | https://materialsproject.org
+P2/P2A_commons_perdix_DOD103983712.webm | US Department of Defense (SCO / NAVAIR), "Perdix Swarm Demonstration", China Lake, 25 Oct 2016, DVIDS 103983712 via Wikimedia Commons | Public domain (US gov) | https://commons.wikimedia.org/wiki/File:DOD_103983712-1024x576-1769k.webm | 1024x576 211s

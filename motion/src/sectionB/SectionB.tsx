@@ -12,6 +12,7 @@ import {Corridor} from './Corridor';
 import {Labs} from './Labs';
 import {Crowd} from './Crowd';
 import {cue} from './kit';
+import {CubesB8} from '../sectionA/CubesB8';   // B8-B9: the cube world, continued from A03-cubezone
 
 export const B_START = lineStart('L19');
 export const B_END = lineStart('L29');                  // Section C starts on L29
@@ -24,7 +25,7 @@ export const B_SHOTS: [string, number, React.FC<{t0: number}> | null][] = [
   ['B4-B5 runs', lineStart('L21'), SimRuns],
   ['B6 corridor', lineStart('L23'), Corridor],
   ['B7 labs', cue('L23', 'For'), Labs],
-  ['B8-B9 cubes', lineStart('L25'), null],
+  ['B8-B9 cubes', lineStart('L25'), CubesB8],
   ['B10-B11 crowd', lineStart('L27'), Crowd],
 ];
 const fr = (t: number) => Math.round((t - B_START) * FPS);

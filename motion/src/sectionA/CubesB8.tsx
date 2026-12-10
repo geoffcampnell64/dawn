@@ -56,7 +56,8 @@ const rate = (T: number) => 0.0075 + (R1 - 0.0075) * smooth(lin(T, 3.9, 6.2)) + 
 const LND = (() => { const out = [Math.log(dRule(A_CUT))]; for (let f = 1; f <= B8_FRAMES + 1; f++) out.push(out[f - 1] + rate((f - 0.5) / FPS) / FPS); return out; })();
 export const dAt = (T: number) => { const f = T * FPS, a = Math.max(0, Math.min(LND.length - 2, Math.floor(f))); return Math.exp(LND[a] + (LND[a + 1] - LND[a]) * (f - a)); };
 const sideOf = (v: number) => (v < 1 ? Math.cbrt(v) : blockExtent(Math.ceil(v)).map((c) => c * PITCH_CELL - 0.05));
-const ctr = (sx: number, sy: number, sz: number) => new THREE.Vector3((Math.min(-2.325, GLASS_ANCHOR.x - sx) + 1.05) / 2, Math.max(2.1, sy) / 2, (Math.min(-1.05, GLASS_ANCHOR.z - sz) + 1.05) / 2);
+// frame centre: the middle of humans + glass, aimed a little low so the block sits high and the human speck clears the captions
+const ctr = (sx: number, sy: number, sz: number) => new THREE.Vector3((Math.min(-2.325, GLASS_ANCHOR.x - sx) + 1.05) / 2, Math.max(2.1, sy) * 0.33, (Math.min(-1.05, GLASS_ANCHOR.z - sz) + 1.05) / 2);
 const C0 = (() => { const e = machine(2027) ** (1 / 3); return ctr(e, e, e); })();
 export const targetAt = (T: number) => {
   const v = glassV(T), s = sideOf(v), cap = 0.4 * dAt(T);
@@ -73,6 +74,10 @@ export const CubesB8: React.FC = () => {
   const frame = useCurrentFrame(), T = frame / FPS;
   const world = useMemo<World>(buildWorld, []);
   const gb = useMemo(() => buildGlassBlock(world), [world]);
+  const outline = useMemo(() => {                                                // the block's own outline, once single cells blur together
+    const o = new THREE.LineSegments(new THREE.EdgesGeometry(world.unitBox), new THREE.LineBasicMaterial({color: COL.glassEdge, transparent: true, opacity: 0, depthWrite: false}));
+    o.renderOrder = 7; o.frustumCulled = false; world.scene.add(o); return o;
+  }, [world]);
   const mindA = useMemo(() => buildMind(2027, 60, 150, 120, true), []);          // the speck's network, continued from A
   const mindB = useMemo(() => buildMind(2040, 900, 2400, 60, true), []);         // one network moving across the whole block
   const off = useMemo(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }, []);
@@ -85,25 +90,25 @@ export const CubesB8: React.FC = () => {
   const P = (x: number, y: number, z: number) => project(cam, new THREE.Vector3(x, y, z));
   const split = smooth(lin(T, SPLIT_A, SPLIT_B));                                  // 0: one glass cube, 1: trillion-hour cells
   const n = Math.floor(v);
-  const faceOp = 0.12 / Math.pow(1 + v / 400, 0.42), edgeOp = Math.max(0.1, 0.9 / Math.pow(1 + v / 150, 0.36));
+  const faceOp = 0.12 / Math.pow(1 + v / 400, 0.7), edgeOp = Math.max(0.012, 0.9 / Math.pow(1 + v / 150, 0.62));
   const humanHull = [boxCorners(IVORY_X - 0.5, IVORY_X + 0.5, 0, 1.911, 0.025, 1.025), boxCorners(-1.025, 1.025, 0, 2.05, -1.025, 1.025)]
     .map((b) => hull(b.map((p) => project(cam, p))));
 
   useLayoutEffect(() => {
     setHumans(world, HUMANS_END);
     const gMat = world.glass.material as THREE.MeshBasicMaterial, eMat = world.glassEdges.material as THREE.LineBasicMaterial;
-    if (split < 1 && T < SPLIT_B) {                                               // the single glass cube (edge = cube root of its volume)
-      gb.faces.visible = gb.edges.visible = false;
+    if (split < 1) {                                                              // the single glass cube (edge = cube root of its volume)
+      if (split > 0) setGlassBlock(world, gb, Math.floor(v), faceOp * split, edgeOp * split);   // cross-dissolving into the cells
+      else gb.faces.visible = gb.edges.visible = false;
       setGlass(world, Math.cbrt(v)); gMat.opacity = 0.12 * (1 - split); eMat.opacity = 0.9 * (1 - split);
-      world.renderer.render(world.scene, world.camera);
-      if (split > 0) {                                                            // cross-dissolve into the cells (same volume)
-        world.renderer.autoClear = false; setGlassBlock(world, gb, v, faceOp * split, edgeOp * split);
-        world.humanVisible?.(false); world.renderer.render(world.scene, world.camera); world.humanVisible?.(true); world.renderer.autoClear = true;
-      }
-    } else {
-      setGlassBlock(world, gb, v, faceOp, edgeOp);
-      world.renderer.render(world.scene, world.camera);
+    } else setGlassBlock(world, gb, v, faceOp, edgeOp);
+    {
+      const [ni, nj, nk] = blockExtent(Math.max(1, Math.floor(v)));
+      const x1 = GLASS_ANCHOR.x, z1 = GLASS_ANCHOR.z, x0 = x1 - ni * PITCH_CELL + 0.05, z0 = z1 - nk * PITCH_CELL + 0.05;
+      outline.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); outline.scale.set(x1 - x0, nj * PITCH_CELL - 0.05, z1 - z0);
+      (outline.material as THREE.LineBasicMaterial).opacity = 0.8 * lin(v, 150, 1500); outline.visible = v > 150;
     }
+    world.renderer.render(world.scene, world.camera);
     // ---- the ink: the speck's network in the single cube / near cells, one network across the whole block ----
     const ctx = ink.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
     const clipTo = (c: CanvasRenderingContext2D, pts: [number, number][]) => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.clip(); };
@@ -118,7 +123,7 @@ export const CubesB8: React.FC = () => {
         const [x, y, z] = cellOrigin(GLASS_CELLS[q * 3], GLASS_CELLS[q * 3 + 1], GLASS_CELLS[q * 3 + 2]);
         const hl = hull(boxCorners(x - 0.5, x + 0.5, y, y + 1, z - 0.5, z + 0.5).map((p) => project(cam, p))), c = project(cam, new THREE.Vector3(x, y + 0.5, z));
         const R = Math.max(...hl.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1])));
-        const a = split * lin(R, 14, 30);
+        const a = split * lin(R, 16, 34) * (1 - lin(v, 400, 3000));
         if (a <= 0) continue;
         ctx.save(); clipTo(ctx, hl); ctx.globalAlpha = a; drawMind(ctx, mindA, sA + qi * 2.37, c[0], c[1], R * 1.05); ctx.restore();
       }
@@ -129,14 +134,15 @@ export const CubesB8: React.FC = () => {
         const hl = hull(boxCorners(x0, x1, 0, y1, z0, z1).map((p) => project(cam, p))), c = project(cam, new THREE.Vector3((x0 + x1) / 2, y1 / 2, (z0 + z1) / 2));
         const R = Math.max(...hl.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1])));
         const o = off.getContext('2d')!; o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
-        o.save(); clipTo(o, hl); drawMind(o, mindB, T + 4, c[0], c[1], R * 0.95); o.restore();
+        const cx = Math.min(1560, Math.max(360, c[0])), cy = Math.min(820, Math.max(260, c[1]));      // one readable network, never bigger than the frame
+        o.save(); clipTo(o, hl); drawMind(o, mindB, T + 4, cx, cy, Math.min(R * 0.95, 430)); o.restore();
         ctx.save(); ctx.globalAlpha = bigA; ctx.drawImage(off, 0, 0); ctx.restore();
       }
     }
     ctx.save(); ctx.globalCompositeOperation = 'destination-out';                  // the human cubes stand in front of the glass
     for (const h of humanHull) { ctx.beginPath(); h.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fill(); }
     ctx.restore();
-  }, [frame, world, gb, mindA, mindB, off]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [frame, world, gb, outline, mindA, mindB, off]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- overlay geometry ----
   const e1 = Math.cbrt(v), gc = project(cam, glassCentre(Math.max(e1, 0.02)));
@@ -144,13 +150,16 @@ export const CubesB8: React.FC = () => {
   const passOp = fade(T, T_PASS - 0.25, T_RUN1 + 0.2);                             // the comparison: glass hull vs the ivory column
   const ivHull = hull(boxCorners(IVORY_X - 0.5, IVORY_X + 0.5, 0, 2.011, 0.025, 1.025).map((p) => project(cam, p)));
   const glHull = hull(glassCorners(e1).map((p) => project(cam, p)));
-  const humanTop = P(0, 2.05, 0), humanFoot = P(0.525, 0, 1.025);
+  const humanFoot = P(0.525, 0, 1.025);
   const skyRef = (1 - 0.6 * lin(T, 0, 0.8)) * (1 - lin(T, T_RUN1, T_RUN1 + 1.0));  // A's sky at 40% as the reference, then gone
-  const colOp = fade(T, 0.3, 1e9, 0.5);
+  const colOp = fade(T, 0.5, 1e9, 0.5);
   const big = T < T_RUN1 ? fmt(v) : T < T_RUN2 + 0.2 && Math.abs(v - machine(2030)) < 0.6 ? '≈ 120' : fmt(T >= T_108 ? 108000 : v);
   const unitTxt = T < T_RUN1 ? 'trillion h a year' : 'cubes = trillion h a year';
   const scrim = lin(T, T_RUN2, T_RUN2 + 0.8);
-  const RX = 1820;
+  const RX = 1800;
+  const yearShown = Math.floor(year) + smooth(lin(year - Math.floor(year), 0.8, 1));   // digits roll in the last tenth of each year
+  const passX = (P(IVORY_X, 0, 1.025)[0] + project(cam, new THREE.Vector3(GLASS_ANCHOR.x - e1 / 2, 0, GLASS_ANCHOR.z))[0]) / 2;
+  const passY = Math.max(P(IVORY_X + 0.5, 0, 1.025)[1], P(GLASS_ANCHOR.x, 0, GLASS_ANCHOR.z)[1]) + 64;
   const captions: [number, number, string[]][] = [
     [-1, T_PASS - 0.3, ['Machine work in human-equivalent hours · this film\'s simulation']],
     [T_PASS - 0.3, T_RUN1 + 0.6, ['Glass: machine thinking work, simulation (log-interpolated between years).',
@@ -177,12 +186,12 @@ export const CubesB8: React.FC = () => {
           strokeDasharray={`${perimeter(glHull) * lin(T, T_PASS - 0.25, T_PASS + 0.35)} 9999`} />
       </>}
       {/* the human cubes, a speck at the block's foot: a leader to their label */}
-      {fade(T, K.all - 0.2) > 0 && <path d={`M${humanFoot[0] + 6},${humanFoot[1] + 6} L${humanFoot[0] + 46},${humanFoot[1] + 46}`} stroke={COL.ember} strokeWidth={1.5}
+      {fade(T, K.all - 0.2) > 0 && <path d={`M${humanFoot[0] - 30},${humanFoot[1] + 8} L${humanFoot[0] - 60},${humanFoot[1] + 34}`} stroke={COL.ember} strokeWidth={1.5}
         opacity={0.85 * fade(T, K.all - 0.2)} />}
     </svg>
     {/* a soft dark field behind the right-hand readout while the glass overflows the frame */}
     <div style={{position: 'absolute', right: 0, top: 0, width: 760, height: H, opacity: scrim,
-      background: 'linear-gradient(90deg, rgba(11,13,18,0) 0%, rgba(11,13,18,0.55) 38%, rgba(11,13,18,0.7) 100%)'}} />
+      background: 'linear-gradient(90deg, rgba(11,13,18,0) 0%, rgba(11,13,18,0.62) 30%, rgba(11,13,18,0.78) 100%)'}} />
 
     {/* ---- A's sky, held as the reference, then cleared ---- */}
     {skyRef > 0 && <>
@@ -194,7 +203,7 @@ export const CubesB8: React.FC = () => {
         <Type x={246} base={96 + 40 * i} size={30} color={COL.paper} op={skyRef}>{r[1]}</Type>
         <Type x={408} base={96 + 40 * i} size={30} color={i === 2 ? COL.ember : COL.paper} op={(i < 2 ? 0.45 : 1) * skyRef}>{r[2]}</Type>
       </React.Fragment>)}
-      <Type x={560} base={118} size={40} color={COL.steel} op={0.4 * skyRef}>{'3.6 billion workers  ×  41 hours a week  ×  52 weeks'}</Type>
+      <Type x={560} base={118} size={40} color={COL.steel} op={0.4 * skyRef * (1 - lin(T, 0, 0.5))}>{'3.6 billion workers  ×  41 hours a week  ×  52 weeks'}</Type>
       <Type x={560} base={196} size={56} color={COL.paper} op={skyRef}>≈ 7.7 trillion hours of work a year</Type>
       <Type x={560} base={262} size={36} color={COL.steel} op={skyRef}>
         {'= '}<span style={{color: COL.ivory}}>1.9 thinking</span>{' + '}<span style={{color: COL.ember}}>5.8 physical</span>
@@ -203,14 +212,14 @@ export const CubesB8: React.FC = () => {
     {/* A's speck label, carried over the cut, then handed to the readout */}
     <Type x={gc[0] - 40} base={gc[1] + 104} size={30} color={COL.glassEdge} op={1 - lin(T, 0.6, 1.2)}>machine thinking work · 2027 · simulation</Type>
 
-    {/* ---- the readout, right-aligned (one column; numbers land on their words) ---- */}
-    <Type x={RX} base={T < T_RUN1 + 1 ? 470 : 380} size={56} color={COL.paper} op={colOp} align="right"><Odo v={year} mask="####" /></Type>
-    <Type x={RX} base={T < T_RUN1 + 1 ? 512 : 422} size={28} color={COL.glassEdge} op={0.85 * colOp} align="right">machine thinking work · simulation</Type>
-    <Type x={RX} base={T < T_RUN1 + 1 ? 600 : 530} size={72} color={COL.glassEdge} op={colOp} align="right">{big}</Type>
-    <Type x={RX} base={T < T_RUN1 + 1 ? 644 : 574} size={28} color={COL.steel} op={colOp} align="right">{unitTxt}</Type>
-    <Type x={RX} base={700} size={30} color={COL.paper} op={fade(T, T_PASS - 0.1, T_RUN1 + 0.3)} p={wipe(T, T_PASS - 0.05, 0.5)} align="right">passes human thinking work</Type>
-    <Type x={RX} base={742} size={30} color={COL.paper} op={fade(T, T_PASS - 0.1, T_RUN1 + 0.3)} p={wipe(T, T_PASS + 0.15, 0.5)} align="right">
-      <span style={{color: COL.ivory}}>1.9</span> · late 2028</Type>
+    {/* ---- the readout, top right in the sky (A's first sum line has cleared from there) ---- */}
+    <Type x={RX} base={64} size={44} color={COL.paper} op={colOp} align="right"><Odo v={yearShown} mask="####" /></Type>
+    <Type x={RX - 4 * 0.6 * 44 - 28} base={64} size={28} color={COL.glassEdge} op={0.85 * colOp} align="right">machine thinking work · simulation</Type>
+    <Type x={RX} base={130} size={60} color={COL.glassEdge} op={colOp} align="right">{big}</Type>
+    <Type x={RX - big.length * 36 - 24} base={130} size={28} color={COL.steel} op={colOp} align="right">{unitTxt}</Type>
+    {/* the pass, labelled under the glass and the ivory column */}
+    <Type x={passX} base={passY} size={30} color={COL.paper} op={fade(T, T_PASS - 0.1, T_RUN1 + 0.3)} p={wipe(T, T_PASS - 0.05, 0.5)} align="center">passes human thinking work</Type>
+    <Type x={passX} base={passY + 38} size={28} color={COL.steel} op={fade(T, T_PASS - 0.1, T_RUN1 + 0.3)} p={wipe(T, T_PASS + 0.15, 0.5)} align="center">late 2028 · simulation</Type>
     <Type x={RX} base={650} size={34} color={COL.paper} op={fade(T, K.n12)} p={wipe(T, K.n12, 0.5)} align="right">≈ 11,800 × all human work</Type>
     <Type x={RX} base={740} size={30} color={COL.paper} op={fade(T, K.n48)} p={wipe(T, K.n48, 0.5)} align="right">people needed:</Type>
     <Type x={RX} base={782} size={34} color={COL.ember} op={fade(T, K.n48)} p={wipe(T, K.n48 + 0.25, 0.5)} align="right">48 trillion full-time</Type>
@@ -218,12 +227,10 @@ export const CubesB8: React.FC = () => {
     <Type x={RX} base={884} size={30} color={COL.paper} op={fade(T, K.n5)} p={wipe(T, K.n5, 0.5)} align="right">{'> 5,000 per person alive'}</Type>
     <Type x={RX} base={918} size={28} color={COL.steel} op={fade(T, K.n5)} p={wipe(T, K.n5 + 0.2, 0.5)} align="right">2040 · simulation</Type>
     {/* the human block, labelled once it is a speck */}
-    <Type x={humanFoot[0] + 52} base={humanFoot[1] + 74} size={28} color={COL.ember} op={0.95 * fade(T, K.all - 0.2)} p={wipe(T, K.all - 0.1, 0.5)}>all human work · 7.7</Type>
+    <Type x={humanFoot[0] - 68} base={humanFoot[1] + 46} size={28} color={COL.ember} align="right" op={0.95 * fade(T, K.all - 0.2)} p={wipe(T, K.all - 0.1, 0.5)}>all human work · 7.7</Type>
 
     {/* ---- the key and the captions (bottom) ---- */}
     <Type x={W - 120 - KEY_TEXT.length * 16.8} base={1046} size={28} color={COL.steel} op={0.85}>{KEY_TEXT}</Type>
     {captions.map(([a, b, l], i) => { const op = a < 0 ? 1 - lin(T, b, b + 0.35) : fade(T, a, b); return op > 0 ? <Caption key={i} lines={l} op={op} /> : null; })}
-    {/* keeps humanTop referenced for future leaders */}
-    {humanTop[0] < -1e9 && null}
   </AbsoluteFill>;
 };

@@ -87,19 +87,30 @@ export const SwarmSea: React.FC<{at: number}> = ({at}) => {
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
-// L46a (188.7 -> 197.95) "Militaries now have to decide whether a machine may choose for itself to kill. A war that sends no
-// soldiers home dead…" (Planned: DVIDS uncrewed-vessel trials; blocked.) Real footage of an uncrewed aircraft coming in to
-// land with nobody on board: NASA's AV-6 Global Hawk (an ex-US Air Force type) at Wallops, 2013, public domain.
+// L46a (188.7 -> 194.0) "Militaries now have to decide whether a machine may choose for itself to kill." An autonomous
+// system test, real DoD footage (DVIDS 103983712 via Commons, public domain): three F/A-18Fs release the Perdix micro-drone
+// swarm over China Lake, 25 Oct 2016 (the swarm then flew its missions with no pilot steering any one drone). The source
+// is 1024x576, the only copy reachable (DVIDS host blocked); upscaled. The directive is a caption only (no page on screen).
+export const Autonomy: React.FC<{at: number}> = ({at}) => {
+  const t = at + useCurrentFrame() / FPS;
+  return <AbsoluteFill>
+    <Clip src="p2a/perdix.mp4" push={0.04} origin="50% 50%" />
+    <Caption shade o={u01(t, 189.3, 189.8)} t="US DoD Directive 3000.09 (2023): autonomous weapon systems must allow 'appropriate levels of human judgment over the use of force' · footage: Perdix autonomous drone swarm test, China Lake, 2016 (US DoD)" />
+  </AbsoluteFill>;
+};
+
+// L46b (194.0 -> 198.1) "A war that sends no soldiers home dead is far easier to start": an aircraft with nobody on board
+// comes in to land. NASA's AV-6 Global Hawk (a Northrop Grumman/US Air Force type), Wallops, 2013, public domain (720p source).
 export const Uncrewed: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   return <AbsoluteFill>
-    <Clip src="p2a/drone.mp4" push={0.05} origin="50% 45%" />
-    <Caption shade o={u01(t, 189.2, 189.7)} t="US DoD Directive 3000.09 (2023): autonomous weapon systems must allow 'appropriate levels of human judgment over the use of force' · footage: NASA Global Hawk, an uncrewed aircraft, Wallops 2013" />
+    <Clip src="p2a/drone.mp4" push={0.04} origin="50% 55%" />
+    <Caption shade o={u01(t, 194.3, 194.8)} t="An uncrewed Global Hawk lands with no one aboard · NASA, Wallops, 2013" />
   </AbsoluteFill>;
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
-// L46b (197.95 -> 204.433) "…and once a rival hands that choice to a superintelligence, no country can afford to keep it in
+// L46c (198.1 -> 204.433) "…and once a rival hands that choice to a superintelligence, no country can afford to keep it in
 // human hands." Two rival sides, each with its choice held by people (an ember cluster wired to its forces). On "a rival
 // hands that choice to a superintelligence" the left side's ember link snaps to a machine mind (DRIFT relay); on "no country
 // can afford" the right side follows. Held, ends on a still beat for the cut into L47.
