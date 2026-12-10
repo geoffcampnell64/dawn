@@ -22,7 +22,7 @@ const TODAY: Item[] = [
 ];
 const GLASS: Item = {k: 'mach', x: 2.95 + 5 * P + 1 + 0.9, z: 0, s: 0.0876, h: 1};
 // 2040: people 9.19 (9 cubes + 0.19) in front of the machines' 60 x 30 x 60 block (108,000 cubes)
-const PEOPLE40: Item[] = Array.from({length: 10}, (_, i) => ({k: (i < 2 ? 'think' : 'phys') as Kind, x: -30 + i * 1.15, z: 34, s: 1, h: i === 9 ? 0.19 : 1}));
+const PEOPLE40: Item[] = Array.from({length: 10}, (_, i) => ({k: (i < 2 ? 'think' : 'phys') as Kind, x: -44 + i * 1.15, z: 42, s: 1, h: i === 9 ? 0.19 : 1}));
 const BLOCK = {w: 60, h: 30, d: 60};
 
 type Pal = {think: string; phys: string; mach: string};
@@ -102,7 +102,7 @@ const machStar = (scene: THREE.Scene, it: Item, c: string, spr: THREE.Texture, s
 // ---------- the six directions ----------
 const S1: Style = {
   n: 1, name: 'POSTER', line: 'graphic flat isometric · three flat tones a colour · flat cast shadows', glow: 0, glowR: 0,
-  pal: {think: '#FFC53D', phys: '#FF4D12', mach: '#8A5CFF'}, bg: '#000', ink: '#FFFFFF', azim: -28, elev: 30, ortho: true,
+  pal: {think: '#FFC53D', phys: '#FF4D12', mach: '#8A5CFF'}, bg: '#000', ink: '#FFFFFF', azim: -18, elev: 30, ortho: true,
   build(scene, items) {
     const d = new THREE.Vector3(0.35, 1, 0.9).normalize();
     for (const it of items) {
@@ -262,7 +262,7 @@ const makeCam = (st: Style, pts: THREE.Vector3[], rect: Rect, cw: number, ch: nu
 };
 
 // ---------- layout ----------
-const MAIN: Rect = [110, 330, 1700, 360];
+const MAIN: Rect = [110, 400, 1620, 320];
 const INS = {x: 1268, y: 712, w: 592, h: 333};
 type Labels = {think: number[]; phys: number[]; glass: number[]; people: number[]};
 
@@ -301,7 +301,7 @@ export const ArtCube: React.FC<{v: number}> = ({v}) => {
     r.render(sc2, icam);
     out.save(); out.beginPath(); out.rect(INS.x, INS.y, INS.w, INS.h); out.clip(); out.fillStyle = '#000'; out.fillRect(INS.x, INS.y, INS.w, INS.h);
     out.imageSmoothingEnabled = !st.pixelInset; draw(r.domElement, INS.x, INS.y, INS.w, INS.h); out.restore(); out.imageSmoothingEnabled = true;
-    const pp = toPx(icam, new THREE.Vector3(-30 + 5.5, 0.5, 34.5), INS.w, INS.h);
+    const pp = toPx(icam, new THREE.Vector3(-44 + 5.5, 0.5, 42.5), INS.w, INS.h);
     r.dispose();
     setLab({think, phys, glass, people: [INS.x + pp[0], INS.y + pp[1]]});
   }, [st]);
@@ -331,8 +331,8 @@ export const ArtCube: React.FC<{v: number}> = ({v}) => {
       </svg>
       <T x={lab.think[0]} y={lab.think[1] - 104} s={30} c={st.pal.think} a="center">thinking 1.9</T>
       <T x={lab.phys[0]} y={lab.phys[1] - 104} s={30} c={st.pal.phys} a="center">physical 5.8</T>
-      <T x={Math.min(lab.glass[0], 1840)} y={lab.glass[1] - 186} s={30} c={st.pal.mach} a="right">machines arrive</T>
-      <T x={Math.min(lab.glass[0], 1840)} y={lab.glass[1] - 150} s={30} c={st.pal.mach} a="right">2027 · simulation</T>
+      <T x={Math.min(lab.glass[0] + 34, 1850)} y={lab.glass[1] - 186} s={30} c={st.pal.mach} a="right">machines arrive</T>
+      <T x={Math.min(lab.glass[0] + 34, 1850)} y={lab.glass[1] - 150} s={30} c={st.pal.mach} a="right">2027 · simulation</T>
       <T x={INS.x + 24} y={INS.y + 20} s={40} w={500}>2040</T>
       <T x={INS.x + 128} y={INS.y + 30} s={24} c={st.pal.mach}>machines ≈ 108,000 cubes</T>
       <T x={INS.x + 24} y={INS.y + INS.h - 40} s={24} c={st.pal.phys}>people ≈ 9  ·  simulation</T>
