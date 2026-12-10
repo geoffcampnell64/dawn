@@ -50,7 +50,7 @@ export const KB = {
 const KBb = KB;
 export const V_PASS = CN.today.thinkData;                     // human thinking work today (ILO 2026, 1.911): the data's crossing
 // 2028.79: "late 2028" in the simulation; held below .8 so the big date never freezes mid-roll (its digits roll in .8-1)
-export const Y_PASS = Math.min(machineYear(V_PASS), Math.floor(machineYear(V_PASS)) + 0.78);
+export const Y_PASS = Math.min(machineYear(V_PASS), Math.floor(machineYear(V_PASS)) + 0.795);
 export const T_PASS = KBb.y2028 - 0.05;
 export const T_LEAP0 = KBb.by2, T_LEAP1 = KBb.n000 - 0.1;     // 2030 -> 2040
 export const yearB = (u: number) => {
@@ -73,8 +73,8 @@ const corr = (v: number) => {
 };
 export const shownMachine = (v: number) => Math.min(CN.y2040.cubes, v * Math.exp(corr(v)));
 export const machB = (u: number) => {                                                     // cubes shown (1 cube = 1 trillion h)
-  const y = yearB(u);
-  return shownMachine(y >= Y_PASS - 1e-9 && u < KBb.by ? V_PASS : machine(y));            // the pass hold: exactly people's thinking
+  const v = machine(yearB(u));
+  return shownMachine(u >= T_PASS ? Math.max(v, V_PASS) : v);                             // from the pass on: at least people's thinking
 };
 
 const A_END = poseA(CUT);
