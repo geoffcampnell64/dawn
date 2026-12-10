@@ -51,7 +51,7 @@ export const City: React.FC<{at: number}> = ({at}) => {
     <Label t="heat at the scale of a neighbourhood" o={fade(s, C.nb - 0.3, C.nb + 0.3) * (1 - fade(s, C.farm, C.farm + 0.4))} size={34} y={140} />
     <Label t="cooling centres · illustrative" o={fade(s, C.cool, C.cool + 0.5) * (1 - fade(s, C.farm, C.farm + 0.4))} size={26} y={100} />
     <Label t="farmland: seasonal forecasts, months ahead" o={fade(s, C.months - 0.3, C.months + 0.3)} size={34} y={120} />
-    <Caption t="NASA/JPL ECOSTRESS land-surface temperature, Delhi and the towns to its north-west, 5 May 2022, 11:46 pm (15-35 °C): real heat islands; squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
+    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15-35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 
@@ -61,7 +61,7 @@ export const Coast: React.FC<{at: number}> = ({at}) => {
   const m = cue('L127', 'measured');
   return <AbsoluteFill><Clip src="p6/coast.mp4" push={0.04} /><Shade />
     <Label t="coastal waters, where alkaline minerals would be added" o={fade(s, m, m + 0.6)} size={30} y={110} />
-    <Caption t="A fishing boat casting its net in coastal water (Pixabay 182082) · alkalinity additions: this film's scenario, after NASEM 2022, A Research Strategy for Ocean CO₂ Removal" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Caption t="A fishing boat casting its net (Pixabay 182082) · alkalinity additions: this film's scenario, after NASEM 2022 (ocean CO₂ removal)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };
 
 // ---------- P6-012 L127 forestry crews thinning the forest ----------
