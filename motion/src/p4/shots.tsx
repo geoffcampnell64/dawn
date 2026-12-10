@@ -2,7 +2,7 @@
 import React from 'react';
 import lines from '../../../vo/P4/lines.json';
 import {PartCard, CARD_END, NEXT_IN} from './PartCard';
-import {Units} from './Units';
+import {Power} from './Power';
 import {Clip, Label, Push, Source, Still25} from './kit';
 import {Forecast, Route, Supergrid} from './Grid';
 import {Chips, Reversible} from './Compute';
@@ -18,8 +18,8 @@ export const SHOTS: Shot[] = [
   {id: '001', at: 0, end: CARD_END, el: () => <PartCard />},          // exit: cool-down + micro-descent (cardout/CardExit), on top of 002
   // L91 "Through the 2030s, the limit on AI is electricity, because chips can be built faster than the power plants to run them."
   {id: '002', at: NEXT_IN, end: 12.96, el: () => <><Clip src="p4/lines_plants.mp4" push={0.05} /><Source t="Transmission lines and a power station at sunset · Pixabay video 2151 (FindingFootage), slowed" /></>},
-  // "Today the world's data centres ... About a quarter of it goes to AI." (one continuous unit chart)
-  {id: '003', at: 12.96, end: 37.87, el: () => <Units />},
+  // "Today the world's data centres ... About a quarter of it goes to AI." (real power stations on the night map, then a linear TW column)
+  {id: '003', at: 12.96, end: 37.87, el: () => <Power />},
   // L93 "The early build-out is dirty. The fastest way to power a data centre today is to burn natural gas in turbines beside it ..."
   {id: '004', at: 37.87, end: 49.01, el: () => <><Still25 img="p4/gas_campus.jpg" push={0.08} drift={[0.016, 0.004]} />
     <Label at={43.22} t="natural gas turbines beside a data centre" sub="as at xAI's Colossus (Memphis) and the Stargate campus (Abilene, Texas)" until={48.9} />

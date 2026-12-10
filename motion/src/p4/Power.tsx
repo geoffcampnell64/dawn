@@ -28,8 +28,8 @@ const COOL = '#3FA7C9', COOL_G = '#8FE3FF', RING = '#E6ECF2';
 // every cue of the shot in one table (Part seconds)
 const CUE = {
   dc: cue('L91', 'data'), draw: cue('L91', 'draw'), tenth: cue('L91', 'tenth'), pct: cue('L91', 'between'), humanity: cue('L91', 'humanity'),
-  tw: cue('L91', 'terawatt', 1), output: cue('L91', 'output'), thousand: cue('L91', 'thousand'), stations: cueEnd('L91', 'stations.'),
-  by: cue('L91', 'by'), sim: cue('L91', 'simulation,'), seventeen: cue('L91', 'seventeen'), elec: cueEnd('L91', 'electricity.'),
+  tw: cue('L91', 'terawatt', 2), output: cue('L91', 'output'), thousand: cue('L91', 'thousand'), stations: cueEnd('L91', 'stations.'),
+  by: cue('L91', 'by'), sim: cue('L91', 'simulation,'), seventeen: cue('L91', 'seventeen'),
   four: cue('L91', 'four'), now: cue('L91', 'now.'), quarter: cue('L91', 'quarter'), ai: cue('L91', 'AI.', 2),
 };
 
