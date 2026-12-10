@@ -9,4 +9,4 @@
 - Cube zone built: A03-cubezone + B8-cubes (motion/src/sectionA/CubeZone.tsx, CubesB8.tsx, cubeWorld.ts); SECTION-A timeline v02 (people -> cubes -> A10, 149.4 s); SECTION-B uses B8-cubes. Jobs 10_SECTION-A_v02, 15_SECTION-B_v02 queued.
 - Notes artifact: slug 19228587-17b9-4952-9189-00efe5102e5c (db collection "notes", one doc per item; read with db_list). Build: tools/review/build_notes.py → review/notes/. Questions: review/notes/questions.json.
 - Notes artifact last version 1796906749-a6b3
-- 10 Dec: A13 rebuilt as linear-time trend (Claude-leads Feb/Aug 2026 + merged-code context; sources docs/sources_A13.md; monthly series needs assets.claude.com). P3-019 implants = real CC BY clips (Willett speech, Lorach walking; Metzger not OA). Jobs 46_SECTION-A_v04, 47_P3A_v02 queued.
+- 10 Dec: A13 rebuilt as linear-time trend (monthly Claude-leads series Aug 2025-Aug 2026 read from Anthropic chart + merged-code context; docs/sources_A13.md). P3-019 implants = real CC BY clips (Willett speech, Lorach walking; Metzger not OA). Jobs 46_SECTION-A_v04, 47_P3A_v02 queued.

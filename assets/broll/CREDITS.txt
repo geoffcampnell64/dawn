@@ -117,7 +117,6 @@ P5/build/P5-019_78363.mp4 | Pixabay video 78363 by FnBTV | Pixabay Content Licen
 P5/build/P5-022_43043.mp4 | Pixabay video 43043 by xat-ch | Pixabay Content License | https://pixabay.com/videos/id-43043/ | 2560x1440 19s
 P5/build/P5-022b_119349.mp4 | Pixabay video 119349 by JamesReaJr | Pixabay Content License | https://pixabay.com/videos/id-119349/ | 1920x1080 9s
 P5/build/P5-023_223170.mp4 | Pixabay video 223170 by useche360 | Pixabay Content License | https://pixabay.com/videos/id-223170/ | 2560x1440 30s
-P5/build/P5-025_262189.mp4 | Pixabay video 262189 by Kost9n4 | Pixabay Content License | https://pixabay.com/videos/id-262189/ | 2730x1439 29s
 P5/build/P5-026_44765.mp4 | Pixabay video 44765 by FreeCreativeStuff | Pixabay Content License | https://pixabay.com/videos/id-44765/ | 1920x1080 23s
 P6 street.mp4 | Pixabay video 243809 by ammarvid | Pixabay Content License | used in P6 P6-007
 P6 ocean.mp4 | NASA Scientific Visualization Studio 5425, Perpetual Ocean 2 (ECCO) | Public domain | used in P6 P6-008
@@ -146,3 +145,6 @@ P3/implants/lorach2023_SV3_rehabilitation.mp4 | Lorach et al. 2023, Nature, Supp
 P3/implants/lorach2023_SV4_home_use.mp4 | Lorach et al. 2023, Nature, Supplementary Video 4 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06094-5 | 1920x1080 147s
 P3/implants/willett2023_SV1_realtime_speech.mp4 | Willett et al. 2023, Nature, Supplementary Video 1 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06377-x | 1920x1080 65s
 P3/implants/willett2023_SV2_silent_speech.mp4 | Willett et al. 2023, Nature, Supplementary Video 2 | CC BY 4.0 | https://doi.org/10.1038/s41586-023-06377-x | 1920x1080 54s
+P5/build/P5-024a_262464.mp4 | Pixabay video 262464 by EqualStock | Pixabay Content License | https://pixabay.com/videos/id-262464/ | 2560x1440 21s
+P5/build/P5-025_262188.mp4 | Pixabay video 262188 by Kost9n4 | Pixabay Content License | https://pixabay.com/videos/id-262188/ | 2730x1439 14s
+012c_159457.mp4 | Pixabay video 159457 by roserpetrus | Pixabay Content License | https://pixabay.com/videos/id-159457/ | 3840x2160 8s

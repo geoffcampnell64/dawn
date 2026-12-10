@@ -9,7 +9,7 @@
 // other way at 2/200 of the speed (100:1). The flexspline rim is deformed by cos(2psi) around the wave generator's major
 // axis, so its teeth mesh with the circular spline at two opposite points and clear it on the minor axis.
 // Shown honestly as an illustration: speeds slowed (~1 rev/s in, true joint motors run ~30-50 rev/s), the flex exaggerated
-// x4 (true: one module, 0.25 mm) so it can be seen. Static parts are quarter-sectioned (Harmonic Drive cross-section style).
+// x6 (true: one module, 0.25 mm) so it can be seen. Static parts are quarter-sectioned (Harmonic Drive cross-section style).
 // One hard key light, no glow. Starts assembled, separates along its axis while it runs; hairline labels land on the words.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -22,7 +22,7 @@ const TAU = Math.PI * 2, D2R = Math.PI / 180;
 // ---- strain-wave gear (mm) ----
 const NF = 200, NC = 202, RATIO = NF / (NC - NF);           // 100:1
 const RP = 25, MOD = (2 * RP) / NF;                           // flexspline pitch radius, module 0.25 mm
-const W0 = 4 * MOD;                                            // radial flex at the major axis, exaggerated x4
+const W0 = 6 * MOD;                                            // radial flex at the major axis, exaggerated x6
 const RCS = RP + W0;                                           // circular spline pitch radius: meshes on the major axis
 const OMEGA = TAU * 1.0;                                       // wave generator / rotor speed, rad/s (slowed)
 const CUT_C = 150 * D2R, CUT = 90 * D2R;                       // quarter section of the static parts (local angle)
@@ -135,6 +135,7 @@ const build = () => {
   const anod = std('#262A30', 0.3, 0.5), steel = std('#A4AAB0', 0.6, 0.38), bright = std('#C8CCD0', 0.9, 0.25), blackOx = std('#3A3E44', 0.45, 0.44);
   const lam = lamTex(); lam.repeat.set(1, 0.6);
   const stat = std('#50555B', 0.45, 0.5, {bumpMap: lam, bumpScale: 0.6}), copper = std('#7C5A45', 0.7, 0.42), magnet = std('#AEB3B8', 0.7, 0.32), plastic = std('#141619', 0, 0.62);
+  const csMat = std('#868C93', 0.55, 0.4);
   const encMat = std('#ffffff', 0.9, 0.22, {map: encoderTex()}); (encMat.map as THREE.Texture).colorSpace = THREE.SRGBColorSpace;
 
   const asm = new THREE.Group(); asm.rotation.y = Math.PI / 2; scene.add(asm);   // local +Z (toward the rear) -> world +X
@@ -166,7 +167,7 @@ const build = () => {
   add(fsSpin, ext(ring(circ(14), circ(8.5)), 17, 23), steel);
   const fsBase = fsGeos.map((g) => Float32Array.from(g.attributes.position.array as Float32Array));
   // circular spline (fixed, sectioned): 202 internal teeth, flange bolted to the housing
-  add(G.gear, ext(ring(circ(37), teeth(NC, RCS, 0.8 * MOD, 0.9 * MOD, (0.5 * TAU) / NC, true), true), 39, 49), blackOx);
+  add(G.gear, ext(ring(circ(37), teeth(NC, RCS, 0.8 * MOD, 0.9 * MOD, (0.5 * TAU) / NC, true), true), 39, 49.5), csMat);
   add(G.gear, ext(ring(circ(49.6), circ(37.2), true, Array.from({length: 12}, (_, i) => (i * TAU) / 12 + 0.13).filter((a) => !inCut(a)).map((a) => hole(43.5 * Math.cos(a), 43.5 * Math.sin(a), 1.7))), 39, 43), blackOx);
   // wave generator (input): elliptical cam + thin flexible ball bearing, its major axis on local x
   const wgSpin = spin(G.wg), wgP = (r: number, n = 360): Prof => Array.from({length: n}, (_, i) => { const a = (TAU * i) / n; return [a, r + W0 * Math.cos(2 * a)] as [number, number]; });
@@ -265,7 +266,7 @@ const pose = (rig: Rig, u: number) => {
   const tx = 45 + 50 * x;                                          // look-at slides to the middle of the opened stack (world x = axial mm)
   const cam = rig.camera;
   cam.position.set(tx + dist * Math.cos(el) * Math.cos(az), dist * Math.sin(el), dist * Math.cos(el) * Math.sin(az));
-  cam.lookAt(tx, 0, 0); cam.updateMatrixWorld();
+  cam.position.set(49 + 150 * Math.cos(0.35), 10, 150 * Math.sin(0.35)); cam.lookAt(46, 0, 0); cam.updateMatrixWorld();
 };
 
 const SUB = 4, SHUTTER = 0.5;                                       // motion blur: 4 sub-frames over half a frame
@@ -312,6 +313,6 @@ export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
       {label(cGear, proj(rig.G.gear, 100 * D2R, 37, 49), -170, 'strain-wave gear · 100:1', '200 flexspline teeth in 202')}
       {label(cSens, proj(rig.G.enc, 62 * D2R, 44, 80), -120, 'encoder: the position sensor', 'disc and optical read head')}
     </Svg>
-    <Caption t="one humanoid joint actuator, running · illustration in code: speeds slowed, flex exaggerated ×4; tooth counts and the 100:1 ratio are real" />
+    <Caption t="one humanoid joint actuator, running · illustration in code: speeds slowed, flex exaggerated ×6; tooth counts and the 100:1 ratio are real" />
   </AbsoluteFill>;
 };

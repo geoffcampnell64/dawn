@@ -18,6 +18,7 @@ import {SPACE, lut} from '../lib/thermal';
 export const T0 = 2.0, T1 = 8.5;                                // the Part Two span each option replays
 const SEG = Math.round((T1 - T0) * FPS);                        // 156 frames = 6.5 s
 export const CARD_OUT_FRAMES = SEG * 4;
+const SUN_BEHIND = -104;                                        // the sun just under the limb ahead (as the opening's title Earth)
 const PACT_END = 3.96, ITS = 6.426;                              // L37 "Pact." ends; L39 "It's" (Part Two time)
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -26,9 +27,9 @@ const out = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 // the P2 card's Earth (p2a/Card.tsx), its drift written against Part time so it can run past the old cut
-type Cam = {alt?: number; pitch?: number; heading?: number; shiftX?: number; shiftY?: number; lon?: number; lat?: number; heat?: number; heatR?: number; dawn?: number};
-const CardEarth: React.FC<{t: number} & Cam> = ({t, alt = 0.62, pitch = 52, heading = 78, shiftX = 330, shiftY = 30, lon = 0, lat = 28, heat = 1, heatR = 1.45, dawn = 0}) =>
-  <Earth lat={lat} lon={112 + 2.2 * t / 6.3 + lon} alt={alt} pitch={pitch} heading={heading} decl={0} sunLon={-38} dLon={0} dSun={0} grade={0}
+type Cam = {alt?: number; pitch?: number; heading?: number; shiftX?: number; shiftY?: number; lon?: number; lat?: number; heat?: number; heatR?: number; dawn?: number; sunLon?: number};
+const CardEarth: React.FC<{t: number} & Cam> = ({t, alt = 0.62, pitch = 52, heading = 78, shiftX = 330, shiftY = 30, lon = 0, lat = 28, heat = 1, heatR = 1.45, dawn = 0, sunLon = -38}) =>
+  <Earth lat={lat} lon={112 + 2.2 * t / 6.3 + lon} alt={alt} pitch={pitch} heading={heading} decl={0} sunLon={sunLon} dLon={0} dSun={0} grade={0}
     dawn={dawn} lights={1} heat={heat} heatR={heatR} shiftX={shiftX} shiftY={shiftY} />;
 
 // the card's type + Gap Ruler on Part time (HeatFrames counts from its own frame 0 = Part time 0)
@@ -57,8 +58,9 @@ const Opt1: React.FC = () => {
   const typeO = 1 - io(t, 4.15, 4.95);
   const heatR = 1.45 * (1 - io(t, 4.3, 5.9));                    // the bloom ran 2.6 s outward; it recedes into the limb
   const shot = io(t, 5.7, 6.7);
+  const sunK = io(t, 3.9, 4.8);                                  // under full heat: the sun moves to just behind the limb
   return <AbsoluteFill style={{background: '#000'}}>
-    {shot < 1 && <CardEarth t={t} heatR={heatR} />}
+    {shot < 1 && <CardEarth t={t} heatR={heatR} sunLon={lerp(-38, SUN_BEHIND, sunK)} dawn={1.4 * sunK} />}
     {typeO > 0 && <CardType o={typeO} />}
     <AbsoluteFill style={{opacity: shot}}><Campus t={t} tIn={5.7} /></AbsoluteFill>
     <Label n={1} t="cool-down" />

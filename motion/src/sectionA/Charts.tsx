@@ -154,8 +154,8 @@ export const ChartMetr: React.FC = () => {
 // ---- A13 (L9 14.24 s ->, 7.84 s): Claude's share of the work inside Anthropic, as a trend on a LINEAR time axis (Jan 2025 ->
 // Jan 2027, Dec 2026 "today" marker). Two different measures, never joined into one line (docs/sources_A13.md):
 //  * LEAD (the narrated measure, white squares + white line, ink web beneath it = machine work): Anthropic R&D Automation Index,
-//    share of R&D staff time on tasks Claude leads with people supervising. Published points only: Feb 2026 under 1%, Aug 2026 26%.
-//    Anthropic's own chart is reported to be a monthly series; add any month read from it to LEAD and the line follows.
+//    share of R&D staff time on tasks Claude leads with people supervising: the monthly series Aug 2025 -> Aug 2026 read from
+//    Anthropic's own chart (labels Mar-Aug; 90% intervals as faint bars), each point arriving as the line passes it.
 //  * CODE (context, mist hollow circles, thin line only between points of the same measure): share of code merged into
 //    Anthropic's codebase written by Claude: Feb 2025 "low single digits" (drawn as a 1-4% range), May 2026 ">80%"; Nov 2026
 //    ">90% of changes merged into the core codebase" is a different count, so it is its own unjoined diamond.
@@ -167,25 +167,34 @@ const SHOW_CODE = true;
 const PCT_PX = 5.6, BASE = 880, TOP = BASE - 100 * PCT_PX, PL = 250, PR = 1240, TX0 = 2025, TX1 = 2027;
 const tx = (y: number) => PL + ((y - TX0) / (TX1 - TX0)) * (PR - PL), py = (v: number) => BASE - v * PCT_PX;
 const mo = (y: number, m: number) => y + (m - 0.5) / 12;                               // mid-month
-const LEAD = [{x: mo(2026, 2), v: 0.5, t: 1.38}, {x: mo(2026, 8), v: 26, t: 2.95}];   // Feb "under 1%" drawn at 0.5%
-const LEAD_GROW = [2.1, 2.95];
+// read from Anthropic's chart (R&D Automation Index v2026.07, monthly, AL4 "AI leads"): Mar-Aug are its printed labels; lo/hi = its
+// 90% interval bars read from the pixels (about +-0.5 point); Aug-Dec 2025 show no AL4 band (0); Jan/Feb only a hairline (under 1%).
+type LP = {x: number; v: number; lo?: number; hi?: number; lab?: string};
+const LEAD: LP[] = [
+  {x: mo(2025, 8), v: 0}, {x: mo(2025, 9), v: 0}, {x: mo(2025, 10), v: 0}, {x: mo(2025, 11), v: 0}, {x: mo(2025, 12), v: 0},
+  {x: mo(2026, 1), v: 0.3}, {x: mo(2026, 2), v: 0.5},
+  {x: mo(2026, 3), v: 1, lo: 0.3, hi: 2.9, lab: '1%'}, {x: mo(2026, 4), v: 3, lo: 0.9, hi: 5.1, lab: '3%'},
+  {x: mo(2026, 5), v: 12, lo: 8.3, hi: 16.4, lab: '12%'}, {x: mo(2026, 6), v: 14, lo: 10.7, hi: 17.8, lab: '14%'},
+  {x: mo(2026, 7), v: 22, lo: 16.7, hi: 26.8, lab: '22%'}, {x: mo(2026, 8), v: 26, lo: 21.3, hi: 32.5}];
+const F = LEAD[6], A = LEAD[LEAD.length - 1];                                     // Feb 2026, Aug 2026
+// the head runs along the floor Aug 2025 -> Feb 2026 on "Claude," (1.38-2.1 s), then climbs to Aug 2026, landing on "quarter" (2.95 s)
+const headAt = (s: number) => s < 2.1 ? LEAD[0].x + (F.x - LEAD[0].x) * c01((s - 1.38) / 0.72) : F.x + (A.x - F.x) * snap((s - 2.1) / 0.85);
+const valAt = (x: number) => { for (let i = 1; i < LEAD.length; i++) if (x <= LEAD[i].x) { const a = LEAD[i - 1], b = LEAD[i]; return a.v + (b.v - a.v) * (x - a.x) / (b.x - a.x); } return A.v; };
+const arrive = (x: number) => { let lo = 1.38, hi = 2.95; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (headAt(m) >= x - 1e-6) hi = m; else lo = m; } return hi; };
 const CODE = {range: {x: mo(2025, 2), lo: 1, hi: 4, t: 0.25}, may: {x: mo(2026, 5), v: 80, t: 0.9}, nov: {x: mo(2026, 11), v: 90, t: 1.15}};
 const TODAY_X = 2026 + 11 / 12 + 9 / 365;
 const HC_PX = 0.04, HC_BW = 92, HC_X = [1500, 1660], HC_T = [3.55, 4.4];
 const HEAD = [{n: 3800, date: 'early 2026'}, {n: 5300, date: 'Sep 2026'}];
 export const ChartShare: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS;
-  const [F, A] = LEAD;
-  const web = useMemo(() => makeWeb(tx(F.x) - 10, py(A.v) - 14, tx(A.x) - tx(F.x) + 24, A.v * PCT_PX + 24, 77, 4.2), []); // eslint-disable-line
-  // the lead line's head: from Feb toward Aug, eased, landing on "quarter"
-  const g = snap((s - LEAD_GROW[0]) / (LEAD_GROW[1] - LEAD_GROW[0]));
-  const headX = F.x + (A.x - F.x) * g, headV = F.v + (A.v - F.v) * g;
+  const web = useMemo(() => makeWeb(tx(F.x) - 10, py(A.hi!) - 14, tx(A.x) - tx(F.x) + 24, A.hi! * PCT_PX + 24, 77, 4.2), []);
+  const g = s < 1.38 ? 0 : 1, headX = headAt(s), headV = valAt(headX);
   const lead = [...LEAD.filter((p) => p.x < headX), {x: headX, v: headV}];          // real points passed + the head
   const hc = HEAD.map((h, i) => { const k = snap((s - HC_T[0] - i * 0.35) / (HC_T[1] - HC_T[0] - 0.35)); return {...h, x: HC_X[i], hh: h.n * HC_PX * k}; });
   const canvas = useCanvas((ctx) => {
     for (const h of hc) drawEmber(ctx, h.x, BASE - h.hh, HC_BW, h.hh);
     if (g <= 0) return;
-    const poly = () => { ctx.beginPath(); ctx.moveTo(tx(F.x), BASE); for (const p of lead) ctx.lineTo(tx(p.x), py(p.v)); ctx.lineTo(tx(headX), BASE); ctx.closePath(); };
+    const poly = () => { ctx.beginPath(); ctx.moveTo(tx(LEAD[0].x), BASE); for (const p of lead) ctx.lineTo(tx(p.x), py(p.v)); ctx.lineTo(tx(headX), BASE); ctx.closePath(); };
     ctx.save(); poly(); ctx.clip(); ctx.fillStyle = '#000'; ctx.fillRect(PL, TOP, PR - PL, BASE - TOP);
     drawWeb(ctx, web, (x) => x >= tx(F.x) - 6 && x <= tx(headX) + 6, s, 5); ctx.restore();
   }, frame);
@@ -221,11 +230,14 @@ export const ChartShare: React.FC = () => {
         <Tag x={tx(cr.x) + 4} y={py(62)} t="code merged into Anthropic's codebase" size={24} c={K.mist} />
         <Tag x={tx(cr.x) + 4} y={py(62) + 28} t="share written by Claude · a different measure" size={18} c={K.mist} mono /></g></g>}
     {g > 0 && <polyline points={lead.map((p) => `${tx(p.x).toFixed(1)},${py(p.v).toFixed(1)}`).join(' ')} fill="none" stroke={K.white} strokeWidth={3} />}
-    {LEAD.map((p) => { const a = pop(p.t); if (a <= 0) return null; const y = py(p.v) + (1 - snap(a)) * -24;
-      return <rect key={p.x} opacity={a} x={tx(p.x) - 6} y={y - 6} width={12} height={12} fill={K.white} />; })}
-    <g opacity={lab(A.t)}>
-      <Tag x={tx(A.x)} y={py(A.v) - 58} t="26%: Claude leads" size={30} anchor="middle" />
-      <Tag x={tx(A.x)} y={py(A.v) - 28} t="R&D staff time · Aug 2026" size={20} c={K.mist} mono anchor="middle" /></g>
+    {LEAD.map((p) => { const t0 = arrive(p.x), a = pop(t0); if (a <= 0) return null; const y = py(p.v) + (1 - snap(a)) * -18, big = p === A || p === F;
+      return <g key={p.x} opacity={a}>
+        {p.lo !== undefined && <line x1={tx(p.x)} x2={tx(p.x)} y1={py(p.lo)} y2={py(p.hi!)} stroke={K.white} strokeOpacity={0.35} strokeWidth={1.5} />}
+        <rect x={tx(p.x) - (big ? 6 : 4.5)} y={y - (big ? 6 : 4.5)} width={big ? 12 : 9} height={big ? 12 : 9} fill={K.white} />
+        {p.lab && <Tag x={tx(p.x)} y={py(p.hi!) - 10} t={p.lab} size={18} c={K.white} mono anchor="middle" />}</g>; })}
+    <g opacity={lab(2.95)}>
+      <Tag x={tx(A.x)} y={py(A.hi!) - 46} t="26%: Claude leads" size={30} anchor="middle" />
+      <Tag x={tx(A.x)} y={py(A.hi!) - 16} t="R&D staff time · Aug 2026" size={20} c={K.mist} mono anchor="middle" /></g>
     <g opacity={lab(5.05)}><polyline points={`${tx(F.x) - 8},${py(F.v) - 10} ${tx(F.x) - 40},${py(F.v) - 62}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
       <Tag x={tx(F.x) - 46} y={py(F.v) - 68} t="under 1% · Feb 2026" size={26} anchor="end" /></g>
     <g opacity={lab(HC_T[0])}><Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 92} t="the team also grew" size={28} />
@@ -234,7 +246,7 @@ export const ChartShare: React.FC = () => {
     {hc.map((h, i) => <g key={h.date} opacity={lab(HC_T[0] + i * 0.35 + 0.3)}>
       <Tag x={h.x + HC_BW / 2} y={BASE - h.n * HC_PX - 14} t={`≈${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
       <Tag x={h.x + HC_BW / 2} y={BASE + 42} t={h.date} size={20} c={K.mist} mono anchor="middle" /></g>)}
-    <Caption lines={['white: Anthropic R&D Automation Index (17 Sep 2026), share of R&D staff time on tasks Claude leads, people supervising · published points only',
+    <Caption lines={['white: Anthropic R&D Automation Index v2026.07 (17 Sep 2026), monthly share of R&D staff time on tasks Claude leads, people supervising · bars: 90% intervals',
       SHOW_CODE ? 'grey: share of merged code written by Claude (Anthropic, 4 Jun 2026; Nov 2026: changes to the core codebase, 9 Nov 2026) · not joined to the white line' : '',
       'staff: ≈3,800 early 2026 (Revelio Labs estimate), ≈5,300 Sep 2026 (S-1) · shares are estimates of time, not research output'].filter(Boolean)} />
   </Svg><Title t="Claude's share of the work inside Anthropic" sub="machine work in ink, human work in ember · linear time axis" /></AbsoluteFill>;

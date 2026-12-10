@@ -5,13 +5,21 @@ Chart: motion/src/sectionA/Charts.tsx `ChartShare` (composition A13-share). Two 
 ## Shown: the narrated measure (white squares + line, ink beneath)
 Anthropic R&D Automation Index: share of R&D staff work time (≈15,000 tasks from weekly 20% staff samples in July 2026, weighted by person-time) on tasks at "AI leads" (AL4, Epoch AI scale: Claude does most of the task end-to-end, a person supervises).
 
-| Date | Value | Source |
-|---|---|---|
-| Feb 2026 | under 1% (drawn at 0.5%) | Anthropic, "Measurements for understanding the pace of AI development inside frontier labs", 17 Sep 2026, chart alt text. https://www.anthropic.com/institute/measuring-pace-of-ai-development |
-| Aug 2026 | 26% | same page, text: "Claude 'leads' 26% of Anthropic's AI R&D work" (as of August 2026) |
+Monthly series read from Anthropic's chart "Claude now leads 26% of model R&D work" (image on the page above, assets.claude.com/31704b29...png, 1920x1230; "Source: Anthropic R&D Automation Index v2026.07", AL4 = "AI leads", vertical bars = 90% measurement intervals). Read 10 Dec 2026.
 
-Same page, not drawn: share at or above "AI collaborates" >90% (Aug 2026); fully autonomous (AL5): none.
-**Gap: monthly values.** Secondary coverage (origami.sa, alphasignal.ai) describes Anthropic's chart as a monthly stacked area, Aug 2025 to Aug 2026. The image is on assets.claude.com, which this session cannot reach, and no text source gives the intermediate months (one blog says "1% in March"; unverified). To add them: allow assets.claude.com (or open the page), read the months, and add them to `LEAD` in Charts.tsx; the line and ink follow. No update of the index published since (checked anthropic.com, metr.org, 10 Dec 2026).
+| Month | AL4 share (drawn) | How read | 90% interval (read from pixels, about +-0.5 pt) |
+|---|---|---|---|
+| Aug-Dec 2025 | 0 | no AL4 band visible | - |
+| Jan 2026 | 0.3 | hairline only; value not readable, "under 1%" | - |
+| Feb 2026 | 0.5 | hairline only; page text "under 1% in February 2026" | - |
+| Mar 2026 | 1% | printed label | 0.3-2.9 |
+| Apr 2026 | 3% | printed label | 0.9-5.1 |
+| May 2026 | 12% | printed label | 8.3-16.4 |
+| Jun 2026 | 14% | printed label | 10.7-17.8 |
+| Jul 2026 | 22% | printed label | 16.7-26.8 |
+| Aug 2026 | 26% | printed label + page text | 21.3-32.5 |
+
+Labels are exact as printed; the Jan/Feb heights and the interval ends are pixel readings (scale 6.9 px per point), not published numbers. The same chart shows AL3+ ("collaborates" or more) rising from about 4% (Aug 2025) to about 96% (Aug 2026): not drawn.
 
 ## Shown: context, a different measure (grey hollow marks)
 Share of code merged into Anthropic's codebase written by Claude (lines attributable to Claude; Anthropic calls it conservative).
