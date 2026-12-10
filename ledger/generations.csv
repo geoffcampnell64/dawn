@@ -126,3 +126,30 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-09,P1-A16,fal,seedream5.5-edit,dc_hall_v3 (bigger),0.03 USD,pending,refs hall v2 NASA
 2026-12-09,P1-A16,fal,happy-wan i2v 720p 5s,happywan_hall_v1,0.125 USD,pending,from dc_hall_v3
 2026-12-09,P1-A16,fal,alibaba/happy-wan/image-to-video,happywan_hall_v1,~$0.125,test
+2026-12-10,VO-P2-L37,elevenlabs,eleven_v4 Nikita,L37,,y
+2026-12-10,VO-P2-L39,elevenlabs,eleven_v4 Nikita,L39,,y
+2026-12-10,VO-P2-L41,elevenlabs,eleven_v4 Nikita,L41,,y
+2026-12-10,VO-P2-L43,elevenlabs,eleven_v4 Nikita,L43,,y
+2026-12-10,VO-P2-L45,elevenlabs,eleven_v4 Nikita,L45,,y
+2026-12-10,VO-P2-L46,elevenlabs,eleven_v4 Nikita,L46,,y
+2026-12-10,VO-P2-L47,elevenlabs,eleven_v4 Nikita,L47,,y
+2026-12-10,VO-P2-L49,elevenlabs,eleven_v4 Nikita,L49,,y
+2026-12-10,VO-P2-L51,elevenlabs,eleven_v4 Nikita,L51,,y
+2026-12-10,VO-P2-L53,elevenlabs,eleven_v4 Nikita,L53,,y
+2026-12-10,VO-P2-L55,elevenlabs,eleven_v4 Nikita,L55,,y
+2026-12-10,VO-P2-L57,elevenlabs,eleven_v4 Nikita,L57,,y
+2026-12-10,VO-P2-L59,elevenlabs,eleven_v4 Nikita,L59,,y
+2026-12-10,VO-P2-L61,elevenlabs,eleven_v4 Nikita,L61,,y
+2026-12-10,VO-P3-L63,elevenlabs,eleven_v4 Nikita,L63,,y
+2026-12-10,VO-P3-L65,elevenlabs,eleven_v4 Nikita,L65,,y
+2026-12-10,VO-P3-L67,elevenlabs,eleven_v4 Nikita,L67,,y
+2026-12-10,VO-P3-L69,elevenlabs,eleven_v4 Nikita,L69,,y
+2026-12-10,VO-P3-L71,elevenlabs,eleven_v4 Nikita,L71,,y
+2026-12-10,VO-P3-L73,elevenlabs,eleven_v4 Nikita,L73,,y
+2026-12-10,VO-P3-L75,elevenlabs,eleven_v4 Nikita,L75,,y
+2026-12-10,VO-P3-L77,elevenlabs,eleven_v4 Nikita,L77,,y
+2026-12-10,VO-P3-L79,elevenlabs,eleven_v4 Nikita,L79,,y
+2026-12-10,VO-P3-L81,elevenlabs,eleven_v4 Nikita,L81,,y
+2026-12-10,VO-P3-L83,elevenlabs,eleven_v4 Nikita,L83,,y
+2026-12-10,VO-P3-L85,elevenlabs,eleven_v4 Nikita,L85,,y
+2026-12-10,VO-P3-L87,elevenlabs,eleven_v4 Nikita,L87,,y
