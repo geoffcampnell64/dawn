@@ -7,7 +7,7 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import metr from '../data/metr.json';
 import {FPS, H, W} from '../lib/theme';
-import {INKS} from '../abstract/Neural';
+import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -339,34 +339,135 @@ export const ChartShare: React.FC = () => {
   </Svg><Title t="Claude's share of the work inside Anthropic" sub="machine work in ink, human work in ember · linear time axis" /></AbsoluteFill>;
 };
 
-// ---- A15 (L11 6.94 s ->): one person's working week (ember, on screen from the first frame) -> ten times faster (ten ink weeks
-// build one by one from 4.3 s) -> never stops (thirty more build from 6.35 s, landing on "forty", 8.3 s) -> the line (8.4 s)
-const CELL = 78, GAP = 14, COLS = 10, OX = (W - COLS * (CELL + GAP) + GAP) / 2, OY = 420;
-const T10 = 4.3, T40 = 6.35, T40E = 8.3;
+// ---- A15 v04 (docs/design_week.md): two pace dials, a person (ember) and an AI researcher (ink), on one shared calendar that
+// time-lapses one week (Mon 09:00 -> next Mon 09:00). Hand = pace (×1 = one turn every 4.8 s); outer ring = the week (person: ember
+// only 9-17 on weekdays; AI: solid). The AI's pace snaps ×1 -> ×10 on "10"; one integral Φ = ∫pace drives its hand AND its mind (and
+// its output web), so they stay in lockstep. Output = hours of a top researcher's work on ONE shared linear axis that zooms out on
+// words (4 -> 40 -> 400 -> 1,800 h). Payoff on "forty": AI ≈1,675 h ≈ 42 working weeks vs the person's 40 h; a relay counts the 40 h
+// blocks 1 -> 42 and the sum lands on "week". Everything is a pure function of t (tables precomputed at 1/240 s).
+const WK_T = 11.6, WK_DT = 1 / 240;
+const CAL_KN: [number, number][] = (() => {                                // calendar hours since Mon 00:00 against shot seconds
+  const k: [number, number][] = [[0, 9], [4.32, 9.5], [5.6, 10.5], [6.34, 17], [6.66, 18]];
+  const nightRate = 127 / 0.92; let t = 6.66, c = 18;
+  for (let d = 1; d <= 4; d++) { const st = 24 * d + 9; t += (st - c) / nightRate; c = st; k.push([t, c]); t += 0.22; c += 8; k.push([t, c]); }
+  k.push([8.46, 177]); return k;
+})();
+const calAt = (t: number) => { if (t <= 0) return 9 + (0.5 / 4.32) * t; for (let i = 1; i < CAL_KN.length; i++) if (t <= CAL_KN[i][0]) { const [a, ca] = CAL_KN[i - 1], [b, cb] = CAL_KN[i]; return ca + ((cb - ca) * (t - a)) / (b - a); }
+  return 177 + (t - 8.46) * 127 / 0.92 * 0.25; };                              // after the landing the calendar keeps creeping on
+const workAt = (c: number) => { const d = Math.floor(c / 24), h = c - d * 24; return d % 7 < 5 && h >= 9 && h < 17 ? 1 : 0; };
+const paceAI = (t: number) => 1 + 9 * snap((t - 4.32) / 0.68);
+const WK = (() => {
+  const n = Math.ceil(WK_T / WK_DT) + 1, phP = new Float64Array(n), phA = new Float64Array(n), wP = new Float64Array(n), wA = new Float64Array(n);
+  for (let i = 1; i < n; i++) { const t = (i - 0.5) * WK_DT, dc = calAt(i * WK_DT) - calAt((i - 1) * WK_DT), p = workAt(calAt(t)), a = paceAI(t);
+    phP[i] = phP[i - 1] + p * WK_DT; phA[i] = phA[i - 1] + a * WK_DT; wP[i] = wP[i - 1] + p * dc; wA[i] = wA[i - 1] + a * dc; }
+  return {phP, phA, wP, wA};
+})();
+const wkAt = (arr: Float64Array, t: number) => { const x = Math.max(0, Math.min(arr.length - 1.001, t / WK_DT)), i = Math.floor(x); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const clockTxt = (c: number) => { const d = Math.floor(c / 24), h = c - d * 24, hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return `${DAYS[d % 7]} ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; };
+const WFLOOR = 880, WTOP = 300, WH = WFLOOR - WTOP, DP = {x: 400, y: 520}, DA = {x: 1160, y: 520}, DR = 170, COLP = 660, COLA = 1420, COLW = 80;
+const zWk = (t: number) => 4 * Math.pow(10, snap((t - 5.0) / 0.25) + snap((t - 6.34) / 0.25)) * Math.pow(4.5, snap((t - 7.74) / 0.25));
+const WLADDER = [1, 2, 4, 10, 20, 40, 100, 200, 400, 1000, 1500];
+const hrs = (v: number) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + ' h';
+const ringAng = (c: number) => -Math.PI / 2 + (2 * Math.PI * (c - 9)) / 168;
+const T_LAND = 8.46, T_REL = 8.94, T_REL1 = 10.22;
 export const ChartWeeks: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS;
-  const web = useMemo(() => makeWeb(OX, OY, COLS * (CELL + GAP), 4 * (CELL + GAP), 91, 1.7), []);
-  const show = s < T10 ? 0 : s < T40 ? Math.min(10, Math.floor((s - T10) / 0.075) + 1) : Math.min(40, 10 + Math.floor(((s - T40) / (T40E - T40)) * 30) + 1);
-  const mv = snap((s - 3.5) / 0.7);                                                    // the person's week moves to its corner before the ten
-  const big = {x: W / 2 - CELL * 1.2, y: 360, w: CELL * 2.4}, small = {x: OX, y: OY - CELL - 60, w: CELL};
-  const one = {x: big.x + (small.x - big.x) * mv, y: big.y + (small.y - big.y) * mv, w: big.w + (small.w - big.w) * mv};
-  const cells = [...Array(show).keys()].map((i) => [OX + (i % COLS) * (CELL + GAP), OY + Math.floor(i / COLS) * (CELL + GAP), CELL, CELL] as [number, number, number, number]);
+  const mind = useMemo(() => buildMind(1511, 620, 1200, 60, true), []);
+  const web = useMemo(() => makeWeb(COLA, WTOP - 20, COLW, WH + 20, 91, 7), []);
+  const cal = calAt(s), z = zWk(s), wP = wkAt(WK.wP, s), wA = wkAt(WK.wA, s), phA = wkAt(WK.phA, s), tau = 6 + 0.45 * phA;
+  const yv = (v: number) => WFLOOR - (v / z) * WH, pP = workAt(cal), pA = paceAI(s);
+  const thA = (t: number) => 2 * Math.PI * 0.21 * wkAt(WK.phA, t), thP = (t: number) => 2 * Math.PI * 0.21 * wkAt(WK.phP, t);
+  const rel = c01((s - T_REL) / (T_REL1 - T_REL)), nBlk = s < T_REL ? 0 : Math.min(42, 1 + Math.floor(rel * 42));
   const canvas = useCanvas((ctx) => {
-    drawEmber(ctx, one.x, one.y, one.w, one.w);
-    if (!cells.length) return;
-    // the newest square snaps in from a point
-    const age = s - (show <= 10 ? T10 + (show - 1) * 0.075 : T40 + ((show - 11) / 30) * (T40E - T40));
-    const g = snap(age / 0.12), sh = cells.map((c, i) => (i === cells.length - 1 ? [c[0] + (CELL * (1 - g)) / 2, c[1] + (CELL * (1 - g)) / 2, CELL * g, CELL * g] : c) as [number, number, number, number]);
-    ctx.save(); clipRects(ctx, sh);
-    drawWeb(ctx, web, (x, y) => { const c = Math.floor((x - OX) / (CELL + GAP)), r = Math.floor((y - OY) / (CELL + GAP)), i = r * COLS + c; return c >= 0 && c < COLS && r >= 0 && i < show; }, s, 7, show >= 10);
-    ctx.restore();
+    const ring = (cx: number, cy: number, arcs: [number, number][], col: string) => {
+      ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(107,85,70,0.35)'; ctx.beginPath(); ctx.arc(cx, cy, DR + 26, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = col; for (const [a, b] of arcs) if (b > a) { ctx.beginPath(); ctx.arc(cx, cy, DR + 26, ringAng(a), ringAng(b)); ctx.stroke(); }
+      ctx.lineWidth = 2; ctx.strokeStyle = K.mist;
+      for (let d = 0; d < 7; d++) { const a = ringAng(9 + 24 * d); ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * (DR + 16), cy + Math.sin(a) * (DR + 16)); ctx.lineTo(cx + Math.cos(a) * (DR + 42), cy + Math.sin(a) * (DR + 42)); ctx.stroke(); }
+    };
+    const hand = (cx: number, cy: number, th: number, col: string, a: number) => {
+      const ex = cx + Math.sin(th) * DR * 0.84, ey = cy - Math.cos(th) * DR * 0.84;
+      ctx.globalAlpha = a; ctx.lineCap = 'butt'; ctx.strokeStyle = '#000'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke(); ctx.globalAlpha = 1;
+    };
+    // the person: ember face (dims when not working), warm-white hand, ember ring arcs 9-17 on weekdays
+    const g = ctx.createRadialGradient(DP.x, DP.y - 40, 10, DP.x, DP.y, DR); g.addColorStop(0, EMBER[3]); g.addColorStop(0.55, EMBER[2]); g.addColorStop(1, EMBER[0]);
+    ctx.globalAlpha = s < 6.34 ? 1 : 0.35 + 0.65 * pP; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(DP.x, DP.y, DR, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = EMBER[4]; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(DP.x, DP.y, DR, 0, Math.PI * 2); ctx.stroke();
+    ring(DP.x, DP.y, [0, 1, 2, 3, 4].map((d) => [24 * d + 9, Math.min(cal, 24 * d + 17)] as [number, number]), EMBER[3]);
+    hand(DP.x, DP.y, thP(s), '#F5E6DE', 1);
+    // the AI: a live mind inside a black face, lime hand (+ two trailing hands above ×3), solid ink ring
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(DA.x, DA.y, DR, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(DA.x, DA.y, DR - 2, 0, Math.PI * 2); ctx.clip(); drawMind(ctx, mind, tau, DA.x, DA.y, 175); ctx.restore();
+    ctx.strokeStyle = 'rgba(244,244,240,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(DA.x, DA.y, DR, 0, Math.PI * 2); ctx.stroke();
+    ring(DA.x, DA.y, [[9, cal]], INKS[5]);
+    if (pA > 3) { hand(DA.x, DA.y, thA(s - 2 / FPS), INKS[1], 0.15); hand(DA.x, DA.y, thA(s - 1 / FPS), INKS[1], 0.4); }
+    hand(DA.x, DA.y, thA(s), INKS[1], 1);
+    for (const c of [DP, DA]) { ctx.fillStyle = '#000'; ctx.fillRect(c.x - 9, c.y - 9, 18, 18); ctx.fillStyle = c === DP ? '#F5E6DE' : INKS[1]; ctx.fillRect(c.x - 6, c.y - 6, 12, 12); }
+    // outputs on one linear axis: the person's ember column, the AI's live ink web (tempo locked to Φ)
+    const hP = Math.min(wP / z, 1.04) * WH, hA = Math.min(wA / z, 1.04) * WH;
+    drawEmber(ctx, COLP, WFLOOR - hP, COLW, hP);
+    if (hA > 0.5) {
+      ctx.save(); clipRects(ctx, [[COLA, WFLOOR - hA, COLW, hA]]); ctx.fillStyle = '#05050a'; ctx.fillRect(COLA, WFLOOR - hA, COLW, hA);
+      drawWeb(ctx, web, (x, y) => y >= WFLOOR - hA - 4, tau, 7, hA > 60);
+      // hairlines every 40 h: the AI's output in person-weeks
+      const step = (40 / z) * WH; if (step < WH && step >= 6) { ctx.fillStyle = '#000'; for (let y = WFLOOR - step; y > WFLOOR - hA; y -= step) ctx.fillRect(COLA, y - 1, COLW, 2); }
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(244,244,240,0.35)'; ctx.lineWidth = 1; ctx.strokeRect(COLA + 0.5, WFLOOR - hA + 0.5, COLW - 1, hA - 1);
+    }
+    // the count: a bold relay climbs the 40 h blocks, 1 -> 42
+    if (nBlk > 0) {
+      const step = (40 / z) * WH, cy = (b: number) => WFLOOR - (b - 0.5) * step;
+      ctx.strokeStyle = INKS[6]; ctx.fillStyle = INKS[6]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(COLA + COLW / 2, cy(1));
+      for (let b = 2; b <= nBlk; b++) ctx.lineTo(COLA + COLW / 2 + (b % 2 ? -14 : 14), cy(b)); ctx.stroke();
+      for (let b = 1; b <= nBlk; b++) ctx.fillRect(COLA + COLW / 2 + (b === 1 ? 0 : b % 2 ? -14 : 14) - 4, cy(b) - 4, 8, 8);
+      ctx.strokeStyle = INKS[6]; ctx.lineWidth = 2; ctx.strokeRect(COLA - 3, WFLOOR - nBlk * step - 1, COLW + 6, step);
+    }
   }, frame);
-  const line = s < T10 - 0.1 ? "one person's working week: 40 hours" : s < T40 ? 'ten times faster: ten weeks of work' : s < T40E + 0.1 ? 'and it never stops' : 'about forty working weeks, every week';
+  const hiA = wA > z * 1.04, lab = (t0: number) => c01((s - t0) / 0.2);
+  const gl = (v: number) => (v / z > 1.02 ? 0 : c01((v / z - 0.1) / 0.1));
+  const step40 = (40 / z) * WH;
   return <AbsoluteFill style={{background: '#000'}}>{canvas}<Svg>
-    {mv > 0.9 && <Tag x={OX + CELL + 20} y={OY - CELL - 60 + CELL / 2 + 9} t="one person, one week" size={24} c={K.mist} mono />}
-    {cells.map((c, i) => <rect key={i} x={c[0]} y={c[1]} width={CELL} height={CELL} fill="none" stroke="rgba(244,244,240,0.22)" strokeWidth={1} />)}
-    {show > 0 && <Tag x={OX + COLS * (CELL + GAP) - GAP} y={OY - 24} t={`${show} ${show === 1 ? 'week' : 'weeks'}`} size={28} anchor="end" mono />}
-    <Tag x={W / 2} y={OY + 4 * (CELL + GAP) + 80} t={line} size={34} anchor="middle" />
-    <Caption lines={['assumption: 10× a skilled person\'s speed, working 168 hours a week · 10 × 168 ÷ 40 ≈ 42 working weeks']} />
-  </Svg><Title t="One AI researcher, one week" sub="human work in ember, machine work in ink · one square = one working week" /></AbsoluteFill>;
+    {/* the shared linear axis: gridline stubs across both columns, labels beside the person's column */}
+    <line x1={COLP - 16} x2={COLP + COLW + 96} y1={WFLOOR} y2={WFLOOR} stroke={K.line} strokeWidth={1.5} />
+    <line x1={COLA - 16} x2={COLA + COLW + 16} y1={WFLOOR} y2={WFLOOR} stroke={K.line} strokeWidth={1.5} />
+    <line x1={COLP + COLW + 12} x2={COLP + COLW + 12} y1={WTOP - 10} y2={WFLOOR} stroke={K.line} strokeWidth={1} />
+    {WLADDER.map((v) => { const a = gl(v); return a > 0 && <g key={v} opacity={a}>
+      <line x1={COLP - 10} x2={COLP + COLW + 12} y1={yv(v)} y2={yv(v)} stroke={K.line} strokeOpacity={0.5} strokeDasharray="2 6" />
+      <line x1={COLA - 10} x2={COLA + COLW + 10} y1={yv(v)} y2={yv(v)} stroke={K.line} strokeOpacity={0.5} strokeDasharray="2 6" />
+      <Tag x={COLP + COLW + 22} y={yv(v) + 7} t={v.toLocaleString('en-US') + ' h'} size={20} c={K.mist} mono /></g>; })}
+    <Tag x={COLP + COLW + 22} y={WTOP - 22} t="output · hours of work" size={20} c={K.mist} mono />
+    {hiA && <g><path d={`M${COLA + 28},${WTOP - 6} L${COLA + 40},${WTOP - 18} L${COLA + 52},${WTOP - 6}`} fill="none" stroke={K.white} strokeWidth={2} />
+      <KTag x={COLA + COLW / 2} y={WTOP - 30} t={`↑ ${hrs(wA)}`} size={24} anchor="middle" mono /></g>}
+    {/* the shared clock */}
+    <KTag x={W / 2} y={262} t={clockTxt(cal)} size={40} anchor="middle" mono />
+    <g opacity={lab(5.6)}><Tag x={W / 2} y={292} t="the week, sped up" size={22} c={K.mist} anchor="middle" mono /></g>
+    {[[DP, '#F5E6DE'], [DA, INKS[1]]].map(([c]) => DAYS.map((d, i) => { const p = c as typeof DP, a = ringAng(9 + 24 * i + 12);
+      return <Tag key={p.x + d} x={p.x + Math.cos(a) * (DR + 62)} y={p.y + Math.sin(a) * (DR + 62) + 7} t={d[0]} size={20} c={K.mist} mono anchor="middle" />; }))}
+    {/* who is who */}
+    <g opacity={lab(1.84)}>
+      <KTag x={DP.x} y={DP.y + DR + 104} t="one of the best researchers · ×1" size={26} anchor="middle" />
+      <KTag x={DA.x} y={DA.y + DR + 104} t={`AI researcher · ×${Math.round(pA)}`} size={26} anchor="middle" c={pA > 1.05 ? INKS[1] : K.white} /></g>
+    <g opacity={lab(6.34)}><KTag x={DP.x} y={DP.y + DR + 136} t="9 to 5, Mon–Fri" size={24} anchor="middle" mono c={K.mist} /></g>
+    <g opacity={lab(6.66)}><KTag x={DA.x} y={DA.y + DR + 136} t="24/7" size={24} anchor="middle" mono c={K.mist} /></g>
+    {/* running totals under the columns */}
+    <KTag x={COLP + COLW / 2} y={WFLOOR + 42} t={hrs(wP)} size={30} anchor="middle" mono />
+    <KTag x={COLA + COLW / 2} y={WFLOOR + 42} t={hrs(wA)} size={30} anchor="middle" mono c={INKS[1]} />
+    <g opacity={lab(T_LAND)}>
+      <KTag x={COLP + COLW / 2} y={WFLOOR + 74} t="one working week" size={24} anchor="middle" />
+      <KTag x={COLA + COLW / 2} y={WFLOOR + 74} t="≈42 working weeks" size={24} anchor="middle" /></g>
+    {/* the bracket: the person's week = the AI's bottom 40 h block */}
+    {s > T_REL - 0.2 && <g opacity={lab(T_REL - 0.2)}>
+      <line x1={COLP + COLW} x2={COLA} y1={WFLOOR - step40} y2={WFLOOR - step40} stroke={EMBER[4]} strokeWidth={2} strokeDasharray="6 6" />
+      <rect x={COLA - 2} y={WFLOOR - step40} width={COLW + 4} height={step40} fill="none" stroke={EMBER[4]} strokeWidth={2} />
+      <KTag x={(COLP + COLW + COLA) / 2 + 120} y={WFLOOR - step40 - 14} t="40 h = one working week" size={22} anchor="middle" mono c={EMBER[4]} /></g>}
+    {nBlk > 0 && s < T_REL1 + 0.1 && <KTag x={COLA + COLW + 16} y={WFLOOR - (nBlk - 0.5) * step40 + 9} t={String(nBlk)} size={26} mono c={INKS[6]} />}
+    <g opacity={lab(T_REL1)}>
+      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 6} t="≈42" size={44} c={INKS[6]} />
+      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 40} t="working weeks" size={24} />
+      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 72} t="10 × 168 h ÷ 40 h ≈ 42" size={22} mono c={K.mist} /></g>
+    <Caption lines={['assumptions from the script: 10× the best people\'s speed, 24/7 (168 h a week) · 40 h = a standard working week',
+      'output in hours of a top researcher\'s work · first half-hour at ×1 · clock times illustrative · linear axis']} />
+  </Svg><Title t="One AI researcher, one week" sub="a person in ember, the AI in ink · hand = working pace, ring = the week" /></AbsoluteFill>;
 };

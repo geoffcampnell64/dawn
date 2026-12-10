@@ -38,10 +38,10 @@ Base ten is Powers of Ten (row 10, square 100, 1 km 10,000). The road is linear;
 - **Machine work: identical optical glass** (TCR refs: IOR 1.45, faint smoke).
   - Edges show **physically**: a 3 mm *frosted* chamfer catches the key, like machined acrylic. **No wireframe.**
 - **Ink:** Remotion corner-pins MINDS networks into the 200 nearest glass cubes and runs a relay along the road. Nothing is emissive.
-- **Trays:** basalt recesses with 1 cm grooves between the slots.
+- **Trays:** grooved basalt recesses.
 - **Ground:** a playa textured at every scale (pebbles, cracks, erosion fields), #33261F near the lanes, falling to black.
 - **Sun +6°** (Nishita), screen right, just out of frame. **Not +1°:** a 57 m cube shadow would bury the human lanes; at +6° a 6 m median keeps them lit.
-- **Lane x positions (m):** 1800 −40…−30 · 1900 −28…−18 · today −16…−6 · machines 0…10. The road advances in +y.
+- **Lanes x (m):** −40…−30 · −28…−18 · −16…−6 · machines 0…10; road +y.
 
 ## 3. Camera: one closed-form rule, A through B
 
@@ -55,7 +55,6 @@ Base ten is Powers of Ten (row 10, square 100, 1 km 10,000). The road is linear;
   - A raised-cosine ramp to 0.01 decades/s over 17-19 s, then a drift. Continuous rate, so the motion is C1.
 - **Why it cannot stutter:**
   - Bake one key per frame from the formula, LINEAR interpolation.
-  - The test fails if log s decreases or its second difference spikes.
 
 Projected at 1080p (checked numerically):
 
@@ -64,7 +63,7 @@ Projected at 1080p (checked numerically):
 | 0 | 30 m | 62 px | Today's row at x 458-913 |
 | 3.6 (crossing) | 69 m | 27 px | — |
 | 7.9 (2030) | 185 m | 10 px | The 2030 patch is about 100 px across |
-| 19 | 1.9 km | 1 px | Human row is a 7 px ember sliver. **The road's end is visible** at y 245, 74 px below the horizon. |
+| 19 | 1.9 km | 1 px | Human row a 7 px sliver; **road end visible**, 74 px below the horizon |
 
 ## 4. Dates and A → B
 
@@ -124,8 +123,5 @@ Projected at 1080p (checked numerically):
 
   - 100-frame resumable chunks.
   - No 12 fps + RIFE: repeating rows warp.
-- **First (READY, about 1 h):**
-  - The Q0 benchmark.
-  - Five 960×540 stills: the unit cube; the split with empty slots; the crossing; 2030; the 2040 road end.
-  - A 480p animatic of the B move.
+- **First (READY, ~1 h):** Q0 benchmark; five 960×540 stills (unit cube, split, crossing, 2030, road end); a 480p B animatic.
 - **Finals:** GATED on Geoff's yes.
