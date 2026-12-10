@@ -89,21 +89,21 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     const fs = specks.map(([x, y]) => [960 + (x - 960) / 6, GY + (y - GY) / 6]);
     const r = rng(2029), out: {nodes: number[]; ci: number; cell: number}[] = [];
     let tries = 0;
-    while (out.length < 72 && tries++ < 4000) {
+    while (out.length < 60 && tries++ < 4000) {
       let cur = Math.floor(r() * specks.length);
-      const d0 = Math.hypot(fs[cur][0] - PCX, fs[cur][1] - PCY); if (d0 < 280 || d0 > 1000) continue;
+      const d0 = Math.hypot(fs[cur][0] - PCX, fs[cur][1] - PCY); if (d0 < 250 || d0 > 820) continue;
       const nodes = [cur];
-      for (let h = 0; h < 9; h++) {
+      for (let h = 0; h < 12; h++) {
         const [cx, cy] = fs[cur], dc = Math.hypot(cx - PCX, cy - PCY); if (dc < 150) break;
         let best = -1, bs = -1e9;
         for (let j = 0; j < fs.length; j++) {
-          const dx = fs[j][0] - cx, dy = fs[j][1] - cy, dd = Math.hypot(dx, dy); if (dd < 60 || dd > 150) continue;
-          const gain = dc - Math.hypot(fs[j][0] - PCX, fs[j][1] - PCY); if (gain < 45) continue;
+          const dx = fs[j][0] - cx, dy = fs[j][1] - cy, dd = Math.hypot(dx, dy); if (dd < 50 || dd > 115) continue;
+          const gain = dc - Math.hypot(fs[j][0] - PCX, fs[j][1] - PCY); if (gain < 35) continue;
           const sc = gain / dd + r() * 0.35; if (sc > bs) { bs = sc; best = j; }
         }
         if (best < 0) break; nodes.push(best); cur = best;
       }
-      const [lx, ly] = fs[cur]; if (Math.hypot(lx - PCX, ly - PCY) > 190) continue;
+      const [lx, ly] = fs[cur]; if (Math.hypot(lx - PCX, ly - PCY) > 170) continue;
       out.push({nodes, ci: specks[nodes[0]][2], cell: cells.rest[out.length % cells.rest.length]});
     }
     return out;
@@ -290,7 +290,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       for (const ch of chains) {
         const n = ch.nodes.length, st = TA - n * 0.075; if (u < st) continue;
         const shown = Math.min(n, (u - st) / 0.075), pts = ch.nodes.map((s) => [wx(specks[s][0]), wy(specks[s][1])]); pts.push(cellC(ch.cell));
-        ctx.globalAlpha = chA; ctx.strokeStyle = INKS[ch.ci]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2.4;
+        ctx.globalAlpha = chA; ctx.strokeStyle = INKS[ch.ci]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
         for (let h = 1; h <= n; h++) { const g = Math.min(1, shown - (h - 1)); if (g <= 0) break; ctx.lineTo(pts[h - 1][0] + (pts[h][0] - pts[h - 1][0]) * g, pts[h - 1][1] + (pts[h][1] - pts[h - 1][1]) * g); }
         ctx.stroke(); for (let h = 0; h <= Math.floor(shown) && h < n; h++) ctx.fillRect(pts[h][0] - 4, pts[h][1] - 4, 8, 8);
