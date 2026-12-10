@@ -5,15 +5,15 @@
 // Exit: cardout/CardExit (cool-down + micro-descent) into the power lines at sunset.
 import React from 'react';
 import {HeatFrames} from '../type/HeatFrames';
-import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
+import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
 import lines from '../../../vo/P4/lines.json';
 
 const L = Object.fromEntries(lines.lines.map((l) => [l.line, l]));
 export const CARD_E = L.L89.start + L.L89.dur, CARD_N = L.L91.start;    // "...The Engine." ends; L91 starts
 export const CARD_END = cardEnd(CARD_N), NEXT_IN = nextIn(CARD_N);
 
+// Card progression k = 0.4 (cardout/CardExit cardStage, docs/card_progression.md).
 export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={5.55}
-  earth={{lat: 21, lon: -6, alt: 0.6, pitch: 53, heading: 90, decl: -20, sunLon: 100, dLon: 1.4, dSun: 0, grade: 0, dawn: 1.4, lights: 1,
-    heat: 1, heatR: 1.45, shiftX: 330, shiftY: 30}}>
+  earth={{lat: 21, lon: -6, heading: 90, decl: -20, dLon: 1.4, dSun: 0, grade: 0, lights: 1, heat: 1, heatR: 1.45, ...cardStage(4, -6)}}>
   <HeatFrames variant="part" part={4} mode="thermal" overlay />
 </CardExit>;

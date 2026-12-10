@@ -6,7 +6,7 @@
 // starts under it at 1.0 s), so its breath is set on the picture: E = 3.2 s (the ruler's cursor has reached 2041), N = 5.7 s.
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
+import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
 import {ease, F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -53,7 +53,6 @@ const Type: React.FC = () => {
 };
 
 export const Card: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={5.0} origin="62% 70%"
-  earth={{lat: 14, lon: 6, alt: 1.1, pitch: 22, heading: 95, decl: -20, sunLon: 70, dLon: 1.2, dSun: 0, grade: 0, dawn: 1.2, lights: 1,
-    heat: 1, heatR: 1.45, shiftX: 360, shiftY: -40}}>
+  earth={{lat: 14, lon: 6, heading: 95, decl: -20, dLon: 1.2, dSun: 0, grade: 0, lights: 1, heat: 1, heatR: 1.45, ...cardStage(7, 6)}}>  {/* k = 1: the end state (unchanged numbers) */}
   <Type />
 </CardExit>;

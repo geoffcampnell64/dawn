@@ -20,6 +20,24 @@ const fr = (s: number) => Math.round(s * FPS) / FPS;
 export const nextIn = (N: number) => fr(N - 0.73);              // the next shot starts here, under the card
 export const cardEnd = (N: number) => fr(N + 0.27);             // the card layer is gone; the shot is settled by N+0.4
 
+// ---- The progression across the Part cards (Geoff, review 3: "they should gradually change from the very first one to the last
+// one"; docs/card_progression.md). One number per card, k = 0 (Part Two) .. 1 (Part Seven), drives two things:
+//   the disc rises: the camera climbs (alt 0.62 -> 1.10, log-even) and tilts up off the limb (pitch 52 -> 22), so the top of the
+//     disc climbs the frame in even steps (~865 -> 370 px): a sliver of limb at Part Two, most of the planet at Part Seven;
+//   the hour: the sun moves from just behind the limb (first light, 144 deg from the camera's ground point) to late morning
+//     (64 deg), so each cool-down reveals a later hour of one dawn. Under full heat the sun is invisible; the exits show it.
+// Each card keeps its own face (lat, lon, heading, decl). Part Seven's card was already the end state; Part Two the start.
+export const CARD_K: Record<number, number> = {2: 0, 3: 0.2, 4: 0.4, 5: 0.6, 6: 0.8, 7: 1};
+export const cardStage = (part: number, lon: number) => {
+  const k = CARD_K[part] ?? 0;
+  return {
+    alt: Math.exp(lerp(Math.log(0.62), Math.log(1.1), k)), pitch: lerp(52, 22, k),
+    shiftX: Math.round(lerp(330, 360, k)), shiftY: Math.round(lerp(30, -40, k)),
+    sunLon: ((lon + lerp(144, 64, k) + 180) % 360 + 360) % 360 - 180,   // the sun east of the camera (every card looks east)
+    dawn: lerp(1.4, 1.2, k),
+  };
+};
+
 // Earth's own drift curve (earth/Earth.tsx), continued linearly past its old end so the drift never stops or jumps
 const driftE = (u: number) => u <= 1 ? (u * u * (3 - 2 * u)) * 0.5 + u * 0.5 : 1 + 0.5 * (u - 1);
 

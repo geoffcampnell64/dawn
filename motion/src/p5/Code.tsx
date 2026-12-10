@@ -5,7 +5,7 @@ import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {Earth} from '../earth/Earth';
 import {HeatFrames} from '../type/HeatFrames';
-import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
+import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {COL, HUMANS_END, IVORY_X, buildWorld, hull, project, setGlass, setHumans, World} from '../sectionA/cubeWorld';
 import {RigHost, Sky} from '../sectionA/cubeKit';
@@ -18,9 +18,9 @@ import {Caption, Clip, EMB, LINES, F_MACHINE, Floor, H, HEAT, Head, Label, LINE,
 const L5 = Object.fromEntries(LINES.map((l) => [l.line, l]));
 export const CARD_E = L5.L103.start + L5.L103.dur, CARD_N = L5.L105.start;    // "...The Hands." ends; L105 starts
 export const CARD_END = cardEnd(CARD_N), NEXT_IN = nextIn(CARD_N);
+// Card progression k = 0.6 (cardout/CardExit cardStage, docs/card_progression.md).
 export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={5.70}
-  earth={{lat: 33, lon: -14, alt: 0.6, pitch: 53, heading: 82, decl: 0, sunLon: 95, dLon: 1.6, dSun: 0, grade: 0, dawn: 1.2, lights: 1,
-    heat: 1, heatR: 1.45, shiftX: 330, shiftY: 30}}>
+  earth={{lat: 33, lon: -14, heading: 82, decl: 0, dLon: 1.6, dSun: 0, grade: 0, lights: 1, heat: 1, heatR: 1.45, ...cardStage(5, -14)}}>
   <HeatFrames variant="part" part={5} mode="thermal" overlay />
 </CardExit>;
 

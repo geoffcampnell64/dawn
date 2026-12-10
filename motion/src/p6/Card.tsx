@@ -9,9 +9,13 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {HeatFrames} from '../type/HeatFrames';
 import {Globe} from './Globe';
+import {cardStage} from '../cardout/CardExit';
 import {Caption, F_MACHINE, F_NARRATOR, FPS, Lab, MIST, WHITE, cue, fade, lerp, smooth, u01} from './kit';
 
 export const CARD_END = 9.05;
+// Card progression k = 0.8 (cardout/CardExit cardStage, docs/card_progression.md): the card starts higher, with more of the disc
+// up and the sun at mid-morning; the pull-back then carries on from there to the whole measured planet.
+const ST = cardStage(6, 56);
 const M0 = 3.1, M1 = 6.3;                    // the pull-back off the card, easing into the orbit
 const O0 = 3.4, O1 = 5.8, OMEGA = 7;          // the orbit ramps up to OMEGA deg/s, then stays constant to the cut
 // the year run: stepped, so every year shown is held long enough to read. 1880 held under the pull-back, then 1920, 1950, 1980,
@@ -44,8 +48,8 @@ export const Card: React.FC = () => {
   const crisis = cue('L123', 'crisis');
   const k0 = fade(s, 3.9, 4.4);                                    // the counter, ruler and key
   return <AbsoluteFill style={{background: '#000'}}>
-    <Globe lat={lerp(17, 26, m)} lon={lerp(56, 76, m) + drift - orbit(s)} alt={lerp(0.6, 2.05, m)} pitch={lerp(52, 0, m)} heading={lerp(78, 0, m)}
-      decl={-20} sunLon={140} heat={1 - a} heatR={1.45} shiftX={lerp(330, 300, m)} shiftY={lerp(30, 0, m)} dawn={1.2} anomMix={a} year={Y.A} year2={Y.B} yearT={Y.t} />
+    <Globe lat={lerp(17, 26, m)} lon={lerp(56, 76, m) + drift - orbit(s)} alt={lerp(ST.alt, 2.05, m)} pitch={lerp(ST.pitch, 0, m)} heading={lerp(78, 0, m)}
+      decl={-20} sunLon={ST.sunLon} heat={1 - a} heatR={1.45} shiftX={lerp(ST.shiftX, 300, m)} shiftY={lerp(ST.shiftY, 0, m)} dawn={ST.dawn} anomMix={a} year={Y.A} year2={Y.B} yearT={Y.t} />
     <div style={{opacity: typeO}}><HeatFrames variant="part" part={6} mode="thermal" overlay /></div>
     {/* the measured planet */}
     <div style={{position: 'absolute', left: 150, top: 300, opacity: k0}}>

@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import {rng} from '../abstract/Network';
 import {H, W} from '../lib/theme';
+import {CN} from './cubeNumbers';
 
 export const COL = {
   ink: '#0B0D12', horizon: '#11151D', ground: '#070A11', ember: '#F06A2A', ivory: '#ECE4D2', glass: '#3FA7C9', glassEdge: '#8FE3FF',
@@ -195,8 +196,7 @@ export const pop = (y: number) => {
 export const histN = (y: number) => pop(y) * 0.4384 * (3000 + (2128 - 3000) * (y - 1900) / 126) / 1000;
 
 // ---- the simulation's machine thinking work (data/wargame_labour_by_year.csv), trillion human-equivalent hours ----
-const MACH: [number, number][] = [[2027, 0.0006721], [2028, 0.05713], [2029, 4.984], [2030, 123.0], [2031, 866.9], [2032, 2121], [2033, 3890],
-  [2034, 7114], [2035, 11560], [2036, 16990], [2037, 26100], [2038, 42090], [2039, 67330], [2040, 108200]];
+const MACH: [number, number][] = CN.series;                 // the run's series lives in cubeNumbers.ts (one switch)
 export const machine = (y: number) => {                    // log-interpolated between year points
   if (y <= MACH[0][0]) return MACH[0][1];
   for (let i = 1; i < MACH.length; i++) if (y <= MACH[i][0]) {
