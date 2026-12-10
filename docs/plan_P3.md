@@ -24,7 +24,7 @@
 | 012 | CHANGE | "Real objects." (P3) | "batteries… magnets… membranes… alloys" → G: four real specimens, one key light; code light sweep lights each on its word. |
 | 013 | CHANGE | "Use the real thing." (P1) | "correct their own errors" → R: NIST/Fermilab dilution-fridge photo (PD), 2.5D + moving light; "2029" Gap Ruler marker. |
 | 014 | CHANGE | "No Spectral surface." | "AI-designed catalysts" → C on black: real catalyst surface, molecules bind, bonds snap. |
-| 015 | CHANGE | "Hero must be real cells." (P1) | "a predictive virtual cell" → R: live-cell timelapse (NIGMS, Cell Image Library CC, Commons); an ink model of it runs beside. |
+| 015 | CHANGE | "Real cells." (P1) | "a predictive virtual cell" → R: live-cell timelapse (NIGMS, Cell Image Library CC, Commons); an ink model of it runs beside. |
 | 016+017 | MERGE | "Mark the forecast." (P5, P6) | 100 trials enter phase II; 28 survive (ember, BIO/Informa); "catches most… on a computer": failures fade before a "first patient" line (ink); 45 survive (outlined, "forecast"); rare-disease tick. Hold. |
 | 018 | CHANGE | "Real brain, alive." (P4) | "Every cell type… catalogued" → C: real MRI brain shape (OpenNeuro CC0) filled with points by real cell classes (Siletti 2023, CC BY), drifting. |
 | 019 | REPLACE | "Generated patient: no." (P1) | "restore lost speech… walk again" → R: Lorach 2023 (walking) and Willett/Metzger 2023 (speech) Nature supplementary videos, CC BY 4.0. |
@@ -36,7 +36,7 @@
 | 025 | REPLACE | "Fake SEM." (P1) | "Tuberculosis follows" → R: CDC PHIL M. tuberculosis SEM (PD) or CC BY timelapse. |
 | 026 | REPLACE | "Real clinic." (P1, P2) | "eleven million health workers" → R: DVIDS/USAID PD footage of a crowded clinic; nurses and community health workers. |
 | 027-028 | KEEP | "Never still." (P4, P8) | "team of world-class specialists" → Minds join; "read the whole medical literature" → real PubMed titles stream. |
-| 029 | REPLACE | "A generated mother is the worst one." (P1) | "three in the morning… fever" → R: real parent and feverish child at night (Pexels/Pixabay, AI-filtered). Fallback G: bedside, thermometer at 39.4 °C, lit phone; screen in code answering in Swahili, Hindi, Spanish. |
+| 029 | REPLACE | "Generated mother: worst one." (P1) | "three in the morning… fever" → R: real parent and feverish child at night (Pexels/Pixabay, AI-filtered). Fallback G: bedside, thermometer at 39.4 °C, lit phone; screen in code answering in Swahili, Hindi, Spanish. |
 | 030-031 | KEEP | "Label it." | Wearable trace and outbreak map, "illustrative", alive. |
 | new | ADD | "Nothing on the air line." (P2) | "buildings clean their air" → R: far-UVC/HEPA install (Commons) + light sweep. |
 | 032+033 | MERGE | "One shot." (P6) | "seven to ten years" band builds; dates run along it, struck on "told the pain is normal"; "months" bar (forecast) holds. |
