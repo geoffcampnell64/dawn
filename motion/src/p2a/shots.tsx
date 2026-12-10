@@ -1,7 +1,7 @@
 // The P2A cut: one row per shot, start/end in Part Two seconds, landing on the recorded words.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {Card} from './Card';
+import {Card, CARD_END, NEXT_IN} from './Card';
 import {Takeoff} from './Takeoff';
 import {Tested} from './Tested';
 import {ApprovalLog, Lattice, Racing, Tls} from './Diagrams';
@@ -20,8 +20,8 @@ export type ShotProps = {at: number; dur: number};
 type Shot = {id: string; a: number; b: number; C: React.FC<ShotProps>};
 
 export const SHOTS: Shot[] = [
-  {id: 'P2-001 card', a: 0, b: 6.3, C: Card},
-  {id: 'P2-002 campus', a: 6.3, b: 10.6, C: Campus},
+  {id: 'P2-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent over the campus (cardout/CardExit)
+  {id: 'P2-002 campus', a: NEXT_IN, b: 10.6, C: Campus},           // starts under the card's dissolve
   {id: 'P2-003 takeoff', a: 10.6, b: 57.75, C: Takeoff},
   {id: 'P2-007 tested', a: 57.75, b: 72.0, C: Tested},
   {id: 'P2-009 log', a: 72.0, b: 78.9, C: ApprovalLog},

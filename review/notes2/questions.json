@@ -1,15 +1,318 @@
 [
- {"id":"r-premise","title":"Review · Premise \"The bend\" (Section B start)","body":"The dates 2027 and 2028–29 appear large as they're spoken. The simulation's computing curve bends upward (dashed from today), 4,000 runs fan out, then they fly into the run grid. Your notes on the lagging web fill and on the curves being confused are being fixed now (v07). Anything else here?","options":["Good","Change"],"clips":[["The premise",3]]},
- {"id":"r-hall","title":"Review · The data centre fills with minds (B6–B7)","body":"The hall goes to wireframe and fills with minds: 1 mark = 1 million AI researchers, 319 million at the start of 2027 (about the US population), growing toward 974 million. The walls bow, and the left wall snaps open on \"That changes\". Also: L23 re-recorded with \"Amodei\" fixed.","options":["Good","Change"],"clips":[["country of geniuses",2]]},
- {"id":"r-crowd","title":"Review · People vs minds: the 1-for-1 crowd (B10–B11)","body":"New art system: people are ember figures passing ivory papers hand to hand; machines stay as ink minds with instant relays. Pairs 1-for-1, then learning (a head fills slowly vs a copy snaps in), then the zoom-out to 4,200 minds on one problem.","options":["Good","Change"],"clips":[["ordinary professional",3]]},
- {"id":"r-peopleglobal","title":"Decision · Use the people figures elsewhere?","body":"Apply the same ember-figure style to other abstract scenes with people: A15 (the researcher's week), Part Two crowd beats and the Ending mediation beat, replacing the plain ember dots.","options":["Yes, everywhere","Only some","No"]},
- {"id":"r-climb","title":"Review · Singularity \"The climb\" (A17–A19)","body":"One continuous curve with no cuts. The loop rides its tip with laps shrinking, the minds speed up, and the camera pulls back continuously until the curve slams into the chips' limit line. A unified curve language across the METR, climb and premise charts is being designed now.","options":["Good","Change"],"clips":[["Each generation then",3]]},
- {"id":"r-metr","title":"Review · METR chart with the network fill back","body":"The live web fills the area under the measured curve (\"task lengths within reach\"), scaling with each zoom; points, error bars, fitted trend and today marker kept.","options":["Good","Change"],"clips":[["doubles about every",2]]},
- {"id":"r-week","title":"Review · The researcher's week vs the AI's (A15)","body":"Two pace clocks start level. The AI's speeds to ×10 and runs 24/7, its mind accelerating in lockstep, and its output climbs to about 42 working weeks against the person's one.","options":["Good","Change"],"clips":[["Once an AI system",2]]},
- {"id":"r-secC","title":"Review · Section C reworked","body":"New order: robots being built (PLACEHOLDER, you're sourcing) → the coded actuator (a real strain-wave gear running) → power plant → steel hall → counts with a spinning yellow arm and humanoid → humanoid (PLACEHOLDER) → container-port bottleneck instead of the skyscraper.","options":["Good","Change"],"clips":[["Physical work runs",5]]},
- {"id":"r-p5","title":"Review · Part Five first cut","body":"The whole Part, first cut (Michoud, Artemis II, Almería, desalination, the Moon). Weak spots: the job-fair footage (Commons blocked) and the generated mirror units, mass driver and tug stills. Add shot-by-shot notes further down.","options":["Good start","Needs work"],"clips":[["Part Five",1]]},
- {"id":"r-p6","title":"Review · Part Six first cut","body":"The whole Part, first cut (GISTEMP warming map, the heat map of South Asia, Perpetual Ocean, ER-2, the Pinatubo limb, the CO₂ chart). Weak spots: the coral and the direct-air-capture wall are generated stills; there's no rock-spreader footage.","options":["Good start","Needs work"],"clips":[["Part Six",1]]},
- {"id":"d-clips","title":"Action · Two clips I need from you","body":"(1) A modern humanoid working on a production line (Figure at BMW, Apptronik at Mercedes, UBTech Walker S at Zeekr/BYD, Agility Digit). (2) Robots being built (FANUC/ABB/KUKA robot factory). Licence: CC0, CC BY, public domain, or written permission. Put them in assets/incoming/ and push, or send me a link. Details: docs/sources_C.md","options":["On it","Use placeholders for now"]},
- {"id":"d-hosts","title":"Optional · Unblock a few sites?","body":"These would let me replace code stand-ins with real pages or footage: righttowarn.ai and leginfo.legislature.ca.gov (Ending: the whistleblower beat), www.ethnologue.com (languages), www.ecmwf.int (Part Four weather), www.iter.org and euro-fusion.org (fusion footage).","options":["Allow them","Not now"]},
- {"id":"d-coming","title":"Coming next (no action needed)","body":"In progress from your latest notes: six cube art-direction cards in code (on black, bold); six maths art-direction cards (no squares, better researcher-years visualisation); a full outcomes audit (data gaps vs decisions) with the glowing heat-map run grid back; one consistent curve language; the card exit as cool-down plus a micro-descent. Part Four and the Ending are rendering. Each lands on this page as a decision.","options":["OK"]}
+ {
+  "id": "r-premise",
+  "title": "Review · Premise \"The bend\" (Section B start)",
+  "body": "The dates 2027 and 2028–29 appear large as they're spoken. The simulation's computing curve bends upward (dashed from today), 4,000 runs fan out, then they fly into the run grid. Your notes on the lagging web fill and on the curves being confused are being fixed now (v07). Anything else here?",
+  "options": [
+   "Good",
+   "Change"
+  ],
+  "clips": [
+   [
+    "The premise",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "r-hall",
+  "title": "Review · The data centre fills with minds (B6–B7)",
+  "body": "The hall goes to wireframe and fills with minds: 1 mark = 1 million AI researchers, 319 million at the start of 2027 (about the US population), growing toward 974 million. The walls bow, and the left wall snaps open on \"That changes\". Also: L23 re-recorded with \"Amodei\" fixed.",
+  "options": [
+   "Good",
+   "Change"
+  ],
+  "clips": [
+   [
+    "country of geniuses",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "r-crowd",
+  "title": "Review · People vs minds: the 1-for-1 crowd (B10–B11)",
+  "body": "New art system: people are ember figures passing ivory papers hand to hand; machines stay as ink minds with instant relays. Pairs 1-for-1, then learning (a head fills slowly vs a copy snaps in), then the zoom-out to 4,200 minds on one problem.",
+  "options": [
+   "Good",
+   "Change"
+  ],
+  "clips": [
+   [
+    "ordinary professional",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "r-peopleglobal",
+  "title": "Decision · Use the people figures elsewhere?",
+  "body": "Apply the same ember-figure style to other abstract scenes with people: A15 (the researcher's week), Part Two crowd beats and the Ending mediation beat, replacing the plain ember dots.",
+  "options": [
+   "Yes, everywhere",
+   "Only some",
+   "No"
+  ]
+ },
+ {
+  "id": "r-climb",
+  "title": "Review · Singularity \"The climb\" (A17–A19)",
+  "body": "One continuous curve with no cuts. The loop rides its tip with laps shrinking, the minds speed up, and the camera pulls back continuously until the curve slams into the chips' limit line. A unified curve language across the METR, climb and premise charts is being designed now.",
+  "options": [
+   "Good",
+   "Change"
+  ],
+  "clips": [
+   [
+    "Each generation then",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "r-metr",
+  "title": "Review · METR chart with the network fill back",
+  "body": "The live web fills the area under the measured curve (\"task lengths within reach\"), scaling with each zoom; points, error bars, fitted trend and today marker kept.",
+  "options": [
+   "Good",
+   "Change"
+  ],
+  "clips": [
+   [
+    "doubles about every",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "r-week",
+  "title": "Review · The researcher's week vs the AI's (A15)",
+  "body": "Two pace clocks start level. The AI's speeds to ×10 and runs 24/7, its mind accelerating in lockstep, and its output climbs to about 42 working weeks against the person's one.",
+  "options": [
+   "Good",
+   "Change"
+  ],
+  "clips": [
+   [
+    "Once an AI system",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "r-secC",
+  "title": "Review · Section C reworked",
+  "body": "New order: robots being built (PLACEHOLDER, you're sourcing) → the coded actuator (a real strain-wave gear running) → power plant → steel hall → counts with a spinning yellow arm and humanoid → humanoid (PLACEHOLDER) → container-port bottleneck instead of the skyscraper.",
+  "options": [
+   "Good",
+   "Change"
+  ],
+  "clips": [
+   [
+    "Physical work runs",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "r-p5",
+  "title": "Review · Part Five first cut",
+  "body": "The whole Part, first cut (Michoud, Artemis II, Almería, desalination, the Moon). Weak spots: the job-fair footage (Commons blocked) and the generated mirror units, mass driver and tug stills. Add shot-by-shot notes further down.",
+  "options": [
+   "Good start",
+   "Needs work"
+  ],
+  "clips": [
+   [
+    "Part Five",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "r-p6",
+  "title": "Review · Part Six first cut",
+  "body": "The whole Part, first cut (GISTEMP warming map, the heat map of South Asia, Perpetual Ocean, ER-2, the Pinatubo limb, the CO₂ chart). Weak spots: the coral and the direct-air-capture wall are generated stills; there's no rock-spreader footage.",
+  "options": [
+   "Good start",
+   "Needs work"
+  ],
+  "clips": [
+   [
+    "Part Six",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "o-intro",
+  "title": "Outcomes · why it's confusing (summary)",
+  "body": "The simulation has two sets of 4,000 runs: with the Pact (701 = 17.5% pass all nine tests) and racing (263 = 6.6%). The grid labelled everything else \"don't\", which reads as 82% going badly. But most failures are recoverable (a moratorium or public concern 45.5%, financial crisis 28%, no dividend by 2035 20%). Proposal: three classes used everywhere: GOES WELL (all nine tests passed), FALLS SHORT (only recoverable failures), GOES BADLY WRONG (loss of control, great-power war, nuclear use, mass-casualty misuse, seizure of power). L1's coin flip stays the researchers' estimate of 'goes badly wrong' only. Also: the only survey on file gives a 5% median for extremely bad outcomes, so L1 needs named sources. The heat-map grid comes back: each dot flickers, then settles as a steady glow (well), dim dash (falls short) or dark ring (badly wrong), and sorts onto a 0–100% strip with 50% marked at the coin flip. Full audit: https://github.com/geoffcampnell64/dawn/blob/main/docs/outcomes_audit.md",
+  "options": [
+   "Makes sense",
+   "Rethink"
+  ],
+  "clips": [
+   [
+    "4,000",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "o-1",
+  "title": "Outcomes 1 · Use these three classes and names film-wide?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-2",
+  "title": "Outcomes 2 · \"Goes well\" = all nine tests passed?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-3",
+  "title": "Outcomes 3 · Count loss of control (including takeovers \"for our own good\") as badly wrong?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-4",
+  "title": "Outcomes 4 · Count warning-shot failures as badly wrong?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-5",
+  "title": "Outcomes 5 · Count misuse at 10,000+ deaths or $1 trillion as badly wrong (not falls short)?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-6",
+  "title": "Outcomes 6 · Count great-power war without nuclear use as badly wrong?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-7",
+  "title": "Outcomes 7 · Count a moratorium or high public concern as \"falls short\"?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-8",
+  "title": "Outcomes 8 · Will you export the per-run table (seed, arm, nine pass/fails, cause, first-failure quarter) for both arms? It's needed to show the real split.",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-9",
+  "title": "Outcomes 9 · Keep L41 \"nearly half\" (45.2%, includes warning shots)?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-10",
+  "title": "Outcomes 10 · Re-record L135 (\"mostly failed during the takeoff\") if the export doesn't show that timing?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-11",
+  "title": "Outcomes 11 · Show the racing twin grid in Part Two (L41)?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-12",
+  "title": "Outcomes 12 · Keep L1's coin flip only with named sources on screen?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "o-13",
+  "title": "Outcomes 13 · Keep the original ember heat look for the grid (an exception to the white-ink rule for computing power)?",
+  "body": "From the outcomes audit (see the summary card above).",
+  "options": [
+   "Yes",
+   "No",
+   "Discuss"
+  ]
+ },
+ {
+  "id": "d-clips",
+  "title": "Action · Two clips I need from you",
+  "body": "(1) A modern humanoid working on a production line (Figure at BMW, Apptronik at Mercedes, UBTech Walker S at Zeekr/BYD, Agility Digit). (2) Robots being built (FANUC/ABB/KUKA robot factory). Licence: CC0, CC BY, public domain, or written permission. Put them in assets/incoming/ and push, or send me a link. Details: docs/sources_C.md",
+  "options": [
+   "On it",
+   "Use placeholders for now"
+  ]
+ },
+ {
+  "id": "d-hosts",
+  "title": "Optional · Unblock a few sites?",
+  "body": "These would let me replace code stand-ins with real pages or footage: righttowarn.ai and leginfo.legislature.ca.gov (Ending: the whistleblower beat), www.ethnologue.com (languages), www.ecmwf.int (Part Four weather), www.iter.org and euro-fusion.org (fusion footage).",
+  "options": [
+   "Allow them",
+   "Not now"
+  ]
+ },
+ {
+  "id": "d-coming",
+  "title": "Coming next (no action needed)",
+  "body": "In progress from your latest notes: six cube art-direction cards in code (on black, bold); six maths art-direction cards (no squares, better researcher-years visualisation); a full outcomes audit (data gaps vs decisions) with the glowing heat-map run grid back; one consistent curve language; the card exit as cool-down plus a micro-descent. Part Four and the Ending are rendering. Each lands on this page as a decision.",
+  "options": [
+   "OK"
+  ]
+ }
 ]

@@ -70,15 +70,16 @@ export const makeLive = (rects: {x: number; y: number; w: number; h: number}[], 
   return {x: Float32Array.from(X), y: Float32Array.from(Y), c: Uint8Array.from(C), ph: Float32Array.from(P), cl: Int32Array.from(CL), nb, n};
 };
 /** draw the web at time s (seconds); `inside` clips nodes; `alpha` fades; epochs hold then snap */
-export const drawLive = (ctx: CanvasRenderingContext2D, web: LiveWeb, s: number, inside: (x: number, y: number) => boolean = () => true, alpha = 1, relay = true, epochLen = 0.7) => {
-  const {x, y, c, ph, nb, n} = web; if (alpha <= 0) return;
+/** `amp` scales the drift and snap jumps; `relays` = bold relay paths per epoch. Returns the drawn (jittered) positions. */
+export const drawLive = (ctx: CanvasRenderingContext2D, web: LiveWeb, s: number, inside: (x: number, y: number) => boolean = () => true, alpha = 1, relay = true, epochLen = 0.7, amp = 1, relays = 1) => {
+  const {x, y, c, ph, nb, n} = web; if (alpha <= 0) return null;
   const ep = Math.floor(s / epochLen), te = s - ep * epochLen, k = snap(te / 0.17);
   const X = new Float32Array(n), Y = new Float32Array(n), ok = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     // drift (slow wobble) + a snap jump on some epochs
     const j0 = hash(i, ep - 1) < 0.25 ? 1 : 0, j1 = hash(i, ep) < 0.25 ? 1 : 0;
-    const ax = (hash(i * 3, ep - 1) - 0.5) * 7 * j0, ay = (hash(i * 5, ep - 1) - 0.5) * 7 * j0, bx = (hash(i * 3, ep) - 0.5) * 7 * j1, by = (hash(i * 5, ep) - 0.5) * 7 * j1;
-    X[i] = x[i] + Math.sin(s * 0.9 + ph[i]) * 2.2 + ax + (bx - ax) * k; Y[i] = y[i] + Math.cos(s * 0.7 + ph[i] * 1.3) * 2.2 + ay + (by - ay) * k;
+    const J = 7 * amp, ax = (hash(i * 3, ep - 1) - 0.5) * J * j0, ay = (hash(i * 5, ep - 1) - 0.5) * J * j0, bx = (hash(i * 3, ep) - 0.5) * J * j1, by = (hash(i * 5, ep) - 0.5) * J * j1;
+    X[i] = x[i] + Math.sin(s * 0.9 + ph[i]) * 2.2 * amp + ax + (bx - ax) * k; Y[i] = y[i] + Math.cos(s * 0.7 + ph[i] * 1.3) * 2.2 * amp + ay + (by - ay) * k;
     ok[i] = inside(x[i], y[i]) ? 1 : 0;
   }
   ctx.lineWidth = 0.7;
@@ -101,11 +102,12 @@ export const drawLive = (ctx: CanvasRenderingContext2D, web: LiveWeb, s: number,
   }
   if (relay) {             // one bold relay per epoch: 4-6 hops through visible nodes, drawn hop by hop
     const vis: number[] = []; for (let i = 0; i < n; i += 3) if (ok[i]) vis.push(i);
-    if (vis.length > 8) {
-      let cur = vis[Math.floor(hash(91, ep) * vis.length)]; const path = [cur];
-      for (let h = 0; h < 5; h++) { let best = -1, bd = 1e9; for (let t = 0; t < 24; t++) { const j = vis[Math.floor(hash(h * 31 + t, ep * 7) * vis.length)]; if (path.includes(j)) continue; const d = Math.hypot(X[j] - X[cur], Y[j] - Y[cur]); if (d > 12 && d < bd) { bd = d; best = j; } } if (best < 0) break; path.push(best); cur = best; }
+    if (vis.length > 8) for (let r = 0; r < relays; r++) {
+      const sd = r * 977;
+      let cur = vis[Math.floor(hash(91 + sd, ep) * vis.length)]; const path = [cur];
+      for (let h = 0; h < 5; h++) { let best = -1, bd = 1e9; for (let t = 0; t < 24; t++) { const j = vis[Math.floor(hash(h * 31 + t + sd, ep * 7) * vis.length)]; if (path.includes(j)) continue; const d = Math.hypot(X[j] - X[cur], Y[j] - Y[cur]); if (d > 12 && d < bd) { bd = d; best = j; } } if (best < 0) break; path.push(best); cur = best; }
       const shown = Math.min(path.length - 1, Math.floor(te / 0.07));
-      ctx.globalAlpha = alpha; ctx.strokeStyle = INKS[1 + (ep % (INKS.length - 1))]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2.4;
+      ctx.globalAlpha = alpha; ctx.strokeStyle = INKS[1 + ((ep + r * 2) % (INKS.length - 1))]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.moveTo(X[path[0]], Y[path[0]]); for (let h = 1; h <= shown; h++) ctx.lineTo(X[path[h]], Y[path[h]]); ctx.stroke();
       for (let h = 0; h <= shown; h++) ctx.fillRect(X[path[h]] - 3.5, Y[path[h]] - 3.5, 7, 7);
     }
