@@ -51,7 +51,7 @@ for arm in ('Pact', 'ACT', 'NOACT'):
     for k in LAB + ['cubes_2030_v4conv', 'cubes_cal2030_total', 'solar_build_x_2040']:
         v = X[k].astype(float); lrows.append(dict(arm=arm, series=k, p10=v.quantile(.1), p50=v.median(), p90=v.quantile(.9),
                                                     share_nan=v.isna().mean()))
-LS = pd.DataFrame(lrows); LS.to_csv(os.path.join(D, 'labour_summary.csv'), index=False, float_format='%.4g')
+LS = pd.DataFrame(lrows); LS.to_csv(os.path.join(D, 'labour_summary.csv'), index=False, float_format='%.6g')
 # ---- 4. film numbers ----
 F = []
 def add(line, what, value, note=''): F.append(dict(line=line, what=what, value=value, note=note))

@@ -24,3 +24,4 @@ Do not touch v4 (must still verify: `cd ../v4/code && python verify.py`).
 - [x] tables.py -> reference/*.csv (tests.csv text updated for v5); stale v4 scripts removed from v5/code
 - Build decomposition (went-well medians, 2040): v4-rules ACT 15.2 TW/2,177x -> +recentring ACT 16.1/2,913x -> Pact 17.3/4,469x
 - [ ] README.md, then docs/wargame_review/V5_RESULTS.md
+- [x] tables drafted at /tmp/claude-0/s/986688174226/scratchpad/tables.md (regenerable from data/*.csv)
