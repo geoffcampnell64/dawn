@@ -15,3 +15,6 @@
 - raw/cse/: IIASA Climate Solutions Explorer v0.4 (Zenodo 10.5281/zenodo.10868066, CC BY 4.0): wet-bulb heatwave events (>=10 days above the local historical 97th percentile) at 1.2-3.5C warming. Alternative for P6-006.
 - Not downloadable: IHME causes of death and cervical cancer deaths (non-redistributable on OWID); P3-034/035 need WHO GHE or the IHME results tool.
 - co2_emissions_incl_land_use_world_gcp.csv: GCP total CO2 incl. land-use change, world (Gt), via OWID. Same basis as the simulation's net CO2 (42 Gt in 2027). P6-003.
+
+## ilo_employment_by_occupation_world.csv
+ILO modelled estimates, ILOSTAT series EMP_2EMP_SEX_OCU_NB (World, both sexes, thousands), fetched 10 Dec 2026 from rplumber.ilo.org. 2026: 3,638.7 million employed; ISCO-08 major groups 1-4 = 24.7%% (managers 3.5, professionals 10.5, technicians 5.9, clerks 4.7).
