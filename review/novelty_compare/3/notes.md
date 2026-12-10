@@ -1,0 +1,16 @@
+# #3 Stadium scale + counting line: Section C C4 robots today (L29) and C7–C9 fleet (L31)
+
+**Shots:** C4 `RobotsToday` (cue L29 "more" → "They") and C7–C9 `Fleet` (L31 "joints" → L33 "decisions"), motion/src/sectionC/SectionC.tsx.
+Before = renders/P1/SECTION-C_v05.mp4 (newest render; old VO L31 v4 numbers "18 million … 750 million"): before.mp4 = 14.64–29.04 s (C4), before_b.mp4 = 39.83–74.61 s (fleet).
+**Narration L29 (section s = clip s + 14.64):** more(15.14) than 5 million(15.84) industrial robots(16.72) are at work,(17.64) nearly all of them robot arms on production lines.(20.32) Humanoids(21.42) are the newest arrivals,(22.66) with about(23.52) sixty thousand(23.68) shipped(24.68) in 2026,(25.20) almost all by Chinese companies.(27.62)
+**Narration L31, v5 take (section s, from L31 start 34.75):** The joints(40.47) alone make up roughly half of what a humanoid costs.(43.07) Once robots are building(44.99) most of the robot factories,(46.03) the number(46.99) made each year(47.79) grows(48.07) with the fleet itself.(48.99) In the simulation(50.51) the fleet reaches about thirty million(52.51) by twenty thirty-five.(53.39) By twenty forty(55.07) it is nearly one and a half billion,(56.99) and robots have just begun to do more physical work than people.(60.79)
+
+**Before:** C4: square grid "one square = 10,000 robots" with KUKA arm and Apollo humanoid turntables; C7–C9: cost bar → squares spawning squares → year bars.
+**After (after.jpg, t ≈ 24.7 s "shipped"):** STAND-IN. The plan is a real aerial photo of a ~60,000-seat stadium with seats lit in code; both photo hosts refused this session (Wikimedia 429 rate limit, one try; Flickr 429; pd.w.org/rawpixel not allowed). So the bowl is drawn in code: exactly 60,000 seats lit cool (machine), "one stadium, full", and the typographic line "industrial robots at work: more than 5 million · about 85 stadiums" (5.08 M ÷ 60,000; the audit's 83 used 5.0 M).
+**After_b (after_b.jpg, t ≈ 52.5 s "thirty million"):** isometric hairline line; finished robots step off the end, spacing = 1 / robots made per year from the v5 run, so they crowd at the line's end (acceleration); fleet robots work the stations (feedback). Rough sketch: the walk overlaps the caption at bottom right.
+
+**Motion:** stadium: slow 2.5D push on the aerial; seats light in sweeps on "sixty thousand", hold, then the 85-stadiums line types on "more than 5 million" (order follows the narration: the line first at 15.8 s, the seats at 23.7 s).
+Line: units step off at the simulated rate (2027 → 2035 speeds up visibly); the fleet counter climbs to "about 30 million" on 52.5 s and to "nearly 1.5 billion" on 57 s.
+
+**Sources + licences:** IFR World Robotics 2026 (5.08 M in operation, end 2025); Smart Analytics Global, Aug 2026 (2026 humanoid forecast ≈ 60,000, >97% Chinese makers), as in the current caption. Fleet: wargame v5 Pact run 4316 (motion/src/data/labour.json: 5.6 M 2027, 28.6 M 2035, 1,482 M 2040). Photo to fetch when Commons allows: "California Memorial Stadium aerial view", Quintin Soloviev, CC BY 4.0 (Commons curid 177796622; ~63,000 seats) — or Geoff's pick.
+**Files:** motion/scratch/novelty/Stadium.tsx (N3-stadium), CountLine.tsx (N3-line).
