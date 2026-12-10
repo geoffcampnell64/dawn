@@ -1,9 +1,10 @@
 // Part Three, L75-L87 (medicine): one component for the whole span. Frame 0 = the start of L75 on the Part timeline
-// (195.682 s in vo/P3/lines.json); all times below are seconds from there, taken from vo/P3/words.json.
+// (201.612 s in vo/P3/lines.json since the VO v5 L65 re-record; was 195.682); all times below are seconds from there, taken from vo/P3/words.json.
 // The voice is muxed after the render (renders/P3/P3B_v01.mp4); music and effects come after picture lock.
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
+import {L} from '../p3a/timing';
 import {Clip, Says, ShotStart, Source, Still25} from './kit';
 import {Ageing, Averted, Causes, Endo, LifeExp, Mice} from './Charts';
 import {Sensors, Team} from './Codes';
@@ -12,7 +13,7 @@ import {Sorting} from './Sorting';
 import {Night} from './Night';
 import {Retina} from './Retina';
 
-export const P3B_START = 195.682;                                   // L75 start on the Part timeline
+export const P3B_START = L.L75;                                     // L75 start on the Part timeline (vo/P3/lines.json)
 export const P3B_SECONDS = 261.18;                                  // to the end of L87 (259.18) + 2 s tail
 export const P3B_FRAMES = Math.round(P3B_SECONDS * FPS);
 

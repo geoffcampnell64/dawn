@@ -1,7 +1,8 @@
-// P4-003+004 (L91 "Today the world's data centres draw ... About a fifth of it goes to AI."). One continuous unit chart,
+// P4-003+004 (L91 "Today the world's data centres draw ... About a quarter of it goes to AI."). One continuous unit chart,
 // 1 dot = 1 GW (about one large power station). The data centres' sliver (IEA: 415 TWh in 2024 ~ 47 GW) -> the world's
 // electricity fills in behind it (Ember: ~30,900 TWh generated in 2024 ~ 3.5 TW) -> a terawatt is one block of 1,000 dots
-// (held) -> the simulation adds dots quarter by quarter to end-2040 (15.2 TW) with the AI band on top (3.2 TW, 21%).
+// (held) -> the simulation adds dots quarter by quarter to end-2040 (17.4 TW) with the AI band on top (4.35 TW, 25%).
+// Numbers: p4/sim.json = wargame v5, Pact typical run that went well (run 4316). On screen only what is said; exact values in the source line.
 // Filled dots = measured; open rings = simulation (the dot grammar of "solid vs dashed"). Steel = neutral quantity (TW);
 // the AI band is in the minds' inks and stays alive (it twinkles in held-then-snapped epochs). Linear throughout; the only
 // camera move is one continuous zoom-out.
@@ -30,11 +31,11 @@ const END = S[S.length - 1];                                    // 2040.75: the 
 
 // camera keyframes: [time, scale, centre x, centre y] in chart space
 const CAM: [number, number, number, number][] = [
-  [13.25, 3.3, X0 + BW / 2, Y0 + BH / 2],
-  [17.6, 3.3, X0 + BW / 2, Y0 + BH / 2],
-  [20.4, 1.62, X0 + (4 * BW + 3 * G) / 2, Y0 + BH / 2 + 20],
-  [25.6, 1.62, X0 + (4 * BW + 3 * G) / 2, Y0 + BH / 2 + 20],
-  [29.4, 1.0, W / 2, H / 2],
+  [12.96, 3.3, X0 + BW / 2, Y0 + BH / 2],
+  [17.91, 3.3, X0 + BW / 2, Y0 + BH / 2],
+  [20.65, 1.62, X0 + (4 * BW + 3 * G) / 2, Y0 + BH / 2 + 20],
+  [26.09, 1.62, X0 + (4 * BW + 3 * G) / 2, Y0 + BH / 2 + 20],
+  [30.05, 1.0, W / 2, H / 2],
 ];
 const cam = (s: number) => {
   let i = 0; while (i < CAM.length - 1 && s > CAM[i + 1][0]) i++;
@@ -49,20 +50,20 @@ export const Units: React.FC = () => {
   const [k, cx, cy] = cam(s);
   const toS = (x: number, y: number): [number, number] => [(x - cx) * k + W / 2, (y - cy) * k + H / 2];
   // the year the simulation has reached, and the counts it implies
-  const yr = lerp(2027, END[0], smooth((s - 25.7) / 3.6));
-  const simOn = s >= 25.7;
+  const yr = lerp(2027, END[0], smooth((s - 26.19) / 3.6));
+  const simOn = s >= 26.19;
   const total = simOn ? Math.max(TODAY_N, Math.round(simAt(yr, 1) * 1000)) : TODAY_N;
   const ai = simOn ? Math.max(DC, Math.round(simAt(yr, 2) * 1000)) : DC;
-  const world = fade(s, 17.4, 17.6);                                     // the world's electricity starts filling
-  const fillN = s < 17.4 ? 0 : Math.round(lerp(DC, TODAY_N, smooth((s - 17.4) / 2.3)));
-  const slide = smooth((s - 18.4) / 1.4);                                // the data-centre sliver slides to the top of the stack
+  const world = fade(s, 17.65, 17.91);                                     // the world's electricity starts filling
+  const fillN = s < 17.65 ? 0 : Math.round(lerp(DC, TODAY_N, smooth((s - 17.65) / 2.3)));
+  const slide = smooth((s - 18.72) / 1.4);                                // the data-centre sliver slides to the top of the stack
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-cx, -cy);
     const r = P * 0.36, lw = 1.1 / k + 0.25;
     // block frames: faint once the world arrives; the first one brightens on "a terawatt"
-    const tw = fade(s, 21.3, 21.8) * (1 - 0.55 * fade(s, 25.4, 26.2));
+    const tw = fade(s, 21.7, 22.2) * (1 - 0.55 * fade(s, 25.74, 26.76));
     for (let b = 0; b < NB; b++) {
       const [bx, by] = blockXY(b), lit = b === 0 ? tw : 0;
       const shown = b * 1000 < (simOn ? total : Math.max(fillN, 1)) || (b < 16 && simOn);
@@ -97,7 +98,7 @@ export const Units: React.FC = () => {
     }
     ctx.globalAlpha = 1;
     // "a tenth of a terawatt": the first 100 slots outlined (only while the sliver is alone)
-    const tenth = fade(s, 15.3, 15.8) * (1 - fade(s, 17.3, 17.7));
+    const tenth = fade(s, 15.46, 15.96) * (1 - fade(s, 17.57, 18.02));
     if (tenth > 0) {
       const [ax, ay] = slot(0), [bx2, by2] = slot(99), x0 = ax - P / 2, y0 = ay - P / 2;
       ctx.strokeStyle = `rgba(245,230,222,${tenth})`; ctx.lineWidth = 1.5 / k; ctx.setLineDash([5 / k, 4 / k]);
@@ -109,17 +110,18 @@ export const Units: React.FC = () => {
 
   // labels, placed in screen space from chart space
   const [dx, dy] = toS(X0 + 10 * P, Y0 + 2 * P);
-  const lDC = fade(s, 13.6, 14.1) * (1 - fade(s, 17.3, 17.6));
+  const lDC = fade(s, 13.67, 14.34) * (1 - fade(s, 17.57, 17.91));
   const [tx, ty] = toS(X0 + BW, Y0 + 2.5 * P);
   const [b1x, b1y] = toS(X0 + BW / 2, Y0 + BH);
-  const lW = fade(s, 18.9, 19.5) * (1 - fade(s, 25.3, 25.7));
+  const lW = fade(s, 19.42, 19.82) * (1 - fade(s, 25.48, 26.19));
   const [wx, wy] = toS(X0 + 3.52 * (BW + G) - G, Y0 + BH);
-  const lTW = fade(s, 21.4, 21.9) * (1 - fade(s, 25.3, 25.7));
+  const lTW = fade(s, 21.84, 22.3) * (1 - fade(s, 25.48, 26.19));
   const [ex, ey] = toS(...slot(Math.max(0, total - 1)));
-  const l15 = fade(s, 29.1, 29.6), l4 = fade(s, 31.4, 31.9), lAI = fade(s, 33.95, 34.4);
+  const l15 = fade(s, 29.6, 30.35), l4 = fade(s, 32.25, 33.15), lAI = fade(s, 35.21, 35.79);
     const [qx, qy] = toS(X0, Y0);
   const [q2x] = toS(X0 + 3.52 * (BW + G) - G, 0);
-  const [a0x, a0y] = toS(...slot(Math.max(0, total - ai))), [a1x] = toS(X0 + 3 * (BW + G) + BW, 0), [, rowB] = toS(0, Y0 + 3 * (BH + G) - G);
+  const bA = Math.floor((END[1] - END[2]) * 1000 / 1000), bZ = Math.floor((END[1] * 1000 - 1) / 1000);       // blocks holding AI's dots at the end
+  const [a0x] = toS(blockXY(bA)[0], 0), [a1x] = toS(blockXY(bZ)[0] + BW, 0), [, rowB] = toS(0, Y0 + 3 * (BH + G) - G);
   const yearShown = simOn ? (yr >= END[0] - 0.01 ? 'end of 2040' : String(Math.floor(yr))) : '2024';
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
@@ -137,27 +139,27 @@ export const Units: React.FC = () => {
         <Tag x={b1x} y={b1y + 52} t="1 terawatt = 1,000 dots" size={30} anchor="middle" />
         <Tag x={b1x} y={b1y + 84} t="about a thousand large power stations" size={21} anchor="middle" c={K.mist} mono />
       </g>
-      {simOn && <g opacity={fade(s, 25.5, 26)}>
+      {simOn && <g opacity={fade(s, 26.02, 26.48)}>
         <Tag x={W - 110} y={196} t={yearShown} size={44} anchor="end" mono />
         <Tag x={W - 110} y={226} t="simulation" size={20} anchor="end" c={K.mist} mono />
       </g>}
       <g opacity={l15}>
-        <Tag x={Math.min(ex + 30, W - 330)} y={ey + 64} t={`${(total / 1000).toFixed(1)} TW`} size={44} />
+        <Tag x={Math.min(ex + 30, W - 330)} y={ey + 64} t="about 17 TW" size={44} />
         <Tag x={Math.min(ex + 30, W - 330)} y={ey + 96} t="end of 2040 · simulation" size={20} c={K.mist} mono />
       </g>
       <g opacity={l4}>
         <path d={`M${qx},${qy - 14} V${qy - 26} H${q2x} V${qy - 14}`} fill="none" stroke={K.white} strokeWidth={1.5} />
         <Tag x={(qx + q2x) / 2} y={qy - 40} t="today: about 3.5 TW" size={22} anchor="middle" c={K.mist} mono />
-        <Tag x={W - 110} y={qy - 40} t="about four times as much by the end of 2040" size={26} anchor="end" />
+        <Tag x={W - 110} y={qy - 40} t="more than four times as much by the end of 2040" size={26} anchor="end" />
       </g>
       <g opacity={lAI}>
-        <path d={`M${X0 - 2},${rowB + 14} V${rowB + 26} H${a1x} V${rowB + 14}`} fill="none" stroke={K.white} strokeWidth={1.5} />
-        <Tag x={X0} y={rowB + 66} t={`AI: ${END[2].toFixed(1)} TW, about a fifth`} size={32} />
+        <path d={`M${a0x - 2},${rowB + 14} V${rowB + 26} H${a1x} V${rowB + 14}`} fill="none" stroke={K.white} strokeWidth={1.5} />
+        <Tag x={a0x} y={rowB + 66} t="AI: about a quarter" size={32} />
       </g>
-      <Tag x={110} y={H - 40} t={s < 25.5 ? 'IEA, Energy and AI (2025): data centres 415 TWh in 2024 · Ember: world generation ~30,900 TWh in 2024 · 1 dot = 1 GW, yearly average · filled = measured'
-        : 'Simulation · typical good run · not a forecast · open squares = simulated · AI 3.15 of 15.17 TW (21%) in the last quarter of 2040'} size={18} c={K.mist} mono />
+      <Tag x={110} y={H - 40} t={s < 26.02 ? 'IEA, Energy and AI (2025): data centres 415 TWh in 2024 · Ember: world generation ~30,900 TWh in 2024 · 1 dot = 1 GW, yearly average · filled = measured'
+        : `Simulation (Pact) · typical run that went well · not a forecast · open squares = simulated · end of 2040: ${END[1].toFixed(2)} TW, AI ${END[2].toFixed(2)} TW (${Math.round(END[2] / END[1] * 100)}%)`} size={18} c={K.mist} mono />
     </Svg>
     <Title t="Electricity" sub="one dot = one gigawatt, the output of a large power station" />
   </AbsoluteFill>;
 };
-const tenth = (s: number) => fade(s, 15.3, 15.8) * (1 - fade(s, 17.3, 17.7));
+const tenth = (s: number) => fade(s, 15.46, 15.96) * (1 - fade(s, 17.57, 18.02));

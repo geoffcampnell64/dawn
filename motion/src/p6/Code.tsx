@@ -1,11 +1,11 @@
 // P6 code shots:
-//  Termination  P6-016 (L129, 125.45 -> 150.9): ONE illustrative panel, kept apart from the measured charts. x = years after the
+//  Termination  P6-016 (L129, 126.18 -> 151.63): ONE illustrative panel, kept apart from the measured charts. x = years after the
 //               releases start (no dates). Releases hold the line flat while the warming they hide grows underneath; every release
 //               is a tick, checked ("monitored"); on "end suddenly" the ticks stop and the line jumps back within a few years. Dashed.
-//  PactCooling  P6-017 (L129, 150.9 -> 157.15): the Pact returns (same two-half frame as Part Two); planetary cooling takes its place
+//  PactCooling  P6-017 (L129, 151.63 -> 157.83): the Pact returns (same two-half frame as Part Two); planetary cooling takes its place
 //               in the international half: a shared control every country is linked to, none alone.
-//  Ruler2290    P6-025 (L133, 219.35 -> 226.95): the Gap Ruler zooms out (linear) to 2300; 2140 and 2290 land on their words.
-//  Grind        P6-022 (L131, 189.4 -> 196.9): look B. A 1 m basalt cube in rain; it splits x8, x64, ... and the exposed
+//  Ruler2290    P6-025 (L133, 220.49 -> 228.09): the Gap Ruler zooms out (linear) to 2300; 2140 and 2290 land on their words.
+//  Grind        P6-022 (L131, 189.9 -> 197.62): look B. A 1 m basalt cube in rain; it splits x8, x64, ... and the exposed
 //               surface is counted (6 n m² for n cuts a side) up to flour (20 µm grains: 300,000 m²).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';

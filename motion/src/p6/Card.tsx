@@ -1,4 +1,4 @@
-// P6-001 + P6-002 (Part 0 -> 9.05 s), one continuous shot.
+// P6-001 + P6-002 (Part 0 -> 8.89 s), one continuous shot.
 // P6-001 "Part Six. The Home.": the approved Part card (heat-vision Earth + type/HeatFrames overlay, as P3A's card); Part Six's
 // face is South Asia (plan_film_wide: "P6 South Asia burning, leads into P6-002"): the camera sits over the Arabian Sea looking east.
 // P6-002 "All of this happens on a planet in crisis": the camera pulls straight back off the card (the card's exit) and eases into
@@ -12,16 +12,16 @@ import {Globe} from './Globe';
 import {cardStage} from '../cardout/CardExit';
 import {Caption, F_MACHINE, F_NARRATOR, FPS, Lab, MIST, WHITE, cue, fade, lerp, smooth, u01} from './kit';
 
-export const CARD_END = 9.05;
+export const CARD_END = 8.89;
 // Card progression k = 0.8 (cardout/CardExit cardStage, docs/card_progression.md): the card starts higher, with more of the disc
 // up and the sun at mid-morning; the pull-back then carries on from there to the whole measured planet.
 const ST = cardStage(6, 56);
-const M0 = 3.1, M1 = 6.3;                    // the pull-back off the card, easing into the orbit
-const O0 = 3.4, O1 = 5.8, OMEGA = 7;          // the orbit ramps up to OMEGA deg/s, then stays constant to the cut
+const M0 = 3.1, M1 = 6.26;                   // the pull-back off the card, easing into the orbit
+const O0 = 3.4, O1 = 5.77, OMEGA = 7;         // the orbit ramps up to OMEGA deg/s, then stays constant to the cut
 // the year run: stepped, so every year shown is held long enough to read. 1880 held under the pull-back, then 1920, 1950, 1980,
 // then every decade, then 2025 held to the cut. Each step is a short dissolve (the counter rolls through the years between).
 const KEYS = [1880, 1920, 1950, 1980, 1990, 2000, 2010, 2020, 2025];
-const ST0 = 4.75, ST1 = 8.45, DIS = 0.18;
+const ST0 = 4.75, ST1 = 8.33, DIS = 0.18;
 const stepT = (k: number) => ST0 + ((k - 1) * (ST1 - ST0)) / (KEYS.length - 2);   // centre of the dissolve into KEYS[k]
 const yearsAt = (s: number) => {
   for (let k = 1; k < KEYS.length; k++) {

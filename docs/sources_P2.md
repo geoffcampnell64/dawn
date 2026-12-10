@@ -61,11 +61,11 @@ Not obtained (blocked): Minuteman III (IA DOD104670452, PD), Perdix (Commons, 57
 |---|---|---|---|
 | L46a autonomy (188.7-194.0) | DoD "Perdix Swarm Demonstration", China Lake, 25 Oct 2016 (DVIDS 103983712), Commons file "DOD 103983712-1024x576-1769k.webm" (assets/broll/P2/P2A_commons_perdix_DOD103983712.webm), in 49.3 s, out 55.0 s: three F/A-18Fs releasing the swarm -> motion/public/p2a/perdix.mp4 | Public domain (US DoD) | Real autonomous-system test. **1024x576 source, upscaled** (below the 1080p rule; only copy reachable). DoD Directive 3000.09 (25 Jan 2023) cited in the caption only. |
 | L46b uncrewed (194.0-198.1) | NASA ARC-20130816-AAV3521 (AV-6 Global Hawk landing, Wallops), in 12.5 s -> motion/public/p2a/drone.mp4 | Public domain (NASA) | 1280x720 source, upscaled. |
-| L46c (198.1-204.433) | code (MINDS rivals) | own | No command-centre footage reachable. |
+| L46c (197.63-203.963) | code (MINDS rivals) | own | No command-centre footage reachable. |
 | park / lab | re-graded (previous grades were truncated files): Pixabay 37359 in 0 s, Pixabay 76395 in 0 s | Pixabay CL | single ffmpeg pass (lanczos 1080p, deep-black curve, light grain). |
 Blocked this pass: DVIDS API key rejected ("not in a valid format"); DVIDS web pages load but the video host (d34w7g4gy10iej.cloudfront.net) is refused by the session proxy; upload.wikimedia.org still 429 (USV demonstration 968332, Minuteman III, chamber).
 
-## P2B builder (L47-L61, span = Part time - 204.433 s) · what the cut uses (appended 10 Dec 2026)
+## P2B builder (L47-L61, span = Part time - 203.963 s) · what the cut uses (appended 10 Dec 2026)
 | Shot (span s) | Source | Licence | Notes |
 |---|---|---|---|
 | P2-022a White House (11.1-15.0) | Pixabay 239282 (InOldNews), in 2.0 s -> motion/public/p2b/whitehouse.mp4 | Pixabay CL | "The same government". |

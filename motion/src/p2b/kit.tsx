@@ -1,5 +1,5 @@
-// P2B shared bits (Part Two, L47-L61). Frame 0 of P2B = Part Two time 204.433 s. All shot times here are seconds on the
-// P2B span (span time = Part time - 204.433), landing on the recorded words (vo/P2/words.json).
+// P2B shared bits (Part Two, L47-L61). Frame 0 of P2B = Part Two time 203.963 s. All shot times here are seconds on the
+// P2B span (span time = Part time - 203.963), landing on the recorded words (vo/P2/words.json).
 // Same caption and footage grammar as p2a (copied, not imported, so the two folders stay independent).
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -10,7 +10,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {useLayoutEffect, useRef} from 'react';
 import {H as HH, W as WW} from '../lib/theme';
 
-export const P2B_AT = 204.433;
+export const P2B_AT = 203.963;
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));        // hard ease-out (the minds' snap)
 export const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));

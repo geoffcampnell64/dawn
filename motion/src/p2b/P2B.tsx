@@ -1,4 +1,4 @@
-// P2B · Part Two, L47-L61 (Part time 204.433 s -> end). One row per shot; a/b in span seconds (Part time - 204.433),
+// P2B · Part Two, L47-L61 (Part time 203.963 s -> end). One row per shot; a/b in span seconds (Part time - 203.963),
 // cut on the recorded words (vo/P2/words.json). Hard cuts; the Part ends on the coin and dips to black.
 // The voice is muxed in afterwards with ffmpeg (renders/P2/P2B_v01.mp4); Audio tags here are for preview in the Studio.
 import React from 'react';
@@ -8,7 +8,7 @@ import {SHOTS} from './shots';
 import {P2B_AT} from './kit';
 import lines from '../../../vo/P2/lines.json';
 
-export const P2B_END = 249.38 + 2.0;     // L61 ends at 453.81 Part time; ~2 s tail on the coin, then black
+export const P2B_END = 249.38 + 2.0;     // L61 ends at 453.343 Part time; ~2 s tail on the coin, then black
 export const P2B_FRAMES = Math.round(P2B_END * FPS);
 
 export const P2B: React.FC<{voice?: boolean}> = ({voice = false}) => <AbsoluteFill style={{background: '#000'}}>

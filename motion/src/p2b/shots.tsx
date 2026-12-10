@@ -1,4 +1,4 @@
-// The P2B cut: one row per shot, a/b = start/end in span seconds (Part time - 204.433), cut on the recorded words.
+// The P2B cut: one row per shot, a/b = start/end in span seconds (Part time - 203.963), cut on the recorded words.
 import React from 'react';
 import {Template} from './Template';
 import {Gate} from './Gate';

@@ -17,15 +17,15 @@ const Hatch: React.FC<{id: string; c: string}> = ({id, c}) => <pattern id={id} w
 // ---------------- 005-007 (L93) the bet: the race's gas plants run 40 years; their CO2 stays for centuries ----------------
 export const Bet: React.FC = () => {
   const s = useT();
-  const z = smooth((s - 62.0) / 2.2);                                   // zoom out from 2020-2072 to 2020-2520 on "centuries"
+  const z = smooth((s - 63.52) / 2.2);                                   // zoom out from 2020-2072 to 2020-2520 on "centuries"
   const X0 = 2020, X1 = lerp(2072, 2520, z), l = 180, r = W - 160;
   const xp = (y: number) => l + ((y - X0) / (X1 - X0)) * (r - l);
   const yA = 360, yB = 520, yC = 700, bh = 64;
-  const ax = fade(s, 46.8, 47.4);
-  const race = snap((s - 47.9) / 0.8);                                  // gas plants built in the race, 2027-2030
-  const clean = snap((s - 49.5) / 1.4), big = smooth((s - 54.3) / 1.0), fail = smooth((s - 56.0) / 0.6);
-  const run = smooth((s - 58.4) / 2.2);                                 // the same plants run for 40 years
-  const co2 = smooth((s - 61.6) / 1.4), co2far = smooth((s - 62.4) / 2.4);
+  const ax = fade(s, 48.32, 48.92);
+  const race = snap((s - 49.42) / 0.8);                                  // gas plants built in the race, 2027-2030
+  const clean = snap((s - 51.02) / 1.4), big = smooth((s - 55.82) / 1.0), fail = smooth((s - 57.52) / 0.6);
+  const run = smooth((s - 59.92) / 2.2);                                 // the same plants run for 40 years
+  const co2 = smooth((s - 63.12) / 1.4), co2far = smooth((s - 63.92) / 2.4);
   const ticks = z < 0.5 ? [2020, 2030, 2040, 2050, 2060, 2070] : [2100, 2200, 2300, 2400, 2500];
   const gasEnd = lerp(2030, 2070, run);
   const cEnd = lerp(2027, lerp(2070, 2520, co2far), co2);
@@ -67,21 +67,21 @@ export const Bet: React.FC = () => {
 const PR = price as [number, number][];
 export const Price: React.FC = () => {
   const s = useT();
-  const z = smooth((s - 75.7) / 1.6);
+  const z = smooth((s - 77.05) / 1.6);
   const X0 = lerp(1975, 2010, z), X1 = 2025.6, Y1 = lerp(140, 3, z);
   const P = {l: 230, r: W - 560, t: 250, b: 850};
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (Math.min(v, Y1 * 1.15) / Y1) * (P.b - P.t);
-  const end = lerp(1975, 2025, smooth((s - 72.4) / 2.8));
+  const end = lerp(1975, 2025, smooth((s - 73.87) / 2.8));
   const pts = PR.filter(([x]) => x <= end + 1e-6 && x >= X0 - 1);
   const d = pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
   const yt = z < 0.5 ? [0, 20, 40, 60, 80, 100, 120, 140] : [0, 0.5, 1, 1.5, 2, 2.5, 3];
   const xt = z < 0.5 ? [1975, 1985, 1995, 2005, 2015, 2025] : [2010, 2013, 2016, 2019, 2022, 2025];
   const to = z < 0.5 ? 1 - z * 2 : z * 2 - 1;
   const last = PR[PR.length - 1];
-  const q = fade(s, 77.8, 78.4);
+  const q = fade(s, 78.99, 79.5);
   return <AbsoluteFill style={{background: '#000'}}><Svg>
-    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} opacity={fade(s, 70.3, 70.8)} />
-    <g opacity={to * fade(s, 70.3, 70.8)}>
+    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} opacity={fade(s, 71.81, 72.31)} />
+    <g opacity={to * fade(s, 71.81, 72.31)}>
       {yt.map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke="rgba(255,255,255,0.06)" />
         <Tag x={P.l - 16} y={yp(v) + 7} t={z < 0.5 ? `$${v}` : `$${v.toFixed(2)}`} size={20} c={K.mist} anchor="end" mono /></g>)}
       {xt.map((x) => <Tag key={x} x={xp(x)} y={P.b + 40} t={String(x)} size={20} c={K.mist} anchor="middle" mono />)}
@@ -89,12 +89,12 @@ export const Price: React.FC = () => {
     <svg x={P.l} y={P.t - 60} width={P.r - P.l + 10} height={P.b - P.t + 61} viewBox={`${P.l} ${P.t - 60} ${P.r - P.l + 10} ${P.b - P.t + 61}`}>
       <path d={d} fill="none" stroke={STEEL} strokeWidth={3.5} />
     </svg>
-    <g opacity={fade(s, 72.4, 72.9) * (1 - z)}><Tag x={xp(1975) + 18} y={yp(132.4) + 8} t="$132 per watt, 1975" size={30} /></g>
-    {end > 2024.9 && <g opacity={fade(s, 75.1, 75.5)}>
+    <g opacity={fade(s, 73.87, 74.28) * (1 - z)}><Tag x={xp(1975) + 18} y={yp(132.4) + 8} t="$132 per watt, 1975" size={30} /></g>
+    {end > 2024.9 && <g opacity={fade(s, 76.42, 76.85)}>
       <circle cx={xp(last[0])} cy={yp(last[1])} r={7} fill={STEEL} />
       <Tag x={xp(last[0]) + 18} y={yp(last[1]) + (z > 0.5 ? 10 : -16)} t="$0.12, 2025" size={34} />
     </g>}
-    <g opacity={fade(s, 76.9, 77.4)}>
+    <g opacity={fade(s, 78.24, 78.59)}>
       <Tag x={xp(2022) + 14} y={yp(0.367) - 24} t="2021–22: prices rose for a while" size={22} c={K.mist} mono />
     </g>
     <g opacity={q}>
@@ -115,13 +115,13 @@ const CAP: [number, number][] = [[2010, 0.041], [2011, 0.071], [2012, 0.101], [2
   [2018, 0.509], [2019, 0.627], [2020, 0.771], [2021, 0.942], [2022, 1.177], [2023, 1.624], [2024, 2.221], [2025, 2.85]];
 export const Capacity: React.FC = () => {
   const s = useT();
-  const sh = smooth((s - 88.2) / 1.0);                                   // the bars make room for the electricity bar
+  const sh = smooth((s - 89.63) / 1.0);                                   // the bars make room for the electricity bar
   const P = {l: 230, r: W - 380, t: 250, b: lerp(870, 560, sh)};
   const bw = (P.r - P.l) / CAP.length, Y1 = 3.3;
   const yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const three = fade(s, 85.6, 86.1);
-  const grow = (i: number) => snap((s - (80.5 + i * 0.09)) / 0.45);
-  const e = snap((s - 89.3) / 0.9), sol = snap((s - 90.3) / 0.6);
+  const three = fade(s, 87.03, 87.5);
+  const grow = (i: number) => snap((s - (81.87 + i * 0.09)) / 0.45);
+  const e = snap((s - 90.73) / 0.9), sol = snap((s - 91.65) / 0.6);
   const EL = {l: 230, r: W - 230, y: 760, h: 90}, TOT = 31500;            // world generation 2025, TWh (rounded estimate)
   const ex = (v: number) => EL.l + (v / 32000) * (EL.r - EL.l);
   return <AbsoluteFill style={{background: '#000'}}><Svg>
@@ -136,7 +136,7 @@ export const Capacity: React.FC = () => {
         {(i % 3 === 0 || y === 2025) && <Tag x={P.l + (i + 0.5) * bw} y={P.b + 34} t={String(y)} size={19} c={K.mist} anchor="middle" mono />}
       </g>; })}
     {/* 3 TW passed in early 2026 */}
-    <g opacity={fade(s, 82.0, 82.5)}>
+    <g opacity={fade(s, 83.31, 83.77)}>
       <line x1={P.l} x2={P.r + 40} y1={yp(3)} y2={yp(3)} stroke={K.white} strokeWidth={1.5} strokeDasharray="4 5" />
       <Tag x={P.r + 50} y={yp(3) + 8} t="3 TW" size={34} />
       <Tag x={P.r + 50} y={yp(3) + 38} t="passed, early 2026" size={20} c={K.mist} mono />
@@ -147,12 +147,12 @@ export const Capacity: React.FC = () => {
       <Tag x={P.r + 50} y={yp(3) + 84} t="three times as much as four years earlier" size={24} />
     </g>
     {/* one absolute bar: all the world's electricity in 2025, solar's part of it */}
-    {e > 0 && <g opacity={fade(s, 89.2, 89.6)}>
+    {e > 0 && <g opacity={fade(s, 90.63, 91.03)}>
       <Tag x={EL.l} y={EL.y - 22} t="all the world's electricity, 2025" size={30} />
       <rect x={EL.l} y={EL.y} width={(ex(TOT) - EL.l) * e} height={EL.h} fill={STEEL_DD} stroke={STEEL_D} strokeWidth={1} />
       {sol > 0 && <rect x={EL.l} y={EL.y} width={(ex(TOT * 0.086) - EL.l) * sol} height={EL.h} fill={STEEL} />}
       {[0, 10000, 20000, 30000].map((v) => <Tag key={v} x={ex(v)} y={EL.y + EL.h + 32} t={`${v / 1000}k TWh`} size={18} c={K.mist} anchor="middle" mono />)}
-      <g opacity={fade(s, 90.6, 91.0)}><Tag x={ex(TOT * 0.086) + 16} y={EL.y + EL.h / 2 + 12} t="solar: under a tenth" size={32} c={K.white} /></g>
+      <g opacity={fade(s, 92.01, 92.43)}><Tag x={ex(TOT * 0.086) + 16} y={EL.y + EL.h / 2 + 12} t="solar: under a tenth" size={32} c={K.white} /></g>
     </g>}
   </Svg>
     <Title t="The world's solar fleet" sub="installed capacity, end of each year · 2025 estimate hatched" />
@@ -163,19 +163,19 @@ export const Capacity: React.FC = () => {
 // ---------------- 014b (L95) energy per kilogram: today's best cells, twice that by the mid-2030s (simulation) ----------------
 export const WhKg: React.FC = () => {
   const s = useT(), l = 560, r = W - 380, xp = (v: number) => l + (v / 650) * (r - l), y1 = 380, y2 = 600, bh = 110;
-  const a = snap((s - 121.6) / 0.8), b = snap((s - 122.6) / 1.1);
-  const t1 = fade(s, 125.3, 125.8), t2 = fade(s, 127.8, 128.3);
+  const a = snap((s - 123.23) / 0.8), b = snap((s - 124.19) / 1.1);
+  const t1 = fade(s, 126.89, 127.31), t2 = fade(s, 129.09, 129.73);
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <line x1={l} x2={l} y1={y1 - 40} y2={y2 + bh + 40} stroke={K.line} strokeWidth={1.5} />
-    {[0, 100, 200, 300, 400, 500, 600].map((v) => <g key={v} opacity={fade(s, 120.1, 120.6)}><line x1={xp(v)} x2={xp(v)} y1={y2 + bh + 40} y2={y2 + bh + 52} stroke={K.mist} />
+    {[0, 100, 200, 300, 400, 500, 600].map((v) => <g key={v} opacity={fade(s, 121.61, 122.11)}><line x1={xp(v)} x2={xp(v)} y1={y2 + bh + 40} y2={y2 + bh + 52} stroke={K.mist} />
       <Tag x={xp(v)} y={y2 + bh + 84} t={String(v)} size={20} c={K.mist} anchor="middle" mono /></g>)}
-    <g opacity={fade(s, 121.5, 121.8)}>
+    <g opacity={fade(s, 123.09, 123.39)}>
       <Tag x={l - 28} y={y1 + bh / 2 - 4} t="best cells today" size={32} anchor="end" />
       <Tag x={l - 28} y={y1 + bh / 2 + 28} t="lithium-ion, in production" size={19} anchor="end" c={K.mist} mono />
       <rect x={l} y={y1} width={(xp(300) - l) * a} height={bh} fill={STEEL} opacity={0.85} />
       <Tag x={xp(300 * a) + 18} y={y1 + bh / 2 + 12} t="~300 Wh/kg" size={34} mono />
     </g>
-    <g opacity={fade(s, 122.5, 122.8)}>
+    <g opacity={fade(s, 124.05, 124.39)}>
       <Tag x={l - 28} y={y2 + bh / 2 - 4} t="mid-2030s" size={32} anchor="end" />
       <Tag x={l - 28} y={y2 + bh / 2 + 28} t="simulation" size={19} anchor="end" c={K.mist} mono />
       <rect x={l} y={y2} width={(xp(600) - l) * b} height={bh} fill="none" stroke={STEEL} strokeWidth={2.5} strokeDasharray="12 7" />
@@ -192,17 +192,17 @@ export const WhKg: React.FC = () => {
 // ---------------- 016 (L97) 80 million km: the grid that exists now, and what has to be added or replaced by 2040 ----------------
 export const Grid80: React.FC = () => {
   const s = useT(), l = 560, r = W - 300, y1 = 390, y2 = 600, bh = 110;
-  const a = snap((s - 138.4) / 1.4), b = snap((s - 143.1) / 1.6), eq = fade(s, 146.6, 147.1), earth = fade(s, 147.6, 148.1);
+  const a = snap((s - 139.84) / 1.4), b = snap((s - 144.54) / 1.6), eq = fade(s, 148.04, 148.54), earth = fade(s, 149.04, 149.54);
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <defs><Hatch id="hg" c={STEEL} /></defs>
     <line x1={l} x2={l} y1={y1 - 40} y2={y2 + bh + 40} stroke={K.line} strokeWidth={1.5} />
-    <g opacity={fade(s, 137.6, 138.1)}>
+    <g opacity={fade(s, 139.04, 139.54)}>
       <Tag x={l - 28} y={y1 + bh / 2 - 4} t="all the power lines" size={32} anchor="end" />
       <Tag x={l - 28} y={y1 + bh / 2 + 28} t="that exist now" size={19} anchor="end" c={K.mist} mono />
       <rect x={l} y={y1} width={(r - l) * a} height={bh} fill={STEEL} opacity={0.85} />
       <Tag x={l + 24} y={y1 + bh / 2 + 13} t={a > 0.95 ? '~80 million km' : ''} size={36} c="#0B0D12" mono />
     </g>
-    <g opacity={fade(s, 141.7, 142.1)}>
+    <g opacity={fade(s, 143.14, 143.54)}>
       <Tag x={l - 28} y={y2 + bh / 2 - 4} t="added or replaced" size={32} anchor="end" />
       <Tag x={l - 28} y={y2 + bh / 2 + 28} t="by 2040, to meet climate pledges" size={19} anchor="end" c={K.mist} mono />
       <rect x={l} y={y2} width={(r - l) * b} height={bh} fill="url(#hg)" stroke={STEEL} strokeWidth={2.5} strokeDasharray="12 7" />
@@ -219,66 +219,69 @@ export const Grid80: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// ---------------- 021 (L99) computing power: one block for the start of 2027, 2,135 blocks by the end of 2040 ----------------
+// ---------------- 021 (L99) computing power: one block for the start of 2027, ~4,500 blocks by the end of 2040 ----------------
+// p4/sim.json = wargame v5, Pact typical run that went well (run 4316): x4,556. On screen what is said ("roughly four and a half thousand").
 const SIM = sim as [number, number, number, number][];
+const M1 = SIM[SIM.length - 1][3];                                     // the final multiple: the grid is sized so it fits 1,240 x 735 px
+const G_COLS = Math.round(Math.sqrt(M1 * 1240 / 735)), G_P = Math.min(1240 / G_COLS, 735 / Math.ceil(M1 / G_COLS));
 export const ComputeBlocks: React.FC = () => {
   const s = useT();
-  const u = smooth((s - 182.0) / 3.4);
+  const u = smooth((s - 183.34) / 3.4);
   const yr = lerp(2027, 2040.75, u);
   let m = 1; for (let i = 0; i < SIM.length - 1; i++) if (yr >= SIM[i][0]) m = lerp(SIM[i][3], SIM[i + 1][3], Math.min(1, (yr - SIM[i][0]) / 0.25));
   if (yr >= 2040.75) m = SIM[SIM.length - 1][3];
-  const n = Math.round(m), COLS = 61, pitch = Math.min(300, 21 * Math.sqrt(2135 / Math.max(1, m))), kz = (300 - pitch) / (300 - 21);
+  const n = Math.round(m), COLS = G_COLS, pitch = Math.min(300, G_P * Math.sqrt(M1 / Math.max(1, m))), kz = (300 - pitch) / (300 - G_P);
   const gx = lerp(W / 2 - 150, 110, kz), gy = lerp(H / 2 - 130, 250, kz);
   const cells: React.ReactNode[] = [];
   for (let i = 0; i < n; i++) {
     const x = (i % COLS) * pitch, y = Math.floor(i / COLS) * pitch;
     if (gy + y > H + 40) break;
-    const c = INKS[1 + ((i * 7 + Math.floor(i / 61) * 3) % 6)];
+    const c = INKS[1 + ((i * 7 + Math.floor(i / COLS) * 3) % 6)];
     cells.push(<rect key={i} x={gx + x} y={gy + y} width={pitch * 0.78} height={pitch * 0.78} fill={i === 0 ? '#F4F4F0' : 'none'} stroke={i === 0 ? 'none' : c} strokeWidth={pitch > 60 ? 2 : 1.1} opacity={0.9} />);
   }
-  const done = fade(s, 185.6, 186.1);
+  const done = fade(s, 186.6, 187.1);                                     // after "... thousand times"
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     {cells}
-    <Tag x={W - 110} y={330} t={`× ${n.toLocaleString('en-US')}`} size={56} anchor="end" mono />
+    <g opacity={1 - done}><Tag x={W - 110} y={330} t={`× ${n.toLocaleString('en-US')}`} size={56} anchor="end" mono /></g>
     <Tag x={W - 110} y={366} t={yr >= 2040.74 ? 'end of 2040 · simulation' : `${Math.floor(yr)} · simulation`} size={22} anchor="end" c={K.mist} mono />
     {n === 1 && <Tag x={W / 2 + 170} y={gy + 160} t="all the world's AI computing power, start of 2027" size={26} />}
-    <g opacity={done}><Tag x={W - 110} y={450} t="about 2,000 times" size={40} anchor="end" />
+    <g opacity={done}><Tag x={W - 110} y={450} t="about 4,500 times" size={40} anchor="end" />
       <Tag x={W - 110} y={494} t="as much" size={40} anchor="end" /></g>
   </Svg>
     <Title t="Computing power" sub="one square = the world's AI computing at the start of 2027" />
-    <Svg><Src t="Simulation · typical good run · not a forecast · H100-equivalents, ×2,135 between the start of 2027 and the last quarter of 2040 · linear" /></Svg>
+    <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · H100-equivalents, ×${Math.round(M1).toLocaleString('en-US')} between the start of 2027 and the last quarter of 2040 · linear`} /></Svg>
   </AbsoluteFill>;
 };
 
-// ---------------- (L99) how it fits: computing ×2,135 against AI's electricity ×62, 2027 -> end of 2040 ----------------
+// ---------------- (L99) how it fits: computing ×4,556 against AI's electricity ×85, 2027 -> end of 2040 (labels rounded; exact in the source line) ----------------
 export const Fits: React.FC = () => {
-  const s = useT(), l = 560, r = W - 260, xp = (v: number) => l + (v / 2200) * (r - l), y1 = 400, y2 = 600, bh = 100;
-  const a = snap((s - 208.8) / 1.2), b = snap((s - 210.5) / 0.8), gap = fade(s, 211.6, 212.1);
+  const s = useT(), l = 560, r = W - 260, xp = (v: number) => l + (v / 4800) * (r - l), y1 = 400, y2 = 600, bh = 100;
+  const a = snap((s - 211.1) / 1.2), b = snap((s - 212.74) / 0.8), gap = fade(s, 213.92, 214.5);
   const c0 = SIM[0], c1 = SIM[SIM.length - 1], eMul = c1[2] / c0[2];
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <line x1={l} x2={l} y1={y1 - 40} y2={y2 + bh + 40} stroke={K.line} strokeWidth={1.5} />
-    {[0, 500, 1000, 1500, 2000].map((v) => <g key={v}><line x1={xp(v)} x2={xp(v)} y1={y2 + bh + 40} y2={y2 + bh + 52} stroke={K.mist} />
-      <Tag x={xp(v)} y={y2 + bh + 84} t={`×${v}`} size={20} c={K.mist} anchor="middle" mono /></g>)}
+    {[0, 1000, 2000, 3000, 4000].map((v) => <g key={v}><line x1={xp(v)} x2={xp(v)} y1={y2 + bh + 40} y2={y2 + bh + 52} stroke={K.mist} />
+      <Tag x={xp(v)} y={y2 + bh + 84} t={`×${v.toLocaleString('en-US')}`} size={20} c={K.mist} anchor="middle" mono /></g>)}
     <Tag x={l - 28} y={y1 + bh / 2 + 10} t="computing power" size={32} anchor="end" />
     <rect x={l} y={y1} width={(xp(c1[3]) - l) * a} height={bh} fill="none" stroke={INKS[1]} strokeWidth={2.5} strokeDasharray="12 7" />
-    <Tag x={xp(c1[3] * a) - 16} y={y1 + bh / 2 + 12} t={a > 0.9 ? `×${Math.round(c1[3]).toLocaleString('en-US')}` : ''} size={34} anchor="end" mono />
-    <g opacity={fade(s, 210.3, 210.6)}>
+    <Tag x={xp(c1[3] * a) - 16} y={y1 + bh / 2 + 12} t={a > 0.9 ? 'about ×4,500' : ''} size={34} anchor="end" mono />
+    <g opacity={fade(s, 212.54, 212.84)}>
       <Tag x={l - 28} y={y2 + bh / 2 - 4} t="AI's electricity" size={32} anchor="end" />
       <rect x={l} y={y2} width={Math.max(3, (xp(eMul) - l) * b)} height={bh} fill="none" stroke={STEEL} strokeWidth={2.5} strokeDasharray="12 7" />
-      <Tag x={xp(eMul) + 18} y={y2 + bh / 2 + 12} t={`×${Math.round(eMul)}`} size={34} mono />
+      <Tag x={xp(eMul) + 18} y={y2 + bh / 2 + 12} t={`about ×${Math.round(eMul / 5) * 5}`} size={34} mono />
     </g>
-    <g opacity={gap}><Tag x={xp(1100)} y={y2 + bh / 2 - 4} t={`about ${Math.round(c1[3] / eMul)} times more computing per watt`} size={30} />
-      <Tag x={xp(1100)} y={y2 + bh / 2 + 28} t="better design, and light" size={20} c={K.mist} mono /></g>
+    <g opacity={gap}><Tag x={xp(2400)} y={y2 + bh / 2 - 4} t={`about ${Math.round(c1[3] / eMul / 10) * 10} times more computing per watt`} size={30} />
+      <Tag x={xp(2400)} y={y2 + bh / 2 + 28} t="better design, and light" size={20} c={K.mist} mono /></g>
   </Svg>
     <Title t="How it fits" sub="growth from the start of 2027 to the end of 2040 · simulation · linear" />
-    <Svg><Src t={`Simulation · typical good run · not a forecast · AI power ${c0[2].toFixed(3)} → ${c1[2].toFixed(2)} TW · computing in H100-equivalents`} /></Svg>
+    <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · computing ×${Math.round(c1[3]).toLocaleString('en-US')} · AI power ${c0[2].toFixed(3)} → ${c1[2].toFixed(2)} TW (×${Math.round(eMul)}) · computing in H100-equivalents`} /></Svg>
   </AbsoluteFill>;
 };
 
 // ---------------- 027 (L101) fusion gain: JET's 1997 record, breakeven, and the simulation's >10 in the early 2030s ----------------
 export const Gain: React.FC = () => {
   const s = useT(), P = {l: 520, r: W - 520, t: 240, b: 860}, Y1 = 12, yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const a = snap((s - 249.6) / 0.8), q1 = fade(s, 250.8, 251.3), b = snap((s - 252.6) / 1.2), held = fade(s, 255.5, 256);
+  const a = snap((s - 252.13) / 0.8), q1 = fade(s, 253.33, 253.83), b = snap((s - 255.13) / 1.2), held = fade(s, 258.03, 258.53);
   const bw = 200, xa = P.l + 90, xb = P.r - 90 - bw;
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />

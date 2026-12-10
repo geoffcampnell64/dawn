@@ -18,9 +18,14 @@ import {useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';
 import {PROBLEMS} from '../artcards/maths/data';
 import {FPS, L} from './timing';
+import l65 from '../../../vo/P3/L65.words.json';
 
 export const RIVER_END = L.L69 + 1.6;
 const A = L.L65, B = L.L67;                                   // word time -> Part time: A + s (L65), B + s (L67)
+// L65 cues come from the take's own word times (vo/P3/L65.words.json, VO v5 re-record), so a new take re-syncs itself;
+// w(word, n) = Part time of the n-th occurrence (0-based) of that exact word token. Throws if the take no longer says it.
+const W65 = l65 as [string, number, number][];
+const w = (word: string, n = 0) => { const h = W65.filter((x) => x[0] === word)[n]; if (!h) throw new Error(`L65: no "${word}" #${n}`); return A + h[1]; };
 const EMBER = '#F06A2A', MINT = '#19E3A1', STEEL = '#7A8498', STEEL_L = '#AFB7C2', PAPER = '#F2F2EE';
 
 // ---- helpers
@@ -32,9 +37,9 @@ const hash = (n: number) => { let h = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); h ^
 const fmt = (n: number) => Math.round(n).toLocaleString('en-GB');
 // type scale (screen px at 1920 x 1080): nothing a viewer must read is under 28 px; the source line is the only small text
 const TY = {src: 18, label: 28, body: 32, title: 32, key: 48, hero: 72};
-// L65 re-record slot (script v2: "...confirmed it within a day. Five days later, another team rewrote it in seventy-six thousand
-// lines."). Set to the L65 word time of "Five" once the new take is in vo/P3/L65.words.json (and re-sync the A + s times after it).
-export const L65_76K: number | null = null;
+// L65 re-record (VO v5: "...confirmed it within a day. Five days later, another team rewrote it in seventy-six thousand lines.").
+// Part time of "Five"; null switches the beat off. On "rewrote" the 17 strands compress into one 76,000-line bar at true scale.
+export const L65_76K: number | null = w('Five');
 const rgba = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${cl(a).toFixed(3)})`;
 
 // ---- world layout (zoom 1 = this 1920 x 1080 layout)
@@ -93,7 +98,7 @@ const T_FALL0 = B + 9.62, T_FALL1 = B + 11.9;
 const SOLVED = ALL.filter((r) => r.solved && r.rank !== 1).sort((a, b) => a.rank - b.rank);
 const ORDER: (Th | 'plus1')[] = [RH];
 SOLVED.forEach((r) => { if (r.rank > 10 && !ORDER.includes('plus1')) ORDER.push('plus1'); ORDER.push(r); });
-const T_RH = A + 28.48;                                            // RH falls as its proof arrives ("seventeen")
+const T_RH = w('seventeen');                                           // RH falls as its proof arrives ("seventeen")
 const fallTime: number[] = ORDER.map((_, k) => (k === 0 ? T_RH : T_FALL0 + ((T_FALL1 - T_FALL0) * (k - 1)) / (ORDER.length - 2)));
 ORDER.forEach((o, k) => { if (o !== 'plus1') o.fallAt = fallTime[k]; });
 const PLUS1_AT = fallTime[ORDER.indexOf('plus1')];
@@ -104,14 +109,14 @@ const yRH = (t: number) => threadY(RHI, t);
 const RHE = RH.end;
 const KEYS: [number, number, number, number][] = [
   [A - 0.8, X(1739.5), YC + 4, 5.2],
-  [A + 9.2, X(1764), YC + 3, 4.3],                                 // "mathematics": Goldbach and Waring labelled
-  [A + 16.2, X(1828), YC + 4, 4.4],
-  [A + 18.4, X(1861), yRH(1866) + 12, 6.4],                        // "Riemann"
-  [A + 21.6, X(1866.5), yRH(1870) + 7, 8.2],                       // the primes
-  [A + 24.9, X(1869), yRH(1872) + 6, 8.6],
-  [A + 26.3, X(1866), yRH(1868) + 10, 6.2],                        // "1859"
-  [A + 27.8, X(1952), 230, 2.3],                                   // downstream through 167 years
-  [A + 29.2, RHE[0] + 96, RHE[1] + 42, 5.0],                       // the falls of the Riemann thread
+  [w('mathematics,'), X(1764), YC + 3, 4.3],                                 // "mathematics": Goldbach and Waring labelled
+  [w('at') - 0.16, X(1828), YC + 4, 4.4],
+  [w('Riemann'), X(1861), yRH(1866) + 12, 6.4],                        // "Riemann"
+  [w('question,'), X(1866.5), yRH(1870) + 7, 8.2],                       // the primes
+  [w('been') + 0.02, X(1869), yRH(1872) + 6, 8.6],
+  [w('fifty-nine.') + 0.06, X(1866), yRH(1868) + 10, 6.2],                        // "1859"
+  [w('The', 1) + 0.36, X(1952), 230, 2.3],                                   // downstream through 167 years
+  [w('million') + 0.08, RHE[0] + 96, RHE[1] + 42, 5.0],                       // the falls of the Riemann thread
   [B - 0.2, RHE[0] + 96, RHE[1] + 42, 5.5],
   [B + 2.6, 980, 392, 1.0],                                        // "three hundred": the whole river
   [B + 9.4, 990, 392, 1.04],
@@ -280,14 +285,14 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     text(ctx, s, SX(x) - 2, SY(y) + 62, TY.body, PAPER, o, {w: 500});
     if (sub) text(ctx, sub, SX(x) - 2, SY(y) + 102, TY.body, PAPER, o * subOn, {mono: true});
   };
-  const mathOn = rp(t, A + 9.2, A + 9.9);
+  const mathOn = rp(t, w('mathematics,'), w('mathematics,') + 0.7);
   spring(RIVER[0], 'Goldbach', mathOn, '1742', 1);
   if (RIVER[1].name.startsWith('Waring')) spring(RIVER[1], "Waring's problem", mathOn, '1770', 1);
-  spring(RH, 'Riemann hypothesis', rp(t, A + 18.4, A + 18.9) * (1 - rp(t, A + 27.4, A + 28)), 'posed 1859', rp(t, A + 25.8, A + 26.3));
+  spring(RH, 'Riemann hypothesis', rp(t, w('Riemann'), w('Riemann') + 0.5) * (1 - rp(t, w('The', 1) - 0.04, w('The', 1) + 0.56)), 'posed 1859', rp(t, w('eighteen'), w('eighteen') + 0.5));
   {
-    const o = close * (1 - rp(t, A + 27.3, A + 27.9));
+    const o = close * (1 - rp(t, w('The', 1) - 0.14, w('The', 1) + 0.46));
     // the number line along the thread: integers tick, primes stand up and are numbered
-    const pr = cl((t - (A + 22.64)) / 1.4), x0 = X(1866.2), step = 26 / 8.4;
+    const pr = cl((t - w('prime')) / 1.4), x0 = X(1866.2), step = 26 / 8.4;
     for (let n2 = 1; n2 <= 60; n2++) {
       const show = rp(pr * 60, n2 - 1, n2); if (show <= 0) break;
       const wx = x0 + (n2 - 1) * step, sx = SX(wx), sy = SY(yRH(T0 + ((wx - XL) * (TE - T0)) / (XR - XL)));
@@ -298,40 +303,59 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   }
 
   // ---- the waterfall of code at the end of the Riemann thread (screen-anchored to it, scales with zoom)
-  const wf = rp(t, A + 28.4, A + 28.9) * (1 - rp(t, B + 0.2, B + 1.6));
+  const wf = rp(t, w('seventeen') - 0.08, w('seventeen') + 0.42) * (1 - rp(t, B + 0.2, B + 1.6));
   if (wf > 0) {
     const s = z / 5, ox = SX(RHE[0]) + 40 * s, oy = SY(RHE[1]) + 12 * s, H = 560, scroll = (t - A) * 34;
-    const sweep = rp(t, A + 34.64, A + 35.8), reader = t - (A + 36.76);
-    for (let k = 0; k < 17; k++) {
-      const grow = sm((t - (A + 28.48 + k * 0.038)) / 0.5); if (grow <= 0) continue;
-      const x = ox + k * 30 * s, h = H * grow, base = Math.floor(scroll / 4), frac = scroll % 4;
+    const sweep = rp(t, w('confirmed'), w('day.') + 0.04), reader = t - w('Alpöge');
+    // the 76,000-line rewrite: on "rewrote ... lines." a copy of the 17 strands squeezes into one bar at true scale (one strand =
+    // 1,000,000 lines = H px, so 76,000 lines = 7.6% of one strand); the 17,000,000 stays behind as a dimmer ghost.
+    const on76 = L65_76K !== null, hh = H * 0.076, rx = ox + (17 * 30 + 44) * s, bx = rx, by = oy + 404 * s;
+    const cu = on76 ? sm((t - w('rewrote')) / (w('lines.') - w('rewrote'))) : 0, ghost = 1 - 0.55 * cu;
+    const strand = (k: number, h: number, x0: number, y0: number, sx: number, sy: number, a: (yy: number) => string | null) => {
+      const base = Math.floor(scroll / 4), frac = scroll % 4;
       for (let j = 0; j * 4 < h; j++) {
         const yy = j * 4 + frac; if (yy > h) break;
-        const id = j - base, ind = Math.floor(hash(k * 7919 + id) * 3) * 3, len = 3 + hash(k * 131 + id * 7) * (14 - ind);
-        const checked = yy < H * sweep, read = k === 0 && reader > 0 && yy < 20 + reader * 24;
-        ctx.fillStyle = read ? rgba(EMBER, wf * 0.95) : rgba(MINT, wf * (checked ? 0.85 : 0.32));
-        ctx.fillRect(x + ind * s, oy + yy * s, len * s, Math.max(0.8, 1.6 * s));
+        const id = j - base, ind = Math.floor(hash(k * 7919 + id) * 3) * 3, len = 3 + hash(k * 131 + id * 7) * (14 - ind), c = a(yy);
+        if (c) { ctx.fillStyle = c; ctx.fillRect(x0 + ind * sx, y0 + yy * sy, len * sx, Math.max(0.8, 1.6 * Math.min(s, sy * 3))); }
       }
+    };
+    for (let k = 0; k < 17; k++) {
+      const grow = sm((t - (w('seventeen') + k * 0.038)) / 0.5); if (grow <= 0) continue;
+      strand(k, H * grow, ox + k * 30 * s, oy, s, s, (yy) => {
+        const checked = yy < H * sweep, read = k === 0 && reader > 0 && yy < 20 + reader * 24;
+        return read ? rgba(EMBER, wf * 0.95) : rgba(MINT, wf * ghost * (checked ? 0.85 : 0.32));
+      });
+    }
+    if (cu > 0) {                                                          // the copy in flight: x, y and scale ease to the bar
+      const e = cu, sy = s * (1 + (hh / H - 1) * e), y0 = oy + (by - oy) * e;
+      for (let k = 0; k < 17; k++) {
+        const x0 = ox + k * 30 * s + (bx + (k * 26 * s) / 17 - ox - k * 30 * s) * e, sx = s * (1 + (0.11 - 1) * e);
+        strand(k, H, x0, y0, sx, sy, () => rgba(MINT, wf * 0.95));
+      }
+      const solid = rp(cu, 0.8, 1);
+      if (solid > 0) { ctx.fillStyle = rgba(MINT, wf * solid); ctx.fillRect(bx, by, 26 * s, hh * s); }
     }
     if (sweep > 0 && sweep < 1) { ctx.fillStyle = rgba('#FFFFFF', wf * 0.9); ctx.fillRect(ox - 6 * s, oy + H * sweep * s, (17 * 30 + 6) * s, 1.5); }
     if (reader > 0) {                                                      // Alpöge, still reading
       const ry = oy + Math.min(H, 20 + reader * 24) * s;
       ctx.fillStyle = rgba(EMBER, wf); ctx.beginPath(); ctx.arc(ox - 8 * s, ry, 4.5 * s, 0, 6.283); ctx.fill();
-      const ro = wf * rp(t, A + 36.9, A + 37.4), rs = 'Alpöge, still reading';      // on a black plate: it sits over the river's threads
+      const ro = wf * rp(t, w('Alpöge') + 0.14, w('Alpöge') + 0.64), rs = 'Alpöge, still reading';      // on a black plate: it sits over the river's threads
       if (ro > 0) { ctx.font = font(400, TY.label * s); const rw = ctx.measureText(rs).width;
         ctx.fillStyle = `rgba(0,0,0,${(0.85 * ro).toFixed(3)})`; ctx.fillRect(ox - 26 * s - rw, ry - 24 * s, rw + 14 * s, 42 * s); }
       text(ctx, rs, ox - 18 * s, ry + 9 * s, TY.label * s, EMBER, ro, {align: 'right'});
     }
-    text(ctx, '17,000,000', ox, oy - 62 * s, TY.hero * s, MINT, wf * snap(t, A + 29.12), {w: 600});
-    text(ctx, 'lines of code a computer can check', ox, oy - 18 * s, TY.body * s, PAPER, wf * rp(t, A + 29.52, A + 30.0));
-    const ok = snap(t, A + 35.76) * wf, rx = ox + (17 * 30 + 44) * s;
+    text(ctx, '17,000,000', ox, oy - 62 * s, TY.hero * s, MINT, wf * snap(t, w('million')), {w: 600});
+    // "lines of Lean, a language for proofs that a computer can check": Lean is named on screen as it is spoken
+    const c1 = 'lines of Lean, ';
+    text(ctx, c1, ox, oy - 18 * s, TY.body * s, PAPER, wf * rp(t, w('lines'), w('Lean,')), {w: 600});
+    ctx.font = font(600, TY.body * s); const c1w = ctx.measureText(c1).width;
+    text(ctx, 'a language for proofs that a computer can check', ox + c1w, oy - 18 * s, TY.body * s, PAPER, wf * rp(t, w('language'), w('language') + 0.5));
+    const ok = snap(t, w('day.')) * wf;
     text(ctx, '✓ confirmed within a day', rx, oy + 250 * s, TY.key * s, MINT, ok, {w: 600});
     text(ctx, 'by the Lean and Mathlib teams', rx, oy + 296 * s, TY.label * s, PAPER, ok);
-    if (L65_76K !== null) {                                                // the re-record's beat: the same proof in 76,000 lines
-      const k76 = snap(t, A + L65_76K) * wf, hh = H * 0.076;                // one strand = 1,000,000 lines = H px, so 76,000 = 7.6% of one
-      ctx.fillStyle = rgba(MINT, k76); ctx.fillRect(rx, oy + (420 - hh) * s, 26 * s, hh * s);
-      text(ctx, '5 days later: 76,000 lines', rx + 44 * s, oy + 414 * s, TY.key * s, MINT, k76, {w: 600});
-      text(ctx, 'another team’s rewrite', rx + 44 * s, oy + 456 * s, TY.label * s, PAPER, k76 * rp(t, A + L65_76K + 0.6, A + L65_76K + 1.1));
+    if (on76) {                                                            // the re-record's beat: the same proof in 76,000 lines
+      text(ctx, '5 days later, another team’s rewrite:', rx, oy + 374 * s, TY.body * s, PAPER, wf * rp(t, L65_76K!, L65_76K! + 0.5));
+      text(ctx, '76,000 lines', bx + 44 * s, by + hh * s, TY.key * s, MINT, wf * snap(t, w('seventy-six')), {w: 600});
     }
   }
 
@@ -362,7 +386,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   // ---- time axis: sticks to the bottom of the frame when the river is close
   {
     const pxYr = z * (XR - XL) / (TE - T0), stepY = [1, 5, 10, 25, 50, 100].find((s) => s * pxYr >= 190) ?? 100;
-    const ay = Math.min(SY(AXY), 1004), o = Math.max(rp(t, A + 9.2, A + 10), rp(t, B + 2.2, B + 3));
+    const ay = Math.min(SY(AXY), 1004), o = Math.max(rp(t, w('mathematics,'), w('mathematics,') + 0.8), rp(t, B + 2.2, B + 3));
     ctx.fillStyle = rgba('#FFFFFF', 0.12 * o); ctx.fillRect(0, ay, 1920, 1);
     const tStart = Math.max(1650, Math.ceil((T0 + (cx - 960 / z - XL) / ((XR - XL) / (TE - T0))) / stepY) * stepY);
     for (let y = tStart; y <= 2020; y += stepY) {
@@ -375,14 +399,14 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   // ---- the frame's own captions (screen space, top left): a title line, then the spoken figure, then one supporting line
   const title = (s: string, o: number) => text(ctx, s, 80, 84, TY.title, STEEL_L, o, {w: 500});
   {
-    const o = rp(t, A + 9.2, A + 10) * (1 - rp(t, A + 14.2, A + 14.6));
+    const o = rp(t, w('mathematics,'), w('mathematics,') + 0.8) * (1 - rp(t, w('Levent') - 0.36, w('Levent') + 0.04));
     title('Open problems in mathematics', o);
     text(ctx, 'each line starts in the year its problem was posed', 80, 128, TY.label, STEEL_L, o * 0.85);
   }
   {
-    const o = rp(t, A + 14.56, A + 15.1) * (1 - rp(t, B - 0.6, B));
+    const o = rp(t, w('Levent'), w('Levent') + 0.54) * (1 - rp(t, B - 0.6, B));
     text(ctx, 'Levent Alpöge (Anthropic), with Claude', 80, 84, 40, PAPER, o, {w: 500});
-    text(ctx, 'Riemann hypothesis · proof released Nov 2026', 80, 128, TY.label, STEEL_L, o * rp(t, A + 18.4, A + 18.9));
+    text(ctx, 'Riemann hypothesis · proof released Nov 2026', 80, 128, TY.label, STEEL_L, o * rp(t, w('Riemann'), w('Riemann') + 0.5));
   }
   const binder = rp(t, B + 1.2, B + 1.8) * (1 - rp(t, B + 19.6, B + 20.2));
   title('Damon Binder: the 300 most-studied open problems', binder);
@@ -418,7 +442,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     text(ctx, 'researcher-years', 80, 236, 40, PAPER, rp(t, B + 26.4, B + 26.9));
   }
   // source line (the only small text): sources plus the method notes the frame no longer carries
-  const src1 = rp(t, A + 14.56, A + 15.1) * (1 - rp(t, B - 0.6, B));
+  const src1 = rp(t, w('Levent'), w('Levent') + 0.54) * (1 - rp(t, B - 0.6, B));
   const srcB = (a: number, b: number) => rp(t, a, a + 0.4) * (1 - rp(t, b, b + 0.4));
   const sl = (s: string, o: number) => text(ctx, s, 80, 1058, TY.src, STEEL, o * 0.9, {mono: true});
   sl('Proof: L. Alpöge, Nov 2026 · Lean archive audit: arXiv 2611.37492', src1);

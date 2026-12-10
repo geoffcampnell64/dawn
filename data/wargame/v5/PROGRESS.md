@@ -1,3 +1,5 @@
+DATA READY (10 Dec): film data = v5 Pact run 4316 via code/film_export.py -> data/wargame_medoid_quarterly.csv (to 2045Q4), wargame_labour_by_year.csv, wargame_bands_quarterly.csv (new: s10/s50/s90 of 1,782 Pact went-well runs); `node motion/scripts/build-data.mjs` -> wg4.json (to 2040.75, same keys), labour.json, p6/p7 climate.json sim, p3b averted.json. v4 kept as *_v4.csv/json.
+
 # v5 progress notes (resume from here after a reboot)
 
 Plan: code/ = v4 code copied and changed; outputs in data/ (per-arm parts, resumable); docs/wargame_review/V5_RESULTS.md at the end.

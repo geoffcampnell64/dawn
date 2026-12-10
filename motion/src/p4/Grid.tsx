@@ -42,7 +42,7 @@ export const Forecast: React.FC = () => {
     const [x, y] = proj([lon, lat])!; return {x, y, lon, light: l, sup: l < 0.06 && hash(i, 3) < 0.10 + 0.22 * Math.max(0, (50 - lat) / 15)};
   }), [proj]);
   const path = useMemo(() => geoPath(proj)(borders) ?? '', [proj]);
-  const hour = lerp(6, 20, smooth((s - 105.6) / 8.2));                    // the day passes hour by hour
+  const hour = lerp(6, 20, smooth((s - 107.43) / 8.2));                    // the day passes hour by hour
   const wind = s * 0.22;
   const cloud = (x: number, y: number, dt = 0) => fbm(x / 260 - wind - dt * 0.6, y / 260 + 3.1);
   useLayoutEffect(() => {
@@ -56,7 +56,7 @@ export const Forecast: React.FC = () => {
       im.data[k] = 150; im.data[k + 1] = 158; im.data[k + 2] = 170; im.data[k + 3] = Math.round(a * 255); }
     oc.putImageData(im, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(off, 0, 0, cw * CS, ch * CS);
     // the AI's forecast of where the cloud will be: a dashed ink contour (marching edges on the coarse grid)
-    const fo = fade(s, 106.8, 107.4);
+    const fo = fade(s, 108.63, 109.31);
     if (fo > 0) {
       ctx.strokeStyle = INKS[1]; ctx.globalAlpha = 0.85 * fo; ctx.lineWidth = 1.6; ctx.setLineDash([5, 5]); ctx.beginPath();
       const G = 24, th = 0.6;
@@ -100,7 +100,7 @@ export const Forecast: React.FC = () => {
   }, [f]); // eslint-disable-line
   // supply and demand readouts: matched every second
   const sec = Math.floor(s), dem = 0.62 + 0.18 * Math.sin((hour - 8) / 3) + 0.04 * (hash(sec, 1) - 0.5);
-  const bal = fade(s, 109.4, 109.9);
+  const bal = fade(s, 111.15, 111.65);
   const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
@@ -108,9 +108,9 @@ export const Forecast: React.FC = () => {
       <path d={path} fill="none" stroke={STEEL_D} strokeWidth={0.8} opacity={0.35} />
       <Tag x={W - 110} y={200} t={`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`} size={56} anchor="end" mono />
       <Tag x={W - 110} y={236} t="one day, hour by hour" size={20} anchor="end" c={K.mist} mono />
-      <g opacity={fade(s, 106.8, 107.4)}><line x1={W - 520} x2={W - 470} y1={300} y2={300} stroke={INKS[1]} strokeWidth={2} strokeDasharray="5 5" />
+      <g opacity={fade(s, 108.63, 109.31)}><line x1={W - 520} x2={W - 470} y1={300} y2={300} stroke={INKS[1]} strokeWidth={2} strokeDasharray="5 5" />
         <Tag x={W - 455} y={307} t="AI forecast: cloud, an hour ahead" size={20} mono /></g>
-      <g opacity={fade(s, 105.9, 106.4)}><rect x={W - 515} y={330} width={12} height={12} fill={COOL} /><Tag x={W - 455} y={343} t="solar supply" size={20} mono />
+      <g opacity={fade(s, 107.73, 108.23)}><rect x={W - 515} y={330} width={12} height={12} fill={COOL} /><Tag x={W - 455} y={343} t="solar supply" size={20} mono />
         <circle cx={W - 509} cy={372} r={6} fill={EMB.hot} /><Tag x={W - 455} y={379} t="demand (night lights)" size={20} mono /></g>
       <g opacity={bal}>
         <Tag x={W - 520} y={880} t="supply" size={20} c={K.mist} mono /><rect x={W - 420} y={866} width={310 * dem} height={18} fill={COOL} />
@@ -150,16 +150,16 @@ const cand = (seed: number): [number, number][] => {
 
 export const Route: React.FC = () => {
   const s = useT();
-  const tl = snap((s - 149.6) / 1.6);                                     // the 17-year strip
-  const dim = fade(s, 152.8, 153.4);
-  const search = s >= 155.3 && s < 158.4, chosen = snap((s - 158.3) / 0.9);
-  const day = Math.min(7, 1 + Math.floor(Math.max(0, s - 155.4) / (3.0 / 7)));
+  const tl = snap((s - 151.04) / 1.6);                                     // the 17-year strip
+  const dim = fade(s, 154.24, 154.84);
+  const search = s >= 156.74 && s < 159.84, chosen = snap((s - 159.74) / 0.9);
+  const day = Math.min(7, 1 + Math.floor(Math.max(0, s - 156.84) / (3.0 / 7)));
   const ep = Math.floor(s / 0.25);
-  const rev = fade(s, 158.9, 159.4), days = snap((s - 159.7) / 0.6);
-  const old = partial(SZ, smooth((s - 149.5) / 1.8));
+  const rev = fade(s, 160.34, 160.84), days = snap((s - 161.14) / 0.6);
+  const old = partial(SZ, smooth((s - 150.94) / 1.8));
   const X0 = 2004, X1 = 2027, sl = 160, sr = 980, sy = 300, xs = (y: number) => sl + ((y - X0) / (X1 - X0)) * (sr - sl);
   return <AbsoluteFill style={{background: '#000'}}>
-    <Img src={staticFile('p4/sunzia_terrain.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H, filter: 'brightness(1.5)', opacity: fade(s, 149.25, 149.9)}} />
+    <Img src={staticFile('p4/sunzia_terrain.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H, filter: 'brightness(1.5)', opacity: fade(s, 150.69, 151.34)}} />
     <Svg>
       {/* the real line's corridor (approximate) */}
       <path d={dstr(old)} fill="none" stroke={STEEL} strokeWidth={3} strokeDasharray="10 7" opacity={1 - 0.6 * dim} />
@@ -169,7 +169,7 @@ export const Route: React.FC = () => {
       {/* the AI's search: candidate routes flash in ink, a week of days */}
       {search && Array.from({length: 9}, (_, i) => <path key={i} d={dstr(cand(ep * 13 + i))} fill="none" stroke={INKS[1 + ((i + ep) % 6)]} strokeWidth={1.2} opacity={0.75} />)}
       {chosen > 0 && <path d={dstr(partial(cand(4242), chosen))} fill="none" stroke={INKS[5]} strokeWidth={4} />}
-      {s >= 155.3 && <g><Tag x={W - 110} y={200} t={`day ${day}`} size={56} anchor="end" mono />
+      {s >= 156.74 && <g><Tag x={W - 110} y={200} t={`day ${day}`} size={56} anchor="end" mono />
         <Tag x={W - 110} y={236} t={chosen > 0.9 ? 'about 900 km surveyed and routed · forecast' : 'surveying and routing'} size={20} anchor="end" c={K.mist} mono /></g>}
       {/* a decade to approve: SunZia's 17 years */}
       <g opacity={tl * (1 - 0.65 * dim)}>
@@ -207,12 +207,12 @@ export const Supergrid: React.FC = () => {
   const proj = useMemo(() => euroProj(28, 63, [[200, 150], [1720, 1030]]), []);
   const path = useMemo(() => geoPath(proj)(borders) ?? '', [proj]);
   const landPath = useMemo(() => geoPath(proj)(land) ?? '', [proj]);
-  const simU = smooth((s - 177.4) / 1.6), lab = fade(s, 179.0, 179.5);
+  const simU = smooth((s - 178.84) / 1.6), lab = fade(s, 180.44, 180.94);
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <path d={landPath} fill="#101216" stroke="none" />
     <path d={path} fill="none" stroke={STEEL_D} strokeWidth={0.8} opacity={0.4} />
     {LINKS.map(([n, a, b, real], i) => {
-      const [ax, ay] = proj(a)!, [bx, by] = proj(b)!, u = real ? snap((s - 175.9 - i * 0.06) / 0.7) : simU;
+      const [ax, ay] = proj(a)!, [bx, by] = proj(b)!, u = real ? snap((s - 177.34 - i * 0.06) / 0.7) : simU;
       if (u <= 0) return null;
       const ex = lerp(ax, bx, u), ey = lerp(ay, by, u), c = real ? STEEL : INKS[1 + (i % 6)];
       const ph = ((s * 0.7 + i * 0.37) % 1);                            // pulses always run
@@ -222,8 +222,8 @@ export const Supergrid: React.FC = () => {
         {real && n && u > 0.9 && <Tag x={(ax + bx) / 2 + 10} y={(ay + by) / 2 - 8} t={n} size={16} c={K.mist} mono />}
       </g>;
     })}
-    <g opacity={fade(s, 176.2, 176.7)}><line x1={W - 520} x2={W - 470} y1={300} y2={300} stroke={STEEL} strokeWidth={3} /><Tag x={W - 455} y={307} t="high-voltage DC links in service" size={20} mono /></g>
-    <g opacity={fade(s, 177.6, 178.1)}><line x1={W - 520} x2={W - 470} y1={336} y2={336} stroke={INKS[1]} strokeWidth={2.2} strokeDasharray="10 7" /><Tag x={W - 455} y={343} t="a continental supergrid · simulation" size={20} mono /></g>
+    <g opacity={fade(s, 177.64, 178.14)}><line x1={W - 520} x2={W - 470} y1={300} y2={300} stroke={STEEL} strokeWidth={3} /><Tag x={W - 455} y={307} t="high-voltage DC links in service" size={20} mono /></g>
+    <g opacity={fade(s, 179.04, 179.54)}><line x1={W - 520} x2={W - 470} y1={336} y2={336} stroke={INKS[1]} strokeWidth={2.2} strokeDasharray="10 7" /><Tag x={W - 455} y={343} t="a continental supergrid · simulation" size={20} mono /></g>
   </Svg>
     <Title t="Continental supergrids" sub="Europe and North Africa" />
     <Svg><g opacity={1 + 0 * lab}><Src t="In service: North Sea Link, NordLink, Viking Link, NorNed, BritNed, IFA, SwePol, Estlink, SAPEI, GRITA (operators, ENTSO-E) · dashed: illustrative routes, not plans" /></g></Svg>

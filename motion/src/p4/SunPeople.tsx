@@ -15,20 +15,20 @@ const ll = (lon: number, lat: number): [number, number] => {           // the ma
 };
 export const SunPeople: React.FC = () => {
   const s = useT(), u = useU(), k = lerp(1.0, 1.06, u);
-  const g = fade(s, 130.0, 130.7), lights = fade(s, 135.7, 136.4), dim = 1 - 0.75 * lights;
+  const g = fade(s, 131.44, 132.14), lights = fade(s, 137.14, 137.84), dim = 1 - 0.75 * lights;
   const [sx, sy] = ll(12, 23), [ex, ey] = ll(10, 50), [ix, iy] = ll(78, 25);
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '52% 55%'}}>
       <Img src={staticFile('p4/ghi.png')} style={{position: 'absolute', left: X, top: Y, width: MW, height: MH, opacity: g * dim, filter: `saturate(${1 - 0.5 * lights})`}} />
       <Img src={staticFile('p4/lights.png')} style={{position: 'absolute', left: X, top: Y, width: MW, height: MH, opacity: lights, mixBlendMode: 'screen', filter: 'brightness(3.4) contrast(1.15)'}} />
       <Svg>
-        <g opacity={fade(s, 134.85, 135.3)}><circle cx={sx} cy={sy} r={8} fill="none" stroke={K.white} strokeWidth={2} />
+        <g opacity={fade(s, 136.29, 136.74)}><circle cx={sx} cy={sy} r={8} fill="none" stroke={K.white} strokeWidth={2} />
           <Tag x={sx + 18} y={sy + 8} t="the sunniest land" size={30} /></g>
         <g opacity={lights}><circle cx={ex} cy={ey} r={8} fill="none" stroke={K.white} strokeWidth={2} /><Tag x={ex + 18} y={ey - 10} t="where people live" size={30} />
           <circle cx={ix} cy={iy} r={8} fill="none" stroke={K.white} strokeWidth={2} /></g>
       </Svg>
     </AbsoluteFill>
-    <Title t={s < 135.7 ? 'Sunlight' : 'Sunlight, and people'} sub={s < 135.7 ? 'yearly solar energy on flat ground: green low, red and pink high' : 'night lights (where people live) over the sunlight map'} />
+    <Title t={s < 137.14 ? 'Sunlight' : 'Sunlight, and people'} sub={s < 137.14 ? 'yearly solar energy on flat ground: green low, red and pink high' : 'night lights (where people live) over the sunlight map'} />
     <Svg><Tag x={110} y={H - 40} t="Global Solar Atlas 2.0, World Bank / ESMAP / Solargis (CC BY 4.0), legend cropped · lights: NASA Black Marble · same map geometry" size={18} c={K.mist} mono /></Svg>
   </AbsoluteFill>;
 };

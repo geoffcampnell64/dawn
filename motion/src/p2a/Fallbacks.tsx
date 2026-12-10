@@ -11,7 +11,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {Caption, Clip, DRIFT, EMB, MIST, WHITE, hash, rng, smooth, snap, u01} from './kit';
 
 // ---------------------------------------------------------------------------------------------------------------------
-// P2-010a (78.9 -> 88.7) "Some of these paths end in catastrophe. In others, a system takes control for what it judges to
+// P2-010a (78.106 -> 88.29) "Some of these paths end in catastrophe. In others, a system takes control for what it judges to
 // be our own good, perhaps to stop countries from using nuclear weapons on each other." (Planned: USAF Minuteman III test
 // launch, public domain; blocked.) The approved Earth, night side, the countries' lights; on "takes control" a net of
 // DRIFT hairlines snaps across the whole disc, node by node, and holds.
@@ -23,7 +23,7 @@ export const Control: React.FC<{at: number}> = ({at}) => {
   const edges = useMemo(() => { const e: number[][] = []; nodes.forEach((p, i) => { const d = nodes.map((q, j) => [Math.hypot(p[0] - q[0], p[1] - q[1]), j]).sort((a, b) => a[0] - b[0]); for (let k = 1; k <= 3; k++) if (d[k][1] > i) e.push([i, d[k][1]]); }); return e; }, [nodes]);
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
-    const T0 = 82.8, ep = Math.floor(t / 0.8);
+    const T0 = 82.0, ep = Math.floor(t / 0.8);
     edges.forEach(([a, b], i) => {
       const on = T0 + 1.6 * Math.min(nodes[a][2], nodes[b][2]); if (t < on) return;
       const k = snap((t - on) / 0.2); if (hash(i, ep) < 0.12) return;          // a few links break and re-form each epoch
@@ -40,7 +40,7 @@ export const Control: React.FC<{at: number}> = ({at}) => {
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
-// P2-019 (171.95 -> 179.95) "Drone swarms could fight faster than people can follow, and networks of sensors that find every
+// P2-019 (171.48 -> 179.48) "Drone swarms could fight faster than people can follow, and networks of sensors that find every
 // submarine would weaken nuclear deterrence." (Planned: DVIDS Perdix release, P-8 sonobuoys, a submarine surfacing; blocked
 // or below 1080p.) Illustrative, over the real coastlines of the western Pacific: a swarm of ink drones wheels across the sea
 // faster than the eye can track; then a grid of steel sensors drops into the ocean, links up, and on "every submarine"
@@ -57,7 +57,7 @@ export const SwarmSea: React.FC<{at: number}> = ({at}) => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
     const isSea = (x: number, y: number) => { const p = proj.invert!([x, y]); return !!p && !geoContains(landF, p); };
     // the swarm: 260 drones in a few coordinated flocks, each flock on a fast looping path
-    const sw = 1 - u01(t, 175.0, 175.6);
+    const sw = 1 - u01(t, 174.53, 175.13);
     if (sw > 0) for (let i = 0; i < 260; i++) {
       const fl = i % 4, ph = (t - at) * (1.6 + fl * 0.25) + fl * 1.7, cx = W / 2 + Math.cos(ph) * (420 + fl * 60), cy = H / 2 + Math.sin(ph * 1.3) * (220 + fl * 25);
       const x = cx + (hash(i, 1) - 0.5) * 140 + Math.sin(t * 7 + i) * 6, y = cy + (hash(i, 2) - 0.5) * 90 + Math.cos(t * 6 + i) * 6;
@@ -65,29 +65,29 @@ export const SwarmSea: React.FC<{at: number}> = ({at}) => {
     }
     // sensors
     sensors.forEach(([x, y, r], i) => {
-      const on = 175.4 + r * 1.3; if (t < on || !isSea(x, y)) return;
+      const on = 174.93 + r * 1.3; if (t < on || !isSea(x, y)) return;
       const k = snap((t - on) / 0.2); ctx.globalAlpha = k; ctx.fillStyle = '#AFB7C2'; ctx.fillRect(x - 3, y - 3, 6, 6);
       if (t > on + 0.4 && i + 11 < sensors.length && isSea(sensors[i + 11][0], sensors[i + 11][1])) { const q = sensors[i + 11]; ctx.strokeStyle = '#7A8498'; ctx.globalAlpha = 0.5 * snap((t - on - 0.4) / 0.3); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
       if (t > on + 0.4 && (i + 1) % 11 !== 0 && isSea(sensors[i + 1][0], sensors[i + 1][1])) { const q = sensors[i + 1]; ctx.strokeStyle = '#7A8498'; ctx.globalAlpha = 0.5 * snap((t - on - 0.4) / 0.3); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
     });
     // the submarines, found
-    subs.forEach(([x, y], i) => { const on = 177.19 + i * 0.12; if (t < on) return; const k = smooth((t - on) / 0.5);
+    subs.forEach(([x, y], i) => { const on = 176.72 + i * 0.12; if (t < on) return; const k = smooth((t - on) / 0.5);
       ctx.globalAlpha = 1; ctx.strokeStyle = WHITE; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 60 - 40 * k, 0, 7); ctx.stroke(); ctx.fillStyle = WHITE; ctx.fillRect(x - 9, y - 3, 18, 6); });
     ctx.globalAlpha = 1;
   }, [f]); // eslint-disable-line
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${1 + 0.04 * u01(t, at, 179.95)})`}}>
+    <AbsoluteFill style={{transform: `scale(${1 + 0.04 * u01(t, at, 179.48)})`}}>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><path d={land} fill="#15171B" stroke="#4A4F55" strokeWidth={1} /></svg>
       <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     </AbsoluteFill>
-    <div style={{position: 'absolute', left: 110, top: 70, fontFamily: F_MACHINE, fontSize: 24, color: MIST, opacity: 1 - u01(t, 175.0, 175.4)}}>a drone swarm</div>
-    <div style={{position: 'absolute', left: 110, top: 70, fontFamily: F_MACHINE, fontSize: 24, color: MIST, opacity: u01(t, 175.5, 175.9)}}>a sensor network under the western Pacific</div>
+    <div style={{position: 'absolute', left: 110, top: 70, fontFamily: F_MACHINE, fontSize: 24, color: MIST, opacity: 1 - u01(t, 174.53, 174.93)}}>a drone swarm</div>
+    <div style={{position: 'absolute', left: 110, top: 70, fontFamily: F_MACHINE, fontSize: 24, color: MIST, opacity: u01(t, 175.03, 175.43)}}>a sensor network under the western Pacific</div>
     <Caption t="Illustrative · coastlines: Natural Earth" />
   </AbsoluteFill>;
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
-// L46a (188.7 -> 194.0) "Militaries now have to decide whether a machine may choose for itself to kill." An autonomous
+// L46a (188.23 -> 193.53) "Militaries now have to decide whether a machine may choose for itself to kill." An autonomous
 // system test, real DoD footage (DVIDS 103983712 via Commons, public domain): three F/A-18Fs release the Perdix micro-drone
 // swarm over China Lake, 25 Oct 2016 (the swarm then flew its missions with no pilot steering any one drone). The source
 // is 1024x576, the only copy reachable (DVIDS host blocked); upscaled. The directive is a caption only (no page on screen).
@@ -95,22 +95,22 @@ export const Autonomy: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   return <AbsoluteFill>
     <Clip src="p2a/perdix.mp4" push={0.04} origin="50% 50%" />
-    <Caption shade o={u01(t, 189.3, 189.8)} t="US DoD Directive 3000.09 (2023): autonomous weapon systems must allow 'appropriate levels of human judgment over the use of force' · footage: Perdix autonomous drone swarm test, China Lake, 2016 (US DoD)" />
+    <Caption shade o={u01(t, 188.83, 189.33)} t="US DoD Directive 3000.09 (2023): autonomous weapon systems must allow 'appropriate levels of human judgment over the use of force' · footage: Perdix autonomous drone swarm test, China Lake, 2016 (US DoD)" />
   </AbsoluteFill>;
 };
 
-// L46b (194.0 -> 198.1) "A war that sends no soldiers home dead is far easier to start": an aircraft with nobody on board
+// L46b (193.53 -> 197.63) "A war that sends no soldiers home dead is far easier to start": an aircraft with nobody on board
 // comes in to land. NASA's AV-6 Global Hawk (a Northrop Grumman/US Air Force type), Wallops, 2013, public domain (720p source).
 export const Uncrewed: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   return <AbsoluteFill>
     <Clip src="p2a/drone.mp4" push={0.04} origin="50% 55%" />
-    <Caption shade o={u01(t, 194.3, 194.8)} t="An uncrewed Global Hawk lands with no one aboard · NASA, Wallops, 2013" />
+    <Caption shade o={u01(t, 193.83, 194.33)} t="An uncrewed Global Hawk lands with no one aboard · NASA, Wallops, 2013" />
   </AbsoluteFill>;
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
-// L46c (198.1 -> 204.433) "…and once a rival hands that choice to a superintelligence, no country can afford to keep it in
+// L46c (197.63 -> 203.963) "…and once a rival hands that choice to a superintelligence, no country can afford to keep it in
 // human hands." Two rival sides, each with its choice held by people (an ember cluster wired to its forces). On "a rival
 // hands that choice to a superintelligence" the left side's ember link snaps to a machine mind (DRIFT relay); on "no country
 // can afford" the right side follows. Held, ends on a still beat for the cut into L47.
@@ -133,7 +133,7 @@ export const Rivals: React.FC<{at: number}> = ({at}) => {
   };
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-    side(W * 0.27, 199.37, mA, ctx); side(W * 0.73, 201.45, mB, ctx);
+    side(W * 0.27, 198.9, mA, ctx); side(W * 0.73, 200.98, mB, ctx);
     ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.3; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(W / 2, 140); ctx.lineTo(W / 2, 900); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
   }, [f, mA, mB]); // eslint-disable-line
   const lab = (x: number, s: string, o = 1) => <div style={{position: 'absolute', left: x - 200, width: 400, top: 820, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 24, color: MIST, opacity: o}}>{s}</div>;

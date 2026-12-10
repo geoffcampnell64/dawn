@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawn: four picks</title>
+<style>
+:root{--bg:#0d0f12;--card:#16191e;--line:#2a2f37;--fg:#e8e6e1;--mut:#9aa1ab;--acc:#b6f24a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 80px}h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 18px}
+h2{font-size:20px;margin:0 0 6px}.ctx{color:var(--mut);font-size:14px;margin:0 0 12px}.ctx q{color:var(--fg)}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.opt{border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}.opt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.opt h3{margin:0 0 6px;font-size:16px}.opt p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.strip{display:flex;gap:4px}.strip img{width:33.33%;min-width:0;border-radius:4px;display:block}
+img.full{width:100%;border-radius:6px;display:block}audio{width:100%;margin-top:6px}
+.rec{color:var(--acc);font-size:12px;font-weight:600;margin-left:6px}
+textarea{width:100%;min-height:60px;margin-top:10px;background:#0f1216;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+.row{display:flex;gap:8px;align-items:center}.mic{background:#222831;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}.mic.on{background:#a3262a}
+#saved{position:fixed;right:12px;bottom:10px;font-size:12px;color:var(--mut)}
+.extra{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+</style></head><body><main>
+<h1>Dawn: four picks</h1>
+<p class="sub">Tap an option to pick it. Add a note if you like (🎤 dictates; if the mic is blocked here, press Win+H). Everything saves automatically.</p>
+
+<section data-q="amodei">
+<h2>1 · How "Amodei" is said (line 23)</h2>
+<p class="ctx">Narration: <q>Dario Amodei, who runs Anthropic, describes where this leads as a country of geniuses in a data centre…</q> Target: ah-moh-DAY.</p>
+<div class="opts">
+<div class="opt" data-v="Current"><h3>Current take (you said it's wrong)</h3><audio controls preload="none" src="media/L23_current.mp3"></audio></div>
+<div class="opt" data-v="A"><h3>Take A · "Ah-moh-DAY"</h3><audio controls preload="none" src="media/L23_takeA.mp3"></audio></div>
+<div class="opt" data-v="B"><h3>Take B · "Amo-day"</h3><audio controls preload="none" src="media/L23_takeB.mp3"></audio></div>
+<div class="opt" data-v="C"><h3>Take C · "Uh-mo-DAY"</h3><audio controls preload="none" src="media/L23_takeC.mp3"></audio></div>
+<div class="opt" data-v="None"><h3>None of these</h3><p>I'll try other spellings.</p></div>
+</div>
+<div class="extra"><p class="ctx">Also by ear, from the new recording: is <b>"thinking work first"</b> clear in line 33, and is <b>"Alpöge"</b> right in line 65? Say in the note if either needs a retake.</p>
+<div class="opts"><div><b>Line 33</b><audio controls preload="none" src="media/L33_new.mp3"></audio></div><div><b>Line 65</b><audio controls preload="none" src="media/L65_new.mp3"></audio></div></div></div>
+</section>
+
+<section data-q="premise">
+<h2>2 · "The bend" (premise, lines 19–21)</h2>
+<p class="ctx">Narration: <q>The premise of this film is an automated AI researcher in 2027 and superintelligence by 2028 or 2029… If the dates slip, most of what follows still happens, only later.</q> then <q>From that starting point I built a simulation of the years to 2040…</q> Frames left to right follow the narration. The mocks still say 4,000 runs; the final says 10,000.</p>
+<div class="opts">
+<div class="opt" data-v="A"><h3>A · Timeline, then the fan <span class="rec">RECOMMENDED</span></h3><div class="strip"><img src="media/PremA_f192.jpg"><img src="media/PremA_f528.jpg"><img src="media/PremA_f739.jpg"></div><p>Just a year line for the dates; it becomes the axis and the white runs grow out to 2040. One idea at a time.</p></div>
+<div class="opt" data-v="B"><h3>B · v09, extras stripped</h3><div class="strip"><img src="media/PremB_f192.jpg"><img src="media/PremB_f528.jpg"><img src="media/PremB_f739.jpg"></div><p>Closest to what you saw; still two charts' worth of information.</p></div>
+<div class="opt" data-v="C"><h3>C · Runs in depth</h3><div class="strip"><img src="media/PremC_f192.jpg"><img src="media/PremC_f528.jpg"><img src="media/PremC_f739.jpg"></div><p>Runs stacked into the distance. Most striking, hardest to read.</p></div>
+</div></section>
+
+<section data-q="hall">
+<h2>3 · The hall (line 23)</h2>
+<p class="ctx">Narration: <q>For the first year or two, almost all of that country works inside the labs, building the next model. That changes once these systems can do a skilled professional's job from start to finish.</q></p>
+<div class="opts">
+<div class="opt" data-v="A+C ending"><h3>A, with C's ending <span class="rec">RECOMMENDED</span></h3><div class="strip"><img src="media/HallA_f298.jpg"><img src="media/HallA_f350.jpg"><img src="media/HallC_f415.jpg"></div><p>Calm pods, the next model large in a cleared court; on "That changes" one curved fibre cable runs out to the job and over the horizon to Earth.</p></div>
+<div class="opt" data-v="A"><h3>A as mocked</h3><div class="strip"><img src="media/HallA_f298.jpg"><img src="media/HallA_f350.jpg"><img src="media/HallA_f415.jpg"></div><p>Same, without the Earth horizon.</p></div>
+<div class="opt" data-v="B"><h3>B · Top-down map</h3><div class="strip"><img src="media/HallB_f298.jpg"><img src="media/HallB_f350.jpg"><img src="media/HallB_f415.jpg"></div><p>Flat; reads warm, which breaks machine = cool.</p></div>
+<div class="opt" data-v="C"><h3>C · Wide, Earth above</h3><div class="strip"><img src="media/HallC_f298.jpg"><img src="media/HallC_f350.jpg"><img src="media/HallC_f415.jpg"></div><p>The full pull-back version.</p></div>
+</div></section>
+
+<section data-q="poplabels">
+<h2>4 · Unspoken "bn people" labels on the cubes</h2>
+<p class="ctx">Rule you set: show what is said. Under the 1800 and 1900 marks on the timeline ("a little over 1", "about 2"), small labels "1.0 bn people" and "1.6 bn people" fade in later in the shot. Nobody says them. They help explain why 1900 has more work than 1800.</p>
+<img class="full" src="media/cubes_2026.jpg" alt="cubes timeline">
+<div class="opts" style="margin-top:12px">
+<div class="opt" data-v="Cut"><h3>Cut them <span class="rec">RECOMMENDED</span></h3><p>The rule holds with no exceptions; the source line keeps the population figures.</p></div>
+<div class="opt" data-v="Keep"><h3>Keep them</h3><p>Small context labels, an allowed exception.</p></div>
+</div></section>
+</main><div id="saved">Saving in this browser only</div>
+<script>
+const KEY="dawn-picks-1";let picks={};try{picks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let db=null;const saved=document.getElementById("saved");
+async function save(q){picks[q].at=new Date().toString();try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}
+ if(db){try{await db.doc("picks/"+q).set(picks[q]);saved.textContent="Saved"}catch(e){saved.textContent="Not saved to Claude yet"}}}
+document.querySelectorAll("section[data-q]").forEach(sec=>{const q=sec.dataset.q;picks[q]=picks[q]||{};
+ const ta=document.createElement("textarea");ta.placeholder="Notes (optional)";ta.value=picks[q].text||"";
+ const row=document.createElement("div");row.className="row";const mic=document.createElement("button");mic.className="mic";mic.textContent="🎤";row.append(mic);
+ sec.append(ta,row);let tmr;ta.oninput=()=>{picks[q].text=ta.value;clearTimeout(tmr);tmr=setTimeout(()=>save(q),600)};
+ const opts=sec.querySelectorAll(".opt");const paint=()=>opts.forEach(o=>o.classList.toggle("sel",o.dataset.v===picks[q].pick));paint();
+ opts.forEach(o=>o.addEventListener("click",e=>{if(e.target.tagName==="AUDIO")return;picks[q].pick=o.dataset.v;paint();save(q)}));
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+ mic.onclick=()=>{if(!SR){mic.textContent="Mic blocked here: press Win+H";return}
+  if(rec){rec.stop();return}rec=new SR();rec.lang="en-US";rec.continuous=true;rec.interimResults=false;
+  rec.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal){ta.value=(ta.value?ta.value+" ":"")+ev.results[i][0].transcript.trim();ta.oninput()}};
+  rec.onerror=()=>{mic.textContent="Mic blocked here: press Win+H"};rec.onend=()=>{rec=null;mic.classList.remove("on")};
+  try{rec.start();mic.classList.add("on")}catch(e){mic.textContent="Mic blocked here: press Win+H"}};});
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const d=await c.use("db");if(!d)return;db=d;
+ const snap=await db.collection("picks").get();for(const s of snap.docs){const r=s.data();if(!picks[s.id]||!picks[s.id].pick&&!picks[s.id].text){picks[s.id]=r;
+  const sec=document.querySelector('section[data-q="'+s.id+'"]');if(sec){sec.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o.dataset.v===r.pick));sec.querySelector("textarea").value=r.text||""}}}
+ for(const q of Object.keys(picks))if(picks[q].pick||picks[q].text)await db.doc("picks/"+q).set(picks[q]);
+ saved.textContent="Connected · saves automatically"}catch(e){saved.textContent="Saving in this browser only"}})();
+</script></body></html>

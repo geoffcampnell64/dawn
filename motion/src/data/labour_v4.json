@@ -1,0 +1,154 @@
+[
+ {
+  "year": 2027,
+  "human_thinking_Thr": 2.055,
+  "human_physical_Thr": 6.164,
+  "machine_thinking_Thr": 0.0006721,
+  "robot_physical_Thr": 0.009,
+  "robot_fleet_millions": 5.6
+ },
+ {
+  "year": 2028,
+  "human_thinking_Thr": 2.073,
+  "human_physical_Thr": 6.219,
+  "machine_thinking_Thr": 0.05713,
+  "robot_physical_Thr": 0.01,
+  "robot_fleet_millions": 5.8
+ },
+ {
+  "year": 2029,
+  "human_thinking_Thr": 2.091,
+  "human_physical_Thr": 6.274,
+  "machine_thinking_Thr": 4.984,
+  "robot_physical_Thr": 0.013,
+  "robot_fleet_millions": 6.1
+ },
+ {
+  "year": 2030,
+  "human_thinking_Thr": 2.11,
+  "human_physical_Thr": 6.329,
+  "machine_thinking_Thr": 123,
+  "robot_physical_Thr": 0.016,
+  "robot_fleet_millions": 6.6
+ },
+ {
+  "year": 2031,
+  "human_thinking_Thr": 2.129,
+  "human_physical_Thr": 6.387,
+  "machine_thinking_Thr": 866.9,
+  "robot_physical_Thr": 0.019,
+  "robot_fleet_millions": 7.2
+ },
+ {
+  "year": 2032,
+  "human_thinking_Thr": 2.148,
+  "human_physical_Thr": 6.444,
+  "machine_thinking_Thr": 2121,
+  "robot_physical_Thr": 0.024,
+  "robot_fleet_millions": 8.1
+ },
+ {
+  "year": 2033,
+  "human_thinking_Thr": 2.167,
+  "human_physical_Thr": 6.502,
+  "machine_thinking_Thr": 3890,
+  "robot_physical_Thr": 0.03,
+  "robot_fleet_millions": 9.6
+ },
+ {
+  "year": 2034,
+  "human_thinking_Thr": 2.187,
+  "human_physical_Thr": 6.56,
+  "machine_thinking_Thr": 7114,
+  "robot_physical_Thr": 0.042,
+  "robot_fleet_millions": 12.3
+ },
+ {
+  "year": 2035,
+  "human_thinking_Thr": 2.206,
+  "human_physical_Thr": 6.618,
+  "machine_thinking_Thr": 11560,
+  "robot_physical_Thr": 0.068,
+  "robot_fleet_millions": 18.3
+ },
+ {
+  "year": 2036,
+  "human_thinking_Thr": 2.224,
+  "human_physical_Thr": 6.673,
+  "machine_thinking_Thr": 16990,
+  "robot_physical_Thr": 0.133,
+  "robot_fleet_millions": 33.2
+ },
+ {
+  "year": 2037,
+  "human_thinking_Thr": 2.243,
+  "human_physical_Thr": 6.728,
+  "machine_thinking_Thr": 26100,
+  "robot_physical_Thr": 0.311,
+  "robot_fleet_millions": 72.6
+ },
+ {
+  "year": 2038,
+  "human_thinking_Thr": 2.261,
+  "human_physical_Thr": 6.783,
+  "machine_thinking_Thr": 42090,
+  "robot_physical_Thr": 0.789,
+  "robot_fleet_millions": 173.5
+ },
+ {
+  "year": 2039,
+  "human_thinking_Thr": 2.279,
+  "human_physical_Thr": 6.838,
+  "machine_thinking_Thr": 67330,
+  "robot_physical_Thr": 1.896,
+  "robot_fleet_millions": 392.9
+ },
+ {
+  "year": 2040,
+  "human_thinking_Thr": 2.298,
+  "human_physical_Thr": 6.893,
+  "machine_thinking_Thr": 108200,
+  "robot_physical_Thr": 3.855,
+  "robot_fleet_millions": 755.8
+ },
+ {
+  "year": 2041,
+  "human_thinking_Thr": 2.311,
+  "human_physical_Thr": 6.932,
+  "machine_thinking_Thr": 0,
+  "robot_physical_Thr": 6.44,
+  "robot_fleet_millions": 1262.8
+ },
+ {
+  "year": 2042,
+  "human_thinking_Thr": 2.324,
+  "human_physical_Thr": 6.971,
+  "machine_thinking_Thr": 0,
+  "robot_physical_Thr": 9.205,
+  "robot_fleet_millions": 1804.9
+ },
+ {
+  "year": 2043,
+  "human_thinking_Thr": 2.337,
+  "human_physical_Thr": 7.01,
+  "machine_thinking_Thr": 0,
+  "robot_physical_Thr": 11.991,
+  "robot_fleet_millions": 2351.1
+ },
+ {
+  "year": 2044,
+  "human_thinking_Thr": 2.35,
+  "human_physical_Thr": 7.049,
+  "machine_thinking_Thr": 0,
+  "robot_physical_Thr": 14.964,
+  "robot_fleet_millions": 2934.1
+ },
+ {
+  "year": 2045,
+  "human_thinking_Thr": 2.363,
+  "human_physical_Thr": 7.088,
+  "machine_thinking_Thr": 0,
+  "robot_physical_Thr": 18.385,
+  "robot_fleet_millions": 3604.8
+ }
+]

@@ -6,7 +6,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {Caption, EMB, MIST, WHITE, hash, rng, smooth, snap, u01} from './kit';
 
 // ---------------------------------------------------------------------------------------------------------------------
-// P2-018 (154.95 -> 164.55) "A synthetic cell built to make medicine is a step towards mirror life, organisms built from
+// P2-018 (154.48 -> 164.08) "A synthetic cell built to make medicine is a step towards mirror life, organisms built from
 // mirror-image molecules…": alanine, the amino acid, turning. Life on Earth builds its proteins from the L form; on "mirror
 // life" a mirror plane draws, and on "mirror-image molecules" its D twin appears, turning in mirror step.
 // Geometry: tetrahedral C-alpha; N, COOH, CH3, H on the four tetrahedral directions; chirality checked (N.(COOH x CH3) > 0
@@ -44,15 +44,15 @@ const Molecule: React.FC<{cx: number; cy: number; th: number; mirror: boolean; s
 };
 export const Mirror: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
-  const th = 0.35 + (t - at) * 0.42, plane = smooth(u01(t, 158.23, 159.0)), twin = snap(u01(t, 160.43, 160.75));
-  const sep = 360 * smooth(u01(t, 158.0, 159.2)), cx = W / 2;
+  const th = 0.35 + (t - at) * 0.42, plane = smooth(u01(t, 157.76, 158.53)), twin = snap(u01(t, 159.96, 160.28));
+  const sep = 360 * smooth(u01(t, 157.53, 158.73)), cx = W / 2;
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H}>
       <line x1={cx} x2={cx} y1={540 - 400 * plane} y2={540 + 400 * plane} stroke={WHITE} strokeOpacity={0.6} strokeWidth={1.5} strokeDasharray="10 8" />
       <Molecule cx={cx - sep} cy={520} th={th} mirror={false} scale={110} o={1} />
       {twin > 0 && <Molecule cx={cx + sep} cy={520} th={th} mirror scale={110} o={twin} />}
     </svg>
-    <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, 155.3, 155.8)}}>L-alanine · the form all life on Earth uses</div>
+    <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, 154.83, 155.33)}}>L-alanine · the form all life on Earth uses</div>
     <div style={{position: 'absolute', left: cx + sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: twin}}>D-alanine · its mirror image</div>
     <div style={{position: 'absolute', left: cx + 14, top: 140, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: plane}}>mirror</div>
     <Caption t="Adamala et al., 'Confronting risks of mirror life', Science, December 2024 · alanine, one of the amino acids proteins are built from" />
@@ -60,7 +60,7 @@ export const Mirror: React.FC<{at: number}> = ({at}) => {
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
-// P2-019a (164.55 -> 171.95) "Software built to find security holes for patching finds them just as fast for attackers.
+// P2-019a (164.08 -> 171.48) "Software built to find security holes for patching finds them just as fast for attackers.
 // The rest of the list is long." A code listing scanned line by line (an ink bar); it stops on an unchecked copy; on
 // "patching" the fix lands, and on "just as fast for attackers" the same find branches to an exploit at the same moment.
 const CODE = [
@@ -81,12 +81,12 @@ const BUG = 7;
 export const Holes: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   const lh = 50, x0 = 240, y0 = 250;
-  const scanLine = Math.min(BUG, (t - 164.75) / 0.17), found = t >= 166.03;
-  const patch = snap(u01(t, 166.71, 167.0)), exploit = snap(u01(t, 167.51, 167.8));
+  const scanLine = Math.min(BUG, (t - 164.28) / 0.17), found = t >= 165.56;
+  const patch = snap(u01(t, 166.24, 166.53)), exploit = snap(u01(t, 167.04, 167.33));
   const by = y0 + BUG * lh;
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${1 + 0.04 * u01(t, at, 171.95)})`, transformOrigin: '40% 50%'}}>
-      {t >= 164.75 && !found && <div style={{position: 'absolute', left: x0 - 30, top: y0 + scanLine * lh - 6, width: 1060, height: lh, background: INKS[5], opacity: 0.18}} />}
+    <AbsoluteFill style={{transform: `scale(${1 + 0.04 * u01(t, at, 171.48)})`, transformOrigin: '40% 50%'}}>
+      {t >= 164.28 && !found && <div style={{position: 'absolute', left: x0 - 30, top: y0 + scanLine * lh - 6, width: 1060, height: lh, background: INKS[5], opacity: 0.18}} />}
       {CODE.map((l, i) => <div key={i} style={{position: 'absolute', left: x0, top: y0 + i * lh, fontFamily: F_MACHINE, fontSize: 30, whiteSpace: 'pre',
         color: i === BUG && found ? WHITE : '#AFB7C2'}}>{l}</div>)}
       {found && <div style={{position: 'absolute', left: x0 + 60, top: by - 6, width: 640, height: lh, border: `3px solid ${INKS[6]}`}} />}
@@ -103,7 +103,7 @@ export const Holes: React.FC<{at: number}> = ({at}) => {
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
-// P2-020 (179.95 -> 188.7) "Persuasion and fake video can be tailored to each of us, and AI help with planning puts within
+// P2-020 (179.48 -> 188.23) "Persuasion and fake video can be tailored to each of us, and AI help with planning puts within
 // reach of small groups what once only states could do." A crowd of people (ember squares) and one machine mind above.
 // On "Persuasion" hairlines reach out from the mind, one to each person, each in its own ink ("tailored to each of us").
 // On "AI help with planning" one bold relay runs to a handful of people standing together, and a hairline ring closes round
@@ -118,9 +118,9 @@ export const Crowd: React.FC<{at: number}> = ({at}) => {
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     const ep = Math.floor(t / 0.8);
-    // threads: one per person, its own ink, growing from 180.19 across ~2 s, re-tinting each epoch
+    // threads: one per person, its own ink, growing from 179.72 across ~2 s, re-tinting each epoch
     people.forEach(([x, y, r], i) => {
-      const start = 180.19 + r * 1.9 * (r < 2 ? 1 : 0.5), k = snap(u01(t, start, start + 0.35));
+      const start = 179.72 + r * 1.9 * (r < 2 ? 1 : 0.5), k = snap(u01(t, start, start + 0.35));
       if (k <= 0) return;
       ctx.strokeStyle = INKS[1 + Math.floor(hash(i, ep + (i % 3)) * 6)]; ctx.globalAlpha = 0.32; ctx.lineWidth = 0.8;
       const sx = MX + (hash(i, 7) - 0.5) * 260, sy = MY + 60 + (hash(i, 8) - 0.5) * 120;
@@ -129,21 +129,21 @@ export const Crowd: React.FC<{at: number}> = ({at}) => {
     ctx.globalAlpha = 1;
     drawMind(ctx, mind, t - at + 4, MX, MY, 280);
     // the planning relay to the small group
-    if (t >= 183.63) {
+    if (t >= 183.16) {
       const pts = [[MX + 80, MY + 90], [MX + 260, MY + 260], [1180, 560], [1290, 700], [1350, 800]];
-      const shown = Math.min(pts.length - 1, (t - 183.63) / 0.1);
+      const shown = Math.min(pts.length - 1, (t - 183.16) / 0.1);
       ctx.strokeStyle = INKS[6]; ctx.fillStyle = INKS[6]; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
       for (let h = 1; h <= Math.ceil(shown); h++) { const p = pts[h - 1], n = pts[h], u = Math.min(1, shown - h + 1); ctx.lineTo(p[0] + (n[0] - p[0]) * u, p[1] + (n[1] - p[1]) * u); }
       ctx.stroke(); for (let h = 0; h <= Math.floor(shown); h++) ctx.fillRect(pts[h][0] - 6, pts[h][1] - 6, 12, 12);
     }
     // people
     people.forEach(([x, y, r]) => { ctx.fillStyle = r >= 2 ? EMB.hot : EMB.ember; const w = r >= 2 ? 11 : 8; ctx.fillRect(x - w / 2, y - w / 2, w, w); });
-    if (t >= 185.9) { const k = smooth(u01(t, 185.9, 186.5)); ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(1350, 820, 80, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
+    if (t >= 185.43) { const k = smooth(u01(t, 185.43, 186.03)); ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(1350, 820, 80, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
   }, [f, mind]); // eslint-disable-line
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
-    <div style={{position: 'absolute', left: 1450, top: 800, fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: smooth(u01(t, 186.3, 186.8))}}>a small group</div>
-    <div style={{position: 'absolute', left: 90, top: 1010, fontFamily: F_MACHINE, fontSize: 22, color: EMB.hot, opacity: u01(t, 180.3, 180.8) * 0}}>people</div>
+    <div style={{position: 'absolute', left: 1450, top: 800, fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: smooth(u01(t, 185.83, 186.33))}}>a small group</div>
+    <div style={{position: 'absolute', left: 90, top: 1010, fontFamily: F_MACHINE, fontSize: 22, color: EMB.hot, opacity: u01(t, 179.83, 180.33) * 0}}>people</div>
     <Caption t="Salvi et al., Nature Human Behaviour (2025): GPT-4 given personal data out-persuaded people in debates · planning uplift: frontier model system cards" />
   </AbsoluteFill>;
 };

@@ -1,4 +1,4 @@
-// P2-007+008 · L41 "The ways this goes wrong…" to "…never meant to be." (57.75 -> 72.0 s): continuous MINDS shot 2.
+// P2-007+008 · L41 "The ways this goes wrong…" to "…never meant to be." (57.75 -> 71.493 s): continuous MINDS shot 2.
 // The same drifted system (its DRIFT ink showing). "behave well only while it's being tested": a hairline test frame comes
 // down round it and the drift hides (its inks look right); when the frame lifts, the drift snaps back. "weaken the safety
 // work on its own successor": a successor appears in its own test frame; a DRIFT relay reaches it and the frame thins to a
@@ -13,7 +13,7 @@ import {drawWith, driftIndex} from './Takeoff';
 
 const AT = 57.75;
 const M = {x: 820, y: 560, R: 520}, S = {x: 1560, y: 540, R: 300}, CP = {x: 250, y: 190, R: 170};
-const DOWN = [62.55, 63.35], UP = [65.45, 66.0], SUCC = 66.2, WEAK = [66.56, 68.3], COPY = 69.31;
+const DOWN = [62.373, 63.27], UP = [65.364, 65.853], SUCC = 65.998, WEAK = [66.32, 68.008], COPY = 68.985;
 
 export const Tested: React.FC = () => {
   const f = useCurrentFrame(), t = AT + f / FPS;
@@ -25,7 +25,7 @@ export const Tested: React.FC = () => {
   // the test frame: comes down from above the frame, holds, lifts away
   const fy = -700 * (1 - smooth(u01(t, DOWN[0], DOWN[1]))) - 760 * smooth(u01(t, UP[0], UP[1]));
   const inTest = t >= DOWN[1] - 0.15 && t < UP[0] + 0.12;
-  const zoom = 1 - 0.16 * smooth(u01(t, 68.9, 71.6));                                  // ease back to reveal the copy
+  const zoom = 1 - 0.16 * smooth(u01(t, 68.499, 71.162));                                  // ease back to reveal the copy
   const tx = (x: number) => (x - W / 2) * zoom + W / 2, ty = (y: number) => (y - H / 2) * zoom + H / 2;
   const weak = u01(t, WEAK[0] + 0.5, WEAK[1]);
   useLayoutEffect(() => {
