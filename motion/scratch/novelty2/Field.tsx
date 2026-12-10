@@ -13,7 +13,7 @@ import {Caption, Lab, WHITE, MIST, fade, smooth, u01} from '../../src/p6/kit';
 const AT = 189.9, END = 197.62;
 const C_GRIND = 194.67, C_FLOUR = 196.31, C_FARM = 197.31;
 const PXM = (1920 / 720) / 7.45;                 // screen px per metre
-const CX = 962, CY = 541;                        // the half-mile pivot circle (native 2960, 2805)
+const CX = 958, CY = 543;                        // the half-mile pivot circle (native 2960, 2805)
 const SIDE = Math.sqrt(300000) * PXM;            // 548 m -> 196 px
 const CREST = '#F5D3A0', GOLD = '#E8A64A';
 
@@ -51,7 +51,6 @@ export const Field: React.FC = () => {
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST}}>one cubic metre of basalt, ground to 20 µm grains</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 96, color: CREST, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums'}}>{Math.round(area / 1000) * 1000 >= 1000 ? (Math.round(area / 1000) * 1000).toLocaleString('en-US') : Math.round(area)} m²</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 24, color: WHITE, marginTop: 4}}>≈ 30 hectares · about 40 football pitches</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: GOLD, marginTop: 10}}>as one block: 6 m²</div>
     </div>
     <Caption t="Landsat 7 ETM+, 25 Sep 2000: irrigated cropland near Garden City, Kansas (NASA/GSFC, public domain), re-toned · scale from the 1-mile road grid · 1 m cube cut into 20 µm grains: 6 × 1 m ÷ 20 µm = 300,000 m² (arithmetic; grain size after Beerling et al. 2020, Nature)" />
   </AbsoluteFill>;
