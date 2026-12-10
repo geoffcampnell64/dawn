@@ -1,6 +1,9 @@
 // The Part Six Earth: the approved Earth shader (earth/Earth.tsx, copied so this folder stays independent) plus one layer:
 // NASA GISTEMP v4 gridded temperature anomalies (SVS 5603, equirectangular, one frame per year in public/p6/gistemp/yNNN.jpg,
-// NNN = year - 1880), drawn on the same sphere in NASA's own colours. Every value is set per frame by the caller (no internal
+// NNN = year - 1880), drawn on the same sphere in NASA's own colours. The globe reads public/p6/gistemp_s5/: the same frames with
+// the 2-degree cells smoothed (masked Gaussian, no-data grey kept apart, coast/border hairlines re-laid softly) and averaged over
+// five years (the year shown and the four before), so a fast year run reads as a tide, not a flicker. `year` may be fractional:
+// the shader cross-fades the two neighbouring years. Every value is set per frame by the caller (no internal
 // easing), so one continuous camera move can run from the Part card out to the whole measured planet.
 import React, {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
@@ -10,7 +13,7 @@ import {SPACE, lut} from '../lib/thermal';
 
 const frag = `
 precision highp float;
-uniform sampler2D day; uniform sampler2D night; uniform sampler2D heatLut; uniform sampler2D anom; uniform float anomMix;
+uniform sampler2D day; uniform sampler2D night; uniform sampler2D heatLut; uniform sampler2D anom; uniform sampler2D anom2; uniform float anomT; uniform float anomMix;
 uniform float heat; uniform float heatR; uniform vec2 shift;
 uniform vec3 camPos; uniform mat3 camRot; uniform float fov; uniform float aspect;
 uniform vec3 sun; uniform float t; uniform float grade; uniform float lights; uniform float exposure; uniform float dawn;
@@ -43,7 +46,7 @@ void main(){
   float sunUp = dot(sN, sun);
   if (disc > 0. && -b - sqrt(disc) > 0.) {
     float tt = -b - sqrt(disc); vec3 n = normalize(ro + rd * tt);
-    anC = eq(anom, n).rgb * (.78 + .22 * clamp(dot(n, -rd), 0., 1.)); hitA = 1.;
+    anC = mix(eq(anom, n).rgb, eq(anom2, n).rgb, anomT) * (.78 + .22 * clamp(dot(n, -rd), 0., 1.)); hitA = 1.;
     float mu = dot(n, sun);
     vec3 d = eq(day, n).rgb; d = pow(d, vec3(2.2));            // to linear
     vec3 nl = eq(night, n).rgb; float nlum = min(nl.r, nl.g);                                   // the base map is blue; lights are grey
@@ -120,7 +123,7 @@ export const Globe: React.FC<GlobeProps> = ({lat, lon, alt, pitch, heading, fov 
   const cache = useRef<Map<number, THREE.Texture>>(new Map());
   const rig = useMemo(() => {
     const renderer = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); renderer.setSize(W, H, false);
-    const uni = {day: {value: null as THREE.Texture | null}, night: {value: null as THREE.Texture | null}, anom: {value: null as THREE.Texture | null}, anomMix: {value: 0},
+    const uni = {day: {value: null as THREE.Texture | null}, night: {value: null as THREE.Texture | null}, anom: {value: null as THREE.Texture | null}, anom2: {value: null as THREE.Texture | null}, anomT: {value: 0}, anomMix: {value: 0},
       camPos: {value: new THREE.Vector3()}, camRot: {value: new THREE.Matrix3()}, fov: {value: rad(fov)}, aspect: {value: W / H},
       sun: {value: new THREE.Vector3()}, t: {value: 0}, grade: {value: 0}, lights: {value: lights}, exposure: {value: 1}, dawn: {value: dawn},
       heat: {value: 0}, heatR: {value: 0}, shift: {value: new THREE.Vector2()}, heatLut: {value: heatTex()}};
@@ -131,26 +134,27 @@ export const Globe: React.FC<GlobeProps> = ({lat, lon, alt, pitch, heading, fov 
   useLayoutEffect(() => {
     const L = new THREE.TextureLoader();
     Promise.all([L.loadAsync(staticFile('earth/earth-blue-marble.jpg')), L.loadAsync(staticFile('earth/earth-night.jpg'))]).then(([a, b]) => {
-      rig.uni.day.value = prep(a); rig.uni.night.value = prep(b); rig.uni.anom.value = prep(a); setReady(true); continueRender(handle);
+      rig.uni.day.value = prep(a); rig.uni.night.value = prep(b); rig.uni.anom.value = prep(a); rig.uni.anom2.value = a; setReady(true); continueRender(handle);
     });
   }, [rig, handle]);
   useLayoutEffect(() => {
     const el = rig.renderer.domElement; el.style.width = '100%'; el.style.height = '100%';
     if (host.current && !host.current.contains(el)) host.current.appendChild(el);
   }, [rig]);
-  // the anomaly frame for this year (loaded on demand, a few kept)
-  const yi = Math.max(0, Math.min(145, Math.round(year - 1880)));
+  // the two anomaly frames around this (fractional) year, loaded on demand, a few kept
+  const yf = Math.max(0, Math.min(145, year - 1880));
+  const yi = Math.floor(yf), yj = Math.min(145, yi + 1), yt = yf - yi;
   const [texReady, setTexReady] = useState(-1);
   useLayoutEffect(() => {
     if (anomMix <= 0) return;
-    if (cache.current.has(yi)) { setTexReady(yi); return; }
-    const hd = delayRender('gistemp ' + yi);
-    new THREE.TextureLoader().loadAsync(staticFile(`p6/gistemp/y${String(yi).padStart(3, '0')}.jpg`)).then((tx) => {
-      cache.current.set(yi, prep(tx));
-      if (cache.current.size > 6) { const k = cache.current.keys().next().value as number; if (k !== yi) { cache.current.get(k)!.dispose(); cache.current.delete(k); } }
-      setTexReady(yi); continueRender(hd);
+    const need = [yi, yj].filter((k, n, A) => A.indexOf(k) === n && !cache.current.has(k));
+    if (!need.length) { setTexReady(yi * 1000 + yj); return; }
+    const hd = delayRender('gistemp ' + need.join(','));
+    Promise.all(need.map((k) => new THREE.TextureLoader().loadAsync(staticFile(`p6/gistemp_s5/y${String(k).padStart(3, '0')}.jpg`)).then((tx) => { cache.current.set(k, prep(tx)); }))).then(() => {
+      for (const k of [...cache.current.keys()]) { if (cache.current.size <= 8) break; if (k !== yi && k !== yj) { cache.current.get(k)!.dispose(); cache.current.delete(k); } }
+      setTexReady(yi * 1000 + yj); continueRender(hd);
     });
-  }, [yi, anomMix > 0]); // eslint-disable-line
+  }, [yi, yj, anomMix > 0]); // eslint-disable-line
   useLayoutEffect(() => {
     if (!ready) return;
     const N = unit(lat, lon);
@@ -165,11 +169,12 @@ export const Globe: React.FC<GlobeProps> = ({lat, lon, alt, pitch, heading, fov 
     rig.uni.camPos.value.copy(N.multiplyScalar(1 + alt));
     rig.uni.camRot.value.set(right.x, up.x, -fwd.x, right.y, up.y, -fwd.y, right.z, up.z, -fwd.z);
     rig.uni.sun.value.copy(unit(decl, sunLon));
-    const tx = cache.current.get(yi); if (tx) rig.uni.anom.value = tx;
-    rig.uni.anomMix.value = tx ? anomMix : 0;
+    const tx = cache.current.get(yi), tx2 = cache.current.get(yj) ?? tx;
+    if (tx && tx2) { rig.uni.anom.value = tx; rig.uni.anom2.value = tx2; }
+    rig.uni.anomT.value = yt; rig.uni.anomMix.value = tx && tx2 ? anomMix : 0;
     rig.uni.t.value = frame / 24; rig.uni.lights.value = lights; rig.uni.dawn.value = dawn;
     rig.uni.heat.value = heat; rig.uni.heatR.value = heatR; rig.uni.shift.value.set(shiftX / W, -shiftY / H);
     rig.renderer.render(rig.scene, rig.camera);
-  }, [frame, ready, texReady, rig, lat, lon, alt, pitch, heading, decl, sunLon, lights, dawn, heat, heatR, shiftX, shiftY, anomMix, yi]);
+  }, [frame, ready, texReady, rig, lat, lon, alt, pitch, heading, decl, sunLon, lights, dawn, heat, heatR, shiftX, shiftY, anomMix, yi, yj, yt]);
   return <AbsoluteFill style={{background: '#000'}}><div ref={host} style={{position: 'absolute', inset: 0}} /></AbsoluteFill>;
 };

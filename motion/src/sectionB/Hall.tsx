@@ -161,7 +161,7 @@ export const Hall: React.FC<{t0: number}> = () => {
   const photo = 1 - smooth((u - U.data) / 1.2);
   const zs = 1 + ZOOM * Math.min(u, RISE0);
   const stepK = STEPS.reduce((k, s, j) => (u >= s[0] ? j : k), 0), rd = snap((u - 6.55) / 0.4);
-  const SQ = {x: 620, y: 692, s: 84};                                               // B8's glass speck at its first frame
+  const SQ = {x: 1540, y: 591, s: 84};                                              // B8's glass speck at its first frame (Voxel rebuild, ~(1540,591))
 
   const canvas = useCanvas((ctx) => {
     // LEDs on the still: most steady (the photo shows them), some blink in whole frames, a few flicker

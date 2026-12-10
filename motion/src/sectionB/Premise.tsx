@@ -392,7 +392,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
 
   // ---- captions (small mono, bottom-left) ----
   const cap = T >= cM + 0.7 ? 'simulation (round 4) · one dot = one run · brightness = its AI computing power in 2040, drawn from the simulation’s 10–90% range (per-run data not stored)'
-    : T >= cHold ? 'simulation (round 4): typical good run, 104 million → 151 billion H100-equivalents, start 2027 → 2040; spread = 10–90% of 4,000 runs; single lines illustrative (per-run traces not stored)'
+    : T >= cHold ? 'simulation (round 4): typical good run, 104 million → 151 billion H100-equivalents, start 2027 → 2040; spread = 10–90% of 4,000 runs; single lines illustrative (per-run traces not stored) · lime band: the climb, illustrative model'
     : T >= c27 - 0.25 ? 'white: simulation (round 4), typical good run · × today = × 104 million H100-equivalents (2027 Q1) · dashed = simulated, from today (Dec 2026)\nlime: the climb, illustrative model (as shown earlier), its own axes; not a forecast' : '';
   // the climb's labels: band tag, the lens's own axes, and the hand-over to the chip curve
   const bandA = snap(lin(T, c27 - 0.1, c27 + 0.3)) * mo * (1 - 0.4 * fanA);
@@ -467,7 +467,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
             <Tag x={LR} y={LB + 26} t="weeks to months" size={16} c={K.mist} mono anchor="end" />
           </g>}
           {afterA1 > 0.01 && <KT x={xp(2030) + 20} y={yp(val(2030)) + 48} t="after the climb: chips and power set the pace" size={22} c={K.white} o={afterA1} />}
-          {afterA2 > 0.01 && <KT x={xp(2033.5)} y={yp(val(2033.5)) - 34} t="after the climb: chips and power set the pace" size={22} c={K.white} o={afterA2} />}
+          {afterA2 > 0.01 && <KT x={xp(2032)} y={yp(val(2033.5)) - 64} t="after the climb: chips and power set the pace" size={22} c={K.white} o={afterA2} />}
           {/* the readout rides the pen */}
           {ride > 0 && <Tag x={tipX + 14} y={tipY - 14} t={fmt(val(Math.min(pen, 2040)))} size={26} c={K.white} mono />}
           {hold > 0 && <g opacity={hold}>

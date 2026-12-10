@@ -74,3 +74,9 @@
 18:17:16 runner restarted (reboot)
 18:17:51 done  45b_CARD-OUT-v2
 18:17:51 start 58_P4_v01
+18:58:22 runner restarted (reboot)
+18:58:22 start 58_P4_v01
+19:00:03 FAIL  58_P4_v01
+19:00:03 start 58_P4_v01
+19:00:15 FAIL  58_P4_v01
+19:00:15 start 61_OPENING_v09

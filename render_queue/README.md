@@ -5,3 +5,4 @@
 - Status: `render_queue/queue.log`; logs in `render_queue/logs/`. Stop the runner with `touch render_queue/STOP`.
 - Single still frames for checking are fine outside the queue (one at a time, `--scale=0.5`).
 - Builders: run render_queue/cpu_gate.sh before every still/ffmpeg (waits for load < 6).
+- Long renders: use tools/render_chunked.sh (resumable chunks; container reboots every ~30-40 min).
