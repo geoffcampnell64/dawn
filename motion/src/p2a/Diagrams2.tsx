@@ -52,8 +52,8 @@ export const Mirror: React.FC<{at: number}> = ({at}) => {
       <Molecule cx={cx - sep} cy={520} th={th} mirror={false} scale={110} o={1} />
       {twin > 0 && <Molecule cx={cx + sep} cy={520} th={th} mirror scale={110} o={twin} />}
     </svg>
-    <div style={{position: 'absolute', left: cx - sep - 300, width: 600, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, 155.3, 155.8)}}>L-alanine · the form all life on Earth uses</div>
-    <div style={{position: 'absolute', left: cx + sep - 300, width: 600, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: twin}}>D-alanine · its mirror image</div>
+    <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, 155.3, 155.8)}}>L-alanine · the form all life on Earth uses</div>
+    <div style={{position: 'absolute', left: cx + sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: twin}}>D-alanine · its mirror image</div>
     <div style={{position: 'absolute', left: cx + 14, top: 140, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: plane}}>mirror</div>
     <Caption t="Adamala et al., 'Confronting risks of mirror life', Science, December 2024 · alanine, one of the amino acids proteins are built from" />
   </AbsoluteFill>;
@@ -89,14 +89,14 @@ export const Holes: React.FC<{at: number}> = ({at}) => {
       {t >= 164.75 && !found && <div style={{position: 'absolute', left: x0 - 30, top: y0 + scanLine * lh - 6, width: 1060, height: lh, background: INKS[5], opacity: 0.18}} />}
       {CODE.map((l, i) => <div key={i} style={{position: 'absolute', left: x0, top: y0 + i * lh, fontFamily: F_MACHINE, fontSize: 30, whiteSpace: 'pre',
         color: i === BUG && found ? WHITE : '#AFB7C2'}}>{l}</div>)}
-      {found && <div style={{position: 'absolute', left: x0 + 60, top: by - 6, width: 690, height: lh, border: `3px solid ${INKS[6]}`}} />}
-      {found && <div style={{position: 'absolute', left: x0 + 780, top: by + 4, fontFamily: F_MACHINE, fontSize: 24, color: INKS[6]}}>len is never checked: overflow</div>}
+      {found && <div style={{position: 'absolute', left: x0 + 60, top: by - 6, width: 640, height: lh, border: `3px solid ${INKS[6]}`}} />}
+      {found && <div style={{position: 'absolute', left: x0 + 720, top: by + 6, fontFamily: F_MACHINE, fontSize: 24, color: INKS[6]}}>unchecked length</div>}
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-        {patch > 0 && <path d={`M${x0 + 1100},${by + 20} H${x0 + 1180} V${by - 150}`} stroke={INKS[5]} strokeWidth={3} fill="none" opacity={patch} />}
-        {exploit > 0 && <path d={`M${x0 + 1100},${by + 20} H${x0 + 1180} V${by + 190}`} stroke={INKS[4]} strokeWidth={3} fill="none" opacity={exploit} />}
+        {patch > 0 && <path d={`M${x0 + 980},${by + 20} H${x0 + 1010} V${by - 150}`} stroke={INKS[5]} strokeWidth={3} fill="none" opacity={patch} />}
+        {exploit > 0 && <path d={`M${x0 + 980},${by + 20} H${x0 + 1010} V${by + 190}`} stroke={INKS[4]} strokeWidth={3} fill="none" opacity={exploit} />}
       </svg>
-      <div style={{position: 'absolute', left: x0 + 1200, top: by - 200, fontFamily: F_MACHINE, fontSize: 26, color: INKS[5], opacity: patch, whiteSpace: 'pre'}}>{'patch\n+ if (len >= sizeof name) return -1;'}</div>
-      <div style={{position: 'absolute', left: x0 + 1200, top: by + 160, fontFamily: F_MACHINE, fontSize: 26, color: INKS[4], opacity: exploit, whiteSpace: 'pre'}}>{'attack\nlen = 0xFFFF  → overwrite the stack'}</div>
+      <div style={{position: 'absolute', left: x0 + 1030, top: by - 200, fontFamily: F_MACHINE, fontSize: 23, color: INKS[5], opacity: patch, whiteSpace: 'pre'}}>{'patch\n+ if (len >= sizeof name) return -1;'}</div>
+      <div style={{position: 'absolute', left: x0 + 1030, top: by + 160, fontFamily: F_MACHINE, fontSize: 23, color: INKS[4], opacity: exploit, whiteSpace: 'pre'}}>{'attack\nlen = 0xFFFF  → overwrite the stack'}</div>
     </AbsoluteFill>
     <Caption t="Illustrative code · a real case: Google's Big Sleep AI agent found SQLite flaw CVE-2025-6965 before attackers could use it (July 2025)" />
   </AbsoluteFill>;

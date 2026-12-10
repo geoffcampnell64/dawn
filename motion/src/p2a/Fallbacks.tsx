@@ -2,7 +2,7 @@
 // archive.org data nodes blocked). Each is meant to be replaced by its real clip when it can be downloaded (see report).
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {geoEqualEarth, geoPath} from 'd3-geo';
+import {geoContains, geoEqualEarth, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
@@ -15,7 +15,7 @@ import {Caption, Clip, DRIFT, EMB, MIST, WHITE, hash, rng, smooth, snap, u01} fr
 // be our own good, perhaps to stop countries from using nuclear weapons on each other." (Planned: USAF Minuteman III test
 // launch, public domain; blocked.) The approved Earth, night side, the countries' lights; on "takes control" a net of
 // DRIFT hairlines snaps across the whole disc, node by node, and holds.
-const R_DISC = (H / 2) / Math.tan(25 * Math.PI / 180) * Math.tan(Math.asin(1 / 2.2));      // disc radius at alt 1.2, fov 50
+const R_DISC = (H / 2) / Math.tan(25 * Math.PI / 180) * Math.tan(Math.asin(1 / 2.55));     // disc radius at alt 1.55, fov 50
 export const Control: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame(), t = at + f / FPS;
   const ref = useRef<HTMLCanvasElement>(null);
@@ -34,7 +34,7 @@ export const Control: React.FC<{at: number}> = ({at}) => {
     nodes.forEach(([x, y, r]) => { if (t >= T0 + 1.6 * r) ctx.fillRect(x - 3, y - 3, 6, 6); });
   }, [f]); // eslint-disable-line
   return <AbsoluteFill style={{background: '#000'}}>
-    <Earth lat={38} lon={62} alt={1.2} pitch={0} heading={0} decl={-20} sunLon={-120} dLon={6} grade={0.1} lights={1.2} />
+    <Earth lat={38} lon={62} alt={1.55} pitch={0} heading={0} decl={-20} sunLon={-120} dLon={6} grade={0.1} lights={1.2} />
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
   </AbsoluteFill>;
 };
@@ -49,12 +49,13 @@ export const SwarmSea: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame(), t = at + f / FPS;
   const ref = useRef<HTMLCanvasElement>(null);
   const proj = useMemo(() => geoEqualEarth().rotate([-140, 0]).center([0, 22]).scale(1500).translate([W / 2, H / 2]), []);
-  const land = useMemo(() => geoPath(proj)(feature(land110 as never, (land110 as never as {objects: {land: never}}).objects.land) as never) ?? '', [proj]);
+  const landF = useMemo(() => feature(land110 as never, (land110 as never as {objects: {land: never}}).objects.land) as never, []);
+  const land = useMemo(() => geoPath(proj)(landF) ?? '', [proj, landF]);
   const sensors = useMemo(() => { const r = rng(77), a: number[][] = []; for (let gx = 0; gx < 22; gx++) for (let gy = 0; gy < 11; gy++) { const x = 200 + gx * 75 + (r() - 0.5) * 20, y = 170 + gy * 72 + (r() - 0.5) * 20; a.push([x, y, r()]); } return a; }, []);
   const subs = [[620, 520], [1180, 360], [1470, 700], [900, 820], [1650, 300]];
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
-    const isSea = (x: number, y: number) => { const p = proj.invert!([x, y]); return !!p; };
+    const isSea = (x: number, y: number) => { const p = proj.invert!([x, y]); return !!p && !geoContains(landF, p); };
     // the swarm: 260 drones in a few coordinated flocks, each flock on a fast looping path
     const sw = 1 - u01(t, 175.0, 175.6);
     if (sw > 0) for (let i = 0; i < 260; i++) {
@@ -66,8 +67,8 @@ export const SwarmSea: React.FC<{at: number}> = ({at}) => {
     sensors.forEach(([x, y, r], i) => {
       const on = 175.4 + r * 1.3; if (t < on || !isSea(x, y)) return;
       const k = snap((t - on) / 0.2); ctx.globalAlpha = k; ctx.fillStyle = '#AFB7C2'; ctx.fillRect(x - 3, y - 3, 6, 6);
-      if (t > on + 0.4 && i + 11 < sensors.length) { const q = sensors[i + 11]; ctx.strokeStyle = '#7A8498'; ctx.globalAlpha = 0.5 * snap((t - on - 0.4) / 0.3); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
-      if (t > on + 0.4 && (i + 1) % 11 !== 0) { const q = sensors[i + 1]; ctx.strokeStyle = '#7A8498'; ctx.globalAlpha = 0.5 * snap((t - on - 0.4) / 0.3); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+      if (t > on + 0.4 && i + 11 < sensors.length && isSea(sensors[i + 11][0], sensors[i + 11][1])) { const q = sensors[i + 11]; ctx.strokeStyle = '#7A8498'; ctx.globalAlpha = 0.5 * snap((t - on - 0.4) / 0.3); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+      if (t > on + 0.4 && (i + 1) % 11 !== 0 && isSea(sensors[i + 1][0], sensors[i + 1][1])) { const q = sensors[i + 1]; ctx.strokeStyle = '#7A8498'; ctx.globalAlpha = 0.5 * snap((t - on - 0.4) / 0.3); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
     });
     // the submarines, found
     subs.forEach(([x, y], i) => { const on = 177.19 + i * 0.12; if (t < on) return; const k = smooth((t - on) / 0.5);
@@ -112,9 +113,9 @@ export const Rivals: React.FC<{at: number}> = ({at}) => {
     // the forces: a row of steel squares
     for (let i = 0; i < 9; i++) { ctx.fillStyle = '#AFB7C2'; ctx.fillRect(forces[0] - 160 + i * 40 - 6, forces[1] - 6, 12, 12); }
     // people
-    people.forEach(([x, y]) => { ctx.fillStyle = EMB.ember; ctx.globalAlpha = 1 - 0.55 * h; ctx.fillRect(hum[0] + x - 4, hum[1] + y - 4, 8, 8); });
+    people.forEach(([x, y]) => { ctx.fillStyle = EMB.ember; ctx.globalAlpha = 1 - 0.55 * h; ctx.fillRect(hum[0] + x * 1.4 - 6, hum[1] + y * 1.4 - 6, 12, 12); });
     ctx.globalAlpha = 1;
-    if (t >= handAt) drawMind(ctx, mind, t - handAt + 0.6, ai[0], ai[1], 190);
+    if (t >= handAt) drawMind(ctx, mind, t - handAt + 0.6, ai[0], ai[1], 260);
     // the choice: one bold line to the forces, ember (people) until it is handed over, then the machine's
     const from = h < 1 ? hum : ai;
     ctx.strokeStyle = h < 0.5 ? EMB.hot : DRIFT; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(from[0], from[1] + 40); ctx.lineTo(forces[0], forces[1] - 14); ctx.stroke();

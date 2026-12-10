@@ -19,7 +19,7 @@ ONLY = sys.argv[2:]
 for out, (name, t0, dur, sp, refs, k) in SLOW.items():
     if ONLY and out not in ONLY: continue
     tmp, dst = OUT / f'_{out}.mp4', OUT / f'{out}.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-i', str(SRC / name), '-t', str(dur), '-an',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-t', str(dur), '-i', str(SRC / name), '-an',   # -t on the input: cut before slowing
                     '-vf', f'setpts=PTS/{sp},minterpolate=fps=24:mi_mode=mci,scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-crf', '12', str(tmp)], check=True)
     subprocess.run([sys.executable, '-I', str(ROOT / 'tools' / 'gen' / 'finish_clip.py'), str(tmp), str(dst), str(k), *refs], check=True, capture_output=True)
     tmp.unlink(); print(dst.name)

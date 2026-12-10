@@ -27,3 +27,20 @@ __ROWS__
 | binder_p3_researcher_years.png (1920x328) | Binder post, App.-level paragraph | the 12,000 / 35,000 researcher-years sentence above | 589, 87, 671, 98 (4 lines; first line starts x=1155) |
 - The headline **chart** itself could not be captured: the post's figures are hosted on res.cloudinary.com (blocked); webfonts also blocked, so text renders in a fallback serif. Re-shoot when those hosts are allowed; the script is in the session scratchpad (Range.getBoundingClientRect method).
 - **Alpöge Riemann proof page: not found.** No arXiv entry by Alpöge on RH (his arXiv list: 2608.13637 "More than two thirds of the zeta zeros...", Aug 2026; 2611.26772 3D Euler blow-up, Nov 2026). Binder links the release as alpo.ge/remark.pdf (host blocked). No Anthropic announcement page found (anthropic.com/research lists only the Aug 2026 zeta-zeros post). Related on arXiv: 2611.37492 (independent build audit of "the Alpöge Lean Archive for the Riemann Hypothesis"), 2612.08225 (Riemann Proof Atlas). No screenshot taken.
+
+## P3A builder (L63-L73, motion/src/p3a/): sources used on screen
+| Shot | Line | Source | Licence | Notes |
+|---|---|---|---|---|
+| P3-001 card | L63 | earth/Earth.tsx (NASA Blue/Black Marble) + type/HeatFrames | PD (NASA) | reused approved Part card, Africa face |
+| L65-L67 wall | L65 | sectionA/blackboard_clean.png (Part One plate) + tools/edit/chalk_math.py | own | chalk writes itself; prime number line and "Riemann, 1859" added |
+| L65 caption | L65 | L. Alpöge release alpo.ge/remark.pdf (via Binder's link; host blocked) · arXiv 2611.37492 (audit of the Lean archive) | caption only | no real page in motion/public/paper/ for the proof, so no paper beat |
+| L67 wall | L67 | D. Binder, "Quantifying the mathocalypse", LessWrong 2 Dec 2026 (re-read via the LessWrong GraphQL API by P3A); data/binder_problems.csv | caption | 48 ranked, CSV-solved problems ticked in ink; "+ 47 more" = 95 − 48 (post's total); 32 of top 100 = 19 named + 13; 12,000 / 35,000 researcher-years (straight-line / log fit, for the 88 AI or AI-assisted) |
+| P3-010 lab | L69 | Pixabay video 76395 (lumosajans), automated liquid handling | Pixabay CL | **also used by P2A (P2-017)**: one of the two should switch; no other real robot-lab clip found on Pixabay |
+| P3-011 design | L69 | SrTiO3 cubic perovskite, Materials Project mp-5229 | CC BY 4.0 | band gap ~3.2 eV (measured, literature); illustration of inverse design |
+| P3-012 specimens | L69 | generated still, Seedream 5.5 ($0.03), reality brief in docs/reality_briefs_overnight.md | own (paid) | objects only |
+| P3-013 quantum | L69 | assets/broll/P3/013/ucl_lcn_dilution_fridge_ccby2.jpg (UCL London Centre for Nanotechnology) | CC BY 2.0 | crane down the cryostat; "2029" forecast label |
+| P3-014 catalyst | L69 | code, close-packed (111) surface | own | illustrative, no specific catalyst |
+| P3-015 cell | L71 | Pixabay video 17794 (ChristianZ001), beating human cardiomyocytes, phase contrast | Pixabay CL | slowed 0.64x; may overlap P3-037 "hearts regrown" in p3b: check |
+| P3-016+017 trials | L71 | BIO, Informa Pharma Intelligence & QLS, "Clinical Development Success Rates 2011-2020" (2021): phase II→III 28.9%; rare disease 44.6% (figure from docs/plan_P3.md, not re-verified here) | caption | 45 = forecast (dashed, ink) |
+| P3-018 brain | L73 | MNI ICBM152 2009a template (bundled with nilearn; McConnell Brain Imaging Centre) · Siletti et al., Science 2023 (cell atlas, "over 3,000 subtypes, ~3 million cells") | free with acknowledgement / caption | points coloured by region-based class mix: illustrative |
+| P3-019 implants | L73 | Willett et al. 2023, Metzger et al. 2023, Lorach et al. 2023 (Nature) as captions only | — | the CC BY Nature videos could not be fetched (nature.com and springer hosts blocked; DVIDS key rejected): shown as an illustration on the brain map instead |

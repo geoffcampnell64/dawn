@@ -38,3 +38,11 @@ P2/033a/P2_033a_px377880.mp4 | Pixabay video 377880 by mignic | Pixabay Content 
 COMMONS_SAFFiR_1080p.webm | U.S. Navy / Office of Naval Research, 'Shipboard Autonomous Firefighting Robot - SAFFiR' (2015), Commons 1080p transcode | public domain | https://commons.wikimedia.org/wiki/File:Shipboard_Autonomous_Firefighting_Robot_-_SAFFiR.ogv
 L3_teacher_106705.mp4 | Pixabay video 106705 by AlexKopeykin (teacher with her class, primary classroom) | Pixabay Content License | https://pixabay.com/videos/id-106705/ | 1920x1080 21s | used in Section A L3 v2 (a01v2_teacher, 4.0-7.4 s)
 L3_line_271463.mp4 | Pixabay video 271463 by EqualStock (textile line worker at her machine, India) | Pixabay Content License | https://pixabay.com/videos/id-271463/ | 3840x2160 16s | used in Section A L3 v2 (a01v2_line, 2.0-4.7 s)
+P2A-sub2_16707.mp4 | Pixabay video 16707 by RoyBuri | Pixabay Content License | https://pixabay.com/videos/id-16707/ | 3840x2160 12s
+P2A-lab_76395.mp4 | Pixabay video 76395 by lumosajans | Pixabay Content License | https://pixabay.com/videos/id-76395/ | 3840x2160 13s
+P2/P2A_nasa_globalhawk_AV6.mp4 | NASA Ames/Armstrong, "NASA's AV-6 Global Hawk returns after studying Atlantic storms" (ARC-20130816-AAV3521) | Public domain (NASA) | https://images.nasa.gov/details/ARC-20130816-AAV3521-Drone-Returns-After-Studying-Atlantic-Storms | 1280x720 129s
+p3a/clips/lab_liquid_handler.mp4 (from P3A-010_76395.mp4) | Pixabay video 76395 by lumosajans | Pixabay Content License | https://pixabay.com/videos/id-76395/ | graded (finish_clip 0.35, TCR2/TCR5)
+p3a/clips/cells_cardiomyocytes.mp4 (from P3A-015_17794.mp4) | Pixabay video 17794 by ChristianZ001, beating human cardiomyocytes | Pixabay Content License | https://pixabay.com/videos/id-17794/ | slowed 0.64x, graded
+p3a/fridge.jpg | UCL London Centre for Nanotechnology, dilution refrigerator (via assets/broll/P3/013) | CC BY 2.0 | see docs/sources_P3.md
+p3a brain points | MNI ICBM152 2009a nonlinear symmetric template, McConnell Brain Imaging Centre (Fonov et al. 2011), via nilearn | free use with acknowledgement
+p3a perovskite | Materials Project mp-5229 (SrTiO3) | CC BY 4.0 | https://materialsproject.org

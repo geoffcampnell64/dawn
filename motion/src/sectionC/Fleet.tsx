@@ -40,7 +40,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
   const c2035 = cue('L31', '2035', 1, true), c750 = cue('L31', '750'), c2040 = cue('L31', '2040', 1, true), cClose = cue('L31', 'close');
   const cCross = cue('L33', 'crossovers'), cAbout = cue('L33', 'about'), cApart = cue('L33', 'apart', 1, true), cThink = cue('L33', 'Thinking'), c2041 = cue('L33', '2041');
   const cThis = cue('L33', 'This'), cDesign = cue('L33', 'design'), cBuild = cue('L33', 'build');
-  const ph = T < cOnce ? 'a' : T < cIn ? 'b' : T < cClose ? 'c' : T < cThis ? 'e' : 'f';
+  const ph = T < cOnce ? 'a' : T < cIn ? 'b' : T < cClose + 0.4 ? 'c' : T < cThis ? 'e' : 'f';
   // ---------- (a) cost bar ----------
   const BAR = {x: 260, y: 500, w: 1400, h: 130};
   const share = 0.5 * smooth(lin(T, cJ + 0.1, cHalf + 0.25));
@@ -65,10 +65,10 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
   const yMax = 20 + (800 - 20) * smooth(lin(T, c750, c2040));
   const ypF = (v: number) => PB - (v / yMax) * (PB - PT);
   const barGrow = (y: number) => y === 2025 ? snap(lin(T, cIn + 0.2, cIn + 0.5)) : y <= 2035 ? snap(lin(T, cIn + 0.35 + (y - 2027) * ((c18 - cIn - 0.35) / 8.5), cIn + 0.35 + (y - 2027) * ((c18 - cIn - 0.35) / 8.5) + 0.3)) : snap(lin(T, c2035 + 0.25 + (y - 2036) * 0.18, c2035 + 0.45 + (y - 2036) * 0.18));
-  const barsA = 1 - smooth(lin(T, cClose, cClose + 0.5));
+  const barsA = 1 - smooth(lin(T, cClose + 0.4, cClose + 0.9));   // 756 million held ~1 s before the re-axis
   // ---------- (d/e) physical (and thinking) panels ----------
-  const lineA = smooth(lin(T, cClose + 0.25, cClose + 0.6));
-  const head = interpolate(T, [cClose + 0.3, cClose + 2.4, cCross - 0.6, cCross], [2027, 2040, 2040, crossP + 0.15], clamp);
+  const lineA = smooth(lin(T, cClose + 0.65, cClose + 1.0));
+  const head = interpolate(T, [cClose + 0.7, cClose + 2.6, cCross - 0.6, cCross], [2027, 2040, 2040, crossP + 0.15], clamp);
   const head2 = interpolate(T, [cCross, cCross + 0.8], [crossP + 0.15, 2042.4], clamp);
   const hEnd = T < cCross ? head : head2;
   const rise = smooth(lin(T, cCross + 0.35, cAbout + 0.6));                 // the thinking panel comes into view above
@@ -78,7 +78,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
   const brk = smooth(lin(T, cAbout, cApart));
   const pulse = (t: number) => { const d = T - t; return d < 0 ? 0 : d < 0.25 ? d / 0.25 : Math.max(0, 1 - (d - 0.25) / 0.9); };
   // ---------- (f) the gap: one year ----------
-  const fA = smooth(lin(T, cThis, cThis + 0.6)), panelsA = 1 - 0.9 * fA;
+  const fA = smooth(lin(T, cThis, cThis + 0.6)), panelsA = 1 - fA;          // the crossover panels give way fully (no ghost text behind the gap)
   const grow = smooth(lin(T, cThis + 0.3, cThis + 1.6));
   const GB = {x: 640, w: 240, b: 900, top: 250}, GS = {x: 1080, w: 240};
   const y35T = R(2035).machine_thinking_Thr, y35P = R(2035).robot_physical_Thr;
@@ -163,7 +163,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
         <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT + 120} y2={PB} stroke={K.white} strokeWidth={1} opacity={0.5} /><Tag x={xp(TODAY) + 6} y={PT + 140} t="today" size={20} c={K.mist} mono />
         {barGrow(2025) > 0.9 && yMax < 100 && <Tag x={xp(2025)} y={ypF(IFR2025) - 14} t="IFR · 5.1" size={20} anchor="middle" mono />}
         {T > c18 && yMax < 60 && <g opacity={snap((T - c18) / 0.3)}><Tag x={xp(2035)} y={ypF(18.3) - 16} t="18.3 million · 2035" size={26} anchor="middle" /></g>}
-        {T > c2040 - 0.1 && <g opacity={snap((T - c2040 + 0.1) / 0.3)}><Tag x={xp(2040) - 30} y={ypF(755.8) + 8} t="756 million · 2040" size={28} anchor="end" /></g>}
+        {T > c2040 - 0.1 && <g opacity={snap((T - c2040 + 0.1) / 0.3)}><Tag x={xp(2040) - 50} y={ypF(755.8) + 8} t="756 million · 2040" size={28} anchor="end" /></g>}
       </g> : null}
       {/* (d/e) panels */}
       {(ph === 'e' || ph === 'f') && <g opacity={lineA * panelsA}>

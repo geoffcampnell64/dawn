@@ -1,115 +1,88 @@
 {
+ "_note": "v02 (10 Dec): L3 people shots -> A03-cubezone -> A10 on. Clip 'from' = seconds into the source; audio 'from'/'to' = frames into the file (L05v2 split in the silence after 'hours.' to hold the sum); comp 'lead' = frames its first frame is held before its own clock starts (A10 starts 0.38 s before 'The'). L07 and later keep their v01 relative spacing (+69 frames).",
  "shots": [
   {
    "at": 0,
-   "dur": 4.56,
+   "dur": 2.875,
    "kind": "clip",
-   "src": "sectionA/a01_walkers.mp4"
+   "src": "sectionA/a01v2_teacher.mp4"
   },
   {
-   "at": 4.56,
-   "dur": 2.34,
+   "at": 2.875,
+   "dur": 2.5,
+   "kind": "clip",
+   "src": "sectionA/a01v2_line.mp4"
+  },
+  {
+   "at": 5.375,
+   "dur": 2.375,
+   "kind": "clip",
+   "src": "sectionA/a02_welder.mp4",
+   "from": 2.6
+  },
+  {
+   "at": 7.75,
+   "dur": 45.2083,
    "kind": "comp",
-   "src": "A02-blackboard"
+   "src": "A03-cubezone"
   },
   {
-   "at": 6.9,
-   "dur": 2.52,
-   "kind": "clip",
-   "src": "sectionA/a02_welder.mp4"
-  },
-  {
-   "at": 9.42,
-   "dur": 6.66,
-   "kind": "city",
-   "src": "sectionA/a03_city.mp4"
-  },
-  {
-   "at": 16.08,
-   "dur": 23.88,
+   "at": 52.9583,
+   "dur": 12.1167,
    "kind": "comp",
-   "src": "A04-field"
+   "src": "A10-paper",
+   "lead": 9
   },
   {
-   "at": 39.96,
-   "dur": 2.52,
-   "kind": "clip",
-   "src": "sectionA/a08_combine.mp4"
-  },
-  {
-   "at": 42.48,
-   "dur": 1.42,
-   "kind": "clip",
-   "src": "sectionA/a08_laser.mp4"
-  },
-  {
-   "at": 43.9,
-   "dur": 1.76,
-   "kind": "clip",
-   "src": "sectionA/a08_wok.mp4"
-  },
-  {
-   "at": 45.66,
-   "dur": 4.8,
-   "kind": "comp",
-   "src": "A09-field"
-  },
-  {
-   "at": 50.46,
-   "dur": 11.74,
-   "kind": "comp",
-   "src": "A10-paper"
-  },
-  {
-   "at": 62.2,
+   "at": 65.075,
    "dur": 9.6,
    "kind": "comp",
    "src": "A11-metr"
   },
   {
-   "at": 71.8,
+   "at": 74.675,
    "dur": 14.24,
    "kind": "comp",
    "src": "A12-paper"
   },
   {
-   "at": 86.04,
+   "at": 88.915,
    "dur": 7.84,
    "kind": "comp",
    "src": "A13-share"
   },
   {
-   "at": 93.88,
+   "at": 96.755,
    "dur": 4.8,
    "kind": "clip",
    "src": "sectionA/a14_campus.mp4"
   },
   {
-   "at": 98.68,
+   "at": 101.555,
    "dur": 2.14,
    "kind": "clip",
    "src": "sectionA/a14_wafer.mp4"
   },
   {
-   "at": 100.82,
+   "at": 103.695,
    "dur": 11.32,
    "kind": "comp",
    "src": "A15-weeks"
   },
   {
-   "at": 112.14,
+   "at": 115.015,
    "dur": 3.74,
    "kind": "clip",
    "src": "sectionA/a16_hall.mp4"
   },
   {
-   "at": 115.88,
+   "at": 118.755,
    "dur": 27.14,
    "kind": "comp",
    "src": "A17-loop"
   },
   {
-   "at": 143.02,
+   "at": 145.895,
    "dur": 3.54,
    "kind": "clip",
    "src": "sectionA/a20_towers.mp4"
@@ -117,30 +90,36 @@
  ],
  "audio": [
   {
-   "at": 0,
-   "src": "vo/L03.mp3"
+   "at": 0.4167,
+   "src": "vo/L03v2.mp3"
   },
   {
-   "at": 16.08,
-   "src": "vo/L05.mp3"
+   "at": 7.9167,
+   "src": "vo/L05v2.mp3",
+   "to": 566
   },
   {
-   "at": 45.66,
+   "at": 32.7083,
+   "src": "vo/L05v2.mp3",
+   "from": 566
+  },
+  {
+   "at": 48.535,
    "src": "vo/L07.mp3"
   },
   {
-   "at": 71.8,
+   "at": 74.675,
    "src": "vo/L09.mp3"
   },
   {
-   "at": 93.88,
+   "at": 96.755,
    "src": "vo/L11.mp3"
   },
   {
-   "at": 115.88,
+   "at": 118.755,
    "src": "vo/L13.mp3"
   }
  ],
- "total": 146.56,
+ "total": 149.435,
  "city_eight": 1.96
 }

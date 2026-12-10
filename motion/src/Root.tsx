@@ -29,6 +29,7 @@ import {ChartMetr, ChartShare, ChartWeeks} from './sectionA/Charts';
 import {PaperA10, PaperA12} from './sectionA/PaperPages';
 import {FeedbackLoop} from './sectionA/FeedbackLoop';
 import {CubeField} from './sectionA/CubeField';
+import {CubeZone, CUT as CUBEZONE_CUT} from './sectionA/CubeZone';
 import {Blackboard} from './sectionA/Blackboard';
 import {PaperBeatDoom} from './open/DoomPage';
 import {OpeningFull, OPENING_FRAMES} from './open/OpeningFull';
@@ -88,6 +89,7 @@ export const Root: React.FC = () => (
     <Composition id="A17-loop" component={FeedbackLoop} durationInFrames={Math.round(27.14 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A04-field" component={CubeField} durationInFrames={Math.round(23.9 * FPS)} fps={FPS} width={W} height={H} defaultProps={{part: 'L5' as const}} />
     <Composition id="A09-field" component={CubeField} durationInFrames={Math.round(4.8 * FPS)} fps={FPS} width={W} height={H} defaultProps={{part: 'L7' as const}} />
+    <Composition id="A03-cubezone" component={CubeZone} durationInFrames={Math.round(CUBEZONE_CUT * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A02-blackboard" component={Blackboard} durationInFrames={72} fps={FPS} width={W} height={H} />
     <Composition id="PAPER-doom" component={PaperBeatDoom} durationInFrames={88} fps={FPS} width={W} height={H} />
     <Composition id="OPENING" component={OpeningFull} durationInFrames={OPENING_FRAMES} fps={FPS} width={W} height={H} />

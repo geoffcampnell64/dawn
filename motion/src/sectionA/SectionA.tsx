@@ -1,17 +1,18 @@
 // Part One, Section A (L3-L13, ~2:24): the cut, from timeline.json (built from the recorded word timings), with the voice.
 // Starts straight after the Part One card. Music and effects come after picture lock.
 import React from 'react';
-import {AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {F_NARRATOR, F_MACHINE, FPS, W} from '../lib/theme';
 import tl from './timeline.json';
 import {Blackboard} from './Blackboard';
 import {CubeField} from './CubeField';
+import {CubeZone} from './CubeZone';
 import {PaperA10, PaperA12} from './PaperPages';
 import {ChartMetr, ChartShare, ChartWeeks} from './Charts';
 import {FeedbackLoop} from './FeedbackLoop';
 
 const COMP: Record<string, React.FC> = {
-  'A02-blackboard': Blackboard, 'A04-field': () => <CubeField part="L5" />, 'A09-field': () => <CubeField part="L7" />,
+  'A03-cubezone': CubeZone, 'A02-blackboard': Blackboard, 'A04-field': () => <CubeField part="L5" />, 'A09-field': () => <CubeField part="L7" />,
   'A10-paper': PaperA10, 'A11-metr': ChartMetr, 'A12-paper': PaperA12, 'A13-share': ChartShare, 'A15-weeks': ChartWeeks, 'A17-loop': FeedbackLoop,
 };
 export const SECTION_A_FRAMES = Math.round(tl.total * FPS);
@@ -31,13 +32,23 @@ const CityCount: React.FC<{dur: number}> = ({dur}) => {
   </AbsoluteFill>;
 };
 
+type Shot = {at: number; dur: number; kind: string; src: string; from?: number; lead?: number};
+type Cue = {at: number; src: string; from?: number; to?: number};
+// a comp whose first frame is held for `lead` frames before its own clock starts (A10 opens 0.38 s before "The")
+const Lead: React.FC<{lead: number; C: React.FC}> = ({lead, C}) => <>
+  <Sequence durationInFrames={lead}><Freeze frame={0}><C /></Freeze></Sequence>
+  <Sequence from={lead}><C /></Sequence>
+</>;
+
 export const SectionA: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
-  {tl.shots.map((sh, i) => {
+  {(tl.shots as Shot[]).map((sh, i) => {
     const from = Math.round(sh.at * FPS), d = Math.round((sh.at + sh.dur) * FPS) - from, C = COMP[sh.src];
     return <Sequence key={i} from={from} durationInFrames={d}>
-      {sh.kind === 'comp' ? <C /> : <OffthreadVideo src={staticFile(sh.src)} muted />}
+      {sh.kind === 'comp' ? (sh.lead ? <Lead lead={sh.lead} C={C} /> : <C />)
+        : <OffthreadVideo src={staticFile(sh.src)} muted trimBefore={sh.from ? Math.round(sh.from * FPS) : undefined} />}
       {sh.kind === 'city' && <CityCount dur={sh.dur} />}
     </Sequence>;
   })}
-  {tl.audio.map((a, i) => <Sequence key={'a' + i} from={Math.round(a.at * FPS)}><Audio src={staticFile(a.src)} /></Sequence>)}
+  {(tl.audio as Cue[]).map((a, i) => <Sequence key={'a' + i} from={Math.round(a.at * FPS)}>
+    <Audio src={staticFile(a.src)} trimBefore={a.from} trimAfter={a.to} /></Sequence>)}
 </AbsoluteFill>;

@@ -28,7 +28,7 @@ export const C_SHOTS: [string, number, React.FC<{t0: number}>][] = [
   ['C2 actuator', tC2, ({t0}) => <Actuator t0={t0} t1={tC3} />],
   ['C3 power', tC3, clip('sectionC/c03_power.mp4')],
   ['C4 robots today', tC4, RobotsToday],
-  ['C5 humanoid', tC5, clip('sectionC/c05_saffir.mp4', 'U.S. Navy SAFFiR humanoid walking a ship\u2019s passageway, 2015 (slowed) · Office of Naval Research, public domain')],
+  ['C5 humanoid', tC5, clip('sectionC/c05_saffir.mp4', 'U.S. Navy SAFFiR humanoid on test in a narrow passageway, 2015 (slowed) · Office of Naval Research, public domain')],
   ['C6 frame', tC6, clip('sectionC/c06_frame.mp4')],
   ['C7-C9 fleet', tC7, Fleet],
   ['C10 site', tC10, clip('sectionC/c10_site.mp4')],
