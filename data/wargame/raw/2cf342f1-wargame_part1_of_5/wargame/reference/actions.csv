@@ -1,0 +1,8 @@
+action,name,phase_in_starts,full_strength_from,arm
+A1,"Mandatory global verifiable DNA synthesis screening (G1, D-01/02)",2027.75,2029.0,ACT
+A2,"Compute governance + model-weight security (G2, CAP-25, D-08/09)",2027.75,2029.75,ACT
+A3,"Verified human-only NC3 + no cyber on NC3 (G3, D-30)",2027.5,2028.75,ACT
+A4,"Defender-first AI coalitions: cyber, pathogen sentinel, provenance (D-03/04/06)",2027.25,2028.5,ACT
+A5,Standing scientific assessment + red-line body (IDAIS/BWC S&T),2027.5,2028.5,ACT
+R60,Dwarkesh rule: 60 days external deployment before use in recursive self-improvement,2027.25,2027.5,extra lever (not in ACT)
+LDIV,"Shared-gains compact: ratepayer protection + AI dividend legislated pre-2030 (extra test, not in handoff)",2028.0,2029.5,extra lever (not in ACT)

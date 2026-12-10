@@ -1,0 +1,96 @@
+ROUND 3 / 3b PARAMETERS (compact carry-over; full docs: round 3 https://claude.ai/artifact/6sxUvcBmHjYpKj3x6CokW9 · round 3b https://claude.ai/artifact/Y434R2BCCPe1B7vbrxoigA · round 2 https://claude.ai/artifact/19dpZB6q1qhQB1CApzjoYL · physics/compute primer https://claude.ai/artifact/QYv2o5XhN2MEfKwS5Xj1G9)
+
+PHYSICS LIMITS (from the primer)
+- Murphy waste-heat guide lines: 0.1 W/m² ≈ 51 TW; 1 W/m² ≈ 510 TW.
+- Energy cost of computing:
+  - Landauer limit ~3e19 FLOP/J (optimistic) or ~3e17 (realistic).
+  - CMOS wall 2.9e14 FLOP/J (16-bit), 4.7e15 (4-bit).
+- Brain ~1e15 FLOP/s (range 1e13–1e17) at 10–20 W.
+- Hardware efficiency gains ~+40%/yr. Software intelligence explosion per Davidson & Houlden: ~60% chance of >3 years of progress compressed into <1 year.
+- 1 GW ≈ 0.7M H100 (2024 hardware). H100-equivalents (H100e) per GW: 1.4M (2026) → 2.7M (2028) → 5.3M (2030) → 28M (2035) → 150M (2040). Round 3b's new computers could raise this 2–3x after 2034.
+
+ROUND 3 TRAJECTORY (good path, adjudicated at the 75th percentile)
+| Year | AI power | Compute | Human-equivalent engineers | World electricity |
+| --- | --- | --- | --- | --- |
+| 2026 | 25 GW | 35M H100e | 20M | 3.5 TW |
+| 2027 | 45 GW | 85M H100e | 200M | — |
+| 2028 | 85 GW | 230M H100e | 2B | — |
+| 2030 | 250 GW | 1.3B H100e | 150B | ~5 TW |
+| 2032 | 550 GW | 5.7B H100e | 700B | — |
+| 2035 | 1.6 TW | 45B H100e | 4T | 10.5 TW |
+| 2040 | 5.5 TW | 825B H100e | 60T | 19 TW |
+- CO2 peaks ~441 ppm in 2035 and reaches ~432 ppm in 2040. Carbon removal reaches 8 Gt/yr by 2040. Emissions fall 70% vs 2026.
+- Round 3b adjustments: removal ~10 Gt/yr, CO2 ~428 ppm in 2040, compute ~2T H100e, engineers ~150T.
+
+COMPUTE SHARE HELD · SHARE AVAILABLE FOR DISCRETIONARY USE
+| Actor | 2027 | 2028 | 2030 | 2035 | 2040 |
+| --- | --- | --- | --- | --- | --- |
+| US | 68%·30% | 66%·20% | 58%·25% | 48%·30% | 40%·30% |
+| China | 16%·60% | 17%·50% | 21%·30% | 27%·25% | 28%·20% |
+| Gulf + Global South | 8%·55% | 9%·50% | 13%·40% | 16%·35% | 21%·30% |
+| Europe | 5%·30% | 5%·30% | 6%·40% | 7%·50% | 8%·55% |
+| Taiwan | 1% | 1% | 1% | 1% | 1% |
+| Russia | 0.8%·10% | — | — | 1%·35% | 1.5%·50% |
+NOTE for round 4: Gulf hosting is now risky because of the live Iran war. Make Gulf growth conditional on the war ending.
+
+INDUSTRY SHARE TO FUTURE TECH (world)
+| Year | Share | Spend |
+| --- | --- | --- |
+| 2026 | 9% | $3T |
+| 2027 | 11% | — |
+| 2028 | 14% | — |
+| 2030 | 22% | $11T |
+| 2032 | 30% | — |
+| 2035 | 40% | $44T |
+| 2038 | 42% | — |
+| 2040 | 38% | $84T |
+- World industrial output: $33T (2026) → $220T (2040).
+- By actor in 2040: China 45%, Taiwan 35%, US 35%, Gulf + Global South 40%, Europe 40%, Russia 30% (military share 40% → 8%).
+
+ROUND 3 SCRIPTED MILESTONES (in round 4 these become stochastic outcomes, not fixed dates)
+- 2027 Q1: AI swarm cyber incident (~$150B).
+- 2027 Q3: automated AI researchers.
+- 2027 Q4: Baltic grid/cable attack.
+- 2028 Q1: weight theft; two-key release rule adopted.
+- 2028 Q2: Taiwan quarantine plus Volt Typhoon US grid outages (~$300B, restored in 4 days).
+- 2028 Q3: chip deal with full tech transfer to China; Ukraine ceasefire.
+- 2028 Q4: first location-attested chips.
+- 2029 Q1: supervised superintelligence, external science/grid use only.
+- 2030 Q1: US–China compute treaty (verification, recursion caps, no first strikes on data centres, drawdown fund).
+- 2031 Q1: Russia joins; council forms; 10% compute dividend.
+- 2032 Q1: cryptographically relevant quantum computer; harvest-now-decrypt-later dump (~$100B).
+- 2032 Q2: power-grab scare caught by chip attestation.
+- 2035 Q1: insider ransom (~$200B).
+- Every year: wet-bulb heat disasters.
+- Post-quantum migration: 8% (2027 Q1) → 85% (2030 Q4) → ~100% (2035).
+- MAIM rungs used: 0 none · 1 espionage · 2 covert degradation · 3 cyber on power/cooling · 4 kinetic.
+
+ROUND 3 GATES (pre-actions % → with-actions %)
+1. control 50→70
+2. no great-power war 60→75
+3. no catastrophic misuse 70→85
+4. no power seizure / gains shared 50→65
+5. build-out 50→65
+6. drawdown 60→75
+Naive product 3% → 14%. With correlation: ~5–10% → ~20–30%.
+Round 4 adds: 7 public consent · 8 financial stability · 9 nuclear stability without arms control. Run 3 uplift estimates (pp) from building regimes before 2030: G1 +10–20 · G2 +5–12 · G3 +15–25 · G4 +8–15 · G5 +3–8 · G6 +4–10 · G7 +8–15 · G8 +5–12 · G9 +6–14.
+
+ROUND 3B ATLAS SCHEDULER RESULTS (sim2.py; 1,000 atlas nodes)
+- Base run: 895 pass a demo by 2040 (~850 after physics haircut). Fast run: 945. Conservative run: 688. The atlas's own dates: 137.
+- Compute never binds after 2028. Binding constraints: test calendar time, prerequisite depth, physics, and human hands in 2033–35.
+- Leading firsts: US ~375, China ~355, Gulf + Global South ~140, Europe ~25, Taiwan ~18, Russia ~5.
+- New crises: atomically precise manufacturing (2035–38) and synthetic-mind moral status (2033–35). Fusion demos 2037–39 (no grid power before 2040). Organs 2035–37. Ageing mostly after 2040.
+
+LORE (fictional names in use)
+- Dr. Ines Okafor (safety cell / council secretariat)
+- Tomas Reyes (Halcyon AI)
+- Amb. Priya Raman (US)
+- Gen. R. Hale (US Cyber Command)
+- Vice Premier Liang Wen and Gen. Zhou Hanlin (China)
+- Minister Lin Shu-fen and TSMC chair Chen Yu-hsin (Taiwan)
+- Sheikh Tariq al-Mansouri (Gulf)
+- Minister Anjali Rao (India)
+- Commissioner Vesely and Pres. Marta Kovac (EU)
+- Deputy Minister Kharitonova and Gov. Zimin (Russia)
+- Cmdr. Lindqvist (NATO)
+Avoid names that echo real people.

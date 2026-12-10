@@ -1,0 +1,40 @@
+1. OUTCOME COUNTS  (goes_well = all nine t*_pass equal 1)
+   ACT: 701 of 4000 go well (17.5%)
+   NOACT: 263 of 4000 go well (6.6%)
+
+2. FAILURE RATE PER TEST  (share of runs with t<k>_pass == 0; a run can fail several tests)
+   test 1 control                                       ACT  32.0%   NOACT  45.2%
+   test 2 no great-power war                            ACT  16.5%   NOACT  20.7%
+   test 3 no catastrophic misuse                        ACT  10.7%   NOACT  36.1%
+   test 4 no seizure + dividend by 2035                 ACT  24.8%   NOACT  43.4%
+   test 5 build-out                                     ACT   1.2%   NOACT   1.7%
+   test 6 climate                                       ACT   4.3%   NOACT   6.6%
+   test 7 no long moratorium + concern < 60 in 2040     ACT  45.5%   NOACT  57.6%
+   test 8 no systemic financial crisis                  ACT  28.0%   NOACT  30.3%
+   test 9 no nuclear use                                ACT   9.8%   NOACT  13.7%
+   film "45.5% moratorium or public concern" = ACT test 7;  "28.0% financial crisis" = ACT test 8
+   film "20.2% no dividend by 2035" = ACT runs whose FIRST recorded test-4 cause is "no dividend by 2035": 20.2% (all ACT runs with no dividend by 2035, including those already failed by a seizure: 20.9%)
+
+3. L41 "racing runs failed at this point nearly half the time" = NOACT test 1 (loss of control): 45.2%
+
+4. TYPICAL GOOD RUN (medoid)
+   among the 701 ACT runs that go well, minimise the sum over 16 outcome features of |value - median| / IQR
+   -> run_id 34 (master seed 20261203, n = 4000). Its NOACT twin is NOACT run_id 34 (same dice, no Pact).
+
+5. MEDOID NUMBERS
+   compute 2040 / 2027Q1: see time series;  2040 Q4 compute = 2.222e+11 H100e
+   world electricity 2040 Q4: 15.17 TW
+   CO2 peak: 450.0 ppm in 2040Q2; 2040 Q4 449.9
+   carbon removal 2040 Q4: 4.57 Gt/yr  (film says 4.5; 4.57 rounds to 4.6)
+   deaths averted, cumulative 2027-2040: 36.8 million (sum of quarterly annual rates x 0.25)
+   compute growth 2027Q1 -> 2040Q4: 2135x  (film: "about 2,000x")
+   engineer-equivalents (the model's only machine-labour series): 2028Q4 2.42e+09, 2030Q1 1.67e+10, 2030Q4 6.22e+10, 2040Q4 1.77e+13
+   NOT REPRODUCIBLE FROM THE MODEL ALONE: "120 cube-units by 2030", "108,000 by 2040", thinking crossover "late 2028",
+   physical crossover "around 2041". They need a conversion (hours per engineer, human baseline, robot fleet) the model does not contain.
+
+6. ODDS SERIES (medoid run): P(go well | no test failed yet, and same treaty / dividend / Iran-war / post-SI state as the medoid)
+   2027Q4: 0.188
+   2029Q4: 0.238
+   2031Q4: 0.466
+   2035Q4: 0.630
+   2040Q4: 1.000

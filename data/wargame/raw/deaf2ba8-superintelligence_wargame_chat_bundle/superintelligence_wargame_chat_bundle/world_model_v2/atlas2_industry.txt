@@ -1,0 +1,169 @@
+ATLAS v2 — INDUSTRY, INFRASTRUCTURE, FOOD AND TRADE TREE (built by Claude, 3 Dec 2026)
+Basis: BKG = Claude's background knowledge to mid-2026, not re-verified by search. Treat all baselines as approximate (±10–20%). Verify the flagged items if run 4 happens.
+Scenario: round 3 good path. Design is free from 2029. Robot-built factories from 2031–32. Future-tech share of world industry: 9% (2026) → 22% (2030) → 40% (2035) → 38% (2040).
+
+== CORE INSIGHT ==
+Free design does not speed the physical economy much. It is limited by:
+(1) asset turnover: plants run 25–60 years;
+(2) capital, and stranding existing assets;
+(3) permits and social licence;
+(4) energy and materials;
+(5) skilled hands until ~2035.
+Superintelligence (SI) moves turnover from "natural retirement" to "early replacement where the economics justify it". Robot factories (2032+) cut capital cost per unit of capacity, which raises the replacement rate. Even so, most 2040 output in heavy industry still comes from plants that exist today or are designed to today's patterns, unless capex is cheap enough to scrap working plants.
+
+== TURNOVER MODEL (sector | asset life yrs | natural turnover %/yr | max turnover under SI w/ robot factories %/yr | share of 2040 output on new-process plants, central [low–high]) ==
+steel (BF-BOF → H2-DRI/electrolytic) | 40–60 (BF relines every 15–20) | 2–3 | 6–8 after 2032 | 35% [15–55]
+cement (kiln → LC3/CCS/electrochemical) | 30–50 | 2–3 | 5–7 | 40% [20–60]
+aluminium (carbon anode → inert anode, clean power) | 30–50 | 2–3 | 5 | 45% [25–60]
+ammonia/fertiliser (SMR → electrolytic) | 25–40 | 3 | 6–8 | 40% [20–60]
+petrochemicals/plastics (cracker → electrified/bio/recycled feed) | 30–40 | 3 | 5 | 25% [10–40]
+shipbuilding yards (manual → robotic) | 30–50 | 2 | 10 (retrofit) | 60% of new tonnage from robotic yards [40–80]
+merchant fleet (fuel oil → ammonia/methanol/electric) | 25–30 ship life | 3.5–4 | 6–8 (early scrapping) | 45% of tonne-miles on zero-carbon fuel [25–65]
+aviation fleet | 25–30 | 4 | 5 | SAF 30% of fuel [10–50]; electric/H2 regional <5%
+road vehicles | 12–18 | 6–8 | 10–12 | EV share of fleet 70% [50–85]
+buildings | 50–100 | 1–2 (new) + 1% retrofit | 3–5 retrofit with robots | 35% retrofitted or new to high standard [15–50]
+power grid assets | 40–60 | 2 | 6–10 (round 3 build-out) | see energy atlas
+mines | 15–40 per mine; 10–17 yrs discovery→production | — | lead time halved to ~5–8 yrs if permits allow | supply growth set by permits, not design
+
+== SECTOR BASELINES (sector | output | unit | year | top producers | CO2 share | capex intensity | chokepoint | basis) ==
+crude steel | ~1.85–1.9 | Gt/yr | 2024 | China ~54%, India ~8%, Japan, US, Russia | ~7–9% of global CO2 (~2.6–3 Gt) | ~$1,000–1,500 per t/yr capacity (new integrated) | coking coal; scrap quality; H2 supply | BKG (worldsteel)
+cement | ~4.0–4.2 | Gt/yr | 2024 | China ~50%, India ~9% | ~7–8% of CO2 (half process) | ~$200–300 per t/yr | limestone process CO2 cannot be fuel-switched | BKG (GCCA/IEA)
+primary aluminium | ~72 | Mt/yr | 2024 | China ~60% | ~2–3% of CO2 (mostly power) | — | power price; bauxite (Guinea) | BKG (IAI)
+refined copper | ~26–27 | Mt/yr | 2024 | refining China ~45%; mining Chile, Peru, DRC | — | new mine $10–25k per t/yr | grade decline; 10–17 yr lead time; water; permits | BKG (IEA CMO)
+ammonia | ~185 | Mt/yr | 2024 | China, Russia, US, India | ~1–1.3% of CO2 | — | natural gas; feeds ~half of humanity via N fertiliser | BKG (IFA/IEA)
+plastics | ~400–460 | Mt/yr | 2024 | China ~1/3 | ~3–4% of CO2 lifecycle | — | ~9% recycled | BKG (OECD)
+paper & board | ~400 | Mt/yr | 2024 | China, US | ~1% | — | — | BKG
+flat glass | ~80–90 | Mt/yr | 2024 | China >50% | — | — | solar glass dominated by China | BKG
+textiles fibre | ~120–130 | Mt/yr | 2024 | China, India; polyester ~55% | — | — | — | BKG (Textile Exchange)
+shipbuilding | completions ~65–70 M CGT/yr | CGT | 2024–25 | China ~55% completions, ~65–70% new orders; Korea ~25–30%; Japan ~10%; US ~0.1% commercial (run 2: 230:1 China:US tonnage) | — | — | yard skills; steel plate; engines | BKG + run 2 SEC-15
+merchant fleet | ~2.3–2.4 | billion dwt | 2025 | flags Panama/Liberia/Marshall; owners Greece/China/Japan | ~3% of GHG | — | Hormuz, Malacca, Suez/Bab el-Mandeb, Panama (drought) | BKG (UNCTAD RMT)
+seaborne trade | ~12–12.5 | Gt cargo/yr | 2024 | — | — | — | chokepoints; see run 2 SEC-17–19 | BKG
+container ports | ~900 M+ | TEU/yr | 2024 | China ports 7 of top 10 | — | — | — | BKG
+aviation | ~2.5% of CO2; ~5 bn passengers/yr | — | 2024–25 | Airbus/Boeing duopoly; COMAC | — | — | engine supply; SAF <1% of fuel | BKG (IATA)
+construction | ~$13T/yr, ~13% of GDP | USD | 2024 | — | ~37% of CO2 incl. building operations (UNEP) | — | productivity growth ~1%/yr for decades (McKinsey) | BKG
+housing need | ~2.8 bn people inadequately housed; 300M+ homeless (UN-Habitat) | people | 2024 | — | — | — | land, permits, labour | BKG
+infrastructure gap | ~$15T cumulative 2016–2040 (G20 GI Hub, OLD 2017) | USD | — | — | — | — | — | BKG (OLD)
+industrial robots | ~540k installs/yr; ~4.3–4.7M operational | units | 2024 | China ~51% of installs | — | — | reducers, servos, rare-earth magnets (run 2 SEC-23) | BKG (IFR)
+humanoid robots | thousands to low tens of thousands produced/yr | units | 2025–26 | China (Unitree, UBTech, AgiBot), US (Tesla, Figure, Agility) | — | — | hands/actuators; magnets; batteries | BKG (approx)
+cereals | ~2.8–2.9 | Gt/yr | 2024 | China, US, India, EU | ag+land use ~20–25% of GHG | — | N fertiliser; water; heat | BKG (FAO)
+aquatic animal food | ~185–190 | Mt/yr | 2022 | aquaculture > capture since 2022 (FAO SOFIA 2024) | — | — | feed (fishmeal) | BKG
+food loss/waste | ~1/3 of food | — | — | — | ~8–10% of GHG | — | cold chain | BKG
+desalination | ~100–110 | M m3/day | 2024 | Gulf ~40–50% | power | — | brine; energy | BKG (IDA)
+safe drinking water gap | ~2.2 bn lack safely managed | people | 2022 | — | — | — | — | BKG (WHO/UNICEF JMP)
+semiconductors (non-AI) | ~$600–700bn market | USD | 2025 | TSMC leading edge; China rising in mature nodes | — | fab $10–30bn | lithography (ASML); gases; Taiwan | BKG
+fertiliser N | ~110–115 | Mt N/yr | 2024 | — | — | — | gas; potash (Canada, Russia, Belarus); phosphate (Morocco) | BKG
+
+== CAPABILITY RECORDS ==
+Fields: ID | name | family | acceptance test | prereqs | status 2026 | conventional effort (USD; yrs) | bottlenecks (EXP, CLIN, REG, CAP, HANDS, DATA, SOC, PHYS, TURN = asset turnover) | compression under SI | window | impact | dual-use note | basis
+Windows: 27-30, 31-35, 36-40, >40. Effort is for first commercial-scale proof, not full deployment.
+
+-- STEEL --
+IND-STL-01 | H2-DRI commercial plant | STL | ≥2 Mt/yr plant at ≥90% utilisation for 1 yr on electrolytic H2 | GR (cheap power), ER (H2) | first plants starting (Stegra Boden) | $4–7bn; 4y | CAP,TURN,REG | CAP2→5 after 2032 | 27-30 | −1.8 t CO2/t steel | low | BKG
+IND-STL-02 | Molten oxide electrolysis steel | STL | ≥0.5 Mt/yr cell plant, cost within 20% of BF-BOF | EN cheap power | pilot (Boston Metal) | $1–3bn; 6y | EXP,PHYS,CAP | EXP10 CAP5 | 31-35 | zero-process-CO2 iron | low | BKG
+IND-STL-03 | Low-temperature electrolytic iron | STL | ≥0.2 Mt/yr from low-grade ore | — | pilot (Electra) | $0.5–1bn; 5y | EXP,CAP | EXP10 | 31-35 | opens low-grade ores | low | BKG
+IND-STL-04 | Scrap sorting to near-virgin purity | STL | AI/sensor sorting holds Cu <0.1% in EAF feed at scale | AI vision | early | $0.1bn; 3y | DATA,CAP | DATA10 | 27-30 | EAF share 30→50% | low | BKG
+IND-STL-05 | Robotic steel mini-mill | STL | ≥1 Mt/yr EAF built by robotic construction in <18 months | MF, A34 | none | $0.5–1bn; 3y | HANDS,CAP | HANDS10 | 31-35 | 3x build rate | low | DERIVED
+IND-STL-06 | Global steel 50% near-zero by 2040 | STL | ≥50% of world crude steel <0.4 t CO2/t | 01–05 | ~0% | $1–2T cumulative | TURN,CAP,SOC | TURN2 | >40 (35% central by 2040) | ~1.5 Gt CO2/yr avoided | low | DERIVED
+IND-STL-07 | Ultra-high-strength design-optimised steel use | STL | 20% less steel per unit of function in buildings/vehicles | AI design, codes | partial | — | REG,SOC | REG2 | 31-35 | demand −10–20% | low | BKG
+
+-- CEMENT / CONCRETE --
+IND-CEM-01 | LC3 limestone calcined clay cement mainstream | CEM | ≥25% of global cement is LC3/high-SCM blends | codes | aL | low capex | REG,SOC | REG2 | 27-30 | −30–40% CO2/t | low | BKG
+IND-CEM-02 | Kiln CCS at scale | CEM | ≥50 kilns capture ≥90% for 1 yr | CO2 storage | first plant (Brevik 2025) | $0.3–0.5bn/kiln | CAP,REG | CAP2→5 | 31-35 | process CO2 solved where storage exists | low | BKG
+IND-CEM-03 | Electrochemical cement | CEM | ≥1 Mt/yr plant, cost parity | cheap power | pilot (Sublime, Brimstone) | $0.5–1bn; 5y | EXP,CAP | EXP10 | 31-35 | zero-process cement | low | BKG
+IND-CEM-04 | AI-designed low-cement concrete | CEM | codes accept mixes with −30% cement, equal performance | AI design, testing | early | — | REG,DATA | REG2 DATA10 | 27-30 | demand −10–20% | low | BKG
+IND-CEM-05 | Carbon-storing aggregates/concrete | CEM | ≥100 Mt/yr of CO2 mineralised in concrete | CL03 | pilot | — | CAP | CAP5 | 31-35 | 0.1 Gt CO2/yr sink | low | BKG
+IND-CEM-06 | Robotic 3D-printed structural building | CEM | ≥10,000 multi-storey printed buildings code-approved | A34 | dozens of homes | — | REG,HANDS | REG2 HANDS10 | 31-35 | housing cost −30% | low | BKG
+
+-- METALS / MINERALS --
+IND-MET-01 | Inert-anode aluminium smelting | MET | ≥0.5 Mt/yr smelter on inert anodes | — | pilot (Elysis) | $1bn; 5y | EXP,CAP | EXP10 | 31-35 | −1.5 t CO2/t Al | low | BKG
+IND-MET-02 | AI mineral exploration | MET | ≥5 tier-1 deposits found with AI-first targeting | geodata | early (KoBold) | $0.1–0.5bn | DATA | DATA10 | 27-30 | discovery rate 2–3x | resource-grab; geopolitics | BKG
+IND-MET-03 | Mine permitting ≤3 years | MET | ≥3 OECD jurisdictions permit major mines ≤3 y with community benefit rules | — | 7–10+ y typical | — | REG,SOC | REG2 | 31-35 | lead time halved | environmental shortcuts | BKG
+IND-MET-04 | Bioleaching/in-situ recovery of low-grade copper | MET | ≥1 Mt/yr Cu from ores <0.3% | BI | partial | $1–2bn | EXP,REG | EXP10 | 31-35 | copper supply +5–10% | groundwater risk | BKG
+IND-MET-05 | Robotic autonomous mines | MET | ≥50 mines with ≥90% autonomous haul/drill | — | partial (Pilbara) | — | CAP | CAP5 | 27-30 | labour constraint removed | low | BKG
+IND-MET-06 | Rare-earth separation outside China ≥30% | MET | ≥30% of NdFeB magnet supply non-China | — | small (run 2 CAP-32) | $5–10bn | CAP,REG | CAP5 | 31-35 | removes coercion lever | geopolitical | run 2
+IND-MET-07 | Rare-earth-free high-performance motors | MET | ≥30% of new EV/robot motors without Nd/Dy | MT | partial (induction, ferrite) | — | EXP | EXP10 | 27-30 | magnet dependence cut | low | BKG
+IND-MET-08 | Urban mining/recycling ≥25% of critical minerals | MET | ≥25% of Li, Ni, Co, Cu demand from recycling | — | <10% | — | TURN,CAP | CAP5 | 36-40 | primary demand −20% | low | BKG
+IND-MET-09 | Deep-sea nodule mining decision | MET | ISA code adopted OR durable moratorium | — | contested (US unilateral push 2025) | — | SOC,REG | REG1 | 27-30 | Ni/Co/Mn supply | seabed ecology; geopolitics | BKG
+
+-- CHEMICALS / FERTILISER --
+IND-CHM-01 | Electrolytic ammonia at scale | CHM | ≥10 Mt/yr NH3 from electrolytic H2 | ER | first plants (NEOM etc.) | $5–10bn per 1–2 Mt | CAP | CAP5 | 31-35 | fertiliser decoupled from gas | ammonia = explosive precursor (existing regime) | BKG
+IND-CHM-02 | Distributed small-scale ammonia | CHM | ≥10,000 farm-scale units, cost parity | IND-CHM-01 | pilot | — | CAP,REG | CAP10 | 31-35 | Africa fertiliser access | precursor diversion; monitoring | BKG
+IND-CHM-03 | Biological N fixation in cereals | CHM | field trials show ≥30% N-fertiliser replacement in maize/wheat | BI | early (Pivot Bio partial) | $0.3bn; 8y | PHYS,EXP | PHYS2 EXP10 | 31-35 | N2O and cost cut | gene-flow ecology | BKG
+IND-CHM-04 | Electrified steam cracking | CHM | ≥1 Mt/yr ethylene e-cracker | cheap power | demo (BASF/SABIC 2024) | $1bn | CAP | CAP5 | 31-35 | −1 t CO2/t | low | BKG
+IND-CHM-05 | Chemical recycling of mixed plastics | CHM | ≥30 Mt/yr at ≥70% yield, cost parity | — | early, mixed results | — | EXP,CAP | EXP10 | 31-35 | circular plastics | low | BKG
+IND-CHM-06 | AI-designed catalysts replacing PGMs | CHM | ≥3 major processes switch to earth-abundant catalysts | SCI-CHM | early | — | EXP | EXP10–100 | 27-30 | Pt/Pd/Ir dependence cut | low | BKG
+IND-CHM-07 | Continuous modular chemical plants | CHM | ≥20% of new specialty capacity modular-continuous | MF | partial | — | CAP,REG | CAP5 | 31-35 | 2x faster plant build | distributed chem capability (dual-use) | BKG
+IND-CHM-08 | Self-driving process optimisation | CHM | ≥50% of large chemical plants on closed-loop AI control | AI | early | — | SOC,DATA | DATA10 | 27-30 | energy −5–15% | cyber-physical attack surface | BKG
+
+-- SHIPBUILDING / SHIPPING / PORTS --
+IND-SHP-01 | Robotic shipyard | SHP | yard builds a 10k+ TEU ship in ≤50% of benchmark labour-hours | MF, A32 | partial automation (Korea/China) | $2–5bn; 5y | HANDS,CAP | HANDS10 | 31-35 | US/EU shipbuilding revival possible | naval surge capacity | run 2 CAP-30
+IND-SHP-02 | Ammonia-fuelled deep-sea ships | SHP | ≥100 ships in service; N2O/NH3 slip within limits | IND-CHM-01 | first ships 2025–26 | — | CAP,REG | CAP2 | 27-30 | shipping decarbonisation | toxic cargo/fuel accidents | BKG
+IND-SHP-03 | Methanol/e-methanol fleet | SHP | ≥500 ships on green methanol | — | orders >300 dual-fuel | — | CAP | CAP2 | 27-30 | — | low | BKG
+IND-SHP-04 | Wind-assisted propulsion standard | SHP | ≥20% of new bulkers/tankers with rotors/sails | — | ~100 ships | — | CAP | CAP2 | 27-30 | fuel −10–30% | low | BKG
+IND-SHP-05 | Autonomous ocean-going cargo ship | SHP | IMO MASS code adopted; ≥10 ships cross oceans with no crew | AI | trials (Japan, Norway) | — | REG,SOC | REG2 | 31-35 | crew costs; 1.9M seafarers affected | hijack/cyber; uncrewed weapons platforms | BKG
+IND-SHP-06 | Fully automated port | SHP | ≥30 top-100 ports ≥90% automated | — | ~a few dozen highly automated | — | SOC,CAP | SOC1 | 31-35 | dwell time −50% | labour conflict (ILA strikes) | BKG
+IND-SHP-07 | Chokepoint redundancy | SHP | Hormuz bypass ≥60% of Gulf crude; rail/pipeline alternatives to Malacca | — | 40% (run 2) | $50–100bn | CAP,SOC | CAP2 | 31-35 | oil-shock resilience | — | run 2 SEC-18
+IND-SHP-08 | Nuclear-powered merchant ships | SHP | ≥10 SMR-powered cargo ships in service under an IMO code | NU | concept | $5bn | REG,SOC | REG1 | 36-40 | zero-carbon long-haul | proliferation; port access refusal | BKG
+IND-SHP-09 | IMO global carbon price in force | SHP | Net-Zero Framework or equivalent adopted and pricing | — | approval delayed (2025 vote postponed) | — | SOC | SOC1 | 27-30 | fleet transition financed | — | BKG
+
+-- AVIATION / RAIL / ROAD / LOGISTICS --
+IND-TRN-01 | SAF ≥10% of jet fuel | TRN | ≥10% of global jet fuel is SAF | ER e-fuels | <1% | — | CAP | CAP5 | 31-35 | aviation CO2 −8% | low | BKG
+IND-TRN-02 | E-kerosene cost <2x fossil | TRN | delivered PtL jet fuel <2x fossil price | cheap H2+DAC CO2 | pilots | — | CAP | CAP5 | 31-35 | — | low | BKG
+IND-TRN-03 | Electric regional aircraft certified | TRN | ≥19-seat electric/hybrid certified, in airline service | batteries | prototypes | $1–2bn; 7y | REG | REG2 | 31-35 | short-haul | low | BKG
+IND-TRN-04 | AI-accelerated aircraft certification | TRN | new airframe certified in ≤4 y (from ~8–10) | AI | none | — | REG | REG2 | 31-35 | new designs faster | safety shortcuts | DERIVED
+IND-TRN-05 | Autonomous trucking on highways | TRN | ≥100k driverless trucks on public highways | AI | early (US Sun Belt) | — | REG,SOC | REG2 SOC1 | 27-30 | 3.5M US truck drivers exposed | job shock (run 2 EV-02) | BKG
+IND-TRN-06 | Battery-electric heavy trucks ≥50% of new sales | TRN | — | batteries, chargers | China ~20–25% (2025), elsewhere low | — | CAP | CAP5 | 31-35 | — | low | BKG
+IND-TRN-07 | Robotically built high-speed rail | TRN | ≥5,000 km new HSR/yr outside China at ≤50% of current $/km | A34 | China builds ~2–3k km/yr | — | REG,SOC,CAP | REG2 | 36-40 | aviation substitution | low | DERIVED
+IND-TRN-08 | Robotic warehousing ≥80% | TRN | ≥80% of large-warehouse picks automated | MF | ~20–30% | — | CAP | CAP5 | 27-30 | logistics labour −50% | job shock | BKG
+IND-TRN-09 | Drone/robot last-mile delivery at scale | TRN | ≥20% of urban parcels | — | small | — | REG,SOC | REG2 | 31-35 | — | drone proliferation (run 2 SEC-08) | BKG
+
+-- CONSTRUCTION / HOUSING / INFRASTRUCTURE --
+IND-BLD-01 | Construction productivity 3%/yr sustained | BLD | 5-yr productivity growth ≥3%/yr in ≥5 large economies | MF, A34 | ~1%/yr | — | HANDS,REG,SOC | HANDS10 REG2 | 31-35 | housing and infrastructure cost −30–50% | low | BKG
+IND-BLD-02 | Factory-built housing ≥30% of new homes | BLD | ≥30% of new homes volumetric/panelised in US/EU | MF | ~5–10% US; higher in Sweden/Japan | — | REG,SOC,CAP | REG2 | 31-35 | — | low | BKG
+IND-BLD-03 | AI permitting | BLD | median building permit ≤30 days in ≥20 large cities | CV | months–years | — | REG,SOC | REG5 | 27-30 | — | rubber-stamping risk | DERIVED
+IND-BLD-04 | Robotic retrofit of existing buildings | BLD | ≥2%/yr of building stock deep-retrofitted in EU/US | A35 | ~1% | — | HANDS,CAP | HANDS10 | 31-35 | building energy −50% | low | BKG
+IND-BLD-05 | Global housing gap halved | BLD | people in inadequate housing ≤1.4 bn | 01–04 | ~2.8 bn | ~$10–20T | CAP,SOC,REG | CAP2 | >40 | — | displacement | DERIVED
+IND-BLD-06 | Autonomous tunnelling at 10x speed | BLD | TBM sustained ≥10x 2020 advance rate per $ | A34 | none | — | EXP,PHYS | EXP10 | 31-35 | underground infra | military tunnelling | BKG
+IND-BLD-07 | Self-inspecting infrastructure | BLD | ≥50% of major bridges/dams/pipelines continuously monitored | sensors | partial | — | DATA | DATA10 | 27-30 | failures −50% | surveillance of infrastructure | BKG
+IND-BLD-08 | Climate-resilient infrastructure standard | BLD | codes updated for 2050 climate in ≥50 countries | CL | partial | — | REG | REG2 | 27-30 | — | low | BKG
+
+-- ROBOTICS MANUFACTURING --
+IND-ROB-01 | Humanoid/general robot production 1M/yr | ROB | ≥1M units/yr shipped globally | actuators, magnets, AI | ~10^4/yr | — | CAP,PHYS | CAP5 | 27-30 | labour substitution begins | dual-use platforms | BKG
+IND-ROB-02 | Robot production 100M/yr | ROB | ≥100M general-purpose units/yr | 01, MF | — | — | CAP,PHYS | CAP10 | 36-40 | human-hands bottleneck ends (~2037 per round 3b) | mass autonomous platforms | DERIVED
+IND-ROB-03 | Dexterous hand parity | ROB | robot hand passes standard assembly benchmarks at ≥90% human speed | — | partial | — | EXP,DATA | EXP10 DATA10 | 27-30 | trades automation | — | BKG
+IND-ROB-04 | Robots building robot factories | ROB | factory producing robots built ≥80% by robots | 01 | none | — | CAP | CAP10 | 31-35 | doubling time of industrial base <2 y | runaway industrial capacity; MAIM target | round 3
+IND-ROB-05 | Robot maintenance autonomy | ROB | fleet uptime ≥95% with ≤5% human technician hours | RM | — | — | HANDS | HANDS10 | 31-35 | millwright/technician demand peaks then falls | — | DERIVED
+
+-- FOOD / AGRICULTURE / FISHERIES / FORESTRY --
+IND-AGR-01 | Heat-tolerant staple varieties | AGR | ≥3 staples with yield loss ≤10% at +2°C conditions, widely adopted | BI, gene editing | breeding underway | $0.1–0.5bn per crop; 8y | EXP,REG,SOC | EXP10 REG2 | 31-35 | food security under heat | gene-edit regulation fights | BKG
+IND-AGR-02 | C4 rice / photosynthesis upgrade | AGR | field yield +30% vs best rice | BI | research (C4 Rice project) | $0.2bn; 15y | PHYS,EXP | PHYS2 EXP10 | >40 | — | low | BKG
+IND-AGR-03 | Precision agriculture ≥50% of cropland | AGR | variable-rate inputs + robotics on ≥50% of global cropland | — | ~10–20% (rich countries higher) | — | CAP,SOC | CAP5 | 31-35 | inputs −20%; yields +10% | data monopolies | BKG
+IND-AGR-04 | Weeding/harvest robots replace herbicide on ≥20% of crops | AGR | — | ROB | early | — | CAP | CAP5 | 31-35 | — | low | BKG
+IND-AGR-05 | Precision fermentation protein ≥5% of protein | AGR | ≥5% of global protein consumption | BI, cheap sugar/power | <0.1% | — | CAP,SOC,REG | CAP5 | 36-40 | land use −; methane − | low | BKG
+IND-AGR-06 | Cultivated meat price parity | AGR | ≥1 product at price parity in ≥3 markets at ≥100kt/yr | BI | small; bans in some US states/Italy | — | CAP,SOC,REG | CAP5 SOC1 | 36-40 | — | low | BKG
+IND-AGR-07 | Aquaculture feed independent of wild fish | AGR | ≥80% of aquafeed from algae/insect/single-cell protein | BI | partial | — | CAP | CAP5 | 31-35 | ocean pressure − | low | BKG
+IND-AGR-08 | Cold-chain loss halved in LMICs | AGR | post-harvest loss −50% in sub-Saharan Africa/South Asia | cheap solar cooling | — | — | CAP,HANDS | CAP5 | 31-35 | +food ~5–10% | low | BKG
+IND-AGR-09 | Enteric methane cut in cattle ≥50% | AGR | feed additive/vaccine ≥50% cut, adopted for ≥30% of cattle | — | additives approved (Bovaer) | — | SOC,CAP | SOC1 | 31-35 | ~0.5 Gt CO2e/yr | low | BKG
+IND-AGR-10 | Robotic forestry / fire-resilient forests | AGR | ≥10 Mha/yr managed by autonomous systems | ROB | small | — | CAP,SOC | CAP5 | 36-40 | wildfire − | low | BKG
+
+-- WATER --
+IND-WAT-01 | Desalination ≤$0.30/m3 at scale | WAT | ≥50 M m3/day new capacity at ≤$0.30/m3 | cheap power, membranes (WA01) | ~$0.4–1.0 | — | CAP | CAP5 | 31-35 | water abundance in arid zones | brine ecology | BKG
+IND-WAT-02 | Universal safe drinking water | WAT | people lacking safely managed water ≤0.5 bn | — | 2.2 bn | ~$100–150bn/yr | CAP,SOC,HANDS | CAP2 | >40 | ~1M deaths/yr diarrhoea-related | low | BKG
+IND-WAT-03 | Agricultural water use −30% | WAT | global irrigation withdrawals −30% at same output | IND-AGR-03 | — | — | SOC | SOC1 | 36-40 | aquifer recovery | water geopolitics (Nile, Indus) | BKG
+
+-- SEMICONDUCTORS (non-AI) / ELECTRONICS --
+IND-SEM-01 | Fab build time ≤18 months | SEM | leading-edge fab from groundbreaking to volume ≤18 months | ROB, permits | 3–5 y | — | CAP,HANDS,REG | HANDS10 | 31-35 | supply elasticity | — | BKG
+IND-SEM-02 | Lithography alternative to EUV monopoly | SEM | non-ASML EUV-class tool in volume production | SCI-PHY | China efforts; Canon nanoimprint | $5–10bn; 8y | EXP,PHYS | EXP10 | 31-35 | breaks chokepoint | export-control erosion | BKG
+IND-SEM-03 | Mature-node oversupply | SEM | China ≥50% of global mature-node capacity | — | ~35–40% | — | CAP,SOC | — | 27-30 | price war; dependence | supply leverage | BKG
+IND-SEM-04 | Electronics repair/reuse ≥50% | SEM | ≥50% of devices refurbished or reused | — | ~20% | — | SOC,REG | REG2 | 31-35 | e-waste −40% | low | BKG
+
+-- TEXTILES / CONSUMER --
+IND-TXT-01 | Fibre-to-fibre textile recycling ≥20% | TXT | ≥20% of new fibre from textile waste | CHM | <1% | — | CAP,EXP | EXP10 | 36-40 | — | low | BKG
+IND-TXT-02 | On-demand automated garment production | TXT | ≥20% of garments made to order robotically near market | ROB | small | — | CAP | CAP5 | 31-35 | ~60M garment jobs (Bangladesh, Vietnam) exposed | development-ladder collapse | BKG
+
+== FIVE THINGS FOR THE WARGAME ==
+1. Heavy industry is the slowest-moving layer. Even with free design and robot factories, only ~35–45% of 2040 steel, cement, aluminium and ammonia comes from new processes, so industrial CO2 falls ~30–40% by 2040, not ~90%. The round 3 CO2 path (peak ~440 ppm) already assumes roughly this. Keep it.
+2. China owns the physical layer (steel 54%, cement 50%, aluminium 60%, shipbuilding 55–70%, robots 51% of installs, rare earths, solar glass). Under the treaty this is an asset. Under rivalry it is the single largest lever in the world.
+3. The development ladder breaks. Garments, BPO and assembly are how poor countries have climbed (Bangladesh, Vietnam, Philippines, India IT). Robot production plus AI services remove that rung by ~2032. The compute dividend has to replace it or the Global South gate fails.
+4. Shipbuilding is dual-use and decisive. Robotic yards (2031–35) could let the US/EU close the 230:1 gap, or let China widen it. Naval surge capacity becomes a MAIM-adjacent signal.
+5. Mines and permits are the true long pole for copper, nickel and rare earths. SI halves discovery time, but permits and social licence set supply. Watch IND-MET-03 and IND-MET-06.

@@ -1,0 +1,14 @@
+run 34: thinking crossover 2028.80, all-work crossover 2029.13
+  2027: machine thinking 0.0 cubes (trillion hours/yr); ramp 0.000; human thinking 2.06, all human 8.22
+  2028: machine thinking 0.1 cubes (trillion hours/yr); ramp 0.007; human thinking 2.08, all human 8.30
+  2029: machine thinking 5.0 cubes (trillion hours/yr); ramp 0.159; human thinking 2.09, all human 8.38
+  2030: machine thinking 123.0 cubes (trillion hours/yr); ramp 0.841; human thinking 2.11, all human 8.45
+  2035: machine thinking 11,559.3 cubes (trillion hours/yr); ramp 1.000; human thinking 2.21, all human 8.82
+  2040: machine thinking 108,204.1 cubes (trillion hours/yr); ramp 1.000; human thinking 2.30, all human 9.20
+  physical crossover: robot hours pass human physical hours at 2041.17 (first full year above: 2042); human work held flat after 2040
+  2027: robot work 0.009 cubes, fleet 6 million, human physical 6.17 cubes
+  2030: robot work 0.016 cubes, fleet 7 million, human physical 6.34 cubes
+  2035: robot work 0.068 cubes, fleet 18 million, human physical 6.62 cubes
+  2038: robot work 0.789 cubes, fleet 173 million, human physical 6.79 cubes
+  2040: robot work 3.855 cubes, fleet 756 million, human physical 6.90 cubes
+  2041: robot work 6.440 cubes, fleet 1,263 million, human physical 6.90 cubes

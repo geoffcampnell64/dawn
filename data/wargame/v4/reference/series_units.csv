@@ -1,0 +1,34 @@
+series,unit,"meaning (value is the state at the end of the quarter; rates are annualised, not quarterly totals)"
+mor_active,0/1,a national moratorium is in force this quarter
+crash_active,0/1,within the 6 quarters after a market crash
+tau,year,build clock: the date on the round 3 good-path trajectory this run has reached
+ai_gw,GW,AI data-centre power in service (level)
+compute,H100-equivalents,installed AI compute (level)
+eng,engineer-equivalents,"AI research and engineering labour, in full-time human engineers (level, not hours). The model has no hours, robot fleet or physical-work series"
+elec,TW,"world electricity, average power (level)"
+emis,Gt CO2 per year,"net emissions after removal, annualised rate in that quarter"
+ppm,ppm CO2,atmospheric CO2 at the end of the quarter
+cdr,Gt CO2 per year,"carbon removal, annualised rate"
+pq,share 0-1,post-quantum cryptography migration
+maim,rung 0-4,"sabotage ladder between AI rivals: 0 none, 1 espionage, 2 covert degradation, 3 cyber on power/cooling, 4 kinetic"
+concern,% of US adults,more concerned than excited about AI
+yu,%,US youth (16-24) unemployment
+blocked_gw,GW (indicator),AI build-out blocked or delayed by local opposition
+capex,ratio,AI capex / operating cash flow
+equity,"index, 2027 = 100",AI equity index
+oil,US$ per barrel,Brent
+flow,share 0-1,Strait of Hormuz flow vs normal
+china,warheads,China nuclear stockpile
+us_dep,warheads,US deployed strategic warheads
+ru_dep,warheads,Russia deployed strategic warheads
+arms,code,"0 none, 1 informal caps, 2 formal treaty"
+treaty,0/1,US-China compute treaty in force
+council,0/1,international AI council exists
+tw,code,"Taiwan: 0 normal, 1 quarantine, 2 managed, 3 war"
+dividend,0/1,citizens dividend has started
+ind_share,share 0-1,heavy-industry output made on new processes
+ft_share,share 0-1,share of industry directed to future technologies (round 3 path read on the build clock)
+deaths_averted,million deaths per year,"deaths averted by AI-era medicine, annual rate (sum x 0.25 for a cumulative total)"
+war,0/1,Iran war active
+si,year,superintelligence arrival year for this run (moves later if a moratorium or crash hits before arrival)
+disp,index 0-1,labour displacement

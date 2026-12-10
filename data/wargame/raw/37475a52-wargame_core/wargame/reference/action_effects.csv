@@ -1,0 +1,52 @@
+action,where,what,effect,value (scaled linearly by the phase-in ramp)
+LDIV,C03,Electricity-price revolt,event probability x,0.3
+LDIV,C04,State data-centre moratorium,event probability x,0.4
+LDIV,C05,Siting fight turns to sabotage,event probability x,0.5
+A4,C06,AI persuasion election scandal,event probability x,0.6
+A4,C07,Deepfake crisis-communication failure / atrocity hoax,P(test breaks | drawn) x,0.4
+A4,C20,Major AI cyberattack on infrastructure (swarm incident),event probability x,0.7
+A4,C20,Major AI cyberattack on infrastructure (swarm incident),P(test breaks | drawn) x,0.4
+A4,C21,Grid cyber-physical cascade (Volt Typhoon class),P(test breaks | drawn) x,0.4
+A2,C22,Frontier-model weight theft,event probability x,0.35
+A2,C23,Lab insider ransom / sabotage,event probability x,0.5
+R60,C26,AI-paraphrased agent ordered past synthesis screening,event probability x,1.1
+A1,C26,AI-paraphrased agent ordered past synthesis screening,P(test breaks | drawn) x,0.15
+A4,C26,AI-paraphrased agent ordered past synthesis screening,P(test breaks | drawn) x,0.6
+A5,C26,AI-paraphrased agent ordered past synthesis screening,P(test breaks | drawn) x,0.85
+A1,C27,Autonomous-lab misuse attempt,P(test breaks | drawn) x,0.4
+A4,C27,Autonomous-lab misuse attempt,P(test breaks | drawn) x,0.6
+A5,C27,Autonomous-lab misuse attempt,P(test breaks | drawn) x,0.8
+R60,C28,Open-weight model gives novice bio uplift,event probability x,1.15
+A1,C28,Open-weight model gives novice bio uplift,P(test breaks | drawn) x,0.25
+A4,C28,Open-weight model gives novice bio uplift,P(test breaks | drawn) x,0.6
+A5,C28,Open-weight model gives novice bio uplift,P(test breaks | drawn) x,0.8
+A2,C28,Open-weight model gives novice bio uplift,P(test breaks | drawn) x,0.85
+A5,C29,Scientific world-model hazard leak,P(test breaks | drawn) x,0.6
+A1,C29,Scientific world-model hazard leak,P(test breaks | drawn) x,0.5
+A4,C30,AI-enabled terror attempt (non-bio),P(test breaks | drawn) x,0.6
+A5,C31,Mirror-life research breakout,P(test breaks | drawn) x,0.4
+A1,C31,Mirror-life research breakout,P(test breaks | drawn) x,0.6
+A4,C33,Xeno zoonosis spillover,P(test breaks | drawn) x,0.6
+A5,C35,Loss-of-control eval failure (warning shot),P(test breaks | drawn) x,0.7
+A2,C36,Power-grab attempt (AI-enabled seizure),event probability x,0.8
+A2,C36,Power-grab attempt (AI-enabled seizure),P(test breaks | drawn) x,0.4
+A5,C36,Power-grab attempt (AI-enabled seizure),P(test breaks | drawn) x,0.8
+A5,C39,Atomically precise manufacturing / self-replication scare,P(test breaks | drawn) x,0.6
+A4,C41,Drone-swarm attack on grid or data centre,event probability x,0.7
+A3,C43,Nuclear close call (AI/cyber false warning),P(test breaks | drawn) x,0.3
+A3,C44,India-Pakistan crisis,P(test breaks | drawn) x,0.8
+A5,C52,Unilateral solar geoengineering deployment,P(test breaks | drawn) x,0.7
+A4,C64,Natural pandemic (COVID scale),P(test breaks | drawn) x,0.5
+A2,TREATY,(process in model.py),multiplier (PQ: added migration rate per year),2.6
+LDIV,TREATY,(process in model.py),multiplier (PQ: added migration rate per year),1.1
+A2,MAIM,(process in model.py),multiplier (PQ: added migration rate per year),0.6
+R60,MAIM,(process in model.py),multiplier (PQ: added migration rate per year),1.1
+A2,CONTROL,(process in model.py),multiplier (PQ: added migration rate per year),0.85
+A5,CONTROL,(process in model.py),multiplier (PQ: added migration rate per year),0.85
+R60,CONTROL,(process in model.py),multiplier (PQ: added migration rate per year),0.75
+A3,TAIWAN,(process in model.py),multiplier (PQ: added migration rate per year),0.85
+A3,ARMS,(process in model.py),multiplier (PQ: added migration rate per year),2.0
+A4,PQ,(process in model.py),multiplier (PQ: added migration rate per year),0.05
+R60,SI,superintelligence arrival,delay in years,0.35
+LDIV,DIVIDEND,dividend legislated,dividend starts in every run at,2029.5
+LDIV,BLOCK,blocked build-out base share,x,0.5

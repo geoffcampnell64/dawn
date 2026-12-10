@@ -1,0 +1,104 @@
+ATLAS v2 — SCIENCE TREE (built by Claude, 3 Dec 2026)
+Basis: BKG = Claude's background knowledge to mid-2026, not re-verified by search. Approximate. The probabilities are judgement calls.
+Scenario: round 3 good path. Automated AI researchers by late 2027, supervised superintelligence (SI) by 2029.
+
+== CORE INSIGHT ==
+Science splits by what limits it:
+- Thinking-limited fields (math, theory, computation, data analysis) can speed up 10–1000x once SI arrives.
+- Experiment-limited fields (chemistry, materials, cell biology) speed up 10–100x with autonomous labs, after a 2–4 year build-out of those labs.
+- Instrument-limited fields (particle physics, astronomy, fusion, gravitational waves) are held by build times of 5–15 years and budgets. SI mostly improves designs and analysis, giving 2–5x.
+- Nature-clock fields (ecology, climate, ageing, evolution, geology) are held by real time. SI cannot speed the observation (1–2x), but simulation and better priors help.
+For the wargame: the "science explosion" is uneven. Math and theory explode in 2028–2031. Lab sciences follow in 2030–2035. Big physics and nature-clock sciences stay on human timescales.
+
+== FIELD BOTTLENECK TABLE (field | main limit | secondary limit | compression under SI 2030–40 | key 2026 status | basis) ==
+mathematics | thinking | verification (formal proof) | 100–1000x | AI won IMO gold (2025); formal-proof systems maturing; AI contributing to open problems (Erdős problems, 2025–26) | BKG
+theoretical CS / cryptography | thinking | — | 100x | — | BKG
+theoretical physics (QFT, quantum gravity, condensed-matter theory) | thinking | lack of experimental tests | 10–100x in candidate theories; ~1x in confirmation | — | BKG
+computational chemistry / materials discovery | thinking + compute | synthesis validation | 100x in prediction; 10x in validated materials | GNoME-style predictions; self-driving labs early | BKG
+synthetic chemistry | experiment | robotics | 10–50x | autonomous labs (Acceleration Consortium, Emerald Cloud Lab) | BKG
+structural biology / protein design | thinking + data | wet-lab validation | 100x design, 10x validation | AlphaFold 3, de novo binders (run 1 M003) | run 1 + BKG
+cell biology / systems biology | experiment + data | biological complexity | 10x | virtual-cell efforts; perturbation atlases (run 1 M002) | run 1
+neuroscience | data (connectomes, recordings) + experiment | ethics of human work | 10x | fly connectome complete (2024); mouse connectome efforts | BKG
+genomics / evolution | data | nature clock | 10x | — | BKG
+particle physics | instrument | budget, 10–20y builds | 2x | HL-LHC to ~2041; FCC/CEPC decisions pending | BKG
+astronomy / cosmology | instrument + photons | build times | 2–5x | Rubin (LSST) survey started 2025; ELT ~2029–30; Roman ~2027 | BKG
+gravitational waves | instrument | — | 2x | LIGO-Virgo-KAGRA O4/O5; LISA ~2035 | BKG
+fusion / plasma physics | instrument + materials | neutron testing | 3–5x | ITER delayed to 2030s; private devices (SPARC ~2026–27) | BKG
+quantum computing (hardware) | experiment + fabrication | error rates | 5–10x | below-threshold error correction shown (2024–25) | BKG
+earth/climate science | nature clock + observation | model resolution | 10x in modelling, 1x in observing | km-scale models; AI weather beats physics models (2023–25) | BKG
+ecology / biodiversity | nature clock + field data | — | 2–3x | eDNA, acoustic sensing | BKG
+social science / economics | data + ethics | replication | 10x (analysis), 1–2x (field experiments) | LLM-simulated subjects controversial | BKG
+medicine | clinical follow-up | see run 1 | see run 1 | — | run 1
+
+== CAPABILITY RECORDS ==
+Fields: ID | name | field | acceptance test | prereqs | status 2026 | conventional effort | bottlenecks (THINK, EXP, INST = instrument, DATA, NAT = nature clock, REG, SOC, PHYS) | compression | window | consequence (what it unlocks) | dual-use note | basis
+Windows: 27-30, 31-35, 36-40, >40, unk.
+
+-- MATHEMATICS / CS --
+SCI-MTH-01 | Autoformalisation of the research literature | MTH | ≥50% of new math papers have machine-checked formal proofs | Lean/Mathlib | small fraction | — | THINK,SOC | 100x | 27-30 | trust in AI math; error-free foundations | low | BKG
+SCI-MTH-02 | AI solves a famous open problem | MTH | AI-originated proof of a long-standing named conjecture, verified formally and accepted | 01 | partial results on Erdős problems | — | THINK | 1000x | 27-30 | proof that SI does real research | low | BKG
+SCI-MTH-03 | Millennium Prize problem resolved | MTH | Clay-accepted proof of ≥1 Millennium problem | 02 | none (Poincaré solved 2003) | — | THINK,PHYS (may be undecidable/very hard) | — | 31-35 (P≈40% by 2040) | prestige; possible cryptographic consequences if P vs NP | P vs NP resolution could matter for crypto | BKG
+SCI-MTH-04 | Classical cryptanalysis breakthrough | MTH | practical break of RSA-2048 or a lattice PQC scheme by classical means | 02 | none | — | THINK,PHYS | — | unk (P≈5–10% by 2040) | rebases the quantum-crypto story | catastrophic for finance and comms; see round 3 PQ track | BKG
+SCI-MTH-05 | Verified software at scale | CS | ≥30% of critical infrastructure code formally verified | 01, AI | small (seL4, CompCert) | — | THINK,SOC | 100x | 31-35 | cyber defence wins (round 3 patching) | low | round 3
+SCI-MTH-06 | Optimal algorithms discovered | CS | AI finds ≥10 asymptotically better algorithms for core problems (matrix mult, sorting, routing) | 02 | AlphaTensor/AlphaEvolve-style results (2022–25) | — | THINK | 100x | 27-30 | efficiency gains across compute | low | BKG
+SCI-MTH-07 | Mathematics of deep learning / interpretability theory | CS | predictive theory of generalisation validated on frontier models | — | partial | — | THINK,DATA | 10–100x | 31-35 | alignment verification (Gate 1) | low | BKG
+
+-- PHYSICS --
+SCI-PHY-01 | Room-temperature, ambient-pressure superconductor | PHY | ≥2 independent labs replicate zero resistance + Meissner effect at ≥290 K, 1 atm | SCI-MAT-01 | none (LK-99 failed 2023) | — | PHYS,EXP | prediction 100x, validation 10x | unk (P≈10–15% by 2040) | grids, motors, fusion magnets, MRI transformed | low | BKG
+SCI-PHY-02 | Beyond-Standard-Model discovery | PHY | ≥5σ new particle or force confirmed | INST (HL-LHC, dark-matter detectors) | anomalies come and go (muon g-2 resolved toward SM 2025) | $bn instruments | INST,PHYS | 2x | unk (P≈10–20% by 2040) | — | low | BKG
+SCI-PHY-03 | Dark matter identified | PHY | direct detection confirmed by ≥2 experiments, or particle produced | INST | none | — | INST,PHYS | 2x | unk (P≈10% by 2040) | — | low | BKG
+SCI-PHY-04 | Quantum gravity candidate makes a tested prediction | PHY | a theory predicts and an experiment confirms a novel effect (e.g. gravitationally induced entanglement) | THINK + tabletop INST | tabletop proposals | — | THINK,INST | 10x | 36-40 (P≈20%) | — | low | BKG
+SCI-PHY-05 | Next collider decision and start | PHY | FCC-ee or CEPC construction approved and started | — | decisions pending (~2027–28) | $15–20bn | SOC,REG | 1x | 27-30 | — | low | BKG
+SCI-PHY-06 | AI-designed experiments reduce instrument cost 3x | PHY | major experiment built at ≤1/3 of benchmark cost | ROB, A74 | — | — | INST,CAP | 3x | 31-35 | more experiments per $ | low | DERIVED
+SCI-PHY-07 | Fault-tolerant quantum computer, 100 logical qubits | PHY | ≥100 logical qubits at ≤10^-6 logical error, running algorithms | A42 | below threshold shown; ~dozens logical (2025–26 claims) | $1–5bn | EXP,PHYS | 5–10x | 27-30 | quantum chemistry; also cryptanalysis | crypto-relevant quantum computer (CRQC) by ~2032 per round 3 | round 3
+SCI-PHY-08 | Ignition-to-gain fusion science solved | PHY | repeatable Q>10 in any concept | A12 | NIF gain >1 (2022–25); SPARC aims Q>1 | — | INST,PHYS | 3–5x | 31-35 | see atlas A12 (power 2040s) | neutron sources | BKG
+
+-- MATERIALS / CHEMISTRY --
+SCI-MAT-01 | Materials inverse design reliable | MAT | ≥50% hit rate synthesising AI-designed materials with target properties across ≥10 property classes | autonomous labs | ~10–30% in narrow classes | — | EXP | 10x | 27-30 | batteries, catalysts, magnets, membranes | energetic materials risk (screening) | BKG
+SCI-MAT-02 | Autonomous chemistry labs at national scale | CHM | ≥1M autonomous experiments/day worldwide | ROB, SD | ~10^3–10^4 | — | CAP,HANDS | 10x | 31-35 | experimental throughput 100x | chemical-weapons synthesis planning risk | BKG
+SCI-MAT-03 | Universal retrosynthesis | CHM | AI plans feasible routes for ≥95% of drug-like targets, validated robotically | 02 | ~70–80% plausible | — | THINK,EXP | 10x | 27-30 | — | chem weapons uplift (governed) | BKG
+SCI-MAT-04 | Catalysis from first principles | CHM | predicted catalysts match experiment ≤0.1 eV for ≥3 industrial reactions | SCI-PHY-07 | partial | — | THINK,EXP | 10x | 31-35 | ammonia, CO2 conversion, H2 | low | BKG
+SCI-MAT-05 | Programmable self-assembly at mesoscale | MAT | designed structures 10 nm–10 µm assembled with ≥99% yield | A20 | DNA origami | — | EXP,PHYS | 10x | 31-35 | path to APM | APM concerns (round 3b) | BKG
+SCI-MAT-06 | Battery chemistry ≥500 Wh/kg commercial | MAT | cell ≥500 Wh/kg, ≥1,000 cycles, in production | 01 | ~300–400 (semi-solid, lab Li-metal) | — | EXP,CAP | 10x | 31-35 | electric aviation, robots | low | BKG
+
+-- BIOLOGY / NEURO --
+SCI-BIO-01 | Predictive virtual cell | BIO | see run 1 M002 | — | — | — | DATA,PHYS | 10x | 31-35 | drug discovery Phase II success up | pathogen modelling (tiered access) | run 1
+SCI-BIO-02 | Whole mouse brain connectome | NEU | complete synapse-level connectome of a mouse brain | imaging, AI | cubic mm done (MICrONS 2025) | $0.5–1bn | DATA,CAP | 10x | 31-35 | circuit-level neuroscience | low | BKG
+SCI-BIO-03 | Human brain atlas, cell-type complete | NEU | all human brain cell types mapped with function | — | BICCN/BICAN progress | — | DATA | 10x | 31-35 | psychiatry and neurology targets | neuro-manipulation | BKG
+SCI-BIO-04 | Mechanistic theory of consciousness tested | NEU | adversarial collaboration result decisive between ≥2 major theories | A80 | IIT vs GNWT collaborations (2023–25) inconclusive | — | THINK,EXP,PHYS | 2–5x | unk (P≈25% by 2040) | AI moral status decisions (round 3b crisis) | could justify exploiting or over-protecting AI | BKG
+SCI-BIO-05 | Origin-of-life chemistry pathway demonstrated | BIO | self-replicating chemical system arises from prebiotic conditions in lab | SCI-MAT-02 | partial | — | EXP,PHYS | 10x | 36-40 (P≈20%) | — | synthetic life regulation | BKG
+SCI-BIO-06 | Minimal synthetic cell designed from scratch | BIO | computationally designed genome boots a living cell | SCI-BIO-01 | JCVI-syn3 (2016, built not designed) | — | EXP,PHYS | 10x | 31-35 | biomanufacturing | mirror life / novel organisms — high-concern (see run 3) | BKG
+SCI-BIO-07 | Ageing mechanisms unified model | BIO | model predicts lifespan effects of interventions across ≥3 species prospectively | run 1 M034 | — | — | NAT,DATA | 2–5x | 36-40 | geroscience | longevity inequality | run 1
+SCI-BIO-08 | Ecosystem digital twin | ECO | predicts ecosystem responses to intervention with validated skill in ≥3 biomes | A29 | early | — | NAT,DATA | 2–3x | 36-40 | conservation, gene-drive decisions | ecological engineering misuse | BKG
+
+-- EARTH / CLIMATE / SPACE SCIENCE --
+SCI-ERT-01 | Kilometre-scale climate projections routine | ERT | global 1-km climate projections with validated regional skill | AI, compute | early (Destination Earth) | — | THINK,DATA | 10x | 27-30 | adaptation planning; wet-bulb forecasting | low | BKG
+SCI-ERT-02 | Climate sensitivity narrowed to ±0.5 K | ERT | ECS likely range width ≤1 K in an IPCC-class assessment | 01, observations | 2.5–4 K (AR6) | — | NAT,DATA | 2x | 31-35 | removal and SRM targets | informs geoengineering decisions | BKG
+SCI-ERT-03 | Tipping-point early warning validated | ERT | operational warning system for AMOC/ice-sheet/monsoon with skill | 01 | research | — | NAT,DATA | 2x | 31-35 | — | low | BKG
+SCI-ERT-04 | Earthquake forecasting skill | ERT | probabilistic short-term forecasts beat baseline in prospective tests | DATA, AI | none | — | NAT,PHYS | 2–5x | unk (P≈20%) | — | low | BKG
+SCI-ERT-05 | Seasonal weather prediction step change | ERT | seasonal precip skill +50% vs 2025 | AI | AI weather models beat ECMWF at 10 days | — | THINK,DATA | 10x | 27-30 | agriculture; heat-wave warnings | low | BKG
+SCI-AST-01 | Biosignature detection on an exoplanet | AST | ≥3σ biosignature claim surviving independent analysis | JWST, ELT, HWO | contested claims (K2-18b, 2025) | — | INST,PHYS | 2x | 36-40 (P≈15%) | — | low | BKG
+SCI-AST-02 | Hubble tension resolved | AST | consensus resolution (systematics or new physics) | Rubin, Euclid, Roman | open | — | INST,THINK | 2–5x | 31-35 | — | low | BKG
+
+-- META-SCIENCE --
+SCI-META-01 | Automated replication of the literature | META | ≥50% of high-impact empirical claims since 2000 replicated or refuted by automated labs/reanalysis | SD06, SCI-MAT-02 | <1% | — | EXP,DATA | 10x | 31-35 | cleaner knowledge base | low | BKG
+SCI-META-02 | AI peer review standard | META | major journals require AI-assisted verification of methods, stats and code | — | pilots | — | SOC | 10x | 27-30 | error rates drop | — | BKG
+SCI-META-03 | Open scientific world-model | META | queryable, provenance-tracked knowledge graph of all science, updated daily | SD04 | partial | — | DATA,SOC | 10x | 31-35 | discovery rate up | hazard information aggregation | BKG
+SCI-META-04 | Science funding allocated by AI forecasting | META | ≥1 major funder allocates ≥25% by forecasted value | — | none | — | SOC | — | 31-35 | — | — | DERIVED
+
+== DISCOVERIES THAT WOULD CHANGE OTHER TREES (P by 2040, judgement) ==
+Room-temperature superconductor 10–15% → grid, motors, fusion, maglev, MRI; round 3 power costs fall sharply.
+Classical cryptanalysis of RSA/PQC 5–10% → financial and comms shock before quantum; dual-use event card.
+Millennium problem solved 40% → prestige signal; low physical effect unless P vs NP.
+BSM physics / dark matter 15–25% (either) → little effect on 2040 world; big for meaning and narrative.
+Consciousness theory decisive 25% → AI moral-status policy (round 3b crisis 2033–35).
+Biosignature found 15% → cultural shock; space priorities shift.
+Fault-tolerant QC 100 logical qubits by 2030: 60% → chemistry and materials; CRQC ~2032 (round 3).
+Validated virtual cell by 2035: 50% (run 1) → Phase II success rates rise.
+Earthquake forecasting skill 20% → disaster planning.
+Ageing unified model 20% → high case of run 1.
+
+== THREE THINGS FOR THE WARGAME ==
+1. Math and theory explode first (2028–31). This is the most visible proof of SI to the public and to governments, through famous problems, verified software and new algorithms. It is also the fastest route to a cryptography shock (SCI-MTH-04): a low-probability, high-impact card.
+2. Lab science is gated by building autonomous labs (2028–33). Whoever builds 1M experiments/day first gets the materials and chemistry lead. China's manufacturing base gives it an edge here; US labs lead on models. This is also where chemistry and biology dual-use risk concentrates (run 3).
+3. Big physics and nature-clock science stay on human timescales. Little new fundamental physics is likely before 2040. Climate and ecological knowledge improves through modelling, not observation speed. Geoengineering and gene-drive decisions will be made with uncertainty that only time removes.

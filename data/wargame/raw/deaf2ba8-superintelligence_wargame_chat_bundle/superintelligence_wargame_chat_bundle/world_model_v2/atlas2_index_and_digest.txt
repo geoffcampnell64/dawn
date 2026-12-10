@@ -1,0 +1,116 @@
+ATLAS v2 — INDEX, MERGE NOTES AND DIGEST OF RESEARCH RUNS 1–2 (3 Dec 2026)
+
+== FILES / SOURCES ==
+1. Original atlas: Technology-Atlas-Expanded.pdf + embedded technology-map.json (1,000 nodes, 125 families). IDs: MS01…, A01-01…
+2. Run 1 research report (medicine), task wf-743d1a29-f0da-82b0-8707-fe680272fc72. Records M001–M123 (≈120). IDs M###.
+3. Run 2 research report (society + security), task wf-05c3aba3-459b-894e-864f-100dc301c348. Contents:
+   - variables SOC-01…35 and SEC-01…30
+   - capabilities CAP-01…33
+   - 13 actor profiles
+   - event cards EV-01…27
+   - public reaction paths A, B, C
+4. atlas2_industry.txt (Claude BKG): IND-xxx-## records, ~90; turnover model; sector baselines.
+5. atlas2_science.txt (Claude BKG): SCI-xxx-## records, ~45; field bottleneck table; discovery probabilities.
+6. Run 3 dual-use research: DONE (task wf-3a0f1607-da36-8d95-98dc-bcce90d78024) -> report3_dual_use.md. DU-01..28, G1..G10, D-01..31, W-01..25, gate uplift.
+7. Sim code: /home/claude/w3b/sim2.py (atlas scheduler). Round 3b results: res2_{fast,base,cons}.json.
+Reports 1–3 are attached to the round-4 chat as report1_medicine.md, report2_society_security.md, report3_dual_use.md (task ids above work only in the original chat).
+
+== ID SCHEME FOR ROUND 4 ==
+Capabilities (all can be scheduled by sim2.py after conversion):
+- atlas nodes
+- M### (medicine)
+- CAP-## (security)
+- IND-* (industry)
+- SCI-* (science)
+- DU-def-* (defensive, run 3)
+State variables (tracked per quarter, not scheduled): SOC-##, SEC-##, sector baselines.
+Event deck: EV-## (run 2) plus run-3 dual-use cards plus round-3 cards (swarm, Volt Typhoon, Baltic, HNDL, weight theft, wet-bulb).
+
+Bottleneck codes are unified:
+- EXP: experiment cycle
+- CLIN: clinical follow-up
+- REG: regulatory
+- CAP: capital or manufacturing
+- HANDS: skilled workforce
+- DATA: data
+- SOC: social or political
+- PHYS: physics or biology unknown
+- TURN: asset turnover
+- INST: instrument build
+- NAT: nature clock
+- THINK: thinking / theory
+Conversion to sim2.py: window → earliest; bottleneck mix → duration multiplier (CLIN, NAT, TURN, INST = 1x compression; EXP 10x; THINK 100x).
+
+== BASELINE CORRECTIONS ROUND 4 MUST ADOPT (from run 2; round 3 did not include these) ==
+B1. LIVE US/Israel–Iran war since 28 Feb 2026. Iran's supreme leader killed. Hormuz effectively closed from 28 Feb; flows ~55–80% of prewar by Sep–Nov 2026; renewed mine and tanker attacks Nov–Dec. Brent <$90 by Nov after a spike (Dallas Fed: −2.9pp annualised world growth in Q2). US cost $48.3bn to Nov. IAEA blind except Bushehr; Iranian NPT-withdrawal bill pending. → Round 3 had no Middle East war. Round 4 starts with one.
+B2. New START expired 5 Feb 2026. No US–Russia limits. China ~620 warheads (SIPRI 2026). → The treaty in 2030 must rebuild nuclear verification as well as AI verification.
+B3. AI capex ~$700–780bn (2026); capex/OCF ~94%; $1.4T of circular commitments. IMF Oct 2026 GFSR names an AI correction as a plausible near-term catalyst. → Add a finance gate/track: P(correction >30%) ~15%/yr 2027–29.
+B4. Data-centre opposition: 843 local groups in 49 states; ~$198bn of projects blocked or delayed in H1 2026. Driven by power bills and noise, not anti-AI ideology. → Siting is the first binding constraint on the build-out, before chips. Ratepayer protection is the fix.
+B5. Entry-level jobs: −13 to −16% relative employment for ages 22–25 in AI-exposed jobs (Stanford/ADP). US concerned:excited 50:10 and rising ~3pp/yr. Labour taxes ~49% of OECD revenue (US 64%).
+B6. Drone war at scale: Ukraine ~4M drones in 2025, target 7–10M in 2026; drones cause 75–85% of casualties. World military spend $2.887T (2.5% of GDP).
+B7. Rare-earth controls: 7 elements licensed since Apr 2025; Oct 2025 package suspended until 10 Jan 2027 (a cliff date right at the start of round 4).
+B8. Persuasion: AI dialogue shifted candidate ratings ~10 pts (Nature, Dec 2025); small fine-tuned models match frontier models (Science, Dec 2025).
+
+== RUN 1 DIGEST (medicine) ==
+- Discovery is not the bottleneck. AI molecules: Phase I success 80–90%, Phase II ~40% (normal). FDA novel approvals ~46–55/yr; Eroom's law not yet bent.
+- First AI-target, AI-designed drug in Phase III: rentosertib (Sept 2026). First AI-origin approval ~2028–29.
+- Compression under SI: design 10–100x; experiments 10x; recruitment/operations 2–3x; regulation 2–5x (political); manufacturing 2–10x after 2032; follow-up time, rare safety signals and trust ~1x. A validated surrogate endpoint gives 3–10x, but needs ~2032+.
+- 2040 health gain vs business as usual: low 2–3M, central 5–7M, high 10–12M deaths/yr averted (+0.5–1 / +1.5–2.5 / +3–5 yrs life expectancy). More than half the central case comes from DELIVERY of existing tools (4.8M under-5 deaths/yr; GiveWell $3–5.5k per life). The high case needs an ageing surrogate by ~2032 plus a geroprotector (≤15%).
+- Binding constraints: follow-up and surrogates; workforce (WHO 11.1M shortfall in 2030); Phase II biology risk.
+- Top levers: global surrogate-endpoint programme (10M biobank); regulatory reliance and mutual recognition; voluntary licences at Phase III (lenacapavir model: $28k → $40/yr, 1.5-year lag to Africa); AI-augmented community health workers (~$1bn/yr); standing trial infrastructure.
+- Milestone anchors:
+  - 27-30: M001 (AI discovery), M005 (autonomous labs), M108 (AI-augmented CHWs), M076 (long-acting HIV prevention ≥10M users), M074 (TB vaccine), M045 (retatrutide-class obesity drugs), M065 (BCI approval), M082 (100-day vaccine).
+  - 31-35: M047 (gene-editing cholesterol therapy), M049 (hypertension control), M034 (ageing surrogate), M110 (pig kidney transplants), M058 (Alzheimer's prevention), M079 (new antibiotics).
+  - 36-40: M101 (rejuvenation), M077 (HIV cure), M102 (geroprotectors).
+- Dual-use hotspots flagged: M002 virtual cell, M003 binder design, M005 unsupervised labs, M012 distributed mRNA, M072 gene drives, M082 vaccine platform know-how, M105 IVG and germline, M121 health data, M092 AI therapist manipulation.
+
+== RUN 2 DIGEST (society + security) ==
+- Top societal variables:
+  1. entry-level job collapse (SOC-01);
+  2. fiscal base (SOC-03);
+  3. distribution and dividend (SOC-16/24 — $1,000/month cuts employment only 2pp);
+  4. data-centre siting politics (SOC-19);
+  5. AI finance correction (SOC-07).
+- Top security variables:
+  1. nuclear arms-control vacuum (SEC-07);
+  2. ocean and launcher transparency threatening second strike (CAP-09/10);
+  3. Gulf war and chokepoints (SEC-17);
+  4. drone and autonomy proliferation (SEC-08);
+  5. compute verification (CAP-25).
+- Public reaction paths, US share "more concerned than excited":
+  - Path A (dividend from 2030): 52% (2027) → 55% (2030) → 45% (2035) → 35% (2040).
+  - Path B (displacement without compensation): → 68% (2030) → 72% (2035); populist anti-AI government likely by 2032.
+  - Path C (Path B plus a 2029 incident): 78% in 2030.
+- New actors to add as players or blocs:
+  - India: hedges; 89% trust its government on AI; IT-services exposure.
+  - Japan and South Korea: align with the US; ageing makes them AI-welcoming.
+  - Iran: spoiler, at war.
+  - Israel.
+  - Saudi Arabia: hedges; has a Hormuz bypass.
+  - Turkey: drone exporter.
+  - North Korea: spoiler.
+  - Brazil: leads Global South governance claims.
+  - Nigeria and Indonesia.
+  - African Union.
+  - Non-state groups.
+- Event cards EV-01…27 with annual probabilities: e.g. entry-level collapse 40%/yr 2028–30; state data-centre moratorium 50%/yr; AI persuasion scandal 35%/yr; Hormuz re-closure 30%/yr to 2028; nuclear close call 3%/yr; populist anti-AI G7 government 10%/yr 2029–33.
+- Gaps in run 2 to fill with BKG: UN WPP demographics; AI companions; retraining; loneliness; NC3 detail.
+
+== IMPLICATIONS FOR ROUND 4 DESIGN (draft) ==
+1. Add three gates to the six from round 3:
+   - Gate 7: legitimacy/consent (public sentiment path A vs B).
+   - Gate 8: financial stability through the capex cycle.
+   - Gate 9: nuclear stability without arms control.
+   Recompute the odds; expect the good path to fall to ~3–7% before actions.
+2. Track per quarter:
+   - US concern %;
+   - youth unemployment;
+   - blocked data-centre GW;
+   - capex/OCF;
+   - oil price and Hormuz flow;
+   - warheads and arms-control status;
+   - deaths averted (health);
+   - share of industry on new processes;
+   - science milestones.
+3. Players: the round 3 nine plus India, Japan/South Korea (bloc), Iran, Israel, Saudi Arabia, Brazil/Global South leader, a public/labour "player", a markets player, and a rogue deck.
+4. Keep the 60-day external deployment rule (Dwarkesh) as an early-2027 policy lever to test.
