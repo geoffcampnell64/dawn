@@ -101,7 +101,7 @@ export const CellCopy: React.FC<{at: number}> = ({at}) => {
     <Svg>
       <g opacity={off}>
         <path d={d(CELL)} fill="none" stroke={INKS[5]} strokeWidth={2.5} strokeDasharray={`${L1 * g1} ${L1}`} />
-        <path d={d(copy)} fill="none" stroke={INKS[5]} strokeWidth={2} strokeDasharray="12 7" opacity={g2 > 0 ? 1 : 0} style={{clipPath: `inset(0 ${(1 - g2) * 100}% 0 0)`}} />
+        <path d={d(copy)} fill="none" stroke={INKS[5]} strokeWidth={3} strokeDasharray="12 7" opacity={g2} />
         <g opacity={fade(s, tCell + 0.4, tCell + 0.8)}><T x={1450} y={720} t="one factory cell" size={34} /></g>
         <g opacity={fade(s, tCopy + 0.6, tCopy + 1.0)}><T x={40} y={330} t="its copy" size={34} /></g>
       </g>
