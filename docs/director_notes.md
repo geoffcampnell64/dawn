@@ -39,3 +39,6 @@ Original plan (shots/film_shots.csv, docs/11_shot_breakdown.md) vs what he chang
 8. **Liked and kept:** the paper beats with real pages; the Minds network style; the SimGrid dot grid; real NASA/Commons footage with hard practical light; the heat-vision Earth for Part cards on black space; the burst; the coin.
 9. **Process:** every decision shown with its narration and timing; real first; small paid steps with his yes; reality briefs before technology stills.
 10. **Data:** he expects the numbers checked against real sources and discrepancies flagged (METR 7 vs 3.5 months; ILO 24.7%).
+
+## Paper beats are rare (Geoff, 10 Dec)
+Minimise papers and web pages on screen. Use one only where the claim really matters and is contested or surprising (e.g. METR's doubling, the Pact-defining events). Where the line is about a thing we can show (a desalination plant, greenhouses, a factory), show the thing; the source goes in a small caption or the description, not a page on screen.

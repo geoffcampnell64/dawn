@@ -10,9 +10,9 @@
 ## 1. Shot by shot
 | Orig | Verdict | Predicted note | Narration → picture · route · motion |
 |---|---|---|---|
-| 001 | CHANGE | "Why a new Spectral card?" (P8) | "Part Three. The Mind." → the approved heat-vision Earth card. C. |
+| 001 | CHANGE | "Why a new card?" (P8) | "Part Three. The Mind." → the approved heat-vision Earth card. C. |
 | 001a | CHANGE | "Burst yes, HF circles no." (P1) | Burst of real images: NIAID cells, CDC TB, NIST fridge, MRI, zeta plot. |
-| 002 | REPLACE | "Tendrils into numerals?" (P2) | "By 2030 machines do far more thinking work…" → Part One cube callback: the glass ink cube towers over the ivory ones. Blender, slow rise. |
+| 002 | REPLACE | "Tendrils into numerals?" (P2) | "By 2030 machines do far more thinking work…" → Part One cube callback: the glass ink cube towers over the ivory ones. Blender. |
 | 003+004 | MERGE | "One idea, one shot." (P6) | "…how prime numbers are spread… since 1859" → C, continuous: prime ticks recede; the prime staircase draws; real zeta zeros (mpmath) are added one by one so the curve hugs it; crane to the zeros on the critical line. Hold. |
 | 005 | CHANGE | "Is that real Lean?" (P10) | "seventeen million lines" → real lines from the released repo scroll; counter lands on "million", held 2 s. |
 | 006 | REPLACE | "Don't fake a log." | "confirmed it within a day" → PB: the maintainers' confirmation post. |
@@ -24,13 +24,13 @@
 | 012 | CHANGE | "Real objects." (P3) | "batteries… magnets… membranes… alloys" → G: four real specimens, one key light; code light sweep lights each on its word. |
 | 013 | CHANGE | "Use the real thing." (P1) | "correct their own errors" → R: NIST/Fermilab dilution-fridge photo (PD), 2.5D + moving light; "2029" Gap Ruler marker. |
 | 014 | CHANGE | "No Spectral surface." | "AI-designed catalysts" → C on black: real catalyst surface, molecules bind, bonds snap. |
-| 015 | CHANGE | "Hero must be real cells." (P1) | "a predictive virtual cell" → R: live-cell timelapse (NIGMS, Cell Image Library CC, Commons); on "simulation" an ink model of the same cell runs beside it. |
+| 015 | CHANGE | "Hero must be real cells." (P1) | "a predictive virtual cell" → R: live-cell timelapse (NIGMS, Cell Image Library CC, Commons); an ink model of it runs beside. |
 | 016+017 | MERGE | "Mark the forecast." (P5, P6) | 100 trials enter phase II; 28 survive (ember, BIO/Informa); "catches most… on a computer": failures fade before a "first patient" line (ink); 45 survive (outlined, "forecast"); rare-disease tick. Hold. |
-| 018 | CHANGE | "Real brain, alive." (P4) | "Every cell type… catalogued" → C: real MRI brain shape (OpenNeuro CC0) filled with points by real cell classes (Siletti 2023, CC BY), drifting, slow orbit. |
+| 018 | CHANGE | "Real brain, alive." (P4) | "Every cell type… catalogued" → C: real MRI brain shape (OpenNeuro CC0) filled with points by real cell classes (Siletti 2023, CC BY), drifting. |
 | 019 | REPLACE | "Generated patient: no." (P1) | "restore lost speech… walk again" → R: Lorach 2023 (walking) and Willett/Metzger 2023 (speech) Nature supplementary videos, CC BY 4.0. |
 | 020 | CHANGE | "Where is that dashed line from?" (P10) | "six hundred thousand" → WHO 2000-2024 solid (864k → 610k, data file); no invented forecast, only "cure ~2030" and "vaccine" markers after today. |
 | 021 | REPLACE | "Fake SEM." (P1) | "single-dose cure" → R: NIAID SEM of infected red cells (CC BY) or CC BY egress video. |
-| 022 | KEEP | "Licence?" | "sort out the males with machine vision" → R: Debug footage with permission, else IAEA sterile-insect footage (CC BY). Caption "Aedes aegypti" (Debug wasn't malaria). Live code boxes. |
+| 022 | KEEP | "Licence?" | "sort out the males with machine vision" → R: Debug footage with permission, else IAEA sterile-insect footage (CC BY). Caption "Aedes aegypti". |
 | 023 | REPLACE | "Illustrative map implies facts." (P5) | "one region at a time" → C: countries certified malaria-free light in order (Egypt, Cabo Verde 2024; Georgia, Suriname 2025; WHO list). |
 | 024 | REPLACE | "Generated children." (P1) | "children reaching school age" → R: children walking to school, morning, wide (Pixabay, FCDO CC BY). |
 | 025 | REPLACE | "Fake SEM." (P1) | "Tuberculosis follows" → R: CDC PHIL M. tuberculosis SEM (PD) or CC BY timelapse. |
@@ -49,27 +49,19 @@
 | 040 | REPLACE | "Generated queue." (P1) | "die young of diseases we already know how to beat" → R: child given a malaria test (CDC/USAID PD). |
 | 041 | KEEP | "Source the 15." (P10) | Two bars labelled estimates. |
 | 042 | KEEP + PB | — | PB Macip 2024 sentence, then 8.9 → 18.5 weeks builds, held. |
-| 043 | REPLACE | "Hot cells are decoration." (P2) | "starting with eye disease" → R: NEI (PD) optic-nerve/retina image, slow drift. |
+| 043 | REPLACE | "Hot cells are decoration." (P2) | "starting with eye disease" → R: NEI (PD) optic-nerve/retina image. |
 | 044 | KEEP | — | Gap Ruler past 2041. |
 
-## 2. Claims needing an on-screen source
-| Claim | Page to show | Flag |
-|---|---|---|
-| Riemann proof, Nov 2026, 17M lines, a day | Alpöge release/arXiv; maintainers' post (not AP/TechSpot) | name the "groups" |
-| Binder 300, 1%, a third, 32/100, 12-35k | Binder post/tracker | years = researcher-years? |
-| Phase II <3 in 10; rare 44.6% | BIO/Informa/QLS 2011-2020 | |
-| Malaria ~600k | WHO World Malaria Report 2025 | 610k (2024) |
-| Debug | Crawford 2020, Nat Biotech | Aedes |
-| TB 4-6 months | WHO TB guidelines Module 4 | |
-| 11m health workers | WHO workforce fact sheet | a 2030 projection |
-| Endometriosis 1 in 10; 7-10 years | WHO fact sheet; delay in Agarwal 2019 AJOG | WHO may not say 7-10 |
-| Cervical cancer 350k | WHO fact sheet | |
-| 16m; hypertension | WHO GHE 2021; Hypertension Report 2023 | |
-| 5.5M, 37M | wargame_medoid_quarterly.csv | end-2040 |
-| Life expectancy +3-4 | UN WPP 2024 | check |
-| Cancer +2-3 years | Olshansky 1990, Science | |
-| Mice doubled | Macip 2024, Cell Reprogram. | small n |
-| Eye trials 2026 | Life Biosciences ER-100 registration | verify |
+## 2. Claims needing an on-screen source (page to show; flag)
+- Riemann proof: Alpöge's release/arXiv + maintainers' post, not AP/TechSpot; name the "groups".
+- Binder figures: his post/tracker; are 12-35k researcher-years?
+- Phase II <3 in 10, rare 44.6%: BIO/Informa/QLS 2011-2020.
+- Malaria: WHO World Malaria Report 2025 (610k in 2024). Debug: Crawford 2020, Nat Biotech (Aedes).
+- TB: WHO guidelines Module 4. 11m health workers: WHO fact sheet; a 2030 projection.
+- Endometriosis: WHO fact sheet (1 in 10); 7-10 years from Agarwal 2019 AJOG (WHO may not say it).
+- Cervical cancer 350k: WHO. 16m and hypertension: WHO GHE 2021, Hypertension Report 2023.
+- 5.5M/37M: wargame_medoid_quarterly.csv (end-2040). Life expectancy: UN WPP 2024 (check).
+- Cancer +2-3 years: Olshansky 1990, Science. Mice: Macip 2024 (small n). Eye trials 2026: ER-100 registration (verify).
 
 ## 3. Top 10 predicted objections
 1. Generated people (P1). 2. Generated micrographs (P1, P3). 3. Binder calendar (P5). 4. Unsourced malaria forecast and map (P10). 5. Primes/zeros split (P6). 6. Dead blackboard (P4). 7. New Part card style (P8). 8. CG MIA look. 9. 37M timing; "11 million" is a projection (P10). 10. Words, not pictures, for the firsts (P2).
