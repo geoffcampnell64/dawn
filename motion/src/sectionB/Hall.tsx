@@ -209,9 +209,9 @@ const cable = (ctx: CanvasRenderingContext2D, pts: [number, number][], u: number
 };
 // variant C: Earth to the side (upper right), true colour from the film's Earth (earth/Earth.tsx, as in the Wells opening): the
 // near half in night with warm city lights (people = warm), a thin cool day crescent and limb on the far side. The cable lands on it.
-const EC = {x: 1792, y: 232, r: 236};
+const EC = {x: 1770, y: 262, r: 228};
 const EARTH_ALT = Math.sqrt(1 + ((H / 2) / Math.tan((25 * Math.PI) / 180) / EC.r) ** 2) - 1;   // disc radius EC.r at fov 50
-const LAND: [number, number] = [EC.x - 0.62 * EC.r, EC.y + 0.5 * EC.r];       // where the cable lands (night side, city lights)
+const LAND: [number, number] = [EC.x - 0.44 * EC.r, EC.y + 0.22 * EC.r];       // where the cable lands (night side, city lights)
 const SQ = {x: 1540, y: 591, s: 84};                                              // B8's glass speck at its first frame (match-cut)
 // the job square ("a skilled professional's job, start to finish"): appears on "start"; its network lands on "finish"
 const jobSquare = (ctx: CanvasRenderingContext2D, u: number, speck: ReturnType<typeof buildMind>) => {
@@ -285,7 +285,7 @@ export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = '
     }
     // the field beyond the campus (C, from "That changes"): pod tops + hall outline in steel, a few ink specks per pod
     if (VR === 'C' && u >= FIELD[0].t) {
-      const fF = (q: number) => Math.max(0, Math.min(1, 1.25 - q / 1150)) ** 1.6;
+      const fF = (q: number) => Math.max(0, Math.min(1, 1.2 - q / 1100)) ** 1.8;
       const cxH = (HL.x0 + HL.x1) / 2, czH = (HL.z0 + HL.z1) / 2;
       const vis: {dx: number; dz: number; a: number; s: number}[] = [];
       for (const fh of FIELD) {
@@ -297,7 +297,7 @@ export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = '
       }
       ctx.strokeStyle = STEEL; ctx.lineWidth = 1;
       for (const v of vis) {
-        ctx.globalAlpha = 0.4 * v.a; ctx.beginPath();
+        ctx.globalAlpha = 0.48 * v.a; ctx.beginPath();
         if (v.s > 60) for (const p of POD_FULL) { const [x0, z0, x1, z1] = p, c: V[] = [[x0 + v.dx, PH, z0 + v.dz], [x1 + v.dx, PH, z0 + v.dz], [x1 + v.dx, PH, z1 + v.dz], [x0 + v.dx, PH, z1 + v.dz]];
           for (let k = 0; k < 4; k++) seg(ctx, cam, c[k], c[(k + 1) % 4]); }
         const c: V[] = [[HL.x0 + v.dx, 0, HL.z0 + v.dz], [HL.x1 + v.dx, 0, HL.z0 + v.dz], [HL.x1 + v.dx, 0, HL.z1 + v.dz], [HL.x0 + v.dx, 0, HL.z1 + v.dz]];
@@ -431,7 +431,7 @@ export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = '
       const zc = (HL.z0 + HL.z1) / 2 + 6, gate = proj(cam, [HL.x1, 1.2, zc]), src = VR === 'C' && MP ? [MP[0], MP[1]] : proj(cam, [HL.x1 - 14, 1, zc]);
       if (gate && src) {
         const pts: [number, number][] = VR === 'C'
-          ? [[src[0], src[1]], [gate[0], gate[1]], [gate[0] + 150, gate[1] + 50], [SQ.x - 70, SQ.y + 50], [SQ.x, SQ.y], [SQ.x + 52, SQ.y - 120], LAND]
+          ? [[src[0], src[1]], [gate[0], gate[1]], [gate[0] + 150, gate[1] + 50], [SQ.x - 70, SQ.y + 50], [SQ.x, SQ.y], [SQ.x + 26, SQ.y - 96], [LAND[0] - 30, LAND[1] + 52], LAND]
           : [[src[0], src[1]], [gate[0], gate[1]], [gate[0] + 110, gate[1] + 160], [1330, 790], [SQ.x - 40, SQ.y + 120], [SQ.x, SQ.y], [SQ.x + 120, SQ.y - 150], [W + 80, 260]];
         cable(ctx, pts, u, 18, 14, VR === 'C' ? 1.9 : 1.0);
         const land = VR === 'C' ? snap((u - U.that - 1.9) / 0.3) : 0;     // a small cool node where it lands
@@ -460,7 +460,7 @@ export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = '
       <Img src={staticFile('sectionB/b07_hall.jpg')} style={{width: W, height: H}} />
     </AbsoluteFill>}
     {VR === 'C' && u >= OUT0 && <AbsoluteFill style={{opacity: smooth((u - OUT0 - 0.2) / (OUT1 - OUT0))}}>
-      <Earth lat={34} lon={28} alt={EARTH_ALT} pitch={0} heading={0} fov={50} decl={8} sunLon={140} dLon={1.2} grade={0.25} lights={1.15}
+      <Earth lat={62} lon={42} alt={EARTH_ALT} pitch={0} heading={0} fov={50} decl={-15} sunLon={172} dLon={1.2} grade={0.25} lights={1.6}
         exposure={1.05} shiftX={EC.x - W / 2} shiftY={EC.y - H / 2} />
     </AbsoluteFill>}
     {canvas}
