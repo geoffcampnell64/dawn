@@ -9,7 +9,8 @@ import numpy as np
 from PIL import Image
 src, tail, out, endpng = sys.argv[1:5]
 T0 = 112
-FPS, NB, HOLD0 = 24, 104, 10              # frames CUT.coin -> BURST_AT; the burst's first beat (the coin), which this clip now plays over
+FPS, NB, HOLD0 = 24, 104, 13              # frames CUT.coin -> BURST_AT; the burst's first beat (the coin), which this clip now plays over
+                                          # (13 since v09: Geoff, hang on the coin a few frames longer, still moving)
 N = NB + HOLD0
 LAST = 133                                # where the coast is at BURST_AT: heads, lit and readable (slightly oval)
 VE = 0.25 * 24                            # it never stops: still turning at 1/4 speed (render frames per second) at BURST_AT,

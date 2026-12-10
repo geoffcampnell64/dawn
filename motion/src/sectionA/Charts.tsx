@@ -6,7 +6,7 @@
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import metr from '../data/metr.json';
-import {FPS, H, W} from '../lib/theme';
+import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 
@@ -147,6 +147,16 @@ const LADDER: [number, string][] = [[15, '15 minutes'], [30, '30 minutes'], [45,
 // a label with a black keyline so it reads over marks
 const KTag: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean; o?: number}> = ({o = 1, ...p}) =>
   <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
+// the live readout (Geoff, 10 Dec): top-left box with the task length at the line's head, ticking as the head climbs (each measured
+// point rolls in with its segment; the dashed trend head then runs it up hours -> days) and landing on the payoff at D1.
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monTxt = (x: number) => `${MON[Math.min(11, Math.floor((x - Math.floor(x)) * 12))]} ${Math.floor(x)}`;
+const tickTxt = (m: number) => { const sec = m * 60, h = m / 60, d = m / 1440;
+  if (sec < 59.5) return `${Math.max(1, Math.round(sec))} seconds`;
+  if (m < 59.5) return Math.round(m) === 1 ? '1 minute' : `${Math.round(m)} minutes`;
+  if (h < 47.5) return Math.round(h) === 1 ? '1 hour' : `${Math.round(h)} hours`;
+  return `${d.toFixed(1)} days`; };
+const RB = {x: MP.l + 30, y: MP.t + 20, w: 520, h: 150};
 export const A11_SECONDS = 9.6;
 export const ChartMetr: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS, P = MP;
@@ -198,6 +208,11 @@ export const ChartMetr: React.FC = () => {
   const gpt4 = PTS[3], todayA = 0.3 + 0.7 * c01((dashHead - TODAY) / 0.03);
   const vTop = z * TOPV, gl = (v: number) => (v / z > 1.04 ? 0 : c01((v / z - 0.10) / 0.10));
   const stage1 = s >= 3.25 && s < D0;
+  // readout: the measured head, then the dashed head once the trend passes the last measurement (never ticks backwards)
+  const hd = poly.length ? poly[poly.length - 1] : null, trendOn = dashOn && fit(dashHead) > LAST.v, landed = s >= D1;
+  const rv = trendOn ? fit(dashHead) : hd ? hd.v : 0, rx = trendOn ? dashHead : hd ? hd.x : X0;
+  const rTxt = landed ? 'about a week' : tickTxt(rv), rSub = landed ? 'spring 2027 · if the trend holds' : trendOn ? `${monTxt(rx)} · trend, if it holds` : `${monTxt(rx)} · measured`;
+  const rA = c01((s - A11_ARR[0]) / 0.15), rPop = landed ? 1 + 0.06 * (1 - snap((s - D1) / 0.25)) : 1;
   return <AbsoluteFill style={{background: '#000'}}>
     <Svg>
       {LADDER.map(([v, t]) => { const a = gl(v); return a > 0 && <g key={t} opacity={a}><line x1={P.l - 12} x2={P.l} y1={yp(v)} y2={yp(v)} stroke={K.mist} />
@@ -228,7 +243,13 @@ export const ChartMetr: React.FC = () => {
         <KTag x={xp(gpt4.x) - 36} y={yp(gpt4.v) - 54} t="4 minutes · GPT-4, March 2023" size={28} anchor="end" /></g>}
       {s > 4.35 && <KTag x={xp(LAST.x) - 20} y={stage1 ? yp(LAST.v) + 9 : yp(LAST.v) - 16} t={`${fmt(LAST.v)} · April 2026, last measured`} size={stage1 ? 28 : 24}
         c={stage1 ? K.white : K.mist} anchor="end" o={c01((s - 4.35) / 0.15)} />}
-      {f1 > 0.6 && <KTag x={P.l + 30} y={P.t + 14} t={`fitted to 2024–26: doubles every ${DOUBLING_MO.toFixed(1)} months`} size={24} c={INKS[1]} mono o={c01((f1 - 0.6) / 0.3)} />}
+      {rA > 0 && <g opacity={rA}>
+        <rect x={RB.x} y={RB.y} width={RB.w} height={RB.h} fill="#000" fillOpacity={0.9} stroke={trendOn || landed ? INKS[1] : K.line} strokeWidth={1.5} />
+        <Tag x={RB.x + 24} y={RB.y + 36} t="task length AI can finish" size={20} c={K.mist} mono />
+        <text x={RB.x + 22} y={RB.y + 100} fill={trendOn || landed ? INKS[1] : K.white} fontFamily={F_NARRATOR} fontWeight={300} fontSize={60 * rPop}
+          style={{fontStretch: '125%', fontVariantNumeric: 'tabular-nums'}}>{rTxt}</text>
+        <text x={RB.x + 24} y={RB.y + 134} fill={K.mist} fontFamily={F_MACHINE} fontSize={20}>{rSub}</text></g>}
+      {f1 > 0.6 && <KTag x={P.l + 30} y={RB.y + RB.h + 44} t={`fitted to 2024–26: doubles every ${DOUBLING_MO.toFixed(1)} months`} size={24} c={INKS[1]} mono o={c01((f1 - 0.6) / 0.3)} />}
       <g opacity={todayA}>                                                                {/* today: nothing to the right is measured */}
         <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 20} y2={P.b} stroke={K.mist} strokeWidth={1} />
         {todayA >= 0.99 && <KTag x={xp(TODAY) - 10} y={P.t - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" />}</g>

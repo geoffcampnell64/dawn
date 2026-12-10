@@ -76,10 +76,37 @@ const LADDER: number[] = []; for (let e = 0; e <= 6; e++) for (const m of [1, 2,
 const ladderTxt = (v: number) => (v >= 1e6 ? '×1 million' : '×' + v.toLocaleString('en-US'));
 const AX0 = 0.16, AX1 = 1.16, AX2 = 2.16;
 
+// the bloom (Geoff, 10 Dec: "at the end we don't see the scale of the minds"): from the slam into the limit, a population of live
+// minds spreads out from the newest generation until it fills the whole area under the curve, then holds, alive (MINDS rules:
+// each mind runs its own epochs, hairline links between neighbours form and break, a bold relay hops across the field).
+const BL_SP = 70, BL_T0 = T_SLAM + 0.04, BL_DUR = 1.15;
+const curveAt = (fi: number, n = 260): [number, number][] => {                    // the drawn curve at table frame fi, in pixels
+  const yM = Math.pow(2, TAB.ly[fi]), kH = TAB.k[fi], vH = TAB.v[fi], y = (v: number) => P.b - (v / yM) * PH, out: [number, number][] = [];
+  const k19 = Math.min(kH, LAND.length); for (let i = 0; i <= n; i++) { const v = Math.pow(2, (k19 * i) / n); out.push([xp(wOf(v)), y(v)]); }
+  if (vH > Math.pow(2, LAND.length)) { const v0 = Math.pow(2, LAND.length); for (let i = 1; i <= 120; i++) { const v = v0 + ((vH - v0) * i) / 120; out.push([xp(wOf(v)), y(v)]); } }
+  return out;
+};
+const under = (pts: [number, number][], x: number, y: number) => {               // below the curve and left of its head
+  if (x < pts[0][0] || x > pts[pts.length - 1][0] || y > P.b) return false;
+  let lo = 0, hi = pts.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (pts[m][0] <= x) lo = m; else hi = m; }
+  const [ax, ay] = pts[lo], [bx, by] = pts[hi], cy = bx > ax ? ay + ((by - ay) * (x - ax)) / (bx - ax) : Math.min(ay, by);
+  return y >= cy;
+};
+type Cell = {x: number; y: number; r: number; seed: number};
+const BLOOM: Cell[] = (() => {                                                      // a jittered hex grid over the final area
+  const fin = curveAt(NF - 1), cells: Cell[] = [];
+  for (let j = 0; P.b - 18 - j * BL_SP * 0.87 > P.t - 60; j++) for (let i = 0; P.l + i * BL_SP < P.r + BL_SP; i++) {
+    const x = P.l + i * BL_SP + (j % 2) * BL_SP * 0.5 + (hash(i, j * 7 + 1) - 0.5) * 30, y = P.b - 18 - j * BL_SP * 0.87 + (hash(i, j * 7 + 2) - 0.5) * 24;
+    if ([[0, 10], [-22, 10], [22, 10], [0, 34]].some(([dx, dy]) => under(fin, x + dx, y + dy))) cells.push({x, y, r: 46 + 22 * hash(i, j * 7 + 3), seed: 7100 + i * 131 + j * 17});
+  }
+  return cells;
+})();
+
 export const FeedbackLoop: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS, f = Math.min(frame, NF - 1);
   const ref = useRef<HTMLCanvasElement>(null);
   const minds = useMemo(() => BORN.map((_, i) => (i === 0 ? buildMind(3100, 2200, 5000, 120, true) : buildMind(3100 + i * 977, 460, 900, 120, true))), []);
+  const bloomMinds = useMemo(() => BLOOM.map((c) => buildMind(c.seed, 300, 520, 60, true)), []);
   const yMax = Math.pow(2, TAB.ly[f]), vH = TAB.v[f], kH = TAB.k[f], mt = TAB.mt[f];
   const yp = (v: number) => P.b - (v / yMax) * PH;
   const alive = BORN.filter((b, i) => b <= s && (i > 0 || true)).length;           // generations born so far (1..20)
@@ -121,6 +148,33 @@ export const FeedbackLoop: React.FC = () => {
     ctx.strokeStyle = '#6B5546'; ctx.lineWidth = 1.5;
     if (axA > 0) { ctx.beginPath(); ctx.moveTo(P.l, P.b); ctx.lineTo(P.l, P.b - (PH + 20) * snap(axA)); ctx.stroke(); }
     const bx = c01((s - AX1) / (AX2 - AX1)); if (bx > 0) { ctx.beginPath(); ctx.moveTo(P.l, P.b); ctx.lineTo(P.l + (P.r - P.l) * snap(bx), P.b); ctx.stroke(); }
+    // the bloom: the minds fill the area under the curve, growing out from the newest generation (clipped to the area)
+    if (s >= BL_T0) {
+      const cur = curveAt(f), [ox, oy] = pos(newest), dMax = Math.max(...BLOOM.map((c) => Math.hypot(c.x - ox, c.y - oy)));
+      const gro = BLOOM.map((c, i) => snap((s - BL_T0 - BL_DUR * (Math.hypot(c.x - ox, c.y - oy) / dMax) * (0.85 + 0.15 * hash(i, 5))) / 0.3));
+      const ins = BLOOM.map((c) => [[0, 10], [-22, 10], [22, 10], [0, 34]].some(([dx, dy]) => under(cur, c.x + dx, c.y + dy)));
+      ctx.save(); ctx.beginPath(); ctx.moveTo(cur[0][0], P.b); for (const [x, y] of cur) ctx.lineTo(x, y); ctx.lineTo(cur[cur.length - 1][0], P.b); ctx.closePath(); ctx.clip();
+      const ep2 = Math.floor(mt / 0.7), te2 = mt - ep2 * 0.7, k2 = snap(te2 / 0.17);
+      ctx.lineWidth = 1;                                                                    // hairline links between neighbours, per epoch
+      for (let a = 0; a < BLOOM.length; a++) { if (!ins[a] || gro[a] < 1) continue; for (let b = a + 1; b < BLOOM.length; b++) {
+        if (!ins[b] || gro[b] < 1) continue; const A = BLOOM[a], B = BLOOM[b]; if (Math.hypot(A.x - B.x, A.y - B.y) > BL_SP * 1.3 || hash(a * 977 + b, ep2) > 0.4) continue;
+        ctx.strokeStyle = INKS[1 + ((a + b + ep2) % 6)]; ctx.globalAlpha = 0.4; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(A.x + (B.x - A.x) * k2, A.y + (B.y - A.y) * k2); ctx.stroke(); } }
+      ctx.globalAlpha = 1;
+      BLOOM.forEach((c, i) => { if (!ins[i] || gro[i] <= 0) return; drawMind(ctx, bloomMinds[i], mt + i * 1.3, c.x, c.y, c.r * gro[i]); });
+      // a bold relay hops across the grown field (a new path every 0.8 s, 0.09 s a hop)
+      const live = BLOOM.map((c, i) => i).filter((i) => ins[i] && gro[i] >= 1);
+      if (live.length > 4) {
+        const re = Math.floor(s / 0.8), rt = s - re * 0.8, path = [live[Math.floor(hash(17, re) * live.length)]], hops = 4 + Math.floor(hash(19, re) * 4);
+        while (path.length < hops) { const A = BLOOM[path[path.length - 1]]; let best = -1, bd = 1e9;
+          for (const q of live) { if (path.includes(q)) continue; const d = Math.hypot(BLOOM[q].x - A.x, BLOOM[q].y - A.y) * (0.6 + hash(q * 5 + path.length, re)); if (d < bd) { bd = d; best = q; } }
+          if (best < 0) break; path.push(best); }
+        const shown = Math.min(path.length - 1, Math.floor(rt / 0.09)), ink = INKS[1 + Math.floor(hash(23, re) * 6)];
+        ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 3; ctx.beginPath();
+        for (let h = 0; h <= shown; h++) { const c = BLOOM[path[h]]; if (h) ctx.lineTo(c.x, c.y); else ctx.moveTo(c.x, c.y); } ctx.stroke();
+        for (let h = 0; h <= shown; h++) { const c = BLOOM[path[h]]; ctx.fillRect(c.x - 5, c.y - 5, 10, 10); }
+      }
+      ctx.restore();
+    }
     // the curve: all dashed (nothing here is measured), lime on a black keyline
     if (s >= T_SAY) {
       const pts: [number, number][] = [], k19 = Math.min(kH, LAND.length), n = 700;
@@ -165,7 +219,7 @@ export const FeedbackLoop: React.FC = () => {
     }
     // the head of the curve: the one pure white
     if (s >= T_SAY) { ctx.fillStyle = '#000'; ctx.fillRect(hx - 9, hy - 9, 18, 18); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(hx - 6, hy - 6, 12, 12); }
-  }, [frame, minds]); // eslint-disable-line
+  }, [frame, minds, bloomMinds]); // eslint-disable-line
 
   // ---- type (≥ 24 px)
   const axA = c01((s - AX0) / (AX1 - AX0)), bxA = c01((s - AX1) / (AX2 - AX1));
