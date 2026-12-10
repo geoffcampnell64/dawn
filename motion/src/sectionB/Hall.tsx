@@ -404,7 +404,7 @@ export const Hall: React.FC<{t0: number}> = () => {
       </g>
       {labsP && u >= U.inside && <g opacity={snap((u - U.inside) / 0.3)}><Tag x={labsP[0] - 14} y={labsP[1] - 18} t="the labs" size={28} anchor="end" /></g>}
       {modelP && u >= U.next && <g opacity={snap((u - U.next) / 0.3)}><Tag x={modelP[0]} y={modelP[1] + modelR + 34} t="the next model" size={26} anchor="middle" /></g>}
-      {tagJob > 0 && <g opacity={tagJob}><Tag x={SQ.x - 40} y={SQ.y + 104} t="a skilled professional's job, start to finish" size={26} /></g>}
+      {tagJob > 0 && <g opacity={tagJob}><Tag x={1880} y={SQ.y + 96} t="a skilled professional's job," size={26} anchor="end" /><Tag x={1880} y={SQ.y + 130} t="start to finish" size={26} anchor="end" /></g>}
     </Svg>
     <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
     <Caption t={`simulation, typical run · 1 mark = ${PER.toLocaleString('en-US')} engineer-equivalents (work, not copies) · campus layout illustrative`} o={capB} />
