@@ -14,7 +14,7 @@ Score = rubric /14 (docs/broll_rubric.md), judged from a 3-frame strip in `gen/b
 | 002 | dockers lashing containers | **none usable** | Commons has only small stills ("Dockworker lashing a container.jpg" 538x717; "Lashing I-IV (7807188056…)" 852x567, CC BY-SA 2.0); Pixabay has no lashing footage | — | <1080p | — | — | Not found at quality. Use a wide real port shot (004) or ask for Pexels/DVIDS access. |
 | 004 | working port zone | `004/pixabay_23759.mp4` | Pixabay 23759 | Pixabay CL | 3840x2160, 19 s | 2-18 | 11/14 | Real container terminal at night from a drone, cranes and lit ships, deep blacks. Not golden morning; port not named. |
 | 004 alt | Tanger Med | **queued (Commons)** "PortofTangerMed1.jpg" (CC BY-SA 4.0, 5472x2730); "Tanger Med - 01.JPG" (CC BY-SA 3.0, 3858x2583) | Commons | as listed | stills | — | unseen | The named zone the plan wants; stills only. |
-| 005 | a factory cell makes a copy of itself (Michoud VAC) | `005/NASA_MAF_20260814_CS6_Ring_Lift_TL_orig.mp4` | NASA images.nasa.gov `MAF_20260814_CS6_Ring_Lift_TL` ("Production Begins on Sixth Core Stage Hardware", Aug 2026) | PD (NASA) | 3840x2160, 20.5 s | 0-20.5 | 12/14 | Top-down time-lapse: a finished ring is lifted off the segmented ring tool, people tiny, crew walks the floor. Real motion, composed, literal "machine-building". |
+| 005 | a factory cell makes a copy of itself (Michoud VAC) | `005/NASA_MAF_20260814_CS6_Ring_Lift_TL_orig.mp4` | NASA images.nasa.gov `MAF_20260814_CS6_Ring_Lift_TL` ("Production Begins on Sixth Core Stage Hardware", Aug 2026) | PD (NASA) | 3840x2160, 20.5 s | 8-20.5 | 12/14 | First ~7 s is a fisheye look up the tooling; then top-down time-lapse: a finished ring is lifted off the segmented ring tool, people tiny, crew walks the floor. Real motion, composed, literal "machine-building". |
 | 005 still | VAC, one-point | `005/MAF_20251027_CS4_LH2_aftdome-liftVAC_002~orig.jpg` | NASA `MAF_20251027_CS4_LH2_aftdome-liftVAC_002` | PD | 8256x5504 | — | 12/14 | Looking straight up the Vertical Assembly Center at a dome: perfect symmetry, blue tooling, push-in works. |
 | 005 still 2 | VAC with people small | `005/MAF_20260511_CS4_LoxAftDomeLift01~orig.jpg` | NASA `MAF_20260511_CS4_LoxAftDomeLift01` (May 2026) | PD | 7643x5098 | — | 11/14 | Dome lowered into the VAC, technicians on lifts, scale reads at once. Also `MAF_20251003_CS4_LH2_Barrel5_lift_008~orig.jpg` (8143x5429) and `MAF_20260814_CS6_ESringOffSRT04~large.jpg` (1919x1279, Aug 2026). |
 | 005 reel | Michoud production b-roll | `005/NASA_MAF_2025_CS3_CS4_Production_large.mp4` | NASA `MAF_2025_CS3_CS4_Production` | PD | 1920x1080, 114.6 s | pick segments | 10/14 | Edited reel (starts on black); tank lifts and the VAC from below. Source of extra 3-5 s moments. |
@@ -46,3 +46,37 @@ Score = rubric /14 (docs/broll_rubric.md), judged from a 3-frame strip in `gen/b
 
 ## Commons queue (for a later retry)
 All titles above marked "queued" (P4 and P5) are in one list; the spaced downloader (`cdl.py`, one request per 25 s, 6 passes) was left running from the session scratchpad. Anything it gets lands in the shot folders as `commons_<name>`; check for 3.5 KB HTML files (429 pages) before use.
+
+## P5 build (builder, 10 Dec 2026): what the P5 composition uses
+Processed by tools/edit/p5_media.py into motion/public/p5/ (one ffmpeg pass per clip: trim, 24 fps, 1080p, true blacks).
+| Shot | File (public/p5) | Source | Licence |
+|---|---|---|---|
+| P5-002 workers | workers.mp4 | Pixabay video 135892 (concrete slab pour, Colombia) | Pixabay Content License |
+| P5-004 port (rhyme A) | port.mp4 | Pixabay video 216315 (deepwater container terminal, aerial) | Pixabay Content License |
+| P5-005 factory cell | michoud_vac.mp4 | NASA, "MAF_20231218_CS3_LOX AftDome_VAC-Load-TL" (images.nasa.gov) | Public domain (NASA) |
+| P5-006 technicians | technicians.jpg | NASA MAF_20260812_CS6_SRTRing04 (sourcing agent, 006/) | Public domain (NASA) |
+| P5-009 house site (rhyme C) | site.mp4 | Pixabay video 44887 (LadislavBur; same build as Section C's C10, Pixabay 41826) | Pixabay Content License |
+| P5-011 office | office.mp4 | Pixabay video 50352 | Pixabay Content License |
+| P5-012 courier | courier.mp4 | Pixabay video 159457 | Pixabay Content License |
+| P5-014a steelworks | steelmill.mp4 | Pixabay video 337950 | Pixabay Content License |
+| P5-015 molten iron | furnace.jpg | Pixabay photo 647399 (zephylwer0), 1280 px web size | Pixabay Content License |
+| P5-016b cement | cement.jpg | Pixabay photo 6704176 (HansLinde), 1280 px | Pixabay Content License |
+| P5-018 units | units.jpg | Generated (Seedream 5.5, $0.03), objects only; reality brief in docs/reality_briefs_overnight.md | own |
+| P5-019 water | water.mp4 | Pixabay video 78363 | Pixabay Content License |
+| P5-021a Almería | almeria_iss.jpg | NASA ISS008 astronaut photo iss008e14686 (sourcing agent, 021/) | Public domain (NASA) |
+| P5-021b Almería hero | almeria_2023.jpg | NASA Earth Observatory PIA25791, Landsat 2023 (021/) | Public domain (NASA) |
+| P5-022a rail | rail.mp4 | Pixabay video 43043 | Pixabay Content License |
+| P5-022b shipyard | shipyard.mp4 | Pixabay video 119349 (Belfast) | Pixabay Content License |
+| P5-023a recycling | scrap.mp4 | Pixabay video 223170 | Pixabay Content License |
+| P5-024a lab | lab.mp4 | Pixabay video 262464 | Pixabay Content License |
+| P5-024b tanks | tanks.jpg | Pixabay photo 5055929 (Mrdidg), 1280 px | Pixabay Content License |
+| P5-025a cell culture | petri.mp4 | Pixabay video 262188 | Pixabay Content License |
+| P5-026 drip line | drip.jpg | Pixabay photo 2382186 (yassineexo), 1280 px | Pixabay Content License |
+| P5-027a launch | launch.mp4 | NASA "KSC ART II Cause Way Launch low angle" (images.nasa.gov) | Public domain (NASA) |
+| P5-027b Orion + Moon | orion.mp4 | NASA jsc2026m000073 Artemis II Flight Day 6 highlights, 19:10-19:15 | Public domain (NASA) |
+| P5-028 south pole | south_pole.jpg | NASA/GSFC/ASU LRO mosaic PIA13523 | Public domain (NASA) |
+| P5-030a RASSOR | rassor.mp4 | NASA KSC-20190605 RASSOR testing B-roll | Public domain (NASA) |
+| P5-030b mass driver | massdriver.jpg | Generated (Seedream 5.5, $0.03), no people | own |
+| P5-031 tug + depot | tug.jpg | Generated (Seedream 5.5, $0.03), no people | own |
+| P5-012a job fair (not yet in) | jobfair.jpg | "More Than 1,000 Applicants Attend NYC Transit Job Fair in Brooklyn" (MTA, Flickr 53525292745, Wikimedia Commons) | CC BY 2.0; download blocked by Commons rate limit tonight |
+Data and claims on screen: CEQ EIS Timelines 2020 (4.5 yr); GCP 2025 via OWID (39 Gt); worldsteel/IEA (steel 7-9 %); DEWA Hassyan ($0.365/m³); World Bank 2019 (>$1/m³); University of Almería (€0.45-0.53/m³); WHO/UNICEF JMP 2025 (2.1 bn); FAOSTAT 2022 (~80 bn land animals); NASA fact sheets (escape energies). Simulation: data/wargame_labour_by_year.csv, data/wargame_medoid_quarterly.csv.

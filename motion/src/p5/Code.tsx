@@ -260,24 +260,26 @@ export const SouthPole: React.FC<{at: number}> = ({at}) => {
 };
 
 // ======================= P5-030 · electromagnetic launcher: capsules leave the rail into black sky (still + code) =======================
-export const MassDriver: React.FC<{at: number; img: string; rail: [number, number, number, number]}> = ({at, img, rail}) => {
+export const MassDriver: React.FC<{at: number; img: string; rail: [number, number, number, number]; dur: number}> = ({at, img, rail, dur}) => {
   const s = useT(at), tThrow = cue('L119', 'throw'), tShield = cue('L119', 'shielding');
-  const [x0, y0, x1, y1] = rail, L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L;
+  const k = 1.02 + 0.06 * smooth(u01(s, at, at + dur)), reg = (x: number, y: number): [number, number] => [W / 2 + (x - W / 2) * k, H / 2 + (y - H / 2) * k];
+  const [x0, y0] = reg(rail[0], rail[1]), [x1, y1] = reg(rail[2], rail[3]), L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L;
   const canvas = useCanvas((ctx) => {
-    for (let i = 0; i < 3; i++) {                                    // a capsule every 2.2 s: accelerates along the rail, then flies on
-      const t = s - (tThrow - 1.4) - i * 2.2; if (t < 0) continue; const tt = t % 6.6;
-      const d = tt < 1.2 ? (tt / 1.2) ** 2 * L : L + (tt - 1.2) * (2 * L / 1.2);
-      const px = x0 + ux * d, py = y0 + uy * d; if (d > L * 6) continue;
-      ctx.globalAlpha = 1; ctx.fillStyle = '#F2F2EE'; ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(uy, ux)); ctx.fillRect(-9, -4, 18, 8); ctx.restore();
+    for (let i = 0; i < 4; i++) {                                    // a capsule every 1.8 s: accelerates along the track, leaves its end
+      const t = s - (tThrow - 1.2) - i * 1.8; if (t < 0) continue; const tt = t % 7.2;
+      const d = tt < 1.4 ? (tt / 1.4) ** 2 * L : L + (tt - 1.4) * (2 * L / 1.4);
+      if (d > L * 2.2) continue;
+      const lift = Math.max(0, d - L) * 0.18, px = x0 + ux * d, py = y0 + uy * d - lift, sc = Math.max(0.18, 1 - 0.75 * Math.min(1, d / L) - 0.1 * Math.max(0, d / L - 1));
+      ctx.globalAlpha = 1; ctx.fillStyle = '#F2F2EE'; ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(uy, ux)); ctx.fillRect(-10 * sc, -4 * sc, 20 * sc, 8 * sc); ctx.restore();
     }
-  }, [s], false);
-  return <AbsoluteFill>
-    <Still25 img={img} push={0.06} drift={[0.012, 0.003]} />
+  }, [s, k], false);
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <Img src={staticFile(img)} style={{position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '50% 50%'}} />
     {canvas}
     <Floor o={0.8} />
     <Label t="electromagnetic launcher" sub="no rockets: the Moon has no air to slow a payload" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tShield - 0.4, tShield))} />
     <Label t="shielding, structure and fuel" o={fade(s, tShield, tShield + 0.4)} />
-    <Caption t="Illustration: generated image of a lunar mass driver (no people; Seedream 5.5, grounded in NASA concept art of lunar mass drivers, 1970s-1980s) · capsule motion in code" o={fade(s, at + 0.3, at + 0.9)} />
+    <Caption t="Illustration: generated image of a lunar mass driver (no people; Seedream 5.5, after NASA Ames concept art of lunar mass drivers, 1970s) · capsule motion in code" o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
 };
 

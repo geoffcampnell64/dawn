@@ -1,5 +1,36 @@
 [
  {
+  "id": "q-cube-v3",
+  "title": "NEW · Cube sequence v3: the merged plan",
+  "body": "Three designers and a judge, three rounds. 1800, 1900 and today become three bars on one ground line, each one cube deep, so no cube can ever be hidden. A linear timeline rail with a large rolling year runs across the top. One slow camera move travels from the past to the present. Materials get bevels, roughness and a single hard key light. 1800/1900 stay, marked as estimates with range whiskers and a caption. No re-record: the existing L5 take is used, with three pauses lengthened. Full plan: https://github.com/geoffcampnell64/dawn/blob/main/docs/cubes_v3_final.md. Approve the build, or say what to change.",
+  "options": [
+   "Build it",
+   "Change"
+  ],
+  "clips": [
+   [
+    "In an ordinary week, most",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "q-maths-v2",
+  "title": "NEW · Maths visual: choose A or B",
+  "body": "A, \"One seat of three hundred\" (recommended): the number line, real zeta zeros adding into the prime staircase, then the proof as a disc of 1.48 million theorems (ember = the human-written library, ink = new). It pulls back to become seat 1 of Binder's 300 in a sunflower of seats. 54 real problems are drawn as their real mathematical objects, solved ones turn ink, and the counts land on their words. About 9 CPU-minutes. B, \"The Plain\": the problems stand as living figures on a dark plain under a low sun, rank as distance. More cinematic, harder to read the counts, about 30 CPU-minutes. Flag: \"seventeen million lines\" has no source yet. Plan: https://github.com/geoffcampnell64/dawn/blob/main/docs/maths_v2_final.md",
+  "options": [
+   "A",
+   "B",
+   "Neither"
+  ],
+  "clips": [
+   [
+    "three hundred most-studied",
+    3
+   ]
+  ]
+ },
+ {
   "id": "q-cubezone",
   "title": "The new cube sequence (L3 + L5)",
   "body": "Three agent designs were merged, then a critic pass. One cut from real workers into one continuous cube shot, with the sum in the sky. Research changed the number: the ILO says 3.64 billion workers × 40.9 hours a week, which gives 7.7 trillion hours, so the line now says \"nearly eight trillion\". The clip is below. Keep, or what should change?",

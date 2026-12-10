@@ -6,6 +6,7 @@ import {Units} from './Units';
 import {Clip, Source} from './kit';
 import {Forecast, Route, Supergrid} from './Grid';
 import {Chips, Reversible} from './Compute';
+import {SunPeople} from './SunPeople';
 import {Bet, Capacity, ComputeBlocks, Fits, Gain, Grid80, Price, WhKg} from './Charts';
 
 const last = lines.lines[lines.lines.length - 1];
@@ -28,6 +29,8 @@ export const SHOTS: Shot[] = [
   {id: '011', at: 105.6, end: 113.85, el: () => <Forecast />},
   // "By the mid-2030s the best batteries hold twice as much energy per kilogram ... a full shift."
   {id: '013', at: 119.95, end: 129.95, el: () => <WhKg />},
+  // L97 "The grid costs almost as much as the panels ... the sunniest land is rarely where people live."
+  {id: '014', at: 129.95, end: 137.35, el: () => <SunPeople />},
   // L97 "The International Energy Agency estimates ... as much as the entire grid that exists now."
   {id: '015', at: 137.35, end: 149.25, el: () => <Grid80 />},
   // "A single new line can take a decade to approve. Superintelligence goes after the slow parts ... take years."

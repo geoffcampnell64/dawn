@@ -274,7 +274,7 @@ const pose = (rig: Rig, u: number) => {
   cam.lookAt(tx, 0, 0); cam.updateMatrixWorld();
 };
 
-const CELL_AT: [number, number, number] = [175, -92, 70];
+const CELL_AT: [number, number, number] = [-25, -80, 80];
 const SUB = 4, SHUTTER = 0.5;                                       // motion blur: 4 sub-frames over half a frame
 
 export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
@@ -299,16 +299,16 @@ export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
     return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H] as [number, number];
   };
   const cMot = cue('L29', 'motors'), cGear = cue('L29', 'gearboxes'), cBat = cue('L29', 'batteries'), cSens = cue('L29', 'sensors');
-  const label = (t: number, at: [number, number], dy: number, title: string, sub: string) => {
+  const label = (t: number, at: [number, number], dy: number, title: string, sub: string, left = false) => {
     const a = snap((T - t) / 0.3); if (a <= 0) return null;
     const [x, y] = at, ty = y + dy, k = snap((T - t) / 0.22);
     return <g>
       <line x1={x} y1={y} x2={x} y2={y + dy * k} stroke={C.machine_cool} strokeWidth={1.2} />
       <rect x={x - 3} y={y - 3} width={6} height={6} fill={C.machine_cool} opacity={a} />
-      <line x1={x} y1={ty} x2={x + 26 * k} y2={ty} stroke={C.machine_cool} strokeWidth={1.2} opacity={a} />
+      <line x1={x} y1={ty} x2={x + (left ? -26 : 26) * k} y2={ty} stroke={C.machine_cool} strokeWidth={1.2} opacity={a} />
       <g opacity={a}>
-        <Tag x={x + 34} y={ty + 9} t={title} size={28} />
-        <Tag x={x + 34} y={ty + 38} t={sub} size={18} c={C.steel_light} mono />
+        <Tag x={x + (left ? -34 : 34)} y={ty + 9} t={title} size={28} anchor={left ? 'end' : 'start'} />
+        <Tag x={x + (left ? -34 : 34)} y={ty + 38} t={sub} size={18} c={C.steel_light} mono anchor={left ? 'end' : 'start'} />
       </g>
     </g>;
   };
@@ -317,8 +317,8 @@ export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
     <Svg>
       {label(cMot, proj(rig.G.hous, 75 * D2R, 44, 76), -150, 'frameless torque motor', 'wound stator · magnet rotor')}
       {label(cGear, proj(rig.G.gear, -95 * D2R, 37, 49), 190, 'strain-wave gear · 100:1', 'flexspline: 200 teeth · circular spline: 202')}
-      {label(cBat, proj(rig.cell, 0, 0, 0), 120, 'battery cell', 'Li-ion · the pack sits in the torso')}
-      {label(cSens, proj(rig.G.enc, 62 * D2R, 44, 80), -120, 'encoder: the position sensor', 'disc and optical read head')}
+      {label(cBat, proj(rig.cell, 0, 0, 0), -150, 'battery cell', 'Li-ion · the pack sits in the torso', true)}
+      {label(cSens, proj(rig.G.enc, 62 * D2R, 44, 80), -120, 'encoder: the position sensor', 'disc and optical read head', true)}
     </Svg>
     <Caption t="one humanoid joint actuator, running · illustration in code: speeds slowed, flex exaggerated ×6; tooth counts and the 100:1 ratio are real" />
   </AbsoluteFill>;

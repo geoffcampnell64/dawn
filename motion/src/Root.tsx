@@ -49,6 +49,7 @@ import {P2B, P2B_FRAMES} from './p2b/P2B';
 import {P6, P6_FRAMES} from './p6/P6';
 import {CardOutTest, CARD_OUT_FRAMES} from './cardout/CardOut';
 
+import {P5, P5_FRAMES} from './p5/P5';
 export const Root: React.FC = () => (
   <>
     <Composition id="Test" component={() => <div style={{background: '#0B0D12', width: '100%', height: '100%'}} />} durationInFrames={2 * FPS} fps={FPS} width={W} height={H} />
@@ -130,5 +131,6 @@ export const Root: React.FC = () => (
     <Composition id="P2B" component={P2B} durationInFrames={P2B_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="P6" component={P6} durationInFrames={P6_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CARD-OUT-TEST" component={CardOutTest} durationInFrames={CARD_OUT_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="P5" component={P5} durationInFrames={P5_FRAMES} fps={FPS} width={W} height={H} />
   </>
 );
