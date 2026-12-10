@@ -70,7 +70,7 @@ export const Card3Skyline: React.FC = () => {
             <text x={X0 - 26} y={GROUND - t * K + 5} textAnchor="end" fontFamily={FM} fontSize={15} fill={STEEL}>{t}</text>
           </g>
         ))}
-        <text x={56} y={GROUND - 300 * K - 22} textAnchor="start" fontFamily={FM} fontSize={15} fill={STEEL}>years open</text>
+        <text x={X0 - 22} y={GROUND - 300 * K - 24} textAnchor="end" fontFamily={FM} fontSize={15} fill={STEEL}>years open</text>
         {/* shadows from a low key at upper left: thrown down-right on the ground */}
         {dated.map((p, i) => {
           const x = X0 + i * step, h = (2026 - p.year!) * K;

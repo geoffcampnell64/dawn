@@ -16,6 +16,22 @@
   "filecap": "Cards 1–6, 3 s each"
  },
  {
+  "id": "d-mathscards",
+  "title": "Decision · Maths art direction: pick one (or mix)",
+  "body": "Six directions on black, no squares or blackboard, each with a researcher-years inset. 3 s each, in order: 1 STAR MAP (distance = rank; inset: one mathematician working back to 10,000–33,000 BC); 2 TREE OF FIELDS (inset: 300–875 whole careers as figures); 3 SKYLINE (tower height = years open; inset: teams racing back across centuries); 4 ORBITS by rank band (inset: a clock spiral, one turn = 1,000 years); 5 NETWORK of real links between problems (inset: 210–614 Euler working lives); 6 TIMELINE RIVER to 'the falls' of 2026 (inset: team size × years). Which problems view, and which researcher-years inset? Write-up: https://github.com/geoffcampnell64/dawn/blob/main/docs/artcards_maths.md",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "Mix"
+  ],
+  "file": "renders/review/ARTCARDS-maths.mp4",
+  "filecap": "Cards 1–6, 3 s each"
+ },
+ {
   "id": "r-premise",
   "title": "Review · Premise \"The bend\" (Section B start)",
   "body": "The dates 2027 and 2028–29 appear large as they're spoken. The simulation's computing curve bends upward (dashed from today), 4,000 runs fan out, then they fly into the run grid. Your notes on the lagging web fill and on the curves being confused are being fixed now (v07). Anything else here?",
@@ -330,14 +346,6 @@
   "options": [
    "Allow them",
    "Not now"
-  ]
- },
- {
-  "id": "d-coming",
-  "title": "Coming next (no action needed)",
-  "body": "In progress from your latest notes: six cube art-direction cards in code (on black, bold); six maths art-direction cards (no squares, better researcher-years visualisation); a full outcomes audit (data gaps vs decisions) with the glowing heat-map run grid back; one consistent curve language; the card exit as cool-down plus a micro-descent. Part Four and the Ending are rendering. Each lands on this page as a decision.",
-  "options": [
-   "OK"
   ]
  }
 ]
