@@ -1,5 +1,5 @@
 // Preview-only entry for Part One (OPENING, SECTION-A/B/C, and the two hall variants), so other Parts' work in progress cannot break
-// the checks. The film uses Root.tsx. HALL-A / HALL-C: just the hall shot (B6-B7) with L23 take A, for Geoff's A-vs-C comparison.
+// the checks. The film uses Root.tsx. HALL-A / HALL-C: just the hall shot (B6-B7) with L23 take A; C (C2 since 10 Dec) is the pick and the default.
 import React from 'react';
 import {AbsoluteFill, Composition, registerRoot} from 'remotion';
 import '../lib/fonts';

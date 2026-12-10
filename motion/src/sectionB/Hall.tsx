@@ -1,14 +1,14 @@
 // B6-B7 (L23, take A since 10 Dec: vo/P1v2/L23.mp3 = L23_takeA, "Ah-moh-DAY"; the previous take is L23_v1): "The hall", one continuous
 // shot, L23 -> L25. Two variants for Geoff to compare (docs/design_premise_hall_v2.md), chosen by the `variant` prop:
-//  'A' "Quiet field, bright core" (default, used by SECTION-B): v09's opening (the approved hall still, a pure-zoom push, the steel wire
-//      drawing block by block, the rise over the 13-hall campus while the count rolls). From "inside the labs" the field of minds calms
-//      to a low-contrast texture; a cleared court at hall 0's centre holds the next model, large, on a black keyline; relays are the
-//      only bright marks and converge on it. On "That changes" ONE fibre cable (one smooth curve, constant weight, black keyline,
-//      steel strands, sparse pulses that accelerate) leaves hall 0's near-right wall, curves round, passes through the job square
-//      (B8's speck position, 1540,591) and runs on off-frame.
-//  'C' "Two scales, to Earth": the same opening; on "works inside the labs" the camera pushes in close on hall 0 (court, large model);
-//      on "That changes" a high pull-back reveals the campus and Earth's warm limb (heat = planet) rises at the top; the cable runs from
-//      the model out of the hall, through the job square, up and over the horizon to the limb. The readout fades on "That changes".
+//  'C' (default since 10 Dec, Geoff's pick with changes) "Two scales, to Earth": v09's opening; on "works inside the labs" the camera
+//      pushes in close on hall 0 (court, large model); on "That changes" a high pull-back, then a slow drift out to the cut. On the
+//      pull-back more halls of the same grid keep snapping in ring by ring, outward over a large field that fades with depth (no
+//      horizon line; illustrative, not counted, and the caption says so). Earth sits to the side (upper right) in the film's own
+//      true-colour Earth (earth/Earth.tsx): mostly night, Europe's warm city lights, a cool day crescent. The cable runs from the
+//      model out of the hall, through the job square (centred on B8's first-frame cube, 1536,549) and lands on Europe's lights.
+//      Only hall 0 lacks the photo's corner pods and has the cleared court; every tiled hall is the full 8 x 8 grid.
+//  'A' "Quiet field, bright core": the same opening; from "inside the labs" the field calms; relays converge on the model in a
+//      cleared court; on "That changes" ONE fibre cable leaves hall 0's near-right wall, passes through the job square, runs off-frame.
 // Minds live INSIDE each pod's wireframe (a 6 x 6 x 2 lattice per pod; 1 mark = 25,000 engineer-equivalents; simulation v5, Pact
 // typical good run 4316, `eng`, end of quarter: 322 M (Mar 2027) -> 1,161 M (Dec 2027)). Every mind is alive (MINDS style).
 // Word times: vo/P1v2/L23.words.json (seconds into L23), robust cues (spoken.ts).
@@ -212,7 +212,7 @@ const cable = (ctx: CanvasRenderingContext2D, pts: [number, number][], u: number
 const EC = {x: 1770, y: 262, r: 228};
 const EARTH_ALT = Math.sqrt(1 + ((H / 2) / Math.tan((25 * Math.PI) / 180) / EC.r) ** 2) - 1;   // disc radius EC.r at fov 50
 const LAND: [number, number] = [EC.x - 0.44 * EC.r, EC.y + 0.22 * EC.r];       // where the cable lands (night side, city lights)
-const SQ = {x: 1540, y: 591, s: 84};                                              // B8's glass speck at its first frame (match-cut)
+const SQ = {x: 1536, y: 549, s: 84};             // B8's first frame (match-cut): the machine cube's centre, measured 10 Dec (was the speck, 1540,591)
 // the job square ("a skilled professional's job, start to finish"): appears on "start"; its network lands on "finish"
 const jobSquare = (ctx: CanvasRenderingContext2D, u: number, speck: ReturnType<typeof buildMind>) => {
   if (u < U.start) return; const sq = snap((u - U.start) / 0.25);
