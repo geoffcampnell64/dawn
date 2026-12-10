@@ -50,7 +50,7 @@ const headK = (s: number) => {
   return Math.log2(u * C);
 };
 // y zooms out in steps: x10 -> x1,000 -> x100,000 -> the limit (no numbers: where the limit lies is unknown)
-const STAGES = [{max: 11, at: 0, ticks: [[2, '×2'], [4, '×4'], [8, '×8']]}, {max: 1100, at: 15.4, ticks: [[250, '×250'], [500, '×500'], [1000, '×1,000']]},
+const STAGES = [{max: 11, at: 0, ticks: [[1, '×1 (today)'], [2, '×2'], [4, '×4'], [8, '×8']]}, {max: 1100, at: 15.4, ticks: [[250, '×250'], [500, '×500'], [1000, '×1,000']]},
   {max: 110000, at: 17.5, ticks: [[50000, '×50,000'], [100000, '×100,000']]}, {max: 1.3 * C, at: 21.9, ticks: [] as [number, string][]}] as {max: number; at: number; ticks: [number, string][]}[];
 const P = {l: 1150, r: 1810, t: 300, b: 840}, WMAX = 12;
 
@@ -68,11 +68,12 @@ const Chart: React.FC<{s: number}> = ({s}) => {
     <Tag x={P.l} y={P.t - 80} t="effective computing power of today's chips (× today)" size={24} c={K.white} />
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
     <line x1={P.l} x2={P.l} y1={P.t - 30} y2={P.b} stroke={K.line} strokeWidth={1} />
-    <Tag x={P.l - 14} y={P.b + 7} t="×1" size={18} c={K.mist} mono anchor="end" />
+    <Tag x={P.l - 14} y={P.b + 7} t="0" size={18} c={K.mist} mono anchor="end" />
     {STAGES[tickSt].ticks.map(([v, t]) => <g key={t} opacity={tickA}><line x1={P.l - 10} x2={P.l} y1={yp(v)} y2={yp(v)} stroke={K.mist} />
       <line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={K.line} strokeOpacity={0.35} strokeDasharray="2 6" />
       <Tag x={P.l - 14} y={yp(v) + 6} t={t} size={18} c={K.mist} mono anchor="end" /></g>)}
     {[[0, 'start'], [4, '1 month'], [8, '2 months'], [12, '3 months']].map(([w, t]) => <Tag key={t} x={xp(w as number)} y={P.b + 34} t={t as string} size={18} c={K.mist} mono anchor="middle" />)}
+    <Tag x={P.l} y={P.b + 66} t="time since the loop starts · linear axes, zooming out" size={18} c={K.mist} mono />
     {band > 0 && <g opacity={band}><rect x={P.l} y={yp(1.12 * C)} width={P.r - P.l} height={yp(0.86 * C) - yp(1.12 * C)} fill="url(#limitband)" />
       <Tag x={P.r} y={yp(1.12 * C) - 6} t="limit of what these chips can do (unknown)" size={22} c={K.white} anchor="end" /></g>}
     <g clipPath="url(#loopplot)">
@@ -142,14 +143,14 @@ export const FeedbackLoop: React.FC = () => {
     }
     // the comet: a bright head and a trail that lengthens with speed until it closes into a ring (the blur)
     if (s >= T_COMET) {
-      const th = theta[frame] ?? 0, w = omega(s), trail = Math.min(Math.max(w * 0.22, 0.35), Math.PI * 2 * 0.97), segs = 60;
+      const th = theta[frame] ?? 0, w = omega(s), trail = Math.min(Math.max(w * 0.22, 0.35), Math.PI * 2 * 0.97), segs = 90, blur = clamp01((w - 15) / 40);
       const at = (a: number) => [CX + ringR * Math.cos(A0 + a), CY + ringR * Math.sin(A0 + a)];
       for (let i = segs - 1; i >= 0; i--) {
         const a1 = th - (trail * i) / segs, a2 = th - (trail * (i + 1)) / segs, f = 1 - i / segs;
-        ctx.strokeStyle = INKS[6]; ctx.globalAlpha = Math.pow(f, 1.4); ctx.lineWidth = 1.5 + 5 * f;
+        ctx.strokeStyle = INKS[6]; ctx.globalAlpha = Math.max(Math.pow(f, 1.4), 0.75 * blur); ctx.lineWidth = 2 + 6 * f + 2 * blur;
         ctx.beginPath(); ctx.arc(CX, CY, ringR, A0 + a2, A0 + a1); ctx.stroke();
       }
-      ctx.globalAlpha = 1; const [hx, hy] = at(th); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(hx - 9, hy - 9, 18, 18);
+      ctx.globalAlpha = 1; const [hx, hy] = at(th); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(hx - 11, hy - 11, 22, 22);
     }
   }, [frame, minds, theta]); // eslint-disable-line
   // the interval to the next improvement, in mono at the centre of the ring (gone once the chips set the limit)

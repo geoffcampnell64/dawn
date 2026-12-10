@@ -38,6 +38,8 @@ import {MachineStylesA} from './charts/MachineStylesA';
 import {ChartKit} from './charts/ChartKit';
 import {Metr, TwiceAsFast, ResearchShare, FortyWeeks, PremiseRuler, Runs, PhysicalCrossover, TwoCrossovers, Odds} from './charts/P1Charts';
 
+import {P2A, P2A_FRAMES} from './p2a/P2A';
+
 export const Root: React.FC = () => (
   <>
     <Composition id="Test" component={() => <div style={{background: '#0B0D12', width: '100%', height: '100%'}} />} durationInFrames={2 * FPS} fps={FPS} width={W} height={H} />
@@ -109,5 +111,6 @@ export const Root: React.FC = () => (
     <Composition id="TYPE-number-print" component={PrintFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'number' as const}} />
     <Composition id="TYPE-number-v01" component={TypeFrames} durationInFrames={8 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'number' as const}} />
     <Composition id="P7-HALDANE" component={TypeFrames} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} defaultProps={{variant: 'haldane' as const}} />
+    <Composition id="P2A" component={P2A} durationInFrames={P2A_FRAMES} fps={FPS} width={W} height={H} />
   </>
 );

@@ -143,9 +143,9 @@ export const ChartMetr: React.FC = () => {
     </g>
     {s > 1.95 && stage === 0 && <Tag x={xp(gpt4.x) + 18} y={yp(gpt4.v) - 16} t="4 minutes · GPT-4, 2023" size={26} />}
     {s > 4.85 && stage === 1 && <Tag x={xp(LAST.x) - 18} y={yp(LAST.v) + 8} t={`${fmt(LAST.v)} · Apr 2026, last measured`} size={26} anchor="end" />}
-    {f1 > 0.75 && stage === 1 && <Tag x={xp(2025.2)} y={yp(fit(2025.2)) - 30} t={`fitted to 2024–26: doubles every ${DOUBLING_MO.toFixed(1)} months`} size={22} c={INKS[1]} mono anchor="end" />}
+    {f1 > 0.75 && stage === 1 && <Tag x={xp(2025.0)} y={yp(fit(2025.0)) - 60} t={`fitted to 2024–26: doubles every ${DOUBLING_MO.toFixed(1)} months`} size={22} c={INKS[1]} mono anchor="end" />}
     {stage === 2 && <Tag x={xp(LAST.x) - 18} y={yp(LAST.v) - 14} t={`${fmt(LAST.v)} · Apr 2026`} size={22} c={K.mist} anchor="end" />}
-    {s > 7.0 && <Tag x={xp(X_END) - 22} y={yp(fit(X_END)) + 8} t={`about ${fmt(fit(X_END))} by spring 2027, if the trend holds`} size={30} anchor="end" />}
+    {s > 7.0 && <Tag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 8} t={`about ${fmt(fit(X_END))} by spring 2027, if the trend holds`} size={30} anchor="end" />}
     <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success, bars = 95% CI · linear axis',
       `trend fitted to the 2024–26 frontier models (doubling ≈${DOUBLING_MO.toFixed(1)} months); dashed = extrapolation beyond the last measurement`]} />
   </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
@@ -158,7 +158,7 @@ const STAFF_PX = 0.105, BASE = 900, BW = 250;
 const BARS = [{x: 600, staff: 3800, claude: 0.008, date: 'Feb 2026', tE: [-0.15, 0.85], tI: [0.75, 1.0]}, {x: 1120, staff: 5300, claude: 0.26, date: 'Aug 2026', tE: [1.5, 2.25], tI: [2.2, 2.95]}];
 export const ChartShare: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS;
-  const web = useMemo(() => makeWeb(560, BASE - 5600 * STAFF_PX, 860, 5600 * STAFF_PX, 77, 1.6), []);
+  const web = useMemo(() => makeWeb(560, BASE - 5600 * STAFF_PX, 860, 5600 * STAFF_PX, 77, 3.2), []);
   const geo = BARS.map((b) => { const gE = snap((s - b.tE[0]) / (b.tE[1] - b.tE[0])), gI = snap((s - b.tI[0]) / (b.tI[1] - b.tI[0]));
     const hE = b.staff * (1 - b.claude) * STAFF_PX * gE, hI = Math.max(gI > 0 ? 2.5 : 0, b.staff * b.claude * STAFF_PX * gI);
     return {...b, gE, gI, hE, hI, yE: BASE - hE, yI: BASE - hE - hI}; });
@@ -185,9 +185,9 @@ export const ChartShare: React.FC = () => {
       <Tag x={aug.x + BW + 36} y={aug.yI + aug.hI / 2 - 4} t="26%: time on work Claude leads" size={28} />
       <Tag x={aug.x + BW + 36} y={aug.yI + aug.hI / 2 + 26} t="people supervising" size={20} c={K.mist} mono /></g>
     <g opacity={lab(3.4)}><Tag x={aug.x + BW + 36} y={aug.yE + aug.hE / 2 + 8} t="74%: work people lead or share" size={28} /></g>
-    <g opacity={lab(5.05)}><line x1={F.x - 8} x2={F.x - 28} y1={F.yI + 1} y2={F.yI + 1} stroke={K.white} strokeOpacity={0.6} />
-      <Tag x={F.x - 36} y={F.yI + 9} t="under 1%: Claude leads" size={28} anchor="end" />
-      <Tag x={F.x - 36} y={F.yI + 60} t="the rest: people lead or share" size={20} c={K.mist} mono anchor="end" /></g>
+    <g opacity={lab(5.05)}><polyline points={`${F.x - 6},${F.yI + 1} ${F.x - 30},${F.yI + 1} ${F.x - 30},${F.yI + 62}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
+      <Tag x={F.x - 40} y={F.yI + 70} t="under 1%: Claude leads" size={28} anchor="end" />
+      <Tag x={F.x - 40} y={F.yI + 100} t="the rest: people lead or share" size={20} c={K.mist} mono anchor="end" /></g>
     <Caption lines={['Anthropic, Measurements for understanding the pace of AI development, Aug 2026 · staff-time shares',
       'staff: company-wide, ≈3,800 early 2026 (Revelio Labs estimate), ≈5,300 Sep 2026 (S-1) · splits are estimates of time, not research output']} />
   </Svg><Title t="Work led by Claude, inside Anthropic" sub="all staff work time · human work in ember, machine work in ink" /></AbsoluteFill>;
