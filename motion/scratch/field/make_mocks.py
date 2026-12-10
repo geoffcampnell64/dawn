@@ -165,7 +165,7 @@ def m4():
         t = t.resize((max(size[0], round(t.width * k)), max(size[1], round(t.height * k))), Image.LANCZOS).crop((0, 0) + size)
         return grade(t, **g)
     base, top_px, GT_MAX = 900, 300, 80.0; ppg = (base - top_px) / GT_MAX
-    MINING = [('sand, gravel, crushed rock, limestone, clay', 45, ('px_gravel_plant.jpg', (60, 520, 460, 760))), ('metal ores', 10, ('px_gravel_plant.jpg', (700, 560, 1000, 700))), ('coal', 9, ('px_gravel_plant.jpg', (300, 600, 600, 760)))]   # MOCK (UNEP IRP GRO 2024, 2020 split, to verify)
+    MINING = [('sand, gravel, crushed rock, limestone, clay', 45, ('px_gravel_plant.jpg', (100, 240, 500, 390))), ('metal ores', 10, ('px_gravel_plant.jpg', (650, 270, 950, 390))), ('coal', 9, ('px_gravel_plant.jpg', (380, 300, 640, 400)))]   # MOCK (UNEP IRP GRO 2024, 2020 split, to verify)
     ROCK = (20, 60)                                                                                                                      # MOCK band: "tens of billions"
     d = ImageDraw.Draw(im, 'RGBA'); bx, bw = 210, 190
     y = base
