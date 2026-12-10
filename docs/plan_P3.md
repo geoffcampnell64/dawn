@@ -1,27 +1,25 @@
 # Part Three v2: plan (critique of the original P3 rows, 10 Dec)
 
-Nothing is built or bought until Geoff approves. "P#" = pattern in director_notes.md. Routes: **R** real footage/photo · **C** code (alive, Minds inks) · **G** generated still, objects only, from real refs · **PB** paper beat (real page, yellow highlighter, line uncropped).
+"P#" = pattern in director_notes.md. Routes: **R** real footage/photo · **C** code (alive, Minds inks) · **G** generated still, objects only, from real refs · **PB** paper beat (real page, yellow highlighter, line uncropped).
 
 ## 0. Overall
-- **Generated people** (clinic, 3 a.m. parent, school road, rehab patient, rural queue) and **generated "SEM-style" cells**: real CC BY / public-domain equivalents exist for all (P1).
-- **Look F conflict:** MIA1-3, 7, 9, 10 are CG illustrations, which the rubric hard-rejects. Take their light and palette only; MIA8 (real SEM) is the subject model.
-- **Invented or deceptive charts:** malaria dashed line, illustrative region map, Binder "years" on a calendar (P5, P10).
-- **Split ideas** to make continuous: primes → zeros, drug trials, endometriosis (P6).
-- **Gaps:** "buildings clean their air", "cheap pills", HPV vaccination.
+- Generated people and generated "SEM-style" cells: all replaceable with real CC BY / public-domain material (P1).
+- MIA1-3, 7, 9, 10 are CG (rubric hard reject): use their light and palette only; MIA8 (real SEM) is the subject model.
+- Three charts invent data or mislead in form (P5, P10); three split ideas become single shots (P6).
 
 ## 1. Shot by shot
-| Orig | Verdict | Predicted note | Narration → picture · route · motion · continuity |
+| Orig | Verdict | Predicted note | Narration → picture · route · motion |
 |---|---|---|---|
 | 001 | CHANGE | "Why a new Spectral card?" (P8) | "Part Three. The Mind." → the approved heat-vision Earth card. C. |
 | 001a | CHANGE | "Burst yes, HF circles no." (P1) | Burst of real images: NIAID cells, CDC TB, NIST fridge, MRI, zeta plot. |
 | 002 | REPLACE | "Tendrils into numerals?" (P2) | "By 2030 machines do far more thinking work…" → Part One cube callback: the glass ink cube towers over the ivory ones. Blender, slow rise. |
-| 003+004 | MERGE | "One idea, one shot." (P6) | "…how prime numbers are spread… since 1859" → C, continuous: prime ticks recede; the prime staircase draws; real zeta zeros (mpmath) are added one by one so the explicit-formula curve hugs the staircase; crane to the zeros on the critical line, shimmering. Hold. |
-| 005 | CHANGE | "Is that real Lean?" (P10) | "seventeen million lines" → real lines from the released repo (licence check) scroll; counter lands on "million", held 2 s. |
+| 003+004 | MERGE | "One idea, one shot." (P6) | "…how prime numbers are spread… since 1859" → C, continuous: prime ticks recede; the prime staircase draws; real zeta zeros (mpmath) are added one by one so the curve hugs it; crane to the zeros on the critical line. Hold. |
+| 005 | CHANGE | "Is that real Lean?" (P10) | "seventeen million lines" → real lines from the released repo scroll; counter lands on "million", held 2 s. |
 | 006 | REPLACE | "Don't fake a log." | "confirmed it within a day" → PB: the maintainers' confirmation post. |
 | 007 | REPLACE | "Still too static." (P4) | "still working to absorb the mathematics" → the Part One Riemann board (Blackboard.tsx, chalk_math.py). Chalk writes itself stroke by stroke (reveal polylines by length), dust drifts in the light shaft, the shaft slides. |
 | 008 | KEEP, fix | "Build on the words; hold." (P5) | 300 squares: "one percent" → 3 lit; "almost a third" → ~100 light in sequence; "thirty-two of the top hundred" → top row ringed beside the three-decades count. Held, sourced. |
 | 009 | REPLACE | "Researcher-years on a calendar is false." (P5) | "twelve thousand and thirty-five thousand years" → 40-year careers filling rows: 300 → 875 careers, linear zoom-out (if Binder means effort). |
-| 010 | KEEP | "Real lab." (P3) | "robots run experiments around the clock" → R: Berkeley Lab A-Lab / Argonne Polybot footage (licence). Reality brief first. |
+| 010 | KEEP | "Real lab." (P3) | "robots run experiments around the clock" → R: Berkeley Lab A-Lab / Argonne Polybot footage (licence). Reality brief. |
 | 011 | KEEP | "Alive?" (P4) | "designed backwards" → C: property curve first, then a real Materials Project structure (CC BY) assembles; atoms vibrate. |
 | 012 | CHANGE | "Real objects." (P3) | "batteries… magnets… membranes… alloys" → G: four real specimens, one key light; code light sweep lights each on its word. |
 | 013 | CHANGE | "Use the real thing." (P1) | "correct their own errors" → R: NIST/Fermilab dilution-fridge photo (PD), 2.5D + moving light; "2029" Gap Ruler marker. |
@@ -34,11 +32,11 @@ Nothing is built or bought until Geoff approves. "P#" = pattern in director_note
 | 021 | REPLACE | "Fake SEM." (P1) | "single-dose cure" → R: NIAID SEM of infected red cells (CC BY) or CC BY egress video. |
 | 022 | KEEP | "Licence?" | "sort out the males with machine vision" → R: Debug footage with permission, else IAEA sterile-insect footage (CC BY). Caption "Aedes aegypti" (Debug wasn't malaria). Live code boxes. |
 | 023 | REPLACE | "Illustrative map implies facts." (P5) | "one region at a time" → C: countries certified malaria-free light in order (Egypt, Cabo Verde 2024; Georgia, Suriname 2025; WHO list). |
-| 024 | REPLACE | "Generated children." (P1) | "children reaching school age" → R: children walking to school, morning, wide (Pixabay AI-filtered, FCDO Flickr CC BY). |
+| 024 | REPLACE | "Generated children." (P1) | "children reaching school age" → R: children walking to school, morning, wide (Pixabay, FCDO CC BY). |
 | 025 | REPLACE | "Fake SEM." (P1) | "Tuberculosis follows" → R: CDC PHIL M. tuberculosis SEM (PD) or CC BY timelapse. |
 | 026 | REPLACE | "Real clinic." (P1, P2) | "eleven million health workers" → R: DVIDS/USAID PD footage of a crowded clinic; nurses and community health workers. |
 | 027-028 | KEEP | "Never still." (P4, P8) | "team of world-class specialists" → Minds join; "read the whole medical literature" → real PubMed titles stream. |
-| 029 | REPLACE | "A generated mother is the worst one." (P1) | "three in the morning… fever" → R: real parent and feverish child at night (Pexels/Pixabay, no clichés, AI-filtered). Fallback G: bedside, thermometer at 39.4 °C, lit phone; screen in code answering in Swahili, Hindi, Spanish. |
+| 029 | REPLACE | "A generated mother is the worst one." (P1) | "three in the morning… fever" → R: real parent and feverish child at night (Pexels/Pixabay, AI-filtered). Fallback G: bedside, thermometer at 39.4 °C, lit phone; screen in code answering in Swahili, Hindi, Spanish. |
 | 030-031 | KEEP | "Label it." | Wearable trace and outbreak map, "illustrative", alive. |
 | new | ADD | "Nothing on the air line." (P2) | "buildings clean their air" → R: far-UVC/HEPA install (Commons) + light sweep. |
 | 032+033 | MERGE | "One shot." (P6) | "seven to ten years" band builds; dates run along it, struck on "told the pain is normal"; "months" bar (forecast) holds. |
@@ -74,16 +72,7 @@ Nothing is built or bought until Geoff approves. "P#" = pattern in director_note
 | Eye trials 2026 | Life Biosciences ER-100 registration | verify |
 
 ## 3. Top 10 predicted objections
-1. Every generated person (P1).
-2. Generated micrographs (P1, P3).
-3. Binder calendar timeline (P5).
-4. Malaria dashed line and region map unsourced (P10).
-5. Primes and zeros split (P6).
-6. Blackboard dead unless chalk writes (P4).
-7. A new Part card style (P8).
-8. CG MIA look; real microscopy only.
-9. 37M timing; "11 million" is a projection (P10).
-10. Words instead of pictures for the firsts (P2).
+1. Generated people (P1). 2. Generated micrographs (P1, P3). 3. Binder calendar (P5). 4. Unsourced malaria forecast and map (P10). 5. Primes/zeros split (P6). 6. Dead blackboard (P4). 7. New Part card style (P8). 8. CG MIA look. 9. 37M timing; "11 million" is a projection (P10). 10. Words, not pictures, for the firsts (P2).
 
 ## 4. Paid generations
 | Shot | Item | Cost |
