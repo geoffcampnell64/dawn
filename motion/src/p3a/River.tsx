@@ -10,6 +10,9 @@
 // name, one of six open threads); 1992-2025 vs May-Nov 2026 as spans on the same linear axis; then researcher-years as
 // constant-area rectangles hanging from the axis (team size x years; 1 dot = 10 researcher-years; 12,000 then 35,000).
 // Colour: true black; ember = human work, mint ink = machine (named solves all involve AI), steel = solver not named.
+// v04 (review 3, docs/river_v4.md): type for a 1080p laptop viewer. Every label on screen is >= 28 px (key figures 48-72 px)
+// except the 18 px source line; anything not spoken and not needed to read the picture was cut (the 54-name label column,
+// band counts, ζ statement, legends, the iso-effort curves, the axis ticks of the chart); method notes moved to the source line.
 import React, {useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';
@@ -27,6 +30,11 @@ const rp = (t: number, a: number, b: number) => sm((t - a) / (b - a));
 const snap = (t: number, a: number) => { const u = cl((t - a) / (4 / FPS)); return 1 - Math.pow(1 - u, 3); };  // 4-frame snap
 const hash = (n: number) => { let h = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 const fmt = (n: number) => Math.round(n).toLocaleString('en-GB');
+// type scale (screen px at 1920 x 1080): nothing a viewer must read is under 28 px; the source line is the only small text
+const TY = {src: 18, label: 28, body: 32, title: 32, key: 48, hero: 72};
+// L65 re-record slot (script v2: "...confirmed it within a day. Five days later, another team rewrote it in seventy-six thousand
+// lines."). Set to the L65 word time of "Five" once the new take is in vo/P3/L65.words.json (and re-sync the A + s times after it).
+export const L65_76K: number | null = null;
 const rgba = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${cl(a).toFixed(3)})`;
 
 // ---- world layout (zoom 1 = this 1920 x 1080 layout)
@@ -187,8 +195,9 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     ctx.fillStyle = rgba(EMBER, 0.09 * span); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.fillStyle = rgba(EMBER, 0.6 * span); ctx.fillRect(x0, y0, 1, y1 - y0); ctx.fillRect(x1 - 1, y0, 1, y1 - y0);
     ctx.fillStyle = rgba(MINT, 0.5 * span); ctx.fillRect(SX(XF), y0, Math.max(2, SX(XR) - SX(XF)), y1 - y0);
-    text(ctx, '1992–2025 · 34 years: fewer than 32', x1 - 8, y0 - 12, 21, EMBER, span, {align: 'right'});
-    text(ctx, 'May–Nov 2026: 32', SX(XR) + 10, y0 - 12, 21, MINT, span, {w: 600});
+    text(ctx, 'previous three decades:', x1 - 10, y0 - 54, TY.body, EMBER, span, {align: 'right'});
+    text(ctx, 'fewer than 32', x1 - 10, y0 - 14, TY.body, EMBER, span, {align: 'right', w: 600});
+    text(ctx, 'since May: 32', SX(XR) + 12, y0 - 14, TY.body, MINT, span, {w: 600});
   }
 
   // ---- lower channel (origins not published): fades in from the haze
@@ -239,7 +248,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
       const y = 40 + ((flow * 2.2 + k * 17) % 668);
       ctx.fillStyle = rgba(MINT, fallsOn * 0.9); ctx.fillRect(SX(XF) - 1.5, SY(y), 3, 5 * wl);
     }
-    text(ctx, 'since May 2026', SX(XF) - 8, SY(AXY) - 6, 16, MINT, fallsOn, {mono: true, align: 'right'});
+    text(ctx, 'since May 2026', SX(XF) - 10, Math.min(SY(AXY), 1004) - 12, TY.label, MINT, fallsOn, {align: 'right'});   // above the pinned axis
   }
   // drops: each solved thread snaps over the falls in ink (named) or steel (not named)
   ALL.forEach((th) => {
@@ -256,39 +265,10 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     ctx.beginPath(); ctx.moveTo(SX(XR), SY(th.end[1])); ctx.lineTo(SX(XR + 26 * runOn), SY(th.end[1])); ctx.stroke(); ctx.setLineDash([]);
   });
 
-  // ---- right-hand labels (world-anchored)
+  // ---- right-hand label: only the hero thread is named (the river of 300 reads as a picture, not a list)
   if (labels > 0) {
-    RIVER.forEach((th) => {
-      const fell = th.solved && t >= th.fallAt, x = SX(XR + 34), y = SY(th.end[1]) + ls * 0.33, o = labels * dimOf(th.rank);
-      if (y < -30 || y > 1110) return;
-      ctx.font = font(th.rank <= 10 ? 600 : 400, ls); ctx.textAlign = 'left';
-      ctx.fillStyle = rgba(fell ? MINT : PAPER, o * (fell ? 1 : 0.85)); ctx.fillText(th.name, x, y);
-      const w = ctx.measureText(th.name + ' ').width;
-      text(ctx, `${th.year}${!th.solved && runOn > 0 ? ' · open' : ''}`, x + w, y, ls * 0.78, STEEL, o, {mono: true});
-    });
-    const ring = rp(t, PLUS1_AT, PLUS1_AT + 0.3) * (1 - 0.6 * rp(t, B + 21, B + 22));
-    OPEN_TOP.forEach((th) => {                                             // one of these six fell; Binder does not say which
-      if (ring <= 0) return;
-      const r = (3.2 + 0.8 * Math.sin(t * 3 + th.rank)) * wl;
-      ctx.strokeStyle = rgba(STEEL_L, ring); ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.arc(SX(XR + 34) - 10 - ls * 0.15, SY(th.end[1]), r, 0, 6.283); ctx.stroke();
-    });
-    // lower channel: counts, never seats
-    const lsz = Math.min(12 * z, 19);
-    BANDS.forEach((b, bi) => {
-      const [y0, y1] = BAND_Y[bi], items = LOW.filter((r) => r.band === bi), fell = items.filter((r) => r.solved && t >= r.fallAt).length;
-      const y = SY((y0 + y1) / 2) + lsz * 0.35, o = labels * lowOn * (bi === 3 ? 1 - 0.72 * top100 : 1);
-      const lab = `${b.label}: ${items.length}`;
-      text(ctx, lab, SX(XR + 34), y, lsz, b.named ? MINT : STEEL_L, o * 0.9);
-      ctx.font = font(400, lsz); const lw = ctx.measureText(lab + '  ').width;
-      if (fallsOn > 0) text(ctx, `· ${fell} fell`, SX(XR + 34) + lw, y, lsz * 0.9, b.named ? MINT : STEEL_L, o * fallsOn, {mono: true});
-    });
-    const names = LOW.filter((r) => r.band === 0).sort((a, b) => a.rank - b.rank), nsz = Math.min(10.5 * z, 17);
-    names.forEach((th, k) => {
-      const fell = t >= th.fallAt, x = SX(1660 + (k % 2) * 128), y = SY(BAND_Y[0][0] + 16 + Math.floor(k / 2) * 12.2) + nsz * 0.35;
-      text(ctx, th.name, x, y, nsz, fell ? MINT : STEEL_L, labels * lowOn * dimOf(th.rank) * (fell ? 0.95 : 0.5));
-    });
-    text(ctx, 'origins not published →', SX(X(1880)), SY(640) + 5, Math.min(14 * z, 20), STEEL, lowOn * labels, {align: 'right'});
+    const fell = t >= RH.fallAt, y = SY(RH.end[1]);
+    if (y > -30 && y < 1110) text(ctx, 'Riemann hypothesis', SX(XR + 34), y + TY.label * 0.33, TY.label, fell ? MINT : PAPER, labels, {w: 600});
   }
 
   // ---- the opening: spring labels, the statement, the primes, 1859
@@ -297,8 +277,8 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     const [x, y] = th.pts[0], o = on * close;
     if (o <= 0) return;
     ctx.strokeStyle = rgba(PAPER, o * 0.5); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(SX(x), SY(y) + 6); ctx.lineTo(SX(x), SY(y) + 30); ctx.stroke();
-    text(ctx, s, SX(x) - 2, SY(y) + 58, 30, PAPER, o, {w: 500});
-    if (sub) text(ctx, sub, SX(x) - 2, SY(y) + 98, 30, PAPER, o * subOn, {mono: true});
+    text(ctx, s, SX(x) - 2, SY(y) + 62, TY.body, PAPER, o, {w: 500});
+    if (sub) text(ctx, sub, SX(x) - 2, SY(y) + 102, TY.body, PAPER, o * subOn, {mono: true});
   };
   const mathOn = rp(t, A + 9.2, A + 9.9);
   spring(RIVER[0], 'Goldbach', mathOn, '1742', 1);
@@ -306,9 +286,6 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   spring(RH, 'Riemann hypothesis', rp(t, A + 18.4, A + 18.9) * (1 - rp(t, A + 27.4, A + 28)), 'posed 1859', rp(t, A + 25.8, A + 26.3));
   {
     const o = close * (1 - rp(t, A + 27.3, A + 27.9));
-    const stmt = 'every non-trivial zero of ζ(s) has real part ½';
-    const n = Math.floor(stmt.length * cl((t - (A + 18.7)) / 2.2));
-    if (n > 0) text(ctx, stmt.slice(0, n), SX(X(1866)), SY(yRH(1866)) + 84, 24, PAPER, o * 0.9, {mono: true});
     // the number line along the thread: integers tick, primes stand up and are numbered
     const pr = cl((t - (A + 22.64)) / 1.4), x0 = X(1866.2), step = 26 / 8.4;
     for (let n2 = 1; n2 <= 60; n2++) {
@@ -316,7 +293,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
       const wx = x0 + (n2 - 1) * step, sx = SX(wx), sy = SY(yRH(T0 + ((wx - XL) * (TE - T0)) / (XR - XL)));
       const p = PRIMES.has(n2);
       ctx.fillStyle = rgba(PAPER, o * show * (p ? 1 : 0.45)); ctx.fillRect(sx - 0.75, sy + 3, 1.5, p ? 13 : 5);
-      if (p) text(ctx, String(n2), sx, sy + 34, 15, PAPER, o * show, {mono: true, align: 'center'});
+      if (p) text(ctx, String(n2), sx, sy + 40, 24, PAPER, o * show, {mono: true, align: 'center'});
     }
   }
 
@@ -340,132 +317,115 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     if (reader > 0) {                                                      // Alpöge, still reading
       const ry = oy + Math.min(H, 20 + reader * 24) * s;
       ctx.fillStyle = rgba(EMBER, wf); ctx.beginPath(); ctx.arc(ox - 8 * s, ry, 4.5 * s, 0, 6.283); ctx.fill();
-      text(ctx, 'Alpöge, reading', ox - 18 * s, ry + 5 * s, 17 * s, EMBER, wf * rp(t, A + 36.9, A + 37.4), {mono: true, align: 'right'});
+      const ro = wf * rp(t, A + 36.9, A + 37.4), rs = 'Alpöge, still reading';      // on a black plate: it sits over the river's threads
+      if (ro > 0) { ctx.font = font(400, TY.label * s); const rw = ctx.measureText(rs).width;
+        ctx.fillStyle = `rgba(0,0,0,${(0.85 * ro).toFixed(3)})`; ctx.fillRect(ox - 26 * s - rw, ry - 24 * s, rw + 14 * s, 42 * s); }
+      text(ctx, rs, ox - 18 * s, ry + 9 * s, TY.label * s, EMBER, ro, {align: 'right'});
     }
-    text(ctx, '17,000,000', ox, oy - 54 * s, 46 * s, MINT, wf * snap(t, A + 29.12), {w: 600});
-    text(ctx, 'lines of code a computer can check', ox, oy - 20 * s, 22 * s, PAPER, wf * rp(t, A + 29.52, A + 30.0));
-    text(ctx, '17 strands × 1,000,000 lines', ox, oy + (H + 30) * s, 17 * s, STEEL_L, wf * rp(t, A + 29.6, A + 30.2), {mono: true});
-    const ok = snap(t, A + 35.76) * wf, rx = ox + (17 * 30 + 40) * s;
-    text(ctx, '✓ accepted by Lean’s kernel', rx, oy + 250 * s, 30 * s, MINT, ok, {w: 600});
-    text(ctx, 'within a day', rx, oy + 292 * s, 30 * s, PAPER, ok);
-    text(ctx, 'Lean FRO · Mathlib Initiative', rx, oy + 330 * s, 17 * s, STEEL_L, ok, {mono: true});
+    text(ctx, '17,000,000', ox, oy - 62 * s, TY.hero * s, MINT, wf * snap(t, A + 29.12), {w: 600});
+    text(ctx, 'lines of code a computer can check', ox, oy - 18 * s, TY.body * s, PAPER, wf * rp(t, A + 29.52, A + 30.0));
+    const ok = snap(t, A + 35.76) * wf, rx = ox + (17 * 30 + 44) * s;
+    text(ctx, '✓ confirmed within a day', rx, oy + 250 * s, TY.key * s, MINT, ok, {w: 600});
+    text(ctx, 'by the Lean and Mathlib teams', rx, oy + 296 * s, TY.label * s, PAPER, ok);
+    if (L65_76K !== null) {                                                // the re-record's beat: the same proof in 76,000 lines
+      const k76 = snap(t, A + L65_76K) * wf, hh = H * 0.076;                // one strand = 1,000,000 lines = H px, so 76,000 = 7.6% of one
+      ctx.fillStyle = rgba(MINT, k76); ctx.fillRect(rx, oy + (420 - hh) * s, 26 * s, hh * s);
+      text(ctx, '5 days later: 76,000 lines', rx + 44 * s, oy + 414 * s, TY.key * s, MINT, k76, {w: 600});
+      text(ctx, 'another team’s rewrite', rx + 44 * s, oy + 456 * s, TY.label * s, PAPER, k76 * rp(t, A + L65_76K + 0.6, A + L65_76K + 1.1));
+    }
   }
 
-  // ---- researcher-years: constant-area rectangles hanging from the axis (team size down, years back from today)
+  // ---- researcher-years: ONE rectangle hanging from the axis: 100 mathematicians full time (height) x years back from today
+  // (width); area = researcher-years, 1 dot = 10. It grows on "twelve thousand" (120 years) and stretches on "thirty-five
+  // thousand" (350 years). v04 cut the 1,000 -> 100 -> 400 team morph, the iso-effort curves, the tick numbers and the hairline.
   const ry = rp(t, B + 19.9, B + 20.8);
   if (ry > 0) {
-    const grow = rp(t, B + 23.68, B + 24.3), E = 12000 + 23000 * rp(t, B + 25.08, B + 26.0);
-    const lnN = Math.log(1000) + (Math.log(100) - Math.log(1000)) * rp(t, B + 24.3, B + 25.0) + (Math.log(400) - Math.log(100)) * rp(t, B + 26.3, RIVER_END - 0.2);
-    const N = Math.exp(lnN), yrs = E / N, k = (XR - XL) / (TE - T0);
-    const PX = (n: number) => SY(CH0) + n * PPL * z, YX = (back: number) => SX(XR - back * k);
-    // axes
-    ctx.fillStyle = rgba(STEEL, ry * 0.8); ctx.fillRect(SX(XR) + 8, SY(CH0), 1, 1000 * PPL * z);
-    [0, 250, 500, 750, 1000].forEach((n) => {
-      ctx.fillStyle = rgba('#FFFFFF', ry * 0.07); ctx.fillRect(SX(XL), PX(n), SX(XR) - SX(XL), 1);
-      text(ctx, fmt(n), SX(XR) + 16, PX(n) + 5, 14, STEEL_L, ry, {mono: true});
-    });
-    text(ctx, 'mathematicians working full time ↓', SX(XR) + 70, PX(1000) + 5, 14, STEEL_L, ry, {mono: true});
-    // iso-effort curves: 12,000 solid, 35,000 dashed
-    const curve = (EE: number, nTo: number, o: number, dash: boolean) => {
-      if (o <= 0) return;
-      ctx.strokeStyle = rgba(EMBER, o); ctx.lineWidth = 1.6; ctx.setLineDash(dash ? [6, 5] : []);
-      ctx.beginPath(); let first = true;
-      for (let lnn = Math.log(1000); lnn >= Math.log(nTo) - 1e-6; lnn -= 0.01) {
-        const n = Math.exp(lnn), x = YX(EE / n); if (x < SX(XL) - 2) break;
-        if (first) { ctx.moveTo(x, PX(n)); first = false; } else ctx.lineTo(x, PX(n));
-      }
-      ctx.stroke(); ctx.setLineDash([]);
-    };
-    curve(12000, t > B + 25.1 ? 30 : Math.max(N, 30), ry * grow * 0.9, false);
-    curve(35000, 30, ry * rp(t, B + 25.9, B + 26.4) * 0.9, true);
-    // the rectangle and its dots (1 dot = 10 researcher-years)
-    const w = yrs * grow, x0 = YX(w), x1 = SX(XR), y0 = PX(0), y1 = PX(N);
+    const grow = rp(t, B + 23.68, B + 24.4), E = 12000 + 23000 * rp(t, B + 25.08, B + 26.0), N = 100;
+    const k = (XR - XL) / (TE - T0), PPL2 = 0.9;                          // 100 people = 90 world px tall
+    const PX = (n: number) => SY(CH0 + 24) + n * PPL2 * z, YX = (back: number) => SX(XR - back * k);
+    const w = (E / N) * grow, x0 = YX(w), x1 = SX(XR), y0 = PX(0), y1 = PX(N);
     if (grow > 0) {
       ctx.fillStyle = rgba(EMBER, 0.1 * ry); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
-      ctx.strokeStyle = rgba(EMBER, ry); ctx.lineWidth = 1.4; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      ctx.strokeStyle = rgba(EMBER, ry); ctx.lineWidth = 1.6; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
       const shown = E * grow;
       DOTS.forEach((d) => {
         if (d.a >= shown) return;
-        const x = YX(d.a / N), y = y0 + d.v * (y1 - y0), tw = 0.55 + 0.45 * Math.sin(t * 2.1 + d.ph);
-        ctx.fillStyle = rgba(EMBER, ry * tw * (d.a < 12000 ? 1 : 0.8)); ctx.fillRect(x - 0.9, y - 0.9, 1.8, 1.8);
+        const x = YX(d.a / N), y = y0 + 3 + d.v * (y1 - y0 - 6), tw = 0.55 + 0.45 * Math.sin(t * 2.1 + d.ph);
+        ctx.fillStyle = rgba(EMBER, ry * tw * (d.a < 12000 ? 1 : 0.8)); ctx.fillRect(x - 1, y - 1, 2, 2);
       });
-      const nR = N >= 300 ? Math.round(N / 50) * 50 : Math.round(N / 10) * 10, yR = Math.round(E / nR);
-      const lx = Math.max(x0, SX(XL) + 4), lab = `${fmt(nR)} mathematicians × ${fmt(yR)} years: start in ${Math.round(2026 - yR)}`;
-      const tx = Math.min(lx, x1 - 470);
-      text(ctx, lab, tx, y1 + 24, 18, EMBER, ry * grow, {mono: true});
-      text(ctx, '1 dot = 10 researcher-years · if the work split evenly (it would not)', tx, y1 + 46, 14, STEEL_L, ry * grow, {mono: true});
-    }
-    // one person alone: a hairline one mathematician tall, running off the chart to the left
-    const alone = rp(t, B + 26.4, B + 27.2);
-    if (alone > 0) {
-      ctx.fillStyle = rgba(EMBER, alone); ctx.fillRect(SX(XR) - (SX(XR) - (SX(XL) - 120)) * alone, PX(0) - 1, (SX(XR) - (SX(XL) - 120)) * alone, 1.5);
-      text(ctx, '← 1 mathematician alone (the hairline at the top): 12,000 to 35,000 years', SX(XL), PX(0) + 150, 16, EMBER, alone, {mono: true});
+      const lab = t < B + 26.0 ? '100 mathematicians, full time: 120 years' : '100 mathematicians, full time: 120 to 350 years';
+      ctx.font = font(400, TY.body); const lw = ctx.measureText(lab).width;
+      text(ctx, lab, Math.min(Math.max(x0, SX(XL)), x1 - lw), y1 + 42, TY.body, EMBER, ry * grow);
     }
   }
 
   // ---- time axis: sticks to the bottom of the frame when the river is close
   {
-    const pxYr = z * (XR - XL) / (TE - T0), stepY = [1, 5, 10, 25, 50].find((s) => s * pxYr >= 110) ?? 50;
+    const pxYr = z * (XR - XL) / (TE - T0), stepY = [1, 5, 10, 25, 50, 100].find((s) => s * pxYr >= 190) ?? 100;
     const ay = Math.min(SY(AXY), 1004), o = Math.max(rp(t, A + 9.2, A + 10), rp(t, B + 2.2, B + 3));
     ctx.fillStyle = rgba('#FFFFFF', 0.12 * o); ctx.fillRect(0, ay, 1920, 1);
     const tStart = Math.max(1650, Math.ceil((T0 + (cx - 960 / z - XL) / ((XR - XL) / (TE - T0))) / stepY) * stepY);
     for (let y = tStart; y <= 2020; y += stepY) {
       const x = SX(X(y)); if (x > 1920) break;
       ctx.fillStyle = rgba('#FFFFFF', 0.18 * o); ctx.fillRect(x, ay - 4, 1, 8);
-      text(ctx, String(y), x, ay + 22, 15, STEEL, o, {mono: true, align: 'center'});
+      text(ctx, String(y), x, ay + 34, TY.label, STEEL_L, o * 0.9, {mono: true, align: 'center'});
     }
   }
 
-  // ---- the frame's own captions (screen space, top left)
-  const hd = (s: string, o: number) => text(ctx, s, 80, 70, 17, STEEL_L, o, {mono: true});
-  hd('OPEN PROBLEMS IN MATHEMATICS · each line starts in the year its problem was posed', rp(t, A + 9.2, A + 10) * (1 - rp(t, B - 0.6, B)));
+  // ---- the frame's own captions (screen space, top left): a title line, then the spoken figure, then one supporting line
+  const title = (s: string, o: number) => text(ctx, s, 80, 84, TY.title, STEEL_L, o, {w: 500});
+  {
+    const o = rp(t, A + 9.2, A + 10) * (1 - rp(t, A + 14.2, A + 14.6));
+    title('Open problems in mathematics', o);
+    text(ctx, 'each line starts in the year its problem was posed', 80, 128, TY.label, STEEL_L, o * 0.85);
+  }
   {
     const o = rp(t, A + 14.56, A + 15.1) * (1 - rp(t, B - 0.6, B));
-    text(ctx, 'Levent Alpöge (Anthropic), with Claude', 80, 116, 32, PAPER, o, {w: 500});
-    text(ctx, 'released 20 Nov 2026 · Lean archive audit: arXiv 2611.37492', 80, 150, 17, STEEL_L, o * rp(t, A + 15.84, A + 16.4), {mono: true});
+    text(ctx, 'Levent Alpöge (Anthropic), with Claude', 80, 84, 40, PAPER, o, {w: 500});
+    text(ctx, 'Riemann hypothesis · proof released Nov 2026', 80, 128, TY.label, STEEL_L, o * rp(t, A + 18.4, A + 18.9));
   }
   const binder = rp(t, B + 1.2, B + 1.8) * (1 - rp(t, B + 19.6, B + 20.2));
-  hd('DAMON BINDER · the 300 most-studied open problems in mathematics', binder);
+  title('Damon Binder: the 300 most-studied open problems', binder);
   if (binder > 0) {
     const counting = rp(t, T_FALL0 - 0.3, T_FALL0);
     const n = ORDER.filter((_, k) => t >= fallTime[k]).length;
     const big = counting > 0 ? String(n) : '300', sub = counting > 0 ? 'of 300 have fallen since May 2026' : 'problems';
     const bo = binder * rp(t, B + 2.24, B + 2.6);
-    text(ctx, big, 80, 150, 64, counting > 0 ? MINT : PAPER, bo, {w: 600});
-    ctx.font = font(600, 64); const bw = ctx.measureText(big).width;
-    text(ctx, sub, 80 + bw + 16, 150, 24, STEEL_L, bo);
+    text(ctx, big, 80, 186, TY.hero, counting > 0 ? MINT : PAPER, bo, {w: 600});
+    ctx.font = font(600, TY.hero); const bw = ctx.measureText(big).width;
+    text(ctx, sub, 80 + bw + 18, 186, TY.body, STEEL_L, bo);
     // the strip: 300 hairlines, one per problem (a count, not seats); 3 ember = a normal year
     const normal = rp(t, B + 7.36, B + 7.8) * (1 - rp(t, T_FALL0 - 0.4, T_FALL0));
     for (let k = 0; k < 300; k++) {
       const o = ORDER[k], lit = k < n && counting > 0;
       const col = lit ? (o === 'plus1' ? STEEL_L : (o as Th).named ? MINT : STEEL_L) : k < 3 && normal > 0 ? EMBER : '#FFFFFF';
       const a = lit ? 1 : k < 3 && normal > 0 ? normal : 0.16;
-      ctx.fillStyle = rgba(col, bo * a); ctx.fillRect(80 + k * 2.2, 172, 1.2, lit || (k < 3 && normal > 0) ? 26 : 18);
+      ctx.fillStyle = rgba(col, bo * a); ctx.fillRect(80 + k * 2.2, 212, 1.2, lit || (k < 3 && normal > 0) ? 30 : 22);
     }
     const third = rp(t, B + 11.96, B + 12.4);
-    ctx.fillStyle = rgba(PAPER, bo * third); ctx.fillRect(80 + 100 * 2.2 - 1, 166, 1.5, 38);
-    text(ctx, '⅓', 80 + 100 * 2.2 + 6, 166, 16, PAPER, bo * third, {mono: true});
-    text(ctx, 'a normal year: about 3 (1%)', 80, 232, 24, EMBER, bo * normal);
-    const after = rp(t, B + 12.76, B + 13.2);
-    text(ctx, '88 by AI or with it · 7 by people alone', 80, 232, 22, PAPER, bo * after);
-    text(ctx, 'shown in rank order (the data has no dates)', 80, 258, 14, STEEL, bo * after, {mono: true});
-    text(ctx, 'ink: named, AI involved · steel: solver not named', 80, 276, 14, STEEL, bo * after, {mono: true});
+    ctx.fillStyle = rgba(PAPER, bo * third); ctx.fillRect(80 + 100 * 2.2 - 1, 204, 2, 46);
+    text(ctx, 'almost a third', 80 + 100 * 2.2 - 6, 280, TY.label, PAPER, bo * third);
+    text(ctx, 'a normal year: about 1%', 80, 290, TY.body, EMBER, bo * normal);
     const top = rp(t, B + 14.24, B + 14.7);
-    text(ctx, '32 of the top 100', 80, 316, 30, MINT, bo * top, {w: 600});
-    text(ctx, `31 shown + 1 top-ten solve Binder does not name: one of the six ◦`, 80, 342, 16, STEEL_L, bo * top * rp(t, B + 15.1, B + 15.6), {mono: true});
+    text(ctx, '32 of the top 100', 80, 340, TY.key, MINT, bo * top, {w: 600});
   }
   const est = rp(t, B + 19.92, B + 20.6);
-  hd("BINDER'S ESTIMATE · the human work these solves would have taken", est);
+  title('Binder’s estimate of the human work', est);
   if (est > 0) {
-    text(ctx, '12,000', 80, 150, 64, EMBER, snap(t, B + 24.16), {w: 600});
-    text(ctx, '– 35,000', 300, 150, 64, EMBER, snap(t, B + 25.92), {w: 600});
-    text(ctx, 'researcher-years', 80, 190, 26, PAPER, rp(t, B + 26.4, B + 26.9));
-    text(ctx, 'straight-line fit · logarithmic fit · for the 88 solved by AI or with it', 80, 220, 15, STEEL, rp(t, B + 26.4, B + 26.9), {mono: true});
+    text(ctx, '12,000', 80, 186, TY.hero, EMBER, snap(t, B + 24.16), {w: 600});
+    ctx.font = font(600, TY.hero); const w12 = ctx.measureText('12,000 ').width;
+    text(ctx, 'to 35,000', 80 + w12, 186, TY.hero, EMBER, snap(t, B + 25.92), {w: 600});
+    text(ctx, 'researcher-years', 80, 236, 40, PAPER, rp(t, B + 26.4, B + 26.9));
   }
-  // source line
-  const src1 = rp(t, A + 14.56, A + 15.1) * (1 - rp(t, B - 0.6, B)), src2 = rp(t, B + 1.2, B + 1.8);
-  text(ctx, 'Proof: L. Alpöge, Nov 2026 (via Binder’s link) · arXiv 2611.37492', 80, 1058, 15, STEEL, src1 * 0.9, {mono: true});
-  text(ctx, 'Source: Damon Binder, "Quantifying the mathocalypse", LessWrong, 2 Dec 2026 · years posed: data/binder_problems.csv', 80, 1058, 15, STEEL, src2 * 0.9, {mono: true});
+  // source line (the only small text): sources plus the method notes the frame no longer carries
+  const src1 = rp(t, A + 14.56, A + 15.1) * (1 - rp(t, B - 0.6, B));
+  const srcB = (a: number, b: number) => rp(t, a, a + 0.4) * (1 - rp(t, b, b + 0.4));
+  const sl = (s: string, o: number) => text(ctx, s, 80, 1058, TY.src, STEEL, o * 0.9, {mono: true});
+  sl('Proof: L. Alpöge, Nov 2026 · Lean archive audit: arXiv 2611.37492', src1);
+  sl('Source: Damon Binder, "Quantifying the mathocalypse", LessWrong, 2 Dec 2026 · years posed: data/binder_problems.csv', srcB(B + 1.2, T_FALL0 - 0.4));
+  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · mint: AI involved · grey: solver not named', srcB(T_FALL0 - 0.4, B + 14.0));
+  sl('Binder, 2 Dec 2026 · 32 = 31 named here + 1 top-ten solve Binder does not name · ranks over 100 dimmed', srcB(B + 14.0, B + 19.6));
+  sl('Binder\'s straight-line and logarithmic fits, for the 88 problems solved by AI or with it · 1 dot = 10 researcher-years', rp(t, B + 20.0, B + 20.6));
 
   // one hard key from the upper left: a brightness falloff (no blur, no glow)
   const kg = ctx.createRadialGradient(150, 0, 0, 150, 0, 2400);

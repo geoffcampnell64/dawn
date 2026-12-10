@@ -53,8 +53,8 @@ export const OptA: React.FC = () => {
   const mR = useMemo(() => buildMind(2027, 420, 800, 120, true), []), mS = useMemo(() => buildMind(2029, 900, 1600, 120, true), []);
   const PL = 200, PR = 1720, Y0 = 860;
   const drop = smooth(lin(T, q.cL21, q.cL21 + 1.4)), zk = smooth(lin(T, q.cL21, q.cL21 + 3.25));
-  const TY = 600 + (Y0 - 600) * drop, x1 = 2031.5 + 9 * zk;
-  const xp = (x: number) => PL + ((x - 2026.5) / (x1 - 2026.5)) * (PR - PL);
+  const TY = 600 + (Y0 - 600) * drop, x1 = 2031.0 + 9.5 * zk;
+  const xp = (x: number) => PL + ((x - 2026.6) / (x1 - 2026.6)) * (PR - PL);
   const pen = T < q.cL21 ? 2027 : 2027 + 13 * smooth(lin(T, q.cL21 + 0.6, q.c2040 + 0.1));
   const yMax = Math.max(6, val(Math.min(pen, 2040.75)) / 0.62) * (T > q.c4k ? 1 : 1), PH = Y0 - 230;
   const yp = (v: number) => Y0 - (v / yMax) * PH;
@@ -67,8 +67,8 @@ export const OptA: React.FC = () => {
     // the climb: a lime dotted hop under the line, 2027 -> 2028-29 (illustrative, shown earlier)
     if (climb > 0 && zk < 1) {
       ctx.globalAlpha = 1 - zk; ctx.strokeStyle = LIME; ctx.lineWidth = 3; ctx.setLineDash(DASHL); ctx.beginPath();
-      const ax = xp(2027), bx = xp(2029), n = 60;
-      for (let i = 0; i <= n * climb; i++) { const s = i / n, x = ax + (bx - ax) * s, y = TY + 16 + 110 * Math.sin(Math.PI * s); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      const ax = xp(2027), bx = xp(2029.5);                 // the climb lies ON the timeline: 2027 -> the typical run's superintelligence
+      ctx.lineWidth = 4; ctx.moveTo(ax, TY); ctx.lineTo(ax + (bx - ax) * climb, TY);
       ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     }
     // the runs (L21): white hairlines from 2027 to 2040
@@ -123,16 +123,16 @@ export const OptA: React.FC = () => {
       </g>}
       {a28 > 0 && bigA > 0 && <text x={mid} y={TY - 70} opacity={bigA} fill={K.white} fontSize={dS} textAnchor="middle" fontFamily={F_NARRATOR} fontWeight={300} style={{fontStretch: '125%'}}>
         <tspan opacity={a28}>2028</tspan><tspan opacity={a29}>–29</tspan></text>}
-      {climb > 0.2 && zk < 0.9 && <Tag x={(xp(2027) + xp(2029)) / 2} y={TY + 168} t="the climb · same chips, better software (shown earlier) · illustrative" size={19} c={LIME} mono anchor="middle" o={1 - zk} />}
+      {climb > 0.2 && zk < 0.9 && <Tag x={xp(2027)} y={TY + 74} t="the climb (shown earlier): same chips, better software · illustrative" size={19} c={LIME} mono o={1 - zk} />}
       {/* the slip */}
       {gA > 0.01 && <g opacity={gA}>
         <g stroke={MIST} strokeDasharray="6 6" strokeWidth={1.5}>
           <line x1={xp(2027 + 2 * slide)} x2={xp(2027 + 2 * slide)} y1={TY - 40} y2={TY} />
           <line x1={xp(2028 + 2 * slide)} x2={xp(2030 + 2 * slide)} y1={TY - 46} y2={TY - 46} />
         </g>
-        <Tag x={xp(2029)} y={TY + 100} t="2029" size={34} c={MIST} mono anchor="middle" />
-        <Tag x={xp(2031)} y={TY + 100} t="2030–31" size={34} c={MIST} mono anchor="middle" />
-        <Tag x={xp(2030)} y={TY + 140} t="if the dates slip: the same story, two years later" size={20} c={MIST} mono anchor="middle" />
+        <Tag x={xp(2029)} y={TY + 140} t="2029" size={34} c={MIST} mono anchor="middle" />
+        <Tag x={xp(2031)} y={TY + 140} t="2030–31" size={34} c={MIST} mono anchor="middle" />
+        <Tag x={xp(2030)} y={TY + 180} t="if the dates slip: the same story, two years later" size={20} c={MIST} mono anchor="middle" />
       </g>}
     </Svg>
     {canvas}
@@ -226,6 +226,7 @@ export const OptC: React.FC = () => {
   const T = lineStart('L19') + useCurrentFrame() / FPS, q = useCues(), fan = useFan();
   const head = useMemo(() => buildMind(2028, 900, 1600, 120, true), []);
   const order = useMemo(() => { const o = [...Array(N).keys()].sort((a, b) => fan.base[a * NK + NK - 1] - fan.base[b * NK + NK - 1]); const r = new Float32Array(N); o.forEach((i, k) => { r[i] = k / (N - 1); }); return r; }, [fan]);
+  const zMed = useMemo(() => { let c = 0; for (let i = 0; i < N; i++) if (fan.base[i * NK + NK - 1] < val(2040)) c++; return 8 + (c / N) * 130; }, [fan]);
   const zk = smooth(lin(T, q.cL21, q.cL21 + 3.25)), x1 = 2031.5 + 9 * zk;
   const pen = T < q.c27 ? TODAY : T < q.c29e ? 2027 + 3 * lin(T, q.c27, q.c29e) : T < q.cL21 ? 2030 : 2030 + 10 * smooth(lin(T, q.cL21, q.c2040 + 0.05));
   const yMax = Math.max(6, val(Math.min(pen, 2040)) / 0.62);
@@ -243,11 +244,11 @@ export const OptC: React.FC = () => {
     for (let y = 2027; y <= Math.floor(x1); y++) { const a = P([X(y), 0, 0]), b = P([X(y), 0, ZD]); ctx.strokeStyle = 'rgba(175,183,194,0.22)'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
     const e0 = P([0, 0, 0]), e1 = P([100, 0, 0]); ctx.strokeStyle = STEEL; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.stroke();
     // date planes: 2027 (a standing hairline frame across all depth), 2028-30 (a translucent slab)
-    const plane = (yr0: number, yr1: number, a: number, col: string) => { if (a <= 0) return; const h = 34;
+    const plane = (yr0: number, yr1: number, a: number, col: string) => { if (a <= 0) return; const h = 22;
       const c = [P([X(yr0), 0, 0]), P([X(yr0), 0, ZD]), P([X(yr1), 0, ZD]), P([X(yr1), 0, 0])], t = [P([X(yr0), h, 0]), P([X(yr0), h, ZD]), P([X(yr1), h, ZD]), P([X(yr1), h, 0])];
-      ctx.globalAlpha = 0.05 * a; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(c[0][0], c[0][1]); ctx.lineTo(t[0][0], t[0][1]); ctx.lineTo(t[1][0], t[1][1]); ctx.lineTo(c[1][0], c[1][1]); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 0.03 * a; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(c[0][0], c[0][1]); ctx.lineTo(t[0][0], t[0][1]); ctx.lineTo(t[1][0], t[1][1]); ctx.lineTo(c[1][0], c[1][1]); ctx.closePath(); ctx.fill();
       if (yr1 > yr0) { ctx.beginPath(); ctx.moveTo(t[0][0], t[0][1]); ctx.lineTo(t[1][0], t[1][1]); ctx.lineTo(t[2][0], t[2][1]); ctx.lineTo(t[3][0], t[3][1]); ctx.closePath(); ctx.fill(); }
-      ctx.globalAlpha = 0.6 * a; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.globalAlpha = 0.35 * a; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
       for (const s of [c, t]) { ctx.moveTo(s[0][0], s[0][1]); ctx.lineTo(s[1][0], s[1][1]); if (yr1 > yr0) { ctx.lineTo(s[2][0], s[2][1]); ctx.lineTo(s[3][0], s[3][1]); ctx.lineTo(s[0][0], s[0][1]); } }
       ctx.moveTo(c[0][0], c[0][1]); ctx.lineTo(t[0][0], t[0][1]); if (yr1 > yr0) { ctx.moveTo(c[3][0], c[3][1]); ctx.lineTo(t[3][0], t[3][1]); } ctx.stroke(); ctx.globalAlpha = 1; };
     plane(2027, 2027, a27 * (1 - 0.6 * zk), STEEL); plane(2028, 2030, aS * (1 - 0.6 * zk), STEEL);
@@ -264,11 +265,12 @@ export const OptC: React.FC = () => {
     }
     // the typical run, at the front, bold dashed; a mind on its head
     const xe = Math.min(pen, 2040);
-    if (T >= q.c27) { ctx.beginPath(); let p = P([X(TODAY), Yv(1), 0]); ctx.moveTo(p[0], p[1]); for (let x = 2027; x <= xe; x += 1 / 24) { p = P([X(x), Yv(val(x)), 0]); ctx.lineTo(p[0], p[1]); }
+    const zt = zMed * smooth(lin(T, q.c4k, q.c4k + 1.2));      // the typical run steps back into its place among the runs
+    if (T >= q.c27) { ctx.beginPath(); let p = P([X(TODAY), Yv(1), zt]); ctx.moveTo(p[0], p[1]); for (let x = 2027; x <= xe; x += 1 / 24) { p = P([X(x), Yv(val(x)), zt]); ctx.lineTo(p[0], p[1]); }
       ctx.strokeStyle = '#000'; ctx.lineWidth = 8; ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.stroke(); ctx.setLineDash([]);
       drawMind(ctx, head, 6 + T * 1.4, p[0], p[1], T < q.cL21 ? 20 + 26 * smooth(lin(pen, 2027, 2030)) : 46 - 22 * zk); }
   }, [T]);
-  const L27 = P([X(2027), 34, 0]), L28 = P([X(2029), 34, 0]), L40 = P([X(2040), Yv(val(2040)), 0]);
+  const L27 = P([X(2027), 34, 0]), L28 = P([X(2029), 34, 0]), L40 = P([X(2040), Yv(val(2040)), zMed * smooth(lin(T, q.c4k, q.c4k + 1.2))]);
   const dS = 110 * (1 - zk) + 44 * zk;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
@@ -282,7 +284,7 @@ export const OptC: React.FC = () => {
       {gA > 0.01 && <Tag x={P([X(2030), 0, 0])[0]} y={P([X(2030), 0, 0])[1] + 56} t="if the dates slip: the same story, two years later" size={20} c={MIST} mono anchor="middle" o={gA} />}
       {(() => { const y0 = P([X(2027), 0, 0]); return Array.from({length: Math.floor(x1) - 2026}, (_, i) => 2027 + i).map((y) => { const p = P([X(y), 0, 0]); return <Tag key={y} x={p[0]} y={p[1] + 30} t={String(y)} size={19} c={STEEL} mono anchor="middle" />; }).concat(<Tag key="t" x={y0[0] - 20} y={y0[1] + 60} t="today · Dec 2026" size={19} c={STEEL} mono anchor="end" />); })()}
       {T >= q.c4k && <g opacity={snap(lin(T, q.c4k, q.c4k + 0.4))}>
-        <KT x={L40[0] + 20} y={L40[1] - 8} t={fmt(val(2040))} size={26} mono /><KT x={L40[0] + 20} y={L40[1] + 22} t="a typical run that goes well" size={22} />
+        <KT x={L40[0] - 24} y={L40[1] - 8} t={fmt(val(2040))} size={26} mono anchor="end" /><KT x={L40[0] - 24} y={L40[1] + 22} t="a typical run that goes well" size={22} anchor="end" />
         {(() => { const p = P([X(2040), Yv(at(C.s90, 2040) / BASE), ZD]); return <KT x={p[0]} y={p[1] - 24} t="4,000 runs, one behind another" size={30} anchor="end" />; })()}
       </g>}
     </Svg>

@@ -29,7 +29,7 @@ const unit = (a: V): V => { const l = Math.hypot(...a); return [a[0] / l, a[1] /
 type Cam = (p: V) => [number, number, number] | null;
 const persp = (C: V, Tg: V, f: number): Cam => { const F = unit(sub(Tg, C)), R = unit(cross(F, [0, 1, 0])), D = cross(F, R);
   return (p) => { const d = sub(p, C), z = dot(d, F); return z > 0.5 ? [W / 2 + (f * dot(d, R)) / z, H / 2 + (f * dot(d, D)) / z, z] : null; }; };
-const plan = (ox: number, oy: number, s: number): Cam => (p) => [ox + p[0] * s, oy - p[2] * s, 1];
+const plan = (ox: number, oy: number, s: number): Cam => (p) => [ox + p[0] * s, oy + p[2] * s, 1];
 
 const HL = hall.hall, PH = hall.pod.h, POD0 = hall.pods as [number, number, number, number][];
 const SPACE = 84;
@@ -58,15 +58,17 @@ const drawCampus = (ctx: CanvasRenderingContext2D, P: Cam, u: number, st: Style,
     const pods = POD0.filter((p) => !(st.court && i === 0 && inCourt(p)));
     // the minds: a jittered 6x6x2 lattice per pod, ink squares; hall 0 brighter than the rest (value hierarchy)
     const fa = i === 0 ? st.fieldA0 : st.fieldA;
-    if (fa > 0 && (i === 0 || st.farMinds)) for (let c = 0; c < INKS.length; c++) {
+    const minds = () => { if (fa > 0 && (i === 0 || st.farMinds)) for (let c = 0; c < INKS.length; c++) {
       ctx.fillStyle = INKS[c]; ctx.globalAlpha = fa * (c === 0 ? 0.6 : 1); ctx.beginPath();
       pods.forEach((p, pi) => { for (let s = 0; s < 72; s++) { const k = (pi * 72 + s + i * 997); if (Math.floor(hash(k, 5) * INKS.length) !== c) continue;
-        const x = p[0] + ((s % 6) + 0.5) * 6.4 / 6 + (hash(k, 1) - 0.5) * 0.4, z = p[1] + ((Math.floor(s / 6) % 6) + 0.5) * 6.4 / 6 + (hash(k, 2) - 0.5) * 0.4, y = s < 36 ? 0.5 : 1.5;
-        const q = P([x + dx, y, z + dz]); if (!q) continue; const r = Math.max(1, Math.min(3, 260 / q[2])) * (hash(k, Math.floor(u * 4)) < 0.85 ? 1 : 0.5); ctx.rect(q[0] - r / 2, q[1] - r / 2, r, r); } });
+        const x = p[0] + ((s % 6) + 0.5) * 6.4 / 6 + (hash(k, 1) - 0.5) * 0.4, z = p[1] + ((Math.floor(s / 6) % 6) + 0.5) * 6.4 / 6 + (hash(k, 2) - 0.5) * 0.4, y = st.solid ? PH + 0.05 : s < 36 ? 0.5 : 1.5;
+        const q = P([x + dx, y, z + dz]); if (!q) continue; const r = Math.max(1.8, Math.min(4, 420 / q[2])) * (hash(k, Math.floor(u * 4)) < 0.85 ? 1 : 0.5); ctx.rect(q[0] - r / 2, q[1] - r / 2, r, r); } });
       ctx.fill();
-    }
+    } ctx.globalAlpha = 1; };
+    if (!st.solid) minds();
     ctx.globalAlpha = i === 0 ? 0.75 : 0.3; ctx.strokeStyle = '#AFB7C2'; ctx.lineWidth = 1;
     for (const p of pods) box(p[0] + dx, p[1] + dz, p[2] + dx, p[3] + dz, PH, st.solid);
+    if (st.solid) minds();
     ctx.globalAlpha = i === 0 ? 0.6 : 0.25; box(HL.x0 + dx, HL.z0 + dz, HL.x1 + dx, HL.z1 + dz, HL.h * 0.35, false);
     ctx.globalAlpha = 1;
   }
@@ -110,7 +112,7 @@ const cable = (ctx: CanvasRenderingContext2D, pts: [number, number][], u: number
   ctx.strokeStyle = '#AFB7C2'; ctx.lineWidth = 1;
   for (let f = 0; f < nStr; f++) { ctx.globalAlpha = 0.45; strand((f / (nStr - 1)) * 2 - 1, 0, reach); }
   const t = u - U.that - 0.5; if (t > 0) { ctx.lineWidth = 2.2; ctx.globalAlpha = 1;
-    for (let f = 0; f < nStr; f++) for (let j = 0; j < 40; j++) { const te = 1.0 * Math.log(1 + (j + hash(f, 7)) / 0.5); if (te > t) break;
+    for (let f = 0; f < nStr; f += 2) for (let j = 0; j < 40; j++) { const te = 1.6 * Math.log(1 + (j + hash(f, 7)) / 1.4); if (te > t) break;
       const v = 0.18 * Math.exp((t - te) / 1.6), s = 0.18 * 1.6 * (Math.exp((t - te) / 1.6) - 1); if (s > 1.1) continue; const len = Math.min(0.12, 0.02 + 0.03 * v);
       ctx.strokeStyle = INKS[1 + Math.floor(hash(f * 61 + j, 8) * 6)]; strand((f / (nStr - 1)) * 2 - 1, Math.max(0, s - len), Math.min(reach, s)); } }
   ctx.globalAlpha = 1; ctx.lineCap = 'butt';
@@ -138,7 +140,7 @@ export const HallA: React.FC = () => {
   const P = persp([-75, 105, 80], [30, 0, -50], 1602);
   const calm = smooth((u - U.inside) / 1.2);                 // the field calms as the work turns inward
   const canvas = useCanvas((ctx) => {
-    drawCampus(ctx, P, u, {court: true, fieldA0: 0.75 - 0.4 * calm, fieldA: 0.55 - 0.35 * calm, solid: false, farMinds: true});
+    drawCampus(ctx, P, u, {court: true, fieldA0: 0.85 - 0.35 * calm, fieldA: 0.6 - 0.3 * calm, solid: false, farMinds: true});
     if (u >= U.works) drawRelays(ctx, P, u, 10, 2.6);
     const M = P([CEN[0], 3, CEN[1]]);
     if (M && u >= U.building - 0.4) { const R = 70 * modelR(u) * snap((u - U.building + 0.4) / 0.5);
@@ -146,7 +148,7 @@ export const HallA: React.FC = () => {
     // the opening: near-right wall (x = x1), mid-span; the cable leaves it and curves round to the job square, then on, off-frame right
     if (u >= U.that) {
       const g = P([HL.x1, 1.2, (HL.z0 + HL.z1) / 2 + 6])!, src = P([HL.x1 - 14, 1, (HL.z0 + HL.z1) / 2 + 6])!;
-      const at = cable(ctx, [[src[0], src[1]], [g[0], g[1]], [g[0] + 120, g[1] + 150], [1330, 760], [SQ.x - 10, SQ.y + 70], [SQ.x + 60, SQ.y - 10], [1800, 470], [W + 80, 420]], u);
+      const at = cable(ctx, [[src[0], src[1]], [g[0], g[1]], [g[0] + 110, g[1] + 170], [1330, 790], [SQ.x - 40, SQ.y + 120], [SQ.x, SQ.y], [SQ.x + 120, SQ.y - 150], [W + 80, 260]], u);
       void at;
       jobSquare(ctx, u, speck);
     }
@@ -163,15 +165,15 @@ export const HallA: React.FC = () => {
 // ============================================================================ HB
 export const HallB: React.FC = () => {
   const u = useCurrentFrame() / FPS, model = useModel(), speck = useSpeck();
-  const s = 2.55, P = plan(150 - HL.x0 * s, 1000 + HL.z1 * s - 20, s);
+  const s = 2.45, P = plan(200, 960 - HL.z1 * s, s);
   const calm = smooth((u - U.inside) / 1.2);
   const world = useMemo(() => { const r: [number, number, number][] = []; for (let i = 0; i < 2600; i++) { const a = hash(i, 1), b = hash(i, 2); const x = 1330 + 640 * Math.pow(a, 0.7), y = 80 + 940 * b; if (x < 1340 + 260 * Math.sin(b * 3.1) * 0.4) continue; r.push([x, y, hash(i, 3)]); } return r; }, []);
   const canvas = useCanvas((ctx) => {
     // the world outside the labs: a warm field of people's work (ember), quiet; brightens as the cable lands
     const lit = smooth((u - U.finish) / 0.6);
-    for (const [x, y, k] of world) { ctx.fillStyle = ['#6d241c', '#ae2e1f', '#de531e', '#e46c26'][Math.floor(k * 4)]; ctx.globalAlpha = 0.35 + 0.3 * lit * k + 0.15 * Math.sin(u * 2 + k * 9); ctx.fillRect(x, y, 2.4, 2.4); }
+    for (const [x, y, k] of world) { ctx.fillStyle = ['#6d241c', '#ae2e1f', '#de531e', '#e46c26'][Math.floor(k * 4)]; ctx.globalAlpha = 0.45 + 0.35 * lit * k + 0.15 * Math.sin(u * 2 + k * 9); ctx.fillRect(x, y, 3.4, 3.4); }
     ctx.globalAlpha = 1;
-    drawCampus(ctx, P, u, {court: true, fieldA0: 0.8 - 0.45 * calm, fieldA: 0.55 - 0.35 * calm, solid: false, farMinds: true});
+    drawCampus(ctx, P, u, {court: true, fieldA0: 0.45 - 0.2 * calm, fieldA: 0.3 - 0.15 * calm, solid: false, farMinds: true});
     if (u >= U.works) drawRelays(ctx, P, u, 10, 2.6);
     const M = P([CEN[0], 0, CEN[1]])!;
     if (u >= U.building - 0.4) { const R = 42 * modelR(u) * snap((u - U.building + 0.4) / 0.5); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(M[0], M[1], R * 1.1, 0, 7); ctx.fill(); drawMind(ctx, model, 6 + u, M[0], M[1], R); }
@@ -184,7 +186,7 @@ export const HallB: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}>{canvas}<Svg>
     <Readout />
     {u >= U.next && (() => { const M = P([CEN[0], 0, CEN[1]])!; return <KT x={M[0] + 60} y={M[1] + 8} t="the next model" size={28} o={snap((u - U.next) / 0.3)} />; })()}
-    {u >= U.inside && <KT x={150} y={1040} t="the labs" size={28} o={snap((u - U.inside) / 0.3)} />}
+    {u >= U.inside && <KT x={200 + 3 * SPACE * 2.45} y={150} t="inside the labs" size={28} o={snap((u - U.inside) / 0.3)} />}
     <KT x={1900} y={60} t="outside the labs" size={26} c="#E8A64A" anchor="end" o={0.9} />
     {u >= U.start && <><KT x={SQ.x} y={SQ.y + 80} t="a skilled professional's job," size={26} anchor="middle" /><KT x={SQ.x} y={SQ.y + 114} t="start to finish" size={26} anchor="middle" /></>}
   </Svg><Caption t="MOCK HB · plan view · simulation, typical run · campus layout illustrative" /></AbsoluteFill>;
@@ -201,7 +203,7 @@ export const HallC: React.FC = () => {
     if (k > 0) { const R = 2600, cx = 1300, cy = -R + 240 * k; const g = ctx.createRadialGradient(cx, cy, R - 90, cx, cy, R + 4);
       g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.7, `rgba(174,46,31,${0.5 * k})`); g.addColorStop(0.97, `rgba(232,166,74,${0.95 * k})`); g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.fill(); }
-    drawCampus(ctx, P, u, {court: true, fieldA0: 0.38, fieldA: 0.3, solid: true, farMinds: false}, k > 0.05 ? HALLS.length : 1);
+    drawCampus(ctx, P, u, {court: true, fieldA0: 0.55, fieldA: 0.4, solid: true, farMinds: true}, k > 0.05 ? HALLS.length : 1);
     if (u >= U.works) drawRelays(ctx, P, u, 12, 3);
     const M = P([CEN[0], 3, CEN[1]]);
     if (M && u >= U.building - 0.4) { const R = (110 - 60 * k) * modelR(u) * snap((u - U.building + 0.4) / 0.5); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(M[0], M[1], R * 1.15, R * 0.85, 0, 0, 7); ctx.fill(); drawMind(ctx, model, 6 + u, M[0], M[1], R); }
