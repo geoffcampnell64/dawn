@@ -87,7 +87,8 @@ export const Units: React.FC = () => {
       const i = base + q, [x, y] = slot(i);
       let px = x, py = y;
       if (!simOn && fillN > 0 && slide < 1) { const [ox, oy] = slot(q); px = lerp(ox, x, slide); py = lerp(oy, y, slide); }
-      const c = INKS[1 + Math.floor(hash(q, Math.floor(ep / 3) + (q % 7)) * (INKS.length - 1))];
+      const cl = Math.floor(q / 60), stray = hash(q, 77) > 0.86;
+      const c = INKS[1 + Math.floor(hash(stray ? q * 13 : cl, stray ? Math.floor(ep / 2) : 5) * (INKS.length - 1))];
       const tw2 = 0.75 + 0.25 * snap(((s % 0.7) / 0.7 - hash(q, ep) * 0.6) / 0.2) * (hash(q * 3, ep) > 0.85 ? 1 : 0);
       const sim = simOn && i >= TODAY_N;
       ctx.globalAlpha = tw2;
@@ -116,9 +117,9 @@ export const Units: React.FC = () => {
   const lTW = fade(s, 21.4, 21.9) * (1 - fade(s, 25.3, 25.7));
   const [ex, ey] = toS(...slot(Math.max(0, total - 1)));
   const l15 = fade(s, 29.1, 29.6), l4 = fade(s, 31.4, 31.9), lAI = fade(s, 33.95, 34.4);
-  const [ax, ay] = toS(...slot(Math.max(0, total - ai)));
-  const [qx, qy] = toS(X0, Y0 + 3 * (BH + G) - G);
+    const [qx, qy] = toS(X0, Y0);
   const [q2x] = toS(X0 + 3.52 * (BW + G) - G, 0);
+  const [a0x, a0y] = toS(...slot(Math.max(0, total - ai))), [a1x] = toS(X0 + 3 * (BW + G) + BW, 0), [, rowB] = toS(0, Y0 + 3 * (BH + G) - G);
   const yearShown = simOn ? (yr >= END[0] - 0.01 ? 'end of 2040' : String(Math.floor(yr))) : '2024';
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
@@ -129,29 +130,29 @@ export const Units: React.FC = () => {
       </g>
       <g opacity={tenth(s)}><Tag x={tx + 18} y={ty + 8} t="a tenth of a terawatt" size={26} mono c={K.white} /></g>
       <g opacity={lW}>
-        <Tag x={wx + 24} y={wy - 40} t="all the world's electricity" size={34} />
-        <Tag x={wx + 24} y={wy - 6} t="about 3.5 TW · data centres 1–2% of it" size={22} c={K.mist} mono />
+        <Tag x={wx} y={wy - BH * k - 56} t="all the world's electricity" size={34} anchor="end" />
+        <Tag x={wx} y={wy - BH * k - 24} t="about 3.5 TW · data centres 1–2% of it" size={22} c={K.mist} mono anchor="end" />
       </g>
       <g opacity={lTW}>
         <Tag x={b1x} y={b1y + 52} t="1 terawatt = 1,000 dots" size={30} anchor="middle" />
         <Tag x={b1x} y={b1y + 84} t="about a thousand large power stations" size={21} anchor="middle" c={K.mist} mono />
       </g>
       {simOn && <g opacity={fade(s, 25.5, 26)}>
-        <Tag x={W - 110} y={250} t={yearShown} size={44} anchor="end" mono />
-        <Tag x={W - 110} y={282} t="simulation" size={20} anchor="end" c={K.mist} mono />
+        <Tag x={W - 110} y={196} t={yearShown} size={44} anchor="end" mono />
+        <Tag x={W - 110} y={226} t="simulation" size={20} anchor="end" c={K.mist} mono />
       </g>}
       <g opacity={l15}>
         <Tag x={Math.min(ex + 30, W - 330)} y={ey + 64} t={`${(total / 1000).toFixed(1)} TW`} size={44} />
         <Tag x={Math.min(ex + 30, W - 330)} y={ey + 96} t="end of 2040 · simulation" size={20} c={K.mist} mono />
       </g>
       <g opacity={l4}>
-        <path d={`M${qx},${qy + 18} V${qy + 30} H${q2x} V${qy + 18}`} fill="none" stroke={K.white} strokeWidth={1.5} />
-        <Tag x={(qx + q2x) / 2} y={qy + 64} t="today: about 3.5 TW" size={22} anchor="middle" c={K.mist} mono />
-        <Tag x={q2x + 30} y={qy + 64} t="→ about four times as much" size={26} />
+        <path d={`M${qx},${qy - 14} V${qy - 26} H${q2x} V${qy - 14}`} fill="none" stroke={K.white} strokeWidth={1.5} />
+        <Tag x={(qx + q2x) / 2} y={qy - 40} t="today: about 3.5 TW" size={22} anchor="middle" c={K.mist} mono />
+        <Tag x={W - 110} y={qy - 40} t="about four times as much by the end of 2040" size={26} anchor="end" />
       </g>
       <g opacity={lAI}>
-        <line x1={ax} x2={ax} y1={ay - 14} y2={ay - 64} stroke={K.white} strokeWidth={1.5} />
-        <Tag x={ax + 10} y={ay - 72} t={`AI: ${END[2].toFixed(1)} TW, about a fifth`} size={32} />
+        <path d={`M${X0 - 2},${rowB + 14} V${rowB + 26} H${a1x} V${rowB + 14}`} fill="none" stroke={K.white} strokeWidth={1.5} />
+        <Tag x={X0} y={rowB + 66} t={`AI: ${END[2].toFixed(1)} TW, about a fifth`} size={32} />
       </g>
       <Tag x={110} y={H - 40} t={s < 25.5 ? 'IEA, Energy and AI (2025): data centres 415 TWh in 2024 · Ember: world generation ~30,900 TWh in 2024 · 1 dot = 1 GW, yearly average · filled = measured'
         : 'Simulation · typical good run · not a forecast · open squares = simulated · AI 3.15 of 15.17 TW (21%) in the last quarter of 2040'} size={18} c={K.mist} mono />

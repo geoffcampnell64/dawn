@@ -6,7 +6,7 @@ import {Card, CARD_END} from './Card';
 import {Emissions, Ppm, Temp} from './Charts';
 import {Heat} from './Heat';
 import {Grind, PactCooling, Ruler2290, Termination} from './Code';
-import {Basalt, City, Coast, Delta, Er2, Forest, Limb, Mine, Ocean, Pinatubo, Rain, Spread, Street, Veil} from './Footage';
+import {Basalt, City, Coast, Delta, Er2, Forest, Limb, Mine, Ocean, Pinatubo, Rain, Spread, Street, Veil, Coral} from './Footage';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const Todo = (label: string): React.FC => () => <AbsoluteFill style={{background: '#000', color: '#777', fontFamily: F_MACHINE, fontSize: 30, alignItems: 'center', justifyContent: 'center'}}>{label}</AbsoluteFill>;
@@ -22,7 +22,7 @@ export const SHOTS: Shot[] = [
   {id: 'P6-008 ocean current', a: 64.45, b: 73.1, C: at(64.45, Ocean)},
   {id: 'P6-009 heat forecast city', a: 73.1, b: 84.85, C: at(73.1, City)},
   {id: 'P6-010 alkalinity', a: 84.85, b: 93.45, C: at(84.85, Coast)},
-  {id: 'P6-011 coral nursery', a: 93.45, b: 98.8, C: Todo('P6-011')},
+  {id: 'P6-011 coral nursery', a: 93.45, b: 98.8, C: at(93.45, Coral)},
   {id: 'P6-012 forestry', a: 98.8, b: 107.95, C: () => <Forest at={98.8} src="p6/forestry_alt.mp4" credit="Forestry crew machines chipping thinned wood (Pixabay 141268)" />},
   {id: 'P6-013 ER-2', a: 107.95, b: 115.0, C: at(107.95, Er2)},
   {id: 'P6-013b limb', a: 115.0, b: 119.3, C: at(115.0, Limb)},

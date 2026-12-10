@@ -63,10 +63,10 @@ export const Lab: React.FC<{x: number; y: number; t: string; o?: number; size?: 
 export const Shade: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.62) 100%)'}} />;
 
 // real footage: slow push (house rule: slow camera); `from` = seconds into the (pre-trimmed) source
-export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; x?: number}> = ({src, from = 0, push = 0.05, origin = '50% 50%', rate = 1, x = 0}) => {
+export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; x?: number; k0?: number}> = ({src, from = 0, push = 0.05, origin = '50% 50%', rate = 1, x = 0, k0 = 1}) => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = f / Math.max(1, durationInFrames - 1);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `translateX(${x * u}px) scale(${1 + push * u})`, transformOrigin: origin}}>
+    <AbsoluteFill style={{transform: `translateX(${x * u}px) scale(${k0 + push * u})`, transformOrigin: origin}}>
       <OffthreadVideo src={staticFile(src)} startFrom={Math.round(from * FPS)} playbackRate={rate} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     </AbsoluteFill>
   </AbsoluteFill>;

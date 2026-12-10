@@ -1,10 +1,10 @@
 // P6 real pictures: footage trimmed and graded in one ffmpeg pass into public/p6 (deep blacks, light grain, 1080p24), and real
 // photos given motion (2.5D parallax from a depth map, or a slow camera move with code drawn on top). Sources and licences:
 // docs/sources_P6.md and assets/broll/CREDITS.txt.
-import React from 'react';
+import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {easeInOut} from '../lib/theme';
-import {Caption, Clip, FPS, H, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, useT} from './kit';
+import {Caption, Clip, FPS, H, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, rng, useT} from './kit';
 
 // ---------- P6-007 L125 "Anyone without somewhere cool to go is then in danger within hours" ----------
 export const Street: React.FC = () => {
@@ -30,7 +30,7 @@ const S0 = IW / 3376;                                              // original p
 const at0 = (keys: Key[], t: number) => { let i = 0; while (i < keys.length - 2 && t > keys[i + 1].t) i++;
   const a = keys[i], b = keys[i + 1], u = easeInOut(Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t)))); return {x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), k: lerp(a.k, b.k, u)}; };
 // cooling centres (illustrative): squares on the hottest built-up blocks of Delhi (original-image px)
-const CENTRES: [number, number][] = [[2560, 2330], [2700, 2395], [2840, 2300], [2990, 2420], [3180, 2330], [3290, 2440], [2650, 2450], [3100, 2270]];
+const CENTRES: [number, number][] = [[2453, 2161], [2540, 2248], [2645, 2091], [2767, 2405], [3046, 2318], [3150, 2371]];
 export const City: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = {heat: cue('L127', 'Heat'), nb: cue('L127', 'neighbourhood'), cool: cue('L127', 'cooling'), farm: cue('L127', 'farmers'), months: cue('L127', 'months'), ahead: cue('L127', 'ahead.', 1, true)};
@@ -45,7 +45,7 @@ export const City: React.FC<{at: number}> = ({at}) => {
     <div style={{position: 'absolute', left: 0, top: 0, width: IW, height: IH, transform: `translate(${tx}px, ${ty}px) scale(${K})`, transformOrigin: '0 0'}}>
       <Img src={staticFile('p6/ecostress.jpg')} style={{width: IW, height: IH}} />
       {CENTRES.map(([x, y], i) => { const o = fade(s, C.cool + i * 0.08, C.cool + 0.25 + i * 0.08);
-        return <div key={i} style={{position: 'absolute', left: x * S0 - 16, top: y * S0 - 16, width: 32, height: 32, border: `${3 / K}px solid ${WHITE}`, background: 'rgba(255,255,255,0.18)', opacity: o}} />; })}
+        return <div key={i} style={{position: 'absolute', left: x * S0 - 24, top: y * S0 - 24, width: 48, height: 48, border: `${2.5 / K}px solid ${WHITE}`, background: 'rgba(255,255,255,0.18)', opacity: o}} />; })}
     </div>
     <Shade />
     <Label t="heat at the scale of a neighbourhood" o={fade(s, C.nb - 0.3, C.nb + 0.3) * (1 - fade(s, C.farm, C.farm + 0.4))} size={34} y={140} />
@@ -115,13 +115,13 @@ export const Basalt: React.FC<{at: number}> = ({at}) => {
 };
 export const Rain: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), b = cue('L131', 'basalt');
-  return <AbsoluteFill><Clip src="p6/rain.mp4" push={0.05} /><Shade />
+  return <AbsoluteFill><Clip src="p6/rain.mp4" push={0.05} k0={1.25} origin="88% 55%" /><Shade />
     <Label t="rain, slightly acidic, slowly dissolving volcanic rock" o={fade(s, b - 0.4, b + 0.3)} size={30} y={110} />
     <Caption t="Rain on dark volcanic stone (Pixabay 121043)" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
 };
 export const Delta: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), t = cue('L131', 'tens');
-  return <AbsoluteFill><Still25 src="p6/delta.jpg" push={0.07} drift={[0.02, 0.004]} /><Shade />
+  return <AbsoluteFill><Still25 src="p6/delta.jpg" push={0.07} drift={[0.02, 0.004]} /><Shade /><Shade />
     <Label t="to the sea, locked away for tens of thousands of years" o={fade(s, t - 0.4, t + 0.3)} size={30} y={110} />
     <Caption t="The Irrawaddy delta, Myanmar, from the ISS, 22 Nov 2025 (NASA iss073e1197819)" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
 };
@@ -133,11 +133,22 @@ export const Spread: React.FC<{at: number}> = ({at}) => {
 
 // ---------- P6-026 L133 mining at today's scale ----------
 export const Mine: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), cut = cue('L133', 'civilisation') - 0.15;
-  const A = Math.round((cut - at) * FPS);
-  return <AbsoluteFill>
-    <Sequence durationInFrames={A}><Still25 src="p6/bingham.jpg" push={0.07} drift={[0.012, 0.004]} /></Sequence>
-    <Sequence from={A}><Clip src="p6/mine.mp4" push={0.03} /></Sequence>
+  const s = useT(at);
+  return <AbsoluteFill><Still25 src="p6/bingham.jpg" push={0.1} drift={[0.014, 0.005]} /><Shade />
+    <Caption t="Bingham Canyon copper mine, Utah, from the ISS, 2007 (NASA iss015e29867): one mine among thousands" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+};
+
+// ---------- P6-011 L127 coral nursery (generated still: an object/place without people, from real nursery photos) ----------
+export const Coral: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at);
+  const snow = useMemo(() => { const r = rng(311); return Array.from({length: 160}, () => ({x: r() * W, y: r() * H, z: 0.3 + r() * 0.7, ph: r() * 6.28})); }, []);
+  return <AbsoluteFill><Still25 src="p6/coral.jpg" push={0.07} drift={[0.018, 0.004]} />
+    {/* marine snow drifting through the water column (near particles larger and faster) */}
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      {snow.map((p, i) => { const t = s - at; const x = (p.x + t * 14 * p.z + Math.sin(t * 0.7 + p.ph) * 6 + W) % W, y = (p.y + t * 9 * p.z + H) % H;
+        return <circle key={i} cx={x} cy={y} r={0.6 + 1.6 * p.z} fill="#DCEBF0" opacity={0.18 + 0.3 * p.z} />; })}
+    </svg>
     <Shade />
-    <Caption t={s < cut ? 'Bingham Canyon copper mine, Utah, from the ISS, 2007 (NASA iss015e29867): one mine of thousands' : 'An open-pit mine from the air (Pixabay 104696)'} o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+    <Label t="coral grown in a nursery, then replanted" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />
+    <Caption t="Generated image of a coral tree nursery, modelled on Coral Restoration Foundation and NOAA Mission: Iconic Reefs nurseries, Florida Keys" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };

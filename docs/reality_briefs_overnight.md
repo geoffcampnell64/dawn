@@ -47,3 +47,11 @@
 4. **Only objects that belong:** the two spacecraft, Earth's limb below, black space, hard sunlight from one side; no text, logos or glow.
 5. **Reference:** ULA "ACES/distributed launch" depot concept art; NASA CFM depot concept renderings; ISS photography for real hardware light.
 - Route: one Seedream 5.5 still ($0.03, cap $0.10); 2.5D push.
+
+## P6-011 (L127 "Coral bred to survive hotter water is grown in nurseries and replanted on damaged reefs"): an underwater coral tree nursery, look A
+1. **Operation and place:** an offshore coral nursery of the kind run by the Coral Restoration Foundation (Tavernier and Carysfort nurseries, Florida Keys) and NOAA's Mission: Iconic Reefs: staghorn and elkhorn fragments grown on "coral trees" in open water before outplanting onto damaged reefs.
+2. **Equipment:** "coral trees": a vertical PVC pipe trunk with horizontal fibreglass/PVC branches, tethered to the sandy seabed by an anchor and kept upright by a subsurface float; coral fragments hang from the branches on monofilament line. Trees stand in rows a few metres apart at 6-10 m depth.
+3. **People:** none in frame. In reality scuba divers clean the trees and clip fragments by hand; no one stands on the reef.
+4. **Only objects that belong:** the trees, hanging coral fragments (branching staghorn, tan-brown), sand, blue water, a few reef fish; no text, no logos, no signs, no divers, no machinery.
+5. **Reference:** Coral Restoration Foundation and NOAA Fisheries photographs of coral tree nurseries (Florida Keys); look: sunlight from above, deep blue falling to dark at depth, one hard light.
+- Route: one Seedream 5.5 text-to-image still ($0.03, cap $0.10 for the shot); 2.5D push plus drifting particles in code.
