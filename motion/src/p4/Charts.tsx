@@ -226,7 +226,7 @@ const M1 = SIM[SIM.length - 1][3];                                     // the fi
 const G_COLS = Math.round(Math.sqrt(M1 * 1240 / 735)), G_P = Math.min(1240 / G_COLS, 735 / Math.ceil(M1 / G_COLS));
 export const ComputeBlocks: React.FC = () => {
   const s = useT();
-  const u = smooth((s - 184.78) / 3.4);
+  const u = smooth((s - 184.87) / 3.4);
   const yr = lerp(2027, 2040.75, u);
   let m = 1; for (let i = 0; i < SIM.length - 1; i++) if (yr >= SIM[i][0]) m = lerp(SIM[i][3], SIM[i + 1][3], Math.min(1, (yr - SIM[i][0]) / 0.25));
   if (yr >= 2040.75) m = SIM[SIM.length - 1][3];
@@ -239,7 +239,7 @@ export const ComputeBlocks: React.FC = () => {
     const c = INKS[1 + ((i * 7 + Math.floor(i / COLS) * 3) % 6)];
     cells.push(<rect key={i} x={gx + x} y={gy + y} width={pitch * 0.78} height={pitch * 0.78} fill={i === 0 ? '#F4F4F0' : 'none'} stroke={i === 0 ? 'none' : c} strokeWidth={pitch > 60 ? 2 : 1.1} opacity={0.9} />);
   }
-  const done = fade(s, 188.04, 188.54);                                     // after "... thousand times"
+  const done = fade(s, 187.91, 188.39);                                     // after "... thousand times"
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     {/* the grid keeps clear of the labels on the right while it zooms out */}
     <defs><clipPath id="cgrid"><rect x={0} y={0} width={110 + 1240 + 20} height={H} /></clipPath></defs>
@@ -258,7 +258,7 @@ export const ComputeBlocks: React.FC = () => {
 // ---------------- (L99) how it fits: computing ×4,556 against AI's electricity ×85, 2027 -> end of 2040 (labels rounded; exact in the source line) ----------------
 export const Fits: React.FC = () => {
   const s = useT(), l = 560, r = W - 260, xp = (v: number) => l + (v / 4800) * (r - l), y1 = 400, y2 = 600, bh = 100;
-  const a = snap((s - 212.54) / 1.2), b = snap((s - 214.18) / 0.8), gap = fade(s, 215.36, 215.94);
+  const a = snap((s - 213.91) / 1.2), b = snap((s - 215.7) / 0.8), gap = fade(s, 216.86, 217.38);
   const c0 = SIM[0], c1 = SIM[SIM.length - 1], eMul = c1[2] / c0[2];
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <line x1={l} x2={l} y1={y1 - 40} y2={y2 + bh + 40} stroke={K.line} strokeWidth={1.5} />
@@ -267,13 +267,13 @@ export const Fits: React.FC = () => {
     <Tag x={l - 28} y={y1 + bh / 2 + 10} t="computing power" size={32} anchor="end" />
     <rect x={l} y={y1} width={(xp(c1[3]) - l) * a} height={bh} fill="none" stroke={INKS[1]} strokeWidth={2.5} strokeDasharray="12 7" />
     <Tag x={xp(c1[3] * a) - 16} y={y1 + bh / 2 + 12} t={a > 0.9 ? 'about ×4,500' : ''} size={34} anchor="end" mono />
-    <g opacity={fade(s, 213.98, 214.28)}>
+    <g opacity={fade(s, 215.5, 215.8)}>
       <Tag x={l - 28} y={y2 + bh / 2 - 4} t="AI's electricity" size={32} anchor="end" />
       <rect x={l} y={y2} width={Math.max(3, (xp(eMul) - l) * b)} height={bh} fill="none" stroke={STEEL} strokeWidth={2.5} strokeDasharray="12 7" />
       <Tag x={xp(eMul) + 18} y={y2 + bh / 2 + 12} t={`about ×${Math.round(eMul / 5) * 5}`} size={34} mono />
     </g>
     <g opacity={gap}><Tag x={xp(2400)} y={y2 + bh / 2 - 4} t={`about ${Math.round(c1[3] / eMul / 10) * 10} times more computing per watt`} size={30} />
-      <Tag x={xp(2400)} y={y2 + bh / 2 + 28} t="better design, and light" size={20} c={K.mist} mono /></g>
+      <Tag x={xp(2400)} y={y2 + bh / 2 + 28} t="better design, and photonics" size={20} c={K.mist} mono /></g>
   </Svg>
     <Title t="How it fits" sub="growth from the start of 2027 to the end of 2040 · simulation · linear" />
     <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · computing ×${Math.round(c1[3]).toLocaleString('en-US')} · AI power ${c0[2].toFixed(3)} → ${c1[2].toFixed(2)} TW (×${Math.round(eMul)}) · computing in H100-equivalents`} /></Svg>
@@ -283,7 +283,7 @@ export const Fits: React.FC = () => {
 // ---------------- 027 (L101) fusion gain: JET's 1997 record, breakeven, and the simulation's >10 in the early 2030s ----------------
 export const Gain: React.FC = () => {
   const s = useT(), P = {l: 520, r: W - 520, t: 240, b: 860}, Y1 = 12, yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const a = snap((s - 253.57) / 0.8), q1 = fade(s, 254.77, 255.27), b = snap((s - 256.57) / 1.2), held = fade(s, 259.47, 259.97);
+  const a = snap((s - 255.11) / 0.8), q1 = fade(s, 256.31, 256.81), b = snap((s - 258.11) / 1.2), held = fade(s, 261.01, 261.51);
   const bw = 200, xa = P.l + 90, xb = P.r - 90 - bw;
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />

@@ -16,7 +16,7 @@ const Src: React.FC<{t: string}> = ({t}) => <Tag x={110} y={H - 40} t={t} size={
 
 export const Hot: React.FC = () => {
   const s = useT(), P = {l: 560, r: W - 560, t: 250, b: 860}, Y1 = 160, yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const a = snap((s - 238.37) / 0.8), b = snap((s - 238.97) / 1.4), wall = fade(s, 241.37, 241.87);
+  const a = snap((s - 239.91) / 0.8), b = snap((s - 240.51) / 1.4), wall = fade(s, 242.91, 243.41);
   const bw = 220, xa = P.l + 60, xb = P.r - 60 - bw;
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
@@ -49,13 +49,13 @@ const SNAMES = ['conventional', 'elongated', 'negative triangularity', 'two drop
 export const Steer: React.FC = () => {
   const s = useT();
   // shape schedule: hold, then snap (1.7 s each), from "steers plasma"
-  const t = Math.max(0, s - 244.57), idx = Math.min(SHAPES.length - 1, Math.floor(t / 1.7)), nxt = Math.min(SHAPES.length - 1, idx + 1);
+  const t = Math.max(0, s - 246.11), idx = Math.min(SHAPES.length - 1, Math.floor(t / 1.7)), nxt = Math.min(SHAPES.length - 1, idx + 1);
   const ku = idx === nxt ? 0 : snap(((t % 1.7) - 1.25) / 0.45);
   const A = SHAPES[idx], B = SHAPES[nxt], cur: S = {a: lerp(A.a, B.a, ku), k: lerp(A.k, B.k, ku), d: lerp(A.d, B.d, ku), two: lerp(A.two, B.two, ku)};
   // vessel geometry (metres, TCV-like: R 0.62-1.14 m, Z ±0.77 m) -> screen
   const sc = 460, cx = W / 2 - 160 - 0.88 * sc, cy = 610, X = (R: number) => cx + R * sc, Y = (Z: number) => cy - Z * sc;
   const path = (pts: [number, number][]) => pts.map(([R, Z], i) => `${i ? 'L' : 'M'}${X(R).toFixed(1)},${Y(Z).toFixed(1)}`).join('') + 'Z';
-  const R0 = 0.88, mag = fade(s, 249.77, 250.17), mat = fade(s, 250.47, 250.87), ctl = fade(s, 251.67, 252.07);
+  const R0 = 0.88, mag = fade(s, 251.31, 251.71), mat = fade(s, 252.01, 252.41), ctl = fade(s, 253.21, 253.61);
   const ep = Math.floor(s / 0.5);
   // 16 shaping coils around the vessel + 3 central (TCV has 16 poloidal field coils plus ohmic coils)
   const coils: [number, number][] = [];
@@ -71,9 +71,9 @@ export const Steer: React.FC = () => {
     {/* the plasma: nested flux surfaces */}
     {plasmas.map((pts, j) => [1, 0.72, 0.45, 0.2].map((f, q) => <path key={`${j}_${q}`} d={path(pts.map(([R, Z]) => [R0 + (R - R0) * f, (j ? (cur.two > 0.5 ? -0.24 : 0) : (cur.two > 0.5 ? 0.24 : 0)) + (Z - (cur.two > 0.5 ? (j ? -0.24 : 0.24) : 0)) * f] as [number, number]))}
       fill={q === 0 ? 'rgba(255,61,127,0.16)' : 'none'} stroke={INKS[2]} strokeWidth={q === 0 ? 2.5 : 1} opacity={q === 0 ? 1 : 0.7} />))}
-    <Tag x={X(1.26) + 50} y={Y(0) + 8} t={`${SNAMES[ku > 0.5 ? nxt : idx]}`} size={24} mono c={s > 244.37 ? K.white : 'transparent'} />
+    <Tag x={X(1.26) + 50} y={Y(0) + 8} t={`${SNAMES[ku > 0.5 ? nxt : idx]}`} size={24} mono c={s > 245.91 ? K.white : 'transparent'} />
     {/* the controller: a small living ink network, relay lines to the coils every epoch */}
-    <g opacity={fade(s, 243.97, 244.57)}>
+    <g opacity={fade(s, 245.51, 246.11)}>
       {nodes.map(([x, y], i) => nodes.slice(i + 1).map(([x2, y2], j) => hash(i * 31 + j, ep) > 0.8 && Math.hypot(x2 - x, y2 - y) < 200 ?
         <line key={`${i}_${j}`} x1={x} y1={y} x2={x2} y2={y2} stroke={INKS[1 + ((i + j + ep) % 6)]} strokeWidth={1} opacity={0.6} /> : null))}
       {nodes.map(([x, y], i) => <rect key={i} x={x - 5} y={y - 5} width={10} height={10} fill={INKS[1 + ((i + ep) % 6)]} />)}

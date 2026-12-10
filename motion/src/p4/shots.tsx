@@ -67,27 +67,27 @@ export const SHOTS: Shot[] = [
   // "... high-voltage cables over land and under the sea join national grids into continental supergrids."
   {id: '020', at: 178.78, end: 183.98, el: () => <Supergrid />},
   // L99 "By the end of 2040 there's roughly four and a half thousand times as much computing power in the world as there is today."
-  {id: '021', at: 183.98, end: 191.3, el: () => <ComputeBlocks />},
+  {id: '021', at: 183.98, end: 191.2, el: () => <ComputeBlocks />},
   // "AI helps lay out chips ... By the early 2030s some processors do their arithmetic with light." (one continuous move)
-  {id: '022', at: 191.3, end: 212.04, el: () => <Chips />},
+  {id: '022', at: 191.2, end: 213.44, el: () => <Chips />},
   // "Better design and light are how that much computing fits into AI's share of the world's power."
-  {id: '024', at: 212.04, end: 218.05, el: () => <Fits />},
+  {id: '024', at: 213.44, end: 219.57, el: () => <Fits />},
   // "Further out, after 2040, is the reversible computer ... throw away as heat."
-  {id: '025', at: 218.05, end: 228.33, el: () => <Reversible />},
+  {id: '025', at: 219.57, end: 229.87, el: () => <Reversible />},
   // L101 "Fusion is the longer-term prize. Its fuel comes from seawater"
-  {id: '026', at: 228.33, end: 232.57, el: () => <><Clip src="p4/sea.mp4" push={0.04} /><Source t="The sea at sunrise · Pixabay video 21175 (ChristianBodhi)" /></>},
+  {id: '026', at: 229.87, end: 234.11, el: () => <><Clip src="p4/sea.mp4" push={0.04} /><Source t="The sea at sunrise · Pixabay video 21175 (ChristianBodhi)" /></>},
   // "and lithium, and it produces no carbon and very little long-lived waste."
-  {id: '027', at: 232.57, end: 236.97, el: () => <><Push img="p4/atacama.jpg" k0={1.02} k1={1.1} />
-    <Label at={232.87} t="lithium evaporation ponds, Salar de Atacama, Chile" until={236.87} />
+  {id: '027', at: 234.11, end: 238.51, el: () => <><Push img="p4/atacama.jpg" k0={1.02} k1={1.1} />
+    <Label at={234.41} t="lithium evaporation ponds, Salar de Atacama, Chile" until={238.41} />
     <Source t="NASA/JPL ASTER image PIA23420 (2019), public domain" /></>},
   // "The hard parts are holding a plasma many times hotter than the Sun's core and building walls that survive it."
-  {id: '028', at: 236.97, end: 243.47, el: () => <Hot />},
+  {id: '028', at: 238.51, end: 245.01, el: () => <Hot />},
   // "AI already steers plasma in experimental reactors, and ... designs the magnets, the materials and the control systems."
-  {id: '029', at: 243.47, end: 253.17, el: () => <Steer />},
+  {id: '029', at: 245.01, end: 254.71, el: () => <Steer />},
   // L101 "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics."
-  {id: '030', at: 253.17, end: 260.97, el: () => <Gain />},
+  {id: '030', at: 254.71, end: 262.51, el: () => <Gain />},
   // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail)
-  {id: '031', at: 260.97, end: P4_END, el: () => <><Clip src="p4/lines_gold.mp4" push={0.05} />
-    <Label at={261.27} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s · forecast" until={268.57} />
+  {id: '031', at: 262.51, end: P4_END, el: () => <><Clip src="p4/lines_gold.mp4" push={0.05} />
+    <Label at={262.81} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s · forecast" until={270.11} />
     <Source t="Transmission tower at sunset · Pixabay video 53364 (Close-UpStock)" /></>},
 ];
