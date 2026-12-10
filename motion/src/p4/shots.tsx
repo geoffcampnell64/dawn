@@ -5,6 +5,7 @@ import {PartCard} from './PartCard';
 import {Units} from './Units';
 import {Clip, Source} from './kit';
 import {Forecast, Route, Supergrid} from './Grid';
+import {Chips, Reversible} from './Compute';
 import {Bet, Capacity, ComputeBlocks, Fits, Gain, Grid80, Price, WhKg} from './Charts';
 
 const last = lines.lines[lines.lines.length - 1];
@@ -35,8 +36,12 @@ export const SHOTS: Shot[] = [
   {id: '020', at: 175.9, end: 181.1, el: () => <Supergrid />},
   // L99 "By the end of 2040 there's about two thousand times as much computing power in the world as there is today."
   {id: '021', at: 181.1, end: 187.7, el: () => <ComputeBlocks />},
+  // "AI helps lay out chips ... By the early 2030s some processors do their arithmetic with light." (one continuous move)
+  {id: '022', at: 187.7, end: 208.5, el: () => <Chips />},
   // "Better design and light are how that much computing fits into AI's share of the world's power."
   {id: '024', at: 208.5, end: 214.2, el: () => <Fits />},
+  // "Further out, after 2040, is the reversible computer ... throw away as heat."
+  {id: '025', at: 214.2, end: 224.35, el: () => <Reversible />},
   // L101 "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics."
   {id: '030', at: 249.2, end: 257.0, el: () => <Gain />},
 ];

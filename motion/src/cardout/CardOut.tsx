@@ -47,8 +47,8 @@ const Campus: React.FC<{t: number; tIn: number; push0?: number; filter?: string}
   </AbsoluteFill>;
 };
 
-const Label: React.FC<{n: number; t: string}> = ({n, t}) => <div style={{position: 'absolute', right: 64, top: 52, fontFamily: F_MACHINE, fontSize: 28,
-  color: '#7A8498', letterSpacing: '0.02em', textAlign: 'right'}}>Option {n} · {t}</div>;
+const Label: React.FC<{n: number; t: string}> = ({n, t}) => <div style={{position: 'absolute', right: 52, top: 40, padding: '6px 12px', background: 'rgba(0,0,0,0.55)', fontFamily: F_MACHINE, fontSize: 28,
+  color: '#AFB7C2', letterSpacing: '0.02em', textAlign: 'right'}}>Option {n} · {t}</div>;
 
 const usePt = () => T0 + useCurrentFrame() / FPS;               // Part Two time inside an option
 

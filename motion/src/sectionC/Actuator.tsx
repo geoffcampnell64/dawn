@@ -266,7 +266,7 @@ const pose = (rig: Rig, u: number) => {
   const tx = 45 + 50 * x;                                          // look-at slides to the middle of the opened stack (world x = axial mm)
   const cam = rig.camera;
   cam.position.set(tx + dist * Math.cos(el) * Math.cos(az), dist * Math.sin(el), dist * Math.cos(el) * Math.sin(az));
-  cam.position.set(49 + 150 * Math.cos(0.35), 10, 150 * Math.sin(0.35)); cam.lookAt(46, 0, 0); cam.updateMatrixWorld();
+  cam.position.set(49 + 200 * Math.cos(0.25), 0, 200 * Math.sin(0.25)); cam.lookAt(46, 0, 0); cam.updateMatrixWorld(); rig.G.rot.visible = rig.G.enc.visible = rig.G.cover.visible = rig.G.hous.visible = false;
 };
 
 const SUB = 4, SHUTTER = 0.5;                                       // motion blur: 4 sub-frames over half a frame
