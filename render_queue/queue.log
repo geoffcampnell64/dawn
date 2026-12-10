@@ -17,3 +17,7 @@
 05:10:38 start 20_P2A_v01
 11:29:45 restart (container rebooted); requeued 20_P2A_v01
 11:29:55 start 20_P2A_v01
+11:39:14 done  20_P2A_v01
+11:39:14 start 21_deck
+11:40:37 done  21_deck
+11:40:37 start 25_P2B_v01

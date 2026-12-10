@@ -50,7 +50,7 @@ const PN={"1":"Part One","2":"Part Two","3":"Part Three","4":"Part Four","5":"Pa
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const deck=document.getElementById("deck"),cnt=document.getElementById("cnt"),sel=document.getElementById("part"),auto=document.getElementById("auto");
 deck.innerHTML=S.map((s,i)=>{
- if(s.kind==="video") return `<section class="s" data-i="${i}"><div class="frame"><video preload="none" playsinline controls poster="${esc(s.poster)}" data-src="${esc(s.src)}"></video></div>
+ if(s.kind==="video") return `<section class="s" data-i="${i}"><div class="frame"><video preload="none" playsinline controls data-src="${esc(s.src)}" data-s="${s.s}" data-e="${s.e}"></video></div>
   <div class="meta"><span><b>${PN[s.part]}</b> · ${esc(s.sec)}</span><span>${esc(s.t)} · ${s.dur} s</span><span>${esc((s.lines||[]).join(", "))}</span></div>
   <p class="nar">${esc(s.text)}</p></section>`;
  return `<section class="s" data-i="${i}"><div class="frame"><div class="card"><span class="tag">${esc(s.id)} · ${esc(s.line)} · planned, not rendered yet</span><div class="now">${s.now}</div></div></div>
@@ -60,19 +60,21 @@ const firsts={};S.forEach((s,i)=>{if(!(s.part in firsts))firsts[s.part]=i});
 sel.innerHTML=Object.entries(firsts).map(([p,i])=>`<option value="${i}">${PN[p]}</option>`).join("");
 let cur=0;
 function vid(i){return secs[i]?.querySelector("video")}
-function load(i){const v=vid(i);if(v&&!v.src)v.src=v.dataset.src}
+function load(i){const v=vid(i);if(v&&!v.src){v.preload="auto";v.src=v.dataset.src+"#t="+v.dataset.s;v.addEventListener("loadedmetadata",()=>{v.currentTime=+v.dataset.s},{once:true})}}
+function rewind(v){if(v.currentTime<+v.dataset.s-0.05||v.currentTime>=+v.dataset.e-0.05)v.currentTime=+v.dataset.s}
 function go(i,play){i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"});setCur(i,play)}
 function setCur(i,play){if(i!==cur){const o=vid(cur);if(o)o.pause()}cur=i;load(i);load(i+1);
  cnt.textContent=`${i+1} / ${secs.length}`;
  let p="1";for(const [k,v] of Object.entries(firsts))if(i>=v)p=k;sel.value=firsts[p];
- const v=vid(i);if(v&&play){v.play().catch(()=>{})}else if(!v&&play&&auto.getAttribute("aria-pressed")==="true"){clearTimeout(window._t);window._t=setTimeout(()=>{if(cur===i)go(i+1,true)},6000)}}
+ const v=vid(i);if(v&&play){rewind(v);v.play().catch(()=>{})}else if(!v&&play&&auto.getAttribute("aria-pressed")==="true"){clearTimeout(window._t);window._t=setTimeout(()=>{if(cur===i)go(i+1,true)},6000)}}
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){const i=+e.target.dataset.i;if(i!==cur)setCur(i,false)}},{root:deck,threshold:[.6]});
 secs.forEach(s=>io.observe(s));
-deck.addEventListener("ended",e=>{if(auto.getAttribute("aria-pressed")==="true")go(cur+1,true)},true);
+deck.addEventListener("timeupdate",e=>{const v=e.target;if(v!==vid(cur))return;if(v.currentTime>=+v.dataset.e){v.pause();v.currentTime=+v.dataset.e-0.04;if(auto.getAttribute("aria-pressed")==="true")go(cur+1,true)}},true);
+deck.addEventListener("play",e=>{rewind(e.target)},true);
 document.getElementById("prev").onclick=()=>go(cur-1,true);
 document.getElementById("next").onclick=()=>go(cur+1,true);
 sel.onchange=()=>go(+sel.value,false);
-auto.onclick=()=>{const on=auto.getAttribute("aria-pressed")!=="true";auto.setAttribute("aria-pressed",on);if(on){const v=vid(cur);v?v.play().catch(()=>{}):go(cur+1,true)}};
+auto.onclick=()=>{const on=auto.getAttribute("aria-pressed")!=="true";auto.setAttribute("aria-pressed",on);if(on){const v=vid(cur);if(v){rewind(v);v.play().catch(()=>{})}else go(cur+1,true)}};
 document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="ArrowRight"){e.preventDefault();go(cur+1,true)}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1,true)}});
 setCur(0,false);
 }</script></body></html>

@@ -78,17 +78,15 @@ for part, title, f, aud in SOURCES:
         for w in words(wj, key) if not wj.endswith('.words.json') else json.load(open(R + wj)):
             if f0 <= w[1] < f1: allw.append((w[0], at + w[1] - f0, at + w[2] - f0, L))
     tag = hashlib.md5((f + str(os.path.getmtime(path))).encode()).hexdigest()[:6]
+    name = f'{os.path.basename(f)[:-4]}_{tag}'
+    mp4 = MED + name + '.mp4'
+    if not os.path.exists(mp4):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf', 'scale=640:-2,fps=24', '-c:v', 'libx264', '-preset', 'veryfast',
+                        '-crf', '31', '-g', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '56k', '-ac', '1', '-movflags', '+faststart', mp4], check=True)
     for i, (s, e) in enumerate(zip(b, b[1:])):
-        name = f'{os.path.basename(f)[:-4]}_{tag}_{i:03d}'
-        mp4 = MED + name + '.mp4'; jpg = MED + name + '.jpg'
-        if not os.path.exists(mp4):
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s:.3f}', '-i', path, '-t', f'{e - s:.3f}', '-vf', 'scale=640:-2,fps=24',
-                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '31', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '56k', '-ac', '1',
-                            '-movflags', '+faststart', mp4], check=True)
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s + min(0.5, (e - s) / 2):.3f}', '-i', path, '-frames:v', '1', '-vf', 'scale=640:-2', '-q:v', '5', jpg], check=True)
         ws = [w for w in allw if w[1] < e and w[2] > s]
         lines = sorted({w[3] for w in ws}, key=lambda x: int(x[1:]))
-        slides.append(dict(part=part, sec=title, kind='video', src='media/' + name + '.mp4', poster='media/' + name + '.jpg',
+        slides.append(dict(part=part, sec=title, kind='video', src='media/' + name + '.mp4', s=round(s, 3), e=round(e, 3),
                            t=f'{int(s // 60)}:{s % 60:04.1f}–{int(e // 60)}:{e % 60:04.1f}', dur=round(e - s, 1),
                            lines=lines, text=' '.join(w[0] for w in ws)))
 
@@ -101,7 +99,7 @@ for r in rows:
     if (p, r['line']) in covered: continue
     slides.append(dict(part=p, sec='Plan (not rendered yet)', kind='plan', id=r['id'], line=r['line'], words=r['words'], now=r['now'], v=r['v']))
 json.dump(slides, open(OUT + 'slides.json', 'w'))
-used = {os.path.basename(x[k]) for x in slides for k in ('src', 'poster') if k in x}
+used = {os.path.basename(x['src']) for x in slides if 'src' in x}
 for f in os.listdir(MED):
     if f not in used: os.remove(MED + f)
 tpl = open(R + 'tools/review/deck_template.html').read()
