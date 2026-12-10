@@ -188,8 +188,8 @@ const Label: React.FC<{x: number; y: number; size: number; o: number; c?: string
   o <= 0 ? null : <div style={{position: 'absolute', [anchor]: anchor === 'left' ? x : 1920 - x, top: y, width: w, textAlign: anchor, opacity: o, color: c, fontSize: size, lineHeight: 1.2,
     fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '118%', fontVariantNumeric: 'tabular-nums'}}>{children}</div>;
 
-export const Wall: React.FC = () => {
-  const frame = useCurrentFrame(), t = WALL_AT + frame / FPS;
+export const Wall: React.FC<{at?: number}> = ({at = WALL_AT}) => {          // at: where the Sequence starts (the Part card's dissolve starts it early)
+  const frame = useCurrentFrame(), t = at + frame / FPS;
   const cam = camAt(t);
   const p = push(Math.min(t, T_PULL));
   const room = 1 - ramp(t, T_PULL + 0.1, T_PULL + 1.4);                  // the classroom gives way to the wall

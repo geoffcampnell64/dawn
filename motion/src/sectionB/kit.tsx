@@ -113,6 +113,54 @@ export const drawLive = (ctx: CanvasRenderingContext2D, web: LiveWeb, s: number,
     }
   }
   ctx.globalAlpha = 1;
+  return {X, Y, ok};
+};
+
+// ---- the curve web (docs/design_curves.md): the living ink web bound to a growth curve, the film's one fill for machine curves.
+// Nodes live in curve space: u = the x value (e.g. year), d = depth below the line (0 = on the line, 1 = the axis), biased
+// toward the line so the web hugs it. Each frame they are mapped through the chart's own scales, so the fill moves with the line
+// and every zoom (never lags); it is clipped to the area under the line up to the pen; a crest relay runs along the line into
+// the pen. Columns thinner than `minH` px (crushed by a zoom-out) are left empty rather than smeared along the axis.
+export type CurveWeb = {web: LiveWeb; u: Float32Array; d: Float32Array; near: Int32Array};
+export const makeCurveWeb = (u0: number, u1: number, pxPerU = 250, density = 3, seed = 23, bias = 1.8): CurveWeb => {
+  const H0 = 300, web = makeLive([{x: 0, y: 0, w: (u1 - u0) * pxPerU, h: H0}], density, seed);
+  const u = new Float32Array(web.n), d = new Float32Array(web.n), nr: number[] = [];
+  for (let i = 0; i < web.n; i++) { u[i] = u0 + web.x[i] / pxPerU; d[i] = Math.pow(web.y[i] / H0, bias); if (d[i] < 0.06) nr.push(i); }
+  nr.sort((a, b) => u[a] - u[b]);
+  return {web, u, d, near: Int32Array.from(nr)};
+};
+export type CurveWebOpts = {s: number; xOf: (u: number) => number; yLine: (u: number) => number; yBase: number; uStart: number; uEnd: number;
+  alpha?: number; amp?: number; relays?: number; epochLen?: number; minH?: number; crest?: number};
+export const drawCurveWeb = (ctx: CanvasRenderingContext2D, cw: CurveWeb, o: CurveWebOpts) => {
+  const {web, u, d} = cw, n = web.n, a = o.alpha ?? 1; if (a <= 0.01 || o.uEnd <= o.uStart) return;
+  const minH = o.minH ?? 6, X = new Float32Array(n), Y = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    if (u[i] > o.uEnd || u[i] < o.uStart) { X[i] = -1e5; Y[i] = 0; continue; }
+    const yl = o.yLine(u[i]), h = o.yBase - yl;
+    if (h < minH) { X[i] = -1e5; Y[i] = 0; continue; }
+    X[i] = o.xOf(u[i]); Y[i] = yl + 2 + d[i] * (h - 2);
+  }
+  // clip: the area under the line, from the start to the pen (1 px above the line so the top row of nodes sits on it)
+  const xe = o.xOf(o.uEnd), x0 = o.xOf(o.uStart), step = Math.max(1e-4, (o.uEnd - o.uStart) / Math.max(8, Math.ceil((xe - x0) / 4)));
+  ctx.save(); ctx.beginPath(); ctx.moveTo(x0, o.yBase + 4);
+  for (let x = o.uStart; x < o.uEnd; x += step) ctx.lineTo(o.xOf(x), o.yLine(x) - 1);
+  ctx.lineTo(xe, o.yLine(o.uEnd) - 1); ctx.lineTo(xe + 1, o.yBase + 4); ctx.closePath(); ctx.clip();
+  const r = drawLive(ctx, {...web, x: X, y: Y}, o.s, (x) => x > -1e4, a, true, o.epochLen ?? 0.7, o.amp ?? 1, o.relays ?? 1);
+  // the crest: relays riding just under the line from the start into the pen, hop by hop through the near-line nodes
+  const crests = o.crest ?? 2;
+  if (r && crests > 0) {
+    const hops: number[] = []; let lx = -1e9;
+    for (let q = 0; q < cw.near.length; q++) { const i = cw.near[q]; if (!r.ok[i]) continue; if (r.X[i] - lx >= 22) { hops.push(i); lx = r.X[i]; } }
+    if (hops.length > 4) for (let c = 0; c < crests; c++) {
+      const cyc = o.s / 1.1 + c / crests, k = Math.floor(cyc), p = Math.pow(cyc - k, 0.85), head = Math.floor(p * (hops.length + 3));
+      ctx.globalAlpha = a; ctx.strokeStyle = INKS[1 + ((k * 3 + c * 2) % (INKS.length - 1))]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2.4; ctx.beginPath();
+      let first = true;
+      for (let h = Math.max(0, head - 6); h <= Math.min(hops.length - 1, head); h++) { const i = hops[h]; first ? ctx.moveTo(r.X[i], r.Y[i]) : ctx.lineTo(r.X[i], r.Y[i]); first = false; }
+      ctx.stroke();
+      for (let h = Math.max(0, head - 6); h <= Math.min(hops.length - 1, head); h++) { const i = hops[h], w = h === head ? 8 : 6; ctx.fillRect(r.X[i] - w / 2, r.Y[i] - w / 2, w, w); }
+    }
+  }
+  ctx.restore(); ctx.globalAlpha = 1;
 };
 
 // ember (human work): warm body with a hot top edge
