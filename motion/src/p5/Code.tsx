@@ -49,7 +49,7 @@ export const Afternoon: React.FC<{at: number}> = ({at}) => {
     ctx.globalAlpha = 1;
   }, [s, planOut]);
   // the time axis: hours → years
-  const A = {l: 200, r: 1720, y: 860};
+  const A = {l: 200, r: 1720, y: 800};
   const HOURS_5Y = 4.5 * 8766;                                        // 4.5 years in hours
   const zoomU = smooth(u01(s, tFive, tFive + 1.6)), max = Math.exp(lerp(Math.log(8), Math.log(5.2 * 8766), zoomU));
   const xp = (h: number) => A.l + (h / max) * (A.r - A.l);
@@ -65,13 +65,13 @@ export const Afternoon: React.FC<{at: number}> = ({at}) => {
       <g opacity={axisOn}>
         <line x1={A.l} x2={A.r} y1={A.y} y2={A.y} stroke={LINE} strokeWidth={1.5} />
         {tk.map(([h, l]) => <g key={l} opacity={h <= max ? 1 : 0}><line x1={xp(h)} x2={xp(h)} y1={A.y} y2={A.y + 10} stroke={MIST} /><T x={xp(h)} y={A.y + 40} t={l} size={20} c={MIST} anchor="middle" mono /></g>)}
-        <rect x={A.l} y={A.y - 90} width={Math.max(1.5, xp(4) - A.l)} height={60} fill={INKS[1]} />
+        <rect x={A.l} y={A.y - 100} width={Math.max(1.5, xp(4) - A.l)} height={70} fill={INKS[1]} />
         <T x={Math.max(xp(4), A.l + 4) + 14} y={A.y - 50} t={zoomU < 0.5 ? 'an afternoon · 4 hours' : 'the afternoon'} size={26} c={INKS[1]} />
-        {wait > 0 && <rect x={A.l} y={A.y - 190} width={xp(wait) - A.l} height={70} fill={STEEL_D} />}
+        {wait > 0 && <rect x={A.l} y={A.y - 230} width={xp(wait) - A.l} height={110} fill={STEEL_D} />}
         {[[tPer, 'permits', 0.18], [tRev, 'reviews', 0.5], [tLaw, 'lawsuits', 0.8]].map(([t, l, u]) => <g key={l as string} opacity={fade(s, t as number, (t as number) + 0.3)}>
-          <T x={xp(HOURS_5Y * (u as number))} y={A.y - 210} t={l as string} size={28} anchor="middle" /></g>)}
-        <g opacity={fade(s, tGr, tGr + 0.4)}><line x1={xp(HOURS_5Y)} x2={xp(HOURS_5Y)} y1={A.y - 240} y2={A.y} stroke={WHITE} strokeWidth={2} />
-          <T x={xp(HOURS_5Y) + 14} y={A.y - 262} t="ground breaks · 4.5 years" size={30} /></g>
+          <T x={xp(HOURS_5Y * (u as number))} y={A.y - 250} t={l as string} size={28} anchor="middle" /></g>)}
+        <g opacity={fade(s, tGr, tGr + 0.4)}><line x1={xp(HOURS_5Y)} x2={xp(HOURS_5Y)} y1={A.y - 290} y2={A.y} stroke={WHITE} strokeWidth={2} />
+          <T x={xp(HOURS_5Y) - 14} y={A.y - 312} anchor="end" t="ground breaks · 4.5 years" size={30} /></g>
       </g>
     </Svg>
     <Caption t="US Council on Environmental Quality, 'Environmental Impact Statement Timelines (2010-2018)', 2020: 4.5 years on average from notice of intent to record of decision; litigation can add years" o={fade(s, tFive + 0.4, tFive + 1)} c={MIST} />
@@ -84,7 +84,7 @@ export const CellCopy: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), tCell = cue('L107', 'cell'), tCopy = cue('L107', 'copy'), tBuild = cue('L107', 'builds'), tProd = cue('L107', 'production');
   const per = (pts: [number, number][]) => pts.reduce((a, p, i) => { const q = pts[(i + 1) % pts.length]; return a + Math.hypot(q[0] - p[0], q[1] - p[1]); }, 0);
   const d = (pts: [number, number][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join('') + 'Z';
-  const copy = CELL.map(([x, y]) => [x * 0.42 + 40, y * 0.42 + 120] as [number, number]);
+  const copy = CELL.map(([x, y]) => [x * 0.55 - 271, y * 0.55 + 41] as [number, number]);
   const L1 = per(CELL), L2 = per(copy), g1 = snap((s - tCell) / 0.9), g2 = snap((s - tCopy) / 1.1), fill = smooth(u01(s, tBuild, tProd + 0.5));
   const off = 1 - fade(s, tProd + 0.6, tProd + 1.2);
   const canvas = useCanvas((ctx) => {                                // the copy fills with machines (ink units) as it is built
@@ -101,9 +101,9 @@ export const CellCopy: React.FC<{at: number}> = ({at}) => {
     <Svg>
       <g opacity={off}>
         <path d={d(CELL)} fill="none" stroke={INKS[5]} strokeWidth={2.5} strokeDasharray={`${L1 * g1} ${L1}`} />
-        <path d={d(copy)} fill="none" stroke={INKS[5]} strokeWidth={2} strokeDasharray="10 7" opacity={g2 > 0 ? 1 : 0} style={{clipPath: `inset(0 ${(1 - g2) * 100}% 0 0)`}} />
-        <g opacity={fade(s, tCell + 0.4, tCell + 0.8)}><T x={1180} y={560} t="one factory cell" size={30} /></g>
-        <g opacity={fade(s, tCopy + 0.6, tCopy + 1.0)}><T x={copy[1][0]} y={copy[1][1] - 18} t="its copy" size={30} /></g>
+        <path d={d(copy)} fill="none" stroke={INKS[5]} strokeWidth={2} strokeDasharray="12 7" opacity={g2 > 0 ? 1 : 0} style={{clipPath: `inset(0 ${(1 - g2) * 100}% 0 0)`}} />
+        <g opacity={fade(s, tCell + 0.4, tCell + 0.8)}><T x={1450} y={720} t="one factory cell" size={34} /></g>
+        <g opacity={fade(s, tCopy + 0.6, tCopy + 1.0)}><T x={40} y={330} t="its copy" size={34} /></g>
       </g>
     </Svg>
     <Caption t="NASA Michoud Assembly Facility, New Orleans: the Vertical Assembly Center, which welds SLS core-stage tanks (time-lapse, Dec 2023; NASA, public domain) · the outline and its copy are illustrative" o={fade(s, at + 0.3, at + 0.9)} />
@@ -128,10 +128,13 @@ export const CubesReturn: React.FC<{at: number}> = ({at}) => {
   const take = smooth(u01(s, at + 0.6, tFrom + 0.4)), robot = smooth(u01(s, tFrom - 1.4, tFrom - 0.6));
   const yaw = (25 + 14 * (s - at) / 7) * Math.PI / 180, pitch = 12 * Math.PI / 180, d = 7.4 - 0.25 * (s - at) / 7;
   const target = new THREE.Vector3(-0.3, 1.0, 0.3);
-  useLayoutEffect(() => {
-    setHumans(world, HUMANS_END); setGlass(world, 0);
+  {
     const cam = world.camera; cam.position.set(target.x + d * Math.sin(yaw) * Math.cos(pitch), target.y + d * Math.sin(pitch), target.z + d * Math.cos(yaw) * Math.cos(pitch));
     cam.lookAt(target); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  }
+  useLayoutEffect(() => {
+    setHumans(world, HUMANS_END); setGlass(world, 0);
+    const cam = world.camera;
     world.key.position.set(target.x - 6, target.y + 9, target.z + 7); world.key.target.position.copy(target); world.key.target.updateMatrixWorld();
     world.fill.position.set(target.x + 9, target.y + 3, target.z - 2); world.fill.target.position.copy(target); world.fill.target.updateMatrixWorld();
     const h = 1.96 * take, {sheath, robot: rb} = extra;

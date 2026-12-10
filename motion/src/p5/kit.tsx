@@ -106,5 +106,5 @@ export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: u
 export const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>{children}</svg>;
 export const T: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'middle' | 'end'; mono?: boolean; o?: number; w?: number}> = ({x, y, t, size = 26, c = WHITE, anchor = 'start', mono, o = 1, w}) => (
   <text x={x} y={y} textAnchor={anchor} fill={c} opacity={o} fontFamily={mono ? F_MACHINE : F_NARRATOR} fontWeight={w ?? (mono ? 400 : 300)} fontSize={size}
-    style={{fontStretch: mono ? undefined : '125%', fontVariantNumeric: 'tabular-nums'}}>{t}</text>
+    stroke="rgba(0,0,0,0.55)" strokeWidth={4} style={{paintOrder: 'stroke', fontStretch: mono ? undefined : '125%', fontVariantNumeric: 'tabular-nums'}}>{t}</text>
 );

@@ -56,3 +56,7 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - Part Three burst: cut.
 - Music/SFX: wait for picture lock.
 - Part cards: the fade IN is liked; the exit must not hard-cut. Options being designed (docs/card_out_options.md).
+- (10 Dec, chat) Singularity loop A17-A19: no cuts/zoom jumps inside the growth; smooth, explosive, vivid: "the atom of the idea of the whole thing".
+- METR A11: bring back the live network texture filling the area under the curve, scaling with the axis.
+- A15 researcher vs AI week: show OUTPUT: two clocks start equal, the AI's speeds up; its stack of work skyrockets; its network activity accelerates in lockstep.
+- Section B premise: put the two rough dates on screen when said (AI researcher ~2027; superintelligence 2028-29); replace the flat ruler with a vivid, honest depiction of rapid change.

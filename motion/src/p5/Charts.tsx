@@ -52,7 +52,7 @@ export const Doubling: React.FC<{at: number}> = ({at}) => {
         <T x={P.l - 18} y={yp(v) + 7} t={`${v}`} size={20} c={MIST} anchor="end" mono /></g>)}
       {YRS.map((y, k) => <T key={y} x={P.l + bw * (k + 0.5)} y={P.b + 40} t={String(y)} size={20} c={MIST} anchor="middle" mono />)}
       {YRS.slice(0, shown).map((y, k) => <T key={y} x={P.l + bw * (k + 0.5)} y={yp(N[k]) - 16} t={`${N[k]}`} size={30} anchor="middle" o={fade(s, land[k] + 0.3, land[k] + 0.6)} />)}
-      <g opacity={lab}><T x={P.r + 40} y={yp(32) + 10} t="×2 every year" size={40} /><T x={P.r + 40} y={yp(32) + 44} t="1 square = 1 factory cell" size={21} c={MIST} mono /></g>
+      <g opacity={lab}><T x={P.r + 40} y={yp(32) + 10} t="doubling every year" size={40} /><T x={P.r + 40} y={yp(32) + 44} t="1 square = 1 factory cell" size={21} c={MIST} mono /></g>
     </Svg>
     <Head t="Factory cells in a zone" sub="illustrative: a yearly doubling, not a simulation series · linear axis, zooming out" o={fade(s, at + 0.1, at + 0.6)} />
     <Src t="Illustrative only · the film's simulation has no series for zone capacity; this shows what 'doubles roughly every year' means on a linear scale" />
