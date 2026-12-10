@@ -99,11 +99,11 @@ export const Probe: React.FC<{at: number; end: number}> = ({at, end}) => {
   const C = useMemo(() => ({sim: cue('L143', 'simulation'), test: cue('L143', 'test'), thirties: cue('L143', 'thirties', 1, true), before: cue('L143', 'before', 2), probe: cue('L143', 'probe'), way: cue('L143', 'way', 1, true)}), []);
   const u = easeInOut(u01(t, at, end));
   const k = lerp(1.0, 0.42, u), px = lerp(0, 330, u), py = lerp(0, -170, u);
-  const PX = 1300, PY = 520;                                              // the probe's centre in the still
-  const mask = `radial-gradient(circle at ${PX}px ${PY}px, #000 0px, #000 300px, transparent 420px)`;
+  const PX = 1180, PY = 560;                                              // the probe's centre in the still
+  const mask = `radial-gradient(circle at ${PX}px ${PY}px, #000 0px, #000 520px, transparent 600px)`;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     {/* backdrop: the still with the probe cut away (black space and the Sun point) */}
-    <AbsoluteFill style={{WebkitMaskImage: `radial-gradient(circle at ${PX}px ${PY}px, transparent 0px, transparent 380px, #000 460px)`}}>
+    <AbsoluteFill style={{WebkitMaskImage: `radial-gradient(circle at ${PX}px ${PY}px, transparent 0px, transparent 560px, #000 640px)`}}>
       <Img src={staticFile('p7/probe.jpg')} style={{width: W, height: H, filter: 'contrast(1.06) brightness(0.95)'}} />
     </AbsoluteFill>
     {/* the probe, travelling away */}

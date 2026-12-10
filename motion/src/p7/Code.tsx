@@ -357,7 +357,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
   const C = useMemo(() => ({four: cue('L141', 'four'), seven: cue('L141', 'seven'), endangered: cue('L141', 'endangered', 1, true)}), []);
   const lit = useMemo(() => { const r = rng(7000); const a = Array.from({length: 7000}, (_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     const s = new Uint8Array(7000); a.slice(0, 2800).forEach((i) => (s[i] = 1)); return s; }, []);
-  const COLS = 125, ROWS = 56, S = 12, G = 2.4, X0 = 960 - (COLS * (S + G)) / 2, Y0 = 250;
+  const COLS = 125, ROWS = 56, S = 10, G = 2.2, X0 = 960 - (COLS * (S + G)) / 2, Y0 = 236;
   const fill = u01(t, at + 0.1, C.seven + 0.4), litK = u01(t, C.four - 0.1, C.four + 0.9);
   const canvas = useCanvas((ctx) => {
     for (let i = 0; i < 7000; i++) {

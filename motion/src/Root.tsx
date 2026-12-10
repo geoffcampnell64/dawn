@@ -51,6 +51,7 @@ import {CardOutTest, CARD_OUT_FRAMES} from './cardout/CardOut';
 
 import {P5, P5_FRAMES} from './p5/P5';
 import {P7, P7_FRAMES} from './p7/P7';
+import {P4, P4_FRAMES} from './p4/P4';
 export const Root: React.FC = () => (
   <>
     <Composition id="Test" component={() => <div style={{background: '#0B0D12', width: '100%', height: '100%'}} />} durationInFrames={2 * FPS} fps={FPS} width={W} height={H} />
@@ -134,5 +135,6 @@ export const Root: React.FC = () => (
     <Composition id="CARD-OUT-TEST" component={CardOutTest} durationInFrames={CARD_OUT_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="P5" component={P5} durationInFrames={P5_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="P7" component={P7} durationInFrames={P7_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="P4" component={P4} durationInFrames={P4_FRAMES} fps={FPS} width={W} height={H} />
   </>
 );
