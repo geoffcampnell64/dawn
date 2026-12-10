@@ -39,7 +39,7 @@ def grain(im, s=5):
 def caption(d, t):
     d.text((110, H - 58), t, font=mono(17), fill=(150, 132, 112))
 def tag(d, t):  # the mock's own banner, top-right, so nobody mistakes it for a final frame
-    f = mono(18); w = d.textlength(t, font=f); d.text((W - 60 - w, 40), t, font=f, fill=(120, 110, 100))
+    f = mono(18); w = d.textlength(t, font=f); d.rectangle((W - 72 - w, 34, W - 48, 64), fill=(0, 0, 0, 150)); d.text((W - 60 - w, 40), t, font=f, fill=(170, 160, 150))
 
 # ---------------------------------------------------------------- M1 182.9 s "rocks like basalt it slowly dissolves them"
 def m1():
@@ -82,8 +82,8 @@ def m1():
 def m2():
     im = grade(cover(PUB / 'crusher24_4k.png', cx=0.5, cy=0.55), sat=0.75, con=1.15, bright=0.85, warm=0.15)
     im = shade(im, left=0.8, top=0.55, bottom=0.75); d = ImageDraw.Draw(im, 'RGBA')
-    V = 1 / 2.9                                                   # one tonne of basalt, m³ (density ≈ 2.9 t/m³)
-    steps = [('a 70 cm block', 0.70), ('10 cm', 0.10), ('1 cm', 0.01), ('1 mm', 1e-3), ('flour, 0.1 mm', 1e-4)]
+    V = 1.0                                                       # the boulder: one cubic metre of basalt (≈ 2.9 t)
+    steps = [('the 1 m boulder', 1.0), ('10 cm', 0.10), ('1 cm', 0.01), ('1 mm', 1e-3), ('flour, 0.1 mm', 1e-4)]
     x0, y0, dx = 110, 820, 330
     d.line((x0, y0, x0 + dx * 4, y0), fill=WHITE + (120,), width=1)
     for i, (lab, g) in enumerate(steps):
@@ -91,12 +91,12 @@ def m2():
         d.ellipse((x - 6, y0 - 6, x + 6, y0 + 6), fill=(CREST if on else WHITE) + (255,))
         d.text((x - 4, y0 - 44), lab, font=mono(22), fill=CREST if on else WHITE)
         d.text((x - 4, y0 + 18), f'{float(f"{area:.2g}"):,.0f} m²', font=mono(22), fill=CREST if on else MIST)
-    d.text((110, 560), 'one tonne of basalt, ground to flour', font=mono(22), fill=MIST)
+    d.text((110, 560), 'the same boulder, ground to flour', font=mono(22), fill=MIST)
     d.text((106, 590), f'{float(f"{6 * V / 1e-4:.2g}"):,.0f} m²', font=arch(110, 300), fill=CREST)
-    d.text((112, 722), 'of surface for the rain: about 2 hectares, at least', font=mono(24), fill=WHITE)
+    d.text((112, 722), 'of surface for the rain: 6 hectares, about 8 football pitches', font=mono(24), fill=WHITE)
     d.text((110, 96), 'Grind it', font=arch(60), fill=WHITE)
     d.text((112, 172), 'the surface grows as the grains shrink', font=mono(22), fill=MIST)
-    caption(d, 'Crushing plant discharge, a working quarry (Pixabay 119924) · surface of 1 t (0.345 m³) as cubes of side d: 6 × V ÷ d (arithmetic; real grains are rougher, so more)')
+    caption(d, 'Crushing plant discharge, a working quarry (Pixabay 119924) · surface of 1 m³ cut into cubes of side d = 6 m ÷ d (arithmetic; flour = P80 100 µm, Beerling et al. 2020)')
     tag(d, 'MOCK M2 · 196.3 s · "Grind the same rock as fine as flour"')
     return grain(im)
 
@@ -128,7 +128,7 @@ def ortho_fwd(lat, lon, lat0, lon0, R, cx, cy):
 def m3():
     LAT0, LON0, R, CX, CY = 32, -88, 520, 1250, 590
     im = grade(ortho(ROOT / 'motion/public/earth/earth-blue-marble.jpg', LAT0, LON0, R, CX, CY), sat=0.55, con=1.1, bright=0.9, warm=0.35)
-    GT, RATE = 30e9, 40.0                                  # MOCK: "tens of billions" as 30 Gt/yr; 40 t/ha (Beerling et al. 2020 application rate)
+    GT, RATE = 20e9, 40.0                                  # docs/field_brief_reality.md §3 central: ~20 Gt/yr in 2040 (range 11-47); 40 t/ha (Beerling et al. 2020)
     km2 = GT / RATE / 100; side = math.sqrt(km2)            # 7.5 million km² -> 2,739 km a side
     sq_lat, sq_lon = 40.0, -97.0
     pts = []
@@ -152,7 +152,7 @@ def m3():
     for yr, lab in [(2040, '2040'), (2140, '2140 · 100 years'), (2290, '2290 · 250 years')]:
         d.line((xp(yr), y0 - 9, xp(yr), y0 + 9), fill=WHITE, width=2); d.text((xp(yr) - (0 if yr == 2040 else 80), y0 - 42), lab, font=mono(20), fill=WHITE)
     d.ellipse((xp(2052) - 7, y0 - 7, xp(2052) + 7, y0 + 7), fill=EMBER + (255,)); d.text((xp(2052) + 12, y0 + 12), 'year 12 of the sweep', font=mono(18), fill=MIST)
-    caption(d, f'NASA Blue Marble (public domain), re-toned · area: {GT/1e9:.0f} billion t ÷ {RATE:.0f} t/ha = {km2/1e6:.1f} million km² (MOCK value for "tens of billions"; rate after Beerling et al. 2020)')
+    caption(d, f'NASA Blue Marble (public domain), re-toned · area: {GT/1e9:.0f} billion t ÷ {RATE:.0f} t/ha = {km2/1e6:.1f} million km² (field brief central · ≈ 1/3 of world cropland, FAO)')
     tag(d, 'MOCK M3 · 224.4 s · "...tens of billions of tonnes of rock a year"')
     return grain(im, 4)
 
@@ -164,9 +164,9 @@ def m4():
         t = Image.open(PUB / path).convert('RGB').crop(box); k = max(size[0] / t.width, size[1] / t.height)
         t = t.resize((max(size[0], round(t.width * k)), max(size[1], round(t.height * k))), Image.LANCZOS).crop((0, 0) + size)
         return grade(t, **g)
-    base, top_px, GT_MAX = 900, 300, 80.0; ppg = (base - top_px) / GT_MAX
+    base, top_px, GT_MAX = 900, 300, 90.0; ppg = (base - top_px) / GT_MAX
     MINING = [('sand, gravel, crushed rock, limestone, clay', 45, ('px_gravel_plant.jpg', (100, 240, 500, 390))), ('metal ores', 10, ('px_gravel_plant.jpg', (650, 270, 950, 390))), ('coal', 9, ('px_gravel_plant.jpg', (380, 300, 640, 400)))]   # MOCK (UNEP IRP GRO 2024, 2020 split, to verify)
-    ROCK = (20, 60)                                                                                                                      # MOCK band: "tens of billions"
+    ROCK = (16, 80)                                                                                                                      # field brief §3: 350 ppm path, 16-32 Gt/yr over 250 yr to 40-80 over 100 yr
     d = ImageDraw.Draw(im, 'RGBA'); bx, bw = 210, 190
     y = base
     for i, (lab, gt, tx) in enumerate(MINING):
@@ -183,7 +183,7 @@ def m4():
     d.line((rx - 14, base - hi * ppg, rx - 14, base - lo * ppg), fill=CREST, width=2)
     d.text((rx, base - hi * ppg - 70), 'rock ground and spread', font=mono(24), fill=CREST); d.text((rx, base - hi * ppg - 40), 'tens of billions of t a year', font=mono(22), fill=MIST)
     d.line((140, base, 1300, base), fill=WHITE + (200,), width=2)
-    for g in (0, 20, 40, 60, 80):
+    for g in (0, 20, 40, 60, 80):  # linear
         yy = base - g * ppg; d.line((140, yy, 150, yy), fill=WHITE, width=1); d.text((60, yy - 12), f'{g}', font=mono(18), fill=MIST)
     d.text((60, top_px - 50), 'billion tonnes a year · linear', font=mono(18), fill=MIST)
     d.text((110, 96), 'The size of all mining today', font=arch(60), fill=WHITE)

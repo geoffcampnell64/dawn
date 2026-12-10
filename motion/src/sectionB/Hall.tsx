@@ -22,13 +22,14 @@ import {Caption, INKS, hash, rng, smooth, snap, useCanvas} from './kit';
 import {cueIn, Word} from './spoken';
 import hall from './hall.json';
 import l23 from '../../../vo/P1v2/L23.words.json';
+import {HallV3} from './HallV3';
 
 // ---- word cues, seconds into L23 (new take) ----
 const WD = l23 as unknown as Word[];
 const w = (word: string, n = 1) => cueIn(WD, 'L23 (vo/P1v2)', word, n);
 const U = {country: w('country'), data: w('data'), first: w('first'), works: w('works'), inside: w('inside'), building: w('building'), next: w('next'),
   that: w('that changes'), once: w('once'), start: w('start'), finish: w('finish')};
-export type HallVariant = 'A' | 'C';
+export type HallVariant = 'A' | 'C' | 'D' | 'E';   // D/E: v3 (docs/hall_v3.md), in HallV3.tsx
 
 // ---- 3D ----
 type V = [number, number, number];
@@ -221,7 +222,9 @@ const jobSquare = (ctx: CanvasRenderingContext2D, u: number, speck: ReturnType<t
   const land = snap((u - U.finish) / 0.3); if (land > 0) drawMind(ctx, speck, 3 + u, SQ.x, SQ.y, 30 * land);
 };
 
-export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'C'}) => {
+export const Hall: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'C', t0}) =>
+  variant === 'D' || variant === 'E' ? <HallV3 variant={variant} /> : <HallAC t0={t0} variant={variant} />;
+const HallAC: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'C'}) => {
   const frame = useCurrentFrame(), u = frame / FPS, VR = variant;
   const cam = camAt(u, VR);
   const tpl = useMemo(() => Array.from({length: 48}, (_, i) => buildMind(9000 + i * 7919, 12, 16, 40, true)), []);

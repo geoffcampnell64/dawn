@@ -133,7 +133,7 @@ export const Power: React.FC = () => {
         const nx = 30, ny = Math.max(1, Math.round(h / 6)), pw = (CX1 - CX0) / nx, ph = h / ny;
         for (let a2 = 0; a2 < nx; a2++) for (let b2 = 0; b2 < ny; b2++) {
           const c = INKS[1 + Math.floor(hash(Math.floor(a2 / 5) + Math.floor(b2 / 4) * 7, hash(a2, b2) > 0.9 ? ep : 5) * (INKS.length - 1))];
-          ctx.globalAlpha = 0.7 + 0.3 * (hash(a2 * 31 + b2, ep) > 0.85 ? 1 : 0); ctx.fillStyle = c;
+          ctx.globalAlpha = 0.55 + 0.35 * (hash(a2 * 31 + b2, ep) > 0.85 ? 1 : 0); ctx.fillStyle = c;
           ctx.fillRect(CX0 + a2 * pw + 0.8, top + b2 * ph + 0.8, pw - 1.6, ph - 1.6);
         }
       }
@@ -188,7 +188,7 @@ export const Power: React.FC = () => {
         <Tag x={(CX0 + CX1) / 2} y={CB + 40} t="end of 2040" size={22} anchor="middle" mono c={K.white} />
         <g opacity={fade(s, CUE.sim, CUE.sim + 0.5)}><Tag x={(CX0 + CX1) / 2} y={CB + 66} t="simulation" size={19} anchor="middle" c={K.mist} mono /></g>
       </g>
-      <g opacity={l17}><Tag x={CX0 - 16} y={cy(total) + 30} t="about 17 TW" size={40} anchor="end" /></g>
+      <g opacity={l17}><Tag x={(CX0 + CX1) / 2} y={cy(total) - 18} t="about 17 TW" size={40} anchor="middle" /></g>
       <g opacity={l4}>
         <path d={`M${CX0 - 10},${cy(0)} H${CX0 - 22} V${cy(NOW_TW)} H${CX0 - 10}`} fill="none" stroke={K.white} strokeWidth={1.5} />
         <Tag x={CX0 - 30} y={cy(NOW_TW / 2) + 2} t="now: about 3.5 TW" size={24} anchor="end" mono />

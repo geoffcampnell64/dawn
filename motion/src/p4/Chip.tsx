@@ -80,7 +80,7 @@ const Floorplan: React.FC<{s: number}> = ({s}) => {
 };
 
 // --- B-D: the memory stack in cross-section, to scale (µm). JEDEC HBM3: a 12-high stack is at most 720 µm tall. ---
-const S = 0.75;                                   // px per µm (1 mm = 750 px)
+const S = 0.7;                                    // px per µm (1 mm = 700 px)
 const SX0 = 150, SW = 1800, BASE_Y = 860;         // section left (px), section width (µm), bottom of the logic die (px)
 const LOGIC = 60, DRAM = 45, BOND = 10, NDIE = 12, COOLH = 34;
 const TSV_X = [260, 310, 360, 410, 460, 960, 1010, 1060, 1110, 1610, 1660, 1710];   // µm across the section (three TSV arrays)
@@ -181,7 +181,7 @@ const Stack: React.FC<{s: number}> = ({s}) => {
       </g>
       <g opacity={lCool}><line x1={SX0 + SW * S - 40} x2={RX + 28} y1={coolY} y2={coolY} stroke={COOL_G} strokeWidth={1} />
         <Tag x={RX + 34} y={coolY + 8} t="coolant channels" size={28} c={COOL_G} />
-        <Tag x={RX + 34} y={coolY + 36} t="between the layers · in development" size={18} c={COOL_G} mono /></g>
+        <Tag x={RX + 34} y={coolY + 36} t="in development" size={18} c={COOL_G} mono /></g>
       {/* 1 mm, up the stack */}
       <g opacity={mm}>
         <line x1={RX} x2={RX} y1={BASE_Y} y2={BASE_Y - 1000 * S * mm} stroke={COOL_G} strokeWidth={3} />
@@ -192,9 +192,9 @@ const Stack: React.FC<{s: number}> = ({s}) => {
       </g>
       {/* 1 cm, across a board: ten times as far, off the screen */}
       <g opacity={cm}>
-        <line x1={SX0} x2={SX0 + 10000 * S * cm} y1={BASE_Y + 120} y2={BASE_Y + 120} stroke={STEEL} strokeWidth={3} />
-        <line x1={SX0} x2={SX0} y1={BASE_Y + 108} y2={BASE_Y + 132} stroke={STEEL} strokeWidth={2} />
-        <Tag x={SX0 + 4} y={BASE_Y + 100} t="1 cm across a circuit board: ten times as far, off the screen →" size={22} c={STEEL} mono />
+        <line x1={SX0} x2={SX0 + 10000 * S * cm} y1={BASE_Y + 134} y2={BASE_Y + 134} stroke={STEEL} strokeWidth={3} />
+        <line x1={SX0} x2={SX0} y1={BASE_Y + 122} y2={BASE_Y + 146} stroke={STEEL} strokeWidth={2} />
+        <Tag x={SX0 + 4} y={BASE_Y + 118} t="1 cm across a circuit board: ten times as far, off the screen →" size={22} c={STEEL} mono />
       </g>
     </Svg>
   </>;
@@ -392,7 +392,7 @@ export const Chip: React.FC = () => {
     : s < CUE.by - 0.15 ? ['Between chips', 'drawn visible: real links use infrared light, about 1.3 µm']
     : ['Arithmetic, optically', 'early 2030s · illustrative'];
   const src = s < CUE.and ? 'AI-assisted chip placement: Mirhoseini et al., Nature 2021 (method debated) · drawing illustrative'
-    : s < CUE.light - 0.1 ? 'High-bandwidth memory: 12 memory chips on a logic chip, joined by through-silicon vias; JEDEC HBM3 stack height ≤ 720 µm · interlayer liquid cooling: research prototypes · drawn, not a micrograph'
+    : s < CUE.light - 0.1 ? 'High-bandwidth memory: 12 memory chips on a logic chip, joined by through-silicon vias; JEDEC HBM3 stack ≤ 720 µm · cooling between layers: prototypes · drawn, not a micrograph'
     : s < CUE.by - 0.15 ? 'Co-packaged optics: laser light in glass fibre between chips (e.g. Nvidia, Broadcom 2025) · light drawn visible; real links use infrared · drawing illustrative'
     : 'Photonic processor running AI models: Ahmed et al. (Lightmatter), Nature 2025 · a mesh of interferometers; brightness from a real 2x2 interference calculation · illustrative';
   return <AbsoluteFill style={{background: '#000'}}>

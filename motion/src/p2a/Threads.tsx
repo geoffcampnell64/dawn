@@ -116,7 +116,7 @@ const drawDensity = (ctx: CanvasRenderingContext2D, off: HTMLCanvasElement, t: n
     }
   }
   if (!IMG) IMG = new ImageData(W, H);
-  const d = IMG.data, L = mode === 'trail' ? LUT_TRAIL : LUT_PAPER, G = mode === 'trail' ? 0.16 : 0.12;
+  const d = IMG.data, L = mode === 'trail' ? LUT_TRAIL : LUT_PAPER, G = mode === 'trail' ? 0.12 : 0.12;
   for (let p = 0; p < W * H; p++) {
     const v = BUF[p]; if (v <= 0) { d[p * 4 + 3] = 0; continue; }
     const a = Math.min(255, Math.round(255 * (1 - Math.exp(-v * G)))), q = a * 3;
@@ -132,7 +132,8 @@ const drawDensity = (ctx: CanvasRenderingContext2D, off: HTMLCanvasElement, t: n
   // where each lost run stops: a spark (trail) or an ink nick (paper), bright as the cut passes, then settled
   for (let r = 0; r < R.NL; r++) {
     const tc = cutTime(R.end[r]); if (t < tc) continue;
-    const fl = Math.max(0, 1 - (t - tc) / 0.5), x = xp(R.end[r]), y = rowY(r), s = 1.3 + 3 * fl;
+    const fl = Math.max(0, 1 - (t - tc) / 0.5), x = xp(R.end[r]), fan = smooth(u01(R.end[r], TODAY, 2027.7)), s = 1.3 + 3 * fl;
+    const y = YC + TH.kn[r] + (rowY(r) - YC - TH.kn[r]) * fan;          // on the thread, also inside the opening fan
     ctx.fillStyle = mode === 'trail' ? `rgba(200,245,255,${0.12 + 0.6 * fl})` : `rgba(31,127,166,${0.35 + 0.55 * fl})`;
     ctx.fillRect(x - s / 2, y - s / 2, s, s);
   }
