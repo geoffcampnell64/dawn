@@ -1,165 +1,209 @@
-// A17-A19 (L13): the feedback loop, in the agreed MINDS style (abstract/Minds.tsx: organic minds in the seven stark inks on
-// black, hairline links that form and break, bold relay paths handed mind to mind, no glow, motion that holds then snaps).
-// Left: generations arrive faster and faster around a ring (the loop); once the ring is closed a bright relay comet with a
-// trail laps it, speeding up until it blurs into a ring of light; a chip outline appears and the ring presses against it (the
-// limits of the chips), and the comet is held back to a steady lap. Right: the chart beside it, the effective computing power
-// of today's chips (x today) on a linear axis that zooms out in steps; each doubling takes half as long as the last, then
-// returns fall and the curve bends smoothly into a soft band, the unknown limit of the chips. Illustrative, not a forecast.
+// A17-A19 (L13) v04, "The climb" (docs/design_loop.md): one continuous full-frame linear chart. x = time since the loop starts
+// (0-3 months, fixed); y = effective computing power of the same chips (× start). The loop rides the curve's tip: a ring around the
+// newest generation (a live MINDS mind), a comet lapping it once per generation (θ = 2π·log2 v); each lap lands a doubling and a
+// new mind is born at the head, while older ones fall away down the curve (the newest 8 drawn as minds, older as squares).
+// The camera is locked to the generations (head held at 80% height), so the pull-back accelerates without a single jump; from
+// 21.40 s it runs ahead (cubic Hermite, matched slope) and stops at 1.15 million, so the last doublings rocket up a static frame
+// and slam into the steel "limit (unknown)" line on "limits" (23.30 s). Illustrative, not a forecast; no glow, no ember.
 // Frame 0 = the start of L13 (word-timed from vo/P1/words.json).
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {F_MACHINE, FPS, H, W} from '../lib/theme';
+import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {K, Svg, Tag} from '../charts/ChartKit';
 
 const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const c01 = (x: number) => Math.max(0, Math.min(1, x));
 const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
-// generation arrivals (s into L13): the first works for "a month", the next takes "a couple of weeks", then faster and faster
-const ARR = [0.2, 11.86, 14.0, 15.3, 15.95, 16.45, 16.85, 17.15, 17.36, 17.52, 17.64, 17.74, 17.82];
-const LABEL: [number, string][] = [[7.54, '1 month'], [12.72, '2 weeks'], [15.3, '1 week'], [15.95, '3 days'], [16.45, '1 day'], [16.85, 'hours'], [17.36, 'minutes']];
-const N = ARR.length, CX = 560, CY = 560;
-const HALF = 330;                                    // the chip outline (half its side)
-const T_CHIP = 19.68, T_LIMIT = 23.3, T_HELD = 23.9;
+const STEEL = '#AFB7C2', STEEL_D = '#7A8498';
 
-// ---- the comet: laps the ring once it is closed, doubling its speed every 0.9 s until it blurs (capped at 10 laps a second);
-// at the chip's limit it is held back to a steady lap
-const T_COMET = ARR[N - 1];
-const omega = (s: number) => {
-  if (s < T_COMET) return 0;
-  const fast = Math.min((Math.PI * 2) / 1.4 * Math.pow(2, (s - T_COMET) / 0.9), Math.PI * 2 * 10);
-  const slow = (Math.PI * 2) / 1.8, k = snap(clamp01((s - T_LIMIT) / 1.4));
-  return fast + (slow - fast) * k;
-};
-
-// ---- the chart: v = effective computing power (x today); w = weeks since the loop starts.
-// Before the limit, each doubling takes half as long as the last (4, 2, 1 … weeks): w = 8 (1 - 1/v). Returns then fall as v nears
-// the limit C: w gains tau * (-ln(1 - u) - u), u = v / C, so the curve bends smoothly into the band and never crosses it.
-const C = 1e7, TAU = 0.6;
+// ---- the model: generation k takes 28 days / 2^(k-1); w = weeks since the start, v = × start, C = the (unknown) limit
+const C = 1e6, TAU = 0.6;
 const wOf = (v: number) => { const u = Math.min(v / C, 0.99999); return 8 * (1 - 1 / v) + TAU * (-Math.log(1 - u) - u); };
-// the drawing head, as log2(v), against time: on the generations' beats (generation k = doubling k), then on up to the band
-const headK = (s: number) => {
-  if (s <= T_COMET) {
-    let i = 0; const ts = [0, ...ARR.slice(1)], ws = ts.map((_, k) => 8 * (1 - Math.pow(2, -k)));
-    while (i < ts.length - 2 && s > ts[i + 1]) i++;
-    const w = ws[i] + (ws[i + 1] - ws[i]) * clamp01((s - ts[i]) / (ts[i + 1] - ts[i]));
-    return Math.log2(1 / (1 - w / 8));
-  }
-  if (s <= 21.9) return 12 + (Math.log2(1e5) - 12) * (s - T_COMET) / (21.9 - T_COMET);
-  const u = s <= T_LIMIT ? 0.01 + (0.9 - 0.01) * Math.pow((s - 21.9) / (T_LIMIT - 21.9), 1.6) : 0.9 + (0.985 - 0.9) * snap((s - T_LIMIT) / 3.6);
-  return Math.log2(u * C);
-};
-// y zooms out in steps: x10 -> x1,000 -> x100,000 -> the limit (no numbers: where the limit lies is unknown)
-const STAGES = [{max: 11, at: 0, ticks: [[1, '×1 (today)'], [2, '×2'], [4, '×4'], [8, '×8']]}, {max: 1100, at: 15.4, ticks: [[250, '×250'], [500, '×500'], [1000, '×1,000']]},
-  {max: 110000, at: 17.5, ticks: [[50000, '×50,000'], [100000, '×100,000']]}, {max: 1.3 * C, at: 21.9, ticks: [] as [number, string][]}] as {max: number; at: number; ticks: [number, string][]}[];
-const P = {l: 1150, r: 1810, t: 300, b: 840}, WMAX = 12;
+// landings: the head reaches ×2^j at LAND[j-1] (s into L13); lap 1 runs from "Say" (6.26), lap 2 from "successor" (11.86)
+const LAND = [9.60, 14.32, 16.10, 16.84, 17.51, 18.14, 18.71, 19.24, 19.72, 20.17, 20.58, 20.96, 21.30, 21.62, 21.92, 22.19, 22.44, 22.67, 22.88];
+const T_SAY = 6.26, T_SUCC = 11.86, T_RUN = 21.40, T_STOP = 22.50, T_SLAM = 23.30, T_HDW = 19.68;
+const LAPS = ['1 month', '2 weeks', '1 week', '3½ days', '1¾ days', '21 hours', '10½ hours', '5¼ hours', '2½ hours', '79 minutes', '39 minutes',
+  '20 minutes', '10 minutes', '5 minutes', '2½ minutes', '74 seconds', '37 seconds', '18 seconds', '9 seconds'];
+// births: generation 1 is up from frame 0; generation j+1 is born where lap j lands (generation 2 waits for "successor")
+const BORN = [0, T_SUCC, ...LAND.slice(1)];                                     // BORN[g-1] for generation g = 1..20
+const VAL = BORN.map((_, i) => Math.pow(2, i));
+const sig2 = (v: number) => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 1)); return Math.round(v / p) * p; };
+const times = (v: number) => '×' + sig2(v).toLocaleString('en-US');
 
-const Chart: React.FC<{s: number}> = ({s}) => {
-  let st = 0; while (st < STAGES.length - 1 && s >= STAGES[st + 1].at) st++;
-  const z = st > 0 ? snap((s - STAGES[st].at) / 0.5) : 1, yMax = st > 0 ? STAGES[st - 1].max + (STAGES[st].max - STAGES[st - 1].max) * z : STAGES[0].max;
-  const tickSt = z > 0.5 ? st : Math.max(0, st - 1), tickA = st > 0 ? Math.abs(z - 0.5) * 2 : 1;
-  const xp = (w: number) => P.l + (w / WMAX) * (P.r - P.l), yp = (v: number) => P.b - (Math.min(v, yMax * 1.15) / yMax) * (P.b - P.t);
-  const kH = headK(s), n = 900, pts: string[] = [];
-  for (let i = 0; i <= n; i++) { const k = (kH * i) / n, v = Math.pow(2, k); pts.push(`${i ? 'L' : 'M'}${xp(wOf(v)).toFixed(1)},${yp(v).toFixed(1)}`); }
-  const vH = Math.pow(2, kH), band = clamp01((s - 22.1) / 0.6);
-  return <Svg>
-    <defs><clipPath id="loopplot"><rect x={P.l - 10} y={P.t - 40} width={P.r - P.l + 30} height={P.b - P.t + 40} /></clipPath>
-      <linearGradient id="limitband" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={K.white} stopOpacity={0} /><stop offset="0.5" stopColor={K.white} stopOpacity={0.2} /><stop offset="1" stopColor={K.white} stopOpacity={0} /></linearGradient></defs>
-    <Tag x={P.l} y={P.t - 80} t="effective computing power of today's chips (× today)" size={24} c={K.white} />
-    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
-    <line x1={P.l} x2={P.l} y1={P.t - 30} y2={P.b} stroke={K.line} strokeWidth={1} />
-    <Tag x={P.l - 14} y={P.b + 7} t="0" size={18} c={K.mist} mono anchor="end" />
-    {STAGES[tickSt].ticks.map(([v, t]) => <g key={t} opacity={tickA}><line x1={P.l - 10} x2={P.l} y1={yp(v)} y2={yp(v)} stroke={K.mist} />
-      <line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={K.line} strokeOpacity={0.35} strokeDasharray="2 6" />
-      <Tag x={P.l - 14} y={yp(v) + 6} t={t} size={18} c={K.mist} mono anchor="end" /></g>)}
-    {[[0, 'start'], [4, '1 month'], [8, '2 months'], [12, '3 months']].map(([w, t]) => <Tag key={t} x={xp(w as number)} y={P.b + 34} t={t as string} size={18} c={K.mist} mono anchor="middle" />)}
-    <Tag x={P.l} y={P.b + 66} t="time since the loop starts · linear axes, zooming out" size={18} c={K.mist} mono />
-    {band > 0 && <g opacity={band}><rect x={P.l} y={yp(1.12 * C)} width={P.r - P.l} height={yp(0.86 * C) - yp(1.12 * C)} fill="url(#limitband)" />
-      <Tag x={P.r} y={yp(1.12 * C) - 6} t="limit of what these chips can do (unknown)" size={22} c={K.white} anchor="end" /></g>}
-    <g clipPath="url(#loopplot)">
-      <path d={pts.join('')} fill="none" stroke={INKS[1]} strokeWidth={3} strokeDasharray="12 7" strokeLinejoin="round" />
-      <rect x={xp(wOf(vH)) - 6} y={yp(vH) - 6} width={12} height={12} fill={INKS[1]} />
-    </g>
-  </Svg>;
+// raw head, in log2 v (k), before the u-phase
+const kRaw = (t: number) => {
+  if (t < T_SAY) return 0;
+  if (t < LAND[0]) return (t - T_SAY) / (LAND[0] - T_SAY);
+  if (t < T_SUCC) return 1;
+  if (t < LAND[1]) return 1 + (t - T_SUCC) / (LAND[1] - T_SUCC);
+  for (let j = 2; j < LAND.length; j++) if (t < LAND[j]) return j + (t - LAND[j - 1]) / (LAND[j] - LAND[j - 1]);
+  return LAND.length;
 };
+// per-frame tables (pure functions of the frame; Remotion renders out of order)
+const NF = Math.ceil(28 * FPS) + 8;
+const TAB = (() => {
+  const k = new Float64Array(NF), v = new Float64Array(NF), ly = new Float64Array(NF), mt = new Float64Array(NF), th = new Float64Array(NF);
+  const kr = [...Array(NF).keys()].map((f) => kRaw(f / FPS));
+  const vu = (t: number) => (t < LAND[LAND.length - 1] ? -1 : t < T_SLAM ? C * (0.524 + 0.466 * (1 - Math.pow(1 - (t - LAND[LAND.length - 1]) / (T_SLAM - LAND[LAND.length - 1]), 2)))
+    : C * (1 - 0.01 * Math.exp(-(t - T_SLAM) / 2)));
+  for (let f = 0; f < NF; f++) {
+    const t = f / FPS; let kk = kr[f];
+    if (t < 22.4) { let a = 0, n = 0; for (let d = -3; d <= 3; d++) { const g = f + d; if (g >= 0 && g < NF) { a += kr[g]; n++; } } kk = a / n; } // 0.3 s smoothing
+    const u = vu(t); k[f] = u > 0 ? Math.log2(u) : kk; v[f] = u > 0 ? u : Math.pow(2, kk);
+  }
+  const ly0 = (f: number) => Math.max(Math.log2(2.5), k[f] + Math.log2(1.25));
+  const fR = Math.round(T_RUN * FPS), fS = Math.round(T_STOP * FPS), p0 = ly0(fR), m0 = (ly0(fR) - ly0(fR - 1)) * FPS, p1 = Math.log2(1.15e6), D = (fS - fR) / FPS;
+  for (let f = 0; f < NF; f++) {
+    if (f <= fR) ly[f] = ly0(f);
+    else if (f < fS) { const x = (f - fR) / (fS - fR), x2 = x * x, x3 = x2 * x; ly[f] = (2 * x3 - 3 * x2 + 1) * p0 + (x3 - 2 * x2 + x) * D * m0 + (-2 * x3 + 3 * x2) * p1; }
+    else ly[f] = p1;
+  }
+  // the minds' shared clock follows the generation rate (1× -> 4× cap), dropping back to 1× at the slam; the comet laps once per k
+  const fSl = Math.round(T_SLAM * FPS);
+  mt[0] = 6; th[0] = 0;
+  for (let f = 1; f < NF; f++) {
+    const t = f / FPS, r = t < T_SLAM ? Math.min(4, 1 + 3 * c01((k[f] - 1) / 6)) : 1 + 3 * (1 - snap((t - T_SLAM) / (4 / FPS)));
+    mt[f] = mt[f - 1] + r / FPS;
+    th[f] = f <= fSl ? 2 * Math.PI * k[f] : th[fSl] + (2 * Math.PI * (t - T_SLAM)) / 1.8;
+  }
+  return {k, v, ly, mt, th};
+})();
+
+const P = {l: 200, r: 1780, t: 180, b: 860}, PH = P.b - P.t, WMAX = 12;
+const xp = (w: number) => P.l + (w / WMAX) * (P.r - P.l);
+const LADDER: number[] = []; for (let e = 0; e <= 6; e++) for (const m of [1, 2, 5]) if (m * 10 ** e <= 1e6) LADDER.push(m * 10 ** e);
+const ladderTxt = (v: number) => (v >= 1e6 ? '×1 million' : '×' + v.toLocaleString('en-US'));
+const AX0 = 0.16, AX1 = 1.16, AX2 = 2.16;
 
 export const FeedbackLoop: React.FC = () => {
-  const frame = useCurrentFrame(), s = frame / FPS;
+  const frame = useCurrentFrame(), s = frame / FPS, f = Math.min(frame, NF - 1);
   const ref = useRef<HTMLCanvasElement>(null);
-  const minds = useMemo(() => ARR.map((_, k) => (k === 0 ? buildMind(3100, 2200, 5000, 40, true) : buildMind(3100 + k * 977, 420 + k * 20, 800, 40, true))), []);
-  const theta = useMemo(() => { const out = [0]; for (let f = 1; f <= Math.ceil(40 * FPS); f++) out.push(out[f - 1] + omega((f - 0.5) / FPS) / FPS); return out; }, []);
+  const minds = useMemo(() => BORN.map((_, i) => (i === 0 ? buildMind(3100, 2200, 5000, 120, true) : buildMind(3100 + i * 977, 460, 900, 120, true))), []);
+  const yMax = Math.pow(2, TAB.ly[f]), vH = TAB.v[f], kH = TAB.k[f], mt = TAB.mt[f];
+  const yp = (v: number) => P.b - (v / yMax) * PH;
+  const alive = BORN.filter((b, i) => b <= s && (i > 0 || true)).length;           // generations born so far (1..20)
+  const slam = snap((s - T_SLAM) / (4 / FPS));
+  // where each generation sits, its size (by height), and the ring around the newest
+  const pos = (g: number): [number, number, number] => {                          // g = 0-based generation index
+    const v = VAL[g], h = v / yMax, R = 110 * Math.sqrt(Math.min(h, 0.4) / 0.4) * (h > 0.4 ? 1 : 1);
+    let x = xp(wOf(v)), y = yp(v), r = Math.max(10, R) * snap((s - BORN[g]) / 0.17 + (g === 0 ? 1 : 0));
+    if (g === 0) { const m = snap((s - T_SAY) / (4 / FPS)); x = 960 + (x - 960) * m; y = 470 + (y - 470) * m; r = 260 + (110 - 260) * m; }
+    return [x, y, r];
+  };
+  const newest = alive - 1;
+  const ringAt = (g: number) => { const [x, y, r] = pos(g); return [x, y, r + 26]; };
+  const ringT = s - BORN[newest], rk = newest > 0 ? snap(ringT / (4 / FPS)) : 1;
+  let [rx, ry, rr] = ringAt(newest);
+  if (newest > 0 && rk < 1) { const [px, py, pr] = ringAt(newest - 1); rx = px + (rx - px) * rk; ry = py + (ry - py) * rk; rr = pr + (rr - pr) * rk; }
+  const hx = xp(wOf(vH)), hy = yp(vH);
+  if (slam > 0) { rx = rx + (hx - rx) * slam; ry = ry + (hy - ry) * slam; }
+  const ringOn = snap((s - T_SAY) / (4 / FPS)), flat = 1 - 0.75 * slam;
+
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-    const grow = snap(clamp01((s - (T_CHIP + 1.2)) / (T_LIMIT - T_CHIP - 1.2)));        // the ring pushes out to the chip's edge
-    const ringR = 212 + 22 * grow;                                   // ring + minds just meet the chip's inner edge at the limit
-    const A0 = -Math.PI / 2 - 0.9;
-    // every mind drifts slowly and, now and then, snaps to a new spot (hold, then snap), so the ring is never still
-    const ep = Math.floor(s / 0.8), te = s - ep * 0.8, kk = snap(te / 0.17);
-    const jit = (k: number, e: number, a: number) => (hash(k * 5 + a, e) < 0.4 ? (hash(k * 5 + a + 2, e) - 0.5) * 14 : 0);
-    const pos = (k: number) => { const a = A0 + (k / N) * Math.PI * 2;
-      const dx = 6 * Math.sin(s * 0.55 + k * 1.7) + jit(k, ep - 1, 0) + (jit(k, ep, 0) - jit(k, ep - 1, 0)) * kk;
-      const dy = 6 * Math.cos(s * 0.45 + k * 2.3) + jit(k, ep - 1, 1) + (jit(k, ep, 1) - jit(k, ep - 1, 1)) * kk;
-      return [CX + ringR * Math.cos(a) + dx, CY + ringR * Math.sin(a) + dy]; };
-    const alive = ARR.filter((a) => a <= s).length;
-    // the chip: a thin die outline with its pins, appearing when the hardware is mentioned
-    const chipA = clamp01((s - T_CHIP) / 0.5);
-    if (chipA > 0) {
-      const pressed = clamp01((s - T_LIMIT) / 0.3);
-      ctx.strokeStyle = `rgba(244,244,240,${0.35 * chipA + 0.4 * pressed})`; ctx.lineWidth = 1.5 + 1.5 * pressed;
-      ctx.strokeRect(CX - HALF, CY - HALF, HALF * 2, HALF * 2);
-      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(244,244,240,${0.22 * chipA})`;
-      for (let i = 0; i < 20; i++) { const u = -HALF + (i + 0.5) * (HALF * 2) / 20;
-        ctx.beginPath(); ctx.moveTo(CX + u, CY - HALF); ctx.lineTo(CX + u, CY - HALF - 16); ctx.moveTo(CX + u, CY + HALF); ctx.lineTo(CX + u, CY + HALF + 16);
-        ctx.moveTo(CX - HALF, CY + u); ctx.lineTo(CX - HALF - 16, CY + u); ctx.moveTo(CX + HALF, CY + u); ctx.lineTo(CX + HALF + 16, CY + u); ctx.stroke(); }
+    // gridlines: a 1-2-5 ladder that streams down as the camera pulls back (labels fade in between heights 0.08 and 0.16)
+    const axA = c01((s - AX0) / (AX1 - AX0));
+    for (const v of LADDER) { const h = v / yMax; if (h > 1.02 || h < 0.02) continue; const a = c01((h - 0.08) / 0.08) * axA; if (a <= 0) continue;
+      ctx.globalAlpha = 0.45 * a; ctx.strokeStyle = '#6B5546'; ctx.setLineDash([2, 6]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(P.l, yp(v)); ctx.lineTo(P.r, yp(v)); ctx.stroke(); }
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    // the limit: steel line at ×1 million with an "unknown" hatch above it (slides in from the top as the camera arrives)
+    const yl = yp(C);
+    if (yl > P.t - 40) {
+      ctx.save(); ctx.beginPath(); ctx.rect(P.l, P.t - 40, P.r - P.l, Math.max(0, yl - (P.t - 40))); ctx.clip();
+      ctx.strokeStyle = STEEL_D; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.5;
+      for (let x = P.l - 800; x < P.r + 100; x += 22) { ctx.beginPath(); ctx.moveTo(x, yl); ctx.lineTo(x + 700, yl - 700); ctx.stroke(); }
+      ctx.restore(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = STEEL; ctx.lineWidth = 3 + 2 * slam; ctx.beginPath(); ctx.moveTo(P.l, yl); ctx.lineTo(P.r, yl); ctx.stroke();
     }
-    // the ring's track, once the loop has begun to close
-    if (alive > 2) { ctx.strokeStyle = 'rgba(244,244,240,0.16)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(CX, CY, ringR, 0, Math.PI * 2); ctx.stroke(); }
-    // hairline links between living generations: form and break each epoch (as in MINDS)
-    ctx.lineWidth = 1;
-    for (let a = 0; a < alive; a++) for (let b = a + 1; b < alive; b++) {
-      if (((a * 31 + b * 17 + ep * 7) % 5) > 1) continue;
-      const [ax, ay] = pos(a), [bx, by] = pos(b), k = snap(te / 0.17);
-      ctx.strokeStyle = INKS[(a + b + ep) % INKS.length]; ctx.globalAlpha = 0.45;
-      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (bx - ax) * k, ay + (by - ay) * k); ctx.stroke();
+    // axes draw in on "Each generation …"
+    ctx.strokeStyle = '#6B5546'; ctx.lineWidth = 1.5;
+    if (axA > 0) { ctx.beginPath(); ctx.moveTo(P.l, P.b); ctx.lineTo(P.l, P.b - (PH + 20) * snap(axA)); ctx.stroke(); }
+    const bx = c01((s - AX1) / (AX2 - AX1)); if (bx > 0) { ctx.beginPath(); ctx.moveTo(P.l, P.b); ctx.lineTo(P.l + (P.r - P.l) * snap(bx), P.b); ctx.stroke(); }
+    // the curve: all dashed (nothing here is measured), lime on a black keyline
+    if (s >= T_SAY) {
+      const pts: [number, number][] = [], k19 = Math.min(kH, LAND.length), n = 700;
+      for (let i = 0; i <= n; i++) { const v = Math.pow(2, (k19 * i) / n); pts.push([xp(wOf(v)), yp(v)]); }
+      if (vH > Math.pow(2, LAND.length)) { const v0 = Math.pow(2, LAND.length); for (let i = 1; i <= 120; i++) { const v = v0 + ((vH - v0) * i) / 120; pts.push([xp(wOf(v)), yp(v)]); } }
+      ctx.save(); ctx.beginPath(); ctx.rect(P.l - 4, P.t - 60, P.r - P.l + 30, PH + 64); ctx.clip();
+      const stroke = (c: string, lw: number, dash: number[]) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.setLineDash(dash); ctx.lineJoin = 'round'; ctx.beginPath();
+        pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); };
+      stroke('#000', 8, []); stroke(INKS[1], 3, [14, 8]); ctx.setLineDash([]); ctx.restore();
+    }
+    // the generations: the newest 8 as live minds, older ones as squares that fall away down the curve
+    const ep = Math.floor(mt / 0.8), te = mt - ep * 0.8, kk = snap(te / 0.17);
+    const drawn: number[] = []; for (let g = Math.max(0, newest - 7); g <= newest; g++) drawn.push(g);
+    ctx.lineWidth = 1;                                                                     // hairline links: form and break per epoch
+    for (let a = 0; a < drawn.length; a++) for (let b = a + 1; b < drawn.length; b++) {
+      if (hash(drawn[a] * 31 + drawn[b], ep) > 0.35) continue;
+      const [ax, ay] = pos(drawn[a]), [bx2, by] = pos(drawn[b]); ctx.strokeStyle = INKS[1 + ((drawn[a] + drawn[b] + ep) % 6)]; ctx.globalAlpha = 0.45;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (bx2 - ax) * kk, ay + (by - ay) * kk); ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    // the relay: each arrival is handed over along a bold path from the generation before
-    const relay = (from: number, to: number, k: number, ink: string) => {
-      const [ax, ay] = pos(from), [bx, by] = pos(to); ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (bx - ax) * k, ay + (by - ay) * k); ctx.stroke();
-      ctx.fillRect(ax - 6, ay - 6, 12, 12); if (k >= 1) ctx.fillRect(bx - 6, by - 6, 12, 12);
-    };
-    for (let k = 1; k < alive; k++) { const t = s - ARR[k]; if (t < 0.6) relay(k - 1, k, snap((t + 0.25) / 0.2), INKS[(k * 3) % INKS.length]); }
-    // before the ring closes, a bold relay path still hops between the living generations every epoch (never a frozen frame)
-    if (alive >= 3 && s < T_COMET) { const a = Math.floor(hash(3, ep) * alive), b = (a + 1 + Math.floor(hash(4, ep) * (alive - 1))) % alive; if (a !== b) relay(a, b, snap(te / 0.15), INKS[1 + (ep % (INKS.length - 1))]); }
-    // the generations themselves, each snapping in and growing to fill the chip at the end
-    for (let k = 0; k < alive; k++) {
-      const t = s - ARR[k]; let [x, y] = pos(k), R = (88 + 16 * grow) * snap(t / 0.17);
-      if (k === 0) {                                               // the first generation works alone, large and centred, for "a month"
-        const m = snap(clamp01((s - 11.4) / 0.4)); x = CX + (x - CX) * m; y = CY - 20 + (y - CY + 20) * m; R = 240 + (R - 240) * m;
+    for (let g = 0; g < Math.max(0, newest - 7); g++) { const [x, y] = pos(g); if (y > P.b + 6) continue; ctx.fillStyle = '#000'; ctx.fillRect(x - 4, y - 4, 8, 8); ctx.fillStyle = INKS[1 + (g % 6)]; ctx.fillRect(x - 2.5, y - 2.5, 5, 5); }
+    for (const g of drawn) { const [x, y, r] = pos(g); if (r < 1) continue; drawMind(ctx, minds[g], mt + g * 1.7, x, y, r); }
+    // the hand-over: a bold relay from the previous generation to each newborn
+    for (let g = 1; g <= newest; g++) { const t = s - BORN[g]; if (t > 0.55) continue;
+      const [ax, ay] = pos(g - 1), [bx2, by] = pos(g), q = snap(t / 0.2), ink = INKS[1 + ((g * 3) % 6)];
+      ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (bx2 - ax) * q, ay + (by - ay) * q); ctx.stroke();
+      ctx.fillRect(ax - 6, ay - 6, 12, 12); if (q >= 1) ctx.fillRect(bx2 - 6, by - 6, 12, 12); }
+    // the ring and its comet (one lap = one generation's work); the trail lengthens with speed until it blurs into a ring
+    if (ringOn > 0) {
+      const R = rr * ringOn, A0 = -Math.PI / 2, th = TAB.th[f], w = (TAB.th[f] - TAB.th[Math.max(0, f - 1)]) * FPS;
+      const at = (a: number): [number, number] => [rx + R * Math.cos(A0 + a), ry + R * flat * Math.sin(A0 + a)];
+      ctx.strokeStyle = 'rgba(244,244,240,0.18)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(rx, ry, R, R * flat, 0, 0, Math.PI * 2); ctx.stroke();
+      if (s >= T_SAY) {
+        const trail = Math.min(Math.max(w * 0.2, 0.5), Math.PI * 2 * 0.97), segs = 90, blur = c01((w - 15) / 25);
+        for (let i = segs - 1; i >= 0; i--) {
+          const a1 = th - (trail * i) / segs, a2 = th - (trail * (i + 1)) / segs, fr = 1 - i / segs, [x1, y1] = at(a1), [x2, y2] = at(a2);
+          ctx.strokeStyle = INKS[6]; ctx.globalAlpha = Math.max(Math.pow(fr, 1.4), 0.7 * blur); ctx.lineWidth = 2 + 5 * fr + 2 * blur;
+          ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x1, y1); ctx.stroke();
+        }
+        ctx.globalAlpha = 1; const [cx, cy] = at(th); ctx.fillStyle = '#000'; ctx.fillRect(cx - 10, cy - 10, 20, 20); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(cx - 7, cy - 7, 14, 14);
       }
-      drawMind(ctx, minds[k], s + k * 1.7, x, y, R);
     }
-    // the comet: a bright head and a trail that lengthens with speed until it closes into a ring (the blur)
-    if (s >= T_COMET) {
-      const th = theta[frame] ?? 0, w = omega(s), trail = Math.min(Math.max(w * 0.22, 0.35), Math.PI * 2 * 0.97), segs = 90, blur = clamp01((w - 15) / 40);
-      const at = (a: number) => [CX + ringR * Math.cos(A0 + a), CY + ringR * Math.sin(A0 + a)];
-      for (let i = segs - 1; i >= 0; i--) {
-        const a1 = th - (trail * i) / segs, a2 = th - (trail * (i + 1)) / segs, f = 1 - i / segs;
-        ctx.strokeStyle = INKS[6]; ctx.globalAlpha = Math.max(Math.pow(f, 1.4), 0.75 * blur); ctx.lineWidth = 2 + 6 * f + 2 * blur;
-        ctx.beginPath(); ctx.arc(CX, CY, ringR, A0 + a2, A0 + a1); ctx.stroke();
-      }
-      ctx.globalAlpha = 1; const [hx, hy] = at(th); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(hx - 11, hy - 11, 22, 22);
-    }
-  }, [frame, minds, theta]); // eslint-disable-line
-  // the interval to the next improvement, in mono at the centre of the ring (gone once the chips set the limit)
-  let label = ''; for (const [t, l] of LABEL) if (s >= t) label = l;
-  const la = clamp01((s - 7.54) / 0.3) * (1 - clamp01((s - (T_CHIP - 0.6)) / 0.5));
+    // the head of the curve: the one pure white
+    if (s >= T_SAY) { ctx.fillStyle = '#000'; ctx.fillRect(hx - 9, hy - 9, 18, 18); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(hx - 6, hy - 6, 12, 12); }
+  }, [frame, minds]); // eslint-disable-line
+
+  // ---- type (≥ 24 px)
+  const axA = c01((s - AX0) / (AX1 - AX0)), bxA = c01((s - AX1) / (AX2 - AX1));
+  const lab = (t0: number, d = 0.2) => c01((s - t0) / d);
+  const gNow = BORN.filter((b) => b <= s).length;                                // generation whose lap is running
+  const lapGen = s < T_SUCC ? 1 : s < 14.0 ? 1 : gNow;
+  const lapTxt = s < 7.54 ? '' : lapGen <= LAPS.length ? `generation ${lapGen} · ${LAPS[lapGen - 1]}` : `generation ${LAPS.length} · ${LAPS[LAPS.length - 1]}`;
+  const landed = LAND.filter((t) => t <= s).length, valTxt = times(Math.pow(2, landed));
+  const lx = rx + rr + 30, right = lx + 420 < W - 40, labA = (1 - c01((s - 22.95) / 0.2)) * lab(T_SAY);
+  const steelFlash = s >= T_HDW && s < T_HDW + 1.0 ? 1 : 0;
+  const KT: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean; o?: number}> = ({o = 1, ...p}) =>
+    <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
+  const yl = yp(C), limA = c01((yl - (P.t - 10)) / 60);
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{width: '100%', height: '100%', position: 'absolute', inset: 0}} />
-    <div style={{position: 'absolute', left: CX - 300, width: 600, top: s < 11.8 ? CY + 270 : CY - 22, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 40, color: '#F4F4F0', opacity: la, letterSpacing: '0.04em'}}>{label}</div>
-    <Chart s={s} />
-    <Svg><Tag x={110} y={H - 40} t="illustrative: shape from Forethought / Epoch analyses, not a forecast" size={18} c={K.mist} mono /></Svg>
+    <Svg>
+      <g opacity={axA}>
+        <text x={P.l - 90} y={96} fontFamily={F_NARRATOR} fontWeight={300} fontSize={34} fill={K.white} style={{fontStretch: '125%'}}>
+          effective computing power of the <tspan fill={steelFlash ? STEEL : K.white} fontWeight={steelFlash ? 500 : 300}>same chips</tspan> <tspan fontFamily={F_MACHINE} fontSize={30}>(× start)</tspan></text>
+        {LADDER.map((v) => { const h = v / yMax; if (h > 1.02 || h < 0.02) return null; const a = c01((h - 0.08) / 0.08); if (a <= 0) return null;
+          return <Tag key={v} x={P.l - 16} y={yp(v) + 8} t={ladderTxt(v)} size={24} c={K.mist} mono anchor="end" />; })}
+      </g>
+      <g opacity={bxA}>
+        {[[0, 'start'], [4, '1 month'], [8, '2 months'], [12, '3 months']].map(([w, t]) => <Tag key={t as string} x={xp(w as number)} y={P.b + 40} t={t as string} size={26} c={K.mist} mono anchor="middle" />)}
+        <Tag x={P.r} y={P.b + 76} t="time since the loop starts · linear axes" size={24} c={K.mist} mono anchor="end" /></g>
+      {/* the ring, the generation and its lap time, the value reached */}
+      <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(12.4, 0.3))} />
+      {lapTxt && <KT x={right ? lx : rx - rr - 30} y={ry + 50} t={lapTxt} size={28} mono anchor={right ? 'start' : 'end'} o={labA} />}
+      {landed > 0 && <KT x={hx + (hx < 1500 ? 24 : -24)} y={hy + 14} t={valTxt} size={42} mono anchor={hx < 1500 ? 'start' : 'end'} o={labA} />}
+      {/* the limit */}
+      {limA > 0 && <g opacity={limA}>
+        <KT x={P.l + 30} y={yl + 46} t="limit of what these chips can do: unknown" size={32} c={STEEL} />
+        <KT x={P.l + 30} y={yl + 82} t="drawn at ×1 million, the low end of published estimates" size={26} c={STEEL} mono /></g>}
+      {/* caption: illustrative, and the two assumptions */}
+      {['Illustrative model, not a forecast · after Forethought (Eth & Davidson 2025), Epoch',
+        'Assumption: each improvement takes half as long as the last (the fast end of estimates)',
+        'Assumption: the limit drawn at ×1 million (the low end of published estimates); where it really lies is unknown'].map((t, i) =>
+        <text key={i} x={110} y={978 + i * 32} fontFamily={F_MACHINE} fontSize={24} fill={K.mist}>{t}</text>)}
+    </Svg>
   </AbsoluteFill>;
 };

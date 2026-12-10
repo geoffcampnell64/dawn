@@ -150,7 +150,7 @@ export const Dextre: React.FC<{at: number}> = ({at}) => {
 export const Wasp: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Clip src="p7/wasp.mp4" push={0.03} origin="70% 40%" />
-    <Label t="the air of a planet around another star" size={34} y={60} o={fade(t, at + 0.2, at + 0.6)} />
+    <Label t="the air of a planet around another star" size={34} o={fade(t, at + 0.2, at + 0.6)} />
     <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
@@ -160,7 +160,7 @@ export const Ring: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const bends = cue('L143', 'bends');
   return <AbsoluteFill><Clip src="p7/ring.mp4" push={0.04} />
-    <Label t="gravity bends light" size={34} y={60} o={fade(t, bends - 0.3, bends + 0.3)} />
+    <Label t="gravity bends light" size={34} o={fade(t, bends - 0.3, bends + 0.3)} />
     <Caption t="An Einstein ring: a galaxy's light bent round a galaxy cluster, Hubble (GAL-CLUS-022058s; NASA/ESA, NASA SVS 13924)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
@@ -170,8 +170,8 @@ export const ExoLimb: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const probe = cue('L145', 'probe');
   return <AbsoluteFill><Still25 src="p7/exolimb.jpg" push={0.06} drift={[0.0, 0.012]} />
-    <Label t="another world's oceans" size={34} y={60} o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, probe - 0.5, probe))} />
-    <Label t="a probe that goes there" size={34} y={60} o={fade(t, probe, probe + 0.4)} />
+    <Label t="another world's oceans" size={34} o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, probe - 0.5, probe))} />
+    <Label t="a probe that goes there" size={34} o={fade(t, probe, probe + 0.4)} />
     <Caption t="Illustration (generated image): a planet around another star; no such picture exists yet" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
