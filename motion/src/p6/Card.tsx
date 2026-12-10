@@ -14,10 +14,10 @@ import {Caption, F_MACHINE, F_NARRATOR, FPS, Lab, MIST, WHITE, cue, fade, lerp, 
 export const CARD_END = 9.05;
 const M0 = 3.1, M1 = 6.3;                    // the pull-back off the card, easing into the orbit
 const O0 = 3.4, O1 = 5.8, OMEGA = 7;          // the orbit ramps up to OMEGA deg/s, then stays constant to the cut
-// the year run: stepped, so every year shown is held long enough to read. 1880 held under the pull-back, twenty-year steps to 1980,
+// the year run: stepped, so every year shown is held long enough to read. 1880 held under the pull-back, then 1920, 1950, 1980,
 // then every decade, then 2025 held to the cut. Each step is a short dissolve (the counter rolls through the years between).
-const KEYS = [1880, 1900, 1920, 1940, 1960, 1980, 1990, 2000, 2010, 2020, 2025];
-const ST0 = 4.55, ST1 = 8.45, DIS = 0.24;
+const KEYS = [1880, 1920, 1950, 1980, 1990, 2000, 2010, 2020, 2025];
+const ST0 = 4.75, ST1 = 8.45, DIS = 0.18;
 const stepT = (k: number) => ST0 + ((k - 1) * (ST1 - ST0)) / (KEYS.length - 2);   // centre of the dissolve into KEYS[k]
 const yearsAt = (s: number) => {
   for (let k = 1; k < KEYS.length; k++) {
