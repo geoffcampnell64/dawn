@@ -12,7 +12,7 @@ const Lines: React.FC<{n: number; y: number; last?: number}> = ({n, y, last = 0.
     width: (i === n - 1 ? last : 0.9 + 0.1 * Math.sin(i * 7.3)) * 975, background: '#9a9a9a', opacity: 0.35}} />)}
 </>;
 const Hl: React.FC<{t: number; children: React.ReactNode}> = ({t, children}) => (
-  <span style={{whiteSpace: 'nowrap', backgroundImage: 'linear-gradient(rgba(240,150,60,0.62), rgba(240,150,60,0.62))', backgroundRepeat: 'no-repeat',
+  <span style={{whiteSpace: 'nowrap', backgroundImage: 'linear-gradient(rgba(255,234,0,0.62), rgba(255,234,0,0.62))', backgroundRepeat: 'no-repeat',
     backgroundSize: `${100 * easeInOut(Math.max(0, Math.min(1, t)))}% 100%`, mixBlendMode: 'multiply', padding: '0 4px'}}>{children}</span>
 );
 

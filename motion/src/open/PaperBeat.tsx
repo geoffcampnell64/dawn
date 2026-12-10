@@ -21,7 +21,7 @@ const Page1: React.FC<{x: number; y: number; w: number; rot: number; hl: number}
     {HL.map((r, i) => {
       const t = Math.max(0, Math.min(1, hl * 2 - i * 0.8));                   // line 1, then line 2
       return <div key={i} style={{position: 'absolute', left: r.x * k, top: r.y * k, width: r.w * k * easeInOut(t), height: r.h * k,
-        background: 'rgba(240,150,60,0.62)', mixBlendMode: 'multiply', borderRadius: 3 * k}} />;
+        background: 'rgba(255,234,0,0.62)', mixBlendMode: 'multiply', borderRadius: 3 * k}} />;
     })}
   </div>;
 };

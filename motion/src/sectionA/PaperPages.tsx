@@ -1,5 +1,5 @@
 // Paper beats in the opening's style (open/PaperBeat.tsx): real pages printed and laid on a dark table under one raking
-// light, a slow push onto the line that matters, an ember highlighter landing as the narrator says it.
+// light, a slow push onto the line that matters, a standard fluorescent-yellow highlighter (Stabilo-like, multiplied onto the paper) landing as the narrator says it.
 // Pages are screenshots of the real METR pages (metr.org), cut to letter size (1800 x 2330 px at 2x).
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -19,7 +19,7 @@ const PageEl: React.FC<{p: Page; s: number; z: number}> = ({p, s, z}) => {
     {(p.hl ?? []).map((h, i) => {
       const u = easeInOut(Math.max(0, Math.min(1, (s - h.t) / h.d)));
       return <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 4) * k, width: (h.w + 16) * k * u, height: (h.h + 8) * k,
-        background: 'rgba(240,150,60,0.62)', mixBlendMode: 'multiply', borderRadius: 4 * k}} />;
+        background: 'rgba(255,234,0,0.62)', mixBlendMode: 'multiply', borderRadius: 4 * k}} />;
     })}
     {p.dof && <>                                                     {/* shallow focus: only the band that matters is sharp */}
       <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: p.dof[0] * k, backdropFilter: `blur(${p.dof[2]}px)`}} />
