@@ -7,6 +7,9 @@
 # 10 Dec (VO v5 + Geoff's picks): B1-B5 premise = option A (Premise.tsx v10: year line -> axis, all 10,000 real v5 runs);
 # B6-B7 hall = variant C2 (Hall.tsx default since 10 Dec: Earth to the side, outward tiled field, square on B8's cube; L23 take A muxed below); B8-B9 cubes = v5 (about 200 / nearly 190,000 / roughly 20,000 x /
 # more than 80 trillion / about 9,000). Renders the Part One preview entry src/p1/entry.tsx (same SECTION-B).
+# 10 Dec (RSI-paper VO re-take L19, +12.3 s): Premise keeps one continuous shot; two small source tags (AI Futures under 2027;
+# Anthropic economists under end of 2028, the 2028 half of the bracket brightens). Everything after L19 is cue-timed (shifted +11.835 s).
+# Expected: 3348 frames (24 fps) = L29 - L19 from vo/P1/lines.json.
 set -euo pipefail
 cd /home/user/Dawn/motion
 BR=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
@@ -35,3 +38,5 @@ ffmpeg -y -v error -i "$SIL" $ARGS -map 0:v:0 -map "[aout]" -c:v copy -c:a aac -
 rm -f "$SIL"
 ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 renders/P1/SECTION-B_v10.mp4
 echo "renders/P1/SECTION-B_v10.mp4"
+# frame-count check: the render must be 139.500 s long
+python3 -c "import subprocess,sys;d=float(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=duration','-of','csv=p=0','/home/user/Dawn/renders/P1/SECTION-B_v10.mp4'],capture_output=True,text=True).stdout);print('video',d);sys.exit(abs(d-139.5000)>0.05)"

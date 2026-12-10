@@ -8,6 +8,10 @@
 # The VO (L03v2, L05v2 split, L07..L13) is laid in by the composition from motion/src/sectionA/timeline.json; ffmpeg remuxes it to AAC.
 # 10 Dec (VO v5): CN = WARGAME_V5 (cubeNumbers.ts); 2027 machine speck = 6 voxels ("a few voxels"); "bn people" labels cut.
 # Bundle-free render of the Part One preview entry src/p1/entry.tsx (same SECTION-A).
+# 10 Dec (RSI-paper VO re-takes L07/L09, Geoff 'Go for the changes'): A10 highlight = METR TH1.1 legend 'doubling time 131 days';
+# A11 = METR's trend (every ~4 months since 2023), readout stops at the last measurement ('more than two working days'); A12 = the RSI
+# working paper, Figure 1 (15.3 -> 32.3 points per year); A13 remapped to the new L9; L11 on -0.50 s. timeline.json total 145.7267 s.
+# Expected: 3497 frames (24 fps).
 set -euo pipefail
 cd /home/user/Dawn/motion
 BR=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
@@ -20,3 +24,5 @@ ffmpeg -y -v error -i "$RAW" -map 0:v:0 -map 0:a:0 -c:v copy -c:a aac -b:a 192k 
 rm -f "$RAW"
 ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 "$OUT/SECTION-A_v08.mp4"
 echo "renders/P1/SECTION-A_v08.mp4"
+# frame-count check: the render must be 145.727 s long
+python3 -c "import subprocess,sys;d=float(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=duration','-of','csv=p=0','/home/user/Dawn/renders/P1/SECTION-A_v08.mp4'],capture_output=True,text=True).stdout);print('video',d);sys.exit(abs(d-145.7267)>0.05)"
