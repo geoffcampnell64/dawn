@@ -44,9 +44,9 @@ export const Stadium: React.FC = () => {
     <Lab x={CX} y={proj(0, 0, 0)[1] - 30} t="60,000 seats" size={44} center c={WHITE} />
     <Lab x={CX} y={proj(0, 0, 0)[1] + 26} t="one stadium, full" size={22} mono center c="#C8D3DC" />
     {/* the industrial fleet as a single typographic line */}
-    <div style={{position: 'absolute', left: 0, right: 0, top: 930, textAlign: 'center', fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 40, color: WHITE}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 846, textAlign: 'center', fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 40, color: WHITE}}>
       industrial robots at work: more than 5 million <span style={{color: STEEL_D}}>·</span> <span style={{color: COOL_GLOW}}>about 85 stadiums</span>
     </div>
-    <Source t="IFR World Robotics 2026: 5.08 million industrial robots in operation (end 2025) · humanoids: Smart Analytics Global, Aug 2026 (2026 forecast ≈60,000, >97% Chinese makers) · 5.08 M / 60,000 = 85 · STAND-IN bowl drawn in code: the final uses an aerial photo of a ~60,000-seat stadium (photo hosts refused this session)" />
+    <Source t="IFR World Robotics 2026: 5.08 million industrial robots in operation (end 2025) · humanoids: Smart Analytics Global, Aug 2026 (2026 forecast ≈60,000, >97% Chinese makers) · 5.08 M ÷ 60,000 ≈ 85 · STAND-IN: bowl drawn in code (60,000 seats) until the aerial photo is fetched" />
   </AbsoluteFill>;
 };

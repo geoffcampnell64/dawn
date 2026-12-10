@@ -17,15 +17,15 @@ export const Times: React.FC = () => {
   const v = Math.round(1 + 4499 * Math.pow(n, 2.2));
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{transform: `scale(${1.04 + 0.05 * u01(t, 183.98, 191.3)})`, transformOrigin: '70% 50%'}}>
-      <Img src={staticFile('wafer.jpg')} style={{width: 1920, height: 1080, filter: 'saturate(0.55) brightness(0.55) contrast(1.1)'}} />
+      <Img src={staticFile('wafer.jpg')} style={{width: 1920, height: 1080, filter: 'saturate(0.8) brightness(0.85) contrast(1.05)'}} />
     </AbsoluteFill>
-    <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.1) 75%)'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 72%)'}} />
     <div style={{position: 'absolute', left: 110, top: 300, opacity: fade(t, 184.2, 184.8)}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST}}>computing power in the world, end of 2040</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 300, lineHeight: 1.05, color: COOL_G, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em'}}>
         {v >= 4500 ? '4,500' : v.toLocaleString('en-US')}×</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE}}>as much as today</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 14, opacity: fade(t, 190.0, 190.6)}}>simulation · typical run that went well: ×4,556 (2027 Q1 to 2040 Q4)</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(t, 190.0, 190.6)}}>simulation · typical run that went well: ×4,556 (2027 Q1 to 2040 Q4)</div>
     </div>
     <Source t="Silicon wafer, the Part One clip (sectionA/a14_wafer), re-graded · Simulation (wargame v5, Pact), run 4316, H100-equivalents · not a forecast" />
   </AbsoluteFill>;

@@ -9,6 +9,7 @@ import {EMB, Head, Lab, Source, STEEL_D} from './kit';
 
 const L = langs as [number, number, number, string][];          // lon, lat, endangered 0/1, macroarea
 const MAP_W = 1920, MAP_H = 1920 * 1419 / 3840, TOP = 236, LAT0 = 75, LAT1 = -58;
+const ORDER = L.map((_, i) => i).sort((a, b) => ((a * 2654435761) % 4294967296) - ((b * 2654435761) % 4294967296));
 const xy = (lon: number, lat: number): [number, number] => [(lon + 180) / 360 * MAP_W, TOP + (LAT0 - lat) / (LAT0 - LAT1) * MAP_H];
 
 export const Languages: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
@@ -16,9 +17,8 @@ export const Languages: React.FC = () => <AbsoluteFill style={{background: '#000
     filter: 'grayscale(0.85) sepia(0.35) brightness(0.30) contrast(1.25)'}} />
   <AbsoluteFill style={{background: `linear-gradient(180deg, #000 ${TOP - 2}px, rgba(0,0,0,0) ${TOP + 60}px, rgba(0,0,0,0) ${TOP + MAP_H - 80}px, #000 ${TOP + MAP_H}px)`}} />
   <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-    {/* steel first, ember on top: the endangered share is what the eye reads */}
-    {L.filter((l) => !l[2]).map(([lon, lat], i) => { const [x, y] = xy(lon, lat); return <circle key={'s' + i} cx={x} cy={y} r={1.9} fill={STEEL_D} fillOpacity={0.85} />; })}
-    {L.filter((l) => l[2]).map(([lon, lat], i) => { const [x, y] = xy(lon, lat); return <circle key={'e' + i} cx={x} cy={y} r={2.1} fill={EMB.ember} fillOpacity={0.9} />; })}
+    {/* drawn in a fixed shuffled order so neither ink hides the other where they are dense */}
+    {ORDER.map((i) => { const [lon, lat, e] = L[i], [x, y] = xy(lon, lat); return <circle key={i} cx={x} cy={y} r={2.1} fill={e ? EMB.ember : '#B9C2CC'} fillOpacity={e ? 0.9 : 0.85} />; })}
   </svg>
   <Head t="About 7,000 languages" sub="each one dot, where it is spoken" />
   {/* direct labels on the two inks */}

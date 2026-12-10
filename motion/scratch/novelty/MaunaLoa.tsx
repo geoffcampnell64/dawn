@@ -9,7 +9,8 @@ import co2 from './data/co2_mlo.json';
 import climate from '../../src/p6/data/climate.json';
 import {Head, Lab, Source, HEAT, WHITE} from './kit';
 
-const M = co2 as [number, number][];
+const M = (co2 as number[][]).map(([x, v]) => [x, v] as [number, number]);
+const D = (co2 as number[][]).map(([x, , d]) => [x, d] as [number, number]);   // seasonally adjusted
 const SIM = (climate.sim as number[][]).map(([q, , , p]) => [q + 0.25, p] as [number, number]);
 const X0 = 1958, X1 = 2042, L = 120, R = 1790, HZ = 590, PX = 4.2;           // 350 ppm on the horizon line; 4.2 px per ppm
 const xp = (x: number) => L + (x - X0) / (X1 - X0) * (R - L);
@@ -37,21 +38,23 @@ export const MaunaLoa: React.FC = () => {
         <text x={R + 30} y={yp(v) + 7} fill="#E6DDD0" fontSize={20} fontFamily='"IBM Plex Mono", monospace'>{v}</text></g>)}
       <text x={R + 30} y={HZ + 7} fill="#E6DDD0" fontSize={20} fontFamily='"IBM Plex Mono", monospace'>350</text>
       {/* today marker */}
-      <line x1={xp(TODAY)} x2={xp(TODAY)} y1={yp(462)} y2={HZ} stroke={WHITE} strokeWidth={1} strokeOpacity={0.55} />
+      <line x1={xp(TODAY)} x2={xp(TODAY)} y1={yp(474)} y2={HZ} stroke={WHITE} strokeWidth={1} strokeOpacity={0.55} />
       {/* glow under the lines (heat-field style), then the lines */}
-      <path d={path(M)} fill="none" stroke={HEAT.hot} strokeWidth={10} strokeOpacity={0.35} filter="url(#glow)" />
-      <path d={path(M)} fill="none" stroke="#000" strokeWidth={7} strokeOpacity={0.35} />
-      <path d={path(M)} fill="none" stroke={HEAT.hot} strokeWidth={3} />
+      <path d={path(D)} fill="none" stroke={HEAT.hot} strokeWidth={12} strokeOpacity={0.3} filter="url(#glow)" />
+      <path d={path(D)} fill="none" stroke="#000" strokeWidth={8} strokeOpacity={0.35} />
+      <path d={path(M)} fill="none" stroke={HEAT.hot} strokeWidth={1.2} strokeOpacity={0.55} />
+      <path d={path(D)} fill="none" stroke={HEAT.hot} strokeWidth={4} />
       <path d={path(sim)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />
       <circle cx={xp(PK[0])} cy={yp(PK[1])} r={7} fill={WHITE} />
       <circle cx={xp(1988.5)} cy={yp(v1988)} r={8} fill={WHITE} />
     </svg>
     <Head t="Carbon dioxide over Mauna Loa" sub="parts per million · measured here since 1958" />
-    <Lab x={xp(TODAY)} y={yp(462) - 34} t="Dec 2026 · today" size={20} mono c="#E6DDD0" center />
-    <Lab x={xp(PK[0]) - 20} y={yp(PK[1]) - 78} t="450" size={56} right />
-    <Lab x={xp(PK[0]) - 20} y={yp(PK[1]) - 18} t="peak in 2039 · simulation" size={20} mono c="#E6DDD0" right />
+    <Lab x={xp(TODAY)} y={yp(474) - 34} t="Dec 2026 · today" size={20} mono c="#E6DDD0" center />
+    <Lab x={xp(PK[0]) + 4} y={yp(PK[1]) - 84} t="450" size={56} right />
+    <Lab x={xp(PK[0]) + 4} y={yp(PK[1]) + 20} t="peak 2039" size={20} mono c="#E6DDD0" right />
+    <Lab x={xp(PK[0]) + 4} y={yp(PK[1]) + 46} t="simulation" size={20} mono c="#E6DDD0" right />
     <Lab x={xp(1988.5) - 14} y={HZ - 64} t="350 · late 1980s" size={34} right />
     <Lab x={xp(1966)} y={yp(321) - 44} t="measured" size={22} mono c="#E6DDD0" />
-    <Source t="Photo: NOAA GML Mauna Loa Observatory north webcam, 10 Dec 2026, public domain · CO2: NOAA GML monthly means, Mauna Loa, Mar 1958–Oct 2026 · dashed: this film's simulation (wargame v5, Pact run 4316), peak 448.5 ppm in 2039" />
+    <Source t="Photo: NOAA GML Mauna Loa Observatory north webcam, 10 Dec 2026, public domain · CO2: NOAA GML Mauna Loa monthly means, Mar 1958–Oct 2026 (hairline) and seasonally adjusted (bold) · dashed: this film's simulation (wargame v5, Pact run 4316), peak 448.5 ppm in 2039" />
   </AbsoluteFill>;
 };

@@ -16,13 +16,12 @@ const SWEEP = (P[N_LIT - 1][0] + P[N_LIT][0]) / 2;
 export const Power: React.FC = () => {
   const [sx] = xy(SWEEP, 0);
   return <AbsoluteFill style={{background: '#000'}}>
-    <Img src={staticFile('blackmarble.jpg')} style={{position: 'absolute', left: 0, top: TOP, width: MAP_W, height: MAP_H, filter: 'brightness(0.62) contrast(1.08)'}} />
+    <Img src={staticFile('blackmarble.jpg')} style={{position: 'absolute', left: 0, top: TOP, width: MAP_W, height: MAP_H, filter: 'brightness(1.05) contrast(1.15)'}} />
     {/* fade the map's top and bottom edges into black */}
     <AbsoluteFill style={{background: `linear-gradient(180deg, #000 ${TOP - 2}px, rgba(0,0,0,0) ${TOP + 70}px, rgba(0,0,0,0) ${TOP + MAP_H - 90}px, #000 ${TOP + MAP_H}px)`}} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-      <defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stopColor={STEEL} stopOpacity={0} /><stop offset="1" stopColor={STEEL} stopOpacity={0.16} /></linearGradient></defs>
-      {/* the swept band (west of the sweep line) carries a faint wash, the line itself a hairline */}
-      <rect x={sx - 220} y={TOP} width={220} height={MAP_H} fill="url(#sw)" />
+      {/* east of the sweep line (not yet counted) sits a stop darker; the line itself a hairline */}
+      <rect x={sx} y={TOP} width={1920 - sx} height={MAP_H} fill="#000" fillOpacity={0.45} />
       <line x1={sx} x2={sx} y1={TOP - 20} y2={TOP + MAP_H} stroke={WHITE} strokeWidth={1.2} strokeOpacity={0.75} />
       {P.map(([lon, lat, gw], i) => {
         const [x, y] = xy(lon, lat), r = 1.6 + 2.3 * Math.sqrt(gw), lit = i < N_LIT;

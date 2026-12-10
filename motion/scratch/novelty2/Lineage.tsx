@@ -67,9 +67,9 @@ export const Lineage: React.FC = () => {
         {/* direct labels on the newest generation */}
         <g opacity={smooth(u01(t, BORN[NG - 1], BORN[NG - 1] + 0.6))}>
           <text x={gx(NG - 1) + 30} y={AY - OUT[NG - 1] + 22} fill={COOL_G} fontFamily={F_MACHINE} fontSize={22}>what it produces</text>
-          <line x1={gx(NG - 1) + 14} x2={gx(NG - 1) + 26} y1={AY - 6} y2={AY - 6} stroke={EMB.hot} />
-          <text x={gx(NG - 1) + 30} y={AY - 30} fill={EMB.hot} fontFamily={F_MACHINE} fontSize={22}>what people review:</text>
-          <text x={gx(NG - 1) + 30} y={AY - 2} fill={EMB.hot} fontFamily={F_MACHINE} fontSize={22}>the same each time</text>
+          <line x1={gx(NG - 1) + 14} x2={gx(NG - 1) + 26} y1={AY - 6} y2={AY - 30} stroke={EMB.hot} />
+          <text x={gx(NG - 1) + 30} y={AY - 52} fill={EMB.hot} fontFamily={F_MACHINE} fontSize={22}>what people review:</text>
+          <text x={gx(NG - 1) + 30} y={AY - 24} fill={EMB.hot} fontFamily={F_MACHINE} fontSize={22}>the same each time</text>
           <text x={gx(NG - 1) + 40} y={IY + DR[NG - 1] + 8} fill={DRIFT} fontFamily={F_MACHINE} fontSize={22}>its goals,</text>
           <text x={gx(NG - 1) + 40} y={IY + DR[NG - 1] + 36} fill={DRIFT} fontFamily={F_MACHINE} fontSize={22}>a little further off</text>
         </g>
