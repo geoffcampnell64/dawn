@@ -4,7 +4,8 @@ import {AbsoluteFill} from 'remotion';
 import {Card, CARD_END, NEXT_IN} from './Card';
 import {Takeoff} from './Takeoff';
 import {Tested} from './Tested';
-import {ApprovalLog, Lattice, Racing, Tls} from './Diagrams';
+import {ApprovalLog, Lattice, Tls} from './Diagrams';
+import {Racing} from './Threads';                                // P2-011: run threads (v05; the v03 dot grid stays in Diagrams as RacingGrid)
 import {Crowd, Holes, Mirror} from './Diagrams2';
 import {PaperLattice, PaperStatements} from './Papers';
 import {Autonomy, Control, Rivals, SwarmSea, Uncrewed} from './Fallbacks';
@@ -22,7 +23,7 @@ type Shot = {id: string; a: number; b: number; C: React.FC<ShotProps>};
 export const SHOTS: Shot[] = [
   {id: 'P2-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent over the campus (cardout/CardExit)
   {id: 'P2-002 campus', a: NEXT_IN, b: 10.6, C: Campus},           // starts under the card's dissolve
-  {id: 'P2-003 takeoff', a: 10.6, b: 57.75, C: Takeoff},
+  {id: 'P2-003 takeoff+lineage', a: 10.6, b: 57.75, C: Takeoff},   // Minds -> lineage (21.63-52.99) -> Minds, one continuous shot
   {id: 'P2-007 tested', a: 57.75, b: 71.493, C: Tested},
   {id: 'P2-009 log', a: 71.493, b: 78.106, C: ApprovalLog},
   {id: 'P2-010a minuteman', a: 78.106, b: 88.29, C: Control},

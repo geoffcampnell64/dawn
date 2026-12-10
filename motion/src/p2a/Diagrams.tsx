@@ -65,7 +65,7 @@ const RW = (wg5 as {arms: Record<string, {loc: string}>}).arms.NOACT.loc;
 const NR = RW.length, ROWS = 50, COLS = NR / ROWS, PITCH = 8, GX = Math.round((W - (COLS - 1) * PITCH) / 2), GY = 300;
 const T_LOST = 96.115, T_NEARLY = 96.915, T_HALF = 97.235;
 const AXY = GY + (ROWS - 1) * PITCH + 22, axX = (p: number) => GX - PITCH / 2 + p * COLS * PITCH;
-export const Racing: React.FC<{at: number}> = ({at}) => {
+export const RacingGrid: React.FC<{at: number}> = ({at}) => {      // v03 dot grid, superseded by Threads.tsx Racing (v05)
   const f = useCurrentFrame(), t = at + f / FPS;
   const ref = useRef<HTMLCanvasElement>(null);
   const D = useMemo(() => {

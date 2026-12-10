@@ -45,3 +45,11 @@ motion/public/open/*.mp4
 /review/novelty_compare/*/*.mp4
 /review/picks3/media/
 /review/r4/media/
+
+# Space/future reference packs (internal reference only, third-party licences)
+/refs/future/**/*.jpg
+/refs/future/**/*.jpeg
+/refs/future/**/*.png
+/refs/future/**/*.webp
+/refs/future/**/*.pdf
+/refs/future/**/*.tif
