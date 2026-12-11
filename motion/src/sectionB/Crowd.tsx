@@ -15,7 +15,8 @@ import {AbsoluteFill} from 'remotion';
 import {FPS, H, W} from '../lib/theme';
 import {buildMind, drawMind} from '../abstract/Neural';
 import {buildPerson, drawPaper, drawPerson, drawSpeech, HOP_ARRIVE, HOP_LEN, idleTurn, idleWrite, paperHop, Person, PersonOpts} from '../abstract/People';
-import {B8_FRAMES} from '../sectionA/CubesB8';
+import {B8_FRAMES, B9_END} from '../sectionA/CubesB8';
+import {pushE, pushMap} from './b9push';
 import {K, Svg, Tag} from '../charts/ChartKit';
 import {EMBER, INKS, cue, drawEmber, hash, lin, lineStart, rng, smooth, snap, useCanvas, useT} from './kit';
 
@@ -28,8 +29,9 @@ const MX = (i: number) => (i === TR ? 1780 : 1360 + i * 140);             // min
 const PROB = {x0: 882, y0: 50, cs: 13, n: 12};                            // the problem: screen-fixed, top-centre
 const PCX = PROB.x0 + PROB.cs * 6, PCY = PROB.y0 + PROB.cs * 6;
 const cellC = (c: number): [number, number] => [PROB.x0 + (c % 12 + 0.5) * PROB.cs, PROB.y0 + (Math.floor(c / 12) + 0.5) * PROB.cs];
-const FACE = {x: 743, y: 494, R: 400};                                    // B9's last frame: the network across the glass block
-const HULL = [[336, 368], [890, 175], [1176, 595], [543, 864]];          // B9's last frame: the voxel carpet's outline (CubesB8)
+// B9's last frame (computed by CubesB8, Review 5 N5): the network's disc across the carpet and the carpet's outline
+const FACE = {x: B9_END.cx, y: B9_END.cy, R: B9_END.R};
+const HULL = B9_END.hull;
 const ROLES = ['teacher', 'nurse', 'clerk', 'manager'];             // short, so five fit side by side
 const VIS = [-2, -1, 0, 1, 2];                                            // the five in each group before the newcomers
 const FP = [[-0.5, 0.3], [-0.3, 0.02], [-0.06, 0.14], [0.14, -0.16], [0.36, -0.04], [0.55, -0.3]]; // the first mind's new path (unit coords)
@@ -156,22 +158,20 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const canvas = useCanvas((ctx) => {
     const dm = (m: ReturnType<typeof buildMind>, s: number, x: number, y: number, R: number) => { if (R > 0.5) drawMind(ctx, m, s, x, y, R); };
     const ts = trackStates;
-    // ---- 0. B9's face network: push into the glass until it fills frame; on "because" it snaps into the row ----
+    // ---- 0. B9's face network: the push that began in B8's last 1.3 s carries on unbroken (b9push.ts, Review 5 N5) until the
+    //         network fills frame; on "because" it snaps into the row ----
     if (u < c.because + S4 + 0.05) {
-      const e = smooth(lin(u, 0, c.because)), z = Math.exp(Math.log(3.4) * e);
-      const cx = FACE.x + (W / 2 - FACE.x) * e, cy = FACE.y + (H / 2 - FACE.y) * e;
+      const e = pushE(u), {z, cx, cy, P} = pushMap(e, FACE.x, FACE.y, W, H);
       const f = snap((u - c.because) / S4);
-      const P = (p: number[]) => [cx + (p[0] - FACE.x) * z, cy + (p[1] - FACE.y) * z];
       const hl = HULL.map(P);
       const s0 = B8_FRAMES / FPS + 4 + u;
       ctx.save();
       if (f <= 0) { ctx.beginPath(); hl.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); }
       dm(face, s0, cx + (MX(0) - cx) * f, cy + (MY - cy) * f, FACE.R * z + (R0 - FACE.R * z) * f);
       ctx.restore();
-      if (f <= 0) {                                                        // the glass: hairlines growing past the frame
+      if (f <= 0) {                                                        // the glass: hairlines growing past the frame (as B8 drew them)
         ctx.globalAlpha = 0.45 * (1 - e * 0.6); ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2 + e;
-        ctx.beginPath(); hl.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath();
-        const [a1, a2] = [P([543, 864]), P([1176, 595])]; ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.beginPath(); hl.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.stroke(); ctx.globalAlpha = 1;
       }
     }
     // ---- 1. the sky: 4,200 copies as flickering square specks, revealed by the zoom ----

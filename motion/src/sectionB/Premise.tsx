@@ -2,7 +2,7 @@
 //  - L19: a bare year line, no y axis, no box. "2027": an automated AI researcher (a small living mind on the line); "2028 or 2029":
 //    superintelligence, a bracket over 2028-29 with a larger living mind. The climb (shown earlier in A17-A19) is a lime dotted stretch
 //    of the line itself, 2027 -> 2029, labelled illustrative. "slip": mist copies of both marks slide two years right.
-//  - L19 sources (VO 10 Dec RSI re-take, same continuous shot): on "AI Futures Project" a small tag pins under 2027; on "economists" a
+//  - L19 sources (VO 10 Dec RSI re-take, same continuous shot): on "AI Futures Project" a small tag pins under 2027; on "December" (L19 re-take 11 Dec: "In December 2026, economists at Anthropic") a
 //    second small tag pins under the end of 2028 (the 2028 half of the bracket brightens on "end of 2028"). Both leave on "If the
 //    dates slip", before the slip marks come in.
 //  - L21: the line drops to become the x axis and the window opens out to 2040 ("the years to 2040"); a linear y axis rises out of it
@@ -62,7 +62,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const cSlip = cue('L19', 'slip'), cLater = cue('L19', 'later', 1, true), cL21 = lineStart('L21'), c2040 = cue('L21', '2040');
   const c10k = cue('L21', ['ten thousand', '4,000', 'four thousand']), cShock = cue('L21', 'shocks'), cM = cue('L21', 'simulation', 2), gc = gridCues();
   const tL23 = lineStart('L23');
-  const cFut = cue('L19', 'futures'), cEcon = cue('L19', 'economists'), cBet = cue('L19', 'better'), cEnd28 = cue('L19', 'end');
+  const cFut = cue('L19', 'futures'), cEcon = cue('L19', ['December', 'economists']), cBet = cue('L19', 'better'), cEnd28 = cue('L19', 'end');
 
   // ---- scales (pure functions of T) ----
   const drop = smooth(lin(T, cL21, cL21 + 1.4));                       // the year line drops to become the x axis

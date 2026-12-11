@@ -59,6 +59,9 @@ export const PageCard: React.FC<{src: string; crop: [number, number, number, num
 const START: Record<string, number> = Object.fromEntries((linesJson as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
 const WORDS = wordsJson as unknown as Record<string, [string, number, number][]>;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+// L47 re-take (11 Dec, "in December 2026"): every shot from L49 on moves by D49 against the 46.101 s L49 start it was cut on
+export const lineSpan = (L: string) => START[L] - P2B_AT;
+export const D49 = lineSpan('L49') - 46.101;
 export const cue = (L: string, w: string, n = 1, end = false) => {
   let k = 0;
   for (const [t, a, b] of WORDS[L]) if (norm(t).startsWith(norm(w)) && ++k === n) return START[L] - P2B_AT + (end ? b : a);

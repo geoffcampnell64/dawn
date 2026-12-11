@@ -185,3 +185,10 @@ P6/erw/pixabay_966979_basalt_boulder.jpg | Pixabay photo 966979 (rock, boulder, 
 P6/erw/flickr_JamesAnderson95_lime_spreading_15311374726.jpg (+ _15311553976) | JamesAnderson95, "Lime Spreading" | CC0 1.0 | https://www.flickr.com/photos/ (via Openverse id 4f5e656e-1a03-48f2-a70b-dce0e061d0f6) | 1024x683 | held as alt, not in the v05 cut
 P6/erw/supplied_F02b_33.5s_crushed_basalt_pile.png | frame of incoming_geoff_11dec/F02b_erw_explainer_long.mp4 @33.5 s | supplied footage, source TBC (fair use per Geoff)
 p6/xpl.mp4, p6/erw_crusher.mp4, p6/erw_flour.mp4, p6/erw_spread.mp4, p6/erw_soil.mp4 | cut from incoming_geoff_11dec F04 / F02b (27.36-31.56, 43.92-end) / F02 split clips (names swapped: F02_rock_dust_hands = the aerial, F02_spreading_aerial = the grass close-up) | supplied, source TBC | built by tools/edit/p6_erw_media.py
+p2a/burst/silo.jpg | Pixabay photo 5992743 by luffman | Pixabay Content License | https://pixabay.com/photos/titan-ii-missile-usaf-countdown-5992743/ | 3000x2250 (P2A L41 catastrophe burst)
+p2a/burst/gasmask.jpg | Pixabay photo 1053775 by Eu_eugen | Pixabay Content License | https://pixabay.com/photos/heavy-water-factory-1053775/ | 2100x1450 (P2A L41 catastrophe burst)
+p2a/burst/apron.jpg | Pixabay photo 5441453 by mariohagen | Pixabay Content License | https://pixabay.com/photos/person-suit-medical-protection-5441453/ | 5689x3793 (P2A L41 catastrophe burst)
+p2a/burst/ransom.jpg | Pixabay photo 2450155 by geralt | Pixabay Content License | https://pixabay.com/photos/laptop-keyboard-cyber-attack-2450155/ | 5046x3364 (P2A L41 catastrophe burst)
+p2a/burst/ticker.jpg | Pixabay photo 1730089 by AhmadArdity | Pixabay Content License | https://pixabay.com/photos/business-stock-finance-market-1730089/ | 5184x3456 (P2A L41 catastrophe burst)
+p2a/burst/hbomb.jpg | Pixabay photo 63146 by WikiImages | Pixabay Content License | https://pixabay.com/photos/hydrogen-bomb-atomic-bomb-63146/ | 1470x1098 (P2A L41 catastrophe burst)
+p2a/burst/dark.jpg | Pixabay photo 92155 by suman | Pixabay Content License | https://pixabay.com/photos/shadows-night-shadow-play-92155/ | 4272x2848 (P2A L41 catastrophe burst)

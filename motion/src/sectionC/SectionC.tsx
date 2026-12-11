@@ -5,6 +5,10 @@
 // batteries and sensors, the factories that make them" -> power plant on "and the power those factories run on" (0.4 s dissolve
 // into the chart) -> chart with the Blender turntable models (approved, kept) -> humanoid on a line -> container terminal.
 // (v05 cut the power plant on "them": cue('L29','the',3) matches "them"; v06 cuts on the 3rd "and".)
+// v07 (Geoff review 5): the joints' cost share is its own shot (C7a, from just after "expand.", hard cut into Fleet on "Once": N6);
+// Fleet (b)-(f) restyled (N7-N9); the odds strip carries information from its first frame and holds through "Those odds are not
+// fixed yet" (N10); the coin cuts in on "They move ..." and turns faster, without the interpolation tearing near edge-on (N11,
+// tools/edit/coin_c12.py).
 import React from 'react';
 import {AbsoluteFill, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {FPS} from '../lib/theme';
@@ -14,6 +18,7 @@ import slots from './slots.json';
 import {Actuator} from './Actuator';
 import {RobotsToday} from './RobotsToday';
 import {Fleet} from './Fleet';
+import {CostShare} from './CostShare';
 import {OddsStrip} from './OddsStrip';
 
 export const C_START = lineStart('L29');
@@ -42,7 +47,7 @@ const FadeOut: React.FC<{at: number; frames: number; children: React.ReactNode}>
   <AbsoluteFill style={{opacity: interpolate(useCurrentFrame(), [at, at + frames], [1, 0], clamp)}}>{children}</AbsoluteFill>;
 
 const tC1b = cue('L29', 'Every'), tC2 = cue('L29', 'the'), tC3b = cue('L29', 'and', 3), tC4 = cue('L29', 'more'), tC5 = cue('L29', 'They'), tC6 = lineStart('L31');
-const tC7 = cue('L31', 'joints') - 0.02, tC10 = cue('L33', 'decisions') - 0.08, tC11 = lineStart('L35'), tC12 = cue('L35', 'Those');
+const tC7a = cue('L31', 'expand', 1, true) + 0.3, tC7 = cue('L31', 'Once'), tC10 = cue('L33', 'decisions') - 0.08, tC11 = lineStart('L35'), tC12 = cue('L35', 'They');
 export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
   ['C1 steel hall', C_START, clip('sectionC/c01_hall.mp4')],
   ['C3a robots building', tC1b, clip('sectionC/c01_build.mp4')],
@@ -51,7 +56,8 @@ export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
   ['C4 robots today', tC4, RobotsToday],
   ['C5 humanoid', tC5, slot('c05_humanoid')],
   ['C6 port', tC6, clip('sectionC/c06_port.mp4')],
-  ['C7-C9 fleet', tC7, Fleet],
+  ['C7a cost share', tC7a, CostShare],
+  ['C7b-C9 fleet', tC7, Fleet],
   ['C10 site', tC10, clip('sectionC/c10_site.mp4')],
   ['C11 odds', tC11, OddsStrip],
   ['C12 coin', tC12, clip('sectionC/c12_coin.mp4')],

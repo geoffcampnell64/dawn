@@ -1,7 +1,7 @@
 // P2B real pictures: footage (graded in one ffmpeg pass into public/p2b) and real photos given 2.5D parallax (depth maps
 // in public/p2b). Sources and licences: docs/sources_P2.md (P2B section) and assets/broll/CREDITS.txt.
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Parallax} from '../parallax/Parallax';
 import {F_MACHINE, FPS} from '../lib/theme';
 import {Caption, Clip, Label, MIST, WHITE, smooth, u01} from './kit';
@@ -14,6 +14,14 @@ const Still: React.FC<{src: string; push?: number; drift?: [number, number]}> = 
   <Parallax image={`p2b/${src}.jpg`} depth={`p2b/${src}_depth.png`} aspect={16 / 9} fog={0} grade={0} push={push} drift={drift} />
 );
 
+// a real photo with no depth to give (a flat facade): a plain slow linear push, no parallax
+const Push: React.FC<{src: string; push?: number; origin?: string}> = ({src, push = 0.04, origin = '50% 50%'}) => {
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), k = 1 + push * f / Math.max(1, durationInFrames - 1);
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <Img src={staticFile(`p2b/${src}.jpg`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: origin}} />
+  </AbsoluteFill>;
+};
+
 // ---------- L47: the government's levers (one government, three levers) ----------
 export const WhiteHouse: React.FC = () => {
   const f = useCurrentFrame();
@@ -23,9 +31,11 @@ export const WhiteHouse: React.FC = () => {
 };
 export const Commerce: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Still src="commerce" push={0.07} drift={[0.025, 0.004]} />{shade}
+  // N31 (review 5): the 2.5D move tore the flat facade (the depth map has the lamp post and lanterns as near layers, so the
+  // stone behind them smeared as they slid). A flat wall has no parallax to give: a plain slow push, centred on the door.
+  return <AbsoluteFill><Push src="commerce" push={0.035} origin="52% 62%" />{shade}
     <Label t="export controls" o={fadeIn(f, 2)} />
-    <Caption t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" o={fadeIn(f, 2)} shade /></AbsoluteFill>;
 };
 export const Plant: React.FC = () => {
   const f = useCurrentFrame();

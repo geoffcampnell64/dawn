@@ -84,10 +84,14 @@ export const GridTags: React.FC<{T: number; dots: Dot[]; c: GridCues; o: number}
 /** the five areas, landing as type on their words; then the expert-forecast note (outside the camera) */
 export const GridAreas: React.FC<{T: number; c: GridCues}> = ({T, c}) => {
   const cExp = cue('L21', 'expert');
+  const EXPERT: [string, number][] = [['science', cue('L21', 'science')], ['medicine', cue('L21', 'medicine')], ['space', cue('L21', 'space')], ['expert forecasts,', cExp], ['not simulated', cExp + 0.3]];
   const AREAS: [string, number][] = [['computing power', cue('L21', 'computing')], ['electricity', cue('L21', 'electricity')], ['robots', cue('L21', 'robots')], ['factories', cue('L21', 'factories')], ['emissions', cue('L21', 'emissions')]];
   if (T >= c.sort + 0.5 || T < AREAS[0][1] - 0.1) return null;
   return <div style={{position: 'absolute', left: 1600, top: 300, width: 300, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 27, color: K.white, lineHeight: 1.6, opacity: interpolate(T, [c.sort, c.sort + 0.5], [1, 0], clamp)}}>
     {AREAS.map(([t, a]) => <div key={t} style={{opacity: snap((T - a) / 0.25), transform: `translateY(${(1 - snap((T - a) / 0.25)) * 10}px)`}}>{t}</div>)}
-    {T > cExp && <div style={{marginTop: 26, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.45, color: K.mist, opacity: snap((T - cExp) / 0.3)}}>science, medicine, space:<br />expert forecasts, not simulated</div>}
+    {/* Review 5 N3: the second group is the SAME type (face, size, weight, line height) as the five areas; only its colour differs */}
+    <div style={{marginTop: 26, color: K.mist}}>
+      {EXPERT.map(([t, a]) => <div key={t} style={{whiteSpace: 'nowrap', opacity: snap((T - a) / 0.25), transform: `translateY(${(1 - snap((T - a) / 0.25)) * 10}px)`}}>{t}</div>)}
+    </div>
   </div>;
 };

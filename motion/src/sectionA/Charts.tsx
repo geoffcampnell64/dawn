@@ -512,3 +512,68 @@ export const ChartWeeks: React.FC = () => {
       'output in hours of a top researcher\'s work · first half-hour at ×1 · clock times illustrative · linear axis']} />
   </Svg><Title t="One AI researcher, one week" sub="a person in ember, the AI in ink · hand = working pace, ring = the week" /></AbsoluteFill>;
 };
+
+// ---- A12b (Review 5 N1, 11 Dec): the measurement behind "about twice as fast", redrawn from the public per-model scores.
+// Anthropic's capability index (AECI, Anthropic's version of the Epoch Capabilities Index): per-model values from Kaplan,
+// "Measuring model capabilities for pacing the frontier", Anthropic, 4 Dec 2026 (Figure 2's embedded data; docs/sources_rsi_paper.md
+// §3). Models dated at internal release. Frontier = the best Anthropic model to date (filled squares); models below it are hollow and
+// not in the trend (as in Jones et al. Fig. 1). Trend: the two slopes the RSI working paper reports for these same data (15.3 points
+// a year before the break on 3 Oct 2025, 32.3 after); the level is a least-squares fit of the frontier points with those slopes fixed.
+// Linear axes. Shot clock 0 = L9 "Anthropic's" (6.40 s into L9); words from that point: models 0.64 · improving 1.12 · about 1.80 ·
+// twice 2.08 · fast 2.64 · before 3.24 · mostly 4.00 · because 4.40 · AI 4.72 · helping 5.36 · them 6.08 (shot ends 6.84).
+const AECI: [number, number, string, 'f' | 'h'][] = [          // [decimal year, AECI, model, frontier | hollow]
+  [2024.162, 124.2, 'Claude 3 Opus', 'f'], [2024.457, 130.0, '3.5 Sonnet', 'f'], [2024.775, 132.9, '3.6 Sonnet', 'f'], [2025.134, 140.5, '3.7 Sonnet', 'f'],
+  [2025.378, 143.5, 'Opus 4', 'f'], [2025.572, 139.4, 'Opus 4.1 (no thinking)', 'h'], [2025.723, 148.0, 'Sonnet 4.5', 'f'], [2025.882, 151.8, 'Opus 4.5', 'f'],
+  [2026.063, 157.6, 'Opus 4.6', 'f'], [2026.246, 168.0, 'Mythos Preview', 'f'], [2026.274, 161.1, 'Opus 4.7', 'h'], [2026.378, 164.4, 'Opus 4.8', 'h'],
+  [2026.413, 169.9, 'Fable 5', 'f'], [2026.539, 170.7, 'Opus 5', 'f'], [2026.597, 174.6, 'Fable 5.1', 'h'], [2026.597, 175.8, 'internal model, Aug 2026', 'f'], [2026.687, 177.4, 'Opus 5.5', 'f'],
+  [2026.723, 179.4, 'Fable 5.2', 'f'], [2026.731, 181.8, 'internal model, Sep 2026', 'f'], [2026.857, 186.3, 'internal model, Nov 2026', 'f']];
+const AE_BREAK = 2025 + 275 / 365, AE_S0 = 15.3, AE_S1 = 32.3;           // 3 Oct 2025; points a year
+const AE_LEVEL = (() => { const F = AECI.filter((p) => p[3] === 'f');     // the trend's value at the break (least squares, slopes fixed)
+  return F.reduce((a, [x, v]) => a + v - (x < AE_BREAK ? AE_S0 : AE_S1) * (x - AE_BREAK), 0) / F.length; })();
+const aeTrend = (x: number) => AE_LEVEL + (x < AE_BREAK ? AE_S0 : AE_S1) * (x - AE_BREAK);
+const AP = {l: 230, r: 1560, t: 250, b: 860}, AX0 = 2024, AX1 = 2027, AY0 = 110, AY1 = 200;
+const axp = (x: number) => AP.l + ((x - AX0) / (AX1 - AX0)) * (AP.r - AP.l), ayp = (v: number) => AP.b - ((v - AY0) / (AY1 - AY0)) * (AP.b - AP.t);
+const AE_PRE = AECI.filter((p) => p[0] < AE_BREAK), AE_POST = AECI.filter((p) => p[0] >= AE_BREAK);
+const aeArrive = (i: number) => { const p = AECI[i]; if (p[0] < AE_BREAK) { const j = AE_PRE.indexOf(p); return 0.10 + (1.05 * j) / (AE_PRE.length - 1); }
+  const j = AE_POST.indexOf(p); return 2.08 + (0.62 * j) / (AE_POST.length - 1); };
+const AE_L0 = [1.05, 1.75], AE_L1 = [2.08, 2.72], AE_X1 = 2026.92;                 // the two trend lines draw (s)
+const AE_TODAY = 2026 + 11 / 12 + 10 / 365;
+export const ChartAeci: React.FC = () => {
+  const s = useCurrentFrame() / FPS;
+  const l0 = snap(c01((s - AE_L0[0]) / (AE_L0[1] - AE_L0[0]))), l1 = c01((s - AE_L1[0]) / (AE_L1[1] - AE_L1[0]));
+  const seg = (a: number, b: number) => `M${axp(a).toFixed(1)},${ayp(aeTrend(a)).toFixed(1)} L${axp(b).toFixed(1)},${ayp(aeTrend(b - 1e-6)).toFixed(1)}`;
+  const h0 = AX0 + 0.05 + (AE_BREAK - AX0 - 0.05) * l0, h1 = AE_BREAK + (AE_X1 - AE_BREAK) * (1 - Math.pow(1 - l1, 2));
+  const op = (t0: number, d = 0.25) => c01((s - t0) / d);
+  const last = AECI[AECI.length - 1], brk = op(AE_L1[0] - 0.1, 0.2);
+  const ticks: [number, string][] = [[2024, 'Jan 2024'], [2024.5, 'Jul 2024'], [2025, 'Jan 2025'], [2025.5, 'Jul 2025'], [2026, 'Jan 2026'], [2026.5, 'Jul 2026'], [2027, 'Jan 2027']];
+  const mid0 = (AX0 + 0.25 + AE_BREAK) / 2, mid1 = 2026.35;
+  return <AbsoluteFill style={{background: '#000'}}><Svg>
+    {[120, 140, 160, 180, 200].map((v) => <g key={v}><line x1={AP.l} x2={AP.r} y1={ayp(v)} y2={ayp(v)} stroke={K.line} strokeOpacity={0.4} strokeDasharray="2 6" />
+      <Tag x={AP.l - 16} y={ayp(v) + 7} t={String(v)} size={20} c={K.mist} mono anchor="end" /></g>)}
+    <Tag x={AP.l - 16} y={AP.t - 36} t="AECI points" size={20} c={K.mist} mono anchor="start" />
+    <line x1={AP.l} x2={AP.r} y1={AP.b} y2={AP.b} stroke={K.line} strokeWidth={1.5} />
+    <line x1={AP.l} x2={AP.l} y1={AP.t - 20} y2={AP.b} stroke={K.line} strokeWidth={1} />
+    {ticks.map(([y, t]) => <g key={t}><line x1={axp(y)} x2={axp(y)} y1={AP.b} y2={AP.b + 10} stroke={K.mist} strokeOpacity={0.6} />
+      <Tag x={axp(y)} y={AP.b + 40} t={t} size={20} c={K.mist} mono anchor="middle" /></g>)}
+    <g>{/* today: nothing to the right is measured */}
+      <line x1={axp(AE_TODAY)} x2={axp(AE_TODAY)} y1={AP.t - 20} y2={AP.b} stroke={K.mist} strokeWidth={1} strokeOpacity={0.7} />
+      <Tag x={axp(AE_TODAY) - 10} y={AP.t - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" /></g>
+    <g opacity={brk}>{/* the break the paper estimates */}
+      <line x1={axp(AE_BREAK)} x2={axp(AE_BREAK)} y1={ayp(132)} y2={AP.b} stroke={K.white} strokeOpacity={0.5} strokeDasharray="4 6" />
+      <Tag x={axp(AE_BREAK)} y={AP.b + 70} t="Oct 2025" size={22} c={K.white} mono anchor="middle" /></g>
+    {l0 > 0 && <><path d={seg(AX0 + 0.05, h0)} fill="none" stroke="#000" strokeWidth={8} /><path d={seg(AX0 + 0.05, h0)} fill="none" stroke={INKS[1]} strokeWidth={3} /></>}
+    {l1 > 0 && <><path d={seg(AE_BREAK, h1)} fill="none" stroke="#000" strokeWidth={8} /><path d={seg(AE_BREAK, h1)} fill="none" stroke={INKS[1]} strokeWidth={4} /></>}
+    {AECI.map((p, i) => { const a = op(aeArrive(i), 0.12); if (a <= 0) return null; const x = axp(p[0]), y = ayp(p[1]) - (1 - snap(a)) * 24;
+      return p[3] === 'f' ? <rect key={i} x={x - 6} y={y - 6} width={12} height={12} fill={K.white} stroke="#000" strokeWidth={2} opacity={a} />
+        : <circle key={i} cx={x} cy={y} r={6.5} fill="#000" stroke={K.mist} strokeWidth={2} opacity={a} />; })}
+    <KTag x={axp(mid0) + 18} y={ayp(aeTrend(mid0)) + 52} t="15.3 points a year" size={28} c={INKS[1]} o={op(1.5)} />
+    <KTag x={axp(mid1) - 26} y={ayp(aeTrend(mid1)) - 26} t="32.3 points a year" size={28} c={INKS[1]} anchor="end" o={op(2.64)} />
+    <KTag x={axp(last[0]) + 14} y={ayp(last[1]) + 7} t={`${Math.round(last[1])}`} size={24} o={op(2.75)} />
+    <KTag x={axp(last[0]) - 2} y={ayp(last[1]) + 46} t="internal model, Nov 2026" size={20} c={K.mist} mono anchor="end" o={op(2.75)} />
+    <KTag x={AP.l + 40} y={AP.t + 50} t="since October 2025: about twice as fast" size={36} o={op(2.9, 0.3)} />
+    <KTag x={AP.l + 40} y={AP.t + 88} t="METR's estimate: 1.9× the earlier rate (95% range 1.5–2.8×)" size={22} c={K.mist} mono o={op(3.3, 0.3)} />
+    <KTag x={AP.l + 40} y={AP.t + 150} t="most of it likely from Anthropic's own use of AI in its R&D (METR)" size={28} o={op(4.4, 0.3)} />
+    <Caption lines={["AECI = Anthropic's version of the Epoch Capabilities Index · scores: Kaplan, Anthropic, 4 Dec 2026 · models dated at internal release · hollow = below the frontier, not in the trend",
+      'trend slopes (15.3 and 32.3 points a year, break 3 Oct 2025): Jones et al., Anthropic Institute WP 2026-04 · METR, report of 5 Nov 2026 · linear axes']} />
+  </Svg><Title t="Anthropic capability index" sub="data to 4 Dec 2026 · Anthropic's best model at each date" /></AbsoluteFill>;
+};

@@ -16,11 +16,13 @@ export const VC = {
 // ---- layout (world units: 1 = one cube edge; x right along the row, z toward the camera, y up) ----
 export const VOX = 0.1, VGAP = 0.009;
 export const PH = 1.2;                        // slot pitch of the human row
-export const GROUP_GAP = 0.6;                 // thinking | physical
+export const GROUP_GAP = 0.6;                 // physical | thinking
 export const MX0 = 14.0, PM = 1.2;            // the machine carpet: first cell's left edge, pitch
 export const ZF = 1;                          // the front face of the row and of the carpet's front line
-// physical group's left edge: 2 thinking slots in A; 3 once thinking grows past 2 cubes (B, 2030 -> 2040)
-export const physX0 = (thinkSlots: number) => thinkSlots * PH + GROUP_GAP;
+// Review 5 N4 (11 Dec): physical work sits LEFT (from x = 0), thinking work RIGHT, next to where the machines' thinking work
+// appears (the carpet from MX0), so the two thinking groups compare side by side. Thinking group's left edge: after 6 physical
+// slots in A; after 7 once physical grows to 2040's 7 cubes (B, 2030 -> 2040).
+export const thinkX0 = (physSlots: number) => physSlots * PH + GROUP_GAP;
 
 // voxel k inside a cube (0..999): layer by layer, each layer front row first, left to right
 export const voxIn = (k: number): [number, number, number] => {

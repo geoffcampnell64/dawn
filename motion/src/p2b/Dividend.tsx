@@ -6,9 +6,9 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {INKS} from '../abstract/Neural';
-import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, rng, smooth, snap, u01, useCanvas, useT, D49} from './kit';
 
-const AT = 216.215;
+const AT = 216.215 + D49;
 const FUND = {x: 840, y: 285, w: 200, h: 170};
 const SRC = [{x: 140, y: 250, w: 300, h: 90}, {x: 140, y: 410, w: 300, h: 90}];
 const CIT = {x: 1300, y: 245, w: 500, h: 260};

@@ -2,7 +2,8 @@
 // light, a slow push onto the line that matters, a standard fluorescent-yellow highlighter (Stabilo-like, multiplied onto the paper) landing as the narrator says it.
 // Pages are screenshots of the real METR pages (metr.org), cut to letter size (1800 x 2330 px at 2x).
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {ChartAeci} from './Charts';
 import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
 
 const PW = 1800, PH = 2330;
@@ -70,20 +71,25 @@ export const BEAT_A10: Beat = {
   // title framed low (the 7-month line sits below frame); then the legend and the blue TH1.1 points beside it
   cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: 6.6, x: 585, y: 155, k: 2.28}, at(8.2, onPage(A10_TH, 1300, 250, 2.0)), at(11.4, onPage(A10_TH, 1320, 260, 2.12))],
 };
-// A12 (L9 0 -> 13.24 s; VO 10 Dec RSI re-take): the real working paper (Jones et al., "Recursive Self-Improvement and the Pace of AI
-// Progress", Anthropic Institute WP 2026-04, 10 Dec 2026; pages rendered from the PDF, page 2 at 2x). Title page on "speed up its own
-// development", then the push onto Figure 1 (the AECI frontier, the index METR's assessment tracked) by "Anthropic's" (6.40):
-// "15.3 points per year" lights on "Anthropic's models" (6.45), "32.3 points per year" on "twice" (8.48), and the camera lands on the
-// steeper line by "fast" (9.3), then drifts up it toward the newest internal models through "AI was helping to build them".
-// Highlights in page px (1800-wide space) from the PDF's own text boxes (pdftotext -bbox, x 2.941).
-const RSI1: Page = {src: 'paper/rsi_wp2026-04_p1.png', x: 70, y: 80, w: 900, rot: -4};
-const RSI2: Page = {src: 'paper/rsi_wp2026-04_p2.png', x: 800, y: 40, w: 1000, rot: 1.2,
-  hl: [{x: 444, y: 926, w: 306, h: 31, t: 6.45, d: 0.9}, {x: 680, y: 807, w: 306, h: 31, t: 8.45, d: 0.9}]};
+// A12 (L9 0 -> 13.24 s; Review 5 N1, 11 Dec): the narration says "In November 2026, METR reported", so the page is METR's own report
+// (METR, "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026", published 5 Nov 2026,
+// https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/ ; screenshot of its title area, 1800 px wide).
+// The title lights on "speed up its own development" (1.8-3.2 s), the date "November 5, 2026" on "November" (3.76 s); METR's logo
+// is in frame on "Meter" (5.44). On "Anthropic's" (6.40) the shot cuts to the measurement itself (Charts.tsx ChartAeci: the AECI
+// two-slope chart redrawn from Kaplan's 4 Dec 2026 per-model scores), which plays to the end of L9's first two sentences.
+// Highlight boxes in page px from the screenshot's own pixels (title lines, date). The 10 Dec Anthropic working-paper page
+// (rsi_wp2026-04_p2.png) is no longer used here: its date contradicted "November".
+const METR1: Page = {src: 'paper/metr_anthropic_p1.png', x: 510, y: 40, w: 900, rot: -1.5,
+  hl: [{x: 321, y: 307, w: 1165, h: 84, t: 1.80, d: 0.45}, {x: 334, y: 422, w: 1134, h: 76, t: 2.25, d: 0.45}, {x: 297, y: 545, w: 1208, h: 84, t: 2.70, d: 0.5},
+    {x: 952, y: 776, w: 264, h: 34, t: 3.76, d: 0.55}]};
+export const A12_CUT = 6.40;                                          // "Anthropic's": the cut to the AECI chart
 export const BEAT_A12: Beat = {
-  pages: [RSI1, RSI2], push: 0, origin: [960, 540], drift: [0, 0],
-  cam: [at(0, onPage(RSI1, 912, 500, 1.25)), at(3.4, onPage(RSI1, 912, 500, 1.32)), at(6.0, onPage(RSI2, 900, 800, 1.75)),
-    at(7.7, onPage(RSI2, 910, 800, 1.85)), at(9.3, onPage(RSI2, 1010, 740, 2.2)), at(13.24, onPage(RSI2, 1080, 700, 2.2))],
-  source: "Anthropic's capability index, the trend METR assessed · Jones et al., Anthropic Institute, 10 Dec 2026",
+  pages: [METR1], push: 0, origin: [960, 540], drift: [0, 0],
+  cam: [at(0, onPage(METR1, 900, 450, 2.05)), at(A12_CUT, onPage(METR1, 900, 470, 2.22))],
+  source: 'METR · report published 5 Nov 2026 · metr.org',
 };
 export const PaperA10: React.FC = () => <PaperPages beat={BEAT_A10} />;
-export const PaperA12: React.FC = () => <PaperPages beat={BEAT_A12} />;
+export const PaperA12: React.FC = () => <>
+  <Sequence durationInFrames={Math.round(A12_CUT * FPS)}><PaperPages beat={BEAT_A12} /></Sequence>
+  <Sequence from={Math.round(A12_CUT * FPS)}><ChartAeci /></Sequence>
+</>;

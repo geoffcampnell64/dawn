@@ -2,15 +2,15 @@
 // Frame 0 = the cut from the welder on "hours," (L5 starts 0.75 s earlier, over the welder). One voxel = one billion hours;
 // the count runs 1 -> 10 -> 100 -> 1,000 voxels = one trillion-hour cube as the camera pulls back (Powers of Ten). The same
 // row then holds 1800 ("a little over one cube": 1), 1900 ("about two": 2) and today ("nearly eight": 8), voxel by voxel; on
-// "thinking" a quarter of the voxels turn gold and fly into the thinking group (2 cubes) while the rest close up as physical
-// work (6). Review 3: whole cubes on every beat, as spoken; every number comes from cubeNumbers.ts (docs/cubes_consistency.md).
+// "thinking" a quarter of the voxels turn gold and fly into the thinking group (2 cubes, RIGHT, beside the machines' place; Review 5
+// N4) while the rest close up as physical work (6, left). Review 3: whole cubes on every beat, as spoken; every number comes from cubeNumbers.ts (docs/cubes_consistency.md).
 // Voxels land on a fixed 0.45 s clock after they launch (voxelWorld.ts landP), so none is ever left hanging mid-drop.
 // On "Machines" the simulation's 2027 machine work appears: less than one voxel. The camera is closed-form (voxelCam.ts).
 import React, {useLayoutEffect, useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {F_NARRATOR, FPS} from '../lib/theme';
-import {applyPose, buildVWorld, countAt, LAND_D, landP, launchTable, CORE_K, setCore, clamp01, easeOut, hash01, histN, lin, MX0, N_THINK, N_TODAY, PH, physX0, project, setInst, smooth,
+import {applyPose, buildVWorld, countAt, LAND_D, landP, launchTable, CORE_K, setCore, clamp01, easeOut, hash01, histN, lin, MX0, N_THINK, N_TODAY, PH, thinkX0, project, setInst, smooth,
   THINK, VC, voxIn, VOX, VWorld, ZF} from './voxelWorld';
 import {CUT, KEYS, poseA} from './voxelCam';
 import {CN} from './cubeNumbers';
@@ -55,7 +55,7 @@ export const CubeZone: React.FC = () => {
 
   useLayoutEffect(() => {
     const {hum, mvox} = world, c = new THREE.Color(), cE = new THREE.Color(VC.ember), cG = new THREE.Color(VC.gold);
-    const n = Math.min(N_TODAY, Math.ceil(nv) + 1), front = -0.6 + (CTODAY * PH + 1.4) * lin(T, WAVE0, WAVE1), px0 = physX0(CN.today.think);
+    const n = Math.min(N_TODAY, Math.ceil(nv) + 1), front = -0.6 + (CTODAY * PH + 1.4) * lin(T, WAVE0, WAVE1), tx0 = thinkX0(CN.today.phys);
     const landed = countAt(LA, T - LAND_D);
     let k = 0;
     for (let i = 0; i < n; i++) {
@@ -69,7 +69,7 @@ export const CubeZone: React.FC = () => {
         const s = smooth(lin(T, FLY0 + FLY_SPREAD * dj, FLY0 + FLY_SPREAD * dj + FLY_D));
         if (s > 0) {
           const ds = Math.floor(j / 1000), [dx, dy, dz] = voxIn(j % 1000);
-          const tx = (isT ? ds * PH : px0 + ds * PH) + dx, ty = dy, tz = ZF + dz;
+          const tx = (isT ? tx0 + ds * PH : ds * PH) + dx, ty = dy, tz = ZF + dz;
           const hArc = isT ? 0.35 + 0.09 * Math.abs(tx - x) : 0.12 + 0.05 * Math.abs(tx - x);
           x += (tx - x) * s; z += (tz - z) * s; y += (ty - y) * s + 4 * hArc * s * (1 - s);
         }
@@ -85,8 +85,8 @@ export const CubeZone: React.FC = () => {
     let kc = 0; const cc = new THREE.Color(), placed = Math.floor(landed);
     if (T < FLY0) for (let s = 0; s * 1000 < placed; s++) kc = setCore(world.cores, kc, s * PH, ZF, placed - s * 1000, cc.copy(cE).multiplyScalar(CORE_K));
     else if (T > FLY0 + FLY_SPREAD + FLY_D) {
-      for (let s = 0; s < CN.today.think; s++) kc = setCore(world.cores, kc, s * PH, ZF, N_THINK - s * 1000, cc.copy(cG).multiplyScalar(CORE_K));
-      for (let s = 0; s < CN.today.phys; s++) kc = setCore(world.cores, kc, px0 + s * PH, ZF, N_TODAY - N_THINK - s * 1000, cc.copy(cE).multiplyScalar(CORE_K));
+      for (let s = 0; s < CN.today.think; s++) kc = setCore(world.cores, kc, tx0 + s * PH, ZF, N_THINK - s * 1000, cc.copy(cG).multiplyScalar(CORE_K));
+      for (let s = 0; s < CN.today.phys; s++) kc = setCore(world.cores, kc, s * PH, ZF, N_TODAY - N_THINK - s * 1000, cc.copy(cE).multiplyScalar(CORE_K));
     }
     world.cores.count = kc; world.cores.instanceMatrix.needsUpdate = true; if (world.cores.instanceColor) world.cores.instanceColor.needsUpdate = true;
     // the machines' 2027 work: one speck, less than a voxel
@@ -111,7 +111,7 @@ export const CubeZone: React.FC = () => {
     : T < K.machines ? 'today' : '2027 · simulation';
   const subOp = T < K.today ? fade(T, T < K.nineteen + 0.4 ? K.cube2 : K.two, T < K.nineteen + 0.4 ? K.nineteen + 0.1 : K.today - 0.2, 0.3) : T < K.machines ? fade(T, K.today, K.machines - 0.2, 0.3) : lin(T, K.machines + 0.2, K.machines + 0.6);
   // labels on the 3D
-  const thinkTop = P((CN.today.think - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5), physTop = P(physX0(CN.today.think) + (CN.today.phys - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5);
+  const thinkTop = P(thinkX0(CN.today.phys) + (CN.today.think - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5), physTop = P((CN.today.phys - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5);
   const labT = fade(T, FLY0 + FLY_SPREAD + FLY_D - 0.2), labP = fade(T, K.physical);
   const sp = P(MX0 + VOX * (NSPECK > 1 ? 1.5 : 0.5), VOX * SPECK / 2, ZF - VOX * (NSPECK > 3 ? 1 : 0.5));
   const ring = lin(T, K.machines, K.machines + 0.6);

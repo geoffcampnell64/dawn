@@ -10,12 +10,12 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {buildMind} from '../abstract/Neural';
-import {Caption, EMB, Head, Lab, MIST, WHITE, cue, drawWith, driftIndex, hash, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, Head, Lab, MIST, WHITE, cue, drawWith, driftIndex, hash, smooth, snap, u01, useCanvas, useT, D49} from './kit';
 
 const M = {x: 600, y: 540, R: 400}, S = {x: 1530, y: 470, R: 230}, GATE = 1130;
 const CO = {x: 150, y: 220, w: 900, h: 640};     // the company
 
-export const Testing: React.FC<{at?: number}> = ({at: AT = 96.85}) => {
+export const Testing: React.FC<{at?: number}> = ({at: AT = 96.85 + D49}) => {
   const t = useT(AT);
   const c = useMemo(() => ({ind: cue('L53', 'independent'), succ: cue('L53', 'successor'), out: cue('L53', 'outside'), beh: cue('L53', 'behaves'), wat: cue('L53', 'watched'),
     abil: cue('L53', 'abilities'), jump: cue('L53', 'jumped'), sixty: cue('L53', 'sixty'), real: cue('L53', 'real'), look: cue('L53', 'look')}), []);
