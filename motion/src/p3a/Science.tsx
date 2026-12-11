@@ -8,6 +8,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {FPS, L} from './timing';
 import brain from './brain.json';
 import {onScreen} from '../credits';
+import {LABEL_INK, NZ, drawCell, proj} from './vcell';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ramp = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {...clamp, easing: easeInOut});
@@ -165,7 +166,7 @@ export const Quantum: React.FC = () => {
 };
 
 // ---- P3-014 AI-designed catalysts: a Pt(111)-like close-packed surface (steel = platinum) where molecules land and bonds snap;
-// on "replacing the platinum" the surface turns into a new design in ink, and the reactions run faster. Illustrative.
+// on "replacing the platinum" the surface turns into a new design in ink at the same reaction speed; slightly quicker once it is in. Illustrative.
 export const Catalyst: React.FC = () => {
   const t = useT('cat'), [a, b] = SHOTS.cat, s = t - a;
   const swap = ramp(t, w69(49.8), w69(51.4));                               // "replacing the platinum"
@@ -191,18 +192,21 @@ export const Catalyst: React.FC = () => {
       ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.arc(X + r * 0.22, Y + r * 0.28, r * 0.72, 0, 7); ctx.fill();
     });
     // molecules (two atoms): land, bind (a bond to the surface snaps), split, leave; faster on the new surface
-    const n = 16;
+    // N34 (Review 5): normal speed all through the swap; only once the new surface is in do reactions run slightly quicker
+    // (rate eases 1 -> 1.25 over 1.5 s, integrated so no molecule jumps)
+    const n = 16, tq = t - (w69(51.4) + 0.4), RQ = 0.25, DQ = 1.5;
+    const sq = s + (tq <= 0 ? 0 : tq < DQ ? RQ * tq * tq / (2 * DQ) : RQ * DQ / 2 + RQ * (tq - DQ));
     for (let m = 0; m < n; m++) {
-      const per = 3.2 / (1 + 1.6 * swap);
-      const ph = ((s + hash(m) * 9) % per) / per;
+      const per = 3.2;
+      const ph = ((sq + hash(m) * 9) % per) / per;
       const x = (hash(m * 3) - 0.5) * 30, y = hash(m * 5) * 26 - 4;
       const z = ph < 0.35 ? 6 * (1 - ph / 0.35) + 0.9 : ph < 0.7 ? 0.9 : 0.9 + (ph - 0.7) / 0.3 * 6;
       const split = ph > 0.55 ? snap((ph - 0.55) / 0.06) : 0;
       const A = P(x - 0.35 - split * 0.5, y, z), B = P(x + 0.35 + split * 0.5, y, z);
       const o = ph < 0.08 ? ph / 0.08 : ph > 0.9 ? (1 - ph) / 0.1 : 1;
       ctx.globalAlpha = o;
-      if (ph > 0.33 && ph < 0.7) { const S1 = P(x - 0.5, y, 0), S2 = P(x + 0.5, y, 0); ctx.strokeStyle = swap > 0.5 ? INKS[1] : WHITE; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
-        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(S1[0], S1[1]); ctx.moveTo(B[0], B[1]); ctx.lineTo(S2[0], S2[1]); ctx.stroke(); ctx.setLineDash([]); }
+      if (ph > 0.33 && ph < 0.7) { const S1 = P(x - 0.5, y, 0), S2 = P(x + 0.5, y, 0); ctx.strokeStyle = swap > 0.5 ? INKS[1] : WHITE; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(S1[0], S1[1]); ctx.moveTo(B[0], B[1]); ctx.lineTo(S2[0], S2[1]); ctx.stroke(); }
       if (split < 1) { ctx.strokeStyle = WHITE; ctx.lineWidth = 5 * (1 - split); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); }
       ctx.fillStyle = '#FFFFFF'; for (const Q of [A, B]) { ctx.beginPath(); ctx.arc(Q[0], Q[1], 0.26 * f / Q[2], 0, 7); ctx.fill(); }
     }
@@ -218,35 +222,67 @@ export const Catalyst: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// ---- P3-015 the predictive virtual cell: real living cells (beating human heart-muscle cells in culture, Pixabay 17794) on
-// the left; their model as a mind on the right; on "what a drug will do" a drug enters the model and its path lights.
+// ---- P3-015 the predictive virtual cell (Review 5, N35): real living cells (beating human heart-muscle cells in culture,
+// Pixabay 17794) stay on the left; on the right the VIRTUAL cell: one heart-muscle cell as a segmented volume (vcell.ts), a grey
+// tomogram plane sweeping up through it as it is reconstructed, organelles in false colour, then a drug that does not exist yet
+// enters and its predicted effect spreads through the volume. Design: docs/design_p3_virtualcell.md. Illustrative.
+const VC_X0 = 1015;                                                       // right-half label column
 export const Cell: React.FC = () => {
   const t = useT('cell'), s = t - SHOTS.cell[0];
   const split = ramp(t, w71(2.8), w71(4.2));
-  const mind = useMemo(() => buildMind(3150, 2200, 6000, 16, true), []);
+  const built = interpolate(t, [w71(3.2), w71(5.9)], [0, 1], clamp);     // "with a predictive virtual cell," -> reconstructed
+  const seg = ramp(t, w71(5.6), w71(6.4));                                 // "a simulation ..." -> segmentation labels
+  const drugIn = interpolate(t, [w71(7.3), w71(8.4)], [0, 1], clamp);      // "what a drug will do"
+  const spread = interpolate(t, [w71(8.3), w71(11.4)], [0, 1], clamp);     // "inside a living cell before anyone makes it"
+  const notMade = ramp(t, w71(9.7), w71(10.4));
   const ref = useRef<HTMLCanvasElement>(null);
-  const drug = ramp(t, w71(7.6), w71(8.6));
+  const view = {cx: 480, cy: 520, S: 2.02, yaw: 0.36 - 0.05 * s / 11.6, elev: 0.95};
+  // scan plane: rises with the reconstruction, then keeps sweeping slowly up and down (a live probe through the volume)
+  const scanZ = built < 1 ? built * NZ : 18 + 13 * Math.sin((t - w71(5.9)) * 0.55 - Math.PI / 2 + 1.5);
+  const ENTRY = {x: 318, y: 22, z: 24};
   useLayoutEffect(() => {
-    const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, 960, 1080);
-    drawMind(ctx, mind, s + 2, 480, 540, 380);
-    if (drug > 0) {                                                       // the drug: an ink square travelling in, hop by hop
-      const hops = [[150, 260], [290, 360], [380, 470], [450, 530], [520, 590]];
-      const n = Math.min(hops.length - 1, Math.floor(drug * (hops.length - 1) + 0.001));
-      ctx.strokeStyle = INKS[2]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hops[0][0], hops[0][1]);
-      for (let i = 1; i <= n; i++) ctx.lineTo(hops[i][0], hops[i][1]); ctx.stroke();
-      ctx.fillStyle = INKS[2]; for (let i = 0; i <= n; i++) ctx.fillRect(hops[i][0] - 7, hops[i][1] - 7, 14, 14);
+    const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 960, 1080);
+    if (split <= 0) return;
+    drawCell(ctx, {...view, built, scanZ: Math.max(0, Math.min(NZ - 0.01, scanZ)), fx: spread > 0 ? {...ENTRY, r: 8 + 300 * easeInOut(spread)} : null});
+    // the drug: small molecules (a ring with a tail) drifting in from outside the cell to one patch of membrane
+    if (drugIn > 0) for (let k = 0; k < 14; k++) {
+      const u = Math.min(1, Math.max(0, drugIn * 1.6 - k * 0.045)); if (u <= 0) continue;
+      const sx = ENTRY.x + 26 + hash(k) * 60, sy = ENTRY.y - 70 - hash(k + 5) * 40, sz = ENTRY.z + 10 + hash(k + 9) * 8;
+      const ex = ENTRY.x - 14 + hash(k + 3) * 28, ey = ENTRY.y + 2, ez = ENTRY.z - 3 + hash(k + 7) * 6;
+      const e = easeInOut(u), [X, Y] = proj(view, sx + (ex - sx) * e, sy + (ey - sy) * e, sz + (ez - sz) * e);
+      ctx.globalAlpha = u < 1 ? 1 : Math.max(0, 1 - (spread * 4 - hash(k) * 0.6));
+      ctx.strokeStyle = INKS[2]; ctx.lineWidth = 2; ctx.beginPath();
+      for (let j = 0; j <= 6; j++) { const an = j / 6 * Math.PI * 2 + k; const px = X + Math.cos(an) * 5, py = Y + Math.sin(an) * 5; j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+      ctx.moveTo(X + 5, Y); ctx.lineTo(X + 11, Y - 5); ctx.stroke();
     }
-  }, [s, drug, mind]);
+    ctx.globalAlpha = 1;
+  }, [t, split]); // eslint-disable-line
+  // direct labels on the segmented organelles (leader to a voxel of each), in their false colour
+  const tag = (txt: string, x: number, y: number, z: number, dx: number, dy: number, col: string, o: number) => {
+    const [X, Y] = proj(view, x, y, z);
+    return o <= 0 ? null : <g key={txt} opacity={o}><line x1={X} y1={Y} x2={X + dx} y2={Y + dy} stroke={col} strokeWidth={1.5} /><circle cx={X} cy={Y} r={3.5} fill={col} />
+      <text x={X + dx + (dx < 0 ? -8 : 8)} y={Y + dy + 7} fill={col} fontFamily={F_MACHINE} fontSize={20} textAnchor={dx < 0 ? 'end' : 'start'}>{txt}</text></g>;
+  };
+  const rgb = (k: number) => `rgb(${LABEL_INK[k].join(',')})`;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateX(${-480 * split}px)`, clipPath: `inset(0 ${480 * split}px 0 ${480 * split}px)`}}>
       <OffthreadVideo src={staticFile('p3a/clips/cells_cardiomyocytes.mp4')} muted style={{width: 1920, height: 1080, transform: `scale(${1.02 + 0.02 * s / 12})`}} />
     </div>
+    <div style={{position: 'absolute', left: 960, top: 0, width: 960, height: 1080, opacity: split, background: 'radial-gradient(ellipse at 50% 50%, #0b1620 0%, #04070a 70%)'}} />
     <canvas ref={ref} width={960} height={1080} style={{position: 'absolute', left: 960, top: 0, width: 960, height: 1080, opacity: split}} />
+    <svg width={960} height={1080} style={{position: 'absolute', left: 960, top: 0}}>
+      {tag('nuclei', 166, 61, 23, -60, -150, rgb(3), seg)}
+      {tag('mitochondria', 120, 49, 30, -90, 120, rgb(6), seg)}
+      {tag('myofibrils · 2 µm sarcomeres', 280, 95, 27, 40, 125, rgb(5), seg)}
+      {tag('membrane', 52, 20, 26, -30, -120, rgb(2), seg * (1 - drugIn))}
+      {tag('a drug that does not exist yet', 318, 22, 34, 60, -130, INKS[2], drugIn * (1 - ramp(t, w71(11.0), w71(11.5))))}
+    </svg>
     <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 22%)'}} />
     <Txt x={110} y={930} size={22} o={1} mono w={800}>living cells: human heart-muscle cells in culture</Txt>
-    <Txt x={1010} y={930} size={22} o={split} mono c={INKS[1]} w={850}>the virtual cell: a simulation of the cell · illustrative</Txt>
-    <Txt x={1010} y={968} size={22} o={drug} mono c={INKS[2]}>a drug enters the model before anyone makes it</Txt>
-    <Source>Microscopy: Pixabay 17794 (ChristianZ001), slowed · the model is drawn in the film's machine style</Source>
+    <Txt x={VC_X0} y={930} size={22} o={split} mono c="#9FE8FF" w={850}>the virtual cell: one heart-muscle cell, simulated · illustrative</Txt>
+    <Txt x={VC_X0} y={968} size={22} o={notMade} mono c={INKS[2]} w={850}>its predicted effect, before anyone makes the drug</Txt>
+    <Txt x={VC_X0} y={64} size={20} o={split * ramp(t, w71(3.4), w71(4.0))} mono c="#7FA6BF" w={850}>{`volume 100 × 30 × 18 µm · slice ${String(Math.round(Math.max(0, Math.min(NZ - 0.01, scanZ)) + 1)).padStart(2, '0')} / ${NZ}`}</Txt>
+    <Source>Microscopy: Pixabay 17794 (ChristianZ001), slowed · the virtual cell is a code-built volume, illustrative</Source>
   </AbsoluteFill>;
 };
 

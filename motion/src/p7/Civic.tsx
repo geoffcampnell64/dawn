@@ -2,13 +2,13 @@
 //  Treaty  P7-009a  two rival labs' chip trays under tamper seals; the inspectors cross over and tick each other's chips
 //  Lab139  P7-010   a lab in building section (the film's people, abstract/People): one report goes out; the machine hall grows
 //                   past what the building can hold; thirteen walk out together
-//  Common  P7-011   the group of six, divided; statements as text cards with the group's approval bars; pull out to a wall of
+//  Common  P7-011   the group of six, divided; statements as text cards with the group's approvals; pull out to a wall of
 //                   thousands of cards, read one by one
 // Human work = warm (people, papers, ticks, approval), machine work = cool (chips, the machine hall, the AI's card).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {buildPerson, drawPaper, drawPerson, drawSpeech} from '../abstract/People';
-import {Caption, EMB, F_MACHINE, F_NARRATOR, Lab, MIST, STEEL, STEEL_D, W, H, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, F_MACHINE, F_NARRATOR, Lab, MIST, STEEL_D, W, H, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const COOL = '#3FA7C9', COOL_HI = '#8FE3FF', COOL_D = '#0E2630';
 const PAPER = '#F5E6DE';
@@ -53,8 +53,7 @@ export const Treaty: React.FC<{at: number}> = ({at}) => {
       // the tamper seal: an ivory band over the tray's lip, numbered; ticked last
       const sx = tr.x + TW - 300, sy = TY - 16;
       ctx.fillStyle = PAPER; ctx.fillRect(sx, sy, 250, 32);
-      ctx.save(); ctx.beginPath(); ctx.rect(sx, sy, 250, 32); ctx.clip(); ctx.strokeStyle = 'rgba(174,46,31,0.45)'; ctx.lineWidth = 3;
-      for (let k = -40; k < 260; k += 16) { ctx.beginPath(); ctx.moveTo(sx + k, sy + 32); ctx.lineTo(sx + k + 32, sy); ctx.stroke(); } ctx.restore();
+      ctx.fillStyle = EMB.red; ctx.fillRect(sx, sy + 26, 250, 6);
       ctx.fillStyle = '#16181C'; ctx.font = `600 17px ${F_MACHINE}`; ctx.fillText(tr.seal, sx + 14, sy + 22);
       tick(ctx, sx + 262, sy + 12, 30, u01(t, C.chips + 0.05 + side * 0.05, C.chips + 0.3 + side * 0.05));
       ctx.globalAlpha = 1;
@@ -112,13 +111,16 @@ export const Lab139: React.FC<{at: number}> = ({at}) => {
     const rise = lerp(FLOORS[2], FY + 30, smooth(u01(t, C.racing, C.safe + 0.6)));
     if (rise < FLOORS[2]) { const g = ctx.createLinearGradient(0, FLOORS[2], 0, rise); g.addColorStop(0, 'rgba(63,167,201,0.38)'); g.addColorStop(1, 'rgba(63,167,201,0)');
       ctx.fillStyle = g; ctx.fillRect(FX, rise, FW, FLOORS[2] - rise); }
-    ctx.setLineDash([10, 8]); ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.7 * fade(t, C.racing - 0.3, C.racing + 0.2); ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(FX - 30, FLOORS[2] + 8); ctx.lineTo(FX + FW + 30, FLOORS[2] + 8); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.7 * fade(t, C.racing - 0.3, C.racing + 0.2); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(FX - 30, FLOORS[2] + 8); ctx.lineTo(FX + FW + 30, FLOORS[2] + 8); ctx.stroke(); ctx.globalAlpha = 1;
     // the building in section: outline, floor slabs, a stair at the right, the door to the open
     ctx.strokeStyle = WHITE; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.85;
     ctx.beginPath(); ctx.moveTo(DOOR, GROUND - 120); ctx.lineTo(DOOR, FY); ctx.lineTo(FX, FY); ctx.lineTo(FX, GROUND); ctx.stroke();
     FLOORS.forEach((fy) => { ctx.fillStyle = '#3A322C'; ctx.fillRect(FX, fy + 8, FW, 8); });
-    ctx.strokeStyle = 'rgba(245,230,222,0.3)'; ctx.lineWidth = 1; for (let k = 0; k < 18; k++) { const y = FY + 30 + k * 34; ctx.beginPath(); ctx.moveTo(STAIR - 30, y + 20); ctx.lineTo(STAIR + 40, y); ctx.stroke(); }
+    // the stair: one stepped profile per storey
+    ctx.strokeStyle = 'rgba(245,230,222,0.35)'; ctx.lineWidth = 1.2;
+    [FY, ...FLOORS].forEach((y0, f) => { const y1 = f < 3 ? FLOORS[f] + 8 : GROUND; ctx.beginPath(); ctx.moveTo(STAIR - 34, y0 + 16);
+      for (let k = 0; k < 8; k++) { const y = y0 + 16 + ((y1 - y0 - 16) * (k + 1)) / 8, x = STAIR - 34 + k * 9; ctx.lineTo(x + 9, y - (y1 - y0 - 16) / 8); ctx.lineTo(x + 9, y); } ctx.stroke(); });
     ctx.globalAlpha = 1;
     // the authorities outside (a hairline box), and the report going out to them
     const ao = fade(t, C.whistle - 0.2, C.whistle + 0.3) * (1 - 0.6 * fade(t, C.racing, C.racing + 0.5));
@@ -162,12 +164,12 @@ export const Lab139: React.FC<{at: number}> = ({at}) => {
 // ======================= P7-011 · L141 common ground (one continuous shot) =======================
 // "make life richer": six people at one table, talking (speech between neighbours). "a divided group": they pull apart into two camps.
 // "find common ground, writing statements": the AI's statement (cool card) is written between them; "the group liked better than ones a
-// human mediator wrote": the mediator's statement (paper card) beside it; each card carries the six members' approval bars (ember).
-// "hear millions of people one by one": pull out: the two cards are two of a wall of thousands, each read in turn (cool) and its bars filled.
+// human mediator wrote": the mediator's statement (paper card) beside it; each card carries the six members' approvals (ember discs).
+// "hear millions of people one by one": pull out: the two cards are two of a wall of thousands, each read in turn (cool) and its approvals marked.
 const CARD_W = 520, CARD_H = 300, CELL_X = 560, CELL_Y = 340;
 const AI_TXT = 'Most of us want a calmer, safer centre, and some of us depend on driving in. Close it to cars at weekends first, with exemptions for disabled drivers and deliveries, and review it after a year.';
 const HM_TXT = 'We discussed closing the town centre to cars. Views differed: some support it for safety, others worry about access. Further consultation is needed.';
-const AI_BARS = [0.92, 0.78, 0.7, 0.84, 0.62, 0.74], HM_BARS = [0.55, 0.62, 0.4, 0.5, 0.36, 0.48];
+const AI_YES = [1, 1, 1, 0, 1, 1], HM_YES = [0, 1, 0, 1, 0, 0];             // the six members' approval of each statement
 export const Common: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const C = useMemo(() => ({beyond: cue('L141', 'Beyond'), study: cue('L141', 'study'), divided: cue('L141', 'divided'), common: cue('L141', 'common'), writing: cue('L141', 'writing'),
@@ -178,14 +180,14 @@ export const Common: React.FC<{at: number}> = ({at}) => {
   const sx = (x: number) => 960 + x * k, sy = (y: number) => 470 + y * k;
   const split = smooth(u01(t, C.divided - 0.2, C.divided + 0.6)), gather = smooth(u01(t, C.liked + 0.3, C.human + 0.6));
   const ai = fade(t, C.common - 0.1, C.common + 0.3), hm = fade(t, C.statements - 0.1, C.statements + 0.3);
-  const bars = smooth(u01(t, C.liked - 0.2, C.liked + 0.7));
+  const votes = u01(t, C.liked - 0.2, C.liked + 0.9);
   const typed = Math.round(AI_TXT.length * u01(t, C.common, C.writing + 0.9)), typedH = Math.round(HM_TXT.length * u01(t, C.statements, C.liked + 0.4));
   const canvas = useCanvas((ctx) => {
-    // the wall: every cell but the two main cards; fades in as we pull out; each card read in turn (cool frame), then its bars fill
+    // the wall: every cell but the two main cards; fades in as we pull out; each card read in turn (cool frame), then its approvals show
     const wo = fade(t, C.tools, C.tools + 1.2);
     if (wo > 0) {
       const hearing = u01(t, C.hear - 0.2, C.one + 0.9);
-      const nx = Math.ceil(W / (CELL_X * k) / 2) + 1, ny = Math.ceil(H / (CELL_Y * k) / 2) + 1;
+      const nx = Math.ceil(W / (CELL_X * k) / 2) + 1, ny = Math.ceil(H / (CELL_Y * k) * 0.6) + 2;   // the camera centre sits above mid-frame
       const cw = CARD_W * k, ch = CARD_H * k;
       for (let j = -ny; j <= ny; j++) for (let i = -nx; i <= nx; i++) {
         if (j === 0 && (i === -1 || i === 0)) continue;
@@ -197,9 +199,10 @@ export const Common: React.FC<{at: number}> = ({at}) => {
         ctx.fillStyle = PAPER; ctx.globalAlpha = wo * (0.35 + 0.2 * hash(i, j));
         const nl = cw > 40 ? 4 : cw > 14 ? 2 : 1;
         for (let l = 0; l < nl; l++) ctx.fillRect(cx - cw * 0.42, cy - ch * 0.36 + l * ch * (0.5 / nl), cw * (l === nl - 1 ? 0.45 + 0.3 * hash(i + l, j) : 0.84), Math.max(0.8, ch * 0.05));
-        if (read) { ctx.globalAlpha = wo * 0.95; ctx.fillStyle = EMB.hot; ctx.fillRect(cx - cw * 0.42, cy + ch * 0.22, cw * 0.84 * (0.3 + 0.7 * hash(j, i)), Math.max(1, ch * 0.13)); }
+        if (read) { ctx.globalAlpha = wo * 0.95; ctx.fillStyle = EMB.hot; const r = Math.max(1.7, ch * 0.08), na = 1 + Math.floor(hash(j, i) * 6);
+          for (let a = 0; a < (cw > 24 ? na : 1); a++) { ctx.beginPath(); ctx.arc(cx - cw * 0.38 + a * r * 3, cy + ch * 0.3, r, 0, 6.283); ctx.fill(); } }
         const just = read && hash(i * 977, j) * 0.15 + r * 0.85 > hearing - 0.04;
-        if (just) { ctx.globalAlpha = wo; ctx.strokeStyle = COOL_HI; ctx.lineWidth = 1.2; ctx.strokeRect(cx - cw / 2 - 1.5, cy - ch / 2 - 1.5, cw + 3, ch + 3); }
+        if (just && cw > 18) { ctx.globalAlpha = wo; ctx.strokeStyle = COOL_HI; ctx.lineWidth = 2; ctx.strokeRect(cx - cw / 2 - 1.5, cy - ch / 2 - 1.5, cw + 3, ch + 3); }
       }
       ctx.globalAlpha = 1;
     }
@@ -218,30 +221,26 @@ export const Common: React.FC<{at: number}> = ({at}) => {
       const talk = (a: number, b: number, t0: number) => drawSpeech(ctx, sx(xs[a]), sy(ty - 220), sx(xs[b]), sy(ty - 220), t - t0, 1.4 * k);
       if (t < C.divided - 0.3) for (let n = 0; n < 2; n++) { const q = Math.floor((t - at) / 0.55) - n; if (q < 0) continue;
         const a = (q * 3) % 5; if (q % 2) talk(a + 1, a, at + q * 0.55); else talk(a, a + 1, at + q * 0.55); }
-      // the divide: a gap opens between the camps
-      if (split > 0 && gather < 1) { ctx.globalAlpha = po * split * (1 - gather) * 0.8; ctx.setLineDash([6, 8]); ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(sx(0), sy(ty - 260)); ctx.lineTo(sx(0), sy(ty + 20)); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
     }
   }, [t]);
-  // the two main cards (DOM: crisp text), drawn in world space; bars under the text = the six members' approval
-  const card = (cx: number, o: number, head: string, txt: string, n: number, vals: number[], cool: boolean) => o > 0 && <div style={{position: 'absolute', left: sx(cx - CARD_W / 2), top: sy(-CARD_H / 2 - 40),
+  // the two main cards (DOM: crisp text), drawn in world space; discs under the text = the six members' approvals
+  const card = (cx: number, o: number, head: string, txt: string, n: number, yes: number[], cool: boolean) => o > 0 && <div style={{position: 'absolute', left: sx(cx - CARD_W / 2), top: sy(-CARD_H / 2 - 40),
     width: CARD_W, height: CARD_H, transform: `scale(${k})`, transformOrigin: '0 0', opacity: o, background: cool ? '#0C1B22' : '#1E1915', border: `2px solid ${cool ? COOL : MIST}`, boxSizing: 'border-box', padding: '18px 22px'}}>
     <div style={{fontFamily: F_MACHINE, fontSize: 17, color: cool ? COOL_HI : MIST, marginBottom: 8}}>{head}</div>
     <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '110%', fontSize: 19, lineHeight: 1.32, color: PAPER, height: 152}}>{txt.slice(0, n)}</div>
-    <div style={{display: 'flex', gap: 10, alignItems: 'flex-end', height: 52, marginTop: 4}}>
-      {vals.map((v, i) => <div key={i} style={{width: 62, height: 52, position: 'relative'}}>
-        <div style={{position: 'absolute', bottom: 0, left: 0, width: 62, height: 4, background: '#3A2A22'}} />
-        <div style={{position: 'absolute', bottom: 0, left: 0, width: 62, height: 4 + 46 * v * bars, background: EMB.hot}} /></div>)}
+    <div style={{display: 'flex', gap: 16, alignItems: 'center', height: 52, marginTop: 4}}>
+      {yes.map((v, i) => { const on = v && votes > i / 6 + 0.02; return <div key={i} style={{width: 30, height: 30, borderRadius: 15, background: on ? EMB.hot : '#3A2A22'}} />; })}
+      <div style={{fontFamily: F_MACHINE, fontSize: 16, color: MIST, marginLeft: 6, opacity: votes > 0 ? 1 : 0}}>{`${yes.filter((v, i) => v && votes > i / 6 + 0.02).length} of 6 approve`}</div>
     </div>
   </div>;
   const lo = 1 - fade(t, C.tools - 0.4, C.tools);
   return <AbsoluteFill>{canvas}
-    {card(CELL_X / 2, ai, "AI mediator's statement", AI_TXT, typed, AI_BARS, true)}
-    {card(-CELL_X / 2, hm, "human mediator's statement", HM_TXT, typedH, HM_BARS, false)}
+    {card(CELL_X / 2, ai, "AI mediator's statement", AI_TXT, typed, AI_YES, true)}
+    {card(-CELL_X / 2, hm, "human mediator's statement", HM_TXT, typedH, HM_YES, false)}
     <Lab x={110} y={80} t="a divided group" size={40} o={fade(t, C.divided, C.divided + 0.5) * (1 - fade(t, C.common - 0.3, C.common)) * lo} />
     <Lab x={110} y={80} t="statements, and the group's approval" size={40} o={fade(t, C.statements, C.statements + 0.5) * lo} />
     <Lab x={110} y={136} t="the group liked the AI's better" size={30} o={fade(t, C.liked, C.liked + 0.5) * lo} />
     <Lab x={110} y={80} t="millions of people, one by one" size={40} o={fade(t, C.millions, C.millions + 0.6)} />
-    <Caption t={t < C.tools ? 'Tessler et al., "AI can help humans find common ground in democratic deliberation", Science (2024): groups of UK participants preferred the AI\'s statements to human mediators\' 56% of the time · statement text and bars illustrative' : 'Illustrative'} o={fade(t, C.study - 0.2, C.study + 0.4)} />
+    <Caption t={t < C.tools ? 'Tessler et al., "AI can help humans find common ground in democratic deliberation", Science (2024): groups of UK participants preferred the AI\'s statements to human mediators\' 56% of the time · statement text and approvals illustrative' : 'Illustrative'} o={fade(t, C.study - 0.2, C.study + 0.4)} />
   </AbsoluteFill>;
 };

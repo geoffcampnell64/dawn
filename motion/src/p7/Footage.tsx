@@ -52,14 +52,14 @@ export const Utah: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ---------- P7-007 "Ordinary people have leverage ... the economy still runs on their work": a produce market from above, hundreds
-// at work (Pixabay 42089, MingMedia; replaces the LadislavBur site clip, same shoot as C10 · audit S1) ----------
+// ---------- P7-007 "Ordinary people have leverage ... the economy still runs on their work": a crowded produce market from a rooftop,
+// hundreds at work (Pixabay 42932, MingMedia; replaces the LadislavBur site clip, same shoot as C10 · audit S1) ----------
 export const Market: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const work = cue('L137', 'work');
   return <AbsoluteFill><Clip src="p7/market.mp4" push={0.04} origin="50% 50%" /><Shade />
     <Label t="the economy still runs on their work" size={36} o={fade(t, work - 1.2, work - 0.6)} />
-    <Caption t="A morning produce market from above, Vietnam (Pixabay 42089, MingMedia)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A morning produce market, Vietnam (Pixabay 42932, MingMedia)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 
@@ -203,14 +203,14 @@ export const Baby: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ---------- P7-026 "The people whose work the machines take over share in what the machines produce.": a communal meal, hundreds at
-// long tables (Pixabay 116937, tomalauphi). Was the cold open's flame-cutting take (audit R8: Geoff, no reuse at all) ----------
+// ---------- P7-026 "The people whose work the machines take over share in what the machines produce.": three generations at one
+// outdoor table (Pixabay 172667, Eaktas06). Was the cold open's flame-cutting take (audit R8: Geoff, no reuse at all) ----------
 export const Meal: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const share = cue('L147', 'share');
   return <AbsoluteFill><Clip src="p7/meal.mp4" push={0.06} origin="50% 55%" rate={0.95} /><Shade />
     <Label t="sharing in what the machines produce" size={34} o={fade(t, share - 0.3, share + 0.3)} />
-    <Caption t="A communal meal in a courtyard, Vietnam (Pixabay 116937, tomalauphi)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="Three generations at one table (Pixabay 172667, Eaktas06)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 

@@ -66,7 +66,7 @@ export const GeneDrive: React.FC<{at: number}> = ({at}) => {
       })}
       {/* the second drive arrives in the reversible row: a cool ring on generation 5 */}
       <g opacity={fade(t, 37.75, 37.95)}>
-        <rect x={X0 + 4 * DX - 82} y={ROWS[3].y - 56} width={164} height={112} fill="none" stroke={UNDO} strokeWidth={2} strokeDasharray="6 5" />
+        <rect x={X0 + 4 * DX - 82} y={ROWS[3].y - 56} width={164} height={112} fill="none" stroke={UNDO} strokeWidth={2} />
       </g>
       {/* "have been proven": a bracket over the two safe designs */}
       <g opacity={proven}>

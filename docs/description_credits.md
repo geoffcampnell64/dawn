@@ -17,8 +17,6 @@ Footage and photos from Pixabay (Pixabay Content License), including:
 - Pixabay 29342 (Pentapfel
 - Pixabay 29342 by Pentapfel
 - Pixabay 292155 by seyhmuskino (schoolchildren, Part Three L75)
-- Pixabay 41825, LadislavBur
-- Pixabay 41825, the drone's next pass
 - Pixabay 41826
 - Pixabay 62022
 - Pixabay 76395
@@ -32,7 +30,6 @@ Footage and photos from Pixabay (Pixabay Content License), including:
 - Pixabay Content License | https://pixabay.com/videos/id-17799/
 - Pixabay Content License | https://pixabay.com/videos/id-271463/ | 3
 - Pixabay Content License | https://pixabay.com/videos/id-29342/ | gr
-- Pixabay Content License | https://pixabay.com/videos/id-41825/ | 25
 - Pixabay Content License | used in P2B
 - Pixabay photo 2382186 by yassineexo | Pixabay Content License | htt
 - Pixabay photo 2560454 | Pixabay Content License
@@ -113,11 +110,9 @@ Footage and photos from Pixabay (Pixabay Content License), including:
 - Pixabay video 376591 by doktorkleinmusic | Pixabay Content License
 - Pixabay video 377880 by mignic | Pixabay Content License | https://
 - Pixabay video 381808 by The_Cheese_Burger | Pixabay Content License
-- Pixabay video 41825 by LadislavBur (same site and day as Part One C
 - Pixabay video 41826 by LadislavBur | Pixabay Content License | http
 - Pixabay video 43043 by xat-ch | Pixabay Content License | https://p
 - Pixabay video 44765 by FreeCreativeStuff | Pixabay Content License
-- Pixabay video 44887 by LadislavBur | Pixabay Content License | http
 - Pixabay video 47023 by bhumitt | Pixabay Content License | https://
 - Pixabay video 49815 (Hassas_Arts
 - Pixabay video 49815 by Hassas_Arts | Pixabay Content License | http
@@ -191,3 +186,10 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Pixabay video 41501 by AlexKopeykin (road crew at work) | Pixabay Content License | https://pixabay.com/videos/id-41501/
 - Pixabay video 159164 by DocumentaciónAudiovisual (supermarket cashiers) | Pixabay Content License | https://pixabay.com/videos/id-159164/
 - Pixabay video 81241 by PrakashChavda (automatic filling line) | Pixabay Content License | https://pixabay.com/videos/id-81241/
+
+## Clip-reuse fixes (11 Dec, audit S1/R8/R10/R12; replace Pixabay 44887 and 41825 by LadislavBur and the P7 flame-cut rhyme)
+- Apartment blocks going up under tower cranes: Pixabay video 4150 by MixailMixail | Pixabay Content License | https://pixabay.com/videos/id-4150/ (Part Five L107)
+- A morning produce market, Vietnam: Pixabay video 42932 by MingMedia | Pixabay Content License | https://pixabay.com/videos/id-42932/ (Part Seven L137)
+- Three generations at one outdoor table: Pixabay video 172667 by Eaktas06 | Pixabay Content License | https://pixabay.com/videos/id-172667/ (Part Seven L147)
+- A stainless process skid: Pixabay photo 2147446 by Bru-nO | Pixabay Content License | https://pixabay.com/photos/industry-metal-stainless-steel-2147446/ (Part Seven L135)
+- Articulated hauler tipping crushed basalt in a quarry (F02b, the 22.6-27.4 s shot), Part Six L133 · supplied footage, source TBC

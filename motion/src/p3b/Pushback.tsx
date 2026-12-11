@@ -104,7 +104,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
       ctx.strokeStyle = '#0b0807'; ctx.lineWidth = 0.7 * px; ctx.stroke(c.p);
     });
     ctx.globalAlpha = 1;
-    // the simulated push-back: behind the front = cleared; just ahead of it = the release barrier (hatched); front line dashed
+    // the simulated push-back: behind the front = cleared; just ahead of it = the release barrier (tinted, no hatching: G1); front line dashed
     G.regions.forEach((r, ri) => {
       const p = smooth(u01(sim, r.a, r.b));
       if (p <= 0) return;
@@ -123,9 +123,6 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
         // barrier zone: dense releases just ahead of the front
         ctx.save(); ctx.clip(half(s, s + band));
         ctx.fillStyle = 'rgba(63,167,201,0.22)'; ctx.fillRect(r.box[0] - 50, r.box[1] - 50, r.box[2] - r.box[0] + 100, r.box[3] - r.box[1] + 100);
-        ctx.strokeStyle = COOL; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.2 * px; ctx.beginPath();
-        for (let x = r.box[0] - 400; x < r.box[2] + 400; x += 9 * px * 1.6) { ctx.moveTo(x, r.box[3] + 60); ctx.lineTo(x + (r.box[3] - r.box[1] + 120), r.box[1] - 60); }
-        ctx.stroke(); ctx.globalAlpha = 1;
         // released males: specks drifting in the barrier
         for (let q = 0; q < 70; q++) {
           const w = hash(q, ri + 11), v = hash(q, ri + 29), along = s + band * ((w + t * 0.35 + v) % 1);
@@ -141,7 +138,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
       }
       ctx.restore();
       // region outline while it is being worked, and a short flash when it clears
-      if (p > 0 && p < 1) { ctx.strokeStyle = COOL; ctx.globalAlpha = 0.65; ctx.lineWidth = 1.1 * px; ctx.setLineDash([4 * px, 4 * px]); ctx.stroke(r.p); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+      if (p > 0 && p < 1) { ctx.strokeStyle = COOL; ctx.globalAlpha = 0.65; ctx.lineWidth = 1.1 * px; ctx.stroke(r.p); ctx.globalAlpha = 1; }   // G1: solid
       const flash = 1 - u01(sim, r.b, r.b + 0.8);
       if (p >= 1 && flash > 0) { ctx.strokeStyle = COOL_GLOW; ctx.globalAlpha = flash; ctx.lineWidth = 2.4 * px; ctx.stroke(r.p); ctx.globalAlpha = 1; }
     });

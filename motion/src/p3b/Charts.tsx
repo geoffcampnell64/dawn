@@ -138,7 +138,7 @@ export const LifeExp: React.FC<{at: number}> = ({at}) => {
     <g clipPath="url(#lec)"><path d={md} fill="none" stroke={EMBER} strokeWidth={3.5} /></g>
     {mEnd > 2022 && <Tag x={xp(2023) + 16} y={yp(73.17) + 46} t="73 years · 2023" size={26} />}
     {/* forecast band: +3 to +4 years over today by 2040 */}
-    {f > 0 && <path d={`M${xp(TODAY)},${yp(now)} L${xp(fx)},${yp(now + 4 * (fx - TODAY) / (2041 - TODAY))} L${xp(fx)},${yp(now + 3 * (fx - TODAY) / (2041 - TODAY))} Z`} fill="rgba(228,108,38,0.28)" stroke={EMBER} strokeWidth={2} strokeDasharray="10 7" />}
+    {f > 0 && <path d={`M${xp(TODAY)},${yp(now)} L${xp(fx)},${yp(now + 4 * (fx - TODAY) / (2041 - TODAY))} L${xp(fx)},${yp(now + 3 * (fx - TODAY) / (2041 - TODAY))} Z`} fill="rgba(228,108,38,0.28)" stroke={EMBER} strokeWidth={2} />}
     {f > 0.9 && <><Tag x={xe + 60} y={yp(now + 3.5) + 4} t="3 to 4 years more" size={36} /><Tag x={xe + 60} y={yp(now + 3.5) + 36} t="this film's forecast, 2040" size={20} c={K.mist} mono /></>}
     {/* on course */}
     {c > 0 && <path d={`M${xp(2023)},${yp(73.17)} L${xp(cx)},${yp(wpp(cx))}`} fill="none" stroke="#AFB7C2" strokeWidth={2.5} strokeDasharray="2 7" strokeLinecap="round" />}
@@ -186,7 +186,7 @@ export const Ageing: React.FC<{at: number}> = ({at}) => {
       <rect x={l} y={y1} width={(xp(2.5) - l) * a} height={bh} fill="#2a1a14" stroke="#ae2e1f" strokeWidth={1.5} />
       <Tag x={xp(2.5) + 18} y={y1 + bh / 2 + 11} t="+2 to 3 years" size={30} c={K.mist} /></g>
     <g opacity={fade(s, 249.6, 249.9)}><Tag x={l - 28} y={y2 + bh / 2 + 10} t="slowing ageing by a quarter" size={30} anchor="end" />
-      <rect x={l} y={y2} width={(xp(15) - l) * b} height={bh} fill="url(#bg)" stroke="#e46c26" strokeWidth={2} strokeDasharray="10 7" />
+      <rect x={l} y={y2} width={(xp(15) - l) * b} height={bh} fill="url(#bg)" stroke="#e46c26" strokeWidth={2} />
       {b > 0.97 && <Tag x={xp(15) + 18} y={y2 + bh / 2 + 11} t="+15 years" size={36} />}</g>
     <g opacity={ro} stroke={K.white} strokeWidth={1.5}>
       <line x1={rl} x2={rr + (W + 40 - rr) * ext} y1={ry} y2={ry} strokeOpacity={0.6} />

@@ -179,3 +179,9 @@
 04:03:32 start 99i_P5_v04
 04:29:50 done  99i_P5_v04
 04:29:50 start 99j_P7_v04
+04:48:28 done  99j_P7_v04
+04:48:28 start 99l_P6_v05
+05:03:34 done  99l_P6_v05
+05:03:34 start 9a0_OPENING_v11
+07:21:56 note: container restart; requeued 9a0, held 9b4 (P2B agent unfinished)
+07:22:39 start 9a0_OPENING_v11

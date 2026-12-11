@@ -476,7 +476,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     }
     if (t35 > 0) {
       ctx.fillStyle = rgba(EMBER, 0.09 * rySec); ctx.fillRect(x35, by0, x12 - x35, by1 - by0);
-      ctx.setLineDash([6, 5]); ctx.strokeStyle = rgba(EMBER, 0.7 * rySec); ctx.lineWidth = 1.5; ctx.strokeRect(x35, by0, x12 - x35, by1 - by0); ctx.setLineDash([]);
+      ctx.strokeStyle = rgba(EMBER, 0.55 * rySec); ctx.lineWidth = 1.5; ctx.strokeRect(x35, by0, x12 - x35, by1 - by0);   // G1: solid outline, no dashes
     }
     // dimension lines on the same time axis: 120 years above the band, 350 years below it (the spoken 12,000 and 35,000 / 100)
     const dim = (xa: number, y: number, s: string, o: number, up: boolean) => {

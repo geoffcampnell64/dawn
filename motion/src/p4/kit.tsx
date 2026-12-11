@@ -81,3 +81,24 @@ const cueW = (line: string, word: string, nth: number) => {
 };
 export const cue = (line: string, word: string, nth = 1) => cueW(line, word, nth)[0];
 export const cueEnd = (line: string, word: string, nth = 1) => cueW(line, word, nth)[1];
+
+// ---- Review 5 (G7, N44, N45): the daylight style for P4's maps and quantity shots. Paper ground, ink marks; same type sizes and
+// positions as ChartKit's Title/Tag (on-screen text constant), only the colours change. Roles kept: warm = people, cool = machines.
+export const DAY = {
+  paper: '#EFEAE0', paper2: '#E4DDD0', ink: '#1E2733', ink2: '#4A5566', mute: '#7A7466', line: '#A79F90',
+  sea: '#B9CFDD', seaDeep: '#9DBACD', land: '#EAE3D3', border: '#9A9385',
+  slate: '#3A4656', pale: '#CBD0D7', cool: '#1D8DBA', coolD: '#0F6A90', warm: '#C9531F', copper: '#B8692E',
+};
+export const DayTitle: React.FC<{t: string; sub: string; c?: string; c2?: string}> = ({t, sub, c = DAY.ink, c2 = DAY.mute}) => (
+  <div style={{position: 'absolute', left: 110, top: 64}}>
+    <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 64, color: c, letterSpacing: '-0.01em'}}>{t}</div>
+    <div style={{fontFamily: F_MACHINE, fontSize: 24, color: c2, marginTop: 6}}>{sub}</div>
+  </div>
+);
+// SVG arc sector of a disc, fractions a0..a1 of a full turn, clockwise from 12 o'clock
+export const sector = (cx: number, cy: number, r: number, a0: number, a1: number) => {
+  if (a1 - a0 >= 0.9999) return `M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
+  const p = (a: number) => [cx + r * Math.sin(a * 2 * Math.PI), cy - r * Math.cos(a * 2 * Math.PI)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `M${cx},${cy}L${x0.toFixed(2)},${y0.toFixed(2)}A${r},${r} 0 ${a1 - a0 > 0.5 ? 1 : 0},1 ${x1.toFixed(2)},${y1.toFixed(2)}Z`;
+};

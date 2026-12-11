@@ -6,7 +6,7 @@
 //  Crush       P6-022b  real crusher (supplied ERW footage), then rock dust in hands on "fine", + the grind ladder 1 m -> 0.1 mm, surface 6 -> 60,000 m² landing on "flour" (100 µm, Beerling et al. 2020)
 //  SpreadField P6-023   real ERW spreading (supplied aerial) -> the same field from orbit, the boulder's 6 ha to scale; reacts in years;
 //                       on "crops" the soil between the grass (supplied) with Ca / Mg / K
-//  PullOut     P6-025   one pull-out: field -> Calcite quarry, its ship dock and farms (ISS photo) -> the globe; one year's rock (20 Gt at 40 t/ha =
+//  PullOut     P6-025   supplied quarry footage (hauler tipping basalt) -> the globe; one year's rock (20 Gt at 40 t/ha =
 //                       5 million km²) as a square to scale; then year after year to 2140 / 2290 on a linear rule
 //  MiningBars  P6-026a  stone-textured linear bars over Bingham Canyon: rock for the air as a range (16-80 Gt/yr) vs all mining today (~66 Gt/yr)
 //  FutureSlot  P6-026b  LABELLED PLACEHOLDER for the generated future-operation still (awaiting Geoff's yes on the reality brief)
@@ -181,21 +181,10 @@ export const Crush: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ======================= the Calcite plate (NASA ISS013-E-14843, 6 May 2006, public domain), shared by P6-023 and P6-025 =======================
+// ======================= the Calcite plate (NASA ISS013-E-14843, 6 May 2006, public domain), used by P6-023 only (P6-025 has its own footage, audit R12) =======================
 // public/p6/calcite.jpg 3032x2010 = the original minus its bottom caption strip. Scale ≈ 6 m per px (the worked quarry, ~7 km long per NASA, spans ~1,100 px). The photo is
-// rotated: image-up points to bearing ≈ 68° (from the Lake Huron shore and Rogers City), so east/north in image px are:
 const CAL_W = 3032, CAL_H = 2010, MPX = 6.0;                                    // (NASA's frame-number strip cropped off the bottom)
-const E_IMG: [number, number] = [0.375, -0.927], N_IMG: [number, number] = [-0.927, -0.375], HEAD0 = 68;
-const QUARRY: [number, number] = [1600, 1150], QUARRY_GEO: [number, number] = [45.39, -83.78];   // centre of the worked area
 const FIELD: [number, number] = [2522, 1548];                                    // one tilled field south of the quarry
-const DOCK: [number, number] = [1273, 770];                                     // the ship-loading pier (Port of Calcite)
-const FARMS: [number, number] = [2380, 1720];
-const geoOf = ([x, y]: [number, number]): [number, number] => {
-  const dx = x - QUARRY[0], dy = y - QUARRY[1];
-  const e = (dx * E_IMG[0] + dy * E_IMG[1]) * MPX / 1000, n = (dx * N_IMG[0] + dy * N_IMG[1]) * MPX / 1000;
-  return [QUARRY_GEO[0] + n / 111.2, QUARRY_GEO[1] + e / (111.2 * Math.cos((QUARRY_GEO[0] * Math.PI) / 180))];
-};
-const FIELD_GEO = geoOf(FIELD);
 const SQ = Math.sqrt(60000) / MPX;                                              // 6 ha = 245 m square, in image px
 
 // F8 field view: the plate upright, centred on the field, k ≈ 2.1 -> 2.3 screen px per image px
@@ -278,76 +267,61 @@ const camera = (lat: number, lon: number, alt: number, heading: number) => {
 // a point offset from (lat, lon) by (east, north) km on the ground (sinusoidal, equal-area)
 const offset = (lat: number, lon: number, e: number, n: number): [number, number] => { const la = lat + n / 111.2; return [la, lon + e / (111.2 * Math.cos(rad(la)))]; };
 
-// ======================= P6-025  ONE PULL-OUT: field -> quarry, dock, farms -> the globe; a year's rock, then 100-250 years =======================
+// ======================= P6-025  A YEAR OF ROCK: a real quarry, then the globe; a year's rock, then 100-250 years =======================
+// 11 Dec (audit R12: no image used twice): opens on Geoff's supplied quarry footage (an articulated hauler tipping basalt; F02b, the
+// 22.6-27.36 s shot, public/p6/erw_haul.mp4) under "grinding and spreading", hard cut on "tens" to the globe over the US corn belt,
+// which pulls out while one year's rock grows as a square to scale. (Was a pull-out from the Calcite ISS plate shared with P6-023.)
 const R_KM = 6371;
-const PHOTO_MASK = 'linear-gradient(to right, rgba(0,0,0,0) 0%, #000 2.5%, #000 97.5%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4%, #000 96%, rgba(0,0,0,0) 100%)';
 const SQ_C: [number, number] = [41.0, -93.0];                                  // the square settles on the US corn belt
 const YEAR_KM = Math.sqrt(20e9 / 40 / 100);                                     // 20 Gt ÷ 40 t/ha = 5.0e8 ha = 5.0 million km² -> 2,236 km side
 export const PullOut: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({gr: cue('L133', 'grinding'), sp: cue('L133', 'spreading'), tens: cue('L133', 'tens'), year: cue('L133', 'year') + 0.25,
     hund: cue('L133', 'hundred', 3), two: cue('L133', 'two', 1), years: cue('L133', 'years.') + 0.3}), []);
-  // altitude keyframes (km), log-eased between
-  const K: [number, number][] = [[at, 2.95], [C.gr, 2.95], [C.sp + 0.15, 12], [C.tens, 14], [C.tens + 1.7, 14000], [at + 7.4, 16500]];
+  const CUTS = C.tens + 0.35, CUT = Math.round((CUTS - at) * FPS);
+  // altitude keyframes (km) after the cut, log-eased between
+  const K: [number, number][] = [[CUTS, 900], [C.tens + 1.7, 14000], [at + 7.4, 16500]];
   let i = 0; while (i < K.length - 2 && s > K[i + 1][0]) i++;
   const ku = easeInOut(u01(s, K[i][0], K[i + 1][0]));
   const altKm = Math.exp(lerp(Math.log(K[i][1]), Math.log(K[i + 1][1]), ku));
-  const la = Math.log(altKm);
-  const m = smooth(u01(la, Math.log(40), Math.log(9000)));                       // move off the field toward the square, turn north-up
-  const lat = lerp(FIELD_GEO[0], SQ_C[0] + 4, m), lon = lerp(FIELD_GEO[1], SQ_C[1] + 6, m), heading = lerp(HEAD0, 0, m);
+  const lat = SQ_C[0] + 4 * smooth(u01(s, CUTS, C.year)), lon = SQ_C[1] + 6 * smooth(u01(s, CUTS, C.year)), heading = 0;
   const project = camera(lat, lon, altKm / R_KM, heading);
-  // the ISS photo laid on the ground with the same camera (affine from 3 projected corners)
-  const cg = (p: [number, number]) => { const g = geoOf(p); return project(g[0], g[1]); };
-  const P0 = cg([0, 0]), P1 = cg([CAL_W, 0]), P2 = cg([0, CAL_H]);
-  const mat = `matrix(${(P1[0] - P0[0]) / CAL_W}, ${(P1[1] - P0[1]) / CAL_W}, ${(P2[0] - P0[0]) / CAL_H}, ${(P2[1] - P0[1]) / CAL_H}, ${P0[0]}, ${P0[1]})`;
-  const photoO = 1 - fade(la, Math.log(700), Math.log(2500));
-  const globeO = fade(la, Math.log(250), Math.log(1500));
-  // the field's 6 ha square, carried from P6-023 (on the photo)
-  const fieldSq = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => cg([FIELD[0] + a * SQ / 2, FIELD[1] + b * SQ / 2]));   // photo-aligned, as in P6-023
-  // one year's rock: grows from the field to 2,236 km and settles on cropland
+  // one year's rock: grows from one 6 ha field to 2,236 km on cropland
   const gy = smooth(u01(s, C.tens + 1.1, C.year));
   const half = Math.exp(lerp(Math.log(0.1225), Math.log(YEAR_KM / 2), gy));
-  const sc: [number, number] = [lerp(FIELD_GEO[0], SQ_C[0], gy), lerp(FIELD_GEO[1], SQ_C[1], gy)];
   const sqPts = (() => { const out: [number, number, boolean][] = []; const n = 24;
-    const edge = (e0: number, n0: number, e1: number, n1: number) => { for (let j = 0; j < n; j++) { const u = j / n; const o = offset(sc[0], sc[1], lerp(e0, e1, u) * half, lerp(n0, n1, u) * half); out.push(project(o[0], o[1])); } };
+    const edge = (e0: number, n0: number, e1: number, n1: number) => { for (let j = 0; j < n; j++) { const u = j / n; const o = offset(SQ_C[0], SQ_C[1], lerp(e0, e1, u) * half, lerp(n0, n1, u) * half); out.push(project(o[0], o[1])); } };
     edge(-1, -1, 1, -1); edge(1, -1, 1, 1); edge(1, 1, -1, 1); edge(-1, 1, -1, -1); return out; })();
   // 100 to 250 years: a linear rule 2040 -> 2290, the square refilled once a year
   const y100 = smooth(u01(s, C.hund - 0.25, C.hund + 0.45)), y250 = smooth(u01(s, C.two - 0.1, C.years));
   const yr = 100 * y100 + 150 * y250;
   const pulse = yr > 0 ? 0.1 + 0.16 * (1 - ((yr / 5) % 1)) : 0.16;
   const rx0 = 300, rx1 = 1620, ry = 880, RX = (y: number) => lerp(rx0, rx1, (y - 2040) / 250);
-  const labO = (p: [number, number], t0: number) => fade(s, t0, t0 + 0.4) * (1 - fade(la, Math.log(30), Math.log(70)));
-  const lbl = (p: [number, number], t: string, t0: number, dx = 14) => { const q = cg(p); return <g opacity={labO(p, t0)}>
-    <circle cx={q[0]} cy={q[1]} r={4} fill={WHITE} /><line x1={q[0] + 4} y1={q[1] - 4} x2={q[0] + dx + 30} y2={q[1] - 40} stroke={WHITE} strokeWidth={1.2} />
-    <text x={q[0] + dx + 36} y={q[1] - 44} fill={WHITE} fontSize={28} fontFamily={F_NARRATOR} fontWeight={300} style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.6)" strokeWidth={4}>{t}</text></g>; };
+  const onGlobe = s >= CUTS;
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{opacity: globeO}}>
-      <Globe lat={lat} lon={lon} alt={altKm / R_KM} pitch={0} heading={heading} decl={18} sunLon={-75} heat={0} heatR={0} shiftX={0} shiftY={0} lights={0.4} anomMix={0} year={2000} />
-    </AbsoluteFill>
-    <AbsoluteFill style={{opacity: photoO, overflow: 'hidden'}}>
-      <Img src={staticFile('p6/calcite.jpg')} style={{position: 'absolute', left: 0, top: 0, width: CAL_W, height: CAL_H, transformOrigin: '0 0', transform: mat,
-        WebkitMaskImage: PHOTO_MASK, maskImage: PHOTO_MASK, WebkitMaskComposite: 'source-in', maskComposite: 'intersect'} as React.CSSProperties} />
-    </AbsoluteFill>
-    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <polygon points={fieldSq.map((p) => `${p[0]},${p[1]}`).join(' ')} fill="rgba(70,72,78,0.35)" stroke={CREST} strokeWidth={2.5} opacity={(1 - gy) * (1 - fade(la, Math.log(20), Math.log(60)))} />
-      {lbl(QUARRY, 'quarry', C.gr - 0.1)}
-      {lbl(DOCK, 'ship-loading dock', C.gr + 0.3)}
-      {lbl(FARMS, 'farms', C.sp - 0.1)}
-      {gy > 0 && <polygon points={sqPts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')} fill={`rgba(232,166,74,${pulse})`} stroke={CREST} strokeWidth={2.5} opacity={Math.min(1, gy * 3)} />}
-      <g opacity={fade(s, C.hund - 0.4, C.hund)}>
-        <line x1={rx0} x2={RX(2040 + 100 * y100)} y1={ry} y2={ry} stroke={HEAT.hot} strokeWidth={6} />
-        <line x1={RX(2140)} x2={RX(2140 + 150 * y250)} y1={ry} y2={ry} stroke={HEAT.hot} strokeWidth={3} strokeDasharray="12 9" />
-        {[2040, 2140, 2290].map((y) => <g key={y} opacity={y === 2040 ? 1 : y === 2140 ? y100 : y250}>
-          <line x1={RX(y)} x2={RX(y)} y1={ry - 12} y2={ry + 12} stroke={WHITE} strokeWidth={1.5} />
-          <text x={RX(y)} y={ry + 44} fill={WHITE} fontSize={22} fontFamily={F_MACHINE} textAnchor="middle">{y === 2040 ? '2040' : y === 2140 ? '2140 · 100 years' : '2290 · 250 years'}</text></g>)}
-        <text x={RX(2040 + yr)} y={ry - 22} fill={CREST} fontSize={22} fontFamily={F_MACHINE} textAnchor="middle">year {Math.max(1, Math.round(yr))}</text>
-      </g>
-    </svg>
+    <Sequence durationInFrames={CUT}><Clip src="p6/erw_haul.mp4" push={0.04} rate={0.9} /><Shade />
+      <Label t="grinding and spreading rock" o={fade(s, C.gr - 0.3, C.gr + 0.2)} size={32} y={120} /></Sequence>
+    <Sequence from={CUT}>
+      <AbsoluteFill>
+        <Globe lat={lat} lon={lon} alt={altKm / R_KM} pitch={0} heading={heading} decl={18} sunLon={-75} heat={0} heatR={0} shiftX={0} shiftY={0} lights={0.4} anomMix={0} year={2000} />
+      </AbsoluteFill>
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+        {gy > 0 && <polygon points={sqPts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')} fill={`rgba(232,166,74,${pulse})`} stroke={CREST} strokeWidth={2.5} opacity={Math.min(1, gy * 3)} />}
+        <g opacity={fade(s, C.hund - 0.4, C.hund)}>
+          <line x1={rx0} x2={RX(2040 + 100 * y100)} y1={ry} y2={ry} stroke={HEAT.hot} strokeWidth={6} />
+          <line x1={RX(2140)} x2={RX(2140 + 150 * y250)} y1={ry} y2={ry} stroke={HEAT.hot} strokeWidth={3} strokeDasharray="12 9" />
+          {[2040, 2140, 2290].map((y) => <g key={y} opacity={y === 2040 ? 1 : y === 2140 ? y100 : y250}>
+            <line x1={RX(y)} x2={RX(y)} y1={ry - 12} y2={ry + 12} stroke={WHITE} strokeWidth={1.5} />
+            <text x={RX(y)} y={ry + 44} fill={WHITE} fontSize={22} fontFamily={F_MACHINE} textAnchor="middle">{y === 2040 ? '2040' : y === 2140 ? '2140 · 100 years' : '2290 · 250 years'}</text></g>)}
+          <text x={RX(2040 + yr)} y={ry - 22} fill={CREST} fontSize={22} fontFamily={F_MACHINE} textAnchor="middle">year {Math.max(1, Math.round(yr))}</text>
+        </g>
+      </svg>
+    </Sequence>
     <Lab x={64} y={56} t="one year's rock: 20 billion tonnes" size={36} shadow o={fade(s, C.tens + 1.2, C.tens + 1.7)} />
     <Lab x={64} y={104} t="spread at 40 t per hectare, it covers 5 million km²: about a third of the world's cropland" size={22} mono c={MIST} shadow o={fade(s, C.year - 0.4, C.year + 0.1)} />
     <Lab x={64} y={142} t="and again every year, for 100 to 250 years" size={30} shadow o={fade(s, C.hund - 0.3, C.hund + 0.2)} />
-    <Caption t={m < 0.5 ? 'Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843): limestone quarry, ship dock and farms'
-      : 'NASA Blue Marble · 20 billion t ÷ 40 t/ha = 5 million km² (field brief central estimate) · world cropland 1,573 million ha (FAO) · years: the film\'s estimate, linear axis'} />
+    <Caption t={onGlobe ? 'NASA Blue Marble · 20 billion t ÷ 40 t/ha = 5 million km² (field brief central estimate) · world cropland 1,573 million ha (FAO) · years: the film\'s estimate, linear axis'
+      : 'A hauler tipping crushed basalt in a quarry · supplied footage'} />
   </AbsoluteFill>;
 };
 
