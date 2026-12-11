@@ -1,0 +1,15 @@
+# Geoff's supplied clips (11 Dec). Fair use per Geoff. *_raw.mp4 = exactly as supplied.
+Rule: only stray partial shots (<~0.6 s) at the very start/end were trimmed; multi-shot sequences are kept as supplied.
+- F02_rock_dust_hands.mp4 (3.0 s): gloved hands in fine rock dust
+- F02_spreading_aerial.mp4 (2.7 s): aerial, tractor spreading on a green field
+- F02_grass_field.mp4 (1.7 s): grass/soil close-up (crops thriving)
+- F02b_erw_explainer_long.mp4 (52 s, multi-shot; cuts at 1.96 3.44 5.32 7 15.72 18.72 22.6 27.36 31.56 41.4 43.92): lava, basalt quarry, excavator + haul trucks, crushed rock, rock-dust surface
+- F04_basalt_crossed_polars.mp4 (12 s): basalt thin section, crossed polars, circular field, 488 px
+- F09a_mosquito_factory.mp4 (5.6 s, multi-shot sequence kept): pupae/larvae
+- F09b_mosquito_factory.mp4 (3.4 s): mosquitoes on cage mesh
+- F09c_mosquito_factory.mp4 (1.5 s): the release-tube shot only (Geoff: no man)
+- F11_iter_vv_sector_pit.mp4 (19.8 s): ITER assembly, vacuum-vessel sector into the pit
+- F12_iter_plasma.mp4 (8 s): tokamak plasma. Geoff says it is NOT an animation; do not label it a visualisation. (Note: ITER itself has not run plasma yet, so don't caption it as ITER plasma.)
+- F13_nif.mp4 (3.1 s): National Ignition Facility target bay
+- F17_container_ship_construction.mp4 (154 s, multi-shot compilation; pick shots between cuts)
+- F18_kombucha_tanks.mp4 (3.0 s): tank hall; F18_kombucha_full.mp4 (6.2 s): worker at a control panel + tank hall

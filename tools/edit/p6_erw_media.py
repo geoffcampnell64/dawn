@@ -11,6 +11,11 @@ POST = 'colorlevels=rimin=0.06:gimin=0.06:bimin=0.06,eq=contrast=1.05'
 FIT = 'scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1'
 CLIPS = {  # name: (source, in s, duration s, extra filter)
     'crusher': ('022/022_119924.mp4', 0.0, 6.0, 'eq=saturation=0.85'),
+    # supplied ERW footage (11 Dec, source TBC): F02b explainer (52 s) and F02 spreading (7.9 s), 3840x2160 25 fps
+    'erw_crusher': ('../incoming_geoff_11dec/F02b_erw_explainer_long.mp4', 28.6, 2.6, ''),   # mobile crusher in a basalt quarry, dust
+    'erw_flour':   ('../incoming_geoff_11dec/F02b_erw_explainer_long.mp4', 50.3, 2.0, ''),   # gloved hands, rock dust pouring
+    'erw_spread':  ('../incoming_geoff_11dec/F02_erw_spreading.mp4', 0.45, 2.65, ''),         # aerial: tractor spreading on grassland
+    'erw_soil':    ('../incoming_geoff_11dec/F02_erw_spreading.mp4', 3.35, 4.4, ''),          # close-up: rock dust on soil between grass
     # Geoff's supplied clip (11 Dec): basalt thin section under crossed polars, 488x488 circular field; kept at native size (no FIT)
     'xpl':     ('../incoming_geoff_11dec/F04_basalt_crossed_polars.mp4', 3.0, 6.0, 'NOFIT'),
 }
@@ -24,7 +29,7 @@ STILLS = {
 # stone textures for the bars (frames of the 4K crusher clips, Pixabay 119924/119925): (source, box in px)
 TEX = {
     'stone_mine': (ROOT / 'motion/scratch/field/public/crusher24_4k.png', (2650, 1480, 3800, 2150)),
-    'stone_rock': (ROOT / 'motion/scratch/field/public/crusher24_4k.png', (1300, 620, 1880, 1600)),
+    'stone_rock': (Path('/tmp/claude-0/s/986688174226/scratchpad/p6erw/scan/pile_4k.png'), (1200, 700, 2400, 1900)),   # supplied F02b @33.5 s: crushed basalt pile
 }
 LUT = [max(0, min(255, round((v - 15) * 255 / 240))) for v in range(256)] * 3          # true blacks (same crush as the clips)
 for n, (src, t0, dur, extra) in CLIPS.items():
