@@ -289,7 +289,9 @@ export const Cell: React.FC = () => {
 // 7 of 24 pass (29%; measured: BIO, Informa & QLS 2021, phase II -> III 28.9%, 2011-2020); the rest stop part-way and are shelved.
 // With a virtual cell (lane B, machine, cool) every candidate is run on the simulated cell first; the ones it flags are caught on
 // screen before the "first patient dosed" line, and 11 of 24 that enter the trial pass (~45%, forecast). Then the cost of every
-// failed trial is carried onto the drugs that pass. The rare-disease sentence (30.8-36.1 s) is a visual hold, so it can be cut.
+// failed trial is carried onto the drugs that pass. L71 re-take (11 Dec): "half again as many new medicines" (31.6 s) labels the gain;
+// "It rises no further because some drugs fail on effects that only show up across a whole body" (35.6-41.5 s) lights lane B's
+// remaining failures; "Fewer failed trials" 42.6 s; "because every approved drug" 45.3 s (the cost line replaces the title, out of the subtitle band).
 const NV = 24, VW = 30, VH = 78;
 const SLOT = (j: number) => 650 + (j % 12) * 62;
 const LANES = [{r0: 352, r1: 470, top: 238}, {r0: 722, r1: 840, top: 608}];
@@ -324,7 +326,7 @@ export const Trials: React.FC = () => {
     drawCell(ctx, {cx: 220, cy: 128, S: 0.92, yaw: 0.3 + 0.03 * Math.sin(L71 * 0.4), elev: 0.7, scanZ: 14 + 8 * Math.sin(L71 * 1.3), fx: red > 0 ? {x: 330, y: 22, z: 24, r: 340 * red} : null, alpha: laneB});
   }, [t, laneB]); // eslint-disable-line
   const els: React.ReactNode[] = [], chips: React.ReactNode[] = [];
-  const costT = (i: number) => w71(39.95) + i * 0.07;
+  const costT = (i: number) => w71(45.45) + i * 0.07;
   for (let lane = 0; lane < 2; lane++) {
     const G = LANES[lane], PASS = lane ? PASS_B : PASS_A, nPass = PASS.size;
     const runA = lane ? w71(26.9) : w71(13.2), runB = lane ? w71(28.35) : w71(15.95), res = lane ? w71(28.4) : w71(16.04);
@@ -379,7 +381,8 @@ export const Trials: React.FC = () => {
   const shelfO = ramp(t, w71(16.5), w71(17.0)) * (1 - ramp(t, w71(21.7), w71(22.3)));
   const dosed = ramp(t, w71(25.4), w71(26.0));
   const A = ramp(t, w71(16.1), w71(16.7)), B = ramp(t, w71(29.0), w71(29.7));
-  const cost = ramp(t, w71(39.9), w71(40.6)), fewer = ramp(t, w71(37.3), w71(38.0));
+  const cost = ramp(t, w71(45.3), w71(46.0)), fewer = ramp(t, w71(42.6), w71(43.3));
+  const whole = ramp(t, w71(35.7), w71(36.4)) * (1 - ramp(t, w71(42.3), w71(42.8))), immune = ramp(t, w71(40.9), w71(41.5)) * (1 - ramp(t, w71(42.3), w71(42.8)));
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <defs><linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="rgba(255,255,255,0.10)" /><stop offset="0.25" stopColor="rgba(255,255,255,0.26)" /><stop offset="0.7" stopColor="rgba(255,255,255,0.07)" /><stop offset="1" stopColor="rgba(255,255,255,0.16)" /></linearGradient></defs>
@@ -390,8 +393,8 @@ export const Trials: React.FC = () => {
       {els}{chips}{benchVial}
     </svg>
     <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 640, width: 440, height: 260}} />
-    <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8))} w={1700}>Drug candidates in the middle stage of trials (phase II)</Txt>
-    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2))} mono c={MIST} w={1700}>each vial: one drug candidate · tested in a few hundred patients for months to two years</Txt>
+    <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8)) * (1 - cost)} w={1700}>Drug candidates in the middle stage of trials (phase II)</Txt>
+    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2)) * (1 - cost)} mono c={MIST} w={1700}>each vial: one drug candidate · tested in a few hundred patients for months to two years</Txt>
     <Txt x={606} y={176} size={20} o={lineO} mono c={WHITE} w={400}>first patient dosed</Txt>
     <Txt x={1420} y={176} size={20} o={lineO} mono c={WHITE} w={400}>passes on to phase III</Txt>
     <Txt x={130} y={250} size={34} o={ramp(t, w71(11.8), w71(12.4))} c={EMBER} w={440}>Today</Txt>
@@ -406,10 +409,13 @@ export const Trials: React.FC = () => {
     <Txt x={132} y={900} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
     <Txt x={1420} y={LANES[1].r1 + 22} size={40} o={B} c={INKS[5]} w={480}>11 of 24 pass</Txt>
     <Txt x={1422} y={LANES[1].r1 + 72} size={20} o={B} mono c={MIST} w={480}>about 45% · forecast</Txt>
-    <Txt x={1422} y={LANES[1].r1 + 100} size={20} o={ramp(t, w71(30.0), w71(30.8))} mono c={MIST} w={480}>1.5× as many medicines, same trials</Txt>
+    <Txt x={1422} y={LANES[1].r1 + 100} size={20} o={ramp(t, w71(31.5), w71(32.2))} mono c={WHITE} w={480}>1.5× as many new medicines, same trials</Txt>
     <Txt x={640} y={LANES[0].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>17 failed trials</Txt>
     <Txt x={640} y={LANES[1].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>13 failed trials</Txt>
-    <Txt x={640} y={982} size={30} o={cost} w={1200}>every approved drug carries the cost of the ones that failed</Txt>
+    <Txt x={110} y={64} size={44} o={cost} w={1700}>Every approved drug carries the cost of the ones that failed</Txt>
+    {/* "It rises no further because ...": lane B's remaining failures are the ones a single cell cannot show */}
+    <Txt x={640} y={526} size={26} o={whole} c="#E08A6E" w={1260}>13 still fail: effects that only show up across a whole body</Txt>
+    <Txt x={642} y={566} size={20} o={immune} mono c={MIST} w={1260}>such as an immune reaction · a virtual cell cannot see them</Txt>
     <Source>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS 2021) · trial size: US FDA · forecast: the film's scenario</Source>
   </AbsoluteFill>;
 };

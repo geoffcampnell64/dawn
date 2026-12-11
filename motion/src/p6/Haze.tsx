@@ -1,4 +1,4 @@
-// P6-015 (L129 "...in 1991 and cooled the planet by about half a degree"), v06 for Review 5 N68: WHY Pinatubo cooled the planet.
+// P6-015 (L129 v07 "...where it became a haze that circled the globe and cooled the planet by about half a degree"), v06 for Review 5 N68: WHY Pinatubo cooled the planet.
 // The whole world (equirectangular, real geography, heat-field style: the cool indigo body on a slate sea). Pinatubo marked; the
 // stratospheric haze (NASA SAGE II 1020 nm aerosol optical depth, public/p6/sage_aod.json) grows from the June-July 1991 tropical
 // belt to the August-September spread, a pale veil over the planet. Right: a cross-section (code): sunlight in, part of it sent
@@ -20,7 +20,7 @@ type Sage = {panels: {name: string; v: (number | null)[][]}[]};
 
 export const Haze: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  const C = useMemo(() => ({nine: cue('L129', 'ninety-one'), cooled: cue('L129', 'cooled'), half: cue('L129', 'half'), deg: cue('L129', 'degree.', 1, true)}), []);
+  const C = useMemo(() => ({haze: cue('L129', 'haze'), cooled: cue('L129', 'cooled'), half: cue('L129', 'half'), deg: cue('L129', 'degree.', 1, true)}), []);
   const ref = useRef<HTMLCanvasElement>(null);
   const [data, setData] = React.useState<Sage | null>(null);
   const [h] = React.useState(() => delayRender('sage'));
@@ -42,7 +42,7 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
     ctx.filter = 'blur(6px)'; ctx.drawImage(off, ML, MT, MW, MH); ctx.filter = 'none';
   }, [data, k]);
   const grow = fade(s, at, at + 0.6);
-  const sun = fade(s, C.nine - 0.2, C.nine + 0.5);
+  const sun = fade(s, C.haze - 0.2, C.haze + 0.5);
   const cool = fade(s, C.half - 0.3, C.deg);
   // the cross-section, right of the map
   const XL = 1540, XR = 1856, YT = 300, YG = 900, ZB = YG - 0.62 * (YG - YT), ZT = YG - 0.78 * (YG - YT);   // 0..40 km, layer 20-25 km

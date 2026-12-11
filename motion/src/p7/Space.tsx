@@ -155,8 +155,12 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
 // ======================= P7-022 · "The carbon we've started removing can be brought all the way down" · Part Six's CO2 chart, held where
 // Part Six left it (NOAA measured, solid; the simulation dashed to its end-2040 plateau and nothing beyond); on "brought all the way
 // down" the drop to 350 ppm (the late 1980s) is marked as the distance still to go, not as a forecast line.
-const PPM = climate.ppm as [number, number][];
+// v06 (Review 5, climate layer v2 path B): yearly means sit at mid-year so the dashed simulation starts exactly where the measured line
+// ends (2025.5); the peak label and the arrow read the data (no hard-coded values).
+const PPM = (climate.ppm as [number, number][]).map(([y, v]) => [y + 0.5, v] as [number, number]);
 const SIMP = (climate.sim as [number, number][]).map(([q, p]) => [q + 0.25, p] as [number, number]);
+const SPK = SIMP.reduce((m, q) => (q[1] > m[1] ? q : m), SIMP[0]), SEND = SIMP[SIMP.length - 1];
+const V1988 = PPM.find(([x]) => x === 1988.5)![1];
 const P = {l: 230, r: W - 330, t: 230, b: 860};
 export const Co2: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
@@ -178,15 +182,15 @@ export const Co2: React.FC<{at: number}> = ({at}) => {
         <path d={path(PPM)} fill="none" stroke={HEAT.hot} strokeWidth={4} />
         <path d={path(SIMP)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />
         <line x1={P.l} x2={P.r} y1={yp(350)} y2={yp(350)} stroke={WHITE} strokeWidth={1.6} />
-        <circle cx={xp(1988)} cy={yp(PPM.find(([x]) => x === 1988)![1])} r={8} fill={WHITE} />
+        <circle cx={xp(1988.5)} cy={yp(V1988)} r={8} fill={WHITE} />
         {/* how far it has to come down: from the plateau to 350 */}
-        <line x1={xp(2041.3)} x2={xp(2041.3)} y1={yp(450)} y2={lerp(yp(450), yp(350), kd)} stroke={WHITE} strokeWidth={3} />
+        <line x1={xp(2041.3)} x2={xp(2041.3)} y1={yp(SEND[1])} y2={lerp(yp(SEND[1]), yp(350), kd)} stroke={WHITE} strokeWidth={3} />
         <path d={`M${xp(2041.3) - 11},${yp(350) - 16} L${xp(2041.3)},${yp(350)} L${xp(2041.3) + 11},${yp(350) - 16}`} fill="none" stroke={WHITE} strokeWidth={3} opacity={kd > 0.97 ? 1 : 0} />
       </svg>
       <Head t="Carbon dioxide in the air" sub="parts per million · Mauna Loa, Hawaii" />
       <Lab x={xp(1975)} y={yp(330) + 6} t="measured" size={22} mono c={MIST} />
-      <Lab x={xp(2029)} y={yp(426)} t="simulation: peak at the end of 2040" size={20} mono c={MIST} />
-      <Lab x={xp(1988) + 16} y={yp(350) + 16} t="350 · 1988" size={30} />
+      <Lab x={xp(2029)} y={yp(426)} t={`simulation: peak ${Math.round(SPK[1])} ppm in ${Math.floor(SPK[0] + 1e-6)}`} size={20} mono c={MIST} />
+      <Lab x={xp(1988.5) + 16} y={yp(350) + 16} t="350 · 1988" size={30} />
       <Lab x={xp(2041.3) + 22} y={yp(400) - 20} t="all the way down" size={34} o={fade(t, C.brought, C.down)} />
       <Lab x={P.l + 14} y={yp(280) - 40} t="280 · pre-industrial" size={20} mono c={MIST} />
     </AbsoluteFill>

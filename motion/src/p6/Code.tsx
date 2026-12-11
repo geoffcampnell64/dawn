@@ -26,8 +26,9 @@ const upTo = (pts: [number, number][], head: number): [number, number][] => {
 // (climate layer v2, data/climate_sim_v2.csv): measured HadCRUT5 to 2026 (solid), then two dashed paths: without the releases the
 // warming carries on (faint), with them it is held flat from full scale (bright); the warming they hold back is the soft glow between.
 // Below the limb, net CO2 emissions fall over the same years ("while emissions come down"). Each release is a point of light in
-// the layer under its year; on "every release is monitored" a ring passes along them. Only on "end suddenly" a thin ghost shows the
-// warming coming back within a few years, then fades: the shot ends on the held line.
+// the layer under its year; on "every release is monitored" a ring passes along them. v07 (L129 re-recorded): no termination beat;
+// "removals grow" adds removal to the strip; "the particles fall out" renews the points; "scaled down step by step as carbon dioxide
+// falls" draws the release level stepping down after the peak (an illustrative inset: the simulation ends in 2040).
 const TS = climate.temp_sim as [number, number, number, number][];
 const TM = (climate.temp as [number, number][]).filter(([y]) => y >= 2015).map(([y, v]) => [y + 0.5, v] as [number, number]);
 const EMN = (climate.sim as number[][]).map((r) => [r[0] + 0.25, r[1] + (r[0] + 0.25 > 2025.6 ? 0.32 * (hash(Math.round(r[0] * 4), 61) - 0.5) * Math.min(1, (r[0] - 2025.25)) : 0)] as [number, number]);
@@ -42,17 +43,16 @@ const wigT = (x: number) => { const f = Math.min(1, Math.max(0, (x - TLAST[0]) /
 const XS = [TLAST[0], ...TS.map((r) => r[0]).filter((x) => x > TLAST[0] + 1e-6)];
 const SIM_N: [number, number][] = XS.map((x) => [x, tsAt(1, x) + offT(x) + wigT(x)]);
 const SIM_S: [number, number][] = XS.map((x) => [x, tsAt(2, x) + offT(x) + wigT(x)]);
-const T_STOP = 2038;                                                                 // the ghost: releases end at the start of 2038
 const tAt = (P: [number, number][], x: number) => { const i = Math.max(1, P.findIndex((p) => p[0] >= x)); const a = P[i - 1], b = P[i] ?? P[P.length - 1]; return a[1] + (b[1] - a[1]) * (x - a[0]) / ((b[0] - a[0]) || 1); };
-const GHOST: [number, number][] = TS.filter(([x]) => x >= T_STOP).map(([x]) => [x, tAt(SIM_N, x) - (tAt(SIM_N, T_STOP) - tAt(SIM_S, T_STOP)) * Math.exp(-(x - T_STOP) / 0.9)]);
+const REM = (climate.sim as number[][]).map((r) => [r[0] + 0.25, r[2]] as [number, number]);
 const SAI0 = TS.find(([, , , k]) => k > 0)![0];
 const RELEASES = TS.filter(([x, , , k]) => k > 0).map(([x]) => x);
 export const Termination: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({full: cue('L129', 'full'), scale: cue('L129', 'scale', 1, true), enough: cue('L129', 'enough'), stop: cue('L129', 'stop'), temp: cue('L129', 'temperature', 1, true),
-    em: cue('L129', 'emissions'), down: cue('L129', 'down.', 1, true), map: cue('L129', 'map'), rain: cue('L129', 'rainfall'), ozone: cue('L129', 'ozone'), layer: cue('L129', 'layer', 1, true),
-    every: cue('L129', 'every'), mon: cue('L129', 'monitored', 1, true), danger: cue('L129', 'danger'), fall: cue('L129', 'fall'), two: cue('L129', 'two.', 1, true),
-    end: cue('L129', 'end'), sudden: cue('L129', 'suddenly', 1, true), hiding: cue('L129', 'hiding'), years: cue('L129', 'years.', 1, true), thats: cue('L129', "That's")}), []);
+    em: cue('L129', 'emissions'), down: cue('L129', 'down.', 1, true), map: cue('L129', 'map'), every: cue('L129', 'every'), mon: cue('L129', 'monitored', 1, true),
+    with: cue('L129', 'With'), worse: cue('L129', 'worse', 1, true), rem: cue('L129', 'removals'), grow: cue('L129', 'grow', 1, true), part: cue('L129', 'particles', 2),
+    two: cue('L129', 'two', 1, true), scaled: cue('L129', 'scaled'), step: cue('L129', 'step', 2, true), falls: cue('L129', 'falls', 1, true)}), []);
   const P = {l: 230, r: 1600, t: 200, b: 580};
   const X0 = 2015, X1 = 2041.5, Y0 = 1.1, Y1 = 2.0;
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
@@ -71,10 +71,10 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
   const eP = upTo(EMN, eHead);
   const relO = fade(s, C.full - 0.2, C.scale);
   const ring = u01(s, C.every - 0.1, C.mon + 0.5);                                   // the check passing along the releases
-  const ghost = smooth(u01(s, C.sudden - 0.2, C.years)) ;
-  const ghostO = fade(s, C.end - 0.3, C.end + 0.2) * (1 - 0.7 * fade(s, C.thats - 0.6, C.thats + 0.4));
-  const endRel = fade(s, C.end, C.sudden);                                            // releases after 2038 dim in the ghost case
-  const push = lerp(1, 1.03, u01(s, at, at + 25.4));
+  const rHead = lerp(2025.5, 2041, smooth(u01(s, C.rem - 0.3, C.grow + 0.2)));      // "and removals grow"
+  const stair = smooth(u01(s, C.scaled - 0.2, C.step + 0.3));                        // "scaled down step by step"
+  const blink = s > C.part - 0.2 && s < C.two + 0.6;                                  // "the particles fall out": the points renew
+  const push = lerp(1, 1.03, u01(s, at, at + 25.5));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{opacity: fade(s, at, at + 0.6)}}>
       {/* the photo levelled: its layers rise 5.5° to the right; rotate them flat and put them on LIMB */}
@@ -98,29 +98,40 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
       <path d={pth(upTo(TM, mHead))} fill="none" stroke={HEAT.hot} strokeWidth={3} strokeLinejoin="round" />
       {sN.length > 1 && <path d={pth(sN)} fill="none" stroke={HEAT.hot} strokeOpacity={0.55} strokeWidth={2.5} strokeDasharray="10 9" />}
       {sS.length > 1 && <path d={pth(sS)} fill="none" stroke={HEAT.crest} strokeWidth={4.5} strokeDasharray="14 10" />}
-      {/* the ghost: if the releases ended suddenly (thin, brief) */}
-      {ghost > 0 && <path d={pth(upTo(GHOST, lerp(T_STOP, 2041, ghost)))} fill="none" stroke={WHITE} strokeWidth={2} strokeDasharray="10 8" opacity={ghostO} />}
       {/* releases: a point of light in the aerosol layer under each quarter of deployment; the monitoring ring passes along them */}
       {RELEASES.map((x, i) => { const on = relO * smooth(u01(s, C.full + (i / RELEASES.length) * 1.4, C.full + 0.25 + (i / RELEASES.length) * 1.4));
-        const r = Math.abs(ring * (RELEASES.length + 4) - 2 - i) < 1.2 ? 1 : 0, off = x >= T_STOP ? 1 - 0.75 * endRel * ghostO : 1;
+        const r = Math.abs(ring * (RELEASES.length + 4) - 2 - i) < 1.2 ? 1 : 0, off = blink ? 0.35 + 0.65 * Math.abs(Math.sin((s - C.part) * 2.2 + i * 0.9)) : 1;
         return <g key={x} opacity={on * off}><circle cx={xp(x)} cy={LIMB} r={5} fill="#7FD3F0" stroke="#0B1A24" strokeWidth={1.5} />
           {r > 0 && <circle cx={xp(x)} cy={LIMB} r={15} fill="none" stroke="#BFE6F2" strokeWidth={2.5} />}</g>; })}
       {/* net emissions under the limb, same years */}
       <g opacity={fade(s, C.em - 0.4, C.em + 0.1)}>
         <line x1={xp(2025.5)} x2={xp(2041)} y1={EY1} y2={EY1} stroke="#E6DDD0" strokeOpacity={0.35} />
         {eP.length > 1 && <path d={eP.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${ey(v).toFixed(1)}`).join('')} fill="none" stroke={HEAT.hot} strokeWidth={3} strokeDasharray="10 8" />}
+        {rHead > 2025.6 && <path d={upTo(REM, rHead).map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${ey(v).toFixed(1)}`).join('')} fill="none" stroke={STEEL} strokeWidth={3} strokeDasharray="10 8" />}
       </g>
+      {/* later: releases scaled down step by step as CO2 falls (illustrative; after the simulation's window) */}
+      {stair > 0 && (() => { const X0s = 1300, X1s = 1850, Y0s = LIMB + 150, Y1s = LIMB + 78, n = 5;
+        let d = `M${X0s},${Y1s} L${X0s + 110},${Y1s}`; for (let k = 1; k <= n; k++) { const xa = X0s + 110 + (k - 1) * ((X1s - X0s - 110) / n), xb = xa + (X1s - X0s - 110) / n, y = lerp(Y1s, Y0s, k / n); d += ` L${xa},${y} L${xb},${y}`; }
+        return <g opacity={fade(s, C.scaled - 0.3, C.scaled + 0.1)}>
+          <rect x={X0s - 24} y={Y1s - 58} width={X1s - X0s + 48} height={Y0s - Y1s + 92} fill="rgba(8,10,16,0.78)" />
+          <line x1={X0s} x2={X1s} y1={Y0s} y2={Y0s} stroke="#E6DDD0" strokeOpacity={0.4} />
+          <clipPath id="stairc"><rect x={X0s - 4} y={Y1s - 10} width={(X1s - X0s + 8) * stair} height={Y0s - Y1s + 20} /></clipPath>
+          <path d={d} fill="none" stroke="#7FD3F0" strokeWidth={3.5} clipPath="url(#stairc)" />
+        </g>; })()}
     </svg>
     <Head t="Holding the temperature while emissions fall" sub="global surface temperature, °C above 1850-1900 · this film's simulation" o={fade(s, at, at + 0.5)} />
     <Lab x={xp(2016.2)} y={yp(1.36) + 8} t="measured" size={20} mono c="#E6DDD0" o={fade(s, at + 0.8, at + 1.4)} shadow />
     <Lab x={xp(2041) + 16} y={yp(tAt(SIM_S, 2041)) - 22} t="held" size={44} o={fade(s, C.stop, C.temp + 0.2)} shadow />
+    <Lab x={xp(2041) + 18} y={yp(tAt(SIM_S, 2041)) + 34} t="heat stops getting worse" size={18} mono c="#E6DDD0" o={fade(s, C.with, C.worse)} shadow />
     <Lab x={xp(2041) + 18} y={yp(tAt(SIM_N, 2041)) - 30} t="without the releases" size={20} mono c="#E6DDD0" o={fade(s, C.temp - 0.2, C.temp + 0.4)} shadow />
     <Lab x={xp(2036.4)} y={yp(1.84) - 14} t="the warming they hold back" size={22} c="#F5D3A0" right o={fade(s, C.temp, C.temp + 0.6)} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="releases from 2035, full scale by 2038" size={20} mono c="#E6DDD0" right o={relO * (1 - fade(s, C.map - 0.3, C.map))} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="side effects mapped: rainfall · ozone layer" size={20} mono c="#E6DDD0" right o={fade(s, C.map - 0.2, C.map + 0.3) * (1 - fade(s, C.every - 0.3, C.every))} shadow />
-    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="every release monitored" size={22} c="#BFE6F2" right o={fade(s, C.every - 0.1, C.every + 0.3) * (1 - fade(s, C.danger - 0.3, C.danger))} shadow />
-    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="the particles fall out within a year or two" size={20} mono c="#E6DDD0" right o={fade(s, C.fall - 0.3, C.fall + 0.2) * (1 - fade(s, C.thats - 0.3, C.thats + 0.2))} shadow />
-    <Lab x={xp(2041) + 18} y={yp(tAt(SIM_N, 2041)) - 62} t="if they ended suddenly" size={20} mono c={WHITE} o={ghostO * fade(s, C.sudden - 0.3, C.sudden + 0.3)} shadow />
+    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="every release monitored" size={22} c="#BFE6F2" right o={fade(s, C.every - 0.1, C.every + 0.3) * (1 - fade(s, C.part - 0.3, C.part))} shadow />
+    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="the particles fall out within a year or two" size={20} mono c="#E6DDD0" right o={fade(s, C.part - 0.3, C.part + 0.2)} shadow />
+    <Lab x={1300} y={LIMB + 28} t="later: scaled down step by step as CO₂ falls" size={22} o={fade(s, C.scaled - 0.2, C.scaled + 0.3)} />
+    <Lab x={1300} y={LIMB + 160} t="release level · illustrative, after the peak" size={16} mono c="#E6DDD0" o={fade(s, C.scaled, C.scaled + 0.4)} />
+    <Lab x={xp(2041) + 14} y={ey(REM[REM.length - 1][1]) - 14} t="removals" size={20} mono c={STEEL} o={fade(s, C.rem - 0.2, C.grow)} shadow />
     <Lab x={xp(2025.5) - 14} y={ey(43.3) - 14} t="net CO₂ emissions" size={20} mono c="#E6DDD0" right o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
     <Lab x={xp(2041) + 14} y={ey(EMN[EMN.length - 1][1]) - 16} t="falling" size={24} o={fade(s, C.down - 0.3, C.down + 0.3)} shadow />
     <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast)" o={fade(s, at, at + 0.5)} />

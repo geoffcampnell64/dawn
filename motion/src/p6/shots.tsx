@@ -28,21 +28,22 @@ export const SHOTS: Shot[] = [
   {id: 'P6-012 forestry', a: 99.53, b: 108.68, C: () => <Forest at={99.53} src="p6/forestry_alt.mp4" credit="Forestry crew machines chipping thinned wood (Pixabay 141268)" />},
   {id: 'P6-013 787 contrails', a: 108.68, b: 116.7, C: at(108.68, Contrails)},   // to the end of "atmosphere"
   {id: 'P6-013b limb', a: 116.7, b: 120.03, C: at(116.7, Limb)},
-  {id: 'P6-014 Pinatubo eruption column', a: 120.03, b: 122.3, C: at(120.03, Pinatubo)},
-  {id: 'P6-015 Pinatubo haze (SAGE II) + cross-section', a: 122.3, b: 126.18, C: at(122.3, Haze)},
-  {id: 'P6-016 termination (illustrative)', a: 126.18, b: 151.63, C: at(126.18, Termination)},
-  {id: 'P6-017 Pact', a: 151.63, b: 157.83, C: at(151.63, PactCooling)},
-  {id: 'P6-018 removal', a: 157.83, b: 167.96, C: () => <Emissions stage="removal" at={157.83} />},
-  {id: 'P6-019 fans', a: 167.96, b: 171.62, C: at(167.96, Dac)},
-  {id: 'P6-020a basalt', a: 171.62, b: 176.78, C: at(171.62, Basalt)},
+  // L129 re-recorded 11 Dec (v07): the SO2 sentence, the managed phase-down; the termination sentence is gone
+  {id: 'P6-014 Pinatubo eruption column', a: 120.03, b: 128.3, C: at(120.03, Pinatubo)},          // to "stratosphere,"
+  {id: 'P6-015 Pinatubo haze (SAGE II) + cross-section', a: 128.3, b: 133.45, C: at(128.3, Haze)},  // "where it became a haze ... half a degree."
+  {id: 'P6-016 held (managed cooling)', a: 133.45, b: 158.95, C: at(133.45, Termination)},          // "In this version ... as carbon dioxide falls."
+  {id: 'P6-017 Pact', a: 158.95, b: 165.67, C: at(158.95, PactCooling)},
+  {id: 'P6-018 removal', a: 165.67, b: 175.80, C: () => <Emissions stage="removal" at={165.67} />},
+  {id: 'P6-019 fans', a: 175.80, b: 179.46, C: at(175.80, Dac)},
+  {id: 'P6-020a basalt', a: 179.46, b: 184.62, C: at(179.46, Basalt)},
   // rock weathering, design B "Follow the boulder" (Weathering.tsx; docs/field_design.md)
-  {id: 'P6-020b into the stone', a: 176.78, b: 184.05, C: at(176.78, IntoStone)},
-  {id: 'P6-021 river to sea', a: 184.05, b: 189.9, C: at(184.05, DeltaIons)},
-  {id: 'P6-022a boulder', a: 189.9, b: 194.6, C: at(189.9, Boulder)},
-  {id: 'P6-022b crusher', a: 194.6, b: 196.95, C: at(194.6, Crush)},
-  {id: 'P6-023 spread -> field', a: 196.95, b: 203.45, C: at(196.95, SpreadField)},
-  {id: 'P6-024 ppm', a: 203.45, b: 220.05, C: at(203.45, Ppm)},
-  {id: 'P6-025 a year of rock', a: 220.05, b: 227.45, C: at(220.05, PullOut)},
-  {id: 'P6-026a size of all mining', a: 227.45, b: 232.0, C: at(227.45, MiningBars)},
-  {id: 'P6-026b future operation (PLACEHOLDER)', a: 232.0, b: 239.5, C: at(232.0, FutureSlot)},
+  {id: 'P6-020b into the stone', a: 184.62, b: 191.89, C: at(184.62, IntoStone)},
+  {id: 'P6-021 river to sea', a: 191.89, b: 197.74, C: at(191.89, DeltaIons)},
+  {id: 'P6-022a boulder', a: 197.74, b: 202.44, C: at(197.74, Boulder)},
+  {id: 'P6-022b crusher', a: 202.44, b: 204.79, C: at(202.44, Crush)},
+  {id: 'P6-023 spread -> field', a: 204.79, b: 211.29, C: at(204.79, SpreadField)},
+  {id: 'P6-024 ppm', a: 211.29, b: 227.89, C: at(211.29, Ppm)},
+  {id: 'P6-025 a year of rock', a: 227.89, b: 235.29, C: at(227.89, PullOut)},
+  {id: 'P6-026a size of all mining', a: 235.29, b: 239.84, C: at(235.29, MiningBars)},
+  {id: 'P6-026b future operation (PLACEHOLDER)', a: 239.84, b: 247.34, C: at(239.84, FutureSlot)},
 ];

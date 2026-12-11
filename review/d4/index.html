@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dawn: decisions 4</title>
+<style>:root{--bg:#0d0f12;--card:#16191e;--line:#2a2f37;--fg:#e8e6e1;--mut:#9aa1ab;--acc:#b6f24a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 80px}h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px}section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 18px}
+h2{font-size:20px;margin:0 0 6px}.ctx{color:var(--mut);font-size:14px;margin:0 0 12px}video,img{width:100%;border-radius:6px;background:#000;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.opt{border:2px solid var(--line);border-radius:8px;padding:8px;cursor:pointer}.opt.sel{border-color:var(--acc)}.opt b{display:block;margin:6px 0 2px}.opt span{color:var(--mut);font-size:14px}
+textarea{width:100%;min-height:70px;margin-top:10px;background:#0f1216;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}#saved{position:fixed;right:12px;bottom:10px;font-size:12px;color:var(--mut)}</style></head><body><main>
+<h1>Dawn: decisions 4</h1><p class="sub">Click an option to pick it, add a note if you like. This page won't change while you use it; tell me in chat when you're done.</p>
+
+<section data-q="robot_arm"><h2>1 · Robot arm shot (humanoids use H2)</h2><p class="ctx">Part One C. Two full renders of the arm option; neither uses tilt-shift.</p>
+<div class="grid">
+<div class="opt" data-v="A1"><video controls preload="metadata" src="media/robots_A1.mp4"></video><b>A1</b></div>
+<div class="opt" data-v="A2"><video controls preload="metadata" src="media/robots_A2.mp4"></video><b>A2</b></div>
+</div><textarea placeholder="Notes"></textarea></section>
+
+<section data-q="lattice"><h2>2 · Lattice toy beside the encryption paper</h2><p class="ctx">Part Two A, the "Galactic quasi-polynomial quantum algorithms" paper. A is built now; B and C are stills. (A here is cropped from a contact sheet, so it is soft.)</p>
+<div class="grid">
+<div class="opt" data-v="A"><img src="media/lattice_A.jpg" alt="Toy A"><b>A · lattice sampling</b><span>A lattice of points; samples crowd toward the short secret vector against the long, skewed public key.</span></div>
+<div class="opt" data-v="B"><img src="media/lattice_B.jpg" alt="Toy B"><b>B · learning with errors</b><span>The secret hidden under small random noise, the problem post-quantum encryption rests on.</span></div>
+<div class="opt" data-v="C"><img src="media/lattice_C.jpg" alt="Toy C"><b>C · the real equation</b><span>ML-KEM-768's module equation b = A·s + e, from the US post-quantum standard (FIPS 203).</span></div>
+</div><textarea placeholder="Notes"></textarea></section>
+
+<section data-q="sez"><h2>3 · Special economic zone shot</h2><p class="ctx">Part Five, "special economic zones, usually at deepwater ports" (about 0:25–0:36). Now: a real ISS photo of Jebel Ali port and free zone (NASA, public domain), slow push in, two labels. Alternative: a Midjourney satellite view of a future zone you generate (prompt coming in the Midjourney list). Note: the "special economic zones" caption sits in the subtitle band; it moves up either way.</p>
+<div class="grid">
+<div class="opt" data-v="keep_real"><img src="media/sez_jebel_ali.jpg" alt="Jebel Ali"><b>Keep the real Jebel Ali photo</b></div>
+<div class="opt" data-v="generate"><img src="media/sez_jebel_ali_2.jpg" alt="Jebel Ali later frame"><b>Replace with a generated future zone</b><span>Midjourney V9, you run it; the real photo stays as a placeholder until then.</span></div>
+<div class="opt" data-v="both"><b>Both</b><span>Real Jebel Ali first ("today"), then the generated future zone ("in this version").</span></div>
+</div><textarea placeholder="Notes"></textarea></section>
+
+<section data-q="coast"><h2>4 · The Part Six coast shot</h2><p class="ctx">Part Six, P6-010, "measured additions of alkaline minerals start reversing ocean acidification along coastlines" (Part Six v05 at about 1:25). It is a Pixabay aerial, so likely a drone shot.</p>
+<video controls preload="metadata" src="media/coast_P6-010.mp4"></video>
+<div class="grid" style="margin-top:10px">
+<div class="opt" data-v="keep"><b>Keep it</b></div>
+<div class="opt" data-v="replace"><b>Replace it</b><span>A ground-level or ship-level coast/reef shot, or a code build showing the alkalinity release.</span></div>
+</div><textarea placeholder="Notes"></textarea></section>
+</main><div id="saved">Saving in this browser only</div>
+<script>
+const KEY="dawn-decisions-4";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}let db=null;const saved=document.getElementById("saved");
+async function save(q){st[q].at=new Date().toString();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(db){try{await db.doc("d4/"+q).set(st[q]);saved.textContent="Saved"}catch(e){saved.textContent="Not saved to Claude yet"}}}
+function paint(sec,q){sec.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o.dataset.v===st[q].pick));sec.querySelector("textarea").value=st[q].text||""}
+document.querySelectorAll("section[data-q]").forEach(sec=>{const q=sec.dataset.q;st[q]=st[q]||{};paint(sec,q);
+ sec.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",ev=>{if(ev.target.tagName==="VIDEO")return;st[q].pick=o.dataset.v;paint(sec,q);save(q)}));
+ const ta=sec.querySelector("textarea");let tm;ta.oninput=()=>{st[q].text=ta.value;clearTimeout(tm);tm=setTimeout(()=>save(q),600)}});
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const d=await c.use("db");if(!d)return;db=d;const snap=await db.collection("d4").get();
+ for(const s of snap.docs){const r=s.data();if(!st[s.id]||(!st[s.id].pick&&!st[s.id].text)){st[s.id]=r;const sec=document.querySelector('section[data-q="'+s.id+'"]');if(sec)paint(sec,s.id)}}
+ for(const q of Object.keys(st))if(st[q].pick||st[q].text)await db.doc("d4/"+q).set(st[q]);saved.textContent="Connected · saves automatically"}catch(e){saved.textContent="Saving in this browser only"}})();
+</script></body></html>

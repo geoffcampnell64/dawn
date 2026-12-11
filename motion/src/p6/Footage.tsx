@@ -98,7 +98,7 @@ export const Limb: React.FC<{at: number}> = ({at}) => {
 // out within days. NASA SAGE II aerosol optical depth (NASA Earth Observatory 1510, read back to a 2-degree grid by
 // tools/edit/p6_pinatubo_media.py) on a whole equirectangular world in the heat-field map style; the haze is the pale veil.
 export const Pinatubo: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), acc = cue('L129', 'accident');
+  const s = useT(at), acc = cue('L129', 'fifteen');
   return <AbsoluteFill><Push src="p6/pinatubo_plume.jpg" k0={1.04} k1={1.12} origin="50% 40%" dy={-12} /><Shade />
     <Label t="Mount Pinatubo, Philippines · 12 June 1991" o={fade(s, at + 0.1, at + 0.6)} size={34} y={150} />
     <Label t="about 15-20 million tonnes of sulfur dioxide, into the stratosphere" o={fade(s, acc - 0.5, acc)} size={26} y={104} />
