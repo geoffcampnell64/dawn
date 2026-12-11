@@ -25,11 +25,11 @@ const DANGER_COL = INKS[2], WALL_X = 1500, WALL_T = 470, WALL_B = 880, PAUSE_G =
 const MAIN: [number, P, number, string, number, number, number, number, string, number, boolean][] = [
   [0.30, [300, 600], 60, INKS[6], 0.55, 0.88, 1.3, 0.4, 'biology', 0.62, true],
   [0.50, [250, 360], 70, INKS[5], 0.60, 0.97, 2.1, 1.9, 'coding', 0.6, true],
-  [0.74, [470, 170], 40, INKS[1], 0.66, 0.99, 1.6, 3.1, 'language', 0.55, true],
-  [0.90, [1030, 150], -50, INKS[3], 0.48, 0.93, 1.1, 5.0, 'mathematics', 0.62, false],
+  [0.70, [470, 170], 40, INKS[1], 0.66, 0.99, 1.6, 3.1, 'language', 0.55, true],
+  [0.80, [1030, 150], -50, INKS[3], 0.48, 0.93, 1.1, 5.0, 'mathematics', 0.62, false],
   [0.62, [1180, 380], -70, INKS[0], 0.55, 0.94, 1.8, 2.4, 'robotics', 0.62, false],
-  [0.40, [1010, 560], -40, INKS[5], 0.35, 0.80, 2.6, 4.1, '', 0, false],
-  [0.82, [560, 300], 30, INKS[6], 0.40, 0.85, 1.4, 0.9, '', 0, false],
+  [0.40, [960, 585], -40, INKS[5], 0.35, 0.80, 2.6, 4.1, '', 0, false],
+  [0.78, [560, 300], 30, INKS[6], 0.40, 0.85, 1.4, 0.9, '', 0, false],
 ];
 
 export const ctrl = (a: P, d: P, bend: number): [P, P, P, P] => {
@@ -82,10 +82,11 @@ export const Template: React.FC = () => {
       for (let k = 1; k <= K; k++) { const u = g * k / K, p = bez(...P4, u); ctx.lineWidth = w0 + (w1 - w0) * u;
         ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); prev = p; }
     };
-    const G = br.map((b) => grow(b));
+    // shown growth: a branch or twig waits for its parent's shown tip to pass it (parents come first in the list)
+    const E: number[] = [];
+    br.forEach((b, i) => { const g = grow(b); E[i] = b.par < 0 ? g : E[b.par] < b.u ? 0 : Math.min(g, (E[b.par] - b.u) * (b.par > 0 ? 2.2 : 4)); });
     br.forEach((b, i) => {
-      if (b.par >= 0 && G[b.par] < b.u) return;                    // a twig waits for its branch to reach it
-      const g = b.par > 0 ? Math.min(G[i], (G[b.par] - b.u) * 2.2) : G[i]; if (g <= 0.01) return;
+      const g = E[i]; if (g <= 0.01) return;
       stroke(b.P, b.w0, b.w1, b.col, g, b.par > 0 ? 0.75 : 0.95);
       const tp = bez(...b.P, g), sp = 0.5 + 0.5 * Math.cos(b.om * t + b.ph);       // the bud: a small pulse on each spurt
       ctx.globalAlpha = 1; ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(tp[0], tp[1], (b.par > 0 ? 2.4 : 4.2) + (b.par === 0 ? 1.6 * sp : 0), 0, 6.283); ctx.fill();
@@ -110,14 +111,14 @@ export const Template: React.FC = () => {
     {canvas}
     <Head t="A template" sub="the encryption episode, late 2026" />
     <div style={{position: 'absolute', left: 760, top: 912, transform: 'translateX(-50%)', fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>AI development</div>
-    {br.filter((b) => b.label).map((b) => { const [lx, ly] = bez(...b.P, b.lu!);
-      return <div key={b.label} style={{position: 'absolute', ...(b.right ? {right: W - lx + 6} : {left: lx + 6}), top: ly - 52,
+    {br.filter((b) => b.label).map((b) => { const [lx, ly] = b.P[3];
+      return <div key={b.label} style={{position: 'absolute', ...(b.right ? {right: W - lx + 14} : {left: lx + 14}), top: ly - 20, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 12px #000',
         fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: b.col, whiteSpace: 'nowrap', opacity: 0.95 * smooth(u01(t, 0, 0.6))}}>{b.label}</div>; })}
     <div style={{position: 'absolute', left: WALL_X + 24, top: WALL_T - 10, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>encryption in use</div>
-    <Lab2 x={930} y={850} t="a dangerous capability" o={a(c.cap)} />
-    <div style={{position: 'absolute', left: 930, top: 858, fontFamily: F_MACHINE, fontSize: 22, color: DANGER_COL, opacity: 0.9 * a(c.cap + 0.3)}}>breaking encryption</div>
-    <Lab2 x={1290} y={640} t="paused" o={a(c.pause)} />
-    <div style={{position: 'absolute', left: 1290, top: 650, opacity: a(c.pause + 0.3), fontFamily: F_MACHINE, fontSize: 22, color: MIST, whiteSpace: 'nowrap'}}>the NSA asked two labs<br />to pause (New York Times)</div>
+    <Lab2 x={930} y={700} t="a dangerous capability" o={a(c.cap)} />
+    <div style={{position: 'absolute', left: 930, top: 708, fontFamily: F_MACHINE, fontSize: 22, color: DANGER_COL, opacity: 0.9 * a(c.cap + 0.3)}}>breaking encryption</div>
+    <Lab2 x={1180} y={790} t="paused" o={a(c.pause)} />
+    <div style={{position: 'absolute', left: 1180, top: 800, opacity: a(c.pause + 0.3), fontFamily: F_MACHINE, fontSize: 22, color: MIST, whiteSpace: 'nowrap'}}>the NSA asked two labs<br />to pause (New York Times)</div>
     <Lab2 x={WALL_X + 24} y={560} t="defences upgraded" o={a(c.up - 0.1)} />
     <div style={{position: 'absolute', left: WALL_X + 24, top: 570, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
     <Lab2 x={1190} y={120} t="the rest of AI development carries on" o={a(c.rest)} />

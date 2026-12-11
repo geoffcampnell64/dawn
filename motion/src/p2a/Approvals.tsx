@@ -13,7 +13,7 @@ import {Caption, EMB, MIST, hash, smooth, snap, u01} from './kit';
 
 const AT = 71.493, END = 78.106, C_APPROVING = 73.72, C_NOLONGER = 75.0, C_FORMAL = 76.44;
 const rate = (t: number) => 1.0 * Math.exp(0.5 * Math.max(0, t - AT));             // papers per second out of the system (1 -> 27)
-const cap = (t: number) => (t < C_FORMAL ? 0.9 + 0.45 * Math.max(0, t - AT) : rate(t) * 1.1);   // what people manage: then they stop reading
+const cap = (t: number) => (t < C_FORMAL ? 0.75 + 0.3 * Math.max(0, t - AT) : rate(t));   // what people manage: then they stop reading
 const DESK = 905, FIG = 190;
 const XS = 1660, XR1 = 1270, XR2 = 900, XST = 520, XOUT = 330;                     // system, reader 1, reader 2, stamper, out-pile
 const PILE = [1430, 1080, 700];                                                       // in-trays: before reader 1, reader 2, stamper

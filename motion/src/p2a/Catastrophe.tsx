@@ -39,8 +39,8 @@ const Burst: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}>
     <div style={{position: 'absolute', left: W / 2 - d / 2, top: H / 2 - d / 2, width: d, height: d, borderRadius: '50%', overflow: 'hidden'}}>
       <Img src={staticFile(`p2a/burst/${n}.jpg`)} style={{position: 'absolute', width: w, height: h, left: left - (W / 2 - d / 2), top: top - (H / 2 - d / 2),
-        filter: 'contrast(1.06) saturate(0.9)'}} />
-      <div style={{position: 'absolute', inset: 0, borderRadius: '50%', boxShadow: 'inset 0 0 60px 18px rgba(0,0,0,0.55)'}} />
+        filter: n === 'dark' ? 'brightness(2.1) contrast(1.1)' : 'contrast(1.06) saturate(0.9)'}} />
+      <div style={{position: 'absolute', inset: 0, borderRadius: '50%', boxShadow: 'inset 0 0 60px 18px rgba(0,0,0,0.55)', border: '1px solid rgba(245,230,222,0.18)'}} />
     </div>
   </AbsoluteFill>;
 };

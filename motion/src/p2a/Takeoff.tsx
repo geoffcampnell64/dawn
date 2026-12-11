@@ -138,7 +138,7 @@ const lineagePeople = (ctx: CanvasRenderingContext2D, t: number, L: number, ppl:
   if (ro > 0.01) {
     const p = revAt(t), mv = smooth(u01(t, C_EACH - 0.2, C_EACH + 0.3)) * (1 - smooth(u01(t, 36.0, 36.4)));
     REVS.forEach((r, i) => {
-      const v = V(t, p.x + r.dx, p.y), h = 46 * v.s, held = i === 0 && t >= C_SAMPLE;
+      const v = V(t, p.x + r.dx, p.y), h = 46 * v.s, held = i === 0 && t >= C_SAMPLE && t < C_EACH;
       const hand = V(t, p.x + r.dx - 26, p.y - 66);
       drawPerson(ctx, ppl[i], t, v.x, v.y, h, {alpha: ro * (1 - 0.8 * mv), write: held ? 0.5 : 0.3 * Math.max(0, Math.sin(t * 1.3 + i)), arm: held ? {x: hand.x, y: hand.y, ext: smooth(u01(t, C_SAMPLE, C_SAMPLE + 0.4))} : undefined});
       if (held) drawPaper(ctx, hand.x, hand.y + 4 * v.s, 1.25 * v.s, 1, ro * (1 - 0.8 * mv) * smooth(u01(t, C_SAMPLE + 0.1, C_SAMPLE + 0.4)));

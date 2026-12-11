@@ -182,3 +182,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - NASA: Discover supercomputer, NASA Center for Climate Simulation, Goddard, photo NASA/Pat Izzo (public domain; images.nasa.gov GSFC_20171208_Archive_e002027), A14 (also captioned on screen)
 - METR, "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026", 5 Nov 2026 (page shown at A12) · https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/
 - AECI scores: Kaplan, "Measuring model capabilities for pacing the frontier", Anthropic, 4 Dec 2026 (A12 chart)
+
+## Part Two A, L41 catastrophe burst (review 5 N21, 11 Dec)
+- Pixabay photos (Pixabay Content License): Titan II missile in its silo by luffman (5992743); chemical-disaster exercise by Eu_eugen (1053775); person in protective suit by mariohagen (5441453); ransomware screen by geralt (2450155); stock board by AhmadArdity (1730089); hydrogen-bomb test by WikiImages (63146); night street by suman (92155)

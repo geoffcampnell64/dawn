@@ -85,6 +85,7 @@ const tendril = (ctx: CanvasRenderingContext2D, pts: [number, number][], w0: num
   const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[n - 1][0], pts[n - 1][1]);
   g.addColorStop(0, base); g.addColorStop(Math.max(0.05, 1 - 0.6 * tipK), base); g.addColorStop(1, tipK > 0.02 ? tip : base);
   ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1]); for (const p of L) ctx.lineTo(p[0], p[1]); for (let s = n - 1; s >= 0; s--) ctx.lineTo(R[s][0], R[s][1]); ctx.closePath(); ctx.fill();
+  if (tipK > 0.4) { const e = pts[n - 1]; ctx.fillStyle = tip; ctx.globalAlpha = Math.min(1, (tipK - 0.4) * 2.5); ctx.beginPath(); ctx.arc(e[0], e[1], 3.2 * Math.max(k, 0.6), 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
   ctx.strokeStyle = 'rgba(175,230,245,0.35)'; ctx.lineWidth = Math.max(0.8, 1.2 * k); ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1]); for (let s = 1; s < n * 0.8; s++) ctx.lineTo(L[s][0], L[s][1]); ctx.stroke();
 };
 
@@ -146,7 +147,7 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
         a = d.a + 0.9 * Math.sin(2.1 * Math.PI * u + d.ph + t * (0.7 + 0.5 * ext)) * u * (0.35 + 0.65 * ext) + d.cs * (1 - ext) * 3.4 * u * u;
         x += Math.cos(a) * len / (n - 1); y += Math.sin(a) * len / (n - 1);
       }
-      tendril(ctx, pts, d.w, '#1B5566', DRIFT, ext, k);
+      ctx.globalAlpha = reach > 0.01 ? 0.55 : 1; tendril(ctx, pts, d.w, ext > 0.5 ? '#1E6A7E' : '#1B5566', DRIFT, ext, k); ctx.globalAlpha = 1;
     });
     // N18: one tendril reaches into the successor's plan and edits it, row by row
     if (reach > 0.01) {
@@ -157,7 +158,7 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
         const wig = Math.sin(u * 9 + t * 5) * 16 * (1 - u * 0.7);
         pts.push(S(mx + wig * 0.3, my + wig));
       }
-      tendril(ctx, pts, 17, '#1B5566', DRIFT, 1, k);
+      tendril(ctx, pts, 19, '#1E6A7E', DRIFT, 1.6, k);
       // its tip: three small fingers that splay as it works
       const tip = pts[n - 1], sp = 0.4 + 0.5 * Math.abs(Math.sin(t * 7));
       ctx.strokeStyle = DRIFT; ctx.lineWidth = 2.2 * k; ctx.lineCap = 'round';
@@ -171,7 +172,7 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
     // the eye: wide and still under the light; narrow and watchful otherwise; it follows the light, and glances at it while it edits
     const open = 0.32 + 0.6 * cl, lp = poolAt(t);
     let look = Math.atan2(lp.y - CY, lp.x - CX), lk = 1;
-    if (t > 66.1 && t < 68.6) { const gl = (t > 66.95 && t < 67.25) || (t > 67.75 && t < 68.0); look = gl ? -2.2 : Math.atan2(rowY(1, t) - CY, PLAN.x - CX); }
+    if (t > 66.1 && t < 68.6) { const gl = (t > 66.95 && t < 67.25) || (t > 67.75 && t < 68.0); look = gl ? -0.7 : Math.atan2(rowY(1, t) - CY, PLAN.x - CX); }
     if (t >= 68.6) { look = 0; lk = 0.8; }
     const ew = 30 * k, eh = ew * open;
     ctx.fillStyle = '#E9F7F9'; ctx.beginPath(); ctx.ellipse(ox, oy, ew, Math.max(1.5, eh), 0, 0, 6.283); ctx.fill();
