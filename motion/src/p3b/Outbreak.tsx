@@ -87,6 +87,6 @@ export const Outbreak: React.FC<{at: number}> = ({at}) => {
       <div style={{position: 'absolute', left: 1380, top: 30, width: 330, fontFamily: F_MACHINE, fontSize: 21, lineHeight: 1.3, color: FLAG, opacity: fade(s, HIT, HIT + 0.25)}}>no match in any database: a new virus</div>
       <div style={{position: 'absolute', left: 1380, top: 100, width: 400, fontFamily: F_MACHINE, fontSize: 21, color: COOL, opacity: fade(s, FLAGT, FLAGT + 0.2)}}>flagged on day 5</div>
     </div>
-    <Source t="Wastewater sites: WastewaterSCAN (US), NICD (South Africa), ESR (New Zealand) · outbreak and readout illustrative" dark />
+    <Source t="Wastewater sites: WastewaterSCAN (US), NICD (South Africa), ESR (New Zealand) · outbreak and readout illustrative" dark under />
   </AbsoluteFill>;
 };

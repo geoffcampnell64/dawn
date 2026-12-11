@@ -212,12 +212,13 @@ const glowLine = (ctx: CanvasRenderingContext2D, pts: [number, number][], core: 
 // carries an optical engine at its edge with a fibre-attach block; an 8-fibre ribbon (single-mode fibre, yellow jacket)
 // leaves it straight, then runs only in straight lines and circular bends no tighter than its minimum bend radius, round the
 // board's other parts, into the second chip's engine. ---
-const RB = 120;                                                                   // minimum bend radius drawn (px)
+const RB = 90;                                                                    // minimum bend radius drawn (px)
 const route = (() => { const P: [number, number][] = []; const line = (x0: number, y0: number, x1: number, y1: number) => { for (let k = 0; k <= 20; k++) P.push([lerp(x0, x1, k / 20), lerp(y0, y1, k / 20)]); };
   const arc = (cx: number, cy: number, a0: number, a1: number) => { for (let k = 0; k <= 24; k++) { const a = lerp(a0, a1, k / 24); P.push([cx + RB * Math.cos(a), cy + RB * Math.sin(a)]); } };
   // from chip A's engine (720, 470) east, bend down (south), run south, bend east, run east under the board's parts, bend north, run north, bend east into B (1200, 470)
-  line(720, 470, 760, 470); arc(760, 470 + RB, -Math.PI / 2, 0); line(760 + RB, 470 + RB, 760 + RB, 700 - RB); arc(760 + 2 * RB, 700 - RB, Math.PI, Math.PI / 2);
-  line(760 + 2 * RB, 700, 1160 - 2 * RB, 700); arc(1160 - 2 * RB, 700 - RB, Math.PI / 2, 0); line(1160 - RB, 700 - RB, 1160 - RB, 470 + RB); arc(1160, 470 + RB, Math.PI, Math.PI * 1.5); line(1160, 470, 1200, 470);
+  const yb = 760;                                                                // the bottom run
+  line(720, 470, 760, 470); arc(760, 470 + RB, -Math.PI / 2, 0); line(760 + RB, 470 + RB, 760 + RB, yb - RB); arc(760 + 2 * RB, yb - RB, Math.PI, Math.PI / 2);
+  line(760 + 2 * RB, yb, 1160 - 2 * RB, yb); arc(1160 - 2 * RB, yb - RB, Math.PI / 2, 0); line(1160 - RB, yb - RB, 1160 - RB, 470 + RB); arc(1160, 470 + RB, Math.PI, Math.PI * 1.5); line(1160, 470, 1200, 470);
   return P; })();
 const offsetPath = (P: [number, number][], d: number): [number, number][] => P.map(([x, y], i) => { const [ax, ay] = P[Math.max(0, i - 1)], [bx, by] = P[Math.min(P.length - 1, i + 1)], tx = bx - ax, ty = by - ay, n = Math.hypot(tx, ty) || 1; return [x - ty / n * d, y + tx / n * d]; });
 const Link: React.FC<{s: number}> = ({s}) => {
@@ -229,11 +230,10 @@ const Link: React.FC<{s: number}> = ({s}) => {
     // the board
     ctx.fillStyle = '#0E2A22'; ctx.fillRect(120, 260, W - 240, 620); ctx.strokeStyle = 'rgba(175,183,194,0.25)'; ctx.strokeRect(120, 260, W - 240, 620);
     // other parts on the board that the ribbon must route round (voltage regulators, a connector)
-    for (const [x, y, w, h] of [[880, 360, 160, 90], [1060, 380, 40, 40], [900, 760, 260, 60], [600, 720, 90, 120]] as [number, number, number, number][]) { ctx.fillStyle = '#20262C'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = 'rgba(175,183,194,0.35)'; ctx.strokeRect(x, y, w, h); }
+    for (const [x, y, w, h] of [[905, 540, 110, 150], [1240, 700, 220, 70], [430, 680, 120, 110]] as [number, number, number, number][]) { ctx.fillStyle = '#20262C'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = 'rgba(175,183,194,0.35)'; ctx.strokeRect(x, y, w, h); }
     // the copper bus between the packages: board traces, dimming
     ctx.globalAlpha = cuO * 0.9; ctx.strokeStyle = COPPER; ctx.lineWidth = 2.5;
-    for (let i = 0; i < 9; i++) { const y = 380 + i * 22; ctx.beginPath(); ctx.moveTo(A[2], y); ctx.lineTo(860, y); ctx.lineTo(860, 300 - 0 + i * 0); ctx.stroke(); }
-    for (let i = 0; i < 9; i++) { const y = 380 + i * 22; ctx.beginPath(); ctx.moveTo(A[2], y + 160); ctx.lineTo(B[0], y + 160); ctx.stroke(); }
+    for (let i = 0; i < 9; i++) { const y = 350 + i * 9; ctx.beginPath(); ctx.moveTo(A[2], y); ctx.lineTo(B[0], y); ctx.stroke(); }
     ctx.globalAlpha = 1;
     // the ribbon: 8 fibres, yellow jackets
     for (let k = 0; k < 8; k++) { const p = offsetPath(route, (k - 3.5) * 5); ctx.strokeStyle = k % 2 ? '#E8C547' : '#D9B43A'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); }
@@ -256,9 +256,9 @@ const Link: React.FC<{s: number}> = ({s}) => {
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>{pkg(A, 0)}{pkg(B, 1)}</Svg>
     <Svg>
-      <g opacity={fade(s, CUE.copper - 0.1, CUE.copper + 0.4)}><Tag x={(A[2] + B[0]) / 2} y={555} t="copper traces: dimmed" size={22} anchor="middle" c={COPPER} mono /></g>
-      <g opacity={fade(s, CUE.light, CUE.light + 0.5)}><Tag x={(A[2] + B[0]) / 2} y={668} t="glass fibre ribbon, laser light" size={26} anchor="middle" c={COOL_G} />
-        <Tag x={(A[2] + B[0]) / 2} y={850} t="bends no tighter than the fibre allows" size={19} anchor="middle" c={K.mist} mono /></g>
+      <g opacity={fade(s, CUE.copper - 0.1, CUE.copper + 0.4)}><Tag x={(A[2] + B[0]) / 2} y={330} t="copper traces: dimmed" size={22} anchor="middle" c={COPPER} mono /></g>
+      <g opacity={fade(s, CUE.light, CUE.light + 0.5)}><Tag x={(A[2] + B[0]) / 2} y={812} t="glass fibre ribbon, laser light" size={26} anchor="middle" c={COOL_G} />
+        <Tag x={(A[2] + B[0]) / 2} y={842} t="bends no tighter than the fibre allows" size={19} anchor="middle" c={K.mist} mono /></g>
       <g opacity={fade(s, CUE.between - 0.1, CUE.between + 0.4)}><Tag x={(A[0] + A[2]) / 2} y={A[1] - 18} t="chip" size={30} anchor="middle" /><Tag x={(B[0] + B[2]) / 2} y={B[1] - 18} t="chip" size={30} anchor="middle" />
         <Tag x={A[2] - 45} y={A[3] + 30} t="optical engine" size={17} anchor="middle" c={COOL_G} mono /></g>
     </Svg>

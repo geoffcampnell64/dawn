@@ -43,7 +43,7 @@ export const Causes: React.FC<{at: number}> = ({at}) => {
   </Svg><Title t="What kills the most people" sub="deaths a year, worldwide" /></AbsoluteFill>;
 };
 
-// ---------------- L85 deaths averted (Review 6 + viz audit §2.3 C1): the simulation's quarterly rate (dashed, its own steps, from
+// ---------------- L85 deaths averted (Review 6 + viz audit §2.3 C1): the simulation's quarterly rate (dashed, straight between its own quarters, from
 // the today seam) builds the 37 M total as the area under it; then, beside it, one tall bar of every death the UN expects in 2040
 // (80.0 M, WPP 2024 medium) from which the simulation's 5.5 M lift off: about 1 in 15. ----------------
 const PTS = (q as [number, number][]).map(([yq, v]) => [yq + 0.25, v] as [number, number]);   // each quarter's rate at the quarter's end
@@ -52,9 +52,6 @@ export const Averted: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), P = {l: 230, r: 1180, t: 250, b: 830}, X0 = 2024, X1 = 2041;
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (v / 6) * (P.b - P.t);
   const end = interpolate(s, [193.3, 196.6], [TODAY, X1], {...clamp, easing: (u) => u * u * (3 - 2 * u)});
-  // the run's own quarterly steps (no smoothing): a step per quarter
-  const steps = (upto: number) => { let d = `M${xp(TODAY)},${yp(0)}`; let prev = 0;
-    for (const [x, v] of PTS) { if (x - 0.25 > upto) break; const xa = Math.max(TODAY, x - 0.25), xb = Math.min(x, upto); d += `L${xp(xa)},${yp(prev)}L${xp(xa)},${yp(v)}L${xp(xb)},${yp(v)}`; prev = v; } return d; };
   // the line: straight between the run's own quarterly values (no smoothing), from zero at today
   const line = (upto: number) => { let d = `M${xp(TODAY)},${yp(0)}`; let px = TODAY, pv = 0;
     for (const [x, v] of PTS) { if (x <= TODAY) continue; if (x > upto) { const u = (upto - px) / (x - px); d += `L${xp(upto)},${yp(pv + (v - pv) * u)}`; break; } d += `L${xp(x)},${yp(v)}`; px = x; pv = v; } return d; };
