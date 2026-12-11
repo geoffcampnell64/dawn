@@ -223,3 +223,6 @@
 19:25:54 FAIL  9e5_P4_v07
 19:25:54 start 9e7_P6_v07
 19:26:00 note: stopped 9e5_P4_v07 (mid-edit; superseded by 9h5_P4_v08)
+19:43:06 done  9e7_P6_v07
+19:43:06 start 9e8_P2A_v07
+19:51:01 note: held 9h2 (L19 re-recorded; retime pending)
