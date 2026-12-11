@@ -5,14 +5,14 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {F_MACHINE, FPS, easeInOut} from '../lib/theme';
-import {PAPER, Says, Source, fade, snap} from './kit';
+import {PAPER, Says, Source, fade, snap, useS} from './kit';
 
 const IW = 900, IH = 630, CX = 456, CY = 316, R = 374;              // the fundus circle in the photo
 const DX = 122, DY = 246;                                          // the optic disc in the photo
 const K0 = 1.3, SX = 960, SY = 520;                                 // base scale; where the photo's centre sits on screen
 
 export const Retina: React.FC<{at: number}> = ({at}) => {
-  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = f / FPS + at, u = easeInOut(f / Math.max(1, durationInFrames - 1));
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = useS(), u = easeInOut(f / Math.max(1, durationInFrames - 1));
   const k = 1 + 0.32 * u;                                            // slow push toward the optic disc (it stays put on screen)
   const dx = SX + (DX - CX) * K0, dy = SY + (DY - CY) * K0;          // disc on screen
   const ring = snap((s - 243.95) / 0.35), lab = fade(s, 244.1, 244.4);

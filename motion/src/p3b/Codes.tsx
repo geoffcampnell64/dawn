@@ -8,11 +8,11 @@ import land110 from 'world-atlas/land-110m.json';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {rng} from '../abstract/Network';
-import {EMBER, MIST, PAPER, fade, snap} from './kit';
+import {EMBER, MIST, PAPER, fade, snap, useS} from './kit';
 
 const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
-const useT = (at: number) => useCurrentFrame() / FPS + at;
+const useT = (_at: number) => useS();
 const Cap: React.FC<{t: string}> = ({t}) => <div style={{position: 'absolute', left: 64, bottom: 40, fontFamily: F_MACHINE, fontSize: 19, color: MIST, opacity: 0.92}}>{t}</div>;
 
 // real titles of published papers (the literature the specialists have read); streamed, never invented

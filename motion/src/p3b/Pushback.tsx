@@ -14,7 +14,7 @@ import countries50 from 'world-atlas/countries-50m.json';
 import land50 from 'world-atlas/land-50m.json';
 import {F_MACHINE, FPS} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Head, Lab, MIST, PAPER, Source, fade, hash, smooth, snap, u01, useCanvas} from './kit';
+import {Head, Lab, MIST, PAPER, Source, fade, hash, smooth, snap, u01, useCanvas, useS} from './kit';
 import burden from './data/malaria2024.json';
 
 const DEATHS = (burden as {deaths: Record<string, number>}).deaths;
@@ -53,7 +53,7 @@ const P = (ll: [number, number]) => proj(ll) as [number, number];
 const simTime = (t: number, part: 'a' | 'b') => (part === 'a' ? t : 32.0 + (t - 39.0));
 
 export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) => {
-  const t = at + useCurrentFrame() / FPS, sim = simTime(t, part);
+  const t = useS(), sim = simTime(t, part);
   const G = useMemo(() => {
     const path = geoPath(proj);
     const land = new Path2D(path(LAND) ?? '');

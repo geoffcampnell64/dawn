@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
-import {EMBER, MIST, PAPER, fade} from './kit';
+import {EMBER, MIST, PAPER, fade, useS} from './kit';
 
 type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
 export const PANELS: P[] = [
@@ -24,7 +24,7 @@ const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at, s}) => {
 const GAP = 1150, PW = 1000, PH = 600, Y0 = 130;
 
 export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) => {
-  const f = useCurrentFrame(), s = f / FPS + at;
+  const s = useS();
   // camera: holds on each panel, travels between them (0.9 s, eased); before the first it drifts in from the left
   let cx = -GAP * 0.55 + (GAP * 0.55) * easeInOut(Math.min(1, Math.max(0, (s - 162.8) / 2.2)));
   for (let i = 1; i < PANELS.length; i++) { const t0 = PANELS[i].t - 0.7; cx += GAP * easeInOut(Math.min(1, Math.max(0, (s - t0) / 0.9))); }

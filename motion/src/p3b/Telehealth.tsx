@@ -8,9 +8,9 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {EMBER, Lab, MIST, PAPER, Source, fade, hash, snap} from './kit';
+import {EMBER, Lab, MIST, PAPER, Source, fade, hash, snap, useS} from './kit';
 
-const useT = (at: number) => useCurrentFrame() / FPS + at;
+const useT = (_at: number) => useS();
 const COOL = '#9FE8FF', UI = `${F_NARRATOR}, "Noto Sans", sans-serif`;
 // real papers (title · journal · year); the three cited ones first
 const CITED = [

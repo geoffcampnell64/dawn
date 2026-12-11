@@ -9,7 +9,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Lab, MIST, PAPER, Source, fade, hash, smooth, snap, u01} from './kit';
+import {Lab, MIST, PAPER, Source, fade, hash, smooth, snap, u01, useS} from './kit';
 
 const TRAIT = INKS[1], WILD = '#4a515e', UNDO = '#3FA7C9';
 const N = 24, COLS = 6;
@@ -35,7 +35,7 @@ const Cluster: React.FC<{cx: number; cy: number; n: number; undo: number; o: num
 </g>;
 
 export const GeneDrive: React.FC<{at: number}> = ({at}) => {
-  const t = at + useCurrentFrame() / FPS;
+  const t = useS();
   const dimTop = smooth(u01(t, 34.84, 35.3));                        // "wait until": the first two rows step back
   const labs = smooth(u01(t, 34.9, 35.3)), proven = smooth(u01(t, 38.0, 38.4));
   return <AbsoluteFill style={{background: '#000'}}>

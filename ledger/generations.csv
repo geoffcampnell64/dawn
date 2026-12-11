@@ -244,3 +244,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-11,VO-L77,elevenlabs,eleven_v4,r6,420,y,vo/P3/L77.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L77_pre11dec.mp3
 2026-12-11,VO-L91,elevenlabs,eleven_v4,r6,241,y,vo/P4/L91.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L91_pre11dec.mp3
 2026-12-11,VO-L129,elevenlabs,eleven_v4,r6,433,y,vo/P6/L129.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L129_pre11dec.mp3
+2026-12-11,VO-L123,elevenlabs,eleven_v4,r6,338,y,vo/P6/L123.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L123_pre11dec.mp3
+2026-12-11,VO-L133,elevenlabs,eleven_v4,r6,271,y,vo/P6/L133.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L133_pre11dec.mp3

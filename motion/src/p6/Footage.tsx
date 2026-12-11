@@ -101,7 +101,7 @@ export const Pinatubo: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), acc = cue('L129', 'fifteen');
   return <AbsoluteFill><Push src="p6/pinatubo_plume.jpg" k0={1.04} k1={1.12} origin="50% 40%" dy={-12} /><Shade />
     <Label t="Mount Pinatubo, Philippines · 12 June 1991" o={fade(s, at + 0.1, at + 0.6)} size={34} y={150} />
-    <Label t="about 15-20 million tonnes of sulfur dioxide, into the stratosphere" o={fade(s, acc - 0.5, acc)} size={26} y={104} />
+    <Label t="about 15 million tonnes of sulfur dioxide, into the stratosphere" o={fade(s, acc - 0.5, acc)} size={26} y={104} />
   </AbsoluteFill>;
 };
 // ---------- P6-020 L131 the planet's own cleaning: basalt and rain ----------

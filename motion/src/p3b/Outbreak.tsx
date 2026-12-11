@@ -9,10 +9,10 @@ import {geoEqualEarth, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import countries from 'world-atlas/countries-110m.json';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
-import {EMBER, MIST, PAPER, Source, fade, hash, snap, useCanvas} from './kit';
+import {EMBER, MIST, PAPER, Source, fade, hash, snap, useCanvas, useS} from './kit';
 import ww from './data/wastewater_sites.json';
 
-const useT = (at: number) => useCurrentFrame() / FPS + at;
+const useT = (_at: number) => useS();
 const COOL = '#7FE3FF', FLAG = '#FF3D7F';
 const C = feature(countries as any, (countries as any).objects.countries) as any;
 // major international airports (lon, lat): public locations

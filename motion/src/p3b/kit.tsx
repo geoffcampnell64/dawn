@@ -4,6 +4,7 @@ import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFr
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
 import {onScreen} from '../credits';
+import {toOld} from './time';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
@@ -65,9 +66,11 @@ export const Source: React.FC<{t: string; dark?: boolean}> = ({t, dark}) => {
 
 // a number line that lands on its word (narrator face, lower left, over a soft floor so it reads on footage)
 // times are Part-local seconds (as in words.json): the shot's own start comes from ShotStart, set by P3B for each shot
-export const ShotStart = React.createContext(0);
+export const ShotStart = React.createContext(0);                    // the shot's LIVE start (seconds from L75), set by P3B
+// this frame's time in v03 seconds (p3b/time.ts): every literal time in src/p3b is in v03 time
+export const useS = () => toOld(useCurrentFrame() / FPS + React.useContext(ShotStart));
 export const Says: React.FC<{at: number; big: string; small?: string; y?: number; until?: number}> = ({at, big, small, y = 760, until = 999}) => {
-  const s = useCurrentFrame() / FPS + React.useContext(ShotStart), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
+  const s = useS(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,0.72) 100%)', opacity: o}} />
     <div style={{position: 'absolute', left: 120, top: y, opacity: o, transform: `translateY(${(1 - snap((s - at + 0.1) / 0.5)) * 18}px)`}}>

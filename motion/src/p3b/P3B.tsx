@@ -5,6 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
 import {L} from '../p3a/timing';
+import {LIVE_END, toNew, toOld} from './time';
 import {Clip, Says, ShotStart, Source, Still25} from './kit';
 import {Ageing, Averted, Causes, LifeExp, Mice} from './Charts';
 import {Telehealth} from './Telehealth';
@@ -19,7 +20,8 @@ import {Night} from './Night';
 import {Retina} from './Retina';
 
 export const P3B_START = L.L75;                                     // L75 start on the Part timeline (vo/P3/lines.json)
-export const P3B_SECONDS = 261.18;                                  // to the end of L87 (259.18) + 2 s tail
+export const P3B_SECONDS = Math.round((LIVE_END + 2) * 100) / 100;     // to the end of L87 + 2 s tail (live VO timing)
+const END_V03 = toOld(P3B_SECONDS);                                 // the same moment in v03 time (shot times below are v03, see time.ts)
 export const P3B_FRAMES = Math.round(P3B_SECONDS * FPS);
 
 type Shot = {at: number; end: number; el: (at: number) => React.ReactNode};
@@ -94,9 +96,10 @@ const SHOTS: Shot[] = [
   // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."
   {at: 240.1, end: 249.0, el: (at) => <Retina at={at} />},
   // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (+2 s tail)
-  {at: 249.0, end: P3B_SECONDS, el: (at) => <Ageing at={at} />},
+  {at: 249.0, end: END_V03, el: (at) => <Ageing at={at} />},
 ];
 
 export const P3B: React.FC<{only?: number}> = ({only}) => <AbsoluteFill style={{background: '#000'}}>
-  {SHOTS.map((sh, i) => (only === undefined || only === i) && <Sequence key={i} from={Math.round(sh.at * FPS)} durationInFrames={Math.round(sh.end * FPS) - Math.round(sh.at * FPS)}><ShotStart.Provider value={Math.round(sh.at * FPS) / FPS}>{sh.el(sh.at)}</ShotStart.Provider></Sequence>)}
+  {SHOTS.map((sh, i) => { const a = Math.round(toNew(sh.at) * FPS), b = Math.round(toNew(sh.end) * FPS);   // cuts in live frames
+    return (only === undefined || only === i) && <Sequence key={i} from={a} durationInFrames={b - a}><ShotStart.Provider value={a / FPS}>{sh.el(sh.at)}</ShotStart.Provider></Sequence>; })}
 </AbsoluteFill>;

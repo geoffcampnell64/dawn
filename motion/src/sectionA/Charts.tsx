@@ -325,7 +325,8 @@ const HEAD = [{n: 3800, date: 'early 2026'}, {n: 5300, date: 'Sep 2026'}];
 // VO 10 Dec RSI re-take: the shot now starts on L9 13.24 s ("Anthropic") and lasts 8.06 s; the beats above (timed on the old take, shot
 // 0 = old L9 14.24) are mapped word by word onto the new take: new shot time -> old shot time (says, AI, Claude, quarter, research,
 // none, start, end of shot).
-const A13_MAP: [number, number][] = [[0, 0], [0.56, 0.20], [1.08, 0.70], [1.68, 1.38], [3.32, 2.88], [4.20, 3.64], [5.88, 5.26], [6.44, 6.12], [8.06, 7.84]];
+// 11 Dec re-take (L9 29.15 s): the shot starts on the second "Anthropic" (21.28 s into L9) and lasts 7.94 s; same words, new times.
+const A13_MAP: [number, number][] = [[0, 0], [0.48, 0.20], [1.04, 0.70], [1.64, 1.38], [3.28, 2.88], [4.12, 3.64], [5.76, 5.26], [6.40, 6.12], [7.94, 7.84]];
 const a13t = (x: number) => { if (x <= 0) return x; for (let i = 1; i < A13_MAP.length; i++) if (x <= A13_MAP[i][0]) { const [a, b] = A13_MAP[i - 1], [c, d] = A13_MAP[i]; return b + ((d - b) * (x - a)) / (c - a); }
   const [c, d] = A13_MAP[A13_MAP.length - 1]; return d + (x - c); };
 export const ChartShare: React.FC = () => {
@@ -553,8 +554,12 @@ const aeArrive = (i: number) => { const p = AECI[i]; if (p[0] < AE_BREAK) { cons
   const j = AE_POST.indexOf(p); return 2.08 + (0.62 * j) / (AE_POST.length - 1); };
 const AE_L0 = [1.05, 1.75], AE_L1 = [2.08, 2.72], AE_X1 = 2026.92;                 // the two trend lines draw (s)
 const AE_TODAY = 2026 + 11 / 12 + 10 / 365;
+// 11 Dec re-take: the chart now plays 3.9 s ("Anthropic's models were improving about twice as fast as before."; cut on "In
+// December"), so its clock runs 1.25x (AE_RATE): "about twice as fast" lands on "twice" (1.96 s), METR's 1.9x at 2.6 s, and
+// Anthropic's own 10 Dec headline (AI R&D Risk Update, p. 8: AECI slope up 2.17x, 95% CI 1.74-2.67) at 2.9 s.
+const AE_RATE = 1.25;
 export const ChartAeci: React.FC = () => {
-  const s = useCurrentFrame() / FPS;
+  const s = (useCurrentFrame() / FPS) * AE_RATE;
   const l0 = snap(c01((s - AE_L0[0]) / (AE_L0[1] - AE_L0[0]))), l1 = c01((s - AE_L1[0]) / (AE_L1[1] - AE_L1[0]));
   const seg = (a: number, b: number) => `M${axp(a).toFixed(1)},${ayp(aeTrend(a)).toFixed(1)} L${axp(b).toFixed(1)},${ayp(aeTrend(b - 1e-6)).toFixed(1)}`;
   const h0 = AX0 + 0.05 + (AE_BREAK - AX0 - 0.05) * l0, h1 = AE_BREAK + (AE_X1 - AE_BREAK) * (1 - Math.pow(1 - l1, 2));
@@ -585,12 +590,11 @@ export const ChartAeci: React.FC = () => {
     <KTag x={axp(mid1) - 26} y={ayp(aeTrend(mid1)) - 26} t="32.3 points a year" size={28} c={INKS[1]} anchor="end" o={op(2.64)} />
     <KTag x={axp(last[0]) + 14} y={ayp(last[1]) + 7} t={`${Math.round(last[1])}`} size={24} o={op(2.75)} />
     <KTag x={axp(last[0]) + 14} y={ayp(last[1]) + 36} t="internal model, Nov 2026" size={20} c={K.mist} mono o={op(2.75)} />
-    <KTag x={AP.l + 40} y={AP.t + 50} t="since October 2025: about twice as fast" size={36} o={op(2.9, 0.3)} />
+    <KTag x={AP.l + 40} y={AP.t + 50} t="since October 2025: about twice as fast" size={36} o={op(2.45, 0.3)} />
     <KTag x={AP.l + 40} y={AP.t + 88} t="METR's estimate: 1.9× the earlier rate (95% range 1.5–2.8×)" size={22} c={K.mist} mono o={op(3.3, 0.3)} />
-    <KTag x={AP.l + 40} y={AP.t + 150} t="most of it likely from Anthropic's own use of AI" size={28} o={op(4.4, 0.3)} />
-    <KTag x={AP.l + 40} y={AP.t + 186} t="in its research and development (METR)" size={28} o={op(4.4, 0.3)} />
+    <KTag x={AP.l + 40} y={AP.t + 130} t="Anthropic, 10 Dec 2026: 2.17× (95% range 1.74–2.67×)" size={22} c={K.white} mono o={op(3.6, 0.3)} />
     <Caption lines={["AECI = Anthropic's version of the Epoch Capabilities Index · scores: Kaplan, Anthropic, 4 Dec 2026 · models dated at internal release",
       'hollow = below the frontier, not in the trend · trend slopes and break (3 Oct 2025): Jones et al., Anthropic Institute WP 2026-04',
-      "METR's estimate: report of 5 Nov 2026 (assessment Aug–Oct 2026) · linear axes"]} />
+      "METR's estimate: report of 5 Nov 2026 (assessment Aug–Oct 2026) · Anthropic's: AI R&D Risk Update, 10 Dec 2026, p. 8 · linear axes"]} />
   </Svg><Title t="Anthropic capability index" sub="data to 4 Dec 2026 · Anthropic's best model at each date" /></AbsoluteFill>;
 };

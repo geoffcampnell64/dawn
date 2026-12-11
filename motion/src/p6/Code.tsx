@@ -33,13 +33,13 @@ const TS = climate.temp_sim as [number, number, number, number][];
 const TM = (climate.temp as [number, number][]).filter(([y]) => y >= 2015).map(([y, v]) => [y + 0.5, v] as [number, number]);
 const EMN = (climate.sim as number[][]).map((r) => [r[0] + 0.25, r[1] + (r[0] + 0.25 > 2025.6 ? 0.32 * (hash(Math.round(r[0] * 4), 61) - 0.5) * Math.min(1, (r[0] - 2025.25)) : 0)] as [number, number]);
 // v06b: the dashed paths start exactly on the last measured point (2026, plotted mid-year) and carry a small natural wiggle
-// (El Niño / La Niña, ±0.06 °C, the same in both paths) that grows in over the first year
+// (El Niño / La Niña, ±0.03 °C, the same in both paths) that grows in over the first year
 const TLAST = TM[TM.length - 1];
 const tsAt = (k: 1 | 2, x: number) => { const i = Math.max(1, TS.findIndex((r) => r[0] >= x)); const a = TS[i - 1], b = TS[i] ?? TS[TS.length - 1]; return a[k] + (b[k] - a[k]) * (x - a[0]) / ((b[0] - a[0]) || 1); };
 const OFF_T = TLAST[1] - tsAt(2, TLAST[0]);
 const offT = (x: number) => OFF_T * (1 - smooth(u01(x, TLAST[0], TLAST[0] + 4)));
 const wigT = (x: number) => { const f = Math.min(1, Math.max(0, (x - TLAST[0]) / 1.0)); const v = (u: number, sc: number, sd: number) => { const i = Math.floor(u / sc), t = u / sc - i, k = t * t * (3 - 2 * t);
-  return (hash(i, sd) * (1 - k) + hash(i + 1, sd) * k) * 2 - 1; }; return f * (0.05 * v(x, 1.1, 51) + 0.02 * v(x, 0.4, 53)); };
+  return (hash(i, sd) * (1 - k) + hash(i + 1, sd) * k) * 2 - 1; }; return f * 0.03 * v(x, 1.6, 51); };
 const XS = [TLAST[0], ...TS.map((r) => r[0]).filter((x) => x > TLAST[0] + 1e-6)];
 const SIM_N: [number, number][] = XS.map((x) => [x, tsAt(1, x) + offT(x) + wigT(x)]);
 const SIM_S: [number, number][] = XS.map((x) => [x, tsAt(2, x) + offT(x) + wigT(x)]);
@@ -58,7 +58,7 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
   const pth = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
   const LIMB = 662, PHOTO_LIMB = 680;                                               // the levelled aerosol layers (white band) on screen
-  const EY0 = 880, EY1 = 990;                                                        // the emissions strip under the limb (0..50 Gt)
+  const EY0 = 850, EY1 = 950;                                                        // the emissions strip under the limb (0..50 Gt)
   const ey = (v: number) => EY1 - (v / 50) * (EY1 - EY0);
   // heads: measured + the shared path to full scale, then the two paths part on "enough to stop the rise"
   const mHead = lerp(2015.5, 2026.5, smooth(u01(s, at + 0.2, at + 1.4)));
@@ -110,7 +110,7 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
         {rHead > 2025.6 && <path d={upTo(REM, rHead).map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${ey(v).toFixed(1)}`).join('')} fill="none" stroke={STEEL} strokeWidth={3} strokeDasharray="10 8" />}
       </g>
       {/* later: releases scaled down step by step as CO2 falls (illustrative; after the simulation's window) */}
-      {stair > 0 && (() => { const X0s = 1300, X1s = 1850, Y0s = LIMB + 150, Y1s = LIMB + 78, n = 5;
+      {stair > 0 && (() => { const X0s = 1350, X1s = 1850, Y0s = LIMB + 150, Y1s = LIMB + 78, n = 5;
         let d = `M${X0s},${Y1s} L${X0s + 110},${Y1s}`; for (let k = 1; k <= n; k++) { const xa = X0s + 110 + (k - 1) * ((X1s - X0s - 110) / n), xb = xa + (X1s - X0s - 110) / n, y = lerp(Y1s, Y0s, k / n); d += ` L${xa},${y} L${xb},${y}`; }
         return <g opacity={fade(s, C.scaled - 0.3, C.scaled + 0.1)}>
           <rect x={X0s - 24} y={Y1s - 58} width={X1s - X0s + 48} height={Y0s - Y1s + 92} fill="rgba(8,10,16,0.78)" />
@@ -129,9 +129,9 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="side effects mapped: rainfall · ozone layer" size={20} mono c="#E6DDD0" right o={fade(s, C.map - 0.2, C.map + 0.3) * (1 - fade(s, C.every - 0.3, C.every))} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="every release monitored" size={22} c="#BFE6F2" right o={fade(s, C.every - 0.1, C.every + 0.3) * (1 - fade(s, C.part - 0.3, C.part))} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="the particles fall out within a year or two" size={20} mono c="#E6DDD0" right o={fade(s, C.part - 0.3, C.part + 0.2)} shadow />
-    <Lab x={1300} y={LIMB + 28} t="later: scaled down step by step as CO₂ falls" size={22} o={fade(s, C.scaled - 0.2, C.scaled + 0.3)} />
-    <Lab x={1300} y={LIMB + 160} t="release level · illustrative, after the peak" size={16} mono c="#E6DDD0" o={fade(s, C.scaled, C.scaled + 0.4)} />
-    <Lab x={xp(2041) + 14} y={ey(REM[REM.length - 1][1]) - 14} t="removals" size={20} mono c={STEEL} o={fade(s, C.rem - 0.2, C.grow)} shadow />
+    <Lab x={1350} y={LIMB + 28} t="later: scaled down step by step as CO₂ falls" size={22} o={fade(s, C.scaled - 0.2, C.scaled + 0.3)} />
+    <Lab x={1350} y={LIMB + 160} t="release level · illustrative, after the peak" size={16} mono c="#E6DDD0" o={fade(s, C.scaled, C.scaled + 0.4)} />
+    <Lab x={xp(2038.2)} y={EY1 + 4} t="removals, growing" size={18} mono c={STEEL} right o={fade(s, C.rem - 0.2, C.grow)} shadow />
     <Lab x={xp(2025.5) - 14} y={ey(43.3) - 14} t="net CO₂ emissions" size={20} mono c="#E6DDD0" right o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
     <Lab x={xp(2041) + 14} y={ey(EMN[EMN.length - 1][1]) - 16} t="falling" size={24} o={fade(s, C.down - 0.3, C.down + 0.3)} shadow />
     <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast)" o={fade(s, at, at + 0.5)} />

@@ -8,9 +8,9 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {EMBER, MIST, PAPER, Source, fade, hash, snap, useCanvas} from './kit';
+import {EMBER, MIST, PAPER, Source, fade, hash, snap, useCanvas, useS} from './kit';
 
-const useT = (at: number) => useCurrentFrame() / FPS + at;
+const useT = (_at: number) => useS();
 const COOL = '#9FE8FF', AMBER = '#F2A541', ROSE = '#E8837A', GOLD = '#D9B26F';
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 const g = (x: number, m: number, w: number) => Math.exp(-((x - m) * (x - m)) / (2 * w * w));

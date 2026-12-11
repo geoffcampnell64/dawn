@@ -7,9 +7,9 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
-import {EMBER, Head, MIST, PAPER, Source, fade, snap} from './kit';
+import {EMBER, Head, MIST, PAPER, Source, fade, snap, useS} from './kit';
 
-const useT = (at: number) => useCurrentFrame() / FPS + at;
+const useT = (_at: number) => useS();
 const COOL = '#9FE8FF';
 const CX = 230, CY = 250, CW = 52, CHt = 46, GX = 8, GY = 12;          // calendar cell geometry: 12 columns x 10 rows
 const DIAG = 7 * 12 + 2;                                                // diagnosed in year 8, month 3 (index)

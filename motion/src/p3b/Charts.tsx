@@ -5,12 +5,12 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
-import {EMBER, EMBER_D, clamp, fade, snap} from './kit';
+import {EMBER, EMBER_D, clamp, fade, snap, useS} from './kit';
 import {interpolate} from 'remotion';
 import q from './data/averted.json';
 import le from './data/lifeexp.json';
 
-const useT = (at: number) => useCurrentFrame() / FPS + at;               // Part-local time of this frame
+const useT = (_at: number) => useS();               // Part-local time of this frame
 const Src: React.FC<{t: string}> = ({t}) => <Tag x={110} y={H - 44} t={t} size={18} c={K.mist} mono />;
 const TODAY = 2026 + 11 / 12;                                            // Dec 2026
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;

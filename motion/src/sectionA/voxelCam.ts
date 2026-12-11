@@ -1,15 +1,15 @@
 // Clocks and the closed-form camera of the voxel cube world (A03-cubezone and B8-cubes). Pure functions of time.
 import * as THREE from 'three';
 import {FPS, H, W} from '../lib/theme';
-import L5W from '../../../vo/P1v2/L05.words.json';
+import L5W from '../../../vo/P1/L05.words.json';    // 11 Dec re-take: counts hours, no cubes spoken
 import P1W from '../../../vo/P1/words.json';
 import {CN} from './cubeNumbers';
 import {cueIn, Word} from '../sectionB/spoken';
 import {AZ0, AZ_RATE, EL_A, lnDist, MX0, PM, Pose, RateSched, rateAt, smooth, lin, machine, machineYear, ZF} from './voxelWorld';
 
 // ================= A (comp clock t: frame 0 = the cut from the welder, on "hours," of L5) =================
-export const L5_AT = -18 / FPS;                 // L5 starts 0.75 s before the cut ("Count that work" plays over the welder)
-export const L5_SPLIT = 566 / FPS;              // the silence between "hours." and "The" (frame-exact)
+export const L5_AT = -0.91;                    // L5 starts 0.91 s before the cut, just before "hours." ("Count that work in" plays over the welder)
+export const L5_SPLIT = 512 / FPS;              // the silence between "eight trillion hours." (ends 20.96) and "The" (21.60), 11 Dec take
 export const HOLD_SUM = 29 / FPS, HOLD_SPLIT = 34 / FPS;
 const words = L5W as unknown as [string, number, number][];
 const atL5 = (t: number) => L5_AT + t + (t > L5_SPLIT ? HOLD_SUM : 0);
@@ -19,8 +19,12 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const w5 = (w: string, n = 1, end = false) => { let k = 0; for (const [t, a, b] of words) if (norm(t) === w && ++k === n) return atL5(end ? b : a); throw new Error('no word ' + w); };
 const P1 = P1W as unknown as Record<string, [string, number, number][]>;
 const w7 = (w: string) => { for (const [t, a] of P1.L7) if (norm(t) === w) return L7_AT + a; throw new Error('no L7 word ' + w); };
+// 11 Dec take: "Count that work in hours. A rough estimate puts the world's working year in eighteen hundred at a little over a
+// trillion hours. By nineteen hundred, the estimate is about two trillion. Today ..." Keys keep their old names (they name beats):
+// cube = the 1 -> 1,000 voxel count lands ("puts"); rough = the date 1800 arrives ("eighteen"); one/cube2 = 1800's
+// "a little over a trillion" (the unit cube); the rest as before.
 export const KEYS = {
-  picture: w5('picture'), cube: w5('cube'), rough: w5('rough'), eighteen: w5('eighteen'), one: w5('one'), cube2: w5('cube', 2), cube2End: w5('cube', 2, true),
+  cube: w5('puts'), rough: w5('eighteen'), eighteen: w5('eighteen'), one: w5('little'), cube2: w5('trillion'), cube2End: w5('trillion', 1, true),
   by: w5('by'), nineteen: w5('nineteen'), two: w5('two'), today: w5('today'), billion: w5('billion'), forty: w5('forty'), year: w5('year', 2),
   eight: w5('eight'), more: w5('more'), quarter: w5('quarter'), thinking: w5('thinking'), teachers: w5('teachers'), physical: w5('physical'),
   homes: w5('homes', 1, true), machines: w7('machines'), thinking7: w7('thinking'), quickly: w7('quickly'),
@@ -46,11 +50,13 @@ export const poseA = (t: number): Pose => {
 // so a re-take with new numbers only changes the phrases here (v5 take: "in 2028", "about two hundred", "nearly a hundred and
 // ninety thousand", "roughly twenty thousand", "more than eighty trillion", "about nine thousand").
 const w25 = (w: string | string[], n = 1, end = false) => cueIn(P1.L25 as Word[], 'L25', w, n, end);
+// 11 Dec re-take (hours, not cubes): "By the start of 2030 they do about two hundred trillion hours of it a year. By 2040 that
+// has grown nearly a thousand times." (keys cubes/cubes2 now sit on "hours" and "times").
 export const KB = {
-  machines: w25('machines'), y2028: w25('2028'), by: w25('by'), y2030: w25('2030'), n2030: w25(['two hundred', '120']), cubes: w25('cubes'),
-  by2: w25('by', 2), y2040: w25('2040'), n2040: w25(['nearly', 'ninety thousand', '108']), n000: w25(['thousand', '000']), cubes2: w25('cubes', 2),
-  ratio: w25(['roughly', 'nearly']), nRatio: w25(['twenty thousand', '12']), all: w25('all'),
-  nFull: w25(['eighty', '48']), full: w25('full'), more: w25('more'), nPer: w25(['nine thousand', '5']), alive: w25('alive'), by3: w25('by', 3),
+  machines: w25('machines'), y2028: w25('2028'), by: w25('by'), y2030: w25('2030'), n2030: w25(['two hundred', '200']), cubes: w25('hours'),
+  by2: w25('by', 2), y2040: w25('2040'), n2040: w25(['nearly']), n000: w25(['thousand', '1000']), cubes2: w25('times'),
+  ratio: w25(['roughly']), nRatio: w25(['twenty thousand', '20']), all: w25('all'),
+  nFull: w25(['eighty', '80']), full: w25('full'), more: w25('more'), nPer: w25(['nine thousand', '9']), alive: w25('alive'), by3: w25('by', 3),
 };
 const KBb = KB;
 export const V_PASS = CN.today.thinkData;                     // human thinking work today (ILO 2026, 1.911): the data's crossing

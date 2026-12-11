@@ -5,7 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {F_NARRATOR, FPS, easeInOut} from '../lib/theme';
-import {fade} from './kit';
+import {fade, useS} from './kit';
 
 // screen corners in the 2560 x 1440 still: top-left, top-right, bottom-right, bottom-left (the notch is on the top edge)
 const Q: [number, number][] = [[1322, 818], [1500, 765], [1790, 970], [1595, 1038]];
@@ -30,7 +30,7 @@ const ASK = {at: 83.3, t: '39.4 °C since last night. It won\'t come down.'};
 const FONT = `${F_NARRATOR}, "Noto Sans Devanagari", "Nirmala UI", "FreeSans", sans-serif`;
 
 export const Night: React.FC<{at: number}> = ({at}) => {
-  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = f / FPS + at, u = easeInOut(f / Math.max(1, durationInFrames - 1));
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = useS(), u = easeInOut(f / Math.max(1, durationInFrames - 1));
   const k = 1.02 + 0.55 * u;                                                // 2560-wide still shown at 1920: push from 1.04x toward the phone
   const ox = 1530, oy = 905;                                                // push origin: the phone
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
