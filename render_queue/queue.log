@@ -252,3 +252,5 @@
 22:40:42 start 9i1_SECTION-A_v12
 22:51:42 note: 15-min check: container restart; requeued 9i1
 22:51:42 start 9i1_SECTION-A_v12
+22:56:56 done  9i1_SECTION-A_v12
+22:56:56 start 9i2_SECTION-B_v14
