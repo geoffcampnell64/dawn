@@ -11,15 +11,16 @@ POST = 'colorlevels=rimin=0.06:gimin=0.06:bimin=0.06,eq=contrast=1.05'
 FIT = 'scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1'
 WARM = 'colorbalance=rm=0.04:gm=0.01:bm=-0.04'          # human work = warm
 CLIPS = {  # out (under motion/public): (source under assets/broll, in s, duration s, extra filter)
-    # P5-009 "housing and infrastructure cost 30-50 % less": a new housing estate going up, aerial (Pixabay 121409, D-GM)
-    'p5/housing.mp4': ('P5-009v2_121409.mp4', 22.0, 10.6, ''),
+    # P5-009 "housing and infrastructure cost 30-50 % less": apartment blocks going up under tower cranes, from the ground
+    # (Pixabay 4150, MixailMixail; Geoff: high-rise, not a single-family house; no drones)
+    'p5/housing.mp4': ('P5-009v2_4150.mp4', 4.0, 10.6, ''),
     # P6-025 "grinding and spreading tens of billions of tonnes of rock": articulated hauler tipping basalt in a quarry
     # (Geoff's supplied F02b, the 22.6-27.36 s shot; not used elsewhere: the crusher is 28.6, the dust 50.3, the pile still 33.5)
     'p6/erw_haul.mp4': ('incoming_geoff_11dec/F02b_erw_explainer_long.mp4', 22.8, 3.4, ''),
-    # P7-007 "the economy still runs on their work": a produce market from above, Vietnam (Pixabay 42089, MingMedia)
-    'p7/market.mp4': ('P7-007v2_42089.mp4', 13.0, 6.6, WARM),
-    # P7-026 "share in what the machines produce": a communal meal in a courtyard, Vietnam (Pixabay 116937, tomalauphi)
-    'p7/meal.mp4': ('P7-026v2_116937.mp4', 3.0, 5.2, WARM),
+    # P7-007 "the economy still runs on their work": a crowded produce market from a rooftop, Vietnam (Pixabay 42932, MingMedia)
+    'p7/market.mp4': ('P7-007v2_42932.mp4', 2.0, 6.6, WARM),
+    # P7-026 "share in what the machines produce": three generations at one outdoor table (Pixabay 172667, Eaktas06)
+    'p7/meal.mp4': ('P7-026v3_172667.mp4', 4.0, 5.2, WARM),
 }
 STILLS = {  # out: (source, crop box as fractions (x0, y0, x1, y1))
     # P7-005a "a modular chemical plant": a real stainless process skid (Pixabay 2147446, Bru-nO), 1280x960 -> 16:9 -> 1920

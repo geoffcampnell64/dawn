@@ -26,7 +26,7 @@ const tick = (ctx: CanvasRenderingContext2D, x: number, y: number, s: number, k:
 // Each lab's chips sit in a tray under a numbered tamper seal (cool: machines). On "rivals" the two inspectors (people, ember) cross
 // over; on "check" each ticks the other lab's chips one by one and the seal. The treaty = one hairline frame round both.
 const TRAY = [{x: 230, lab: 'lab A', seal: 'SEAL A-0417'}, {x: 1030, lab: 'lab B', seal: 'SEAL B-2290'}];
-const TY = 330, TW = 660, TH = 430, CS = 64, CG = 30, NC = 6, NR = 4;
+const TY = 290, TW = 660, TH = 430, CS = 64, CG = 30, NC = 6, NR = 4;
 export const Treaty: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const C = useMemo(() => ({treaties: cue('L137', 'treaties'), rivals: cue('L137', 'rivals'), check: cue('L137', 'check'), chips: cue('L137', 'chips')}), []);
@@ -61,8 +61,8 @@ export const Treaty: React.FC<{at: number}> = ({at}) => {
       // the inspector: starts under their own lab's tray, crosses to the rival's
       const own = tr.x + TW / 2, other = TRAY[1 - side].x + TW / 2;
       const px = lerp(own, other, cross), bob = Math.abs(Math.sin(cross * Math.PI * 5)) * 5 * (cross > 0 && cross < 1 ? 1 : 0);
-      drawPerson(ctx, ppl[side], t, px, 1000 - bob, 150, {alpha: o, write: t > C.check ? 0.5 : 0, turn: cross > 0.5 ? 0 : side ? -0.5 : 0.5,
-        arm: t > C.check ? {x: px + (side ? 80 : -80), y: 830, ext: 0.6 + 0.4 * Math.sin(t * 9 + side)} : undefined});
+      drawPerson(ctx, ppl[side], t, px, 950 - bob, 140, {alpha: o, write: t > C.check ? 0.5 : 0, turn: cross > 0.5 ? 0 : side ? -0.5 : 0.5,
+        arm: t > C.check ? {x: px + (side ? 70 : -70), y: 860, ext: 0.5 + 0.3 * Math.sin(t * 9 + side)} : undefined});
     });
     // the treaty: one hairline frame drawn round both
     const kf = snap(u01(t, C.treaties - 0.1, C.treaties + 0.5));
@@ -192,9 +192,12 @@ export const Common: React.FC<{at: number}> = ({at}) => {
         const cx = sx(i * CELL_X + CELL_X / 2), cy = sy(j * CELL_Y - 40);
         if (cx < -cw || cx > W + cw || cy < -ch || cy > H + ch) continue;
         const r = Math.hypot(i / nx, j / ny) / 1.42, read = r * 0.85 + hash(i * 977, j) * 0.15 < hearing;
-        ctx.globalAlpha = wo * (0.35 + 0.25 * hash(i, j));
-        ctx.fillStyle = PAPER; ctx.fillRect(cx - cw / 2, cy - ch / 2, cw, ch * 0.72);
-        if (read) { ctx.globalAlpha = wo * 0.95; ctx.fillStyle = EMB.hot; ctx.fillRect(cx - cw / 2, cy + ch * 0.32, cw * (0.3 + 0.6 * hash(j, i)), Math.max(1, ch * 0.12)); }
+        // a card: dark ground, a few lines of the person's own statement (paper), then (once read) their approval bar (ember)
+        ctx.globalAlpha = wo; ctx.fillStyle = '#1E1915'; ctx.fillRect(cx - cw / 2, cy - ch / 2, cw, ch);
+        ctx.fillStyle = PAPER; ctx.globalAlpha = wo * (0.35 + 0.2 * hash(i, j));
+        const nl = cw > 40 ? 4 : cw > 14 ? 2 : 1;
+        for (let l = 0; l < nl; l++) ctx.fillRect(cx - cw * 0.42, cy - ch * 0.36 + l * ch * (0.5 / nl), cw * (l === nl - 1 ? 0.45 + 0.3 * hash(i + l, j) : 0.84), Math.max(0.8, ch * 0.05));
+        if (read) { ctx.globalAlpha = wo * 0.95; ctx.fillStyle = EMB.hot; ctx.fillRect(cx - cw * 0.42, cy + ch * 0.22, cw * 0.84 * (0.3 + 0.7 * hash(j, i)), Math.max(1, ch * 0.13)); }
         const just = read && hash(i * 977, j) * 0.15 + r * 0.85 > hearing - 0.04;
         if (just) { ctx.globalAlpha = wo; ctx.strokeStyle = COOL_HI; ctx.lineWidth = 1.2; ctx.strokeRect(cx - cw / 2 - 1.5, cy - ch / 2 - 1.5, cw + 3, ch + 3); }
       }
@@ -203,21 +206,21 @@ export const Common: React.FC<{at: number}> = ({at}) => {
     // the table and the six (people fade into the wall as we pull out)
     const po = fade(t, at, at + 0.4) * (1 - fade(t, C.tools + 0.3, C.hear));
     if (po > 0) {
-      const ty = 330;                                                             // table line (world)
+      const ty = 380;                                                             // table line (world)
       ctx.globalAlpha = po; ctx.fillStyle = '#1A1512'; ctx.fillRect(sx(-620), sy(ty - 4), 1240 * k, Math.max(1, 12 * k)); ctx.globalAlpha = 1;
       const xs = ppl.map((_, i) => { const side = i < 3 ? -1 : 1, base = (i - 2.5) * 190, camp = base + side * 140, near = base * 0.9;
         return lerp(lerp(base, camp, split), near, gather); });
       ppl.forEach((p, i) => {
         const side = i < 3 ? -1 : 1, turn = split * (1 - gather) * side * 0.8 + (1 - split) * Math.sin(t * 0.5 + i) * 0.3;
-        drawPerson(ctx, p, t, sx(xs[i]), sy(ty), 170 * k, {alpha: po, turn, write: t > C.common ? 0.3 : 0});
+        drawPerson(ctx, p, t, sx(xs[i]), sy(ty), 200 * k, {alpha: po, turn, write: t > C.common ? 0.3 : 0});
       });
       // talk before the split and again once the cards are up (speech: three dots between neighbours)
-      const talk = (a: number, b: number, t0: number) => drawSpeech(ctx, sx(xs[a]), sy(ty - 190), sx(xs[b]), sy(ty - 190), t - t0, k);
+      const talk = (a: number, b: number, t0: number) => drawSpeech(ctx, sx(xs[a]), sy(ty - 220), sx(xs[b]), sy(ty - 220), t - t0, 1.4 * k);
       if (t < C.divided - 0.3) for (let n = 0; n < 2; n++) { const q = Math.floor((t - at) / 0.55) - n; if (q < 0) continue;
         const a = (q * 3) % 5; if (q % 2) talk(a + 1, a, at + q * 0.55); else talk(a, a + 1, at + q * 0.55); }
       // the divide: a gap opens between the camps
       if (split > 0 && gather < 1) { ctx.globalAlpha = po * split * (1 - gather) * 0.8; ctx.setLineDash([6, 8]); ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(sx(0), sy(ty - 240)); ctx.lineTo(sx(0), sy(ty + 20)); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+        ctx.beginPath(); ctx.moveTo(sx(0), sy(ty - 260)); ctx.lineTo(sx(0), sy(ty + 20)); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
     }
   }, [t]);
   // the two main cards (DOM: crisp text), drawn in world space; bars under the text = the six members' approval
