@@ -65,3 +65,6 @@ Pixabay lines are in assets/broll/CREDITS.txt (written by tools/source/pixabay.p
 | 019 | gen/P6/P6-019_p6_dac_wall_v2_0.png | generated, Seedream 5.5 ($0.03 + $0.03 for a rejected v1 with invented rails); reality brief written | — | Commons "Climeworks-Anlage.jpg" could not be fetched (429). Fans turn in code. |
 | 005 | — | page blocked (tandfonline, columbia.edu) | — | Built as data instead: the temperature chart continues with least-squares trends 1970-2010 (+0.19 °C/decade) and 2010-2025 (+0.33) and the record years; Hansen et al. 2025 cited in the caption. |
 | 012, 014 | Commons FWPP thinning video, USGS plume photos | Commons | PD | Still 429 from this session; v01 uses Pixabay 141268 (chipper) and NASA sts046-75-79a. |
+
+## Rock weathering v05 (11 Dec, design B)
+Plates and clips for P6-020b..026 are listed with licences in assets/broll/CREDITS.txt (P6/erw/ and p6/erw_*), the description lines in docs/description_credits.md ("Part Six rock weathering"), and what is still missing in docs/footage_requests_p6.md. Built by tools/edit/p6_erw_media.py.

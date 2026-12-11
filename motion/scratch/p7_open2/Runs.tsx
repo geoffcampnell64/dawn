@@ -41,10 +41,10 @@ const occ = (y: number) => { let n = 0; for (let i = 0; i < N; i++) if (y >= RUN
 
 type Geo = {PL: number; PR: number; PT: number; PB: number; BASE: number};
 const GEO: Record<Variant, Geo> = {
-  pile: {PL: 270, PR: 1690, PT: 250, PB: 575, BASE: 935},
-  cliff: {PL: 270, PR: 1690, PT: 250, PB: 900, BASE: 912},
+  pile: {PL: 270, PR: 1690, PT: 280, PB: 560, BASE: 900},
+  cliff: {PL: 270, PR: 1690, PT: 280, PB: 870, BASE: 882},
 };
-const PILE_S = 0.40;                                                  // px per run in the pile (711 runs in 2029 -> 284 px)
+const PILE_S = 0.38;                                                  // px per run in the pile (711 runs in 2029 -> 284 px)
 
 // row of each run: pile = random order (the bundle thins evenly), cliff = earliest failure at the bottom, loss of control
 // first inside each quarter (so the void's edge is cool where control was lost)
@@ -100,7 +100,7 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     // the takeoff band: the share of these runs inside their own takeoff window, year by year (soft, from the data)
     const bo = fade(t, C.during - 0.2, C.takeoff);
-    if (bo > 0) for (let j = 0; j < NX; j += 2) { const a = 0.13 * bo * Math.pow(COL.band[j] / 0.91, 1.6); if (a < 0.004) continue;
+    if (bo > 0) for (let j = 0; j < NX; j += 2) { const a = 0.22 * bo * Math.pow(COL.band[j] / 0.91, 1.6); if (a < 0.004) continue;
       ctx.fillStyle = `rgba(175,183,194,${a})`; ctx.fillRect(X0 + j, G.PT - 40, 2, G.BASE - G.PT + 40); }
     // threads: density buffer, tone-mapped (P2-011's trail renderer, neutral ink)
     if (!BUF) BUF = new Float32Array(W * H); BUF.fill(0);
@@ -126,7 +126,7 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
     if (!IMG) IMG = new ImageData(W, H);
     const d = IMG.data;
     for (let p = 0; p < W * H; p++) { const val = BUF[p]; if (val <= 0) { d[p * 4 + 3] = 0; continue; }
-      const a = Math.min(255, Math.round(255 * (1 - Math.exp(-val * 0.2)))), q = a * 3;
+      const a = Math.min(255, Math.round(255 * (1 - Math.exp(-val * 0.07)))), q = a * 3;
       d[p * 4] = LUT[q]; d[p * 4 + 1] = LUT[q + 1]; d[p * 4 + 2] = LUT[q + 2]; d[p * 4 + 3] = 255; }
     off.getContext('2d')!.putImageData(IMG, 0, 0);
     ctx.globalCompositeOperation = 'lighter';
@@ -145,7 +145,7 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
         // the stub stays where the run broke: a flash for a snap, a slow tint for a fray
         const a = snapR ? 0.55 + 0.45 * fl : 0.55 * u01(t, tc, tc + FRAY);
         ctx.globalAlpha = a * dim; ctx.fillStyle = fl > 0.3 ? (loc ? COOL_HI : WARM_HI) : loc ? COOL : WARM;
-        const s = 1.6 + 3.5 * fl; ctx.fillRect(x - 9, y - s / 2, 9 + s / 2, s);
+        const s = 2 + 3.5 * fl; ctx.fillRect(x - 22, y - s / 2, 22 + s / 2, s);
         continue;
       }
       // pile: flash, then the end drops (snap: straight, gravity) or sinks (fray: slow), to the top of its year's column
@@ -209,16 +209,16 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
           {mono(xp(2031.9), G.PB - 38, `first, in ${nLoc.toLocaleString('en-US')} of the ${N.toLocaleString('en-US')}`, COOL, 0.85, 20)}
         </g>}
         {/* the slower failures (spoken), along the tail */}
-        <text x={xp(2034.6)} y={v === 'pile' ? G.BASE - 150 : G.PT + 40} fill={WHITE} fontFamily={F_NARRATOR} fontWeight={300} fontSize={36}
+        <text x={xp(2034.6)} y={v === 'pile' ? G.BASE - 150 : G.PB - 330} fill={WHITE} fontFamily={F_NARRATOR} fontWeight={300} fontSize={36}
           style={{fontStretch: '125%'}} opacity={fade(t, C.slower, C.slower + 0.4)}>the slower failures</text>
-        <text x={xp(2034.6)} y={(v === 'pile' ? G.BASE - 150 : G.PT + 40) + 44} fill={MIST} fontFamily={F_NARRATOR} fontWeight={300} fontSize={30}
+        <text x={xp(2034.6)} y={(v === 'pile' ? G.BASE - 150 : G.PB - 330) + 44} fill={MIST} fontFamily={F_NARRATOR} fontWeight={300} fontSize={30}
           style={{fontStretch: '125%'}} opacity={fade(t, C.years - 0.1, C.years + 0.3)}>over years</text>
       </svg>
     </AbsoluteFill>
-    <div style={{position: 'absolute', left: 110, top: 56, opacity: fade(t, AT + 0.3, AT + 1.0)}}>
+    <div style={{position: 'absolute', left: 110, top: 40, opacity: fade(t, AT + 0.3, AT + 1.0)}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 56, color: WHITE}}>The runs that went badly</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{`${N.toLocaleString('en-US')} of 10,000 simulated futures · each thread ends where that run first went badly`}</div>
     </div>
-    <Caption o={fade(t, AT + 0.3, AT + 1.0)} t={`Simulation (wargame v5), Pact arm, judged to 2040: the ${N.toLocaleString('en-US')} runs that went badly, each to its first failure · cool: loss of control (${nLoc.toLocaleString('en-US')}); warm: war, nuclear use, power seizure, misuse · takeoff = 1 year before to 3 after each run's own superintelligence: 2,901 (59%) failed inside it (a snap); the rest fray · not a forecast`} />
+    <Caption o={fade(t, AT + 0.3, AT + 1.0)} t={`Simulation (wargame v5), Pact arm, judged to 2040: the ${N.toLocaleString('en-US')} runs that went badly, each to its first failure (cool: loss of control, ${nLoc.toLocaleString('en-US')}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's own superintelligence; 2,901 (59%) failed inside it · not a forecast`} />
   </AbsoluteFill>;
 };

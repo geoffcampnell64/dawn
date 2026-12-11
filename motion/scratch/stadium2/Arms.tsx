@@ -13,7 +13,7 @@ import {MANHATTAN} from './manhattan';
 const GRAPH = {lit: [120, 128, 142], shade: [12, 14, 19], wallLit: [96, 103, 116]};
 
 // ================= AF: field of 85 stadiums =================
-const EF: V3 = [0, -1380, 860], PF: Cam = lookAt(EF, [0, 900, -150], 1150, 1010, 470);
+const EF: V3 = [0, -2050, 1250], PF: Cam = lookAt(EF, [0, 900, -250], 1150, 1060, 500);
 const LF = unit([-0.65, -0.25, 0.72]);
 const SX = 310, SY = 280, COLS = 9;
 const FIELD: {x: number; y: number}[] = [];
@@ -42,12 +42,12 @@ const drawAF = (c: CanvasRenderingContext2D) => {
 export const AFField: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
   <Paint draw={drawAF} />
   <Title t="Robots at work" sub="1 stadium = 60,000 robots · same scale" />
-  <Robot src="arm.png" x={300} y={470} pxm={150} />
-  <Hair pts={[[300, 470], [300, 540], [520, 540]]} />
-  <Lab x={300} y={490} t="one robot arm · 1.42 m reach" size={20} mono c={WHITE} anchor="c" />
-  <Lab x={1450} y={200} t="industrial robots at work" size={30} />
-  <Lab x={1450} y={240} t="more than 5 million" size={30} />
-  <Lab x={1450} y={288} t="about 85 stadiums · nearly all robot arms" size={22} mono c={YELLOW} />
+  <Robot src="arm.png" x={190} y={560} pxm={150} />
+  <Lab x={190} y={580} t="one robot arm · 1.42 m reach" size={20} mono c={WHITE} anchor="c" />
+  <Lab x={1520} y={200} t="industrial robots at work" size={30} />
+  <Lab x={1520} y={240} t="more than 5 million" size={30} />
+  <Lab x={1520} y={288} t="about 85 stadiums" size={22} mono c={YELLOW} />
+  <Lab x={1520} y={318} t="nearly all robot arms" size={22} mono c={YELLOW} />
   <Robot src="hum.png" x={1640} y={850} pxm={150} />
   <Lab x={1640} y={870} t="one humanoid · 1.73 m" size={20} mono c={WHITE} anchor="c" />
   <Hair pts={[[1240, 905], [1520, 905]]} dot={MINT} />
@@ -57,8 +57,8 @@ export const AFField: React.FC = () => <AbsoluteFill style={{background: '#000'}
 
 // ================= AL: the endless line =================
 const EL: V3 = [-3.4, 0, 2.7], PL: Cam = lookAt(EL, [-3.4, 1000, 2.7 - 32], 1300, 640, 560);
-const SPACING = 3, Y0 = 7.5;
-const ARMS = ['arm_0160.png', 'arm_0169.png', 'arm_0176.png', 'arm_0184.png', 'arm_0150.png'];
+const SPACING = 3, Y0 = 10;
+const ARMS = ['arm_0169.png', 'arm_0176.png', 'arm_0160.png'];
 const drawAL = (c: CanvasRenderingContext2D, ims: HTMLImageElement[]) => {
   const P = PL; c.fillStyle = '#000'; c.fillRect(0, 0, 1920, 1080);
   const [, vh] = P(0, 1e6, 0);
@@ -79,7 +79,7 @@ const drawAL = (c: CanvasRenderingContext2D, ims: HTMLImageElement[]) => {
       c.save(); c.translate(u, v); c.scale(1, Math.max(0.05, (2.7 / d) * 1.4)); const rr = pxm * 2.2;
       const g = c.createRadialGradient(0, 0, 0, 0, 0, rr); g.addColorStop(0, 'rgba(200,226,240,0.34)'); g.addColorStop(1, 'rgba(200,226,240,0)'); c.fillStyle = g; c.fillRect(-rr, -rr, 2 * rr, 2 * rr); c.restore();
     }
-    c.fillStyle = 'rgba(235,244,250,0.9)'; c.fillRect(lu - lw / 2, lv, lw, Math.max(0.6, pxm * 0.08));
+    if (lv > 300) { c.fillStyle = 'rgba(235,244,250,0.85)'; c.fillRect(lu - lw * 0.3, lv, lw * 0.6, Math.max(0.6, pxm * 0.05)); }
     if (pxm > 4) { const im = ims[k % ims.length], kk = pxm / 255; c.drawImage(im, u - 256 * kk, v - 468 * kk, 512 * kk, 512 * kk); }
     else { const r = Math.max(0.7, pxm * 0.9); c.fillStyle = YELLOW; c.globalAlpha = Math.min(1, 0.4 + pxm); c.fillRect(u - r / 2, v - r * 1.4, r, r * 1.4); c.globalAlpha = 1; }
   }
@@ -95,14 +95,14 @@ export const ALLine: React.FC = () => <AbsoluteFill style={{background: '#000'}}
   <Lab x={110} y={800} t="industrial robots at work: more than 5 million" size={34} />
   <Lab x={110} y={852} t="in one line, an arm every 3 m: about 15,000 km" size={26} mono c={YELLOW} />
   <Lab x={110} y={890} t="longer than the Earth is wide (12,742 km)" size={22} mono c={WHITE} />
-  <Lab x={1060} y={1000} t="one robot arm · 1.42 m reach" size={20} mono c={WHITE} />
+  <Lab x={1300} y={870} t="one robot arm · 1.42 m reach" size={20} mono c={WHITE} />
   <Robot src="hum.png" x={250} y={560} pxm={110} />
   <Lab x={250} y={576} t="humanoids shipped in 2026: about 60,000" size={20} mono c={MINT} anchor="c" />
   <Caption t={SRC + ' · 5.08 M × 3 m = 15,240 km (spacing illustrative) · footage: automotive-parts line'} />
 </AbsoluteFill>;
 
 // ================= AC: arms over Manhattan =================
-const TH = (29 * Math.PI) / 180;
+const TH = (-41 * Math.PI) / 180;   // lay the island's axis (29 deg east of north) about 20 deg above the frame's horizontal
 const ISL: [number, number][] = MANHATTAN.map(([x, y]) => [x * Math.cos(TH) - y * Math.sin(TH), x * Math.sin(TH) + y * Math.cos(TH)]);
 const inside = (x: number, y: number) => { let o = false; for (let i = 0, j = ISL.length - 1; i < ISL.length; j = i++) { const [xi, yi] = ISL[i], [xj, yj] = ISL[j];
   if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) o = !o; } return o; };
@@ -111,12 +111,12 @@ const segDist = (x: number, y: number) => { let m = 1e9; for (let i = 0, j = ISL
 const CELL = 400, TOTAL = 508;    // 5.08 M arms / 10,000 per voxel; each arm a 4 x 4 m cell -> 160,000 m2 = one 400 m voxel
 export const VOX = (() => {
   const inC: {x: number; y: number}[] = [], outC: {x: number; y: number; d: number}[] = [];
-  for (let i = -20; i <= 20; i++) for (let j = -40; j <= 40; j++) { const x = (i + 0.5) * CELL, y = (j + 0.5) * CELL;
+  for (let i = -40; i <= 40; i++) for (let j = -40; j <= 40; j++) { const x = (i + 0.5) * CELL, y = (j + 0.5) * CELL;
     if (inside(x, y)) inC.push({x, y}); else { const d = segDist(x, y); if (d < 2500) outC.push({x, y, d}); } }
   outC.sort((a, b) => a.d - b.d);
   return {inC, spill: outC.slice(0, TOTAL - inC.length)};
 })();
-const EC: V3 = [-6500, -19500, 10500], PC: Cam = lookAt(EC, [300, 1200, 0], 1500, 1010, 560);
+const EC: V3 = [0, -11000, 25000], PC: Cam = lookAt(EC, [0, 300, 0], 1650, 900, 600);
 const LC = unit([-0.62, -0.35, 0.7]);
 const cube = (c: CanvasRenderingContext2D, P: Cam, x: number, y: number, s: number, h: number, col: number[], edge: string) => {
   const a = s / 2; const pts = (z: number): V3[] => [[x - a, y - a, z], [x + a, y - a, z], [x + a, y + a, z], [x - a, y + a, z]];
@@ -138,12 +138,12 @@ const drawAC = (c: CanvasRenderingContext2D) => {
   pathPts(c, P, ISL.map(([x, y]) => [x, y, 0])); c.fillStyle = 'rgba(240,106,42,0.08)'; c.fill(); c.strokeStyle = 'rgba(240,106,42,0.9)'; c.lineWidth = 1.6; c.stroke();
   const vox = [...VOX.inC.map((v) => ({...v, sp: false})), ...VOX.spill.map((v) => ({...v, sp: true}))].map((v) => ({...v, d: P(v.x, v.y, 0)[2]})).sort((a, b) => b.d - a.d);
   const Y = hex(YELLOW);
-  for (const v of vox) cube(c, P, v.x, v.y, CELL * 0.86, 150, v.sp ? mix(Y, [255, 255, 255], 0.0) : Y, 'rgba(0,0,0,0.55)');
+  for (const v of vox) cube(c, P, v.x, v.y, CELL * 0.74, 150, v.sp ? mix(Y, [255, 255, 255], 0.0) : Y, 'rgba(0,0,0,0.55)');
   // outline again on top, thin, so the island still reads under the voxels
   pathPts(c, P, ISL.map(([x, y]) => [x, y, 152])); c.strokeStyle = 'rgba(240,106,42,0.55)'; c.lineWidth = 1.2; c.stroke();
   // the humanoids: 6 voxels, kept apart (a year's shipments), as in C4
   const M = hex(MINT);
-  for (let i = 0; i < 6; i++) cube(c, P, 3800 + i * 440, -8600, CELL * 0.86, 150, M, 'rgba(0,0,0,0.55)');
+  for (let i = 0; i < 6; i++) cube(c, P, 6200 + i * 440, -6400, CELL * 0.74, 150, M, 'rgba(0,0,0,0.55)');
 };
 export const ACCity: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
   <Paint draw={drawAC} />

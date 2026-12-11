@@ -10,7 +10,6 @@ B = ROOT / 'assets/broll/P6'; OUT = ROOT / 'motion/public/p6'; OUT.mkdir(parents
 POST = 'colorlevels=rimin=0.06:gimin=0.06:bimin=0.06,eq=contrast=1.05'
 FIT = 'scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1'
 CLIPS = {  # name: (source, in s, duration s, extra filter)
-    'crusher': ('022/022_119924.mp4', 0.0, 6.0, 'eq=saturation=0.85'),
     # supplied ERW footage (11 Dec, source TBC): F02b explainer (52 s) and F02 spreading (7.9 s), 3840x2160 25 fps
     'erw_crusher': ('../incoming_geoff_11dec/F02b_erw_explainer_long.mp4', 28.6, 2.6, ''),   # mobile crusher in a basalt quarry, dust
     'erw_flour':   ('../incoming_geoff_11dec/F02b_erw_explainer_long.mp4', 50.3, 2.0, ''),   # gloved hands, rock dust pouring
@@ -22,7 +21,6 @@ CLIPS = {  # name: (source, in s, duration s, extra filter)
 # name: (source, crop box as fractions or None, max width (None = 1920x1080 cover), saturation, keep size)
 STILLS = {
     'calcite':     ('erw/nasa_iss013e14843_calcite_quarry.jpg', (0.0, 0.0, 1.0, 2010 / 2064), 3032, 0.95),   # drop NASA's frame-number strip
-    'spread_lime': ('erw/flickr_JamesAnderson95_lime_spreading_15311374726.jpg', None, None, 0.95),
     'boulder':     ('erw/pixabay_966979_basalt_boulder.jpg', (0.0, 120 / 979, 1.0, 840 / 979), None, 0.85),
     'basalt_macro': ('erw/flickr_JamesStJohn_olivine_basalt_keeler_16540711697.jpg', None, 1024, 0.9),
 }

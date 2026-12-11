@@ -6,7 +6,7 @@ import {Card, CARD_END} from './Card';
 import {Emissions, Ppm, Temp} from './Charts';
 import {Heat} from './Heat';
 import {PactCooling, Termination} from './Code';
-import {Basalt, City, Coast, Er2, Forest, Limb, Ocean, Pinatubo, Street, Veil, Coral, Dac} from './Footage';
+import {Basalt, City, Coast, Contrails, Forest, Limb, Ocean, Pinatubo, Street, Veil, Coral, Dac} from './Footage';
 import {Boulder, Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, SpreadField} from './Weathering';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
@@ -25,8 +25,8 @@ export const SHOTS: Shot[] = [
   {id: 'P6-010 alkalinity', a: 85.58, b: 94.18, C: at(85.58, Coast)},
   {id: 'P6-011 coral nursery', a: 94.18, b: 99.53, C: at(94.18, Coral)},
   {id: 'P6-012 forestry', a: 99.53, b: 108.68, C: () => <Forest at={99.53} src="p6/forestry_alt.mp4" credit="Forestry crew machines chipping thinned wood (Pixabay 141268)" />},
-  {id: 'P6-013 ER-2', a: 108.68, b: 115.73, C: at(108.68, Er2)},
-  {id: 'P6-013b limb', a: 115.73, b: 120.03, C: at(115.73, Limb)},
+  {id: 'P6-013 787 contrails', a: 108.68, b: 116.7, C: at(108.68, Contrails)},   // to the end of "atmosphere"
+  {id: 'P6-013b limb', a: 116.7, b: 120.03, C: at(116.7, Limb)},
   {id: 'P6-014 Pinatubo', a: 120.03, b: 123.63, C: at(120.03, Pinatubo)},
   {id: 'P6-015 aerosol veil', a: 123.63, b: 126.18, C: at(123.63, Veil)},
   {id: 'P6-016 termination (illustrative)', a: 126.18, b: 151.63, C: at(126.18, Termination)},

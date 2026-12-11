@@ -2,7 +2,7 @@
 // photos given motion (2.5D parallax from a depth map, or a slow camera move with code drawn on top). Sources and licences:
 // docs/sources_P6.md and assets/broll/CREDITS.txt.
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import {Caption, Clip, FPS, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, rng, useT} from './kit';
 
@@ -74,16 +74,16 @@ export const Forest: React.FC<{at: number; src: string; credit: string}> = ({at,
     <Caption t={credit} o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };
 
-// ---------- P6-013 L129 a real high-altitude research aircraft, then the high atmosphere ----------
-export const Er2: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), cut = cue('L129', 'Stratospheric');
-  const A = Math.round((cut - at) * FPS);
-  return <AbsoluteFill>
-    <Sequence durationInFrames={A}><Clip src="p6/er2_climb.mp4" push={0.03} /></Sequence>
-    <Sequence from={A}><Clip src="p6/er2_cockpit.mp4" push={0.025} /></Sequence>
-    <Shade />
-    <Label t="NASA's ER-2 flies at about 20 km, in the stratosphere" o={fade(s, at + 0.5, at + 1.1)} size={30} y={110} />
-    <Caption t="NASA Armstrong, ER-2 high-altitude research aircraft, 2023 (B-roll AFRC_2023_13906, public domain)" o={fade(s, at + 0.5, at + 1.1)} /></AbsoluteFill>;
+// ---------- P6-013 L129 real jets laying trails at golden hour, then the high atmosphere ----------
+// public/p6/sai_787_contrails.mp4 = Geoff's supplied F22 (11 Dec, air-to-air, a Boeing 787 laying contrails over an evening cloud
+// deck), source 22.4-30.6 s (frames 671-917 @29.97), one pass: fps=24, 1920x1080 cover crop, true blacks (same recipe as the ERW clips).
+// Contrails are ice, not aerosol: the caption says so (no "chemtrail" reading). Label after Duffey et al. 2025, Earth's Future (CC BY):
+// seasonal injection at ~13 km near 60° N/S with existing large jets (~35% of the efficiency of 20 km subtropical, ~3x the material).
+export const Contrails: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at), st = cue('L129', 'Stratospheric');
+  return <AbsoluteFill><Clip src="p6/sai_787_contrails.mp4" push={0.03} origin="50% 45%" /><Shade />
+    <Label t="existing large jets could reach the lower stratosphere toward the poles" o={fade(s, st + 0.2, st + 0.8)} size={30} y={110} />
+    <Caption t="A Boeing 787 laying contrails (ice, not aerosol) above an evening cloud deck · supplied footage · jets: Duffey et al. 2025, Earth's Future (≈ 13 km near 60° N/S)" o={fade(s, at + 0.5, at + 1.1)} /></AbsoluteFill>;
 };
 export const Limb: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), r = cue('L129', 'reflect');

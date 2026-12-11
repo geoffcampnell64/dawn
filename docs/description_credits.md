@@ -165,3 +165,14 @@ Supplied footage (Geoff, 11 Dec; fair use per Geoff):
 - Stainless fermentation tanks in a brewery (F18), Part Five L117 · supplied footage, source TBC
 
 CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here with author, title and licence; see assets/broll/CREDITS.txt for the full list.
+
+## Part Six rock weathering (P6 v05, 11 Dec)
+- Basalt thin section under crossed polars (F04), Part Six L131 · Basalt thin section under crossed polars (supplied)
+- Enhanced rock weathering: mobile crusher in a basalt quarry and rock dust in gloved hands (F02b), Part Six L131 · supplied footage, source TBC
+- Enhanced rock weathering: tractor spreading rock dust on grassland, aerial, and soil between the grass (F02 split clips), Part Six L131 · supplied footage, source TBC
+- Crushed-basalt pile texture in the L133 bar chart (frame of F02b) · supplied footage, source TBC
+- Olivine basalt, Keeler, California, by James St. John (Flickr 16540711697), CC BY 2.0 · https://www.flickr.com/photos/jsjgeology/16540711697
+- A basalt boulder, Queensland: Pixabay photo 966979 | Pixabay Content License | https://pixabay.com/photos/rock-boulder-basalt-geology-lichen-966979/
+- Rain on dark volcanic stone: Pixabay video 121043 | Pixabay Content License (unchanged from v04)
+- Mining bar texture: frames of Pixabay video 119924 (terryvalle) | Pixabay Content License | https://pixabay.com/videos/id-119924/
+- NASA: Calcite quarry, Rogers City, Michigan, ISS013-E-14843 (public domain); Blue Marble (public domain); Bingham Canyon iss015e29867; Irrawaddy delta iss073e1197819

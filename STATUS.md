@@ -1,4 +1,7 @@
 # STATUS (10 Dec 2026)
+- 11 Dec P6 rock weathering = design B built (motion/src/p6/Weathering.tsx; media tools/edit/p6_erw_media.py): Geoff's thin section as a loupe, supplied ERW crusher/dust/spreading/soil, Calcite ISS pull-out to globe (5 M km² square, 2040-2290 rule), stone bars 16-80 vs ≈66 Gt mining; P6-026b = labelled placeholder (future-operation still).
+- 11 Dec L133 re-recorded once ("comparable in size to", 271 credits, ledger row; old take L133_v5.mp3); vo/P6 relaid (L133 33.959 s); P6 cut retimed (P6-024 Ppm now ends 220.05). Job render_queue/jobs/99f_P6_v05.sh (5748 frames) after 99e.
+- Stills: review/options/field/v05/ (contact_sheet.jpg). Still wanted: docs/footage_requests_p6.md (future still, Sentinel quarry+rail plate, sharper basalt macro, onion-skin boulder, GRO split). Wikimedia 429s this environment.
 - Whole-film re-plan done: docs/FILM_PLAN_v2.md (summary), plan_P2–P7, plan_sectionB/C, plan_chart_audit, plan_film_wide; shot-by-shot page review/film_plan_v2.html (published artifact).
 - New rules: cubes split only thinking/physical; paper beats rare (director_notes). Maths wall of 300 recommended for L65–67.
 - PC overnight queue: docs/local_render_queue.md + paste prompt docs/local_prompt_tonight.md (Q0, Q1, Q6 READY; rest GATED).
