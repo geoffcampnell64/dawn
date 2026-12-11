@@ -23,6 +23,10 @@
 //  * Solved = a drawn mint check mark: a big one lands on "day." (confirmed), then one on each solved strand's end in the burst.
 //  * Researcher-years = a crowd of 100 mathematician figures (abstract/People.tsx) who would have had to start in 1906 (12,000)
 //    or 1676 (35,000) and work to today, against a mint sliver for May -> Nov 2026.
+// v10 (Geoff 11 Dec, review 7): Riemann first (draws on "mathematics"), the proof, then out to reveal Goldbach drawing back to 1742;
+// ALL 300 problems are threads (264 with no published year fade in from a haze); solved = mint last stretch + dot, open = dashed
+// run-on, so the right edge shows the true share (95 of 300, almost a third); researcher-years = a grid of career figures
+// (1 figure = 40 years; 300 -> 875) against a 40-year bar and the machines' 6-month sliver. Earlier notes above are history.
 import React, {useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';

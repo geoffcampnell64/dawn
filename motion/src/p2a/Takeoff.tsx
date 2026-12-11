@@ -3,7 +3,9 @@
 // across on their words: training data, practice tasks, grades, safety tests.
 // LINEAGE (21.63 -> 51.99, docs/novelty_audit.md #4, approved 10 Dec): on "while people review" the same two minds glide down
 // onto a linear 2027-28 time axis and the shot becomes a lineage you can read. ILLUSTRATIVE (caption says so). One beat per phrase:
-//   "people review a small sample of what it produces"  output bars (cool) rise; people (ember squares) review a small warm slice
+//   "people review a small sample of what it produces"  batch 4: a flood of its outputs (documents, code, data; cool) pours onto a
+//                                growing heap that spills against a desk where three people grab, hold up and tick one item each
+//                                (warm) as fast as they can; counters: produced thousands, checked a handful (camera sits lower, F_*)
 //   "If its goals have drifted slightly"                its goal line (DRIFT ink) slips a hair below…
 //   "from what its makers intended"                     …the makers' intent (warm dashed), drawn from the makers at its left end
 //   "that drift is built into everything it hands down" the hand-down carries training data, tasks, grades, tests in DRIFT ink

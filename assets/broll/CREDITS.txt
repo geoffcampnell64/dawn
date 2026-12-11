@@ -220,3 +220,7 @@ P5-005r6f_78332.mp4 | Pixabay video 78332 by AlexKopeykin | Pixabay Content Lice
 P5-005r6f_137902.mp4 | Pixabay video 137902 by mohitgargas353 | Pixabay Content License | https://pixabay.com/videos/id-137902/ | 1920x1080 14s
 C/robots_line/commons_4IR_345-375.webm | "Documentary - The Fourth Industrial Revolution" (World Economic Forum, 2016) via Wikimedia Commons | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Documentary_-_The_Fourth_Industrial_Revolution.webm | 1080p transcode, 344.81-375.0 s; used 355.7-357.5 and 366.1-369.7 in motion/public/sectionC/c04_line.mp4 (C4)
 P7-006b_99048.mp4 | Pixabay video 99048 by JonnyWhatshisface | Pixabay Content License | https://pixabay.com/videos/id-99048/ | 1920x1080 5s
+P2B_line3_8686.mp4 | Pixabay video 8686 by matlevesque | Pixabay Content License | https://pixabay.com/videos/id-8686/ | 1920x1080 8s
+P2B_civic2_185023.mp4 | Pixabay video 185023 by u_1hbl77nf3n | Pixabay Content License | https://pixabay.com/videos/id-185023/ | 1920x1080 16s
+P2B_oil_67364.mp4 | Pixabay video 67364 by ChristianBodhi | Pixabay Content License | https://pixabay.com/videos/id-67364/ | 3840x2160 30s
+P2B_oil_220153.mp4 | Pixabay video 220153 by Engin_Akyurt | Pixabay Content License | https://pixabay.com/videos/id-220153/ | 3840x2160 18s
