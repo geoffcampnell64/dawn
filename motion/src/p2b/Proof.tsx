@@ -48,7 +48,6 @@ export const Proof: React.FC = () => {
         <text x={SL.x + 18} y={SL.y + 34} fill={WHITE} fontFamily={F_MACHINE} fontSize={22}>proof · 0x9c41…e07b</text>
         <text x={SL.x + 18} y={SL.y + 64} fill={MIST} fontFamily={F_MACHINE} fontSize={20}>checks out ✓</text>
       </g>}
-      {shut > 0 && <path d={face} fill="none" stroke={WHITE} strokeWidth={1} opacity={0.5 * shut} transform={`translate(${-10 * shut} ${10 * shut})`} />}
     </svg>
     {/* the stamp: lands on the face on "passed" */}
     <div style={{position: 'absolute', left: x + s / 2, top: y + s / 2 - 30, transform: `translate(-50%, -50%) rotate(-9deg) scale(${1.6 - 0.6 * stamp})`, opacity: stamp,

@@ -83,13 +83,13 @@ export const Clusters: React.FC = () => {
   }, [t]);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const cn = groups.find((g) => g.k === 'China')!;
-  const [usx, usy] = proj([-98, 39])!, [cnx, cny] = proj([104, 35])!;     // label anchors: mainland centres
+  const [usx, usy] = proj([-112, 17])!, [cnx, cny] = proj([108, 14])!;    // label anchors: clear sea below each country
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01) * (1 - net)} />
     {ims && <Head t="A treaty that rests on evidence" sub={`the nuclear-test-ban monitoring network: stations in the US and China among them · ${IMS.length} stations`} o={a(cAnd + 0.3)} />}
-    {ims && usS.length > 0 && <Lab x={usx} y={usy + 30} t={`United States · ${usS.length}`} size={20} mono c={WHITE} o={a(cEvid)} center />}
-    {ims && cnS.length > 0 && <Lab x={cnx} y={cny + 30} t={`China · ${cnS.length}`} size={20} mono c={WHITE} o={a(cEvid)} center />}
+    {ims && usS.length > 0 && <Lab x={usx} y={usy} t={`United States · ${usS.length}`} size={20} mono c={WHITE} o={a(cEvid)} center />}
+    {ims && cnS.length > 0 && <Lab x={cnx} y={cny} t={`China · ${cnS.length}`} size={20} mono c={WHITE} o={a(cEvid)} center />}
     <Lab x={cn.x + 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={MIST} o={a(AT + 1.2) * (1 - net)} />
     <Lab x={hx + 44} y={hy - 62} t="a secret training run" size={30} o={a(cSecret + 1.0) * (1 - net)} />
     <Lab x={hx + 44} y={hy - 22} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={MIST} o={a(cCompany) * (1 - net)} />

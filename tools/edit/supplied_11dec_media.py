@@ -22,6 +22,13 @@ CLIPS = {
     # FC16 L115 "robotic shipyards turn out cargo ships powered by small nuclear reactors" (4.8 s shot): one shot of the
     # compilation (cuts at 112.44 / 117.20): a bow hull block lowered into the building dock; 25 -> 24 fps retime = 4.86 s
     'p5/sup_hull': ('F17_container_ship_construction.mp4', True, 112.50, 4.66, 'setpts=PTS*25/24,fps=24'),
+    # FC15 L115 "Robots lay high-speed rail at thousands of kilometres a year" (3.9 s shot): F16 (ETF track-laying film, logo-cropped
+    # copy), the uncaptioned top-down shot (cuts 118.52 / 124.68) of a walking spider excavator guiding a long welded rail onto new
+    # sleepers. Only 118.53-121.88 is used (after it the drone pulls back and the maker's name and logo on the cab come into view),
+    # slowed 1.21x to ~4 s with motion-compensated interpolation; cropped to the top 78% (1.28x up) to keep the cab lettering and the
+    # white edge strips out.
+    'p5/sup_rail': ('F16_rail_laying_nologo.mp4', False, 118.53, 3.35,
+                    'crop=1500:844:40:0,setpts=PTS*1.21,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'),
     # FC18 L117 "tanks like the ones that brew beer are producing real dairy proteins…" (8.8 s shot): the 3.0 s tank-hall shot,
     # cropped clear of the hose print, the wall notice, the "B1" marking and the worker (no slow-motion person), then slowed
     # 3.1x with motion-compensated interpolation (camera drift only, so the slow-down does not show). The control-panel half of

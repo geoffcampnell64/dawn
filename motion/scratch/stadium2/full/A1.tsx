@@ -21,7 +21,7 @@ const A1Robots: React.FC<{t0: number}> = ({t0}) => {
   let cam = lerpCam({...FIELD, f: FIELD.f * (1 + 0.04 * lin(T, T_MORE, cHum))}, H2CAM, push);
   cam = {...cam, f: cam.f * (1 + 0.05 * lin(T, c60, cue('L29', 'robots', 2, true)))};   // the push keeps going, slowly
   const P = camOf(cam);
-  const fieldFade = 1 - 0.6 * push;
+  const fieldFade = 1 - 0.9 * push;   // the field's lamps go down as we push in to the humanoids' stadium
   const seatFrac = lin(T, c60, cShip);
   const draw = (c: CanvasRenderingContext2D) => {
     c.fillStyle = '#000'; c.fillRect(0, 0, 1920, 1080);
@@ -30,7 +30,7 @@ const A1Robots: React.FC<{t0: number}> = ({t0}) => {
     for (const s of items) {
       if (s.hum) { humStadium(c, P, seatFrac, snap(lin(T, cHum, c60))); continue; }
       const row = Math.floor(s.i / 9), born = c5 + ((cWork - c5) * row) / 9;
-      stadiumAt(c, P, cam.f, s.x, s.y, YELLOW, snap((T - born) / 0.35), Math.max(0.3, Math.min(1, 1.25 - s.d / 4200)) * fieldFade);
+      stadiumAt(c, P, cam.f, s.x, s.y, YELLOW, snap((T - born) / 0.35), Math.max(0.6, Math.min(1, 1.3 - s.d / 5000)) * fieldFade);
     }
   };
   const aField = 1 - snap((T - cHum + 0.5) / 0.5);
@@ -55,7 +55,7 @@ const A1Robots: React.FC<{t0: number}> = ({t0}) => {
 // ---------------- L31 from "In the simulation" ----------------
 // camera rig: scale S pulls straight up and back about the block's centre (S = 1 is the field framing)
 const rig = (S: number): CamP => ({E: [0, CENTER[1] + (FIELD.E[1] - CENTER[1]) * S, FIELD.E[2] * S], Tg: [0, CENTER[1] + (FIELD.Tg[1] - CENTER[1]) * S, FIELD.Tg[2] * S], f: FIELD.f, cx: FIELD.cx, cy: FIELD.cy});
-const S35 = 2.1, S40 = 13;
+const S35 = 2.1, S40 = 17;
 const A1Sim: React.FC<{t0: number}> = ({t0}) => {
   const T = useT(t0);
   const cFleet = cue('L31', 'fleet', 2), c30 = cue('L31', 'thirty'), c35 = cue('L31', '2035', 1, true);

@@ -6,7 +6,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Caption, Clip, Floor, Label, Still25, cue, fade, useT} from './kit';
-import {F17_HULL, F18_TANKS} from './supplied';
+import {F16_RAIL, F17_HULL, F18_TANKS} from './supplied';
 
 type P = {at: number};
 const F: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{background: '#000'}}>{children}</AbsoluteFill>;
@@ -88,9 +88,9 @@ export const Almeria: React.FC<P> = ({at}) => { const s = useT(at), tL = cue('L1
 
 // L115
 export const Rail: React.FC<P> = ({at}) => { const s = useT(at);
-  return <F><Clip src="p5/rail.mp4" push={0.03} /><Floor />
+  return <F><Clip src={F16_RAIL.src} from={F16_RAIL.from} rate={F16_RAIL.rate} push={0.04} origin="55% 35%" /><Floor />
     <Label t="high-speed rail" sub="thousands of kilometres a year, laid by robots (in this version)" o={fade(s, at + 0.3, at + 0.8)} />
-    <Caption t="A train crossing farmland, aerial (Pixabay)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+    <Caption t={F16_RAIL.caption} o={fade(s, at + 0.3, at + 0.9)} /></F>; };
 export const Shipyard: React.FC<P> = ({at}) => { const s = useT(at), tN = cue('L115', 'nuclear');
   return <F><Clip src={F17_HULL.src} from={F17_HULL.from} rate={F17_HULL.rate} push={0.04} origin="55% 55%" /><Floor />
     <Label t="robotic shipyards" o={fade(s, at + 0.2, at + 0.6) * (1 - fade(s, tN - 0.6, tN - 0.2))} />

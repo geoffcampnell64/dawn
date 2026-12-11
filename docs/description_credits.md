@@ -161,6 +161,7 @@ Supplied footage (Geoff, 11 Dec; fair use per Geoff):
 - Plasma in a tokamak (F12), Part Four L101 · supplied footage, source TBC
 - National Ignition Facility target bay (F13), Part Four L101 · supplied footage, source TBC
 - ITER: vacuum-vessel sector lowered into the tokamak pit, time-lapse (F11), Part Four L101 · supplied footage, source TBC
+- Walking excavator guiding a long welded rail onto new sleepers (F16), Part Five L115 · supplied footage, ETF track-laying film
 - Ship's bow block lowered into a building dock (F17, one shot of a shipbuilding compilation), Part Five L115 · supplied footage, source TBC
 - Stainless fermentation tanks in a brewery (F18), Part Five L117 · supplied footage, source TBC
 

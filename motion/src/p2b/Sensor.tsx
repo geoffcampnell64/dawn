@@ -11,7 +11,7 @@ import {INKS} from '../abstract/Neural';
 import {Caption, EMB, Head, Lab, MIST, STEEL, STEEL_D, WHITE, cue, hash, smooth, snap, u01, useT} from './kit';
 
 const AT = 87.95;
-const RK = {x: 360, y: 250, w: 330, h: 720};            // the rack (front)
+const RK = {x: 360, y: 270, w: 330, h: 640};            // the rack (front)
 const BX = {x: 760, y: 300, w: 250, h: 170};            // the sensor box, clamped on the feed
 const FEED = 560;                                        // x of the power feed coming down into the rack
 
@@ -46,26 +46,26 @@ export const Sensor: React.FC = () => {
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       {/* the rack: steel frame, servers alive inside (machine work, cool) */}
       <rect x={RK.x} y={RK.y} width={RK.w} height={RK.h} fill="#0b0d10" stroke={STEEL} strokeWidth={2} />
-      {Array.from({length: 18}, (_, r) => <g key={r}>
+      {Array.from({length: 16}, (_, r) => <g key={r}>
         <rect x={RK.x + 20} y={RK.y + 60 + r * 36} width={RK.w - 40} height={28} fill="#14181d" stroke={STEEL_D} strokeWidth={1} />
         {Array.from({length: 6}, (_, k) => <rect key={k} x={RK.x + 36 + k * 12} y={RK.y + 71 + r * 36} width={6} height={6} fill={INKS[1 + ((r + k) % 6)]} opacity={hash(r * 6 + k, Math.floor(t / 0.5)) < 0.45 ? 0.95 : 0.25} />)}
         {Array.from({length: 9}, (_, k) => <line key={k} x1={RK.x + 140 + k * 14} y1={RK.y + 66 + r * 36} x2={RK.x + 140 + k * 14} y2={RK.y + 82 + r * 36} stroke={STEEL_D} strokeWidth={1} />)}
       </g>)}
       {/* the power feed from above into the rack */}
-      <line x1={FEED} y1={40} x2={FEED} y2={RK.y} stroke={STEEL} strokeWidth={8} />
-      <line x1={FEED} y1={40} x2={FEED} y2={RK.y} stroke="#000" strokeWidth={3} />
+      <path d={`M 0 200 L ${FEED} 200 L ${FEED} ${RK.y}`} fill="none" stroke={STEEL} strokeWidth={8} />
+      <path d={`M 0 200 L ${FEED} 200 L ${FEED} ${RK.y}`} fill="none" stroke="#000" strokeWidth={3} />
       {/* hot exhaust (rear) shimmer beside the rack, and the heat probe */}
       {probe > 0 && Array.from({length: 5}, (_, k) => { const y = RK.y + 140 + k * 120, ph = (t * 40 + k * 23) % 60; return <path key={k} d={`M ${RK.x + RK.w + 4} ${y} q 16 -10 32 0 t 32 0`} transform={`translate(${ph * 0.3} 0)`} fill="none" stroke={EMB.ember} strokeWidth={1.2} opacity={0.35 * probe} />; })}
       {probe > 0 && <path d={`M ${BX.x + 40} ${BX.y + BX.h} L ${BX.x + 40} ${RK.y + 420} L ${RK.x + RK.w + 30} ${RK.y + 420}`} fill="none" stroke={WHITE} strokeWidth={1.4} strokeDasharray={`${700 * probe} 700`} />}
       {probe > 0.9 && <circle cx={RK.x + RK.w + 30} cy={RK.y + 420} r={5} fill={WHITE} />}
       {/* the clamp round the feed and its lead to the box */}
-      {clamp > 0 && <g opacity={clamp}><rect x={FEED - 16} y={150} width={32} height={40} rx={6} fill="none" stroke={WHITE} strokeWidth={2} /><path d={`M ${FEED + 16} 170 L ${BX.x} 170 L ${BX.x} ${BX.y + 30}`} fill="none" stroke={WHITE} strokeWidth={1.4} /></g>}
+      {clamp > 0 && <g opacity={clamp}><rect x={FEED - 16} y={215} width={32} height={40} rx={6} fill="none" stroke={WHITE} strokeWidth={2} /><path d={`M ${FEED + 16} 235 L 725 235 L 725 ${BX.y + 40} L ${BX.x - gap} ${BX.y + 40}`} fill="none" stroke={WHITE} strokeWidth={1.4} /></g>}
       {/* the sensor box: two halves (one built by each side) close together */}
       <g opacity={boxO}>
         <rect x={BX.x - gap} y={BX.y} width={BX.w / 2} height={BX.h} fill="#101318" stroke={WHITE} strokeWidth={2} />
         <rect x={BX.x + BX.w / 2 + gap} y={BX.y} width={BX.w / 2} height={BX.h} fill="#101318" stroke={WHITE} strokeWidth={2} />
         <circle cx={BX.x + BX.w / 2 + gap + BX.w / 2 - 26} cy={BX.y + 24} r={6} fill={INKS[1]} opacity={halves > 0.98 ? 0.4 + 0.6 * (Math.floor(t * 3) % 2) : 0.15} />
-        <text x={BX.x + 18 - gap} y={BX.y + 36} fill={MIST} fontFamily={F_MACHINE} fontSize={18}>{halves > 0.98 ? 'SENSOR 07' : 'side A'}</text>
+        <text x={BX.x + 18 - gap} y={halves > 0.98 ? BX.y + BX.h - 18 : BX.y + 36} fill={MIST} fontFamily={F_MACHINE} fontSize={16}>{halves > 0.98 ? 'SENSOR 07' : 'side A'}</text>
         {halves < 0.98 && <text x={BX.x + BX.w / 2 + gap + 18} y={BX.y + 36} fill={MIST} fontFamily={F_MACHINE} fontSize={18}>side B</text>}
         {/* the tamper seal across the seam (inspectors: warm) */}
         {seal > 0 && <g transform={`translate(${sx} ${BX.y + BX.h / 2}) scale(${1.25 - 0.25 * seal})`} opacity={seal}>
@@ -74,7 +74,7 @@ export const Sensor: React.FC = () => {
         </g>}
       </g>
       {/* the data line to the gauges */}
-      <path d={`M ${BX.x + BX.w} ${BX.y + 120} L 1170 ${BX.y + 120} L 1170 620 L 1260 620`} fill="none" stroke={STEEL} strokeWidth={1.2} opacity={a(cPow - 0.4)} />
+      <path d={`M ${BX.x + BX.w - 40} ${BX.y + BX.h} L ${BX.x + BX.w - 40} 640 L 1260 640`} fill="none" stroke={STEEL} strokeWidth={1.2} opacity={a(cPow - 0.4)} />
       <Gauge cx={1400} cy={640} v={kw} lo={0} hi={60} unit="kW" name="POWER · this rack" o={a(cPow - 0.15, 0.3)} />
       <Gauge cx={1700} cy={640} v={deg} lo={15} hi={55} unit="°C" name="HEAT · exhaust air" o={a(cHeat - 0.15, 0.3)} />
       {/* the camera on a wall bracket, its view on the box (inspectors: warm) */}
@@ -88,10 +88,10 @@ export const Sensor: React.FC = () => {
     </svg>
     <Head t="Sensors both sides build" sub="power and heat, sealed and filmed" o={a(cSens - 0.3)} />
     <Lab x={RK.x} y={RK.y + RK.h + 14} t="a server rack" size={26} c={MIST} />
-    <Lab x={sx} y={BX.y + BX.h + 14} t={halves > 0.98 ? 'built together · open design' : 'one half from each side'} size={22} mono c={WHITE} center o={a(cBoth - 0.1)} />
-    <Lab x={sx + 40} y={BX.y + BX.h + 48} t="seal: tamper-evident, numbered" size={20} mono c={EMB.hot} o={seal} />
+    <Lab x={sx + 45} y={BX.y - 40} t={halves > 0.98 ? 'built together · open design' : 'one half from each side'} size={22} mono c={WHITE} center o={a(cBoth - 0.1)} />
+    <Lab x={BX.x + BX.w + 18} y={BX.y + 70} t="seal: tamper-evident, numbered" size={20} mono c={EMB.hot} o={seal} />
     <Lab x={CAM.x + 88} y={CAM.y + 6} t="camera: inspectors' record" size={20} mono c={EMB.hot} o={cam} />
-    <Lab x={1240} y={300} t="as IAEA inspectors do at nuclear sites" size={26} c={EMB.hot} o={a(cNuc - 0.1)} />
+    <Lab x={1240} y={330} t="as IAEA inspectors do at nuclear sites" size={26} c={EMB.hot} o={a(cNuc - 0.1)} />
     <Caption t="Illustrative. Jointly designed off-chip sensors at declared data centres (US–China verification paper, SAIF et al., Nov 2026); seals and cameras as IAEA safeguards inspectors use." o={a(AT, 0.3)} />
   </AbsoluteFill>;
 };

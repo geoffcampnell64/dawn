@@ -146,7 +146,7 @@ export const drawBowlLOD = (c: CanvasRenderingContext2D, P: Cam, ox: number, oy:
   for (let k = ROWS.length - 1; k >= 0; k--) {
     if (k === 23) { pathPts(c, P, CONC.pts.map(([x, y]) => [x + ox, y + oy, CONC.z])); c.fillStyle = rgb(mix(st.shade, st.lit, 0.5).map((v) => v * lk)); c.fill(); }
     const r = LOD_ROWS[k]; pathPts(c, P, r.pts.map(([x, y]) => [x + ox, y + oy, r.z]));
-    c.fillStyle = rgb(mix(dark, seatC, (k % 2 ? 0.92 : 0.78) * (st.seatA ?? 1))); c.fill();
+    c.fillStyle = rgb(mix(dark, seatC, (k % 2 ? 0.92 : 0.78) * (st.seatA ?? 1)).map((v) => v * lk)); c.fill();
     if (k % 6 === 0 && d0 < 2500) { c.strokeStyle = rgb(dark, 0.5); c.lineWidth = lw; c.stroke(); }
   }
   drawPitch(c, P, ox, oy, st);
