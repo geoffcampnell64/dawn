@@ -87,7 +87,7 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
     </div>
     <div style={{position: 'absolute', left: CH.x + CH.w - 400, top: py(END) - 268, width: 380, textAlign: 'right', opacity: end, textShadow: '0 1px 6px #000'}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 72, color: HEAT}}>−95.5%</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 21, color: PAPER}}>measured · Fresno 2018, end of season</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 21, color: PAPER, whiteSpace: 'nowrap'}}>measured · Fresno 2018 season</div>
     </div>
     <Source t={back < 0.5 ? 'Aedes aegypti pupae · CDC, public domain · machine-vision overlay illustrative · Debug: Crawford et al., Nature Biotechnology 2020'
       : 'Curve shape illustrative (dashed); endpoint measured: −95.5% biting females, Fresno 2018 · Crawford et al., Nature Biotechnology 2020'} />
