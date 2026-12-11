@@ -195,3 +195,5 @@
 11:24:03 note: 9b2 render OK (video 0.46 s shorter than expected; accepted), moved to done
 11:28:26 note: container restart; requeued 9b3
 11:28:26 start 9b3_SECTION-C_v07
+16:54:46 note: container restart; requeued 9b3
+16:54:47 start 9b4_P2B_v05
