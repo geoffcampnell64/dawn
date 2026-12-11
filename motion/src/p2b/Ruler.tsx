@@ -2,8 +2,9 @@
 // 'pact' L55 end (span 148.4 -> 154.0): linear 2026-2032 axis, "Dec 2026 · today". The technology arrives as the premise's
 //   living ink band (2028 or 2029). "Almost none of this exists yet": the Pact's bar at today is a near-empty outline.
 //   "in place before the technology arrives": a bracket runs from today to the band's left edge.
-// 'laws' L57 end (span 173.8 -> 182.7): the same ruler, now with people's leverage (ember, illustrative) draining as machine
-//   work arrives, and the domestic laws' deadline: 2030.
+// 'laws' L57 end (span 173.8 -> 182.7): the same ruler, now with people's leverage draining as machine work arrives and its
+//   inverse rising (batch 4: both from the simulation, shares of all work hours, dashed; SIMULATION tag), and the domestic
+//   laws' deadline: 2030.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {INKS} from '../abstract/Neural';
@@ -87,9 +88,8 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     {lc && <Lab x={R - 4} y={SH.hi - 34} t="work done by AI and robots" size={24} c={COOL} right o={a(at + 2.6)} />}
     {lc && <Lab x={L - 14} y={SH.hi - 12} t="100%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
     {lc && <Lab x={L - 14} y={SH.lo - 12} t="0%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
-    {lc && <Lab x={L - 14} y={(SH.hi + SH.lo) / 2 - 12} t="share of all work hours" size={18} mono c={MIST} right o={a(at + 0.4)} />}
     {lc && <Lab x={xp(TODAY) + 20} y={Y0 - 470} t="laws on sharing the gains: passed before 2030" size={30} o={a(lc.laws)} />}
     <SimTag at={0.3} />
-    <Caption t="Premise dates as in Part One (AI Futures Project forecasts, Nov 2026, and the film's simulation). Illustrative." o={a(at, 0.3)} />
+    <Caption t={lc ? "Shares of all work hours a year (thinking and physical), the film's simulation (wargame v5, run 4316). Premise dates as in Part One." : "Premise dates as in Part One (AI Futures Project forecasts, Nov 2026, and the film's simulation). Illustrative."} o={a(at, 0.3)} />
   </AbsoluteFill>;
 };

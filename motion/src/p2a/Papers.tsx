@@ -81,7 +81,7 @@ const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra
     <AbsoluteFill style={camStyle(cam, t)}>{pages.map((p, i) => <PageEl key={i} p={p} t={t} />)}
       {extra && <svg width={4000} height={3000} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{extra(t)}</svg>}</AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
-    {band && <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(10,9,8,0.96) 0px, rgba(10,9,8,0.96) 196px, rgba(10,9,8,0) 236px)', height: 240}} />}
+    {band && <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgb(10,9,8) 0px, rgb(10,9,8) 200px, rgba(10,9,8,0) 238px)', bottom: 'auto', height: 240}} />}
     {band && <Timeline t={t} />}
     {caps.map((c, i) => t >= c.t0 && t < c.t1 && <Caption key={i} top={band ? 150 : 40} t={c.s} o={Math.min(u01(t, c.t0, c.t0 + 0.4), 1 - u01(t, c.t1 - 0.3, c.t1))} shade={!band} />)}
   </AbsoluteFill>;

@@ -42,7 +42,7 @@ const MEALS = [[8.4, 'breakfast'], [13.3, 'lunch'], [19.6, 'dinner']] as [number
 // a year of nightly fasting glucose (mmol/L): steady, then a slow drift from month 2
 const YEAR = Array.from({length: 365}, (_, d) => 5.0 + 0.16 * Math.sin(d / 11) + 0.22 * (hash(d, 77) - 0.5) + (d > 55 ? Math.pow((d - 55) / 310, 1.35) * 1.45 : 0));
 
-const DX0 = 640, DX1 = 1830, RY0 = 150, RH = 86;
+const DX0 = 640, DX1 = 1830, RY0 = 150, RH = 80;                         // v07: rows 80 px apart, the last trace clears the subtitle band
 export const Wearables: React.FC<{at: number}> = () => {
   const s = useLive();                                              // live P3B seconds
   const on = fade(s, C_ON - 0.1, C_ON + 0.4);                       // "anyone who wants one can wear": the wearer switches sensing on
