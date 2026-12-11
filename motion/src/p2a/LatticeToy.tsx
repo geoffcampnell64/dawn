@@ -3,7 +3,7 @@
 //     narrows until its samples land on the short vector (the secret). Expert reading: SVP with a bad vs good basis + Gaussian
 //     sampling (the abstract: "samples discrete Gaussians, at widths down to O(sqrt m)"). Naive reading: dots, two long arrows,
 //     a glow shrinking onto one short arrow.
-// 'B' (still only): learning with errors: a public point sits near, not on, a lattice point; the secret is which one.
+// 'B' (Geoff's pick, 11 Dec; drawn at 0.85 and nudged left/up by PaperLattice so no label clips or enters the subtitle band; labels stacked under the lattice): learning with errors: a public point sits near, not on, a lattice point; the secret is which one.
 // 'C' (still only): the module form ML-KEM-768 really uses: b = A·s + e over polynomials (rank 3, 256 coefficients, q = 3329).
 import React, {useMemo} from 'react';
 import {F_MACHINE} from '../lib/theme';
@@ -63,11 +63,11 @@ export const LatticeToy: React.FC<{t: number; ox: number; oy: number; kind?: Toy
       <circle cx={tgt[0] - 17} cy={tgt[1] + 13} r={30} fill="none" stroke={INKS[2]} strokeWidth={2} />
       <rect x={tgt[0] - 7} y={tgt[1] - 7} width={14} height={14} fill={INKS[2]} />
       <line x1={tgt[0]} y1={tgt[1]} x2={tgt[0] - 17} y2={tgt[1] + 13} stroke={INKS[2]} strokeWidth={2} />
-      <Lbl x={tgt[0] + 26} y={tgt[1] - 14} o={1} c={INKS[2]} s="public: a point near the lattice" />
-      <Lbl x={tgt[0] + 26} y={tgt[1] + 12} o={1} c={INKS[2]} s="secret: which lattice point it hides near" />
-      <Lbl x={-R + 10} y={R + 44} o={1} c={MIST} s="learning with errors: the noise is small, the dimensions are hundreds" />
+      <Lbl x={-R + 10} y={R + 44} o={1} c={INKS[2]} s="public: a point near the lattice" />
+      <Lbl x={-R + 10} y={R + 72} o={1} c={INKS[2]} s="secret: which lattice point it hides near" />
+      <Lbl x={-R + 10} y={R + 100} o={1} c={MIST} s="learning with errors: real keys use hundreds of dimensions" />
     </g>}
-    <Lbl x={-R + 10} y={R + 76} o={smooth(u01(t, cue.note, cue.note + 0.5))} c={MIST} s="easy to see in 2 dimensions · encryption uses hundreds" />
+    <Lbl x={-R + 10} y={R + 76} o={kind === 'B' ? 0 : smooth(u01(t, cue.note, cue.note + 0.5))} c={MIST} s="easy to see in 2 dimensions · encryption uses hundreds" />
   </g>;
 };
 
