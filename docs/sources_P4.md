@@ -57,3 +57,18 @@ The "queued" titles are in `gen/broll/commons_queue_P4P5.txt` (shared with Part 
 | 004, 012, 017, 018, 019 | gas_campus, bess, transformer, sst_line, drone_stringing | Seedream 5.5 stills, no people (reality briefs in docs/reality_briefs_overnight.md) | generated, $0.15 total |
 Data: IEA Energy and AI (2025); Ember (2024 generation); OWID/IRENA/Nemet module prices; SolarPower Europe GMO capacity (2025 est.); IEA Grids report (2023); CEQ EIS timelines (2020); simulation medoid (data/wargame_medoid_quarterly.csv); JET 1997 (EUROfusion); Degrave et al. 2022.
 Commons downloads of real gas CCGT, transformer mega load, JET plasma, ITER aerials, die shot and cable ship stayed 429 all session (queue: scratchpad p4/q3.txt); swap them in for 004/017/028/031 when they arrive.
+
+## Review 6 (11 Dec, Geoff's P4 v05 notes, batch 3) · data and media
+| Shot | What | Source |
+|---|---|---|
+| 002b | chips a generation a year vs gas plants 5–7 years order-to-power | Nvidia data-centre roadmap (annual cadence, 2024–2028); 2025 utility and turbine-maker reports of 5–7-year waits (to re-confirm against one cited article before lock) |
+| 005 | CO₂ still in the air | IPCC AR5 impulse response, Joos et al. 2013 multi-model mean: 0.2173 + 0.2240e^(−t/394.4) + 0.2824e^(−t/36.54) + 0.2763e^(−t/4.304); emission shapes illustrative |
+| 007 | electricity from new plants, US ¢/kWh | Lazard LCOE v14 (2020) historical means 2009–2020 + v15 (2021): solar 35.9 → 3.6, gas CC 8.3 → 6.0, coal 11.1 → 10.8 (from memory of the published table: re-check against the PDF before lock); record 1.04¢/kWh, Al Shuaibah PV tender, Saudi Arabia, 2021 |
+| 008 | capacity at year end; 2025–26 estimates | IRENA; SolarPower Europe GMO 2025 (2.2 TW end-2024; ~2.85 TW end-2025 est.; 3 TW passed early 2026) |
+| 013 | robot run time per charge | maker specs (≈2–5 h a charge: Agility Digit, Apptronik Apollo, Figure) — the dial shows ~4 h today |
+| 015 | 80 M km vs Earth–Sun 149.6 M km | IEA Grids report (2023) |
+| 016 | terrain, routes | SRTM (AWS Terrain Tiles z8) → public/p4/sunzia_dem.png, sunzia_tex.jpg; 60 least-cost routes on slope cost (skimage route_through_array), src/p4/routes.json; tools/data/p4_r6_data.py |
+| 024 | disc budget | simulation (p4/sim.json, run 4316) |
+| 030 | Lawson triple product | Wurzel & Hsu 2022 (arXiv 2105.10954), Table 6 records; Q_sci contours recomputed with their Eq. for peaked profiles (ν_T=3, ν_n=0.2), Z_eff=1.5, Z̄=1.2, η_abs=0.9, Bosch–Hale D-T; src/p4/lawson.json |
+| 014 | sunlight map | Global Solar Atlas map recoloured to one warm ramp (hue read back to value), public/p4/sun_world_v2.png |
+| 006, 027 | media | Pixabay 156444; Commons Lithium paraffin.jpg (PD); tools/edit/p4_r6_media.py |

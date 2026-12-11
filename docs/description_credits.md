@@ -240,3 +240,10 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Long welded rails laid onto new sleepers, East European high-speed line (Part Five L115): supplied footage (F16, ETF track-laying film, source 114.3-117.0 s), source TBC
 - People at work in an open-plan office (cold open, L1 "thinking work"; once swapped in): Pixabay video 27091 by chuduyen215 | Pixabay Content License | https://pixabay.com/videos/id-27091/ (replaces the NASA Mission Control shot)
 - Part Five generated illustrations (modular units, mass driver, tug): withdrawn (placeholders until Midjourney V9 stills; credit those when they land)
+
+## Part Four, Review 6 (11 Dec, Geoff's P4 v05 notes, batch 3)
+- Solar panels against a moving sky (L95 "solar leads it") · Pixabay video 156444 by adege | Pixabay Content License | https://pixabay.com/videos/id-156444/ (replaces Pixabay 5858)
+- Lithium pieces in paraffin oil (L101 "and lithium") · Wikimedia Commons, File:Lithium paraffin.jpg, by Tomihahndorf, public domain (replaces the Atacama ponds)
+- Terrain of New Mexico and Arizona (L97 survey) · SRTM via AWS Terrain Tiles (open data)
+- Data on screen: Wurzel & Hsu, Physics of Plasmas 29, 062103 (2022) (fusion records and Q contours); Lazard LCOE v14/v15 (electricity prices); IPCC carbon-cycle impulse response, Joos et al. 2013; IRENA and SolarPower Europe (solar capacity); Ember (2025 electricity); Our World in Data / IRENA / Nemet (module prices)
+- No longer used in P4: Terabase rover photo (009), WAPA helicopter photo (019), Pixabay 47217 electronics (018), Atacama ponds (027): those shots are placeholders or replaced
