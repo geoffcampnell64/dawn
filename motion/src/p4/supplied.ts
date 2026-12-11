@@ -1,0 +1,17 @@
+// Geoff's supplied footage (11 Dec, assets/broll/incoming_geoff_11dec; fair use per Geoff). One constant per clip: to swap a clip,
+// rebuild its file with tools/edit/supplied_11dec_media.py and change the constant here. `caption` is the on-screen source line
+// (what the picture is); the credit goes in the description only (docs/description_credits.md, "supplied footage").
+export type Supplied = {src: string; from: number; rate: number; caption: string};
+
+// FC06, P4-028, L101 "holding a plasma many times hotter than the Sun's core": plasma inside a tokamak (F12). Geoff: real, not an
+// animation, so no "visualisation" tag; ITER has not run plasma yet, so the caption does not name ITER.
+export const F12_PLASMA: Supplied = {src: 'p4/sup_plasma.mp4', from: 0, rate: 1, caption: 'Plasma in a tokamak'};
+
+// FC07, P4-030a, L101 "In the early twenty thirties an experimental reactor": the National Ignition Facility's target bay (F13),
+// today's experiment, before the gain chart (magnetic confinement) builds on "releases more than ten times".
+export const F13_NIF: Supplied = {src: 'p4/sup_nif.mp4', from: 0.15, rate: 1, caption: 'National Ignition Facility target bay, Livermore, California'};
+
+// FC08, P4-031, L101 "By twenty forty the first fusion power plants are under construction": ITER, a vacuum-vessel sector lowered
+// into the tokamak pit (F11, time-lapse, sped up 2.35x in the media pass).
+export const F11_ITER_PIT: Supplied = {src: 'p4/sup_iter_pit.mp4', from: 0, rate: 1,
+  caption: 'ITER, Saint-Paul-lès-Durance, France: a vacuum-vessel sector lowered into the tokamak pit · time-lapse'};

@@ -6,7 +6,7 @@ import {Common, Drift, Lab139, Leverage, Question, Treaty, Zones} from './Code';
 import {Languages} from './Languages';
 import {Co2, Distance, GapCloses, Probe, RingEarth} from './Space';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
-import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Flame, Gas, Grid, Lusee, Ring, School, Site, Units, Utah, Wasp, Whale} from './Footage';
+import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Flame, Gas, Grid, LcrtDeploy, LcrtDish, Ring, School, Site, Units, Utah, Wasp, Whale} from './Footage';
 import {FPS} from './kit';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
@@ -36,8 +36,9 @@ export const SHOTS: Shot[] = [
   {id: 'P7-012 school', a: 104.95, b: 113.05, C: at(104.95, School)},
   {id: 'P7-013/014 languages', a: 113.05, b: 125.15, C: at(113.05, Languages)},
   {id: 'P7-015 whale', a: 125.15, b: 134.85, C: at(125.15, Whale)},
-  {id: 'P7-016a far side', a: 134.85, b: 138.65, C: at(134.85, EpicMoon)},
-  {id: 'P7-016b antenna', a: 138.65, b: 143.25, C: at(138.65, Lusee)},
+  {id: 'P7-016a far side', a: 134.85, b: 136.55, C: at(134.85, EpicMoon)},          // "On the far side of the Moon,"
+  {id: 'P7-016b LCRT deploys', a: 136.55, b: 138.8, C: at(136.55, LcrtDeploy)},     // "shielded from Earth's radio noise," (concept)
+  {id: 'P7-016c LCRT dish', a: 138.8, b: 143.25, C: at(138.8, LcrtDish)},           // "a telescope is set to listen ..." (concept)
   {id: 'P7-017a Dextre', a: 143.25, b: 146.55, C: at(143.25, Dextre)},
   {id: 'P7-017b WASP-39b', a: 146.55, b: 151.05, C: at(146.55, Wasp)},
   {id: 'P7-019a Einstein ring', a: 151.05, b: 154.65, C: at(151.05, Ring)},

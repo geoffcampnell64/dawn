@@ -9,6 +9,7 @@ import {Reversible} from './Compute';
 import {Chip, CUE as CHIP, Times} from './Chip';
 import {SunPeople} from './SunPeople';
 import {Hot, Steer} from './Fusion';
+import {F11_ITER_PIT, F13_NIF} from './supplied';
 import {Bet, Capacity, Fits, Gain, Grid80, Price, WhKg} from './Charts';
 
 const last = lines.lines[lines.lines.length - 1];
@@ -82,14 +83,20 @@ export const SHOTS: Shot[] = [
   {id: '027', at: 234.11, end: 238.51, el: () => <><Push img="p4/atacama.jpg" k0={1.02} k1={1.1} />
     <Label at={234.41} t="lithium evaporation ponds, Salar de Atacama, Chile" until={238.41} />
     <Source t="NASA/JPL ASTER image PIA23420 (2019), public domain" /></>},
-  // "The hard parts are holding a plasma many times hotter than the Sun's core and building walls that survive it."
+  // "The hard parts are holding a plasma many times hotter than the Sun's core and building walls that survive it." (F12 plasma, supplied)
   {id: '028', at: 238.51, end: 245.01, el: () => <Hot />},
   // "AI already steers plasma in experimental reactors, and ... designs the magnets, the materials and the control systems."
   {id: '029', at: 245.01, end: 254.71, el: () => <Steer />},
   // L101 "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics."
-  {id: '030', at: 254.71, end: 262.51, el: () => <Gain />},
-  // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail)
-  {id: '031', at: 262.51, end: P4_END, el: () => <><Clip src="p4/lines_gold.mp4" push={0.05} />
+  // F13 (Geoff, supplied): today's experiment, the National Ignition Facility's target bay, under "...an experimental reactor"
+  {id: '030a', at: 254.71, end: 257.40, el: () => <><Clip src={F13_NIF.src} from={F13_NIF.from} rate={F13_NIF.rate} push={0.04} />
+    <Label at={254.91} t="fusion experiments today" sub="laser fusion at the National Ignition Facility" until={257.35} />
+    <Source t={F13_NIF.caption} /></>},
+  // "...releases more than ten times the power used to heat its plasma, which settles the physics." (gain chart from "releases")
+  {id: '030', at: 257.40, end: 262.51, el: () => <Gain />},
+  // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail;
+  // F11 ITER sector into the pit, supplied: the stock pylon is gone)
+  {id: '031', at: 262.51, end: P4_END, el: () => <><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={F11_ITER_PIT.rate} push={0.04} origin="40% 50%" />
     <Label at={262.81} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s · forecast" until={270.11} />
-    <Source t="Transmission tower at sunset · Pixabay video 53364 (Close-UpStock)" /></>},
+    <Source t={F11_ITER_PIT.caption} /></>},
 ];

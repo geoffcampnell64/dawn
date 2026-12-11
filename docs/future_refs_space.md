@@ -479,3 +479,11 @@ Chang'e-4 panorama · Yutu-2 leaving Chang'e-4 · Arecibo/FAST photos for the di
 | V | FC26 docking video, after Geoff's yes on the FC26 still | 1 | $0.15 | $0.25 |
 | Opt | FC35 other option, FC38 sailcraft | 2 | $0.06 | $0.18 |
 Before each batch, show Geoff each still prompt, the exact words with timings (above) and the cost. Free actions first: fetch the Commons queue (`tools/source/commons_fetch.sh refs/future/commons_queue_space.txt`), and decide on the NASA renders for FC23/FC24 and the CC BY Chang'e-4 frames for FC35.
+
+## FC27 addendum: NASA OTPS, "Exploring the Use of a Ground-Based Laser System to Deorbit Small Orbital Debris" (Colvin & Locke, May 2024; supplied by Geoff)
+- Risk: ~20,000 tracked debris pieces; up to 100 million untracked; 1–10 cm debris ~20× more likely to strike the ISS than tracked debris.
+- OTPS cost-benefit studies (2023, 2024): the two most cost-effective remediation methods use ground- or space-based lasers; laser remediation "may be among the most valuable of all actions considered".
+- Reference concept: detect → acquire → hand over → a ground laser (~16 kJ, 10 ns pulses, 3–5 m aperture, sited a few km above sea level) ablates a surface so the debris' orbit drops (from 425 km) and it re-enters sooner; 90% risk reduction with a 5 m aperture.
+- Experts: technically feasible; demonstrations possible with existing laser/beam-director tech; gaps: realistic test data, find/fix/handover of cm debris, system modelling.
+- Real imagery (NASA, public domain): Goddard's Laser Ranging Facility directing a laser at the Lunar Reconnaissance Orbiter (green beam into the night sky); AFRL Starfire Optical Range telescope (check terms); NIF photo is CC BY-NC-SA (not usable).
+- Visual idea for "robots clear away decades of debris": two methods in one beat: a robot servicer grabbing a derelict rocket stage (ADRAS-J real photo) for big objects, and a ground laser beam nudging the small ones down to burn up.

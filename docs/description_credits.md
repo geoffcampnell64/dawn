@@ -158,5 +158,10 @@ Supplied footage (Geoff, 11 Dec; fair use per Geoff):
 - Mosquito factory: pupae with an adult emerging (F09a), Part Three L75 · supplied footage, source TBC
 - Mosquito factory: cage of mosquitoes (F09b), Part Three L75 · supplied footage, source TBC
 - Mosquito release tube in a street (F09c), Part Three L75 · supplied footage, source TBC
+- Plasma in a tokamak (F12), Part Four L101 · supplied footage, source TBC
+- National Ignition Facility target bay (F13), Part Four L101 · supplied footage, source TBC
+- ITER: vacuum-vessel sector lowered into the tokamak pit, time-lapse (F11), Part Four L101 · supplied footage, source TBC
+- Ship's bow block lowered into a building dock (F17, one shot of a shipbuilding compilation), Part Five L115 · supplied footage, source TBC
+- Stainless fermentation tanks in a brewery (F18), Part Five L117 · supplied footage, source TBC
 
 CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here with author, title and licence; see assets/broll/CREDITS.txt for the full list.

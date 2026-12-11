@@ -158,6 +158,7 @@ motion/public/p7/whale.jpg | Gabriel Barathieu, 'Mother and baby sperm whale' (M
 motion/public/p7/lineman.jpg | WAPA (Western Area Power Administration) lineman in a bucket, Puerto Rico 2017, DOE Flickr 37495815834 via energy.gov (file assets/broll/P4/019/energygov_37495815834_0e8cd196be_b_1.jpg, 1024 px) | US government work, public domain | https://www.energy.gov
 motion/public/p7/dextre.jpg | NASA ISS iss073e0695937, Canadarm2 with Dextre above Cambodia (1 Sep 2025) | public domain | https://images.nasa.gov/details/iss073e0695937
 motion/public/p7/epic_moon.jpg, epic_earth.jpg | NASA/NOAA DSCOVR EPIC (16 Jul 2015 Moon transit; 6 Jul 2015 Africa and Europe) | public domain | https://images.nasa.gov
+motion/public/p7/lcrt_deploy.mp4, lcrt_dish.mp4 | NASA/JPL-Caltech, "Lunar Crater Radio Telescope (LCRT) on the Far Side of the Moon - Deployment Video" (CGI concept animation; F21, supplied by Geoff 11 Dec) | fair use (Geoff); on-screen credit "Concept animation: NASA/JPL-Caltech" | NASA/JPL
 motion/public/p7/wasp.mp4 | NASA SVS 14947, Webb WASP-39b spectrum animation (NASA, ESA, CSA, STScI) | public domain | https://svs.gsfc.nasa.gov/14947
 motion/public/p7/ring.mp4 | NASA SVS 13924, Einstein ring GAL-CLUS-022058s (NASA/ESA Hubble) | public domain | https://svs.gsfc.nasa.gov/13924
 motion/public/p7/er2.mp4 | NASA Armstrong AFRC2023-13906 ER-2 IMPACTS B-roll (file assets/broll/P6/013) | public domain | https://images.nasa.gov

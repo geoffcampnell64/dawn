@@ -114,26 +114,42 @@ export const Whale: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ---------- P7-016a "On the far side of the Moon, shielded from Earth's radio noise": the real far side crossing the Earth (DSCOVR EPIC) ----------
+// ---------- P7-016a "On the far side of the Moon,": the real far side crossing the Earth (DSCOVR EPIC) ----------
 export const EpicMoon: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const far = cue('L143', 'far'), shield = cue('L143', 'shielded');
+  const far = cue('L143', 'far');
   const u = easeInOut(u01(t, at, at + 5));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <Img src={staticFile('p7/epic_moon.jpg')} style={{position: 'absolute', width: 1440, height: 1440, left: 960 - 720 + lerp(40, -20, u), top: 540 - 720 + lerp(10, -10, u), transform: `scale(${lerp(0.9, 1.0, u)})`}} />
     <Lab x={110} y={80} t="the Moon's far side" size={36} o={fade(t, far, far + 0.4)} shadow />
-    <Lab x={110} y={134} t="always turned away from Earth's radio noise" size={24} mono c="#C9C2B6" o={fade(t, shield, shield + 0.4)} shadow />
     <Caption t="The far side of the Moon crossing the Earth, NASA/NOAA DSCOVR EPIC, 16 July 2015 (public domain)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 
-// ---------- P7-016b "a telescope is set to listen for the era before the first stars formed": a LuSEE-Night-type antenna (generated) ----------
-export const Lusee: React.FC<{at: number}> = ({at}) => {
+// ---------- P7-016b/c "shielded from Earth's radio noise, a telescope is set to listen for the era before the first stars formed" ----------
+// NASA/JPL's Lunar Crater Radio Telescope deployment animation (CGI concept, Geoff's F21, 11 Dec; fair use, agency credit on screen).
+// 016b = its wide crater shot as the lander's wires fan out across the crater (source 24.5-42.0 s at 7x); 016c = the finished
+// wire-mesh dish spanning the crater (source 56.85-61.55 s, 1x), cut on "telescope". Same camera both shots: before/after.
+// Files: motion/public/p7/lcrt_deploy.mp4, lcrt_dish.mp4 (fps=24, the P6 true-black grade; commands in docs/sources_P7.md).
+// The "CONCEPT" tag holds in the same place across the cut, so the telescope never reads as built.
+const LCRT_CREDIT = 'Concept animation: NASA/JPL-Caltech · Lunar Crater Radio Telescope (LCRT), a NASA Innovative Advanced Concepts study; not yet built';
+const Concept: React.FC<{o: number}> = ({o}) => <Lab x={110} y={80} t="CONCEPT · Lunar Crater Radio Telescope (NASA/JPL)" size={24} mono c="#E8DCCB" o={o} shadow />;
+export const LcrtDeploy: React.FC<{at: number}> = ({at}) => {
+  const t = useT(at);
+  const shield = cue('L143', 'shielded');
+  return <AbsoluteFill><Clip src="p7/lcrt_deploy.mp4" push={0.03} origin="50% 58%" /><Shade />
+    <Concept o={fade(t, at + 0.1, at + 0.5)} />
+    <Label t="shielded from Earth's radio noise" size={34} o={fade(t, shield, shield + 0.4)} />
+    <Caption t={LCRT_CREDIT} o={fade(t, at + 0.2, at + 0.6)} />
+  </AbsoluteFill>;
+};
+export const LcrtDish: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const listen = cue('L143', 'listen'), era = cue('L143', 'era');
-  return <AbsoluteFill><Still25 src="p7/lusee.jpg" push={0.07} drift={[0.03, 0.004]} /><Shade />
+  return <AbsoluteFill><Clip src="p7/lcrt_dish.mp4" push={0.05} origin="50% 52%" /><Shade />
+    <Concept o={1} />
     <Label t="set to listen for the era before the first stars" size={34} o={fade(t, listen - 0.4, era)} />
-    <Caption t="Illustration (generated image of hardware, no people) after NASA/DOE's LuSEE-Night, planned for the far side on Firefly's Blue Ghost Mission 2" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t={LCRT_CREDIT} />
   </AbsoluteFill>;
 };
 

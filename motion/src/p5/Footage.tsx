@@ -6,6 +6,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Caption, Clip, Floor, Label, Still25, cue, fade, useT} from './kit';
+import {F17_HULL, F18_TANKS} from './supplied';
 
 type P = {at: number};
 const F: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{background: '#000'}}>{children}</AbsoluteFill>;
@@ -91,10 +92,10 @@ export const Rail: React.FC<P> = ({at}) => { const s = useT(at);
     <Label t="high-speed rail" sub="thousands of kilometres a year, laid by robots (in this version)" o={fade(s, at + 0.3, at + 0.8)} />
     <Caption t="A train crossing farmland, aerial (Pixabay)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
 export const Shipyard: React.FC<P> = ({at}) => { const s = useT(at), tN = cue('L115', 'nuclear');
-  return <F><Clip src="p5/shipyard.mp4" push={0.04} /><Floor />
+  return <F><Clip src={F17_HULL.src} from={F17_HULL.from} rate={F17_HULL.rate} push={0.04} origin="55% 55%" /><Floor />
     <Label t="robotic shipyards" o={fade(s, at + 0.2, at + 0.6) * (1 - fade(s, tN - 0.6, tN - 0.2))} />
-    <Label t="cargo ships on small reactors" o={fade(s, tN - 0.2, tN + 0.3)} />
-    <Caption t="Harland & Wolff's gantry cranes, Belfast (Pixabay)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+    <Label t="cargo ships on small reactors" sub="in this version" o={fade(s, tN - 0.2, tN + 0.3)} />
+    <Caption t={F17_HULL.caption} o={fade(s, at + 0.3, at + 0.9)} /></F>; };
 export const Scrap: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/scrap.mp4" push={0.04} /><Floor />
     <Label t="stripped down to their materials, by machines" o={fade(s, at + 0.5, at + 1.0)} />
@@ -106,10 +107,10 @@ export const Lab: React.FC<P> = ({at}) => { const s = useT(at), tM = cue('L117',
     <Label t="precision fermentation" sub="microbes make specific proteins and fats" o={fade(s, tM - 0.4, tM + 0.1)} />
     <Caption t="A microbiology laboratory (Pixabay)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
 export const Tanks: React.FC<P> = ({at}) => { const s = useT(at), tD = cue('L117', 'dairy');
-  return <F><Still25 img="p5/tanks.jpg" push={0.07} drift={[0.022, 0.004]} /><Floor />
+  return <F><Clip src={F18_TANKS.src} from={F18_TANKS.from} rate={F18_TANKS.rate} push={0.06} origin="45% 40%" /><Floor />
     <Label t="tanks like the ones that brew beer" o={fade(s, at + 0.2, at + 0.6) * (1 - fade(s, tD - 0.5, tD - 0.1))} />
     <Label t="dairy proteins, egg whites, fats" sub="no animal involved" o={fade(s, tD - 0.1, tD + 0.3)} />
-    <Caption t="Stainless fermentation tanks in a brewery (Pixabay, Mrdidg)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+    <Caption t={F18_TANKS.caption} o={fade(s, at + 0.3, at + 0.9)} /></F>; };
 export const Petri: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/petri.mp4" push={0.04} /><Floor />
     <Label t="meat grown from animal cells" sub="at the price of farmed meat, late 2030s (in this version)" o={fade(s, at + 0.2, at + 0.6)} />

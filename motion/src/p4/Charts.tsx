@@ -252,7 +252,8 @@ export const Fits: React.FC = () => {
 // ---------------- 027 (L101) fusion gain: JET's 1997 record, breakeven, and the simulation's >10 in the early 2030s ----------------
 export const Gain: React.FC = () => {
   const s = useT(), P = {l: 520, r: W - 520, t: 240, b: 860}, Y1 = 12, yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const a = snap((s - 255.11) / 0.8), q1 = fade(s, 256.31, 256.81), b = snap((s - 258.11) / 1.2), held = fade(s, 261.01, 261.51);
+  // opens on "releases" after the NIF clip (P4-030a, shots.tsx); the >10 bar still lands on "ten" (258.11) as before
+  const a = snap((s - 257.42) / 0.6), q1 = fade(s, 257.75, 258.05), b = snap((s - 258.11) / 1.2), held = fade(s, 261.01, 261.51);
   const bw = 200, xa = P.l + 90, xb = P.r - 90 - bw;
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />

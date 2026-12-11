@@ -1,7 +1,6 @@
 // P4 fusion shots, in code.
 //  Hot (L101 "The hard parts are holding a plasma many times hotter than the Sun's core and building walls that survive it."):
-//    linear temperature bars: the Sun's core (~15 million °C) and a tokamak plasma (~150 million °C); the wall's melting point
-//    (tungsten, 3,422 °C) is a hairline at this scale.
+//    Geoff's plasma footage (F12) with a minimal linear comparison: a tokamak plasma (~150 million °C) vs the Sun's core (~15 million °C).
 //  Steer (L101 "AI already steers plasma in experimental reactors, and ... designs the magnets, the materials and the control
 //    systems."): the TCV tokamak's cross-section redrawn: a controller (the minds' inks, alive) sets 19 coil currents and the
 //    plasma takes the shapes DeepMind and EPFL held with one learned controller (Degrave et al., Nature 2022): conventional,
@@ -10,32 +9,28 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {INKS} from '../abstract/Neural';
-import {H, STEEL, STEEL_D, W, fade, hash, lerp, smooth, snap, useT} from './kit';
+import {Clip, H, STEEL, STEEL_D, Source, W, cue, fade, hash, lerp, smooth, snap, useT} from './kit';
+import {F12_PLASMA} from './supplied';
 
 const Src: React.FC<{t: string}> = ({t}) => <Tag x={110} y={H - 40} t={t} size={18} c={K.mist} mono />;
 
 export const Hot: React.FC = () => {
-  const s = useT(), P = {l: 560, r: W - 560, t: 250, b: 860}, Y1 = 160, yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const a = snap((s - 239.91) / 0.8), b = snap((s - 240.51) / 1.4), wall = fade(s, 242.91, 243.41);
-  const bw = 220, xa = P.l + 60, xb = P.r - 60 - bw;
-  return <AbsoluteFill style={{background: '#000'}}><Svg>
-    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
-    {[0, 50, 100, 150].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke="rgba(255,255,255,0.06)" />
-      <Tag x={P.l - 16} y={yp(v) + 7} t={`${v}M °C`} size={20} c={K.mist} anchor="end" mono /></g>)}
-    <rect x={xa} y={yp(15 * a)} width={bw} height={P.b - yp(15 * a)} fill={STEEL_D} />
-    <Tag x={xa + bw / 2} y={P.b + 40} t="the Sun's core" size={28} anchor="middle" />
-    <Tag x={xa + bw / 2} y={yp(15) - 20} t={a > 0.9 ? '~15 million °C' : ''} size={26} anchor="middle" mono />
-    <rect x={xb} y={yp(150 * b)} width={bw} height={P.b - yp(150 * b)} fill={STEEL} />
-    <Tag x={xb + bw / 2} y={P.b + 40} t="plasma in a tokamak" size={28} anchor="middle" c={b > 0 ? K.white : 'transparent'} />
-    <Tag x={xb + bw / 2} y={yp(150) - 20} t={b > 0.9 ? '~150 million °C' : ''} size={26} anchor="middle" mono />
-    <g opacity={wall}>
-      <line x1={P.l - 30} x2={P.r + 30} y1={P.b - 1} y2={P.b - 1} stroke={K.white} strokeWidth={2} />
-      <Tag x={P.r + 40} y={P.b - 30} t="the wall: tungsten melts" size={24} />
-      <Tag x={P.r + 40} y={P.b - 2} t="at 3,422 °C, a hairline here" size={24} />
-    </g>
-  </Svg>
-    <Title t="How hot" sub="temperature, million °C · linear" />
-    <Svg><Src t="Sun's core ≈ 15 million °C (NASA) · tokamak plasmas ≈ 150 million °C (ITER Organization) · tungsten melting point 3,422 °C" /></Svg>
+  // the plasma itself (Geoff's F12, src/p4/supplied.ts), with the temperature comparison kept minimal: two thin bars on one linear
+  // scale, bottom-left, landing on "many times hotter" and "the Sun's core"
+  const s = useT(), tP = cue('L101', 'many'), tS = cue('L101', "Sun's");
+  const p = snap((s - tP) / 0.9), q = snap((s - tS) / 0.6), o = fade(s, tP - 0.2, tP + 0.3);
+  const L = 600, x0 = 64, y0 = H - 210, px = (v: number) => (v / 150) * L;
+  return <AbsoluteFill style={{background: '#000'}}>
+    <Clip src={F12_PLASMA.src} from={F12_PLASMA.from} rate={F12_PLASMA.rate} push={0.05} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.62) 100%)', opacity: o}} />
+    <Svg><g opacity={o}>
+      <rect x={x0} y={y0} width={px(150 * p)} height={14} fill={STEEL} />
+      <Tag x={x0} y={y0 - 14} t={p > 0.85 ? 'plasma in a tokamak  ~150 million °C' : ''} size={24} mono />
+      <rect x={x0} y={y0 + 62} width={px(15 * q)} height={14} fill={STEEL_D} />
+      <Tag x={x0} y={y0 + 48} t={q > 0.85 ? "the Sun's core  ~15 million °C" : ''} size={24} mono />
+      <Tag x={x0 + L} y={y0 + 76} t="linear" size={16} c={K.mist} anchor="end" mono />
+    </g></Svg>
+    <Source t={`${F12_PLASMA.caption} · Sun's core ≈ 15 million °C (NASA) · tokamak plasmas ≈ 150 million °C (ITER Organization)`} />
   </AbsoluteFill>;
 };
 
