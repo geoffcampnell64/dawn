@@ -129,7 +129,7 @@ export const EpicMoon: React.FC<{at: number}> = ({at}) => {
 // ---------- P7-016b/c "shielded from Earth's radio noise, a telescope is set to listen for the era before the first stars formed" ----------
 // NASA/JPL's Lunar Crater Radio Telescope deployment animation (CGI concept, Geoff's F21, 11 Dec; fair use, agency credit on screen).
 // 016b = its wide crater shot as the lander's wires fan out across the crater (source 24.5-42.0 s at 7x); 016c = the finished
-// wire-mesh dish spanning the crater (source 56.85-61.55 s, 1x), cut on "telescope". Same camera both shots: before/after.
+// wire-mesh dish spanning the crater (source 56.85-61.10 s slowed 6%, before its fade), cut on "telescope". Same camera both shots: before/after.
 // Files: motion/public/p7/lcrt_deploy.mp4, lcrt_dish.mp4 (fps=24, the P6 true-black grade; commands in docs/sources_P7.md).
 // The "CONCEPT" tag holds in the same place across the cut, so the telescope never reads as built.
 const LCRT_CREDIT = 'Concept animation: NASA/JPL-Caltech · Lunar Crater Radio Telescope (LCRT), a NASA Innovative Advanced Concepts study; not yet built';
