@@ -62,3 +62,5 @@ motion/public/open/*.mp4
 /assets/broll/search_11dec/**/*.jpeg
 /assets/broll/search_11dec/**/*.png
 /review/r5/media/
+/review/options/**/*.mp4
+/review/watch/
