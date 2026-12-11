@@ -19,10 +19,11 @@ export const Gas: React.FC<{at: number}> = ({at}) => {
 };
 
 // ---------- P7-005a "A modular chemical plant makes the wrong thing": a real stainless process skid (Pixabay 2147446), its own
-// picture (was P5-018's units still: audit R10, no image used twice) ----------
+// picture (was P5-018's units still: audit R10, no image used twice). Batch 4: a slow constant drift (3% over the shot, sideways
+// 40 px), no punch-in, and ~1 s longer (cut borrowed from the gas plant and the ER-2) ----------
 export const Units: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  return <AbsoluteFill><Push src="p7/skid.jpg" k0={1.04} k1={1.12} origin="45% 45%" /><Shade />
+  return <AbsoluteFill><Push src="p7/skid.jpg" k0={1.05} k1={1.08} origin="45% 45%" dx={-40} linear /><Shade />
     <Label t="a modular chemical plant makes the wrong thing" size={34} o={fade(t, at + 0.1, at + 0.5)} />
     <Caption t="A process skid: pipework, flowmeters and pumps on one frame (Pixabay 2147446, Bru-nO)" o={fade(t, at + 0.2, at + 0.6)} />
   </AbsoluteFill>;
@@ -37,21 +38,7 @@ export const Er2: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ---------- P7-006a "a record of what nearly everyone has said and where they go ... a digital dictatorship" ----------
-// The real NSA Utah Data Center (EFF airship photograph, CC0), 2.5D; a slow band of light passes over the halls (code), as a reader would.
-export const Utah: React.FC<{at: number}> = ({at}) => {
-  const t = useT(at);
-  const rec = cue('L135', 'record'), gov = cue('L135', 'government'), dict = cue('L135', 'dictatorship');
-  const sweep = u01(t, rec, dict + 0.6);
-  return <AbsoluteFill><Still25 src="p7/utah.jpg" push={0.12} drift={[0.02, 0.006]} aspect={1.5} />
-    {/* the light sweep: a narrow lift that crosses the data halls left to right (a scan; nothing glows) */}
-    <AbsoluteFill style={{background: `linear-gradient(100deg, rgba(0,0,0,0) ${lerp(-20, 110, sweep) - 7}%, rgba(255,240,220,0.13) ${lerp(-20, 110, sweep)}%, rgba(0,0,0,0) ${lerp(-20, 110, sweep) + 7}%)`, mixBlendMode: 'screen'}} />
-    <Shade />
-    <Label t="a record of what nearly everyone says, and where they go" size={34} o={fade(t, rec, rec + 0.6) * (1 - fade(t, gov - 0.4, gov))} />
-    <Label t="seized by a government: a digital dictatorship" size={34} o={fade(t, gov, gov + 0.6)} />
-    <Caption t="NSA Utah Data Center, Bluffdale, Utah (EFF photograph, 2014, CC0)" o={fade(t, at + 0.2, at + 0.7)} />
-  </AbsoluteFill>;
-};
+// P7-006a (record, control room): ./Watch.tsx (batch 4: the Utah data-centre still retired).
 
 // ---------- P7-007 "Ordinary people have leverage ... the economy still runs on their work": a crowded produce market from a rooftop,
 // hundreds at work (Pixabay 42932, MingMedia; replaces the LadislavBur site clip, same shoot as C10 · audit S1) ----------
@@ -130,28 +117,20 @@ export const EpicMoon: React.FC<{at: number}> = ({at}) => {
 
 // ---------- P7-016b/c "shielded from Earth's radio noise, a telescope is set to listen for the era before the first stars formed" ----------
 // NASA/JPL's Lunar Crater Radio Telescope deployment animation (CGI concept, Geoff's F21, 11 Dec; fair use, agency credit on screen).
-// 016b = its wide crater shot as the lander's wires fan out across the crater (source 24.5-42.0 s at 7x); 016c = the finished
-// wire-mesh dish spanning the crater (source 56.85-61.10 s slowed 6%, before its fade), cut on "telescope". Same camera both shots: before/after.
-// Files: motion/public/p7/lcrt_deploy.mp4, lcrt_dish.mp4 (fps=24, the P6 true-black grade; commands in docs/sources_P7.md).
-// The "CONCEPT" tag holds in the same place across the cut, so the telescope never reads as built.
+// Batch 4 (Geoff): at its own speed (was 7x) and clear of the later wide shot with the satellite overhead: ONE continuous take of the
+// wide crater, F21 41.3-47.7 s (motion/public/p7/lcrt_take.mp4, fps=24, the P6 true-black grade; docs/sources_P7.md): the wires
+// fan out across the crater under "shielded from Earth's radio noise", and the wire-mesh dish rises out of the crater under
+// "listen for the era before the first stars" (~F21 45.5 s). The "CONCEPT" tag holds throughout, so the telescope never reads as built.
 const LCRT_CREDIT = 'Concept animation: NASA/JPL-Caltech · Lunar Crater Radio Telescope (LCRT), a NASA Innovative Advanced Concepts study; not yet built';
-const Concept: React.FC<{o: number}> = ({o}) => <Lab x={110} y={80} t="CONCEPT · Lunar Crater Radio Telescope (NASA/JPL)" size={24} mono c="#E8DCCB" o={o} shadow />;
-export const LcrtDeploy: React.FC<{at: number}> = ({at}) => {
+const Concept: React.FC<{o: number}> = ({o}) => <Lab x={110} y={124} t="CONCEPT · Lunar Crater Radio Telescope (NASA/JPL)" size={24} mono c="#E8DCCB" o={o} shadow />;
+export const Lcrt: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const shield = cue('L143', 'shielded');
-  return <AbsoluteFill><Clip src="p7/lcrt_deploy.mp4" push={0.03} origin="50% 58%" /><Shade />
+  const shield = cue('L143', 'shielded'), listen = cue('L143', 'listen'), era = cue('L143', 'era');
+  return <AbsoluteFill><Clip src="p7/lcrt_take.mp4" push={0.04} origin="50% 56%" /><Shade />
     <Concept o={fade(t, at + 0.1, at + 0.5)} />
-    <Label t="shielded from Earth's radio noise" size={34} o={fade(t, shield, shield + 0.4)} />
+    <Label t="shielded from Earth's radio noise" size={34} o={fade(t, shield, shield + 0.4) * (1 - fade(t, listen - 0.6, listen - 0.2))} />
+    <Label t="set to listen for the era before the first stars" size={34} o={fade(t, listen - 0.2, era)} />
     <Caption t={LCRT_CREDIT} o={fade(t, at + 0.2, at + 0.6)} />
-  </AbsoluteFill>;
-};
-export const LcrtDish: React.FC<{at: number}> = ({at}) => {
-  const t = useT(at);
-  const listen = cue('L143', 'listen'), era = cue('L143', 'era');
-  return <AbsoluteFill><Clip src="p7/lcrt_dish.mp4" push={0.05} origin="50% 52%" /><Shade />
-    <Concept o={1} />
-    <Label t="set to listen for the era before the first stars" size={34} o={fade(t, listen - 0.4, era)} />
-    <Caption t={LCRT_CREDIT} />
   </AbsoluteFill>;
 };
 

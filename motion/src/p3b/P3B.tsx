@@ -5,7 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
 import {L} from '../p3a/timing';
-import {LIVE_END, liveStart, toNew, toOld, w} from './time';
+import {LIVE_END, liveStart, toNew, toOld, w, wl} from './time';
 import {Clip, Says, ShotStart, SimTag, Source, Still25} from './kit';
 import {Ageing, Averted, LifeExp, Mice} from './Charts';
 import {Antibiotics, Flu, Tb} from './TbFlu';
@@ -27,7 +27,10 @@ export const P3B_FRAMES = Math.round(P3B_SECONDS * FPS);
 
 type Shot = {at: number; end: number; el: (at: number) => React.ReactNode};
 const L81_CUT = w('L81', 'pressure', 1, true) + 0.45;                // heart/stroke -> medicines, read from the live L81 words
-const TELE_AT = w('L77', 'By') - 0.25, NIGHT_AT = w('L77', 'at') - 0.15;  // telehealth from just before "By 2030" to "... there | at three"
+const TELE_AT = w('L77', 'By') - 0.25, NIGHT_AT = w('L77', 'at') - 0.15;
+// v07 (Geoff 11 Dec: wearables slower, hold the payoff longer): the wearables shot borrows ~1.9 s from the outbreak map, cutting just before
+// "sewage" (the map's sensor sites now land on "sewage" and "airport", Outbreak.tsx)
+const WEAR_END = toOld(wl('L77', 'sewage') - 0.25);  // telehealth from just before "By 2030" to "... there | at three"
 const L83_AT = toOld(liveStart('L83') - 0.1);                         // the gallery opens on L83 "Expert forecasts" (11 Dec re-take)
 const SHOTS: Shot[] = [
   // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ... a vaccine ... ninety percent"
@@ -64,9 +67,9 @@ const SHOTS: Shot[] = [
   // "They're also there at three in the morning, in any language, when a child's fever won't come down."
   {at: NIGHT_AT, end: 87.9, el: (at) => <><Night at={at} /><SimTag at={NIGHT_AT} /></>},
   // "By the mid-2030s, anyone who wants one can wear a small sensor that tracks their health continuously and flags trouble ..." (N40)
-  {at: 87.9, end: 96.42, el: (at) => <><Wearables at={at} /><SimTag at={87.9} /></>},
+  {at: 87.9, end: WEAR_END, el: (at) => <><Wearables at={at} /><SimTag at={87.9} /></>},
   // "Sensors that read the genetic material in sewage and airport air around the world spot a never-before-seen virus or bacterium within a week"
-  {at: 96.42, end: 101.0, el: (at) => <><Outbreak at={at} /><SimTag at={96.42} /></>},
+  {at: WEAR_END, end: 101.0, el: (at) => <><Outbreak at={at} /><SimTag at={WEAR_END} /></>},
   // "Buildings clean their air the way cities have treated their water for a century."
   {at: 101.0, end: 105.6, el: () => <><Still25 img="p3b/air.jpg" push={0.08} drift={[0.014, 0.006]} /><Source t="Air-handling units on a building roof · hpgruesen, Pixabay" /></>},
   // L79 "Women were under-studied ... under-funded." (Review 6: less time on the consultation clip)

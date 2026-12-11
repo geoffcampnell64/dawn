@@ -4,7 +4,8 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {easeInOut, FPS} from '../lib/theme';
-import {Caption, u01} from './kit';
+import {Caption, EMB, MIST, WHITE, smooth, snap, u01} from './kit';
+import {F_MACHINE} from '../lib/theme';
 import {LatticeToy, ToyKind} from './LatticeToy';
 
 const PW = 1800;
@@ -31,13 +32,58 @@ const camStyle = (cam: Cam[], t: number): React.CSSProperties => {
   const x = a.x + (b.x - a.x) * u, y = a.y + (b.y - a.y) * u, k = a.k + (b.k - a.k) * u;
   return {transform: `translate(${960 - x * k}px, ${540 - y * k}px) scale(${k})`, transformOrigin: '0 0'};
 };
-const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra?: (t: number) => React.ReactNode; tOverride?: number}> = ({at, pages, cam, caps, extra, tOverride}) => {
+// ---- batch 4: the episode's timeline (one fast sequence): a dated ruler across a dark band at the top of both paper shots.
+// Each document drops onto its date as it lands in the narration; a warm bar runs from the first to the latest date.
+// Dates: the lattice papers' repository was published 30 Nov 2026 (github.com/anthropics/formal-math, commit "Add lattices:
+// four papers…", 30 Nov 00:51 UTC; the papers' own date line: "November 2026"); the statements' own dates (2 Dec, 2 Dec, 5 Dec, 2 Dec).
+const DAYS = ['28 Nov', '29 Nov', '30 Nov', '1 Dec', '2 Dec', '3 Dec', '4 Dec', '5 Dec', '6 Dec', '7 Dec'];
+const dx = (d: number) => 190 + d * 172;
+type Ev = {t: number; day: number; label: string; n?: number};
+const EVENTS: Ev[] = [                                                            // Part times on the take these shots were cut on
+  {t: 107.26, day: 2, label: 'Anthropic: four lattice papers', n: 4},
+  {t: 121.1, day: 4, label: 'ONCD, NSA and CISA: joint statement'},
+  {t: 130.95, day: 4, label: 'NSA: advisory to system owners'},
+  {t: 137.6, day: 7, label: 'Anthropic and OpenAI: joint statement'},
+  {t: 143.8, day: 4, label: 'nine tech companies: joint statement'},
+];
+const STRIP_IN = 106.55, SUM_AT = 145.3;
+const Timeline: React.FC<{t: number}> = ({t}) => {
+  const o = smooth(u01(t, STRIP_IN, STRIP_IN + 0.5)); if (o <= 0) return null;
+  const landed = EVENTS.filter((e) => t >= e.t), last = landed[landed.length - 1];
+  // the cursor (latest date so far) eases between dates
+  let cur = landed.length ? landed[0].day : 2;
+  for (const e of landed) cur = Math.max(cur, e.day) === e.day ? cur + (e.day - cur) * smooth(u01(t, e.t, e.t + 0.6)) : cur;
+  const LY = 62, mono = (x: number, y: number, txt: string, col: string, op: number, size = 18, anchor: 'start' | 'middle' = 'middle') =>
+    <text x={x} y={y} fill={col} opacity={op} fontFamily={F_MACHINE} fontSize={size} textAnchor={anchor}>{txt}</text>;
+  const perDay: Record<number, number> = {};
+  const sum = smooth(u01(t, SUM_AT, SUM_AT + 0.4));
+  return <svg width={1920} height={240} style={{position: 'absolute', left: 0, top: 0, opacity: o}}>
+    <line x1={dx(0) - 40} x2={dx(9) + 40} y1={LY} y2={LY} stroke={MIST} strokeWidth={1.2} />
+    {DAYS.map((d, i) => <g key={d}><line x1={dx(i)} x2={dx(i)} y1={LY - 6} y2={LY} stroke={MIST} />{mono(dx(i), LY - 16, d, MIST, 1)}</g>)}
+    {landed.length > 0 && <rect x={dx(landed[0].day)} y={LY - 2} width={Math.max(0, dx(cur) - dx(landed[0].day))} height={4} fill={EMB.hot} />}
+    {EVENTS.map((e, i) => {
+      const j = (perDay[e.day] = (perDay[e.day] ?? -1) + 1), k = snap(u01(t, e.t, e.t + 0.3)); if (k <= 0) return null;
+      const x = dx(e.day) - 8 + j * 20, y = LY + 6 - 26 * (1 - k), hot = last === e && sum < 1;
+      return <g key={i} opacity={k}>{Array.from({length: e.n ?? 1}, (_, q) => <g key={q} transform={`translate(${x + q * 5} ${y + q * 3})`}>
+        <rect width={15} height={20} fill={hot ? '#FFF4DE' : '#CFC6BC'} stroke="#2A2420" strokeWidth={0.8} />
+        {[0, 1, 2].map((l) => <rect key={l} x={3} y={4 + l * 4.5} width={l === 2 ? 6 : 9} height={1.4} fill="#6A5E55" />)}</g>)}</g>;
+    })}
+    {last && sum < 1 && mono(Math.min(Math.max(dx(last.day) - 12, 110), 1810 - last.label.length * 10.8), LY + 58, `${DAYS[last.day]} · ${last.label}`, WHITE, (1 - sum) * smooth(u01(t, last.t, last.t + 0.3)), 18, 'start')}
+    {sum > 0 && <g opacity={sum}><line x1={dx(2)} x2={dx(7)} y1={LY + 40} y2={LY + 40} stroke={EMB.hot} strokeWidth={1.2} />
+      <line x1={dx(2)} x2={dx(2)} y1={LY + 34} y2={LY + 46} stroke={EMB.hot} /><line x1={dx(7)} x2={dx(7)} y1={LY + 34} y2={LY + 46} stroke={EMB.hot} />
+      {mono((dx(2) + dx(7)) / 2, LY + 66, 'the papers, the warnings, the statements: five days', EMB.hot, 1, 20)}</g>}
+  </svg>;
+};
+
+const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra?: (t: number) => React.ReactNode; tOverride?: number; band?: boolean}> = ({at, pages, cam, caps, extra, tOverride, band}) => {
   const t = tOverride ?? at + useCurrentFrame() / FPS;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     <AbsoluteFill style={camStyle(cam, t)}>{pages.map((p, i) => <PageEl key={i} p={p} t={t} />)}
       {extra && <svg width={4000} height={3000} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{extra(t)}</svg>}</AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
-    {caps.map((c, i) => t >= c.t0 && t < c.t1 && <Caption key={i} top={40} t={c.s} o={Math.min(u01(t, c.t0, c.t0 + 0.4), 1 - u01(t, c.t1 - 0.3, c.t1))} shade />)}
+    {band && <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(10,9,8,0.96) 0px, rgba(10,9,8,0.96) 196px, rgba(10,9,8,0) 236px)', height: 240}} />}
+    {band && <Timeline t={t} />}
+    {caps.map((c, i) => t >= c.t0 && t < c.t1 && <Caption key={i} top={band ? 150 : 40} t={c.s} o={Math.min(u01(t, c.t0, c.t0 + 0.4), 1 - u01(t, c.t1 - 0.3, c.t1))} shade={!band} />)}
   </AbsoluteFill>;
 };
 
@@ -49,9 +95,9 @@ const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra
 // lights on "a new theoretical way" (110.42 / 111.25); the Gaussian sampling runs on "attack some of the mathematics" (112.1 ->
 // 113.6) and lands on the short vector; the title stays lit and in frame until the cut on "That mathematics" (3.4 s, N23).
 // v06 boxes: measured from the page image's own ink (row/column projection), not pdftotext (the v05 boxes sat ~25 px low and short).
-const L = 2329, P1X = 420, P1Y = 40, P1W = 980, OX = 1760, OY = 360;
+const L = 2329, P1X = 420, P1Y = 40, P1W = 980, OX = 1760, OY = 360, TOY_S = 0.6;
 export const LATTICE_CUES = {pts: 107.98, basis: 109.3, sample: 112.1, found: 113.6, note: 114.05};
-export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: number}> = ({at, toy = 'B', tOverride}) => <Table at={at} tOverride={tOverride}
+export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: number}> = ({at, toy = 'B', tOverride}) => <Table at={at} tOverride={tOverride} band
   pages={[
     {src: 'p2a/paper_lattice_4.png', ph: L, x: -40, y: 330, w: 760, rot: -6},
     {src: 'p2a/paper_lattice_3.png', ph: L, x: 140, y: -150, w: 760, rot: -3.5},
@@ -61,10 +107,10 @@ export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: numb
       {x: 412, y: 346, w: 974, h: 44, t: 110.42, d: 0.85},                // Galactic quasi-polynomial quantum algorithms
       {x: 573, y: 407, w: 651, h: 44, t: 111.25, d: 0.6}]}]}            // for integral and module lattices
   extra={(t) => toy === 'B'
-    ? <g transform={`translate(${OX - 100} ${OY - 30}) scale(0.85)`}><LatticeToy t={t} ox={0} oy={0} kind={toy} cue={LATTICE_CUES} /></g>   // B (11 Dec pick): smaller, nudged left/up
+    ? <g transform={`translate(1698 282) scale(${TOY_S})`}><LatticeToy t={t} ox={0} oy={0} kind={toy} cue={LATTICE_CUES} ls={1 / (TOY_S * 1.2)} /></g>   // B (11 Dec pick); batch 4: under the timeline band, labels stacked below at 20 px
     : <LatticeToy t={t} ox={OX} oy={OY} kind={toy} cue={LATTICE_CUES} />}
   cam={[{t: 98.93, x: 760, y: 620, k: 0.62}, {t: 105.13, x: 1060, y: 470, k: 0.8}, {t: 106.93, x: 1276, y: 348, k: 1.2}, {t: 115.3, x: 1290, y: 352, k: 1.2}]}
-  caps={[{t0: 99.73, t1: 115.3, s: 'Anthropic · four papers on lattice problems, November 2026 · github.com/anthropics/formal-math · the attacks are theoretical ("not practical for the parameter sets of ML-KEM") · lattice: illustrative'}]}
+  caps={[{t0: 99.73, t1: 115.3, s: 'Anthropic · four papers on lattice problems, dated November 2026, posted 30 Nov · github.com/anthropics/formal-math · the attacks are theoretical ("not practical for the parameter sets of ML-KEM") · lattice: illustrative'}]}
 />;
 
 // P2-015 (120.83 -> 147.45; v06 N23: every highlight held >= 1.2 s before the camera leaves it, constant scale per page): ONE chronological paper sequence, a slow pan left to right across the table.
@@ -78,7 +124,7 @@ export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: numb
 const GW = 900, GK = GW / PW, GX0 = 0, GY0 = 0;
 const NW = 860, NK = NW / PW, NX = 990, NY = 70;
 const LW = 820, LK = LW / PW, LX = 1950, LY = 60, RW = 820, RK = RW / PW, RX = 2870, RY = 120;
-export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at}
+export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at} band
   pages={[
     {src: 'p2a/paper_wh_dec2_p2.png', ph: L, x: GX0 + 60, y: GY0 + 120, w: GW, rot: 3},
     {src: 'p2a/paper_wh_dec2_p1.png', ph: L, x: GX0, y: GY0, w: GW, rot: -0.8, hl: [

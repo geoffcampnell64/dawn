@@ -24,14 +24,14 @@
    "file": "L05.mp3",
    "credits": 480,
    "start": 48.312,
-   "dur": 36.206,
+   "dur": 38.269,
    "holds": {}
   },
   {
    "line": "L7",
    "file": "L07.mp3",
    "credits": 384,
-   "start": 84.918,
+   "start": 86.981,
    "dur": 24.451,
    "holds": {}
   },
@@ -39,7 +39,7 @@
    "line": "L9",
    "file": "L09.mp3",
    "credits": 368,
-   "start": 109.769,
+   "start": 111.832,
    "dur": 29.153,
    "holds": {}
   },
@@ -47,7 +47,7 @@
    "line": "L11",
    "file": "L11.mp3",
    "credits": 352,
-   "start": 139.322,
+   "start": 141.385,
    "dur": 21.786,
    "holds": {}
   },
@@ -55,7 +55,7 @@
    "line": "L13",
    "file": "L13.mp3",
    "credits": 509,
-   "start": 161.508,
+   "start": 163.571,
    "dur": 37.329,
    "holds": {}
   },
@@ -63,7 +63,7 @@
    "line": "L15",
    "file": "L15.mp3",
    "credits": 38,
-   "start": 200.537,
+   "start": 202.6,
    "dur": 2.586,
    "holds": {}
   },
@@ -71,7 +71,7 @@
    "line": "L17",
    "file": "L17.mp3",
    "credits": 29,
-   "start": 204.224,
+   "start": 206.287,
    "dur": 2.586,
    "holds": {}
   },
@@ -79,7 +79,7 @@
    "line": "L19",
    "file": "L19.mp3",
    "credits": 379,
-   "start": 207.21,
+   "start": 209.273,
    "dur": 49.476,
    "holds": {}
   },
@@ -87,7 +87,7 @@
    "line": "L21",
    "file": "L21.mp3",
    "credits": 201,
-   "start": 257.086,
+   "start": 259.149,
    "dur": 30.746,
    "holds": {}
   },
@@ -95,7 +95,7 @@
    "line": "L23",
    "file": "L23.mp3",
    "credits": 295,
-   "start": 288.232,
+   "start": 290.295,
    "dur": 22.361,
    "holds": {}
   },
@@ -103,7 +103,7 @@
    "line": "L25",
    "file": "L25.mp3",
    "credits": 249,
-   "start": 310.993,
+   "start": 313.056,
    "dur": 33.567,
    "holds": {}
   },
@@ -111,7 +111,7 @@
    "line": "L27",
    "file": "L27.mp3",
    "credits": 460,
-   "start": 344.96,
+   "start": 347.023,
    "dur": 26.358,
    "holds": {}
   },
@@ -119,7 +119,7 @@
    "line": "L29",
    "file": "L29.mp3",
    "credits": 584,
-   "start": 371.717,
+   "start": 373.78,
    "dur": 34.351,
    "holds": {}
   },
@@ -127,7 +127,7 @@
    "line": "L31",
    "file": "L31.mp3",
    "credits": 202,
-   "start": 406.468,
+   "start": 408.531,
    "dur": 26.436,
    "holds": {}
   },
@@ -135,7 +135,7 @@
    "line": "L33",
    "file": "L33.mp3",
    "credits": 129,
-   "start": 433.304,
+   "start": 435.367,
    "dur": 17.633,
    "holds": {}
   },
@@ -143,7 +143,7 @@
    "line": "L35",
    "file": "L35.mp3",
    "credits": 379,
-   "start": 451.337,
+   "start": 453.4,
    "dur": 25.313,
    "holds": {}
   }

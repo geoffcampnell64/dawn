@@ -1,73 +1,73 @@
 // P2-023 · L47 "The harder job is writing rules that trigger pauses like this as a matter of course, with room for a broader
 // slowdown whenever the safety tools aren't ready." (span 23.68 -> 32.16). N32 (review 5): no minds, no nodes.
-// A rule card and the mechanism it drives. Five capability stems (the tree's branches, straightened) climb toward a dashed
+// A rule card and the mechanism it drives. Five capability stems (the tree's branches, straightened) climb toward a
 // danger line, sap pulses rising in each. "writing rules": rule 1 types onto the card (IF a capability crosses its danger
 // line / THEN pause that branch until defences are ready). "trigger pauses like this": breaking encryption crosses the line,
 // rule 1 lights and the same steel clamp as P2-021 snaps on its tip, by itself. "as a matter of course": biology crosses, the
 // rule fires again, the clamp closes again: routine. "broader slowdown": rule 2 types (IF the safety tools aren't ready /
 // THEN slow everything); a dial for the pace of all AI development swings from full toward slow and every stem's sap and
 // growth visibly crawl. "safety tools aren't ready": a steel gauge sits below its ready mark; rule 2 lights. Illustrative.
+// Batch 4 (11 Dec): the stems are now the same node-tree render as P2-021 (nodeTree.ts): a steel trunk of nodes fans into five
+// capability branches of nodes and hairline links, growing (side shoots, cross-links re-routing, searches finding pathways)
+// toward the danger line. Each branch that reaches it is clamped right there and stops (encryption on "trigger", biology on
+// "course"); after "broader slowdown" every branch's clock runs at 0.28. The danger line is a solid hairline (no dashes).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT} from './kit';
+import {BranchSpec, crossNode, crossStep, drawClamp, drawForest, grow} from './nodeTree';
 
 const AT = 23.52;                        // 11 Dec L47 re-take ("The harder" at 23.60; was 23.68)
-const BASE = 790, LINE = 290, X0 = 980, X1 = 1830;   // G9 (11 Dec (2)): raised 90 px so the stem labels end above y 880
-// stems: x, label, ink, height at AT (px above base), rate (px/s), crossing cue (or null)
-const STEMS: {x: number; label: string; col: string; h0: number; v: number; cross: null | [string, number]}[] = [
-  {x: 1065, label: 'coding', col: INKS[5], h0: 300, v: 22, cross: null},
-  {x: 1235, label: 'breaking\nencryption', col: INKS[2], h0: 380, v: 0, cross: ['trigger', 1]},
-  {x: 1405, label: 'language', col: INKS[1], h0: 250, v: 28, cross: null},
-  {x: 1575, label: 'biology', col: INKS[6], h0: 300, v: 0, cross: ['course', 1]},
-  {x: 1745, label: 'robotics', col: INKS[0], h0: 200, v: 30, cross: null},
+const BASE = 830, LINE = 290, X0 = 990, X1 = 1740;   // G9: labels end above y 880
+// branches: target x on the line, label, ink, crossing cue (or null)
+const STEMS: {x: number; label: string; col: string; cross: null | [string, number]}[] = [
+  {x: 1030, label: 'coding', col: INKS[5], cross: null},
+  {x: 1200, label: 'breaking encryption', col: INKS[2], cross: ['trigger', 1]},
+  {x: 1375, label: 'language', col: INKS[1], cross: null},
+  {x: 1550, label: 'biology', col: INKS[6], cross: ['course', 1]},
+  {x: 1715, label: 'robotics', col: INKS[0], cross: null},
+];
+const TR = 19;
+const SPECS: BranchSpec[] = [
+  {ink: STEEL, root: [1370, BASE], dir: -Math.PI / 2, target: [1370, 640], steps: TR, step: 9.5, seed: 61, twig: 0.15, twigLen: 4, wander: 0.15},
+  ...STEMS.map((s, k) => ({ink: s.col, attach: {branch: 0, step: TR - 1 - [6, 2, 0, 2, 6][k]}, target: [s.x, 200] as [number, number], steps: 70, step: 8.5, seed: 120 + 31 * k, twig: 0.5, twigLen: 7, wander: 0.22,
+    keep: s.cross ? (p: [number, number]) => p[0] > X0 - 40 && p[0] < X1 + 60 : (p: [number, number]) => p[1] > LINE + 10 && p[0] > X0 - 40 && p[0] < X1 + 60})),
 ];
 const R1 = ['IF   a capability crosses its danger line', 'THEN pause that branch until defences are ready'];
 const R2 = ['IF   the safety tools aren\'t ready', 'THEN slow everything down'];
 const CARD = {x: 110, y: 214, w: 850};
-const DIAL = {x: 330, y: 820, r: 150};
+const DIAL = {x: 330, y: 790, r: 150};
 
 export const Gate: React.FC = () => {
   const t = useT(AT);
   const c = useMemo(() => ({writ: cue('L47', 'writing'), trig: cue('L47', 'trigger'), course: cue('L47', 'course'), broad: cue('L47', 'broader'),
     slow: cue('L47', 'slowdown'), safety: cue('L47', 'safety'), arent: cue('L47', 'aren'), ready: cue('L47', 'ready')}), []);
-  const S0 = c.broad + 0.3, tau = (x: number) => x - 0.72 * Math.max(0, x - S0);        // the slowdown: every stem's clock at 0.28
-  const stems = STEMS.map((s) => { if (!s.cross) return {...s, v: s.v, at: Infinity};
-    const at = cue('L47', s.cross[0], s.cross[1]) + 0.05; return {...s, v: (BASE - LINE - s.h0) / (at - AT), at}; });
-  const hOf = (k: number, x: number) => { const s = stems[k]; const h = s.h0 + s.v * (tau(x) - AT) + 6 * Math.sin(x * 1.7 + k); return s.cross ? Math.min(h, BASE - LINE) : h; };
+  const S0 = c.broad + 0.3, tau = (x: number) => x - 0.72 * Math.max(0, x - S0);        // the slowdown: every branch's clock at 0.28
+  const F = useMemo(() => grow(SPECS), []);
+  const END = cue('L47', 'December') - 0.2;
+  const stems = useMemo(() => STEMS.map((s, k) => {
+    if (!s.cross) return {...s, at: Infinity, s0: 14 + 5 * (k % 2), sStar: Infinity, node: -1};
+    const sStar = crossStep(F, k + 1, LINE); return {...s, at: cue('L47', s.cross[0], s.cross[1]) + 0.05, s0: 0.55 * sStar, sStar, node: crossNode(F, k + 1, LINE)};
+  }), [F]);
+  const clockOf = (k: number, x: number) => { const s = stems[k];
+    if (s.cross) return Math.min(s.sStar, s.s0 + (s.sStar - s.s0) * (x - AT) / (s.at - AT));
+    return s.s0 + (40 - s.s0) * (tau(x) - AT) / (tau(END) - AT); };
+  const clock = [TR + 1, ...stems.map((_, k) => clockOf(k, t))];
   const fired = stems.map((s) => snap(u01(t, s.at, s.at + 0.22)));
+  const held = [0, ...fired.map((f) => smooth(f))];
   const pace = 0.92 - 0.62 * smooth(u01(t, c.slow, c.slow + 1.3));
   const canvas = useCanvas((ctx) => {
     ctx.lineCap = 'round';
-    // the danger line
-    ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.4; ctx.setLineDash([10, 9]);
-    ctx.beginPath(); ctx.moveTo(X0, LINE); ctx.lineTo(X1, LINE); ctx.stroke(); ctx.setLineDash([]);
-    ctx.globalAlpha = 0.35; ctx.strokeStyle = STEEL; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X0, BASE); ctx.lineTo(X1, BASE); ctx.stroke(); ctx.globalAlpha = 1;
+    // the danger line (solid hairline)
+    ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.75; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(X0 - 40, LINE); ctx.lineTo(X1 + 40, LINE); ctx.stroke();
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = STEEL; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(1155, BASE + 2); ctx.lineTo(1555, BASE + 2); ctx.stroke(); ctx.globalAlpha = 1;
+    const [PX, PY] = drawForest(ctx, F, {t: tau(t), clock, held, inks: [INKS[0], INKS[1], INKS[5], INKS[6]], sway: 6, searches: 3});
     stems.forEach((s, k) => {
-      const h = hOf(k, t), top = BASE - h, held = fired[k] > 0.5, dim = held ? 0.55 + 0.2 * Math.abs(Math.sin((t - s.at) * 2.2)) : 1;
-      // the stem: a tapered stroke with a gentle lean, small leaves where it has grown
-      const xAt = (y: number) => s.x + 10 * Math.sin((BASE - y) / 160 + k);
-      ctx.strokeStyle = s.col; ctx.globalAlpha = 0.95 * dim;
-      // drawn in a few long runs (not short segments), so a dimmed stem stays one even stroke
-      for (let y = BASE; y > top; y -= 64) { const yE = Math.max(top, y - 64); ctx.lineWidth = 9 - 5 * (BASE - y) / 500; ctx.beginPath(); ctx.moveTo(xAt(y), y);
-        for (let yy = y - 8; yy > yE - 8; yy -= 8) ctx.lineTo(xAt(Math.max(yE, yy)), Math.max(yE, yy)); ctx.stroke(); }
-      for (let q = 1; q < 9; q++) { const y = BASE - q * 55; if (y < top + 30) break; const sd = q % 2 ? 1 : -1, L = 26 + 10 * ((q * 7 + k) % 3);
-        ctx.lineWidth = 2; ctx.globalAlpha = 0.7 * dim; ctx.beginPath(); ctx.moveTo(xAt(y), y); ctx.quadraticCurveTo(xAt(y) + sd * L * 0.6, y - 6, xAt(y) + sd * L, y - 20); ctx.stroke(); }
-      // sap: pulses rising up the stem; they crawl once the slowdown is on
-      ctx.fillStyle = s.col; ctx.globalAlpha = held ? 0 : 0.9;
-      for (let q = 0; q < 4; q++) { const ph = ((tau(t) * 0.55 + q / 4 + k * 0.13) % 1), y = BASE - ph * h; ctx.fillRect(xAt(y) - 4, y - 4, 8, 8); }
-      // the bud
-      ctx.globalAlpha = dim; ctx.beginPath(); ctx.arc(xAt(top), top, 7, 0, 6.283); ctx.fill();
-      // the clamp (as in P2-021): two steel jaws across the tip, joined behind it
-      if (fired[k] > 0) {
-        const gap = 34 - 22 * fired[k];
-        ctx.save(); ctx.translate(xAt(top), top); ctx.rotate(-Math.PI / 2); ctx.scale(1.5, 1.5); ctx.globalAlpha = fired[k]; ctx.fillStyle = STEEL;
-        ctx.fillRect(-4, -gap - 20, 12, 20); ctx.fillRect(-4, gap, 12, 20); ctx.fillRect(8, -gap - 20, 6, 2 * gap + 40); ctx.restore();
-        // the line flashes where it was crossed
-        const fl = 1 - u01(t, s.at, s.at + 0.8); if (fl > 0) { ctx.globalAlpha = fl; ctx.strokeStyle = WHITE; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(s.x - 70, LINE); ctx.lineTo(s.x + 70, LINE); ctx.stroke(); }
-      }
-      ctx.globalAlpha = 1;
+      if (fired[k] <= 0 || s.node < 0) return;
+      drawClamp(ctx, PX[s.node], PY[s.node] - 4, -Math.PI / 2, fired[k], STEEL, 1.4);
+      const fl = 1 - u01(t, s.at, s.at + 0.8); if (fl > 0) { ctx.globalAlpha = fl; ctx.strokeStyle = WHITE; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(PX[s.node] - 70, LINE); ctx.lineTo(PX[s.node] + 70, LINE); ctx.stroke(); ctx.globalAlpha = 1; }
     });
     // the dial: the pace of all AI development
     const dO = smooth(u01(t, c.broad - 0.1, c.broad + 0.4));
@@ -111,10 +111,10 @@ export const Gate: React.FC = () => {
       {ruleRow(R2, c.broad, c.broad + 1.2, fire2, 2, 170)}
       {nFired > 0 && <div style={{position: 'absolute', right: 24, top: 16, fontFamily: F_MACHINE, fontSize: 22, color: WHITE}}>rule 1 fired: {nFired}×</div>}
     </div>
-    <Lab x={X1} y={LINE - 44} t="danger line" size={24} mono c={WHITE} o={0.85} right />
+    <div style={{position: 'absolute', left: X1 + 52, top: LINE - 28, fontFamily: F_MACHINE, fontSize: 22, lineHeight: 1.15, color: WHITE, opacity: 0.85}}>danger<br />line</div>
     {stems.map((s) => <React.Fragment key={s.label}>
-      <div style={{position: 'absolute', left: s.x, top: BASE + 12, transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'pre', fontFamily: '"Archivo Variable", "Inter", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 28, lineHeight: 1.1, color: s.col}}>{s.label}</div>
-      {s.cross && <Lab x={s.x} y={LINE - 104} t="paused" size={30} o={a(s.at + 0.15)} center />}
+      <div style={{position: 'absolute', left: s.x, top: LINE - 56, transform: 'translate(-50%, -100%)', textAlign: 'center', whiteSpace: 'pre', fontFamily: '"Archivo Variable", "Inter", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 26, lineHeight: 1.1, color: s.col}}>{s.label.replace(' ', '\n')}</div>
+      {s.cross && <Lab x={s.x} y={LINE - 176} t="paused" size={30} o={a(s.at + 0.15)} center />}
     </React.Fragment>)}
     <Lab x={DIAL.x - DIAL.r - 12} y={DIAL.y - 34} t="slow" size={24} mono c={MIST} o={a(c.broad - 0.1)} right />
     <Lab x={DIAL.x + DIAL.r + 12} y={DIAL.y - 34} t="full" size={24} mono c={MIST} o={a(c.broad - 0.1)} />

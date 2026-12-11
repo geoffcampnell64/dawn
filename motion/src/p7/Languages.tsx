@@ -75,6 +75,11 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
     alive: cue('L141', 'alive'), still: cue('L141', 'still')}), []);
   const named = useMemo(pickNamed, []);
   const IS_NAMED = useMemo(() => { const a = new Uint8Array(N); named.forEach((i) => (a[i] = 1)); return a; }, [named]);
+  // the dots that would sit under a named language's label, tutor or waveform at the close view (hidden there)
+  const NEAR_WAVE = useMemo(() => { const c: Cam = {s: S_CLOSE, lon: MADANG[0], lat: MADANG[1], sx: 960, sy: 560}, a = new Uint8Array(N);
+    const boxes = named.map((i) => { const [x, y] = toScreen(c, L[i][0], L[i][1]); return [x - 40, y - 44, x + 200, y + 40]; });
+    for (let i = 0; i < N; i++) { if (IS_NAMED[i]) continue; const [x, y] = toScreen(c, L[i][0], L[i][1]); if (boxes.some((b) => x > b[0] && x < b[2] && y > b[1] && y < b[3])) a[i] = 1; }
+    return a; }, [named, IS_NAMED]);
   // ---- the camera, phrase by phrase
   const z0 = C.endangered + 0.25, z1 = C.communities + 0.55;                         // the flight in
   const p0 = C.while, p1 = C.still + 0.3;                                            // the pull back to the island
@@ -91,6 +96,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
   const tutorK = (k: number) => fade(t, C.build + 0.04 * k, C.build + 0.4 + 0.04 * k);
   const recK = (k: number) => smooth(u01(t, C.record + 0.06 * k, C.stories + 0.9 + 0.06 * k));
   const breathe = fade(t, C.still - 0.2, C.alive);
+  const clear = fade(t, C.communities - 0.2, C.communities + 0.6) * (1 - fade(t, p0 + 0.2, p0 + 1.0));   // the thinning, close view only
   const canvas = useCanvas((ctx) => {
     // coastline (vector, crisp at any zoom)
     if (coastO > 0.01) {
@@ -110,7 +116,13 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
       const [x, y] = toScreen(cam, L[i][0], L[i][1]); if (x < -10 || x > 1930 || y < -10 || y > 1090) continue;
       const pop = Math.min(1, (nShown - sq * N) / (N * 0.03));                     // each dot comes up over a moment
       const br = 1 + breathe * 0.28 * Math.sin(t * 2.6 + hash(i, 2) * 6.283);
-      ctx.globalAlpha = 0.88 * pop * (1 - 0.45 * nameO * (IS_NAMED[i] ? 0 : 1)); ctx.beginPath(); ctx.arc(x, y, r0 * br * (IS_NAMED[i] ? 1 + 0.35 * nameO : 1), 0, 6.2832); ctx.fill();
+      // batch 4 (Geoff): at the close view the other languages thin right back (small, faint, and none under a recording), so the
+      // named ones and their waveforms read
+      const named = IS_NAMED[i] === 1;
+      if (!named && clear > 0.01 && NEAR_WAVE[i]) { if (clear > 0.95) continue; }
+      const a = named ? 1 : 1 - 0.8 * clear * (NEAR_WAVE[i] ? 1.25 : 1);
+      if (a <= 0.01) continue;
+      ctx.globalAlpha = 0.88 * pop * Math.min(1, a); ctx.beginPath(); ctx.arc(x, y, r0 * br * (named ? 1 + 0.35 * nameO : 1 - 0.45 * clear), 0, 6.2832); ctx.fill();
     }
     ctx.globalAlpha = 1;
     // tutors and recordings at the named languages (illustrative); they shrink with the pull back
@@ -123,8 +135,9 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
         ctx.fillStyle = COOL; const q = 13 * kz; ctx.fillRect(x - 22 * kz - q / 2, y + 18 * kz - q / 2, q, q);
       }
       if (rk > 0) {                                                                   // a waveform drawn left to right, the story being recorded
-        ctx.strokeStyle = DOT; ctx.lineWidth = 2 * Math.max(0.5, kz); ctx.globalAlpha = 0.95; ctx.beginPath();
-        const len = 140 * kz * rk, x0 = x + 14 * kz;
+        const len = 150 * kz * rk, x0 = x + 14 * kz;
+        ctx.globalAlpha = 0.7 * Math.min(1, rk * 4); ctx.fillStyle = 'rgba(10,18,28,0.85)'; ctx.fillRect(x0 - 4 * kz, y - 22 * kz, len + 8 * kz, 44 * kz);
+        ctx.strokeStyle = DOT; ctx.lineWidth = 2.4 * Math.max(0.5, kz); ctx.globalAlpha = 1; ctx.beginPath();
         for (let j = 0; j * 4 * kz < len; j++) {
           const xx = x0 + j * 4 * kz, env = 0.3 + 0.7 * Math.abs(Math.sin(j * 0.17 + k)), a = (2 + 15 * env * hash(i * 131 + j, 7)) * kz;
           ctx.moveTo(xx, y - a); ctx.lineTo(xx, y + a);

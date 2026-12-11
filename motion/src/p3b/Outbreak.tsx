@@ -11,7 +11,7 @@ import countries from 'world-atlas/countries-110m.json';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {EMBER, MIST, PAPER, fade, hash, snap, useCanvas, useS} from './kit';
 import ww from './data/wastewater_sites.json';
-import {w} from './time';
+import {toOld, w, wl} from './time';
 
 const useT = (_at: number) => useS();
 const COOL = '#7FE3FF', FLAG = '#FF3D7F';
@@ -24,7 +24,8 @@ const AIRPORTS: [number, number][] = [[-0.45, 51.47], [2.55, 49.01], [8.56, 50.0
 const HOME: [number, number] = [174.76, -36.85];                           // the illustrative outbreak city (Auckland area)
 // cues from the live L77 words (re-take 11 Dec: "Sensors that read the genetic material in sewage and airport air around the world spot a
 // never-before-seen virus or bacterium within a week of the first cases"), in v03 time
-const SENS = w('L77', 'Sensors') - 0.15, WW = w('L77', 'sewage') - 0.3, AIRP = w('L77', 'airport') - 0.2, CASES = w('L77', 'world', 2), SEQ = w('L77', 'spot') - 0.1,
+// v07: the shot now opens just before "sewage" (P3B WEAR_END); sites land on "sewage", airports on "airport" (live words)
+const SENS = w('L77', 'Sensors') - 0.15, WW = toOld(wl('L77', 'sewage') + 0.05), AIRP = toOld(wl('L77', 'airport') - 0.1), CASES = w('L77', 'world', 2), SEQ = w('L77', 'spot') - 0.1,
   HIT = w('L77', 'never-before-seen'), FLAGT = w('L77', 'week');
 const DAY = (s: number) => Math.max(0, Math.min(5, Math.floor((s - CASES) / ((HIT + 0.25 - CASES) / 5.2))));   // day 5 as the unknown sequence is flagged
 const BASES = 'ACGT', BCOL: Record<string, string> = {A: '#7FE3FF', C: '#D4F000', G: '#F5E6DE', T: '#7A9CFF'};

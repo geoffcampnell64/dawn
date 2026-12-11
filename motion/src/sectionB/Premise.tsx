@@ -1,3 +1,12 @@
+// v14 (11 Dec batch 4, L19 re-take "This film is a scenario ... That first step follows AI 2027 ..."):
+//  - "This film is a scenario": a title line (centre, 104 px light) on the opening words, "built on one assumption about timing" under
+//    it; on "timing" it lifts into a small header top-left and stays through L19 while the ladder and calendar fade up (out of the
+//    subtitle band, outside the push).
+//  - researcher lane: the AI 2027 SCENARIO's milestones instead of the forecasters' distributions (ai-2027.com, milestone table, read
+//    11 Dec 2026): superhuman coder Mar 2027 · superhuman AI researcher Aug 2027 · artificial superintelligence Dec 2027, as a purple
+//    staircase from today, labelled directly; "AI 2027 scenario" lands on "follows AI 2027", the logo + "AI Futures Project" on
+//    "Futures", the researcher step lights on "automated within that year". AI Impacts + Anthropic lanes and the DEFS unchanged;
+//    "unless progress is deliberately slowed" lands under the Anthropic label on "unless".
 // B1-B5 (L19-L21) v12 "The ladder, then the fan" (Review 6, Geoff 11 Dec: add AGI; the chart is bland; a vivid timeline/calendar;
 // a better depiction of the forecasts; the AI Futures Project logo when it is named; define the three terms on screen; the 10,000
 // runs in colour). Supersedes PremiseV11.tsx. One continuous shot, L19 -> L23.
@@ -32,7 +41,6 @@ import {cue, hash, lin, lineStart, smooth, snap, useCanvas, useT} from './kit';
 import {CLIMB, CURVE, TODAY_TAG} from '../charts/curves';
 import {C, Dot, GridAreas, GridCues, GridTags, N, OUTCOME, Y, drawGrid, gridCues, makeDots, pos} from './SimRuns';
 import TR from '../data/wg5_traces.json';
-import AIF from '../data/aif_dists.json';
 import wg5 from '../data/wg5_runs.json';
 
 const STEEL = '#AFB7C2', MISTC = '#A8895C', INK_W = CURVE.compute.ink;
@@ -79,12 +87,13 @@ const SHOCKED = (() => {
   for (let i = 0; i < N; i++) { let m = 1e9; for (let k = 9; k < NP; k++) m = Math.min(m, RUNS[i * NP + k] / RUNS[i * NP + k - 4]); s.push([m, i]); }
   return s.sort((a, b) => a[0] - b[0]).slice(0, 16).map((p) => p[1]);
 })();
-// ---- AI Futures Project team distributions (quarterly pdf from 2026.0; last bin = 2050 and later) ----
-const AIFD = AIF as unknown as {bin0: number; step: number; pdf: Record<string, number[]>};
-const AIF_NAMES = Object.keys(AIFD.pdf);
-const AIF_MAX = Math.max(...AIF_NAMES.flatMap((k) => AIFD.pdf[k].slice(0, -1)));
-const AIF_MED = AIF_NAMES.map((k) => { let c = 0; const a = AIFD.pdf[k]; for (let i = 0; i < a.length; i++) { c += a[i]; if (c >= 0.5) return AIFD.bin0 + (i + 1) * AIFD.step; } return 2050; });
-const AIF_LATE = AIF_NAMES.map((k) => AIFD.pdf[k].reduce((a, p, i) => a + (AIFD.bin0 + i * AIFD.step >= X1_19 ? p : 0), 0));
+// ---- the AI 2027 scenario's milestones (ai-2027.com milestone table; mid-month), a staircase above the researcher lane ----
+const A27: {t: number; h: number; name: string; when: string}[] = [
+  {t: 2027 + 2.5 / 12, h: 26, name: 'superhuman coder', when: 'Mar 2027'},
+  {t: 2027 + 7.5 / 12, h: 58, name: 'superhuman AI researcher', when: 'Aug 2027'},
+  {t: 2027 + 11.5 / 12, h: 90, name: 'superintelligence', when: 'Dec 2027'},
+];
+const A27_LX = 2029.0;                                                    // label column (calendar years), right of the staircase
 // ---- ESPAI 2024 (AI Impacts): HLMI 10% by 2027, 50% by 2042 (mean aggregate forecast) ----
 const ESPAI = {p10: 2027, p50: 2042};
 
@@ -95,7 +104,9 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const cSlip = cue('L19', 'slip'), cLater = cue('L19', 'later', 1, true), cL21 = lineStart('L21'), c2040 = cue('L21', '2040');
   const c10k = cue('L21', ['ten thousand', '4,000', 'four thousand']), cShock = cue('L21', 'shocks'), cM = cue('L21', 'simulation', 2), gc = gridCues();
   const tL23 = lineStart('L23');
-  const cFut = cue('L19', 'futures'), cEcon = cue('L19', ['December', 'economists']), cBet = cue('L19', 'better');
+  const cFut = cue('L19', 'futures'), cA27 = cue('L19', 'follows'), cAuto = cue('L19', 'automated', 2), cUnless = cue('L19', 'unless');
+  const cScen = cue('L19', 'scenario'), cBuilt = cue('L19', 'built'), cTiming = cue('L19', 'timing', 1, true);
+  const cEcon = cue('L19', ['December', 'economists']), cBet = cue('L19', 'better');
   const defAt = DEFS.map((d) => d.at());
 
   // ---- scales ----
@@ -112,14 +123,20 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const retract = smooth(lin(T, cM, cM + 0.9));
   const push = 1 + 0.04 * (T - t0) / (tL23 - t0);
   const bigA = 1 - smooth(lin(T, cL21, cL21 + 0.9));                    // the L19 layer hands over to the run chart
-  const calA = smooth(lin(T, t0, t0 + 0.6));
+  const calA = smooth(lin(T, cTiming - 0.15, cTiming + 0.45));
   const a27 = snap((T - c27) / 0.3), a28 = snap((T - c28) / 0.3), a29 = snap((T - c29) / 0.25);
   const slide = smooth(lin(T, cSlip, cSlip + 2.4)), gA = snap(lin(T, cSlip, cSlip + 0.3)) * bigA;
   const laterA = snap(lin(T, cLater - 0.3, cLater)) * bigA;
   const fanA = snap(lin(T, c10k, c10k + 0.4)) * mo;
   const defA = defAt.map((t) => snap(lin(T, t, t + 0.4)) * bigA);
-  const rungA = smooth(lin(T, t0 + 0.2, t0 + 0.9)) * bigA;              // the empty ladder (names) is up from the start
-  const aifA = smooth(lin(T, cFut, cFut + 0.9)) * bigA, logoA = snap(lin(T, cFut - 0.1, cFut + 0.3)) * bigA;
+  const rungA = smooth(lin(T, cTiming - 0.15, cTiming + 0.45)) * bigA;    // the empty ladder (names) comes up as the title lifts
+  const aifA = smooth(lin(T, cA27, cA27 + 0.6)) * bigA, logoA = snap(lin(T, cFut - 0.1, cFut + 0.3)) * bigA;
+  const stepA = A27.map((_, j) => smooth(lin(T, cA27 + 0.5 + j * 0.45, cA27 + 1.0 + j * 0.45)) * bigA);
+  const autoA = snap(lin(T, cAuto, cAuto + 0.3)) * (1 - smooth(lin(T, cAuto + 2.6, cAuto + 3.4)));   // "automated within that year"
+  const unlessA = snap(lin(T, cUnless, cUnless + 0.35)) * bigA;
+  // the title: "This film is a scenario" (centre) -> a header top-left from "timing" until the L19 layer hands over
+  const ttlA = smooth(lin(T, t0, t0 + 0.35)) * bigA, scenA = snap(lin(T, cScen - 0.05, cScen + 0.3)), subA = snap(lin(T, cBuilt, cBuilt + 0.35));
+  const lift = smooth(lin(T, cTiming - 0.7, cTiming + 0.1));
   const espA = smooth(lin(T, defAt[1], defAt[1] + 0.8)) * bigA;
   const anthA = smooth(lin(T, cEcon, cEcon + 0.6)) * bigA, betA = snap(lin(T, cBet, cBet + 0.35)) * bigA;
   // the tag's birth (L21 "carries this mark"): the ringed typical run leaves the grid on "carries" and flies to the top-right corner,
@@ -130,18 +147,26 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const canvas = useCanvas((ctx) => {
     // 1. the forecasts (L19), each ABOVE its lane's baseline: AI Futures ridgelines, the ESPAI cumulative ramp, the Anthropic bar
     ctx.save(); ctx.beginPath(); ctx.rect(xp(TODAY), 0, PR - xp(TODAY), H); ctx.clip();
-    if (aifA > 0.01) {
-      const base = LANE[0];
-      AIF_NAMES.forEach((k, j) => {
-        const a = AIFD.pdf[k], grow = smooth(lin(T, cFut + j * 0.12, cFut + 0.8 + j * 0.12));
-        ctx.beginPath(); ctx.moveTo(xp(TODAY), base);
-        for (let i = 0; i < a.length - 1; i++) { const x = AIFD.bin0 + (i + 0.5) * AIFD.step; if (x < TODAY) continue; if (x > x1 + 0.3) break; ctx.lineTo(xp(x), base - (a[i] / AIF_MAX) * HMAX * grow); }
-        ctx.lineTo(PR, base); ctx.closePath();
-        ctx.globalAlpha = 0.18 * aifA; ctx.fillStyle = SRC.aif; ctx.fill();
-        ctx.globalAlpha = 0.95 * aifA; ctx.strokeStyle = SRC.aif; ctx.lineWidth = 2; ctx.stroke();
+    if (aifA > 0.01) {                                                    // the AI 2027 staircase: today -> Mar -> Aug -> Dec 2027
+      const base = LANE[0], xs = [xp(TODAY), ...A27.map((m) => xp(m.t))], end = xp(A27_LX) - 14;
+      const hs = [0, ...A27.map((m, j) => m.h * stepA[j])];
+      ctx.beginPath(); ctx.moveTo(xs[0], base);
+      for (let j = 1; j < xs.length; j++) { ctx.lineTo(xs[j], base - hs[j - 1]); ctx.lineTo(xs[j], base - hs[j]); }
+      ctx.lineTo(end, base - hs[3]);
+      const path = new Path2D(); path.moveTo(xs[0], base);
+      for (let j = 1; j < xs.length; j++) { path.lineTo(xs[j], base - hs[j - 1]); path.lineTo(xs[j], base - hs[j]); }
+      path.lineTo(end, base - hs[3]); path.lineTo(end, base); path.closePath();
+      ctx.globalAlpha = 0.2 * aifA; ctx.fillStyle = SRC.aif; ctx.fill(path);
+      ctx.globalAlpha = 0.95 * aifA; ctx.strokeStyle = SRC.aif; ctx.lineWidth = 2.5; ctx.stroke();
+      A27.forEach((m, j) => {                                             // a diamond on each milestone, a leader to its label
+        if (stepA[j] < 0.01) return;
+        const x = xp(m.t), y = base - m.h * stepA[j], r = j === 1 ? 7 + 3 * autoA : 7;
+        ctx.globalAlpha = stepA[j]; ctx.strokeStyle = SRC.aif; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+        ctx.beginPath(); ctx.moveTo(x + 9, base - m.h); ctx.lineTo(xp(A27_LX) - 6, base - m.h); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = j === 1 && autoA > 0.5 ? '#fff' : SRC.aif;
+        ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5; ctx.stroke();
       });
-      ctx.globalAlpha = aifA; ctx.fillStyle = SRC.aif;
-      AIF_MED.forEach((m) => { ctx.fillRect(xp(m) - 1.5, base - 10, 3, 10); });
     }
     if (espA > 0.01) {
       const base = LANE[1], xe = Math.min(x1 + 0.3, TODAY + (x1 + 0.3 - TODAY) * espA);
@@ -221,7 +246,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
   const cap = T >= cM + 0.7 ? 'simulation (v5): the Pact’s policies, 10,000 runs · one dot = one run, coloured by outcome to 2040 · size = its AI computing power in 2040 · ring: the typical run that goes well (run 4316)'
     : T >= cL21 + 0.5 ? 'simulation (v5): AI computing power, × today (104 million H100-equivalents, 2027 Q1) · hairlines: all 10,000 runs of the Pact’s policies, coloured by outcome · dashed: the typical run that goes well (run 4316) · linear axes'
-    : T >= c27 - 0.2 ? 'white: this film’s premise · forecasts: AI Futures Project team, aifutures.org (11 Dec 2026) · AI Impacts survey of 1,580 AI researchers (Dec 2024, pub. Sep 2026) · Anthropic economists (Dec 2026) · linear calendar' : '';
+    : T >= c27 - 0.2 ? 'white: this film’s premise · AI 2027 scenario, AI Futures Project (ai-2027.com, milestone table) · AI Impacts survey of 1,580 AI researchers (Dec 2024, pub. Sep 2026) · Anthropic economists (Dec 2026) · linear calendar' : '';
   const shift = 2 * slide;
   const premMark = (o: number, dx: number) => <g opacity={o}>
     {a27 > 0 && <rect x={xp(2027 + dx)} y={LANE[0] + 6} width={(xp(2028) - xp(2027)) * a27} height={16} fill={K.white} />}
@@ -261,13 +286,16 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           {a27 > 0 && <g opacity={a27 * (1 - gA)}><Tag x={xp(2028) + 12} y={LANE[0] + 22} t="2027 · this film’s premise" size={20} c={K.white} mono /></g>}
           {a28 > 0 && <g opacity={a28 * (1 - gA)}><Tag x={xp(2030) + 12} y={LANE[2] + 22} t={`${a29 > 0.5 ? '2028–29' : '2028'} · this film’s premise`} size={20} c={K.white} mono /></g>}
           {laterA > 0.01 && <g opacity={laterA}><Tag x={xp(2030) + 12} y={LANE[0] + 22} t="if the dates slip: the same story, later · illustrative" size={20} c={MISTC} mono /></g>}
-          <g opacity={logoA}>
-            <Tag x={PR} y={LANE[0] - HMAX - 34} t="AI Futures Project team" size={30} anchor="end" />
-            <Tag x={PR} y={LANE[0] - HMAX - 8} t={`when AI fully automates software engineering · ${Math.round(Math.min(...AIF_LATE) * 100)}–${Math.round(Math.max(...AIF_LATE) * 100)}% after ${Math.floor(X1_19)}`} size={19} c={STEEL} mono anchor="end" />
-          </g>
           <g opacity={aifA}>
-            <KT x={xp(Math.max(...AIF_MED)) + 10} y={LANE[0] - 46} t={`their medians ${Math.floor(Math.min(...AIF_MED))}–${Math.floor(Math.max(...AIF_MED))}`} size={20} c={SRC.aif} mono />
+            <Tag x={PR} y={LANE[0] - HMAX - 34} t="AI 2027 scenario" size={30} anchor="end" />
+            <g opacity={logoA}><Tag x={PR} y={LANE[0] - HMAX - 8} t="AI Futures Project · ai-2027.com · the milestones in their scenario" size={19} c={STEEL} mono anchor="end" /></g>
           </g>
+          {A27.map((m, j) => stepA[j] > 0.01 && <g key={m.name} opacity={stepA[j]}>
+            <KT x={xp(A27_LX)} y={LANE[0] - m.h + 7} t={`${m.when} · ${m.name}`} size={20} c={j === 1 && autoA > 0.5 ? K.white : SRC.aif} mono />
+          </g>)}
+          {autoA > 0.01 && <g opacity={autoA}>
+            <KT x={xp(A27_LX) + 462} y={LANE[0] - A27[1].h + 7} t="← AI research automated within 2027" size={20} c={K.white} mono />
+          </g>}
           <g opacity={espA}>
             <Tag x={PR} y={LANE[1] - HMAX - 34} t="1,580 AI researchers, surveyed Dec 2024" size={30} anchor="end" />
             <Tag x={PR} y={LANE[1] - HMAX - 8} t="chance that human-level AI exists (AI Impacts survey)" size={19} c={STEEL} mono anchor="end" />
@@ -277,6 +305,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           <g opacity={anthA}>
             <Tag x={PR} y={LANE[2] - HMAX - 34} t="Anthropic economists, Dec 2026" size={30} anchor="end" />
             <g opacity={betA}><Tag x={xp(2029) + 12} y={LANE[2] - HMAX * 0.55 + 18} t="better than even, by the end of 2028" size={20} c={SRC.anth} mono /></g>
+            <g opacity={unlessA}><Tag x={xp(2029) + 12} y={LANE[2] - HMAX * 0.55 + 44} t="unless progress is deliberately slowed" size={19} c={STEEL} mono /></g>
           </g>
         </g>}
         {/* ---- L21: the y axis, risen out of the calendar ---- */}
@@ -296,7 +325,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           <KT x={xp(2028) + 8} y={Y0 - 74} t="2028–29 · superintelligence" size={20} mono />
         </g>}
       </Svg>
-      {logoA > 0.01 && <Img src={staticFile('logos/aifutures_white.svg')} style={{position: 'absolute', left: PR - 520, top: LANE[0] - HMAX - 86, width: 72, height: 72, opacity: logoA}} />}
+      {logoA > 0.01 && <Img src={staticFile('logos/aifutures_white.svg')} style={{position: 'absolute', left: PR - 360, top: LANE[0] - HMAX - 86, width: 72, height: 72, opacity: logoA}} />}
       <AbsoluteFill>{canvas}</AbsoluteFill>
       <Svg>
         {tipA > 0.01 && <g opacity={tipA * (1 - 0.35 * fanA)}>
@@ -312,6 +341,12 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
       {T >= cM && <GridTags T={T} dots={dots} c={gc} o={smooth(lin(T, cM + 0.6, cM + 1.2))} />}
     </AbsoluteFill>
     <GridAreas T={T} c={gc} />
+    {ttlA > 0.01 && <div style={{position: 'absolute', left: 64 + (960 - 64) * (1 - lift), top: 112 + (400 - 112) * (1 - lift),
+      transform: `translateX(${-50 * (1 - lift)}%)`, textAlign: lift > 0.5 ? 'left' : 'center', opacity: ttlA, whiteSpace: 'nowrap'}}>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 104 - 60 * lift, color: K.white, letterSpacing: '-0.01em'}}>
+        This film is a <span style={{opacity: 0.25 + 0.75 * scenA, color: scenA > 0.5 && lift < 0.5 ? '#F4E3C8' : K.white}}>scenario</span></div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 30 - 12 * lift, color: K.mist, marginTop: 14 - 10 * lift, opacity: subA}}>built on one assumption about timing</div>
+    </div>}
     <div style={{opacity: morph}}><Title t="Ten thousand runs" sub="one set of policy choices · one dot = one simulated future, coloured by how it went" /></div>
     {cap && <div style={{position: 'absolute', left: morph > 0.5 ? 110 : 64, top: morph > 0.5 ? 196 : 22, right: 360, fontFamily: F_MACHINE, fontSize: 16, lineHeight: 1.35, color: MISTC}}>{cap}</div>}
     <TagFlight T={T} t0={t0} gc={gc} dots={dots} push={push} />

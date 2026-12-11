@@ -1,133 +1,90 @@
 // P2-021 · L47 "The encryption episode is a useful template. A specific dangerous capability appeared, the government asked the
-// labs to pause it, and the defences were upgraded while the rest of AI development carried on." (span 0 -> 11.18)
-// N30 (review 5): a TREE of capabilities, not one tube. AI development is the trunk; each capability is a branch with its own
-// growth spurts (coding, language, mathematics, biology, robotics, two unnamed limbs), twigs sprouting as they go. On
-// "capability" a new shoot (breaking encryption) springs off low on the trunk and races toward the steel wall of the
-// encryption in use. On "pause" a steel clamp closes on its tip: that one branch stops, dimmed, pulsing. On "upgraded" the
-// wall takes three new plates (post-quantum, NSA advisory 2 Dec 2026). On "the rest ... carried on" every other branch keeps
-// growing past it. The steel clamp is the pause device P2-023 turns into a rule. No page cards (both pages were already
-// shown in L43 / P2-015: no reuse). Strokes and buds, no nodes or hairline mesh (N14).
+// labs to pause it, and the defences were upgraded while the rest of AI development carried on." (span 0 -> 11.02)
+// Batch 4 (11 Dec): the capability tree is grown out of the film's node-mind network (nodeTree.ts): AI development is a steel
+// trunk of nodes; each capability is a branch of nodes and hairline links (coding, language, mathematics, biology, robotics,
+// two unnamed limbs), every one on its own clock with growth spurts, sprouting side shoots, cross-links re-routing each epoch
+// and searches flooding out from the root until a pathway snaps bold. On "capability" a new branch (breaking encryption) races
+// off low on the trunk toward the steel wall of the encryption in use; on "pause" the steel clamp closes on its leading tip:
+// that branch's clock stops, it dims and pulses, its links stop re-routing. On "upgraded" the wall takes three new plates
+// (post-quantum, NSA advisory 2 Dec 2026). The rest keeps growing past it. Slow push throughout.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE, F_NARRATOR, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, Head, MIST, STEEL, WHITE, cue, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, Head, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT} from './kit';
+import {BranchSpec, drawClamp, drawForest, grow, mainAt} from './nodeTree';
 
-const END = 11.18;
+const END = 11.02;
 type P = [number, number];
-export const bez = (a: P, b: P, c: P, d: P, u: number): P => { const v = 1 - u;
-  return [v * v * v * a[0] + 3 * v * v * u * b[0] + 3 * v * u * u * c[0] + u * u * u * d[0], v * v * v * a[1] + 3 * v * v * u * b[1] + 3 * v * u * u * c[1] + u * u * u * d[1]]; };
-type Br = {par: number; u: number; P: [P, P, P, P]; w0: number; w1: number; col: string; g0: number; g1: number; om: number; ph: number; label?: string; lu?: number; right?: boolean};
-
-const TRUNK: [P, P, P, P] = [[760, 900], [774, 700], [728, 470], [748, 250]];
-const DANGER_COL = INKS[2], WALL_X = 1660, WALL_T = 470, WALL_B = 880, PAUSE_G = 0.7;
-// [attach on trunk, end point, bend, ink, growth from -> to, spurt rate, phase, label, label point along the branch, label left]
-const MAIN: [number, P, number, string, number, number, number, number, string, number, boolean][] = [
-  [0.30, [300, 600], 60, INKS[6], 0.55, 0.88, 1.3, 0.4, 'biology', 0.62, true],
-  [0.50, [250, 360], 70, INKS[5], 0.60, 0.97, 2.1, 1.9, 'coding', 0.6, true],
-  [0.70, [520, 215], 40, INKS[1], 0.66, 0.99, 1.6, 3.1, 'language', 0.55, true],
-  [0.80, [1030, 150], -50, INKS[3], 0.48, 0.93, 1.1, 5.0, 'mathematics', 0.62, false],
-  [0.62, [1180, 380], -70, INKS[0], 0.55, 0.94, 1.8, 2.4, 'robotics', 0.62, false],
-  [0.40, [960, 585], -40, INKS[5], 0.35, 0.80, 2.6, 4.1, '', 0, false],
-  [0.78, [560, 300], 30, INKS[6], 0.40, 0.85, 1.4, 0.9, '', 0, false],
+const DANGER_COL = INKS[2], WALL_X = 1660, WALL_T = 470, WALL_B = 860, PAUSE_G = 0.7;
+// [attach on trunk (0..1), end point, ink, growth from -> to (share of its steps), spurt rate, phase, label, label left]
+const MAIN: [number, P, string, number, number, number, number, string, boolean][] = [
+  [0.30, [380, 610], INKS[6], 0.50, 0.86, 1.3, 0.4, 'biology', true],
+  [0.50, [330, 370], INKS[5], 0.55, 0.95, 2.1, 1.9, 'coding', true],
+  [0.72, [620, 205], INKS[1], 0.58, 0.97, 1.6, 3.1, 'language', true],
+  [0.82, [1230, 175], INKS[3], 0.45, 0.92, 1.1, 5.0, 'mathematics', false],
+  [0.60, [1400, 360], INKS[0], 0.50, 0.92, 1.8, 2.4, 'robotics', false],
+  [0.42, [1180, 560], INKS[5], 0.35, 0.80, 2.6, 4.1, '', false],
+  [0.80, [700, 290], INKS[6], 0.40, 0.85, 1.4, 0.9, '', false],
+  [0.66, [1090, 300], INKS[4], 0.30, 0.78, 2.0, 1.2, '', false],
 ];
-
-export const ctrl = (a: P, d: P, bend: number): [P, P, P, P] => {
-  const dx = d[0] - a[0], dy = d[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, s = ny > 0 ? -1 : 1;   // bend upward
-  return [a, [a[0] + dx * 0.3 + nx * bend * s, a[1] + dy * 0.3 + ny * bend * s - 30], [a[0] + dx * 0.7 + nx * bend * 0.5 * s, a[1] + dy * 0.7 + ny * bend * 0.5 * s - 10], d];
-};
-
-const build = () => {
-  const r = rng(4711), br: Br[] = [];
-  br.push({par: -1, u: 0, P: TRUNK, w0: 24, w1: 7, col: STEEL, g0: 0.82, g1: 1, om: 0.9, ph: 0});
-  // twigs: alternate sides, leaning up, each with its own spurts; a second order on the longer ones
-  const twigs = (k: number, n: number, lmin: number, lvar: number, w0: number, depth: number) => {
-    for (let q = 0; q < n; q++) {
-      const tu = 0.22 + q * (0.66 / n) + r() * 0.06, p0 = bez(...br[k].P, tu), p1 = bez(...br[k].P, tu + 0.02);
-      const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) + (q % 2 ? 1 : -1) * (0.5 + r() * 0.4);
-      const len = lmin + r() * lvar, d: P = [p0[0] + Math.cos(ang) * len, p0[1] + Math.sin(ang) * len - 20];
-      const j = br.length;
-      br.push({par: k, u: tu, P: ctrl(p0, d, 8 + r() * 14), w0, w1: 1, col: br[k].col, g0: 0.1 + r() * 0.3, g1: 0.75 + r() * 0.25, om: 1 + r() * 1.6, ph: r() * 6});
-      if (depth > 1 && len > 110) twigs(j, 2, 30, 40, 1.6, depth - 1);
-    }
-  };
-  for (const [u, end, bend, col, g0, g1, om, ph, label, lu, right] of MAIN) {
-    const k = br.length;
-    br.push({par: 0, u, P: ctrl(bez(...TRUNK, u), end, bend), w0: 11 - u * 4, w1: 2.6, col, g0, g1, om, ph, label: label || undefined, lu, right});
-    twigs(k, 5, 80, 110, 3.2, 2);
-  }
-  return br;
-};
+const TRUNK_STEPS = 56, DANGER = MAIN.length + 1;
+const SPECS: BranchSpec[] = [
+  {ink: STEEL, root: [880, 860], dir: -Math.PI / 2, target: [868, 240], steps: TRUNK_STEPS, step: 11.5, seed: 4711, twig: 0.12, twigLen: 5, wander: 0.18},
+  ...MAIN.map(([u, end, ink], k) => { const L = Math.hypot(end[0] - 880, end[1] - (860 - u * 620));
+    return {ink, attach: {branch: 0, step: u * TRUNK_STEPS}, target: end, steps: Math.round(L / 9), step: 9, seed: 900 + k * 17, twig: 0.5, twigLen: 11} as BranchSpec; }),
+  {ink: DANGER_COL, attach: {branch: 0, step: 0.14 * TRUNK_STEPS}, target: [1600, 720], steps: 80, step: 9, seed: 3301, twig: 0.5, twigLen: 8, wander: 0.3},
+];
 
 export const Template: React.FC = () => {
   const t = useT(0);
   const c = useMemo(() => ({cap: cue('L47', 'capability'), pause: cue('L47', 'pause'), up: cue('L47', 'upgraded'), rest: cue('L47', 'rest')}), []);
-  const br = useMemo(build, []);
-  const DP = useMemo(() => ctrl(bez(...TRUNK, 0.16), [1470, 690], 50), []);
+  const F = useMemo(() => grow(SPECS), []);
   // independent growth: each branch has its own spurts (monotonic: rate 1 + 0.8 cos)
-  const grow = (b: Br) => { const s = (x: number) => x + 0.8 * Math.sin(b.om * x + b.ph) / b.om; return b.g0 + (b.g1 - b.g0) * (s(t) - s(0)) / (s(END) - s(0)); };
-  const gd = t < c.cap ? 0 : PAUSE_G * Math.pow(Math.min(1, u01(t, c.cap, c.pause)), 0.85);     // the dangerous shoot: fast, then held
+  const g = (g0: number, g1: number, om: number, ph: number) => { const s = (x: number) => x + 0.8 * Math.sin(om * x + ph) / om; return g0 + (g1 - g0) * (s(t) - s(0)) / (s(END) - s(0)); };
+  const dSteps = SPECS[DANGER].steps;
+  const gd = t < c.cap ? 0 : PAUSE_G * dSteps * Math.pow(Math.min(1, u01(t, c.cap, c.pause)), 0.85) + 1;   // the dangerous branch: fast, then held
+  const clock = [g(0.86, 1, 0.9, 0) * TRUNK_STEPS, ...MAIN.map(([, , , g0, g1, om, ph], k) => g(g0, g1, om, ph) * SPECS[k + 1].steps), gd];
   const clampK = snap(u01(t, c.pause - 0.08, c.pause + 0.18));
+  const held = SPECS.map((_, b) => (b === DANGER ? smooth(u01(t, c.pause, c.pause + 0.4)) : 0));
+  const push = 1 + 0.045 * t / END;
+  const tip = useMemo(() => { const k = mainAt(F, DANGER, PAUSE_G * dSteps), k0 = mainAt(F, DANGER, PAUSE_G * dSteps - 2); return {x: F.x[k], y: F.y[k], ang: Math.atan2(F.y[k] - F.y[k0], F.x[k] - F.x[k0])}; }, [F, dSteps]);
   const canvas = useCanvas((ctx) => {
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = STEEL; ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(560, 900); ctx.lineTo(960, 900); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.translate(960, 540); ctx.scale(push, push); ctx.translate(-960, -540);
+    ctx.strokeStyle = STEEL; ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(680, 862); ctx.lineTo(1080, 862); ctx.stroke(); ctx.globalAlpha = 1;
     // the encryption in use: a steel wall; three plates on "upgraded"
     ctx.fillStyle = STEEL; ctx.globalAlpha = 0.9; ctx.fillRect(WALL_X, WALL_T, 10, WALL_B - WALL_T);
     for (let k = 1; k <= 3; k++) { const p = snap(u01(t, c.up + 0.12 * (k - 1), c.up + 0.12 * (k - 1) + 0.3)); if (p <= 0) continue;
       ctx.globalAlpha = 0.9 * p; ctx.fillRect(WALL_X - 14 * k, WALL_T + 40 * (1 - p), 9, WALL_B - WALL_T); }
     ctx.globalAlpha = 1;
-    const stroke = (P4: [P, P, P, P], w0: number, w1: number, col: string, g: number, alpha: number) => {
-      const K = 36; let prev = P4[0];
-      ctx.strokeStyle = col; ctx.globalAlpha = alpha;
-      for (let k0 = 0; k0 < K; k0 += 6) {          // a few long runs (not short segments): a dimmed branch stays one even stroke
-        ctx.lineWidth = w0 + (w1 - w0) * g * (k0 + 3) / K; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]);
-        for (let k = k0 + 1; k <= Math.min(K, k0 + 6); k++) { prev = bez(...P4, g * k / K); ctx.lineTo(prev[0], prev[1]); }
-        ctx.stroke(); }
-    };
-    // shown growth: a branch or twig waits for its parent's shown tip to pass it (parents come first in the list)
-    const E: number[] = [];
-    br.forEach((b, i) => { const g = grow(b); E[i] = b.par < 0 ? g : E[b.par] < b.u ? 0 : Math.min(g, (E[b.par] - b.u) * (b.par > 0 ? 2.2 : 4)); });
-    br.forEach((b, i) => {
-      const g = E[i]; if (g <= 0.01) return;
-      stroke(b.P, b.w0, b.w1, b.col, g, b.par > 0 ? 0.75 : 0.95);
-      const tp = bez(...b.P, g), sp = 0.5 + 0.5 * Math.cos(b.om * t + b.ph);       // the bud: a small pulse on each spurt
-      ctx.globalAlpha = 1; ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(tp[0], tp[1], (b.par > 0 ? 2.4 : 4.2) + (b.par === 0 ? 1.6 * sp : 0), 0, 6.283); ctx.fill();
-    });
-    // the dangerous shoot
-    if (gd > 0) {
-      const held = t > c.pause + 0.15, dim = held ? 0.55 + 0.2 * Math.abs(Math.sin((t - c.pause) * 2.2)) : 1;
-      stroke(DP, 10, 5, DANGER_COL, gd, dim);
-      const tp = bez(...DP, gd), t2 = bez(...DP, gd - 0.01);
-      ctx.globalAlpha = dim; ctx.fillStyle = DANGER_COL; ctx.beginPath(); ctx.arc(tp[0], tp[1], 8, 0, 6.283); ctx.fill();
-      if (clampK > 0) {                                              // the clamp: two steel jaws close across the tip, joined behind it
-        const ang = Math.atan2(tp[1] - t2[1], tp[0] - t2[0]), gap = 34 - 22 * clampK;
-        ctx.save(); ctx.translate(tp[0], tp[1]); ctx.rotate(ang); ctx.globalAlpha = clampK; ctx.fillStyle = STEEL;
-        ctx.fillRect(-4, -gap - 20, 12, 20); ctx.fillRect(-4, gap, 12, 20); ctx.fillRect(8, -gap - 20, 6, 2 * gap + 40);
-        ctx.restore();
-      }
-      ctx.globalAlpha = 1;
-    }
+    const [PX, PY] = drawForest(ctx, F, {t, clock, held, inks: [INKS[0], INKS[1], INKS[5], INKS[6], INKS[3]], sway: 8, searches: 3});
+    if (clampK > 0) { const k = mainAt(F, DANGER, PAUSE_G * dSteps); drawClamp(ctx, PX[k] + 6 * Math.cos(tip.ang), PY[k] + 6 * Math.sin(tip.ang), tip.ang, clampK, STEEL, 1.15); }
   }, [t]);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
+  // labels sit by each branch's main line where it will have grown to by the middle of the shot (they move with the push)
+  const labels = useMemo(() => MAIN.map(([, , ink, g0, g1, , , label, left], k) => { if (!label) return null; const i = mainAt(F, k + 1, g1 * SPECS[k + 1].steps); return {x: F.x[i], y: F.y[i], label, ink, left, k, full: g1 * SPECS[k + 1].steps}; }), [F]);
+  const P = (x: number, y: number): P => [960 + (x - 960) * push, 540 + (y - 540) * push];
+  const [tx, ty] = P(tip.x, tip.y);
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Head t="A template" sub="the encryption episode, late 2026" />
-    <div style={{position: 'absolute', right: W - 734, top: 846, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>AI development</div>{/* G9: beside the trunk's base, not under it */}
-    {br.filter((b) => b.label).map((b) => { const [lx, ly] = b.P[3], near = smooth(u01(Math.min(grow(b), (grow(br[0]) - b.u) * 4) / b.g1, 0.45, 0.6));
-      return <div key={b.label} style={{position: 'absolute', ...(b.right ? {right: W - lx + 14} : {left: lx + 14}), top: ly - 20, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 12px #000',
-        fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: b.col, whiteSpace: 'nowrap', opacity: 0.95 * near}}>{b.label}</div>; })}
-    <div style={{position: 'absolute', right: W - WALL_X - 10, top: WALL_T - 44, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>encryption in use</div>
-    <Lab2 x={930} y={840} t="a dangerous capability" o={a(c.cap)} />
-    <div style={{position: 'absolute', left: 930, top: 848, fontFamily: F_MACHINE, fontSize: 22, color: DANGER_COL, opacity: 0.9 * a(c.cap + 0.3)}}>breaking encryption</div>
-    <Lab2 x={1330} y={690} t="paused" o={a(c.pause)} />
-    <div style={{position: 'absolute', left: 1330, top: 700, opacity: a(c.pause + 0.3), fontFamily: F_MACHINE, fontSize: 22, color: MIST, whiteSpace: 'nowrap'}}>the NSA asked<br />two labs to pause<br />(New York Times)</div>
-    <Lab2 x={WALL_X - 60} y={540} t="defences upgraded" o={a(c.up - 0.1)} right />
-    <div style={{position: 'absolute', right: W - WALL_X + 60, top: 550, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
-    <Lab2 x={1190} y={120} t="the rest of AI development carries on" o={a(c.rest)} />
-    <Caption tr top={40} t="Illustrative: capabilities as branches · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" o={a(0.3)} />
+    <div style={{position: 'absolute', right: W - 860, top: 826, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>AI development</div>{/* G9: beside the trunk's base, not under it */}
+    {labels.map((l) => { if (!l) return null; const [x, y] = P(l.x, l.y);
+      return <div key={l.label} style={{position: 'absolute', ...(l.left ? {right: W - x + 34} : {left: x + 34}), top: y - 22, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 12px #000',
+        fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: l.ink, whiteSpace: 'nowrap', opacity: 0.95 * a(0.2, 0.6) * smooth(u01(clock[l.k + 1] / l.full, 0.7, 0.86))}}>{l.label}</div>; })}
+    <div style={{position: 'absolute', right: W - P(WALL_X + 10, 0)[0], top: P(0, WALL_T)[1] - 44, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>encryption in use</div>
+    <Lab2 x={960} y={828} t="a dangerous capability" o={a(c.cap)} />
+    <div style={{position: 'absolute', left: 960, top: 836, fontFamily: F_MACHINE, fontSize: 22, color: DANGER_COL, opacity: 0.9 * a(c.cap + 0.3), textShadow: HALO}}>breaking encryption</div>
+    <Lab2 x={tx - 150} y={ty - 96} t="paused" o={a(c.pause)} />
+    <div style={{position: 'absolute', left: tx - 150, top: ty - 92, opacity: a(c.pause + 0.3), fontFamily: F_MACHINE, fontSize: 22, color: MIST, lineHeight: 1.3, textShadow: HALO}}>the NSA asked two labs<br />to pause (New York Times)</div>
+    <Lab2 x={P(WALL_X, 0)[0] - 60} y={530} t="defences upgraded" o={a(c.up - 0.1)} right />
+    <div style={{position: 'absolute', right: W - P(WALL_X, 0)[0] + 60, top: 540, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
+    <Lab2 x={110} y={794} t="the rest of AI development carries on" o={a(c.rest)} />
+    <Caption tr top={40} t="Illustrative: capabilities as branches of one network · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" o={a(0.3)} />
   </AbsoluteFill>;
 };
 
+const HALO = '0 0 6px #000, 0 0 3px #000, 0 0 12px #000';
 const Lab2: React.FC<{x: number; y: number; t: string; o: number; right?: boolean}> = ({x, y, t, o, right}) => (
-  <div style={{position: 'absolute', ...(right ? {right: W - x} : {left: x}), top: y - 34, opacity: o, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, color: WHITE, whiteSpace: 'nowrap'}}>{t}</div>
+  <div style={{position: 'absolute', ...(right ? {right: W - x} : {left: x}), top: y - 34, opacity: o, textShadow: HALO, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, color: WHITE, whiteSpace: 'nowrap'}}>{t}</div>
 );

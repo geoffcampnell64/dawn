@@ -95,66 +95,117 @@ export const Drift: React.FC<{at: number}> = ({at}) => {
 };
 
 // ======================= P7-006 · "A few megacorporations end up owning the zones, the robot fleets and the Moon, and everyone else loses
-// the leverage to change that." Illustrative. The zones (real deepwater ports, as in Part Five), the robot fleets beside them and the
-// Moon's two planned bases, each in its own owner's ink; on "A few" the inks collapse, one by one, to three owners. On "everyone
-// else" the people (ember, the world's largest cities) dim.
+// the leverage to change that." Illustrative. Batch 4 (Geoff): three corporations only, three inks, and the map visibly DIVIDED between
+// them: on "A few megacorporations" three territories grow out from their seats until the land is carved up (Voronoi cells of a few
+// seats per owner, merged by owner, clipped to the land, hard borders where two owners meet). "the zones": the real deepwater-port zones
+// (as in Part Five) light up in their territory's ink; "the robot fleets": a swarm beside each; "and the Moon": the Moon split between two
+// of them. "everyone else loses the leverage": the people (ember, the world's largest cities) dim.
 const land = feature(land110 as never, (land110 as never as {objects: {land: never}}).objects.land) as never;
-// G12 (11 Dec (2)): the film's shared map ground (p3b/Outbreak): slate sea, light land, hairline borders; whole world, above y 900
-const proj = geoEqualEarth().fitExtent([[60, 250], [1500, 900]], {type: 'Sphere'} as never);
+// G12 (11 Dec (2)): the film's shared map ground (p3b/Outbreak): slate sea, light land, hairline borders; whole world, above y 880
+const proj = geoEqualEarth().fitExtent([[60, 250], [1500, 880]], {type: 'Sphere'} as never);
 const landPath = new Path2D(geoPath(proj)(land) ?? '');
 const spherePath = new Path2D(geoPath(proj)({type: 'Sphere'} as never) ?? '');
 const borderPath = new Path2D(geoPath(proj)(mesh(countries110 as never, (countries110 as never as {objects: {countries: never}}).objects.countries, (a: unknown, b: unknown) => a !== b) as never) ?? '');
 const NAMED_PORTS = ['Rotterdam', 'Jebel Ali', 'Singapore', 'Shanghai', 'Los Angeles', 'Santos', 'Durban'];
-const PORTS: [string, number, number][] = [['Tanger Med', 35.89, -5.5], ['Algeciras', 36.13, -5.44], ['Rotterdam', 51.95, 4.05], ['Jebel Ali', 25.01, 55.06],
+const PORTS: [string, number, number][] = [['Tanger Med', 35.89, -5.5], ['Rotterdam', 51.95, 4.05], ['Jebel Ali', 25.01, 55.06],
   ['Singapore', 1.26, 103.84], ['Shanghai', 30.63, 122.07], ['Busan', 35.08, 129.08], ['Los Angeles', 33.73, -118.26], ['Houston', 29.73, -95.02],
   ['Santos', -23.98, -46.3], ['Durban', -29.87, 31.03], ['Mumbai', 18.95, 72.95], ['Port Hedland', -20.31, 118.58], ['Lagos', 6.43, 3.38], ['Valparaíso', -33.03, -71.63]];
 const CITIES: [number, number][] = [[35.7, 139.7], [28.6, 77.2], [31.2, 121.5], [23.8, 90.4], [19.4, -99.1], [-23.5, -46.6], [30.0, 31.2], [19.1, 72.9], [39.9, 116.4],
   [22.6, 88.4], [24.9, 67.0], [6.5, 3.4], [40.7, -74.0], [34.7, 135.5], [-34.6, -58.4], [41.0, 29.0], [13.8, 100.5], [-4.3, 15.3], [14.6, 121.0], [51.5, -0.1],
   [-6.2, 106.8], [4.7, -74.1], [-12.0, -77.0], [55.8, 37.6], [37.6, 127.0], [33.6, 73.0], [9.0, 38.7], [-1.3, 36.8], [48.9, 2.4], [41.9, -87.6]];
+// the three owners: one ink each (machine inks; never ember, which is people)
+const CORP = [{name: 'corporation A', ink: '#7A4DFF', lab: [-98, 40] as [number, number]}, {name: 'corporation B', ink: '#19E3A1', lab: [18, 12] as [number, number]},
+  {name: 'corporation C', ink: '#FF3D7F', lab: [104, 40] as [number, number]}];
+// their seats (lon, lat, owner): a few per owner so the borders run across continents, not along them
+const SEATS: [number, number, number][] = [[-100, 45, 0], [-65, -20, 0], [-80, 8, 0], [-150, 62, 0],
+  [10, 50, 1], [20, 2, 1], [25, -28, 1], [48, 30, 1], [40, 58, 1],
+  [95, 58, 2], [112, 28, 2], [78, 20, 2], [135, -25, 2], [140, 45, 2]];
+const SP = SEATS.map(([lo, la]) => proj([lo, la])!);
+// Voronoi cells (screen space) by half-plane clipping; each edge remembers which seat's bisector made it (-1 = frame)
+type Pt = {x: number; y: number; e: number};
+const CELLS = SP.map((p, i) => {
+  let poly: Pt[] = [{x: -50, y: -50, e: -1}, {x: W + 50, y: -50, e: -1}, {x: W + 50, y: H + 50, e: -1}, {x: -50, y: H + 50, e: -1}];
+  SP.forEach((q, j) => {
+    if (j === i) return;
+    const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, nx = q[0] - p[0], ny = q[1] - p[1];
+    const side = (v: Pt) => (v.x - mx) * nx + (v.y - my) * ny;                 // <= 0: on p's side
+    const out: Pt[] = [];
+    for (let k = 0; k < poly.length; k++) {
+      const a = poly[k], b = poly[(k + 1) % poly.length], sa = side(a), sb = side(b);
+      if (sa <= 0) out.push(a);
+      if ((sa <= 0) !== (sb <= 0)) { const u = sa / (sa - sb); out.push({x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, e: sa <= 0 ? j : a.e}); }
+    }
+    poly = out;
+  });
+  return poly;
+});
+const ownerOf = (x: number, y: number) => { let bi = 0, bd = 1e12; SP.forEach((p, i) => { const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; bi = i; } }); return SEATS[bi][2]; };
+const PORT_OWNER = PORTS.map(([, la, lo]) => { const p = proj([lo, la])!; return ownerOf(p[0], p[1]); });
 export const Zones: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({few: cue('L135', 'few'), zones: cue('L135', 'zones'), robot: cue('L135', 'robot'), moon: cue('L135', 'Moon'), every: cue('L135', 'everyone'), lev: cue('L135', 'leverage')}), []);
-  const owner0 = (i: number) => i % 7, three = [1, 2, 3];
-  const ownerAt = (i: number, kind: number) => { const tc = C.few + 0.4 + kind * 0.9 + (i % 5) * 0.12; return t >= tc ? three[(i * 7 + kind) % 3] : owner0(i + kind * 3); };
+  const C = useMemo(() => ({few: cue('L135', 'few'), mega: cue('L135', 'megacorporations', 1, true), zones: cue('L135', 'zones'), robot: cue('L135', 'robot'), moon: cue('L135', 'Moon'),
+    every: cue('L135', 'everyone'), lev: cue('L135', 'leverage')}), []);
+  const grow = smooth(u01(t, C.few - 0.1, C.mega + 0.5));                       // the territories spread from their seats
   const ep = Math.floor(t / 0.6);
   const canvas = useCanvas((ctx) => {
     ctx.fillStyle = '#16283A'; ctx.fill(spherePath);
     ctx.fillStyle = '#C5CCD3'; ctx.fill(landPath);
     ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 0.7; ctx.stroke(borderPath);
     ctx.strokeStyle = 'rgba(200,215,230,0.5)'; ctx.lineWidth = 1.2; ctx.stroke(spherePath);
-    ctx.strokeStyle = '#0A1018'; ctx.lineWidth = 1.5;                          // dark edges so every ink reads on the light land
+    // the territories: each owner's cells, inside a radius that grows from its seats, clipped to the land
+    if (grow > 0) {
+      const R = lerp(0, 1100, grow);
+      for (let o = 0; o < 3; o++) {
+        ctx.save(); ctx.clip(landPath);
+        ctx.beginPath(); SP.forEach((p, i) => { if (SEATS[i][2] === o) { ctx.moveTo(p[0] + R, p[1]); ctx.arc(p[0], p[1], R, 0, Math.PI * 2); } }); ctx.clip();
+        ctx.beginPath(); CELLS.forEach((c, i) => { if (SEATS[i][2] !== o) return; c.forEach((v, k) => (k ? ctx.lineTo(v.x, v.y) : ctx.moveTo(v.x, v.y))); ctx.closePath(); });
+        ctx.globalAlpha = 0.62; ctx.fillStyle = CORP[o].ink; ctx.fill(); ctx.globalAlpha = 1;
+        // the hard border where this owner meets another (only edges made by another owner's seat)
+        ctx.strokeStyle = '#0A1018'; ctx.lineWidth = 3;
+        CELLS.forEach((c, i) => { if (SEATS[i][2] !== o) return; c.forEach((v, k) => { const w = c[(k + 1) % c.length];
+          if (v.e >= 0 && SEATS[v.e][2] !== o) { ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(w.x, w.y); ctx.stroke(); } }); });
+        ctx.restore();
+      }
+      ctx.strokeStyle = '#2A3440'; ctx.lineWidth = 1.4; ctx.stroke(landPath);
+    }
+    ctx.strokeStyle = '#0A1018'; ctx.lineWidth = 1.5;                          // dark edges so every ink reads on the land
     // people: the largest cities, ember; they dim on "everyone else loses the leverage"
     const dim = 1 - 0.75 * u01(t, C.every, C.lev + 0.4);
     CITIES.forEach(([la, lo], i) => { const p = proj([lo, la]); if (!p) return; const r = 4 + (i % 3) + Math.sin(t * 2 + i) * 0.8;
-      ctx.globalAlpha = 0.85 * dim; ctx.fillStyle = EMB.hot; ctx.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); ctx.strokeRect(p[0] - r, p[1] - r, r * 2, r * 2); });
+      ctx.globalAlpha = 0.9 * dim * fade(t, at + 0.3, at + 0.8); ctx.fillStyle = EMB.hot; ctx.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); ctx.strokeRect(p[0] - r, p[1] - r, r * 2, r * 2); });
     ctx.globalAlpha = 1;
-    // zones (squares at the ports) and their robot fleets (a drifting swarm of small squares beside each)
+    // the zones (squares at the ports) and their robot fleets, in the territory's ink
     PORTS.forEach(([, la, lo], i) => {
       const p = proj([lo, la]); if (!p) return;
-      const o = u01(t, at + 0.2 + i * 0.06, at + 0.4 + i * 0.06);
-      ctx.globalAlpha = o; ctx.fillStyle = INKS[ownerAt(i, 0)]; ctx.fillRect(p[0] - 9, p[1] - 9, 18, 18); ctx.strokeRect(p[0] - 9, p[1] - 9, 18, 18);
-      const fo = o * fade(t, C.robot - 0.6, C.robot);
-      ctx.fillStyle = INKS[ownerAt(i, 1)]; ctx.globalAlpha = fo;
-      for (let k = 0; k < 7; k++) { const a = hash(i * 13 + k, ep) * Math.PI * 2, d = 16 + hash(k * 5, i + ep) * 22, qx = p[0] + Math.cos(a) * d - 3, qy = p[1] + Math.sin(a) * d - 3; ctx.fillRect(qx, qy, 6, 6); ctx.lineWidth = 1; ctx.strokeRect(qx, qy, 6, 6); }
+      const o = u01(t, C.zones - 0.2 + i * 0.04, C.zones + 0.1 + i * 0.04), ink = CORP[PORT_OWNER[i]].ink;
+      ctx.globalAlpha = o; ctx.fillStyle = ink; ctx.fillRect(p[0] - 10, p[1] - 10, 20, 20); ctx.lineWidth = 2.5; ctx.strokeRect(p[0] - 10, p[1] - 10, 20, 20);
+      const fo = o * fade(t, C.robot - 0.4, C.robot + 0.1);
+      ctx.globalAlpha = fo; ctx.lineWidth = 1;
+      for (let k = 0; k < 6; k++) { const a = hash(i * 13 + k, ep) * Math.PI * 2, d = 18 + hash(k * 5, i + ep) * 18, qx = p[0] + Math.cos(a) * d - 3, qy = p[1] + Math.sin(a) * d - 3; ctx.fillRect(qx, qy, 6, 6); ctx.strokeRect(qx, qy, 6, 6); }
     });
     ctx.globalAlpha = 1;
-    // the Moon: a disc at the right with its two planned south-pole bases
-    const mo = fade(t, C.moon - 1.2, C.moon - 0.4), mx = 1700, my = 330, mr = 120;
-    ctx.globalAlpha = mo; ctx.fillStyle = '#2A2724'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#6B6560'; ctx.stroke();
-    [[-30, 80], [26, 92]].forEach(([dx, dy], k) => { ctx.fillStyle = INKS[ownerAt(20 + k, 2)]; ctx.fillRect(mx + dx - 8, my + dy - 8, 16, 16); });
+    // the Moon: a disc at the right, split between two of the three
+    const mo = fade(t, C.moon - 0.9, C.moon - 0.2), mx = 1700, my = 400, mr = 120, split = smooth(u01(t, C.moon - 0.3, C.moon + 0.6));
+    ctx.globalAlpha = mo; ctx.fillStyle = '#5A5550'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    [[0, Math.PI * 0.15, Math.PI * 1.15], [2, Math.PI * 1.15, Math.PI * 2.15]].forEach(([o, a0, a1]) => {
+      ctx.globalAlpha = mo * 0.75 * split; ctx.fillStyle = CORP[o].ink; ctx.beginPath(); ctx.moveTo(mx, my); ctx.arc(mx, my, mr, a0, a0 + (a1 - a0) * split); ctx.closePath(); ctx.fill(); });
+    ctx.globalAlpha = mo; ctx.strokeStyle = '#0A1018'; ctx.lineWidth = 3;
+    if (split > 0.98) { ctx.beginPath(); ctx.moveTo(mx + Math.cos(Math.PI * 0.15) * mr, my + Math.sin(Math.PI * 0.15) * mr); ctx.lineTo(mx - Math.cos(Math.PI * 0.15) * mr, my - Math.sin(Math.PI * 0.15) * mr); ctx.stroke(); }
+    ctx.strokeStyle = '#8A847E'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.stroke();
     ctx.globalAlpha = 1;
   }, [t]);
+  const lab = (o: number) => { const p = proj(CORP[o].lab)!; return <div key={o} style={{position: 'absolute', left: p[0], top: p[1], transform: 'translate(-50%, -50%)', fontFamily: F_MACHINE, fontSize: 24,
+    color: '#F4F4F0', background: 'rgba(10,16,24,0.86)', border: `3px solid ${CORP[o].ink}`, padding: '3px 12px', borderRadius: 4, opacity: fade(t, C.mega - 0.2, C.mega + 0.4) * (1 - 0.4 * fade(t, C.zones, C.zones + 0.4))}}>{CORP[o].name}</div>; };
   return <AbsoluteFill>{canvas}
-    <Head t="Who owns the build-out" sub="each colour is one owner" o={fade(t, at, at + 0.5) * (1 - fade(t, C.few - 0.2, C.few + 0.2))} />
-    <Head t="A few owners" sub="three colours left" o={fade(t, C.few + 0.6, C.few + 1.1)} />
-    <Lab x={1700} y={470} t="the Moon" size={22} mono c={MIST} center o={fade(t, C.moon - 0.8, C.moon - 0.3)} />
-    {/* G9: the key sits under the title, out of the subtitle band; the biggest ports named directly */}
-    <div style={{position: 'absolute', left: 110, top: 206, fontFamily: F_MACHINE, fontSize: 21, opacity: fade(t, at + 0.6, at + 1.2)}}>
-      <span style={{color: WHITE}}>■ zones at deepwater ports · ▪ robot fleets · lunar bases</span><span style={{color: EMB.hot, opacity: fade(t, at + 0.9, at + 1.4)}}>   ■ people: the largest cities</span></div>
-    {PORTS.filter(([n]) => NAMED_PORTS.includes(n)).map(([n, la, lo], i) => { const p = proj([lo, la])!; return <div key={n} style={{position: 'absolute', left: p[0] + 14, top: p[1] + 12,
-      fontFamily: F_MACHINE, fontSize: 16, color: '#E8EEF2', background: 'rgba(10,18,28,0.8)', padding: '1px 6px', borderRadius: 4, opacity: fade(t, at + 0.8 + i * 0.05, at + 1.2 + i * 0.05)}}>{n}</div>; })}
-    <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners unnamed" o={fade(t, at + 0.3, at + 0.8)} />
+    <Head t="A few megacorporations" sub="illustrative · three owners divide the build-out" o={fade(t, at, at + 0.5)} />
+    {[0, 1, 2].map(lab)}
+    <Lab x={1700} y={540} t="the Moon" size={22} mono c={MIST} center o={fade(t, C.moon - 0.8, C.moon - 0.3)} />
+    {/* G9: the key sits under the title, out of the subtitle band */}
+    <div style={{position: 'absolute', left: 110, top: 200, fontFamily: F_MACHINE, fontSize: 21, opacity: fade(t, C.zones - 0.3, C.zones + 0.3)}}>
+      <span style={{color: WHITE}}>■ zones at deepwater ports{t > C.robot - 0.4 ? ' · ▪ robot fleets' : ''}</span><span style={{color: EMB.hot}}>   ■ people: the largest cities</span></div>
+    {PORTS.filter(([n]) => NAMED_PORTS.includes(n)).map(([n, la, lo], i) => { const p = proj([lo, la])!; return <div key={n} style={{position: 'absolute', left: p[0] + 16, top: p[1] + 12,
+      fontFamily: F_MACHINE, fontSize: 16, color: '#E8EEF2', background: 'rgba(10,18,28,0.8)', padding: '1px 6px', borderRadius: 4, opacity: fade(t, C.zones + 0.2 + i * 0.05, C.zones + 0.6 + i * 0.05)}}>{n}</div>; })}
+    <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners and borders invented" o={fade(t, at + 0.3, at + 0.8)} top={240} />
   </AbsoluteFill>;
 };
 

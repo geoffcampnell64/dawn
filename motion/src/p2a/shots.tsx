@@ -12,8 +12,11 @@ import {Racing} from './Threads';                                // P2-011: run 
 import {Holes, Mirror} from './Diagrams2';
 import {PaperLattice, PaperStatements} from './Papers';
 import {Autonomy, Uncrewed} from './Fallbacks';
-import {DualUseList} from './DualUse';                           // N25: the buzz-through dual-use list
+import {DualUseList} from './DualUse';                           // N25: the dual-use list (batch 4: held to be read)
+import {DesignEngine} from './DesignEngine';                     // batch 4: P2-017 one design engine, two targets
 import {FeedsDeepfake, PathogenDesign, RaceHandover, SwarmC2, TransparentSea} from './Reworks';   // v06 reworks (N26-N29 + P2-017 reuse)
+import {C2Battle, SeaGiuk} from './DualUseMaps';                 // review 7 batch 4: real-ground C2 battlefield + GIUK sensor chart
+import {FeedsTailored, Handover} from './DualUseHumans';          // review 7 batch 4: one synthetic presenter per viewer + the command hand-off
 import {Caption, Clip, lineStart, pcue} from './kit';
 import {Leaked, ReadLittle} from './Dec26';                  // 11 Dec L41 re-take: P2-007b, P2-009b
 
@@ -33,6 +36,8 @@ const D43 = lineStart('L43') - 99.019;
 const IN_DEC = pcue('L41', 'December') - 0.42, IT_CAN = pcue('L41', 'weaken') - 0.44, OR = pcue('L41', 'Or', 2) - 0.062, ANTH2 = pcue('L41', 'Anthropic', 2) - 0.1;
 const SOME = pcue('L41', 'Some', 2) - 0.1, PEOPLE = pcue('L41', 'People', 2) - 0.185, IN_SIM = pcue('L41', 'simulation') - 0.565, END41 = lineStart('L43') - 0.089;
 const mv = (id: string, a: number, b: number, C: React.FC<ShotProps>): Shot => ({id, a: a + D43, b: b + D43, C, o: a});
+// same cut points, but the shot gets the NEW Part time as `at` (its cues are pcue() words on the 11 Dec take)
+const nw = (id: string, a: number, b: number, C: React.FC<ShotProps>): Shot => ({id, a: a + D43, b: b + D43, C});
 
 export const SHOTS: Shot[] = [
   {id: 'P2-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent over the campus (cardout/CardExit)
@@ -57,14 +62,14 @@ export const SHOTS: Shot[] = [
   mv('P2-014a tls', 115.30, 118.08, Tls),
   mv('P2-014b grid', 118.08, 120.83, Grid),
   mv('P2-015 statements', 120.83, 147.45, PaperStatements),   // v06: every highlight held >= 1.2 s (N23)
-  mv('P2-017 design', 147.45, 154.48, PathogenDesign),        // reuse fix: one design engine, two uses (was the Pixabay 76395 clip shared with P3-010)
+  {id: 'P2-017 design', a: 147.45 + D43, b: 154.48 + D43, C: DesignEngine},   // batch 4: one engine, the target swings from a disease protein to human cells (live word cues)
   mv('P2-018 mirror', 154.48, 164.08, Mirror),                // N24: abundance contrast added
-  mv('P2-019a holes', 164.08, 169.50, Holes),
-  mv('P2-019b dual-use list', 169.50, 171.48, DualUseList),   // N25
-  mv('P2-019c swarm C2', 171.48, 174.72, SwarmC2),            // N26: command-and-control board
-  mv('P2-019d transparent sea', 174.72, 179.48, TransparentSea),   // N27: the ocean goes transparent
-  mv('P2-020 feeds', 179.48, 188.23, FeedsDeepfake),          // N28: tailored deepfake feeds (was the crowd network motif)
+  mv('P2-019a holes', 164.08, 167.83, Holes),                // batch 4: ends 0.5 s after the attack path lands; the list takes the rest
+  {id: 'P2-019b dual-use list', a: 167.83 + D43, b: 171.48 + D43, C: DualUseList},   // N25; batch 4: in on 'just as fast for attackers', held 3.65 s to 'Drone'
+  nw('P2-019c swarm C2', 171.48, 174.72, C2Battle),           // batch 4: C2 screen on real terrain, APP-6 units, swarm tracks, moving front (was Reworks SwarmC2)
+  nw('P2-019d transparent sea', 174.72, 179.48, SeaGiuk),    // batch 4: GIUK bathymetric chart, arrays + cable sensing, every sub held (was TransparentSea)
+  nw('P2-020 feeds', 179.48, 188.23, FeedsTailored),         // batch 4: one synthetic presenter, a video per viewer, the AI plan, small group vs state (was FeedsDeepfake)
   mv('L46a perdix', 188.23, 193.53, Autonomy),
   mv('L46b uncrewed', 193.53, 197.63, Uncrewed),
-  mv('L46c handover', 197.63, 203.963, RaceHandover),         // N29: the command-chair domino cascade (was the rivals network motif)
+  nw('L46c handover', 197.63, 203.963, Handover),            // batch 4: command console, rival delegates, decision window collapses, 4-stage hand-off (was RaceHandover)
 ];

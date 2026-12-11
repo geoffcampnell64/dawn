@@ -61,7 +61,7 @@ export const Timeline: React.FC<{win: [number, number]; year: number; events: TL
       <text x={xT - 10} y={AX.y - 22} fill={VC.paper} fontFamily={F_MACHINE} fontSize={20} textAnchor="end" opacity={0.8}>today</text></>}
     {events.filter((e) => e.op > 0 && inWin(e.y)).map((e, i) => <g key={i} opacity={e.op}>
       <rect x={X(e.y) - 5} y={AX.y - 5} width={10} height={10} fill={e.c} />
-      {e.top && <text x={X(e.y)} y={AX.y - 50} fill={e.c} fontFamily={F_MACHINE} fontSize={24} textAnchor="middle">{e.top}</text>}
+      {e.top && <text x={Math.min(1896 - 7.2 * e.top.length, Math.max(24 + 7.2 * e.top.length, X(e.y)))} y={AX.y - 50} fill={e.c} fontFamily={F_MACHINE} fontSize={24} textAnchor="middle">{e.top}</text>}
       {e.bottom && <text x={X(e.y)} y={AX.y - 22} fill={VC.steel} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{e.bottom}</text>}
     </g>)}
     {/* the playhead */}
@@ -74,7 +74,8 @@ export const Timeline: React.FC<{win: [number, number]; year: number; events: TL
 export const ScaleBar: React.FC<{cam: THREE.Camera; op?: number}> = ({cam, op = 1}) => {
   const a = project(cam, new THREE.Vector3(0, 0, 1)), b = project(cam, new THREE.Vector3(1, 0, 1));
   const pxPerCube = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const units: [number, string][] = [[0.1, '1 voxel'], [1, '1 cube'], [10, '10 cubes'], [100, '100 cubes'], [1000, '1,000 cubes']];
+  // labelled in hours, not cubes (Geoff 11 Dec batch 4: the cube is named once, on the A03 key; a row of n cubes = n trillion hours)
+  const units: [number, string][] = [[0.1, '1 billion hours'], [1, '1 trillion hours'], [10, '10 trillion hours'], [100, '100 trillion hours'], [1000, '1,000 trillion hours']];
   const x1 = 1848, y = 800;
   return <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: op}}>
     {units.map(([u, l], i) => {
@@ -90,8 +91,12 @@ export const ScaleBar: React.FC<{cam: THREE.Camera; op?: number}> = ({cam, op = 
   </svg>;
 };
 
-export const Key: React.FC<{op?: number; voxel?: number; y?: number}> = ({op = 1, voxel = 1, y = 70}) => <>
-  <Txt x={1848} y={y} s={26} a="right" op={op}>1 cube = 1 trillion hours of work a year</Txt>
+// `named`: the one early key that names the cube (A03); every later key shows a cube glyph instead of the word (Geoff 11 Dec batch 4)
+const CubeGlyph: React.FC = () => <svg width={24} height={24} viewBox="0 0 24 24" style={{verticalAlign: '-3px', marginRight: 8}}>
+  <path d="M12 2 L21 7 L12 12 L3 7 Z" fill={VC.steel} fillOpacity={0.9} /><path d="M3 7 L12 12 L12 22 L3 17 Z" fill={VC.steel} fillOpacity={0.55} />
+  <path d="M21 7 L12 12 L12 22 L21 17 Z" fill={VC.steel} fillOpacity={0.35} /></svg>;
+export const Key: React.FC<{op?: number; voxel?: number; y?: number; named?: boolean}> = ({op = 1, voxel = 1, y = 70, named = true}) => <>
+  <Txt x={1848} y={y} s={26} a="right" op={op}>{named ? '1 cube = 1 trillion hours of work a year' : <><CubeGlyph />= 1 trillion hours of work a year</>}</Txt>
   <Txt x={1848} y={y + 36} s={22} c={VC.dim} a="right" op={op * voxel}>1 voxel = 1 billion hours</Txt>
 </>;
 export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <Txt x={64} y={30} s={17} c={VC.dim} op={op}>{onScreen(text)}</Txt>;   // G9: top, not the subtitle band

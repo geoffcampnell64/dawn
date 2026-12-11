@@ -14,6 +14,7 @@ import {FPS, L} from './timing';
 import l65 from '../../../vo/P3/L65.words.json';
 import labour from '../data/labour.json';
 import {SimTag} from '../lib/SimTag';
+import {CN} from '../sectionA/cubeNumbers';
 
 const A = L.L65;
 const W65 = l65 as [string, number, number][];
@@ -31,8 +32,13 @@ export const RIV_IN = w65('mathematics,') - 0.25, RIV_X = 0.35;              // 
 //            ember filaments from all over the frame merge into 2 lines (all the people on Earth, "combined"). Same scale, linear.
 //   'count'  two live counters of hours of thinking work since "2030" was said, at their true 2030 rates (7.1 million vs 67,000
 //            hours a second), each with a tape on one shared linear scale.
-export type IntroVariant = 'lines' | 'count';
-export const INTRO_VARIANT: IntroVariant = 'lines';
+//   'cubes'  (v10, Geoff 11 Dec: "the lines don't represent anything") the film's own unit from Part One: 1 cube = 1 trillion hours
+//            of work a year. Machines' thinking work at the start of 2030 lands as Part One's "about 200 cubes" (one layer, 20 x 10);
+//            then all the people on Earth's thinking work lands beside it: 2 cubes. Same cube, same scale, counted, no axis.
+//            (Concept B, not built: one Earth of people vs a grid of ~106 Earths' worth of thinkers; it adds an unspoken number and
+//            a new unit, where the cubes are a callback the viewer has already learned.)
+export type IntroVariant = 'lines' | 'count' | 'cubes';
+export const INTRO_VARIANT: IntroVariant = 'cubes';
 
 const EMBER = '#F06A2A', MINT = '#19E3A1', STEEL = '#7A8498', STEEL_L = '#AFB7C2', PAPER = '#F2F2EE';
 const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -145,9 +151,71 @@ const drawCount = (ctx: CanvasRenderingContext2D, t: number) => {
     80, 1058, TY.src, STEEL, 0.9 * rp(t, T_MACH, T_MACH + 0.5), {mono: true});
 };
 
+// ======================= option 'cubes' (v10) =======================
+const NCM = CN.y2030.cubes, NCP = Math.round(PEOP);                          // 200 machine cubes (Part One's "about 200"), 2 people cubes
+const CA = 34, CC = CA * Math.cos(Math.PI / 6), OX = 842, OY = 330;            // cube edge (px), iso x step, the slab's back corner
+const MCOLS = 20, MROWS = Math.ceil(NCM / MCOLS);
+const IP = (x: number, z: number): [number, number] => [OX + (x - z) * CC, OY + (x + z) * 0.5 * CA];
+const shade = (hex: string, k: number) => { const c = [1, 3, 5].map((i) => Math.round(Math.min(255, parseInt(hex.slice(i, i + 2), 16) * k))); return `rgb(${c.join(',')})`; };
+// one cube on the ground at grid (gx, gz), dropped by `lift` px, alpha o
+const cube = (ctx: CanvasRenderingContext2D, gx: number, gz: number, col: string, o: number, lift: number) => {
+  if (o <= 0.003) return;
+  const P = (x: number, z: number, h: number): [number, number] => { const [a, b] = IP(x, z); return [a, b - h - lift]; };
+  const face = (pts: [number, number][], fill: string) => { ctx.beginPath(); pts.forEach(([a, b], k) => (k ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
+  ctx.globalAlpha = o;
+  face([P(gx, gz + 1, 0), P(gx + 1, gz + 1, 0), P(gx + 1, gz + 1, CA), P(gx, gz + 1, CA)], shade(col, 0.55));       // left (front-left) face
+  face([P(gx + 1, gz, 0), P(gx + 1, gz + 1, 0), P(gx + 1, gz + 1, CA), P(gx + 1, gz, CA)], shade(col, 0.34));       // right face
+  face([P(gx, gz, CA), P(gx + 1, gz, CA), P(gx + 1, gz + 1, CA), P(gx, gz + 1, CA)], shade(col, 0.95));           // top
+  ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 1;
+  ctx.beginPath(); const q = [P(gx, gz, CA), P(gx + 1, gz, CA), P(gx + 1, gz + 1, CA), P(gx, gz + 1, CA)]; q.forEach(([a, b], k) => (k ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.closePath(); ctx.stroke();
+  ctx.globalAlpha = 1;
+};
+// machines land row by row from the back corner outward (x + z order) between "machines" and the end of "work"
+const MC = Array.from({length: NCM}, (_, k) => ({gx: k % MCOLS, gz: Math.floor(k / MCOLS)})).sort((p, q) => p.gx + p.gz - q.gx - q.gz || p.gx - q.gx);
+const MC_T0 = T_MACH + 0.05, MC_T1 = w65('work') + 0.35;
+const mLand = MC.map((c, k) => MC_T0 + (MC_T1 - MC_T0) * Math.pow(k / (NCM - 1), 0.85));
+const PC = Array.from({length: NCP}, (_, k) => ({gx: -4 + k, gz: MROWS - 1}));    // the people's cubes: in front of the slab's left corner, one cell clear
+const pLand = PC.map((_, k) => T_ALL + 0.35 + k * 0.32);
+const drawCubes = (ctx: CanvasRenderingContext2D, t: number) => {
+  const push = 1 + 0.03 * rp(t, A - 0.8, SCI_IN + SCI_X);
+  ctx.save(); ctx.translate(760, 560); ctx.scale(push, push); ctx.translate(-760, -560);
+  // floor grid hint under the slab (where the cubes will land)
+  const fl = rp(t, T_2030 - 0.2, T_2030 + 0.5);
+  if (fl > 0) {
+    ctx.strokeStyle = rgba(STEEL, 0.16 * fl); ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = 0; x <= MCOLS; x++) { const [a, b] = IP(x, 0), [c, d] = IP(x, MROWS); ctx.moveTo(a, b); ctx.lineTo(c, d); }
+    for (let z = 0; z <= MROWS; z++) { const [a, b] = IP(0, z), [c, d] = IP(MCOLS, z); ctx.moveTo(a, b); ctx.lineTo(c, d); }
+    ctx.stroke();
+  }
+  // draw back to front: every cube (machines and people) sorted by depth
+  const all: {gx: number; gz: number; col: string; at: number}[] = [...MC.map((c, k) => ({...c, col: MINT, at: mLand[k]})), ...PC.map((c, k) => ({...c, col: EMBER, at: pLand[k]}))];
+  all.sort((p, q) => p.gx + p.gz - q.gx - q.gz || p.gx - q.gx);
+  all.forEach((c) => { const u = (t - c.at) / 0.38; if (u <= 0) return; const e = eo(u); cube(ctx, c.gx, c.gz, c.col, Math.min(1, u * 2.2), 70 * (1 - e)); });
+  ctx.restore();
+  // type (screen space)
+  text(ctx, 'in the run this film follows', 80, 128, TY.key, STEEL_L, rp(t, T_RUN - 0.1, T_RUN + 0.4) * (1 - rp(t, T_2030 - 0.35, T_2030 - 0.05)));
+  text(ctx, '2030', 80, 128, TY.hero, PAPER, rp(t, T_2030 - 0.25, T_2030 + 0.35), {w: 600});
+  ctx.font = `600 ${TY.hero}px ${F_NARRATOR}`; const yw = ctx.measureText('2030').width;
+  text(ctx, 'thinking work done in a year', 80 + yw + 22, 128, TY.body, STEEL_L, rp(t, T_2030, T_2030 + 0.5));
+  text(ctx, '1 cube = 1 trillion hours', 80 + yw + 22, 168, TY.label, STEEL_L, 0.9 * rp(t, T_2030 + 0.3, T_2030 + 0.9));
+  const nM = mLand.filter((a) => t >= a + 0.2).length;
+  const mo = rp(t, T_MACH - 0.05, T_MACH + 0.45);
+  text(ctx, 'machines', 1290, 300, TY.key, MINT, mo, {w: 600});
+  text(ctx, nM >= NCM ? `about ${NCM} cubes` : `${nM} cubes`, 1290, 344, TY.body, MINT, mo * rp(t, MC_T0 + 0.1, MC_T0 + 0.4), {mono: true});
+  const po = rp(t, T_PEOPLE - 0.2, T_EARTH + 0.1), co = rp(t, T_COMB, T_COMB + 0.5);
+  text(ctx, 'all the people on Earth', 80, 610, TY.key, EMBER, po, {w: 600});
+  text(ctx, `combined: ${NCP} cubes`, 80, 660, TY.body, EMBER, co, {mono: true});
+  if (po > 0) {                                                                // leader from the label to the people's cubes
+    const [a, b] = IP(PC[0].gx + 1, PC[0].gz + 1);
+    ctx.strokeStyle = rgba(EMBER, 0.7 * po); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(200, 566); ctx.lineTo(a - 10, b + 8); ctx.stroke();
+  }
+  text(ctx, `Start of 2030, a year: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation; Part One’s ${NCM} cubes) · people ${PEOP.toFixed(1)} trillion (ILO 2026)`,
+    80, 1058, TY.src, STEEL, 0.9 * rp(t, T_MACH, T_MACH + 0.5), {mono: true});
+};
+
 export const ThinkingWork: React.FC<{at: number; variant?: IntroVariant}> = ({at, variant = INTRO_VARIANT}) => {
   const t = at + useCurrentFrame() / FPS;
-  return <>{useCanvas(t, variant === 'count' ? drawCount : drawLines)}<SimTag at={T_RUN - at} /></>;
+  return <>{useCanvas(t, variant === 'count' ? drawCount : variant === 'cubes' ? drawCubes : drawLines)}<SimTag at={T_RUN - at} /></>;
 };
 
 // "science is where that shows first": Roque de los Muchachos Observatory, La Palma, as the cloud sea moves at sunset (real

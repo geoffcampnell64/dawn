@@ -136,7 +136,7 @@ export const CubesB8: React.FC = () => {
   const readOp = fade(u, K.n2030 - 0.1);
   const events = [
     {y: Y_PASS, bottom: 'passes', c: VC.ink, op: fade(u, T_PASS)},               // below the axis: never collides with 2030's label
-    {y: 2030, top: CN.y2030.say, c: VC.ink, op: fade(u, K.n2030)},
+    {y: 2030, top: `${CN.y2030.say} trillion hours`, c: VC.ink, op: fade(u, K.n2030)},
     {y: 2040, top: grow.say, c: VC.ink, op: fade(u, K.n2040)},
   ];
   const sources: [number, number, string][] = [
@@ -152,7 +152,7 @@ export const CubesB8: React.FC = () => {
     {gone > 0 && <div style={{opacity: gone}}><Svg><Tag x={1856} y={64} t="illustrative" size={24} c={CK.mist} mono anchor="end" /></Svg></div>}   {/* the Crowd's caption, in place before the cut */}
     <AbsoluteFill style={{opacity: 1 - gone}}>
     <BigDate year={year} op={1} sub="simulation" subC={VC.ink} />
-    <Key op={1} voxel={1 - lin(u, SWAP, SWAP + 1)} y={124} />
+    <Key op={1} voxel={1 - lin(u, SWAP, SWAP + 1)} y={124} named={false} />
     <SimTag at={0} />
     {/* the readout, right */}
     <Txt x={RX} y={232} s={28} c={VC.ink} a="right" op={readOp}>{leap ? 'machine thinking work since 2030' : 'machine thinking work, a year'}</Txt>

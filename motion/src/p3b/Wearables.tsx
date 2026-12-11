@@ -8,9 +8,16 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {EMBER, MIST, PAPER, Source, fade, hash, snap, useCanvas, useS} from './kit';
+import {EMBER, MIST, PAPER, Source, fade, hash, snap, useCanvas, useLive} from './kit';
+import {wl} from './time';
 
-const useT = (_at: number) => useS();
+// v07 (Geoff 11 Dec: "slower, hold the payoff longer"): cued on the LIVE L77 words (not the v03 warp), each beat slower, and the shot
+// now runs on ~1.8 s into "Sensors that read the genetic material ..." (cut moved in P3B.tsx: WEAR_END) so the early flag holds ~4 s,
+// with a "7 months earlier" span from the flag to the routine check-up as the payoff.
+const C_DEV = wl('L77', 'mid-twenty') - 0.25, C_ON = wl('L77', 'wear'), C_ROWS = wl('L77', 'sensor'), C_Z = wl('L77', 'flags') - 0.35,
+  C_YR = C_Z + 0.45, YR_DUR = 2.6, C_APPT = wl('L77', 'appointment.'), C_GAP = C_APPT + 0.55;
+const D_FLAG = 91, D_APPT = 304;
+const yearHead = (L: number) => Math.min(364, Math.max(0, (L - C_YR) / YR_DUR) * 364);
 const COOL = '#9FE8FF', AMBER = '#F2A541', ROSE = '#E8837A', GOLD = '#D9B26F';
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 const g = (x: number, m: number, w: number) => Math.exp(-((x - m) * (x - m)) / (2 * w * w));
@@ -36,13 +43,14 @@ const MEALS = [[8.4, 'breakfast'], [13.3, 'lunch'], [19.6, 'dinner']] as [number
 const YEAR = Array.from({length: 365}, (_, d) => 5.0 + 0.16 * Math.sin(d / 11) + 0.22 * (hash(d, 77) - 0.5) + (d > 55 ? Math.pow((d - 55) / 310, 1.35) * 1.45 : 0));
 
 const DX0 = 640, DX1 = 1830, RY0 = 150, RH = 86;
-export const Wearables: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at);
-  const on = fade(s, 89.4, 89.8);                                  // "small wearable sensors": the wearer switches sensing on
-  const rows = (i: number) => snap((s - 90.0 - i * 0.12) / 0.4);
-  const z = snap((s - 92.95) / 1.0);                                // "flag trouble months before": glucose takes the frame
-  const yr = fade(s, 93.3, 93.9);
-  const flag = snap((s - 94.0) / 0.4), appt = snap((s - 94.9) / 0.4);
+export const Wearables: React.FC<{at: number}> = () => {
+  const s = useLive();                                              // live P3B seconds
+  const on = fade(s, C_ON - 0.1, C_ON + 0.4);                       // "anyone who wants one can wear": the wearer switches sensing on
+  const rows = (i: number) => snap((s - C_ROWS - i * 0.2) / 0.5);
+  const z = snap((s - C_Z) / 1.2);                                  // "flags trouble months before": glucose takes the frame
+  const yr = fade(s, C_YR, C_YR + 0.6);
+  const tFlag = C_YR + YR_DUR * D_FLAG / 364;                       // the year line reaches month 3 and is flagged there
+  const flag = snap((s - tFlag) / 0.4), appt = snap((s - C_APPT) / 0.5), gap = snap((s - C_GAP) / 0.9);
   const canvas = useCanvas((ctx) => {
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     ROWS.forEach((r, i) => {
@@ -52,7 +60,7 @@ export const Wearables: React.FC<{at: number}> = ({at}) => {
       ctx.globalAlpha = a;
       ctx.strokeStyle = 'rgba(107,85,70,0.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(DX0, y0 + hh + 6); ctx.lineTo(DX1, y0 + hh + 6); ctx.stroke();
       if (i === 6 && yr > 0) { ctx.globalAlpha = a * (1 - yr); }
-      const N = 600, wipe = Math.min(1, (s - 90.0 - i * 0.12) / 0.9);
+      const N = 600, wipe = Math.min(1, (s - C_ROWS - i * 0.2) / 1.2);
       ctx.strokeStyle = r.col; ctx.lineWidth = i < 2 ? 2.4 : 2; ctx.beginPath();
       for (let k = 0; k <= N * wipe; k++) {
         const x = k / N, v = r.f(x, s), X = DX0 + x * (DX1 - DX0), Y = y0 + hh - (v - r.lo) / (r.hi - r.lo) * hh;
@@ -69,19 +77,29 @@ export const Wearables: React.FC<{at: number}> = ({at}) => {
       ctx.globalAlpha = yr;
       ctx.strokeStyle = 'rgba(245,230,222,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(DX0, Y(6.1)); ctx.lineTo(DX1, Y(6.1)); ctx.stroke();      // WHO impaired fasting glucose from 6.1
       for (let m = 0; m <= 12; m++) { ctx.beginPath(); ctx.moveTo(X(m * 30.4), y0 + hh + 6); ctx.lineTo(X(m * 30.4), y0 + hh + 14); ctx.stroke(); }
-      const dmax = Math.min(364, (s - 93.3) / 1.3 * 364);
+      const dmax = yearHead(s);
       ctx.strokeStyle = AMBER; ctx.lineWidth = 2.6; ctx.beginPath();
       for (let d = 0; d <= dmax; d++) { d ? ctx.lineTo(X(d), Y(YEAR[d])) : ctx.moveTo(X(d), Y(YEAR[d])); }
       ctx.stroke();
-      if (flag > 0) { const d = 91; ctx.strokeStyle = COOL; ctx.lineWidth = 3; ctx.strokeRect(X(d) - 46 * flag, Y(YEAR[d]) - 46 * flag, 92 * flag, 92 * flag); }
-      if (appt > 0) { const d = 304; ctx.strokeStyle = PAPER; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(d), y0 + hh + 6); ctx.lineTo(X(d), y0 + hh + 6 - (hh + 6) * appt); ctx.stroke(); }
+      if (flag > 0) { const d = D_FLAG, pulse = 1 + 0.06 * Math.sin((s - tFlag) * 3.2) * Math.min(1, (s - tFlag) / 0.6);
+        ctx.strokeStyle = COOL; ctx.lineWidth = 3; const r = 46 * flag * pulse; ctx.strokeRect(X(d) - r, Y(YEAR[d]) - r, 2 * r, 2 * r);
+        ctx.fillStyle = COOL; ctx.beginPath(); ctx.arc(X(d), Y(YEAR[d]), 6 * flag, 0, 7); ctx.fill();
+        ctx.globalAlpha = yr * 0.35 * flag; ctx.fillRect(X(d) - 1, Y(YEAR[d]) + r, 2, y0 + hh + 6 - Y(YEAR[d]) - r); ctx.globalAlpha = yr; }
+      if (appt > 0) { const d = D_APPT; ctx.strokeStyle = PAPER; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(d), y0 + hh + 6); ctx.lineTo(X(d), y0 + hh + 6 - (hh + 6) * appt); ctx.stroke(); }
+      // the payoff: the span the early flag gains, month 3 -> month 10, drawn back from the check-up to the flag
+      if (gap > 0) {
+        const gy = 338, xa = X(D_FLAG), xb = X(D_APPT), xg = xb + (xa - xb) * gap;
+        ctx.strokeStyle = COOL; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xb, gy); ctx.lineTo(xg, gy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xb, gy - 10); ctx.lineTo(xb, gy + 10); ctx.stroke();
+        if (gap > 0.95) { ctx.beginPath(); ctx.moveTo(xa + 16, gy - 10); ctx.lineTo(xa, gy); ctx.lineTo(xa + 16, gy + 10); ctx.stroke(); }
+      }
       ctx.globalAlpha = 1;
     }
   }, [s]);
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     {/* the devices: a watch and a skin patch, drawn in code; sensing switched on by the wearer */}
-    <div style={{position: 'absolute', left: 120, top: 250, opacity: fade(s, 87.95, 88.5) * (1 - 0.6 * z)}}>
+    <div style={{position: 'absolute', left: 120, top: 250, opacity: fade(s, C_DEV, C_DEV + 0.6) * (1 - 0.6 * z)}}>
       <div style={{position: 'absolute', left: 60, top: -60, width: 150, height: 470, borderRadius: 40, background: 'linear-gradient(90deg, #1d1f22, #34373b 50%, #1a1b1d)'}} />
       <div style={{position: 'absolute', left: 18, top: 70, width: 234, height: 270, borderRadius: 62, background: 'linear-gradient(140deg, #8d939a, #3b3f44 45%, #6c7178)', boxShadow: '0 18px 50px rgba(0,0,0,0.7)'}}>
         <div style={{position: 'absolute', left: 12, top: 12, right: 12, bottom: 12, borderRadius: 52, background: '#050607', overflow: 'hidden'}}>
@@ -94,9 +112,9 @@ export const Wearables: React.FC<{at: number}> = ({at}) => {
         </div>
       </div>
       {/* the glucose patch (CGM): a small disc worn on the upper arm */}
-      <div style={{position: 'absolute', left: 300, top: 160, width: 112, height: 112, borderRadius: 56, background: 'radial-gradient(circle at 40% 35%, #f4f2ee, #c8c5bf 70%, #9d9a94)', boxShadow: '0 10px 30px rgba(0,0,0,0.6)', opacity: fade(s, 89.6, 90.0)}}>
+      <div style={{position: 'absolute', left: 300, top: 160, width: 112, height: 112, borderRadius: 56, background: 'radial-gradient(circle at 40% 35%, #f4f2ee, #c8c5bf 70%, #9d9a94)', boxShadow: '0 10px 30px rgba(0,0,0,0.6)', opacity: fade(s, C_ON + 0.2, C_ON + 0.6)}}>
         <div style={{position: 'absolute', left: 46, top: 46, width: 20, height: 20, borderRadius: 10, background: '#8d8a84'}} /></div>
-      <div style={{position: 'absolute', left: 16, top: 400, width: 420, fontFamily: F_MACHINE, fontSize: 20, color: MIST, opacity: fade(s, 89.6, 90.0)}}>a watch and a glucose patch · worn by choice</div>
+      <div style={{position: 'absolute', left: 16, top: 400, width: 420, fontFamily: F_MACHINE, fontSize: 20, color: MIST, opacity: fade(s, C_ON + 0.2, C_ON + 0.6)}}>a watch and a glucose patch · worn by choice</div>
     </div>
     {/* row labels: name left of each trace, value and time span */}
     {ROWS.map((r, i) => { const a = rows(i) * (1 - z); return a <= 0 ? null : <React.Fragment key={r.name}>
@@ -107,6 +125,7 @@ export const Wearables: React.FC<{at: number}> = ({at}) => {
     <div style={{position: 'absolute', left: DX0, top: 232, fontFamily: F_MACHINE, fontSize: 22, color: AMBER, opacity: yr}}>fasting glucose, every night for a year</div>
     <div style={{position: 'absolute', left: DX0 + 8, top: 300 + 460 - (6.1 - 4.4) / 2.6 * 460 - 32, width: 520, fontFamily: F_MACHINE, fontSize: 18, color: MIST, opacity: yr}}>6.1 mmol/L · where prediabetes begins (WHO)</div>
     <div style={{position: 'absolute', left: DX0 + 91 / 364 * (DX1 - DX0) - 80, top: 300 + 460 + 26, fontFamily: F_MACHINE, fontSize: 24, color: COOL, opacity: flag}}>flagged · month 3</div>
+    <div style={{position: 'absolute', left: DX0 + D_FLAG / 364 * (DX1 - DX0) + 20, top: 268, fontFamily: F_NARRATOR, fontSize: 40, fontWeight: 500, color: COOL, opacity: fade(s, C_GAP + 0.6, C_GAP + 1.1), whiteSpace: 'nowrap'}}>7 months earlier</div>
     <div style={{position: 'absolute', right: W - (DX0 + 304 / 364 * (DX1 - DX0)) - 60, top: 300 + 460 + 26, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: PAPER, opacity: appt, whiteSpace: 'nowrap'}}>next routine check-up · month 10</div>
     <Source t="Illustrative person and devices · signal shapes typical of real recordings · threshold: WHO impaired fasting glucose, 6.1 mmol/L" dark />
   </AbsoluteFill>;

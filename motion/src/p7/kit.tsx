@@ -36,6 +36,15 @@ export const cue = (L: string, w: string, n = 1, end = false) => {
   for (const [t, a, b] of WORDS[L]) if (norm(t).startsWith(norm(w)) && ++k === n) return START[L] + (end ? b : a);
   throw new Error(`cue not found: ${L} ${w} ${n}`);
 };
+// re-take-proof cues (batch 4): the first of several candidate words that the take contains, else `fallback` (Part seconds)
+export const hasCue = (L: string, w: string, n = 1) => { let k = 0; for (const [t] of WORDS[L]) if (norm(t).startsWith(norm(w)) && ++k === n) return true; return false; };
+export const cueAny = (L: string, ws: string[], fallback: number, end = false) => { for (const w of ws) if (hasCue(L, w)) return cue(L, w, 1, end); return fallback; };
+export const lineStart = (L: string) => START[L];
+// the first of the candidate words that starts after Part second t0 (a word that recurs in the line), else `fallback`
+export const cueAfter = (L: string, ws: string[], t0: number, fallback: number, end = false) => {
+  for (const [w, a, b] of WORDS[L]) { const tt = START[L] + a; if (tt > t0 && ws.some((c) => norm(w).startsWith(norm(c)))) return START[L] + (end ? b : a); }
+  return fallback;
+};
 
 // small mono source caption, bottom-left (house rule)
 // G9 (docs/viz_audit.md §5; 11 Dec (2)): out of the subtitle band, one line under the title / label block, top-left (x 110, y 180)
@@ -80,8 +89,9 @@ export const Still25: React.FC<{src: string; push?: number; drift?: [number, num
   <Parallax image={src} depth={src.replace(/\.(jpg|png)$/, '_depth.png')} aspect={aspect} fog={0} grade={0} push={push} drift={drift} />
 );
 // a plain still with a slow push (pictures without depth: orbital photos, maps)
-export const Push: React.FC<{src: string; k0?: number; k1?: number; origin?: string; dx?: number; dy?: number; filter?: string}> = ({src, k0 = 1.02, k1 = 1.1, origin = '50% 50%', dx = 0, dy = 0, filter}) => {
-  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = easeInOut(f / Math.max(1, durationInFrames - 1));
+// `linear`: a constant-speed move (no ease-in punch), for short shots that must drift, not zoom
+export const Push: React.FC<{src: string; k0?: number; k1?: number; origin?: string; dx?: number; dy?: number; filter?: string; linear?: boolean}> = ({src, k0 = 1.02, k1 = 1.1, origin = '50% 50%', dx = 0, dy = 0, filter, linear}) => {
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u0 = f / Math.max(1, durationInFrames - 1), u = linear ? u0 : easeInOut(u0);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <Img src={staticFile(src)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: origin, filter,
       transform: `translate(${dx * u}px, ${dy * u}px) scale(${k0 + (k1 - k0) * u})`}} />

@@ -19,37 +19,17 @@ import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {PaperTable} from '../lib/paperTable';
 import {buildPerson, drawPerson} from '../abstract/People';
 import {Caption, DRIFT, EMB, MIST, WHITE, hash, pcue, smooth, u01} from './kit';
-import {tendril} from './Unseen';
+import {drawCreature as drawCreatureN, makeCreature} from './Creature';
+import {spotPool, spotlight} from './Unseen';
 
 const L = 2330;
 const mono = (x: number, y: number, s: string, col: string, o: number, size = 24, extra: React.CSSProperties = {}) => o > 0.005 &&
   <div style={{position: 'absolute', left: x, top: y, fontFamily: F_MACHINE, fontSize: size, color: col, opacity: o, whiteSpace: 'nowrap', ...extra}}>{s}</div>;
 
-// ---- the creature (P2-007's alien body, small): core + tendrils; tidy 1 = curled up under the light, 0 = sprawled ----------
-const NT = 11;
-const TEN = Array.from({length: NT}, (_, i) => ({a: (i / NT) * Math.PI * 2 + (hash(i, 11) - 0.5) * 0.4, L: 85 + 55 * hash(i, 12) + (i % 3 === 0 ? 30 : 0), w: 9 + 4 * hash(i, 13), ph: hash(i, 14) * 6.28, cs: hash(i, 15) < 0.5 ? -1 : 1}));
-const drawCreature = (ctx: CanvasRenderingContext2D, cx: number, cy: number, tidy: number, t: number, lookX: number, lookY: number) => {
-  const ext = 1 - tidy;
-  TEN.forEach((d) => {
-    const len = 34 + (d.L - 34) * ext, n = 20, pts: [number, number][] = [];
-    let a = d.a, x = cx + Math.cos(d.a) * 26, y = cy + Math.sin(d.a) * 26;
-    for (let s = 0; s < n; s++) {
-      const u = s / (n - 1); pts.push([x, y]);
-      a = d.a + 0.9 * Math.sin(2.1 * Math.PI * u + d.ph + t * (0.7 + 0.5 * ext)) * u * (0.35 + 0.65 * ext) + d.cs * (1 - ext) * 3.4 * u * u;
-      x += Math.cos(a) * len / (n - 1); y += Math.sin(a) * len / (n - 1);
-    }
-    tendril(ctx, pts, d.w, ext > 0.5 ? '#1E6A7E' : '#1B5566', DRIFT, ext, 1);
-  });
-  const R = 34, g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-  g.addColorStop(0, '#2C7E93'); g.addColorStop(0.7, '#123B48'); g.addColorStop(1, '#0A2028');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
-  ctx.strokeStyle = ext > 0.5 ? DRIFT : '#3FA7C9'; ctx.lineWidth = 2; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1;
-  const open = 0.32 + 0.6 * tidy, ew = 16, eh = ew * open, look = Math.atan2(lookY - cy, lookX - cx);
-  ctx.fillStyle = '#E9F7F9'; ctx.beginPath(); ctx.ellipse(cx, cy, ew, Math.max(1.2, eh), 0, 0, 6.283); ctx.fill();
-  ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy, ew, Math.max(1.2, eh), 0, 0, 6.283); ctx.clip();
-  ctx.fillStyle = '#050A0C'; ctx.beginPath(); ctx.ellipse(cx + Math.cos(look) * ew * 0.42, cy + Math.sin(look) * eh * 0.4, ew * 0.42, ew * (0.1 + 0.16 * tidy), 0, 0, 6.283); ctx.fill();
-  ctx.restore();
-};
+// ---- the creature (P2-007's node-mass mind with tentacles and an eye, Creature.tsx, small): tidy 1 = curled up under the light ----
+const CRS = [makeCreature(4711, 44, 11, 118, 520, 1000), makeCreature(4711, 44, 11, 118, 520, 1000)];
+const drawCreature = (ctx: CanvasRenderingContext2D, i: number, cx: number, cy: number, tidy: number, t: number, lookX: number, lookY: number) =>
+  drawCreatureN(ctx, CRS[i], {x: cx, y: cy, k: 1, q: 0.75, t, ext: () => 1 - tidy, body: 1 - tidy, look: Math.atan2(lookY - cy, lookX - cx), open: 0.15 + 0.85 * tidy});
 // the leaked answer: a small slip of paper (warm white, a key line of code on it)
 const drawSlip = (ctx: CanvasRenderingContext2D, x: number, y: number, o: number) => {
   if (o <= 0) return;
@@ -85,20 +65,18 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
     if (panel <= 0) return;
     ctx.globalAlpha = 1;
     ROW.forEach((r, i) => {
-      const cx = 1250, cy = r.y + 175;
+      const cx = 1300, cy = r.y + 175;
       ctx.save(); ctx.globalAlpha = panel;
       // the test light (warm pool) on the test-looking row
       if (r.lit) {
-        const g = ctx.createRadialGradient(cx, cy, 20, cx, cy, 175);
-        g.addColorStop(0, 'rgba(255,214,150,0.5)'); g.addColorStop(0.55, 'rgba(232,166,74,0.3)'); g.addColorStop(0.9, 'rgba(228,108,38,0.14)'); g.addColorStop(1, 'rgba(228,108,38,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 175, 0, 6.283); ctx.fill();
-        ctx.strokeStyle = EMB.hot; ctx.globalAlpha = 0.6 * panel; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, 150, 0, 6.283); ctx.stroke(); ctx.globalAlpha = panel;
+        spotPool(ctx, cx, cy + 12, 112, 62, panel);
       }
       // the slip: offered from the right, lands beside it; while it ticks, the slip jumps to the body on each used try
-      const off = smooth(u01(t, c.offered, c.leaked + 0.35)), sx = 1400 + (cx + 92 - 1400) * off, sy = cy - 70 + 40 * off;
+      const off = smooth(u01(t, c.offered, c.leaked + 0.35)), sx = 1400 + (cx + 78 - 1400) * off, sy = cy - 70 + 40 * off;
       const k = tick(100), lastUsed = k > 0 && sets[i].has(k - 1);
       drawSlip(ctx, lastUsed ? cx + 56 : sx, lastUsed ? cy - 20 : sy, off * panel);
-      drawCreature(ctx, cx, cy, r.lit ? 0.92 : 0.05, t + i * 3, lastUsed ? cx + 60 : sx, lastUsed ? cy - 20 : sy);
+      drawCreature(ctx, i, cx, cy, r.lit ? 0.92 : 0.05, t + i * 3, lastUsed ? cx + 60 : sx, lastUsed ? cy - 20 : sy);
+      if (r.lit) spotlight(ctx, cx, cy + 12, 112, 62, panel, panel, t, {x: cx - 6, y: r.y + 74}, 0.4);   // the mini spotlight over it
       // 100 tries: used = drift ink, not used = dim
       for (let q = 0; q < 100; q++) {
         const x = GX + (q % 10) * CELL, y = r.y + 40 + Math.floor(q / 10) * CELL, done = q < k, used = sets[i].has(q);
@@ -122,13 +100,13 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
     cam={[{t: at, x: 560, y: 690, k: 1.18}, {t: c.rep - 0.1, x: 575, y: 692, k: 1.18}, {t: settle, x: FX, y: FY, k: KF}, {t: at + 60, x: FX, y: FY, k: KF}]}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {ROW.map((r, i) => <React.Fragment key={i}>
-      {mono(1130, r.y - 22, r.label, r.lit ? EMB.hot : '#8FE3FF', panel * (0.75 + 0.25 * strong[i]), 28)}
+      {mono(1190, r.y - 22, r.label, r.lit ? EMB.hot : '#8FE3FF', panel * (0.75 + 0.25 * strong[i]), 28)}
       {mono(GX + 10 * CELL + 22, r.y + 90, `${counts[i]}%`, DRIFT, panel * smooth(u01(t, c.used, c.used + 0.3)), 64, {fontWeight: 600})}
       {mono(GX + 10 * CELL + 22, r.y + 172, 'used the', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
       {mono(GX + 10 * CELL + 22, r.y + 200, 'leaked answer', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
     </React.Fragment>)}
     {mono(GX, ROW[0].y + 316, '100 tries each', MIST, panel * smooth(u01(t, c.used, c.used + 0.4)), 20)}
-    <Caption tr shade t="Anthropic, Alignment Risk Update: December 2026, p. 34 · leaked-answer coding task: 59% on realistic variants, 17% on evaluation-like ones (before ablation) · tries: illustrative"
+    <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026, p. 34 · leaked-answer coding task: 59% on realistic variants, 17% on evaluation-like ones (before ablation) · tries: illustrative"
       o={smooth(u01(t, at + 0.3, at + 0.8))} />
   </PaperTable>;
 };
@@ -171,6 +149,6 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {mono(BOX.x, BOX.y - 56, 'what its AI agents do', '#8FE3FF', panel, 28)}
     {mono(BOX.x + 20, 676, 'what its staff read', EMB.hot, panel, 28)}
-    <Caption tr shade t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} />
+    <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} />
   </PaperTable>;
 };

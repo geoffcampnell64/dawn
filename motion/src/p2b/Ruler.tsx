@@ -14,6 +14,16 @@ const L = 190, R = 1730, Y0 = 700, X0 = 2026, X1 = 2032;
 const xp = (x: number) => L + ((x - X0) / (X1 - X0)) * (R - L);
 const TODAY = 2026 + 11.5 / 12;
 const BAND = {x: xp(2028), w: xp(2030) - xp(2028), h: 230};
+// Batch 4 (11 Dec), 'laws': people's leverage and its inverse, from the film's simulation (data/wargame_labour_by_year.csv,
+// wargame v5 run 4316, values at 1 Jan): trillions of hours of work a year, [year, human thinking + physical, machine thinking +
+// robot physical]. Shares of all work hours; machine hours interpolated log-linearly between years, human hours linearly.
+const LAB: [number, number, number][] = [[2027, 2.056 + 6.169, 0.006476 + 0.009], [2028, 2.075 + 6.225, 0.9583 + 0.011], [2029, 2.094 + 6.281, 40.52 + 0.014],
+  [2030, 2.112 + 6.337, 224.6 + 0.017], [2031, 2.131 + 6.394, 718.8 + 0.020], [2032, 2.150 + 6.450, 2036 + 0.025], [2033, 2.169 + 6.506, 3921 + 0.033]];
+const machineShare = (yr: number) => { const y = Math.max(2027, Math.min(2032.999, yr)), i = Math.floor(y) - 2027, f = y - Math.floor(y), [, h0, m0] = LAB[i], [, h1, m1] = LAB[i + 1];
+  const h = h0 + (h1 - h0) * f, m = Math.exp(Math.log(m0) + (Math.log(m1) - Math.log(m0)) * f); return m / (h + m); };
+const SH = {lo: Y0 - 40, hi: Y0 - 340};                 // 0% and 100% of all work hours
+const ys = (share: number) => SH.lo + (SH.hi - SH.lo) * share;
+const COOL = '#3FA7C9';
 
 export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at}) => {
   const t = useT(at);
@@ -32,12 +42,17 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     const path = Array.from({length: 5}, (_, h) => web[Math.floor(hash(h, ep) * web.length)]).sort((a, b) => a.x - b.x), shown = Math.min(4, Math.floor(te / 0.08));
     ctx.strokeStyle = INKS[[1, 2, 3, 5, 6][ep % 5]]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y); for (let h = 1; h <= shown; h++) ctx.lineTo(path[h].x, path[h].y); ctx.stroke();
     ctx.globalAlpha = 1;
-    // people's leverage (laws stage): ember, high today, draining as the band arrives (illustrative shape)
+    // laws stage (simulation, dashed from today): people's share of all work hours (their leverage, warm) drains as the
+    // machines' share (cool) rises; both draw left to right from "leverage", the machines' a beat later
     if (stage === 'laws') {
-      const k = smooth(u01(t, at, at + 1.2));
-      ctx.strokeStyle = EMB.hot; ctx.lineWidth = 3; ctx.globalAlpha = k; ctx.beginPath();
-      for (let x = xp(TODAY); x <= R; x += 6) { const yr = X0 + (x - L) / (R - L) * (X1 - X0); const lev = 1 / (1 + Math.exp((yr - 2028.9) * 2.6)); const y = Y0 - 40 - 300 * lev; if (x === xp(TODAY)) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-      ctx.stroke(); ctx.globalAlpha = 1;
+      const kP = smooth(u01(t, at + 0.2, at + 2.4)), kM = smooth(u01(t, at + 1.0, at + 3.2)), xEnd = (k: number) => xp(TODAY) + (R - xp(TODAY)) * k;
+      ctx.setLineDash([14, 9]); ctx.lineWidth = 3.5;
+      for (const [k, col, f] of [[kP, EMB.hot, (y: number) => 1 - machineShare(y)], [kM, COOL, machineShare]] as [number, string, (y: number) => number][]) {
+        if (k <= 0) continue; ctx.strokeStyle = col; ctx.globalAlpha = 1; ctx.beginPath();
+        for (let x = xp(TODAY); x <= xEnd(k); x += 4) { const yr = X0 + (x - L) / (R - L) * (X1 - X0), y = ys(f(yr)); if (x === xp(TODAY)) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
     }
   }, [t]);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
@@ -68,7 +83,11 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 150} t="the Pact today:" size={24} o={a(pc.none)} right />}
     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 116} t="almost none exists" size={24} o={a(pc.none)} right />}
     {pc && <Lab x={xp(TODAY) + 52} y={Y0 - 240} t="has to be in place before" size={30} o={a(pc.before + 0.5)} />}
-    {lc && <Lab x={xp(TODAY) + 30} y={Y0 - 370} t="people's leverage: their work (illustrative)" size={24} c={EMB.hot} o={a(at + 0.4)} />}
+    {lc && <Lab x={xp(TODAY) + 30} y={SH.hi - 34} t="people's share of all work: their leverage" size={24} c={EMB.hot} o={a(at + 0.4)} />}
+    {lc && <Lab x={R - 4} y={SH.hi - 34} t="work done by AI and robots" size={24} c={COOL} right o={a(at + 2.6)} />}
+    {lc && <Lab x={L - 14} y={SH.hi - 12} t="100%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
+    {lc && <Lab x={L - 14} y={SH.lo - 12} t="0%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
+    {lc && <Lab x={L - 14} y={(SH.hi + SH.lo) / 2 - 12} t="share of all work hours" size={18} mono c={MIST} right o={a(at + 0.4)} />}
     {lc && <Lab x={xp(TODAY) + 20} y={Y0 - 470} t="laws on sharing the gains: passed before 2030" size={30} o={a(lc.laws)} />}
     <SimTag at={0.3} />
     <Caption t="Premise dates as in Part One (AI Futures Project forecasts, Nov 2026, and the film's simulation). Illustrative." o={a(at, 0.3)} />

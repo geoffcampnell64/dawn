@@ -17,10 +17,11 @@ const R = 285;
 export type ToyKind = 'A' | 'B' | 'C';
 export type ToyCues = {pts: number; basis: number; sample: number; found: number; note: number};
 
-const Lbl: React.FC<{x: number; y: number; o: number; c?: string; s: string; a?: 'start' | 'middle' | 'end'}> = ({x, y, o, c = WHITE, s, a = 'start'}) =>
-  o > 0 ? <text x={x} y={y} fill={c} opacity={o} fontFamily={F_MACHINE} fontSize={19} textAnchor={a}>{s}</text> : null;
+const Lbl: React.FC<{x: number; y: number; o: number; c?: string; s: string; a?: 'start' | 'middle' | 'end'; z?: number}> = ({x, y, o, c = WHITE, s, a = 'start', z = 19}) =>
+  o > 0 ? <text x={x} y={y} fill={c} opacity={o} fontFamily={F_MACHINE} fontSize={z} textAnchor={a}>{s}</text> : null;
 
-export const LatticeToy: React.FC<{t: number; ox: number; oy: number; kind?: ToyKind; cue: ToyCues}> = ({t, ox, oy, kind = 'A', cue}) => {
+// ls: label scale for kind B, so its type lands at a fixed screen size (labels stacked under the lattice, off the dots)
+export const LatticeToy: React.FC<{t: number; ox: number; oy: number; kind?: ToyKind; cue: ToyCues; ls?: number}> = ({t, ox, oy, kind = 'A', cue, ls = 1}) => {
   const pts = useMemo(() => { const a: {x: number; y: number; d: number; i: number}[] = [];
     for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) { const x = i * G1[0] + j * G2[0], y = i * G1[1] + j * G2[1], d = Math.hypot(x, y); if (d < R) a.push({x, y, d, i: a.length}); }
     return a; }, []);
@@ -51,8 +52,13 @@ export const LatticeToy: React.FC<{t: number; ox: number; oy: number; kind?: Toy
       <line x1={0} y1={0} x2={B2[0] * bs} y2={B2[1] * bs} stroke="#AFB7C2" strokeWidth={3} />
       <rect x={B1[0] - 6} y={B1[1] - 6} width={12} height={12} fill="#AFB7C2" /><rect x={B2[0] - 6} y={B2[1] - 6} width={12} height={12} fill="#AFB7C2" />
     </g>}
-    <Lbl x={-R + 10} y={-R - 30} o={smooth(u01(t, cue.pts, cue.pts + 0.5))} c={MIST} s="a lattice: every whole-number mix of two arrows" />
-    <Lbl x={B2[0] - 10} y={B2[1] + 40} o={bs} c="#AFB7C2" a="end" s={kind === 'B' ? 'public: a long, skewed basis' : 'the public key: long, skewed arrows'} />
+    {kind === 'B' ? <>
+      <Lbl x={-R + 10} y={R + 60} z={20 * ls} o={smooth(u01(t, cue.pts, cue.pts + 0.5))} c={MIST} s="a lattice: whole-number mixes of two arrows" />
+      <Lbl x={-R + 10} y={R + 60 + 30 * ls} z={20 * ls} o={bs} c="#AFB7C2" s="public: a long, skewed basis" />
+    </> : <>
+      <Lbl x={-R + 10} y={-R - 30} o={smooth(u01(t, cue.pts, cue.pts + 0.5))} c={MIST} s="a lattice: every whole-number mix of two arrows" />
+      <Lbl x={B2[0] - 10} y={B2[1] + 40} o={bs} c="#AFB7C2" a="end" s="the public key: long, skewed arrows" />
+    </>}
     {kind === 'A' && fd > 0 && <g opacity={fd}>
       <line x1={0} y1={0} x2={G1[0]} y2={G1[1]} stroke={INKS[1]} strokeWidth={5} /><rect x={G1[0] - 8} y={G1[1] - 8} width={16} height={16} fill={INKS[1]} />
       <line x1={0} y1={0} x2={G2[0]} y2={G2[1]} stroke={INKS[1]} strokeWidth={5} /><rect x={G2[0] - 8} y={G2[1] - 8} width={16} height={16} fill={INKS[1]} />
@@ -63,9 +69,9 @@ export const LatticeToy: React.FC<{t: number; ox: number; oy: number; kind?: Toy
       <circle cx={tgt[0] - 17} cy={tgt[1] + 13} r={30} fill="none" stroke={INKS[2]} strokeWidth={2} />
       <rect x={tgt[0] - 7} y={tgt[1] - 7} width={14} height={14} fill={INKS[2]} />
       <line x1={tgt[0]} y1={tgt[1]} x2={tgt[0] - 17} y2={tgt[1] + 13} stroke={INKS[2]} strokeWidth={2} />
-      <Lbl x={-R + 10} y={R + 44} o={1} c={INKS[2]} s="public: a point near the lattice" />
-      <Lbl x={-R + 10} y={R + 72} o={1} c={INKS[2]} s="secret: which lattice point it hides near" />
-      <Lbl x={-R + 10} y={R + 100} o={1} c={MIST} s="learning with errors: real keys use hundreds of dimensions" />
+      <Lbl x={-R + 10} y={R + 60 + 60 * ls} z={20 * ls} o={1} c={INKS[2]} s="public: a point near the lattice" />
+      <Lbl x={-R + 10} y={R + 60 + 90 * ls} z={20 * ls} o={1} c={INKS[2]} s="secret: which point it hides near" />
+      <Lbl x={-R + 10} y={R + 60 + 120 * ls} z={20 * ls} o={1} c={MIST} s="real keys: hundreds of dimensions" />
     </g>}
     <Lbl x={-R + 10} y={R + 76} o={kind === 'B' ? 0 : smooth(u01(t, cue.note, cue.note + 0.5))} c={MIST} s="easy to see in 2 dimensions · encryption uses hundreds" />
   </g>;

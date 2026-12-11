@@ -1,192 +1,329 @@
-// P7 code shots, part 2 (L143-L145): the solar lens's distance (linear, zooming out in steps), the ring that resolves into a planet
-// (our Earth as the stand-in), the interstellar probe leaving, the gap closing, and the CO2 chart held where Part Six left it.
+// P7 code shots, part 2 (L143-L145), batch 4: the Sun as a lens at its real scales (one zoom), the ring that resolves into an
+// exoplanet, probes across the solar system and the interstellar probe, the physical-work crossover closing the gap, and the CO2
+// chart zooming out in time to the century-scale drawdown.
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
-import {INKS} from '../abstract/Neural';
-import {Placeholder} from '../lib/Placeholder';
+import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import climate from './data/climate.json';
-import {Caption, EMB, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
+import {SimTag} from '../lib/SimTag';
+import labourData from '../data/labour.json';
+import {Caption, EMB, F_MACHINE, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, cueAfter, cueAny, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
 
-// ======================= P7-018 · "About five hundred and fifty times farther from the Sun than Earth is, that bending brings a distant
-// star system into focus." One linear axis from the Sun that zooms out in steps (never a log scale): Earth at 1 AU, Neptune at 30,
-// Voyager 1 (about 170 AU in Dec 2026), then the focal line, which begins about 550 AU out and runs on outward.
-const BL = 190, BR = 1730, BY = 560;
-export const Distance: React.FC<{at: number}> = ({at}) => {
+// ======================= P7-018/019a · L143 "Further out, the Sun's own gravity bends light. About five hundred and fifty times farther
+// from the Sun than Earth is, that bending brings a distant star system into focus." (pending re-take: "the Sun itself becomes a
+// telescope. Its gravity bends passing light, and about 550 times farther ... that light comes into focus"; every beat is found by its
+// words, so either take times itself.) Batch 4 (Geoff): the Sun itself, at the scales involved, in ONE continuous shot:
+//   close  the Sun as a disc; light from a star system far behind it (left) passes its limb and bends toward the axis
+//   zoom   "About 550 times farther": the camera pulls out (each frame a linear scale; the scale bar says how far), Earth's orbit,
+//          Jupiter's, Neptune's and Voyager 1 come in under the focal point, which stays put on screen: it is 550 AU out
+//   focus  the rays meet on the axis (the focal line runs on beyond); a spacecraft parks on it
+// Bend angles are exaggerated (the real bend is 1.75 arcseconds): the convergence point is drawn where it really is at the end of the
+// zoom (550 AU) and held there on screen while the scale shrinks under it. Sources: Turyshev & Toth (NASA NIAC); Voyager 1 NASA/JPL.
+const SX = 250, SY = 520, R_SUN = 0.00465;                           // Sun's radius in AU
+const S0 = 15000, S1 = 2.0;                                          // px per AU: close (Sun r = 70 px) -> end (550 AU = 1100 px)
+const ORBITS: [string, number][] = [["Earth's orbit · 1 AU", 1], ['Jupiter · 5 AU', 5.2], ['Neptune · 30 AU', 30.1]];
+const niceBar = (s: number) => { for (const L of [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]) if (L * s >= 110) return L; return 200; };
+export const SolarLens: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({about: cue('L143', 'About'), five: cue('L143', 'five'), fifty: cue('L143', 'fifty'), times: cue('L143', 'times'), sun: cue('L143', 'Sun', 2),
-    earth: cue('L143', 'Earth', 2), bending: cue('L143', 'bending'), focus: cue('L143', 'focus', 1, true)}), []);
-  // the axis's right end in AU, stepped: 1.6 -> 36 -> 200 -> 640
-  const steps: [number, number][] = [[at, 1.6], [C.five - 0.1, 36], [C.fifty, 200], [C.times + 0.1, 640]];
-  let span = steps[0][1];
-  for (let i = 1; i < steps.length; i++) span = Math.exp(lerp(Math.log(span), Math.log(steps[i][1]), easeInOut(u01(t, steps[i][0], steps[i][0] + 0.9))));
-  const x = (au: number) => BL + (au / span) * (BR - BL);
-  const tickStep = span < 3 ? 0.5 : span < 50 ? 5 : span < 260 ? 25 : 100;
-  const ticks = Array.from({length: Math.floor(span / tickStep) + 1}, (_, i) => i * tickStep);
-  const bodies: [string, number, string, number][] = [['Earth · 1 AU', 1, '#6FA8DC', at + 0.2], ['Neptune · 30 AU', 30, STEEL, C.five], ['Voyager 1 · about 170 AU', 170, WHITE, C.fifty + 0.3], ['focal line begins · about 550 AU', 550, HEAT.crest, C.earth]];
-  const focal = smooth(u01(t, C.bending, C.focus));
-  return <AbsoluteFill style={{background: '#000'}}>
-    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <line x1={BL} x2={BR} y1={BY} y2={BY} stroke={WHITE} strokeOpacity={0.5} strokeWidth={1.5} />
-      {ticks.map((v) => <g key={v} opacity={x(v) <= BR + 1 ? 1 : 0}><line x1={x(v)} x2={x(v)} y1={BY - 8} y2={BY + 8} stroke={WHITE} strokeOpacity={0.5} />
-        <text x={x(v)} y={BY + 40} fill={MIST} fontFamily={F_MACHINE} fontSize={18} textAnchor="middle">{v}</text></g>)}
-      <circle cx={BL} cy={BY} r={14} fill={HEAT.crest} />
-      {/* each body's distance as a bar from the Sun */}
-      {bodies.map(([name, au, c, tc], i) => { const o = fade(t, tc - 0.1, tc + 0.4), xx = Math.min(x(au), BR + 400), y = BY - 60 - i * 70;
-        return <g key={name} opacity={o}><line x1={BL} x2={xx} y1={y} y2={y} stroke={c} strokeWidth={i === 3 ? 4 : 2} /><rect x={xx - 6} y={y - 6} width={12} height={12} fill={c} />
-          <text x={Math.min(xx, BR - 10)} y={y - 16} fill={c} fontFamily={F_MACHINE} fontSize={22} textAnchor={xx > BR - 260 ? 'end' : 'start'}>{name}</text></g>; })}
-      {/* the focal line: light bent round the Sun converges from ~550 AU and stays focused beyond */}
-      <g opacity={focal}>
-        <line x1={x(550)} x2={x(550) + (BR + 200 - x(550)) * focal} y1={BY} y2={BY} stroke={HEAT.crest} strokeWidth={6} />
-        {[-1, 1].map((sgn) => <path key={sgn} d={`M${BL},${BY + sgn * 22} Q${x(200)},${BY + sgn * 30} ${x(550)},${BY}`} fill="none" stroke={HEAT.crest} strokeOpacity={0.6} strokeWidth={1.2} />)}
-      </g>
-    </svg>
-    <Head t="Distance from the Sun" sub="astronomical units (1 AU = the Sun to Earth) · linear" o={fade(t, at, at + 0.4)} />
-    <Lab x={BL} y={BY + 70} t="the Sun" size={20} mono c={MIST} o={fade(t, at, at + 0.4)} />
-    <Lab x={110} y={760} t="550 times farther than Earth" size={44} o={fade(t, C.earth, C.earth + 0.5)} />
-    <Caption t="Solar gravitational lens: focal region from ~547 AU (Turyshev & Toth, NASA NIAC) · Voyager 1: NASA/JPL, ~170 AU in Dec 2026 · Neptune 30 AU" o={fade(t, at + 0.3, at + 0.8)} />
+  const C = useMemo(() => {
+    const bends = cueAny('L143', ['bends', 'bend'], at + 2.3), about = cueAfter('L143', ['about'], at + 2, bends + 1.4);
+    const fifty = cueAfter('L143', ['fifty'], about, about + 1.0), earth = cueAfter('L143', ['earth'], fifty, fifty + 1.6);
+    const focus = cueAfter('L143', ['focus'], earth, earth + 3.2, true), scope = cueAfter('L143', ['telescope'], at - 0.5, -1);
+    return {bends, about, fifty, earth, focus, scope, lightIn: cueAfter('L143', ['bending', 'light'], earth, earth + 0.7)};
+  }, [at]);
+  const z = easeInOut(u01(t, C.about - 0.15, C.earth + 0.5));
+  const s = Math.exp(lerp(Math.log(S0), Math.log(S1), z));
+  const xAU = (au: number) => SX + au * s;
+  const rSun = Math.max(R_SUN * s, 7);
+  const rays = smooth(u01(t, at + 0.4, C.bends + 0.5));               // light drawn in from the left
+  const conv = fade(t, C.lightIn - 0.2, C.focus);                        // the focal line lights
+  const craft = fade(t, C.focus - 0.8, C.focus);
+  const F_END = 547 * S1;                                                // the b = 1 focus, px from the Sun at the end (held on screen)
+  const canvas = useCanvas((ctx) => {
+    // orbits (to scale) come in as the camera pulls out
+    ORBITS.forEach(([, au]) => { const r = au * s; if (r > 4000 || r < 3) return; ctx.strokeStyle = 'rgba(175,183,194,0.45)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(SX, SY, r, 0, Math.PI * 2); ctx.stroke(); });
+    // the Kuiper belt, 30-50 AU, a faint band
+    if (50 * s < 5000) { ctx.fillStyle = 'rgba(175,183,194,0.07)'; ctx.beginPath(); ctx.arc(SX, SY, 50 * s, 0, Math.PI * 2); ctx.arc(SX, SY, 30 * s, 0, Math.PI * 2, true); ctx.fill(); }
+    // the axis: from the distant star system (off left) through the Sun and out
+    ctx.strokeStyle = 'rgba(245,230,222,0.25)'; ctx.lineWidth = 1; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(0, SY); ctx.lineTo(W, SY); ctx.stroke(); ctx.setLineDash([]);
+    // the rays: parallel from the left, past the limb (impact b solar radii), bent toward the axis; drawn up to the axis then on, crossing
+    const rDraw = Math.max(R_SUN * s, 26);
+    [1.0, 1.12, 1.26, 1.45].forEach((b, i) => [-1, 1].forEach((sg) => {
+      const y0 = SY + sg * rDraw * b, fx = SX + Math.min(547 * b * b * s, F_END * b * b);
+      const reach = rays * (W + 400);
+      ctx.strokeStyle = HEAT.crest; ctx.globalAlpha = 0.75 - i * 0.12; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(Math.min(SX, reach), y0);
+      if (reach > SX) { const u = Math.min(1, (reach - SX) / (fx - SX + 300)), ex = SX + (fx - SX + 300) * u, ey = y0 + (SY - y0) * ((ex - SX) / (fx - SX)); ctx.lineTo(ex, ey); }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }));
+    // the focal line: from the b = 1 focus outward
+    if (conv > 0) { const fx = SX + Math.min(547 * s, F_END); ctx.fillStyle = HEAT.crest; ctx.globalAlpha = conv; ctx.fillRect(fx, SY - 3, (W - fx) * conv, 6);
+      ctx.beginPath(); ctx.arc(fx, SY, 9 + 5 * Math.sin(t * 4), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+    // the Sun
+    const g = ctx.createRadialGradient(SX, SY, rSun * 0.2, SX, SY, rSun * 2.6); g.addColorStop(0, 'rgba(255,236,200,0.9)'); g.addColorStop(0.4, 'rgba(255,200,120,0.35)'); g.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(SX, SY, rSun * 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFE9C4'; ctx.beginPath(); ctx.arc(SX, SY, rSun, 0, Math.PI * 2); ctx.fill();
+    // Earth (a point on its orbit), Voyager 1 (~170 AU, on its own heading: drawn above the axis)
+    const ex = xAU(Math.cos(-0.5)), ey = SY + Math.sin(-0.5) * s; if (s * 1 > 30 && s < 4000) { ctx.fillStyle = '#6FA8DC'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill(); }
+    const vx = SX + Math.cos(-0.42) * 170 * s, vy = SY + Math.sin(-0.42) * 170 * s;
+    if (vx < W) { ctx.fillStyle = WHITE; ctx.fillRect(vx - 5, vy - 5, 10, 10); }
+    // the spacecraft, parked on the focal line (~650 AU)
+    if (craft > 0) { const cx = SX + Math.min(650 * s, 650 * S1), cy = SY; ctx.globalAlpha = craft; ctx.fillStyle = '#DDE4EC'; ctx.fillRect(cx - 9, cy - 9, 18, 18);
+      ctx.strokeStyle = '#DDE4EC'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx - 20, cy, 16, Math.PI * 0.6, Math.PI * 1.4); ctx.stroke(); ctx.globalAlpha = 1; }
+  }, [t]);
+  // labels
+  const orbitLab = ORBITS.map(([n, au]) => { const r = au * s, o = fade(r, 60, 140) * (1 - fade(r, 1300, 1700));
+    return o > 0.01 ? <Lab key={n} x={SX + r + 10} y={SY + 22} t={n} size={20} mono c={STEEL} o={o} /> : null; });
+  const vx = SX + Math.cos(-0.42) * 170 * s, vy = SY + Math.sin(-0.42) * 170 * s;
+  const bar = niceBar(s);
+  const fx = SX + Math.min(547 * s, F_END);
+  return <AbsoluteFill style={{background: '#000'}}>{canvas}
+    <Head t={C.scope > 0 && C.scope < C.bends ? 'The Sun as a telescope' : 'The Sun bends light'} sub="to scale, zooming out · bend angles exaggerated" o={fade(t, at, at + 0.5)} />
+    <Lab x={SX} y={SY + Math.max(R_SUN * s, 7) + 30} t="the Sun" size={22} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
+    <Lab x={40} y={SY - 150} t="light from a distant star system, far behind the Sun" size={20} mono c={HEAT.crest} o={fade(t, at + 0.5, at + 1.0) * (1 - fade(t, C.about, C.about + 0.5))} />
+    <Lab x={SX + 100} y={SY + 120} t="gravity bends the light that grazes the Sun" size={30} o={fade(t, C.bends - 0.2, C.bends + 0.3) * (1 - fade(t, C.about, C.about + 0.4))} />
+    {orbitLab}
+    {vx < W - 300 && <Lab x={vx + 14} y={vy - 30} t="Voyager 1 · ~170 AU, the farthest probe" size={20} mono c={WHITE} o={fade(vx, W - 100, W - 300)} />}
+    <Lab x={fx} y={SY - 110} t="550 times farther than Earth" size={40} center o={fade(t, C.earth - 0.3, C.earth + 0.3)} />
+    <Lab x={fx} y={SY - 60} t="focal line begins · ~550 AU" size={20} mono c={HEAT.crest} center o={fade(t, C.earth, C.earth + 0.4)} />
+    <Lab x={SX + Math.min(650 * s, 650 * S1)} y={SY + 34} t="a spacecraft parked here" size={22} mono c="#DDE4EC" center o={craft} />
+    {/* the scale bar: what one stretch of screen is, right now */}
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><g opacity={fade(t, at + 0.3, at + 0.8)}>
+      <line x1={110} x2={110 + bar * s} y1={780} y2={780} stroke={WHITE} strokeWidth={2} /><line x1={110} x2={110} y1={772} y2={788} stroke={WHITE} strokeWidth={2} /><line x1={110 + bar * s} x2={110 + bar * s} y1={772} y2={788} stroke={WHITE} strokeWidth={2} /></g></svg>
+    <Lab x={110} y={800} t={`${bar < 1 ? bar.toFixed(bar < 0.01 ? 3 : 2) : bar} AU${bar === 1 ? ' = the Sun to Earth' : ''}`} size={20} mono c={MIST} o={fade(t, at + 0.3, at + 0.8)} />
+    <Caption t="Solar gravitational lens: focal line from ~547 AU (Turyshev & Toth, NASA NIAC) · distances to scale; bend angles exaggerated (the real bend at the Sun's edge is 1.75 arcseconds) · Voyager 1: NASA/JPL" o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };
 
 // ======================= P7-019b · "A spacecraft parked there would see a planet around another star clearly enough to make out its
-// continents, oceans and clouds." Simulation, captioned: a planet's light arrives as a thin ring round the Sun (the Einstein ring);
-// rebuilt, it resolves from coarse blocks into a whole planet. The stand-in target is our own Earth (a real DSCOVR/EPIC photograph), as in
-// the NIAC studies, so the first Earth rhyme lands here.
-export const RingEarth: React.FC<{at: number}> = ({at}) => {
+// continents, oceans and clouds." Simulation, captioned: the planet's light arrives as a thin ring round the Sun (the Einstein ring);
+// rebuilt pass by pass, it resolves into a planet around another star. Batch 4 (Geoff): an EXOPLANET, not our Earth: NASA's artist's
+// concept of Kepler-186f (the first Earth-size planet found in another star's habitable zone), its red-dwarf star in frame.
+export const RingExo: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({see: cue('L143', 'see'), planet: cue('L143', 'planet', 2), clearly: cue('L143', 'clearly'), cont: cue('L143', 'continents'), oceans: cue('L143', 'oceans'), clouds: cue('L143', 'clouds', 1, true)}), []);
+  const C = useMemo(() => {
+    const see = cueAfter('L143', ['see'], at - 0.5, at + 1.6), planet = cueAfter('L143', ['planet'], see, see + 0.4);
+    const clearly = cueAfter('L143', ['clearly'], planet, planet + 1.4), cont = cueAfter('L143', ['continents'], clearly, clearly + 1.3);
+    const clouds = cueAfter('L143', ['clouds'], cont, cont + 1.6, true);
+    return {see, planet, clearly, cont, clouds};
+  }, [at]);
   const [img, setImg] = React.useState<HTMLImageElement | null>(null);
-  const [handle] = React.useState(() => delayRender('epic earth'));
-  React.useEffect(() => { const i = new Image(); i.onload = () => { setImg(i); continueRender(handle); }; i.src = staticFile('p7/epic_earth.jpg'); }, [handle]);
+  const [handle] = React.useState(() => delayRender('exoplanet'));
+  React.useEffect(() => { const i = new Image(); i.onload = () => { setImg(i); continueRender(handle); }; i.src = staticFile('p7/exo_kepler186f.jpg'); }, [handle]);
   const ring = 1 - fade(t, C.planet, C.clearly);
-  // block size: 96 px -> 1 px between "planet" and "clouds" (stepped, like an image being rebuilt pass by pass)
   const passes = [96, 64, 40, 24, 14, 8, 4, 2, 1];
   const pi = Math.min(passes.length - 1, Math.floor(u01(t, C.planet, C.clouds) * passes.length));
   const block = passes[pi];
-  const R = 360, cx = 960, cy = 540;
+  const PW = 1280, PH = 720, px = 960 - PW / 2, py = 540 - PH / 2 + 20;
+  const k = lerp(1, 1.05, u01(t, C.planet, C.clouds + 1.5));
   const canvas = useCanvas((ctx) => {
     if (!img) return;
-    // the disc, rebuilt at the current block size
     const disc = fade(t, C.planet - 0.2, C.planet + 0.4);
     if (disc > 0) {
-      const n = Math.max(2, Math.round((2 * R) / block));
-      const off = new OffscreenCanvas(n, n); const o = off.getContext('2d')!; o.drawImage(img, 0, 0, n, n);
-      ctx.save(); ctx.globalAlpha = disc; ctx.imageSmoothingEnabled = false; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
-      ctx.drawImage(off, cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
+      const nw = Math.max(2, Math.round(PW / block)), nh = Math.max(2, Math.round(PH / block));
+      const off = new OffscreenCanvas(nw, nh); const o = off.getContext('2d')!; o.drawImage(img, 0, 0, nw, nh);
+      ctx.save(); ctx.globalAlpha = disc; ctx.imageSmoothingEnabled = block <= 1;
+      ctx.translate(960, 560); ctx.scale(k, k); ctx.drawImage(off, -PW / 2, -PH / 2, PW, PH); ctx.restore();
+      ctx.strokeStyle = 'rgba(245,230,222,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(px, py, PW, PH);
     }
-    // the ring: the planet's light stretched round the Sun's position (thin, warm-white, alive: it shimmers along its length)
     if (ring > 0) {
       ctx.save(); ctx.globalAlpha = ring;
       for (let a = 0; a < 720; a++) { const th = (a / 720) * Math.PI * 2, w = 3 + 2.5 * (0.5 + 0.5 * Math.sin(th * 3 + t * 0.8)) * (0.6 + 0.4 * hash(a, Math.floor(t * 6)));
         const rr = 300 + 6 * Math.sin(th * 2 + t * 0.3);
-        ctx.fillStyle = th % 1.3 < 0.65 ? '#DDE8F5' : '#9FC1E6'; ctx.fillRect(cx + Math.cos(th) * rr - w / 2, cy + Math.sin(th) * rr - w / 2, w, w); }
-      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, 60, 0, Math.PI * 2); ctx.fill();         // the Sun, blocked
+        ctx.fillStyle = th % 1.3 < 0.65 ? '#F2E2C8' : '#D8C3A0'; ctx.fillRect(960 + Math.cos(th) * rr - w / 2, 560 + Math.sin(th) * rr - w / 2, w, w); }
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(960, 560, 60, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,233,196,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(960, 560, 60, 0, Math.PI * 2); ctx.stroke();   // the Sun, blocked
       ctx.restore();
     }
   }, [t, block, img]);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}
-    <Lab x={110} y={80} t="the ring: one planet's light, bent round the Sun" size={34} o={fade(t, at, at + 0.5) * ring} />
-    <Lab x={110} y={80} t="rebuilt: continents, oceans, clouds" size={34} o={fade(t, C.cont - 0.2, C.cont + 0.3)} />
-    <Lab x={1450} y={520} t={`pass ${pi + 1} of ${passes.length}`} size={20} mono c={MIST} o={fade(t, C.planet, C.planet + 0.3) * (1 - fade(t, C.clouds, C.clouds + 0.5))} />
-    <Caption t="Simulation, illustrative: our own Earth stands in for the target (NASA/NOAA DSCOVR EPIC photograph, 2015), as in the NASA NIAC solar-gravitational-lens studies" o={fade(t, at + 0.2, at + 0.7)} />
+    <Lab x={110} y={80} t="from 550 AU: one planet's light, bent into a ring round the Sun" size={34} o={fade(t, at, at + 0.5) * ring} />
+    <Lab x={110} y={80} t="rebuilt: a planet around another star" size={34} o={fade(t, C.clearly - 0.2, C.clearly + 0.3) * (1 - fade(t, C.cont - 0.3, C.cont))} />
+    <Lab x={110} y={80} t="continents, oceans, clouds" size={34} o={fade(t, C.cont - 0.2, C.cont + 0.3)} />
+    <Lab x={1620} y={92} t={`reconstruction pass ${pi + 1} of ${passes.length}`} size={20} mono c={MIST} right o={fade(t, C.planet, C.planet + 0.3) * (1 - fade(t, C.clouds, C.clouds + 0.5))} />
+    <Caption t="Simulation, illustrative (after the NASA NIAC solar-gravitational-lens studies) · the planet: artist's concept of Kepler-186f, an Earth-size planet in its star's habitable zone (NASA Ames/SETI Institute/JPL-Caltech, T. Pyle; public domain)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 
-// ======================= P7-020 · "In the simulation, the first test mission sets out in the late 2030s, and before 2040 the first probe
-// designed for interstellar space is on its way." The generated probe (APL Interstellar Probe concept) recedes from the Sun: the probe is
-// lifted off the still and travels away (smaller, toward the upper right) while the Sun point stays put; a dashed track behind it.
-// batch 3 (11 Dec): the generated probe still is rejected; a labelled placeholder until Geoff's Midjourney V9 still (when it
-// arrives, restore the receding-probe move from git history).
-export const Probe: React.FC<{at: number; end: number}> = ({at}) => {
+// ======================= P7-020 · L143 "In this version, the first test mission sets out in the late 2030s, and before 2040 the first probe
+// designed for interstellar space is on its way." (pending re-take: "By 2040, probes are heading to every corner of the solar system, and
+// the first built for interstellar space is on its way.") Batch 4 (Geoff): the solar system from above, to scale (one linear scale; the
+// camera pulls out): probes head out across it on their way to the outer planets, their moons, the asteroids and the Kuiper belt; the
+// solar-lens test mission leaves on "test mission"; on "interstellar" one probe runs out past the Kuiper belt to the heliopause.
+// Expert forecasts and mission plans (NASA, ESA, JHU APL studies), not the film's simulation: no SIMULATION tag. Positions illustrative.
+const PSX = 760, PSY = 560;
+const PLANETS: [string, number, number, string][] = [['Earth', 1, 0.3, '#6FA8DC'], ['Mars', 1.52, 2.2, '#C9744A'], ['Jupiter', 5.2, -0.9, '#D8B98E'], ['Saturn', 9.5, 2.6, '#E3CF9E'],
+  ['Uranus', 19.2, -2.3, '#9FD3D8'], ['Neptune', 30.1, 1.2, '#6F8FD8']];
+// probe: label, target (AU, angle) or heading, launch (Part s offset from the "many" cue, 0..1 stagger), curve
+const PROBES: [string, number, number, number][] = [['Europa Clipper · Jupiter, 2030', 5.2, -0.9, 0.0], ['JUICE · Jupiter\'s moons, 2031', 5.2, -0.75, 0.12],
+  ['Dragonfly · Titan, 2034', 9.5, 2.6, 0.25], ['Psyche · asteroid belt, 2029', 2.9, 1.0, 0.06], ['Lucy · Trojan asteroids', 5.2, 0.15, 0.18],
+  ['Uranus orbiter · planned', 19.2, -2.3, 0.38], ['New Horizons · Kuiper belt', 62, 0.6, 0.5]];
+const NAMED_PROBES = [0, 2, 5, 6];
+export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
   const t = useT(at);
-  const C = useMemo(() => ({sim: cue('L143', 'version'), test: cue('L143', 'test'), thirties: cue('L143', 'thirties', 1, true), before: cue('L143', 'before', 2), probe: cue('L143', 'probe')}), []);
-  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <Placeholder id="P7-020" desc="an interstellar probe (after the Johns Hopkins APL Interstellar Probe concept) in deep space, the Sun a bright point far behind it" />
-    <Lab x={110} y={80} t="first test mission · late 2030s" size={34} o={fade(t, C.test - 0.2, C.thirties) * (1 - fade(t, C.before - 0.3, C.before))} />
-    <Lab x={110} y={80} t="before 2040: the first interstellar probe" size={34} o={fade(t, C.probe - 0.3, C.probe + 0.3)} />
-    {/* 11 Dec (2): the space dates are expert forecasts (mission studies), not the film's simulation: no SIMULATION tag here */}
-    <Lab x={110} y={128} t="expert forecasts: solar-gravity-lens and interstellar-probe mission studies (NASA JPL, Johns Hopkins APL)" size={20} mono c={MIST} o={fade(t, C.sim, C.sim + 0.4)} />
+  const C = useMemo(() => {
+    const test = cueAny('L143', ['test'], -1), many = cueAfter('L143', ['probes', 'heading', 'before'], at - 0.5, at + 2);
+    const inter = cueAfter('L143', ['interstellar'], many, end - 2.5);
+    return {test, many, inter, sim: cueAny('L143', ['version', 'By'], at + 0.2)};
+  }, [at, end]);
+  const z = easeInOut(u01(t, C.many - 0.4, C.inter + 0.6));
+  const s = Math.exp(lerp(Math.log(48), Math.log(5.6), z));            // px per AU: Jupiter at 250 px -> heliopause (~120 AU) at 670 px
+  const pos = (au: number, a: number): [number, number] => [PSX + Math.cos(a) * au * s, PSY + Math.sin(a) * au * s];
+  const ip = smooth(u01(t, C.inter - 0.3, end + 0.3));                 // the interstellar probe, 1 AU -> 160 AU
+  const canvas = useCanvas((ctx) => {
+    PLANETS.forEach(([, au]) => { ctx.strokeStyle = 'rgba(175,183,194,0.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(PSX, PSY, au * s, 0, Math.PI * 2); ctx.stroke(); });
+    // the asteroid belt and the Kuiper belt (faint bands), the heliopause (dashed)
+    ctx.fillStyle = 'rgba(175,183,194,0.10)'; ctx.beginPath(); ctx.arc(PSX, PSY, 3.3 * s, 0, Math.PI * 2); ctx.arc(PSX, PSY, 2.1 * s, 0, Math.PI * 2, true); ctx.fill();
+    ctx.fillStyle = 'rgba(175,183,194,0.08)'; ctx.beginPath(); ctx.arc(PSX, PSY, 50 * s, 0, Math.PI * 2); ctx.arc(PSX, PSY, 30 * s, 0, Math.PI * 2, true); ctx.fill();
+    ctx.strokeStyle = 'rgba(245,211,160,0.5)'; ctx.setLineDash([8, 10]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(PSX, PSY, 120 * s, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#FFE9C4'; ctx.beginPath(); ctx.arc(PSX, PSY, 8, 0, Math.PI * 2); ctx.fill();
+    PLANETS.forEach(([, au, a, c]) => { const [x, y] = pos(au, a); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, au < 2 ? 4 : 6, 0, Math.PI * 2); ctx.fill(); });
+    // the probes: from Earth outward along a gentle arc to their targets, a dashed track behind
+    const e = pos(1, 0.3);
+    PROBES.forEach(([, au, a, d], i) => {
+      const u = smooth(u01(t, C.many + d * 2.2, C.many + d * 2.2 + 3.2)); if (u <= 0) return;
+      const tx = pos(au, a), mx = (e[0] + tx[0]) / 2 + Math.sin(a + 1.2) * au * s * 0.25, my = (e[1] + tx[1]) / 2 - Math.cos(a + 1.2) * au * s * 0.25;
+      ctx.strokeStyle = COOL_P; ctx.lineWidth = 1.4; ctx.setLineDash([5, 6]); ctx.beginPath();
+      for (let q = 0; q <= 30; q++) { const v = (q / 30) * u, x = (1 - v) ** 2 * e[0] + 2 * (1 - v) * v * mx + v * v * tx[0], y = (1 - v) ** 2 * e[1] + 2 * (1 - v) * v * my + v * v * tx[1]; if (q) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+      ctx.stroke(); ctx.setLineDash([]);
+      const x = (1 - u) ** 2 * e[0] + 2 * (1 - u) * u * mx + u * u * tx[0], y = (1 - u) ** 2 * e[1] + 2 * (1 - u) * u * my + u * u * tx[1];
+      ctx.fillStyle = COOL_HI_P; ctx.fillRect(x - 5, y - 5, 10, 10); void i;
+    });
+    // the solar-lens test mission: out along the lens axis (opposite its target star), from "test mission"
+    if (C.test > 0) { const u = smooth(u01(t, C.test - 0.2, C.test + 4)); const [x, y] = [e[0] - u * 26 * s * 0.8, e[1] + u * 26 * s * 0.6];
+      ctx.strokeStyle = HEAT.crest; ctx.lineWidth = 1.4; ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = HEAT.crest; ctx.fillRect(x - 5, y - 5, 10, 10); }
+    // the interstellar probe: straight out, fast, past the heliopause
+    if (ip > 0) { const r = lerp(1, 160, ip), a = -0.62, [x, y] = pos(r, a);
+      ctx.strokeStyle = WHITE; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = WHITE; ctx.fillRect(x - 7, y - 7, 14, 14); }
+  }, [t]);
+  const ipp = pos(lerp(1, 160, ip), -0.62);
+  return <AbsoluteFill style={{background: '#000'}}>{canvas}
+    <Head t={t < C.many - 0.2 && C.test > 0 ? 'First test mission · late 2030s' : 'Before 2040'} sub="expert forecasts: mission plans and studies (NASA, ESA, JHU APL) · orbits to scale, positions illustrative" o={fade(t, at, at + 0.5)} />
+    {PROBES.map(([n, au, a, d], i) => { if (!NAMED_PROBES.includes(i)) return null; const [x, y] = pos(au, a); const o = fade(t, C.many + d * 2.2 + 2.6, C.many + d * 2.2 + 3.2) * (1 - fade(t, C.inter, C.inter + 0.5));
+      return x < W - 80 && y > 240 && y < 860 ? <Lab key={n} x={x + 12} y={y + 8} t={n} size={18} mono c={COOL_HI_P} o={o} shadow /> : null; })}
+    {C.test > 0 && <Lab x={pos(1, 0.3)[0] - 18 * 48 * 0.8} y={pos(1, 0.3)[1] + 30} t="solar-lens test mission" size={20} mono c={HEAT.crest} o={fade(t, C.test, C.test + 0.4) * (1 - fade(t, C.many, C.many + 0.4))} />}
+    <Lab x={110} y={200} t="probes heading out across the solar system" size={30} o={fade(t, C.many + 0.6, C.many + 1.2)} />
+    <Lab x={Math.min(ipp[0] + 16, W - 520)} y={Math.max(ipp[1] - 40, 240)} t="the first interstellar probe" size={30} o={fade(t, C.inter, C.inter + 0.4)} />
+    <Lab x={PSX + Math.cos(-1.6) * 120 * 5.6} y={PSY + Math.sin(-1.6) * 120 * 5.6 - 30} t="heliopause · ~120 AU: interstellar space" size={18} mono c={HEAT.crest} center o={fade(t, C.inter - 0.4, C.inter + 0.2)} />
+    <Caption t="Europa Clipper (NASA, arrives 2030), JUICE (ESA, 2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter and Probe (NASA decadal priority), New Horizons · Interstellar Probe: JHU APL study for NASA (launch in the 2030s) · solar-lens test mission: NASA JPL study" top={240} o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };
+const COOL_P = '#3FA7C9', COOL_HI_P = '#8FE3FF';
 
-// ======================= P7-021 · "Around 2040, machines pass people in physical work too, and the gap this film has lived in closes."
-// The Gap Ruler a last time, at sunrise: the cursor runs on to around 2040 (11 Dec (2) L145 re-take; v5 run 2039.8, as P5's ruler); on "pass" the physical crossover lands (ink passes ember); on
-// "closes" the red gap, read left to right, turns from red to the warm light of the dawn below it, and holds.
-const PHYS = 2040.0;                                                     // "around 2040" (Geoff, batch 3; the v5 run crosses at 2039.8)
+// ======================= P7-021 · L145 "Around 2040, machines pass people in physical work too, and the gap this film has lived in closes."
+// Batch 4 (Geoff; dataviz pass): the timeline showed nothing. Now the actual data, one linear axis: physical work per year, people
+// (ember, about 6-7 trillion hours, steady) and machines (cool, from almost nothing), 2027-2042, simulation v5 (Pact typical good run
+// 4316, ../data/labour.json, 1 Jan values). The curves draw from today; the GAP (red) is the stretch the film has lived in: from late
+// 2028, when machines passed people in thinking work, until they pass them in physical work too. It is shaded as the vertical distance
+// between the two physical-work lines, so it visibly narrows; on "pass" the machine line crosses the people line (around 2040: the run
+// crosses at 2039.8) and on "closes" the gap's band shuts along the ruler beneath (as P5's Gap Ruler) and turns to the dawn's gold.
+// Palette (ember #E46C26, cool #3FA7C9 on black) validated with the dataviz validator: all checks pass; both lines labelled directly.
+const LB = labourData as {year: number; human_physical_Thr: number; robot_physical_Thr: number}[];
+const THINK_X = 2028.8, PHYS_X = (() => { for (let i = 1; i < LB.length; i++) { const a = LB[i - 1], b = LB[i]; const da = a.robot_physical_Thr - a.human_physical_Thr, db = b.robot_physical_Thr - b.human_physical_Thr;
+  if (da < 0 && db >= 0) return a.year + -da / (db - da); } return 2040; })();
+const lerpY = (key: 'human_physical_Thr' | 'robot_physical_Thr', y: number) => { const i = Math.max(0, Math.min(LB.length - 2, Math.floor(y - LB[0].year))); const a = LB[i], b = LB[i + 1];
+  return lerp(a[key], b[key], (y - a.year) / (b.year - a.year)); };
+const G = {l: 250, r: 1640, t: 300, b: 720, x0: 2027, x1: 2042, y0: 0, y1: 14};
 export const GapCloses: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({around: cue('L145', 'Around'), fortyone: cue('L145', 'forty', 1, true), pass: cue('L145', 'pass'), physical: cue('L145', 'physical'), gap: cue('L145', 'gap'), closes: cue('L145', 'closes')}), []);
-  const X0 = 2026, X1 = 2042, l = 160, r = W - 160, y = 620;
-  const x = (yr: number) => l + ((yr - X0) / (X1 - X0)) * (r - l);
-  const cur = lerp(2037.5, PHYS, smooth(u01(t, at, C.fortyone)));
-  const close = smooth(u01(t, C.closes - 0.2, C.closes + 1.0));
-  const sunrise = fade(t, at, C.closes + 1.4);
+  const C = useMemo(() => ({around: cueAny('L145', ['Around', 'By'], at + 0.2), pass: cueAny('L145', ['pass'], at + 2.2), physical: cueAny('L145', ['physical'], at + 2.9),
+    gap: cueAny('L145', ['gap'], at + 4.7), closes: cueAny('L145', ['closes', 'close'], at + 6.1)}), [at]);
+  const xp = (x: number) => G.l + ((x - G.x0) / (G.x1 - G.x0)) * (G.r - G.l), yp = (v: number) => G.b - ((v - G.y0) / (G.y1 - G.y0)) * (G.b - G.t);
+  const head = lerp(2027, G.x1, smooth(u01(t, at + 0.1, C.pass + 0.25)));          // the lines draw to the crossover on "pass", then on
+  const headX = Math.min(head, G.x1);
+  const line = (key: 'human_physical_Thr' | 'robot_physical_Thr') => { const pts: string[] = []; for (let y = 2027; y <= headX + 1e-6; y += 0.1) pts.push(`${xp(y).toFixed(1)},${yp(lerpY(key, Math.min(y, headX))).toFixed(1)}`);
+    return pts.length > 1 ? 'M' + pts.join(' L') : ''; };
+  // the gap: between the lines, from late 2028 to the crossover (as far as drawn)
+  const gEnd = Math.min(headX, PHYS_X), close = smooth(u01(t, C.closes - 0.3, C.closes + 0.9));
+  const gap = (() => { if (gEnd <= THINK_X) return ''; const top: string[] = [], bot: string[] = [];
+    for (let y = THINK_X; y <= gEnd + 1e-6; y += 0.1) { const yy = Math.min(y, gEnd); top.push(`${xp(yy).toFixed(1)},${yp(lerpY('human_physical_Thr', yy)).toFixed(1)}`); bot.unshift(`${xp(yy).toFixed(1)},${yp(lerpY('robot_physical_Thr', yy)).toFixed(1)}`); }
+    return `M${top.join(' L')} L${bot.join(' L')} Z`; })();
+  const crossed = fade(t, C.pass - 0.1, C.pass + 0.3);
+  const RY = 800;                                                                   // the Gap Ruler under the chart
+  const bandL = lerp(xp(THINK_X), xp(PHYS_X), close);
+  const gold = close;
   return <AbsoluteFill style={{background: '#000'}}>
-    {/* the dawn: a warm band of light rising from the bottom edge (a field, nothing glows) */}
-    <AbsoluteFill style={{background: `linear-gradient(0deg, rgba(232,166,74,${0.55 * sunrise}) 0%, rgba(240,106,42,${0.28 * sunrise}) 16%, rgba(0,0,0,0) ${30 + 12 * sunrise}%)`}} />
+    <AbsoluteFill style={{background: `linear-gradient(0deg, rgba(232,166,74,${0.32 * gold}) 0%, rgba(240,106,42,${0.14 * gold}) 14%, rgba(0,0,0,0) 34%)`}} />
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <g stroke={WHITE} strokeWidth={1.5}>
-        <line x1={l} x2={r} y1={y} y2={y} strokeOpacity={0.6} />
-        {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((yr) => <line key={yr} x1={x(yr)} x2={x(yr)} y1={y - (yr % 5 === 0 ? 14 : 7)} y2={y + (yr % 5 === 0 ? 14 : 7)} strokeOpacity={0.7} />)}
-      </g>
-      {/* the gap: red, turning to the dawn's gold from the left as it closes */}
-      <rect x={x(2028.8)} y={y - 4} width={x(PHYS) - x(2028.8)} height={8} fill="#D03A1F" />
-      <rect x={x(2028.8)} y={y - 4} width={(x(PHYS) - x(2028.8)) * close} height={8} fill="#E8A64A" />
-      {/* the two crossovers: thinking (late 2028), physical (around 2040) lands on "pass" */}
-      {[[2028.8, 1], [PHYS, fade(t, C.pass - 0.1, C.pass + 0.2)]].map(([yr, o], i) => <g key={i} opacity={o}>
-        <rect x={x(yr) - 9} y={y - 50} width={18} height={18} fill={INKS[i ? 5 : 1]} /><rect x={x(yr) - 9} y={y + 32} width={18} height={18} fill={EMB.hot} /></g>)}
-      <line x1={x(cur)} x2={x(cur)} y1={y - 70} y2={y + 70} stroke={WHITE} strokeWidth={2} />
+      {[0, 5, 10].map((v) => <g key={v}><line x1={G.l} x2={G.r} y1={yp(v)} y2={yp(v)} stroke="#FFFFFF" strokeOpacity={v ? 0.09 : 0.4} />
+        <text x={G.l - 16} y={yp(v) + 7} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="end">{v}</text></g>)}
+      {[2027, 2030, 2035, 2040].map((x) => <text key={x} x={xp(x)} y={G.b + 34} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{x}</text>)}
+      <path d={gap} fill="#D03A1F" opacity={0.42 * (1 - close)} />
+      <path d={line('human_physical_Thr')} fill="none" stroke={EMB.hot} strokeWidth={4} strokeDasharray="14 9" />
+      <path d={line('robot_physical_Thr')} fill="none" stroke="#3FA7C9" strokeWidth={4} strokeDasharray="14 9" />
+      {/* the thinking crossover (late 2028) and the physical crossover (the run's, ~2039.8) */}
+      <line x1={xp(THINK_X)} x2={xp(THINK_X)} y1={G.t - 10} y2={RY} stroke={WHITE} strokeOpacity={0.35} strokeDasharray="4 6" />
+      <g opacity={crossed}><line x1={xp(PHYS_X)} x2={xp(PHYS_X)} y1={G.t - 10} y2={RY} stroke={WHITE} strokeOpacity={0.7} strokeDasharray="4 6" />
+        <circle cx={xp(PHYS_X)} cy={yp(lerpY('human_physical_Thr', PHYS_X))} r={10} fill="none" stroke={WHITE} strokeWidth={3} /></g>
+      {/* the Gap Ruler: the red band from thinking to physical crossover; on "closes" it shuts from the left into the crossover, turning gold */}
+      <line x1={G.l} x2={G.r} y1={RY} y2={RY} stroke={WHITE} strokeOpacity={0.4} />
+      <rect x={bandL} y={RY - 6} width={Math.max(0, xp(PHYS_X) - bandL)} height={12} fill="#D03A1F" opacity={fade(t, at + 0.3, at + 0.8) * (1 - gold * 0.9)} />
+      <circle cx={xp(PHYS_X)} cy={RY} r={8 + 10 * gold} fill="#E8A64A" opacity={gold} />
     </svg>
-    {[2026, 2030, 2035, 2040].map((yr) => <Lab key={yr} x={x(yr)} y={y + 84} t={String(yr)} size={20} mono c={MIST} center />)}
-    <Lab x={x(2028.8)} y={y - 104} t="thinking · late 2028" size={22} mono c={WHITE} center />
-    <Lab x={x(PHYS)} y={y - 104} t="physical · around 2040" size={22} mono c={WHITE} center o={fade(t, C.pass, C.pass + 0.4)} />
-    <Lab x={x(2034.9)} y={y - 190} t="the gap closes" size={56} center o={fade(t, C.closes, C.closes + 0.6)} />
-    <Caption t="This film's simulation (typical good run, not a forecast): machines pass people in thinking work in late 2028, in physical work around 2040" o={fade(t, at + 0.2, at + 0.7)} />
+    <Head t="Physical work, people and machines" sub="trillion hours a year · simulation, typical good run" o={fade(t, at, at + 0.5)} />
+    <SimTag at={0.3} />
+    <Lab x={xp(2030.5)} y={yp(lerpY('human_physical_Thr', 2030.5)) - 48} t="people" size={26} mono c={EMB.hot} o={fade(t, at + 0.4, at + 0.9)} />
+    <Lab x={xp(Math.min(headX, 2041.6)) + 12} y={yp(lerpY('robot_physical_Thr', Math.min(headX, 2041.6))) - 12} t="machines" size={26} mono c="#3FA7C9" o={fade(t, at + 0.8, at + 1.3)} />
+    <Lab x={xp(2034)} y={yp(3.4)} t="the gap" size={30} c="#F08A6A" center o={fade(t, at + 1.0, at + 1.6) * (1 - close)} />
+    <Lab x={xp(THINK_X)} y={RY + 22} t="thinking work passed · late 2028" size={20} mono c={MIST} center o={fade(t, at + 0.5, at + 1.0)} />
+    <Lab x={xp(PHYS_X) - 10} y={RY + 22} t="physical · around 2040" size={20} mono c={WHITE} right o={crossed} />
+    <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="machines pass people" size={32} right o={fade(t, C.pass, C.pass + 0.4) * (1 - fade(t, C.closes - 0.4, C.closes))} />
+    <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="the gap closes" size={44} right o={fade(t, C.closes, C.closes + 0.5)} />
+    <Caption t={`This film's simulation (v5, typical good run, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in late 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 
-// ======================= P7-022 · "The carbon we've started removing can be brought all the way down" · Part Six's CO2 chart, held where
-// Part Six left it (NOAA measured, solid; the simulation dashed to its end-2040 plateau and nothing beyond); on "brought all the way
-// down" the drop to 350 ppm (the late 1980s) is marked as the distance still to go, not as a forecast line.
-// v06 (Review 5, climate layer v2 path B): yearly means sit at mid-year so the dashed simulation starts exactly where the measured line
-// ends (2025.5); the peak label and the arrow read the data (no hard-coded values).
+// ======================= P7-022 · L145 "The carbon we've started removing can be brought all the way down" · Part Six's CO2 chart (NOAA
+// measured, solid; the simulation dashed to its end-2040 plateau). Batch 4 (Geoff): the drop was a vertical arrow; now the time axis
+// zooms out (one linear axis, wider) from 2042 to 2300 and the drawdown is drawn on its real time scale: from the 2040 plateau back to
+// 350 ppm (the late 1980s) over 100 to 250 years of rock weathering at mining scale (L133), as a range, not a forecast line
+// (no simulation beyond 2040).
 const PPM = (climate.ppm as [number, number][]).map(([y, v]) => [y + 0.5, v] as [number, number]);
 const SIMP = (climate.sim as [number, number][]).map(([q, p]) => [q + 0.25, p] as [number, number]);
 const SPK = SIMP.reduce((m, q) => (q[1] > m[1] ? q : m), SIMP[0]), SEND = SIMP[SIMP.length - 1];
 const V1988 = PPM.find(([x]) => x === 1988.5)![1];
-const P = {l: 230, r: W - 330, t: 270, b: 810};   // G9 (11 Dec (2)): was t 230, b 860; axis years end above y 880
+const P = {l: 230, r: W - 300, t: 270, b: 800};
+// the drawdown from the plateau to 350 in n years (an S-curve: slow start as the industry scales, slow end as the air thins)
+const down = (n: number, y: number) => { const u = Math.max(0, Math.min(1, (y - SEND[0]) / n)); return SEND[1] - (SEND[1] - 350) * (u * u * (3 - 2 * u)); };
 export const Co2: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({brought: cue('L145', 'brought'), down: cue('L145', 'down', 1, true)}), []);
-  const a = {x0: 1955, x1: 2042, y0: 280, y1: 470};
+  const C = useMemo(() => ({removing: cueAny('L145', ['removing', 'carbon'], at + 1.2), brought: cueAny('L145', ['brought'], at + 2.0), down: cueAny('L145', ['down'], at + 2.9, true)}), [at]);
+  const zx = easeInOut(u01(t, C.removing - 0.6, C.brought + 0.1));
+  const a = {x0: 1955, x1: lerp(2042, 2300, zx), y0: 280, y1: 470};
   const xp = (x: number) => P.l + ((x - a.x0) / (a.x1 - a.x0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - a.y0) / (a.y1 - a.y0)) * (P.b - P.t);
   const path = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
-  const kd = snap(u01(t, C.brought - 0.1, C.down + 0.2));
-  const k = lerp(1, 1.04, u01(t, at, at + 4));
+  const kd = smooth(u01(t, C.brought - 0.2, C.down + 0.5));
+  const yEnd = SEND[0] + 250 * kd;                                                // the range drawn left to right
+  const band = (() => { const up: string[] = [], lo: string[] = [];
+    for (let y = SEND[0]; y <= yEnd + 1e-6; y += 2) { const yy = Math.min(y, yEnd); up.push(`${xp(yy).toFixed(1)},${yp(down(250, yy)).toFixed(1)}`); lo.unshift(`${xp(yy).toFixed(1)},${yp(down(100, yy)).toFixed(1)}`); }
+    return up.length > 1 ? `M${up.join(' L')} L${lo.join(' L')} Z` : ''; })();
+  const ticks = zx < 0.5 ? [1960, 1980, 2000, 2020, 2040] : [2000, 2050, 2100, 2150, 2200, 2250, 2300];
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '80% 40%'}}>
-      <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-        {[280, 350, 400, 450].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke="#FFFFFF" strokeOpacity={v === 280 ? 0.35 : 0.08} />
-          <text x={P.l - 18} y={yp(v) + 7} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="end">{v}</text></g>)}
-        {[1960, 1980, 2000, 2020, 2040].map((x) => <g key={x}><line x1={xp(x)} x2={xp(x)} y1={P.b} y2={P.b + 10} stroke={MIST} />
-          <text x={xp(x)} y={P.b + 40} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{x}</text></g>)}
-        <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 10} y2={P.b} stroke={WHITE} strokeOpacity={0.55} />
-        <text x={xp(TODAY)} y={P.t - 24} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">Dec 2026 · today</text>
-        <path d={path(PPM)} fill="none" stroke={HEAT.hot} strokeWidth={4} />
-        <path d={path(SIMP)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />
-        <line x1={P.l} x2={P.r} y1={yp(350)} y2={yp(350)} stroke={WHITE} strokeWidth={1.6} />
-        <circle cx={xp(1988.5)} cy={yp(V1988)} r={8} fill={WHITE} />
-        {/* how far it has to come down: from the plateau to 350 */}
-        <line x1={xp(2041.3)} x2={xp(2041.3)} y1={yp(SEND[1])} y2={lerp(yp(SEND[1]), yp(350), kd)} stroke={WHITE} strokeWidth={3} />
-        <path d={`M${xp(2041.3) - 11},${yp(350) - 16} L${xp(2041.3)},${yp(350)} L${xp(2041.3) + 11},${yp(350) - 16}`} fill="none" stroke={WHITE} strokeWidth={3} opacity={kd > 0.97 ? 1 : 0} />
-      </svg>
-      <Head t="Carbon dioxide in the air" sub="parts per million · Mauna Loa, Hawaii" />
-      <Lab x={xp(1975)} y={yp(330) + 6} t="measured" size={22} mono c={MIST} />
-      <Lab x={xp(2029)} y={yp(426)} t={`simulation: peak ${Math.round(SPK[1])} ppm in ${Math.floor(SPK[0] + 1e-6)}`} size={20} mono c={MIST} />
-      <Lab x={xp(1988.5) + 16} y={yp(350) + 16} t="350 · 1988" size={30} />
-      <Lab x={xp(2041.3) + 22} y={yp(400) - 20} t="all the way down" size={34} o={fade(t, C.brought, C.down)} />
-      <Lab x={P.l + 14} y={yp(280) - 40} t="280 · pre-industrial" size={20} mono c={MIST} />
-    </AbsoluteFill>
-    <Caption t="NOAA GML Mauna Loa annual means, 1959-2025 · dashed: this film's simulation to the end of 2040 (typical good run, not a forecast); no simulation beyond 2040" />
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      {[280, 350, 400, 450].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke="#FFFFFF" strokeOpacity={v === 280 ? 0.35 : 0.08} />
+        <text x={P.l - 18} y={yp(v) + 7} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="end">{v}</text></g>)}
+      {ticks.map((x) => <g key={x}><line x1={xp(x)} x2={xp(x)} y1={P.b} y2={P.b + 10} stroke={MIST} />
+        <text x={xp(x)} y={P.b + 40} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{x}</text></g>)}
+      <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 10} y2={P.b} stroke={WHITE} strokeOpacity={0.55} />
+      <text x={xp(TODAY)} y={P.t - 24} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor={zx > 0.3 ? 'end' : 'middle'}>Dec 2026 · today</text>
+      <path d={path(PPM)} fill="none" stroke={HEAT.hot} strokeWidth={4} />
+      <path d={path(SIMP)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />
+      <line x1={P.l} x2={P.r} y1={yp(350)} y2={yp(350)} stroke={WHITE} strokeWidth={1.6} />
+      <circle cx={xp(1988.5)} cy={yp(V1988)} r={8} fill={WHITE} />
+      {/* the drawdown: a range (100 to 250 years), dotted edges, no simulation */}
+      <path d={band} fill={HEAT.hot} opacity={0.22} />
+      {kd > 0 && <path d={path(Array.from({length: Math.floor((yEnd - SEND[0]) / 2) + 1}, (_, i) => [SEND[0] + i * 2, down(100, SEND[0] + i * 2)] as [number, number]))} fill="none" stroke={HEAT.hot} strokeWidth={2} strokeDasharray="3 7" />}
+      {kd > 0 && <path d={path(Array.from({length: Math.floor((yEnd - SEND[0]) / 2) + 1}, (_, i) => [SEND[0] + i * 2, down(250, SEND[0] + i * 2)] as [number, number]))} fill="none" stroke={HEAT.hot} strokeWidth={2} strokeDasharray="3 7" />}
+    </svg>
+    <Head t="Carbon dioxide in the air" sub="parts per million · Mauna Loa, Hawaii" />
+    <Lab x={xp(1975)} y={yp(330) + 6} t="measured" size={22} mono c={MIST} o={1 - fade(t, C.removing - 0.6, C.removing)} />
+    <Lab x={xp(2029)} y={yp(426) - 40} t={`simulation: peak ${Math.round(SPK[1])} ppm in ${Math.floor(SPK[0] + 1e-6)}`} size={20} mono c={MIST} right={zx > 0.5} o={1 - fade(t, C.removing - 0.6, C.removing)} />
+    <Lab x={xp(1988.5) + 16} y={yp(350) + 16} t="350 · 1988" size={30} />
+    <Lab x={xp(2140) + 10} y={yp(420)} t="back to 350: 100 to 250 years" size={30} o={fade(t, C.brought, C.down)} />
+    <Lab x={xp(2140) + 10} y={yp(420) + 44} t="rock weathering at the scale of all mining today" size={20} mono c={MIST} o={fade(t, C.brought + 0.3, C.down + 0.3)} />
+    <Lab x={P.l + 14} y={yp(280) - 40} t="280 · pre-industrial" size={20} mono c={MIST} />
+    <Caption t="NOAA GML Mauna Loa annual means, 1959-2025 · dashed: this film's simulation to the end of 2040 (typical good run, not a forecast) · beyond 2040: the range Part Six gives (100 to 250 years to 350 ppm), illustrative, not simulated" top={190} />
   </AbsoluteFill>;
 };

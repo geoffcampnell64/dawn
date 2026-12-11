@@ -24,7 +24,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {Caption, DRIFT, EMB, hash, smooth, snap, u01} from './kit';
-import {buildPerson, drawPaper, drawPerson} from '../abstract/People';
+import {buildPerson, drawPerson} from '../abstract/People';
 
 const AT = 10.6;
 const NG = 10;
@@ -44,14 +44,15 @@ const lam = (t: number) => smooth(u01(t, L_IN0, L_IN1)) * (1 - smooth(u01(t, L_O
 // the Minds-only marks (links, relays, people, labels) clear quickly as the lineage forms and return once the minds are home
 const mOnly = (t: number) => (t < 40 ? 1 - smooth(u01(t, L_IN0, L_IN0 + 0.3)) : smooth(u01(t, L_OUT1 - 0.35, L_OUT1)));
 // lineage camera: framed on generations 1-2, then pulled back to the whole axis as "Each generation arrives faster"
-const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)); return {s: 1.75 + (1 - 1.75) * u, cx: 560 + (960 - 560) * u, cy: 405 + (540 - 405) * u}; };
+const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)), fl = 1 - smooth(u01(t, F_OUT0, F_OUT0 + 0.95));
+  return {s: 1.75 + (1 - 1.75) * u, cx: 560 + (960 - 560) * u, cy: 405 + 65 * fl + (540 - 405) * u}; };
 const V = (t: number, x: number, y: number) => { const c = lcam(t); return {x: (x - c.cx) * c.s + W / 2, y: (y - c.cy) * c.s + H / 2, s: c.s}; };
 const MON = [0, 5, 8.5, 11, 12.8, 14.1, 15.05, 15.75, 16.25, 16.7];               // months from Jan 2027 (gaps 5 -> ½)
-const AX0 = 210, AX1 = 1650, AY = 800, IY = 380, YB = 540, PXM = (AX1 - AX0) / 18;   // YB: where output bars hang from
+const AX0 = 210, AX1 = 1650, AY = 760, IY = 380, YB = 540, PXM = (AX1 - AX0) / 18;   // YB: where output bars hang from
 const gx = (i: number) => AX0 + MON[i] * PXM;
 const RL = Array.from({length: NG}, (_, i) => 66 - 2.2 * i);                      // lineage mind size (drawMind R)
 const OUT = Array.from({length: NG}, (_, i) => 34 * Math.pow(1.28, i)), REV = 13; // output grows; review stays the same
-const DR = [8, 22, 42, 70, 106, 150, 205, 270, 345, 430];                        // goal offset below the intent line (px): compounding (review 5 N15)
+const DR = [8, 22, 42, 70, 106, 150, 205, 270, 345, 430].map((d) => d * 0.72);                        // goal offset below the intent line (px): compounding (review 5 N15)
 const C_PEOPLE = 21.87, C_SAMPLE = 22.63, C_PRODUCES = 23.39, C_GOALS = 25.07, C_DRIFTED = 25.51, C_INTENDED = 26.59,
   C_MAKERS = 26.99, C_DRIFT = 28.43, C_EVERY = 29.63, C_LEARNS = 31.87, C_EACH = 32.91, C_FASTER = 34.32, C_TEAM = 35.23,
   C_CHECK = 36.11, C_SYSTEM = 38.19, C_MIS = 39.15, C_VISIBLE = 42.19, C_OUTSIDE = 42.59, C_EVEN = 43.79, C_EXACTLY = 44.75,
@@ -110,39 +111,77 @@ const relayPts = (i: number, q: number, ep: number): [number, number][] => {
 // ---- lineage people and pages (canvas, lineage world units through V) -------------------------------------------------
 // the makers: three figures at the root of the intent line; the crowd of "what counts as good": 18 more round them
 const MK = {x: AX0 - 120, y: IY + 26};
-const CROWD = Array.from({length: 18}, (_, p) => ({x: 70 + (p % 2) * 62 + (hash(p, 9) - 0.5) * 16, y: 190 + Math.floor(p / 2) * 82 + (p % 2) * 38, d: 0.25 * p + 0.6 * hash(p, 2), h: (hash(p, 3) - 0.5) * 760}));
-const HEAP = {x: gx(0) + 40, y: IY + 170};                                         // what generation 1 produces lands here
-const REVS = [0, 1, 2].map((p) => ({dx: 125 + p * 34}));                            // three reviewers beside the heap
-const revAt = (t: number) => {                                                       // where the reviewers stand (lineage world)
-  const kc = checking(t), x = t < C_EACH ? HEAP.x : gx(kc) - 150, y = t < C_EACH ? HEAP.y + 22 : IY - 105;
-  return {x, y};
+const CROWD = Array.from({length: 18}, (_, p) => ({x: 34 + (p % 3) * 52 + (hash(p, 9) - 0.5) * 12, y: 190 + Math.floor(p / 3) * 92 + (p % 3) * 30, d: 0.25 * p + 0.6 * hash(p, 2), h: (hash(p, 3) - 0.5) * 520}));
+// ---- the flood (batch 4): "while people review a small sample of what it produces" --------------------------------------
+// Generation 1 pours out its work (documents, code, data tables: cool, machine) in a torrent that lands on a growing heap;
+// three reviewers at a desk beside it grab one item each, hold it up, tick it (warm) and put it on a small checked stack,
+// as fast as they can. The heap outgrows them, spills against their desk; the counters say it: produced thousands, checked a few.
+const F_IN = 21.7, F_OUT0 = 24.95, F_OUT1 = 25.35;
+const FLOOR = 640, PILE_X = 300, DESK = {x0: 548, x1: 790}, STACK_X = 770;
+const SLOTS: [number, number][] = (() => { const a: [number, number, number][] = [];
+  for (let r = 0; r < 18; r++) { const w = 380 - r * 20, n = Math.floor(w / 12); for (let q = 0; q < n; q++) a.push([PILE_X - w / 2 + (q + 0.5) * (w / n) + (hash(r, q) - 0.5) * 6, FLOOR - 6 - r * 9 + (hash(q, r) - 0.5) * 4, r + 2.5 * hash(q * 7 + r, 3)]); }
+  for (let j = 0; j < 72; j++) { const r = Math.floor(j / 8); a.push([478 + (j % 8) * 9 + r * 3 + (hash(j, 8) - 0.5) * 5, FLOOR - 6 - r * 8, 21 + r + hash(j, 9)]); }   // the spill: it slides up against their desk
+  return a.sort((p, q) => p[2] - q[2]).map(([x, y]) => [x, y] as [number, number]); })();
+const emitT = (k: number) => F_IN + Math.pow(k / 115, 1 / 1.15);                       // the torrent speeds up
+const produced = (t: number) => (t <= F_IN ? 0 : Math.floor(115 * Math.pow(t - F_IN, 1.15)));
+const FLY = 0.55;
+// one output: 0 document, 1 code, 2 data table; drawn centred at (x, y), sc px per world unit
+const drawItem = (ctx: CanvasRenderingContext2D, kind: number, x: number, y: number, sc: number, rot: number, a: number, seed: number, tick = 0) => {
+  const w = 18 * sc, h = 23 * sc;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot);
+  if (kind === 0) { ctx.fillStyle = '#CFEFFA'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.fillStyle = '#4F7C8C'; for (let l = 0; l < 5; l++) ctx.fillRect(-w * 0.36, -h * 0.36 + l * h * 0.16, w * (l === 4 ? 0.4 : 0.72), Math.max(1, h * 0.05)); }
+  else if (kind === 1) { ctx.fillStyle = '#0D2C38'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeStyle = '#3FA7C9'; ctx.lineWidth = Math.max(1, sc * 0.7); ctx.strokeRect(-w / 2, -h / 2, w, h);
+    for (let l = 0; l < 5; l++) { ctx.fillStyle = l % 2 ? '#19E3A1' : '#8FE3FF'; const ind = (hash(seed, l) < 0.5 ? 0.12 : 0) * w; ctx.fillRect(-w * 0.36 + ind, -h * 0.36 + l * h * 0.16, w * (0.3 + 0.35 * hash(seed, l + 9)), Math.max(1, h * 0.05)); } }
+  else { ctx.fillStyle = '#123848'; ctx.fillRect(-w / 2, -h / 2, w, h); for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) { ctx.fillStyle = hash(seed + r, q) < 0.3 ? '#8FE3FF' : '#2F6F84'; ctx.fillRect(-w * 0.38 + q * w * 0.27, -h * 0.38 + r * h * 0.2, w * 0.22, h * 0.14); } }
+  if (tick > 0) { ctx.strokeStyle = EMB.hot; ctx.lineWidth = Math.max(1.6, sc * 1.6); ctx.lineCap = 'round'; ctx.globalAlpha = a * tick; ctx.beginPath(); ctx.moveTo(-w * 0.28, 0); ctx.lineTo(-w * 0.05, h * 0.24); ctx.lineTo(w * 0.34, -h * 0.3); ctx.stroke(); }
+  ctx.restore();
+};
+// a reviewer's cycle (P s): reach into the heap, lift the item to the eye, tick it, drop it on the checked stack
+const REV_P = 1.05, REV_T0 = 22.05;
+const REVX = [600, 662, 724];
+const revCycle = (i: number, t: number) => { const s = t - REV_T0 - i * 0.33; return s < 0 ? {n: 0, u: -1} : {n: Math.floor(s / REV_P), u: (s % REV_P) / REV_P}; };
+export const checkedAt = (t: number) => [0, 1, 2].reduce((n, i) => n + revCycle(i, t).n, 0);
+const floodScene = (ctx: CanvasRenderingContext2D, t: number, L: number, ppl: ReturnType<typeof buildPerson>[]) => {
+  const fo = smooth(u01(t, F_IN - 0.1, F_IN + 0.3)) * (1 - smooth(u01(t, F_OUT0, F_OUT1))) * L;
+  if (fo <= 0.01) return;
+  const vs = V(t, 0, 0).s, N = produced(t), sp = {x: gx(0) + 38, y: IY + 34};
+  // the heap (landed items), then the items in flight
+  for (let k = 0; k < Math.min(N, SLOTS.length * 3); k++) {
+    const te = emitT(k), u = (t - te) / FLY; if (u < 0) break;
+    const sl = SLOTS[k % SLOTS.length], kind = Math.floor(hash(k, 21) * 3), rot = (hash(k, 22) - 0.5) * (u >= 1 ? 1.1 : 6 * u);
+    if (k >= SLOTS.length && u >= 1) continue;                                       // past the spill: the heap just stays buried
+    const uu = Math.min(1, u), x0 = sp.x + (hash(k, 23) - 0.5) * 30, y0 = sp.y + (hash(k, 24) - 0.5) * 20;
+    const x = x0 + (sl[0] - x0) * uu, y = y0 + (sl[1] - y0) * uu * uu - 70 * Math.sin(Math.PI * uu) * (0.5 + hash(k, 25));
+    const v = V(t, x, y); drawItem(ctx, kind, v.x, v.y, v.s, rot, fo * (u >= 1 ? 0.95 : 1), k);
+  }
+  // the desk (a plank), the reviewers and their checked stack
+  const d0 = V(t, DESK.x0, FLOOR), d1 = V(t, DESK.x1, FLOOR);
+  ctx.globalAlpha = fo; ctx.fillStyle = '#3A2A22'; ctx.fillRect(d0.x, d0.y, d1.x - d0.x, 7 * vs); ctx.fillStyle = '#5A3E30'; ctx.fillRect(d0.x, d0.y, d1.x - d0.x, 2 * vs);
+  const nc = checkedAt(t);
+  for (let q = 0; q < nc; q++) { const v = V(t, STACK_X + (hash(q, 31) - 0.5) * 6, FLOOR - 13 - q * 3.2); drawItem(ctx, Math.floor(hash(q, 32) * 3), v.x, v.y, v.s * 0.8, (hash(q, 33) - 0.5) * 0.2, fo, q + 900, 1); }
+  REVX.forEach((rx, i) => {
+    const c = revCycle(i, t), p = V(t, rx, FLOOR), h = 64 * vs, on = smooth(u01(t, 21.87 + i * 0.1, 22.2 + i * 0.1));
+    if (on <= 0) return;
+    let arm: {x: number; y: number; ext: number} | undefined, item: [number, number, number] | undefined, turn = -0.6, write = 0.2;
+    if (c.u >= 0) {
+      const grab = V(t, 520 + (hash(c.n, i) - 0.5) * 30, FLOOR - 30 - hash(i, c.n) * 40), eye = V(t, rx - 22, FLOOR - 54), stk = V(t, STACK_X, FLOOR - 20 - nc * 3.2);
+      if (c.u < 0.28) { const e = smooth(c.u / 0.28); arm = {x: grab.x, y: grab.y, ext: e}; turn = -1; write = 0.1; }
+      else if (c.u < 0.5) { const e = smooth((c.u - 0.28) / 0.22); const x = grab.x + (eye.x - grab.x) * e, y = grab.y + (eye.y - grab.y) * e; arm = {x, y, ext: 1}; item = [x, y, 0]; turn = -0.7; }
+      else if (c.u < 0.78) { arm = {x: eye.x, y: eye.y, ext: 1}; item = [eye.x, eye.y, smooth((c.u - 0.6) / 0.12)]; write = 0.6 + 0.3 * Math.sin(c.u * 60); turn = -0.3 + 0.2 * Math.sin(c.u * 40); }
+      else { const e = smooth((c.u - 0.78) / 0.22); const x = eye.x + (stk.x - eye.x) * e, y = eye.y + (stk.y - eye.y) * e; arm = {x, y, ext: 1 - 0.3 * e}; item = [x, y, 1]; turn = 0.8; }
+    }
+    drawPerson(ctx, ppl[i], t * 2.2, p.x, p.y, h, {alpha: fo * on, arm, turn, write});
+    if (item) drawItem(ctx, Math.floor(hash(c.n * 3 + i, 41) * 3), item[0], item[1], vs * 1.2, -0.15, fo * on, c.n * 3 + i, item[2]);
+  });
+  ctx.globalAlpha = 1;
 };
 const lineagePeople = (ctx: CanvasRenderingContext2D, t: number, L: number, ppl: ReturnType<typeof buildPerson>[]) => {
-  const fade = (a: number, b: number) => smooth(u01(t, a, a + 0.35)) * (1 - smooth(u01(t, b, b + 0.4)));
-  // the stream of pages out of generation 1 and the heap (cool: machine output); gone once the generations speed up
-  const so = fade(C_PRODUCES - 0.6, C_EACH) * L;
-  if (so > 0.01) {
-    const g0 = {x: gx(0), y: IY + drOff(0, t)};
-    for (let k = 0; k < 26; k++) {                                                   // falling pages
-      const ph = ((t * 0.9 + k / 26) % 1), x = g0.x + 8 + (hash(k, 1) - 0.5) * 50 + ph * 30, y = g0.y + 40 + ph * (HEAP.y - g0.y - 40);
-      const v = V(t, x, y); ctx.globalAlpha = so * Math.min(1, ph * 5) * 0.9; ctx.fillStyle = '#8FE3FF'; ctx.fillRect(v.x - 4 * v.s, v.y - 5 * v.s, 8 * v.s, 10 * v.s);
-    }
-    const n = Math.min(90, Math.floor((t - L_IN0 + 3) * 16));                       // the heap grows
-    for (let k = 0; k < n; k++) {
-      const r = Math.sqrt(hash(k, 4)), an = hash(k, 5) * Math.PI, x = HEAP.x + Math.cos(an) * r * 78, y = HEAP.y + 12 - Math.sin(an) * r * 30;
-      const v = V(t, x, y); ctx.globalAlpha = so * 0.85; ctx.fillStyle = k % 3 ? '#3FA7C9' : '#8FE3FF'; ctx.fillRect(v.x - 5 * v.s, v.y - 3 * v.s, 10 * v.s, 6 * v.s);
-    }
-  }
-  // the reviewers: three figures; one holds up a single page (the small sample)
-  const ro = smooth(u01(t, C_PEOPLE, C_PEOPLE + 0.4)) * (1 - smooth(u01(t, C_VISIBLE, C_VISIBLE + 0.4))) * L;
+  floodScene(ctx, t, L, ppl);
+  // later, the reviewers again: still on an early generation while the lineage runs away from them
+  const ro = smooth(u01(t, C_EACH, C_EACH + 0.4)) * (1 - smooth(u01(t, C_VISIBLE, C_VISIBLE + 0.4))) * L;
   if (ro > 0.01) {
-    const p = revAt(t), mv = smooth(u01(t, C_EACH - 0.2, C_EACH + 0.3)) * (1 - smooth(u01(t, 36.0, 36.4)));
-    REVS.forEach((r, i) => {
-      const v = V(t, p.x + r.dx, p.y), h = 46 * v.s, held = i === 0 && t >= C_SAMPLE && t < C_EACH;
-      const hand = V(t, p.x + r.dx - 26, p.y - 66);
-      drawPerson(ctx, ppl[i], t, v.x, v.y, h, {alpha: ro * (1 - 0.8 * mv), write: held ? 0.5 : 0.3 * Math.max(0, Math.sin(t * 1.3 + i)), arm: held ? {x: hand.x, y: hand.y, ext: smooth(u01(t, C_SAMPLE, C_SAMPLE + 0.4))} : undefined});
-      if (held) drawPaper(ctx, hand.x, hand.y + 4 * v.s, 1.25 * v.s, 1, ro * (1 - 0.8 * mv) * smooth(u01(t, C_SAMPLE + 0.1, C_SAMPLE + 0.4)));
-    });
+    const p = {x: gx(checking(t)) - 150, y: IY - 105};
+    [0, 1, 2].forEach((i) => { const v = V(t, p.x + 125 + i * 34, p.y); drawPerson(ctx, ppl[i], t, v.x, v.y, 46 * v.s, {alpha: ro, write: 0.3 * Math.max(0, Math.sin(t * 1.3 + i))}); });
   }
   // the makers, at the root of the intent line
   const mo = smooth(u01(t, C_INTENDED, C_INTENDED + 0.6)) * L;
@@ -247,14 +286,16 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   const outside = 1 - 0.85 * smooth(u01(t, C_VISIBLE, C_OUTSIDE + 0.2));                   // drift hidden from outside
   const goalVis = smooth(u01(t, C_GOALS, C_GOALS + 0.3)) * outside * (1 - smooth(u01(t, C_EXACTLY + 0.6, C_EXACTLY + 1.2)));
   const intent = smooth(u01(t, C_INTENDED, C_INTENDED + 0.7));                              // draws from the makers, left to right
+  const lc0 = lcam(t);
   const mono = (x: number, y: number, s: string, col: string, o: number, size = 24, anchor: 'start' | 'middle' | 'end' = 'start', weight = 400) =>
-    o > 0.005 && <text x={x} y={y} fill={col} fontFamily={F_MACHINE} fontSize={size} opacity={o} textAnchor={anchor} fontWeight={weight}>{s}</text>;
+    o > 0.005 && <text x={x} y={y} fill={col} fontFamily={F_MACHINE} fontSize={size / lc0.s} opacity={o} textAnchor={anchor} fontWeight={weight}>{s}</text>;
+  const cw = (n: number, size: number) => n * 0.6 * size / lc0.s;                                 // width of n mono characters (world)
   const ticks = [[0, 'Jan 2027'], [6, 'Jul 2027'], [12, 'Jan 2028'], [18, 'Jul 2028']] as const;
   const gaps: [number, string, number][] = [[0, '5 months', C_FASTER], [1, '3½ months', C_FASTER + 0.15], [2, '2½ months', C_FASTER + 0.3], [8, '2 weeks', BORN[9]]];
   const kc = checking(t), kcx = gx(kc);
   const mk = {x: AX0 - 120, y: IY};                                                          // the makers, at the root of the intent line
   const nb = mpos(NG - 1), lc = lcam(t);
-  return <><Caption o={ax * L} t="Illustrative, not simulation output: one mind = one model generation; spacing, sizes and drift are drawn to show the argument" />
+  return <><Caption top={64} o={ax * L} t="Illustrative, not simulation output: one mind = one model generation; spacing, sizes and drift are drawn to show the argument" />
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}><g transform={`translate(${W / 2 - lc.cx * lc.s} ${H / 2 - lc.cy * lc.s}) scale(${lc.s})`}>
     {/* time axis (linear), the whole lineage on Jan 2027 - Jul 2028 */}
     <g opacity={axT}>
@@ -274,18 +315,19 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
         <path d={`M ${p.x + 16} ${p.y - 30} C ${p.x + 300} ${p.y - 30}, ${p.x + 500} ${IY + p.h * 0.3}, ${p.x + 16 + 1500 * ln} ${IY + p.h}`} fill="none" stroke={HOT} strokeWidth={1.6} strokeDasharray="5 7" opacity={0.75} /></g>; })}
     {mono(AX1 - 20, 196, 'what counts as good?', HOT, fadeAt(C_GOOD, L_OUT0), 26, 'end')}
     {/* what generation 1 produces (a stream of pages onto a heap, canvas) and the people reviewing one page of it */}
-    {mono(gx(0) + 75, IY + 100, 'what it produces', COOL_G, fadeAt(C_PRODUCES, C_EACH), 24)}
-    {mono(HEAP.x + 100, HEAP.y + 50, 'people review', HOT, fadeAt(C_PEOPLE, C_EACH), 24)}
-    {mono(HEAP.x + 100, HEAP.y + 76, 'a small sample', HOT, fadeAt(C_SAMPLE, C_EACH), 24)}
-    {(() => { const r = revAt(t); return mono(r.x + 100, t < C_EACH ? r.y + 50 : r.y - 70, 'people: still checking generation ' + (kc + 1), HOT, fadeAt(C_CHECK, C_VISIBLE), 24); })()}
+    {mono(REVX[0] - 30, 530, 'people review', HOT, fadeAt(C_PEOPLE, F_OUT0 - 0.2), 26)}
+    {mono(REVX[0] - 30, 530 + cw(1, 26) * 2.3, 'a small sample', HOT, fadeAt(C_SAMPLE, F_OUT0 - 0.2), 26)}
+    {mono(835, 590, 'what it produced  ' + (produced(t) * 7).toLocaleString('en-US'), COOL_G, fadeAt(C_SAMPLE + 0.2, F_OUT0 - 0.2), 24)}
+    {mono(835, 590 + cw(1, 24) * 2.3, 'people checked    ' + checkedAt(t), HOT, fadeAt(C_SAMPLE + 0.2, F_OUT0 - 0.2), 24)}
+    {mono(gx(kc) - 25, IY - 175, 'people: still checking generation ' + (kc + 1), HOT, fadeAt(C_CHECK, C_VISIBLE), 24)}
     {/* the gap between what it was meant to want and what it wants: it compounds at every hand-down */}
     <polygon points={[`${gx(0) - 95},${IY}`, `${gx(last)},${IY}`, ...MON.slice(0, last + 1).map((_, i) => `${gx(i)},${IY + drOff(i, t)}`).reverse(), `${gx(0) - 95},${IY + drOff(0, t)}`].join(' ')}
       fill={DRIFT} opacity={0.13 * goalVis} />
     {/* the goal line (DRIFT ink): through each mind; it slips a little further below the intent at each hand-down */}
     <g opacity={goalVis}>
       <polyline points={[`${gx(0) - 95},${IY + drOff(0, t)}`, ...MON.slice(0, last + 1).map((_, i) => `${gx(i)},${IY + drOff(i, t)}`)].join(' ')} fill="none" stroke={DRIFT} strokeWidth={2.2} opacity={0.95} />
-      {mono(gx(0) - 95, IY + drOff(0, t) + 34, 'its goals', DRIFT, fadeAt(C_GOALS, C_EACH), 24)}
-      {mono(gx(0) + 44, IY + drOff(0, t) + 34, '· drifted slightly', DRIFT, fadeAt(C_DRIFTED + 0.3, C_EACH), 24)}
+      {mono(gx(0) + 78, IY + drOff(0, t) + 30, 'its goals', DRIFT, fadeAt(C_GOALS, C_EACH), 24)}
+      {mono(gx(0) + 78 + cw(10, 24), IY + drOff(0, t) + 30, '· drifted slightly', DRIFT, fadeAt(C_DRIFTED + 0.3, C_EACH), 24)}
     </g>
     {/* hand-downs: arcs gen i -> i+1. The first carries everything it hands down, in the drift ink */}
     {MON.slice(0, NG - 1).map((_, i) => { const a = mpos(i), b = mpos(i + 1), o = i === 0 ? ax : born[i + 1]; if (o <= 0) return null;
@@ -311,7 +353,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {/* "no reason to expect the problem to be visible from outside": what an outsider sees: every generation on target */}
     <g opacity={fadeAt(C_VISIBLE, C_EVEN)}>
       <rect x={AX0 - 120} y={IY + 22} width={AX1 - AX0 + 260} height={AY - IY - 30} fill="#000" opacity={0.8} />
-      {MON.map((_, i) => <circle key={i} cx={gx(i)} cy={IY} r={RL[i] * 0.8} fill="none" stroke={STEEL} strokeWidth={1.5} strokeDasharray="5 5" opacity={0.8} />)}
+      {MON.map((_, i) => <circle key={i} cx={gx(i)} cy={IY} r={RL[i] * 0.8} fill="none" stroke={STEEL} strokeWidth={1.2} opacity={0.7} />)}
     </g>
     {mono(1870, 200, 'seen from outside: every generation looks on target', STEEL, fadeAt(C_OUTSIDE, C_EVEN), 26, 'end')}
     {/* header */}

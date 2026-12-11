@@ -300,8 +300,12 @@ const CAUGHT = 10, SCREEN0 = 22.8, SCREEN_DT = 0.11;                         // 
 const isCaught = (k: number) => [2, 5, 9, 12, 15, 19, 22, 25, 28, 31].includes(k);
 const CAPS = ['#8A96A6', '#3E6FB0', '#7A4DFF', '#B9A238', '#2E9C78', '#B04A6A', '#C9CED6'];
 const REASON: Record<number, string> = {2: 'no effect', 9: 'toxic to the liver', 16: 'no effect'};
-const Vial: React.FC<{x: number; y: number; cap: string; liquid: string; o?: number; tilt?: number; grey?: number; glow?: string}> = ({x, y, cap, liquid, o = 1, tilt = 0, grey = 0, glow}) =>
-  <g transform={`translate(${x},${y}) rotate(${tilt})`} opacity={o} style={{filter: grey ? `grayscale(${grey}) brightness(${1 - 0.45 * grey})` : undefined}}>
+// v10 (Geoff 11 Dec: "no tipping over in unison"): today's failures stop ONE AT A TIME, evenly through the run (a seeded order); each
+// is stamped with a red X where it stops, then pulled off the line onto the Shelved shelves (upright), filling them in that order.
+const FAIL_A = Array.from({length: NV}, (_, i) => i).filter((i) => !PASS_A.has(i)).sort((p, q) => hash(p * 13 + 5) - hash(q * 13 + 5));
+const STAMP = 0.16, PULL_AFTER = 0.5, PULL = 0.8;
+const Vial: React.FC<{x: number; y: number; cap: string; liquid: string; o?: number; tilt?: number; grey?: number; glow?: string; cross?: number}> = ({x, y, cap, liquid, o = 1, tilt = 0, grey = 0, glow, cross = 0}) =>
+  <g transform={`translate(${x},${y}) rotate(${tilt})`} opacity={o}><g style={{filter: grey ? `grayscale(${grey}) brightness(${1 - 0.45 * grey})` : undefined}}>
     {glow && <rect x={-VW / 2 - 6} y={-VH - 16} width={VW + 12} height={VH + 22} rx={10} fill={glow} opacity={0.22} />}
     <rect x={-VW / 2} y={-VH * 0.8} width={VW} height={VH * 0.8} rx={6} fill="url(#glass)" stroke="rgba(225,236,242,0.6)" strokeWidth={1.2} />
     <rect x={-VW / 2 + 2.5} y={-VH * 0.36} width={VW - 5} height={VH * 0.36 - 3} rx={4} fill={liquid} opacity={0.8} />
@@ -310,7 +314,10 @@ const Vial: React.FC<{x: number; y: number; cap: string; liquid: string; o?: num
     <line x1={-VW / 2 + 6} x2={4} y1={-VH * 0.49} y2={-VH * 0.49} stroke="#889" strokeWidth={1.2} />
     <rect x={-VW * 0.32} y={-VH * 0.9} width={VW * 0.64} height={VH * 0.1} fill="rgba(200,215,225,0.35)" />
     <rect x={-VW * 0.46} y={-VH - 2} width={VW * 0.92} height={VH * 0.14} rx={2.5} fill={cap} />
-    <line x1={-VW / 2 + 4} x2={-VW / 2 + 4} y1={-VH * 0.76} y2={-VH * 0.1} stroke="rgba(255,255,255,0.55)" strokeWidth={2} />
+    <line x1={-VW / 2 + 4} x2={-VW / 2 + 4} y1={-VH * 0.76} y2={-VH * 0.1} stroke="rgba(255,255,255,0.55)" strokeWidth={2} /></g>
+    {cross > 0 && <g stroke="#E0402F" strokeWidth={4.5} strokeLinecap="round">{/* v10: a failure is stamped with a red X */}
+      <line x1={-VW / 2 - 5} y1={-VH * 0.92} x2={-VW / 2 - 5 + (VW + 10) * Math.min(1, cross * 2)} y2={-VH * 0.92 + VH * 0.86 * Math.min(1, cross * 2)} />
+      {cross > 0.5 && <line x1={VW / 2 + 5} y1={-VH * 0.92} x2={VW / 2 + 5 - (VW + 10) * (cross * 2 - 1)} y2={-VH * 0.92 + VH * 0.86 * (cross * 2 - 1)} />}</g>}
   </g>;
 export const Trials: React.FC = () => {
   const t = useT('trials'), L71 = t - L.L71;
@@ -343,22 +350,31 @@ export const Trials: React.FC = () => {
         x = 572 + (sx - 572) * a; y = 740 + (sy - 740) * a; o = Math.min(1, a * 2);
       }
       // trial progress: fills over the run; failures stop at their own point
-      const stopAt = ok ? 1 : 0.22 + 0.62 * hash(j * 7 + lane * 101), prog = Math.min(stopAt, interpolate(t, [runA, runB], [0, 1], clamp));
-      const stopped = !ok && prog >= stopAt - 1e-6 && t > runA;
-      const fall = stopped ? snap((t - (runA + stopAt * (runB - runA))) / 0.5) : 0;
+      const ord = lane === 0 ? FAIL_A.indexOf(j) : -1;
+      const stopAt = ok ? 1 : lane === 0 ? 0.1 + 0.82 * (ord / (FAIL_A.length - 1)) : 0.22 + 0.62 * hash(j * 7 + lane * 101);
+      const prog = Math.min(stopAt, interpolate(t, [runA, runB], [0, 1], clamp));
+      const stopped = !ok && prog >= stopAt - 1e-6 && t > runA, tStop = runA + stopAt * (runB - runA);
+      const fall = stopped ? snap((t - tStop) / STAMP) : 0;                     // the red X stamps in (and the vial greys)
       // passes move on to phase III (one row on the right) after the result
       const pi = passIdx.indexOf(j), mv = ok ? snap((t - res - 0.15 - pi * 0.06) / 0.7) : 0;
       const px = 1468 + pi * 38, py = G.r1;
-      let X = x + (px - x) * mv, Y = y + (py - y) * mv + 6 * fall, tilt = -16 * fall;
-      // today's failures are shelved: they move down onto a shelf (lying down) and stay there until the virtual-cell lane arrives
-      const fi = failIdx.indexOf(j), sh = lane === 0 && !ok ? snap((t - w71(16.4) - fi * 0.04) / 0.6) : 0;
-      if (sh > 0) { const sx2 = 730 + (fi % 6) * 118 + 78, sy2 = 668 + Math.floor(fi / 6) * 92; X = X + (sx2 - X) * sh; Y = Y + (sy2 - Y) * sh; tilt = tilt + (-90 - tilt) * sh; o *= 1 - ramp(t, w71(21.7), w71(22.3)); }
+      let X = x + (px - x) * mv, Y = y + (py - y) * mv + 4 * fall;
+      const tilt = 0;
+      // today's failures are pulled off the line, one by one, onto the shelves (upright), and stay there until the virtual-cell lane arrives
+      const sh = lane === 0 && !ok && stopped ? easeInOut(Math.min(1, Math.max(0, (t - tStop - PULL_AFTER) / PULL))) : 0;
+      if (lane === 0 && !ok) {
+        const sx2 = 808 + (ord % 6) * 118, sy2 = 670 + Math.floor(ord / 6) * 92;
+        X = X + (sx2 - X) * sh; Y = Y + (sy2 - Y) * sh - Math.sin(Math.PI * sh) * 46;
+        o *= 1 - ramp(t, w71(21.7), w71(22.3));
+      }
       const cap = CAPS[(j * 5 + lane * 3) % CAPS.length], liquid = lane ? 'rgba(120,200,215,0.85)' : 'rgba(226,170,110,0.85)';
-      els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y} cap={cap} liquid={liquid} o={o} tilt={tilt} grey={(sh > 0 ? 0.6 : 0.85) * fall}
+      els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y} cap={cap} liquid={liquid} o={o} tilt={tilt} grey={0.75 * fall} cross={fall}
         glow={ok && t > res && mv < 1 ? (lane ? INKS[5] : EMBER) : lane && !ok && wholeHi > 0.3 ? INKS[2] : undefined} />);
       if (lane === 0 && REASON[j] && sh > 0) {
         const ro = ramp(t, w71(17.6) + (j % 3) * 0.35, w71(18.2) + (j % 3) * 0.35) * (1 - ramp(t, w71(21.7), w71(22.3)));
-        els.push(<text key={`r${j}`} x={X - VH / 2} y={Y - VW - 12} fill="#E08A6E" fontFamily={F_MACHINE} fontSize={18} textAnchor="middle" opacity={ro}>{REASON[j]}</text>);
+        const ri = Object.keys(REASON).indexOf(String(j)), ly = 652 + ri * 46;   // v10: reasons in a column right of the shelves, with leaders
+        els.push(<g key={`r${j}`} opacity={ro}><line x1={X + VW / 2 + 6} y1={Y - VH * 0.5} x2={1528} y2={ly - 6} stroke="#E08A6E" strokeWidth={1.2} opacity={0.7} />
+          <text x={1536} y={ly} fill="#E08A6E" fontFamily={F_MACHINE} fontSize={20}>{REASON[j]}</text></g>);
       }
       if (t > runA && mv <= 0) {                                             // the progress bar under the vial (months of dosing)
         const bc = lane ? INKS[5] : EMBER;
@@ -379,7 +395,7 @@ export const Trials: React.FC = () => {
   // lane B: the candidate on the bench, a pink flash and a "caught" flag when the virtual cell predicts a failure
   const benchVial = onBench && laneB > 0 ? <Vial x={572} y={740} cap={CAPS[kNow % CAPS.length]} liquid="rgba(120,200,215,0.85)" o={Math.min(1, uBench * 4) * (isCaught(kNow) ? 1 - snap((uBench - 0.55) / 0.4) : 1)} glow={isCaught(kNow) ? INKS[2] : undefined} /> : null;
   const lineO = Math.max(ramp(t, w71(12.6), w71(13.2)), 0);
-  const shelfO = ramp(t, w71(16.5), w71(17.0)) * (1 - ramp(t, w71(21.7), w71(22.3)));
+  const shelfO = ramp(t, w71(13.2), w71(13.7)) * (1 - ramp(t, w71(21.7), w71(22.3)));
   const dosed = ramp(t, w71(25.4), w71(26.0));
   const A = ramp(t, w71(16.1), w71(16.7)), B = ramp(t, w71(29.0), w71(29.7));
   const cost = ramp(t, w71(45.3), w71(46.0)), fewer = ramp(t, w71(42.6), w71(43.3));

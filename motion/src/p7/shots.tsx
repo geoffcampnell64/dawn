@@ -1,16 +1,22 @@
 // The P7 cut: one row per shot, a/b = start/end in Part seconds, cut on the recorded words (vo/P7/words.json).
 // v03: L135 starts at 3.5 s (2.5 s hold after the card, Geoff 10 Dec); every cut from P7-002's end on moved +2.5 s.
 // v07 (11 Dec (2) L143/L145 re-takes: "In this version", "Around 2040"): the L143/L145 cuts word-warped onto the new takes.
+// v08 (batch 4): the skid ~1 s longer (from the gas plant and the ER-2); the Utah still -> the record (code) + a surveillance control
+// room; L137's call to action as three steps (inform, vote, write) cut on their words in whatever order the take says them (Act.tsx);
+// one continuous LCRT take at its own speed; the Sun-as-lens zoom (was the Hubble ring + the distance axis); the cuts this batch
+// touches are found by their words (cue/cueAny/cueAfter) so pending re-takes of L137/L143/L145 re-time them.
 import React from 'react';
 import {Card, CARD_END, NEXT_IN} from './Card';
 import {Drift, Leverage, Question, Zones} from './Code';
 import {Common, Lab139, Treaty} from './Civic';
 import {Failures} from './Failures';
 import {Languages} from './Languages';
-import {Co2, Distance, GapCloses, Probe, RingEarth} from './Space';
+import {Co2, GapCloses, Probes, RingExo, SolarLens} from './Space';
+import {Control, RecordMap} from './Watch';
+import {ACT, Ballot, Inform, Letter} from './Act';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
-import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Gas, Grid, Market, Meal, LcrtDeploy, LcrtDish, Ring, School, Units, Utah, Wasp, Whale} from './Footage';
-import {FPS, cue} from './kit';
+import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Gas, Grid, Market, Meal, Lcrt, School, Units, Wasp, Whale} from './Footage';
+import {FPS, cue, cueAfter, cueAny, lineStart} from './kit';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const at = (a: number, El: React.FC<{at: number}>): React.FC => () => <El at={a} />;
@@ -22,39 +28,52 @@ export const MEAL_AT = cue('L147', 'people') - 0.31;   // P7-026 just before "Th
 export const PRE_BURST = cue('L147', 'humanity') - 0.17; // P7-027 the chamber, voting, just before "Humanity"
 export const COIN_AT = cue('L147', 'coin') - 0.11;      // the coin arrives on "the coin is still in the air"
 export const BURST_AT = COIN_AT - BURST_REV_FRAMES / FPS;
+// batch 4 cues
+const CONTROL_AT = cue('L135', 'government') - 0.3;                               // the control room from "a government that seized"
+const LENS_AT = cueAny('L143', ['Further'], 150.7) - 0.12;
+const RINGEXO_AT = cueAfter('L143', ['spacecraft'], LENS_AT, 161.5) - 0.42;
+const PROBES_AT = cueAfter('L143', ['In', 'By'], RINGEXO_AT + 3, 168.62) - 0.15;
+const GAP_AT = lineStart('L145') - 0.2;
+const CO2_AT = cueAny('L145', ['carbon'], 185.35) - 0.31;
+const EXO_AT = cueAny('L145', ['telescope'], 188.95) - 0.05;                       // +0.3 s to the CO2 drawdown (from the exoplanet still)
+// L137: the call to action, sorted by where the take says each step
+const L137_ROWS: Shot[] = (() => {
+  const rows = [{id: 'P7-008i inform', a: ACT.inform, El: Inform}, {id: 'P7-008 letter', a: ACT.letter, El: Letter}, {id: 'P7-009v ballot', a: ACT.ballot, El: Ballot},
+    {id: 'P7-009a treaty', a: ACT.treaty, El: null}, {id: 'P7-009b grid', a: ACT.grid, El: null}].sort((x, y) => x.a - y.a);
+  return rows.map((r, i) => { const b = i < rows.length - 1 ? rows[i + 1].a : ACT.end;
+    const C: React.FC = r.El ? (() => { const E = r.El!; return () => <E at={r.a} end={b} />; })() : r.id === 'P7-009a treaty' ? at(r.a, Treaty) : at(r.a, Grid);
+    return {id: r.id, a: r.a, b, C}; });
+})();
 const PreBurst: React.FC<{at: number}> = ({at}) => <Chamber at={at} src="p7/vote.jpg" still
   credit="Members of the European Parliament voting, Strasbourg, September 2024 (European Parliament, Wikimedia Commons, CC BY 2.0)" />;
 
 export const SHOTS: Shot[] = [
   {id: 'P7-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent (cardout/CardExit), on top of P7-002
   {id: 'P7-002 failures', a: NEXT_IN, b: 13.8, C: at(NEXT_IN, Failures)},  // T1 (Geoff 11 Dec); Drift retired
-  {id: 'P7-003 gas', a: 13.8, b: 22.43, C: at(13.8, Gas)},
-  {id: 'P7-005a units', a: 22.43, b: 24.78, C: at(22.43, Units)},
-  {id: 'P7-005b ER-2', a: 24.78, b: 27.64, C: at(24.78, Er2)},
+  {id: 'P7-003 gas', a: 13.8, b: 21.8, C: at(13.8, Gas)},
+  {id: 'P7-005a units', a: 21.8, b: 25.15, C: at(21.8, Units)},                     // batch 4: ~1 s longer, a slow drift
+  {id: 'P7-005b ER-2', a: 25.15, b: 27.64, C: at(25.15, Er2)},
   {id: 'P7-006 owners', a: 27.64, b: 35.36, C: at(27.64, Zones)},
-  {id: 'P7-006a Utah', a: 35.36, b: 45.35, C: at(35.36, Utah)},
+  {id: 'P7-006a record', a: 35.36, b: CONTROL_AT, C: at(35.36, RecordMap)},
+  {id: 'P7-006b control room', a: CONTROL_AT, b: 45.35, C: at(CONTROL_AT, Control)},
   {id: 'P7-007 market', a: 45.35, b: 51.65, C: at(45.35, Market)},
-  {id: 'P7-007a leverage', a: 51.65, b: 58.35, C: at(51.65, Leverage)},
-  {id: 'P7-008 question', a: 58.35, b: 67, C: () => <Question at={58.35} end={67} />},
-  {id: 'P7-009a treaty', a: 67, b: 71.1, C: at(67, Treaty)},
-  {id: 'P7-009b grid', a: 71.1, b: 75.45, C: at(71.1, Grid)},
-  {id: 'P7-010 lab', a: 75.45, b: 85.45, C: at(75.45, Lab139)},
+  {id: 'P7-007a leverage', a: 51.65, b: L137_ROWS[0].a, C: at(51.65, Leverage)},
+  ...L137_ROWS,
+  {id: 'P7-010 lab', a: ACT.end, b: 85.45, C: at(ACT.end, Lab139)},
   {id: 'P7-011 common ground', a: 85.45, b: 104.95, C: at(85.45, Common)},
   {id: 'P7-012 school', a: 104.95, b: 113.05, C: at(104.95, School)},
   {id: 'P7-013/014 languages', a: 113.05, b: 125.15, C: at(113.05, Languages)},
   {id: 'P7-015 whale', a: 125.15, b: 134.78, C: at(125.15, Whale)},
   {id: 'P7-016a far side', a: 134.78, b: 136.56, C: at(134.78, EpicMoon)},          // "On the far side of the Moon,"
-  {id: 'P7-016b LCRT deploys', a: 136.56, b: 138.58, C: at(136.56, LcrtDeploy)},     // "shielded from Earth's radio noise," (concept)
-  {id: 'P7-016c LCRT dish', a: 138.58, b: 142.86, C: at(138.58, LcrtDish)},           // "a telescope is set to listen ..." (concept)
+  {id: 'P7-016b/c LCRT', a: 136.56, b: 142.86, C: at(136.56, Lcrt)},                // one take at its own speed (concept)
   {id: 'P7-017a Dextre', a: 142.86, b: 146.15, C: at(142.86, Dextre)},
-  {id: 'P7-017b WASP-39b', a: 146.15, b: 150.58, C: at(146.15, Wasp)},
-  {id: 'P7-019a Einstein ring', a: 150.58, b: 154.17, C: at(150.58, Ring)},
-  {id: 'P7-018 550 AU', a: 154.17, b: 161.08, C: at(154.17, Distance)},
-  {id: 'P7-019b ring to Earth', a: 161.08, b: 168.47, C: at(161.08, RingEarth)},
-  {id: 'P7-020 probe', a: 168.47, b: 177.95, C: () => <Probe at={168.47} end={177.95} />},
-  {id: 'P7-021 the gap closes', a: 177.95, b: 185.04, C: at(177.95, GapCloses)},
-  {id: 'P7-022 CO2', a: 185.04, b: 188.56, C: at(185.04, Co2)},
-  {id: 'P7-023 another world', a: 188.56, b: 195.12, C: at(188.56, ExoLimb)},
+  {id: 'P7-017b WASP-39b', a: 146.15, b: LENS_AT, C: at(146.15, Wasp)},
+  {id: 'P7-018 the Sun as a lens', a: LENS_AT, b: RINGEXO_AT, C: at(LENS_AT, SolarLens)},
+  {id: 'P7-019b ring to exoplanet', a: RINGEXO_AT, b: PROBES_AT, C: at(RINGEXO_AT, RingExo)},
+  {id: 'P7-020 probes', a: PROBES_AT, b: GAP_AT, C: () => <Probes at={PROBES_AT} end={GAP_AT} />},
+  {id: 'P7-021 the gap closes', a: GAP_AT, b: CO2_AT, C: at(GAP_AT, GapCloses)},
+  {id: 'P7-022 CO2', a: CO2_AT, b: EXO_AT, C: at(CO2_AT, Co2)},
+  {id: 'P7-023 another world', a: EXO_AT, b: 195.12, C: at(EXO_AT, ExoLimb)},
   {id: 'P7-024 dawn', a: 195.12, b: NEWBORN_AT, C: at(195.12, Dawn)},
   {id: 'P7-025 newborn', a: NEWBORN_AT, b: MEAL_AT, C: at(NEWBORN_AT, Baby)},
   {id: 'P7-026 shared meal', a: MEAL_AT, b: PRE_BURST, C: at(MEAL_AT, Meal)},

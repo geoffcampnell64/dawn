@@ -14,7 +14,8 @@ import {Clusters, Egress} from './Map';
 import {SixtyDays, Testing} from './Testing';
 import {Proof} from './Proof';
 import {Sensor} from './Sensor';
-import {PactGlobe, DawnGlobe} from './Globe';
+import {DawnGlobe} from './Globe';
+import {PactMap} from './PactMap';            // batch 4: the Pact globe re-framed (north-polar view: all of the US and China)
 import {Ruler} from './Ruler';
 import {Dividend} from './Dividend';
 import {Pfd} from './Pfd';
@@ -48,7 +49,7 @@ export const SHOTS: Shot[] = [
   {id: 'P2-033c dna', a: 135.473 + D49 + D53, b: 138.183 + D49 + D53, C: Dna},
   {id: 'P2-033d grids water', a: 138.183 + D49 + D53, b: 142.553 + D49 + D53, C: Water},
   {id: 'P2-033e launch', a: 142.553 + D49 + D53, b: 146.113 + D49 + D55, C: Launch},
-  {id: 'P2-034 globe', a: 146.113 + D49 + D55, b: 181.853 + D49 + D55, C: PactGlobe},
+  {id: 'P2-034 globe', a: 146.113 + D49 + D55, b: 181.853 + D49 + D55, C: PactMap},
   {id: 'P2-037 ruler', a: 181.853 + D49 + D55, b: 187.515 + D49 + D55, C: () => <Ruler stage="pact" at={181.853 + D49 + D55} />},
   {id: 'P2-038a pact domestic', a: 187.515 + D49 + D55, b: 191.365 + D49 + D55, C: () => <Pact stage="domestic" at={187.515 + D49 + D55} />},
   {id: 'P2-038b work', a: 191.365 + D49 + D55, b: 199.415 + D49 + D55, C: () => <Work cuts={[cue('L57', 'economy') - 0.08 - (191.365 + D49 + D55), cue('L57', 'machines') - 0.08 - (191.365 + D49 + D55)]} />},

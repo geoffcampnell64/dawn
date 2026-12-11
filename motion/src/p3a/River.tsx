@@ -60,63 +60,50 @@ const X = (t: number) => XL + ((XR - XL) * (t - T0)) / (TE - T0);
 const XF = X(TF), YC = 300, AXY = 724;
 const gap = (t: number) => 1.6 + 11.9 * Math.pow(cl((t - 1740) / (TE - 1740)), 2.2);
 
-type Th = {rank: number; name: string; year: number | null; solved: boolean; named: boolean; pts: [number, number][]; cum: number[]; len: number;
-  end: [number, number]; band: number; fallAt: number};
-const named = PROBLEMS.filter((p) => p.named && p.year).sort((a, b) => a.year! - b.year! || a.rank - b.rank);
-const born = (t: number) => named.reduce((a, q) => a + sm((t - q.year!) / 8), 0);
-const threadY = (i: number, t: number) => {
-  const age = t - named[i].year!;
-  return YC + (i - Math.max(0, born(t) - 1) / 2) * gap(t) + (age < 8 ? (1 - age / 8) ** 2 * 22 : 0);
-};
+type Th = {rank: number; name: string; year: number | null; key: number; solved: boolean; named: boolean; dated: boolean; seat: number;
+  pts: [number, number][]; cum: number[]; len: number; end: [number, number]; fallAt: number};
+// v10 (Geoff 11 Dec: "show all ~300 lines, thin is fine, and accurately a third solved"): ONE river of all 300 of Binder's problems,
+// each a hairline at its own seat. A problem with a published year springs in that year; the 264 whose year is not published fade
+// in out of a haze between 1885 and 1960 (key = a seeded year, only for the drawing). Seats are a seeded shuffle, so solved and open
+// threads mix down the river exactly in the data's proportion (95 of 300 incl. the unnamed top-ten solve: almost a third). Goldbach,
+// Riemann and Hadwiger get fixed seats so their labels never collide.
+const SEAT0 = 64, SEATP = 2.12, YMID = 384;
+const fan = (t: number) => 0.16 + 0.84 * Math.pow(cl((t - 1700) / (TE - 1700)), 1.6);
 const arc = (pts: [number, number][]) => { const c = [0]; for (let k = 1; k < pts.length; k++) c.push(c[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); return c; };
-const RIVER: Th[] = named.map((p, i) => {
+const FIXSEAT: Record<string, number> = {'Goldbach': 40, 'Riemann hypothesis': 124, 'Hadwiger': 214};
+const SEATS = new Map<number, number>();
+{
+  const fixed = new Set(Object.values(FIXSEAT)); let next = 0;
+  PROBLEMS.forEach((p) => { if (p.name && FIXSEAT[p.name] !== undefined) SEATS.set(p.rank, FIXSEAT[p.name]); });
+  [...PROBLEMS].filter((p) => !SEATS.has(p.rank)).sort((p, q) => hash(p.rank * 31 + 5) - hash(q.rank * 31 + 5)).forEach((p) => {
+    while (fixed.has(next)) next++; SEATS.set(p.rank, next++);
+  });
+}
+const ALL: Th[] = PROBLEMS.map((p) => {
+  const dated = !!(p.named && p.year), key = dated ? p.year! : 1885 + 75 * hash(p.rank * 13 + 7), seat = SEATS.get(p.rank)!, yf = SEAT0 + seat * SEATP;
   const pts: [number, number][] = [];
-  for (let t = p.year!; t < TE; t += 0.75) pts.push([X(t), threadY(i, t)]);
-  pts.push([XR, YC + (i - (named.length - 1) / 2) * gap(TE)]);
+  for (let t = key; t < TE; t += dated ? 0.75 : 1.5) { const age = t - key; pts.push([X(t), YMID + (yf - YMID) * fan(t) + (dated && age < 8 ? (1 - age / 8) ** 2 * 22 : 0)]); }
+  pts.push([XR, yf]);
   const cum = arc(pts);
-  return {rank: p.rank, name: p.name!, year: p.year, solved: p.solved, named: true, pts, cum, len: cum[cum.length - 1], end: pts[pts.length - 1], band: -1, fallAt: 0};
+  return {rank: p.rank, name: p.name ?? '', year: dated ? p.year : null, key, solved: p.solved, named: p.named, dated, seat, pts, cum, len: cum[cum.length - 1], end: pts[pts.length - 1], fallAt: 0};
 });
-const RH = RIVER.find((r) => r.rank === 1)!, RHI = RIVER.indexOf(RH);
-const GB = RIVER[0];                                                     // Goldbach (1742), the first strand a viewer meets
+const RH = ALL.find((r) => r.rank === 1)!;
+const GB = ALL.find((r) => r.name === 'Goldbach')!;                 // Goldbach (1742): revealed as the frame opens out from Riemann
+const HW = ALL.find((r) => r.name === 'Hadwiger');
 
-// ---- v06 intro: Goldbach and Riemann alone, flat, before the river. Each has a flat layout (FLAT_Y) that morphs into its river
-// layout from L67's start (morph), when the other strands arrive.
-const FLAT_Y = new Map<Th, number>([[GB, 300], [RH, 372]]);
+// ---- the intro strands: Riemann first (on "mathematics"), alone, flat; Goldbach is revealed further back in time as the frame
+// opens out after the proof. Each has a flat layout (FLAT_Y) that morphs into its river seat when the other 298 arrive.
+const FLAT_Y = new Map<Th, number>([[GB, 210], [RH, 372]]);
 const FPTS = new Map<Th, [number, number][]>([...FLAT_Y].map(([th, y0]) => [th, th.pts.map(([x], k): [number, number] => {
   const tt = T0 + ((x - XL) * (TE - T0)) / (XR - XL), age = tt - th.year!;
   return [x, y0 + (k < th.pts.length - 1 && age < 8 ? (1 - age / 8) ** 2 * 22 : 0)];
 })]));
 // real progress on each problem (ember figures on the strand; names in the source line)
 const TRIED = new Map<Th, number[]>([[GB, [1923, 1930, 1937, 1973, 2013]], [RH, [1896, 1914, 1942, 1974, 1989]]]);
-const CROWD: Person[] = Array.from({length: 100}, (_, k) => buildPerson(k + 301));
 const TRIED_P: Person[] = Array.from({length: 10}, (_, k) => buildPerson(k + 77));
-
-// lower channel: 4 bands, solved first inside each band (their seat is not published, so they are grouped, not placed)
-const BANDS: {label: string; items: typeof PROBLEMS; named: boolean}[] = [
-  {label: 'named, year posed not in our data', items: PROBLEMS.filter((p) => p.named && !p.year), named: true},
-  {label: 'ranks 11–30, not named', items: PROBLEMS.filter((p) => !p.named && p.rank <= 30), named: false},
-  {label: 'ranks 31–100, not named', items: PROBLEMS.filter((p) => !p.named && p.rank > 30 && p.rank <= 100), named: false},
-  {label: 'ranks 101–300, not named', items: PROBLEMS.filter((p) => !p.named && p.rank > 100), named: false},
-];
-const LOW: Th[] = [];
-const BAND_Y: [number, number][] = [];
-{
-  let y = 576;
-  BANDS.forEach((b, bi) => {
-    const items = [...b.items].sort((p, q) => Number(q.solved) - Number(p.solved) || p.rank - q.rank);
-    const y0 = y;
-    items.forEach((p) => {
-      const pts: [number, number][] = [], y1 = y, sx = X(1885 + 10 * hash(p.rank)), dy = (hash(p.rank + 999) - 0.5) * 70;
-      for (let x = sx; x < XR; x += 14) { const u = sm((x - sx) / (X(1985) - sx)); pts.push([x, y1 + dy * (1 - u)]); }
-      pts.push([XR, y1]);
-      const cum = arc(pts);
-      LOW.push({rank: p.rank, name: p.name ?? '', year: null, solved: p.solved, named: b.named, pts, cum, len: cum[cum.length - 1], end: [XR, y1], band: bi, fallAt: 0});
-      y += 0.44;
-    });
-    BAND_Y.push([y0, y]); y += 7;
-  });
-}
-const ALL = [...RIVER, ...LOW];
+// researcher-years (v10): 1 figure = one 40-year full-time career; 12,000 = 300 figures, 35,000 = 875 (same grid, same scale)
+const CAREER = 40, N12 = 12000 / CAREER, N35 = 35000 / CAREER, GROWS = 20;
+const CROWD: Person[] = Array.from({length: N35}, (_, k) => buildPerson(k + 301));
 
 // falls, in rank order (the data has no solve dates), from "Since" to just before "fallen"; the unnamed top-ten solve is a count
 const T_FALL0 = B + 9.62, T_FALL1 = B + 11.9;
@@ -127,28 +114,32 @@ const T_RH = w('day.');                                                // v06: R
 const fallTime: number[] = ORDER.map((_, k) => (k === 0 ? T_RH : T_FALL0 + ((T_FALL1 - T_FALL0) * (k - 1)) / (ORDER.length - 2)));
 ORDER.forEach((o, k) => { if (o !== 'plus1') o.fallAt = fallTime[k]; });
 const PLUS1_AT = fallTime[ORDER.indexOf('plus1')];
-const OPEN_TOP = RIVER.filter((r) => r.rank <= 10 && !r.solved);
 
 // ---- camera: monotone cubic through keys (Part time, centre x, centre y, zoom)
-// v06: a still wide frame (1684 -> beyond today) for the two intro strands, a push into the Riemann strand's end for the proof,
-// then the v05 moves for L67. FL_RHE = the Riemann strand's end in its flat (intro) layout.
+// v10 (Geoff 11 Dec: "open on the Riemann hypothesis first, then zoom out to show Goldbach going back further"): a close frame on
+// 1810 -> today for the Riemann strand alone, the push into its end for the proof, back out to that frame, then on out to 1684 as
+// Goldbach draws back to 1742, then the whole river. FL_RHE = the Riemann strand's end in its flat (intro) layout.
 const FL_RHE: [number, number] = [XR, FLAT_Y.get(RH)!];
 const WIDE: [number, number, number] = [950, 400, 1.37];
+const RWIDE: [number, number, number] = [1120, 400, 2.15];
+const T_OUT = w('mathematics') + 0.3;                                    // "...absorb the mathematics it draws on": the pull-out starts
 const KEYS: [number, number, number, number][] = [
-  [A - 0.8, WIDE[0], WIDE[1], WIDE[2] - 0.03],
-  [w('mathematics,'), WIDE[0], WIDE[1], WIDE[2]],                          // Goldbach draws itself across the centuries
-  [w('had'), WIDE[0] + 4, WIDE[1], WIDE[2] + 0.05],                         // "had been open since 1859": Riemann draws
-  [w('The', 1) + 0.25, WIDE[0] + 14, WIDE[1] - 4, WIDE[2] + 0.1],
+  [A - 0.8, RWIDE[0], RWIDE[1], RWIDE[2] - 0.04],
+  [w('mathematics,'), RWIDE[0], RWIDE[1], RWIDE[2]],                       // Riemann draws itself 1859 -> today
+  [w('had'), RWIDE[0] + 4, RWIDE[1], RWIDE[2] + 0.04],
+  [w('The', 1) + 0.25, RWIDE[0] + 10, RWIDE[1] - 2, RWIDE[2] + 0.08],
   [w('million') + 0.08, FL_RHE[0] + 96, FL_RHE[1] + 42, 5.0],               // into the Riemann strand's end: the proof
-  [B - 0.2, FL_RHE[0] + 96, FL_RHE[1] + 42, 5.5],
-  [B + 2.6, 980, 392, 1.0],                                        // "three hundred": the whole river
+  [T_OUT, FL_RHE[0] + 96, FL_RHE[1] + 42, 5.5],
+  [B + 0.2, RWIDE[0], RWIDE[1], RWIDE[2]],                                  // back out to the Riemann frame
+  [B + 2.3, WIDE[0], WIDE[1], WIDE[2]],                                     // on out: Goldbach draws back to 1742
+  [B + 2.9, WIDE[0] - 4, WIDE[1], WIDE[2] - 0.02],
+  [B + 4.6, 980, 392, 1.0],                                        // "three hundred ... open problems": the whole river
   [B + 9.4, 990, 392, 1.04],
-  [B + 10.9, 1360, 376, 1.58],                                      // the falls
-  [B + 15.6, 1370, 376, 1.6],
+  [B + 10.9, 1250, 392, 1.22],                                      // the falls (v10: the whole height of the river stays in frame)
+  [B + 15.6, 1256, 392, 1.24],
   [B + 17.4, 960, 392, 1.0],                                       // three decades vs six months
   [B + 19.9, 960, 400, 1.0],
-  [B + 22.2, 960, 546, 1.0],                                       // researcher-years under the axis
-  [RIVER_END + 0.1, 960, 552, 1.02],
+  [RIVER_END + 0.1, 960, 400, 1.01],                               // researcher-years: the river recedes behind the careers grid
 ];
 const mono = (xs: number[], ys: number[]) => {
   const n = xs.length, d = xs.slice(1).map((x, k) => (ys[k + 1] - ys[k]) / (x - xs[k]));
@@ -169,19 +160,22 @@ const cam = (t: number) => ({cx: camX(t), cy: camY(t), z: Math.exp(camZ(t))});
 const FLOW: number[] = [0];
 for (let f = 1; f < 2400; f++) FLOW.push(FLOW[f - 1] + 55 / cam(A - 1 + f / FPS).z / FPS);
 const flowAt = (t: number) => { const f = cl((t - (A - 1)) * FPS, 0, 2398), i = Math.floor(f); return FLOW[i] + (FLOW[i + 1] - FLOW[i]) * (f - i); };
-// v06: each strand is drawn up to its own head year. Goldbach runs 1742 -> today from "mathematics" to the end of "laboratory";
-// Riemann springs on "Riemann" and runs to today on "had been open since 1859"; every other strand arrives on "three hundred".
+// v10: Riemann runs 1859 -> today from "mathematics" to the end of "laboratory" (posed 1859, open for N years counting); "had been
+// open since 1859" sends a bright pulse along it. Goldbach draws BACKWARDS from today to 1742 as the frame opens out after the
+// proof (it is older); every other strand arrives on "three hundred ... open problems".
 const T_MATH = w('mathematics,');
-const G_RUN: [number, number] = [T_MATH + 0.1, w('laboratory.') + 0.35];
-const R_RUN: [number, number] = [w('had') - 0.05, w('fifty-nine.') + 0.55];
-const T_ALL = B + 2.24;
+const R_RUN: [number, number] = [T_MATH + 0.1, w('laboratory.') + 0.35];
+const G_RUN: [number, number] = [B + 0.45, B + 2.35];
+const T_ALL = B + 2.9;
 const lin = (t: number, a: number, b: number) => { const u = cl((t - a) / (b - a)); return u < 0.1 ? (u * u) / 0.2 : u > 0.9 ? 1 - ((1 - u) * (1 - u)) / 0.2 : u; };
-const headYear = (th: Th, t: number) => {
-  if (th === GB) return t < G_RUN[0] ? -Infinity : th.year! + (TE - th.year!) * lin(t, G_RUN[0], G_RUN[1]);
-  if (th === RH) { if (t < w('Riemann')) return -Infinity; return 1859 + 7 * sm((t - w('Riemann')) / 0.6) + (TE - 1866) * lin(t, R_RUN[0], R_RUN[1]); }
-  return t < T_ALL ? -Infinity : T0 + (TE + 1 - T0) * lin(t, T_ALL, T_ALL + 1.4);
+// the drawn span of a strand now: [from year, to year] (nothing before it starts)
+const span = (th: Th, t: number): [number, number] => {
+  if (th === GB) return t < G_RUN[0] ? [Infinity, -Infinity] : [TE - (TE - 1742) * lin(t, G_RUN[0], G_RUN[1]), TE + 1];
+  if (th === RH) return t < R_RUN[0] ? [Infinity, -Infinity] : [1859, 1859 + (TE + 1 - 1859) * lin(t, R_RUN[0], R_RUN[1])];
+  return t < T_ALL ? [Infinity, -Infinity] : [th.key, T0 + (TE + 1 - T0) * lin(t, T_ALL, T_ALL + 1.4)];
 };
-const morphAt = (t: number) => rp(t, B + 0.3, B + 2.5);
+const headYear = (th: Th, t: number) => span(th, t)[1];
+const morphAt = (t: number) => rp(t, T_ALL - 0.1, T_ALL + 1.7);
 // a strand's points as drawn now: the two intro strands ease from their flat layout into the river
 const live = (th: Th, m: number): Th => {
   const f = FPTS.get(th); if (!f || m >= 1) return th;
@@ -236,155 +230,160 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   const wl = Math.min(2, Math.sqrt(z));                                     // hairline weight grows a little with zoom
   const top100 = rp(t, B + 14.24, B + 14.8) - rp(t, B + 19.6, B + 20.4); // "thirty-two of the top hundred": rank > 100 dims
   const dimOf = (rank: number) => 1 - 0.72 * top100 * Number(rank > 100);
-  const labels = rp(t, B + 2.2, B + 3.0);                                  // the right-hand column, from "three hundred"
-  const lowOn = rp(t, B + 2.24, B + 3.4);                                  // the lower channel streams in
+  const labels = rp(t, T_ALL + 1.0, T_ALL + 1.8);                          // the right-hand column, once the river is in
   const fallsOn = rp(t, B + 9.56, B + 9.9);
   const m = morphAt(t), gbL = live(GB, m), rhL = live(RH, m);
   const lv = (th: Th) => (th === GB ? gbL : th === RH ? rhL : th);
-  const introOn = 1 - rp(t, B + 0.2, B + 1.4);                            // intro labels and figures leave as the river arrives
-  const rySec = rp(t, B + 19.9, B + 20.8);                                 // researcher-years: the river steps back
-  const ls = Math.min(15 * z, 25);                                         // label size (screen px)
+  const introOn = 1 - rp(t, T_ALL, T_ALL + 1.0);                           // intro labels and figures leave as the river arrives
+  const rySec = rp(t, B + 19.9, B + 20.8);                                 // researcher-years: the river recedes
+  const back = 1 - 0.95 * rySec;
+  const AYP = 830;                                                          // the axis pins here when the river is close (clear of subtitles)
+  const zGate = rp(1 / z, 1 / 3.2, 1 / 2.6);                                // today-line labels: off while pushed into the proof
 
   // ---- 1992-2025 vs May-Nov 2026 (on the same linear axis)
-  const span = rp(t, B + 16.3, B + 16.9) * (1 - rp(t, B + 20.6, B + 21.6));
-  if (span > 0) {
+  const spanO = rp(t, B + 16.3, B + 16.9) * (1 - rp(t, B + 20.6, B + 21.6));
+  if (spanO > 0) {
     const x0 = SX(X(1992)), x1 = SX(X(2026)), y0 = SY(36), y1 = SY(704);
-    ctx.fillStyle = rgba(EMBER, 0.09 * span); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
-    ctx.fillStyle = rgba(EMBER, 0.6 * span); ctx.fillRect(x0, y0, 1, y1 - y0); ctx.fillRect(x1 - 1, y0, 1, y1 - y0);
-    ctx.fillStyle = rgba(MINT, 0.5 * span); ctx.fillRect(SX(XF), y0, Math.max(2, SX(XR) - SX(XF)), y1 - y0);
-    text(ctx, 'previous three decades:', x1 - 10, y0 - 54, TY.body, EMBER, span, {align: 'right'});
-    text(ctx, 'fewer than 32', x1 - 10, y0 - 14, TY.body, EMBER, span, {align: 'right', w: 600});
-    text(ctx, 'since May: 32', SX(XR) + 12, y0 - 14, TY.body, MINT, span, {w: 600});
+    ctx.fillStyle = rgba(EMBER, 0.09 * spanO); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    ctx.fillStyle = rgba(EMBER, 0.6 * spanO); ctx.fillRect(x0, y0, 1, y1 - y0); ctx.fillRect(x1 - 1, y0, 1, y1 - y0);
+    ctx.fillStyle = rgba(MINT, 0.5 * spanO); ctx.fillRect(SX(XF), y0, Math.max(2, SX(XR) - SX(XF)), y1 - y0);
+    text(ctx, 'previous three decades:', x1 - 10, y0 - 54, TY.body, EMBER, spanO, {align: 'right'});
+    text(ctx, 'fewer than 32', x1 - 10, y0 - 14, TY.body, EMBER, spanO, {align: 'right', w: 600});
+    text(ctx, 'since May: 32', SX(XR) + 12, y0 - 14, TY.body, MINT, spanO, {w: 600});
   }
 
-  // ---- lower channel (origins not published): fades in from the haze
-  if (lowOn > 0) {
-    const g = ctx.createLinearGradient(SX(X(1885)), 0, SX(X(1960)), 0);
-    LOW.forEach((th) => {
-      const fell = th.solved && t >= th.fallAt, o = lowOn * dimOf(th.rank) * (th.named ? 0.45 : fell ? 0.38 : 0.06);
-      const col = th.named ? MINT : fell ? STEEL_L : '#FFFFFF';
-      ctx.strokeStyle = rgba(col, o); ctx.lineWidth = th.named ? 0.9 : 0.6;
-      ctx.beginPath(); th.pts.forEach((p, k) => (k ? ctx.lineTo(SX(p[0]), SY(p[1])) : ctx.moveTo(SX(p[0]), SY(p[1])))); ctx.stroke();
-    });
-    // haze: black fade over the left ends
-    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(SX(X(1870)), SY(560), SX(X(1960)) - SX(X(1870)), SY(712) - SY(560));
-    // particles
-    LOW.forEach((th, i) => {
-      const o = lowOn * dimOf(th.rank) * (th.named || th.solved ? 0.5 : 0.25);
-      for (let s = (flow * 0.8 + hash(i) * 200) % 200; s < th.len; s += 200) {
-        if (s < th.len * 0.25) continue;
-        const [x, y] = at(th, s); ctx.fillStyle = rgba(th.named ? MINT : PAPER, o); ctx.fillRect(SX(x), SY(y) - 0.5, 3 * wl, 1);
-      }
-    });
-  }
-
-  // ---- the river of named, dated problems: each strand drawn up to its own head year
-  RIVER.forEach((th0, i) => {
-    const hy = headYear(th0, t); if (hy < th0.year!) return;
-    const th = lv(th0), hxW = hy > TE ? Infinity : X(hy);
+  // ---- the river: all 300 threads, each drawn over its own span; the 264 with no published year fade in out of a haze
+  ALL.forEach((th0, i) => {
+    const [ya, yb] = span(th0, t); if (yb <= ya || yb < th0.key) return;
+    const th = lv(th0), xa = ya <= th0.key ? -Infinity : X(ya), xb = yb > TE ? Infinity : X(yb);
     const hero = th0 === RH || th0 === GB ? introOn : 0;
-    const o = dimOf(th.rank) * (0.5 + 0.45 * hero + 0.1 * Number(th.rank <= 10)) * (1 - 0.45 * rySec);
-    ctx.strokeStyle = rgba(PAPER, o); ctx.lineWidth = (th.rank <= 10 ? 1.5 : 1.0) * wl + 1.4 * hero;
-    ctx.beginPath(); let hx = 0, hy2 = 0;
-    for (let k = 0; k < th.pts.length; k++) { const p = th.pts[k]; if (p[0] > hxW) break; hx = SX(p[0]); hy2 = SY(p[1]); if (k) ctx.lineTo(hx, hy2); else ctx.moveTo(hx, hy2); }
+    const o = dimOf(th.rank) * (th0.dated ? 0.62 : 0.5) * back + 0.4 * hero;
+    if (th0.dated || hero > 0) ctx.strokeStyle = rgba(PAPER, o);
+    else {                                                                  // haze: transparent at its key year, full 45 years later
+      const g = ctx.createLinearGradient(SX(X(th0.key)), 0, SX(X(th0.key + 45)), 0);
+      g.addColorStop(0, rgba(PAPER, 0)); g.addColorStop(1, rgba(PAPER, o)); ctx.strokeStyle = g;
+    }
+    ctx.lineWidth = 0.85 * wl + 1.8 * hero;
+    ctx.beginPath(); let hx = 0, hy2 = 0, started = false;
+    for (let k = 0; k < th.pts.length; k++) {
+      const p = th.pts[k]; if (p[0] < xa) continue; if (p[0] > xb) break;
+      hx = SX(p[0]); hy2 = SY(p[1]); if (started) ctx.lineTo(hx, hy2); else { ctx.moveTo(hx, hy2); started = true; }
+    }
     ctx.stroke();
-    if (hxW < th.end[0]) { ctx.fillStyle = rgba('#FFFFFF', 0.95); ctx.beginPath(); ctx.arc(hx, hy2, 2.4 * wl + 2 * hero, 0, 6.283); ctx.fill(); }   // the drawing head
+    if (started && hero > 0 && (xb < th.end[0] || (th0 === GB && ya > 1742.5))) {       // the drawing head (Goldbach's runs backwards)
+      const hp = th0 === GB ? th.pts.find((p) => p[0] >= xa)! : [0, 0];
+      const px = th0 === GB ? SX(hp[0]) : hx, py = th0 === GB ? SY(hp[1]) : hy2;
+      ctx.fillStyle = rgba('#FFFFFF', 0.95); ctx.beginPath(); ctx.arc(px, py, 2.4 * wl + 2 * hero, 0, 6.283); ctx.fill();
+    }
     // flowing particles: a sparse layer always, a dense one when close
     const dense = rp(z, 2.6, 4);
-    for (const [sp, oo, ln] of [[110, 0.9, 7], [26, 0.55 * dense, 4]] as [number, number, number][]) {
+    for (const [sp, oo, ln] of [[th0.dated || hero > 0 ? 110 : 190, 0.9, 7], [26, 0.55 * dense, 4]] as [number, number, number][]) {
       if (oo <= 0) continue;
       for (let s = (flow + hash(i * 3 + sp) * sp) % sp; s < th.len; s += sp) {
         const [x, y, a] = at(th, s), X0 = SX(x), Y0 = SY(y);
-        if (x > hxW) break;
+        if (x > xb) break; if (x < xa || (!th0.dated && x < X(th0.key + 30))) continue;
         if (X0 < -20 || X0 > 1940 || Y0 < -20 || Y0 > 1100) continue;
-        ctx.strokeStyle = rgba(PAPER, oo * o * 1.4); ctx.lineWidth = 1.6 * wl;
+        ctx.strokeStyle = rgba(PAPER, oo * Math.min(1, o * 1.4)); ctx.lineWidth = 1.4 * wl;
         ctx.beginPath(); ctx.moveTo(X0 - Math.cos(a) * ln, Y0 - Math.sin(a) * ln); ctx.lineTo(X0, Y0); ctx.stroke();
       }
     }
   });
+  // "had been open since 1859": a bright pulse runs along the Riemann strand from 1859 to today
+  {
+    const u = (t - w('since')) / 1.3;
+    if (u > 0 && u < 1.2) {
+      const th = rhL, s1 = th.len * Math.min(1, u), s0 = Math.max(0, s1 - 90), o = 1 - rp(u, 1, 1.2);
+      ctx.strokeStyle = rgba(EMBER, 0.95 * o); ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.beginPath();
+      for (let s = s0; s <= s1; s += 4) { const [x, y] = at(th, s); if (s === s0) ctx.moveTo(SX(x), SY(y)); else ctx.lineTo(SX(x), SY(y)); }
+      ctx.stroke(); ctx.lineCap = 'butt';
+    }
+  }
 
   // ---- the falls (since May 2026)
   if (fallsOn > 0) {
-    ctx.fillStyle = rgba(MINT, 0.85 * fallsOn); ctx.fillRect(SX(XF) - 1, SY(40), 2, SY(708) - SY(40));
+    const fo = fallsOn * back;
+    ctx.fillStyle = rgba(MINT, 0.85 * fo); ctx.fillRect(SX(XF) - 1, SY(40), 2, SY(708) - SY(40));
     for (let k = 0; k < 40; k++) {                                         // water running down the falls
       const y = 40 + ((flow * 2.2 + k * 17) % 668);
-      ctx.fillStyle = rgba(MINT, fallsOn * 0.9); ctx.fillRect(SX(XF) - 1.5, SY(y), 3, 5 * wl);
+      ctx.fillStyle = rgba(MINT, fo * 0.9); ctx.fillRect(SX(XF) - 1.5, SY(y), 3, 5 * wl);
     }
-    text(ctx, 'since May 2026', SX(XF) - 10, Math.min(SY(AXY), 1004) - 12, TY.label, MINT, fallsOn, {align: 'right'});   // above the pinned axis
+    text(ctx, 'since May 2026', SX(XF) - 10, Math.min(SY(AXY), AYP) - 12, TY.label, MINT, fallsOn * (1 - rySec), {align: 'right'});   // above the pinned axis
   }
-  // solved: each solved strand of the river ends in a mint check mark (it lands at its fall); the unnamed lower channel, too
-  // dense for marks, keeps its small drop over the falls
+  // solved: each solved thread turns mint over its last stretch as it falls and ends in a mint dot (the Riemann strand also keeps
+  // its drawn check); open threads stay paper and run on past today, dashed. Mint vs paper at the right edge = the solved share.
+  const TIP = 46;
   ALL.forEach((th0) => {
     if (!th0.solved || t < th0.fallAt) return;
-    const th = lv(th0), [ex, ey] = th.end, o = dimOf(th.rank) * (th.band >= 0 ? lowOn : 1) * (1 - 0.45 * rySec);
-    if (th.band < 0) {
-      const big = th0 === RH ? rp(t, B + 0.4, B + 1.4) : 1;                // the Riemann strand's own mark joins once the proof's big one leaves
-      check(ctx, SX(ex) + 9 + 11 * Math.min(z, 1.6), SY(ey), 14 * Math.min(z, 1.6), drawP(t, th0.fallAt, 0.16), MINT, o * big);
-      return;
-    }
-    const u = snap(t, th.fallAt), col = th.named ? MINT : STEEL_L;
-    ctx.strokeStyle = rgba(col, o); ctx.lineWidth = 0.8 * wl;
-    ctx.beginPath(); ctx.moveTo(SX(ex - 10), SY(ey)); ctx.quadraticCurveTo(SX(ex), SY(ey), SX(ex + 2), SY(ey + 7 * u)); ctx.stroke();
+    const th = lv(th0), [ex, ey] = th.end, o = dimOf(th.rank) * back, u = snap(t, th0.fallAt);
+    ctx.strokeStyle = rgba(MINT, Math.min(1, 0.95 * o)); ctx.lineWidth = 1.5 * wl; ctx.beginPath();
+    let first = true;
+    for (let s = Math.max(0, th.len - TIP * u); s <= th.len; s += 6) { const [x, y] = at(th, Math.min(s, th.len)); if (first) { ctx.moveTo(SX(x), SY(y)); first = false; } else ctx.lineTo(SX(x), SY(y)); }
+    ctx.lineTo(SX(ex), SY(ey)); ctx.stroke();
+    ctx.fillStyle = rgba(MINT, o * u); ctx.beginPath(); ctx.arc(SX(ex), SY(ey), 1.6 * wl, 0, 6.283); ctx.fill();
+    if (th0 === RH) check(ctx, SX(ex) + 9 + 11 * Math.min(z, 1.6), SY(ey), 14 * Math.min(z, 1.6), drawP(t, th0.fallAt, 0.16), MINT, o * rp(t, T_OUT + 0.3, B + 0.3));
   });
   // open threads run on past the falls, dashed
   const runOn = rp(t, T_FALL1, T_FALL1 + 0.5);
-  if (runOn > 0) RIVER.filter((r) => !r.solved && r !== GB).forEach((th) => {
-    ctx.strokeStyle = rgba(PAPER, runOn * dimOf(th.rank) * 0.8); ctx.lineWidth = 1.2 * wl; ctx.setLineDash([3 * wl, 3 * wl]);
-    ctx.beginPath(); ctx.moveTo(SX(XR), SY(th.end[1])); ctx.lineTo(SX(XR + 26 * runOn), SY(th.end[1])); ctx.stroke(); ctx.setLineDash([]);
-  });
+  if (runOn > 0) {
+    ctx.lineWidth = 1.1 * wl; ctx.setLineDash([3 * wl, 3 * wl]);
+    ALL.filter((r) => !r.solved && r !== GB).forEach((th) => {
+      ctx.strokeStyle = rgba(PAPER, runOn * dimOf(th.rank) * 0.7 * back);
+      ctx.beginPath(); ctx.moveTo(SX(XR), SY(th.end[1])); ctx.lineTo(SX(XR + 26 * runOn), SY(th.end[1])); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
 
-  // ---- Goldbach stays open: a dashed run-on from today, once its strand has reached today
+  // ---- Goldbach stays open: a dashed run-on from today, from the moment it appears
   {
-    const g = rp(headYear(GB, t), TE - 0.5, TE + 0.01);
+    const g = rp(t, G_RUN[0], G_RUN[0] + 0.3) * back;
     if (g > 0) { ctx.strokeStyle = rgba(PAPER, g * 0.85); ctx.lineWidth = 1.4 * wl + 1.4 * introOn; ctx.setLineDash([5, 5]);
       ctx.beginPath(); ctx.moveTo(SX(XR) + 4, SY(gbL.end[1])); ctx.lineTo(SX(XR) + 4 + 34 * g, SY(gbL.end[1])); ctx.stroke(); ctx.setLineDash([]); }
   }
-  // ---- right-hand labels in the river (from "three hundred"): the two strands the viewer met, and one more solve, with their age
+  // ---- right-hand labels in the river: the two strands the viewer met, and one more solve, with their age
   if (labels > 0) {
-    const lab = (th0: Th, s: string, col: string, o: number, dy: number) => {
-      const y = SY(lv(th0).end[1]) + TY.label * 0.33 + dy;
+    const lab = (th0: Th, s: string, col: string, o: number) => {
+      const y = SY(lv(th0).end[1]) + TY.label * 0.33;
       if (y > -30 && y < 1110) text(ctx, s, SX(XR) + 46, y, TY.label, col, o * (1 - rySec), {w: 500});
     };
-    lab(GB, 'Goldbach: still open, 284 years', PAPER, labels, -5);
-    lab(RH, 'Riemann: solved after 167 years', MINT, labels, 5);
-    const hw = RIVER.find((r) => r.name === 'Hadwiger');
-    if (hw) lab(hw, 'Hadwiger: solved after 83 years', MINT, labels * rp(t, hw.fallAt + 0.3, hw.fallAt + 0.8) * dimOf(hw.rank), 0);
+    lab(GB, 'Goldbach: still open, 284 years', PAPER, labels);
+    lab(RH, 'Riemann: solved after 167 years', MINT, labels);
+    if (HW) lab(HW, 'Hadwiger: solved after 83 years', MINT, labels * rp(t, HW.fallAt + 0.3, HW.fallAt + 0.8) * dimOf(HW.rank));
   }
 
-  // ---- the intro: one strand at a time, with plain labels under its spring and the people who made progress on it
+  // ---- the intro: one strand at a time, with plain labels under its start and the people who made progress on it
   const block = (th: Th, name: string, nameOn: number, posedOn: number, countOn: number) => {
     const o = introOn; if (o <= 0 || nameOn <= 0) return;
-    const [x] = th.pts[0], y = SY(FLAT_Y.get(th)!), sx = SX(x);
+    const [ya, yb] = span(th, t), x = X(Math.max(th.year!, Math.min(ya, TE))), y = SY(FLAT_Y.get(th)!), sx = SX(x);
     ctx.fillStyle = rgba(PAPER, o * nameOn * 0.5); ctx.fillRect(sx - 0.5, y + 12, 1, 22);
     text(ctx, name, sx - 2, y + 70, TY.body, PAPER, o * nameOn, {w: 600});
     text(ctx, `posed ${th.year}`, sx - 2, y + 108, TY.label, STEEL_L, o * posedOn, {mono: true});
-    const n = Math.max(0, Math.floor(Math.min(TE, headYear(th, t)) - th.year!));
-    text(ctx, `open for ${n} years`, sx - 2, y + 150, TY.body, PAPER, o * countOn, {w: 500});
+    const n = Math.max(0, Math.floor(Math.min(TE, yb) - Math.max(th.year!, ya))), sv = th === RH ? rp(t, T_OUT + 0.3, B + 0.3) : 0;
+    text(ctx, `open for ${n} years`, sx - 2, y + 150, TY.body, PAPER, o * countOn * (1 - sv), {w: 500});
+    text(ctx, `solved after ${n} years`, sx - 2, y + 150, TY.body, MINT, o * countOn * sv, {w: 600});
   };
-  const gOn = rp(t, T_MATH - 0.1, T_MATH + 0.4), rOn = rp(t, w('Riemann'), w('Riemann') + 0.45);
-  block(GB, 'Goldbach conjecture', gOn, gOn, gOn);
-  block(RH, 'Riemann hypothesis', rOn, rOn, rp(t, R_RUN[0], R_RUN[0] + 0.3));
+  const rOn = rp(t, T_MATH - 0.1, T_MATH + 0.4), gOn = rp(t, G_RUN[0], G_RUN[0] + 0.4);
+  block(RH, 'Riemann hypothesis', rOn, rOn, rOn);
+  block(GB, 'Goldbach conjecture', gOn, rp(t, G_RUN[1] - 0.3, G_RUN[1] + 0.1), gOn);
   // figures where people made real progress (names in the source line); one ember key the first time
   for (const [th0, ys] of TRIED) {
-    const th = lv(th0), head = headYear(th0, t);
+    const th = lv(th0), [ya, yb] = span(th0, t);
     ys.forEach((yr, k) => {
-      const on = rp(head, yr, yr + 6) * introOn; if (on <= 0) return;
+      const on = (th0 === GB ? rp(-ya, -yr, -yr + 6) : rp(yb, yr, yr + 6)) * introOn; if (on <= 0) return;
       const q = th.pts[Math.min(th.pts.length - 1, Math.round((yr - th0.year!) / 0.75))], pp = TRIED_P[k + (th0 === RH ? 5 : 0)];
       drawPerson(ctx, pp, t, SX(q[0]), SY(q[1]) - 3, 42 * Math.min(1.25, z / 1.37), {alpha: on, write: idleWrite(pp, t)});
     });
   }
   {
-    const q = gbL.pts[Math.round((1923 - 1742) / 0.75)], o = rp(headYear(GB, t), 1923, 1929) * (1 - rp(t, w('Riemann') - 0.5, w('Riemann')));
-    text(ctx, 'people who made progress', SX(q[0]) - 14, SY(q[1]) - 66, TY.label, EMBER, o);
+    const q = rhL.pts[Math.round((1896 - 1859) / 0.75)], o = rp(headYear(RH, t), 1896, 1902) * (1 - rp(t, w('Levent') - 0.4, w('Levent')));
+    text(ctx, 'people who made progress', SX(q[0]) - 14, SY(q[1]) - 66 * Math.min(1.25, z / 1.37), TY.label, EMBER, o);
   }
-  // still open (Goldbach) at today, during the intro
-  text(ctx, 'still open', SX(XR) + 50, SY(gbL.end[1]) + 10, TY.label, PAPER, introOn * rp(headYear(GB, t), TE - 0.3, TE + 0.01) * rp(1 / z, 1 / 2, 1 / 1.6));
+  // still open (Goldbach) at today, once it appears
+  text(ctx, 'still open', SX(XR) + 50, SY(gbL.end[1]) + 10, TY.label, PAPER, introOn * rp(t, G_RUN[0], G_RUN[0] + 0.4) * zGate);
   // today marker
   {
-    const o = rp(t, w('November'), w('November') + 0.5) * introOn * rp(1 / z, 1 / 2, 1 / 1.6), ay = Math.min(SY(AXY), 1004);
-    ctx.fillStyle = rgba(PAPER, 0.35 * o); ctx.fillRect(SX(XR) - 0.5, SY(236), 1, ay - SY(236));
-    text(ctx, 'Nov 2026', SX(XR), SY(236) - 14, TY.label, PAPER, o, {mono: true, align: 'center'});   // above the strands, clear of the axis years
+    const o = rp(t, w('November'), w('November') + 0.5) * introOn * zGate, ay = Math.min(SY(AXY), AYP);
+    ctx.fillStyle = rgba(PAPER, 0.35 * o); ctx.fillRect(SX(XR) - 0.5, Math.max(130, SY(160)), 1, ay - Math.max(130, SY(160)));
+    text(ctx, 'Nov 2026', SX(XR), Math.max(130, SY(160)) - 14, TY.label, PAPER, o, {mono: true, align: 'center'});   // above the strands, clear of the axis years
   }
   // "how prime numbers are spread along the number line": a number line under the Riemann strand, primes stand up and are numbered
   {
@@ -402,7 +401,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   }
 
   // ---- the waterfall of code at the end of the Riemann thread (screen-anchored to it, scales with zoom)
-  const wf = rp(t, w('seventeen') - 0.08, w('seventeen') + 0.42) * (1 - rp(t, B + 0.2, B + 1.6));
+  const wf = rp(t, w('seventeen') - 0.08, w('seventeen') + 0.42) * (1 - rp(t, T_OUT - 0.2, B + 0.1));
   if (wf > 0) {
     const s = z / 5, ox = SX(rhL.end[0]) + 40 * s, oy = SY(rhL.end[1]) + 12 * s, H = 560, scroll = (t - A) * 34;
     const sweep = rp(t, w('confirmed'), w('day.') + 0.04), reader = t - w('Alpöge');
@@ -460,57 +459,54 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     }
   }
 
-  // ---- researcher-years (v06): a crowd of 100 mathematicians who would have had to start in 1906 (12,000 researcher-years =
-  // 100 people x 120 years) or in 1676 (35,000 = 100 x 350) and work full time until today; their work runs as an ember band on
-  // the same linear time axis as the river, against the machines' mint sliver since May 2026.
+  // ---- researcher-years (v10; Geoff 11 Dec: "the crowd moving right-to-left doesn't read as a change in scale"): unit figures.
+  // 1 figure = one mathematician's 40-year full-time career. "twelve thousand" fills 300 figures (15 columns of 20); the block keeps
+  // its outline as a fixed reference while "thirty-five thousand" grows the same grid to 875 (44 columns). Key on the right: one
+  // career = 40 years as a bar, against the machines' May -> Nov 2026 at the same scale (a 6-month sliver).
   if (rySec > 0) {
-    const crowdOn = rp(t, B + 22.16, B + 22.7);                          // "human mathematicians"
-    const t12 = rp(t, B + 23.68, B + 24.5), t35 = rp(t, B + 25.08, B + 26.2);
-    const yStart = 2026.9 - 120.9 * t12 - 230 * t35 * t12;                 // where the crowd stands (start year)
-    const bx1 = SX(XR), by0 = Math.min(SY(AXY), 1004) + 130, by1 = by0 + 128;
-    // the work band: 1906 -> today on "twelve thousand" (it fills forward in time), then back to 1676 (dashed, the upper fit)
-    const x12 = SX(X(1906)), x35 = SX(X(yStart));
-    if (t12 > 0) {
-      ctx.fillStyle = rgba(EMBER, 0.2 * rySec); ctx.fillRect(x12, by0, (bx1 - x12) * t12, by1 - by0);
-      ctx.strokeStyle = rgba(EMBER, 0.8 * rySec); ctx.lineWidth = 1.5; ctx.strokeRect(x12, by0, (bx1 - x12) * t12, by1 - by0);
+    const keyOn = rp(t, B + 22.16, B + 22.7) * rySec;                      // "human mathematicians"
+    const T12 = B + 23.68, T35 = B + 25.08, PX = 23, PYR = 23, gx0 = 110, gy0 = 380;
+    const appear = (k: number) => (k < N12 ? T12 + 0.9 * (k / N12) : T35 + 1.2 * ((k - N12) / (N35 - N12)));
+    for (let k = 0; k < N35; k++) {
+      const u = (t - appear(k)) / 0.18; if (u <= 0) continue;
+      const col = Math.floor(k / GROWS), row = k % GROWS, pp = CROWD[k];
+      drawPerson(ctx, pp, t, gx0 + 12 + col * PX, gy0 + row * PYR - 6 * (1 - cl(u)), 22.5, {alpha: rySec * cl(u) * (k < N12 ? 1 : 0.85), write: idleWrite(pp, t + k)});
     }
-    if (t35 > 0) {
-      ctx.fillStyle = rgba(EMBER, 0.09 * rySec); ctx.fillRect(x35, by0, x12 - x35, by1 - by0);
-      ctx.strokeStyle = rgba(EMBER, 0.55 * rySec); ctx.lineWidth = 1.5; ctx.strokeRect(x35, by0, x12 - x35, by1 - by0);   // G1: solid outline, no dashes
+    const c12 = Math.ceil(N12 / GROWS), c35 = Math.ceil(N35 / GROWS);
+    const o12 = rp(t, T12 + 0.2, T12 + 0.6) * rySec, o35 = rp(t, T35 + 0.3, T35 + 0.8) * rySec;
+    const xEnd12 = gx0 + c12 * PX, grow = cl((t - T35) / 1.2), xEnd = xEnd12 + (c35 - c12) * PX * (o35 > 0 ? grow : 0);
+    if (o12 > 0) {                                                          // the 12,000 block: an outline that stays as the reference
+      ctx.strokeStyle = rgba(EMBER, 0.9 * o12); ctx.lineWidth = 2; ctx.strokeRect(gx0 - 4, gy0 - 30, xEnd12 - gx0 + 4, GROWS * PYR + 14);
     }
-    // dimension lines on the same time axis: 120 years above the band, 350 years below it (the spoken 12,000 and 35,000 / 100)
-    const dim = (xa: number, y: number, s: string, o: number, up: boolean) => {
-      if (o <= 0) return;
-      ctx.fillStyle = rgba(PAPER, 0.7 * o); ctx.fillRect(xa, y, bx1 - xa, 1.5); ctx.fillRect(xa, y - 7, 1.5, 15); ctx.fillRect(bx1 - 1.5, y - 7, 1.5, 15);
-      text(ctx, s, (xa + bx1) / 2, up ? y - 14 : y + 36, TY.body, PAPER, o, {w: 600, align: 'center'});
-    };
-    dim(x12, by0 - 14, '120 years', rySec * rp(t, B + 24.0, B + 24.5), true);
-    dim(SX(X(1676)), by1 + 16, '350 years', rySec * rp(t, B + 25.9, B + 26.4), false);
-    // the crowd: 100 figures (5 rows x 20) at the start of the band, writing; they move back to 1676 on "thirty-five thousand"
-    const CW = 17.5, RH2 = 21, cx0 = (t12 > 0 ? x35 : SX(X(1906))) + 14;
-    for (let k = 0; k < 100; k++) {
-      const row = Math.floor(k / 20), col = k % 20, pp = CROWD[k];
-      const lag = t35 > 0 && t35 < 1 ? (hash(k + 5) - 0.5) * 16 * Math.sin(Math.PI * t35) : 0;
-      const x = cx0 + col * CW + (row % 2) * CW * 0.5 + lag, y = by0 + 34 + row * RH2;
-      const a = crowdOn * rySec * (0.6 + 0.4 * (row / 4)) * rp(crowdOn * 100, k * 0.6, k * 0.6 + 8);
-      drawPerson(ctx, pp, t, x, y, 32, {alpha: a, write: idleWrite(pp, t + k)});
+    // dimension line above the grid: a tick at 300 careers, the line growing on to 875
+    const dy = 340;
+    if (o12 > 0) {
+      ctx.fillStyle = rgba(PAPER, 0.75 * o12); ctx.fillRect(gx0, dy, xEnd - gx0, 1.5); ctx.fillRect(gx0, dy - 7, 1.5, 15); ctx.fillRect(xEnd12 - 1.5, dy - 7, 1.5, 15);
+      if (o35 > 0) ctx.fillRect(xEnd - 1.5, dy - 7, 1.5, 15);
+      text(ctx, '12,000 = 300 careers', gx0, dy - 16, TY.body, EMBER, o12, {w: 600});
+      text(ctx, '35,000 = 875 careers', xEnd, dy - 16, TY.body, EMBER, o35 * rp(grow, 0.7, 1), {w: 600, align: 'right'});
     }
-    text(ctx, '100 mathematicians, full time', 80, by0 - 24, TY.body, EMBER, rySec * crowdOn, {w: 600});
-  }
-  if (rySec > 0) {
-    const by0 = Math.min(SY(AXY), 1004) + 130, by1 = by0 + 128;
-    // the machines: May -> Nov 2026, a sliver at the end of the same axis
-    const mo = rp(t, B + 26.6, B + 27.2) * rySec;
-    if (mo > 0) {
-      ctx.fillStyle = rgba(MINT, mo); ctx.fillRect(SX(XF) - 1, by0 - 6, Math.max(4, SX(XR) - SX(XF) + 2), by1 - by0 + 12);
-      text(ctx, 'AI, since May 2026', SX(XR) + 18, by0 + 66, TY.body, MINT, mo, {w: 600});
+    // the key and the time reference (right column)
+    const kx = 1260;
+    if (keyOn > 0) {
+      drawPerson(ctx, CROWD[0], t, kx + 22, 452, 62, {alpha: keyOn, write: idleWrite(CROWD[0], t)});
+      text(ctx, '1 figure = one mathematician’s', kx + 70, 412, TY.body, PAPER, keyOn);
+      text(ctx, 'career: 40 years, full time', kx + 70, 450, TY.body, PAPER, keyOn);
+      const bw = 440;
+      ctx.fillStyle = rgba(EMBER, 0.85 * keyOn); ctx.fillRect(kx, 520, bw, 18);
+      text(ctx, '40 years', kx + bw + 14, 537, TY.label, EMBER, keyOn, {mono: true});
+      const mo = rp(t, B + 26.6, B + 27.2) * rySec;
+      if (mo > 0) {
+        ctx.fillStyle = rgba(MINT, mo); ctx.fillRect(kx, 600, Math.max(3, bw * (TE - TF) / CAREER), 18);
+        text(ctx, 'AI: May to Nov 2026', kx + 22, 617, TY.label, MINT, mo, {w: 600});
+      }
     }
   }
 
   // ---- time axis: sticks to the bottom of the frame when the river is close
   {
     const pxYr = z * (XR - XL) / (TE - T0), stepY = [1, 5, 10, 25, 50, 100].find((s) => s * pxYr >= 190) ?? 100;
-    const ay = Math.min(SY(AXY), 1004), o = Math.max(rp(t, w('mathematics,'), w('mathematics,') + 0.8), rp(t, B + 2.2, B + 3));
+    const ay = Math.min(SY(AXY), 830), o = Math.max(rp(t, w('mathematics,'), w('mathematics,') + 0.8), rp(t, B + 2.2, B + 3)) * (1 - rySec);
     ctx.fillStyle = rgba('#FFFFFF', 0.12 * o); ctx.fillRect(0, ay, 1920, 1);
     const tStart = Math.max(1650, Math.ceil((T0 + (cx - 960 / z - XL) / ((XR - XL) / (TE - T0))) / stepY) * stepY);
     for (let y = tStart; y <= 2020; y += stepY) {
@@ -545,7 +541,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     const normal = rp(t, B + 7.36, B + 7.8) * (1 - rp(t, T_FALL0 - 0.4, T_FALL0));
     for (let k = 0; k < 300; k++) {
       const o = ORDER[k], lit = k < n && counting > 0;
-      const col = lit ? (o === 'plus1' ? STEEL_L : (o as Th).named ? MINT : STEEL_L) : k < 3 && normal > 0 ? EMBER : '#FFFFFF';
+      const col = lit ? MINT : k < 3 && normal > 0 ? EMBER : '#FFFFFF';
       const a = lit ? 1 : k < 3 && normal > 0 ? normal : 0.16;
       ctx.fillStyle = rgba(col, bo * a); ctx.fillRect(80 + k * 2.2, 212, 1.2, lit || (k < 3 && normal > 0) ? 30 : 22);
     }
@@ -566,15 +562,14 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   }
   // source line (the only small text): sources plus the method notes the frame no longer carries
   const srcB = (a: number, b: number) => rp(t, a, a + 0.4) * (1 - rp(t, b, b + 0.4));
-  const src1 = srcB(w('Riemann'), B - 0.6) * (1 - srcB(R_RUN[0], w('The', 1) + 0.4));
   const sl = (s: string, o: number) => text(ctx, s, 80, 1058, TY.src, STEEL, o * 0.9, {mono: true});
-  sl('Figures: progress on Goldbach by Hardy & Littlewood 1923 · Schnirelmann 1930 · Vinogradov 1937 · Chen 1973 · Helfgott 2013', srcB(G_RUN[0] + 1.2, w('Riemann') - 0.4));
-  sl('Figures: progress on Riemann by Hadamard & de la Vallée Poussin 1896 · Hardy 1914 · Selberg 1942 · Levinson 1974 · Conrey 1989', srcB(R_RUN[0], w('The', 1) + 0.4));
-  sl('Proof: L. Alpöge, Nov 2026 · Lean archive audit: arXiv 2611.37492', src1);
-  sl('Source: Damon Binder, "Quantifying the mathocalypse", LessWrong, 2 Dec 2026 · years posed: data/binder_problems.csv', srcB(B + 1.2, T_FALL0 - 0.4));
-  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · mint: AI involved · grey: solver not named', srcB(T_FALL0 - 0.4, B + 14.0));
-  sl('Binder, 2 Dec 2026 · 32 = 31 named here + 1 top-ten solve Binder does not name · ranks over 100 dimmed', srcB(B + 14.0, B + 19.6));
-  sl('Binder\'s straight-line and logarithmic fits, for the 88 problems solved by AI or with it · 12,000 = 100 people x 120 years · 35,000 = 100 x 350', rp(t, B + 20.0, B + 20.6));
+  sl('Figures: progress on Riemann by Hadamard & de la Vallée Poussin 1896 · Hardy 1914 · Selberg 1942 · Levinson 1974 · Conrey 1989', srcB(T_MATH + 1.0, w('Levent') - 0.4));
+  sl('Proof: L. Alpöge, Nov 2026 · Lean archive audit: arXiv 2611.37492', srcB(w('Levent'), T_OUT - 0.2));
+  sl('Figures: progress on Goldbach by Hardy & Littlewood 1923 · Schnirelmann 1930 · Vinogradov 1937 · Chen 1973 · Helfgott 2013', srcB(T_OUT, T_ALL - 0.4));
+  sl('Source: Damon Binder, "Quantifying the mathocalypse", LessWrong, 2 Dec 2026 · all 300 shown · year posed where published, else faded in', srcB(T_ALL, T_FALL0 - 0.4));
+  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · mint: solved since May 2026 · 95 of 300 = almost a third', srcB(T_FALL0 - 0.4, B + 14.0));
+  sl('Binder, 2 Dec 2026 · 32 = 31 named + 1 top-ten solve Binder does not name · ranks over 100 dimmed', srcB(B + 14.0, B + 19.6));
+  sl('Binder\'s straight-line and logarithmic fits, for the 88 problems solved by AI or with it · 1 figure = 40 researcher-years (one career; our unit)', rp(t, B + 20.0, B + 20.6));
 
   // one hard key from the upper left: a brightness falloff (no blur, no glow)
   const kg = ctx.createRadialGradient(150, 0, 0, 150, 0, 2400);

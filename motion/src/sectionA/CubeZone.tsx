@@ -92,7 +92,7 @@ export const CubeZone: React.FC = () => {
   const openOp = 1 - lin(T, K.rough - 0.3, K.rough + 0.2);
   const dateOp = lin(T, K.rough - 0.1, K.rough + 0.4);
   const vcount = Math.min(1000, nv);
-  const unitTxt = T < K.cube - 0.1 ? (vcount < 1.5 ? 'billion hours · 1 voxel' : 'billion hours') : '= 1 trillion hours · 1 cube';
+  const unitTxt = T < K.cube - 0.1 ? (vcount < 1.5 ? 'billion hours · 1 voxel' : 'billion hours') : '= 1 trillion hours';
   const sub = T < K.nineteen + 0.4 ? (T > K.cube2 ? `${CN.y1800.say} trillion hours of work a year *` : '') : T < K.today ? (T > K.two ? `${CN.y1900.say} trillion hours of work a year *` : '')
     : 'today';
   const subOp = T < K.today ? fade(T, T < K.nineteen + 0.4 ? K.cube2 : K.two, T < K.nineteen + 0.4 ? K.nineteen + 0.1 : K.today - 0.2, 0.3) : fade(T, K.today, 99, 0.3);
@@ -101,9 +101,9 @@ export const CubeZone: React.FC = () => {
   const labT = fade(T, FLY0 + FLY_SPREAD + FLY_D - 0.2), labP = fade(T, K.physical) * (1 - 0.5 * smooth(lin(T, K.machines, K.machines + 0.8)));
   // the timeline's events (human totals)
   const events = [
-    {y: 1800, top: `${CN.y1800.say}*`, c: VC.ember, op: fade(T, K.cube2)},                 // no population labels (unspoken; Geoff 10 Dec)
-    {y: 1900, top: `${CN.y1900.say}*`, c: VC.ember, op: fade(T, K.two)},
-    {y: 2026, top: CN.today.say, bottom: undefined, c: VC.ember, op: fade(T, K.eight)},
+    {y: 1800, top: `${CN.y1800.say} trillion hours*`, c: VC.ember, op: fade(T, K.cube2)},                 // no population labels (unspoken; Geoff 10 Dec)
+    {y: 1900, top: `${CN.y1900.say} trillion hours*`, c: VC.ember, op: fade(T, K.two)},
+    {y: 2026, top: `${CN.today.say} trillion hours`, bottom: undefined, c: VC.ember, op: fade(T, K.eight)},
   ];
   const sources: [number, number, string][] = [
     [K.eighteen + 0.6, K.today, CN.src.hist],

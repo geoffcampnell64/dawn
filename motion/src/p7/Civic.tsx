@@ -2,8 +2,8 @@
 //  Treaty  P7-009a  two rival labs' chip trays under tamper seals; the inspectors cross over and tick each other's chips
 //  Lab139  P7-010   a lab in building section (the film's people, abstract/People): one report goes out; the machine hall grows
 //                   past what the building can hold; thirteen walk out together
-//  Common  P7-011   the group of six, divided; statements as text cards with the group's approvals; pull out to a wall of
-//                   thousands of cards, read one by one
+//  Common  P7-011   the group of six bickers (batch 4: clashing, interrupted statements; the camps pull apart), then the
+//                   statements as text cards with the group's approvals; pull out to a wall of thousands of cards, read one by one
 // Human work = warm (people, papers, ticks, approval), machine work = cool (chips, the machine hall, the AI's card).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -170,15 +170,29 @@ const CARD_W = 520, CARD_H = 300, CELL_X = 560, CELL_Y = 340;
 const AI_TXT = 'Most of us want a calmer, safer centre, and some of us depend on driving in. Close it to cars at weekends first, with exemptions for disabled drivers and deliveries, and review it after a year.';
 const HM_TXT = 'We discussed closing the town centre to cars. Views differed: some support it for safety, others worry about access. Further consultation is needed.';
 const AI_YES = [1, 1, 1, 0, 1, 1], HM_YES = [0, 1, 0, 1, 0, 0];             // the six members' approval of each statement
+// batch 4 (Geoff): before the common ground, the group visibly bickers. Speaker (0-2 one camp, 3-5 the other), start as a fraction of
+// the bickering window, text; `cut` = the fraction of the text said before the next speaker cuts in (then it breaks off with a dash)
+const BICKER: [number, number, string, number?][] = [
+  [1, 0.00, 'Close the centre to cars. It isn\'t safe.'],
+  [4, 0.13, 'Some of us have to drive in to work!', 0.62],
+  [0, 0.25, 'Children can\'t even cross the high street —', 0.55],
+  [5, 0.38, 'The shops will close. Then what?'],
+  [2, 0.52, 'We all voted for cleaner air!', 0.6],
+  [3, 0.62, 'You never listen to us.'],
+  [1, 0.76, 'That is not what I —', 0.7],
+  [4, 0.84, 'Every single time!'],
+];
 export const Common: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({beyond: cue('L141', 'Beyond'), study: cue('L141', 'study'), divided: cue('L141', 'divided'), common: cue('L141', 'common'), writing: cue('L141', 'writing'),
+  const C = useMemo(() => ({beyond: cue('L141', 'Beyond'), study: cue('L141', 'study'), richer: cue('L141', 'richer'), divided: cue('L141', 'divided'), common: cue('L141', 'common'), writing: cue('L141', 'writing'),
     statements: cue('L141', 'statements'), liked: cue('L141', 'liked'), human: cue('L141', 'human'), tools: cue('L141', 'Tools'), hear: cue('L141', 'hear'), millions: cue('L141', 'millions'), one: cue('L141', 'by')}), []);
   const ppl = useMemo(() => Array.from({length: 6}, (_, i) => buildPerson(1411 + i)), []);
   // camera: world (0,0) at screen (960, 470); k = zoom
   const k = Math.exp(lerp(0, Math.log(0.028), smooth(u01(t, C.tools - 0.2, C.one + 0.6))));
   const sx = (x: number) => 960 + x * k, sy = (y: number) => 470 + y * k;
-  const split = smooth(u01(t, C.divided - 0.2, C.divided + 0.6)), gather = smooth(u01(t, C.liked + 0.3, C.human + 0.6));
+  const B0 = C.richer - 0.3, B1 = C.common - 0.15;                                // the bickering: "... richer. A 2024 study ... a divided group"
+  const split = smooth(u01(t, B0 + 0.6, C.divided + 0.6)), gather = smooth(u01(t, C.liked + 0.3, C.human + 0.6));
+  const heat = fade(t, B0, B0 + 0.5) * (1 - fade(t, B1, B1 + 0.5));               // 0..1 while they argue
   const ai = fade(t, C.common - 0.1, C.common + 0.3), hm = fade(t, C.statements - 0.1, C.statements + 0.3);
   const votes = u01(t, C.liked - 0.2, C.liked + 0.9);
   const typed = Math.round(AI_TXT.length * u01(t, C.common, C.writing + 0.9)), typedH = Math.round(HM_TXT.length * u01(t, C.statements, C.liked + 0.4));
@@ -214,12 +228,18 @@ export const Common: React.FC<{at: number}> = ({at}) => {
       const xs = ppl.map((_, i) => { const side = i < 3 ? -1 : 1, base = (i - 2.5) * 190, camp = base + side * 140, near = base * 0.9;
         return lerp(lerp(base, camp, split), near, gather); });
       ppl.forEach((p, i) => {
-        const side = i < 3 ? -1 : 1, turn = split * (1 - gather) * side * 0.8 + (1 - split) * Math.sin(t * 0.5 + i) * 0.3;
-        drawPerson(ctx, p, t, sx(xs[i]), sy(ty), 200 * k, {alpha: po, turn, write: t > C.common ? 0.3 : 0});
+        const side = i < 3 ? -1 : 1;
+        // while they argue each faces the other camp (turned inward) and the speaker jabs an arm across; after, they settle
+        const speaking = heat > 0 && BICKER.some(([who, u0]) => who === i && t >= lerp(B0, B1, u0) && t < lerp(B0, B1, u0) + 0.9);
+        const turn = heat > 0.05 ? -side * 0.85 * heat + side * 0.8 * split * (1 - gather) * (1 - heat) : split * (1 - gather) * side * 0.8 + (1 - split) * Math.sin(t * 0.5 + i) * 0.3;
+        const jab = speaking ? 0.6 + 0.4 * Math.abs(Math.sin(t * 7 + i)) : 0;
+        const bob = heat * (speaking ? Math.abs(Math.sin(t * 9 + i)) * 6 : 0);
+        drawPerson(ctx, p, t, sx(xs[i]), sy(ty) - bob, 200 * k, {alpha: po, turn, write: t > C.common ? 0.3 : 0,
+          arm: jab > 0 ? {x: sx(xs[i] - side * 180), y: sy(ty - 150), ext: jab} : undefined});
       });
       // talk before the split and again once the cards are up (speech: three dots between neighbours)
       const talk = (a: number, b: number, t0: number) => drawSpeech(ctx, sx(xs[a]), sy(ty - 220), sx(xs[b]), sy(ty - 220), t - t0, 1.4 * k);
-      if (t < C.divided - 0.3) for (let n = 0; n < 2; n++) { const q = Math.floor((t - at) / 0.55) - n; if (q < 0) continue;
+      if (t < B0) for (let n = 0; n < 2; n++) { const q = Math.floor((t - at) / 0.55) - n; if (q < 0) continue;
         const a = (q * 3) % 5; if (q % 2) talk(a + 1, a, at + q * 0.55); else talk(a, a + 1, at + q * 0.55); }
     }
   }, [t]);
@@ -234,7 +254,24 @@ export const Common: React.FC<{at: number}> = ({at}) => {
     </div>
   </div>;
   const lo = 1 - fade(t, C.tools - 0.4, C.tools);
+  // the argument: speech bubbles over the speakers, typed at speaking pace; an interruption cuts one off mid-word and the next lands
+  // half over it; the bubbles shake while the camps pull apart
+  const xsW = (i: number) => { const side = i < 3 ? -1 : 1, base = (i - 2.5) * 190; return lerp(base, base + side * 140, split); };
+  const bubbles = heat > 0.01 ? BICKER.map(([who, u0, txt, cut], j) => {
+    const a = lerp(B0, B1, u0), next = j < BICKER.length - 1 ? lerp(B0, B1, BICKER[j + 1][1]) : B1 + 0.4;
+    const n = cut ? Math.round(txt.length * cut) : txt.length, said = Math.min(n, Math.max(0, Math.round((t - a) * 30)));
+    const life = (cut ? next + 0.35 : a + 1.6);
+    const o = fade(t, a - 0.02, a + 0.12) * (1 - fade(t, life, life + 0.3)) * heat;
+    if (o <= 0.01) return null;
+    const side = who < 3 ? -1 : 1, shake = cut && t > next ? Math.sin(t * 60) * 4 * (1 - u01(t, next, next + 0.3)) : 0;
+    const x = sx(xsW(who)) + side * 30 + shake, y = sy(380 - 300) - 70 - (j % 3) * 62;
+    return <div key={j} style={{position: 'absolute', left: x, top: y, transform: `translate(${side < 0 ? '-80%' : '-20%'}, -100%) scale(${lerp(0.9, 1, fade(t, a, a + 0.15))})`,
+      maxWidth: 380, padding: '10px 16px', background: PAPER, color: '#2A1E17', fontFamily: F_NARRATOR, fontWeight: 400, fontStretch: '108%', fontSize: 27, lineHeight: 1.15,
+      border: `3px solid ${EMB.red}`, borderRadius: 14, opacity: o, boxShadow: '0 6px 18px rgba(0,0,0,0.6)', zIndex: j}}>
+      {txt.slice(0, said)}{cut && t > next ? <span style={{color: EMB.red}}> —</span> : ''}</div>;
+  }) : null;
   return <AbsoluteFill>{canvas}
+    {bubbles}
     {card(CELL_X / 2, ai, "AI mediator's statement", AI_TXT, typed, AI_YES, true)}
     {card(-CELL_X / 2, hm, "human mediator's statement", HM_TXT, typedH, HM_YES, false)}
     <Lab x={110} y={80} t="a divided group" size={40} o={fade(t, C.divided, C.divided + 0.5) * (1 - fade(t, C.common - 0.3, C.common)) * lo} />
