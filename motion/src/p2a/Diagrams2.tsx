@@ -42,19 +42,36 @@ const Molecule: React.FC<{cx: number; cy: number; th: number; mirror: boolean; s
     {order.map((i) => { const [c, r] = EL[atoms[i].e]; return <circle key={i} cx={proj[i][0]} cy={proj[i][1]} r={(r as number) * proj[i][3] * scale / 110} fill={c as string} stroke="#000" strokeWidth={2} />; })}
   </g>;
 };
+// v06 (N24): the abundance contrast. On "a synthetic cell built to make medicine" the left half fills with small copies of the
+// L form, drifting (every protein of every known organism is built from L amino acids); the right half stays empty: on
+// "mirror-image molecules" the D twin arrives alone, labelled "mirror organisms: none known on Earth". Bottom labels unchanged
+// in size and position; top labels say the contrast in words.
+const Mini: React.FC<{x: number; y: number; th: number; s: number; o: number}> = ({x, y, th, s, o}) => {
+  const {atoms, bonds} = useMemo(alanine, []);
+  const pr = atoms.map(({p}) => { const xx = p[0] * Math.cos(th) + p[2] * Math.sin(th); return [x + xx * s, y - (p[1] * 0.94 - (-p[0] * Math.sin(th) + p[2] * Math.cos(th)) * 0.34) * s]; });
+  return <g opacity={o}>{bonds.map(([a, b], i) => <line key={i} x1={pr[a][0]} y1={pr[a][1]} x2={pr[b][0]} y2={pr[b][1]} stroke="#7A8498" strokeWidth={1.4} />)}
+    {atoms.map((at, i) => at.e !== 'H' && <circle key={i} cx={pr[i][0]} cy={pr[i][1]} r={at.e === 'C' ? s * 0.26 : s * 0.28} fill={EL[at.e][0] as string} />)}</g>;
+};
 export const Mirror: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   const th = 0.35 + (t - at) * 0.42, plane = smooth(u01(t, 157.76, 158.53)), twin = snap(u01(t, 159.96, 160.28));
   const sep = 360 * smooth(u01(t, 157.53, 158.73)), cx = W / 2;
+  const field = useMemo(() => { const r = rng(2401), a: number[][] = []; while (a.length < 150) { const x = 70 + r() * 840, y = 150 + r() * 640; if (Math.hypot(x - 600, y - 520) > 230 && Math.hypot(x - 960, y - 520) > 250) a.push([x, y, r(), r()]); } return a; }, []);
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H}>
+      {field.map(([x, y, r1, r2], i) => { const o = smooth(u01(t, 155.0 + r1 * 1.3, 155.5 + r1 * 1.3)); if (o <= 0) return null;
+        return <Mini key={i} x={x + Math.sin(t * 0.3 + r2 * 6) * 6} y={y + Math.cos(t * 0.25 + r1 * 6) * 5} th={r2 * 6.28 + t * (0.2 + r1 * 0.3)} s={9 + r1 * 5} o={0.55 * o} />; })}
       <line x1={cx} x2={cx} y1={540 - 400 * plane} y2={540 + 400 * plane} stroke={WHITE} strokeOpacity={0.6} strokeWidth={1.5} strokeDasharray="10 8" />
       <Molecule cx={cx - sep} cy={520} th={th} mirror={false} scale={110} o={1} />
       {twin > 0 && <Molecule cx={cx + sep} cy={520} th={th} mirror scale={110} o={twin} />}
     </svg>
-    <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, 154.83, 155.33)}}>L-alanine · the form all life on Earth uses</div>
+    <div style={{position: 'absolute', left: 70, top: 70, fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: smooth(u01(t, 155.3, 155.8))}}>Earth's life: the L form, everywhere</div>
+    <div style={{position: 'absolute', left: 70, top: 108, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: smooth(u01(t, 155.3, 155.8))}}>every protein in every known organism</div>
+    <div style={{position: 'absolute', left: cx + 60, top: 70, fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: smooth(u01(t, 160.3, 160.8))}}>mirror organisms: none known on Earth</div>
+    <div style={{position: 'absolute', left: cx + 60, top: 108, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: smooth(u01(t, 161.44, 161.94))}}>no immune system has ever met one</div>
+    <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, 154.83, 155.33)}}>L-alanine · the hand life builds proteins from</div>
     <div style={{position: 'absolute', left: cx + sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: twin}}>D-alanine · its mirror image</div>
-    <div style={{position: 'absolute', left: cx + 14, top: 140, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: plane}}>mirror</div>
+    <div style={{position: 'absolute', left: cx + 14, top: 168, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: plane}}>mirror</div>
     <Caption t="Adamala et al., 'Confronting risks of mirror life', Science, December 2024 · alanine, one of the amino acids proteins are built from" />
   </AbsoluteFill>;
 };

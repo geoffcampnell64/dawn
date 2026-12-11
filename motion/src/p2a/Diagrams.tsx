@@ -160,7 +160,7 @@ export const Tls: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS, s = t - at;
   const mono: React.CSSProperties = {fontFamily: F_MACHINE};
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${1.02 + 0.05 * s / 2})`, transformOrigin: '58% 56%'}}>
+    <AbsoluteFill style={{transform: 'scale(1.04)', transformOrigin: '58% 56%'}}>{/* v06: no push, text holds one size (P2-014a now 115.30 -> 118.08) */}
       <div style={{position: 'absolute', left: 300, top: 170, width: 1320, height: 700, background: '#202124', border: '1px solid #3c4043', borderRadius: 8}}>
         <div style={{height: 48, borderBottom: '1px solid #3c4043', display: 'flex', alignItems: 'center', gap: 30, paddingLeft: 24, color: '#9aa0a6', fontSize: 20, fontFamily: 'Inter, sans-serif'}}>
           {['Elements', 'Console', 'Sources', 'Network', 'Security'].map((x) => <span key={x} style={{color: x === 'Security' ? '#e8eaed' : undefined, borderBottom: x === 'Security' ? '2px solid #8ab4f8' : undefined, paddingBottom: 10, paddingTop: 12}}>{x}</span>)}
@@ -171,7 +171,7 @@ export const Tls: React.FC<{at: number}> = ({at}) => {
           <div style={{marginTop: 54, fontSize: 28, fontWeight: 500}}>Connection – secure connection settings</div>
           <div style={{marginTop: 18, fontSize: 26, lineHeight: 1.6, color: '#bdc1c6', width: 1180}}>
             The connection to this site is encrypted and authenticated using TLS 1.3,{' '}
-            <span style={{...mono, color: '#e8eaed', outline: `2px solid ${INKS[1]}`, outlineOffset: 6, outlineColor: s > 0.35 ? INKS[1] : 'transparent'}}>X25519MLKEM768</span>, and AES_128_GCM.
+            <span style={{...mono, color: '#e8eaed', outline: `2px solid ${INKS[1]}`, outlineOffset: 6, outlineColor: s > 0.75 ? INKS[1] : 'transparent'}}>X25519MLKEM768</span>, and AES_128_GCM.
           </div>
           <div style={{marginTop: 54, fontSize: 28, fontWeight: 500}}>Certificate – valid and trusted</div>
           <div style={{marginTop: 18, fontSize: 26, color: '#bdc1c6'}}>The connection to this site is using a valid, trusted server certificate.</div>
