@@ -24,7 +24,7 @@ export const SHOTS: Shot[] = [
   {id: 'P5-006 technicians', a: 47.14, b: 49.81, C: Technicians},
   {id: 'P5-007 doubling (illustrative)', a: 49.81, b: 59.88, C: Doubling},
   {id: 'P5-008 robots added', a: 59.88, b: 67.90, C: Robots},
-  {id: 'P5-009 house site (rhyme C)', a: 67.90, b: 77.94, C: Site},
+  {id: 'P5-009 housing estate', a: 67.90, b: 77.94, C: Site},
   {id: 'P5-010 cubes return', a: 77.94, b: 84.64, C: CubesReturn},
   {id: 'P5-011 office', a: 84.64, b: 91.04, C: Office},
   ...(HAVE_JOBFAIR ? [{id: 'P5-012a job fair', a: 91.04, b: 94.25, C: JobFair}, {id: 'P5-012b courier', a: 94.25, b: 96.55, C: Courier}]

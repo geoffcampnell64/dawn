@@ -20,12 +20,12 @@ export const bez = (a: P, b: P, c: P, d: P, u: number): P => { const v = 1 - u;
 type Br = {par: number; u: number; P: [P, P, P, P]; w0: number; w1: number; col: string; g0: number; g1: number; om: number; ph: number; label?: string; lu?: number; right?: boolean};
 
 const TRUNK: [P, P, P, P] = [[760, 900], [774, 700], [728, 470], [748, 250]];
-const DANGER_COL = INKS[2], WALL_X = 1500, WALL_T = 470, WALL_B = 880, PAUSE_G = 0.7;
+const DANGER_COL = INKS[2], WALL_X = 1660, WALL_T = 470, WALL_B = 880, PAUSE_G = 0.7;
 // [attach on trunk, end point, bend, ink, growth from -> to, spurt rate, phase, label, label point along the branch, label left]
 const MAIN: [number, P, number, string, number, number, number, number, string, number, boolean][] = [
   [0.30, [300, 600], 60, INKS[6], 0.55, 0.88, 1.3, 0.4, 'biology', 0.62, true],
   [0.50, [250, 360], 70, INKS[5], 0.60, 0.97, 2.1, 1.9, 'coding', 0.6, true],
-  [0.70, [470, 170], 40, INKS[1], 0.66, 0.99, 1.6, 3.1, 'language', 0.55, true],
+  [0.70, [520, 215], 40, INKS[1], 0.66, 0.99, 1.6, 3.1, 'language', 0.55, true],
   [0.80, [1030, 150], -50, INKS[3], 0.48, 0.93, 1.1, 5.0, 'mathematics', 0.62, false],
   [0.62, [1180, 380], -70, INKS[0], 0.55, 0.94, 1.8, 2.4, 'robotics', 0.62, false],
   [0.40, [960, 585], -40, INKS[5], 0.35, 0.80, 2.6, 4.1, '', 0, false],
@@ -116,13 +116,13 @@ export const Template: React.FC = () => {
     {br.filter((b) => b.label).map((b) => { const [lx, ly] = b.P[3];
       return <div key={b.label} style={{position: 'absolute', ...(b.right ? {right: W - lx + 14} : {left: lx + 14}), top: ly - 20, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 12px #000',
         fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: b.col, whiteSpace: 'nowrap', opacity: 0.95 * smooth(u01(t, 0, 0.6))}}>{b.label}</div>; })}
-    <div style={{position: 'absolute', left: WALL_X + 24, top: WALL_T - 10, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>encryption in use</div>
-    <Lab2 x={930} y={700} t="a dangerous capability" o={a(c.cap)} />
-    <div style={{position: 'absolute', left: 930, top: 708, fontFamily: F_MACHINE, fontSize: 22, color: DANGER_COL, opacity: 0.9 * a(c.cap + 0.3)}}>breaking encryption</div>
-    <Lab2 x={1180} y={790} t="paused" o={a(c.pause)} />
-    <div style={{position: 'absolute', left: 1180, top: 800, opacity: a(c.pause + 0.3), fontFamily: F_MACHINE, fontSize: 22, color: MIST, whiteSpace: 'nowrap'}}>the NSA asked two labs<br />to pause (New York Times)</div>
-    <Lab2 x={WALL_X + 24} y={560} t="defences upgraded" o={a(c.up - 0.1)} />
-    <div style={{position: 'absolute', left: WALL_X + 24, top: 570, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
+    <div style={{position: 'absolute', right: W - WALL_X - 10, top: WALL_T - 44, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>encryption in use</div>
+    <Lab2 x={930} y={880} t="a dangerous capability" o={a(c.cap)} />
+    <div style={{position: 'absolute', left: 930, top: 888, fontFamily: F_MACHINE, fontSize: 22, color: DANGER_COL, opacity: 0.9 * a(c.cap + 0.3)}}>breaking encryption</div>
+    <Lab2 x={1330} y={690} t="paused" o={a(c.pause)} />
+    <div style={{position: 'absolute', left: 1330, top: 700, opacity: a(c.pause + 0.3), fontFamily: F_MACHINE, fontSize: 22, color: MIST, whiteSpace: 'nowrap'}}>the NSA asked<br />two labs to pause<br />(New York Times)</div>
+    <Lab2 x={WALL_X - 60} y={540} t="defences upgraded" o={a(c.up - 0.1)} right />
+    <div style={{position: 'absolute', right: W - WALL_X + 60, top: 550, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
     <Lab2 x={1190} y={120} t="the rest of AI development carries on" o={a(c.rest)} />
     <Caption t="Illustrative: capabilities as branches · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" o={a(0.3)} />
   </AbsoluteFill>;

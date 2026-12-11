@@ -1,6 +1,3 @@
 {
- "c05_humanoid": {
-  "label": "C5 HUMANOID: PLACEHOLDER",
-  "note": "C4 held · slot inside the robot-count redesign · candidate F23 Unitree (N12)"
- }
+ "c05_humanoid": null
 }

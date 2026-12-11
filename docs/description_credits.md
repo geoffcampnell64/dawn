@@ -155,6 +155,7 @@ Footage and photos from Pixabay (Pixabay Content License), including:
 
 Supplied footage (Geoff, 11 Dec; fair use per Geoff):
 
+- Unitree humanoids working a factory parts line (F23), Part One L29 · supplied footage, Unitree Robotics
 - Mosquito factory: pupae with an adult emerging (F09a), Part Three L75 · supplied footage, source TBC
 - Mosquito factory: cage of mosquitoes (F09b), Part Three L75 · supplied footage, source TBC
 - Mosquito release tube in a street (F09c), Part Three L75 · supplied footage, source TBC

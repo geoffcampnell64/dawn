@@ -17,12 +17,13 @@ export const Gas: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ---------- P7-005a "A modular chemical plant makes the wrong thing": Part Five's units (P5-018), not re-graded ----------
+// ---------- P7-005a "A modular chemical plant makes the wrong thing": a real stainless process skid (Pixabay 2147446), its own
+// picture (was P5-018's units still: audit R10, no image used twice) ----------
 export const Units: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  return <AbsoluteFill><Push src="p5/units.jpg" k0={1.08} k1={1.16} origin="55% 50%" /><Shade />
+  return <AbsoluteFill><Push src="p7/skid.jpg" k0={1.04} k1={1.12} origin="45% 45%" /><Shade />
     <Label t="a modular chemical plant makes the wrong thing" size={34} o={fade(t, at + 0.1, at + 0.5)} />
-    <Caption t="Modular chemical units, as in Part Five (generated image of objects, no people)" o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t="A process skid: pipework, flowmeters and pumps on one frame (Pixabay 2147446, Bru-nO)" o={fade(t, at + 0.2, at + 0.6)} />
   </AbsoluteFill>;
 };
 
@@ -51,14 +52,14 @@ export const Utah: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ---------- P7-007 "Ordinary people have leverage ... the economy still runs on their work" · RHYME C: Section C's site (C10), the same
-// site on the same pour (Pixabay 41825, the drone's next pass), here in warmer light ----------
-export const Site: React.FC<{at: number}> = ({at}) => {
+// ---------- P7-007 "Ordinary people have leverage ... the economy still runs on their work": a produce market from above, hundreds
+// at work (Pixabay 42089, MingMedia; replaces the LadislavBur site clip, same shoot as C10 · audit S1) ----------
+export const Market: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const work = cue('L137', 'work');
-  return <AbsoluteFill><Clip src="p7/site.mp4" push={0.04} origin="50% 60%" /><Shade />
+  return <AbsoluteFill><Clip src="p7/market.mp4" push={0.04} origin="50% 50%" /><Shade />
     <Label t="the economy still runs on their work" size={36} o={fade(t, work - 1.2, work - 0.6)} />
-    <Caption t="The building site from Part One (Pixabay 41825, LadislavBur): concrete pour, crew in hi-vis" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A morning produce market from above, Vietnam (Pixabay 42089, MingMedia)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 
@@ -202,14 +203,14 @@ export const Baby: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ---------- P7-026 "The people whose work the machines take over share in what the machines produce." · RHYME B: the cold open's robotic
-// flame-cutting (the same machine, a later stretch of the same take), now in warm light ----------
-export const Flame: React.FC<{at: number}> = ({at}) => {
+// ---------- P7-026 "The people whose work the machines take over share in what the machines produce.": a communal meal, hundreds at
+// long tables (Pixabay 116937, tomalauphi). Was the cold open's flame-cutting take (audit R8: Geoff, no reuse at all) ----------
+export const Meal: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const share = cue('L147', 'share');
-  return <AbsoluteFill><Clip src="p7/flame.mp4" push={0.08} origin="30% 45%" /><Shade />
+  return <AbsoluteFill><Clip src="p7/meal.mp4" push={0.06} origin="50% 55%" rate={0.95} /><Shade />
     <Label t="sharing in what the machines produce" size={34} o={fade(t, share - 0.3, share + 0.3)} />
-    <Caption t="Robotic flame-cutting of steel beams, as in the opening (FERROFLEX AG, Wikimedia Commons, CC BY 3.0)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A communal meal in a courtyard, Vietnam (Pixabay 116937, tomalauphi)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 

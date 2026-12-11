@@ -1,5 +1,5 @@
 """Geoff's supplied footage of 11 Dec (assets/broll/incoming_geoff_11dec, see CLIPS.md there) trimmed, conformed to 24 fps,
-cover-cropped to 1920x1080 and given the P4/P5 grade in ONE ffmpeg pass each. Writes motion/public/p4/sup_*.mp4 and p5/sup_*.mp4.
+cover-cropped to 1920x1080 and given the P4/P5 grade in ONE ffmpeg pass each. Writes motion/public/p4/sup_*.mp4, p5/sup_*.mp4 and sectionC/c05_unitree.mp4.
 The picture components read these through one constant per clip (motion/src/p4/supplied.ts, motion/src/p5/supplied.ts): to swap a
 clip, change its row here and its constant there. Credits: description only (docs/description_credits.md, "supplied footage").
 AV1 sources are decoded with libaom-av1 (this ffmpeg's dav1d path aborts on some seeks).
@@ -35,6 +35,12 @@ CLIPS = {
     # F18_kombucha_full.mp4 is not used: its plaque, HMI bezel and screen carry maker names and "kombucha brewing system".
     'p5/sup_tanks': ('F18_kombucha_tanks.mp4', False, 0.0, 3.0,
                      'crop=2208:1242:768:440,scale=1920:1080:flags=lanczos,setpts=PTS*3.1,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'),
+    # P1 C5 L29 "They matter because they can work anywhere built for people, including the factories that make more robots."
+    # (6.21 s shot): F23 Unitree, the second shot (cuts 23.0 / 42.4; the 42.4+ end card with the logo and the first shot's
+    # "2x speed" caption are not used): humanoids working a parts line, nearest one picking from a blue tray. The supplied clip
+    # runs at 2x (its own caption), so 23.1-26.3 is played at half speed = real time (50 -> 25 -> 24 fps by dropping frames,
+    # no interpolation). No logo or watermark in this stretch (the shelf's bin label is the factory's own).
+    'sectionC/c05_unitree': ('F23_unitree.webm', False, 23.1, 3.2, 'setpts=PTS*2,fps=24'),
 }
 for n, (src, av1, t0, dur, pre) in CLIPS.items():
     o = PUB / f'{n}.mp4'

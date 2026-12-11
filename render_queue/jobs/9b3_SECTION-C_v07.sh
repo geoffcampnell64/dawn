@@ -14,8 +14,9 @@
 #     odds are not fixed yet" (band edges loosen, "not fixed yet").
 # N11 coin cuts in on "They move ...", 36 deg/s (was 27), in-betweens are a plain blend (minterpolate tore the rim near edge-on);
 #     tools/edit/coin_c12.py rebuilds motion/public/sectionC/c12_coin.mp4 first (render frames 6-130 only; 163-284 are Part Two's).
-# R9  C5's interim clip was a second take of C3a's Pixabay 141581: C4 now holds through C5 with a placeholder note (slot sits
-#     inside the robot-count redesign; candidate F23 Unitree, N12).
+# R9  C5's interim clip was a second take of C3a's Pixabay 141581: C5 is now Geoff's supplied F23 Unitree (N12; second shot,
+#     23.1-26.3 s of the 2x-speed source played at real time; no logo/caption in that stretch; no on-screen credit),
+#     motion/public/sectionC/c05_unitree.mp4 from tools/edit/supplied_11dec_media.py (built here if missing).
 # Timing: all cues relative to lineStart('L29') (VO after the L19 re-take: C start 326.682 s, section 106.0 s = 2544 frames).
 # Picture rendered muted in resumable chunks from the Part One preview entry (src/p1/entry.tsx) with a slim hardlinked public dir
 # (sectionC only), --gl=swangle (Actuator is three.js); then L29-L35 muxed at their lines.json starts minus the C start.
@@ -35,10 +36,11 @@ print(L['L29'], round((took + 1.5 - L['L29']) * 24))
 PY
 )
 echo "C start $C0 s, $NF frames"
+[ -s motion/public/sectionC/c05_unitree.mp4 ] || { bash $ROOT/render_queue/cpu_gate.sh; python3 -I tools/edit/supplied_11dec_media.py $ROOT c05_unitree; }
 # the coin clip (edit only, from COIN-TURN_v01; timed from lines.json)
 bash $ROOT/render_queue/cpu_gate.sh
 python3 -I tools/edit/coin_c12.py $ROOT
-HASH=$(cd $ROOT/motion && find src public/sectionC/c12_coin.mp4 -type f -print0 | sort -z | xargs -0 md5sum | md5sum | cut -c1-10)
+HASH=$(cd $ROOT/motion && find src public/sectionC/c12_coin.mp4 public/sectionC/c05_unitree.mp4 -type f -print0 | sort -z | xargs -0 md5sum | md5sum | cut -c1-10)
 W=$ROOT/renders/_chunks/${COMP}_v07-$HASH; B=$W/bundle; P=$W/public
 mkdir -p renders/P1 $W
 cd $ROOT/motion

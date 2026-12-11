@@ -83,9 +83,10 @@ export const drawWith = (ctx: CanvasRenderingContext2D, m: ReturnType<typeof bui
 };
 
 // a canvas redrawn every frame
-export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) => {
+export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[], clear = false) => {   // clear: transparent, to layer over SVG
   const ref = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, WW, HH); draw(ctx); }, deps); // eslint-disable-line
+  useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000';
+    if (clear) ctx.clearRect(0, 0, WW, HH); else ctx.fillRect(0, 0, WW, HH); draw(ctx); }, deps); // eslint-disable-line
   return <canvas ref={ref} width={WW} height={HH} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />;
 };
 

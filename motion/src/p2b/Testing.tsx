@@ -41,7 +41,7 @@ export const Testing: React.FC = () => {
   const ppl = smooth(u01(t, c.out - 0.2, c.out + 0.9));
   const split = smooth(u01(t, c.diff, c.diff + 0.9)), jump = snap(u01(t, c.jump, c.jump + 0.25));
   // row traces (panel coordinates): time runs left to right while each row is being run
-  const RA = {x: PANEL.x + 40, y: PANEL.y + 150, w: 560, h: 120}, RB = {x: PANEL.x + 40, y: PANEL.y + 400, w: 560, h: 130};
+  const RA = {x: PANEL.x + 40, y: PANEL.y + 150, w: 440, h: 120}, RB = {x: PANEL.x + 40, y: PANEL.y + 400, w: 440, h: 130};
   const canvas = useCanvas((ctx) => {
     // row A: behaviour when watched (white) and when it thinks it's unwatched (drift ink); identical until "differently"
     const runA = u01(t, c.check, c.wat + 0.6);
@@ -73,7 +73,7 @@ export const Testing: React.FC = () => {
     // the evaluators' probe: an ember hairline from the panel into the lab, onto the model
     if (ppl > 0) { ctx.strokeStyle = EMB.hot; ctx.globalAlpha = 0.7 * ppl; ctx.lineWidth = 1.4; ctx.setLineDash([3, 6]); ctx.lineDashOffset = -t * 30;
       ctx.beginPath(); ctx.moveTo(PANEL.x, PANEL.y + 300); ctx.lineTo(MB.x + MB.s + 40, MB.y + MB.s / 2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
-  }, [t]);
+  }, [t], true);
   const scanA = t > c.check && t < c.wat + 0.6, scanB = t > c.abil - 0.6 && t < c.jump + 0.25;
   const row = (y: number, q: string, on: number, flag: string, fl: number, running: boolean) => <>
     <div style={{position: 'absolute', left: PANEL.x + 40, top: y, fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: on}}>{q}</div>
@@ -83,7 +83,6 @@ export const Testing: React.FC = () => {
       fontFamily: F_MACHINE, fontSize: 30, color: EMB.hot, textAlign: 'center', lineHeight: '44px'}}>✗</div>}
   </>;
   return <AbsoluteFill style={{background: '#000'}}>
-    {canvas}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <rect x={LAB.x} y={LAB.y} width={LAB.w} height={LAB.h} fill="none" stroke={MIST} strokeOpacity={0.6} strokeDasharray="3 6" />
       <ModelBox {...MB} />
@@ -93,16 +92,17 @@ export const Testing: React.FC = () => {
       <rect x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} fill="#151922" stroke={STEEL} strokeOpacity={0.45} opacity={a(c.ind, 0.5)} />
       {[0, 1, 2, 3].map((k) => <Person key={k} x={PANEL.x + PANEL.w - 220 + k * 50 + 260 * (1 - ppl)} y={PANEL.y - 18} o={ppl * (k < 3 || ppl > 0.9 ? 1 : 0)} />)}
     </svg>
+    {canvas}
     <Head t="Independent testing" sub="before any model builds its successor" />
     <Lab x={LAB.x + 16} y={LAB.y + 12} t="the lab" size={24} mono c={MIST} />
     <Lab x={MB.x + MB.s / 2} y={MB.y + MB.s + 24} t="new model" size={28} center />
     <Lab x={SB.x + SB.s / 2 + 20} y={SB.y + SB.s + 24} t="its successor: waits" size={28} center o={a(c.succ - 0.2)} />
     <Lab x={PANEL.x + 24} y={PANEL.y + 20} t="OUTSIDE EVALUATORS' TESTS" size={22} mono c={MIST} o={a(c.ind, 0.5)} />
     <Lab x={PANEL.x + PANEL.w - 230} y={PANEL.y - 84} t="outside evaluators" size={28} c={EMB.hot} o={ppl} right />
-    {row(PANEL.y + 80, 'behaves the same when it thinks no one is watching?', a(c.check - 0.3), 'differs', smooth(u01(t, c.wat - 0.1, c.wat + 0.2)), scanA)}
+    {row(PANEL.y + 80, 'same behaviour when it thinks it\'s unwatched?', 0.4 * a(c.ind + 0.4) + 0.6 * a(c.check - 0.3), 'differs', smooth(u01(t, c.wat - 0.1, c.wat + 0.2)), scanA)}
     <Lab x={RA.x + RA.w + 14} y={RA.y + RA.h * 0.55 - 4} t="watched" size={22} mono c={WHITE} o={a(c.check)} />
     <Lab x={RA.x + RA.w + 14} y={RA.y + RA.h * 0.05} t="unwatched" size={22} mono c={DRIFT} o={split} />
-    {row(PANEL.y + 330, 'abilities within what was expected?', a(c.abil - 0.7), 'unexpected jump', jump, scanB)}
+    {row(PANEL.y + 330, 'abilities within what was expected?', 0.4 * a(c.ind + 0.6) + 0.6 * a(c.abil - 0.7), 'unexpected jump', jump, scanB)}
     <Lab x={RB.x + RB.w * 0.15} y={RB.y + RB.h - 26} t="expected" size={22} mono c={STEEL} o={a(c.abil - 0.4)} />
     <Caption t="Illustrative: pre-deployment evaluations by outside testers (behaviour when it believes it is unobserved; unexpected capability jumps)" o={a(AT, 0.3)} />
   </AbsoluteFill>;
