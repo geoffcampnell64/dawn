@@ -1,0 +1,15 @@
+# FC23 south-pole base (L119): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+nasa_building-the-moon-base_2026-03.pdf | NASA Unveils Plan to Establish America's First Moon Base (2 pp) | NASA | Public domain (NASA) | https://www.nasa.gov/wp-content/uploads/2026/03/building-the-moon-base.pdf | phases 1-3, cargo tonnes, fission power
+nasa_moon-base-architecture-users-guide_2026-04.pdf | Moon Base User's Guide: Architecture Resources (16 pp) | NASA | Public domain (NASA) | https://www.nasa.gov/wp-content/uploads/2026/04/moon-base-architecture-users-guide.pdf | official layout render pp. 2-3
+nasa_ug_moonbase_spread_p2-3.jpg | render of pp. 2-3 of the User's Guide | NASA | Public domain (NASA) | (from PDF above) | REF: hardware set & layout (Earth placed too high: artistic)
+nasa_moonbase_hero_moon-background.png | Moon Base hero: south-pole base lights + crescent Earth | NASA | Public domain (NASA, no other credit shown) | https://www.nasa.gov/moonbase-environment-visualization/ | ON-SCREEN candidate (confirm credit); lens flare/star glints are art
+nasa_stmd-exteriorlunarbase-2026-0521.png | STMD exterior lunar base (2026) | NASA STMD | Public domain (NASA) | https://www.nasa.gov/wp-content/uploads/2026/11/stmd-exteriorlunarbase-hdlandscapeversion-2026-0521.png | REF: VSAT masts, bucket-drum excavators, inflatable habs (stars visible: wrong for our look)
+svs_shackleton_earth.0001_print.jpg / .0002 | Earth and Sun from the Moon's South Pole (SVS 4944) | NASA SVS (Ernie Wright) | Public domain | https://svs.gsfc.nasa.gov/4944 | TRUTH REF: Earth/Sun near horizon from Shackleton rim (telephoto)
+svs_southpole_earth_sun.1858_print.jpg | Lunar South Pole Illumination with Earth and Sun (SVS 5228) | NASA SVS | Public domain | https://svs.gsfc.nasa.gov/5228 | TRUTH REF
+svs_southpole.0002_print.jpg, svs_sp_illum_2deg_print.jpg | From Apollo Sites to the South Pole (SVS 4770) | NASA SVS / LRO LOLA | Public domain | https://svs.gsfc.nasa.gov/4770 | TRUTH REF: shadows, PSRs, Connecting Ridge
+nasa_PIA12077.jpg | Moon rugged south polar region composite (LRO LOLA) | NASA/JPL | Public domain | https://images.nasa.gov/details/PIA12077 | terrain
+nasa_GSFC_20171208_Archive_e002006.jpg | LRO "Ten cool things": mountains (oblique) | NASA/GSFC/ASU | Public domain | https://images.nasa.gov/details/GSFC_20171208_Archive_e002006 | terrain relief ref
+nasa_LRC-2011-00022.jpg | Expandable Lunar Habitat (X-Hab), ILC Dover/NASA LaRC | NASA | Public domain | https://images.nasa.gov/details/LRC-2011-00022 | real inflatable hab hardware
+nasa_jsc2026e418559.jpg | Crewed LTV testing: Lunar Outpost Pegasus (Sep 2026) | NASA JSC | Public domain | https://images.nasa.gov/details/jsc2026e418559 | real LTV shape
+nasa_GRC-2023-C-10425.jpg | Fission Surface Power structure detail | NASA GRC | Public domain | https://images.nasa.gov/details/GRC-2023-C-10425 | low value (lab hardware)

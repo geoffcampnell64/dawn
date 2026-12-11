@@ -176,3 +176,4 @@ models/apptronik_apollo (C4 humanoid) | Apptronik Apollo MJCF + meshes, google-d
 (no CC0/CC BY model reachable: Sketchfab download API needs an API token; Poly Haven, Smithsonian 3d-api.si.edu not on this session's network allowlist; only GitHub reachable)
 P3-science_29342.mp4 | Pixabay video 29342 by Pentapfel | Pixabay Content License | https://pixabay.com/videos/id-29342/ | 3840x2160 8s
 p3a/clips/observatory_lapalma.mp4 (from P3-science_29342.mp4, 2.0-7.0 s) | Pixabay video 29342 by Pentapfel, Roque de los Muchachos Observatory, La Palma | Pixabay Content License | https://pixabay.com/videos/id-29342/ | graded (contrast, black crush, grain)
+P3B_school2_292155.mp4 | Pixabay video 292155 by seyhmuskino | Pixabay Content License | https://pixabay.com/videos/id-292155/ | 1920x1080 14s

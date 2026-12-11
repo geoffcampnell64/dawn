@@ -8,6 +8,28 @@ import {onScreen} from '../credits';
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
 export const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], clamp);
+export const u01 = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+export const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+
+// a canvas redrawn every frame (same as p2b/kit; copied so the folders stay independent)
+export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) => {
+  const ref = React.useRef<HTMLCanvasElement>(null);
+  React.useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); draw(ctx); }, deps); // eslint-disable-line
+  return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />;
+};
+// a direct label at (x, y): narrator voice, or `mono` for small machine labels
+export const Lab: React.FC<{x: number; y: number; t: React.ReactNode; o?: number; size?: number; c?: string; mono?: boolean; right?: boolean; center?: boolean; shadow?: boolean}> = ({x, y, t, o = 1, size = 34, c = PAPER, mono, right, center, shadow = true}) => (
+  <div style={{position: 'absolute', ...(right ? {right: W - x} : {left: x}), top: y, transform: center ? 'translateX(-50%)' : undefined, opacity: o, color: c, whiteSpace: 'nowrap',
+    fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '125%', fontSize: size, textShadow: shadow ? '0 1px 6px rgba(0,0,0,0.9)' : undefined}}>{t}</div>
+);
+// narrator-voice title, top-left, with a mono subline
+export const Head: React.FC<{t: string; sub?: string; o?: number}> = ({t, sub, o = 1}) => (
+  <div style={{position: 'absolute', left: 110, top: 64, opacity: o, textShadow: '0 1px 8px rgba(0,0,0,0.9)'}}>
+    <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 60, color: PAPER}}>{t}</div>
+    {sub && <div style={{fontFamily: F_MACHINE, fontSize: 24, color: MIST, marginTop: 6}}>{sub}</div>}
+  </div>
+);
 export const EMBER = '#E46C26';
 export const EMBER_D = '#AE2E1F';
 export const PAPER = '#F5E6DE', MIST = '#A8895C', LINE = '#6B5546', STEEL = '#AFB7C2';

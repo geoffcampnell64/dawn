@@ -1,0 +1,10 @@
+# FC24 lunar oxygen + iron (L119): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+nasa_srd-fsp-isru02b_2026-11.jpg | Fission Surface Power + ISRU unit render (7680x4320) | NASA | Public domain (NASA) | https://www.nasa.gov/wp-content/uploads/2026/11/srd-fsp-isru02b.jpg | ON-SCREEN candidate (confirm credit): tall white radiators, cable runs, base far off
+nasa_ipex-animation.png, nasa_ipex-in-flight-thumbnail.png, nasa_ipex-rock-yard-dark-rock-lander.png | IPEx (ISRU Pilot Excavator) renders | NASA KSC | Public domain | https://www.nasa.gov/gallery/isru-pilot-excavator/ | bucket-drum excavator shape
+nasa_KSC-20240830-PH-FMX01_0027.jpg | IPEx testbed (Aug 2024) | NASA KSC | Public domain | https://images.nasa.gov/details/KSC-20240830-PH-FMX01_0027 | real hardware
+nasa_KSC-20160929-PH_DNG01_0035.jpg | RASSOR in regolith bin | NASA KSC | Public domain | https://images.nasa.gov/details/KSC-20160929-PH_DNG01_0035 | real hardware
+nasa_KSC-20220913-PH-CSH01_0011.jpg, nasa_KSC-20220830-PH-KLS01_0006.jpg | Molten Regolith Electrolysis lab tests | NASA KSC | Public domain | https://images.nasa.gov/details/KSC-20220913-PH-CSH01_0011 | real MRE reactor (lab)
+nasa_KSC-20201029-PH-CSH01_0017.jpg | GaLORE regolith melt reactor | NASA KSC | Public domain | https://images.nasa.gov/details/KSC-20201029-PH-CSH01_0017 | real reactor (orange refractory ring)
+nasa_jsc2025e075711.jpg | Carbothermal Reduction Demonstration (CaRD) testing | NASA JSC | Public domain | https://images.nasa.gov/details/jsc2025e075711 | real hardware
+# cited, not downloaded (host blocked): ESA "ESA opens oxygen plant" (2020) https://www.esa.int/Enabling_Support/Space_Engineering_Technology/ESA_opens_oxygen_plant_making_air_out_of_moondust ; ESA image "Oxygen and metal from lunar regolith" https://www.esa.int/ESA_Multimedia/Images/2019/10/Oxygen_and_metal_from_lunar_regolith (ESA licence: check, ASK) ; Blue Origin Blue Alchemist (2023/2025) https://www.blueorigin.com/news/blue-alchemist-hits-major-milestone-toward-permanent-sustainable-lunar-infrastructure (REF ONLY)

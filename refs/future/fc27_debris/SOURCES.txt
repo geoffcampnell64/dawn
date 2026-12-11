@@ -1,0 +1,6 @@
+# FC27 debris removal (L119): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+nasa_iss056e025305.jpg | RemoveDEBRIS satellite deployed from ISS (2018) | NASA | Public domain | https://images.nasa.gov/details/iss056e025305 | real ADR demo hardware
+nasa_s125e006948.jpg | Hubble during STS-125 rendezvous (2009) | NASA | Public domain | https://images.nasa.gov/details/s125e006948 | INSPO: grapple light, foil, Earth behind
+# QUEUED (Commons rate-limited; run tools/source/commons_fetch.sh refs/future/commons_queue_space.txt): File:ADRAS-J Phase I.png (Astroscale, CC BY-SA 4.0 per Commons) = ADRAS-J photo of the H-IIA upper stage
+# cited, not downloaded (host blocked): JAXA press 30 Jul 2024 https://global.jaxa.jp/press/2024/07/20240730-1_e.html ; Astroscale ADRAS-J/ELSA-d media (ASK) ; ESA ClearSpace-1 https://www.esa.int/Space_Safety/ClearSpace-1

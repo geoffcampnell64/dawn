@@ -43,7 +43,7 @@ const lam = (t: number) => smooth(u01(t, L_IN0, L_IN1)) * (1 - smooth(u01(t, L_O
 // the Minds-only marks (links, relays, people, labels) clear quickly as the lineage forms and return once the minds are home
 const mOnly = (t: number) => (t < 40 ? 1 - smooth(u01(t, L_IN0, L_IN0 + 0.3)) : smooth(u01(t, L_OUT1 - 0.35, L_OUT1)));
 // lineage camera: framed on generations 1-2, then pulled back to the whole axis as "Each generation arrives faster"
-const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)); return {s: 1.6 + (1 - 1.6) * u, cx: 580 + (960 - 580) * u, cy: 400 + (540 - 400) * u}; };
+const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)); return {s: 1.75 + (1 - 1.75) * u, cx: 560 + (960 - 560) * u, cy: 405 + (540 - 405) * u}; };
 const V = (t: number, x: number, y: number) => { const c = lcam(t); return {x: (x - c.cx) * c.s + W / 2, y: (y - c.cy) * c.s + H / 2, s: c.s}; };
 const MON = [0, 5, 8.5, 11, 12.8, 14.1, 15.05, 15.75, 16.25, 16.7];               // months from Jan 2027 (gaps 5 -> ½)
 const AX0 = 210, AX1 = 1650, AY = 884, IY = 380, YB = 540, PXM = (AX1 - AX0) / 18;   // YB: where output bars hang from
@@ -211,7 +211,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   const born = BORN.map((b, i) => (i < 2 ? 1 : snap(u01(t, b, b + 0.35))));
   const last = born.reduce((k, b, i) => (b > 0 ? i : k), 0);
   const grow = (i: number) => (i < 2 ? smooth(u01(t, L_IN0 + 0.3, L_IN1 + 0.2)) : snap(u01(t, BORN[i] + 0.05, BORN[i] + 0.5)));
-  const ax = smooth(u01(t, L_IN0 + 0.2, L_IN1)), axT = smooth(u01(t, 32.91, 34.0));
+  const ax = smooth(u01(t, L_IN0 + 0.2, L_IN1)), axT = smooth(u01(t, 35.4, 36.2));             // the dates arrive as the camera settles
   const fadeAt = (a: number, b: number) => smooth(u01(t, a, a + 0.35)) * (1 - smooth(u01(t, b, b + 0.4)));
   const outside = 1 - 0.85 * smooth(u01(t, C_VISIBLE, C_OUTSIDE + 0.2));                   // drift hidden from outside
   const goalVis = smooth(u01(t, C_GOALS, C_GOALS + 0.3)) * outside * (1 - smooth(u01(t, C_EXACTLY + 0.6, C_EXACTLY + 1.2)));
@@ -233,10 +233,11 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {/* the makers' intent: warm (people), dashed, drawn out of the makers */}
     <line x1={mk.x + 30} x2={mk.x + 30 + (AX1 + 60 - mk.x) * intent} y1={IY} y2={IY} stroke={HOT} strokeWidth={2} strokeDasharray="7 8" opacity={0.85} />
     <g opacity={intent}>{[0, 1, 2].map((p) => <rect key={p} x={mk.x - 8 + (p % 2) * 16} y={IY - 18 + p * 12} width={11} height={11} fill={HOT} />)}</g>
-    {mono(AX0 + 40, IY - 22, 'what its makers intended', HOT, fadeAt(C_MAKERS, C_EVEN - 0.3), 26)}
-    {mono(AX0 + 40, IY - 22, 'what its makers intend, exactly', HOT, fadeAt(C_EXACTLY, C_WHOSE - 0.2), 26)}
+    {mono(gx(1) + 80, IY - 14, 'what its makers intended', HOT, fadeAt(C_MAKERS, C_EACH), 26)}
+    {mono(AX1 + 60, IY - 75, 'what its makers intended', HOT, fadeAt(36.3, C_EVEN - 0.3), 26, 'end')}
+    {mono(AX1 + 60, IY - 75, 'what its makers intend, exactly', HOT, fadeAt(C_EXACTLY, C_WHOSE - 0.2), 26, 'end')}
     {mono(mk.x - 20, IY + 58, 'its makers', HOT, fadeAt(C_WHOSE, C_PEOPLE2 - 0.2), 24)}
-    {mono(mk.x - 20, IY + 90, 'whose intentions?', WHITE, fadeAt(C_INTENTIONS, C_PEOPLE2 - 0.2), 28)}
+    {mono(mk.x - 20, IY + 96, 'whose intentions?', WHITE, fadeAt(C_INTENTIONS, C_PEOPLE2 - 0.2), 32)}
     {/* "People have never agreed on what counts as good": a crowd, each with its own line of good */}
     {CROWD.map((p, k) => { const o = smooth(u01(t, C_PEOPLE2 + p.d * 0.12, C_PEOPLE2 + p.d * 0.12 + 0.3)), ln = smooth(u01(t, C_AGREED + p.d * 0.1, C_AGREED + p.d * 0.1 + 0.9));
       return o > 0 && <g key={k} opacity={o * 0.9}><rect x={p.x} y={p.y - 5} width={10} height={10} fill={HOT} />
@@ -246,17 +247,18 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {MON.map((_, i) => born[i] > 0 && <g key={i} opacity={born[i]}>
       <line x1={gx(i)} x2={gx(i)} y1={mpos(i).y + 44} y2={YB - 4} stroke={STEEL} strokeWidth={1} opacity={0.35} />
       <line x1={gx(i)} x2={gx(i)} y1={YB + OUT[i] + 4} y2={AY} stroke={STEEL} strokeWidth={1} opacity={0.18 * axT} />
-      <rect x={gx(i) - 11} y={YB} width={22} height={OUT[i] * grow(i)} fill={COOL} opacity={0.85} />
-      <rect x={gx(i) - 11} y={YB} width={22} height={REV * Math.min(1, grow(i) * 3)} fill={HOT} opacity={i < 2 ? smooth(u01(t, C_SAMPLE, C_SAMPLE + 0.3)) : 1} />
+      <rect x={gx(i) - 13} y={YB} width={26} height={OUT[i] * grow(i)} fill={COOL} opacity={0.85} />
+      <rect x={gx(i) - 13} y={YB} width={26} height={REV * Math.min(1, grow(i) * 3)} fill={HOT} opacity={i < 2 ? smooth(u01(t, C_SAMPLE, C_SAMPLE + 0.3)) : 1} />
     </g>)}
-    {mono(gx(0) + 22, YB + OUT[0] - 2, 'what it produces', COOL_G, fadeAt(C_PRODUCES, C_EACH), 24)}
+    {mono(gx(0) + 22, YB + OUT[0] + 40, 'what it produces', COOL_G, fadeAt(C_PRODUCES, C_EACH), 24)}
     {/* people: a few ember squares reviewing a small sample (the warm slice); later they fall behind, still on an old generation */}
     <g opacity={smooth(u01(t, C_PEOPLE, C_PEOPLE + 0.3))}>
       {[0, 1, 2, 3, 4, 5].map((p) => { const x = kcx - 70 + (p % 3) * 15, y = YB - 6 + Math.floor(p / 3) * 15, k = snap(u01(t, C_SAMPLE + p * 0.08, C_SAMPLE + p * 0.08 + 0.3));
         return <g key={p}><rect x={x} y={y} width={10} height={10} fill={HOT} />
           {p === 2 && <line x1={x + 10} y1={y + 5} x2={x + 10 + (kcx - 12 - x - 10) * k} y2={y + 5 + (YB + REV / 2 - y - 5) * k} stroke={HOT} strokeWidth={1.2} />}</g>; })}
     </g>
-    {mono(gx(0) + 22, YB + 12, 'people review a small sample', HOT, fadeAt(C_SAMPLE, C_EACH), 24)}
+    {mono(gx(0) + 22, YB + 12, 'people review', HOT, fadeAt(C_SAMPLE - 0.4, C_EACH), 24)}
+    {mono(gx(0) + 22, YB + 38, 'a small sample', HOT, fadeAt(C_SAMPLE, C_EACH), 24)}
     <g opacity={fadeAt(C_CHECK, C_VISIBLE)}><line x1={kcx - 55} x2={kcx - 55} y1={YB + 26} y2={YB + 182} stroke={HOT} strokeWidth={1} opacity={0.7} />
       {mono(kcx - 70, YB + 210, 'people: still checking generation ' + (kc + 1), HOT, 1, 24)}</g>
     {/* the goal line (DRIFT ink): through each mind; it slips a little further below the intent at each hand-down */}
@@ -274,7 +276,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {mono((gx(0) + gx(1)) / 2, IY - 178, 'everything it hands down:', '#9FEFFF', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
     {mono(gx(1) + 50, IY + DR[1] + 40, 'generation 2 learns it', DRIFT, fadeAt(C_LEARNS, C_EACH + 0.3), 24)}
     {/* gaps between generations: months -> weeks */}
-    {gaps.map(([i, s, at]) => { const o = smooth(u01(t, Math.max(at, BORN[i + 1]), Math.max(at, BORN[i + 1]) + 0.3)); return o > 0 && <g key={i} opacity={o}>
+    {gaps.map(([i, s, at]) => { const o = smooth(u01(t, Math.max(at, BORN[i + 1], 35.6), Math.max(at, BORN[i + 1], 35.6) + 0.3)); return o > 0 && <g key={i} opacity={o}>
       <line x1={gx(i)} x2={gx(i + 1)} y1={AY + 62} y2={AY + 62} stroke={WHITE} strokeWidth={1} opacity={0.6} />
       <line x1={gx(i)} x2={gx(i)} y1={AY + 56} y2={AY + 68} stroke={WHITE} opacity={0.6} /><line x1={gx(i + 1)} x2={gx(i + 1)} y1={AY + 56} y2={AY + 68} stroke={WHITE} opacity={0.6} />
       {mono(i === 8 ? gx(i + 1) + 12 : (gx(i) + gx(i + 1)) / 2, i === 8 ? AY + 70 : AY + 92, s, WHITE, 1, 22, i === 8 ? 'start' : 'middle')}</g>; })}

@@ -1,0 +1,10 @@
+# FC22 Artemis II (L119): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+nasa_art002e021278.jpg | A Breathtaking Earthset from Orion (6 Apr 2026) | NASA / Artemis II crew | Public domain (NASA) | https://images.nasa.gov/details/art002e021278 | ON-SCREEN OK: hero Earthset, wide
+nasa_art002e009289.jpg | A Setting Earth (6 Apr 2026) | NASA / Artemis II crew | Public domain (NASA) | https://images.nasa.gov/details/art002e009289 | ON-SCREEN OK: limb fills frame, tiny Earth
+nasa_art002e009284.jpg | Earthset Over the Lunar Limb | NASA / Artemis II crew | Public domain (NASA) | https://images.nasa.gov/details/art002e009284 | ON-SCREEN OK
+nasa_art002e021169.jpg | Moments before LOS: crescent Moon + crescent Earth | NASA / Artemis II crew | Public domain (NASA) | https://images.nasa.gov/details/art002e021169 | ON-SCREEN OK: physically exact Earth/Moon phase pairing
+nasa_art002e012216.jpg | Across the near side/far side transition | NASA / Artemis II crew | Public domain (NASA) | https://images.nasa.gov/details/art002e012216 | ON-SCREEN OK: far-side terrain (FC35 option)
+nasa_art002e016299.jpg | Earthrise from Orion solar-array camera | NASA | Public domain (NASA) | https://images.nasa.gov/details/art002e016299 | ON-SCREEN OK
+nasa_art002e009006.jpg | Moon on flight day 4, south pole at top | NASA / Artemis II crew | Public domain (NASA) | https://images.nasa.gov/details/art002e009006 | orientation ref
+nasa_art002e012178.jpg | A Moodier Moon | NASA / Artemis II crew | Public domain (NASA) | https://images.nasa.gov/details/art002e012178 | look ref: low-key lunar disc

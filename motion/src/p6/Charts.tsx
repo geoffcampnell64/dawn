@@ -282,10 +282,10 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
     </svg>
     <Head t="Carbon dioxide over Mauna Loa" sub="parts per million · measured at this observatory since 1958" o={fade(s, at, at + 0.5)} />
     <Lab x={mx(PK.x) + 4} y={my(PK.p) - 92} t="450" size={60} right o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} shadow />
-    <Lab x={mx(PK.x) - 70} y={my(PK.p) + 22} t="peak 2039 · simulation" size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
-    <Lab x={mx(PK.x) - 70} y={my(PK.p) + 50} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />
+    <Lab x={mx(PK.x) + 20} y={my(PK.p) + 62} t="peak 2039 · simulation" size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
+    <Lab x={mx(PK.x) + 20} y={my(PK.p) + 90} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />
     <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · late 1980s" size={34} right o={fade(s, C.late, C.eighties)} shadow />
-    <Lab x={mx(xEnd) + 18} y={my(400) - 20} t="far harder" size={28} o={fade(s, C.far, C.harder)} shadow />
-    <Caption t={`Photo: NOAA GML, the Mauna Loa Observatory air-sampling tower, Jan 2022 (public domain) · CO2: NOAA GML Mauna Loa monthly means, Mar 1958-Oct 2026 (hairline) and seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical run that went well; not a forecast), joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x - 0.25)}`} o={fade(s, at, at + 0.4)} />
+    <Lab x={mx(xEnd) - 18} y={my(400) - 20} t="far harder" size={28} right o={fade(s, C.far, C.harder)} shadow />
+    <Caption t={`Photo: NOAA GML, Mauna Loa Observatory air-sampling tower, 2022 (public domain) · CO2: NOAA GML monthly means Mar 1958-Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical good run; not a forecast) joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x - 0.25)}`} o={fade(s, at, at + 0.4)} />
   </AbsoluteFill>;
 };

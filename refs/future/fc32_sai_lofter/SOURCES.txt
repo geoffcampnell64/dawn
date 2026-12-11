@@ -1,0 +1,5 @@
+# FC32 SAI lofter: reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author | licence | page | note
+nasa_ED08-0053-07.jpg | NASA ER-2 in flight (ED08-0053-07) | NASA Armstrong | Public domain (NASA) | https://images.nasa.gov/details/ED08-0053-07 | content ref: altitude light, wing planform
+nasa_AFRC2026-0012-420.jpg | NASA ER-2 Moonlight Mission Improves Space Sensors | NASA Armstrong | Public domain (NASA) | https://images.nasa.gov/details/AFRC2026-0012-420 | look ref: one hard light at night
+# cited, not downloaded (host blocked): Smith & Wagner 2018 ERL (CC BY 3.0) https://doi.org/10.1088/1748-9326/aae98d ; Bingaman et al. 2020 AIAA 2020-0618 (c) AIAA ; Janssens et al. 2020 Climatic Change https://doi.org/10.1007/s10584-020-02740-3 ; Termination Shock art (Patrick Arrasmith, Subterranean Press) all rights reserved

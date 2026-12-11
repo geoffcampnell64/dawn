@@ -1,0 +1,6 @@
+# FC37 interstellar probe (L143): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+nasa_PIA17460.jpg | Moving into interstellar space (heliosphere layers) | NASA/JPL-Caltech | Public domain | https://images.nasa.gov/details/PIA17460 | diagram (code look instead)
+nasa_PIA22190.jpg | New Horizons encountering 2014 MU69 (artist) | NASA/JHUAPL/SwRI | Public domain | https://images.nasa.gov/details/PIA22190 | lighting at 40+ AU: dim, one hard point Sun
+nasa_ARC-1983-AC83-0351.jpg | Pioneer 10 looking back at the Sun from Neptune's orbit (Don Davis) | NASA Ames | Public domain | https://images.nasa.gov/details/ARC-1983-AC83-0351 | archival look ref: tiny Sun, Milky Way
+# cited, not downloaded (host blocked): Interstellar Probe Mission Concept Report (JHU/APL, 13 Dec 2021) https://interstellarprobe.jhuapl.edu (mirror kiss.caltech.edu blocked) ; Brandt et al. Acta Astronautica 199 (2022) 364-373 https://doi.org/10.1016/j.actaastro.2022.07.011 ; McNutt et al. Acta Astronautica 196 (2022) 13-28

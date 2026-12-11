@@ -1,0 +1,7 @@
+# FC36 in-orbit telescope assembly (L143): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+nasa_iSAT_Study_Final_Report_2019_07_v3.pdf | In-Space Assembled Telescope (iSAT) Study Final Report (Jul 2019) | NASA ExEP (Siegler, Mukherjee, Thronson et al.) | Public domain (NASA-chartered study; check figure credits) | https://science.nasa.gov/astrophysics/programs/exep/technology/in-space-assembly/isat_study/ | 20 m segmented UV/V/NIR, modules, robot arms, cislunar assembly -> SEL2
+nasa_iSAT_assembly_storyboard_2019_06.pdf | iSAT ConOps graphical storyboard (14 pp) | JPL/Caltech (R. Mukherjee, D. Mick, S. Backus) | (c) 2019 All rights reserved: REF ONLY | same page | 7-segment mirror rafts, hex backplane truss, walking arms, gold sunshade
+nasa_ISAT_Key_Features_and_Derived_Benefits_V17.pdf | iSAT key features one-pager | NASA ExEP | Public domain | same page | summary
+nasa_GSFC_20171208_Archive_e000440.jpg | By the Dozen: 12 of 18 JWST flight mirror segments | NASA/Chris Gunn | Public domain | https://images.nasa.gov/details/GSFC_20171208_Archive_e000440 | ON-SCREEN OK: real hexagonal segments (gold)
+nasa_GSFC_20241004_OSAM1_064451.jpg | OSAM-1 robotic arm on payload deck (2024) | NASA GSFC | Public domain | https://images.nasa.gov/details/GSFC_20241004_OSAM1_064451 | real space robot arm (shape, joints, white MLI)

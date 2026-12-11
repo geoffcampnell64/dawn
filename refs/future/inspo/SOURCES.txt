@@ -1,0 +1,8 @@
+# Space inspo frames (real photography with the look we want); untrusted downloads, reference only
+# file | title | author/credit | licence | page | note
+nasa_S65-63113.jpg | Gemini 7 photographed from Gemini 6 (Dec 1965) | NASA | Public domain | https://images.nasa.gov/details/S65-63113 | one hard sun, black space, Earth limb below: FC26/FC27 framing
+nasa_GSFC_20171208_Archive_e000496.png | LRO Earthrise, high-res (2015) | NASA/GSFC/ASU | Public domain | https://images.nasa.gov/details/GSFC_20171208_Archive_e000496 | Earth size and lunar horizon truth
+nasa_as15-85-11437.jpg | Apollo 15: Scott at Hadley Delta with the LRV | NASA | Public domain | https://images.nasa.gov/details/as15-85-11437 | true lunar surface light, black sky, no stars
+nasa_as08-14-2383.jpg | Apollo 8 Earthrise (Anders, 24 Dec 1968): Earth ~5 deg above the lunar horizon | NASA | Public domain | https://images.nasa.gov/details/as08-14-2383 | Earth size/phase truth for lunar-surface frames
+nasa_iss035e008716.jpg | Orbital sunrise + aurora from ISS (Exp 35) | NASA | Public domain | https://images.nasa.gov/details/iss035e008716 | limb, airglow line, black sky
+nasa_iss072e005655.jpg | Dragon Freedom approaches the ISS (Sep 2024) | NASA | Public domain | https://images.nasa.gov/details/iss072e005655 | real approach framing over Earth

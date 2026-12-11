@@ -1,0 +1,9 @@
+# FC26 tug + depot (L119): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+nasa_HLS_fuel_depot_2024-11.jpg | Starship HLS propellant depot + tanker concept | SpaceX (hosted by NASA MSFC) | ASK (SpaceX render; NASA hosts it, credit "SpaceX") | https://images.nasa.gov/details/11%2014%2024%20fuel%20depot | REF ONLY unless cleared
+nasa_HLS_orion_transfer_2024-11.jpg | Starship HLS with Orion near the Moon | SpaceX (hosted by NASA) | ASK | https://images.nasa.gov/details/11%2003%2024%20%20orion%20transfer | REF
+nasa_9902019.jpg | 1971 Orbital Propellant Depot concept | NASA MSFC | Public domain | https://images.nasa.gov/details/9902019 | archival
+nasa_CSN_1518.jpg | LOXSAT cryogenic fluid management payload (Eta Space / Rocket Lab, 2026) | NASA MSFC | Public domain (NASA photo) | https://images.nasa.gov/details/CSN_1518 | real depot-demo hardware (MLI, tank)
+nasa_iss071e418230.jpg | Cygnus approaches the ISS (Aug 2024) | NASA | Public domain | https://images.nasa.gov/details/iss071e418230 | ON-SCREEN OK: real approach geometry, Earth below, hard sun
+nasa_s66-46124.jpg | Agena target vehicle from Gemini 10 (1966) | NASA | Public domain | https://images.nasa.gov/details/s66-46124 | INSPO: rendezvous framing
+# cited, not downloaded (host blocked): Impulse Space Mira/Helios https://www.impulsespace.com/updates/impulse-space-unveils-design-specifications-for-helios (REF ONLY) ; Northrop Grumman MEV-1/Intelsat 901 docking images (2020) (ASK)

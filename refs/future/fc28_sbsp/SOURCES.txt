@@ -1,0 +1,8 @@
+# FC28 space solar power demo (L119): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+nasa_OTPS_SBSP_report_2024-01.pdf | Space-Based Solar Power (OTPS, Jan 2024) | NASA OTPS (Rodgers et al.) | Public domain (NASA) | https://www.nasa.gov/wp-content/uploads/2024/01/otps-sbsp-report-final-tagged-approved-1-8-24-tagged-v2.pdf | RD1 heliostat swarm / RD2 planar array, GEO, rectennas
+otps_fig6-024/025/026.jpg | Figures 6a-c ConOps diagrams (pp. 24-26) | NASA OTPS | Public domain | (from PDF) | diagram ref
+otps_fig5_international-021.jpg | Figure 5 International SBSP activities | NASA OTPS | Public domain | (from PDF) | context
+# cited, not downloaded (host blocked): Caltech SSPD-1/MAPLE news 2023-24 (ASK) https://www.caltech.edu/about/news/space-solar-power-project-ends-first-in-space-mission-with-successes-and-lessons ; SSPD-1 paper arXiv 2401.15267 (CC BY 4.0) ; ESA SOLARIS pages https://www.esa.int/Enabling_Support/Space_Engineering_Technology/SOLARIS ; Space Solar CASSIOPeiA (REF ONLY)
+arxiv_2401.15267_SSPD1_MAPLE_ccby4.pdf | Wireless Power Transfer in Space using Flexible, Lightweight, Coherent Arrays (Ayling et al. 2024) | Caltech | CC BY 4.0 (arXiv) | https://arxiv.org/abs/2401.15267 | MAPLE: 6U, 32-element flex array, ~10 GHz, beam detected on Earth; Fig. 1 = Caltech SSP concept (ON-SCREEN OK with credit)
+sspd1_paper_page-01.jpg | p.1 with Fig. 1 | Caltech | CC BY 4.0 | (from PDF) | diagram ref

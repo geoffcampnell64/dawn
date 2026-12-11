@@ -1,0 +1,5 @@
+# FC38 solar gravitational lens at 550 AU (L143/L145): reference files (untrusted downloads, reference only; nothing executed)
+# file | title | author/credit | licence | page | note
+arxiv_2002.11871_Turyshev_SGL_NIAC_PhII.pdf | Direct Multipixel Imaging and Spectroscopy of an Exoplanet with a Solar Gravitational Lens Mission (NIAC Phase II final report, 2020) | Turyshev et al., JPL | arXiv licence (REF ONLY) | https://arxiv.org/abs/2002.11871 | <100 kg smallsats, solar sails, perihelion 0.1-0.25 AU, 15-25 AU/yr, meter-class telescope + coronagraph, focal line beyond ~548 AU
+arxiv_2107.11473_SGL_mission_Friedman.pdf | A Mission to Nature's Telescope for High-Resolution Imaging of an Exoplanet (2021) | Friedman, Turyshev et al. | arXiv licence (REF ONLY) | https://arxiv.org/abs/2107.11473 | >20 AU/yr; tech demo
+# QUEUED (Commons): File:Solar gravitational lense point.jpg (NASA, PD per Commons)

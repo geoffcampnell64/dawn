@@ -8,7 +8,7 @@ import {COOL_GLOW, F_MACHINE, Robot, SOURCE, T, WHITE, hash} from './common';
 import {PA, PB, RIM, ROWS, TOP, at, buildSeats, camera, ring} from './geo';
 
 const NSEG = 240;
-const cam = camera({cx: 960, cy: 590, f: 2350, dist: 590, el: 0.86, yaw: 0, tz: 0});
+const cam = camera({cx: 960, cy: 590, f: 2350, dist: 650, el: 0.86, yaw: 0, tz: 0});
 const L = (() => { const v = [-0.85, 0.28, 0.42]; const n = Math.hypot(...v); return v.map((x) => x / n); })();   // low sun from the far left
 type V3 = [number, number, number];
 type Poly = {p: V3[]; col: [number, number, number]; kind: 'tread' | 'riser' | 'wall' | 'flat'; row?: number; seg?: number; d: number};
@@ -50,6 +50,22 @@ export const Diorama: React.FC = () => {
     const sh = [-L[0] / L[2], -L[1] / L[2]];
     c.save(); c.globalAlpha = 0.45; fillPoly(ring(RIM.a, RIM.b).p.filter((_, i) => i % 6 === 0).map(([x, y]) => [x + sh[0] * RIM.z, y + sh[1] * RIM.z, 0] as V3), '#151210'); c.restore();
 
+    // trees (model foliage balls) around the ring road, sorted far to near
+    const trees: V3[] = [];
+    for (let g = 0; g < 26; g++) {
+      const t = hash(g, 9) * 6.283, rr = 1.0 + hash(g, 8) * 0.12; const gx = Math.cos(t) * (RIM.a + 22) * rr, gy = Math.sin(t) * (RIM.b + 19) * rr;
+      if (Math.abs(gx) > BX - 8 || Math.abs(gy) > BY - 8 || (Math.abs(gx) > RIM.a + 26 && Math.abs(gy) < 95)) continue;
+      const n = 2 + Math.floor(hash(g, 7) * 5);
+      for (let i = 0; i < n; i++) trees.push([gx + (hash(g * 13 + i, 2) - 0.5) * 14, gy + (hash(g * 13 + i, 3) - 0.5) * 10, 1.8 + hash(g * 13 + i, 5) * 1.6]);
+    }
+    trees.sort((a, b) => P(b[0], b[1], 0)[2] - P(a[0], a[1], 0)[2]);
+    const drawTrees = (far: boolean) => { for (const [x, y, r] of trees) { if ((y > 0) !== far) continue;
+      const [sx, sy] = P(x + sh[0] * r, y + sh[1] * r, 0); c.fillStyle = 'rgba(15,12,10,0.45)'; c.beginPath(); c.ellipse(sx, sy, (r * 2350) / P(x, y, 0)[2] * 1.5, (r * 2350) / P(x, y, 0)[2] * 0.8, 0, 0, 7); c.fill();
+      const [u, v, d] = P(x, y, r); const pr = (r * 2350) / d;
+      const gr = c.createRadialGradient(u - pr * 0.4, v - pr * 0.4, pr * 0.1, u, v, pr); gr.addColorStop(0, '#9aa055'); gr.addColorStop(0.6, '#4e5a2c'); gr.addColorStop(1, '#262c16');
+      c.fillStyle = gr; c.beginPath(); c.arc(u, v, pr, 0, 7); c.fill();
+    } };
+    drawTrees(true);
     // build the bowl as polygons
     const polys: Poly[] = [];
     const R = (a: number, b: number) => ring(a, b);
@@ -57,7 +73,7 @@ export const Diorama: React.FC = () => {
     const add = (p: V3[], kind: Poly['kind'], col: number[], row?: number, seg?: number) => {
       const d = p.reduce((s, q) => s + P(...q)[2], 0) / p.length; polys.push({p, kind, col: col as any, row, seg, d});
     };
-    const CON = [190, 172, 150], SEAT = [120, 112, 104];
+    const CON = [196, 178, 154], SEAT = [64, 60, 60];
     let prevZ = 0, prevOuter = R(ROWS[0].a - 0.4, ROWS[0].b - 0.4);
     ROWS.forEach((row, k) => {
       const inn = R(row.a - 0.4, row.b - 0.4), out = R(row.a + 0.4, row.b + 0.4);
@@ -121,21 +137,7 @@ export const Diorama: React.FC = () => {
     c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.035; c.fillStyle = COOL_GLOW;
     for (let i = 0; i < seats.length; i += 3) { const s = seats[i]; const [x, y] = P(s.x, s.y, s.z + 0.4); c.beginPath(); c.arc(x, y, 3.2, 0, 7); c.fill(); }
     c.restore();
-    // trees (model foliage balls) around the ring road, sorted far to near
-    const trees: V3[] = [];
-    for (let g = 0; g < 26; g++) {
-      const t = hash(g, 9) * 6.283, rr = 1.0 + hash(g, 8) * 0.12; const gx = Math.cos(t) * (RIM.a + 22) * rr, gy = Math.sin(t) * (RIM.b + 19) * rr;
-      if (Math.abs(gx) > BX - 8 || Math.abs(gy) > BY - 8 || (Math.abs(gx) > RIM.a + 26 && Math.abs(gy) < 95)) continue;
-      const n = 2 + Math.floor(hash(g, 7) * 5);
-      for (let i = 0; i < n; i++) trees.push([gx + (hash(g * 13 + i, 2) - 0.5) * 14, gy + (hash(g * 13 + i, 3) - 0.5) * 10, 1.8 + hash(g * 13 + i, 5) * 1.6]);
-    }
-    trees.sort((a, b) => P(b[0], b[1], 0)[2] - P(a[0], a[1], 0)[2]);
-    for (const [x, y, r] of trees) {
-      const [sx, sy] = P(x + sh[0] * r, y + sh[1] * r, 0); c.fillStyle = 'rgba(15,12,10,0.45)'; c.beginPath(); c.ellipse(sx, sy, (r * 2350) / P(x, y, 0)[2] * 1.5, (r * 2350) / P(x, y, 0)[2] * 0.8, 0, 0, 7); c.fill();
-      const [u, v, d] = P(x, y, r); const pr = (r * 2350) / d;
-      const gr = c.createRadialGradient(u - pr * 0.4, v - pr * 0.4, pr * 0.1, u, v, pr); gr.addColorStop(0, '#9aa055'); gr.addColorStop(0.6, '#4e5a2c'); gr.addColorStop(1, '#262c16');
-      c.fillStyle = gr; c.beginPath(); c.arc(u, v, pr, 0, 7); c.fill();
-    }
+    drawTrees(false);
 
     // tilt-shift: two blur passes, masked to the top and bottom of frame
     const off = document.createElement('canvas'); off.width = 1920; off.height = 1080; const o = off.getContext('2d')!;
@@ -167,12 +169,12 @@ export const Diorama: React.FC = () => {
     <T x={1298} y={226} t="60,000 seats, all lit" size={32} c={COOL_GLOW} w={300} shadow={sh} />
     <T x={1298} y={268} t="a 60,000-seat stadium (model)" font={F_MACHINE} size={20} c={WHITE} shadow={sh} />
     {/* the two renders on display plinths, same scale as each other */}
-    {plinth(205, 610, 190)}
-    <Robot which="arm" x={190} y={606} pxm={150} />
-    <T x={205} y={632} t="robot arm · 1.42 m reach" font={F_MACHINE} size={20} c={WHITE} anchor="c" shadow={sh} />
-    {plinth(1735, 610, 150)}
-    <Robot which="hum" x={1735} y={606} pxm={150} />
-    <T x={1735} y={632} t="humanoid · 1.73 m" font={F_MACHINE} size={20} c={WHITE} anchor="c" shadow={sh} />
+    {plinth(160, 610, 190)}
+    <Robot which="arm" x={145} y={606} pxm={150} />
+    <T x={160} y={632} t="robot arm · 1.42 m reach" font={F_MACHINE} size={20} c={WHITE} anchor="c" shadow={sh} />
+    {plinth(1775, 610, 150)}
+    <Robot which="hum" x={1775} y={606} pxm={150} />
+    <T x={1775} y={632} t="humanoid · 1.73 m" font={F_MACHINE} size={20} c={WHITE} anchor="c" shadow={sh} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 930, textAlign: 'center', fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 38, color: WHITE, textShadow: sh}}>
       industrial robots at work: more than 5 million <span style={{color: "#7A8498"}}>·</span> <span style={{color: COOL_GLOW}}>about 85 stadiums like this</span>
     </div>

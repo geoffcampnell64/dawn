@@ -151,3 +151,5 @@
 00:02:59 FAIL  90e_P1_hall_v3
 00:02:59 start 98a_P3A_v05
 00:04 note: 90e_P1_hall_v3 rendered OK; only its duration parse failed (trailing comma)
+00:08:52 done  98a_P3A_v05
+00:08:52 start 98b_P4_v04

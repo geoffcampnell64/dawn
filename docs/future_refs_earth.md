@@ -17,12 +17,13 @@ Companion to `docs/future_clips_plan.md` (clip IDs FCxx are the same). **Researc
 
 | Clip | Line · time (Part s) | Strongest real source found | Licence | Replace generation? |
 |---|---|---|---|---|
-| FC07 experimental reactor | L101 · 255.1–262.5 | ITER construction photos on Commons (Flickr, US ITER / ORNL uploads) | to confirm per file (see §6) | **Yes, if CC BY confirmed** (else ask ITER) |
-| FC06 plasma | L101 · 238.7–241.5 | JET ICRF discharge (Commons, CC BY 3.0, queued); W7-X interior (EurekAlert, CC BY, IPP / Jan Hosan) | ON-SCREEN OK | **Yes** |
-| FC15 rail | L115 · 199.9–203.6 | Commons "Track-Laying machine CPG500.jpg" | to confirm | **Yes** (today's machine, labelled) |
+| FC07 experimental reactor | L101 · 255.1–262.5 | ITER construction photos on Commons by Oak Ridge National Laboratory (US ITER): tokamak & plant systems 2016, construction 2018, aerial 2017 | **CC BY 2.0 (confirmed)** | **Yes: real ITER on screen, no clearance needed** (credit ORNL / US ITER) |
+| FC06 plasma | L101 · 238.7–241.5 | JET ICRF discharge (Commons, **CC BY 3.0 confirmed**); W7-X torus hall and vessel segment (Commons, **CC BY-SA 3.0/4.0 confirmed**) | ON-SCREEN OK | **Yes** |
+| FC15 rail | L115 · 199.9–203.6 | Commons "Track-Laying machine CPG500.jpg" (Dwifa Bagaskoro S A) | **CC BY-SA 4.0 confirmed** | **Yes** (today's machine, labelled) |
 | FC19/FC20 cultivated meat | L117 · 235.9–240.6 | GFI Cultivated Meat Image Library (CC BY 4.0, company-contributed) | ON-SCREEN OK per image | Partly: a real "today" product or vessel shot; the scaled hall still needs generation |
 | FC33 DAC | L131 · 167.5–171.7 | Climeworks Mammoth / 1PointFive Stratos press images | ASK | Optional; current still is acceptable |
-| FC16 shipyard | L115 · 203.6–208.3 | Commons Ulsan / dry-dock aerials (search pending) | per file | Maybe (real yard, "today") |
+| FC32 SAI lofter (new) | L129 · 108.8–116.9 (P6) | NASA ER-2 PD photos (saved) + Smith & Wagner 2018 SAIL figure (CC BY) | ON-SCREEN OK | No: Geoff wants a generated future lofter; the real ER-2 and the CC BY SAIL drawing are refs (or a 1.5 s "today" insert) |
+| FC16 shipyard | L115 · 203.6–208.3 | Commons "Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg" (Wvdp) | **CC0 confirmed** | Maybe: real Ulsan yard as "today", then the generated dock if Geoff wants the nuclear ship |
 | FC11 MOE, FC12 cement, FC18 PF plant, FC08 fusion plant, FC09 SEZ, FC14 coast | — | Only press images (Boston Metal, Sublime, Liberation, STEP/AL_A, Tanger Med) | ASK / REF ONLY | **No**: these are "in this version" scale-ups; generate |
 
 Cost if every Earth still below is generated once (expected) and at the caps (worst): see §15.
@@ -129,7 +130,7 @@ L117 "tanks like the ones that brew beer are producing real dairy proteins, egg 
 ### 3.2 Renders / photos
 | Item | URL | Licence | Use |
 |---|---|---|---|
-| Commons "Dugges - Fermentation tanks.jpg" (brewery tanks, beat 2) | Commons (queued in the plan) | CC0 | ON-SCREEN OK |
+| Commons "Dugges - Fermentation tanks.jpg" (Ojan, 3648×2736) | Commons | **CC0 (confirmed)** | ON-SCREEN OK (beat 2, "tanks like the ones that brew beer") |
 | Liberation Labs site and rendering images | pharmaceutical-technology.com project page | press (credit Liberation Labs) | ASK / REF ONLY |
 | Onego Bio Bioalbumen powder photo | TechCrunch 2024 | press | REF ONLY (what the powder looks like: fine off-white) |
 | Commons industrial fermenters / spray dryer tower | search pending → folder | per file | content ref |
@@ -253,11 +254,11 @@ L101: FC06 "holding a plasma many times hotter than the Sun's core" (≈238.7–
 ### 6.2 Renders / photos
 | Item | URL | Licence | Use |
 |---|---|---|---|
-| Commons: "ITER Tokamak and Plant Systems (2016)", "ITER construction in 2018", "ITER central building construction", "Iter aerial 2017 Halfway to first plasma" (all Flickr imports) | Commons file pages | **to confirm per file** (Flickr imports are usually CC BY 2.0; see `SOURCES.txt`) | If CC BY: **ON-SCREEN OK** for FC07 (honest "under assembly" picture). |
+| Commons: "ITER Tokamak and Plant Systems (2016)" (3000×1468, cutaway illustration), "ITER construction in 2018" (3000×1931), "ITER central building construction" (1024×679), "Iter aerial 2017 Halfway to first plasma" (1875×1242); all by Oak Ridge National Laboratory (US ITER) via Flickr | Commons file pages (see `SOURCES.txt`) | **CC BY 2.0 (confirmed)** | **ON-SCREEN OK** for FC07: the honest "under construction" ITER, plus a CC BY cutaway of the whole machine. Note these date from 2016–18 (pre-sector-module); caption with the year. |
 | ITER image galleries | https://iter.org/iter-image-galleries/construction | ITER terms: free for "educational and informational use", other use needs clearance from the Communication Office (one gallery page also shows CC BY-NC-ND 3.0) | **ASK** (monetised YouTube) |
 | W7-X interior (Jan Hosan / IPP) on EurekAlert | https://www.eurekalert.org/multimedia/570339 (and /1127847, /1075475) | listed **CC BY** on at least one item (check each) | ON-SCREEN OK for FC06 |
-| Commons W7-X: "Experimental hall of the Wendelstein 7-X stellarator at IPP Greifswald 01–08", "Wendelstein7-X Torushall-2011", "A segment of the Wendelstein 7-X vacuum vessel", "W7-X torus-hall 2020-01 3" | Commons | to confirm (see `SOURCES.txt`) | ON-SCREEN OK if CC |
-| JET ICRF discharge (EFDA-JET) | Commons (queued in plan) | CC BY 3.0 | ON-SCREEN OK for FC06 |
+| Commons W7-X: "Experimental hall … IPP Greifswald 01/03" and "A segment of the Wendelstein 7-X vacuum vessel" (Siarhei Besarab, **CC BY-SA 4.0**), "Wendelstein7-X Torushall-2011" (IPP / Tino Schulz, **CC BY-SA 3.0**), "W7-X torus-hall 2020-01 3" (I2ho7p, **CC BY-SA 4.0**), "Wendelstein 7-X.jpg" (SimonWaldherr, **CC BY 4.0**) | Commons | confirmed | **ON-SCREEN OK** (share-alike applies to the image itself; credit in the end card) |
+| "Joint European Torus ICRF discharge and magnetic flux.jpg" (Litaudon et al., EUROfusion/JET) | Commons | **CC BY 3.0 (confirmed)** | ON-SCREEN OK for FC06 (real plasma light, no generation) |
 | SPARC overview figures | DOI above | CC BY 4.0 | ON-SCREEN OK (diagram) |
 | CFS, Helion, STEP/AL_A, ITER press photos | as above | press | ASK / REF ONLY |
 | `refs/real/st40_tokamak_energy_REFONLY.jpg` | existing | © Tokamak Energy | REF ONLY |
@@ -270,7 +271,7 @@ L101: FC06 "holding a plasma many times hotter than the Sun's core" (≈238.7–
 5. Crops **G7** (pylons in mist) and **DC2** (campus under construction, aerial): FC08.
 
 ### 6.4 Generation breakdown
-**FC06, FC07: real first** (no generation) — JET or W7-X interior for FC06; ITER Commons photo (if CC) or ITER/CFS clearance for FC07. Caption suggestion for FC07: "ITER (France), under assembly · SPARC (US) is designed for 11× gain". The FC06 generated fallback in the plan stays as written (refs TCR9 + the JET photo), cost $0.03 + $0.15 if ever needed.
+**FC06, FC07: real first** (no generation) — JET or W7-X interior for FC06; ITER Commons photos by ORNL/US ITER (**CC BY 2.0, confirmed**: "ITER construction in 2018" for the site, "ITER Tokamak and Plant Systems (2016)" cutaway for the machine) for FC07, so no clearance is needed; ITER/CFS emails only if Geoff wants the newer 2025–26 sector-module photos. Caption suggestion for FC07: "ITER (France), under assembly · SPARC (US) is designed for 11× gain". The FC06 generated fallback in the plan stays as written (refs TCR9 + the JET photo), cost $0.03 + $0.15 if ever needed.
 
 **FC08 reality brief:** (1) First fusion power plants under construction: STEP at West Burton (UK, ops early 2040s), CFS ARC in Chesterfield County VA (400 MW, early 2030s), Helion Orion at Malaga WA. (2) A reinforced-concrete reactor building (bioshield) in formwork, steel frame of the turbine hall, luffing tower cranes, laydown yards, the old coal site's 400 kV substation and pylons. (3) Crews in hi-vis too small to see. (4) No cooling towers, no domes. (5) Refs: AL_A STEP renders (reference; read them first), UKFE strategy images, crops G7, DC2.
 
@@ -293,7 +294,7 @@ L105–107 "special economic zones, usually at deepwater ports… What those zon
 | Jebel Ali Free Zone / Duqm SEZ | — | (no fetch) | Zones directly beside the port: justifies quay + factory grid in one frame. |
 
 ### 7.2 Photos
-Commons "PortofTangerMed1.jpg" (queued in the plan), Commons Yangshan / Tanger Med aerials (search pending). Tanger Med and Tesla press aerials: REF ONLY.
+Commons "PortofTangerMed1.jpg" (Adam Cli, 5472×2730, **CC BY-SA 4.0 confirmed**): ON-SCREEN OK for "special economic zones, usually at deepwater ports" and a content ref for the generated zone. Tanger Med and Tesla press aerials: REF ONLY.
 
 ### 7.3 Inspo frames
 1. Crop **DC2** (campus of identical halls under construction, aerial) — the "factories building factories" image.
@@ -326,8 +327,8 @@ L115 "Robots lay high-speed rail at thousands of kilometres a year" (199.86–�
 ### 8.2 Photos
 | Item | Licence | Use |
 |---|---|---|
-| Commons "Track-Laying machine CPG500.jpg" | to confirm (see `SOURCES.txt`) | ON-SCREEN OK if CC → **real shot, no generation** |
-| Commons "Gleisbauarbeiten Stuttgart21.jpg" | to confirm | alternative / ref |
+| Commons "Track-Laying machine CPG500.jpg" (Dwifa Bagaskoro S A, 4112×3083) | **CC BY-SA 4.0 (confirmed)** | **ON-SCREEN OK → real shot, no generation** |
+| Commons "Gleisbauarbeiten Stuttgart21.jpg" (SPORTHEFT.DE / Marco Cinquemani, portrait 6144×8160) | **CC BY 4.0 (confirmed)** | alternative (portrait; crop) / ref |
 | CRRC datasheet photos | press | REF ONLY |
 
 ### 8.3 Inspo frames
@@ -358,7 +359,7 @@ L115 "robotic shipyards turn out cargo ships powered by small nuclear reactors" 
 **Visual consequence.** A nuclear cargo ship looks like a normal container ship (the reactor is inside the hull, there is no funnel smoke; the deckhouse may lack a big exhaust stack). "Robotic" in a real yard = gantry welding robots in block shops and automated panel lines, not humanoids on the hull.
 
 ### 9.2 Photos
-Commons searches "Hyundai Heavy Industries Ulsan shipyard", "shipyard dry dock aerial", "Goliath crane shipyard" (pending → `SOURCES.txt`). US Navy PD Ford-class build photos exist but show a warship (wrong for "cargo").
+Commons "Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg" (Wvdp, 4032×2268, **CC0 confirmed**): a real Ulsan yard view, **ON-SCREEN OK**. Further dry-dock searches: see `SOURCES.txt`. US Navy PD Ford-class build photos exist but show a warship (wrong for "cargo").
 
 ### 9.3 Inspo frames
 1. **Edward Burtynsky, "Shipyard #11, Qili Port, Zhejiang Province, China" (2005)** — hulls in rows to the horizon, flat light, immense scale: https://www.edwardburtynsky.com/projects/photographs/china (REF ONLY).
@@ -393,7 +394,7 @@ L113 "By the mid-2030s, AI-designed membranes and cheap solar power bring that d
 | Sundrop Farms, Port Augusta | — | (plan) | Greenhouses watered by desalinated seawater, solar-thermal tower. |
 
 ### 11.2 Photos / inspo
-Commons "The sea of greenhouses, Almería.jpg" (queued), Commons desal searches (pending). Crops **DC3**, **S1/S3** (solar field aerials), **C5** (warm light).
+Commons "The sea of greenhouses, Almería.jpg" (Copernicus Sentinel-2 / EU, **attribution licence, confirmed**; ON-SCREEN OK), Commons desal searches (pending). Crops **DC3**, **S1/S3** (solar field aerials), **C5** (warm light).
 
 ### 11.3 Generation breakdown
 Reality brief and prompt as in the plan (FC14), with one added fact: `on the shore a large reverse-osmosis desalination plant of long low white halls and rows of round pre-treatment filter tanks with a straight intake jetty into the sea` (Taweelah/Sorek layout). Refs **DC3** + **S3**. Negative cues: a resort town; random lakes; greenhouses drawn as solar panels; brine as coloured water. **Cost $0.03.**
@@ -418,6 +419,60 @@ Climeworks and 1PointFive media images: ASK / REF ONLY. Commons "Orca direct air
 **Prompt (exact):** `a direct air capture plant in the flat West Texas scrubland: several very long straight walls of air contactors, each a low grey structure about ten metres high with a continuous row of large circular fans along its top, the walls set in parallel lines running toward the horizon, a compact process plant with tall cylindrical reactors and pipe racks behind them, dirt service roads, low dry scrub, wide low angle at golden hour,` + Look E modifier (no people) + SPINE. Refs: **S1** + **DC4**. Motion: 2.5D; optional `the fans turn slowly, nothing else moves, very slow lateral drift` ($0.15).
 - **Negative cues:** smoking chimneys; fans the size of wind turbines; desert dunes; walls that curve. Fan count per wall must be regular.
 - **Cost:** $0.03 (optional video $0.15).
+
+---
+
+## 12b. FC32 ★ Stratospheric aerosol injection: a generated future lofter aircraft (added scope, Geoff)
+L129, P6-013 (replaces the real ER-2 clip). Narration (VO v6, Part 6 seconds): "The[108.78] hardest decision is whether to cool the planet directly.[111.38] Stratospheric[112.38] aerosol injection releases fine particles high in the atmosphere[115.98] to reflect[116.94] a small fraction of sunlight back into space.[119.26]" The lofter carries 108.8 → ~116.9 (the Limb still keeps "reflect…"). A second chance at "In[126.22] this version it's used at full scale,[127.90] enough to stop the rise in temperature while emissions come down.[131.62]" is currently the Termination code panel (from 126.18), so only if Geoff wants the fleet there. Folder: `refs/future/fc32_sai_lofter/`
+
+### 12b.1 White papers and design studies
+| Title | Org · year | URL | Visual / operational facts |
+|---|---|---|---|
+| Smith & Wagner, "Stratospheric aerosol injection tactics and costs in the first 15 years of deployment" | Environ. Res. Lett. 13 124001 (open access, **CC BY 3.0**) · 2018 | https://doi.org/10.1088/1748-9326/aae98d · PDF: https://salatainstitute.harvard.edu/wp-content/uploads/2024/06/Smith_2018_Environ._Res._Lett._13_124001.pdf | Release altitude **~20 km**. **No existing aircraft**, even heavily modified, can do it → a purpose-built **SAI Lofter (SAIL)**. Harvard SEAS summary: SAIL "looks similar to a narrow-body passenger aircraft but with a **stubby, narrow fuselage**", **double the wing area** to hold 20 km, and **four engines instead of two**. ~**4,000 sorties in year 1, rising by ~4,000 a year** (a regional-airline-sized operation); ~$1,500/t, ~$2.25 B/yr average. Figures are CC BY → a SAIL drawing could appear on screen with credit. |
+| SEAS news: "Calculating solar geoengineering's technical costs" | Harvard SEAS · Nov 2018 | https://seas.harvard.edu/news/2018/11/calculating-solar-geoengineerings-technical-costs | Plain-language SAIL description (above). |
+| Bingaman, Rice, Smith, Vogel, "A Stratospheric Aerosol Injection Lofter Aircraft Concept: Brimstone Angel" (SAIL-01) | AIAA SciTech 2020-0618 · 2020 | https://doi.org/10.2514/6.2020-0618 · HKS page: https://www.hks.harvard.edu/centers/mrcbg/programs/growthpolicy/stratospheric-aerosol-injection-lofter-aircraft-concept | Conceptual design with aerodynamics, propulsion, structure, subsystems, programme plan and cost: **up to 15 t of sulfate or calcite aerosol per sortie at ~20 km (65,000 ft)**. The paper's three-view drawings are the content ref to fetch (AIAA copyright: REF ONLY). |
+| Smith, Bhattarai, Bingaman, Mace, Rice, "Review of possible very high-altitude platforms for stratospheric aerosol injection" | HKS / Environ. Res. Commun. · 2022 | https://www.hks.harvard.edu/centers/mrcbg/programs/growthpolicy/review-possible-very-high-altitude-platforms-stratospheric | Five concepts for 25 km all multiply cost and risk vs 20 km → keep the film's aircraft at **~20 km**, a conventional-looking airframe. |
+| Bingaman et al., SAIR-01 research aircraft + SARA-01 airship | AIAA SciTech 2021 · HKS | https://www.hks.harvard.edu/centers/mrcbg/programs/growthpolicy/stratospheric-aerosol-research-experiments-and-aircraft-solar | Smaller research aircraft and a super-pressure airship: a possible "monitoring" companion (script: "every release is monitored"). |
+| Janssens, de Vries, Hulshoff, "A specialised delivery system for stratospheric sulphate aerosols: design and operation" | Climatic Change 162 · 2020 (TU Delft; likely open access) | https://doi.org/10.1007/s10584-020-02740-3 · https://repository.tudelft.nl/record/uuid:4b1516b7-184a-4854-95fe-12bf052d4402 | **Uncrewed**, **large slender strut-braced wing**, **four custom turbofans**; carries hot H₂SO₄ and evaporates it into **one outboard engine plume** during injection. The strongest "future-looking yet real" silhouette. Check the article licence before any on-screen use. |
+| McClellan, Keith, Apt, "Cost analysis of stratospheric albedo modification delivery systems" (from the 2010–11 Aurora Flight Sciences study) | Environ. Res. Lett. 7 034019 (open access) · 2012 | https://doi.org/10.1088/1748-9326/7/3/034019 | Compared existing, modified and **new aircraft** (plus airships, rockets, guns and hoses); a new specialised aircraft came out cheapest; ~100 aircraft ≈ a small regional airline. |
+| NASA ER-2 / WB-57 (today's 20 km aircraft) | NASA Armstrong / JSC | https://images.nasa.gov | Real look of the stratosphere at 20 km: sky deep blue to blue-black overhead, cloud deck far below, faint horizon curvature; ER-2 pilots in full pressure suits (why the future lofter is uncrewed). |
+
+### 12b.2 Neal Stephenson, *Termination Shock* (William Morrow, 2021): the fiction reference
+- **Delivery avenue in the book:** Texas oil billionaire T.R. Schmidt builds the world's biggest gun, **underground in the West Texas desert**, named **"Pina2"** (a nod to Pinatubo). It fires projectiles straight up **every 7–8 minutes** (reviews differ); **once aloft each projectile lights an engine that burns molten sulfur**, so its exhaust is the SO₂ that makes the sulfate veil; when the sulfur is spent the projectile **glides back to be reused**. Sources: Wikipedia https://en.wikipedia.org/wiki/Termination_Shock_(novel) · Chicago Review of Books https://chireviewofbooks.com/2021/11/17/termination-shock/ · complete-review https://www.complete-review.com/reviews/stephenn/termination.htm · The Bulwark https://www.thebulwark.com/p/climate-complexity-and-a-really-big-gun
+- **Other delivery methods in the book:** none found in the reviews checked (the plot's other threads are political: who may switch it off). Not verified against the text.
+- **Published art:** US trade jacket shows **ocean waves** (no gun); the Subterranean Press limited edition has **dust jacket and interior illustrations by Patrick Arrasmith** (https://subterraneanpress.com/stephenson-ts/); German Goldmann edition cover by agency UNO. **No official or fan concept art of the gun was found.** All **REF ONLY** (all rights reserved).
+- **Real-science footing for a gun:** McClellan et al. 2012 costed guns and rockets too and found aircraft far cheaper; the film's script says "releases fine particles", and the Pact framing argues for an accountable fleet, so the **aircraft is the honest choice**. The book is useful for one idea only: the delivery vehicle **is reusable and returns to base** (true of the lofter too).
+
+### 12b.3 Renders / photos saved
+| File | Source | Licence | Use |
+|---|---|---|---|
+| `nasa_ED08-0053-07.jpg` | NASA ER-2 in flight over snow-covered mountains (Armstrong, ED08-0053-07) | **PD (NASA)** | content ref: true high-altitude light, wing planform at altitude |
+| `nasa_AFRC2026-0012-420.jpg` | NASA ER-2 at night, one hard light (AFRC2026-0012-420) | **PD (NASA)** | look ref (single hard source, black) |
+| Smith & Wagner 2018 SAIL figure | ERL (PDF host blocked here) | CC BY 3.0 | ON-SCREEN OK (diagram insert, credited) |
+| Bingaman 2020 SAIL-01 three-view | AIAA | © AIAA | REF ONLY |
+| Janssens 2020 strut-braced UAV renders | Climatic Change | check licence | REF ONLY until checked |
+
+### 12b.4 Inspo frames
+1. NASA ER-2 over the Sierra (`nasa_ED08-0053-07.jpg`, PD): the altitude look.
+2. Crop **SAS1** (limb, thin blue atmosphere): the top-of-frame gradient.
+3. Crop **G7** (layered mist, cool steel) for the cloud sea below.
+4. NASA ER-2 night ramp (`nasa_AFRC2026-0012-420.jpg`, PD): hard single light, for an optional "fleet at dawn on the apron" still.
+
+### 12b.5 Generation breakdown (not executed)
+**Reality brief (5 lines)**
+1. SAI by purpose-built high-altitude lofters releasing aerosol at ~20 km, flown from low-latitude bases: Smith & Wagner 2018 (SAIL), Bingaman et al. 2020 (SAIL-01, 15 t per sortie), Janssens et al. 2020 (uncrewed strut-braced design). Today's nearest real aircraft: NASA ER-2 and WB-57.
+2. Airframe: short narrow fuselage carrying a payload tank, very long slender high-aspect-ratio wings (about double the wing area of an airliner of that size; strut-braced in the Delft design), four turbofans; release through a nozzle at the engine exhaust/trailing edge; the plume is **near-invisible** (fine particles, very dry air: no contrail stripe).
+3. Uncrewed (the Delft design) or a two-pilot crew in pressure suits; nobody visible in the shot. On the ground: refuelling and payload loading on an apron with exclusion zones (only for the optional base still).
+4. Only the aircraft, the cloud deck far below, the sky gradient and the sun. No other aircraft close by, no visible spray, no "chemtrail" stripes.
+5. Refs: NASA ER-2 PD photos (saved), Smith & Wagner 2018 figure (CC BY), Bingaman 2020 three-view (reference), crops SAS1, G7.
+
+**Still prompt (exact)**
+`a purpose-built stratospheric aerosol lofter aircraft flying level at twenty kilometres altitude: a short narrow white fuselage, very long slender high-aspect-ratio wings braced by thin struts, four turbofan engines under the wings, no windows along the fuselage, no markings, seen from slightly above and to the side, far below a flat sea of white cloud and the faint curve of the horizon, the sky a deep indigo blue darkening to near black at the top of the frame, the sun low and hard from the left catching the leading edges, no contrail, no visible spray or smoke, wide, steel blue and graphite palette, hard raking sunlight, crisp atmosphere, engineered hardware, sense of immense scale,` + SPINE
+- Style refs: **SAS1** (limb, gradient) + **G7** (cloud layers, cool). Content ref: `refs/future/fc32_sai_lofter/nasa_ED08-0053-07.jpg` (PD; altitude light and wing proportion).
+- **Motion** (generated video only if Geoff wants the aircraft to really move; else 2.5D with the cloud sea as a separate drifting layer): `the aircraft flies steadily from left to right at constant speed, the cloud sea far below drifts slowly in the opposite direction, the camera tracks alongside at the same speed, steady, no camera shake, no contrail, no smoke, no lens flare, subtle natural motion only`
+- **Optional FC32b** (fleet, "used at full scale", 126.2–131.6, Geoff's call): `a row of six identical stratospheric lofter aircraft parked nose-in on a long concrete apron at a tropical airbase at first light, very long slender strut-braced wings nearly touching tip to tip, four engines each, a white payload tanker truck beside the nearest aircraft inside a painted exclusion zone, flat coastal plain and sea beyond, no people,` + Look E modifier (no people) + SPINE. Refs **I6** + `nasa_AFRC2026-0012-420.jpg`.
+- **Negative cues / what generators get wrong:** "chemtrail" stripes or spraying booms (conspiracy imagery: never); fighter or bomber shapes; a passenger airliner with windows and livery; the B-52 or U-2 copied exactly; wings that change span left vs right; engine count drifting (must be four); strut attachment points floating; a black space sky with stars (wrong at 20 km: still blue-black, no stars in daylight); Earth curvature exaggerated as if from orbit; a giant gun or rocket (fiction).
+- **Cost:** still $0.03 (cap $0.10); optional video $0.15 (cap $0.25); optional FC32b +$0.03.
 
 ---
 
@@ -450,7 +505,8 @@ See each `refs/future/<clip>/SOURCES.txt`. Files saved this session:
 | FC16 shipyard | $0.03 | – | $0.03 | $0.10 |
 | FC14 coast | $0.03 | – | $0.03 | $0.10 |
 | FC33 DAC (optional) | $0.03 | opt $0.15 | $0.03–0.18 | $0.10 + $0.25 |
-| **Total Earth set** | **$0.36** | **$0.30 core (FC20, FC11) + up to $0.75 optional** | **≈ $0.66 – $1.41** | **≈ $2.80** |
+| FC32 SAI lofter (+ FC32b fleet) | $0.03 (+$0.03) | opt $0.15 | $0.03–0.21 | $0.20 + $0.25 |
+| **Total Earth set** | **$0.39–0.42** | **$0.30 core (FC20, FC11) + up to $0.90 optional** | **≈ $0.70 – $1.60** | **≈ $3.25** |
 Run in batches of ≤ 5 after Geoff's OK on each reality brief; log every call in `ledger/generations.csv`.
 
 ## 16. Blocked hosts (to allow if Geoff wants the press images fetched)
