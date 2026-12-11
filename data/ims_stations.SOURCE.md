@@ -1,0 +1,1 @@
+# data/ims_stations.csv source: CTBTO 'Monitoring facilities by type and location' map PDF (ctbto.org/sites/default/files/2022-08/ims_map.pdf, as of Aug 2021); 317 facility coordinates parsed (1 dp). Country column blank.
