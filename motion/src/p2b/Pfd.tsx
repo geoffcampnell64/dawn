@@ -19,7 +19,7 @@ const PFD: [number, number][] = [[1982, 1000], [1983, 386.15], [1984, 331.29], [
   [2015, 2072], [2016, 1022], [2017, 1100], [2018, 1600], [2019, 1606], [2020, 992], [2021, 1114], [2022, 3284], [2023, 1312], [2024, 1702], [2025, 1000], [2026, 1200]];
 const RELIEF: Record<number, string> = {2022: 'incl. $662 one-off energy relief', 2026: 'incl. $200 energy relief'};
 const REBATE_2008 = 1200;                                   // Alaska Resource Rebate, paid on top of the 2008 dividend
-const P = {l: 230, r: 1680, t: 300, b: 800}, YMAX = 3500;   // year labels end above y 880
+const P = {l: 230, r: 1590, t: 300, b: 800}, YMAX = 3500;   // year labels end above y 880
 // APFC: audited total fund balance $91.9 bn at 30 Jun 2026 (APFC press release, 2 Sep 2026). World labour income 2024 (estimate):
 // ILOSTAT labour income share of GDP, World, 2024 = 52.5% (SDG_1041_NOC_RT_A) x World Bank world GDP 2024 ≈ $111.3 tn = ≈ $58.4 tn.
 const APF = 91.9e9, LABOUR = 0.525 * 111.3e12, NSQ = Math.round(LABOUR / APF);    // 636 squares
@@ -57,8 +57,8 @@ export const Pfd: React.FC = () => {
       <Lab x={x(hi) - 22} y={y(PFD[hi][1]) + 14} t={RELIEF[2022]} size={18} mono c={MIST} right o={a(cBooms + 0.3)} />
       <Lab x={x(lo) + 22} y={y(PFD[lo][1]) - 50} t={`${PFD[lo][0]}: $${Math.round(PFD[lo][1])}`} size={24} c={WHITE} o={a(cBusts)} />
       <Lab x={x(i08) - 14} y={y(PFD[i08][1] + REBATE_2008) - 14} t="2008: + $1,200 one-off rebate" size={18} mono c={MIST} right o={a(cBooms + 0.2)} />
-      <Lab x={P.r + 12} y={y(1200) - 14} t="2026: $1,200" size={18} mono c={WHITE} o={a(cBooms + 0.3)} />
-      <Lab x={P.r + 12} y={y(1200) + 10} t={RELIEF[2026]} size={16} mono c={MIST} o={a(cBooms + 0.3)} />
+      <Lab x={P.r + 14} y={y(1200) - 14} t="2026: $1,200" size={18} mono c={WHITE} o={a(cBooms + 0.3)} />
+      <Lab x={P.r + 14} y={y(1200) + 10} t={RELIEF[2026]} size={16} mono c={MIST} o={a(cBooms + 0.3)} />
       <Lab x={P.l + 20} y={P.t - 70} t="paid to every resident, every year since 1982" size={30} o={a(AT + 0.3, 0.5)} />
       <Head t="Alaska's dividend" sub="US dollars per person, nominal · linear axis" />
       <Caption t="Alaska Permanent Fund Dividend, pfd.alaska.gov (payment per resident, 1982-2026). One-off energy payments marked." />

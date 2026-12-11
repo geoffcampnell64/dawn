@@ -20,8 +20,8 @@ const coin = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a:
   ctx.globalAlpha = a; ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
   ctx.strokeStyle = GOLD_D; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(x, y, r * 0.62, 0, 6.283); ctx.stroke(); };
 const note = (ctx: CanvasRenderingContext2D, x: number, y: number, a: number, tilt: number) => {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.globalAlpha = a; ctx.fillStyle = NOTE; ctx.fillRect(-12, -7, 24, 14);
-  ctx.strokeStyle = NOTE_D; ctx.lineWidth = 1.2; ctx.strokeRect(-9.5, -4.5, 19, 9); ctx.beginPath(); ctx.arc(0, 0, 3, 0, 6.283); ctx.stroke(); ctx.restore(); };
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.globalAlpha = a; ctx.fillStyle = NOTE; ctx.fillRect(-15, -8.5, 30, 17);
+  ctx.strokeStyle = NOTE_D; ctx.lineWidth = 1.3; ctx.strokeRect(-12, -5.5, 24, 11); ctx.beginPath(); ctx.arc(0, 0, 3.6, 0, 6.283); ctx.stroke(); ctx.restore(); };
 
 export const Dividend: React.FC = () => {
   const t = useT(AT);
@@ -49,7 +49,7 @@ export const Dividend: React.FC = () => {
       // the levy: money (coins and notes) paid out of the computing / model use into the fund
       for (let q = 0; q < 7; q++) { const ph = (t * 0.55 + hash(q, k)) % 1, x0 = b.x + b.w + 14, y0 = b.y + b.h / 2, x1 = FUND.x - 14, y1 = FUND.y + FUND.h / 2;
         const x = x0 + (x1 - x0) * ph, y = y0 + (y1 - y0) * ph + 10 * Math.sin(ph * 3.14) * (k ? 1 : -1), a = levOn[k] * Math.min(1, Math.sin(ph * Math.PI) * 3);
-        if (q % 3 === 2) note(ctx, x, y, a, 0.25 * Math.sin(t * 2 + q)); else coin(ctx, x, y, 7, a); }
+        if (q % 3 === 2) note(ctx, x, y, a, 0.25 * Math.sin(t * 2 + q)); else coin(ctx, x, y, 9, a); }
       ctx.globalAlpha = 1;
     });
     // the fund
@@ -64,7 +64,7 @@ export const Dividend: React.FC = () => {
     }
     // payments out of the fund
     if (payOn > 0) for (let q = 0; q < 10; q++) { const ph = (t * 0.5 + hash(q, 9)) % 1, x0 = FUND.x + FUND.w + 14, y0 = FUND.y + FUND.h / 2, x1 = CIT.x - 24, y1 = CIT.y + 20 + hash(q, 4) * (CIT.h - 40);
-      const x = x0 + (x1 - x0) * ph, y = y0 + (y1 - y0) * ph, a = payOn * Math.min(1, Math.sin(ph * 3.14) * 2), sz = 6 + 2.5 * step;
+      const x = x0 + (x1 - x0) * ph, y = y0 + (y1 - y0) * ph, a = payOn * Math.min(1, Math.sin(ph * 3.14) * 2), sz = 8 + 3 * step;
       if (q % 2) note(ctx, x, y, a, -0.2 + 0.15 * Math.sin(t * 2 + q)); else coin(ctx, x, y, sz, a); }
     ctx.globalAlpha = 1;
     // the stair
@@ -96,8 +96,8 @@ export const Dividend: React.FC = () => {
     <Lab x={SRC[1].x} y={SRC[1].y - 40} t="levy on AI model use" size={26} o={levOn[1]} />
     <Lab x={CH.l - 20} y={CH.b - (CH.b - CH.t) / 5 - 20} t="payment per person" size={20} mono c={MIST} right o={chartOn} />
     <Lab x={CH.r + 40} y={CH.b - 34} t="as work changes →" size={20} mono c={MIST} right o={chartOn} />
-    <Lab x={tx(c.wage) + 20} y={CH.b - (CH.b - CH.t) * 0.4 - 4} t="stronger wage supports" size={26} o={a(c.wage)} />
-    <Lab x={CH.r - 10} y={CH.t - 66} t="full dividend" size={30} right o={a(c.full)} />
+    <Lab x={tx(c.wage) + 20} y={CH.b - (CH.b - CH.t) * 0.4 - 44} t="stronger wage supports" size={26} o={a(c.wage)} />
+    <Lab x={CH.r - 10} y={CH.t - 30} t="full dividend" size={30} right o={a(c.full)} />
     <Lab x={CH.l + 20} y={CH.t - 66} t="measured by an independent statistical agency: each crossing triggers a step" size={22} mono c={WHITE} o={agency} />
     <Lab x={CH.l + 20} y={CH.t - 36} t="no vote needed at the worst moment" size={22} mono c={MIST} o={a(c.fight - 0.6)} />
     <Caption t="Proposal, illustrative: no amounts or dates are implied" o={a(AT, 0.3)} />

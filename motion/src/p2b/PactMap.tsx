@@ -102,7 +102,7 @@ export const PactMap: React.FC = () => {
   const STREAMS = useMemo(() => others.map((p, i) => bow(i % 2 ? CN_C : US_C, p, 0.12)), [others]);
   // the climate panel sits over the Arctic (screen space, centre of the frame); each hub's green slice flows into its intake
   const PNL = {x: 720, y: 290, w: 480, h: 290};
-  const intake: V = [PNL.x + PNL.w / 2, PNL.y + PNL.h + 2];
+  const intake: V = [PNL.x + 10, PNL.y + PNL.h + 2];            // the panel takes the green stream in at its lower left
   const packets = (q: [V, V, V], n: number, speed: number, seed: number, draw: (x: number, y: number, o: number, k: number) => React.ReactNode, op: number) => op <= 0.01 ? null :
     Array.from({length: n}, (_, k) => { const ph = (t * speed + hash(k, seed)) % 1, [x, y] = qAt(q, ph); return draw(x, y, op * Math.min(1, Math.sin(ph * Math.PI) * 3), k); });
   // everything drawn in map space inside one transformed group; glyphs are counter-rotated so they stay upright
@@ -186,21 +186,21 @@ const ClimatePanel: React.FC<{x: number; y: number; w: number; h: number; o: num
     <svg width={w} height={h} style={{position: 'absolute', inset: 0}}>
       {/* the intake: green compute rising from below into a header bar that splits three ways */}
       {[0, 1, 2].map((i) => { const yy = top + 14 + i * RH + RH / 2, k = row(i); return <g key={i} opacity={k}>
-        <line x1={w / 2} y1={h} x2={w / 2} y2={yy} stroke={GREEN} strokeWidth={1} opacity={0.35} />
-        {Array.from({length: 3}, (_, q) => { const ph = (t * 0.9 + q / 3 + i * 0.2) % 1; return <rect key={q} x={w / 2 + (150 - w / 2) * ph - 3} y={yy - 3} width={6} height={6} fill={GREEN} opacity={Math.sin(ph * Math.PI)} />; })}
+        <polyline points={`10,${h} 10,${yy} 16,${yy}`} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.45} />
+        {Array.from({length: 3}, (_, q) => { const ph = (t * 0.9 + q / 3 + i * 0.2) % 1, py = h + (yy - h) * ph; return <rect key={q} x={7} y={py - 3} width={6} height={6} fill={GREEN} opacity={Math.sin(ph * Math.PI)} />; })}
       </g>; })}
       {/* climate models: a small field of grid cells that keeps recomputing */}
-      <g opacity={row(0)} transform={`translate(20 ${top + 14})`}>
+      <g opacity={row(0)} transform={`translate(26 ${top + 14})`}>
         {Array.from({length: 24}, (_, q) => { const cx = q % 8, cy = Math.floor(q / 8), v = 0.5 + 0.5 * Math.sin(t * 1.4 + cx * 0.7 + cy * 1.3 + hash(q, Math.floor(t * 3)) * 0.8);
           return <rect key={q} x={cx * 13} y={8 + cy * 13} width={11} height={11} fill={v > 0.55 ? `rgba(240,106,42,${0.3 + 0.6 * v})` : `rgba(63,167,201,${0.3 + 0.6 * (1 - v)})`} />; })}
       </g>
       {/* carbon removal: a column of CO2 being drawn down */}
-      <g opacity={row(1)} transform={`translate(20 ${top + 14 + RH})`}>
+      <g opacity={row(1)} transform={`translate(26 ${top + 14 + RH})`}>
         {Array.from({length: 7}, (_, q) => { const ph = (t * 0.5 + q / 7) % 1; return <rect key={q} x={4 + (q % 4) * 22} y={6 + 40 * ph} width={14} height={8} fill={STEEL} opacity={0.9 * (1 - ph)} />; })}
         <rect x={0} y={48} width={104} height={4} fill={GREEN} />
       </g>
       {/* power grids: a small network with power moving along it */}
-      <g opacity={row(2)} transform={`translate(20 ${top + 14 + 2 * RH})`}>
+      <g opacity={row(2)} transform={`translate(26 ${top + 14 + 2 * RH})`}>
         {([[0, 30, 34, 8], [34, 8, 70, 26], [70, 26, 104, 6], [34, 8, 52, 46], [52, 46, 104, 40], [0, 30, 52, 46]] as number[][]).map(([a, b, cc, d], q) => {
           const ph = (t * 0.8 + q * 0.17) % 1; return <g key={q}><line x1={a} y1={b} x2={cc} y2={d} stroke={GLOW} strokeWidth={1.2} opacity={0.7} /><rect x={a + (cc - a) * ph - 3} y={b + (d - b) * ph - 3} width={6} height={6} fill={GREEN} /></g>; })}
       </g>

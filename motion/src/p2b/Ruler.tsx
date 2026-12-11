@@ -84,8 +84,8 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 150} t="the Pact today:" size={24} o={a(pc.none)} right />}
     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 116} t="almost none exists" size={24} o={a(pc.none)} right />}
     {pc && <Lab x={xp(TODAY) + 52} y={Y0 - 240} t="has to be in place before" size={30} o={a(pc.before + 0.5)} />}
-    {lc && <Lab x={xp(TODAY) + 30} y={SH.hi - 34} t="people's share of all work: their leverage" size={24} c={EMB.hot} o={a(at + 0.4)} />}
-    {lc && <Lab x={R - 4} y={SH.hi - 34} t="work done by AI and robots" size={24} c={COOL} right o={a(at + 2.6)} />}
+    {lc && <Lab x={xp(TODAY) + 30} y={SH.hi - 58} t="people's share of all work: their leverage" size={24} c={EMB.hot} o={a(at + 0.4)} />}
+    {lc && <Lab x={R - 4} y={SH.hi - 58} t="work done by AI and robots" size={24} c={COOL} right o={a(at + 2.6)} />}
     {lc && <Lab x={L - 14} y={SH.hi - 12} t="100%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
     {lc && <Lab x={L - 14} y={SH.lo - 12} t="0%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
     {lc && <Lab x={xp(TODAY) + 20} y={Y0 - 470} t="laws on sharing the gains: passed before 2030" size={30} o={a(lc.laws)} />}
