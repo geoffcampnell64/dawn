@@ -253,3 +253,8 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Cement plants (Part Five L111): Tkachenko, N. et al. (2023) Global database of cement production assets and upstream suppliers, Spatial Finance Initiative GeoAsset (Dryad, doi:10.5061/dryad.6t1g1jx4f), CC0
 - Iron and steel plants (Part Five L111): McCarten, M. et al. (2021) Global Database of Iron and Steel Production Assets, Spatial Finance Initiative GeoAsset, CC BY 4.0 (Zenodo 16902623)
 - Map: Natural Earth via world-atlas (public domain)
+
+## Part Two A, dual-use v2 (review 7 batch 4, 11 Dec)
+- Battlefield relief (Upper Palatinate, Germany) and North Atlantic / Norwegian Sea bathymetry · SRTM and GEBCO/ETOPO via AWS Terrain Tiles (open data)
+- Roads, coastlines and sea names · Natural Earth (public domain)
+- Synthetic presenter face · MediaPipe canonical face model, Google (Apache License 2.0); an average face, not any real person

@@ -38,6 +38,9 @@ const K = KEYS;
 export const SCHED_A: RateSched = {t0: 0, lnd0: Math.log(0.5), r0: 0.25, steps: [
   [K.cube - 2.07, 1.0, 0.55],  // the count 1 -> 1,000 voxels: about x10 in width by "cube" (same pull as before, keyed to the word)
   [K.cube + 0.43, 1.6, -0.765], // settle to a slow drift over the history
+  // batch 4 L5 take: the count and the history run ~0.6 s / ~1.9 s longer; this pair slows the drift (settle -> today) by just
+  // enough (ln d -0.222) that the framing from "Today" on, A03's end and B8's start (SCHED_B) are as in the 11 Dec take
+  [K.cube + 0.43, 1.6, -0.0249], [K.today - 0.8, 1.4, 0.0249],
   [K.today - 0.8, 1.4, 0.06], // today: the row runs out to 7.7 cubes
   [K.eight - 1.8, 2.4, -0.085], // the hold: almost still, never stopped
 ]};

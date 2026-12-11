@@ -37,3 +37,9 @@ the better fit there. No clip twice.
 mosquito work, F11-F13 fusion, F16 rail, F17 shipyard, F18 tanks, F21 LCRT, F22 contrails, F23 Unitree; F07 school children and F10
 stadium are in the cut from other sources). The Commons download list (`docs/commons_download_list.md`) still applies for files
 not yet fetched.
+
+### S15 · Real nuclear-submarine footage (P2A ocean shot, "make the oceans transparent")
+- What: a ballistic-missile submarine at sea / surfacing / underway; ideally US Navy public-domain film.
+- Where: Internet Archive (blocked from the render machine): `MN11046NPrideRunsDeep1978` (1978, life aboard an SSBN) and `gov.dod.dimoc.804615` (1988); Wikimedia Commons category "Ohio-class submarines" (videos).
+- Search terms: "Ohio class submarine underway video public domain", "SSBN surfacing footage", "Pride Runs Deep 1978".
+- Why: the map shot has a contact-card slot ready for a real clip.
