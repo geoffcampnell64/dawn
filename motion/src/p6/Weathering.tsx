@@ -3,14 +3,15 @@
 //  IntoStone   P6-020b  rain on stone -> a real basalt hand specimen -> push into one olivine grain, where the rock dissolves (ions + water film in code)
 //  DeltaIons   P6-021   the ions carry over into the delta from the ISS; rivers -> sea -> locked away
 //  Boulder     P6-022a  a real basalt boulder; on "surface" one hairline traces its skin (all the rain can reach: 6 m² for 1 m)
-//  Crush       P6-022b  real crusher footage + the grind ladder 1 m -> 0.1 mm, surface 6 -> 60,000 m² landing on "flour" (100 µm, Beerling et al. 2020)
-//  SpreadField P6-023   a real spreader at work -> the same field from orbit, where the boulder's 6 ha sits to scale; reacts in years; Ca/Mg/K
+//  Crush       P6-022b  real crusher (supplied ERW footage), then rock dust in hands on "fine", + the grind ladder 1 m -> 0.1 mm, surface 6 -> 60,000 m² landing on "flour" (100 µm, Beerling et al. 2020)
+//  SpreadField P6-023   real ERW spreading (supplied aerial) -> the same field from orbit, the boulder's 6 ha to scale; reacts in years;
+//                       on "crops" the soil between the grass (supplied) with Ca / Mg / K
 //  PullOut     P6-025   one pull-out: field -> Calcite quarry, its ship dock and farms (ISS photo) -> the globe; one year's rock (20 Gt at 40 t/ha =
 //                       5 million km²) as a square to scale; then year after year to 2140 / 2290 on a linear rule
 //  MiningBars  P6-026a  stone-textured linear bars over Bingham Canyon: rock for the air as a range (16-80 Gt/yr) vs all mining today (~66 Gt/yr)
 //  FutureSlot  P6-026b  LABELLED PLACEHOLDER for the generated future-operation still (awaiting Geoff's yes on the reality brief)
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, staticFile} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import {Globe} from './Globe';
 import {Caption, Clip, F_MACHINE, F_NARRATOR, FPS, H, HEAT, Lab, Label, MIST, STEEL, Shade, Still25, W, WHITE, cue, fade, lerp, rng, smooth, snap, u01, useT} from './kit';
@@ -155,8 +156,11 @@ export const Crush: React.FC<{at: number}> = ({at}) => {
   const g = n === 0 ? 0 : snap(u01(s, T[i] - 0.05, T[i] + 0.25));
   const val = n === 0 ? 6 : lerp(i === 0 ? 6 : RUNGS[i - 1].a, RUNGS[i].a, g);
   const x0 = 160, x1 = 1700, y = 905, X = (k: number) => lerp(x0, x1, k / 4);
+  const CUT = Math.round((T[3] - 0.03 - at) * FPS);
   return <AbsoluteFill style={{background: '#000'}}>
-    <Clip src="p6/crusher.mp4" push={0.03} rate={0.6} />
+    {/* supplied ERW footage: a mobile crusher in a basalt quarry, then (on "fine") rock dust running through gloved hands */}
+    <Sequence durationInFrames={CUT}><Clip src="p6/erw_crusher.mp4" push={0.03} rate={0.8} /></Sequence>
+    <Sequence from={CUT}><Clip src="p6/erw_flour.mp4" push={0.04} rate={0.8} from={0.3} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.8) 100%)'}} />
     <div style={{position: 'absolute', left: 110, top: 250}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST}}>the same 1 m³ of rock, crushed</div>
@@ -173,7 +177,7 @@ export const Crush: React.FC<{at: number}> = ({at}) => {
           <text x={X(k)} y={y + 40} fill={k === 4 ? CREST : MIST} fontSize={24} fontFamily={F_MACHINE} textAnchor={k === 0 ? 'start' : k === 4 ? 'end' : 'middle'}>{fmt(r.a)} m²</text>
         </g>; })}
     </svg>
-    <Caption t="Crushing-plant discharge in a working quarry (Pixabay 119924) · surface of 1 m³ cut into cubes of side d: 6 m² × (1 m ÷ d) · flour: grains of 0.1 mm, as assumed by Beerling et al. 2020 (Nature)" />
+    <Caption t="Surface of 1 m³ cut into cubes of side d: 6 m² × (1 m ÷ d) · flour: grains of 0.1 mm, as assumed by Beerling et al. 2020 (Nature)" />
   </AbsoluteFill>;
 };
 
@@ -201,6 +205,7 @@ const FIELD_K0 = 2.13, FIELD_K1 = 2.3;
 export const SpreadField: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({farm: cue('L131', 'farmland'), same: cue('L131', 'same', 2), runs: cue('L131', 'runs'), few: cue('L131', 'few'), crops: cue('L131', 'crops'), min: cue('L131', 'minerals')}), []);
+  const SOIL = Math.round((C.crops - 0.15 - at) * FPS);                         // hard cut to the soil close-up on "crops"
   const end = at + 6.5;
   const rise = fade(s, C.same - 0.45, C.same + 0.15);                           // ground -> orbit dissolve
   const k = lerp(FIELD_K0, FIELD_K1, easeInOut(u01(s, C.same - 0.45, end)));
@@ -213,9 +218,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
   const bar = (500 / MPX) * k;
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{opacity: 1 - rise, overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${1.02 + 0.06 * u01(s, at, C.same)})`, transformOrigin: '67% 60%'}}>
-        <Img src={staticFile('p6/spread_lime.jpg')} style={{width: W, height: H}} />
-      </AbsoluteFill>
+      <Clip src="p6/erw_spread.mp4" push={0.04} rate={0.85} />
     </AbsoluteFill>
     <AbsoluteFill style={{opacity: rise, overflow: 'hidden'}}>
       <Img src={staticFile('p6/calcite.jpg')} style={{position: 'absolute', left: 0, top: 0, width: CAL_W, height: CAL_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${k})`}} />
@@ -227,10 +230,6 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
           {grains.map(([a, b, c], i) => <circle key={i} cx={cx + a * side * 0.92} cy={cy + b * side * 0.92} r={1.3} fill="#B9BEC6" opacity={g * (1 - Math.min(1, react * (1 + c))) * 0.8} />)}
         </>}
         <circle cx={cx} cy={cy} r={2.5} fill={WHITE} opacity={fade(s, C.same - 0.1, C.same + 0.2) * (1 - g)} />
-        {/* the soil gets the cations: Ca, Mg, K rising from the field */}
-        {['calcium', 'magnesium', 'potassium'].map((t, i) => { const o = fade(s, C.min - 0.3 + i * 0.25, C.min + 0.1 + i * 0.25);
-          return <g key={t} opacity={o}><line x1={cx + side / 2 + 8} y1={cy - 20 + i * 34} x2={cx + side / 2 + 60} y2={cy - 20 + i * 34} stroke={WHITE} strokeWidth={1} opacity={0.7} />
-            <text x={cx + side / 2 + 70} y={cy - 12 + i * 34} fill={WHITE} fontSize={26} fontFamily={F_NARRATOR} fontWeight={300}>{t}</text></g>; })}
         <g opacity={rise}>
           <line x1={1760 - bar} x2={1760} y1={962} y2={962} stroke={WHITE} strokeWidth={2} />
           <line x1={1760 - bar} x2={1760 - bar} y1={954} y2={970} stroke={WHITE} strokeWidth={2} /><line x1={1760} x2={1760} y1={954} y2={970} stroke={WHITE} strokeWidth={2} />
@@ -238,14 +237,17 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
         </g>
       </svg>
     </AbsoluteFill>
+    {/* "while the crops get minerals they thrive on": the soil between the grass (supplied), Ca / Mg / K */}
+    <Sequence from={SOIL}><Clip src="p6/erw_soil.mp4" push={0.05} rate={0.65} />
+      {['calcium', 'magnesium', 'potassium'].map((t, i) => <Lab key={t} x={1400} y={300 + i * 64} t={t} size={44} shadow o={fade(s, C.min - 0.3 + i * 0.25, C.min + 0.1 + i * 0.25)} />)}
+    </Sequence>
     <Shade />
     <Label t="spread on farmland with ordinary farm spreaders" o={fade(s, C.farm - 0.3, C.farm + 0.2) * (1 - rise)} size={32} y={120} />
     <Lab x={64} y={56} t="the same boulder, ground and spread: 6 hectares" size={36} shadow o={fade(s, C.same + 0.2, C.runs)} />
     <Lab x={64} y={104} t="245 m × 245 m, drawn to scale" size={22} mono c={MIST} shadow o={fade(s, C.same + 0.4, C.runs + 0.2)} />
     <Label t="it reacts within a few years" o={fade(s, C.few - 0.3, C.few + 0.2) * (1 - fade(s, C.crops - 0.4, C.crops))} size={32} y={120} />
-    <Label t="and feeds the crops" o={fade(s, C.crops - 0.2, C.crops + 0.3)} size={32} y={120} />
-    <Caption t="A farm spreader at work (Flickr, CC0)" o={fade(s, at + 0.2, at + 0.6) * (1 - rise)} />
-    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise} />
+    <Label t="and the crops get the minerals" o={fade(s, C.crops - 0.1, C.crops + 0.3)} size={32} y={120} />
+    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} />
   </AbsoluteFill>;
 };
 
