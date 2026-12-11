@@ -2,7 +2,7 @@
 // v05 (11 Dec, verification sentences): L51 L53 L55 re-recorded (+8.176 / +4.780 / +7.105 s). CTBT network beat inside P2-028;
 // P2-029b sensors and P2-030b proof added (testing split around it); incident channel inside P2-034; L57+ shots +20.062 s.
 import React from 'react';
-import {D49} from './kit';
+import {D49, cue} from './kit';
 import {Template} from './Template';
 import {Gate} from './Gate';
 import {Pacing} from './Pacing';
@@ -45,7 +45,7 @@ export const SHOTS: Shot[] = [
   {id: 'P2-034 globe', a: 146.113 + D49, b: 181.853 + D49, C: PactGlobe},
   {id: 'P2-037 ruler', a: 181.853 + D49, b: 187.515 + D49, C: () => <Ruler stage="pact" at={181.853 + D49} />},
   {id: 'P2-038a pact domestic', a: 187.515 + D49, b: 191.365 + D49, C: () => <Pact stage="domestic" at={187.515 + D49} />},
-  {id: 'P2-038b work', a: 191.365 + D49, b: 199.415 + D49, C: () => <Work cuts={[3.0, 5.6]} />},
+  {id: 'P2-038b work', a: 191.365 + D49, b: 199.415 + D49, C: () => <Work cuts={[cue('L57', 'economy') - 0.08 - (191.365 + D49), cue('L57', 'machines') - 0.08 - (191.365 + D49)]} />},
   {id: 'P2-039 pumpjacks', a: 199.415 + D49, b: 207.315 + D49, C: Pumpjack},
   {id: 'P2-040 ruler 2030', a: 207.315 + D49, b: 216.215 + D49, C: () => <Ruler stage="laws" at={207.315 + D49} />},
   {id: 'P2-041 dividend', a: 216.215 + D49, b: 240.615 + D49, C: Dividend},

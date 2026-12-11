@@ -10,9 +10,10 @@
 // Streams leave a data centre and pass a thin measuring line that counts them without touching them.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {geoEqualEarth, geoPath} from 'd3-geo';
+import {geoContains, geoEqualEarth, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
+import countries50 from 'world-atlas/countries-50m.json';
 import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT, D49} from './kit';
@@ -27,7 +28,14 @@ const CENTROIDS: Record<string, [number, number]> = {China: [35.49, 101.9], 'Uni
 const isCentroid = (r: Row) => { const c = CENTROIDS[r[3]]; return !!c && c[0] === r[0] && c[1] === r[1]; };
 const HIDDEN: [number, number] = [44.1, -103.2];   // illustrative: an unlisted site
 type Ims = [number, number, string, string];        // lat, lon, PS|AS|HA|IS|RN, host 'US' | 'CN' | ''
-const IMS = (imsJson as unknown as Ims[]).map((r, i) => { const [x, y] = proj([r[1], r[0]])!; return {x, y, ty: r[2], host: r[3], i}; });
+// hosts: from the data when given; otherwise found by territory (US = 840, China = 156 in world-atlas 50m), then labelled without
+// a count (stations a country hosts outside its territory, e.g. in Antarctica or on small islands, would be missed)
+const C50 = feature(countries50 as never, (countries50 as never as {objects: {countries: never}}).objects.countries) as unknown as {features: {id: string}[]};
+const TERR = {US: C50.features.find((f) => f.id === '840'), CN: C50.features.find((f) => f.id === '156')};
+const HOSTS_GIVEN = (imsJson as unknown as Ims[]).some((r) => r[3]);
+const IMS = (imsJson as unknown as Ims[]).map((r, i) => { const [x, y] = proj([r[1], r[0]])!;
+  const host = r[3] || (TERR.US && geoContains(TERR.US as never, [r[1], r[0]]) ? 'US' : TERR.CN && geoContains(TERR.CN as never, [r[1], r[0]]) ? 'CN' : '');
+  return {x, y, ty: r[2], host, i}; });
 const WARM = '#E46C26';
 
 export const Clusters: React.FC = () => {
@@ -88,8 +96,8 @@ export const Clusters: React.FC = () => {
     {canvas}
     <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01) * (1 - net)} />
     {ims && <Head t="A treaty that rests on evidence" sub={`the nuclear-test-ban monitoring network: stations in the US and China among them · ${IMS.length} stations`} o={a(cAnd + 0.3)} />}
-    {ims && usS.length > 0 && <Lab x={usx} y={usy} t={`United States · ${usS.length}`} size={20} mono c={WHITE} o={a(cEvid)} center />}
-    {ims && cnS.length > 0 && <Lab x={cnx} y={cny} t={`China · ${cnS.length}`} size={20} mono c={WHITE} o={a(cEvid)} center />}
+    {ims && usS.length > 0 && <Lab x={usx} y={usy} t={HOSTS_GIVEN ? `United States · ${usS.length}` : 'United States'} size={20} mono c={WHITE} o={a(cEvid)} center />}
+    {ims && cnS.length > 0 && <Lab x={cnx} y={cny} t={HOSTS_GIVEN ? `China · ${cnS.length}` : 'China'} size={20} mono c={WHITE} o={a(cEvid)} center />}
     <Lab x={cn.x + 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={MIST} o={a(AT + 1.2) * (1 - net)} />
     <Lab x={hx + 44} y={hy - 62} t="a secret training run" size={30} o={a(cSecret + 1.0) * (1 - net)} />
     <Lab x={hx + 44} y={hy - 22} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={MIST} o={a(cCompany) * (1 - net)} />

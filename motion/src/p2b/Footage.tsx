@@ -72,14 +72,16 @@ export const Water: React.FC = () => <Item k={3} label="grids and water systems 
 export const Launch: React.FC = () => <Item k={4} label="nuclear launch decisions in human hands" cap="Missile launch control centre, Minot Air Force Base, 2012 (DoD photo) · US-China leaders' statement on human control, Nov 2024">
   <Still src="launch" push={0.06} drift={[0.03, 0.004]} /></Item>;
 
-// ---------- L57: the work that gave people leverage (the approved Part One clips, graded cooler) ----------
-const WORK: [string, number, string][] = [['work_teacher.mp4', 0.0, 'A primary teacher with her class'], ['work_line.mp4', 0.0, 'A textile line worker at her machine'], ['work_welder.mp4', 2.0, 'A welder']];
+// ---------- L57: the work that gave people leverage: three NEW clips (no Part One reuse, audit R4-R6 / N13) ----------
+// ordinary work (a road crew), work the economy needs every day (cashiers), then "as machines take over that work": an
+// automatic filling line with no hands on it. Cut on "the economy" and "machines" (cuts passed in span-relative seconds).
+const WORK: [string, string][] = [['work2_road.mp4', 'A road crew at work'], ['work2_checkout.mp4', 'Supermarket cashiers at the tills'], ['work2_bottling.mp4', 'An automatic filling line']];
 export const Work: React.FC<{cuts: number[]}> = ({cuts}) => {
   const f = useCurrentFrame(), s = f / FPS;
   const k = s < cuts[0] ? 0 : s < cuts[1] ? 1 : 2, from = k === 0 ? 0 : cuts[k - 1];
   return <AbsoluteFill style={{background: '#000'}}>
-    <OffthreadVideo key={k} src={staticFile(`p2b/${WORK[k][0]}`)} startFrom={Math.round(WORK[k][1] * FPS)} muted style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1 + 0.015 * (s - from)})`}} />
-    <Caption t={WORK[k][2] + ' (Part One footage)'} />
+    <OffthreadVideo key={k} src={staticFile(`p2b/${WORK[k][0]}`)} muted style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1 + 0.012 * (s - from)})`}} />
+    {shade}<Caption t={WORK[k][1]} />
   </AbsoluteFill>;
 };
 
