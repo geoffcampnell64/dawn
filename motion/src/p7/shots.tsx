@@ -3,6 +3,7 @@
 import React from 'react';
 import {Card, CARD_END, NEXT_IN} from './Card';
 import {Common, Drift, Lab139, Leverage, Question, Treaty, Zones} from './Code';
+import {Failures} from './Failures';
 import {Languages} from './Languages';
 import {Co2, Distance, GapCloses, Probe, RingEarth} from './Space';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
@@ -20,7 +21,7 @@ const PreBurst: React.FC<{at: number}> = ({at}) => <Chamber at={at} src="p7/vote
 
 export const SHOTS: Shot[] = [
   {id: 'P7-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent (cardout/CardExit), on top of P7-002
-  {id: 'P7-002 drift', a: NEXT_IN, b: 13.8, C: at(NEXT_IN, Drift)},
+  {id: 'P7-002 failures', a: NEXT_IN, b: 13.8, C: at(NEXT_IN, Failures)},  // T1 (Geoff 11 Dec); Drift retired
   {id: 'P7-003 gas', a: 13.8, b: 22.43, C: at(13.8, Gas)},
   {id: 'P7-005a units', a: 22.43, b: 24.78, C: at(22.43, Units)},
   {id: 'P7-005b ER-2', a: 24.78, b: 27.64, C: at(24.78, Er2)},
