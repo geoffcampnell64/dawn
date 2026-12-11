@@ -5,7 +5,7 @@
 # Fund/labour-income comparison bases raised; Pact charter signature block lifted (names end above y 880).
 # Picture rendered muted in resumable chunks from the Part-only entry (src/p2b/entry.tsx), slim hardlinked public, --gl=swangle;
 # then the VO lines muxed in at their vo/P2/lines.json starts minus the span start (the L47 start). Output: renders/P2/P2B_v07.mp4.
-# Supersedes 9e9_P2B_v07 (held). Bundle, slim public and chunks deleted at the end.
+# Supersedes 9e9_P2B_v06 (held). Bundle, slim public and chunks deleted at the end.
 set -euo pipefail
 ROOT=/home/user/Dawn; cd $ROOT
 python3 -I tools/data/export_ims_stations.py $ROOT
