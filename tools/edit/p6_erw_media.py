@@ -11,6 +11,8 @@ POST = 'colorlevels=rimin=0.06:gimin=0.06:bimin=0.06,eq=contrast=1.05'
 FIT = 'scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1'
 CLIPS = {  # name: (source, in s, duration s, extra filter)
     'crusher': ('022/022_119924.mp4', 0.0, 6.0, 'eq=saturation=0.85'),
+    # Geoff's supplied clip (11 Dec): basalt thin section under crossed polars, 488x488 circular field; kept at native size (no FIT)
+    'xpl':     ('../incoming_geoff_11dec/F04_basalt_crossed_polars.mp4', 3.0, 6.0, 'NOFIT'),
 }
 # name: (source, crop box as fractions or None, max width (None = 1920x1080 cover), saturation, keep size)
 STILLS = {
@@ -28,7 +30,7 @@ LUT = [max(0, min(255, round((v - 15) * 255 / 240))) for v in range(256)] * 3   
 for n, (src, t0, dur, extra) in CLIPS.items():
     o = OUT / f'{n}.mp4'
     if (ONLY and n not in ONLY) or (not ONLY and o.exists()): continue
-    vf = ','.join(x for x in ['fps=24', FIT, extra, POST] if x)
+    vf = ','.join(x for x in ['fps=24', 'setsar=1' if extra == 'NOFIT' else FIT, '' if extra == 'NOFIT' else extra, POST] if x)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-t', str(dur), '-i', str(B / src), '-an', '-vf', vf,
                     '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', str(o)], check=True)
     print('clip', n)
