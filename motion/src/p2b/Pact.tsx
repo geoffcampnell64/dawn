@@ -1,112 +1,120 @@
-// The Pact: one living two-half diagram, ink (the takeoff, kept under control) and ember (people, sharing what it produces).
-// It appears three times and is never the same twice (plan_P2 024+025 / 047):
-//  'intro'    P2-024, L49 (span 46.7 -> 58.753): the takeoff; a hairline frame (the agreements); "the Pact"; it splits into
-//             the international half (a boundary closes round the mind: under control) and the domestic half (people lit by
-//             what flows across).
-//  'domestic' L57 opening (span 167.453 -> 171.303): the international half now carries its parts (named since L51) and dims;
-//             the domestic half lights fully, still empty of parts.
-//  'complete' P2-047, L61 (span 241.853 -> 251.953): every part ticks on its word and the whole Pact is held, lit.
+// The Pact: its own motif, a charter (Geoff, 11 Dec: not the network). A two-leaf document on black, editorial type (TYPE
+// look), lit by one hard light from the upper left: the international half on the left leaf (a cool rule: it governs the
+// machines), the domestic half on the right (an ember rule: it serves people). Clauses are written in as the film names
+// them and ticked when L61 counts them; the signatures and the ember seals come only when "a treaty China signs" is said.
+// It appears three times and is never the same twice:
+//  'intro'    P2-024, L49: loose blank sheets drift; on "a set of agreements" they gather into one closed charter; on
+//             "the Pact" its title is set on the cover; on "international half" the cover opens like a book: the left leaf
+//             (international, "keeps the takeoff under control"), then the right (domestic, "shares what it produces").
+//             Clauses are blank rules: not written yet.
+//  'domestic' L57 opening: open; the international clauses are written (named since L51) and dim; the domestic leaf lights,
+//             its clauses still blank, pulsing; on "feel" its ember rule glows.
+//  'complete' P2-047, L61: every clause written; ticks on "verification", "testing", "treaty"; on "China signs" two
+//             signatures are drawn and two seals stamp; on "fair way of sharing" the domestic clauses tick; held.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {F_MACHINE, F_NARRATOR} from '../lib/theme';
-import {buildMind, INKS} from '../abstract/Neural';
-import {Caption, EMB, MIST, WHITE, cue, drawWith, hash, smooth, snap, u01, useCanvas, useT} from './kit';
+import {C as COL, F_MACHINE, F_NARRATOR} from '../lib/theme';
+import {Caption, EMB, MIST, WHITE, cue, hash, smooth, snap, u01, useT} from './kit';
 
 type Stage = 'intro' | 'domestic' | 'complete';
-const L0 = 110, MID = 960, R0 = 1810, T0 = 250, B0 = 930;
-const MX = 535;
+const INK = '#0B0D12', PAPER = '#F2F2EE', RULE = 'rgba(11,13,18,0.22)';
 const INTL = ['chips that prove where they are', 'data centres open to inspection', 'outside testing before a successor', 'access in exchange for verification', 'a fixed share of computing for climate'];
 const DOM = ['a national AI dividend fund', 'payments that step up automatically', 'a job for anyone who wants one', 'laws passed before 2030'];
+const LW = 760, LH = 700, SPINE = 960, TOP = 250;
+
+// one leaf of the charter: header, its rule colour, the clauses (blank rules or written), ticks
+const Leaf: React.FC<{title: string; sub: string; subO: number; rule: string; glow: number; items: string[]; written: number; ticks: number[]; pulse: number; children?: React.ReactNode; light: number}> = ({title, sub, subO, rule, glow, items, written, ticks, pulse, children, light}) => (
+  <div style={{position: 'absolute', inset: 0, background: `linear-gradient(${125 + 10 * light}deg, #FBFBF7 0%, ${PAPER} 45%, #D9D9D2 100%)`, boxShadow: '0 30px 60px rgba(0,0,0,0.6)', overflow: 'hidden'}}>
+    <div style={{position: 'absolute', left: 56, top: 48, fontFamily: F_MACHINE, fontSize: 24, letterSpacing: 5, color: INK}}>{title}</div>
+    <div style={{position: 'absolute', left: 56, top: 92, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, color: INK, opacity: subO}}>{sub}</div>
+    <div style={{position: 'absolute', left: 56, top: 152, width: LW - 112, height: 6 + 4 * glow, background: rule, boxShadow: glow > 0 ? `0 0 ${24 * glow}px ${rule}` : 'none'}} />
+    {items.map((s, i) => { const y = 200 + i * 70, w = smooth(u01(written, i * 0.15, i * 0.15 + 0.3)), tk = ticks[i] ?? 0;
+      return <React.Fragment key={s}>
+        <div style={{position: 'absolute', left: 56, top: y, fontFamily: F_MACHINE, fontSize: 26, color: tk > 0.5 ? COL.heat_red : INK, opacity: 0.5 + 0.5 * tk}}>§{i + 1}</div>
+        {/* the clause: a blank rule until written (no reflow: the text is laid out in full and revealed) */}
+        <div style={{position: 'absolute', left: 120, top: y + 30, width: LW - 260, height: 2, background: RULE, opacity: (1 - w) * (0.6 + 0.4 * pulse)}} />
+        <div style={{position: 'absolute', left: 120, top: y, fontFamily: F_MACHINE, fontSize: 26, color: INK, whiteSpace: 'nowrap', clipPath: `inset(0 ${100 * (1 - w)}% 0 0)`}}>{s}</div>
+        {tk > 0 && <div style={{position: 'absolute', left: LW - 104, top: y - 8, fontFamily: F_NARRATOR, fontWeight: 600, fontSize: 40, color: COL.heat_red, opacity: tk, transform: `scale(${1.4 - 0.4 * tk})`}}>✓</div>}
+      </React.Fragment>; })}
+    {children}
+  </div>
+);
+
+// a hand-drawn signature (invented strokes, not anyone's), drawn on as `k` goes 0 -> 1
+const Sig: React.FC<{x: number; y: number; k: number; seed: number}> = ({x, y, k, seed}) => {
+  const pts = Array.from({length: 22}, (_, i) => [x + i * 9, y - 8 - 16 * Math.sin(i * 1.3 + seed) * (0.4 + hash(i, seed) * 0.8)]);
+  const d = 'M ' + pts.map((p) => p.join(' ')).join(' L ');
+  return <path d={d} fill="none" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" strokeDasharray={600} strokeDashoffset={600 * (1 - k)} />;
+};
+const Seal: React.FC<{x: number; y: number; k: number}> = ({x, y, k}) => k <= 0 ? null : <g opacity={Math.min(1, k * 2)} transform={`translate(${x} ${y}) scale(${1.5 - 0.5 * k}) rotate(${-12 + 8 * k})`}>
+  <circle r={34} fill={EMB.ember} /><circle r={25} fill="none" stroke={EMB.deep} strokeWidth={2} /><circle r={10} fill="none" stroke={EMB.deep} strokeWidth={2} /></g>;
 
 export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
   const t = useT(at);
-  const MY = stage === 'intro' ? 600 : 470, MR = stage === 'intro' ? 330 : 250, BW = stage === 'intro' ? 640 : 470, BH = stage === 'intro' ? 520 : 360;
-  const mind = useMemo(() => buildMind(4100 + 9 * 977, 1400, 2800, 60, true), []);     // the takeoff's last generation (as in L39-L41)
-  const C = useMemo(() => {
-    if (stage === 'intro') return {frame: cue('L49', 'set'), pact: cue('L49', 'Pact'), intl: cue('L49', 'international'), ctrl: cue('L49', 'under'), dom: cue('L49', 'domestic'), share: cue('L49', 'shares')};
-    if (stage === 'domestic') return {frame: -1, pact: -1, intl: -1, ctrl: -1, dom: cue('L57', 'domestic'), share: -1, feel: cue('L57', 'feel')};
-    return {frame: -1, pact: -1, intl: -1, ctrl: -1, dom: -1, share: -1, ver: cue('L61', 'verification'), test: cue('L61', 'testing'), treaty: cue('L61', 'treaty'), fair: cue('L61', 'fair'), supp: cue('L61', 'enormous')};
-  }, [stage]);
-  const on = (x: number, d = 0.4) => (x < 0 ? 1 : smooth(u01(t, x, x + d)));
-  const frameK = stage === 'intro' ? snap(u01(t, C.frame, C.frame + 0.6)) : 1;
-  const split = on(C.intl, 0.5), ctrl = stage === 'intro' ? snap(u01(t, C.ctrl - 0.1, C.ctrl + 0.5)) : 1;
-  const domOn = on(C.dom), share = on(C.share, 0.8);
-  const dimL = stage === 'domestic' ? 1 - 0.55 * smooth(u01(t, C.dom, C.dom + 0.6)) : 1;
-  const feel = stage === 'intro' ? smooth(u01(t, C.share, C.share + 1.0)) : stage === 'domestic' ? smooth(u01(t, (C as {feel: number}).feel - 0.3, (C as {feel: number}).feel + 0.3)) : stage === 'complete' ? 1 : 0;
-  const canvas = useCanvas((ctx) => {
-    const ep = Math.floor(t / 0.8), te = t - ep * 0.8;
-    // the frame (the agreements) and its split
-    ctx.strokeStyle = WHITE; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.8;
-    if (frameK > 0) {
-      const per = 2 * (R0 - L0) + 2 * (B0 - T0), len = per * frameK;
-      ctx.beginPath(); ctx.moveTo(L0, T0);
-      const pts: [number, number][] = [[R0, T0], [R0, B0], [L0, B0], [L0, T0]]; let px = L0, py = T0, left = len;
-      for (const [x, y] of pts) { const d = Math.hypot(x - px, y - py); if (left >= d) { ctx.lineTo(x, y); left -= d; px = x; py = y; } else { ctx.lineTo(px + (x - px) * left / d, py + (y - py) * left / d); break; } }
-      ctx.stroke();
-    }
-    if (split > 0) { ctx.beginPath(); ctx.moveTo(MID, T0 + (B0 - T0) * (1 - split) / 2); ctx.lineTo(MID, B0 - (B0 - T0) * (1 - split) / 2); ctx.stroke(); }
-    ctx.globalAlpha = 1;
-    // people: ember squares in the domestic half, each lit by what reaches it
-    const lit = stage === 'intro' ? share : 1;
-    if (domOn > 0) {
-      for (let r = 0; r < (stage === 'complete' ? 7 : 11); r++) for (let c = 0; c < 17; c++) {
-        const i = r * 17 + c, x = MID + 90 + c * 44 + (r % 2) * 14, y = T0 + 200 + r * 44;
-        const got = hash(i, 7) < lit * 1.05, tw = hash(i, ep) < 0.08 ? 0.6 : 1;
-        ctx.globalAlpha = domOn * (got ? (0.55 + 0.45 * feel) * tw : 0.28);
-        ctx.fillStyle = got ? (hash(i, 3) < 0.5 ? EMB.hot : EMB.ember) : EMB.dim; ctx.fillRect(x - 5, y - 5, 10, 10);
-      }
-      ctx.globalAlpha = 1;
-    }
-    // what flows across: ink packets from the mind to people, once the halves share
-    if (lit > 0 && domOn > 0) {
-      for (let q = 0; q < 24; q++) {
-        const ph = ((t * 0.45 + hash(q, 1)) % 1), r = Math.floor(hash(q, 2) * (stage === 'complete' ? 7 : 11)), c = Math.floor(hash(q, 4) * 17);
-        const x1 = MID + 90 + c * 44 + (r % 2) * 14, y1 = T0 + 200 + r * 44, x0 = MX + 210, y0 = MY + (hash(q, 5) - 0.5) * 160;
-        const x = x0 + (x1 - x0) * ph, y = y0 + (y1 - y0) * ph + Math.sin(ph * 3.14) * -40;
-        ctx.globalAlpha = lit * Math.min(1, Math.sin(ph * 3.14) * 2); ctx.fillStyle = INKS[1 + (q % 6)]; ctx.fillRect(x - 4, y - 4, 8, 8);
-      }
-      ctx.globalAlpha = 1;
-    }
-    // the takeoff (international half): one mind, always alive
-    ctx.globalAlpha = dimL;
-    drawWith(ctx, mind, 0, false, t + 14, MX, MY + 30, MR);
-    // its boundary: kept under control
-    if (ctrl > 0) {
-      const w = BW - 120 * ctrl, h = BH - 80 * ctrl;
-      ctx.strokeStyle = WHITE; ctx.lineWidth = 1.6; ctx.globalAlpha = dimL * (0.3 + 0.6 * ctrl);
-      ctx.strokeRect(MX - w / 2, MY + 30 - h / 2, w, h);
-      // relay checks: a bold hop along the boundary each epoch (the verification, alive)
-      const side = Math.floor(hash(11, ep) * 4), k = snap(te / 0.3), u0 = hash(12, ep) * 0.6;
-      const P = (u: number): [number, number] => side === 0 ? [MX - w / 2 + w * u, MY + 30 - h / 2] : side === 1 ? [MX + w / 2, MY + 30 - h / 2 + h * u] : side === 2 ? [MX - w / 2 + w * u, MY + 30 + h / 2] : [MX - w / 2, MY + 30 - h / 2 + h * u];
-      const [ax, ay] = P(u0), [bx, by] = P(u0 + 0.35 * k);
-      ctx.lineWidth = 3; ctx.strokeStyle = INKS[0]; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }, [t]);
-  // the parts: international (named since L51) and domestic (L57-L59); ticks on L61's words
-  const ticksI = stage === 'complete' ? [(C as {ver: number}).ver, (C as {ver: number}).ver + 0.25, (C as {test: number}).test, (C as {treaty: number}).treaty, (C as {treaty: number}).treaty + 0.3] : null;
-  const ticksD = stage === 'complete' ? [(C as {fair: number}).fair, (C as {fair: number}).fair + 0.2, (C as {fair: number}).fair + 0.4, (C as {fair: number}).fair + 0.6] : null;
-  const partsI = stage === 'intro' ? 0 : 1, partsD = stage === 'complete' ? 1 : 0;
-  const item = (s: string, i: number, tick: number | null, x: number, y: number, op: number) => {
-    const k = tick === null ? 0 : smooth(u01(t, tick, tick + 0.25));
-    return <div key={s} style={{position: 'absolute', left: x, top: y + i * 34, fontFamily: F_MACHINE, fontSize: 21, color: k > 0.5 ? WHITE : MIST, opacity: op}}>{k > 0.5 ? '✓' : '·'} {s}</div>;
-  };
-  const head = (x: number, s: string, sub: string, o: number, glow = 1) => <div style={{position: 'absolute', left: x, top: T0 + 26, opacity: o}}>
-    <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: WHITE, opacity: glow}}>{s}</div>
-    <div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST, marginTop: 4, opacity: glow}}>{sub}</div>
-  </div>;
-  const titleO = stage === 'intro' ? on(C.pact, 0.5) : 1;
+  const c = useMemo(() => {
+    if (stage === 'intro') return {set: cue('L49', 'set'), pact: cue('L49', 'Pact'), intl: cue('L49', 'international'), keeps: cue('L49', 'keeps'), dom: cue('L49', 'domestic'), shares: cue('L49', 'shares')};
+    if (stage === 'domestic') return {dom: cue('L57', 'domestic'), feel: cue('L57', 'feel')};
+    return {ver: cue('L61', 'verification'), test: cue('L61', 'testing'), treaty: cue('L61', 'treaty'), china: cue('L61', 'China'), signs: cue('L61', 'signs'), fair: cue('L61', 'fair'), supp: cue('L61', 'supposition')};
+  }, [stage]) as Record<string, number>;
+  const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
+  const intro = stage === 'intro';
+  // the book: gather -> closed -> open
+  const gather = intro ? smooth(u01(t, c.set - 0.2, c.set + 1.0)) : 1;
+  const open = intro ? smooth(u01(t, c.intl - 0.25, c.intl + 0.9)) : 1;
+  const shift = -LW / 2 * (1 - open);                                      // closed: the cover is centred; open: the spine is
+  const light = Math.sin(t * 0.25);                                        // the hard light drifts a touch over the paper
+  const pulse = 0.5 + 0.5 * Math.sin(t * 3);
+  const iWritten = stage === 'intro' ? 0 : 1, dWritten = stage === 'complete' ? 1 : 0;
+  const tickI = stage === 'complete' ? [c.ver, c.ver + 0.3, c.test, c.treaty, c.treaty + 0.3].map((x) => snap(u01(t, x, x + 0.2))) : [];
+  const tickD = stage === 'complete' ? [0, 1, 2, 3].map((k) => snap(u01(t, c.fair + 0.2 * k, c.fair + 0.2 * k + 0.2))) : [];
+  const dimI = stage === 'domestic' ? 1 - 0.5 * a(c.dom - 0.2, 0.6) : 1;
+  const glowD = stage === 'domestic' ? a(c.feel - 0.3, 0.6) : stage === 'complete' ? 0.4 : 0;
+  const sign = stage === 'complete' ? [smooth(u01(t, c.china - 0.1, c.signs + 0.3)), smooth(u01(t, c.signs - 0.2, c.signs + 0.6))] : [0, 0];
+  const seal = stage === 'complete' ? [snap(u01(t, c.signs + 0.4, c.signs + 0.6)), snap(u01(t, c.signs + 0.6, c.signs + 0.8))] : [0, 0];
+  // loose sheets before the gathering (intro only)
+  const sheets = intro && gather < 1 ? Array.from({length: 6}, (_, k) => {
+    const sx = 260 + k * 260 + 40 * Math.sin(t * 0.4 + k), sy = 300 + 140 * hash(k, 3) + 20 * Math.cos(t * 0.5 + k * 2), rot = (hash(k, 5) - 0.5) * 24;
+    const tx = SPINE + shift - 30 + k * 2, ty = TOP + 30 + k * 3;
+    return {x: sx + (tx - sx) * gather, y: sy + (ty - sy) * gather, r: rot * (1 - gather), w: 260 + (LW - 260) * gather * 0.9, h: 340 + (LH - 340) * gather * 0.9, o: 1 - smooth(u01(gather, 0.85, 1))};
+  }) : [];
+  const cover = intro ? smooth(u01(gather, 0.7, 1)) : 1;
+  const intlLeaf = <Leaf title="INTERNATIONAL HALF" sub="keeps the takeoff under control" subO={intro ? a(c.keeps - 0.1) : 1} rule={COL.machine_cool} glow={0} items={INTL} written={iWritten} ticks={tickI} pulse={pulse} light={light}>
+    {stage === 'complete' && <svg width={LW} height={LH} style={{position: 'absolute', inset: 0}}>
+      <line x1={70} y1={640} x2={330} y2={640} stroke={RULE} strokeWidth={2} /><line x1={420} y1={640} x2={680} y2={640} stroke={RULE} strokeWidth={2} />
+      <Sig x={86} y={636} k={sign[0]} seed={3} /><Sig x={436} y={636} k={sign[1]} seed={7} />
+      <Seal x={300} y={600} k={seal[0]} /><Seal x={650} y={600} k={seal[1]} />
+      <text x={70} y={672} fontFamily="IBM Plex Mono" fontSize={22} fill={INK} opacity={0.75}>United States</text>
+      <text x={420} y={672} fontFamily="IBM Plex Mono" fontSize={22} fill={INK} opacity={0.75 * a(c.china - 0.1)}>China</text>
+    </svg>}
+  </Leaf>;
   return <AbsoluteFill style={{background: '#000'}}>
-    {canvas}
-    <div style={{position: 'absolute', left: 110, top: 64, opacity: titleO}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 64, color: WHITE}}>The Pact</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{stage === 'complete' && t > (C as {supp: number}).supp ? 'all of it built in time: a supposition' : "this film's proposal"}</div>
+    {sheets.map((s, k) => <div key={k} style={{position: 'absolute', left: s.x, top: s.y, width: s.w, height: s.h, opacity: s.o, transform: `rotate(${s.r}deg)`,
+      background: `linear-gradient(130deg, #FBFBF7, ${PAPER} 50%, #D2D2CB)`, boxShadow: '0 20px 40px rgba(0,0,0,0.6)'}}>
+      {Array.from({length: 7}, (_, q) => <div key={q} style={{position: 'absolute', left: 24, right: 40 + 30 * hash(q, k), top: 50 + q * 38, height: 2, background: RULE}} />)}
+    </div>)}
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateX(${shift}px)`}}>
+      {/* the right leaf: domestic (inside the cover) */}
+      <div style={{position: 'absolute', left: SPINE + 10, top: TOP, width: LW, height: LH, opacity: cover * (stage === 'domestic' ? 1 : 1)}}>
+        <Leaf title="DOMESTIC HALF" sub="shares what the takeoff produces" subO={intro ? a(c.shares - 0.1) : 1} rule={EMB.hot} glow={glowD} items={DOM} written={dWritten} ticks={tickD} pulse={stage === 'domestic' ? pulse : 0.5} light={light} />
+        {intro && <div style={{position: 'absolute', inset: 0, background: '#000', opacity: 0.55 * (1 - a(c.dom - 0.1, 0.5))}} />}
+      </div>
+      {/* the turning leaf: the cover on its front, the international half on its back */}
+      <div style={{position: 'absolute', left: SPINE + 10, top: TOP, width: LW, height: LH, opacity: cover, transformOrigin: 'left center', transformStyle: 'preserve-3d',
+        transform: `perspective(2600px) rotateY(${-180 * open}deg)`}}>
+        <div style={{position: 'absolute', inset: 0, backfaceVisibility: 'hidden', background: `linear-gradient(130deg, #FBFBF7, ${PAPER} 50%, #D2D2CB)`, boxShadow: '0 30px 60px rgba(0,0,0,0.6)'}}>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 230, textAlign: 'center', fontFamily: F_NARRATOR, fontWeight: 500, fontStretch: '125%', fontSize: 84, letterSpacing: 14, color: INK,
+            clipPath: `inset(0 ${100 * (1 - (intro ? u01(t, c.pact - 0.1, c.pact + 0.4) : 1))}% 0 0)`}}>THE PACT</div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 350, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: INK, opacity: 0.8 * (intro ? a(c.set) : 1)}}>a set of agreements</div>
+          <div style={{position: 'absolute', left: 120, right: 120, top: 330, height: 3, background: INK, opacity: 0.8 * (intro ? a(c.pact) : 1)}} />
+          <svg width={LW} height={LH} style={{position: 'absolute', inset: 0}}><circle cx={LW / 2} cy={540} r={46} fill="none" stroke={INK} strokeOpacity={0.35} strokeDasharray="5 7" strokeWidth={2} /></svg>
+        </div>
+        <div style={{position: 'absolute', inset: 0, backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', opacity: dimI}}>{intlLeaf}</div>
+      </div>
     </div>
-    {head(L0 + 34, 'international half', 'keeps the takeoff under control', split, dimL)}
-    {head(MID + 40, 'domestic half', 'shares what the takeoff produces', domOn)}
-    {partsI > 0 && INTL.map((s, i) => item(s, i, ticksI ? ticksI[i] : null, L0 + 34, B0 - 200, dimL))}
-    {partsD > 0 && DOM.map((s, i) => item(s, i, ticksD ? ticksD[i] : null, MID + 40, B0 - 166, 1))}
-    {stage === 'complete' && <div style={{position: 'absolute', left: MX + 120, top: MY - 150, fontFamily: F_MACHINE, fontSize: 21, color: WHITE, opacity: smooth(u01(t, (C as {treaty: number}).treaty + 0.4, (C as {treaty: number}).treaty + 0.8))}}>China inside</div>}
-    <Caption t="The Pact: this film's proposal (illustrative). Ink = the machines' work; ember = people." o={stage === 'intro' ? on(C.pact, 0.5) : 1} />
+    <div style={{position: 'absolute', left: 110, top: 64, opacity: intro ? a(c.pact - 0.2) : 1}}>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 64, color: WHITE}}>The Pact</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{stage === 'complete' && t > c.supp - 0.6 ? 'all of it built in time: a supposition' : "this film's proposal"}</div>
+    </div>
+    <Caption t="The Pact: this film's proposal (illustrative)." o={intro ? a(c.pact) : 1} />
   </AbsoluteFill>;
 };

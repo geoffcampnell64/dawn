@@ -9,7 +9,7 @@
 #     the thinking group steps right before the 7th physical cube lands (sectionA/CubesB8.tsx).
 # N5 (B9 -> B10): one continuous push: it starts 1.3 s before L27 inside B8 (carpet + labels fade, network to full strength, glass
 #     outline in) and carries on at the same position, scale and speed into the Crowd (sectionB/b9push.ts; Crowd reads B8's real
-#     last-frame carpet geometry, B9_END). Hall.tsx unchanged.
+#     last-frame carpet geometry, B9_END); its "illustrative" caption fades in before the cut. Hall.tsx unchanged.
 # Renders the Part One preview entry src/p1/entry.tsx (same SECTION-B). L23 = take A (vo/P1v2/L23.mp3), muxed below.
 set -euo pipefail
 cd /home/user/Dawn/motion

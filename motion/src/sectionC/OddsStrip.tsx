@@ -26,7 +26,7 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
   const cCalc = cue('L35', 'calculate'), cPrec = cue('L35', 'precisely'), cPeople = cue('L35', 'people'), cOpt = cue('L35', 'optimistic');
   const cEst = cue('L35', 'estimates'), cOne = cue('L35', 'one'), cFour = cue('L35', 'four', 1, true);
   const cBridge = cue('L35', 'bridge'), cAir = cue('L35', 'airliner'), cFixed = cue('L35', 'not');
-  const draw = smooth(lin(T, t0, t0 + 0.5));                                     // the strip is up within half a second
+  const draw = 1;                                                                // the strip is up from the first frame
   const haze = snap((T - cCalc) / 0.5);
   const close = smooth(lin(T, cEst, cFour));                                     // the haze closes onto the 10-25 % band
   const lo = 0 + 10 * close, hi = 100 - 75 * close;
@@ -42,8 +42,8 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
     ctx.fillStyle = IVORY;
     for (let k = 0; k < 360; k++) {
       const u = (k + 0.5) / 360, p = lo + (hi - lo) * u, x = xp(p);
-      const h = 34 + 46 * hash(k, ep), al = a * (0.12 + 0.3 * hash(k * 7, ep));
-      ctx.globalAlpha = al; ctx.fillRect(x - 0.7, Y0 - h, 1.4, 2 * h);
+      const h = 26 + 50 * hash(k, ep), al = a * (0.14 + 0.34 * hash(k * 7, ep));   // below the axis, clear of the % labels
+      ctx.globalAlpha = al; ctx.fillRect(x - 0.7, Y0 + 14, 1.4, h);
     }
     ctx.globalAlpha = 1;
   }, [T]);

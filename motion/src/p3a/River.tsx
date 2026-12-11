@@ -133,7 +133,7 @@ const OPEN_TOP = RIVER.filter((r) => r.rank <= 10 && !r.solved);
 // v06: a still wide frame (1684 -> beyond today) for the two intro strands, a push into the Riemann strand's end for the proof,
 // then the v05 moves for L67. FL_RHE = the Riemann strand's end in its flat (intro) layout.
 const FL_RHE: [number, number] = [XR, FLAT_Y.get(RH)!];
-const WIDE: [number, number, number] = [950, 461, 1.37];
+const WIDE: [number, number, number] = [950, 400, 1.37];
 const KEYS: [number, number, number, number][] = [
   [A - 0.8, WIDE[0], WIDE[1], WIDE[2] - 0.03],
   [w('mathematics,'), WIDE[0], WIDE[1], WIDE[2]],                          // Goldbach draws itself across the centuries
@@ -344,7 +344,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   if (labels > 0) {
     const lab = (th0: Th, s: string, col: string, o: number, dy: number) => {
       const y = SY(lv(th0).end[1]) + TY.label * 0.33 + dy;
-      if (y > -30 && y < 1110) text(ctx, s, SX(XR) + 46, y, TY.label, col, o * (1 - 0.45 * rySec), {w: 500});
+      if (y > -30 && y < 1110) text(ctx, s, SX(XR) + 46, y, TY.label, col, o * (1 - rySec), {w: 500});
     };
     lab(GB, 'Goldbach: still open, 284 years', PAPER, labels, -5);
     lab(RH, 'Riemann: solved after 167 years', MINT, labels, 5);
@@ -371,12 +371,12 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     ys.forEach((yr, k) => {
       const on = rp(head, yr, yr + 6) * introOn; if (on <= 0) return;
       const q = th.pts[Math.min(th.pts.length - 1, Math.round((yr - th0.year!) / 0.75))], pp = TRIED_P[k + (th0 === RH ? 5 : 0)];
-      drawPerson(ctx, pp, t, SX(q[0]), SY(q[1]) - 3, 30 * Math.min(1.25, z / 1.37), {alpha: on, write: idleWrite(pp, t)});
+      drawPerson(ctx, pp, t, SX(q[0]), SY(q[1]) - 3, 42 * Math.min(1.25, z / 1.37), {alpha: on, write: idleWrite(pp, t)});
     });
   }
   {
     const q = gbL.pts[Math.round((1923 - 1742) / 0.75)], o = rp(headYear(GB, t), 1923, 1929) * (1 - rp(t, w('Riemann') - 0.5, w('Riemann')));
-    text(ctx, 'people who made progress', SX(q[0]) - 14, SY(q[1]) - 54, TY.label, EMBER, o);
+    text(ctx, 'people who made progress', SX(q[0]) - 14, SY(q[1]) - 66, TY.label, EMBER, o);
   }
   // still open (Goldbach) at today, during the intro
   text(ctx, 'still open', SX(XR) + 50, SY(gbL.end[1]) + 10, TY.label, PAPER, introOn * rp(headYear(GB, t), TE - 0.3, TE + 0.01) * rp(1 / z, 1 / 2, 1 / 1.6));
@@ -467,49 +467,44 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     const crowdOn = rp(t, B + 22.16, B + 22.7);                          // "human mathematicians"
     const t12 = rp(t, B + 23.68, B + 24.5), t35 = rp(t, B + 25.08, B + 26.2);
     const yStart = 2026.9 - 120.9 * t12 - 230 * t35 * t12;                 // where the crowd stands (start year)
-    const start0 = crowdOn > 0 && t12 <= 0 ? 1906 : yStart;
-    const bx0 = SX(X(t12 > 0 ? start0 : 1906)), bx1 = SX(XR), by0 = Math.min(SY(AXY), 1004) + 118, by1 = by0 + 112;
-    // the work band: filled from the start year forward to today (12,000), then back to 1676 (up to 35,000, lighter)
-    const fill12 = t12, x12 = SX(X(1906)), x35 = SX(X(yStart));
-    if (fill12 > 0) {
-      ctx.fillStyle = rgba(EMBER, 0.22 * rySec); ctx.fillRect(x12, by0, (bx1 - x12) * fill12, by1 - by0);
-      ctx.strokeStyle = rgba(EMBER, 0.8 * rySec); ctx.lineWidth = 1.5; ctx.strokeRect(x12, by0, (bx1 - x12) * fill12, by1 - by0);
-      for (let r = 0; r < 12; r++) for (let k = 0; k < 40; k++) {              // work flowing toward today
-        const xx = x12 + ((flow * 1.6 + hash(r * 97 + k) * 4000 + k * 37) % Math.max(1, (bx1 - x12) * fill12));
-        ctx.fillStyle = rgba(EMBER, 0.55 * rySec); ctx.fillRect(xx, by0 + 6 + r * 8.6, 6, 1.4);
-      }
+    const bx1 = SX(XR), by0 = Math.min(SY(AXY), 1004) + 130, by1 = by0 + 128;
+    // the work band: 1906 -> today on "twelve thousand" (it fills forward in time), then back to 1676 (dashed, the upper fit)
+    const x12 = SX(X(1906)), x35 = SX(X(yStart));
+    if (t12 > 0) {
+      ctx.fillStyle = rgba(EMBER, 0.2 * rySec); ctx.fillRect(x12, by0, (bx1 - x12) * t12, by1 - by0);
+      ctx.strokeStyle = rgba(EMBER, 0.8 * rySec); ctx.lineWidth = 1.5; ctx.strokeRect(x12, by0, (bx1 - x12) * t12, by1 - by0);
     }
     if (t35 > 0) {
-      ctx.fillStyle = rgba(EMBER, 0.1 * rySec); ctx.fillRect(x35, by0, x12 - x35, by1 - by0);
+      ctx.fillStyle = rgba(EMBER, 0.09 * rySec); ctx.fillRect(x35, by0, x12 - x35, by1 - by0);
       ctx.setLineDash([6, 5]); ctx.strokeStyle = rgba(EMBER, 0.7 * rySec); ctx.lineWidth = 1.5; ctx.strokeRect(x35, by0, x12 - x35, by1 - by0); ctx.setLineDash([]);
     }
+    // dimension lines on the same time axis: 120 years above the band, 350 years below it (the spoken 12,000 and 35,000 / 100)
+    const dim = (xa: number, y: number, s: string, o: number, up: boolean) => {
+      if (o <= 0) return;
+      ctx.fillStyle = rgba(PAPER, 0.7 * o); ctx.fillRect(xa, y, bx1 - xa, 1.5); ctx.fillRect(xa, y - 7, 1.5, 15); ctx.fillRect(bx1 - 1.5, y - 7, 1.5, 15);
+      text(ctx, s, (xa + bx1) / 2, up ? y - 14 : y + 36, TY.body, PAPER, o, {w: 600, align: 'center'});
+    };
+    dim(x12, by0 - 14, '120 years', rySec * rp(t, B + 24.0, B + 24.5), true);
+    dim(SX(X(1676)), by1 + 16, '350 years', rySec * rp(t, B + 25.9, B + 26.4), false);
+    // the crowd: 100 figures (5 rows x 20) at the start of the band, writing; they move back to 1676 on "thirty-five thousand"
+    const CW = 17.5, RH2 = 21, cx0 = (t12 > 0 ? x35 : SX(X(1906))) + 14;
+    for (let k = 0; k < 100; k++) {
+      const row = Math.floor(k / 20), col = k % 20, pp = CROWD[k];
+      const lag = t35 > 0 && t35 < 1 ? (hash(k + 5) - 0.5) * 16 * Math.sin(Math.PI * t35) : 0;
+      const x = cx0 + col * CW + (row % 2) * CW * 0.5 + lag, y = by0 + 34 + row * RH2;
+      const a = crowdOn * rySec * (0.6 + 0.4 * (row / 4)) * rp(crowdOn * 100, k * 0.6, k * 0.6 + 8);
+      drawPerson(ctx, pp, t, x, y, 32, {alpha: a, write: idleWrite(pp, t + k)});
+    }
+    text(ctx, '100 mathematicians, full time', 80, by0 - 24, TY.body, EMBER, rySec * crowdOn, {w: 600});
+  }
+  if (rySec > 0) {
+    const by0 = Math.min(SY(AXY), 1004) + 130, by1 = by0 + 128;
     // the machines: May -> Nov 2026, a sliver at the end of the same axis
     const mo = rp(t, B + 26.6, B + 27.2) * rySec;
     if (mo > 0) {
       ctx.fillStyle = rgba(MINT, mo); ctx.fillRect(SX(XF) - 1, by0 - 6, Math.max(4, SX(XR) - SX(XF) + 2), by1 - by0 + 12);
       text(ctx, 'AI, since May 2026', SX(XR) + 18, by0 + 66, TY.body, MINT, mo, {w: 600});
     }
-    // start-year labels under the band (they stay where they land)
-    text(ctx, '1906', x12, by1 + 36, TY.label, EMBER, rySec * rp(t, B + 24.2, B + 24.6), {mono: true, align: 'center'});
-    text(ctx, '1676', SX(X(1676)), by1 + 36, TY.label, EMBER, rySec * rp(t, B + 25.9, B + 26.3), {mono: true, align: 'center'});
-    // the crowd: 100 figures, 5 rows x 20, at the start year, writing; they walk back to 1676 on "thirty-five thousand"
-    const cxw = t12 > 0 ? SX(X(yStart)) : x12, CW = 15.5, RH2 = 21;
-    for (let k = 0; k < 100; k++) {
-      const row = Math.floor(k / 20), col = k % 20, pp = CROWD[k];
-      const lag = t35 > 0 && t35 < 1 ? (hash(k + 5) - 0.5) * 14 * Math.sin(Math.PI * t35) : 0;
-      const x = cxw - 10 * CW + col * CW + (row % 2) * CW * 0.5 + lag, y = by0 + 22 + row * RH2;
-      const a = crowdOn * rySec * (0.55 + 0.45 * (row / 4)) * rp(crowdOn * 100, k * 0.6, k * 0.6 + 8);
-      drawPerson(ctx, pp, t, x, y, 30, {alpha: a, write: idleWrite(pp, t + k)});
-    }
-    // one caption, fixed in place; the second figure is appended, nothing reflows
-    const c1 = '100 mathematicians, full time: ', c2 = '120 years', c3 = ' to 350 years';
-    const cy0 = Math.min(SY(AXY), 1004) + 80;
-    text(ctx, c1, 80, cy0 - 10, TY.body, EMBER, rySec * crowdOn, {w: 500});
-    ctx.font = font(500, TY.body); const w1 = ctx.measureText(c1).width;
-    text(ctx, c2, 80 + w1, cy0 - 10, TY.body, EMBER, rySec * rp(t, B + 23.9, B + 24.4), {w: 700});
-    ctx.font = font(700, TY.body); const w2 = ctx.measureText(c2).width;
-    text(ctx, c3, 80 + w1 + w2, cy0 - 10, TY.body, EMBER, rySec * rp(t, B + 25.6, B + 26.1), {w: 700});
-    void bx0; void start0;
   }
 
   // ---- time axis: sticks to the bottom of the frame when the river is close

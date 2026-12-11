@@ -17,6 +17,7 @@ import {KB, machB, poseB, T_LEAP0, T_LEAP1, T_PASS, Y_PASS, yearB} from './voxel
 import {CN} from './cubeNumbers';
 import {BigDate, fade, Key, Leader, ScaleBar, Source, Timeline, Txt, VHost, wipe} from './voxelKit';
 import {carpetFade, pushE, pushMap, U0} from '../sectionB/b9push';
+import {K as CK, Svg, Tag} from '../charts/ChartKit';
 export {KB} from './voxelCam';
 
 // ---- clock: frame 0 = L25's start on the Part One timeline (same frame SectionB's B8-B9 Sequence starts on) ----
@@ -142,6 +143,7 @@ export const CubesB8: React.FC = () => {
     <div style={{position: 'absolute', inset: 0, opacity: 1 - gone, transform: `translate(${push.cx - B9_END.cx}px, ${push.cy - B9_END.cy}px) scale(${push.z})`,
       transformOrigin: `${B9_END.cx}px ${B9_END.cy}px`}}><VHost world={world} /></div>
     <canvas ref={ink} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+    {gone > 0 && <div style={{opacity: gone}}><Svg><Tag x={64} y={1050} t="illustrative" size={28} c={CK.mist} mono /></Svg></div>}   {/* the Crowd's caption, in place before the cut */}
     <AbsoluteFill style={{opacity: 1 - gone}}>
     <BigDate year={year} op={1} sub="simulation" subC={VC.ink} />
     <Key op={1} voxel={1 - lin(u, SWAP, SWAP + 1)} />

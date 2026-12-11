@@ -4,7 +4,7 @@ import {renderStill, selectComposition} from '@remotion/renderer';
 import path from 'path'; import fs from 'fs';
 const BR = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const [out, ...jobs] = process.argv.slice(2);
-const AT = {takeoff: 10.6, cat: 78.106, unseen: 57.75, stamp: 71.493};
+const AT = {takeoff: 10.6, cat: 78.106, unseen: 57.75, stamp: 71.493, stretch: 5.7};
 fs.mkdirSync(out, {recursive: true});
 const serve = await bundle({entryPoint: path.resolve('entry.tsx'), publicDir: path.resolve('pub'), onProgress: () => {}});
 for (const j of jobs) {

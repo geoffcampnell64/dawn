@@ -12,8 +12,8 @@ import {buildPerson, drawPaper, drawPerson} from '../abstract/People';
 import {Caption, EMB, MIST, hash, smooth, snap, u01} from './kit';
 
 const AT = 71.493, END = 78.106, C_APPROVING = 73.72, C_NOLONGER = 75.0, C_FORMAL = 76.44;
-const rate = (t: number) => 0.9 * Math.exp(0.42 * Math.max(0, t - AT));            // papers per second out of the system (0.9 -> 14)
-const cap = (t: number) => (t < C_FORMAL ? 1.1 + 0.75 * Math.max(0, t - AT) : rate(t) * 1.05);   // what people manage to pass on
+const rate = (t: number) => 1.0 * Math.exp(0.5 * Math.max(0, t - AT));             // papers per second out of the system (1 -> 27)
+const cap = (t: number) => (t < C_FORMAL ? 0.9 + 0.45 * Math.max(0, t - AT) : rate(t) * 1.1);   // what people manage: then they stop reading
 const DESK = 905, FIG = 190;
 const XS = 1660, XR1 = 1270, XR2 = 900, XST = 520, XOUT = 330;                     // system, reader 1, reader 2, stamper, out-pile
 const PILE = [1430, 1080, 700];                                                       // in-trays: before reader 1, reader 2, stamper
@@ -31,20 +31,18 @@ const DEC = [
   'open outbound network access for research agents',
   'merge the system\'s redesign of its own monitor',
 ];
-// integrate: arrival times at each station (out of the system, past reader 1, past reader 2, stamped)
+// integrate: event times at each station (0 out of the system, 1 past reader 1, 2 past reader 2, 3 stamped). Stations only
+// pass what is waiting; a few papers wait at the start and the log already holds a few signed decisions.
+const PRE = [6, 3, 2], PRE_SIGNED = 6;
 const useFlow = () => useMemo(() => {
-  const ev: number[][] = [[], [], [], []], n = [4, 3, 2, 0];                          // a few already waiting at the start
-  const q = [0, 0, 0, 0];
-  for (let t = AT - 0.5; t < END + 0.2; t += 1 / 192) {
-    const dt = 1 / 192;
-    q[0] += rate(t) * dt; while (q[0] >= 1) { q[0] -= 1; ev[0].push(t); n[0]++; }
+  const ev: number[][] = [[], [], [], Array.from({length: PRE_SIGNED}, (_, k) => AT - (PRE_SIGNED - k) * 1.2)];
+  const q = [0, 0, 0, 0], dt = 1 / 192;
+  for (let t = AT; t < END + 0.2; t += dt) {
+    q[0] += rate(t) * dt; while (q[0] >= 1) { q[0] -= 1; ev[0].push(t); }
     for (let s = 1; s < 4; s++) {
-      const avail = (s === 1 ? n[0] : n[s - 1] - 0) - (s === 1 ? 0 : 0);
-      const waiting = (s === 1 ? n[0] - ev[1].length - 0 : ev[s - 1].length + [0, 3, 2][s - 1] - ev[s].length);
-      if (waiting <= 0 && s > 1) { q[s] = 0; continue; }
-      if (s === 1 && n[0] - 4 + 4 - ev[1].length <= 0) { q[s] = 0; continue; }
-      void avail;
-      q[s] += cap(t) * (s === 3 ? 1 : 1.04) * dt; while (q[s] >= 1) { q[s] -= 1; ev[s].push(t); }
+      const waiting = (s === 1 ? PRE[0] + ev[0].length : PRE[s - 1] + ev[s - 1].length) - (ev[s].length - (s === 3 ? PRE_SIGNED : 0));
+      if (waiting <= 0) { q[s] = 0; continue; }
+      q[s] += cap(t) * dt; if (q[s] >= 1) { q[s] -= 1; ev[s].push(t); }
     }
   }
   return ev;
@@ -56,8 +54,8 @@ export const Approvals: React.FC<{at: number}> = ({at = AT}) => {
   const ev = useFlow();
   const ppl = useMemo(() => [buildPerson(31), buildPerson(32), buildPerson(33)], []);
   const cnt = (s: number) => { const a = ev[s]; let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] <= t) lo = m + 1; else hi = m; } return lo; };
-  const N = [cnt(0) + 4, cnt(1), cnt(2), cnt(3)];
-  const piles = [N[0] - N[1], 3 + N[1] - N[2], 2 + N[2] - N[3]];
+  const N = [cnt(0), cnt(1), cnt(2), cnt(3)];
+  const piles = [PRE[0] + N[0] - N[1], PRE[1] + N[1] - N[2], PRE[2] + N[2] - (N[3] - PRE_SIGNED)];
   const formal = smooth(u01(t, C_FORMAL, C_FORMAL + 0.4));
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
@@ -70,14 +68,14 @@ export const Approvals: React.FC<{at: number}> = ({at = AT}) => {
     for (let k = 0; k < 9; k++) { ctx.fillStyle = hash(k, Math.floor(t * 6)) > 0.5 ? '#3FA7C9' : '#123B48'; ctx.fillRect(XS - 40 + (k % 3) * 34, 600 + Math.floor(k / 3) * 30, 18, 6); }
     // piles on the desk (stacked papers, slightly ragged), out-pile of approved papers on the left
     const stack = (x: number, n: number, stamped = false) => {
-      for (let k = 0; k < Math.min(n, 140); k++) {
-        const dx = (hash(k, x) - 0.5) * 10, y = DESK - k * 3.2;
-        ctx.fillStyle = k % 2 ? '#E9DCD3' : '#F5E6DE'; ctx.fillRect(x - 24 + dx, y - 3, 48, 3);
+      for (let k = 0; k < Math.min(n, 75); k++) {
+        const dx = (hash(k, x) - 0.5) * 12, y = DESK - k * 6;
+        ctx.fillStyle = '#5E5049'; ctx.fillRect(x - 25 + dx, y - 6, 50, 6); ctx.fillStyle = k % 2 ? '#E9DCD3' : '#F5E6DE'; ctx.fillRect(x - 24 + dx, y - 5, 48, 4);
         if (stamped && k % 3 === 0) { ctx.fillStyle = EMB.red; ctx.fillRect(x - 6 + dx, y - 3, 14, 2); }
       }
     };
     piles.forEach((n, i) => stack(PILE[i], n));
-    stack(XOUT, N[3], true);
+    stack(XOUT, N[3] - PRE_SIGNED + 4, true);
     // papers in flight between stations (each event = one paper leaving its station)
     const fly = (s: number, x0: number, x1: number) => {
       const d = Math.max(0.12, Math.min(0.45, 1.6 / rate(t)));
