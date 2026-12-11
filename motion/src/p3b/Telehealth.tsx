@@ -60,9 +60,9 @@ export const Telehealth: React.FC<{at: number}> = ({at}) => {
   const team = (i: number) => snap((s - 74.7 - i * 0.22) / 0.45);
   const unl = fade(s, 76.9, 77.3);
   const lit = fade(s, 78.4, 78.9), hist = fade(s, 80.1, 80.6);
-  const ansN = Math.floor(ANSWER.length * Math.min(1, Math.max(0, (s - 80.7) / 2.0)));
+  const ansN = Math.floor(ANSWER.length * Math.min(1, Math.max(0, (s - 80.7) / 1.7)));
   const ans = ANSWER.slice(0, ansN);
-  const citeOn = (k: string) => ans.includes(`[${k}]`) ? fade(s, 80.7 + ANSWER.indexOf(`[${k}]`) / ANSWER.length * 2.0, 81.0 + ANSWER.indexOf(`[${k}]`) / ANSWER.length * 2.0) : 0;
+  const citeOn = (k: string) => ans.includes(`[${k}]`) ? fade(s, 80.7 + ANSWER.indexOf(`[${k}]`) / ANSWER.length * 1.7, 81.0 + ANSWER.indexOf(`[${k}]`) / ANSWER.length * 1.7) : 0;
   // render the answer with chips for [n]
   const ansParts = ans.split(/(\[[^\]]*\]?)/).map((p, i) => /^\[[^\]]+\]$/.test(p) ? <Chip key={i} t={p.slice(1, -1)} on={1} /> : <span key={i}>{p.replace(/\[[^\]]*$/, '')}</span>);
   const shift = 0;
