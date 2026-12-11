@@ -474,6 +474,6 @@ export const Gain: React.FC = () => {
   </Svg>
     <DayTitle t="Fusion gain" sub="magnetic confinement · every dot a measured record" />
     <SimTag at={C.ten - 0.2} light />
-    <Svg><Src t="Records and Q contours: Wurzel & Hsu, Physics of Plasmas 29, 062103 (2022), peak values; contours for peaked profiles, low impurities · the early-2030s point is the simulation" /></Svg>
+    <Svg><Src t="Records and Q contours: Wurzel & Hsu, Phys. Plasmas 29, 062103 (2022); peaked profiles, low impurities · early-2030s point: simulation" /></Svg>
   </AbsoluteFill>;
 };

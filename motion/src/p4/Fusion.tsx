@@ -137,9 +137,9 @@ export const Steer: React.FC = () => {
         <Tag x={1390} y={762} t="sets the coil currents 10,000 times a second" size={19} c={K.mist} mono />
       </g>
       <g opacity={fade(s, C.steers, C.steers + 0.3)}><Tag x={110} y={860} t={`plasma shape: ${SNAMES[ku > 0.5 ? nxt : idx]}`} size={26} c="#FFE3FA" mono /></g>
-      <g opacity={mag}><Tag x={110} y={300} t="the magnets" size={30} c="#FFD9A8" /></g>
-      <g opacity={mat}><Tag x={110} y={344} t="the wall materials" size={30} c="#FFFFFF" /></g>
-      <g opacity={ctl}><Tag x={110} y={388} t="the control systems" size={30} c={INKS[5]} /></g>
+      <g opacity={mag}><Tag x={1390} y={812} t="designs the magnets," size={28} c="#FFD9A8" /></g>
+      <g opacity={mat}><Tag x={1390} y={846} t="the wall materials" size={28} c="#FFFFFF" /></g>
+      <g opacity={ctl}><Tag x={1390} y={880} t="and the control systems" size={28} c={INKS[5]} /></g>
     </Svg>
     <Title t="AI already steers plasma" sub="a tokamak, cut away · the shapes held on TCV, Lausanne" />
     <SimTag at={C.version} busy />

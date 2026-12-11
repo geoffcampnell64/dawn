@@ -26,7 +26,7 @@ const HOME: [number, number] = [174.76, -36.85];                           // th
 // never-before-seen virus or bacterium within a week of the first cases"), in v03 time
 const SENS = w('L77', 'Sensors') - 0.15, WW = w('L77', 'sewage') - 0.3, AIRP = w('L77', 'airport') - 0.2, CASES = w('L77', 'world', 2), SEQ = w('L77', 'spot') - 0.1,
   HIT = w('L77', 'never-before-seen'), FLAGT = w('L77', 'week');
-const DAY = (s: number) => Math.max(0, Math.min(5, Math.floor((s - CASES) / ((FLAGT - CASES) / 5.2))));   // stops when it is caught
+const DAY = (s: number) => Math.max(0, Math.min(5, Math.floor((s - CASES) / ((HIT + 0.25 - CASES) / 5.2))));   // day 5 as the unknown sequence is flagged
 const BASES = 'ACGT', BCOL: Record<string, string> = {A: '#7FE3FF', C: '#D4F000', G: '#F5E6DE', T: '#7A9CFF'};
 
 export const Outbreak: React.FC<{at: number}> = ({at}) => {
@@ -85,7 +85,7 @@ export const Outbreak: React.FC<{at: number}> = ({at}) => {
       </div>
       <div style={{position: 'absolute', left: 700, top: 80, width: 640, fontFamily: F_MACHINE, fontSize: 16, color: MIST}}>human 62% · known bacteria 31% · known viruses 6.6% · <span style={{color: FLAG}}>unknown 0.4%</span></div>
       <div style={{position: 'absolute', left: 1380, top: 30, width: 330, fontFamily: F_MACHINE, fontSize: 21, lineHeight: 1.3, color: FLAG, opacity: fade(s, HIT, HIT + 0.25)}}>no match in any database: a new virus</div>
-      <div style={{position: 'absolute', left: 1380, top: 100, width: 400, fontFamily: F_MACHINE, fontSize: 21, color: COOL, opacity: fade(s, FLAGT, FLAGT + 0.2)}}>flagged on day 5</div>
+      <div style={{position: 'absolute', left: 1380, top: 100, width: 400, fontFamily: F_MACHINE, fontSize: 21, color: COOL, opacity: fade(s, HIT + 0.3, HIT + 0.5)}}>flagged on day 5</div>
     </div>
   </AbsoluteFill>;
 };

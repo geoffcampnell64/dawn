@@ -275,8 +275,8 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
     // the thermal image: the copper radiates (ember field round the trace, flickering), the glass stays cold
-    if (mO > 0) drawHeat(ctx, (x, y) => { const d = Math.abs(y - yM), inside = x > x0 && x < x1 ? 1 : 0.2, flick = 0.85 + 0.15 * Math.sin(s * 9 + x / 60);
-      return 0.05 + mO * inside * flick * (0.86 * Math.exp(-(d * d) / (2 * 34 * 34)) + 0.3 * Math.exp(-(d * d) / (2 * 120 * 120))); }, 8, 7);
+    if (mO > 0) drawHeat(ctx, (x, y) => { const d = Math.abs(y - yM), inside = x > x0 && x < x1 ? 1 : 0.2, flick = 0.93 + 0.07 * Math.sin(s * 9 + x / 140);
+      return 0.05 + mO * inside * flick * (0.66 * Math.exp(-(d * d) / (2 * 34 * 34)) + 0.3 * Math.exp(-(d * d) / (2 * 120 * 120))); }, 8, 7);
     // glass: cladding and core
     ctx.globalAlpha = gO;
     const cl = ctx.createLinearGradient(0, yG - 60, 0, yG + 60);
