@@ -191,3 +191,26 @@ assets (SEM, *Anopheles*, pupae, embryos, school, health worker) — all already
 Optional Hammond 2021 gene-drive cage **figure (CC BY)** if a real reference is wanted.
 
 **No paid generation.** Everything above is code + existing free footage.
+
+---
+
+## 7. Built (11 Dec, Geoff's decisions)
+
+Screwworm NOT shown (only the model for the drawing: front from the edges, barrier zone, region by region). Built in
+`motion/src/p3b/` (house fonts, d3-geo equal-earth + world-atlas 50m), every L75 phrase changes the picture:
+
+| t (s) | Phrase | Picture |
+|---|---|---|
+| 0–12.1 | deaths / cure ~2030 / vaccine ~90% | SEM (kept), three number lines, one per phrase |
+| 12.1–15.7 | "raise mosquitoes by the million" | pupae footage + count to 14,400,000 (Debug, Fresno 2018) |
+| 15.7–17.6 | "sort out the males with machine vision" | machine-vision boxes (illustrative) |
+| 17.6–19.8 | "release males that produce no offspring" | females drop, males "release"; "their eggs never hatch" |
+| 19.8–22.7 | "the population shrinks with every generation" | generation counter 1→6 + dashed falling curve; endpoint **−95.5% measured, Fresno 2018** |
+| 22.7–27.4 | "Aimed at the mosquitoes … rearing to release" | WHO/OWID 2024 deaths per country (measured), then AI-run release sites |
+| 27.4–31.0 | "pushes the disease back one region at a time" | SIMULATION: dashed release fronts + hatched barrier, 11 regions edge → core, counter, camera onto Africa |
+| 31.0–39.0 | gene drive clauses | 4-row build: normal trait (~half) → gene drive floods → limits itself / reversed; "today: confined to labs and indoor cages" |
+| 39.0–42.9 | "most deaths are small children, every region cleared" | the same map, simulation further on; 3 in 4 under five (WHO); cleared land warms |
+| 42.9–46.7 | "more children reaching school age" | real footage, Pixabay 292155 (credit in the description only) |
+
+Files: `Sorting.tsx` (mechanism), `Pushback.tsx` (map, parts a/b), `GeneDrive.tsx`, data `data/malaria2024.json`
+(`tools/data/export_malaria_map.py`). Anopheles clip and embryos still now unused.

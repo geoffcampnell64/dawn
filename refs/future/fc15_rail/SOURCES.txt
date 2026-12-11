@@ -1,3 +1,5 @@
 # fc15_rail: reference files (untrusted downloads, reference only; nothing executed)
 # file | title | author | licence | page | note
 # cited sources (not downloadable from this sandbox): see docs/future_refs_earth.md
+commons_Gleisbauarbeiten_Stuttgart21.jpg | 'Gleisbauarbeiten Stuttgart21.jpg' | SPORTHEFT.DE Marco Cinquemani | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Gleisbauarbeiten_Stuttgart21.jpg | NOT YET DOWNLOADED (Commons 429): queued in refs/future/commons_queue_earth.txt
+commons_Track-Laying_machine_CPG500.jpg | 'Track-Laying machine CPG500.jpg' | Dwifa Bagaskoro S A | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Track-Laying_machine_CPG500.jpg | NOT YET DOWNLOADED (Commons 429): queued in refs/future/commons_queue_earth.txt

@@ -1,3 +1,4 @@
 # fc09_sez_port: reference files (untrusted downloads, reference only; nothing executed)
 # file | title | author | licence | page | note
 # cited sources (not downloadable from this sandbox): see docs/future_refs_earth.md
+commons_PortofTangerMed1.jpg | 'PortofTangerMed1.jpg' | Adam Cli | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:PortofTangerMed1.jpg | NOT YET DOWNLOADED (Commons 429): queued in refs/future/commons_queue_earth.txt

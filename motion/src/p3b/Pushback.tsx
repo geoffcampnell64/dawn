@@ -27,11 +27,11 @@ const heat = (d: number) => { let c = STEPS[0][1]; for (const [v, col] of STEPS)
 // AI-run rearing + release site [lon, lat]; `a`/`b` = sim seconds when the front starts / finishes crossing the region
 type Region = {name: string; members: string[]; hub: [number, number]; a: number; b: number; label?: [number, number]};
 const REGIONS: Region[] = [
-  {name: 'the Americas', members: ['Haiti', 'Venezuela', 'Brazil', 'Peru', 'Guyana', 'Colombia', 'Bolivia', 'Mexico', 'Ecuador', 'Suriname', 'Panama', 'Honduras', 'Guatemala', 'Nicaragua', 'Dominican Rep.'], hub: [-60, -3], a: 27.5, b: 28.8},
-  {name: 'South Asia', members: ['India', 'Pakistan', 'Afghanistan', 'Bangladesh', 'Nepal', 'Yemen', 'Saudi Arabia', 'Iran'], hub: [78, 21], a: 27.8, b: 29.1},
-  {name: 'South-East Asia', members: ['Indonesia', 'Myanmar', 'Philippines', 'Thailand', 'Solomon Is.', 'Papua New Guinea', 'Timor-Leste', 'Cambodia', 'Laos', 'Vietnam', 'Malaysia', 'Vanuatu'], hub: [110, -7], a: 28.1, b: 29.4},
-  {name: 'Southern Africa', members: ['South Africa', 'Namibia', 'Botswana', 'Zimbabwe', 'Zambia', 'eSwatini'], hub: [28.3, -15.4], a: 28.7, b: 30.4, label: [22, -24]},
-  {name: 'the Horn of Africa', members: ['Djibouti', 'Somalia', 'Eritrea', 'Ethiopia', 'Sudan'], hub: [38.7, 9.0], a: 30.0, b: 31.7, label: [44, 13]},
+  {name: 'the Americas', members: ['Haiti', 'Venezuela', 'Brazil', 'Peru', 'Guyana', 'Colombia', 'Bolivia', 'Mexico', 'Ecuador', 'Suriname', 'Panama', 'Honduras', 'Guatemala', 'Nicaragua', 'Dominican Rep.'], hub: [-60, -3], a: 27.5, b: 28.6},
+  {name: 'South Asia', members: ['India', 'Pakistan', 'Afghanistan', 'Bangladesh', 'Nepal', 'Yemen', 'Saudi Arabia', 'Iran'], hub: [78, 21], a: 27.7, b: 28.8},
+  {name: 'South-East Asia', members: ['Indonesia', 'Myanmar', 'Philippines', 'Thailand', 'Solomon Is.', 'Papua New Guinea', 'Timor-Leste', 'Cambodia', 'Laos', 'Vietnam', 'Malaysia', 'Vanuatu'], hub: [110, -7], a: 27.9, b: 29.0},
+  {name: 'Southern Africa', members: ['South Africa', 'Namibia', 'Botswana', 'Zimbabwe', 'Zambia', 'eSwatini'], hub: [28.3, -15.4], a: 28.3, b: 29.6, label: [22, -24]},
+  {name: 'the Horn of Africa', members: ['Djibouti', 'Somalia', 'Eritrea', 'Ethiopia', 'Sudan'], hub: [38.7, 9.0], a: 29.6, b: 31.5, label: [44, 13]},
   {name: 'Madagascar and the islands', members: ['Madagascar', 'Comoros', 'Cabo Verde', 'São Tomé and Principe'], hub: [47.5, -18.9], a: 31.7, b: 33.0, label: [47, -24]},
   {name: 'the western Sahel', members: ['Senegal', 'Gambia', 'Guinea-Bissau', 'Mauritania', 'Mali'], hub: [-17, 14.7], a: 32.3, b: 34.0, label: [-12, 20]},
   {name: 'East Africa', members: ['Kenya', 'Tanzania', 'Uganda', 'Rwanda', 'Burundi', 'S. Sudan', 'Mozambique', 'Malawi'], hub: [36.8, -1.3], a: 33.1, b: 35.0, label: [38, -8]},
@@ -62,7 +62,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
       .map(([n, d], i) => ({n, d, i, p: new Path2D(path(byName[n] as never) ?? '')}));
     const core = P(CORE);
     const regions = REGIONS.map((r) => {
-      const fs = r.members.map((m) => byName[m]).filter(Boolean);
+      const fs = r.members.filter((m) => (DEATHS[m] ?? 0) > 0).map((m) => byName[m]).filter(Boolean);   // only countries with deaths in 2024
       const p = new Path2D(); fs.forEach((f) => p.addPath(new Path2D(path(f as never) ?? '')));
       // screen bounds of the region (only the parts in frame), for the sweep
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -164,7 +164,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
        [27.45, 99, 'Pushed back, one region at a time', 'SIMULATION · release front from the edges, a barrier of releases ahead of it']]
     : [[39.0, 41.8, 'Most of those deaths are small children', 'about 3 in 4 malaria deaths in Africa are children under five · WHO'],
        [41.84, 99, 'Every region cleared', 'more children live to reach school age · SIMULATION']];
-  const nig = scr(P([8.2, 9.4])), drc = scr(P([23.5, -2.8])), hubLab = scr(G.regions[7].hubXY);
+  const nig = scr(P([8.2, 9.4])), drc = scr(P([22, -3.5])), sea1 = scr(P([-4, -1])), sea2 = scr(P([-4, -9])), hubLab = scr(G.regions[7].hubXY);
   const nigeria = G.burdened.find((c) => c.n === 'Nigeria')!, congo = G.burdened.find((c) => c.n === 'Dem. Rep. Congo')!;
   const justCleared = G.regions.filter((r) => r.label && sim >= r.b && sim < r.b + 2.2);
   return <AbsoluteFill style={{background: '#000'}}>
@@ -172,8 +172,12 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 22%)'}} />
     {heads.map(([a0, a1, h, s], i) => <Head key={i} t={h} sub={s} o={(i === 0 && part === 'a' ? 1 : a(a0, 0.35)) * (1 - a(a1 - 0.3, 0.3))} />)}
     {/* burden labels: direct, on the two heaviest countries */}
-    <Lab x={nig[0] + 8} y={nig[1] - 22} t={`Nigeria ${Math.round(nigeria.d / 1000)},000`} size={22} mono o={a(23.6) * (1 - kids)} />
-    <Lab x={drc[0] - 40} y={drc[1] - 12} t={`DR Congo ${Math.round(congo.d / 1000)},000`} size={22} mono o={a(23.8) * (1 - kids)} />
+    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: (1 - kids)}}>
+      <line x1={sea1[0] + 6} y1={sea1[1]} x2={nig[0]} y2={nig[1]} stroke={PAPER} strokeWidth={1.2} opacity={a(23.6)} />
+      <line x1={sea2[0] + 6} y1={sea2[1]} x2={drc[0]} y2={drc[1]} stroke={PAPER} strokeWidth={1.2} opacity={a(23.8)} />
+    </svg>
+    <Lab x={sea1[0]} y={sea1[1] - 14} t={`Nigeria ${Math.round(nigeria.d / 1000)},000`} size={22} mono o={a(23.6) * (1 - kids)} right />
+    <Lab x={sea2[0]} y={sea2[1] - 14} t={`DR Congo ${Math.round(congo.d / 1000)},000`} size={22} mono o={a(23.8) * (1 - kids)} right />
     {/* the heat key (deaths a year), only while the burden is the subject */}
     <div style={{position: 'absolute', left: 110, top: 200, fontFamily: F_MACHINE, fontSize: 19, color: MIST, opacity: part === 'a' ? a(23.2) * (1 - a(27.2)) : 0}}>
       deaths a year
@@ -194,7 +198,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
     <div style={{position: 'absolute', right: 110, bottom: 96, padding: '8px 14px', border: `2px dashed ${COOL_GLOW}`, fontFamily: F_MACHINE, fontSize: 22, color: COOL_GLOW, opacity: simOn, background: 'rgba(0,0,0,0.55)'}}>
       SIMULATION · illustrative order, not a forecast</div>
     <Source t={part === 'a'
-      ? 'Deaths: WHO Global Health Observatory via Our World in Data, 2024 estimates · push-back simulated: release sites, order and front illustrative'
+      ? 'Deaths: WHO Global Health Observatory via Our World in Data (2024 est.) · push-back simulated, illustrative'
       : 'Under-five share: WHO World Malaria Report · push-back simulated: order and front illustrative'} />
   </AbsoluteFill>;
 };

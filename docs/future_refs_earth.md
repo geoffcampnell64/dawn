@@ -487,8 +487,16 @@ L129, P6-013 (replaces the real ER-2 clip). Narration (VO v6, Part 6 seconds): "
 ---
 
 ## 14. Saved reference files
-See each `refs/future/<clip>/SOURCES.txt`. Files saved this session:
-(filled in below)
+Each `refs/future/<clip>/SOURCES.txt` lists file, title, author, licence and page. Binaries are git-ignored (`/refs/future/**/*.jpg|png|webp|pdf`).
+- **Saved:** `fc32_sai_lofter/nasa_ED08-0053-07.jpg`, `fc32_sai_lofter/nasa_AFRC2026-0012-420.jpg` (NASA, PD); `fc06_08_fusion/arxiv_1409.3540_ARC_sorbom2015.pdf` (arXiv, REF ONLY).
+- **Licence confirmed, download blocked** (upload.wikimedia.org answered 429 for 20+ min; thumbnails host not allowed): 17 Commons files, listed with licences in the SOURCES files and as a ready queue in `refs/future/commons_queue_earth.txt` (format `dest_dir|File:Title`, the same as `tools/source/commons_fetch.sh`). Run it from Geoff's PC: `bash tools/source/commons_fetch.sh refs/future/commons_queue_earth.txt` (the script `cd`s to the repo; it sleeps 25 s between files).
+  - fc06_08_fusion: 4 × ITER by ORNL (CC BY 2.0), 6 × W7-X (CC BY / BY-SA), JET ICRF discharge (CC BY 3.0)
+  - fc15_rail: CPG500 (CC BY-SA 4.0), Stuttgart 21 track works (CC BY 4.0)
+  - fc16_shipyard: HHI Ulsan from Jujeon (CC0)
+  - fc18_precision_fermentation: Dugges fermentation tanks (CC0)
+  - fc09_sez_port: PortofTangerMed1 (CC BY-SA 4.0)
+  - fc14_desal: Sea of greenhouses, Almería (Copernicus, attribution)
+- **Searches not completed** (Commons API throttled): potroom, chlor-alkali cell room, industrial fermenters, Orca/Mammoth, RO desal halls, seared-steak photo, Category:Cultured meat, dry-dock aerials. Run `python3 -I tools/source/openverse.py . FC11 "aluminium smelter potroom"` (etc.) when Openverse is not throttling.
 
 ## 15. Cost vs caps (if everything above is generated; nothing run)
 | Clip | Stills (exp.) | Video (exp.) | Expected | Caps (worst) |

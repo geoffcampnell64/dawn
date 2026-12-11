@@ -145,7 +145,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
     <Lab x={1810} y={70} t={`${tally.toLocaleString('en-GB')} languages`} size={30} mono c={MIST} right o={fade(t, C.more - 0.1, C.more + 0.3) * (1 - fade(t, z0 + 0.6, z0 + 1.2))} />
     <Lab x={1810} y={116} t={t < C.endangered ? 'more than 4 in 10' : 'more than 4 in 10 are endangered'} size={44} right o={o4} />
     <Lab x={110} y={70} t="New Guinea" size={46} o={fade(t, C.tools, C.tools + 0.5)} />
-    <Lab x={110} y={128} t={t < p0 ? 'Madang, Papua New Guinea · each dot a community\'s language' : 'the island and its neighbours · every dot a language'}
+    <Lab x={110} y={128} t={t < p0 ? 'Papua New Guinea · each dot one community\'s language' : 'the island and its neighbours · every dot a language'}
       size={22} mono c={MIST} o={fade(t, C.communities, C.communities + 0.5)} />
     <Lab x={110} y={164} t="their own tutors · their stories recorded" size={22} mono c={WHITE} o={fade(t, C.build, C.build + 0.4) * (1 - fade(t, p0, p0 + 0.4))} />
     <Caption t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · 'more than 4 in 10 endangered': Ethnologue (SIL) · relief: NASA Blue Marble · tutors and recordings illustrative"

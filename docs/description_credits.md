@@ -16,6 +16,7 @@ Footage and photos from Pixabay (Pixabay Content License), including:
 - Pixabay 243809
 - Pixabay 29342 (Pentapfel
 - Pixabay 29342 by Pentapfel
+- Pixabay 292155 by seyhmuskino (schoolchildren, Part Three L75)
 - Pixabay 41825, LadislavBur
 - Pixabay 41825, the drone's next pass
 - Pixabay 41826

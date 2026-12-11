@@ -33,3 +33,25 @@ All 37 are listed with direct links in `docs/commons_download_list.md`. Open eac
 | F22 | P6 · L129 | **High-altitude aircraft taking off / contrail at altitude** (reference/back-up for the aerosol aircraft) | 10 s video | Pixabay "high altitude aircraft", "contrail sky"; NASA ER-2 (have) |
 
 Anything you can't find in ~5 minutes: skip it and tell me which IDs; I'll fall back to code or the generated-image list.
+
+## C. Extra Commons files already found by the research agent (same method: open → Original file → save)
+
+1. [fc06_08_fusion] [A segment of the Wendelstein 7-X vacuum vessel.jpg](https://commons.wikimedia.org/wiki/File%3AA_segment_of_the_Wendelstein_7-X_vacuum_vessel.jpg)
+2. [fc18_precision_fermentation] [Dugges - Fermentation tanks.jpg](https://commons.wikimedia.org/wiki/File%3ADugges_-_Fermentation_tanks.jpg)
+3. [fc06_08_fusion] [Experimental hall of the Wendelstein 7-X stellarator at IPP Greifswald 01.jpg](https://commons.wikimedia.org/wiki/File%3AExperimental_hall_of_the_Wendelstein_7-X_stellarator_at_IPP_Greifswald_01.jpg)
+4. [fc06_08_fusion] [Experimental hall of the Wendelstein 7-X stellarator at IPP Greifswald 03.jpg](https://commons.wikimedia.org/wiki/File%3AExperimental_hall_of_the_Wendelstein_7-X_stellarator_at_IPP_Greifswald_03.jpg)
+5. [fc15_rail] [Gleisbauarbeiten Stuttgart21.jpg](https://commons.wikimedia.org/wiki/File%3AGleisbauarbeiten_Stuttgart21.jpg)
+6. [fc16_shipyard] [Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg](https://commons.wikimedia.org/wiki/File%3AHyundai_Heavy_Industries_Ulsan_Shipyard_from_Jujeon_Beacon_Mound_-_2023-07-24.jpg)
+7. [fc06_08_fusion] [ITER Tokamak and Plant Systems (2016) (41783636452).jpg](https://commons.wikimedia.org/wiki/File%3AITER_Tokamak_and_Plant_Systems_%282016%29_%2841783636452%29.jpg)
+8. [fc06_08_fusion] [ITER central building construction (41767823552).jpg](https://commons.wikimedia.org/wiki/File%3AITER_central_building_construction_%2841767823552%29.jpg)
+9. [fc06_08_fusion] [ITER construction in 2018 (41809718461).jpg](https://commons.wikimedia.org/wiki/File%3AITER_construction_in_2018_%2841809718461%29.jpg)
+10. [fc06_08_fusion] [Iter aerial 2017 Halfway to first plasma (45588568915).jpg](https://commons.wikimedia.org/wiki/File%3AIter_aerial_2017_Halfway_to_first_plasma_%2845588568915%29.jpg)
+11. [fc06_08_fusion] [Joint European Torus ICRF discharge and magnetic flux.jpg](https://commons.wikimedia.org/wiki/File%3AJoint_European_Torus_ICRF_discharge_and_magnetic_flux.jpg)
+12. [fc09_sez_port] [PortofTangerMed1.jpg](https://commons.wikimedia.org/wiki/File%3APortofTangerMed1.jpg)
+13. [fc14_desal] [The sea of greenhouses, Almería.jpg](https://commons.wikimedia.org/wiki/File%3AThe_sea_of_greenhouses%2C_Almer%C3%ADa.jpg)
+14. [fc15_rail] [Track-Laying machine CPG500.jpg](https://commons.wikimedia.org/wiki/File%3ATrack-Laying_machine_CPG500.jpg)
+15. [fc06_08_fusion] [W7-X torus-hall 2020-01 3.jpg](https://commons.wikimedia.org/wiki/File%3AW7-X_torus-hall_2020-01_3.jpg)
+16. [fc06_08_fusion] [Wendelstein 7-X.jpg](https://commons.wikimedia.org/wiki/File%3AWendelstein_7-X.jpg)
+17. [fc06_08_fusion] [Wendelstein7-X Torushall-2011.jpg](https://commons.wikimedia.org/wiki/File%3AWendelstein7-X_Torushall-2011.jpg)
+
+Note: these already cover F11 (ITER, ORNL photos CC BY 2.0), F12 (JET plasma), F13 (Wendelstein 7-X), F16 (CPG500 track-layer), F17 (Ulsan shipyard) and F18 (Dugges tanks), so for those IDs just download these instead of searching.

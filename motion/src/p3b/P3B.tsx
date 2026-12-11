@@ -10,6 +10,8 @@ import {Ageing, Averted, Causes, Endo, LifeExp, Mice} from './Charts';
 import {Sensors, Team} from './Codes';
 import {Firsts} from './Firsts';
 import {Sorting} from './Sorting';
+import {Pushback} from './Pushback';
+import {GeneDrive} from './GeneDrive';
 import {Night} from './Night';
 import {Retina} from './Retina';
 
@@ -19,21 +21,25 @@ export const P3B_FRAMES = Math.round(P3B_SECONDS * FPS);
 
 type Shot = {at: number; end: number; el: (at: number) => React.ReactNode};
 const SHOTS: Shot[] = [
-  // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ..."
+  // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ... a vaccine ... ninety percent"
+  // the microscope shot (kept), a number per phrase
   {at: 0, end: 12.1, el: () => <><Still25 img="p3b/rbc_sem.jpg" push={0.09} drift={[0.016, 0.006]} />
-    <Says at={1.3} big="610,000 deaths a year" small="malaria, 2024 · WHO World Malaria Report" until={8.3} />
+    <Says at={1.3} big="610,000 deaths a year" small="malaria, 2024 · WHO World Malaria Report" until={3.7} />
+    <Says at={3.95} big="single-dose cure · ~2030" small="forecast" until={8.3} />
+    <Says at={8.5} big="vaccine ~90% effective" small="a few years later · forecast" until={12.1} />
     <Source t="Red blood cell infected with malaria parasites, scanning electron micrograph · NIAID, public domain" /></>},
-  // "Projects like Debug ... raise mosquitoes by the million, sort out the males with machine vision ..."
+  // "Projects like Debug ... raise mosquitoes by the million, sort out the males with machine vision ... shrinks with every generation."
   {at: 12.1, end: 22.7, el: (at) => <Sorting at={at} />},
-  // "Aimed at the mosquitoes that carry malaria ... one region at a time"
-  {at: 22.7, end: 31.0, el: () => <><Clip src="p3b/anopheles.mp4" from={0} push={0.05} />
-    <Source t="Anopheles, the mosquito that carries malaria · Dunpharlain, Wikimedia Commons, CC BY-SA 4.0" /></>},
-  // "Gene drives ... wait until designs that limit themselves or can be reversed have been proven."
-  {at: 31.0, end: 39.0, el: () => <><Still25 img="p3b/embryos.jpg" push={0.08} drift={[0.016, 0.004]} />
-    <Source t="Aedes aegypti embryos lined up for gene injection · Vanaciass, Wikimedia Commons, CC BY 4.0" /></>},
-  // "... every region cleared shows up within a few years as more children reaching school age."
-  {at: 39.0, end: 46.7, el: () => <><Still25 img="p3b/school.jpg" push={0.07} drift={[0.014, 0.004]} />
-    <Source t="Children walking to school, Nigeria · Stibej, Wikimedia Commons, CC BY-SA 4.0" /></>},
+  // "Aimed at the mosquitoes that carry malaria and run by AI from rearing to release, the method pushes the disease back one region at a time."
+  {at: 22.7, end: 31.0, el: (at) => <Pushback at={at} part="a" />},
+  // "Gene drives, which spread a trait through a whole wild population, wait until designs that limit themselves or can be reversed have been proven."
+  {at: 31.0, end: 39.0, el: (at) => <GeneDrive at={at} />},
+  // "Because most of those deaths are of small children, every region cleared ..." (the same map, the simulation further on)
+  {at: 39.0, end: 42.9, el: (at) => <Pushback at={at} part="b" />},
+  // "... shows up within a few years as more children reaching school age." Real footage (Pixabay 292155; credit in the description)
+  {at: 42.9, end: 46.7, el: () => <><Clip src="p3b/school.mp4" from={2.0} push={0.04} />
+    <Says at={44.4} big="more children reaching school age" small="every region cleared, within a few years" until={46.7} />
+    <Source t="Schoolchildren · Pixabay video 292155 (seyhmuskino)" /></>},
   // "Tuberculosis follows in the early 2030s, with a cure that takes one or two months instead of four to six ..."
   {at: 46.7, end: 58.75, el: () => <><Still25 img="p3b/tb_sem.jpg" push={0.08} drift={[-0.014, 0.006]} />
     <Says at={50.5} big="4–6 months → 1–2 months" small="tuberculosis treatment, today → forecast" until={58.6} />

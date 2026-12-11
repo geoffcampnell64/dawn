@@ -1,3 +1,4 @@
 # fc14_desal: reference files (untrusted downloads, reference only; nothing executed)
 # file | title | author | licence | page | note
 # cited sources (not downloadable from this sandbox): see docs/future_refs_earth.md
+commons_The_sea_of_greenhouses,_Almería.jpg | 'The sea of greenhouses, Almería.jpg' | European Union , Copernicus Sentinel-2  imagery | Attribution | https://commons.wikimedia.org/wiki/File:The_sea_of_greenhouses,_Almer%C3%ADa.jpg | NOT YET DOWNLOADED (Commons 429): queued in refs/future/commons_queue_earth.txt
