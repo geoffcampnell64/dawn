@@ -264,11 +264,13 @@ export const Common: React.FC<{at: number}> = ({at}) => {
     const o = fade(t, a - 0.02, a + 0.12) * (1 - fade(t, life, life + 0.3)) * heat;
     if (o <= 0.01) return null;
     const side = who < 3 ? -1 : 1, shake = cut && t > next ? Math.sin(t * 60) * 4 * (1 - u01(t, next, next + 0.3)) : 0;
-    const x = sx(xsW(who)) + side * 30 + shake, y = sy(380 - 300) - 70 - (j % 3) * 62;
-    return <div key={j} style={{position: 'absolute', left: x, top: y, transform: `translate(${side < 0 ? '-80%' : '-20%'}, -100%) scale(${lerp(0.9, 1, fade(t, a, a + 0.15))})`,
-      maxWidth: 380, padding: '10px 16px', background: PAPER, color: '#2A1E17', fontFamily: F_NARRATOR, fontWeight: 400, fontStretch: '108%', fontSize: 27, lineHeight: 1.15,
-      border: `3px solid ${EMB.red}`, borderRadius: 14, opacity: o, boxShadow: '0 6px 18px rgba(0,0,0,0.6)', zIndex: j}}>
-      {txt.slice(0, said)}{cut && t > next ? <span style={{color: EMB.red}}> —</span> : ''}</div>;
+    if (said < 2) return null;
+    const x = sx(xsW(who)) + shake, y = sy(380 - 200) - 40 - (j % 3) * 70;           // just over the speaker's head, stacked a little
+    return <div key={j} style={{position: 'absolute', left: x, top: y, transform: `translate(${side < 0 ? '-88%' : '-12%'}, -100%) scale(${lerp(0.9, 1, fade(t, a, a + 0.15))})`,
+      maxWidth: 400, padding: '10px 18px', background: PAPER, color: '#2A1E17', fontFamily: F_NARRATOR, fontWeight: 400, fontStretch: '108%', fontSize: 30, lineHeight: 1.15,
+      border: `3px solid ${EMB.red}`, borderRadius: 14, opacity: o, boxShadow: '0 6px 18px rgba(0,0,0,0.6)', zIndex: j, whiteSpace: 'normal', width: 'max-content'}}>
+      {txt.slice(0, said)}{cut && t > next ? <span style={{color: EMB.red}}> —</span> : ''}
+      <div style={{position: 'absolute', [side < 0 ? 'right' : 'left']: 22, bottom: -11, width: 18, height: 18, background: PAPER, borderRight: `3px solid ${EMB.red}`, borderBottom: `3px solid ${EMB.red}`, transform: 'rotate(45deg)'}} /></div>;
   }) : null;
   return <AbsoluteFill>{canvas}
     {bubbles}

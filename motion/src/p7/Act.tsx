@@ -30,7 +30,7 @@ export const ACT = (() => {
 const ORDER = (['inform', 'vote', 'write'] as const).map((k) => ({k, at: k === 'inform' ? ACT.inform : k === 'vote' ? ACT.ballot : ACT.letter})).sort((a, b) => a.at - b.at).map((s) => s.k);
 const STEP_NAME = {inform: 'find out where they stand', vote: 'vote', write: 'write to them'};
 const Steps: React.FC<{on: 'inform' | 'vote' | 'write'; o: number}> = ({on, o}) => (
-  <div style={{position: 'absolute', right: 110, top: 74, display: 'flex', gap: 26, fontFamily: F_MACHINE, fontSize: 21, opacity: o}}>
+  <div style={{position: 'absolute', left: 110, top: 136, display: 'flex', gap: 26, fontFamily: F_MACHINE, fontSize: 21, opacity: o}}>
     {ORDER.map((k, i) => <div key={k} style={{color: k === on ? EMB.hot : '#8A7A6C', borderBottom: `3px solid ${k === on ? EMB.hot : 'transparent'}`, paddingBottom: 4}}>{`${i + 1} · ${STEP_NAME[k]}`}</div>)}
   </div>
 );
@@ -66,7 +66,7 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
     </AbsoluteFill>
     <Lab x={110} y={80} t="where do your representatives stand?" size={38} o={fade(t, at, at + 0.4)} />
     <Steps on="inform" o={fade(t, at + 0.1, at + 0.5)} />
-    <Caption t="Illustrative: a representative's public record (no real person)" o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t="Illustrative: a representative's public record (no real person)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
   </AbsoluteFill>;
 };
 
@@ -111,7 +111,7 @@ export const Ballot: React.FC<{at: number; end: number}> = ({at, end}) => {
       {/* the ballot box: a slot at the bottom of frame */}
       <div style={{position: 'absolute', left: 560, top: 800, width: 800, height: 40, background: '#1C1612', border: '2px solid #4A3C32', opacity: fade(t, at, at + 0.3)}} >
         <div style={{position: 'absolute', left: 140, top: 14, width: 520, height: 10, background: '#000'}} /></div>
-      <div style={{position: 'absolute', left: 560, top: lerp(190, 560, drop), width: 800, height: 560, background: PAPER, boxShadow: '0 20px 60px rgba(0,0,0,0.7)', padding: '34px 50px', boxSizing: 'border-box',
+      <div style={{position: 'absolute', left: 560, top: lerp(232, 560, drop), width: 800, height: 550, background: PAPER, boxShadow: '0 20px 60px rgba(0,0,0,0.7)', padding: '34px 50px', boxSizing: 'border-box',
         opacity: fade(t, at - 0.1, at + 0.25) * (1 - smooth(u01(drop, 0.7, 1))), clipPath: `inset(0 0 ${lerp(0, 40, drop)}% 0)`}}>
         <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#7A6656', letterSpacing: '0.12em'}}>BALLOT PAPER · VOTE FOR ONE</div>
         {CANDS.map(([n, d], i) => <div key={n} style={{display: 'flex', alignItems: 'center', gap: 34, height: 140, borderBottom: i < 2 ? '1px solid #D8CABA' : 'none'}}>
@@ -127,6 +127,6 @@ export const Ballot: React.FC<{at: number; end: number}> = ({at, end}) => {
     </AbsoluteFill>
     <Lab x={110} y={80} t="vote for candidates who back the treaties and reforms" size={38} o={fade(t, at, at + 0.4)} />
     <Steps on="vote" o={fade(t, at + 0.1, at + 0.5)} />
-    <Caption t="Illustrative ballot (no real candidates)" o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t="Illustrative ballot (no real candidates)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
   </AbsoluteFill>;
 };

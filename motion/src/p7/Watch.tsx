@@ -30,7 +30,7 @@ const walk = (i: number, t: number): [number, number] => {
 export const drawRecord = (ctx: CanvasRenderingContext2D, t: number, k: number, cx: number, cy: number, rot: number, trails: number, say: number, rx: number, ry: number, bright = false) => {
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(k, k);
   // streets: hairlines, main avenues a little heavier
-  ctx.strokeStyle = bright ? '#4A6A88' : '#2C3E4E';
+  ctx.strokeStyle = bright ? '#3A5570' : '#1E2B36';
   for (let i = -NX / 2; i <= NX / 2; i++) { ctx.lineWidth = (i % 4 ? 1.2 : 3) / k; ctx.beginPath(); ctx.moveTo(i * BLOCK, (-NY / 2) * BLOCK); ctx.lineTo(i * BLOCK, (NY / 2) * BLOCK); ctx.stroke(); }
   for (let j = -NY / 2; j <= NY / 2; j++) { ctx.lineWidth = (j % 4 ? 1.2 : 3) / k; ctx.beginPath(); ctx.moveTo((-NX / 2) * BLOCK, j * BLOCK); ctx.lineTo((NX / 2) * BLOCK, j * BLOCK); ctx.stroke(); }
   // blocks: faint fills (buildings)
@@ -38,7 +38,7 @@ export const drawRecord = (ctx: CanvasRenderingContext2D, t: number, k: number, 
   for (let i = -NX / 2; i < NX / 2; i++) for (let j = -NY / 2; j < NY / 2; j++) if (hash(i * 7 + 99, j) < 0.8) ctx.fillRect(i * BLOCK + 10, j * BLOCK + 10, BLOCK - 20, BLOCK - 20);
   // tracks: where each person has been (the system's record, cool)
   if (trails > 0) {
-    ctx.strokeStyle = COOL; ctx.lineWidth = 3 / k; ctx.globalAlpha = 0.75 * trails;
+    ctx.strokeStyle = COOL_HI; ctx.lineWidth = 4.5 / k; ctx.globalAlpha = 0.85 * trails; ctx.lineJoin = 'round';
     for (let i = 0; i < NP; i++) { ctx.beginPath(); for (let q = 0; q <= 16; q++) { const p = walk(i, t - q * 0.35 * trails); if (q) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
     ctx.globalAlpha = 1;
   }

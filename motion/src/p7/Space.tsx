@@ -151,7 +151,7 @@ export const RingExo: React.FC<{at: number}> = ({at}) => {
 // on "probes" probes head out to the outer planets, their moons, the asteroids and the Kuiper belt; on "dozens" dozens more run out in
 // every direction past the Kuiper belt and the heliopause, where Voyager 1 and 2 already are (so nothing here is "the first").
 // Expert forecasts and mission plans (NASA, ESA, JHU APL studies), not the film's simulation: no SIMULATION tag. Positions illustrative.
-const PSX = 760, PSY = 600;
+const PSX = 820, PSY = 650;
 const PLANETS: [string, number, number, string][] = [['Earth', 1, 0.3, '#6FA8DC'], ['Mars', 1.52, 2.2, '#C9744A'], ['Jupiter', 5.2, -0.9, '#D8B98E'], ['Saturn', 9.5, 2.6, '#E3CF9E'],
   ['Uranus', 19.2, -2.3, '#9FD3D8'], ['Neptune', 30.1, 1.2, '#6F8FD8']];
 // probe: label, target (AU, angle), launch stagger (0..1)
@@ -160,7 +160,7 @@ const PROBES: [string, number, number, number][] = [['Europa Clipper · Jupiter,
   ['Uranus orbiter · planned', 19.2, -2.3, 0.38], ['New Horizons · Kuiper belt', 62, 0.6, 0.5]];
 const NAMED_PROBES = [0, 2, 5, 6];
 const FLEET = Array.from({length: 30}, (_, i) => (i / 30) * Math.PI * 2 + (hash(i, 77) - 0.5) * 0.18);   // dozens of headings, all round
-const VOYAGERS: [string, number, number][] = [['Voyager 1', 170, -1.05], ['Voyager 2', 143, 2.05]];   // ~AU in Dec 2026, headings illustrative
+const VOYAGERS: [string, number, number][] = [['Voyager 1', 170, -0.2], ['Voyager 2', 143, 2.95]];   // ~AU in Dec 2026, headings illustrative
 export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
   const t = useT(at);
   const C = useMemo(() => {
@@ -168,8 +168,9 @@ export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
     const fleet = cueAfter('L143', ['dozens', 'fleet', 'interstellar'], many, end - 3);
     return {test, many, fleet, by: cueAfter('L143', ['By', 'before'], at, many - 1)};
   }, [at, end]);
-  const z = easeInOut(u01(t, C.many - 0.4, C.fleet + 0.8));
-  const s = Math.exp(lerp(Math.log(48), Math.log(2.6), z));            // px per AU: Jupiter at 250 px -> Voyager 1 (~170 AU) at 440 px
+  // two pulls out: to Neptune's orbit for "every corner" (13 px/AU), then past the heliopause for "interstellar" (2.4 px/AU)
+  const z1 = easeInOut(u01(t, C.many - 0.5, C.many + 1.4)), z2 = easeInOut(u01(t, C.fleet - 0.4, C.fleet + 1.0));
+  const s = Math.exp(lerp(Math.log(48), Math.log(13), z1) + (Math.log(2.4) - Math.log(13)) * z2);
   const pos = (au: number, a: number): [number, number] => [PSX + Math.cos(a) * au * s, PSY + Math.sin(a) * au * s];
   const ip = smooth(u01(t, C.fleet - 0.2, end + 1.2));                 // dozens of probes, 2 AU -> ~190 AU
   const vo = fade(t, C.fleet - 0.6, C.fleet);
@@ -182,7 +183,7 @@ export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
     PLANETS.forEach(([, au, a, c]) => { const [x, y] = pos(au, a); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, au < 2 ? 4 : 6, 0, Math.PI * 2); ctx.fill(); });
     const e = pos(1, 0.3);
     PROBES.forEach(([, au, a, d]) => {
-      const u = smooth(u01(t, C.many + d * 2.2, C.many + d * 2.2 + 3.2)); if (u <= 0) return;
+      const u = smooth(u01(t, C.many + d * 1.2, C.many + d * 1.2 + 2.4)); if (u <= 0) return;
       const tx = pos(au, a), mx = (e[0] + tx[0]) / 2 + Math.sin(a + 1.2) * au * s * 0.25, my = (e[1] + tx[1]) / 2 - Math.cos(a + 1.2) * au * s * 0.25;
       const bz = (v: number): [number, number] => [(1 - v) ** 2 * e[0] + 2 * (1 - v) * v * mx + v * v * tx[0], (1 - v) ** 2 * e[1] + 2 * (1 - v) * v * my + v * v * tx[1]];
       ctx.strokeStyle = COOL_P; ctx.lineWidth = 1.4; ctx.setLineDash([5, 6]); ctx.beginPath();
@@ -198,20 +199,22 @@ export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
     ctx.globalAlpha = vo; VOYAGERS.forEach(([, au, a]) => { const [x, y] = pos(au, a); ctx.strokeStyle = 'rgba(245,230,222,0.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PSX, PSY); ctx.lineTo(x, y); ctx.stroke();
       ctx.fillStyle = '#C9C2B6'; ctx.fillRect(x - 5, y - 5, 10, 10); }); ctx.globalAlpha = 1;
     // the fleet of faster ones: straight out, staggered
-    if (ip > 0) FLEET.forEach((a, i) => { const d = hash(i, 78) * 0.35, v = u01(ip, d, 1), r = lerp(2, 175 + 30 * hash(i, 79), v); if (v <= 0) return; const [x, y] = pos(r, a), [x0, y0] = pos(2, a);
-      ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke(); ctx.globalAlpha = 1;
+    // dozens more: each a point with a short streak behind it (its motion), out past the heliopause
+    if (ip > 0) FLEET.forEach((a, i) => { const d = hash(i, 78) * 0.35, v = u01(ip, d, 1), r = lerp(2, 150 + 25 * hash(i, 79), v); if (v <= 0) return; const [x, y] = pos(r, a), [x0, y0] = pos(Math.max(2, r * 0.8), a);
+      const g = ctx.createLinearGradient(x0, y0, x, y); g.addColorStop(0, 'rgba(245,230,222,0)'); g.addColorStop(1, 'rgba(245,230,222,0.8)');
+      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke();
       ctx.fillStyle = WHITE; ctx.fillRect(x - 4, y - 4, 8, 8); });
   }, [t]);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}
     <Head t={C.test > 0 && t < C.by - 0.2 ? 'First test mission · late 2030s' : 'By 2040'} sub="expert forecasts: mission plans and studies (NASA, ESA, JHU APL) · orbits to scale, positions illustrative" o={fade(t, at, at + 0.5)} />
-    {PROBES.map(([n, au, a, d], i) => { if (!NAMED_PROBES.includes(i)) return null; const [x, y] = pos(au, a); const o = fade(t, C.many + d * 2.2 + 2.0, C.many + d * 2.2 + 2.6) * (1 - fade(t, C.fleet + 0.4, C.fleet + 0.9));
+    {PROBES.map(([n, au, a, d], i) => { if (!NAMED_PROBES.includes(i)) return null; const [x, y] = pos(au, a); const o = fade(t, C.many + d * 1.2 + 1.8, C.many + d * 1.2 + 2.3) * (1 - fade(t, C.fleet - 0.4, C.fleet));
       return x < W - 80 && y > 260 && y < 860 ? <Lab key={n} x={x + 12} y={y + 8} t={n} size={18} mono c={COOL_HI_P} o={o} shadow /> : null; })}
     {C.test > 0 && <Lab x={pos(8, 2.75)[0] - 40} y={pos(8, 2.75)[1] + 20} t="solar-lens test mission" size={20} mono c={HEAT.crest} o={fade(t, C.test, C.test + 0.4) * (1 - fade(t, C.many, C.many + 0.4))} />}
     <Lab x={110} y={200} t="probes to every corner of the solar system" size={30} o={fade(t, C.many + 0.3, C.many + 0.9) * (1 - fade(t, C.fleet - 0.3, C.fleet))} />
     <Lab x={110} y={200} t="dozens more, bound for interstellar space" size={30} o={fade(t, C.fleet, C.fleet + 0.4)} />
     {VOYAGERS.map(([n, au, a]) => { const [x, y] = pos(au, a); return x > 100 && x < W - 200 && y > 260 && y < 860 ? <Lab key={n} x={x + 12} y={y - 26} t={`${n} · already there`} size={18} mono c="#C9C2B6" o={vo} shadow /> : null; })}
-    <Lab x={PSX + Math.cos(-1.62) * 120 * s} y={PSY + Math.sin(-1.62) * 120 * s - 28} t="heliopause · ~120 AU: interstellar space begins" size={18} mono c={HEAT.crest} center o={fade(t, C.fleet - 0.4, C.fleet + 0.2)} />
-    <Caption t="Europa Clipper (NASA, arrives 2030), JUICE (ESA, 2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter and Probe (NASA decadal priority), New Horizons · interstellar probes: JHU APL Interstellar Probe study for NASA · solar-lens test mission: NASA JPL study · Voyager 1 ~170 AU, Voyager 2 ~143 AU (Dec 2026)" top={240} o={fade(t, at + 0.3, at + 0.8)} />
+    <Lab x={PSX + 120 * s * 0.74 + 12} y={PSY + 120 * s * 0.67} t="heliopause · ~120 AU: interstellar space begins" size={18} mono c={HEAT.crest} o={fade(t, C.fleet - 0.4, C.fleet + 0.2)} shadow />
+    <Caption t="Europa Clipper (2030), JUICE (2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter (planned), New Horizons · interstellar probes: JHU APL study for NASA · solar-lens test mission: NASA JPL study · Voyagers: Dec 2026" top={250} o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };
 const COOL_P = '#3FA7C9', COOL_HI_P = '#8FE3FF';
