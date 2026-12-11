@@ -7,9 +7,9 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
-import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, smooth, snap, u01, useT, D49} from './kit';
+import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, smooth, snap, u01, useT, D49, D55} from './kit';
 
-const AT = 250.015 + D49;
+const AT = 250.015 + D49 + D55;
 // pfd.alaska.gov, "Summary of Dividend Applications & Payments" (data/alaska_pfd_amount_by_year.csv) + 2026 (pfd.alaska.gov, 21 Sep 2026)
 const PFD: [number, number][] = [[1982, 1000], [1983, 386.15], [1984, 331.29], [1985, 404], [1986, 556.26], [1987, 708.19], [1988, 826.93], [1989, 873.16], [1990, 952.63], [1991, 931.34],
   [1992, 915.84], [1993, 949.46], [1994, 983.9], [1995, 990.3], [1996, 1130.68], [1997, 1296.54], [1998, 1540.88], [1999, 1769.84], [2000, 1963.86], [2001, 1850.28], [2002, 1540.76],

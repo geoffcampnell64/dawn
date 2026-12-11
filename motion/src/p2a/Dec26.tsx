@@ -123,7 +123,7 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {ROW.map((r, i) => <React.Fragment key={i}>
       {mono(1130, r.y - 22, r.label, r.lit ? EMB.hot : '#8FE3FF', panel * (0.75 + 0.25 * strong[i]), 28)}
-      {mono(GX + 10 * CELL + 22, r.y + 90, `${counts[i]}%`, counts[i] ? DRIFT : MIST, panel, 64, {fontWeight: 600})}
+      {mono(GX + 10 * CELL + 22, r.y + 90, `${counts[i]}%`, DRIFT, panel * smooth(u01(t, c.used, c.used + 0.3)), 64, {fontWeight: 600})}
       {mono(GX + 10 * CELL + 22, r.y + 172, 'used the', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
       {mono(GX + 10 * CELL + 22, r.y + 200, 'leaked answer', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
     </React.Fragment>)}
@@ -149,11 +149,11 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
     ctx.save(); ctx.globalAlpha = panel;
     // the agents' work: transcript lines streaming up through the box, fast (cool = machine)
     ctx.beginPath(); ctx.rect(BOX.x, BOX.y, BOX.w, BOX.h); ctx.clip();
-    const SP = 260, ROWH = 13, off = (t - at) * SP;
+    const SP = 300, ROWH = 11, off = (t - at) * SP;
     const j0 = Math.floor(off / ROWH);
     for (let j = j0; j < j0 + Math.ceil(BOX.h / ROWH) + 2; j++) {
       const y = BOX.y + BOX.h - (j * ROWH - off) - ROWH, ind = hash(j, 3) < 0.25 ? 40 : 0, len = 120 + 520 * hash(j, 4);
-      const read = hash(j, 7) < 0.025;                                   // the few lines a person reads
+      const read = hash(j, 7) < 0.03;                                   // the few lines a person reads
       ctx.fillStyle = read ? EMB.hot : hash(j, 5) < 0.5 ? '#2F6F84' : '#3FA7C9'; ctx.globalAlpha = panel * (read ? 1 : 0.55 + 0.3 * hash(j, 6));
       ctx.fillRect(BOX.x + 20 + ind, y, Math.min(len, BOX.w - 40 - ind), 5);
     }
