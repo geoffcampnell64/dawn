@@ -110,11 +110,11 @@ const relayPts = (i: number, q: number, ep: number): [number, number][] => {
 // ---- lineage people and pages (canvas, lineage world units through V) -------------------------------------------------
 // the makers: three figures at the root of the intent line; the crowd of "what counts as good": 18 more round them
 const MK = {x: AX0 - 120, y: IY + 26};
-const CROWD = Array.from({length: 18}, (_, p) => ({x: 34 + (p % 2) * 62 + (hash(p, 9) - 0.5) * 16, y: 190 + Math.floor(p / 2) * 82 + (p % 2) * 38, d: 0.25 * p + 0.6 * hash(p, 2), h: (hash(p, 3) - 0.5) * 760}));
+const CROWD = Array.from({length: 18}, (_, p) => ({x: 70 + (p % 2) * 62 + (hash(p, 9) - 0.5) * 16, y: 190 + Math.floor(p / 2) * 82 + (p % 2) * 38, d: 0.25 * p + 0.6 * hash(p, 2), h: (hash(p, 3) - 0.5) * 760}));
 const HEAP = {x: gx(0) + 40, y: IY + 170};                                         // what generation 1 produces lands here
 const REVS = [0, 1, 2].map((p) => ({dx: 125 + p * 34}));                            // three reviewers beside the heap
 const revAt = (t: number) => {                                                       // where the reviewers stand (lineage world)
-  const kc = checking(t), x = t < C_EACH ? HEAP.x : gx(kc), y = t < C_EACH ? HEAP.y + 22 : IY + DR[kc] + 118;
+  const kc = checking(t), x = t < C_EACH ? HEAP.x : gx(kc) - 150, y = t < C_EACH ? HEAP.y + 22 : IY - 105;
   return {x, y};
 };
 const lineagePeople = (ctx: CanvasRenderingContext2D, t: number, L: number, ppl: ReturnType<typeof buildPerson>[]) => {
@@ -266,18 +266,18 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {mono(gx(1) + 80, IY - 14, 'what its makers intended', HOT, fadeAt(C_MAKERS, C_EACH), 26)}
     {mono(AX1 + 60, IY - 75, 'what its makers intended', HOT, fadeAt(36.3, C_EVEN - 0.3), 26, 'end')}
     {mono(AX1 + 60, IY - 75, 'what its makers intend, exactly', HOT, fadeAt(C_EXACTLY, C_WHOSE - 0.2), 26, 'end')}
-    {mono(mk.x - 52, IY + 58, 'its makers', HOT, Math.max(fadeAt(C_INTENDED + 0.2, C_EACH), fadeAt(C_WHOSE, C_PEOPLE2 - 0.2)), 24)}
+    {mono(mk.x - 52, IY - 30, 'its makers', HOT, Math.max(fadeAt(C_INTENDED + 0.2, C_EACH), fadeAt(C_WHOSE, C_PEOPLE2 - 0.2)), 24)}
     {mono(mk.x - 20, IY + 96, 'whose intentions?', WHITE, fadeAt(C_INTENTIONS, C_PEOPLE2 - 0.2), 32)}
     {/* "People have never agreed on what counts as good": a crowd, each with its own line of good */}
     {CROWD.map((p, k) => { const o = smooth(u01(t, C_PEOPLE2 + p.d * 0.12, C_PEOPLE2 + p.d * 0.12 + 0.3)), ln = smooth(u01(t, C_AGREED + p.d * 0.1, C_AGREED + p.d * 0.1 + 0.9));
       return o > 0 && <g key={k} opacity={o * 0.9}>
-        <path d={`M ${p.x + 16} ${p.y - 30} C ${p.x + 300} ${p.y - 30}, ${p.x + 500} ${IY + p.h * 0.3}, ${p.x + 16 + 1500 * ln} ${IY + p.h}`} fill="none" stroke={HOT} strokeWidth={1} strokeDasharray="4 7" opacity={0.55} /></g>; })}
+        <path d={`M ${p.x + 16} ${p.y - 30} C ${p.x + 300} ${p.y - 30}, ${p.x + 500} ${IY + p.h * 0.3}, ${p.x + 16 + 1500 * ln} ${IY + p.h}`} fill="none" stroke={HOT} strokeWidth={1.6} strokeDasharray="5 7" opacity={0.75} /></g>; })}
     {mono(AX1 - 20, 196, 'what counts as good?', HOT, fadeAt(C_GOOD, L_OUT0), 26, 'end')}
     {/* what generation 1 produces (a stream of pages onto a heap, canvas) and the people reviewing one page of it */}
     {mono(gx(0) + 75, IY + 100, 'what it produces', COOL_G, fadeAt(C_PRODUCES, C_EACH), 24)}
     {mono(HEAP.x + 100, HEAP.y + 50, 'people review', HOT, fadeAt(C_PEOPLE, C_EACH), 24)}
     {mono(HEAP.x + 100, HEAP.y + 76, 'a small sample', HOT, fadeAt(C_SAMPLE, C_EACH), 24)}
-    {(() => { const r = revAt(t); return mono(r.x + 100, r.y + 50, 'people: still checking generation ' + (kc + 1), HOT, fadeAt(C_CHECK, C_VISIBLE), 24); })()}
+    {(() => { const r = revAt(t); return mono(r.x + 100, t < C_EACH ? r.y + 50 : r.y - 70, 'people: still checking generation ' + (kc + 1), HOT, fadeAt(C_CHECK, C_VISIBLE), 24); })()}
     {/* the gap between what it was meant to want and what it wants: it compounds at every hand-down */}
     <polygon points={[`${gx(0) - 95},${IY}`, `${gx(last)},${IY}`, ...MON.slice(0, last + 1).map((_, i) => `${gx(i)},${IY + drOff(i, t)}`).reverse(), `${gx(0) - 95},${IY + drOff(0, t)}`].join(' ')}
       fill={DRIFT} opacity={0.13 * goalVis} />

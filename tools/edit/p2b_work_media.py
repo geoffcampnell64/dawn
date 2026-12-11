@@ -11,7 +11,7 @@ FIT = 'scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1
 CLIPS = {   # name: (source, in s, duration s, extra)
     'work2_road':     ('P2B_work4_41501.mp4', 0.0, 3.4, ''),        # road crew at work, hi-vis, backhoe (Pixabay 41501)
     'work2_checkout': ('P2B_work4_159164.mp4', 0.3, 3.0, ''),       # supermarket cashiers at the tills (Pixabay 159164)
-    'work2_bottling': ('P2B_work4_81241.mp4', 5.4, 3.2, ''),        # an automatic filling line, no hands (Pixabay 81241)
+    'work2_bottling': ('P2B_work4_81241.mp4', 5.4, 3.55, ''),        # an automatic filling line, no hands (Pixabay 81241)
 }
 for n, (src, t0, dur, extra) in CLIPS.items():
     vf = ','.join(x for x in ['fps=24', FIT, extra, POST] if x)

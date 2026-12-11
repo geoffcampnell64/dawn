@@ -2,9 +2,9 @@
 // Linear time 1640 -> Nov 2026 runs left to right. Each of Binder's named problems with a published year is a thread that
 // springs in the year it was posed (data/binder_problems.csv via artcards/maths/data.ts); the ranks Binder does not name, and
 // the named solves with no year in our data, flow in a lower channel out of a haze ("year posed: not published").
-// Camera (one move, never backwards in time): close on Goldbach's spring (1742), drift downstream, in on the Riemann thread at
-// 1859 (its statement, the primes along a number line), along it to Nov 2026 where it falls into a waterfall of code
-// (17 strands x 1,000,000 lines, checked in a sweep, an ember reader crawling it), then out to the whole river of 300.
+// Camera (v06; never backwards in time): a still wide frame for the Goldbach and Riemann strands, a push into the Riemann strand's
+// end at Nov 2026 where it falls into a waterfall of code (17 strands x 1,000,000 lines, checked in a sweep, an ember reader
+// crawling it), then out to the whole river of 300.
 // L67: Binder's 300; a normal year = 3 (1%); since May 2026 the solved threads drop over the falls in RANK order (no dates in
 // the data), named = ink, unnamed = steel counted per rank band; 32 of the top 100 (31 shown + 1 top-ten solve he does not
 // name, one of six open threads); 1992-2025 vs May-Nov 2026 as spans on the same linear axis; then researcher-years as
@@ -383,17 +383,17 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   // today marker
   {
     const o = rp(t, w('November'), w('November') + 0.5) * introOn * rp(1 / z, 1 / 2, 1 / 1.6), ay = Math.min(SY(AXY), 1004);
-    ctx.fillStyle = rgba(PAPER, 0.35 * o); ctx.fillRect(SX(XR) - 0.5, SY(230), 1, ay - SY(230));
-    text(ctx, 'Nov 2026', SX(XR), ay + 34, TY.label, PAPER, o, {mono: true, align: 'center'});
+    ctx.fillStyle = rgba(PAPER, 0.35 * o); ctx.fillRect(SX(XR) - 0.5, SY(236), 1, ay - SY(236));
+    text(ctx, 'Nov 2026', SX(XR), SY(236) - 14, TY.label, PAPER, o, {mono: true, align: 'center'});   // above the strands, clear of the axis years
   }
   // "how prime numbers are spread along the number line": a number line under the Riemann strand, primes stand up and are numbered
   {
     const o = introOn * (1 - rp(t, w('The', 1) - 0.1, w('The', 1) + 0.4));
-    const pr = cl((t - w('prime')) / 1.6), x0 = SX(RH.pts[0][0]), y0 = SY(FLAT_Y.get(RH)!) + 250, step = 21;
+    const pr = cl((t - w('prime')) / 1.6), x0 = SX(RH.pts[0][0]), y0 = SY(FLAT_Y.get(RH)!) + 250, step = 19, N = 40;   // ends before the today line
     if (o > 0 && pr > 0) {
-      ctx.fillStyle = rgba(PAPER, o * 0.25); ctx.fillRect(x0 - 10, y0, Math.min(1, pr * 1.05) * (50 * step + 10), 1);
-      for (let n2 = 1; n2 <= 50; n2++) {
-        const show = rp(pr * 50, n2 - 1, n2); if (show <= 0) break;
+      ctx.fillStyle = rgba(PAPER, o * 0.25); ctx.fillRect(x0 - 10, y0, Math.min(1, pr * 1.05) * (N * step + 10), 1);
+      for (let n2 = 1; n2 <= N; n2++) {
+        const show = rp(pr * N, n2 - 1, n2); if (show <= 0) break;
         const sx = x0 + (n2 - 1) * step, p = PRIMES.has(n2);
         ctx.fillStyle = rgba(PAPER, o * show * (p ? 1 : 0.45)); ctx.fillRect(sx - 1, y0 - (p ? 20 : 6), 2, p ? 20 : 6);
         if (p) text(ctx, String(n2), sx, y0 + 34, 24, PAPER, o * show, {mono: true, align: 'center'});

@@ -24,7 +24,7 @@ export const Stretch: React.FC<{at: number}> = ({at}) => {
   const dv = u01(t, C_FIRST + 0.15, END), e = dv * dv * (3 - 2 * dv);
   const S = Math.exp(Math.log(R_END / R0) * e), cx = MX + (W / 2 - MX) * e, cy = MY + (H / 2 + 20 - MY) * e;
   const tr = (x: number, y: number) => ({x: (x - MX) * S + cx, y: (y - MY) * S + cy});
-  const ax = smooth(u01(t, at, at + 0.9)), yr = smooth(u01(t, C_2027, C_2027 + 0.45));
+  const ax = smooth(u01(t, at, at + 0.5)), yr = smooth(u01(t, C_2027, C_2027 + 0.45));
   const band = smooth(u01(t, C_STRETCH - 0.3, C_STRETCH + 0.5)), mo = smooth(u01(t, C_FIRST - 0.35, C_FIRST + 0.1));
   const lab = smooth(u01(t, C_MOST, C_MOST + 0.4)) * (1 - smooth(u01(t, C_FIRST + 0.25, C_FIRST + 0.55)));
   const fade = 1 - smooth(u01(t, C_FIRST + 0.2, C_FIRST + 0.6));                // the year line clears as the dive starts
@@ -32,15 +32,16 @@ export const Stretch: React.FC<{at: number}> = ({at}) => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
     // the takeoff stretch: heat-red, hatched, alive (the hatch drifts)
     if (band > 0) {
-      const a = tr(xp(2027), Y - 230), b = tr(xp(2029), Y);
+      const a = tr(xp(2027), Y - 170), b = tr(xp(2029), Y);
+      ctx.globalAlpha = 1 - e;
       ctx.save(); ctx.beginPath(); ctx.rect(a.x, a.y, (b.x - a.x) * band, b.y - a.y); ctx.clip();
       const g = ctx.createLinearGradient(0, a.y, 0, b.y); g.addColorStop(0, 'rgba(196,64,47,0)'); g.addColorStop(1, 'rgba(196,64,47,0.55)');
       ctx.fillStyle = g; ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y);
-      ctx.strokeStyle = HEAT; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5 * Math.min(S, 3);
+      ctx.strokeStyle = HEAT; ctx.globalAlpha = 0.55 * (1 - e); ctx.lineWidth = 1.5 * Math.min(S, 3);
       const step = 18 * S, off = ((t * 14 * S) % step);
       for (let x = a.x - (b.y - a.y) - step + off; x < b.x; x += step) { ctx.beginPath(); ctx.moveTo(x, b.y); ctx.lineTo(x + (b.y - a.y), a.y); ctx.stroke(); }
-      ctx.restore(); ctx.globalAlpha = 1;
-      ctx.fillStyle = HEAT; ctx.fillRect(a.x, b.y - 3 * Math.min(S, 3), (b.x - a.x) * band, 3 * Math.min(S, 3));
+      ctx.restore(); ctx.globalAlpha = 1 - e;
+      ctx.fillStyle = HEAT; ctx.fillRect(a.x, b.y - 3 * Math.min(S, 3), (b.x - a.x) * band, 3 * Math.min(S, 3)); ctx.globalAlpha = 1;
     }
     // generation 1, alive, inside the stretch (same mind and clock as P2-003: s = t + 8)
     if (mo > 0) { ctx.globalAlpha = mo; drawMind(ctx, mind, t + 8, cx, cy, R0 * S); ctx.globalAlpha = 1; }
@@ -57,7 +58,7 @@ export const Stretch: React.FC<{at: number}> = ({at}) => {
       <text x={tr(xp(TODAY), Y).x - 8} y={Y + 70} fill={WHITE} fontFamily={F_MACHINE} fontSize={22} textAnchor="end">today</text>
     </svg>
     {/* "2027" lands on its word, over its year */}
-    <div style={{position: 'absolute', left: tr(xp(2027), Y).x - 6, top: Y - 360, fontFamily: F_NARRATOR, fontSize: 112, fontWeight: 600, letterSpacing: '0.02em',
+    <div style={{position: 'absolute', left: tr(xp(2027), Y).x - 6, top: Y - 330, fontFamily: F_NARRATOR, fontSize: 112, fontWeight: 600, letterSpacing: '0.02em',
       color: WHITE, opacity: yr * fade, transform: `translateY(${(1 - yr) * 14}px)`}}>2027</div>
     <div style={{position: 'absolute', left: tr(xp(2029), Y).x + 18, top: Y - 70, fontFamily: F_MACHINE, fontSize: 26, color: '#E8806E', opacity: lab, whiteSpace: 'nowrap'}}>
       the takeoff: the most dangerous stretch</div>

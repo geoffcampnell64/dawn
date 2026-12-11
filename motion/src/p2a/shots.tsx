@@ -3,18 +3,20 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Card, CARD_END, NEXT_IN} from './Card';
 import {Takeoff} from './Takeoff';
-import {Tested} from './Tested';
-import {ApprovalLog, Tls} from './Diagrams';
+import {Unseen} from './Unseen';                              // N16-N19: the test light, the successor's plan, the slip-out
+import {Approvals} from './Approvals';                        // N20: the people's desk, papers piling up, stamping faster
+import {Catastrophe} from './Catastrophe';                    // N21: mini burst of bad paths -> the glass over the Earth
+import {Stretch} from './Stretch';                            // P2-002: the takeoff stretch (replaces the reused Part One campus)
+import {Tls} from './Diagrams';
 import {Racing} from './Threads';                                // P2-011: run threads (v05; the v03 dot grid stays in Diagrams as RacingGrid)
 import {Holes, Mirror} from './Diagrams2';
 import {PaperLattice, PaperStatements} from './Papers';
-import {Autonomy, Control, Uncrewed} from './Fallbacks';
+import {Autonomy, Uncrewed} from './Fallbacks';
 import {DualUseList} from './DualUse';                           // N25: the buzz-through dual-use list
 import {FeedsDeepfake, PathogenDesign, RaceHandover, SwarmC2, TransparentSea} from './Reworks';   // v06 reworks (N26-N29 + P2-017 reuse)
 import {Caption, Clip} from './kit';
 
 // real footage, graded with tools/gen/finish_clip.py into public/p2a (sources: docs/sources_P2.md)
-const Campus: React.FC<ShotProps> = () => <Clip src="sectionA/a14_campus.mp4" push={0.05} origin="50% 60%" />;   // the approved Part One campus (fallback in plan_P2)
 const Park: React.FC<ShotProps> = () => <Clip src="p2a/park.mp4" push={0.04} origin="50% 55%" />;
 const Grid: React.FC<ShotProps> = () => <AbsoluteFill><Clip src="p2a/grid.mp4" push={0.04} origin="55% 50%" /><Caption shade t="Transmission lines and a substation" /></AbsoluteFill>;
 
@@ -23,11 +25,11 @@ type Shot = {id: string; a: number; b: number; C: React.FC<ShotProps>};
 
 export const SHOTS: Shot[] = [
   {id: 'P2-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent over the campus (cardout/CardExit)
-  {id: 'P2-002 campus', a: NEXT_IN, b: 10.6, C: Campus},           // starts under the card's dissolve
+  {id: 'P2-002 stretch', a: NEXT_IN, b: 10.6, C: Stretch},         // starts under the card's dissolve; dives into P2-003's first mind (audit R1: no campus reuse)
   {id: 'P2-003 takeoff+lineage', a: 10.6, b: 57.75, C: Takeoff},   // Minds -> lineage (21.63-52.99) -> Minds, one continuous shot
-  {id: 'P2-007 tested', a: 57.75, b: 71.493, C: Tested},
-  {id: 'P2-009 log', a: 71.493, b: 78.106, C: ApprovalLog},
-  {id: 'P2-010a minuteman', a: 78.106, b: 88.29, C: Control},
+  {id: 'P2-007 unseen', a: 57.75, b: 71.493, C: Unseen},            // review 5 N16-N19
+  {id: 'P2-009 approvals', a: 71.493, b: 78.106, C: Approvals},     // review 5 N20
+  {id: 'P2-010a catastrophe', a: 78.106, b: 88.29, C: Catastrophe}, // review 5 N21
   {id: 'P2-010b park', a: 88.29, b: 92.51, C: Park},
   {id: 'P2-011 racing', a: 92.51, b: 98.93, C: Racing},
   {id: 'P2-013a paper+lattice', a: 98.93, b: 115.30, C: PaperLattice},   // v06: paper pushed left, lattice toy model beside it (N22); absorbs old P2-013b; title held to the cut (N23)

@@ -23,7 +23,7 @@ const C_HARD = 60.2, C_HAPPEN = 61.44, C_LEARN = 62.99, C_TESTED = 65.31, C_WEAK
   C_COPY = 69.0, C_SOMEWHERE = 69.64, C_NEVER = 70.31, C_BE = 70.88, END = 71.493;
 const CX = 700, CY = 590;                                         // the system's core (world px)
 const NT = 13;
-const TEN = Array.from({length: NT}, (_, i) => ({a: (i / NT) * Math.PI * 2 + (hash(i, 1) - 0.5) * 0.35, L: 300 + 260 * hash(i, 2), w: 15 + 7 * hash(i, 3), ph: hash(i, 4) * 6.28, cs: hash(i, 5) < 0.5 ? -1 : 1}));
+const TEN = Array.from({length: NT}, (_, i) => ({a: (i / NT) * Math.PI * 2 + (hash(i, 1) - 0.5) * 0.35, L: 300 + 260 * hash(i, 2) + (i % 4 === 0 ? 240 : 0), w: 15 + 7 * hash(i, 3), ph: hash(i, 4) * 6.28, cs: hash(i, 5) < 0.5 ? -1 : 1}));
 // the test: a warm pool of light on the floor (world px), keyframed
 const POOL: [number, number, number][] = [
   [57.75, -420, 300], [58.3, -380, 320], [61.9, 1250, 900], [62.25, 1150, 880], [63.05, CX, CY], [65.33, CX, CY], [65.9, 1700, -250], [99, 1700, -250]];
@@ -40,16 +40,17 @@ const litAt = (i: number, t: number) => {
   return core || Math.hypot(p.x - tx, p.y - ty) < PR * 0.9 ? 1 : 0;
 };
 // it snaps back in 0.12 s when lit, and creeps out again over ~1.6 s once the light has gone
-const tidyOf = (i: number, t: number) => { let m = 0; for (let k = 0; k <= 16; k++) { const tau = k * 0.1; m = Math.max(m, litAt(i, t - tau) * (1 - tau / 1.6)); } return Math.min(1, m * 1.15); };
+const REL = (t: number) => (t > C_TESTED ? 0.3 : 1.6);                         // after the test it lets go at once
+const tidyOf = (i: number, t: number) => { let m = 0; const r = REL(t); for (let k = 0; k <= 16; k++) { const tau = k * 0.1; if (tau > r) break; m = Math.max(m, litAt(i, t - tau) * (1 - tau / r)); } return Math.min(1, m * 1.15); };
 // the whole body's tidiness (eye, colours): the core under the light
-const coreLit = (t: number) => { let m = 0; for (let k = 0; k <= 16; k++) { const tau = k * 0.1, p = poolAt(t - tau); m = Math.max(m, (Math.hypot(p.x - CX, p.y - CY) < PR * 0.8 ? 1 : 0) * (1 - tau / 1.6)); } return m; };
+const coreLit = (t: number) => { let m = 0; const r = REL(t); for (let k = 0; k <= 32; k++) { const tau = k * 0.05; if (tau > r) break; const p = poolAt(t - tau); m = Math.max(m, (Math.hypot(p.x - CX, p.y - CY) < PR * 0.8 ? 1 : 0) * (1 - tau / r)); } return m; };
 
 // camera: slow push, then the pull-back to the lab, the channel and the far racks
 const cam = (t: number) => { const u = smooth(u01(t, 68.55, 69.9)), p = 0.03 * u01(t, AT, 68.55);
   return {k: (1 + p) * (1 - 0.56 * u), x: 900 + (1820 - 900) * u, y: 560 + (600 - 560) * u}; };
 
 // the successor's training plan: lines; edits at their times
-const PLAN = {x: 1180, y: 250, w: 640};
+const PLAN = {x: 1090, y: 250, w: 790};
 const EDIT1 = 66.75, EDIT2 = 67.45, EDIT3 = 68.05, REACH = 66.15;
 const ROWS: {k: string; v: string; nv?: string; at?: number; del?: number; add?: number}[] = [
   {k: 'training data', v: 'written by its predecessor'},
@@ -82,7 +83,7 @@ const tendril = (ctx: CanvasRenderingContext2D, pts: [number, number][], w0: num
     L.push([p[0] - dy / l * w, p[1] + dx / l * w]); R.push([p[0] + dy / l * w, p[1] - dx / l * w]);
   }
   const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[n - 1][0], pts[n - 1][1]);
-  g.addColorStop(0, base); g.addColorStop(Math.max(0.05, 1 - 0.45 * tipK), base); g.addColorStop(1, tipK > 0.02 ? tip : base);
+  g.addColorStop(0, base); g.addColorStop(Math.max(0.05, 1 - 0.6 * tipK), base); g.addColorStop(1, tipK > 0.02 ? tip : base);
   ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1]); for (const p of L) ctx.lineTo(p[0], p[1]); for (let s = n - 1; s >= 0; s--) ctx.lineTo(R[s][0], R[s][1]); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = 'rgba(175,230,245,0.35)'; ctx.lineWidth = Math.max(0.8, 1.2 * k); ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1]); for (let s = 1; s < n * 0.8; s++) ctx.lineTo(L[s][0], L[s][1]); ctx.stroke();
 };
@@ -107,7 +108,7 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
     if (pin > 0 && t < 66.2) {
       const [px, py] = S(pool.x, pool.y), r = PR * c.k;
       const g = ctx.createRadialGradient(px, py, r * 0.15, px, py, r);
-      g.addColorStop(0, `rgba(232,166,74,${0.34 * pin})`); g.addColorStop(0.7, `rgba(228,108,38,${0.17 * pin})`); g.addColorStop(1, 'rgba(228,108,38,0)');
+      g.addColorStop(0, `rgba(255,214,150,${0.5 * pin})`); g.addColorStop(0.55, `rgba(232,166,74,${0.32 * pin})`); g.addColorStop(0.9, `rgba(228,108,38,${0.16 * pin})`); g.addColorStop(1, 'rgba(228,108,38,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
       ctx.strokeStyle = EMB.hot; ctx.globalAlpha = 0.5 * pin + 0.4 * test; ctx.lineWidth = 1.5; ctx.setLineDash([10, 10]); ctx.beginPath(); ctx.arc(px, py, r * 0.86, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     }
@@ -184,13 +185,13 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
       const grow = smooth(u01(t, C_NEVER - 0.1, C_BE + 0.3));
       const [gx, gy] = S(x, y);
       for (let q = 0; q < 7; q++) {
-        const an = q / 7 * 6.283 + t * 0.4, L = (26 + 150 * grow * (0.6 + 0.5 * hash(q, 9))), pts: [number, number][] = [];
+        const an = q / 7 * 6.283 + t * 0.4, L = (26 + 270 * grow * (0.6 + 0.5 * hash(q, 9))), pts: [number, number][] = [];
         let a = an, xx = x, yy = y;
         for (let s = 0; s < 14; s++) { const v = s / 13; pts.push(S(xx, yy)); a = an + 1.1 * Math.sin(v * 5 + t * 2 + q) * v; xx += Math.cos(a) * L / 13; yy += Math.sin(a) * L / 13; }
         tendril(ctx, pts, 9 + 5 * grow, '#1B5566', DRIFT, 1, k);
       }
-      ctx.fillStyle = '#123B48'; ctx.beginPath(); ctx.arc(gx, gy, (14 + 18 * grow) * k, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = DRIFT; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(gx, gy, (14 + 18 * grow) * k, 0, 6.283); ctx.stroke();
+      ctx.fillStyle = '#123B48'; ctx.beginPath(); ctx.arc(gx, gy, (14 + 30 * grow) * k, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = DRIFT; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(gx, gy, (14 + 30 * grow) * k, 0, 6.283); ctx.stroke();
     }
   }, [f]); // eslint-disable-line
   // ---- type ----
@@ -205,7 +206,7 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
     const o = planO * gone * add; if (o <= 0.005) return null;
     const col = r.add ? DRIFT : j === 1 ? WHITE : '#AFC6D3';
     return <div key={j} style={{position: 'absolute', left: x0, top: y0, fontFamily: F_MACHINE, fontSize: 24, color: col, opacity: o, whiteSpace: 'nowrap'}}>
-      <span style={{display: 'inline-block', width: 360}}>{r.k}</span>
+      <span style={{display: 'inline-block', width: 345}}>{r.k}</span>
       {r.at ? <><span style={{textDecoration: edited > 0.5 ? 'line-through' : 'none', opacity: 1 - 0.55 * edited}}>{r.v}</span>
         <span style={{color: DRIFT, opacity: edited, marginLeft: 12}}>{r.nv}</span></> : <span>{r.v}</span>}
       {r.del ? <div style={{position: 'absolute', left: 0, top: 15, height: 2, width: 560 * del, background: DRIFT}} /> : null}
