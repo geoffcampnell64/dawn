@@ -1,0 +1,35 @@
+# Stadium scale: real photo + three art-style demos (11 Dec 2026, demos only)
+
+Shot: Section C, C4 `RobotsToday` (L29) carrying into C7–C9 fleet (L31). Geoff: "use a REAL stadium… OK with the simulated one… but a different art style so we're not too repetitive… still want the render of the robot arm and of the humanoid."
+Stills: `review/options/stadium/` (A–D at 1920×1080, `contact_sheet.jpg`, `photo_candidates_pixabay.jpg`). Code: `motion/scratch/stadium/` (scratch entry, not in the film's Root; motion/src untouched). Each still is the payoff at ≈24.7 s ("shipped").
+
+**Narration (vo/P1/words.json, L29 clip s):** more(15.14) than 5 million(15.84) industrial robots(16.72) are at work,(17.64) nearly all of them robot arms(19.44) on production lines.(20.32) Humanoids(21.42) are the newest arrivals,(22.66) with about sixty thousand(23.68) shipped(24.68) in 2026,(25.20) almost all by Chinese companies.(27.62)
+**L31 (v5 take, line s):** In the simulation(15.76) the fleet reaches about thirty million(17.32) by twenty thirty-five.(18.64) By twenty forty(20.08) it is nearly one and a half billion,(21.40) and robots have just begun to do more physical work than people.(26.04)
+
+## The real stadium (task 1)
+| | |
+|---|---|
+| Used | **Dodger Stadium, Los Angeles (56,000 seats)**, aerial at sunset with the downtown skyline. Pixabay #2340323, user "12019", https://pixabay.com/photos/los-angeles-california-2340323/ |
+| Licence | Pixabay Content Licence: free commercial use, no attribution required (we credit anyway). Caveat: the licence does not clear trademarks; the "LA"/Dodgers signboards are visible (fine for editorial documentary use; can be blurred or cropped). |
+| Resolution | The free API serves a 1280 px preview (used here, shown at 1.5×, slightly soft). The 2000×1330 original needs a free Pixabay login: download by hand for the final. |
+| Preferred, not fetched | California Memorial Stadium, Berkeley (~63,000 seats), aerial by Quintin Soloviev, **CC BY 4.0**, Commons curid 177796622. Blocked this session: Openverse throttled twice (≈1 h, then ≈2 h), Commons API 429 on its one try, loc.gov not an allowed host. Fetch it when Commons allows; `Photo.tsx` takes a new photo by swapping one config (two hand-fitted curves + bands). |
+| Others checked | FedEx Field top-down (Pixabay 89813) is the ~80,000-seat era; Cape Town (55,000) hides its seats under the roof; Camp Randall (~76,000), Munich (~69,000), Yankee (~46,500) are off-size. |
+
+Honesty note: 60,000 humanoids > 56,000 seats, so A says "56,000 seats · this year's humanoids would fill it" and the ratio is 5.08 M ÷ 56,000 ≈ **90** stadiums (≈85 with a 60,000-seat bowl; ≈81 with Berkeley's 63,000).
+
+## The four demos (task 2)
+| | Style | On screen | What moves (L29 → L31) | Renders |
+|---|---|---|---|---|
+| **A** | **Real photo**, graded warm and dark (the human city); seats lit in code | 56,000 seats as cool points screened over the photo's own seat rows (rows and concourses follow the photo; signboards stay dark); label "Dodger Stadium · 56,000 seats · this year's humanoids would fill it"; bottom line "more than 5 million · about 90 stadiums like this" | Slow 2.5D push on the photo. On "sixty thousand" (23.68) the seats light in sweeps, section by section. Then the 5 million line types. L31: pull up and away; the lit stadium becomes one of a grid of lit stadium footprints over the LA basin, ≈540 on "thirty million", then ≈26,000 (a carpet of light) on "one and a half billion". | Arm and humanoid stand small in the sky above the skyline; they appear first, on "robot arms" (19.44) and "Humanoids" (21.42), as now. |
+| **B** | **Blueprint** engineering sheet (plan + section A–A, title block) | Plan of a 60,000-seat bowl to scale (219 m), every seat a cool point; title block "QTY ≈ 60,000 · SHEET 1 OF 85 · 85 sheets = industrial robots at work: more than 5 million" | Lines draw like a plotter (tier edges, aisles, then seats fill on "sixty thousand"). Then the sheet slides back onto a drafting wall: 85 sheets. L31: the wall extends, ≈500 sheets on "thirty million", ≈25,000 on "one and a half billion" (dimensioned, linear). | In "Detail B/C" boxes at one shared scale with dimension lines (reach 1.42 m, height 1.73 m): the actual renders, still turning. |
+| **C** | **Miniature diorama** (tilt-shift, golden-hour key light, look E) | Scale model on a baseboard: warm concrete, cars, trees; 60,000 seats as tiny cool LEDs | Slow orbit of a few degrees with the tilt-shift band; LEDs switch on in blocks on "sixty thousand". L31: the camera rises; the table holds rows of identical models (85, then 500), then a hall of tables. | On round display plinths either side of the model, as exhibits. |
+| **D** | **Two-ink engraving plate** on warm paper (Newsreader figure legends) | Structure engraved in sepia (warm: built for people); 60,000 seats stippled in Prussian blue (machine); "Fig. 1. A stadium of 60,000 seats, every seat taken"; "Industrial robots at work: more than 5 million, enough to fill about 85 such stadiums." | The plate engraves itself: outline, hatching, then the blue stipple spreads on "sixty thousand". L31: plate turns to a page of small figures, ≈500 tiny bowls, then a full-page tint of ≈25,000. | "Fig. 2 / Fig. 3": the same render frames as line-screen engravings in the blue ink (made by `motion/scratch/stadium/engrave.py`; the plain colour render can replace them). |
+
+House rules in all four: warm = human (city, concrete, paper, sepia), cool = machine (every lit seat, the machine ink); direct labels, no legends; the numbers on screen are the numbers said (5 million, 60,000); linear multiples only. Sources on screen: IFR World Robotics 2026 (5.08 M, end 2025); Smart Analytics Global, Aug 2026 (≈60,000 humanoids). Flag: the VO says "At the end of 2026 more than five million"; IFR's 5.08 M is end 2025 (still "more than five million", so the line holds).
+
+## Recommendation (task 3)
+- **Real stadium: A.** It is the thing itself, and the warm city around cool lit seats is the film's colour rule in one image. For the final, use the 2000 px Pixabay original, or swap in Berkeley (CC BY 4.0, ~63,000 seats, closest to 60,000) once Commons allows.
+- **Simulated stadium (L31 escalation): D, engraving.** The most different from the black-template squares used elsewhere; paper and two inks carry warm vs cool cleanly; the plate-to-page zoom-out handles 500 and 25,000 stadiums honestly. Runner-up **B** (blueprint), whose "sheet 1 of 85" builds the count into the drawing. C is the most cinematic but reads as a toy, which undersells the scale.
+- Rough edges to fix if picked: B's section profile is schematic; C's trees and near facade are plain; A's seat curves are hand-fitted to a 1280 px preview (refit on the original).
+
+**Files:** `motion/scratch/stadium/` Photo.tsx (A, comp SA-photo-dodger), Blueprint.tsx (SB-blueprint), Diorama.tsx (SC-diorama), Engraving.tsx (SD-engraving), geo.ts (shared 60,000-seat bowl: 105×68 m pitch, 24 + 30 rows, 28 aisles, ≈0.47 m a seat), public/ (photo, render frames 169 and 25 of c4_arm / c4_hum, their engraved versions).

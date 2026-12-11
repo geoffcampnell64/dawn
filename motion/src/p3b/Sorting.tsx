@@ -54,7 +54,7 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
       })}
     </svg>
     {/* "raise mosquitoes by the million" */}
-    <div style={{position: 'absolute', right: 110, top: 70, textAlign: 'right', fontFamily: F_MACHINE, color: PAPER, opacity: fade(s, 12.4, 12.8) * (1 - back), textShadow: '0 1px 6px #000'}}>
+    <div style={{position: 'absolute', right: 90, top: 56, padding: '12px 20px', background: 'rgba(0,0,0,0.62)', textAlign: 'right', fontFamily: F_MACHINE, color: PAPER, opacity: fade(s, 12.4, 12.8) * (1 - back)}}>
       <div style={{fontSize: 20, color: '#D8D2CA'}}>male mosquitoes raised and released</div>
       <div style={{fontSize: 64, color: INKS[1], fontVariantNumeric: 'tabular-nums'}}>{count.toLocaleString('en-US')}</div>
       <div style={{fontSize: 20, color: '#D8D2CA', opacity: fade(s, 15.0, 15.4)}}>Debug · Fresno, California · 2018 season</div>
@@ -62,7 +62,7 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
     {/* "produce no offspring" */}
     <Lab x={110} y={820} t="their eggs never hatch" size={44} o={fade(s, 18.6, 18.95) * (1 - back)} />
     {/* "so the population shrinks with every generation" */}
-    <AbsoluteFill style={{background: '#000', opacity: back * 0.8}} />
+    <AbsoluteFill style={{background: '#000', opacity: back * 0.86}} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: back}}>
       <line x1={CH.x} y1={CH.y} x2={CH.x} y2={CH.y + CH.h} stroke={MIST} strokeWidth={1.5} />
       <line x1={CH.x} y1={CH.y + CH.h} x2={CH.x + CH.w} y2={CH.y + CH.h} stroke={MIST} strokeWidth={1.5} />
@@ -77,7 +77,7 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
       {g > 0 && g < GENS && <circle cx={px(g)} cy={py(pop(g))} r={7} fill={HEAT} />}
       <g opacity={end}>
         <circle cx={px(GENS)} cy={py(END)} r={10} fill={HEAT} stroke="#000" strokeWidth={2} />
-        <line x1={px(GENS)} y1={py(END) - 16} x2={px(GENS) - 40} y2={py(END) - 110} stroke={PAPER} strokeWidth={1.4} />
+        <line x1={px(GENS)} y1={py(END) - 16} x2={px(GENS) - 30} y2={py(END) - 150} stroke={PAPER} strokeWidth={1.4} />
       </g>
     </svg>
     <div style={{position: 'absolute', left: 110, top: 300, opacity: back, fontFamily: F_MACHINE, color: PAPER}}>
@@ -85,7 +85,7 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
       <div style={{fontSize: 150, lineHeight: 1, color: PAPER, fontVariantNumeric: 'tabular-nums'}}>{Math.max(1, gen)}</div>
       <div style={{fontSize: 22, color: MIST, marginTop: 10}}>each one smaller than the last</div>
     </div>
-    <div style={{position: 'absolute', left: CH.x + CH.w - 540, top: py(END) - 210, width: 520, textAlign: 'right', opacity: end, textShadow: '0 1px 6px #000'}}>
+    <div style={{position: 'absolute', left: CH.x + CH.w - 400, top: py(END) - 268, width: 380, textAlign: 'right', opacity: end, textShadow: '0 1px 6px #000'}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 72, color: HEAT}}>−95.5%</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 21, color: PAPER}}>measured · Fresno 2018, end of season</div>
     </div>

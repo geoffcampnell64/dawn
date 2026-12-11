@@ -15,10 +15,9 @@ CLIPS = {  # name: (source, in s, duration s, extra filter)
 # name: (source, crop box as fractions or None, max width (None = 1920x1080 cover), saturation, keep size)
 STILLS = {
     'calcite':     ('erw/nasa_iss013e14843_calcite_quarry.jpg', None, 3032, 0.95),
-    'spread_lime': ('erw/commons_Spreading_lime_on_a_Devon_field.jpg', None, None, 0.9),
-    'boulder':     ('erw/commons_Onion_skin_weathering_basalt_geograph_7105205.jpg', None, None, 0.9),
-    'thin_section': ('erw/commons_Basalt_thin_section.jpg', None, 2400, 1.0),
-    'basalt_macro': ('erw/commons_Weathered_olivine_basalt_GeoDIL_2458.jpg', None, 2400, 0.9),
+    'spread_lime': ('erw/flickr_JamesAnderson95_lime_spreading_15311374726.jpg', None, None, 0.95),
+    'boulder':     ('erw/pixabay_966979_basalt_boulder.jpg', (0.0, 120 / 979, 1.0, 840 / 979), None, 0.85),
+    'basalt_macro': ('erw/flickr_JamesStJohn_olivine_basalt_keeler_16540711697.jpg', None, 1024, 0.9),
 }
 # stone textures for the bars (frames of the 4K crusher clips, Pixabay 119924/119925): (source, box in px)
 TEX = {
