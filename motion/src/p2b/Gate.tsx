@@ -60,7 +60,7 @@ export const Gate: React.FC = () => {
       // the clamp (as in P2-021): two steel jaws across the tip, joined behind it
       if (fired[k] > 0) {
         const gap = 34 - 22 * fired[k];
-        ctx.save(); ctx.translate(xAt(top), top); ctx.rotate(-Math.PI / 2); ctx.globalAlpha = fired[k]; ctx.fillStyle = STEEL;
+        ctx.save(); ctx.translate(xAt(top), top); ctx.rotate(-Math.PI / 2); ctx.scale(1.5, 1.5); ctx.globalAlpha = fired[k]; ctx.fillStyle = STEEL;
         ctx.fillRect(-4, -gap - 20, 12, 20); ctx.fillRect(-4, gap, 12, 20); ctx.fillRect(8, -gap - 20, 6, 2 * gap + 40); ctx.restore();
         // the line flashes where it was crossed
         const fl = 1 - u01(t, s.at, s.at + 0.8); if (fl > 0) { ctx.globalAlpha = fl; ctx.strokeStyle = WHITE; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(s.x - 70, LINE); ctx.lineTo(s.x + 70, LINE); ctx.stroke(); }
