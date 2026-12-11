@@ -125,6 +125,7 @@ P6 ecostress.jpg | NASA/JPL-Caltech PIA24987, ECOSTRESS heat islands, Delhi, 5 M
 P6 coast.mp4 | Pixabay video 182082 | Pixabay Content License | used in P6 P6-010
 P6 forestry_alt.mp4 | Pixabay video 141268 by JuliusH | Pixabay Content License | used in P6 P6-012
 P6 er2_climb.mp4, er2_cockpit.mp4 | NASA Armstrong AFRC_2023_13906 (ER-2 IMPACTS B-roll, Jacob Shaw) | Public domain | used in P6 P6-013
+P6 sai_787_contrails.mp4 | Geoff supplied F22_787_contrails_raw.webm (air-to-air 787 contrails), src 22.4-30.6 s (frames 671-917 @29.97) | fair use (Geoff, 11 Dec), source TBC | used in P6 P6-013 (replaces ER-2, which stays in P7-005b)
 P6 limb_sun.jpg | NASA JSC sts052-15-007 | Public domain | used in P6 P6-013b
 P6 pinatubo92.jpg | NASA JSC sts046-75-79a | Public domain | used in P6 P6-014
 P6 limb_veil.jpg | NASA JSC STS047-54-018 | Public domain | used in P6 P6-015

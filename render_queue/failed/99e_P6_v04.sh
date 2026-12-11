@@ -1,20 +1,18 @@
 #!/bin/bash
-# P6 v05 (Part Six L121-L133, 5748 frames = vo/P6 with L133 re-recorded 11 Dec "comparable in size to", 33.959 s). Runs after 99e.
-# Rock weathering rebuilt as design B "Follow the boulder" (src/p6/Weathering.tsx, docs/field_design.md): rain -> basalt hand specimen ->
-# Geoff's crossed-polars thin section as a loupe with the dissolving crystal edge; ions into the delta; weathered boulder with its skin traced;
-# supplied ERW crusher + rock dust under the 1 m -> 0.1 mm surface ladder (6 -> 60,000 m², 100 µm); supplied spreading aerial -> the field
-# from the ISS with the boulder's 6 ha to scale -> soil close-up with Ca/Mg/K; P6-024 (Mauna Loa, other agent) to 220.05; one pull-out
-# Calcite quarry/dock/farms -> globe with one year's rock (5 million km²) and the 2040-2140-2290 rule; stone bars vs all mining (range);
-# P6-026b = LABELLED PLACEHOLDER for the future-operation still. Picture rendered muted in resumable chunks from the Part-only entry,
-# slim hardlinked public (p6 earth), --gl=swangle; VO lines muxed at their vo/P6/lines.json starts. Output renders/P6/P6_v05.mp4.
-# Bundle/chunks deleted at the end.
+# P6 v04 (Part Six L121-L133, 5758 frames, current vo/P6 = VO v5). P6-024 = the curve over Mauna Loa (src/p6/Charts.tsx Ppm): NOAA GML
+# photo of the observatory's air-sampling tower (public/p6/mlo_tower.jpg, public domain), the Keeling curve in its sky with 350 ppm on
+# the sea horizon; measured monthly + seasonally adjusted (src/p6/data/co2_mlo.json, to Oct 2026) solid; the simulation dashed from the
+# last measured month, joined smoothly to the measured trend (offset fades out by 2035), small noise + the seasonal cycle on the
+# hairline, to the 2039 peak (448.5) and the fall. Everything else as P6_v03.
+# Picture rendered muted in resumable chunks from the Part-only entry, bundled with a slim hardlinked public (p6 earth), --gl=swangle;
+# then the VO lines muxed in at their vo/P6/lines.json starts. Output: renders/P6/P6_v04.mp4. Bundle/chunks deleted.
 set -euo pipefail
 ROOT=/home/user/Dawn; cd $ROOT
-COMP=P6; ENTRY=src/p6/entry.tsx; NF=5748; CH=480
-PIC=renders/P6/_${COMP}_v05_picture.mp4; OUT=renders/P6/${COMP}_v05.mp4
+COMP=P6; ENTRY=src/p6/entry.tsx; NF=5758; CH=480
+PIC=renders/P6/_${COMP}_v04_picture.mp4; OUT=renders/P6/${COMP}_v04.mp4
 BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 HASH=$(cd $ROOT/motion && find src -type f -print0 | sort -z | xargs -0 md5sum | md5sum | cut -c1-10)
-W=$ROOT/renders/_chunks/${COMP}_v05-$HASH; B=$W/bundle; P=$W/public
+W=$ROOT/renders/_chunks/${COMP}_v04-$HASH; B=$W/bundle; P=$W/public
 mkdir -p renders/P6 $W
 cd $ROOT/motion
 if [ ! -f $B/index.html ]; then
@@ -54,9 +52,5 @@ flt.append(''.join(f'[a{k}]' for k in range(len(LS))) + f'amix=inputs={len(LS)}:
 cmd += ['-filter_complex', ';'.join(flt), '-map', '0:v', '-map', '[vo]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', out]
 subprocess.run(cmd, check=True); print(out)
 PY
-# durations (ffprobe csv can end a row with a trailing comma: strip it before comparing)
-DV=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 $OUT | tr -d ',' | head -1)
-DA=$(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 $OUT | tr -d ',' | head -1)
-echo "video $DV s, audio $DA s"
-python3 -c "import sys; v, a = float(sys.argv[1]), float(sys.argv[2]); sys.exit(0 if abs(v - 5748 / 24) < 0.1 and a > 237.4 else 1)" "$DV" "$DA" || { echo "duration check failed"; exit 1; }
+ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 $OUT
 rm -rf $W $ROOT/$PIC

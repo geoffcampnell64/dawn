@@ -168,3 +168,5 @@
 02:57:23 FAIL  99d_P7_v03
 02:57:23 start 99e_P6_v04
 03:13 note: 993_SECTION-B_v10 rendered OK; duration parse only. 99d_P7_v03 failed: public/p5/units.jpg 404 (P7 v04 will supersede).
+03:19:16 FAIL  99e_P6_v04
+03:19:16 start 99f_P6_v05
