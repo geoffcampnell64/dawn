@@ -5,7 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import {Placeholder} from '../lib/Placeholder';
-import {Caption, Clip, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, u01, useT} from './kit';
+import {Caption, Clip, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, cueAfter, fade, lerp, u01, useT} from './kit';
 
 // ---------- P7-003 "Natural gas power plants built for the race keep running ... the climate share of computing never gets paid for" ----------
 export const Gas: React.FC<{at: number}> = ({at}) => {
@@ -82,24 +82,30 @@ export const Elder: React.FC<{at: number; src: string; credit: string; from?: nu
   </AbsoluteFill>;
 };
 
-// ---------- P7-015 "Researchers are already using AI to decode the clicks of sperm whales" ----------
-// A real photograph (mother and calf, Mauritius), 2.5D; the clicks drawn as marks in a coda's rhythm ("1+1+3", the commonest coda of
-// one Caribbean clan), repeating like a phrase, left to right along the bottom.
+// ---------- P7-015 "Researchers are already using AI to decode the clicks of sperm whales, and within our lifetimes we may learn ..." ----------
+// Batch 4 (Geoff): real sperm-whale footage WITH their real sound. First the real clip (a sperm whale's eye, close, underwater: David
+// Trescot, Wikimedia Commons, CC BY-SA 3.0; 3.9 s at 0.9x), its own underwater recording (the clicks) mixed in under the narration
+// (data/sfx.json; the job muxes it), then the photograph (mother and calf, Mauritius), 2.5D, from "and within our lifetimes". The clicks
+// are drawn as marks in a coda's rhythm ("1+1+3", the commonest coda of one Caribbean clan) along the bottom, from "clicks".
 export const Whale: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const clicks = cue('L143', 'clicks'), learn = cue('L143', 'learn');
+  const eyeEnd = Math.min(at + 3.92 / 0.9 - 0.05, cueAfter('L143', ['and'], clicks, at + 4.3) - 0.2);
   const CODA = [0, 0.22, 0.44, 0.52, 0.6];                          // 1 + 1 + 3: two spaced clicks, then three close (schematic)
   const marks: number[] = [];
   for (let rep = 0; rep < 12; rep++) CODA.forEach((c) => marks.push(clicks - 0.2 + rep * 1.1 + c * 0.9));
-  return <AbsoluteFill><Still25 src="p7/whale.jpg" push={0.06} drift={[-0.02, 0.003]} /><Shade />
+  return <AbsoluteFill>
+    {t < eyeEnd ? <Clip src="p7/whale_eye.mp4" rate={0.9} push={0.03} origin="35% 40%" /> : <Still25 src="p7/whale.jpg" push={0.06} drift={[-0.02, 0.003]} />}<Shade />
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       {marks.filter((m) => t >= m).map((m, i) => { const x = 110 + (m - clicks + 0.2) * 150, age = t - m;
         return x < W - 100 ? <line key={i} x1={x} x2={x} y1={800 - 40 * Math.exp(-age * 3)} y2={800 + 40 * Math.exp(-age * 3) + 6} stroke={WHITE} strokeWidth={3} opacity={0.55 + 0.45 * Math.exp(-age * 2)} /> : null; })}
-      <line x1={110} x2={W - 100} y1={803} y2={803} stroke={WHITE} strokeOpacity={0.25} />{/* G9: the coda strip 100 px higher */}
+      <line x1={110} x2={W - 100} y1={803} y2={803} stroke={WHITE} strokeOpacity={0.25 * fade(t, clicks - 0.3, clicks)} />
     </svg>
     <Lab x={110} y={730} t="a coda: 1 + 1 + 3 clicks (schematic)" size={20} mono c="#C9C2B6" o={fade(t, clicks, clicks + 0.4)} shadow />
-    <Label t="what another intelligent species has been saying" size={34} y={150} o={fade(t, learn, learn + 0.5)} />
-    <Caption t="Sperm whale mother and calf off Mauritius (Gabriel Barathieu, Wikimedia Commons, CC BY-SA 2.0) · coda type: Gero et al. 2016; decoding: Project CETI (Sharma et al. 2024)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Label t="decoding the clicks of sperm whales" size={34} o={fade(t, clicks - 0.3, clicks + 0.2) * (1 - fade(t, learn - 0.5, learn - 0.1))} />
+    <Label t="what another intelligent species has been saying" size={34} o={fade(t, learn, learn + 0.5)} />
+    <Caption t={t < eyeEnd ? 'A sperm whale, with its own sound: its clicks (David Trescot, Wikimedia Commons, CC BY-SA 3.0) · decoding: Project CETI (Sharma et al. 2024)'
+      : 'Sperm whale mother and calf off Mauritius (Gabriel Barathieu, Wikimedia Commons, CC BY-SA 2.0) · coda type: Gero et al. 2016'} o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 

@@ -1,0 +1,6 @@
+{"_note": "Sound under the P7 picture (batch 4). Each entry plays `file` (motion/public/) from Part second = start of `line` (vo/P7/lines.json) + the start of its `word` (n-th, if given) + `offset`, at `gain_db`, faded out over `fade_out` s at its end. Read by src/p7 (Studio preview) and by render_queue/jobs/9i8_P7_v08.sh (the mux). Real recordings only (CLAUDE.md: no synthesised sound).",
+ "sfx": [
+  {"id": "P7-015 sperm whale clicks", "file": "p7/whale_clicks.wav", "line": "L143", "word": null, "n": 1, "offset": -0.19, "gain_db": -7, "fade_out": 0.4,
+   "source": "Sound of the clip itself: 'Sperm whale eye retraction', David Trescot, Wikimedia Commons, CC BY-SA 3.0 (highpass 200 Hz, loudness-normalised to -20 LUFS)"}
+ ]
+}

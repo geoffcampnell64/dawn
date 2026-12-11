@@ -14,7 +14,6 @@ import {PaperLattice, PaperStatements} from './Papers';
 import {Autonomy, Uncrewed} from './Fallbacks';
 import {DualUseList} from './DualUse';                           // N25: the dual-use list (batch 4: held to be read)
 import {DesignEngine} from './DesignEngine';                     // batch 4: P2-017 one design engine, two targets
-import {FeedsDeepfake, PathogenDesign, RaceHandover, SwarmC2, TransparentSea} from './Reworks';   // v06 reworks (N26-N29 + P2-017 reuse)
 import {C2Battle, SeaGiuk} from './DualUseMaps';                 // review 7 batch 4: real-ground C2 battlefield + GIUK sensor chart
 import {FeedsTailored, Handover} from './DualUseHumans';          // review 7 batch 4: one synthetic presenter per viewer + the command hand-off
 import {Caption, Clip, lineStart, pcue} from './kit';
@@ -66,7 +65,7 @@ export const SHOTS: Shot[] = [
   mv('P2-018 mirror', 154.48, 164.08, Mirror),                // N24: abundance contrast added
   mv('P2-019a holes', 164.08, 167.83, Holes),                // batch 4: ends 0.5 s after the attack path lands; the list takes the rest
   {id: 'P2-019b dual-use list', a: 167.83 + D43, b: 171.48 + D43, C: DualUseList},   // N25; batch 4: in on 'just as fast for attackers', held 3.65 s to 'Drone'
-  nw('P2-019c swarm C2', 171.48, 174.72, C2Battle),           // batch 4: C2 screen on real terrain, APP-6 units, swarm tracks, moving front (was Reworks SwarmC2)
+  nw('P2-019c swarm C2', 171.48, 174.72, C2Battle),           // batch 4: C2 screen on real terrain, APP-6 units, swarm tracks, moving front (was SwarmC2)
   nw('P2-019d transparent sea', 174.72, 179.48, SeaGiuk),    // batch 4: GIUK bathymetric chart, arrays + cable sensing, every sub held (was TransparentSea)
   nw('P2-020 feeds', 179.48, 188.23, FeedsTailored),         // batch 4: one synthetic presenter, a video per viewer, the AI plan, small group vs state (was FeedsDeepfake)
   mv('L46a perdix', 188.23, 193.53, Autonomy),
