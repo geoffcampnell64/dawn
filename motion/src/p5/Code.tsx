@@ -295,7 +295,7 @@ export const MassDriver: React.FC<{at: number; img: string; rail: [number, numbe
 
 // ======================= P5-031/032 · orbit: tugs and depots (still), debris cleared, then the beam to the ground (Earth rig) =======================
 export const Orbit: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), tRob = cue('L119', 'robots'), tDem = cue('L119', 'demonstration'), tBeam = cue('L119', 'beams'), tGround = cue('L119', 'ground');
+  const s = useT(at), tRob = cue('L119', 'robots'), tDem = cue('L119', 'demonstration'), tBeam = cue('L119', 'beams'), tGround = cue('L119', 'ground', 2);   // #1 is now 'ground-based' (VO v8)
   const DEB = useMemo(() => { const r = rng(616); return Array.from({length: 140}, () => ({x: r() * W, y: 120 + r() * 520, v: 4 + r() * 10, ph: r(), gone: r() < 0.55 ? tRob + 0.4 + r() * 3.2 : 1e9})); }, [tRob]);
   const sat: [number, number] = [1280, 210], gnd: [number, number] = [1010, 820];
   const beam = snap((s - tBeam) / 0.6);
@@ -311,7 +311,7 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
     <Earth lat={30} lon={-8} alt={0.12} pitch={58} heading={95} decl={-8} sunLon={88} dLon={0.8} dSun={1.5} grade={0.1} dawn={1.0} lights={1} />
     {canvas}
     <Svg>
-      <g opacity={fade(s, tRob + 0.2, tRob + 0.7) * (1 - fade(s, tDem - 0.4, tDem))}><T x={110} y={160} t="debris from earlier launches, cleared" size={30} /></g>
+      {/* the debris beat itself is P5-032a (Debris.tsx); here the remaining specks keep drifting */}
       <g opacity={fade(s, tDem + 0.3, tDem + 0.8)}><T x={sat[0] + 34} y={sat[1] + 8} t="demonstration satellite · 2040" size={28} /></g>
       <g opacity={fade(s, tGround, tGround + 0.4)}><circle cx={gnd[0]} cy={gnd[1]} r={8} fill="none" stroke="#FFE9C2" strokeWidth={2} /><T x={gnd[0] + 18} y={gnd[1] + 44} t="receiver on the ground" size={26} /></g>
     </Svg>

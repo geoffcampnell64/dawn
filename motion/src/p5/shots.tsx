@@ -6,6 +6,7 @@ import {Animals, Desal, Dividend, Doubling, Industry, Robots, Steel, Tonnes, Wel
 import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Port, Rail, Rassor, Scrap, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water, Workers} from './Footage';
 import {P5_END} from './kit';
+import {Debris} from './Debris';
 
 type Shot = {id: string; a: number; b: number; C: React.FC<{at: number}>};
 // The job-fair photo (MTA, CC BY 2.0, Wikimedia Commons) could not be downloaded tonight (Commons rate limit). When it is in
@@ -49,12 +50,14 @@ export const SHOTS: Shot[] = [
   {id: 'P5-025a cell culture', a: 235.75, b: 240.55, C: Petri},
   {id: 'P5-025b animals', a: 240.55, b: 246.75, C: Animals},
   {id: 'P5-026 drip', a: 246.75, b: 255.15, C: Drip},
-  {id: 'P5-027a launch', a: 255.15, b: 258.65, C: Launch},
-  {id: 'P5-027b Orion and the Moon', a: 258.65, b: 263.75, C: Orion},
-  {id: 'P5-028 south pole', a: 263.75, b: 273.35, C: SouthPole},
-  {id: 'P5-029 wells', a: 273.35, b: 281.85, C: Wells},
-  {id: 'P5-030a RASSOR', a: 281.85, b: 285.14, C: Rassor},
-  {id: 'P5-030b mass driver', a: 285.14, b: 292.25, C: ({at}) => <MassDriver at={at} img="p5/massdriver.jpg" rail={RAIL} dur={7.1} />},
-  {id: 'P5-031 tug and depot', a: 292.25, b: 297.55, C: ({at}) => <Tug at={at} img="p5/tug.jpg" />},
-  {id: 'P5-032 debris and beam', a: 297.55, b: P5_END, C: Orbit},
+  {id: 'P5-027a launch', a: 255.15, b: 258.77, C: Launch},
+  {id: 'P5-027b Orion and the Moon', a: 258.77, b: 263.87, C: Orion},
+  {id: 'P5-028 south pole', a: 263.87, b: 273.55, C: SouthPole},
+  {id: 'P5-029 wells', a: 273.55, b: 282.21, C: Wells},
+  {id: 'P5-030a RASSOR', a: 282.21, b: 285.49, C: Rassor},
+  {id: 'P5-030b mass driver', a: 285.49, b: 292.53, C: ({at}) => <MassDriver at={at} img="p5/massdriver.jpg" rail={RAIL} dur={7.04} />},
+  {id: 'P5-031 tug and depot', a: 292.53, b: 297.95, C: ({at}) => <Tug at={at} img="p5/tug.jpg" />},
+  // L119 VO v8 ("robots and ground-based lasers clear away decades of debris…"): L119 shots remapped word by word to the new take
+  {id: 'P5-032a debris: robots + ground lasers', a: 297.95, b: 302.75, C: Debris},
+  {id: 'P5-032 demonstration beam', a: 302.75, b: P5_END, C: Orbit},
 ];

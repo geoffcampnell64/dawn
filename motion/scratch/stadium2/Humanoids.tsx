@@ -86,9 +86,9 @@ export const H2Voxel: React.FC = () => <AbsoluteFill style={{background: '#000'}
   <Hair pts={[[1416, 250], [1330, 250], [1215, 440]]} dot={MINT} />
   <Lab x={1430} y={230} t="about 60,000 humanoids" size={32} c={MINT} />
   <Lab x={1430} y={272} t="every seat taken" size={22} mono c={WHITE} />
-  <Lab x={1430} y={880} t="a stadium built for 60,000 people" size={28} c={EMBER} />
-  <Lab x={1430} y={918} t="model · every seat drawn" size={20} mono c={STEEL_L} />
-  <Hair pts={[[1416, 900], [1340, 900], [1240, 770]]} dot={EMBER} />
+  <Lab x={1360} y={880} t="a stadium built for 60,000 people" size={28} c={EMBER} />
+  <Lab x={1360} y={918} t="model · every seat drawn" size={20} mono c={STEEL_L} />
+  <Hair pts={[[1346, 900], [1300, 900], [1240, 770]]} dot={EMBER} />
   <Robot src="hum.png" x={190} y={600} pxm={150} />
   <Hair pts={[[190, 600], [190, 660], [400, 660]]} />
   <Lab x={190} y={620} t="one humanoid · 1.73 m" size={20} mono c={WHITE} anchor="c" />
