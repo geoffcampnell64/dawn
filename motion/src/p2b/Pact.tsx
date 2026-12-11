@@ -44,7 +44,7 @@ const Leaf: React.FC<{title: string; sub: string; subO: number; rule: string; gl
 const Sig: React.FC<{x: number; y: number; k: number; seed: number}> = ({x, y, k, seed}) => {
   // loops and a run-out flourish: points on a slanted loopy curve, joined by smooth quadratic curves
   const pts = Array.from({length: 26}, (_, i) => { const u = i / 25, loop = Math.sin(i * 1.9 + seed);
-    return [x + u * 190 + 7 * Math.cos(i * 1.9 + seed), y - 10 - 13 * loop * (0.5 + 0.6 * hash(i, seed)) * (1 - 0.6 * u)]; });
+    return [x + u * 190 + 7 * Math.cos(i * 1.9 + seed), y - 12 - 22 * loop * (0.5 + 0.6 * hash(i, seed)) * (1 - 0.5 * u)]; });
   let d = `M ${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; d += ` Q ${pts[i][0]} ${pts[i][1]} ${mx} ${my}`; }
   d += ` Q ${x + 200} ${y - 2} ${x + 40} ${y + 2}`;
@@ -104,7 +104,7 @@ export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
       </div>
       {/* the turning leaf: the cover on its front, the international half on its back */}
       <div style={{position: 'absolute', left: SPINE + 10, top: TOP, width: LW, height: LH, opacity: cover, transformOrigin: 'left center', transformStyle: 'preserve-3d',
-        transform: `perspective(2600px) rotateY(${-180 * open}deg)`}}>
+        transform: `perspective(4200px) rotateY(${-180 * open}deg)`}}>
         <div style={{position: 'absolute', inset: 0, backfaceVisibility: 'hidden', background: `linear-gradient(130deg, #FBFBF7, ${PAPER} 50%, #D2D2CB)`, boxShadow: '0 30px 60px rgba(0,0,0,0.6)'}}>
           <div style={{position: 'absolute', left: 0, right: 0, top: 230, textAlign: 'center', fontFamily: F_NARRATOR, fontWeight: 500, fontStretch: '125%', fontSize: 84, letterSpacing: 14, color: INK,
             clipPath: `inset(0 ${100 * (1 - (intro ? u01(t, c.pact - 0.1, c.pact + 0.4) : 1))}% 0 0)`}}>THE PACT</div>

@@ -47,7 +47,7 @@ export const Testing: React.FC = () => {
     const runA = u01(t, c.check, c.wat + 0.6);
     if (runA > 0) {
       const n = Math.floor(runA * 140);
-      for (const k of [0, 1]) {
+      for (const k of [1, 0]) {                              // the watched trace on top: until they part, one line shows
         ctx.strokeStyle = k ? DRIFT : WHITE; ctx.lineWidth = k ? 2.4 : 2; ctx.globalAlpha = 0.95; ctx.beginPath();
         for (let i = 0; i <= n; i++) { const u = i / 140, tt = c.check + u * (c.wat + 0.6 - c.check);
           const base = RA.y + RA.h * 0.55 + 14 * Math.sin(i * 0.35) + 8 * (hash(i, 3) - 0.5);
@@ -64,7 +64,7 @@ export const Testing: React.FC = () => {
       ctx.strokeStyle = STEEL; ctx.setLineDash([6, 6]); ctx.lineWidth = 1; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.moveTo(RB.x, hi(0)); ctx.lineTo(RB.x + RB.w, hi(1)); ctx.stroke(); ctx.setLineDash([]);
       const steps = 10, ns = Math.floor(runB * steps); ctx.strokeStyle = LIME; ctx.lineWidth = 3; ctx.globalAlpha = 1; ctx.beginPath();
       for (let i = 0; i <= ns; i++) { const u = i / steps, last = i >= 9;
-        const y = (lo(u) + hi(u)) / 2 + 6 * (hash(i, 5) - 0.5) - (last ? (RB.h + 10) * jump * u01(i, 8.5, 9.5) : 0);
+        const y = (lo(u) + hi(u)) / 2 + 6 * (hash(i, 5) - 0.5) - (last ? 62 * jump * u01(i, 8.5, 9.5) : 0);
         const x0 = RB.x + u * RB.w, x1 = RB.x + (i + 1) / steps * RB.w;
         i ? ctx.lineTo(x0, y) : ctx.moveTo(x0, y); ctx.lineTo(Math.min(x1, RB.x + RB.w), y); }
       ctx.stroke();

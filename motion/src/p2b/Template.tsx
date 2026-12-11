@@ -113,9 +113,9 @@ export const Template: React.FC = () => {
     {canvas}
     <Head t="A template" sub="the encryption episode, late 2026" />
     <div style={{position: 'absolute', left: 760, top: 912, transform: 'translateX(-50%)', fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>AI development</div>
-    {br.filter((b) => b.label).map((b) => { const [lx, ly] = b.P[3];
+    {br.filter((b) => b.label).map((b) => { const [lx, ly] = b.P[3], near = smooth(u01(Math.min(grow(b), (grow(br[0]) - b.u) * 4) / b.g1, 0.62, 0.8));
       return <div key={b.label} style={{position: 'absolute', ...(b.right ? {right: W - lx + 14} : {left: lx + 14}), top: ly - 20, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 12px #000',
-        fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: b.col, whiteSpace: 'nowrap', opacity: 0.95 * smooth(u01(t, 0, 0.6))}}>{b.label}</div>; })}
+        fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: b.col, whiteSpace: 'nowrap', opacity: 0.95 * near}}>{b.label}</div>; })}
     <div style={{position: 'absolute', right: W - WALL_X - 10, top: WALL_T - 44, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>encryption in use</div>
     <Lab2 x={930} y={880} t="a dangerous capability" o={a(c.cap)} />
     <div style={{position: 'absolute', left: 930, top: 888, fontFamily: F_MACHINE, fontSize: 22, color: DANGER_COL, opacity: 0.9 * a(c.cap + 0.3)}}>breaking encryption</div>
