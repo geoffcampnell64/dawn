@@ -101,13 +101,13 @@ def emissions(r, years):
 # rising to G1 as cheap energy, AI data centres and robot-built factories pull demand up (Jevons rebound), ramped 2026-2032.
 # Time is in instants; a year's measured total sits at mid-year (2025 -> 2025.5 = T_A), where the simulation starts.
 T_A = 2025.5
-G0, G1, G_RAMP = 0.014, 0.024, (2026.0, 2032.0)
+G0, G1, G_RAMP = 0.014, 0.0246, (2026.0, 2032.0)
 # intensity: CO2 per unit of activity falls K0 a year as today (EI Statistical Review: ~0.7%/yr 2015-24), plus the switch to
 # clean supply built by robot-built industry, a logistic (midpoint SW_MID, width SW_W) that removes up to SW_MAX of it.
 K0 = 0.007
-# SW_MID/SW_W/SW_MAX and G0/G1 were fitted (Nelder-Mead) so that, with the carbon cycle below, CO2 peaks in 2039 (L133) while
-# gross emissions rise for the first years and level off in the early-to-mid 2030s (Geoff, Review 5 N65). See docs/climate_sim_v2.md.
-SW_MID, SW_W, SW_MAX = 2038.56, 1.40, 0.89
+# Path B (chosen by Geoff, 11 Dec): G0/G1 and the switch fitted (Nelder-Mead) so gross emissions rise for the first years, level off in
+# the early-to-mid 2030s and net emissions reach ~15 Gt at the end of 2040 (path A, steeper, kept CO2's peak in 2039). docs/climate_sim_v2.md.
+SW_MID, SW_W, SW_MAX = 2039.49, 1.80, 0.858   # path B (Geoff, 11 Dec): the gentler fall
 def fossil_path(years):
     t = np.asarray(years, float)
     u = np.clip((t - G_RAMP[0]) / (G_RAMP[1] - G_RAMP[0]), 0, 1); u = u * u * (3 - 2 * u)
@@ -123,6 +123,7 @@ def luc_path(years):
 # ---------- carbon cycle (A13): Joos et al. 2013 impulse response, scaled on the measured record ----------
 JA = [0.2173, 0.2240, 0.2824, 0.2763]; JT = [np.inf, 394.4, 36.54, 4.304]
 GT_PER_PPM = 7.8
+CC_MULT = 1.0        # ensemble: carbon-cycle response x0.95-1.05
 def irf(t): return JA[0] + sum(JA[i] * np.exp(-t / JT[i]) for i in range(1, 4))
 
 def concentration(xq, rate_q):
@@ -140,7 +141,8 @@ def concentration(xq, rate_q):
     r25, r00 = pert([2025.5, 2000.5])
     s = (obs[2025] - obs[2000]) / (r25 - r00)
     off = obs[2025] - s * r25
-    return off + s * pert(xq), s, off
+    res = off + s * pert(xq)
+    return res[0] + (res - res[0]) * CC_MULT, s, off      # ensemble: the rise after mid-2025 scaled, the start kept
 
 # ---------- temperature (A14-A17): two-box energy balance from today's state ----------
 EB = dict(C=8.0, Cd=100.0, lam=1.31, gam=0.9, T0=1.39, rate0=0.027)
@@ -202,11 +204,26 @@ def summary(S):
     return dict(peak_year=int(Y[ip]), peak=float(gy[ip]), peak_x=float(xq[ipq]), gross2040=at(g, 2040.5), net2040=at(n, 2040.5), net2040end=at(n, 2041.0), gross2040end=at(g, 2041.0),
                 cdr2040end=at(S['cdr'], 2041.0), ppm_peak=float(p[kp]), ppm_peak_x=float(xq[kp]), T2040n=at(S['Tn'], 2041.0), T2040s=at(S['Ts'], 2041.0), scale=float(S['s']))
 
+def ensemble(n=100, seed=7):
+    """the range band: n runs varying the uncertain pieces; returns p10/p90 per quarter of gross, net, ppm, T without/with SAI"""
+    g = globals(); keep = {k: g[k] for k in ['G1', 'SW_MID', 'SW_W', 'SW_MAX', 'CC_MULT']}; lam0 = EB['lam']
+    rng = np.random.default_rng(seed); R = {k: [] for k in ['gross', 'net', 'ppm', 'Tn', 'Ts']}
+    for _ in range(n):
+        g['G1'] = rng.uniform(0.020, 0.029); g['SW_MID'] = keep['SW_MID'] + rng.normal(0, 0.7); g['SW_W'] = rng.uniform(1.4, 2.2)
+        g['SW_MAX'] = rng.uniform(0.80, 0.90); g['CC_MULT'] = rng.uniform(0.95, 1.05); EB['lam'] = rng.uniform(1.1, 1.5)
+        S = simulate()
+        for k in R: R[k].append(S[k])
+    g.update(keep); EB['lam'] = lam0
+    return {k: np.percentile(np.array(v), [10, 90], axis=0) for k, v in R.items()}
+
 def write(S):
     xq = S['xq']; k = xq <= 2045.5 + 1e-9
     df = pd.DataFrame({'t': xq[k], 'gross_Gt': S['gross'][k].round(3), 'removal_Gt': S['cdr'][k].round(3), 'net_Gt': S['net'][k].round(3),
                        'ppm': S['ppm'][k].round(2), 'T_noSAI_C': S['Tn'][k].round(3), 'T_SAI_C': S['Ts'][k].round(3), 'sai_level': S['sai'][k].round(3),
                        'F_sai_Wm2': S['Fsai'][k].round(3)})
+    B = ensemble()
+    for key, col in [('gross', 'gross'), ('net', 'net'), ('ppm', 'ppm'), ('Tn', 'T_noSAI'), ('Ts', 'T_SAI')]:
+        df[col + '_p10'] = B[key][0][k].round(3); df[col + '_p90'] = B[key][1][k].round(3)
     df.to_csv(os.path.join(ROOT, 'data/climate_sim_v2.csv'), index=False)
     j = df[df.t <= 2041.0 + 1e-9]
     # P6: [q, net, removal, ppm, gross] with q = t - 0.25 (Charts.tsx adds the quarter back); temp_sim: [t, T without SAI, T with SAI, SAI level]
@@ -215,6 +232,9 @@ def write(S):
         if 'p6' in rel:
             d['sim'] = [[round(t - 0.25, 2), n, r, p, g] for t, n, r, p, g in zip(j.t, j.net_Gt, j.removal_Gt, j.ppm, j.gross_Gt)]
             d['temp_sim'] = [[t, a, b, c] for t, a, b, c in zip(j.t, j.T_noSAI_C, j.T_SAI_C, j.sai_level)]
+            # range band (p10/p90 of the ensemble): [t, net lo, net hi, gross lo, gross hi, ppm lo, ppm hi] and [t, Tn lo, Tn hi, Ts lo, Ts hi]
+            d['sim_band'] = [list(r) for r in zip(j.t, j.net_p10, j.net_p90, j.gross_p10, j.gross_p90, j.ppm_p10, j.ppm_p90)]
+            d['temp_band'] = [list(r) for r in zip(j.t, j.T_noSAI_p10, j.T_noSAI_p90, j.T_SAI_p10, j.T_SAI_p90)]
         else:
             d['sim'] = [[round(t - 0.25, 2), p] for t, p in zip(j.t, j.ppm)]
         json.dump(d, open(f, 'w'), separators=(',', ':')); print('patched', rel)

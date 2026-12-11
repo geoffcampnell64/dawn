@@ -5,12 +5,12 @@
 //  Temp: P6-004 measured anomaly with the 1.5 °C hairline; 2024 lands on its word; 2025-26 drawn (2026 a partial year).
 //  Ppm: P6-024 the curve over Mauna Loa: the observatory photo, the Keeling curve in its sky, 350 ppm on the horizon (see below).
 // Simulation numbers: ./data/climate.json sim = film climate layer v2 on the wargame v5 Pact run 4316 (tools/climate/sim_v2.py,
-// docs/climate_sim_v2.md). On screen only what the narration says (a sixth, nearly 7, ~450 in 2039); exact values in the caption.
+// docs/climate_sim_v2.md, path B). On screen only what the narration says (a third, nearly 7, ~455 in 2040); exact values in the caption.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import climate from './data/climate.json';
 import co2 from './data/co2_mlo.json';
-import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, fade, lerp, smooth, snap, u01, useT} from './kit';
+import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 
 const EM = climate.emis as [number, number][];
 const TP = climate.temp as [number, number][];
@@ -50,13 +50,24 @@ const Today: React.FC<{xp: (x: number) => number; o: number; top?: number}> = ({
 // ======================= EMISSIONS (P6-003a / P6-003b / P6-018) =======================
 // v06 (Review 5 N65/N66): the simulation = film climate layer v2 (tools/climate/sim_v2.py, docs/climate_sim_v2.md). Measured yearly
 // totals sit at mid-year (2025 -> 2025.5), where the dashed simulation starts on the same value, so the two lines are one line.
-// The sim beat is built for the drafted L123 wording ("keep rising ... level off around 2033 ... fall fast ... a sixth of what we
+// The sim beat is built for the drafted L123 wording (path B: "keep rising ... level off around 2033 ... a third of what we
 // emit now"), cued on the words of the current take (stay / thirties / By / eighteen / still) until L123 is re-recorded.
 type Stage = 'history' | 'sim' | 'removal';
 const EMH: [number, number][] = EM.map(([y, v]) => [y + 0.5, v]);
 const E25 = EMH[EMH.length - 1];
-const SIMG: [number, number][] = [[E25[0], E25[1]], ...SIM.filter((q) => q.x > E25[0] + 1e-6).map((q) => [q.x, q.g] as [number, number])];
-const SIMN: [number, number][] = [[E25[0], E25[1]], ...SIM.filter((q) => q.x > E25[0] + 1e-6).map((q) => [q.x, q.e] as [number, number])];
+// the dashed simulation starts exactly on the last measurement and carries a small year-to-year wiggle (real emissions move ±0.5 Gt
+// a year with the economy), growing in over the first year; the soft band = p10-p90 of the climate layer's ensemble (sim_v2.py)
+const wig = (x: number) => { const f = Math.min(1, Math.max(0, (x - E25[0]) / 1.0)); const v = (u: number, sc: number, sd: number) => { const i = Math.floor(u / sc), t = u / sc - i, k = t * t * (3 - 2 * t);
+  return (hash(i, sd) * (1 - k) + hash(i + 1, sd) * k) * 2 - 1; }; return f * (0.32 * v(x, 0.9, 41) + 0.12 * v(x, 0.35, 43)); };
+const SIMG: [number, number][] = [[E25[0], E25[1]], ...SIM.filter((q) => q.x > E25[0] + 1e-6).map((q) => [q.x, q.g + wig(q.x)] as [number, number])];
+const SIMN: [number, number][] = [[E25[0], E25[1]], ...SIM.filter((q) => q.x > E25[0] + 1e-6).map((q) => [q.x, q.e + wig(q.x)] as [number, number])];
+const BAND = climate.sim_band as number[][];                                         // [t, net lo, net hi, gross lo, gross hi, ppm lo, ppm hi]
+const bandPath = (head: number, lo: number, hi: number, xp: (x: number) => number, yp: (v: number) => number) => {
+  const B = BAND.filter((r) => r[0] <= head + 1e-6); if (B.length < 2) return '';
+  return B.map((r, i) => `${i ? 'L' : 'M'}${xp(r[0]).toFixed(1)},${yp(r[hi]).toFixed(1)}`).join('') + [...B].reverse().map((r) => `L${xp(r[0]).toFixed(1)},${yp(r[lo]).toFixed(1)}`).join('') + 'Z'; };
+// "a sixth / a third of what we emit now": the simple fraction nearest to end-2040 net / 2025
+const FR = (() => { const f = SIM[SIM.length - 1].e / EM[EM.length - 1][1], n = Math.max(2, Math.min(6, Math.round(1 / f)));
+  return {n, word: ['', '', 'a half', 'a third', 'a quarter', 'a fifth', 'a sixth'][n], parts: ['', '', 'halves', 'thirds', 'quarters', 'fifths', 'sixths'][n]}; })();
 const SIMR: [number, number][] = SIM.map((q) => [q.x, q.r] as [number, number]);
 const SEND = SIM[SIM.length - 1];                                                     // end of 2040
 const PEAKQ = SIM.reduce((m, q) => (q.g > m.g ? q : m), SIM[0]);
@@ -83,7 +94,7 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
   const simO = stage === 'removal' ? 0.55 : 1;
   const xt = [1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025, 1990, 2010, 2020, 2030, 2040].filter((x, i, A) => A.indexOf(x) === i);
   const xo = (x: number) => (x === 2025 ? 1 - z : x === 2000 ? 1 : x % 25 === 0 ? 1 - z : x === 2030 || x === 2040 || x === 1990 || x === 2010 || x === 2020 ? z : 1);
-  // "a sixth of what we emit now": today's 43 as a thin ruler cut in six, the bottom sixth lit = where the line ends
+  // "a third of what we emit now" (path B): today's 43 as a thin ruler cut in FR.n, the bottom part lit = where the line ends
   const kSix = stage === 'sim' ? snap(u01(s, C.still! - 0.1, C.still! + 0.7)) : 0;
   const XR = xp(2042.1);
   const kPeak = stage === 'sim' ? fade(s, C.thirties! - 0.6, C.thirties!) * (1 - fade(s, C.tf! - 0.2, C.tf! + 0.4)) : 0;
@@ -93,6 +104,7 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
       <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={fade(s, at, at + 0.4)} xo={xo} />
       <g clipPath="url(#em)">
         {hist.length > 1 && <path d={path(hist, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={histO} />}
+        {stage !== 'history' && <path d={bandPath(simHead, stage === 'removal' ? 3 : 1, stage === 'removal' ? 4 : 2, xp, yp)} fill={HEAT.hot} fillOpacity={0.13 * simO} />}
         {stage !== 'history' && simPts.length > 1 && <path d={path(simPts, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" strokeLinejoin="round" opacity={simO} />}
         {stage === 'removal' && remPts.length > 1 && <>
           <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(remPts[0][0])},${yp(0)}Z`} fill={STEEL} fillOpacity={0.16} />
@@ -107,8 +119,8 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
       {kPeak > 0 && <line x1={xp(2030.6)} x2={xp(2034.4)} y1={yp(PEAKQ.g) - 22} y2={yp(PEAKQ.g) - 22} stroke={WHITE} strokeWidth={1.5} opacity={kPeak} />}
       {kSix > 0 && <g opacity={kSix}>
         <line x1={XR} x2={XR} y1={yp(0)} y2={yp(E25[1])} stroke={WHITE} strokeOpacity={0.5} strokeWidth={1.5} />
-        {Array.from({length: 7}, (_, i) => <line key={i} x1={XR - 8} x2={XR + 8} y1={yp((E25[1] * i) / 6)} y2={yp((E25[1] * i) / 6)} stroke={WHITE} strokeOpacity={0.7} strokeWidth={1.5} />)}
-        <line x1={XR} x2={XR} y1={yp(0)} y2={lerp(yp(0), yp(E25[1] / 6), kSix)} stroke={HEAT.crest} strokeWidth={6} />
+        {Array.from({length: FR.n + 1}, (_, i) => <line key={i} x1={XR - 8} x2={XR + 8} y1={yp((E25[1] * i) / FR.n)} y2={yp((E25[1] * i) / FR.n)} stroke={WHITE} strokeOpacity={0.7} strokeWidth={1.5} />)}
+        <line x1={XR} x2={XR} y1={yp(0)} y2={lerp(yp(0), yp(E25[1] / FR.n), kSix)} stroke={HEAT.crest} strokeWidth={6} />
         <line x1={xp(E25[0])} x2={XR} y1={yp(E25[1])} y2={yp(E25[1])} stroke={WHITE} strokeOpacity={0.25} strokeWidth={1} />
       </g>}
     </svg>
@@ -126,10 +138,10 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
     {stage === 'sim' && <>
       <Lab x={xp(2028.2)} y={yp(44.6) + 16} t="simulation" size={22} mono c={MIST} o={fade(s, C.stay! - 0.2, C.stay! + 0.3)} />
       <Lab x={xp(2037.6)} y={yp(PEAKQ.g) - 72} t="rises, then levels off" size={30} center o={kPeak} />
-      <Lab x={XR + 26} y={yp(SEND.e) - 46} t="a sixth" size={56} o={fade(s, C.tf! + 0.3, C.tf! + 0.8)} />
+      <Lab x={XR + 26} y={yp(SEND.e) - 46} t={FR.word} size={56} o={fade(s, C.tf! + 0.3, C.tf! + 0.8)} />
       <Lab x={XR + 28} y={yp(SEND.e) + 22} t="of what we emit now" size={24} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
       <Lab x={XR + 28} y={yp(SEND.e) + 56} t="net · end of 2040" size={20} mono c={MIST} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
-      <Lab x={XR + 26} y={yp(E25[1]) - 16} t="today's 43, in sixths" size={18} mono c={MIST} o={kSix} />
+      <Lab x={XR + 26} y={yp(E25[1]) - 16} t={`today's 43, in ${FR.parts}`} size={18} mono c={MIST} o={kSix} />
     </>}
     {stage === 'removal' && <>
       <Lab x={XR + 24} y={yp(SEND.r) - 46} t="nearly 7" size={56} o={fade(s, C.year! - 0.5, C.year!)} />
@@ -208,8 +220,8 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
 // exactly on the sea horizon (y = HZ), so the years before 1988 sit below the horizon and everything since is sky.
 // Measured (solid): NOAA monthly means Mar 1958 - Oct 2026 (hairline, with the seasonal cycle) and seasonally adjusted (bold).
 // Simulation (dashed, from the last measured month / the Dec 2026 marker): Pact run 4316's quarterly ppm, joined smoothly to the measured
-// trend (the run starts ~2.4 ppm below it; the offset fades out by 2035 with a smoothstep, so the line never dips and the 2039 peak of
-// 448.5 is the run's own), sampled monthly with a small noise; the hairline carries on the measured seasonal cycle (mean 2016-25).
+// trend (v06: climate layer v2 path B starts ~0.6 ppm above it; the offset fades out by 2035 with a smoothstep, so the line never dips
+// and the peak, 457 ppm in 2040, is the layer's own), sampled monthly with a small noise; the hairline carries on the measured seasonal cycle (mean 2016-25).
 // The image only pushes about its horizon row, so the horizon stays on 350 the whole shot.
 const MLO = co2 as [number, number, number][];                                        // [decimal year, monthly mean, seasonally adjusted]
 const PK = SIM.reduce((m, q) => (q.p > m.p ? q : m), SIM[0]);                        // the simulated peak (x = end of its quarter)
@@ -233,6 +245,8 @@ for (let x = XJ; x <= 2041.0001; x += 1 / 12) {
   const tr = simAt(x) + off, nz = fadeIn * (0.22 * vnoise(x, 0.45, 3) + 0.09 * vnoise(x, 1 / 12, 9));
   SIM_M.push([x, tr + nz, tr + seasAt(x) + nz + fadeIn * 0.25 * vnoise(x, 1 / 12, 17)]);
 }
+const PBAND = (climate.sim_band as number[][]).filter((r) => r[0] >= XJ - 0.3).map((r) => { const x = Math.max(r[0], XJ), u = Math.min(1, Math.max(0, (x - XJ) / (X_OFF0 - XJ))), off = OFF * (1 - u * u * (3 - 2 * u));
+  return [x, r[5] + off, r[6] + off] as [number, number, number]; });
 const MLO_X0 = 1958, MLO_X1 = 2042, MLO_L = 120, MLO_R = 1790, HZ = 711, PPX = 4.6;  // 350 ppm on the sea horizon (row 711 of the frame)
 const mx = (x: number) => MLO_L + (x - MLO_X0) / (MLO_X1 - MLO_X0) * (MLO_R - MLO_L);
 const my = (v: number) => HZ - (v - 350) * PPX;
@@ -281,7 +295,9 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
       {mD.length > 1 && <path d={mpath(mD)} fill="none" stroke="#000" strokeWidth={8} strokeOpacity={0.35} />}
       {mM.length > 1 && <path d={mpath(mM)} fill="none" stroke={HEAT.hot} strokeWidth={1.2} strokeOpacity={0.6} />}
       {mD.length > 1 && <path d={mpath(mD)} fill="none" stroke={HEAT.hot} strokeWidth={4} />}
-      {sS.length > 1 && <path d={mpath(sS)} fill="none" stroke={HEAT.hot} strokeWidth={1.2} strokeOpacity={0.45} strokeDasharray="4 5" />}
+      {simHead > XJ && (() => { const B = PBAND.filter((r) => r[0] <= simHead); if (B.length < 2) return null;
+        return <path d={B.map((r, i) => `${i ? 'L' : 'M'}${mx(r[0]).toFixed(1)},${my(r[2]).toFixed(1)}`).join('') + [...B].reverse().map((r) => `L${mx(r[0]).toFixed(1)},${my(r[1]).toFixed(1)}`).join('') + 'Z'} fill={HEAT.hot} fillOpacity={0.16} />; })()}
+      {sS.length > 1 && <path d={mpath(sS)} fill="none" stroke={HEAT.hot} strokeWidth={1.2} strokeOpacity={0.45} strokeDasharray="8 6" />}
       {sT.length > 1 && <path d={mpath(sT)} fill="none" stroke={HEAT.hot} strokeWidth={12} strokeOpacity={0.22} filter="url(#mloGlow)" />}
       {sT.length > 1 && <path d={mpath(sT)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />}
       <circle cx={mx(PK.x)} cy={my(PK.p)} r={7} fill={WHITE} opacity={pk} />
@@ -292,8 +308,8 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
       {lab(mx(1966), my(321) - 18, 'measured here', fade(s, at + 1.4, at + 2.0))}
     </svg>
     <Head t="Carbon dioxide over Mauna Loa" sub="parts per million · measured at this observatory since 1958" o={fade(s, at, at + 0.5)} />
-    <Lab x={mx(PK.x) + 4} y={my(PK.p) - 92} t="450" size={60} right o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} shadow />
-    <Lab x={mx(PK.x) + 20} y={my(PK.p) + 62} t="peak 2039 · simulation" size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
+    <Lab x={mx(PK.x) + 4} y={my(PK.p) - 92} t={String(Math.round(PK.p / 5) * 5)} size={60} right o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} shadow />
+    <Lab x={mx(PK.x) + 20} y={my(PK.p) + 62} t={`peak ${Math.floor(PK.x + 1e-6)} · simulation`} size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 90} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />
     <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · late 1980s" size={34} right o={fade(s, C.late, C.eighties)} shadow />
     <Lab x={mx(xEnd) - 18} y={my(400) - 20} t="far harder" size={28} right o={fade(s, C.far, C.harder)} shadow />

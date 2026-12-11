@@ -30,11 +30,18 @@ const upTo = (pts: [number, number][], head: number): [number, number][] => {
 // warming coming back within a few years, then fades: the shot ends on the held line.
 const TS = climate.temp_sim as [number, number, number, number][];
 const TM = (climate.temp as [number, number][]).filter(([y]) => y >= 2015).map(([y, v]) => [y + 0.5, v] as [number, number]);
-const EMN = (climate.sim as number[][]).map((r) => [r[0] + 0.25, r[1]] as [number, number]);
-const OFF_T = TM.find(([x]) => x === 2025.5)![1] - TS[0][1];                         // join on the measured 2025 value, fading by 2030
-const offT = (x: number) => OFF_T * (1 - smooth(u01(x, 2025.5, 2030)));
-const SIM_N: [number, number][] = TS.map(([x, n]) => [x, n + offT(x)]);
-const SIM_S: [number, number][] = TS.map(([x, , s]) => [x, s + offT(x)]);
+const EMN = (climate.sim as number[][]).map((r) => [r[0] + 0.25, r[1] + (r[0] + 0.25 > 2025.6 ? 0.32 * (hash(Math.round(r[0] * 4), 61) - 0.5) * Math.min(1, (r[0] - 2025.25)) : 0)] as [number, number]);
+// v06b: the dashed paths start exactly on the last measured point (2026, plotted mid-year) and carry a small natural wiggle
+// (El Niño / La Niña, ±0.06 °C, the same in both paths) that grows in over the first year
+const TLAST = TM[TM.length - 1];
+const tsAt = (k: 1 | 2, x: number) => { const i = Math.max(1, TS.findIndex((r) => r[0] >= x)); const a = TS[i - 1], b = TS[i] ?? TS[TS.length - 1]; return a[k] + (b[k] - a[k]) * (x - a[0]) / ((b[0] - a[0]) || 1); };
+const OFF_T = TLAST[1] - tsAt(2, TLAST[0]);
+const offT = (x: number) => OFF_T * (1 - smooth(u01(x, TLAST[0], TLAST[0] + 4)));
+const wigT = (x: number) => { const f = Math.min(1, Math.max(0, (x - TLAST[0]) / 1.0)); const v = (u: number, sc: number, sd: number) => { const i = Math.floor(u / sc), t = u / sc - i, k = t * t * (3 - 2 * t);
+  return (hash(i, sd) * (1 - k) + hash(i + 1, sd) * k) * 2 - 1; }; return f * (0.05 * v(x, 1.1, 51) + 0.02 * v(x, 0.4, 53)); };
+const XS = [TLAST[0], ...TS.map((r) => r[0]).filter((x) => x > TLAST[0] + 1e-6)];
+const SIM_N: [number, number][] = XS.map((x) => [x, tsAt(1, x) + offT(x) + wigT(x)]);
+const SIM_S: [number, number][] = XS.map((x) => [x, tsAt(2, x) + offT(x) + wigT(x)]);
 const T_STOP = 2038;                                                                 // the ghost: releases end at the start of 2038
 const tAt = (P: [number, number][], x: number) => { const i = Math.max(1, P.findIndex((p) => p[0] >= x)); const a = P[i - 1], b = P[i] ?? P[P.length - 1]; return a[1] + (b[1] - a[1]) * (x - a[0]) / ((b[0] - a[0]) || 1); };
 const GHOST: [number, number][] = TS.filter(([x]) => x >= T_STOP).map(([x]) => [x, tAt(SIM_N, x) - (tAt(SIM_N, T_STOP) - tAt(SIM_S, T_STOP)) * Math.exp(-(x - T_STOP) / 0.9)]);
@@ -55,7 +62,7 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
   const ey = (v: number) => EY1 - (v / 50) * (EY1 - EY0);
   // heads: measured + the shared path to full scale, then the two paths part on "enough to stop the rise"
   const mHead = lerp(2015.5, 2026.5, smooth(u01(s, at + 0.2, at + 1.4)));
-  const h1 = lerp(2025.5, SAI0 + 2.4, smooth(u01(s, at + 1.2, C.scale + 0.2)));
+  const h1 = lerp(TLAST[0], SAI0 + 2.4, smooth(u01(s, at + 1.2, C.scale + 0.2)));
   const h2 = lerp(SAI0 + 2.4, 2041, smooth(u01(s, C.enough - 0.1, C.temp + 0.3)));
   const head = s < C.enough - 0.1 ? h1 : h2;
   const sN = upTo(SIM_N, head), sS = upTo(SIM_S, head);
