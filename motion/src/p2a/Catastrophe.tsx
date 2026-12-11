@@ -19,7 +19,7 @@ const AT = 78.106;
 // [file, focus x, focus y (fractions of the photo), hold (frames)]: legible first, quick flashes, the bomb held
 const SHOTS: [string, number, number, number][] = [
   ['ransom', 0.5, 0.5, 11], ['ticker', 0.55, 0.5, 9], ['apron', 0.6, 0.55, 9], ['gasmask', 0.5, 0.5, 8],
-  ['dark', 0.5, 0.55, 6], ['silo', 0.44, 0.5, 7], ['hbomb', 0.49, 0.45, 14],
+  ['dark', 0.5, 0.55, 6], ['silo', 0.44, 0.5, 7], ['hbomb', 0.5, 0.47, 14],
 ];
 export const BURST_F = SHOTS.reduce((a, s) => a + s[3], 0);                       // 64 frames = 2.67 s -> 80.77 ("In")
 const R_DISC = (H / 2) / Math.tan(25 * Math.PI / 180) * Math.tan(Math.asin(1 / 2.55));   // the Earth's disc (alt 1.55, fov 50)
@@ -32,7 +32,7 @@ const Burst: React.FC = () => {
   for (let i = 0; i < SHOTS.length; i++) { idx = i; if (f < acc + SHOTS[i][3]) break; acc += SHOTS[i][3]; }
   const [n, fx, fy] = SHOTS[idx], d = diam(f), k = 1 + 0.02 * (f - acc);              // each photo pushes in a touch
   const iw = 1280, ih = n === 'silo' ? 960 : n === 'hbomb' ? 956 : n === 'gasmask' ? 884 : 853;
-  const s = (d * 1.12 * k) / Math.min(iw, ih) * (n === 'silo' || n === 'hbomb' ? 1.0 : 1.15);
+  const s = (d * 1.12 * k) / Math.min(iw, ih) * (n === 'hbomb' ? 1.55 : n === 'silo' ? 1.0 : 1.15);
   const w = iw * s, h = ih * s;
   // place the focus at the circle's centre, but keep the circle inside the photo
   const left = Math.min(W / 2 - d / 2, Math.max(W / 2 + d / 2 - w, W / 2 - fx * w)), top = Math.min(H / 2 - d / 2, Math.max(H / 2 + d / 2 - h, H / 2 - fy * h));
@@ -66,7 +66,7 @@ const project = (c: ReturnType<typeof camAt>, p: V3) => {
 // a launch: great circle from A to B with a ballistic lift
 const arcPt = (a: [number, number], b: [number, number], u: number): V3 => {
   const A = unit(a[0], a[1]), B = unit(b[0], b[1]), om = Math.acos(Math.min(1, dot(A, B))), s = Math.sin(om);
-  const k1 = Math.sin((1 - u) * om) / s, k2 = Math.sin(u * om) / s, r = 1 + 0.16 * Math.sin(Math.PI * u);
+  const k1 = Math.sin((1 - u) * om) / s, k2 = Math.sin(u * om) / s, r = 1 + 0.32 * Math.sin(Math.PI * u);
   return [(A[0] * k1 + B[0] * k2) * r, (A[1] * k1 + B[1] * k2) * r, (A[2] * k1 + B[2] * k2) * r];
 };
 const LAUNCH: [[number, number], [number, number], number][] = [[[51.1, 59.85], [39.9, 116.4], 86.19], [[40.1, 96.5], [55.75, 37.6], 86.52]];
@@ -81,9 +81,9 @@ const Glass: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     // the launches: warm trails that rise, then stop dead under the glass
     LAUNCH.forEach(([a, b, t0], i) => {
       if (t < t0) return;
-      const run = Math.min(t, STOP) - t0, u = Math.min(0.5, run / 1.6 * 0.5);        // the head's progress along the arc
+      const run = Math.min(t, STOP) - t0, u = Math.min(0.55, run / 1.3 * 0.55);        // the head's progress along the arc
       const st = smooth(u01(t, STOP, STOP + 0.5)), fade = 1 - 0.75 * smooth(u01(t, STOP + 0.3, STOP + 1.0));
-      ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = st > 0.5 ? '#8FE3FF' : EMB.hot; ctx.globalAlpha = fade;
+      ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = st > 0.5 ? '#8FE3FF' : EMB.hot; ctx.globalAlpha = fade;
       ctx.beginPath();
       for (let k = 0; k <= 40; k++) { const p = project(cam, arcPt(a, b, u * k / 40)); if (k) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }
       ctx.stroke();
@@ -104,6 +104,9 @@ const Glass: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.fill();
       ctx.strokeStyle = '#8FE3FF'; ctx.globalAlpha = 0.85; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.stroke();
       // highlights: one broad soft window reflection top-left, one thin bright edge
+      ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(220,248,255,0.16)'; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.97, rad(190), rad(275));
+      ctx.arc(W / 2 + R * 0.07, cy + R * 0.07, R * 0.9, rad(272), rad(193), true); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(240,252,255,0.5)'; ctx.beginPath(); ctx.ellipse(W / 2 - R * 0.52, cy - R * 0.62, 26, 12, rad(-40), 0, 6.283); ctx.fill();
       ctx.globalAlpha = 0.5; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(220,248,255,0.55)'; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.93, rad(198), rad(250)); ctx.stroke();
       ctx.globalAlpha = 0.35; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.88, rad(205), rad(228)); ctx.stroke();
       ctx.globalAlpha = 0.25; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.95, rad(20), rad(48)); ctx.stroke();
@@ -114,7 +117,7 @@ const Glass: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     }
   }, [f]); // eslint-disable-line
   return <AbsoluteFill style={{background: '#000'}}>
-    <Earth lat={LAT} lon={LON} alt={ALT} pitch={0} heading={0} decl={-20} sunLon={-120} dLon={DLON} grade={0.1} lights={1.2} fov={FOV} />
+    <Earth lat={LAT} lon={LON} alt={ALT} pitch={0} heading={0} decl={-20} sunLon={-120} dLon={DLON} grade={0.1} lights={1.7} fov={FOV} />
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
   </AbsoluteFill>;
 };

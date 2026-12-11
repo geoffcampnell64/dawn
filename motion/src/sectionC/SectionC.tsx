@@ -33,7 +33,7 @@ const clip = (src: string, caption?: string): React.FC<{t0: number}> => () => <A
 
 // placeholder label for a Geoff-sourced slot (null in slots.json once the real clip is in)
 type Slot = {label: string; note: string} | null;
-const SlotLabel: React.FC<{s: Slot}> = ({s}) => s && <div style={{position: 'absolute', left: 64, top: 56, padding: '14px 22px', background: 'rgba(0,0,0,0.78)',
+const SlotLabel: React.FC<{s: Slot; right?: boolean}> = ({s, right}) => s && <div style={{position: 'absolute', ...(right ? {right: 64} : {left: 64}), top: 56, padding: '14px 22px', background: 'rgba(0,0,0,0.78)',
   border: '3px solid #E3B30F', fontFamily: F_MACHINE, color: '#E3B30F'}}>
   <div style={{fontSize: 40, fontWeight: 700, letterSpacing: '0.04em'}}>{s.label}</div>
   <div style={{fontSize: 20, color: '#d8d2c4', marginTop: 6}}>{s.note}</div>
@@ -54,7 +54,10 @@ export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
   ['C2 actuator', tC2, ({t0}) => <Actuator t0={t0} t1={tC3b} />],
   ['C3b power', tC3b, clip('sectionC/c03_power.mp4'), 0.4],
   ['C4 robots today', tC4, RobotsToday],
-  ['C5 humanoid', tC5, slot('c05_humanoid')],
+  // v07 (film audit R9: no clip reused): C5's interim was a second take of C3a's Pixabay 141581. C5 sits inside the robot-count
+  // beat being redesigned (docs/stadium_demos_v2.md), so for now C4 simply holds (the Apollo turntable is the humanoid the line is
+  // about), with a placeholder note; candidate footage: Geoff's F23 Unitree (review 5, N12).
+  ['C5 humanoid', tC5, ({t0}) => <><RobotsToday t0={t0} /><SlotLabel s={slots.c05_humanoid as Slot} right /></>],
   ['C6 port', tC6, clip('sectionC/c06_port.mp4')],
   ['C7a cost share', tC7a, CostShare],
   ['C7b-C9 fleet', tC7, Fleet],
