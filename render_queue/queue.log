@@ -160,3 +160,4 @@
 00:30:42 FAIL  992_SECTION-A_v08
 00:30:42 start 993_SECTION-B_v10
 02:21:45 start 993_SECTION-B_v10
+02:23 note: 992_SECTION-A_v08 rendered OK; only the duration parse failed (csv trailing comma)

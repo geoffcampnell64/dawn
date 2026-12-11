@@ -4,7 +4,7 @@
 // run's AI computing power at that date (real per-run series), so the bundle heats up as the labs race. Lost runs sit at the
 // bottom, earliest loss first: when the cut sweeps through, each one stops at its real loss-of-control quarter and the void left
 // behind IS the count lost by each date (2,245 by the end of 2030; 4,548 = 45% by 2040).
-// Beats (Part s): "In the simulation" 92.56-93.0 axis + today; "runs … raced" 93.0-95.9 threads race out to 2040, brightening;
+// Beats (Part s): "In the simulation" 92.56 axis + today, threads leave the today knot; "runs … raced" -> 95.9 they race out to 2040, brightening;
 // "lost control" 96.12 the cut sweeps 2027 -> 2040 and the lost runs go dark past their loss point (a spark where each stops);
 // "nearly" 96.91 the bracket; "half" 97.23 "45%"; held with a slow push to the cut.
 // Style variants: 'trail' (default; long-exposure light trails, additive cool on black), 'loom' (yarns of 50 runs, woven on a
@@ -17,7 +17,7 @@ import {Caption, hash, smooth, snap, u01} from './kit';
 import D from '../data/wg5_noact_threads.json';
 
 export type ThreadStyle = 'trail' | 'loom' | 'paper';
-const C_SIM = 93.0, C_RACED = 95.9, C_LOST = 96.12, C_NEARLY = 96.91, C_HALF = 97.23, C_END = 98.93;
+const C_SIM = 92.62, C_RACED = 95.9, C_LOST = 96.12, C_NEARLY = 96.91, C_HALF = 97.23, C_END = 98.93;
 const CUT0 = 96.05, CUT1 = 97.05;                              // the cut sweeps 2027 -> 2040 under "lost control nearly"
 const TODAY = 2026 + 11.5 / 12, END = 2041.0;
 const PL = 190, PR = 1560, PT = 300, PB = 860;
