@@ -43,3 +43,9 @@ not yet fetched.
 - Where: Internet Archive (blocked from the render machine): `MN11046NPrideRunsDeep1978` (1978, life aboard an SSBN) and `gov.dod.dimoc.804615` (1988); Wikimedia Commons category "Ohio-class submarines" (videos).
 - Search terms: "Ohio class submarine underway video public domain", "SSBN surfacing footage", "Pride Runs Deep 1978".
 - Why: the map shot has a contact-card slot ready for a real clip.
+
+### S16 · Cold open: a big, modern, high-scale office full of people (first "thinking work" shot)
+- What: a vast modern open-plan office or trading floor, hundreds of people at screens, clean contemporary design, slow camera move; 3–4 s usable.
+- Where: Getty/Storyblocks previews to find candidates; company press/B-roll kits (large tech or finance HQs); YouTube office-tour B-roll with permission.
+- Search terms: "large open plan office aerial interior", "modern trading floor wide shot", "hundreds of employees open office time lapse", "tech headquarters open office B-roll".
+- Why: free sources (Pixabay, Commons) have nothing at this scale; current clip stays until then.

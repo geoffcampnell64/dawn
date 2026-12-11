@@ -55,7 +55,7 @@ export const Pfd: React.FC = () => {
       </svg>
       <Lab x={x(hi) - 22} y={y(PFD[hi][1]) - 16} t={`${PFD[hi][0]}: $${PFD[hi][1].toLocaleString('en-US')}`} size={24} c={WHITE} right o={a(cBooms)} />
       <Lab x={x(hi) - 22} y={y(PFD[hi][1]) + 14} t={RELIEF[2022]} size={18} mono c={MIST} right o={a(cBooms + 0.3)} />
-      <Lab x={x(lo) + 22} y={y(PFD[lo][1]) - 50} t={`${PFD[lo][0]}: $${Math.round(PFD[lo][1])}`} size={24} c={WHITE} o={a(cBusts)} />
+      <Lab x={x(lo) + 22} y={y(PFD[lo][1]) + 10} t={`${PFD[lo][0]}: $${Math.round(PFD[lo][1])}`} size={24} c={WHITE} o={a(cBusts)} />
       <Lab x={x(i08) - 14} y={y(PFD[i08][1] + REBATE_2008) - 14} t="2008: + $1,200 one-off rebate" size={18} mono c={MIST} right o={a(cBooms + 0.2)} />
       <Lab x={P.r + 14} y={y(1200) - 14} t="2026: $1,200" size={18} mono c={WHITE} o={a(cBooms + 0.3)} />
       <Lab x={P.r + 14} y={y(1200) + 10} t={RELIEF[2026]} size={16} mono c={MIST} o={a(cBooms + 0.3)} />

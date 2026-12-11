@@ -209,7 +209,7 @@ const drawCubes = (ctx: CanvasRenderingContext2D, t: number) => {
     const [a, b] = IP(PC[0].gx + 1, PC[0].gz + 1);
     ctx.strokeStyle = rgba(EMBER, 0.7 * po); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(200, 566); ctx.lineTo(a - 10, b + 8); ctx.stroke();
   }
-  text(ctx, `Start of 2030, a year: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation; Part One’s ${NCM} cubes) · people ${PEOP.toFixed(1)} trillion (ILO 2026)`,
+  text(ctx, `Start of 2030, a year: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation; said in Part One as “${CN.y2030.say}”) · people ${PEOP.toFixed(1)} trillion (ILO 2026)`,
     80, 1058, TY.src, STEEL, 0.9 * rp(t, T_MACH, T_MACH + 0.5), {mono: true});
 };
 
