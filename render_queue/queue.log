@@ -246,3 +246,7 @@
 22:14:57 start 9h7_P5_v07
 22:35:38 note: 15-min check: container restart; requeued 9h7
 22:35:38 start 9h7_P5_v07
+22:37:34 done  9h7_P5_v07
+22:37:34 start 9i1_SECTION-A_v12
+22:40:42 note: hourly check: container restart; requeued 9i1
+22:40:42 start 9i1_SECTION-A_v12
