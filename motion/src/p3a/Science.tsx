@@ -316,6 +316,7 @@ export const Trials: React.FC = () => {
   const t = useT('trials'), L71 = t - L.L71;
   const benchRef = useRef<HTMLCanvasElement>(null);
   const laneB = ramp(t, w71(22.0), w71(22.7));
+  const wholeHi = ramp(t, w71(35.7), w71(36.4)) * (1 - ramp(t, w71(42.3), w71(42.8)));   // lane B's remaining failures lit
   // which candidate is on the bench now (lane B screening stream), and whether the bench is showing a caught failure
   const kNow = Math.floor((L71 - SCREEN0) / SCREEN_DT), onBench = kNow >= 0 && kNow < 34, uBench = (L71 - SCREEN0) / SCREEN_DT - kNow;
   const caughtSoFar = Array.from({length: 34}, (_, k) => k).filter((k) => isCaught(k) && (L71 - SCREEN0) / SCREEN_DT > k + 0.6).length;
@@ -354,7 +355,7 @@ export const Trials: React.FC = () => {
       if (sh > 0) { const sx2 = 730 + (fi % 6) * 118 + 78, sy2 = 668 + Math.floor(fi / 6) * 92; X = X + (sx2 - X) * sh; Y = Y + (sy2 - Y) * sh; tilt = tilt + (-90 - tilt) * sh; o *= 1 - ramp(t, w71(21.7), w71(22.3)); }
       const cap = CAPS[(j * 5 + lane * 3) % CAPS.length], liquid = lane ? 'rgba(120,200,215,0.85)' : 'rgba(226,170,110,0.85)';
       els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y} cap={cap} liquid={liquid} o={o} tilt={tilt} grey={(sh > 0 ? 0.6 : 0.85) * fall}
-        glow={ok && t > res && mv < 1 ? (lane ? INKS[5] : EMBER) : undefined} />);
+        glow={ok && t > res && mv < 1 ? (lane ? INKS[5] : EMBER) : lane && !ok && wholeHi > 0.3 ? INKS[2] : undefined} />);
       if (lane === 0 && REASON[j] && sh > 0) {
         const ro = ramp(t, w71(17.6) + (j % 3) * 0.35, w71(18.2) + (j % 3) * 0.35) * (1 - ramp(t, w71(21.7), w71(22.3)));
         els.push(<text key={`r${j}`} x={X - VH / 2} y={Y - VW - 12} fill="#E08A6E" fontFamily={F_MACHINE} fontSize={18} textAnchor="middle" opacity={ro}>{REASON[j]}</text>);
