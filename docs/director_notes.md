@@ -110,3 +110,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - 11 Dec: cold open v10: quote text changes size (weight animation widens line / camera scale). Rule: on-screen text stays a constant size and position; emphasis without reflow.
 - 11 Dec robots: H2 chosen for humanoids; Geoff wants full renders of A1 (stadium field) and A2 (endless factory line) to compare.
 - 11 Dec: P7 opening = T1 (threads snap/fray, broken ends fall into one bar per year).
+- 11 Dec rule: never 'this month/last month/this year' in narration: always dates (viewers watch later). L19, L47, L145-ish changed.
