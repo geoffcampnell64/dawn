@@ -25,7 +25,7 @@ const C = {during: cue('L135', 'during'), takeoff: cue('L135', 'takeoff'), contr
 const COOL = '#8FE3FF', COOL_HI = '#E8FBFF';                          // P2-011's "lost control" ink
 const WARM = EMB.hot, WARM_HI = '#FFC49A';                            // ember: people's decisions
 const TODAY = 2026 + 11.5 / 12, YEND = 2041.0;
-const SPEED = 1.7, T27 = 5.55;                                        // simulated years per second; the clock passes 2027.0 at T27
+const SPEED = 1.8, T27 = 5.5;                                        // simulated years per second; the clock passes 2027.0 at T27
 const clock = (t: number) => Math.max(TODAY, Math.min(YEND, 2027 + SPEED * (t - T27)));
 const tAt = (y: number) => T27 + (y - 2027) / SPEED;                  // Part time at which the clock reaches year y
 
@@ -68,7 +68,7 @@ const lerpHex = (stops: [number, string][]) => {
 const LUT = lerpHex([[0, '#000000'], [0.2, '#15171C'], [0.45, '#545C6B'], [0.7, '#AFB7C2'], [0.88, '#E6E3DC'], [1, '#FFFFFF']]);   // steel -> paper: neutral threads
 let BUF: Float32Array | null = null, IMG: ImageData | null = null;
 
-const SNAP_FLASH = 0.45, FRAY = 1.1, FRAY_LEN = 0.55;                // s; s; years of thread that thin out in a fray
+const SNAP_FLASH = 0.45, FRAY = 0.9, FRAY_LEN = 0.55;                // s; s; years of thread that thin out in a fray
 
 export const Runs: React.FC<{v: Variant}> = ({v}) => {
   const f = useCurrentFrame(), t = AT + f / FPS, G = GEO[v], row = ROW[v];
@@ -77,14 +77,14 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
   const X0 = Math.ceil(xp(TODAY)), NX = Math.floor(xp(YEND)) - X0 + 1;
   const COL = useMemo(() => {
     const yr = new Float32Array(NX), fan = new Float32Array(NX), band = new Float32Array(NX);
-    for (let j = 0; j < NX; j++) { const y = TODAY + (X0 + j - G.PL) / (G.PR - G.PL) * (YEND - TODAY); yr[j] = y; fan[j] = smooth(u01(y, TODAY, 2027.6)); }
+    for (let j = 0; j < NX; j++) { const y = TODAY + (X0 + j - G.PL) / (G.PR - G.PL) * (YEND - TODAY); yr[j] = y; fan[j] = smooth(u01(y, TODAY, 2027.35)); }
     for (let j = 0; j < NX; j += 4) { const o = occ(yr[j]); for (let m = j; m < Math.min(NX, j + 4); m++) band[m] = o; }
     return {yr, fan, band};
   }, [v]); // eslint-disable-line
   // T1: when each broken end lands, and its place in its year's column
   const LAND = useMemo(() => {
     const tl = new Float32Array(N), rank = new Int32Array(N), col = new Int32Array(N);
-    for (let i = 0; i < N; i++) { const tc = tAt(RUN.e[i]); tl[i] = RUN.w[i] ? tc + 0.55 : tc + FRAY * 0.5 + 1.0; col[i] = Math.floor(RUN.e[i]) - 2027; }
+    for (let i = 0; i < N; i++) { const tc = tAt(RUN.e[i]); tl[i] = RUN.w[i] ? tc + 0.5 : tc + 0.65; col[i] = Math.floor(RUN.e[i]) - 2027; }
     const by: number[][] = Array.from({length: 14}, () => []);
     for (let i = 0; i < N; i++) by[col[i]].push(i);
     for (const L of by) { L.sort((a, b) => tl[a] - tl[b]); L.forEach((i, r) => { rank[i] = r; }); }
@@ -139,13 +139,13 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
     for (let i = 0; i < N; i++) {
       const e = RUN.e[i], tc = tAt(e); if (t < tc) continue;
       const loc = RUN.k[i] === 0, snapR = RUN.w[i] === 1, dim = loc ? cool : warmDim;
-      const x = xp(e), fan = smooth(u01(e, TODAY, 2027.6)), yk = YC + (hash(i, 6) - 0.5) * 14, y = yk + (rowY(row[i]) - yk) * fan;
+      const x = xp(e), fan = smooth(u01(e, TODAY, 2027.35)), yk = YC + (hash(i, 6) - 0.5) * 14, y = yk + (rowY(row[i]) - yk) * fan;
       const fl = snapR ? Math.max(0, 1 - (t - tc) / SNAP_FLASH) : 0;
       if (v === 'cliff') {
         // the stub stays where the run broke: a flash for a snap, a slow tint for a fray
         const a = snapR ? 0.55 + 0.45 * fl : 0.55 * u01(t, tc, tc + FRAY);
         ctx.globalAlpha = a * dim; ctx.fillStyle = fl > 0.3 ? (loc ? COOL_HI : WARM_HI) : loc ? COOL : WARM;
-        const s = 2 + 3.5 * fl; ctx.fillRect(x - 22, y - s / 2, 22 + s / 2, s);
+        const s = 2 + 3.5 * fl, x0 = Math.max(xp(TODAY) + 2, x - 22); ctx.fillRect(x0, y - s / 2, x - x0 + s / 2, s);
         continue;
       }
       // pile: flash, then the end drops (snap: straight, gravity) or sinks (fray: slow), to the top of its year's column
@@ -155,9 +155,9 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
       const yTop = G.BASE - PILE_S * (LAND.rank[i] + 1);
       let yy: number, a: number;
       if (snapR) { const u = u01(t, tc + 0.12, tl); yy = y + (yTop - y) * u * u; a = 0.95; }
-      else { const u = u01(t, tc + FRAY * 0.5, tl); yy = y + (yTop - y) * smooth(u); a = 0.7 * u01(t, tc, tc + 0.4); }
+      else { const u = u01(t, tc + 0.2, tl); yy = y + (yTop - y) * smooth(u); a = 0.55 * u01(t, tc, tc + 0.3); }
       ctx.globalAlpha = a * dim; ctx.fillStyle = fl > 0.3 ? (loc ? COOL_HI : WARM_HI) : loc ? COOL : WARM;
-      const s = 2.2 + 3 * fl; ctx.fillRect(xx - 6, yy - s / 2, 12, s);
+      const s = (snapR ? 2.2 : 1.6) + 3 * fl, hw = snapR ? 6 : 4; ctx.fillRect(xx - hw, yy - s / 2, 2 * hw, s);
     }
     ctx.globalAlpha = 1;
     if (v === 'pile') {
@@ -194,7 +194,7 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
           {mono(G.PR, G.PT - 60, 'simulated →', MIST, 0.8, 20, 'end')}
         </g>
         {/* the takeoff (spoken), over the band's peak */}
-        <text x={peak} y={G.PT - 66} fill={STEEL} fontFamily={F_NARRATOR} fontWeight={300} fontSize={40} style={{fontStretch: '125%'}} textAnchor="middle"
+        <text x={peak} y={G.PT - 16} fill={STEEL} fontFamily={F_NARRATOR} fontWeight={300} fontSize={40} style={{fontStretch: '125%'}} textAnchor="middle"
           opacity={fade(t, C.takeoff - 0.1, C.takeoff + 0.35)}>the takeoff</text>
         {v === 'pile' && <g opacity={fade(t, C.control, C.control + 0.4)}>
           <line x1={G.PL - 14} x2={G.PL - 14} y1={G.BASE} y2={G.BASE - 293 * PILE_S} stroke={COOL} strokeWidth={2} />
@@ -205,8 +205,8 @@ export const Runs: React.FC<{v: Variant}> = ({v}) => {
           {mono(G.PL - 26, G.BASE - (516 - 223 / 2) * PILE_S + 6, 'war · seizure', WARM, 1, 18, 'end')}
         </g>}
         {v === 'cliff' && <g opacity={fade(t, C.control, C.control + 0.4)}>
-          <text x={xp(2031.9)} y={G.PB - 70} fill={COOL} fontFamily={F_NARRATOR} fontWeight={300} fontSize={36} style={{fontStretch: '125%'}}>lost control</text>
-          {mono(xp(2031.9), G.PB - 38, `first, in ${nLoc.toLocaleString('en-US')} of the ${N.toLocaleString('en-US')}`, COOL, 0.85, 20)}
+          <text x={xp(2030.9)} y={G.PB - 70} fill={COOL} fontFamily={F_NARRATOR} fontWeight={300} fontSize={36} style={{fontStretch: '125%'}}>lost control</text>
+          {mono(xp(2030.9), G.PB - 38, `first, in ${nLoc.toLocaleString('en-US')} of the ${N.toLocaleString('en-US')}`, COOL, 0.85, 20)}
         </g>}
         {/* the slower failures (spoken), along the tail */}
         <text x={xp(2034.6)} y={v === 'pile' ? G.BASE - 150 : G.PB - 330} fill={WHITE} fontFamily={F_NARRATOR} fontWeight={300} fontSize={36}
