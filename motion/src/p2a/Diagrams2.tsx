@@ -56,7 +56,7 @@ export const Mirror: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   const th = 0.35 + (t - at) * 0.42, plane = smooth(u01(t, 157.76, 158.53)), twin = snap(u01(t, 159.96, 160.28));
   const sep = 360 * smooth(u01(t, 157.53, 158.73)), cx = W / 2;
-  const field = useMemo(() => { const r = rng(2401), a: number[][] = []; while (a.length < 150) { const x = 70 + r() * 840, y = 150 + r() * 640; if (Math.hypot(x - 600, y - 520) > 230 && Math.hypot(x - 960, y - 520) > 250) a.push([x, y, r(), r()]); } return a; }, []);
+  const field = useMemo(() => { const r = rng(2401), a: number[][] = []; while (a.length < 150) { const x = 70 + r() * 760, y = 150 + r() * 640; if (x < W / 2 - 60 && Math.hypot(x - 600, y - 520) > 220) a.push([x, y, r(), r()]); } return a; }, []);
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H}>
       {field.map(([x, y, r1, r2], i) => { const o = smooth(u01(t, 155.0 + r1 * 1.3, 155.5 + r1 * 1.3)); if (o <= 0) return null;

@@ -185,3 +185,8 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 
 ## Part Two A, L41 catastrophe burst (review 5 N21, 11 Dec)
 - Pixabay photos (Pixabay Content License): Titan II missile in its silo by luffman (5992743); chemical-disaster exercise by Eu_eugen (1053775); person in protective suit by mariohagen (5441453); ransomware screen by geralt (2450155); stock board by AhmadArdity (1730089); hydrogen-bomb test by WikiImages (63146); night street by suman (92155)
+
+## Part Two B, P2-038b work (L57, review 5 N13, 11 Dec)
+- Pixabay video 41501 by AlexKopeykin (road crew at work) | Pixabay Content License | https://pixabay.com/videos/id-41501/
+- Pixabay video 159164 by DocumentaciónAudiovisual (supermarket cashiers) | Pixabay Content License | https://pixabay.com/videos/id-159164/
+- Pixabay video 81241 by PrakashChavda (automatic filling line) | Pixabay Content License | https://pixabay.com/videos/id-81241/

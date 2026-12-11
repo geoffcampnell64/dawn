@@ -79,8 +79,10 @@ export const Template: React.FC = () => {
     const stroke = (P4: [P, P, P, P], w0: number, w1: number, col: string, g: number, alpha: number) => {
       const K = 36; let prev = P4[0];
       ctx.strokeStyle = col; ctx.globalAlpha = alpha;
-      for (let k = 1; k <= K; k++) { const u = g * k / K, p = bez(...P4, u); ctx.lineWidth = w0 + (w1 - w0) * u;
-        ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); prev = p; }
+      for (let k0 = 0; k0 < K; k0 += 6) {          // a few long runs (not short segments): a dimmed branch stays one even stroke
+        ctx.lineWidth = w0 + (w1 - w0) * g * (k0 + 3) / K; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]);
+        for (let k = k0 + 1; k <= Math.min(K, k0 + 6); k++) { prev = bez(...P4, g * k / K); ctx.lineTo(prev[0], prev[1]); }
+        ctx.stroke(); }
     };
     // shown growth: a branch or twig waits for its parent's shown tip to pass it (parents come first in the list)
     const E: number[] = [];

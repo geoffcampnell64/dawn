@@ -14,6 +14,8 @@ import {C, F_MACHINE} from '../lib/theme';
 import {Caption, EMB, Head, Lab, MIST, WHITE, cue, lineSpan, smooth, u01, useCanvas, useT} from './kit';
 
 const AT = 32.16;
+const frontX = (days: number) => { const m = Math.floor(days / 30), r = days - 30 * m;
+  return r === 0 && m > 0 ? X0 + (m - 1) * STEP + 5 + 6 * 21 : X0 + m * STEP + 5 + Math.ceil(r / 5) * 21; };
 const X0 = 250, STEP = 152, PW = 136, PH = 150, SLOTS = 10, DAYS = 30;
 const ROWS = [
   {y: 330, v: 3.4, label: 'freeze computing power and staff', val: 'about 3 months'},
@@ -35,15 +37,16 @@ export const Pacing: React.FC = () => {
         // the page: outline; header band lights once the month has begun
         ctx.globalAlpha = appear * (got > 0 ? 1 : 0.4 * quiet); ctx.strokeStyle = got > 0 ? WHITE : MIST; ctx.lineWidth = 1.2; ctx.strokeRect(x, r.y, PW, PH);
         if (got > 0) { ctx.fillStyle = 'rgba(245,230,222,0.10)'; ctx.fillRect(x, r.y, PW, 34); }
-        // the days: 7 columns, ember once counted, the newest a brighter flash
+        // the days: 30 cells in six columns of five, filled column by column, so the filled part of a page reads left to
+        // right on the same linear scale as the pages (the marker sits on the fill front); the newest is a brighter flash
         for (let d = 0; d < DAYS; d++) {
-          const cx = x + 6 + (d % 7) * 18, cy = r.y + 42 + Math.floor(d / 7) * 21;
-          if (d < got) { ctx.globalAlpha = 1; ctx.fillStyle = d === got - 1 && got < DAYS && fill[i] < 1 ? WHITE : EMB.hot; ctx.fillRect(cx, cy, 14, 14); }
-          else { ctx.globalAlpha = appear * 0.28 * (got > 0 ? 1 : quiet); ctx.strokeStyle = MIST; ctx.lineWidth = 1; ctx.strokeRect(cx + 0.5, cy + 0.5, 13, 13); }
+          const cx = x + 5 + Math.floor(d / 5) * 21, cy = r.y + 42 + (d % 5) * 21;
+          if (d < got) { ctx.globalAlpha = 1; ctx.fillStyle = d === got - 1 && got < DAYS && fill[i] < 1 ? WHITE : EMB.hot; ctx.fillRect(cx, cy, 17, 17); }
+          else { ctx.globalAlpha = appear * 0.28 * (got > 0 ? 1 : quiet); ctx.strokeStyle = MIST; ctx.lineWidth = 1; ctx.strokeRect(cx + 0.5, cy + 0.5, 16, 16); }
         }
       }
       // the fastest takeoff: a cool marker pushed right by the days
-      const mx = X0 - 14 + (days / DAYS) * STEP, pulse = 0.75 + 0.25 * Math.sin(t * 3.2 + i);
+      const mx = days > 0 ? frontX(days) : X0 - 14, pulse = 0.75 + 0.25 * Math.sin(t * 3.2 + i);
       ctx.globalAlpha = smooth(u01(t, AT, AT + 0.5)) * pulse; ctx.strokeStyle = C.machine_cool; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(mx, r.y - 16); ctx.lineTo(mx, r.y + PH + 16); ctx.stroke();
       ctx.fillStyle = C.machine_cool; ctx.beginPath(); ctx.moveTo(mx - 9, r.y - 26); ctx.lineTo(mx + 9, r.y - 26); ctx.lineTo(mx, r.y - 14); ctx.fill();
@@ -58,11 +61,11 @@ export const Pacing: React.FC = () => {
     <Head t="How much later the fastest takeoffs arrive" sub="economic model (Anthropic Institute, Dec 2026) · one page = one month" />
     {Array.from({length: SLOTS}, (_, m) => ROWS.map((r, i) => <div key={`${m}-${i}`} style={{position: 'absolute', left: X0 + m * STEP, top: r.y + 3, width: PW, textAlign: 'center',
       fontFamily: F_MACHINE, fontSize: 24, color: Math.floor(fill[i] * r.v * DAYS) > m * DAYS ? WHITE : MIST, opacity: a(AT + 0.15 + 0.07 * m + 0.35 * i) * 0.9 * (Math.floor(fill[i] * r.v * DAYS) > m * DAYS ? 1 : 1 - 0.75 * a(i ? c.eight : c.three, 0.3))}}>month {m + 1}</div>))}
-    {ROWS.map((r, i) => { const days = Math.floor(fill[i] * r.v * DAYS); const mx = X0 - 14 + (days / DAYS) * STEP;
+    {ROWS.map((r, i) => { const days = Math.floor(fill[i] * r.v * DAYS); const mx = days > 0 ? frontX(days) : X0 - 14;
       return <React.Fragment key={i}>
         <Lab x={X0} y={r.y - 82} t={r.label} size={34} o={a(i ? c.wait - 0.1 : c.freeze - 0.1)} />
         <Lab x={mx} y={r.y + PH + 22} t="the fastest takeoffs" size={24} mono c={C.machine_cool} o={a(AT + 0.4)} center />
-        <Lab x={X0 + r.v * STEP + 24} y={r.y + PH / 2 - 28} t={r.val} size={42} o={a(i ? c.eight : c.three, 0.3)} />
+        <Lab x={X0 + Math.ceil(r.v) * STEP + 10} y={r.y + PH / 2 - 28} t={r.val} size={42} o={a(i ? c.eight : c.three, 0.3)} />
       </React.Fragment>; })}
     <Caption t="Median delay in the fastest-takeoff cases · Jones et al., Anthropic Institute Working Paper 2026-04, Table 1 (economic model) · a page = 30 days" o={a(AT + 0.3)} />
   </AbsoluteFill>;

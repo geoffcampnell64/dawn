@@ -49,7 +49,9 @@ export const Gate: React.FC = () => {
       // the stem: a tapered stroke with a gentle lean, small leaves where it has grown
       const xAt = (y: number) => s.x + 10 * Math.sin((BASE - y) / 160 + k);
       ctx.strokeStyle = s.col; ctx.globalAlpha = 0.95 * dim;
-      for (let y = BASE; y > top; y -= 8) { const y2 = Math.max(top, y - 8); ctx.lineWidth = 9 - 5 * (BASE - y) / 500; ctx.beginPath(); ctx.moveTo(xAt(y), y); ctx.lineTo(xAt(y2), y2); ctx.stroke(); }
+      // drawn in a few long runs (not short segments), so a dimmed stem stays one even stroke
+      for (let y = BASE; y > top; y -= 64) { const yE = Math.max(top, y - 64); ctx.lineWidth = 9 - 5 * (BASE - y) / 500; ctx.beginPath(); ctx.moveTo(xAt(y), y);
+        for (let yy = y - 8; yy > yE - 8; yy -= 8) ctx.lineTo(xAt(Math.max(yE, yy)), Math.max(yE, yy)); ctx.stroke(); }
       for (let q = 1; q < 9; q++) { const y = BASE - q * 55; if (y < top + 30) break; const sd = q % 2 ? 1 : -1, L = 26 + 10 * ((q * 7 + k) % 3);
         ctx.lineWidth = 2; ctx.globalAlpha = 0.7 * dim; ctx.beginPath(); ctx.moveTo(xAt(y), y); ctx.quadraticCurveTo(xAt(y) + sd * L * 0.6, y - 6, xAt(y) + sd * L, y - 20); ctx.stroke(); }
       // sap: pulses rising up the stem; they crawl once the slowdown is on
@@ -114,9 +116,9 @@ export const Gate: React.FC = () => {
       <div style={{position: 'absolute', left: s.x, top: BASE + 12, transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'pre', fontFamily: '"Archivo Variable", "Inter", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 28, lineHeight: 1.1, color: s.col}}>{s.label}</div>
       {s.cross && <Lab x={s.x} y={LINE - 104} t="paused" size={30} o={a(s.at + 0.15)} center />}
     </React.Fragment>)}
-    <Lab x={DIAL.x - DIAL.r - 10} y={DIAL.y + 10} t="slow" size={24} mono c={MIST} o={a(c.broad - 0.1)} />
-    <Lab x={DIAL.x + DIAL.r + 10} y={DIAL.y + 10} t="full" size={24} mono c={MIST} o={a(c.broad - 0.1)} right />
-    <Lab x={DIAL.x} y={DIAL.y + 40} t="pace of all AI development" size={28} o={a(c.broad - 0.1)} center />
+    <Lab x={DIAL.x - DIAL.r - 12} y={DIAL.y - 34} t="slow" size={24} mono c={MIST} o={a(c.broad - 0.1)} right />
+    <Lab x={DIAL.x + DIAL.r + 12} y={DIAL.y - 34} t="full" size={24} mono c={MIST} o={a(c.broad - 0.1)} />
+    <Lab x={DIAL.x} y={DIAL.y + 28} t="pace of all AI development" size={28} o={a(c.broad - 0.1)} center />
     <Lab x={590} y={700} t="safety tools" size={28} o={a(c.safety - 0.1)} />
     <Lab x={590 + 310 * 0.8} y={790} t="ready" size={24} mono c={MIST} o={a(c.safety - 0.1)} center />
     <Lab x={590} y={800} t="not ready" size={28} c={WHITE} o={a(c.arent)} />

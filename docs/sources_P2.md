@@ -80,7 +80,7 @@ Blocked this pass: DVIDS API key rejected ("not in a valid format"); DVIDS web p
 | P2-033d water (111.75-116.2) | Pixabay 208788 (Ian5152), clarifier, in 2.0 s -> p2b/water.mp4 | Pixabay CL | |
 | P2-033e launch (116.2-119.7) | Commons "121102-D-BW835-*" (Minot AFB launch control centre, 2 Nov 2012, DoD photo by Erin A. Kirk-Cuomo) -> p2b/launch.jpg | Public domain (US DoD) | Real officers' hands on the console. |
 | P2-034 / P2-048 globes | earth/Earth.tsx (NASA Blue Marble + Black Marble) | NASA, public domain | |
-| P2-038b work (157.85-165.9) | Part One clips a01v2_teacher (Pixabay 106705), a01v2_line (Pixabay 271463), a02_welder (Pixabay 135849), regraded cooler -> p2b/work_*.mp4 | Pixabay CL | Plan: "the real Part One work footage, regraded cooler". |
+| P2-038b work (L57 opening) | 11 Dec (N13, no reuse): NEW Pixabay 41501 road crew, 159164 supermarket cashiers, 81241 automatic filling line (tools/edit/p2b_work_media.py -> p2b/work2_*.mp4); the Part One clips are no longer used here | Pixabay CL | Cut on "the economy" and "machines". |
 | P2-039 pumpjack (165.9-173.8) | Commons "Lyleton pumpjacks.jpg" (Words in the Wind) -> p2b/pumpjack.jpg (cropped) | CC BY-SA 4.0 | See "Number and licence checks" below: identity checked against the file page; caption now credits title, author, licence and "cropped". |
 | P2-043 trail crew (207.1-212.35) | Commons "Trail Crew (52034081239).jpg" (NPS, Santa Monica Mountains NRA) -> p2b/trail.jpg | Public domain | |
 | P2-044 Juneau (212.35-216.5) | Commons "Downtown Juneau, Alaska from the Goldbelt Tram.jpg" (Cullen328) -> p2b/juneau.jpg | CC BY-SA 4.0 | Chosen over Pixabay 100339 (overcast, murky water). |

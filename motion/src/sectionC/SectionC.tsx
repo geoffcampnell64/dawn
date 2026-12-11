@@ -33,7 +33,7 @@ const clip = (src: string, caption?: string): React.FC<{t0: number}> => () => <A
 
 // placeholder label for a Geoff-sourced slot (null in slots.json once the real clip is in)
 type Slot = {label: string; note: string} | null;
-const SlotLabel: React.FC<{s: Slot; right?: boolean}> = ({s, right}) => s && <div style={{position: 'absolute', ...(right ? {right: 64, bottom: 110} : {left: 64, top: 56}), padding: '14px 22px', background: 'rgba(0,0,0,0.78)',
+const SlotLabel: React.FC<{s: Slot; right?: boolean}> = ({s, right}) => s && <div style={{position: 'absolute', ...(right ? {right: 64, top: 16} : {left: 64, top: 56}), padding: '14px 22px', background: 'rgba(0,0,0,0.78)',
   border: '3px solid #E3B30F', fontFamily: F_MACHINE, color: '#E3B30F'}}>
   <div style={{fontSize: 40, fontWeight: 700, letterSpacing: '0.04em'}}>{s.label}</div>
   <div style={{fontSize: 20, color: '#d8d2c4', marginTop: 6}}>{s.note}</div>
