@@ -11,3 +11,13 @@ Stills: `review/options/telehealth/opt_A.jpg`, `opt_B.jpg`, `opt_C.jpg` (code: `
 
 Recommendation: **B** for this line (several sources, subtle, care booked). Keep A's literature field as the first two seconds ("They've read the whole medical literature") if you want both.
 All three cases, apps and patients are illustrative; the papers, guideline and method are real.
+
+## Chosen: A+B (Geoff, 11 Dec) — built in `motion/src/p3b/Telehealth.tsx`
+One shot, ~14 s, from just before "By 2030" to "... also there | at three" (Night follows). Clinical UI language: cool-grey ground, white lab-report panels, Inter for UI, IBM Plex Mono for units/sources, journal titles in a serif italic; real units and reference ranges; green normal bands; the AI in one clinical blue (machine = cool), the patient's own values in ink, her name warm.
+| Words (L77) | Picture |
+|---|---|
+| "By 2030, anyone with a phone … telehealth" | Title + phone: Ruth, 58, asks "I've started waking up two or three times a night to pee. Is that just my age?" (SIMULATION tag, light) |
+| "a team of world-class specialists with unlimited time" | Six AI specialists join on the phone; each takes one of her six records (eGFR, urine albumin, home BP, night trips from the watch, resting HR, ibuprofen days from the pharmacy). Each shows only its latest value: ✓ IN RANGE. |
+| "They've read the whole medical literature" | The board becomes journal pages (real titles), streaming and zooming out to a texture of millions; counter to PubMed's 36 million+; 1,284 matches light blue; three real papers lift out readable: [1] KDIGO 2024 CKD guideline (Kidney Int), [2] Nderitu et al. 2013 NSAIDs and CKD progression (Fam Pract), [3] CKD Prognosis Consortium 2010 (Lancet), then dock on her records as citation chips. |
+| "and remember every detail of a person's history." | 18 months of history unroll back from the latest value, every point inside its band; on "detail" the AI's dashed trend runs the same way in all six (−12 eGFR, albumin ×3, +10 mmHg …); on "history" the finding: **Early kidney decline, likely** · stop ibuprofen [2] · repeat urine albumin [1] · GP booked; the phone answers the same, citing [1][2][3]. |
+A first-time viewer reads three things in order: a phone consult, six normal results, and a warning that only appears when they are read together with the literature. App, patient and values are illustrative; papers and guideline are real (titles and citations only). Stills: `review/stills/p3_r7/p3b_1716 … p3b_2012.jpg`.

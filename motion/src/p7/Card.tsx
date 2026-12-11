@@ -51,7 +51,7 @@ const Type: React.FC = () => {
       <div style={{...wide(200), fontSize: 170, lineHeight: 1.0, letterSpacing: '-0.03em', color: INK, opacity: fade(s, 0.3, 1.6)}}>The Ending</div>
       <CardSub part={7} s={s} ink="#D9C7B4" />   {/* the Part card subtitle (type/HeatFrames CardSub, same on every card) */}
     </div>
-    <Ruler s={s} y={900} />
+    <Ruler s={s} y={810} />   {/* G9: lifted with the shared card ruler (type/HeatFrames), year labels above the subtitle band */}
   </AbsoluteFill>;
 };
 

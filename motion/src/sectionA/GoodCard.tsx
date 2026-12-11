@@ -50,11 +50,12 @@ export const GoodCard: React.FC = () => {
         <div style={{position: 'absolute', left: 120, right: 120, top: 92, display: 'flex', justifyContent: 'space-between', fontSize: 21, fontStyle: 'italic', color: '#4A453D'}}>
           <span>Advances in Computers, Volume 6</span><span>Academic Press, 1965</span></div>
         <div style={{position: 'absolute', left: 120, right: 120, top: 128, borderTop: '1.5px solid #4A453D'}} />
-        <div style={{position: 'absolute', left: 120, right: 120, top: 200, textAlign: 'center', fontSize: 40, fontWeight: 600, letterSpacing: '0.07em', lineHeight: 1.35}}>
-          SPECULATIONS CONCERNING THE FIRST<br />ULTRAINTELLIGENT MACHINE</div>
-        <div style={{position: 'absolute', left: 120, right: 120, top: 342, textAlign: 'center', fontSize: 27, letterSpacing: '0.16em'}}>IRVING JOHN GOOD</div>
-        <div style={{position: 'absolute', left: 140, right: 140, top: 398, textAlign: 'center', fontSize: 23, fontStyle: 'italic', lineHeight: 1.45, color: '#3A362F'}}>
-          Trinity College, Oxford, England<br />and Atlas Computer Laboratory, Chilton, Berkshire, England</div>
+        <div style={{position: 'absolute', left: 100, right: 100, top: 196, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+          <div style={{fontSize: 35, fontWeight: 600, letterSpacing: '0.05em', lineHeight: 1.4, whiteSpace: 'nowrap'}}>SPECULATIONS CONCERNING THE FIRST<br />ULTRAINTELLIGENT MACHINE</div>
+          <div style={{marginTop: 34, fontSize: 26, letterSpacing: '0.16em'}}>IRVING JOHN GOOD</div>
+          <div style={{marginTop: 16, fontSize: 23, fontStyle: 'italic', lineHeight: 1.45, color: '#3A362F'}}>
+            Trinity College, Oxford, England<br />and Atlas Computer Laboratory, Chilton, Berkshire, England</div>
+        </div>
         <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontSize: 30, letterSpacing: '0.6em', color: '#6A6458'}}>· · ·</div>
         <div style={{position: 'absolute', left: 120, right: 120, top: 640, fontSize: 25, fontStyle: 'italic', color: '#3A362F'}}>
           2. Ultraintelligent Machines and Their Value <span style={{fontStyle: 'normal', fontSize: 21, color: '#6A6458', marginLeft: 14}}>(p. 33)</span></div>

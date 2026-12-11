@@ -91,7 +91,7 @@ export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: '
     const grow = fade(s, 0.0, 3.0);
     const R = spectral ? (260 + 820 * sun) * (0.85 + 0.15 * grow) : (700 + 900 * sun) * (0.96 + 0.04 * grow);
     const cx = spectral ? W * 0.7 : W * 0.66, cy = spectral ? H + R * 0.42 : H + R * (0.86 - 0.5 * sun) - 60 * grow;
-    const X0 = 2026, X1 = 2042, l = 160, r = W - 160, ry = 900;
+    const X0 = 2026, X1 = 2042, l = 160, r = W - 160, ry = 810;   // G9 (11 Dec): the ruler and its year labels (ry + 64 = 874) sit above the subtitle band (y > 920)
     const xr = (yr: number) => l + ((yr - X0) / (X1 - X0)) * (r - l);
     const capGrow = fade(s, 0.8, 2.6);
     const f = (x: number, y: number) => {

@@ -65,7 +65,7 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
         <div style={{fontFamily: F_MACHINE, fontSize: 18, color: MIST, marginTop: 8}}>{p.src2}</div>
       </div>; })}
     {(() => { let i = 0; while (i < PANELS.length - 1 && s >= PANELS[i + 1].t - 0.7) i++;
-      return <div style={{position: 'absolute', left: 112, top: 52, maxWidth: 1300, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>{onScreen(credits ?? `${PANELS[i].cr ?? ''} · dates: expert forecasts, placed on this film's timeline`)}</div>; })()}
+      return <div style={{position: 'absolute', left: 112, top: 52, maxWidth: 1300, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>{onScreen(credits ?? `${PANELS[i].cr ?? ''} · dates: expert forecasts, read against this film's timeline`)}</div>; })()}
     {/* the opening: "Expert forecasts, read against this timeline" */}
     <div style={{position: 'absolute', left: 110, top: 330, opacity: title, transform: `translateY(${(1 - snap((t - ex + 0.1) / 0.5)) * 16}px)`, textShadow: '0 1px 8px #000'}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 72, color: PAPER}}>Expert forecasts</div>
