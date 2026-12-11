@@ -190,3 +190,5 @@
 07:43:12 done  9b1_SECTION-A_v09
 07:43:12 start 9b2_SECTION-B_v11
 07:56:54 note: 9b5_P3A_v06 held (superseded by 9d1_P3A_v07)
+07:57:29 FAIL  9b2_SECTION-B_v11
+07:57:29 start 9b3_SECTION-C_v07
