@@ -106,3 +106,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - credits.ts also hides 'supplied footage' captions on screen (11 Dec).
 - 11 Dec SAI: Geoff supplied Duffey et al. 2025 (Earth's Future, CC BY): existing large jets at ~13 km near 60°N/S can do SAI (35% efficiency of 20 km subtropical, 3× material, lower barrier → more actors, earlier, unilateral risk) + real 787 contrail footage (middle best). Use the real contrail footage for L129 instead of a generated lofter.
 - 11 Dec: hall v3 APPROVED. Verification: V1A (L51 sensors sentence), V2A (L53 prove-a-test sentence), V3B (L55 Sept 2026 AI incident channel only), V4A (CTBT monitoring-station map visual at L51), V5 plain words, V6 leave. L119 → "robots and ground-based lasers clear away…" (re-record). Footage: no cement plant, no potline, rail laying not sent.
+- 11 Dec: malaria school clip confirmed real footage by Geoff. Cement plant + potline footage not found → generated-image list.
