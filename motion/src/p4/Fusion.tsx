@@ -54,7 +54,7 @@ export const Steer: React.FC = () => {
   const t = Math.max(0, s - 246.11), idx = Math.min(SHAPES.length - 1, Math.floor(t / 1.7)), nxt = Math.min(SHAPES.length - 1, idx + 1);
   const ku = idx === nxt ? 0 : smooth(((t % 1.7) - 1.1) / 0.6);
   const A = SHAPES[idx], B = SHAPES[nxt], cur: S = {a: lerp(A.a, B.a, ku), k: lerp(A.k, B.k, ku), d: lerp(A.d, B.d, ku), two: lerp(A.two, B.two, ku), x: lerp(A.x, B.x, ku)};
-  const sc = 470, cx = 640 - R0 * sc, cy = 590, X = (R: number) => cx + R * sc, Y = (Z: number) => cy - Z * sc;
+  const sc = 405, cx = 660 - R0 * sc, cy = 600, X = (R: number) => cx + R * sc, Y = (Z: number) => cy - Z * sc;
   const path = (pts: [number, number][]) => pts.map(([R, Z], i) => `${i ? 'L' : 'M'}${X(R).toFixed(1)},${Y(Z).toFixed(1)}`).join('') + 'Z';
   const mag = fade(s, 251.31, 251.71), mat = fade(s, 252.01, 252.41), ctl = fade(s, 253.21, 253.61), on = fade(s, 245.11, 245.71);
   const amps = PF.map((_, i) => 0.25 + 0.75 * hash(i, idx * 7 + (ku > 0.5 ? 3 : 0)));
@@ -81,7 +81,7 @@ export const Steer: React.FC = () => {
       {VESSEL.filter((_, i) => i % 4 === 0).map(([R, Z], i) => <circle key={i} cx={X(R)} cy={Y(Z)} r={2.4} fill={mat > 0 ? '#FFFFFF' : '#8D99A6'} opacity={0.6 + 0.4 * mat} />)}
       <path d={path(VESSEL)} fill="none" stroke={mat > 0 ? '#FFFFFF' : '#AEB8C4'} strokeWidth={lerp(2, 5, mat)} />
       {/* shaping coils: fill = current; cool while the controller sets them */}
-      {PF.map(([R, Z], i) => <rect key={i} x={X(R) - 17} y={Y(Z) - 17} width={34} height={34} fill={COOL_C} fillOpacity={0.12 + 0.75 * amps[i]}
+      {PF.map(([R, Z], i) => <rect key={i} x={X(R) - 15} y={Y(Z) - 15} width={30} height={30} fill={COOL_C} fillOpacity={0.12 + 0.75 * amps[i]}
         stroke={mag > 0 ? '#FFFFFF' : '#B07A45'} strokeWidth={mag > 0 ? 2.5 : 1.5} />)}
       {/* the plasma: glow, nested flux surfaces, the last closed surface bright */}
       {plasmas.map((pts, j) => <g key={j}>
@@ -93,7 +93,7 @@ export const Steer: React.FC = () => {
         <path d={`M${X(xp[0])},${Y(xp[1])} L${X(xp[0] - 0.1)},${Y(-0.74)} M${X(xp[0])},${Y(xp[1])} L${X(xp[0] + 0.12)},${Y(-0.73)}`} stroke="#F0A6F2" strokeWidth={2} fill="none" />
         <circle cx={X(xp[0])} cy={Y(xp[1])} r={4} fill="#FFE3FA" /></g>}
       <Tag x={X(1.3) + 30} y={Y(0) + 8} t={SNAMES[ku > 0.5 ? nxt : idx]} size={24} mono c={s > 245.91 ? '#FFE3FA' : 'transparent'} />
-      <Tag x={X(0.41)} y={Y(-0.82) + 50} t="central solenoid" size={18} anchor="middle" c={K.mist} mono />
+      <Tag x={X(0.41)} y={Y(-0.82) + 20} t="central solenoid" size={18} anchor="middle" c={K.mist} mono />
     </g>
     {/* the controller: magnetic sensors in, coil currents out, 10,000 times a second */}
     <g opacity={fade(s, 245.51, 246.11)}>
@@ -111,7 +111,7 @@ export const Steer: React.FC = () => {
     <g opacity={ctl}><Tag x={ctrlX} y={ctrlY - 24} t="the control systems" size={28} /></g>
   </Svg>
     <Title t="AI already steers plasma" sub="a tokamak, cross-section · after TCV, Lausanne" />
-    <Svg><Src t="Degrave et al., Nature 602, 414–419 (2022): one learned controller on the TCV tokamak (EPFL Swiss Plasma Center, DeepMind) held these plasma shapes · drawing simplified" /></Svg>
+    <Svg><Src t="Degrave et al., Nature 602, 414–419 (2022): one learned controller (EPFL, DeepMind) held these shapes on the TCV tokamak · drawing simplified" /></Svg>
   </AbsoluteFill>;
 };
 const COOL_C = '#3FA7C9';

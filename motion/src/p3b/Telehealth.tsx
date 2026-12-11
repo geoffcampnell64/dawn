@@ -8,7 +8,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {EMBER, MIST, PAPER, Source, fade, hash, snap} from './kit';
+import {EMBER, Lab, MIST, PAPER, Source, fade, hash, snap} from './kit';
 
 const useT = (at: number) => useCurrentFrame() / FPS + at;
 const COOL = '#9FE8FF', UI = `${F_NARRATOR}, "Noto Sans", sans-serif`;
@@ -67,6 +67,11 @@ export const Telehealth: React.FC<{at: number}> = ({at}) => {
   const ansParts = ans.split(/(\[[^\]]*\]?)/).map((p, i) => /^\[[^\]]+\]$/.test(p) ? <Chip key={i} t={p.slice(1, -1)} on={1} /> : <span key={i}>{p.replace(/\[[^\]]*$/, '')}</span>);
   const shift = 0;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    {/* left column until the literature arrives: what this is (narrator face), then the team's promise */}
+    <Lab x={110} y={400} t="Advanced telehealth" size={44} o={fade(s, 71.9, 72.5) * (1 - fade(s, 77.9, 78.4))} />
+    <Lab x={110} y={458} t="on any phone" size={44} o={fade(s, 71.9, 72.5) * (1 - fade(s, 77.9, 78.4))} />
+    <Lab x={112} y={530} t="forecast for 2030 · an illustrative consult" size={20} mono c={MIST} o={fade(s, 72.2, 72.7) * (1 - fade(s, 77.9, 78.4))} />
+    <Lab x={112} y={566} t="a team of AI specialists · no waiting room" size={20} mono c={COOL} o={fade(s, 74.8, 75.2) * (1 - fade(s, 77.9, 78.4))} />
     {/* the literature: a fast stream of records behind, the three cited ones held in front */}
     <div style={{position: 'absolute', left: 70, top: 92, width: 600, height: 900, opacity: lit, overflow: 'hidden'}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST, marginBottom: 14}}>the medical literature · PubMed alone: over 36 million records</div>

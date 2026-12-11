@@ -10,7 +10,7 @@ import {Caption, Clip, FPS, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, 
 export const Street: React.FC = () => {
   const f = useCurrentFrame() / FPS;
   return <AbsoluteFill><Clip src="p6/street.mp4" push={0.035} origin="50% 40%" /><Shade />
-    <Caption t="Outdoor work in the midday sun, South Asia (Pixabay 243809)" o={fade(f, 0.2, 0.6)} /></AbsoluteFill>;
+    </AbsoluteFill>;
 };
 
 // ---------- P6-008 L125 the North Atlantic current ----------
@@ -20,7 +20,7 @@ export const Ocean: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill><Clip src="p6/ocean.mp4" push={0.02} /><Shade />
     <Label t="the Gulf Stream, carrying warm water north" o={fade(s, cur, cur + 0.6)} size={36} y={140} />
     <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} y={100} />
-    <Caption t="NASA SVS, Perpetual Ocean 2 (ECCO ocean model): surface currents · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };
 
 // ---------- P6-009 L127 heat forecasts to the neighbourhood: NASA ECOSTRESS over Delhi, camera keyframes in image px ----------
@@ -62,7 +62,7 @@ export const Coast: React.FC<{at: number}> = ({at}) => {
   const m = cue('L127', 'measured');
   return <AbsoluteFill><Clip src="p6/coast.mp4" push={0.04} /><Shade />
     <Label t="coastal waters, where alkaline minerals would be added" o={fade(s, m, m + 0.6)} size={30} y={110} />
-    <Caption t="A fishing boat casting its net (Pixabay 182082) · alkalinity additions: this film's scenario, after NASEM 2022 (ocean CO₂ removal)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Caption t="Alkalinity additions: this film's scenario, after NASEM 2022 (ocean CO₂ removal)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };
 
 // ---------- P6-012 L127 forestry crews thinning the forest ----------
@@ -71,7 +71,7 @@ export const Forest: React.FC<{at: number; src: string; credit: string}> = ({at,
   const th = cue('L127', 'thinning');
   return <AbsoluteFill><Clip src={src} push={0.04} /><Shade />
     <Label t="thinning a forest so it is less likely to burn" o={fade(s, th - 0.4, th + 0.3)} size={30} y={110} />
-    <Caption t={credit} o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    </AbsoluteFill>;
 };
 
 // ---------- P6-013 L129 real jets laying trails at golden hour, then the high atmosphere ----------
@@ -83,13 +83,12 @@ export const Contrails: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), st = cue('L129', 'Stratospheric');
   return <AbsoluteFill><Clip src="p6/sai_787_contrails.mp4" push={0.03} origin="50% 45%" /><Shade />
     <Label t="existing large jets could reach the lower stratosphere toward the poles" o={fade(s, st + 0.2, st + 0.8)} size={30} y={110} />
-    <Caption t="A Boeing 787 laying contrails (ice, not aerosol) above an evening cloud deck · supplied footage · jets: Duffey et al. 2025, Earth's Future (≈ 13 km near 60° N/S)" o={fade(s, at + 0.5, at + 1.1)} /></AbsoluteFill>;
+    <Caption t="Contrails are ice, not aerosol · jets: Duffey et al. 2025, Earth's Future (≈ 13 km near 60° N/S)" o={fade(s, at + 0.5, at + 1.1)} /></AbsoluteFill>;
 };
 export const Limb: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), r = cue('L129', 'reflect');
   return <AbsoluteFill><Push src="p6/limb_sun.jpg" k0={1.04} k1={1.13} origin="55% 52%" dx={-30} /><Shade />
-    <Label t="a little sunlight sent back to space" o={fade(s, r, r + 0.6)} size={30} y={110} />
-    <Caption t="Earth's limb at sunset from the Space Shuttle, November 1992 (NASA STS-52, sts052-15-007)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Label t="a little sunlight sent back to space" o={fade(s, r, r + 0.6)} size={30} y={110} /></AbsoluteFill>;
 };
 
 // ---------- P6-014 / 015 L129 Pinatubo (v06, Review 5 N68: show WHY it cooled the planet) ----------
@@ -108,32 +107,28 @@ export const Pinatubo: React.FC<{at: number}> = ({at}) => {
 // ---------- P6-020 L131 the planet's own cleaning: basalt and rain ----------
 export const Basalt: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  return <AbsoluteFill><Clip src="p6/basalt.mp4" push={0.04} /><Shade />
-    <Caption t="Columnar basalt and river, Iceland (Pixabay 62022)" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+  return <AbsoluteFill><Clip src="p6/basalt.mp4" push={0.04} /><Shade /></AbsoluteFill>;
 };
 export const Rain: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), b = cue('L131', 'basalt');
   return <AbsoluteFill><Clip src="p6/rain.mp4" push={0.05} k0={1.25} origin="88% 55%" /><Shade />
-    <Label t="rain, slightly acidic, slowly dissolving volcanic rock" o={fade(s, b - 0.4, b + 0.3)} size={30} y={110} />
-    <Caption t="Rain on dark volcanic stone (Pixabay 121043)" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+    <Label t="rain, slightly acidic, slowly dissolving volcanic rock" o={fade(s, b - 0.4, b + 0.3)} size={30} y={110} /></AbsoluteFill>;
 };
 export const Delta: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), t = cue('L131', 'tens');
   return <AbsoluteFill><Still25 src="p6/delta.jpg" push={0.07} drift={[0.02, 0.004]} /><Shade /><Shade />
-    <Label t="to the sea, locked away for tens of thousands of years" o={fade(s, t - 0.4, t + 0.3)} size={30} y={110} />
-    <Caption t="The Irrawaddy delta, Myanmar, from the ISS, 22 Nov 2025 (NASA iss073e1197819)" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+    <Label t="to the sea, locked away for tens of thousands of years" o={fade(s, t - 0.4, t + 0.3)} size={30} y={110} /></AbsoluteFill>;
 };
 export const Spread: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   return <AbsoluteFill><Clip src="p6/spread.mp4" push={0.04} /><Shade />
-    <Caption t="A tractor working a field at golden hour (Pixabay 10176) · rock dust is spread with ordinary farm spreaders, like lime" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+    <Caption t="Rock dust is spread with ordinary farm spreaders, like lime" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
 };
 
 // ---------- P6-026 L133 mining at today's scale ----------
 export const Mine: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  return <AbsoluteFill><Still25 src="p6/bingham.jpg" push={0.1} drift={[0.014, 0.005]} /><Shade />
-    <Caption t="Bingham Canyon copper mine, Utah, from the ISS, 2007 (NASA iss015e29867): one mine among thousands" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+  return <AbsoluteFill><Still25 src="p6/bingham.jpg" push={0.1} drift={[0.014, 0.005]} /><Shade /></AbsoluteFill>;
 };
 
 // ---------- P6-011 L127 coral nursery (generated still: an object/place without people, from real nursery photos) ----------
@@ -147,28 +142,58 @@ export const Coral: React.FC<{at: number}> = ({at}) => {
         return <circle key={i} cx={x} cy={y} r={0.6 + 1.6 * p.z} fill="#DCEBF0" opacity={0.18 + 0.3 * p.z} />; })}
     </svg>
     <Shade />
-    <Label t="coral grown in a nursery, then replanted" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />
-    <Caption t="Generated image of a coral tree nursery, modelled on Coral Restoration Foundation and NOAA Mission: Iconic Reefs nurseries, Florida Keys" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Label t="coral grown in a nursery, then replanted" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} /></AbsoluteFill>;
 };
 
-// ---------- P6-019 L131 "long walls of giant fans" (generated still, an object/place without people; the fans turn in code) ----------
-// fan hubs in still px (2560x1440) with the ellipse radii of the blades (the wall is seen at an angle)
-const FANS: [number, number, number, number][] = [];
-([[550, 75, 88, [257, 452, 683, 885]], [737, 62, 78, [320, 495, 700, 885]], [909, 52, 68, [378, 535, 722, 885]], [1034, 42, 58, [418, 562, 735, 885]]] as [number, number, number, number[]][])
-  .forEach(([x, rx, ry, ys]) => ys.forEach((y) => FANS.push([x, y, rx, ry])));
+// ---------- P6-019 L131 "long walls of giant fans" (v06, Review 5 N71: the Seedream still is gone; code build, no generation) ----------
+// No freely licensed photo of a full DAC plant was found (Commons has only a 2015 single demonstration unit in Bern; Openverse
+// throttled; the Climeworks/Hellisheiði files are deleted). So a drawn plant, kept plain and true to the real layout (Climeworks
+// Orca/Mammoth, Hellisheiði: stacked collector modules, each face a grid of large fans, set in long rows): two rows of modules two
+// tiers high face each other down a long aisle on a dark lava plain at dusk; the camera walks slowly down the aisle; every fan turns.
+// Machine = cool: steel housings, slate sky. Distant geothermal steam on the horizon (the plant runs on the Hellisheiði geothermal plant).
 export const Dac: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), u = (s - at) / 4;
-  const k = (W / 2560) * (1.02 + 0.05 * u);
-  const img = staticFile('p6/dac.jpg');
+  const s = useT(at), tt = s - at;
+  const F = 900, HZ = 560, CAMY = 1.7, camZ = -2 + 0.55 * tt, yaw = 0.9;       // walk 2 m down the aisle over the shot
+  const prj = (x: number, y: number, z: number) => { const zz = z - camZ; return zz <= 0.3 ? null : [W / 2 + F * (x - yaw) / zz, HZ - F * (y - CAMY) / zz, zz] as [number, number, number]; };
+  const MODW = 3.2, TIER = 2.8, N = 70;
+  const els: React.ReactNode[] = [];
+  for (const side of [-1, 1]) {
+    const X = side * 5.2;
+    for (let m = N - 1; m >= 0; m--) {
+      const z0 = 1 + m * MODW, z1 = z0 + MODW - 0.12;
+      for (let tier = 0; tier < 2; tier++) {
+        const y0 = tier * TIER + 0.05, y1 = y0 + TIER - 0.1;
+        const q = [prj(X, y0, z0), prj(X, y0, z1), prj(X, y1, z1), prj(X, y1, z0)];
+        if (q.some((p) => !p)) continue;
+        const d = q.map((p, i) => `${i ? 'L' : 'M'}${p![0].toFixed(1)},${p![1].toFixed(1)}`).join('') + 'Z';
+        const fog = Math.min(1, (z0 - camZ) / 160);
+        els.push(<path key={`m${side}${m}${tier}`} d={d} fill={`rgb(${Math.round(70 - 26 * fog)},${Math.round(78 - 24 * fog)},${Math.round(92 - 22 * fog)})`} stroke="#1A1F28" strokeWidth={1} />);
+        for (let c = 0; c < 2; c++) {
+          const cz = z0 + (c + 0.5) * (MODW / 2), cy = (y0 + y1) / 2, r = 0.66;
+          const ctr = prj(X, cy, cz); if (!ctr) continue;
+          const pr = F * r / ctr[2]; if (pr < 1.5) continue;
+          const ring = Array.from({length: 20}, (_, k) => { const a = (k / 20) * Math.PI * 2; return prj(X, cy + r * Math.sin(a), cz + r * Math.cos(a)); });
+          if (ring.some((p) => !p)) continue;
+          els.push(<path key={`f${side}${m}${tier}${c}`} d={ring.map((p, k) => `${k ? 'L' : 'M'}${p![0].toFixed(1)},${p![1].toFixed(1)}`).join('') + 'Z'} fill="#10141B" stroke="#9AA3B6" strokeOpacity={0.55 * (1 - fog)} strokeWidth={Math.max(0.6, pr / 18)} />);
+          if (pr > 5) {
+            const rot = tt * 5.5 * side + m * 0.7 + c * 1.3 + tier;
+            const bl = Array.from({length: 5}, (_, k) => { const a = rot + (k / 5) * Math.PI * 2, p = prj(X, cy + 0.9 * r * Math.sin(a), cz + 0.9 * r * Math.cos(a)); return p; });
+            els.push(<g key={`b${side}${m}${tier}${c}`} stroke="#6E7789" strokeWidth={Math.max(0.8, pr / 7)} strokeLinecap="round" opacity={1 - fog}>
+              {bl.map((p, k) => p && <line key={k} x1={ctr[0]} y1={ctr[1]} x2={p[0]} y2={p[1]} />)}
+              <circle cx={ctr[0]} cy={ctr[1]} r={Math.max(1, pr / 7)} fill="#8E97AA" stroke="none" /></g>);
+          }
+        }
+      }
+    }
+  }
+  const steam = [[0.62, 0.9], [0.7, 0.7], [0.77, 1.1]];
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <div style={{position: 'absolute', left: 0, top: 0, width: 2560, height: 1440, transform: `translate(${-20 * u}px, ${-10 * u}px) scale(${k})`, transformOrigin: '0 0'}}>
-      <Img src={img} style={{position: 'absolute', left: 0, top: 0, width: 2560, height: 1440}} />
-      {FANS.map(([x, y, rx, ry], i) => { const a = rx / ry, R = 0.9, th = (s * 0.35 + i * 0.13) * 360;
-        return <div key={i} style={{position: 'absolute', left: x - rx * R, top: y - ry * R, width: 2 * rx * R, height: 2 * ry * R, borderRadius: '50%', overflow: 'hidden',
-          transformOrigin: '50% 50%', transform: `scaleX(${a}) rotate(${th}deg) scaleX(${1 / a})`,
-          backgroundImage: `url(${img})`, backgroundSize: '2560px 1440px', backgroundPosition: `${-(x - rx * R)}px ${-(y - ry * R)}px`}} />; })}
-    </div>
+    <AbsoluteFill style={{background: `linear-gradient(180deg, #1B2230 0%, #34404F ${(HZ / H * 100 - 18).toFixed(1)}%, #6B6E73 ${(HZ / H * 100 - 1).toFixed(1)}%, #1A1B1E ${(HZ / H * 100).toFixed(1)}%, #0D0E10 100%)`}} />
+    {steam.map(([x, k], i) => <div key={i} style={{position: 'absolute', left: x * W - 60 * k, top: HZ - 150 * k - 6 * Math.sin(tt * 0.6 + i), width: 120 * k, height: 160 * k, borderRadius: '50%',
+      background: 'radial-gradient(closest-side, rgba(220,224,230,0.35), rgba(220,224,230,0))', filter: 'blur(6px)'}} />)}
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>{els}</svg>
+    <AbsoluteFill style={{background: 'radial-gradient(120% 90% at 50% 52%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
     <Shade />
-    <Label t="a wall of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />
-    <Caption t="Generated image of a direct-air-capture plant, modelled on Climeworks' Orca and Mammoth plants, Hellisheiði, Iceland" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Label t="long walls of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />
+    <Caption t="Direct air capture as built at Hellisheiði, Iceland (drawn)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };

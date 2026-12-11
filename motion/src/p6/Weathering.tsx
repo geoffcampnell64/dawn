@@ -97,8 +97,7 @@ export const IntoStone: React.FC<{at: number}> = ({at}) => {
     <Label t="rain + carbon dioxide: a weak acid" o={fade(s, C.ac - 0.2, C.ac + 0.4) * (1 - fade(s, C.ba - 0.8, C.ba - 0.4))} size={32} y={120} />
     <Label t="basalt: dark volcanic rock, rich in calcium and magnesium" o={fade(s, C.ba - 0.2, C.ba + 0.3) * (1 - fade(s, C.di - 0.4, C.di))} size={32} y={120} />
     <Label t="where acid water touches a crystal, the rock dissolves" o={fade(s, C.di, C.di + 0.4)} size={32} y={120} />
-    <Caption t="Rain on dark volcanic stone (Pixabay 121043)" o={fade(s, at + 0.3, at + 0.8) * (1 - mac)} />
-    <Caption t="Olivine basalt, Keeler, California (James St. John, CC BY 2.0) · water film and ions drawn in code" o={mac} />
+    <Caption t="Water film and ions drawn in code" o={mac} />
   </AbsoluteFill>;
 };
 
@@ -114,7 +113,7 @@ export const DeltaIons: React.FC<{at: number}> = ({at}) => {
     <Shade /><Shade />
     <Label t="carried down rivers to the sea" o={fade(s, C.riv - 0.2, C.riv + 0.4) * (1 - fade(s, C.tens - 0.6, C.tens - 0.2))} size={32} y={120} />
     <Label t="locked away for tens of thousands of years" o={fade(s, C.tens - 0.2, C.tens + 0.4)} size={32} y={120} />
-    <Caption t="The Irrawaddy delta, Myanmar, from the ISS, 22 Nov 2025 (NASA iss073e1197819)" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+    </AbsoluteFill>;
 };
 
 // ======================= P6-022a  THE BOULDER =======================
@@ -347,12 +346,11 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
         <text x={340} y={Y(v) + 7} fill={MIST} fontSize={20} fontFamily={F_MACHINE} textAnchor="end">{v}</text></g>)}
       <text x={360} y={top - 40} fill={MIST} fontSize={20} fontFamily={F_MACHINE}>billion tonnes a year · linear</text>
     </svg>
-    {/* rock for the air: solid to 16 (250 years), a hatched range up to 80 (100 years) */}
+    {/* rock for the air: solid to 16 (250 years), a range up to 80 (100 years) that fades upward (v06, G1: no hatching, no dashed outline) */}
     <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 * rk), height: base - Y(16 * rk), ...stone('p6/stone_rock.jpg')}} />
     <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 + 64 * rr), height: Y(16) - Y(16 + 64 * rr), opacity: 0.55 * (rr > 0 ? 1 : 0), ...stone('p6/stone_rock.jpg', 'brightness(0.8)'),
-      WebkitMaskImage: 'repeating-linear-gradient(135deg, #000 0 7px, rgba(0,0,0,0.25) 7px 14px)', maskImage: 'repeating-linear-gradient(135deg, #000 0 7px, rgba(0,0,0,0.25) 7px 14px)'}} />
+      WebkitMaskImage: 'linear-gradient(0deg, #000 0%, rgba(0,0,0,0.25) 100%)', maskImage: 'linear-gradient(0deg, #000 0%, rgba(0,0,0,0.25) 100%)'}} />
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <rect x={xr} y={Y(80)} width={bw} height={Y(16) - Y(80)} fill="none" stroke={CREST} strokeWidth={1.5} strokeDasharray="8 6" opacity={rr} />
       {[[16, '250 years: 16'], [80, '100 years: 80']].map(([v, t]) => <g key={v as number} opacity={v === 16 ? rk : rr}>
         <line x1={xr + bw} x2={xr + bw + 24} y1={Y(v as number)} y2={Y(v as number)} stroke={CREST} strokeWidth={1.5} />
         <text x={xr + bw + 32} y={Y(v as number) + 7} fill={CREST} fontSize={22} fontFamily={F_MACHINE}>{t}</text></g>)}
@@ -365,7 +363,7 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
     <Lab x={xm} y={Y(66) - 52} t="≈ 66 billion t a year" size={22} mono c={MIST} o={fade(s, C.min, C.today)} />
     <Lab x={xr} y={Y(80) - 92} t="rock to bring CO₂ back to 350" size={28} o={fade(s, C.ind - 0.1, C.ind + 0.4)} />
     <Lab x={xr} y={Y(80) - 52} t="16 to 80 billion t a year" size={22} mono c={CREST} o={fade(s, C.comp, C.comp + 0.5)} />
-    <Caption t="Bingham Canyon mine, Utah, from the ISS (NASA iss015e29867) · mining: UNEP IRP Global Resources Outlook 2024 (2020) + coal, IEA 2025 · rock: film estimate (1,200-1,600 Gt CO₂ at 0.2-0.3 t CO₂ per t rock, over 100-250 years) · bars filled with real crushed stone (Pixabay 119924)" />
+    <Caption t="Mining: UNEP IRP Global Resources Outlook 2024 (2020) + coal, IEA 2025 · rock: film estimate (1,200-1,600 Gt CO₂ at 0.2-0.3 t CO₂ per t rock, over 100-250 years)" />
   </AbsoluteFill>;
 };
 

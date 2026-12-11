@@ -337,7 +337,7 @@ export const Trials: React.FC = () => {
         const k = j + Array.from({length: 34}, (_, q) => q).filter((q) => isCaught(q)).filter((q) => q - 0 <= j + 10).length; // approx stream order
         const order = (() => { let c = -1; for (let q = 0; q < 34; q++) { if (!isCaught(q)) c++; if (c === j) return q; } return 33; })();
         const tb = w71(SCREEN0 + order * SCREEN_DT) + 0.06, a = snap((t - tb) / 0.4); void k; if (a <= 0) continue;
-        x = 470 + (sx - 470) * a; y = 740 + (sy - 740) * a; o = Math.min(1, a * 2);
+        x = 572 + (sx - 572) * a; y = 740 + (sy - 740) * a; o = Math.min(1, a * 2);
       }
       // trial progress: fills over the run; failures stop at their own point
       const stopAt = ok ? 1 : 0.22 + 0.62 * hash(j * 7 + lane * 101), prog = Math.min(stopAt, interpolate(t, [runA, runB], [0, 1], clamp));
@@ -346,18 +346,21 @@ export const Trials: React.FC = () => {
       // passes move on to phase III (one row on the right) after the result
       const pi = passIdx.indexOf(j), mv = ok ? snap((t - res - 0.15 - pi * 0.06) / 0.7) : 0;
       const px = 1468 + pi * 38, py = G.r1;
-      const X = x + (px - x) * mv, Y = y + (py - y) * mv;
+      let X = x + (px - x) * mv, Y = y + (py - y) * mv + 6 * fall, tilt = -16 * fall;
+      // today's failures are shelved: they move down onto a shelf (lying down) and stay there until the virtual-cell lane arrives
+      const fi = failIdx.indexOf(j), sh = lane === 0 && !ok ? snap((t - w71(16.4) - fi * 0.04) / 0.6) : 0;
+      if (sh > 0) { const sx2 = 720 + (fi % 9) * 82 + 78, sy2 = 690 + Math.floor(fi / 9) * 104; X = X + (sx2 - X) * sh; Y = Y + (sy2 - Y) * sh; tilt = tilt + (-90 - tilt) * sh; o *= 1 - ramp(t, w71(21.7), w71(22.3)); }
       const cap = CAPS[(j * 5 + lane * 3) % CAPS.length], liquid = lane ? 'rgba(120,200,215,0.85)' : 'rgba(226,170,110,0.85)';
-      els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y + 6 * fall} cap={cap} liquid={liquid} o={o} tilt={-16 * fall} grey={0.85 * fall}
+      els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y} cap={cap} liquid={liquid} o={o} tilt={tilt} grey={0.85 * fall}
         glow={ok && t > res && mv < 1 ? (lane ? INKS[5] : EMBER) : undefined} />);
+      if (lane === 0 && REASON[j] && sh > 0) {
+        const ro = ramp(t, w71(17.6) + (j % 3) * 0.35, w71(18.2) + (j % 3) * 0.35) * (1 - ramp(t, w71(21.7), w71(22.3)));
+        els.push(<text key={`r${j}`} x={X - VH / 2} y={Y - VW - 12} fill="#E08A6E" fontFamily={F_MACHINE} fontSize={18} textAnchor="middle" opacity={ro}>{REASON[j]}</text>);
+      }
       if (t > runA && mv <= 0) {                                             // the progress bar under the vial (months of dosing)
         const bc = lane ? INKS[5] : EMBER;
         els.push(<rect key={`p${lane}_${j}`} x={sx - 26} y={sy + 8} width={52 * prog} height={5} fill={stopped ? '#6b2a1f' : bc} />);
         if (stopped) els.push(<g key={`x${lane}_${j}`} stroke="#D2493A" strokeWidth={2.5}><line x1={sx - 26 + 52 * prog - 5} x2={sx - 26 + 52 * prog + 5} y1={sy + 4} y2={sy + 17} /><line x1={sx - 26 + 52 * prog + 5} x2={sx - 26 + 52 * prog - 5} y1={sy + 4} y2={sy + 17} /></g>);
-      }
-      if (lane === 0 && REASON[j] && fall > 0) {
-        const ro = ramp(t, w71(17.6) + (j % 3) * 0.35, w71(18.2) + (j % 3) * 0.35) * (1 - ramp(t, w71(29.6), w71(30.4)));
-        els.push(<text key={`r${j}`} x={sx} y={sy - VH - 14} fill="#E08A6E" fontFamily={F_MACHINE} fontSize={18} textAnchor="middle" opacity={ro}>{REASON[j]}</text>);
       }
     }
     // the cost of each failed trial travels onto a drug that passed (a stack of chips over each phase III vial)
@@ -371,8 +374,9 @@ export const Trials: React.FC = () => {
     });
   }
   // lane B: the candidate on the bench, a pink flash and a "caught" flag when the virtual cell predicts a failure
-  const benchVial = onBench && laneB > 0 ? <Vial x={470} y={740} cap={CAPS[kNow % CAPS.length]} liquid="rgba(120,200,215,0.85)" o={Math.min(1, uBench * 4) * (isCaught(kNow) ? 1 - snap((uBench - 0.55) / 0.4) : 1)} glow={isCaught(kNow) ? INKS[2] : undefined} /> : null;
+  const benchVial = onBench && laneB > 0 ? <Vial x={572} y={740} cap={CAPS[kNow % CAPS.length]} liquid="rgba(120,200,215,0.85)" o={Math.min(1, uBench * 4) * (isCaught(kNow) ? 1 - snap((uBench - 0.55) / 0.4) : 1)} glow={isCaught(kNow) ? INKS[2] : undefined} /> : null;
   const lineO = Math.max(ramp(t, w71(12.6), w71(13.2)), 0);
+  const shelfO = ramp(t, w71(16.5), w71(17.0)) * (1 - ramp(t, w71(21.7), w71(22.3)));
   const dosed = ramp(t, w71(25.4), w71(26.0));
   const A = ramp(t, w71(16.1), w71(16.7)), B = ramp(t, w71(29.0), w71(29.7));
   const cost = ramp(t, w71(39.9), w71(40.6)), fewer = ramp(t, w71(37.3), w71(38.0));
@@ -382,6 +386,7 @@ export const Trials: React.FC = () => {
       {/* the trial zones (one per lane) and the "first patient dosed" line */}
       {[0, 1].map((lane) => <rect key={lane} x={612} y={LANES[lane].top} width={760} height={258} rx={6} fill="#0c0c0c" stroke="#2c2c2c" strokeWidth={1.2} opacity={lane ? laneB : lineO} />)}
       <line x1={600} x2={600} y1={210} y2={lane2Bottom(laneB)} stroke={WHITE} strokeWidth={1.5 + 1.5 * dosed} opacity={lineO} />
+      {[0, 1].map((r) => <line key={r} x1={640} x2={1480} y1={694 + r * 104} y2={694 + r * 104} stroke="#5a4a40" strokeWidth={2} opacity={shelfO} />)}
       {els}{chips}{benchVial}
     </svg>
     <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 640, width: 440, height: 260}} />
@@ -391,7 +396,9 @@ export const Trials: React.FC = () => {
     <Txt x={1420} y={176} size={20} o={lineO} mono c={WHITE} w={400}>passes on to phase III</Txt>
     <Txt x={130} y={250} size={34} o={ramp(t, w71(11.8), w71(12.4))} c={EMBER} w={440}>Today</Txt>
     <Txt x={132} y={300} size={20} o={ramp(t, w71(11.8), w71(12.4))} mono c={MIST} w={430}>candidates go straight from the lab into patients</Txt>
-    <Txt x={132} y={372} size={20} o={ramp(t, w71(17.6), w71(18.3))} mono c="#E08A6E" w={440}>stopped: the drug did not do what was expected inside the body · shelved</Txt>
+    <Txt x={132} y={372} size={20} o={ramp(t, w71(17.6), w71(18.3))} mono c="#E08A6E" w={440}>stopped: the drug did not do what was expected inside the body</Txt>
+    <Txt x={132} y={640} size={34} o={shelfO} c="#E08A6E" w={440}>Shelved</Txt>
+    <Txt x={132} y={690} size={20} o={shelfO} mono c={MIST} w={440}>17 compounds, years of work each</Txt>
     <Txt x={1420} y={LANES[0].r1 + 30} size={40} o={A} c={WHITE} w={480}>7 of 24 pass</Txt>
     <Txt x={1422} y={LANES[0].r1 + 82} size={20} o={A} mono c={MIST} w={480}>fewer than 3 in 10 · measured</Txt>
     <Txt x={130} y={560} size={34} o={laneB} c="#9FE8FF" w={460}>With a virtual cell</Txt>
@@ -399,7 +406,7 @@ export const Trials: React.FC = () => {
     <Txt x={132} y={900} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
     <Txt x={1420} y={LANES[1].r1 + 22} size={40} o={B} c={INKS[5]} w={480}>11 of 24 pass</Txt>
     <Txt x={1422} y={LANES[1].r1 + 72} size={20} o={B} mono c={MIST} w={480}>about 45% · forecast</Txt>
-    <Txt x={1422} y={LANES[1].r1 + 100} size={20} o={ramp(t, w71(30.0), w71(30.8))} mono c={MIST} w={480}>half again as many medicines from the same trials</Txt>
+    <Txt x={1422} y={LANES[1].r1 + 100} size={20} o={ramp(t, w71(30.0), w71(30.8))} mono c={MIST} w={480}>1.5× as many medicines, same trials</Txt>
     <Txt x={640} y={LANES[0].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>17 failed trials</Txt>
     <Txt x={640} y={LANES[1].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>13 failed trials</Txt>
     <Txt x={640} y={982} size={30} o={cost} w={1200}>every approved drug carries the cost of the ones that failed</Txt>

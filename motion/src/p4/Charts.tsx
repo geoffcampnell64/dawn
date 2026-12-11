@@ -174,32 +174,34 @@ export const Capacity: React.FC = () => {
 };
 const interpCap = (x: number) => { for (let i = 1; i < CAP.length; i++) if (x <= CAP[i][0]) { const [a, va] = CAP[i - 1], [b, vb] = CAP[i]; return va + (vb - va) * (x - a) / (b - a); } return CAP[CAP.length - 1][1]; };
 
-// ---------------- 014b (L95) energy per kilogram: today's best cells, twice that by the mid-2030s (simulation) ----------------
+// ---------------- 013 (L95, Review 5 G4/N44 style) energy per kilogram, daylight: two battery cells of the same mass, filled to
+// what they hold (linear: the cell's full length is 650 Wh/kg), today's best and the simulation's mid-2030s ----------------
 export const WhKg: React.FC = () => {
-  const s = useT(), l = 560, r = W - 380, xp = (v: number) => l + (v / 650) * (r - l), y1 = 380, y2 = 600, bh = 110;
+  const s = useT(), l = 560, r = W - 420, xp = (v: number) => l + (v / 650) * (r - l), y1 = 360, y2 = 610, bh = 140;
   const a = snap((s - 124.67) / 0.8), b = snap((s - 125.63) / 1.1);
-  const t1 = fade(s, 128.33, 128.75), t2 = fade(s, 130.53, 131.17);
-  return <AbsoluteFill style={{background: '#000'}}><Svg>
-    <line x1={l} x2={l} y1={y1 - 40} y2={y2 + bh + 40} stroke={K.line} strokeWidth={1.5} />
-    {[0, 100, 200, 300, 400, 500, 600].map((v) => <g key={v} opacity={fade(s, 123.05, 123.55)}><line x1={xp(v)} x2={xp(v)} y1={y2 + bh + 40} y2={y2 + bh + 52} stroke={K.mist} />
-      <Tag x={xp(v)} y={y2 + bh + 84} t={String(v)} size={20} c={K.mist} anchor="middle" mono /></g>)}
+  const Cell: React.FC<{y: number; v: number; c: string; o: number}> = ({y, v, c, o}) => <g>
+    <rect x={l} y={y} width={r - l} height={bh} rx={18} fill={DAY.paper2} stroke={DAY.ink2} strokeWidth={3} />
+    <rect x={r} y={y + bh * 0.3} width={22} height={bh * 0.4} rx={5} fill={DAY.ink2} />
+    <rect x={l + 8} y={y + 8} width={Math.max(0, xp(v) - l - 8)} height={bh - 16} rx={12} fill={c} opacity={o} />
+  </g>;
+  return <AbsoluteFill style={{background: DAY.paper}}><Svg>
+    {[0, 100, 200, 300, 400, 500, 600].map((v) => <g key={v} opacity={fade(s, 123.05, 123.55)}><line x1={xp(v)} x2={xp(v)} y1={y2 + bh + 30} y2={y2 + bh + 42} stroke={DAY.mute} />
+      <Tag x={xp(v)} y={y2 + bh + 74} t={String(v)} size={20} c={DAY.mute} anchor="middle" mono /></g>)}
     <g opacity={fade(s, 124.53, 124.83)}>
-      <Tag x={l - 28} y={y1 + bh / 2 - 4} t="best cells today" size={32} anchor="end" />
-      <Tag x={l - 28} y={y1 + bh / 2 + 28} t="lithium-ion, in production" size={19} anchor="end" c={K.mist} mono />
-      <rect x={l} y={y1} width={(xp(300) - l) * a} height={bh} fill={STEEL} opacity={0.85} />
-      <Tag x={xp(300 * a) + 18} y={y1 + bh / 2 + 12} t="~300 Wh/kg" size={34} mono />
+      <Tag x={l - 28} y={y1 + bh / 2 - 4} t="best cells today" size={32} anchor="end" c={DAY.ink} />
+      <Tag x={l - 28} y={y1 + bh / 2 + 28} t="lithium-ion, in production" size={19} anchor="end" c={DAY.mute} mono />
+      <Cell y={y1} v={300 * a} c={DAY.slate} o={1} />
+      <Tag x={xp(300 * a) + 18} y={y1 + bh / 2 + 12} t="~300 Wh/kg" size={34} mono c={DAY.ink} />
     </g>
     <g opacity={fade(s, 125.49, 125.83)}>
-      <Tag x={l - 28} y={y2 + bh / 2 - 4} t="mid-2030s" size={32} anchor="end" />
-      <Tag x={l - 28} y={y2 + bh / 2 + 28} t="simulation" size={19} anchor="end" c={K.mist} mono />
-      <rect x={l} y={y2} width={(xp(600) - l) * b} height={bh} fill={STEEL} fillOpacity={0.35} stroke={STEEL} strokeWidth={2.5} />
-      <Tag x={xp(600 * b) + 18} y={y2 + bh / 2 + 12} t="~600 Wh/kg  × 2" size={34} mono />
+      <Tag x={l - 28} y={y2 + bh / 2 - 4} t="mid-2030s" size={32} anchor="end" c={DAY.ink} />
+      <Tag x={l - 28} y={y2 + bh / 2 + 28} t="simulation" size={19} anchor="end" c={DAY.mute} mono />
+      <Cell y={y2} v={600 * b} c={DAY.slate} o={0.55} />
+      <Tag x={Math.min(xp(600 * b), r - 30) - 18} y={y2 + bh / 2 + 12} t={b > 0.6 ? '~600 Wh/kg  × 2' : ''} size={34} mono c="#FFFFFF" anchor="end" />
     </g>
-    <g><Tag x={xp(600) - 10} y={y2 - 64} t="enough for electric long-haul trucks" size={26} anchor="end" c={t1 > 0.5 ? K.white : 'transparent'} />
-      <Tag x={xp(600) - 10} y={y2 - 28} t="and robots that work a full shift" size={26} anchor="end" c={t2 > 0.5 ? K.white : 'transparent'} /></g>
   </Svg>
-    <Title t="Energy stored per kilogram" sub="battery cells, watt-hours per kilogram · linear axis" />
-    <Svg><Src t="Best lithium-ion cells in mass production ≈ 250–300 Wh/kg (maker specifications) · sodium-ion ≈ 175 Wh/kg (CATL Naxtra, 2025) · ×2 is the simulation" /></Svg>
+    <DayTitle t="Energy stored per kilogram" sub="battery cells of the same weight · watt-hours per kilogram · linear" />
+    <Svg><Tag x={110} y={H - 40} t="Best lithium-ion cells in mass production ≈ 250–300 Wh/kg (maker specifications) · sodium-ion ≈ 175 Wh/kg (CATL Naxtra, 2025) · ×2 is the simulation" size={18} c={DAY.mute} mono /></Svg>
   </AbsoluteFill>;
 };
 
@@ -224,9 +226,9 @@ const Globe: React.FC<{x: number; y: number; r: number; rot: number; n: number; 
     ctx.beginPath(); ctx.arc(S / 2, S / 2, r, 0, 7); ctx.fillStyle = g; ctx.fill();
     // the wraps: whole ones, then the one being wound (front half only: it is a ball of line)
     const whole = Math.floor(n);
-    ctx.strokeStyle = c; ctx.lineWidth = r > 200 ? 0.9 : 0.7; ctx.globalAlpha = Math.max(0.05, Math.min(0.5, 14 / Math.sqrt(whole + 1)));
+    ctx.strokeStyle = c; ctx.lineWidth = 0.8; ctx.globalAlpha = Math.max(0.028, Math.min(0.5, 10 / (whole + 1) ** 0.6));
     ctx.beginPath(); for (let i = 0; i < whole; i++) path(RINGS[i] as never); ctx.stroke();
-    if (head !== undefined && whole < WRAPS) {
+    if (head !== undefined && n > 0 && whole < WRAPS) {
       const ring = RINGS[whole], m = Math.max(2, Math.floor(ring.coordinates.length * (n - whole)));
       ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.beginPath(); path({type: 'LineString', coordinates: ring.coordinates.slice(0, m)} as never); ctx.stroke();
     }
@@ -257,7 +259,7 @@ export const Grid80: React.FC = () => {
         <Tag x={580} y={y + r + 98} t="all the power lines that exist now" size={30} anchor="middle" c={DAY.slate} />
         <Tag x={(580 + bx) / 2} y={y + 22} t="=" size={72} anchor="middle" c={DAY.ink} />
       </g>
-      <Tag x={110} y={H - 40} t="IEA, Electricity Grids and Secure Energy Transitions (2023): about 80 million km added or refurbished by 2040 to meet national pledges, equal to the existing global grid · one turn = Earth's circumference" size={18} c={DAY.mute} mono />
+      <Tag x={110} y={H - 40} t="IEA, Electricity Grids and Secure Energy Transitions (2023): ~80 million km added or refurbished by 2040, equal to the existing grid · one turn = 40,075 km" size={18} c={DAY.mute} mono />
     </Svg>
     <DayTitle t="Power lines" sub="lengths to scale: each turn is once round the Earth" />
   </AbsoluteFill>;

@@ -18,7 +18,7 @@ import {Head, Lab, MIST, PAPER, Source, fade, hash, smooth, snap, u01, useCanvas
 import burden from './data/malaria2024.json';
 
 const DEATHS = (burden as {deaths: Record<string, number>}).deaths;
-const COOL = '#3FA7C9', COOL_GLOW = '#8FE3FF', GOLD = '#E8A64A', CLEARED = '#16242c';
+const COOL = '#3FA7C9', COOL_GLOW = '#8FE3FF', GOLD = '#E8A64A', CLEARED = '#2F5D73';
 // deaths a year -> heat class (4 steps; Nigeria and DR Congo are the only two in the top step)
 const STEPS: [number, string, string][] = [[1, '#5a3522', '1'], [1000, '#93421f', '1,000'], [10000, '#cf5426', '10,000'], [50000, '#f2903a', '50,000+']];
 const heat = (d: number) => { let c = STEPS[0][1]; for (const [v, col] of STEPS) if (d >= v) c = col; return c; };
@@ -93,9 +93,10 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
   const ep = Math.floor(t * 3), te = t * 3 - ep;
 
   const canvas = useCanvas((ctx) => {
+    ctx.fillStyle = '#0F1D29'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);                  // G7 (Review 5): a blue ocean and mid-grey land, never black on black
     ctx.setTransform(k, 0, 0, k, tx, ty);
     const px = 1 / k;
-    ctx.fillStyle = '#14110e'; ctx.fill(G.land); ctx.strokeStyle = '#3a322b'; ctx.lineWidth = 0.8 * px; ctx.stroke(G.land);
+    ctx.fillStyle = '#57524C'; ctx.fill(G.land); ctx.strokeStyle = '#7A736C'; ctx.lineWidth = 0.8 * px; ctx.stroke(G.land);
     // today's burden (measured), heaviest countries first
     G.burdened.forEach((c) => {
       const o = smooth(u01(build * G.burdened.length - c.i, 0, 3));
@@ -192,7 +193,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({at, part}) =>
       <div style={{fontSize: 64, color: COOL_GLOW, fontVariantNumeric: 'tabular-nums'}}>{cleared} <span style={{fontSize: 34, color: MIST}}>/ {G.regions.length}</span></div>
     </div>
     {/* honesty stamp */}
-    <div style={{position: 'absolute', right: 110, bottom: 96, padding: '8px 14px', border: `2px dashed ${COOL_GLOW}`, fontFamily: F_MACHINE, fontSize: 22, color: COOL_GLOW, opacity: simOn, background: 'rgba(0,0,0,0.55)'}}>
+    <div style={{position: 'absolute', right: 110, bottom: 96, padding: '8px 14px', border: `2px solid ${COOL_GLOW}`, fontFamily: F_MACHINE, fontSize: 22, color: COOL_GLOW, opacity: simOn, background: 'rgba(0,0,0,0.55)'}}>
       SIMULATION · illustrative order, not a forecast</div>
     <Source t={part === 'a'
       ? 'Deaths: WHO Global Health Observatory via Our World in Data (2024 est.) · push-back simulated, illustrative'

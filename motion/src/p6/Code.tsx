@@ -115,7 +115,7 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(SAI0) - 10} y={LIMB - 66} t="the particles fall out within a year or two" size={20} mono c="#E6DDD0" right o={fade(s, C.fall - 0.3, C.fall + 0.2) * (1 - fade(s, C.thats - 0.3, C.thats + 0.2))} shadow />
     <Lab x={xp(T_STOP) - 14} y={yp(tAt(GHOST, 2040.2)) - 36} t="if they ended suddenly" size={20} mono c={WHITE} right o={ghostO * fade(s, C.sudden - 0.3, C.sudden + 0.3)} shadow />
     <Lab x={xp(2025.5)} y={EY0 - 40} t="net CO₂ emissions, falling" size={20} mono c="#E6DDD0" o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
-    <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast) · photo: stratospheric aerosol over Earth's limb after Pinatubo, NASA STS-47, 1992" o={fade(s, at, at + 0.5)} />
+    <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast)" o={fade(s, at, at + 0.5)} />
   </AbsoluteFill>;
 };
 

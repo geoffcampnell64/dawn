@@ -297,6 +297,6 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 90} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />
     <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · late 1980s" size={34} right o={fade(s, C.late, C.eighties)} shadow />
     <Lab x={mx(xEnd) - 18} y={my(400) - 20} t="far harder" size={28} right o={fade(s, C.far, C.harder)} shadow />
-    <Caption t={`Photo: NOAA GML, Mauna Loa Observatory air-sampling tower, 2022 (public domain) · CO2: NOAA GML monthly means Mar 1958-Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical good run; not a forecast) joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x - 0.25)}`} o={fade(s, at, at + 0.4)} />
+    <Caption t={`CO2: NOAA GML monthly means Mar 1958-Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical good run; not a forecast) joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x - 0.25)}`} o={fade(s, at, at + 0.4)} />
   </AbsoluteFill>;
 };

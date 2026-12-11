@@ -361,15 +361,15 @@ const Mesh: React.FC<{s: number}> = ({s}) => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
     ctx.globalAlpha = on;
     // the die: oxide cladding over silicon, a faint process texture
-    ctx.fillStyle = '#161C22'; ctx.fillRect(70, MY0 - 190, W - 140, (N - 1) * PITCH + 380);
-    ctx.strokeStyle = 'rgba(175,183,194,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(70, MY0 - 190, W - 140, (N - 1) * PITCH + 380);
+    ctx.fillStyle = '#161C22'; ctx.fillRect(70, MY0 - 140, W - 140, (N - 1) * PITCH + 280);
+    ctx.strokeStyle = 'rgba(175,183,194,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(70, MY0 - 140, W - 140, (N - 1) * PITCH + 280);
     // metal first (it sits above the waveguides): heaters and their routing to the bond pads, 45-degree jogs only
     for (const e of ELS) if (e.k === 'ps') {
-      const y = wy(e.i, e.x), up = e.i < N / 2, padY = up ? MY0 - 150 : MY0 + (N - 1) * PITCH + 150;
-      ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.beginPath();
+      const y = wy(e.i, e.x), up = e.i < N / 2, padY = up ? MY0 - 110 : MY0 + (N - 1) * PITCH + 110;
+      ctx.strokeStyle = GOLD_D; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.75 * on; ctx.beginPath();
       ctx.moveTo(e.x - HW + 3, y); ctx.lineTo(e.x - HW + 3, padY + (up ? 16 : -16)); ctx.lineTo(e.x - HW - 9, padY); ctx.moveTo(e.x + HW - 3, y); ctx.lineTo(e.x + HW - 3, padY + (up ? 16 : -16)); ctx.lineTo(e.x + HW + 9, padY); ctx.stroke();
-      ctx.fillStyle = GOLD; ctx.fillRect(e.x - HW, y - 4, 2 * HW, 8);
-      ctx.fillStyle = GOLD_D; ctx.fillRect(e.x - HW - 18, padY - 8, 16, 16); ctx.fillRect(e.x + HW + 2, padY - 8, 16, 16);
+      ctx.globalAlpha = on; ctx.fillStyle = GOLD; ctx.fillRect(e.x - HW, y - 3.5, 2 * HW, 7);
+      ctx.fillStyle = GOLD_D; ctx.fillRect(e.x - HW - 15, padY - 6, 12, 12); ctx.fillRect(e.x + HW + 3, padY - 6, 12, 12);
     }
     // waveguides (smooth curves only), grating couplers, rings, detectors
     ctx.strokeStyle = WG; ctx.lineWidth = 2.2;
@@ -409,15 +409,15 @@ const Mesh: React.FC<{s: number}> = ({s}) => {
     ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
   }, [f]); // eslint-disable-line
   const lab = (t0: number) => fade(s, t0, t0 + 0.4);
-  const yB = MY0 + (N - 1) * PITCH + 236;
+  const yB = MY0 + (N - 1) * PITCH + 186;
   return <>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
-      <g opacity={on}><Tag x={X_IN - 80} y={MY0 - 214} t="numbers in, as light" size={22} c={K.mist} mono />
-        <Tag x={X_OUT + 190} y={MY0 - 214} t="results out" size={22} c={K.mist} mono anchor="end" /></g>
+      <g opacity={on}><Tag x={X_IN - 80} y={MY0 - 158} t="numbers in, as light" size={22} c={K.mist} mono />
+        <Tag x={X_OUT + 190} y={MY0 - 158} t="results out" size={22} c={K.mist} mono anchor="end" /></g>
       <g opacity={lab(CUE.processors)}>
         <Tag x={X_IN - 80} y={yB} t="grating couplers" size={20} c={K.white} mono />
-        <Tag x={X_MESH + 20} y={yB} t="interferometers · gold: heaters that set each one" size={20} c={K.white} mono />
+        <Tag x={X_MESH + 260} y={yB} t="interferometers · gold: heaters that set each one" size={20} c={K.white} mono />
         <Tag x={X_OUT + 190} y={yB} t="rings · detectors" size={20} c={K.white} mono anchor="end" />
       </g>
       <g opacity={lab(CUE.arithmetic)}><Tag x={W / 2} y={yB + 56} t="where two beams meet they interfere: a multiply and an add, done by the light itself" size={26} anchor="middle" /></g>
@@ -441,7 +441,7 @@ export const Chip: React.FC = () => {
   const src = s < CUE.and ? 'AI-assisted chip placement: Mirhoseini et al., Nature 2021 (method debated) · drawing illustrative'
     : s < CUE.light - 0.1 ? 'High-bandwidth memory: 12 memory chips on a logic chip, joined by through-silicon vias; JEDEC HBM3 stack ≤ 720 µm · cooling between layers: prototypes · drawn, not a micrograph'
     : s < CUE.by - 0.15 ? 'Co-packaged optics: laser light in glass fibre between chips (e.g. Nvidia, Broadcom 2025) · light drawn visible; real links use infrared · drawing illustrative'
-    : 'Photonic processor running AI models: Ahmed et al. (Lightmatter), Nature 2025 · layout after published silicon-photonics meshes (Clements et al. 2016) · brightness from the real 2x2 interference maths · not to scale';
+    : 'Photonic AI processor: Ahmed et al., Nature 2025 · layout after silicon-photonics meshes (Clements et al. 2016) · brightness: real 2x2 interference · not to scale';
   return <AbsoluteFill style={{background: '#000'}}>
     {pA > 0 && <AbsoluteFill style={{opacity: pA}}><Floorplan s={s} /></AbsoluteFill>}
     {pB > 0 && <AbsoluteFill style={{opacity: pB, transform: `scale(${push})`, transformOrigin: '45% 70%'}}><Stack s={s} /></AbsoluteFill>}

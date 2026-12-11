@@ -195,9 +195,9 @@ export const Route: React.FC = () => {
 // (illustrative routes, not plans). Pulses always run. ----------------
 type Link = [string, [number, number], [number, number]];
 const REAL: Link[] = [
-  ['North Sea Link', [6.65, 59.53], [-1.51, 55.13]], ['NordLink', [6.72, 58.67], [9.37, 53.92]], ['Viking Link', [-0.17, 52.93], [9.15, 55.5]],
-  ['NorNed', [6.83, 58.27], [6.87, 53.43]], ['BritNed', [0.71, 51.44], [4.03, 51.95]], ['', [0.98, 51.1], [1.85, 50.9]], ['', [14.85, 56.15], [17.03, 54.47]],
-  ['', [24.65, 60.2], [24.6, 59.4]], ['SAPEI', [8.3, 40.85], [12.9, 41.45]], ['', [18.17, 40.17], [21.0, 39.2]],
+  ['', [6.65, 59.53], [-1.51, 55.13]], ['', [6.72, 58.67], [9.37, 53.92]], ['', [-0.17, 52.93], [9.15, 55.5]],
+  ['', [6.83, 58.27], [6.87, 53.43]], ['', [0.71, 51.44], [4.03, 51.95]], ['', [0.98, 51.1], [1.85, 50.9]], ['', [14.85, 56.15], [17.03, 54.47]],
+  ['', [24.65, 60.2], [24.6, 59.4]], ['', [8.3, 40.85], [12.9, 41.45]], ['', [18.17, 40.17], [21.0, 39.2]],
   ['Changji–Guquan, 1,100 kV, 3,300 km', [87.3, 44.0], [118.75, 30.95]], ['', [104.4, 28.6], [121.45, 30.9]], ['', [101.8, 27.9], [120.6, 31.3]],
   ['', [93.5, 42.8], [113.6, 34.7]], ['', [98.5, 39.7], [112.9, 27.8]], ['', [116.1, 43.9], [119.9, 32.5]], ['', [100.6, 36.3], [114.0, 33.0]],
   ['', [102.9, 27.2], [120.7, 31.6]], ['', [109.6, 37.8], [118.0, 30.5]],
@@ -238,7 +238,7 @@ export const Supergrid: React.FC = () => {
       <line x1={W - 580} x2={W - 530} y1={224} y2={224} stroke={DAY.ink} strokeWidth={3.2} /><Tag x={W - 515} y={231} t="DC links in service today" size={22} c={DAY.ink} mono />
       <g opacity={fade(s, C.join, C.join + 0.5)}><line x1={W - 580} x2={W - 530} y1={260} y2={260} stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" />
         <Tag x={W - 515} y={267} t="continental supergrids · simulation" size={22} c={DAY.coolD} mono /></g></g>
-    <Tag x={110} y={H - 40} t="Map: Natural Earth · in service: European interconnectors (ENTSO-E), China's ultra-high-voltage DC lines (State Grid), India's ±800 kV links · endpoints approximate · dashed: illustrative" size={18} c={DAY.mute} mono />
+    <Tag x={110} y={H - 40} t="Map: Natural Earth · in service: European interconnectors, China's and India's ultra-high-voltage DC lines · endpoints approximate · dashed: illustrative" size={18} c={DAY.mute} mono />
   </Svg>
     <DayTitle t="Continental supergrids" sub="Europe and Asia" />
   </AbsoluteFill>;

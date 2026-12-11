@@ -205,3 +205,23 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Shredded circuit boards at a recycling plant (Part Five L115): Pixabay video 140076 by ke_nny | Pixabay Content License | https://pixabay.com/videos/id-140076/
 - Part Five photos formerly captioned on screen: Almería greenhouses from the ISS (ISS008, NASA, public domain); Almería, Landsat 9, 24 May 2022 (NASA Earth Observatory, Lauren Dauphin, public domain); the Moon's south pole, LRO mosaic (NASA/GSFC/Arizona State University, PIA13523, public domain); Artemis II launch and flight day 6 (NASA, public domain); RASSOR (NASA, public domain); NASA Goddard Laser Ranging Facility (NASA, public domain); the debris servicer is drawn, after Astroscale's ADRAS-J2 plan
 - Part Five generated illustrations (named here, never on screen): modular chemical units, lunar mass driver, orbital tug at a depot (Seedream 5.5, grounded in real photos and NASA/ULA concept art)
+
+## Part Four, Review 5 (11 Dec, N43-N54, G2: footage and photo credits moved off screen)
+- Volvo FH Electric on the A16, Rotterdam (L95 "electric long-haul trucks") · photo Frans Berkelaar, Flickr, CC BY 2.0 · https://www.flickr.com/photos/28169156@N03/53778218565
+- Robonaut 2 at work in the ISS US Laboratory (L95 "robots that work a full shift") · NASA, iss030e148260, public domain
+- Helicopter long-line work on the Trinity-to-Carr 230 kV line (L97 "Robots string the lines") · photo Western Area Power Administration, Flickr, CC BY 2.0 · https://www.flickr.com/photos/86561000@N05/18194045612
+- Electronics board, macro (L97 "solid-state ... power electronics") · Pixabay video 47217 by nanoslavic | Pixabay Content License | https://pixabay.com/videos/id-47217/
+- Terabase Energy autonomous solar installation rover (L95) · photo Terabase Energy, via US DOE Solar Energy Technologies Office (editorial use)
+- Lithium evaporation ponds, Salar de Atacama (L101) · NASA/JPL ASTER, PIA23420, public domain
+- Maps and data on screen (kept as data sources): NASA Blue Marble and Black Marble; Natural Earth (via world-atlas); WRI Global Power Plant Database v1.3 (CC BY 4.0); Global Solar Atlas 2.0, World Bank / ESMAP / Solargis (CC BY 4.0); IEA; Ember
+
+## Part Six v06 (Review 5, 11 Dec): credits moved off screen (G2) and new pictures
+- Mount Pinatubo eruption column, 12 June 1991: photo by Dave Harlow, U.S. Geological Survey (public domain), via Wikimedia Commons (File:Pinatubo91eruption_plume.jpg) · P6-014
+- Stratospheric aerosol after Pinatubo: NASA SAGE II 1020 nm optical depth, NASA Earth Observatory image 1510 (public domain), redrawn on the film's map · P6-015
+- Pinatubo's aerosol layers over Earth's limb, Space Shuttle STS-047, Sept 1992 (NASA, public domain) · P6-016
+- Earth's limb at sunset, Space Shuttle STS-52, sts052-15-007 (NASA, public domain) · P6-013b
+- Mauna Loa Observatory air-sampling tower, NOAA GML, 2022 (public domain) · P6-024
+- Surface currents: NASA Scientific Visualization Studio, Perpetual Ocean 2 (ECCO) · P6-008
+- Columnar basalt and river, Iceland (Pixabay 62022); rain on volcanic stone (Pixabay 121043); tractor at golden hour (Pixabay 10176); fishing boat (Pixabay 182082); outdoor work in the midday sun (Pixabay 243809); forestry machines (Pixabay 141268); crushed stone texture (Pixabay 119924) · Pixabay Content License
+- Contrails: Boeing 787 air-to-air, supplied footage (F22), source TBC · P6-013
+- Coral nursery P6-011: generated image modelled on Coral Restoration Foundation / NOAA Mission: Iconic Reefs nurseries (to be replaced under G6)

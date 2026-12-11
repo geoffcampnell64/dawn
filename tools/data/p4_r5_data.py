@@ -3,7 +3,7 @@
   motion/src/p4/europe_dots_v2.json [lon, lat, light] dots on land for ALL of Europe (-25..45 E, 34..71.5 N), light from NASA night lights
   motion/public/p4/sun_world.png    whole-world plate carree (1800x900): Global Solar Atlas GHI (p4/ghi.png, re-projected from its own
                                     graticule) on land; land the atlas does not cover (beyond ~60N / ~55S) in the atlas's lowest colour
-  motion/public/p4/lights_world.png whole-world plate carree (1800x900) night lights (public/earth/earth-night.jpg, NASA), land only
+  motion/public/p4/sea_world.png    a light sea layer (alpha = water) for the daylight Blue Marble
 Usage: python3 -I tools/data/p4_r5_data.py ROOT GPPD_CSV"""
 import csv, json, sys
 from pathlib import Path
@@ -94,9 +94,9 @@ m = Image.fromarray((land * 255).astype(np.uint8)); bl = lambda im: np.asarray(i
 rgbm = np.stack([bl(Image.fromarray((out[..., c] * land).astype(np.uint8))) for c in range(3)], -1); den = bl(m)[..., None]
 fill = land & ~has; out[fill, :3] = np.clip(rgbm[fill] / np.maximum(den[fill], 1) * 255, 0, 255).astype(np.uint8)
 Image.fromarray(out, 'RGBA').save(PUB / 'p4/sun_world.png')
-nl = np.asarray(Image.open(PUB / 'earth/earth-night.jpg').convert('RGB').resize((OW, OH), Image.LANCZOS))
-lo = np.zeros((OH, OW, 4), np.uint8); lo[..., :3] = nl; lo[..., 3] = 255
-Image.fromarray(lo, 'RGBA').save(PUB / 'p4/lights_world.png')
+# (lights: the shot uses public/p4/blackmarble.jpg directly)
+
+
 print('rasters ok', int(has.sum()), int((land & ~has).sum()))
 
 # 4. a light sea layer (DAY.sea, alpha = the water mask): laid over NASA Blue Marble so the oceans read bright, not navy
