@@ -43,13 +43,13 @@ const lam = (t: number) => smooth(u01(t, L_IN0, L_IN1)) * (1 - smooth(u01(t, L_O
 // the Minds-only marks (links, relays, people, labels) clear quickly as the lineage forms and return once the minds are home
 const mOnly = (t: number) => (t < 40 ? 1 - smooth(u01(t, L_IN0, L_IN0 + 0.3)) : smooth(u01(t, L_OUT1 - 0.35, L_OUT1)));
 // lineage camera: framed on generations 1-2, then pulled back to the whole axis as "Each generation arrives faster"
-const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)); return {s: 1.35 + (1 - 1.35) * u, cx: 600 + (960 - 600) * u, cy: 563 + (540 - 563) * u}; };
+const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)); return {s: 1.6 + (1 - 1.6) * u, cx: 580 + (960 - 580) * u, cy: 400 + (540 - 400) * u}; };
 const V = (t: number, x: number, y: number) => { const c = lcam(t); return {x: (x - c.cx) * c.s + W / 2, y: (y - c.cy) * c.s + H / 2, s: c.s}; };
 const MON = [0, 5, 8.5, 11, 12.8, 14.1, 15.05, 15.75, 16.25, 16.7];               // months from Jan 2027 (gaps 5 -> ½)
-const AX0 = 210, AX1 = 1650, AY = 860, IY = 380, PXM = (AX1 - AX0) / 18;
+const AX0 = 210, AX1 = 1650, AY = 884, IY = 380, YB = 540, PXM = (AX1 - AX0) / 18;   // YB: where output bars hang from
 const gx = (i: number) => AX0 + MON[i] * PXM;
 const RL = Array.from({length: NG}, (_, i) => 66 - 2.2 * i);                      // lineage mind size (drawMind R)
-const OUT = Array.from({length: NG}, (_, i) => 36 * Math.pow(1.28, i)), REV = 13; // output grows; review stays the same
+const OUT = Array.from({length: NG}, (_, i) => 34 * Math.pow(1.28, i)), REV = 13; // output grows; review stays the same
 const DR = [7, 14, 21, 29, 38, 48, 59, 71, 84, 98];                               // goal offset below the intent line (px)
 const C_PEOPLE = 21.87, C_SAMPLE = 22.63, C_PRODUCES = 23.39, C_GOALS = 25.07, C_DRIFTED = 25.51, C_INTENDED = 26.59,
   C_MAKERS = 26.99, C_DRIFT = 28.43, C_EVERY = 29.63, C_LEARNS = 31.87, C_EACH = 32.91, C_FASTER = 34.32, C_TEAM = 35.23,
@@ -211,7 +211,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   const born = BORN.map((b, i) => (i < 2 ? 1 : snap(u01(t, b, b + 0.35))));
   const last = born.reduce((k, b, i) => (b > 0 ? i : k), 0);
   const grow = (i: number) => (i < 2 ? smooth(u01(t, L_IN0 + 0.3, L_IN1 + 0.2)) : snap(u01(t, BORN[i] + 0.05, BORN[i] + 0.5)));
-  const ax = smooth(u01(t, L_IN0 + 0.2, L_IN1));
+  const ax = smooth(u01(t, L_IN0 + 0.2, L_IN1)), axT = smooth(u01(t, 32.91, 34.0));
   const fadeAt = (a: number, b: number) => smooth(u01(t, a, a + 0.35)) * (1 - smooth(u01(t, b, b + 0.4)));
   const outside = 1 - 0.85 * smooth(u01(t, C_VISIBLE, C_OUTSIDE + 0.2));                   // drift hidden from outside
   const goalVis = smooth(u01(t, C_GOALS, C_GOALS + 0.3)) * outside * (1 - smooth(u01(t, C_EXACTLY + 0.6, C_EXACTLY + 1.2)));
@@ -226,7 +226,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   return <><Caption o={ax * L} t="Illustrative, not simulation output: one mind = one model generation; spacing, sizes and drift are drawn to show the argument" />
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}><g transform={`translate(${W / 2 - lc.cx * lc.s} ${H / 2 - lc.cy * lc.s}) scale(${lc.s})`}>
     {/* time axis (linear), the whole lineage on Jan 2027 - Jul 2028 */}
-    <g opacity={ax}>
+    <g opacity={axT}>
       <line x1={AX0} x2={AX1} y1={AY} y2={AY} stroke={MIST} strokeWidth={1} />
       {ticks.map(([m, s]) => <g key={m}><line x1={AX0 + m * PXM} x2={AX0 + m * PXM} y1={AY} y2={AY + 10} stroke={MIST} />{mono(AX0 + m * PXM, AY + 36, s, MIST, 1, 22, 'middle')}</g>)}
     </g>
@@ -244,20 +244,21 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {mono(AX1 - 20, 196, 'what counts as good?', HOT, fadeAt(C_GOOD, L_OUT0), 26, 'end')}
     {/* bars: what each generation produces (cool, growing) and what people review (warm, the same each time) */}
     {MON.map((_, i) => born[i] > 0 && <g key={i} opacity={born[i]}>
-      <line x1={gx(i)} x2={gx(i)} y1={mpos(i).y + 40} y2={AY - OUT[i] * grow(i) - 6} stroke={STEEL} strokeWidth={1} opacity={0.22} />
-      <rect x={gx(i) - 11} y={AY - OUT[i] * grow(i)} width={22} height={OUT[i] * grow(i)} fill={COOL} opacity={0.85} />
-      <rect x={gx(i) - 11} y={AY - REV} width={22} height={REV} fill={HOT} opacity={i < 2 ? smooth(u01(t, C_SAMPLE, C_SAMPLE + 0.3)) : 1} />
+      <line x1={gx(i)} x2={gx(i)} y1={mpos(i).y + 44} y2={YB - 4} stroke={STEEL} strokeWidth={1} opacity={0.35} />
+      <line x1={gx(i)} x2={gx(i)} y1={YB + OUT[i] + 4} y2={AY} stroke={STEEL} strokeWidth={1} opacity={0.18 * axT} />
+      <rect x={gx(i) - 11} y={YB} width={22} height={OUT[i] * grow(i)} fill={COOL} opacity={0.85} />
+      <rect x={gx(i) - 11} y={YB} width={22} height={REV * Math.min(1, grow(i) * 3)} fill={HOT} opacity={i < 2 ? smooth(u01(t, C_SAMPLE, C_SAMPLE + 0.3)) : 1} />
     </g>)}
-    {mono(gx(0) + 22, AY - OUT[0] - 14, 'what it produces', COOL_G, fadeAt(C_PRODUCES, C_EACH), 24)}
+    {mono(gx(0) + 22, YB + OUT[0] - 2, 'what it produces', COOL_G, fadeAt(C_PRODUCES, C_EACH), 24)}
     {/* people: a few ember squares reviewing a small sample (the warm slice); later they fall behind, still on an old generation */}
     <g opacity={smooth(u01(t, C_PEOPLE, C_PEOPLE + 0.3))}>
-      {[0, 1, 2, 3, 4, 5].map((p) => { const x = kcx - 70 + (p % 3) * 15, y = AY - 27 + Math.floor(p / 3) * 15, k = snap(u01(t, C_SAMPLE + p * 0.08, C_SAMPLE + p * 0.08 + 0.3));
+      {[0, 1, 2, 3, 4, 5].map((p) => { const x = kcx - 70 + (p % 3) * 15, y = YB - 6 + Math.floor(p / 3) * 15, k = snap(u01(t, C_SAMPLE + p * 0.08, C_SAMPLE + p * 0.08 + 0.3));
         return <g key={p}><rect x={x} y={y} width={10} height={10} fill={HOT} />
-          {p === 2 && <line x1={x + 10} y1={y + 5} x2={x + 10 + (kcx - 12 - x - 10) * k} y2={y + 5 + (AY - REV / 2 - y - 5) * k} stroke={HOT} strokeWidth={1.2} />}</g>; })}
+          {p === 2 && <line x1={x + 10} y1={y + 5} x2={x + 10 + (kcx - 12 - x - 10) * k} y2={y + 5 + (YB + REV / 2 - y - 5) * k} stroke={HOT} strokeWidth={1.2} />}</g>; })}
     </g>
-    {mono(gx(0) + 22, AY - 4, 'people review a small sample', HOT, fadeAt(C_SAMPLE, C_EACH), 24)}
-    <g opacity={fadeAt(C_CHECK, C_VISIBLE)}><line x1={kcx - 55} x2={kcx - 55} y1={622} y2={AY - 34} stroke={HOT} strokeWidth={1} opacity={0.7} />
-      {mono(kcx - 70, 610, 'people: still checking generation ' + (kc + 1), HOT, 1, 24)}</g>
+    {mono(gx(0) + 22, YB + 12, 'people review a small sample', HOT, fadeAt(C_SAMPLE, C_EACH), 24)}
+    <g opacity={fadeAt(C_CHECK, C_VISIBLE)}><line x1={kcx - 55} x2={kcx - 55} y1={YB + 26} y2={YB + 182} stroke={HOT} strokeWidth={1} opacity={0.7} />
+      {mono(kcx - 70, YB + 210, 'people: still checking generation ' + (kc + 1), HOT, 1, 24)}</g>
     {/* the goal line (DRIFT ink): through each mind; it slips a little further below the intent at each hand-down */}
     <g opacity={goalVis}>
       <polyline points={[`${gx(0) - 95},${IY + drOff(0, t)}`, ...MON.slice(0, last + 1).map((_, i) => `${gx(i)},${IY + drOff(i, t)}`)].join(' ')} fill="none" stroke={DRIFT} strokeWidth={2.2} opacity={0.95} />
@@ -278,9 +279,9 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
       <line x1={gx(i)} x2={gx(i)} y1={AY + 56} y2={AY + 68} stroke={WHITE} opacity={0.6} /><line x1={gx(i + 1)} x2={gx(i + 1)} y1={AY + 56} y2={AY + 68} stroke={WHITE} opacity={0.6} />
       {mono(i === 8 ? gx(i + 1) + 12 : (gx(i) + gx(i + 1)) / 2, i === 8 ? AY + 70 : AY + 92, s, WHITE, 1, 22, i === 8 ? 'start' : 'middle')}</g>; })}
     {/* the newest generation: direct labels */}
-    {mono(gx(NG - 1) + 34, AY - OUT[NG - 1] + 20, 'what it produces', COOL_G, fadeAt(BORN[NG - 1] + 0.2, L_OUT0), 24)}
-    {mono(gx(NG - 1) + 34, AY - 46, 'what people review:', HOT, fadeAt(C_CHECK, L_OUT0), 24)}
-    {mono(gx(NG - 1) + 34, AY - 18, 'the same each time', HOT, fadeAt(C_CHECK, L_OUT0), 24)}
+    {mono(gx(NG - 1) + 34, YB + OUT[NG - 1] - 4, 'what it produces', COOL_G, fadeAt(BORN[NG - 1] + 0.2, L_OUT0), 24)}
+    {mono(gx(NG - 1) + 34, YB + 14, 'what people review:', HOT, fadeAt(C_CHECK, L_OUT0), 24)}
+    {mono(gx(NG - 1) + 34, YB + 42, 'the same each time', HOT, fadeAt(C_CHECK, L_OUT0), 24)}
     {/* "a system like that": ring the newest; "misaligned": the gap between its goal and the intent */}
     <circle cx={nb.x} cy={nb.y} r={nb.R * 0.95} fill="none" stroke={WHITE} strokeWidth={1} opacity={0.6 * fadeAt(C_SYSTEM, C_VISIBLE)} />
     <g opacity={fadeAt(C_MIS, C_VISIBLE)}>

@@ -56,9 +56,9 @@ const pickNamed = () => {
     .sort((a, b) => hash(a, 11) - hash(b, 11));
   for (const i of cand) {
     const [x, y] = toScreen(c, L[i][0], L[i][1]);
-    const b: [number, number, number, number] = [x - 30, y - 30, x + 30 + L[i][2].length * 10, y + 22];
+    const b: [number, number, number, number] = [x - 40, y - 34, x + 40 + Math.max(L[i][2].length * 11, 150), y + 34];
     if (boxes.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) continue;
-    boxes.push(b); out.push(i); if (out.length >= 22) break;
+    boxes.push(b); out.push(i); if (out.length >= 16) break;
   }
   return out;
 };
@@ -70,6 +70,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
     build: cue('L141', 'build'), record: cue('L141', 'record'), stories: cue('L141', 'stories', 1, true), elders: cue('L141', 'elders'), while: cue('L141', 'while'),
     alive: cue('L141', 'alive'), still: cue('L141', 'still')}), []);
   const named = useMemo(pickNamed, []);
+  const IS_NAMED = useMemo(() => { const a = new Uint8Array(N); named.forEach((i) => (a[i] = 1)); return a; }, [named]);
   // ---- the camera, phrase by phrase
   const z0 = C.endangered + 0.25, z1 = C.communities + 0.55;                         // the flight in
   const p0 = C.while, p1 = C.still + 0.3;                                            // the pull back to the island
@@ -102,7 +103,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
       const [x, y] = toScreen(cam, L[i][0], L[i][1]); if (x < -10 || x > 1930 || y < -10 || y > 1090) continue;
       const pop = Math.min(1, (nShown - sq * N) / (N * 0.03));                     // each dot comes up over a moment
       const br = 1 + breathe * 0.28 * Math.sin(t * 2.6 + hash(i, 2) * 6.283);
-      ctx.globalAlpha = (0.88) * pop; ctx.beginPath(); ctx.arc(x, y, r0 * br, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = 0.88 * pop * (1 - 0.45 * nameO * (IS_NAMED[i] ? 0 : 1)); ctx.beginPath(); ctx.arc(x, y, r0 * br * (IS_NAMED[i] ? 1 + 0.35 * nameO : 1), 0, 6.2832); ctx.fill();
     }
     ctx.globalAlpha = 1;
     // tutors and recordings at the named languages (illustrative); they shrink with the pull back
@@ -111,14 +112,14 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
       const [x, y] = toScreen(cam, L[i][0], L[i][1]);
       const tk = tutorK(k), rk = recK(k);
       if (tk > 0) {
-        ctx.globalAlpha = tk; ctx.strokeStyle = COOL; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 7 * kz, y + 5 * kz); ctx.lineTo(x - 18 * kz, y + 14 * kz); ctx.stroke();
-        ctx.fillStyle = COOL; const q = 8 * kz; ctx.fillRect(x - 18 * kz - q / 2, y + 14 * kz - q / 2, q, q);
+        ctx.globalAlpha = tk; ctx.strokeStyle = COOL; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - 8 * kz, y + 6 * kz); ctx.lineTo(x - 22 * kz, y + 18 * kz); ctx.stroke();
+        ctx.fillStyle = COOL; const q = 13 * kz; ctx.fillRect(x - 22 * kz - q / 2, y + 18 * kz - q / 2, q, q);
       }
       if (rk > 0) {                                                                   // a waveform drawn left to right, the story being recorded
-        ctx.strokeStyle = DOT; ctx.lineWidth = 1.3; ctx.globalAlpha = 0.95; ctx.beginPath();
-        const len = 74 * kz * rk, x0 = x + 11 * kz;
-        for (let j = 0; j * 2.4 * kz < len; j++) {
-          const xx = x0 + j * 2.4 * kz, env = 0.35 + 0.65 * Math.abs(Math.sin(j * 0.21 + k)) , a = (2 + 9 * env * hash(i * 131 + j, 7)) * kz;
+        ctx.strokeStyle = DOT; ctx.lineWidth = 2 * Math.max(0.5, kz); ctx.globalAlpha = 0.95; ctx.beginPath();
+        const len = 140 * kz * rk, x0 = x + 14 * kz;
+        for (let j = 0; j * 4 * kz < len; j++) {
+          const xx = x0 + j * 4 * kz, env = 0.3 + 0.7 * Math.abs(Math.sin(j * 0.17 + k)), a = (2 + 15 * env * hash(i * 131 + j, 7)) * kz;
           ctx.moveTo(xx, y - a); ctx.lineTo(xx, y + a);
         }
         ctx.stroke();
@@ -130,13 +131,14 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
   const rx = cam.sx + (-180 - cam.lon) * cam.s, ry = cam.sy - (75 - cam.lat) * cam.s;
   const tally = Math.min(N, nShown);
   const nameLabels = nameO > 0.01 ? named.map((i) => { const [x, y] = toScreen(cam, L[i][0], L[i][1]);
-    return <div key={i} style={{position: 'absolute', left: x + 11, top: y - 30, fontFamily: F_MACHINE, fontSize: 18, color: '#E8D9C8', opacity: nameO, whiteSpace: 'nowrap',
+    return <div key={i} style={{position: 'absolute', left: x + 14, top: y - 38, fontFamily: F_MACHINE, fontSize: 22, color: '#F0E4D4', opacity: nameO, whiteSpace: 'nowrap',
       textShadow: '0 1px 4px rgba(0,0,0,0.95)'}}>{L[i][2]}</div>; }) : null;
   const o4 = fade(t, C.four, C.four + 0.4) * (1 - fade(t, C.tools - 0.2, C.tools + 0.3));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     {reliefO > 0.01 && <Img src={staticFile('p7/topo.jpg')} style={{position: 'absolute', left: rx, top: ry, width: 360 * cam.s, height: 133.03 * cam.s, opacity: reliefO * fade(t, at, at + 0.6),
       filter: 'grayscale(0.85) sepia(0.35) brightness(0.30) contrast(1.25)'}} />}
     {canvas}
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.72) 0px, rgba(0,0,0,0.45) 170px, rgba(0,0,0,0) 260px)'}} />
     {nameLabels}
     <Head t="About 7,000 languages" sub="each dot one language, where it is spoken" o={fade(t, at, at + 0.5) * (1 - fade(t, z0 + 0.6, z0 + 1.2))} />
     {/* the tally, then the narration's share, as words (one ink: the picture never singles out which ones) */}

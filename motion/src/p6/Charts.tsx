@@ -3,12 +3,13 @@
 // "Dec 2026 · today" marker. Every value lands on its word (cue() = Part seconds of a recorded word).
 //  Emissions: one chart, three visits, each changed (P6-003a history -> P6-003b the simulation -> P6-018 removal on the same axis).
 //  Temp: P6-004 measured anomaly with the 1.5 °C hairline; 2024 lands on its word; 2025-26 drawn (2026 a partial year).
-//  Ppm: P6-024 Mauna Loa from 1959, dashed to the peak (~450, 2039) and the start of the fall to the end of 2040; 350 = 1988; floor 280.
+//  Ppm: P6-024 the curve over Mauna Loa: the observatory photo, the Keeling curve in its sky, 350 ppm on the horizon (see below).
 // Simulation numbers: ./data/climate.json sim = wargame v5, Pact typical run that went well (run 4316), via motion/scripts/build-data.mjs.
 // On screen only what the narration says (18, more than two fifths, nearly 7, ~450 in 2039); exact values in the caption.
 import React, {useMemo} from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import climate from './data/climate.json';
+import co2 from './data/co2_mlo.json';
 import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, fade, lerp, smooth, snap, u01, useT} from './kit';
 
 const EM = climate.emis as [number, number][];
@@ -190,46 +191,101 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
   </AbsoluteFill>;
 };
 
-// ======================= CO2 CONCENTRATION (P6-024) =======================
-const PK = SIM.reduce((m, q) => (q.p > m.p ? q : m), SIM[0]);                  // the simulated peak (x = end of its quarter)
+// ======================= CO2 CONCENTRATION (P6-024): the curve over Mauna Loa (v04, Geoff 10 Dec, novelty #7) =======================
+// The observatory itself: NOAA GML's photo of the Mauna Loa air-sampling tower (24 Jan 2022, public domain; public/p6/mlo_tower.jpg,
+// the bottom 16:9 of the 4032 x 3024 original), graded down. The Keeling curve is drawn in its sky on linear axes with 350 ppm laid
+// exactly on the sea horizon (y = HZ), so the years before 1988 sit below the horizon and everything since is sky.
+// Measured (solid): NOAA monthly means Mar 1958 - Oct 2026 (hairline, with the seasonal cycle) and seasonally adjusted (bold).
+// Simulation (dashed, from the last measured month / the Dec 2026 marker): Pact run 4316's quarterly ppm, joined smoothly to the measured
+// trend (the run starts ~2.4 ppm below it; the offset fades out by 2035 with a smoothstep, so the line never dips and the 2039 peak of
+// 448.5 is the run's own), sampled monthly with a small noise; the hairline carries on the measured seasonal cycle (mean 2016-25).
+// The image only pushes about its horizon row, so the horizon stays on 350 the whole shot.
+const MLO = co2 as [number, number, number][];                                        // [decimal year, monthly mean, seasonally adjusted]
+const PK = SIM.reduce((m, q) => (q.p > m.p ? q : m), SIM[0]);                        // the simulated peak (x = end of its quarter)
+const XJ = MLO[MLO.length - 1][0], DJ = MLO[MLO.length - 1][2];                       // the join: last measured month
+const simAt = (x: number) => {                                                       // the run's ppm, linear between quarter ends (extrapolated back)
+  const i = Math.max(1, SIM.findIndex((q) => q.x >= x)), a = SIM[i - 1], b = SIM[i] ?? SIM[SIM.length - 1];
+  return a.p + (b.p - a.p) * (x - a.x) / (b.x - a.x || 1);
+};
+const OFF = DJ - simAt(XJ), X_OFF0 = 2035;
+const vnoise = (x: number, sc: number, seed: number) => { const i = Math.floor(x / sc), f = x / sc - i, u = f * f * (3 - 2 * f);
+  return lerp(hashN(i, seed), hashN(i + 1, seed), u) * 2 - 1; };
+function hashN(i: number, s: number) { let h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(s + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
+const SEAS = (() => { const sum = new Array(12).fill(0), n = new Array(12).fill(0);                      // mean seasonal cycle by month
+  for (const [x, m, d] of MLO) if (x >= 2016 && x < 2026) { const k = Math.floor((x % 1) * 12); sum[k] += m - d; n[k]++; }
+  return sum.map((v, k) => v / Math.max(1, n[k])); })();
+const seasAt = (x: number) => { const f = (x % 1) * 12 - 0.5, k = Math.floor(f), u = f - k; return lerp(SEAS[(k + 12) % 12], SEAS[(k + 13) % 12], u); };
+const SIM_M: [number, number, number][] = [];                                         // [x, trend + noise, monthly (seasonal) + noise]
+for (let x = XJ; x <= 2041.0001; x += 1 / 12) {
+  const k = x - XJ, fadeIn = Math.min(1, k / 0.5);                                    // the noise grows in over half a year (no jump at the join)
+  const u = Math.min(1, Math.max(0, (x - XJ) / (X_OFF0 - XJ))), off = OFF * (1 - u * u * (3 - 2 * u));
+  const tr = simAt(x) + off, nz = fadeIn * (0.22 * vnoise(x, 0.45, 3) + 0.09 * vnoise(x, 1 / 12, 9));
+  SIM_M.push([x, tr + nz, tr + seasAt(x) + nz + fadeIn * 0.25 * vnoise(x, 1 / 12, 17)]);
+}
+const MLO_X0 = 1958, MLO_X1 = 2042, MLO_L = 120, MLO_R = 1790, HZ = 711, PPX = 4.6;  // 350 ppm on the sea horizon (row 711 of the frame)
+const mx = (x: number) => MLO_L + (x - MLO_X0) / (MLO_X1 - MLO_X0) * (MLO_R - MLO_L);
+const my = (v: number) => HZ - (v - 350) * PPX;
+const mpath = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${mx(x).toFixed(1)},${my(v).toFixed(1)}`).join('');
+const upToX = <T extends number[]>(pts: T[], head: number, col: number): [number, number][] => upTo(pts.map((p) => [p[0], p[col]] as [number, number]), head);
+const V1988 = MLO.filter(([x]) => x >= 1988 && x < 1989).reduce((s, r) => s + r[1], 0) / 12;
+const MONO = F_MACHINE;
 export const Ppm: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  const C = useMemo(() => ({peak: cue('L133', 'peak'), fifty: cue('L133', 'fifty', 1, true), forty: cue('L133', 'thirty', 1, true), levels: cue('L133', 'then'), off: cue('L133', 'fall', 2, true),
-    bring: cue('L133', 'Bringing'), three: cue('L133', 'three'), fifty2: cue('L133', 'fifty', 2, true), late: cue('L133', 'late'), eighties: cue('L133', 'eighties', 1, true), far: cue('L133', 'far'), harder: cue('L133', 'harder', 1, true)}), []);
-  const a: Ax = {x0: 1955, x1: 2042, y0: 280, y1: 470};
-  const {xp, yp} = mk(a);
-  const head = lerp(1959, 2025, smooth(u01(s, at + 0.3, C.peak - 0.6)));
-  const meas = upTo(PPM as [number, number][], head);
-  const simHead = lerp(2027, 2041, smooth(u01(s, C.peak - 0.4, C.forty)));
-  const sim = upTo(SIM.map((q) => [q.x, q.p] as [number, number]), simHead);
-  const p88 = PPM.find(([x]) => x === 1988)![1];
-  const k350 = snap(u01(s, C.three - 0.1, C.fifty2 + 0.2));
+  const C = useMemo(() => ({sim: cue('L133', 'simulation'), conc: cue('L133', 'concentration'), peak: cue('L133', 'peak'), fifty: cue('L133', 'fifty'), nine: cue('L133', 'thirty', 1, true),
+    then: cue('L133', 'then'), fall: cue('L133', 'fall', 2, true), bring: cue('L133', 'Bringing'), three: cue('L133', 'three'), fifty2: cue('L133', 'fifty', 2, true),
+    late: cue('L133', 'late'), eighties: cue('L133', 'eighties', 1, true), far: cue('L133', 'far'), harder: cue('L133', 'harder', 1, true)}), []);
+  const head = lerp(1958.2, XJ, smooth(u01(s, at + 0.5, C.conc + 0.2)));                // the measured record draws from the ground up
+  const simHead = s < C.then ? lerp(XJ, PK.x, smooth(u01(s, C.peak - 0.3, C.nine + 0.1))) : lerp(PK.x, 2041, smooth(u01(s, C.then, C.fall + 0.2)));
+  const mM = upToX(MLO, head, 1), mD = upToX(MLO, head, 2);
+  const sT = simHead > XJ ? upToX(SIM_M, simHead, 1) : [], sS = simHead > XJ ? upToX(SIM_M, simHead, 2) : [];
+  const k350 = snap(u01(s, C.three - 0.1, C.fifty2 + 0.3));
   const kGap = snap(u01(s, C.far - 0.2, C.harder));
-  const pk = fade(s, C.forty - 0.2, C.forty + 0.3) * (simHead >= PK.x ? 1 : 0);
-  return <AbsoluteFill style={{background: '#000'}}>
+  const pk = fade(s, C.nine - 0.2, C.nine + 0.3) * (simHead >= PK.x ? 1 : 0);
+  const push = lerp(1, 1.035, u01(s, at, at + 17.1));
+  const endV = SIM_M[SIM_M.length - 1][1], xEnd = 2041.4;
+  const lab = (x: number, y: number, t: string, o: number, anchor: 'start' | 'middle' | 'end' = 'start', size = 20) =>
+    <text x={x} y={y} fill="#E6DDD0" fontSize={size} textAnchor={anchor} fontFamily={MONO} opacity={o} style={{paintOrder: 'stroke'}} stroke="#000" strokeWidth={4} strokeOpacity={0.55}>{t}</text>;
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <AbsoluteFill style={{opacity: fade(s, at, at + 0.6)}}>
+      <Img src={staticFile('p6/mlo_tower.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H, transform: `scale(${push})`, transformOrigin: `58% ${(HZ / H * 100).toFixed(2)}%`,
+        filter: 'saturate(0.42) brightness(0.48) contrast(1.15)'}} />
+      {/* deep sky at the top so the lines carry the light; the lava a little crushed */}
+      <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(4,7,12,0.85) 0%, rgba(4,7,12,0.5) 30%, rgba(4,7,12,0.12) ${(HZ / H * 100 - 6).toFixed(1)}%, rgba(0,0,0,0) ${(HZ / H * 100).toFixed(1)}%, rgba(0,0,0,0.45) 100%)`}} />
+    </AbsoluteFill>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <Axes a={a} xt={[1960, 1980, 2000, 2020, 2040]} yt={[280, 350, 400, 450]} yl={(v) => `${v}`} o={fade(s, at, at + 0.4)} />
-      <Today xp={xp} o={fade(s, C.peak - 0.8, C.peak - 0.3)} />
-      {meas.length > 1 && <path d={path(meas, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} />}
-      {sim.length > 1 && <path d={path(sim, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />}
-      {/* the peak (2039 Q1 in the film run), then the start of the fall */}
-      <circle cx={xp(PK.x)} cy={yp(PK.p)} r={7} fill={WHITE} opacity={pk} />
-      {/* 350 ppm: the late 1980s, a hairline across the whole chart */}
-      <line x1={P.l} x2={P.l + (P.r - P.l) * k350} y1={yp(350)} y2={yp(350)} stroke={WHITE} strokeWidth={1.6} />
-      <circle cx={xp(1988)} cy={yp(p88)} r={8} fill={WHITE} opacity={fade(s, C.late, C.late + 0.3)} />
-      {/* how far back: from the plateau down to 350 */}
-      <g opacity={kGap}><line x1={xp(2041.3)} x2={xp(2041.3)} y1={yp(450)} y2={lerp(yp(450), yp(350), kGap)} stroke={WHITE} strokeWidth={2} />
-        <path d={`M${xp(2041.3) - 9},${yp(350) - 14} L${xp(2041.3)},${yp(350)} L${xp(2041.3) + 9},${yp(350) - 14}`} fill="none" stroke={WHITE} strokeWidth={2} opacity={kGap > 0.97 ? 1 : 0} /></g>
+      <defs><filter id="mloGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter></defs>
+      {/* the horizon = 350 ppm: a hairline at first, it brightens left to right on "three hundred and fifty" */}
+      <g opacity={fade(s, at + 0.2, at + 0.8)}>
+        <line x1={MLO_L} x2={MLO_R} y1={HZ} y2={HZ} stroke={WHITE} strokeWidth={1} strokeOpacity={0.35} />
+        {[1960, 1980, 2000, 2020, 2040].map((x) => <g key={x}><line x1={mx(x)} x2={mx(x)} y1={HZ} y2={HZ + 10} stroke={WHITE} strokeOpacity={0.7} />{lab(mx(x), HZ + 36, String(x), 1, 'middle')}</g>)}
+        {[400, 450].map((v) => <g key={v}><line x1={MLO_R + 6} x2={MLO_R + 22} y1={my(v)} y2={my(v)} stroke={WHITE} strokeOpacity={0.7} />{lab(MLO_R + 30, my(v) + 7, String(v), 1)}</g>)}
+        {lab(MLO_R + 30, HZ + 7, '350', 1)}
+      </g>
+      <line x1={MLO_L} x2={MLO_L + (MLO_R - MLO_L) * k350} y1={HZ} y2={HZ} stroke={WHITE} strokeWidth={2.2} />
+      {/* today */}
+      <g opacity={fade(s, C.conc - 0.3, C.conc + 0.3)}><line x1={mx(TODAY)} x2={mx(TODAY)} y1={my(470)} y2={HZ} stroke={WHITE} strokeWidth={1} strokeOpacity={0.55} />
+        {lab(mx(TODAY), my(470) - 14, 'Dec 2026 · today', 1, 'middle')}</g>
+      {/* glow under the lines (heat-field style), then the lines: measured solid, simulation dashed */}
+      {mD.length > 1 && <path d={mpath(mD)} fill="none" stroke={HEAT.hot} strokeWidth={12} strokeOpacity={0.3} filter="url(#mloGlow)" />}
+      {mD.length > 1 && <path d={mpath(mD)} fill="none" stroke="#000" strokeWidth={8} strokeOpacity={0.35} />}
+      {mM.length > 1 && <path d={mpath(mM)} fill="none" stroke={HEAT.hot} strokeWidth={1.2} strokeOpacity={0.6} />}
+      {mD.length > 1 && <path d={mpath(mD)} fill="none" stroke={HEAT.hot} strokeWidth={4} />}
+      {sS.length > 1 && <path d={mpath(sS)} fill="none" stroke={HEAT.hot} strokeWidth={1.2} strokeOpacity={0.45} strokeDasharray="4 5" />}
+      {sT.length > 1 && <path d={mpath(sT)} fill="none" stroke={HEAT.hot} strokeWidth={12} strokeOpacity={0.22} filter="url(#mloGlow)" />}
+      {sT.length > 1 && <path d={mpath(sT)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />}
+      <circle cx={mx(PK.x)} cy={my(PK.p)} r={7} fill={WHITE} opacity={pk} />
+      <circle cx={mx(1988.5)} cy={my(V1988)} r={8} fill={WHITE} opacity={fade(s, C.late, C.late + 0.3)} />
+      {/* how far back: from the end of the run down to the horizon */}
+      <g opacity={kGap}><line x1={mx(xEnd)} x2={mx(xEnd)} y1={my(endV)} y2={lerp(my(endV), HZ, kGap)} stroke={WHITE} strokeWidth={2} />
+        <path d={`M${mx(xEnd) - 9},${HZ - 14} L${mx(xEnd)},${HZ} L${mx(xEnd) + 9},${HZ - 14}`} fill="none" stroke={WHITE} strokeWidth={2} opacity={kGap > 0.97 ? 1 : 0} /></g>
+      {lab(mx(1966), my(321) - 18, 'measured here', fade(s, at + 1.4, at + 2.0))}
     </svg>
-    <Head t="Carbon dioxide in the air" sub="parts per million · Mauna Loa, Hawaii" o={fade(s, at, at + 0.4)} />
-    <Lab x={xp(1975)} y={yp(330) + 6} t="measured" size={22} mono c={MIST} o={fade(s, at + 1.2, at + 1.8)} />
-    <Lab x={xp(2025) - 10} y={yp(427) - 50} t="427 · 2025" size={20} mono c={MIST} right o={fade(s, C.peak - 0.7, C.peak - 0.2)} />
-    <Lab x={xp(2031)} y={yp(450) - 84} t="450" size={60} o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} />
-    <Lab x={xp(2029)} y={yp(426)} t="peak in 2039" size={20} mono c={MIST} o={fade(s, C.forty - 0.2, C.forty + 0.3)} />
-    <Lab x={xp(2029)} y={yp(426) + 28} t="then starts to fall · simulation" size={20} mono c={MIST} o={fade(s, C.levels, C.off)} />
-    <Lab x={xp(1988) + 16} y={yp(350) + 16} t="350 · 1988" size={30} o={fade(s, C.late, C.eighties)} />
-    <Lab x={xp(2041.3) + 22} y={yp(400) - 20} t="far harder" size={28} o={fade(s, C.far, C.harder)} />
-    <Lab x={P.l + 14} y={yp(280) - 40} t="280 · pre-industrial" size={20} mono c={MIST} o={fade(s, at + 0.4, at + 0.9)} />
-    <Caption t={`NOAA GML Mauna Loa annual means, 1959-2025 · dashed: this film's simulation (Pact, typical run that went well; not a forecast), peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x - 0.25)} Q${Math.round((PK.x - 0.25 - Math.floor(PK.x - 0.25)) * 4) + 1} · axis starts at pre-industrial 280 ppm`} o={fade(s, at, at + 0.4)} />
+    <Head t="Carbon dioxide over Mauna Loa" sub="parts per million · measured at this observatory since 1958" o={fade(s, at, at + 0.5)} />
+    <Lab x={mx(PK.x) + 4} y={my(PK.p) - 92} t="450" size={60} right o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} shadow />
+    <Lab x={mx(PK.x) - 70} y={my(PK.p) + 22} t="peak 2039 · simulation" size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
+    <Lab x={mx(PK.x) - 70} y={my(PK.p) + 50} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />
+    <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · late 1980s" size={34} right o={fade(s, C.late, C.eighties)} shadow />
+    <Lab x={mx(xEnd) + 18} y={my(400) - 20} t="far harder" size={28} o={fade(s, C.far, C.harder)} shadow />
+    <Caption t={`Photo: NOAA GML, the Mauna Loa Observatory air-sampling tower, Jan 2022 (public domain) · CO2: NOAA GML Mauna Loa monthly means, Mar 1958-Oct 2026 (hairline) and seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical run that went well; not a forecast), joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x - 0.25)}`} o={fade(s, at, at + 0.4)} />
   </AbsoluteFill>;
 };
