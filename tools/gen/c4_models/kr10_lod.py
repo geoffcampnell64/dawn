@@ -2,7 +2,7 @@
 # arm line (motion/src/sectionC/ArmLine.tsx renders them live in three.js, each arm with its own joint motion).
 # Usage: python3 -I tools/gen/c4_models/kr10_lod.py ROOT      (numpy + fast-simplification)
 # Output: motion/public/sectionC/kr10/kr10_lod.bin = uint32 header length, JSON header, then per mesh int16 positions (0.05 mm
-# units, link frame) and uint16 triangle indices. Header: {"q": 2e-5? no: "scale": metres per unit, "meshes": [[lod, link, nv, nf,
+# units, link frame) and uint16 triangle indices. Header: {"scale": metres per unit, "links": [...], "meshes": [[lod, link, nv, nf,
 # voff, foff], ...]} (offsets in bytes from the start of the data block).
 import sys, json, struct, numpy as np, fast_simplification
 
@@ -33,7 +33,10 @@ for li, name in enumerate(LINKS):
     v, f = read_stl(SRC + name + '.stl')
     for lod, tgt in enumerate(TARGET.get(name, DEF)):
         if len(f) > tgt:
-            vv, ff = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_count=tgt)
+            vv, ff = v, f
+            for agg in (7, 9, 10):                  # the base has many loose parts: push harder until it reaches the target
+                vv, ff = fast_simplification.simplify(np.asarray(vv, np.float32), np.asarray(ff, np.int32), target_count=tgt, agg=agg)
+                if len(ff) <= tgt * 1.1: break
         else:
             vv, ff = v, f
         assert len(vv) < 65536
