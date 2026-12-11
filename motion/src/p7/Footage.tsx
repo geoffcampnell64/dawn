@@ -107,10 +107,10 @@ export const Whale: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill><Still25 src="p7/whale.jpg" push={0.06} drift={[-0.02, 0.003]} /><Shade />
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       {marks.filter((m) => t >= m).map((m, i) => { const x = 110 + (m - clicks + 0.2) * 150, age = t - m;
-        return x < W - 100 ? <line key={i} x1={x} x2={x} y1={900 - 40 * Math.exp(-age * 3)} y2={900 + 40 * Math.exp(-age * 3) + 6} stroke={WHITE} strokeWidth={3} opacity={0.55 + 0.45 * Math.exp(-age * 2)} /> : null; })}
-      <line x1={110} x2={W - 100} y1={903} y2={903} stroke={WHITE} strokeOpacity={0.25} />
+        return x < W - 100 ? <line key={i} x1={x} x2={x} y1={800 - 40 * Math.exp(-age * 3)} y2={800 + 40 * Math.exp(-age * 3) + 6} stroke={WHITE} strokeWidth={3} opacity={0.55 + 0.45 * Math.exp(-age * 2)} /> : null; })}
+      <line x1={110} x2={W - 100} y1={803} y2={803} stroke={WHITE} strokeOpacity={0.25} />{/* G9: the coda strip 100 px higher */}
     </svg>
-    <Lab x={110} y={830} t="a coda: 1 + 1 + 3 clicks (schematic)" size={20} mono c="#C9C2B6" o={fade(t, clicks, clicks + 0.4)} shadow />
+    <Lab x={110} y={730} t="a coda: 1 + 1 + 3 clicks (schematic)" size={20} mono c="#C9C2B6" o={fade(t, clicks, clicks + 0.4)} shadow />
     <Label t="what another intelligent species has been saying" size={34} y={150} o={fade(t, learn, learn + 0.5)} />
     <Caption t="Sperm whale mother and calf off Mauritius (Gabriel Barathieu, Wikimedia Commons, CC BY-SA 2.0) · coda type: Gero et al. 2016; decoding: Project CETI (Sharma et al. 2024)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;

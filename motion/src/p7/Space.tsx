@@ -43,7 +43,7 @@ export const Distance: React.FC<{at: number}> = ({at}) => {
     </svg>
     <Head t="Distance from the Sun" sub="astronomical units (1 AU = the Sun to Earth) · linear" o={fade(t, at, at + 0.4)} />
     <Lab x={BL} y={BY + 70} t="the Sun" size={20} mono c={MIST} o={fade(t, at, at + 0.4)} />
-    <Lab x={110} y={890} t="550 times farther than Earth" size={44} o={fade(t, C.earth, C.earth + 0.5)} />
+    <Lab x={110} y={760} t="550 times farther than Earth" size={44} o={fade(t, C.earth, C.earth + 0.5)} />
     <Caption t="Solar gravitational lens: focal region from ~547 AU (Turyshev & Toth, NASA NIAC) · Voyager 1: NASA/JPL, ~170 AU in Dec 2026 · Neptune 30 AU" o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };
@@ -99,24 +99,26 @@ export const RingEarth: React.FC<{at: number}> = ({at}) => {
 // arrives, restore the receding-probe move from git history).
 export const Probe: React.FC<{at: number; end: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({sim: cue('L143', 'simulation'), test: cue('L143', 'test'), thirties: cue('L143', 'thirties', 1, true), before: cue('L143', 'before', 2), probe: cue('L143', 'probe')}), []);
+  const C = useMemo(() => ({sim: cue('L143', 'version'), test: cue('L143', 'test'), thirties: cue('L143', 'thirties', 1, true), before: cue('L143', 'before', 2), probe: cue('L143', 'probe')}), []);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <Placeholder id="P7-020" desc="an interstellar probe (after the Johns Hopkins APL Interstellar Probe concept) in deep space, the Sun a bright point far behind it" />
     <Lab x={110} y={80} t="first test mission · late 2030s" size={34} o={fade(t, C.test - 0.2, C.thirties) * (1 - fade(t, C.before - 0.3, C.before))} />
     <Lab x={110} y={80} t="before 2040: the first interstellar probe" size={34} o={fade(t, C.probe - 0.3, C.probe + 0.3)} />
-    <Lab x={110} y={128} t="in the simulation" size={22} mono c={MIST} o={fade(t, C.sim, C.sim + 0.4)} />
+    {/* 11 Dec (2): the space dates are expert forecasts (mission studies), not the film's simulation: no SIMULATION tag here */}
+    <Lab x={110} y={128} t="expert forecasts: solar-gravity-lens and interstellar-probe mission studies (NASA JPL, Johns Hopkins APL)" size={20} mono c={MIST} o={fade(t, C.sim, C.sim + 0.4)} />
   </AbsoluteFill>;
 };
 
-// ======================= P7-021 · "Around 2041, machines pass people in physical work too, and the gap this film has lived in closes."
-// The Gap Ruler a last time, at sunrise: the cursor runs on to 2041; on "pass" the physical crossover lands (ink passes ember); on
+// ======================= P7-021 · "Around 2040, machines pass people in physical work too, and the gap this film has lived in closes."
+// The Gap Ruler a last time, at sunrise: the cursor runs on to around 2040 (11 Dec (2) L145 re-take; v5 run 2039.8, as P5's ruler); on "pass" the physical crossover lands (ink passes ember); on
 // "closes" the red gap, read left to right, turns from red to the warm light of the dawn below it, and holds.
+const PHYS = 2040.0;                                                     // "around 2040" (Geoff, batch 3; the v5 run crosses at 2039.8)
 export const GapCloses: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({around: cue('L145', 'Around'), fortyone: cue('L145', 'forty-one', 1, true), pass: cue('L145', 'pass'), physical: cue('L145', 'physical'), gap: cue('L145', 'gap'), closes: cue('L145', 'closes')}), []);
+  const C = useMemo(() => ({around: cue('L145', 'Around'), fortyone: cue('L145', 'forty', 1, true), pass: cue('L145', 'pass'), physical: cue('L145', 'physical'), gap: cue('L145', 'gap'), closes: cue('L145', 'closes')}), []);
   const X0 = 2026, X1 = 2042, l = 160, r = W - 160, y = 620;
   const x = (yr: number) => l + ((yr - X0) / (X1 - X0)) * (r - l);
-  const cur = lerp(2037.5, 2041.1, smooth(u01(t, at, C.fortyone)));
+  const cur = lerp(2037.5, PHYS, smooth(u01(t, at, C.fortyone)));
   const close = smooth(u01(t, C.closes - 0.2, C.closes + 1.0));
   const sunrise = fade(t, at, C.closes + 1.4);
   return <AbsoluteFill style={{background: '#000'}}>
@@ -128,18 +130,18 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
         {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((yr) => <line key={yr} x1={x(yr)} x2={x(yr)} y1={y - (yr % 5 === 0 ? 14 : 7)} y2={y + (yr % 5 === 0 ? 14 : 7)} strokeOpacity={0.7} />)}
       </g>
       {/* the gap: red, turning to the dawn's gold from the left as it closes */}
-      <rect x={x(2028.8)} y={y - 4} width={x(2041.1) - x(2028.8)} height={8} fill="#D03A1F" />
-      <rect x={x(2028.8)} y={y - 4} width={(x(2041.1) - x(2028.8)) * close} height={8} fill="#E8A64A" />
-      {/* the two crossovers: thinking (late 2028), physical (2041) lands on "pass" */}
-      {[[2028.8, 1], [2041.1, fade(t, C.pass - 0.1, C.pass + 0.2)]].map(([yr, o], i) => <g key={i} opacity={o}>
+      <rect x={x(2028.8)} y={y - 4} width={x(PHYS) - x(2028.8)} height={8} fill="#D03A1F" />
+      <rect x={x(2028.8)} y={y - 4} width={(x(PHYS) - x(2028.8)) * close} height={8} fill="#E8A64A" />
+      {/* the two crossovers: thinking (late 2028), physical (around 2040) lands on "pass" */}
+      {[[2028.8, 1], [PHYS, fade(t, C.pass - 0.1, C.pass + 0.2)]].map(([yr, o], i) => <g key={i} opacity={o}>
         <rect x={x(yr) - 9} y={y - 50} width={18} height={18} fill={INKS[i ? 5 : 1]} /><rect x={x(yr) - 9} y={y + 32} width={18} height={18} fill={EMB.hot} /></g>)}
       <line x1={x(cur)} x2={x(cur)} y1={y - 70} y2={y + 70} stroke={WHITE} strokeWidth={2} />
     </svg>
     {[2026, 2030, 2035, 2040].map((yr) => <Lab key={yr} x={x(yr)} y={y + 84} t={String(yr)} size={20} mono c={MIST} center />)}
     <Lab x={x(2028.8)} y={y - 104} t="thinking · late 2028" size={22} mono c={WHITE} center />
-    <Lab x={x(2041.1)} y={y - 104} t="physical · 2041" size={22} mono c={WHITE} right o={fade(t, C.pass, C.pass + 0.4)} />
+    <Lab x={x(PHYS)} y={y - 104} t="physical · around 2040" size={22} mono c={WHITE} center o={fade(t, C.pass, C.pass + 0.4)} />
     <Lab x={x(2034.9)} y={y - 190} t="the gap closes" size={56} center o={fade(t, C.closes, C.closes + 0.6)} />
-    <Caption t="This film's simulation (typical good run, not a forecast): machines pass people in thinking work in late 2028, in physical work around 2041" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="This film's simulation (typical good run, not a forecast): machines pass people in thinking work in late 2028, in physical work around 2040" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 
@@ -152,7 +154,7 @@ const PPM = (climate.ppm as [number, number][]).map(([y, v]) => [y + 0.5, v] as 
 const SIMP = (climate.sim as [number, number][]).map(([q, p]) => [q + 0.25, p] as [number, number]);
 const SPK = SIMP.reduce((m, q) => (q[1] > m[1] ? q : m), SIMP[0]), SEND = SIMP[SIMP.length - 1];
 const V1988 = PPM.find(([x]) => x === 1988.5)![1];
-const P = {l: 230, r: W - 330, t: 230, b: 860};
+const P = {l: 230, r: W - 330, t: 270, b: 810};   // G9 (11 Dec (2)): was t 230, b 860; axis years end above y 880
 export const Co2: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const C = useMemo(() => ({brought: cue('L145', 'brought'), down: cue('L145', 'down', 1, true)}), []);

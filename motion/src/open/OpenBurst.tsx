@@ -10,6 +10,7 @@ import {Earth} from '../earth/Earth';
 import {NetSphere} from '../abstract/NetSphere';
 import {easeInOut, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import circles from './burst_circles.json';
+import {exitCurves} from '../cardout/CardExit';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 // Order (9 Dec v2, Geoff: add exotic high tech; most exotic gets the long early holds, familiar images flash last): coin -> network sphere -> tokamak, ATLAS, quantum, rocket nozzle, reactor, steel, solar tower, Webb -> dish, turbine, cooling tower, actuator, brain, wafer, fibre -> Moon, petri, cells, lens, iris -> the Sun.
@@ -49,7 +50,8 @@ export const Burst: React.FC = () => {
 
 // the title move: per-frame camera in our Earth; starts with the disc where the burst left it
 // heatAt: the Earth slides toward the Part card's place and heat vision blooms out of its limb (title -> Part One)
-export const TitleMove: React.FC<{titleAt?: number; outAt?: number; heatAt?: number}> = ({titleAt = 1.1, outAt = 99, heatAt = 99}) => {
+// exitE/exitN (own clock): the Part One card's exit (cardout/CardExit exitCurves): the heat recedes into the limb after the card line
+export const TitleMove: React.FC<{titleAt?: number; outAt?: number; heatAt?: number; exitE?: number; exitN?: number}> = ({titleAt = 1.1, outAt = 99, heatAt = 99, exitE = 999, exitN = 999}) => {
   const f = useCurrentFrame(), s = f / FPS;
   // the zoom continues the burst's: log-size follows a Hermite curve that starts at the burst's speed (G) and eases into the
   // final framing; the tilt (which sinks the Earth into the limb) eases in a moment later, so nothing jolts at the cut
@@ -64,7 +66,7 @@ export const TitleMove: React.FC<{titleAt?: number; outAt?: number; heatAt?: num
   const wide = (wght: number): React.CSSProperties => ({fontFamily: F_NARRATOR, fontWeight: wght, fontStretch: '125%'});
   return <AbsoluteFill style={{background: '#000'}}>
     <Earth lat={0} lon={0} alt={alt} pitch={pitch} heading={90} decl={0} sunLon={sunLon} dLon={0} dSun={0} grade={0} dawn={dawn} lights={1}
-      heat={1} heatR={1.45 * easeInOut(Math.min(1, Math.max(0, (s - heatAt) / 2.6)))} shiftX={330 * slide} shiftY={30 * slide} />
+      heat={1} heatR={1.45 * easeInOut(Math.min(1, Math.max(0, (s - heatAt) / 2.6))) * exitCurves(s, exitE, exitN).heatK} shiftX={330 * slide} shiftY={30 * slide} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', ...wide(250), fontSize: 30, letterSpacing: '0.62em', paddingLeft: '0.62em', color: '#C9CDD2', opacity: a}}>THE DAWN OF THE</div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 382, textAlign: 'center', ...wide(300), fontSize: 82, letterSpacing: '0.16em', paddingLeft: '0.16em', color: '#F5E6DE', opacity: b}}>SUPERINTELLIGENCE ERA</div>
   </AbsoluteFill>;

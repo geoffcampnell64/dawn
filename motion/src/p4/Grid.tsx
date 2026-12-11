@@ -249,8 +249,8 @@ export const Route: React.FC = () => {
         {USMX.map((l, i) => <path key={i} d={l.map(([lo, la], k) => `${k ? 'L' : 'M'}${merc(lo, la)[0].toFixed(1)},${merc(lo, la)[1].toFixed(1)}`).join('')} fill="none" stroke={DAY.ink} strokeWidth={1.6} opacity={0.7} />)}
         <Tag x={merc(-109.05, 36.0)[0] - 14} y={merc(-109.05, 36.0)[1]} t="ARIZONA" size={22} c={DAY.ink2} anchor="end" mono />
         <Tag x={merc(-109.05, 36.0)[0] + 14} y={merc(-109.05, 36.0)[1]} t="NEW MEXICO" size={22} c={DAY.ink2} mono />
-        <Tag x={merc(-107.5, 31.1)[0]} y={merc(-107.5, 31.1)[1]} t="MEXICO" size={22} c={DAY.ink2} mono />
-        {TOWNS.map(([n, lo, la]) => { const [x, y] = merc(lo, la); return <g key={n}><circle cx={x} cy={y} r={5} fill={DAY.ink} /><Tag x={x + 10} y={y - 8} t={n} size={20} c={DAY.ink} /></g>; })}
+        {merc(-107.5, 31.1)[1] < 870 && <Tag x={merc(-107.5, 31.1)[0]} y={merc(-107.5, 31.1)[1]} t="MEXICO" size={22} c={DAY.ink2} mono />}{/* r7: never in the subtitle band */}
+        {TOWNS.map(([n, lo, la]) => { const [x, y] = merc(lo, la); return <g key={n}><circle cx={x} cy={y} r={5} fill={DAY.ink} /><Tag x={x + 10} y={Math.min(y - 8, 874)} t={n} size={20} c={DAY.ink} /></g>; })}
         <path d={szPath} fill="none" stroke={DAY.ink} strokeWidth={4} strokeLinecap="round" />
         <Tag x={SZ[4][0]} y={SZ[4][1] + 36} t="SunZia, about 880 km" size={24} c={DAY.ink} />
       </g>

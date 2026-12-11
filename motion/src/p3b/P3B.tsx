@@ -5,7 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
 import {L} from '../p3a/timing';
-import {LIVE_END, toNew, toOld, w} from './time';
+import {LIVE_END, liveStart, toNew, toOld, w} from './time';
 import {Clip, Says, ShotStart, SimTag, Source, Still25} from './kit';
 import {Ageing, Averted, LifeExp, Mice} from './Charts';
 import {Antibiotics, Flu, Tb} from './TbFlu';
@@ -27,6 +27,8 @@ export const P3B_FRAMES = Math.round(P3B_SECONDS * FPS);
 
 type Shot = {at: number; end: number; el: (at: number) => React.ReactNode};
 const L81_CUT = w('L81', 'pressure', 1, true) + 0.45;                // heart/stroke -> medicines, read from the live L81 words
+const TELE_AT = w('L77', 'By') - 0.25, NIGHT_AT = w('L77', 'at') - 0.15;  // telehealth from just before "By 2030" to "... there | at three"
+const L83_AT = toOld(liveStart('L83') - 0.1);                         // the gallery opens on L83 "Expert forecasts" (11 Dec re-take)
 const SHOTS: Shot[] = [
   // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ... a vaccine ... ninety percent"
   {at: 0, end: 12.1, el: () => <><Still25 img="p3b/rbc_sem.jpg" push={0.09} drift={[0.016, 0.006]} />
@@ -53,13 +55,14 @@ const SHOTS: Shot[] = [
   // "and the first new classes of antibiotics in decades."
   {at: 55.05, end: 58.75, el: () => <Antibiotics />},
   // L77 "Ordinary care changes even more. The world is short around eleven million health workers ..."
-  {at: 58.75, end: 69.7, el: () => <><Clip src="p3b/clinic.mp4" from={0} rate={0.95} push={0.03} />
+  {at: 58.75, end: TELE_AT, el: () => <><Clip src="p3b/clinic.mp4" from={0} rate={0.95} push={0.03} />
     <Says at={62.5} big="11 million" small="health workers short by 2030 · WHO projection" until={68.0} />
     <Source t="A busy clinic · Pixabay video 83596 (tomalauphi)" /></>},
-  // "By 2030, anyone with a phone also has access to advanced telehealth ..." (three alternative designs: docs/telehealth_options.md)
-  {at: 69.7, end: 83.0, el: (at) => <><Telehealth at={at} /><SimTag at={71.9} /></>},
+  // "By 2030, anyone with a phone also has access to advanced telehealth ... remember every detail of a person's history." Options A+B
+  // combined (docs/telehealth_options.md, Chosen: A+B): the literature at scale + six records, each normal, a kidney drift across them
+  {at: TELE_AT, end: NIGHT_AT, el: (at) => <Telehealth at={at} />},
   // "They're also there at three in the morning, in any language, when a child's fever won't come down."
-  {at: 83.0, end: 87.9, el: (at) => <><Night at={at} /><SimTag at={83.0} /></>},
+  {at: NIGHT_AT, end: 87.9, el: (at) => <><Night at={at} /><SimTag at={NIGHT_AT} /></>},
   // "By the mid-2030s, anyone who wants one can wear a small sensor that tracks their health continuously and flags trouble ..." (N40)
   {at: 87.9, end: 96.42, el: (at) => <><Wearables at={at} /><SimTag at={87.9} /></>},
   // "Sensors that read the genetic material in sewage and airport air around the world spot a never-before-seen virus or bacterium within a week"
@@ -77,10 +80,12 @@ const SHOTS: Shot[] = [
   {at: 133.6, end: 145.5, el: () => <Cervical />},
   // L81 "Heart disease and stroke are the biggest killers, taking about sixteen million lives a year ... high blood pressure."
   {at: 145.5, end: L81_CUT, el: () => <HeartStroke />},
-  // "Cheap pills we already have could control it. By the mid-2030s, better care systems get it under control for half ..."
-  {at: L81_CUT, end: 162.8, el: (at) => <Meds at={at} />},
-  // L83 "Then comes a run of firsts ..." (one continuous move along the years; simulated month and year on each)
-  {at: 162.8, end: 192.55, el: (at) => <Firsts at={at} />},
+  // "Affordable medicines we already have could control it. Today it is under control for only about one person in five. By the
+  // mid-2030s, better care systems get it under control for half ..." (live time inside: the re-take's new sentence)
+  {at: L81_CUT, end: L83_AT, el: (at) => <Meds at={at} />},
+  // L83 "Expert forecasts, read against this timeline, then give a string of firsts ..." (one continuous move along the years; each
+  // first dated; an 'expert forecasts' note, not the SIMULATION tag)
+  {at: L83_AT, end: 192.55, el: (at) => <Firsts at={at} />},
   // L85 "Adding up those forecasts, by the end of 2040 about five and a half million people a year ..."
   {at: 192.55, end: 205.4, el: (at) => <Averted at={at} />},
   // "Global life expectancy is three to four years higher than today, about a year more than the world was already on course for."

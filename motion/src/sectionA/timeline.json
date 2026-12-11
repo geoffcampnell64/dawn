@@ -1,11 +1,12 @@
 {
- "_note": "v03 (10 Dec, Geoff: dead air after L3): L05v2 now starts 0.62 s after L03v2's audio ends (was 3.8 s); everything from L05v2 on moved 77 frames (3.2083 s) earlier. The people shots are 1.875 / 1.625 / 1.958 s; A03-cubezone (VOXEL) cuts in on 'hours,' 0.75 s into L05v2. Clip 'from' = seconds into the source; audio 'from'/'to' = frames into the file (L05v2 split in the silence after 'hours.' to hold the sum 1.2 s); comp 'lead' = frames its first frame is held before its own clock starts. v04 (10 Dec, RSI-paper VO re-takes L07/L09): A10 ends on the new L7 'A' (16.20 s into L7); A11 10.22 s (2.3 s hold after 'weeks', same pause as before); L09 at 71.7467 (+0.28); A12 = the RSI working-paper beat, 13.24 s to 'Anthropic says'; A13 8.06 s; L11 on (same 0.34 s pause after L9's speech) moved 0.50 s earlier. v05 (11 Dec, Review 5 + film audit): A12 = METR's 5 Nov 2026 report page, cutting at 6.40 s to the AECI two-slope chart (N1); A14's wafer clip (= Part Four's wafer) -> A14-chips, a real NASA Discover supercomputer photo (Chips.tsx); A16's hall clip (= B6-B7's hall) -> A16-copies, a code chip field filling with copies. Same times, same total. v06 (11 Dec, batch 3 re-takes): L5 = the 11 Dec take (hours, no cubes; vo/L05v3.mp3, split at frame 512 after 'eight trillion hours.'), A03 cuts in on 'hours.' 0.91 s into L5; L9 = the 11 Dec take with Anthropic's December threshold sentence (vo/L09v3.mp3, 29.15 s): A12 = METR page -> AECI chart -> Anthropic's 10 Dec AI R&D Risk Update pages, 21.28 s to the second 'Anthropic' (says); A13 to L11. Everything from L11 on moved +6.1618 s.",
+ "_note": "v03 (10 Dec, Geoff: dead air after L3): L05v2 now starts 0.62 s after L03v2's audio ends (was 3.8 s); everything from L05v2 on moved 77 frames (3.2083 s) earlier. The people shots are 1.875 / 1.625 / 1.958 s; A03-cubezone (VOXEL) cuts in on 'hours,' 0.75 s into L05v2. Clip 'from' = seconds into the source; audio 'from'/'to' = frames into the file (L05v2 split in the silence after 'hours.' to hold the sum 1.2 s); comp 'lead' = frames its first frame is held before its own clock starts. v04 (10 Dec, RSI-paper VO re-takes L07/L09): A10 ends on the new L7 'A' (16.20 s into L7); A11 10.22 s (2.3 s hold after 'weeks', same pause as before); L09 at 71.7467 (+0.28); A12 = the RSI working-paper beat, 13.24 s to 'Anthropic says'; A13 8.06 s; L11 on (same 0.34 s pause after L9's speech) moved 0.50 s earlier. v05 (11 Dec, Review 5 + film audit): A12 = METR's 5 Nov 2026 report page, cutting at 6.40 s to the AECI two-slope chart (N1); A14's wafer clip (= Part Four's wafer) -> A14-chips, a real NASA Discover supercomputer photo (Chips.tsx); A16's hall clip (= B6-B7's hall) -> A16-copies, a code chip field filling with copies. Same times, same total. v06 (11 Dec, batch 3 re-takes): L5 = the 11 Dec take (hours, no cubes; vo/L05v3.mp3, split at frame 512 after 'eight trillion hours.'), A03 cuts in on 'hours.' 0.91 s into L5; L9 = the 11 Dec take with Anthropic's December threshold sentence (vo/L09v3.mp3, 29.15 s): A12 = METR page -> AECI chart -> Anthropic's 10 Dec AI R&D Risk Update pages, 21.28 s to the second 'Anthropic' (says); A13 to L11. Everything from L11 on moved +6.1618 s. v07 (11 Dec, batch 3 r7 re-take of L13 with I. J. Good: vo/L13v3.mp3 = vo/P1/L13.mp3, 37.33 s): A17-loop cut in two around A18-good, the I. J. Good quotation card (L13 15.0 -> 25.2 s, 'In 1965 ... singularity.'); the second part resumes the loop at its own 15.0 s ('from' on a comp = seconds into the comp's clock), so the loop's clock skips the card (FeedbackLoop.tsx SH). A20 cuts on 'physical' (35.08 s), same 1.5 s tail after 'plants.'. Total 151.8885 -> 160.0685. The teacher clip starts 1.0 s into its source: its first second plays under the Part One card's dissolve at the end of OPENING (open/OpeningFull.tsx CardExit).",
  "shots": [
   {
    "at": 0,
    "dur": 1.875,
    "kind": "clip",
-   "src": "sectionA/a01v2_teacher.mp4"
+   "src": "sectionA/a01v2_teacher.mp4",
+   "from": 1.0
   },
   {
    "at": 1.875,
@@ -77,13 +78,26 @@
   },
   {
    "at": 121.2085,
-   "dur": 27.14,
+   "dur": 15.0,
    "kind": "comp",
    "src": "A17-loop"
   },
   {
-   "at": 148.3485,
-   "dur": 3.54,
+   "at": 136.2085,
+   "dur": 10.2,
+   "kind": "comp",
+   "src": "A18-good"
+  },
+  {
+   "at": 146.4085,
+   "dur": 9.88,
+   "kind": "comp",
+   "src": "A17-loop",
+   "from": 15.0
+  },
+  {
+   "at": 156.2885,
+   "dur": 3.78,
    "kind": "clip",
    "src": "sectionA/a20_towers.mp4"
   }
@@ -117,9 +131,9 @@
   },
   {
    "at": 121.2085,
-   "src": "vo/L13.mp3"
+   "src": "vo/L13v3.mp3"
   }
  ],
- "total": 151.8885,
+ "total": 160.0685,
  "city_eight": 1.96
 }

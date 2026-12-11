@@ -2,7 +2,8 @@
 // recorded words (vo/P5/words.json). Hard cuts; nothing returns to an earlier picture.
 import React from 'react';
 import {Afternoon, CARD_END, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard, SouthPole, Tug} from './Code';
-import {Animals, Desal, Industry, Steel, Tonnes, Wells} from './Charts';
+import {Animals, Desal, Tonnes, Wells} from './Charts';
+import {Plants} from './Plants';
 import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone, ZoneFuture, ZONE_CUT} from './Review5';
 import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water} from './Footage';
@@ -39,11 +40,11 @@ export const SHOTS: Shot[] = [
     : [{id: 'P5-012 courier', a: 92.73, b: 98.15, C: Courier}]),
   {id: 'P5-013 a carer: dividend + job guarantee (N63)', a: 98.15, b: 104.95 + D111, C: Care},
   {id: 'P5-014a steelworks', a: 104.95 + D111, b: 110.64 + D111, C: SteelMill},
-  {id: 'P5-014 steel CO2', a: 110.64 + D111, b: 115.75 + D111, C: Steel},
-  {id: 'P5-015 molten iron', a: 115.75 + D111, b: 119.64 + D111, C: Furnace},
+  // 11 Dec (2), viz audit O1: the Steel bar is folded into the plant map (P5-017); the furnace still opens on "Steel alone" instead
+  {id: 'P5-015 molten iron (+ steel share)', a: 110.64 + D111, b: 119.64 + D111, C: Furnace},
   {id: 'P5-016 molten oxide cell', a: 119.64 + D111, b: 131.04 + D111, C: Moe},
   {id: 'P5-016b cement', a: 131.04 + D111, b: 134.45 + D111, C: Cement},
-  {id: 'P5-017 industry share', a: 134.45 + D111, b: 148.85 + D111, C: Industry},
+  {id: 'P5-017 plant map: steel and cement turning clean (O1)', a: 134.45 + D111, b: 148.85 + D111, C: Plants},
   // batch 3: the Seedream stills (units, mass driver, tug) are rejected; placeholders until Geoff's Midjourney V9 stills
   {id: 'P5-018 mirror (PLACEHOLDER)', a: 148.85 + D111, b: 161.04 + D111, C: ({at}) => <Mirror at={at} desc="a modular chemical plant: standard process units (reactor skids, columns, pipe racks) built in a factory and set side by side" />},
   {id: 'P5-019 water', a: 161.04 + D111, b: 167.24 + D111, C: Water},

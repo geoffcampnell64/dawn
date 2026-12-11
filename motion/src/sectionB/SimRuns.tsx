@@ -39,8 +39,12 @@ export const makeDots = () => {
   return d;
 };
 
-export type GridCues = {sort: number; go: number; well: number; dont: number};
-export const gridCues = (): GridCues => ({sort: cue('L21', 'numbers'), go: cue('L21', 'go'), well: cue('L21', 'well', 1, true), dont: cue('L21', 'don')});
+// 11 Dec r7 L21 take: "This film follows one typical run among the ones that go well. We'll come back to the runs that go badly. On screen,
+// every number from the simulation carries this mark." sort on "This film", ring after "well", the rest dims on "badly"; from "carries"
+// the ringed run leaves the grid (Premise.tsx flies it to the corner, where it becomes the SIMULATION tag on "mark").
+export type GridCues = {sort: number; go: number; well: number; dont: number; fly: number; land: number};
+export const gridCues = (): GridCues => ({sort: cue('L21', ['this film', 'numbers']), go: cue('L21', 'go'), well: cue('L21', 'well', 1, true),
+  dont: cue('L21', ['badly', 'don']), fly: cue('L21', 'carries'), land: cue('L21', 'mark', 1, true) - 0.25});
 
 /** a dot's value 0..1 (its 2040 computing power within the 10-90% range), alive: a slow quantile wobble */
 export const dotV = (d: Dot, T: number) => {
@@ -63,12 +67,12 @@ export const drawGrid = (ctx: CanvasRenderingContext2D, T: number, dots: Dot[], 
     ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
   });
   const m = dots.find((d) => d.med)!;
-  if (ring > 0) { const [x, y] = pos(m.dest); ctx.strokeStyle = `rgba(245,230,222,${ring})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 14 + 30 * (1 - ring), 0, 7); ctx.stroke(); }
+  if (ring > 0 && T < c.fly) { const [x, y] = pos(m.dest); ctx.strokeStyle = `rgba(245,230,222,${ring})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 14 + 30 * (1 - ring), 0, 7); ctx.stroke(); }
 };
 
 /** the grid's type, in the camera (inside the push) */
 export const GridTags: React.FC<{T: number; dots: Dot[]; c: GridCues; o: number}> = ({T, dots, c, o}) => {
-  const goA = snap((T - c.go) / 0.4), ring = smooth((T - c.well) / 0.6);
+  const goA = snap((T - c.go) / 0.4), ring = smooth((T - c.well) / 0.6) * (1 - smooth((T - c.fly) / 0.3));
   const [mx, my] = pos(dots.find((d) => d.med)!.dest);
   return <Svg>
     <g opacity={o}>
@@ -76,9 +80,9 @@ export const GridTags: React.FC<{T: number; dots: Dot[]; c: GridCues; o: number}
       {goA > 0 && <g opacity={goA}>
         <line x1={GX - 20} x2={GX + COLS * PITCH} y1={SPLIT} y2={SPLIT} stroke={K.line} strokeWidth={1} />
         <Tag x={GX - 16} y={GY + 8} t="go well" size={22} anchor="end" />
-        <Tag x={GX - 16} y={SPLIT + 30} t="don't" size={22} anchor="end" c={K.mist} />
+        <Tag x={GX - 16} y={SPLIT + 30} t="the rest" size={22} anchor="end" c={K.mist} />
       </g>}
-      {ring > 0.6 && <g opacity={smooth((ring - 0.6) / 0.4)}>
+      {ring > 0.6 && <g opacity={smooth((ring - 0.6) / 0.4)}>   {/* (ring fades as the run flies to the corner) */}
         <Tag x={GX} y={GY - 30} t="a typical run that goes well: the one we follow" size={28} />
         <line x1={GX + 600} x2={mx} y1={GY - 38} y2={my - 15} stroke={K.white} strokeWidth={1} />
       </g>}

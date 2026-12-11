@@ -188,14 +188,17 @@ const Stack: React.FC<{s: number}> = ({s}) => {
         <line x1={RX} x2={RX} y1={BASE_Y} y2={BASE_Y - 1000 * S * mm} stroke={COOL_G} strokeWidth={3} />
         <line x1={RX - 10} x2={RX + 10} y1={BASE_Y} y2={BASE_Y} stroke={COOL_G} strokeWidth={2} />
         <line x1={RX - 10} x2={RX + 10} y1={BASE_Y - 1000 * S * mm} y2={BASE_Y - 1000 * S * mm} stroke={COOL_G} strokeWidth={2} />
-        <Tag x={RX + 20} y={BASE_Y - 1000 * S + 34} t="1 mm" size={38} c={COOL_G} />
-        <Tag x={RX + 20} y={BASE_Y - 1000 * S + 64} t="up the stack" size={20} c={COOL_G} mono />
+        <Tag x={RX + 20} y={BASE_Y - 1000 * S + 96} t="1 mm" size={38} c={COOL_G} />
+        <Tag x={RX + 20} y={BASE_Y - 1000 * S + 124} t="up the stack" size={20} c={COOL_G} mono />
       </g>
       {/* 1 cm, across a board: ten times as far, off the screen */}
       <g opacity={cm}>
-        <line x1={SX0} x2={SX0 + 10000 * S * cm} y1={BASE_Y + 134} y2={BASE_Y + 134} stroke={STEEL} strokeWidth={3} />
-        <line x1={SX0} x2={SX0} y1={BASE_Y + 122} y2={BASE_Y + 146} stroke={STEEL} strokeWidth={2} />
-        <Tag x={SX0 + 4} y={BASE_Y + 118} t="1 cm across a circuit board: ten times as far, off the screen →" size={22} c={STEEL} mono />
+        {/* r7: the ruler runs along the board itself; its words sit in the right-hand column, out of the subtitle band */}
+        <line x1={SX0} x2={SX0 + 10000 * S * cm} y1={BASE_Y + 51} y2={BASE_Y + 51} stroke={STEEL} strokeWidth={3} />
+        <line x1={SX0} x2={SX0} y1={BASE_Y + 39} y2={BASE_Y + 63} stroke={STEEL} strokeWidth={2} />
+        <Tag x={RX + 20} y={560} t="1 cm across a circuit board" size={26} c={STEEL} />
+        <Tag x={RX + 20} y={590} t="ten times as far: along the board," size={19} c={STEEL} mono />
+        <Tag x={RX + 20} y={614} t="off the screen →" size={19} c={STEEL} mono />
       </g>
     </Svg>
   </>;

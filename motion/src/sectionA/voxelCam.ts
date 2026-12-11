@@ -51,12 +51,13 @@ export const poseA = (t: number): Pose => {
 // ninety thousand", "roughly twenty thousand", "more than eighty trillion", "about nine thousand").
 const w25 = (w: string | string[], n = 1, end = false) => cueIn(P1.L25 as Word[], 'L25', w, n, end);
 // 11 Dec re-take (hours, not cubes): "By the start of 2030 they do about two hundred trillion hours of it a year. By 2040 that
-// has grown nearly a thousand times." (keys cubes/cubes2 now sit on "hours" and "times").
+// has grown nearly a thousand times." (keys cubes/cubes2 now sit on "hours" and "times"). 11 Dec r7 take: "By 2040 that has grown more
+// than eight hundred times." (n2040 = "more than eight", n000 = "eight hundred": the leap lands on the number; `more` = the second one).
 export const KB = {
   machines: w25('machines'), y2028: w25('2028'), by: w25('by'), y2030: w25('2030'), n2030: w25(['two hundred', '200']), cubes: w25('hours'),
-  by2: w25('by', 2), y2040: w25('2040'), n2040: w25(['nearly']), n000: w25(['thousand', '1000']), cubes2: w25('times'),
+  by2: w25('by', 2), y2040: w25('2040'), n2040: w25(['more than eight', 'nearly']), n000: w25(['eight hundred', '800', 'thousand']), cubes2: w25('times'),
   ratio: w25(['roughly']), nRatio: w25(['twenty thousand', '20']), all: w25('all'),
-  nFull: w25(['eighty', '80']), full: w25('full'), more: w25('more'), nPer: w25(['nine thousand', '9']), alive: w25('alive'), by3: w25('by', 3),
+  nFull: w25(['eighty', '80']), full: w25('full'), more: w25('more', 2), nPer: w25(['nine thousand', '9']), alive: w25('alive'), by3: w25('by', 3),
 };
 const KBb = KB;
 export const V_PASS = CN.today.thinkData;                     // human thinking work today (ILO 2026, 1.911): the data's crossing

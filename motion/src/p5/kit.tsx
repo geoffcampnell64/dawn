@@ -46,19 +46,23 @@ export const P5_END = LAST.start + LAST.dur + 2.0;          // ~2 s after the la
 export const useT = (at: number) => at + useCurrentFrame() / FPS;
 
 // ---- captions and labels ----
-// small mono source caption, bottom-left (house rule: every real image and chart states its source)
-export const Caption: React.FC<{t: string; o?: number; c?: string}> = ({t, o = 1, c = '#D8D2CA'}) => (
-  <div style={{position: 'absolute', left: 64, bottom: 40, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.92 * o,
-    textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>
+// small mono source caption. G9 (docs/viz_audit.md §5; 11 Dec (2)): out of the subtitle band, one line under the title / label
+// block, top-left (x 110, y 178). `tr`: top-right, right-aligned under the SIMULATION tag's place. `top` moves it.
+export const Caption: React.FC<{t: string; o?: number; c?: string; tr?: boolean; top?: number}> = ({t, o = 1, c = '#D8D2CA', tr = false, top}) => (
+  <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: 760, textAlign: 'right'} : {left: 110, top: top ?? 178, maxWidth: 1640}),
+    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.92 * o, textShadow: '0 1px 3px rgba(0,0,0,0.9)'} as React.CSSProperties}>{onScreen(t)}</div>
 );
-// a soft floor so type reads on footage (no glow; only darkens the bottom)
-export const Floor: React.FC<{o?: number; from?: number}> = ({o = 1, from = 58}) =>
-  <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,0) ${from}%, rgba(0,0,0,0.66) 100%)`, opacity: o}} />;
-// direct label on footage (narrator face), bottom-left above the caption
-export const Label: React.FC<{t: string; o?: number; y?: number; size?: number; sub?: string}> = ({t, o = 1, y = 104, size = 44, sub}) => (
-  <div style={{position: 'absolute', left: 64, bottom: y, opacity: o}}>
+// a soft shade so type reads on footage (no glow): darkens the top, where the labels sit (G9), and the bottom, where subtitles sit
+export const Floor: React.FC<{o?: number; from?: number}> = ({o = 1, from = 58}) => <>
+  <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,0) ${from}%, rgba(0,0,0,0.5) 100%)`, opacity: o}} />
+  <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 14%, rgba(0,0,0,0) 28%)', opacity: o}} />
+</>;
+// direct label on footage (narrator face). G9: top-left, where the chart titles sit (x 110, y 64); `tr` = top-right under the
+// SIMULATION tag (for chart shots whose top-left holds the title). `y` is kept for old calls and ignored.
+export const Label: React.FC<{t: string; o?: number; y?: number; size?: number; sub?: string; tr?: boolean}> = ({t, o = 1, size = 44, sub, tr = false}) => (
+  <div style={{position: 'absolute', ...(tr ? {right: 64, top: 100, textAlign: 'right'} : {left: 110, top: 64}), opacity: o} as React.CSSProperties}>
     <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: size, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)', fontVariantNumeric: 'tabular-nums'}}>{t}</div>
-    {sub && <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#D8D2CA', marginTop: 6, textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{sub}</div>}
+    {sub && <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#E8DCCB', marginTop: 6, textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{sub}</div>}
   </div>
 );
 // a label at (x, y) on a chart or diagram

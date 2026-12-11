@@ -70,6 +70,8 @@ export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: numb
 export const ShotStart = React.createContext(0);                    // the shot's LIVE start (seconds from L75), set by P3B
 // this frame's time in v03 seconds (p3b/time.ts): every literal time in src/p3b is in v03 time
 export const useS = () => toOld(useCurrentFrame() / FPS + React.useContext(ShotStart));
+// this frame's time in LIVE P3B seconds (pair with time.ts wl()): for beats under words the v03 take never said
+export const useLive = () => useCurrentFrame() / FPS + React.useContext(ShotStart);
 export const Says: React.FC<{at: number; big: string; small?: string; y?: number; until?: number}> = ({at, big, small, y = 700, until = 999}) => {
   const s = useS(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <>

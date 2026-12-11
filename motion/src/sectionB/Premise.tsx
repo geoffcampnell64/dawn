@@ -30,7 +30,7 @@ import {SimTag} from '../lib/SimTag';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {cue, hash, lin, lineStart, smooth, snap, useCanvas, useT} from './kit';
 import {CLIMB, CURVE, TODAY_TAG} from '../charts/curves';
-import {C, GridAreas, GridTags, N, OUTCOME, Y, drawGrid, gridCues, makeDots} from './SimRuns';
+import {C, Dot, GridAreas, GridCues, GridTags, N, OUTCOME, Y, drawGrid, gridCues, makeDots, pos} from './SimRuns';
 import TR from '../data/wg5_traces.json';
 import AIF from '../data/aif_dists.json';
 import wg5 from '../data/wg5_runs.json';
@@ -50,10 +50,13 @@ const fmt = (v: number) => v < 10 ? '×' + v.toFixed(1) : v < 100 ? '×' + Math.
 const STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
 
 // ---- the three rungs: name, one-line definition, and the words that bring each in (first match wins; edit here after a re-take) ----
-type Def = {term: string; def: string; at: () => number};
-const DEFS: Def[] = [
+// `long`/`said` (11 Dec r7 L23 take, "Many people call that point AGI, artificial general intelligence."): the Hall (HallV3.tsx) lands the
+// same AGI definition on the spoken "AGI"; the ladder here keeps it from L19 so the AI Impacts lane has its name.
+type Def = {term: string; def: string; at: () => number; long?: string; said?: () => number};
+export const DEFS: Def[] = [
   {term: 'automated AI researcher', def: 'an AI that does the work of the best AI researchers', at: () => cue('L19', ['automated', 'researcher'])},
-  {term: 'AGI', def: 'matches a skilled professional at most thinking work', at: () => cue('L19', '2029', 1, true) + 0.35},
+  {term: 'AGI', def: 'matches a skilled professional at most thinking work', at: () => cue('L19', '2029', 1, true) + 0.35,
+    long: 'artificial general intelligence', said: () => cue('L23', 'AGI')},
   {term: 'superintelligence', def: 'far beyond the best people at almost all thinking work', at: () => cue('L19', ['super', 'superintelligence'])},
 ];
 
@@ -119,7 +122,9 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const aifA = smooth(lin(T, cFut, cFut + 0.9)) * bigA, logoA = snap(lin(T, cFut - 0.1, cFut + 0.3)) * bigA;
   const espA = smooth(lin(T, defAt[1], defAt[1] + 0.8)) * bigA;
   const anthA = smooth(lin(T, cEcon, cEcon + 0.6)) * bigA, betA = snap(lin(T, cBet, cBet + 0.35)) * bigA;
-  const simAt = cL21 + 0.5 - t0;
+  // the tag's birth (L21 "carries this mark"): the ringed typical run leaves the grid on "carries" and flies to the top-right corner,
+  // where it flattens into the tag's dash glyph and the SIMULATION tag (lib/SimTag) comes up on "mark"
+  const simAt = gc.land - t0;
 
   const dots = useMemo(makeDots, []);
   const canvas = useCanvas((ctx) => {
@@ -309,7 +314,30 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     <GridAreas T={T} c={gc} />
     <div style={{opacity: morph}}><Title t="Ten thousand runs" sub="one set of policy choices · one dot = one simulated future, coloured by how it went" /></div>
     {cap && <div style={{position: 'absolute', left: morph > 0.5 ? 110 : 64, top: morph > 0.5 ? 196 : 22, right: 360, fontFamily: F_MACHINE, fontSize: 16, lineHeight: 1.35, color: MISTC}}>{cap}</div>}
+    <TagFlight T={T} t0={t0} gc={gc} dots={dots} push={push} />
     <SimTag at={simAt} />
   </AbsoluteFill>;
 };
 
+
+// the ring's flight (screen px): from the typical run's dot in the grid (inside the shot's push, origin 600,600) to the tag's dash glyph
+// (lib/SimTag: right-aligned at 1856, 20 px mono "SIMULATION" with 0.18 em tracking = 156 px, a 10 px gap, the 23 x 4 glyph: centre
+// ~1678, 60). On the way the ring shrinks; in the last 40 % it flattens into a dashed bar the width of the glyph, then hands over.
+const GLYPH: [number, number] = [1678.5, 60];
+const TagFlight: React.FC<{T: number; t0: number; gc: GridCues; dots: Dot[]; push: number}> = ({T, gc, dots, push}) => {
+  if (T < gc.fly || T > gc.land + 0.4) return null;
+  const m = dots.find((d) => d.med)!, [gx, gy] = pos(m.dest);
+  const x0 = 600 + (gx - 600) * push, y0 = 600 + (gy - 600) * push;
+  const u = lin(T, gc.fly, gc.land), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const x = x0 + (GLYPH[0] - x0) * e, y = y0 + (GLYPH[1] - y0) * e - 120 * Math.sin(Math.PI * e);   // a shallow arc up and over
+  const flat = smooth(lin(u, 0.6, 1)), r = 14 - 2.5 * smooth(lin(u, 0, 0.6));
+  const rx = r + (11.5 - r) * flat, ry = r * (1 - flat) + 2 * flat, g = smooth(lin(flat, 0.45, 0.85));   // ring -> the two dashes
+  const o = 1 - lin(T, gc.land, gc.land + 8 / 24);                       // out as the tag's own 8-frame fade comes in
+  return <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+    <g opacity={o}>
+      <g opacity={1 - g}><ellipse cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke="rgba(245,230,222,1)" strokeWidth={2} />
+        <circle cx={x} cy={y} r={3.2} fill={OUTCOME.well} /></g>
+      <g opacity={g} fill="rgba(230,225,216,0.85)"><rect x={x - 11.5} y={y - 1.5} width={9} height={3} /><rect x={x + 2.5} y={y - 1.5} width={9} height={3} /></g>
+    </g>
+  </svg>;
+};

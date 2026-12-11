@@ -18,6 +18,24 @@ const SUN: Record<number, number> = {1: 0.12, 2: 0.04, 3: 0.35, 4: 0.62, 5: 0.85
 const TITLE: Record<number, string> = {1: 'The Two Crossovers', 2: 'The Takeoff and the Pact', 3: 'The Mind', 4: 'The Engine', 5: 'The Hands', 6: 'The Home'};
 const SPAN: Record<number, [number, number]> = {1: [2026.9, 2041.2], 2: [2027, 2030], 3: [2026.9, 2040], 4: [2026.9, 2040], 5: [2030, 2040], 6: [2026.9, 2040]};
 const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+// Part card subtitles (Geoff, 11 Dec batch 3: "tag + a line under each Part title"; docs/premise_audit.md proposal 3): one quiet line under
+// every Part title, led by the SIMULATION tag's dash glyph (lib/SimTag), so each Part opens with a premise reminder and no narration.
+// Years = the stretch of the run each Part covers. Same style and size on every card (P7's card, p7/Card.tsx, uses CardSub too).
+export const SUBTITLE: Record<number, string> = {
+  1: 'today, and the simulated run that goes well · 2026–2040',
+  2: 'the simulated run that goes well · 2027–2030',
+  3: 'the simulated run that goes well · 2029–2040 · science and medicine dates: expert forecasts',
+  4: 'the simulated run that goes well · 2027–2040',
+  5: 'the simulated run that goes well · 2030–2040',
+  6: 'the simulated run that goes well · 2027–2040',
+  7: 'the runs that go badly, and the one that goes well · 2027–2040',
+};
+/** the line under a Part title: in the title block's flow (so a two-line title pushes it down), fades in after the title */
+export const CardSub: React.FC<{part: number; s: number; ink: string}> = ({part, s, ink}) =>
+  <div style={{display: 'flex', alignItems: 'center', gap: 14, marginTop: 34, marginLeft: 10, opacity: 0.8 * fade(s, 1.1, 2.1)}}>
+    <svg width={30} height={6} style={{flex: 'none'}}><rect x={0} y={1} width={11} height={4} fill={ink} /><rect x={17} y={1} width={11} height={4} fill={ink} /></svg>
+    <span style={{fontFamily: F_MACHINE, fontSize: 26, letterSpacing: '0.02em', color: ink, whiteSpace: 'nowrap'}}>{SUBTITLE[part]}</span>
+  </div>;
 
 const Field: React.FC<{f: (x: number, y: number) => number; stops: Stop[]; table: Uint8ClampedArray; frame: number; deps: unknown[]}> = ({f, stops, table, frame, deps}) => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -100,9 +118,11 @@ export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: '
       <AbsoluteFill style={{background: overlay ? 'transparent' : spectral ? '#EDEAE3' : '#040404'}}>
         {!overlay && <Field f={f} stops={spectral ? SPECTRAL : SPACE} table={spectral ? S_LUT : D_LUT} frame={frame} deps={[frame, part, mode]} />}
         <div style={{position: 'absolute', left: 160, top: 250, ...mono, color: dim, opacity: fade(s, 0.2, 1.0)}}>Part {WORDS[part]}</div>
-        <div style={{position: 'absolute', left: 150, top: 300, width: 1500, ...wide(200), fontSize: 170, lineHeight: 1.0, letterSpacing: '-0.03em',
-          color: ink, opacity: fade(s, 0.3, 1.6)}}>
-          {TITLE[part]}
+        <div style={{position: 'absolute', left: 150, top: 300, width: 1500}}>
+          <div style={{...wide(200), fontSize: 170, lineHeight: 1.0, letterSpacing: '-0.03em', color: ink, opacity: fade(s, 0.3, 1.6)}}>
+            {TITLE[part]}
+          </div>
+          <CardSub part={part} s={s} ink={spectral ? dim : '#D9C7B4'} />
         </div>
         <Ruler s={s} part={part} y={ry} ink={ink} dim={dim} gap={spectral ? '#111110' : '#D03A1F'} />
       </AbsoluteFill>

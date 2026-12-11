@@ -7,10 +7,17 @@
 // Coin: P1-004 (Blender) rendered; P1-004a (the hang) is its last test still until rendered.
 // v10 (Geoff, review 3): the Wells shot rebuilt so both moves are plain to see (type/WellsEarth: one camera move from frame 0,
 // ease-in to a constant rate; the key line bolds on a variable weight, a light sweep, then the rest dissolves word by word).
+// v13 (11 Dec, batch 3): the Part One card gets the agreed exit (cardout/CardExit: cool-down + micro-descent), built on this card's own
+// layers: after the card line ("...the two crossovers." ends E) the type fades, the heat recedes into the limb (TitleMove exitE/exitN),
+// the card pushes 4% toward the limb and dissolves into Section A's first shot (the teacher, sectionA/a01v2_teacher.mp4), whose first
+// second plays under the dissolve in OPENING's last 24 frames; SECTION-A picks the clip up 1.0 s in (timeline.json v07), so the two
+// renders join on a continuous shot. The card holds 0.7 s longer (END +0.7 s) to give the exit its breath; the subtitle line under the
+// title comes from type/HeatFrames (CardSub).
 // v09 (Geoff, 10 Dec): the Wells line bolds then brightens; the Earth eases into a constant slow spin; the survey's yellow
 // highlighter as in Section A; the coin holds 3 frames longer into the burst (taken from the next holds, so the VO is unmoved).
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {exitCurves} from '../cardout/CardExit';
 import {FPS} from '../lib/theme';
 import {WellsEarth} from '../type/WellsEarth';
 import {HeatFrames} from '../type/HeatFrames';
@@ -22,9 +29,20 @@ export const L1 = 9.0;                                         // the narration 
 const CUT = {think: 1.80, port: 4.0, phys: 7.71, paper: 11.42, coin: 15.10, burst: 19.40, lineEnd: 21.44};
 export const BURST_AT = L1 + CUT.burst, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
 export const L15_AT = TITLE_AT + 0.5;                          // the title is spoken 0.5 s into the Earth (after ~3.2 s of no speech)
-export const L17_AT = L15_AT + 5.6, END = L17_AT + 2.6 + 1.0;     // the title holds ~3.5 s after it is spoken
+export const L17_AT = L15_AT + 5.6, END = L17_AT + 2.6 + 1.7;     // the title holds ~3.5 s after it is spoken; the card ~2.1 s after L17 (its exit)
 const XF = 1.2;                                                // title -> Part One: the heat bloom starts this long before L17
 export const OPENING_FRAMES = sec(END);
+// the card's exit (CardExit timing, opening clock): E = the end of L17's speech ("crossovers." 2.18 s in); Section A's first clip starts
+// under the card 24 frames before the cut (= its 1.0 s in-point in SECTION-A), and the dissolve ends exactly on the cut (N + 0.27 = END)
+export const CARD_E = L17_AT + 2.18, A_IN = (OPENING_FRAMES - 24) / FPS, CARD_N = A_IN + 0.73;
+const CardLayer: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const t = useCurrentFrame() / FPS, {k, o} = exitCurves(t, CARD_E, CARD_N);
+  return <AbsoluteFill style={{zIndex: 2, opacity: o}}><AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '60% 80%'}}>{children}</AbsoluteFill></AbsoluteFill>;
+};
+const CardType: React.FC = () => {                               // the type fades first (its own clock starts at L17_AT - 0.3)
+  const t = useCurrentFrame() / FPS + L17_AT - 0.3;
+  return <AbsoluteFill style={{opacity: exitCurves(t, CARD_E, CARD_N).typeO}}><HeatFrames variant="part" part={1} mode="thermal" overlay /></AbsoluteFill>;
+};
 
 // a slow push (1.00 -> 1.10) toward the lower left, where the cutting head and the molten cut are
 const SlowPush: React.FC<{children: React.ReactNode}> = ({children}) => {
@@ -48,8 +66,13 @@ export const OpeningFull: React.FC = () => {
     <Sequence from={at(L1 + CUT.coin)} durationInFrames={span(L1 + CUT.coin, BURST_AT) + HOLDS[0]}><OffthreadVideo src={staticFile('open/coin_cont.mp4')} muted /></Sequence>
     {/* no cut: the title's Earth slides into the Part card's place and heat vision blooms out of its limb; the Part One
         type and ruler come up over it */}
-    {seg(TITLE_AT, END, <TitleMove titleAt={L15_AT - TITLE_AT} outAt={L17_AT - XF - 1.0 - TITLE_AT} heatAt={L17_AT - XF - TITLE_AT} />)}
-    {seg(L17_AT - 0.3, END, <HeatFrames variant="part" part={1} mode="thermal" overlay />)}
+    {/* Section A's first shot, under the card's dissolve (frames 0-23 of the clip; SECTION-A starts it at frame 24) */}
+    <Sequence from={OPENING_FRAMES - 24}><OffthreadVideo src={staticFile('sectionA/a01v2_teacher.mp4')} muted /></Sequence>
+    <CardLayer>
+      {seg(TITLE_AT, END, <TitleMove titleAt={L15_AT - TITLE_AT} outAt={L17_AT - XF - 1.0 - TITLE_AT} heatAt={L17_AT - XF - TITLE_AT}
+        exitE={CARD_E - at(TITLE_AT) / FPS} exitN={CARD_N - at(TITLE_AT) / FPS} />)}
+      {seg(L17_AT - 0.3, END, <CardType />)}
+    </CardLayer>
     <Sequence from={at(L1)}><Audio src={staticFile('open/L01.mp3')} /></Sequence>
     <Sequence from={at(L15_AT)}><Audio src={staticFile('open/L15.mp3')} /></Sequence>
     <Sequence from={at(L17_AT)}><Audio src={staticFile('open/L17.mp3')} /></Sequence>

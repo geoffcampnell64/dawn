@@ -19,13 +19,16 @@ import {Caption, INKS, hash, rng, smooth, snap, useCanvas} from './kit';
 import {SimTag} from '../lib/SimTag';
 import {cueIn, Word} from './spoken';
 import hall from './hall.json';
-import l23 from '../../../vo/P1v2/L23.words.json';
+import {DEFS} from './Premise';
+import {F_NARRATOR} from '../lib/theme';
+import l23 from '../../../vo/P1/L23.words.json';   // 11 Dec r7 take (ends "Many people call that point AGI, artificial general intelligence.")
 
 export type V3 = 'D' | 'E';
 const WD = l23 as unknown as Word[];
-const w = (word: string, n = 1) => cueIn(WD, 'L23 (vo/P1v2)', word, n);
+const w = (word: string, n = 1) => cueIn(WD, 'L23', word, n);
 const U = {country: w('country'), data: w('data'), first: w('first'), works: w('works'), inside: w('inside'), building: w('building'), next: w('next'),
-  that: w('that changes'), once: w('once'), skilled: w('skilled'), job: w('job'), start: w('start'), finish: w('finish')};
+  that: w('that changes'), once: w('once'), skilled: w('skilled'), job: w('job'), start: w('start'), finish: w('finish'),
+  agi: w('AGI'), artificial: w('artificial')};
 
 // ---- 3D ----
 type V = [number, number, number];
@@ -602,5 +605,16 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
     <Caption under t="simulation (v5), typical run that goes well · halls and model generations illustrative" o={capB} />
     <Caption under t="illustrative · the internet, simplified" o={capC} />
     {rd > 0 && <div style={{opacity: rd}}><SimTag at={0} /></div>}
+    {/* L23 r7 take: "Many people call that point AGI, artificial general intelligence." The ladder's AGI definition (Premise.tsx DEFS)
+        lands on "AGI", top-left where the count stood (it left on "That changes"), on a soft black field */}
+    {u >= U.agi - 0.05 && <div style={{position: 'absolute', left: 0, top: 0, width: 980, height: 330, opacity: snap((u - U.agi + 0.05) / 0.35),
+      background: 'radial-gradient(ellipse 70% 62% at 34% 40%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.82) 55%, rgba(0,0,0,0) 100%)'}}>
+      <div style={{position: 'absolute', left: 64, top: 70, display: 'flex', alignItems: 'baseline', gap: 22}}>
+        <span style={{fontFamily: F_NARRATOR, fontWeight: 500, fontSize: 56, fontStretch: '115%', color: '#F2F2EE'}}>{DEFS[1].term}</span>
+        <span style={{fontFamily: F_NARRATOR, fontWeight: 300, fontSize: 30, fontStretch: '115%', color: '#F2F2EE', opacity: snap((u - U.artificial + 0.05) / 0.35)}}>{DEFS[1].long}</span>
+      </div>
+      <div style={{position: 'absolute', left: 66, top: 150, fontFamily: F_NARRATOR, fontWeight: 300, fontSize: 30, lineHeight: 1.3, color: '#D9D5CC',
+        opacity: snap((u - U.artificial - 0.5) / 0.4)}}>{DEFS[1].def}</div>
+    </div>}
   </AbsoluteFill>;
 };

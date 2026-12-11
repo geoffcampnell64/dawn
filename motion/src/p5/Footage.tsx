@@ -50,9 +50,11 @@ export const SteelMill: React.FC<P> = ({at}) => { const s = useT(at);
     <Label t="heavy industry" o={fade(s, at + 0.5, at + 1.0)} />
     </F>; };
 // L111 "burning coal to strip the oxygen out of iron ore"
-export const Furnace: React.FC<P> = ({at}) => { const s = useT(at);
-  return <F><Still25 img="p5/furnace.jpg" push={0.07} drift={[0.02, 0.006]} /><Floor />
-    <Label t="coal strips the oxygen from iron ore" o={fade(s, at + 0.4, at + 0.9)} />
+// 11 Dec (2): opens on "Steel alone produces seven to nine percent" (the Steel bar is folded into the P5-017 plant map)
+export const Furnace: React.FC<P> = ({at}) => { const s = useT(at), t7 = cue('L111', 'seven'), tB = cue('L111', 'because');
+  return <F><Still25 img="p5/furnace.jpg" push={0.09} drift={[0.025, 0.006]} /><Floor />
+    <Label t="steel: 7 to 9 % of the world's CO₂" o={fade(s, t7 - 0.2, t7 + 0.3) * (1 - fade(s, tB - 0.4, tB - 0.1))} />
+    <Label t="coal strips the oxygen from iron ore" o={fade(s, tB - 0.1, tB + 0.4)} />
     </F>; };
 // L111 "alongside cement made without fossil-fired kilns"
 export const Cement: React.FC<P> = ({at}) => { const s = useT(at);

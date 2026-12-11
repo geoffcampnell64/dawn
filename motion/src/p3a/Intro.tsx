@@ -1,5 +1,7 @@
 // P3A intro (Geoff, 10 Dec: "too much dead screen time" between the Part card and the maths). One beat per phrase of L65's
-// first two sentences (docs/p3_intro_fix.md):
+// first two sentences (docs/p3_intro_fix.md). 11 Dec L65 re-take: "In the run this film follows, by 2030 ... combined. Science is
+// where that shows first." -> "the run this film follows" is set on its words (then gives way to "2030") with the SIMULATION tag
+// (lib/SimTag) from "run"; cues "Science" / "combined." follow the new take.
 //   "By 2030 machines do far more thinking work than all the people on Earth combined,"  -> ThinkingWork (code, variant flag)
 //   "and science is where that shows first. It has already started in ..."             -> Observatory (real footage)
 //   "... mathematics"                                                                   -> the River starts (River.tsx)
@@ -11,6 +13,7 @@ import {F_MACHINE, F_NARRATOR} from '../lib/theme';
 import {FPS, L} from './timing';
 import l65 from '../../../vo/P3/L65.words.json';
 import labour from '../data/labour.json';
+import {SimTag} from '../lib/SimTag';
 
 const A = L.L65;
 const W65 = l65 as [string, number, number][];
@@ -20,7 +23,7 @@ const MACH = Y2030.machine_thinking_Thr, PEOP = Y2030.human_thinking_Thr;     //
 
 // ---- shot boundaries (Part time). The card dissolves out over ThinkingWork (cardout/CardExit); the footage arrives just before
 // "science"; the River dissolves in so that it is fully up, and starts drawing, on "mathematics".
-export const SCI_IN = w65('science') - 0.25, SCI_X = 0.3;                      // footage dissolve: SCI_IN -> SCI_IN + SCI_X
+export const SCI_IN = w65('Science') - 0.25, SCI_X = 0.3;                      // footage dissolve: SCI_IN -> SCI_IN + SCI_X
 export const RIV_IN = w65('mathematics,') - 0.25, RIV_X = 0.35;              // River dissolve: RIV_IN -> RIV_IN + RIV_X
 
 // Option for "far more thinking work than all the people on Earth combined" (stills: review/options/p3_intro/):
@@ -53,7 +56,7 @@ const useCanvas = (t: number, draw: (ctx: CanvasRenderingContext2D, t: number) =
 
 // word cues (Part time)
 const T_2030 = w65('twenty'), T_MACH = w65('machines'), T_THINK = w65('thinking'), T_ALL = w65('all'), T_PEOPLE = w65('people'),
-  T_EARTH = w65('Earth'), T_COMB = w65('combined,');
+  T_EARTH = w65('Earth'), T_COMB = w65('combined.'), T_RUN = w65('run');
 
 // ======================= option 'lines' =======================
 const NM = 200, NP = Math.round(PEOP), GAP = 2.6;  // 200 lines, matching Part One's spoken "about two hundred cubes" (data: 225); people 2
@@ -107,6 +110,7 @@ const drawLines = (ctx: CanvasRenderingContext2D, t: number) => {
   }
   ctx.restore();
   // type (screen space)
+  text(ctx, 'in the run this film follows', 80, 128, TY.key, STEEL_L, rp(t, T_RUN - 0.1, T_RUN + 0.4) * (1 - rp(t, T_2030 - 0.35, T_2030 - 0.05)));
   text(ctx, '2030', 80, 128, TY.hero, PAPER, rp(t, T_2030 - 0.25, T_2030 + 0.35), {w: 600});
   ctx.font = `600 ${TY.hero}px ${F_NARRATOR}`; const yw = ctx.measureText('2030').width;
   text(ctx, 'thinking work done in a year', 80 + yw + 22, 128, TY.body, STEEL_L, rp(t, T_THINK - 0.1, T_THINK + 0.5));
@@ -125,6 +129,7 @@ const T_END = SCI_IN + SCI_X;
 const SCALE = 1700 / (RM * (T_END - T_2030));                                 // px per hour, one scale for both tapes
 const drawCount = (ctx: CanvasRenderingContext2D, t: number) => {
   const el = Math.max(0, t - T_2030), hm = RM * el, hp = RPp * el;
+  text(ctx, 'in the run this film follows', 80, 128, TY.key, STEEL_L, rp(t, T_RUN - 0.1, T_RUN + 0.4) * (1 - rp(t, T_2030 - 0.35, T_2030 - 0.05)));
   text(ctx, '2030', 80, 128, TY.hero, PAPER, rp(t, T_2030 - 0.25, T_2030 + 0.35), {w: 600});
   ctx.font = `600 ${TY.hero}px ${F_NARRATOR}`; const yw = ctx.measureText('2030').width;
   text(ctx, 'hours of thinking work done since “2030”', 80 + yw + 22, 128, TY.body, STEEL_L, rp(t, T_THINK - 0.1, T_THINK + 0.5));
@@ -142,7 +147,7 @@ const drawCount = (ctx: CanvasRenderingContext2D, t: number) => {
 
 export const ThinkingWork: React.FC<{at: number; variant?: IntroVariant}> = ({at, variant = INTRO_VARIANT}) => {
   const t = at + useCurrentFrame() / FPS;
-  return useCanvas(t, variant === 'count' ? drawCount : drawLines);
+  return <>{useCanvas(t, variant === 'count' ? drawCount : drawLines)}<SimTag at={T_RUN - at} /></>;
 };
 
 // "science is where that shows first": Roque de los Muchachos Observatory, La Palma, as the cloud sea moves at sunset (real

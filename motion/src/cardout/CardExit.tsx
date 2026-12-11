@@ -41,6 +41,16 @@ export const cardStage = (part: number, lon: number) => {
 // Earth's own drift curve (earth/Earth.tsx), continued linearly past its old end so the drift never stops or jumps
 const driftE = (u: number) => u <= 1 ? (u * u * (3 - 2 * u)) * 0.5 + u * 0.5 : 1 + 0.5 * (u - 1);
 
+/** the exit's curves at Part time t (s): type opacity, heat-radius factor, sun slide, push scale factor, card-layer opacity. Shared by
+ *  CardExit and the Part One card (open/OpeningFull.tsx), which builds its card from the opening's title move rather than an Earth here. */
+export const exitCurves = (t: number, E: number, N: number, push = 0.04) => ({
+  typeO: 1 - io(t, E + 0.22, E + 1.02),
+  heatK: 1 - io(t, E + 0.37, E + 1.97),
+  sunK: io(t, E - 0.03, E + 0.87),
+  k: 1 + push * io(t, E, N + 0.27),
+  o: 1 - io(t, N - 0.73, N + 0.27),
+});
+
 export const CardExit: React.FC<{
   E: number; N: number;
   earth: EarthProps;                 // the card's Earth as approved; dLon is spread over `span`
@@ -52,13 +62,10 @@ export const CardExit: React.FC<{
   const f = useCurrentFrame(), t = f / FPS;
   const F0 = Math.round(span * FPS);
   const lon = (earth.lon ?? 0) + (earth.dLon ?? 0) * driftE(f / Math.max(1, F0 - 1));
-  const typeO = 1 - io(t, E + 0.22, E + 1.02);
-  const heatR = (earth.heatR ?? 1.45) * (1 - io(t, E + 0.37, E + 1.97));
-  const sunK = io(t, E - 0.03, E + 0.87);
+  const {typeO, heatK, sunK, k, o} = exitCurves(t, E, N, push);
+  const heatR = (earth.heatR ?? 1.45) * heatK;
   const sunLon = sunTo === undefined ? earth.sunLon : lerp(earth.sunLon ?? 0, sunTo, sunK);
   const dawn = dawnTo === undefined ? earth.dawn : lerp(earth.dawn ?? 0, dawnTo, sunK);
-  const k = 1 + push * io(t, E, N + 0.27);
-  const o = 1 - io(t, N - 0.73, N + 0.27);
   return <AbsoluteFill style={{zIndex: 2, opacity: o, background: '#000'}}>
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: origin}}>
       <Earth {...earth} lon={lon} dLon={0} heatR={heatR} sunLon={sunLon} dawn={dawn} />

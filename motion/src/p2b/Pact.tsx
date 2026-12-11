@@ -84,11 +84,12 @@ export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
   const cover = intro ? smooth(u01(gather, 0.7, 1)) : 1;
   const intlLeaf = <Leaf title="INTERNATIONAL HALF" sub="keeps the takeoff under control" subO={intro ? a(c.keeps - 0.1) : 1} rule={COL.machine_cool} glow={0} items={INTL} written={iWritten} ticks={tickI} pulse={pulse} light={light}>
     {stage === 'complete' && <svg width={LW} height={LH} style={{position: 'absolute', inset: 0}}>
-      <line x1={70} y1={640} x2={330} y2={640} stroke={RULE} strokeWidth={2} /><line x1={420} y1={640} x2={680} y2={640} stroke={RULE} strokeWidth={2} />
-      <Sig x={86} y={636} k={sign[0]} seed={3} /><Sig x={436} y={636} k={sign[1]} seed={7} />
-      <Seal x={300} y={600} k={seal[0]} /><Seal x={650} y={600} k={seal[1]} />
-      <text x={70} y={672} fontFamily="IBM Plex Mono" fontSize={22} fill={INK} opacity={0.75}>United States</text>
-      <text x={420} y={672} fontFamily="IBM Plex Mono" fontSize={22} fill={INK} opacity={0.75 * a(c.china - 0.1)}>China</text>
+      {/* G9 (11 Dec (2)): the signature block sits 60 px higher so the names end above y 880 */}
+      <line x1={70} y1={580} x2={330} y2={580} stroke={RULE} strokeWidth={2} /><line x1={420} y1={580} x2={680} y2={580} stroke={RULE} strokeWidth={2} />
+      <Sig x={86} y={576} k={sign[0]} seed={3} /><Sig x={436} y={576} k={sign[1]} seed={7} />
+      <Seal x={300} y={568} k={seal[0]} /><Seal x={650} y={568} k={seal[1]} />
+      <text x={70} y={612} fontFamily="IBM Plex Mono" fontSize={22} fill={INK} opacity={0.75}>United States</text>
+      <text x={420} y={612} fontFamily="IBM Plex Mono" fontSize={22} fill={INK} opacity={0.75 * a(c.china - 0.1)}>China</text>
     </svg>}
   </Leaf>;
   return <AbsoluteFill style={{background: '#000'}}>

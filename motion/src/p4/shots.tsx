@@ -10,6 +10,8 @@ import {Forecast, Route, Supergrid} from './Grid';
 import {Reversible} from './Compute';
 import {Chip, CUE as CHIP, Times} from './Chip';
 import {SunPeople} from './SunPeople';
+import {GasCampus} from './Exhaust';
+import {Placeholder as LibPH} from '../lib/Placeholder';
 import {Hot, Steer} from './Fusion';
 import {F11_ITER_PIT, F13_NIF} from './supplied';
 import {Bet, Capacity, Fits, Gain, Grid80, Price, Race, WhKg} from './Charts';
@@ -22,7 +24,7 @@ export const P4_END = Math.round((last.start + last.dur + 2) * 24) / 24;        
 export type Shot = {id: string; at: number; end: number; el: () => React.ReactNode};
 const PH: React.FC<{t: string; note?: string}> = ({t, note}) => <AbsoluteFill><Placeholder t={t} note={note} /></AbsoluteFill>;
 const B = {
-  race: at('L91', 'because', 1, -0.12), today: at('L91', 'Today', 1, -0.09), l93: at('L93', 'The', 1, -0.17), bet: at('L93', 'The', 4, -0.15),
+  race: at('L91', 'because', 1, -0.12), today: at('L91', 'Today', 1, -0.09), l93: at('L93', 'The', 1, -0.17), stack: at('L93', 'and', 1, -0.14), bet: at('L93', 'The', 4, -0.15),
   l95: at('L95', 'In', 1, -0.14), price: at('L95', 'A', 1, -0.07), fleet: at('L95', 'The', 3, -0.11), sim: at('L95', 'In', 5, -0.09), largest: at('L95', 'Solar', 4, -0.12),
   hour: at('L95', 'Hour', 1, -0.1), cheap: at('L95', 'Cheap', 1, -0.06), by: at('L95', 'By', 3, -0.02), l97: at('L97', 'The', 1, -0.19), iea: at('L97', 'estimates', 1, -0.2),
   single: at('L97', 'A', 1, -0.1), from: at('L97', 'From', 1, -0.12), are: at('L97', 'are', 1, -0.04), robots: at('L97', 'Robots', 1, -0.2), hv: at('L97', 'high-voltage', 1, -0.1),
@@ -38,10 +40,12 @@ export const SHOTS: Shot[] = [
   {id: '002b', at: B.race, end: B.today, el: () => <Race />},
   // "Today the world's data centres ... About a quarter of it goes to AI." (the world, China's plants, the terawatt discs)
   {id: '003', at: B.today, end: B.l93, el: () => <Power />},
-  // L93 "The early build-out is dirty. The fastest way to power a data centre today is to burn natural gas in turbines beside it ..."
-  {id: '004', at: B.l93, end: B.bet, el: () => <><PH t="a real data centre with gas turbines beside it, exhaust heat shimmering above the stacks (e.g. xAI Colossus, Memphis; Stargate, Abilene)"
-    note="no free footage or photo found (Pixabay, Wikimedia Commons): listed in docs/footage_requests_p4.md" />
-    <Label at={cue('L93', 'burn')} t="natural gas turbines beside a data centre" sub="as at xAI's Colossus (Memphis) and the Stargate campus (Abilene, Texas)" until={B.bet - 0.1} /></>},
+  // L93 "The early build-out is dirty. The fastest way to power a data centre today is to burn natural gas in turbines beside it,"
+  // (Geoff, r7: the Seedream gas campus back, with the turbines' heat shimmer and faint exhaust haze in code: Exhaust.tsx)
+  {id: '004', at: B.l93, end: B.stack, el: () => <><GasCampus />
+    <Label at={cue('L93', 'data')} t="natural gas turbines beside a data centre" sub="as at xAI's Colossus (Memphis) and the Stargate campus (Abilene, Texas)" until={B.stack - 0.1} /></>},
+  // "and much of the American build-out is doing exactly that." (slot for real footage: a turbine stack's heat shimmer, close)
+  {id: '004b', at: B.stack, end: B.bet, el: () => <LibPH id="P4-004b" desc="close shot of a gas turbine exhaust stack with heat shimmer (Geoff's footage to come)" note="real footage slot" />},
   // "The bet is ... the carbon from the takeoff stays in the air for centuries." (one CO2 stock, two futures)
   {id: '005', at: B.bet, end: B.l95, el: () => <Bet />},
   // L95 "In this version the clean build-out comes fast, and solar leads it." (Review 6: a real modern panel, not silhouettes)
@@ -66,9 +70,9 @@ export const SHOTS: Shot[] = [
   // "enough for electric long-haul trucks": a real electric heavy truck on a motorway
   {id: '013t', at: R5.truck, end: R5.robot, el: () => <><Push img="p4/r5_truck.jpg" k0={1.03} k1={1.09} x0={10} x1={-30} />
     <Label at={R5.truck + 0.1} t="electric long-haul trucks" sub="today: a Volvo FH Electric on the A16, Rotterdam" until={R5.robot} /></>},
-  // "and robots that work a full shift": a real humanoid robot at work (Robonaut 2 on the ISS)
-  {id: '013r', at: R5.robot, end: B.l97, el: () => <><Push img="p4/r5_robot.jpg" k0={1.02} k1={1.08} origin="62% 40%" />
-    <Label at={R5.robot + 0.1} t="and robots that work a full shift" sub="today: NASA's humanoid Robonaut 2 at work on the space station" until={B.l97 - 0.03} /></>},
+  // "and robots that work a full shift" (Geoff, r7: Robonaut out; slot for real humanoid footage at work)
+  {id: '013r', at: R5.robot, end: B.l97, el: () => <><LibPH id="P4-013r" desc="a humanoid robot working a full shift in a factory or warehouse (Agility Digit, Figure, Apptronik Apollo) — footage to come" note="real footage slot" />
+    <Label at={R5.robot + 0.1} t="and robots that work a full shift" until={B.l97 - 0.03} /></>},
   // L97 "The grid costs almost as much as the panels ... rarely where people live." (held into the IEA sentence: Geoff, longer on people)
   {id: '014', at: B.l97, end: B.iea, el: () => <SunPeople />},
   // "The International Energy Agency estimates ... as much as the entire grid that exists now." (to scale: the Earth to the Sun)

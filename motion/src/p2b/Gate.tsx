@@ -14,7 +14,7 @@ import {INKS} from '../abstract/Neural';
 import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const AT = 23.52;                        // 11 Dec L47 re-take ("The harder" at 23.60; was 23.68)
-const BASE = 880, LINE = 380, X0 = 980, X1 = 1830;
+const BASE = 790, LINE = 290, X0 = 980, X1 = 1830;   // G9 (11 Dec (2)): raised 90 px so the stem labels end above y 880
 // stems: x, label, ink, height at AT (px above base), rate (px/s), crossing cue (or null)
 const STEMS: {x: number; label: string; col: string; h0: number; v: number; cross: null | [string, number]}[] = [
   {x: 1065, label: 'coding', col: INKS[5], h0: 300, v: 22, cross: null},

@@ -22,7 +22,7 @@ const TODAY = 2026 + 11.5 / 12, YEND = 2041.0;
 const SPEED = 1.85, T27 = 5.5;                                        // simulated years per second (constant); 2027.0 at T27
 const clock = (t: number) => Math.max(TODAY, Math.min(YEND, 2027 + SPEED * (t - T27)));
 const tAt = (y: number) => T27 + (y - 2027) / SPEED;                  // Part time at which the clock reaches year y
-const PL = 270, PR = 1690, PT = 280, PB = 560, BASE = 900, PILE_S = 0.38;   // threads above, the year columns below (711 runs -> 270 px)
+const PL = 270, PR = 1690, PT = 280, PB = 560, BASE = 840, PILE_S = 0.38;   // G9 (11 Dec (2)): BASE 900 -> 840, axis years end above y 880;   // threads above, the year columns below (711 runs -> 270 px)
 const xp = (y: number) => PL + (y - TODAY) / (YEND - TODAY) * (PR - PL);
 const YC = (PT + PB) / 2;
 const SNAP_FLASH = 0.45, FRAY = 0.9, FRAY_LEN = 0.55, DEAD = 0.1;    // s; s; years that thin out in a fray; what is left of an ended trail
@@ -179,6 +179,6 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 56, color: WHITE}}>The runs that went badly</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{`${n(N)} of 10,000 simulated futures · each thread ends where that run first went badly`}</div>
     </div>
-    <Caption o={fade(t, at + 0.3, at + 1.0)} t={`Simulation (wargame v5), Pact arm, judged to 2040: the ${n(N)} runs that went badly, each to its first failure (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's own superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
+    <Caption top={146} o={fade(t, at + 0.3, at + 1.0)} t={`Simulation (wargame v5), Pact arm, judged to 2040: the ${n(N)} runs that went badly, each to its first failure (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's own superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
   </AbsoluteFill>;
 };

@@ -5,8 +5,10 @@
 //              screening and treatment those deaths fall steeply": 3,500 dots (1 = 100 deaths) split by country income group
 //              (G13: data, not people), the vaccine photo (short) beside a screening smear, then the deaths falling (simulation)
 //   HeartStroke L81 "Heart disease and stroke ... sixteen million ... high blood pressure": an angiogram and a head CT, each counted
-//   Meds       L81 "Cheap pills we already have could control it ... under control for half": the BP cuff clip with the real
-//              medicines and a spinning amlodipine molecule, then 100 readings: just over 1 in 5 controlled today -> 1 in 2
+//   Meds       L81 "Affordable medicines we already have could control it. Today it is under control for only about one person in
+//              five. By the mid-2030s ... half": the BP cuff clip with the real medicines and a spinning amlodipine molecule, then 100
+//              readings: "Today" brings them up, "one person in five" colours them (21 controlled) and lands the baseline, "half" -> 1 in 2.
+//              Runs on LIVE time (useLive/wl): the 11 Dec L81 re-take added "Today ... in five", which the v03 take never said.
 //   Lowest     L85 "Where it is lowest, the gain is several times that ...": life expectancy by country, 2023 (G13: countries)
 //   Body       L87 "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials
 //              follow in the mid-2030s": the fundus photo, then a body whose cells turn young from the eye outward, on a dated rail
@@ -16,9 +18,9 @@ import {geoEqualEarth, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import countries50 from 'world-atlas/countries-50m.json';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
-import {Clip, EMBER, Head, Lab, MIST, PAPER, Says, SimTag, Source, fade, hash, smooth, snap, u01, useCanvas, useS} from './kit';
+import {Clip, EMBER, Head, Lab, MIST, PAPER, Says, SimTag, Source, fade, hash, smooth, snap, u01, useCanvas, useLive, useS} from './kit';
 import {AN, CY, US, angiogram, cytology, strokeCT, ultrasound} from './Scans';
-import {w} from './time';
+import {w, wl} from './time';
 import mol from './data/amlodipine.json';
 import leC from './data/lifeexp_countries.json';
 
@@ -160,38 +162,44 @@ const Molecule: React.FC<{s: number; cx: number; cy: number; sc: number; o: numb
       return <circle key={i} cx={P[i].x} cy={P[i].y} r={r * d * sc / 40} fill={col} stroke="#000" strokeWidth={1.5} />; })}
   </svg>;
 };
-export const Meds: React.FC<{at: number}> = ({at}) => {
-  const s = useS();
-  const pills = w('L81', 'we') - 0.55, by = w('L81', 'By') - 0.25, half = w('L81', 'half');
-  const card = fade(s, pills, pills + 0.4) * (1 - fade(s, by - 0.25, by));
-  const grid = fade(s, by, by + 0.4), up = smooth(u01(s, half - 0.1, half + 0.9));
-  const sf = (x: number) => Math.round((x - at) * FPS);
+export const Meds: React.FC<{at: number}> = () => {
+  const t = useLive(), t0 = t - (useCurrentFrame() / FPS);                 // live seconds; t0 = this shot's live start
+  const pills = wl('L81', 'Affordable') - 0.2, today = wl('L81', 'Today') - 0.25, half = wl('L81', 'half');
+  const one = wl('L81', 'one'), five = wl('L81', 'five.');
+  const card = fade(t, pills, pills + 0.4) * (1 - fade(t, today - 0.25, today));
+  const grid = fade(t, today, today + 0.4), up = smooth(u01(t, half - 0.1, half + 0.9));
+  const tint = smooth(u01(t, one - 0.15, five));                            // "one person in five": the readings take their colour
+  const base = fade(t, one - 0.1, one + 0.3), pulse = Math.max(0, 1 - Math.abs(t - five - 0.15) / 0.45);
+  const sf = (x: number) => Math.round((x - t0) * FPS);
   return <AbsoluteFill style={{background: '#000'}}>
-    <Sequence from={0} durationInFrames={Math.max(1, sf(by))} layout="none"><Clip src="p3b/bp.mp4" from={0} push={0.03} /></Sequence>
+    <Sequence from={0} durationInFrames={Math.max(1, sf(today))} layout="none"><Clip src="p3b/bp.mp4" from={0} push={0.03} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 62%)', opacity: card}} />
-    <Molecule s={s} cx={1480} cy={420} sc={52} o={card} />
+    <Molecule s={t} cx={1480} cy={420} sc={52} o={card} />
     <div style={{position: 'absolute', left: 1180, top: 650, opacity: card, fontFamily: F_MACHINE, color: PAPER}}>
       <div style={{fontSize: 20, color: MIST, marginBottom: 10}}>amlodipine, turning · one of the medicines we already have</div>
-      {MEDS.map(([n, c], i) => <div key={n} style={{display: 'flex', gap: 14, alignItems: 'baseline', marginBottom: 6, opacity: fade(s, pills + 0.25 + i * 0.18, pills + 0.5 + i * 0.18)}}>
+      {MEDS.map(([n, c], i) => <div key={n} style={{display: 'flex', gap: 14, alignItems: 'baseline', marginBottom: 6, opacity: fade(t, pills + 0.45 + i * 0.18, pills + 0.7 + i * 0.18)}}>
         <span style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34}}>{n}</span><span style={{fontSize: 18, color: MIST}}>{c}</span></div>)}
       <div style={{fontSize: 19, color: COOL, marginTop: 10}}>generic · on the WHO Essential Medicines List</div>
     </div>
-    {/* 100 people with high blood pressure, as their readings: controlled (under 140/90) cool */}
+    {/* 100 people with high blood pressure, as their readings: controlled (under 140/90) cool, not controlled ember */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: grid}}>
       {Array.from({length: 100}, (_, i) => { const c = i % 10, r = Math.floor(i / 10), x = 760 + c * 106, y = 190 + r * 66;
-        const rank = (i * 37) % 100 / 100, ctl = rank < 0.21 + 0.29 * up;     // 21 controlled today, 50 by the mid-2030s
+        const rank = (i * 37) % 100 / 100, ctl0 = rank < 0.21, ctl = rank < 0.21 + 0.29 * up;     // 21 controlled today, 50 by the mid-2030s
         const sys = ctl ? 118 + Math.floor(hash(i, 1) * 20) : 142 + Math.floor(hash(i, 2) * 36), dia = ctl ? 72 + Math.floor(hash(i, 3) * 15) : 90 + Math.floor(hash(i, 4) * 18);
-        return <g key={i}><rect x={x} y={y} width={96} height={54} rx={6} fill={ctl ? 'rgba(159,232,255,0.16)' : 'rgba(228,108,38,0.14)'} stroke={ctl ? COOL : EMBER} strokeWidth={1.5} />
-          <text x={x + 48} y={y + 36} textAnchor="middle" fill={ctl ? COOL : '#F2A27A'} fontFamily={F_MACHINE} fontSize={21}>{sys}/{dia}</text></g>; })}
+        const k = tint, glow = ctl0 ? pulse : 0;
+        const fill = ctl ? `rgba(159,232,255,${0.06 + 0.1 * k + 0.22 * glow})` : `rgba(228,108,38,${0.04 + 0.1 * k})`;
+        const stroke = k < 0.5 ? 'rgba(245,230,222,0.45)' : ctl ? COOL : EMBER, ink = k < 0.5 ? 'rgba(245,230,222,0.8)' : ctl ? COOL : '#F2A27A';
+        return <g key={i}><rect x={x} y={y} width={96} height={54} rx={6} fill={fill} stroke={stroke} strokeWidth={1.5 + 1.5 * glow} />
+          <text x={x + 48} y={y + 36} textAnchor="middle" fill={ink} fontFamily={F_MACHINE} fontSize={21}>{sys}/{dia}</text></g>; })}
     </svg>
     <div style={{position: 'absolute', left: 110, top: 190, width: 600, opacity: grid}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 50, color: PAPER}}>High blood pressure, under control</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST, marginTop: 8}}>100 people who have it · a reading under 140/90 = controlled</div>
-      <div style={{marginTop: 60, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: 1 - up}}>just over 1 in 5<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>today · WHO 2025</div></div>
+      <div style={{marginTop: 60, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: base * (1 - up), transform: `translateY(${(1 - snap((t - one + 0.1) / 0.5)) * 14}px)`}}>about 1 in 5<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>today · WHO 2025</div></div>
       <div style={{marginTop: -84, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: up}}>1 in 2<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>by the mid-2030s · simulation</div></div>
     </div>
-    <SimTag at={half - 0.1} />
-    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, just over 1 in 5 controlled) · mid-2030s: simulation' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
+    <SimTag at={w('L81', 'half') - 0.1} />
+    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: simulation' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
   </AbsoluteFill>;
 };
 

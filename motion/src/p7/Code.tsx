@@ -5,8 +5,9 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {geoEqualEarth, geoPath} from 'd3-geo';
-import {feature} from 'topojson-client';
+import {feature, mesh} from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
+import countries110 from 'world-atlas/countries-110m.json';
 import {buildMind, drawMind, INKS} from '../abstract/Neural';
 import {Caption, EMB, F_MACHINE, F_NARRATOR, H, Head, Lab, LINE, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
@@ -98,8 +99,12 @@ export const Drift: React.FC<{at: number}> = ({at}) => {
 // Moon's two planned bases, each in its own owner's ink; on "A few" the inks collapse, one by one, to three owners. On "everyone
 // else" the people (ember, the world's largest cities) dim.
 const land = feature(land110 as never, (land110 as never as {objects: {land: never}}).objects.land) as never;
-const proj = geoEqualEarth().fitExtent([[60, 170], [1500, 960]], land);
+// G12 (11 Dec (2)): the film's shared map ground (p3b/Outbreak): slate sea, light land, hairline borders; whole world, above y 900
+const proj = geoEqualEarth().fitExtent([[60, 250], [1500, 900]], {type: 'Sphere'} as never);
 const landPath = new Path2D(geoPath(proj)(land) ?? '');
+const spherePath = new Path2D(geoPath(proj)({type: 'Sphere'} as never) ?? '');
+const borderPath = new Path2D(geoPath(proj)(mesh(countries110 as never, (countries110 as never as {objects: {countries: never}}).objects.countries, (a: unknown, b: unknown) => a !== b) as never) ?? '');
+const NAMED_PORTS = ['Rotterdam', 'Jebel Ali', 'Singapore', 'Shanghai', 'Los Angeles', 'Santos', 'Durban'];
 const PORTS: [string, number, number][] = [['Tanger Med', 35.89, -5.5], ['Algeciras', 36.13, -5.44], ['Rotterdam', 51.95, 4.05], ['Jebel Ali', 25.01, 55.06],
   ['Singapore', 1.26, 103.84], ['Shanghai', 30.63, 122.07], ['Busan', 35.08, 129.08], ['Los Angeles', 33.73, -118.26], ['Houston', 29.73, -95.02],
   ['Santos', -23.98, -46.3], ['Durban', -29.87, 31.03], ['Mumbai', 18.95, 72.95], ['Port Hedland', -20.31, 118.58], ['Lagos', 6.43, 3.38], ['Valparaíso', -33.03, -71.63]];
@@ -113,21 +118,24 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
   const ownerAt = (i: number, kind: number) => { const tc = C.few + 0.4 + kind * 0.9 + (i % 5) * 0.12; return t >= tc ? three[(i * 7 + kind) % 3] : owner0(i + kind * 3); };
   const ep = Math.floor(t / 0.6);
   const canvas = useCanvas((ctx) => {
-    ctx.fillStyle = '#1A1412'; ctx.fill(landPath);
-    ctx.strokeStyle = '#4A3A30'; ctx.lineWidth = 1; ctx.stroke(landPath);
+    ctx.fillStyle = '#16283A'; ctx.fill(spherePath);
+    ctx.fillStyle = '#C5CCD3'; ctx.fill(landPath);
+    ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 0.7; ctx.stroke(borderPath);
+    ctx.strokeStyle = 'rgba(200,215,230,0.5)'; ctx.lineWidth = 1.2; ctx.stroke(spherePath);
+    ctx.strokeStyle = '#0A1018'; ctx.lineWidth = 1.5;                          // dark edges so every ink reads on the light land
     // people: the largest cities, ember; they dim on "everyone else loses the leverage"
     const dim = 1 - 0.75 * u01(t, C.every, C.lev + 0.4);
     CITIES.forEach(([la, lo], i) => { const p = proj([lo, la]); if (!p) return; const r = 4 + (i % 3) + Math.sin(t * 2 + i) * 0.8;
-      ctx.globalAlpha = 0.85 * dim; ctx.fillStyle = EMB.hot; ctx.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); });
+      ctx.globalAlpha = 0.85 * dim; ctx.fillStyle = EMB.hot; ctx.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); ctx.strokeRect(p[0] - r, p[1] - r, r * 2, r * 2); });
     ctx.globalAlpha = 1;
     // zones (squares at the ports) and their robot fleets (a drifting swarm of small squares beside each)
     PORTS.forEach(([, la, lo], i) => {
       const p = proj([lo, la]); if (!p) return;
       const o = u01(t, at + 0.2 + i * 0.06, at + 0.4 + i * 0.06);
-      ctx.globalAlpha = o; ctx.fillStyle = INKS[ownerAt(i, 0)]; ctx.fillRect(p[0] - 9, p[1] - 9, 18, 18);
+      ctx.globalAlpha = o; ctx.fillStyle = INKS[ownerAt(i, 0)]; ctx.fillRect(p[0] - 9, p[1] - 9, 18, 18); ctx.strokeRect(p[0] - 9, p[1] - 9, 18, 18);
       const fo = o * fade(t, C.robot - 0.6, C.robot);
       ctx.fillStyle = INKS[ownerAt(i, 1)]; ctx.globalAlpha = fo;
-      for (let k = 0; k < 7; k++) { const a = hash(i * 13 + k, ep) * Math.PI * 2, d = 16 + hash(k * 5, i + ep) * 22; ctx.fillRect(p[0] + Math.cos(a) * d - 2.5, p[1] + Math.sin(a) * d - 2.5, 5, 5); }
+      for (let k = 0; k < 7; k++) { const a = hash(i * 13 + k, ep) * Math.PI * 2, d = 16 + hash(k * 5, i + ep) * 22, qx = p[0] + Math.cos(a) * d - 3, qy = p[1] + Math.sin(a) * d - 3; ctx.fillRect(qx, qy, 6, 6); ctx.lineWidth = 1; ctx.strokeRect(qx, qy, 6, 6); }
     });
     ctx.globalAlpha = 1;
     // the Moon: a disc at the right with its two planned south-pole bases
@@ -141,8 +149,11 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
     <Head t="Who owns the build-out" sub="each colour is one owner" o={fade(t, at, at + 0.5) * (1 - fade(t, C.few - 0.2, C.few + 0.2))} />
     <Head t="A few owners" sub="three colours left" o={fade(t, C.few + 0.6, C.few + 1.1)} />
     <Lab x={1700} y={470} t="the Moon" size={22} mono c={MIST} center o={fade(t, C.moon - 0.8, C.moon - 0.3)} />
-    <Lab x={110} y={930} t="zones at deepwater ports · robot fleets · lunar bases" size={22} mono c={MIST} o={fade(t, at + 0.6, at + 1.2)} />
-    <Lab x={1240} y={930} t="people: the largest cities" size={22} mono c={EMB.hot} o={fade(t, at + 0.9, at + 1.4)} />
+    {/* G9: the key sits under the title, out of the subtitle band; the biggest ports named directly */}
+    <div style={{position: 'absolute', left: 110, top: 206, fontFamily: F_MACHINE, fontSize: 21, opacity: fade(t, at + 0.6, at + 1.2)}}>
+      <span style={{color: WHITE}}>■ zones at deepwater ports · ▪ robot fleets · lunar bases</span><span style={{color: EMB.hot, opacity: fade(t, at + 0.9, at + 1.4)}}>   ■ people: the largest cities</span></div>
+    {PORTS.filter(([n]) => NAMED_PORTS.includes(n)).map(([n, la, lo], i) => { const p = proj([lo, la])!; return <div key={n} style={{position: 'absolute', left: p[0] + 14, top: p[1] + 12,
+      fontFamily: F_MACHINE, fontSize: 16, color: '#E8EEF2', background: 'rgba(10,18,28,0.8)', padding: '1px 6px', borderRadius: 4, opacity: fade(t, at + 0.8 + i * 0.05, at + 1.2 + i * 0.05)}}>{n}</div>; })}
     <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners unnamed" o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };
@@ -183,7 +194,7 @@ export const Leverage: React.FC<{at: number}> = ({at}) => {
     <Lab x={rx(TODAY)} y={RY - 318} t="Dec 2026 · today" size={20} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
     <Lab x={rx(2029) + 14} y={RY - 300} t="2029: shrinks every year after" size={22} mono c={WHITE} o={fade(t, C.after, C.nine + 0.2)} />
     <Lab x={rx(TODAY)} y={RY + 160} t="laws written before 2030" size={34} o={fade(t, C.laws - 0.1, C.written)} />
-    <Caption t="Illustrative: leverage shrinks as machines pass people in thinking work (2029, simulation) and then physical work (2041) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} />
+    <Caption t="Illustrative: leverage shrinks as machines pass people in thinking work (2029, simulation) and then physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };
 

@@ -1,5 +1,5 @@
 // P4 charts, Review 6 (Geoff's P4 v05 notes, batch 3; the expert data-viz pass). One daylight style for every Part Four chart:
-// paper ground, ink type, hairline grid, direct labels, linear axes (zoom out, never log), one idea per phrase landing on its
+// paper ground, ink type, hairline grid, direct labels, linear axes (zoom out, never log; one exception: 030 Gain, Geoff r7), one idea per phrase landing on its
 // word (cue() reads vo/P4/words.json, so a re-take retimes itself). Solar marks wear the cell iridescence (kit SOL / SolarGrad);
 // the planet's CO2 wears heat; machines wear cool. Projections and simulation: dashed lines + the SimTag chip (G10).
 // Nothing that matters sits below y = 920 (G9: the subtitle band); only the small source line lives there.
@@ -32,10 +32,10 @@ export const Race: React.FC = () => {
   const yC = 430, yG = 700, done = 6;                                     // gas plant: about 5-7 years, drawn at 6
   const build = Math.min(1, clock / done);
   return <AbsoluteFill style={{background: DAY.paper}}><Svg>
-    <line x1={P.l} x2={P.r} y1={860} y2={860} stroke={DAY.ink2} strokeWidth={1.5} />
-    {[0, 1, 2, 3, 4, 5, 6, 7].map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={852} y2={868} stroke={DAY.mute} />
-      <Tag x={xp(y)} y={898} t={y === 0 ? 'ordered' : `${y} yr`} size={20} c={DAY.mute} anchor="middle" mono /></g>)}
-    <line x1={xp(clock)} x2={xp(clock)} y1={300} y2={860} stroke={DAY.ink} strokeWidth={1.5} opacity={0.5} />
+    <line x1={P.l} x2={P.r} y1={840} y2={840} stroke={DAY.ink2} strokeWidth={1.5} />{/* r7: axis lifted out of the subtitle band */}
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={832} y2={848} stroke={DAY.mute} />
+      <Tag x={xp(y)} y={874} t={y === 0 ? 'ordered' : `${y} yr`} size={20} c={DAY.mute} anchor="middle" mono /></g>)}
+    <line x1={xp(clock)} x2={xp(clock)} y1={300} y2={840} stroke={DAY.ink} strokeWidth={1.5} opacity={0.5} />
     <Tag x={P.l - 30} y={yC + 10} t="AI chips" size={34} anchor="end" c={DAY.ink} />
     <Tag x={P.l - 30} y={yC + 40} t="a new generation every year" size={19} anchor="end" c={DAY.mute} mono />
     {[1, 2, 3, 4, 5, 6, 7].map((y) => { const a = snap(u01(clock, y - 0.15, y + 0.15)); return a > 0 && <ChipIcon key={y} x={xp(y)} y={yC} s={0.6 + 0.4 * a} o={a} />; })}
@@ -286,7 +286,7 @@ export const WhKg: React.FC = () => {
       <rect x={cx0} y={cy0 + 26} width={cw} height={chh} rx={28} fill={DAY.paper2} stroke={DAY.ink2} strokeWidth={3} />
       <rect x={cx0 + cw / 2 - 55} y={cy0} width={110} height={30} rx={6} fill={DAY.ink2} />
       {dots}
-      <Tag x={cx0 + cw / 2} y={cy0 + chh + 80} t="1 kg of battery cell" size={30} c={DAY.ink} anchor="middle" />
+      <Tag x={cx0 + cw / 2} y={cy0 + chh + 62} t="1 kg of battery cell" size={30} c={DAY.ink} anchor="middle" />
       <circle cx={cx0 - 160} cy={cy0 + 100} r={14} fill={DAY.slate} /><Tag x={cx0 - 138} y={cy0 + 108} t="= 10 Wh" size={20} c={DAY.ink} mono />
       <g opacity={fade(s, C.best, C.best + 0.4)}><Tag x={cx0 - 30} y={cy0 + 210} t="today's best" size={26} c={DAY.ink} anchor="end" /><Tag x={cx0 - 30} y={cy0 + 240} t="~300 Wh" size={22} c={DAY.mute} anchor="end" mono /></g>
       <g opacity={fade(s, C.twice, C.twice + 0.4)}><circle cx={cx0 - 160} cy={cy0 + 320} r={14} fill={DAY.cool} /><Tag x={cx0 - 138} y={cy0 + 328} t="= 10 Wh" size={20} c={DAY.ink} mono />
@@ -401,76 +401,87 @@ export const Fits: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// =============== 030 (L101) fusion gain: the Lawson "onion" as a linear zoom ladder (docs/viz_audit.md §2.3 L1) ===============
-// Triple product (peak n·T·τE) against peak ion temperature. The records (Wurzel & Hsu 2022, Table 6) arrive year by year
-// and the axes follow them up (linear, zooming out like the METR chart: the house rule), so the 1969 tokamak and the 1990s
-// records both read; then one last zoom out shows the onion of scientific-gain contours (Q = 0.1, 1, 2, 5, 10, ignition)
-// radiating from the top-left corner, and the simulation's early-2030s reactor lands inside Q = 10. NIF (laser fusion,
-// gain > 1 in 2022) is measured differently: noted, not plotted. The axis transform is isolated in AX (a log exception, if
-// Geoff approves one, changes only AX).
+// =============== 030 (L101) fusion gain: the Lawson "onion" on LOG axes (Geoff, r7: a one-off exception to the linear rule) ======
+// The standard Lawson plot: triple product (peak n·T·τE) against peak ion temperature, both axes logarithmic (marked "log scale"
+// in the axis titles), so every measured record (Wurzel & Hsu 2022, Table 6) is visible at once, from the 1969 T-3 tokamak at the
+// bottom-left to the 1990s deuterium-tritium machines just above Q = 0.1. The records arrive year by year (each lands with a ring)
+// under the fixed onion of scientific-gain contours (Q = 0.1, 1, 2, 5, 10, ignition), labelled at their right
+// ends; then the simulation's early-2030s reactor lands inside Q = 10 with the SIMULATION tag. NIF (laser fusion, gain > 1 in
+// 2022) is measured differently: noted, not plotted. The axis transform is isolated in AX.
 type LW = {contours: Record<string, [number, number][]>; records: [string, number, number, number][]};
 const LWD = lawson as unknown as LW;
 const BANDS: [string, string, string][] = [['0.1', '1', '#EDE3F2'], ['1', '2', '#DCC8EA'], ['2', '5', '#C6A6E0'], ['5', '10', '#A97FD2'], ['10', 'ign', '#8A56C0']];
-const NAMED = new Set(['T-3', 'JET', 'JT-60U', 'TFTR', 'KSTAR', 'EAST', 'W7-X', 'Alcator C']);
-const AX = {x: (T: number, X1: number) => T / X1, y: (v: number, Y1: number) => v / Y1};          // linear (house rule)
-const SUP: Record<string, string> = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'};
-const sci = (v: number) => { const e = Math.floor(Math.log10(v) + 1e-9), m = v / 10 ** e; return `${+m.toFixed(1)}×10${String(e).split('').map((c) => SUP[c]).join('')}`; };
-const niceTicks = (top: number) => { const e = 10 ** Math.floor(Math.log10(top)), st = [1, 2, 5].map((k) => k * e).find((k) => top / k <= 6) ?? 10 * e; const out = []; for (let v = st; v <= top * 1.001; v += st) out.push(v); return out; };
-// the ladder: the axes' tops follow the running record (log-interpolated between record years)
-const LAD = (() => { let mv = 0, mt = 0; const ky: [number, number, number][] = [[1966, 6e16, 1.5]];
-  for (const r of [...LWD.records].sort((a, b) => a[1] - b[1])) { mv = Math.max(mv, r[3]); mt = Math.max(mt, r[2]); ky.push([r[1] + 1.5, Math.max(6e16, 1.9 * mv), Math.max(1.5, 1.3 * mt)]); }
-  return ky; })();
-const ladder = (yr: number): [number, number] => { let i = 1; while (i < LAD.length - 1 && LAD[i][0] < yr) i++;
-  const a = LAD[i - 1], b = LAD[i], u = Math.max(0, Math.min(1, (yr - a[0]) / Math.max(0.01, b[0] - a[0])));
-  return [Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), u)), Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), u))]; };
+const GX = [0.1, 100], GY = [1e16, 1e23];                                                              // keV · m⁻³ keV s
+const AX = {x: (T: number) => (Math.log10(T) - Math.log10(GX[0])) / (Math.log10(GX[1]) - Math.log10(GX[0])),
+  y: (v: number) => (Math.log10(v) - Math.log10(GY[0])) / (Math.log10(GY[1]) - Math.log10(GY[0]))};    // log (one-off exception)
+const SUP: Record<string, string> = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
+const pow10 = (e: number) => `10${String(e).split('').map((c) => SUP[c]).join('')}`;
+// contours carried to the plot's edges along their own log-log slope (they are straight there: slope ~1.23 at the hot end)
+const extend = (c: [number, number][]): [number, number][] => {
+  const lg = (q: [number, number]) => [Math.log10(q[0]), Math.log10(q[1])];
+  const [a0, a1] = [lg(c[0]), lg(c[1])], [b0, b1] = [lg(c[c.length - 11]), lg(c[c.length - 1])];
+  const sl = (b1[1] - b0[1]) / (b1[0] - b0[0]), sf = (a1[1] - a0[1]) / (a1[0] - a0[0]);
+  const head: [number, number][] = []; for (let k = 6; k >= 1; k--) { const lx = a0[0] - 0.004 * k * k; head.push([10 ** lx, 10 ** (a0[1] + sf * (lx - a0[0]))]); }
+  const tail: [number, number][] = []; for (let lx = b1[0] + 0.02; lx <= 2.0001; lx += 0.02) tail.push([10 ** lx, 10 ** (b1[1] + sl * (lx - b1[0]))]);
+  return [...head, ...c, ...tail];
+};
+const CONT: Record<string, [number, number][]> = Object.fromEntries(Object.entries(LWD.contours).map(([k, c]) => [k, extend(c)]));
+// the labelled machines: [device, record year, label dx, dy, anchor] (one label each; the rest are unlabelled dots)
+const GLAB: [string, number, number, number, 'start' | 'end' | 'middle'][] = [
+  ['T-3', 1969, 14, 6, 'start'], ['JET', 1991, -16, -22, 'end'], ['TFTR', 1995, 0, -20, 'middle'], ['JT-60U', 1996, 2, 38, 'end'],
+  ['KSTAR', 2014, -12, -12, 'end'], ['EAST', 2017, 10, 24, 'start'], ['W7-X', 2017, 0, -18, 'middle']];
 export const GAIN_CUE = {in: cue('L101', 'In', 3), early: cue('L101', 'early', 1), experimental: cue('L101', 'experimental', 2), releases: cue('L101', 'releases'),
   ten: cue('L101', 'ten'), heat: cue('L101', 'heat'), settles: cue('L101', 'settles'), physics: cue('L101', 'physics.')};
 export const Gain: React.FC = () => {
   const s = useT(), C = GAIN_CUE;
-  const year = lerp(1966, 2020, smooth(u01(s, C.in - 0.3, C.releases - 0.2)));
-  const z = smooth(u01(s, C.releases - 0.1, C.ten + 0.2));
-  const [lY, lX] = ladder(year), Y1 = Math.exp(lerp(Math.log(lY), Math.log(1.25e22), z)), X1 = lerp(lX, 50, z);
-  const P = {l: 250, r: 1380, t: 250, b: 850};
-  const xp = (T: number) => P.l + AX.x(T, X1) * (P.r - P.l), yp = (v: number) => P.b - AX.y(v, Y1) * (P.b - P.t);
-  const cpts = (k: string) => LWD.contours[k].map(([T, v]) => [xp(T), yp(v)] as [number, number]);
+  const year = lerp(1966, 2020, smooth(u01(s, C.in - 0.3, C.ten - 0.3)));
+  const P = {l: 260, r: 1370, t: 268, b: 818};
+  const xp = (T: number) => P.l + AX.x(T) * (P.r - P.l), yp = (v: number) => P.b - AX.y(v) * (P.b - P.t);
+  const cpts = (k: string) => CONT[k].map(([T, v]) => [xp(T), yp(v)] as [number, number]);
   const TOP = P.t - 3000;
   const band = (a: string, b: string) => { const A = cpts(a), B = cpts(b).reverse();
     return pathOf(A) + `L${A[A.length - 1][0]},${TOP}L${A[0][0]},${TOP}Z` + pathOf(B) + `L${B[B.length - 1][0]},${TOP}L${B[0][0]},${TOP}Z`; };
-  const byDev = new Map<string, [string, number, number, number][]>(); for (const r of LWD.records) { if (!byDev.has(r[0])) byDev.set(r[0], []); byDev.get(r[0])!.push(r); }
   const simU = snap(u01(s, C.ten - 0.2, C.ten + 0.5)), SIMP: [number, number] = [21, 5.6e21];
-  const onion = smooth(u01(Math.log(Y1), Math.log(6e20), Math.log(3e21)));
-  const labelAt = (k: string, T: number) => { const c = LWD.contours[k]; const p = c.reduce((m, q) => Math.abs(q[0] - T) < Math.abs(m[0] - T) ? q : m, c[0]); return [xp(p[0]), yp(p[1])]; };
+  const onion = fade(s, C.in - 0.2, C.in + 0.5);
+  // contour labels at the right ends, pushed apart to at least 26 px
+  const ends = ([['ign', 'ignition'], ['10', 'Q = 10'], ['1', 'Q = 1 · breakeven'], ['0.1', 'Q = 0.1']] as [string, string][]).map(([k, t]) => { const c = CONT[k][CONT[k].length - 1]; return {k, t, y0: yp(c[1]), y: yp(c[1]) + 7}; });
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 26);
+  const shown = LWD.records.filter((r) => r[1] <= year);
   return <AbsoluteFill style={{background: DAY.paper}}><Svg>
     <defs><clipPath id="plot"><rect x={P.l} y={P.t} width={P.r - P.l} height={P.b - P.t} /></clipPath></defs>
-    <g clipPath="url(#plot)">
+    <g clipPath="url(#plot)" opacity={onion}>
       {BANDS.map(([a, b, c]) => <path key={a} d={band(a, b)} fill={c} fillRule="evenodd" />)}
-      <path d={pathOf(cpts('ign')) + `L${xp(60)},${TOP}L${xp(2)},${TOP}Z`} fill="#6A3A9E" />
+      <path d={pathOf(cpts('ign')) + `L${P.r + 10},${TOP}L${cpts('ign')[0][0]},${TOP}Z`} fill="#6A3A9E" />
       {['0.1', '1', '2', '5', '10', 'ign'].map((k) => <path key={k} d={pathOf(cpts(k))} fill="none" stroke={k === 'ign' ? '#3E1E66' : '#FFFFFF'} strokeWidth={k === '1' || k === 'ign' ? 2.5 : 1.2} strokeOpacity={0.9} />)}
     </g>
-    {([['0.1', 'Q = 0.1', 46, 1 - z], ['1', 'Q = 1 · breakeven', 46, 1], ['10', 'Q = 10', 46, z], ['ign', 'ignition', 46, z]] as [string, string, number, number][]).map(([k, t, T, o]) => { const [x, y] = labelAt(k, T);
-      return y > P.t + 16 && y < P.b - 10 ? <g key={k} opacity={o * onion}><Tag x={x - 8} y={y - 10} t={t} size={21} c={k === 'ign' || k === '10' ? '#FFFFFF' : DAY.ink} anchor="end" mono /></g> : null; })}
+    {/* decade grid, hairline */}
+    {[16, 17, 18, 19, 20, 21, 22, 23].map((e) => <g key={e}><line x1={P.l} x2={P.r} y1={yp(10 ** e)} y2={yp(10 ** e)} stroke={DAY.line} strokeOpacity={0.3} />
+      <Tag x={P.l - 12} y={yp(10 ** e) + 7} t={pow10(e)} size={19} c={DAY.mute} anchor="end" mono /></g>)}
+    {[0.1, 1, 10, 100].map((T) => <g key={T}><line x1={xp(T)} x2={xp(T)} y1={P.t} y2={P.b} stroke={DAY.line} strokeOpacity={0.3} />
+      <Tag x={xp(T)} y={P.b + 30} t={String(T)} size={19} c={DAY.mute} anchor="middle" mono /></g>)}
+    {[0.1, 1, 10].flatMap((d) => [2, 3, 4, 5, 6, 7, 8, 9].map((m) => <line key={d * m} x1={xp(d * m)} x2={xp(d * m)} y1={P.b} y2={P.b + 7} stroke={DAY.mute} />))}
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} /><line x1={P.l} x2={P.l} y1={P.t} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
-    {niceTicks(X1).map((T) => <Tag key={T} x={xp(T)} y={P.b + 32} t={String(+T.toFixed(1))} size={19} c={DAY.mute} anchor="middle" mono />)}
-    <Tag x={P.r} y={P.b + 64} t="temperature at the centre · keV (10 keV ≈ 116 million °C) · linear, zooming out" size={18} c={DAY.mute} anchor="end" mono />
-    {niceTicks(Y1).map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.25} /><Tag x={P.l - 12} y={yp(v) + 7} t={sci(v)} size={17} c={DAY.mute} anchor="end" mono /></g>)}
-    <Tag x={P.l} y={P.t - 14} t="density × temperature × confinement time (m⁻³ keV s) · linear, zooming out" size={18} c={DAY.mute} mono />
-    {[...byDev.entries()].map(([n, rs]) => { const v = rs.filter((r) => r[1] <= year); if (v.length < 2) return null;
-      return <path key={n} d={pathOf(v.map((r) => [xp(r[2]), yp(r[3])]))} fill="none" stroke={DAY.ink2} strokeWidth={1.2} strokeOpacity={0.55} />; })}
-    {LWD.records.filter((r) => r[1] <= year).map((r, i) => { const a = snap(u01(year, r[1], r[1] + 2)), x = xp(r[2]), y = yp(r[3]);
-      const last = byDev.get(r[0])!.filter((q) => q[1] <= year).slice(-1)[0] === r, fresh = year - r[1] < 6 || NAMED.has(r[0]);
-      return <g key={i} opacity={a}><circle cx={x} cy={y} r={7} fill={DAY.ink} stroke={DAY.paper} strokeWidth={2} />
-        {last && fresh && x < P.r - 40 && (y < P.b - 30 || z < 0.2) && <Tag x={x + 12} y={y - 10} t={`${r[0]} ${r[1]}`} size={18} c={DAY.ink} mono />}</g>; })}
-    <g opacity={smooth(u01(z, 0.2, 0.6))}><Tag x={xp(0.3) + 10} y={P.b - 40} t="T-3 1969 · Alcator C · KSTAR · EAST · W7-X: all down here" size={18} c={DAY.ink} mono /></g>
+    <Tag x={P.r} y={P.b + 58} t="temperature at the centre · keV (10 keV ≈ 116 million °C) · log scale" size={18} c={DAY.mute} anchor="end" mono />
+    <Tag x={P.l} y={P.t - 14} t="density × temperature × confinement time (m⁻³ keV s) · log scale" size={18} c={DAY.mute} mono />
+    <g opacity={onion}>{ends.map(({k, t, y0, y}) => <g key={k}><line x1={P.r} x2={P.r + 10} y1={y0} y2={y - 7} stroke={DAY.mute} />
+      <Tag x={P.r + 14} y={y} t={t} size={20} c={DAY.ink} mono /></g>)}</g>
+    {shown.map((r, i) => { const a = snap(u01(year, r[1], r[1] + 2)), g = u01(year, r[1], r[1] + 2.5);    // each record lands with a ring
+      return <g key={i}><circle cx={xp(r[2])} cy={yp(r[3])} r={6.5 + 22 * g} fill="none" stroke={DAY.ink} strokeWidth={1.5} opacity={(1 - g) * 0.6} />
+        <circle cx={xp(r[2])} cy={yp(r[3])} r={6.5} fill={DAY.ink} stroke={DAY.paper} strokeWidth={1.8} opacity={a} /></g>; })}
+    {GLAB.map(([n, y, dx, dy, an]) => { const r = LWD.records.find((q) => q[0] === n && q[1] === y); if (!r || r[1] > year) return null;
+      const x = xp(r[2]), yy = yp(r[3]), a = snap(u01(year, r[1] + 0.5, r[1] + 2.5));
+      return <g key={n} opacity={a}>{Math.hypot(dx, dy) > 20 && <line x1={x + dx * 0.35} y1={yy + dy * 0.35} x2={x + dx * 0.8} y2={yy + dy * 0.62} stroke={DAY.ink2} strokeWidth={1} />}
+        <Tag x={x + dx} y={yy + dy} t={`${n} ${r[1]}`} size={18} c={DAY.ink} anchor={an} mono /></g>; })}
     <Tag x={P.r} y={P.t - 12} t={String(Math.round(Math.min(2019, year)))} size={40} c={DAY.ink} anchor="end" mono />
-    {simU > 0 && <g opacity={simU}><circle cx={xp(SIMP[0])} cy={yp(SIMP[1])} r={10} fill={DAY.cool} stroke="#FFFFFF" strokeWidth={2.5} />
-      <path d={`M${xp(SIMP[0]) - 22},${yp(SIMP[1])} a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0`} fill="none" stroke="#FFFFFF" strokeWidth={2.5} strokeDasharray="7 5" />
-      <Tag x={xp(SIMP[0]) + 34} y={yp(SIMP[1]) - 4} t="early 2030s: Q > 10" size={28} c="#FFFFFF" />
-      <Tag x={xp(SIMP[0]) + 34} y={yp(SIMP[1]) + 24} t="simulation" size={20} c="#FFFFFF" mono /></g>}
-    <g opacity={fade(s, C.in, C.in + 0.4)}><Tag x={1440} y={330} t="Q: fusion power out" size={26} c={DAY.ink} /><Tag x={1440} y={362} t="÷ power used to heat" size={26} c={DAY.ink} />
-      <Tag x={1440} y={394} t="the plasma" size={26} c={DAY.ink} /><circle cx={1450} cy={440} r={7} fill={DAY.ink} /><Tag x={1466} y={447} t="a record, measured" size={20} c={DAY.mute} mono /></g>
-    <g opacity={fade(s, C.heat, C.heat + 0.4)}><Tag x={1440} y={540} t="laser fusion (NIF) passed" size={20} c={DAY.mute} mono /><Tag x={1440} y={566} t="gain 1 in 2022 on its own" size={20} c={DAY.mute} mono />
-      <Tag x={1440} y={592} t="measure: not on this chart" size={20} c={DAY.mute} mono /></g>
-    <g opacity={fade(s, C.settles, C.settles + 0.4)}><Tag x={1440} y={700} t="settles the physics" size={34} c={DAY.ink} /></g>
+    {simU > 0 && <g opacity={simU}><circle cx={xp(SIMP[0])} cy={yp(SIMP[1])} r={9} fill={DAY.cool} stroke="#FFFFFF" strokeWidth={2.5} />
+      <path d={`M${xp(SIMP[0]) - 20},${yp(SIMP[1])} a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0`} fill="none" stroke="#FFFFFF" strokeWidth={2.5} strokeDasharray="7 5" />
+      <Tag x={xp(SIMP[0]) - 78} y={P.t + 36} t="early 2030s: Q > 10" size={27} c="#FFFFFF" />
+      <Tag x={xp(SIMP[0]) - 78} y={P.t + 60} t="simulation" size={20} c="#FFFFFF" mono /></g>}
+    <g opacity={fade(s, C.in, C.in + 0.4)}><Tag x={1440} y={540} t="Q: fusion power out" size={26} c={DAY.ink} /><Tag x={1440} y={572} t="÷ power used to heat" size={26} c={DAY.ink} />
+      <Tag x={1440} y={604} t="the plasma" size={26} c={DAY.ink} /><circle cx={1450} cy={646} r={6.5} fill={DAY.ink} /><Tag x={1466} y={653} t="a record, measured" size={20} c={DAY.mute} mono /></g>
+    <g opacity={fade(s, C.heat, C.heat + 0.4)}><Tag x={1440} y={712} t="laser fusion (NIF) passed" size={20} c={DAY.mute} mono /><Tag x={1440} y={738} t="gain 1 in 2022 on its own" size={20} c={DAY.mute} mono />
+      <Tag x={1440} y={764} t="measure: not on this chart" size={20} c={DAY.mute} mono /></g>
+    <g opacity={fade(s, C.settles, C.settles + 0.4)}><Tag x={1440} y={836} t="settles the physics" size={34} c={DAY.ink} /></g>
   </Svg>
     <DayTitle t="Fusion gain" sub="magnetic confinement · every dot a measured record" />
     <SimTag at={C.ten - 0.2} light />

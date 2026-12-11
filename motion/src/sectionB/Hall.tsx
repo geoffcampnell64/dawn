@@ -26,12 +26,12 @@ import {K, Svg, Tag} from '../charts/ChartKit';
 import {Caption, INKS, hash, rng, smooth, snap, useCanvas} from './kit';
 import {cueIn, Word} from './spoken';
 import hall from './hall.json';
-import l23 from '../../../vo/P1v2/L23.words.json';
+import l23 from '../../../vo/P1/L23.words.json';   // 11 Dec r7 take (ends "Many people call that point AGI, artificial general intelligence.")
 import {HallV3} from './HallV3';
 
 // ---- word cues, seconds into L23 (new take) ----
 const WD = l23 as unknown as Word[];
-const w = (word: string, n = 1) => cueIn(WD, 'L23 (vo/P1v2)', word, n);
+const w = (word: string, n = 1) => cueIn(WD, 'L23', word, n);
 const U = {country: w('country'), data: w('data'), first: w('first'), works: w('works'), inside: w('inside'), building: w('building'), next: w('next'),
   that: w('that changes'), once: w('once'), start: w('start'), finish: w('finish')};
 export type HallVariant = 'A' | 'C' | 'D' | 'E';   // D/E: v3 (docs/hall_v3.md), in HallV3.tsx

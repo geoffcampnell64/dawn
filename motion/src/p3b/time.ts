@@ -59,3 +59,6 @@ export const w = (line: string, word: string, nth = 1, end = false) => {
   for (const x of ws) if (norm(x[0]) === norm(word) && ++c === nth) return toOld(liveStart(line) + (end ? x[2] : x[1]));
   throw new Error(`p3b/time: no word "${word}" #${nth} in ${line}`);
 };
+// the same word in LIVE P3B seconds (for beats on words the v03 take never said: the warp squeezes an inserted phrase into a few
+// v03 milliseconds, so shots that play under one (L81 "Today ... one person in five", L83 "Expert forecasts ...") run on live time)
+export const wl = (line: string, word: string, nth = 1, end = false) => toNew(w(line, word, nth, end));

@@ -20,7 +20,7 @@ export type CubeNumbers = {
   passSay: string;                               // machines = people's thinking work (whole cubes = today.think)
   y2030: Beat; y2040: Beat;
   ratio: Beat; fullTime: Beat; perPerson: Beat;
-  growth?: Beat;                                 // 2030 -> 2040 as a multiple (L25 11 Dec take: "grown nearly a thousand times")
+  growth?: Beat;                                 // 2030 -> 2040 as a multiple (L25 11 Dec r7 take: "grown more than eight hundred times")
   src: {hist: string; ilo: string; think: string; machines: string; sim: string; ratio: string; fullTime: string};
 };
 
@@ -69,7 +69,7 @@ export const WARGAME_V5: CubeNumbers = {
   ratio: {data: 20400, cubes: 0, say: 'roughly 20,000'},                    // "roughly twenty thousand times all the work humanity does"
   fullTime: {data: 83.4, cubes: 0, say: 'more than 80 trillion'},           // "more than eighty trillion of them working full time"
   perPerson: {data: 9070, cubes: 0, say: 'about 9,000'},                    // "about nine thousand for every person alive"
-  growth: {data: 836, cubes: 0, say: 'nearly 1,000×'},                     // 11 Dec take: "By 2040 that has grown nearly a thousand times" (187,700 / 224.6)
+  growth: {data: 836, cubes: 0, say: '~840×'},                             // 11 Dec r7 take: "By 2040 that has grown more than eight hundred times" (187,700 / 224.6 = 836)
   src: {...WARGAME_V4.src,
     sim: 'machine work in human-equivalent hours · this film\'s simulation, typical run: 225 trillion h a year at the start of 2030, 187,700 in 2040 (×836)',
     ratio: 'simulation, 2040: 187,700 trillion h ÷ 9.2 trillion h of all human work = 20,400',

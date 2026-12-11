@@ -1,10 +1,14 @@
-// L83 "Then comes a run of firsts ..." One continuous move along a rail of years, left to right, never back: each first is a real
-// image (micrograph, lab footage) that the camera arrives at on its words. Review 6: every first carries its simulated month and year
-// (consistent with the narration's 'around 2032', 'late 2030s', 'by 2040'), with the SIMULATION tag.
+// L83 "Expert forecasts, read against this timeline, then give a string of firsts ..." (11 Dec re-take). One continuous move along a
+// rail of years, left to right, never back: each first is a real image (micrograph, lab footage) that the camera arrives at on its
+// words. Every first carries a month and year (consistent with the narration's 'around 2032', 'late 2030s', 'by 2040').
+// The dates are EXPERT FORECASTS read against the film's timeline, not simulation output, so (viz_audit §3: external forecasts are
+// not tagged) no SIMULATION tag: the opening says "Expert forecasts" on its words, and a small note holds top-right.
+// The opening runs on live time (useLive/wl): the v03 take never said "Expert forecasts, read against this timeline".
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
-import {EMBER, MIST, PAPER, SimTag, fade, useS} from './kit';
+import {EMBER, MIST, PAPER, fade, snap, useLive, useS} from './kit';
+import {wl} from './time';
 import {onScreen} from '../credits';
 
 type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
@@ -31,7 +35,10 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
   let cx = -GAP * 0.55 + (GAP * 0.55) * easeInOut(Math.min(1, Math.max(0, (s - 162.8) / 2.2)));
   for (let i = 1; i < PANELS.length; i++) { const t0 = PANELS[i].t - 0.7; cx += GAP * easeInOut(Math.min(1, Math.max(0, (s - t0) / 0.9))); }
   cx += 18 * (s - 162.8) / 30;                                             // never fully still
-  const rail = interpolate(s, [162.8, 164.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const t = useLive(), ex = wl('L83', 'Expert'), tl = wl('L83', 'timeline,'), ar = wl('L83', 'Around');
+  const rail = interpolate(t, [ex, tl + 0.4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const title = fade(t, ex - 0.1, ex + 0.35) * (1 - fade(t, ar - 1.1, ar - 0.5)), sub = fade(t, wl('L83', 'read') - 0.1, wl('L83', 'read') + 0.35);
+  const note = fade(t, ar - 0.9, ar - 0.4);
   const xOf = (i: number) => W / 2 + i * GAP - cx;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     {/* the rail */}
@@ -58,7 +65,15 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
         <div style={{fontFamily: F_MACHINE, fontSize: 18, color: MIST, marginTop: 8}}>{p.src2}</div>
       </div>; })}
     {(() => { let i = 0; while (i < PANELS.length - 1 && s >= PANELS[i + 1].t - 0.7) i++;
-      return <div style={{position: 'absolute', left: 112, top: 52, maxWidth: 1300, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>{onScreen(credits ?? `${PANELS[i].cr ?? ''} · dates: simulation`)}</div>; })()}
-    <SimTag at={163.0} />
+      return <div style={{position: 'absolute', left: 112, top: 52, maxWidth: 1300, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>{onScreen(credits ?? `${PANELS[i].cr ?? ''} · dates: expert forecasts, placed on this film's timeline`)}</div>; })()}
+    {/* the opening: "Expert forecasts, read against this timeline" */}
+    <div style={{position: 'absolute', left: 110, top: 330, opacity: title, transform: `translateY(${(1 - snap((t - ex + 0.1) / 0.5)) * 16}px)`, textShadow: '0 1px 8px #000'}}>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 72, color: PAPER}}>Expert forecasts</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST, marginTop: 10, opacity: sub}}>read against this film's timeline</div>
+    </div>
+    {/* held note (not the SIMULATION tag: these dates are external forecasts) */}
+    <div style={{position: 'absolute', right: 64, top: 50, textAlign: 'right', opacity: note, fontFamily: F_MACHINE}}>
+      <div style={{fontSize: 20, letterSpacing: '0.18em', color: 'rgba(230,225,216,0.85)'}}>EXPERT FORECASTS</div>
+    </div>
   </AbsoluteFill>;
 };

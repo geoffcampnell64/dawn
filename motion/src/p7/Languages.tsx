@@ -16,8 +16,9 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {geoEquirectangular, geoPath} from 'd3-geo';
-import {feature} from 'topojson-client';
+import {feature, mesh} from 'topojson-client';
 import land50 from 'world-atlas/land-50m.json';
+import countries50 from 'world-atlas/countries-50m.json';
 import {easeInOut} from '../lib/theme';
 import {Caption, EMB, F_MACHINE, Head, Lab, MIST, WHITE, cue, fade, hash, lerp, smooth, u01, useCanvas, useT} from './kit';
 import langs from './data/langs.json';
@@ -27,6 +28,9 @@ const N = L.length;                                                             
 const COOL = '#3FA7C9';                                                              // machine (theme/tokens machine_cool)
 const DOT = EMB.hot;
 const land = feature(land50 as never, (land50 as never as {objects: {land: never}}).objects.land) as never;
+// G12 (11 Dec (2)): the close view uses the film's shared map ground (slate sea, light land, hairline borders: p3b/Outbreak), with the
+// Papua New Guinea - Indonesia border, instead of a near-black coastline
+const borders = mesh(countries50 as never, (countries50 as never as {objects: {countries: never}}).objects.countries, (a: unknown, b: unknown) => a !== b) as never;
 // continents in turn (Glottolog macroareas), shuffled inside each, so the map fills region by region
 const AREAS = ['Africa', 'Eurasia', 'Papunesia', 'Australia', 'North America', 'South America'];
 const ORDER = (() => {
@@ -92,8 +96,11 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
     if (coastO > 0.01) {
       const pr = geoEquirectangular().scale(cam.s * 180 / Math.PI).center([cam.lon, cam.lat]).translate([cam.sx, cam.sy]).clipExtent([[-20, -20], [1940, 1100]]);
       const g = geoPath(pr, ctx);
-      ctx.globalAlpha = coastO; ctx.beginPath(); g(land); ctx.fillStyle = '#17110D'; ctx.fill();
-      ctx.strokeStyle = 'rgba(168,137,92,0.55)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.globalAlpha = coastO;
+      ctx.beginPath(); ctx.rect(-20, -20, 1960, 1120); g(land); ctx.fillStyle = '#16283A'; ctx.fill('evenodd');      // sea
+      ctx.beginPath(); g(land); ctx.fillStyle = '#C5CCD3'; ctx.fill();                                                  // land
+      ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); g(borders); ctx.strokeStyle = '#5E6873'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.globalAlpha = 1;
     }
     // the languages: one ink
     const r0 = Math.min(6.5, 2.1 * Math.pow(cam.s / WORLD.s, 0.33));
@@ -132,7 +139,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
   const tally = Math.min(N, nShown);
   const nameLabels = nameO > 0.01 ? named.map((i) => { const [x, y] = toScreen(cam, L[i][0], L[i][1]);
     return <div key={i} style={{position: 'absolute', left: x + 14, top: y - 38, fontFamily: F_MACHINE, fontSize: 22, color: '#F0E4D4', opacity: nameO, whiteSpace: 'nowrap',
-      textShadow: '0 1px 4px rgba(0,0,0,0.95)'}}>{L[i][2]}</div>; }) : null;
+      background: 'rgba(10,18,28,0.82)', padding: '2px 8px', borderRadius: 5}}>{L[i][2]}</div>; }) : null;
   const o4 = fade(t, C.four, C.four + 0.4) * (1 - fade(t, C.tools - 0.2, C.tools + 0.3));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     {reliefO > 0.01 && <Img src={staticFile('p7/topo.jpg')} style={{position: 'absolute', left: rx, top: ry, width: 360 * cam.s, height: 133.03 * cam.s, opacity: reliefO * fade(t, at, at + 0.6),
@@ -148,7 +155,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={128} t={t < p0 ? 'Papua New Guinea · each dot one community\'s language' : 'the island and its neighbours · every dot a language'}
       size={22} mono c={MIST} o={fade(t, C.communities, C.communities + 0.5)} />
     <Lab x={110} y={164} t="their own tutors · their stories recorded" size={22} mono c={WHITE} o={fade(t, C.build, C.build + 0.4) * (1 - fade(t, p0, p0 + 0.4))} />
-    <Caption t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · 'more than 4 in 10 endangered': Ethnologue (SIL) · relief: NASA Blue Marble · tutors and recordings illustrative"
-      o={fade(t, at + 0.3, at + 0.8)} />
+    <Caption top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · 'more than 4 in 10 endangered': Ethnologue (SIL) · relief: NASA Blue Marble · tutors and recordings illustrative"
+      o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, z0, z0 + 0.5))} />
   </AbsoluteFill>;
 };

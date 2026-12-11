@@ -6,13 +6,17 @@
 //   "sort out the males with machine vision" -> machine vision (minds' inks) snaps onto adults in the cage (F09b), male/female (illustrative)
 //   "release males that produce no offspring" -> (sorted: females drop out, males tagged release) a release tube in a street (F09c);
 //     "their eggs never hatch"
-//   "so the population shrinks with every generation" -> the footage steps back under a generation counter and a falling population
-//   curve (dashed = illustrative) that ends on the MEASURED Fresno result, -95.5% biting females (Crawford et al. 2020), held.
+//   "so the population shrinks with every generation" -> MEASURED (Geoff 11 Dec, viz_audit A1): weekly female Ae. aegypti per trap
+//   through the 2018 season, the three release neighbourhoods vs the three untreated ones, from the paper's own Source Data
+//   (Crawford et al., Nature Biotechnology 2020; tools/data/p3_fresno_traps.py -> data/fresno2018.json). Both solid (measured, no
+//   SIMULATION tag); the untreated line rides the season to ~16, the release line stays near 1; the published peak suppression,
+//   -95.5% (two-week window, 95% CI 93.7-97.0, Suppl. Table 5), brackets mid-July, where our re-computation from the raw counts gives 95.4%.
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {Clip, Lab, MIST, PAPER, Source, fade, smooth, snap, u01, useS} from './kit';
+import fres from './data/fresno2018.json';
 
 // mosquitoes in the cage mid-shot of F09b (clip 1.08-2.2 s, a near-static frame; 1920 x 1080), and the class the overlay gives each.
 // Females carry the red blood meal; the overlay is illustrative of Debug's machine-vision sex sorting.
@@ -20,22 +24,29 @@ const P = [
   {x: 890, y: 540, w: 150, h: 120, m: false}, {x: 255, y: 570, w: 140, h: 115, m: false}, {x: 470, y: 380, w: 150, h: 120, m: true},
   {x: 1300, y: 430, w: 150, h: 120, m: true}, {x: 1610, y: 520, w: 140, h: 115, m: true}, {x: 1080, y: 300, w: 130, h: 110, m: true},
 ];
-// the population curve: wild biting females (% of untreated areas) over the generations of one release season. Shape illustrative;
-// the endpoint is the measured season result in Fresno 2018 (-95.5%, 95% CI 93.6-96.9; Crawford et al., Nature Biotechnology 2020).
-const GENS = 6, END = 4.5;
-const pop = (g: number) => 100 - (100 - END) * (1 - Math.pow(1 - g / GENS, 2.1));
-const CH = {x: 1010, y: 300, w: 760, h: 500};                          // chart box (right half)
+// the measured season: weekly means per trap (null = no valid collections that week)
+type Wk = {week: string; treated: number | null; untreated: number | null};
+const WEEKS = (fres as {weeks: Wk[]}).weeks.filter((x) => x.week >= '2018-04-02');
+const day = (d: string) => (Date.parse(d) - Date.parse('2018-04-01')) / 864e5;   // days from 1 Apr 2018
+const D1 = day('2018-12-10'), YMAX = 18;
+const REL = (fres as {releases: string[]}).releases, PEAK = ['2018-07-16', '2018-07-30'];
+const CH = {x: 700, y: 250, w: 1080, h: 540};                         // chart box (bottom 790; axis labels end above y 880)
+const UNT = '#D8D2CA';
 const HEAT = '#E8A64A';
 
 export const Sorting: React.FC<{at: number}> = ({at}) => {
   const s = useS();
   const count = Math.round(14.4e6 * smooth(u01(s, 12.6, 15.2)) / 1000) * 1000;   // "raise mosquitoes by the million"
   const back = smooth(u01(s, 19.42, 19.7));                                         // the chart, straight after the release shot
-  const g = u01(s, 20.0, 21.9) * GENS;                                              // generations drawn so far
-  const gen = Math.min(GENS, Math.floor(g) + (s >= 20.0 ? 1 : 0));
-  const end = fade(s, 21.7, 22.0);
-  const px = (x: number) => CH.x + (x / GENS) * CH.w, py = (v: number) => CH.y + CH.h - (v / 100) * CH.h;
-  const curve = Array.from({length: 61}, (_, i) => (i / 60) * GENS).filter((x) => x <= g).map((x, i) => `${i ? 'L' : 'M'}${px(x).toFixed(1)},${py(pop(x)).toFixed(1)}`).join(' ');
+  const g = D1 * smooth(u01(s, 19.65, 21.35));                                     // days of the season drawn so far
+  const end = fade(s, 21.4, 21.75);
+  const px = (d: number) => CH.x + (d / D1) * CH.w, py = (v: number) => CH.y + CH.h - (v / YMAX) * CH.h;
+  const line = (k: 'treated' | 'untreated') => { let p = '', pen = false;
+    for (const x of WEEKS) { const v = x[k], d = day(x.week) + 3; if (v === null) continue; if (d > g) break; p += `${pen ? 'L' : 'M'}${px(d).toFixed(1)},${py(v).toFixed(1)}`; pen = true; }
+    return p; };
+  const head = (k: 'treated' | 'untreated') => { let last: [number, number] | null = null; for (const x of WEEKS) { const v = x[k], d = day(x.week) + 3; if (v === null) continue; if (d > g) break; last = [px(d), py(v)]; } return last; };
+  const PKX = (px(day(PEAK[0])) + px(day(PEAK[1]))) / 2;
+  const dateAt = new Date(Date.parse('2018-04-01') + Math.min(g, D1 - 7) * 864e5).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   const sf = (x: number) => Math.round((x - at) * FPS);                   // shot-local frame of a time (L75 is v03 = live)
   const scan = (s - 15.8) / 0.7;                                          // a scan line crosses the cage on "sort out"
   const cut = [12.1, 13.31, 14.72, 15.76, 17.85, 19.42];                  // tray, emergence, cage of millions, sorting, release, chart
@@ -75,34 +86,38 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
     </div>
     {/* "produce no offspring" */}
     <Lab x={110} y={150} t="their eggs never hatch" size={52} o={fade(s, 18.6, 18.95) * (1 - fade(s, 19.3, 19.42))} />
-    {/* "so the population shrinks with every generation" */}
-        <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: back}}>
-      <line x1={CH.x} y1={CH.y} x2={CH.x} y2={CH.y + CH.h} stroke={MIST} strokeWidth={1.5} />
+    {/* "so the population shrinks with every generation": the measured season */}
+    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: back}}>
+      <rect x={px(day(REL[0]))} y={CH.y} width={px(day(REL[1])) - px(day(REL[0]))} height={CH.h} fill="rgba(232,166,74,0.07)" />
+      <text x={px(day(REL[0])) + 8} y={CH.y + 22} fill={MIST} fontFamily={F_MACHINE} fontSize={18}>Debug's males released · 17 Apr – 17 Oct</text>
       <line x1={CH.x} y1={CH.y + CH.h} x2={CH.x + CH.w} y2={CH.y + CH.h} stroke={MIST} strokeWidth={1.5} />
-      {[0, 50, 100].map((v) => <g key={v}><line x1={CH.x - 8} x2={CH.x} y1={py(v)} y2={py(v)} stroke={MIST} />
-        <text x={CH.x - 16} y={py(v) + 7} textAnchor="end" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{v}%</text></g>)}
-      {Array.from({length: GENS}, (_, i) => i + 1).map((k) => <g key={k} opacity={k <= gen ? 1 : 0.3}>
-        <line x1={px(k)} x2={px(k)} y1={CH.y + CH.h} y2={CH.y + CH.h + 8} stroke={MIST} />
-        <text x={px(k)} y={CH.y + CH.h + 34} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{k}</text></g>)}
-      <text x={CH.x + CH.w} y={CH.y + CH.h + 66} textAnchor="end" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>generations through one release season</text>
-      <text x={CH.x} y={CH.y - 24} fill={MIST} fontFamily={F_MACHINE} fontSize={20}>wild females that bite (% of untreated areas)</text>
-      <path d={curve} fill="none" stroke={HEAT} strokeWidth={4} strokeDasharray="12 9" />
-      {g > 0 && g < GENS && <circle cx={px(g)} cy={py(pop(g))} r={7} fill={HEAT} />}
-      <g opacity={end}>
-        <circle cx={px(GENS)} cy={py(END)} r={10} fill={HEAT} stroke="#000" strokeWidth={2} />
-        <line x1={px(GENS)} y1={py(END) - 16} x2={px(GENS) - 30} y2={py(END) - 150} stroke={PAPER} strokeWidth={1.4} />
+      {[0, 5, 10, 15].map((v) => <g key={v}><line x1={CH.x - 8} x2={CH.x + CH.w} y1={py(v)} y2={py(v)} stroke={MIST} strokeOpacity={v ? 0.18 : 0} />
+        <text x={CH.x - 16} y={py(v) + 7} textAnchor="end" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{v}</text></g>)}
+      {['2018-05-01', '2018-07-01', '2018-09-01', '2018-11-01'].map((d) => <g key={d}><line x1={px(day(d))} x2={px(day(d))} y1={CH.y + CH.h} y2={CH.y + CH.h + 8} stroke={MIST} />
+        <text x={px(day(d))} y={CH.y + CH.h + 34} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{new Date(d).toLocaleDateString('en-GB', {month: 'short', timeZone: 'UTC'})}</text></g>)}
+      <path d={line('untreated')} fill="none" stroke={UNT} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d={line('treated')} fill="none" stroke={HEAT} strokeWidth={4} strokeLinejoin="round" />
+      {(['untreated', 'treated'] as const).map((k) => { const h = head(k); return h && g < D1 - 1 ? <circle key={k} cx={h[0]} cy={h[1]} r={6} fill={k === 'treated' ? HEAT : UNT} /> : null; })}
+      <g opacity={end}>{/* the peak two-week window (16-29 Jul): untreated mean 12.9 vs release mean 0.59 per trap */}
+        <rect x={px(day(PEAK[0]))} y={CH.y} width={px(day(PEAK[1])) - px(day(PEAK[0]))} height={CH.h} fill="rgba(245,230,222,0.06)" />
+        <line x1={PKX} x2={PKX} y1={py(12.9)} y2={py(0.59)} stroke={PAPER} strokeWidth={1.6} />
+        <line x1={PKX - 9} x2={PKX + 9} y1={py(12.9)} y2={py(12.9)} stroke={PAPER} strokeWidth={1.6} />
+        <line x1={PKX - 9} x2={PKX + 9} y1={py(0.59)} y2={py(0.59)} stroke={PAPER} strokeWidth={1.6} />
       </g>
     </svg>
-    <div style={{position: 'absolute', left: 110, top: 300, opacity: back, fontFamily: F_MACHINE, color: PAPER}}>
-      <div style={{fontSize: 22, color: MIST}}>generation</div>
-      <div style={{fontSize: 150, lineHeight: 1, color: PAPER, fontVariantNumeric: 'tabular-nums'}}>{Math.max(1, gen)}</div>
-      <div style={{fontSize: 22, color: MIST, marginTop: 10}}>each one smaller than the last</div>
+    <Lab x={CH.x + CH.w} right y={py(16.6) - 52} t="untreated neighbourhoods" size={24} mono c={UNT} o={back * fade(s, 20.9, 21.2)} />
+    <Lab x={CH.x + CH.w} right y={py(1.2) - 46} t="where Debug's males were released" size={24} mono c={HEAT} o={back * fade(s, 20.9, 21.2)} />
+    <div style={{position: 'absolute', left: 110, top: 250, opacity: back, fontFamily: F_MACHINE, color: PAPER}}>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, lineHeight: 1.1}}>Fresno, 2018<br />measured</div>
+      <div style={{fontSize: 20, color: MIST, marginTop: 14, lineHeight: 1.45}}>female mosquitoes (the ones that bite)<br />per trap, weekly mean</div>
+      <div style={{fontSize: 64, color: PAPER, marginTop: 40, fontVariantNumeric: 'tabular-nums'}}>{dateAt}</div>
+      <div style={{fontSize: 20, color: MIST}}>2018 season</div>
     </div>
-    <div style={{position: 'absolute', left: CH.x + CH.w - 400, top: py(END) - 268, width: 380, textAlign: 'right', opacity: end, textShadow: '0 1px 6px #000'}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 72, color: HEAT}}>−95.5%</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 21, color: PAPER, whiteSpace: 'nowrap'}}>measured · Fresno 2018 season</div>
+    <div style={{position: 'absolute', left: px(day(PEAK[0])) - 436, top: py(9.5) - 40, width: 420, textAlign: 'right', opacity: end, textShadow: '0 1px 6px #000'}}>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 72, color: HEAT, lineHeight: 1}}>−95.5%</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 21, color: PAPER, whiteSpace: 'nowrap', marginTop: 6}}>biting females at the July peak</div>
     </div>
     <Source t={back < 0.5 ? 'Debug (Verily) mosquito rearing, sorting and release · machine-vision overlay illustrative · Crawford et al., Nature Biotechnology 2020'
-      : 'Curve shape illustrative (dashed); endpoint measured: −95.5% biting females, Fresno 2018 · Crawford et al., Nature Biotechnology 2020'} />
+      : 'Data: Crawford et al., Nature Biotechnology 38, 482–492 (2020), Source Data: 2018 BG-trap counts, weekly means · −95.5% = peak two-week suppression (95% CI 93.7–97.0), Suppl. Table 5'} w={760} />
   </AbsoluteFill>;
 };

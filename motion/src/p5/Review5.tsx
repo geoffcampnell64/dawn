@@ -21,9 +21,9 @@ import {Caption, Clip, COOL, COOL_E, EMB, F_MACHINE, Floor, H, Head, Label, LINE
 type P = {at: number};
 const F: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{background: '#000'}}>{children}</AbsoluteFill>;
 // one Label at a time, crossfading on cues: [start, text, sub?]
-const Steps: React.FC<{s: number; steps: [number, string, string?][]; end?: number}> = ({s, steps, end = 1e9}) => <>
+const Steps: React.FC<{s: number; steps: [number, string, string?][]; end?: number; tr?: boolean}> = ({s, steps, end = 1e9, tr}) => <>
   {steps.map(([t, l, sub], i) => { const nx = i + 1 < steps.length ? steps[i + 1][0] : end;
-    return <Label key={i} t={l} sub={sub} o={fade(s, t - 0.15, t + 0.25) * (1 - fade(s, nx - 0.35, nx - 0.05))} />; })}
+    return <Label key={i} t={l} sub={sub} tr={tr} o={fade(s, t - 0.15, t + 0.25) * (1 - fade(s, nx - 0.35, nx - 0.05))} />; })}
 </>;
 
 // ======================= P5-002 · N55 "people still do most of the world's physical work" =======================
@@ -101,7 +101,7 @@ const yr = (y: number) => LB.find((r) => r.year === y)!;
 const HALL = 0.05;                                                     // trillion hours a year per hall
 const CAP_YEARS = [2036, 2037, 2038, 2039];
 const NC = 17, NR = 8;                                                 // 136 plots = 6.8 trillion hours
-const ISO = {a: 54, b: 27, ox: 960 - 4.5 * 54, oy: 290};  // screen = (ox + (c - r) a, oy + (c + r) b)
+const ISO = {a: 44, b: 22, ox: 960 - 4.5 * 44, oy: 340};  // (G9, 11 Dec (2): smaller and lower so the plot ends above y 890) screen = (ox + (c - r) a, oy + (c + r) b)
 const iso = (c: number, r: number, z = 0): [number, number] => [ISO.ox + (c - r) * ISO.a, ISO.oy + (c + r) * ISO.b - z];
 export const Capacity: React.FC<P> = ({at}) => {
   const s = useT(at);
@@ -156,7 +156,7 @@ export const Capacity: React.FC<P> = ({at}) => {
     <Head t="Machine capacity in the zones" sub="physical work machines can do · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
     {k > 0 && <Label t={k === 4 && s > land[3] + 0.2 ? 'roughly doubling every year' : `${Ly} · ${v < 1 ? v.toFixed(2) : v.toFixed(1)} trillion hours a year`}
       sub={k === 4 && s > land[3] + 0.2 ? `${Ly} · ${v.toFixed(1)} trillion hours a year, ${Math.round(100 * v / ppl)} % of people's` : `${N[k - 1]} halls`}
-      o={fade(s, land[0], land[0] + 0.3)} />}
+      o={fade(s, land[0], land[0] + 0.3)} tr />}
     <Caption t="Simulation (Pact) · typical run that went well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} />
   </F>;
 };
@@ -206,7 +206,7 @@ export const Lines: React.FC<P> = ({at}) => {
     <Svg><g opacity={(1 - pull) * fade(s, at + 0.4, at + 0.9)}><T x={1180} y={cy - 70} t={`next one in ${Math.max(0, Math.ceil(EVERY31 - (s - at)))} s`} size={26} c={COOL_E} mono /></g></Svg>
     <Head t="Humanoid robots built" sub="production lines, seen from the side · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
     <Steps s={s} steps={[[t31 - 0.2, '2031 · about 1 million a year', `one robot off the line every ${Math.round(EVERY31)} seconds`],
-      [tNear - 0.1, '2038 · nearly 500 million a year', `${Math.round(PER_S38)} every second · about 5 × the cars and trucks the world builds a year`]]} />
+      [tNear - 0.1, '2038 · nearly 500 million a year', `${Math.round(PER_S38)} every second · about 5 × the cars and trucks the world builds a year`]]} tr />
     <Caption t={`Simulation (Pact), typical good run · robots built a year, all types (${B38.toFixed(0)} M in 2038) · cars and trucks: about 90 M a year (OICA, 2024)`} c={MIST}
       o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tYr + 2, tYr + 3))} />
   </F>;

@@ -1,0 +1,76 @@
+// A18-good (L13 r7 re-take, 11 Dec): "In 1965 the mathematician I. J. Good called a loop like this an intelligence explosion. It is the
+// idea behind what most people now call the singularity." A QUOTATION CARD in the paper beats' style (PaperPages.tsx: a page on the dark
+// table under one raking light, a slow camera, the fluorescent highlighter landing as the narrator says it).
+// No freely licensed scan of the printed paper could be used (the Advances in Computers volume is in-copyright, Academic Press/Elsevier;
+// the Internet Archive copies are lend-only; the hosts of other copies are not reachable from this environment), so the page is TYPESET,
+// not a facsimile, and the caption says so: the paper's title and byline as printed (Trinity College, Oxford, and the Atlas Computer
+// Laboratory, Chilton), then the famous passage from section 2 (p. 33), word for word.
+// Shot clock 0 = L13 15.0 s. Words (s into the shot): "nineteen sixty-five" 0.32 · "Good" 2.92 · "intelligence" 4.36 · "explosion" 5.16 ·
+// "idea" 6.84 · "singularity" 9.00 (ends 10.28; the shot ends 10.2 on the cut back to the loop, just before "Its").
+import React from 'react';
+import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
+import '@fontsource-variable/newsreader/opsz.css';
+import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
+
+const fontWait = delayRender('newsreader roman');
+Promise.all(['400 32px "Newsreader Variable"', '600 32px "Newsreader Variable"', 'italic 400 32px "Newsreader Variable"'].map((f) => document.fonts.load(f)))
+  .then(() => continueRender(fontWait), () => continueRender(fontWait));
+
+const SERIF = '"Newsreader Variable", Georgia, serif';
+const PW = 1150, PH = 1488;                                  // the page, in stage px (letter proportions)
+const PAGE = {x: 385, y: 40, rot: -1.4};                     // on the table
+type Cam = {t: number; x: number; y: number; k: number};     // centre on page point (x, y) at scale k
+const CAM: Cam[] = [
+  {t: 0, x: 575, y: 300, k: 1.30}, {t: 2.6, x: 575, y: 330, k: 1.38},       // the title and byline: "1965 ... I. J. Good"
+  {t: 3.9, x: 575, y: 905, k: 1.62}, {t: 6.4, x: 575, y: 915, k: 1.70},     // down to the passage before "intelligence"
+  {t: 8.6, x: 575, y: 990, k: 1.66}, {t: 10.3, x: 575, y: 1000, k: 1.70},  // "the last invention", under "singularity"
+];
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const camAt = (s: number) => {
+  let i = 0; while (i < CAM.length - 2 && s > CAM[i + 1].t) i++;
+  const a = CAM[i], b = CAM[i + 1], u = easeInOut(clamp01((s - a.t) / (b.t - a.t)));
+  return {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, k: a.k + (b.k - a.k) * u};
+};
+
+// the film's highlighter (PaperPages.tsx): fluorescent yellow, a little wider than the type, sweeping left to right
+const Hl: React.FC<{p: number; children: React.ReactNode}> = ({p, children}) => <span style={{whiteSpace: 'nowrap', padding: '0 6px', margin: '0 -6px',
+  backgroundImage: 'linear-gradient(rgba(255,234,0,0.62), rgba(255,234,0,0.62))', backgroundRepeat: 'no-repeat', backgroundSize: `${100 * easeInOut(clamp01(p))}% 92%`,
+  backgroundPosition: '0 60%', borderRadius: 4}}>{children}</span>;
+
+export const GoodCard: React.FC = () => {
+  const s = useCurrentFrame() / FPS, c = camAt(s);
+  const a = PAGE.rot * Math.PI / 180, dx = c.x - PW / 2, dy = c.y - PH / 2;        // the camera's page point on the stage, with the page's tilt
+  const sx = PAGE.x + PW / 2 + dx * Math.cos(a) - dy * Math.sin(a), sy = PAGE.y + PH / 2 + dx * Math.sin(a) + dy * Math.cos(a);
+  const hl = (s - 4.30) / 1.25;
+  const capO = clamp01((s - 0.2) / 0.5);
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translate(${960 - sx * c.k}px, ${540 - sy * c.k}px) scale(${c.k})`, transformOrigin: '0 0'}}>
+      <div style={{position: 'absolute', left: PAGE.x, top: PAGE.y, width: PW, height: PH, transform: `rotate(${PAGE.rot}deg)`, background: '#F1ECE0',
+        boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)', fontFamily: SERIF, color: '#1C1A17', filter: 'brightness(0.95) contrast(1.03)'}}>
+        <div style={{position: 'absolute', left: 120, right: 120, top: 92, display: 'flex', justifyContent: 'space-between', fontSize: 21, fontStyle: 'italic', color: '#4A453D'}}>
+          <span>Advances in Computers, Volume 6</span><span>Academic Press, 1965</span></div>
+        <div style={{position: 'absolute', left: 120, right: 120, top: 128, borderTop: '1.5px solid #4A453D'}} />
+        <div style={{position: 'absolute', left: 120, right: 120, top: 200, textAlign: 'center', fontSize: 40, fontWeight: 600, letterSpacing: '0.07em', lineHeight: 1.35}}>
+          SPECULATIONS CONCERNING THE FIRST<br />ULTRAINTELLIGENT MACHINE</div>
+        <div style={{position: 'absolute', left: 120, right: 120, top: 342, textAlign: 'center', fontSize: 27, letterSpacing: '0.16em'}}>IRVING JOHN GOOD</div>
+        <div style={{position: 'absolute', left: 140, right: 140, top: 398, textAlign: 'center', fontSize: 23, fontStyle: 'italic', lineHeight: 1.45, color: '#3A362F'}}>
+          Trinity College, Oxford, England<br />and Atlas Computer Laboratory, Chilton, Berkshire, England</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontSize: 30, letterSpacing: '0.6em', color: '#6A6458'}}>· · ·</div>
+        <div style={{position: 'absolute', left: 120, right: 120, top: 640, fontSize: 25, fontStyle: 'italic', color: '#3A362F'}}>
+          2. Ultraintelligent Machines and Their Value <span style={{fontStyle: 'normal', fontSize: 21, color: '#6A6458', marginLeft: 14}}>(p. 33)</span></div>
+        <div style={{position: 'absolute', left: 120, right: 120, top: 700, fontSize: 31, lineHeight: 1.58, textAlign: 'justify', textIndent: '1.6em', hyphens: 'none'}}>
+          Let an ultraintelligent machine be defined as a machine that can far surpass all the intellectual activities of any man however clever.
+          Since the design of machines is one of these intellectual activities, an ultraintelligent machine could design even better machines;
+          there would then unquestionably be an <Hl p={hl}>“intelligence explosion,”</Hl> and the intelligence of man would be left far behind.
+          Thus the first ultraintelligent machine is the last invention that man need ever make, provided that the machine is docile enough to
+          tell us how to keep it under control.</div>
+        <div style={{position: 'absolute', left: 120, right: 120, bottom: 86, borderTop: '1px solid #8A8476', paddingTop: 14, fontSize: 19, color: '#5A554B', textAlign: 'center'}}>
+          I. J. Good, “Speculations Concerning the First Ultraintelligent Machine,” <i>Advances in Computers</i> 6 (1965), pp. 31–88</div>
+      </div>
+    </AbsoluteFill>
+    <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
+    <div style={{position: 'absolute', left: 52, top: 30, padding: '7px 12px', background: 'rgba(0,0,0,0.78)', borderRadius: 3, fontFamily: F_MACHINE, fontSize: 19,
+      lineHeight: 1.35, color: '#C9C2B6', opacity: capO}}>
+      QUOTATION CARD · typeset, not a facsimile · I. J. Good, Advances in Computers 6 (1965), p. 33</div>
+  </AbsoluteFill>;
+};

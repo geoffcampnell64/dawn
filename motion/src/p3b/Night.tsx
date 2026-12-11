@@ -26,7 +26,7 @@ const MSG = [
   {at: 85.8, lang: 'Español', t: 'Estoy aquí. Cuéntame cómo está tu hijo.'},
 ];
 // Review 5 N39: the parent's message (warm) with the reading, before the replies
-const ASK = {at: 83.3, t: '39.4 °C since last night. It won\'t come down.'};
+const ASK = {at: 83.6, t: '39.4 °C since last night. It won\'t come down.'};
 const FONT = `${F_NARRATOR}, "Noto Sans Devanagari", "Nirmala UI", "FreeSans", sans-serif`;
 
 export const Night: React.FC<{at: number}> = ({at}) => {

@@ -2,7 +2,8 @@
 // v05 (11 Dec, verification sentences): L51 L53 L55 re-recorded (+8.176 / +4.780 / +7.105 s). CTBT network beat inside P2-028;
 // P2-029b sensors and P2-030b proof added (testing split around it); incident channel inside P2-034; L57+ shots +20.062 s.
 import React from 'react';
-import {D49, D53, D55, cue} from './kit';
+import {D49, D53, D55, P2B_AT, cue} from './kit';
+import lines from '../../../vo/P2/lines.json';
 import {Delay, Metr, METR_AT, METR_END} from './Dec26';   // 11 Dec re-takes: L47 delay + 14-day wait, L53 METR access
 import {Template} from './Template';
 import {Gate} from './Gate';
@@ -22,6 +23,7 @@ import {Coin, Commerce, Dna, Juneau, Launch, Pentagon, Plant, Pumpjack, Trail, W
 // v07 (11 Dec, later): L41 re-take moves P2B_AT to 221.883; L47 re-take #2 (delay + 14-day wait, P2-023c); L53 METR sentence (P2-030d), L53 rest + D53, L55+ + D55.
 // v06 (11 Dec): L47 re-take ("in December 2026"): L47 cuts re-landed on its words; every shot from L49 on + D49 (+1.202 s).
 type Shot = {id: string; a: number; b: number; C: React.FC};
+const L61 = lines.lines.find((l) => l.line === 'L61')!, L61_END = L61.start + L61.dur - P2B_AT;   // = P2B_END - 2 (P2B.tsx)
 
 export const SHOTS: Shot[] = [
   {id: 'P2-021 template', a: 0, b: 11.02, C: Template},
@@ -56,7 +58,9 @@ export const SHOTS: Shot[] = [
   {id: 'P2-043 trail crew', a: 240.615 + D49 + D55, b: 245.865 + D49 + D55, C: Trail},
   {id: 'P2-044 alaska', a: 245.865 + D49 + D55, b: 250.015 + D49 + D55, C: Juneau},
   {id: 'P2-045 pfd', a: 250.015 + D49 + D55, b: 261.915 + D49 + D55, C: Pfd},
-  {id: 'P2-047 pact complete', a: 261.915 + D49 + D55, b: 272.015 + D49 + D55, C: () => <Pact stage="complete" at={261.915 + D49 + D55} />},
-  {id: 'P2-048 globe dawn', a: 272.015 + D49 + D55, b: 279.915 + D49 + D55, C: DawnGlobe},
-  {id: 'P2-049 coin', a: 279.915 + D49 + D55, b: 284.895 + D49 + D55, C: Coin},
+  // 11 Dec (2) L61 re-take ("…follows one of the simulated runs where they do, and where the luck holds as well."): its two inner cuts
+  // re-landed on the new words (between "supposition" and "China"; 0.37 s before "The rest"); the coin runs to the new end
+  {id: 'P2-047 pact complete', a: 261.915 + D49 + D55, b: cue('L61', 'China', 2) - 0.27, C: () => <Pact stage="complete" at={261.915 + D49 + D55} />},
+  {id: 'P2-048 globe dawn', a: cue('L61', 'China', 2) - 0.27, b: cue('L61', 'rest') - 0.53, C: DawnGlobe},
+  {id: 'P2-049 coin', a: cue('L61', 'rest') - 0.53, b: L61_END + 2.0, C: Coin},
 ];

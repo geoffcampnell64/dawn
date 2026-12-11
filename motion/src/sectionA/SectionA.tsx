@@ -1,4 +1,4 @@
-// Part One, Section A (L3-L13, ~2:24): the cut, from timeline.json (built from the recorded word timings), with the voice.
+// Part One, Section A (L3-L13, ~2:40): the cut, from timeline.json (built from the recorded word timings), with the voice.
 // Starts straight after the Part One card. Music and effects come after picture lock.
 import React from 'react';
 import {AbsoluteFill, Audio, Freeze, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
@@ -11,11 +11,12 @@ import {PaperA10, PaperA12} from './PaperPages';
 import {ChartMetr, ChartShare, ChartWeeks} from './Charts';
 import {FeedbackLoop} from './FeedbackLoop';
 import {A14Chips, A16Copies} from './Chips';
+import {GoodCard} from './GoodCard';
 
 const COMP: Record<string, React.FC> = {
   'A03-cubezone': CubeZone, 'A02-blackboard': Blackboard, 'A04-field': () => <CubeField part="L5" />, 'A09-field': () => <CubeField part="L7" />,
   'A10-paper': PaperA10, 'A11-metr': ChartMetr, 'A12-paper': PaperA12, 'A13-share': ChartShare, 'A15-weeks': ChartWeeks, 'A17-loop': FeedbackLoop,
-  'A14-chips': A14Chips, 'A16-copies': A16Copies,
+  'A14-chips': A14Chips, 'A16-copies': A16Copies, 'A18-good': GoodCard,
 };
 export const SECTION_A_FRAMES = Math.round(tl.total * FPS);
 
@@ -34,6 +35,7 @@ const CityCount: React.FC<{dur: number}> = ({dur}) => {
   </AbsoluteFill>;
 };
 
+// from: a clip's source in-point (s); on a comp, how far into the comp's own clock the shot starts (A17-loop's second part)
 type Shot = {at: number; dur: number; kind: string; src: string; from?: number; lead?: number};
 type Cue = {at: number; src: string; from?: number; to?: number};
 // a comp whose first frame is held for `lead` frames before its own clock starts (A10 opens 0.38 s before "The")
@@ -46,7 +48,7 @@ export const SectionA: React.FC = () => <AbsoluteFill style={{background: '#000'
   {(tl.shots as Shot[]).map((sh, i) => {
     const from = Math.round(sh.at * FPS), d = Math.round((sh.at + sh.dur) * FPS) - from, C = COMP[sh.src];
     return <Sequence key={i} from={from} durationInFrames={d}>
-      {sh.kind === 'comp' ? (sh.lead ? <Lead lead={sh.lead} C={C} /> : <C />)
+      {sh.kind === 'comp' ? (sh.lead ? <Lead lead={sh.lead} C={C} /> : sh.from ? <Sequence from={-Math.round(sh.from * FPS)}><C /></Sequence> : <C />)
         : <OffthreadVideo src={staticFile(sh.src)} muted trimBefore={sh.from ? Math.round(sh.from * FPS) : undefined} />}
       {sh.kind === 'city' && <CityCount dur={sh.dur} />}
     </Sequence>;

@@ -4,8 +4,13 @@
 // new mind is born at the head, while older ones fall away down the curve (the newest 8 drawn as minds, older as squares).
 // The camera is locked to the generations (head held at 80% height), so the pull-back accelerates without a single jump; from
 // 21.40 s it runs ahead (cubic Hermite, matched slope) and stops at 1.15 million, so the last doublings rocket up a static frame
-// and slam into the steel "limit (unknown)" line on "limits" (23.30 s). Illustrative, not a forecast; no glow, no ember.
+// and slam into the steel "limit (unknown)" line on "limits". Illustrative, not a forecast; no glow, no ember.
 // Frame 0 = the start of L13 (word-timed from vo/P1/words.json).
+// 11 Dec r7 re-take (vo/P1/L13.mp3, 37.33 s: "In 1965 the mathematician I. J. Good called a loop like this an intelligence explosion. It
+// is the idea behind what most people now call the singularity. Its first stage needs no new hardware ..."): Section A cuts away to the
+// I. J. Good card (GoodCard.tsx) from 15.0 to 25.21 s and back. This shot's clock τ is L13 time with the card removed: τ = t up to the
+// cut, τ = t − SH after it (SH = 245 frames). Laps 1-2 sit on the take's words; the run from landing 2 to the slam is the old run,
+// scaled (M) to end on "limits" (30.72 s = τ 20.51); the steel flash sits on "hardware" (27.04 s).
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
@@ -20,9 +25,13 @@ const STEEL = '#AFB7C2', STEEL_D = '#7A8498';
 // ---- the model: generation k takes 28 days / 2^(k-1); w = weeks since the start, v = × start, C = the (unknown) limit
 const C = 1e6, TAU = 0.6;
 const wOf = (v: number) => { const u = Math.min(v / C, 0.99999); return 8 * (1 - 1 / v) + TAU * (-Math.log(1 - u) - u); };
-// landings: the head reaches ×2^j at LAND[j-1] (s into L13); lap 1 runs from "Say" (6.26), lap 2 from "successor" (11.86)
-const LAND = [9.60, 14.32, 16.10, 16.84, 17.51, 18.14, 18.71, 19.24, 19.72, 20.17, 20.58, 20.96, 21.30, 21.62, 21.92, 22.19, 22.44, 22.67, 22.88];
-const T_SAY = 6.26, T_SUCC = 11.86, T_RUN = 21.40, T_STOP = 22.50, T_SLAM = 23.30, T_HDW = 19.68;
+// landings: the head reaches ×2^j at LAND[j-1] (s into L13); lap 1 runs from "Say" (6.40), lap 2 from "successor" (12.04)
+export const SH = 245 / FPS;                                                    // the card's length in this shot's clock (Section A timeline v07)
+const OLD = [16.10, 16.84, 17.51, 18.14, 18.71, 19.24, 19.72, 20.17, 20.58, 20.96, 21.30, 21.62, 21.92, 22.19, 22.44, 22.67, 22.88];   // the v06 take's landings 3-19
+const T_SLAM = 30.72 - SH;                                                    // "limits"
+const M = (old: number) => 14.44 + ((old - 14.32) * (T_SLAM - 14.44)) / (23.30 - 14.32);   // the v06 run (landing 2 -> slam), scaled onto the new take
+const LAND = [9.55, 14.44, ...OLD.map(M)];
+const T_SAY = 6.40, T_SUCC = 12.04, T_RUN = M(21.40), T_STOP = M(22.50), T_HDW = 27.04 - SH;
 const LAPS = ['1 month', '2 weeks', '1 week', '3½ days', '1¾ days', '21 hours', '10½ hours', '5¼ hours', '2½ hours', '79 minutes', '39 minutes',
   '20 minutes', '10 minutes', '5 minutes', '2½ minutes', '74 seconds', '37 seconds', '18 seconds', '9 seconds'];
 // births: generation 1 is up from frame 0; generation j+1 is born where lap j lands (generation 2 waits for "successor")
@@ -67,7 +76,7 @@ const TAB = (() => {
     : C * (1 - 0.01 * Math.exp(-(t - T_SLAM) / 2)));
   for (let f = 0; f < NF; f++) {
     const t = f / FPS; let kk = kr[f];
-    if (t < 22.4) { let a = 0, n = 0; for (let d = -3; d <= 3; d++) { const g = f + d; if (g >= 0 && g < NF) { a += kr[g]; n++; } } kk = a / n; } // 0.3 s smoothing
+    if (t < M(22.4)) { let a = 0, n = 0; for (let d = -3; d <= 3; d++) { const g = f + d; if (g >= 0 && g < NF) { a += kr[g]; n++; } } kk = a / n; } // 0.3 s smoothing
     const u = vu(t); k[f] = u > 0 ? Math.log2(u) : kk; v[f] = u > 0 ? u : Math.pow(2, kk);
   }
   const ly0 = (f: number) => Math.max(Math.log2(2.5), k[f] + Math.log2(1.25));
@@ -243,10 +252,10 @@ export const FeedbackLoop: React.FC = () => {
   const axA = c01((s - AX0) / (AX1 - AX0)), bxA = c01((s - AX1) / (AX2 - AX1));
   const lab = (t0: number, d = 0.2) => c01((s - t0) / d);
   const gNow = BORN.filter((b) => b <= s).length;                                // generation whose lap is running
-  const lapGen = s < T_SUCC ? 1 : s < 14.0 ? 1 : gNow;
-  const lapTxt = s < 7.54 ? '' : lapGen <= LAPS.length ? `generation ${lapGen} · ${LAPS[lapGen - 1]}` : `generation ${LAPS.length} · ${LAPS[LAPS.length - 1]}`;
+  const lapGen = s < T_SUCC ? 1 : s < 14.1 ? 1 : gNow;
+  const lapTxt = s < 7.68 ? '' : lapGen <= LAPS.length ? `generation ${lapGen} · ${LAPS[lapGen - 1]}` : `generation ${LAPS.length} · ${LAPS[LAPS.length - 1]}`;
   const landed = LAND.filter((t) => t <= s).length, valTxt = times(Math.pow(2, landed));
-  const lx = rx + rr + 30, right = lx + 420 < W - 40, labA = (1 - c01((s - 22.95) / 0.2)) * lab(T_SAY);
+  const lx = rx + rr + 30, right = lx + 420 < W - 40, labA = (1 - c01((s - M(22.95)) / 0.2)) * lab(T_SAY);
   const steelFlash = s >= T_HDW && s < T_HDW + 1.0 ? 1 : 0;
   const KT: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean; o?: number}> = ({o = 1, ...p}) =>
     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
@@ -264,7 +273,7 @@ export const FeedbackLoop: React.FC = () => {
         {[[0, 'start'], [4, '1 month'], [8, '2 months'], [12, '3 months']].map(([w, t]) => <Tag key={t as string} x={xp(w as number)} y={P.b + 40} t={t as string} size={26} c={K.mist} mono anchor="middle" />)}
         </g>
       {/* the ring, the generation and its lap time, the value reached */}
-      <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(12.4, 0.3))} />
+      <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(12.6, 0.3))} />
       {lapTxt && <KT x={right ? lx : rx - rr - 30} y={ry + 50} t={lapTxt} size={28} mono anchor={right ? 'start' : 'end'} o={labA} />}
       {landed > 0 && <KT x={hx + (hx < 1500 ? 24 : -24)} y={hy + 14} t={valTxt} size={42} mono anchor={hx < 1500 ? 'start' : 'end'} o={labA} />}
       {/* the limit */}

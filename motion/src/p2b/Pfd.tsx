@@ -16,7 +16,7 @@ const PFD: [number, number][] = [[1982, 1000], [1983, 386.15], [1984, 331.29], [
   [2003, 1107.56], [2004, 919.84], [2005, 845.76], [2006, 1106.96], [2007, 1654], [2008, 2069], [2009, 1305], [2010, 1281], [2011, 1174], [2012, 878], [2013, 900], [2014, 1884],
   [2015, 2072], [2016, 1022], [2017, 1100], [2018, 1600], [2019, 1606], [2020, 992], [2021, 1114], [2022, 3284], [2023, 1312], [2024, 1702], [2025, 1000], [2026, 1200]];
 const ONEOFF: Record<number, {v: number; on: boolean; t: string}> = {2008: {v: 1200, on: true, t: '+ $1,200 one-off energy rebate'}, 2022: {v: 662, on: false, t: 'incl. $662 one-off energy relief'}, 2026: {v: 200, on: false, t: '2026: $1,200 incl. $200 energy relief'}};
-const P = {l: 230, r: 1680, t: 300, b: 900}, YMAX = 3500;
+const P = {l: 230, r: 1680, t: 300, b: 840}, YMAX = 3500;   // G9 (11 Dec (2)): base raised 60 px, year labels end above y 880
 // APFC: audited total fund balance $91.9 bn at 30 Jun 2026 (APFC press release, 2 Sep 2026). World labour income 2024 (estimate):
 // ILOSTAT labour income share of GDP, World, 2024 = 52.5% (SDG_1041_NOC_RT_A) x World Bank world GDP 2024 ≈ $111.3 tn = ≈ $58.4 tn.
 const APF = 91.9e9, LABOUR = 0.525 * 111.3e12;
@@ -31,7 +31,8 @@ export const Pfd: React.FC = () => {
   const zIn = smooth(u01(t, cAI + 0.3, cAI + 0.9));           // the comparison arrives
   const zoom = smooth(u01(t, cRes - 0.2, cLarger + 0.3));     // the axis zooms out from $100 bn to $60 tn
   const axMax = 100e9 + (60e12 - 100e9) * zoom;
-  const bh = (v: number) => Math.min(1, v / axMax) * 560;
+  const bh = (v: number) => Math.min(1, v / axMax) * 520;
+  const ZB = 810;                                             // G9: the comparison's base (was 880); labels under it end above y 880
   return <AbsoluteFill style={{background: '#000'}}>
     <div style={{position: 'absolute', inset: 0, opacity: 1 - out}}>
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
@@ -52,20 +53,20 @@ export const Pfd: React.FC = () => {
       <Lab x={P.l + 40 * bw - 6} y={y(3284) - 4} t={ONEOFF[2022].t} size={20} mono c={WHITE} o={ann} right />
       <Lab x={P.r + 6} y={y(1200) - 62} t="2026: $1,200" size={18} mono c={WHITE} o={ann} />
       <Lab x={P.r + 6} y={y(1200) - 38} t="incl. $200 relief" size={18} mono c={MIST} o={ann} />
-      <Lab x={P.l + 20} y={P.t - 110} t="paid to every resident, every year since 1982" size={30} o={smooth(u01(t, AT + 0.3, AT + 0.8))} />
+      <Lab x={P.l + 20} y={P.t - 60} t="paid to every resident, every year since 1982" size={30} o={smooth(u01(t, AT + 0.3, AT + 0.8))} />
       <Head t="Alaska's dividend" sub="US dollars per person, nominal · linear axis" />
       <Caption t="Alaska Permanent Fund Dividend, pfd.alaska.gov (payment per resident, 1982-2026). One-off energy payments marked." />
     </div>
     {zIn > 0 && <div style={{position: 'absolute', inset: 0, opacity: zIn}}>
       <Head t="A far larger resource" sub="US dollars · one linear axis, zooming out" />
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        <line x1={300} x2={1700} y1={880} y2={880} stroke={MIST} strokeWidth={1.2} />
-        <rect x={520} y={880 - bh(APF)} width={260} height={Math.max(2, bh(APF))} fill={STEEL} />
-        {(() => { const off = LABOUR > axMax, h = off ? 880 : bh(LABOUR); return <g opacity={smooth(u01(t, cRes - 0.4, cRes))}><rect x={1140} y={880 - h} width={260} height={h} fill={EMB.ember} opacity={0.9} />{off && <text x={1270} y={60} fill={WHITE} fontSize={22} textAnchor="middle" fontFamily="IBM Plex Mono">↑ off the scale</text>}</g>; })()}
-        <text x={300} y={880 - 560 - 14} fill={MIST} fontSize={20} fontFamily="IBM Plex Mono">axis top: ${axMax >= 1e12 ? (axMax / 1e12).toFixed(1) + ' trillion' : (axMax / 1e9).toFixed(0) + ' billion'}</text>
+        <line x1={300} x2={1700} y1={ZB} y2={ZB} stroke={MIST} strokeWidth={1.2} />
+        <rect x={520} y={ZB - bh(APF)} width={260} height={Math.max(2, bh(APF))} fill={STEEL} />
+        {(() => { const off = LABOUR > axMax, h = off ? ZB : bh(LABOUR); return <g opacity={smooth(u01(t, cRes - 0.4, cRes))}><rect x={1140} y={ZB - h} width={260} height={h} fill={EMB.ember} opacity={0.9} />{off && <text x={1270} y={60} fill={WHITE} fontSize={22} textAnchor="middle" fontFamily="IBM Plex Mono">↑ off the scale</text>}</g>; })()}
+        <text x={300} y={ZB - 520 - 14} fill={MIST} fontSize={20} fontFamily="IBM Plex Mono">axis top: ${axMax >= 1e12 ? (axMax / 1e12).toFixed(1) + ' trillion' : (axMax / 1e9).toFixed(0) + ' billion'}</text>
       </svg>
-      <div style={{position: 'absolute', left: 520, top: 900, width: 560, fontFamily: F_MACHINE, fontSize: 22, color: WHITE}}>Alaska Permanent Fund, all of it<br /><span style={{color: MIST}}>$91.9 billion (30 June 2026)</span></div>
-      <div style={{position: 'absolute', left: 1140, top: 900, width: 600, fontFamily: F_MACHINE, fontSize: 22, color: WHITE, opacity: smooth(u01(t, cRes, cRes + 0.5))}}>the world's labour income, one year<br /><span style={{color: MIST}}>about $58 trillion (2024, estimate)</span></div>
+      <div style={{position: 'absolute', left: 520, top: ZB + 10, width: 560, fontFamily: F_MACHINE, fontSize: 22, color: WHITE}}>Alaska Permanent Fund, all of it<br /><span style={{color: MIST}}>$91.9 billion (30 June 2026)</span></div>
+      <div style={{position: 'absolute', left: 1140, top: ZB + 10, width: 600, fontFamily: F_MACHINE, fontSize: 22, color: WHITE, opacity: smooth(u01(t, cRes, cRes + 0.5))}}>the world's labour income, one year<br /><span style={{color: MIST}}>about $58 trillion (2024, estimate)</span></div>
       <Caption t="Fund: Alaska Permanent Fund Corporation, audited fund balance, 30 June 2026. Labour income: ILO labour income share 2024 (52.5%) × World Bank world GDP 2024 ($111.3 trillion), estimate." />
     </div>}
   </AbsoluteFill>;

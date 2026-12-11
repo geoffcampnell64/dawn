@@ -220,3 +220,6 @@
 19:02:17 note: held P2B/P3A/P3B/P5/P7 (VO batch r7 re-recorded; retime pending)
 19:08:26 note: container had restarted; 9e2 held (stale vs new L21/L23/L25; superseded by 9h2)
 19:08:26 start 9e5_P4_v07
+19:25:54 FAIL  9e5_P4_v07
+19:25:54 start 9e7_P6_v07
+19:26:00 note: stopped 9e5_P4_v07 (mid-edit; superseded by 9h5_P4_v08)

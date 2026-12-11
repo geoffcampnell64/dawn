@@ -38,13 +38,14 @@ export const cue = (L: string, w: string, n = 1, end = false) => {
 };
 
 // small mono source caption, bottom-left (house rule)
-export const Caption: React.FC<{t: string; o?: number; c?: string}> = ({t, o = 1, c = '#C9C2B6'}) => (
-  <div style={{position: 'absolute', left: 64, bottom: 44, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
+// G9 (docs/viz_audit.md §5; 11 Dec (2)): out of the subtitle band, one line under the title / label block, top-left (x 110, y 180)
+export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number}> = ({t, o = 1, c = '#C9C2B6', top = 180}) => (
+  <div style={{position: 'absolute', left: 110, top, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o,
     textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>
 );
-// a direct label on footage (narrator voice), bottom-left above the caption
-export const Label: React.FC<{t: string; o?: number; y?: number; size?: number}> = ({t, o = 1, y = 104, size = 40}) => (
-  <div style={{position: 'absolute', left: 64, bottom: y, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: size, color: WHITE, opacity: o,
+// a direct label on footage (narrator voice). G9: top-left, where the titles sit (x 110, y 64); `y` kept for old calls, ignored
+export const Label: React.FC<{t: string; o?: number; y?: number; size?: number}> = ({t, o = 1, size = 40}) => (
+  <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: size, color: WHITE, opacity: o,
     textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>{t}</div>
 );
 // narrator-voice title, top-left
@@ -61,7 +62,9 @@ export const Lab: React.FC<{x: number; y: number; t: string; o?: number; size?: 
     textShadow: shadow ? '0 2px 8px rgba(0,0,0,0.9)' : undefined, fontVariantNumeric: 'tabular-nums'}}>{t}</div>
 );
 // bottom shade so captions read on footage
-export const Shade: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.62) 100%)'}} />;
+// G9: darkens the top too, where the labels and source lines now sit
+export const Shade: React.FC = () => <><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.5) 100%)'}} />
+  <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 14%, rgba(0,0,0,0) 28%)'}} /></>;
 
 // real footage: slow push (house rule: slow camera); `from` = seconds into the (pre-trimmed) source
 export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; x?: number; k0?: number}> = ({src, from = 0, push = 0.05, origin = '50% 50%', rate = 1, x = 0, k0 = 1}) => {

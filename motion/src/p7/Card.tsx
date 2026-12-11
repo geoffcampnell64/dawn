@@ -7,6 +7,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
+import {CardSub} from '../type/HeatFrames';
 import {ease, F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -46,8 +47,10 @@ const Type: React.FC = () => {
   const s = useCurrentFrame() / FPS;
   return <AbsoluteFill>
     <div style={{position: 'absolute', left: 160, top: 250, ...mono, color: DIM, opacity: fade(s, 0.2, 1.0)}}>Part Seven</div>
-    <div style={{position: 'absolute', left: 150, top: 300, width: 1500, ...wide(200), fontSize: 170, lineHeight: 1.0, letterSpacing: '-0.03em',
-      color: INK, opacity: fade(s, 0.3, 1.6)}}>The Ending</div>
+    <div style={{position: 'absolute', left: 150, top: 300, width: 1500}}>
+      <div style={{...wide(200), fontSize: 170, lineHeight: 1.0, letterSpacing: '-0.03em', color: INK, opacity: fade(s, 0.3, 1.6)}}>The Ending</div>
+      <CardSub part={7} s={s} ink="#D9C7B4" />   {/* the Part card subtitle (type/HeatFrames CardSub, same on every card) */}
+    </div>
     <Ruler s={s} y={900} />
   </AbsoluteFill>;
 };

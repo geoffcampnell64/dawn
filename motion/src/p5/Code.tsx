@@ -145,9 +145,9 @@ export const Mirror: React.FC<{at: number; desc: string}> = ({at, desc}) => {
     <Placeholder id="P5-018" desc={desc} />
     <Label t="standard units, built in a factory" o={fade(s, tUnits - 0.2, tUnits + 0.3) * (1 - fade(s, tPact - 0.4, tPact))} />
     <Label t="reconfigured in days" o={fade(s, tDays - 0.2, tDays + 0.3) * (1 - fade(s, tNerve - 0.6, tNerve - 0.2))} />
-    <div style={{position: 'absolute', left: 64, bottom: 104, opacity: fade(s, tNerve - 0.1, tNerve + 0.3), fontFamily: 'inherit'}}>
+    <div style={{position: 'absolute', left: 110, top: 64, opacity: fade(s, tNerve - 0.1, tNerve + 0.3), fontFamily: 'inherit'}}>
       <Lbl t="a nerve agent" /></div>
-    <div style={{position: 'absolute', right: 64, bottom: 104, opacity: fade(s, tFert - 0.4, tFert), textAlign: 'right'}}><Lbl t="a fertiliser" /></div>
+    <div style={{position: 'absolute', right: 64, top: 64, opacity: fade(s, tFert - 0.4, tFert), textAlign: 'right'}}><Lbl t="a fertiliser" /></div>
   </AbsoluteFill>;
 };
 const Lbl: React.FC<{t: string}> = ({t}) => <div style={{fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>{t}</div>;

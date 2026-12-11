@@ -1,0 +1,296 @@
+{
+ "source": "Crawford et al., Nature Biotechnology 38, 482-492 (2020), Source Data 41587_2020_471_MOESM6_ESM.xlsx (2018 adult trap data)",
+ "unit": "female Ae. aegypti per BG-Sentinel trap per 24 h CO2 collection, weekly mean (week starting Monday)",
+ "releases": [
+  "2018-04-17",
+  "2018-10-17"
+ ],
+ "males_released": 14376511,
+ "published_peak": {
+  "value": 95.55,
+  "ci95": [
+   93.74,
+   96.97
+  ],
+  "what": "maximum suppression in a two-week window, aggregate treatment vs aggregate control (Supplementary Table 5)"
+ },
+ "recomputed_peak": {
+  "value": 95.42,
+  "window_start": "2018-07-16"
+ },
+ "weeks": [
+  {
+   "week": "2018-03-12",
+   "treated": null,
+   "nT": 0,
+   "untreated": 0.0,
+   "nC": 27
+  },
+  {
+   "week": "2018-03-19",
+   "treated": null,
+   "nT": 0,
+   "untreated": 0.0,
+   "nC": 27
+  },
+  {
+   "week": "2018-03-26",
+   "treated": null,
+   "nT": 0,
+   "untreated": 0.023,
+   "nC": 44
+  },
+  {
+   "week": "2018-04-02",
+   "treated": 0.0,
+   "nT": 56,
+   "untreated": 0.0,
+   "nC": 46
+  },
+  {
+   "week": "2018-04-09",
+   "treated": 0.083,
+   "nT": 120,
+   "untreated": null,
+   "nC": 0
+  },
+  {
+   "week": "2018-04-16",
+   "treated": 0.071,
+   "nT": 98,
+   "untreated": 0.25,
+   "nC": 32
+  },
+  {
+   "week": "2018-04-23",
+   "treated": 0.56,
+   "nT": 100,
+   "untreated": 0.797,
+   "nC": 59
+  },
+  {
+   "week": "2018-04-30",
+   "treated": 0.495,
+   "nT": 99,
+   "untreated": 1.034,
+   "nC": 59
+  },
+  {
+   "week": "2018-05-07",
+   "treated": 0.663,
+   "nT": 98,
+   "untreated": 1.509,
+   "nC": 57
+  },
+  {
+   "week": "2018-05-14",
+   "treated": 0.479,
+   "nT": 96,
+   "untreated": 1.691,
+   "nC": 55
+  },
+  {
+   "week": "2018-05-21",
+   "treated": 0.474,
+   "nT": 95,
+   "untreated": 1.288,
+   "nC": 59
+  },
+  {
+   "week": "2018-05-28",
+   "treated": 0.191,
+   "nT": 94,
+   "untreated": 1.763,
+   "nC": 59
+  },
+  {
+   "week": "2018-06-04",
+   "treated": 0.284,
+   "nT": 95,
+   "untreated": 2.31,
+   "nC": 58
+  },
+  {
+   "week": "2018-06-11",
+   "treated": 0.412,
+   "nT": 97,
+   "untreated": 3.545,
+   "nC": 55
+  },
+  {
+   "week": "2018-06-18",
+   "treated": 0.409,
+   "nT": 93,
+   "untreated": 3.59,
+   "nC": 61
+  },
+  {
+   "week": "2018-06-25",
+   "treated": 0.366,
+   "nT": 93,
+   "untreated": 6.259,
+   "nC": 58
+  },
+  {
+   "week": "2018-07-02",
+   "treated": 0.516,
+   "nT": 95,
+   "untreated": 5.268,
+   "nC": 56
+  },
+  {
+   "week": "2018-07-09",
+   "treated": 0.552,
+   "nT": 96,
+   "untreated": 10.119,
+   "nC": 59
+  },
+  {
+   "week": "2018-07-16",
+   "treated": 0.596,
+   "nT": 94,
+   "untreated": 11.356,
+   "nC": 59
+  },
+  {
+   "week": "2018-07-23",
+   "treated": 0.585,
+   "nT": 94,
+   "untreated": 14.556,
+   "nC": 54
+  },
+  {
+   "week": "2018-07-30",
+   "treated": 0.691,
+   "nT": 97,
+   "untreated": 10.821,
+   "nC": 56
+  },
+  {
+   "week": "2018-08-06",
+   "treated": 0.626,
+   "nT": 91,
+   "untreated": 14.914,
+   "nC": 58
+  },
+  {
+   "week": "2018-08-13",
+   "treated": 0.937,
+   "nT": 95,
+   "untreated": 15.875,
+   "nC": 56
+  },
+  {
+   "week": "2018-08-20",
+   "treated": 0.867,
+   "nT": 98,
+   "untreated": 13.441,
+   "nC": 59
+  },
+  {
+   "week": "2018-08-27",
+   "treated": 0.716,
+   "nT": 95,
+   "untreated": 14.155,
+   "nC": 58
+  },
+  {
+   "week": "2018-09-03",
+   "treated": 0.92,
+   "nT": 100,
+   "untreated": 16.59,
+   "nC": 61
+  },
+  {
+   "week": "2018-09-10",
+   "treated": 0.99,
+   "nT": 102,
+   "untreated": 15.302,
+   "nC": 53
+  },
+  {
+   "week": "2018-09-17",
+   "treated": 1.135,
+   "nT": 96,
+   "untreated": 12.426,
+   "nC": 61
+  },
+  {
+   "week": "2018-09-24",
+   "treated": 1.173,
+   "nT": 98,
+   "untreated": 14.738,
+   "nC": 61
+  },
+  {
+   "week": "2018-10-01",
+   "treated": 0.76,
+   "nT": 100,
+   "untreated": 9.983,
+   "nC": 58
+  },
+  {
+   "week": "2018-10-08",
+   "treated": 0.92,
+   "nT": 100,
+   "untreated": 9.589,
+   "nC": 56
+  },
+  {
+   "week": "2018-10-15",
+   "treated": 1.214,
+   "nT": 98,
+   "untreated": 13.1,
+   "nC": 60
+  },
+  {
+   "week": "2018-10-22",
+   "treated": 1.01,
+   "nT": 96,
+   "untreated": 9.129,
+   "nC": 62
+  },
+  {
+   "week": "2018-10-29",
+   "treated": 0.382,
+   "nT": 102,
+   "untreated": 5.95,
+   "nC": 60
+  },
+  {
+   "week": "2018-11-05",
+   "treated": 0.453,
+   "nT": 95,
+   "untreated": 3.082,
+   "nC": 61
+  },
+  {
+   "week": "2018-11-12",
+   "treated": 0.098,
+   "nT": 102,
+   "untreated": 0.914,
+   "nC": 58
+  },
+  {
+   "week": "2018-11-19",
+   "treated": 0.089,
+   "nT": 101,
+   "untreated": 0.3,
+   "nC": 60
+  },
+  {
+   "week": "2018-11-26",
+   "treated": 0.196,
+   "nT": 102,
+   "untreated": 1.067,
+   "nC": 45
+  },
+  {
+   "week": "2018-12-03",
+   "treated": 0.021,
+   "nT": 96,
+   "untreated": 0.123,
+   "nC": 57
+  }
+ ]
+}

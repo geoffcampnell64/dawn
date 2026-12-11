@@ -127,10 +127,12 @@ export const CubesB8: React.FC = () => {
   const humFoot = P(6, 0, ZF);
   const RX = 1848;
   // the readout says only what the narrator says: nothing before "120"; "about 120 cubes"; the count running; "108,000 cubes"
-  // 11 Dec L25 take counts hours, then a multiple: "about two hundred trillion hours of it a year" / "grown nearly a thousand times"
+  // 11 Dec L25 take counts hours, then a multiple: "about two hundred trillion hours of it a year" / (r7) "grown more than eight hundred times" (~840×)
   const grow = CN.growth ?? {say: `${CN.y2040.say}`, data: 0, cubes: 0};
   const leap = u >= T_LEAP0 + 0.2;
-  const readout = !leap ? `${CN.y2030.say} trillion hours` : m >= CN.y2040.cubes - 0.5 ? grow.say : `×${fmt(m / CN.y2030.cubes)}`;
+  // the running multiple is the data's (×1 -> ×836), not the cubes' (200 -> 190,000 = ×950): the shown cube ratio, bent in log space
+  const mult = (m / CN.y2030.cubes) ** (grow.data > 0 ? Math.log(grow.data) / Math.log(CN.y2040.cubes / CN.y2030.cubes) : 1);
+  const readout = !leap ? `${CN.y2030.say} trillion hours` : m >= CN.y2040.cubes - 0.5 ? grow.say : `×${fmt(Math.max(1, mult))}`;
   const readOp = fade(u, K.n2030 - 0.1);
   const events = [
     {y: Y_PASS, bottom: 'passes', c: VC.ink, op: fade(u, T_PASS)},               // below the axis: never collides with 2030's label
