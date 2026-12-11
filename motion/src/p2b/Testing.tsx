@@ -112,8 +112,8 @@ export const SixtyDays: React.FC = () => {
   const AT = 117.45 + D49, t = useT(AT);
   const c = useMemo(() => ({sixty: cue('L53', 'sixty'), days: cue('L53', 'days'), next: cue('L53', 'next'), out: cue('L53', 'outside', 2), real: cue('L53', 'real'), look: cue('L53', 'look')}), []);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
-  const days = Math.floor(60 * u01(t, c.sixty, c.look + 0.15));
-  const open = smooth(u01(t, c.look + 0.2, c.look + 0.8)), built = smooth(u01(t, c.look + 0.5, c.look + 1.4));
+  const days = Math.floor(60 * u01(t, c.sixty, c.real + 0.1));
+  const open = smooth(u01(t, c.look - 0.05, c.look + 0.3)), built = smooth(u01(t, c.look + 0.1, c.look + 0.65));
   const P = {x: 360, y: 250, w: 560, h: 420, gap: 40};
   const S = {mb: {x: 600, y: 790, s: 120}, gate: 800, sb: {x: 900, y: 790, s: 120}};
   return <AbsoluteFill style={{background: '#000'}}>
@@ -130,7 +130,7 @@ export const SixtyDays: React.FC = () => {
       {/* the lab strip: model, gate, successor */}
       <ModelBox {...S.mb} />
       <line x1={S.mb.x + S.mb.s + 44} y1={S.mb.y + S.mb.s / 2} x2={S.sb.x - 10} y2={S.sb.y + S.mb.s / 2} stroke={WHITE} strokeWidth={1.4} opacity={0.8} />
-      <rect x={S.gate - 6} y={S.mb.y - 40 - 260 * open} width={12} height={S.mb.s + 80} fill={STEEL} opacity={1 - open} />
+      <rect x={S.gate - 6} y={S.mb.y - 40 + 60 * open} width={12} height={S.mb.s + 80} fill={STEEL} opacity={1 - open} />
       <ModelBox {...S.sb} ghost={1 - built} o={0.6 + 0.4 * built} />
     </svg>
     <Head t="About sixty days" sub="this film's plan: no frontier model builds the next until outsiders have looked" />

@@ -33,3 +33,57 @@ N29 ("once one country hands it to a superintelligence, no country can afford no
 N30 (P2B start, encryption-episode template): from earlier feedback: a TREE of capabilities each growing independently, and the pruning happens there (not a single tube with a spike).
 N31 (P2B): the 2.5D move on the Commerce Department shot is glitchy.
 N32 (P2B "pauses as a matter of course"): node motif overused: something totally different.
+
+## Review 5 notes, batch 2 (P3–P6), 11 Dec ~05:00 UTC
+Film-wide rules from this batch:
+- G1 No dotted outlines or hatched infill anywhere in the film (shapes/bars). (Dashed simulation lines on charts are a separate house rule; kept unless Geoff says otherwise.)
+- G2 Far fewer on-screen attributions. "Generated still" never on screen. Image/footage credits go to the description.
+- G3 Almost no drones anywhere in the film.
+- G4 Too many bar graphs and "PowerPoint" charts. Run a novelty assessment and replace where possible.
+- G5 Network motif: keep removing it outside signature uses.
+- G6 No more Seedream generations (they look AI). A different, truly photoreal model is needed before any further stills.
+- G7 Maps never black-on-black; show whole maps (no cropped hemispheres); maps must read as real geography.
+
+P3:
+- N33 Pipette/automated-biology clip reused: keep the P3 use, swap the earlier one (P2-017, already replaced by PathogenDesign).
+- N34 Catalyst swap platinum to teal: simulation speeds up while atoms change. Keep normal speed, maybe slightly quicker with the new catalyst.
+- N35 L71 virtual cell: tissue left, a virtual cell right (no network). Volumetric, CT-scan-like, digital, unique; not a simplified cell drawing.
+- N36 L71 "three in ten drugs reach the middle stage": no cubes. Drugs going through tests, most failing; show what happens when they fail. No dotted/hatched.
+- N37 L71 drop "rare genetic diseases" sentence; add a line on why 30 to 45% is a monumental jump, and why it doesn't go higher. (Script change: proposal sent.)
+- N38 L73 brain map: no network. Volumetric/CT-like brain atlas, any strong depiction except dots.
+- N39 L77 telehealth: no network. Depict telehealth and medical literature, much more different.
+- N40 L77 wearable sensors: language must make it optional (proposal sent). Show many realistic body-signal graphs, not one.
+- N41 L77 global sensor network: give context (new/novel pathogens). Network on an Earth map makes no sense: rethink visual and line (proposal sent).
+- N42 L79 endometriosis diagnosis graph weak and bland: rethink, not PowerPoint.
+P4:
+- N43 L91 "a terawatt is a thousand large power stations" shown as ~90% of Earth's stations: unrealistic. Rethink line (proposal sent) and visual.
+- N44 L91 "end of 2040" electricity graph too dark: much brighter, different art style.
+- N45 L95 solar fleet: show the 3 TW in 2026; too dark/muted.
+- N46 L95 balancing the grid render: loved, but ground it on a real map (all of Europe).
+- N47 L95 long-haul trucks and robots: show an electric truck, then a humanoid robot working.
+- N48 L95 sunlight-and-people map crops the hemispheres: show the whole map.
+- N49 L97 power lines: another bar graph; replace.
+- N50 L97 solid-state transformers on pallets on an assembly line: wrong.
+- N51 L97 "robots string the lines": not drones. Heavy helicopters, cranes.
+- N52 L97 continental supergrids: lines on nothing; must be on a real map.
+- N53 Optical arithmetic chip: base it on real photonic chips (smooth waveguide curves).
+- N54 AI steering plasma: realistic, tokamak shape.
+P5:
+- N55 L105 "people still do most of the physical work": concrete shot too rural; industrial work or a high-rise going up.
+- N56 L105 special economic zones: a generated satellite shot of a huge zone (Geoff attached a source earlier; not found in the repo).
+- N57 L107 "zones build first is more factories" but a rocket is shown: mismatch.
+- N58 L107 capacity doubling: ground it in capacity with real figures, not 1-2-4-8.
+- N59 L107 robots added each year: not dots, not a bar graph.
+- N60 L107 housing and infrastructure cheaper: high-rise/infrastructure, not a single-family house.
+- N61 L109 crossover years: old cube shot; scrap and rethink.
+- N62 Bike messenger clip stops midway and freezes.
+- N63 P5 v03 ~144 s thinking-work people/machines graph: another graph; replace.
+P6:
+- N64 L123 Earth "world in crisis": better, but random jumps. Smooth; recent years only is fine.
+- N65 L123 CO2 simulation: not connected to the 2025 end, dips and flattens at once. Rethink: emissions keep rising, level off mid-2030s, then fall (Jevons). Line rewrite needed.
+- N66 L123 "more than two fifths of what we emit now" reads as "two fifths more": rewrite.
+- N67 L125 wet-bulb map black on black: use the heat-field map as agreed.
+- N68 L129 Pinatubo: show/explain why (it was sulfur dioxide forming a sulfate haze, not ash).
+- N69 L129 if the cooling stops: less termination shock, more the managed, positive outcome; that graph is lame.
+- N70 L129 planetary-cooling part of the Pact: bad rendering; redo.
+- N71 L131 wall of fans: redo; Seedream render looks terrible.

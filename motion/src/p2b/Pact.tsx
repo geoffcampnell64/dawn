@@ -34,7 +34,7 @@ const Leaf: React.FC<{title: string; sub: string; subO: number; rule: string; gl
         {/* the clause: a blank rule until written (no reflow: the text is laid out in full and revealed) */}
         <div style={{position: 'absolute', left: 120, top: y + 30, width: LW - 260, height: 2, background: RULE, opacity: (1 - w) * (0.6 + 0.4 * pulse)}} />
         <div style={{position: 'absolute', left: 120, top: y, fontFamily: F_MACHINE, fontSize: 26, color: INK, whiteSpace: 'nowrap', clipPath: `inset(0 ${100 * (1 - w)}% 0 0)`}}>{s}</div>
-        {tk > 0 && <div style={{position: 'absolute', left: LW - 104, top: y - 8, fontFamily: F_NARRATOR, fontWeight: 600, fontSize: 40, color: COL.heat_red, opacity: tk, transform: `scale(${1.4 - 0.4 * tk})`}}>✓</div>}
+        {tk > 0 && <div style={{position: 'absolute', left: 14, top: y - 6, fontFamily: F_NARRATOR, fontWeight: 600, fontSize: 34, color: COL.heat_red, opacity: tk, transform: `scale(${1.4 - 0.4 * tk})`}}>✓</div>}
       </React.Fragment>; })}
     {children}
   </div>
@@ -42,9 +42,13 @@ const Leaf: React.FC<{title: string; sub: string; subO: number; rule: string; gl
 
 // a hand-drawn signature (invented strokes, not anyone's), drawn on as `k` goes 0 -> 1
 const Sig: React.FC<{x: number; y: number; k: number; seed: number}> = ({x, y, k, seed}) => {
-  const pts = Array.from({length: 22}, (_, i) => [x + i * 9, y - 8 - 16 * Math.sin(i * 1.3 + seed) * (0.4 + hash(i, seed) * 0.8)]);
-  const d = 'M ' + pts.map((p) => p.join(' ')).join(' L ');
-  return <path d={d} fill="none" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" strokeDasharray={600} strokeDashoffset={600 * (1 - k)} />;
+  // loops and a run-out flourish: points on a slanted loopy curve, joined by smooth quadratic curves
+  const pts = Array.from({length: 26}, (_, i) => { const u = i / 25, loop = Math.sin(i * 1.9 + seed);
+    return [x + u * 190 + 7 * Math.cos(i * 1.9 + seed), y - 10 - 13 * loop * (0.5 + 0.6 * hash(i, seed)) * (1 - 0.6 * u)]; });
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; d += ` Q ${pts[i][0]} ${pts[i][1]} ${mx} ${my}`; }
+  d += ` Q ${x + 200} ${y - 2} ${x + 40} ${y + 2}`;
+  return <path d={d} fill="none" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={900} strokeDashoffset={900 * (1 - k)} />;
 };
 const Seal: React.FC<{x: number; y: number; k: number}> = ({x, y, k}) => k <= 0 ? null : <g opacity={Math.min(1, k * 2)} transform={`translate(${x} ${y}) scale(${1.5 - 0.5 * k}) rotate(${-12 + 8 * k})`}>
   <circle r={34} fill={EMB.ember} /><circle r={25} fill="none" stroke={EMB.deep} strokeWidth={2} /><circle r={10} fill="none" stroke={EMB.deep} strokeWidth={2} /></g>;

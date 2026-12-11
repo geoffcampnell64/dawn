@@ -2,7 +2,8 @@
 // v03: L135 starts at 3.5 s (2.5 s hold after the card, Geoff 10 Dec); every cut from P7-002's end on moved +2.5 s.
 import React from 'react';
 import {Card, CARD_END, NEXT_IN} from './Card';
-import {Common, Drift, Lab139, Leverage, Question, Treaty, Zones} from './Code';
+import {Drift, Leverage, Question, Zones} from './Code';
+import {Common, Lab139, Treaty} from './Civic';
 import {Failures} from './Failures';
 import {Languages} from './Languages';
 import {Co2, Distance, GapCloses, Probe, RingEarth} from './Space';
