@@ -37,7 +37,7 @@ export const OpeningFull: React.FC = () => {
   const seg = (a: number, b: number, el: React.ReactNode) => <Sequence from={at(a)} durationInFrames={span(a, b)}>{el}</Sequence>;
   return <AbsoluteFill style={{background: '#000'}}>
     {seg(0, L1 + CUT.think, <WellsEarth />)}
-    {seg(L1 + CUT.think, L1 + CUT.port, <OffthreadVideo src={staticFile('open/thinking_mcc_v2.mp4')} muted />)}
+    {seg(L1 + CUT.think, L1 + CUT.port, <OffthreadVideo src={staticFile('open/thinking_office.mp4')} muted />)}
     {seg(L1 + CUT.port, L1 + CUT.phys, <OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted startFrom={sec(1.2)} />)}
     {seg(L1 + CUT.phys, L1 + CUT.paper, <SlowPush><OffthreadVideo src={staticFile('open/physical_flamecut.mp4')} muted /></SlowPush>)}  {/* real: robotic flame-cutting of steel girders (FERROFLEX AG, CC BY 3.0, Wikimedia Commons); replaced the generated palletising shot */}
     {seg(L1 + CUT.paper, L1 + CUT.coin, <PaperBeat />)}

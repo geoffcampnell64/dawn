@@ -70,17 +70,17 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const minds = useMemo(() => Array.from({length: NB + 1}, (_, i) => buildMind(3100 + i * 17, 260, 380, 60, true)), []);
   const face = useMemo(() => buildMind(2040, 900, 2400, 60, true), []);   // B9's network, same seed and clock
   const people = useMemo(() => Array.from({length: COLS * 3 + 1}, (_, i) => buildPerson(i + 500)), []);
-  const smalls = useMemo(() => Array.from({length: 6}, (_, i) => buildMind(7300 + i * 53, 70, 90, 60, true)), []);
-  const sprites = useMemo(() => smalls.map(() => { const cv = document.createElement('canvas'); cv.width = 72; cv.height = 72; return cv; }), [smalls]);
+  const sprites = useMemo(() => Array.from({length: 6}, () => { const cv = document.createElement('canvas'); cv.width = 72; cv.height = 72; return cv; }), []);
   const mass = useMemo(() => {                                            // world positions of the mass, outside the k = 1 frame
     const r = rng(88), a: number[][] = [];
     let tries = 0;
-    while (a.length < 2600 && tries++ < 200000) {
-      const fx = 900 + r() * 1020, fy = 20 + r() * 1040, v = Math.floor(r() * 6), ph = r();   // where it sits after the zoom
-      if (r() > (fx - 900) / 260 + 0.1) continue;                          // a ragged left edge
+    const pts: number[][] = []; for (let gy = 26; gy < 1080; gy += 50) for (let gx = 860 + ((gy / 50) % 2) * 26; gx < 1940; gx += 54) pts.push([gx + (r() - 0.5) * 14, gy + (r() - 0.5) * 12]);
+    while (a.length < 900 && tries < pts.length) {
+      const [fx, fy] = pts[tries++], v = Math.floor(r() * 6), ph = r();   // where it sits after the zoom
+      if (r() > (fx - 860) / 220 + 0.1) continue;                          // a ragged left edge
       const x = PIV[0] + (fx - PIV[0]) * 6, y = PIV[1] + (fy - PIV[1]) * 6;
       if (x > -60 && x < W + 60 && y > -60 && y < H + 60) continue;        // the k = 1 frame stays clear
-      if (fx > BM.x - 20 && fx < BM.x + 176 && fy < 290) continue;          // the networks' board and its label
+      if (fx > 1220 && fx < 1700 && fy < 312) continue;                      // the networks' board and its label
       if (fx > 1600 && fy < 110) continue;                                 // "illustrative"
       a.push([x, y, v, ph]);
     }
@@ -89,13 +89,13 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const chains = useMemo(() => {                                           // relays through the mass toward the board, short hops
     const fs = mass.map(([x, y]) => [PIV[0] + (x - PIV[0]) / 6, PIV[1] + (y - PIV[1]) / 6]), tx = BM.x + 78, ty = BM.y + 78;
     const r = rng(2029), out: number[][] = [];
-    for (let tries = 0; out.length < 70 && tries < 5000; tries++) {
+    for (let tries = 0; out.length < 40 && tries < 5000; tries++) {
       let cur = Math.floor(r() * mass.length); const d0 = Math.hypot(fs[cur][0] - tx, fs[cur][1] - ty); if (d0 < 260 || d0 > 900) continue;
       const nodes = [cur];
       for (let h = 0; h < 12; h++) {
         const [cx, cy] = fs[cur], dc = Math.hypot(cx - tx, cy - ty); if (dc < 170) break;
         let best = -1, bs = -1e9;
-        for (let j = 0; j < fs.length; j++) { const dd = Math.hypot(fs[j][0] - cx, fs[j][1] - cy); if (dd < 45 || dd > 110) continue;
+        for (let j = 0; j < fs.length; j++) { const dd = Math.hypot(fs[j][0] - cx, fs[j][1] - cy); if (dd < 40 || dd > 80) continue;
           const gain = dc - Math.hypot(fs[j][0] - tx, fs[j][1] - ty); if (gain < 30) continue; const sc = gain / dd + r() * 0.35; if (sc > bs) { bs = sc; best = j; } }
         if (best < 0) break; nodes.push(best); cur = best;
       }
@@ -106,7 +106,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   // the people's pages: a constant flurry between neighbours (same row, or the row in front / behind), from "crowd" to the end
   const flurry = useMemo(() => {
     const r = rng(311), ev: {t: number; a: number; b: number; d: number}[] = [];
-    for (let t = c.crowd + 1.0; t < c.end; t += 0.045 + r() * 0.05) {
+    for (let t = c.crowd + 1.0; t < c.end; t += 0.022 + r() * 0.03) {
       const a = Math.floor(r() * COLS * 3), row = Math.floor(a / COLS), col = a % COLS, dr = r() < 0.35 ? (r() < 0.5 ? -1 : 1) : 0;
       const nr = Math.min(2, Math.max(0, row + dr)), nc = Math.min(COLS - 1, Math.max(0, col + (dr === 0 || r() < 0.5 ? (r() < 0.5 ? -1 : 1) : 0)));
       const b = nr * COLS + nc; if (b !== a) ev.push({t, a, b, d: 0.45 + r() * 0.25});
@@ -118,11 +118,11 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   const deliveries = useMemo(() => { const r = rng(57), d: {t: number; from: number}[] = []; for (let t = c.once + 1.2; t < c.end; t += 1.15 + r() * 0.6) d.push({t, from: Math.floor(r() * COLS)}); return d; }, [c]);
   const relays = useMemo(() => {                                           // network-to-network relays landing on the board
     const r = rng(902), ev: {t: number; path: number[]; cell: number}[] = []; let k = 0;
-    const push = (t: number) => { const a = Math.floor(r() * NB), hops = 2 + Math.floor(r() * 3), path = [a]; let cur = a;
-      for (let h = 0; h < hops; h++) { const col = cur % 6, row = Math.floor(cur / 6), dc = r() < 0.5 ? -1 : 1, dr = r() < 0.5 ? 0 : -1; const nr = Math.max(0, row + dr), nc = Math.min(5, Math.max(0, col + dc)); cur = nr * 6 + nc; path.push(cur); }
-      ev.push({t, path, cell: order[143 - (k++ % 100)]}); };
+    const push = (t: number) => { const a = 6 + Math.floor(r() * (NB - 6)), path = [a]; let cur = a;      // start below the top row
+      while (cur >= 6) { const col = cur % 6, nc = Math.min(5, Math.max(0, col + (r() < 0.35 ? -1 : r() < 0.55 ? 0 : 1))); cur = (Math.floor(cur / 6) - 1) * 6 + nc; path.push(cur); }
+      ev.push({t, path, cell: order[143 - (k++ % 100)]}); };                                                   // up, network to network, then onto the board
     for (let t = c.think + 0.2; t < c.worth; t += 0.5 + r() * 0.3) push(t);           // working together before the hour is out
-    for (let i = 0; i < 34; i++) push(c.worth + i * 0.03);                             // "worth far more": a burst
+    for (let i = 0; i < 26; i++) push(c.worth + i * 0.035);                             // "worth far more": a burst
     for (let t = c.worth + 1.2; t < c.mil; t += 0.22 + r() * 0.12) push(t);
     return ev;
   }, [c, order]);
@@ -152,7 +152,15 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
         ctx.beginPath(); hl.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.stroke(); ctx.globalAlpha = 1; }
     }
     // the small networks' sprites, redrawn each frame (live): used for the far mass and for small cohort members
-    if (zoom > 0 || nNow > 60) smalls.forEach((m, i) => { const sc = sprites[i].getContext('2d')!; sc.clearRect(0, 0, 72, 72); drawMind(sc, m, 8 + i * 1.3 + u * 1.6, 36, 36, 30); });
+    if (zoom > 0 || nNow > 60) sprites.forEach((cv, i) => {                  // a small live network: 9 nodes, links that form and break
+      const sc = cv.getContext('2d')!, ep = Math.floor(u * 2.5 + i * 0.37), te = u * 2.5 + i * 0.37 - ep, kk = snap(te / 0.2), N9 = 9;
+      sc.clearRect(0, 0, 72, 72);
+      const P9 = Array.from({length: N9}, (_, n) => { const a0 = hash(n, i * 13 + ep), a1 = hash(n, i * 13 + ep - 1), b0 = hash(n + 50, i * 13 + ep), b1 = hash(n + 50, i * 13 + ep - 1);
+        const ang = (n / N9) * 6.283 + (a1 + (a0 - a1) * kk) * 0.9, rr = 8 + (b1 + (b0 - b1) * kk) * 22; return [36 + Math.cos(ang) * rr, 36 + Math.sin(ang) * rr]; });
+      sc.lineWidth = 2; sc.globalAlpha = 0.75;
+      for (let a = 0; a < N9; a++) for (let b = a + 1; b < N9; b++) { if (hash(a * 9 + b, i * 7 + ep) > 0.3) continue; sc.strokeStyle = INKS[1 + ((a + b + i) % 6)]; sc.beginPath(); sc.moveTo(P9[a][0], P9[a][1]); sc.lineTo(P9[b][0], P9[b][1]); sc.stroke(); }
+      sc.globalAlpha = 1; P9.forEach(([x, y], n) => { sc.fillStyle = INKS[1 + ((n + i) % 6)]; sc.fillRect(x - 3.5, y - 3.5, 7, 7); });
+    });
     const pathIn = (x: number, y: number, R: number, upto = FP.length) => {
       ctx.strokeStyle = LIME; ctx.fillStyle = LIME; ctx.lineWidth = Math.max(1.4, R / 40); ctx.globalAlpha = 1; ctx.beginPath();
       for (let h = 0; h < upto; h++) { const px = x + FP[h][0] * R, py = y + FP[h][1] * R; if (h) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke();
@@ -162,8 +170,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
     if (zoom > 0) {
       for (let i = 0; i < mass.length; i++) {
         const [x, y, v, ph] = mass[i], sx = wx(x), sy = wy(y); if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
-        const d = 24 + ph * 12; ctx.globalAlpha = 0.9; ctx.drawImage(sprites[(v + Math.floor(u * 2 + ph * 6)) % 6], sx - d / 2, sy - d / 2, d, d);
-        if (u >= c.copy) { ctx.fillStyle = LIME; ctx.globalAlpha = 0.85; ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3); }
+        const d = 40 + ph * 10; ctx.globalAlpha = 0.95; ctx.drawImage(sprites[(v + Math.floor(ph * 6)) % 6], sx - d / 2, sy - d / 2, d, d);
       }
       ctx.globalAlpha = 1;
     }
@@ -175,7 +182,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       for (let i = 0; i < n; i++) for (const j of [i + 1, i + cols]) {
         if (j >= n || (j === i + 1 && (i + 1) % cols === 0) || hash(i * 7 + j, ep) > 0.55) continue;
         const a = Math.min(grownIn(i), grownIn(j)); if (a <= 0) continue;
-        const [ax, ay] = pos[i], [bx, by] = pos[j]; ctx.strokeStyle = INKS[1 + ((i + j + ep) % 6)]; ctx.globalAlpha = 0.5 * a;
+        const [ax, ay] = pos[i], [bx, by] = pos[j]; ctx.strokeStyle = INKS[1 + ((i + j + ep) % 6)]; ctx.globalAlpha = 0.28 * a;
         ctx.beginPath(); ctx.moveTo(wx(ax), wy(ay)); ctx.lineTo(wx(ax + (bx - ax) * kk), wy(ay + (by - ay) * kk)); ctx.stroke();
       }
       ctx.globalAlpha = 1;
@@ -195,7 +202,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
         const dt = u - ev.t, nh = ev.path.length; if (dt < 0 || dt > nh * 0.07 + 0.5) continue;
         const pts = ev.path.map((i) => { const [x, y] = mindXY(i); return [wx(x), wy(y)]; }); pts.push(cellXY(BM, ev.cell));
         const shown = Math.min(nh, dt / 0.07), fade = 1 - lin(dt, nh * 0.07 + 0.1, nh * 0.07 + 0.5), ink = INKS[1 + (ev.path[0] % 6)];
-        ctx.globalAlpha = fade * near; ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        ctx.globalAlpha = 0.9 * fade * near; ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
         for (let h = 1; h <= nh; h++) { const g = Math.min(1, shown - (h - 1)); if (g <= 0) break; ctx.lineTo(pts[h - 1][0] + (pts[h][0] - pts[h - 1][0]) * g, pts[h - 1][1] + (pts[h][1] - pts[h - 1][1]) * g); }
         ctx.stroke(); for (let h = 0; h <= Math.floor(shown) && h < nh; h++) ctx.fillRect(pts[h][0] - 4, pts[h][1] - 4, 8, 8);
       }
@@ -219,6 +226,14 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
         if (u > c.ord && !incoming.has(i)) o.arm = {x: x + (hash(i, 3) - 0.5) * 20 * k + 4 * k * Math.sin(u * 14 + i), y: wy(gy) - 12 * k, ext: 0.7};
         drawPerson(ctx, people[i], u + i * 0.37, x, y, h, o);
       }
+      ctx.restore();
+      // each desk: a stack of pages beside the person, growing as they work (the people are busy, not idle)
+      for (let col = 0; col < COLS; col++) {
+        const i = r * COLS + col, rs = riseOf(i); if (rs < 1 || k < 0.4) continue;
+        const n = 2 + Math.floor(hash(i, 21) * 3) + Math.floor(Math.max(0, u - c.once) * (0.25 + hash(i, 22) * 0.2)), x = wx(PX(col) + 34), y = wy(gy);
+        for (let j = 0; j < Math.min(n, 9); j++) { ctx.fillStyle = j % 2 ? '#E9DCD2' : IVORY; ctx.fillRect(x - 9 * k + (hash(i, j) - 0.5) * 3 * k, y - (j + 1) * 3.2 * k, 18 * k, 2.6 * k); }
+      }
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, wy(gy)); ctx.clip();
       if (r === 2 && u >= c.skip) {                                             // the trainee: decades of training, time-lapse
         const rs = smooth(lin(u, c.skip, c.skip + 0.7)), x = wx(TRX), h = PHt * 0.8 * k, y = wy(gy) + (1 - rs) * h * 1.15;
         drawPerson(ctx, people[COLS * 3], u, x, y, h, {headFill: 0.7 * lin(u, c.skip, c.end), write: 0.45, turn: -0.3});
@@ -272,7 +287,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       chains.forEach((nodes, ci) => {
         const n = nodes.length, st = TA - n * 0.075; if (u < st) return;
         const shown = Math.min(n, (u - st) / 0.075), pts = nodes.map((s) => [wx(mass[s][0]), wy(mass[s][1])]); pts.push(cellXY(BM, (ci * 37) % 144));
-        const ink = INKS[1 + (ci % 6)]; ctx.globalAlpha = chA; ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        const ink = INKS[1 + (ci % 6)]; ctx.globalAlpha = 0.9 * chA; ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
         for (let h = 1; h <= n; h++) { const g = Math.min(1, shown - (h - 1)); if (g <= 0) break; ctx.lineTo(pts[h - 1][0] + (pts[h][0] - pts[h - 1][0]) * g, pts[h - 1][1] + (pts[h][1] - pts[h - 1][1]) * g); }
         ctx.stroke(); for (let h = 0; h <= Math.floor(shown) && h < n; h++) ctx.fillRect(pts[h][0] - 4, pts[h][1] - 4, 8, 8);
       });
@@ -287,14 +302,16 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Svg>
-      <g opacity={smooth(lin(u, c.crowd + 0.3, c.crowd + 0.8))}><Tag x={BP.x + 78} y={290} t="24 people" size={30} c={EMBER[4]} mono anchor="middle" /></g>
-      <g opacity={smooth(lin(u, c.because + 0.8, c.because + 1.3))}><Tag x={BM.x + 78} y={290} t={nShown ? `${nShown.toLocaleString('en-US')} AI copies` : '24 AI copies'} size={30} c={K.white} mono anchor="middle" /></g>
+      <g opacity={smooth(lin(u, c.crowd + 0.3, c.crowd + 0.8)) * near}><Tag x={BP.x + 78} y={290} t="24 people" size={30} c={EMBER[4]} mono anchor="middle" /></g>
+      <g opacity={smooth(lin(u, c.because + 0.8, c.because + 1.3)) * near}><Tag x={BM.x + 78} y={290} t={nShown ? `${nShown.toLocaleString('en-US')} AI copies` : '24 AI copies'} size={30} c={K.white} mono anchor="middle" /></g>
       <g opacity={boardA * fa(c.once, c.hour - 0.2)}><Tag x={962} y={168} t="the same problem" size={28} c={K.mist} mono anchor="middle" /></g>
       <g opacity={fa(c.hour, c.hourEnd + 0.6)}><Tag x={962} y={168} t="one hour" size={28} c={K.white} mono anchor="middle" /></g>
       <g opacity={fa(c.skip, c.mil) * near}><Tag x={TRX - 40} y={TRY + 72} t="decades of training (time-lapse)" size={28} c={K.mist} mono anchor="middle" /></g>
       <g opacity={fa(c.dec, c.copy - 0.2)}><Tag x={962} y={330} t="a copy: no training" size={28} c={K.mist} mono anchor="middle" /></g>
       <g opacity={fa(c.copy, c.mil + 1.6)}><Tag x={962} y={330} t="each new copy starts with everything learned" size={28} c={LIME} mono anchor="middle" /></g>
-      <g opacity={fa(c.mil + 0.8, 99)}><Tag x={64} y={330} t="thousands shown; the line says millions" size={28} c={K.mist} mono /></g>
+      <g opacity={fa(c.mil + 0.8, 99)}><Tag x={BP.x + 78} y={290} t="24 people" size={30} c={EMBER[4]} mono anchor="middle" />
+        <Tag x={BM.x + 78} y={290} t="copies working together" size={30} c={K.white} mono anchor="middle" />
+        <Tag x={64} y={360} t="hundreds shown; the line says millions" size={28} c={K.mist} mono /></g>
       <Tag x={1856} y={64} t="illustrative" size={24} c={K.mist} mono anchor="end" />
     </Svg>
   </AbsoluteFill>;

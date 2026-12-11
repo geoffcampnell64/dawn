@@ -32,11 +32,11 @@ export const ultrasound = (frame: number) => {
       for (const [fx, fr, fs] of [[0.27, 0.42, 0.035], [0.60, 0.62, 0.03], [0.55, 0.38, 0.025]] as [number, number, number][])
         if (((tx - fx) / fs) ** 2 * 0.36 + ((tr - fr) / fs) ** 2 < 1) e = 0.04;       // follicles: anechoic
       const cy = Math.hypot((tx - 0.44) * 0.62, tr - 0.53);                         // the endometrioma
-      if (cy < 0.105) e = 0.17 + 0.02 * Math.sin(tx * 40);
+      if (cy < 0.105) e = 0.34 + 0.02 * Math.sin(tx * 40);
       if (Math.abs(cy - 0.107) < 0.006) e = 0.75;
       if (Math.abs((tx - 0.44) * 0.62) < 0.09 && tr > 0.64 && tr < 0.86) e *= 1.55;   // posterior enhancement
       const sp = Math.abs(gauss(Math.floor(x / 2.2) + k * 977, y)) * 0.55 + Math.abs(gauss(Math.floor(x / 4.5) + k * 31, Math.floor(y / 1.5) + 5)) * 0.45;
-      const fine = cy < 0.1 ? 0.35 + 0.3 * sp : sp;                                // ground-glass: fine, even echoes
+      const fine = cy < 0.1 ? 0.55 + 0.35 * sp : sp;                                // ground-glass: fine, even echoes
       const v = Math.min(255, 255 * e * fine * 1.15 * (r > 0.985 ? 0.4 : 1));
       const i = (y * w + x) * 4; d[i] = v; d[i + 1] = v; d[i + 2] = v * 0.98; d[i + 3] = 255;
     }
@@ -85,15 +85,16 @@ export const angiogram = () => {
     const i = (y * w + x) * 4; d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
   }
   ctx.putImageData(id, 0, 0);
+  const sh = ctx.createRadialGradient(470, 380, 60, 470, 380, 330); sh.addColorStop(0, 'rgba(40,40,40,0.35)'); sh.addColorStop(1, 'rgba(40,40,40,0)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, w, h);   // heart shadow
   // vessel tree: the left main splits into the LAD (down the front) and the circumflex (round the side); branches taper
   const seg = (x: number, y: number, a: number, len: number, wd: number, depth: number, seed: number, mark?: boolean) => {
     let px = x, py = y, an = a; const n = Math.round(len / 6);
     for (let k = 0; k < n; k++) {
       an += (rnd(seed, k) - 0.5) * 0.16; const nx = px + Math.cos(an) * 6, ny = py + Math.sin(an) * 6;
-      let ww = wd * (1 - 0.55 * k / n);
+      let ww = wd * 1.5 * (1 - 0.55 * k / n);
       if (mark && k > n * 0.3 && k < n * 0.36) { ww *= 0.28; if (!AN.sten[0]) AN.sten = [nx, ny]; }   // the narrowing
       ctx.strokeStyle = `rgba(28,26,24,${0.82})`; ctx.lineWidth = ww; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke();
-      if (depth > 0 && rnd(seed, k + 99) < 0.1 && k > 3) seg(nx, ny, an + (rnd(seed, k + 7) < 0.5 ? -1 : 1) * (0.5 + 0.4 * rnd(seed, k + 3)), len * 0.45, ww * 0.6, depth - 1, seed * 7 + k);
+      if (depth > 0 && rnd(seed, k + 99) < 0.16 && k > 3) seg(nx, ny, an + (rnd(seed, k + 7) < 0.5 ? -1 : 1) * (0.5 + 0.4 * rnd(seed, k + 3)), len * 0.45, ww * 0.6, depth - 1, seed * 7 + k);
       px = nx; py = ny;
     }
   };
@@ -123,8 +124,9 @@ export const strokeCT = () => {
       if (Math.abs(nx) < 0.006) v = 140;                                          // falx
       // the stroke: a wedge of the right image side (the patient's left, MCA territory), darker
       const wedge = nx > 0.25 && Math.abs(Math.atan2(ny, nx)) < 0.62 && r < 0.95;
-      if (wedge) v -= 30 * sm(0.25, 0.4, nx);
-      v += 7 * gauss(x, y);
+      if (wedge) v -= 26 * sm(0.25, 0.42, nx) * sm(0.62, 0.45, Math.abs(Math.atan2(ny, nx)));
+      if (r < 0.95 && r > 0.8 && Math.abs(Math.sin(an * 31 + 3 * Math.sin(r * 40))) < 0.08) v -= 22;   // sulci
+      v += 11 * gauss(x, y);
     }
     const i = (y * w + x) * 4; d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
   }

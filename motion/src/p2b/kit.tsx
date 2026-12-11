@@ -25,11 +25,12 @@ export const STEEL = '#AFB7C2', STEEL_D = '#7A8498';                            
 // span time (s) of the current frame inside a shot that starts at `at` (span s)
 export const useT = (at: number) => at + useCurrentFrame() / FPS;
 
-// small mono source caption. G9 (docs/viz_audit.md §5, 11 Dec): out of the subtitle band: top-right, right-aligned under the
-// SIMULATION tag's place (x 1856, from y 92), at most ~760 px wide.
-// `under`: one line under a chart's title block instead (x 110, y 178), for frames whose top-right is taken
-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; under?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, under = false}) => (
-  <div style={{position: 'absolute', ...(under ? {left: 110, top: 172, maxWidth: 1700, textAlign: 'left'} : {right: 64, top: 92, maxWidth: 760, textAlign: 'right'}), fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o,
+// small mono source caption. G9 (docs/viz_audit.md §5, 11 Dec): out of the subtitle band. Default: one line under the
+// title block, top-left (x 110, y 172; titles and footage labels sit at x 110, y 64). `tr`: top-right, right-aligned under
+// the SIMULATION tag's place (x 1856, y 92). `top` moves it for a frame whose top-left is taken.
+export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW}) => (
+  <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
+    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o,
     padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>
 );
 // a direct label on footage (narrator voice). G9: top-left, where the chart titles sit (x 110, y 64); `y` kept for old calls

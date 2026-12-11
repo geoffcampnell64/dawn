@@ -174,7 +174,7 @@ export const CubesB8: React.FC = () => {
     <Leader from={[humFoot[0] - 28, humFoot[1] - 4]} to={[humFoot[0] - 70, humFoot[1] - 4]} c={VC.ember} op={fade(u, K.ratio - 0.2)} p={lin(u, K.ratio, K.ratio + 0.3)} />
     <Txt x={humFoot[0] - 80} y={humFoot[1] + 5} s={26} c={VC.ember} a="right" op={fade(u, K.ratio)} p={wipe(u, K.ratio, 0.5)}>all human work · 2040</Txt>
     <ScaleBar cam={cam} />
-    <Timeline win={win} year={year} events={events} />
+    <Timeline win={win} year={year} events={events} op={1 - lin(u, K.ratio - 0.6, K.ratio - 0.1)} />   {/* leaves before the humans' ring lands on its line (G9 lift) */}
     {sources.map(([a, b, s], i) => <Source key={i} text={s} op={a < 0 ? 1 - lin(u, b, b + 0.35) : fade(u, a, b)} />)}
     </AbsoluteFill>
   </AbsoluteFill>;

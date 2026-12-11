@@ -178,6 +178,6 @@ export const Tls: React.FC<{at: number}> = ({at}) => {
         </div>
       </div>
     </AbsoluteFill>
-    <Caption t="Redrawn from a browser's Security panel for an HTTPS login · X25519MLKEM768: the key exchange now includes ML-KEM, built on lattice maths" />
+    <Caption top={40} t="Redrawn from a browser's Security panel for an HTTPS login · X25519MLKEM768: the key exchange now includes ML-KEM, built on lattice maths" />
   </AbsoluteFill>;
 };

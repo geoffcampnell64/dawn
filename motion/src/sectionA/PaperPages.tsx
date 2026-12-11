@@ -51,7 +51,7 @@ const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
       {beat.pages.map((p, i) => <PageEl key={i} p={p} s={s} z={i + 1} />)}
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
-    {beat.source && <div style={{position: 'absolute', left: 52, bottom: 30, padding: '7px 12px', background: 'rgba(0,0,0,0.78)', borderRadius: 3,
+    {beat.source && <div style={{position: 'absolute', left: 52, top: 30, padding: '7px 12px', background: 'rgba(0,0,0,0.78)', borderRadius: 3,
       fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: '#C9C2B6', opacity: Math.max(0, Math.min(1, (s - 0.3) / 0.6))}}>{beat.source}</div>}
   </AbsoluteFill>;
 };

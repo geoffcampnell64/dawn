@@ -76,6 +76,6 @@ export const EndoCalendar: React.FC<{at: number}> = ({at}) => {
     <div style={{position: 'absolute', left: 1380, top: 760, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 64, color: COOL, opacity: m4}}>months</div>
     <div style={{position: 'absolute', left: CX, top: CY + 10 * (CHt + GY) + 8, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER, opacity: fade(s, 120.4, 120.9) * dimL}}>7 to 10 years</div>
     <div style={{position: 'absolute', left: CX + 330, top: CY + 10 * (CHt + GY) + 22, fontFamily: F_MACHINE, fontSize: 20, color: MIST, opacity: fade(s, 120.4, 120.9) * dimL}}>one box = one month of her life</div>
-    <Source t="WHO fact sheet: endometriosis (2023) · delay as reported in many countries (e.g. Agarwal et al., AJOG 2019) · one woman's visits, illustrative · 'months' is this film's forecast" dark />
+    <Source t="WHO fact sheet: endometriosis (2023) · delay as reported in many countries (e.g. Agarwal et al., AJOG 2019) · one woman's visits, illustrative · 'months' is this film's forecast" dark under />
   </AbsoluteFill>;
 };

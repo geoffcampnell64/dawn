@@ -21,7 +21,7 @@ export type ThreadStyle = 'trail' | 'loom' | 'paper';
 const C_SIM = 92.62, C_RACED = 95.9, C_LOST = 96.12, C_NEARLY = 96.91, C_HALF = 97.23, C_END = 98.93;
 const CUT0 = 96.05, CUT1 = 97.05;                              // the cut sweeps 2027 -> 2040 under "lost control nearly"
 const TODAY = 2026 + 11.5 / 12, END = 2041.0;
-const PL = 190, PR = 1560, PT = 250, PB = 760;              // G9 (11 Dec): plot lifted, axis years and labels above the subtitle band
+const PL = 190, PR = 1560, PT = 285, PB = 770;              // G9 (11 Dec): plot lifted, axis years and labels above the subtitle band
 const xp = (y: number) => PL + (y - TODAY) / (END - TODAY) * (PR - PL);
 const N = 10000, NS = 28;                                      // runs; half-year samples of AI computing power
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';

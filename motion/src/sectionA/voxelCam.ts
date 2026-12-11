@@ -42,7 +42,7 @@ export const SCHED_A: RateSched = {t0: 0, lnd0: Math.log(0.5), r0: 0.25, steps: 
 export const poseA = (t: number): Pose => {
   const u = smooth(lin(t, 3.9, 9.5));
   return {az: AZ0 + AZ_RATE * t, el: EL_A, d: Math.exp(lnDist(SCHED_A, t)), P: new THREE.Vector3(0, 0, ZF),
-    sx: W * (0.38 + (0.12 - 0.38) * u), sy: H * (0.68 + (0.79 - 0.68) * u)};
+    sx: W * (0.38 + (0.12 - 0.38) * u), sy: H * (0.68 + (0.745 - 0.68) * u)};   // Review 6: 0.79 -> 0.745, clear of the lifted rule (G9)
 };
 
 // ================= B (comp clock u: frame 0 = the start of L25) =================

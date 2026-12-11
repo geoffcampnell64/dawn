@@ -59,9 +59,9 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
 };
 
 // small mono source line: top-right, right-aligned under the SIMULATION slot (G9: nothing in the subtitle band; audit §5)
-export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number}> = ({t, dark, top = 88, w = 640}) => {
+export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean}> = ({t, dark, top = 88, w = 640, under}) => {
   const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9);
-  return <div style={{position: 'absolute', right: 64, top, maxWidth: w, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.9,
+  return <div style={{position: 'absolute', ...(under ? {left: 112, top: 168, maxWidth: 1100, textAlign: 'left'} : {right: 64, top, maxWidth: w, textAlign: 'right'}), fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.9,
     textShadow: dark ? undefined : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
 };
 

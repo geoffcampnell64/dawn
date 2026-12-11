@@ -16,7 +16,8 @@ const c01 = (t: number) => Math.max(0, Math.min(1, t));
 const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 const EMBER = ['#3a0f08', '#6d241c', '#ae2e1f', '#de531e', '#e46c26'];
-const Caption: React.FC<{lines: string[]}> = ({lines}) => <>{lines.map((t, i) => <Tag key={i} x={110} y={H - 40 - (lines.length - 1 - i) * 26} t={t} size={18} c={K.mist} mono />)}</>;
+// G9 (Review 6): source lines sit under the chart title (third line of the title block), never in the subtitle band
+const Caption: React.FC<{lines: string[]}> = ({lines}) => <>{lines.map((t, i) => <Tag key={i} x={110} y={194 + i * 22} t={t} size={16} c={K.mist} mono />)}</>;
 
 // ---- the ink web: a fixed field of clustered nodes over a box; any region draws just the nodes inside it ----
 type Web = {x: Float32Array; y: Float32Array; c: Uint8Array; cl: Int16Array; nb: Int32Array; cx: number[]; cy: number[]};
@@ -131,7 +132,11 @@ const FIT = (() => {
   return {mx, my: P.reduce((a, p) => a + Math.log2(p.v) - b * (p.x - mx), 0) / P.length, b};
 })();
 const fit = (x: number) => Math.pow(2, FIT.my + FIT.b * (x - FIT.mx));
-const FIT_X0 = PTS.find((p) => p.x >= 2023)!.x;                                         // GPT-4, Mar 2023
+const FIT_X0 = PTS.find((p) => p.x >= 2023)!.x;
+// Review 6 / viz audit §4 row 6: the dashed extrapolation starts AT the last measured point (no gap, no drop) and keeps METR's
+// doubling time; around it a band from METR's 95% CI on that doubling time (104-158 days), widening with distance.
+const ext = (x: number, days = METR_DOUBLING_DAYS) => LAST.v * Math.pow(2, ((x - LAST.x) * 365.25) / days);
+const EXT_CI: [number, number] = [158, 104];                                         // GPT-4, Mar 2023
 const TODAY = 2026 + 11 / 12 + 9 / 365, X0 = 2019, X1 = 2027.7, X_END = 2027.5;
 const WD = 480;                                                                          // a working day = 8 hours (minutes)
 const fmt = (m: number) => (m < 90 ? `${Math.round(m)} minutes` : `${Math.round(m / 60)} hours`);
@@ -154,7 +159,7 @@ const ramp = (u: number) => { const e = 0.08; u = c01(u); return u < e ? (u * u)
 const dashHeadAt = (s: number) => LAST.x + (X_END - LAST.x) * ramp((s - D0) / (D1 - D0));
 const yMaxAt = (s: number) => {
   let L = Math.log(45); for (const e of STEPS) L += e.d * sstep((s - e.t) / 0.35);
-  return Math.exp(s < D0 ? L : Math.max(L, Math.log(fit(dashHeadAt(s)) / 0.86)));
+  return Math.exp(s < D0 ? L : Math.max(L, Math.log(ext(dashHeadAt(s)) / 0.86)));
 };
 const GZ = [0, 1, 2, 3, 4, 5].map((k) => 45 * Math.pow(3, k));
 const genW = (z: number, k: number) => (k === 0 && z <= GZ[0]) || (k === GZ.length - 1 && z >= GZ[k]) ? 1 : Math.max(0, 1 - Math.abs(Math.log(z / GZ[k]) / Math.log(3)));
@@ -181,9 +186,9 @@ const tickTxt = (m: number) => { const sec = m * 60, h = m / 60, d = m / 1440;
   return `${d.toFixed(1)} days`; };
 const RB = {x: MP.l + 30, y: MP.t + 20, w: 520, w1: 790, h: 150};
 export const A11_SECONDS = 10.22;
-const WEEKS_END = fit(X_END) / (5 * WD);                                                 // ≈ 2.7 working weeks at mid-2027
-const PAYOFF = `nearly ${Math.ceil(WEEKS_END)} working weeks by mid-2027`;
-if (WEEKS_END < 2.5 || WEEKS_END >= 3) throw new Error(`A11 payoff wording: ${WEEKS_END.toFixed(2)} working weeks`);
+const WEEKS_END = ext(X_END) / (5 * WD);                                                 // ≈ 5 working weeks at mid-2027 (from the last point)
+const PAYOFF = `about ${Math.round(WEEKS_END)} working weeks by mid-2027`;
+if (WEEKS_END < 4.5 || WEEKS_END >= 5.5) throw new Error(`A11 payoff wording ("about 5"): ${WEEKS_END.toFixed(2)} working weeks`);
 if (LAST.v < 2 * WD) throw new Error('A11: last measurement is not more than two working days');
 export const ChartMetr: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS, P = MP;
@@ -223,14 +228,15 @@ export const ChartMetr: React.FC = () => {
         for (let i = 0; i < n; i++) {
           const p = place(i); if (!p || p[0] < x0 || p[0] > x1 || hash(i * 3 + 1, ep) < 0.12) continue;
           const px = p[0] + Math.sin(s * 0.9 + i) * 1.5, py = p[1] + Math.cos(s * 0.8 + i * 1.3) * 1.5;
-          if (py > P.b || py < yp(fit(myr(px)))) continue;
+          if (py > P.b || py < yp(ext(myr(px)))) continue;
           ctx.globalAlpha = 0.35 * Math.min(1, w * 1.5); ctx.fillRect(px - 1, py - 1, 2, 2);
         }
         ctx.globalAlpha = 1;
       }
     }
   }, frame);
-  const path = (a: number, b: number, n = 120) => [...Array(n + 1).keys()].map((i) => { const x = a + ((b - a) * i) / n; return `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(fit(x)).toFixed(1)}`; }).join('');
+  const path = (a: number, b: number, n = 120, f = fit) => [...Array(n + 1).keys()].map((i) => { const x = a + ((b - a) * i) / n; return `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(f(x)).toFixed(1)}`; }).join('');
+  const bandD = (b: number) => path(LAST.x, b, 60, (x) => ext(x, EXT_CI[1])) + [...Array(61).keys()].map((i) => { const x = b - ((b - LAST.x) * i) / 60; return `L${xp(x).toFixed(1)},${yp(ext(x, EXT_CI[0])).toFixed(1)}`; }).join('') + 'Z';
   const polyD = poly.map((p, j) => `${j ? 'L' : 'M'}${xp(p.x).toFixed(1)},${yp(p.v).toFixed(1)}`).join('');
   const gpt4 = PTS[3], todayA = 0.3 + 0.7 * c01((dashHead - TODAY) / 0.03);
   const vTop = z * TOPV, gl = (v: number) => (v / z > 1.04 ? 0 : c01((v / z - 0.10) / 0.10));
@@ -259,9 +265,10 @@ export const ChartMetr: React.FC = () => {
             <line x1={xp(p.x)} x2={xp(p.x)} y1={yp(p.lo)} y2={y2} stroke={K.white} strokeOpacity={0.45} strokeWidth={1.5} />
             {out && <path d={`M${xp(p.x) - 7},${P.t - 12} L${xp(p.x)},${P.t - 20} L${xp(p.x) + 7},${P.t - 12}`} fill="none" stroke={K.white} strokeOpacity={0.7} strokeWidth={2} />}</g>; })}
         {f1 > 0 && <><path d={path(FIT_X0, fitHead)} fill="none" stroke="#000" strokeWidth={7} /><path d={path(FIT_X0, fitHead)} fill="none" stroke={INKS[1]} strokeWidth={3} /></>}
-        {dashOn && <><path d={path(LAST.x, dashHead, 80)} fill="none" stroke="#000" strokeWidth={7} />
-          <path d={path(LAST.x, dashHead, 80)} fill="none" stroke={INKS[1]} strokeWidth={3} strokeDasharray="12 8" />
-          {s < D1 && <rect x={xp(dashHead) - 6} y={yp(fit(dashHead)) - 6} width={12} height={12} fill={INKS[1]} stroke="#000" strokeWidth={2} />}</>}
+        {dashOn && <><path d={bandD(dashHead)} fill={INKS[1]} fillOpacity={0.18} stroke="none" />
+          <path d={path(LAST.x, dashHead, 80, ext)} fill="none" stroke="#000" strokeWidth={7} />
+          <path d={path(LAST.x, dashHead, 80, ext)} fill="none" stroke={INKS[1]} strokeWidth={3.5} strokeDasharray="14 9" />
+          {s < D1 && <rect x={xp(dashHead) - 6} y={yp(ext(dashHead)) - 6} width={12} height={12} fill={INKS[1]} stroke="#000" strokeWidth={2} />}</>}
         {arrived.map(({p}) => { const i = PTS.indexOf(p), a = c01((s - A11_ARR[i]) / 0.12), y = yp(p.v) + (1 - snap(a)) * -30;
           return <rect key={p.n} x={xp(p.x) - 5} y={y - 5} width={10} height={10} fill={K.white} stroke="#000" strokeWidth={2} opacity={a} />; })}
       </g>
@@ -281,10 +288,10 @@ export const ChartMetr: React.FC = () => {
       <g opacity={todayA}>                                                                {/* today: nothing to the right is measured */}
         <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 20} y2={P.b} stroke={K.mist} strokeWidth={1} />
         {todayA >= 0.99 && <KTag x={xp(TODAY) - 10} y={P.t - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" />}</g>
-      {s > D1 && <><KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 132} t={PAYOFF} size={30} anchor="end" o={c01((s - D1) / 0.12)} />
-        <KTag x={xp(TODAY) - 22} y={yp(fit(X_END)) + 162} t="if the trend holds" size={22} c={K.mist} anchor="end" o={c01((s - D1) / 0.12)} /></>}
+      {s > D1 && <><KTag x={xp(TODAY) - 22} y={yp(ext(X_END)) + 132} t={PAYOFF} size={30} anchor="end" o={c01((s - D1) / 0.12)} />
+        <KTag x={xp(TODAY) - 22} y={yp(ext(X_END)) + 162} t="if the trend holds" size={22} c={K.mist} anchor="end" o={c01((s - D1) / 0.12)} /></>}
       <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success, bars = 95% CI · linear axis · working day = 8 hours of a skilled person',
-        `trend: METR's fit since 2023, doubling every ${Math.round(METR_DOUBLING_DAYS)} days (about 4 months) · dashed and dots = extrapolation · network = task lengths within reach`]} />
+        `trend: METR's fit since 2023, doubling every ${Math.round(METR_DOUBLING_DAYS)} days (≈4 months) · dashed: from the last point · band: METR's 95% range, 104–158 days`]} />
     </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
 };
 

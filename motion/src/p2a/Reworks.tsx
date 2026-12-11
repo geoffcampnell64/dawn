@@ -182,7 +182,7 @@ export const FeedsDeepfake: React.FC<{at: number}> = ({at}) => {
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <div style={{position: 'absolute', left: 140, top: 70, fontFamily: F_MACHINE, fontSize: 24, color: MIST}}>one face · a different message fitted to each viewer</div>
     <div style={{position: 'absolute', left: 140, bottom: 96, fontFamily: F_MACHINE, fontSize: 26, color: INKS[2], opacity: u01(t, 184.8, 185.4)}}>and a small group can aim it like a state could</div>
-    <Caption t="Illustrative (synthetic face, not a real person) · tailored persuasion: Salvi et al., Nature Human Behaviour (2025) — GPT-4 with personal data out-persuaded people" />
+    <Caption tr top={40} t="Illustrative (synthetic face, not a real person) · tailored persuasion: Salvi et al., Nature Human Behaviour (2025) — GPT-4 with personal data out-persuaded people" />
   </AbsoluteFill>;
 };
 
@@ -225,7 +225,7 @@ export const RaceHandover: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#07080c'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <div style={{position: 'absolute', left: 140, top: 70, fontFamily: F_MACHINE, fontSize: 24, color: MIST}}>the choice to use force · one seat per country</div>
-    <div style={{position: 'absolute', left: 140, bottom: 150, fontFamily: F_MACHINE, fontSize: 28, color: done > 0 ? DRIFT : EMB.hot, opacity: u01(t, 198.0, 198.5)}}>{done === N ? 'every country has handed it over' : `${done} of ${N} handed to a machine`}</div>
+    <div style={{position: 'absolute', left: 140, bottom: 200, fontFamily: F_MACHINE, fontSize: 28, color: done > 0 ? DRIFT : EMB.hot, opacity: u01(t, 198.0, 198.5)}}>{done === N ? 'every country has handed it over' : `${done} of ${N} handed to a machine`}</div>
     <div style={{position: 'absolute', left: 140, bottom: 100, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: u01(t, 201.2, 201.8)}}>once a rival lets go, no country can afford to keep it in human hands</div>
   </AbsoluteFill>;
 };

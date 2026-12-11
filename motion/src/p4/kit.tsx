@@ -9,6 +9,7 @@ import P4_WORDS from '../../../vo/P4/words.json';
 import P4_LINES from '../../../vo/P4/lines.json';
 import {onScreen} from '../credits';
 import {SimTag as SimTagLib} from '../lib/SimTag';
+import {EMBER, lut} from '../lib/thermal';
 
 export {W, H, FPS, F_MACHINE, F_NARRATOR};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -127,4 +128,15 @@ export const Placeholder: React.FC<{t: string; note?: string; inset?: [number, n
     <div style={{fontFamily: F_MACHINE, fontSize: inset ? 24 : 34, color: '#1E1E1C', lineHeight: 1.35, maxWidth: inset ? inset[2] - 60 : 1400}}>PLACEHOLDER · {t}</div>
     {note && <div style={{fontFamily: F_MACHINE, fontSize: inset ? 17 : 22, color: '#34342F', marginTop: 16, maxWidth: inset ? inset[2] - 60 : 1300}}>{note}</div>}
   </div>;
+};
+
+// Review 6 heat-map style (Geoff: "depict heat with the heat-map style"): a scalar field 0..1 on a coarse grid, mapped through
+// the film's EMBER ramp (lib/thermal.ts) and drawn smoothly upscaled under the crisp marks. f(x, y) takes frame pixels.
+const EMBER_LUT = lut(EMBER);
+export const drawHeat = (ctx: CanvasRenderingContext2D, f: (x: number, y: number) => number, cell = 8, blur = 6, alpha = 1) => {
+  const cw = Math.ceil(W / cell), ch = Math.ceil(H / cell), c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const x = c.getContext('2d')!, im = x.createImageData(cw, ch);
+  for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const v = Math.max(0, Math.min(1, f((i + 0.5) * cell, (j + 0.5) * cell))), k = (j * cw + i) * 4, t = Math.round(v * 1023) * 3;
+    im.data[k] = EMBER_LUT[t]; im.data[k + 1] = EMBER_LUT[t + 1]; im.data[k + 2] = EMBER_LUT[t + 2]; im.data[k + 3] = 255; }
+  x.putImageData(im, 0, 0); ctx.save(); ctx.globalAlpha = alpha; ctx.imageSmoothingEnabled = true; ctx.filter = `blur(${blur}px)`; ctx.drawImage(c, 0, 0, cw * cell, ch * cell); ctx.restore();
 };

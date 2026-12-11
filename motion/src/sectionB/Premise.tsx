@@ -25,7 +25,7 @@
 // 2027 Q1 value; the dashed run = run 4316. Cues are robust to spelled-out numbers.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {F_MACHINE, F_NARRATOR} from '../lib/theme';
+import {F_MACHINE, F_NARRATOR, H} from '../lib/theme';
 import {SimTag} from '../lib/SimTag';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {cue, hash, lin, lineStart, smooth, snap, useCanvas, useT} from './kit';
@@ -38,9 +38,10 @@ import wg5 from '../data/wg5_runs.json';
 const STEEL = '#AFB7C2', MISTC = '#A8895C', INK_W = CURVE.compute.ink;
 const SRC = {aif: '#A07AF6', espai: '#1FA6B8', anth: '#DC7F45'};          // forecast sources (validated, dark)
 const SIM_DASH = [14, 9];
-const PR = 1800, PT = 250, Y0 = 840, TY0 = 800, X0 = 2026.6;
+const PR = 1800, PT = 250, Y0 = 840, TY0 = 812, X0 = 2026.6;
 const PL19 = 640, PL21 = 200, X1_19 = 2044.6, X1_21 = 2040.5;
-const LANE = [355, 515, 675];                                             // researcher · AGI · superintelligence (L19)
+const LANE = [400, 572, 744];                                             // lane baselines: researcher · AGI · superintelligence (L19)
+const HMAX = 100;                                                         // forecast height above a baseline
 const TODAY = 2026 + 11.5 / 12;
 const BASE = C.medoid[0];
 const LM = C.medoid.map((v) => Math.log(v / BASE));
@@ -122,33 +123,37 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
 
   const dots = useMemo(makeDots, []);
   const canvas = useCanvas((ctx) => {
-    // 1. the forecasts (L19): AI Futures ridgelines on the researcher lane, the ESPAI ramp on the AGI lane, the Anthropic bar on the top lane
+    // 1. the forecasts (L19), each ABOVE its lane's baseline: AI Futures ridgelines, the ESPAI cumulative ramp, the Anthropic bar
+    ctx.save(); ctx.beginPath(); ctx.rect(xp(TODAY), 0, PR - xp(TODAY), H); ctx.clip();
     if (aifA > 0.01) {
-      const base = LANE[0] + 46, hMax = 92;
+      const base = LANE[0];
       AIF_NAMES.forEach((k, j) => {
         const a = AIFD.pdf[k], grow = smooth(lin(T, cFut + j * 0.12, cFut + 0.8 + j * 0.12));
-        ctx.beginPath(); ctx.moveTo(xp(AIFD.bin0), base);
-        for (let i = 0; i < a.length - 1; i++) { const x = AIFD.bin0 + (i + 0.5) * AIFD.step; if (x > x1) break; ctx.lineTo(xp(x), base - (a[i] / AIF_MAX) * hMax * grow); }
-        ctx.lineTo(xp(Math.min(x1, AIFD.bin0 + (a.length - 1.5) * AIFD.step)), base); ctx.closePath();
-        ctx.globalAlpha = 0.16 * aifA; ctx.fillStyle = SRC.aif; ctx.fill();
-        ctx.globalAlpha = 0.9 * aifA; ctx.strokeStyle = SRC.aif; ctx.lineWidth = 2; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xp(TODAY), base);
+        for (let i = 0; i < a.length - 1; i++) { const x = AIFD.bin0 + (i + 0.5) * AIFD.step; if (x < TODAY) continue; if (x > x1 + 0.3) break; ctx.lineTo(xp(x), base - (a[i] / AIF_MAX) * HMAX * grow); }
+        ctx.lineTo(PR, base); ctx.closePath();
+        ctx.globalAlpha = 0.18 * aifA; ctx.fillStyle = SRC.aif; ctx.fill();
+        ctx.globalAlpha = 0.95 * aifA; ctx.strokeStyle = SRC.aif; ctx.lineWidth = 2; ctx.stroke();
       });
       ctx.globalAlpha = aifA; ctx.fillStyle = SRC.aif;
-      AIF_MED.forEach((m) => { ctx.fillRect(xp(m) - 1.5, base + 2, 3, 12); });
-      ctx.globalAlpha = 1;
+      AIF_MED.forEach((m) => { ctx.fillRect(xp(m) - 1.5, base - 10, 3, 10); });
     }
-    if (espA > 0.01) {                                                   // cumulative chance, a ramp whose height is the probability
-      const base = LANE[1] + 46, hMax = 92, xe = Math.min(x1, X0 + (x1 - X0) * espA);
-      ctx.beginPath(); ctx.moveTo(xp(TODAY), base);
+    if (espA > 0.01) {
+      const base = LANE[1], xe = Math.min(x1 + 0.3, TODAY + (x1 + 0.3 - TODAY) * espA);
       const P = (y: number) => (y <= ESPAI.p10 ? 0.1 * Math.max(0, (y - 2024.9) / (ESPAI.p10 - 2024.9)) : 0.1 + 0.4 * (y - ESPAI.p10) / (ESPAI.p50 - ESPAI.p10));
-      for (let y = TODAY; y <= xe; y += 0.1) ctx.lineTo(xp(y), base - P(y) * 2 * hMax);
-      ctx.lineTo(xp(xe), base); ctx.closePath();
-      ctx.globalAlpha = 0.22; ctx.fillStyle = SRC.espai; ctx.fill(); ctx.globalAlpha = 0.95; ctx.strokeStyle = SRC.espai; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
+      const hy = (y: number) => base - (P(y) / 0.5) * HMAX;
+      ctx.beginPath(); ctx.moveTo(xp(TODAY), base); for (let y = TODAY; y <= xe; y += 0.1) ctx.lineTo(xp(y), hy(y)); ctx.lineTo(xp(xe), base); ctx.closePath();
+      ctx.globalAlpha = 0.2; ctx.fillStyle = SRC.espai; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(xp(TODAY), hy(TODAY)); for (let y = TODAY; y <= xe; y += 0.1) ctx.lineTo(xp(y), hy(y));
+      ctx.globalAlpha = 0.95; ctx.strokeStyle = SRC.espai; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = SRC.espai; for (const y of [ESPAI.p10, ESPAI.p50]) if (y <= xe) { ctx.beginPath(); ctx.arc(xp(y), hy(y), 5, 0, 7); ctx.fill(); }
     }
     if (anthA > 0.01) {
-      const yb = LANE[2] + 14, xe = xp(TODAY) + (xp(2029) - xp(TODAY)) * anthA;
-      ctx.globalAlpha = 0.85; ctx.fillStyle = SRC.anth; ctx.fillRect(xp(TODAY), yb, xe - xp(TODAY), 16); ctx.globalAlpha = 1;
+      const xe = xp(TODAY) + (xp(2029) - xp(TODAY)) * anthA;
+      ctx.globalAlpha = 0.22; ctx.fillStyle = SRC.anth; ctx.fillRect(xp(TODAY), LANE[2] - HMAX * 0.55, xe - xp(TODAY), HMAX * 0.55);
+      ctx.globalAlpha = 0.95; ctx.fillRect(xp(TODAY), LANE[2] - HMAX * 0.55, xe - xp(TODAY), 3);
     }
+    ctx.restore(); ctx.globalAlpha = 1;
     ctx.save(); ctx.beginPath(); ctx.rect(0, PT - 60, 1920, 1080); ctx.clip();
     // 2. the 10,000 runs, coloured by outcome, in four waves from today out to 2040; retracting as their ends fly home
     if (T >= c10k && retract < 1) {
@@ -213,20 +218,19 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     : T >= cL21 + 0.5 ? 'simulation (v5): AI computing power, × today (104 million H100-equivalents, 2027 Q1) · hairlines: all 10,000 runs of the Pact’s policies, coloured by outcome · dashed: the typical run that goes well (run 4316) · linear axes'
     : T >= c27 - 0.2 ? 'white: this film’s premise · forecasts: AI Futures Project team, aifutures.org (11 Dec 2026) · AI Impacts survey of 1,580 AI researchers (Dec 2024, pub. Sep 2026) · Anthropic economists (Dec 2026) · linear calendar' : '';
   const shift = 2 * slide;
-  const premMark = (o: number, dx: number, ghost = false) => <g opacity={o}>
-    {a27 > 0 && <g opacity={a27}><rect x={xp(2027 + dx)} y={LANE[0] - 10} width={xp(2028) - xp(2027)} height={20} fill={ghost ? 'none' : K.white} stroke={K.white} strokeWidth={ghost ? 2 : 0} /></g>}
-    {a28 > 0 && <g opacity={a28}><rect x={xp(2028 + dx)} y={LANE[2] - 10} width={(xp(2029) - xp(2028)) * (1 + a29)} height={20} fill={ghost ? 'none' : K.white} stroke={K.white} strokeWidth={ghost ? 2 : 0} /></g>}
+  const premMark = (o: number, dx: number) => <g opacity={o}>
+    {a27 > 0 && <rect x={xp(2027 + dx)} y={LANE[0] + 6} width={(xp(2028) - xp(2027)) * a27} height={16} fill={K.white} />}
+    {a28 > 0 && <rect x={xp(2028 + dx)} y={LANE[2] + 6} width={(xp(2029) - xp(2028)) * (a28 + a29)} height={16} fill={K.white} />}
   </g>;
-
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '600px 600px'}}>
       <Svg>
         {/* ---- L19: the ladder's lanes and the left-column cards ---- */}
         {rungA > 0.01 && <g opacity={rungA}>
           {LANE.map((y, i) => <g key={i}>
-            <line x1={PL} x2={PR} y1={y + 46} y2={y + 46} stroke={STEEL} strokeOpacity={0.18} />
-            <text x={64} y={y - 6} fill={K.white} fillOpacity={0.35 + 0.65 * defA[i]} fontFamily={F_NARRATOR} fontWeight={500} fontSize={36} style={{fontStretch: '115%'}}>{DEFS[i].term}</text>
-            <g opacity={defA[i]}><foreignObject x={64} y={y + 6} width={PL19 - 100} height={80}>
+            <line x1={PL} x2={PR} y1={y} y2={y} stroke={STEEL} strokeOpacity={0.35} />
+            <text x={64} y={y - 52} fill={K.white} fillOpacity={0.35 + 0.65 * defA[i]} fontFamily={F_NARRATOR} fontWeight={500} fontSize={36} style={{fontStretch: '115%'}}>{DEFS[i].term}</text>
+            <g opacity={defA[i]}><foreignObject x={64} y={y - 40} width={PL19 - 100} height={80}>
               <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontSize: 25, lineHeight: 1.3, color: '#D9D5CC'}}>{DEFS[i].def}</div></foreignObject></g>
           </g>)}
         </g>}
@@ -235,41 +239,39 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           {years.map((y) => { const xa = xp(y), xb = Math.min(xp(y + 1), PR), w = xb - xa; if (w <= 2) return null;
             const hot = (y === 2027 && a27 > 0) || ((y === 2028 || y === 2029) && a28 > 0);
             return <g key={y}>
-              <rect x={xa + 1} y={TY} width={w - 2} height={40} fill={hot ? '#3A3D35' : y % 2 ? '#15181D' : '#1D2128'} opacity={bigA * 0.95 + 0.05} />
+              <rect x={xa + 1} y={TY} width={w - 2} height={40} fill={y % 2 ? '#1A2333' : '#222D40'} opacity={bigA * 0.95 + 0.05} />
+              {hot && <rect x={xa + 1} y={TY} width={w - 2} height={4} fill={K.white} opacity={bigA} />}
               {[0.25, 0.5, 0.75].map((qq) => <line key={qq} x1={xa + w * qq} x2={xa + w * qq} y1={TY} y2={TY + 7} stroke={STEEL} strokeOpacity={0.45 * bigA} />)}
               <line x1={xa} x2={xa} y1={TY} y2={TY + 10} stroke={STEEL} strokeOpacity={1 - bigA} />
               <Tag x={xa + (bigA > 0.5 ? w / 2 : 0)} y={bigA > 0.5 ? TY + 28 : TY + 38} t={String(y)} size={19} c={hot && bigA > 0.5 ? K.white : y === 2040 && T > c2040 ? K.white : STEEL} mono anchor="middle" />
             </g>; })}
           <line x1={PL - 20} x2={PR + 20} y1={TY} y2={TY} stroke={STEEL} strokeWidth={1.5} />
-          <line x1={xp(TODAY)} x2={xp(TODAY)} y1={(bigA > 0.01 ? LANE[0] - 60 : TY - 26) * bigA + (TY - 26 - (TY - PT) * yA) * (1 - bigA)} y2={TY + 40} stroke={K.white} strokeOpacity={0.45} strokeWidth={1} />
-          <Tag x={xp(TODAY) + 8} y={(LANE[0] - 66) * bigA + (TY - 34 - (TY - PT - 20) * yA) * (1 - bigA)} t={TODAY_TAG} size={19} c={STEEL} mono anchor={bigA > 0.5 ? 'end' : 'start'} />
+          <line x1={xp(TODAY)} x2={xp(TODAY)} y1={(LANE[0] - HMAX - 30) * bigA + (TY - 26 - (TY - PT) * yA) * (1 - bigA)} y2={TY + 40} stroke={K.white} strokeOpacity={0.45} strokeWidth={1} />
+          <Tag x={xp(TODAY) + 8} y={(LANE[0] - HMAX - 36) * bigA + (TY - 34 - (TY - PT - 20) * yA) * (1 - bigA)} t={TODAY_TAG} size={19} c={STEEL} mono anchor={bigA > 0.5 ? 'end' : 'start'} />
         </g>
-        {/* ---- L19: the premise marks (white), the slip, the source labels ---- */}
+        {/* ---- L19: the premise (white rug under each baseline), the slip, the sources (labelled directly, right-aligned) ---- */}
         {bigA > 0.01 && <g opacity={bigA}>
-          {premMark(gA > 0 ? 0.3 : 1, 0)}
-          {gA > 0.01 && premMark(gA, shift, true)}
-          {a27 > 0 && <g opacity={a27}><Tag x={xp(2027)} y={LANE[0] - 24} t="2027" size={44} /><Tag x={xp(2028) + 10} y={LANE[0] + 7} t="this film’s premise" size={19} c={K.white} mono /></g>}
-          {a28 > 0 && <g opacity={a28}><Tag x={xp(2028)} y={LANE[2] - 24} t={a29 > 0.5 ? '2028–29' : '2028'} size={44} /><Tag x={xp(2030) + 10} y={LANE[2] + 7} t="this film’s premise" size={19} c={K.white} mono /></g>}
-          {laterA > 0.01 && <g opacity={laterA}><Tag x={xp(2031.2)} y={LANE[1] - 16} t="if the dates slip: the same story, later · illustrative" size={22} c={MISTC} mono /></g>}
-          {/* the sources, labelled directly on their lanes (right-aligned), each with its own colour swatch */}
+          {premMark(gA > 0 ? 1 - 0.6 * gA : 1, 0)}
+          {gA > 0.01 && premMark(0.55 * gA, shift)}
+          {a27 > 0 && <g opacity={a27 * (1 - gA)}><Tag x={xp(2028) + 12} y={LANE[0] + 22} t="2027 · this film’s premise" size={20} c={K.white} mono /></g>}
+          {a28 > 0 && <g opacity={a28 * (1 - gA)}><Tag x={xp(2030) + 12} y={LANE[2] + 22} t={`${a29 > 0.5 ? '2028–29' : '2028'} · this film’s premise`} size={20} c={K.white} mono /></g>}
+          {laterA > 0.01 && <g opacity={laterA}><Tag x={xp(2031) + 12} y={LANE[1] + 22} t="if the dates slip: the same story, later · illustrative" size={20} c={MISTC} mono /></g>}
           <g opacity={logoA}>
-            <rect x={PR - 470} y={LANE[0] - 72} width={26} height={4} fill={SRC.aif} />
-            <Tag x={PR} y={LANE[0] - 58} t="AI Futures Project team" size={30} anchor="end" />
-            <Tag x={PR} y={LANE[0] - 30} t="when AI fully automates software engineering" size={19} c={STEEL} mono anchor="end" />
+            <Tag x={PR} y={LANE[0] - HMAX - 34} t="AI Futures Project team" size={30} anchor="end" />
+            <Tag x={PR} y={LANE[0] - HMAX - 8} t={`when AI fully automates software engineering · ${Math.round(Math.min(...AIF_LATE) * 100)}–${Math.round(Math.max(...AIF_LATE) * 100)}% after ${Math.floor(X1_19)}`} size={19} c={STEEL} mono anchor="end" />
           </g>
-          <g opacity={aifA}><Tag x={xp(2031)} y={LANE[0] + 72} t={`their medians: ${Math.floor(Math.min(...AIF_MED))}–${Math.floor(Math.max(...AIF_MED))}`} size={19} c={SRC.aif} mono anchor="middle" />
-            <Tag x={PR} y={LANE[0] + 72} t={`→ after ${Math.floor(X1_19)}: ${Math.round(Math.min(...AIF_LATE) * 100)}–${Math.round(Math.max(...AIF_LATE) * 100)}%`} size={19} c={SRC.aif} mono anchor="end" /></g>
+          <g opacity={aifA}>
+            <KT x={xp(Math.max(...AIF_MED)) + 10} y={LANE[0] + 22} t={`their medians ${Math.floor(Math.min(...AIF_MED))}–${Math.floor(Math.max(...AIF_MED))}`} size={20} c={SRC.aif} mono />
+          </g>
           <g opacity={espA}>
-            <rect x={PR - 470} y={LANE[1] - 72} width={26} height={4} fill={SRC.espai} />
-            <Tag x={PR} y={LANE[1] - 58} t="1,580 AI researchers, surveyed Dec 2024" size={30} anchor="end" />
-            <Tag x={PR} y={LANE[1] - 30} t="human-level machine intelligence: chance it exists" size={19} c={STEEL} mono anchor="end" />
-            <Tag x={xp(ESPAI.p10)} y={LANE[1] + 72} t="10% by 2027" size={19} c={SRC.espai} mono anchor="middle" />
-            <Tag x={xp(ESPAI.p50)} y={LANE[1] + 72} t="50% by 2042" size={19} c={SRC.espai} mono anchor="middle" />
+            <Tag x={PR} y={LANE[1] - HMAX - 34} t="1,580 AI researchers, surveyed Dec 2024" size={30} anchor="end" />
+            <Tag x={PR} y={LANE[1] - HMAX - 8} t="chance that human-level AI exists (AI Impacts survey)" size={19} c={STEEL} mono anchor="end" />
+            <KT x={xp(ESPAI.p10) + 10} y={LANE[1] - 28} t="10% by 2027" size={20} c={SRC.espai} mono />
+            <KT x={xp(ESPAI.p50) + 10} y={LANE[1] - HMAX + 26} t="50% by 2042" size={20} c={SRC.espai} mono />
           </g>
           <g opacity={anthA}>
-            <rect x={PR - 470} y={LANE[2] - 72} width={26} height={4} fill={SRC.anth} />
-            <Tag x={PR} y={LANE[2] - 58} t="Anthropic economists, Dec 2026" size={30} anchor="end" />
-            <g opacity={betA}><Tag x={xp(2029) + 12} y={LANE[2] + 28} t="better than even, by the end of 2028" size={19} c={SRC.anth} mono /></g>
+            <Tag x={PR} y={LANE[2] - HMAX - 34} t="Anthropic economists, Dec 2026" size={30} anchor="end" />
+            <g opacity={betA}><Tag x={xp(2029) + 12} y={LANE[2] - HMAX * 0.55 + 18} t="better than even, by the end of 2028" size={20} c={SRC.anth} mono /></g>
           </g>
         </g>}
         {/* ---- L21: the y axis, risen out of the calendar ---- */}
@@ -289,18 +291,17 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           <KT x={xp(2028) + 8} y={Y0 - 74} t="2028–29 · superintelligence" size={20} mono />
         </g>}
       </Svg>
-      {logoA > 0.01 && <Img src={staticFile('logos/aifutures_white.svg')} style={{position: 'absolute', left: PR - 430, top: LANE[0] - 118, width: 64, height: 64, opacity: logoA}} />}
+      {logoA > 0.01 && <Img src={staticFile('logos/aifutures_white.svg')} style={{position: 'absolute', left: PR - 520, top: LANE[0] - HMAX - 86, width: 72, height: 72, opacity: logoA}} />}
       <AbsoluteFill>{canvas}</AbsoluteFill>
       <Svg>
         {tipA > 0.01 && <g opacity={tipA * (1 - 0.35 * fanA)}>
-          <KT x={tipX + 16} y={tipY - 12} t={`2040 · ${fmt(val(2040))}`} size={26} mono />
-          <KT x={tipX + 16} y={tipY + 18} t="a typical run" size={22} />
-          <KT x={tipX + 16} y={tipY + 44} t="that goes well" size={22} />
+          <KT x={tipX - 18} y={tipY + 40} t={`2040 · ${fmt(val(2040))}`} size={26} mono anchor="end" />
+          <KT x={tipX - 18} y={tipY + 70} t="a typical run that goes well" size={22} anchor="end" />
         </g>}
         {fanA > 0.01 && <g opacity={fanA}>
           <KT x={xp(2040)} y={PT - 10} t="10,000 runs" size={34} anchor="end" />
           {([['went well', OUTCOME.well], ['fell short', OUTCOME.short], ['went badly', OUTCOME.bad]] as [string, string][]).map(([t, col], i) =>
-            <g key={t}><rect x={PL + 30} y={PT - 28 + i * 34} width={26} height={4} fill={col} /><KT x={PL + 66} y={PT - 18 + i * 34} t={t} size={24} c={K.white} /></g>)}
+            <g key={t}><rect x={xp(2029.6)} y={PT - 28 + i * 34} width={26} height={4} fill={col} /><KT x={xp(2029.6) + 36} y={PT - 18 + i * 34} t={t} size={24} c={K.white} /></g>)}
         </g>}
       </Svg>
       {T >= cM && <GridTags T={T} dots={dots} c={gc} o={smooth(lin(T, cM + 0.6, cM + 1.2))} />}

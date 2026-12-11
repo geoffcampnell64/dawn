@@ -26,6 +26,7 @@ export const Tb: React.FC = () => {
   const fc = u01(s, 49.72, 50.9), td = u01(s, 51.44, 52.5);
   return <AbsoluteFill style={{background: '#000'}}>
     <Still25 img="p3b/tb_sem.jpg" push={0.08} drift={[-0.014, 0.006]} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 24%)'}} />
     <AbsoluteFill style={{background: '#000', opacity: 0.8 * cal}} />
     <Head t="Tuberculosis" sub="Mycobacterium tuberculosis, the bacterium that causes it · scanning electron micrograph" o={fade(s, 46.9, 47.3) * (1 - cal)} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: cal}}>
@@ -100,12 +101,13 @@ export const Antibiotics: React.FC = () => {
         <text x={xp(y)} y={Y + 44} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{y}</text></g>)}
       <line x1={xp(today)} x2={xp(today)} y1={Y - 190} y2={Y + 70} stroke={PAPER} strokeWidth={1} strokeDasharray="3 6" />
       <text x={xp(today) - 10} y={Y - 200} textAnchor="end" fill={PAPER} fontFamily={F_MACHINE} fontSize={19}>Dec 2026 · today</text>
-      {CLASSES.map(([y, n], i) => { const o = fade(s, 55.2 + i * 0.07, 55.4 + i * 0.07), up = i % 2 === 0, ly = up ? Y - 40 - (i % 4 === 0 ? 70 : 0) : Y + 90 + (i % 4 === 1 ? 60 : 0);
+      {CLASSES.map(([y, n], i) => { const o = fade(s, 55.2 + i * 0.07, 55.4 + i * 0.07), up = i % 2 === 0, lev = Math.floor(i / 2) % 3, ly = up ? Y - 50 - lev * 62 : Y + 96 + lev * 62;
         return <g key={i} opacity={o}><circle cx={xp(y)} cy={Y} r={9} fill={EMBER} stroke="#000" strokeWidth={2} />
-          <line x1={xp(y)} x2={xp(y)} y1={up ? Y - 12 : Y + 12} y2={up ? ly + 8 : ly - 24} stroke={MIST} strokeWidth={1} />
-          <text x={xp(y)} y={ly} textAnchor="middle" fill={PAPER} fontFamily={F_MACHINE} fontSize={19}>{n} · {y}</text></g>; })}
-      <g opacity={fade(s, 55.9, 56.3)}><path d={`M${xp(1962)},${Y - 300} H${xp(today)}`} stroke={EMBER} strokeWidth={2} />
-        <text x={(xp(1962) + xp(today)) / 2} y={Y - 316} textAnchor="middle" fill={PAPER} fontFamily={F_MACHINE} fontSize={21}>against the worst Gram-negative germs: no new class since 1962</text></g>
+          <line x1={xp(y)} x2={xp(y)} y1={up ? Y - 12 : Y + 12} y2={up ? ly + 26 : ly - 22} stroke={MIST} strokeWidth={1} />
+          <text x={xp(y)} y={ly} textAnchor="middle" fill={PAPER} fontFamily={F_MACHINE} fontSize={17}>{n}</text>
+          <text x={xp(y)} y={ly + 20} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={15}>{y}</text></g>; })}
+      <g opacity={fade(s, 55.9, 56.3)}><path d={`M${xp(1962)},${Y - 250} H${xp(today)}`} stroke={EMBER} strokeWidth={2} />
+        <text x={(xp(1962) + xp(today)) / 2 + 60} y={Y - 266} textAnchor="middle" fill={PAPER} fontFamily={F_MACHINE} fontSize={21}>against the worst Gram-negative germs: no new class since 1962</text></g>
       {fut > 0 && [2031.5, 2034, 2037.5].map((y, i) => <g key={y} opacity={smooth(u01(fut, i * 0.25, i * 0.25 + 0.4))}><circle cx={xp(y)} cy={Y} r={9} fill="#000" stroke={COOL} strokeWidth={3} /></g>)}
       <text x={xp(2034.5)} y={Y - 40} textAnchor="middle" fill={COOL} fontFamily={F_MACHINE} fontSize={21} opacity={fut}>first new classes in decades</text>
     </svg>

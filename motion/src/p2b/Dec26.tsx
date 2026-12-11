@@ -94,7 +94,7 @@ export const Delay: React.FC = () => {
     <Lab x={X0 + PW / 2} y={R2 + 3} t="days 1-30" size={22} mono center c={WHITE} o={r2} />
     <Lab x={X0 + PW + 48} y={R2 + 34} t="14 days" size={42} c={WHITE} o={done2} />
     <Lab x={X0 + PW + 48} y={R2 + 92} t="before it is used to improve the next" size={22} mono c={C.machine_cool} o={a(c.improve - 0.1)} />
-    <Caption t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" o={a(AT + 0.3)} />
+    <Caption tr shade t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" o={a(AT + 0.3)} />
   </PaperTable>;
 };
 
@@ -128,6 +128,6 @@ export const Metr: React.FC = () => {
     <Lab x={LABB.x + 20} y={LABB.y - 52} t="Anthropic" size={32} c={WHITE} o={panel} />
     <Lab x={LABB.x + 20} y={LABB.y + LABB.h + 24} t="METR: outside evaluators" size={28} c={EMB.hot} o={panel} />
     <Lab x={LABB.x + 20} y={LABB.y + LABB.h + 70} t="access comparable to an employee's" size={28} c={WHITE} o={a(c.comp - 0.1)} />
-    <Caption t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), p. 21 · lab and evaluators: illustrative" o={a(METR_AT + 0.3)} />
+    <Caption tr shade t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), p. 21 · lab and evaluators: illustrative" o={a(METR_AT + 0.3)} />
   </PaperTable>;
 };

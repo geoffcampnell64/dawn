@@ -104,7 +104,7 @@ export const Testing: React.FC = () => {
     <Lab x={RA.x + RA.w + 14} y={RA.y + RA.h * 0.05} t="unwatched" size={22} mono c={DRIFT} o={split} />
     {row(PANEL.y + 330, 'abilities within what was expected?', 0.4 * a(c.ind + 0.6) + 0.6 * a(c.abil - 0.7), 'unexpected jump', jump, scanB)}
     <Lab x={RB.x + RB.w * 0.15} y={RB.y + RB.h - 26} t="expected" size={22} mono c={STEEL} o={a(c.abil - 0.4)} />
-    <Caption t="Illustrative: pre-deployment evaluations by outside testers (behaviour when it believes it is unobserved; unexpected capability jumps)" o={a(AT, 0.3)} />
+    <Caption maxW={1150} t="Illustrative: pre-deployment evaluations by outside testers (behaviour when it believes it is unobserved; unexpected capability jumps)" o={a(AT, 0.3)} />
   </AbsoluteFill>;
 };
 

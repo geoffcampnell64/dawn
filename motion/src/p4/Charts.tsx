@@ -27,7 +27,7 @@ const ChipIcon: React.FC<{x: number; y: number; s: number; o: number}> = ({x, y,
 </g>;
 export const Race: React.FC = () => {
   const s = useT(), C = RACE_CUE;
-  const P = {l: 250, r: 1700}, Y1 = 7.2, xp = (y: number) => P.l + (y / Y1) * (P.r - P.l);
+  const P = {l: 520, r: 1760}, Y1 = 7.2, xp = (y: number) => P.l + (y / Y1) * (P.r - P.l);
   const clock = Y1 * smooth(u01(s, C.chips - 0.1, C.them + 0.25));
   const yC = 430, yG = 700, done = 6;                                     // gas plant: about 5-7 years, drawn at 6
   const build = Math.min(1, clock / done);
@@ -52,7 +52,7 @@ export const Race: React.FC = () => {
     <line x1={xp(0)} x2={xp(clock)} y1={yG + 80} y2={yG + 80} stroke={DAY.slate} strokeWidth={2} opacity={0.6} />
   </Svg>
     <DayTitle t="Chips arrive faster than power" sub="from the day each is ordered · linear time" />
-    <Svg><Src t="Chips: one data-centre GPU generation a year (Nvidia roadmap, 2024–2028) · gas plants: about 5–7 years from order to power, turbine backlogs included (2025 utility and maker reports)" /></Svg>
+    <Svg><Src t="Chips: a new data-centre GPU generation each year (Nvidia roadmap 2024–28) · gas plants: ~5–7 years order to power, with turbine backlogs (2025 reports)" /></Svg>
   </AbsoluteFill>;
 };
 
@@ -62,7 +62,7 @@ export const Race: React.FC = () => {
 // multi-model mean: about a fifth stays for many centuries). Emission shapes are illustrative: if the clean build-out is fast
 // and very large, the plants idle by ~2040 (a small hump that decays); if it isn't, they run their 40 years to ~2070.
 export const BET_CUE = {
-  bet: cue('L93', 'bet'), race: cue('L93', 'race'), clean: cue('L93', 'clean'), afterwards: cue('L93', 'afterwards,'), pays: cue('L93', 'pays'),
+  bet: cue('L93', 'bet'), race: cue('L93', 'race'), clean: cue('L93', 'clean', 2), afterwards: cue('L93', 'afterwards,'), pays: cue('L93', 'pays'),
   fast: cue('L93', 'fast'), large: cue('L93', 'large.'), isnt: cue('L93', "isn't,"), keep: cue('L93', 'keep'), forty: cue('L93', 'forty'),
   carbon: cue('L93', 'carbon'), stays: cue('L93', 'stays'), centuries: cue('L93', 'centuries.'),
 };
@@ -75,7 +75,7 @@ const AIR_G = airOf(emitGood), AIR_B = airOf(emitBad);
 export const Bet: React.FC = () => {
   const s = useT(), C = BET_CUE;
   const z = smooth(u01(s, C.stays - 0.1, C.centuries + 0.5));
-  const X0 = 2020, X1 = lerp(2085, 2527, z), P = {l: 250, r: 1480, t: 300, b: 830}, YM = 26;
+  const X0 = 2020, X1 = lerp(2085, 2527, z), P = {l: 250, r: 1480, t: 300, b: 830}, YM = 32;
   const xp = (y: number) => P.l + ((y - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (v / YM) * (P.b - P.t);
   // the shared trunk (both futures) draws with the race; then the good branch; then the bad branch runs on
   const trunk = lerp(2026, 2032, smooth(u01(s, C.race - 0.3, C.afterwards + 0.3)));
@@ -93,7 +93,7 @@ export const Bet: React.FC = () => {
   const RED = HEAT.red, AMBER = '#C98A2E', at = (A: [number, number][], y: number) => A.reduce((m, q) => Math.abs(q[0] - y) < Math.abs(m[0] - y) ? q : m, A[0])[1];
   const pk = AIR_B.reduce((m, q) => q[1] > m[1] ? q : m, AIR_B[0]);
   return <AbsoluteFill style={{background: DAY.paper}}><Svg>
-    {[5, 10, 15, 20, 25].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.3} />
+    {[5, 10, 15, 20, 25, 30].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.3} />
       <Tag x={P.l - 14} y={yp(v) + 7} t={String(v)} size={19} c={DAY.mute} anchor="end" mono /></g>)}
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
     <Tag x={P.l} y={P.t - 26} t="CO₂ from the race's gas plants still in the air" size={26} c={DAY.ink} />
@@ -101,7 +101,7 @@ export const Bet: React.FC = () => {
     {ticks.map((y) => <g key={y} opacity={tickO}><line x1={xp(y)} x2={xp(y)} y1={P.b} y2={P.b + 8} stroke={DAY.mute} />
       <Tag x={xp(y)} y={P.b + 34} t={String(y)} size={19} c={DAY.mute} anchor="middle" mono /></g>)}
     <line x1={xp(2026 + 11 / 12)} x2={xp(2026 + 11 / 12)} y1={P.t + 20} y2={P.b} stroke={DAY.ink} strokeWidth={1} opacity={0.45 * (1 - z)} />
-    <Tag x={xp(2026 + 11 / 12) - 8} y={P.t + 40} t="Dec 2026 · today" size={18} c={DAY.mute} anchor="end" mono />
+    <Tag x={xp(2026 + 11 / 12) - 8} y={P.b - 12} t="today" size={18} c={DAY.mute} anchor="end" mono />
     {between && <path d={between} fill={RED} fillOpacity={0.12 * both} />}
     {pT.length > 1 && <><path d={area(pT)} fill={RED} fillOpacity={0.12} /><path d={pathOf(pT)} fill="none" stroke={DAY.ink2} strokeWidth={3.5} strokeDasharray="14 9" /></>}
     {pB.length > 1 && <path d={pathOf(pB)} fill="none" stroke={RED} strokeWidth={3.5} strokeDasharray="14 9" />}
@@ -114,8 +114,8 @@ export const Bet: React.FC = () => {
       <Tag x={xp(2050)} y={yp(pk[1]) - 52} t="if it isn't: they run the 40 years they are built for" size={22} c={RED} anchor="middle" /></g>
     <g opacity={fade(s, C.carbon - 0.1, C.carbon + 0.4) * (1 - z)}><Tag x={xp(2071)} y={yp(pk[1]) + 30} t="then it decays slowly" size={20} c={DAY.mute} mono /></g>
     <g opacity={fade(s, C.centuries - 0.3, C.centuries + 0.3)}>
-      <Tag x={P.r + 20} y={yp(at(AIR_B, 2527)) - 6} t="a quarter is still" size={26} c={RED} />
-      <Tag x={P.r + 20} y={yp(at(AIR_B, 2527)) + 24} t="there in 2527" size={26} c={RED} />
+      <Tag x={P.r + 20} y={yp(at(AIR_B, 2527)) - 6} t="in 2527: a quarter of" size={24} c={RED} />
+      <Tag x={P.r + 20} y={yp(at(AIR_B, 2527)) + 22} t="all it emitted" size={24} c={RED} />
       <Tag x={P.r + 20} y={yp(at(AIR_G, 2527)) + 28} t="if the bet pays: far less" size={20} c={AMBER} mono /></g>
   </Svg>
     <DayTitle t="The bet" sub={z > 0.5 ? 'illustrative · linear time, zoomed out to five centuries' : 'natural gas now, clean power later · illustrative · linear time'} />
@@ -135,7 +135,7 @@ const LZ_SOL = [35.9, 24.8, 15.7, 12.5, 9.8, 7.9, 6.4, 5.5, 5.0, 4.3, 4.0, 3.7, 
 const LZ_GAS = [8.3, 8.3, 7.6, 7.5, 7.4, 7.4, 6.4, 6.3, 6.0, 5.8, 5.6, 5.9, 6.0];
 const LZ_COAL = [11.1, 11.1, 11.1, 10.2, 10.5, 10.9, 10.8, 10.2, 10.2, 10.2, 10.9, 11.2, 10.8];
 export const PRICE_CUE = {a: cue('L95', 'A'), factory: cue('L95', 'factory'), rising: cue('L95', 'rising'), steadily: cue('L95', 'steadily'),
-  and: cue('L95', 'and', 2), sunny: cue('L95', 'sunny'), cheapest: cue('L95', 'cheapest'), ever: cue('L95', 'ever'), end: cue('L95', 'The', 2)};
+  and: cue('L95', 'and', 2), sunny: cue('L95', 'sunny'), cheapest: cue('L95', 'cheapest'), ever: cue('L95', 'ever'), end: cue('L95', 'The', 3)};
 export const Price: React.FC = () => {
   const s = useT(), C = PRICE_CUE;
   const z = smooth(u01(s, C.steadily - 0.3, C.steadily + 1.0)), B = smooth(u01(s, C.and - 0.2, C.sunny + 0.1));
@@ -158,7 +158,7 @@ export const Price: React.FC = () => {
   const bandD = gas.length > 1 ? pathOf(coal.map(([y, v]) => [ex(y), ey(v)])) + gas.slice().reverse().map(([y, v]) => `L${ex(y).toFixed(1)},${ey(v).toFixed(1)}`).join('') + 'Z' : '';
   const rec = fade(s, C.ever - 0.3, C.ever + 0.2);
   return <AbsoluteFill style={{background: DAY.paper}}>
-    <Svg><defs><SolarGrad id="pv" x1={0} y1={1} x2={1} y2={0} /><SolarGrad id="pvA" x1={0} y1={1} x2={1} y2={0} o={0.22} /></defs>
+    <Svg><defs><linearGradient id="pv" gradientUnits="userSpaceOnUse" x1={230} y1={0} x2={1150} y2={0}><stop offset="0" stopColor={SOL.deep} /><stop offset="0.35" stopColor={SOL.indigo} /><stop offset="0.6" stopColor={SOL.violet} /><stop offset="0.85" stopColor={SOL.teal} /><stop offset="1" stopColor={SOL.sheen} /></linearGradient><SolarGrad id="pvA" x1={0} y1={1} x2={1} y2={0} o={0.22} /></defs>
       {/* A: the panel */}
       <g opacity={1 - B}>
         <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
@@ -184,7 +184,7 @@ export const Price: React.FC = () => {
           {bandD && <path d={bandD} fill={DAY.mute} fillOpacity={0.3} />}
           {sol.length > 1 && <path d={pathOf(sol.map(([y, v]) => [ex(y), ey(v)]))} fill="none" stroke="url(#pv)" strokeWidth={4.5} strokeLinejoin="round" />}
         </svg>
-        {gas.length > 1 && <Tag x={ex(gas[gas.length - 1][0]) + 14} y={ey((gas[gas.length - 1][1] + coal[coal.length - 1][1]) / 2) + 8} t="new gas and coal" size={24} c={DAY.ink2} />}
+        {gas.length > 1 && <Tag x={ex(2009) + 8} y={ey(LZ_COAL[0]) - 12} t="new gas and coal plants" size={24} c={DAY.ink2} />}
         {sol.length > 1 && <Tag x={ex(sol[sol.length - 1][0]) + 14} y={ey(sol[sol.length - 1][1]) + 26} t="new solar" size={26} c={SOL.cell} />}
         <g opacity={fade(s, C.cheapest - 0.4, C.cheapest)}><circle cx={ex(2016)} cy={ey(5.9)} r={9} fill="none" stroke={DAY.ink} strokeWidth={2.5} />
           <Tag x={ex(2016) + 6} y={ey(5.9) - 22} t="cheaper than new gas and coal" size={22} c={DAY.ink} /></g>
@@ -207,7 +207,7 @@ const CAP: [number, number][] = [[2011, 0.041], [2012, 0.071], [2013, 0.101], [2
   [2019, 0.509], [2020, 0.627], [2021, 0.771], [2022, 0.942], [2023, 1.177], [2024, 1.624], [2025, 2.221]];
 const CAP_EST: [number, number][] = [[2025, 2.221], [2026, 2.85], [2026.25, 3.0], [2026.5, 3.17]];
 export const CAP_CUE = {
-  start: cue('L95', 'The', 2), fleet: cue('L95', 'fleet'), passed: cue('L95', 'passed'), three: cue('L95', 'three'), early: cue('L95', 'early'),
+  start: cue('L95', 'The', 3), fleet: cue('L95', 'fleet'), passed: cue('L95', 'passed'), three: cue('L95', 'three'), early: cue('L95', 'early'),
   times: cue('L95', 'times'), four: cue('L95', 'four'), even: cue('L95', 'Even'), tenth: cue('L95', 'tenth'), elec: cue('L95', 'electricity', 2),
 };
 const capAt = (x: number) => { const all = [...CAP, ...CAP_EST.slice(1)]; for (let i = 1; i < all.length; i++) if (x <= all[i][0]) { const [a, va] = all[i - 1], [b, vb] = all[i]; return va + (vb - va) * (x - a) / (b - a); } return all[all.length - 1][1]; };
@@ -242,7 +242,7 @@ export const Capacity: React.FC = () => {
       <g opacity={early}><Tag x={xp(2026.25) - 20} y={yp(3) + 40} t="early 2026" size={26} c={DAY.ink2} anchor="end" /></g></g>
     <g opacity={was}><circle cx={xp(2022)} cy={yp(0.942)} r={7} fill={DAY.paper} stroke={DAY.ink} strokeWidth={3} />
       <Tag x={xp(2022) - 18} y={yp(0.942) - 22} t="about 1 TW, early 2022" size={26} c={DAY.ink} anchor="end" /></g>
-    <g opacity={x3 * (1 - mod)}><Tag x={xp(2016)} y={yp(2.2)} t="×3 in four years" size={44} c={DAY.ink} /></g>
+    <g opacity={x3 * (1 - mod)}><Tag x={xp(2015.3)} y={yp(2.2)} t="three times as much in four years" size={34} c={DAY.ink} /></g>
     {/* 2025: all the world's electricity as a module of 100 cells; solar's share lit */}
     <g opacity={mod}>
       <rect x={M.x - 14} y={M.y - 14} width={10 * (M.c + M.g) + 24} height={10 * (M.c + M.g) + 24} rx={6} fill="#C9CED6" stroke={DAY.ink2} strokeWidth={2} />
@@ -263,12 +263,12 @@ export const Capacity: React.FC = () => {
 // Left: the same 1 kg cell, the energy packed into it as dots (1 dot = 10 Wh): today's best ~300 Wh, the mid-2030s ~600 Wh,
 // twice as dense in the same volume. Right: what that buys a humanoid robot with the same battery weight, on a 24-hour dial:
 // about 4 hours a charge today (maker specs: 2-5 h), a full 8-hour shift at twice the density.
-export const WH_CUE = {by: cue('L95', 'By'), mid: cue('L95', 'midtwenty'), best: cue('L95', 'best'), twice: cue('L95', 'twice'), kilogram: cue('L95', 'kilogram'), today: cue('L95', "today's,")};
+export const WH_CUE = {by: cue('L95', 'By', 3), mid: cue('L95', 'midtwenty'), best: cue('L95', 'best'), twice: cue('L95', 'twice'), kilogram: cue('L95', 'kilogram'), today: cue('L95', "today's,")};
 export const WhKg: React.FC = () => {
   const s = useT(), C = WH_CUE;
   const a = smooth(u01(s, C.best - 0.3, C.best + 0.7)), b = smooth(u01(s, C.twice - 0.2, C.kilogram + 0.3));
   // the cell: 6 columns x 10 rows of slots; today's 30 dots sit in every other row, the mid-2030s fills the rest
-  const cx0 = 330, cy0 = 270, cw = 380, chh = 560, cols = 6, rows = 10, px = (cw - 90) / (cols - 1), py = (chh - 110) / (rows - 1);
+  const cx0 = 520, cy0 = 270, cw = 380, chh = 560, cols = 6, rows = 10, px = (cw - 90) / (cols - 1), py = (chh - 110) / (rows - 1);
   const dots: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const i = r * cols + c, today = r % 2 === 0, k = today ? Math.floor(i / 2) : 30 + Math.floor(i / 2);
@@ -276,7 +276,7 @@ export const WhKg: React.FC = () => {
     if (!on) continue;
     dots.push(<circle key={i} cx={cx0 + 45 + c * px} cy={cy0 + chh - 55 - r * py} r={14} fill={today ? DAY.slate : DAY.cool} />);
   }
-  const D = {x: 1340, y: 560, r: 250};
+  const D = {x: 1420, y: 560, r: 260};
   const arc = (h0: number, h1: number, r: number) => { const p = (h: number) => [D.x + r * Math.sin(h / 24 * 2 * Math.PI), D.y - r * Math.cos(h / 24 * 2 * Math.PI)];
     const [x0, y0] = p(h0), [x1, y1] = p(h1); return `M${x0},${y0} A${r},${r} 0 ${h1 - h0 > 12 ? 1 : 0},1 ${x1},${y1}`; };
   const hA = 4 * a, hB = 4 + 4 * b, start = 8;                             // the shift starts at 08:00
@@ -287,10 +287,10 @@ export const WhKg: React.FC = () => {
       <rect x={cx0 + cw / 2 - 55} y={cy0} width={110} height={30} rx={6} fill={DAY.ink2} />
       {dots}
       <Tag x={cx0 + cw / 2} y={cy0 + chh + 80} t="1 kg of battery cell" size={30} c={DAY.ink} anchor="middle" />
-      <circle cx={cx0 - 80} cy={cy0 + 120} r={14} fill={DAY.slate} /><Tag x={cx0 - 58} y={cy0 + 128} t="10 Wh" size={20} c={DAY.ink} mono />
+      <circle cx={cx0 - 160} cy={cy0 + 100} r={14} fill={DAY.slate} /><Tag x={cx0 - 138} y={cy0 + 108} t="= 10 Wh" size={20} c={DAY.ink} mono />
       <g opacity={fade(s, C.best, C.best + 0.4)}><Tag x={cx0 - 30} y={cy0 + 210} t="today's best" size={26} c={DAY.ink} anchor="end" /><Tag x={cx0 - 30} y={cy0 + 240} t="~300 Wh" size={22} c={DAY.mute} anchor="end" mono /></g>
-      <g opacity={fade(s, C.twice, C.twice + 0.4)}><circle cx={cx0 - 80} cy={cy0 + 320} r={14} fill={DAY.cool} />
-        <Tag x={cx0 - 30} y={cy0 + 380} t="mid-2030s" size={26} c={DAY.coolD} anchor="end" /><Tag x={cx0 - 30} y={cy0 + 410} t="~600 Wh, same cell" size={22} c={DAY.mute} anchor="end" mono /></g>
+      <g opacity={fade(s, C.twice, C.twice + 0.4)}><circle cx={cx0 - 160} cy={cy0 + 320} r={14} fill={DAY.cool} /><Tag x={cx0 - 138} y={cy0 + 328} t="= 10 Wh" size={20} c={DAY.ink} mono />
+        <Tag x={cx0 - 30} y={cy0 + 390} t="mid-2030s" size={26} c={DAY.coolD} anchor="end" /><Tag x={cx0 - 30} y={cy0 + 420} t="~600 Wh, same cell" size={22} c={DAY.mute} anchor="end" mono /></g>
     </g>
     {/* the shift clock */}
     <g opacity={fade(s, C.best - 0.2, C.best + 0.3)}>
@@ -314,7 +314,7 @@ export const WhKg: React.FC = () => {
 // =============== 015 (L97) 80 million km of power lines, to scale against the Earth-Sun distance ===============
 // One linear axis in million km from the Earth to the Sun (149.6). The lines to add or replace by 2040 reach more than halfway;
 // today's whole grid, the same length again, laid after them, runs past the Sun.
-export const G80_CUE = {start: cue('L97', 'The', 2), adding: cue('L97', 'adding'), eighty: cue('L97', 'eighty'), km: cue('L97', 'kilometres'),
+export const G80_CUE = {start: cue('L97', 'The', 4), adding: cue('L97', 'adding'), eighty: cue('L97', 'eighty'), km: cue('L97', 'kilometres'),
   by: cue('L97', 'by'), as: cue('L97', 'as', 3), entire: cue('L97', 'entire'), now: cue('L97', 'now.')};
 export const Grid80: React.FC = () => {
   const s = useT(), C = G80_CUE;
@@ -330,7 +330,7 @@ export const Grid80: React.FC = () => {
       <circle cx={xs} cy={580} r={46} fill="#FFE7A8" /><circle cx={xs} cy={580} r={38} fill="#FFF6DA" />
       <Tag x={xs} y={480} t="the Sun" size={30} c="#FFF2CF" anchor="middle" />
       <circle cx={x0} cy={580} r={16} fill="#3D7BC4" /><circle cx={x0 - 4} cy={576} r={7} fill="#7FB0E0" opacity={0.6} />
-      <Tag x={x0} y={480} t="the Earth" size={30} c="#DDE7F2" anchor="middle" />
+      <Tag x={x0} y={640} t="the Earth" size={30} c="#DDE7F2" anchor="middle" />
       <line x1={x0} x2={xs} y1={780} y2={780} stroke="#8FA2B6" strokeWidth={1} />
       {[0, 25, 50, 75, 100, 125, 149.6].map((m) => <g key={m}><line x1={km(m)} x2={km(m)} y1={772} y2={788} stroke="#8FA2B6" />
         <Tag x={km(m)} y={820} t={m === 149.6 ? '150' : String(m)} size={19} c="#8FA2B6" anchor="middle" mono /></g>)}
@@ -340,8 +340,8 @@ export const Grid80: React.FC = () => {
         <Tag x={x0} y={y1 - 34} t="power lines to add or replace by 2040" size={26} c="#F3D2B3" /></g>
       <g opacity={fade(s, C.km, C.km + 0.4) * (1 - fade(s, C.as, C.as + 0.3))}><Tag x={km(80) + 22} y={y1 + 46} t="more than halfway to the Sun" size={24} c="#DDE7F2" mono /></g>
       {b > 0.2 && cable(km(80), km(80 + b), y2, '#8FA2B6')}
-      <g opacity={fade(s, C.as, C.as + 0.4)}><Tag x={km(80)} y={y2 + 52} t="+ every power line that exists now" size={26} c="#DDE7F2" />
-        <Tag x={km(80 + b) + 22} y={y2 + 10} t={b > 79 ? '160 million km: past the Sun' : `${Math.round(80 + b)} million km`} size={26} c="#DDE7F2" mono /></g>
+      <g opacity={fade(s, C.as, C.as + 0.4)}><Tag x={km(80)} y={y2 - 24} t="+ every power line that exists now" size={26} c="#DDE7F2" />
+        <Tag x={1810} y={y2 + 52} t={b > 79 ? '160 million km: past the Sun' : `${Math.round(80 + b)} million km`} size={26} c="#DDE7F2" anchor="end" mono /></g>
     </Svg>
     <div style={{position: 'absolute', left: 110, top: 64}}>
       <div style={{fontFamily: 'inherit'}} />
@@ -423,7 +423,7 @@ const LAD = (() => { let mv = 0, mt = 0; const ky: [number, number, number][] = 
 const ladder = (yr: number): [number, number] => { let i = 1; while (i < LAD.length - 1 && LAD[i][0] < yr) i++;
   const a = LAD[i - 1], b = LAD[i], u = Math.max(0, Math.min(1, (yr - a[0]) / Math.max(0.01, b[0] - a[0])));
   return [Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), u)), Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), u))]; };
-export const GAIN_CUE = {in: cue('L101', 'In', 1), early: cue('L101', 'early', 1), experimental: cue('L101', 'experimental', 2), releases: cue('L101', 'releases'),
+export const GAIN_CUE = {in: cue('L101', 'In', 3), early: cue('L101', 'early', 1), experimental: cue('L101', 'experimental', 2), releases: cue('L101', 'releases'),
   ten: cue('L101', 'ten'), heat: cue('L101', 'heat'), settles: cue('L101', 'settles'), physics: cue('L101', 'physics.')};
 export const Gain: React.FC = () => {
   const s = useT(), C = GAIN_CUE;

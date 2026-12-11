@@ -20,13 +20,13 @@ import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {INKS} from '../abstract/Neural';
-import {F_MACHINE, F_NARRATOR, H, MIST, STEEL, STEEL_D, W, WHITE, EMB, cue, cueEnd, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+import {F_MACHINE, F_NARRATOR, H, MIST, SRC_Y, STEEL, STEEL_D, SimTag, W, WHITE, EMB, cue, cueEnd, drawHeat, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 
 const COOL = '#3FA7C9', COOL_G = '#8FE3FF', COPPER = '#C07A45';
 
 // ---- every cue of 021 and 022 (Part seconds) ----
 export const CUE = {
-  four: cue('L99', 'four'), thousand: cue('L99', 'thousand'), times: cueEnd('L99', 'times'), today: cue('L99', 'today.'),
+  by0: cue('L99', 'By') - 0.19, four: cue('L99', 'four'), thousand: cue('L99', 'thousand'), times: cueEnd('L99', 'times'), today: cue('L99', 'today.'),
   ai: cue('L99', 'AI'), lay: cue('L99', 'lay'), and: cue('L99', 'and', 2), stacked: cue('L99', 'stacked'), blocks: cue('L99', 'blocks'),
   coolant: cue('L99', 'coolant'), them: cueEnd('L99', 'them,'), so: cue('L99', 'so'), travels: cue('L99', 'travels'),
   mm: cue('L99', 'millimetres'), cm: cue('L99', 'centimetres.'),
@@ -42,18 +42,18 @@ export const Times: React.FC = () => {
   const n = smooth(u01(s, CUE.four, CUE.times));
   const v = Math.round(1 + 4499 * Math.pow(n, 2.2));
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${1.04 + 0.05 * u01(s, 183.98, CUE.ai)})`, transformOrigin: '70% 50%'}}>
+    <AbsoluteFill style={{transform: `scale(${1.04 + 0.05 * u01(s, CUE.by0, CUE.ai)})`, transformOrigin: '70% 50%'}}>
       <Img src={staticFile('p4/wafer.jpg')} style={{width: W, height: H, filter: 'saturate(0.8) brightness(0.85) contrast(1.05)'}} />
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 72%)'}} />
-    <div style={{position: 'absolute', left: 110, top: 300, opacity: fade(s, 184.2, 184.8)}}>
+    <div style={{position: 'absolute', left: 110, top: 300, opacity: fade(s, CUE.by0 + 0.22, CUE.by0 + 0.82)}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST}}>computing power in the world, end of 2040</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 300, lineHeight: 1.05, color: COOL_G, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em'}}>
         {v >= 4500 ? '4,500' : v.toLocaleString('en-US')}×</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, opacity: fade(s, CUE.times - 0.2, CUE.times + 0.3)}}>as much as today</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(s, CUE.today, CUE.today + 0.6)}}>simulation · typical run that went well: ×4,556 (start of 2027 to end of 2040)</div>
     </div>
-    <Svg><Tag x={110} y={H - 40} t="Silicon wafer: the Part One clip, re-graded · Simulation (wargame v5, Pact), run 4316, computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
+    <Svg><Tag x={110} y={SRC_Y} t="Silicon wafer: the Part One clip, re-graded · Simulation (wargame v5, Pact), run 4316, computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
   </AbsoluteFill>;
 };
 
@@ -200,7 +200,6 @@ const Stack: React.FC<{s: number}> = ({s}) => {
   </>;
 };
 
-// --- E: two chips on a board; the copper bus gives way to a glass fibre carrying laser light ---
 const glowLine = (ctx: CanvasRenderingContext2D, pts: [number, number][], core: number, a: number) => {
   // a coherent beam: wide faint halo, tight bright core, white-hot centre
   ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -209,54 +208,64 @@ const glowLine = (ctx: CanvasRenderingContext2D, pts: [number, number][], core: 
   }
   ctx.globalCompositeOperation = 'source-over';
 };
+// --- E: two chips on a board; the copper bus gives way to light in glass fibre (Review 6: realistic routing). Each package
+// carries an optical engine at its edge with a fibre-attach block; an 8-fibre ribbon (single-mode fibre, yellow jacket)
+// leaves it straight, then runs only in straight lines and circular bends no tighter than its minimum bend radius, round the
+// board's other parts, into the second chip's engine. ---
+const RB = 120;                                                                   // minimum bend radius drawn (px)
+const route = (() => { const P: [number, number][] = []; const line = (x0: number, y0: number, x1: number, y1: number) => { for (let k = 0; k <= 20; k++) P.push([lerp(x0, x1, k / 20), lerp(y0, y1, k / 20)]); };
+  const arc = (cx: number, cy: number, a0: number, a1: number) => { for (let k = 0; k <= 24; k++) { const a = lerp(a0, a1, k / 24); P.push([cx + RB * Math.cos(a), cy + RB * Math.sin(a)]); } };
+  // from chip A's engine (720, 470) east, bend down (south), run south, bend east, run east under the board's parts, bend north, run north, bend east into B (1200, 470)
+  line(720, 470, 760, 470); arc(760, 470 + RB, -Math.PI / 2, 0); line(760 + RB, 470 + RB, 760 + RB, 700 - RB); arc(760 + 2 * RB, 700 - RB, Math.PI, Math.PI / 2);
+  line(760 + 2 * RB, 700, 1160 - 2 * RB, 700); arc(1160 - 2 * RB, 700 - RB, Math.PI / 2, 0); line(1160 - RB, 700 - RB, 1160 - RB, 470 + RB); arc(1160, 470 + RB, Math.PI, Math.PI * 1.5); line(1160, 470, 1200, 470);
+  return P; })();
+const offsetPath = (P: [number, number][], d: number): [number, number][] => P.map(([x, y], i) => { const [ax, ay] = P[Math.max(0, i - 1)], [bx, by] = P[Math.min(P.length - 1, i + 1)], tx = bx - ax, ty = by - ay, n = Math.hypot(tx, ty) || 1; return [x - ty / n * d, y + tx / n * d]; });
 const Link: React.FC<{s: number}> = ({s}) => {
   const ref = useRef<HTMLCanvasElement>(null), f = useCurrentFrame();
-  const A = [250, 360, 700, 720], B = [1220, 360, 1670, 720];        // two chip packages (x0, y0, x1, y1)
-  const cuO = 1 - 0.8 * smooth(u01(s, CUE.replaces, CUE.replaces + 0.9));
-  const beam = smooth(u01(s, CUE.light - 0.05, CUE.light + 0.9));
-  const fib = (u: number): [number, number] => [lerp(A[2] - 20, B[0] + 20, u), 540 + Math.sin(u * Math.PI) * 30];
+  const A = [230, 330, 700, 610], B = [1220, 330, 1690, 610];
+  const cuO = 1 - 0.8 * smooth(u01(s, CUE.replaces, CUE.replaces + 0.9)), beam = smooth(u01(s, CUE.light - 0.05, CUE.light + 0.9));
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
-    // the copper bus: 9 traces, warm with the heat they shed
-    for (let i = 0; i < 9; i++) {
-      const y = 430 + i * 25; ctx.strokeStyle = COPPER; ctx.globalAlpha = cuO * 0.85; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(A[2], y); ctx.lineTo(B[0], y); ctx.stroke();
-    }
+    // the board
+    ctx.fillStyle = '#0E2A22'; ctx.fillRect(120, 260, W - 240, 620); ctx.strokeStyle = 'rgba(175,183,194,0.25)'; ctx.strokeRect(120, 260, W - 240, 620);
+    // other parts on the board that the ribbon must route round (voltage regulators, a connector)
+    for (const [x, y, w, h] of [[880, 360, 160, 90], [1060, 380, 40, 40], [900, 760, 260, 60], [600, 720, 90, 120]] as [number, number, number, number][]) { ctx.fillStyle = '#20262C'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = 'rgba(175,183,194,0.35)'; ctx.strokeRect(x, y, w, h); }
+    // the copper bus between the packages: board traces, dimming
+    ctx.globalAlpha = cuO * 0.9; ctx.strokeStyle = COPPER; ctx.lineWidth = 2.5;
+    for (let i = 0; i < 9; i++) { const y = 380 + i * 22; ctx.beginPath(); ctx.moveTo(A[2], y); ctx.lineTo(860, y); ctx.lineTo(860, 300 - 0 + i * 0); ctx.stroke(); }
+    for (let i = 0; i < 9; i++) { const y = 380 + i * 22; ctx.beginPath(); ctx.moveTo(A[2], y + 160); ctx.lineTo(B[0], y + 160); ctx.stroke(); }
     ctx.globalAlpha = 1;
-    // the fibre: a glass line, then the laser light filling it from the left chip's emitter
-    const pts = Array.from({length: 60}, (_, i) => fib(i / 59));
-    ctx.strokeStyle = 'rgba(220,235,245,0.25)'; ctx.lineWidth = 9; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+    // the ribbon: 8 fibres, yellow jackets
+    for (let k = 0; k < 8; k++) { const p = offsetPath(route, (k - 3.5) * 5); ctx.strokeStyle = k % 2 ? '#E8C547' : '#D9B43A'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); }
+    // fibre-attach blocks at the engines
+    for (const x of [700, 1200]) { ctx.fillStyle = '#B9C2CC'; ctx.fillRect(x - 22, 470 - 26, 44, 52); ctx.fillStyle = '#5A6470'; for (let k = 0; k < 8; k++) ctx.fillRect(x - 18, 470 - 20 + k * 5.2, 36, 1.4); }
     if (beam > 0) {
-      glowLine(ctx, pts.slice(0, Math.max(2, Math.round(60 * beam))), 1, 0.55);
-      // pulses: bright packets riding the beam (on/off: the bits)
-      for (let p = 0; p < 14; p++) {
-        const u = ((s * 0.42 + p / 14) % 1); if (u > beam || hash(p, 3) < 0.3) continue;
-        const [x, y] = fib(u), g = ctx.createRadialGradient(x, y, 0, x, y, 20);
-        g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.3, 'rgba(143,227,255,0.6)'); g.addColorStop(1, 'rgba(143,227,255,0)');
-        ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(x - 20, y - 20, 40, 40); ctx.globalCompositeOperation = 'source-over';
-      }
-      // the laser at the left chip's edge
-      const [ex, ey] = fib(0), g = ctx.createRadialGradient(ex, ey, 0, ex, ey, 40);
-      g.addColorStop(0, `rgba(255,255,255,${beam})`); g.addColorStop(0.2, `rgba(143,227,255,${0.7 * beam})`); g.addColorStop(1, 'rgba(143,227,255,0)');
-      ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(ex - 40, ey - 40, 80, 80); ctx.globalCompositeOperation = 'source-over';
+      const n = Math.max(2, Math.round(route.length * beam)), core = route.slice(0, n);
+      glowLine(ctx, core, 1, 0.5);
+      for (let p = 0; p < 16; p++) { const u = ((s * 0.42 + p / 16) % 1); if (u > beam || hash(p, 3) < 0.3) continue; const [x, y] = route[Math.floor(u * (route.length - 1))], g = ctx.createRadialGradient(x, y, 0, x, y, 20);
+        g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.3, 'rgba(143,227,255,0.6)'); g.addColorStop(1, 'rgba(143,227,255,0)'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(x - 20, y - 20, 40, 40); ctx.globalCompositeOperation = 'source-over'; }
     }
   }, [f]); // eslint-disable-line
   const pkg = (P: number[], k: number) => <g key={k}>
     <rect x={P[0]} y={P[1]} width={P[2] - P[0]} height={P[3] - P[1]} fill="#0d1014" stroke={STEEL} strokeWidth={1.5} />
-    <rect x={P[0] + 70} y={P[1] + 70} width={P[2] - P[0] - 140} height={P[3] - P[1] - 140} fill="none" stroke={STEEL_D} strokeWidth={1.2} />
-    {Array.from({length: 4}, (_, i) => <rect key={i} x={P[0] + 90 + i * ((P[2] - P[0] - 180) / 4)} y={P[1] + 90} width={(P[2] - P[0] - 180) / 4 - 14} height={P[3] - P[1] - 180} fill={INKS[1 + ((i + k * 2) % 6)]} fillOpacity={0.12} stroke={INKS[1 + ((i + k * 2) % 6)]} strokeWidth={1} />)}
+    <rect x={P[0] + 60} y={P[1] + 50} width={P[2] - P[0] - 160} height={P[3] - P[1] - 100} fill="none" stroke={STEEL_D} strokeWidth={1.2} />
+    {Array.from({length: 4}, (_, i) => <rect key={i} x={P[0] + 76 + i * ((P[2] - P[0] - 192) / 4)} y={P[1] + 66} width={(P[2] - P[0] - 192) / 4 - 12} height={P[3] - P[1] - 132} fill={INKS[1 + ((i + k * 2) % 6)]} fillOpacity={0.12} stroke={INKS[1 + ((i + k * 2) % 6)]} strokeWidth={1} />)}
+    <rect x={k === 0 ? P[2] - 70 : P[0] + 20} y={(P[1] + P[3]) / 2 - 40} width={50} height={80} fill="#2A3440" stroke={COOL_G} strokeWidth={1.2} />
   </g>;
   return <>
-    <Svg>{pkg(A, 0)}{pkg(B, 1)}</Svg>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
+    <Svg>{pkg(A, 0)}{pkg(B, 1)}</Svg>
     <Svg>
-      <g opacity={fade(s, CUE.copper - 0.1, CUE.copper + 0.4)}><Tag x={(A[2] + B[0]) / 2} y={760} t="copper: dimmed" size={22} anchor="middle" c={COPPER} mono /></g>
-      <g opacity={fade(s, CUE.light, CUE.light + 0.5)}><Tag x={(A[2] + B[0]) / 2} y={500} t="glass fibre, laser light" size={26} anchor="middle" c={COOL_G} /></g>
-      <g opacity={fade(s, CUE.between - 0.1, CUE.between + 0.4)}><Tag x={(A[0] + A[2]) / 2} y={A[3] + 50} t="chip" size={30} anchor="middle" /><Tag x={(B[0] + B[2]) / 2} y={B[3] + 50} t="chip" size={30} anchor="middle" /></g>
+      <g opacity={fade(s, CUE.copper - 0.1, CUE.copper + 0.4)}><Tag x={(A[2] + B[0]) / 2} y={555} t="copper traces: dimmed" size={22} anchor="middle" c={COPPER} mono /></g>
+      <g opacity={fade(s, CUE.light, CUE.light + 0.5)}><Tag x={(A[2] + B[0]) / 2} y={668} t="glass fibre ribbon, laser light" size={26} anchor="middle" c={COOL_G} />
+        <Tag x={(A[2] + B[0]) / 2} y={850} t="bends no tighter than the fibre allows" size={19} anchor="middle" c={K.mist} mono /></g>
+      <g opacity={fade(s, CUE.between - 0.1, CUE.between + 0.4)}><Tag x={(A[0] + A[2]) / 2} y={A[1] - 18} t="chip" size={30} anchor="middle" /><Tag x={(B[0] + B[2]) / 2} y={B[1] - 18} t="chip" size={30} anchor="middle" />
+        <Tag x={A[2] - 45} y={A[3] + 30} t="optical engine" size={17} anchor="middle" c={COOL_G} mono /></g>
     </Svg>
   </>;
 };
 
-// --- F: close up, light in glass vs electrons in metal ---
+// --- F: close up, light in glass vs electrons in metal (Review 6: the copper's heat in the heat-map style) ---
 const Lanes: React.FC<{s: number}> = ({s}) => {
   const ref = useRef<HTMLCanvasElement>(null), f = useCurrentFrame();
   const yG = 420, yM = 760, x0 = 120, x1 = W - 120;
@@ -264,7 +273,10 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
   const BITS = [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1];
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
-    // glass: cladding (faint glass) and core (a fine bright line)
+    // the thermal image: the copper radiates (ember field round the trace, flickering), the glass stays cold
+    if (mO > 0) drawHeat(ctx, (x, y) => { const d = Math.abs(y - yM), inside = x > x0 && x < x1 ? 1 : 0.2, flick = 0.85 + 0.15 * Math.sin(s * 9 + x / 60);
+      return 0.05 + mO * inside * flick * (0.86 * Math.exp(-(d * d) / (2 * 34 * 34)) + 0.3 * Math.exp(-(d * d) / (2 * 120 * 120))); }, 8, 7);
+    // glass: cladding and core
     ctx.globalAlpha = gO;
     const cl = ctx.createLinearGradient(0, yG - 60, 0, yG + 60);
     cl.addColorStop(0, 'rgba(200,225,240,0)'); cl.addColorStop(0.15, 'rgba(200,225,240,0.10)'); cl.addColorStop(0.5, 'rgba(200,225,240,0.04)'); cl.addColorStop(0.85, 'rgba(200,225,240,0.10)'); cl.addColorStop(1, 'rgba(200,225,240,0)');
@@ -272,7 +284,6 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
     ctx.fillStyle = 'rgba(220,240,250,0.35)'; ctx.fillRect(x0, yG - 61, x1 - x0, 1); ctx.fillRect(x0, yG + 60, x1 - x0, 1);
     ctx.fillStyle = 'rgba(200,230,245,0.12)'; ctx.fillRect(x0, yG - 9, x1 - x0, 18);
     ctx.globalAlpha = 1;
-    // laser pulses: each bit slot carries a short bright packet (1) or nothing (0), moving left to right
     if (pul > 0) {
       ctx.globalCompositeOperation = 'lighter';
       const slot = 110, v = 420, off = (s - CUE.laser) * v;
@@ -288,19 +299,13 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
       }
       ctx.globalCompositeOperation = 'source-over';
     }
-    // metal: a copper trace, electrons jostling and drifting, heat rising off it
+    // metal: the trace's edges and the electrons jostling in it
     if (mO > 0) {
-      ctx.globalAlpha = mO; ctx.fillStyle = '#5a3720'; ctx.fillRect(x0, yM - 22, x1 - x0, 44);
-      const hot = ctx.createLinearGradient(0, yM - 22, 0, yM + 22); hot.addColorStop(0, 'rgba(222,83,30,0.25)'); hot.addColorStop(0.5, 'rgba(228,108,38,0.45)'); hot.addColorStop(1, 'rgba(222,83,30,0.25)');
-      ctx.fillStyle = hot; ctx.fillRect(x0, yM - 22, x1 - x0, 44);
+      ctx.globalAlpha = mO; ctx.strokeStyle = 'rgba(255,230,200,0.7)'; ctx.lineWidth = 1.2; ctx.strokeRect(x0, yM - 22, x1 - x0, 44);
       for (let e = 0; e < 260; e++) {
         const bx = x0 + hash(e, 1) * (x1 - x0), drift = ((s - CUE.pushing) * 30 + bx - x0) % (x1 - x0);
         const x = x0 + drift + Math.sin(s * 23 + e) * 6, y = yM + (hash(e, 2) - 0.5) * 36 + Math.cos(s * 19 + e * 3) * 4;
-        ctx.fillStyle = 'rgba(245,230,222,0.8)'; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
-      }
-      for (let m = 0; m < 70; m++) {
-        const u = ((s * 0.5 + hash(m, 4)) % 1), x = x0 + hash(m, 5) * (x1 - x0), y = yM - 30 - u * 120;
-        ctx.fillStyle = EMB.ember; ctx.globalAlpha = mO * (1 - u) * 0.8; ctx.beginPath(); ctx.arc(x + Math.sin(s * 3 + m) * 6, y, 3, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,245,235,0.85)'; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 7); ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
@@ -311,8 +316,8 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
       <g opacity={gO}><Tag x={x0} y={yG - 86} t="light in glass" size={34} c={COOL_G} /></g>
       <g opacity={pul}><Tag x={x0 + 300} y={yG - 86} t="laser pulses: each one a bit" size={22} c={K.mist} mono /></g>
       <g opacity={fade(s, CUE.wastes, CUE.wastes + 0.5)}><Tag x={x1} y={yG + 110} t="far less energy wasted" size={30} anchor="end" /></g>
-      <g opacity={mO}><Tag x={x0} y={yM - 120 - 40} t="electrons in metal" size={34} c={EMB.hot} />
-        <Tag x={x0 + 360} y={yM - 160} t="copper: the push becomes heat" size={22} c={K.mist} mono /></g>
+      <g opacity={mO}><Tag x={x0} y={yM - 150} t="electrons in metal" size={34} c={EMB.hot} />
+        <Tag x={x0 + 360} y={yM - 150} t="copper: the push becomes heat (thermal image)" size={22} c={K.mist} mono /></g>
     </Svg>
   </>;
 };
@@ -449,6 +454,6 @@ export const Chip: React.FC = () => {
     {pF > 0 && <AbsoluteFill style={{opacity: pF}}><Lanes s={s} /></AbsoluteFill>}
     {pG > 0 && <AbsoluteFill style={{opacity: pG}}><Mesh s={s} /></AbsoluteFill>}
     <Title t={title[0]} sub={title[1]} />
-    <Svg><Tag x={110} y={H - 40} t={src} size={17} c={K.mist} mono /></Svg>
+    <Svg><Tag x={110} y={SRC_Y} t={src} size={17} c={K.mist} mono /></Svg>
   </AbsoluteFill>;
 };

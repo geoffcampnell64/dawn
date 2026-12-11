@@ -43,3 +43,170 @@ export const Causes: React.FC<{at: number}> = ({at}) => {
   </Svg><Title t="What kills the most people" sub="deaths a year, worldwide" /></AbsoluteFill>;
 };
 
+// ---------------- L85 deaths averted (Review 6 + viz audit §2.3 C1): the simulation's quarterly rate (dashed, its own steps, from
+// the today seam) builds the 37 M total as the area under it; then, beside it, one tall bar of every death the UN expects in 2040
+// (80.0 M, WPP 2024 medium) from which the simulation's 5.5 M lift off: about 1 in 15. ----------------
+const PTS = (q as [number, number][]).map(([yq, v]) => [yq + 0.25, v] as [number, number]);   // each quarter's rate at the quarter's end
+const DEATHS_2040 = 79.95;                                                                       // UN WPP 2024 medium, world deaths in 2040 (millions)
+export const Averted: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at), P = {l: 230, r: 1180, t: 250, b: 830}, X0 = 2024, X1 = 2041;
+  const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (v / 6) * (P.b - P.t);
+  const end = interpolate(s, [193.3, 196.6], [TODAY, X1], {...clamp, easing: (u) => u * u * (3 - 2 * u)});
+  // the run's own quarterly steps (no smoothing): a step per quarter
+  const steps = (upto: number) => { let d = `M${xp(TODAY)},${yp(0)}`; let prev = 0;
+    for (const [x, v] of PTS) { if (x - 0.25 > upto) break; const xa = Math.max(TODAY, x - 0.25), xb = Math.min(x, upto); d += `L${xp(xa)},${yp(prev)}L${xp(xa)},${yp(v)}L${xp(xb)},${yp(v)}`; prev = v; } return d; };
+  // the line: straight between the run's own quarterly values (no smoothing), from zero at today
+  const line = (upto: number) => { let d = `M${xp(TODAY)},${yp(0)}`; let px = TODAY, pv = 0;
+    for (const [x, v] of PTS) { if (x <= TODAY) continue; if (x > upto) { const u = (upto - px) / (x - px); d += `L${xp(upto)},${yp(pv + (v - pv) * u)}`; break; } d += `L${xp(x)},${yp(v)}`; px = x; pv = v; } return d; };
+  const fill = interpolate(s, [201.3, 202.95], [TODAY, X1], clamp);
+  let cum = 0; for (const [yq, v] of q as [number, number][]) if (yq + 0.25 <= fill + 1e-6) cum += v * 0.25;
+  const lab = fade(s, 196.4, 196.9), lab2 = fade(s, 202.5, 202.95);
+  // the 2040 bar: everyone expected to die that year; the averted 5.5 M lift off the top on "who would otherwise have died"
+  const bar = fade(s, 196.9, 197.4), lift = smooth(u01(s, 198.2, 199.4)), BXl = 1360, BW = 120, bt = 170, bb = 830, by = (m: number) => bb - (m / DEATHS_2040) * (bb - bt);
+  return <AbsoluteFill style={{background: '#000'}}><Svg>
+    <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#de531e" stopOpacity={0.55} /><stop offset="1" stopColor="#6d241c" stopOpacity={0.25} /></linearGradient></defs>
+    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
+    {[1, 2, 3, 4, 5].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke="rgba(255,255,255,0.06)" /><Tag x={P.l - 18} y={yp(v) + 7} t={`${v} M`} size={20} c={K.mist} anchor="end" mono /></g>)}
+    {[2025, 2030, 2035, 2040].map((y) => <Tag key={y} x={xp(y)} y={P.b + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
+    <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 10} y2={P.b} stroke={K.white} strokeWidth={1} opacity={0.45} />
+    <Tag x={xp(TODAY) - 12} y={P.t - 22} t="Dec 2026 · today" size={20} c={K.white} anchor="end" mono />
+    {fill > TODAY && <path d={line(fill) + `L${xp(fill)},${yp(0)}Z`} fill="url(#ag)" />}
+    <path d={line(end)} fill="none" stroke={EMBER} strokeWidth={3.5} strokeDasharray="14 9" />
+    <g opacity={lab}><circle cx={xp(X1)} cy={yp(PTS[PTS.length - 1][1])} r={7} fill={EMBER} />
+      <Tag x={xp(X1) - 14} y={yp(5.49) - 40} t="5.5 million a year" size={36} anchor="end" />
+      <Tag x={xp(X1) - 14} y={yp(5.49) - 14} t="by the end of 2040" size={20} c={K.mist} anchor="end" mono /></g>
+    {fill > TODAY + 0.5 && <g>
+      <Tag x={xp(2035.2)} y={yp(1.25)} t={`${Math.round(cum * 10) / 10 >= 36.75 ? '37' : cum.toFixed(1)} million`} size={56} anchor="middle" c={K.white} />
+      <Tag x={xp(2035.2)} y={yp(1.25) + 40} t="deaths averted, 2027 to 2040" size={22} anchor="middle" c={lab2 > 0.5 ? K.white : K.mist} mono />
+    </g>}
+    {/* the 2040 bar */}
+    <g opacity={bar}>
+      <rect x={BXl} y={by(DEATHS_2040)} width={BW} height={bb - by(DEATHS_2040)} rx={4} fill="#3b4250" />
+      <rect x={BXl + lift * 150} y={by(DEATHS_2040) - lift * 30} width={BW} height={by(DEATHS_2040 - 5.5) - by(DEATHS_2040)} rx={4} fill={EMBER} />
+      <rect x={BXl} y={by(DEATHS_2040) + 2} width={BW} height={by(DEATHS_2040 - 5.5) - by(DEATHS_2040) - 2} rx={4} fill="#000" opacity={lift} />
+      <Tag x={BXl + BW / 2} y={bb + 40} t="2040" size={20} c={K.mist} anchor="middle" mono />
+      <Tag x={BXl - 18} y={by(40) + 8} t="80 million" size={30} anchor="end" />
+      <Tag x={BXl - 18} y={by(40) + 36} t="deaths expected" size={18} c={K.mist} anchor="end" mono />
+      <Tag x={BXl - 18} y={by(40) + 58} t="in 2040 (UN)" size={18} c={K.mist} anchor="end" mono />
+    </g>
+    <g opacity={lift}>
+      <Tag x={BXl + 150 + BW + 16} y={by(DEATHS_2040) - 4} t="5.5 M alive" size={28} />
+      <Tag x={BXl + 150 + BW + 16} y={by(DEATHS_2040) + 24} t="about 1 in 15" size={20} c={K.mist} mono />
+    </g>
+    <Src t="Simulation: typical good run (medoid), deaths averted a year by quarter, 2027–2040 · expected deaths 2040: UN WPP 2024 medium" />
+  </Svg><Title t="Deaths averted" sub="people alive each year who would otherwise have died" /><SimTag at={193.3} /></AbsoluteFill>;
+};
+
+// ---------------- L85 life expectancy (viz audit §4 row 1): measured to 2023 (UN WPP 2024 via OWID) solid; on course (WPP 2024
+// medium) dotted from the SAME knot; the film's forecast is a range band (+3 to +4 over today by 2040) that leaves the on-course line
+// at today with gently curved edges and a dashed centre line. No gap, no jump. ----------------
+const WPP: [number, number][] = [[2023, 73.17], [2024, 73.3], [2050, 77.4]];               // knot = last measured point; WPP medium after
+const wpp = (y: number) => y <= 2024 ? 73.17 + (y - 2023) * (73.3 - 73.17) : 73.3 + ((y - 2024) / 26) * (77.4 - 73.3);
+void WPP;
+export const LifeExp: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at), P = {l: 230, r: W - 560, t: 250, b: 830}, z = snap((s - 206.7) / 1.1);
+  const X0 = lerp(1950, 2000, z), X1 = 2041, Y0 = lerp(45, 62, z), Y1 = 80;                 // linear zoom onto the recent years
+  const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
+  const meas = (le as [number, number][]).filter(([y]) => y >= 1950);
+  const mEnd = interpolate(s, [205.4, 206.7], [1950, 2023], clamp);
+  const md = meas.filter(([y]) => y <= mEnd && y >= X0 - 1).map(([y, v], i) => `${i ? 'L' : 'M'}${xp(Math.max(y, X0)).toFixed(1)},${yp(v).toFixed(1)}`).join('');
+  const now = wpp(TODAY);
+  const c = snap((s - 207.1) / 1.0), f = snap((s - 207.9) / 1.2);
+  const cx = lerp(2023, 2041, c), fx = lerp(TODAY, 2041, f);
+  // band edges: over on course from today, reaching +3 / +4 over today by 2040, with a gentle concave curve
+  const band = (y: number, add: number) => { const u = Math.max(0, (y - TODAY) / (2040.92 - TODAY)); return wpp(y) + (now + add - wpp(2040.92)) * Math.pow(u, 0.8); };
+  const N = 40, xs = Array.from({length: N + 1}, (_, i) => TODAY + (fx - TODAY) * (i / N));
+  const upper = xs.map((x) => `${xp(x).toFixed(1)},${yp(band(x, 4)).toFixed(1)}`), lower = xs.slice().reverse().map((x) => `${xp(x).toFixed(1)},${yp(band(x, 3)).toFixed(1)}`);
+  const mid = xs.map((x, i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(band(x, 3.5)).toFixed(1)}`).join('');
+  const gap = fade(s, 211.0, 211.5), xe = xp(2041);
+  const ticksY = z < 0.5 ? [50, 60, 70, 80] : [65, 70, 75, 80], ticksX = z < 0.5 ? [1950, 1970, 1990, 2010, 2030] : [2000, 2010, 2020, 2030, 2040];
+  return <AbsoluteFill style={{background: '#000'}}><Svg>
+    <defs><clipPath id="lec"><rect x={P.l} y={0} width={W} height={P.b} /></clipPath></defs>
+    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
+    {ticksY.map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke="rgba(255,255,255,0.06)" /><Tag x={P.l - 18} y={yp(v) + 7} t={`${v}`} size={20} c={K.mist} anchor="end" mono /></g>)}
+    {ticksX.map((y) => <Tag key={y} x={xp(y)} y={P.b + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
+    <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 10} y2={P.b} stroke={K.white} strokeWidth={1} opacity={0.45} />
+    <Tag x={xp(TODAY) - 12} y={P.t - 22} t="Dec 2026 · today" size={20} anchor="end" mono />
+    <g clipPath="url(#lec)"><path d={md} fill="none" stroke={EMBER} strokeWidth={3.5} /></g>
+    {mEnd > 2022 && <Tag x={xp(2023) - 14} y={yp(73.17) - 26} t="73.2 · 2023, measured" size={24} anchor="end" />}
+    {/* on course: from the measured knot */}
+    {c > 0 && <path d={`M${xp(2023)},${yp(73.17)} L${xp(Math.min(cx, 2024))},${yp(wpp(Math.min(cx, 2024)))} L${xp(cx)},${yp(wpp(cx))}`} fill="none" stroke="#AFB7C2" strokeWidth={2.5} strokeDasharray="2 7" strokeLinecap="round" />}
+    {c > 0.9 && <Tag x={xe + 30} y={yp(wpp(2041)) + 8} t={`on course · ${wpp(2040).toFixed(1)} (UN)`} size={22} c="#AFB7C2" mono />}
+    {/* the film's forecast: a range band from today, dashed centre */}
+    {f > 0 && <><polygon points={[...upper, ...lower].join(' ')} fill="rgba(228,108,38,0.22)" /><path d={mid} fill="none" stroke={EMBER} strokeWidth={3.5} strokeDasharray="14 9" /></>}
+    {f > 0.9 && <><Tag x={xe + 30} y={yp(now + 3.5) - 6} t="3 to 4 years more" size={36} /><Tag x={xe + 30} y={yp(now + 3.5) + 24} t="than today, by 2040 · simulation" size={20} c={K.mist} mono /></>}
+    <g opacity={gap}><path d={`M${xe + 10},${yp(wpp(2041))} h10 V${yp(now + 3.5)} h-10`} fill="none" stroke={K.white} strokeWidth={1.5} />
+      <Tag x={xe + 30} y={yp(wpp(2041)) + 40} t="about 1 year more than on course" size={22} mono /></g>
+    <Src t="Measured: UN World Population Prospects 2024 via Our World in Data (to 2023) · on course: WPP 2024 medium variant · forecast: simulation" />
+  </Svg><Title t="Life expectancy at birth, world" sub="years · measured solid · forecast dashed from today" /><SimTag at={207.9} /></AbsoluteFill>;
+};
+
+// ---------------- L87 very old mice (viz audit §2.3 D2): a mouse's whole life as a ruler, 0-150 weeks. Treated at 124 weeks;
+// median remaining life 8.9 weeks untreated vs 18.5 weeks treated (Macip et al. 2024). Then a linear zoom onto the end. ----------------
+export const Mice: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at), z = smooth(u01(s, 237.4, 238.6)), A0 = lerp(0, 100, z), A1 = 150, l = 300, r = W - 240;
+  const xp = (wk: number) => l + ((wk - A0) / (A1 - A0)) * (r - l), y1 = 430, y2 = 610;
+  const life = interpolate(s, [233.2, 234.5], [0, 124], clamp), tr = fade(s, 234.4, 234.8), u = interpolate(s, [234.9, 235.9], [0, 1], clamp), t2 = interpolate(s, [237.5, 239.0], [0, 1], {...clamp, easing: (q) => 1 - Math.pow(1 - q, 3)});
+  const Line: React.FC<{y: number; rem: number; c: string; g: number; lab: string; sub: string}> = ({y, rem, c, g, lab, sub}) => <g>
+    <line x1={xp(Math.max(A0, 0))} x2={xp(Math.max(A0, Math.min(124, life)))} y1={y} y2={y} stroke="#5d6470" strokeWidth={10} strokeLinecap="round" />
+    {g > 0 && <line x1={xp(124)} x2={xp(124 + rem * g)} y1={y} y2={y} stroke={c} strokeWidth={10} strokeLinecap="round" />}
+    {g > 0.98 && <><circle cx={xp(124 + rem)} cy={y} r={9} fill={c} /><Tag x={xp(124 + rem) + 22} y={y + 9} t={lab} size={30} c={c === '#9FE8FF' ? K.white : K.mist} /><Tag x={xp(124 + rem) + 22} y={y + 36} t={sub} size={18} c={K.mist} mono /></>}
+  </g>;
+  return <AbsoluteFill style={{background: '#000'}}><Svg>
+    <line x1={l} x2={r} y1={760} y2={760} stroke={K.line} strokeWidth={1.5} />
+    {[0, 25, 50, 75, 100, 110, 120, 125, 130, 140, 150].filter((v) => v >= A0 && (z > 0.5 || v % 25 === 0)).map((v) => <Tag key={v} x={xp(v)} y={800} t={`${v}`} size={20} c={K.mist} anchor="middle" mono />)}
+    <Tag x={r} y={840} t="age in weeks · linear" size={20} c={K.mist} anchor="end" mono />
+    <Tag x={l - 24} y={y1 + 10} t="untreated" size={28} anchor="end" c={K.mist} />
+    <Tag x={l - 24} y={y2 + 10} t="gene therapy" size={28} anchor="end" />
+    <Line y={y1} rem={8.86} c="#AFB7C2" g={u} lab="8.9 weeks more" sub="median" />
+    <Line y={y2} rem={18.5} c="#9FE8FF" g={t2} lab="18.5 weeks more" sub="median · about double" />
+    <g opacity={tr}><line x1={xp(124)} x2={xp(124)} y1={y1 - 70} y2={y2 + 40} stroke={K.white} strokeWidth={1.5} />
+      <Tag x={xp(124) - 12} y={y1 - 80} t="treated at 124 weeks: very old for a mouse" size={22} anchor="end" mono /></g>
+    <Src t="Macip et al. 2024, Cellular Reprogramming · mice treated at 124 weeks · median remaining lifespan · one small study" />
+  </Svg><Title t="Very old mice: the rest of their lives" sub="a mouse's whole life, birth to 150 weeks" /></AbsoluteFill>;
+};
+
+// ---------------- L87 close (viz audit §2.3 G1): a human life as a timeline, birth to 100. Today's average ~73 (world, 2023).
+// A cancer cure adds a sliver (+2-3). Slowing ageing by a quarter stretches the later years (biological ages arrive later), +15,
+// most of them healthy. Then the Gap Ruler below: the payoff for most people alive today comes after 2040. ----------------
+export const Ageing: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at), l = 230, r = W - 200, xp = (a: number) => l + (a / 100) * (r - l);
+  const y1 = 300, y2 = 470, base = interpolate(s, [249.1, 250.2], [0, 73.2], clamp), st = smooth(u01(s, 250.3, 252.4));
+  const stretch = (a: number) => a <= 25 ? a : 25 + (a - 25) * (1 + st * (15 / 48.2));   // ages after 25 spread so 73.2 -> 88.2
+  const healthy = fade(s, 253.7, 254.2), ruler = fade(s, 255.0, 255.6), mk = snap((s - 256.8) / 0.9);
+  const X0 = 2026, X1 = 2046, rl = 230, rr = W - 200, ry = 760, rx = (y: number) => rl + ((y - X0) / (X1 - X0)) * (rr - rl);
+  const MS: [number, string][] = [[6, 'school'], [20, 'work'], [40, '40'], [50, '50'], [60, '60'], [70, '70']];
+  return <AbsoluteFill style={{background: '#000'}}><Svg>
+    <defs><EmberGrad id="bg" /></defs>
+    {[0, 20, 40, 60, 80, 100].map((a) => <g key={a}><line x1={xp(a)} x2={xp(a)} y1={y1 - 60} y2={y2 + 60} stroke="rgba(255,255,255,0.06)" /><Tag x={xp(a)} y={y2 + 96} t={`${a}`} size={20} c={K.mist} anchor="middle" mono /></g>)}
+    <Tag x={xp(100)} y={y2 + 126} t="age · linear" size={18} c={K.mist} anchor="end" mono />
+    {/* today's average life */}
+    <line x1={xp(0)} x2={xp(Math.max(0.01, base))} y1={y1} y2={y1} stroke={EMBER} strokeWidth={14} strokeLinecap="round" />
+    <rect x={xp(73.2)} y={y1 - 7} width={xp(75.7) - xp(73.2)} height={14} fill="#AE2E1F" opacity={fade(s, 249.6, 250.0)} />
+    <Tag x={xp(0)} y={y1 - 34} t="average life today · 73 years (world, 2023)" size={22} c={K.mist} mono />
+    <Tag x={xp(75.9) + 14} y={y1 + 8} t="+2 to 3: curing cancer" size={22} c={K.mist} mono />
+    {MS.map(([a, t]) => <g key={t} opacity={fade(s, 249.4, 249.8)}><line x1={xp(a)} x2={xp(a)} y1={y1 - 14} y2={y1 + 14} stroke={K.white} strokeWidth={1.5} /><Tag x={xp(a)} y={y1 + 40} t={t} size={18} anchor="middle" c={K.white} mono /></g>)}
+    {/* slowing ageing by a quarter: the same milestones arrive later */}
+    <g opacity={fade(s, 249.9, 250.3)}>
+      <line x1={xp(0)} x2={xp(stretch(73.2))} y1={y2} y2={y2} stroke={EMBER} strokeWidth={14} strokeLinecap="round" />
+      {st > 0 && <line x1={xp(73.2)} x2={xp(stretch(73.2))} y1={y2} y2={y2} stroke={healthy > 0 ? '#9FE8FF' : '#de531e'} strokeOpacity={0.4 + 0.6 * healthy} strokeWidth={14} strokeLinecap="round" />}
+      {MS.map(([a, t]) => <g key={t}><line x1={xp(stretch(a))} x2={xp(stretch(a))} y1={y2 - 14} y2={y2 + 14} stroke={K.white} strokeWidth={1.5} /><Tag x={xp(stretch(a))} y={y2 + 40} t={t} size={18} anchor="middle" c={K.white} mono />
+        {a >= 40 && <line x1={xp(a)} x2={xp(stretch(a))} y1={y1 + 52} y2={y2 - 26} stroke={K.mist} strokeOpacity={0.5 * st} />}</g>)}
+      <Tag x={xp(0)} y={y2 - 34} t="ageing slowed by a quarter: the body reaches each age later" size={22} c={K.white} mono />
+      {st > 0.95 && <Tag x={xp(stretch(73.2)) + 16} y={y2 + 10} t="+15 years" size={40} />}
+      <g opacity={healthy}><Tag x={xp(80)} y={y2 - 34} t="most of them healthy" size={22} c="#9FE8FF" mono /></g>
+    </g>
+    {/* the Gap Ruler: when the payoff arrives */}
+    <g opacity={ruler}>
+      <line x1={rl} x2={rr} y1={ry} y2={ry} stroke={K.white} strokeOpacity={0.6} strokeWidth={1.5} />
+      {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((y) => <line key={y} x1={rx(y)} x2={rx(y)} y1={ry - (y % 5 === 0 ? 12 : 6)} y2={ry + (y % 5 === 0 ? 12 : 6)} stroke={K.white} strokeOpacity={0.7} />)}
+      {[2026, 2030, 2035, 2040, 2045].map((y) => <Tag key={y} x={rx(y)} y={ry + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
+      <line x1={rx(2026.92)} x2={rx(2026.92)} y1={ry - 30} y2={ry + 14} stroke={K.white} strokeOpacity={0.45} />
+    </g>
+    {mk > 0 && <g>
+      <path d={`M${rx(2040.9)},${ry} H${lerp(rx(2040.9), rr, mk)}`} stroke={EMBER} strokeWidth={6} strokeDasharray="14 9" />
+      <text x={rr} y={ry - 30} textAnchor="end" fill={K.white} fontFamily={F_MACHINE} fontSize={24} opacity={mk}>the payoff, for most people alive today: after 2040</text>
+    </g>}
+    <Src t="Estimates · cancer: Olshansky, Carnes & Cassel, Science 1990 · slowing ageing: the film's arithmetic (adult ageing slowed by 25%) · world life expectancy: UN WPP 2024" />
+  </Svg><Title t="Where the larger gains are" sub="one human life, birth to 100" /><SimTag at={255.0} /></AbsoluteFill>;
+};

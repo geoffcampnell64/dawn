@@ -124,7 +124,7 @@ export const Template: React.FC = () => {
     <Lab2 x={WALL_X - 60} y={540} t="defences upgraded" o={a(c.up - 0.1)} right />
     <div style={{position: 'absolute', right: W - WALL_X + 60, top: 550, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
     <Lab2 x={1190} y={120} t="the rest of AI development carries on" o={a(c.rest)} />
-    <Caption t="Illustrative: capabilities as branches · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" o={a(0.3)} />
+    <Caption tr top={40} t="Illustrative: capabilities as branches · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" o={a(0.3)} />
   </AbsoluteFill>;
 };
 

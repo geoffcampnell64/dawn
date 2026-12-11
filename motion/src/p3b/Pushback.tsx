@@ -165,7 +165,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
   const k = part === 'b' ? 1 + 0.03 * u01(t, 39.0, 44.6) : 1 + 0.02 * u01(t, 22.7, 31.0), scr = (q: [number, number]) => [960 + (q[0] - 960) * k, 560 + (q[1] - 560) * k] as [number, number];
   const nig = scr(P([8.2, 9.4])), drc = scr(P([22, -3.5])), l1 = scr(P([-38, 16])), l2 = scr(P([-38, 4]));
   const nigeria = G.burdened.find((c) => c.n === 'Nigeria')!, congo = G.burdened.find((c) => c.n === 'Dem. Rep. Congo')!;
-  const hubLab = scr(P([79, 22])), labO = part === 'a' ? a(23.6) * (1 - a(26.0)) : 0;
+  const hubLab = scr(P([62, -6])), labO = part === 'a' ? a(23.6) * (1 - a(26.0)) : 0;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,16,24,0.85) 0%, rgba(10,16,24,0) 17%)'}} />

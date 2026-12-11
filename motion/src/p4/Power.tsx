@@ -10,9 +10,10 @@
 //   "about seventeen terawatts"           -> 17.4 discs, pale (simulation)
 //   "more than four times what it uses now" -> today's 3.5 discs go solid
 //   "About a quarter of it goes to AI"    -> the last 4.35 discs turn machine-cool
-// RETIME (N43 line pending Geoff: "A terawatt is about the average output of China's whole power system, the largest in the world"):
-// the beats inside that sentence are FRACTIONS of it (SENT below), from cue('L91','terawatt',2) to cue('L91','By'); every other
-// beat is a word cue. After a re-record only SENT may need a nudge (and a cue word, if the new take drops one: it throws).
+// RETIME: the beats inside "A terawatt is about the average output of China's whole power system, the largest in the world." are
+// FRACTIONS of it (SENT below), from cue('L91','terawatt',2) to cue('L91','By'); every other beat is a word cue. SENT set for the
+// 11 Dec re-take (Review 6): the camera leaves for China on "is about", lands on "whole"; the plants appear on "of China's",
+// pour into the 1 TW disc on "system,", and the data-centre sliver lands on "world." (sentence 21.41 -> 27.05 s).
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {geoEquirectangular, geoPath} from 'd3-geo';
@@ -21,18 +22,18 @@ import countries50 from 'world-atlas/countries-50m.json';
 import {Svg, Tag} from '../charts/ChartKit';
 import china from './china_plants.json';
 import sim from './sim.json';
-import {DAY, DayTitle, H, W, cue, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
+import {DAY, DayTitle, H, SRC_Y, SimTag, W, cue, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
 
 const PL = china as [number, number, number][];                          // lon, lat, MW (largest first)
 const END = (sim as number[][])[(sim as number[][]).length - 1];         // [2040.75, world TW, AI TW, compute x]
 const NOW_TW = 3.53, DC_GW = 47, CHINA_TW = 1.15;                         // Ember 2024 (~30,900 TWh) · IEA 2024 (415 TWh) · Ember 2024 China ~10,090 TWh
 
 // fractions of the terawatt sentence (tw -> by) at which its three beats land
-export const SENT = {china: 0.0, plants: 0.12, pour: 0.46, sliver: 0.74};
+export const SENT = {china: 0.12, plants: 0.32, pour: 0.56, sliver: 0.8};
 const tw = cue('L91', 'terawatt', 2), by = cue('L91', 'By');
 const at = (f: number) => lerp(tw, by, f);
 export const P4_003 = {
-  start: 12.96, dc: cue('L91', 'data'), tenth: cue('L91', 'tenth'), pct: cue('L91', 'between'),
+  start: cue('L91', 'Today') - 0.09, dc: cue('L91', 'data'), tenth: cue('L91', 'tenth'), pct: cue('L91', 'between'),
   china: at(SENT.china), plants: at(SENT.plants), pour: at(SENT.pour), sliver: at(SENT.sliver),
   by, sim: cue('L91', 'simulation,'), seventeen: cue('L91', 'seventeen'), four: cue('L91', 'four'), quarter: cue('L91', 'quarter'),
 };
@@ -144,7 +145,7 @@ export const Power: React.FC = () => {
       </svg>
       {/* the map recedes once the plants pour into the disc; paper bands keep the title and captions on paper */}
       <AbsoluteFill style={{background: DAY.paper, opacity: 0.6 * smooth(u01(s, C.pour, C.pour + 1))}} />
-      <AbsoluteFill style={{background: `linear-gradient(180deg, ${DAY.paper} 0px, ${DAY.paper} 150px, rgba(239,234,224,0) 230px, rgba(239,234,224,0) 940px, ${DAY.paper} 1010px)`,
+      <AbsoluteFill style={{background: `linear-gradient(180deg, ${DAY.paper} 0px, ${DAY.paper} 215px, rgba(239,234,224,0) 275px, rgba(239,234,224,0) 940px, ${DAY.paper} 1010px)`,
         opacity: fade(s, C.china - 0.2, C.china + 0.8)}} />
     </AbsoluteFill>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
@@ -158,7 +159,7 @@ export const Power: React.FC = () => {
         <g opacity={r2}><Tag x={W - 130} y={306} t="1–2% of the electricity humanity generates" size={24} anchor="end" c={DAY.ink} mono /></g></g>
       {/* China's plants counted */}
       <g opacity={fade(s, C.plants, C.plants + 0.4) * (1 - fade(s, C.pour + 0.3, C.pour + 0.8))}>
-        <Tag x={130} y={1000} t={`${Math.round(PL.length * Math.min(1, plantsIn / 0.7)).toLocaleString('en-US')} power plants`} size={34} c={DAY.ink} />
+        <Tag x={130} y={860} t={`${Math.round(PL.length * Math.min(1, plantsIn / 0.7)).toLocaleString('en-US')} power plants`} size={34} c={DAY.ink} />
       </g>
       {/* the 1 TW disc */}
       {discO > 0 && <g opacity={discO}>
@@ -192,8 +193,9 @@ export const Power: React.FC = () => {
       <g opacity={labAI}>
         <Tag x={lastX + UR} y={uy(17) + UR + 56} t="AI: about a quarter" size={34} anchor="end" c={DAY.coolD} />
       </g>
-      <Tag x={110} y={H - 40} t={src} size={18} c={DAY.mute} mono />
+      <Tag x={110} y={SRC_Y} t={src} size={17} c={DAY.mute} mono />
     </Svg>
     <DayTitle t={title[0]} sub={title[1]} />
+    <SimTag at={C.by} light />
   </AbsoluteFill>;
 };

@@ -19,10 +19,12 @@ export const DRIFT = '#00D4FF';      // the drifted goal: an ink that belongs to
 // Part time of the current frame
 export const usePt = (at: number) => at + useCurrentFrame() / FPS;
 
-// small mono source caption. G9 (docs/viz_audit.md §5, 11 Dec): out of the subtitle band: top-right, right-aligned under the
-// SIMULATION tag's place (x 1856, from y 92), at most ~760 px wide.
-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false}) => (
-  <div style={{position: 'absolute', right: 64, top: 92, maxWidth: 760, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.88 * o,
+// small mono source caption. G9 (docs/viz_audit.md §5, 11 Dec): out of the subtitle band. Default: one line under the
+// title block, top-left (x 110, y 172; titles and footage labels sit at x 110, y 64). `tr`: top-right, right-aligned under
+// the SIMULATION tag's place (x 1856, y 92). `top` moves it for a frame whose top-left is taken.
+export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW}) => (
+  <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
+    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.88 * o,
     padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>
 );
 

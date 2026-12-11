@@ -123,6 +123,7 @@ export const HeartStroke: React.FC = () => {
     ctx.globalAlpha = cO; ctx.save(); ctx.beginPath(); ctx.rect(1010, 170, 800, 600); ctx.clip(); ctx.fillStyle = '#000'; ctx.fillRect(1010, 170, 800, 600); ctx.translate(1410, 470); ctx.scale(k1 * 0.93, k1 * 0.93); ctx.drawImage(strokeCT(), -310, -310); ctx.restore();
     ctx.globalAlpha = 1;
   }, [f]);
+  useMemo(() => angiogram(), []);                                       // built before the label reads the narrowing
   const k1 = 1.02 + 0.04 * u01(s, 145.5, 154), [sx, sy] = [510 + (AN.sten[0] - AN.w / 2) * k1, 470 + (AN.sten[1] - AN.h / 2) * k1];
   const ring = snap((s - 146.0) / 0.4);
   return <AbsoluteFill style={{background: '#000'}}>
@@ -136,7 +137,7 @@ export const HeartStroke: React.FC = () => {
     <Lab x={110} y={100} t="Heart disease" size={44} o={aO} />
     <Lab x={sx + 46} y={sy - 18} t="a blocked heart artery" size={22} mono c={EMBER} o={ring} />
     <Lab x={1010} y={100} t="Stroke" size={44} o={cO} />
-    <Lab x={1610} y={300} t="brain starved of blood" size={22} mono c={EMBER} o={cO * fade(s, w('L81', 'stroke') + 0.3, w('L81', 'stroke') + 0.6)} />
+    <Lab x={1500} y={260} t="brain starved of blood" size={22} mono c={EMBER} o={cO * fade(s, w('L81', 'stroke') + 0.3, w('L81', 'stroke') + 0.6)} />
     <Lab x={110} y={792} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
     <Lab x={1010} y={792} t="7.0 million deaths a year" size={30} c={PAPER} o={n} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 838, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
@@ -168,8 +169,8 @@ export const Meds: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <Sequence from={0} durationInFrames={Math.max(1, sf(by))} layout="none"><Clip src="p3b/bp.mp4" from={0} push={0.03} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 62%)', opacity: card}} />
-    <Molecule s={s} cx={1440} cy={330} sc={46} o={card} />
-    <div style={{position: 'absolute', left: 1180, top: 520, opacity: card, fontFamily: F_MACHINE, color: PAPER}}>
+    <Molecule s={s} cx={1480} cy={420} sc={52} o={card} />
+    <div style={{position: 'absolute', left: 1180, top: 610, opacity: card, fontFamily: F_MACHINE, color: PAPER}}>
       <div style={{fontSize: 20, color: MIST, marginBottom: 10}}>amlodipine, turning · one of the medicines we already have</div>
       {MEDS.map(([n, c], i) => <div key={n} style={{display: 'flex', gap: 14, alignItems: 'baseline', marginBottom: 6, opacity: fade(s, pills + 0.25 + i * 0.18, pills + 0.5 + i * 0.18)}}>
         <span style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34}}>{n}</span><span style={{fontSize: 18, color: MIST}}>{c}</span></div>)}
@@ -224,11 +225,11 @@ export const Lowest: React.FC = () => {
     <Head t="Where life expectancy is lowest" sub="life expectancy at birth, 2023 · UN World Population Prospects 2024" o={fade(s, 212.7, 213.1)} />
     <div style={{position: 'absolute', left: 110, top: 600, fontFamily: F_MACHINE, fontSize: 19, color: MIST, opacity: lit}}>years, 2023
       <div style={{display: 'flex', gap: 2, marginTop: 6}}>{[['#E0531F', 'under 60'], ['#E68A55', '60–65'], ['#E9B58F', '65–70'], ['#C5CCD3', '70+']].map(([c, l]) =>
-        <div key={l} style={{width: 92}}><div style={{height: 12, background: c}} /><div style={{marginTop: 4, color: PAPER}}>{l}</div></div>)}</div>
+        <div key={l} style={{width: 112}}><div style={{height: 12, background: c}} /><div style={{marginTop: 4, color: PAPER}}>{l}</div></div>)}</div>
       <div style={{marginTop: 26, color: PAPER, lineHeight: 1.5}}>{low.map(([n, v]) => <div key={n}>{n.replace('Central African Rep.', 'Central African Rep.').replace('S. Sudan', 'South Sudan')} · {v.toFixed(1)}</div>)}</div>
     </div>
     <div style={{position: 'absolute', right: 64, top: 640, width: 560, textAlign: 'right', opacity: gain}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: COOL}}>gains several times the world's</div>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 36, color: COOL, whiteSpace: 'nowrap'}}>here, gains several times larger</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: PAPER, marginTop: 8, opacity: why}}>people here still die young of malaria, pneumonia, diarrhoea, TB and HIV, all preventable or treatable today</div>
     </div>
     <SimTag at={w('L85', 'several') - 0.1} />
@@ -261,13 +262,13 @@ export const Body: React.FC = () => {
       ctx.beginPath(); ctx.arc(x, y, young ? 3.4 : 2.6, 0, 6.283); ctx.fill(); });
     ctx.restore(); ctx.globalAlpha = 1;
   }, [s]);
-  const X0 = 190, X1 = 1160, rx = (y: number) => X0 + ((y - 2014) / (2040 - 2014)) * (X1 - X0), RY = 760;
+  const X0 = 150, X1 = 1180, rx = (y: number) => X0 + ((y - 2014) / (2040 - 2014)) * (X1 - X0), RY = 840;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     {/* the eye trial: the fundus photo (NEI) first, then it shrinks away as the body's eye lights */}
-    <div style={{position: 'absolute', left: 190, top: 150, width: 560, height: 560, borderRadius: 280, overflow: 'hidden', opacity: photo * fade(s, 240.1, 240.4),
+    <div style={{position: 'absolute', left: 300, top: 150, width: 440, height: 440, borderRadius: 220, overflow: 'hidden', opacity: photo * fade(s, 240.1, 240.4),
       transform: `scale(${0.85 + 0.15 * photo})`, transformOrigin: '100% 20%'}}>
-      <Img src={staticFile('p3b/retina.jpg')} style={{position: 'absolute', left: -60, top: -20, width: 680, height: 476 * 1.25, objectFit: 'cover'}} /></div>
+      <Img src={staticFile('p3b/retina.jpg')} style={{position: 'absolute', left: -50, top: -18, width: 540, height: 470, objectFit: 'cover'}} /></div>
     <Lab x={780} y={250} t="first human trial, 2026" size={36} o={fade(s, 240.6, 241.0) * photo} />
     <Lab x={782} y={300} t="a cell-reset gene therapy for optic-nerve disease" size={20} mono c={MIST} o={fade(s, 240.8, 241.2) * photo} />
     <Lab x={BX + 60} y={BY + 22} t="eye: first" size={22} mono c={COOL} o={eye * (1 - fade(s, 245.6, 246.0))} />
@@ -278,7 +279,7 @@ export const Body: React.FC = () => {
       <line x1={rx(2026.92)} x2={X1} y1={RY} y2={RY} stroke={COOL} strokeOpacity={0.7} strokeWidth={3.5} strokeDasharray="14 9" />
       {[2015, 2020, 2025, 2030, 2035, 2040].map((y) => <g key={y}><line x1={rx(y)} x2={rx(y)} y1={RY - 8} y2={RY + 8} stroke={MIST} /><text x={rx(y)} y={RY + 40} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={19}>{y}</text></g>)}
       <line x1={rx(2026.92)} x2={rx(2026.92)} y1={RY - 120} y2={RY + 14} stroke={PAPER} strokeOpacity={0.45} />
-      {RAIL.map(([y, t1, t2, meas], i) => { const o = meas ? fade(s, 240.4 + i * 0.25, 240.7 + i * 0.25) : fade(s, 245.0, 245.4), up = i % 2 === 0, x = rx(y), ly = up ? RY - 70 : RY - 130;
+      {RAIL.map(([y, t1, t2, meas], i) => { const o = meas ? fade(s, 240.4 + i * 0.25, 240.7 + i * 0.25) : fade(s, 245.0, 245.4), x = rx(y), ly = RY - 58 - (i % 4) * 54;
         return <g key={y} opacity={o}><circle cx={x} cy={RY} r={8} fill={meas ? PAPER : '#000'} stroke={meas ? PAPER : COOL} strokeWidth={2.5} />
           <line x1={x} x2={x} y1={RY - 10} y2={ly + 10} stroke={MIST} strokeWidth={1} />
           <text x={x} y={ly - 16} textAnchor="middle" fill={meas ? PAPER : COOL} fontFamily={F_MACHINE} fontSize={19}>{t1}</text>
@@ -286,7 +287,7 @@ export const Body: React.FC = () => {
     </svg>
     <Head t="Resetting cells to a younger state" sub="measured solid · forecast dashed" o={fade(s, 240.2, 240.6) * (1 - photo)} />
     <SimTag at={245.0} />
-    <Source t="Fundus photograph: National Eye Institute, NIH, public domain · body schematic · cells: illustrative" />
+    <Source t="Fundus photograph: National Eye Institute, NIH, public domain · body schematic · cells: illustrative" under />
   </AbsoluteFill>;
 };
 void snap; void Says;

@@ -262,7 +262,7 @@ export const FeedbackLoop: React.FC = () => {
       </g>
       <g opacity={bxA}>
         {[[0, 'start'], [4, '1 month'], [8, '2 months'], [12, '3 months']].map(([w, t]) => <Tag key={t as string} x={xp(w as number)} y={P.b + 40} t={t as string} size={26} c={K.mist} mono anchor="middle" />)}
-        <Tag x={P.r} y={P.b + 76} t="time since the loop starts · linear axes" size={24} c={K.mist} mono anchor="end" /></g>
+        </g>
       {/* the ring, the generation and its lap time, the value reached */}
       <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(12.4, 0.3))} />
       {lapTxt && <KT x={right ? lx : rx - rr - 30} y={ry + 50} t={lapTxt} size={28} mono anchor={right ? 'start' : 'end'} o={labA} />}
@@ -272,10 +272,10 @@ export const FeedbackLoop: React.FC = () => {
         <KT x={P.l + 30} y={yl + 46} t="limit of what these chips can do: unknown" size={32} c={STEEL} />
         <KT x={P.l + 30} y={yl + 82} t="drawn at ×1 million, the low end of published estimates" size={26} c={STEEL} mono /></g>}
       {/* caption: illustrative, and the two assumptions */}
-      {['Illustrative model, not a forecast · after Forethought (Eth & Davidson 2025), Epoch',
+      {['Illustrative model, not a forecast · after Forethought (Eth & Davidson 2025), Epoch · x: time since the loop starts · linear axes',
         'Assumption: each improvement takes half as long as the last (the fast end of estimates)',
         'Assumption: the limit drawn at ×1 million (the low end of published estimates); where it really lies is unknown'].map((t, i) =>
-        <text key={i} x={110} y={978 + i * 32} fontFamily={F_MACHINE} fontSize={24} fill={K.mist}>{t}</text>)}
+        <text key={i} x={P.l - 90} y={128 + i * 22} fontFamily={F_MACHINE} fontSize={17} fill={K.mist}>{t}</text>)}   {/* G9: under the axis title, not in the subtitle band */}
     </Svg>
   </AbsoluteFill>;
 };

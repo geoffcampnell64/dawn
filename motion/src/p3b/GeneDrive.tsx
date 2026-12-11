@@ -25,7 +25,7 @@ const DRIVE = run(() => 0.6);
 const LIMITED = Array.from({length: G1 + 1}, (_, g) => (0.25 + 0.53 * (1 - Math.exp(-g / 1.6))) * Math.exp(-Math.max(0, g - 4) / 2.2));
 const REVERSED = DRIVE.map((v, g) => (g <= 5 ? v : v * Math.pow(0.42, g - 5)));
 
-const CH = {x: 1040, y: 250, w: 760, h: 470};
+const CH = {x: 1040, y: 340, w: 760, h: 420};
 const gx = (g: number) => CH.x + (g / G1) * CH.w, gy = (v: number) => CH.y + CH.h - v * CH.h;
 const pathOf = (vals: number[], upto: number) => {
   const pts: string[] = []; const n = Math.min(G1, upto);
@@ -96,8 +96,8 @@ export const GeneDrive: React.FC<{at: number}> = () => {
           <text x={CH.x - 14} y={gy(v) + 7} textAnchor="end" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{v * 100}%</text></g>)}
         {[0, 2, 4, 6, 8, 10, 12, 14].map((g) => <text key={g} x={gx(g)} y={gy(0) + 34} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{g}</text>)}
         <text x={CH.x + CH.w} y={gy(0) + 68} textAnchor="end" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>generations</text>
-        <text x={CH.x} y={CH.y - 50} fill={PAPER} fontFamily={F_NARRATOR} fontSize={30} fontWeight={300} style={{fontStretch: '125%'}}>Share of a population carrying the trait</text>
-        <text x={CH.x} y={CH.y - 18} fill={MIST} fontFamily={F_MACHINE} fontSize={19}>caged mosquitoes · inheritance model, matched to caged trials</text>
+        <text x={CH.x} y={CH.y - 120} fill={PAPER} fontFamily={F_NARRATOR} fontSize={30} fontWeight={300} style={{fontStretch: '125%'}}>Share of a population carrying the trait</text>
+        <text x={CH.x} y={CH.y - 88} fill={MIST} fontFamily={F_MACHINE} fontSize={19}>caged mosquitoes · inheritance model, matched to caged trials</text>
         {/* measured window: caged trials, everyone carries the drive by generation 7-11 */}
         <g opacity={fade(t, 33.6, 34.0)}>
           <rect x={gx(7)} y={gy(1) - 8} width={gx(11) - gx(7)} height={16} fill="rgba(212,240,0,0.18)" />
@@ -105,7 +105,7 @@ export const GeneDrive: React.FC<{at: number}> = () => {
           <text x={gx(9)} y={gy(1) - 40} textAnchor="middle" fill={PAPER} fontFamily={F_MACHINE} fontSize={18}>measured in cages: all carry it by gen 7–11</text>
         </g>
         <path d={pathOf(NORMAL, nN)} fill="none" stroke={WILD} strokeWidth={3.5} opacity={1 - 0.5 * wait} />
-        {nN > 0.2 && <text x={gx(Math.min(G1, nN)) + 12} y={gy(NORMAL[0]) + 34} textAnchor="end" fill={WILD} fontFamily={F_MACHINE} fontSize={21} opacity={(1 - 0.5 * wait) * fade(t, 32.9, 33.2)}>normal inheritance: stays put</text>}
+        {nN > 0.2 && <text x={gx(Math.min(G1, nN)) + 12} y={gy(NORMAL[0]) + 34} textAnchor="end" fill={WILD} fontFamily={F_MACHINE} fontSize={21} opacity={(1 - wait) * fade(t, 32.9, 33.2)}>normal inheritance: stays put</text>}
         <path d={pathOf(DRIVE, nD)} fill="none" stroke={TRAIT} strokeWidth={4.5} opacity={1 - 0.55 * wait} />
         {nD > 0.2 && nD < G1 && <circle cx={gx(nD)} cy={gy(at(DRIVE, nD))} r={7} fill={TRAIT} />}
         <text x={gx(G1)} y={gy(1) + 34} textAnchor="end" fill={TRAIT} fontFamily={F_MACHINE} fontSize={22} opacity={fade(t, 33.9, 34.2) * (1 - 0.55 * wait)}>gene drive: the whole population</text>
@@ -120,7 +120,7 @@ export const GeneDrive: React.FC<{at: number}> = () => {
       </g>
     </svg>
     {/* "have been proven" */}
-    <div style={{position: 'absolute', left: CH.x, top: 812, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, color: PAPER, opacity: proven}}>
+    <div style={{position: 'absolute', left: 110, top: 790, width: 820, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 32, color: PAPER, opacity: proven}}>
       proven first · no gene drive has been released in the wild</div>
     <div style={{position: 'absolute', left: 110, top: 800, padding: '8px 14px', border: `1.5px solid ${PAPER}`, fontFamily: F_MACHINE, fontSize: 22, color: PAPER,
       opacity: fade(t, 34.9, 35.3) * (1 - proven), background: 'rgba(0,0,0,0.6)'}}>today: confined to labs and indoor cages</div>

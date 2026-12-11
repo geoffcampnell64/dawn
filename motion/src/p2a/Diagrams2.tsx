@@ -72,7 +72,7 @@ export const Mirror: React.FC<{at: number}> = ({at}) => {
     <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, 154.83, 155.33)}}>L-alanine · the hand life builds proteins from</div>
     <div style={{position: 'absolute', left: cx + sep - 400, width: 800, top: 860, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: twin}}>D-alanine · its mirror image</div>
     <div style={{position: 'absolute', left: cx + 14, top: 168, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: plane}}>mirror</div>
-    <Caption t="Adamala et al., 'Confronting risks of mirror life', Science, December 2024 · alanine, one of the amino acids proteins are built from" />
+    <Caption tr top={40} t="Adamala et al., 'Confronting risks of mirror life', Science, December 2024 · alanine, one of the amino acids proteins are built from" />
   </AbsoluteFill>;
 };
 

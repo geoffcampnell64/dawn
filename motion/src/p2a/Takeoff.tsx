@@ -47,7 +47,7 @@ const mOnly = (t: number) => (t < 40 ? 1 - smooth(u01(t, L_IN0, L_IN0 + 0.3)) : 
 const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)); return {s: 1.75 + (1 - 1.75) * u, cx: 560 + (960 - 560) * u, cy: 405 + (540 - 405) * u}; };
 const V = (t: number, x: number, y: number) => { const c = lcam(t); return {x: (x - c.cx) * c.s + W / 2, y: (y - c.cy) * c.s + H / 2, s: c.s}; };
 const MON = [0, 5, 8.5, 11, 12.8, 14.1, 15.05, 15.75, 16.25, 16.7];               // months from Jan 2027 (gaps 5 -> ½)
-const AX0 = 210, AX1 = 1650, AY = 884, IY = 380, YB = 540, PXM = (AX1 - AX0) / 18;   // YB: where output bars hang from
+const AX0 = 210, AX1 = 1650, AY = 800, IY = 380, YB = 540, PXM = (AX1 - AX0) / 18;   // YB: where output bars hang from
 const gx = (i: number) => AX0 + MON[i] * PXM;
 const RL = Array.from({length: NG}, (_, i) => 66 - 2.2 * i);                      // lineage mind size (drawMind R)
 const OUT = Array.from({length: NG}, (_, i) => 34 * Math.pow(1.28, i)), REV = 13; // output grows; review stays the same

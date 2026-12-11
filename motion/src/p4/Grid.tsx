@@ -103,15 +103,15 @@ export const Forecast: React.FC = () => {
     for (const [x, y, l] of G.D) { ctx.fillStyle = EMB.ember; ctx.globalAlpha = Math.min(0.5, l * 1.5); ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
     ctx.globalAlpha = 1;
     // clouds (white, soft) and the AI's forecast of them an hour ahead (cool tint)
-    const CS = 16, cw = Math.ceil(W / CS), ch = Math.ceil(H / CS), c2 = document.createElement('canvas'); c2.width = cw; c2.height = ch;
+    const CS = 8, cw = Math.ceil(W / CS), ch = Math.ceil(H / CS), c2 = document.createElement('canvas'); c2.width = cw; c2.height = ch;
     const cc = c2.getContext('2d')!, i1 = cc.createImageData(cw, ch);
     for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const a = cover(i * CS, j * CS), k = (j * cw + i) * 4; i1.data[k] = 250; i1.data[k + 1] = 251; i1.data[k + 2] = 253; i1.data[k + 3] = Math.round(Math.min(0.62, a * 0.75) * 255); }
-    cc.putImageData(i1, 0, 0); ctx.drawImage(c2, 0, 0, cw * CS, ch * CS);
+    cc.putImageData(i1, 0, 0); ctx.filter = 'blur(9px)'; ctx.drawImage(c2, 0, 0, cw * CS, ch * CS); ctx.filter = 'none';
     const fo = fade(s, C.forecasts - 0.2, C.forecasts + 0.5);
     if (fo > 0) { const i2 = cc.createImageData(cw, ch);
-      for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const c = cloud(i * CS, j * CS, 1), edge = Math.max(0, 1 - Math.abs(c - 0.6) / 0.03), k = (j * cw + i) * 4;
-        i2.data[k] = 29; i2.data[k + 1] = 141; i2.data[k + 2] = 186; i2.data[k + 3] = Math.round(edge * 230); }
-      cc.putImageData(i2, 0, 0); ctx.globalAlpha = fo; ctx.drawImage(c2, 0, 0, cw * CS, ch * CS); ctx.globalAlpha = 1; }
+      for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const c = cloud(i * CS, j * CS, 1), a = Math.max(0, Math.min(1, (c - 0.56) * 8)), k = (j * cw + i) * 4;
+        i2.data[k] = 29; i2.data[k + 1] = 141; i2.data[k + 2] = 186; i2.data[k + 3] = Math.round(a * 70); }
+      cc.putImageData(i2, 0, 0); ctx.globalAlpha = fo; ctx.filter = 'blur(4px)'; ctx.drawImage(c2, 0, 0, cw * CS, ch * CS); ctx.filter = 'none'; ctx.globalAlpha = 1; }
     // the lines and the power on them
     const fmax = Math.max(...st.fl.map(Math.abs), 1e-6);
     G.E.forEach(([a, b], e) => { const [x0, y0] = G.P[a], [x1, y1] = G.P[b], q = st.fl[e], m = Math.abs(q) / fmax;
@@ -132,26 +132,27 @@ export const Forecast: React.FC = () => {
   void prev;
   const hh = Math.floor(utc + 1), mm = Math.floor((utc + 1 - hh) * 60);                    // Central European Time
   const lab = (t0: number) => fade(s, t0 - 0.1, t0 + 0.4);
-  const [sx, sy] = G.P[30], [cxp, cyp] = G.P[1], [hx, hy] = G.P[47];
   return <AbsoluteFill style={{background: '#5B7C99'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
       <path d={G.bord} fill="none" stroke="#9A9385" strokeWidth={0.9} />
-      <g opacity={lab(C.hour)}><rect x={1540} y={250} width={270} height={92} fill={DAY.paper} opacity={0.92} />
-        <Tag x={1790} y={312} t={`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`} size={56} anchor="end" c={DAY.ink} mono /></g>
-      <Tag x={1790} y={370} t="Central European Time" size={18} anchor="end" c="#EDF2F7" mono />
-      <g opacity={lab(C.hour)}><Tag x={sx - 14} y={sy + 34} t="sunshine: solar farms" size={22} anchor="end" c={DAY.ink} /></g>
-      <g opacity={lab(C.demand)}><Tag x={cxp + 16} y={cyp - 14} t="cities: demand" size={22} c={DAY.ink} /></g>
-      <g opacity={lab(C.balances)}><Tag x={hx + 16} y={hy + 6} t="hydro and storage take up the difference" size={20} c={DAY.ink} mono /></g>
-      <g opacity={lab(C.forecasts)}><line x1={1560} x2={1600} y1={460} y2={460} stroke={DAY.cool} strokeWidth={3} /><Tag x={1612} y={467} t="AI forecast:" size={20} c="#EDF2F7" mono />
-        <Tag x={1612} y={493} t="cloud edge, an hour on" size={20} c="#EDF2F7" mono /></g>
-      <g opacity={lab(C.balances)}><circle cx={1580} cy={560} r={5} fill="#FFF3C4" /><line x1={1560} x2={1600} y1={560} y2={560} stroke="#E8A020" strokeWidth={4} />
-        <Tag x={1612} y={567} t="power flowing" size={20} c="#EDF2F7" mono /><Tag x={1612} y={593} t="(width = how much)" size={20} c="#EDF2F7" mono /></g>
-      <g opacity={lab(C.millions)}><rect x={1540} y={680} width={270} height={150} fill={DAY.paper} opacity={0.92} />
-        <Tag x={1560} y={718} t="supply" size={20} c={DAY.mute} mono /><rect x={1650} y={704} width={140 * st.dem / 110} height={16} fill="#E8A020" />
-        <Tag x={1560} y={752} t="demand" size={20} c={DAY.mute} mono /><rect x={1650} y={738} width={140 * st.dem / 110} height={16} fill={EMB.hot} />
-        <Tag x={1790} y={806} t="equal, every second" size={22} anchor="end" c={DAY.ink} /></g>
+      <rect x={1520} y={250} width={300} height={560} rx={6} fill={DAY.paper} opacity={0.93 * lab(C.hour)} />
+      <g opacity={lab(C.hour)}><Tag x={1790} y={318} t={`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`} size={60} anchor="end" c={DAY.ink} mono />
+        <Tag x={1790} y={348} t="Central European Time" size={17} anchor="end" c={DAY.mute} mono />
+        <circle cx={1550} cy={392} r={7} fill={EMB.hot} stroke="#FFFFFF" strokeWidth={1.5} /><Tag x={1570} y={399} t="cities: demand" size={20} c={DAY.ink} mono />
+        <rect x={1545} y={418} width={10} height={10} fill={SOL.indigo} /><circle cx={1550} cy={423} r={11} fill="rgba(255,214,90,0.5)" /><Tag x={1570} y={430} t="solar farms" size={20} c={DAY.ink} mono />
+        <Tag x={1570} y={461} t="wind farms" size={20} c={DAY.ink} mono /><path d="M1550,454 l0,-9 M1550,454 l8,5 M1550,454 l-8,5" stroke={DAY.ink2} strokeWidth={2} />
+        <path d="M1550,483 l8,13 h-16 Z" fill={DAY.cool} /><Tag x={1570} y={494} t="hydro and storage" size={20} c={DAY.ink} mono /></g>
+      <g opacity={lab(C.forecasts)}><rect x={1542} y={515} width={18} height={14} fill={DAY.cool} opacity={0.35} /><Tag x={1570} y={528} t="AI forecast: cloud," size={20} c={DAY.ink} mono />
+        <Tag x={1570} y={552} t="an hour ahead" size={20} c={DAY.ink} mono /></g>
+      <g opacity={lab(C.balances)}><line x1={1540} x2={1562} y1={586} y2={586} stroke="#E8A020" strokeWidth={5} /><circle cx={1552} cy={586} r={3} fill="#FFF3C4" />
+        <Tag x={1570} y={593} t="power flowing" size={20} c={DAY.ink} mono /><Tag x={1570} y={617} t="(width = how much)" size={18} c={DAY.mute} mono /></g>
+      <g opacity={lab(C.millions)}>
+        <Tag x={1545} y={680} t="supply" size={20} c={DAY.mute} mono /><rect x={1640} y={666} width={150 * st.dem / 110} height={16} fill="#E8A020" />
+        <Tag x={1545} y={714} t="demand" size={20} c={DAY.mute} mono /><rect x={1640} y={700} width={150 * st.dem / 110} height={16} fill={EMB.hot} />
+        <Tag x={1790} y={770} t="equal, every second" size={24} anchor="end" c={DAY.ink} /></g>
     </Svg>
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(36,54,74,0.82) 0px, rgba(36,54,74,0.6) 200px, rgba(36,54,74,0) 280px)'}} />
     <DayTitle t="Balancing the grid" sub="Europe, one day · illustrative network" c="#FFFFFF" c2="#E6EDF4" />
     <Svg><Tag x={110} y={SRC_Y} t="Map: Natural Earth · demand texture: NASA night lights · network, solar farms and weather illustrative · flows: DC power-flow solution" size={17} c="#EDF2F7" mono /></Svg>
   </AbsoluteFill>;
@@ -320,7 +321,7 @@ const SIMS: [[number, number], [number, number]][] = [
   [[77.2, 28.6], [56.3, 25.1]], [[56.3, 25.1], [46.7, 24.7]], [[46.7, 24.7], [31.2, 30.0]], [[77.2, 28.6], [90.4, 23.8]], [[2.35, 48.8], [13.4, 52.5]],
   [[-3.7, 40.4], [2.35, 48.8]], [[13.4, 52.5], [18.0, 59.3]], [[28.97, 41.0], [44.8, 41.7]], [[44.8, 41.7], [69.2, 41.3]], [[69.2, 41.3], [87.3, 44.0]],
 ];
-export const SG_CUE = {start: 178.78, over: cue('L97', 'over'), join: cue('L97', 'join'), supergrids: cue('L97', 'supergrids.')};
+export const SG_CUE = {start: cue('L97', 'high-voltage') - 0.1, over: cue('L97', 'over'), join: cue('L97', 'join'), supergrids: cue('L97', 'supergrids.')};
 export const Supergrid: React.FC = () => {
   const s = useT(), C = SG_CUE;
   const proj = useMemo(() => geoMercator().fitExtent([[50, 190], [1870, 1030]], {type: 'MultiPoint', coordinates: [[-14, 66], [128, 66], [-14, 2], [128, 2]]} as never), []);

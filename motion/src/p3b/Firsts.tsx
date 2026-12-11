@@ -1,18 +1,20 @@
 // L83 "Then comes a run of firsts ..." One continuous move along a rail of years, left to right, never back: each first is a real
-// image (micrograph, lab footage) that the camera arrives at on its words. Only the years the narration says are marked.
+// image (micrograph, lab footage) that the camera arrives at on its words. Review 6: every first carries its simulated month and year
+// (consistent with the narration's 'around 2032', 'late 2030s', 'by 2040'), with the SIMULATION tag.
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
-import {EMBER, MIST, PAPER, fade, useS} from './kit';
+import {EMBER, MIST, PAPER, SimTag, fade, useS} from './kit';
+import {onScreen} from '../credits';
 
 type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
 export const PANELS: P[] = [
-  {t: 165.0, src: 'p3b/f_liver.jpg', year: '2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works', cr: 'Human liver tissue, H&E stain · Mikael Häggström, Wikimedia Commons, CC0'},
-  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 0, rate: 0.6, on: 162.8, len: 10.0, label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
-  {t: 176.1, src: 'p3b/f_islet.jpg', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet', cr: 'Human pancreatic islet, stained · Afferent, Wikimedia Commons, CC BY-SA 3.0'},
-  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, rate: 0.7, on: 174.6, len: 9.2, label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
-  {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'late 2030s', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
-  {t: 187.5, src: 'p3b/f_cancer.jpg', year: '2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
+  {t: 165.0, src: 'p3b/f_liver.jpg', year: 'Mar 2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works', cr: 'Human liver tissue, H&E stain · Mikael Häggström, Wikimedia Commons, CC0'},
+  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 0, rate: 0.6, on: 162.8, len: 10.0, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
+  {t: 176.1, src: 'p3b/f_islet.jpg', year: 'May 2034', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet', cr: 'Human pancreatic islet, stained · Afferent, Wikimedia Commons, CC BY-SA 3.0'},
+  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, rate: 0.7, on: 174.6, len: 9.2, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
+  {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'Sep 2038', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
+  {t: 187.5, src: 'p3b/f_cancer.jpg', year: 'Jun 2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
 ];
 // a footage panel plays only while it can be on screen (from p.on, slowed by p.rate); outside that window it holds the clip's
 // first or last frame (extracted to *_end.jpg), so it never runs past its end
@@ -21,7 +23,7 @@ const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at, s}) => {
   if (s >= on + run) return <Img src={staticFile(p.src.replace('.mp4', '_end.jpg'))} style={st} />;
   return <Sequence from={Math.round((on - at) * FPS)} layout="none"><OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={p.rate ?? 1} muted style={st} /></Sequence>;
 };
-const GAP = 1150, PW = 1000, PH = 600, Y0 = 130;
+const GAP = 1150, PW = 1000, PH = 560, Y0 = 100;            // rail + dates end above y 880 (G9)
 
 export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) => {
   const s = useS();
@@ -37,7 +39,7 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
       <line x1={0} x2={W * rail + (rail >= 1 ? 0 : 0)} y1={Y0 + PH + 150} y2={Y0 + PH + 150} stroke="rgba(245,230,222,0.35)" strokeWidth={1.5} />
       {PANELS.map((p, i) => { const x = xOf(i); if (x < -GAP || x > W + GAP) return null; const o = fade(s, p.t - 0.4, p.t);
         return <g key={i}><line x1={x} x2={x} y1={Y0 + PH + 138} y2={Y0 + PH + 162} stroke={PAPER} strokeWidth={1.5} opacity={0.4 + 0.6 * o} />
-          {p.year && <text x={x} y={Y0 + PH + 206} textAnchor="middle" fill={o > 0.5 ? PAPER : MIST} fontFamily={F_MACHINE} fontSize={26}>{p.year}</text>}</g>; })}
+          {p.year && <text x={x} y={Y0 + PH + 196} textAnchor="middle" fill={o > 0.5 ? PAPER : MIST} fontFamily={F_MACHINE} fontSize={26}>{p.year}</text>}</g>; })}
     </svg>
     {PANELS.map((p, i) => {
       const x = xOf(i); if (x < -PW || x > W + PW) return null;
@@ -56,6 +58,7 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
         <div style={{fontFamily: F_MACHINE, fontSize: 18, color: MIST, marginTop: 8}}>{p.src2}</div>
       </div>; })}
     {(() => { let i = 0; while (i < PANELS.length - 1 && s >= PANELS[i + 1].t - 0.7) i++;
-      return <div style={{position: 'absolute', left: 64, bottom: 40, fontFamily: F_MACHINE, fontSize: 19, color: MIST}}>{credits ?? `${PANELS[i].cr ?? ''} · forecast years: this film`}</div>; })()}
+      return <div style={{position: 'absolute', left: 112, top: 52, maxWidth: 1300, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>{onScreen(credits ?? `${PANELS[i].cr ?? ''} · dates: simulation`)}</div>; })()}
+    <SimTag at={163.0} />
   </AbsoluteFill>;
 };

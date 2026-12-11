@@ -30,7 +30,7 @@ export const BigDate: React.FC<{year: number; op: number; sub?: string; subC?: s
 
 // the timeline: linear, a window [y0, y1] that can zoom; history solid, simulation dashed ink from the "today" mark
 export type TLEvent = {y: number; top?: string; bottom?: string; c: string; op: number};
-const AX = {x0: 120, x1: 1800, y: 968};
+const AX = {x0: 120, x1: 1800, y: 872};                 // G9 (Review 6): the rule and all its labels sit above the subtitle band (y < 920)
 export const Timeline: React.FC<{win: [number, number]; year: number; events: TLEvent[]; op?: number}> = ({win, year, events, op = 1}) => {
   const X = (y: number) => AX.x0 + (AX.x1 - AX.x0) * (y - win[0]) / (win[1] - win[0]);
   const inWin = (y: number) => X(y) >= AX.x0 - 1 && X(y) <= AX.x1 + 1;
@@ -45,24 +45,24 @@ export const Timeline: React.FC<{win: [number, number]; year: number; events: TL
       if (!inWin(y)) continue;
       ticks.push(<line key={`${step}-${y}`} x1={X(y)} x2={X(y)} y1={AX.y} y2={AX.y + h} stroke={y > 2026 ? VC.ink : VC.steel} strokeWidth={1.5} opacity={0.6 * o} />);
       if (labelEvery) { const lo2 = lin(step * pxYear, 46, 90) * (step === 5 && y % 50 === 0 && 50 * pxYear > 60 ? 0 : 1);
-        if (lo2 > 0) ticks.push(<text key={`l${step}-${y}`} x={X(y)} y={AX.y + 40} fill={y > 2026 ? VC.ink : VC.steel} opacity={0.85 * lo2} fontFamily={F_MACHINE} fontSize={22} textAnchor="middle">{y}</text>); }
+        if (lo2 > 0) ticks.push(<text key={`l${step}-${y}`} x={X(y)} y={AX.y + 36} fill={y > 2026 ? VC.ink : VC.steel} opacity={0.85 * lo2} fontFamily={F_MACHINE} fontSize={22} textAnchor="middle">{y}</text>); }
     }
   }
   const xT = clampX(2026), xP = clampX(year), xS = clampX(Math.max(1800, win[0])), xE = clampX(2040);
   const sim = year > 2026.001;
   return <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: op}}>
     <line x1={xS} x2={xT} y1={AX.y} y2={AX.y} stroke={VC.steel} strokeWidth={2} opacity={0.45} />
-    <line x1={xT} x2={xE} y1={AX.y} y2={AX.y} stroke={VC.ink} strokeWidth={2} opacity={0.45} strokeDasharray="8 7" />
+    <line x1={xT} x2={xE} y1={AX.y} y2={AX.y} stroke={VC.ink} strokeWidth={2} opacity={0.45} strokeDasharray="14 9" />
     {/* the travelled part, bright */}
     <line x1={xS} x2={Math.min(xP, xT)} y1={AX.y} y2={AX.y} stroke={VC.paper} strokeWidth={3} />
-    {sim && <line x1={xT} x2={xP} y1={AX.y} y2={AX.y} stroke={VC.ink} strokeWidth={3} strokeDasharray="8 7" />}
+    {sim && <line x1={xT} x2={xP} y1={AX.y} y2={AX.y} stroke={VC.ink} strokeWidth={3} strokeDasharray="14 9" />}
     {ticks}
     {inWin(2026) && <><line x1={xT} x2={xT} y1={AX.y - 16} y2={AX.y + 16} stroke={VC.paper} strokeWidth={2} />
-      <text x={xT} y={AX.y + 64} fill={VC.paper} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle" opacity={0.8}>today</text></>}
+      <text x={xT - 10} y={AX.y - 22} fill={VC.paper} fontFamily={F_MACHINE} fontSize={20} textAnchor="end" opacity={0.8}>today</text></>}
     {events.filter((e) => e.op > 0 && inWin(e.y)).map((e, i) => <g key={i} opacity={e.op}>
       <rect x={X(e.y) - 5} y={AX.y - 5} width={10} height={10} fill={e.c} />
       {e.top && <text x={X(e.y)} y={AX.y - 50} fill={e.c} fontFamily={F_MACHINE} fontSize={24} textAnchor="middle">{e.top}</text>}
-      {e.bottom && <text x={X(e.y)} y={AX.y + 64} fill={VC.steel} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{e.bottom}</text>}
+      {e.bottom && <text x={X(e.y)} y={AX.y - 22} fill={VC.steel} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{e.bottom}</text>}
     </g>)}
     {/* the playhead */}
     <line x1={xP} x2={xP} y1={AX.y - 30} y2={AX.y + 6} stroke={sim ? VC.ink : VC.ember} strokeWidth={3} />
@@ -75,7 +75,7 @@ export const ScaleBar: React.FC<{cam: THREE.Camera; op?: number}> = ({cam, op = 
   const a = project(cam, new THREE.Vector3(0, 0, 1)), b = project(cam, new THREE.Vector3(1, 0, 1));
   const pxPerCube = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const units: [number, string][] = [[0.1, '1 voxel'], [1, '1 cube'], [10, '10 cubes'], [100, '100 cubes'], [1000, '1,000 cubes']];
-  const x1 = 1848, y = 896;
+  const x1 = 1848, y = 800;
   return <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: op}}>
     {units.map(([u, l], i) => {
       const len = u * pxPerCube, o = Math.min(lin(len, 60, 120), 1 - lin(len, 520, 900));
@@ -94,7 +94,7 @@ export const Key: React.FC<{op?: number; voxel?: number; y?: number}> = ({op = 1
   <Txt x={1848} y={y} s={26} a="right" op={op}>1 cube = 1 trillion hours of work a year</Txt>
   <Txt x={1848} y={y + 36} s={22} c={VC.dim} a="right" op={op * voxel}>1 voxel = 1 billion hours</Txt>
 </>;
-export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <Txt x={120} y={1056} s={18} c={VC.dim} op={op}>{onScreen(text)}</Txt>;
+export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <Txt x={64} y={30} s={17} c={VC.dim} op={op}>{onScreen(text)}</Txt>;   // G9: top, not the subtitle band
 
 // a leader from a projected point up to a label
 export const Leader: React.FC<{from: [number, number]; to: [number, number]; c: string; op: number; p?: number}> = ({from, to, c, op, p = 1}) => {

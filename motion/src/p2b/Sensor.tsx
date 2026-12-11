@@ -92,6 +92,6 @@ export const Sensor: React.FC = () => {
     <Lab x={BX.x + BX.w + 18} y={BX.y + 70} t="seal: tamper-evident, numbered" size={20} mono c={EMB.hot} o={seal} />
     <Lab x={CAM.x + 88} y={CAM.y + 6} t="camera: inspectors' record" size={20} mono c={EMB.hot} o={cam} />
     <Lab x={1240} y={330} t="as IAEA inspectors do at nuclear sites" size={26} c={EMB.hot} o={a(cNuc - 0.1)} />
-    <Caption t="Illustrative. Jointly designed off-chip sensors at declared data centres (US–China verification paper, SAIF et al., Nov 2026); seals and cameras as IAEA safeguards inspectors use." o={a(AT, 0.3)} />
+    <Caption tr top={40} t="Illustrative. Jointly designed off-chip sensors at declared data centres (US–China verification paper, SAIF et al., Nov 2026); seals and cameras as IAEA safeguards inspectors use." o={a(AT, 0.3)} />
   </AbsoluteFill>;
 };

@@ -110,12 +110,12 @@ export const PactGlobe: React.FC = () => {
     <Lab x={kx + 20} y={ky - 46} t="climate" size={32} o={lab(c.clim - 0.6)} />
     <Lab x={kx + 20} y={ky - 4} t="a fixed share of computing" size={20} mono c={MIST} o={lab(c.fixed + 0.8)} />
     <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: lab(c.core)}}>The Pact's core · access in exchange for verification</div>
-    <Caption t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Earth: NASA Blue Marble and Black Marble.' : "Illustrative (this film's proposal). Earth: NASA Blue Marble and Black Marble."} />
+    <Caption tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Earth: NASA Blue Marble and Black Marble.' : "Illustrative (this film's proposal). Earth: NASA Blue Marble and Black Marble."} />
   </AbsoluteFill>;
 };
 
 // P2-048 · first light over the Pacific, sweeping west toward China
 export const DawnGlobe: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
   <Earth lat={30} lon={150} alt={1.7} pitch={0} heading={0} fov={50} decl={-22} sunLon={232} dSun={-22} dLon={-4} grade={0.1} lights={1.3} exposure={1.5} dawn={1} />
-  <Caption t="Earth: NASA Blue Marble and Black Marble" />
+  <Caption tr top={40} t="Earth: NASA Blue Marble and Black Marble" />
 </AbsoluteFill>;

@@ -38,7 +38,7 @@ export const DualUseList: React.FC<{at: number}> = ({at}) => {
       return <div key={i} style={{position: 'absolute', left: x0 + col * colW, top: y, fontFamily: F_MACHINE, fontSize: 25,
         color: i % 7 === 3 ? INKS[1] : WHITE, opacity: k * flick, whiteSpace: 'nowrap'}}>· {it}</div>;
     })}
-    <div style={{position: 'absolute', left: x0, top: H - 110, fontFamily: F_MACHINE, fontSize: 24, color: MIST, opacity: u01(t, 170.3, 170.7)}}>… and more</div>
-    <Caption t="Illustrative list of recognised dual-use concerns (not an exhaustive or ranked set) · sources: NTI, DHS, IMF, academic and government reports" />
+    <div style={{position: 'absolute', left: x0, top: H - 200, fontFamily: F_MACHINE, fontSize: 24, color: MIST, opacity: u01(t, 170.3, 170.7)}}>… and more</div>
+    <Caption tr top={40} t="Illustrative list of recognised dual-use concerns (not an exhaustive or ranked set) · sources: NTI, DHS, IMF, academic and government reports" />
   </AbsoluteFill>;
 };
