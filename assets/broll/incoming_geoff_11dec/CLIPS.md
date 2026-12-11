@@ -1,8 +1,8 @@
 # Geoff's supplied clips (11 Dec). Fair use per Geoff. *_raw.mp4 = exactly as supplied.
 Rule: only stray partial shots (<~0.6 s) at the very start/end were trimmed; multi-shot sequences are kept as supplied.
-- F02_rock_dust_hands.mp4 (3.0 s): gloved hands in fine rock dust
-- F02_spreading_aerial.mp4 (2.7 s): aerial, tractor spreading on a green field
-- F02_grass_field.mp4 (1.7 s): grass/soil close-up (crops thriving)
+- F02_rock_dust_hands.mp4 (3.0 s): MISNAMED, actually the aerial of a tractor spreading on a green field (code already uses it that way; don't rename)
+- F02_spreading_aerial.mp4 (2.7 s): MISNAMED, actually the grass/soil close-up
+- F02_grass_field.mp4 (1.7 s): tail of the clip (grass). The gloved-hands-in-rock-dust shot is only in F02_erw_spreading_raw.mp4 (first ~3 s); ffmpeg seeking on that file is unreliable (decoder assertion), re-encode the whole raw file first if it's needed.
 - F02b_erw_explainer_long.mp4 (52 s, multi-shot; cuts at 1.96 3.44 5.32 7 15.72 18.72 22.6 27.36 31.56 41.4 43.92): lava, basalt quarry, excavator + haul trucks, crushed rock, rock-dust surface
 - F04_basalt_crossed_polars.mp4 (12 s): basalt thin section, crossed polars, circular field, 488 px
 - F09a_mosquito_factory.mp4 (5.6 s, multi-shot sequence kept): pupae/larvae

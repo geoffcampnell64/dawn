@@ -56,8 +56,8 @@ export const AFField: React.FC = () => <AbsoluteFill style={{background: '#000'}
 </AbsoluteFill>;
 
 // ================= AL: the endless line =================
-const EL: V3 = [-3.4, 0, 2.7], PL: Cam = lookAt(EL, [-3.4, 1000, 2.7 - 32], 1300, 640, 560);
-const SPACING = 3, Y0 = 10;
+const EL: V3 = [-2.9, 0, 2.5], PL: Cam = lookAt(EL, [-2.9, 1000, 2.5 - 30], 1300, 640, 540);
+const SPACING = 3, Y0 = 7;
 const ARMS = ['arm_0169.png', 'arm_0176.png', 'arm_0160.png'];
 const drawAL = (c: CanvasRenderingContext2D, ims: HTMLImageElement[]) => {
   const P = PL; c.fillStyle = '#000'; c.fillRect(0, 0, 1920, 1080);
@@ -76,10 +76,9 @@ const drawAL = (c: CanvasRenderingContext2D, ims: HTMLImageElement[]) => {
     // the lamp above each arm, and its hard pool on the floor
     const [lu, lv] = P(0, y, 6.2); const lw = Math.max(0.8, pxm * 1.1);
     if (pxm > 0.4) {
-      c.save(); c.translate(u, v); c.scale(1, Math.max(0.05, (2.7 / d) * 1.4)); const rr = pxm * 2.2;
-      const g = c.createRadialGradient(0, 0, 0, 0, 0, rr); g.addColorStop(0, 'rgba(200,226,240,0.34)'); g.addColorStop(1, 'rgba(200,226,240,0)'); c.fillStyle = g; c.fillRect(-rr, -rr, 2 * rr, 2 * rr); c.restore();
+      c.save(); c.translate(u, v); c.scale(1, Math.max(0.05, (2.7 / d) * 1.4)); const rr = pxm * 2.0;
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, rr); g.addColorStop(0, 'rgba(200,226,240,0.30)'); g.addColorStop(0.78, 'rgba(200,226,240,0.22)'); g.addColorStop(0.86, 'rgba(200,226,240,0)'); c.fillStyle = g; c.fillRect(-rr, -rr, 2 * rr, 2 * rr); c.restore();
     }
-    if (lv > 300) { c.fillStyle = 'rgba(235,244,250,0.85)'; c.fillRect(lu - lw * 0.3, lv, lw * 0.6, Math.max(0.6, pxm * 0.05)); }
     if (pxm > 4) { const im = ims[k % ims.length], kk = pxm / 255; c.drawImage(im, u - 256 * kk, v - 468 * kk, 512 * kk, 512 * kk); }
     else { const r = Math.max(0.7, pxm * 0.9); c.fillStyle = YELLOW; c.globalAlpha = Math.min(1, 0.4 + pxm); c.fillRect(u - r / 2, v - r * 1.4, r, r * 1.4); c.globalAlpha = 1; }
   }
@@ -95,14 +94,14 @@ export const ALLine: React.FC = () => <AbsoluteFill style={{background: '#000'}}
   <Lab x={110} y={800} t="industrial robots at work: more than 5 million" size={34} />
   <Lab x={110} y={852} t="in one line, an arm every 3 m: about 15,000 km" size={26} mono c={YELLOW} />
   <Lab x={110} y={890} t="longer than the Earth is wide (12,742 km)" size={22} mono c={WHITE} />
-  <Lab x={1300} y={870} t="one robot arm · 1.42 m reach" size={20} mono c={WHITE} />
-  <Robot src="hum.png" x={250} y={560} pxm={110} />
-  <Lab x={250} y={576} t="humanoids shipped in 2026: about 60,000" size={20} mono c={MINT} anchor="c" />
+  <Lab x={1380} y={900} t="one robot arm · 1.42 m reach" size={20} mono c={WHITE} />
+  <Robot src="hum.png" x={300} y={600} pxm={110} />
+  <Lab x={300} y={616} t="humanoids shipped in 2026: about 60,000" size={20} mono c={MINT} anchor="c" />
   <Caption t={SRC + ' · 5.08 M × 3 m = 15,240 km (spacing illustrative) · footage: automotive-parts line'} />
 </AbsoluteFill>;
 
 // ================= AC: arms over Manhattan =================
-const TH = (-41 * Math.PI) / 180;   // lay the island's axis (29 deg east of north) about 20 deg above the frame's horizontal
+const TH = (29 * Math.PI) / 180;    // island axis (29 deg east of north) -> +y, so the voxel grid follows Manhattan's street grid
 const ISL: [number, number][] = MANHATTAN.map(([x, y]) => [x * Math.cos(TH) - y * Math.sin(TH), x * Math.sin(TH) + y * Math.cos(TH)]);
 const inside = (x: number, y: number) => { let o = false; for (let i = 0, j = ISL.length - 1; i < ISL.length; j = i++) { const [xi, yi] = ISL[i], [xj, yj] = ISL[j];
   if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) o = !o; } return o; };
@@ -116,8 +115,8 @@ export const VOX = (() => {
   outC.sort((a, b) => a.d - b.d);
   return {inC, spill: outC.slice(0, TOTAL - inC.length)};
 })();
-const EC: V3 = [0, -11000, 25000], PC: Cam = lookAt(EC, [0, 300, 0], 1650, 900, 600);
-const LC = unit([-0.62, -0.35, 0.7]);
+const EC: V3 = [10340, -3762, 25000], PC: Cam = lookAt(EC, [0, 0, 0], 1500, 860, 640);   // camera yawed: the island lies ~20 deg off horizontal
+const LC = unit([0.2, -0.75, 0.62]);
 const cube = (c: CanvasRenderingContext2D, P: Cam, x: number, y: number, s: number, h: number, col: number[], edge: string) => {
   const a = s / 2; const pts = (z: number): V3[] => [[x - a, y - a, z], [x + a, y - a, z], [x + a, y + a, z], [x - a, y + a, z]];
   const faces: {p: V3[]; n: V3}[] = [
@@ -140,10 +139,10 @@ const drawAC = (c: CanvasRenderingContext2D) => {
   const Y = hex(YELLOW);
   for (const v of vox) cube(c, P, v.x, v.y, CELL * 0.74, 150, v.sp ? mix(Y, [255, 255, 255], 0.0) : Y, 'rgba(0,0,0,0.55)');
   // outline again on top, thin, so the island still reads under the voxels
-  pathPts(c, P, ISL.map(([x, y]) => [x, y, 152])); c.strokeStyle = 'rgba(240,106,42,0.55)'; c.lineWidth = 1.2; c.stroke();
+  pathPts(c, P, ISL.map(([x, y]) => [x, y, 152])); c.strokeStyle = 'rgba(240,106,42,0.95)'; c.lineWidth = 2.4; c.stroke();
   // the humanoids: 6 voxels, kept apart (a year's shipments), as in C4
   const M = hex(MINT);
-  for (let i = 0; i < 6; i++) cube(c, P, 6200 + i * 440, -6400, CELL * 0.74, 150, M, 'rgba(0,0,0,0.55)');
+  for (let i = 0; i < 6; i++) cube(c, P, 5200, -9000 - i * 440, CELL * 0.74, 150, M, 'rgba(0,0,0,0.55)');
 };
 export const ACCity: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
   <Paint draw={drawAC} />
