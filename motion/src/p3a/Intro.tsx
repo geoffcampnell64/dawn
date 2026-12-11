@@ -201,10 +201,10 @@ const drawCubes = (ctx: CanvasRenderingContext2D, t: number) => {
   const nM = mLand.filter((a) => t >= a + 0.2).length;
   const mo = rp(t, T_MACH - 0.05, T_MACH + 0.45);
   text(ctx, 'machines', 1290, 300, TY.key, MINT, mo, {w: 600});
-  text(ctx, nM >= NCM ? `about ${NCM} cubes` : `${nM} cubes`, 1290, 344, TY.body, MINT, mo * rp(t, MC_T0 + 0.1, MC_T0 + 0.4), {mono: true});
+  text(ctx, nM >= NCM ? `${CN.y2030.say} trillion hours a year` : `${nM} trillion hours`, 1290, 344, TY.body, MINT, mo * rp(t, MC_T0 + 0.1, MC_T0 + 0.4), {mono: true});
   const po = rp(t, T_PEOPLE - 0.2, T_EARTH + 0.1), co = rp(t, T_COMB, T_COMB + 0.5);
   text(ctx, 'all the people on Earth', 80, 610, TY.key, EMBER, po, {w: 600});
-  text(ctx, `combined: ${NCP} cubes`, 80, 660, TY.body, EMBER, co, {mono: true});
+  text(ctx, `combined: about ${NCP} trillion hours a year`, 80, 660, TY.body, EMBER, co, {mono: true});
   if (po > 0) {                                                                // leader from the label to the people's cubes
     const [a, b] = IP(PC[0].gx + 1, PC[0].gz + 1);
     ctx.strokeStyle = rgba(EMBER, 0.7 * po); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(200, 566); ctx.lineTo(a - 10, b + 8); ctx.stroke();
