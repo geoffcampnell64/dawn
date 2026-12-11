@@ -72,7 +72,7 @@ export const Testing: React.FC = () => {
     ctx.globalAlpha = 1;
     // the evaluators' probe: an ember hairline from the panel into the lab, onto the model
     if (ppl > 0) { ctx.strokeStyle = EMB.hot; ctx.globalAlpha = 0.7 * ppl; ctx.lineWidth = 1.4; ctx.setLineDash([3, 6]); ctx.lineDashOffset = -t * 30;
-      ctx.beginPath(); ctx.moveTo(PANEL.x, PANEL.y + 300); ctx.lineTo(MB.x + MB.s + 40, MB.y + MB.s / 2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+      ctx.beginPath(); ctx.moveTo(PANEL.x, PANEL.y + 80); ctx.lineTo(MB.x + MB.s / 2 + 30, MB.y - 66); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
   }, [t], true);
   const scanA = t > c.check && t < c.wat + 0.6, scanB = t > c.abil - 0.6 && t < c.jump + 0.25;
   const row = (y: number, q: string, on: number, flag: string, fl: number, running: boolean) => <>
