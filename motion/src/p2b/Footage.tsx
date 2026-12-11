@@ -1,7 +1,7 @@
 // P2B real pictures: footage (graded in one ffmpeg pass into public/p2b) and real photos given 2.5D parallax (depth maps
 // in public/p2b). Sources and licences: docs/sources_P2.md (P2B section) and assets/broll/CREDITS.txt.
 import React from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Parallax} from '../parallax/Parallax';
 import {F_MACHINE, FPS} from '../lib/theme';
 import {Caption, Clip, Label, MIST, WHITE, smooth, u01} from './kit';
@@ -74,31 +74,45 @@ export const Launch: React.FC = () => <Item k={4} label="nuclear launch decision
 
 // ---------- L57: the work that gave people leverage: three NEW clips (no Part One reuse, audit R4-R6 / N13) ----------
 // ordinary work (a road crew), work the economy needs every day (cashiers), then "as machines take over that work": an
-// automatic filling line with no hands on it. Cut on "the economy" and "machines" (cuts passed in span-relative seconds).
-const WORK: [string, string][] = [['work2_road.mp4', 'A road crew at work'], ['work2_checkout.mp4', 'Supermarket cashiers at the tills'], ['work2_bottling.mp4', 'An automatic filling line']];
+// automatic box sealer taping cartons on a roller line. Cut on "the economy" and "machines" (cuts passed in span-relative seconds).
+// Batch 4 fix: each clip now starts at its own cut (its own Sequence). Before, every clip played on the shot's clock, so the
+// cashiers ran out of footage mid-beat and froze, and the third clip (a filling line) showed only its last frame.
+const WORK: [string, string][] = [['work2_road.mp4', 'A road crew at work'], ['work2_checkout.mp4', 'Supermarket cashiers at the tills'], ['work3_machines.mp4', 'An automatic box sealer taping cartons']];
 export const Work: React.FC<{cuts: number[]}> = ({cuts}) => {
-  const f = useCurrentFrame(), s = f / FPS;
-  const k = s < cuts[0] ? 0 : s < cuts[1] ? 1 : 2, from = k === 0 ? 0 : cuts[k - 1];
+  const f = useCurrentFrame(), s = f / FPS, {durationInFrames} = useVideoConfig();
+  const k = s < cuts[0] ? 0 : s < cuts[1] ? 1 : 2, at = [0, ...cuts].map((x) => Math.round(x * FPS));
   return <AbsoluteFill style={{background: '#000'}}>
-    <OffthreadVideo key={k} src={staticFile(`p2b/${WORK[k][0]}`)} muted style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1 + 0.012 * (s - from)})`}} />
+    {WORK.map(([src], i) => <Sequence key={src} from={at[i]} durationInFrames={(i < 2 ? at[i + 1] : durationInFrames) - at[i]}>
+      <WorkClip src={`p2b/${src}`} /></Sequence>)}
     {shade}<Caption shade t={WORK[k][1]} />
   </AbsoluteFill>;
 };
+const WorkClip: React.FC<{src: string}> = ({src}) => {
+  const s = useCurrentFrame() / FPS;
+  return <OffthreadVideo src={staticFile(src)} muted style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1 + 0.012 * s})`}} />;
+};
 
-// ---------- L57: the resource curse ----------
-export const Pumpjack: React.FC = () => {
-  const f = useCurrentFrame(), s = f / FPS;
-  return <AbsoluteFill><Still src="pumpjack" push={0.07} drift={[0.04, 0.004]} />{shade}
-    <Label t="the intelligence curse" o={smooth(u01(s, 1.8, 2.3)) * (1 - smooth(u01(s, 3.1, 3.5)))} />
-    <Label t="after the resource curse" o={smooth(u01(s, 3.3, 3.8))} />
-    <Caption shade t="Oil pumpjack near Lyleton, Manitoba · 'Lyleton pumpjacks', Words in the Wind, Wikimedia Commons, CC BY-SA 4.0 (cropped) · 'The Intelligence Curse', L. Drago and R. Laine (2025)" o={fadeIn(f, 2)} /></AbsoluteFill>;
+// ---------- L57: the resource curse (batch 4: real oil infrastructure footage, two clips, cut on "after") ----------
+// "Some researchers call this the intelligence curse": refinery and derrick silhouettes against the sun, a flare burning;
+// "after the resource curse that leaves oil-rich countries with rich rulers and poor citizens": a desert oil field, gas flares.
+export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
+  const f = useCurrentFrame(), s = f / FPS, c = Math.round(cut * FPS), {durationInFrames} = useVideoConfig();
+  return <AbsoluteFill style={{background: '#000'}}>
+    <Sequence durationInFrames={c}><Clip src="p2b/oil_refinery.mp4" push={0.03} origin="35% 55%" /></Sequence>
+    <Sequence from={c} durationInFrames={durationInFrames - c}><Clip src="p2b/oil_field.mp4" push={0.025} /></Sequence>
+    {shade}
+    <Label t="the intelligence curse" o={smooth(u01(s, 0.25, 0.75)) * (1 - smooth(u01(s, cut - 0.35, cut)))} />
+    <Label t="after the resource curse" o={smooth(u01(s, cut + 0.1, cut + 0.5))} />
+    <Caption shade t={s < cut ? "An oil refinery · 'The Intelligence Curse', L. Drago and R. Laine (2025)" : 'An oil field in the desert, gas flares burning'} o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 
 // ---------- L59: a guaranteed job; Alaska ----------
+// batch 4: civic work on real footage, no 2.5D (the trail-crew still's parallax looked wrong): a preschool teacher at work
 export const Trail: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Still src="trail" push={0.06} drift={[0.03, 0.006]} />{shade}
-    <Caption shade t="A National Park Service trail crew, Santa Monica Mountains (public domain)" o={fadeIn(f, 2)} /></AbsoluteFill>;
+  return <AbsoluteFill><Clip src="p2b/civic_care.mp4" push={0.02} />{shade}
+    <Label t="a job for anyone who wants one" o={fadeIn(f, 8)} />
+    <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" o={fadeIn(f, 8)} /></AbsoluteFill>;
 };
 export const Juneau: React.FC = () => {
   const f = useCurrentFrame();

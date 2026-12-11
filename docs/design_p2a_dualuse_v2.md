@@ -1,7 +1,7 @@
 # P2A dual-use v2: two concepts per shot, critique, choice (review 7 batch 4, 11 Dec)
 
 Two art directors (AD1 and AD2) proposed one concept each per shot. Each pair was critiqued against Geoff's notes and the 3–9 s these shots get. The stronger concept was built, sometimes with one device taken from the other.
-Code: `motion/src/p2a/DualUseMaps.tsx` (C2Battle, SeaGiuk) and `DualUseHumans.tsx` (FeedsTailored, Handover). The four rows in `shots.tsx` now use `nw()`: the cut points are unchanged and each shot gets live Part time, so every cue is a `pcue()` word on the 11 Dec take. The old versions are still in `Reworks.tsx` but are no longer used.
+Code: `motion/src/p2a/DualUseMaps.tsx` (C2Battle, SeaGiuk) and `DualUseHumans.tsx` (FeedsTailored, Handover). The four rows in `shots.tsx` now use `nw()`: the cut points are unchanged and each shot gets live Part time, so every cue is a `pcue()` word on the 11 Dec take. `Reworks.tsx` (the old versions) has been deleted.
 Map grounds: `tools/data/p2a_dualuse_data.py`. Face mesh: `tools/data/p2a_face_mesh.py`. Stills: `review/stills/p2a_dualuse_v2/`. Scratch harness: `motion/scratch/p2a_dualuse/`.
 
 ## 1. P2-019c "Drone swarms could fight faster than people can follow." (189.40–192.64, 3.2 s)

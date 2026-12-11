@@ -53,10 +53,10 @@ export const SHOTS: Shot[] = [
   {id: 'P2-037 ruler', a: 181.853 + D49 + D55, b: 187.515 + D49 + D55, C: () => <Ruler stage="pact" at={181.853 + D49 + D55} />},
   {id: 'P2-038a pact domestic', a: 187.515 + D49 + D55, b: 191.365 + D49 + D55, C: () => <Pact stage="domestic" at={187.515 + D49 + D55} />},
   {id: 'P2-038b work', a: 191.365 + D49 + D55, b: 199.415 + D49 + D55, C: () => <Work cuts={[cue('L57', 'economy') - 0.08 - (191.365 + D49 + D55), cue('L57', 'machines') - 0.08 - (191.365 + D49 + D55)]} />},
-  {id: 'P2-039 pumpjacks', a: 199.415 + D49 + D55, b: 207.315 + D49 + D55, C: Pumpjack},
+  {id: 'P2-039 oil (curse)', a: 199.415 + D49 + D55, b: 207.315 + D49 + D55, C: () => <Pumpjack cut={cue('L57', 'after') - 0.12 - (199.415 + D49 + D55)} />},   // batch 4: refinery -> oil field, cut on "after"
   {id: 'P2-040 ruler 2030', a: 207.315 + D49 + D55, b: 216.215 + D49 + D55, C: () => <Ruler stage="laws" at={207.315 + D49 + D55} />},
   {id: 'P2-041 dividend', a: 216.215 + D49 + D55, b: 240.615 + D49 + D55, C: Dividend},
-  {id: 'P2-043 trail crew', a: 240.615 + D49 + D55, b: 245.865 + D49 + D55, C: Trail},
+  {id: 'P2-043 civic work', a: 240.615 + D49 + D55, b: 245.865 + D49 + D55, C: Trail},
   {id: 'P2-044 alaska', a: 245.865 + D49 + D55, b: 250.015 + D49 + D55, C: Juneau},
   {id: 'P2-045 pfd', a: 250.015 + D49 + D55, b: 261.915 + D49 + D55, C: Pfd},
   // 11 Dec (2) L61 re-take ("…follows one of the simulated runs where they do, and where the luck holds as well."): its two inner cuts

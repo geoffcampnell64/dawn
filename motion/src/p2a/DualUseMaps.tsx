@@ -33,7 +33,7 @@ const spline = (p: number[][]) => {
 const X = (lon: number) => (lon - c2.lon0) / (c2.lon1 - c2.lon0) * W, Y = (lat: number) => (c2.lat1 - lat) / (c2.lat1 - c2.lat0) * H;
 const TOWNS: [string, number, number][] = [['Amberg', 11.858, 49.445], ['Schwandorf', 12.110, 49.326], ['Nabburg', 12.180, 49.454], ['Burglengenfeld', 12.041, 49.205],
   ['Kallmünz', 11.961, 49.160], ['Hohenfels', 11.848, 49.204], ['Neunburg v. W.', 12.386, 49.347], ['Roding', 12.520, 49.195], ['Cham', 12.655, 49.226],
-  ['Regenstauf', 12.130, 49.124], ['Bodenwöhr', 12.300, 49.271], ['Sulzbach-R.', 11.746, 49.502]];
+  ['Regenstauf', 12.130, 49.124], ['Bodenwöhr', 12.300, 49.271]];
 const RIVERS: [string, number, number, number][] = [['Naab', 12.072, 49.268, -62], ['Vils', 11.905, 49.33, -58], ['Regen', 12.40, 49.163, 8]];
 // the front: friendly forward line (blue) with the enemy's (red) just east of it. A = 06:30, B = after the swarm strike
 const FRONT_A = [[12.44, 49.56], [12.37, 49.45], [12.33, 49.37], [12.30, 49.29], [12.27, 49.21], [12.22, 49.13], [12.19, 49.03]];
@@ -202,8 +202,8 @@ export const C2Battle: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     {/* ---- UI chrome (not pushed) ---- */}
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 52, background: 'rgba(8,10,12,0.9)', borderBottom: `1px solid ${RULE}`}}>
       <div style={{position: 'absolute', left: 48, top: 13, ...mono(20, WHITE)}}>COMMON OPERATING PICTURE <span style={{color: DIM}}>· EXERCISE · SECTOR NAAB</span></div>
-      <div style={{position: 'absolute', left: 880, top: 11, ...mono(24, WHITE)}}>{hms(clock)}</div>
-      <div style={{position: 'absolute', right: 48, top: 15, ...mono(16, DIM)}}>LAYERS  TERRAIN · TRACKS · SENSORS · FLOT</div>
+      <div style={{position: 'absolute', left: 676, top: 11, ...mono(24, WHITE)}}>{hms(clock)}</div>
+      <div style={{position: 'absolute', right: 40, top: 17, ...mono(14, '#C9C2B6')}}>Illustrative exercise: fictional forces, real terrain (Upper Palatinate, DE) · relief SRTM · roads Natural Earth · NATO APP-6</div>
     </div>
     <div style={{position: 'absolute', left: 40, top: 70, width: 430, height: 790, background: PANEL, border: `1px solid ${RULE}`, overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 18, top: 14, ...mono(17, DIM)}}>EVENT FEED</div>
@@ -219,7 +219,6 @@ export const C2Battle: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       {[...Array(7).keys()].map((i) => <div key={i} style={{position: 'absolute', left: 160 + i * 180, top: 10, ...mono(13, DIM)}}>06:{41 + i}</div>)}
       <div style={{position: 'absolute', left: 160 + ((clock - (6 * 3600 + 41 * 60)) / 60) * 180, top: 0, width: 2, height: 40, background: DRIFT}} />
     </div>
-    <Caption tr top={60} t="Illustrative exercise: fictional forces on real terrain (Upper Palatinate, Germany) · relief: SRTM · roads: Natural Earth · symbols: NATO APP-6" maxW={1100} />
   </AbsoluteFill>;
 };
 
@@ -329,11 +328,13 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       </svg>
     </AbsoluteFill>
     {/* legend of the network (top-left, as the parts come on) */}
+    <div style={{position: 'absolute', left: 84, top: 46, width: 700, height: 268, background: 'rgba(5,12,18,0.88)', border: '1px solid rgba(0,212,255,0.25)'}} />
     <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE)}}>a sensor network over the sea lanes</div>
     {[['seabed hydrophone arrays', T_NET + 0.1, 'box'], ['undersea cables listening as microphones', T_SEN, 'line'], ['fused by AI into tracks', T_FIND, 'held']].map(([l, a, kind], i) =>
       <div key={i} style={{position: 'absolute', left: 110, top: 112 + i * 36, ...mono(21, '#CFE7F2'), opacity: u01(t, a as number, (a as number) + 0.3)}}>
         <span style={{display: 'inline-block', width: 26, height: kind === 'line' ? 3 : 12, marginRight: 14, verticalAlign: 'middle', background: kind === 'held' ? 'transparent' : DRIFT, border: kind === 'held' ? `2px solid ${WHITE}` : 'none'}} />{l}</div>)}
-    <div style={{position: 'absolute', right: 64, top: 64, textAlign: 'right'}}>
+    <div style={{position: 'absolute', right: 48, top: 46, width: 250, height: 128, background: 'rgba(5,12,18,0.88)', border: '1px solid rgba(0,212,255,0.25)'}} />
+    <div style={{position: 'absolute', right: 64, top: 60, textAlign: 'right'}}>
       <div style={{...mono(18, '#9CC3DA')}}>SUBMARINES HELD</div>
       <div style={{...mono(64, nHeld === SUBS.length ? DRIFT : WHITE), lineHeight: 1.1}}>{nHeld} / {SUBS.length}</div>
     </div>
@@ -352,6 +353,6 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     </div>
     <div style={{position: 'absolute', left: 90, top: 770, padding: '12px 20px', background: 'rgba(5,12,18,0.82)', ...mono(30, WHITE), opacity: u01(t, T_WEAK - 0.1, T_WEAK + 0.3)}}>
       A hidden submarine guarantees a second strike. <span style={{color: EMB.hot, opacity: u01(t, T_DET - 0.15, T_DET + 0.25)}}>A found one does not.</span></div>
-    <Caption top={232} maxW={760} t="Illustrative · bathymetry: GEBCO/ETOPO via AWS Terrain Tiles · coast and sea names: Natural Earth · symbols: NATO APP-6 · 'transparent oceans': ANU National Security College (2020)" />
+    <Caption top={234} maxW={660} t="Illustrative · bathymetry: GEBCO/ETOPO via AWS Terrain Tiles · coast and sea names: Natural Earth · symbols: NATO APP-6 · 'transparent oceans': ANU National Security College (2020)" />
   </AbsoluteFill>;
 };

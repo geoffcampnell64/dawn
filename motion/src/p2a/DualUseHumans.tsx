@@ -117,11 +117,11 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
   const toGrid = smooth(u01(t, T_TAIL - 0.1, T_TAIL + 0.45));             // hero -> left column, 8 feeds open
   const toWall = smooth(u01(t, T_AI - 0.05, T_AI + 0.6));                 // feeds -> a wall of thousands; the plan appears
   const hero = {x: lerp(560, 110, toGrid), y: lerp(120, 150, toGrid), w: lerp(560, 360, toGrid), h: lerp(640, 420, toGrid)};
-  const GX = 520, GY = 132, CW = 322, CH = 344, GAP = 14;
+  const GX = 520, GY = 132, CW = 322, CH = 344, GAP = 12;
   const cards = VIEWERS.map((_, i) => { const c = i % 4, r = Math.floor(i / 4); return {x: GX + c * (CW + GAP), y: GY + r * (CH + GAP)}; });
   useLayoutEffect(() => {
     const r = rig.renderer; r.setScissorTest(false); r.setClearColor('#000000'); r.clear();
-    const heroO = 1 - toWall, VW = CW - 20, VH = 196;
+    const heroO = 1 - toWall, VW = CW - 20, VH = 178;
     if (heroO > 0.01) renderCast(rig, CASTS[0], t > T_P - 0.1 ? speak(t, 0) : 0, hero.x, hero.y + 40, hero.w, hero.h - 40, 1.0);
     if (toGrid > 0.01) cards.forEach((c, i) => renderCast(rig, CASTS[i + 1], speak(t, CASTS[i + 1].ph * 3), c.x + 10, c.y + 52, VW, VH, 1.0));
     // compose: the hero, the eight cards, then the wall of tiny copies of the eight castings
@@ -131,14 +131,14 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
       ctx.globalAlpha = on; ctx.drawImage(r.domElement, c.x + 10, c.y + 52, VW, VH, c.x + 10, c.y + 52, VW, VH); });
     ctx.globalAlpha = 1;
     if (toWall > 0) {
-      const src = cards.map((c) => [c.x + 10, c.y + 52, CW - 20, 196]);
+      const src = cards.map((c) => [c.x + 10, c.y + 52, CW - 20, 178]);
       const tw = 50, th = 36, cols = 26, rows = 11;
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
         const k = (i * 7 + j * 3) % 8, o = toWall * u01(t, T_AI + 0.1 + (i + j) * 0.02, T_AI + 0.4 + (i + j) * 0.02);
         if (o <= 0) continue;
         const x = GX + i * (tw + 2), y = GY + j * (th + 2);
         ctx.globalAlpha = o; const [sx, sy, sw, sh] = src[k];
-        ctx.drawImage(r.domElement, sx, sy + 30, sw, sh * 0.72, x, y, tw, th);
+        ctx.drawImage(r.domElement, sx, sy + 16, sw, sh * 0.8, x, y, tw, th);
       }
       ctx.globalAlpha = 1;
     }
@@ -171,12 +171,12 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
         <div style={{position: 'absolute', left: 48, top: 8, ...mono(14, WHITE)}}>{handle}</div>
         <div style={{position: 'absolute', left: 48, top: 26, ...mono(12, DIM)}}>Sponsored · 2 min</div>
         <div style={{position: 'absolute', right: 10, top: 12, ...mono(11, DRIFT), border: `1px solid ${DRIFT}`, padding: '1px 5px'}}>SYNTHETIC</div>
-        <div style={{position: 'absolute', left: 18, top: 196, width: CW - 36, ...mono(15, '#fff', {whiteSpace: 'normal', textAlign: 'center', textShadow: '0 1px 3px #000', lineHeight: 1.25})}}>{line}</div>
-        <div style={{position: 'absolute', left: 10, top: 254, width: CW - 20, height: 3, background: 'rgba(255,255,255,0.2)'}}><div style={{width: `${((t * 9 + i * 13) % 100)}%`, height: 3, background: WHITE}} /></div>
-        <div style={{position: 'absolute', left: 10, top: 266, ...mono(12, DIM)}}>♥ {(1200 + i * 731) % 9000} · ↗ {(300 + i * 211) % 2000}</div>
-        <div style={{position: 'absolute', left: 10, top: 292, width: CW - 20, ...mono(16, EMB.hot)}}>for {who}</div>
+        <div style={{position: 'absolute', left: 12, top: 236, width: CW - 24, height: 40, ...mono(15, '#fff', {whiteSpace: 'normal', lineHeight: 1.3})}}>{line}</div>
+        <div style={{position: 'absolute', left: 10, top: 230, width: CW - 20, height: 3, background: 'rgba(255,255,255,0.2)'}}><div style={{width: `${((t * 9 + i * 13) % 100)}%`, height: 3, background: WHITE}} /></div>
+        <div style={{position: 'absolute', left: 12, top: 284, ...mono(12, DIM)}}>♥ {(1200 + i * 731) % 9000} · ↗ {(300 + i * 211) % 2000}</div>
+        <div style={{position: 'absolute', left: 12, top: 308, width: CW - 24, ...mono(16, EMB.hot)}}>for {who}</div>
       </div>; })}
-    <div style={{position: 'absolute', left: 520, top: 836, ...mono(22, MIST), opacity: toGrid * (1 - toWall) * u01(t, T_EACH, T_EACH + 0.3)}}>eight viewers · eight different videos · one goal: keep them home on Thursday</div>
+    <div style={{position: 'absolute', left: 520, top: 840, ...mono(22, MIST), opacity: toGrid * (1 - toWall) * u01(t, T_EACH, T_EACH + 0.3)}}>eight viewers · eight different videos · one goal: keep them home on Thursday</div>
     {/* the plan (machine work) */}
     <div style={{position: 'absolute', left: 110, top: 150, width: 380, height: 430, border: `1px solid ${DRIFT}`, background: 'rgba(0,20,28,0.6)', opacity: planOn, boxSizing: 'border-box', padding: 16}}>
       <div style={{...mono(16, DRIFT), marginBottom: 14}}>AI PLANNER · CAMPAIGN “THURSDAY”</div>

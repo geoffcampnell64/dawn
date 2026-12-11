@@ -258,3 +258,10 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Battlefield relief (Upper Palatinate, Germany) and North Atlantic / Norwegian Sea bathymetry · SRTM and GEBCO/ETOPO via AWS Terrain Tiles (open data)
 - Roads, coastlines and sea names · Natural Earth (public domain)
 - Synthetic presenter face · MediaPipe canonical face model, Google (Apache License 2.0); an average face, not any real person
+
+## Part Two B, batch 4 (11 Dec, review 7 notes; footage credits off screen)
+- An automatic box sealer taping cartons (Part Two L57, "as machines take over that work"): Pixabay video 8686 by matlevesque | Pixabay Content License | https://pixabay.com/videos/id-8686/ (replaces Pixabay 81241)
+- An oil refinery and derrick at sunset (Part Two L57, "the intelligence curse"): Pixabay video 67364 by ChristianBodhi | Pixabay Content License | https://pixabay.com/videos/id-67364/
+- A desert oil field with gas flares (Part Two L57, "the resource curse"): Pixabay video 220153 by Engin_Akyurt | Pixabay Content License | https://pixabay.com/videos/id-220153/ (replaces the Lyleton pumpjack photo, Words in the Wind, CC BY-SA 4.0)
+- A preschool teacher at work with children (Part Two L59, "Anyone who wants a job is guaranteed one"): Pixabay video 185023 by u_1hbl77nf3n | Pixabay Content License | https://pixabay.com/videos/id-185023/ (replaces the NPS trail-crew photo)
+- The Pact map (Part Two L55): NASA Blue Marble (public domain), reprojected to a north-polar view
