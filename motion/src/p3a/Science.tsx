@@ -299,7 +299,7 @@ const PASS_A = new Set([1, 4, 8, 11, 14, 18, 21]), PASS_B = new Set([0, 2, 5, 7,
 const CAUGHT = 10, SCREEN0 = 22.8, SCREEN_DT = 0.11;                         // lane B: 34 candidates screened, 10 caught
 const isCaught = (k: number) => [2, 5, 9, 12, 15, 19, 22, 25, 28, 31].includes(k);
 const CAPS = ['#8A96A6', '#3E6FB0', '#7A4DFF', '#B9A238', '#2E9C78', '#B04A6A', '#C9CED6'];
-const REASON: Record<number, string> = {2: 'no effect', 9: 'toxic to the liver', 16: 'no effect'};
+const REASON_BY_ORD: Record<number, string> = {0: 'no effect', 2: 'toxic to the liver', 4: 'no effect'};   // by shelf order: top shelf, every other vial
 // v10 (Geoff 11 Dec: "no tipping over in unison"): today's failures stop ONE AT A TIME, evenly through the run (a seeded order); each
 // is stamped with a red X where it stops, then pulled off the line onto the Shelved shelves (upright), filling them in that order.
 const FAIL_A = Array.from({length: NV}, (_, i) => i).filter((i) => !PASS_A.has(i)).sort((p, q) => hash(p * 13 + 5) - hash(q * 13 + 5));
@@ -370,11 +370,9 @@ export const Trials: React.FC = () => {
       const cap = CAPS[(j * 5 + lane * 3) % CAPS.length], liquid = lane ? 'rgba(120,200,215,0.85)' : 'rgba(226,170,110,0.85)';
       els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y} cap={cap} liquid={liquid} o={o} tilt={tilt} grey={0.75 * fall} cross={fall}
         glow={ok && t > res && mv < 1 ? (lane ? INKS[5] : EMBER) : lane && !ok && wholeHi > 0.3 ? INKS[2] : undefined} />);
-      if (lane === 0 && REASON[j] && sh > 0) {
-        const ro = ramp(t, w71(17.6) + (j % 3) * 0.35, w71(18.2) + (j % 3) * 0.35) * (1 - ramp(t, w71(21.7), w71(22.3)));
-        const ri = Object.keys(REASON).indexOf(String(j)), ly = 652 + ri * 46;   // v10: reasons in a column right of the shelves, with leaders
-        els.push(<g key={`r${j}`} opacity={ro}><line x1={X + VW / 2 + 6} y1={Y - VH * 0.5} x2={1528} y2={ly - 6} stroke="#E08A6E" strokeWidth={1.2} opacity={0.7} />
-          <text x={1536} y={ly} fill="#E08A6E" fontFamily={F_MACHINE} fontSize={20}>{REASON[j]}</text></g>);
+      if (lane === 0 && !ok && REASON_BY_ORD[ord] && sh > 0) {                // v10: reasons over three top-shelf vials (no leaders)
+        const ro = ramp(t, w71(17.6) + (ord % 3) * 0.35, w71(18.2) + (ord % 3) * 0.35) * (1 - ramp(t, w71(21.7), w71(22.3)));
+        els.push(<text key={`r${j}`} x={X} y={Y - VH - 12} fill="#E08A6E" fontFamily={F_MACHINE} fontSize={20} textAnchor="middle" opacity={ro}>{REASON_BY_ORD[ord]}</text>);
       }
       if (t > runA && mv <= 0) {                                             // the progress bar under the vial (months of dosing)
         const bc = lane ? INKS[5] : EMBER;
