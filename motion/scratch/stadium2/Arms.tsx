@@ -115,7 +115,7 @@ export const VOX = (() => {
   outC.sort((a, b) => a.d - b.d);
   return {inC, spill: outC.slice(0, TOTAL - inC.length)};
 })();
-const EC: V3 = [10340, -3762, 25000], PC: Cam = lookAt(EC, [0, 0, 0], 1500, 860, 640);   // camera yawed: the island lies ~20 deg off horizontal
+const EC: V3 = [10340, -3762, 25000], PC: Cam = lookAt(EC, [0, 0, 0], 1350, 760, 680);   // camera yawed: the island lies ~20 deg off horizontal
 const LC = unit([0.2, -0.75, 0.62]);
 const cube = (c: CanvasRenderingContext2D, P: Cam, x: number, y: number, s: number, h: number, col: number[], edge: string) => {
   const a = s / 2; const pts = (z: number): V3[] => [[x - a, y - a, z], [x + a, y - a, z], [x + a, y + a, z], [x - a, y + a, z]];
@@ -142,7 +142,7 @@ const drawAC = (c: CanvasRenderingContext2D) => {
   pathPts(c, P, ISL.map(([x, y]) => [x, y, 152])); c.strokeStyle = 'rgba(240,106,42,0.95)'; c.lineWidth = 2.4; c.stroke();
   // the humanoids: 6 voxels, kept apart (a year's shipments), as in C4
   const M = hex(MINT);
-  for (let i = 0; i < 6; i++) cube(c, P, 5200, -9000 - i * 440, CELL * 0.74, 150, M, 'rgba(0,0,0,0.55)');
+  for (let i = 0; i < 6; i++) cube(c, P, 6000, 7000 + i * 440, CELL * 0.74, 150, M, 'rgba(0,0,0,0.55)');
 };
 export const ACCity: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
   <Paint draw={drawAC} />
@@ -154,8 +154,9 @@ export const ACCity: React.FC = () => <AbsoluteFill style={{background: '#000'}}
   <Lab x={1420} y={318} t={`${TOTAL} voxels · about 81 km²`} size={22} mono c={YELLOW} />
   <Lab x={1420} y={352} t="more than all of Manhattan" size={22} mono c={WHITE} />
   <Lab x={1420} y={404} t="Manhattan · about 59 km²" size={24} c={EMBER} />
-  <Robot src="hum.png" x={1720} y={830} pxm={120} />
-  <Lab x={1720} y={846} t="one humanoid · 1.73 m" size={20} mono c={WHITE} anchor="c" />
-  <Lab x={1600} y={900} t="humanoids, 2026: about 60,000 · 6 voxels" size={22} mono c={MINT} anchor="r" />
+  <Robot src="hum.png" x={1700} y={700} pxm={120} />
+  <Lab x={1700} y={716} t="one humanoid · 1.73 m" size={20} mono c={WHITE} anchor="c" />
+  <Lab x={1340} y={846} t="humanoids shipped in 2026" size={22} mono c={MINT} />
+  <Lab x={1340} y={876} t="about 60,000 · 6 voxels" size={22} mono c={MINT} />
   <Caption t={SRC + ` · 5.08 M arms × 16 m² = 81 km² · Manhattan outline simplified, scaled to the borough's 59 km² land area · ${VOX.inC.length} voxels inside, ${TOTAL - VOX.inC.length} spill over`} />
 </AbsoluteFill>;

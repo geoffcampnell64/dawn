@@ -9,12 +9,15 @@ import {AT, END, Runs, Variant} from './Runs';
 
 export const T0 = 3.3;
 const fr = (s: number) => Math.round(s * FPS);
+// drawn at 1920x1080 and shown at 2/3 (the composition is 1280x720, so the render needs no fractional --scale)
 const Test: React.FC<{v: Variant}> = ({v}) => <AbsoluteFill style={{background: '#000'}}>
-  <Sequence from={fr(AT - T0)}><Runs v={v} /></Sequence>
-  <Sequence from={-fr(T0)} durationInFrames={fr(CARD_END)}><Card /></Sequence>
+  <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: 'scale(0.6666667)', transformOrigin: '0 0'}}>
+    <Sequence from={fr(AT - T0)}><Runs v={v} /></Sequence>
+    <Sequence from={-fr(T0)} durationInFrames={fr(CARD_END)}><Card /></Sequence>
+  </div>
 </AbsoluteFill>;
 const T1 = () => <Test v="pile" />, T2 = () => <Test v="cliff" />;
 export const TestRoot: React.FC = () => <>
-  <Composition id="P7v2T1" component={T1} durationInFrames={fr(END - T0)} fps={FPS} width={W} height={H} />
-  <Composition id="P7v2T2" component={T2} durationInFrames={fr(END - T0)} fps={FPS} width={W} height={H} />
+  <Composition id="P7v2T1" component={T1} durationInFrames={fr(END - T0)} fps={FPS} width={1280} height={720} />
+  <Composition id="P7v2T2" component={T2} durationInFrames={fr(END - T0)} fps={FPS} width={1280} height={720} />
 </>;

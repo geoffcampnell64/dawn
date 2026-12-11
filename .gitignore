@@ -56,3 +56,9 @@ motion/public/open/*.mp4
 /assets/broll/incoming_geoff_*/*.mp4
 /assets/broll/incoming_geoff_*/*.mkv
 /assets/broll/incoming_geoff_*/*.webm
+
+# search_11dec footage search (third-party downloads)
+/assets/broll/search_11dec/**/*.jpg
+/assets/broll/search_11dec/**/*.jpeg
+/assets/broll/search_11dec/**/*.png
+/review/r5/media/
