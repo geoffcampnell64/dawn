@@ -1,13 +1,14 @@
 #!/bin/bash
 # Part One Section C (L29-L35) v08 = v07 (9f0) + Geoff's robot pick (11 Dec, review/watch/robots_A1|A2.mp4; docs/stadium_demos_v2.md):
-# C4 is now A2 + H2: src/sectionC/ArmLine.tsx ArmLine from "more" (the real 141581 automotive-parts line shrinks to a window while
+# C4 is now A2 + H2: src/sectionC/ArmLine.tsx ArmLine from "more" (a real car body shop shrinks to a window while
 #     the line of KUKA KR 10 R1420 arms runs to the horizon, one every 3 m, "about 15,000 km") and HumanoidsH2 from "Humanoids" (the
 #     60,000-seat voxel stadium, seats fill mint) up to the C5 Unitree cut on "They". RobotsToday.tsx is no longer used.
 # Geoff's note on A2: "I want all the robots to be moving ... independently": every arm now works on its own seeded task stream
 #     (src/sectionC/armRig.ts: pick-and-place, machine tending, inspection, process passes, short idle waits; own speed, dwells,
 #     cycle length, start point; minimum-jerk joint moves, straight approach/retract by IK). Nearest 40 arms = real KUKA meshes in
 #     three.js (public/sectionC/kr10/kr10_lod.bin from tools/gen/c4_models/kr10_lod.py), further arms = the same kinematics as sticks.
-#     Footage window: public/sectionC/c04_line.mp4 (Pixabay 141581 from 12 s; same source clip as C3a, see film audit R9).
+#     Footage window: public/sectionC/c04_line.mp4 = two car body-shop shots from the WEF documentary on Commons (CC BY 3.0, credited in
+#     the description), built by tools/edit/c04_line_media.py (replaces A2's Pixabay 141581, which is C3a's clip: no clip used twice).
 # Everything else as 9f0 (v07): picture muted in resumable chunks from src/p1/entry.tsx with a slim hardlinked public (sectionC only,
 # which now also holds c04_line.mp4 and kr10/), --gl=swangle (Actuator and ArmLine are three.js), then L29-L35 muxed.
 # Output: renders/P1/SECTION-C_v08.mp4. Bundle, slim public and chunks deleted at the end.
@@ -26,6 +27,7 @@ print(L['L29'], round((took + 1.5 - L['L29']) * 24))
 PY
 )
 echo "C start $C0 s, $NF frames"
+[ -s motion/public/sectionC/c04_line.mp4 ] || { bash $ROOT/render_queue/cpu_gate.sh; python3 -I tools/edit/c04_line_media.py $ROOT; }
 [ -s motion/public/sectionC/c05_unitree.mp4 ] || { bash $ROOT/render_queue/cpu_gate.sh; python3 -I tools/edit/supplied_11dec_media.py $ROOT c05_unitree; }
 # the coin clip (edit only, from COIN-TURN_v01; timed from lines.json)
 bash $ROOT/render_queue/cpu_gate.sh

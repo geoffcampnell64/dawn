@@ -216,6 +216,7 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Maps and data on screen (kept as data sources): NASA Blue Marble and Black Marble; Natural Earth (via world-atlas); WRI Global Power Plant Database v1.3 (CC BY 4.0); Global Solar Atlas 2.0, World Bank / ESMAP / Solargis (CC BY 4.0); IEA; Ember
 
 ## Part Six v06 (Review 5, 11 Dec): credits moved off screen (G2) and new pictures
+- Car body-shop robots (Part One, L29 "robot arms on production lines"): from "The Fourth Industrial Revolution" (documentary, World Economic Forum, 2016), CC BY 3.0, via Wikimedia Commons (File:Documentary - The Fourth Industrial Revolution.webm) · https://commons.wikimedia.org/wiki/File:Documentary_-_The_Fourth_Industrial_Revolution.webm
 - Mount Pinatubo eruption column, 12 June 1991: photo by Dave Harlow, U.S. Geological Survey (public domain), via Wikimedia Commons (File:Pinatubo91eruption_plume.jpg) · P6-014
 - Stratospheric aerosol after Pinatubo: NASA SAGE II 1020 nm optical depth, NASA Earth Observatory image 1510 (public domain), redrawn on the film's map · P6-015
 - Pinatubo's aerosol layers over Earth's limb, Space Shuttle STS-047, Sept 1992 (NASA, public domain) · P6-016

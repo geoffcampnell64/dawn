@@ -1,8 +1,9 @@
 // C4 (L29 "more than 5 million industrial robots are at work, nearly all of them robot arms on production lines. Humanoids are the
 // newest arrivals, with about 60,000 shipped in 2026, almost all by Chinese companies."), v08: Geoff's picks from the stadium demos
 // (docs/stadium_demos_v2.md; full cuts review/watch/robots_A1|A2.mp4): arms = A2 "the endless line", humanoids = H2.
-// (1) ArmLine, from "more": the real automotive-parts line (Pixabay 141581 from 12 s, public/sectionC/c04_line.mp4) shrinks to a
-//     window while the line continues in code: one straight line of KUKA KR 10 R1420 arms, one every 3 m, each under its own hard
+// (1) ArmLine, from "more": a real car body shop (public/sectionC/c04_line.mp4, tools/edit/c04_line_media.py: two shots from the WEF
+//     documentary "The Fourth Industrial Revolution", Commons, CC BY 3.0, credited in the description; v08b replaced A2's Pixabay
+//     141581, the same clip as C3a) shrinks to a window while the line continues in code: one straight line of KUKA KR 10 R1420 arms, one every 3 m, each under its own hard
 //     lamp pool, to the horizon (5.08 M x 3 m = 15,240 km, "longer than the Earth is wide").
 //     v08 (Geoff, 11 Dec: "I want all the robots to be moving ... independently, rather than all in some synchronized movement or
 //     in some slightly offset pattern"): the arms were stills (three sprites repeated) with a turntable in front. Now every arm
@@ -186,9 +187,9 @@ export const ArmLine: React.FC<{t0: number}> = ({t0}) => {
     <div style={{position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, overflow: 'hidden', border: p > 0.02 ? `1px solid rgba(175,183,194,${0.6 * p})` : 'none'}}>
       <OffthreadVideo src={staticFile('sectionC/c04_line.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.08) saturate(0.82) brightness(0.8)'}} />
     </div>
-    <L x={1190} y={492} t="a real line · automotive parts" a={fadeIn(T, c5 + 1.2)} size={20} mono c={STEEL_L} />
+    <L x={1190} y={492} t="a real line · car body welding" a={fadeIn(T, c5 + 1.2)} size={20} mono c={STEEL_L} />
     <L x={1190} y={522} t="on production lines" a={fadeIn(T, cLines)} size={20} mono c={YELLOW} />
-    <Cap t={'IFR World Robotics 2026: 5.08 million industrial robots in operation (end 2025) · 5.08 M × 3 m = 15,240 km (spacing and stations illustrative) · KUKA KR 10 R1420 (recoloured) · footage: automotive-parts line'} a={fadeIn(T, c5 + 1.2, 0.5)} />
+    <Cap t={'IFR World Robotics 2026: 5.08 million industrial robots in operation (end 2025) · 5.08 M × 3 m = 15,240 km (spacing and stations illustrative) · KUKA KR 10 R1420 (recoloured) · footage: car body shop'} a={fadeIn(T, c5 + 1.2, 0.5)} />
   </AbsoluteFill>;
 };
 

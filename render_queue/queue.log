@@ -211,3 +211,7 @@
 18:18:48 FAIL  9e0_OPENING_v12
 18:18:48 start 9e1_SECTION-A_v10
 18:23:36 note: 9f0 held (superseded by 9f1_SECTION-C_v08)
+18:24:28 done  9e1_SECTION-A_v10
+18:24:28 start 9e0_OPENING_v12
+18:27:36 done  9e0_OPENING_v12
+18:27:36 start 9e2_SECTION-B_v12
