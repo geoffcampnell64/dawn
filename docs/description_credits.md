@@ -153,4 +153,10 @@ Footage and photos from Pixabay (Pixabay Content License), including:
 - Pixabay, zephylwer0
 - Pixabay; the same build as Part One's foundation pour
 
+Supplied footage (Geoff, 11 Dec; fair use per Geoff):
+
+- Mosquito factory: pupae with an adult emerging (F09a), Part Three L75 · supplied footage, source TBC
+- Mosquito factory: cage of mosquitoes (F09b), Part Three L75 · supplied footage, source TBC
+- Mosquito release tube in a street (F09c), Part Three L75 · supplied footage, source TBC
+
 CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here with author, title and licence; see assets/broll/CREDITS.txt for the full list.

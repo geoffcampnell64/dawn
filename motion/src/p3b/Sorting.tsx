@@ -1,13 +1,15 @@
 // L75 "Projects like Debug ... raise mosquitoes by the million, sort out the males with machine vision and release males that
 // produce no offspring, so the population shrinks with every generation."
-// Real footage: Aedes aegypti pupae hanging from the water surface (CDC, public domain). Every phrase changes the picture:
-//   "raise mosquitoes by the million"  -> a count of males raised and released runs to Debug's real Fresno 2018 total (14.4 million)
+// Footage: Geoff's supplied mosquito-factory clips (F09a/b/c, 11 Dec, source TBC) + Aedes aegypti pupae (CDC, public domain) under the
+// machine-vision overlay. Every phrase changes the picture:
+//   "raise mosquitoes by the million"  -> pupae + an adult emerging (F09a), a cage of millions (F09b); a count of males raised and released runs to Debug's real Fresno 2018 total (14.4 million)
 //   "sort out the males with machine vision" -> machine vision (minds' inks) snaps onto each pupa, labels male/female (illustrative)
-//   "release males that produce no offspring" -> females drop out, males tagged release; "their eggs never hatch"
+//   "release males that produce no offspring" -> (sorted: females drop out, males tagged release) a release tube in a street (F09c);
+//     "their eggs never hatch"
 //   "so the population shrinks with every generation" -> the footage steps back under a generation counter and a falling population
 //   curve (dashed = illustrative) that ends on the MEASURED Fresno result, -95.5% biting females (Crawford et al. 2020), held.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {Clip, Lab, MIST, PAPER, Source, fade, smooth, snap, u01} from './kit';
@@ -33,15 +35,20 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
   const end = fade(s, 21.7, 22.0);
   const px = (x: number) => CH.x + (x / GENS) * CH.w, py = (v: number) => CH.y + CH.h - (v / 100) * CH.h;
   const curve = Array.from({length: 61}, (_, i) => (i / 60) * GENS).filter((x) => x <= g).map((x, i) => `${i ? 'L' : 'M'}${px(x).toFixed(1)},${py(pop(x)).toFixed(1)}`).join(' ');
+  const sf = (x: number) => Math.round((x - at) * FPS);                   // shot-local frame of a time
   const scan = (s - 15.7) / 0.9;                                          // a scan line crosses the frame on "sort out"
   return <AbsoluteFill>
     <Clip src="p3b/pupae.mp4" from={0} push={0.035} origin="50% 40%" />
+    {/* Geoff's supplied factory footage (source TBC) on "raise mosquitoes by the million": pupae with an adult emerging, then a cage of
+        millions; the CDC pupae clip keeps running underneath so the machine-vision boxes stay on their pupae */}
+    <Sequence from={0} durationInFrames={sf(13.75)} layout="none"><Clip src="p3b/f09a.mp4" from={3.88} rate={0.92} push={0.03} /></Sequence>
+    <Sequence from={sf(13.75)} durationInFrames={sf(15.7) - sf(13.75)} layout="none"><Clip src="p3b/f09b.mp4" from={0} push={0.04} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.55) 100%)'}} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       {scan > 0 && scan < 1 && <line x1={scan * 1920} x2={scan * 1920} y1={180} y2={720} stroke={INKS[1]} strokeWidth={2} opacity={0.8} />}
       {P.map((p, i) => {
-        const on = snap((s - 15.8 - ((p.x + p.w / 2) / 1920) * 0.9) / 0.15), lab = fade(s, 16.8 + i * 0.08, 16.95 + i * 0.08);
-        const out = p.m ? 0 : fade(s, 17.9, 18.4), keep = p.m ? fade(s, 18.1, 18.3) : 0;
+        const on = snap((s - 15.8 - ((p.x + p.w / 2) / 1920) * 0.9) / 0.15), lab = fade(s, 16.45 + i * 0.06, 16.6 + i * 0.06);
+        const out = p.m ? 0 : fade(s, 17.25, 17.6), keep = p.m ? fade(s, 17.35, 17.55) : 0;   // sorted before the cut to the release
         const ink = p.m ? INKS[1] : INKS[2], jx = Math.sin(s * 1.3 + i) * 3, jy = Math.cos(s * 1.1 + i * 2) * 3;   // the boxes track the drifting pupae
         if (on <= 0) return null;
         const x = p.x + jx + (1 - on) * p.w * 0.08, y = p.y + jy + (1 - on) * p.h * 0.08, w = p.w * (1 - (1 - on) * 0.16), h = p.h * (1 - (1 - on) * 0.16), c = 40;
@@ -53,6 +60,8 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
         </g>;
       })}
     </svg>
+    {/* "release males": a release tube opened in a street (supplied footage, slowed slightly) */}
+    <Sequence from={sf(17.85)} durationInFrames={sf(19.75) - sf(17.85)} layout="none"><Clip src="p3b/f09c.mp4" from={0} rate={0.8} push={0.03} /></Sequence>
     {/* "raise mosquitoes by the million" */}
     <div style={{position: 'absolute', right: 90, top: 56, padding: '12px 20px', background: 'rgba(0,0,0,0.62)', textAlign: 'right', fontFamily: F_MACHINE, color: PAPER, opacity: fade(s, 12.4, 12.8) * (1 - back)}}>
       <div style={{fontSize: 20, color: '#D8D2CA'}}>male mosquitoes raised and released</div>
@@ -89,7 +98,9 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 72, color: HEAT}}>−95.5%</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 21, color: PAPER, whiteSpace: 'nowrap'}}>measured · Fresno 2018 season</div>
     </div>
-    <Source t={back < 0.5 ? 'Aedes aegypti pupae · CDC, public domain · machine-vision overlay illustrative · Debug: Crawford et al., Nature Biotechnology 2020'
+    <Source t={s < 15.7 ? 'Mosquito rearing · supplied footage, source TBC · Debug: Crawford et al., Nature Biotechnology 2020'
+      : s >= 17.85 && s < 19.75 ? 'A release of male mosquitoes · supplied footage, source TBC'
+      : back < 0.5 ? 'Aedes aegypti pupae · CDC, public domain · machine-vision overlay illustrative · Debug: Crawford et al., Nature Biotechnology 2020'
       : 'Curve shape illustrative (dashed); endpoint measured: −95.5% biting females, Fresno 2018 · Crawford et al., Nature Biotechnology 2020'} />
   </AbsoluteFill>;
 };

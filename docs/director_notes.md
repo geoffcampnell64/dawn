@@ -102,3 +102,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - 11 Dec batch 2: F09a–c mosquito factory (real), F02 + F02b enhanced-rock-weathering footage (quarry, crushed rock, dust; real), F13 NIF target bay (real). Routed to P3B, P6, P4 agents. Sources/licences TBC with Geoff.
 - 11 Dec: supplied clips are fair use (Geoff). Clip trimming rule: only cut stray partial shots at the edges; multi-shot sequences are intentional; think about what each clip is trying to show. F12 plasma is real (not an animation).
 - 11 Dec stadium: Geoff likes the miniature for the humanoids but it must be restyled into the film's family; robot arms need their own, bigger scale idea. Demos v2 in progress.
+- 11 Dec: P7 opening options A/B/C all rejected (not intuitive). Redesign v2: reuse the film's learned run-thread language (Part One/Two): bad runs snap in a burst in the takeoff band, the rest fray slowly over years.
