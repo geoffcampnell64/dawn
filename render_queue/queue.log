@@ -215,3 +215,5 @@
 18:24:28 start 9e0_OPENING_v12
 18:27:36 done  9e0_OPENING_v12
 18:27:36 start 9e2_SECTION-B_v12
+18:40:39 note: hourly check: container restart; requeued 9e2
+18:40:39 start 9e2_SECTION-B_v12
