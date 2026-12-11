@@ -24,10 +24,10 @@ CLIPS = {
     'p5/sup_hull': ('F17_container_ship_construction.mp4', True, 112.50, 4.66, 'setpts=PTS*25/24,fps=24'),
     # FC18 L117 "tanks like the ones that brew beer are producing real dairy proteins…" (8.8 s shot): the 3.0 s tank-hall shot,
     # cropped clear of the hose print, the wall notice, the "B1" marking and the worker (no slow-motion person), then slowed
-    # 2.95x with motion-compensated interpolation (camera drift only, so the slow-down does not show). The control-panel half of
+    # 3.1x with motion-compensated interpolation (camera drift only, so the slow-down does not show). The control-panel half of
     # F18_kombucha_full.mp4 is not used: its plaque, HMI bezel and screen carry maker names and "kombucha brewing system".
     'p5/sup_tanks': ('F18_kombucha_tanks.mp4', False, 0.0, 3.0,
-                     'crop=2208:1242:768:440,scale=1920:1080:flags=lanczos,setpts=PTS*2.95,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'),
+                     'crop=2208:1242:768:440,scale=1920:1080:flags=lanczos,setpts=PTS*3.1,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'),
 }
 for n, (src, av1, t0, dur, pre) in CLIPS.items():
     o = PUB / f'{n}.mp4'

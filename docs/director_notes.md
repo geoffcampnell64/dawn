@@ -104,3 +104,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - 11 Dec stadium: Geoff likes the miniature for the humanoids but it must be restyled into the film's family; robot arms need their own, bigger scale idea. Demos v2 in progress.
 - 11 Dec: P7 opening options A/B/C all rejected (not intuitive). Redesign v2: reuse the film's learned run-thread language (Part One/Two): bad runs snap in a burst in the takeoff band, the rest fray slowly over years.
 - credits.ts also hides 'supplied footage' captions on screen (11 Dec).
+- 11 Dec SAI: Geoff supplied Duffey et al. 2025 (Earth's Future, CC BY): existing large jets at ~13 km near 60°N/S can do SAI (35% efficiency of 20 km subtropical, 3× material, lower barrier → more actors, earlier, unilateral risk) + real 787 contrail footage (middle best). Use the real contrail footage for L129 instead of a generated lofter.

@@ -14,3 +14,4 @@ Rule: only stray partial shots (<~0.6 s) at the very start/end were trimmed; mul
 - F17_container_ship_construction.mp4 (154 s, multi-shot compilation; pick shots between cuts)
 - F18_kombucha_tanks.mp4 (3.0 s): tank hall; F18_kombucha_full.mp4 (6.2 s): worker at a control panel + tank hall
 - F21_lcrt_deployment.mkv (NASA/JPL LCRT concept animation, 66 s) → P7 far-side telescope beat (L143), labelled concept + NASA/JPL credit.
+- F22_787_contrails_raw.webm (air-to-air 787 contrails, golden hour, 79.8 s 4K; middle best) → P6 L129 aerosol shot.
