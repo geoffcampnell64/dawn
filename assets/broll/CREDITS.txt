@@ -198,3 +198,4 @@ P2/p2b_work/P2B_work4_81241.mp4 | Pixabay video 81241 by PrakashChavda | Pixabay
 P5-009v2_121409.mp4 | Pixabay video 121409 by D-GM | Pixabay Content License | https://pixabay.com/videos/id-121409/ | 3840x2160 60s
 P7-007v2_42089.mp4 | Pixabay video 42089 by MingMedia | Pixabay Content License | https://pixabay.com/videos/id-42089/ | 1920x1080 24s
 P7-026v2_116937.mp4 | Pixabay video 116937 by tomalauphi | Pixabay Content License | https://pixabay.com/videos/id-116937/ | 3840x2160 19s
+P7/P7-005a_pixabay_2147446_process_skid.jpg | Pixabay photo 2147446 by Bru-nO (stainless process skid: pipework, flowmeters, pumps) | Pixabay Content License | https://pixabay.com/photos/industry-metal-stainless-steel-2147446/ | 1280x960 (largest API size)
