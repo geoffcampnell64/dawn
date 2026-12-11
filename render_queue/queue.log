@@ -153,3 +153,10 @@
 00:04 note: 90e_P1_hall_v3 rendered OK; only its duration parse failed (trailing comma)
 00:08:52 done  98a_P3A_v05
 00:08:52 start 98b_P4_v04
+00:21:28 done  98b_P4_v04
+00:21:28 start 991_SECTION-C_v06
+00:26:36 done  991_SECTION-C_v06
+00:26:36 start 992_SECTION-A_v08
+00:30:42 FAIL  992_SECTION-A_v08
+00:30:42 start 993_SECTION-B_v10
+02:21:45 start 993_SECTION-B_v10
