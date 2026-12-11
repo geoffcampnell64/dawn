@@ -5,7 +5,10 @@
 #     P7-016a DSCOVR far side 134.85-136.55 "On the far side of the Moon," -> P7-016b LCRT wires fan out across the crater
 #     136.55-138.80 "shielded from Earth's radio noise," -> P7-016c the finished wire-mesh dish spanning the crater 138.80-143.25
 #     "a telescope is set to listen ...". Tagged "CONCEPT" on screen; credit "Concept animation: NASA/JPL-Caltech". Replaces lusee.jpg.
-# (2) whatever else is in src/p7 at run time (the job bundles the current tree).
+# (2) L147 re-recorded ("a child born in 2026"; 31.87 s, was 30.28): the close (P7-025 newborn, P7-026 flame, P7-027 chamber,
+#     the reversed burst, the coin + title) now cuts on L147 cues in src/p7/shots.tsx; newborn clip 8% slower to fill its shot.
+#     Frame count = 5517 (computed below from vo/P7/lines.json; was 5479).
+# (3) also carries T1 / the 2.5 s pause before L135 and the languages map (v03, never rendered) and whatever else is in src/p7.
 # Picture rendered muted in resumable chunks from the Part-only entry, bundled with a slim hardlinked public (p7 earth plates burst
 # + p5/units.jpg), --gl=swangle; then the VO lines muxed in at their vo/P7/lines.json starts. Output: renders/P7/P7_v04.mp4.
 # Bundle/chunks deleted at the end.

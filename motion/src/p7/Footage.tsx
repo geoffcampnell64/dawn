@@ -196,7 +196,7 @@ export const ExoLimb: React.FC<{at: number}> = ({at}) => {
 export const Baby: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const longer = cue('L147', 'longer');
-  return <AbsoluteFill><Clip src="p7/baby.mp4" push={0.03} origin="40% 45%" /><Shade />
+  return <AbsoluteFill><Clip src="p7/baby.mp4" push={0.03} origin="40% 45%" rate={0.92} />{/* 6.21 s clip, 6.66 s shot since the L147 re-record: 8% slower */}<Shade />
     <Label t="a far longer life than their parents" size={34} o={fade(t, longer - 0.4, longer + 0.2)} />
     <Caption t="A newborn asleep (Pixabay 170134, fernando_Batista35)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
