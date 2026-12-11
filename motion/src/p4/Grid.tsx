@@ -58,17 +58,13 @@ export const Forecast: React.FC = () => {
     for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const c = cloud(i * CS, j * CS), a = Math.max(0, Math.min(0.34, (c - 0.5) * 1.3)), k = (j * cw + i) * 4;
       im.data[k] = 150; im.data[k + 1] = 158; im.data[k + 2] = 170; im.data[k + 3] = Math.round(a * 255); }
     oc.putImageData(im, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(off, 0, 0, cw * CS, ch * CS);
-    // the AI's forecast of where the cloud will be: a dashed ink contour (marching edges on the coarse grid)
+    // the AI's forecast of where the cloud will be in an hour: a soft machine-ink tint (no contour lines)
     const fo = fade(s, 110.07, 110.75);
     if (fo > 0) {
-      ctx.strokeStyle = INKS[1]; ctx.globalAlpha = 0.85 * fo; ctx.lineWidth = 1.8; ctx.beginPath();
-      const G = 24, th = 0.6;
-      for (let gy = 150; gy < 1030; gy += G) for (let gx = 90; gx < 1830; gx += G) {
-        const a = cloud(gx, gy, 1) > th, b = cloud(gx + G, gy, 1) > th, c = cloud(gx, gy + G, 1) > th;
-        if (a !== b) { ctx.moveTo(gx + G, gy); ctx.lineTo(gx + G, gy + G); }
-        if (a !== c) { ctx.moveTo(gx, gy + G); ctx.lineTo(gx + G, gy + G); }
-      }
-      ctx.stroke(); ctx.globalAlpha = 1;
+      const im2 = oc.createImageData(cw, ch);
+      for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const c = cloud(i * CS, j * CS, 1), a = Math.max(0, Math.min(0.3, (c - 0.56) * 2.2)), k = (j * cw + i) * 4;
+        im2.data[k] = 120; im2.data[k + 1] = 220; im2.data[k + 2] = 255; im2.data[k + 3] = Math.round(a * 255); }
+      oc.putImageData(im2, 0, 0); ctx.globalAlpha = fo; ctx.drawImage(off, 0, 0, cw * CS, ch * CS); ctx.globalAlpha = 1;
     }
     // dots: loads (ember, sized by night lights, flickering each second) and solar supply (cool, lit by the sun, dimmed by cloud)
     const sec = Math.floor(s);
@@ -111,7 +107,7 @@ export const Forecast: React.FC = () => {
       <path d={path} fill="none" stroke="#A9B7C6" strokeWidth={0.9} opacity={0.6} />
       <Tag x={W - 110} y={200} t={`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`} size={56} anchor="end" mono />
       <Tag x={W - 110} y={236} t="one day, hour by hour" size={20} anchor="end" c={K.mist} mono />
-      <g opacity={fade(s, 110.07, 110.75)}><line x1={W - 520} x2={W - 470} y1={300} y2={300} stroke={INKS[1]} strokeWidth={2} />
+      <g opacity={fade(s, 110.07, 110.75)}><rect x={W - 520} y={292} width={50} height={16} fill="#78DCFF" fillOpacity={0.45} />
         <Tag x={W - 455} y={307} t="AI forecast: cloud, an hour ahead" size={20} mono /></g>
       <g opacity={fade(s, 109.17, 109.67)}><rect x={W - 515} y={330} width={12} height={12} fill={COOL} /><Tag x={W - 455} y={343} t="solar supply" size={20} mono />
         <circle cx={W - 509} cy={372} r={6} fill={EMB.hot} /><Tag x={W - 455} y={379} t="demand (night lights)" size={20} mono /></g>

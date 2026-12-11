@@ -19,7 +19,8 @@ export const SunPeople: React.FC = () => {
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '50% 56%'}}>
       <div style={{position: 'absolute', left: X, top: Y, width: MW, height: MH, background: '#2A4E6C', opacity: g}} />
       <Img src={staticFile('p4/sun_world.png')} style={{position: 'absolute', left: X, top: Y, width: MW, height: MH, opacity: g * dim, filter: `saturate(${1 - 0.45 * lights})`}} />
-      <Img src={staticFile('p4/lights_world.png')} style={{position: 'absolute', left: X, top: Y, width: MW, height: MH, opacity: lights, mixBlendMode: 'screen', filter: 'brightness(2.6) contrast(1.2)'}} />
+      {/* NASA Black Marble 2016 (plate carree, 75N..58S): placed in the same whole-world frame; there are no lights beyond it */}
+      <Img src={staticFile('p4/blackmarble.jpg')} style={{position: 'absolute', left: X, top: Y + (15 / 180) * MH, width: MW, height: (133 / 180) * MH, opacity: lights, mixBlendMode: 'screen', filter: 'brightness(1.9) contrast(1.25)'}} />
       <Svg>
         <g opacity={fade(s, C.sunniest - 0.1, C.sunniest + 0.3)}><Mark x={sx} y={sy} /><Mark x={ax} y={ay} />
           <Tag x={sx + 46} y={sy + 10} t="the sunniest land" size={34} c="#FFFFFF" /></g>
@@ -28,6 +29,6 @@ export const SunPeople: React.FC = () => {
       </Svg>
     </AbsoluteFill>
     <DayTitle t={s < C.rarely - 0.2 ? 'Sunlight' : 'Sunlight, and people'} sub={s < C.rarely - 0.2 ? 'yearly solar energy on flat ground: green low, red and pink high' : 'night lights, where people live, over the sunlight map'} />
-    <Svg><Tag x={110} y={H - 40} t="Global Solar Atlas 2.0, World Bank / ESMAP / Solargis (CC BY 4.0), re-projected; polar land beyond its coverage shaded low · lights: NASA" size={18} c={DAY.mute} mono /></Svg>
+    <Svg><Tag x={110} y={H - 40} t="Global Solar Atlas 2.0, World Bank / ESMAP / Solargis (CC BY 4.0), re-projected; polar land beyond its coverage shaded low · lights: NASA Black Marble" size={18} c={DAY.mute} mono /></Svg>
   </AbsoluteFill>;
 };
