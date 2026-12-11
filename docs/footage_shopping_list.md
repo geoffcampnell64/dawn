@@ -49,3 +49,9 @@ not yet fetched.
 - Where: Getty/Storyblocks previews to find candidates; company press/B-roll kits (large tech or finance HQs); YouTube office-tour B-roll with permission.
 - Search terms: "large open plan office aerial interior", "modern trading floor wide shot", "hundreds of employees open office time lapse", "tech headquarters open office B-roll".
 - Why: free sources (Pixabay, Commons) have nothing at this scale; current clip stays until then.
+
+### S17 · Longer sperm-whale click recording (P7 whales)
+- What: a 20–40 s recording of sperm whale codas (clear clicks), freely licensed.
+- Where: Wikimedia Commons "Cachalot coda exchange.ogg" (33 s, CC BY-SA 3.0; Commons rate-limited the render machine); NOAA Fisheries / NOAA PMEL sound libraries (blocked here); Watkins Marine Mammal Sound Database (WHOI).
+- Search terms: "sperm whale coda recording", "Physeter macrocephalus clicks audio", "Cachalot coda exchange".
+- Why: the current bed is the clip's own 3.9 s underwater track; drop the file in and add it to motion/src/p7/data/sfx.json.

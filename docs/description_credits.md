@@ -265,3 +265,12 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - A desert oil field with gas flares (Part Two L57, "the resource curse"): Pixabay video 220153 by Engin_Akyurt | Pixabay Content License | https://pixabay.com/videos/id-220153/ (replaces the Lyleton pumpjack photo, Words in the Wind, CC BY-SA 4.0)
 - A preschool teacher at work with children (Part Two L59, "Anyone who wants a job is guaranteed one"): Pixabay video 185023 by u_1hbl77nf3n | Pixabay Content License | https://pixabay.com/videos/id-185023/ (replaces the NPS trail-crew photo)
 - The Pact map (Part Two L55): NASA Blue Marble (public domain), reprojected to a north-polar view
+
+## Part Seven, batch 4 (11 Dec, review 7 notes)
+- A sperm whale's eye, underwater, with its own sound (the clicks), Part Seven L143 "decode the clicks of sperm whales": "Sperm whale eye retraction" by David Trescot, Wikimedia Commons, CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Sperm_whale_eye_retraction.ogv (video and its underwater audio, both used; audio high-passed and level-matched under the narration)
+- Sperm whale mother and calf off Mauritius (L143): Gabriel Barathieu, Wikimedia Commons, CC BY-SA 2.0 · coda type: Gero, Whitehead & Rendell 2016; decoding: Project CETI (Sharma et al., Nature Communications 2024)
+- A surveillance control room (L135 "a digital dictatorship"): Pixabay video 99048 by JonnyWhatshisface | Pixabay Content License | https://pixabay.com/videos/id-99048/ (its blank monitors replaced by our illustrative tracking display; replaces the EFF photograph of the NSA Utah Data Center)
+- Kepler-186f, artist's concept (L143, the planet the solar lens resolves): NASA Ames/SETI Institute/JPL-Caltech (T. Pyle), public domain · https://science.nasa.gov/exoplanet-catalog/kepler-186-f/
+- Lunar Crater Radio Telescope deployment animation (L143): NASA/JPL-Caltech concept animation (NIAC study), now one take at its own speed (unchanged credit)
+- Data and references on screen: solar gravitational lens (Turyshev & Toth, NASA NIAC); Voyager 1 and 2 distances (NASA/JPL); Europa Clipper, JUICE (ESA), Psyche, Lucy, Dragonfly, Uranus Orbiter and Probe, New Horizons (NASA mission pages); Interstellar Probe study (Johns Hopkins APL for NASA); physical-work curves: this film's simulation (v5); CO2: NOAA GML Mauna Loa
+- Maps: Natural Earth via world-atlas (public domain)

@@ -62,3 +62,12 @@ Access notes are the same as docs/sources_P6.md (Earth Observatory, epic.gsfc.na
 | 013 | — | Ethnologue (ethnologue.com blocked) | — | Squares drawn at exactly 4 in 10, labelled "more than 4 in 10", no unverified count on screen. |
 | 027 | vote.jpg (2.5D, then irises into the reversed burst) | Commons "Voting session at the European Parliament.jpg" (EP, Sept 2024) | CC BY 2.0 | MEPs from behind pressing vote buttons; not the wide full hemicycle. EP plenary webm never downloaded (Commons 429). |
 | 014 | — | Wikitongues on Commons | CC BY-SA 4.0 | Best elder candidate: "WIKITONGUES- Sedang speaking Iban.webm" (older woman, 1080p); download throttled (429) all night. The languages grid holds through the line instead. |
+
+## Batch 4 (11 Dec, review 7 notes; v08)
+| Shot | File (motion/public/p7) | Source | Licence | Notes |
+|---|---|---|---|---|
+| 005a | skid.jpg (unchanged) | Pixabay 2147446 | Pixabay CL | Linear slow drift (scale 1.05-1.08, 40 px), 3.35 s (was 2.35). |
+| 006a/b | control_room.webm (VP9 + alpha) | Pixabay 99048 (JonnyWhatshisface), assets/broll/P7-006b_99048.mp4 | Pixabay CL | `fps=24,format=rgba,chromakey=0x00FC00:0.16:0.06,despill=type=green:mix=0.6:expand=0.2,colorlevels=rimin=0.05:gimin=0.05:bimin=0.05,eq=contrast=1.05`, libvpx-vp9 yuva420p 8M. Green monitors keyed; the code "record" map shows through. 006a is code (Watch.tsx). Utah still retired. Commons search for real CCTV video: rate-limited (429). |
+| 015 | whale_eye.mp4, whale_clicks.wav | Commons "Sperm whale eye retraction.ogv" (David Trescot, CC BY-SA 3.0), assets/broll/P7/015/ | CC BY-SA 3.0 | Video: fps=24, lanczos 720p->1080p, colorlevels 0.04, contrast 1.04, played at 0.9x. Audio: the clip's own track, highpass 200 Hz, loudnorm I=-20 TP=-3, 48 kHz stereo; muxed via src/p7/data/sfx.json at -7 dB from the shot start. "Cachalot coda exchange.ogg" (Jim Nollman, CC BY-SA 3.0, 33 s) would be a longer bed: still 429 from Commons. |
+| 016b/c | lcrt_take.mp4 | F21 41.3-47.7 s, normal speed (was 24.5-42 s at 7x + 56.85-61.1 s) | as before | One wide take; the dish rises ~45.5 s; the satellite-overhead shot (F21 ~57-60 s) no longer used. `fps=24,colorlevels=...0.06,eq=contrast=1.05`, crf 16. |
+| 019b | exo_kepler186f.jpg | NASA, science.nasa.gov exoplanet catalogue, Kepler-186f artist's concept (T. Pyle) 1280x720 | Public domain | Replaces epic_earth.jpg in the lens reconstruction. |
