@@ -71,3 +71,4 @@ motion/scratch/**/pub/
 motion/scratch/**/*.mp4
 motion/scratch/**/*.mov
 **/__pycache__/
+review/r6/media
