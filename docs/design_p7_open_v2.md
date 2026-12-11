@@ -75,6 +75,11 @@ Part One's premise fans real runs out as threads; P2-011 (`src/p2a/Threads.tsx`,
 - Reads: one picture, the grammar the viewer already learned (same knot, axis and cyan as P2-011); "build up over years" is literally the void building up; "mostly" = the void is past half the height by the end of the band.
 - Costs: per-year rates are read as a slope, not bars; the cool share is only an edge colour (the "lost control · first, in 2,826 of the 4,948" label carries the number).
 
+**What the rendered tests show** (stills `T{1,2}_0560/0670/0870/1030/1290/1380.jpg` = Part 5.6 / 6.7 "takeoff" / 8.7 "control" / 10.3 "check" / 12.9 "years" / 13.8 end).
+- T1: the columns read at once (spike 2027–31, cool under warm, long low tail). But the bundle above still looks full at 2035 although 72% of its runs have ended: a viewer can ask "if the threads are all still there, what fell?". The threads stop carrying meaning once the bars arrive.
+- T2: the void is unmistakable by "control" (more than half the bundle gone inside the lit band), the edge is visibly cool-then-warm per step, and the slow creep to the top fills "the slower failures … over years". One flaw to fix in a build: the ~130 runs that failed in 2027 Q1 break inside the opening fan, so their stubs stack as a short ladder under the knot.
+- Both: the card's Earth is still dissolving under the first beat (5.0–6.0 s), as in the earlier tests; the graphic is clear from "mostly".
+
 **Considered and dropped.** (a) Axis in years from each run's superintelligence: sharper band, but the viewer has never seen that axis and the today knot breaks. (b) A 4,948-light grid going dark with a year counter: very intuitive "lights out", but it loses the time axis and repeats the SimGrid. (c) Stop-start clock: see §5. (d) Showing all 10,000 runs with the good ones too: the line is only about the bad runs, and P2-011 already showed the whole bundle.
 
 ## 8. Recommendation

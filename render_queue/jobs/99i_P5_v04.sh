@@ -4,6 +4,9 @@
 # source 112.50-117.16 s) under "robotic shipyards turn out cargo ships…", replacing the Pixabay cranes; P5-024b = stainless
 # fermentation tanks (F18 tank hall, cropped clear of all printed text, slowed 3.1x) under "tanks like the ones that brew beer…",
 # replacing the Pixabay tank still. Stills review/stills/supplied_11dec/P5_f*.jpg.
+# + L119 VO v8 ("robots and ground-based lasers…", 51.958 s, +1.516; old take L119_v4.*): L119 shots remapped word by word; new
+# P5-032a debris beat (src/p5/Debris.tsx: drawn servicer grabbing a spent stage | NASA Goddard laser-ranging photo). 7421 frames
+# (NF is read from vo/P5/lines.json below). Stills review/stills/supplied_11dec/P5_L119_f*.jpg.
 # Picture rendered muted in resumable chunks from the Part-only entry (src/p5/entry.tsx), bundled with a slim hardlinked public dir
 # (p5 + earth + plates; no 3 GB copy), --gl=swangle; then the VO lines muxed in at their vo/P5/lines.json starts.
 # Output: renders/P5/P5_v04.mp4. Bundle, slim public and chunks deleted at the end.

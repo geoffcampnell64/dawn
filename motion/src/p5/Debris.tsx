@@ -34,7 +34,7 @@ export const Debris: React.FC<{at: number}> = ({at}) => {
   // servicer: approaches, then holds station a fixed arm's length from the ring (and turns with the stage after the grab)
   const arr = smooth(u01(s, at, tArr));
   const hold: [number, number] = [ring[0] + 250, ring[1] - 120];
-  const sv: [number, number] = [lerp(900, hold[0], arr), lerp(-80, hold[1], arr)];
+  const sv: [number, number] = [lerp(820, hold[0], arr), lerp(470, hold[1], arr)];   // drifts in from the lower right, clear of the labels
   const reach = smooth(u01(s, tArr, tGrab));
   const sh: [number, number] = [sv[0] - 52, sv[1] + 18];   // arm shoulder
   const rest: [number, number] = [sh[0] - 40, sh[1] + 70];
@@ -75,10 +75,10 @@ export const Debris: React.FC<{at: number}> = ({at}) => {
       <line x1={PW + 4} x2={PW + 4} y1={0} y2={H} stroke="#000" strokeWidth={8} />
     </Svg>
     <Floor />
-    <Lab x={64} y={60} t="robots capture the big pieces" size={40} o={fade(s, tR - 0.05, tR + 0.35)} />
-    <Lab x={64} y={112} t="a servicer grabs a spent rocket stage · drawn, illustrative" size={20} mono o={fade(s, tR + 0.2, tR + 0.6)} c="#D8D2CA" />
-    <Lab x={PW + 8 + 56} y={60} t="ground-based lasers nudge small ones down" size={40} o={fade(s, tL + 0.1, tL + 0.5)} />
-    <Lab x={PW + 8 + 56} y={112} t="to burn up in the atmosphere · NASA studied it in 2024" size={20} mono o={fade(s, tL + 0.3, tL + 0.7)} c="#D8D2CA" />
+    <Lab x={64} y={60} t="robots capture the big pieces" size={32} o={fade(s, tR - 0.05, tR + 0.35)} />
+    <Lab x={64} y={104} t="a servicer grabs a spent rocket stage · drawn, illustrative" size={20} mono o={fade(s, tR + 0.2, tR + 0.6)} c="#D8D2CA" />
+    <Lab x={PW + 8 + 56} y={60} t="ground-based lasers nudge small ones down" size={32} o={fade(s, tL + 0.1, tL + 0.5)} />
+    <Lab x={PW + 8 + 56} y={104} t="to burn up in the atmosphere · NASA studied it in 2024" size={20} mono o={fade(s, tL + 0.3, tL + 0.7)} c="#D8D2CA" />
     <Label t="decades of debris from earlier launches" o={fade(s, tD - 0.2, tD + 0.2)} />
     <Caption t="Left: drawn, illustrative, after Astroscale's ADRAS-J2 plan to capture a spent H-IIA upper stage · Right: NASA Goddard's Laser Ranging Facility, Maryland (NASA, public domain) · ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024)" o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
