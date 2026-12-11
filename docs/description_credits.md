@@ -231,3 +231,12 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Brain atlas plates (P3A brain map): MNI ICBM152 template, McConnell Brain Imaging Centre (Montreal Neurological Institute); cell counts after Siletti et al., Science 2023. Cell-type colouring illustrative.
 - Heart-muscle cells in culture (P3A virtual cell, left half): Pixabay 17794 (ChristianZ001).
 - Papers shown in the telehealth consult (titles and journals only): Sigurs et al., Am J Respir Crit Care Med 2000; Spergel & Paller, J Allergy Clin Immunol 2003; GINA Global Strategy for Asthma Management and Prevention 2024; plus published NEJM, Nature and Lancet titles streaming behind.
+
+## Part Five v06 + cold open (batch 3, 11 Dec; replaces the P5 entries marked "replaced" above)
+- A 5-axis machining centre cutting a railway wheel (Part Five L107 "more factories"): Pixabay video 78332 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-78332/ (replaces Pixabay 40298)
+- A technician wiring and testing a machine's control cabinet (Part Five L107 "installs them, tests them"): Pixabay video 159674 by CreativeCommonsCentral | Pixabay Content License | https://pixabay.com/videos/id-159674/ (replaces Pixabay 40054)
+- A residential tower going up under its tower crane, Ostend, Belgium (Part Five L107 housing): Pixabay video 206315 by fokus_media | Pixabay Content License | https://pixabay.com/videos/id-206315/ (replaces Pixabay 4150)
+- Rush hour at a Manhattan crossing (Part Five L109): Pixabay video 173335 by TahaImtiaz16 | Pixabay Content License | https://pixabay.com/videos/id-173335/ (replaces Pixabay 36510)
+- Long welded rails laid onto new sleepers, East European high-speed line (Part Five L115): supplied footage (F16, ETF track-laying film, source 114.3-117.0 s), source TBC
+- People at work in an open-plan office (cold open, L1 "thinking work"; once swapped in): Pixabay video 27091 by chuduyen215 | Pixabay Content License | https://pixabay.com/videos/id-27091/ (replaces the NASA Mission Control shot)
+- Part Five generated illustrations (modular units, mass driver, tug): withdrawn (placeholders until Midjourney V9 stills; credit those when they land)

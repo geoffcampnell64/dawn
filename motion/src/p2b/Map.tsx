@@ -21,8 +21,14 @@ import clusters from './clusters.json';
 import imsJson from './ims.json';
 
 const land = feature(land110 as never, (land110 as never as {objects: {land: never}}).objects.land) as never;
-const proj = geoEqualEarth().fitExtent([[90, 170], [1830, 1010]], land);
+const proj = geoEqualEarth().fitExtent([[150, 215], [1770, 900]], land)   // G9: the whole map above the subtitle band;
 const landPath = new Path2D(geoPath(proj)(land) ?? '');
+// G7/G12 (docs/viz_audit.md §6, 11 Dec): one map ground, as P3B Outbreak: slate-navy sea (the Equal Earth sphere), light land,
+// hairline borders. Marks on it: cluster ink, IMS warm, ticks and host rings in dark slate (was white on near-black land).
+const seaPath = new Path2D(geoPath(proj)({type: 'Sphere'} as never) ?? '');
+const C50F = feature(countries50 as never, (countries50 as never as {objects: {countries: never}}).objects.countries) as never;
+const borderPath = new Path2D(geoPath(proj)(C50F) ?? '');
+const SEA = '#16283A', LANDC = '#C5CCD3', BORDER = '#8D97A1', TICK = '#0B1620';
 type Row = [number, number, number, string];
 const CENTROIDS: Record<string, [number, number]> = {China: [35.49, 101.9], 'United States of Ame': [39.38, -97.92], Japan: [36.39, 138.59], Russia: [61.99, 96.67]};
 const isCentroid = (r: Row) => { const c = CENTROIDS[r[3]]; return !!c && c[0] === r[0] && c[1] === r[1]; };
@@ -55,20 +61,20 @@ export const Clusters: React.FC = () => {
   const host = (h: string) => IMS.filter((s) => s.host === h);
   const usS = host('US'), cnS = host('CN');
   const canvas = useCanvas((ctx) => {
-    ctx.fillStyle = '#17130f'; ctx.fill(landPath); ctx.strokeStyle = '#4a4038'; ctx.lineWidth = 1; ctx.stroke(landPath);
+    ctx.fillStyle = SEA; ctx.fill(seaPath); ctx.fillStyle = LANDC; ctx.fill(landPath); ctx.strokeStyle = BORDER; ctx.lineWidth = 0.7; ctx.stroke(borderPath);
     const ep = Math.floor(t / 0.7), te = t - ep * 0.7;
     const r = (n: number) => Math.max(2.2, Math.sqrt(n / 275796) * 26);
     const build = u01(t, AT, AT + 1.4);
     pts.forEach((p, k) => {
       if (k / pts.length > build) return;
-      ctx.globalAlpha = 0.85 * (1 - 0.75 * net); ctx.fillStyle = INKS[1]; const R = r(p.n); ctx.fillRect(p.x - R / 2, p.y - R / 2, R, R);
-      if (rep > 0 && net < 1 && hash(p.i, ep) < 0.35) { const k2 = snap(te / 0.2); ctx.globalAlpha = rep * (1 - te / 0.7) * (1 - net); ctx.strokeStyle = WHITE; ctx.lineWidth = 1; const q = R + 6 + 8 * k2; ctx.strokeRect(p.x - q / 2, p.y - q / 2, q, q); }
+      ctx.globalAlpha = 0.85 * (1 - 0.75 * net); ctx.fillStyle = INKS[1]; const R = r(p.n); ctx.fillRect(p.x - R / 2, p.y - R / 2, R, R); ctx.strokeStyle = TICK; ctx.lineWidth = 1; ctx.strokeRect(p.x - R / 2, p.y - R / 2, R, R);
+      if (rep > 0 && net < 1 && hash(p.i, ep) < 0.35) { const k2 = snap(te / 0.2); ctx.globalAlpha = rep * (1 - te / 0.7) * (1 - net); ctx.strokeStyle = TICK; ctx.lineWidth = 1; const q = R + 6 + 8 * k2; ctx.strokeRect(p.x - q / 2, p.y - q / 2, q, q); }
     });
     // countries whose sites are not published: one dashed ring each, sized by total chips
     groups.forEach((g, k) => {
-      ctx.globalAlpha = smooth(u01(t, AT + 0.6 + k * 0.1, AT + 1.2 + k * 0.1)) * (1 - 0.75 * net); ctx.strokeStyle = INKS[1]; ctx.setLineDash([4, 5]); ctx.lineWidth = 1.5;
+      ctx.globalAlpha = smooth(u01(t, AT + 0.6 + k * 0.1, AT + 1.2 + k * 0.1)) * (1 - 0.75 * net); ctx.strokeStyle = INKS[1]; ctx.lineWidth = 1.5;
       const R = Math.max(10, Math.sqrt(g.n / 275796) * 26); ctx.beginPath(); ctx.arc(g.x, g.y, R, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
-      if (rep > 0 && net < 1 && hash(k + 900, ep) < 0.5) { ctx.globalAlpha = rep * (1 - te / 0.7) * (1 - net); ctx.strokeStyle = WHITE; ctx.beginPath(); ctx.arc(g.x, g.y, R + 5 + 8 * snap(te / 0.2), 0, 6.283); ctx.stroke(); }
+      if (rep > 0 && net < 1 && hash(k + 900, ep) < 0.5) { ctx.globalAlpha = rep * (1 - te / 0.7) * (1 - net); ctx.strokeStyle = TICK; ctx.beginPath(); ctx.arc(g.x, g.y, R + 5 + 8 * snap(te / 0.2), 0, 6.283); ctx.stroke(); }
     });
     // the hidden run: its chips report one after another, so it cannot stay hidden
     if (hid > 0 && net < 1) {
@@ -85,7 +91,7 @@ export const Clusters: React.FC = () => {
       const k = lit(s.i); if (k <= 0) return;
       ctx.globalAlpha = k; ctx.fillStyle = WARM; ctx.beginPath(); ctx.arc(s.x, s.y, 3.6, 0, 6.283); ctx.fill();
       if (k < 1 || t < cAnd + 1.6 + 1.3 * hash(s.i, 77)) { const q = u01(t, cAnd + 1.3 * hash(s.i, 77), cAnd + 1.3 * hash(s.i, 77) + 0.9); ctx.globalAlpha = 0.8 * (1 - q); ctx.strokeStyle = WARM; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(s.x, s.y, 4 + 14 * q, 0, 6.283); ctx.stroke(); }
-      if (s.host) { ctx.globalAlpha = k * smooth(u01(t, cEvid - 0.2, cEvid + 0.3)); ctx.strokeStyle = WHITE; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(s.x, s.y, 7.5, 0, 6.283); ctx.stroke(); }
+      if (s.host) { ctx.globalAlpha = k * smooth(u01(t, cEvid - 0.2, cEvid + 0.3)); ctx.strokeStyle = TICK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(s.x, s.y, 7.5, 0, 6.283); ctx.stroke(); }
     });
     ctx.globalAlpha = 1;
   }, [t]);
@@ -96,15 +102,15 @@ export const Clusters: React.FC = () => {
     {canvas}
     <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01) * (1 - net)} />
     {ims && <Head t="A treaty that rests on evidence" sub={`the nuclear-test-ban monitoring network: stations in the US and China among them · ${IMS.length} facilities`} o={a(cAnd + 0.3)} />}
-    {ims && usS.length > 0 && <Lab x={usx} y={usy} t={HOSTS_GIVEN ? `United States · ${usS.length}` : 'United States'} size={20} mono c={WHITE} o={a(cEvid)} center />}
-    {ims && cnS.length > 0 && <Lab x={cnx} y={cny} t={HOSTS_GIVEN ? `China · ${cnS.length}` : 'China'} size={20} mono c={WHITE} o={a(cEvid)} center />}
-    <Lab x={cn.x + 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={MIST} o={a(AT + 1.2) * (1 - net)} />
-    <Lab x={hx + 44} y={hy - 62} t="a secret training run" size={30} o={a(cSecret + 1.0) * (1 - net)} />
-    <Lab x={hx + 44} y={hy - 22} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={MIST} o={a(cCompany) * (1 - net)} />
+    {ims && usS.length > 0 && <Lab x={usx} y={usy} t={HOSTS_GIVEN ? `United States · ${usS.length}` : 'United States'} size={20} mono c={'#0B1620'} o={a(cEvid)} center />}
+    {ims && cnS.length > 0 && <Lab x={cnx} y={cny} t={HOSTS_GIVEN ? `China · ${cnS.length}` : 'China'} size={20} mono c={'#0B1620'} o={a(cEvid)} center />}
+    <Lab x={cn.x + 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={'#3A3F48'} o={a(AT + 1.2) * (1 - net)} />
+    <Lab x={hx + 44} y={hy - 62} t="a secret training run" size={30} c={'#0B1620'} o={a(cSecret + 1.0) * (1 - net)} />
+    <Lab x={hx + 44} y={hy - 22} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={'#3A3F48'} o={a(cCompany) * (1 - net)} />
     <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: ims ? 0 : tally}}>
       {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting<br /><span style={{color: MIST, fontSize: 20}}>a treaty can rest on evidence</span></div>
-    <Caption t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'
-      : 'Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; dashed rings = sites not in the data, counted per country. Hidden run: illustrative.'} o={a(AT, 0.3)} />
+    <Caption under t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'
+      : 'Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; rings = sites not in the data, counted per country. Hidden run: illustrative.'} o={a(AT, 0.3)} />
   </AbsoluteFill>;
 };
 

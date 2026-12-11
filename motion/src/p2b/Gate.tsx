@@ -13,7 +13,7 @@ import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT} from './kit';
 
-const AT = 23.68;
+const AT = 23.52;                        // 11 Dec L47 re-take ("The harder" at 23.60; was 23.68)
 const BASE = 880, LINE = 380, X0 = 980, X1 = 1830;
 // stems: x, label, ink, height at AT (px above base), rate (px/s), crossing cue (or null)
 const STEMS: {x: number; label: string; col: string; h0: number; v: number; cross: null | [string, number]}[] = [

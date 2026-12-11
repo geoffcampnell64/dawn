@@ -18,6 +18,7 @@ import {CN} from './cubeNumbers';
 import {BigDate, fade, Key, Leader, ScaleBar, Source, Timeline, Txt, VHost, wipe} from './voxelKit';
 import {carpetFade, pushE, pushMap, U0} from '../sectionB/b9push';
 import {K as CK, Svg, Tag} from '../charts/ChartKit';
+import {SimTag} from '../lib/SimTag';
 export {KB} from './voxelCam';
 
 // ---- clock: frame 0 = L25's start on the Part One timeline (same frame SectionB's B8-B9 Sequence starts on) ----
@@ -146,10 +147,11 @@ export const CubesB8: React.FC = () => {
     <div style={{position: 'absolute', inset: 0, opacity: 1 - gone, transform: `translate(${push.cx - B9_END.cx}px, ${push.cy - B9_END.cy}px) scale(${push.z})`,
       transformOrigin: `${B9_END.cx}px ${B9_END.cy}px`}}><VHost world={world} /></div>
     <canvas ref={ink} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-    {gone > 0 && <div style={{opacity: gone}}><Svg><Tag x={64} y={1050} t="illustrative" size={28} c={CK.mist} mono /></Svg></div>}   {/* the Crowd's caption, in place before the cut */}
+    {gone > 0 && <div style={{opacity: gone}}><Svg><Tag x={1856} y={64} t="illustrative" size={24} c={CK.mist} mono anchor="end" /></Svg></div>}   {/* the Crowd's caption, in place before the cut */}
     <AbsoluteFill style={{opacity: 1 - gone}}>
     <BigDate year={year} op={1} sub="simulation" subC={VC.ink} />
-    <Key op={1} voxel={1 - lin(u, SWAP, SWAP + 1)} />
+    <Key op={1} voxel={1 - lin(u, SWAP, SWAP + 1)} y={124} />
+    <SimTag at={0} />
     {/* the readout, right */}
     <Txt x={RX} y={232} s={28} c={VC.ink} a="right" op={readOp}>{leap ? 'machine thinking work since 2030' : 'machine thinking work, a year'}</Txt>
     <Txt x={RX} y={300} s={64} c={VC.ink} a="right" w={500} op={readOp}>{readout}</Txt>

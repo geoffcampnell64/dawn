@@ -3,7 +3,7 @@
 import React from 'react';
 import {Afternoon, CARD_END, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard, SouthPole, Tug} from './Code';
 import {Animals, Desal, Industry, Steel, Tonnes, Wells} from './Charts';
-import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone} from './Review5';
+import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone, ZoneFuture, ZONE_CUT} from './Review5';
 import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water} from './Footage';
 import {P5_END} from './kit';
@@ -14,14 +14,16 @@ type Shot = {id: string; a: number; b: number; C: React.FC<{at: number}>};
 // public/p5/jobfair.jpg, set this to true: the courier then plays only on "their wages come under pressure".
 export const HAVE_JOBFAIR = false;
 
-const RAIL: [number, number, number, number] = [619, 673, 1650, 401];   // the mass driver's track in the generated still (px)
+// (batch 3: the mass driver's generated still and its rail registration are gone; P5-030b is a placeholder)
 
 export const SHOTS: Shot[] = [
   {id: 'P5-001 part card', a: 0, b: CARD_END, C: () => <PartCard />},     // exit: cool-down + micro-descent (cardout/CardExit), on top of P5-002
   // Review 5 (11 Dec, N55-N63, G1-G5): new shots in ./Review5.tsx; nothing below changes a cut time except the P5-005 split at "It".
   {id: 'P5-002 tower going up (N55)', a: NEXT_IN, b: 14.40, C: HighRise},
   {id: 'P5-003 afternoon / five years', a: 14.40, b: 24.80, C: Afternoon},
-  {id: 'P5-004 Jebel Ali zone from the ISS (N56, rhyme A)', a: 24.80, b: 36.00, C: Zone},
+  // batch 3 (Geoff: "both"): the real zone today, then the future zone in this version (placeholder until the Midjourney still)
+  {id: 'P5-004 Jebel Ali zone from the ISS (N56, rhyme A): today', a: 24.80, b: ZONE_CUT, C: Zone},
+  {id: 'P5-004b future zone (PLACEHOLDER)', a: ZONE_CUT, b: 36.00, C: ZoneFuture},
   {id: 'P5-005a factory hall going up (N57)', a: 36.00, b: 43.10, C: Hall},
   {id: 'P5-005b machines installed (N57)', a: 43.10, b: 47.14, C: Install},
   {id: 'P5-006 technicians', a: 47.14, b: 49.81, C: Technicians},
@@ -39,13 +41,15 @@ export const SHOTS: Shot[] = [
   {id: 'P5-016 molten oxide cell', a: 119.64, b: 131.04, C: Moe},
   {id: 'P5-016b cement', a: 131.04, b: 134.45, C: Cement},
   {id: 'P5-017 industry share', a: 134.45, b: 148.85, C: Industry},
-  {id: 'P5-018 mirror', a: 148.85, b: 161.04, C: ({at}) => <Mirror at={at} img="p5/units.jpg" />},
+  // batch 3: the Seedream stills (units, mass driver, tug) are rejected; placeholders until Geoff's Midjourney V9 stills
+  {id: 'P5-018 mirror (PLACEHOLDER)', a: 148.85, b: 161.04, C: ({at}) => <Mirror at={at} desc="a modular chemical plant: standard process units (reactor skids, columns, pipe racks) built in a factory and set side by side" />},
   {id: 'P5-019 water', a: 161.04, b: 167.24, C: Water},
   {id: 'P5-020 desalination cost', a: 167.24, b: 184.14, C: Desal},
   {id: 'P5-021a Almeria ISS', a: 184.14, b: 191.14, C: AlmeriaIss},
   {id: 'P5-021b Almeria Landsat (hero)', a: 191.14, b: 199.74, C: Almeria},
-  {id: 'P5-022a rail', a: 199.74, b: 203.64, C: Rail},
-  {id: 'P5-022b shipyard', a: 203.64, b: 208.44, C: Shipyard},
+  // batch 3: the F16 re-scan's rail-laying shot runs to "robotic" (203.80), so "robotic shipyards" lands on the shipyard
+  {id: 'P5-022a rail', a: 199.74, b: 203.80, C: Rail},
+  {id: 'P5-022b shipyard', a: 203.80, b: 208.44, C: Shipyard},
   {id: 'P5-023a recycling', a: 208.44, b: 213.84, C: EWaste},
   {id: 'P5-023b one in four tonnes', a: 213.84, b: 219.15, C: Tonnes},
   {id: 'P5-024a lab', a: 219.15, b: 226.95, C: Lab},
@@ -58,8 +62,8 @@ export const SHOTS: Shot[] = [
   {id: 'P5-028 south pole', a: 263.87, b: 273.55, C: SouthPole},
   {id: 'P5-029 wells', a: 273.55, b: 282.21, C: Wells},
   {id: 'P5-030a RASSOR', a: 282.21, b: 285.49, C: Rassor},
-  {id: 'P5-030b mass driver', a: 285.49, b: 292.53, C: ({at}) => <MassDriver at={at} img="p5/massdriver.jpg" rail={RAIL} dur={7.04} />},
-  {id: 'P5-031 tug and depot', a: 292.53, b: 297.95, C: ({at}) => <Tug at={at} img="p5/tug.jpg" />},
+  {id: 'P5-030b mass driver (PLACEHOLDER)', a: 285.49, b: 292.53, C: ({at}) => <MassDriver at={at} desc="an electromagnetic launcher on the Moon: a long straight rail on the regolith near the south pole, a capsule leaving its end into black sky" />},
+  {id: 'P5-031 tug and depot (PLACEHOLDER)', a: 292.53, b: 297.95, C: ({at}) => <Tug at={at} desc="a reusable orbital tug docked at a propellant depot in low Earth orbit, Earth below" />},
   // L119 VO v8 ("robots and ground-based lasers clear away decades of debris…"): L119 shots remapped word by word to the new take
   {id: 'P5-032a debris: robots + ground lasers', a: 297.95, b: 302.75, C: Debris},
   {id: 'P5-032 demonstration beam', a: 302.75, b: P5_END, C: Orbit},

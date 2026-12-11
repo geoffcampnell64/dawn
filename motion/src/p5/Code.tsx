@@ -2,6 +2,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {Earth} from '../earth/Earth';
+import {Placeholder} from '../lib/Placeholder';
 import {HeatFrames} from '../type/HeatFrames';
 import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
 import {INKS} from '../abstract/Neural';
@@ -134,20 +135,14 @@ export const Moe: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ======================= P5-018 · the mirror: one modular plant, two products (generated still of the units, no people) =======================
-export const Mirror: React.FC<{at: number; img: string}> = ({at, img}) => {
-  const s = useT(at), f = useCurrentFrame(), tFert = cue('L111', 'fertiliser'), tNerve = cue('L111', 'nerve'), tDays = cue('L111', 'days');
+// ======================= P5-018 · the mirror: one modular plant, two products =======================
+// batch 3: the generated still of the units is rejected (Geoff keeps only the two data-centre aerials and the sodium batteries);
+// a labelled placeholder until his Midjourney V9 still. When it arrives, restore the mirror split (git history: Mirror with img).
+export const Mirror: React.FC<{at: number; desc: string}> = ({at, desc}) => {
+  const s = useT(at), tFert = cue('L111', 'fertiliser'), tNerve = cue('L111', 'nerve'), tDays = cue('L111', 'days');
   const tUnits = cue('L111', 'units'), tPact = cue('L111', 'Pact');
-  const split = smooth(u01(s, tPact - 0.4, tPact + 0.8)), k = 1.03 + 0.05 * (s - at) / 12;
-  const half = (flip: boolean) => <div style={{position: 'absolute', top: 0, height: H, width: W / 2, left: flip ? W / 2 : 0, overflow: 'hidden', transform: flip ? 'scaleX(-1)' : undefined}}>
-    <Img src={staticFile(img)} style={{position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '50% 50%'}} />
-  </div>;
-  void f;
   return <AbsoluteFill style={{background: '#000'}}>
-    {split < 1 && <AbsoluteFill style={{opacity: 1 - split}}><Img src={staticFile(img)} style={{width: W, height: H, objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '50% 50%'}} /></AbsoluteFill>}
-    {split > 0 && <AbsoluteFill style={{opacity: split}}>{half(false)}{half(true)}</AbsoluteFill>}
-    <Floor o={0.85} from={60} />
-    <Svg><line x1={W / 2} x2={W / 2} y1={0} y2={H * split} stroke="#111" strokeWidth={1.5} opacity={split} /></Svg>
+    <Placeholder id="P5-018" desc={desc} />
     <Label t="standard units, built in a factory" o={fade(s, tUnits - 0.2, tUnits + 0.3) * (1 - fade(s, tPact - 0.4, tPact))} />
     <Label t="reconfigured in days" o={fade(s, tDays - 0.2, tDays + 0.3) * (1 - fade(s, tNerve - 0.6, tNerve - 0.2))} />
     <div style={{position: 'absolute', left: 64, bottom: 104, opacity: fade(s, tNerve - 0.1, tNerve + 0.3), fontFamily: 'inherit'}}>
@@ -173,24 +168,12 @@ export const SouthPole: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ======================= P5-030 · electromagnetic launcher: capsules leave the rail into black sky (still + code) =======================
-export const MassDriver: React.FC<{at: number; img: string; rail: [number, number, number, number]; dur: number}> = ({at, img, rail, dur}) => {
-  const s = useT(at), tThrow = cue('L119', 'throw'), tShield = cue('L119', 'shielding');
-  const k = 1.02 + 0.06 * smooth(u01(s, at, at + dur)), reg = (x: number, y: number): [number, number] => [W / 2 + (x - W / 2) * k, H / 2 + (y - H / 2) * k];
-  const [x0, y0] = reg(rail[0], rail[1]), [x1, y1] = reg(rail[2], rail[3]), L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L;
-  const canvas = useCanvas((ctx) => {
-    for (let i = 0; i < 4; i++) {                                    // a capsule every 1.8 s: accelerates along the track, leaves its end
-      const t = s - (tThrow - 1.2) - i * 1.8; if (t < 0) continue; const tt = t % 7.2;
-      const d = tt < 1.4 ? (tt / 1.4) ** 2 * L : L + (tt - 1.4) * (2 * L / 1.4);
-      if (d > L * 2.2) continue;
-      const lift = Math.max(0, d - L) * 0.18, px = x0 + ux * d, py = y0 + uy * d - lift, sc = Math.max(0.18, 1 - 0.75 * Math.min(1, d / L) - 0.1 * Math.max(0, d / L - 1));
-      ctx.globalAlpha = 1; ctx.fillStyle = '#F2F2EE'; ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(uy, ux)); ctx.fillRect(-10 * sc, -4 * sc, 20 * sc, 8 * sc); ctx.restore();
-    }
-  }, [s, k], false);
+// ======================= P5-030 · electromagnetic launcher (batch 3: placeholder until Geoff's Midjourney still) =======================
+// The generated still is rejected; when the new still arrives, restore the capsule overlay registered to its rail (git history).
+export const MassDriver: React.FC<{at: number; desc: string}> = ({at, desc}) => {
+  const s = useT(at), tShield = cue('L119', 'shielding');
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <Img src={staticFile(img)} style={{position: 'absolute', inset: 0, width: W, height: H, objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '50% 50%'}} />
-    {canvas}
-    <Floor o={0.8} />
+    <Placeholder id="P5-030b" desc={desc} />
     <Label t="electromagnetic launcher" sub="no rockets: the Moon has no air to slow a payload" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tShield - 0.4, tShield))} />
     <Label t="shielding, structure and fuel" o={fade(s, tShield, tShield + 0.4)} />
   </AbsoluteFill>;
@@ -222,12 +205,11 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ======================= P5-031 · reusable tugs refuelled at depots (generated still of hardware + code motion) =======================
-export const Tug: React.FC<{at: number; img: string}> = ({at, img}) => {
+// ======================= P5-031 · reusable tugs refuelled at depots (batch 3: placeholder until Geoff's Midjourney still) =======================
+export const Tug: React.FC<{at: number; desc: string}> = ({at, desc}) => {
   const s = useT(at), tHaul = cue('L119', 'haul');
   return <AbsoluteFill>
-    <Still25 img={img} push={0.07} drift={[-0.02, 0.004]} />
-    <Floor o={0.8} />
+    <Placeholder id="P5-031" desc={desc} />
     <Label t="a tug refuels at a depot" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tHaul - 0.3, tHaul))} />
     <Label t="cargo, orbit to orbit" o={fade(s, tHaul, tHaul + 0.4)} />
   </AbsoluteFill>;

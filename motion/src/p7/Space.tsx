@@ -3,6 +3,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
 import {INKS} from '../abstract/Neural';
+import {Placeholder} from '../lib/Placeholder';
 import {easeInOut} from '../lib/theme';
 import climate from './data/climate.json';
 import {Caption, EMB, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
@@ -94,26 +95,16 @@ export const RingEarth: React.FC<{at: number}> = ({at}) => {
 // ======================= P7-020 · "In the simulation, the first test mission sets out in the late 2030s, and before 2040 the first probe
 // designed for interstellar space is on its way." The generated probe (APL Interstellar Probe concept) recedes from the Sun: the probe is
 // lifted off the still and travels away (smaller, toward the upper right) while the Sun point stays put; a dashed track behind it.
-export const Probe: React.FC<{at: number; end: number}> = ({at, end}) => {
+// batch 3 (11 Dec): the generated probe still is rejected; a labelled placeholder until Geoff's Midjourney V9 still (when it
+// arrives, restore the receding-probe move from git history).
+export const Probe: React.FC<{at: number; end: number}> = ({at}) => {
   const t = useT(at);
-  const C = useMemo(() => ({sim: cue('L143', 'simulation'), test: cue('L143', 'test'), thirties: cue('L143', 'thirties', 1, true), before: cue('L143', 'before', 2), probe: cue('L143', 'probe'), way: cue('L143', 'way', 1, true)}), []);
-  const u = easeInOut(u01(t, at, end));
-  const k = lerp(1.0, 0.42, u), px = lerp(0, 330, u), py = lerp(0, -170, u);
-  const PX = 1180, PY = 560;                                              // the probe's centre in the still
-  const mask = `radial-gradient(circle at ${PX}px ${PY}px, #000 0px, #000 520px, transparent 600px)`;
+  const C = useMemo(() => ({sim: cue('L143', 'simulation'), test: cue('L143', 'test'), thirties: cue('L143', 'thirties', 1, true), before: cue('L143', 'before', 2), probe: cue('L143', 'probe')}), []);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    {/* backdrop: the still with the probe cut away (black space and the Sun point) */}
-    <AbsoluteFill style={{WebkitMaskImage: `radial-gradient(circle at ${PX}px ${PY}px, transparent 0px, transparent 560px, #000 640px)`}}>
-      <Img src={staticFile('p7/probe.jpg')} style={{width: W, height: H, filter: 'contrast(1.06) brightness(0.95)'}} />
-    </AbsoluteFill>
-    {/* the probe, travelling away */}
-    <AbsoluteFill style={{transform: `translate(${px}px, ${py}px) scale(${k})`, transformOrigin: `${PX}px ${PY}px`, WebkitMaskImage: mask}}>
-      <Img src={staticFile('p7/probe.jpg')} style={{width: W, height: H, filter: 'contrast(1.06) brightness(0.95)'}} />
-    </AbsoluteFill>
+    <Placeholder id="P7-020" desc="an interstellar probe (after the Johns Hopkins APL Interstellar Probe concept) in deep space, the Sun a bright point far behind it" />
     <Lab x={110} y={80} t="first test mission · late 2030s" size={34} o={fade(t, C.test - 0.2, C.thirties) * (1 - fade(t, C.before - 0.3, C.before))} />
     <Lab x={110} y={80} t="before 2040: the first interstellar probe" size={34} o={fade(t, C.probe - 0.3, C.probe + 0.3)} />
     <Lab x={110} y={128} t="in the simulation" size={22} mono c={MIST} o={fade(t, C.sim, C.sim + 0.4)} />
-    <Caption t="Illustration (generated image of hardware, no people), after the Johns Hopkins APL Interstellar Probe concept study (2021) · dates: this film's simulation" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 

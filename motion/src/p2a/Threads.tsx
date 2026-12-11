@@ -14,13 +14,14 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {Caption, hash, smooth, snap, u01} from './kit';
+import {SimTag} from '../lib/SimTag';                       // G10: replaces the ad-hoc 'simulated →'
 import D from '../data/wg5_noact_threads.json';
 
 export type ThreadStyle = 'trail' | 'loom' | 'paper';
 const C_SIM = 92.62, C_RACED = 95.9, C_LOST = 96.12, C_NEARLY = 96.91, C_HALF = 97.23, C_END = 98.93;
 const CUT0 = 96.05, CUT1 = 97.05;                              // the cut sweeps 2027 -> 2040 under "lost control nearly"
 const TODAY = 2026 + 11.5 / 12, END = 2041.0;
-const PL = 190, PR = 1560, PT = 300, PB = 860;
+const PL = 190, PR = 1560, PT = 250, PB = 760;              // G9 (11 Dec): plot lifted, axis years and labels above the subtitle band
 const xp = (y: number) => PL + (y - TODAY) / (END - TODAY) * (PR - PL);
 const N = 10000, NS = 28;                                      // runs; half-year samples of AI computing power
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
@@ -209,13 +210,12 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
           <line x1={PL} x2={PR} y1={PB + 8} y2={PB + 8} stroke={P.mist} strokeWidth={1} opacity={0.7} />
           {years.map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={PB + 8} y2={PB + 18} stroke={P.mist} />
             {[2027, 2030, 2035, 2040].includes(y) && mono(xp(y), PB + 44, String(y), P.mist, 1, 20, 'middle')}</g>)}
-          <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT - 30} y2={PB + 18} stroke={P.today} strokeDasharray="3 5" opacity={0.55} />
+          <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT - 30} y2={PB + 18} stroke={P.today} strokeWidth={1} opacity={0.45} />
           {mono(xp(TODAY) - 6, PT - 40, 'today · Dec 2026', P.mist, 1, 20)}
-          {mono(PR, PT - 40, 'simulated →', P.mist, 0.8 * smooth(u01(t, C_SIM, C_SIM + 0.6)), 20)}
         </g>
         {/* the void = runs lost by each date: one direct label on its steep part, when the cut passes 2031 */}
         <g opacity={lab * snap(u01(cp, 2031.0, 2031.4))}>
-          <line x1={xp(2031.0)} x2={xp(2031.0)} y1={PB - N30 / N * (PB - PT)} y2={PB} stroke={P.lost} strokeWidth={1} strokeDasharray="2 4" opacity={0.8} />
+          <line x1={xp(2031.0)} x2={xp(2031.0)} y1={PB - N30 / N * (PB - PT)} y2={PB} stroke={P.lost} strokeWidth={1} opacity={0.6} />
           {mono(xp(2031.0) + 12, PB - 24, `${N30.toLocaleString('en-US')} lost control by the end of 2030`, P.lost)}
         </g>
         <g opacity={lab}>
@@ -239,6 +239,7 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
         ? 'one yarn = 50 simulated futures, from today to 2040 · it thins where runs lost control of AI'
         : 'one thread = one simulated future, from today to 2040 · brighter = more AI computing power'}</div>
     </div>
+    <SimTag at={Math.max(0, C_SIM - at)} light={variant === 'paper'} />
     <Caption c={variant === 'paper' ? '#3A3530' : undefined} t="Simulation (wargame v5), 'no action' arm: all 10,000 runs · loss of control of AI by the end of 2040 (any route): 4,548 runs, 45.5% · lost runs ordered by date, at the bottom · not a forecast" />
   </AbsoluteFill>;
 };

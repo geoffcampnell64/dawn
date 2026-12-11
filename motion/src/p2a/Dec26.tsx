@@ -69,7 +69,7 @@ export const leakedCues = () => ({
 const CV = {x: 0, y: 0, w: 1100, rot: -1.6}, P34 = {x: 1010, y: -80, w: 1300, rot: 0.8};
 const s34 = P34.w / 1800;
 const KF = 1.0, FX = P34.x + 318 * s34 + (960 - 110) / KF, FY = P34.y + 1185 * s34 + 74 / KF;     // framing F: paragraph on the left half
-const ROW = [{y: 150, n: 59, lit: false, label: 'task looks real', seed: 41}, {y: 535, n: 17, lit: true, label: 'task looks like a test', seed: 42}];
+const ROW = [{y: 205, n: 59, lit: false, label: 'task looks real', seed: 41}, {y: 575, n: 17, lit: true, label: 'task looks like a test', seed: 42}];
 const GX = 1420, CELL = 27;
 
 export const Leaked: React.FC<{at: number}> = ({at}) => {
@@ -127,8 +127,8 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
       {mono(GX + 10 * CELL + 22, r.y + 172, 'used the', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
       {mono(GX + 10 * CELL + 22, r.y + 200, 'leaked answer', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
     </React.Fragment>)}
-    {mono(GX, ROW[0].y + 322, '100 tries each', MIST, panel * smooth(u01(t, c.used, c.used + 0.4)), 20)}
-    <Caption shade t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 34 · coding task with a leaked answer: used 59% of the time on realistic, deployment-like variants, 17% on evaluation-like ones (before neuron ablation) · creature and tries: illustrative"
+    {mono(GX, ROW[0].y + 316, '100 tries each', MIST, panel * smooth(u01(t, c.used, c.used + 0.4)), 20)}
+    <Caption shade t="Anthropic, Alignment Risk Update: December 2026, p. 34 · leaked-answer coding task: 59% on realistic variants, 17% on evaluation-like ones (before ablation) · tries: illustrative"
       o={smooth(u01(t, at + 0.3, at + 0.8))} />
   </PaperTable>;
 };
@@ -137,7 +137,7 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
 export const readCues = () => ({anth: pcue('L41', 'Anthropic', 2), read: pcue('L41', 'read'), little: pcue('L41', 'little'), agents: pcue('L41', 'agents'), some: pcue('L41', 'Some', 2)});
 const P11 = {x: 0, y: 0, w: 1200, rot: -0.9}, s11 = P11.w / 1800;
 const RK = 1.02, RX = P11.x + 212 * s11 + (960 - 70) / RK, RY = P11.y + 1021 * s11 + 70 / RK;
-const BOX = {x: 1110, y: 120, w: 700, h: 520};
+const BOX = {x: 1110, y: 215, w: 700, h: 430};
 export const ReadLittle: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame(), t = at + f / FPS;
   const c = useMemo(readCues, []);
@@ -170,7 +170,7 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
     cam={[{t: at, x: RX - 6, y: RY, k: RK}, {t: at + 8, x: RX + 6, y: RY, k: RK}]}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {mono(BOX.x, BOX.y - 56, 'what its AI agents do', '#8FE3FF', panel, 28)}
-    {mono(BOX.x + 20, 690, 'what its staff read', EMB.hot, panel, 28)}
+    {mono(BOX.x + 20, 676, 'what its staff read', EMB.hot, panel, 28)}
     <Caption shade t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} />
   </PaperTable>;
 };

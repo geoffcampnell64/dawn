@@ -39,8 +39,10 @@ export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: u
 };
 
 // ---- small mono caption, bottom-left (sources, "simulation", "illustrative") ----
-export const Caption: React.FC<{t: string; o?: number; y?: number}> = ({t, o = 1, y = 34}) => (
-  <div style={{position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>);
+// G9 (Review 6): `under` puts the line top-right, right-aligned under the SIMULATION tag (lib/SimTag), out of the subtitle band
+export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean}> = ({t, o = 1, y = 34, under = false}) => (
+  <div style={under ? {position: 'absolute', right: 64, top: 86, maxWidth: 1100, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
+    : {position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>);
 
 // ---- the living ink web: nodes scattered in a region (rects), drifting, snapping each epoch; links form and break ----
 export type LiveWeb = {x: Float32Array; y: Float32Array; c: Uint8Array; ph: Float32Array; cl: Int32Array; nb: Int32Array; n: number};

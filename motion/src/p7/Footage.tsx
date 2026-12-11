@@ -4,6 +4,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {easeInOut} from '../lib/theme';
+import {Placeholder} from '../lib/Placeholder';
 import {Caption, Clip, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, u01, useT} from './kit';
 
 // ---------- P7-003 "Natural gas power plants built for the race keep running ... the climate share of computing never gets paid for" ----------
@@ -186,10 +187,10 @@ export const Ring: React.FC<{at: number}> = ({at}) => {
 export const ExoLimb: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const probe = cue('L145', 'probe');
-  return <AbsoluteFill><Still25 src="p7/exolimb.jpg" push={0.06} drift={[0.0, 0.012]} />
+  // batch 3 (11 Dec): the generated exoplanet still is rejected; placeholder until Geoff's Midjourney V9 still (p7/exolimb.jpg was it)
+  return <AbsoluteFill><Placeholder id="P7-023" desc="an ocean planet around another star, seen from orbit: its limb, a thin atmosphere, sunglint on open water" />
     <Label t="another world's oceans" size={34} o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, probe - 0.5, probe))} />
     <Label t="a probe that goes there" size={34} o={fade(t, probe, probe + 0.4)} />
-    <Caption t="Illustration (generated image): a planet around another star; no such picture exists yet" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 

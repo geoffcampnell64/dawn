@@ -7,6 +7,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {INKS} from '../abstract/Neural';
+import {SimTag} from '../lib/SimTag';                       // G10: premise dates = the film's scenario
 import {Caption, EMB, Head, Lab, MIST, WHITE, cue, hash, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const L = 190, R = 1730, Y0 = 700, X0 = 2026, X1 = 2032;
@@ -69,6 +70,7 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     {pc && <Lab x={xp(TODAY) + 52} y={Y0 - 240} t="has to be in place before" size={30} o={a(pc.before + 0.5)} />}
     {lc && <Lab x={xp(TODAY) + 30} y={Y0 - 370} t="people's leverage: their work (illustrative)" size={24} c={EMB.hot} o={a(at + 0.4)} />}
     {lc && <Lab x={xp(TODAY) + 20} y={Y0 - 470} t="laws on sharing the gains: passed before 2030" size={30} o={a(lc.laws)} />}
+    <SimTag at={0.3} />
     <Caption t="Premise dates as in Part One (AI Futures Project forecasts, Nov 2026, and the film's simulation). Illustrative." o={a(at, 0.3)} />
   </AbsoluteFill>;
 };

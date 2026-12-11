@@ -1,6 +1,6 @@
 // P2-002 (NEXT_IN ≈ 5.70 -> 10.6) · L39 "It's 2027, and the most dangerous stretch comes first." Replaces the Part One campus
 // clip (audit R1: no clip reuse). A linear year line from today (Dec 2026) to 2040, the run-threads' axis; "2027" lands on its
-// word over its year; on "the most dangerous stretch" the first stretch, the takeoff (2027-28), heats to heat-red, hatched;
+// word over its year; on "the most dangerous stretch" the first stretch, the takeoff (2027-28), heats to heat-red (solid; no hatch, G1);
 // on "comes first" generation 1 of the takeoff appears inside it and the camera dives into it, landing on P2-003's first frame
 // (the same mind at the same place and size), so the Minds shot continues the move.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
@@ -8,6 +8,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {buildMind, drawMind} from '../abstract/Neural';
 import {MIST, WHITE, smooth, u01} from './kit';
+import {SimTag} from '../lib/SimTag';                       // G10: the premise dates are the film's scenario
 
 const C_2027 = 6.83, C_MOST = 8.27, C_STRETCH = 8.99, C_FIRST = 9.71, END = 10.6;
 const X0 = 210, X1 = 1710, Y = 640, TODAY = 2026 + 11.5 / 12, YEND = 2041;
@@ -30,16 +31,13 @@ export const Stretch: React.FC<{at: number}> = ({at}) => {
   const fade = 1 - smooth(u01(t, C_FIRST + 0.2, C_FIRST + 0.6));                // the year line clears as the dive starts
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-    // the takeoff stretch: heat-red, hatched, alive (the hatch drifts)
+    // the takeoff stretch: heat-red, a solid glow rising from the line (11 Dec, G1: the hatch is gone)
     if (band > 0) {
       const a = tr(xp(2027), Y - 170), b = tr(xp(2029), Y);
       ctx.globalAlpha = 1 - e;
       ctx.save(); ctx.beginPath(); ctx.rect(a.x, a.y, (b.x - a.x) * band, b.y - a.y); ctx.clip();
       const g = ctx.createLinearGradient(0, a.y, 0, b.y); g.addColorStop(0, 'rgba(196,64,47,0)'); g.addColorStop(1, 'rgba(196,64,47,0.55)');
       ctx.fillStyle = g; ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y);
-      ctx.strokeStyle = HEAT; ctx.globalAlpha = 0.55 * (1 - e); ctx.lineWidth = 1.5 * Math.min(S, 3);
-      const step = 18 * S, off = ((t * 14 * S) % step);
-      for (let x = a.x - (b.y - a.y) - step + off; x < b.x; x += step) { ctx.beginPath(); ctx.moveTo(x, b.y); ctx.lineTo(x + (b.y - a.y), a.y); ctx.stroke(); }
       ctx.restore(); ctx.globalAlpha = 1 - e;
       ctx.fillStyle = HEAT; ctx.fillRect(a.x, b.y - 3 * Math.min(S, 3), (b.x - a.x) * band, 3 * Math.min(S, 3)); ctx.globalAlpha = 1;
     }
@@ -62,5 +60,6 @@ export const Stretch: React.FC<{at: number}> = ({at}) => {
       color: WHITE, opacity: yr * fade, transform: `translateY(${(1 - yr) * 14}px)`}}>2027</div>
     <div style={{position: 'absolute', left: tr(xp(2029), Y).x + 18, top: Y - 70, fontFamily: F_MACHINE, fontSize: 26, color: '#E8806E', opacity: lab, whiteSpace: 'nowrap'}}>
       the takeoff: the most dangerous stretch</div>
+    <SimTag at={C_2027 - at} />
   </AbsoluteFill>;
 };

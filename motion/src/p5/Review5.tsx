@@ -1,17 +1,20 @@
 // P5 · Geoff's Review 5 (11 Dec), items N55-N63: the new shots of L105-L109. Real pictures first; the two code shots are pictures
 // of things (a zone filling with halls, production lines), not charts. Warm = people, cool = machines.
 //  P5-002  N55  a tower going up, a crew fitting facade panels (Pixabay 37179)            replaces the rural slab pour
-//  P5-004  N56  Jebel Ali port and its free zone from the ISS (NASA iss073e0247372, PD)  interim for the planned generated zone
-//  P5-005a N57  a precast factory hall going up (Pixabay 40298)                          replaces the Michoud rocket-tank welder
-//  P5-005b N57  rigging work on a chain hoist in a heavy-industry hall (Pixabay 40054)
+//  P5-004  N56  Jebel Ali port and its free zone from the ISS (NASA iss073e0247372, PD) = "today"; then (batch 3, Geoff: "both")
+//               P5-004b the future zone "in this version" = PLACEHOLDER until Geoff's Midjourney still (docs/midjourney_prompts.md)
+//  P5-005a N57  (batch 3) a 5-axis machining centre cutting a railway wheel (Pixabay 78332): machines making machine parts
+//               (replaced the precast factory hall going up: a building going up must be a high-rise)
+//  P5-005b N57  (batch 3) a technician wiring and testing a machine's control cabinet (Pixabay 159674) (replaced the chain hoist)
 //  P5-007  N58  Capacity: halls rising inside the plot of people's physical work (simulation, units on screen)
 //  P5-008  N59  Lines: production lines multiply, one robot every 32 s -> 15 every second (simulation + OICA cars)
-//  P5-010  N61  commuters (Pixabay 36510) under the Gap Ruler                            replaces the cubes
+//  P5-010  N61  (batch 3) rush hour at a Manhattan crossing (Pixabay 173335) under the Gap Ruler (was Pixabay 36510)
 //  P5-013  N63  a carer at work (Pixabay 229071): the dividend and the job guarantee      replaces the thinking-work graph
 //  P5-023a G3   shredded circuit boards (Pixabay 140076)                                 replaces the drone shot of a scrap yard
 // Credits: description only (G2). Sources: docs/sources_P5.md, Review 5 section.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {Placeholder} from '../lib/Placeholder';
 import labour from '../data/labour.json';
 import {Caption, Clip, COOL, COOL_E, EMB, F_MACHINE, Floor, H, Head, Label, LINE, MIST, STEEL, Svg, T, W, WHITE, cue, fade, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
 
@@ -32,10 +35,21 @@ export const HighRise: React.FC<P> = ({at}) => { const s = useT(at), tP = cue('L
 // Real photo, real geography (G7): the port basins and container terminals, and behind them the grid of Jebel Ali Free Zone, one of
 // the largest port-side free zones. A slow push into the zone; two place names with hairline leaders, then the phrase labels.
 const ZO: [number, number] = [930, 620];                             // push origin (frame px)
+// batch 3 (Geoff: "both"; G9): the real zone is "today" up to "where the rules…" (cut ZONE_CUT); the future zone "in this version"
+// follows (ZoneFuture, a placeholder until the Midjourney still). Phrase labels sit top-left, out of the subtitle band.
+export const ZONE_CUT = cue('L105', 'where') - 0.07;
+const TopSteps: React.FC<{s: number; steps: [number, string, string?][]; end?: number}> = ({s, steps, end = 1e9}) => <>
+  {steps.map(([t, l, sub], i) => { const nx = i + 1 < steps.length ? steps[i + 1][0] : end;
+    const o = fade(s, t - 0.15, t + 0.25) * (1 - fade(s, nx - 0.35, nx - 0.05));
+    return <div key={i} style={{position: 'absolute', left: 110, top: 70, opacity: o}}>
+      <div style={{fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 46, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>{l}</div>
+      {sub && <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#E8DCCB', marginTop: 6, textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{sub}</div>}
+    </div>; })}
+</>;
 const PORT: [number, number] = [1060, 330], ZONE: [number, number] = [880, 720];   // the terminals; the zone's grid (frame px at k = 1)
 export const Zone: React.FC<P> = ({at}) => {
-  const s = useT(at), tZ = cue('L105', 'special'), tP = cue('L105', 'ports'), tW = cue('L105', 'weeks'), tPow = cue('L105', 'power');
-  const k = 1.0 + 0.12 * smooth(u01(s, at, at + 11.4));
+  const s = useT(at), tZ = cue('L105', 'special'), tD = cue('L105', 'deepwater');
+  const k = 1.0 + 0.08 * smooth(u01(s, at, ZONE_CUT));
   const reg = ([x, y]: [number, number]): [number, number] => [ZO[0] + (x - ZO[0]) * k, ZO[1] + (y - ZO[1]) * k];
   const [px, py] = reg(PORT), [zx, zy] = reg(ZONE);
   const pin = (x: number, y: number, t: string, sub: string, o: number, dx: number, dy: number) => {
@@ -52,21 +66,29 @@ export const Zone: React.FC<P> = ({at}) => {
       <Img src={staticFile('p5/jebelali.jpg')} style={{width: W, height: H, objectFit: 'cover', transform: `scale(${k})`, transformOrigin: `${ZO[0]}px ${ZO[1]}px`}} />
     </AbsoluteFill>
     <Floor o={0.9} from={62} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0) 30%)'}} />
     <Svg>
-      {pin(px, py, 'Jebel Ali port', 'deepwater container terminals', fade(s, tP - 0.3, tP + 0.2) * (1 - fade(s, tW - 0.8, tW - 0.3)), 240, -150)}
+      {pin(px, py, 'Jebel Ali port', 'deepwater container terminals', fade(s, tD - 0.3, tD + 0.2), 240, -150)}
       {pin(zx, zy, 'Jebel Ali Free Zone, Dubai', 'factories and warehouses behind the port', fade(s, tZ + 0.2, tZ + 0.7), -330, -190)}
     </Svg>
-    <Steps s={s} steps={[[tZ, 'special economic zones'], [tW - 0.2, 'approvals in weeks'], [tPow - 0.4, 'its own power']]} />
+    <TopSteps s={s} steps={[[tZ, 'special economic zones', 'today: Jebel Ali, Dubai']]} />
+  </F>;
+};
+export const ZoneFuture: React.FC<P> = ({at}) => {
+  const s = useT(at), tW = cue('L105', 'weeks'), tPow = cue('L105', 'power');
+  return <F>
+    <Placeholder id="P5-004b" desc="satellite view of a vast new special economic zone at a deepwater port, the newest rows of factory halls still bare frames, its own solar field and substation" />
+    <TopSteps s={s} steps={[[at + 0.1, 'rules settled in advance', 'in this version'], [tW - 0.2, 'approvals in weeks', 'in this version'], [tPow - 0.4, 'its own power', 'in this version']]} />
   </F>;
 };
 
 // ======================= P5-005a/b · N57 "What those zones build first is more factories … starts production" =======================
 export const Hall: React.FC<P> = ({at}) => { const s = useT(at), tM = cue('L107', 'more'), tC = cue('L107', 'cell');
-  return <F><Clip src="p5/hall.mp4" push={0.03} origin="50% 50%" /><Floor />
+  return <F><Clip src="p5/factory_r6.mp4" push={0.03} origin="45% 55%" /><Floor />
     <Steps s={s} steps={[[tM, 'more factories'], [tC - 0.2, 'a factory cell makes a copy of itself', 'early 2030s, in this version']]} /></F>; };
 export const Install: React.FC<P> = ({at}) => {
   const s = useT(at), t1 = cue('L107', 'builds'), t2 = cue('L107', 'installs'), t3 = cue('L107', 'tests'), t4 = cue('L107', 'starts');
-  return <F><Clip src="p5/install.mp4" push={0.04} origin="45% 50%" /><Floor />
+  return <F><Clip src="p5/install_r6.mp4" push={0.04} origin="55% 40%" /><Floor />
     <Steps s={s} steps={[[Math.max(at + 0.1, t1 - 0.1), 'it builds the machines'], [t2, 'installs them'], [t3, 'tests them'], [t4, 'starts production']]} /></F>; };
 
 // ======================= P5-007 · N58 "capacity in the zones doubles roughly every year" =======================
@@ -199,7 +221,7 @@ export const Commuters: React.FC<P> = ({at}) => {
   const X0 = 2026, X1 = 2042, l = 160, r = W - 160, y = 800, x = (v: number) => l + ((v - X0) / (X1 - X0)) * (r - l);
   const o = fade(s, at + 0.3, at + 1.0), gap = smooth(u01(s, at + 0.5, tHard + 0.6));
   const cur = x(lerp(2026.9, 2029.0, smooth(u01(s, t29 - 0.8, t29 + 0.4))));
-  return <F><Clip src="p5/commuters.mp4" push={0.03} origin="50% 40%" /><Floor o={1} from={40} /><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.75) 100%)'}} />
+  return <F><Clip src="p5/commuters_r6.mp4" push={0.03} origin="50% 40%" /><Floor o={1} from={40} /><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.75) 100%)'}} />
     <Svg>
       <g opacity={o} stroke={WHITE} strokeWidth={1.5}>
         <line x1={l} x2={r} y1={y} y2={y} strokeOpacity={0.7} />

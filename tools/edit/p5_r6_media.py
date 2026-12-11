@@ -23,9 +23,10 @@ CLIPS = {
     # machine's control cabinet with a multimeter (Pixabay 159674, CreativeCommonsCentral). Replaces the chain-hoist rigging.
     'p5/install_r6':   ('P5-005r6d_159674.mp4', 1.2, 4.4, 'fps=24', WARM),
     # P5-009 L107 "housing and infrastructure cost thirty to fifty percent less to build ... renting and owning" (10.04 s): a
-    # concrete residential high-rise going up, balconies and a construction hoist, from the ground (Pixabay 1009, Coverr).
-    # Replaces Pixabay 4150 (mid-rise blocks). Not the P5-002 tower (Pixabay 37179, a different building and shoot).
-    'p5/housing_r6':   ('P5-009r6b_1009.mp4', 1.5, 10.3, 'fps=24', ''),
+    # residential tower going up under its tower crane on the Ostend seafront, Belgium, from a high static vantage (Pixabay 206315,
+    # fokus_media; 2560 px copy). Replaces Pixabay 4150 (mid-rise blocks). Not the P5-002 tower (Pixabay 37179: a different
+    # building and shoot, close on a crew fitting facade panels). (Pixabay 1009, a soft close view of a concrete tower, was tried.)
+    'p5/housing_r6':   ('P5-009r6b_206315.mp4', 3.0, 10.3, 'fps=24', ''),
     # P5-010 L109 "The years between the two crossovers are hard on people who work for a living" (6.70 s): rush-hour pedestrians
     # and traffic at a Manhattan crossing (Pixabay 173335, TahaImtiaz16). Replaces the station-corridor commuters (36510).
     'p5/commuters_r6': ('P5-010r6_173335.mp4', 2.0, 6.9, 'fps=24', WARM),

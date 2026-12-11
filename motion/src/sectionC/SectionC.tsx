@@ -9,6 +9,9 @@
 // Fleet (b)-(f) restyled (N7-N9); the odds strip carries information from its first frame and holds through "Those odds are not
 // fixed yet" (N10); the coin cuts in on "They move ..." and turns faster, without the interpolation tearing near edge-on (N11,
 // tools/edit/coin_c12.py).
+// v08 (Geoff, 11 Dec: picks A2 for the arms and H2 for the humanoids from review/watch/robots_A1|A2.mp4; docs/stadium_demos_v2.md):
+// C4 is now two shots, ArmLine ("more": the endless line of arms, every arm working on its own task cycle) and HumanoidsH2
+// ("Humanoids": the 60,000-seat voxel stadium), up to the C5 cut on "They" (RobotsToday.tsx kept, unused).
 import React from 'react';
 import {AbsoluteFill, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {FPS} from '../lib/theme';
@@ -16,7 +19,7 @@ import {Caption, clamp, cue, lineStart} from '../sectionB/kit';
 import {F_MACHINE} from '../lib/theme';
 import slots from './slots.json';
 import {Actuator} from './Actuator';
-import {RobotsToday} from './RobotsToday';
+import {ArmLine, HumanoidsH2} from './ArmLine';
 import {Fleet} from './Fleet';
 import {CostShare} from './CostShare';
 import {OddsStrip} from './OddsStrip';
@@ -46,14 +49,15 @@ const slot = (name: keyof typeof slots): React.FC<{t0: number}> => () => <Absolu
 const FadeOut: React.FC<{at: number; frames: number; children: React.ReactNode}> = ({at, frames, children}) =>
   <AbsoluteFill style={{opacity: interpolate(useCurrentFrame(), [at, at + frames], [1, 0], clamp)}}>{children}</AbsoluteFill>;
 
-const tC1b = cue('L29', 'Every'), tC2 = cue('L29', 'the'), tC3b = cue('L29', 'and', 3), tC4 = cue('L29', 'more'), tC5 = cue('L29', 'They'), tC6 = lineStart('L31');
+const tC1b = cue('L29', 'Every'), tC2 = cue('L29', 'the'), tC3b = cue('L29', 'and', 3), tC4 = cue('L29', 'more'), tC4h = cue('L29', 'Humanoids'), tC5 = cue('L29', 'They'), tC6 = lineStart('L31');
 const tC7a = cue('L31', 'expand', 1, true) + 0.3, tC7 = cue('L31', 'Once'), tC10 = cue('L33', 'decisions') - 0.08, tC11 = lineStart('L35'), tC12 = cue('L35', 'They');
 export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
   ['C1 steel hall', C_START, clip('sectionC/c01_hall.mp4')],
   ['C3a robots building', tC1b, clip('sectionC/c01_build.mp4')],
   ['C2 actuator', tC2, ({t0}) => <Actuator t0={t0} t1={tC3b} />],
   ['C3b power', tC3b, clip('sectionC/c03_power.mp4'), 0.4],
-  ['C4 robots today', tC4, RobotsToday],
+  ['C4 arm line', tC4, ArmLine],
+  ['C4h humanoids', tC4h, HumanoidsH2],
   // v07 (film audit R9: no clip reused; review 5 N12): C5 was a second take of C3a's Pixabay 141581; now Geoff's supplied F23
   // Unitree (humanoids working a parts line, real time; tools/edit/supplied_11dec_media.py). No on-screen credit (supplied footage).
   ['C5 humanoid', tC5, clip('sectionC/c05_unitree.mp4')],

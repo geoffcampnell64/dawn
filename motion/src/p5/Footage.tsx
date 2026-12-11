@@ -19,13 +19,14 @@ export const Technicians: React.FC<P> = ({at}) => { const s = useT(at);
     <Label t="people set the goals and check the work" o={fade(s, at + 0.2, at + 0.6)} />
     </F>; };
 
-// L107 "housing and infrastructure cost thirty to fifty percent less … renting and owning": apartment blocks going up under tower
-// cranes, from the ground (Pixabay 4150, MixailMixail; Geoff: high-rise, not one house; replaces the LadislavBur site clip, same shoot as Section C's C10 · audit S1)
+// L107 "housing and infrastructure cost thirty to fifty percent less … renting and owning": (batch 3, Geoff: a building going up must
+// be a high-rise) a residential tower going up under its tower crane, Ostend seafront (Pixabay 206315, fokus_media; tools/edit/p5_r6_media.py).
+// Was Pixabay 4150 (mid-rise blocks). P5-008 (code) and P5-010 (people) sit either side: no two building shots in a row.
 export const Site: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L107', 'thirty', 3), tRent = cue('L107', 'renting');
-  return <F><Clip src="p5/housing.mp4" push={0.03} /><Floor />
+  return <F><Clip src="p5/housing_r6.mp4" push={0.03} origin="50% 40%" /><Floor />
     <Label t="30 to 50 % cheaper to build" sub="mid-2030s, in this version" o={fade(s, t30, t30 + 0.5) * (1 - fade(s, tRent - 0.8, tRent - 0.3))} />
     <Label t="renting or owning" o={fade(s, tRent - 0.3, tRent + 0.2)} />
-    <Caption t="Apartment blocks going up under tower cranes (Pixabay 4150, MixailMixail) · 30-50 %: this film's scenario (McKinsey 2019 puts modular savings at up to 20 % today)" o={fade(s, at + 0.4, at + 1)} /></F>; };
+    <Caption t="30-50 %: this film's scenario (McKinsey 2019 puts modular savings at up to 20 % today)" o={fade(s, at + 0.4, at + 1)} /></F>; };
 
 // L109 "the office work that pays for mortgages"
 export const Office: React.FC<P> = ({at}) => { const s = useT(at);

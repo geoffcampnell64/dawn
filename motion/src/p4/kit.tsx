@@ -8,6 +8,7 @@ import {Parallax} from '../parallax/Parallax';
 import P4_WORDS from '../../../vo/P4/words.json';
 import P4_LINES from '../../../vo/P4/lines.json';
 import {onScreen} from '../credits';
+import {SimTag as SimTagLib} from '../lib/SimTag';
 
 export {W, H, FPS, F_MACHINE, F_NARRATOR};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -30,15 +31,15 @@ export const ShotStart = React.createContext(0);
 export const useT = () => useCurrentFrame() / FPS + React.useContext(ShotStart);                 // Part time of this frame
 export const useU = () => { const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(); return f / Math.max(1, durationInFrames - 1); };
 
-// small mono source caption, bottom-left (house rule)
+// small mono source caption, top-left (Review 6, G9: out of the subtitle band)
 export const Source: React.FC<{t: string; c?: string}> = ({t, c = '#C9C2B6'}) => {
   const o = fade(useCurrentFrame() / FPS, 0.3, 0.9);
-  return <div style={{position: 'absolute', left: 64, bottom: 40, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
+  return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
     textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{onScreen(t)}</div>;
 };
 // a direct label on footage (narrator face), bottom-left above the caption, landing on its word
-// (Review 6, G9: y = 170 keeps the label above the subtitle band, y > 920 px)
-export const Label: React.FC<{at: number; t: string; sub?: string; until?: number; y?: number}> = ({at, t, sub, until = 1e9, y = 170}) => {
+// (Review 6, G9 / docs/viz_audit.md §5: bottom 200 keeps the label block above y = 880, clear of the subtitle band)
+export const Label: React.FC<{at: number; t: string; sub?: string; until?: number; y?: number}> = ({at, t, sub, until = 1e9, y = 200}) => {
   const s = useT(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%)', opacity: o}} />
@@ -114,12 +115,11 @@ export const SolarGrad: React.FC<{id: string; x1?: number; y1?: number; x2?: num
     <stop offset="0.55" stopColor={SOL.violet} stopOpacity={o} /><stop offset="0.8" stopColor={SOL.teal} stopOpacity={o} />
     <stop offset="0.93" stopColor={SOL.sheen} stopOpacity={o} /><stop offset="1" stopColor={SOL.teal} stopOpacity={o} />
   </linearGradient>;
-// G10: the on-screen indicator for a simulated or illustrative claim, top-right, the same place in every shot
-export const SimTag: React.FC<{t?: string; o?: number; dark?: boolean}> = ({t = 'simulation', o = 1, dark}) => {
-  const c = dark ? '#E9E2D8' : DAY.ink2;
-  return <div style={{position: 'absolute', right: 110, top: 72, opacity: o, fontFamily: F_MACHINE, fontSize: 20, letterSpacing: '0.12em', textTransform: 'uppercase',
-    color: c, border: `1.5px solid ${c}`, borderRadius: 4, padding: '6px 14px'}}>{t}</div>;
-};
+// G10: the film's one simulated-claim indicator (motion/src/lib/SimTag.tsx), `at` in Part seconds
+export const SimTag: React.FC<{at: number; light?: boolean; busy?: boolean; label?: string}> = ({at, light, busy, label}) =>
+  <SimTagLib at={Math.max(0, at - React.useContext(ShotStart))} light={light} busy={busy} label={label} />;
+// chart source lines live under the title block (third line), not in the subtitle band (docs/viz_audit.md §5)
+export const SRC_Y = 206;
 // Review 6 placeholder: a blank neutral frame with the shot it stands for (Midjourney / Blender / footage to come)
 export const Placeholder: React.FC<{t: string; note?: string; inset?: [number, number, number, number]}> = ({t, note, inset}) => {
   const box: React.CSSProperties = inset ? {position: 'absolute', left: inset[0], top: inset[1], width: inset[2], height: inset[3]} : {position: 'absolute', inset: 0};

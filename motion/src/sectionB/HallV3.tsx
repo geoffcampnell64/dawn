@@ -16,6 +16,7 @@ import {FPS, H, W} from '../lib/theme';
 import {buildMind, drawMind} from '../abstract/Neural';
 import {K, Svg, Tag} from '../charts/ChartKit';
 import {Caption, INKS, hash, rng, smooth, snap, useCanvas} from './kit';
+import {SimTag} from '../lib/SimTag';
 import {cueIn, Word} from './spoken';
 import hall from './hall.json';
 import l23 from '../../../vo/P1v2/L23.words.json';
@@ -596,8 +597,10 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       {tagNet > 0 && <KT x={HUBS[1][0] + netX - 34} y={HUBS[1][1] - 6} t="the internet" size={30} anchor="end" o={tagNet} />}
       {tagQW > 0 && <><KT x={tagAt[0]} y={tagAt[1] - 26} t="queries in" size={24} c={GOLD} mono anchor="middle" o={tagQW} /><KT x={tagAt[0]} y={tagAt[1] + 44} t="work out" size={24} c={GLASS} mono anchor="middle" o={tagQW} /></>}
     </Svg>
-    <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
-    <Caption t="simulation (v5), typical run that goes well · halls and model generations illustrative" o={capB} />
-    <Caption t="illustrative · the internet, simplified" o={capC} />
+    {/* G9/G10 (Review 6): captions top-right under the SIMULATION tag, which holds while the simulated count is on screen */}
+    <Caption under t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
+    <Caption under t="simulation (v5), typical run that goes well · halls and model generations illustrative" o={capB} />
+    <Caption under t="illustrative · the internet, simplified" o={capC} />
+    {rd > 0 && <div style={{opacity: rd}}><SimTag at={0} /></div>}
   </AbsoluteFill>;
 };

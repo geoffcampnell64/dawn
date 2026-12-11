@@ -4,14 +4,14 @@
 // the planet's CO2 wears heat; machines wear cool. Projections and simulation: dashed lines + the SimTag chip (G10).
 // Nothing that matters sits below y = 920 (G9: the subtitle band); only the small source line lives there.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Svg, Tag} from '../charts/ChartKit';
 import lawson from './lawson.json';
 import price from './price.json';
 import sim from './sim.json';
-import {DAY, DayTitle, H, HEAT, Placeholder, SOL, SimTag, SolarGrad, W, cue, cueEnd, fade, lerp, smooth, snap, u01, useT} from './kit';
+import {DAY, DayTitle, HEAT, Placeholder, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
 
-const Src: React.FC<{t: string}> = ({t}) => <Tag x={110} y={H - 40} t={t} size={18} c={DAY.mute} mono />;
+const Src: React.FC<{t: string; c?: string}> = ({t, c = DAY.mute}) => <Tag x={110} y={SRC_Y} t={t} size={17} c={c} mono />;
 const pathOf = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
 const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
 
@@ -56,88 +56,89 @@ export const Race: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// =============== 005 (L93) the bet: two futures for the race's gas plants, and the carbon that stays ===============
-// Top: CO2 the race's gas plants emit each year (1 = all of them at full output). Bottom: how much of it is still in the air,
-// from the IPCC's carbon-cycle response (Joos et al. 2013, multi-model mean: 21.7% stays for many centuries). Illustrative
-// emissions shapes; the decay is real. The axis zooms out to 2525 on "centuries".
+// =============== 005 (L93) the bet: ONE stock, two futures (docs/viz_audit.md §2.3 H1) ===============
+// The y axis is the CO2 from the race's gas plants that is still in the air (1 = one year of all of them at full output); the
+// x axis is linear and zooms out to 2527 on "centuries". The decay is the IPCC carbon-cycle response (Joos et al. 2013,
+// multi-model mean: about a fifth stays for many centuries). Emission shapes are illustrative: if the clean build-out is fast
+// and very large, the plants idle by ~2040 (a small hump that decays); if it isn't, they run their 40 years to ~2070.
 export const BET_CUE = {
   bet: cue('L93', 'bet'), race: cue('L93', 'race'), clean: cue('L93', 'clean'), afterwards: cue('L93', 'afterwards,'), pays: cue('L93', 'pays'),
   fast: cue('L93', 'fast'), large: cue('L93', 'large.'), isnt: cue('L93', "isn't,"), keep: cue('L93', 'keep'), forty: cue('L93', 'forty'),
-  carbon: cue('L93', 'carbon'), stays: cue('L93', 'stays'), centuries: cue('L93', 'centuries.'), end: cue('L95', 'In'),
+  carbon: cue('L93', 'carbon'), stays: cue('L93', 'stays'), centuries: cue('L93', 'centuries.'),
 };
-const emitGood = (y: number) => y < 2026.9 ? 0 : y < 2028 ? (y - 2026.9) / 1.1 : y < 2032 ? 1 : y < 2040 ? 1 - 0.9 * smooth((y - 2032) / 8) : y < 2070 ? 0.1 : 0;
+const emitGood = (y: number) => y < 2026.9 ? 0 : y < 2028 ? (y - 2026.9) / 1.1 : y < 2032 ? 1 : y < 2040 ? 1 - 0.95 * smooth((y - 2032) / 8) : y < 2060 ? 0.05 : 0;
 const emitBad = (y: number) => y < 2026.9 ? 0 : y < 2028 ? (y - 2026.9) / 1.1 : y < 2070 ? 1 : 0;
 const IRF = (t: number) => 0.2173 + 0.224 * Math.exp(-t / 394.4) + 0.2824 * Math.exp(-t / 36.54) + 0.2763 * Math.exp(-t / 4.304);
-const airOf = (emit: (y: number) => number) => { const out: [number, number][] = []; for (let y = 2026; y <= 2526; y += 2) { let a = 0; for (let e = 2027; e <= Math.min(y, 2070); e += 0.5) a += emit(e) * 0.5 * IRF(y - e); out.push([y, a]); } return out; };
+const airOf = (emit: (y: number) => number) => { const out: [number, number][] = [];
+  for (let y = 2026; y <= 2527; y += y < 2080 ? 0.5 : 2) { let a = 0; for (let e = 2027; e <= Math.min(y, 2070); e += 0.25) a += emit(e) * 0.25 * IRF(y - e); out.push([y, a]); } return out; };
 const AIR_G = airOf(emitGood), AIR_B = airOf(emitBad);
 export const Bet: React.FC = () => {
   const s = useT(), C = BET_CUE;
-  const z = smooth(u01(s, C.stays - 0.1, C.centuries + 0.6));
-  const X0 = 2020, X1 = lerp(2080, 2526, z), l = 250, r = 1560;
-  const xp = (y: number) => l + ((y - X0) / (X1 - X0)) * (r - l);
-  const T = {t: 250, b: 520}, B = {t: 610, b: 880}, yT = (v: number) => T.b - v / 1.15 * (T.b - T.t), AMAX = 34, yB = (v: number) => B.b - v / AMAX * (B.b - B.t);
-  const race = smooth(u01(s, C.race - 0.2, C.afterwards + 0.2)), good = smooth(u01(s, C.clean, C.large + 0.3)), bad = smooth(u01(s, C.isnt, C.forty + 1.0));
-  const air = fade(s, C.carbon - 0.3, C.carbon + 0.3), airDraw = smooth(u01(s, C.carbon, C.centuries + 0.7));
-  const line = (f: (y: number) => number, y0: number, y1: number) => { const p: [number, number][] = []; for (let y = y0; y <= y1 + 1e-6; y += 0.25) p.push([xp(y), yT(f(y))]); return p; };
-  const area = (p: [number, number][], base: number) => p.length < 2 ? '' : `M${p[0][0]},${base}` + p.map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join('') + `L${p[p.length - 1][0]},${base}Z`;
-  const tRace = lerp(2026.9, 2032, race), tGood = lerp(2032, 2072, good), tBad = lerp(2032, 2072, bad);
-  const pRace = line(emitBad, 2026.9, tRace), pGood = good > 0 ? line(emitGood, 2032, tGood) : [], pBad = bad > 0 ? line(emitBad, 2032, tBad) : [];
-  const aEnd = lerp(2026, 2526, airDraw), aG = AIR_G.filter(([y]) => y <= aEnd).map(([y, v]) => [xp(y), yB(v)] as [number, number]), aB = AIR_B.filter(([y]) => y <= aEnd).map(([y, v]) => [xp(y), yB(v)] as [number, number]);
+  const z = smooth(u01(s, C.stays - 0.1, C.centuries + 0.5));
+  const X0 = 2020, X1 = lerp(2085, 2527, z), P = {l: 250, r: 1480, t: 300, b: 830}, YM = 26;
+  const xp = (y: number) => P.l + ((y - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (v / YM) * (P.b - P.t);
+  // the shared trunk (both futures) draws with the race; then the good branch; then the bad branch runs on
+  const trunk = lerp(2026, 2032, smooth(u01(s, C.race - 0.3, C.afterwards + 0.3)));
+  const gEnd = lerp(2032, 2527, smooth(u01(s, C.clean, C.large + 0.6)) * (0.11 + 0.89 * z));
+  const bEnd = lerp(2032, lerp(2085, 2527, z), smooth(u01(s, C.isnt, C.forty + 1.4)));
+  const pick = (A: [number, number][], a: number, b: number) => A.filter(([y]) => y >= a && y <= b).map(([y, v]) => [xp(y), yp(v)] as [number, number]);
+  const pT = pick(AIR_B, 2026, trunk), pG = s >= C.clean ? pick(AIR_G, 2032, gEnd) : [], pB = s >= C.isnt ? pick(AIR_B, 2032, bEnd) : [];
+  const area = (p: [number, number][]) => p.length < 2 ? '' : `M${p[0][0]},${P.b}` + p.map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join('') + `L${p[p.length - 1][0]},${P.b}Z`;
+  // the bet itself: the area between the two futures, shaded once both exist
+  const both = fade(s, C.forty, C.forty + 0.8);
+  const between = (() => { const g = AIR_G.filter(([y]) => y >= 2032 && y <= Math.min(gEnd, bEnd)), b = AIR_B.filter(([y]) => y >= 2032 && y <= Math.min(gEnd, bEnd));
+    if (g.length < 2) return ''; return pathOf(b.map(([y, v]) => [xp(y), yp(v)])) + g.slice().reverse().map(([y, v]) => `L${xp(y).toFixed(1)},${yp(v).toFixed(1)}`).join('') + 'Z'; })();
   const ticks = z < 0.5 ? [2020, 2030, 2040, 2050, 2060, 2070, 2080] : [2100, 2200, 2300, 2400, 2500];
-  const tickO = z < 0.5 ? 1 - z * 2 : z * 2 - 1, last = (p: [number, number][]) => p[p.length - 1];
-  const RED = HEAT.red, AMBER = '#C98A2E';
+  const tickO = z < 0.5 ? 1 - z * 2 : z * 2 - 1;
+  const RED = HEAT.red, AMBER = '#C98A2E', at = (A: [number, number][], y: number) => A.reduce((m, q) => Math.abs(q[0] - y) < Math.abs(m[0] - y) ? q : m, A[0])[1];
+  const pk = AIR_B.reduce((m, q) => q[1] > m[1] ? q : m, AIR_B[0]);
   return <AbsoluteFill style={{background: DAY.paper}}><Svg>
-    {/* top panel */}
-    <line x1={l} x2={r} y1={T.b} y2={T.b} stroke={DAY.ink2} strokeWidth={1.5} />
-    <line x1={l} x2={r} y1={yT(1)} y2={yT(1)} stroke={DAY.line} strokeOpacity={0.5} />
-    <Tag x={l - 16} y={yT(1) + 7} t="full output" size={19} c={DAY.mute} anchor="end" mono /><Tag x={l - 16} y={T.b + 7} t="0" size={19} c={DAY.mute} anchor="end" mono />
-    <Tag x={l} y={T.t - 22} t="CO₂ the race's gas plants emit each year" size={26} c={DAY.ink} />
-    <line x1={xp(2026 + 11 / 12)} x2={xp(2026 + 11 / 12)} y1={T.t - 10} y2={B.b} stroke={DAY.ink} strokeWidth={1} opacity={0.35 * (1 - z)} />
-    <Tag x={xp(2026 + 11 / 12) - 8} y={T.b - 12} t="today" size={18} c={DAY.mute} anchor="end" mono />
-    {pRace.length > 1 && <><path d={area(pRace, T.b)} fill={RED} fillOpacity={0.14} /><path d={pathOf(pRace)} fill="none" stroke={RED} strokeWidth={3} strokeDasharray="10 7" /></>}
-    <g opacity={fade(s, C.race, C.race + 0.4) * (1 - z)}><Tag x={xp(2027.2)} y={yT(1) - 16} t="built for the race" size={24} c={DAY.ink} /></g>
-    {pBad.length > 1 && <><path d={area(pBad, T.b)} fill={RED} fillOpacity={0.14} /><path d={pathOf(pBad)} fill="none" stroke={RED} strokeWidth={3} strokeDasharray="10 7" /></>}
-    {pGood.length > 1 && <><path d={area(pGood, T.b)} fill={AMBER} fillOpacity={0.18} /><path d={pathOf(pGood)} fill="none" stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" /></>}
-    <g opacity={fade(s, C.fast - 0.2, C.fast + 0.4) * (1 - z)}><Tag x={xp(2041)} y={yT(0.1) - 18} t="if the clean build-out is fast and very large: the plants sit idle" size={22} c={AMBER} /></g>
+    {[5, 10, 15, 20, 25].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.3} />
+      <Tag x={P.l - 14} y={yp(v) + 7} t={String(v)} size={19} c={DAY.mute} anchor="end" mono /></g>)}
+    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
+    <Tag x={P.l} y={P.t - 26} t="CO₂ from the race's gas plants still in the air" size={26} c={DAY.ink} />
+    <Tag x={P.l} y={P.t - 2} t="in years of their full output" size={18} c={DAY.mute} mono />
+    {ticks.map((y) => <g key={y} opacity={tickO}><line x1={xp(y)} x2={xp(y)} y1={P.b} y2={P.b + 8} stroke={DAY.mute} />
+      <Tag x={xp(y)} y={P.b + 34} t={String(y)} size={19} c={DAY.mute} anchor="middle" mono /></g>)}
+    <line x1={xp(2026 + 11 / 12)} x2={xp(2026 + 11 / 12)} y1={P.t + 20} y2={P.b} stroke={DAY.ink} strokeWidth={1} opacity={0.45 * (1 - z)} />
+    <Tag x={xp(2026 + 11 / 12) - 8} y={P.t + 40} t="Dec 2026 · today" size={18} c={DAY.mute} anchor="end" mono />
+    {between && <path d={between} fill={RED} fillOpacity={0.12 * both} />}
+    {pT.length > 1 && <><path d={area(pT)} fill={RED} fillOpacity={0.12} /><path d={pathOf(pT)} fill="none" stroke={DAY.ink2} strokeWidth={3.5} strokeDasharray="14 9" /></>}
+    {pB.length > 1 && <path d={pathOf(pB)} fill="none" stroke={RED} strokeWidth={3.5} strokeDasharray="14 9" />}
+    {pG.length > 1 && <><path d={area(pG)} fill={AMBER} fillOpacity={0.18} /><path d={pathOf(pG)} fill="none" stroke={AMBER} strokeWidth={3.5} strokeDasharray="14 9" /></>}
+    <g opacity={fade(s, C.race, C.race + 0.4) * (1 - fade(s, C.clean, C.clean + 0.4))}><Tag x={xp(2027)} y={yp(5) - 12} t="gas plants built for the race" size={24} c={DAY.ink} /></g>
+    <g opacity={fade(s, C.fast - 0.2, C.fast + 0.4) * (1 - z)}><Tag x={xp(2041)} y={yp(at(AIR_G, 2041)) - 24} t="clean build-out fast and very large:" size={22} c={AMBER} />
+      <Tag x={xp(2041)} y={yp(at(AIR_G, 2041)) + 2} t="the plants idle, the stock fades" size={22} c={AMBER} /></g>
     <g opacity={fade(s, C.forty - 0.2, C.forty + 0.4) * (1 - z)}>
-      <path d={`M${xp(2030)},${yT(1) - 50} V${yT(1) - 60} H${xp(2070)} V${yT(1) - 50}`} fill="none" stroke={DAY.ink2} strokeWidth={1.5} />
-      <Tag x={xp(2050)} y={yT(1) - 70} t="if it isn't: they run the 40 years they are built for" size={22} c={RED} anchor="middle" /></g>
-    {/* bottom panel: still in the air */}
-    <g opacity={air}>
-      <line x1={l} x2={r} y1={B.b} y2={B.b} stroke={DAY.ink2} strokeWidth={1.5} />
-      <Tag x={l} y={B.t - 22} t="… and how much of it is still in the air" size={26} c={DAY.ink} />
-      {aB.length > 1 && <><path d={area(aB, B.b)} fill={RED} fillOpacity={0.14} /><path d={pathOf(aB)} fill="none" stroke={RED} strokeWidth={3} strokeDasharray="10 7" /></>}
-      {aG.length > 1 && <><path d={area(aG, B.b)} fill={AMBER} fillOpacity={0.2} /><path d={pathOf(aG)} fill="none" stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" /></>}
-      {aB.length > 1 && <circle cx={last(aB)[0]} cy={last(aB)[1]} r={5} fill={RED} stroke={DAY.paper} strokeWidth={2} />}
-      {aG.length > 1 && <circle cx={last(aG)[0]} cy={last(aG)[1]} r={5} fill={AMBER} stroke={DAY.paper} strokeWidth={2} />}
-    </g>
-    <g opacity={fade(s, C.centuries - 0.2, C.centuries + 0.5)}>
-      <Tag x={r + 24} y={yB(AIR_B[AIR_B.length - 1][1]) - 4} t="a quarter or more still there" size={24} c={RED} />
-      <Tag x={r + 24} y={yB(AIR_B[AIR_B.length - 1][1]) + 24} t="in the 2500s" size={24} c={RED} />
-      <Tag x={r + 24} y={yB(AIR_G[AIR_G.length - 1][1]) + 26} t="far less if the bet pays" size={20} c={AMBER} mono />
-    </g>
-    <g opacity={fade(s, C.bet - 0.2, C.bet + 0.4)}>
-      <line x1={l} x2={r} y1={B.b + 40} y2={B.b + 40} stroke={DAY.ink2} strokeWidth={0} />
-      {ticks.map((y) => <Tag key={y} x={xp(y)} y={B.b + 34} t={String(y)} size={19} c={DAY.mute} anchor="middle" mono />)}
-      {ticks.map((y) => <line key={'t' + y} x1={xp(y)} x2={xp(y)} y1={B.b} y2={B.b + 8} stroke={DAY.mute} opacity={tickO} />)}
-    </g>
+      <path d={`M${xp(2030)},${yp(pk[1]) - 30} V${yp(pk[1]) - 40} H${xp(2070)} V${yp(pk[1]) - 30}`} fill="none" stroke={DAY.ink2} strokeWidth={1.5} />
+      <Tag x={xp(2050)} y={yp(pk[1]) - 52} t="if it isn't: they run the 40 years they are built for" size={22} c={RED} anchor="middle" /></g>
+    <g opacity={fade(s, C.carbon - 0.1, C.carbon + 0.4) * (1 - z)}><Tag x={xp(2071)} y={yp(pk[1]) + 30} t="then it decays slowly" size={20} c={DAY.mute} mono /></g>
+    <g opacity={fade(s, C.centuries - 0.3, C.centuries + 0.3)}>
+      <Tag x={P.r + 20} y={yp(at(AIR_B, 2527)) - 6} t="a quarter is still" size={26} c={RED} />
+      <Tag x={P.r + 20} y={yp(at(AIR_B, 2527)) + 24} t="there in 2527" size={26} c={RED} />
+      <Tag x={P.r + 20} y={yp(at(AIR_G, 2527)) + 28} t="if the bet pays: far less" size={20} c={AMBER} mono /></g>
   </Svg>
-    <DayTitle t="The bet" sub={z > 0.5 ? 'linear time, zoomed out to five centuries' : 'natural gas now, clean power later · linear time'} />
-    <SimTag t="illustrative" o={fade(s, C.bet - 0.2, C.bet + 0.4)} />
-    <Svg><Src t="Gas plant design life ~40 years (IEA) · CO₂ still in the air: IPCC carbon-cycle impulse response (Joos et al. 2013, multi-model mean) · emission shapes illustrative, not the simulation" /></Svg>
+    <DayTitle t="The bet" sub={z > 0.5 ? 'illustrative · linear time, zoomed out to five centuries' : 'natural gas now, clean power later · illustrative · linear time'} />
+    <Svg><Src t="Gas plant design life ~40 years (IEA) · CO₂ remaining: IPCC carbon-cycle impulse response (Joos et al. 2013, multi-model mean) · emission shapes illustrative" /></Svg>
   </AbsoluteFill>;
 };
 
 // =============== 007 (L95) the price: a panel's price per watt, then the price of the electricity it makes ===============
-// Left: module price (Our World in Data, 1975-2025) with a price tag riding the line down; the axis rescales to 2010-25.
-// Then, on "in sunny places", the same space shows the price of electricity per kWh: new gas plants (a range), solar's world
-// average, solar's record bid. Right: the slot for Geoff's Blender exploded panel (docs/blender_prompts.md).
+// A: module price (Our World in Data, 1975-2025), a price tag riding the line down; the axis rescales to 2010-25.
+// B, on "in sunny places": the price of electricity from new plants (Lazard's yearly mean, US, unsubsidised, cents per kWh):
+// solar's line falls through the grey band of new gas and coal and stays under it; the crossing is the claim; the record bid
+// in a sunny place (Saudi Arabia, 2021) is the cheapest electricity ever sold. Right: the slot for Geoff's Blender panel.
 const PR = price as [number, number][];
+// Lazard LCOE (v14 2020 historical means, v15 2021), US$/MWh -> US cents/kWh
+const LZ_YEARS = [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021];
+const LZ_SOL = [35.9, 24.8, 15.7, 12.5, 9.8, 7.9, 6.4, 5.5, 5.0, 4.3, 4.0, 3.7, 3.6];
+const LZ_GAS = [8.3, 8.3, 7.6, 7.5, 7.4, 7.4, 6.4, 6.3, 6.0, 5.8, 5.6, 5.9, 6.0];
+const LZ_COAL = [11.1, 11.1, 11.1, 10.2, 10.5, 10.9, 10.8, 10.2, 10.2, 10.2, 10.9, 11.2, 10.8];
 export const PRICE_CUE = {a: cue('L95', 'A'), factory: cue('L95', 'factory'), rising: cue('L95', 'rising'), steadily: cue('L95', 'steadily'),
   and: cue('L95', 'and', 2), sunny: cue('L95', 'sunny'), cheapest: cue('L95', 'cheapest'), ever: cue('L95', 'ever'), end: cue('L95', 'The', 2)};
 export const Price: React.FC = () => {
   const s = useT(), C = PRICE_CUE;
-  const z = smooth(u01(s, C.steadily - 0.3, C.steadily + 1.2)), B = smooth(u01(s, C.and - 0.1, C.sunny + 0.3));
+  const z = smooth(u01(s, C.steadily - 0.3, C.steadily + 1.0)), B = smooth(u01(s, C.and - 0.2, C.sunny + 0.1));
   const P = {l: 230, r: 1150, t: 270, b: 820};
   const X0 = lerp(1975, 2010, z), X1 = 2025.6, Y1 = lerp(140, 3, z);
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (Math.min(v, Y1 * 1.1) / Y1) * (P.b - P.t);
@@ -148,9 +149,14 @@ export const Price: React.FC = () => {
   const yt = z < 0.5 ? [0, 20, 40, 60, 80, 100, 120, 140] : [0, 0.5, 1, 1.5, 2, 2.5, 3], xt = z < 0.5 ? [1975, 1985, 1995, 2005, 2015, 2025] : [2010, 2015, 2020, 2025];
   const to = z < 0.5 ? 1 - z * 2 : z * 2 - 1;
   const money = (v: number) => v >= 1 ? `$${v.toFixed(0)}` : `$${v.toFixed(2)}`;
-  // electricity, US cents per kWh
-  const E = {l: 330, r: 1150}, ex = (c: number) => E.l + (c / 12) * (E.r - E.l);
-  const rows: [string, string, number, number][] = [['new gas power plants', 'US, unsubsidised (Lazard 2024)', 4.5, 10.8], ['solar, world average', 'utility scale, 2024 (IRENA)', 4.3, 4.3], ['solar in sunny places', 'record bid, Saudi Arabia 2021', 1.04, 1.04]];
+  // B: electricity, cents per kWh; draws 2009 -> 2021 then zooms the y axis 0-36 -> 0-12 so the crossing and the record read
+  const ez = smooth(u01(s, C.cheapest - 0.6, C.cheapest + 0.6)), EY = lerp(37, 12, ez);
+  const ex = (y: number) => P.l + ((y - 2008.5) / (2022.5 - 2008.5)) * (P.r - P.l), ey = (c: number) => P.b - (Math.min(c, EY * 1.08) / EY) * (P.b - P.t);
+  const eDraw = lerp(2009, 2021, smooth(u01(s, C.sunny - 0.1, C.cheapest + 0.1)));
+  const ser = (v: number[]) => LZ_YEARS.map((y, i) => [y, v[i]] as [number, number]).filter(([y]) => y <= eDraw + 1e-6);
+  const sol = ser(LZ_SOL), gas = ser(LZ_GAS), coal = ser(LZ_COAL);
+  const bandD = gas.length > 1 ? pathOf(coal.map(([y, v]) => [ex(y), ey(v)])) + gas.slice().reverse().map(([y, v]) => `L${ex(y).toFixed(1)},${ey(v).toFixed(1)}`).join('') + 'Z' : '';
+  const rec = fade(s, C.ever - 0.3, C.ever + 0.2);
   return <AbsoluteFill style={{background: DAY.paper}}>
     <Svg><defs><SolarGrad id="pv" x1={0} y1={1} x2={1} y2={0} /><SolarGrad id="pvA" x1={0} y1={1} x2={1} y2={0} o={0.22} /></defs>
       {/* A: the panel */}
@@ -163,31 +169,33 @@ export const Price: React.FC = () => {
           {pts.length > 1 && <path d={dP + `L${xp(head[0])},${P.b}L${xp(pts[0][0])},${P.b}Z`} fill="url(#pvA)" />}
           <path d={dP} fill="none" stroke="url(#pv)" strokeWidth={4} strokeLinejoin="round" />
         </svg>
-        {/* the price tag rides the line */}
         {s > C.factory - 0.1 && (() => { const x = xp(head[0]), y = Math.max(P.t - 20, yp(head[1])), lab = `${money(head[1])} a watt`;
           return <g transform={`translate(${x + 14},${y - 30})`}><path d={`M0,30 L18,6 H${30 + lab.length * 15} V54 H18 Z`} fill={DAY.ink} />
             <circle cx={18} cy={30} r={4} fill={DAY.paper} /><Tag x={30} y={40} t={lab} size={26} c="#FFFFFF" mono /></g>; })()}
-        <g opacity={fade(s, C.steadily + 0.6, C.steadily + 1.0)}><Tag x={P.l + 20} y={P.t + 10} t="about 1,100 times cheaper than in 1975" size={30} c={DAY.ink} /></g>
+        <g opacity={fade(s, C.steadily + 0.5, C.steadily + 0.9)}><Tag x={P.l + 30} y={P.t + 20} t="about 1,100 times cheaper than in 1975" size={30} c={DAY.ink} /></g>
       </g>
       {/* B: the electricity */}
       {B > 0 && <g opacity={B}>
-        <line x1={E.l} x2={E.r} y1={760} y2={760} stroke={DAY.ink2} strokeWidth={1.5} />
-        {[0, 2, 4, 6, 8, 10, 12].map((c) => <g key={c}><line x1={ex(c)} x2={ex(c)} y1={330} y2={760} stroke={DAY.line} strokeOpacity={0.3} />
-          <Tag x={ex(c)} y={796} t={`${c}¢`} size={20} c={DAY.mute} anchor="middle" mono /></g>)}
-        {rows.map(([n, sub, a, b], i) => { const y = 400 + i * 130, o = fade(s, C.sunny - 0.2 + i * 0.5, C.sunny + 0.2 + i * 0.5), solar = i > 0;
-          return <g key={n} opacity={o}>
-            <Tag x={E.l - 24} y={y + 4} t={n} size={28} c={DAY.ink} anchor="end" /><Tag x={E.l - 24} y={y + 32} t={sub} size={17} c={DAY.mute} anchor="end" mono />
-            {a !== b ? <line x1={ex(a)} x2={ex(b)} y1={y - 4} y2={y - 4} stroke={DAY.slate} strokeWidth={12} strokeLinecap="round" />
-              : <circle cx={ex(a)} cy={y - 4} r={12} fill={solar ? 'url(#pv)' : DAY.slate} stroke={DAY.paper} strokeWidth={3} />}
-            <Tag x={(a !== b ? ex(b) : ex(a)) + 22} y={y + 4} t={a !== b ? `${a}–${b}¢` : `${a}¢`} size={26} c={DAY.ink} mono />
-          </g>; })}
-        <g opacity={fade(s, C.cheapest, C.cheapest + 0.4)}><Tag x={ex(1.04) - 14} y={700} t="the cheapest electricity ever sold" size={26} c={SOL.cell} /></g>
-        <Tag x={E.l} y={862} t="US cents per kilowatt-hour of electricity · linear" size={20} c={DAY.mute} mono />
+        {(ez < 0.5 ? [0, 10, 20, 30] : [0, 2, 4, 6, 8, 10, 12]).map((c) => <g key={c} opacity={ez < 0.5 ? 1 - 2 * ez : 2 * ez - 1}>
+          <line x1={P.l} x2={P.r} y1={ey(c)} y2={ey(c)} stroke={DAY.line} strokeOpacity={0.35} /><Tag x={P.l - 16} y={ey(c) + 7} t={`${c}¢`} size={19} c={DAY.mute} anchor="end" mono /></g>)}
+        {[2010, 2013, 2016, 2019, 2022].map((y) => <Tag key={y} x={ex(y)} y={P.b + 36} t={String(y)} size={19} c={DAY.mute} anchor="middle" mono />)}
+        <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
+        <svg x={P.l} y={P.t - 40} width={P.r - P.l + 4} height={P.b - P.t + 41} viewBox={`${P.l} ${P.t - 40} ${P.r - P.l + 4} ${P.b - P.t + 41}`}>
+          {bandD && <path d={bandD} fill={DAY.mute} fillOpacity={0.3} />}
+          {sol.length > 1 && <path d={pathOf(sol.map(([y, v]) => [ex(y), ey(v)]))} fill="none" stroke="url(#pv)" strokeWidth={4.5} strokeLinejoin="round" />}
+        </svg>
+        {gas.length > 1 && <Tag x={ex(gas[gas.length - 1][0]) + 14} y={ey((gas[gas.length - 1][1] + coal[coal.length - 1][1]) / 2) + 8} t="new gas and coal" size={24} c={DAY.ink2} />}
+        {sol.length > 1 && <Tag x={ex(sol[sol.length - 1][0]) + 14} y={ey(sol[sol.length - 1][1]) + 26} t="new solar" size={26} c={SOL.cell} />}
+        <g opacity={fade(s, C.cheapest - 0.4, C.cheapest)}><circle cx={ex(2016)} cy={ey(5.9)} r={9} fill="none" stroke={DAY.ink} strokeWidth={2.5} />
+          <Tag x={ex(2016) + 6} y={ey(5.9) - 22} t="cheaper than new gas and coal" size={22} c={DAY.ink} /></g>
+        <g opacity={rec}><circle cx={ex(2021)} cy={ey(1.04)} r={10} fill="url(#pv)" stroke={DAY.paper} strokeWidth={3} />
+          <Tag x={ex(2021) - 18} y={ey(1.04) - 20} t="1.04¢: the cheapest ever sold" size={26} c={SOL.cell} anchor="end" />
+          <Tag x={ex(2021) - 18} y={ey(1.04) + 34} t="record bid, sunny Saudi Arabia, 2021" size={18} c={DAY.mute} anchor="end" mono /></g>
       </g>}
     </Svg>
     <Placeholder inset={[1250, 240, 560, 600]} t="exploded, rotating solar panel: glass, EVA, cells, EVA, backsheet, frame, junction box" note="Blender, Geoff's local session · docs/blender_prompts.md" />
-    <DayTitle t={B > 0.5 ? 'The price of solar electricity' : 'The price of a solar panel'} sub={B > 0.5 ? 'what a kilowatt-hour costs from a new plant' : 'US dollars per watt of panel, adjusted for inflation · linear'} />
-    <Svg><Src t={B > 0.5 ? 'Electricity cost of new plants: Lazard LCOE+ 2024 (US, unsubsidised) · IRENA Renewable Power Generation Costs 2024 · record: Al Shuaibah PV tender, Saudi Arabia, 2021'
+    <DayTitle t={B > 0.5 ? 'The price of solar electricity' : 'The price of a solar panel'} sub={B > 0.5 ? 'US cents per kilowatt-hour from a new power plant · linear' : 'US dollars per watt of panel, adjusted for inflation · linear'} />
+    <Svg><Src t={B > 0.5 ? 'Electricity from new plants: Lazard LCOE (v14, v15), yearly means, US, unsubsidised · record: Al Shuaibah PV tender, Saudi Arabia, 2021'
       : 'Solar PV module prices: IRENA and Nemet (2009), via Our World in Data · 2024 US$ per watt · axis rescaled to 2010–2025 (same data)'} /></Svg>
   </AbsoluteFill>;
 };
@@ -215,7 +223,7 @@ export const Capacity: React.FC = () => {
   const three = fade(s, C.three - 0.1, C.three + 0.4), early = fade(s, C.early - 0.1, C.early + 0.4), was = fade(s, C.four - 0.3, C.four + 0.3);
   const x3 = fade(s, C.times - 0.2, C.times + 0.3);
   const mod = fade(s, C.even - 0.1, C.even + 0.5), lit = smooth(u01(s, C.tenth - 0.3, C.tenth + 0.9)) * 8.6;
-  const M = {x: 1290, y: 300, c: 46, g: 4};                                // the module: 10 x 10 cells
+  const M = {x: 1320, y: 330, c: 40, g: 4};                                // the module: 10 x 10 cells
   return <AbsoluteFill style={{background: DAY.paper}}><Svg>
     <defs><SolarGrad id="pvF" x1={0} y1={1} x2={1} y2={0} /><SolarGrad id="pvE" x1={0} y1={1} x2={1} y2={0} o={0.45} /><SolarGrad id="pvC" x1={0} y1={1} x2={1} y2={0} /></defs>
     {[1, 2].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.4} />
@@ -242,8 +250,8 @@ export const Capacity: React.FC = () => {
         return <g key={i}><rect x={cx} y={cy} width={M.c} height={M.c} rx={3} fill="#E8EBEF" />
           {f > 0 && <rect x={cx} y={cy} width={M.c * f} height={M.c} rx={3} fill="url(#pvC)" />}</g>; })}
       <Tag x={M.x - 14} y={M.y - 40} t="all the world's electricity, 2025" size={28} c={DAY.ink} />
-      <Tag x={M.x - 14} y={M.y + 10 * (M.c + M.g) + 52} t="1 cell = 1%" size={20} c={DAY.mute} mono />
-      <g opacity={fade(s, C.tenth + 0.2, C.tenth + 0.6)}><Tag x={M.x - 14} y={M.y + 10 * (M.c + M.g) + 92} t="solar: under a tenth (about 8.6%)" size={32} c={DAY.ink} /></g>
+      <Tag x={M.x - 14} y={M.y + 10 * (M.c + M.g) + 44} t="1 cell = 1%" size={20} c={DAY.mute} mono />
+      <g opacity={fade(s, C.tenth + 0.2, C.tenth + 0.6)}><Tag x={M.x - 14} y={M.y + 10 * (M.c + M.g) + 86} t="solar: under a tenth" size={34} c={DAY.ink} /></g>
     </g>
   </Svg>
     <DayTitle t="The world's solar fleet" sub="installed capacity at each year's end · terawatts · linear" />
@@ -251,39 +259,55 @@ export const Capacity: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// =============== 013 (L95) energy per kilogram: the same 1 kg cell, the energy packed into it (1 dot = 10 Wh) ===============
-export const WH_CUE = {by: cue('L95', 'By'), best: cue('L95', 'best'), twice: cue('L95', 'twice'), kilogram: cue('L95', 'kilogram'), today: cue('L95', "today's,")};
+// =============== 013 (L95) energy per kilogram (docs/viz_audit.md §2.3 I1, "the shift clock") ===============
+// Left: the same 1 kg cell, the energy packed into it as dots (1 dot = 10 Wh): today's best ~300 Wh, the mid-2030s ~600 Wh,
+// twice as dense in the same volume. Right: what that buys a humanoid robot with the same battery weight, on a 24-hour dial:
+// about 4 hours a charge today (maker specs: 2-5 h), a full 8-hour shift at twice the density.
+export const WH_CUE = {by: cue('L95', 'By'), mid: cue('L95', 'midtwenty'), best: cue('L95', 'best'), twice: cue('L95', 'twice'), kilogram: cue('L95', 'kilogram'), today: cue('L95', "today's,")};
 export const WhKg: React.FC = () => {
   const s = useT(), C = WH_CUE;
-  const cw = 360, chh = 560, y0 = 250, xa = 520, xb = 1140;
-  const Cell: React.FC<{x: number; n: number; u: number; label: string; sub: string; sim?: boolean}> = ({x, n, u, label, sub, sim}) => {
-    const cols = sim ? 6 : 6, rows = Math.ceil(n / cols), shown = Math.round(n * u);
-    const px = (cw - 80) / (cols - 1), py = (chh - 120) / Math.max(1, (sim ? 10 : 10) - 1);
-    return <g>
-      <rect x={x} y={y0 + 24} width={cw} height={chh} rx={26} fill={DAY.paper2} stroke={DAY.ink2} strokeWidth={3} />
-      <rect x={x + cw / 2 - 50} y={y0} width={100} height={28} rx={6} fill={DAY.ink2} />
-      {Array.from({length: shown}, (_, i) => { const c = i % cols, r = Math.floor(i / cols), yy = y0 + 24 + chh - 60 - r * (py / (sim ? 1 : 2)) * (sim ? 1 : 1);
-        const k = sim ? 1 : 2;   // today's 30 dots spread over the whole cell (half as dense); the mid-2030s 60 fill the same volume
-        const yv = y0 + 24 + chh - 60 - (r * k) * (py / 2) * (sim ? 1 : 1);
-        return <circle key={i} cx={x + 40 + c * px} cy={sim ? yy : yv} r={13} fill={sim ? DAY.cool : DAY.slate} opacity={sim ? 0.95 : 1} />; })}
-      <Tag x={x + cw / 2} y={y0 + chh + 80} t={label} size={34} c={DAY.ink} anchor="middle" />
-      <Tag x={x + cw / 2} y={y0 + chh + 112} t={sub} size={20} c={DAY.mute} anchor="middle" mono />
-      <rect x={x - 62} y={y0 + chh / 2 - 10} width={50} height={40} rx={6} fill="none" stroke={DAY.mute} strokeWidth={1.5} />
-      <Tag x={x - 37} y={y0 + chh / 2 + 17} t="1 kg" size={17} c={DAY.mute} anchor="middle" mono />
-      {void rows}
-    </g>;
-  };
-  const a = smooth(u01(s, C.best - 0.2, C.best + 1.0)), b = smooth(u01(s, C.twice - 0.1, C.kilogram + 0.4));
+  const a = smooth(u01(s, C.best - 0.3, C.best + 0.7)), b = smooth(u01(s, C.twice - 0.2, C.kilogram + 0.3));
+  // the cell: 6 columns x 10 rows of slots; today's 30 dots sit in every other row, the mid-2030s fills the rest
+  const cx0 = 330, cy0 = 270, cw = 380, chh = 560, cols = 6, rows = 10, px = (cw - 90) / (cols - 1), py = (chh - 110) / (rows - 1);
+  const dots: React.ReactNode[] = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const i = r * cols + c, today = r % 2 === 0, k = today ? Math.floor(i / 2) : 30 + Math.floor(i / 2);
+    const on = today ? a * 30 > k : b * 30 > k - 30;
+    if (!on) continue;
+    dots.push(<circle key={i} cx={cx0 + 45 + c * px} cy={cy0 + chh - 55 - r * py} r={14} fill={today ? DAY.slate : DAY.cool} />);
+  }
+  const D = {x: 1340, y: 560, r: 250};
+  const arc = (h0: number, h1: number, r: number) => { const p = (h: number) => [D.x + r * Math.sin(h / 24 * 2 * Math.PI), D.y - r * Math.cos(h / 24 * 2 * Math.PI)];
+    const [x0, y0] = p(h0), [x1, y1] = p(h1); return `M${x0},${y0} A${r},${r} 0 ${h1 - h0 > 12 ? 1 : 0},1 ${x1},${y1}`; };
+  const hA = 4 * a, hB = 4 + 4 * b, start = 8;                             // the shift starts at 08:00
   return <AbsoluteFill style={{background: DAY.paper}}><Svg>
-    <g opacity={fade(s, C.by - 0.1, C.by + 0.4)}><Cell x={xa} n={30} u={a} label="best cells today" sub="~300 Wh per kg · lithium-ion" /></g>
-    <g opacity={fade(s, C.twice - 0.3, C.twice + 0.1)}><Cell x={xb} n={60} u={b} label="mid-2030s" sub="~600 Wh per kg · simulation" sim /></g>
-    <g opacity={fade(s, C.kilogram, C.kilogram + 0.4)}><Tag x={(xa + cw + xb) / 2} y={y0 + chh / 2 + 40} t="×2" size={84} c={DAY.ink} anchor="middle" /></g>
-    <g opacity={fade(s, C.by, C.by + 0.4)}><circle cx={1640} cy={y0 + 60} r={13} fill={DAY.slate} /><Tag x={1664} y={y0 + 68} t="= 10 Wh" size={24} c={DAY.ink} mono />
-      <Tag x={1626} y={y0 + 110} t="same size," size={22} c={DAY.mute} mono /><Tag x={1626} y={y0 + 138} t="same weight" size={22} c={DAY.mute} mono /></g>
+    {/* the cell */}
+    <g opacity={fade(s, C.by - 0.1, C.by + 0.4)}>
+      <rect x={cx0} y={cy0 + 26} width={cw} height={chh} rx={28} fill={DAY.paper2} stroke={DAY.ink2} strokeWidth={3} />
+      <rect x={cx0 + cw / 2 - 55} y={cy0} width={110} height={30} rx={6} fill={DAY.ink2} />
+      {dots}
+      <Tag x={cx0 + cw / 2} y={cy0 + chh + 80} t="1 kg of battery cell" size={30} c={DAY.ink} anchor="middle" />
+      <circle cx={cx0 - 80} cy={cy0 + 120} r={14} fill={DAY.slate} /><Tag x={cx0 - 58} y={cy0 + 128} t="10 Wh" size={20} c={DAY.ink} mono />
+      <g opacity={fade(s, C.best, C.best + 0.4)}><Tag x={cx0 - 30} y={cy0 + 210} t="today's best" size={26} c={DAY.ink} anchor="end" /><Tag x={cx0 - 30} y={cy0 + 240} t="~300 Wh" size={22} c={DAY.mute} anchor="end" mono /></g>
+      <g opacity={fade(s, C.twice, C.twice + 0.4)}><circle cx={cx0 - 80} cy={cy0 + 320} r={14} fill={DAY.cool} />
+        <Tag x={cx0 - 30} y={cy0 + 380} t="mid-2030s" size={26} c={DAY.coolD} anchor="end" /><Tag x={cx0 - 30} y={cy0 + 410} t="~600 Wh, same cell" size={22} c={DAY.mute} anchor="end" mono /></g>
+    </g>
+    {/* the shift clock */}
+    <g opacity={fade(s, C.best - 0.2, C.best + 0.3)}>
+      <circle cx={D.x} cy={D.y} r={D.r} fill="#FFFFFF" fillOpacity={0.5} stroke={DAY.ink2} strokeWidth={2} />
+      {Array.from({length: 24}, (_, h) => { const an = h / 24 * 2 * Math.PI, r0 = D.r - (h % 6 === 0 ? 22 : 12);
+        return <line key={h} x1={D.x + r0 * Math.sin(an)} y1={D.y - r0 * Math.cos(an)} x2={D.x + D.r * Math.sin(an)} y2={D.y - D.r * Math.cos(an)} stroke={DAY.ink2} strokeWidth={h % 6 === 0 ? 2 : 1} />; })}
+      {[0, 6, 12, 18].map((h) => <Tag key={h} x={D.x + (D.r - 48) * Math.sin(h / 24 * 2 * Math.PI)} y={D.y - (D.r - 48) * Math.cos(h / 24 * 2 * Math.PI) + 8} t={`${String(h).padStart(2, '0')}:00`} size={18} c={DAY.mute} anchor="middle" mono />)}
+      {hA > 0.05 && <path d={arc(start, start + hA, D.r - 70)} fill="none" stroke={DAY.slate} strokeWidth={34} />}
+      {b > 0.01 && <path d={arc(start + 4, start + hB, D.r - 70)} fill="none" stroke={DAY.cool} strokeWidth={34} />}
+      <Tag x={D.x} y={D.y - 10} t={b > 0.9 ? 'a full shift' : `${Math.round(hA + (hB - 4) * (b > 0 ? 1 : 0))} hours`} size={44} c={DAY.ink} anchor="middle" />
+      <Tag x={D.x} y={D.y + 26} t="a humanoid robot, one charge" size={20} c={DAY.mute} anchor="middle" mono />
+      <Tag x={D.x} y={D.y + 52} t="same battery weight" size={20} c={DAY.mute} anchor="middle" mono />
+    </g>
   </Svg>
-    <DayTitle t="Energy packed into a kilogram" sub="battery cells of the same weight · each dot is 10 watt-hours" />
-    <SimTag o={fade(s, C.twice - 0.3, C.twice + 0.1)} />
-    <Svg><Src t="Best lithium-ion cells in mass production ≈ 250–300 Wh/kg (maker specifications) · sodium-ion ≈ 175 Wh/kg (CATL Naxtra, 2025) · ×2 by the mid-2030s is the simulation" /></Svg>
+    <DayTitle t="Energy packed into a kilogram" sub="the same cell, twice the energy: twice the working hours" />
+    <SimTag at={C.twice} light />
+    <Svg><Src t="Best lithium-ion cells in mass production ≈ 250–300 Wh/kg (maker specs) · humanoid robots today ≈ 2–5 h a charge (maker specs) · ×2 by the mid-2030s: simulation" /></Svg>
   </AbsoluteFill>;
 };
 
@@ -323,110 +347,132 @@ export const Grid80: React.FC = () => {
       <div style={{fontFamily: 'inherit'}} />
     </div>
     <DayTitle t="Power lines" sub="lengths to scale · the Earth to the Sun" c="#EDF2F7" c2="#9FB0C2" />
-    <Svg><Tag x={110} y={H - 40} t="IEA, Electricity Grids and Secure Energy Transitions (2023): ~80 million km added or refurbished by 2040, equal to the existing grid · Earth–Sun 149.6 million km" size={18} c="#8FA2B6" mono /></Svg>
+    <Svg><Tag x={110} y={SRC_Y} t="IEA, Electricity Grids and Secure Energy Transitions (2023): ~80 million km added or refurbished by 2040, equal to the existing grid · Earth–Sun 149.6 million km" size={18} c="#8FA2B6" mono /></Svg>
   </AbsoluteFill>;
 };
 
-// =============== 024 (L99) how it fits: computing and AI's electricity, both indexed to 1 at the start of 2027 ===============
-// One linear axis. Computing climbs to ×4,556; AI's electricity (×85) barely leaves the floor. Simulation: dashed from "today".
+// =============== 024 (L99) how it fits: the disc budget (docs/viz_audit.md §2.3 L'1; P4's terawatt-disc motif from 003) ===============
+// AI's electricity fills one-terawatt discs (cool) from a sliver at the start of 2027 to 4.35 discs at the end of 2040 (x85);
+// inside, the computing it runs is grain: one dot = all the computing of today; the grain multiplies to 4,556 dots. The discs
+// grow 85 times, the grain 4,556 times: about 50 times more computing per watt. Simulation (wargame v5, Pact, run 4316).
 const SIM = sim as [number, number, number, number][];
 export const FITS_CUE = {better: cue('L99', 'Better'), photonics: cue('L99', 'photonics'), how: cue('L99', 'how'), fits: cue('L99', 'fits'), power: cue('L99', 'power.')};
+const simAt = (y: number, k: 2 | 3) => { for (let i = 1; i < SIM.length; i++) if (y <= SIM[i][0]) { const a = SIM[i - 1], b = SIM[i], u = (y - a[0]) / (b[0] - a[0]); return a[k] + (b[k] - a[k]) * u; } return SIM[SIM.length - 1][k]; };
+const FD = {r: 150, y: 560, xs: [300, 630, 960, 1290, 1620]};
 export const Fits: React.FC = () => {
-  const s = useT(), C = FITS_CUE;
-  const P = {l: 250, r: 1400, t: 240, b: 830}, Y1 = 5000, xp = (y: number) => P.l + ((y - 2027) / (2041 - 2027)) * (P.r - P.l), yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const e0 = SIM[0][2], eMul = SIM[SIM.length - 1][2] / e0, cMul = SIM[SIM.length - 1][3];
-  const dA = lerp(2027, 2040.75, smooth(u01(s, C.better - 0.4, C.photonics + 0.4))), dB = lerp(2027, 2040.75, smooth(u01(s, C.photonics, C.how + 0.4)));
-  const pc = SIM.filter((r) => r[0] <= dA).map((r) => [xp(r[0]), yp(r[3])] as [number, number]);
-  const pe = SIM.filter((r) => r[0] <= dB).map((r) => [xp(r[0]), yp(r[2] / e0)] as [number, number]);
+  const s = useT(), C = FITS_CUE, f = useCurrentFrame(), ref = React.useRef<HTMLCanvasElement>(null);
+  const yr = lerp(2027, 2040.75, smooth(u01(s, C.better - 0.2, C.fits)));
+  const tw = simAt(yr, 2), comp = simAt(yr, 3), e0 = SIM[0][2], eEnd = SIM[SIM.length - 1][2], cEnd = SIM[SIM.length - 1][3];
+  React.useLayoutEffect(() => {
+    const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, 1920, 1080);
+    const n = Math.round(comp); ctx.fillStyle = '#FFFFFF';
+    for (let i = 0; i < n; i++) {
+      // a point uniform over the filled area: pick a terawatt value, then a radius and an angle inside that disc's sector
+      const v = hash(i, 1) * tw, d = Math.floor(v), full = Math.min(1, tw - d), a = (hash(i, 2) * full) * 2 * Math.PI, rr = Math.sqrt(hash(i, 3)) * (FD.r - 6);
+      if (d > 4) continue;
+      const x = FD.xs[d] + rr * Math.sin(a), y = FD.y - rr * Math.cos(a);
+      ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(x, y, n < 60 ? 4 : n < 600 ? 2.4 : 1.6, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }, [f]); // eslint-disable-line
   const gap = fade(s, C.fits - 0.2, C.fits + 0.4);
-  return <AbsoluteFill style={{background: DAY.paper}}><Svg>
-    {[1000, 2000, 3000, 4000, 5000].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.35} />
-      <Tag x={P.l - 16} y={yp(v) + 7} t={`×${fmt(v)}`} size={19} c={DAY.mute} anchor="end" mono /></g>)}
-    <Tag x={P.l - 16} y={P.b + 7} t="×1" size={19} c={DAY.mute} anchor="end" mono />
-    {[2027, 2030, 2033, 2036, 2039].map((y) => <Tag key={y} x={xp(y)} y={P.b + 36} t={String(y)} size={19} c={DAY.mute} anchor="middle" mono />)}
-    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
-    <Tag x={xp(2027)} y={P.b - 14} t="today = 1" size={18} c={DAY.mute} mono />
-    {pc.length > 1 && <path d={pathOf(pc)} fill="none" stroke={DAY.cool} strokeWidth={4} strokeDasharray="12 7" />}
-    {pe.length > 1 && <path d={pathOf(pe)} fill="none" stroke={DAY.slate} strokeWidth={4} strokeDasharray="12 7" />}
-    {pc.length > 1 && <g><circle cx={pc[pc.length - 1][0]} cy={pc[pc.length - 1][1]} r={6} fill={DAY.cool} stroke={DAY.paper} strokeWidth={2} />
-      <Tag x={pc[pc.length - 1][0] + 18} y={pc[pc.length - 1][1] + 10} t={dA > 2040.7 ? `computing ×${fmt(cMul)}` : 'computing'} size={32} c={DAY.coolD} /></g>}
-    {pe.length > 1 && <g><circle cx={pe[pe.length - 1][0]} cy={pe[pe.length - 1][1]} r={6} fill={DAY.slate} stroke={DAY.paper} strokeWidth={2} />
-      <Tag x={pe[pe.length - 1][0] + 18} y={pe[pe.length - 1][1] - 10} t={dB > 2040.7 ? `AI's electricity ×${Math.round(eMul)}` : "AI's electricity"} size={32} c={DAY.ink} /></g>}
-    <g opacity={gap}>
-      <path d={`M${P.r + 6},${yp(eMul) - 34} V${yp(cMul) + 30}`} stroke={DAY.ink2} strokeWidth={1.5} />
-      <Tag x={P.r + 24} y={yp(2300)} t={`about ${Math.round(cMul / eMul / 10) * 10} times more`} size={34} c={DAY.ink} />
-      <Tag x={P.r + 24} y={yp(2300) + 38} t="computing per watt" size={34} c={DAY.ink} />
-      <Tag x={P.r + 24} y={yp(2300) + 76} t="better design, and photonics" size={20} c={DAY.mute} mono />
-    </g>
-  </Svg>
-    <DayTitle t="How it fits" sub="growth from the start of 2027, both indexed to 1 · linear" />
-    <SimTag />
-    <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · computing ×${fmt(cMul)} (H100-equivalents) · AI power ${e0.toFixed(3)} → ${SIM[SIM.length - 1][2].toFixed(2)} TW (×${Math.round(eMul)})`} /></Svg>
+  return <AbsoluteFill style={{background: DAY.paper}}>
+    <Svg>
+      {FD.xs.map((x, i) => { const fr = Math.max(0, Math.min(1, tw - i));
+        return <g key={i}><circle cx={x} cy={FD.y} r={FD.r} fill={DAY.pale} fillOpacity={0.5} stroke={DAY.ink2} strokeOpacity={0.4} strokeWidth={1.2} />
+          {fr > 0 && <path d={sector(x, FD.y, FD.r, 0, fr)} fill={DAY.cool} stroke={DAY.paper} strokeWidth={2} />}</g>; })}
+      <Tag x={FD.xs[0] - FD.r} y={FD.y - FD.r - 30} t="each disc: 1 TW, about China's whole power system today" size={20} c={DAY.mute} mono />
+    </Svg>
+    <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
+    <Svg>
+      <Tag x={FD.xs[4] + FD.r} y={FD.y - FD.r - 30} t={String(Math.floor(yr))} size={44} c={DAY.ink} anchor="end" mono />
+      <g opacity={fade(s, C.better - 0.2, C.better + 0.3)}>
+        <rect x={FD.xs[0] - FD.r} y={FD.y + FD.r + 40} width={22} height={22} fill={DAY.cool} />
+        <Tag x={FD.xs[0] - FD.r + 34} y={FD.y + FD.r + 59} t={`AI's electricity ×${Math.round(tw / e0)}`} size={30} c={DAY.ink} />
+        <circle cx={FD.xs[2] - FD.r + 11} cy={FD.y + FD.r + 51} r={6} fill={DAY.cool} stroke={DAY.ink} strokeWidth={1} />
+        <Tag x={FD.xs[2] - FD.r + 34} y={FD.y + FD.r + 59} t={`computing ×${fmt(comp)} · 1 dot = all of today's`} size={30} c={DAY.ink} />
+      </g>
+      <g opacity={gap}><Tag x={960} y={FD.y + FD.r + 130} t={`about ${Math.round(cEnd / (eEnd / e0) / 10) * 10} times more computing per watt`} size={40} c={DAY.ink} anchor="middle" />
+        <Tag x={960} y={FD.y + FD.r + 166} t="better design, and photonics" size={22} c={DAY.mute} anchor="middle" mono /></g>
+    </Svg>
+    <DayTitle t="How it fits" sub="AI's share of the world's power, and the computing it runs · start of 2027 to end of 2040" />
+    <SimTag at={C.better} light />
+    <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · computing ×${fmt(cEnd)} (H100-equivalents) · AI power ${e0.toFixed(3)} → ${eEnd.toFixed(2)} TW (×${Math.round(eEnd / e0)})`} /></Svg>
   </AbsoluteFill>;
 };
 
-// =============== 030 (L101) fusion gain: the Lawson "onion" ===============
-// Triple product (peak n·T·τE) against peak ion temperature, both linear. The contours of scientific gain Q radiate in nested
-// bands toward ignition; the measured records (Wurzel & Hsu 2022, Table 6) arrive year by year, every device's best climbing
-// toward the bands; the axes zoom out from the region where all experiments sit to show ignition; the simulation's early-2030s
-// reactor (Q > 10) lands, ringed. Laser fusion (NIF, gain > 1 in 2022) uses a different measure and is noted, not plotted.
+// =============== 030 (L101) fusion gain: the Lawson "onion" as a linear zoom ladder (docs/viz_audit.md §2.3 L1) ===============
+// Triple product (peak n·T·τE) against peak ion temperature. The records (Wurzel & Hsu 2022, Table 6) arrive year by year
+// and the axes follow them up (linear, zooming out like the METR chart: the house rule), so the 1969 tokamak and the 1990s
+// records both read; then one last zoom out shows the onion of scientific-gain contours (Q = 0.1, 1, 2, 5, 10, ignition)
+// radiating from the top-left corner, and the simulation's early-2030s reactor lands inside Q = 10. NIF (laser fusion,
+// gain > 1 in 2022) is measured differently: noted, not plotted. The axis transform is isolated in AX (a log exception, if
+// Geoff approves one, changes only AX).
 type LW = {contours: Record<string, [number, number][]>; records: [string, number, number, number][]};
 const LWD = lawson as unknown as LW;
 const BANDS: [string, string, string][] = [['0.1', '1', '#EDE3F2'], ['1', '2', '#DCC8EA'], ['2', '5', '#C6A6E0'], ['5', '10', '#A97FD2'], ['10', 'ign', '#8A56C0']];
-const NAMED = new Set(['JET', 'JT-60U', 'TFTR', 'KSTAR', 'EAST', 'W7-X', 'DIII-D']);
+const NAMED = new Set(['T-3', 'JET', 'JT-60U', 'TFTR', 'KSTAR', 'EAST', 'W7-X', 'Alcator C']);
+const AX = {x: (T: number, X1: number) => T / X1, y: (v: number, Y1: number) => v / Y1};          // linear (house rule)
+const SUP: Record<string, string> = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'};
+const sci = (v: number) => { const e = Math.floor(Math.log10(v) + 1e-9), m = v / 10 ** e; return `${+m.toFixed(1)}×10${String(e).split('').map((c) => SUP[c]).join('')}`; };
+const niceTicks = (top: number) => { const e = 10 ** Math.floor(Math.log10(top)), st = [1, 2, 5].map((k) => k * e).find((k) => top / k <= 6) ?? 10 * e; const out = []; for (let v = st; v <= top * 1.001; v += st) out.push(v); return out; };
+// the ladder: the axes' tops follow the running record (log-interpolated between record years)
+const LAD = (() => { let mv = 0, mt = 0; const ky: [number, number, number][] = [[1966, 6e16, 1.5]];
+  for (const r of [...LWD.records].sort((a, b) => a[1] - b[1])) { mv = Math.max(mv, r[3]); mt = Math.max(mt, r[2]); ky.push([r[1] + 1.5, Math.max(6e16, 1.9 * mv), Math.max(1.5, 1.3 * mt)]); }
+  return ky; })();
+const ladder = (yr: number): [number, number] => { let i = 1; while (i < LAD.length - 1 && LAD[i][0] < yr) i++;
+  const a = LAD[i - 1], b = LAD[i], u = Math.max(0, Math.min(1, (yr - a[0]) / Math.max(0.01, b[0] - a[0])));
+  return [Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), u)), Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), u))]; };
 export const GAIN_CUE = {in: cue('L101', 'In', 1), early: cue('L101', 'early', 1), experimental: cue('L101', 'experimental', 2), releases: cue('L101', 'releases'),
   ten: cue('L101', 'ten'), heat: cue('L101', 'heat'), settles: cue('L101', 'settles'), physics: cue('L101', 'physics.')};
 export const Gain: React.FC = () => {
   const s = useT(), C = GAIN_CUE;
-  const z = smooth(u01(s, C.experimental - 0.2, C.releases + 0.9));
-  const P = {l: 240, r: 1380, t: 230, b: 850}, X1 = 50, Y1 = lerp(9e20, 1.25e22, z);
-  const xp = (T: number) => P.l + (T / X1) * (P.r - P.l), yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const year = lerp(1966, 2020, smooth(u01(s, C.in - 0.3, C.experimental - 0.1)));
-  const cpath = (k: string) => pathOf(LWD.contours[k].map(([T, v]) => [xp(T), yp(v)]));
-  // a band: between contour a (lower) and contour b (upper), closed along the top of the plot
-  const band = (a: string, b: string) => { const A = LWD.contours[a].map(([T, v]) => [xp(T), yp(v)] as [number, number]), B = LWD.contours[b].map(([T, v]) => [xp(T), yp(v)] as [number, number]).reverse();
-    return pathOf(A) + `L${A[A.length - 1][0]},${P.t - 400}L${B[0][0]},${P.t - 400}` + B.map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join('') + `L${B[B.length - 1][0]},${P.t - 400}L${A[0][0]},${P.t - 400}Z`; };
-  const recs = LWD.records.filter((r) => r[1] <= year);
-  const best = new Map<string, [string, number, number, number][]>(); for (const r of LWD.records) { if (!best.has(r[0])) best.set(r[0], []); best.get(r[0])!.push(r); }
-  const simU = snap(u01(s, C.ten - 0.3, C.ten + 0.6)), SIMP: [number, number] = [21, 5.6e21];
+  const year = lerp(1966, 2020, smooth(u01(s, C.in - 0.3, C.releases - 0.2)));
+  const z = smooth(u01(s, C.releases - 0.1, C.ten + 0.2));
+  const [lY, lX] = ladder(year), Y1 = Math.exp(lerp(Math.log(lY), Math.log(1.25e22), z)), X1 = lerp(lX, 50, z);
+  const P = {l: 250, r: 1380, t: 250, b: 850};
+  const xp = (T: number) => P.l + AX.x(T, X1) * (P.r - P.l), yp = (v: number) => P.b - AX.y(v, Y1) * (P.b - P.t);
+  const cpts = (k: string) => LWD.contours[k].map(([T, v]) => [xp(T), yp(v)] as [number, number]);
+  const TOP = P.t - 3000;
+  const band = (a: string, b: string) => { const A = cpts(a), B = cpts(b).reverse();
+    return pathOf(A) + `L${A[A.length - 1][0]},${TOP}L${A[0][0]},${TOP}Z` + pathOf(B) + `L${B[B.length - 1][0]},${TOP}L${B[0][0]},${TOP}Z`; };
+  const byDev = new Map<string, [string, number, number, number][]>(); for (const r of LWD.records) { if (!byDev.has(r[0])) byDev.set(r[0], []); byDev.get(r[0])!.push(r); }
+  const simU = snap(u01(s, C.ten - 0.2, C.ten + 0.5)), SIMP: [number, number] = [21, 5.6e21];
+  const onion = smooth(u01(Math.log(Y1), Math.log(6e20), Math.log(3e21)));
   const labelAt = (k: string, T: number) => { const c = LWD.contours[k]; const p = c.reduce((m, q) => Math.abs(q[0] - T) < Math.abs(m[0] - T) ? q : m, c[0]); return [xp(p[0]), yp(p[1])]; };
   return <AbsoluteFill style={{background: DAY.paper}}><Svg>
     <defs><clipPath id="plot"><rect x={P.l} y={P.t} width={P.r - P.l} height={P.b - P.t} /></clipPath></defs>
     <g clipPath="url(#plot)">
       {BANDS.map(([a, b, c]) => <path key={a} d={band(a, b)} fill={c} fillRule="evenodd" />)}
-      <path d={cpath('ign') + `L${xp(60)},${P.t - 400}L${xp(2)},${P.t - 400}Z`} fill="#6A3A9E" />
-      {['0.1', '1', '2', '5', '10', 'ign'].map((k) => <path key={k} d={cpath(k)} fill="none" stroke={k === 'ign' ? '#3E1E66' : '#FFFFFF'} strokeWidth={k === '1' || k === 'ign' ? 2.5 : 1.2} strokeOpacity={0.9} />)}
+      <path d={pathOf(cpts('ign')) + `L${xp(60)},${TOP}L${xp(2)},${TOP}Z`} fill="#6A3A9E" />
+      {['0.1', '1', '2', '5', '10', 'ign'].map((k) => <path key={k} d={pathOf(cpts(k))} fill="none" stroke={k === 'ign' ? '#3E1E66' : '#FFFFFF'} strokeWidth={k === '1' || k === 'ign' ? 2.5 : 1.2} strokeOpacity={0.9} />)}
     </g>
-    {/* contour names */}
-    {[['1', 'Q = 1 · breakeven', 40, 0], ['10', 'Q = 10', 44, z], ['ign', 'ignition', 40, z], ['0.1', 'Q = 0.1', 44, 1 - z]].map(([k, t, T, o]) => { const [x, y] = labelAt(k as string, T as number);
-      return y > P.t + 10 && y < P.b - 10 ? <g key={k as string} opacity={o as number}><Tag x={x + 10} y={y - 10} t={t as string} size={22} c={k === 'ign' || k === '10' ? '#FFFFFF' : DAY.ink} mono /></g> : null; })}
-    {/* axes */}
+    {([['0.1', 'Q = 0.1', 46, 1 - z], ['1', 'Q = 1 · breakeven', 46, 1], ['10', 'Q = 10', 46, z], ['ign', 'ignition', 46, z]] as [string, string, number, number][]).map(([k, t, T, o]) => { const [x, y] = labelAt(k, T);
+      return y > P.t + 16 && y < P.b - 10 ? <g key={k} opacity={o * onion}><Tag x={x - 8} y={y - 10} t={t} size={21} c={k === 'ign' || k === '10' ? '#FFFFFF' : DAY.ink} anchor="end" mono /></g> : null; })}
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} /><line x1={P.l} x2={P.l} y1={P.t} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
-    {[0, 10, 20, 30, 40, 50].map((T) => <Tag key={T} x={xp(T)} y={P.b + 34} t={String(T)} size={19} c={DAY.mute} anchor="middle" mono />)}
-    <Tag x={P.r} y={P.b + 70} t="plasma temperature at the centre · keV (10 keV ≈ 116 million °C)" size={19} c={DAY.mute} anchor="end" mono />
-    {(z < 0.5 ? [2e20, 4e20, 6e20, 8e20] : [2e21, 4e21, 6e21, 8e21, 10e21, 12e21]).map((v) => <g key={v} opacity={z < 0.5 ? 1 - 2 * z : 2 * z - 1}>
-      <Tag x={P.l - 14} y={yp(v) + 7} t={v < 1e21 ? `${v / 1e20}×10²⁰` : `${v / 1e21}×10²¹`} size={18} c={DAY.mute} anchor="end" mono /></g>)}
-    <Tag x={P.l} y={P.t - 16} t="density × temperature × confinement time (m⁻³ keV s)" size={19} c={DAY.mute} mono />
-    {/* every device's best, joined in time order */}
-    {[...best.entries()].filter(([n]) => NAMED.has(n)).map(([n, rs]) => { const v = rs.filter((r) => r[1] <= year); if (v.length < 2) return null;
-      return <path key={n} d={pathOf(v.map((r) => [xp(r[2]), yp(r[3])]))} fill="none" stroke={DAY.ink2} strokeWidth={1.2} strokeOpacity={0.6} />; })}
-    {recs.map((r, i) => { const a = snap(u01(year, r[1], r[1] + 2.5)), [x, y] = [xp(r[2]), yp(r[3])], last = best.get(r[0])!.filter((q) => q[1] <= year).slice(-1)[0] === r;
+    {niceTicks(X1).map((T) => <Tag key={T} x={xp(T)} y={P.b + 32} t={String(+T.toFixed(1))} size={19} c={DAY.mute} anchor="middle" mono />)}
+    <Tag x={P.r} y={P.b + 64} t="temperature at the centre · keV (10 keV ≈ 116 million °C) · linear, zooming out" size={18} c={DAY.mute} anchor="end" mono />
+    {niceTicks(Y1).map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.25} /><Tag x={P.l - 12} y={yp(v) + 7} t={sci(v)} size={17} c={DAY.mute} anchor="end" mono /></g>)}
+    <Tag x={P.l} y={P.t - 14} t="density × temperature × confinement time (m⁻³ keV s) · linear, zooming out" size={18} c={DAY.mute} mono />
+    {[...byDev.entries()].map(([n, rs]) => { const v = rs.filter((r) => r[1] <= year); if (v.length < 2) return null;
+      return <path key={n} d={pathOf(v.map((r) => [xp(r[2]), yp(r[3])]))} fill="none" stroke={DAY.ink2} strokeWidth={1.2} strokeOpacity={0.55} />; })}
+    {LWD.records.filter((r) => r[1] <= year).map((r, i) => { const a = snap(u01(year, r[1], r[1] + 2)), x = xp(r[2]), y = yp(r[3]);
+      const last = byDev.get(r[0])!.filter((q) => q[1] <= year).slice(-1)[0] === r, fresh = year - r[1] < 6 || NAMED.has(r[0]);
       return <g key={i} opacity={a}><circle cx={x} cy={y} r={7} fill={DAY.ink} stroke={DAY.paper} strokeWidth={2} />
-        {last && NAMED.has(r[0]) && <Tag x={x + 12} y={y - 10} t={`${r[0]} ${r[1]}`} size={19} c={DAY.ink} mono />}</g>; })}
-    <Tag x={P.r - 10} y={P.t + 40} t={String(Math.round(Math.min(2019, year)))} size={44} c={DAY.ink} anchor="end" mono />
+        {last && fresh && x < P.r - 40 && <Tag x={x + 12} y={y - 10} t={`${r[0]} ${r[1]}`} size={18} c={DAY.ink} mono />}</g>; })}
+    <Tag x={P.r - 14} y={P.t + 44} t={String(Math.round(Math.min(2019, year)))} size={44} c={DAY.ink} anchor="end" mono />
     {simU > 0 && <g opacity={simU}><circle cx={xp(SIMP[0])} cy={yp(SIMP[1])} r={10} fill={DAY.cool} stroke="#FFFFFF" strokeWidth={2.5} />
-      <circle cx={xp(SIMP[0])} cy={yp(SIMP[1])} r={22 + 6 * Math.sin(s * 3)} fill="none" stroke="#FFFFFF" strokeWidth={2} strokeDasharray="6 5" />
+      <path d={`M${xp(SIMP[0]) - 22},${yp(SIMP[1])} a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0`} fill="none" stroke="#FFFFFF" strokeWidth={2.5} strokeDasharray="7 5" />
       <Tag x={xp(SIMP[0]) + 34} y={yp(SIMP[1]) - 4} t="early 2030s: Q > 10" size={28} c="#FFFFFF" />
       <Tag x={xp(SIMP[0]) + 34} y={yp(SIMP[1]) + 24} t="simulation" size={20} c="#FFFFFF" mono /></g>}
-    {/* right column */}
     <g opacity={fade(s, C.in, C.in + 0.4)}><Tag x={1440} y={330} t="Q: fusion power out" size={26} c={DAY.ink} /><Tag x={1440} y={362} t="÷ power used to heat" size={26} c={DAY.ink} />
       <Tag x={1440} y={394} t="the plasma" size={26} c={DAY.ink} /><circle cx={1450} cy={440} r={7} fill={DAY.ink} /><Tag x={1466} y={447} t="a record, measured" size={20} c={DAY.mute} mono /></g>
     <g opacity={fade(s, C.heat, C.heat + 0.4)}><Tag x={1440} y={540} t="laser fusion (NIF) passed" size={20} c={DAY.mute} mono /><Tag x={1440} y={566} t="gain 1 in 2022 on its own" size={20} c={DAY.mute} mono />
       <Tag x={1440} y={592} t="measure: not on this chart" size={20} c={DAY.mute} mono /></g>
     <g opacity={fade(s, C.settles, C.settles + 0.4)}><Tag x={1440} y={700} t="settles the physics" size={34} c={DAY.ink} /></g>
   </Svg>
-    <DayTitle t="Fusion gain" sub={z > 0.5 ? 'magnetic confinement · zoomed out to ignition · linear' : 'magnetic confinement · every dot a measured record · linear'} />
-    <SimTag o={simU} />
+    <DayTitle t="Fusion gain" sub="magnetic confinement · every dot a measured record" />
+    <SimTag at={C.ten - 0.2} light />
     <Svg><Src t="Records and Q contours: Wurzel & Hsu, Physics of Plasmas 29, 062103 (2022), peak values; contours for peaked profiles, low impurities · the early-2030s point is the simulation" /></Svg>
   </AbsoluteFill>;
 };

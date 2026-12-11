@@ -16,22 +16,26 @@ import {F_MACHINE, F_NARRATOR} from '../lib/theme';
 import {clamp, cue, rng, smooth, snap} from './kit';
 
 const PACT = (wg5 as unknown as {arms: {Pact: {cls: string; q: number[]}}; typical_good_run: {run_id: number}});
+// Review 6 (Geoff: "the 10,000-run dots need colour"): outcome colours, validated for the black ground with the dataviz validator
+// (dark mode: lightness band, chroma, CVD and normal-vision separation, contrast all pass), always labelled directly.
+export const OUTCOME = {well: '#33AB80', short: '#C78B2C', bad: '#E0507C'};
 export const N = 10000, NS = [...PACT.arms.Pact.cls].filter((c) => c === 'w').length, COLS = 200;
 export const Y = wg5c.years as number[];
 export const C = wg5c.compute as {s10: number[]; s50: number[]; s90: number[]; medoid: number[]};
 export const at = (a: number[], x: number) => { const t = ((x - Y[0]) / (Y[Y.length - 1] - Y[0])) * (Y.length - 1), i = Math.max(0, Math.min(Y.length - 2, Math.floor(t))), u = Math.min(1, Math.max(0, t - i)); return a[i] + (a[i + 1] - a[i]) * u; };
 /** log offset from the median at year x for quantile q, from the real 10/50/90 bands */
 export const ratio = (q: number, x: number) => { const l10 = Math.log(at(C.s10, x) / at(C.s50, x)), l90 = Math.log(at(C.s90, x) / at(C.s50, x)); const z = (q - 0.5) / 0.4; return z < 0 ? -z * l10 : z * l90; };
-export type Dot = {q: number; w1: number; w2: number; ok: boolean; home: number; dest: number; med: boolean};
+export type Dot = {q: number; w1: number; w2: number; ok: boolean; cls: string; home: number; dest: number; med: boolean};
 export const GX = 150, GY = 300, PITCH = 7;
 export const pos = (k: number): [number, number] => [GX + (k % COLS) * PITCH, GY + Math.floor(k / COLS) * PITCH];
 export const SPLIT = GY + Math.ceil(NS / COLS) * PITCH - PITCH / 2;
 
 export const makeDots = () => {
   const r = rng(41); const d: Dot[] = [], P = PACT.arms.Pact;
-  for (let i = 0; i < N; i++) d.push({q: Math.min(0.99, Math.max(0.01, (P.q[i] + 0.5) / 100)), w1: r() * 6.28, w2: 0.5 + r(), ok: P.cls[i] === 'w', home: i, dest: 0, med: false});
+  for (let i = 0; i < N; i++) d.push({q: Math.min(0.99, Math.max(0.01, (P.q[i] + 0.5) / 100)), w1: r() * 6.28, w2: 0.5 + r(), ok: P.cls[i] === 'w', cls: P.cls[i], home: i, dest: 0, med: false});
   d[PACT.typical_good_run.run_id].med = true;
-  [...d.keys()].sort((a, b) => (Number(d[b].ok) - Number(d[a].ok)) || (d[b].q - d[a].q)).forEach((i, k) => { d[i].dest = k; });
+  const rank = (c: string) => (c === 'w' ? 0 : c === 's' ? 1 : 2);
+  [...d.keys()].sort((a, b) => (rank(d[a].cls) - rank(d[b].cls)) || (d[b].q - d[a].q)).forEach((i, k) => { d[i].dest = k; });
   return d;
 };
 
@@ -53,9 +57,10 @@ export const drawGrid = (ctx: CanvasRenderingContext2D, T: number, dots: Dot[], 
     const [x0, y0] = pos(d.home), [x1, y1] = pos(d.dest);
     let x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k;
     if (fly) { const [sx, sy, f] = fly(i); if (f < 1) { x = sx + (x - sx) * f; y = sy + (y - sy) * f; } }
-    const dim = !d.ok ? 1 - 0.6 * dimT : 1;
-    const rad = (0.7 + 1.9 * Math.pow(v, 1.6)) * (0.85 + 0.15 * Math.sin(T * 2.4 + d.w1 * 5));   // always pulsing
-    ctx.fillStyle = `rgba(244,244,240,${(0.22 + 0.72 * v) * dim})`; ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill();
+    const dim = !d.ok ? 1 - 0.5 * dimT : 1;
+    const rad = (1.2 + 1.6 * Math.pow(v, 1.4)) * (0.88 + 0.12 * Math.sin(T * 2.4 + d.w1 * 5));   // always pulsing; size = 2040 compute
+    ctx.globalAlpha = (0.55 + 0.45 * v) * dim; ctx.fillStyle = d.cls === 'w' ? OUTCOME.well : d.cls === 's' ? OUTCOME.short : OUTCOME.bad;
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
   });
   const m = dots.find((d) => d.med)!;
   if (ring > 0) { const [x, y] = pos(m.dest); ctx.strokeStyle = `rgba(245,230,222,${ring})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 14 + 30 * (1 - ring), 0, 7); ctx.stroke(); }
@@ -81,17 +86,45 @@ export const GridTags: React.FC<{T: number; dots: Dot[]; c: GridCues; o: number}
   </Svg>;
 };
 
-/** the five areas, landing as type on their words; then the expert-forecast note (outside the camera) */
+/** Review 6 (Geoff: "simulated / expert forecasts" text bigger, bolder, colour, icons; the SAME size for both groups): two cards
+ *  under the grid (y 690-870, clear of the subtitle band): SIMULATED (white, the SIMULATION tag's dash glyph) and EXPERT FORECASTS
+ *  (lilac, a range-bracket glyph), each item an icon + word landing on its word. Identical type in both cards; colour tells them apart. */
+const SIMC = '#F2F2EE', EXPC = '#B49AF8';
+const Icon: React.FC<{k: string; c: string}> = ({k, c}) => {
+  const st = {fill: 'none', stroke: c, strokeWidth: 2.4, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+  return <svg width={34} height={34} viewBox="0 0 34 34" style={{flex: 'none'}}>
+    {k === 'computing power' && <g {...st}><rect x={9} y={9} width={16} height={16} />{[12, 17, 22].map((v) => <g key={v}><line x1={v} y1={4} x2={v} y2={9} /><line x1={v} y1={25} x2={v} y2={30} /><line x1={4} y1={v} x2={9} y2={v} /><line x1={25} y1={v} x2={30} y2={v} /></g>)}</g>}
+    {k === 'electricity' && <path d="M19 3 L8 19 H16 L14 31 L26 14 H18 Z" fill={c} />}
+    {k === 'robots' && <g {...st}><rect x={5} y={26} width={14} height={5} /><path d="M12 26 L12 17 L22 9 L28 13" /><path d="M28 13 L31 10 M28 13 L31 16" /><circle cx={12} cy={17} r={2} fill={c} /><circle cx={22} cy={9} r={2} fill={c} /></g>}
+    {k === 'factories' && <g {...st}><path d="M3 30 V16 L10 21 V16 L17 21 V16 L24 21 V6 H29 V30 Z" /></g>}
+    {k === 'emissions' && <g {...st}><path d="M9 25 a6 6 0 0 1 1-12 a8 8 0 0 1 15 2 a5 5 0 0 1 0 10 Z" /></g>}
+    {k === 'science' && <g {...st}><path d="M13 4 H21 M14 4 V13 L6 28 H28 L20 13 V4" /><line x1={10} y1={21} x2={24} y2={21} /></g>}
+    {k === 'medicine' && <path d="M13 4 H21 V13 H30 V21 H21 V30 H13 V21 H4 V13 H13 Z" fill={c} />}
+    {k === 'space' && <g {...st}><circle cx={17} cy={17} r={7} /><ellipse cx={17} cy={17} rx={15} ry={5} transform="rotate(-20 17 17)" /></g>}
+  </svg>;
+};
 export const GridAreas: React.FC<{T: number; c: GridCues}> = ({T, c}) => {
   const cExp = cue('L21', 'expert');
-  const EXPERT: [string, number][] = [['science', cue('L21', 'science')], ['medicine', cue('L21', 'medicine')], ['space', cue('L21', 'space')], ['expert forecasts,', cExp], ['not simulated', cExp + 0.3]];
   const AREAS: [string, number][] = [['computing power', cue('L21', 'computing')], ['electricity', cue('L21', 'electricity')], ['robots', cue('L21', 'robots')], ['factories', cue('L21', 'factories')], ['emissions', cue('L21', 'emissions')]];
-  if (T >= c.sort + 0.5 || T < AREAS[0][1] - 0.1) return null;
-  return <div style={{position: 'absolute', left: 1600, top: 300, width: 300, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 27, color: K.white, lineHeight: 1.6, opacity: interpolate(T, [c.sort, c.sort + 0.5], [1, 0], clamp)}}>
-    {AREAS.map(([t, a]) => <div key={t} style={{opacity: snap((T - a) / 0.25), transform: `translateY(${(1 - snap((T - a) / 0.25)) * 10}px)`}}>{t}</div>)}
-    {/* Review 5 N3: the second group is the SAME type (face, size, weight, line height) as the five areas; only its colour differs */}
-    <div style={{marginTop: 26, color: K.mist}}>
-      {EXPERT.map(([t, a]) => <div key={t} style={{whiteSpace: 'nowrap', opacity: snap((T - a) / 0.25), transform: `translateY(${(1 - snap((T - a) / 0.25)) * 10}px)`}}>{t}</div>)}
+  const EXPERT: [string, number][] = [['science', cue('L21', 'science')], ['medicine', cue('L21', 'medicine')], ['space', cue('L21', 'space')]];
+  const t0 = AREAS[0][1] - 0.6;
+  if (T < t0) return null;
+  const card = (a: number) => ({opacity: a, transform: `translateY(${(1 - a) * 12}px)`});
+  const item = (t: string, at: number, col: string) => { const a = snap((T - at) / 0.25);
+    return <div key={t} style={{display: 'flex', alignItems: 'center', gap: 10, marginRight: 30, marginTop: 12, ...card(a)}}><Icon k={t} c={col} />
+      <span style={{fontFamily: F_NARRATOR, fontWeight: 500, fontSize: 32, color: col, whiteSpace: 'nowrap'}}>{t}</span></div>; };
+  const head = (glyph: React.ReactNode, t: string, sub: string, col: string) => <div style={{display: 'flex', alignItems: 'center', gap: 12}}>{glyph}
+    <span style={{fontFamily: F_MACHINE, fontWeight: 600, fontSize: 26, letterSpacing: '0.14em', color: col}}>{t}</span>
+    <span style={{fontFamily: F_MACHINE, fontSize: 20, color: col, opacity: 0.75}}>{sub}</span></div>;
+  return <>
+    <div style={{position: 'absolute', left: 150, top: 690, width: 760, ...card(snap((T - t0) / 0.4))}}>
+      {head(<svg width={30} height={6}><rect x={0} y={1} width={11} height={4} fill={SIMC} /><rect x={17} y={1} width={11} height={4} fill={SIMC} /></svg>, 'SIMULATED', 'my model, 10,000 runs', SIMC)}
+      <div style={{display: 'flex', flexWrap: 'wrap'}}>{AREAS.map(([t, a]) => item(t, a, SIMC))}</div>
     </div>
-  </div>;
+    <div style={{position: 'absolute', left: 990, top: 690, width: 620, ...card(snap((T - EXPERT[0][1] + 0.4) / 0.4))}}>
+      {head(<svg width={30} height={16}><line x1={2} y1={2} x2={2} y2={14} stroke={EXPC} strokeWidth={2.5} /><line x1={28} y1={2} x2={28} y2={14} stroke={EXPC} strokeWidth={2.5} /><line x1={2} y1={8} x2={28} y2={8} stroke={EXPC} strokeWidth={2} /><circle cx={15} cy={8} r={4} fill={EXPC} /></svg>,
+        'EXPERT FORECASTS', T >= cExp ? 'not simulated' : '', EXPC)}
+      <div style={{display: 'flex', flexWrap: 'wrap'}}>{EXPERT.map(([t, a]) => item(t, a, EXPC))}</div>
+    </div>
+  </>;
 };

@@ -90,9 +90,9 @@ export const ScaleBar: React.FC<{cam: THREE.Camera; op?: number}> = ({cam, op = 
   </svg>;
 };
 
-export const Key: React.FC<{op?: number; voxel?: number}> = ({op = 1, voxel = 1}) => <>
-  <Txt x={1848} y={70} s={26} a="right" op={op}>1 cube = 1 trillion hours of work a year</Txt>
-  <Txt x={1848} y={106} s={22} c={VC.dim} a="right" op={op * voxel}>1 voxel = 1 billion hours</Txt>
+export const Key: React.FC<{op?: number; voxel?: number; y?: number}> = ({op = 1, voxel = 1, y = 70}) => <>
+  <Txt x={1848} y={y} s={26} a="right" op={op}>1 cube = 1 trillion hours of work a year</Txt>
+  <Txt x={1848} y={y + 36} s={22} c={VC.dim} a="right" op={op * voxel}>1 voxel = 1 billion hours</Txt>
 </>;
 export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <Txt x={120} y={1056} s={18} c={VC.dim} op={op}>{onScreen(text)}</Txt>;
 

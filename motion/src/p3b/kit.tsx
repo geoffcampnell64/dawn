@@ -4,7 +4,8 @@ import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFr
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
 import {onScreen} from '../credits';
-import {toOld} from './time';
+import {toNew, toOld} from './time';
+import {SimTag as LibSimTag} from '../lib/SimTag';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
@@ -57,10 +58,10 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
   </AbsoluteFill>;
 };
 
-// small mono source caption, bottom-left (every real image and chart carries one)
-export const Source: React.FC<{t: string; dark?: boolean}> = ({t, dark}) => {
+// small mono source line: top-right, right-aligned under the SIMULATION slot (G9: nothing in the subtitle band; audit §5)
+export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number}> = ({t, dark, top = 88, w = 640}) => {
   const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9);
-  return <div style={{position: 'absolute', left: 64, bottom: 40, maxWidth: 1500, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.92,
+  return <div style={{position: 'absolute', right: 64, top, maxWidth: w, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.9,
     textShadow: dark ? undefined : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
 };
 
@@ -69,7 +70,7 @@ export const Source: React.FC<{t: string; dark?: boolean}> = ({t, dark}) => {
 export const ShotStart = React.createContext(0);                    // the shot's LIVE start (seconds from L75), set by P3B
 // this frame's time in v03 seconds (p3b/time.ts): every literal time in src/p3b is in v03 time
 export const useS = () => toOld(useCurrentFrame() / FPS + React.useContext(ShotStart));
-export const Says: React.FC<{at: number; big: string; small?: string; y?: number; until?: number}> = ({at, big, small, y = 760, until = 999}) => {
+export const Says: React.FC<{at: number; big: string; small?: string; y?: number; until?: number}> = ({at, big, small, y = 700, until = 999}) => {
   const s = useS(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,0.72) 100%)', opacity: o}} />
@@ -84,7 +85,6 @@ export const Says: React.FC<{at: number; big: string; small?: string; y?: number
 export const Fill: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{background: '#000'}}>{children}</AbsoluteFill>;
 export {W, H, FPS, F_MACHINE, F_NARRATOR};
 
-// G10 (Review 6): every simulated claim carries this corner tag, top-right, well clear of the subtitle band (y > 920)
-export const SimTag: React.FC<{o?: number; t?: string; top?: number; right?: number}> = ({o = 1, t = 'SIMULATION', top = 40, right = 64}) =>
-  <div style={{position: 'absolute', right, top, padding: '5px 12px 4px', borderRadius: 4, border: '1.5px solid #9FE8FF', background: 'rgba(0,0,0,0.55)',
-    fontFamily: F_MACHINE, fontSize: 19, letterSpacing: '0.12em', color: '#9FE8FF', opacity: o, whiteSpace: 'nowrap'}}>{t}</div>;
+// G10 (docs/viz_audit.md §3): the film's one simulated-claim tag (lib/SimTag), top-right. `at` is in v03 time like every P3B literal.
+export const SimTag: React.FC<{at: number; label?: string; busy?: boolean}> = ({at, label, busy}) =>
+  <LibSimTag at={toNew(at) - React.useContext(ShotStart)} label={label} busy={busy} />;

@@ -22,7 +22,7 @@ import burden from './data/malaria2024.json';
 
 const DEATHS = (burden as {deaths: Record<string, number>}).deaths;
 const TOTAL = Object.values(DEATHS).reduce((a, b) => a + b, 0);
-const CLEARED = '#7CC6C0', FRONT = '#B9F2FF', GOLD = '#E8B04A';
+const CLEARED = '#2FA3C2', FRONT = '#B9F2FF', GOLD = '#E8B04A';
 // deaths a year -> heat class (4 steps, one ember hue, more = brighter; Nigeria and DR Congo are the only two in the top step)
 const STEPS: [number, string, string][] = [[1, '#6a3a22', '1'], [1000, '#a1461f', '1,000'], [10000, '#d65a25', '10,000'], [50000, '#ff9a3c', '50,000+']];
 const heat = (d: number) => { let c = STEPS[0][1]; for (const [v, col] of STEPS) if (d >= v) c = col; return c; };
@@ -92,7 +92,8 @@ const build = () => {
   end.forEach((k, r) => { U[k] = r / (end.length - 1); });
   // specks for the barrier of released males: a fixed random sample of endemic cells
   const specks = Array.from({length: 900}, (_, i) => end[Math.floor(hash(i, 5) * end.length)]);
-  return {burdened, borders, union, cid, U, cells, specks, X0, Y0, cw, ch,
+  const sphere = new Path2D(path({type: 'Sphere'} as never) ?? '');
+  return {sphere, burdened, borders, union, cid, U, cells, specks, X0, Y0, cw, ch,
     hubU: HUBS.map(([lo, la]) => { const [x, y] = P([lo, la]); const k = Math.round((y - Y0) / ch) * GW + Math.round((x - X0) / cw); return U[k] < 9 ? U[k] : 0; }), img: document.createElement('canvas')};
 };
 let CACHE: ReturnType<typeof build> | null = null;
@@ -116,17 +117,18 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
   const share = G.burdened.reduce((s, c, i) => s + c.d * clearedCells[i] / Math.max(1, G.cells[i]), 0) / TOTAL;
 
   const canvas = useCanvas((ctx) => {
-    ctx.fillStyle = '#16324A'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);              // blue ocean (G7/G12)
+    ctx.fillStyle = '#0A1018'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);              // the Outbreak ground (audit §6): slate sea, light land
     const k = part === 'b' ? 1 + 0.03 * u01(t, 39.0, 44.6) : 1 + 0.02 * u01(t, 22.7, 31.0);        // a breath of push, whole world kept
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 1920, 912); ctx.clip();                              // nothing below 58 S (subtitle band)
     ctx.setTransform(k, 0, 0, k, 960 * (1 - k), 560 * (1 - k)); const px = 1 / k;
-    ctx.fillStyle = '#6E6862'; ctx.fill(G.borders);                                                 // land: mid-grey, nations outlined
+    ctx.fillStyle = '#16283A'; ctx.fill(G.sphere); ctx.strokeStyle = 'rgba(200,215,230,0.5)'; ctx.lineWidth = 1.2 * px; ctx.stroke(G.sphere);
+    ctx.fillStyle = '#C5CCD3'; ctx.fill(G.borders);                                                 // land: light grey, nations outlined
     G.burdened.forEach((c) => { const o = smooth(u01(fillIn * G.burdened.length - c.i, 0, 3)); if (o <= 0) return; ctx.globalAlpha = o; ctx.fillStyle = heat(c.d); ctx.fill(c.p); });
-    ctx.globalAlpha = 1; ctx.strokeStyle = '#A9A29A'; ctx.lineWidth = 0.7 * px; ctx.stroke(G.borders);
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 0.7 * px; ctx.stroke(G.borders);
     // the simulated field, drawn at grid resolution and smoothed up, clipped to the countries with malaria
     if (U > 0) {
       const img = G.img; img.width = GW; img.height = GH; const ic = img.getContext('2d')!, id = ic.createImageData(GW, GH), d = id.data;
-      const gold = [0xE8, 0xB0, 0x4A], cool = [0x7C, 0xC6, 0xC0], fr = [0xE6, 0xFC, 0xFF], band = 0.03;
+      const gold = [0xE8, 0xB0, 0x4A], cool = [0x2F, 0xA3, 0xC2], fr = [0xE6, 0xFC, 0xFF], band = 0.03;
       for (let q = 0; q < G.U.length; q++) {
         if (G.cid[q] < 0) continue; const e = U - G.U[q];
         if (e >= 0) { const g = kids, a = Math.min(1, e / 0.006); const c0 = [cool[0] + (gold[0] - cool[0]) * g, cool[1] + (gold[1] - cool[1]) * g, cool[2] + (gold[2] - cool[2]) * g];
@@ -142,7 +144,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
         const x = G.X0 + ((q % GW) + hash(i, 2)) * G.cw, y = G.Y0 + (((q / GW) | 0) + hash(i, 3)) * G.ch;
         ctx.fillStyle = FRONT; ctx.globalAlpha = 0.85; ctx.fillRect(x - 1.1 * px, y - 1.1 * px, 2.2 * px, 2.2 * px); });
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = '#A9A29A'; ctx.lineWidth = 0.6 * px; ctx.globalAlpha = 0.5; ctx.stroke(G.borders); ctx.globalAlpha = 1;   // nations stay readable
+      ctx.strokeStyle = '#5E6A76'; ctx.lineWidth = 0.6 * px; ctx.globalAlpha = 0.6; ctx.stroke(G.borders); ctx.globalAlpha = 1;   // nations stay readable
     }
     // AI-run rearing + release sites (illustrative): squares that switch on in turn and pulse while their front is active
     if (hubs > 0) HUBS.forEach(([lo, la], i) => {
@@ -166,7 +168,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
   const hubLab = scr(P([79, 22])), labO = part === 'a' ? a(23.6) * (1 - a(26.0)) : 0;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 17%)'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,16,24,0.85) 0%, rgba(10,16,24,0) 17%)'}} />
     {heads.map(([a0, a1, h, s], i) => <Head key={i} t={h} sub={s} o={(i === 0 && part === 'a' ? 1 : a(a0, 0.35)) * (1 - a(a1 - 0.3, 0.3))} />)}
     {/* burden labels on the two heaviest countries, led out over the Atlantic */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: labO}}>
@@ -193,7 +195,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
       <div style={{fontSize: 20, color: MIST}}>today's malaria deaths in cleared land</div>
       <div style={{fontSize: 60, color: kids > 0.5 ? GOLD : FRONT, fontVariantNumeric: 'tabular-nums'}}>{Math.round(share * 100)}%</div>
     </div>
-    <SimTag o={simOn} t="SIMULATION · illustrative" />
+    <SimTag at={part === 'a' ? 26.0 : 39.0} />
     <Source t={part === 'a'
       ? 'Deaths: WHO Global Health Observatory via Our World in Data (2024 est.) · push-back simulated: sites, order and fronts illustrative'
       : 'Under-five share: WHO World Malaria Report · push-back simulated: sites, order and fronts illustrative'} />

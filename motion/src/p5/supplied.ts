@@ -4,9 +4,10 @@
 export type Supplied = {src: string; from: number; rate: number; caption: string};
 
 // FC15, P5-022a, L115 "Robots lay high-speed rail at thousands of kilometres a year": F16 (ETF track-laying film, East European
-// high-speed line), the uncaptioned top-down shot of a walking spider excavator guiding a long welded rail onto new sleepers
-// (source 118.53-121.88 s). Replaces the Pixabay train-over-farmland aerial.
-export const F16_RAIL: Supplied = {src: 'p5/sup_rail.mp4', from: 0, rate: 1, caption: 'A walking excavator guides a long welded rail onto new sleepers, high-speed line track-laying'};
+// high-speed line). Batch 3 re-scan (Geoff: a true rail-laying stretch): the ground-level shot (source 114.32-116.96 s) of two long
+// welded rails coming down off the rail train onto the new sleepers and fastenings, logo-free, slowed 1.62x
+// (tools/edit/p5_r6_media.py). Was the top-down spider-excavator shot (118.53-121.88 s, p5/sup_rail.mp4).
+export const F16_RAIL: Supplied = {src: 'p5/sup_rail_r6.mp4', from: 0, rate: 1, caption: 'Long welded rails come down off the rail train onto new sleepers, high-speed line track-laying'};
 
 // FC16, P5-022b, L115 "robotic shipyards turn out cargo ships powered by small nuclear reactors": one shot of the F17 compilation
 // (source 112.50-117.16 s), a bow hull block lowered into the building dock. Replaces the Pixabay cranes-over-water shot.

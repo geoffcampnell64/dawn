@@ -13,7 +13,8 @@ import {AbsoluteFill} from 'remotion';
 import {C, F_MACHINE} from '../lib/theme';
 import {Caption, EMB, Head, Lab, MIST, WHITE, cue, lineSpan, smooth, u01, useCanvas, useT} from './kit';
 
-const AT = 32.16;
+export const PACING_AT = cue('L47', 'economic') - 0.38;      // 11 Dec L47 re-take: on "Its economic model" (was 32.16)
+const AT = PACING_AT;
 const frontX = (days: number) => { const m = Math.floor(days / 30), r = days - 30 * m;
   return r === 0 && m > 0 ? X0 + (m - 1) * STEP + 5 + 6 * 21 : X0 + m * STEP + 5 + Math.ceil(r / 5) * 21; };
 const X0 = 250, STEP = 152, PW = 136, PH = 150, SLOTS = 10, DAYS = 30;
@@ -24,8 +25,8 @@ const ROWS = [
 
 export const Pacing: React.FC = () => {
   const t = useT(AT);
-  const c = useMemo(() => ({freeze: cue('L47', 'freezing'), d1: cue('L47', 'delayed', 1), three: cue('L47', 'three', 1), wait: cue('L47', 'Waiting'),
-    each: cue('L47', 'each'), eight: cue('L47', 'eight'), end: lineSpan('L49') + 0.6}), []);
+  const c = useMemo(() => ({freeze: cue('L47', 'freezing'), d1: cue('L47', 'delayed', 2), three: cue('L47', 'three', 1), wait: cue('L47', 'Waiting', 2),
+    each: cue('L47', 'each', 2), eight: cue('L47', 'eight'), end: lineSpan('L49') + 0.6}), []);
   const fill = [u01(t, c.d1, c.three), u01(t, c.each, c.eight)];            // linear in time: a day is a day
   const canvas = useCanvas((ctx) => {
     ROWS.forEach((r, i) => {

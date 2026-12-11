@@ -1,28 +1,27 @@
-// P4 grid shots, all in code on real geography:
-//  Forecast (L95 "Hour by hour, AI forecasts weather and demand ...")  Europe as a dot map: loads in ember sized by the real
-//    night lights (NASA Black Marble), solar supply in machine cool, an illustrative weather field drifting over it with the AI's
-//    forecast of it as a dashed ink contour; the grid between them in steel (P4's network behaviour: hairline links form and
-//    break, relay paths snap). Supply and demand readouts match every second.
-//  Route (L97 "A single new line can take a decade ... environmental reviews that now take years.")  SunZia, New Mexico to
-//    Arizona, over real SRTM terrain: the 17 years from proposal to construction, then candidate routes searched in ink, one
-//    snaps; the review bar: years -> days.
-//  Supergrid (L97 "... join national grids into continental supergrids.")  real HVDC links (solid steel) and simulated ones
-//    (dashed ink), with pulses always running.
+// P4 grid shots, all in code on real geography (Review 6):
+//  Forecast (L95 "Hour by hour, AI forecasts weather and demand ...")  all of Europe on the film's map ground; the real sun's
+//    terminator, drifting cloud and the AI's forecast of it, solar farms, wind, cities, hydro/storage, and the power flowing
+//    on the lines between them (a DC power-flow solution), shunted as the sun moves and clouds pass.
+//  Route (L97 "A single new line can take a decade ... environmental reviews that now take years.")  SunZia country from
+//    above (locator, state line, towns), then a 3D survey over real SRTM terrain: 60 least-cost candidate routes, one chosen;
+//    an impact statement writing itself; 17 year-pages folding into days.
+//  Supergrid (L97 "... join national grids into continental supergrids.")  real HVDC links (solid) and simulated ones
+//    (dashed cool), with pulses always running, on a daylight Natural Earth map.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import * as THREE from 'three';
 import {geoConicConformal, geoInterpolate, geoMercator, geoPath} from 'd3-geo';
 import {feature, mesh} from 'topojson-client';
 import countries50 from 'world-atlas/countries-50m.json';
-import {K, Svg, Tag, Title} from '../charts/ChartKit';
-import {INKS} from '../abstract/Neural';
+import {Svg, Tag} from '../charts/ChartKit';
 import dots from './europe_dots_v2.json';
 import terr from './terrain.json';
-import {DAY, DayTitle, EMB, H, STEEL, W, cue, fade, hash, lerp, smooth, snap, useT} from './kit';
+import routes from './routes.json';
+import {DAY, DayTitle, EMB, H, HEAT, SOL, SRC_Y, SimTag, W, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 
-const COOL = '#3FA7C9';
-const Src: React.FC<{t: string}> = ({t}) => <Tag x={110} y={H - 40} t={t} size={18} c={K.mist} mono />;
 const borders = mesh(countries50 as never, (countries50 as never as {objects: {countries: never}}).objects.countries) as never;
 const land = feature(countries50 as never, (countries50 as never as {objects: {land?: never; countries: never}}).objects.countries) as never;
+const land50 = land;
 
 // value noise / fbm for the illustrative weather
 const vh = (x: number, y: number) => hash(x * 374761 + y * 668265, 7);
@@ -33,97 +32,137 @@ const fbm = (x: number, y: number) => 0.55 * vn(x, y) + 0.28 * vn(x * 2.1 + 5, y
 // all of Europe (Review 5 N46): a conformal conic like the usual maps of Europe, Iceland to the Urals' foot, Crete to the North Cape
 const allEurope = (box: [[number, number], [number, number]]) => geoConicConformal().rotate([-12, 0]).parallels([38, 64]).fitExtent(box,
   {type: 'MultiPoint', coordinates: [[-24, 35], [42, 35], [-24, 70.5], [42, 70.5], [10, 71.2], [10, 34], [44, 55]]} as never);
-// ---------------- 011 forecast and balance ----------------
-type Dot = {x: number; y: number; lon: number; light: number; sup: boolean};
+// ---------------- 011 forecast and balance (Review 6: more map-like, more colour, power visibly flowing and being shunted) ----------------
+// All of Europe on the film's map ground (slate sea, light land, borders). The day passes hour by hour: the real sun's
+// terminator sweeps west, solar hubs brighten and fade with it and with the drifting cloud; wind farms in the north follow the
+// weather; cities draw power (ember, sized by demand). Hydro and storage take up the difference every moment, so supply always
+// equals demand, and the flows on the lines between them are a real DC power-flow solution of that network (illustrative
+// network and numbers): as the sun moves and clouds pass, the flows change size and direction; a reversal is ringed.
+type GN = {n: string; lon: number; lat: number; k: 'city' | 'sun' | 'wind' | 'hydro'; w: number};
+const NODES: GN[] = ([
+  ['London', -0.12, 51.5, 'city', 8], ['Paris', 2.35, 48.86, 'city', 8], ['Madrid', -3.7, 40.4, 'city', 5], ['Barcelona', 2.17, 41.39, 'city', 4], ['Lisbon', -9.14, 38.72, 'city', 3],
+  ['Milan', 9.19, 45.46, 'city', 5], ['Rome', 12.5, 41.9, 'city', 4], ['Naples', 14.27, 40.85, 'city', 3], ['Berlin', 13.4, 52.52, 'city', 5], ['Hamburg', 10, 53.55, 'city', 3],
+  ['Munich', 11.58, 48.14, 'city', 4], ['Rhine-Ruhr', 7.0, 51.2, 'city', 8], ['Amsterdam', 4.9, 52.37, 'city', 4], ['Brussels', 4.35, 50.85, 'city', 3], ['Lyon', 4.83, 45.76, 'city', 3],
+  ['Vienna', 16.37, 48.21, 'city', 3], ['Prague', 14.42, 50.08, 'city', 2], ['Warsaw', 21.0, 52.23, 'city', 4], ['Budapest', 19.04, 47.5, 'city', 2], ['Bucharest', 26.1, 44.43, 'city', 2],
+  ['Athens', 23.73, 37.98, 'city', 3], ['Stockholm', 18.07, 59.33, 'city', 2], ['Copenhagen', 12.57, 55.68, 'city', 2], ['Helsinki', 24.94, 60.17, 'city', 2], ['Dublin', -6.26, 53.35, 'city', 2],
+  ['Manchester', -2.24, 53.48, 'city', 4], ['Zurich', 8.54, 47.37, 'city', 2], ['Belgrade', 20.46, 44.8, 'city', 1.5], ['Istanbul', 28.97, 41.0, 'city', 6], ['Kyiv', 30.52, 50.45, 'city', 3],
+  ['', -5.0, 37.6, 'sun', 9], ['', -6.3, 39.0, 'sun', 7], ['', -3.0, 39.5, 'sun', 8], ['', -7.9, 38.3, 'sun', 5], ['', -1.2, 38.0, 'sun', 6], ['', 14.2, 37.5, 'sun', 5],
+  ['', 16.5, 41.0, 'sun', 5], ['', 22.0, 39.0, 'sun', 5], ['', 33.0, 37.5, 'sun', 7], ['', 5.5, 44.0, 'sun', 5], ['', 12.0, 48.8, 'sun', 5], ['', 25.0, 44.5, 'sun', 4], ['', 19.5, 46.8, 'sun', 4],
+  ['', 3.5, 55.0, 'wind', 8], ['', 8.0, 55.2, 'wind', 6], ['', -3.5, 57.2, 'wind', 6], ['', 14.5, 55.0, 'wind', 4],
+  ['', 7.5, 60.6, 'hydro', 9], ['', 9.8, 46.6, 'hydro', 6], ['', 15.5, 63.0, 'hydro', 6], ['', 0.5, 42.6, 'hydro', 3],
+] as [string, number, number, GN['k'], number][]).map(([n, lon, lat, k, w]) => ({n, lon, lat, k, w}));
+const solve = (A: number[][], b: number[]) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; [M[c], M[p]] = [M[p], M[c]];
+    for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; } }
+  const x = new Array(n).fill(0); for (let r = n - 1; r >= 0; r--) { let v = M[r][n]; for (let k = r + 1; k < n; k++) v -= M[r][k] * x[k]; x[r] = v / M[r][r]; } return x; };
+const sunEl = (lon: number, lat: number, utc: number) => { const ha = ((utc + lon / 15) - 12) * 15 * Math.PI / 180; return Math.cos(lat * Math.PI / 180) * Math.cos(ha); };  // equinox
+export const FC_CUE = {hour: cue('L95', 'Hour'), ai: cue('L95', 'AI', 1), forecasts: cue('L95', 'forecasts'), demand: cue('L95', 'demand,'), balances: cue('L95', 'balances'),
+  sunshine: cue('L95', 'sunshine'), millions: cue('L95', 'millions'), second: cue('L95', 'second.'), end: cue('L95', 'Cheap')};
 export const Forecast: React.FC = () => {
-  const s = useT(), f = useCurrentFrame(), ref = useRef<HTMLCanvasElement>(null);
-  const proj = useMemo(() => allEurope([[70, 150], [1330, 1060]]), []);
-  const D = useMemo(() => (dots as [number, number, number][]).map(([lon, lat, l], i): Dot => {
-    const [x, y] = proj([lon, lat])!; return {x, y, lon, light: l, sup: l < 0.06 && hash(i, 3) < 0.10 + 0.22 * Math.max(0, (50 - lat) / 15)};
-  }), [proj]);
-  const path = useMemo(() => geoPath(proj)(borders) ?? '', [proj]);
-  const landPath = useMemo(() => new Path2D(geoPath(proj)(land) ?? ''), [proj]);
-  const hour = lerp(6, 20, smooth((s - 108.87) / 8.2));                    // the day passes hour by hour
-  const wind = s * 0.22;
-  const cloud = (x: number, y: number, dt = 0) => fbm(x / 260 - wind - dt * 0.6, y / 260 + 3.1);
+  const s = useT(), f = useCurrentFrame(), ref = useRef<HTMLCanvasElement>(null), C = FC_CUE;
+  const proj = useMemo(() => allEurope([[60, 150], [1500, 1040]]), []);
+  const G = useMemo(() => {
+    const P = NODES.map((n) => proj([n.lon, n.lat])!);
+    const E: [number, number, number][] = [];
+    P.forEach((a, i) => { const near = P.map((b, j) => [Math.hypot(a[0] - b[0], a[1] - b[1]), j]).filter(([d, j]) => j !== i && d < 330).sort((x, y) => x[0] - y[0]).slice(0, 3);
+      for (const [d, j] of near) if (!E.some(([p, q]) => (p === i && q === j) || (p === j && q === i))) E.push([i, j, d]); });
+    const land = new Path2D(geoPath(proj)(land50) ?? ''), bord = geoPath(proj)(borders) ?? '';
+    // a coarse lon/lat grid for the day-night shading
+    const GW = 96, GH = 54, LL: [number, number][] = []; for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) LL.push(proj.invert!([(i + 0.5) * 20, (j + 0.5) * 20]) as [number, number]);
+    const D = (dots as [number, number, number][]).filter((d) => d[2] > 0.05).map(([lon, lat, l]) => [...proj([lon, lat])!, l] as [number, number, number]);
+    return {P, E, land, bord, LL, GW, GH, D};
+  }, [proj]);
+  const utc = lerp(5.5, 18.5, smooth(u01(s, C.hour - 0.6, C.end)));
+  const wind = s * 0.22, cloud = (x: number, y: number, dt = 0) => fbm(x / 240 - wind - dt * 0.6, y / 240 + 3.1);
+  const cover = (x: number, y: number) => Math.max(0, Math.min(1, (cloud(x, y) - 0.5) * 2.6));
+  // generation, demand, balance, flow
+  const st = useMemo(() => {
+    const n = NODES.length, p = new Array(n).fill(0);
+    let dem = 0, ren = 0;
+    NODES.forEach((nd, i) => { const [x, y] = G.P[i];
+      if (nd.k === 'city') { const local = utc + nd.lon / 15, prof = 0.75 + 0.2 * Math.sin((local - 8) / 24 * 2 * Math.PI) + 0.12 * Math.exp(-(((local - 19) / 2) ** 2)); p[i] = -nd.w * prof; dem += nd.w * prof; }
+      if (nd.k === 'sun') { const g = nd.w * 1.9 * Math.max(0, sunEl(nd.lon, nd.lat, utc)) * (1 - 0.8 * cover(x, y)); p[i] = g; ren += g; }
+      if (nd.k === 'wind') { const g = nd.w * (0.25 + 0.75 * fbm(s * 0.35 + i, 2.3)); p[i] = g; ren += g; } });
+    const hyd = NODES.map((nd, i) => nd.k === 'hydro' ? i : -1).filter((i) => i >= 0), hw = hyd.reduce((a, i) => a + NODES[i].w, 0);
+    for (const i of hyd) p[i] = (dem - ren) * NODES[i].w / hw;            // storage and hydro take up the difference (negative: they store)
+    const L = Array.from({length: n - 1}, () => new Array(n - 1).fill(0));
+    for (const [a, b, d] of G.E) { const y = 300 / d; if (a > 0) L[a - 1][a - 1] += y; if (b > 0) L[b - 1][b - 1] += y; if (a > 0 && b > 0) { L[a - 1][b - 1] -= y; L[b - 1][a - 1] -= y; } }
+    const th = [0, ...solve(L, p.slice(1))];
+    return {p, dem, ren, fl: G.E.map(([a, b, d]) => (th[a] - th[b]) * 300 / d)};
+  }, [utc, s, G]); // eslint-disable-line
+  const prev = useMemo(() => { const u2 = utc - 0.6; return u2; }, [utc]);
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
-    // the real map: sea, land (Natural Earth via world-atlas), then the dots on it
-    ctx.fillStyle = '#123150'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#2C3946'; ctx.fill(landPath); ctx.strokeStyle = '#8FA2B6'; ctx.lineWidth = 1; ctx.stroke(landPath);
-    // weather: cloud cover as soft grey cells (illustrative)
-    const CS = 20, cw = Math.ceil(W / CS), ch = Math.ceil(H / CS);
-    const off = document.createElement('canvas'); off.width = cw; off.height = ch;
-    const oc = off.getContext('2d')!, im = oc.createImageData(cw, ch);
-    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const c = cloud(i * CS, j * CS), a = Math.max(0, Math.min(0.34, (c - 0.5) * 1.3)), k = (j * cw + i) * 4;
-      im.data[k] = 150; im.data[k + 1] = 158; im.data[k + 2] = 170; im.data[k + 3] = Math.round(a * 255); }
-    oc.putImageData(im, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(off, 0, 0, cw * CS, ch * CS);
-    // the AI's forecast of where the cloud will be in an hour: a soft machine-ink tint (no contour lines)
-    const fo = fade(s, 110.07, 110.75);
-    if (fo > 0) {
-      const im2 = oc.createImageData(cw, ch);
-      for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const c = cloud(i * CS, j * CS, 1), a = Math.max(0, Math.min(0.3, (c - 0.56) * 2.2)), k = (j * cw + i) * 4;
-        im2.data[k] = 120; im2.data[k + 1] = 220; im2.data[k + 2] = 255; im2.data[k + 3] = Math.round(a * 255); }
-      oc.putImageData(im2, 0, 0); ctx.globalAlpha = fo; ctx.drawImage(off, 0, 0, cw * CS, ch * CS); ctx.globalAlpha = 1;
-    }
-    // dots: loads (ember, sized by night lights, flickering each second) and solar supply (cool, lit by the sun, dimmed by cloud)
-    const sec = Math.floor(s);
-    for (let i = 0; i < D.length; i++) {
-      const d = D[i];
-      if (d.sup) {
-        const local = hour + d.lon / 15;                                  // local solar time
-        const sun = Math.max(0, Math.sin(Math.PI * (local - 6) / 12)) * (1 - 0.7 * smooth((cloud(d.x, d.y) - 0.45) / 0.25));
-        ctx.fillStyle = COOL; ctx.globalAlpha = 0.18 + 0.82 * sun;
-        const r = 2 + 3 * sun; ctx.fillRect(d.x - r, d.y - r, 2 * r, 2 * r);
-      } else if (d.light > 0.02) {
-        const v = Math.min(1, d.light / 0.25) * (0.8 + 0.2 * hash(i, sec));
-        ctx.fillStyle = v > 0.55 ? EMB.hot : v > 0.25 ? EMB.ember : EMB.red; ctx.globalAlpha = 0.35 + 0.65 * v;
-        const r = 1.2 + 3.2 * v; ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, 7); ctx.fill();
-      } else { ctx.fillStyle = '#6E7D8C'; ctx.globalAlpha = 0.5; ctx.fillRect(d.x - 0.9, d.y - 0.9, 1.8, 1.8); }
-    }
+    ctx.fillStyle = '#5B7C99'; ctx.fillRect(0, 0, W, H);                                  // sea: slate blue
+    ctx.fillStyle = '#ECE5D5'; ctx.fill(G.land);
+    // night: the real terminator (equinox), sweeping west as the hours pass
+    const off = document.createElement('canvas'); off.width = G.GW; off.height = G.GH; const oc = off.getContext('2d')!, im = oc.createImageData(G.GW, G.GH);
+    G.LL.forEach(([lon, lat], k) => { const e = sunEl(lon, lat, utc), dk = Math.max(0, Math.min(1, (0.12 - e) / 0.24)); im.data[k * 4] = 18; im.data[k * 4 + 1] = 28; im.data[k * 4 + 2] = 56; im.data[k * 4 + 3] = Math.round(dk * 120); });
+    oc.putImageData(im, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, W, H);
+    // demand texture: the real night lights, faint ember
+    for (const [x, y, l] of G.D) { ctx.fillStyle = EMB.ember; ctx.globalAlpha = Math.min(0.5, l * 1.5); ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
     ctx.globalAlpha = 1;
-    // the grid in steel: links form and break per epoch; a relay path snaps along supply -> loads
-    const ep = Math.floor(s / 0.6), te = s - ep * 0.6, ki = snap(te / 0.15);
-    const sup = D.filter((d) => d.sup), big = D.filter((d) => d.light > 0.16);
-    ctx.strokeStyle = STEEL; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
-    for (let k = 0; k < 70; k++) {
-      const a = sup[Math.floor(hash(k, ep) * sup.length)], b = big[Math.floor(hash(k + 99, ep) * big.length)];
-      if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) > 420) continue;
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(lerp(a.x, b.x, ki), lerp(a.y, b.y, ki)); ctx.stroke();
-    }
-    ctx.globalAlpha = 1; ctx.lineWidth = 3; ctx.strokeStyle = WHITEISH;
-    let cur = sup[Math.floor(hash(5, ep) * sup.length)]; const hops = Math.min(5, Math.floor(te / 0.08));
-    ctx.beginPath(); ctx.moveTo(cur.x, cur.y);
-    for (let h = 0; h < hops; h++) { const nx = big[Math.floor(hash(h * 31 + 7, ep) * big.length)]; if (Math.hypot(nx.x - cur.x, nx.y - cur.y) > 520) continue; ctx.lineTo(nx.x, nx.y); cur = nx; }
-    ctx.stroke();
+    // clouds (white, soft) and the AI's forecast of them an hour ahead (cool tint)
+    const CS = 16, cw = Math.ceil(W / CS), ch = Math.ceil(H / CS), c2 = document.createElement('canvas'); c2.width = cw; c2.height = ch;
+    const cc = c2.getContext('2d')!, i1 = cc.createImageData(cw, ch);
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const a = cover(i * CS, j * CS), k = (j * cw + i) * 4; i1.data[k] = 250; i1.data[k + 1] = 251; i1.data[k + 2] = 253; i1.data[k + 3] = Math.round(Math.min(0.62, a * 0.75) * 255); }
+    cc.putImageData(i1, 0, 0); ctx.drawImage(c2, 0, 0, cw * CS, ch * CS);
+    const fo = fade(s, C.forecasts - 0.2, C.forecasts + 0.5);
+    if (fo > 0) { const i2 = cc.createImageData(cw, ch);
+      for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const c = cloud(i * CS, j * CS, 1), edge = Math.max(0, 1 - Math.abs(c - 0.6) / 0.03), k = (j * cw + i) * 4;
+        i2.data[k] = 29; i2.data[k + 1] = 141; i2.data[k + 2] = 186; i2.data[k + 3] = Math.round(edge * 230); }
+      cc.putImageData(i2, 0, 0); ctx.globalAlpha = fo; ctx.drawImage(c2, 0, 0, cw * CS, ch * CS); ctx.globalAlpha = 1; }
+    // the lines and the power on them
+    const fmax = Math.max(...st.fl.map(Math.abs), 1e-6);
+    G.E.forEach(([a, b], e) => { const [x0, y0] = G.P[a], [x1, y1] = G.P[b], q = st.fl[e], m = Math.abs(q) / fmax;
+      ctx.strokeStyle = '#4A5566'; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.strokeStyle = '#E8A020'; ctx.globalAlpha = 0.35 + 0.5 * m; ctx.lineWidth = 1 + 7 * m; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      const len = Math.hypot(x1 - x0, y1 - y0), k = Math.max(2, Math.round(len / 34)), dir = q >= 0 ? 1 : -1;
+      for (let j = 0; j < k; j++) { const ph = (((s * (0.25 + 1.4 * m) * dir + j / k) % 1) + 1) % 1, x = lerp(x0, x1, ph), y = lerp(y0, y1, ph);
+        ctx.globalAlpha = 0.3 + 0.7 * m; ctx.fillStyle = '#FFF3C4'; ctx.beginPath(); ctx.arc(x, y, 1.6 + 2.6 * m, 0, 7); ctx.fill(); } });
+    ctx.globalAlpha = 1;
+    // nodes
+    NODES.forEach((nd, i) => { const [x, y] = G.P[i], v = st.p[i];
+      if (nd.k === 'city') { const r = 3 + 1.6 * Math.sqrt(-v); ctx.fillStyle = EMB.hot; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.5; ctx.stroke(); }
+      else if (nd.k === 'sun') { const r = 3 + 2.2 * Math.sqrt(Math.max(0, v)); const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4); g.addColorStop(0, 'rgba(255,214,90,0.95)'); g.addColorStop(1, 'rgba(255,214,90,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 7); ctx.fill(); ctx.fillStyle = SOL.indigo; ctx.fillRect(x - 5, y - 5, 10, 10); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.2; ctx.strokeRect(x - 5, y - 5, 10, 10); }
+      else if (nd.k === 'wind') { ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; const a0 = s * 3 * (0.4 + Math.max(0, v) / 8); for (let b = 0; b < 3; b++) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 11 * Math.cos(a0 + b * 2.094), y + 11 * Math.sin(a0 + b * 2.094)); ctx.stroke(); } }
+      else { ctx.fillStyle = v >= 0 ? DAY.cool : '#7FC6E0'; ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(x + 9, y + 7); ctx.lineTo(x - 9, y + 7); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.5; ctx.stroke(); } });
   }, [f]); // eslint-disable-line
-  // supply and demand readouts: matched every second
-  const sec = Math.floor(s), dem = 0.62 + 0.18 * Math.sin((hour - 8) / 3) + 0.04 * (hash(sec, 1) - 0.5);
-  const bal = fade(s, 112.59, 113.09);
-  const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
-  return <AbsoluteFill style={{background: '#123150'}}>
+  void prev;
+  const hh = Math.floor(utc + 1), mm = Math.floor((utc + 1 - hh) * 60);                    // Central European Time
+  const lab = (t0: number) => fade(s, t0 - 0.1, t0 + 0.4);
+  const [sx, sy] = G.P[30], [cxp, cyp] = G.P[1], [hx, hy] = G.P[47];
+  return <AbsoluteFill style={{background: '#5B7C99'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
-      <path d={path} fill="none" stroke="#A9B7C6" strokeWidth={0.9} opacity={0.6} />
-      <Tag x={W - 110} y={200} t={`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`} size={56} anchor="end" mono />
-      <Tag x={W - 110} y={236} t="one day, hour by hour" size={20} anchor="end" c={K.mist} mono />
-      <g opacity={fade(s, 110.07, 110.75)}><rect x={W - 520} y={292} width={50} height={16} fill="#78DCFF" fillOpacity={0.45} />
-        <Tag x={W - 455} y={307} t="AI forecast: cloud, an hour ahead" size={20} mono /></g>
-      <g opacity={fade(s, 109.17, 109.67)}><rect x={W - 515} y={330} width={12} height={12} fill={COOL} /><Tag x={W - 455} y={343} t="solar supply" size={20} mono />
-        <circle cx={W - 509} cy={372} r={6} fill={EMB.hot} /><Tag x={W - 455} y={379} t="demand (night lights)" size={20} mono /></g>
-      <g opacity={bal}>
-        <Tag x={W - 520} y={880} t="supply" size={20} c={K.mist} mono /><rect x={W - 420} y={866} width={310 * dem} height={18} fill={COOL} />
-        <Tag x={W - 520} y={914} t="demand" size={20} c={K.mist} mono /><rect x={W - 420} y={900} width={310 * dem} height={18} fill={EMB.ember} />
-        <Tag x={W - 110} y={954} t="balanced every second" size={24} anchor="end" />
-      </g>
+      <path d={G.bord} fill="none" stroke="#9A9385" strokeWidth={0.9} />
+      <g opacity={lab(C.hour)}><rect x={1540} y={250} width={270} height={92} fill={DAY.paper} opacity={0.92} />
+        <Tag x={1790} y={312} t={`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`} size={56} anchor="end" c={DAY.ink} mono /></g>
+      <Tag x={1790} y={370} t="Central European Time" size={18} anchor="end" c="#EDF2F7" mono />
+      <g opacity={lab(C.hour)}><Tag x={sx - 14} y={sy + 34} t="sunshine: solar farms" size={22} anchor="end" c={DAY.ink} /></g>
+      <g opacity={lab(C.demand)}><Tag x={cxp + 16} y={cyp - 14} t="cities: demand" size={22} c={DAY.ink} /></g>
+      <g opacity={lab(C.balances)}><Tag x={hx + 16} y={hy + 6} t="hydro and storage take up the difference" size={20} c={DAY.ink} mono /></g>
+      <g opacity={lab(C.forecasts)}><line x1={1560} x2={1600} y1={460} y2={460} stroke={DAY.cool} strokeWidth={3} /><Tag x={1612} y={467} t="AI forecast:" size={20} c="#EDF2F7" mono />
+        <Tag x={1612} y={493} t="cloud edge, an hour on" size={20} c="#EDF2F7" mono /></g>
+      <g opacity={lab(C.balances)}><circle cx={1580} cy={560} r={5} fill="#FFF3C4" /><line x1={1560} x2={1600} y1={560} y2={560} stroke="#E8A020" strokeWidth={4} />
+        <Tag x={1612} y={567} t="power flowing" size={20} c="#EDF2F7" mono /><Tag x={1612} y={593} t="(width = how much)" size={20} c="#EDF2F7" mono /></g>
+      <g opacity={lab(C.millions)}><rect x={1540} y={680} width={270} height={150} fill={DAY.paper} opacity={0.92} />
+        <Tag x={1560} y={718} t="supply" size={20} c={DAY.mute} mono /><rect x={1650} y={704} width={140 * st.dem / 110} height={16} fill="#E8A020" />
+        <Tag x={1560} y={752} t="demand" size={20} c={DAY.mute} mono /><rect x={1650} y={738} width={140 * st.dem / 110} height={16} fill={EMB.hot} />
+        <Tag x={1790} y={806} t="equal, every second" size={22} anchor="end" c={DAY.ink} /></g>
     </Svg>
-    <Title t="Balancing the grid" sub="Europe, one day · illustrative" />
-    <Svg><Src t="Map: Natural Earth · demand: NASA night lights (real) · solar sites and weather are illustrative, not real data · each dot ≈ 35 km" /></Svg>
+    <DayTitle t="Balancing the grid" sub="Europe, one day · illustrative network" c="#FFFFFF" c2="#E6EDF4" />
+    <Svg><Tag x={110} y={SRC_Y} t="Map: Natural Earth · demand texture: NASA night lights · network, solar farms and weather illustrative · flows: DC power-flow solution" size={17} c="#EDF2F7" mono /></Svg>
   </AbsoluteFill>;
 };
-const WHITEISH = '#F4F4F0';
 
-// ---------------- 016 the slow line, and the fast one ----------------
+// ---------------- 016 the slow line, and the fast one (Review 6: a 3D survey on real terrain, reviews being written, a locator) ----------------
+// The real ground between central New Mexico and Pinal County, Arizona (SRTM heights, tools/data/p4_r6_data.py), first seen
+// from straight above as a map (locator, state line, towns, SunZia's corridor and its 17 years), then the camera tilts into a
+// 3D survey: 60 candidate routes, each a least-cost path over the real slopes with its own weighting, are drawn and weighed day
+// by day, and one is chosen. On "environmental reviews" an impact statement writes itself, and the 17 year-pages of SunZia's
+// approval fold into a few day cells. The AI survey is the simulation's (tag).
 const T = terr as {X0: number; Y0: number; sx: number; N: number};
 const merc = (lon: number, lat: number): [number, number] => {
   const x = (lon + 180) / 360 * T.N, y = (1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * T.N;
@@ -131,64 +170,136 @@ const merc = (lon: number, lat: number): [number, number] => {
 };
 const SUNZIA: [number, number][] = [[34.25, -105.6], [34.05, -106.2], [33.75, -106.85], [33.2, -107.2], [32.55, -107.55], [32.3, -108.4], [32.3, -109.2], [32.25, -109.85], [32.55, -110.45], [32.95, -111.55]];
 const SZ = SUNZIA.map(([la, lo]) => merc(lo, la));
-const polyLen = (p: [number, number][]) => p.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
-const partial = (p: [number, number][], u: number) => {
-  const L = polyLen(p) * u; let acc = 0; const out: [number, number][] = [p[0]];
-  for (let i = 1; i < p.length; i++) { const d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
-    if (acc + d >= L) { const k = (L - acc) / d; out.push([lerp(p[i - 1][0], p[i][0], k), lerp(p[i - 1][1], p[i][1], k)]); break; } acc += d; out.push(p[i]); }
-  return out;
-};
-const dstr = (p: [number, number][]) => p.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
-// a candidate route: same ends, wandering waypoints (seeded)
-const cand = (seed: number): [number, number][] => {
-  const A = SZ[0], B = SZ[SZ.length - 1], out: [number, number][] = [A];
-  for (let i = 1; i < 9; i++) { const u = i / 9, base = SZ[Math.round(u * (SZ.length - 1))];
-    out.push([base[0] + (hash(seed, i) - 0.5) * 90, base[1] + (hash(seed, i + 50) - 0.5) * 80]); }
-  out.push(B); return out;
-};
-
+const RT = routes as unknown as {ends: [number, number][]; zmin: number; zmax: number; cands: [number, number][][]; best: [number, number][]};
+const TOWNS: [string, number, number][] = [['Albuquerque', -106.65, 35.08], ['El Paso', -106.49, 31.76], ['Tucson', -110.97, 32.22], ['Phoenix', -112.07, 33.45]];
+const AZ_NM: [number, number][] = [[-109.05, 37.2], [-109.05, 31.33]];
+const USMX = (() => { const t = countries50 as never as {objects: {countries: never}}; const m = mesh(countries50 as never, t.objects.countries, (a: {id?: string | number}, b: {id?: string | number}) => (a.id === "840" && b.id === "484") || (a.id === "484" && b.id === "840")) as unknown as {coordinates: [number, number][][]};
+  return m.coordinates.map((l) => l.filter(([lo]) => lo > -115 && lo < -103)).filter((l) => l.length > 1); })();
+const PW = 16, PH = 9, EXAG = 7;                                              // plane in world units; vertical exaggeration
+export const RT_CUE = {start: cue('L97', 'A', 1), decade: cue('L97', 'decade'), approve: cue('L97', 'approve.'), super: cue('L97', 'Superintelligence'),
+  survey: cue('L97', 'survey'), route: cue('L97', 'route'), week: cue('L97', 'week,'), prepare: cue('L97', 'prepare'), days: cue('L97', 'days'),
+  reviews: cue('L97', 'reviews'), years: cue('L97', 'years.'), end: cue('L97', 'From')};
 export const Route: React.FC = () => {
-  const s = useT();
-  const tl = snap((s - 152.48) / 1.6);                                     // the 17-year strip
-  const dim = fade(s, 155.68, 156.28);
-  const search = s >= 158.18 && s < 161.28, chosen = snap((s - 161.18) / 0.9);
-  const day = Math.min(7, 1 + Math.floor(Math.max(0, s - 158.28) / (3.0 / 7)));
-  const ep = Math.floor(s / 0.25);
-  const rev = fade(s, 161.78, 162.28), days = snap((s - 162.58) / 0.6);
-  const old = partial(SZ, smooth((s - 152.38) / 1.8));
-  const X0 = 2004, X1 = 2027, sl = 160, sr = 980, sy = 300, xs = (y: number) => sl + ((y - X0) / (X1 - X0)) * (sr - sl);
-  return <AbsoluteFill style={{background: '#000'}}>
-    <Img src={staticFile('p4/sunzia_terrain.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H, filter: 'brightness(1.5)', opacity: fade(s, 152.13, 152.78)}} />
+  const s = useT(), f = useCurrentFrame(), C = RT_CUE, host = useRef<HTMLDivElement>(null);
+  const [handle] = React.useState(() => delayRender('route terrain'));
+  const [dem, setDem] = React.useState<{z: Float32Array; w: number; h: number} | null>(null);
+  const rig = useMemo(() => {
+    const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W, H, false); renderer.setClearColor(new THREE.Color('#C9D3DC'));
+    const scene = new THREE.Scene(); scene.fog = new THREE.Fog(new THREE.Color('#C9D3DC'), 18, 34);
+    const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+    return {renderer, scene, camera, built: false, cands: [] as THREE.Line[], best: null as THREE.Mesh | null};
+  }, []);
+  // world <-> frame: x in [-8, 8] (west..east), y in [-4.5, 4.5] (south..north), z up
+  const hAt = (u: number, v: number) => { if (!dem) return 0; const x = Math.max(0, Math.min(dem.w - 1, u * (dem.w - 1))), y = Math.max(0, Math.min(dem.h - 1, v * (dem.h - 1)));
+    const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, Z = (ii: number, jj: number) => dem.z[Math.min(dem.h - 1, jj) * dem.w + Math.min(dem.w - 1, ii)];
+    return (Z(i, j) * (1 - a) * (1 - b) + Z(i + 1, j) * a * (1 - b) + Z(i, j + 1) * (1 - a) * b + Z(i + 1, j + 1) * a * b); };
+  const wpt = (u: number, v: number, lift = 0.015) => new THREE.Vector3((u - 0.5) * PW, (0.5 - v) * PH, hAt(u, v) + lift);
+  useLayoutEffect(() => {
+    const img = new Image(); img.crossOrigin = 'anonymous'; img.src = staticFile('p4/sunzia_dem.png');
+    const tex = new THREE.TextureLoader().loadAsync(staticFile('p4/sunzia_tex.jpg'));
+    img.onload = () => tex.then((t) => {
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d')!; x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, img.width, img.height).data, z = new Float32Array(img.width * img.height), span = (RT.zmax - RT.zmin) / 54600 * EXAG;  // km per unit: 873/16
+      for (let i = 0; i < z.length; i++) z[i] = ((d[i * 4] * 256 + d[i * 4 + 1]) / 65535) * span;
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      const g = new THREE.PlaneGeometry(PW, PH, img.width - 1, img.height - 1), pos = g.attributes.position;
+      for (let k = 0; k < pos.count; k++) { const i = k % img.width, j = Math.floor(k / img.width); pos.setZ(k, z[j * img.width + i]); }
+      g.computeVertexNormals();
+      rig.scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({map: t})));
+      setDem({z, w: img.width, h: img.height}); continueRender(handle);
+    });
+  }, [rig, handle]);
+  useLayoutEffect(() => {
+    if (!dem || rig.built) return; rig.built = true;
+    RT.cands.forEach((p) => { const g = new THREE.BufferGeometry().setFromPoints(p.map(([u, v]) => wpt(u, v, 0.02)));
+      const l = new THREE.Line(g, new THREE.LineBasicMaterial({color: new THREE.Color(DAY.cool), transparent: true, opacity: 0})); rig.cands.push(l); rig.scene.add(l); });
+    const curve = new THREE.CatmullRomCurve3(RT.best.map(([u, v]) => wpt(u, v, 0.03)));
+    rig.best = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.028, 6, false), new THREE.MeshBasicMaterial({color: new THREE.Color('#FFFFFF'), transparent: true, opacity: 0}));
+    rig.scene.add(rig.best);
+  }, [dem]); // eslint-disable-line
+  useLayoutEffect(() => { const el = rig.renderer.domElement; el.style.width = '100%'; el.style.height = '100%'; if (host.current && !host.current.contains(el)) host.current.appendChild(el); }, [rig]);
+  // the camera: straight down (the plane exactly fills the frame), then tilting into an oblique survey view, turning slowly
+  const tilt = smooth(u01(s, C.super - 0.3, C.survey + 0.4)), turn = u01(s, C.super, C.end);
+  const pitch = lerp(0, 1.0, tilt), yaw = lerp(0, -0.35, turn * tilt), dist = lerp(4.5 / Math.tan(15 * Math.PI / 180), 12.5, tilt);
+  const tgt = new THREE.Vector3(lerp(0, 0.4, tilt), lerp(0, 0.3, tilt), 0);
+  rig.camera.position.set(tgt.x + dist * Math.sin(pitch) * Math.sin(yaw), tgt.y - dist * Math.sin(pitch) * Math.cos(yaw), dist * Math.cos(pitch));
+  rig.camera.up.set(0, 1, 0); if (pitch > 0.001) rig.camera.up.set(0, 0, 1); rig.camera.lookAt(tgt); rig.camera.updateMatrixWorld(); rig.camera.updateProjectionMatrix();
+  const scr = (v3: THREE.Vector3): [number, number] => { const p = v3.clone().project(rig.camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+  const day = Math.min(7, 1 + Math.floor(Math.max(0, s - C.survey) / ((C.week - C.survey) / 7)));
+  const searchU = u01(s, C.survey - 0.2, C.week), chosen = smooth(u01(s, C.week - 0.4, C.week + 0.4));
+  useLayoutEffect(() => {
+    if (!dem) return;
+    rig.cands.forEach((l, i) => { const on = searchU > i / 60 * 0.85, flick = 0.35 + 0.45 * hash(i, Math.floor(s * 6));
+      (l.material as THREE.LineBasicMaterial).opacity = on ? flick * (1 - 0.7 * chosen) : 0; });
+    if (rig.best) (rig.best.material as THREE.MeshBasicMaterial).opacity = chosen;
+    rig.renderer.render(rig.scene, rig.camera);
+  }, [f, dem]); // eslint-disable-line
+  // overlays: map marks while the view is from above; 3D-anchored labels after
+  const flat = 1 - tilt, szPath = SZ.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
+  const tl = smooth(u01(s, C.start - 0.1, C.approve));
+  const rev = smooth(u01(s, C.prepare - 0.2, C.years)), fold = smooth(u01(s, C.days - 0.1, C.reviews + 0.6));
+  const A3 = wpt(RT.ends[0][0], RT.ends[0][1], 0.05), B3 = wpt(RT.ends[1][0], RT.ends[1][1], 0.05), [ax, ay] = scr(A3), [bx, by] = scr(B3);
+  const pages = Math.round(lerp(1, 1240, rev ** 1.4));
+  return <AbsoluteFill style={{background: '#C9D3DC'}}>
+    <div ref={host} style={{position: 'absolute', inset: 0}} />
     <Svg>
-      {/* the real line's corridor (approximate) */}
-      <path d={dstr(old)} fill="none" stroke={STEEL} strokeWidth={3} opacity={1 - 0.6 * dim} />
-      <circle cx={SZ[0][0]} cy={SZ[0][1]} r={7} fill={STEEL} /><circle cx={SZ[SZ.length - 1][0]} cy={SZ[SZ.length - 1][1]} r={7} fill={STEEL} />
-      <Tag x={SZ[0][0] + 16} y={SZ[0][1] - 14} t="central New Mexico" size={22} mono />
-      <Tag x={SZ[SZ.length - 1][0] - 16} y={SZ[SZ.length - 1][1] - 18} t="Pinal County, Arizona" size={22} anchor="end" mono />
-      {/* the AI's search: candidate routes flash in ink, a week of days */}
-      {search && Array.from({length: 9}, (_, i) => <path key={i} d={dstr(cand(ep * 13 + i))} fill="none" stroke={INKS[1 + ((i + ep) % 6)]} strokeWidth={1.2} opacity={0.75} />)}
-      {chosen > 0 && <path d={dstr(partial(cand(4242), chosen))} fill="none" stroke={INKS[5]} strokeWidth={4} />}
-      {s >= 158.18 && <g><Tag x={W - 110} y={200} t={`day ${day}`} size={56} anchor="end" mono />
-        <Tag x={W - 110} y={236} t={chosen > 0.9 ? 'about 900 km surveyed and routed · forecast' : 'surveying and routing'} size={20} anchor="end" c={K.mist} mono /></g>}
-      {/* a decade to approve: SunZia's 17 years */}
-      <g opacity={tl * (1 - 0.65 * dim)}>
-        <line x1={sl} x2={sr} y1={sy} y2={sy} stroke={K.line} strokeWidth={1.5} />
-        {[2005, 2010, 2015, 2020, 2025].map((y) => <Tag key={y} x={xs(y)} y={sy + 34} t={String(y)} size={18} c={K.mist} anchor="middle" mono />)}
-        <rect x={xs(2006)} y={sy - 36} width={(xs(2023.7) - xs(2006)) * tl} height={26} fill={STEEL} opacity={0.85} />
-        <Tag x={xs(2006)} y={sy - 50} t="SunZia: proposed 2006, construction began 2023 · 17 years" size={24} />
+      <g opacity={flat}>
+        <path d={`M${merc(...AZ_NM[0])[0]},${merc(...AZ_NM[0])[1]}L${merc(...AZ_NM[1])[0]},${merc(...AZ_NM[1])[1]}`} stroke={DAY.ink} strokeWidth={1.6} strokeDasharray="10 6" opacity={0.7} />
+        {USMX.map((l, i) => <path key={i} d={l.map(([lo, la], k) => `${k ? 'L' : 'M'}${merc(lo, la)[0].toFixed(1)},${merc(lo, la)[1].toFixed(1)}`).join('')} fill="none" stroke={DAY.ink} strokeWidth={1.6} opacity={0.7} />)}
+        <Tag x={merc(-109.05, 36.0)[0] - 14} y={merc(-109.05, 36.0)[1]} t="ARIZONA" size={22} c={DAY.ink2} anchor="end" mono />
+        <Tag x={merc(-109.05, 36.0)[0] + 14} y={merc(-109.05, 36.0)[1]} t="NEW MEXICO" size={22} c={DAY.ink2} mono />
+        <Tag x={merc(-107.5, 31.1)[0]} y={merc(-107.5, 31.1)[1]} t="MEXICO" size={22} c={DAY.ink2} mono />
+        {TOWNS.map(([n, lo, la]) => { const [x, y] = merc(lo, la); return <g key={n}><circle cx={x} cy={y} r={5} fill={DAY.ink} /><Tag x={x + 10} y={y - 8} t={n} size={20} c={DAY.ink} /></g>; })}
+        <path d={szPath} fill="none" stroke={DAY.ink} strokeWidth={4} strokeLinecap="round" />
+        <Tag x={SZ[4][0]} y={SZ[4][1] + 36} t="SunZia, about 880 km" size={24} c={DAY.ink} />
       </g>
-      {/* environmental review: years -> days */}
-      <g opacity={rev}>
-        <Tag x={160} y={sy + 600} t="an environmental impact statement" size={24} />
-        <rect x={160} y={sy + 620} width={4.5 * 150} height={26} fill={STEEL} opacity={0.85} /><Tag x={160 + 4.5 * 150 + 12} y={sy + 641} t="4.5 years" size={22} mono />
-        <rect x={160} y={sy + 658} width={Math.max(2, 3 * 150 * 7 / 365 * days)} height={26} fill={INKS[5]} />
-        <Tag x={160 + 20} y={sy + 679} t={days > 0.5 ? 'days · forecast' : ''} size={22} mono c={INKS[5]} />
+      {/* locator: the US South-West, with this frame boxed */}
+      <g opacity={flat * fade(s, C.start - 0.2, C.start + 0.3)} transform="translate(1530,236)">
+        <rect x={0} y={0} width={280} height={190} fill={DAY.paper} stroke={DAY.ink2} strokeWidth={1.2} />
+        <Locator />
+      </g>
+      {/* 17 year-pages of approval, folding into days */}
+      <g opacity={tl}>
+        {Array.from({length: 17}, (_, i) => { const x0 = 560 + i * 46, xf = 560 + 23 * 8, x = lerp(x0, xf, fold), o = i < 3 ? 1 : 1 - fold;
+          return <g key={i} opacity={o}><rect x={x} y={930 - 140 * 0 - 120} width={40} height={50} rx={3} fill={i < 3 && fold > 0.5 ? DAY.cool : DAY.paper} stroke={DAY.ink2} strokeWidth={1.2} />
+            <Tag x={x + 20} y={845} t={fold > 0.5 ? (i < 3 ? `d${i + 1}` : '') : String(2006 + i)} size={13} c={DAY.ink2} anchor="middle" mono /></g>; })}
+        <rect x={548} y={790} width={17 * 46 + 12} height={96} fill="none" />
+        <Tag x={560} y={786} t={fold > 0.5 ? 'the review: days · simulation' : 'SunZia: proposed 2006, built from 2023 · 17 years'} size={22} c={DAY.ink} />
+      </g>
+      {/* the environmental impact statement, writing itself */}
+      {rev > 0 && <g opacity={fade(s, C.prepare - 0.2, C.prepare + 0.3)} transform="translate(1440,250)">
+        <rect x={0} y={0} width={380} height={480} fill="#FFFFFF" stroke={DAY.ink2} strokeWidth={1.2} />
+        <Tag x={24} y={40} t="ENVIRONMENTAL IMPACT STATEMENT" size={14} c={DAY.ink} mono />
+        <Tag x={24} y={62} t="Transmission line, Section 4.2" size={13} c={DAY.mute} mono />
+        {Array.from({length: 24}, (_, i) => { const w = 300 * (0.55 + 0.45 * hash(i, pages >> 4)), on = (rev * 60 + i) % 24 > i ? 1 : 0;
+          return <rect key={i} x={24} y={84 + i * 16} width={w * on} height={6} fill={DAY.ink2} opacity={0.5} />; })}
+        <Tag x={24} y={470} t={`page ${pages.toLocaleString('en-US')}`} size={18} c={DAY.ink} mono />
+      </g>}
+      {/* 3D labels */}
+      <g opacity={tilt}>
+        <circle cx={ax} cy={ay} r={7} fill="#FFFFFF" stroke={DAY.ink} strokeWidth={2} /><circle cx={bx} cy={by} r={7} fill="#FFFFFF" stroke={DAY.ink} strokeWidth={2} />
+        <Tag x={ax + 14} y={ay - 12} t="central New Mexico" size={22} c={DAY.ink} /><Tag x={bx - 14} y={by - 12} t="Pinal County, Arizona" size={22} c={DAY.ink} anchor="end" />
+        <rect x={110} y={250} width={300} height={100} fill={DAY.paper} opacity={0.9} />
+        <Tag x={130} y={312} t={`day ${day}`} size={52} c={DAY.ink} mono />
+        <Tag x={130} y={340} t={chosen > 0.5 ? '60 routes weighed · one chosen' : `${Math.round(60 * searchU)} routes over real terrain`} size={18} c={DAY.mute} mono />
       </g>
     </Svg>
-    <Title t="A new power line" sub="SunZia, New Mexico to Arizona · terrain from SRTM" />
-    <Svg><Src t="Terrain: SRTM (AWS Terrain Tiles) · SunZia route approximate (BLM) · EIS average: CEQ, EIS Timelines 2010–2018 (2020) · AI routing: forecast" /></Svg>
+    <DayTitle t="A new power line" sub={tilt > 0.5 ? 'SunZia country, New Mexico to Arizona · 3D, heights ×7' : 'SunZia, New Mexico to Arizona · terrain from SRTM'} />
+    <SimTag at={C.super} light />
+    <Svg><Tag x={110} y={SRC_Y} t="Terrain: SRTM (AWS Terrain Tiles) · SunZia: proposed 2006 (BLM), construction 2023 · candidate routes: least-cost paths over the real slopes · AI survey: simulation" size={17} c={DAY.mute} mono /></Svg>
   </AbsoluteFill>;
 };
+// the locator: the US-Mexico border region, Arizona and New Mexico outlined, the shot's frame boxed
+const LOC = geoMercator().fitExtent([[10, 10], [270, 180]], {type: 'MultiPoint', coordinates: [[-121, 38.5], [-96, 38.5], [-121, 27.5], [-96, 27.5]]} as never);
+const LOC_P = (() => { const g = geoPath(LOC); const t = countries50 as never as {objects: {countries: {geometries: {id: string}[]}}};
+  return {land: g(feature(countries50 as never, {...t.objects.countries, geometries: t.objects.countries.geometries.filter((q) => q.id === '840' || q.id === '484')} as never) as never) ?? '',
+    az: g({type: 'Polygon', coordinates: [[[-114.8, 37], [-109.05, 37], [-109.05, 31.33], [-111.07, 31.33], [-114.82, 32.5], [-114.6, 35.1], [-114.8, 37]]]} as never) ?? '',
+    nm: g({type: 'Polygon', coordinates: [[[-109.05, 37], [-103.0, 37], [-103.0, 32.0], [-106.62, 32.0], [-106.53, 31.78], [-108.21, 31.78], [-108.21, 31.33], [-109.05, 31.33], [-109.05, 37]]]} as never) ?? ''}; })();
+const Locator: React.FC = () => { const [x0, y0] = LOC([-113.25, 35.4])!, [x1, y1] = LOC([-103.8, 31.0])!;
+  return <g><svg x={0} y={0} width={280} height={190}><rect x={0} y={0} width={280} height={190} fill="#9DBACD" /><path d={LOC_P.land} fill={DAY.land} stroke={DAY.border} strokeWidth={0.8} />
+    <path d={LOC_P.az} fill="#E4D3B5" stroke={DAY.ink2} strokeWidth={1} /><path d={LOC_P.nm} fill="#E4D3B5" stroke={DAY.ink2} strokeWidth={1} />
+    <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="none" stroke={HEAT.red} strokeWidth={2.5} />
+    <Tag x={12} y={180} t="USA · Mexico" size={13} c={DAY.ink2} mono /></svg></g>; };
 
 // ---------------- 020 supergrids (Review 5 N52/G7): on a real daylight map of Europe and Asia (Natural Earth). Solid slate: real
 // high-voltage DC links in service (endpoints approximate, drawn as great circles); dashed cool: the simulation's continental links
@@ -238,7 +349,7 @@ export const Supergrid: React.FC = () => {
       <line x1={W - 580} x2={W - 530} y1={224} y2={224} stroke={DAY.ink} strokeWidth={3.2} /><Tag x={W - 515} y={231} t="DC links in service today" size={22} c={DAY.ink} mono />
       <g opacity={fade(s, C.join, C.join + 0.5)}><line x1={W - 580} x2={W - 530} y1={260} y2={260} stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" />
         <Tag x={W - 515} y={267} t="continental supergrids · simulation" size={22} c={DAY.coolD} mono /></g></g>
-    <Tag x={110} y={H - 40} t="Map: Natural Earth · in service: European interconnectors, China's and India's ultra-high-voltage DC lines · endpoints approximate · dashed: illustrative" size={18} c={DAY.mute} mono />
+    <Tag x={110} y={SRC_Y} t="Map: Natural Earth · in service: European interconnectors, China's and India's ultra-high-voltage DC lines · endpoints approximate · dashed: illustrative" size={18} c={DAY.mute} mono />
   </Svg>
     <DayTitle t="Continental supergrids" sub="Europe and Asia" />
   </AbsoluteFill>;

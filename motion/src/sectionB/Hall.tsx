@@ -482,8 +482,8 @@ const HallAC: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'C'}) 
       {modelP && u >= U.next && <KT x={modelP[0] - modelR * 1.2 - 18} y={modelP[1] - modelR * 0.6} t="the next model" size={28} anchor="end" o={snap((u - U.next) / 0.3)} />}
       {tagJob > 0 && <><KT x={1880} y={SQ.y + 100} t="a skilled professional's job," size={26} anchor="end" o={tagJob} /><KT x={1880} y={SQ.y + 134} t="start to finish" size={26} anchor="end" o={tagJob} /></>}
     </Svg>
-    <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
-    <Caption t={`simulation (v5), typical run that goes well · 1 mark = ${PER.toLocaleString('en-US')} engineer-equivalents (work, not copies) · campus layout illustrative`} o={capB * (VR === 'C' ? 1 - snap((u - U.that - 0.9) / 0.3) : 1)} />
-    {VR === 'C' && <Caption t="campus: simulation (v5), 1 mark = 25,000 engineer-equivalents · the field beyond it is illustrative, not counted" o={snap((u - U.that - 1.0) / 0.3)} />}
+    <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} under />
+    <Caption under t={`simulation (v5), typical run that goes well · 1 mark = ${PER.toLocaleString('en-US')} engineer-equivalents (work, not copies) · campus layout illustrative`} o={capB * (VR === 'C' ? 1 - snap((u - U.that - 0.9) / 0.3) : 1)} />
+    {VR === 'C' && <Caption under t="campus: simulation (v5), 1 mark = 25,000 engineer-equivalents · the field beyond it is illustrative, not counted" o={snap((u - U.that - 1.0) / 0.3)} />}
   </AbsoluteFill>;
 };
