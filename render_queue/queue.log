@@ -148,3 +148,6 @@
 23:49:36 start 97b_P2B_v04
 00:01:33 done  97b_P2B_v04
 00:01:33 start 90e_P1_hall_v3
+00:02:59 FAIL  90e_P1_hall_v3
+00:02:59 start 98a_P3A_v05
+00:04 note: 90e_P1_hall_v3 rendered OK; only its duration parse failed (trailing comma)
