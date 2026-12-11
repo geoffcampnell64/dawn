@@ -8,7 +8,7 @@ import {SHOTS} from './shots';
 import {P2B_AT} from './kit';
 import lines from '../../../vo/P2/lines.json';
 
-export const P2B_END = 262.833 + 2.0;     // L61 ends at 466.796 Part time (L47 re-take +13.453 s); ~2 s tail on the coin, then black
+export const P2B_END = 282.895 + 2.0;     // L61 ends at 486.858 Part time (L47 re-take +13.453 s; L51/L53/L55 verification re-takes +20.062 s); ~2 s tail on the coin, then black
 export const P2B_FRAMES = Math.round(P2B_END * FPS);
 
 export const P2B: React.FC<{voice?: boolean}> = ({voice = false}) => <AbsoluteFill style={{background: '#000'}}>

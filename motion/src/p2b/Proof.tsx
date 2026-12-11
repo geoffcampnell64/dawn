@@ -7,7 +7,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, EMB, Head, Lab, MIST, STEEL_D, WHITE, cue, smooth, snap, u01, useT} from './kit';
+import {Caption, EMB, Head, Lab, MIST, WHITE, cue, smooth, snap, u01, useT} from './kit';
 
 const AT = 111.95;
 const B = {x: 820, y: 360, s: 340, d: 110};      // the box: front face (x, y, side), depth offset
