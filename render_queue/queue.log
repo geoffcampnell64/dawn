@@ -244,3 +244,5 @@
 21:55:42 start 9h6_P2B_v07
 22:14:57 done  9h6_P2B_v07
 22:14:57 start 9h7_P5_v07
+22:35:38 note: 15-min check: container restart; requeued 9h7
+22:35:38 start 9h7_P5_v07
