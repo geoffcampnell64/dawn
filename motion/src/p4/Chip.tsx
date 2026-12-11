@@ -53,6 +53,7 @@ export const Times: React.FC = () => {
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, opacity: fade(s, CUE.times - 0.2, CUE.times + 0.3)}}>as much as today</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(s, CUE.today, CUE.today + 0.6)}}>simulation · typical run that went well: ×4,556 (start of 2027 to end of 2040)</div>
     </div>
+    <SimTag at={CUE.four} busy />
     <Svg><Tag x={110} y={SRC_Y} t="Silicon wafer: the Part One clip, re-graded · Simulation (wargame v5, Pact), run 4316, computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
   </AbsoluteFill>;
 };
@@ -454,6 +455,7 @@ export const Chip: React.FC = () => {
     {pF > 0 && <AbsoluteFill style={{opacity: pF}}><Lanes s={s} /></AbsoluteFill>}
     {pG > 0 && <AbsoluteFill style={{opacity: pG}}><Mesh s={s} /></AbsoluteFill>}
     <Title t={title[0]} sub={title[1]} />
+    {s >= CUE.by - 0.3 && <SimTag at={CUE.by} />}
     <Svg><Tag x={110} y={SRC_Y} t={src} size={17} c={K.mist} mono /></Svg>
   </AbsoluteFill>;
 };
