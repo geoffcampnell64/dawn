@@ -16,7 +16,7 @@ const JOINTS: [number, number][] = [
   [257, 205],                                  // waist
   [230, 248], [285, 248], [222, 355], [292, 355], [217, 440], [292, 440],   // hips, knees, ankles
 ];
-const S = 1.75, CX = 430, TOP = 150;          // shown at 1.75x; source x 257 -> screen CX; source y 28 (head top) -> TOP
+const S = 1.6, CX = 440, TOP = 215;           // shown at 1.6x (clear of the title); source x 257 -> screen CX; source y 28 (head top) -> TOP
 const sx = (x: number) => CX + (x - 257) * S, sy = (y: number) => TOP + (y - 28) * S;
 const BAR = {x: 880, y: 500, w: 880, h: 120};
 
@@ -30,11 +30,12 @@ export const CostShare: React.FC<{t0: number}> = ({t0}) => {
   const halfA = snap((T - cHalf) / 0.3);
   const web = useMemo(() => makeLive([{x: BAR.x, y: BAR.y, w: BAR.w / 2, h: BAR.h}], 2.4, 23), []);
   const canvas = useCanvas((ctx) => {
+    if (share > 0) { ctx.globalAlpha = 0.2; ctx.fillStyle = ROBOT; ctx.fillRect(BAR.x, BAR.y, BAR.w * share, BAR.h); ctx.globalAlpha = 1; }
     drawLive(ctx, web, T, (x) => x <= BAR.x + BAR.w * share, 1, true);
     // hairlines: every joint to the joints' share of the bill (they draw on "make up")
     const d = smooth(lin(T, cMake, cMake + 0.8));
     if (d > 0) {
-      ctx.strokeStyle = ROBOT; ctx.lineWidth = 1; ctx.globalAlpha = 0.32;
+      ctx.strokeStyle = ROBOT; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.45;
       ctx.beginPath();
       JOINTS.forEach(([x, y], i) => { const X = sx(x) * push + (1 - push) * CX, Y = sy(y) * push + (1 - push) * 540;
         const ex = BAR.x, ey = BAR.y + 12 + (i / (JOINTS.length - 1)) * (BAR.h - 24);
@@ -69,8 +70,7 @@ export const CostShare: React.FC<{t0: number}> = ({t0}) => {
         <line x1={BAR.x + BAR.w * 0.4} x2={BAR.x + BAR.w * 0.6} y1={BAR.y + BAR.h + 26} y2={BAR.y + BAR.h + 26} stroke={K.white} strokeWidth={1} strokeDasharray="5 5" />
         <line x1={BAR.x + BAR.w * 0.4} x2={BAR.x + BAR.w * 0.4} y1={BAR.y + BAR.h + 16} y2={BAR.y + BAR.h + 36} stroke={K.white} />
         <line x1={BAR.x + BAR.w * 0.6} x2={BAR.x + BAR.w * 0.6} y1={BAR.y + BAR.h + 16} y2={BAR.y + BAR.h + 36} stroke={K.white} />
-        <Tag x={BAR.x + BAR.w * 0.25} y={BAR.y + BAR.h / 2 + 12} t="the joints" size={30} anchor="middle" />
-        <Tag x={BAR.x + BAR.w * 0.5} y={BAR.y + BAR.h + 76} t="roughly half (estimates 40–60%)" size={30} anchor="middle" />
+        <Tag x={BAR.x + BAR.w * 0.5} y={BAR.y + BAR.h + 76} t="the joints: roughly half (estimates 40–60%)" size={30} anchor="middle" />
       </g>
     </Svg>
     <Title t="What a humanoid costs" sub="share of the parts bill · estimate" />
