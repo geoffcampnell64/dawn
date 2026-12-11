@@ -3,7 +3,8 @@
 # type fades, heat recedes into the limb, 4% micro-descent toward the limb, dissolve) into Section A's first shot: the teacher clip's
 # first 24 frames play under the dissolve at the end of OPENING; SECTION-A v11 starts that clip 1.0 s in, so the two renders join on
 # one continuous shot. The card holds 0.7 s longer (OPENING +17 frames). Part card subtitle under the title ("today, and the simulated
-# run that goes well · 2026–2040", type/HeatFrames CardSub) and the Gap Ruler lifted to y 810 (year labels above the subtitle band).
+# run that goes well · 2026–2040", type/HeatFrames CardSub) and the Gap Ruler lifted to y 810 (year labels above the subtitle band),
+# "physical · around 2040" (was 2041; PHYS_X 2039.8).
 # Everything else as v12. Run with 9h1 (SECTION-A v11): the join needs both.
 set -euo pipefail
 cd /home/user/Dawn/motion

@@ -34,7 +34,7 @@ const Ruler: React.FC<{s: number; y: number}> = ({s, y}) => {
       {/* the cursor travels from today to the crossover and stops there */}
       <line x1={cur} x2={cur} y1={y - 44} y2={y + 44} strokeWidth={2} />
     </g>
-    <g opacity={o} style={mono} fill={INK}>
+    <g opacity={o} style={{...mono, paintOrder: 'stroke'}} fill={INK} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">
       {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={DIM}>{yr}</text>)}
       <text x={x(2028.8)} y={y - 54} textAnchor="middle">thinking · late 2028</text>
       <text x={x(PHYS_X)} y={y - 54} textAnchor="end">physical · around 2040</text>

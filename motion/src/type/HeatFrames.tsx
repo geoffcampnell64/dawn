@@ -36,7 +36,7 @@ export const SUBTITLE: Record<number, string> = {
 export const CardSub: React.FC<{part: number; s: number; ink: string}> = ({part, s, ink}) =>
   <div style={{display: 'flex', alignItems: 'center', gap: 14, marginTop: 24, marginLeft: 10, opacity: 0.8 * fade(s, 1.1, 2.1)}}>
     <svg width={30} height={6} style={{flex: 'none'}}><rect x={0} y={1} width={11} height={4} fill={ink} /><rect x={17} y={1} width={11} height={4} fill={ink} /></svg>
-    <span style={{fontFamily: F_MACHINE, fontSize: 26, letterSpacing: '0.02em', color: ink, whiteSpace: 'nowrap'}}>{SUBTITLE[part]}</span>
+    <span style={{fontFamily: F_MACHINE, fontSize: 26, letterSpacing: '0.02em', color: ink, whiteSpace: 'nowrap', textShadow: '0 0 3px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.75)'}}>{SUBTITLE[part]}</span>
   </div>;
 
 const Field: React.FC<{f: (x: number, y: number) => number; stops: Stop[]; table: Uint8ClampedArray; frame: number; deps: unknown[]}> = ({f, stops, table, frame, deps}) => {
@@ -72,7 +72,7 @@ const Ruler: React.FC<{s: number; part: number; y: number; ink: string; dim: str
         {/* this Part's span: two thin brackets */}
         {[a, b].map((v, i) => <path key={i} d={`M${x(v) + (i ? -10 : 10)},${y - 44} H${x(v)} V${y + 44} H${x(v) + (i ? -10 : 10)}`} fill="none" />)}
       </g>
-      <g opacity={o} style={mono} fill={ink}>
+      <g opacity={o} style={{...mono, paintOrder: 'stroke'}} fill={ink} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">   {/* keyline: legible where the lifted ruler crosses the heat limb */}
         {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={dim}>{yr}</text>)}
         <text x={x(2028.8)} y={y - 54} textAnchor="middle">thinking · late 2028</text>
         <text x={x(PHYS_X)} y={y - 54} textAnchor="end">physical · around 2040</text>
