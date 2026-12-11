@@ -14,7 +14,7 @@ CLIPS = {  # name: (source, in s, duration s, extra filter)
 }
 # name: (source, crop box as fractions or None, max width (None = 1920x1080 cover), saturation, keep size)
 STILLS = {
-    'calcite':     ('erw/nasa_iss013e14843_calcite_quarry.jpg', None, 3032, 0.95),
+    'calcite':     ('erw/nasa_iss013e14843_calcite_quarry.jpg', (0.0, 0.0, 1.0, 2010 / 2064), 3032, 0.95),   # drop NASA's frame-number strip
     'spread_lime': ('erw/flickr_JamesAnderson95_lime_spreading_15311374726.jpg', None, None, 0.95),
     'boulder':     ('erw/pixabay_966979_basalt_boulder.jpg', (0.0, 120 / 979, 1.0, 840 / 979), None, 0.85),
     'basalt_macro': ('erw/flickr_JamesStJohn_olivine_basalt_keeler_16540711697.jpg', None, 1024, 0.9),

@@ -5,8 +5,9 @@ import {F_MACHINE} from '../lib/theme';
 import {Card, CARD_END} from './Card';
 import {Emissions, Ppm, Temp} from './Charts';
 import {Heat} from './Heat';
-import {Grind, PactCooling, Ruler2290, Termination} from './Code';
-import {Basalt, City, Coast, Delta, Er2, Forest, Limb, Mine, Ocean, Pinatubo, Rain, Spread, Street, Veil, Coral, Dac} from './Footage';
+import {PactCooling, Termination} from './Code';
+import {Basalt, City, Coast, Er2, Forest, Limb, Ocean, Pinatubo, Street, Veil, Coral, Dac} from './Footage';
+import {Boulder, Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, SpreadField} from './Weathering';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const Todo = (label: string): React.FC => () => <AbsoluteFill style={{background: '#000', color: '#777', fontFamily: F_MACHINE, fontSize: 30, alignItems: 'center', justifyContent: 'center'}}>{label}</AbsoluteFill>;
@@ -33,11 +34,14 @@ export const SHOTS: Shot[] = [
   {id: 'P6-018 removal', a: 157.83, b: 167.96, C: () => <Emissions stage="removal" at={157.83} />},
   {id: 'P6-019 fans', a: 167.96, b: 171.62, C: at(167.96, Dac)},
   {id: 'P6-020a basalt', a: 171.62, b: 176.78, C: at(171.62, Basalt)},
-  {id: 'P6-020b rain', a: 176.78, b: 184.05, C: at(176.78, Rain)},
-  {id: 'P6-021 river to sea', a: 184.05, b: 189.9, C: at(184.05, Delta)},
-  {id: 'P6-022 grind', a: 189.9, b: 197.62, C: at(189.9, Grind)},
-  {id: 'P6-023 spreader', a: 197.62, b: 203.45, C: at(197.62, Spread)},
-  {id: 'P6-024 ppm', a: 203.45, b: 220.49, C: at(203.45, Ppm)},
-  {id: 'P6-025 ruler', a: 220.49, b: 228.75, C: at(220.49, Ruler2290)},
-  {id: 'P6-026 mining', a: 228.75, b: 241.3, C: at(228.75, Mine)},
+  // rock weathering, design B "Follow the boulder" (Weathering.tsx; docs/field_design.md)
+  {id: 'P6-020b into the stone', a: 176.78, b: 184.05, C: at(176.78, IntoStone)},
+  {id: 'P6-021 river to sea', a: 184.05, b: 189.9, C: at(184.05, DeltaIons)},
+  {id: 'P6-022a boulder', a: 189.9, b: 194.6, C: at(189.9, Boulder)},
+  {id: 'P6-022b crusher', a: 194.6, b: 196.95, C: at(194.6, Crush)},
+  {id: 'P6-023 spread -> field', a: 196.95, b: 203.45, C: at(196.95, SpreadField)},
+  {id: 'P6-024 ppm', a: 203.45, b: 220.05, C: at(203.45, Ppm)},
+  {id: 'P6-025 a year of rock', a: 220.05, b: 227.45, C: at(220.05, PullOut)},
+  {id: 'P6-026a size of all mining', a: 227.45, b: 232.0, C: at(227.45, MiningBars)},
+  {id: 'P6-026b future operation (PLACEHOLDER)', a: 232.0, b: 239.5, C: at(232.0, FutureSlot)},
 ];
