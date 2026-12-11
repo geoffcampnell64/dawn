@@ -153,12 +153,12 @@ export const Coral: React.FC<{at: number}> = ({at}) => {
 // Machine = cool: steel housings, slate sky. Distant geothermal steam on the horizon (the plant runs on the Hellisheiði geothermal plant).
 export const Dac: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), tt = s - at;
-  const F = 900, HZ = 560, CAMY = 1.7, camZ = -2 + 0.55 * tt, yaw = 0.9;       // walk 2 m down the aisle over the shot
+  const F = 900, HZ = 600, CAMY = 1.7, camZ = -2 + 0.55 * tt, yaw = -2.6;       // walk 2 m down the aisle over the shot
   const prj = (x: number, y: number, z: number) => { const zz = z - camZ; return zz <= 0.3 ? null : [W / 2 + F * (x - yaw) / zz, HZ - F * (y - CAMY) / zz, zz] as [number, number, number]; };
   const MODW = 3.2, TIER = 2.8, N = 70;
   const els: React.ReactNode[] = [];
   for (const side of [-1, 1]) {
-    const X = side * 5.2;
+    const X = side * 8.5;
     for (let m = N - 1; m >= 0; m--) {
       const z0 = 1 + m * MODW, z1 = z0 + MODW - 0.12;
       for (let tier = 0; tier < 2; tier++) {
@@ -177,8 +177,8 @@ export const Dac: React.FC<{at: number}> = ({at}) => {
           els.push(<path key={`f${side}${m}${tier}${c}`} d={ring.map((p, k) => `${k ? 'L' : 'M'}${p![0].toFixed(1)},${p![1].toFixed(1)}`).join('') + 'Z'} fill="#10141B" stroke="#9AA3B6" strokeOpacity={0.55 * (1 - fog)} strokeWidth={Math.max(0.6, pr / 18)} />);
           if (pr > 5) {
             const rot = tt * 5.5 * side + m * 0.7 + c * 1.3 + tier;
-            const bl = Array.from({length: 5}, (_, k) => { const a = rot + (k / 5) * Math.PI * 2, p = prj(X, cy + 0.9 * r * Math.sin(a), cz + 0.9 * r * Math.cos(a)); return p; });
-            els.push(<g key={`b${side}${m}${tier}${c}`} stroke="#6E7789" strokeWidth={Math.max(0.8, pr / 7)} strokeLinecap="round" opacity={1 - fog}>
+            const bl = Array.from({length: 7}, (_, k) => { const a = rot + (k / 7) * Math.PI * 2, p = prj(X, cy + 0.9 * r * Math.sin(a), cz + 0.9 * r * Math.cos(a)); return p; });
+            els.push(<g key={`b${side}${m}${tier}${c}`} stroke="#6E7789" strokeWidth={Math.max(0.7, pr / 11)} strokeLinecap="round" opacity={1 - fog}>
               {bl.map((p, k) => p && <line key={k} x1={ctr[0]} y1={ctr[1]} x2={p[0]} y2={p[1]} />)}
               <circle cx={ctr[0]} cy={ctr[1]} r={Math.max(1, pr / 7)} fill="#8E97AA" stroke="none" /></g>);
           }
@@ -186,12 +186,13 @@ export const Dac: React.FC<{at: number}> = ({at}) => {
       }
     }
   }
-  const steam = [[0.62, 0.9], [0.7, 0.7], [0.77, 1.1]];
+  const steam = [[0.58, 1.2], [0.66, 0.9], [0.74, 1.5], [0.83, 1.0]];
+  const hills = Array.from({length: 49}, (_, i) => { const x = (i / 48) * W, h = 18 + 26 * Math.sin(i * 0.37 + 1.2) * Math.sin(i * 0.11) + 40 * Math.exp(-(((i - 30) / 7) ** 2)); return `${i ? 'L' : 'M'}${x.toFixed(0)},${(HZ - Math.max(4, h)).toFixed(0)}`; }).join('') + `L${W},${HZ}L0,${HZ}Z`;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{background: `linear-gradient(180deg, #1B2230 0%, #34404F ${(HZ / H * 100 - 18).toFixed(1)}%, #6B6E73 ${(HZ / H * 100 - 1).toFixed(1)}%, #1A1B1E ${(HZ / H * 100).toFixed(1)}%, #0D0E10 100%)`}} />
     {steam.map(([x, k], i) => <div key={i} style={{position: 'absolute', left: x * W - 60 * k, top: HZ - 150 * k - 6 * Math.sin(tt * 0.6 + i), width: 120 * k, height: 160 * k, borderRadius: '50%',
       background: 'radial-gradient(closest-side, rgba(220,224,230,0.35), rgba(220,224,230,0))', filter: 'blur(6px)'}} />)}
-    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>{els}</svg>
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><path d={hills} fill="#2A2F38" />{els}</svg>
     <AbsoluteFill style={{background: 'radial-gradient(120% 90% at 50% 52%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
     <Shade />
     <Label t="long walls of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />

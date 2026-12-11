@@ -8,9 +8,9 @@ import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {geoEquirectangular, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import countries110 from 'world-atlas/countries-110m.json';
-import {Caption, F_MACHINE, H, HEAT, Head, Lab, MIST, STEEL, W, WHITE, cue, fade, hash, lerp, smooth, u01, useT} from './kit';
+import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, W, WHITE, cue, fade, hash, lerp, smooth, u01, useT} from './kit';
 
-const MW = 1500, MH = 750, ML = 60, MT = 230;                                     // the map: 2:1, whole world
+const MW = 1440, MH = 720, ML = 50, MT = 230;                                     // the map: 2:1, whole world
 const proj = geoEquirectangular().scale(MW / (2 * Math.PI)).translate([ML + MW / 2, MT + MH / 2]);
 const gp = geoPath(proj);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -34,8 +34,8 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
     const o = off.getContext('2d')!, img = o.createImageData(Cn, R);
     for (let r = 0; r < R; r++) for (let c = 0; c < Cn; c++) {
       const a = A[r][c], b = B[r][c]; const v = a === null || b === null ? (a ?? b ?? -3) : lerp(a, b, k);
-      const t = Math.max(0, Math.min(1, (v + 2.75) / 1.65));                      // log10 AOD -2.75 .. -1.1 -> 0..1
-      const i = (r * Cn + c) * 4; img.data[i] = 248; img.data[i + 1] = 236; img.data[i + 2] = 222; img.data[i + 3] = Math.round(255 * 0.82 * Math.pow(t, 1.25));
+      const t = Math.max(0, Math.min(1, (v + 2.6) / 1.5));                        // log10 AOD -2.6 .. -1.1 -> 0..1
+      const i = (r * Cn + c) * 4; img.data[i] = 248; img.data[i + 1] = 236; img.data[i + 2] = 222; img.data[i + 3] = Math.round(255 * 0.62 * Math.pow(t, 1.6));
     }
     o.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -45,7 +45,7 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
   const sun = fade(s, C.nine - 0.2, C.nine + 0.5);
   const cool = fade(s, C.half - 0.3, C.deg);
   // the cross-section, right of the map
-  const XL = 1590, XR = 1880, YT = 300, YG = 900, ZB = YG - 0.62 * (YG - YT), ZT = YG - 0.78 * (YG - YT);   // 0..40 km, layer 20-25 km
+  const XL = 1540, XR = 1856, YT = 300, YG = 900, ZB = YG - 0.62 * (YG - YT), ZT = YG - 0.78 * (YG - YT);   // 0..40 km, layer 20-25 km
   const drops = useMemo(() => Array.from({length: 70}, (_, i) => ({x: XL + 8 + hash(i, 1) * (XR - XL - 16), y: ZT + hash(i, 2) * (ZB - ZT), r: 1.4 + hash(i, 3) * 1.6})), []);
   const ash = useMemo(() => Array.from({length: 26}, (_, i) => ({x: XL + 20 + hash(i, 7) * (XR - XL - 40), y0: hash(i, 8), v: 0.5 + hash(i, 9)})), []);
   const tt = s - at;
@@ -60,17 +60,20 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
       {/* Pinatubo */}
       <circle cx={PX(120.35)} cy={PY(15.13)} r={7} fill={HEAT.hot} stroke="#000" strokeWidth={1.5} />
       <circle cx={PX(120.35)} cy={PY(15.13)} r={7 + 26 * ((tt * 0.8) % 1)} fill="none" stroke={HEAT.hot} strokeOpacity={0.7 * (1 - ((tt * 0.8) % 1))} strokeWidth={2} />
-      {/* cross-section: 0-40 km */}
+      {/* cross-section: 0-40 km. Sunlight comes in (three rays); the droplet layer 20-25 km up sends part of it back; ash falls out below */}
       <g opacity={fade(s, at + 0.4, at + 1.0)}>
         <rect x={XL} y={YT} width={XR - XL} height={YG - YT} fill="#0E1420" stroke="#7E88AE" strokeOpacity={0.4} />
-        <line x1={XL} x2={XR} y1={YG} y2={YG} stroke="#9AA3C6" strokeWidth={2} />
-        {drops.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#F8ECDE" opacity={0.85} />)}
-        {ash.map((p, i) => { const y = ZB + 20 + (((p.y0 + tt * 0.35 * p.v) % 1) * (YG - ZB - 30)); return <rect key={i} x={p.x - 1.5} y={y} width={3} height={3} fill={STEEL} opacity={0.55} />; })}
-        {/* sunlight: three rays in; the middle one is sent back from the layer */}
-        <g opacity={sun} stroke="#F5D3A0" strokeWidth={3} fill="none">
-          <path d={`M${XL + 30},${YT + 10} L${XL + 110},${YG - 4}`} /><path d={`M${XL + 150},${YT + 10} L${XL + 230},${YG - 4}`} />
-          <path d={`M${XL + 90},${YT + 10} L${XL + 140},${ZT + 6} L${XL + 200},${YT + 10}`} stroke={WHITE} />
-        </g>
+        <rect x={XL} y={YG} width={XR - XL} height={14} fill="#3B4263" />
+        <rect x={XL} y={ZT} width={XR - XL} height={ZB - ZT} fill="#F8ECDE" opacity={0.16 * grow} />
+        {drops.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#F8ECDE" opacity={0.85 * grow} />)}
+        {ash.map((p, i) => { const y = ZB + 24 + (((p.y0 + tt * 0.35 * p.v) % 1) * (YG - ZB - 34)); return <rect key={i} x={p.x - 2} y={y} width={4} height={4} fill="#8E8A86" opacity={0.8} />; })}
+      </g>
+      <g opacity={sun} stroke="#F5D3A0" strokeWidth={4} fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {[0, 1].map((k) => { const x0 = XL + 40 + k * 150, x1 = x0 + 60; return <g key={k}><path d={`M${x0},${YT + 20} L${x1},${YG - 8}`} />
+          <path d={`M${x1 - 12},${YG - 26} L${x1},${YG - 8} L${x1 + 5},${YG - 30}`} /></g>; })}
+        <path d={`M${XL + 110},${YT + 20} L${XL + 135},${ZT}`} />
+        <path d={`M${XL + 135},${ZT} L${XL + 170},${YT + 22}`} stroke={WHITE} />
+        <path d={`M${XL + 156},${YT + 30} L${XL + 170},${YT + 22} L${XL + 172},${YT + 40}`} stroke={WHITE} />
       </g>
     </svg>
     <Head t="Pinatubo's haze circles the globe" sub="sulfur dioxide became droplets of sulfuric acid, high in the stratosphere" o={fade(s, at, at + 0.4)} />
@@ -78,10 +81,12 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
     <Lab x={ML + MW - 10} y={MT + 14} t={k < 0.5 ? 'June-July 1991' : 'August-September 1991'} size={26} right shadow o={grow} />
     <Lab x={ML + MW - 10} y={MT + 50} t="haze measured by satellite" size={18} mono c="#E6DDD0" right shadow o={grow} />
     <Lab x={XL} y={YT - 64} t="20-25 km up" size={22} o={fade(s, at + 0.4, at + 1.0)} />
-    <Lab x={XL} y={YT - 34} t="the droplets reflect sunlight" size={18} mono c="#E6DDD0" o={sun} />
-    <Lab x={XL} y={YG + 14} t="the ash fell out within days" size={18} mono c={STEEL} o={fade(s, at + 0.8, at + 1.4)} />
-    <Lab x={ML + 40} y={MT + MH - 150} t="about half a degree cooler" size={44} shadow o={cool} />
-    <Lab x={ML + 44} y={MT + MH - 92} t="global average, 1992" size={20} mono c="#E6DDD0" shadow o={cool} />
+    <Lab x={XL} y={YT - 34} t="the droplets send sunlight back" size={18} mono c="#E6DDD0" o={sun} />
+    <Lab x={XR + 8} y={ZT - 4} t="haze" size={16} mono c="#E6DDD0" o={grow} />
+    <Lab x={XL} y={YG + 14} t="the ash fell out within days" size={18} mono c="#AFB7C2" o={fade(s, at + 0.8, at + 1.4)} />
+    <div style={{position: 'absolute', left: ML + 24, top: MT + MH - 168, padding: '14px 22px', background: 'rgba(14,18,28,0.82)', opacity: cool}}>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE}}>about half a degree cooler</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 20, color: '#E6DDD0', marginTop: 4}}>global average, 1992</div></div>
     <Caption t="Aerosol: NASA SAGE II, 1020 nm optical depth (NASA Earth Observatory), redrawn · SO₂: Bluth et al. 1992 · cooling: Hansen et al. 1992; USGS Fact Sheet 113-97" o={fade(s, at, at + 0.4)} />
   </AbsoluteFill>;
 };

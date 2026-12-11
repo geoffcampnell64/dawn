@@ -349,9 +349,9 @@ export const Trials: React.FC = () => {
       let X = x + (px - x) * mv, Y = y + (py - y) * mv + 6 * fall, tilt = -16 * fall;
       // today's failures are shelved: they move down onto a shelf (lying down) and stay there until the virtual-cell lane arrives
       const fi = failIdx.indexOf(j), sh = lane === 0 && !ok ? snap((t - w71(16.4) - fi * 0.04) / 0.6) : 0;
-      if (sh > 0) { const sx2 = 720 + (fi % 9) * 82 + 78, sy2 = 690 + Math.floor(fi / 9) * 104; X = X + (sx2 - X) * sh; Y = Y + (sy2 - Y) * sh; tilt = tilt + (-90 - tilt) * sh; o *= 1 - ramp(t, w71(21.7), w71(22.3)); }
+      if (sh > 0) { const sx2 = 730 + (fi % 6) * 118 + 78, sy2 = 668 + Math.floor(fi / 6) * 92; X = X + (sx2 - X) * sh; Y = Y + (sy2 - Y) * sh; tilt = tilt + (-90 - tilt) * sh; o *= 1 - ramp(t, w71(21.7), w71(22.3)); }
       const cap = CAPS[(j * 5 + lane * 3) % CAPS.length], liquid = lane ? 'rgba(120,200,215,0.85)' : 'rgba(226,170,110,0.85)';
-      els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y} cap={cap} liquid={liquid} o={o} tilt={tilt} grey={0.85 * fall}
+      els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y} cap={cap} liquid={liquid} o={o} tilt={tilt} grey={(sh > 0 ? 0.6 : 0.85) * fall}
         glow={ok && t > res && mv < 1 ? (lane ? INKS[5] : EMBER) : undefined} />);
       if (lane === 0 && REASON[j] && sh > 0) {
         const ro = ramp(t, w71(17.6) + (j % 3) * 0.35, w71(18.2) + (j % 3) * 0.35) * (1 - ramp(t, w71(21.7), w71(22.3)));
@@ -386,7 +386,7 @@ export const Trials: React.FC = () => {
       {/* the trial zones (one per lane) and the "first patient dosed" line */}
       {[0, 1].map((lane) => <rect key={lane} x={612} y={LANES[lane].top} width={760} height={258} rx={6} fill="#0c0c0c" stroke="#2c2c2c" strokeWidth={1.2} opacity={lane ? laneB : lineO} />)}
       <line x1={600} x2={600} y1={210} y2={lane2Bottom(laneB)} stroke={WHITE} strokeWidth={1.5 + 1.5 * dosed} opacity={lineO} />
-      {[0, 1].map((r) => <line key={r} x1={640} x2={1480} y1={694 + r * 104} y2={694 + r * 104} stroke="#5a4a40" strokeWidth={2} opacity={shelfO} />)}
+      {[0, 1, 2].map((r) => <line key={r} x1={640} x2={1500} y1={672 + r * 92} y2={672 + r * 92} stroke="#5a4a40" strokeWidth={2} opacity={shelfO} />)}
       {els}{chips}{benchVial}
     </svg>
     <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 640, width: 440, height: 260}} />

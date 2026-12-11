@@ -225,3 +225,9 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Columnar basalt and river, Iceland (Pixabay 62022); rain on volcanic stone (Pixabay 121043); tractor at golden hour (Pixabay 10176); fishing boat (Pixabay 182082); outdoor work in the midday sun (Pixabay 243809); forestry machines (Pixabay 141268); crushed stone texture (Pixabay 119924) · Pixabay Content License
 - Contrails: Boeing 787 air-to-air, supplied footage (F22), source TBC · P6-013
 - Coral nursery P6-011: generated image modelled on Coral Restoration Foundation / NOAA Mission: Iconic Reefs nurseries (to be replaced under G6)
+
+## Part Three, Review 5 (11 Dec, N34-N42)
+- Wastewater-surveillance site locations (P3B outbreak map, coordinates only): WastewaterSCAN (Stanford University, Emory University, Verily), data.wastewaterscan.org, CC BY-NC 4.0; NICD Wastewater Genomics dashboard (National Institute for Communicable Diseases, South Africa), BSD licence; ESR wastewater surveillance sites (New Zealand), CC BY 4.0. File: data/p3_wastewater_sites.json.
+- Brain atlas plates (P3A brain map): MNI ICBM152 template, McConnell Brain Imaging Centre (Montreal Neurological Institute); cell counts after Siletti et al., Science 2023. Cell-type colouring illustrative.
+- Heart-muscle cells in culture (P3A virtual cell, left half): Pixabay 17794 (ChristianZ001).
+- Papers shown in the telehealth consult (titles and journals only): Sigurs et al., Am J Respir Crit Care Med 2000; Spergel & Paller, J Allergy Clin Immunol 2003; GINA Global Strategy for Asthma Management and Prevention 2024; plus published NEJM, Nature and Lancet titles streaming behind.
