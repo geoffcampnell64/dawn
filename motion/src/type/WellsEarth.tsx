@@ -54,7 +54,7 @@ const CHARS = Array.from(KEEP);
 // around a fixed centre and pushes nothing. lineHeight 'normal' puts its baseline on the Light letter's baseline.
 const Glyphs: React.FC<{wght: number; color: string; shadow?: string}> = ({wght, color, shadow}) => <>
   {CHARS.map((c, i) => <span key={i} style={{position: 'relative', color: 'transparent', fontWeight: W0}}>{c}
-    {c !== ' ' && <span aria-hidden style={{position: 'absolute', left: '50%', top: 0, transform: 'translateX(-50%)', lineHeight: 'normal',
+    {c !== ' ' && <span aria-hidden style={{position: 'absolute', left: '50%', top: 0, transform: 'translateX(-50%)', lineHeight: 'normal', letterSpacing: 0,
       fontWeight: wght, color, textShadow: shadow, whiteSpace: 'pre'}}>{c}</span>}
   </span>)}
 </>;
@@ -69,7 +69,12 @@ export const WellsEarth: React.FC = () => {
   const sh = k01(s, T.shine[0], T.shine[1]);
   const p = lerp(-25, 125, sh), shA = Math.sin(Math.PI * Math.min(1, Math.max(0, (s - T.shine[0]) / (T.shine[1] - T.shine[0]))));
   const band = (w: number) => `linear-gradient(100deg, transparent ${p - w}%, #000 ${p}%, transparent ${p + w}%)`;
-  const maskOf = (w: number): React.CSSProperties => ({WebkitMaskImage: band(w), maskImage: band(w)});
+  // pad = the halo's padding: its mask is sized to the line itself, so both bands sit at the same place on the letters
+  const maskOf = (w: number, pad = 0): React.CSSProperties => {
+    const m = {image: band(w), size: `calc(100% - ${2 * pad}px) 100%`, position: `${pad}px 0`, repeat: 'no-repeat'};
+    return {WebkitMaskImage: m.image, maskImage: m.image, WebkitMaskSize: m.size, maskSize: m.size,
+      WebkitMaskPosition: m.position, maskPosition: m.position, WebkitMaskRepeat: m.repeat, maskRepeat: m.repeat};
+  };
   const after = k01(s, (T.shine[0] + T.shine[1]) / 2, T.shine[1] + 0.4);
   const c1 = BASE.map((v, i) => lerp(v, LIFT[i], bold)), keepC = mix(c1, LIT, after);
   const glowA = 0.1 * k01(s, T.shine[0] + 0.6, T.shine[1] + 0.6);   // the line keeps a faint warmth after the light has passed
@@ -91,7 +96,7 @@ export const WellsEarth: React.FC = () => {
               {shA > 0.001 && <>
                 {/* the halo: the same letters, warm, blurred, seen only inside the moving band (padded so the blur is not cut) */}
                 <span aria-hidden style={{position: 'absolute', left: -24, top: -24, right: -24, bottom: -24, padding: 24, whiteSpace: 'pre',
-                  filter: 'blur(7px)', ...maskOf(16)}}><Glyphs wght={wght} color={`rgba(255,226,186,${0.75 * shA})`} /></span>
+                  filter: 'blur(7px)', ...maskOf(16, 24)}}><Glyphs wght={wght} color={`rgba(255,226,186,${0.75 * shA})`} /></span>
                 {/* the highlight: crisp, on the letters only */}
                 <span aria-hidden style={{position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, whiteSpace: 'pre', ...maskOf(9)}}>
                   <Glyphs wght={wght} color={`rgba(255,251,242,${shA})`} /></span>

@@ -109,3 +109,4 @@ Minimise papers and web pages on screen. Use one only where the claim really mat
 - 11 Dec: malaria school clip confirmed real footage by Geoff. Cement plant + potline footage not found → generated-image list.
 - 11 Dec: cold open v10: quote text changes size (weight animation widens line / camera scale). Rule: on-screen text stays a constant size and position; emphasis without reflow.
 - 11 Dec robots: H2 chosen for humanoids; Geoff wants full renders of A1 (stadium field) and A2 (endless factory line) to compare.
+- 11 Dec: P7 opening = T1 (threads snap/fray, broken ends fall into one bar per year).

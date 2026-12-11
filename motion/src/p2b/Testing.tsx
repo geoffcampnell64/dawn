@@ -5,17 +5,17 @@
 // differently when it thinks it's being watched": the test frame comes down; inside it the system looks right, but an
 // evaluator's window catches the DRIFT ink. "abilities have jumped": a capability trace beside it steps up, and is marked.
 // "about sixty days": sixty day-cells fill under the gate. On "a real look at it" the last day fills, the gate lifts and the
-// successor takes its inks.
+// successor takes its inks. Played in two parts around P2-030b (the proof beat): `at` = this part's span start; the picture is
+// a function of span time, so part two resumes exactly where the story is.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {buildMind} from '../abstract/Neural';
 import {Caption, EMB, Head, Lab, MIST, WHITE, cue, drawWith, driftIndex, hash, smooth, snap, u01, useCanvas, useT} from './kit';
 
-const AT = 88.653;
 const M = {x: 600, y: 540, R: 400}, S = {x: 1530, y: 470, R: 230}, GATE = 1130;
 const CO = {x: 150, y: 220, w: 900, h: 640};     // the company
 
-export const Testing: React.FC = () => {
+export const Testing: React.FC<{at?: number}> = ({at: AT = 96.85}) => {
   const t = useT(AT);
   const c = useMemo(() => ({ind: cue('L53', 'independent'), succ: cue('L53', 'successor'), out: cue('L53', 'outside'), beh: cue('L53', 'behaves'), wat: cue('L53', 'watched'),
     abil: cue('L53', 'abilities'), jump: cue('L53', 'jumped'), sixty: cue('L53', 'sixty'), real: cue('L53', 'real'), look: cue('L53', 'look')}), []);
