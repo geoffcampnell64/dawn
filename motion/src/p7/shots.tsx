@@ -8,14 +8,18 @@ import {Languages} from './Languages';
 import {Co2, Distance, GapCloses, Probe, RingEarth} from './Space';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
 import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Flame, Gas, Grid, LcrtDeploy, LcrtDish, Ring, School, Site, Units, Utah, Wasp, Whale} from './Footage';
-import {FPS} from './kit';
+import {FPS, cue} from './kit';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const at = (a: number, El: React.FC<{at: number}>): React.FC => () => <El at={a} />;
 
 // the close: the shot before the burst, the burst (its first frames iris that shot into the circle), then the coin
-export const PRE_BURST = 212.85;                       // P7-027 the chamber, voting
-export const BURST_AT = 214.95, COIN_AT = BURST_AT + BURST_REV_FRAMES / FPS;
+// L147 re-recorded 11 Dec ("a child born in 2026"): the close's cuts follow its words (cues), same leads as the v03 cut.
+export const NEWBORN_AT = cue('L147', 'child') - 0.29;  // P7-025 just before "a child"
+export const FLAME_AT = cue('L147', 'people') - 0.31;   // P7-026 just before "The people whose work"
+export const PRE_BURST = cue('L147', 'humanity') - 0.17; // P7-027 the chamber, voting, just before "Humanity"
+export const COIN_AT = cue('L147', 'coin') - 0.11;      // the coin arrives on "the coin is still in the air"
+export const BURST_AT = COIN_AT - BURST_REV_FRAMES / FPS;
 const PreBurst: React.FC<{at: number}> = ({at}) => <Chamber at={at} src="p7/vote.jpg" still
   credit="Members of the European Parliament voting, Strasbourg, September 2024 (European Parliament, Wikimedia Commons, CC BY 2.0)" />;
 
@@ -49,9 +53,9 @@ export const SHOTS: Shot[] = [
   {id: 'P7-021 the gap closes', a: 178.45, b: 185.65, C: at(178.45, GapCloses)},
   {id: 'P7-022 CO2', a: 185.65, b: 189.15, C: at(185.65, Co2)},
   {id: 'P7-023 another world', a: 189.15, b: 195.85, C: at(189.15, ExoLimb)},
-  {id: 'P7-024 dawn', a: 195.85, b: 202.65, C: at(195.85, Dawn)},
-  {id: 'P7-025 newborn', a: 202.65, b: 208.35, C: at(202.65, Baby)},
-  {id: 'P7-026 flame-cutting (rhyme B)', a: 208.35, b: PRE_BURST, C: at(208.35, Flame)},
+  {id: 'P7-024 dawn', a: 195.85, b: NEWBORN_AT, C: at(195.85, Dawn)},
+  {id: 'P7-025 newborn', a: NEWBORN_AT, b: FLAME_AT, C: at(NEWBORN_AT, Baby)},
+  {id: 'P7-026 flame-cutting (rhyme B)', a: FLAME_AT, b: PRE_BURST, C: at(FLAME_AT, Flame)},
   {id: 'P7-027 the chamber votes', a: PRE_BURST, b: BURST_AT, C: at(PRE_BURST, PreBurst)},
   {id: 'P7-027a burst reversed', a: BURST_AT, b: COIN_AT, C: () => <BurstRev chamber={<PreBurst at={PRE_BURST} />} />},
   {id: 'P7-028 coin + title', a: COIN_AT, b: 999, C: at(COIN_AT, CoinClose)},
