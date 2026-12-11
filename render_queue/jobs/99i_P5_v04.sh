@@ -6,7 +6,9 @@
 # replacing the Pixabay tank still. Stills review/stills/supplied_11dec/P5_f*.jpg.
 # + L119 VO v8 ("robots and ground-based lasers…", 51.958 s, +1.516; old take L119_v4.*): L119 shots remapped word by word; new
 # P5-032a debris beat (src/p5/Debris.tsx: drawn servicer grabbing a spent stage | NASA Goddard laser-ranging photo). 7421 frames
-# (NF is read from vo/P5/lines.json below). Stills review/stills/supplied_11dec/P5_L119_f*.jpg.
+# (NF is read from vo/P5/lines.json below).
+# + P5-022a rail = F16 ETF track-laying film (walking excavator guides a long welded rail onto sleepers; uncaptioned shot,
+# cab lettering cropped out), replacing the Pixabay train aerial. Stills review/stills/supplied_11dec/P5_rail_f*.jpg. Stills review/stills/supplied_11dec/P5_L119_f*.jpg.
 # Picture rendered muted in resumable chunks from the Part-only entry (src/p5/entry.tsx), bundled with a slim hardlinked public dir
 # (p5 + earth + plates; no 3 GB copy), --gl=swangle; then the VO lines muxed in at their vo/P5/lines.json starts.
 # Output: renders/P5/P5_v04.mp4. Bundle, slim public and chunks deleted at the end.
