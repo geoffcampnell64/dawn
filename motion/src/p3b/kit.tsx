@@ -83,3 +83,8 @@ export const Says: React.FC<{at: number; big: string; small?: string; y?: number
 // gentle dip at each cut edge is NOT used: cuts are hard; this only keeps the first frame of a shot from flashing black
 export const Fill: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{background: '#000'}}>{children}</AbsoluteFill>;
 export {W, H, FPS, F_MACHINE, F_NARRATOR};
+
+// G10 (Review 6): every simulated claim carries this corner tag, top-right, well clear of the subtitle band (y > 920)
+export const SimTag: React.FC<{o?: number; t?: string; top?: number; right?: number}> = ({o = 1, t = 'SIMULATION', top = 40, right = 64}) =>
+  <div style={{position: 'absolute', right, top, padding: '5px 12px 4px', borderRadius: 4, border: '1.5px solid #9FE8FF', background: 'rgba(0,0,0,0.55)',
+    fontFamily: F_MACHINE, fontSize: 19, letterSpacing: '0.12em', color: '#9FE8FF', opacity: o, whiteSpace: 'nowrap'}}>{t}</div>;

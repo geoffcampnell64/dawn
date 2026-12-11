@@ -37,7 +37,8 @@ export const Source: React.FC<{t: string; c?: string}> = ({t, c = '#C9C2B6'}) =>
     textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{onScreen(t)}</div>;
 };
 // a direct label on footage (narrator face), bottom-left above the caption, landing on its word
-export const Label: React.FC<{at: number; t: string; sub?: string; until?: number; y?: number}> = ({at, t, sub, until = 1e9, y = 96}) => {
+// (Review 6, G9: y = 170 keeps the label above the subtitle band, y > 920 px)
+export const Label: React.FC<{at: number; t: string; sub?: string; until?: number; y?: number}> = ({at, t, sub, until = 1e9, y = 170}) => {
   const s = useT(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%)', opacity: o}} />
@@ -101,4 +102,29 @@ export const sector = (cx: number, cy: number, r: number, a0: number, a1: number
   const p = (a: number) => [cx + r * Math.sin(a * 2 * Math.PI), cy - r * Math.cos(a * 2 * Math.PI)];
   const [x0, y0] = p(a0), [x1, y1] = p(a1);
   return `M${cx},${cy}L${x0.toFixed(2)},${y0.toFixed(2)}A${r},${r} 0 ${a1 - a0 > 0.5 ? 1 : 0},1 ${x1.toFixed(2)},${y1.toFixed(2)}Z`;
+};
+
+// ---- Review 6 (Geoff's P4 v05 notes, batch 3) ----
+// One solar art style for every solar mark in Part Four: a crystalline cell's iridescence (deep blue -> indigo -> violet -> teal,
+// a thin gold sheen). Sunlight itself (the sun map, the sun) is the warm ramp in public/p4/sun_world_v2.png; panels are this.
+export const SOL = {deep: '#13214F', cell: '#1F3478', indigo: '#33409C', violet: '#5E4AB2', teal: '#2A8FA6', sheen: '#D6B25A', line: '#24356F'};
+export const SolarGrad: React.FC<{id: string; x1?: number; y1?: number; x2?: number; y2?: number; o?: number}> = ({id, x1 = 0, y1 = 1, x2 = 1, y2 = 0, o = 1}) =>
+  <linearGradient id={id} x1={x1} y1={y1} x2={x2} y2={y2}>
+    <stop offset="0" stopColor={SOL.deep} stopOpacity={o} /><stop offset="0.3" stopColor={SOL.indigo} stopOpacity={o} />
+    <stop offset="0.55" stopColor={SOL.violet} stopOpacity={o} /><stop offset="0.8" stopColor={SOL.teal} stopOpacity={o} />
+    <stop offset="0.93" stopColor={SOL.sheen} stopOpacity={o} /><stop offset="1" stopColor={SOL.teal} stopOpacity={o} />
+  </linearGradient>;
+// G10: the on-screen indicator for a simulated or illustrative claim, top-right, the same place in every shot
+export const SimTag: React.FC<{t?: string; o?: number; dark?: boolean}> = ({t = 'simulation', o = 1, dark}) => {
+  const c = dark ? '#E9E2D8' : DAY.ink2;
+  return <div style={{position: 'absolute', right: 110, top: 72, opacity: o, fontFamily: F_MACHINE, fontSize: 20, letterSpacing: '0.12em', textTransform: 'uppercase',
+    color: c, border: `1.5px solid ${c}`, borderRadius: 4, padding: '6px 14px'}}>{t}</div>;
+};
+// Review 6 placeholder: a blank neutral frame with the shot it stands for (Midjourney / Blender / footage to come)
+export const Placeholder: React.FC<{t: string; note?: string; inset?: [number, number, number, number]}> = ({t, note, inset}) => {
+  const box: React.CSSProperties = inset ? {position: 'absolute', left: inset[0], top: inset[1], width: inset[2], height: inset[3]} : {position: 'absolute', inset: 0};
+  return <div style={{...box, background: '#8E8E8A', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', padding: 40, boxSizing: 'border-box'}}>
+    <div style={{fontFamily: F_MACHINE, fontSize: inset ? 24 : 34, color: '#1E1E1C', lineHeight: 1.35, maxWidth: inset ? inset[2] - 60 : 1400}}>PLACEHOLDER · {t}</div>
+    {note && <div style={{fontFamily: F_MACHINE, fontSize: inset ? 17 : 22, color: '#34342F', marginTop: 16, maxWidth: inset ? inset[2] - 60 : 1300}}>{note}</div>}
+  </div>;
 };

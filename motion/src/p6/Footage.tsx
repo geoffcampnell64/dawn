@@ -4,7 +4,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {easeInOut} from '../lib/theme';
-import {Caption, Clip, FPS, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, rng, useT} from './kit';
+import {Caption, Clip, F_MACHINE, FPS, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, rng, useT} from './kit';
 
 // ---------- P6-007 L125 "Anyone without somewhere cool to go is then in danger within hours" ----------
 export const Street: React.FC = () => {
@@ -131,19 +131,10 @@ export const Mine: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill><Still25 src="p6/bingham.jpg" push={0.1} drift={[0.014, 0.005]} /><Shade /></AbsoluteFill>;
 };
 
-// ---------- P6-011 L127 coral nursery (generated still: an object/place without people, from real nursery photos) ----------
-export const Coral: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at);
-  const snow = useMemo(() => { const r = rng(311); return Array.from({length: 160}, () => ({x: r() * W, y: r() * H, z: 0.3 + r() * 0.7, ph: r() * 6.28})); }, []);
-  return <AbsoluteFill><Still25 src="p6/coral.jpg" push={0.07} drift={[0.018, 0.004]} />
-    {/* marine snow drifting through the water column (near particles larger and faster) */}
-    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      {snow.map((p, i) => { const t = s - at; const x = (p.x + t * 14 * p.z + Math.sin(t * 0.7 + p.ph) * 6 + W) % W, y = (p.y + t * 9 * p.z + H) % H;
-        return <circle key={i} cx={x} cy={y} r={0.6 + 1.6 * p.z} fill="#DCEBF0" opacity={0.18 + 0.3 * p.z} />; })}
-    </svg>
-    <Shade />
-    <Label t="coral grown in a nursery, then replanted" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} /></AbsoluteFill>;
-};
+// ---------- P6-011 L127 coral nursery: PLACEHOLDER (Review 5: the Seedream still is dropped, G6) ----------
+export const Coral: React.FC<{at: number}> = () => <AbsoluteFill style={{background: '#2A2D33', alignItems: 'center', justifyContent: 'center'}}>
+  <div style={{fontFamily: F_MACHINE, fontSize: 30, color: '#E6E2DA', textAlign: 'center', maxWidth: 1300, lineHeight: 1.5}}>PLACEHOLDER · coral bred to survive hotter water, grown in a nursery and replanted<br />(Midjourney / footage to come)</div>
+</AbsoluteFill>;
 
 // ---------- P6-019 L131 "long walls of giant fans" (v06, Review 5 N71: the Seedream still is gone; code build, no generation) ----------
 // No freely licensed photo of a full DAC plant was found (Commons has only a 2015 single demonstration unit in Bern; Openverse

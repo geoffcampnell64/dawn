@@ -60,7 +60,7 @@ export const LatticeToy: React.FC<{t: number; ox: number; oy: number; kind?: Toy
     </g>}
     {kind === 'A' && on && t < cue.found + 0.3 && <Lbl x={-R + 10} y={R + 44} o={1 - u01(t, cue.found, cue.found + 0.3)} c={INKS[1]} s="the attack: samples that crowd toward the short ones" />}
     {kind === 'B' && <g opacity={smooth(u01(t, cue.sample, cue.sample + 0.5))}>
-      <circle cx={tgt[0] - 17} cy={tgt[1] + 13} r={30} fill="none" stroke={INKS[2]} strokeWidth={2} strokeDasharray="6 5" />
+      <circle cx={tgt[0] - 17} cy={tgt[1] + 13} r={30} fill="none" stroke={INKS[2]} strokeWidth={2} />
       <rect x={tgt[0] - 7} y={tgt[1] - 7} width={14} height={14} fill={INKS[2]} />
       <line x1={tgt[0]} y1={tgt[1]} x2={tgt[0] - 17} y2={tgt[1] + 13} stroke={INKS[2]} strokeWidth={2} />
       <Lbl x={tgt[0] + 26} y={tgt[1] - 14} o={1} c={INKS[2]} s="public: a point near the lattice" />

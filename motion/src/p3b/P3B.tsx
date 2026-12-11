@@ -39,11 +39,11 @@ const SHOTS: Shot[] = [
   {at: 22.7, end: 31.0, el: (at) => <Pushback at={at} part="a" />},
   // "Gene drives, which spread a trait through a whole wild population, wait until designs that limit themselves or can be reversed have been proven."
   {at: 31.0, end: 39.0, el: (at) => <GeneDrive at={at} />},
-  // "Because most of those deaths are of small children, every region cleared ..." (the same map, the simulation further on)
-  {at: 39.0, end: 42.9, el: (at) => <Pushback at={at} part="b" />},
-  // "... shows up within a few years as more children reaching school age." Real footage (Pixabay 292155; credit in the description)
-  {at: 42.9, end: 46.7, el: () => <><Clip src="p3b/school.mp4" from={2.0} push={0.04} />
-    <Says at={44.4} big="more children reaching school age" small="every region cleared, within a few years" until={46.7} />
+  // "Because most of those deaths are of small children, every region cleared shows up within a few years" (the same map, held longer)
+  {at: 39.0, end: 44.55, el: (at) => <Pushback at={at} part="b" />},
+  // "... as more children reaching school age." Real footage (Pixabay 292155; credit in the description)
+  {at: 44.55, end: 46.7, el: () => <><Clip src="p3b/school.mp4" from={2.0} push={0.04} />
+    <Says at={44.65} big="more children reaching school age" small="every region cleared, within a few years · simulation" until={46.7} />
     <Source t="Schoolchildren · Pixabay video 292155 (seyhmuskino)" /></>},
   // "Tuberculosis follows in the early 2030s, with a cure that takes one or two months instead of four to six ..."
   {at: 46.7, end: 58.75, el: () => <><Still25 img="p3b/tb_sem.jpg" push={0.08} drift={[-0.014, 0.006]} />

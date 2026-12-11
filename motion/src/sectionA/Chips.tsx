@@ -1,14 +1,13 @@
 // Film audit 11 Dec (docs/audit_reuse_network.md, Geoff: no clip reused anywhere; the network motif is overused):
-//  * A14 chips ("…in data centres full of chips that already exist", 2.14 s): replaces a14_wafer.mp4 (the same image as Part Four's
-//    wafer). A real photo: NASA's Discover supercomputer, NASA Center for Climate Simulation, Goddard (NASA/Pat Izzo; NASA images are
-//    public domain; images.nasa.gov GSFC_20171208_Archive_e002027), cropped 16:9 around the aisle's vanishing point, slow push-in.
+//  * A14 chips ("…in data centres full of chips that already exist", 2.14 s): was NASA's Discover supercomputer aisle (red/blue
+//    floor light); Review 6: a labelled placeholder until real data-centre footage is found (docs/footage_requests_sectionA.md).
 //  * A16 copies ("Now imagine you could hire as many copies as your chips can run.", 3.74 s): replaces a16_hall.mp4 (the same
 //    generated hall as B6-B7). Code: a top-down field of accelerator chips (glass-machine look: near-monochrome, ink accents). On
 //    "Now" one chip runs one copy (a square speck in the minds' inks, the same speck the Crowd's cohort uses); from "hire" the copies
 //    spread chip to chip, faster and faster, as the camera pulls back; by "run" every chip in the field runs one and the field's edge
 //    is in view: as many copies as the chips can run. Illustrative.
 import React, {useLayoutEffect, useRef} from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 
@@ -17,13 +16,18 @@ const smooth = (t: number) => { const u = c01(t); return u * u * (3 - 2 * u); };
 const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 const Cap: React.FC<{t: string}> = ({t}) => <div style={{position: 'absolute', left: 64, bottom: 34, fontFamily: F_MACHINE, fontSize: 17, color: '#A8895C'}}>{t}</div>;
 
+// Review 6 (Geoff, 11 Dec): the red/blue NASA Discover aisle is out; a labelled PLACEHOLDER until Geoff sources real footage
+// (blank dark-neutral frame, text only; no outline: G1). Footage list: docs/footage_requests_sectionA.md.
 export const A14Chips: React.FC = () => {
-  const s = useCurrentFrame() / FPS, k = 1 + 0.075 * smooth(s / 2.2);
-  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '960px 452px'}}>
-      <Img src={staticFile('sectionA/a14_discover_nasa.jpg')} style={{width: W, height: H, filter: 'brightness(0.96) contrast(1.06)'}} />
-    </AbsoluteFill>
-    <Cap t="NASA's Discover supercomputer, NASA Center for Climate Simulation · NASA/Pat Izzo" />
+  const s = useCurrentFrame() / FPS, o = smooth(s / 0.25);
+  return <AbsoluteFill style={{background: '#121315'}}>
+    <div style={{position: 'absolute', left: 160, top: 300, right: 160, opacity: o}}>
+      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: '#AFB7C2', letterSpacing: '0.04em'}}>PLACEHOLDER · A14 · real footage to find (2–3 s)</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 40, lineHeight: 1.4, color: '#E8E6E1', marginTop: 34}}>
+        Inside a working AI data centre today: a long aisle of GPU racks (e.g. NVIDIA GB200 NVL72), white or neutral light,
+        status LEDs, overhead cable trays and cooling pipes; slow push down the aisle.</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: '#8A8F98', marginTop: 34}}>under "in data centres full of chips that already exist" (L11)</div>
+    </div>
   </AbsoluteFill>;
 };
 

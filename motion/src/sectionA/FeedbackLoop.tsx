@@ -40,6 +40,24 @@ const kRaw = (t: number) => {
   for (let j = 2; j < LAND.length; j++) if (t < LAND[j]) return j + (t - LAND[j - 1]) / (LAND[j] - LAND[j - 1]);
   return LAND.length;
 };
+// the comet's laps (Review 6, Geoff: "the orbiting dots must never pause; continuous, slightly accelerating"): lap j still ends
+// on landing j, but the comet now runs from the ring's first frame (T_RING) and never waits: lap 1 = T_RING -> 9.60 (the first
+// generation's month), lap 2 = 9.60 -> 14.32 (about half: "a couple of weeks"), then ever shorter. A monotone cubic (Fritsch-Carlson)
+// through the landings keeps the speed continuous and rising; after the last landing it keeps its final speed (never slows).
+const T_RING = 0.3;
+const LAP_X = [T_RING, ...LAND], LAP_Y = LAP_X.map((_, i) => i);
+const LAP_M = (() => { const n = LAP_X.length, d = LAP_X.slice(1).map((x, i) => 1 / (x - LAP_X[i])), m = new Array(n).fill(0);
+  m[0] = d[0] * 0.8; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i]);       // harmonic mean: monotone, no overshoot
+  return m; })();
+const lapPhase = (t: number) => {
+  const n = LAP_X.length;
+  if (t <= T_RING) return 0;
+  if (t >= LAP_X[n - 1]) return LAP_Y[n - 1] + LAP_M[n - 1] * (t - LAP_X[n - 1]);
+  let i = 0; while (t > LAP_X[i + 1]) i++;
+  const h = LAP_X[i + 1] - LAP_X[i], x = (t - LAP_X[i]) / h, x2 = x * x, x3 = x2 * x;
+  return (2 * x3 - 3 * x2 + 1) * LAP_Y[i] + (x3 - 2 * x2 + x) * h * LAP_M[i] + (-2 * x3 + 3 * x2) * LAP_Y[i + 1] + (x3 - x2) * h * LAP_M[i + 1];
+};
 // per-frame tables (pure functions of the frame; Remotion renders out of order)
 const NF = Math.ceil(28 * FPS) + 8;
 const TAB = (() => {
@@ -60,12 +78,11 @@ const TAB = (() => {
     else ly[f] = p1;
   }
   // the minds' shared clock follows the generation rate (1× -> 4× cap), dropping back to 1× at the slam; the comet laps once per k
-  const fSl = Math.round(T_SLAM * FPS);
   mt[0] = 6; th[0] = 0;
   for (let f = 1; f < NF; f++) {
     const t = f / FPS, r = t < T_SLAM ? Math.min(4, 1 + 3 * c01((k[f] - 1) / 6)) : 1 + 3 * (1 - snap((t - T_SLAM) / (4 / FPS)));
     mt[f] = mt[f - 1] + r / FPS;
-    th[f] = f <= fSl ? 2 * Math.PI * k[f] : th[fSl] + (2 * Math.PI * (t - T_SLAM)) / 1.8;
+    th[f] = 2 * Math.PI * lapPhase(t);
   }
   return {k, v, ly, mt, th};
 })();
@@ -125,7 +142,7 @@ export const FeedbackLoop: React.FC = () => {
   if (newest > 0 && rk < 1) { const [px, py, pr] = ringAt(newest - 1); rx = px + (rx - px) * rk; ry = py + (ry - py) * rk; rr = pr + (rr - pr) * rk; }
   const hx = xp(wOf(vH)), hy = yp(vH);
   if (slam > 0) { rx = rx + (hx - rx) * slam; ry = ry + (hy - ry) * slam; }
-  const ringOn = snap((s - T_SAY) / (4 / FPS)), flat = 1 - 0.75 * slam;
+  const ringOn = snap((s - T_RING) / 0.3), flat = 1 - 0.75 * slam;
 
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
@@ -135,12 +152,13 @@ export const FeedbackLoop: React.FC = () => {
     for (const v of LADDER) { const h = v / yMax; if (h > 1.02 || h < 0.02) continue; const a = c01((h - 0.08) / 0.08) * axA; if (a <= 0) continue;
       ctx.globalAlpha = 0.45 * a; ctx.strokeStyle = '#6B5546'; ctx.setLineDash([2, 6]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(P.l, yp(v)); ctx.lineTo(P.r, yp(v)); ctx.stroke(); }
     ctx.setLineDash([]); ctx.globalAlpha = 1;
-    // the limit: steel line at ×1 million with an "unknown" hatch above it (slides in from the top as the camera arrives)
+    // the limit: steel line at ×1 million with an "unknown" wash above it (slides in from the top as the camera arrives)
     const yl = yp(C);
     if (yl > P.t - 40) {
       ctx.save(); ctx.beginPath(); ctx.rect(P.l, P.t - 40, P.r - P.l, Math.max(0, yl - (P.t - 40))); ctx.clip();
-      ctx.strokeStyle = STEEL_D; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.5;
-      for (let x = P.l - 800; x < P.r + 100; x += 22) { ctx.beginPath(); ctx.moveTo(x, yl); ctx.lineTo(x + 700, yl - 700); ctx.stroke(); }
+      // G1 (no hatched infill): the region above the limit is a flat steel wash, fading upward
+      const gr = ctx.createLinearGradient(0, yl, 0, P.t - 40); gr.addColorStop(0, 'rgba(122,132,152,0.30)'); gr.addColorStop(1, 'rgba(122,132,152,0.06)');
+      ctx.fillStyle = gr; ctx.fillRect(P.l, P.t - 40, P.r - P.l, yl - (P.t - 40));
       ctx.restore(); ctx.globalAlpha = 1;
       ctx.strokeStyle = STEEL; ctx.lineWidth = 3 + 2 * slam; ctx.beginPath(); ctx.moveTo(P.l, yl); ctx.lineTo(P.r, yl); ctx.stroke();
     }
@@ -207,7 +225,7 @@ export const FeedbackLoop: React.FC = () => {
       const R = rr * ringOn, A0 = -Math.PI / 2, th = TAB.th[f], w = (TAB.th[f] - TAB.th[Math.max(0, f - 1)]) * FPS;
       const at = (a: number): [number, number] => [rx + R * Math.cos(A0 + a), ry + R * flat * Math.sin(A0 + a)];
       ctx.strokeStyle = 'rgba(244,244,240,0.18)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(rx, ry, R, R * flat, 0, 0, Math.PI * 2); ctx.stroke();
-      if (s >= T_SAY) {
+      if (s >= T_RING) {
         const trail = Math.min(Math.max(w * 0.2, 0.5), Math.PI * 2 * 0.97), segs = 90, blur = c01((w - 15) / 25);
         for (let i = segs - 1; i >= 0; i--) {
           const a1 = th - (trail * i) / segs, a2 = th - (trail * (i + 1)) / segs, fr = 1 - i / segs, [x1, y1] = at(a1), [x2, y2] = at(a2);

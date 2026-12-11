@@ -5,7 +5,8 @@
 // "thinking" a quarter of the voxels turn gold and fly into the thinking group (2 cubes, RIGHT, beside the machines' place; Review 5
 // N4) while the rest close up as physical work (6, left). Review 3: whole cubes on every beat, as spoken; every number comes from cubeNumbers.ts (docs/cubes_consistency.md).
 // Voxels land on a fixed 0.45 s clock after they launch (voxelWorld.ts landP), so none is ever left hanging mid-drop.
-// On "Machines" the simulation's 2027 machine work appears: less than one voxel. The camera is closed-form (voxelCam.ts).
+// Review 6 (Geoff, 11 Dec): no machines here any more (they are introduced later, in B8). On "Machines will overtake people at
+// thinking work first" the date stays on today and the physical group dims, so the thinking cubes stand out. Camera: voxelCam.ts.
 import React, {useLayoutEffect, useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
@@ -32,16 +33,10 @@ export const voxCount = (T: number) => {                                        
 const yearToday = (T: number) => { const u = lin(T, K.today, K.eight); return 1900 + 126 * (1 - (1 - u) * (1 - u)); };
 export const yearA = (T: number) => {
   if (T < K.today) return 1800 + 100 * smooth(lin(T, K.by, K.nineteen + 0.7));
-  if (T < K.machines) return Math.min(2026, yearToday(T));
-  return 2026 + smooth(lin(T, K.machines, K.machines + 0.9));
+  return Math.min(2026, yearToday(T));
 };
 const LA = launchTable(voxCount, -1, CUT + 1);                                     // each voxel launches as the count passes it
 const WAVE0 = K.quarter, WAVE1 = K.thinking + 0.4, FLY0 = K.thinking + 0.55, FLY_SPREAD = 1.4, FLY_D = 0.9;
-// 2027 (1 Jan, the simulation's start): v5 = 0.0065 trillion h = 6.5 voxels -> 6 whole voxels in a 3 x 2 patch (no number shown);
-// a run under one voxel (v4: 0.67) shows one speck scaled to its share instead.
-const V27 = CN.series[0][1] * 1000, NSPECK = V27 < 1 ? 1 : Math.round(V27), SPECK = V27 < 1 ? Math.cbrt(Math.max(0.3, V27)) : 1;
-const specAt = (i: number): [number, number] => [i % 3, Math.floor(i / 3)];
-const SPECK_SAY = V27 < 1 ? 'less than one voxel' : 'a few voxels';
 const fmtInt = (v: number) => Math.round(v).toLocaleString('en-US');
 
 export const CubeZone: React.FC = () => {
@@ -56,7 +51,7 @@ export const CubeZone: React.FC = () => {
   useLayoutEffect(() => {
     const {hum, mvox} = world, c = new THREE.Color(), cE = new THREE.Color(VC.ember), cG = new THREE.Color(VC.gold);
     const n = Math.min(N_TODAY, Math.ceil(nv) + 1), front = -0.6 + (CTODAY * PH + 1.4) * lin(T, WAVE0, WAVE1), tx0 = thinkX0(CN.today.phys);
-    const landed = countAt(LA, T - LAND_D);
+    const landed = countAt(LA, T - LAND_D), dimP = 1 - 0.45 * smooth(lin(T, K.machines, K.machines + 0.8));
     let k = 0;
     for (let i = 0; i < n; i++) {
       const p = landP(LA, T, i, landed); if (p <= 0) continue;
@@ -77,7 +72,7 @@ export const CubeZone: React.FC = () => {
       }
       const sc = 0.25 + 0.75 * easeOut(p);
       setInst(hum, k, x, y, z, sc);
-      const jit = 0.66 + 0.5 * hash01(i, 2);
+      const jit = (0.66 + 0.5 * hash01(i, 2)) * (isT ? 1 : dimP);
       c.copy(cE).lerp(cG, g).multiplyScalar(jit); hum.setColorAt(k, c); k++;
     }
     hum.count = k; hum.instanceMatrix.needsUpdate = true; if (hum.instanceColor) hum.instanceColor.needsUpdate = true;
@@ -86,19 +81,10 @@ export const CubeZone: React.FC = () => {
     if (T < FLY0) for (let s = 0; s * 1000 < placed; s++) kc = setCore(world.cores, kc, s * PH, ZF, placed - s * 1000, cc.copy(cE).multiplyScalar(CORE_K));
     else if (T > FLY0 + FLY_SPREAD + FLY_D) {
       for (let s = 0; s < CN.today.think; s++) kc = setCore(world.cores, kc, tx0 + s * PH, ZF, N_THINK - s * 1000, cc.copy(cG).multiplyScalar(CORE_K));
-      for (let s = 0; s < CN.today.phys; s++) kc = setCore(world.cores, kc, s * PH, ZF, N_TODAY - N_THINK - s * 1000, cc.copy(cE).multiplyScalar(CORE_K));
+      for (let s = 0; s < CN.today.phys; s++) kc = setCore(world.cores, kc, s * PH, ZF, N_TODAY - N_THINK - s * 1000, cc.copy(cE).multiplyScalar(CORE_K * dimP));
     }
     world.cores.count = kc; world.cores.instanceMatrix.needsUpdate = true; if (world.cores.instanceColor) world.cores.instanceColor.needsUpdate = true;
-    // the machines' 2027 work: one speck, less than a voxel
-    const sp = easeOut(lin(T, K.machines, K.machines + 0.5));
-    if (sp > 0) {
-      for (let i = 0; i < NSPECK; i++) {
-        const [ix, iz] = specAt(i), si = easeOut(lin(T, K.machines + 0.08 * i, K.machines + 0.5 + 0.08 * i));
-        setInst(mvox, i, MX0 + VOX / 2 + ix * VOX, VOX * SPECK / 2, ZF - VOX / 2 - iz * VOX, SPECK * si);
-        mvox.setColorAt(i, c.set(VC.ink).multiplyScalar(0.8 + 0.35 * hash01(i, 5)));
-      }
-      mvox.count = NSPECK; mvox.instanceMatrix.needsUpdate = true; mvox.instanceColor!.needsUpdate = true;
-    } else mvox.count = 0;
+    mvox.count = 0;                                                               // no machines in A03 (Review 6)
     world.renderer.render(world.scene, cam);
   }, [frame, world]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -108,13 +94,11 @@ export const CubeZone: React.FC = () => {
   const vcount = Math.min(1000, nv);
   const unitTxt = T < K.cube - 0.1 ? (vcount < 1.5 ? 'billion hours · 1 voxel' : 'billion hours') : '= 1 trillion hours · 1 cube';
   const sub = T < K.nineteen + 0.4 ? (T > K.cube2 ? `${CN.y1800.say} trillion hours of work a year *` : '') : T < K.today ? (T > K.two ? `${CN.y1900.say} trillion hours of work a year *` : '')
-    : T < K.machines ? 'today' : '2027 · simulation';
-  const subOp = T < K.today ? fade(T, T < K.nineteen + 0.4 ? K.cube2 : K.two, T < K.nineteen + 0.4 ? K.nineteen + 0.1 : K.today - 0.2, 0.3) : T < K.machines ? fade(T, K.today, K.machines - 0.2, 0.3) : lin(T, K.machines + 0.2, K.machines + 0.6);
+    : 'today';
+  const subOp = T < K.today ? fade(T, T < K.nineteen + 0.4 ? K.cube2 : K.two, T < K.nineteen + 0.4 ? K.nineteen + 0.1 : K.today - 0.2, 0.3) : fade(T, K.today, 99, 0.3);
   // labels on the 3D
   const thinkSide = P(thinkX0(CN.today.phys) + (CN.today.think - 1) * PH + 1.05, 0.55, ZF - 0.5), physTop = P((CN.today.phys - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5);
-  const labT = fade(T, FLY0 + FLY_SPREAD + FLY_D - 0.2), labP = fade(T, K.physical);
-  const sp = P(MX0 + VOX * (NSPECK > 1 ? 1.5 : 0.5), VOX * SPECK / 2, ZF - VOX * (NSPECK > 3 ? 1 : 0.5));
-  const ring = lin(T, K.machines, K.machines + 0.6);
+  const labT = fade(T, FLY0 + FLY_SPREAD + FLY_D - 0.2), labP = fade(T, K.physical) * (1 - 0.5 * smooth(lin(T, K.machines, K.machines + 0.8)));
   // the timeline's events (human totals)
   const events = [
     {y: 1800, top: `${CN.y1800.say}*`, c: VC.ember, op: fade(T, K.cube2)},                 // no population labels (unspoken; Geoff 10 Dec)
@@ -124,8 +108,7 @@ export const CubeZone: React.FC = () => {
   const sources: [number, number, string][] = [
     [K.eighteen + 0.6, K.today, CN.src.hist],
     [K.today, K.thinking - 0.2, CN.src.ilo],
-    [K.thinking - 0.2, K.machines - 0.2, CN.src.think],
-    [K.machines - 0.2, 99, CN.src.machines],
+    [K.thinking - 0.2, 99, CN.src.think],
   ];
 
   return <AbsoluteFill style={{background: VC.bg}}>
@@ -136,7 +119,7 @@ export const CubeZone: React.FC = () => {
         {fmtInt(vcount)}</div>
       <Txt x={74} y={300} s={32} c={VC.paper} op={openOp}>{unitTxt}</Txt>
     </>}
-    <BigDate year={year} op={dateOp} sub={sub} subC={T < K.machines ? VC.steel : VC.ink} subOp={subOp} />
+    <BigDate year={year} op={dateOp} sub={sub} subC={VC.steel} subOp={subOp} />
     <Key op={lin(T, K.cube + 0.6, K.cube + 1.2)} />
     {/* today's sum */}
     <Txt x={74} y={350} s={34} op={fade(T, K.billion, K.thinking)} p={wipe(T, K.billion)}>3.6 billion people at work</Txt>
@@ -151,13 +134,6 @@ export const CubeZone: React.FC = () => {
     <Txt x={thinkSide[0] + 50} y={thinkSide[1] + 11} s={30} c={VC.gold} op={labT}>thinking</Txt>
     <Leader from={[physTop[0], physTop[1] - 10]} to={[physTop[0], physTop[1] - 40]} c={VC.ember} op={labP} />
     <Txt x={physTop[0]} y={physTop[1] - 54} s={30} c={VC.ember} a="center" op={labP}>physical or in person</Txt>
-    {/* the machines' speck */}
-    {ring > 0 && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-      <circle cx={sp[0]} cy={sp[1]} r={34} fill="none" stroke={VC.ink} strokeWidth={2.5} strokeDasharray={`${2 * Math.PI * 34 * ring} 400`} transform={`rotate(-90 ${sp[0]} ${sp[1]})`} />
-    </svg>}
-    <Leader from={[sp[0], sp[1] - 34]} to={[sp[0], sp[1] - 120]} c={VC.ink} op={lin(T, K.machines + 0.4, K.machines + 0.8)} />
-    <Txt x={sp[0]} y={sp[1] - 172} s={32} c={VC.ink} a="center" op={fade(T, K.machines + 0.6)} p={wipe(T, K.machines + 0.6, 0.5)}>machines · 2027</Txt>
-    <Txt x={sp[0]} y={sp[1] - 134} s={24} c={VC.ink} a="center" op={fade(T, K.thinking7)} p={wipe(T, K.thinking7, 0.5)}>{SPECK_SAY}</Txt>
     <ScaleBar cam={cam} op={lin(T, 0.3, 0.9)} />
     <Timeline win={[1790, 2050]} year={Math.max(1800, year)} events={events} op={lin(T, K.rough - 0.2, K.rough + 0.6)} />
     {sources.map(([a, b, s], i) => <Source key={i} text={s} op={fade(T, a, b)} />)}

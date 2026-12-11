@@ -1,88 +1,132 @@
 // L75 "Gene drives, which spread a trait through a whole wild population, wait until designs that limit themselves or can be
-// reversed have been proven." (31.24 -> 38.24 s from the start of L75)
-// Three-step build (Geoff, 11 Dec), one idea per clause, rows added to one frame (never cut away):
-//   1 a normal trait: about half the offspring inherit it, so in a big wild population it stays rare
-//   2 a gene drive: nearly every offspring inherits it, so it floods the population within a few generations ("whole wild population")
-//   3 "wait until ... limit themselves" (it spreads, then fades out) / "or can be reversed" (a second drive restores the population),
-//     with "confined to labs" stated. Only "gene drive" appears on screen as a term. Schematic: 24 mosquitoes stand for a population.
-import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {F_MACHINE, FPS} from '../lib/theme';
+// reversed have been proven." (31.24 -> 38.24 s, v03 time)
+// Review 6 (P3B v03): a SPINNING representation, a short on-screen DEFINITION, and a far clearer depiction of the data.
+//   left:  a chromosome pair as two slowly spinning DNA helices. The drive (lime) sits on one copy; it cuts the partner copy at the
+//          same place and copies itself in, so both copies carry it and nearly every offspring inherits it (not half).
+//   right: one chart, share of a caged population carrying the trait, by generation. Normal inheritance stays where it started
+//          (25%); the drive rises to the whole population. Both lines are a simple inheritance model (drive allele p' = p + e p(1-p),
+//          e = 0.6, set so the model reaches everyone in the 7-11 generations measured in caged trials, Kyrou et al. 2018: the
+//          measured window is the bracket). "Limit themselves" and "reversed" are drawn dashed: design goals, illustrative.
+import React, {useLayoutEffect, useRef} from 'react';
+import {AbsoluteFill} from 'remotion';
+import {F_MACHINE, F_NARRATOR} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Lab, MIST, PAPER, Source, fade, hash, smooth, snap, u01, useS} from './kit';
+import {Lab, MIST, PAPER, SimTag, Source, fade, smooth, snap, u01, useS} from './kit';
 
-const TRAIT = INKS[1], WILD = '#4a515e', UNDO = '#3FA7C9';
-const N = 24, COLS = 6;
-// carriers per generation (of 24), and for the reversible row the generation where the second drive takes over
-type Row = {key: string; label: string; sub: string; n: number[]; undo?: number[]; y: number; at: number; step: number; end: string};
-const ROWS: Row[] = [
-  {key: 'normal', label: 'a normal trait', sub: 'about half the offspring inherit it', n: [1, 1, 2, 1, 1, 1], y: 230, at: 31.0, step: 0.17, end: 'stays rare'},
-  {key: 'drive', label: 'a gene drive', sub: 'nearly every offspring inherits it', n: [1, 3, 7, 14, 21, 24], y: 410, at: 32.15, step: 0.33, end: 'the whole population'},
-  {key: 'limit', label: 'designed to limit itself', sub: 'spreads, then fades out', n: [1, 7, 14, 9, 3, 0], y: 640, at: 35.4, step: 0.2, end: 'gone'},
-  {key: 'undo', label: 'designed to be reversed', sub: 'a second drive undoes it', n: [1, 9, 20, 24, 9, 0], undo: [0, 0, 0, 0, 15, 0], y: 820, at: 36.8, step: 0.2, end: 'restored'},
-];
-const X0 = 690, DX = 165, R = 8.5, G = 23;                           // first column x, column step, dot radius, dot pitch
+const TRAIT = INKS[1], WILD = '#8E97A6', UNDO = '#6FD3FF', LIMIT = '#F5E6DE';
+const G1 = 14;                                                       // generations on the chart
+// carriers (share with at least one copy) per generation, from the allele frequency p
+const carriers = (p: number) => 1 - (1 - p) * (1 - p);
+const run = (e: (g: number) => number, p0 = 0.134) => { const out = [carriers(p0)]; let p = p0; for (let g = 1; g <= G1; g++) { const k = e(g); p = Math.max(0, Math.min(1, p + k * p * (1 - p))); out.push(carriers(p)); } return out; };
+const NORMAL = Array.from({length: G1 + 1}, () => carriers(0.134));                          // Mendelian: stays where it started
+const DRIVE = run(() => 0.6);
+// illustrative designs: a self-limiting drive (its push fades out each generation, the element is lost), and a reversal drive
+// released at generation 5 that overwrites the first (carriers of the original fall back to zero)
+const LIMITED = Array.from({length: G1 + 1}, (_, g) => (0.25 + 0.53 * (1 - Math.exp(-g / 1.6))) * Math.exp(-Math.max(0, g - 4) / 2.2));
+const REVERSED = DRIVE.map((v, g) => (g <= 5 ? v : v * Math.pow(0.42, g - 5)));
 
-// which of the 24 dots carry the trait: a fixed random order, so carriers grow (and shrink) in place
-const ORDER = Array.from({length: N}, (_, i) => i).sort((a, b) => hash(a, 7) - hash(b, 7));
+const CH = {x: 1040, y: 250, w: 760, h: 470};
+const gx = (g: number) => CH.x + (g / G1) * CH.w, gy = (v: number) => CH.y + CH.h - v * CH.h;
+const pathOf = (vals: number[], upto: number) => {
+  const pts: string[] = []; const n = Math.min(G1, upto);
+  for (let i = 0; i <= Math.floor(n); i++) pts.push(`${pts.length ? 'L' : 'M'}${gx(i).toFixed(1)},${gy(vals[i]).toFixed(1)}`);
+  if (n % 1 > 0 && n < G1) { const i = Math.floor(n), f = n - i; pts.push(`L${gx(n).toFixed(1)},${gy(vals[i] + (vals[i + 1] - vals[i]) * f).toFixed(1)}`); }
+  return pts.join('');
+};
+const at = (vals: number[], n: number) => { const i = Math.min(G1 - 1, Math.floor(n)), f = Math.min(1, n - i); return vals[i] + (vals[i + 1] - vals[i]) * f; };
 
-const Cluster: React.FC<{cx: number; cy: number; n: number; undo: number; o: number}> = ({cx, cy, n, undo, o}) => <g opacity={o}>
-  {Array.from({length: N}, (_, i) => {
-    const r = ORDER.indexOf(i), col = i % COLS, row = Math.floor(i / COLS);
-    const c = r < undo ? UNDO : r < undo + n ? TRAIT : WILD;
-    return <circle key={i} cx={cx + (col - (COLS - 1) / 2) * G} cy={cy + (row - 1.5) * G} r={R} fill={c} />;
-  })}
-</g>;
+// two helices drawn on a canvas, spinning about their long axes
+const HX0 = 110, HX1 = 860, HY = [430, 640], AMP = 46, TURN = 128;
+const SEG: [number, number] = [0.44, 0.62];                           // the drive's place on the chromosome (fraction of length)
+const drawHelix = (ctx: CanvasRenderingContext2D, cy: number, t: number, spin: number, seg: number, cut: number, dim: number) => {
+  const L = HX1 - HX0, N = 150;
+  type Pt = {x: number; y: number; z: number; s: number};
+  const strands: Pt[][] = [[], []];
+  for (let i = 0; i <= N; i++) { const u = i / N, x = HX0 + u * L, th = (x / TURN) * Math.PI * 2 + spin;
+    for (let s = 0; s < 2; s++) { const a = th + s * Math.PI; strands[s].push({x, y: cy + AMP * Math.sin(a), z: Math.cos(a), s: u}); } }
+  const inSeg = (u: number) => u >= SEG[0] && u <= SEG[1];
+  const segCol = (u: number) => (inSeg(u) && (u - SEG[0]) / (SEG[1] - SEG[0]) <= seg ? TRAIT : WILD);
+  const gap = (u: number) => cut > 0 && Math.abs(u - (SEG[0] + SEG[1]) / 2) < 0.012 * cut && seg < 0.05;
+  // rungs (base pairs) first, back to front
+  for (let i = 0; i <= N; i += 3) { const a = strands[0][i], b = strands[1][i]; if (gap(a.s)) continue;
+    ctx.strokeStyle = segCol(a.s); ctx.globalAlpha = (0.25 + 0.25 * (a.z + b.z + 2) / 4) * dim; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+  // backbones as short segments, depth-shaded
+  for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) { const a = strands[s][i], b = strands[s][i + 1]; if (gap(a.s)) continue;
+    const z = (a.z + 1) / 2; ctx.strokeStyle = segCol(a.s); ctx.globalAlpha = (0.35 + 0.65 * z) * dim; ctx.lineWidth = 3 + 4 * z;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+};
 
-export const GeneDrive: React.FC<{at: number}> = ({at}) => {
+export const GeneDrive: React.FC<{at: number}> = () => {
   const t = useS();
-  const dimTop = smooth(u01(t, 34.84, 35.3));                        // "wait until": the first two rows step back
-  const labs = smooth(u01(t, 34.9, 35.3)), proven = smooth(u01(t, 38.0, 38.4));
+  const ref = useRef<HTMLCanvasElement>(null);
+  const hel = fade(t, 31.0, 31.4), def = fade(t, 31.45, 31.9);
+  const cut = smooth(u01(t, 31.9, 32.25)), copy = smooth(u01(t, 32.3, 33.1));        // the drive cuts the partner copy, then copies in
+  const wait = smooth(u01(t, 34.84, 35.3));                                            // "wait until": the mechanism steps back
+  useLayoutEffect(() => {
+    const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1920, 1080);
+    if (hel <= 0) return; ctx.lineCap = 'round';
+    const spin = t * 1.1, dim = hel * (1 - 0.55 * wait);
+    drawHelix(ctx, HY[0], t, spin, 1, 0, dim);
+    drawHelix(ctx, HY[1], t, spin + 0.9, copy, cut, dim);
+  }, [t]); // eslint-disable-line
+  const chart = fade(t, 32.1, 32.5);
+  const nN = interp(t, 32.3, 33.2) * G1, nD = interp(t, 32.6, 34.1) * G1;
+  const nL = interp(t, 35.4, 36.6) * G1, nR = interp(t, 37.0, 38.1) * G1;
+  const proven = fade(t, 38.05, 38.4);
+  const segX = (HX0 + (HX1 - HX0) * (SEG[0] + SEG[1]) / 2);
   return <AbsoluteFill style={{background: '#000'}}>
+    <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+    {/* the definition */}
+    <div style={{position: 'absolute', left: 110, top: 70, width: 820, opacity: def}}>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 56, color: TRAIT}}>Gene drive</div>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 28, color: PAPER, lineHeight: 1.3, marginTop: 10}}>
+        a gene that copies itself onto the partner chromosome, so nearly every offspring inherits it, not half</div>
+    </div>
+    {/* labels on the chromosome pair */}
+    <Lab x={HX0} y={HY[0] - AMP - 46} t="copy from one parent: carries the drive" size={21} mono c={TRAIT} o={hel * (1 - 0.6 * wait)} />
+    <Lab x={HX0} y={HY[1] - AMP - 46} t={copy > 0.6 ? 'partner copy: now carries it too' : cut > 0.3 ? 'the drive cuts the partner copy here' : 'copy from the other parent: wild type'} size={21} mono c={copy > 0.6 ? TRAIT : PAPER} o={hel * (1 - 0.6 * wait)} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-      {/* generation header */}
-      <g opacity={fade(t, 31.0, 31.3)}>
-        <text x={X0 - 60} y={150} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="end">generation</text>
-        {[1, 2, 3, 4, 5, 6].map((g, i) => <text key={g} x={X0 + i * DX} y={150} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{g}</text>)}
-      </g>
-      {ROWS.map((r) => {
-        const show = fade(t, r.at, r.at + 0.25);
-        if (show <= 0) return null;
-        const o = r.key === 'normal' || r.key === 'drive' ? 1 - 0.6 * dimTop : 1;
-        return <g key={r.key} opacity={o}>
-          {r.n.map((n, i) => {
-            const g = snap(u01(t, r.at + 0.15 + i * r.step, r.at + 0.35 + i * r.step));
-            if (g <= 0) return null;
-            const pct = Math.round((n / N) * 100);
-            return <g key={i}>
-              <Cluster cx={X0 + i * DX} cy={r.y} n={n} undo={r.undo?.[i] ?? 0} o={g} />
-              <text x={X0 + i * DX} y={r.y + 68} fill={n > 0 ? TRAIT : MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle" opacity={g}>{pct}%</text>
-              {i < r.n.length - 1 && <text x={X0 + i * DX + DX / 2} y={r.y + 7} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle" opacity={g * 0.6}>›</text>}
-            </g>;
-          })}
-          <text x={X0 + (r.n.length - 1) * DX + 92} y={r.y + 8} fill={r.key === 'drive' ? TRAIT : PAPER} fontFamily={F_MACHINE} fontSize={22}
-            opacity={fade(t, r.at + 0.35 + (r.n.length - 1) * r.step, r.at + 0.6 + (r.n.length - 1) * r.step)}>{r.end}</text>
-        </g>;
-      })}
-      {/* the second drive arrives in the reversible row: a cool ring on generation 5 */}
-      <g opacity={fade(t, 37.75, 37.95)}>
-        <rect x={X0 + 4 * DX - 82} y={ROWS[3].y - 56} width={164} height={112} fill="none" stroke={UNDO} strokeWidth={2} />
-      </g>
-      {/* "have been proven": a bracket over the two safe designs */}
-      <g opacity={proven}>
-        <path d={`M ${X0 - 120} ${ROWS[2].y - 60} h -14 V ${ROWS[3].y + 60} h 14`} fill="none" stroke={PAPER} strokeWidth={2} />
+      {cut > 0 && copy < 0.6 && <g opacity={cut * (1 - smooth(u01(copy, 0.3, 0.6)))}><path d={`M${segX},${HY[0] + AMP + 14} L${segX},${HY[1] - AMP - 14}`} stroke={TRAIT} strokeWidth={2} strokeDasharray="6 6" />
+        <polygon points={`${segX - 8},${HY[1] - AMP - 26} ${segX + 8},${HY[1] - AMP - 26} ${segX},${HY[1] - AMP - 12}`} fill={TRAIT} /></g>}
+      {/* the chart */}
+      <g opacity={chart * (1 - 0.0 * wait)}>
+        <line x1={CH.x} x2={CH.x + CH.w} y1={gy(0)} y2={gy(0)} stroke="#6B5546" strokeWidth={1.5} />
+        {[0, 0.5, 1].map((v) => <g key={v}><line x1={CH.x} x2={CH.x + CH.w} y1={gy(v)} y2={gy(v)} stroke="rgba(255,255,255,0.07)" />
+          <text x={CH.x - 14} y={gy(v) + 7} textAnchor="end" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{v * 100}%</text></g>)}
+        {[0, 2, 4, 6, 8, 10, 12, 14].map((g) => <text key={g} x={gx(g)} y={gy(0) + 34} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{g}</text>)}
+        <text x={CH.x + CH.w} y={gy(0) + 68} textAnchor="end" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>generations</text>
+        <text x={CH.x} y={CH.y - 50} fill={PAPER} fontFamily={F_NARRATOR} fontSize={30} fontWeight={300} style={{fontStretch: '125%'}}>Share of a population carrying the trait</text>
+        <text x={CH.x} y={CH.y - 18} fill={MIST} fontFamily={F_MACHINE} fontSize={19}>caged mosquitoes · inheritance model, matched to caged trials</text>
+        {/* measured window: caged trials, everyone carries the drive by generation 7-11 */}
+        <g opacity={fade(t, 33.6, 34.0)}>
+          <rect x={gx(7)} y={gy(1) - 8} width={gx(11) - gx(7)} height={16} fill="rgba(212,240,0,0.18)" />
+          <path d={`M${gx(7)},${gy(1) - 22} V${gy(1) - 30} H${gx(11)} V${gy(1) - 22}`} fill="none" stroke={PAPER} strokeWidth={1.4} />
+          <text x={gx(9)} y={gy(1) - 40} textAnchor="middle" fill={PAPER} fontFamily={F_MACHINE} fontSize={18}>measured in cages: all carry it by gen 7–11</text>
+        </g>
+        <path d={pathOf(NORMAL, nN)} fill="none" stroke={WILD} strokeWidth={3.5} opacity={1 - 0.5 * wait} />
+        {nN > 0.2 && <text x={gx(Math.min(G1, nN)) + 12} y={gy(NORMAL[0]) + 34} textAnchor="end" fill={WILD} fontFamily={F_MACHINE} fontSize={21} opacity={(1 - 0.5 * wait) * fade(t, 32.9, 33.2)}>normal inheritance: stays put</text>}
+        <path d={pathOf(DRIVE, nD)} fill="none" stroke={TRAIT} strokeWidth={4.5} opacity={1 - 0.55 * wait} />
+        {nD > 0.2 && nD < G1 && <circle cx={gx(nD)} cy={gy(at(DRIVE, nD))} r={7} fill={TRAIT} />}
+        <text x={gx(G1)} y={gy(1) + 34} textAnchor="end" fill={TRAIT} fontFamily={F_MACHINE} fontSize={22} opacity={fade(t, 33.9, 34.2) * (1 - 0.55 * wait)}>gene drive: the whole population</text>
+        {/* the two designs that must be proven first (illustrative, dashed) */}
+        <path d={pathOf(LIMITED, nL)} fill="none" stroke={LIMIT} strokeWidth={3.5} strokeDasharray="12 8" />
+        {nL > 0.2 && nL < G1 && <circle cx={gx(nL)} cy={gy(at(LIMITED, nL))} r={6} fill={LIMIT} />}
+        <text x={gx(4.2)} y={gy(Math.max(...LIMITED)) - 16} fill={LIMIT} fontFamily={F_MACHINE} fontSize={21} opacity={fade(t, 36.2, 36.5)}>limits itself: spreads, then fades out</text>
+        <path d={pathOf(REVERSED, nR)} fill="none" stroke={UNDO} strokeWidth={3.5} strokeDasharray="12 8" />
+        {nR > 5 && <g opacity={fade(t, 37.4, 37.6)}><line x1={gx(5)} x2={gx(5)} y1={gy(0)} y2={gy(1) + 40} stroke={UNDO} strokeWidth={1.5} />
+          <text x={gx(5) + 10} y={gy(0.12)} fill={UNDO} fontFamily={F_MACHINE} fontSize={20}>second drive released</text></g>}
+        <text x={gx(G1)} y={gy(0.06) - 4} textAnchor="end" fill={UNDO} fontFamily={F_MACHINE} fontSize={21} opacity={fade(t, 37.9, 38.2)}>reversed: back to wild</text>
       </g>
     </svg>
-    {ROWS.map((r) => {
-      const show = fade(t, r.at, r.at + 0.25), o = r.key === 'normal' || r.key === 'drive' ? 1 - 0.6 * dimTop : 1;
-      return <React.Fragment key={r.key}>
-        <Lab x={110} y={r.y - 42} t={r.label} size={r.key === 'drive' ? 42 : 32} c={r.key === 'drive' ? TRAIT : PAPER} o={show * o} />
-        <Lab x={110} y={r.y + 10} t={r.sub} size={21} mono c={MIST} o={show * o} />
-      </React.Fragment>;
-    })}
-    <Lab x={110} y={ROWS[3].y + 92} t="proven first, before any release" size={26} c={PAPER} o={proven} />
-    <div style={{position: 'absolute', right: 110, top: 60, padding: '8px 14px', border: `2px solid ${PAPER}`, fontFamily: F_MACHINE, fontSize: 22, color: PAPER,
-      opacity: labs, background: 'rgba(0,0,0,0.6)'}}>today: confined to labs and indoor cages</div>
-    <Source t="Schematic: 24 dots stand for a wild population. Caged mosquitoes: Kyrou et al., Nature Biotechnology 2018 (drive in every mosquito within 7–11 generations); Hammond et al., Nature Communications 2021. No gene drive has been released in the wild." />
+    {/* "have been proven" */}
+    <div style={{position: 'absolute', left: CH.x, top: 812, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, color: PAPER, opacity: proven}}>
+      proven first · no gene drive has been released in the wild</div>
+    <div style={{position: 'absolute', left: 110, top: 800, padding: '8px 14px', border: `1.5px solid ${PAPER}`, fontFamily: F_MACHINE, fontSize: 22, color: PAPER,
+      opacity: fade(t, 34.9, 35.3) * (1 - proven), background: 'rgba(0,0,0,0.6)'}}>today: confined to labs and indoor cages</div>
+    <SimTag o={fade(t, 35.4, 35.8)} t="DESIGNS DASHED · ILLUSTRATIVE" />
+    <Source t="Model: drive allele p′ = p + 0.6·p(1−p), start 25% carriers · caged trials: Kyrou et al., Nature Biotechnology 2018; Hammond et al., Nature Communications 2021" />
   </AbsoluteFill>;
 };
+const interp = (t: number, a: number, b: number) => smooth(u01(t, a, b));
+void snap;

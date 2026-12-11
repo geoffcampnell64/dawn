@@ -126,12 +126,15 @@ export const CubesB8: React.FC = () => {
   const humFoot = P(6, 0, ZF);
   const RX = 1848;
   // the readout says only what the narrator says: nothing before "120"; "about 120 cubes"; the count running; "108,000 cubes"
-  const readout = u < T_LEAP0 + 0.2 ? `${CN.y2030.say} cubes` : m >= CN.y2040.cubes - 0.5 ? `${CN.y2040.say} cubes` : `${fmt(m)} cubes`;
+  // 11 Dec L25 take counts hours, then a multiple: "about two hundred trillion hours of it a year" / "grown nearly a thousand times"
+  const grow = CN.growth ?? {say: `${CN.y2040.say}`, data: 0, cubes: 0};
+  const leap = u >= T_LEAP0 + 0.2;
+  const readout = !leap ? `${CN.y2030.say} trillion hours` : m >= CN.y2040.cubes - 0.5 ? grow.say : `×${fmt(m / CN.y2030.cubes)}`;
   const readOp = fade(u, K.n2030 - 0.1);
   const events = [
     {y: Y_PASS, bottom: 'passes', c: VC.ink, op: fade(u, T_PASS)},               // below the axis: never collides with 2030's label
     {y: 2030, top: CN.y2030.say, c: VC.ink, op: fade(u, K.n2030)},
-    {y: 2040, top: CN.y2040.say, c: VC.ink, op: fade(u, K.n2040)},
+    {y: 2040, top: grow.say, c: VC.ink, op: fade(u, K.n2040)},
   ];
   const sources: [number, number, string][] = [
     [-1, K.nRatio - 0.3, CN.src.sim],
@@ -148,7 +151,7 @@ export const CubesB8: React.FC = () => {
     <BigDate year={year} op={1} sub="simulation" subC={VC.ink} />
     <Key op={1} voxel={1 - lin(u, SWAP, SWAP + 1)} />
     {/* the readout, right */}
-    <Txt x={RX} y={232} s={28} c={VC.ink} a="right" op={readOp}>machine thinking work</Txt>
+    <Txt x={RX} y={232} s={28} c={VC.ink} a="right" op={readOp}>{leap ? 'machine thinking work since 2030' : 'machine thinking work, a year'}</Txt>
     <Txt x={RX} y={300} s={64} c={VC.ink} a="right" w={500} op={readOp}>{readout}</Txt>
     {/* the pass: same shape, side by side in time */}
     <Leader from={[tTop[0], tTop[1] - 10]} to={[tTop[0], tTop[1] - 60]} c={VC.gold} op={fade(u, -1, K.by + 0.3)} />

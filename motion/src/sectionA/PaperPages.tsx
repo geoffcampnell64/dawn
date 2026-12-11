@@ -57,11 +57,15 @@ const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
 };
 
 // A10 (L7 4.8 -> 16.20 s; VO 10 Dec RSI re-take): METR's task-length paper (its title lights on "Meter", 2.1 s in), then the camera
-// moves to METR's Time Horizon 1.1 post on top of the pile, where the chart's own legend "TH 1.1, doubling time 131 days" (about
-// four months, METR's trend since 2023) lights on "doubles" (9.17 s in) and is fully lit by "four months" (10.3 s).
+// moves to METR's Time Horizon 1.1 post on top of the pile, where "The post-2023 doubling-time is 131 days" (about four months,
+// METR's trend since 2023) lights on "doubles" (9.17 s in), above the whole figure, and is fully lit by "four months" (10.3 s).
 // (The 7-month figure on the first page is the 2019-2025 average; we stay on the title.)
-const A10_TH: Page = {src: 'paper/metr_th11_p2.png', x: 1000, y: 330, w: 900, rot: -1.5,
-  hl: [{x: 1254, y: 316, w: 430, h: 26, t: 9.15, d: 1.1}]};
+// Review 6 (Geoff, 11 Dec): the TH1.1 chart was cut off across two screenshots and the lit legend sat low in the frame. Now one page,
+// metr_th11_fig.png, built from a fresh 2x screenshot of the post (metr.org/blog/2026-01-29-time-horizon-1-1/): the paragraph with
+// "The post-2023 doubling-time is 131 days under TH1.1," at the TOP of the page (lit on "doubles"), the whole figure under it
+// ("Time Horizon 1.1 shows a steeper trend from 2023 onwards", legend included), its caption and the following text.
+const A10_TH: Page = {src: 'paper/metr_th11_fig.png', x: 1000, y: 330, w: 900, rot: -1.5,
+  hl: [{x: 638, y: 284, w: 856, h: 36, t: 9.15, d: 1.1}]};
 export const BEAT_A10: Beat = {
   pages: [{src: 'paper/metr_tasks_p1.png', x: 120, y: 60, w: 900, rot: -3,
       hl: [{x: 397, y: 301, w: 1012, h: 96, t: 2.1, d: 1.0}, {x: 200, y: 420, w: 1405, h: 97, t: 3.0, d: 1.2}]},
@@ -69,7 +73,7 @@ export const BEAT_A10: Beat = {
     A10_TH],
   push: 0, origin: [960, 540], drift: [0, 0],
   // title framed low (the 7-month line sits below frame); then the legend and the blue TH1.1 points beside it
-  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: 6.6, x: 585, y: 155, k: 2.28}, at(8.2, onPage(A10_TH, 1300, 250, 2.0)), at(11.4, onPage(A10_TH, 1320, 260, 2.12))],
+  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: 6.6, x: 585, y: 155, k: 2.28}, at(8.2, onPage(A10_TH, 900, 840, 1.42)), at(11.4, onPage(A10_TH, 900, 820, 1.5))],
 };
 // A12 (L9 0 -> 13.24 s; Review 5 N1, 11 Dec): the narration says "In November 2026, METR reported", so the page is METR's own report
 // (METR, "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026", published 5 Nov 2026,
@@ -96,13 +100,13 @@ export const A12_CUT2 = 10.45;                                        // "In Dec
 // sooner 5.79 · expected 6.55 · AI 7.55 · likely 8.63 · reason 9.99 (shot ends 10.83, on the second "Anthropic").
 const AR1: Page = {src: 'paper/anthropic_rd_update_p1.png', x: 90, y: 40, w: 820, rot: -2.5,
   hl: [{x: 212, y: 1100, w: 1056, h: 168, t: 0.25, d: 0.6}, {x: 212, y: 1902, w: 415, h: 60, t: 0.95, d: 0.4}]};
-const AR17: Page = {src: 'paper/anthropic_rd_update_p17.png', x: 700, y: 150, w: 900, rot: 1.2,
+const AR17: Page = {src: 'paper/anthropic_rd_update_p17.png', x: 1010, y: 210, w: 900, rot: 1.2,
   hl: [{x: 438, y: 1899, w: 464, h: 42, t: 2.10, d: 0.75}, {x: 910, y: 1899, w: 593, h: 42, t: 5.75, d: 0.6}, {x: 212, y: 1947, w: 410, h: 41, t: 6.35, d: 0.45}]};
-const AR15: Page = {src: 'paper/anthropic_rd_update_p15.png', x: 1180, y: -260, w: 860, rot: -1.6,
+const AR15: Page = {src: 'paper/anthropic_rd_update_p15.png', x: 1420, y: -330, w: 860, rot: -1.6,
   hl: [{x: 454, y: 545, w: 1075, h: 42, t: 8.45, d: 0.8}, {x: 212, y: 593, w: 150, h: 41, t: 9.25, d: 0.25}]};
 export const BEAT_A12C: Beat = {
   pages: [AR1, AR17, AR15], push: 0, origin: [960, 540], drift: [0, 0],
-  cam: [at(0, onPage(AR1, 760, 1250, 1.32)), at(1.5, onPage(AR1, 760, 1300, 1.38)), at(2.9, onPage(AR17, 900, 2150, 2.05)), at(7.2, onPage(AR17, 880, 2160, 2.15)),
+  cam: [at(0, onPage(AR1, 830, 1120, 1.22)), at(1.5, onPage(AR1, 830, 1150, 1.27)), at(2.9, onPage(AR17, 900, 2050, 2.05)), at(7.2, onPage(AR17, 880, 2060, 2.15)),
     at(8.3, onPage(AR15, 880, 820, 2.05)), at(10.9, onPage(AR15, 880, 830, 2.12))],
   source: 'Anthropic · AI R&D Risk Update: December 2026 · 10 Dec 2026 · pp. 1, 17, 15',
 };

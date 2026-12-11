@@ -51,7 +51,7 @@ const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra
 // v06 boxes: measured from the page image's own ink (row/column projection), not pdftotext (the v05 boxes sat ~25 px low and short).
 const L = 2329, P1X = 420, P1Y = 40, P1W = 980, OX = 1760, OY = 360;
 export const LATTICE_CUES = {pts: 107.98, basis: 109.3, sample: 112.1, found: 113.6, note: 114.05};
-export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: number}> = ({at, toy = 'A', tOverride}) => <Table at={at} tOverride={tOverride}
+export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: number}> = ({at, toy = 'B', tOverride}) => <Table at={at} tOverride={tOverride}
   pages={[
     {src: 'p2a/paper_lattice_4.png', ph: L, x: -40, y: 330, w: 760, rot: -6},
     {src: 'p2a/paper_lattice_3.png', ph: L, x: 140, y: -150, w: 760, rot: -3.5},

@@ -76,7 +76,8 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
   const C = useMemo(() => stage === 'history'
     ? {fortythree: cue('L123', 'forty-three'), tonnes: cue('L123', 'tonnes', 1, true), ever: cue('L123', 'ever', 2), before: cue('L123', 'before', 1, true)}
     : stage === 'sim'
-      ? {sim: cue('L123', 'simulation'), stay: cue('L123', 'stay'), thirties: cue('L123', 'thirties', 1, true), by: cue('L123', 'By'), tf: cue('L123', 'eighteen'), tonnes: cue('L123', 'tonnes', 2, true), still: cue('L123', 'still'), now: cue('L123', 'now.', 1, true)}
+      ? {sim: cue('L123', 'simulation'), stay: cue('L123', 'keep'), up: cue('L123', 'up.', 1, true), level: cue('L123', 'level'), thirties: cue('L123', 'thirty-three', 1, true), then: cue('L123', 'then'),
+        over: cue('L123', 'over.', 2, true), by: cue('L123', 'By'), tf: cue('L123', 'third') - 0.4, still: cue('L123', 'third') - 0.3, now: cue('L123', 'now.', 3, true)}
       : {none: cue('L131', 'None'), by: cue('L131', 'By'), four: cue('L131', 'nearly'), year: cue('L131', 'tonnes')}, [stage]);
   // the x window: the history chart, then (on "In the simulation") the recent decades and the simulation to the end of 2040
   const z = stage === 'history' ? 0 : stage === 'sim' ? smooth(u01(s, C.sim! - 0.3, C.sim! + 1.0)) : 1;
@@ -86,7 +87,8 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
   const hist = upTo(EMH, head).filter(([x]) => x >= a.x0 - 3);
   // the simulation (dashed), one continuous line from the last measurement: the rise and the level-off on "stay ... thirties",
   // the fall to the end of 2040 on "By 2040 ... tonnes"
-  const simHead = stage === 'sim' ? (s < C.by! - 0.2 ? lerp(E25[0], 2034.5, smooth(u01(s, C.stay! - 0.3, C.thirties! + 0.4))) : lerp(2034.5, 2041, smooth(u01(s, C.by! - 0.1, C.tonnes! + 0.1)))) : stage === 'removal' ? 2041 : E25[0];
+  const simHead = stage === 'sim' ? (s < C.level! - 0.1 ? lerp(E25[0], 2031.5, smooth(u01(s, C.stay! - 0.3, C.up!))) : s < C.then! - 0.1 ? lerp(2031.5, 2035, smooth(u01(s, C.level! - 0.1, C.thirties! + 0.2)))
+    : lerp(2035, 2041, smooth(u01(s, C.then! - 0.1, C.over! + 0.2)))) : stage === 'removal' ? 2041 : E25[0];
   const simPts = upTo(stage === 'removal' ? SIMG : SIMN, simHead);
   const remHead = stage === 'removal' ? lerp(2025.5, 2041, smooth(u01(s, C.by! + 0.4, C.year! - 0.3))) : 2025.5;
   const remPts = upTo(SIMR, remHead);
@@ -97,7 +99,7 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
   // "a third of what we emit now" (path B): today's 43 as a thin ruler cut in FR.n, the bottom part lit = where the line ends
   const kSix = stage === 'sim' ? snap(u01(s, C.still! - 0.1, C.still! + 0.7)) : 0;
   const XR = xp(2042.1);
-  const kPeak = stage === 'sim' ? fade(s, C.thirties! - 0.6, C.thirties!) * (1 - fade(s, C.tf! - 0.2, C.tf! + 0.4)) : 0;
+  const kPeak = stage === 'sim' ? fade(s, C.level! - 0.1, C.level! + 0.5) * (1 - fade(s, C.by! - 0.2, C.by! + 0.4)) : 0;
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath></defs>
@@ -256,7 +258,7 @@ const V1988 = MLO.filter(([x]) => x >= 1988 && x < 1989).reduce((s, r) => s + r[
 const MONO = F_MACHINE;
 export const Ppm: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  const C = useMemo(() => ({sim: cue('L133', 'simulation'), conc: cue('L133', 'concentration'), peak: cue('L133', 'peak'), fifty: cue('L133', 'fifty'), nine: cue('L133', 'thirty', 1, true),
+  const C = useMemo(() => ({sim: cue('L133', 'simulation'), conc: cue('L133', 'concentration'), peak: cue('L133', 'peak'), fifty: cue('L133', 'fifty'), nine: cue('L133', 'forty', 1, true),
     then: cue('L133', 'then'), fall: cue('L133', 'fall', 2, true), bring: cue('L133', 'Bringing'), three: cue('L133', 'three'), fifty2: cue('L133', 'fifty', 2, true),
     late: cue('L133', 'late'), eighties: cue('L133', 'eighties', 1, true), far: cue('L133', 'far'), harder: cue('L133', 'harder', 1, true)}), []);
   const head = lerp(1958.2, XJ, smooth(u01(s, at + 0.5, C.conc + 0.2)));                // the measured record draws from the ground up
