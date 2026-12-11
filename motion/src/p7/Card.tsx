@@ -36,8 +36,8 @@ const Ruler: React.FC<{s: number; y: number}> = ({s, y}) => {
     </g>
     <g opacity={o} style={mono} fill={INK}>
       {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={DIM}>{yr}</text>)}
-      <text x={x(2028.8)} y={y - 62} textAnchor="middle">thinking · late 2028</text>
-      <text x={x(PHYS_X)} y={y - 62} textAnchor="end">physical · around 2040</text>
+      <text x={x(2028.8)} y={y - 54} textAnchor="middle">thinking · late 2028</text>
+      <text x={x(PHYS_X)} y={y - 54} textAnchor="end">physical · around 2040</text>
     </g>
   </svg>;
 };
