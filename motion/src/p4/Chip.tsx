@@ -328,7 +328,7 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
 // hundred nanometres for a coupling length) with a thermo-optic heater (gold) on one arm between them and another before them.
 // Outputs pass ring resonators and end on germanium photodetectors. Brightness = |amplitude|^2 through the real 2x2 maths. ---
 type C2 = [number, number];
-const N = 6, COLS = 4, PITCH = 72, MY0 = 540 - ((N - 1) * PITCH) / 2, X_IN = 200, X_MESH = 250, COLW = 330, X_OUT = X_MESH + COLS * COLW + 20;
+const N = 6, COLS = 4, PITCH = 64, MY0 = 400, X_IN = 200, X_MESH = 250, COLW = 330, X_OUT = X_MESH + COLS * COLW + 20;
 const GAP = 12, LC = 24, LS = 44, DC_SEP = 170, VPX = 560, HW = 18;   // HW: heater half-length               // px: coupler gap, coupling length, S-bend length, DC spacing; light speed
 type El = {x: number; i: number; k: 'dc' | 'ps'; v: number};
 const ELS: El[] = [];
@@ -366,11 +366,11 @@ const Mesh: React.FC<{s: number}> = ({s}) => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
     ctx.globalAlpha = on;
     // the die: oxide cladding over silicon, a faint process texture
-    ctx.fillStyle = '#161C22'; ctx.fillRect(70, MY0 - 140, W - 140, (N - 1) * PITCH + 280);
-    ctx.strokeStyle = 'rgba(175,183,194,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(70, MY0 - 140, W - 140, (N - 1) * PITCH + 280);
+    ctx.fillStyle = '#161C22'; ctx.fillRect(70, MY0 - 120, W - 140, (N - 1) * PITCH + 240);
+    ctx.strokeStyle = 'rgba(175,183,194,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(70, MY0 - 120, W - 140, (N - 1) * PITCH + 240);
     // metal first (it sits above the waveguides): heaters and their routing to the bond pads, 45-degree jogs only
     for (const e of ELS) if (e.k === 'ps') {
-      const y = wy(e.i, e.x), up = e.i < N / 2, padY = up ? MY0 - 110 : MY0 + (N - 1) * PITCH + 110;
+      const y = wy(e.i, e.x), up = e.i < N / 2, padY = up ? MY0 - 95 : MY0 + (N - 1) * PITCH + 95;
       ctx.strokeStyle = GOLD_D; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.75 * on; ctx.beginPath();
       ctx.moveTo(e.x - HW + 3, y); ctx.lineTo(e.x - HW + 3, padY + (up ? 16 : -16)); ctx.lineTo(e.x - HW - 9, padY); ctx.moveTo(e.x + HW - 3, y); ctx.lineTo(e.x + HW - 3, padY + (up ? 16 : -16)); ctx.lineTo(e.x + HW + 9, padY); ctx.stroke();
       ctx.globalAlpha = on; ctx.fillStyle = GOLD; ctx.fillRect(e.x - HW, y - 3.5, 2 * HW, 7);
@@ -414,18 +414,18 @@ const Mesh: React.FC<{s: number}> = ({s}) => {
     ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
   }, [f]); // eslint-disable-line
   const lab = (t0: number) => fade(s, t0, t0 + 0.4);
-  const yB = MY0 + (N - 1) * PITCH + 186;
+  const yB = MY0 + (N - 1) * PITCH + 160;
   return <>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
-      <g opacity={on}><Tag x={X_IN - 80} y={MY0 - 158} t="numbers in, as light" size={22} c={K.mist} mono />
-        <Tag x={X_OUT + 190} y={MY0 - 158} t="results out" size={22} c={K.mist} mono anchor="end" /></g>
-      <g opacity={lab(CUE.processors)}>
+      <g opacity={on}><Tag x={X_IN - 80} y={MY0 - 134} t="numbers in, as light" size={22} c={K.mist} mono />
+        <Tag x={X_OUT + 190} y={MY0 - 134} t="results out" size={22} c={K.mist} mono anchor="end" /></g>
+      <g opacity={lab(CUE.processors) * (1 - lab(CUE.arithmetic))}>
         <Tag x={X_IN - 80} y={yB} t="grating couplers" size={20} c={K.white} mono />
         <Tag x={X_MESH + 260} y={yB} t="interferometers · gold: heaters that set each one" size={20} c={K.white} mono />
         <Tag x={X_OUT + 190} y={yB} t="rings · detectors" size={20} c={K.white} mono anchor="end" />
       </g>
-      <g opacity={lab(CUE.arithmetic)}><Tag x={W / 2} y={yB + 56} t="where two beams meet they interfere: a multiply and an add, done by the light itself" size={26} anchor="middle" /></g>
+      <g opacity={lab(CUE.arithmetic)}><Tag x={W / 2} y={yB} t="where two beams meet they interfere: a multiply and an add, done by the light itself" size={26} anchor="middle" /></g>
     </Svg>
   </>;
 };

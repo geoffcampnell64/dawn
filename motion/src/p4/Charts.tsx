@@ -107,8 +107,8 @@ export const Bet: React.FC = () => {
     {pB.length > 1 && <path d={pathOf(pB)} fill="none" stroke={RED} strokeWidth={3.5} strokeDasharray="14 9" />}
     {pG.length > 1 && <><path d={area(pG)} fill={AMBER} fillOpacity={0.18} /><path d={pathOf(pG)} fill="none" stroke={AMBER} strokeWidth={3.5} strokeDasharray="14 9" /></>}
     <g opacity={fade(s, C.race, C.race + 0.4) * (1 - fade(s, C.clean, C.clean + 0.4))}><Tag x={xp(2027)} y={yp(5) - 12} t="gas plants built for the race" size={24} c={DAY.ink} /></g>
-    <g opacity={fade(s, C.fast - 0.2, C.fast + 0.4) * (1 - z)}><Tag x={xp(2041)} y={yp(at(AIR_G, 2041)) - 24} t="clean build-out fast and very large:" size={22} c={AMBER} />
-      <Tag x={xp(2041)} y={yp(at(AIR_G, 2041)) + 2} t="the plants idle, the stock fades" size={22} c={AMBER} /></g>
+    <g opacity={fade(s, C.fast - 0.2, C.fast + 0.4) * (1 - z)}><Tag x={xp(2041)} y={yp(at(AIR_G, 2041)) - 46} t="clean build-out fast and very large:" size={22} c={AMBER} />
+      <Tag x={xp(2041)} y={yp(at(AIR_G, 2041)) - 20} t="the plants idle, the stock fades" size={22} c={AMBER} /></g>
     <g opacity={fade(s, C.forty - 0.2, C.forty + 0.4) * (1 - z)}>
       <path d={`M${xp(2030)},${yp(pk[1]) - 30} V${yp(pk[1]) - 40} H${xp(2070)} V${yp(pk[1]) - 30}`} fill="none" stroke={DAY.ink2} strokeWidth={1.5} />
       <Tag x={xp(2050)} y={yp(pk[1]) - 52} t="if it isn't: they run the 40 years they are built for" size={22} c={RED} anchor="middle" /></g>
@@ -184,7 +184,7 @@ export const Price: React.FC = () => {
           {bandD && <path d={bandD} fill={DAY.mute} fillOpacity={0.3} />}
           {sol.length > 1 && <path d={pathOf(sol.map(([y, v]) => [ex(y), ey(v)]))} fill="none" stroke="url(#pv)" strokeWidth={4.5} strokeLinejoin="round" />}
         </svg>
-        {gas.length > 1 && <Tag x={ex(2009) + 8} y={ey(LZ_COAL[0]) - 12} t="new gas and coal plants" size={24} c={DAY.ink2} />}
+        {gas.length > 7 && <Tag x={ex(2016.3)} y={ey(LZ_COAL[7]) - 14} t="new gas and coal plants" size={24} c={DAY.ink2} />}
         {sol.length > 1 && <Tag x={ex(sol[sol.length - 1][0]) + 14} y={ey(sol[sol.length - 1][1]) + 26} t="new solar" size={26} c={SOL.cell} />}
         <g opacity={fade(s, C.cheapest - 0.4, C.cheapest)}><circle cx={ex(2016)} cy={ey(5.9)} r={9} fill="none" stroke={DAY.ink} strokeWidth={2.5} />
           <Tag x={ex(2016) + 6} y={ey(5.9) - 22} t="cheaper than new gas and coal" size={22} c={DAY.ink} /></g>
@@ -459,8 +459,9 @@ export const Gain: React.FC = () => {
     {LWD.records.filter((r) => r[1] <= year).map((r, i) => { const a = snap(u01(year, r[1], r[1] + 2)), x = xp(r[2]), y = yp(r[3]);
       const last = byDev.get(r[0])!.filter((q) => q[1] <= year).slice(-1)[0] === r, fresh = year - r[1] < 6 || NAMED.has(r[0]);
       return <g key={i} opacity={a}><circle cx={x} cy={y} r={7} fill={DAY.ink} stroke={DAY.paper} strokeWidth={2} />
-        {last && fresh && x < P.r - 40 && <Tag x={x + 12} y={y - 10} t={`${r[0]} ${r[1]}`} size={18} c={DAY.ink} mono />}</g>; })}
-    <Tag x={P.r - 14} y={P.t + 44} t={String(Math.round(Math.min(2019, year)))} size={44} c={DAY.ink} anchor="end" mono />
+        {last && fresh && x < P.r - 40 && (y < P.b - 30 || z < 0.2) && <Tag x={x + 12} y={y - 10} t={`${r[0]} ${r[1]}`} size={18} c={DAY.ink} mono />}</g>; })}
+    <g opacity={smooth(u01(z, 0.2, 0.6))}><Tag x={xp(0.3) + 10} y={P.b - 40} t="T-3 1969 · Alcator C · KSTAR · EAST · W7-X: all down here" size={18} c={DAY.ink} mono /></g>
+    <Tag x={P.r} y={P.t - 12} t={String(Math.round(Math.min(2019, year)))} size={40} c={DAY.ink} anchor="end" mono />
     {simU > 0 && <g opacity={simU}><circle cx={xp(SIMP[0])} cy={yp(SIMP[1])} r={10} fill={DAY.cool} stroke="#FFFFFF" strokeWidth={2.5} />
       <path d={`M${xp(SIMP[0]) - 22},${yp(SIMP[1])} a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0`} fill="none" stroke="#FFFFFF" strokeWidth={2.5} strokeDasharray="7 5" />
       <Tag x={xp(SIMP[0]) + 34} y={yp(SIMP[1]) - 4} t="early 2030s: Q > 10" size={28} c="#FFFFFF" />

@@ -28,7 +28,7 @@ export const Tb: React.FC = () => {
     <Still25 img="p3b/tb_sem.jpg" push={0.08} drift={[-0.014, 0.006]} />
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 24%)'}} />
     <AbsoluteFill style={{background: '#000', opacity: 0.8 * cal}} />
-    <Head t="Tuberculosis" sub="Mycobacterium tuberculosis, the bacterium that causes it · scanning electron micrograph" o={fade(s, 46.9, 47.3) * (1 - cal)} />
+    <Head t="Tuberculosis" sub="the bacterium that causes it · electron micrograph" o={fade(s, 46.9, 47.3) * (1 - cal)} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: cal}}>
       {Array.from({length: 6}, (_, m) => <text key={m} x={BX + m * (BW + BG) + BW / 2} y={250} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={22}>month {m + 1}</text>)}
       <Row y={290} solid={120} range={180} c={EMBER} fill={td} />

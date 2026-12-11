@@ -32,7 +32,7 @@ export const Hot: React.FC = () => {
       <circle cx={x} cy={y0 + 26} r={22} fill="#FF9EDC" stroke="#FFFFFF" strokeOpacity={0.7} strokeWidth={2} />
       {[0, 50, 100, 150].map((v) => <g key={v}><line x1={x + 14} x2={x + 26} y1={yv(v)} y2={yv(v)} stroke="#FFFFFF" strokeOpacity={0.7} />
         <Tag x={x + 34} y={yv(v) + 7} t={String(v)} size={19} c="#E6E1D8" mono /></g>)}
-      <Tag x={x + 34} y={y1 - 34} t="million °C · linear" size={18} c="#E6E1D8" mono />
+      <Tag x={x + 60} y={y1 - 34} t="million °C · linear" size={18} c="#E6E1D8" anchor="end" mono />
       <g opacity={p > 0.7 ? 1 : 0}><line x1={x - 120} x2={x - 16} y1={yv(150)} y2={yv(150)} stroke="#FF9EDC" strokeWidth={2} />
         <Tag x={x - 130} y={yv(150) + 9} t="plasma in a tokamak: ~150" size={28} anchor="end" c="#FFFFFF" /></g>
       <g opacity={q}><line x1={x - 120} x2={x - 16} y1={yv(15)} y2={yv(15)} stroke="#FFD27A" strokeWidth={2} />
@@ -88,8 +88,8 @@ export const Steer: React.FC = () => {
     for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, dd = Math.abs(((a - camAz) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI); if (dd < cut / 2 + 0.12) continue;
       const holder = new THREE.Group(); holder.add(new THREE.Mesh(tf, coilMat)); holder.rotation.z = a; scene.add(holder); }
     // poloidal-field rings and the central solenoid
-    const pfMats = PF.map(() => new THREE.MeshStandardMaterial({color: 0x3fa7c9, metalness: 0.4, roughness: 0.5, emissive: new THREE.Color(0x3fa7c9), emissiveIntensity: 0.2}));
-    PF.forEach(([r, z], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.14, 10, 120), pfMats[i]); m.position.z = z; scene.add(m); });
+    const pfMats = PF.map(() => new THREE.MeshStandardMaterial({color: 0x56606a, metalness: 0.6, roughness: 0.45, emissive: new THREE.Color(0x3fa7c9), emissiveIntensity: 0.2}));
+    PF.forEach(([r, z], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.1, 10, 120), pfMats[i]); m.position.z = z; scene.add(m); });
     const cs = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 6.4, 48, 1, true), new THREE.MeshStandardMaterial({color: 0x7a5a3a, metalness: 0.5, roughness: 0.5, side: THREE.DoubleSide})); cs.rotation.x = Math.PI / 2; scene.add(cs);
     // the plasma: a glowing shell (fresnel edge), two nested layers
     const pm = (gl: number, edge: string) => new THREE.ShaderMaterial({uniforms: {glow: {value: gl}, edge: {value: new THREE.Color(edge)}, core: {value: new THREE.Color('#8a4fd8')}}, vertexShader: plasmaVert, fragmentShader: plasmaFrag,
@@ -104,15 +104,16 @@ export const Steer: React.FC = () => {
   const A = SHAPES[idx], B = SHAPES[nxt], cur: S = {a: lerp(A.a, B.a, ku), k: lerp(A.k, B.k, ku), d: lerp(A.d, B.d, ku), two: lerp(A.two, B.two, ku)};
   const amps = PF.map((_, i) => 0.2 + 0.8 * hash(i, idx * 7 + (ku > 0.5 ? 3 : 0)));
   const mag = fade(s, C.magnets - 0.1, C.magnets + 0.3), mat = fade(s, C.materials - 0.1, C.materials + 0.3), ctl = fade(s, C.control - 0.1, C.control + 0.3);
-  const yaw = -0.5 + 0.12 * u01(s, C.ai - 0.3, C.end), dist = 17.5;
-  rig.camera.position.set(dist * Math.sin(yaw) * 0.93, -dist * Math.cos(yaw) * 0.93, 6.4); rig.camera.up.set(0, 0, 1); rig.camera.lookAt(new THREE.Vector3(0.6, 0, -0.4)); rig.camera.updateMatrixWorld();
+  const yaw = -0.5 + 0.12 * u01(s, C.ai - 0.3, C.end), dist = 31;
+  rig.camera.position.set(dist * Math.sin(yaw) * 0.93, -dist * Math.cos(yaw) * 0.93, 9.5); rig.camera.up.set(0, 0, 1); rig.camera.lookAt(new THREE.Vector3(0, 0, -0.6));
+  rig.camera.setViewOffset(W, H, 330, -40, W, H); rig.camera.updateMatrixWorld();
   const scr = (x: number, y: number, z: number): [number, number] => { const p = new THREE.Vector3(x, y, z).project(rig.camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
   useLayoutEffect(() => {
     rig.plasma.clear();
     const zs = cur.two > 0.5 ? [0.85, -0.85] : [0], flick = 0.9 + 0.1 * Math.sin(s * 23) * Math.sin(s * 7.1);
     for (const z of zs) { rig.plasma.add(rig.lathe(miller(R0, cur.a, cur.k, cur.d, z), rig.pm1, true)); rig.plasma.add(rig.lathe(miller(R0, cur.a * 0.62, cur.k, cur.d * 0.8, z), rig.pm2, true)); }
     (rig.pm1.uniforms.glow as {value: number}).value = flick;
-    rig.pfMats.forEach((m, i) => { m.emissiveIntensity = 0.15 + 1.1 * amps[i]; });
+    rig.pfMats.forEach((m, i) => { m.emissiveIntensity = 0.04 + 0.5 * amps[i]; });
     rig.coilMat.emissiveIntensity = 0.35 * mag; rig.wall.emissiveIntensity = 0.18 * mat;
     rig.renderer.render(rig.scene, rig.camera);
   }, [f]); // eslint-disable-line
@@ -130,7 +131,7 @@ export const Steer: React.FC = () => {
         {outs.map(([n], k) => { const [cx, cy] = coilScr[k % coilScr.length], x = lerp(n[1], cx, ph), y = lerp(n[2], cy, ph * ph);
           return <g key={k}><path d={`M${n[1] + 9},${n[2]} C${n[1] - 200},${n[2]} ${cx + 300},${cy} ${cx},${cy}`} fill="none" stroke={INKS[5]} strokeWidth={1} opacity={0.4} />
             <rect x={x - 3} y={y - 3} width={6} height={6} fill={INKS[5]} /></g>; })}
-        <Tag x={1390} y={250} t="magnetic sensors in" size={18} c={K.mist} mono /><Tag x={1750} y={250} t="coil currents out" size={18} c={K.mist} mono anchor="end" />
+        <Tag x={1380} y={250} t="sensors in" size={18} c={K.mist} mono /><Tag x={1760} y={250} t="coil currents out" size={18} c={K.mist} mono anchor="end" />
         <rect x={1360} y={262} width={420} height={420} fill="none" stroke={ctl > 0 ? '#FFFFFF' : 'none'} strokeWidth={2} opacity={ctl} />
         <Tag x={1390} y={730} t="a learned controller" size={30} c="#FFFFFF" />
         <Tag x={1390} y={762} t="sets the coil currents 10,000 times a second" size={19} c={K.mist} mono />

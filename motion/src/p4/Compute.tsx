@@ -31,6 +31,10 @@ export const Reversible: React.FC = () => {
       if (rev > 0) { const px = lerp(l - 40, r + 40, Math.max(0, Math.min(1, pos))), dx = x - px, dy = y - yB; v += 0.12 * rev * Math.exp(-(dx * dx + dy * dy) / (2 * 50 * 50)); }
       return Math.min(0.97, v);
     }, 10, 8);
+    // the reversible chip reads cool: a faint blue cast round its gates (no heat to show)
+    if (rev > 0) { ctx.globalCompositeOperation = 'lighter';
+      for (let g = 0; g < N; g++) { const x = gx(g), gr = ctx.createRadialGradient(x, yB, 0, x, yB, 70); gr.addColorStop(0, `rgba(63,167,201,${0.32 * rev})`); gr.addColorStop(1, 'rgba(63,167,201,0)'); ctx.fillStyle = gr; ctx.fillRect(x - 70, yB - 70, 140, 140); }
+      ctx.globalCompositeOperation = 'source-over'; }
   }, [f]); // eslint-disable-line
   const els: React.ReactNode[] = [];
   for (let g = 0; g < N; g++) {

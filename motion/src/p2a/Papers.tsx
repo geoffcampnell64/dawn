@@ -61,7 +61,7 @@ export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: numb
       {x: 412, y: 346, w: 974, h: 44, t: 110.42, d: 0.85},                // Galactic quasi-polynomial quantum algorithms
       {x: 573, y: 407, w: 651, h: 44, t: 111.25, d: 0.6}]}]}            // for integral and module lattices
   extra={(t) => toy === 'B'
-    ? <g transform={`translate(${OX - 70} ${OY - 30}) scale(0.85)`}><LatticeToy t={t} ox={0} oy={0} kind={toy} cue={LATTICE_CUES} /></g>   // B (11 Dec pick): smaller, nudged left/up
+    ? <g transform={`translate(${OX - 100} ${OY - 30}) scale(0.85)`}><LatticeToy t={t} ox={0} oy={0} kind={toy} cue={LATTICE_CUES} /></g>   // B (11 Dec pick): smaller, nudged left/up
     : <LatticeToy t={t} ox={OX} oy={OY} kind={toy} cue={LATTICE_CUES} />}
   cam={[{t: 98.93, x: 760, y: 620, k: 0.62}, {t: 105.13, x: 1060, y: 470, k: 0.8}, {t: 106.93, x: 1276, y: 348, k: 1.2}, {t: 115.3, x: 1290, y: 352, k: 1.2}]}
   caps={[{t0: 99.73, t1: 115.3, s: 'Anthropic · four papers on lattice problems, November 2026 · github.com/anthropics/formal-math · the attacks are theoretical ("not practical for the parameter sets of ML-KEM") · lattice: illustrative'}]}

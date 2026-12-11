@@ -8,7 +8,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {EMBER, Lab, MIST, PAPER, Source, fade, hash, snap, useS} from './kit';
+import {EMBER, Lab, MIST, PAPER, fade, hash, snap, useS} from './kit';
 
 const useT = (_at: number) => useS();
 const COOL = '#9FE8FF', UI = `${F_NARRATOR}, "Noto Sans", sans-serif`;
@@ -130,6 +130,6 @@ export const Telehealth: React.FC<{at: number}> = ({at}) => {
         <div style={{position: 'absolute', left: 18, right: 18, bottom: 22, height: 50, borderRadius: 25, background: '#FFFFFF', border: '1.5px solid #D8D4CD', fontSize: 17, color: '#8A8F96', padding: '13px 20px', boxSizing: 'border-box'}}>Ask in any language</div>
       </div>
     </div>
-    <Source t="Illustrative app and patient · the papers shown are real (titles and journals) · PubMed: US National Library of Medicine" dark />
+    {/* G2: no on-screen credit here (illustrative app; the papers carry their own citations) */}
   </AbsoluteFill>;
 };

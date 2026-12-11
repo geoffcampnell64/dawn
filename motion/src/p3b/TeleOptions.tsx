@@ -63,19 +63,19 @@ export const OptA: React.FC = () => {
 type Ser = {name: string; src: string; unit: string; lo: number; hi: number; y0: number; y1: number; v: (m: number) => number; sparse?: number[]};
 const M = 18;
 const SER: Ser[] = [
-  {name: 'eGFR (kidney filtering)', src: 'lab · GP', unit: 'mL/min', lo: 60, hi: 120, y0: 50, y1: 125, v: (m) => 104 - 0.62 * m + 3 * (hash(m, 1) - 0.5), sparse: [0, 6, 12, 17]},
-  {name: 'urine albumin (ACR)', src: 'lab · GP', unit: 'mg/g', lo: 0, hi: 30, y0: 0, y1: 40, v: (m) => 8 + 0.95 * m + 2 * (hash(m, 2) - 0.5), sparse: [0, 12, 17]},
-  {name: 'blood pressure, systolic', src: 'pharmacy cuff · home', unit: 'mmHg', lo: 90, hi: 130, y0: 85, y1: 145, v: (m) => 118 + 0.5 * m + 4 * (hash(m, 3) - 0.5)},
-  {name: 'night-time waking to urinate', src: 'watch · sleep', unit: 'per night', lo: 0, hi: 2, y0: 0, y1: 3, v: (m) => 0.4 + 0.07 * m + 0.25 * (hash(m, 4) - 0.5)},
-  {name: 'resting heart rate', src: 'watch', unit: 'bpm', lo: 50, hi: 80, y0: 45, y1: 90, v: (m) => 64 + 0.32 * m + 2 * (hash(m, 5) - 0.5)},
-  {name: 'ibuprofen bought', src: 'pharmacy', unit: 'packs / month', lo: 0, hi: 4, y0: 0, y1: 5, v: (m) => 1 + 0.12 * m + 0.6 * (hash(m, 6) - 0.5)},
+  {name: 'eGFR (kidney filtering)', src: 'lab · GP', unit: 'mL/min', lo: 90, hi: 120, y0: 84, y1: 112, v: (m) => 104 - 0.62 * m + 3 * (hash(m, 1) - 0.5), sparse: [0, 6, 12, 17]},
+  {name: 'urine albumin (ACR)', src: 'lab · GP', unit: 'mg/g', lo: 0, hi: 30, y0: 0, y1: 34, v: (m) => 8 + 0.95 * m + 2 * (hash(m, 2) - 0.5), sparse: [0, 12, 17]},
+  {name: 'blood pressure, systolic', src: 'pharmacy cuff · home', unit: 'mmHg', lo: 90, hi: 130, y0: 108, y1: 134, v: (m) => 118 + 0.5 * m + 4 * (hash(m, 3) - 0.5)},
+  {name: 'night-time waking to urinate', src: 'watch · sleep', unit: 'per night', lo: 0, hi: 2, y0: 0, y1: 2.2, v: (m) => 0.4 + 0.07 * m + 0.25 * (hash(m, 4) - 0.5)},
+  {name: 'resting heart rate', src: 'watch', unit: 'bpm', lo: 50, hi: 80, y0: 58, y1: 76, v: (m) => 64 + 0.32 * m + 2 * (hash(m, 5) - 0.5)},
+  {name: 'ibuprofen bought', src: 'pharmacy', unit: 'packs / month', lo: 0, hi: 4, y0: 0, y1: 4.4, v: (m) => 1 + 0.12 * m + 0.6 * (hash(m, 6) - 0.5)},
 ];
 export const OptB: React.FC = () => {
-  const X0 = 520, X1 = 1250, RH = 112, Y0 = 200, xp = (m: number) => X0 + (m / (M - 1)) * (X1 - X0);
+  const X0 = 520, X1 = 1250, RH = 118, Y0 = 196, xp = (m: number) => X0 + (m / (M - 1)) * (X1 - X0);
   return <AbsoluteFill style={{background: '#06090D'}}>
     <Title t="Every value normal. Together, a warning." sub="one person's records from the GP, the lab, the pharmacy and her watch · Jan 2031 – Jun 2032" />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-      {SER.map((s, i) => { const top = Y0 + i * RH, h = RH - 30, yp = (v: number) => top + h - ((v - s.y0) / (s.y1 - s.y0)) * h;
+      {SER.map((s, i) => { const top = Y0 + i * RH, h = RH - 22, yp = (v: number) => top + h - ((v - s.y0) / (s.y1 - s.y0)) * h;
         const ms = s.sparse ?? Array.from({length: M}, (_, m) => m), pts = ms.map((m) => [xp(m), yp(s.v(m))]);
         const a = yp(s.v(0)), b = yp(s.v(M - 1));
         return <g key={s.name}>
@@ -95,8 +95,8 @@ export const OptB: React.FC = () => {
       <div style={{fontSize: 16, color: COOL, letterSpacing: '0.1em'}}>AI · ACROSS 6 SOURCES</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, marginTop: 10, lineHeight: 1.15}}>Early kidney decline, likely</div>
       <div style={{fontSize: 16, color: MIST, marginTop: 14, lineHeight: 1.5}}>eGFR −11 in 18 months · albumin rising · BP up 9 mmHg · waking at night more · daily ibuprofen. Each value is still in range, so no single visit would flag it.</div>
-      <div style={{fontSize: 16, marginTop: 16, lineHeight: 1.5}}>→ stop ibuprofen; repeat urine test<br />→ GP visit booked: Thu 14 Jun, 10:20</div>
-      <div style={{fontSize: 14, color: MIST, marginTop: 14}}>basis: KDIGO 2024 CKD guideline; 214 studies on NSAIDs and kidney function</div>
+      <div style={{fontSize: 16, marginTop: 16, lineHeight: 1.5}}>→ stop ibuprofen; repeat urine test<br />→ GP visit booked: 14 June, 10:20</div>
+      <div style={{fontSize: 14, color: MIST, marginTop: 14}}>basis: KDIGO 2024 CKD guideline; the literature on NSAIDs and the kidney</div>
     </div>
     <div style={{position: 'absolute', left: 1360, top: 650, width: 470, fontFamily: F_MACHINE, fontSize: 15, color: MIST, lineHeight: 1.5}}>green bands: normal ranges · white: her values · dashed: the drift the AI reads across all six</div>
     <Tag />
@@ -115,17 +115,17 @@ export const OptC: React.FC = () => {
     for (let x = 0; x <= PW; x += mm) { ctx.strokeStyle = Math.round(x / mm) % 5 === 0 ? 'rgba(220,90,90,0.55)' : 'rgba(230,140,140,0.28)'; ctx.lineWidth = Math.round(x / mm) % 5 === 0 ? 1.1 : 0.6; ctx.beginPath(); ctx.moveTo(PX0 + x, PY0); ctx.lineTo(PX0 + x, PY0 + PH); ctx.stroke(); }
     for (let y = 0; y <= PH; y += mm) { ctx.strokeStyle = Math.round(y / mm) % 5 === 0 ? 'rgba(220,90,90,0.55)' : 'rgba(230,140,140,0.28)'; ctx.lineWidth = Math.round(y / mm) % 5 === 0 ? 1.1 : 0.6; ctx.beginPath(); ctx.moveTo(PX0, PY0 + y); ctx.lineTo(PX0 + PW, PY0 + y); ctx.stroke(); }
     // AI saliency: soft cool glow where the model looks (QRS-T of the chest leads V1-V6)
-    for (let col = 2; col < 4; col++) for (let row = 0; row < 3; row++) for (let n = 0; n < 4; n++) {
-      const sec = 0.86 * (n + 0.3), x = PX0 + col * PW / 4 + (sec - col * 2.5) * mm * 25; if (x < PX0 + col * PW / 4 || x > PX0 + (col + 1) * PW / 4 - 20) continue;
-      const cy = PY0 + 70 + row * 120, gr = ctx.createRadialGradient(x + 12, cy, 3, x + 12, cy, 46); gr.addColorStop(0, 'rgba(50,160,230,0.5)'); gr.addColorStop(1, 'rgba(50,160,230,0)'); ctx.fillStyle = gr; ctx.fillRect(x - 40, cy - 50, 110, 100); }
+    for (let col = 2; col < 4; col++) for (let row = 0; row < 3; row++) for (let n = 0; n < 12; n++) {
+      const sec = 0.86 * (n + 0.29), x = PX0 + col * PW / 4 + (sec - col * 2.5) * mm * 25; if (x < PX0 + col * PW / 4 || x > PX0 + (col + 1) * PW / 4 - 20) continue;
+      const cy = PY0 + 90 + row * 150, gr = ctx.createRadialGradient(x + 12, cy, 3, x + 12, cy, 46); gr.addColorStop(0, 'rgba(50,160,230,0.5)'); gr.addColorStop(1, 'rgba(50,160,230,0)'); ctx.fillStyle = gr; ctx.fillRect(x - 40, cy - 50, 110, 100); }
     ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
-    LEADS.forEach(([, amp, t], i) => { const col = i % 4, row = Math.floor(i / 4), x0 = PX0 + col * PW / 4, y0 = PY0 + 70 + row * 120; ctx.beginPath();
-      for (let x = 0; x < PW / 4 - 6; x++) { const sec = (col * 2.5) + x / (mm * 25), p = (sec / 0.86) % 1; const y = y0 - 10 * mm * 0.5 * beat(p, amp, t) + 0.6 * (hash(i * 1000 + x, 3) - 0.5); x ? ctx.lineTo(x0 + x, y) : ctx.moveTo(x0 + x, y); } ctx.stroke(); });
-    ctx.beginPath(); for (let x = 0; x < PW; x++) { const p = ((x / (mm * 25)) / 0.86) % 1, y = PY0 + 560 - 10 * mm * 0.5 * beat(p, 0.9, 0.2); x ? ctx.lineTo(PX0 + x, y) : ctx.moveTo(PX0 + x, y); } ctx.stroke();
+    LEADS.forEach(([, amp, t], i) => { const col = i % 4, row = Math.floor(i / 4), x0 = PX0 + col * PW / 4, y0 = PY0 + 100 + row * 150; ctx.beginPath();
+      for (let x = 0; x < PW / 4 - 6; x++) { const sec = (col * 2.5) + x / (mm * 25), p = (sec / 0.86) % 1; const y = y0 - 10 * mm * beat(p, amp, t) + 0.6 * (hash(i * 1000 + x, 3) - 0.5); x ? ctx.lineTo(x0 + x, y) : ctx.moveTo(x0 + x, y); } ctx.stroke(); });
+    ctx.beginPath(); for (let x = 0; x < PW; x++) { const p = ((x / (mm * 25)) / 0.86) % 1, y = PY0 + 560 - 10 * mm * beat(p, 0.9, 0.2); x ? ctx.lineTo(PX0 + x, y) : ctx.moveTo(PX0 + x, y); } ctx.stroke();
   }, []);
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    {LEADS.map(([n], i) => <div key={n} style={{position: 'absolute', left: PX0 + (i % 4) * PW / 4 + 8, top: PY0 + 22 + Math.floor(i / 4) * 120, fontFamily: F_MACHINE, fontSize: 15, color: '#333'}}>{n}</div>)}
+    {LEADS.map(([n], i) => <div key={n} style={{position: 'absolute', left: PX0 + (i % 4) * PW / 4 + 8, top: PY0 + 22 + Math.floor(i / 4) * 150, fontFamily: F_MACHINE, fontSize: 15, color: '#333'}}>{n}</div>)}
     <div style={{position: 'absolute', left: PX0 + 8, top: PY0 + 512, fontFamily: F_MACHINE, fontSize: 15, color: '#333'}}>II</div>
     <div style={{position: 'absolute', left: PX0, top: PY0 - 34, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>12-lead ECG · 25 mm/s · 10 mm/mV · recorded at a village pharmacy, sent from a phone</div>
     <Title t="Normal to the eye. Not to the AI." sub="the AI-ECG: a weak heart pump read from an ordinary ECG" />

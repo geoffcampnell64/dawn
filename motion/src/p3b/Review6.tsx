@@ -45,7 +45,7 @@ export const EndoScan: React.FC = () => {
         {[[c1x, c1y], [c2x, c2y]].map(([x, y], i) => <path key={i} d={`M${x - 9},${y} H${x + 9} M${x},${y - 9} V${y + 9}`} stroke="#E8F070" strokeWidth={2} />)}
         <text x={c2x + 16} y={c2y + 6} fill="#E8F070" fontFamily={F_MACHINE} fontSize={20}>D1 3.6 cm</text></g>
     </svg>
-    <div style={{position: 'absolute', left: X + 60, top: Y + 4, fontFamily: F_MACHINE, fontSize: 16, color: '#9aa', lineHeight: 1.4}}>TV 7.5 MHz<br />depth 16 cm · gain 52</div>
+    <div style={{position: 'absolute', left: X + 40, top: Y + 70, fontFamily: F_MACHINE, fontSize: 16, color: '#9aa', lineHeight: 1.4}}>TV 7.5 MHz<br />depth 16 cm · gain 52</div>
     <Lab x={cyx - 40} y={cyy - 70} t="endometrioma" size={26} c={PAPER} o={lab} />
     <Lab x={cyx - 40} y={cyy - 38} t="endometriosis on an ovary" size={18} mono c={MIST} o={lab} />
     <Lab x={utx - 120} y={uty - 30} t="uterus" size={22} mono c={MIST} o={lab} />
@@ -135,7 +135,7 @@ export const HeartStroke: React.FC = () => {
       <rect x={1010} y={170} width={800} height={600} fill="none" stroke={`${PAPER}40`} strokeWidth={1.5} opacity={cO} />
     </svg>
     <Lab x={110} y={100} t="Heart disease" size={44} o={aO} />
-    <Lab x={sx + 46} y={sy - 18} t="a blocked heart artery" size={22} mono c={EMBER} o={ring} />
+    <div style={{position: 'absolute', left: sx + 44, top: sy - 18, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 21, color: '#F2A27A', opacity: ring, whiteSpace: 'nowrap'}}>a blocked heart artery</div>
     <Lab x={1010} y={100} t="Stroke" size={44} o={cO} />
     <Lab x={1500} y={260} t="brain starved of blood" size={22} mono c={EMBER} o={cO * fade(s, w('L81', 'stroke') + 0.3, w('L81', 'stroke') + 0.6)} />
     <Lab x={110} y={792} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
@@ -170,7 +170,7 @@ export const Meds: React.FC<{at: number}> = ({at}) => {
     <Sequence from={0} durationInFrames={Math.max(1, sf(by))} layout="none"><Clip src="p3b/bp.mp4" from={0} push={0.03} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 62%)', opacity: card}} />
     <Molecule s={s} cx={1480} cy={420} sc={52} o={card} />
-    <div style={{position: 'absolute', left: 1180, top: 610, opacity: card, fontFamily: F_MACHINE, color: PAPER}}>
+    <div style={{position: 'absolute', left: 1180, top: 650, opacity: card, fontFamily: F_MACHINE, color: PAPER}}>
       <div style={{fontSize: 20, color: MIST, marginBottom: 10}}>amlodipine, turning · one of the medicines we already have</div>
       {MEDS.map(([n, c], i) => <div key={n} style={{display: 'flex', gap: 14, alignItems: 'baseline', marginBottom: 6, opacity: fade(s, pills + 0.25 + i * 0.18, pills + 0.5 + i * 0.18)}}>
         <span style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34}}>{n}</span><span style={{fontSize: 18, color: MIST}}>{c}</span></div>)}
@@ -228,7 +228,7 @@ export const Lowest: React.FC = () => {
         <div key={l} style={{width: 112}}><div style={{height: 12, background: c}} /><div style={{marginTop: 4, color: PAPER}}>{l}</div></div>)}</div>
       <div style={{marginTop: 26, color: PAPER, lineHeight: 1.5}}>{low.map(([n, v]) => <div key={n}>{n.replace('Central African Rep.', 'Central African Rep.').replace('S. Sudan', 'South Sudan')} · {v.toFixed(1)}</div>)}</div>
     </div>
-    <div style={{position: 'absolute', right: 64, top: 640, width: 560, textAlign: 'right', opacity: gain}}>
+    <div style={{position: 'absolute', right: 64, top: 770, width: 600, textAlign: 'right', opacity: gain}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 36, color: COOL, whiteSpace: 'nowrap'}}>here, gains several times larger</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: PAPER, marginTop: 8, opacity: why}}>people here still die young of malaria, pneumonia, diarrhoea, TB and HIV, all preventable or treatable today</div>
     </div>
@@ -272,7 +272,7 @@ export const Body: React.FC = () => {
     <Lab x={780} y={250} t="first human trial, 2026" size={36} o={fade(s, 240.6, 241.0) * photo} />
     <Lab x={782} y={300} t="a cell-reset gene therapy for optic-nerve disease" size={20} mono c={MIST} o={fade(s, 240.8, 241.2) * photo} />
     <Lab x={BX + 60} y={BY + 22} t="eye: first" size={22} mono c={COOL} o={eye * (1 - fade(s, 245.6, 246.0))} />
-    <Lab x={BX - 300} y={BY + 760} t={wave > 600 ? 'whole body: cells reset younger' : ''} size={26} c={COOL} o={fade(s, 247.0, 247.5)} />
+    <Lab x={BX + 150} y={BY + 330} t={<>whole body:<br />cells reset younger</>} size={28} c={COOL} o={fade(s, 247.0, 247.5)} />
     {/* the rail: a real timeline, linear years */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: fade(s, 240.3, 240.8)}}>
       <line x1={X0} x2={rx(2026.92)} y1={RY} y2={RY} stroke={PAPER} strokeOpacity={0.6} strokeWidth={2} />

@@ -199,6 +199,7 @@ export const Ageing: React.FC<{at: number}> = ({at}) => {
       {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((y) => <line key={y} x1={rx(y)} x2={rx(y)} y1={ry - (y % 5 === 0 ? 12 : 6)} y2={ry + (y % 5 === 0 ? 12 : 6)} stroke={K.white} strokeOpacity={0.7} />)}
       {[2026, 2030, 2035, 2040, 2045].map((y) => <Tag key={y} x={rx(y)} y={ry + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
       <line x1={rx(2026.92)} x2={rx(2026.92)} y1={ry - 30} y2={ry + 14} stroke={K.white} strokeOpacity={0.45} />
+      <Tag x={rx(2026.92) + 10} y={ry - 34} t="Dec 2026 · today" size={19} mono />
     </g>
     {mk > 0 && <g>
       <path d={`M${rx(2040.9)},${ry} H${lerp(rx(2040.9), rr, mk)}`} stroke={EMBER} strokeWidth={6} strokeDasharray="14 9" />

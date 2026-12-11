@@ -9,7 +9,7 @@ import {geoEqualEarth, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import countries from 'world-atlas/countries-110m.json';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
-import {EMBER, MIST, PAPER, Source, fade, hash, snap, useCanvas, useS} from './kit';
+import {EMBER, MIST, PAPER, fade, hash, snap, useCanvas, useS} from './kit';
 import ww from './data/wastewater_sites.json';
 import {w} from './time';
 
@@ -76,7 +76,7 @@ export const Outbreak: React.FC<{at: number}> = ({at}) => {
     <div style={{position: 'absolute', left: home[0] - 330, top: home[1] - 80, width: 300, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 19, color: EMBER, opacity: fade(s, CASES + 0.05, CASES + 0.3)}}><span style={{background: 'rgba(10,18,28,0.85)', padding: '4px 8px', borderRadius: 6}}>first cases</span></div>
     {/* sequencing band */}
     <div style={{position: 'absolute', left: 110, top: 728, width: W - 220, height: 170, opacity: seqOn, background: 'rgba(10,16,24,0.82)', borderRadius: 8, padding: '6px 10px'}}>
-      <div style={{fontFamily: F_MACHINE, fontSize: 18, color: MIST}}>the city's wastewater, sampled and sequenced every day</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 18, color: MIST}}>the city's wastewater, sampled and sequenced every day · real sites: WastewaterSCAN (US), NICD (South Africa), ESR (New Zealand) · outbreak illustrative</div>
       <div style={{position: 'absolute', left: 0, top: 34, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, letterSpacing: 1}}>
         {reads.map((r, i) => <div key={i}>{r.map((b, k) => <span key={k} style={{color: BCOL[b]}}>{b}</span>)}</div>)}
       </div>
@@ -87,6 +87,5 @@ export const Outbreak: React.FC<{at: number}> = ({at}) => {
       <div style={{position: 'absolute', left: 1380, top: 30, width: 330, fontFamily: F_MACHINE, fontSize: 21, lineHeight: 1.3, color: FLAG, opacity: fade(s, HIT, HIT + 0.25)}}>no match in any database: a new virus</div>
       <div style={{position: 'absolute', left: 1380, top: 100, width: 400, fontFamily: F_MACHINE, fontSize: 21, color: COOL, opacity: fade(s, FLAGT, FLAGT + 0.2)}}>flagged on day 5</div>
     </div>
-    <Source t="Wastewater sites: WastewaterSCAN (US), NICD (South Africa), ESR (New Zealand) · outbreak and readout illustrative" dark under />
   </AbsoluteFill>;
 };

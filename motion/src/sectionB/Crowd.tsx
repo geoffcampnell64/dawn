@@ -307,7 +307,7 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       <g opacity={boardA * fa(c.once, c.hour - 0.2)}><Tag x={962} y={168} t="the same problem" size={28} c={K.mist} mono anchor="middle" /></g>
       <g opacity={fa(c.hour, c.hourEnd + 0.6)}><Tag x={962} y={168} t="one hour" size={28} c={K.white} mono anchor="middle" /></g>
       <g opacity={fa(c.skip, c.mil) * near}><Tag x={TRX - 40} y={TRY + 72} t="decades of training (time-lapse)" size={28} c={K.mist} mono anchor="middle" /></g>
-      <g opacity={fa(c.dec, c.copy - 0.2)}><Tag x={962} y={330} t="a copy: no training" size={28} c={K.mist} mono anchor="middle" /></g>
+      <g opacity={fa(c.dec, c.copy - 0.2)}><Tag x={mindXY(NB)[0]} y={mindXY(NB)[1] + mindXY(NB)[2] + 44} t="a copy: no training" size={28} c={K.mist} mono anchor="middle" /></g>
       <g opacity={fa(c.copy, c.mil + 1.6)}><Tag x={962} y={330} t="each new copy starts with everything learned" size={28} c={LIME} mono anchor="middle" /></g>
       <g opacity={fa(c.mil + 0.8, 99)}><Tag x={BP.x + 78} y={290} t="24 people" size={30} c={EMBER[4]} mono anchor="middle" />
         <Tag x={BM.x + 78} y={290} t="copies working together" size={30} c={K.white} mono anchor="middle" />

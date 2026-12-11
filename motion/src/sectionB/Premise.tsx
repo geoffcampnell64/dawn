@@ -255,13 +255,13 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           {gA > 0.01 && premMark(0.55 * gA, shift)}
           {a27 > 0 && <g opacity={a27 * (1 - gA)}><Tag x={xp(2028) + 12} y={LANE[0] + 22} t="2027 · this film’s premise" size={20} c={K.white} mono /></g>}
           {a28 > 0 && <g opacity={a28 * (1 - gA)}><Tag x={xp(2030) + 12} y={LANE[2] + 22} t={`${a29 > 0.5 ? '2028–29' : '2028'} · this film’s premise`} size={20} c={K.white} mono /></g>}
-          {laterA > 0.01 && <g opacity={laterA}><Tag x={xp(2031) + 12} y={LANE[1] + 22} t="if the dates slip: the same story, later · illustrative" size={20} c={MISTC} mono /></g>}
+          {laterA > 0.01 && <g opacity={laterA}><Tag x={xp(2030) + 12} y={LANE[0] + 22} t="if the dates slip: the same story, later · illustrative" size={20} c={MISTC} mono /></g>}
           <g opacity={logoA}>
             <Tag x={PR} y={LANE[0] - HMAX - 34} t="AI Futures Project team" size={30} anchor="end" />
             <Tag x={PR} y={LANE[0] - HMAX - 8} t={`when AI fully automates software engineering · ${Math.round(Math.min(...AIF_LATE) * 100)}–${Math.round(Math.max(...AIF_LATE) * 100)}% after ${Math.floor(X1_19)}`} size={19} c={STEEL} mono anchor="end" />
           </g>
           <g opacity={aifA}>
-            <KT x={xp(Math.max(...AIF_MED)) + 10} y={LANE[0] + 22} t={`their medians ${Math.floor(Math.min(...AIF_MED))}–${Math.floor(Math.max(...AIF_MED))}`} size={20} c={SRC.aif} mono />
+            <KT x={xp(Math.max(...AIF_MED)) + 10} y={LANE[0] - 46} t={`their medians ${Math.floor(Math.min(...AIF_MED))}–${Math.floor(Math.max(...AIF_MED))}`} size={20} c={SRC.aif} mono />
           </g>
           <g opacity={espA}>
             <Tag x={PR} y={LANE[1] - HMAX - 34} t="1,580 AI researchers, surveyed Dec 2024" size={30} anchor="end" />

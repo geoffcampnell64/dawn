@@ -188,7 +188,7 @@ export const Route: React.FC = () => {
     const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W, H, false); renderer.setClearColor(new THREE.Color('#C9D3DC'));
     const scene = new THREE.Scene(); scene.fog = new THREE.Fog(new THREE.Color('#C9D3DC'), 18, 34);
     const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
-    return {renderer, scene, camera, built: false, cands: [] as THREE.Line[], best: null as THREE.Mesh | null};
+    return {renderer, scene, camera, built: false, cands: [] as THREE.Mesh[], best: null as THREE.Mesh | null};
   }, []);
   // world <-> frame: x in [-8, 8] (west..east), y in [-4.5, 4.5] (south..north), z up
   const hAt = (u: number, v: number) => { if (!dem) return 0; const x = Math.max(0, Math.min(dem.w - 1, u * (dem.w - 1))), y = Math.max(0, Math.min(dem.h - 1, v * (dem.h - 1)));
@@ -212,8 +212,8 @@ export const Route: React.FC = () => {
   }, [rig, handle]);
   useLayoutEffect(() => {
     if (!dem || rig.built) return; rig.built = true;
-    RT.cands.forEach((p) => { const g = new THREE.BufferGeometry().setFromPoints(p.map(([u, v]) => wpt(u, v, 0.02)));
-      const l = new THREE.Line(g, new THREE.LineBasicMaterial({color: new THREE.Color(DAY.cool), transparent: true, opacity: 0})); rig.cands.push(l); rig.scene.add(l); });
+    RT.cands.forEach((p) => { const c = new THREE.CatmullRomCurve3(p.map(([u, v]) => wpt(u, v, 0.02)));
+      const l = new THREE.Mesh(new THREE.TubeGeometry(c, 160, 0.011, 4, false), new THREE.MeshBasicMaterial({color: new THREE.Color('#1D8DBA'), transparent: true, opacity: 0})); rig.cands.push(l); rig.scene.add(l); });
     const curve = new THREE.CatmullRomCurve3(RT.best.map(([u, v]) => wpt(u, v, 0.03)));
     rig.best = new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.028, 6, false), new THREE.MeshBasicMaterial({color: new THREE.Color('#FFFFFF'), transparent: true, opacity: 0}));
     rig.scene.add(rig.best);
@@ -222,7 +222,7 @@ export const Route: React.FC = () => {
   // the camera: straight down (the plane exactly fills the frame), then tilting into an oblique survey view, turning slowly
   const tilt = smooth(u01(s, C.super - 0.3, C.survey + 0.4)), turn = u01(s, C.super, C.end);
   const pitch = lerp(0, 1.0, tilt), yaw = lerp(0, -0.35, turn * tilt), dist = lerp(4.5 / Math.tan(15 * Math.PI / 180), 12.5, tilt);
-  const tgt = new THREE.Vector3(lerp(0, 0.4, tilt), lerp(0, 0.3, tilt), 0);
+  const tgt = new THREE.Vector3(lerp(0, -0.9, tilt), lerp(0, 0.5, tilt), 0);
   rig.camera.position.set(tgt.x + dist * Math.sin(pitch) * Math.sin(yaw), tgt.y - dist * Math.sin(pitch) * Math.cos(yaw), dist * Math.cos(pitch));
   rig.camera.up.set(0, 1, 0); if (pitch > 0.001) rig.camera.up.set(0, 0, 1); rig.camera.lookAt(tgt); rig.camera.updateMatrixWorld(); rig.camera.updateProjectionMatrix();
   const scr = (v3: THREE.Vector3): [number, number] => { const p = v3.clone().project(rig.camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
@@ -231,7 +231,7 @@ export const Route: React.FC = () => {
   useLayoutEffect(() => {
     if (!dem) return;
     rig.cands.forEach((l, i) => { const on = searchU > i / 60 * 0.85, flick = 0.35 + 0.45 * hash(i, Math.floor(s * 6));
-      (l.material as THREE.LineBasicMaterial).opacity = on ? flick * (1 - 0.7 * chosen) : 0; });
+      (l.material as THREE.MeshBasicMaterial).opacity = on ? flick * (1 - 0.6 * chosen) : 0; });
     if (rig.best) (rig.best.material as THREE.MeshBasicMaterial).opacity = chosen;
     rig.renderer.render(rig.scene, rig.camera);
   }, [f, dem]); // eslint-disable-line
@@ -261,30 +261,31 @@ export const Route: React.FC = () => {
       </g>
       {/* 17 year-pages of approval, folding into days */}
       <g opacity={tl}>
+        <rect x={540} y={222} width={17 * 46 + 24} height={96} rx={4} fill={DAY.paper} opacity={0.92} />
         {Array.from({length: 17}, (_, i) => { const x0 = 560 + i * 46, xf = 560 + 23 * 8, x = lerp(x0, xf, fold), o = i < 3 ? 1 : 1 - fold;
-          return <g key={i} opacity={o}><rect x={x} y={930 - 140 * 0 - 120} width={40} height={50} rx={3} fill={i < 3 && fold > 0.5 ? DAY.cool : DAY.paper} stroke={DAY.ink2} strokeWidth={1.2} />
-            <Tag x={x + 20} y={845} t={fold > 0.5 ? (i < 3 ? `d${i + 1}` : '') : String(2006 + i)} size={13} c={DAY.ink2} anchor="middle" mono /></g>; })}
-        <rect x={548} y={790} width={17 * 46 + 12} height={96} fill="none" />
-        <Tag x={560} y={786} t={fold > 0.5 ? 'the review: days · simulation' : 'SunZia: proposed 2006, built from 2023 · 17 years'} size={22} c={DAY.ink} />
+          return <g key={i} opacity={o}><rect x={x} y={262} width={40} height={50} rx={3} fill={i < 3 && fold > 0.5 ? DAY.cool : DAY.paper} stroke={DAY.ink2} strokeWidth={1.2} />
+            <Tag x={x + 20} y={293} t={fold > 0.5 ? (i < 3 ? `d${i + 1}` : '') : String(2006 + i)} size={13} c={DAY.ink2} anchor="middle" mono /></g>; })}
+        <Tag x={560} y={250} t={fold > 0.5 ? 'the review: days · simulation' : 'SunZia: proposed 2006, built from 2023 · 17 years'} size={22} c={DAY.ink} />
       </g>
       {/* the environmental impact statement, writing itself */}
-      {rev > 0 && <g opacity={fade(s, C.prepare - 0.2, C.prepare + 0.3)} transform="translate(1440,250)">
-        <rect x={0} y={0} width={380} height={480} fill="#FFFFFF" stroke={DAY.ink2} strokeWidth={1.2} />
+      {rev > 0 && <g opacity={fade(s, C.prepare - 0.2, C.prepare + 0.3)} transform="translate(1440,420)">
+        <rect x={0} y={0} width={380} height={440} fill="#FFFFFF" stroke={DAY.ink2} strokeWidth={1.2} />
         <Tag x={24} y={40} t="ENVIRONMENTAL IMPACT STATEMENT" size={14} c={DAY.ink} mono />
         <Tag x={24} y={62} t="Transmission line, Section 4.2" size={13} c={DAY.mute} mono />
-        {Array.from({length: 24}, (_, i) => { const w = 300 * (0.55 + 0.45 * hash(i, pages >> 4)), on = (rev * 60 + i) % 24 > i ? 1 : 0;
+        {Array.from({length: 21}, (_, i) => { const w = 300 * (0.55 + 0.45 * hash(i, pages >> 4)), on = i < (rev * 420) % 22 ? 1 : 0;
           return <rect key={i} x={24} y={84 + i * 16} width={w * on} height={6} fill={DAY.ink2} opacity={0.5} />; })}
-        <Tag x={24} y={470} t={`page ${pages.toLocaleString('en-US')}`} size={18} c={DAY.ink} mono />
+        <Tag x={24} y={426} t={`page ${pages.toLocaleString('en-US')}`} size={18} c={DAY.ink} mono />
       </g>}
       {/* 3D labels */}
       <g opacity={tilt}>
         <circle cx={ax} cy={ay} r={7} fill="#FFFFFF" stroke={DAY.ink} strokeWidth={2} /><circle cx={bx} cy={by} r={7} fill="#FFFFFF" stroke={DAY.ink} strokeWidth={2} />
-        <Tag x={ax + 14} y={ay - 12} t="central New Mexico" size={22} c={DAY.ink} /><Tag x={bx - 14} y={by - 12} t="Pinal County, Arizona" size={22} c={DAY.ink} anchor="end" />
-        <rect x={110} y={250} width={300} height={100} fill={DAY.paper} opacity={0.9} />
-        <Tag x={130} y={312} t={`day ${day}`} size={52} c={DAY.ink} mono />
-        <Tag x={130} y={340} t={chosen > 0.5 ? '60 routes weighed · one chosen' : `${Math.round(60 * searchU)} routes over real terrain`} size={18} c={DAY.mute} mono />
+        <Tag x={ax - 14} y={ay - 14} t="central New Mexico" size={22} c={DAY.ink} anchor="end" /><Tag x={bx + 4} y={by + 34} t="Pinal County, Arizona" size={22} c={DAY.ink} />
+        <rect x={110} y={330} width={300} height={100} fill={DAY.paper} opacity={0.9} />
+        <Tag x={130} y={392} t={`day ${day}`} size={52} c={DAY.ink} mono />
+        <Tag x={130} y={420} t={chosen > 0.5 ? '60 routes weighed · one chosen' : `${Math.round(60 * searchU)} routes over real terrain`} size={18} c={DAY.mute} mono />
       </g>
     </Svg>
+    <AbsoluteFill style={{background: `linear-gradient(180deg, ${DAY.paper} 0px, ${DAY.paper} 222px, rgba(239,234,224,0) 236px)`}} />
     <DayTitle t="A new power line" sub={tilt > 0.5 ? 'SunZia country, New Mexico to Arizona · 3D, heights ×7' : 'SunZia, New Mexico to Arizona · terrain from SRTM'} />
     <SimTag at={C.super} light />
     <Svg><Tag x={110} y={SRC_Y} t="Terrain: SRTM (AWS Terrain Tiles) · SunZia: proposed 2006 (BLM), construction 2023 · candidate routes: least-cost paths over the real slopes · AI survey: simulation" size={17} c={DAY.mute} mono /></Svg>
@@ -346,12 +347,14 @@ export const Supergrid: React.FC = () => {
     {simU > 0 && SIMS.map(([a, b], i) => { const ph = (s * 0.5 + i * 0.29) % 1, [px, py] = proj(geoInterpolate(a, b)(ph))!;
       return <g key={i}><path d={dstrG(line(a, b, simU))} fill="none" stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" strokeLinecap="round" />
         {simU > 0.98 && <circle cx={px} cy={py} r={4.5} fill={DAY.cool} />}</g>; })}
-    <g opacity={fade(s, C.start + 0.3, C.start + 0.8)}><rect x={W - 600} y={190} width={500} height={92} fill={DAY.paper} opacity={0.9} />
-      <line x1={W - 580} x2={W - 530} y1={224} y2={224} stroke={DAY.ink} strokeWidth={3.2} /><Tag x={W - 515} y={231} t="DC links in service today" size={22} c={DAY.ink} mono />
-      <g opacity={fade(s, C.join, C.join + 0.5)}><line x1={W - 580} x2={W - 530} y1={260} y2={260} stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" />
-        <Tag x={W - 515} y={267} t="continental supergrids · simulation" size={22} c={DAY.coolD} mono /></g></g>
-    <Tag x={110} y={SRC_Y} t="Map: Natural Earth · in service: European interconnectors, China's and India's ultra-high-voltage DC lines · endpoints approximate · dashed: illustrative" size={18} c={DAY.mute} mono />
+    <g opacity={fade(s, C.start + 0.3, C.start + 0.8)}><rect x={W - 600} y={250} width={500} height={92} fill={DAY.paper} opacity={0.9} />
+      <line x1={W - 580} x2={W - 530} y1={284} y2={284} stroke={DAY.ink} strokeWidth={3.2} /><Tag x={W - 515} y={291} t="DC links in service today" size={22} c={DAY.ink} mono />
+      <g opacity={fade(s, C.join, C.join + 0.5)}><line x1={W - 580} x2={W - 530} y1={320} y2={320} stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" />
+        <Tag x={W - 515} y={327} t="continental supergrids · simulation" size={22} c={DAY.coolD} mono /></g></g>
   </Svg>
+    <AbsoluteFill style={{background: `linear-gradient(180deg, ${DAY.paper} 0px, ${DAY.paper} 215px, rgba(239,234,224,0) 250px)`}} />
     <DayTitle t="Continental supergrids" sub="Europe and Asia" />
+    <Svg><Tag x={110} y={SRC_Y} t="Map: Natural Earth · in service: European interconnectors, China's and India's ultra-high-voltage DC lines · endpoints approximate · dashed: illustrative routes" size={17} c={DAY.mute} mono /></Svg>
+    <SimTag at={C.join} light />
   </AbsoluteFill>;
 };
