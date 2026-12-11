@@ -95,7 +95,7 @@ export const Clusters: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01) * (1 - net)} />
-    {ims && <Head t="A treaty that rests on evidence" sub={`the nuclear-test-ban monitoring network: stations in the US and China among them · ${IMS.length} stations`} o={a(cAnd + 0.3)} />}
+    {ims && <Head t="A treaty that rests on evidence" sub={`the nuclear-test-ban monitoring network: stations in the US and China among them · ${IMS.length} facilities`} o={a(cAnd + 0.3)} />}
     {ims && usS.length > 0 && <Lab x={usx} y={usy} t={HOSTS_GIVEN ? `United States · ${usS.length}` : 'United States'} size={20} mono c={WHITE} o={a(cEvid)} center />}
     {ims && cnS.length > 0 && <Lab x={cnx} y={cny} t={HOSTS_GIVEN ? `China · ${cnS.length}` : 'China'} size={20} mono c={WHITE} o={a(cEvid)} center />}
     <Lab x={cn.x + 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={MIST} o={a(AT + 1.2) * (1 - net)} />
@@ -103,7 +103,7 @@ export const Clusters: React.FC = () => {
     <Lab x={hx + 44} y={hy - 22} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={MIST} o={a(cCompany) * (1 - net)} />
     <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: ims ? 0 : tally}}>
       {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting<br /><span style={{color: MIST, fontSize: 20}}>a treaty can rest on evidence</span></div>
-    <Caption t={net > 0.5 ? 'CTBT International Monitoring System: station coordinates from the CTBTO (Annex 1 to the Protocol). AI clusters dimmed: Epoch AI (CC BY 4.0).'
+    <Caption t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'
       : 'Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; dashed rings = sites not in the data, counted per country. Hidden run: illustrative.'} o={a(AT, 0.3)} />
   </AbsoluteFill>;
 };

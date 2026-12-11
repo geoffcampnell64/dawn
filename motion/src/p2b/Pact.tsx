@@ -55,7 +55,7 @@ export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
     if (stage === 'intro') return {set: cue('L49', 'set'), pact: cue('L49', 'Pact'), intl: cue('L49', 'international'), keeps: cue('L49', 'keeps'), dom: cue('L49', 'domestic'), shares: cue('L49', 'shares')};
     if (stage === 'domestic') return {dom: cue('L57', 'domestic'), feel: cue('L57', 'feel')};
     return {ver: cue('L61', 'verification'), test: cue('L61', 'testing'), treaty: cue('L61', 'treaty'), china: cue('L61', 'China'), signs: cue('L61', 'signs'), fair: cue('L61', 'fair'), supp: cue('L61', 'supposition')};
-  }, [stage]) as Record<string, number>;
+  }, [stage]) as unknown as Record<string, number>;
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const intro = stage === 'intro';
   // the book: gather -> closed -> open

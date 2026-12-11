@@ -120,7 +120,7 @@ export const Template: React.FC = () => {
     <div style={{position: 'absolute', left: 1290, top: 650, opacity: a(c.pause + 0.3), fontFamily: F_MACHINE, fontSize: 22, color: MIST, whiteSpace: 'nowrap'}}>the NSA asked two labs<br />to pause (New York Times)</div>
     <Lab2 x={WALL_X + 24} y={560} t="defences upgraded" o={a(c.up - 0.1)} />
     <div style={{position: 'absolute', left: WALL_X + 24, top: 570, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
-    <Lab2 x={1130} y={150} t="the rest of AI development carries on" o={a(c.rest)} />
+    <Lab2 x={1190} y={120} t="the rest of AI development carries on" o={a(c.rest)} />
     <Caption t="Illustrative: capabilities as branches · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" o={a(0.3)} />
   </AbsoluteFill>;
 };
