@@ -1,7 +1,7 @@
 // Clocks and the closed-form camera of the voxel cube world (A03-cubezone and B8-cubes). Pure functions of time.
 import * as THREE from 'three';
 import {FPS, H, W} from '../lib/theme';
-import L5W from '../../../vo/P1/L05.words.json';    // 11 Dec re-take: counts hours, no cubes spoken
+import L5W from '../../../vo/P1/L05.words.json';    // 11 Dec batch 4 re-take: hours, the cube named once ("picture each trillion of them as a cube")
 import P1W from '../../../vo/P1/words.json';
 import {CN} from './cubeNumbers';
 import {cueIn, Word} from '../sectionB/spoken';
@@ -9,7 +9,7 @@ import {AZ0, AZ_RATE, EL_A, lnDist, MX0, PM, Pose, RateSched, rateAt, smooth, li
 
 // ================= A (comp clock t: frame 0 = the cut from the welder, on "hours," of L5) =================
 export const L5_AT = -0.91;                    // L5 starts 0.91 s before the cut, just before "hours." ("Count that work in" plays over the welder)
-export const L5_SPLIT = 512 / FPS;              // the silence between "eight trillion hours." (ends 20.96) and "The" (21.60), 11 Dec take
+export const L5_SPLIT = 573 / FPS;              // the silence (23.60-24.13 s) between "eight trillion hours." and "The", batch 4 take
 export const HOLD_SUM = 29 / FPS, HOLD_SPLIT = 34 / FPS;
 const words = L5W as unknown as [string, number, number][];
 const atL5 = (t: number) => L5_AT + t + (t > L5_SPLIT ? HOLD_SUM : 0);
@@ -19,12 +19,14 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const w5 = (w: string, n = 1, end = false) => { let k = 0; for (const [t, a, b] of words) if (norm(t) === w && ++k === n) return atL5(end ? b : a); throw new Error('no word ' + w); };
 const P1 = P1W as unknown as Record<string, [string, number, number][]>;
 const w7 = (w: string) => { for (const [t, a] of P1.L7) if (norm(t) === w) return L7_AT + a; throw new Error('no L7 word ' + w); };
-// 11 Dec take: "Count that work in hours. A rough estimate puts the world's working year in eighteen hundred at a little over a
+// Batch 4 take (vo/L05v4.mp3): "Count that work in hours, and picture each trillion of them as a cube. A rough estimate ...":
+// cube = the 1 -> 1,000 voxel count completes on the spoken "cube"; cube2 = the SECOND "trillion" (1800's).
+// Earlier 11 Dec take: "Count that work in hours. A rough estimate puts the world's working year in eighteen hundred at a little over a
 // trillion hours. By nineteen hundred, the estimate is about two trillion. Today ..." Keys keep their old names (they name beats):
 // cube = the 1 -> 1,000 voxel count lands ("puts"); rough = the date 1800 arrives ("eighteen"); one/cube2 = 1800's
 // "a little over a trillion" (the unit cube); the rest as before.
 export const KEYS = {
-  cube: w5('puts'), rough: w5('eighteen'), eighteen: w5('eighteen'), one: w5('little'), cube2: w5('trillion'), cube2End: w5('trillion', 1, true),
+  cube: w5('cube'), rough: w5('eighteen'), eighteen: w5('eighteen'), one: w5('little'), cube2: w5('trillion', 2), cube2End: w5('trillion', 2, true),
   by: w5('by'), nineteen: w5('nineteen'), two: w5('two'), today: w5('today'), billion: w5('billion'), forty: w5('forty'), year: w5('year', 2),
   eight: w5('eight'), more: w5('more'), quarter: w5('quarter'), thinking: w5('thinking'), teachers: w5('teachers'), physical: w5('physical'),
   homes: w5('homes', 1, true), machines: w7('machines'), thinking7: w7('thinking'), quickly: w7('quickly'),
@@ -34,13 +36,13 @@ const K = KEYS;
 // A camera: a zoom whose rate changes only by smooth blends (ln d integrated in closed form), a constant slow orbit,
 // and the humans' front-left corner held on screen (it drifts once, smoothly, from the centre to the lower left).
 export const SCHED_A: RateSched = {t0: 0, lnd0: Math.log(0.5), r0: 0.25, steps: [
-  [0.1, 1.0, 0.55],           // the count 1 -> 1,000 voxels: about x10 in width by "cube"
-  [2.6, 1.6, -0.765],        // settle to a slow drift over the history
+  [K.cube - 2.07, 1.0, 0.55],  // the count 1 -> 1,000 voxels: about x10 in width by "cube" (same pull as before, keyed to the word)
+  [K.cube + 0.43, 1.6, -0.765], // settle to a slow drift over the history
   [K.today - 0.8, 1.4, 0.06], // today: the row runs out to 7.7 cubes
   [K.eight - 1.8, 2.4, -0.085], // the hold: almost still, never stopped
 ]};
 export const poseA = (t: number): Pose => {
-  const u = smooth(lin(t, 3.9, 9.5));
+  const u = smooth(lin(t, K.rough + 0.33, K.rough + 5.93));                    // the corner drift starts as 1800 arrives
   return {az: AZ0 + AZ_RATE * t, el: EL_A, d: Math.exp(lnDist(SCHED_A, t)), P: new THREE.Vector3(0, 0, ZF),
     sx: W * (0.38 + (0.12 - 0.38) * u), sy: H * (0.68 + (0.745 - 0.68) * u)};   // Review 6: 0.79 -> 0.745, clear of the lifted rule (G9)
 };

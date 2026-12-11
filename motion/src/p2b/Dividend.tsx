@@ -1,7 +1,7 @@
 // P2-041+042 · L59 "The package that holds up best … at the worst possible moment." (span 182.7 -> 207.1). One build.
 // Top: the fund (steel = money) appears on "dividend fund" and pays every citizen (ember) "from the start"; the levies on
 // computing and on AI model use (ink) flow into it on their words. Bottom: the stair. As work changes, the agency's measure
-// (dashed) rises; each time it crosses a threshold the payment steps up by itself, from wage supports to a full dividend,
+// (thin solid) rises; each time it crosses a threshold the payment steps up by itself, from wage supports to a full dividend,
 // and the citizens above are lit a little more. Labelled "Proposal, illustrative".
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -12,7 +12,16 @@ const AT = 216.215 + D49 + D55;
 const FUND = {x: 840, y: 285, w: 200, h: 170};
 const SRC = [{x: 140, y: 250, w: 300, h: 90}, {x: 140, y: 410, w: 300, h: 90}];
 const CIT = {x: 1300, y: 245, w: 500, h: 260};
-const CH = {l: 300, r: 1640, t: 650, b: 940};
+const CH = {l: 300, r: 1640, t: 620, b: 860};   // batch 4: base lifted out of the subtitle band (was 940)
+// batch 4 (11 Dec): what flows reads as money: gold coins and banknotes go into the fund from the levies and out of it to
+// every citizen; the levy sources carry their resource (a chip for computing, a model glyph for model use)
+const GOLD = '#E8C27A', GOLD_D = '#7A5A1E', NOTE = '#9FD3B0', NOTE_D = '#2F5B41';
+const coin = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) => {
+  ctx.globalAlpha = a; ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = GOLD_D; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(x, y, r * 0.62, 0, 6.283); ctx.stroke(); };
+const note = (ctx: CanvasRenderingContext2D, x: number, y: number, a: number, tilt: number) => {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.globalAlpha = a; ctx.fillStyle = NOTE; ctx.fillRect(-12, -7, 24, 14);
+  ctx.strokeStyle = NOTE_D; ctx.lineWidth = 1.2; ctx.strokeRect(-9.5, -4.5, 19, 9); ctx.beginPath(); ctx.arc(0, 0, 3, 0, 6.283); ctx.stroke(); ctx.restore(); };
 
 export const Dividend: React.FC = () => {
   const t = useT(AT);
@@ -37,9 +46,10 @@ export const Dividend: React.FC = () => {
       const ns = nodes[k]; ctx.lineWidth = 0.8;
       for (let i = 0; i < ns.length; i++) { const j = (i * 7 + 3) % ns.length; if (hash(i, ep) > 0.55 || Math.hypot(ns[i].x - ns[j].x, ns[i].y - ns[j].y) > 90) continue; ctx.strokeStyle = INKS[ns[i].c]; ctx.beginPath(); ctx.moveTo(ns[i].x, ns[i].y); ctx.lineTo(ns[j].x, ns[j].y); ctx.stroke(); }
       for (const p of ns) { ctx.fillStyle = INKS[p.c]; ctx.fillRect(p.x + Math.sin(t + p.ph) * 2 - 1.5, p.y - 1.5, 3, 3); }
-      // levy packets into the fund
-      for (let q = 0; q < 6; q++) { const ph = (t * 0.6 + hash(q, k)) % 1, x0 = b.x + b.w + 10, y0 = b.y + b.h / 2, x1 = FUND.x - 6, y1 = FUND.y + FUND.h / 2;
-        ctx.fillStyle = INKS[1 + ((q + k) % 6)]; ctx.fillRect(x0 + (x1 - x0) * ph - 4, y0 + (y1 - y0) * ph - 4, 8, 8); }
+      // the levy: money (coins and notes) paid out of the computing / model use into the fund
+      for (let q = 0; q < 7; q++) { const ph = (t * 0.55 + hash(q, k)) % 1, x0 = b.x + b.w + 14, y0 = b.y + b.h / 2, x1 = FUND.x - 14, y1 = FUND.y + FUND.h / 2;
+        const x = x0 + (x1 - x0) * ph, y = y0 + (y1 - y0) * ph + 10 * Math.sin(ph * 3.14) * (k ? 1 : -1), a = levOn[k] * Math.min(1, Math.sin(ph * Math.PI) * 3);
+        if (q % 3 === 2) note(ctx, x, y, a, 0.25 * Math.sin(t * 2 + q)); else coin(ctx, x, y, 7, a); }
       ctx.globalAlpha = 1;
     });
     // the fund
@@ -53,19 +63,20 @@ export const Dividend: React.FC = () => {
       ctx.globalAlpha = lit ? 0.45 + 0.55 * step : 0.4; ctx.fillStyle = lit ? EMB.hot : EMB.dim; const s = 7 + 5 * (lit ? step : 0); ctx.fillRect(x - s / 2, y - s / 2, s, s);
     }
     // payments out of the fund
-    if (payOn > 0) for (let q = 0; q < 10; q++) { const ph = (t * 0.5 + hash(q, 9)) % 1, x0 = FUND.x + FUND.w + 8, y0 = FUND.y + FUND.h / 2, x1 = CIT.x - 20, y1 = CIT.y + 20 + hash(q, 4) * (CIT.h - 40);
-      ctx.globalAlpha = payOn * Math.sin(ph * 3.14); ctx.fillStyle = STEEL; ctx.fillRect(x0 + (x1 - x0) * ph - 4, y0 + (y1 - y0) * ph - 4, 8, 8); }
+    if (payOn > 0) for (let q = 0; q < 10; q++) { const ph = (t * 0.5 + hash(q, 9)) % 1, x0 = FUND.x + FUND.w + 14, y0 = FUND.y + FUND.h / 2, x1 = CIT.x - 24, y1 = CIT.y + 20 + hash(q, 4) * (CIT.h - 40);
+      const x = x0 + (x1 - x0) * ph, y = y0 + (y1 - y0) * ph, a = payOn * Math.min(1, Math.sin(ph * 3.14) * 2), sz = 6 + 2.5 * step;
+      if (q % 2) note(ctx, x, y, a, -0.2 + 0.15 * Math.sin(t * 2 + q)); else coin(ctx, x, y, sz, a); }
     ctx.globalAlpha = 1;
     // the stair
     if (chartOn > 0) {
       ctx.globalAlpha = chartOn; ctx.strokeStyle = MIST; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(CH.l, CH.t - 20); ctx.lineTo(CH.l, CH.b); ctx.lineTo(CH.r + 40, CH.b); ctx.stroke();
       const yOf = (l: number) => CH.b - (CH.b - CH.t) * (l / 5);
       // thresholds the agency watches
-      ctx.setLineDash([2, 6]); ctx.strokeStyle = MIST; ctx.globalAlpha = chartOn * 0.6;
-      TH.forEach((h) => { const y = CH.b - (CH.b - CH.t) * h; ctx.beginPath(); ctx.moveTo(CH.l, y); ctx.lineTo(CH.r, y); ctx.stroke(); }); ctx.setLineDash([]);
-      // the measure (dashed steel), drawn up to now
-      ctx.globalAlpha = chartOn; ctx.strokeStyle = STEEL; ctx.lineWidth = 2; ctx.setLineDash([10, 7]); ctx.beginPath();
-      for (let x = c.work - 0.6; x <= t; x += 0.1) { const X = tx(x), Y = CH.b - (CH.b - CH.t) * m(x); if (x === c.work - 0.6) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); } ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = MIST; ctx.globalAlpha = chartOn * 0.28;      // batch 4: faint solid hairlines (no dotted lines)
+      TH.forEach((h) => { const y = CH.b - (CH.b - CH.t) * h; ctx.beginPath(); ctx.moveTo(CH.l, y); ctx.lineTo(CH.r, y); ctx.stroke(); });
+      // the measure (thin solid steel), drawn up to now
+      ctx.globalAlpha = chartOn * 0.85; ctx.strokeStyle = STEEL; ctx.lineWidth = 1.5; ctx.beginPath();   // thin solid: illustrative, not simulation (dashes are reserved for it)
+      for (let x = c.work - 0.6; x <= t; x += 0.1) { const X = tx(x), Y = CH.b - (CH.b - CH.t) * m(x); if (x === c.work - 0.6) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); } ctx.stroke();
       // the payment: solid steps (white)
       ctx.strokeStyle = WHITE; ctx.lineWidth = 3; ctx.beginPath(); let prev = 1; ctx.moveTo(CH.l, yOf(1));
       for (let x = c.work - 0.6; x <= t; x += 0.05) { const l = level(x); if (l !== prev) { const X = tx(x), k = snap(u01(t, x, x + 0.25)); ctx.lineTo(X, yOf(prev)); ctx.lineTo(X, yOf(prev) + (yOf(l) - yOf(prev)) * k); prev = l; if (k < 1) break; } }
@@ -84,7 +95,7 @@ export const Dividend: React.FC = () => {
     <Lab x={SRC[0].x} y={SRC[0].y - 40} t="levy on computing" size={26} o={levOn[0]} />
     <Lab x={SRC[1].x} y={SRC[1].y - 40} t="levy on AI model use" size={26} o={levOn[1]} />
     <Lab x={CH.l - 20} y={CH.b - (CH.b - CH.t) / 5 - 20} t="payment per person" size={20} mono c={MIST} right o={chartOn} />
-    <Lab x={CH.r + 40} y={CH.b + 10} t="as work changes →" size={20} mono c={MIST} right o={chartOn} />
+    <Lab x={CH.r + 40} y={CH.b - 34} t="as work changes →" size={20} mono c={MIST} right o={chartOn} />
     <Lab x={tx(c.wage) + 20} y={CH.b - (CH.b - CH.t) * 0.4 - 4} t="stronger wage supports" size={26} o={a(c.wage)} />
     <Lab x={CH.r - 10} y={CH.t - 66} t="full dividend" size={30} right o={a(c.full)} />
     <Lab x={CH.l + 20} y={CH.t - 66} t="measured by an independent statistical agency: each crossing triggers a step" size={22} mono c={WHITE} o={agency} />

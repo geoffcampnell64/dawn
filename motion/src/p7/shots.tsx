@@ -29,13 +29,18 @@ export const PRE_BURST = cue('L147', 'humanity') - 0.17; // P7-027 the chamber, 
 export const COIN_AT = cue('L147', 'coin') - 0.11;      // the coin arrives on "the coin is still in the air"
 export const BURST_AT = COIN_AT - BURST_REV_FRAMES / FPS;
 // batch 4 cues
+const LEV_AT = cue('L137', 'and') - 0.24;                                          // "and that leverage shrinks"
 const CONTROL_AT = cue('L135', 'government') - 0.3;                               // the control room from "a government that seized"
-const LENS_AT = cueAny('L143', ['Further'], 150.7) - 0.12;
-const RINGEXO_AT = cueAfter('L143', ['spacecraft'], LENS_AT, 161.5) - 0.42;
-const PROBES_AT = cueAfter('L143', ['In', 'By'], RINGEXO_AT + 3, 168.62) - 0.15;
+// L139-L147 shifted with the 11 Dec (3) L137 and L143 re-takes: every cut from here on hangs on its line's words (same leads as v07)
+const COMMON_AT = lineStart('L141') - 0.35, SCHOOL_AT = cue('L141', 'Every') - 0.13, LANG_AT = cue('L141', 'More') - 0.35;
+const WHALE_AT = lineStart('L143') - 0.19, MOON_AT = cue('L143', 'On') - 0.16, LCRT_AT = cue('L143', 'shielded') - 0.06;
+const DEXTRE_AT = cue('L143', 'Robots') - 0.16, WASP_AT = cue('L143', 'air') - 0.19, DAWN_AT = lineStart('L147') - 0.165;
+const LENS_AT = cueAny('L143', ['Further'], WASP_AT + 4.5) - 0.12;
+const RINGEXO_AT = cueAfter('L143', ['spacecraft'], LENS_AT, LENS_AT + 11) - 0.42;
+const PROBES_AT = cueAfter('L143', ['In', 'By'], RINGEXO_AT + 3, RINGEXO_AT + 8) - 0.15;
 const GAP_AT = lineStart('L145') - 0.2;
-const CO2_AT = cueAny('L145', ['carbon'], 185.35) - 0.31;
-const EXO_AT = cueAny('L145', ['telescope'], 188.95) - 0.05;                       // +0.3 s to the CO2 drawdown (from the exoplanet still)
+const CO2_AT = cueAny('L145', ['carbon'], GAP_AT + 7.4) - 0.31;
+const EXO_AT = cueAny('L145', ['telescope'], CO2_AT + 3.9) - 0.05;                      // +0.3 s to the CO2 drawdown (from the exoplanet still)
 // L137: the call to action, sorted by where the take says each step
 const L137_ROWS: Shot[] = (() => {
   const rows = [{id: 'P7-008i inform', a: ACT.inform, El: Inform}, {id: 'P7-008 letter', a: ACT.letter, El: Letter}, {id: 'P7-009v ballot', a: ACT.ballot, El: Ballot},
@@ -56,25 +61,25 @@ export const SHOTS: Shot[] = [
   {id: 'P7-006 owners', a: 27.64, b: 35.36, C: at(27.64, Zones)},
   {id: 'P7-006a record', a: 35.36, b: CONTROL_AT, C: at(35.36, RecordMap)},
   {id: 'P7-006b control room', a: CONTROL_AT, b: 45.35, C: at(CONTROL_AT, Control)},
-  {id: 'P7-007 market', a: 45.35, b: 51.65, C: at(45.35, Market)},
-  {id: 'P7-007a leverage', a: 51.65, b: L137_ROWS[0].a, C: at(51.65, Leverage)},
+  {id: 'P7-007 market', a: 45.35, b: LEV_AT, C: at(45.35, Market)},
+  {id: 'P7-007a leverage', a: LEV_AT, b: L137_ROWS[0].a, C: at(LEV_AT, Leverage)},
   ...L137_ROWS,
-  {id: 'P7-010 lab', a: ACT.end, b: 85.45, C: at(ACT.end, Lab139)},
-  {id: 'P7-011 common ground', a: 85.45, b: 104.95, C: at(85.45, Common)},
-  {id: 'P7-012 school', a: 104.95, b: 113.05, C: at(104.95, School)},
-  {id: 'P7-013/014 languages', a: 113.05, b: 125.15, C: at(113.05, Languages)},
-  {id: 'P7-015 whale', a: 125.15, b: 134.78, C: at(125.15, Whale)},
-  {id: 'P7-016a far side', a: 134.78, b: 136.56, C: at(134.78, EpicMoon)},          // "On the far side of the Moon,"
-  {id: 'P7-016b/c LCRT', a: 136.56, b: 142.86, C: at(136.56, Lcrt)},                // one take at its own speed (concept)
-  {id: 'P7-017a Dextre', a: 142.86, b: 146.15, C: at(142.86, Dextre)},
-  {id: 'P7-017b WASP-39b', a: 146.15, b: LENS_AT, C: at(146.15, Wasp)},
+  {id: 'P7-010 lab', a: ACT.end, b: COMMON_AT, C: at(ACT.end, Lab139)},
+  {id: 'P7-011 common ground', a: COMMON_AT, b: SCHOOL_AT, C: at(COMMON_AT, Common)},
+  {id: 'P7-012 school', a: SCHOOL_AT, b: LANG_AT, C: at(SCHOOL_AT, School)},
+  {id: 'P7-013/014 languages', a: LANG_AT, b: WHALE_AT, C: at(LANG_AT, Languages)},
+  {id: 'P7-015 whale', a: WHALE_AT, b: MOON_AT, C: at(WHALE_AT, Whale)},
+  {id: 'P7-016a far side', a: MOON_AT, b: LCRT_AT, C: at(MOON_AT, EpicMoon)},          // "On the far side of the Moon,"
+  {id: 'P7-016b/c LCRT', a: LCRT_AT, b: DEXTRE_AT, C: at(LCRT_AT, Lcrt)},                // one take at its own speed (concept)
+  {id: 'P7-017a Dextre', a: DEXTRE_AT, b: WASP_AT, C: at(DEXTRE_AT, Dextre)},
+  {id: 'P7-017b WASP-39b', a: WASP_AT, b: LENS_AT, C: at(WASP_AT, Wasp)},
   {id: 'P7-018 the Sun as a lens', a: LENS_AT, b: RINGEXO_AT, C: at(LENS_AT, SolarLens)},
   {id: 'P7-019b ring to exoplanet', a: RINGEXO_AT, b: PROBES_AT, C: at(RINGEXO_AT, RingExo)},
   {id: 'P7-020 probes', a: PROBES_AT, b: GAP_AT, C: () => <Probes at={PROBES_AT} end={GAP_AT} />},
   {id: 'P7-021 the gap closes', a: GAP_AT, b: CO2_AT, C: at(GAP_AT, GapCloses)},
   {id: 'P7-022 CO2', a: CO2_AT, b: EXO_AT, C: at(CO2_AT, Co2)},
-  {id: 'P7-023 another world', a: EXO_AT, b: 195.12, C: at(EXO_AT, ExoLimb)},
-  {id: 'P7-024 dawn', a: 195.12, b: NEWBORN_AT, C: at(195.12, Dawn)},
+  {id: 'P7-023 another world', a: EXO_AT, b: DAWN_AT, C: at(EXO_AT, ExoLimb)},
+  {id: 'P7-024 dawn', a: DAWN_AT, b: NEWBORN_AT, C: at(DAWN_AT, Dawn)},
   {id: 'P7-025 newborn', a: NEWBORN_AT, b: MEAL_AT, C: at(NEWBORN_AT, Baby)},
   {id: 'P7-026 shared meal', a: MEAL_AT, b: PRE_BURST, C: at(MEAL_AT, Meal)},
   {id: 'P7-027 the chamber votes', a: PRE_BURST, b: BURST_AT, C: at(PRE_BURST, PreBurst)},

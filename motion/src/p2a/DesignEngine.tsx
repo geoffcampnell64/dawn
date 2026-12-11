@@ -95,22 +95,22 @@ export const DesignEngine: React.FC<{at: number}> = ({at}) => {
       ctx.beginPath(); ctx.moveTo(ox, EY); ctx.lineTo(RX, y + BOX.h / 2); ctx.stroke(); if (!R.done) { ctx.fillStyle = '#AFB7C2'; for (let k = 0; k < 3; k++) { const u = ((t * 2.2 + k / 3) % 1); ctx.fillRect(ox + (RX - ox) * u - 5, EY + (y + BOX.h / 2 - EY) * u - 5, 10, 10); } } ctx.restore(); };
     out(Y1, R1, dim1, GREEN); out(Y2, R2, 1, RED);
     // the engine (the film's mind), busier while it designs
-    ctx.save(); ctx.globalAlpha = eng; drawMind(ctx, mind, t * ((R1.on && !R1.done) || (R2.on && !R2.done) ? 1.6 : 1), EX, EY, 175); ctx.restore();
+    ctx.save(); ctx.globalAlpha = eng; drawMind(ctx, mind, t * ((R1.on && !R1.done) || (R2.on && !R2.done) ? 1.6 : 1), EX, EY, 250); ctx.restore();
     // target 1: the disease protein; target 2: human cells
-    protein(ctx, TX + 200, Y1 + 135, 62, tgt1 * dim1);
+    protein(ctx, TX + 200, Y1 + 130, 74, tgt1 * dim1);
     cells(ctx, TX + 200, Y2 + 120, 300, tgt2);
     // results: candidates flicker (fit bar climbs), then the converged design
     const bar = (x: number, y: number, R: ReturnType<typeof run>, col: string, a: number) => { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#23272E'; ctx.fillRect(x, y, 170, 10); ctx.fillStyle = R.done ? col : '#AFB7C2'; ctx.fillRect(x, y, 170 * Math.min(1, R.fit), 10); ctx.restore(); };
     if (R1.on) {
-      protein(ctx, RX + 150, Y1 + 135, 52, dim1);
-      if (!R1.done) molecule(ctx, RX + 300, Y1 + 125, 0.9, R1.cand + 11, '#AFB7C2', 1);
-      else molecule(ctx, RX + 150 + 52 * 0.62 + (1 - res1) * 120, Y1 + 135, 0.9, -1, GREEN, dim1);
+      protein(ctx, RX + 150, Y1 + 125, 62, dim1);
+      if (!R1.done) molecule(ctx, RX + 310, Y1 + 120, 1.05, R1.cand + 11, '#AFB7C2', 1);
+      else molecule(ctx, RX + 150 + 62 * 0.62 + (1 - res1) * 120, Y1 + 125, 1.05, -1, GREEN, dim1);
       bar(RX + 210, Y1 + 204, R1, GREEN, dim1);
     }
     if (R2.on) {
       cells(ctx, RX + 200, Y2 + 120, 300, 1);
-      if (!R2.done) particle(ctx, RX + 300, Y2 + 80, 22, R2.cand + 51, '#AFB7C2', 1);
-      else particle(ctx, RX + 200 + (1 - res2) * 100, Y2 + 70 - (1 - res2) * 30, 24, -1, RED, 1);
+      if (!R2.done) particle(ctx, RX + 315, Y2 + 92, 22, R2.cand + 51, '#AFB7C2', 1);
+      else particle(ctx, RX + 200 + (1 - res2) * 110, Y2 + 88 + (1 - res2) * 4, 25, -1, RED, 1);
       bar(RX + 210, Y2 + 204, R2, RED, 1);
     }
   }, [t]); // eslint-disable-line

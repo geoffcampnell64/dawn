@@ -40,6 +40,12 @@ export const cue = (L: string, w: string, n = 1, end = false) => {
 export const hasCue = (L: string, w: string, n = 1) => { let k = 0; for (const [t] of WORDS[L]) if (norm(t).startsWith(norm(w)) && ++k === n) return true; return false; };
 export const cueAny = (L: string, ws: string[], fallback: number, end = false) => { for (const w of ws) if (hasCue(L, w)) return cue(L, w, 1, end); return fallback; };
 export const lineStart = (L: string) => START[L];
+// the start of the sentence (or clause after a full stop / question mark) holding the word that starts at Part second tw
+export const clauseStart = (L: string, tw: number) => {
+  const ws = WORDS[L]; let k = ws.findIndex(([, a]) => Math.abs(START[L] + a - tw) < 1e-6); if (k < 0) return tw;
+  while (k > 0 && !/[.?!:]$/.test(ws[k - 1][0])) k--;
+  return START[L] + ws[k][1];
+};
 // the first of the candidate words that starts after Part second t0 (a word that recurs in the line), else `fallback`
 export const cueAfter = (L: string, ws: string[], t0: number, fallback: number, end = false) => {
   for (const [w, a, b] of WORDS[L]) { const tt = START[L] + a; if (tt > t0 && ws.some((c) => norm(w).startsWith(norm(c)))) return START[L] + (end ? b : a); }

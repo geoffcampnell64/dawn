@@ -1,25 +1,27 @@
 // P7 L137, the call to action (batch 4, Geoff; narration change pending): three steps, each its own picture:
-//   inform  "inform yourself about where your representatives stand"  a representative's record, read line by line
-//   vote    "vote for candidates who back the treaties and reforms"    a paper ballot, marked, into the box
-//   write   "consider writing to them (with one question)"            a letter, the question written out on its words
+//   learn   "Start by learning where the people who represent you stand"   a representative's record, read line by line
+//   vote    "Then vote for candidates who back the treaties ..."          a paper ballot, marked (then the treaty, the grid)
+//   write   "You might also write to them with one question: ..."         a letter, the question written out on its words
 // Every cut is found in vo/P7/words.json by its words (cueAny), so a re-recorded L137 re-times itself, in whatever order it says the
-// steps. On the current take (write, then vote; no "inform" words) the record plays under "Consider writing to whoever represents
-// you", the letter from "with one question", the ballot from "After that, vote". The step strip numbers the steps in narration order.
+// steps (the take of 11 Dec (3) says learn, vote, write). The step strip numbers the steps in narration order.
 // Human work = warm (paper, ink, the reader's marks); nobody real is shown (the representative is a blank placeholder).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {Caption, EMB, F_MACHINE, F_NARRATOR, Lab, cue, cueAny, fade, hasCue, lerp, lineStart, smooth, snap, u01, useT} from './kit';
+import {Caption, EMB, F_MACHINE, F_NARRATOR, Lab, clauseStart, cueAfter, cueAny, fade, hasCue, lerp, lineStart, smooth, snap, u01, useT} from './kit';
 
 const PAPER = '#F2E6D8', INK = '#2A1E17';
 // ---- the schedule (Part seconds) ----
-const INFORM_WORDS = ['inform', 'research', 'find', 'learn'];
+// L137 as re-recorded 11 Dec (3): "Start by learning where the people who represent you stand. Then vote for candidates who back the
+// treaties ... You might also write to them with one question: ..." Each step cuts at the start of the sentence that says it.
+const INFORM_WORDS = ['learning', 'learn', 'inform', 'research', 'find'];
 const HAS_INFORM = INFORM_WORDS.some((w) => hasCue('L137', w));
-const CONSIDER = cueAny('L137', ['Consider', 'writing', 'write'], 58.45);
+const WRITE = cueAny('L137', ['write', 'writing'], 58.81);
 export const ACT = (() => {
-  const inform = HAS_INFORM ? cueAny('L137', INFORM_WORDS, 0) - 0.3 : CONSIDER - 0.1;
-  const letter = HAS_INFORM ? CONSIDER - 0.1 : cueAny('L137', ['question'], CONSIDER + 2) - 0.45;
-  const ballot = cueAny('L137', ['vote'], 67.05) - 0.8;
-  const treaty = cueAny('L137', ['treaties', 'treaty'], ballot + 2.6) - 0.25;
+  const letter = HAS_INFORM ? clauseStart('L137', WRITE) - 0.15 : cueAny('L137', ['question'], WRITE + 2) - 0.45;
+  const inform = HAS_INFORM ? clauseStart('L137', cueAny('L137', INFORM_WORDS, 0)) - 0.3 : clauseStart('L137', WRITE) - 0.1;
+  const vote = cueAny('L137', ['vote'], 67.05), ballot = clauseStart('L137', vote) - 0.15;
+  const treaties = cueAny('L137', ['treaties', 'treaty'], ballot + 2);
+  const treaty = cueAfter('L137', ['that', 'let', 'rivals'], treaties, treaties + 0.5) - 0.25;   // the ballot holds through "back the treaties"
   const grid = cueAny('L137', ['permitting', 'grid'], treaty + 2.8) - 0.4;
   const end = lineStart('L139') - 0.16;                                     // P7-010 (the lab) starts just before L139
   return {inform, letter, ballot, treaty, grid, end};
@@ -70,12 +72,13 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
 
 // ======================= write: a letter; the question written out on its words (as the old P7-008 card), held to the cut
 const Q = ['What', 'is', 'your', 'plan', 'for', 'sharing', 'the', 'gains', 'from', 'AI', 'before', '2030?'];
-const QCUE: [string, number][] = [['what', 1], ['is', 2], ['your', 1], ['plan', 1], ['for', 1], ['sharing', 1], ['the', 4], ['gains', 1], ['from', 1], ['AI', 1], ['before', 2], ['twenty', 3]];
+const QCUE = ['what', 'is', 'your', 'plan', 'for', 'sharing', 'the', 'gains', 'from', 'AI', 'before', 'twenty'];   // found one after another from "question"
 export const Letter: React.FC<{at: number; end: number}> = ({at, end}) => {
   const t = useT(at);
   // on its words when the take says the question; otherwise written out evenly over the shot
-  const times = useMemo(() => { const said = hasCue('L137', 'plan') && hasCue('L137', 'gains');
-    return QCUE.map(([w, n], i) => { if (said) { try { return cue('L137', w, n); } catch { /* fall through */ } } return lerp(at + 0.6, end - 1.2, i / (Q.length - 1)); }); }, [at, end]);
+  const times = useMemo(() => { const said = hasCue('L137', 'question') && hasCue('L137', 'gains');
+    let t0 = said ? cueAny('L137', ['question'], at) : at;
+    return QCUE.map((w, i) => { const even = lerp(at + 0.6, end - 1.2, i / (Q.length - 1)); if (!said) return even; const c = cueAfter('L137', [w], t0 + 0.01, even); t0 = c; return c; }); }, [at, end]);
   const k = lerp(1.0, 1.035, u01(t, at, end));
   const sign = fade(t, times[Q.length - 1] + 0.4, times[Q.length - 1] + 0.9);
   return <AbsoluteFill style={{background: '#0A0806'}}>
