@@ -6,10 +6,13 @@ import {Animals, Desal, Industry, Steel, Tonnes, Wells} from './Charts';
 import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone, ZoneFuture, ZONE_CUT} from './Review5';
 import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water} from './Footage';
-import {P5_END} from './kit';
+import {LINES, P5_END} from './kit';
 import {Debris} from './Debris';
 
 type Shot = {id: string; a: number; b: number; C: React.FC<{at: number}>};
+// 11 Dec (2) L109 re-take ("Even in the runs that go well, the years between..." +1.437 s): its cuts word-warped onto the new
+// take (commuters now open on "Even"); every shot from L111 on moves by D111 (against the old L111 start, 105.022).
+const D111 = LINES.find((l) => l.line === 'L111')!.start - 105.022;
 // The job-fair photo (MTA, CC BY 2.0, Wikimedia Commons) could not be downloaded tonight (Commons rate limit). When it is in
 // public/p5/jobfair.jpg, set this to true: the courier then plays only on "their wages come under pressure".
 export const HAVE_JOBFAIR = false;
@@ -30,41 +33,41 @@ export const SHOTS: Shot[] = [
   {id: 'P5-007 capacity: halls on the plot of people\'s work (N58)', a: 49.81, b: 59.88, C: Capacity},
   {id: 'P5-008 production lines multiply (N59)', a: 59.88, b: 67.90, C: Lines},
   {id: 'P5-009 housing estate', a: 67.90, b: 77.94, C: Site},
-  {id: 'P5-010 commuters + Gap Ruler (N61)', a: 77.94, b: 84.64, C: Commuters},
-  {id: 'P5-011 office', a: 84.64, b: 91.04, C: Office},
-  ...(HAVE_JOBFAIR ? [{id: 'P5-012a job fair', a: 91.04, b: 94.25, C: JobFair}, {id: 'P5-012b courier', a: 94.25, b: 96.55, C: Courier}]
-    : [{id: 'P5-012 courier', a: 91.04, b: 96.55, C: Courier}]),
-  {id: 'P5-013 a carer: dividend + job guarantee (N63)', a: 96.55, b: 104.95, C: Care},
-  {id: 'P5-014a steelworks', a: 104.95, b: 110.64, C: SteelMill},
-  {id: 'P5-014 steel CO2', a: 110.64, b: 115.75, C: Steel},
-  {id: 'P5-015 molten iron', a: 115.75, b: 119.64, C: Furnace},
-  {id: 'P5-016 molten oxide cell', a: 119.64, b: 131.04, C: Moe},
-  {id: 'P5-016b cement', a: 131.04, b: 134.45, C: Cement},
-  {id: 'P5-017 industry share', a: 134.45, b: 148.85, C: Industry},
+  {id: 'P5-010 commuters + Gap Ruler (N61)', a: 77.94, b: 86.43, C: Commuters},
+  {id: 'P5-011 office', a: 86.43, b: 92.73, C: Office},
+  ...(HAVE_JOBFAIR ? [{id: 'P5-012a job fair', a: 92.73, b: 95.93, C: JobFair}, {id: 'P5-012b courier', a: 95.93, b: 98.15, C: Courier}]
+    : [{id: 'P5-012 courier', a: 92.73, b: 98.15, C: Courier}]),
+  {id: 'P5-013 a carer: dividend + job guarantee (N63)', a: 98.15, b: 104.95 + D111, C: Care},
+  {id: 'P5-014a steelworks', a: 104.95 + D111, b: 110.64 + D111, C: SteelMill},
+  {id: 'P5-014 steel CO2', a: 110.64 + D111, b: 115.75 + D111, C: Steel},
+  {id: 'P5-015 molten iron', a: 115.75 + D111, b: 119.64 + D111, C: Furnace},
+  {id: 'P5-016 molten oxide cell', a: 119.64 + D111, b: 131.04 + D111, C: Moe},
+  {id: 'P5-016b cement', a: 131.04 + D111, b: 134.45 + D111, C: Cement},
+  {id: 'P5-017 industry share', a: 134.45 + D111, b: 148.85 + D111, C: Industry},
   // batch 3: the Seedream stills (units, mass driver, tug) are rejected; placeholders until Geoff's Midjourney V9 stills
-  {id: 'P5-018 mirror (PLACEHOLDER)', a: 148.85, b: 161.04, C: ({at}) => <Mirror at={at} desc="a modular chemical plant: standard process units (reactor skids, columns, pipe racks) built in a factory and set side by side" />},
-  {id: 'P5-019 water', a: 161.04, b: 167.24, C: Water},
-  {id: 'P5-020 desalination cost', a: 167.24, b: 184.14, C: Desal},
-  {id: 'P5-021a Almeria ISS', a: 184.14, b: 191.14, C: AlmeriaIss},
-  {id: 'P5-021b Almeria Landsat (hero)', a: 191.14, b: 199.74, C: Almeria},
+  {id: 'P5-018 mirror (PLACEHOLDER)', a: 148.85 + D111, b: 161.04 + D111, C: ({at}) => <Mirror at={at} desc="a modular chemical plant: standard process units (reactor skids, columns, pipe racks) built in a factory and set side by side" />},
+  {id: 'P5-019 water', a: 161.04 + D111, b: 167.24 + D111, C: Water},
+  {id: 'P5-020 desalination cost', a: 167.24 + D111, b: 184.14 + D111, C: Desal},
+  {id: 'P5-021a Almeria ISS', a: 184.14 + D111, b: 191.14 + D111, C: AlmeriaIss},
+  {id: 'P5-021b Almeria Landsat (hero)', a: 191.14 + D111, b: 199.74 + D111, C: Almeria},
   // batch 3: the F16 re-scan's rail-laying shot runs to "robotic" (203.80), so "robotic shipyards" lands on the shipyard
-  {id: 'P5-022a rail', a: 199.74, b: 203.80, C: Rail},
-  {id: 'P5-022b shipyard', a: 203.80, b: 208.44, C: Shipyard},
-  {id: 'P5-023a recycling', a: 208.44, b: 213.84, C: EWaste},
-  {id: 'P5-023b one in four tonnes', a: 213.84, b: 219.15, C: Tonnes},
-  {id: 'P5-024a lab', a: 219.15, b: 226.95, C: Lab},
-  {id: 'P5-024b tanks', a: 226.95, b: 235.75, C: Tanks},
-  {id: 'P5-025a cell culture', a: 235.75, b: 240.55, C: Petri},
-  {id: 'P5-025b animals', a: 240.55, b: 246.75, C: Animals},
-  {id: 'P5-026 drip', a: 246.75, b: 255.15, C: Drip},
-  {id: 'P5-027a launch', a: 255.15, b: 258.77, C: Launch},
-  {id: 'P5-027b Orion and the Moon', a: 258.77, b: 263.87, C: Orion},
-  {id: 'P5-028 south pole', a: 263.87, b: 273.55, C: SouthPole},
-  {id: 'P5-029 wells', a: 273.55, b: 282.21, C: Wells},
-  {id: 'P5-030a RASSOR', a: 282.21, b: 285.49, C: Rassor},
-  {id: 'P5-030b mass driver (PLACEHOLDER)', a: 285.49, b: 292.53, C: ({at}) => <MassDriver at={at} desc="an electromagnetic launcher on the Moon: a long straight rail on the regolith near the south pole, a capsule leaving its end into black sky" />},
-  {id: 'P5-031 tug and depot (PLACEHOLDER)', a: 292.53, b: 297.95, C: ({at}) => <Tug at={at} desc="a reusable orbital tug docked at a propellant depot in low Earth orbit, Earth below" />},
+  {id: 'P5-022a rail', a: 199.74 + D111, b: 203.80 + D111, C: Rail},
+  {id: 'P5-022b shipyard', a: 203.80 + D111, b: 208.44 + D111, C: Shipyard},
+  {id: 'P5-023a recycling', a: 208.44 + D111, b: 213.84 + D111, C: EWaste},
+  {id: 'P5-023b one in four tonnes', a: 213.84 + D111, b: 219.15 + D111, C: Tonnes},
+  {id: 'P5-024a lab', a: 219.15 + D111, b: 226.95 + D111, C: Lab},
+  {id: 'P5-024b tanks', a: 226.95 + D111, b: 235.75 + D111, C: Tanks},
+  {id: 'P5-025a cell culture', a: 235.75 + D111, b: 240.55 + D111, C: Petri},
+  {id: 'P5-025b animals', a: 240.55 + D111, b: 246.75 + D111, C: Animals},
+  {id: 'P5-026 drip', a: 246.75 + D111, b: 255.15 + D111, C: Drip},
+  {id: 'P5-027a launch', a: 255.15 + D111, b: 258.77 + D111, C: Launch},
+  {id: 'P5-027b Orion and the Moon', a: 258.77 + D111, b: 263.87 + D111, C: Orion},
+  {id: 'P5-028 south pole', a: 263.87 + D111, b: 273.55 + D111, C: SouthPole},
+  {id: 'P5-029 wells', a: 273.55 + D111, b: 282.21 + D111, C: Wells},
+  {id: 'P5-030a RASSOR', a: 282.21 + D111, b: 285.49 + D111, C: Rassor},
+  {id: 'P5-030b mass driver (PLACEHOLDER)', a: 285.49 + D111, b: 292.53 + D111, C: ({at}) => <MassDriver at={at} desc="an electromagnetic launcher on the Moon: a long straight rail on the regolith near the south pole, a capsule leaving its end into black sky" />},
+  {id: 'P5-031 tug and depot (PLACEHOLDER)', a: 292.53 + D111, b: 297.95 + D111, C: ({at}) => <Tug at={at} desc="a reusable orbital tug docked at a propellant depot in low Earth orbit, Earth below" />},
   // L119 VO v8 ("robots and ground-based lasers clear away decades of debris…"): L119 shots remapped word by word to the new take
-  {id: 'P5-032a debris: robots + ground lasers', a: 297.95, b: 302.75, C: Debris},
-  {id: 'P5-032 demonstration beam', a: 302.75, b: P5_END, C: Orbit},
+  {id: 'P5-032a debris: robots + ground lasers', a: 297.95 + D111, b: 302.75 + D111, C: Debris},
+  {id: 'P5-032 demonstration beam', a: 302.75 + D111, b: P5_END, C: Orbit},
 ];

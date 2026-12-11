@@ -1,5 +1,6 @@
 // The P7 cut: one row per shot, a/b = start/end in Part seconds, cut on the recorded words (vo/P7/words.json).
 // v03: L135 starts at 3.5 s (2.5 s hold after the card, Geoff 10 Dec); every cut from P7-002's end on moved +2.5 s.
+// v07 (11 Dec (2) L143/L145 re-takes: "In this version", "Around 2040"): the L143/L145 cuts word-warped onto the new takes.
 import React from 'react';
 import {Card, CARD_END, NEXT_IN} from './Card';
 import {Drift, Leverage, Question, Zones} from './Code';
@@ -41,20 +42,20 @@ export const SHOTS: Shot[] = [
   {id: 'P7-011 common ground', a: 85.45, b: 104.95, C: at(85.45, Common)},
   {id: 'P7-012 school', a: 104.95, b: 113.05, C: at(104.95, School)},
   {id: 'P7-013/014 languages', a: 113.05, b: 125.15, C: at(113.05, Languages)},
-  {id: 'P7-015 whale', a: 125.15, b: 134.85, C: at(125.15, Whale)},
-  {id: 'P7-016a far side', a: 134.85, b: 136.55, C: at(134.85, EpicMoon)},          // "On the far side of the Moon,"
-  {id: 'P7-016b LCRT deploys', a: 136.55, b: 138.8, C: at(136.55, LcrtDeploy)},     // "shielded from Earth's radio noise," (concept)
-  {id: 'P7-016c LCRT dish', a: 138.8, b: 143.25, C: at(138.8, LcrtDish)},           // "a telescope is set to listen ..." (concept)
-  {id: 'P7-017a Dextre', a: 143.25, b: 146.55, C: at(143.25, Dextre)},
-  {id: 'P7-017b WASP-39b', a: 146.55, b: 151.05, C: at(146.55, Wasp)},
-  {id: 'P7-019a Einstein ring', a: 151.05, b: 154.65, C: at(151.05, Ring)},
-  {id: 'P7-018 550 AU', a: 154.65, b: 161.45, C: at(154.65, Distance)},
-  {id: 'P7-019b ring to Earth', a: 161.45, b: 168.75, C: at(161.45, RingEarth)},
-  {id: 'P7-020 probe', a: 168.75, b: 178.45, C: () => <Probe at={168.75} end={178.45} />},
-  {id: 'P7-021 the gap closes', a: 178.45, b: 185.65, C: at(178.45, GapCloses)},
-  {id: 'P7-022 CO2', a: 185.65, b: 189.15, C: at(185.65, Co2)},
-  {id: 'P7-023 another world', a: 189.15, b: 195.85, C: at(189.15, ExoLimb)},
-  {id: 'P7-024 dawn', a: 195.85, b: NEWBORN_AT, C: at(195.85, Dawn)},
+  {id: 'P7-015 whale', a: 125.15, b: 134.78, C: at(125.15, Whale)},
+  {id: 'P7-016a far side', a: 134.78, b: 136.56, C: at(134.78, EpicMoon)},          // "On the far side of the Moon,"
+  {id: 'P7-016b LCRT deploys', a: 136.56, b: 138.58, C: at(136.56, LcrtDeploy)},     // "shielded from Earth's radio noise," (concept)
+  {id: 'P7-016c LCRT dish', a: 138.58, b: 142.86, C: at(138.58, LcrtDish)},           // "a telescope is set to listen ..." (concept)
+  {id: 'P7-017a Dextre', a: 142.86, b: 146.15, C: at(142.86, Dextre)},
+  {id: 'P7-017b WASP-39b', a: 146.15, b: 150.58, C: at(146.15, Wasp)},
+  {id: 'P7-019a Einstein ring', a: 150.58, b: 154.17, C: at(150.58, Ring)},
+  {id: 'P7-018 550 AU', a: 154.17, b: 161.08, C: at(154.17, Distance)},
+  {id: 'P7-019b ring to Earth', a: 161.08, b: 168.47, C: at(161.08, RingEarth)},
+  {id: 'P7-020 probe', a: 168.47, b: 177.95, C: () => <Probe at={168.47} end={177.95} />},
+  {id: 'P7-021 the gap closes', a: 177.95, b: 185.04, C: at(177.95, GapCloses)},
+  {id: 'P7-022 CO2', a: 185.04, b: 188.56, C: at(185.04, Co2)},
+  {id: 'P7-023 another world', a: 188.56, b: 195.12, C: at(188.56, ExoLimb)},
+  {id: 'P7-024 dawn', a: 195.12, b: NEWBORN_AT, C: at(195.12, Dawn)},
   {id: 'P7-025 newborn', a: NEWBORN_AT, b: MEAL_AT, C: at(NEWBORN_AT, Baby)},
   {id: 'P7-026 shared meal', a: MEAL_AT, b: PRE_BURST, C: at(MEAL_AT, Meal)},
   {id: 'P7-027 the chamber votes', a: PRE_BURST, b: BURST_AT, C: at(PRE_BURST, PreBurst)},
