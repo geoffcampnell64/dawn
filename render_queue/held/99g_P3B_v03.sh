@@ -1,7 +1,7 @@
 #!/bin/bash
 # P3B v03 (Part Three L75-L87, 261.18 s, 6268 frames): picture + VO. L75 malaria rebuilt (Geoff, 11 Dec): SEM + a number per phrase
-# (deaths / cure ~2030 / vaccine ~90%); Debug mechanism = pupae footage + raised/released count (14.4 M) + machine-vision sort + "eggs
-# never hatch" + generation counter and falling population curve (dashed, illustrative) ending on the MEASURED Fresno -95.5%
+# (deaths / cure ~2030 / vaccine ~90%); Debug mechanism = Geoff's supplied factory clips F09a/F09b on "raise by the million" + count
+# (14.4 M), machine-vision sort on CDC pupae, F09c release tube on "release" + "eggs never hatch" + generation counter and falling population curve (dashed, illustrative) ending on the MEASURED Fresno -95.5%
 # (src/p3b/Sorting.tsx); push-back map = WHO/OWID 2024 deaths per country, then a SIMULATED malaria push-back region by region (release
 # front + barrier zone, dashed, stamped; src/p3b/Pushback.tsx, met twice); gene-drive three-step build (src/p3b/GeneDrive.tsx);
 # payoff = real school footage (Pixabay 292155). L77-L87 unchanged (cuts already on the v5 VO).

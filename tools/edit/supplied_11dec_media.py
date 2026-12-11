@@ -1,0 +1,41 @@
+"""Geoff's supplied footage of 11 Dec (assets/broll/incoming_geoff_11dec, see CLIPS.md there) trimmed, conformed to 24 fps,
+cover-cropped to 1920x1080 and given the P4/P5 grade in ONE ffmpeg pass each. Writes motion/public/p4/sup_*.mp4 and p5/sup_*.mp4.
+The picture components read these through one constant per clip (motion/src/p4/supplied.ts, motion/src/p5/supplied.ts): to swap a
+clip, change its row here and its constant there. Credits: description only (docs/description_credits.md, "supplied footage").
+AV1 sources are decoded with libaom-av1 (this ffmpeg's dav1d path aborts on some seeks).
+Usage: python3 -I tools/edit/supplied_11dec_media.py ROOT [name ...]   (no names = all; existing outputs are skipped)"""
+import subprocess, sys
+from pathlib import Path
+ROOT = Path(sys.argv[1]); ONLY = set(sys.argv[2:])
+SRC = ROOT / 'assets/broll/incoming_geoff_11dec'; PUB = ROOT / 'motion/public'
+POST = 'colorlevels=rimin=0.06:gimin=0.06:bimin=0.06,eq=contrast=1.05'
+FIT = 'scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1'
+# out: (source, AV1?, in s, duration s of source used, filter chain before FIT/grade)
+CLIPS = {
+    # FC06 L101 "holding a plasma many times hotter than the Sun's core" (6.5 s shot): 25 -> 24 fps by retiming (4% slower)
+    'p4/sup_plasma': ('F12_iter_plasma.mp4', False, 0.15, 7.8, 'setpts=PTS*25/24,fps=24'),
+    # FC07 L101 "In the early twenty thirties an experimental reactor" (2.7 s shot): NIF target bay
+    'p4/sup_nif': ('F13_nif.mp4', False, 0.0, 3.1, 'fps=24'),
+    # FC08 L101 "By twenty forty the first fusion power plants are under construction" (8.28 s shot): the whole ITER sector
+    # time-lapse sped 2.35x (19.65 s -> 8.36 s) so the sector visibly lands; the dark lens-edge pillar at right cropped off
+    'p4/sup_iter_pit': ('F11_iter_vv_sector_pit.mp4', True, 0.1, 19.65, 'crop=1800:1012:0:34,setpts=PTS/2.35,fps=24'),
+    # FC16 L115 "robotic shipyards turn out cargo ships powered by small nuclear reactors" (4.8 s shot): one shot of the
+    # compilation (cuts at 112.44 / 117.20): a bow hull block lowered into the building dock; 25 -> 24 fps retime = 4.86 s
+    'p5/sup_hull': ('F17_container_ship_construction.mp4', True, 112.50, 4.66, 'setpts=PTS*25/24,fps=24'),
+    # FC18 L117 "tanks like the ones that brew beer are producing real dairy proteins…" (8.8 s shot): the 3.0 s tank-hall shot,
+    # cropped clear of the hose print, the wall notice, the "B1" marking and the worker (no slow-motion person), then slowed
+    # 2.95x with motion-compensated interpolation (camera drift only, so the slow-down does not show). The control-panel half of
+    # F18_kombucha_full.mp4 is not used: its plaque, HMI bezel and screen carry maker names and "kombucha brewing system".
+    'p5/sup_tanks': ('F18_kombucha_tanks.mp4', False, 0.0, 3.0,
+                     'crop=2208:1242:768:440,scale=1920:1080:flags=lanczos,setpts=PTS*2.95,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'),
+}
+for n, (src, av1, t0, dur, pre) in CLIPS.items():
+    o = PUB / f'{n}.mp4'
+    if (ONLY and n not in ONLY and n.split('/')[-1] not in ONLY) or (not ONLY and o.exists()): continue
+    o.parent.mkdir(parents=True, exist_ok=True)
+    vf = ','.join(x for x in [pre, FIT, POST] if x)
+    dec = ['-c:v', 'libaom-av1'] if av1 else []
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-t', str(dur), *dec, '-i', str(SRC / src), '-an', '-vf', vf,
+                    '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', str(o)], check=True)
+    d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(o)], capture_output=True, text=True).stdout
+    print('clip', n, d.strip().rstrip(','))

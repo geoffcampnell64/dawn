@@ -69,7 +69,7 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
       <div style={{fontSize: 20, color: '#D8D2CA', opacity: fade(s, 15.0, 15.4)}}>Debug · Fresno, California · 2018 season</div>
     </div>
     {/* "produce no offspring" */}
-    <Lab x={110} y={820} t="their eggs never hatch" size={44} o={fade(s, 18.6, 18.95) * (1 - back)} />
+    <Lab x={110} y={150} t="their eggs never hatch" size={52} o={fade(s, 18.6, 18.95) * (1 - back)} />
     {/* "so the population shrinks with every generation" */}
     <AbsoluteFill style={{background: '#000', opacity: back * 0.86}} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: back}}>

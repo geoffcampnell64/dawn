@@ -54,3 +54,4 @@ motion/public/open/*.mp4
 /refs/future/**/*.pdf
 /refs/future/**/*.tif
 /assets/broll/incoming_geoff_*/*.mp4
+/assets/broll/incoming_geoff_*/*.mkv

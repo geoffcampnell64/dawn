@@ -202,9 +202,9 @@ Screwworm NOT shown (only the model for the drawing: front from the edges, barri
 | t (s) | Phrase | Picture |
 |---|---|---|
 | 0–12.1 | deaths / cure ~2030 / vaccine ~90% | SEM (kept), three number lines, one per phrase |
-| 12.1–15.7 | "raise mosquitoes by the million" | pupae footage + count to 14,400,000 (Debug, Fresno 2018) |
-| 15.7–17.6 | "sort out the males with machine vision" | machine-vision boxes (illustrative) |
-| 17.6–19.8 | "release males that produce no offspring" | females drop, males "release"; "their eggs never hatch" |
+| 12.1–15.7 | "raise mosquitoes by the million" | supplied factory footage F09a (pupae, adult emerging) → F09b (cage of millions) + count to 14,400,000 (Debug, Fresno 2018) |
+| 15.7–17.85 | "sort out the males with machine vision" | CDC pupae + machine-vision boxes (illustrative); females drop, males tagged release |
+| 17.85–19.75 | "release males that produce no offspring" | supplied F09c release tube (slowed 0.8×); "their eggs never hatch" |
 | 19.8–22.7 | "the population shrinks with every generation" | generation counter 1→6 + dashed falling curve; endpoint **−95.5% measured, Fresno 2018** |
 | 22.7–27.4 | "Aimed at the mosquitoes … rearing to release" | WHO/OWID 2024 deaths per country (measured), then AI-run release sites |
 | 27.4–31.0 | "pushes the disease back one region at a time" | SIMULATION: dashed release fronts + hatched barrier, 11 regions edge → core, counter, camera onto Africa |
@@ -213,4 +213,4 @@ Screwworm NOT shown (only the model for the drawing: front from the edges, barri
 | 42.9–46.7 | "more children reaching school age" | real footage, Pixabay 292155 (credit in the description only) |
 
 Files: `Sorting.tsx` (mechanism), `Pushback.tsx` (map, parts a/b), `GeneDrive.tsx`, data `data/malaria2024.json`
-(`tools/data/export_malaria_map.py`). Anopheles clip and embryos still now unused.
+(`tools/data/export_malaria_map.py`). Anopheles clip and embryos still now unused. F09a/b/c = Geoff's supplied clips (fair use per Geoff; source TBC, captioned so on screen until known).

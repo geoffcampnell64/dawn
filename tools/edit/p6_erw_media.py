@@ -14,8 +14,8 @@ CLIPS = {  # name: (source, in s, duration s, extra filter)
     # supplied ERW footage (11 Dec, source TBC): F02b explainer (52 s) and F02 spreading (7.9 s), 3840x2160 25 fps
     'erw_crusher': ('../incoming_geoff_11dec/F02b_erw_explainer_long.mp4', 28.6, 2.6, ''),   # mobile crusher in a basalt quarry, dust
     'erw_flour':   ('../incoming_geoff_11dec/F02b_erw_explainer_long.mp4', 50.3, 2.0, ''),   # gloved hands, rock dust pouring
-    'erw_spread':  ('../incoming_geoff_11dec/F02_spreading_aerial.mp4', 0.0, 2.68, ''),      # aerial: tractor spreading on grassland
-    'erw_soil':    ('../incoming_geoff_11dec/F02_grass_field.mp4', 0.0, 1.76, ''),           # close-up: soil between the grass
+    'erw_spread':  ('../incoming_geoff_11dec/F02_rock_dust_hands.mp4', 0.0, 3.0, ''),       # aerial: tractor spreading (NB the split files' names are swapped: content checked)
+    'erw_soil':    ('../incoming_geoff_11dec/F02_spreading_aerial.mp4', 0.0, 2.68, ''),     # close-up: soil between the grass (file named 'aerial')
     # Geoff's supplied clip (11 Dec): basalt thin section under crossed polars, 488x488 circular field; kept at native size (no FIT)
     'xpl':     ('../incoming_geoff_11dec/F04_basalt_crossed_polars.mp4', 3.0, 6.0, 'NOFIT'),
 }

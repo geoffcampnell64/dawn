@@ -238,13 +238,13 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
       </svg>
     </AbsoluteFill>
     {/* "while the crops get minerals they thrive on": the soil between the grass (supplied), Ca / Mg / K */}
-    <Sequence from={SOIL}><Clip src="p6/erw_soil.mp4" push={0.05} rate={0.65} />
+    <Sequence from={SOIL}><Clip src="p6/erw_soil.mp4" push={0.05} rate={0.95} />
       {['calcium', 'magnesium', 'potassium'].map((t, i) => <Lab key={t} x={1400} y={300 + i * 64} t={t} size={44} shadow o={fade(s, C.min - 0.3 + i * 0.25, C.min + 0.1 + i * 0.25)} />)}
     </Sequence>
     <Shade />
     <Label t="spread on farmland with ordinary farm spreaders" o={fade(s, C.farm - 0.3, C.farm + 0.2) * (1 - rise)} size={32} y={120} />
-    <Lab x={64} y={56} t="the same boulder, ground and spread: 6 hectares" size={36} shadow o={fade(s, C.same + 0.2, C.runs)} />
-    <Lab x={64} y={104} t="245 m × 245 m, drawn to scale" size={22} mono c={MIST} shadow o={fade(s, C.same + 0.4, C.runs + 0.2)} />
+    <Lab x={64} y={56} t="the same boulder, ground and spread: 6 hectares" size={36} shadow o={fade(s, C.same + 0.2, C.runs) * (s < C.crops - 0.15 ? 1 : 0)} />
+    <Lab x={64} y={104} t="245 m × 245 m, drawn to scale" size={22} mono c={MIST} shadow o={fade(s, C.same + 0.4, C.runs + 0.2) * (s < C.crops - 0.15 ? 1 : 0)} />
     <Label t="it reacts within a few years" o={fade(s, C.few - 0.3, C.few + 0.2) * (1 - fade(s, C.crops - 0.4, C.crops))} size={32} y={120} />
     <Label t="and the crops get the minerals" o={fade(s, C.crops - 0.1, C.crops + 0.3)} size={32} y={120} />
     <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} />
