@@ -34,3 +34,16 @@ export const Clip: React.FC<{src: string; from?: number; push?: number; origin?:
     </AbsoluteFill>
   </AbsoluteFill>;
 };
+
+// ---- word cues on the Part Two timeline (11 Dec re-takes): Part seconds of the n-th word in line L starting with `w` ----
+import linesJson from '../../../vo/P2/lines.json';
+import wordsJson from '../../../vo/P2/words.json';
+const START: Record<string, number> = Object.fromEntries((linesJson as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
+const WORDS = wordsJson as unknown as Record<string, [string, number, number][]>;
+const normW = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+export const lineStart = (L: string) => START[L];
+export const pcue = (L: string, w: string, n = 1, end = false) => {
+  let k = 0;
+  for (const [s, a, b] of WORDS[L]) if (normW(s).startsWith(normW(w)) && ++k === n) return START[L] + (end ? b : a);
+  throw new Error(`cue not found: ${L} ${w} ${n}`);
+};

@@ -74,7 +74,7 @@ const slipX = (t: number) => t < 69.85 ? CH0 - 120 + (GATE - 60 - CH0 + 120) * s
   : GATE - 60 + (CH1 + 260 - GATE + 60) * smooth(u01(t, 70.24, 70.6));
 const checking = (t: number) => t > 68.8 && ((t - 68.8) % CHECK) < 0.18;
 
-const tendril = (ctx: CanvasRenderingContext2D, pts: [number, number][], w0: number, base: string, tip: string, tipK: number, k: number) => {
+export const tendril = (ctx: CanvasRenderingContext2D, pts: [number, number][], w0: number, base: string, tip: string, tipK: number, k: number) => {
   const n = pts.length; if (n < 2) return;
   const L: [number, number][] = [], R: [number, number][] = [];
   for (let s = 0; s < n; s++) {

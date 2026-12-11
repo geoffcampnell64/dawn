@@ -34,10 +34,10 @@ export const paperCamStyle = (cam: PaperCam[], t: number): React.CSSProperties =
 };
 
 /** the table: pages under the camera, the raking light; `children` are screen-space overlays drawn above the light */
-export const PaperTable: React.FC<{t: number; pages: PaperPage[]; cam: PaperCam[]; children?: React.ReactNode; shade?: number}> = ({t, pages, cam, children, shade = 0}) =>
+export const PaperTable: React.FC<{t: number; pages: PaperPage[]; cam: PaperCam[]; children?: React.ReactNode; shade?: number; shadeAt?: number}> = ({t, pages, cam, children, shade = 0, shadeAt = 0.46}) =>
   <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     <AbsoluteFill style={paperCamStyle(cam, t)}>{pages.map((p, i) => <PageEl key={i} p={p} t={t} />)}</AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
-    {shade > 0 && <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 46%, rgba(6,5,4,${0.9 * shade}) 56%, rgba(6,5,4,${0.94 * shade}) 100%)`}} />}
+    {shade > 0 && <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) ${shadeAt * 100}%, rgba(6,5,4,${0.9 * shade}) ${shadeAt * 100 + 10}%, rgba(6,5,4,${0.94 * shade}) 100%)`}} />}
     {children}
   </AbsoluteFill>;
