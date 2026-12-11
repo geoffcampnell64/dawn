@@ -27,28 +27,28 @@ const walk = (i: number, t: number): [number, number] => {
   return [(gx + DIRS[d][0] * f) * BLOCK, (gy + DIRS[d][1] * f) * BLOCK];
 };
 // the city and its people, centred at (cx, cy), zoom k, turned by rot; `say` = speech glyphs flying to the record at (rx, ry)
-export const drawRecord = (ctx: CanvasRenderingContext2D, t: number, k: number, cx: number, cy: number, rot: number, trails: number, say: number, rx: number, ry: number) => {
+export const drawRecord = (ctx: CanvasRenderingContext2D, t: number, k: number, cx: number, cy: number, rot: number, trails: number, say: number, rx: number, ry: number, bright = false) => {
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(k, k);
   // streets: hairlines, main avenues a little heavier
-  ctx.strokeStyle = '#24323F';
+  ctx.strokeStyle = bright ? '#4A6A88' : '#2C3E4E';
   for (let i = -NX / 2; i <= NX / 2; i++) { ctx.lineWidth = (i % 4 ? 1.2 : 3) / k; ctx.beginPath(); ctx.moveTo(i * BLOCK, (-NY / 2) * BLOCK); ctx.lineTo(i * BLOCK, (NY / 2) * BLOCK); ctx.stroke(); }
   for (let j = -NY / 2; j <= NY / 2; j++) { ctx.lineWidth = (j % 4 ? 1.2 : 3) / k; ctx.beginPath(); ctx.moveTo((-NX / 2) * BLOCK, j * BLOCK); ctx.lineTo((NX / 2) * BLOCK, j * BLOCK); ctx.stroke(); }
   // blocks: faint fills (buildings)
-  ctx.fillStyle = '#0F171F';
+  ctx.fillStyle = bright ? '#12202C' : '#0D151C';
   for (let i = -NX / 2; i < NX / 2; i++) for (let j = -NY / 2; j < NY / 2; j++) if (hash(i * 7 + 99, j) < 0.8) ctx.fillRect(i * BLOCK + 10, j * BLOCK + 10, BLOCK - 20, BLOCK - 20);
   // tracks: where each person has been (the system's record, cool)
   if (trails > 0) {
-    ctx.strokeStyle = COOL; ctx.lineWidth = 2 / k; ctx.globalAlpha = 0.55 * trails;
+    ctx.strokeStyle = COOL; ctx.lineWidth = 3 / k; ctx.globalAlpha = 0.75 * trails;
     for (let i = 0; i < NP; i++) { ctx.beginPath(); for (let q = 0; q <= 16; q++) { const p = walk(i, t - q * 0.35 * trails); if (q) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
     ctx.globalAlpha = 1;
   }
   // the people
   ctx.fillStyle = EMB.hot;
-  for (let i = 0; i < NP; i++) { const p = walk(i, t); ctx.fillRect(p[0] - 5 / k, p[1] - 5 / k, 10 / k, 10 / k); }
+  for (let i = 0; i < NP; i++) { const p = walk(i, t); ctx.fillRect(p[0] - 7 / k, p[1] - 7 / k, 14 / k, 14 / k); }
   // tags on a few: the system has them (cool brackets)
   if (trails > 0) {
     ctx.strokeStyle = COOL_HI; ctx.lineWidth = 2 / k; ctx.globalAlpha = trails;
-    for (let i = 0; i < NP; i += 9) { const p = walk(i, t), r = 13 / k; ctx.strokeRect(p[0] - r, p[1] - r, 2 * r, 2 * r); }
+    for (let i = 0; i < NP; i += 7) { const p = walk(i, t), r = 17 / k; ctx.strokeRect(p[0] - r, p[1] - r, 2 * r, 2 * r); }
     ctx.globalAlpha = 1;
   }
   ctx.restore();
@@ -60,7 +60,7 @@ export const drawRecord = (ctx: CanvasRenderingContext2D, t: number, k: number, 
       const sx = cx + (p[0] * c - p[1] * s) * k, sy = cy + (p[0] * s + p[1] * c) * k;
       const e = smooth(u), x = lerp(sx, rx, e), y = lerp(sy, ry, e) - Math.sin(Math.PI * u) * 60;
       ctx.globalAlpha = say * (u < 0.1 ? u / 0.1 : 1) * (1 - 0.6 * e); ctx.fillStyle = COOL_HI;
-      ctx.fillRect(x - 9, y - 4, 18, 3); ctx.fillRect(x - 9, y + 2, 12, 3);    // a message: two lines of text
+      ctx.fillRect(x - 15, y - 6, 30, 4); ctx.fillRect(x - 15, y + 3, 20, 4);   // a message: two lines of text
     }
     ctx.globalAlpha = 1;
   }
@@ -69,15 +69,15 @@ export const drawRecord = (ctx: CanvasRenderingContext2D, t: number, k: number, 
 export const RecordMap: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const C = useMemo(() => ({rec: cue('L135', 'record'), said: cue('L135', 'said'), where: cue('L135', 'where'), go: cue('L135', 'go', 1, true)}), []);
-  const said = fade(t, C.said - 0.5, C.said + 0.3), go = fade(t, C.where - 0.4, C.go);
-  const k = lerp(0.9, 0.78, smooth(u01(t, at, at + 6)));
+  const said = fade(t, C.rec - 0.2, C.rec + 0.6), go = fade(t, C.said - 0.3, C.where + 0.2);
+  const k = lerp(1.0, 0.86, smooth(u01(t, at, at + 5)));
   const RX = 1700, RY = 420;
-  const n = Math.round(lerp(0, 4.1e9, smooth(u01(t, C.said - 0.5, at + 6))));
+  const n = Math.round(lerp(0, 4.1e9, smooth(u01(t, C.rec - 0.2, at + 4.7))));
   const canvas = useCanvas((ctx) => {
     drawRecord(ctx, t - at, k, 860, 560, -0.21, go, said, RX, RY);
     // the record: one column, filling
     ctx.fillStyle = '#0B141C'; ctx.fillRect(RX - 70, 260, 140, 460); ctx.strokeStyle = COOL; ctx.lineWidth = 2; ctx.strokeRect(RX - 70, 260, 140, 460);
-    const fill = smooth(u01(t, C.said - 0.4, at + 6.5));
+    const fill = smooth(u01(t, C.rec - 0.2, at + 4.8));
     ctx.fillStyle = COOL; ctx.globalAlpha = 0.8;
     for (let r = 0; r < Math.floor(42 * fill); r++) ctx.fillRect(RX - 56, 704 - r * 10.5, 112 * (0.55 + 0.45 * hash(r, 3)), 5);
     ctx.globalAlpha = 1;
@@ -98,7 +98,7 @@ export const Control: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame();
   const C = useMemo(() => ({gov: cue('L135', 'government'), seized: cue('L135', 'seized'), dict: cue('L135', 'dictatorship')}), []);
   // the underlay shows through the keyed monitors only: the record, tighter (k 1.7), tracks on
-  const canvas = useCanvas((ctx) => { drawRecord(ctx, t - at + 6, 1.7, 1150, 560, -0.21, 1, 0, 0, 0); }, [t], '#05090D');
+  const canvas = useCanvas((ctx) => { drawRecord(ctx, t - at + 6, 1.5, 1150, 560, -0.21, 1, 0, 0, 0, true); }, [t], '#0B1620');
   const k = 1.085 + 0.03 * (f / (5.1 * FPS));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '52% 48%'}}>
