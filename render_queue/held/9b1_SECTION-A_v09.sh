@@ -6,6 +6,12 @@
 #     ("Anthropic capability index · data to 4 Dec 2026"; 15.3 -> 32.3 points a year, break Oct 2025; METR 1.9x, 1.5-2.8x).
 #     The 10 Dec working-paper page is gone from L9 (its date contradicted "November"). Code: sectionA/PaperPages.tsx, Charts.tsx ChartAeci.
 # N4 (A03 cubes): physical cubes LEFT, thinking cubes RIGHT, beside where the machines' thinking work appears (voxelWorld.ts thinkX0).
+# Film audit (docs/audit_reuse_network.md; no clip reused, network motif only where it is the signature):
+#   A13: the ink web under Claude's share line -> a task log (lanes of task strips in the minds' inks) (Charts.tsx drawLog).
+#   A14: a14_wafer.mp4 (= Part Four's wafer) -> A14-chips, a real photo: NASA's Discover supercomputer aisle (NASA/Pat Izzo, public
+#        domain; public/sectionA/a14_discover_nasa.jpg), slow push. a14_campus.mp4 kept.
+#   A15: the AI's mind face -> a machine-cool face with a pace sweep; its output web -> the task log (speeds up with the pace).
+#   A16: a16_hall.mp4 (= the B6-B7 hall) -> A16-copies, a code field of chips that fill with copies (Chips.tsx). A11, A17 keep the web.
 # Bundle-free render of the Part One preview entry src/p1/entry.tsx (same SECTION-A). Expected: 3497 frames (24 fps).
 set -euo pipefail
 cd /home/user/Dawn/motion

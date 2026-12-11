@@ -7,7 +7,7 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import metr from '../data/metr.json';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
-import {INKS, buildMind, drawMind} from '../abstract/Neural';
+import {INKS} from '../abstract/Neural';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -85,6 +85,21 @@ const drawEmber = (ctx: CanvasRenderingContext2D, x0: number, y0: number, w: num
   if (w <= 0 || h <= 0) return;
   const g = ctx.createLinearGradient(x0, y0, x0, y0 + h); g.addColorStop(0, EMBER[3]); g.addColorStop(Math.min(0.5, 24 / h), EMBER[2]); g.addColorStop(0.6, EMBER[1]); g.addColorStop(1, EMBER[0]);
   ctx.fillStyle = g; ctx.fillRect(x0, y0, w, h); ctx.strokeStyle = EMBER[4]; ctx.lineWidth = 2; ctx.strokeRect(x0 + 1, y0 + 1, w - 2, h - 2);
+};
+// the task log (film audit 11 Dec, docs/audit_reuse_network.md: the ink web stays only in A11 and A17): machine work as lanes of
+// finished task strips in the minds' inks, each lane sliding right to left at its own pace (alive on every frame, no links, no nodes).
+// x0..x1, y0..y1: the area to fill (the caller clips); clock: seconds (or a pace integral, so the log speeds up with the work).
+const drawLog = (ctx: CanvasRenderingContext2D, x0: number, x1: number, y0: number, y1: number, clock: number, seed = 1, rowH = 6, gap = 3, slot = 60) => {
+  for (let r = 0, y = y1 - rowH; y > y0 - rowH - gap; r++, y -= rowH + gap) {
+    const off = clock * (18 + hash(r, seed) * 30) + hash(r, seed + 1) * slot * 7;
+    for (let k = Math.floor((x0 + off) / slot) - 1; k * slot - off < x1 + slot; k++) {
+      const len = slot * (0.25 + 0.68 * hash(k, r * 31 + seed)), x = k * slot + 3 - off;
+      if (x + len < x0 || x > x1) continue;
+      ctx.globalAlpha = 0.55 + 0.4 * hash(k + 7, r * 13 + seed); ctx.fillStyle = INKS[1 + Math.floor(hash(k, r * 17 + seed + 3) * (INKS.length - 1))];
+      ctx.fillRect(x, y, len, rowH);
+    }
+  }
+  ctx.globalAlpha = 1;
 };
 const clipRects = (ctx: CanvasRenderingContext2D, rs: [number, number, number, number][]) => { ctx.beginPath(); for (const [a, b, w, h] of rs) ctx.rect(a, b, w, h); ctx.clip(); };
 const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, frame: number) => {
@@ -275,7 +290,7 @@ export const ChartMetr: React.FC = () => {
 
 // ---- A13 (L9 14.24 s ->, 7.84 s on the old take; see A13_MAP): Claude's share of the work inside Anthropic, as a trend on a LINEAR time axis (Jan 2025 ->
 // Jan 2027, Dec 2026 "today" marker). Two different measures, never joined into one line (docs/sources_A13.md):
-//  * LEAD (the narrated measure, white squares + white line, ink web beneath it = machine work): Anthropic R&D Automation Index,
+//  * LEAD (the narrated measure, white squares + white line, the task log in inks beneath it = machine work; film audit 11 Dec): Anthropic R&D Automation Index,
 //    share of R&D staff time on tasks Claude leads with people supervising: the monthly series Aug 2025 -> Aug 2026 read from
 //    Anthropic's own chart (labels Mar-Aug; 90% intervals as faint bars), each point arriving as the line passes it.
 //  * CODE (context, mist hollow circles, thin line only between points of the same measure): share of code merged into
@@ -315,7 +330,6 @@ const a13t = (x: number) => { if (x <= 0) return x; for (let i = 1; i < A13_MAP.
   const [c, d] = A13_MAP[A13_MAP.length - 1]; return d + (x - c); };
 export const ChartShare: React.FC = () => {
   const frame = useCurrentFrame(), s = a13t(frame / FPS);
-  const web = useMemo(() => makeWeb(tx(F.x) - 10, py(A.hi!) - 14, tx(A.x) - tx(F.x) + 24, A.hi! * PCT_PX + 24, 77, 4.2), []);
   const g = s < 1.38 ? 0 : 1, headX = headAt(s), headV = valAt(headX);
   const lead = [...LEAD.filter((p) => p.x < headX), {x: headX, v: headV}];          // real points passed + the head
   const hc = HEAD.map((h, i) => { const k = snap((s - HC_T[0] - i * 0.35) / (HC_T[1] - HC_T[0] - 0.35)); return {...h, x: HC_X[i], hh: h.n * HC_PX * k}; });
@@ -324,7 +338,7 @@ export const ChartShare: React.FC = () => {
     if (g <= 0) return;
     const poly = () => { ctx.beginPath(); ctx.moveTo(tx(LEAD[0].x), BASE); for (const p of lead) ctx.lineTo(tx(p.x), py(p.v)); ctx.lineTo(tx(headX), BASE); ctx.closePath(); };
     ctx.save(); poly(); ctx.clip(); ctx.fillStyle = '#000'; ctx.fillRect(PL, TOP, PR - PL, BASE - TOP);
-    drawWeb(ctx, web, (x) => x >= tx(F.x) - 6 && x <= tx(headX) + 6, s, 5); ctx.restore();
+    drawLog(ctx, tx(F.x) - 6, tx(headX) + 6, TOP, BASE, s, 5, 5, 3, 48); ctx.restore();
   }, frame);
   const lab = (t0: number) => c01((s - t0) / 0.25);
   const pop = (t0: number) => c01((s - t0) / 0.12);
@@ -414,8 +428,6 @@ const ringAng = (c: number) => -Math.PI / 2 + (2 * Math.PI * (c - 9)) / 168;
 const T_LAND = 8.46, T_REL = 8.94, T_REL1 = 10.22;
 export const ChartWeeks: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS;
-  const mind = useMemo(() => buildMind(1511, 620, 1200, 60, true), []);
-  const web = useMemo(() => makeWeb(COLA, WTOP - 20, COLW, WH + 20, 91, 7), []);
   const cal = calAt(s), z = zWk(s), wP = wkAt(WK.wP, s), wA = wkAt(WK.wA, s), phA = wkAt(WK.phA, s), tau = 6 + 0.45 * phA;
   const yv = (v: number) => WFLOOR - (v / z) * WH, pP = workAt(cal), pA = paceAI(s);
   const thA = (t: number) => 2 * Math.PI * 0.21 * wkAt(WK.phA, t), thP = (t: number) => 2 * Math.PI * 0.21 * wkAt(WK.phP, t);
@@ -438,20 +450,23 @@ export const ChartWeeks: React.FC = () => {
     ctx.strokeStyle = EMBER[4]; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(DP.x, DP.y, DR, 0, Math.PI * 2); ctx.stroke();
     ring(DP.x, DP.y, [0, 1, 2, 3, 4].map((d) => [24 * d + 9, Math.min(cal, 24 * d + 17)] as [number, number]), EMBER[3]);
     hand(DP.x, DP.y, thP(s), '#F5E6DE', 1);
-    // the AI: a live mind inside a black face, lime hand (+ two trailing hands above ×3), solid ink ring
-    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(DA.x, DA.y, DR, 0, Math.PI * 2); ctx.fill();
-    ctx.save(); ctx.beginPath(); ctx.arc(DA.x, DA.y, DR - 2, 0, Math.PI * 2); ctx.clip(); drawMind(ctx, mind, tau, DA.x, DA.y, 175); ctx.restore();
+    // the AI (film audit 11 Dec: no mind here): a machine-cool face mirroring the person's ember one, with a shadow sweep behind the
+    // hand that grows with the pace (the angle covered in the last 0.12 s), lime hand (+ two trailing hands above ×3), solid ink ring
+    const g2 = ctx.createRadialGradient(DA.x, DA.y - 40, 10, DA.x, DA.y, DR); g2.addColorStop(0, '#8FE3FF'); g2.addColorStop(0.55, '#3FA7C9'); g2.addColorStop(1, '#0B2A36');
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(DA.x, DA.y, DR, 0, Math.PI * 2); ctx.fill();
+    { const a1 = thA(s) - Math.PI / 2, a0 = thA(Math.max(0, s - 0.12)) - Math.PI / 2;
+      if (a1 - a0 > 0.01) { ctx.globalAlpha = 0.32; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(DA.x, DA.y); ctx.arc(DA.x, DA.y, DR - 2, a0, a1); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; } }
     ctx.strokeStyle = 'rgba(244,244,240,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(DA.x, DA.y, DR, 0, Math.PI * 2); ctx.stroke();
     ring(DA.x, DA.y, [[9, cal]], INKS[5]);
     if (pA > 3) { hand(DA.x, DA.y, thA(s - 2 / FPS), INKS[1], 0.15); hand(DA.x, DA.y, thA(s - 1 / FPS), INKS[1], 0.4); }
     hand(DA.x, DA.y, thA(s), INKS[1], 1);
     for (const c of [DP, DA]) { ctx.fillStyle = '#000'; ctx.fillRect(c.x - 9, c.y - 9, 18, 18); ctx.fillStyle = c === DP ? '#F5E6DE' : INKS[1]; ctx.fillRect(c.x - 6, c.y - 6, 12, 12); }
-    // outputs on one linear axis: the person's ember column, the AI's live ink web (tempo locked to Φ)
+    // outputs on one linear axis: the person's ember column, the AI's task log (its lanes slide with Φ, so the tempo tracks the pace)
     const hP = Math.min(wP / z, 1.04) * WH, hA = Math.min(wA / z, 1.04) * WH;
     drawEmber(ctx, COLP, WFLOOR - hP, COLW, hP);
     if (hA > 0.5) {
       ctx.save(); clipRects(ctx, [[COLA, WFLOOR - hA, COLW, hA]]); ctx.fillStyle = '#05050a'; ctx.fillRect(COLA, WFLOOR - hA, COLW, hA);
-      drawWeb(ctx, web, (x, y) => y >= WFLOOR - hA - 4, tau, 7, hA > 60);
+      drawLog(ctx, COLA, COLA + COLW, WFLOOR - hA, WFLOOR, tau, 7, 4, 2, 26);
       // hairlines every 40 h: the AI's output in person-weeks
       const step = (40 / z) * WH; if (step < WH && step >= 6) { ctx.fillStyle = 'rgba(244,244,240,0.3)'; for (let y = WFLOOR - step; y > WFLOOR - hA; y -= step) ctx.fillRect(COLA, y - 0.5, COLW, 1); }
       ctx.restore();

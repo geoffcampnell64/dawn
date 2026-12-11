@@ -24,6 +24,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {Caption, DRIFT, EMB, hash, smooth, snap, u01} from './kit';
+import {buildPerson, drawPaper, drawPerson} from '../abstract/People';
 
 const AT = 10.6;
 const NG = 10;
@@ -50,7 +51,7 @@ const AX0 = 210, AX1 = 1650, AY = 884, IY = 380, YB = 540, PXM = (AX1 - AX0) / 1
 const gx = (i: number) => AX0 + MON[i] * PXM;
 const RL = Array.from({length: NG}, (_, i) => 66 - 2.2 * i);                      // lineage mind size (drawMind R)
 const OUT = Array.from({length: NG}, (_, i) => 34 * Math.pow(1.28, i)), REV = 13; // output grows; review stays the same
-const DR = [7, 14, 21, 29, 38, 48, 59, 71, 84, 98];                               // goal offset below the intent line (px)
+const DR = [8, 22, 42, 70, 106, 150, 205, 270, 345, 430];                        // goal offset below the intent line (px): compounding (review 5 N15)
 const C_PEOPLE = 21.87, C_SAMPLE = 22.63, C_PRODUCES = 23.39, C_GOALS = 25.07, C_DRIFTED = 25.51, C_INTENDED = 26.59,
   C_MAKERS = 26.99, C_DRIFT = 28.43, C_EVERY = 29.63, C_LEARNS = 31.87, C_EACH = 32.91, C_FASTER = 34.32, C_TEAM = 35.23,
   C_CHECK = 36.11, C_SYSTEM = 38.19, C_MIS = 39.15, C_VISIBLE = 42.19, C_OUTSIDE = 42.59, C_EVEN = 43.79, C_EXACTLY = 44.75,
@@ -110,6 +111,7 @@ const CROWD = Array.from({length: 28}, (_, p) => ({x: AX0 - 150 + (p % 4) * 16, 
 export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
   const f = useCurrentFrame(), t = at + f / FPS;
   const ref = useRef<HTMLCanvasElement>(null);
+  const ppl = useMemo(() => Array.from({length: 24}, (_, i) => buildPerson(700 + i)), []);
   const minds = useMemo(() => GR.map((R, i) => buildMind(4100 + i * 977, Math.round(300 + R * 3.4), Math.round(600 + R * 6), 70, true)), []);
   const dIdx = useMemo(() => minds.map(driftIndex), [minds]);
   const c = cam(t), L = lam(t), M = 1 - L;
@@ -159,26 +161,8 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
       const p = mpos(i);
       drawWith(ctx, minds[i], dIdx[i], driftedAt(i, t), i === 0 ? t + 8 : t - BORN[i], p.x, p.y, p.R);
     }
-    // MINDS parts only: a few ember squares (people) checking a handful of nodes, falling behind down the chain
-    if (Mo > 0.01 && t >= 33.0) {
-      const nP = 6;
-      for (let p = 0; p < nP; p++) {
-        const tgt = Math.min(NG - 1, 1 + Math.floor(Math.max(0, t - 33.0 - p * 0.6) / 4.2));
-        const prog = Math.min(1, Math.max(0, t - 33.0 - p * 0.6) / 4.2 % 1 * 1.6);
-        const from = Math.max(1, tgt - 1), gxw = GX[from] + (GX[tgt] - GX[from]) * smooth(prog), gy = GY[tgt];
-        const px = gxw + (p - (nP - 1) / 2) * 62, py = gy + GR[tgt] * 1.45 + 30 + (p % 2) * 22;
-        ctx.globalAlpha = Mo; ctx.fillStyle = EMB.hot; ctx.fillRect(sx(px) - 6, sy(py) - 6, 12, 12);
-        const ce = Math.floor((t + p * 0.37) / 1.4), ct = (t + p * 0.37) - ce * 1.4;
-        if (prog >= 0.99) {
-          const nx = GX[tgt] + (hash(p * 7, ce) - 0.5) * GR[tgt] * 0.9, ny = GY[tgt] + (hash(p * 9, ce) - 0.5) * GR[tgt] * 0.7;
-          const k = snap(ct / 0.3);
-          ctx.strokeStyle = EMB.ember; ctx.lineWidth = 1.2; ctx.globalAlpha = Mo * 0.85;
-          ctx.beginPath(); ctx.moveTo(sx(px), sy(py)); ctx.lineTo(sx(px + (nx - px) * k), sy(py + (ny - py) * k)); ctx.stroke();
-          if (k > 0.98) { ctx.lineWidth = 2; ctx.strokeRect(sx(nx) - 7, sy(ny) - 7, 14, 14); }
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
+    // LINEAGE: the film's people (abstract/People.tsx) and what generation 1 produces (review 5 N15: no bar graph, no bare dots)
+    if (L > 0.005) lineagePeople(ctx, t, L, ppl);
     // the boundary: one private company, closing round everything
     if (t >= FENCE_AT) {
       const x0 = sx(GX[0] - 330), x1 = sx(GX[NG - 1] + 360), y0 = sy(-430), y1 = sy(560);

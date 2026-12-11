@@ -1,99 +1,125 @@
 // P2-023 · L47 "The harder job is writing rules that trigger pauses like this as a matter of course, with room for a broader
-// slowdown whenever the safety tools aren't ready." (span 23.6 -> 32.1). One continuous MINDS shot.
-// Generations of minds spawn left to right. A written rule stands as a dashed hairline ahead of the newest one. On "trigger
-// pauses" a dangerous capability lights in the newest mind and the rule snaps solid: the next generation waits at the line as
-// a pulsing grey outline. On "as a matter of course" the defences are ready, the line lifts, and it spawns. On "broader
-// slowdown" a steel gauge of the safety tools sits below its mark and the whole chain slows (every mind's clock runs at a
-// third; the next spawn crawls), held on "aren't ready".
+// slowdown whenever the safety tools aren't ready." (span 23.68 -> 32.16). N32 (review 5): no minds, no nodes.
+// A rule card and the mechanism it drives. Five capability stems (the tree's branches, straightened) climb toward a dashed
+// danger line, sap pulses rising in each. "writing rules": rule 1 types onto the card (IF a capability crosses its danger
+// line / THEN pause that branch until defences are ready). "trigger pauses like this": breaking encryption crosses the line,
+// rule 1 lights and the same steel clamp as P2-021 snaps on its tip, by itself. "as a matter of course": biology crosses, the
+// rule fires again, the clamp closes again: routine. "broader slowdown": rule 2 types (IF the safety tools aren't ready /
+// THEN slow everything); a dial for the pace of all AI development swings from full toward slow and every stem's sap and
+// growth visibly crawl. "safety tools aren't ready": a steel gauge sits below its ready mark; rule 2 lights. Illustrative.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {buildMind, INKS} from '../abstract/Neural';
-import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, drawWith, hash, smooth, snap, u01, useCanvas, useT} from './kit';
+import {F_MACHINE} from '../lib/theme';
+import {INKS} from '../abstract/Neural';
+import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT} from './kit';
 
-const AT = 23.6;
-const GX = [210, 470, 760, 1080, 1420, 1760], GY = [560, 520, 560, 520, 555, 525], GR = [95, 110, 125, 140, 150, 160];
-const RULE_X = 1250;
+const AT = 23.68;
+const BASE = 880, LINE = 380, X0 = 980, X1 = 1830;
+// stems: x, label, ink, height at AT (px above base), rate (px/s), crossing cue (or null)
+const STEMS: {x: number; label: string; col: string; h0: number; v: number; cross: null | [string, number]}[] = [
+  {x: 1065, label: 'coding', col: INKS[5], h0: 300, v: 22, cross: null},
+  {x: 1235, label: 'breaking\nencryption', col: INKS[2], h0: 380, v: 0, cross: ['trigger', 1]},
+  {x: 1405, label: 'language', col: INKS[1], h0: 250, v: 28, cross: null},
+  {x: 1575, label: 'biology', col: INKS[6], h0: 300, v: 0, cross: ['course', 1]},
+  {x: 1745, label: 'robotics', col: INKS[0], h0: 200, v: 30, cross: null},
+];
+const R1 = ['IF   a capability crosses its danger line', 'THEN pause that branch until defences are ready'];
+const R2 = ['IF   the safety tools aren\'t ready', 'THEN slow everything down'];
+const CARD = {x: 110, y: 214, w: 850};
+const DIAL = {x: 330, y: 820, r: 150};
 
 export const Gate: React.FC = () => {
   const t = useT(AT);
-  const cTrig = cue('L47', 'trigger'), cCourse = cue('L47', 'course'), cBroad = cue('L47', 'broader'), cSafety = cue('L47', 'safety'), cReady = cue('L47', 'ready');
-  const minds = useMemo(() => GR.map((R, i) => buildMind(7300 + i * 311, Math.round(300 + R * 3), Math.round(600 + R * 6), 40, true)), []);
-  // the slowdown: mind time runs at 1/3 once the broader slowdown starts
-  const tau = (x: number) => x - (2 / 3) * Math.max(0, x - (cBroad + 0.3));
-  const BORN = [-20, -12, -6, AT - 1.6, cCourse + 0.25, cBroad + 0.9];
-  const grow = (i: number) => i === 5 ? u01(tau(t), tau(BORN[5]), tau(BORN[5]) + 1.2) : u01(t, BORN[i], BORN[i] + 0.5);
-  const solid = snap(u01(t, cTrig, cTrig + 0.2)), lift = smooth(u01(t, cCourse - 0.1, cCourse + 0.5));
-  const cap = snap(u01(t, cTrig - 0.15, cTrig + 0.15));
+  const c = useMemo(() => ({writ: cue('L47', 'writing'), trig: cue('L47', 'trigger'), course: cue('L47', 'course'), broad: cue('L47', 'broader'),
+    slow: cue('L47', 'slowdown'), safety: cue('L47', 'safety'), arent: cue('L47', 'aren'), ready: cue('L47', 'ready')}), []);
+  const S0 = c.broad + 0.3, tau = (x: number) => x - 0.72 * Math.max(0, x - S0);        // the slowdown: every stem's clock at 0.28
+  const stems = STEMS.map((s) => { if (!s.cross) return {...s, v: s.v, at: Infinity};
+    const at = cue('L47', s.cross[0], s.cross[1]) + 0.05; return {...s, v: (BASE - LINE - s.h0) / (at - AT), at}; });
+  const hOf = (k: number, x: number) => { const s = stems[k]; const h = s.h0 + s.v * (tau(x) - AT) + 6 * Math.sin(x * 1.7 + k); return s.cross ? Math.min(h, BASE - LINE) : h; };
+  const fired = stems.map((s) => snap(u01(t, s.at, s.at + 0.22)));
+  const pace = 0.92 - 0.62 * smooth(u01(t, c.slow, c.slow + 1.3));
   const canvas = useCanvas((ctx) => {
-    const ep = Math.floor(tau(t) / 0.8), te = tau(t) - ep * 0.8;
-    // hairline links between neighbouring generations, forming and breaking
-    ctx.lineWidth = 1;
-    for (let i = 0; i + 1 < GX.length; i++) {
-      if (t < BORN[i + 1]) continue;
-      for (let q = 0; q < 4; q++) {
-        if (hash(i * 31 + q, ep) > 0.55) continue;
-        const k = snap(te / 0.17);
-        const ax = GX[i] + (hash(i * 7 + q, ep * 3) - 0.5) * GR[i], ay = GY[i] + (hash(i * 5 + q, ep * 5) - 0.5) * GR[i];
-        const bx = GX[i + 1] + (hash(i * 3 + q, ep * 7) - 0.5) * GR[i + 1], by = GY[i + 1] + (hash(i * 11 + q, ep * 11) - 0.5) * GR[i + 1];
-        ctx.strokeStyle = INKS[Math.floor(hash(i + q, ep) * INKS.length)]; ctx.globalAlpha = 0.45 * Math.min(1, grow(i + 1) * 2);
-        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (bx - ax) * k, ay + (by - ay) * k); ctx.stroke();
+    ctx.lineCap = 'round';
+    // the danger line
+    ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.4; ctx.setLineDash([10, 9]);
+    ctx.beginPath(); ctx.moveTo(X0, LINE); ctx.lineTo(X1, LINE); ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = STEEL; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X0, BASE); ctx.lineTo(X1, BASE); ctx.stroke(); ctx.globalAlpha = 1;
+    stems.forEach((s, k) => {
+      const h = hOf(k, t), top = BASE - h, held = fired[k] > 0.5, dim = held ? 0.55 + 0.2 * Math.abs(Math.sin((t - s.at) * 2.2)) : 1;
+      // the stem: a tapered stroke with a gentle lean, small leaves where it has grown
+      const xAt = (y: number) => s.x + 10 * Math.sin((BASE - y) / 160 + k);
+      ctx.strokeStyle = s.col; ctx.globalAlpha = 0.95 * dim;
+      for (let y = BASE; y > top; y -= 8) { const y2 = Math.max(top, y - 8); ctx.lineWidth = 9 - 5 * (BASE - y) / 500; ctx.beginPath(); ctx.moveTo(xAt(y), y); ctx.lineTo(xAt(y2), y2); ctx.stroke(); }
+      for (let q = 1; q < 9; q++) { const y = BASE - q * 55; if (y < top + 30) break; const sd = q % 2 ? 1 : -1, L = 26 + 10 * ((q * 7 + k) % 3);
+        ctx.lineWidth = 2; ctx.globalAlpha = 0.7 * dim; ctx.beginPath(); ctx.moveTo(xAt(y), y); ctx.quadraticCurveTo(xAt(y) + sd * L * 0.6, y - 6, xAt(y) + sd * L, y - 20); ctx.stroke(); }
+      // sap: pulses rising up the stem; they crawl once the slowdown is on
+      ctx.fillStyle = s.col; ctx.globalAlpha = held ? 0 : 0.9;
+      for (let q = 0; q < 4; q++) { const ph = ((tau(t) * 0.55 + q / 4 + k * 0.13) % 1), y = BASE - ph * h; ctx.fillRect(xAt(y) - 4, y - 4, 8, 8); }
+      // the bud
+      ctx.globalAlpha = dim; ctx.beginPath(); ctx.arc(xAt(top), top, 7, 0, 6.283); ctx.fill();
+      // the clamp (as in P2-021): two steel jaws across the tip, joined behind it
+      if (fired[k] > 0) {
+        const gap = 34 - 22 * fired[k];
+        ctx.save(); ctx.translate(xAt(top), top); ctx.rotate(-Math.PI / 2); ctx.globalAlpha = fired[k]; ctx.fillStyle = STEEL;
+        ctx.fillRect(-4, -gap - 20, 12, 20); ctx.fillRect(-4, gap, 12, 20); ctx.fillRect(8, -gap - 20, 6, 2 * gap + 40); ctx.restore();
+        // the line flashes where it was crossed
+        const fl = 1 - u01(t, s.at, s.at + 0.8); if (fl > 0) { ctx.globalAlpha = fl; ctx.strokeStyle = WHITE; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(s.x - 70, LINE); ctx.lineTo(s.x + 70, LINE); ctx.stroke(); }
       }
+      ctx.globalAlpha = 1;
+    });
+    // the dial: the pace of all AI development
+    const dO = smooth(u01(t, c.broad - 0.1, c.broad + 0.4));
+    if (dO > 0) {
+      ctx.globalAlpha = dO; ctx.strokeStyle = STEEL; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(DIAL.x, DIAL.y, DIAL.r, Math.PI, 2 * Math.PI); ctx.stroke();
+      for (let q = 0; q <= 10; q++) { const an = Math.PI + Math.PI * q / 10, r0 = DIAL.r - (q % 5 ? 12 : 22);
+        ctx.beginPath(); ctx.moveTo(DIAL.x + Math.cos(an) * r0, DIAL.y + Math.sin(an) * r0); ctx.lineTo(DIAL.x + Math.cos(an) * DIAL.r, DIAL.y + Math.sin(an) * DIAL.r); ctx.stroke(); }
+      const an = Math.PI + Math.PI * pace;
+      ctx.strokeStyle = WHITE; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(DIAL.x, DIAL.y); ctx.lineTo(DIAL.x + Math.cos(an) * (DIAL.r - 18), DIAL.y + Math.sin(an) * (DIAL.r - 18)); ctx.stroke();
+      ctx.fillStyle = WHITE; ctx.beginPath(); ctx.arc(DIAL.x, DIAL.y, 8, 0, 6.283); ctx.fill();
+    }
+    // the safety tools: a steel gauge below its ready mark
+    const gO = smooth(u01(t, c.safety - 0.1, c.safety + 0.3));
+    if (gO > 0) {
+      const x0 = 590, x1 = 900, y = 760, lvl = x0 + (x1 - x0) * (0.18 + 0.22 * smooth(u01(t, c.safety, c.ready + 0.6))), mark = x0 + (x1 - x0) * 0.8;
+      ctx.globalAlpha = gO; ctx.strokeStyle = STEEL; ctx.lineWidth = 1.2; ctx.strokeRect(x0, y - 10, x1 - x0, 20);
+      ctx.fillStyle = STEEL; ctx.fillRect(x0 + 3, y - 7, lvl - x0 - 6, 14);
+      ctx.strokeStyle = WHITE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mark, y - 24); ctx.lineTo(mark, y + 24); ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    // one bold relay per epoch along the chain, hop by hop
-    const alive = GX.filter((_, i) => t >= BORN[i] + 0.3).length;
-    if (alive > 1) {
-      const a = Math.floor(hash(3, ep) * (alive - 1)), shown = Math.min(1, te / 0.3);
-      const x0 = GX[a] + (hash(5, ep) - 0.5) * GR[a] * 0.8, y0 = GY[a] + (hash(6, ep) - 0.5) * GR[a] * 0.6;
-      const x1 = GX[a + 1] + (hash(7, ep) - 0.5) * GR[a + 1] * 0.8, y1 = GY[a + 1] + (hash(8, ep) - 0.5) * GR[a + 1] * 0.6;
-      ctx.strokeStyle = INKS[1 + (ep % 6)]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * shown, y0 + (y1 - y0) * shown); ctx.stroke();
-      ctx.fillRect(x0 - 5, y0 - 5, 10, 10); if (shown >= 1) ctx.fillRect(x1 - 5, y1 - 5, 10, 10);
-    }
-    // the minds
-    for (let i = 0; i < GX.length; i++) {
-      const g = grow(i); if (g <= 0) continue;
-      const local = Math.max(0.01, (i === 5 ? tau(t) - tau(BORN[5]) : t - BORN[i]) * (i === 5 ? 1 : 1)) * (i >= 4 ? 1 : 1);
-      drawWith(ctx, minds[i], 0, false, i < 3 ? tau(t) + 9 + i * 3 : local + 0.4, GX[i], GY[i], GR[i] * 2.0 * (0.4 + 0.6 * g));
-    }
-    // the dangerous capability in the newest mind: a bold square ring round one cluster
-    if (cap > 0) {
-      const cx = GX[3] + 58, cy = GY[3] - 46, w = 64 * cap;
-      ctx.strokeStyle = INKS[2]; ctx.lineWidth = 2.5; ctx.globalAlpha = t > cCourse + 0.4 ? 0.35 : 1; ctx.strokeRect(cx - w / 2, cy - w / 2, w, w); ctx.globalAlpha = 1;
-    }
-    // the next generation waiting at the rule: a grey outline, pulsing
-    if (t >= cTrig + 0.2 && t < cCourse + 0.25) {
-      const p = 0.35 + 0.35 * Math.abs(Math.sin((t - cTrig) * 3.2));
-      ctx.strokeStyle = WHITE; ctx.globalAlpha = p; ctx.lineWidth = 1.2; ctx.setLineDash([4, 6]);
-      ctx.beginPath(); ctx.arc(GX[4], GY[4], GR[4] * 0.95, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-    }
-    // the rule: dashed while written, solid when it triggers, lifts away when the defences are ready
-    if (lift < 1) {
-      const y0 = 250 - 700 * lift, y1 = 840 - 700 * lift;
-      ctx.strokeStyle = WHITE; ctx.globalAlpha = (0.55 + 0.45 * solid) * (1 - lift); ctx.lineWidth = 1.2 + 0.8 * solid;
-      ctx.setLineDash(solid > 0.5 ? [] : [8, 8]); ctx.beginPath(); ctx.moveTo(RULE_X, y0); ctx.lineTo(RULE_X, y1); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-    }
-    // the safety tools gauge (steel): appears on "broader slowdown", sits below its mark
-    const ga = smooth(u01(t, cBroad, cBroad + 0.5));
-    if (ga > 0) {
-      const x0 = 610, x1 = 1310, y = 880, mark = x0 + (x1 - x0) * 0.8, lvl = x0 + (x1 - x0) * (0.18 + 0.4 * smooth(u01(t, cBroad + 0.3, cReady + 0.8)));
-      ctx.globalAlpha = ga; ctx.strokeStyle = STEEL; ctx.lineWidth = 1; ctx.strokeRect(x0, y - 9, x1 - x0, 18);
-      ctx.fillStyle = STEEL; ctx.fillRect(x0 + 2, y - 7, lvl - x0 - 4, 14);
-      ctx.strokeStyle = WHITE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mark, y - 22); ctx.lineTo(mark, y + 22); ctx.stroke(); ctx.globalAlpha = 1;
-    }
   }, [t]);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
-  const ga = a(cBroad);
+  // typing: each line is laid out in full and revealed left to right (no reflow; the text never changes size)
+  const typed = (s: string, a0: number, a1: number) => <span style={{clipPath: `inset(0 ${100 * (1 - u01(t, a0, a1))}% 0 0)`, display: 'inline-block'}}>{s}</span>;
+  const fire1 = Math.max(...stems.map((s) => (t > s.at && t < s.at + 1.0 ? 1 - u01(t, s.at + 0.3, s.at + 1.0) : 0)));
+  const fire2 = a(c.arent, 0.3);
+  const nFired = stems.filter((s) => t > s.at).length;
+  const ruleRow = (lines: string[], a0: number, a1: number, lit: number, n: number, y: number) => <div style={{position: 'absolute', left: 24, top: y, right: 24, padding: '6px 10px',
+    background: `rgba(175,183,194,${0.22 * lit})`, fontFamily: F_MACHINE, fontSize: 26, lineHeight: 1.45, color: WHITE}}>
+    <span style={{position: 'absolute', left: -2, top: 6, color: MIST, opacity: u01(t, a0 - 0.2, a0)}}>{n}</span>
+    <div style={{marginLeft: 26}}>{typed(lines[0], a0, a0 + (a1 - a0) * 0.45)}</div>
+    <div style={{marginLeft: 26}}>{typed(lines[1], a0 + (a1 - a0) * 0.5, a1)}</div>
+  </div>;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <Head t="Pauses as a matter of course" sub="illustrative" o={a(AT, 0.01)} />
-    <Lab x={RULE_X + 14} y={262} t="a rule: pause on a dangerous capability" size={20} mono c={MIST} o={1 - a(cCourse - 0.1)} />
-    <Lab x={GX[3] + 100} y={GY[3] - 132} t="dangerous capability" size={30} o={a(cTrig) * (1 - a(cCourse + 0.4))} />
-    <Lab x={GX[4] - 60} y={GY[4] + 190} t="paused" size={30} o={a(cTrig + 0.25) * (1 - a(cCourse))} />
-    <Lab x={GX[4] - 60} y={GY[4] + 190} t="defences ready: continue" size={30} o={a(cCourse + 0.1) * (1 - a(cBroad - 0.2))} />
-    <Lab x={610} y={812} t="safety tools" size={30} o={ga} />
-    <Lab x={610 + 700 * 0.8} y={912} t="ready" size={20} mono c={MIST} o={ga} center />
-    <Lab x={1340} y={862} t="not ready: everything slows" size={30} o={a(cSafety)} />
+    <Head t="Pauses as a matter of course" sub="illustrative" />
+    <div style={{position: 'absolute', left: CARD.x, top: CARD.y, width: CARD.w, height: 300, background: '#151922', outline: '1px solid rgba(175,183,194,0.45)'}}>
+      <div style={{position: 'absolute', left: 24, top: 16, fontFamily: F_MACHINE, fontSize: 22, letterSpacing: 4, color: MIST}}>RULES</div>
+      {ruleRow(R1, c.writ, c.writ + 1.0, fire1, 1, 58)}
+      {ruleRow(R2, c.broad, c.broad + 1.2, fire2, 2, 170)}
+      {nFired > 0 && <div style={{position: 'absolute', right: 24, top: 16, fontFamily: F_MACHINE, fontSize: 22, color: WHITE}}>rule 1 fired: {nFired}×</div>}
+    </div>
+    <Lab x={X1} y={LINE - 44} t="danger line" size={24} mono c={WHITE} o={0.85} right />
+    {stems.map((s) => <React.Fragment key={s.label}>
+      <div style={{position: 'absolute', left: s.x, top: BASE + 12, transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'pre', fontFamily: '"Archivo Variable", "Inter", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 28, lineHeight: 1.1, color: s.col}}>{s.label}</div>
+      {s.cross && <Lab x={s.x} y={LINE - 104} t="paused" size={30} o={a(s.at + 0.15)} center />}
+    </React.Fragment>)}
+    <Lab x={DIAL.x - DIAL.r - 10} y={DIAL.y + 10} t="slow" size={24} mono c={MIST} o={a(c.broad - 0.1)} />
+    <Lab x={DIAL.x + DIAL.r + 10} y={DIAL.y + 10} t="full" size={24} mono c={MIST} o={a(c.broad - 0.1)} right />
+    <Lab x={DIAL.x} y={DIAL.y + 40} t="pace of all AI development" size={28} o={a(c.broad - 0.1)} center />
+    <Lab x={590} y={700} t="safety tools" size={28} o={a(c.safety - 0.1)} />
+    <Lab x={590 + 310 * 0.8} y={790} t="ready" size={24} mono c={MIST} o={a(c.safety - 0.1)} center />
+    <Lab x={590} y={800} t="not ready" size={28} c={WHITE} o={a(c.arent)} />
     <Caption t="Illustrative: this film's proposal for automatic pause rules" o={a(AT + 0.3)} />
   </AbsoluteFill>;
 };

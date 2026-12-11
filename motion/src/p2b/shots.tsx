@@ -9,7 +9,7 @@ import {Pacing} from './Pacing';
 import {Pact} from './Pact';
 import {Chip} from './Chip';
 import {Clusters, Egress} from './Map';
-import {Testing} from './Testing';
+import {SixtyDays, Testing} from './Testing';
 import {Proof} from './Proof';
 import {Sensor} from './Sensor';
 import {PactGlobe, DawnGlobe} from './Globe';
@@ -34,9 +34,9 @@ export const SHOTS: Shot[] = [
   {id: 'P2-028 clusters', a: 72.453 + D49, b: 84.35 + D49, C: Clusters},
   {id: 'P2-029 egress', a: 84.35 + D49, b: 87.95 + D49, C: Egress},
   {id: 'P2-029b sensors', a: 87.95 + D49, b: 96.85 + D49, C: Sensor},
-  {id: 'P2-030 testing', a: 96.85 + D49, b: 111.95 + D49, C: () => <Testing at={96.85 + D49} />},
+  {id: 'P2-030 testing', a: 96.85 + D49, b: 111.95 + D49, C: Testing},
   {id: 'P2-030b proof', a: 111.95 + D49, b: 117.45 + D49, C: Proof},
-  {id: 'P2-030 testing (2)', a: 117.45 + D49, b: 126.913 + D49, C: () => <Testing at={117.45 + D49} />},
+  {id: 'P2-030c sixty days', a: 117.45 + D49, b: 126.913 + D49, C: SixtyDays},
   {id: 'P2-033a weights', a: 126.913 + D49, b: 132.223 + D49, C: Weights},
   {id: 'P2-033b whistleblowers', a: 132.223 + D49, b: 135.473 + D49, C: Whistle},
   {id: 'P2-033c dna', a: 135.473 + D49, b: 138.183 + D49, C: Dna},

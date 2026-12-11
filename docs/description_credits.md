@@ -177,3 +177,8 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Rain on dark volcanic stone: Pixabay video 121043 | Pixabay Content License (unchanged from v04)
 - Mining bar texture: frames of Pixabay video 119924 (terryvalle) | Pixabay Content License | https://pixabay.com/videos/id-119924/
 - NASA: Calcite quarry, Rogers City, Michigan, ISS013-E-14843 (public domain); Blue Marble (public domain); Bingham Canyon iss015e29867; Irrawaddy delta iss073e1197819
+
+## Part One Section A v09 (11 Dec)
+- NASA: Discover supercomputer, NASA Center for Climate Simulation, Goddard, photo NASA/Pat Izzo (public domain; images.nasa.gov GSFC_20171208_Archive_e002027), A14 (also captioned on screen)
+- METR, "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026", 5 Nov 2026 (page shown at A12) · https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/
+- AECI scores: Kaplan, "Measuring model capabilities for pacing the frontier", Anthropic, 4 Dec 2026 (A12 chart)

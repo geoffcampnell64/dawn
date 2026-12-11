@@ -85,7 +85,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
   const early = 1 - smooth(lin(yMax, 41, 70));                     // labels tied to the 0-40 view fade as the zoom begins
   const prevA = smooth(lin(yMax, 48, 90));                          // the previous view, shrinking to a box
   const ticks: [number, number][] = (() => { const m = new Map<number, number>();
-    for (const st of STEPS) { const a = smooth(lin(((PB - PT) * st) / yMax, 50, 90)); if (a <= 0.01) continue;
+    for (const st of STEPS) { const a = smooth(lin(((PB - PT) * st) / yMax, 60, 100)); if (a <= 0.01) continue;
       for (let v = st; v <= yMax * 1.001; v += st) m.set(v, Math.max(m.get(v) ?? 0, a)); }
     return [...m.entries()]; })();
   const barsA = 1 - smooth(lin(T, cClose + 0.4, cClose + 0.9));   // 756 million held ~1 s before the re-axis
@@ -148,13 +148,13 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
     if (ph === 'e' && panelsA > 0) {
       // v07 (N9): who is ahead, filled between the two curves: warm while people lead, cool once machines lead; the crossing is
       // where the colour flips. A soft glow under each line so the dashed lines read on black.
-      const lead = (hum: (x: number) => number, mac: (x: number) => number, yp: (v: number) => number, cross: number, end: number, warm: string, cool: string, a: number) => {
+      const lead = (hum: (x: number) => number, mac: (x: number) => number, yp: (v: number) => number, cross: number, end: number, warm: string, cool: string, a: number, coolA = 0.32) => {
         if (end <= 2027.01 || a <= 0) return;
         const seg = (x0: number, x1: number, col: string, al: number) => { if (x1 <= x0) return; const n = 80; ctx.beginPath();
           for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n; i ? ctx.lineTo(xp(x), yp(hum(x))) : ctx.moveTo(xp(x), yp(hum(x))); }
           for (let i = n; i >= 0; i--) { const x = x0 + ((x1 - x0) * i) / n; ctx.lineTo(xp(x), yp(mac(x))); }
           ctx.closePath(); ctx.globalAlpha = al * a; ctx.fillStyle = col; ctx.fill(); };
-        seg(2027, Math.min(cross, end), warm, 0.3); seg(cross, end, cool, 0.32);
+        seg(2027, Math.min(cross, end), warm, 0.3); seg(cross, end, cool, coolA);
         ctx.save(); ctx.filter = 'blur(7px)'; ctx.lineWidth = 9; ctx.globalAlpha = 0.45 * a;
         for (const [f, c] of [[hum, warm], [mac, cool]] as [(x: number) => number, string][]) { ctx.strokeStyle = c; ctx.beginPath();
           for (let i = 0; i <= 80; i++) { const x = 2027 + ((end - 2027) * i) / 80; i ? ctx.lineTo(xp(x), yp(f(x))) : ctx.moveTo(xp(x), yp(f(x))); } ctx.stroke(); }
@@ -162,7 +162,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
       };
       const machC = (x: number) => Math.min(10.6, machT(x));
       lead(peopleP, robotP, ypP, crossP, hEnd, PEOPLE, ROBOT, lineA * panelsA);
-      lead(humT, machC, ypT, crossT, headT, IVORY, MACHINE, rise * panelsA);
+      lead(humT, machC, ypT, crossT, headT, IVORY, MACHINE, rise * panelsA, 0.2);   // machines run off this axis: a lighter fill
       ctx.globalAlpha = 1;
     }
     if (ph === 'f' || fA > 0) {

@@ -1,100 +1,144 @@
-// P2-030+031 · L53 "The second requirement is independent testing before any model is used to build its successor …
-// until people outside the company have had a real look at it." (span 75.2 -> 100.0). One continuous MINDS shot, the rhyme of
-// P2-007 (the same system, the same test frame, the same DRIFT ink). The successor waits as a grey outline behind a hairline.
-// "Outside evaluators": ember squares (people) come in from outside the company's boundary and check nodes. "behaves
-// differently when it thinks it's being watched": the test frame comes down; inside it the system looks right, but an
-// evaluator's window catches the DRIFT ink. "abilities have jumped": a capability trace beside it steps up, and is marked.
-// "about sixty days": sixty day-cells fill under the gate. On "a real look at it" the last day fills, the gate lifts and the
-// successor takes its inks. Played in two parts around P2-030b (the proof beat): `at` = this part's span start; the picture is
-// a function of span time, so part two resumes exactly where the story is.
+// P2-030 · L53 "The second requirement is independent testing before any model is used to build its successor. Outside
+// evaluators check each new system for signs that it behaves differently when it thinks it's being watched, or that its
+// abilities have jumped in ways nobody expected." (span 96.85+D -> 111.95+D)
+// Audit (N14, cut-and-return): no minds and no split. The model is the sealed box of the proof beat (P2-030b, which follows),
+// its successor a dashed outline held behind a steel gate inside the lab. Outside evaluators (ember figures) come in from
+// outside the lab's line and run an evaluation panel, row by row: "watched / thinks it's unwatched": two behaviour traces run
+// together, then part on "differently" (the unwatched one in the drift ink) and the row flags; "abilities vs expected": a
+// stepped trace climbs inside its expected band, then jumps out of it on "jumped", flagged. Illustrative.
+// P2-030c · "This plan allows about sixty days for it … until people outside the company have had a real look at it."
+// (span 117.45+D -> 126.913+D): a different picture, not a return: a sixty-day wall calendar (the Pacing calendar's day cells,
+// ember) fills from "sixty" to "look"; below it the lab strip; on "a real look" the gate lifts and the successor is built.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {buildMind} from '../abstract/Neural';
-import {Caption, EMB, Head, Lab, MIST, WHITE, cue, drawWith, driftIndex, hash, smooth, snap, u01, useCanvas, useT, D49} from './kit';
+import {F_MACHINE} from '../lib/theme';
+import {INKS} from '../abstract/Neural';
+import {Caption, D49, DRIFT, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT} from './kit';
 
-const M = {x: 600, y: 540, R: 400}, S = {x: 1530, y: 470, R: 230}, GATE = 1130;
-const CO = {x: 150, y: 220, w: 900, h: 640};     // the company
+const LIME = INKS[1];
+// a sealed model box (as in P2-030b): front face at (x, y), side s; `ghost` = a dashed outline not yet built
+export const ModelBox: React.FC<{x: number; y: number; s: number; o?: number; ghost?: number}> = ({x, y, s, o = 1, ghost = 0}) => {
+  const d = s * 0.32, face = `M ${x} ${y} h ${s} v ${s} h ${-s} Z`, top = `M ${x} ${y} l ${d} ${-d * 0.6} h ${s} l ${-d} ${d * 0.6} Z`, side = `M ${x + s} ${y} l ${d} ${-d * 0.6} v ${s} l ${-d} ${d * 0.6} Z`;
+  const solid = 1 - ghost;
+  return <g opacity={o}>
+    {[top, side, face].map((p, i) => <path key={i} d={p} fill={['#0f1720', '#0a1016', '#0d141b'][i]} fillOpacity={solid} stroke={ghost > 0.5 ? WHITE : LIME} strokeOpacity={ghost > 0.5 ? 0.6 : 1} strokeWidth={2} strokeDasharray={ghost > 0.5 ? '6 7' : undefined} />)}
+    {solid > 0.5 && <g transform={`translate(${x + s / 2} ${y + s - s * 0.2})`}><rect x={-12} y={-4} width={24} height={19} fill="none" stroke={LIME} strokeWidth={2} /><path d="M -7 -4 v -7 a 7 7 0 0 1 14 0 v 7" fill="none" stroke={LIME} strokeWidth={2} /></g>}
+  </g>;
+};
+// an evaluator: a simple ember figure (head + shoulders), the film's people
+const Person: React.FC<{x: number; y: number; o?: number}> = ({x, y, o = 1}) => <g opacity={o} transform={`translate(${x} ${y})`}>
+  <circle cx={0} cy={-26} r={9} fill={EMB.hot} /><path d="M -15 6 v -8 a 15 13 0 0 1 30 0 v 8 Z" fill={EMB.hot} /></g>;
 
-export const Testing: React.FC<{at?: number}> = ({at: AT = 96.85 + D49}) => {
-  const t = useT(AT);
-  const c = useMemo(() => ({ind: cue('L53', 'independent'), succ: cue('L53', 'successor'), out: cue('L53', 'outside'), beh: cue('L53', 'behaves'), wat: cue('L53', 'watched'),
-    abil: cue('L53', 'abilities'), jump: cue('L53', 'jumped'), sixty: cue('L53', 'sixty'), real: cue('L53', 'real'), look: cue('L53', 'look')}), []);
-  const mind = useMemo(() => buildMind(4100 + 9 * 977, 1500, 3000, 130, true), []);
-  const succ = useMemo(() => buildMind(9911, 900, 1800, 130, true), []);
-  const dM = useMemo(() => driftIndex(mind), [mind]);
-  const down = smooth(u01(t, c.beh - 0.3, c.beh + 0.4)), up = smooth(u01(t, c.abil - 0.4, c.abil + 0.2));
-  const frameY = -760 * (1 - down) - 800 * up;
-  const days = Math.min(60, Math.floor(Math.max(0, t - c.sixty) / (c.look + 0.3 - c.sixty) * 60));
-  const open = smooth(u01(t, c.look + 0.35, c.look + 0.9));
-  const ppl = smooth(u01(t, c.out - 0.2, c.out + 1.0));
-  const canvas = useCanvas((ctx) => {
-    const ep = Math.floor(t / 0.8);
-    // the company's boundary
-    ctx.strokeStyle = MIST; ctx.globalAlpha = 0.6; ctx.lineWidth = 1; ctx.setLineDash([3, 6]); ctx.strokeRect(CO.x, CO.y, CO.w, CO.h); ctx.setLineDash([]); ctx.globalAlpha = 1;
-    // the system: drift hidden (it looks right) unless an evaluator's window catches it
-    drawWith(ctx, mind, dM, false, t + 6, M.x, M.y, M.R);
-    const win = t > c.beh + 0.6 && t < c.abil + 1.5 ? smooth(u01(t, c.beh + 0.6, c.beh + 1.1)) : 0;
-    const WX = M.x + 40, WY = M.y - 150, WW = 190, WH = 150;
-    if (win > 0) {
-      ctx.save(); ctx.beginPath(); ctx.rect(WX, WY, WW * win, WH); ctx.clip(); ctx.fillStyle = '#000'; ctx.fillRect(WX, WY, WW, WH);
-      drawWith(ctx, mind, dM, true, t + 6, M.x, M.y, M.R); ctx.restore();
-      ctx.strokeStyle = EMB.hot; ctx.lineWidth = 2; ctx.strokeRect(WX, WY, WW * win, WH);
-    }
-    // the test frame (as in P2-007)
-    if (down > 0 && up < 1) { ctx.strokeStyle = WHITE; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.6; ctx.strokeRect(M.x - 430, M.y - 400 + frameY, 860, 800); ctx.globalAlpha = 1; }
-    // the successor: grey outline until the gate opens, then its inks
-    if (t >= c.succ - 0.3) {
-      const a = smooth(u01(t, c.succ - 0.3, c.succ + 0.3));
-      if (open > 0) { ctx.globalAlpha = open; drawWith(ctx, succ, 0, false, t - c.look + 0.2, S.x, S.y, S.R); ctx.globalAlpha = 1; }
-      if (open < 1) { const p = 0.4 + 0.3 * Math.abs(Math.sin(t * 2.4)); ctx.strokeStyle = WHITE; ctx.globalAlpha = a * p * (1 - open); ctx.setLineDash([4, 7]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(S.x, S.y, S.R * 0.9, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
-    }
-    // the gate between them
-    const g = smooth(u01(t, c.ind, c.ind + 0.5)) * (1 - open);
-    if (g > 0) { ctx.strokeStyle = WHITE; ctx.globalAlpha = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(GATE, 220 - 600 * open); ctx.lineTo(GATE, 800 - 600 * open); ctx.stroke(); ctx.globalAlpha = 1; }
-    // the people: ember squares from outside the company, each checking one node at a time (slower than the machines)
-    if (ppl > 0) {
-      for (let p = 0; p < 6; p++) {
-        const px = 260 + p * 120, py = CO.y + CO.h + 62 - 60 * (1 - ppl) + (p % 2) * 16;
-        ctx.globalAlpha = ppl; ctx.fillStyle = EMB.hot; ctx.fillRect(px - 7, py - 7, 14, 14);
-        const ce = Math.floor((t - c.out + p * 0.41) / 1.3), ct = (t - c.out + p * 0.41) - ce * 1.3;
-        if (t > c.out + 0.6) {
-          let nx = M.x + (hash(p * 7, ce) - 0.5) * 520, ny = M.y + (hash(p * 9, ce) - 0.5) * 420;
-          if (win > 0.5 && p === 2) { nx = WX + WW / 2; ny = WY + WH; }
-          const k = snap(ct / 0.35);
-          ctx.strokeStyle = EMB.ember; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.85;
-          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + (nx - px) * k, py + (ny - py) * k); ctx.stroke();
-          if (k > 0.98) { ctx.lineWidth = 2; ctx.strokeRect(nx - 7, ny - 7, 14, 14); }
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-    // the capability trace: flat, then a jump (marked by the evaluators)
-    const tr = smooth(u01(t, c.abil - 0.5, c.abil)), jmp = snap(u01(t, c.jump, c.jump + 0.25));
-    if (tr > 0) {
-      const x0 = 760, x1 = 1020, y0 = 830;
-      ctx.globalAlpha = tr; ctx.strokeStyle = WHITE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0);
-      ctx.lineTo(x0 + 170, y0 - 14); ctx.lineTo(x0 + 170, y0 - 14 - 70 * jmp); ctx.lineTo(x0 + 170 + (x1 - x0 - 170) * jmp, y0 - 18 - 70 * jmp); ctx.stroke();
-      if (jmp > 0.9) { ctx.strokeStyle = EMB.hot; ctx.lineWidth = 2; ctx.strokeRect(x0 + 150, y0 - 104, 44, 100); }
-      ctx.globalAlpha = 1;
-    }
-    // sixty day-cells under the gate
-    if (t > c.sixty - 0.2) {
-      const a = smooth(u01(t, c.sixty - 0.2, c.sixty + 0.3)), X0 = 1235, Y0 = 860;
-      for (let d = 0; d < 60; d++) { const x = X0 + d * 10; ctx.globalAlpha = a; if (d < days) { ctx.fillStyle = EMB.ember; ctx.fillRect(x, Y0, 7, 18); } else { ctx.strokeStyle = MIST; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, Y0 + 0.5, 6, 17); } }
-      ctx.globalAlpha = 1;
-    }
-    void ep;
-  }, [t]);
+const LAB = {x: 110, y: 240, w: 760, h: 600};
+const MB = {x: 190, y: 470, s: 190}, SB = {x: 610, y: 470, s: 190}, GATE = 520;
+const PANEL = {x: 1000, y: 240, w: 820, h: 600};
+
+export const Testing: React.FC = () => {
+  const AT = 96.85 + D49, t = useT(AT);
+  const c = useMemo(() => ({ind: cue('L53', 'independent'), succ: cue('L53', 'successor'), out: cue('L53', 'Outside'), check: cue('L53', 'check'), signs: cue('L53', 'signs'),
+    beh: cue('L53', 'behaves'), diff: cue('L53', 'differently'), wat: cue('L53', 'watched'), abil: cue('L53', 'abilities'), jump: cue('L53', 'jumped'), exp: cue('L53', 'expected')}), []);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
+  const ppl = smooth(u01(t, c.out - 0.2, c.out + 0.9));
+  const split = smooth(u01(t, c.diff, c.diff + 0.9)), jump = snap(u01(t, c.jump, c.jump + 0.25));
+  // row traces (panel coordinates): time runs left to right while each row is being run
+  const RA = {x: PANEL.x + 40, y: PANEL.y + 150, w: 560, h: 120}, RB = {x: PANEL.x + 40, y: PANEL.y + 400, w: 560, h: 130};
+  const canvas = useCanvas((ctx) => {
+    // row A: behaviour when watched (white) and when it thinks it's unwatched (drift ink); identical until "differently"
+    const runA = u01(t, c.check, c.wat + 0.6);
+    if (runA > 0) {
+      const n = Math.floor(runA * 140);
+      for (const k of [0, 1]) {
+        ctx.strokeStyle = k ? DRIFT : WHITE; ctx.lineWidth = k ? 2.4 : 2; ctx.globalAlpha = 0.95; ctx.beginPath();
+        for (let i = 0; i <= n; i++) { const u = i / 140, tt = c.check + u * (c.wat + 0.6 - c.check);
+          const base = RA.y + RA.h * 0.55 + 14 * Math.sin(i * 0.35) + 8 * (hash(i, 3) - 0.5);
+          const off = k ? -RA.h * 0.5 * smooth(u01(tt, c.diff, c.diff + 0.9)) * (0.8 + 0.2 * hash(i, 9)) : 0;
+          const x = RA.x + u * RA.w, y = base + off + (k ? 3 : 0); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.stroke();
+      }
+    }
+    // row B: capability across checkpoints, inside its expected band until it jumps
+    const runB = u01(t, c.abil - 0.6, c.jump + 0.25);
+    if (runB > 0) {
+      const lo = (u: number) => RB.y + RB.h - 20 - u * 50, hi = (u: number) => RB.y + RB.h - 60 - u * 50;
+      ctx.fillStyle = 'rgba(175,183,194,0.14)'; ctx.beginPath(); ctx.moveTo(RB.x, lo(0)); ctx.lineTo(RB.x + RB.w, lo(1)); ctx.lineTo(RB.x + RB.w, hi(1)); ctx.lineTo(RB.x, hi(0)); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = STEEL; ctx.setLineDash([6, 6]); ctx.lineWidth = 1; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.moveTo(RB.x, hi(0)); ctx.lineTo(RB.x + RB.w, hi(1)); ctx.stroke(); ctx.setLineDash([]);
+      const steps = 10, ns = Math.floor(runB * steps); ctx.strokeStyle = LIME; ctx.lineWidth = 3; ctx.globalAlpha = 1; ctx.beginPath();
+      for (let i = 0; i <= ns; i++) { const u = i / steps, last = i >= 9;
+        const y = (lo(u) + hi(u)) / 2 + 6 * (hash(i, 5) - 0.5) - (last ? (RB.h + 10) * jump * u01(i, 8.5, 9.5) : 0);
+        const x0 = RB.x + u * RB.w, x1 = RB.x + (i + 1) / steps * RB.w;
+        i ? ctx.lineTo(x0, y) : ctx.moveTo(x0, y); ctx.lineTo(Math.min(x1, RB.x + RB.w), y); }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // the evaluators' probe: an ember hairline from the panel into the lab, onto the model
+    if (ppl > 0) { ctx.strokeStyle = EMB.hot; ctx.globalAlpha = 0.7 * ppl; ctx.lineWidth = 1.4; ctx.setLineDash([3, 6]); ctx.lineDashOffset = -t * 30;
+      ctx.beginPath(); ctx.moveTo(PANEL.x, PANEL.y + 300); ctx.lineTo(MB.x + MB.s + 40, MB.y + MB.s / 2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+  }, [t]);
+  const scanA = t > c.check && t < c.wat + 0.6, scanB = t > c.abil - 0.6 && t < c.jump + 0.25;
+  const row = (y: number, q: string, on: number, flag: string, fl: number, running: boolean) => <>
+    <div style={{position: 'absolute', left: PANEL.x + 40, top: y, fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: on}}>{q}</div>
+    <div style={{position: 'absolute', right: 1920 - PANEL.x - PANEL.w + 30, top: y + 120, fontFamily: F_MACHINE, fontSize: 26, color: fl > 0.5 ? EMB.hot : MIST, opacity: on, textAlign: 'right'}}>
+      {fl > 0.5 ? flag : running ? 'running' + '.'.repeat(1 + Math.floor(t * 3) % 3) : ''}</div>
+    {fl > 0 && <div style={{position: 'absolute', right: 1920 - PANEL.x - PANEL.w + 30, top: y + 60, width: 86, height: 50, border: `3px solid ${EMB.hot}`, opacity: fl,
+      fontFamily: F_MACHINE, fontSize: 30, color: EMB.hot, textAlign: 'center', lineHeight: '44px'}}>✗</div>}
+  </>;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <Head t="Independent testing" sub="before any model builds its successor" o={a(AT, 0.01)} />
-    <Lab x={CO.x + 12} y={CO.y + 8} t="the company" size={20} mono c={MIST} />
-    <Lab x={S.x} y={S.y + S.R + 10} t={open > 0.5 ? 'successor: may now be built' : 'successor: waits'} size={30} center o={a(c.succ - 0.3)} />
-    <Lab x={980} y={CO.y + CO.h + 52} t="outside evaluators" size={30} o={ppl} />
-    <Lab x={M.x + 250} y={M.y - 215} t="different when watched?" size={22} mono c={EMB.hot} o={a(c.wat - 0.2) * (1 - a(c.abil + 1.4))} />
-    <Lab x={760} y={692} t="abilities jumped?" size={22} mono c={EMB.hot} o={a(c.jump + 0.2)} />
-    <Lab x={1235} y={820} t={`this plan: about sixty days · day ${days}`} size={22} mono c={WHITE} o={a(c.sixty - 0.2)} />
+    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      <rect x={LAB.x} y={LAB.y} width={LAB.w} height={LAB.h} fill="none" stroke={MIST} strokeOpacity={0.6} strokeDasharray="3 6" />
+      <ModelBox {...MB} />
+      <ModelBox {...SB} ghost={1} o={a(c.succ - 0.3) * (0.55 + 0.3 * Math.abs(Math.sin(t * 2.2)))} />
+      <line x1={MB.x + MB.s + 70} y1={MB.y + MB.s / 2} x2={GATE - 14} y2={MB.y + MB.s / 2} stroke={WHITE} strokeWidth={1.4} opacity={a(c.succ - 0.3)} />
+      <rect x={GATE - 6} y={MB.y - 60 + 30 * (1 - a(c.ind, 0.3))} width={12} height={MB.s + 120} fill={STEEL} opacity={a(c.ind, 0.3)} />
+      <rect x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} fill="#151922" stroke={STEEL} strokeOpacity={0.45} opacity={a(c.ind, 0.5)} />
+      {[0, 1, 2, 3].map((k) => <Person key={k} x={PANEL.x + PANEL.w - 220 + k * 50 + 260 * (1 - ppl)} y={PANEL.y - 18} o={ppl * (k < 3 || ppl > 0.9 ? 1 : 0)} />)}
+    </svg>
+    <Head t="Independent testing" sub="before any model builds its successor" />
+    <Lab x={LAB.x + 16} y={LAB.y + 12} t="the lab" size={24} mono c={MIST} />
+    <Lab x={MB.x + MB.s / 2} y={MB.y + MB.s + 24} t="new model" size={28} center />
+    <Lab x={SB.x + SB.s / 2 + 20} y={SB.y + SB.s + 24} t="its successor: waits" size={28} center o={a(c.succ - 0.2)} />
+    <Lab x={PANEL.x + 24} y={PANEL.y + 20} t="OUTSIDE EVALUATORS' TESTS" size={22} mono c={MIST} o={a(c.ind, 0.5)} />
+    <Lab x={PANEL.x + PANEL.w - 230} y={PANEL.y - 84} t="outside evaluators" size={28} c={EMB.hot} o={ppl} right />
+    {row(PANEL.y + 80, 'behaves the same when it thinks no one is watching?', a(c.check - 0.3), 'differs', smooth(u01(t, c.wat - 0.1, c.wat + 0.2)), scanA)}
+    <Lab x={RA.x + RA.w + 14} y={RA.y + RA.h * 0.55 - 4} t="watched" size={22} mono c={WHITE} o={a(c.check)} />
+    <Lab x={RA.x + RA.w + 14} y={RA.y + RA.h * 0.05} t="unwatched" size={22} mono c={DRIFT} o={split} />
+    {row(PANEL.y + 330, 'abilities within what was expected?', a(c.abil - 0.7), 'unexpected jump', jump, scanB)}
+    <Lab x={RB.x + RB.w * 0.15} y={RB.y + RB.h - 26} t="expected" size={22} mono c={STEEL} o={a(c.abil - 0.4)} />
+    <Caption t="Illustrative: pre-deployment evaluations by outside testers (behaviour when it believes it is unobserved; unexpected capability jumps)" o={a(AT, 0.3)} />
+  </AbsoluteFill>;
+};
+
+export const SixtyDays: React.FC = () => {
+  const AT = 117.45 + D49, t = useT(AT);
+  const c = useMemo(() => ({sixty: cue('L53', 'sixty'), days: cue('L53', 'days'), next: cue('L53', 'next'), out: cue('L53', 'outside', 2), real: cue('L53', 'real'), look: cue('L53', 'look')}), []);
+  const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
+  const days = Math.floor(60 * u01(t, c.sixty, c.look + 0.15));
+  const open = smooth(u01(t, c.look + 0.2, c.look + 0.8)), built = smooth(u01(t, c.look + 0.5, c.look + 1.4));
+  const P = {x: 360, y: 250, w: 560, h: 420, gap: 40};
+  const S = {mb: {x: 600, y: 790, s: 120}, gate: 800, sb: {x: 900, y: 790, s: 120}};
+  return <AbsoluteFill style={{background: '#000'}}>
+    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      {[0, 1].map((p) => { const x0 = P.x + p * (P.w + P.gap);
+        return <g key={p} opacity={a(AT + 0.1 + 0.2 * p)}>
+          <rect x={x0} y={P.y} width={P.w} height={P.h} fill="#0d0d0d" stroke={WHITE} strokeOpacity={0.55} strokeWidth={1.4} />
+          <rect x={x0} y={P.y} width={P.w} height={56} fill="rgba(245,230,222,0.08)" />
+          <text x={x0 + 24} y={P.y + 38} fill={WHITE} fontFamily={F_MACHINE} fontSize={26}>{p ? 'days 31-60' : 'days 1-30'}</text>
+          {Array.from({length: 30}, (_, d) => { const k = p * 30 + d, cx = x0 + 28 + (d % 7) * 74, cy = P.y + 80 + Math.floor(d / 7) * 66, on = k < days;
+            return <g key={d}><rect x={cx} y={cy} width={58} height={50} fill={on ? (k === days - 1 && days < 60 ? WHITE : EMB.hot) : 'none'} stroke={MIST} strokeOpacity={on ? 0 : 0.35} />
+              <text x={cx + 6} y={cy + 20} fill={on ? '#1a0c06' : MIST} fillOpacity={on ? 0.8 : 0.5} fontFamily={F_MACHINE} fontSize={15}>{k + 1}</text></g>; })}
+        </g>; })}
+      {/* the lab strip: model, gate, successor */}
+      <ModelBox {...S.mb} />
+      <line x1={S.mb.x + S.mb.s + 44} y1={S.mb.y + S.mb.s / 2} x2={S.sb.x - 10} y2={S.sb.y + S.mb.s / 2} stroke={WHITE} strokeWidth={1.4} opacity={0.8} />
+      <rect x={S.gate - 6} y={S.mb.y - 40 - 260 * open} width={12} height={S.mb.s + 80} fill={STEEL} opacity={1 - open} />
+      <ModelBox {...S.sb} ghost={1 - built} o={0.6 + 0.4 * built} />
+    </svg>
+    <Head t="About sixty days" sub="this film's plan: no frontier model builds the next until outsiders have looked" />
+    <Lab x={1560} y={P.y + 40} t={`day ${Math.max(days, 0)}`} size={42} o={a(c.sixty - 0.2)} />
+    <Lab x={1560} y={P.y + 110} t="outside evaluators" size={28} c={EMB.hot} o={a(c.out - 0.2)} />
+    <Lab x={1560} y={P.y + 150} t="have a real look" size={28} c={EMB.hot} o={a(c.real - 0.2)} />
+    <Lab x={S.mb.x + S.mb.s / 2} y={S.mb.y + S.mb.s + 22} t="model" size={26} center />
+    <Lab x={S.sb.x + S.sb.s / 2 + 20} y={S.sb.y + S.sb.s + 22} t={built > 0.5 ? 'the next one: built' : 'the next one: waits'} size={26} center />
     <Caption t="Illustrative. About sixty days is this film's plan, not an existing rule." o={a(AT, 0.3)} />
   </AbsoluteFill>;
 };

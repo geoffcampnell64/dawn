@@ -1,65 +1,69 @@
-// P2-023b · L47 end "In an economic model published by Anthropic this month, freezing computing power and staff delayed the
-// fastest takeoffs by only about three months. Waiting three months before using each new model to build the next delayed
-// them by about eight." (span 32.1 -> 46.7, held into the first words of L49).
-// Two bars on a linear months axis (0-12). Model results, so the bars are ember outlines with a hatch, never solid: a human
-// policy choice (ember) acting on machine progress (the cool zero line = the fastest takeoffs with no pacing). Bar 1 lands on
-// "three", bar 2 on "eight". Values drawn at the paper's medians (3.4, 7.9 months), labelled "about 3" / "about 8" as said.
+// P2-023b · L47 end "In an economic model published by Anthropic in December 2026, freezing computing power and staff delayed
+// the fastest takeoffs by only about three months. Waiting three months before using each new model to build the next delayed
+// them by about eight." (span 32.16 -> L49 + 0.6 s). Re-take of 11 Dec ("in December 2026").
+// Geoff (11 Dec): no hatched bars on black; time as a calendar. Two rows of month pages on one linear scale (ten empty page
+// slots each, one page = one month = 30 day cells). The fastest takeoff (machine, cool) is a marker at the left of each row.
+// "delayed ... about three": the freeze row fills day by day, page after page, and pushes the takeoff marker 3.4 months right
+// (three full pages, the fourth 40% filled: the paper's median); "about eight": the wait row fills 7.9 pages. Days are ember:
+// a human policy choice buying time. Values drawn at the medians (3.4, 7.9 months), labelled "about 3" / "about 8" as said.
 // Source: Jones et al., "Recursive Self-Improvement and the Pace of AI Progress", Anthropic Institute WP 2026-04, Table 1
 // (explosive cases, median delay to AECI 300).
-import React from 'react';
+import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {C} from '../lib/theme';
-import {Caption, EMB, Head, Lab, MIST, WHITE, cue, smooth, u01, useT} from './kit';
+import {C, F_MACHINE} from '../lib/theme';
+import {Caption, EMB, Head, Lab, MIST, WHITE, cue, lineSpan, smooth, u01, useCanvas, useT} from './kit';
 
-const AT = 32.1, END = 46.7;
-const L = 230, R = 1700, MMAX = 12, AY = 820;                 // axis: 0-12 months, linear
-const xm = (m: number) => L + (m / MMAX) * (R - L);
-const BARS = [
-  {v: 3.4, y: 410, h: 100, label: 'freeze compute and staff', val: 'about 3 months'},
-  {v: 7.9, y: 630, h: 100, label: 'wait 3 months before using each new model', val: 'about 8 months'},
+const AT = 32.16;
+const X0 = 250, STEP = 152, PW = 136, PH = 150, SLOTS = 10, DAYS = 30;
+const ROWS = [
+  {y: 330, v: 3.4, label: 'freeze computing power and staff', val: 'about 3 months'},
+  {y: 650, v: 7.9, label: 'wait 3 months before using each new model to build the next', val: 'about 8 months'},
 ];
 
 export const Pacing: React.FC = () => {
   const t = useT(AT);
-  const c = {
-    model: cue('L47', 'economic'), freeze: cue('L47', 'freezing'), d1: cue('L47', 'delayed', 1), three: cue('L47', 'three', 1),
-    wait: cue('L47', 'Waiting'), build: cue('L47', 'build'), eight: cue('L47', 'eight'),
-  };
+  const c = useMemo(() => ({freeze: cue('L47', 'freezing'), d1: cue('L47', 'delayed', 1), three: cue('L47', 'three', 1), wait: cue('L47', 'Waiting'),
+    each: cue('L47', 'each'), eight: cue('L47', 'eight'), end: lineSpan('L49') + 0.6}), []);
+  const fill = [u01(t, c.d1, c.three), u01(t, c.each, c.eight)];            // linear in time: a day is a day
+  const canvas = useCanvas((ctx) => {
+    ROWS.forEach((r, i) => {
+      const days = Math.floor(fill[i] * r.v * DAYS + 1e-6), quiet = 1 - 0.75 * smooth(u01(t, i ? c.eight : c.three, (i ? c.eight : c.three) + 0.3));
+      for (let m = 0; m < SLOTS; m++) {
+        const x = X0 + m * STEP, appear = smooth(u01(t, AT + 0.15 + 0.07 * m + 0.35 * i, AT + 0.5 + 0.07 * m + 0.35 * i));
+        if (appear <= 0) continue;
+        const got = Math.max(0, Math.min(DAYS, days - m * DAYS));
+        // the page: outline; header band lights once the month has begun
+        ctx.globalAlpha = appear * (got > 0 ? 1 : 0.4 * quiet); ctx.strokeStyle = got > 0 ? WHITE : MIST; ctx.lineWidth = 1.2; ctx.strokeRect(x, r.y, PW, PH);
+        if (got > 0) { ctx.fillStyle = 'rgba(245,230,222,0.10)'; ctx.fillRect(x, r.y, PW, 34); }
+        // the days: 7 columns, ember once counted, the newest a brighter flash
+        for (let d = 0; d < DAYS; d++) {
+          const cx = x + 6 + (d % 7) * 18, cy = r.y + 42 + Math.floor(d / 7) * 21;
+          if (d < got) { ctx.globalAlpha = 1; ctx.fillStyle = d === got - 1 && got < DAYS && fill[i] < 1 ? WHITE : EMB.hot; ctx.fillRect(cx, cy, 14, 14); }
+          else { ctx.globalAlpha = appear * 0.28 * (got > 0 ? 1 : quiet); ctx.strokeStyle = MIST; ctx.lineWidth = 1; ctx.strokeRect(cx + 0.5, cy + 0.5, 13, 13); }
+        }
+      }
+      // the fastest takeoff: a cool marker pushed right by the days
+      const mx = X0 - 14 + (days / DAYS) * STEP, pulse = 0.75 + 0.25 * Math.sin(t * 3.2 + i);
+      ctx.globalAlpha = smooth(u01(t, AT, AT + 0.5)) * pulse; ctx.strokeStyle = C.machine_cool; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(mx, r.y - 16); ctx.lineTo(mx, r.y + PH + 16); ctx.stroke();
+      ctx.fillStyle = C.machine_cool; ctx.beginPath(); ctx.moveTo(mx - 9, r.y - 26); ctx.lineTo(mx + 9, r.y - 26); ctx.lineTo(mx, r.y - 14); ctx.fill();
+      // where it would have been with no pacing
+      if (days > 0) { ctx.globalAlpha = 0.5; ctx.setLineDash([5, 6]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X0 - 14, r.y - 16); ctx.lineTo(X0 - 14, r.y + PH + 16); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.globalAlpha = 1;
+    });
+  }, [t]);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
-  const grow = [smooth(u01(t, c.d1, c.three)), smooth(u01(t, c.build, c.eight))];
-  const lab = [a(c.freeze - 0.1), a(c.wait - 0.1)], val = [a(c.three, 0.3), a(c.eight, 0.3)];
-  const axis = smooth(u01(t, AT, AT + 1.2));
-  const push = 1 + 0.03 * (t - AT) / (END - AT);
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '960px 600px'}}>
-      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        <defs>
-          <pattern id="pacing-hatch" width={14} height={14} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1={0} y1={0} x2={0} y2={14} stroke={EMB.hot} strokeWidth={2} opacity={0.8} />
-          </pattern>
-        </defs>
-        {/* the axis: months later, linear */}
-        <line x1={L} x2={L + (R - L) * axis} y1={AY} y2={AY} stroke={WHITE} strokeWidth={1.5} />
-        {Array.from({length: MMAX + 1}, (_, m) => <g key={m} opacity={smooth(u01(t, AT + 0.1 * m, AT + 0.1 * m + 0.3))}>
-          <line x1={xm(m)} x2={xm(m)} y1={AY} y2={AY + (m % 3 === 0 ? 14 : 8)} stroke={MIST} />
-          {m % 3 === 0 && <text x={xm(m)} y={AY + 50} fill={MIST} fontSize={28} textAnchor="middle" fontFamily="IBM Plex Mono">{m}</text>}
-        </g>)}
-        <text x={R} y={AY + 96} fill={MIST} fontSize={28} textAnchor="end" fontFamily="IBM Plex Mono" opacity={axis}>months later</text>
-        {/* zero: the fastest takeoffs with no pacing (machine progress, cool) */}
-        <line x1={L} x2={L} y1={AY - (AY - 330) * axis} y2={AY} stroke={C.machine_cool} strokeWidth={3} />
-        {/* the bars: model results, outline + hatch */}
-        {BARS.map((b, i) => { const w = (xm(b.v) - L) * grow[i]; return w > 0.5 && <g key={i}>
-          <rect x={L} y={b.y} width={w} height={b.h} fill="url(#pacing-hatch)" />
-          <rect x={L + 1.25} y={b.y + 1.25} width={Math.max(0, w - 2.5)} height={b.h - 2.5} fill="none" stroke={EMB.hot} strokeWidth={2.5} />
-        </g>; })}
-      </svg>
-      <Lab x={L - 14} y={296} t="no pacing" size={28} mono c={C.machine_cool} o={a(AT + 0.6)} right />
-      {BARS.map((b, i) => <React.Fragment key={i}>
-        <Lab x={L} y={b.y - 54} t={b.label} size={34} o={lab[i]} />
-        <Lab x={xm(b.v) + 24} y={b.y + b.h / 2 - 26} t={b.val} size={42} o={val[i]} />
-      </React.Fragment>)}
-    </AbsoluteFill>
-    <Head t="How much later the fastest takeoffs arrive" sub="economic model · linear axis" o={a(AT, 0.01)} />
-    <Caption t="Median delay in the fastest-takeoff cases · Jones et al., Anthropic Institute Working Paper 2026-04, Table 1 (economic model)" o={a(AT + 0.3)} />
+    {canvas}
+    <Head t="How much later the fastest takeoffs arrive" sub="economic model (Anthropic Institute, Dec 2026) · one page = one month" />
+    {Array.from({length: SLOTS}, (_, m) => ROWS.map((r, i) => <div key={`${m}-${i}`} style={{position: 'absolute', left: X0 + m * STEP, top: r.y + 3, width: PW, textAlign: 'center',
+      fontFamily: F_MACHINE, fontSize: 24, color: Math.floor(fill[i] * r.v * DAYS) > m * DAYS ? WHITE : MIST, opacity: a(AT + 0.15 + 0.07 * m + 0.35 * i) * 0.9 * (Math.floor(fill[i] * r.v * DAYS) > m * DAYS ? 1 : 1 - 0.75 * a(i ? c.eight : c.three, 0.3))}}>month {m + 1}</div>))}
+    {ROWS.map((r, i) => { const days = Math.floor(fill[i] * r.v * DAYS); const mx = X0 - 14 + (days / DAYS) * STEP;
+      return <React.Fragment key={i}>
+        <Lab x={X0} y={r.y - 82} t={r.label} size={34} o={a(i ? c.wait - 0.1 : c.freeze - 0.1)} />
+        <Lab x={mx} y={r.y + PH + 22} t="the fastest takeoffs" size={24} mono c={C.machine_cool} o={a(AT + 0.4)} center />
+        <Lab x={X0 + r.v * STEP + 24} y={r.y + PH / 2 - 28} t={r.val} size={42} o={a(i ? c.eight : c.three, 0.3)} />
+      </React.Fragment>; })}
+    <Caption t="Median delay in the fastest-takeoff cases · Jones et al., Anthropic Institute Working Paper 2026-04, Table 1 (economic model) · a page = 30 days" o={a(AT + 0.3)} />
   </AbsoluteFill>;
 };
