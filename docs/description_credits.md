@@ -248,3 +248,8 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Terrain of New Mexico and Arizona (L97 survey) · SRTM via AWS Terrain Tiles (open data)
 - Data on screen: Wurzel & Hsu, Physics of Plasmas 29, 062103 (2022) (fusion records and Q contours); Lazard LCOE v14/v15 (electricity prices); IPCC carbon-cycle impulse response, Joos et al. 2013; IRENA and SolarPower Europe (solar capacity); Ember (2025 electricity); Our World in Data / IRENA / Nemet (module prices)
 - No longer used in P4: Terabase rover photo (009), WAPA helicopter photo (019), Pixabay 47217 electronics (018), Atacama ponds (027): those shots are placeholders or replaced
+
+## Part Five, P5-017 plant map (11 Dec (2), viz audit O1)
+- Cement plants (Part Five L111): Tkachenko, N. et al. (2023) Global database of cement production assets and upstream suppliers, Spatial Finance Initiative GeoAsset (Dryad, doi:10.5061/dryad.6t1g1jx4f), CC0
+- Iron and steel plants (Part Five L111): McCarten, M. et al. (2021) Global Database of Iron and Steel Production Assets, Spatial Finance Initiative GeoAsset, CC BY 4.0 (Zenodo 16902623)
+- Map: Natural Earth via world-atlas (public domain)
