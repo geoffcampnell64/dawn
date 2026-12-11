@@ -569,11 +569,13 @@ export const ChartAeci: React.FC = () => {
     <KTag x={axp(mid0) + 18} y={ayp(aeTrend(mid0)) + 52} t="15.3 points a year" size={28} c={INKS[1]} o={op(1.5)} />
     <KTag x={axp(mid1) - 26} y={ayp(aeTrend(mid1)) - 26} t="32.3 points a year" size={28} c={INKS[1]} anchor="end" o={op(2.64)} />
     <KTag x={axp(last[0]) + 14} y={ayp(last[1]) + 7} t={`${Math.round(last[1])}`} size={24} o={op(2.75)} />
-    <KTag x={axp(last[0]) - 2} y={ayp(last[1]) + 46} t="internal model, Nov 2026" size={20} c={K.mist} mono anchor="end" o={op(2.75)} />
+    <KTag x={axp(last[0]) + 14} y={ayp(last[1]) + 36} t="internal model, Nov 2026" size={20} c={K.mist} mono o={op(2.75)} />
     <KTag x={AP.l + 40} y={AP.t + 50} t="since October 2025: about twice as fast" size={36} o={op(2.9, 0.3)} />
     <KTag x={AP.l + 40} y={AP.t + 88} t="METR's estimate: 1.9× the earlier rate (95% range 1.5–2.8×)" size={22} c={K.mist} mono o={op(3.3, 0.3)} />
-    <KTag x={AP.l + 40} y={AP.t + 150} t="most of it likely from Anthropic's own use of AI in its R&D (METR)" size={28} o={op(4.4, 0.3)} />
-    <Caption lines={["AECI = Anthropic's version of the Epoch Capabilities Index · scores: Kaplan, Anthropic, 4 Dec 2026 · models dated at internal release · hollow = below the frontier, not in the trend",
-      'trend slopes (15.3 and 32.3 points a year, break 3 Oct 2025): Jones et al., Anthropic Institute WP 2026-04 · METR, report of 5 Nov 2026 · linear axes']} />
+    <KTag x={AP.l + 40} y={AP.t + 150} t="most of it likely from Anthropic's own use of AI" size={28} o={op(4.4, 0.3)} />
+    <KTag x={AP.l + 40} y={AP.t + 186} t="in its research and development (METR)" size={28} o={op(4.4, 0.3)} />
+    <Caption lines={["AECI = Anthropic's version of the Epoch Capabilities Index · scores: Kaplan, Anthropic, 4 Dec 2026 · models dated at internal release",
+      'hollow = below the frontier, not in the trend · trend slopes and break (3 Oct 2025): Jones et al., Anthropic Institute WP 2026-04',
+      "METR's estimate: report of 5 Nov 2026 (assessment Aug–Oct 2026) · linear axes"]} />
   </Svg><Title t="Anthropic capability index" sub="data to 4 Dec 2026 · Anthropic's best model at each date" /></AbsoluteFill>;
 };

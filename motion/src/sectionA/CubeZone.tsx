@@ -111,7 +111,7 @@ export const CubeZone: React.FC = () => {
     : T < K.machines ? 'today' : '2027 · simulation';
   const subOp = T < K.today ? fade(T, T < K.nineteen + 0.4 ? K.cube2 : K.two, T < K.nineteen + 0.4 ? K.nineteen + 0.1 : K.today - 0.2, 0.3) : T < K.machines ? fade(T, K.today, K.machines - 0.2, 0.3) : lin(T, K.machines + 0.2, K.machines + 0.6);
   // labels on the 3D
-  const thinkTop = P(thinkX0(CN.today.phys) + (CN.today.think - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5), physTop = P((CN.today.phys - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5);
+  const thinkSide = P(thinkX0(CN.today.phys) + (CN.today.think - 1) * PH + 1.05, 0.55, ZF - 0.5), physTop = P((CN.today.phys - 1) * PH / 2 + 0.5, 1.05, ZF - 0.5);
   const labT = fade(T, FLY0 + FLY_SPREAD + FLY_D - 0.2), labP = fade(T, K.physical);
   const sp = P(MX0 + VOX * (NSPECK > 1 ? 1.5 : 0.5), VOX * SPECK / 2, ZF - VOX * (NSPECK > 3 ? 1 : 0.5));
   const ring = lin(T, K.machines, K.machines + 0.6);
@@ -146,8 +146,9 @@ export const CubeZone: React.FC = () => {
       {'= '}<span style={{color: VC.gold}}>{CN.today.thinkSay} thinking</span>{' + '}<span style={{color: VC.ember}}>{CN.today.physSay} physical</span>
     </Txt>
     {/* group labels: names only; the spoken shares ("about a quarter", "the rest") are on the sum line above */}
-    <Leader from={[thinkTop[0], thinkTop[1] - 10]} to={[thinkTop[0], thinkTop[1] - 40]} c={VC.gold} op={labT} />
-    <Txt x={thinkTop[0]} y={thinkTop[1] - 54} s={30} c={VC.gold} a="center" op={labT}>thinking</Txt>
+    {/* thinking sits at the row's far end now (N4), higher on screen in perspective: its label goes beside it, clear of the sum line */}
+    <Leader from={[thinkSide[0] + 10, thinkSide[1]]} to={[thinkSide[0] + 40, thinkSide[1]]} c={VC.gold} op={labT} />
+    <Txt x={thinkSide[0] + 50} y={thinkSide[1] + 11} s={30} c={VC.gold} op={labT}>thinking</Txt>
     <Leader from={[physTop[0], physTop[1] - 10]} to={[physTop[0], physTop[1] - 40]} c={VC.ember} op={labP} />
     <Txt x={physTop[0]} y={physTop[1] - 54} s={30} c={VC.ember} a="center" op={labP}>physical or in person</Txt>
     {/* the machines' speck */}
