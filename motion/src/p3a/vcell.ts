@@ -9,8 +9,8 @@ const h3 = (a: number, b: number, c: number) => { let h = Math.imul(a ^ 0x9e3779
   h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return (h >>> 0) / 4294967296; };
 
 // label colours (the machine inks + two pale cool tones) and the drug-effect tint
-const COL: Record<number, [number, number, number]> = {1: [60, 96, 120], 2: [150, 228, 255], 3: [122, 77, 255], 4: [196, 170, 255], 5: [120, 152, 205], 6: [25, 227, 161], 7: [212, 240, 0]};
-const FX: Record<number, [number, number, number]> = {1: [110, 40, 70], 2: [255, 150, 196], 3: [122, 77, 255], 4: [196, 170, 255], 5: [255, 110, 160], 6: [255, 61, 127], 7: [255, 200, 90]};
+const COL: Record<number, [number, number, number]> = {1: [60, 96, 120], 2: [150, 228, 255], 3: [150, 110, 255], 4: [196, 170, 255], 5: [120, 152, 205], 6: [25, 227, 161], 7: [212, 240, 0]};
+const FX: Record<number, [number, number, number]> = {1: [110, 40, 70], 2: [255, 150, 196], 3: [150, 110, 255], 4: [196, 170, 255], 5: [255, 110, 160], 6: [255, 61, 127], 7: [255, 200, 90]};
 export const LABEL_INK = COL;
 
 type Vol = {before: HTMLCanvasElement[]; after: HTMLCanvasElement[]; tomo: HTMLCanvasElement[]; lab: Uint8Array};
@@ -71,7 +71,7 @@ const build = (): Vol => {
   // slices: before / after (drug effect) colour volumes, and the grey tomogram with segmentation contours
   const mk = () => { const c = document.createElement('canvas'); c.width = NX; c.height = NY; return c; };
   const before: HTMLCanvasElement[] = [], after: HTMLCanvasElement[] = [], tomo: HTMLCanvasElement[] = [];
-  const A: Record<number, number> = {1: 9, 2: 120, 3: 34, 4: 150, 5: 52, 6: 150, 7: 190};
+  const A: Record<number, number> = {1: 2.5, 2: 12, 3: 24, 4: 60, 5: 15, 6: 30, 7: 70};   // emission per slice (additive)
   for (let z = 0; z < NZ; z++) {
     const cb = mk(), ca = mk(), ct = mk();
     const ib = cb.getContext('2d')!.createImageData(NX, NY), ia = ca.getContext('2d')!.createImageData(NX, NY), it = ct.getContext('2d')!.createImageData(NX, NY);
@@ -81,14 +81,17 @@ const build = (): Vol => {
         const a = Math.min(255, A[L] * (L === 1 ? 0.6 + 0.8 * n : L === 3 ? 0.4 + 1.2 * d : L === 5 ? 0.25 + 0.95 * d : 1));
         const cB = COL[L], cA = FX[L], k = L === 5 ? 0.55 + 0.45 * d : 1;
         ib.data[o] = cB[0] * k; ib.data[o + 1] = cB[1] * k; ib.data[o + 2] = cB[2] * k; ib.data[o + 3] = a;
-        ia.data[o] = cA[0] * k; ia.data[o + 1] = cA[1] * k; ia.data[o + 2] = cA[2] * k; ia.data[o + 3] = Math.min(255, a * (L === 1 ? 1.4 : 1.1));
+        ia.data[o] = cA[0] * k; ia.data[o + 1] = cA[1] * k; ia.data[o + 2] = cA[2] * k; ia.data[o + 3] = a;
       }
       // tomogram: dense = dark, on noisy grey ice; organelle edges outlined in their segmentation colour
       let g = 92 + (n - 0.5) * 46 + (h3(x >> 1, y >> 1, z + 5) - 0.5) * 30;
       if (L === 1) g -= 8; else if (L === 2) g = 34 + n * 20; else if (L === 3) g = 70 - d * 34 + n * 14; else if (L === 4) g = 34 + n * 10;
       else if (L === 5) g = 98 - d * 52 + n * 10; else if (L === 6) g = 40 + n * 22; else if (L === 7) g = 52 + n * 10;
       let r = g, gg = g, b = g + 6;
-      if (L > 1 && x > 0 && y > 0 && x < NX - 1 && y < NY - 1) {
+      // segmentation overlay: a translucent false-colour fill per organelle, and a crisp contour on nuclei and membrane
+      const TINT: Record<number, number> = {3: 0.32, 4: 0.5, 5: 0.12, 6: 0.42, 7: 0.6};
+      if (TINT[L]) { const c = COL[L], k = TINT[L]; r = r * (1 - k) + c[0] * k; gg = gg * (1 - k) + c[1] * k; b = b * (1 - k) + c[2] * k; }
+      if ((L === 3 || L === 2) && x > 0 && y > 0 && x < NX - 1 && y < NY - 1) {
         const e = lab[I(x - 1, y, z)] !== L || lab[I(x + 1, y, z)] !== L || lab[I(x, y - 1, z)] !== L || lab[I(x, y + 1, z)] !== L;
         if (e) { const c = COL[L]; r = c[0]; gg = c[1]; b = c[2]; }
       }
@@ -132,16 +135,18 @@ export const drawCell = (ctx: CanvasRenderingContext2D, d: CellDraw) => {
     if (z > zTop) break;
     const o = proj(d, 0, 0, z);
     ctx.setTransform(a, b, cc, dd, o[0], o[1]);
-    const above = d.scanZ != null && z > d.scanZ ? 0.45 : 1;
+    const above = d.scanZ != null && z > d.scanZ ? 0.85 : 1;
     const edge = Math.min(1, zTop - z);                                   // the newest slice fades in
-    ctx.globalAlpha = alpha * above * edge;
-    ctx.drawImage(V.before[z], 0, 0);
-    if (d.fx && d.fx.r > 0) {
-      const dz = (z - d.fx.z) * ZR, rz = d.fx.r * d.fx.r - dz * dz;
-      if (rz > 0) { ctx.save(); ctx.beginPath(); ctx.ellipse(d.fx.x, d.fx.y, Math.sqrt(rz), Math.sqrt(rz), 0, 0, 7); ctx.clip(); ctx.drawImage(V.after[z], 0, 0); ctx.restore(); }
-    }
+    ctx.globalAlpha = alpha * above * edge; ctx.globalCompositeOperation = 'lighter';   // emission: dense structures glow, the volume stays see-through
+    const dz = d.fx ? (z - d.fx.z) * ZR : 0, rz = d.fx && d.fx.r > 0 ? d.fx.r * d.fx.r - dz * dz : 0;
+    if (rz > 0) {                                                         // inside the effect sphere the "after" colours replace the "before"
+      const r = Math.sqrt(rz);
+      ctx.save(); ctx.beginPath(); ctx.rect(-10, -10, NX + 20, NY + 20); ctx.ellipse(d.fx!.x, d.fx!.y, r, r, 0, 0, 7); ctx.clip('evenodd'); ctx.drawImage(V.before[z], 0, 0); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.ellipse(d.fx!.x, d.fx!.y, r, r, 0, 0, 7); ctx.clip(); ctx.drawImage(V.after[z], 0, 0); ctx.restore();
+    } else ctx.drawImage(V.before[z], 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
     if (d.scanZ != null && z === Math.floor(d.scanZ)) {
-      ctx.globalAlpha = alpha * 0.93; ctx.drawImage(V.tomo[z], 0, 0);
+      ctx.globalAlpha = alpha * 0.86; ctx.drawImage(V.tomo[z], 0, 0);
       ctx.globalAlpha = alpha; ctx.strokeStyle = '#9FE8FF'; ctx.lineWidth = 2.2 / S; ctx.strokeRect(0, 0, NX, NY);
     }
   }

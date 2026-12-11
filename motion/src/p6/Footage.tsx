@@ -92,22 +92,19 @@ export const Limb: React.FC<{at: number}> = ({at}) => {
     <Caption t="Earth's limb at sunset from the Space Shuttle, November 1992 (NASA STS-52, sts052-15-007)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };
 
-// ---------- P6-014 / 015 L129 Pinatubo ----------
+// ---------- P6-014 / 015 L129 Pinatubo (v06, Review 5 N68: show WHY it cooled the planet) ----------
+// 014: the eruption column, 12 June 1991 (USGS photo, Dave Harlow; public domain): what went up was mostly gas, about 15-20 million
+// tonnes of sulfur dioxide, carried into the stratosphere (Bluth et al. 1992; USGS Fact Sheet 113-97).
+// 015 (Haze): the sulfur dioxide became droplets of sulfuric acid, a haze 20-25 km up that circled the globe within weeks; the ash fell
+// out within days. NASA SAGE II aerosol optical depth (NASA Earth Observatory 1510, read back to a 2-degree grid by
+// tools/edit/p6_pinatubo_media.py) on a whole equirectangular world in the heat-field map style; the haze is the pale veil.
 export const Pinatubo: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at);
-  return <AbsoluteFill><Still25 src="p6/pinatubo92.jpg" push={0.07} drift={[0.015, 0.006]} /><Shade />
-    <Label t="Mount Pinatubo, Philippines" o={fade(s, at + 0.1, at + 0.6)} size={34} y={140} />
-    <Label t="1991 eruption: ash flows down every valley" o={fade(s, at + 0.6, at + 1.1)} size={24} y={100} />
-    <Caption t="Pinatubo from the Space Shuttle, August 1992 (NASA sts046-75-79a)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+  const s = useT(at), acc = cue('L129', 'accident');
+  return <AbsoluteFill><Push src="p6/pinatubo_plume.jpg" k0={1.04} k1={1.12} origin="50% 40%" dy={-12} /><Shade />
+    <Label t="Mount Pinatubo, Philippines · 12 June 1991" o={fade(s, at + 0.1, at + 0.6)} size={34} y={150} />
+    <Label t="about 15-20 million tonnes of sulfur dioxide, into the stratosphere" o={fade(s, acc - 0.5, acc)} size={26} y={104} />
+  </AbsoluteFill>;
 };
-export const Veil: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), h = cue('L129', 'half');
-  return <AbsoluteFill><Push src="p6/limb_veil.jpg" k0={1.03} k1={1.1} origin="45% 50%" dx={20} /><Shade />
-    <Label t="its veil of particles, 1992" o={fade(s, at + 0.1, at + 0.6)} size={30} y={140} />
-    <Label t="≈ 0.5 °C peak cooling" o={fade(s, h - 0.2, h + 0.3)} size={34} y={96} />
-    <Caption t="Pinatubo's aerosol layers above the clouds, Sept 1992 (NASA STS047-54-018) · cooling: NASA Earth Observatory; USGS Fact Sheet 113-97" o={fade(s, at + 0.1, at + 0.6)} /></AbsoluteFill>;
-};
-
 // ---------- P6-020 L131 the planet's own cleaning: basalt and rain ----------
 export const Basalt: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);

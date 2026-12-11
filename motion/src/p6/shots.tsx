@@ -6,7 +6,8 @@ import {Card, CARD_END} from './Card';
 import {Emissions, Ppm, Temp} from './Charts';
 import {Heat} from './Heat';
 import {PactCooling, Termination} from './Code';
-import {Basalt, City, Coast, Contrails, Forest, Limb, Ocean, Pinatubo, Street, Veil, Coral, Dac} from './Footage';
+import {Basalt, City, Coast, Contrails, Forest, Limb, Ocean, Pinatubo, Street, Coral, Dac} from './Footage';
+import {Haze} from './Haze';
 import {Boulder, Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, SpreadField} from './Weathering';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
@@ -27,8 +28,8 @@ export const SHOTS: Shot[] = [
   {id: 'P6-012 forestry', a: 99.53, b: 108.68, C: () => <Forest at={99.53} src="p6/forestry_alt.mp4" credit="Forestry crew machines chipping thinned wood (Pixabay 141268)" />},
   {id: 'P6-013 787 contrails', a: 108.68, b: 116.7, C: at(108.68, Contrails)},   // to the end of "atmosphere"
   {id: 'P6-013b limb', a: 116.7, b: 120.03, C: at(116.7, Limb)},
-  {id: 'P6-014 Pinatubo', a: 120.03, b: 123.63, C: at(120.03, Pinatubo)},
-  {id: 'P6-015 aerosol veil', a: 123.63, b: 126.18, C: at(123.63, Veil)},
+  {id: 'P6-014 Pinatubo eruption column', a: 120.03, b: 122.3, C: at(120.03, Pinatubo)},
+  {id: 'P6-015 Pinatubo haze (SAGE II) + cross-section', a: 122.3, b: 126.18, C: at(122.3, Haze)},
   {id: 'P6-016 termination (illustrative)', a: 126.18, b: 151.63, C: at(126.18, Termination)},
   {id: 'P6-017 Pact', a: 151.63, b: 157.83, C: at(151.63, PactCooling)},
   {id: 'P6-018 removal', a: 157.83, b: 167.96, C: () => <Emissions stage="removal" at={157.83} />},

@@ -25,6 +25,8 @@ const MSG = [
   {at: 84.9, lang: 'हिन्दी', t: 'मैं यहाँ हूँ। बताइए, बच्चे की तबीयत कैसी है?'},
   {at: 85.8, lang: 'Español', t: 'Estoy aquí. Cuéntame cómo está tu hijo.'},
 ];
+// Review 5 N39: the parent's message (warm) with the reading, before the replies
+const ASK = {at: 83.3, t: '39.4 °C since last night. It won\'t come down.'};
 const FONT = `${F_NARRATOR}, "Noto Sans Devanagari", "Nirmala UI", "FreeSans", sans-serif`;
 
 export const Night: React.FC<{at: number}> = ({at}) => {
@@ -38,10 +40,12 @@ export const Night: React.FC<{at: number}> = ({at}) => {
       <div style={{position: 'absolute', left: 0, top: 0, width: SW, height: SH, transformOrigin: '0 0', transform: matrix3d(Q), background: '#F4F2EE',
         borderRadius: 34, overflow: 'hidden', fontFamily: FONT, color: '#16181C'}}>
         <div style={{position: 'absolute', left: 30, top: 22, fontSize: 22, fontWeight: 600}}>03:12</div>
+        <div style={{position: 'absolute', left: 30, top: 62, fontSize: 26, fontWeight: 600}}>Consult</div>
+        <div style={{position: 'absolute', right: 26, top: 112, width: 260, padding: '12px 16px', borderRadius: 18, background: '#F6D9C6', fontSize: 26, lineHeight: 1.25, opacity: fade(s, ASK.at, ASK.at + 0.25)}}>{ASK.t}</div>
         {MSG.map((m, i) => { const o = fade(s, m.at, m.at + 0.25);
-          return <div key={i} style={{position: 'absolute', left: 26, right: 26, top: 120 + i * 210, opacity: o, transform: `translateY(${(1 - o) * 14}px)`}}>
+          return <div key={i} style={{position: 'absolute', left: 26, right: 26, top: 290 + i * 168, opacity: o, transform: `translateY(${(1 - o) * 14}px)`}}>
             <div style={{fontSize: 18, color: '#6B7079', marginBottom: 8}}>{m.lang}</div>
-            <div style={{fontSize: 30, lineHeight: 1.3, background: '#E3E6EA', borderRadius: 18, padding: '14px 18px'}}>{m.t}</div>
+            <div style={{fontSize: 26, lineHeight: 1.25, background: '#E3E6EA', borderRadius: 18, padding: '14px 18px'}}>{m.t}</div>
           </div>; })}
       </div>
     </div>

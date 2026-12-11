@@ -34,55 +34,84 @@ export const Hot: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// Miller-shaped plasma boundary: major radius R0, minor a, elongation k, triangularity d; centre z
-const shape = (R0: number, a: number, k: number, d: number, z: number, n = 72) =>
+// ---- Steer (Review 5 N54): a realistic tokamak cross-section (one poloidal plane, as in Degrave et al. 2022 for TCV): the
+// D-shaped vacuum vessel with its first-wall tiles, the central solenoid on the inboard side, poloidal-field shaping coils round the
+// vessel, the toroidal-field coil's D outside them. The plasma (deuterium glows pink-violet) is held and reshaped by an AI controller
+// that reads the magnetic sensors and sets the coil currents. No network motif: the controller is one box with its sensor traces. ----
+// Miller boundary: major radius R0, minor a, elongation k, triangularity d; centre z (metres)
+const miller = (R0: number, a: number, k: number, d: number, z: number, n = 96) =>
   Array.from({length: n + 1}, (_, i) => { const t = (i / n) * Math.PI * 2; return [R0 + a * Math.cos(t + Math.asin(Math.max(-0.9, Math.min(0.9, d))) * Math.sin(t)), z + k * a * Math.sin(t)] as [number, number]; });
-type S = {a: number; k: number; d: number; two: number};
-const SHAPES: S[] = [{a: 0.22, k: 1.3, d: 0.25, two: 0}, {a: 0.21, k: 2.2, d: 0.45, two: 0}, {a: 0.22, k: 1.5, d: -0.45, two: 0}, {a: 0.11, k: 1.2, d: 0.1, two: 1}];
-const SNAMES = ['conventional', 'elongated', 'negative triangularity', 'two droplets'];
-
+type S = {a: number; k: number; d: number; two: number; x: number};      // x: diverted (X-point below) 0..1
+const SHAPES: S[] = [{a: 0.2, k: 1.35, d: 0.3, two: 0, x: 0}, {a: 0.19, k: 2.1, d: 0.45, two: 0, x: 1}, {a: 0.2, k: 1.5, d: -0.4, two: 0, x: 0}, {a: 0.11, k: 1.25, d: 0.15, two: 1, x: 0}];
+const SNAMES = ['conventional', 'elongated, diverted', 'negative triangularity', 'two droplets'];
+const VESSEL = miller(0.88, 0.27, 2.75, 0.32, 0, 140), VESSEL_O = miller(0.88, 0.31, 2.55, 0.3, 0, 140);
+const R0 = 0.88;
+// shaping coils: 16 round the vessel's outboard, top and bottom (TCV has 16 shaping coils); 6 solenoid segments inboard
+const PF: [number, number][] = Array.from({length: 16}, (_, i) => { const t = -Math.PI / 2 - 1.25 + (i / 15) * (Math.PI + 2.5); const [R, Z] = [R0 + 0.42 * Math.cos(t + 0.3 * Math.sin(t)), 2.45 * 0.36 * Math.sin(t)]; return [Math.max(R, 0.62), Z] as [number, number]; });
+const OH = Array.from({length: 6}, (_, i) => -0.66 + i * 0.264);
 export const Steer: React.FC = () => {
   const s = useT();
-  // shape schedule: hold, then snap (1.7 s each), from "steers plasma"
   const t = Math.max(0, s - 246.11), idx = Math.min(SHAPES.length - 1, Math.floor(t / 1.7)), nxt = Math.min(SHAPES.length - 1, idx + 1);
-  const ku = idx === nxt ? 0 : snap(((t % 1.7) - 1.25) / 0.45);
-  const A = SHAPES[idx], B = SHAPES[nxt], cur: S = {a: lerp(A.a, B.a, ku), k: lerp(A.k, B.k, ku), d: lerp(A.d, B.d, ku), two: lerp(A.two, B.two, ku)};
-  // vessel geometry (metres, TCV-like: R 0.62-1.14 m, Z ±0.77 m) -> screen
-  const sc = 460, cx = W / 2 - 160 - 0.88 * sc, cy = 610, X = (R: number) => cx + R * sc, Y = (Z: number) => cy - Z * sc;
+  const ku = idx === nxt ? 0 : smooth(((t % 1.7) - 1.1) / 0.6);
+  const A = SHAPES[idx], B = SHAPES[nxt], cur: S = {a: lerp(A.a, B.a, ku), k: lerp(A.k, B.k, ku), d: lerp(A.d, B.d, ku), two: lerp(A.two, B.two, ku), x: lerp(A.x, B.x, ku)};
+  const sc = 470, cx = 640 - R0 * sc, cy = 590, X = (R: number) => cx + R * sc, Y = (Z: number) => cy - Z * sc;
   const path = (pts: [number, number][]) => pts.map(([R, Z], i) => `${i ? 'L' : 'M'}${X(R).toFixed(1)},${Y(Z).toFixed(1)}`).join('') + 'Z';
-  const R0 = 0.88, mag = fade(s, 251.31, 251.71), mat = fade(s, 252.01, 252.41), ctl = fade(s, 253.21, 253.61);
-  const ep = Math.floor(s / 0.5);
-  // 16 shaping coils around the vessel + 3 central (TCV has 16 poloidal field coils plus ohmic coils)
-  const coils: [number, number][] = [];
-  for (let i = 0; i < 8; i++) { coils.push([0.5, -0.7 + i * 0.2]); coils.push([1.26, -0.7 + i * 0.2]); }
-  const amps = coils.map((_, i) => 0.25 + 0.75 * hash(i, idx * 7 + (ku > 0.5 ? 3 : 0)));
-  const plasmas = cur.two > 0.5 ? [shape(R0, cur.a, cur.k, cur.d, 0.24), shape(R0, cur.a, cur.k, cur.d, -0.24)] : [shape(R0, cur.a, cur.k, cur.d, 0)];
-  const nodes = Array.from({length: 14}, (_, i) => [W - 520 + hash(i, 1) * 300, 330 + hash(i, 2) * 300] as [number, number]);
-  return <AbsoluteFill style={{background: '#000'}}><Svg>
-    {/* vessel wall (the materials) */}
-    <rect x={X(0.62)} y={Y(0.77)} width={(1.14 - 0.62) * sc} height={1.54 * sc} fill="none" stroke={mat > 0 ? K.white : STEEL} strokeWidth={lerp(3, 7, mat)} />
-    {/* coils (the magnets), sized by current */}
-    {coils.map(([R, Z], i) => <rect key={i} x={X(R) - 22} y={Y(Z) - 22} width={44} height={44} fill={mag > 0 ? INKS[1] : STEEL_D} fillOpacity={0.15 + 0.7 * amps[i]} stroke={mag > 0 ? INKS[1] : STEEL} strokeWidth={1.5} />)}
-    {/* the plasma: nested flux surfaces */}
-    {plasmas.map((pts, j) => [1, 0.72, 0.45, 0.2].map((f, q) => <path key={`${j}_${q}`} d={path(pts.map(([R, Z]) => [R0 + (R - R0) * f, (j ? (cur.two > 0.5 ? -0.24 : 0) : (cur.two > 0.5 ? 0.24 : 0)) + (Z - (cur.two > 0.5 ? (j ? -0.24 : 0.24) : 0)) * f] as [number, number]))}
-      fill={q === 0 ? 'rgba(255,61,127,0.16)' : 'none'} stroke={INKS[2]} strokeWidth={q === 0 ? 2.5 : 1} opacity={q === 0 ? 1 : 0.7} />))}
-    <Tag x={X(1.26) + 50} y={Y(0) + 8} t={`${SNAMES[ku > 0.5 ? nxt : idx]}`} size={24} mono c={s > 245.91 ? K.white : 'transparent'} />
-    {/* the controller: a small living ink network, relay lines to the coils every epoch */}
-    <g opacity={fade(s, 245.51, 246.11)}>
-      {nodes.map(([x, y], i) => nodes.slice(i + 1).map(([x2, y2], j) => hash(i * 31 + j, ep) > 0.8 && Math.hypot(x2 - x, y2 - y) < 200 ?
-        <line key={`${i}_${j}`} x1={x} y1={y} x2={x2} y2={y2} stroke={INKS[1 + ((i + j + ep) % 6)]} strokeWidth={1} opacity={0.6} /> : null))}
-      {nodes.map(([x, y], i) => <rect key={i} x={x - 5} y={y - 5} width={10} height={10} fill={INKS[1 + ((i + ep) % 6)]} />)}
-      {[0, 1, 2].map((r) => { const ci = Math.floor(hash(r, ep) * coils.length), [x, y] = nodes[Math.floor(hash(r + 5, ep) * nodes.length)];
-        return <line key={r} x1={x} y1={y} x2={X(coils[ci][0]) + 22} y2={Y(coils[ci][1])} stroke={INKS[1 + ((r + ep) % 6)]} strokeWidth={2} opacity={0.8} strokeDasharray="6 5" />; })}
-      <rect x={W - 545} y={300} width={350} height={360} fill="none" stroke={ctl > 0 ? K.white : 'transparent'} strokeWidth={2} />
-      <Tag x={W - 520} y={700} t="AI controller" size={26} />
-      <Tag x={W - 520} y={730} t="sets 19 coil currents, 10,000 times a second" size={19} c={K.mist} mono />
+  const mag = fade(s, 251.31, 251.71), mat = fade(s, 252.01, 252.41), ctl = fade(s, 253.21, 253.61), on = fade(s, 245.11, 245.71);
+  const amps = PF.map((_, i) => 0.25 + 0.75 * hash(i, idx * 7 + (ku > 0.5 ? 3 : 0)));
+  const zs = cur.two > 0.5 ? [0.24, -0.24] : [0];
+  const plasmas = zs.map((z) => miller(R0, cur.a, cur.k, cur.d, z));
+  const flick = 0.92 + 0.08 * Math.sin(s * 23) * Math.sin(s * 7.1);
+  // diverted shape: X-point under the plasma, two legs to the divertor tiles on the vessel floor
+  const xp: [number, number] = [R0 + cur.d * 0.05, -cur.k * cur.a - 0.07];
+  const ctrlX = 1270, ctrlY = 380, ctrlW = 480, ctrlH = 300;
+  const sens = Array.from({length: 4}, (_, j) => Array.from({length: 60}, (_, i) => `${i ? 'L' : 'M'}${ctrlX + 30 + i * 7},${ctrlY + 70 + j * 48 + 14 * Math.sin(i * 0.4 + s * 6 + j * 1.7) * (0.4 + 0.6 * hash(j, idx))}`).join(''));
+  return <AbsoluteFill style={{background: '#0B1119'}}><Svg>
+    <defs>
+      <radialGradient id="plg"><stop offset="0" stopColor="#FFD6F5" stopOpacity={0.95} /><stop offset="0.45" stopColor="#E88AF0" stopOpacity={0.6} /><stop offset="1" stopColor="#9A4FD8" stopOpacity={0.15} /></radialGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" /></filter>
+    </defs>
+    <g opacity={on}>
+      {/* toroidal-field coil (one of many, round the torus): a thick D outside everything */}
+      <path d={path(miller(0.92, 0.62, 1.55, 0.35, 0, 140))} fill="none" stroke="#5B4632" strokeWidth={26} opacity={0.9} />
+      <path d={path(miller(0.92, 0.62, 1.55, 0.35, 0, 140))} fill="none" stroke="#B07A45" strokeWidth={1.2} opacity={0.6} />
+      {/* central solenoid */}
+      {OH.map((z, i) => <rect key={i} x={X(0.36)} y={Y(z + 0.12)} width={0.1 * sc} height={0.24 * sc} fill="#3A2A1C" stroke="#B07A45" strokeWidth={1.2} />)}
+      {/* vacuum vessel: double wall; first-wall tiles; the materials light on "materials" */}
+      <path d={path(VESSEL_O) + path(VESSEL)} fill="#2A323C" fillRule="evenodd" stroke="#8D99A6" strokeWidth={1.2} />
+      {VESSEL.filter((_, i) => i % 4 === 0).map(([R, Z], i) => <circle key={i} cx={X(R)} cy={Y(Z)} r={2.4} fill={mat > 0 ? '#FFFFFF' : '#8D99A6'} opacity={0.6 + 0.4 * mat} />)}
+      <path d={path(VESSEL)} fill="none" stroke={mat > 0 ? '#FFFFFF' : '#AEB8C4'} strokeWidth={lerp(2, 5, mat)} />
+      {/* shaping coils: fill = current; cool while the controller sets them */}
+      {PF.map(([R, Z], i) => <rect key={i} x={X(R) - 17} y={Y(Z) - 17} width={34} height={34} fill={COOL_C} fillOpacity={0.12 + 0.75 * amps[i]}
+        stroke={mag > 0 ? '#FFFFFF' : '#B07A45'} strokeWidth={mag > 0 ? 2.5 : 1.5} />)}
+      {/* the plasma: glow, nested flux surfaces, the last closed surface bright */}
+      {plasmas.map((pts, j) => <g key={j}>
+        <path d={path(pts)} fill="url(#plg)" opacity={0.85 * flick} filter="url(#glow)" />
+        {[1, 0.75, 0.5, 0.25].map((f, q) => <path key={q} d={path(pts.map(([R, Z]) => [R0 + (R - R0) * f, zs[j] + (Z - zs[j]) * f] as [number, number]))}
+          fill={q === 0 ? 'rgba(232,138,240,0.22)' : 'none'} stroke={q === 0 ? '#FFE3FA' : '#F0A6F2'} strokeWidth={q === 0 ? 2.2 : 1} opacity={q === 0 ? 0.95 : 0.55} />)}
+      </g>)}
+      {cur.x > 0.05 && <g opacity={cur.x}>
+        <path d={`M${X(xp[0])},${Y(xp[1])} L${X(xp[0] - 0.1)},${Y(-0.74)} M${X(xp[0])},${Y(xp[1])} L${X(xp[0] + 0.12)},${Y(-0.73)}`} stroke="#F0A6F2" strokeWidth={2} fill="none" />
+        <circle cx={X(xp[0])} cy={Y(xp[1])} r={4} fill="#FFE3FA" /></g>}
+      <Tag x={X(1.3) + 30} y={Y(0) + 8} t={SNAMES[ku > 0.5 ? nxt : idx]} size={24} mono c={s > 245.91 ? '#FFE3FA' : 'transparent'} />
+      <Tag x={X(0.41)} y={Y(-0.82) + 50} t="central solenoid" size={18} anchor="middle" c={K.mist} mono />
     </g>
-    <g opacity={mag}><Tag x={X(1.26) + 50} y={Y(0.7) + 8} t="the magnets" size={28} c={INKS[1]} /></g>
-    <g opacity={mat}><Tag x={X(0.5) - 40} y={Y(0) + 8} t="the wall materials" size={28} anchor="end" /></g>
-    <g opacity={ctl}><Tag x={W - 520} y={280} t="the control systems" size={28} /></g>
+    {/* the controller: magnetic sensors in, coil currents out, 10,000 times a second */}
+    <g opacity={fade(s, 245.51, 246.11)}>
+      <rect x={ctrlX} y={ctrlY} width={ctrlW} height={ctrlH} fill="#0F1A24" stroke={ctl > 0 ? '#FFFFFF' : COOL_C} strokeWidth={ctl > 0 ? 3 : 1.5} />
+      <Tag x={ctrlX + 30} y={ctrlY + 40} t="magnetic sensors" size={18} c={K.mist} mono />
+      {sens.map((d, j) => <path key={j} d={d} fill="none" stroke={COOL_C} strokeWidth={1.6} opacity={0.85} />)}
+      {PF.filter((_, i) => i % 3 === 0).map(([R, Z], i) => { const ph = (s * 2.2 + i * 0.23) % 1, x2 = X(R) + 17, y2 = Y(Z);
+        return <g key={i}><path d={`M${ctrlX},${ctrlY + 40 + i * 44} C${ctrlX - 160},${ctrlY + 40 + i * 44} ${x2 + 160},${y2} ${x2},${y2}`} fill="none" stroke={COOL_C} strokeWidth={1.2} opacity={0.45} />
+          <circle cx={lerp(ctrlX, x2, ph)} cy={lerp(ctrlY + 40 + i * 44, y2, ph * ph * (3 - 2 * ph))} r={3} fill={COOL_C} /></g>; })}
+      <Tag x={ctrlX} y={ctrlY + ctrlH + 44} t="AI controller" size={30} />
+      <Tag x={ctrlX} y={ctrlY + ctrlH + 76} t="sets 19 coil currents, 10,000 times a second" size={19} c={K.mist} mono />
+    </g>
+    <g opacity={mag}><Tag x={X(1.3) + 30} y={Y(0.55)} t="the magnets" size={28} c={K.white} /></g>
+    <g opacity={mat}><Tag x={X(1.3) + 30} y={Y(-0.45)} t="the wall materials" size={28} /></g>
+    <g opacity={ctl}><Tag x={ctrlX} y={ctrlY - 24} t="the control systems" size={28} /></g>
   </Svg>
-    <Title t="AI already steers plasma" sub="TCV tokamak, Lausanne · cross-section, redrawn" />
-    <Svg><Src t="Degrave et al., Nature 602, 414–419 (2022): a learned controller on the TCV tokamak (EPFL Swiss Plasma Center, DeepMind) held these plasma shapes · drawing illustrative" /></Svg>
+    <Title t="AI already steers plasma" sub="a tokamak, cross-section · after TCV, Lausanne" />
+    <Svg><Src t="Degrave et al., Nature 602, 414–419 (2022): one learned controller on the TCV tokamak (EPFL Swiss Plasma Center, DeepMind) held these plasma shapes · drawing simplified" /></Svg>
   </AbsoluteFill>;
 };
+const COOL_C = '#3FA7C9';

@@ -3,16 +3,17 @@
 // Linear axes only (zoom-outs and rescales instead of logs). Measured solid; simulation/projection dashed or outlined, from the
 // "Dec 2026 · today" marker. Every value lands on its word (Part-time seconds from vo/P4/words.json); payoffs held.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {geoCircle, geoOrthographic, geoPath} from 'd3-geo';
+import {feature} from 'topojson-client';
+import land110 from 'world-atlas/land-110m.json';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {INKS} from '../abstract/Neural';
 import price from './price.json';
 import sim from './sim.json';
-import {H, HEAT, STEEL, STEEL_D, STEEL_DD, TODAY, W, clamp, fade, lerp, smooth, snap, useT} from './kit';
+import {DAY, DayTitle, H, HEAT, STEEL, STEEL_D, STEEL_DD, TODAY, W, clamp, cue, fade, lerp, sector, smooth, snap, u01, useT} from './kit';
 
 const Src: React.FC<{t: string}> = ({t}) => <Tag x={110} y={H - 40} t={t} size={18} c={K.mist} mono />;
-const Hatch: React.FC<{id: string; c: string}> = ({id, c}) => <pattern id={id} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-  <line x1="0" y1="0" x2="0" y2="10" stroke={c} strokeWidth="2" strokeOpacity="0.45" /></pattern>;
 
 // ---------------- 005-007 (L93) the bet: the race's natural gas power plants run 40 years; their CO2 stays for centuries ----------------
 export const Bet: React.FC = () => {
@@ -30,7 +31,7 @@ export const Bet: React.FC = () => {
   const gasEnd = lerp(2030, 2070, run);
   const cEnd = lerp(2027, lerp(2070, 2520, co2far), co2);
   return <AbsoluteFill style={{background: '#000'}}><Svg>
-    <defs><Hatch id="hs" c={STEEL} /><linearGradient id="co2" x1="0" x2="1" y1="0" y2="0">
+    <defs><linearGradient id="co2" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stopColor={HEAT.red} stopOpacity={0.95} /><stop offset="0.6" stopColor={HEAT.red} stopOpacity={0.7} /><stop offset="1" stopColor={HEAT.red} stopOpacity={0.35} /></linearGradient></defs>
     <g opacity={ax}>
       <line x1={l} x2={r} y1={840} y2={840} stroke={K.line} strokeWidth={1.5} />
@@ -41,13 +42,13 @@ export const Bet: React.FC = () => {
     </g>
     {/* A: natural gas power plants built for the race */}
     {race > 0 && <g>
-      <rect x={xp(TODAY)} y={yA} width={(xp(lerp(TODAY, gasEnd, race)) - xp(TODAY))} height={bh} fill="url(#hs)" stroke={STEEL} strokeWidth={2} strokeDasharray="10 6" />
+      <rect x={xp(TODAY)} y={yA} width={(xp(lerp(TODAY, gasEnd, race)) - xp(TODAY))} height={bh} fill={STEEL} fillOpacity={0.55} stroke={STEEL} strokeWidth={2} />
       <Tag x={xp(TODAY)} y={yA - 18} t="natural gas power plants built for the race" size={30} />
       {run > 0.05 && <Tag x={run > 0.98 ? xp(TODAY) : xp(gasEnd) + 16} y={run > 0.98 ? yA + bh + 34 : yA + 42} t={run > 0.98 ? 'still running in the 2070s: built to last about 40 years' : `${Math.round(gasEnd)}`} size={24} c={run > 0.98 ? K.white : K.mist} mono />}
     </g>}
     {/* B: the clean build-out that has to follow (illustrative, no number) */}
     {clean > 0 && <g opacity={1 - 0.7 * fail}>
-      <rect x={xp(2030)} y={yB + bh / 2 - (bh / 2) * (1 + 0.9 * big)} width={(xp(2046) - xp(2030)) * clean} height={bh * (1 + 0.9 * big)} fill="none" stroke={INKS[5]} strokeWidth={2} strokeDasharray="10 6" />
+      <rect x={xp(2030)} y={yB + bh / 2 - (bh / 2) * (1 + 0.9 * big)} width={(xp(2046) - xp(2030)) * clean} height={bh * (1 + 0.9 * big)} fill={INKS[5]} fillOpacity={0.3} stroke={INKS[5]} strokeWidth={2} />
       <Tag x={xp(2030)} y={yB + bh / 2 - (bh / 2) * (1 + 0.9 * big) - 16} t="the clean build-out that follows" size={30} />
       <Tag x={xp(2046) + 16} y={yB + bh / 2 + 10} t={fail > 0.5 ? "if it isn't fast and very large ..." : big > 0.5 ? 'fast and very large' : ''} size={24} c={K.mist} mono />
     </g>}
@@ -110,55 +111,68 @@ export const Price: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// ---------------- 010 (L95) capacity bars to 3 TW, the ~1 TW of four years earlier, then one absolute bar of 2025 electricity ----------------
+// ---------------- 008 (L95, Review 5 N45/G4) the solar fleet, daylight: installed capacity as one filled area (no bars) to the
+// 3 TW passed in early 2026, the ~1 TW of four years earlier, then one disc of 2025 electricity with solar's wedge ----------------
 const CAP: [number, number][] = [[2010, 0.041], [2011, 0.071], [2012, 0.101], [2013, 0.139], [2014, 0.179], [2015, 0.230], [2016, 0.306], [2017, 0.405],
-  [2018, 0.509], [2019, 0.627], [2020, 0.771], [2021, 0.942], [2022, 1.177], [2023, 1.624], [2024, 2.221], [2025, 2.85]];
+  [2018, 0.509], [2019, 0.627], [2020, 0.771], [2021, 0.942], [2022, 1.177], [2023, 1.624], [2024, 2.221], [2025, 2.85], [2025.25, 3.0]];
+export const CAP_CUE = {
+  start: 83.06, fleet: cue('L95', 'fleet'), passed: cue('L95', 'passed'), three: cue('L95', 'three'), early: cue('L95', 'early'),
+  times: cue('L95', 'times'), four: cue('L95', 'four'), even: cue('L95', 'Even'), tenth: cue('L95', 'tenth'), elec: cue('L95', 'electricity', 2),
+};
 export const Capacity: React.FC = () => {
-  const s = useT();
-  const sh = smooth((s - 91.07) / 1.0);                                   // the bars make room for the electricity bar
-  const P = {l: 230, r: W - 380, t: 250, b: lerp(870, 560, sh)};
-  const bw = (P.r - P.l) / CAP.length, Y1 = 3.3;
-  const yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
-  const three = fade(s, 88.47, 88.94);
-  const grow = (i: number) => snap((s - (83.31 + i * 0.09)) / 0.45);
-  const e = snap((s - 92.17) / 0.9), sol = snap((s - 93.09) / 0.6);
-  const EL = {l: 230, r: W - 230, y: 760, h: 90}, TOT = 31500;            // world generation 2025, TWh (rounded estimate)
-  const ex = (v: number) => EL.l + (v / 32000) * (EL.r - EL.l);
-  return <AbsoluteFill style={{background: '#000'}}><Svg>
-    <defs><Hatch id="hc" c={STEEL} /></defs>
-    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
-    {[1, 2, 3].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke="rgba(255,255,255,0.06)" />
-      <Tag x={P.l - 16} y={yp(v) + 7} t={`${v} TW`} size={20} c={K.mist} anchor="end" mono /></g>)}
-    {CAP.map(([y, v], i) => { const g = grow(i), lit = three > 0 && (y === 2021 || y === 2025), est = y === 2025;
-      return <g key={y}>
-        <rect x={P.l + i * bw + bw * 0.16} y={yp(v * g)} width={bw * 0.68} height={P.b - yp(v * g)} fill={est ? 'url(#hc)' : lit ? STEEL : STEEL_DD}
-          stroke={lit || est ? STEEL : 'none'} strokeWidth={2} strokeDasharray={est ? '6 4' : undefined} opacity={0.4 + 0.6 * g} />
-        {(i % 3 === 0 || y === 2025) && <Tag x={P.l + (i + 0.5) * bw} y={P.b + 34} t={String(y)} size={19} c={K.mist} anchor="middle" mono />}
-      </g>; })}
-    {/* 3 TW passed in early 2026 */}
-    <g opacity={fade(s, 84.75, 85.21)}>
-      <line x1={P.l} x2={P.r + 40} y1={yp(3)} y2={yp(3)} stroke={K.white} strokeWidth={1.5} strokeDasharray="4 5" />
-      <Tag x={P.r + 50} y={yp(3) + 8} t="3 TW" size={34} />
-      <Tag x={P.r + 50} y={yp(3) + 38} t="passed, early 2026" size={20} c={K.mist} mono />
-    </g>
+  const s = useT(), C = CAP_CUE;
+  const P = {l: 230, r: 1220, t: 270, b: 860};
+  const X0 = 2010, X1 = 2026.4, Y1 = 3.4;
+  const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (v / Y1) * (P.b - P.t);
+  const draw = lerp(2010, 2025.25, smooth(u01(s, C.start + 0.2, C.passed + 0.5)));
+  const pts = CAP.filter(([x]) => x <= draw).concat([[draw, interpCap(draw)]]);
+  const area = `M${xp(2010)},${P.b}` + pts.map(([x, v]) => `L${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('') + `L${xp(draw)},${P.b}Z`;
+  const top = pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
+  const est = `M${xp(2025)},${P.b}L${xp(2025)},${yp(2.85)}L${xp(Math.max(2025, draw))},${yp(interpCap(Math.max(2025, draw)))}L${xp(Math.max(2025, draw))},${P.b}Z`;
+  const three = fade(s, C.three - 0.1, C.three + 0.4), early = fade(s, C.early - 0.1, C.early + 0.4), was = fade(s, C.four - 0.3, C.four + 0.3);
+  const x3 = fade(s, C.times - 0.2, C.times + 0.3);
+  const disc = fade(s, C.even, C.even + 0.6), wedge = smooth(u01(s, C.tenth - 0.2, C.tenth + 0.7)), readout = 1 - disc;
+  const D = {x: 1560, y: 560, r: 200}, TOT = 31500, SOL = 0.086;          // Ember: ~31,500 TWh generated in 2025; solar ~8.6%
+  return <AbsoluteFill style={{background: DAY.paper}}><Svg>
+    {[1, 2, 3].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.45} />
+      <Tag x={P.l - 16} y={yp(v) + 7} t={`${v} TW`} size={20} c={DAY.mute} anchor="end" mono /></g>)}
+    {[2010, 2014, 2018, 2022, 2026].map((x) => <Tag key={x} x={xp(x)} y={P.b + 36} t={String(x)} size={20} c={DAY.mute} anchor="middle" mono />)}
+    <path d={area} fill={DAY.slate} />
+    {draw > 2025 && <path d={est} fill={DAY.ink2} opacity={0.75} />}
+    <path d={top} fill="none" stroke={DAY.ink} strokeWidth={3} />
+    <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
+    {/* 3 TW, early 2026 */}
     <g opacity={three}>
-      <Tag x={P.l + 11.5 * bw} y={yp(0.942) - 18} t="~1 TW" size={28} anchor="middle" />
-      <Tag x={P.l + 11.5 * bw} y={yp(0.942) - 50} t="early 2022" size={19} anchor="middle" c={K.mist} mono />
-      <Tag x={P.r + 50} y={yp(3) + 84} t="three times as much as four years earlier" size={24} />
+      <circle cx={xp(2025.25)} cy={yp(3)} r={9} fill={DAY.paper} stroke={DAY.ink} strokeWidth={3} />
+      <line x1={xp(2025.25) + 12} x2={1330} y1={yp(3)} y2={yp(3)} stroke={DAY.ink} strokeWidth={1.5} opacity={readout} />
+      <g opacity={readout}><Tag x={1350} y={yp(3) + 30} t="3 TW" size={96} c={DAY.ink} />
+        <g opacity={early}><Tag x={1354} y={yp(3) + 72} t="passed in early 2026" size={30} c={DAY.ink2} /></g></g>
     </g>
-    {/* one absolute bar: all the world's electricity in 2025, solar's part of it */}
-    {e > 0 && <g opacity={fade(s, 92.07, 92.47)}>
-      <Tag x={EL.l} y={EL.y - 22} t="all the world's electricity, 2025" size={30} />
-      <rect x={EL.l} y={EL.y} width={(ex(TOT) - EL.l) * e} height={EL.h} fill={STEEL_DD} stroke={STEEL_D} strokeWidth={1} />
-      {sol > 0 && <rect x={EL.l} y={EL.y} width={(ex(TOT * 0.086) - EL.l) * sol} height={EL.h} fill={STEEL} />}
-      {[0, 10000, 20000, 30000].map((v) => <Tag key={v} x={ex(v)} y={EL.y + EL.h + 32} t={`${v / 1000}k TWh`} size={18} c={K.mist} anchor="middle" mono />)}
-      <g opacity={fade(s, 93.45, 93.87)}><Tag x={ex(TOT * 0.086) + 16} y={EL.y + EL.h / 2 + 12} t="solar: under a tenth" size={32} c={K.white} /></g>
+    {/* four years earlier: about 1 TW */}
+    <g opacity={was}>
+      <circle cx={xp(2022)} cy={yp(0.942)} r={8} fill={DAY.paper} stroke={DAY.ink} strokeWidth={3} />
+      <Tag x={xp(2022) - 22} y={yp(0.942) - 46} t="about 1 TW, early 2022" size={26} c={DAY.ink} anchor="end" />
+    </g>
+    <g opacity={x3 * readout}>
+      <path d={`M1330,${yp(0.942)} H1346 V${yp(3) + 110}`} fill="none" stroke={DAY.ink2} strokeWidth={1.5} />
+      <line x1={xp(2022) + 12} x2={1330} y1={yp(0.942)} y2={yp(0.942)} stroke={DAY.ink2} strokeWidth={1} strokeOpacity={0.6} />
+      <Tag x={1366} y={yp(1.9) + 10} t="×3 in four years" size={40} c={DAY.ink} />
+    </g>
+    {/* 2025: all the world's electricity, solar's wedge */}
+    {disc > 0 && <g opacity={disc}>
+      <circle cx={D.x} cy={D.y} r={D.r} fill={DAY.pale} stroke={DAY.ink2} strokeWidth={1.5} />
+      {wedge > 0 && <path d={sector(D.x, D.y, D.r, 0, SOL * wedge)} fill={DAY.slate} stroke={DAY.paper} strokeWidth={2} />}
+      <Tag x={D.x} y={D.y - D.r - 56} t="all the world's electricity" size={30} c={DAY.ink} anchor="middle" />
+      <Tag x={D.x} y={D.y - D.r - 24} t="2025" size={22} c={DAY.mute} anchor="middle" mono />
+      <g opacity={fade(s, C.tenth + 0.2, C.tenth + 0.6)}><Tag x={D.x} y={D.y + D.r + 50} t="solar: under a tenth" size={36} c={DAY.ink} anchor="middle" />
+        <Tag x={D.x} y={D.y + D.r + 82} t={`about ${Math.round(TOT * SOL / 100) * 100} of ${TOT.toLocaleString('en-US')} TWh`} size={20} c={DAY.mute} anchor="middle" mono /></g>
     </g>}
+    <Tag x={110} y={H - 40} t="Capacity: IRENA, SolarPower Europe Global Market Outlook (DC) · 2025 and early 2026: estimates (lighter) · electricity 2025: Ember Global Electricity Review (rounded)" size={18} c={DAY.mute} mono />
   </Svg>
-    <Title t="The world's solar fleet" sub="installed capacity, end of each year · 2025 estimate hatched" />
-    <Svg><Src t="Capacity: SolarPower Europe Global Market Outlook (DC), IRENA · 2025 and the 3 TW milestone are estimates · electricity 2025: Ember Global Electricity Review (rounded)" /></Svg>
+    <DayTitle t="The world's solar fleet" sub="installed capacity · terawatts · linear" />
   </AbsoluteFill>;
 };
+const interpCap = (x: number) => { for (let i = 1; i < CAP.length; i++) if (x <= CAP[i][0]) { const [a, va] = CAP[i - 1], [b, vb] = CAP[i]; return va + (vb - va) * (x - a) / (b - a); } return CAP[CAP.length - 1][1]; };
 
 // ---------------- 014b (L95) energy per kilogram: today's best cells, twice that by the mid-2030s (simulation) ----------------
 export const WhKg: React.FC = () => {
@@ -178,7 +192,7 @@ export const WhKg: React.FC = () => {
     <g opacity={fade(s, 125.49, 125.83)}>
       <Tag x={l - 28} y={y2 + bh / 2 - 4} t="mid-2030s" size={32} anchor="end" />
       <Tag x={l - 28} y={y2 + bh / 2 + 28} t="simulation" size={19} anchor="end" c={K.mist} mono />
-      <rect x={l} y={y2} width={(xp(600) - l) * b} height={bh} fill="none" stroke={STEEL} strokeWidth={2.5} strokeDasharray="12 7" />
+      <rect x={l} y={y2} width={(xp(600) - l) * b} height={bh} fill={STEEL} fillOpacity={0.35} stroke={STEEL} strokeWidth={2.5} />
       <Tag x={xp(600 * b) + 18} y={y2 + bh / 2 + 12} t="~600 Wh/kg  × 2" size={34} mono />
     </g>
     <g><Tag x={xp(600) - 10} y={y2 - 64} t="enough for electric long-haul trucks" size={26} anchor="end" c={t1 > 0.5 ? K.white : 'transparent'} />
@@ -189,33 +203,63 @@ export const WhKg: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// ---------------- 016 (L97) 80 million km: the grid that exists now, and what has to be added or replaced by 2040 ----------------
+// ---------------- 015 (L97, Review 5 N49/G4) 80 million km, on the globe (no bars): the lines to add or replace by 2040 wind
+// round a real Earth (one wrap = 40,000 km; 2,000 wraps), then today's whole grid winds a second Earth beside it: the same ----------------
+const WRAPS = 2000, KM_WRAP = 40075;
+const RINGS = (() => { let seed = 7; const r = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  return Array.from({length: WRAPS}, () => ({type: 'LineString', coordinates: (geoCircle().center([r() * 360 - 180, Math.asin(2 * r() - 1) * 180 / Math.PI]).radius(90).precision(8)() as {coordinates: number[][][]}).coordinates[0]})); })();
+const LAND110 = feature(land110 as never, (land110 as never as {objects: {land: never}}).objects.land) as never;
+export const G80_CUE = {start: 140.23, adding: cue('L97', 'adding'), eighty: cue('L97', 'eighty'), km: cue('L97', 'kilometres'),
+  by: cue('L97', 'by'), as: cue('L97', 'as', 3), entire: cue('L97', 'entire'), now: cue('L97', 'now.')};
+const Globe: React.FC<{x: number; y: number; r: number; rot: number; n: number; c: string; head?: number}> = ({x, y, r, rot, n, c, head}) => {
+  const ref = React.useRef<HTMLCanvasElement>(null), f = useCurrentFrame();
+  React.useLayoutEffect(() => {
+    const ctx = ref.current!.getContext('2d')!, S = 2 * r + 40; ctx.clearRect(0, 0, S, S);
+    const proj = geoOrthographic().scale(r).translate([S / 2, S / 2]).rotate([rot, -18]).clipAngle(90), path = geoPath(proj, ctx);
+    // ocean, land, a soft sphere light
+    ctx.beginPath(); ctx.arc(S / 2, S / 2, r, 0, 7); ctx.fillStyle = DAY.sea; ctx.fill();
+    ctx.beginPath(); path(LAND110); ctx.fillStyle = DAY.land; ctx.fill(); ctx.strokeStyle = DAY.border; ctx.lineWidth = 0.8; ctx.stroke();
+    const g = ctx.createRadialGradient(S / 2 - r * 0.35, S / 2 - r * 0.4, r * 0.1, S / 2, S / 2, r);
+    g.addColorStop(0, 'rgba(255,255,255,0.28)'); g.addColorStop(0.7, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(30,39,51,0.22)');
+    ctx.beginPath(); ctx.arc(S / 2, S / 2, r, 0, 7); ctx.fillStyle = g; ctx.fill();
+    // the wraps: whole ones, then the one being wound (front half only: it is a ball of line)
+    const whole = Math.floor(n);
+    ctx.strokeStyle = c; ctx.lineWidth = r > 200 ? 0.9 : 0.7; ctx.globalAlpha = Math.max(0.05, Math.min(0.5, 14 / Math.sqrt(whole + 1)));
+    ctx.beginPath(); for (let i = 0; i < whole; i++) path(RINGS[i] as never); ctx.stroke();
+    if (head !== undefined && whole < WRAPS) {
+      const ring = RINGS[whole], m = Math.max(2, Math.floor(ring.coordinates.length * (n - whole)));
+      ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.beginPath(); path({type: 'LineString', coordinates: ring.coordinates.slice(0, m)} as never); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(S / 2, S / 2, r, 0, 7); ctx.strokeStyle = DAY.ink2; ctx.lineWidth = 1.2; ctx.stroke();
+  }, [f, x, y, r, rot, n]); // eslint-disable-line
+  return <canvas ref={ref} width={2 * r + 40} height={2 * r + 40} style={{position: 'absolute', left: x - r - 20, top: y - r - 20}} />;
+};
 export const Grid80: React.FC = () => {
-  const s = useT(), l = 560, r = W - 300, y1 = 390, y2 = 600, bh = 110;
-  const a = snap((s - 141.28) / 1.4), b = snap((s - 145.98) / 1.6), eq = fade(s, 149.48, 149.98), earth = fade(s, 150.48, 150.98);
-  return <AbsoluteFill style={{background: '#000'}}><Svg>
-    <defs><Hatch id="hg" c={STEEL} /></defs>
-    <line x1={l} x2={l} y1={y1 - 40} y2={y2 + bh + 40} stroke={K.line} strokeWidth={1.5} />
-    <g opacity={fade(s, 140.48, 140.98)}>
-      <Tag x={l - 28} y={y1 + bh / 2 - 4} t="all the power lines" size={32} anchor="end" />
-      <Tag x={l - 28} y={y1 + bh / 2 + 28} t="that exist now" size={19} anchor="end" c={K.mist} mono />
-      <rect x={l} y={y1} width={(r - l) * a} height={bh} fill={STEEL} opacity={0.85} />
-      <Tag x={l + 24} y={y1 + bh / 2 + 13} t={a > 0.95 ? '~80 million km' : ''} size={36} c="#0B0D12" mono />
-    </g>
-    <g opacity={fade(s, 144.58, 144.98)}>
-      <Tag x={l - 28} y={y2 + bh / 2 - 4} t="added or replaced" size={32} anchor="end" />
-      <Tag x={l - 28} y={y2 + bh / 2 + 28} t="by 2040, to meet climate pledges" size={19} anchor="end" c={K.mist} mono />
-      <rect x={l} y={y2} width={(r - l) * b} height={bh} fill="url(#hg)" stroke={STEEL} strokeWidth={2.5} strokeDasharray="12 7" />
-      <Tag x={l + 24} y={y2 + bh / 2 + 13} t={b > 0.95 ? '~80 million km' : ''} size={36} mono />
-    </g>
-    <g opacity={eq}>
-      <path d={`M${r + 18},${y1} H${r + 36} V${y2 + bh} H${r + 18}`} fill="none" stroke={K.white} strokeWidth={1.5} />
-      <Tag x={r + 50} y={(y1 + y2 + bh) / 2 + 14} t="=" size={48} />
-    </g>
-    <g opacity={earth}><Tag x={l} y={y2 + bh + 90} t="80 million km is about 2,000 times around the Earth" size={26} c={K.mist} mono /></g>
-  </Svg>
-    <Title t="Power lines" sub="kilometres · linear" />
-    <Svg><Src t="IEA, Electricity Grids and Secure Energy Transitions (2023): 80 million km added or refurbished by 2040 to meet national pledges, equal to the existing global grid" /></Svg>
+  const s = useT(), C = G80_CUE;
+  // wraps accelerate: one slow turn first, then the count runs to 2,000 by "kilometres"
+  const w = u01(s, C.adding, C.km + 0.5), nB = w <= 0 ? 0 : w < 0.25 ? w / 0.25 : 1 + (WRAPS - 1) * Math.pow((w - 0.25) / 0.75, 2.2);
+  const two = smooth(u01(s, C.as - 0.1, C.as + 1.0)), nA = WRAPS * smooth(u01(s, C.as + 0.3, C.entire + 0.4));
+  const rot = -10 + s * 6;
+  const bx = lerp(960, 1340, two), r = lerp(330, 290, two), y = 590;
+  const km = Math.round(nB * KM_WRAP / 1e6);
+  return <AbsoluteFill style={{background: DAY.paper}}>
+    <AbsoluteFill style={{opacity: fade(s, C.start, C.start + 0.6)}}><Globe x={bx} y={y} r={r} rot={rot} n={nB} c={DAY.copper} head={1} /></AbsoluteFill>
+    {two > 0 && <AbsoluteFill style={{opacity: two}}><Globe x={580} y={y} r={r} rot={rot + 40} n={nA} c={DAY.slate} head={1} /></AbsoluteFill>}
+    <Svg>
+      <g opacity={fade(s, C.adding, C.adding + 0.4)}>
+        <Tag x={bx} y={y + r + 62} t={nB < 1.5 ? 'one turn: 40,000 km' : `${Math.round(nB).toLocaleString('en-US')} turns · ${km} million km`} size={30} anchor="middle" c={DAY.ink} mono />
+        <Tag x={bx} y={y + r + 98} t="added or replaced by 2040" size={30} anchor="middle" c={DAY.copper} />
+      </g>
+      <g opacity={fade(s, C.km, C.km + 0.5) * (1 - two)}><Tag x={1440} y={330} t="80 million km" size={56} c={DAY.ink} />
+        <Tag x={1444} y={372} t="about 2,000 times round the Earth" size={24} c={DAY.mute} mono /></g>
+      <g opacity={two}>
+        <Tag x={580} y={y + r + 62} t={`${Math.round(nA).toLocaleString('en-US')} turns · ${Math.round(nA * KM_WRAP / 1e6)} million km`} size={30} anchor="middle" c={DAY.ink} mono />
+        <Tag x={580} y={y + r + 98} t="all the power lines that exist now" size={30} anchor="middle" c={DAY.slate} />
+        <Tag x={(580 + bx) / 2} y={y + 22} t="=" size={72} anchor="middle" c={DAY.ink} />
+      </g>
+      <Tag x={110} y={H - 40} t="IEA, Electricity Grids and Secure Energy Transitions (2023): about 80 million km added or refurbished by 2040 to meet national pledges, equal to the existing global grid · one turn = Earth's circumference" size={18} c={DAY.mute} mono />
+    </Svg>
+    <DayTitle t="Power lines" sub="lengths to scale: each turn is once round the Earth" />
   </AbsoluteFill>;
 };
 
@@ -234,11 +278,11 @@ export const Fits: React.FC = () => {
     {[0, 1000, 2000, 3000, 4000].map((v) => <g key={v}><line x1={xp(v)} x2={xp(v)} y1={y2 + bh + 40} y2={y2 + bh + 52} stroke={K.mist} />
       <Tag x={xp(v)} y={y2 + bh + 84} t={`×${v.toLocaleString('en-US')}`} size={20} c={K.mist} anchor="middle" mono /></g>)}
     <Tag x={l - 28} y={y1 + bh / 2 + 10} t="computing power" size={32} anchor="end" />
-    <rect x={l} y={y1} width={(xp(c1[3]) - l) * a} height={bh} fill="none" stroke={INKS[1]} strokeWidth={2.5} strokeDasharray="12 7" />
+    <rect x={l} y={y1} width={(xp(c1[3]) - l) * a} height={bh} fill={INKS[1]} fillOpacity={0.3} stroke={INKS[1]} strokeWidth={2.5} />
     <Tag x={xp(c1[3] * a) - 16} y={y1 + bh / 2 + 12} t={a > 0.9 ? 'about ×4,500' : ''} size={34} anchor="end" mono />
     <g opacity={fade(s, 215.5, 215.8)}>
       <Tag x={l - 28} y={y2 + bh / 2 - 4} t="AI's electricity" size={32} anchor="end" />
-      <rect x={l} y={y2} width={Math.max(3, (xp(eMul) - l) * b)} height={bh} fill="none" stroke={STEEL} strokeWidth={2.5} strokeDasharray="12 7" />
+      <rect x={l} y={y2} width={Math.max(3, (xp(eMul) - l) * b)} height={bh} fill={STEEL} fillOpacity={0.35} stroke={STEEL} strokeWidth={2.5} />
       <Tag x={xp(eMul) + 18} y={y2 + bh / 2 + 12} t={`about ×${Math.round(eMul / 5) * 5}`} size={34} mono />
     </g>
     <g opacity={gap}><Tag x={xp(2400)} y={y2 + bh / 2 - 4} t={`about ${Math.round(c1[3] / eMul / 10) * 10} times more computing per watt`} size={30} />
@@ -264,7 +308,7 @@ export const Gain: React.FC = () => {
     <Tag x={xa + bw / 2} y={yp(0.67) - 18 - 40} t={a > 0.9 ? '0.67' : ''} size={34} anchor="middle" mono />
     <g opacity={q1}><line x1={P.l} x2={P.r + 40} y1={yp(1)} y2={yp(1)} stroke={K.white} strokeWidth={1.5} strokeDasharray="4 5" />
       <Tag x={P.r + 50} y={yp(1) + 8} t="1 = breakeven" size={24} mono /></g>
-    {b > 0 && <><rect x={xb} y={yp(10 * b)} width={bw} height={P.b - yp(10 * b)} fill="none" stroke={STEEL} strokeWidth={2.5} strokeDasharray="12 7" />
+    {b > 0 && <><rect x={xb} y={yp(10 * b)} width={bw} height={P.b - yp(10 * b)} fill={STEEL} fillOpacity={0.35} stroke={STEEL} strokeWidth={2.5} />
       <path d={`M${xb + bw / 2 - 18},${yp(10 * b) - 14} L${xb + bw / 2},${yp(10 * b) - 34} L${xb + bw / 2 + 18},${yp(10 * b) - 14}`} fill="none" stroke={STEEL} strokeWidth={2.5} />
       <Tag x={xb + bw / 2} y={yp(10 * b) - 52} t={b > 0.9 ? 'more than 10' : ''} size={34} anchor="middle" mono /></>}
     <Tag x={xb + bw / 2} y={P.b + 40} t="early 2030s" size={26} anchor="middle" c={b > 0 ? K.white : 'transparent'} />

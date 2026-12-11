@@ -1,138 +1,176 @@
 // P6 code shots:
-//  Termination  P6-016 (L129, 126.18 -> 151.63): ONE illustrative panel, kept apart from the measured charts. x = years after the
-//               releases start (no dates). Releases hold the line flat while the warming they hide grows underneath; every release
-//               is a tick, checked ("monitored"); on "end suddenly" the ticks stop and the line jumps back within a few years. Dashed.
-//  PactCooling  P6-017 (L129, 151.63 -> 157.83): the Pact returns (same two-half frame as Part Two); planetary cooling takes its place
-//               in the international half: a shared control every country is linked to, none alone.
+//  Termination  P6-016 (L129, 126.18 -> 151.63): v06 "Held": the managed outcome on real years over the Pinatubo veil photo (below).
+//  PactCooling  P6-017 (L129, 151.63 -> 157.83): v06: the Pact charter from Part Two, a cooling clause written in (below).
 //  Ruler2290    P6-025 (L133, 220.49 -> 228.09): the Gap Ruler zooms out (linear) to 2300; 2140 and 2290 land on their words.
 //  Grind        P6-022 (L131, 189.9 -> 197.62): look B. A 1 m basalt cube in rain; it splits x8, x64, ... and the exposed
 //               surface is counted (6 n m² for n cuts a side) up to flour (20 µm grains: 300,000 m²).
 import React, {useMemo} from 'react';
-import {AbsoluteFill} from 'remotion';
-import {buildMind, drawMind, INKS} from '../abstract/Neural';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
+import climate from './data/climate.json';
 import {Caption, EMB, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const T: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'middle' | 'end'; o?: number}> = ({x, y, t, size = 20, c = MIST, anchor = 'start', o = 1}) =>
   <text x={x} y={y} fill={c} opacity={o} fontSize={size} textAnchor={anchor} fontFamily={F_MACHINE}>{t}</text>;
 
-// ======================= TERMINATION (illustrative) =======================
-const TS = 16;                                                                 // the releases stop (years after start)
-const T0 = 1.5;
-const hidden = (t: number) => (t < 0 ? T0 + 0.035 * t : T0 + 0.9 * (1 - Math.exp(-t / 10)));
-const actual = (t: number) => (t <= 0 ? hidden(t) : t <= TS ? T0 : hidden(t) - (hidden(t) - T0) * Math.exp(-(t - TS) / 1.2));
+const upTo = (pts: [number, number][], head: number): [number, number][] => {
+  const out: [number, number][] = [];
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i][0] <= head) out.push(pts[i]);
+    else { if (i > 0) { const [xa, va] = pts[i - 1], [xb, vb] = pts[i]; out.push([head, va + (vb - va) * (head - xa) / (xb - xa)]); } break; }
+  }
+  return out;
+};
+// ======================= HELD (P6-016, v06 for Review 5 N69: the managed outcome, not the shock) =======================
+// The real Pinatubo veil (NASA STS-047 photo of the stratospheric aerosol layers over the limb, public/p6/limb_veil.jpg) levelled so
+// the layers run straight across the lower frame; the chart lives in the dark above them. Real years, this film's simulation
+// (climate layer v2, data/climate_sim_v2.csv): measured HadCRUT5 to 2026 (solid), then two dashed paths: without the releases the
+// warming carries on (faint), with them it is held flat from full scale (bright); the warming they hold back is the soft glow between.
+// Below the limb, net CO2 emissions fall over the same years ("while emissions come down"). Each release is a point of light in
+// the layer under its year; on "every release is monitored" a ring passes along them. Only on "end suddenly" a thin ghost shows the
+// warming coming back within a few years, then fades: the shot ends on the held line.
+const TS = climate.temp_sim as [number, number, number, number][];
+const TM = (climate.temp as [number, number][]).filter(([y]) => y >= 2013).map(([y, v]) => [y + 0.5, v] as [number, number]);
+const EMN = (climate.sim as number[][]).map((r) => [r[0] + 0.25, r[1]] as [number, number]);
+const OFF_T = TM.find(([x]) => x === 2025.5)![1] - TS[0][1];                         // join on the measured 2025 value, fading by 2030
+const offT = (x: number) => OFF_T * (1 - smooth(u01(x, 2025.5, 2030)));
+const SIM_N: [number, number][] = TS.map(([x, n]) => [x, n + offT(x)]);
+const SIM_S: [number, number][] = TS.map(([x, , s]) => [x, s + offT(x)]);
+const T_STOP = 2038;                                                                 // the ghost: releases end at the start of 2038
+const tAt = (P: [number, number][], x: number) => { const i = Math.max(1, P.findIndex((p) => p[0] >= x)); const a = P[i - 1], b = P[i] ?? P[P.length - 1]; return a[1] + (b[1] - a[1]) * (x - a[0]) / ((b[0] - a[0]) || 1); };
+const GHOST: [number, number][] = TS.filter(([x]) => x >= T_STOP).map(([x]) => [x, tAt(SIM_N, x) - (tAt(SIM_N, T_STOP) - tAt(SIM_S, T_STOP)) * Math.exp(-(x - T_STOP) / 0.9)]);
+const SAI0 = TS.find(([, , , k]) => k > 0)![0];
+const RELEASES = TS.filter(([x, , , k]) => k > 0).map(([x]) => x);
 export const Termination: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  const C = useMemo(() => ({full: cue('L129', 'full'), stop: cue('L129', 'stop'), em: cue('L129', 'emissions'), map: cue('L129', 'map'), ozone: cue('L129', 'ozone'), every: cue('L129', 'every'),
-    mon: cue('L129', 'monitored', 1, true), danger: cue('L129', 'danger'), fall: cue('L129', 'fall'), two: cue('L129', 'two.', 1, true), end: cue('L129', 'end'), sudden: cue('L129', 'suddenly', 1, true),
-    warming: cue('L129', 'warming', 1), back: cue('L129', 'back', 2), years: cue('L129', 'years.', 1, true)}), []);
-  const P = {l: 230, r: W - 300, t: 240, b: 670};
-  const X0 = -8, X1 = 30, Y0 = 1.0, Y1 = 2.6;
+  const C = useMemo(() => ({full: cue('L129', 'full'), scale: cue('L129', 'scale', 1, true), enough: cue('L129', 'enough'), stop: cue('L129', 'stop'), temp: cue('L129', 'temperature', 1, true),
+    em: cue('L129', 'emissions'), down: cue('L129', 'down.', 1, true), map: cue('L129', 'map'), rain: cue('L129', 'rainfall'), ozone: cue('L129', 'ozone'), layer: cue('L129', 'layer', 1, true),
+    every: cue('L129', 'every'), mon: cue('L129', 'monitored', 1, true), danger: cue('L129', 'danger'), fall: cue('L129', 'fall'), two: cue('L129', 'two.', 1, true),
+    end: cue('L129', 'end'), sudden: cue('L129', 'suddenly', 1, true), hiding: cue('L129', 'hiding'), years: cue('L129', 'years.', 1, true), thats: cue('L129', "That's")}), []);
+  const P = {l: 230, r: 1640, t: 230, b: 640};
+  const X0 = 2013, X1 = 2041.5, Y0 = 1.0, Y1 = 2.0;
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
-  // the head of time: before -> the releases (one year a second) -> stop -> the rebound landing on "years"
-  const head = s < C.full ? lerp(X0, 0, smooth(u01(s, at + 0.2, C.full))) : s < C.sudden ? lerp(0, TS, u01(s, C.full + 0.3, C.end)) : lerp(TS, 22, smooth(u01(s, C.sudden, C.years)));
-  const line = (f: (t: number) => number, a: number, b: number) => { let d = ''; for (let t = a; t <= b + 1e-6; t += 0.1) d += `${d ? 'L' : 'M'}${xp(t).toFixed(1)},${yp(f(t)).toFixed(1)}`; return d; };
-  const hidO = fade(s, C.em - 0.2, C.em + 0.6);
-  const rel = Array.from({length: TS * 2}, (_, i) => i / 2 + 0.25).filter((t) => t <= Math.min(head, TS));
-  const chk = fade(s, C.every, C.mon);
-  const veil = (t: number) => (t <= 0 ? 0 : t <= TS ? 1 : Math.exp(-(t - TS) / 1.0));
-  const SY = 850;                                                               // the release strip
-  return <AbsoluteFill style={{background: '#000'}}>
+  const pth = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
+  const LIMB = 800;                                                                  // the levelled aerosol layers
+  const EY0 = 900, EY1 = 1010;                                                        // the emissions strip under the limb (0..50 Gt)
+  const ey = (v: number) => EY1 - (v / 50) * (EY1 - EY0);
+  // heads: measured + the shared path to full scale, then the two paths part on "enough to stop the rise"
+  const mHead = lerp(2013.5, 2026.5, smooth(u01(s, at + 0.2, at + 1.4)));
+  const h1 = lerp(2025.5, SAI0 + 2.4, smooth(u01(s, at + 1.2, C.scale + 0.2)));
+  const h2 = lerp(SAI0 + 2.4, 2041, smooth(u01(s, C.enough - 0.1, C.temp + 0.3)));
+  const head = s < C.enough - 0.1 ? h1 : h2;
+  const sN = upTo(SIM_N, head), sS = upTo(SIM_S, head);
+  const gap = head > SAI0 ? [...upTo(SIM_N, head).filter(([x]) => x >= SAI0), ...upTo(SIM_S, head).filter(([x]) => x >= SAI0).reverse()] : [];
+  const eHead = lerp(2025.5, 2041, smooth(u01(s, C.em - 0.2, C.down + 0.2)));
+  const eP = upTo(EMN, eHead);
+  const relO = fade(s, C.full - 0.2, C.scale);
+  const ring = u01(s, C.every - 0.1, C.mon + 0.5);                                   // the check passing along the releases
+  const ghost = smooth(u01(s, C.sudden - 0.2, C.years)) ;
+  const ghostO = fade(s, C.end - 0.3, C.end + 0.2) * (1 - 0.7 * fade(s, C.thats - 0.6, C.thats + 0.4));
+  const endRel = fade(s, C.end, C.sudden);                                            // releases after 2038 dim in the ghost case
+  const push = lerp(1, 1.03, u01(s, at, at + 25.4));
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <AbsoluteFill style={{opacity: fade(s, at, at + 0.6)}}>
+      {/* the photo levelled: its layers rise 5.5° to the right; rotate them flat and put them on LIMB */}
+      <Img src={staticFile('p6/limb_veil.jpg')} style={{position: 'absolute', left: -96, top: LIMB - 0.42 * H * 1.1, width: W * 1.1, height: H * 1.1,
+        transform: `rotate(5.4deg) scale(${push})`, transformOrigin: '50% 42%', filter: 'brightness(0.85) saturate(0.9)'}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) ${((LIMB - 90) / H * 100).toFixed(1)}%, rgba(0,0,0,0) ${(LIMB / H * 100).toFixed(1)}%, rgba(0,0,0,0.35) 100%)`}} />
+    </AbsoluteFill>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke="#FFFFFF" strokeOpacity={0.35} />
-      <line x1={P.l} x2={P.l} y1={P.t} y2={P.b} stroke="#FFFFFF" strokeOpacity={0.35} />
-      {[0, 5, 10, 15, 20, 25, 30].map((x) => <g key={x}><line x1={xp(x)} x2={xp(x)} y1={P.b} y2={P.b + 10} stroke={MIST} /><T x={xp(x)} y={P.b + 38} t={String(x)} anchor="middle" /></g>)}
-      <T x={xp(15)} y={P.b + 70} t="years after the releases start" anchor="middle" />
-      <line x1={xp(0)} x2={xp(0)} y1={P.t - 20} y2={SY + 30} stroke={WHITE} strokeOpacity={0.4} strokeDasharray="3 5" opacity={fade(s, C.full - 0.3, C.full)} />
-      {/* what the cooling hides: the gap between the two lines */}
-      {head > 0 && <path d={(() => { const hE = Math.min(head, 30); let d = ''; for (let t = 0; t <= hE + 1e-6; t += 0.1) d += `${d ? 'L' : 'M'}${xp(t).toFixed(1)},${yp(hidden(t)).toFixed(1)}`;
-        for (let t = hE; t >= -1e-6; t -= 0.1) d += `L${xp(t).toFixed(1)},${yp(actual(t)).toFixed(1)}`; return d + 'Z'; })()} fill={HEAT.hot} fillOpacity={0.12 * hidO} />}
-      {head > 0 && <path d={line(hidden, 0, Math.min(head, 30))} fill="none" stroke={MIST} strokeWidth={2} strokeDasharray="8 8" opacity={hidO} />}
-      <path d={line(actual, X0, head)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />
-      {/* the veil of particles: kept up by the releases, gone within a year or two of stopping */}
-      {head > 0 && <path d={(() => { let d = `M${xp(0)},${SY - 40}`; for (let t = 0; t <= Math.min(head, 30); t += 0.1) d += `L${xp(t).toFixed(1)},${(SY - 40 - 34 * veil(t)).toFixed(1)}`; return d + `L${xp(Math.min(head, 30))},${SY - 40}Z`; })()}
-        fill={STEEL} fillOpacity={0.28} opacity={fade(s, C.fall - 0.3, C.fall + 0.3) * 0.8 + 0.2} />}
-      {/* releases: one tick every half year, each checked once "every release is monitored" */}
-      {rel.map((t, i) => <g key={i}>
-        <rect x={xp(t) - 2} y={SY - 14} width={4} height={28} fill={STEEL} opacity={0.5 + 0.5 * snap(u01(s, C.full + 0.3 + t / (TS / (C.end - C.full - 0.3)), C.full + 0.45 + t / (TS / (C.end - C.full - 0.3))))} />
-        <path d={`M${xp(t) - 5},${SY + 24} l4,5 l7,-10`} fill="none" stroke={WHITE} strokeWidth={1.4} opacity={chk * (hash(i, 3) < 1 ? 1 : 0) * smooth(u01(s, C.every + i * 0.02, C.every + 0.3 + i * 0.02))} />
-      </g>)}
-      {head > TS + 0.05 && <g><line x1={xp(TS) + 8} x2={xp(TS) + 8} y1={SY - 22} y2={SY + 22} stroke={WHITE} strokeWidth={2} />
-        <line x1={xp(TS) + 14} x2={xp(TS) + 14} y1={SY - 22} y2={SY + 22} stroke={WHITE} strokeWidth={2} /></g>}
+      <defs><filter id="hglow2" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="10" /></filter></defs>
+      <g opacity={fade(s, at + 0.2, at + 0.8)}>
+        {[1.0, 1.5, 2.0].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke="#FFFFFF" strokeOpacity={v === 1.5 ? 0.22 : 0.1} />
+          <T x={P.l - 16} y={yp(v) + 7} t={`+${v.toFixed(1)} °C`} anchor="end" c="#E6DDD0" /></g>)}
+        {[2015, 2020, 2025, 2030, 2035, 2040].map((x) => <g key={x}><line x1={xp(x)} x2={xp(x)} y1={P.b} y2={P.b + 8} stroke="#E6DDD0" strokeOpacity={0.6} />
+          <T x={xp(x)} y={P.b + 34} t={String(x)} anchor="middle" c="#E6DDD0" /></g>)}
+        <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 10} y2={P.b} stroke={WHITE} strokeOpacity={0.45} />
+        <T x={xp(TODAY)} y={P.t - 22} t="Dec 2026 · today" anchor="middle" c="#E6DDD0" />
+      </g>
+      {/* what the releases hold back: a soft glow between the two paths */}
+      {gap.length > 2 && <path d={pth(gap) + 'Z'} fill={HEAT.hot} fillOpacity={0.3} filter="url(#hglow2)" />}
+      {gap.length > 2 && <path d={pth(gap) + 'Z'} fill={HEAT.hot} fillOpacity={0.1} />}
+      <path d={pth(upTo(TM, mHead))} fill="none" stroke={HEAT.hot} strokeWidth={3} strokeLinejoin="round" />
+      {sN.length > 1 && <path d={pth(sN)} fill="none" stroke={HEAT.hot} strokeOpacity={0.55} strokeWidth={2.5} strokeDasharray="10 9" />}
+      {sS.length > 1 && <path d={pth(sS)} fill="none" stroke={HEAT.crest} strokeWidth={4.5} strokeDasharray="14 10" />}
+      {/* the ghost: if the releases ended suddenly (thin, brief) */}
+      {ghost > 0 && <path d={pth(upTo(GHOST, lerp(T_STOP, 2041, ghost)))} fill="none" stroke={WHITE} strokeWidth={2} strokeDasharray="10 8" opacity={ghostO} />}
+      {/* releases: a point of light in the aerosol layer under each quarter of deployment; the monitoring ring passes along them */}
+      {RELEASES.map((x, i) => { const on = relO * smooth(u01(s, C.full + (i / RELEASES.length) * 1.4, C.full + 0.25 + (i / RELEASES.length) * 1.4));
+        const r = Math.abs(ring * (RELEASES.length + 4) - 2 - i) < 1.2 ? 1 : 0, off = x >= T_STOP ? 1 - 0.75 * endRel * ghostO : 1;
+        return <g key={x} opacity={on * off}><circle cx={xp(x)} cy={LIMB - 6} r={3.2} fill={STEEL} />
+          {r > 0 && <circle cx={xp(x)} cy={LIMB - 6} r={13} fill="none" stroke="#9FD6E8" strokeWidth={2} />}</g>; })}
+      {/* net emissions under the limb, same years */}
+      <g opacity={fade(s, C.em - 0.4, C.em + 0.1)}>
+        <line x1={xp(2025.5)} x2={xp(2041)} y1={EY1} y2={EY1} stroke="#E6DDD0" strokeOpacity={0.35} />
+        {eP.length > 1 && <path d={eP.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${ey(v).toFixed(1)}`).join('')} fill="none" stroke={HEAT.hot} strokeWidth={3} strokeDasharray="10 8" />}
+      </g>
     </svg>
-    <Head t="If the cooling stops" sub="illustrative · not a projection" o={fade(s, at, at + 0.5)} />
-    <Lab x={P.l - 16} y={P.t - 6} t="warmer" size={20} mono c={MIST} right o={fade(s, at, at + 0.5)} />
-    <Lab x={xp(0) + 12} y={yp(T0) + 14} t="held flat" size={28} o={fade(s, C.stop, C.stop + 0.5) * (1 - fade(s, C.sudden, C.sudden + 0.5))} />
-    <Lab x={xp(9)} y={yp(hidden(9)) - 50} t="the warming it hides" size={24} c={MIST} o={hidO} />
-    <Lab x={P.l + 10} y={SY - 70} t="releases" size={20} mono c={STEEL} o={fade(s, C.full, C.full + 0.5)} />
-    <Lab x={P.l + 10} y={SY + 34} t="every release monitored" size={20} mono c={WHITE} o={chk} />
-    <Lab x={P.l + 10} y={SY + 64} t="side effects modelled: rainfall · ozone layer" size={20} mono c={MIST} o={fade(s, C.map, C.ozone + 0.4)} />
-    <Lab x={xp(TS) + 30} y={SY - 96} t="particles fall out in a year or two" size={20} mono c={STEEL} o={fade(s, C.fall, C.two)} />
-    <Lab x={xp(TS) + 30} y={SY - 18} t="releases end" size={24} o={fade(s, C.end, C.sudden)} />
-    <Lab x={xp(22) + 20} y={yp(actual(22)) - 30} t="back within a few years" size={30} o={fade(s, C.years - 0.6, C.years)} />
-    <Caption t="Illustrative shape after Trisos et al. 2018 (Nature Ecology & Evolution) and Parker & Irvine 2018 (Earth's Future) · not a simulation result" o={fade(s, at, at + 0.5)} />
+    <Head t="Holding the temperature while emissions fall" sub="global surface temperature, °C above 1850-1900 · this film's simulation" o={fade(s, at, at + 0.5)} />
+    <Lab x={xp(2016)} y={yp(1.33) + 8} t="measured" size={20} mono c="#E6DDD0" o={fade(s, at + 0.8, at + 1.4)} shadow />
+    <Lab x={xp(2041) + 16} y={yp(tAt(SIM_S, 2041)) - 22} t="held" size={44} o={fade(s, C.stop, C.temp + 0.2)} shadow />
+    <Lab x={xp(2041) + 18} y={yp(tAt(SIM_N, 2041)) - 30} t="without the releases" size={20} mono c="#E6DDD0" o={fade(s, C.temp - 0.2, C.temp + 0.4)} shadow />
+    <Lab x={xp(2036.2)} y={yp(1.86) - 6} t="the warming they hold back" size={22} c="#F5D3A0" right o={fade(s, C.temp, C.temp + 0.6)} shadow />
+    <Lab x={xp(SAI0) - 10} y={LIMB - 66} t="releases from 2035, full scale by 2038" size={20} mono c="#E6DDD0" right o={relO * (1 - fade(s, C.map - 0.3, C.map))} shadow />
+    <Lab x={xp(SAI0) - 10} y={LIMB - 66} t="side effects mapped: rainfall · ozone layer" size={20} mono c="#E6DDD0" right o={fade(s, C.map - 0.2, C.map + 0.3) * (1 - fade(s, C.every - 0.3, C.every))} shadow />
+    <Lab x={xp(SAI0) - 10} y={LIMB - 66} t="every release monitored" size={22} c="#BFE6F2" right o={fade(s, C.every - 0.1, C.every + 0.3) * (1 - fade(s, C.danger - 0.3, C.danger))} shadow />
+    <Lab x={xp(SAI0) - 10} y={LIMB - 66} t="the particles fall out within a year or two" size={20} mono c="#E6DDD0" right o={fade(s, C.fall - 0.3, C.fall + 0.2) * (1 - fade(s, C.thats - 0.3, C.thats + 0.2))} shadow />
+    <Lab x={xp(T_STOP) - 14} y={yp(tAt(GHOST, 2040.2)) - 36} t="if they ended suddenly" size={20} mono c={WHITE} right o={ghostO * fade(s, C.sudden - 0.3, C.sudden + 0.3)} shadow />
+    <Lab x={xp(2025.5)} y={EY0 - 40} t="net CO₂ emissions, falling" size={20} mono c="#E6DDD0" o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
+    <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast) · photo: stratospheric aerosol over Earth's limb after Pinatubo, NASA STS-47, 1992" o={fade(s, at, at + 0.5)} />
   </AbsoluteFill>;
 };
 
-// ======================= THE PACT, with cooling =======================
-const L0 = 110, MID = 960, R0 = 1810, T0P = 250, B0 = 930;
+// ======================= THE PACT, with cooling (P6-017, v06 for Review 5 N70) =======================
+// The Pact's own motif from Part Two (p2b/Pact.tsx: a two-leaf charter on black, editorial type, one hard light from the upper left;
+// copied, not imported). No network, no bars. It is open as Part Two left it, every clause written; on "the Pact" a new clause is
+// written into the international leaf, "planetary cooling, run jointly", with its two conditions under it on their words; on
+// "switch it off" a row of seals is stamped across it: it moves only when the members act together.
+const INK = '#0B0D12', PAPER = '#F2F2EE', RULE = 'rgba(11,13,18,0.22)', COOL = '#3E6E8E';
 const INTL = ['chips that prove where they are', 'data centres open to inspection', 'outside testing before a successor', 'access in exchange for verification', 'a fixed share of computing for climate'];
 const DOM = ['a national AI dividend fund', 'payments that step up automatically', 'a job for anyone who wants one', 'laws passed before 2030'];
+const LW = 760, LH = 700, SPINE = 960, TOP = 250;
+const Seal6: React.FC<{x: number; y: number; k: number}> = ({x, y, k}) => k <= 0 ? null : <g opacity={Math.min(1, k * 2)} transform={`translate(${x} ${y}) scale(${1.5 - 0.5 * k}) rotate(${-12 + 8 * k})`}>
+  <circle r={17} fill={EMB.ember} /><circle r={12} fill="none" stroke={EMB.dim} strokeWidth={1.5} /><circle r={5} fill="none" stroke={EMB.dim} strokeWidth={1.5} /></g>;
 export const PactCooling: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const C = useMemo(() => ({pact: cue('L129', 'Pact'), single: cue('L129', 'single'), temp: cue('L129', 'temperature', 2), sw: cue('L129', 'switch'), off: cue('L129', 'off', 1, true)}), []);
-  const mind = useMemo(() => buildMind(4100 + 9 * 977, 1400, 2800, 60, true), []);
-  const ring = useMemo(() => { const r = rng(606); return Array.from({length: 16}, (_, i) => ({a: (i / 16) * Math.PI * 2 + (r() - 0.5) * 0.15, rr: 1 + (r() - 0.5) * 0.12})); }, []);
-  const coolK = snap(u01(t, C.pact - 0.2, C.pact + 0.5));
-  const CX = 735, CY = 560, CR = 150;
-  const canvas = useCanvas((ctx) => {
-    const ep = Math.floor(t / 0.7), te = t - ep * 0.7;
-    // frame and split (as left at the end of Part Two)
-    ctx.strokeStyle = WHITE; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.8; ctx.strokeRect(L0, T0P, R0 - L0, B0 - T0P);
-    ctx.beginPath(); ctx.moveTo(MID, T0P); ctx.lineTo(MID, B0); ctx.stroke(); ctx.globalAlpha = 1;
-    // people (domestic half), dimmed: this Part is about the other half
-    for (let r = 0; r < 7; r++) for (let c = 0; c < 17; c++) { const i = r * 17 + c, x = MID + 90 + c * 44 + (r % 2) * 14, y = T0P + 200 + r * 44;
-      ctx.globalAlpha = 0.35 * (hash(i, ep) < 0.08 ? 0.6 : 1); ctx.fillStyle = hash(i, 3) < 0.5 ? EMB.hot : EMB.ember; ctx.fillRect(x - 5, y - 5, 10, 10); }
-    ctx.globalAlpha = 0.75;
-    drawMind(ctx, mind, t - at + 14, 330, 560, 190);
-    ctx.globalAlpha = 1;
-    // planetary cooling: one shared control (heat disc), every member country (steel) linked to it; links re-form each epoch
-    if (coolK > 0) {
-      const g = ctx.createRadialGradient(CX, CY, 0, CX, CY, 46); g.addColorStop(0, HEAT.crest); g.addColorStop(0.5, HEAT.hot); g.addColorStop(1, HEAT.deep);
-      ctx.globalAlpha = coolK; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, 46 * coolK, 0, Math.PI * 2); ctx.fill();
-      ring.forEach((p, i) => {
-        const x = CX + Math.cos(p.a) * CR * p.rr * (0.6 + 0.4 * coolK) + Math.sin(t * 0.8 + i) * 2, y = CY + Math.sin(p.a) * CR * p.rr * (0.6 + 0.4 * coolK) + Math.cos(t * 0.7 + i) * 2;
-        const on = hash(i, ep) < 0.85, was = hash(i, ep - 1) < 0.85, f = on && was ? 1 : on ? snap(te / 0.25) : was ? 1 - snap(te / 0.12) : 0;
-        ctx.globalAlpha = coolK * 0.6; ctx.strokeStyle = STEEL; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (CX - x) * f * 0.72, y + (CY - y) * f * 0.72); ctx.stroke();
-        ctx.globalAlpha = coolK; ctx.fillStyle = STEEL; ctx.fillRect(x - 6, y - 6, 12, 12);
-      });
-      // a relay: a check hops round the ring every epoch (joint monitoring, alive)
-      const i0 = Math.floor(hash(5, ep) * 16), hops = Math.min(4, Math.floor(te / 0.08));
-      ctx.globalAlpha = coolK; ctx.strokeStyle = INKS[0]; ctx.lineWidth = 3; ctx.beginPath();
-      for (let h = 0; h <= hops; h++) { const p = ring[(i0 + h) % 16], x = CX + Math.cos(p.a) * CR * p.rr, y = CY + Math.sin(p.a) * CR * p.rr; if (h) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
-  }, [t]);
-  const item = (s: string, i: number, x: number, y: number, op: number, c = MIST) => <div key={s} style={{position: 'absolute', left: x, top: y + i * 32, fontFamily: F_MACHINE, fontSize: 20, color: c, opacity: op}}>✓ {s}</div>;
-  const head = (x: number, s: string, sub: string, o: number) => <div style={{position: 'absolute', left: x, top: T0P + 26, opacity: o}}>
-    <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: WHITE}}>{s}</div>
-    <div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST, marginTop: 4}}>{sub}</div>
-  </div>;
+  const w6 = smooth(u01(t, C.pact - 0.1, C.pact + 0.9));
+  const c1 = smooth(u01(t, C.single - 0.2, C.temp + 0.2)), c2 = smooth(u01(t, C.sw - 0.3, C.off));
+  const tick = snap(u01(t, C.off - 0.1, C.off + 0.3));
+  const light = u01(t, at, at + 6.2);
+  const clause = (s: string, i: number, w: number, hi = false) => { const y = 200 + i * 62;
+    return <React.Fragment key={s}>
+      <div style={{position: 'absolute', left: 56, top: y, fontFamily: F_MACHINE, fontSize: 24, color: hi ? COOL : INK, opacity: hi ? 1 : 0.55}}>§{i + 1}</div>
+      <div style={{position: 'absolute', left: 120, top: y + 28, width: LW - 260, height: 2, background: RULE, opacity: 1 - w}} />
+      <div style={{position: 'absolute', left: 120, top: y, fontFamily: F_MACHINE, fontSize: 24, color: INK, opacity: hi ? 1 : 0.55, whiteSpace: 'nowrap', clipPath: `inset(0 ${100 * (1 - w)}% 0 0)`}}>{s}</div>
+    </React.Fragment>; };
+  const leaf = (x: number, title: string, sub: string, rule: string, dim: number, body: React.ReactNode) =>
+    <div style={{position: 'absolute', left: x, top: TOP, width: LW, height: LH, opacity: dim}}>
+      <div style={{position: 'absolute', inset: 0, background: `linear-gradient(${125 + 10 * light}deg, #FBFBF7 0%, ${PAPER} 45%, #D9D9D2 100%)`, boxShadow: '0 30px 60px rgba(0,0,0,0.6)', overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: 56, top: 48, fontFamily: F_MACHINE, fontSize: 24, letterSpacing: 5, color: INK}}>{title}</div>
+        <div style={{position: 'absolute', left: 56, top: 92, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, color: INK}}>{sub}</div>
+        <div style={{position: 'absolute', left: 56, top: 152, width: LW - 112, height: 6, background: rule}} />
+        {body}
+      </div>
+    </div>;
+  const y6 = 200 + 5 * 62;
   return <AbsoluteFill style={{background: '#000'}}>
-    {canvas}
+    <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${1 + 0.025 * light})`, transformOrigin: '30% 60%'}}>
+      {leaf(SPINE - LW - 10, 'INTERNATIONAL', 'keeps the takeoff under control', COOL, 1, <>
+        {INTL.map((s, i) => clause(s, i, 1))}
+        {clause('planetary cooling, run jointly', 5, w6, true)}
+        <div style={{position: 'absolute', left: 120, top: y6 + 44, fontFamily: F_MACHINE, fontSize: 21, color: INK, whiteSpace: 'nowrap', clipPath: `inset(0 ${100 * (1 - c1)}% 0 0)`}}>no single country sets the temperature</div>
+        <div style={{position: 'absolute', left: 120, top: y6 + 78, fontFamily: F_MACHINE, fontSize: 21, color: INK, whiteSpace: 'nowrap', clipPath: `inset(0 ${100 * (1 - c2)}% 0 0)`}}>or can switch it off</div>
+        <svg width={LW} height={LH} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+          {Array.from({length: 7}, (_, i) => <Seal6 key={i} x={130 + i * 46} y={y6 + 150} k={smooth(u01(t, C.off - 0.25 + i * 0.07, C.off + 0.15 + i * 0.07))} />)}
+          {tick > 0 && <text x={16} y={y6 + 26} fontFamily={F_NARRATOR} fontWeight={600} fontSize={32} fill={COOL} opacity={tick}>✓</text>}
+        </svg>
+      </>)}
+      {leaf(SPINE + 10, 'DOMESTIC', 'shares what the takeoff produces', EMB.ember, 0.45, <>{DOM.map((s, i) => clause(s, i, 1))}</>)}
+    </div>
     <div style={{position: 'absolute', left: 110, top: 64}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 64, color: WHITE}}>The Pact</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>this film's proposal</div>
     </div>
-    {head(L0 + 34, 'international half', 'keeps the takeoff under control', 1)}
-    {head(MID + 40, 'domestic half', 'shares what the takeoff produces', 0.4)}
-    {INTL.map((s, i) => item(s, i, L0 + 34, B0 - 226, 0.55))}
-    {item('planetary cooling, run jointly', 5, L0 + 34, B0 - 226, coolK, WHITE)}
-    {DOM.map((s, i) => item(s, i, MID + 40, B0 - 166, 0.35))}
-    <Lab x={CX} y={CY + CR + 30} t="planetary cooling" size={26} center o={coolK} />
-    <Lab x={CX} y={CY - CR - 100} t="no single country sets it" size={24} center o={fade(t, C.single, C.temp)} />
-    <Lab x={CX} y={CY - CR - 68} t="or can switch it off" size={24} center o={fade(t, C.sw, C.off)} />
-    <Caption t="The Pact: this film's proposal (illustrative). Ink = the machines' work; ember = people; steel = member countries; heat = the planet." />
   </AbsoluteFill>;
 };
 

@@ -4,8 +4,8 @@
 //  Emissions: one chart, three visits, each changed (P6-003a history -> P6-003b the simulation -> P6-018 removal on the same axis).
 //  Temp: P6-004 measured anomaly with the 1.5 °C hairline; 2024 lands on its word; 2025-26 drawn (2026 a partial year).
 //  Ppm: P6-024 the curve over Mauna Loa: the observatory photo, the Keeling curve in its sky, 350 ppm on the horizon (see below).
-// Simulation numbers: ./data/climate.json sim = wargame v5, Pact typical run that went well (run 4316), via motion/scripts/build-data.mjs.
-// On screen only what the narration says (18, more than two fifths, nearly 7, ~450 in 2039); exact values in the caption.
+// Simulation numbers: ./data/climate.json sim = film climate layer v2 on the wargame v5 Pact run 4316 (tools/climate/sim_v2.py,
+// docs/climate_sim_v2.md). On screen only what the narration says (a sixth, nearly 7, ~450 in 2039); exact values in the caption.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import climate from './data/climate.json';
@@ -15,7 +15,7 @@ import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, 
 const EM = climate.emis as [number, number][];
 const TP = climate.temp as [number, number][];
 const PPM = climate.ppm as [number, number][];
-const SIM = (climate.sim as [number, number, number, number][]).map(([q, e, r, p]) => ({x: q + 0.25, e, r, p}));   // each quarter's value at its end
+const SIM = (climate.sim as [number, number, number, number, number][]).map(([q, e, r, p, g]) => ({x: q + 0.25, e, r, p, g}));   // value at the end of each quarter (net, removal, ppm, gross)
 const LINEC = '#6B5546';
 type Ax = {x0: number; x1: number; y0: number; y1: number};
 const P = {l: 230, r: W - 330, t: 230, b: 860};
@@ -48,88 +48,99 @@ const Today: React.FC<{xp: (x: number) => number; o: number; top?: number}> = ({
 </g>;
 
 // ======================= EMISSIONS (P6-003a / P6-003b / P6-018) =======================
+// v06 (Review 5 N65/N66): the simulation = film climate layer v2 (tools/climate/sim_v2.py, docs/climate_sim_v2.md). Measured yearly
+// totals sit at mid-year (2025 -> 2025.5), where the dashed simulation starts on the same value, so the two lines are one line.
+// The sim beat is built for the drafted L123 wording ("keep rising ... level off around 2033 ... fall fast ... a sixth of what we
+// emit now"), cued on the words of the current take (stay / thirties / By / eighteen / still) until L123 is re-recorded.
 type Stage = 'history' | 'sim' | 'removal';
+const EMH: [number, number][] = EM.map(([y, v]) => [y + 0.5, v]);
+const E25 = EMH[EMH.length - 1];
+const SIMG: [number, number][] = [[E25[0], E25[1]], ...SIM.filter((q) => q.x > E25[0] + 1e-6).map((q) => [q.x, q.g] as [number, number])];
+const SIMN: [number, number][] = [[E25[0], E25[1]], ...SIM.filter((q) => q.x > E25[0] + 1e-6).map((q) => [q.x, q.e] as [number, number])];
+const SIMR: [number, number][] = SIM.map((q) => [q.x, q.r] as [number, number]);
+const SEND = SIM[SIM.length - 1];                                                     // end of 2040
+const PEAKQ = SIM.reduce((m, q) => (q.g > m.g ? q : m), SIM[0]);
 export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
   const s = useT(at);
   const C = useMemo(() => stage === 'history'
     ? {fortythree: cue('L123', 'forty-three'), tonnes: cue('L123', 'tonnes', 1, true), ever: cue('L123', 'ever', 2), before: cue('L123', 'before', 1, true)}
     : stage === 'sim'
-      ? {sim: cue('L123', 'simulation'), stay: cue('L123', 'stay'), thirties: cue('L123', 'thirties', 1, true), by: cue('L123', 'By'), tf: cue('L123', 'eighteen'), tonnes: cue('L123', 'tonnes', 2, true), still: cue('L123', 'still')}
+      ? {sim: cue('L123', 'simulation'), stay: cue('L123', 'stay'), thirties: cue('L123', 'thirties', 1, true), by: cue('L123', 'By'), tf: cue('L123', 'eighteen'), tonnes: cue('L123', 'tonnes', 2, true), still: cue('L123', 'still'), now: cue('L123', 'now.', 1, true)}
       : {none: cue('L131', 'None'), by: cue('L131', 'By'), four: cue('L131', 'nearly'), year: cue('L131', 'tonnes')}, [stage]);
   // the x window: the history chart, then (on "In the simulation") the recent decades and the simulation to the end of 2040
   const z = stage === 'history' ? 0 : stage === 'sim' ? smooth(u01(s, C.sim! - 0.3, C.sim! + 1.0)) : 1;
-  const a: Ax = {x0: lerp(1850, 1980, z), x1: lerp(2030, 2042, z), y0: 0, y1: 50};
+  const a: Ax = {x0: lerp(1850, 1990, z), x1: lerp(2030, 2042.5, z), y0: 0, y1: 50};
   const {xp, yp} = mk(a);
-  const head = stage === 'history' ? lerp(1850, 2025, smooth(u01(s, at + 0.35, C.fortythree! + 1.1))) : 2025;
-  const hist = upTo(EM, head).filter(([x]) => x >= a.x0 - 3);
-  const last = EM[EM.length - 1];
-  // the simulation path (dashed): flat to the early 2030s on "stay ... thirties", down to ~18 on "By 2040 ... eighteen billion tonnes"
-  const simHead = stage === 'sim' ? (s < C.by! - 0.2 ? lerp(2027, 2032.5, smooth(u01(s, C.stay! - 0.1, C.thirties! + 0.2))) : lerp(2032.5, 2041, smooth(u01(s, C.by! - 0.1, C.tonnes! + 0.1)))) : stage === 'removal' ? 2041 : 2027;
-  const simPts = upTo(SIM.map((q) => [q.x, q.e] as [number, number]), simHead);
-  const remHead = stage === 'removal' ? lerp(2027, 2041, smooth(u01(s, C.by! + 0.4, C.year! - 0.3))) : 2027;
-  const remPts = upTo(SIM.map((q) => [q.x, q.r] as [number, number]), remHead);
-  const s25 = SIM[SIM.length - 1];
+  const head = stage === 'history' ? lerp(1850.5, E25[0], smooth(u01(s, at + 0.35, C.fortythree! + 1.1))) : E25[0];
+  const hist = upTo(EMH, head).filter(([x]) => x >= a.x0 - 3);
+  // the simulation (dashed), one continuous line from the last measurement: the rise and the level-off on "stay ... thirties",
+  // the fall to the end of 2040 on "By 2040 ... tonnes"
+  const simHead = stage === 'sim' ? (s < C.by! - 0.2 ? lerp(E25[0], 2034.5, smooth(u01(s, C.stay! - 0.3, C.thirties! + 0.4))) : lerp(2034.5, 2041, smooth(u01(s, C.by! - 0.1, C.tonnes! + 0.1)))) : stage === 'removal' ? 2041 : E25[0];
+  const simPts = upTo(stage === 'removal' ? SIMG : SIMN, simHead);
+  const remHead = stage === 'removal' ? lerp(2025.5, 2041, smooth(u01(s, C.by! + 0.4, C.year! - 0.3))) : 2025.5;
+  const remPts = upTo(SIMR, remHead);
   const histO = stage === 'removal' ? 0.55 : 1;
   const simO = stage === 'removal' ? 0.55 : 1;
-  const xt = [1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025, 1980, 1990, 2010, 2020, 2030, 2040].filter((x, i, A) => A.indexOf(x) === i);
-  const xo = (x: number) => (x === 2025 ? 1 - z : x === 1950 || x === 1975 || x === 2000 ? 1 : x % 25 === 0 ? 1 - z : x === 2030 || x === 2040 || x === 1990 || x === 2010 || x === 2020 || x === 1980 ? z : 1);
+  const xt = [1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025, 1990, 2010, 2020, 2030, 2040].filter((x, i, A) => A.indexOf(x) === i);
+  const xo = (x: number) => (x === 2025 ? 1 - z : x === 2000 ? 1 : x % 25 === 0 ? 1 - z : x === 2030 || x === 2040 || x === 1990 || x === 2010 || x === 2020 ? z : 1);
+  // "a sixth of what we emit now": today's 43 as a thin ruler cut in six, the bottom sixth lit = where the line ends
+  const kSix = stage === 'sim' ? snap(u01(s, C.still! - 0.1, C.still! + 0.7)) : 0;
+  const XR = xp(2042.1);
+  const kPeak = stage === 'sim' ? fade(s, C.thirties! - 0.6, C.thirties!) * (1 - fade(s, C.tf! - 0.2, C.tf! + 0.4)) : 0;
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath></defs>
       <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={fade(s, at, at + 0.4)} xo={xo} />
       <g clipPath="url(#em)">
-        {/* measured: solid heat line */}
         {hist.length > 1 && <path d={path(hist, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={histO} />}
-        {/* the simulation, dashed from today; the 2026 gap is left open */}
-        {stage !== 'history' && simPts.length > 1 && <path d={path(simPts, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" opacity={simO} />}
-        {/* removal (P6-018): on the same 0-50 axis, below the dashed ~18 */}
+        {stage !== 'history' && simPts.length > 1 && <path d={path(simPts, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" strokeLinejoin="round" opacity={simO} />}
         {stage === 'removal' && remPts.length > 1 && <>
-          <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(2027)},${yp(0)}Z`} fill={STEEL} fillOpacity={0.14} />
+          <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(remPts[0][0])},${yp(0)}Z`} fill={STEEL} fillOpacity={0.16} />
           <path d={path(remPts, xp, yp)} fill="none" stroke={STEEL} strokeWidth={4} strokeDasharray="14 10" /></>}
       </g>
-      {/* history payoffs */}
       {stage === 'history' && <>
-        <circle cx={xp(last[0])} cy={yp(last[1])} r={8} fill={HEAT.hot} opacity={snap(u01(s, C.tonnes! - 0.6, C.tonnes! - 0.3))} />
-        <line x1={P.l} x2={xp(last[0])} y1={yp(last[1])} y2={yp(last[1])} stroke={WHITE} strokeOpacity={0.6} strokeDasharray="2 6"
-          strokeDashoffset={0} opacity={snap(u01(s, C.ever! - 0.2, C.ever! + 0.4))} />
+        <circle cx={xp(E25[0])} cy={yp(E25[1])} r={8} fill={HEAT.hot} opacity={snap(u01(s, C.tonnes! - 0.6, C.tonnes! - 0.3))} />
+        <line x1={P.l} x2={xp(E25[0])} y1={yp(E25[1])} y2={yp(E25[1])} stroke={WHITE} strokeOpacity={0.45} opacity={snap(u01(s, C.ever! - 0.2, C.ever! + 0.4))} />
       </>}
       {stage !== 'history' && <Today xp={xp} o={stage === 'sim' ? fade(s, C.sim!, C.sim! + 0.5) : 1} />}
-      {/* "more than two fifths of today": a bracket on the ~18 and the two-fifths mark of today's 43 */}
-      {stage === 'sim' && (() => { const k = snap(u01(s, C.still! - 0.1, C.still! + 0.6)), x = xp(2041.3);
-        return <g opacity={k}>
-          <line x1={xp(2025)} x2={xp(2041.6)} y1={yp(last[1] * 2 / 5)} y2={yp(last[1] * 2 / 5)} stroke={WHITE} strokeOpacity={0.5} strokeDasharray="3 6" />
-          <path d={`M${x - 10},${yp(s25.e)} H${x} V${yp(0)} H${x - 10}`} fill="none" stroke={WHITE} strokeWidth={1.5} />
-        </g>; })()}
+      {/* the level-off: a short white hairline along the plateau */}
+      {kPeak > 0 && <line x1={xp(2030.6)} x2={xp(2034.4)} y1={yp(PEAKQ.g) - 22} y2={yp(PEAKQ.g) - 22} stroke={WHITE} strokeWidth={1.5} opacity={kPeak} />}
+      {kSix > 0 && <g opacity={kSix}>
+        <line x1={XR} x2={XR} y1={yp(0)} y2={yp(E25[1])} stroke={WHITE} strokeOpacity={0.5} strokeWidth={1.5} />
+        {Array.from({length: 7}, (_, i) => <line key={i} x1={XR - 8} x2={XR + 8} y1={yp((E25[1] * i) / 6)} y2={yp((E25[1] * i) / 6)} stroke={WHITE} strokeOpacity={0.7} strokeWidth={1.5} />)}
+        <line x1={XR} x2={XR} y1={yp(0)} y2={lerp(yp(0), yp(E25[1] / 6), kSix)} stroke={HEAT.crest} strokeWidth={6} />
+        <line x1={xp(E25[0])} x2={XR} y1={yp(E25[1])} y2={yp(E25[1])} stroke={WHITE} strokeOpacity={0.25} strokeWidth={1} />
+      </g>}
     </svg>
     <Head t="Carbon dioxide put into the air each year" sub="world · billion tonnes of CO₂ · fossil fuels, industry and land use" o={fade(s, at, at + 0.4)} />
-    {/* direct labels */}
     {stage === 'history' && <>
-      <Lab x={xp(last[0]) + 22} y={yp(last[1]) - 30} t="43" size={64} o={fade(s, C.tonnes! - 0.5, C.tonnes! - 0.1)} />
-      <Lab x={xp(last[0]) + 26} y={yp(last[1]) + 44} t="billion tonnes · 2025" size={20} mono c={MIST} o={fade(s, C.tonnes! - 0.4, C.tonnes!)} />
-      <Lab x={xp(1950)} y={yp(last[1]) - 44} t="more than ever before" size={30} o={fade(s, C.ever! + 0.1, C.ever! + 0.6)} />
+      <Lab x={xp(E25[0]) + 22} y={yp(E25[1]) - 30} t="43" size={64} o={fade(s, C.tonnes! - 0.5, C.tonnes! - 0.1)} />
+      <Lab x={xp(E25[0]) + 26} y={yp(E25[1]) + 44} t="billion tonnes · 2025" size={20} mono c={MIST} o={fade(s, C.tonnes! - 0.4, C.tonnes!)} />
+      <Lab x={xp(1950)} y={yp(E25[1]) - 44} t="more than ever before" size={30} o={fade(s, C.ever! + 0.1, C.ever! + 0.6)} />
       <Lab x={xp(1990)} y={yp(28) + 10} t="measured" size={22} mono c={MIST} o={fade(s, at + 1.6, at + 2.2)} />
     </>}
     {stage !== 'history' && <>
-      <Lab x={xp(2025) - 12} y={yp(last[1]) - 50} t="43 · 2025" size={22} mono c={MIST} right o={histO} />
-      <Lab x={xp(2027.2)} y={yp(42.2) - 52} t="simulation" size={22} mono c={MIST} o={stage === 'sim' ? fade(s, C.stay! - 0.2, C.stay! + 0.3) : simO} />
-      <Lab x={xp(2025.4)} y={yp(36) + 6} t="2026: not yet measured" size={17} mono c={MIST} o={(stage === 'sim' ? fade(s, C.sim! + 0.6, C.sim! + 1.1) : 1) * 0.85} />
-      <Lab x={xp(2041.3) + 24} y={yp(s25.e) - 34} t="18" size={56} o={stage === 'sim' ? fade(s, C.tf! + 0.3, C.tf! + 0.8) : simO} />
-      <Lab x={xp(2041.3) + 26} y={yp(s25.e) + 30} t="end of 2040" size={20} mono c={MIST} o={stage === 'sim' ? fade(s, C.tf! + 0.4, C.tf! + 0.9) : simO} />
+      <Lab x={xp(E25[0]) - 14} y={yp(E25[1]) - 52} t="43 · 2025" size={22} mono c={MIST} right o={histO} />
+      <Lab x={xp(2005)} y={yp(E25[1]) + 30} t="measured" size={22} mono c={MIST} o={histO} />
     </>}
     {stage === 'sim' && <>
-      <Lab x={xp(2041.3) + 26} y={yp(s25.e) + 62} t="more than two fifths" size={28} o={fade(s, C.still! + 0.4, C.still! + 0.9)} />
-      <Lab x={xp(2041.3) + 26} y={yp(s25.e) + 98} t="of today" size={28} o={fade(s, C.still! + 0.4, C.still! + 0.9)} />
-      <Lab x={xp(2025.4)} y={yp(last[1] * 2 / 5) - 34} t="two fifths of today's 43" size={18} mono c={MIST} o={fade(s, C.still! + 0.2, C.still! + 0.7)} />
+      <Lab x={xp(2028.2)} y={yp(44.6) + 16} t="simulation" size={22} mono c={MIST} o={fade(s, C.stay! - 0.2, C.stay! + 0.3)} />
+      <Lab x={xp(2037.6)} y={yp(PEAKQ.g) - 72} t="rises, then levels off" size={30} center o={kPeak} />
+      <Lab x={XR + 26} y={yp(SEND.e) - 46} t="a sixth" size={56} o={fade(s, C.tf! + 0.3, C.tf! + 0.8)} />
+      <Lab x={XR + 28} y={yp(SEND.e) + 22} t="of what we emit now" size={24} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
+      <Lab x={XR + 28} y={yp(SEND.e) + 56} t="net · end of 2040" size={20} mono c={MIST} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
+      <Lab x={XR + 26} y={yp(E25[1]) - 16} t="today's 43, in sixths" size={18} mono c={MIST} o={kSix} />
     </>}
     {stage === 'removal' && <>
-      <Lab x={xp(2041.3) + 24} y={yp(s25.r) - 46} t="nearly 7" size={56} o={fade(s, C.year! - 0.5, C.year!)} />
-      <Lab x={xp(2041.3) + 26} y={yp(s25.r) + 18} t="removed a year" size={22} c={WHITE} o={fade(s, C.year! - 0.4, C.year! + 0.1)} />
-      <Lab x={xp(2041.3) + 26} y={yp(s25.r) + 48} t="simulation, end 2040" size={18} mono c={MIST} o={fade(s, C.year! - 0.4, C.year! + 0.1)} />
-      <Lab x={xp(2031)} y={yp(4) - 2} t="removal" size={22} mono c={STEEL} o={fade(s, C.four! - 0.4, C.four!)} />
+      <Lab x={XR + 24} y={yp(SEND.r) - 46} t="nearly 7" size={56} o={fade(s, C.year! - 0.5, C.year!)} />
+      <Lab x={XR + 26} y={yp(SEND.r) + 18} t="removed a year" size={22} c={WHITE} o={fade(s, C.year! - 0.4, C.year! + 0.1)} />
+      <Lab x={XR + 26} y={yp(SEND.r) + 48} t="simulation, end 2040" size={18} mono c={MIST} o={fade(s, C.year! - 0.4, C.year! + 0.1)} />
+      <Lab x={XR + 24} y={yp(SEND.g) - 40} t="emitted" size={22} mono c={MIST} o={simO} />
+      <Lab x={xp(2033)} y={yp(4) - 2} t="removal" size={22} mono c={STEEL} o={fade(s, C.four! - 0.4, C.four!)} />
     </>}
     <Caption t={stage === 'history'
       ? 'Global Carbon Budget 2025 (Friedlingstein et al., ESSD), via Our World in Data · CO₂ from fossil fuels, industry and land-use change · linear axis'
-      : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation (Pact, typical run that went well; not a forecast), quarterly · end of 2040: net ${s25.e.toFixed(1)} Gt${stage === 'removal' ? `, removal ${s25.r.toFixed(2)} Gt` : ''} · linear axis`} o={fade(s, at, at + 0.4)} />
+      : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation (climate layer on the Pact run; not a forecast) · end of 2040: ${stage === 'removal' ? `emitted ${SEND.g.toFixed(1)} Gt, removed ${SEND.r.toFixed(1)} Gt` : `net ${SEND.e.toFixed(1)} Gt, peak ${PEAKQ.g.toFixed(1)} Gt in ${Math.floor(PEAKQ.x - 0.25)}`} · linear axis`} o={fade(s, at, at + 0.4)} />
   </AbsoluteFill>;
 };
 

@@ -193,3 +193,15 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Three generations at one outdoor table: Pixabay video 172667 by Eaktas06 | Pixabay Content License | https://pixabay.com/videos/id-172667/ (Part Seven L147)
 - A stainless process skid: Pixabay photo 2147446 by Bru-nO | Pixabay Content License | https://pixabay.com/photos/industry-metal-stainless-steel-2147446/ (Part Seven L135)
 - Articulated hauler tipping crushed basalt in a quarry (F02b, the 22.6-27.4 s shot), Part Six L133 · supplied footage, source TBC
+
+## Part Five, Review 5 (11 Dec, N55-N63, G2: footage and photo credits moved off screen)
+- A crew fitting facade panels on a tower going up (Part Five L105): Pixabay video 37179 by thenickmurphy | Pixabay Content License | https://pixabay.com/videos/id-37179/
+- Jebel Ali port and Jebel Ali Free Zone, Dubai, from the International Space Station, 10 June 2025 (Part Five L105): NASA, iss073e0247372, public domain
+- A precast factory hall going up (Part Five L107): Pixabay video 40298 by LadislavBur | Pixabay Content License | https://pixabay.com/videos/id-40298/
+- Rigging work on a chain hoist in a heavy-industry hall (Part Five L107): Pixabay video 40054 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-40054/
+- Technicians at a ring-welding fixture, NASA Michoud Assembly Facility, Aug 2026 (Part Five L107): NASA, public domain
+- Commuters in a station corridor (Part Five L109): Pixabay video 36510 by Joker911 | Pixabay Content License | https://pixabay.com/videos/id-36510/
+- A carer helps a man in a wheelchair (Part Five L109): Pixabay video 229071 by Amorn_mimi | Pixabay Content License | https://pixabay.com/videos/id-229071/
+- Shredded circuit boards at a recycling plant (Part Five L115): Pixabay video 140076 by ke_nny | Pixabay Content License | https://pixabay.com/videos/id-140076/
+- Part Five photos formerly captioned on screen: Almería greenhouses from the ISS (ISS008, NASA, public domain); Almería, Landsat 9, 24 May 2022 (NASA Earth Observatory, Lauren Dauphin, public domain); the Moon's south pole, LRO mosaic (NASA/GSFC/Arizona State University, PIA13523, public domain); Artemis II launch and flight day 6 (NASA, public domain); RASSOR (NASA, public domain); NASA Goddard Laser Ranging Facility (NASA, public domain); the debris servicer is drawn, after Astroscale's ADRAS-J2 plan
+- Part Five generated illustrations (named here, never on screen): modular chemical units, lunar mass driver, orbital tug at a depot (Seedream 5.5, grounded in real photos and NASA/ULA concept art)

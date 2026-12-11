@@ -2,11 +2,11 @@
 // Each shot is word-timed from vo/P3/words.json (Part Three seconds: line start + word time). Colour rule: human work ember,
 // machine work the minds' inks; measured solid, forecast dashed and labelled. Every still moves; every graphic is alive.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
-import {AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, continueRender, delayRender, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, easeInOut} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {FPS, L} from './timing';
-import brain from './brain.json';
+import brainSecs from './brain_sections.json';
 import {onScreen} from '../credits';
 import {LABEL_INK, NZ, drawCell, proj} from './vcell';
 
@@ -236,14 +236,14 @@ export const Cell: React.FC = () => {
   const spread = interpolate(t, [w71(8.3), w71(11.4)], [0, 1], clamp);     // "inside a living cell before anyone makes it"
   const notMade = ramp(t, w71(9.7), w71(10.4));
   const ref = useRef<HTMLCanvasElement>(null);
-  const view = {cx: 480, cy: 520, S: 2.02, yaw: 0.36 - 0.05 * s / 11.6, elev: 0.95};
+  const view = {cx: 470, cy: 500, S: 2.05, yaw: 0.42 - 0.07 * s / 11.6, elev: 0.66};
   // scan plane: rises with the reconstruction, then keeps sweeping slowly up and down (a live probe through the volume)
-  const scanZ = built < 1 ? built * NZ : 18 + 13 * Math.sin((t - w71(5.9)) * 0.55 - Math.PI / 2 + 1.5);
+  const scanZ = built < 1 ? built * NZ : 13 - 8 * Math.sin((t - w71(5.9)) * 0.7);   // after the build it drops low and probes the lower half
   const ENTRY = {x: 318, y: 22, z: 24};
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 960, 1080);
     if (split <= 0) return;
-    drawCell(ctx, {...view, built, scanZ: Math.max(0, Math.min(NZ - 0.01, scanZ)), fx: spread > 0 ? {...ENTRY, r: 8 + 300 * easeInOut(spread)} : null});
+    drawCell(ctx, {...view, built, scanZ: Math.max(0, Math.min(NZ - 0.01, scanZ)), fx: spread > 0 ? {...ENTRY, r: 8 + 215 * easeInOut(spread)} : null});
     // the drug: small molecules (a ring with a tail) drifting in from outside the cell to one patch of membrane
     if (drugIn > 0) for (let k = 0; k < 14; k++) {
       const u = Math.min(1, Math.max(0, drugIn * 1.6 - k * 0.045)); if (u <= 0) continue;
@@ -271,142 +271,216 @@ export const Cell: React.FC = () => {
     <div style={{position: 'absolute', left: 960, top: 0, width: 960, height: 1080, opacity: split, background: 'radial-gradient(ellipse at 50% 50%, #0b1620 0%, #04070a 70%)'}} />
     <canvas ref={ref} width={960} height={1080} style={{position: 'absolute', left: 960, top: 0, width: 960, height: 1080, opacity: split}} />
     <svg width={960} height={1080} style={{position: 'absolute', left: 960, top: 0}}>
-      {tag('nuclei', 166, 61, 23, -60, -150, rgb(3), seg)}
-      {tag('mitochondria', 120, 49, 30, -90, 120, rgb(6), seg)}
-      {tag('myofibrils · 2 µm sarcomeres', 280, 95, 27, 40, 125, rgb(5), seg)}
-      {tag('membrane', 52, 20, 26, -30, -120, rgb(2), seg * (1 - drugIn))}
-      {tag('a drug that does not exist yet', 318, 22, 34, 60, -130, INKS[2], drugIn * (1 - ramp(t, w71(11.0), w71(11.5))))}
+      {tag('nuclei', 166, 61, 22, -40, -190, rgb(3), seg * (1 - drugIn))}
+      {tag('mitochondria', 110, 49, 29, -50, 170, rgb(6), seg)}
+      {tag('myofibrils', 300, 95, 26, 30, 150, rgb(5), seg)}
+      {tag('membrane', 40, 30, 28, -10, -150, rgb(2), seg * (1 - drugIn))}
+      {tag('a drug that does not exist yet', 318, 22, 34, -40, -150, INKS[2], drugIn * (1 - ramp(t, w71(11.0), w71(11.5))))}
     </svg>
     <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 22%)'}} />
     <Txt x={110} y={930} size={22} o={1} mono w={800}>living cells: human heart-muscle cells in culture</Txt>
-    <Txt x={VC_X0} y={930} size={22} o={split} mono c="#9FE8FF" w={850}>the virtual cell: one heart-muscle cell, simulated · illustrative</Txt>
+    <Txt x={VC_X0} y={930} size={22} o={split} mono c="#9FE8FF" w={850}>the virtual cell: one heart-muscle cell · illustrative</Txt>
     <Txt x={VC_X0} y={968} size={22} o={notMade} mono c={INKS[2]} w={850}>its predicted effect, before anyone makes the drug</Txt>
     <Txt x={VC_X0} y={64} size={20} o={split * ramp(t, w71(3.4), w71(4.0))} mono c="#7FA6BF" w={850}>{`volume 100 × 30 × 18 µm · slice ${String(Math.round(Math.max(0, Math.min(NZ - 0.01, scanZ)) + 1)).padStart(2, '0')} / ${NZ}`}</Txt>
-    <Source>Microscopy: Pixabay 17794 (ChristianZ001), slowed · the virtual cell is a code-built volume, illustrative</Source>
   </AbsoluteFill>;
 };
 
-// ---- P3-016+017 the trial chart: 100 drug candidates that reach phase II. Today ~29 succeed (ember, measured: BIO, Informa
-// & QLS 2021, phase II -> III 28.9%, 2011-2020). With a virtual cell, failures are caught on a computer before the first
-// patient (ink), and about 45 of 100 succeed (ink, dashed: forecast). Rare genetic diseases today: 44.6% (same source).
+// ---- P3-016+017 the trial beat (Review 5, N36): real-looking drug vials go into phase II trials. Today (lane A, human-led, ember)
+// 7 of 24 pass (29%; measured: BIO, Informa & QLS 2021, phase II -> III 28.9%, 2011-2020); the rest stop part-way and are shelved.
+// With a virtual cell (lane B, machine, cool) every candidate is run on the simulated cell first; the ones it flags are caught on
+// screen before the "first patient dosed" line, and 11 of 24 that enter the trial pass (~45%, forecast). Then the cost of every
+// failed trial is carried onto the drugs that pass. The rare-disease sentence (30.8-36.1 s) is a visual hold, so it can be cut.
+const NV = 24, VW = 30, VH = 78;
+const SLOT = (j: number) => 650 + (j % 12) * 62;
+const LANES = [{r0: 352, r1: 470, top: 238}, {r0: 722, r1: 840, top: 608}];
+const PASS_A = new Set([1, 4, 8, 11, 14, 18, 21]), PASS_B = new Set([0, 2, 5, 7, 9, 12, 15, 16, 19, 20, 23]);
+const CAUGHT = 10, SCREEN0 = 22.8, SCREEN_DT = 0.11;                         // lane B: 34 candidates screened, 10 caught
+const isCaught = (k: number) => [2, 5, 9, 12, 15, 19, 22, 25, 28, 31].includes(k);
+const CAPS = ['#8A96A6', '#3E6FB0', '#7A4DFF', '#B9A238', '#2E9C78', '#B04A6A', '#C9CED6'];
+const REASON: Record<number, string> = {2: 'no effect', 9: 'toxic to the liver', 16: 'no effect'};
+const Vial: React.FC<{x: number; y: number; cap: string; liquid: string; o?: number; tilt?: number; grey?: number; glow?: string}> = ({x, y, cap, liquid, o = 1, tilt = 0, grey = 0, glow}) =>
+  <g transform={`translate(${x},${y}) rotate(${tilt})`} opacity={o} style={{filter: grey ? `grayscale(${grey}) brightness(${1 - 0.45 * grey})` : undefined}}>
+    {glow && <rect x={-VW / 2 - 6} y={-VH - 16} width={VW + 12} height={VH + 22} rx={10} fill={glow} opacity={0.22} />}
+    <rect x={-VW / 2} y={-VH * 0.8} width={VW} height={VH * 0.8} rx={6} fill="url(#glass)" stroke="rgba(225,236,242,0.6)" strokeWidth={1.2} />
+    <rect x={-VW / 2 + 2.5} y={-VH * 0.36} width={VW - 5} height={VH * 0.36 - 3} rx={4} fill={liquid} opacity={0.8} />
+    <rect x={-VW / 2 + 2} y={-VH * 0.62} width={VW - 4} height={VH * 0.2} fill="#ECEAE4" opacity={0.92} />
+    <line x1={-VW / 2 + 6} x2={VW / 2 - 6} y1={-VH * 0.55} y2={-VH * 0.55} stroke="#556" strokeWidth={1.4} />
+    <line x1={-VW / 2 + 6} x2={4} y1={-VH * 0.49} y2={-VH * 0.49} stroke="#889" strokeWidth={1.2} />
+    <rect x={-VW * 0.32} y={-VH * 0.9} width={VW * 0.64} height={VH * 0.1} fill="rgba(200,215,225,0.35)" />
+    <rect x={-VW * 0.46} y={-VH - 2} width={VW * 0.92} height={VH * 0.14} rx={2.5} fill={cap} />
+    <line x1={-VW / 2 + 4} x2={-VW / 2 + 4} y1={-VH * 0.76} y2={-VH * 0.1} stroke="rgba(255,255,255,0.55)" strokeWidth={2} />
+  </g>;
 export const Trials: React.FC = () => {
-  const t = useT('trials');
-  const cell = 46, gap = 10, pitch = cell + gap, gx = [170, 1090], gy = 330;
-  const arrive = (i: number) => w71(12.0) + (i / 99) * 2.6;                 // "drugs that reach the middle stage"
-  const judge = ramp(t, w71(15.9), w71(16.6));                              // "succeed"
-  const why = ramp(t, w71(17.4), w71(18.2));                                // "Most fail because..."
-  const right = ramp(t, w71(22.0), w71(22.8));                              // "A virtual cell catches..."
-  const caught = interpolate(t, [w71(23.0), w71(26.6)], [0, 1], clamp);    // failures caught on the computer
-  const rise = ramp(t, w71(28.4), w71(29.8));                               // "rises to about forty-five percent"
-  const rare = ramp(t, w71(33.4), w71(34.2));
-  const cost = ramp(t, w71(39.9), w71(41.2));                               // "every approved drug carries the cost"
-  const SUCC_L = 29, SUCC_R = 45;
-  const sq = (g: number, i: number) => ({x: gx[g] + (i % 10) * pitch, y: gy + Math.floor(i / 10) * pitch});
-  const els: React.ReactNode[] = [];
-  for (let i = 0; i < 100; i++) {
-    const a = snap((t - arrive(i)) / 0.25); if (a <= 0) continue;
-    const {x, y} = sq(0, i), ok = i < SUCC_L;
-    const fill = ok ? EMBER : '#2a2a2a';
-    const o = ok ? 1 : 1 - 0.55 * judge;
-    els.push(<rect key={'l' + i} x={x} y={y} width={cell} height={cell} fill={judge > 0 ? fill : '#6b6b6b'} opacity={a * o}
-      stroke={!ok && cost > 0 ? `rgba(240,106,42,${0.7 * cost})` : 'none'} strokeWidth={2} />);
+  const t = useT('trials'), L71 = t - L.L71;
+  const benchRef = useRef<HTMLCanvasElement>(null);
+  const laneB = ramp(t, w71(22.0), w71(22.7));
+  // which candidate is on the bench now (lane B screening stream), and whether the bench is showing a caught failure
+  const kNow = Math.floor((L71 - SCREEN0) / SCREEN_DT), onBench = kNow >= 0 && kNow < 34, uBench = (L71 - SCREEN0) / SCREEN_DT - kNow;
+  const caughtSoFar = Array.from({length: 34}, (_, k) => k).filter((k) => isCaught(k) && (L71 - SCREEN0) / SCREEN_DT > k + 0.6).length;
+  useLayoutEffect(() => {
+    const ctx = benchRef.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 440, 260);
+    if (laneB <= 0) return;
+    const red = onBench && isCaught(kNow) ? Math.sin(Math.min(1, uBench) * Math.PI) : 0;
+    drawCell(ctx, {cx: 220, cy: 128, S: 0.92, yaw: 0.3 + 0.03 * Math.sin(L71 * 0.4), elev: 0.7, scanZ: 14 + 8 * Math.sin(L71 * 1.3), fx: red > 0 ? {x: 330, y: 22, z: 24, r: 340 * red} : null, alpha: laneB});
+  }, [t, laneB]); // eslint-disable-line
+  const els: React.ReactNode[] = [], chips: React.ReactNode[] = [];
+  const costT = (i: number) => w71(39.95) + i * 0.07;
+  for (let lane = 0; lane < 2; lane++) {
+    const G = LANES[lane], PASS = lane ? PASS_B : PASS_A, nPass = PASS.size;
+    const runA = lane ? w71(26.9) : w71(13.2), runB = lane ? w71(28.35) : w71(15.95), res = lane ? w71(28.4) : w71(16.04);
+    const passIdx = [...PASS].sort((p, q) => p - q), failIdx = Array.from({length: NV}, (_, i) => i).filter((i) => !PASS.has(i));
+    for (let j = 0; j < NV; j++) {
+      const row = j < 12 ? 0 : 1, sx = SLOT(j), sy = row ? G.r1 : G.r0, ok = PASS.has(j);
+      let x = sx, y = sy, o = 1;
+      if (lane === 0) { const a = snap((t - w71(11.7) - j * 0.05) / 0.45); if (a <= 0) continue; x = 600 + (sx - 600) * a; o = a; }
+      else { // arrives from the bench after passing the virtual cell
+        const k = j + Array.from({length: 34}, (_, q) => q).filter((q) => isCaught(q)).filter((q) => q - 0 <= j + 10).length; // approx stream order
+        const order = (() => { let c = -1; for (let q = 0; q < 34; q++) { if (!isCaught(q)) c++; if (c === j) return q; } return 33; })();
+        const tb = w71(SCREEN0 + order * SCREEN_DT) + 0.06, a = snap((t - tb) / 0.4); void k; if (a <= 0) continue;
+        x = 470 + (sx - 470) * a; y = 740 + (sy - 740) * a; o = Math.min(1, a * 2);
+      }
+      // trial progress: fills over the run; failures stop at their own point
+      const stopAt = ok ? 1 : 0.22 + 0.62 * hash(j * 7 + lane * 101), prog = Math.min(stopAt, interpolate(t, [runA, runB], [0, 1], clamp));
+      const stopped = !ok && prog >= stopAt - 1e-6 && t > runA;
+      const fall = stopped ? snap((t - (runA + stopAt * (runB - runA))) / 0.5) : 0;
+      // passes move on to phase III (one row on the right) after the result
+      const pi = passIdx.indexOf(j), mv = ok ? snap((t - res - 0.15 - pi * 0.06) / 0.7) : 0;
+      const px = 1468 + pi * 38, py = G.r1;
+      const X = x + (px - x) * mv, Y = y + (py - y) * mv;
+      const cap = CAPS[(j * 5 + lane * 3) % CAPS.length], liquid = lane ? 'rgba(120,200,215,0.85)' : 'rgba(226,170,110,0.85)';
+      els.push(<Vial key={`v${lane}_${j}`} x={X} y={Y + 6 * fall} cap={cap} liquid={liquid} o={o} tilt={-16 * fall} grey={0.85 * fall}
+        glow={ok && t > res && mv < 1 ? (lane ? INKS[5] : EMBER) : undefined} />);
+      if (t > runA && mv <= 0) {                                             // the progress bar under the vial (months of dosing)
+        const bc = lane ? INKS[5] : EMBER;
+        els.push(<rect key={`p${lane}_${j}`} x={sx - 26} y={sy + 8} width={52 * prog} height={5} fill={stopped ? '#6b2a1f' : bc} />);
+        if (stopped) els.push(<g key={`x${lane}_${j}`} stroke="#D2493A" strokeWidth={2.5}><line x1={sx - 26 + 52 * prog - 5} x2={sx - 26 + 52 * prog + 5} y1={sy + 4} y2={sy + 17} /><line x1={sx - 26 + 52 * prog + 5} x2={sx - 26 + 52 * prog - 5} y1={sy + 4} y2={sy + 17} /></g>);
+      }
+      if (lane === 0 && REASON[j] && fall > 0) {
+        const ro = ramp(t, w71(17.6) + (j % 3) * 0.35, w71(18.2) + (j % 3) * 0.35) * (1 - ramp(t, w71(29.6), w71(30.4)));
+        els.push(<text key={`r${j}`} x={sx} y={sy - VH - 14} fill="#E08A6E" fontFamily={F_MACHINE} fontSize={18} textAnchor="middle" opacity={ro}>{REASON[j]}</text>);
+      }
+    }
+    // the cost of each failed trial travels onto a drug that passed (a stack of chips over each phase III vial)
+    failIdx.forEach((j, i) => {
+      const tt = costT(i + lane * 4), c = snap((t - tt) / 0.65); if (c <= 0) return;
+      const tgt = i % nPass, level = Math.floor(i / nPass), row = j < 12 ? 0 : 1;
+      const fx = SLOT(j), fy = (row ? G.r1 : G.r0) - VH * 0.5, tx = 1468 + tgt * 38, ty = G.r1 - VH - 14 - level * 13;
+      const X = fx + (tx - fx) * c, Y = fy + (ty - fy) * c - Math.sin(c * Math.PI) * 60;
+      chips.push(<g key={`c${lane}_${i}`}><rect x={X - 13} y={Y - 5} width={26} height={10} rx={3} fill={EMBER} stroke="#3a1a10" strokeWidth={1} />
+        <text x={X} y={Y + 4} fill="#2a0e06" fontFamily={F_MACHINE} fontSize={10} fontWeight={700} textAnchor="middle">$</text></g>);
+    });
   }
-  // the right grid: the forecast. Candidates first pass through the virtual cell (the band above); the ones it flags never reach a patient
-  const nCaught = 22;
-  for (let k = 0; k < nCaught; k++) {
-    const c = snap((caught * nCaught - k) / 1.5); if (c <= 0) continue;
-    const x = gx[1] + (hash(k) * 9.4) * pitch, y0 = gy - 150;
-    els.push(<rect key={'c' + k} x={x} y={y0 - 20 + c * 30} width={cell * 0.6} height={cell * 0.6} fill="none" stroke={INKS[3]} strokeWidth={2} opacity={right * (1 - 0.75 * snap((caught * nCaught - k - 1.5) / 2))} />);
-  }
-  for (let i = 0; i < 100; i++) {
-    const a = snap((right - 0.02 - (i / 99) * 0.9) / 0.1) ; if (a <= 0) continue;
-    const {x, y} = sq(1, i), ok = i < SUCC_R && rise > (i - SUCC_L) / (SUCC_R - SUCC_L) - 0.001;
-    const okNow = i < SUCC_L ? true : ok;
-    els.push(<rect key={'r' + i} x={x + 1.5} y={y + 1.5} width={cell - 3} height={cell - 3} fill={okNow && i < SUCC_L ? 'rgba(25,227,161,0.18)' : okNow ? 'rgba(25,227,161,0.12)' : 'none'}
-      stroke={okNow ? INKS[5] : '#4a4a4a'} strokeWidth={okNow ? 3 : 1.5} strokeDasharray={okNow ? '7 5' : undefined} opacity={a}
-      {...(!okNow && cost > 0 ? {stroke: `rgba(240,106,42,${0.25 + 0.45 * cost})`} : {})} />);
-  }
-  const lineY = gy - 52;
+  // lane B: the candidate on the bench, a pink flash and a "caught" flag when the virtual cell predicts a failure
+  const benchVial = onBench && laneB > 0 ? <Vial x={470} y={740} cap={CAPS[kNow % CAPS.length]} liquid="rgba(120,200,215,0.85)" o={Math.min(1, uBench * 4) * (isCaught(kNow) ? 1 - snap((uBench - 0.55) / 0.4) : 1)} glow={isCaught(kNow) ? INKS[2] : undefined} /> : null;
+  const lineO = Math.max(ramp(t, w71(12.6), w71(13.2)), 0);
+  const dosed = ramp(t, w71(25.4), w71(26.0));
+  const A = ramp(t, w71(16.1), w71(16.7)), B = ramp(t, w71(29.0), w71(29.7));
+  const cost = ramp(t, w71(39.9), w71(40.6)), fewer = ramp(t, w71(37.3), w71(38.0));
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-      {els}
-      {right > 0 && <g opacity={right}>
-        <line x1={gx[1] - 20} x2={gx[1] + 10 * pitch + 10} y1={lineY} y2={lineY} stroke={WHITE} strokeWidth={1.5} strokeDasharray="10 6" />
-      </g>}
-      {rare > 0 && <g opacity={rare}>
-        <line x1={gx[1] + 10 * pitch + 6} x2={gx[1] + 10 * pitch + 34} y1={gy + 4.5 * pitch - 5} y2={gy + 4.5 * pitch - 5} stroke={WHITE} strokeWidth={2} />
-      </g>}
+      <defs><linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="rgba(255,255,255,0.10)" /><stop offset="0.25" stopColor="rgba(255,255,255,0.26)" /><stop offset="0.7" stopColor="rgba(255,255,255,0.07)" /><stop offset="1" stopColor="rgba(255,255,255,0.16)" /></linearGradient></defs>
+      {/* the trial zones (one per lane) and the "first patient dosed" line */}
+      {[0, 1].map((lane) => <rect key={lane} x={612} y={LANES[lane].top} width={760} height={258} rx={6} fill="#0c0c0c" stroke="#2c2c2c" strokeWidth={1.2} opacity={lane ? laneB : lineO} />)}
+      <line x1={600} x2={600} y1={210} y2={lane2Bottom(laneB)} stroke={WHITE} strokeWidth={1.5 + 1.5 * dosed} opacity={lineO} />
+      {els}{chips}{benchVial}
     </svg>
-    <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8))} w={1700}>Drugs that reach the middle stage of trials (phase II)</Txt>
-    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2))} mono c={MIST} w={1700}>one square = one drug candidate out of 100 · human-led today in ember · with a virtual cell in ink, dashed: forecast</Txt>
-    <Txt x={gx[0]} y={gy + 10 * pitch + 20} size={40} o={judge}>{SUCC_L} of 100 succeed today</Txt>
-    <Txt x={gx[0]} y={gy + 10 * pitch + 76} size={22} o={why} mono c={MIST} w={600}>most fail because the drug does not do what its designers expected inside the body</Txt>
-    <Txt x={gx[1]} y={lineY - 120} size={22} o={right} mono c={INKS[3]} w={700}>caught on a computer, in the virtual cell</Txt>
-    <Txt x={gx[1]} y={lineY - 34} size={20} o={right} mono c={WHITE} w={700}>first patient dosed</Txt>
-    <Txt x={gx[1]} y={gy + 10 * pitch + 20} size={40} o={rise} c={INKS[5]}>about 45 of 100</Txt>
-    <Txt x={gx[1]} y={gy + 10 * pitch + 76} size={22} o={rise} mono c={MIST} w={600}>forecast, with a virtual cell</Txt>
-    <Txt x={gx[1] + 10 * pitch + 44} y={gy + 4.5 * pitch - 22} size={20} o={rare} mono w={250}>rare genetic diseases today: 44.6%</Txt>
-    <Txt x={112} y={170} size={26} o={cost} w={1500}>every approved drug also pays for the trials that failed</Txt>
-    <Source>Source: BIO, Informa Pharma Intelligence &amp; QLS, Clinical Development Success Rates 2011–2020 (2021): phase II to III, 28.9% · forecast: the film's scenario</Source>
+    <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 640, width: 440, height: 260}} />
+    <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8))} w={1700}>Drug candidates in the middle stage of trials (phase II)</Txt>
+    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2))} mono c={MIST} w={1700}>each vial: one drug candidate · tested in a few hundred patients for months to two years</Txt>
+    <Txt x={606} y={176} size={20} o={lineO} mono c={WHITE} w={400}>first patient dosed</Txt>
+    <Txt x={1420} y={176} size={20} o={lineO} mono c={WHITE} w={400}>passes on to phase III</Txt>
+    <Txt x={130} y={250} size={34} o={ramp(t, w71(11.8), w71(12.4))} c={EMBER} w={440}>Today</Txt>
+    <Txt x={132} y={300} size={20} o={ramp(t, w71(11.8), w71(12.4))} mono c={MIST} w={430}>candidates go straight from the lab into patients</Txt>
+    <Txt x={132} y={372} size={20} o={ramp(t, w71(17.6), w71(18.3))} mono c="#E08A6E" w={440}>stopped: the drug did not do what was expected inside the body · shelved</Txt>
+    <Txt x={1420} y={LANES[0].r1 + 30} size={40} o={A} c={WHITE} w={480}>7 of 24 pass</Txt>
+    <Txt x={1422} y={LANES[0].r1 + 82} size={20} o={A} mono c={MIST} w={480}>fewer than 3 in 10 · measured</Txt>
+    <Txt x={130} y={560} size={34} o={laneB} c="#9FE8FF" w={460}>With a virtual cell</Txt>
+    <Txt x={132} y={610} size={20} o={laneB} mono c={MIST} w={460}>every candidate runs on the simulated cell first</Txt>
+    <Txt x={132} y={900} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
+    <Txt x={1420} y={LANES[1].r1 + 22} size={40} o={B} c={INKS[5]} w={480}>11 of 24 pass</Txt>
+    <Txt x={1422} y={LANES[1].r1 + 72} size={20} o={B} mono c={MIST} w={480}>about 45% · forecast</Txt>
+    <Txt x={1422} y={LANES[1].r1 + 100} size={20} o={ramp(t, w71(30.0), w71(30.8))} mono c={MIST} w={480}>half again as many medicines from the same trials</Txt>
+    <Txt x={640} y={LANES[0].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>17 failed trials</Txt>
+    <Txt x={640} y={LANES[1].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>13 failed trials</Txt>
+    <Txt x={640} y={982} size={30} o={cost} w={1200}>every approved drug carries the cost of the ones that failed</Txt>
+    <Source>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS 2021) · trial size: US FDA · forecast: the film's scenario</Source>
   </AbsoluteFill>;
 };
+const lane2Bottom = (b: number) => 238 + 258 + (608 + 258 - 238 - 258) * b;
 
-// ---- P3-018 + P3-019 the brain gets a map; then the implants. The MNI152 brain as ~30k points coloured by region (the seven
-// inks), turning slowly, links forming and breaking, to "...the organ they're trying to repair." Then two real clips, cut on the
-// words (L73): "Brain implants that restore lost speech" -> Willett et al. 2023 Supplementary Video 1 (participant T12 attempts a
-// sentence; the decoded words appear under the green square), cut 0.14 s before "Brain"; "...let a few paralysed people walk
-// again" -> Lorach et al. 2023 Supplementary Video 2 (walking outdoors with the brain-spine interface), cut on "let" and held
-// through "In the twenty thirties they become routine." Both CC BY 4.0, cut and graded by one ffmpeg pass each
+// ---- P3-018 + P3-019 the brain gets a map (Review 5, N38: no dots, no network): a brain volume cut into 14 coronal sections
+// (MNI152 template, from tools/p3/brain_sections.py), laid out as serial atlas plates. A scan plane sweeps front to back; each
+// section is first a grey scan, then fills in with its cell types in colour (cortex layers 1-6, white matter, thalamus,
+// hippocampus, cerebellum; after the Allen/BICCN human atlas layout), while counters tick. "dementia" lights the hippocampus,
+// "depression" the prefrontal sections. Then two real clips, cut on the words (L73): "Brain implants that restore lost speech"
+// -> Willett et al. 2023 Supplementary Video 1, cut 0.14 s before "Brain"; "...let a few paralysed people walk again" -> Lorach
+// et al. 2023 Supplementary Video 2, cut on "let" and held through "In the twenty thirties they become routine." Both CC BY 4.0
 // (assets/broll/P3/implants/, docs/sources_P3.md). Metzger et al. 2023 (avatar) is not open access: not used.
 const CUT_SPEECH = 11.7, CUT_WALK = 14.9;                                   // seconds into L73
-const BR = brain as [number, number, number, string][];
-// each point gets a cell class: the region sets the mix (cortex: excitatory and inhibitory neurons, astrocytes, microglia;
-// white matter: oligodendrocytes; cerebellum: granule cells ...), one ink per class
-const CLASS_INK = BR.map(([, , , r], i) => {
-  const h = hash(i * 17 + 3);
-  if (r === 'wm') return h < 0.8 ? 0 : 6;
-  if (r === 'cb') return h < 0.85 ? 2 : 0;
-  if (r === 'ctx') return h < 0.45 ? 1 : h < 0.62 ? 2 : h < 0.78 ? 4 : h < 0.9 ? 6 : 0;
-  return ({hip: 5, str: 3, thal: 6, bs: 3} as Record<string, number>)[r] ?? 1;
-});
+const SECS = (brainSecs as {sections: {y: number; hip: [number, number] | null}[]}).sections;
+const NSEC = SECS.length, EXPLODE = 3.3;
+const useBrainImages = () => {
+  const [h] = React.useState(() => delayRender('brain plates'));
+  const [ready, setReady] = React.useState(false);
+  const imgs = React.useMemo(() => {
+    const out: Record<string, HTMLImageElement> = {}; let left = NSEC * 3;
+    for (let k = 0; k < NSEC; k++) for (const t of ['c', 'g', 'h']) {
+      const im = new Image(); im.onload = im.onerror = () => { if (--left === 0) { setReady(true); continueRender(h); } };
+      im.src = staticFile(`p3a/brain/sec_${String(k).padStart(2, '0')}_${t}.png`); out[`${k}${t}`] = im;
+    }
+    return out;
+  }, []); // eslint-disable-line
+  return {imgs, ready};
+};
 export const Brain: React.FC = () => {
   const t = useT('brain'), s = t - L.L73, mapOn = s < CUT_SPEECH;
-  const fill = interpolate(t, [w73(0.6), w73(4.4)], [0, 1], clamp);       // "a map of its own ... catalogued"
+  const {imgs, ready} = useBrainImages();
   const routine = ramp(t, w73(18.6), w73(19.6));
   const ref = useRef<HTMLCanvasElement>(null);
+  // camera (orthographic): yaw turns the plates, a slight look down; depth d = posterior (mm, exploded)
+  const psi = 0.98 - 0.14 * Math.min(1, s / 11.7), phi = 0.22, S = 2.95, cx = 790, cy = 600;
+  const dOf = (k: number) => (SECS[0].y - SECS[k].y) * EXPLODE - (SECS[0].y - SECS[NSEC - 1].y) * EXPLODE / 2;
+  const P = (x: number, d: number, z: number): [number, number] => [cx + S * (Math.cos(psi) * x + Math.sin(psi) * d), cy - S * Math.cos(phi) * z + S * Math.sin(phi) * (Math.cos(psi) * d - Math.sin(psi) * x)];
+  const scanK = interpolate(s, [0.25, 5.0], [-0.6, NSEC - 0.4], clamp);   // the plane's position in plate units
+  const cutAt = (k: number) => 0.25 + (k + 0.6) / NSEC * 4.75;              // when the plane reaches plate k
+  const dem = ramp(t, w73(6.45), w73(6.9)) * (1 - ramp(t, w73(9.4), w73(10.0)));
+  const dep = ramp(t, w73(7.1), w73(7.5)) * (1 - ramp(t, w73(9.4), w73(10.0)));
   useLayoutEffect(() => {
-    const ctx = ref.current!.getContext('2d')!; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);
+    const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);
     if (!mapOn) return;
-    // the left side of the brain, front to the left, turning slowly
-    const yaw = -Math.PI / 2 + 0.38 * Math.sin(s * 0.16 - 0.4), pitch = 0.12;
-    const zoom = 5.0, cx = 960, cy = 560;
-    const pr = (x: number, y: number, z: number) => {
-      const x1 = x * Math.cos(yaw) + y * Math.sin(yaw), y1 = -x * Math.sin(yaw) + y * Math.cos(yaw);
-      const z1 = z * Math.cos(pitch) - y1 * Math.sin(pitch), d = y1 * Math.cos(pitch) + z * Math.sin(pitch);
-      const k = zoom * 700 / (700 + d * 1.2);
-      return [cx + x1 * k, cy - (z1 - 15) * k, d];
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    const plate = (k: number, im: HTMLImageElement, o: number) => {
+      if (o <= 0 || !im.complete || !im.naturalWidth) return;
+      const d = dOf(k), c = Math.cos(psi), sn = Math.sin(psi), sp = Math.sin(phi), cp = Math.cos(phi);
+      ctx.setTransform(S * c * 0.25, -S * sp * sn * 0.25, 0, S * cp * 0.25, cx + S * (c * -76 + sn * d), cy - S * cp * 88 + S * sp * (c * d + sn * 76));
+      ctx.globalAlpha = o; ctx.drawImage(im, 0, 0); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
     };
-    const n = Math.floor(BR.length * fill);
-    for (let i = 0; i < n; i++) {
-      const [x, y, z, r] = BR[i];
-      const jx = Math.sin(s * 0.9 + i) * 0.45, jz = Math.cos(s * 0.7 + i * 1.3) * 0.45;
-      const [X, Y, d] = pr(x + jx, y, z + jz);
-      const c = CLASS_INK[i];
-      ctx.globalAlpha = (r === 'wm' ? 0.4 : 1) * (0.6 + 0.4 * Math.min(1, Math.max(0, (60 - d) / 120)));
-      ctx.fillStyle = INKS[c];
-      const sz = r === 'wm' ? 1.6 : 2.4; ctx.fillRect(X, Y, sz, sz);
+    const planeQuad = (d: number) => [P(-82, d, 94), P(82, d, 94), P(82, d, -80), P(-82, d, -80)];
+    for (let k = 0; k < NSEC; k++) {
+      const u = s - cutAt(k), cut = u >= 0;
+      const focus = Math.max(dem * (SECS[k].hip ? 1 : 0), dep * (k <= 2 ? 1 : 0), 1 - Math.max(dem, dep));
+      if (!cut) { plate(k, imgs[`${k}g`], 0.1); continue; }              // still uncut: a faint ghost of the volume
+      const col = Math.min(1, Math.max(0, (u - 0.25) / 0.5));
+      plate(k, imgs[`${k}g`], (1 - col * 0.999) * (0.14 + 0.86 * focus));
+      plate(k, imgs[`${k}c`], col * (0.14 + 0.86 * focus));
+      if (dem > 0 && SECS[k].hip) { ctx.globalCompositeOperation = 'lighter'; plate(k, imgs[`${k}h`], dem * (0.45 + 0.2 * Math.sin(s * 5))); ctx.globalCompositeOperation = 'source-over'; }
+      if (dep > 0 && k <= 2) { ctx.globalCompositeOperation = 'lighter'; plate(k, imgs[`${k}c`], dep * (0.22 + 0.1 * Math.sin(s * 5))); ctx.globalCompositeOperation = 'source-over'; }
     }
-    // hairline links forming and breaking between nearby points of the same class, each epoch a new set
-    const ep = Math.floor(s / 0.7);
-    ctx.lineWidth = 0.7;
-    for (let k = 0; k < 340 && n > 100; k++) {
-      const i = Math.floor(hash(k * 13 + ep * 7919) * n), j = Math.min(n - 1, i + 1 + Math.floor(hash(k * 31 + ep) * 60));
-      const A = BR[i], B = BR[j]; if (CLASS_INK[i] !== CLASS_INK[j] || Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) > 16) continue;
-      const [ax, ay] = pr(A[0], A[1], A[2]), [bx, by] = pr(B[0], B[1], B[2]);
-      ctx.globalAlpha = 0.5; ctx.strokeStyle = INKS[CLASS_INK[i]]; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    // the scan plane: a translucent sheet with a bright edge, moving front to back
+    if (scanK > -0.6 && scanK < NSEC - 0.45) {
+      const k0 = Math.floor(scanK), fr = scanK - k0, d = k0 < 0 ? dOf(0) - (dOf(1) - dOf(0)) * (1 - fr) : k0 >= NSEC - 1 ? dOf(NSEC - 1) : dOf(k0) + (dOf(k0 + 1) - dOf(k0)) * fr;
+      const q = planeQuad(d);
+      ctx.fillStyle = 'rgba(140,220,255,0.10)'; ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#9FE8FF'; ctx.lineWidth = 2.5; ctx.shadowColor = '#9FE8FF'; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
     }
-    ctx.globalAlpha = 1;
-  }, [s, fill, mapOn]);
+  }, [s, mapOn, psi, ready]); // eslint-disable-line
+  // counters (machine readouts) and two direct labels
+  const cellsN = interpolate(s, [2.3, 5.4], [0, 3_000_000], clamp), typesN = interpolate(s, [2.3, 5.4], [0, 3313], clamp);
+  const nCut = Math.max(0, Math.min(NSEC, Math.floor(scanK + 0.6)));
+  const hipK = 7, hp = SECS[hipK].hip!, hipXY = P(hp[0], dOf(hipK), hp[1]), pfc = P(-30, dOf(1), 60);
+  const lab = (x: number, y: number, dx: number, dy: number, txt: string, o: number) => o <= 0 ? null :
+    <g opacity={o}><line x1={x} y1={y} x2={x + dx} y2={y + dy} stroke="#9FE8FF" strokeWidth={1.5} /><circle cx={x} cy={y} r={4} fill="#9FE8FF" />
+      <text x={x + dx + (dx < 0 ? -10 : 10)} y={y + dy + 8} textAnchor={dx < 0 ? 'end' : 'start'} fill="#9FE8FF" fontFamily={F_MACHINE} fontSize={22}>{txt}</text></g>;
   const f = (x: number) => Math.round(x * FPS), total = f(L.L75 - L.L73);
   const push = (a: number, b: number) => 1.02 + 0.05 * Math.min(1, Math.max(0, (s - a) / (b - a)));
   const clip = (src: string, a: number, b: number, origin: string) => <Sequence from={f(a)} durationInFrames={f(b) - f(a)}>
@@ -418,13 +492,22 @@ export const Brain: React.FC = () => {
     {clip('p3a/clips/implant_speech_willett2023.mp4', CUT_SPEECH, CUT_WALK, '30% 40%')}
     {clip('p3a/clips/implant_walk_lorach2023.mp4', CUT_WALK, total / FPS, '52% 45%')}
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 22%)'}} />
+    {mapOn && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      {lab(hipXY[0], hipXY[1], -150, 150, 'hippocampus · memory, dementia', dem)}
+      {lab(pfc[0], pfc[1], 70, -120, 'prefrontal cortex · mood, depression', dep)}
+    </svg>}
     <Txt x={110} y={64} size={44} o={ramp(t, w73(0.7), w73(1.5)) * (mapOn ? 1 : 0)}>A map of the human brain, cell by cell</Txt>
-    <Txt x={112} y={126} size={22} o={ramp(t, w73(2.4), w73(3.4)) * (mapOn ? 1 : 0)} mono c={MIST} w={1600}>a first draft today: over 3,000 cell subtypes from about 3 million cells · each class its own ink</Txt>
+    <Txt x={112} y={126} size={22} o={ramp(t, w73(2.4), w73(3.4)) * (mapOn ? 1 : 0)} mono c={MIST} w={1600}>a first draft today (2023): over 3,000 cell subtypes from about 3 million cells</Txt>
+    {mapOn && <div style={{position: 'absolute', left: 1450, top: 220, fontFamily: F_MACHINE, fontSize: 22, color: '#9FE8FF', lineHeight: 1.7, fontVariantNumeric: 'tabular-nums', opacity: ramp(t, w73(0.3), w73(0.8))}}>
+      <div>{`sections   ${String(nCut).padStart(2, ' ')} / ${NSEC}`}</div>
+      <div style={{opacity: ramp(t, w73(2.2), w73(2.6))}}>{`cells      ${Math.round(cellsN).toLocaleString('en-US')}${cellsN >= 3_000_000 ? '+' : ''}`}</div>
+      <div style={{opacity: ramp(t, w73(2.2), w73(2.6))}}>{`cell types ${Math.round(typesN).toLocaleString('en-US')}`}</div>
+    </div>}
     <Txt x={110} y={64} size={44} o={mapOn ? 0 : 1}>Brain implants that already exist</Txt>
     <Txt x={112} y={126} size={24} o={speech ? 1 : 0} mono c={WHITE} w={1500}>restoring speech: the words appear as she tries to say them</Txt>
     <Txt x={112} y={126} size={24} o={walk ? 1 - routine : 0} mono c={WHITE} w={1500}>walking again: a brain–spine interface</Txt>
     <Txt x={112} y={126} size={24} o={walk ? routine : 0} mono c={WHITE} w={1500}>in the 2030s: routine · forecast</Txt>
-    <Source o={mapOn ? 1 : 0}>Brain: MNI ICBM152 template (McConnell Brain Imaging Centre) · cell atlas: Siletti et al., Science 2023 · illustration</Source>
+    <Source o={mapOn ? 1 : 0}>Brain: MNI ICBM152 template (McConnell Brain Imaging Centre), coronal sections · counts: Siletti et al., Science 2023 · cell-type colours illustrative</Source>
     <Source o={speech ? 1 : 0}>Willett et al., A high-performance speech neuroprosthesis, Nature 2023 · Supplementary Video 1 · CC BY 4.0</Source>
     <Source o={walk ? 1 : 0}>Lorach et al., Walking naturally after spinal cord injury using a brain–spine interface, Nature 2023 · Supplementary Video 2 · CC BY 4.0</Source>
   </AbsoluteFill>;

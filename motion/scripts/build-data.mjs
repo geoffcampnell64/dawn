@@ -53,7 +53,7 @@ const patch = (rel, key, fn) => {
   j[key] = q.map(fn);
   write(rel, j);
 };
-patch('p6/data/climate.json', 'sim', (r) => [r.year_quarter, r.net_CO2_Gt, r.carbon_removal_Gt, r.CO2_ppm]);
+// P6/P7 climate 'sim' (and P6 'temp_sim') come from the film climate layer v2 (Review 5 N65), not from the wargame's own emissions:
+// python3 tools/climate/sim_v2.py --write   (docs/climate_sim_v2.md). Not patched here, so a rebuild cannot undo it.
 write('p4/sim.json', q.map((r) => [r.year_quarter, r.world_electricity_TW, r.ai_power_TW, r.compute_multiple_vs_2027]));
-patch('p7/data/climate.json', 'sim', (r) => [r.year_quarter, r.CO2_ppm]);
 write('p3b/data/averted.json', q.map((r) => [r.year_quarter, r.deaths_averted_M_per_yr]));

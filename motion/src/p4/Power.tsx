@@ -1,213 +1,199 @@
-// P4-003 (L91 "Today the world's data centres draw ... About a quarter of it goes to AI."): electricity on a real map.
-// NASA Black Marble 2016 night Earth; every real power station of 1 GW or more in the WRI Global Power Plant Database (1,618 plants,
-// 3.07 TW of capacity) is a hairline ring, ring area ~ capacity. One idea per phrase (all cues in CUE, from vo/P4/words.json):
-//   "the world's data centres"         -> the largest data-centre markets light as cool points
-//   "draw well under a tenth of a TW"  -> 47 cool rings near them: the output of about 47 large power stations (47 GW, IEA 2024)
-//   "one and two percent of the electricity humanity generates" -> the night lights themselves come up (humanity's electricity)
-//   "A terawatt"                       -> all 1,618 rings appear
-//   "the output of a thousand large power stations" -> a sweep counts 1,000 rings west to east (1.85 TW of capacity, about
-//                                         1 TW of output at typical use)
-//   "By the end of 2040, in the simulation" -> the map steps aside; the 1,000 rings pour into one block, 1 TW, on a linear column
-//   "about seventeen terawatts"        -> the column grows, dashed (simulated), to 17.4 TW
-//   "more than four times what it uses now" -> today's 3.5 TW fills solid at its foot
-//   "About a quarter of it goes to AI" -> the top 4.35 TW in the minds' inks
-// Steel = neutral quantity (TW); cool = data centres; the minds' inks = AI. Linear column; measured solid, simulation dashed.
-import React, {useLayoutEffect, useRef} from 'react';
+// P4-003, Review 5 (N43, N44, G7): L91 "Today the world's data centres draw ... About a quarter of it goes to AI." in the daylight
+// style. One idea per phrase:
+//   "the world's data centres"            -> the whole world, real (NASA Blue Marble), the largest data-centre markets as cool points
+//   "draw well under a tenth of a TW"     -> readout: under 0.1 TW (about 47 GW, IEA 2024)
+//   "one and two percent of ... humanity" -> readout: 1-2% of the electricity humanity generates
+//   "A terawatt is about ..."             -> into China: its real power plants (all 4,235 in the WRI Global Power Plant Database)
+//   (the same sentence, later)            -> the plants pour into one disc: 1 TW, China's average output (about 10,000 TWh a year)
+//   (end of the sentence)                 -> the world's data centres are a sliver of that disc (cool)
+//   "By the end of 2040, in the simulation" -> the disc becomes a unit; the map gives way to paper
+//   "about seventeen terawatts"           -> 17.4 discs, pale (simulation)
+//   "more than four times what it uses now" -> today's 3.5 discs go solid
+//   "About a quarter of it goes to AI"    -> the last 4.35 discs turn machine-cool
+// RETIME (N43 line pending Geoff: "A terawatt is about the average output of China's whole power system, the largest in the world"):
+// the beats inside that sentence are FRACTIONS of it (SENT below), from cue('L91','terawatt',2) to cue('L91','By'); every other
+// beat is a word cue. After a re-record only SENT may need a nudge (and a cue word, if the new take drops one: it throws).
+import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {K, Svg, Tag, Title} from '../charts/ChartKit';
-import {INKS} from '../abstract/Neural';
-import plants from './plants.json';
+import {geoEquirectangular, geoPath} from 'd3-geo';
+import {feature, mesh} from 'topojson-client';
+import countries50 from 'world-atlas/countries-50m.json';
+import {Svg, Tag} from '../charts/ChartKit';
+import china from './china_plants.json';
 import sim from './sim.json';
-import {H, STEEL, STEEL_D, W, cue, cueEnd, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+import {DAY, DayTitle, H, W, cue, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
 
-const PL = plants as [number, number, number, string][];                 // lon, lat, GW, fuel; sorted west -> east
+const PL = china as [number, number, number][];                          // lon, lat, MW (largest first)
 const END = (sim as number[][])[(sim as number[][]).length - 1];         // [2040.75, world TW, AI TW, compute x]
-const NOW_TW = 3.53, DC_GW = 47, N_COUNT = 1000;                          // Ember 2024 (~30,900 TWh); IEA 2024 (415 TWh)
-const COOL = '#3FA7C9', COOL_G = '#8FE3FF', RING = '#E6ECF2';
+const NOW_TW = 3.53, DC_GW = 47, CHINA_TW = 1.15;                         // Ember 2024 (~30,900 TWh) · IEA 2024 (415 TWh) · Ember 2024 China ~10,090 TWh
 
-// every cue of the shot in one table (Part seconds)
-const CUE = {
-  dc: cue('L91', 'data'), draw: cue('L91', 'draw'), tenth: cue('L91', 'tenth'), pct: cue('L91', 'between'), humanity: cue('L91', 'humanity'),
-  tw: cue('L91', 'terawatt', 2), output: cue('L91', 'output'), thousand: cue('L91', 'thousand'), stations: cue('L91', 'stations.'),
-  by: cue('L91', 'by'), sim: cue('L91', 'simulation,'), seventeen: cue('L91', 'seventeen'),
-  four: cue('L91', 'four'), now: cue('L91', 'now.'), quarter: cue('L91', 'quarter'), ai: cue('L91', 'AI.', 2),
+// fractions of the terawatt sentence (tw -> by) at which its three beats land
+export const SENT = {china: 0.0, plants: 0.12, pour: 0.46, sliver: 0.74};
+const tw = cue('L91', 'terawatt', 2), by = cue('L91', 'By');
+const at = (f: number) => lerp(tw, by, f);
+export const P4_003 = {
+  start: 12.96, dc: cue('L91', 'data'), tenth: cue('L91', 'tenth'), pct: cue('L91', 'between'),
+  china: at(SENT.china), plants: at(SENT.plants), pour: at(SENT.pour), sliver: at(SENT.sliver),
+  by, sim: cue('L91', 'simulation,'), seventeen: cue('L91', 'seventeen'), four: cue('L91', 'four'), quarter: cue('L91', 'quarter'),
 };
+const C = P4_003;
 
-// the map in base screen space: equirectangular 75N..58S, full width; then a camera (k, tx, ty)
-const MAP_W = 1920, MAP_H = 1920 * 1419 / 3840, TOP = 235, LAT0 = 75, LAT1 = -58;
-const geo = (lon: number, lat: number): [number, number] => [(lon + 180) / 360 * MAP_W, TOP + (LAT0 - lat) / (LAT0 - LAT1) * MAP_H];
-const camAt = (s: number): [number, number, number] => {
-  const p = smooth(u01(s, 12.96, CUE.by)), a = smooth(u01(s, CUE.by, CUE.by + 1.8));
-  const k1 = lerp(1.0, 1.045, p), cx = 960, cy = TOP + MAP_H / 2;
-  const kp = lerp(k1, 0.735, a), tx = lerp(cx - cx * k1, 26, a), ty = lerp(cy - cy * k1, 580 - cy * 0.735, a);
-  return [kp, tx, ty];
+// the map: whole world, plate carree, 1800 x 900 at (60, 170); a camera (k, focus) moves in on China
+const MX = 60, MY = 170, MW = 1800, MH = 900;
+const proj = geoEquirectangular().scale(MW / (2 * Math.PI)).translate([MX + MW / 2, MY + MH / 2]);
+const geo = (lon: number, lat: number) => proj([lon, lat]) as [number, number];
+const CH_FOCUS = geo(104.5, 35.5), MAP_FOCUS: [number, number] = [MX + MW / 2, MY + MH / 2];
+const cam = (s: number) => {
+  const u = smooth(u01(s, C.china - 0.2, C.china + 1.5)), k = Math.pow(3.5, u);
+  const f: [number, number] = [lerp(MAP_FOCUS[0], CH_FOCUS[0], u), lerp(MAP_FOCUS[1], CH_FOCUS[1], u)];
+  const sc: [number, number] = [lerp(960, 700, u), lerp(MY + MH / 2, 620, u)];
+  return {k: k * (1 + 0.02 * u01(s, C.start, C.china)), f, sc};
 };
+const DISC = {x: 1520, y: 560, r: 205};                                    // the 1 TW disc (China phase)
+// the 2040 units: 9 x 2 discs
+const UR = 74, ux = (i: number) => 960 + ((i % 9) - 4) * 178, uy = (i: number) => (i < 9 ? 440 : 720);
 
-// the largest data-centre markets (CBRE Global Data Center Trends 2024) and how many of the 47 cool rings sit nearest each
-const HUBS: [string, number, number, number][] = [
-  ['N. Virginia', -77.49, 39.04, 6], ['Dallas', -96.8, 32.8, 3], ['Phoenix', -112.07, 33.45, 3], ['Chicago', -87.63, 41.88, 3],
-  ['Atlanta', -84.39, 33.75, 3], ['Silicon Valley', -121.9, 37.37, 2], ['Oregon', -122.99, 45.52, 2], ['Columbus', -82.99, 39.96, 2],
-  ['London', -0.12, 51.5, 3], ['Frankfurt', 8.68, 50.11, 3], ['Amsterdam', 4.9, 52.37, 2], ['Paris', 2.35, 48.86, 1], ['Dublin', -6.26, 53.35, 2],
-  ['Beijing', 116.4, 39.9, 2], ['Shanghai', 121.47, 31.23, 2], ['Tokyo', 139.69, 35.68, 2], ['Singapore', 103.82, 1.35, 2],
-  ['Mumbai', 72.88, 19.07, 2], ['Sydney', 151.21, -33.87, 1], ['São Paulo', -46.63, -23.55, 1],
+const HUBS: [string, number, number][] = [
+  ['N. Virginia', -77.49, 39.04], ['Dallas', -96.8, 32.8], ['Phoenix', -112.07, 33.45], ['Chicago', -87.63, 41.88], ['Atlanta', -84.39, 33.75],
+  ['Silicon Valley', -121.9, 37.37], ['Oregon', -122.99, 45.52], ['Columbus', -82.99, 39.96], ['London', -0.12, 51.5], ['Frankfurt', 8.68, 50.11],
+  ['Amsterdam', 4.9, 52.37], ['Paris', 2.35, 48.86], ['Dublin', -6.26, 53.35], ['Beijing', 116.4, 39.9], ['Shanghai', 121.47, 31.23],
+  ['Tokyo', 139.69, 35.68], ['Singapore', 103.82, 1.35], ['Mumbai', 72.88, 19.07], ['Sydney', 151.21, -33.87], ['São Paulo', -46.63, -23.55],
 ];
-const DC_RINGS = (() => {                                                 // greedy: each hub takes its nearest untaken rings
-  const taken = new Set<number>();
-  for (const [, lon, lat, n] of HUBS) {
-    const order = PL.map((p, i) => [i, (p[0] - lon) ** 2 * Math.cos(lat * Math.PI / 180) ** 2 + (p[1] - lat) ** 2] as [number, number]).sort((a, b) => a[1] - b[1]);
-    let k = 0; for (const [i] of order) { if (k >= n) break; if (!taken.has(i)) { taken.add(i); k++; } }
-  }
-  return taken;
-})();
-const CAP_1000 = PL.slice(0, N_COUNT).reduce((a, p) => a + p[2], 0);    // 1.85 TW of capacity
-
-// the column (right): linear, 0..18 TW
-const CX0 = 1520, CX1 = 1700, CB = 930, PX_TW = 37;
-const cy = (tw: number) => CB - tw * PX_TW;
+const topo = countries50 as never as {objects: {countries: {geometries: {id: string}[]}}};
+const BORDERS = mesh(countries50 as never, topo.objects.countries as never) as never;
+const CHINA = feature(countries50 as never, {...topo.objects.countries, geometries: topo.objects.countries.geometries.filter((g) => g.id === '156')} as never) as never;
 
 export const Power: React.FC = () => {
   const s = useT(), f = useCurrentFrame(), ref = useRef<HTMLCanvasElement>(null);
-  const [k, tx, ty] = camAt(s);
-  const toS = ([x, y]: [number, number]): [number, number] => [x * k + tx, y * k + ty];
+  const {k, f: fc, sc} = cam(s);
+  const toS = ([x, y]: [number, number]): [number, number] => [(x - fc[0]) * k + sc[0], (y - fc[1]) * k + sc[1]];
+  const bPath = useMemo(() => geoPath(proj)(BORDERS) ?? '', []), cPath = useMemo(() => geoPath(proj)(CHINA) ?? '', []);
+  const mapT = `translate(${sc[0] - fc[0] * k}px, ${sc[1] - fc[1] * k}px) scale(${k})`;
   // beats
-  const hubs = fade(s, CUE.dc - 0.1, CUE.dc + 0.6) * (1 - fade(s, CUE.tw, CUE.tw + 0.6));
-  const dcR = u01(s, CUE.tenth - 0.6, CUE.tenth + 0.6);                    // the 47 rings draw in on "tenth"
-  const lights = lerp(0.42, 1.0, smooth(u01(s, CUE.pct + 0.3, CUE.humanity + 0.6)));
-  const all = fade(s, CUE.tw - 0.05, CUE.tw + 0.7);
-  const nCount = Math.round(N_COUNT * smooth(u01(s, CUE.output, CUE.stations + 0.15)));
-  const counting = s >= CUE.output && s < CUE.by + 0.4;
-  const pour = u01(s, CUE.by, CUE.by + 2.0);                               // the counted rings fly into the 1 TW block
-  const col = fade(s, CUE.by + 0.2, CUE.by + 0.9);
-  const grow = smooth(u01(s, CUE.seventeen - 0.15, CUE.seventeen + 1.3));
-  const total = lerp(1, END[1], grow);
-  const nowF = smooth(u01(s, CUE.four - 0.2, CUE.four + 0.9));
-  const aiF = smooth(u01(s, CUE.quarter - 0.2, CUE.quarter + 0.8));
-  const sweepLon = nCount <= 0 ? -180 : nCount >= PL.length ? 180 : (PL[nCount - 1][0] + PL[Math.min(PL.length - 1, nCount)][0]) / 2;
+  const hubs = fade(s, C.dc - 0.1, C.dc + 0.6) * (1 - fade(s, C.china - 0.2, C.china + 0.4));
+  const r1 = fade(s, C.tenth - 0.2, C.tenth + 0.4) * (1 - fade(s, C.china - 0.3, C.china + 0.2));
+  const r2 = fade(s, C.pct - 0.1, C.pct + 0.5) * (1 - fade(s, C.china - 0.3, C.china + 0.2));
+  const plantsIn = u01(s, C.plants, C.plants + 1.1), pour = u01(s, C.pour, C.pour + 1.3);
+  const discO = fade(s, C.pour - 0.2, C.pour + 0.3);
+  const fill = smooth(u01(pour, 0.35, 1));
+  const sliver = smooth(u01(s, C.sliver, C.sliver + 0.6));
+  const to2040 = smooth(u01(s, C.by, C.by + 1.4));                       // the disc becomes unit 1; the map gives way to paper
+  const mapO = fade(s, C.start, C.start + 0.6) * (1 - fade(s, C.by, C.by + 1.0));
+  const grow = smooth(u01(s, C.seventeen - 0.15, C.seventeen + 1.4)), total = lerp(1, END[1], grow);
+  const nowF = smooth(u01(s, C.four - 0.2, C.four + 0.9)), aiF = smooth(u01(s, C.quarter - 0.2, C.quarter + 0.8));
+  const disc = {x: lerp(DISC.x, ux(0), to2040), y: lerp(DISC.y, uy(0), to2040), r: lerp(DISC.r, UR, to2040)};
 
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
     ctx.clearRect(0, 0, W, H);
-    const rr = (gw: number) => (1.5 + 2.2 * Math.sqrt(gw)) * Math.max(0.8, k);
-    // the uncounted / counted rings
-    for (let i = 0; i < PL.length; i++) {
-      const [lon, lat, gw] = PL[i];
-      let [x, y] = toS(geo(lon, lat)), r = rr(gw);
-      const isDC = DC_RINGS.has(i), counted = i < nCount && s >= CUE.output;
-      let a = all * (counted ? 0.95 : 0.5), stroke = counted ? RING : STEEL_D, fill = counted ? 0.14 : 0;
-      // the cool data-centre rings, before the count
-      if (isDC && s < CUE.tw + 0.6) {
-        const d = smooth(dcR * 1.3 - hash(i, 3) * 0.3);
-        const back = fade(s, CUE.tw, CUE.tw + 0.6);
-        if (d > 0) { ctx.globalAlpha = d * (1 - back) ; ctx.strokeStyle = COOL_G; ctx.lineWidth = 1.6; ctx.fillStyle = COOL;
-          ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(1, d * 1.2)); ctx.stroke();
-          ctx.globalAlpha = 0.22 * d * (1 - back); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
-      }
-      // pour: counted rings shrink and fly into the 1 TW block
-      if (counted && pour > 0) {
-        const st = hash(i, 11) * 0.45, u = snap(u01(pour, st, st + 0.55));
-        const bx = CX0 + 6 + hash(i, 5) * (CX1 - CX0 - 12), by = cy(1) + 4 + hash(i, 6) * (PX_TW - 8);
-        x = lerp(x, bx, u); y = lerp(y, by, u); r = lerp(r, 1.2, u); a = lerp(a, u >= 1 ? 0 : 0.9, u);
+    if (plantsIn <= 0 || pour >= 1) return;
+    const n = PL.length;
+    for (let i = 0; i < n; i++) {
+      const [lon, lat, mw] = PL[i];
+      const appear = smooth(u01(plantsIn, (i / n) * 0.7, (i / n) * 0.7 + 0.3));
+      if (appear <= 0) continue;
+      let [x, y] = toS(geo(lon, lat)), r = (0.9 + 0.085 * Math.sqrt(mw)) * Math.min(1.6, k / 2.4), a = appear;
+      if (pour > 0) {
+        const st = hash(i, 11) * 0.5, u = snap(u01(pour, st, st + 0.45));
+        const ang = hash(i, 5) * 6.283, rr = Math.sqrt(hash(i, 6)) * DISC.r * 0.92;
+        x = lerp(x, DISC.x + Math.cos(ang) * rr, u); y = lerp(y, DISC.y + Math.sin(ang) * rr, u); r = lerp(r, 1.4, u);
         if (u >= 1) continue;
       }
-      if (a <= 0.01) continue;
-      ctx.globalAlpha = a * (counted ? 1 : 1 - 0.55 * fade(s, CUE.by, CUE.by + 1));
-      ctx.strokeStyle = stroke; ctx.lineWidth = counted ? 1.15 : 0.9;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
-      if (fill) { ctx.globalAlpha = a * fill; ctx.fillStyle = STEEL; ctx.fill(); }
-    }
-    // the column: today's measured 3.5 TW solid (steel), the simulated total dashed, AI's quarter in the minds' inks
-    if (col > 0) {
-      ctx.globalAlpha = col;
-      // 1 TW block: filled by the pour
-      const filled = smooth(u01(pour, 0.35, 1));
-      ctx.fillStyle = STEEL; ctx.globalAlpha = col * 0.85 * filled * (1 - nowF);
-      ctx.fillRect(CX0, cy(1), CX1 - CX0, PX_TW);
-      // now: 3.5 TW solid
-      if (nowF > 0) { ctx.globalAlpha = 0.85; ctx.fillStyle = STEEL; ctx.fillRect(CX0, cy(NOW_TW * nowF + (1 - nowF) * 1), CX1 - CX0, (NOW_TW * nowF + (1 - nowF)) * PX_TW); }
-      // the simulated total: open, dashed
-      ctx.globalAlpha = col; ctx.strokeStyle = STEEL; ctx.lineWidth = 2; ctx.setLineDash([10, 7]);
-      ctx.strokeRect(CX0, cy(total), CX1 - CX0, total * PX_TW); ctx.setLineDash([]);
-      // AI: the top 4.35 TW, alive (held-then-snapped twinkle, like the minds)
-      if (aiF > 0) {
-        const top = cy(END[1]), h = END[2] * PX_TW * aiF, ep = Math.floor(s / 0.7);
-        const nx = 30, ny = Math.max(1, Math.round(h / 6)), pw = (CX1 - CX0) / nx, ph = h / ny;
-        for (let a2 = 0; a2 < nx; a2++) for (let b2 = 0; b2 < ny; b2++) {
-          const c = INKS[1 + Math.floor(hash(Math.floor(a2 / 5) + Math.floor(b2 / 4) * 7, hash(a2, b2) > 0.9 ? ep : 5) * (INKS.length - 1))];
-          ctx.globalAlpha = 0.55 + 0.35 * (hash(a2 * 31 + b2, ep) > 0.85 ? 1 : 0); ctx.fillStyle = c;
-          ctx.fillRect(CX0 + a2 * pw + 0.8, top + b2 * ph + 0.8, pw - 1.6, ph - 1.6);
-        }
-      }
-      // TW rungs every 1 TW (hairlines), axis labels at 0, 5, 10, 15
-      ctx.globalAlpha = col * 0.35; ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
-      for (let t = 1; t < total; t++) { ctx.beginPath(); ctx.moveTo(CX0, cy(t)); ctx.lineTo(CX1, cy(t)); ctx.stroke(); }
+      ctx.globalAlpha = 0.9 * a; ctx.fillStyle = DAY.ink; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.globalAlpha = 0.55 * a; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.8; ctx.stroke();
     }
     ctx.globalAlpha = 1;
   }, [f]); // eslint-disable-line
 
-  const [sx] = toS(geo(sweepLon, 0)), mapTop = toS([0, TOP])[1], mapBot = toS([0, TOP + MAP_H])[1], mapR = toS([MAP_W, 0])[0];
-  const mapO = fade(s, 12.96, 13.6);
-  const title = s < CUE.tw - 0.1 ? ["The world's data centres", 'today'] : s < CUE.by - 0.1 ? ['A terawatt', 'every ring: a real power station of 1 GW or more'] : ['Electricity, end of 2040', 'simulation · linear'];
-  const lCount = fade(s, CUE.output, CUE.output + 0.3) * (1 - fade(s, CUE.by, CUE.by + 0.5));
-  const lDC = fade(s, CUE.tenth - 0.2, CUE.tenth + 0.4) * (1 - fade(s, CUE.tw - 0.3, CUE.tw + 0.2));
-  const lPct = fade(s, CUE.pct, CUE.pct + 0.5) * (1 - fade(s, CUE.tw - 0.3, CUE.tw + 0.2));
-  const l17 = fade(s, CUE.seventeen, CUE.seventeen + 0.5), l4 = fade(s, CUE.four, CUE.four + 0.6), lAI = fade(s, CUE.quarter, CUE.quarter + 0.6);
-  const lOne = fade(s, CUE.by + 1.4, CUE.by + 1.9) * (1 - l4);
-  return <AbsoluteFill style={{background: '#000'}}>
-    {/* the night Earth; its lights come up on "the electricity humanity generates" */}
-    <Img src={staticFile('p4/blackmarble.jpg')} style={{position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, transformOrigin: '0 0',
-      transform: `translate(${tx}px, ${ty + TOP * k}px) scale(${k})`, opacity: mapO, filter: `brightness(${lights * 1.05}) contrast(1.15) saturate(${lerp(0.6, 1, lights)})`}} />
-    <div style={{position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty + TOP * k}px) scale(${k})`,
-      background: 'linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 10%, rgba(0,0,0,0) 86%, #000 100%)'}} />
-    <div style={{position: 'absolute', left: 0, top: 0, width: MAP_W, height: MAP_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty + TOP * k}px) scale(${k})`,
-      background: 'linear-gradient(90deg, rgba(0,0,0,0) 90%, #000 100%)', opacity: fade(s, CUE.by, CUE.by + 1)}} />
-    {/* east of the sweep: not yet counted, a stop darker */}
-    {counting && <div style={{position: 'absolute', left: sx, top: mapTop, width: Math.max(0, mapR - sx), height: mapBot - mapTop, background: 'rgba(0,0,0,0.42)', opacity: lCount}} />}
+  // the units (2040): unit i covers [i, i+1) TW; pale = simulated total, slate = today, cool = AI (the top quarter)
+  const units = [];
+  if (to2040 > 0.98) for (let i = 0; i < 18; i++) {
+    const seg = (a: number, b: number) => [Math.max(0, Math.min(1, a - i)), Math.max(0, Math.min(1, b - i))];
+    const [p0, p1] = seg(0, total), [n0, n1] = seg(0, lerp(1, NOW_TW, nowF) * (nowF > 0 ? 1 : 0)), [a0, a1] = seg(END[1] - END[2] * aiF, END[1]);
+    const x = ux(i), y = uy(i), pop = snap(u01(total, i, i + 0.6));
+    if (p1 <= p0) continue;
+    units.push(<g key={i} opacity={i === 0 ? 1 : pop}>
+      {p1 - p0 < 1 && <circle cx={x} cy={y} r={UR} fill="none" stroke={DAY.ink2} strokeOpacity={0.3} strokeWidth={1} />}
+      <path d={sector(x, y, UR, p0, p1)} fill={DAY.pale} stroke={DAY.ink2} strokeWidth={1.4} />
+      {n1 > n0 && <path d={sector(x, y, UR, n0, n1)} fill={DAY.slate} />}
+      {aiF > 0 && a1 > a0 && <path d={sector(x, y, UR, a0, a1)} fill={DAY.cool} />}
+    </g>);
+  }
+  const title: [string, string] = s < C.china - 0.1 ? ["The world's data centres", 'today'] : s < C.by - 0.1 ? ['A terawatt', "China's power system: every dot a real power plant"]
+    : ['Electricity, end of 2040', 'simulation · each disc is one terawatt'];
+  const src = s < C.china ? 'Data centres: IEA, Energy and AI (2025), 415 TWh in 2024 · points: the largest data-centre markets · Earth: NASA Blue Marble'
+    : s < C.by ? `China: WRI Global Power Plant Database v1.3, CC BY 4.0 (${PL.length.toLocaleString('en-US')} plants) · output: Ember, about 10,000 TWh in 2024 ≈ ${CHINA_TW} TW on average`
+    : `Simulation (Pact) · typical run that went well · not a forecast · end of 2040: ${END[1].toFixed(1)} TW, AI ${END[2].toFixed(2)} TW · now: Ember, about 30,900 TWh in 2024`;
+  const lab17 = fade(s, C.seventeen, C.seventeen + 0.5), lab4 = fade(s, C.four, C.four + 0.6), labAI = fade(s, C.quarter, C.quarter + 0.6);
+  const lastX = ux(Math.min(17, Math.floor(END[1])));
+  return <AbsoluteFill style={{background: DAY.paper}}>
+    {/* the real Earth by day, whole; the camera moves in on China */}
+    <AbsoluteFill style={{opacity: mapO}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: mapT}}>
+        <div style={{position: 'absolute', left: MX, top: MY, width: MW, height: MH, background: DAY.sea}} />
+        <Img src={staticFile('earth/earth-blue-marble.jpg')} style={{position: 'absolute', left: MX, top: MY, width: MW, height: MH,
+          filter: 'brightness(1.28) saturate(0.8) contrast(0.92)'}} />
+        <Img src={staticFile('p4/sea_world.png')} style={{position: 'absolute', left: MX, top: MY, width: MW, height: MH}} />
+        <div style={{position: 'absolute', left: MX, top: MY, width: MW, height: MH, background: DAY.paper, opacity: 0.12}} />
+      </div>
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+        <g transform={`translate(${sc[0] - fc[0] * k}, ${sc[1] - fc[1] * k}) scale(${k})`}>
+          <path d={bPath} fill="none" stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth={0.7} vectorEffect="non-scaling-stroke" />
+          <path d={cPath} fill="none" stroke={DAY.ink} strokeOpacity={fade(s, C.china, C.china + 1)} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+        </g>
+      </svg>
+      {/* the map recedes once the plants pour into the disc; paper bands keep the title and captions on paper */}
+      <AbsoluteFill style={{background: DAY.paper, opacity: 0.6 * smooth(u01(s, C.pour, C.pour + 1))}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, ${DAY.paper} 0px, ${DAY.paper} 150px, rgba(239,234,224,0) 230px, rgba(239,234,224,0) 940px, ${DAY.paper} 1010px)`,
+        opacity: fade(s, C.china - 0.2, C.china + 0.8)}} />
+    </AbsoluteFill>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
-      {/* the data-centre markets: cool points */}
-      <g opacity={hubs}>{HUBS.map(([n, lon, lat], i) => { const [x, y] = toS(geo(lon, lat)), a = fade(s, CUE.dc + i * 0.05, CUE.dc + 0.4 + i * 0.05);
-        return <g key={n} opacity={a}><circle cx={x} cy={y} r={7} fill={COOL} fillOpacity={0.25} /><circle cx={x} cy={y} r={2.6} fill={COOL_G} /></g>; })}</g>
-      <g opacity={lDC}>
-        <Tag x={W - 110} y={156} t="draw: under 0.1 TW" size={40} anchor="end" c={COOL_G} />
-        <Tag x={W - 110} y={190} t="about 47 GW · the output of 47 large power stations" size={22} anchor="end" c={K.mist} mono />
+      {/* data-centre markets */}
+      <g opacity={hubs}>{HUBS.map(([n, lon, lat], i) => { const [x, y] = toS(geo(lon, lat)), a = fade(s, C.dc + i * 0.05, C.dc + 0.4 + i * 0.05);
+        return <g key={n} opacity={a}><circle cx={x} cy={y} r={11} fill={DAY.cool} fillOpacity={0.25} /><circle cx={x} cy={y} r={5} fill={DAY.cool} stroke="#fff" strokeWidth={1.5} /></g>; })}</g>
+      <g opacity={r1}><rect x={W - 840} y={190} width={730} height={134} fill={DAY.paper} opacity={0.94} />
+        <Tag x={W - 130} y={240} t="draw: under 0.1 TW" size={40} anchor="end" c={DAY.coolD} />
+        <Tag x={W - 130} y={274} t="about 47 GW in 2024" size={22} anchor="end" c={DAY.mute} mono />
+        <g opacity={r2}><Tag x={W - 130} y={306} t="1–2% of the electricity humanity generates" size={24} anchor="end" c={DAY.ink} mono /></g></g>
+      {/* China's plants counted */}
+      <g opacity={fade(s, C.plants, C.plants + 0.4) * (1 - fade(s, C.pour + 0.3, C.pour + 0.8))}>
+        <Tag x={130} y={1000} t={`${Math.round(PL.length * Math.min(1, plantsIn / 0.7)).toLocaleString('en-US')} power plants`} size={34} c={DAY.ink} />
       </g>
-      <g opacity={lPct}><Tag x={W - 110} y={228} t="1–2% of the electricity humanity generates" size={28} anchor="end" /></g>
-      {/* the sweep and its counter */}
-      <g opacity={lCount}>
-        <line x1={sx} x2={sx} y1={mapTop - 30} y2={mapBot - 40} stroke={K.white} strokeWidth={1.2} strokeOpacity={0.8} />
-        <Tag x={sx + (sx > 1300 ? -14 : 14)} y={mapTop - 2} t={nCount.toLocaleString('en-US')} size={54} anchor={sx > 1300 ? 'end' : 'start'} />
-        <g opacity={fade(s, CUE.stations - 0.1, CUE.stations + 0.3)}><Tag x={sx + (sx > 1300 ? -16 : 16)} y={mapTop + 30} t="large power stations ≈ 1 TW" size={24} c={RING} mono anchor={sx > 1300 ? 'end' : 'start'} /></g>
+      {/* the 1 TW disc */}
+      {discO > 0 && <g opacity={discO}>
+        <circle cx={disc.x} cy={disc.y} r={disc.r} fill={DAY.paper} fillOpacity={0.85 * (1 - to2040)} stroke={DAY.ink2} strokeWidth={1.6} />
+        <path d={sector(disc.x, disc.y, disc.r, 0, 1)} fill={DAY.slate} opacity={fill * (1 - to2040)} />
+        {sliver > 0 && <path d={sector(disc.x, disc.y, disc.r, 1 - (DC_GW / (CHINA_TW * 1000)) * sliver, 1)} fill={DAY.cool} stroke="#fff" strokeWidth={1.5} opacity={1 - to2040} />}
+        <g opacity={fill * (1 - to2040)}>
+          <Tag x={disc.x} y={disc.y + 14} t="1 TW" size={56} anchor="middle" c="#FFFFFF" />
+          <Tag x={disc.x} y={disc.y + disc.r + 44} t="China's average output" size={28} anchor="middle" c={DAY.ink} />
+          <Tag x={disc.x} y={disc.y + disc.r + 76} t="about 10,000 TWh a year" size={22} anchor="middle" c={DAY.mute} mono />
+        </g>
+        <g opacity={sliver * (1 - to2040)}>
+          <line x1={disc.x - 22} y1={disc.y - disc.r - 6} x2={disc.x - 66} y2={disc.y - disc.r - 50} stroke={DAY.coolD} strokeWidth={1.5} />
+          <Tag x={disc.x - 72} y={disc.y - disc.r - 56} t="all the world's data centres" size={26} c={DAY.coolD} anchor="end" />
+        </g>
+      </g>}
+      {/* 2040: the units */}
+      {units}
+      <g opacity={to2040}>
+        <Tag x={ux(0) - UR} y={uy(0) - UR - 26} t="1 TW · about China's whole power system today" size={22} c={DAY.mute} mono />
+        <Tag x={ux(0) - UR} y={uy(17) + UR + 56} t="end of 2040 · simulation" size={22} c={DAY.ink} mono />
       </g>
-      {/* the column */}
-      <g opacity={col}>
-        <line x1={CX0 - 14} x2={CX1 + 14} y1={CB} y2={CB} stroke={K.line} strokeWidth={1.5} />
-        {[0, 5, 10, 15].map((v) => <g key={v} opacity={v === 0 || v <= total ? 1 : 0}><line x1={CX1 + 6} x2={CX1 + 16} y1={cy(v)} y2={cy(v)} stroke={K.mist} />
-          <Tag x={CX1 + 24} y={cy(v) + 7} t={`${v} TW`} size={19} c={K.mist} mono /></g>)}
-        <g opacity={lOne}><Tag x={CX0 - 16} y={cy(1) + 26} t="1 TW" size={30} anchor="end" />
-          <Tag x={CX0 - 16} y={cy(1) + 52} t="the 1,000 stations" size={19} anchor="end" c={K.mist} mono /></g>
-        <Tag x={(CX0 + CX1) / 2} y={CB + 40} t="end of 2040" size={22} anchor="middle" mono c={K.white} />
-        <g opacity={fade(s, CUE.sim, CUE.sim + 0.5)}><Tag x={(CX0 + CX1) / 2} y={CB + 66} t="simulation" size={19} anchor="middle" c={K.mist} mono /></g>
+      <g opacity={lab17}><Tag x={ux(8) + UR} y={uy(0) - UR - 26} t="about 17 TW" size={44} anchor="end" c={DAY.ink} /></g>
+      <g opacity={lab4}>
+        <path d={`M${ux(0) - UR},${uy(0) + UR + 12} V${uy(0) + UR + 22} H${ux(3) - UR + (NOW_TW - 3) * 2 * UR} V${uy(0) + UR + 12}`} fill="none" stroke={DAY.ink} strokeWidth={1.5} />
       </g>
-      <g opacity={l17}><Tag x={(CX0 + CX1) / 2} y={cy(total) - 18} t="about 17 TW" size={40} anchor="middle" /></g>
-      <g opacity={l4}>
-        <path d={`M${CX0 - 10},${cy(0)} H${CX0 - 22} V${cy(NOW_TW)} H${CX0 - 10}`} fill="none" stroke={K.white} strokeWidth={1.5} />
-        <Tag x={CX0 - 30} y={cy(NOW_TW / 2) + 2} t="now: about 3.5 TW" size={24} anchor="end" mono />
-        <Tag x={CX0 - 30} y={cy(NOW_TW / 2) + 30} t="more than four times as much" size={20} anchor="end" c={K.mist} mono />
-        {/* today's amount, stacked four times inside the 2040 total */}
-        {[2, 3, 4].map((m) => <g key={m} opacity={fade(s, CUE.four + 0.1 * m, CUE.four + 0.3 + 0.1 * m)}>
-          <line x1={CX0} x2={CX1} y1={cy(NOW_TW * m)} y2={cy(NOW_TW * m)} stroke={K.white} strokeWidth={1.2} strokeDasharray="3 4" />
-          <Tag x={CX1 - 8} y={cy(NOW_TW * m) + 22} t={`×${m}`} size={18} anchor="end" c={K.white} mono /></g>)}
+      <g opacity={lab4}>
+        <Tag x={ux(0) - UR} y={uy(0) + UR + 62} t="now: about 3.5 TW" size={30} c={DAY.ink} />
+        <Tag x={ux(4) - UR + 20} y={uy(0) + UR + 62} t="more than four times as much" size={24} c={DAY.mute} mono />
       </g>
-      <g opacity={lAI}>
-        <path d={`M${CX0 - 10},${cy(END[1])} H${CX0 - 22} V${cy(END[1] - END[2])} H${CX0 - 10}`} fill="none" stroke={K.white} strokeWidth={1.5} />
-        <Tag x={CX0 - 30} y={cy(END[1] - END[2] / 2) + 12} t="AI: about a quarter" size={34} anchor="end" />
+      <g opacity={labAI}>
+        <Tag x={lastX + UR} y={uy(17) + UR + 56} t="AI: about a quarter" size={34} anchor="end" c={DAY.coolD} />
       </g>
-      {(s < CUE.by ? [`Power stations of 1 GW or more: WRI Global Power Plant Database v1.3 (2021), CC BY 4.0 · the 1,000 counted: ${(CAP_1000 / 1000).toFixed(2)} TW of capacity, about 1 TW of output`,
-        'Data centres: IEA, Energy and AI (2025), 415 TWh in 2024 · cool rings: near the largest data-centre markets · Night lights: NASA Black Marble 2016, public domain']
-        : [`Simulation (Pact) · typical run that went well · not a forecast · end of 2040: ${END[1].toFixed(1)} TW, AI ${END[2].toFixed(2)} TW (${Math.round(END[2] / END[1] * 100)}%)`,
-        'Now: Ember, about 30,900 TWh generated in 2024 · Map: NASA Black Marble 2016 · Power stations: WRI Global Power Plant Database, CC BY 4.0']).map((t, i) =>
-        <Tag key={i} x={110} y={H - 62 + i * 24} t={t} size={17} c={K.mist} mono />)}
+      <Tag x={110} y={H - 40} t={src} size={18} c={DAY.mute} mono />
     </Svg>
-    <Title t={title[0]} sub={title[1]} />
+    <DayTitle t={title[0]} sub={title[1]} />
   </AbsoluteFill>;
 };

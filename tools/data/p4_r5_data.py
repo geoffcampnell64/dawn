@@ -39,6 +39,11 @@ while lat <= 71.5:
     for lo, la, ok, l in zip(lons, lats, land, li):
         if ok: dots.append([round(float(lo), 2), round(float(la), 2), round(float(l), 3)])
     lat += 0.42 * np.cos(np.radians(lat)) / np.cos(np.radians(45)) * 0.72
+# match the light scale of the first dot map (europe_dots.json, -10..32 E, 35..61.4 N) by quantiles, so the shot's thresholds hold
+old = np.array([d[2] for d in json.load(open(SRC / 'europe_dots.json'))])
+inside = np.array([d[2] for d in dots if -10.1 <= d[0] <= 32 and 35 <= d[1] <= 61.4])
+qs = np.linspace(0, 100, 101); src_q, dst_q = np.percentile(inside, qs), np.percentile(old, qs)
+for d in dots: d[2] = round(float(np.interp(d[2], src_q, dst_q)), 3)
 json.dump(dots, open(SRC / 'europe_dots_v2.json', 'w'), separators=(',', ':'))
 print('europe dots', len(dots))
 
@@ -93,3 +98,8 @@ nl = np.asarray(Image.open(PUB / 'earth/earth-night.jpg').convert('RGB').resize(
 lo = np.zeros((OH, OW, 4), np.uint8); lo[..., :3] = nl; lo[..., 3] = 255
 Image.fromarray(lo, 'RGBA').save(PUB / 'p4/lights_world.png')
 print('rasters ok', int(has.sum()), int((land & ~has).sum()))
+
+# 4. a light sea layer (DAY.sea, alpha = the water mask): laid over NASA Blue Marble so the oceans read bright, not navy
+wm = Image.open(PUB / 'earth/earth-water.png').convert('L').resize((4096, 2048), Image.BILINEAR)
+sea = Image.new('RGBA', wm.size, (185, 207, 221, 0)); sea.putalpha(wm.point(lambda v: int(v * 0.78)))
+sea.save(PUB / 'p4/sea_world.png'); print('sea ok')

@@ -17,40 +17,7 @@ const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 const EmberGrad: React.FC<{id: string; v?: boolean}> = ({id, v}) => <linearGradient id={id} x1="0" y1="0" x2={v ? '0' : '1'} y2={v ? '1' : '0'}>
   <stop offset="0" stopColor="#de531e" /><stop offset="0.5" stopColor="#ae2e1f" /><stop offset="1" stopColor="#6d241c" /></linearGradient>;
 
-// ---------------- L79 endometriosis: the 7-10 year wait builds, visits are struck "normal", the forecast wait is months ----------------
-export const Endo: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), P = {l: 250, r: W - 250}, xp = (y: number) => P.l + (y / 10) * (P.r - P.l), y1 = 430, y2 = 700, bh = 74;
-  const g = snap((s - 119.75) / 1.2), x7 = xp(7 * Math.min(1, g * 10 / 7)), x10 = xp(Math.max(7, 10 * g));
-  const visits = [0.5, 1.4, 2.3, 3.4, 4.6, 5.9, 7.2];
-  const strike = (i: number) => snap((s - 123.85 - i * 0.07) / 0.18);
-  const m = snap((s - 132.15) / 0.5);
-  return <AbsoluteFill style={{background: '#000'}}><Svg>
-    <defs><EmberGrad id="eg" v /><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#3a0f08" /><line x1="0" y1="0" x2="0" y2="12" stroke="#ae2e1f" strokeWidth="5" /></pattern></defs>
-    <line x1={P.l} x2={P.r} y1={880} y2={880} stroke={K.line} strokeWidth={1.5} opacity={fade(s, 119.3, 119.8)} />
-    {[0, 2, 4, 6, 8, 10].map((y) => <g key={y} opacity={fade(s, 119.3, 119.8)}><line x1={xp(y)} x2={xp(y)} y1={872} y2={888} stroke={K.mist} /><Tag x={xp(y)} y={924} t={`${y} yrs`} size={20} c={K.mist} anchor="middle" mono /></g>)}
-    {/* today: first symptoms -> diagnosis */}
-    <Tag x={P.l} y={y1 + bh + 40} t="first symptoms" size={22} c={K.mist} mono />
-    {g > 0 && <rect x={P.l} y={y1} width={x7 - P.l} height={bh} fill="url(#eg)" />}
-    {g > 0.7 && <rect x={xp(7)} y={y1} width={x10 - xp(7)} height={bh} fill="url(#hatch)" />}
-    {g > 0.98 && <Tag x={xp(10) + 18} y={y1 + 48} t="diagnosis" size={26} />}
-    <Tag x={(xp(7) + xp(10)) / 2} y={y1 + bh + 52} t="7 to 10 years" size={40} anchor="middle" c={g > 0.95 ? K.white : 'transparent'} />
-    {/* visits along the wait (illustrative), each told the pain is normal */}
-    {visits.map((v, i) => { const o = fade(s, 122.15 + i * 0.16, 122.35 + i * 0.16); const k = strike(i), cx = xp(v), cy = y1 - 64;
-      return <g key={i} opacity={o}>
-        <line x1={cx} x2={cx} y1={y1 - 40} y2={y1} stroke={K.white} strokeWidth={1.5} />
-        <rect x={cx - 9} y={cy - 9} width={18} height={18} fill="none" stroke={K.white} strokeWidth={1.5} />
-        <line x1={cx - 16} y1={cy + 16} x2={cx - 16 + 32 * k} y2={cy + 16 - 32 * k} stroke={EMBER} strokeWidth={3} />
-        {i === 0 && <Tag x={cx - 14} y={cy - 32} t={k > 0.5 ? 'each visit: "the pain is normal"' : 'a visit'} size={20} c={K.mist} mono />}
-      </g>; })}
-    {/* the forecast: months */}
-    {m > 0 && <><rect x={P.l} y={y2} width={(xp(0.5) - P.l) * m} height={bh} fill="rgba(228,108,38,0.18)" stroke={EMBER} strokeWidth={2} strokeDasharray="10 7" />
-      <Tag x={xp(0.5) + 22} y={y2 + 50} t="months" size={40} c={m > 0.9 ? K.white : 'transparent'} />
-      <Tag x={P.l} y={y2 - 26} t="with an AI that takes the symptoms seriously · forecast" size={22} c={K.mist} mono /></>}
-  </Svg>
-    <Title t="Waiting for an endometriosis diagnosis" sub="affects about 1 in 10 women of reproductive age" />
-    <Svg><Src t="WHO fact sheet: endometriosis (2023) · delay as reported in many countries (e.g. Agarwal et al., AJOG 2019) · visits illustrative · 'months' is this film's forecast" /></Svg>
-  </AbsoluteFill>;
-};
+// L79 endometriosis: moved to EndoCalendar.tsx (Review 5, N42; the old bar chart with its hatched 7-10 year extension is gone, G1)
 
 // ---------------- L81 the biggest killers: WHO Global Health Estimates 2021, heart disease and stroke lit, 16 million ----------------
 const CAUSES: [string, number, number][] = [['Ischaemic heart disease', 9.1, 145.5], ['Stroke', 7.0, 146.4], ['Chronic obstructive lung disease', 3.5, 147.25], ['Lower respiratory infections', 2.5, 147.45]];

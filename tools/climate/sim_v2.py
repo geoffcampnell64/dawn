@@ -99,20 +99,24 @@ def emissions(r, years):
 # ---------- the film path (A1-A4): activity x carbon intensity (Kaya), fossil + industry; land use apart ----------
 # activity = energy services (electricity, heat, motion, materials). Growth G0 today (IEA: world energy demand +2.2% in 2024),
 # rising to G1 as cheap energy, AI data centres and robot-built factories pull demand up (Jevons rebound), ramped 2026-2032.
-G0, G1, G_RAMP = 0.020, 0.032, (2026.0, 2032.0)
+# Time is in instants; a year's measured total sits at mid-year (2025 -> 2025.5 = T_A), where the simulation starts.
+T_A = 2025.5
+G0, G1, G_RAMP = 0.014, 0.024, (2026.0, 2032.0)
 # intensity: CO2 per unit of activity falls K0 a year as today (EI Statistical Review: ~0.7%/yr 2015-24), plus the switch to
 # clean supply built by robot-built industry, a logistic (midpoint SW_MID, width SW_W) that removes up to SW_MAX of it.
 K0 = 0.007
-SW_MID, SW_W, SW_MAX = 2036.2, 2.1, 0.80
+# SW_MID/SW_W/SW_MAX and G0/G1 were fitted (Nelder-Mead) so that, with the carbon cycle below, CO2 peaks in 2039 (L133) while
+# gross emissions rise for the first years and level off in the early-to-mid 2030s (Geoff, Review 5 N65). See docs/climate_sim_v2.md.
+SW_MID, SW_W, SW_MAX = 2038.56, 1.40, 0.89
 def fossil_path(years):
     t = np.asarray(years, float)
     u = np.clip((t - G_RAMP[0]) / (G_RAMP[1] - G_RAMP[0]), 0, 1); u = u * u * (3 - 2 * u)
     g = G0 + (G1 - G0) * u
-    tt = np.linspace(2025, t.max(), 4001); uu = np.clip((tt - G_RAMP[0]) / (G_RAMP[1] - G_RAMP[0]), 0, 1); uu = uu * uu * (3 - 2 * uu)
+    tt = np.linspace(T_A, t.max(), 4001); uu = np.clip((tt - G_RAMP[0]) / (G_RAMP[1] - G_RAMP[0]), 0, 1); uu = uu * uu * (3 - 2 * uu)
     lnA = np.interp(t, tt, np.r_[0, np.cumsum((G0 + (G1 - G0) * uu)[:-1] * np.diff(tt))])
     L = lambda x: 1 / (1 + np.exp(-(x - SW_MID) / SW_W))
-    sw = SW_MAX * (L(t) - L(2025)) / (1 - L(2025))
-    return FOSSIL2025 * np.exp(lnA) * np.exp(-K0 * (t - 2025)) * (1 - sw), g, sw
+    sw = SW_MAX * (L(t) - L(T_A)) / (1 - L(T_A))
+    return FOSSIL2025 * np.exp(lnA) * np.exp(-K0 * (t - T_A)) * (1 - sw), g, sw
 def luc_path(years):
     return np.maximum(1.5, LUC2025 - LUC_DECL * np.maximum(0, np.asarray(years, float) - LUC_FROM))
 
@@ -126,8 +130,8 @@ def concentration(xq, rate_q):
     hy, he = EM.year.values.astype(float), EM.gt_co2.values
     # emissions as pulses: history one per year at Y+0.5, the simulation one per quarter
     hx = hy + 0.5; he_ppm = he / GT_PER_PPM
-    m = hx < 2025.0
-    px = np.r_[hx[m], xq + 0.125]; pe = np.r_[he_ppm[m], rate_q * 0.25 / GT_PER_PPM]
+    m = hy <= 2024                                                                 # history to the end of 2024, then half of 2025
+    px = np.r_[hx[m], 2025.25, xq + 0.125]; pe = np.r_[he_ppm[m], 0.5 * E2025 / GT_PER_PPM, rate_q * 0.25 / GT_PER_PPM]
     def pert(x):
         x = np.atleast_1d(np.asarray(x, float)); d = x[:, None] - px[None, :]
         return np.where(d > 0, pe[None, :] * irf(np.maximum(d, 0)), 0).sum(1)
@@ -142,13 +146,13 @@ def concentration(xq, rate_q):
 EB = dict(C=8.0, Cd=100.0, lam=1.31, gam=0.9, T0=1.39, rate0=0.027)
 def forcing_parts(x, ppm, fossil_ratio):
     f_co2 = 5.35 * np.log(ppm / 278.0)
-    f_oth = 1.60 + 0.012 * (x - 2025) - 0.25 * (1 - fossil_ratio)              # CH4, N2O, halocarbons, O3, land albedo...
-    f_aer = -0.90 * fossil_ratio * 0.98 ** (x - 2025)                            # tropospheric aerosol, falls with coal/oil burning
+    f_oth = 1.60 + 0.012 * (x - T_A) - 0.25 * (1 - fossil_ratio)              # CH4, N2O, halocarbons, O3, land albedo...
+    f_aer = -0.90 * fossil_ratio * 0.98 ** (x - T_A)                            # tropospheric aerosol, falls with coal/oil burning
     return f_co2, f_oth, f_aer
 
 def temperature(xq, ppm, fossil_ratio, sai):
     C, Cd, lam, gam = EB['C'], EB['Cd'], EB['lam'], EB['gam']
-    F0 = sum(forcing_parts(2025.5, float(np.interp(2025.5, xq, ppm)), 1.0))
+    F0 = sum(forcing_parts(T_A, float(ppm[0]), 1.0))
     T = EB['T0']; Td = T - (F0 - lam * T - C * EB['rate0']) / gam
     out = []
     for i, x in enumerate(xq):
@@ -174,17 +178,17 @@ def temperature(xq, ppm, fossil_ratio, sai):
 
 def simulate():
     r = run_drivers()
-    Y = np.arange(Y0, Y1 + 1, 1.0)
-    e = emissions(r, Y)                                                          # sector cross-check (docs table)
-    fossil, _, _ = fossil_path(Y); gross = fossil + luc_path(Y)                  # = 43.35 in 2025 by construction
-    xq = np.arange(2025.0, Y1 + 1e-6, 0.25)
-    # smooth, monotone between the yearly values; the slope at 2025 continues the measured 2022-2025 trend
+    Y = np.arange(T_A, Y1 + 0.5 + 1e-6, 1.0)                                    # mid-years 2025.5 ... 2045.5
+    e = emissions(r, Y - 0.5)                                                     # sector cross-check (docs table)
+    fossil, _, _ = fossil_path(Y); gross = fossil + luc_path(Y)                  # = 43.35 at 2025.5 by construction
+    xq = np.arange(T_A, Y1 + 0.5 + 1e-6, 0.25)
+    # smooth between the yearly values; the measured 2021-2024 totals (at mid-year) set the slope where they meet
     hist = EM[(EM.year >= 2021) & (EM.year <= 2024)]
-    gq = PchipInterpolator(np.r_[hist.year.values, Y], np.r_[hist.gt_co2.values, gross])(xq)
-    fq = np.interp(xq, Y, fossil)
+    gq = PchipInterpolator(np.r_[hist.year.values + 0.5, Y], np.r_[hist.gt_co2.values, gross])(xq)
+    fq = PchipInterpolator(Y, fossil)(xq)
     cdr = interp_run(r, 'cdr', xq, 0.0)
     net = gq - cdr
-    ppm, s, off = concentration(xq, np.interp(xq + 0.5, xq, net))
+    ppm, s, off = concentration(xq, net)
     sai = interp_run(r, 'sai', xq, 0.0)
     Tn, Ts, Fs = temperature(xq, ppm, fq / fossil[0], sai)
     return dict(Y=Y, e=e, gross_y=gross, xq=xq, gross=gq, cdr=cdr, net=net, ppm=ppm, sai=sai, Tn=Tn, Ts=Ts, Fsai=Fs, s=s, off=off)
@@ -194,13 +198,33 @@ def summary(S):
     Y, gy = S['Y'], S['gross_y']
     ip = int(np.argmax(gy)); kp = int(np.argmax(p))
     at = lambda arr, x: float(np.interp(x, xq, arr))
-    return dict(peak_year=int(Y[ip]), peak=float(gy[ip]), gross2040=at(g, 2040.0), net2040=at(n, 2040.0), net2040end=at(n, 2041.0), gross2040end=at(g, 2041.0),
-                cdr2040end=at(S['cdr'], 2041.0), ppm_peak=float(p[kp]), ppm_peak_x=float(xq[kp]), T2040n=at(S['Tn'], 2040.5), T2040s=at(S['Ts'], 2040.5), scale=S['s'])
+    ipq = int(np.argmax(g))
+    return dict(peak_year=int(Y[ip]), peak=float(gy[ip]), peak_x=float(xq[ipq]), gross2040=at(g, 2040.5), net2040=at(n, 2040.5), net2040end=at(n, 2041.0), gross2040end=at(g, 2041.0),
+                cdr2040end=at(S['cdr'], 2041.0), ppm_peak=float(p[kp]), ppm_peak_x=float(xq[kp]), T2040n=at(S['Tn'], 2041.0), T2040s=at(S['Ts'], 2041.0), scale=float(S['s']))
+
+def write(S):
+    xq = S['xq']; k = xq <= 2045.5 + 1e-9
+    df = pd.DataFrame({'t': xq[k], 'gross_Gt': S['gross'][k].round(3), 'removal_Gt': S['cdr'][k].round(3), 'net_Gt': S['net'][k].round(3),
+                       'ppm': S['ppm'][k].round(2), 'T_noSAI_C': S['Tn'][k].round(3), 'T_SAI_C': S['Ts'][k].round(3), 'sai_level': S['sai'][k].round(3),
+                       'F_sai_Wm2': S['Fsai'][k].round(3)})
+    df.to_csv(os.path.join(ROOT, 'data/climate_sim_v2.csv'), index=False)
+    j = df[df.t <= 2041.0 + 1e-9]
+    # P6: [q, net, removal, ppm, gross] with q = t - 0.25 (Charts.tsx adds the quarter back); temp_sim: [t, T without SAI, T with SAI, SAI level]
+    for rel, fn in [('motion/src/p6/data/climate.json', None), ('motion/src/p7/data/climate.json', None)]:
+        f = os.path.join(ROOT, rel); d = json.load(open(f))
+        if 'p6' in rel:
+            d['sim'] = [[round(t - 0.25, 2), n, r, p, g] for t, n, r, p, g in zip(j.t, j.net_Gt, j.removal_Gt, j.ppm, j.gross_Gt)]
+            d['temp_sim'] = [[t, a, b, c] for t, a, b, c in zip(j.t, j.T_noSAI_C, j.T_SAI_C, j.sai_level)]
+        else:
+            d['sim'] = [[round(t - 0.25, 2), p] for t, p in zip(j.t, j.ppm)]
+        json.dump(d, open(f, 'w'), separators=(',', ':')); print('patched', rel)
+    print('wrote data/climate_sim_v2.csv')
 
 if __name__ == '__main__':
     S = simulate()
+    if '--write' in sys.argv: write(S)
     for i, y in enumerate(S['Y']):
         e = S['e']; print(int(y), ' '.join(f'{k} {e[k][i]:6.2f}' for k in ['power', 'ind', 'trans', 'other', 'luc']), f'gross {S["gross_y"][i]:6.2f} clean {e["C"][i]/e["D"][i]:.2f}')
-    for x in np.arange(2025, 2046, 1.0):
-        i = int(round((x - 2025) * 4)); print(f'{x:.0f} net {S["net"][i]:6.2f} cdr {S["cdr"][i]:5.2f} ppm {S["ppm"][i]:6.1f} Tno {S["Tn"][i]:.2f} Tsai {S["Ts"][i]:.2f} Fsai {S["Fsai"][i]:.2f}')
+    for x in np.arange(T_A, 2045.6, 1.0):
+        i = int(round((x - T_A) * 4)); print(f'{x:.0f} net {S["net"][i]:6.2f} cdr {S["cdr"][i]:5.2f} ppm {S["ppm"][i]:6.1f} Tno {S["Tn"][i]:.2f} Tsai {S["Ts"][i]:.2f} Fsai {S["Fsai"][i]:.2f}')
     print({k: round(v, 3) for k, v in summary(S).items()})

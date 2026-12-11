@@ -47,3 +47,18 @@ Score = rubric /14 (docs/broll_rubric.md), judged from a 3-frame strip in `gen/b
 ## Commons queue (for a later retry)
 Every "queued" title in this file and docs/sources_P4.md (30 files) is listed in `gen/broll/commons_queue_P4P5.txt` as `dest_dir|File:Title`. Fetch originals only (thumbnails redirect to thumb.wikimedia.org, which the proxy blocks), one request every 25 s or more, and check for 3.5 KB HTML 429 pages before use. All attempts this session (about 40 over 90 minutes) returned 429.
 - P5 build update: P5-011 office now uses Pixabay video 3134 (real night office towers; 50352 dropped as likely CG) → office.mp4. P5-021b hero now uses NASA Earth Observatory 150070 "Almería's Sea of Greenhouses" (Landsat 9 OLI-2, 24 May 2022, PD; almeria_oli2_2022144_lrg.jpg from assets.science.nasa.gov) → almeria_eo.jpg. The job-fair photo could not be fetched (Commons and Flickr rate-limit this machine), so P5-012 is the courier clip alone.
+
+## Review 5 (11 Dec): new shots (motion/src/p5/Review5.tsx; media tools/edit/p5_r5_media.py)
+| Shot | Picture | Source | Licence |
+|---|---|---|---|
+| P5-002 (N55) | crew fitting facade panels on a tower going up | Pixabay 37179, thenickmurphy | Pixabay Content License |
+| P5-004 (N56, interim) | Jebel Ali port + Jebel Ali Free Zone from the ISS, 10 Jun 2025 | NASA iss073e0247372 (images-assets.nasa.gov) | public domain |
+| P5-005a (N57) | precast factory hall frame going up, mobile crane | Pixabay 40298, LadislavBur (different site from the 41825/41826/44887 pour) | Pixabay Content License |
+| P5-005b (N57) | rigging on a chain hoist in a heavy-industry hall | Pixabay 40054, AlexKopeykin | Pixabay Content License |
+| P5-007 (N58) | code: halls on the plot of people's physical work | simulation: data/wargame_labour_by_year.csv (v5 run 4316) robot_physical_Thr 2036-39, human_physical_Thr 2039 | own |
+| P5-008 (N59) | code: production lines | simulation robot_fleet_millions (built = fleet Y+1 - fleet Y); cars: OICA world production 2024, about 90 M | own |
+| P5-010 (N61) | commuters in a station corridor + the Gap Ruler | Pixabay 36510, Joker911 | Pixabay Content License |
+| P5-012 (N62) | same courier clip (Pixabay 159457), re-trimmed 2.0-7.8 s so it covers the shot (no freeze) | Pixabay 159457 | Pixabay Content License |
+| P5-013 (N63) | a carer helps a man in a wheelchair | Pixabay 229071, Amorn_mimi (id > 200000: checked full size, real) | Pixabay Content License |
+| P5-023a (G3) | shredded circuit boards | Pixabay 140076, ke_nny | Pixabay Content License |
+Not used: Tanger Med (Commons PortofTangerMed1.jpg, CC BY-SA 4.0) could not be fetched (Commons 429 again); Pixabay 88220 is Section C's C3b (deleted); 109166/141581 used elsewhere.

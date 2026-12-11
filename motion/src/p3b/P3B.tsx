@@ -6,8 +6,11 @@ import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
 import {L} from '../p3a/timing';
 import {Clip, Says, ShotStart, Source, Still25} from './kit';
-import {Ageing, Averted, Causes, Endo, LifeExp, Mice} from './Charts';
-import {Sensors, Team} from './Codes';
+import {Ageing, Averted, Causes, LifeExp, Mice} from './Charts';
+import {Telehealth} from './Telehealth';
+import {Wearables} from './Wearables';
+import {Outbreak} from './Outbreak';
+import {EndoCalendar} from './EndoCalendar';
 import {Firsts} from './Firsts';
 import {Sorting} from './Sorting';
 import {Pushback} from './Pushback';
@@ -49,11 +52,14 @@ const SHOTS: Shot[] = [
     <Says at={62.5} big="11 million" small="health workers short by 2030 · WHO projection" until={68.0} />
     <Source t="A busy clinic · Pixabay video 83596 (tomalauphi)" /></>},
   // "By 2030, anyone with a phone also has access to advanced telehealth, something like a team of world-class specialists ..."
-  {at: 69.7, end: 83.0, el: (at) => <Team at={at} />},
+  // Review 5 N39: a phone consult in code (team of AI specialists, the literature as real PubMed-style records, her whole history)
+  {at: 69.7, end: 83.0, el: (at) => <Telehealth at={at} />},
   // "They're also there at three in the morning, in any language, when a child's fever won't come down."
   {at: 83.0, end: 87.9, el: (at) => <><Night at={at} /><Source t="Generated still (no people), phone screen drawn in code · illustrative" /></>},
-  // "By the mid-2030s, small wearable sensors ... A global network of sensors catches a new outbreak within a week ..."
-  {at: 87.9, end: 101.0, el: (at) => <Sensors at={at} />},
+  // "By the mid-2030s, small wearable sensors track a person's health continuously and flag trouble months before ..." (N40)
+  {at: 87.9, end: 96.42, el: (at) => <Wearables at={at} />},
+  // "A global network of sensors catches a new outbreak within a week of the first cases," (N41: wastewater + airport sampling, sequenced)
+  {at: 96.42, end: 101.0, el: (at) => <Outbreak at={at} />},
   // "... and buildings clean their air the way cities have treated their water for a century."
   {at: 101.0, end: 105.6, el: () => <><Still25 img="p3b/air.jpg" push={0.08} drift={[0.014, 0.006]} /><Source t="Air-handling units on a building roof · hpgruesen, Pixabay" /></>},
   // L79 "Women were under-studied ... Endometriosis affects roughly one in ten women of reproductive age, often with severe pain ..."
@@ -61,7 +67,7 @@ const SHOTS: Shot[] = [
     <Says at={113.95} big="1 in 10 women" small="of reproductive age have endometriosis · WHO" until={119.5} />
     <Source t="A gynaecology consultation · Pixabay video 49816 (Hassas_Arts)" /></>},
   // "... it still takes seven to ten years to diagnose ... that wait falls to months."
-  {at: 119.6, end: 134.0, el: (at) => <Endo at={at} />},
+  {at: 119.6, end: 134.0, el: (at) => <EndoCalendar at={at} />},   // N42: one woman's years as a calendar
   // "Cervical cancer kills around three hundred and fifty thousand women a year ... vaccination, screening and treatment ..."
   {at: 134.0, end: 145.5, el: () => <><Still25 img="p3b/vaccination.jpg" push={0.07} drift={[0.012, 0.004]} />
     <Says at={135.4} big="350,000 deaths a year" small="cervical cancer, 2022 · WHO" until={141.0} />

@@ -317,63 +317,110 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
   </>;
 };
 
-// --- G: arithmetic, optically. A mesh of 2x2 interferometers; brightness = |amplitude|^2 through the real mixing ---
+// --- G: arithmetic, optically (Review 5 N53): drawn like a real silicon-photonics layout, not a circuit board. Light enters at
+// grating couplers (focusing gratings), runs in single-mode waveguides that only ever bend smoothly (S-bends, radius-limited), and
+// passes a Clements-style mesh of Mach-Zehnder interferometers: two directional couplers (the waveguides come within a few
+// hundred nanometres for a coupling length) with a thermo-optic heater (gold) on one arm between them and another before them.
+// Outputs pass ring resonators and end on germanium photodetectors. Brightness = |amplitude|^2 through the real 2x2 maths. ---
 type C2 = [number, number];
-const N = 6, COLS = 8, MX0 = 330, MX1 = W - 330, MY0 = 330, MDY = 84, VPX = 520;   // light speed on screen (px/s)
-const MZ: {c: number; i: number; t: number; p: number}[] = [];
-for (let c = 0; c < COLS; c++) for (let i = c % 2; i < N - 1; i += 2) MZ.push({c, i, t: 0.35 + 1.1 * hash(c, i), p: 6.28 * hash(c + 5, i + 3)});
-const colX = (c: number) => MX0 + (c + 0.5) * (MX1 - MX0) / COLS;
+const N = 6, COLS = 4, PITCH = 72, MY0 = 540 - ((N - 1) * PITCH) / 2, X_IN = 200, X_MESH = 250, COLW = 330, X_OUT = X_MESH + COLS * COLW + 20;
+const GAP = 12, LC = 24, LS = 44, DC_SEP = 170, VPX = 560, HW = 18;   // HW: heater half-length               // px: coupler gap, coupling length, S-bend length, DC spacing; light speed
+type El = {x: number; i: number; k: 'dc' | 'ps'; v: number};
+const ELS: El[] = [];
+const MZIS: {xc: number; i: number}[] = [];
+for (let c = 0; c < COLS; c++) for (let i = c % 2; i < N - 1; i += 2) {
+  const xc = X_MESH + (c + 0.5) * COLW; MZIS.push({xc, i});
+  ELS.push({x: xc - COLW / 2, i, k: 'ps', v: 6.28 * hash(c + 5, i + 3)});                  // external phase (heater before the MZI)
+  ELS.push({x: xc - DC_SEP / 2, i, k: 'dc', v: 0}); ELS.push({x: xc, i, k: 'ps', v: 0.7 + 1.6 * hash(c, i)}); ELS.push({x: xc + DC_SEP / 2, i, k: 'dc', v: 0});
+}
+ELS.sort((a, b) => a.x - b.x);
+// waveguide i's y at x: straight at its row, pulled toward its partner at each directional coupler by a raised-cosine S-bend
+const bump = (dx: number) => { const d = Math.abs(dx); return d <= LC / 2 ? 1 : d >= LC / 2 + LS ? 0 : 0.5 * (1 + Math.cos(Math.PI * (d - LC / 2) / LS)); };
+const wy = (i: number, x: number) => {
+  let y = MY0 + i * PITCH;
+  for (const e of ELS) if (e.k === 'dc' && Math.abs(x - e.x) < LC / 2 + LS) {
+    const off = ((PITCH - GAP) / 2) * bump(x - e.x);
+    if (e.i === i) y += off; else if (e.i + 1 === i) y -= off;
+  }
+  return y;
+};
 const inputAt = (t: number): C2[] => Array.from({length: N}, (_, i) => { const slot = Math.floor(t / 0.55); const a = 0.25 + 0.75 * hash(i * 13 + slot, 77); return [Math.sqrt(a), 0]; });
-const mixCols = (v: C2[], upTo: number): C2[] => {
-  const a = v.map((z) => [...z] as C2);
-  for (const m of MZ) if (m.c < upTo) {
-    const [x, y] = [a[m.i], a[m.i + 1]], ct = Math.cos(m.t), st = Math.sin(m.t), cp = Math.cos(m.p), sp = Math.sin(m.p);
-    const xp: C2 = [x[0] * cp - x[1] * sp, x[0] * sp + x[1] * cp];                       // phase shifter on the upper arm
-    a[m.i] = [ct * xp[0] - st * y[1], ct * xp[1] + st * y[0]];                             // coupler: [c, i s; i s, c]
-    a[m.i + 1] = [ct * y[0] - st * xp[1], ct * y[1] + st * xp[0]];
+const evolve = (v: C2[], xUpTo: number): C2[] => {
+  const a = v.map((z) => [...z] as C2), r = Math.SQRT1_2;
+  for (const e of ELS) { if (e.x > xUpTo) break;
+    if (e.k === 'ps') { const [x, y] = a[e.i], c = Math.cos(e.v), sn = Math.sin(e.v); a[e.i] = [x * c - y * sn, x * sn + y * c]; }
+    else { const p = a[e.i], q = a[e.i + 1]; a[e.i] = [r * (p[0] - q[1]), r * (p[1] + q[0])]; a[e.i + 1] = [r * (q[0] - p[1]), r * (q[1] + p[0])]; }   // [1 i; i 1]/sqrt2
   }
   return a;
 };
+const GOLD = '#C9A24A', GOLD_D = '#8C6C2A', WG = '#6D7C8A';
 const Mesh: React.FC<{s: number}> = ({s}) => {
   const ref = useRef<HTMLCanvasElement>(null), f = useCurrentFrame();
   const on = fade(s, CUE.by - 0.2, CUE.by + 0.5), lit = smooth(u01(s, CUE.processors - 0.3, CUE.arithmetic + 0.4));
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
-    const yi = (i: number) => MY0 + i * MDY;
-    // the chip: waveguides (faint glass) and couplers
-    ctx.globalAlpha = on; ctx.strokeStyle = 'rgba(175,183,194,0.35)'; ctx.lineWidth = 1.2;
-    for (let i = 0; i < N; i++) { ctx.beginPath(); ctx.moveTo(MX0 - 160, yi(i)); ctx.lineTo(MX1 + 160, yi(i)); ctx.stroke(); }
-    for (const m of MZ) { const x = colX(m.c); ctx.strokeStyle = 'rgba(175,183,194,0.5)'; ctx.strokeRect(x - 14, yi(m.i) - 6, 28, MDY + 12); }
+    ctx.globalAlpha = on;
+    // the die: oxide cladding over silicon, a faint process texture
+    ctx.fillStyle = '#161C22'; ctx.fillRect(70, MY0 - 190, W - 140, (N - 1) * PITCH + 380);
+    ctx.strokeStyle = 'rgba(175,183,194,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(70, MY0 - 190, W - 140, (N - 1) * PITCH + 380);
+    // metal first (it sits above the waveguides): heaters and their routing to the bond pads, 45-degree jogs only
+    for (const e of ELS) if (e.k === 'ps') {
+      const y = wy(e.i, e.x), up = e.i < N / 2, padY = up ? MY0 - 150 : MY0 + (N - 1) * PITCH + 150;
+      ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.moveTo(e.x - HW + 3, y); ctx.lineTo(e.x - HW + 3, padY + (up ? 16 : -16)); ctx.lineTo(e.x - HW - 9, padY); ctx.moveTo(e.x + HW - 3, y); ctx.lineTo(e.x + HW - 3, padY + (up ? 16 : -16)); ctx.lineTo(e.x + HW + 9, padY); ctx.stroke();
+      ctx.fillStyle = GOLD; ctx.fillRect(e.x - HW, y - 4, 2 * HW, 8);
+      ctx.fillStyle = GOLD_D; ctx.fillRect(e.x - HW - 18, padY - 8, 16, 16); ctx.fillRect(e.x + HW + 2, padY - 8, 16, 16);
+    }
+    // waveguides (smooth curves only), grating couplers, rings, detectors
+    ctx.strokeStyle = WG; ctx.lineWidth = 2.2;
+    for (let i = 0; i < N; i++) { ctx.beginPath(); for (let x = X_IN; x <= X_OUT + 140; x += 3) { const y = wy(i, x); x === X_IN ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); }
+    for (let i = 0; i < N; i++) {
+      const y = MY0 + i * PITCH;
+      ctx.beginPath(); ctx.moveTo(X_IN, y - 1); ctx.lineTo(X_IN - 70, y - 13); ctx.lineTo(X_IN - 70, y + 13); ctx.lineTo(X_IN, y + 1); ctx.fillStyle = WG; ctx.fill();   // taper
+      for (let g = 0; g < 9; g++) { const r = 14 + g * 5; ctx.beginPath(); ctx.arc(X_IN - 56, y, r, Math.PI - 0.42, Math.PI + 0.42); ctx.lineWidth = 2.2; ctx.stroke(); }  // focusing grating
+      ctx.beginPath(); ctx.arc(X_OUT + 40, y - 26, 20, 0, 7); ctx.lineWidth = 2.2; ctx.stroke();                                              // ring resonator
+      ctx.fillStyle = '#3B4048'; ctx.fillRect(X_OUT + 140, y - 12, 46, 24); ctx.fillStyle = GOLD; ctx.fillRect(X_OUT + 146, y - 16, 34, 4); ctx.fillRect(X_OUT + 146, y + 12, 34, 4);   // Ge detector
+    }
     ctx.globalAlpha = 1;
     if (lit <= 0) return;
-    // light: sample along x; at each x the field is the input that entered x/v seconds ago, mixed by the couplers already passed
+    // light: at each x the field is the input that entered (x - X_IN)/v seconds ago, through the elements already passed
     ctx.globalCompositeOperation = 'lighter';
-    const front = MX0 - 160 + lit * (MX1 - MX0 + 320);
-    for (let x = MX0 - 160; x < Math.min(front, MX1 + 160); x += 5) {
-      const passed = MZ.length ? Array.from({length: COLS}, (_, c) => c).filter((c) => colX(c) < x).length : 0;
-      const a = mixCols(inputAt(s - (x - MX0 + 160) / VPX), passed);
-      for (let i = 0; i < N; i++) {
-        const pw = a[i][0] ** 2 + a[i][1] ** 2, y = yi(i);
-        ctx.fillStyle = `rgba(143,227,255,${0.08 * pw})`; ctx.fillRect(x, y - 12, 5, 24);
-        ctx.fillStyle = `rgba(143,227,255,${0.35 * pw})`; ctx.fillRect(x, y - 4, 5, 8);
-        ctx.fillStyle = `rgba(255,255,255,${0.9 * pw})`; ctx.fillRect(x, y - 1.2, 5, 2.4);
+    const front = X_IN - 70 + lit * (X_OUT + 210 - X_IN);
+    const pw: number[][] = Array.from({length: N}, () => []), xs: number[] = [];
+    for (let x = X_IN - 60; x < Math.min(front, X_OUT + 140); x += 4) {
+      xs.push(x); const a = evolve(inputAt(s - (x - X_IN) / VPX), x);
+      for (let i = 0; i < N; i++) pw[i].push(Math.min(1.2, a[i][0] ** 2 + a[i][1] ** 2));
+    }
+    for (const [w, c, al] of [[16, '143,227,255', 0.10], [6, '143,227,255', 0.4], [2, '255,255,255', 0.95]] as [number, string, number][]) {
+      ctx.lineWidth = w; ctx.lineCap = 'round';
+      for (let i = 0; i < N; i++) for (let k = 1; k < xs.length; k++) {
+        ctx.strokeStyle = `rgba(${c},${al * pw[i][k]})`; ctx.beginPath();
+        ctx.moveTo(xs[k - 1], xs[k - 1] < X_IN ? MY0 + i * PITCH : wy(i, xs[k - 1])); ctx.lineTo(xs[k], xs[k] < X_IN ? MY0 + i * PITCH : wy(i, xs[k])); ctx.stroke();
       }
     }
-    // the coupler centres glow where two beams meet
-    for (const m of MZ) {
-      const x = colX(m.c); if (x > front) continue;
-      const a = mixCols(inputAt(s - (x - MX0 + 160) / VPX), m.c), pw = a[m.i][0] ** 2 + a[m.i][1] ** 2 + a[m.i + 1][0] ** 2 + a[m.i + 1][1] ** 2;
-      const y = MY0 + (m.i + 0.5) * MDY, g = ctx.createRadialGradient(x, y, 0, x, y, 50);
-      g.addColorStop(0, `rgba(143,227,255,${0.22 * pw})`); g.addColorStop(1, 'rgba(143,227,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 50, y - 50, 100, 100);
+    // the input spots on the gratings, the rings and detectors light with what reaches them
+    for (let i = 0; i < N; i++) {
+      const y = MY0 + i * PITCH, p0 = pw[i][0] ?? 0, pe = xs.length && xs[xs.length - 1] > X_OUT + 100 ? pw[i][pw[i].length - 1] : 0;
+      const g = ctx.createRadialGradient(X_IN - 56, y, 0, X_IN - 56, y, 40); g.addColorStop(0, `rgba(143,227,255,${0.5 * p0})`); g.addColorStop(1, 'rgba(143,227,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(X_IN - 100, y - 40, 90, 80);
+      if (pe > 0) { ctx.strokeStyle = `rgba(143,227,255,${0.45 * pe})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X_OUT + 40, y - 26, 20, 0, 7); ctx.stroke();
+        ctx.fillStyle = `rgba(143,227,255,${0.55 * pe})`; ctx.fillRect(X_OUT + 140, y - 12, 46, 24); }
     }
-    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
   }, [f]); // eslint-disable-line
+  const lab = (t0: number) => fade(s, t0, t0 + 0.4);
+  const yB = MY0 + (N - 1) * PITCH + 236;
   return <>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
-      <g opacity={on}><Tag x={MX0 - 160} y={MY0 - 50} t="numbers in, as light" size={22} c={K.mist} mono />
-        <Tag x={MX1 + 160} y={MY0 - 50} t="results out, as light" size={22} c={K.mist} mono anchor="end" /></g>
-      <g opacity={fade(s, CUE.arithmetic, CUE.arithmetic + 0.5)}><Tag x={W / 2} y={MY0 + (N - 1) * MDY + 100} t="where two beams meet they interfere: a multiply and an add, done by the light itself" size={26} anchor="middle" /></g>
+      <g opacity={on}><Tag x={X_IN - 80} y={MY0 - 214} t="numbers in, as light" size={22} c={K.mist} mono />
+        <Tag x={X_OUT + 190} y={MY0 - 214} t="results out" size={22} c={K.mist} mono anchor="end" /></g>
+      <g opacity={lab(CUE.processors)}>
+        <Tag x={X_IN - 80} y={yB} t="grating couplers" size={20} c={K.white} mono />
+        <Tag x={X_MESH + 20} y={yB} t="interferometers · gold: heaters that set each one" size={20} c={K.white} mono />
+        <Tag x={X_OUT + 190} y={yB} t="rings · detectors" size={20} c={K.white} mono anchor="end" />
+      </g>
+      <g opacity={lab(CUE.arithmetic)}><Tag x={W / 2} y={yB + 56} t="where two beams meet they interfere: a multiply and an add, done by the light itself" size={26} anchor="middle" /></g>
     </Svg>
   </>;
 };
@@ -394,7 +441,7 @@ export const Chip: React.FC = () => {
   const src = s < CUE.and ? 'AI-assisted chip placement: Mirhoseini et al., Nature 2021 (method debated) · drawing illustrative'
     : s < CUE.light - 0.1 ? 'High-bandwidth memory: 12 memory chips on a logic chip, joined by through-silicon vias; JEDEC HBM3 stack ≤ 720 µm · cooling between layers: prototypes · drawn, not a micrograph'
     : s < CUE.by - 0.15 ? 'Co-packaged optics: laser light in glass fibre between chips (e.g. Nvidia, Broadcom 2025) · light drawn visible; real links use infrared · drawing illustrative'
-    : 'Photonic processor running AI models: Ahmed et al. (Lightmatter), Nature 2025 · a mesh of interferometers; brightness from a real 2x2 interference calculation · illustrative';
+    : 'Photonic processor running AI models: Ahmed et al. (Lightmatter), Nature 2025 · layout after published silicon-photonics meshes (Clements et al. 2016) · brightness from the real 2x2 interference maths · not to scale';
   return <AbsoluteFill style={{background: '#000'}}>
     {pA > 0 && <AbsoluteFill style={{opacity: pA}}><Floorplan s={s} /></AbsoluteFill>}
     {pB > 0 && <AbsoluteFill style={{opacity: pB, transform: `scale(${push})`, transformOrigin: '45% 70%'}}><Stack s={s} /></AbsoluteFill>}

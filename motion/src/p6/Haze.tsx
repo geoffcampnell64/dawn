@@ -1,0 +1,87 @@
+// P6-015 (L129 "...in 1991 and cooled the planet by about half a degree"), v06 for Review 5 N68: WHY Pinatubo cooled the planet.
+// The whole world (equirectangular, real geography, heat-field style: the cool indigo body on a slate sea). Pinatubo marked; the
+// stratospheric haze (NASA SAGE II 1020 nm aerosol optical depth, public/p6/sage_aod.json) grows from the June-July 1991 tropical
+// belt to the August-September spread, a pale veil over the planet. Right: a cross-section (code): sunlight in, part of it sent
+// back from the droplet layer 20-25 km up; the ash falls out below. "About half a degree" lands as the payoff.
+import React, {useLayoutEffect, useMemo, useRef} from 'react';
+import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
+import {geoEquirectangular, geoPath} from 'd3-geo';
+import {feature} from 'topojson-client';
+import countries110 from 'world-atlas/countries-110m.json';
+import {Caption, F_MACHINE, H, HEAT, Head, Lab, MIST, STEEL, W, WHITE, cue, fade, hash, lerp, smooth, u01, useT} from './kit';
+
+const MW = 1500, MH = 750, ML = 60, MT = 230;                                     // the map: 2:1, whole world
+const proj = geoEquirectangular().scale(MW / (2 * Math.PI)).translate([ML + MW / 2, MT + MH / 2]);
+const gp = geoPath(proj);
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const LAND = gp(feature(countries110 as any, (countries110 as any).objects.countries) as never) ?? '';
+const PX = (lon: number) => ML + ((lon + 180) / 360) * MW, PY = (lat: number) => MT + ((90 - lat) / 180) * MH;
+type Sage = {panels: {name: string; v: (number | null)[][]}[]};
+
+export const Haze: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at);
+  const C = useMemo(() => ({nine: cue('L129', 'ninety-one'), cooled: cue('L129', 'cooled'), half: cue('L129', 'half'), deg: cue('L129', 'degree.', 1, true)}), []);
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [data, setData] = React.useState<Sage | null>(null);
+  const [h] = React.useState(() => delayRender('sage'));
+  React.useEffect(() => { fetch(staticFile('p6/sage_aod.json')).then((r) => r.json()).then((j) => { setData(j); continueRender(h); }); }, [h]);
+  const k = smooth(u01(s, at + 0.3, C.cooled + 0.4));                              // Jun-Jul -> Aug-Sep 1991
+  useLayoutEffect(() => {
+    const d = data, cv = ref.current; if (!d || !cv) return;
+    const ctx = cv.getContext('2d')!; ctx.clearRect(0, 0, W, H);
+    const A = d.panels[1].v, B = d.panels[2].v, R = A.length, Cn = A[0].length;
+    const off = document.createElement('canvas'); off.width = Cn; off.height = R;
+    const o = off.getContext('2d')!, img = o.createImageData(Cn, R);
+    for (let r = 0; r < R; r++) for (let c = 0; c < Cn; c++) {
+      const a = A[r][c], b = B[r][c]; const v = a === null || b === null ? (a ?? b ?? -3) : lerp(a, b, k);
+      const t = Math.max(0, Math.min(1, (v + 2.75) / 1.65));                      // log10 AOD -2.75 .. -1.1 -> 0..1
+      const i = (r * Cn + c) * 4; img.data[i] = 248; img.data[i + 1] = 236; img.data[i + 2] = 222; img.data[i + 3] = Math.round(255 * 0.82 * Math.pow(t, 1.25));
+    }
+    o.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.filter = 'blur(6px)'; ctx.drawImage(off, ML, MT, MW, MH); ctx.filter = 'none';
+  }, [data, k]);
+  const grow = fade(s, at, at + 0.6);
+  const sun = fade(s, C.nine - 0.2, C.nine + 0.5);
+  const cool = fade(s, C.half - 0.3, C.deg);
+  // the cross-section, right of the map
+  const XL = 1590, XR = 1880, YT = 300, YG = 900, ZB = YG - 0.62 * (YG - YT), ZT = YG - 0.78 * (YG - YT);   // 0..40 km, layer 20-25 km
+  const drops = useMemo(() => Array.from({length: 70}, (_, i) => ({x: XL + 8 + hash(i, 1) * (XR - XL - 16), y: ZT + hash(i, 2) * (ZB - ZT), r: 1.4 + hash(i, 3) * 1.6})), []);
+  const ash = useMemo(() => Array.from({length: 26}, (_, i) => ({x: XL + 20 + hash(i, 7) * (XR - XL - 40), y0: hash(i, 8), v: 0.5 + hash(i, 9)})), []);
+  const tt = s - at;
+  return <AbsoluteFill style={{background: '#121826'}}>
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      <rect x={ML} y={MT} width={MW} height={MH} fill="#1B2335" />
+      <path d={LAND} fill="#3B4263" stroke="#7E88AE" strokeOpacity={0.45} strokeWidth={0.8} />
+      {[-60, -30, 0, 30, 60].map((l) => <line key={l} x1={ML} x2={ML + MW} y1={PY(l)} y2={PY(l)} stroke="#9AA3C6" strokeOpacity={l === 0 ? 0.25 : 0.1} />)}
+    </svg>
+    <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, opacity: grow}} />
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      {/* Pinatubo */}
+      <circle cx={PX(120.35)} cy={PY(15.13)} r={7} fill={HEAT.hot} stroke="#000" strokeWidth={1.5} />
+      <circle cx={PX(120.35)} cy={PY(15.13)} r={7 + 26 * ((tt * 0.8) % 1)} fill="none" stroke={HEAT.hot} strokeOpacity={0.7 * (1 - ((tt * 0.8) % 1))} strokeWidth={2} />
+      {/* cross-section: 0-40 km */}
+      <g opacity={fade(s, at + 0.4, at + 1.0)}>
+        <rect x={XL} y={YT} width={XR - XL} height={YG - YT} fill="#0E1420" stroke="#7E88AE" strokeOpacity={0.4} />
+        <line x1={XL} x2={XR} y1={YG} y2={YG} stroke="#9AA3C6" strokeWidth={2} />
+        {drops.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#F8ECDE" opacity={0.85} />)}
+        {ash.map((p, i) => { const y = ZB + 20 + (((p.y0 + tt * 0.35 * p.v) % 1) * (YG - ZB - 30)); return <rect key={i} x={p.x - 1.5} y={y} width={3} height={3} fill={STEEL} opacity={0.55} />; })}
+        {/* sunlight: three rays in; the middle one is sent back from the layer */}
+        <g opacity={sun} stroke="#F5D3A0" strokeWidth={3} fill="none">
+          <path d={`M${XL + 30},${YT + 10} L${XL + 110},${YG - 4}`} /><path d={`M${XL + 150},${YT + 10} L${XL + 230},${YG - 4}`} />
+          <path d={`M${XL + 90},${YT + 10} L${XL + 140},${ZT + 6} L${XL + 200},${YT + 10}`} stroke={WHITE} />
+        </g>
+      </g>
+    </svg>
+    <Head t="Pinatubo's haze circles the globe" sub="sulfur dioxide became droplets of sulfuric acid, high in the stratosphere" o={fade(s, at, at + 0.4)} />
+    <Lab x={PX(120.35) + 16} y={PY(15.13) + 10} t="Pinatubo" size={24} shadow o={fade(s, at, at + 0.4)} />
+    <Lab x={ML + MW - 10} y={MT + 14} t={k < 0.5 ? 'June-July 1991' : 'August-September 1991'} size={26} right shadow o={grow} />
+    <Lab x={ML + MW - 10} y={MT + 50} t="haze measured by satellite" size={18} mono c="#E6DDD0" right shadow o={grow} />
+    <Lab x={XL} y={YT - 64} t="20-25 km up" size={22} o={fade(s, at + 0.4, at + 1.0)} />
+    <Lab x={XL} y={YT - 34} t="the droplets reflect sunlight" size={18} mono c="#E6DDD0" o={sun} />
+    <Lab x={XL} y={YG + 14} t="the ash fell out within days" size={18} mono c={STEEL} o={fade(s, at + 0.8, at + 1.4)} />
+    <Lab x={ML + 40} y={MT + MH - 150} t="about half a degree cooler" size={44} shadow o={cool} />
+    <Lab x={ML + 44} y={MT + MH - 92} t="global average, 1992" size={20} mono c="#E6DDD0" shadow o={cool} />
+    <Caption t="Aerosol: NASA SAGE II, 1020 nm optical depth (NASA Earth Observatory), redrawn · SO₂: Bluth et al. 1992 · cooling: Hansen et al. 1992; USGS Fact Sheet 113-97" o={fade(s, at, at + 0.4)} />
+  </AbsoluteFill>;
+};

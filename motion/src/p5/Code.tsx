@@ -1,16 +1,11 @@
-// P5 code shots: the Part card, the afternoon vs the five years, the factory cell's copy (over the real Michoud footage),
-// the cubes' return, the molten-oxide cell, the mirror, the lunar markers, the mass driver's capsule, debris and the beam.
-import React, {useLayoutEffect, useMemo, useRef} from 'react';
+// P5 code shots: the Part card, the afternoon vs the five years, the molten-oxide cell, the mirror, the lunar markers, the mass driver's capsule, debris and the beam.
+import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import * as THREE from 'three';
 import {Earth} from '../earth/Earth';
 import {HeatFrames} from '../type/HeatFrames';
 import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
-import {INKS, buildMind, drawMind} from '../abstract/Neural';
-import {COL, HUMANS_END, IVORY_X, buildWorld, hull, project, setGlass, setHumans, World} from '../sectionA/cubeWorld';
-import {RigHost, Sky} from '../sectionA/cubeKit';
-import labour from '../data/labour.json';
-import {Caption, Clip, EMB, LINES, F_MACHINE, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+import {INKS} from '../abstract/Neural';
+import {Caption, EMB, LINES, F_MACHINE, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 // ======================= P5-001 · "Part Five. The Hands." The approved heat-vision Earth card =======================
 // Face for Part Five (plan_film_wide, Earth motif): a port coast; the camera sits west of the Strait of Gibraltar looking east
@@ -81,96 +76,6 @@ export const Afternoon: React.FC<{at: number}> = ({at}) => {
       </g>
     </Svg>
     <Caption t="US Council on Environmental Quality, 'Environmental Impact Statement Timelines (2010-2018)', 2020: 4.5 years on average from notice of intent to record of decision; litigation can add years" o={fade(s, tFive + 0.4, tFive + 1)} c={MIST} />
-  </AbsoluteFill>;
-};
-
-// ======================= P5-005 · a factory cell makes a copy of itself (real NASA Michoud time-lapse + one live outline copy) =======================
-const CELL: [number, number][] = [[530, 770], [660, 600], [1060, 580], [1360, 660], [1430, 860], [1280, 1050], [740, 1050], [560, 940]];
-export const CellCopy: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), tCell = cue('L107', 'cell'), tCopy = cue('L107', 'copy'), tBuild = cue('L107', 'builds'), tProd = cue('L107', 'production');
-  const per = (pts: [number, number][]) => pts.reduce((a, p, i) => { const q = pts[(i + 1) % pts.length]; return a + Math.hypot(q[0] - p[0], q[1] - p[1]); }, 0);
-  const d = (pts: [number, number][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join('') + 'Z';
-  const copy = CELL.map(([x, y]) => [x * 0.55 - 271, y * 0.55 + 41] as [number, number]);
-  const L1 = per(CELL), L2 = per(copy), g1 = snap((s - tCell) / 0.9), g2 = snap((s - tCopy) / 1.1), fill = smooth(u01(s, tBuild, tProd + 0.5));
-  const off = 1 - fade(s, tProd + 0.6, tProd + 1.2);
-  const canvas = useCanvas((ctx) => {                                // the copy fills with machines (ink units) as it is built
-    if (fill <= 0) return; const r = rng(55), cx = copy.reduce((a, p) => a + p[0], 0) / copy.length, cy = copy.reduce((a, p) => a + p[1], 0) / copy.length;
-    ctx.save(); ctx.beginPath(); copy.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.clip();
-    for (let i = 0; i < 160; i++) { const a = r() * 6.28, rr = Math.sqrt(r()) * 200, ph = r() * 6.28; if (r() > fill) continue;
-      ctx.globalAlpha = 0.9 * off; ctx.fillStyle = INKS[1 + Math.floor(r() * 6)]; ctx.fillRect(cx + Math.cos(a) * rr + Math.sin(s + ph) * 2, cy + Math.sin(a) * rr * 0.55, 5, 5); }
-    ctx.restore();
-  }, [s, fill, off], false);
-  return <AbsoluteFill>
-    <Clip src="p5/michoud_vac.mp4" push={0.035} origin="60% 60%" />
-    <Floor o={0.9} from={62} />
-    {canvas}
-    <Svg>
-      <g opacity={off}>
-        <path d={d(CELL)} fill="none" stroke={INKS[5]} strokeWidth={2.5} strokeDasharray={`${L1 * g1} ${L1}`} />
-        <path d={d(copy)} fill="none" stroke={INKS[5]} strokeWidth={3} strokeDasharray="12 7" opacity={g2} />
-        <g opacity={fade(s, tCell + 0.4, tCell + 0.8)}><T x={1450} y={720} t="one factory cell" size={34} /></g>
-        <g opacity={fade(s, tCopy + 0.6, tCopy + 1.0)}><T x={40} y={330} t="its copy" size={34} /></g>
-      </g>
-    </Svg>
-    <Caption t="NASA Michoud Assembly Facility, New Orleans: the Vertical Assembly Center, which welds SLS core-stage tanks (time-lapse, Dec 2023; NASA, public domain) · the outline and its copy are illustrative" o={fade(s, at + 0.3, at + 0.9)} />
-  </AbsoluteFill>;
-};
-
-// ======================= P5-010 · the cubes return (same world, same materials): thinking now carried by machines =======================
-// The human block as Part One left it (1.91 ivory thinking, 5.83 ember physical; 1 cube = 1 trillion hours a year). Between the
-// crossovers: glass (machine) takes the thinking column over, an ink mind inside; the physical cubes stay ember. Next to them, the
-// robots' physical work in 2033 at true scale: 0.033 trillion hours (1 Jan 2033), a sliver (../data/labour.json = data/wargame_labour_by_year.csv, v5 run 4316).
-const ROB33 = (labour as {year: number; robot_physical_Thr: number}[]).find((r) => r.year === 2033)!.robot_physical_Thr;
-export const CubesReturn: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), f = useCurrentFrame();
-  const world = useMemo<World>(buildWorld, []);
-  const extra = useMemo(() => {
-    const mk = (op: number) => { const m = new THREE.Mesh(world.unitBox, new THREE.MeshBasicMaterial({color: COL.glass, transparent: true, opacity: op, depthWrite: false})); m.renderOrder = 5; world.scene.add(m);
-      const e = new THREE.LineSegments(new THREE.EdgesGeometry(world.unitBox), new THREE.LineBasicMaterial({color: COL.glassEdge, transparent: true, opacity: 0.9})); e.renderOrder = 6; world.scene.add(e); return {m, e}; };
-    return {sheath: mk(0.16), robot: mk(0.2)};
-  }, [world]);
-  const mind = useMemo(() => buildMind(2033, 500, 1400, 40, true), []);
-  const ink = useRef<HTMLCanvasElement>(null);
-  const tFrom = cue('L109', 'machines'), tFew = cue('L109', 'few');
-  const take = smooth(u01(s, at + 0.6, tFrom + 0.4)), robot = smooth(u01(s, tFrom - 1.4, tFrom - 0.6));
-  const yaw = (25 + 14 * (s - at) / 7) * Math.PI / 180, pitch = 12 * Math.PI / 180, d = 7.4 - 0.25 * (s - at) / 7;
-  const target = new THREE.Vector3(-0.3, 1.0, 0.3);
-  {
-    const cam = world.camera; cam.position.set(target.x + d * Math.sin(yaw) * Math.cos(pitch), target.y + d * Math.sin(pitch), target.z + d * Math.cos(yaw) * Math.cos(pitch));
-    cam.lookAt(target); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-  }
-  useLayoutEffect(() => {
-    setHumans(world, HUMANS_END); setGlass(world, 0);
-    const cam = world.camera;
-    world.key.position.set(target.x - 6, target.y + 9, target.z + 7); world.key.target.position.copy(target); world.key.target.updateMatrixWorld();
-    world.fill.position.set(target.x + 9, target.y + 3, target.z - 2); world.fill.target.position.copy(target); world.fill.target.updateMatrixWorld();
-    const h = 1.96 * take, {sheath, robot: rb} = extra;
-    for (const o of [sheath.m, sheath.e]) { o.visible = take > 0.01; o.position.set(IVORY_X, 0, 0.525); o.scale.set(1.08, Math.max(0.01, h), 1.08); }
-    const e = Math.cbrt(ROB33) * robot;
-    for (const o of [rb.m, rb.e]) { o.visible = robot > 0.01; o.position.set(1.75, 0, 0.6); o.scale.set(Math.max(0.01, e), Math.max(0.01, e), Math.max(0.01, e)); }
-    world.renderer.render(world.scene, cam);
-    const ctx = ink.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
-    if (take > 0.05) {
-      const pts: [number, number][] = []; for (const x of [-0.54, 0.54]) for (const y of [0, h]) for (const z of [-0.54, 0.54]) pts.push(project(cam, new THREE.Vector3(IVORY_X + x, y, 0.525 + z)));
-      const hl = hull(pts), c = project(cam, new THREE.Vector3(IVORY_X, h / 2, 0.525));
-      ctx.save(); ctx.beginPath(); hl.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.clip();
-      ctx.globalAlpha = take; drawMind(ctx, mind, s - at, c[0], c[1], 230); ctx.restore();
-    }
-  }, [f, take, robot]); // eslint-disable-line
-  const cam = world.camera, P = (x: number, y: number, z: number) => project(cam, new THREE.Vector3(x, y, z));
-  const [tx, ty] = P(IVORY_X, 2.25, 0.525), [ex, ey] = P(0.3, 2.35, 0), [rx, ry] = P(1.75, 0.5, 0.6);
-  return <AbsoluteFill style={{background: COL.ink}}>
-    <Sky />
-    <RigHost world={world} />
-    <canvas ref={ink} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-    <Svg>
-      <g opacity={fade(s, at + 0.4, at + 1.0)}><T x={tx} y={ty - 20} t="thinking work" size={30} anchor="middle" /><T x={tx} y={ty + 10} t={take > 0.6 ? 'machines take on much of it' : 'people · 1.9'} size={20} c={MIST} anchor="middle" mono /></g>
-      <g opacity={fade(s, at + 0.8, at + 1.4)}><T x={ex + 40} y={ey - 20} t="physical work" size={30} anchor="middle" /><T x={ex + 40} y={ey + 10} t="still people · 5.8" size={20} c={MIST} anchor="middle" mono /></g>
-      <g opacity={robot * fade(s, tFrom - 0.6, tFrom - 0.1)}><line x1={rx} x2={rx + 70} y1={ry - 10} y2={ry - 90} stroke={COL.glassEdge} strokeWidth={1} />
-        <T x={rx + 76} y={ry - 98} t={`robots · ${ROB33.toFixed(2)}`} size={22} c={COL.glassEdge} mono /><T x={rx + 76} y={ry - 70} t="(2033)" size={20} c={MIST} mono /></g>
-    </Svg>
-    <div style={{position: 'absolute', left: 120, top: 70, fontFamily: F_MACHINE, fontSize: 22, color: 'rgba(175,183,194,0.8)'}}>1 cube = 1 trillion hours of work a year</div>
-    <Caption t={`Simulation (Pact) · typical run that went well · people's hours: ILO 2026 · robots' physical work at the start of 2033: ${ROB33.toFixed(3)} trillion hours · machine thinking in human-equivalent hours`} c={MIST} o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tFew + 1.5, tFew + 2.0))} />
   </AbsoluteFill>;
 };
 
@@ -248,7 +153,6 @@ export const Mirror: React.FC<{at: number; img: string}> = ({at, img}) => {
     <div style={{position: 'absolute', left: 64, bottom: 104, opacity: fade(s, tNerve - 0.1, tNerve + 0.3), fontFamily: 'inherit'}}>
       <Lbl t="a nerve agent" /></div>
     <div style={{position: 'absolute', right: 64, bottom: 104, opacity: fade(s, tFert - 0.4, tFert), textAlign: 'right'}}><Lbl t="a fertiliser" /></div>
-    <Caption t="Modular chemical units (generated image of objects, no people; Seedream 5.5, grounded in real skid-mounted process-unit photos) · the halves are one picture and its mirror" o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
 };
 const Lbl: React.FC<{t: string}> = ({t}) => <div style={{fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>{t}</div>;
@@ -265,7 +169,7 @@ export const SouthPole: React.FC<{at: number}> = ({at}) => {
       <g opacity={fade(s, tNasa + 1.0, tNasa + 1.5)}><T x={1180} y={300} t="NASA: a permanent base, 2036" size={34} /><T x={1180} y={334} t="plan · near the pole" size={20} c={MIST} mono /></g>
       <g opacity={fade(s, tChina + 0.3, tChina + 0.8)}><T x={1180} y={410 + 30} t="China, ILRS first version: 2035" size={34} /><T x={1180} y={474} t="aim · near the pole" size={20} c={MIST} mono /></g>
     </Svg>
-    <Caption t="The Moon's south pole, Lunar Reconnaissance Orbiter mosaic (NASA/GSFC/Arizona State University, PIA13523, public domain) · NASA Moon Base plans; CNSA statement on the ILRS" o={fade(s, at + 0.3, at + 0.9)} />
+    <Caption t="NASA Moon Base plans; CNSA statement on the ILRS" o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
 };
 
@@ -289,7 +193,6 @@ export const MassDriver: React.FC<{at: number; img: string; rail: [number, numbe
     <Floor o={0.8} />
     <Label t="electromagnetic launcher" sub="no rockets: the Moon has no air to slow a payload" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tShield - 0.4, tShield))} />
     <Label t="shielding, structure and fuel" o={fade(s, tShield, tShield + 0.4)} />
-    <Caption t="Illustration: generated image of a lunar mass driver (no people; Seedream 5.5, after NASA Ames concept art of lunar mass drivers, 1970s) · capsule motion in code" o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
 };
 
@@ -315,7 +218,7 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
       <g opacity={fade(s, tDem + 0.3, tDem + 0.8)}><T x={sat[0] + 34} y={sat[1] + 8} t="demonstration satellite · 2040" size={28} /></g>
       <g opacity={fade(s, tGround, tGround + 0.4)}><circle cx={gnd[0]} cy={gnd[1]} r={8} fill="none" stroke="#FFE9C2" strokeWidth={2} /><T x={gnd[0] + 18} y={gnd[1] + 44} t="receiver on the ground" size={26} /></g>
     </Svg>
-    <Caption t="Earth: the film's globe (NASA Blue Marble / Black Marble textures) · debris and beam drawn in code · Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} o={fade(s, at + 0.3, at + 0.9)} />
+    <Caption t="Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
 };
 
@@ -327,7 +230,6 @@ export const Tug: React.FC<{at: number; img: string}> = ({at, img}) => {
     <Floor o={0.8} />
     <Label t="a tug refuels at a depot" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tHaul - 0.3, tHaul))} />
     <Label t="cargo, orbit to orbit" o={fade(s, tHaul, tHaul + 0.4)} />
-    <Caption t="Illustration: generated image of an orbital tug at a propellant depot (no people; Seedream 5.5, grounded in NASA and ULA depot concept art)" o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
 };
 void Label; void EMB; void HEAT; void MIST;

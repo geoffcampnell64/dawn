@@ -80,6 +80,6 @@ export const Debris: React.FC<{at: number}> = ({at}) => {
     <Lab x={PW + 8 + 56} y={60} t="ground-based lasers nudge small ones down" size={32} o={fade(s, tL + 0.1, tL + 0.5)} />
     <Lab x={PW + 8 + 56} y={104} t="to burn up in the atmosphere · NASA studied it in 2024" size={20} mono o={fade(s, tL + 0.3, tL + 0.7)} c="#D8D2CA" />
     <Label t="decades of debris from earlier launches" o={fade(s, tD - 0.2, tD + 0.2)} />
-    <Caption t="Left: drawn, illustrative, after Astroscale's ADRAS-J2 plan to capture a spent H-IIA upper stage · Right: NASA Goddard's Laser Ranging Facility, Maryland (NASA, public domain) · ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024)" o={fade(s, at + 0.3, at + 0.9)} />
+    <Caption t="Ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024)" o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
 };

@@ -1,10 +1,11 @@
 // The P5 cut: one row per shot, a/b = start/end in Part Five seconds (= span seconds; frame 0 = Part time 0), cut on the
 // recorded words (vo/P5/words.json). Hard cuts; nothing returns to an earlier picture.
 import React from 'react';
-import {Afternoon, CARD_END, CellCopy, CubesReturn, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard, SouthPole, Tug} from './Code';
-import {Animals, Desal, Dividend, Doubling, Industry, Robots, Steel, Tonnes, Wells} from './Charts';
-import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Port, Rail, Rassor, Scrap, Shipyard, Site,
-  SteelMill, Tanks, Technicians, Water, Workers} from './Footage';
+import {Afternoon, CARD_END, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard, SouthPole, Tug} from './Code';
+import {Animals, Desal, Industry, Steel, Tonnes, Wells} from './Charts';
+import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone} from './Review5';
+import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
+  SteelMill, Tanks, Technicians, Water} from './Footage';
 import {P5_END} from './kit';
 import {Debris} from './Debris';
 
@@ -17,19 +18,21 @@ const RAIL: [number, number, number, number] = [619, 673, 1650, 401];   // the m
 
 export const SHOTS: Shot[] = [
   {id: 'P5-001 part card', a: 0, b: CARD_END, C: () => <PartCard />},     // exit: cool-down + micro-descent (cardout/CardExit), on top of P5-002
-  {id: 'P5-002 workers', a: NEXT_IN, b: 14.40, C: Workers},
+  // Review 5 (11 Dec, N55-N63, G1-G5): new shots in ./Review5.tsx; nothing below changes a cut time except the P5-005 split at "It".
+  {id: 'P5-002 tower going up (N55)', a: NEXT_IN, b: 14.40, C: HighRise},
   {id: 'P5-003 afternoon / five years', a: 14.40, b: 24.80, C: Afternoon},
-  {id: 'P5-004 port (rhyme A)', a: 24.80, b: 36.00, C: Port},
-  {id: 'P5-005 factory cell copies', a: 36.00, b: 47.14, C: CellCopy},
+  {id: 'P5-004 Jebel Ali zone from the ISS (N56, rhyme A)', a: 24.80, b: 36.00, C: Zone},
+  {id: 'P5-005a factory hall going up (N57)', a: 36.00, b: 43.10, C: Hall},
+  {id: 'P5-005b machines installed (N57)', a: 43.10, b: 47.14, C: Install},
   {id: 'P5-006 technicians', a: 47.14, b: 49.81, C: Technicians},
-  {id: 'P5-007 doubling (illustrative)', a: 49.81, b: 59.88, C: Doubling},
-  {id: 'P5-008 robots added', a: 59.88, b: 67.90, C: Robots},
+  {id: 'P5-007 capacity: halls on the plot of people\'s work (N58)', a: 49.81, b: 59.88, C: Capacity},
+  {id: 'P5-008 production lines multiply (N59)', a: 59.88, b: 67.90, C: Lines},
   {id: 'P5-009 housing estate', a: 67.90, b: 77.94, C: Site},
-  {id: 'P5-010 cubes return', a: 77.94, b: 84.64, C: CubesReturn},
+  {id: 'P5-010 commuters + Gap Ruler (N61)', a: 77.94, b: 84.64, C: Commuters},
   {id: 'P5-011 office', a: 84.64, b: 91.04, C: Office},
   ...(HAVE_JOBFAIR ? [{id: 'P5-012a job fair', a: 91.04, b: 94.25, C: JobFair}, {id: 'P5-012b courier', a: 94.25, b: 96.55, C: Courier}]
     : [{id: 'P5-012 courier', a: 91.04, b: 96.55, C: Courier}]),
-  {id: 'P5-013 thinking work + dividend', a: 96.55, b: 104.95, C: Dividend},
+  {id: 'P5-013 a carer: dividend + job guarantee (N63)', a: 96.55, b: 104.95, C: Care},
   {id: 'P5-014a steelworks', a: 104.95, b: 110.64, C: SteelMill},
   {id: 'P5-014 steel CO2', a: 110.64, b: 115.75, C: Steel},
   {id: 'P5-015 molten iron', a: 115.75, b: 119.64, C: Furnace},
@@ -43,7 +46,7 @@ export const SHOTS: Shot[] = [
   {id: 'P5-021b Almeria Landsat (hero)', a: 191.14, b: 199.74, C: Almeria},
   {id: 'P5-022a rail', a: 199.74, b: 203.64, C: Rail},
   {id: 'P5-022b shipyard', a: 203.64, b: 208.44, C: Shipyard},
-  {id: 'P5-023a recycling', a: 208.44, b: 213.84, C: Scrap},
+  {id: 'P5-023a recycling', a: 208.44, b: 213.84, C: EWaste},
   {id: 'P5-023b one in four tonnes', a: 213.84, b: 219.15, C: Tonnes},
   {id: 'P5-024a lab', a: 219.15, b: 226.95, C: Lab},
   {id: 'P5-024b tanks', a: 226.95, b: 235.75, C: Tanks},

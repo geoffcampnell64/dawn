@@ -10,14 +10,14 @@
 //    (dashed ink), with pulses always running.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {geoMercator, geoPath} from 'd3-geo';
+import {geoConicConformal, geoInterpolate, geoMercator, geoPath} from 'd3-geo';
 import {feature, mesh} from 'topojson-client';
 import countries50 from 'world-atlas/countries-50m.json';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {INKS} from '../abstract/Neural';
-import dots from './europe_dots.json';
+import dots from './europe_dots_v2.json';
 import terr from './terrain.json';
-import {EMB, FPS, H, STEEL, STEEL_D, W, fade, hash, lerp, smooth, snap, useT} from './kit';
+import {DAY, DayTitle, EMB, H, STEEL, W, cue, fade, hash, lerp, smooth, snap, useT} from './kit';
 
 const COOL = '#3FA7C9';
 const Src: React.FC<{t: string}> = ({t}) => <Tag x={110} y={H - 40} t={t} size={18} c={K.mist} mono />;
@@ -30,24 +30,27 @@ const vn = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y
   const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v); return a + (b - a) * su + (c - a) * sv + (a - b - c + d) * su * sv; };
 const fbm = (x: number, y: number) => 0.55 * vn(x, y) + 0.28 * vn(x * 2.1 + 5, y * 2.1) + 0.17 * vn(x * 4.3, y * 4.3 + 9);
 
-const euroProj = (lat0: number, lat1: number, box: [[number, number], [number, number]]) => geoMercator().fitExtent(box,
-  {type: 'MultiPoint', coordinates: [[-11, lat0], [33, lat1], [-11, lat1], [33, lat0]]} as never);
-
+// all of Europe (Review 5 N46): a conformal conic like the usual maps of Europe, Iceland to the Urals' foot, Crete to the North Cape
+const allEurope = (box: [[number, number], [number, number]]) => geoConicConformal().rotate([-12, 0]).parallels([38, 64]).fitExtent(box,
+  {type: 'MultiPoint', coordinates: [[-24, 35], [42, 35], [-24, 70.5], [42, 70.5], [10, 71.2], [10, 34], [44, 55]]} as never);
 // ---------------- 011 forecast and balance ----------------
 type Dot = {x: number; y: number; lon: number; light: number; sup: boolean};
 export const Forecast: React.FC = () => {
   const s = useT(), f = useCurrentFrame(), ref = useRef<HTMLCanvasElement>(null);
-  const proj = useMemo(() => euroProj(35, 61.5, [[110, 170], [1810, 1010]]), []);
+  const proj = useMemo(() => allEurope([[70, 150], [1330, 1060]]), []);
   const D = useMemo(() => (dots as [number, number, number][]).map(([lon, lat, l], i): Dot => {
     const [x, y] = proj([lon, lat])!; return {x, y, lon, light: l, sup: l < 0.06 && hash(i, 3) < 0.10 + 0.22 * Math.max(0, (50 - lat) / 15)};
   }), [proj]);
   const path = useMemo(() => geoPath(proj)(borders) ?? '', [proj]);
+  const landPath = useMemo(() => new Path2D(geoPath(proj)(land) ?? ''), [proj]);
   const hour = lerp(6, 20, smooth((s - 108.87) / 8.2));                    // the day passes hour by hour
   const wind = s * 0.22;
   const cloud = (x: number, y: number, dt = 0) => fbm(x / 260 - wind - dt * 0.6, y / 260 + 3.1);
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!;
-    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    // the real map: sea, land (Natural Earth via world-atlas), then the dots on it
+    ctx.fillStyle = '#123150'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#2C3946'; ctx.fill(landPath); ctx.strokeStyle = '#8FA2B6'; ctx.lineWidth = 1; ctx.stroke(landPath);
     // weather: cloud cover as soft grey cells (illustrative)
     const CS = 20, cw = Math.ceil(W / CS), ch = Math.ceil(H / CS);
     const off = document.createElement('canvas'); off.width = cw; off.height = ch;
@@ -58,14 +61,14 @@ export const Forecast: React.FC = () => {
     // the AI's forecast of where the cloud will be: a dashed ink contour (marching edges on the coarse grid)
     const fo = fade(s, 110.07, 110.75);
     if (fo > 0) {
-      ctx.strokeStyle = INKS[1]; ctx.globalAlpha = 0.85 * fo; ctx.lineWidth = 1.6; ctx.setLineDash([5, 5]); ctx.beginPath();
+      ctx.strokeStyle = INKS[1]; ctx.globalAlpha = 0.85 * fo; ctx.lineWidth = 1.8; ctx.beginPath();
       const G = 24, th = 0.6;
       for (let gy = 150; gy < 1030; gy += G) for (let gx = 90; gx < 1830; gx += G) {
         const a = cloud(gx, gy, 1) > th, b = cloud(gx + G, gy, 1) > th, c = cloud(gx, gy + G, 1) > th;
         if (a !== b) { ctx.moveTo(gx + G, gy); ctx.lineTo(gx + G, gy + G); }
         if (a !== c) { ctx.moveTo(gx, gy + G); ctx.lineTo(gx + G, gy + G); }
       }
-      ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.stroke(); ctx.globalAlpha = 1;
     }
     // dots: loads (ember, sized by night lights, flickering each second) and solar supply (cool, lit by the sun, dimmed by cloud)
     const sec = Math.floor(s);
@@ -80,7 +83,7 @@ export const Forecast: React.FC = () => {
         const v = Math.min(1, d.light / 0.25) * (0.8 + 0.2 * hash(i, sec));
         ctx.fillStyle = v > 0.55 ? EMB.hot : v > 0.25 ? EMB.ember : EMB.red; ctx.globalAlpha = 0.35 + 0.65 * v;
         const r = 1.2 + 3.2 * v; ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, 7); ctx.fill();
-      } else { ctx.fillStyle = '#3a3e46'; ctx.globalAlpha = 0.6; ctx.fillRect(d.x - 0.9, d.y - 0.9, 1.8, 1.8); }
+      } else { ctx.fillStyle = '#6E7D8C'; ctx.globalAlpha = 0.5; ctx.fillRect(d.x - 0.9, d.y - 0.9, 1.8, 1.8); }
     }
     ctx.globalAlpha = 1;
     // the grid in steel: links form and break per epoch; a relay path snaps along supply -> loads
@@ -102,13 +105,13 @@ export const Forecast: React.FC = () => {
   const sec = Math.floor(s), dem = 0.62 + 0.18 * Math.sin((hour - 8) / 3) + 0.04 * (hash(sec, 1) - 0.5);
   const bal = fade(s, 112.59, 113.09);
   const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
-  return <AbsoluteFill style={{background: '#000'}}>
+  return <AbsoluteFill style={{background: '#123150'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
-      <path d={path} fill="none" stroke={STEEL_D} strokeWidth={0.8} opacity={0.35} />
+      <path d={path} fill="none" stroke="#A9B7C6" strokeWidth={0.9} opacity={0.6} />
       <Tag x={W - 110} y={200} t={`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`} size={56} anchor="end" mono />
       <Tag x={W - 110} y={236} t="one day, hour by hour" size={20} anchor="end" c={K.mist} mono />
-      <g opacity={fade(s, 110.07, 110.75)}><line x1={W - 520} x2={W - 470} y1={300} y2={300} stroke={INKS[1]} strokeWidth={2} strokeDasharray="5 5" />
+      <g opacity={fade(s, 110.07, 110.75)}><line x1={W - 520} x2={W - 470} y1={300} y2={300} stroke={INKS[1]} strokeWidth={2} />
         <Tag x={W - 455} y={307} t="AI forecast: cloud, an hour ahead" size={20} mono /></g>
       <g opacity={fade(s, 109.17, 109.67)}><rect x={W - 515} y={330} width={12} height={12} fill={COOL} /><Tag x={W - 455} y={343} t="solar supply" size={20} mono />
         <circle cx={W - 509} cy={372} r={6} fill={EMB.hot} /><Tag x={W - 455} y={379} t="demand (night lights)" size={20} mono /></g>
@@ -119,7 +122,7 @@ export const Forecast: React.FC = () => {
       </g>
     </Svg>
     <Title t="Balancing the grid" sub="Europe, one day · illustrative" />
-    <Svg><Src t="Demand: NASA Black Marble night lights (real) · solar sites and weather are illustrative, not real data · each dot ≈ 40 km" /></Svg>
+    <Svg><Src t="Map: Natural Earth · demand: NASA night lights (real) · solar sites and weather are illustrative, not real data · each dot ≈ 35 km" /></Svg>
   </AbsoluteFill>;
 };
 const WHITEISH = '#F4F4F0';
@@ -162,7 +165,7 @@ export const Route: React.FC = () => {
     <Img src={staticFile('p4/sunzia_terrain.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H, filter: 'brightness(1.5)', opacity: fade(s, 152.13, 152.78)}} />
     <Svg>
       {/* the real line's corridor (approximate) */}
-      <path d={dstr(old)} fill="none" stroke={STEEL} strokeWidth={3} strokeDasharray="10 7" opacity={1 - 0.6 * dim} />
+      <path d={dstr(old)} fill="none" stroke={STEEL} strokeWidth={3} opacity={1 - 0.6 * dim} />
       <circle cx={SZ[0][0]} cy={SZ[0][1]} r={7} fill={STEEL} /><circle cx={SZ[SZ.length - 1][0]} cy={SZ[SZ.length - 1][1]} r={7} fill={STEEL} />
       <Tag x={SZ[0][0] + 16} y={SZ[0][1] - 14} t="central New Mexico" size={22} mono />
       <Tag x={SZ[SZ.length - 1][0] - 16} y={SZ[SZ.length - 1][1] - 18} t="Pinal County, Arizona" size={22} anchor="end" mono />
@@ -182,7 +185,7 @@ export const Route: React.FC = () => {
       <g opacity={rev}>
         <Tag x={160} y={sy + 600} t="an environmental impact statement" size={24} />
         <rect x={160} y={sy + 620} width={4.5 * 150} height={26} fill={STEEL} opacity={0.85} /><Tag x={160 + 4.5 * 150 + 12} y={sy + 641} t="4.5 years" size={22} mono />
-        <rect x={160} y={sy + 658} width={Math.max(2, 3 * 150 * 7 / 365 * days)} height={26} fill="none" stroke={INKS[5]} strokeWidth={2} strokeDasharray="5 4" />
+        <rect x={160} y={sy + 658} width={Math.max(2, 3 * 150 * 7 / 365 * days)} height={26} fill={INKS[5]} />
         <Tag x={160 + 20} y={sy + 679} t={days > 0.5 ? 'days · forecast' : ''} size={22} mono c={INKS[5]} />
       </g>
     </Svg>
@@ -191,41 +194,56 @@ export const Route: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// ---------------- 020 supergrids ----------------
-type Link = [string, [number, number], [number, number], boolean];      // name, [lon, lat] a, b, real?
-const LINKS: Link[] = [
-  ['North Sea Link', [6.65, 59.53], [-1.51, 55.13], true], ['NordLink', [6.72, 58.67], [9.37, 53.92], true], ['Viking Link', [-0.17, 52.93], [9.15, 55.5], true],
-  ['NorNed', [6.83, 58.27], [6.87, 53.43], true], ['BritNed', [0.71, 51.44], [4.03, 51.95], true], ['IFA', [0.98, 51.1], [1.85, 50.9], true],
-  ['SwePol', [14.85, 56.15], [17.03, 54.47], true], ['Estlink', [24.65, 60.2], [24.6, 59.4], true], ['SAPEI', [8.3, 40.85], [12.9, 41.45], true],
-  ['GRITA', [18.17, 40.17], [21.0, 39.2], true], ['Biscay Gulf', [-2.88, 43.36], [-0.4, 45.07], false],
-  ['', [-10.06, 28.98], [-4.13, 51.0], false], ['', [-5.6, 36.0], [2.35, 48.8], false], ['', [2.35, 48.8], [13.4, 52.5], false], ['', [13.4, 52.5], [24.0, 54.7], false],
-  ['', [10.1, 36.8], [12.5, 41.9], false], ['', [12.5, 41.9], [11.6, 48.1], false], ['', [11.6, 48.1], [13.4, 52.5], false], ['', [27.0, 31.0], [23.7, 38.0], false],
-  ['', [-3.7, 40.4], [-5.6, 36.0], false], ['', [4.9, 52.4], [11.6, 48.1], false], ['', [-1.5, 53.0], [4.9, 52.4], false],
+// ---------------- 020 supergrids (Review 5 N52/G7): on a real daylight map of Europe and Asia (Natural Earth). Solid slate: real
+// high-voltage DC links in service (endpoints approximate, drawn as great circles); dashed cool: the simulation's continental links
+// (illustrative routes, not plans). Pulses always run. ----------------
+type Link = [string, [number, number], [number, number]];
+const REAL: Link[] = [
+  ['North Sea Link', [6.65, 59.53], [-1.51, 55.13]], ['NordLink', [6.72, 58.67], [9.37, 53.92]], ['Viking Link', [-0.17, 52.93], [9.15, 55.5]],
+  ['NorNed', [6.83, 58.27], [6.87, 53.43]], ['BritNed', [0.71, 51.44], [4.03, 51.95]], ['', [0.98, 51.1], [1.85, 50.9]], ['', [14.85, 56.15], [17.03, 54.47]],
+  ['', [24.65, 60.2], [24.6, 59.4]], ['SAPEI', [8.3, 40.85], [12.9, 41.45]], ['', [18.17, 40.17], [21.0, 39.2]],
+  ['Changji–Guquan, 1,100 kV, 3,300 km', [87.3, 44.0], [118.75, 30.95]], ['', [104.4, 28.6], [121.45, 30.9]], ['', [101.8, 27.9], [120.6, 31.3]],
+  ['', [93.5, 42.8], [113.6, 34.7]], ['', [98.5, 39.7], [112.9, 27.8]], ['', [116.1, 43.9], [119.9, 32.5]], ['', [100.6, 36.3], [114.0, 33.0]],
+  ['', [102.9, 27.2], [120.7, 31.6]], ['', [109.6, 37.8], [118.0, 30.5]],
+  ['Raigarh–Pugalur, India', [83.4, 21.9], [77.7, 11.0]], ['', [82.7, 22.0], [76.8, 29.97]], ['', [93.0, 26.7], [78.0, 27.2]],
 ];
+const SIMS: [[number, number], [number, number]][] = [
+  [[-5.6, 35.8], [-3.5, 50.6]], [[10.1, 36.8], [12.5, 41.9]], [[31.2, 30.0], [23.7, 38.0]], [[13.4, 52.5], [37.6, 55.7]], [[37.6, 55.7], [71.4, 51.2]],
+  [[71.4, 51.2], [87.3, 44.0]], [[116.4, 39.9], [126.98, 37.57]], [[121.5, 31.2], [130.4, 33.6]], [[113.3, 23.1], [100.5, 13.75]], [[100.5, 13.75], [103.8, 1.35]],
+  [[77.2, 28.6], [56.3, 25.1]], [[56.3, 25.1], [46.7, 24.7]], [[46.7, 24.7], [31.2, 30.0]], [[77.2, 28.6], [90.4, 23.8]], [[2.35, 48.8], [13.4, 52.5]],
+  [[-3.7, 40.4], [2.35, 48.8]], [[13.4, 52.5], [18.0, 59.3]], [[28.97, 41.0], [44.8, 41.7]], [[44.8, 41.7], [69.2, 41.3]], [[69.2, 41.3], [87.3, 44.0]],
+];
+export const SG_CUE = {start: 178.78, over: cue('L97', 'over'), join: cue('L97', 'join'), supergrids: cue('L97', 'supergrids.')};
 export const Supergrid: React.FC = () => {
-  const s = useT();
-  const proj = useMemo(() => euroProj(28, 63, [[200, 150], [1720, 1030]]), []);
-  const path = useMemo(() => geoPath(proj)(borders) ?? '', [proj]);
-  const landPath = useMemo(() => geoPath(proj)(land) ?? '', [proj]);
-  const simU = smooth((s - 180.28) / 1.6), lab = fade(s, 181.88, 182.38);
-  return <AbsoluteFill style={{background: '#000'}}><Svg>
-    <path d={landPath} fill="#101216" stroke="none" />
-    <path d={path} fill="none" stroke={STEEL_D} strokeWidth={0.8} opacity={0.4} />
-    {LINKS.map(([n, a, b, real], i) => {
-      const [ax, ay] = proj(a)!, [bx, by] = proj(b)!, u = real ? snap((s - 178.78 - i * 0.06) / 0.7) : simU;
-      if (u <= 0) return null;
-      const ex = lerp(ax, bx, u), ey = lerp(ay, by, u), c = real ? STEEL : INKS[1 + (i % 6)];
-      const ph = ((s * 0.7 + i * 0.37) % 1);                            // pulses always run
+  const s = useT(), C = SG_CUE;
+  const proj = useMemo(() => geoMercator().fitExtent([[50, 190], [1870, 1030]], {type: 'MultiPoint', coordinates: [[-14, 66], [128, 66], [-14, 2], [128, 2]]} as never), []);
+  const gp = useMemo(() => geoPath(proj), [proj]);
+  const bord = useMemo(() => gp(borders) ?? '', [gp]), landP = useMemo(() => gp(land) ?? '', [gp]);
+  const line = (a: [number, number], b: [number, number], u: number) => { const ip = geoInterpolate(a, b); return Array.from({length: 33}, (_, i) => ip((i / 32) * u)); };
+  const dstrG = (pts: [number, number][]) => gp({type: 'LineString', coordinates: pts} as never) ?? '';
+  const simU = smooth((s - C.join + 0.1) / 1.8);
+  return <AbsoluteFill style={{background: DAY.sea}}><Svg>
+    <path d={landP} fill={DAY.land} stroke={DAY.border} strokeWidth={0.8} />
+    <path d={bord} fill="none" stroke={DAY.border} strokeWidth={0.7} opacity={0.8} />
+    {REAL.map(([n, a, b], i) => {
+      const u = snap((s - C.start - 0.1 - i * 0.05) / 0.8); if (u <= 0) return null;
+      const pts = line(a, b, u), ph = (s * 0.5 + i * 0.37) % 1, [px, py] = proj(geoInterpolate(a, b)(ph))!;
+      const [mx, my] = proj(geoInterpolate(a, b)(0.5))!;
       return <g key={i}>
-        <line x1={ax} y1={ay} x2={ex} y2={ey} stroke={c} strokeWidth={real ? 3 : 2.2} strokeDasharray={real ? undefined : '10 7'} />
-        {u > 0.98 && <circle cx={lerp(ax, bx, ph)} cy={lerp(ay, by, ph)} r={4.5} fill={c} />}
-        {real && n && u > 0.9 && <Tag x={(ax + bx) / 2 + 10} y={(ay + by) / 2 - 8} t={n} size={16} c={K.mist} mono />}
+        <path d={dstrG(pts)} fill="none" stroke={DAY.ink} strokeWidth={3.2} strokeLinecap="round" />
+        {u > 0.98 && <circle cx={px} cy={py} r={4.5} fill={DAY.paper} stroke={DAY.ink} strokeWidth={1.5} />}
+        {n && u > 0.9 && <Tag x={mx + 12} y={my - 10} t={n} size={18} c={DAY.ink} mono />}
       </g>;
     })}
-    <g opacity={fade(s, 179.08, 179.58)}><line x1={W - 520} x2={W - 470} y1={300} y2={300} stroke={STEEL} strokeWidth={3} /><Tag x={W - 455} y={307} t="high-voltage DC links in service" size={20} mono /></g>
-    <g opacity={fade(s, 180.48, 180.98)}><line x1={W - 520} x2={W - 470} y1={336} y2={336} stroke={INKS[1]} strokeWidth={2.2} strokeDasharray="10 7" /><Tag x={W - 455} y={343} t="a continental supergrid · simulation" size={20} mono /></g>
+    {simU > 0 && SIMS.map(([a, b], i) => { const ph = (s * 0.5 + i * 0.29) % 1, [px, py] = proj(geoInterpolate(a, b)(ph))!;
+      return <g key={i}><path d={dstrG(line(a, b, simU))} fill="none" stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" strokeLinecap="round" />
+        {simU > 0.98 && <circle cx={px} cy={py} r={4.5} fill={DAY.cool} />}</g>; })}
+    <g opacity={fade(s, C.start + 0.3, C.start + 0.8)}><rect x={W - 600} y={190} width={500} height={92} fill={DAY.paper} opacity={0.9} />
+      <line x1={W - 580} x2={W - 530} y1={224} y2={224} stroke={DAY.ink} strokeWidth={3.2} /><Tag x={W - 515} y={231} t="DC links in service today" size={22} c={DAY.ink} mono />
+      <g opacity={fade(s, C.join, C.join + 0.5)}><line x1={W - 580} x2={W - 530} y1={260} y2={260} stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" />
+        <Tag x={W - 515} y={267} t="continental supergrids · simulation" size={22} c={DAY.coolD} mono /></g></g>
+    <Tag x={110} y={H - 40} t="Map: Natural Earth · in service: European interconnectors (ENTSO-E), China's ultra-high-voltage DC lines (State Grid), India's ±800 kV links · endpoints approximate · dashed: illustrative" size={18} c={DAY.mute} mono />
   </Svg>
-    <Title t="Continental supergrids" sub="Europe and North Africa" />
-    <Svg><g opacity={1 + 0 * lab}><Src t="In service: North Sea Link, NordLink, Viking Link, NorNed, BritNed, IFA, SwePol, Estlink, SAPEI, GRITA (operators, ENTSO-E) · dashed: illustrative routes, not plans" /></g></Svg>
+    <DayTitle t="Continental supergrids" sub="Europe and Asia" />
   </AbsoluteFill>;
 };
