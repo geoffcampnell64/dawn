@@ -16,7 +16,9 @@ const T_LUT = lut(THERMAL), S_LUT = lut(SPECTRAL), D_LUT = lut(SPACE);
 // hour of each Part (0 night .. 1 noon): drives the size of the heat body
 const SUN: Record<number, number> = {1: 0.12, 2: 0.04, 3: 0.35, 4: 0.62, 5: 0.85, 6: 1.0, 7: 0.8};
 const TITLE: Record<number, string> = {1: 'The Two Crossovers', 2: 'The Takeoff and the Pact', 3: 'The Mind', 4: 'The Engine', 5: 'The Hands', 6: 'The Home'};
-const SPAN: Record<number, [number, number]> = {1: [2026.9, 2041.2], 2: [2027, 2030], 3: [2026.9, 2040], 4: [2026.9, 2040], 5: [2030, 2040], 6: [2026.9, 2040]};
+// the physical-work crossover: "around 2040" (Geoff, 11 Dec; the simulation crosses at 2039.8). P7's card (p7/Card.tsx) imports it.
+export const PHYS_X = 2039.8;
+const SPAN: Record<number, [number, number]> = {1: [2026.9, 2040.1], 2: [2027, 2030], 3: [2026.9, 2040], 4: [2026.9, 2040], 5: [2030, 2040], 6: [2026.9, 2040]};
 const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 // Part card subtitles (Geoff, 11 Dec batch 3: "tag + a line under each Part title"; docs/premise_audit.md proposal 3): one quiet line under
 // every Part title, led by the SIMULATION tag's dash glyph (lib/SimTag), so each Part opens with a premise reminder and no narration.
@@ -66,14 +68,14 @@ const Ruler: React.FC<{s: number; part: number; y: number; ink: string; dim: str
           <line key={yr} x1={x(yr)} x2={x(yr)} y1={y - (yr % 5 === 0 ? 14 : 7)} y2={y + (yr % 5 === 0 ? 14 : 7)} strokeOpacity={0.7} />
         ))}
         {/* the gap between the crossovers: a flat bar in DOG11 red, no halo */}
-        <rect x={x(2028.8)} y={y - 3} width={(x(2041.1) - x(2028.8)) * fade(s, 0.8, 2.6)} height={6} fill={gap} stroke="none" />
+        <rect x={x(2028.8)} y={y - 3} width={(x(PHYS_X) - x(2028.8)) * fade(s, 0.8, 2.6)} height={6} fill={gap} stroke="none" />
         {/* this Part's span: two thin brackets */}
         {[a, b].map((v, i) => <path key={i} d={`M${x(v) + (i ? -10 : 10)},${y - 44} H${x(v)} V${y + 44} H${x(v) + (i ? -10 : 10)}`} fill="none" />)}
       </g>
       <g opacity={o} style={mono} fill={ink}>
         {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={dim}>{yr}</text>)}
         <text x={x(2028.8)} y={y - 62} textAnchor="middle">thinking · late 2028</text>
-        <text x={x(2041.1)} y={y - 62} textAnchor="end">physical · 2041</text>
+        <text x={x(PHYS_X)} y={y - 62} textAnchor="end">physical · around 2040</text>
       </g>
     </svg>
   );
@@ -99,7 +101,7 @@ export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: '
         let v = 0.02 + 0.05 * (y / H) + 0.02 * vnoise(x / 300, y / 220, s * 0.4);
         const d = Math.hypot(x - cx, y - cy) - R * 0.35;
         v = Math.max(v, 0.86 * Math.exp(-Math.max(0, d) / (R * 0.55)));
-        const c1 = xr(2028.8), c2 = c1 + (xr(2041.1) - c1) * capGrow;
+        const c1 = xr(2028.8), c2 = c1 + (xr(PHYS_X) - c1) * capGrow;
         if (capGrow > 0) v = Math.max(v, 0.9 * Math.exp(-Math.max(0, capsule(x, y, c1, c2, ry, 9)) / 4));
         return v;
       }
