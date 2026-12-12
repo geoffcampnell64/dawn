@@ -1,0 +1,131 @@
+{
+"1": {
+"prompt": "documentary photograph, night, the remote crane control room of an automated container terminal in Rotterdam, a row of straight desks each with a padded operator chair with joystick consoles on both armrests and four monitors showing live crane camera views looking down at containers, four operators in ordinary work clothes and headsets concentrating, a supervisor standing behind them, large windows behind showing ship-to-shore cranes lit on the quay and a container ship, cool monitor light mixed with warm ceiling light, 35mm lens at eye level, natural colour, slight film grain --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "text on screens (screens are filled in code), curved desks, holograms, robots, lens flare."
+},
+"2": {
+"prompt": null,
+"sub": [
+[
+"tokamak",
+"documentary photograph inside the vacuum vessel of the JET tokamak at Culham, England, looking along the torus, rows of grey beryllium and tungsten wall tiles, the D-shaped chamber curving away, bright work lights, wide angle"
+],
+[
+"quantum",
+"documentary photograph of a superconducting quantum computer's dilution refrigerator with its outer cans removed, gold-plated copper stages stacked in tiers, coaxial cables coiling between them, dark laboratory background, macro, sharp focus"
+],
+[
+"steel_ladle",
+"documentary photograph looking down into a steelworks ladle of molten steel being poured, white-orange liquid metal, sparks, the refractory rim, dark melt shop around it"
+],
+[
+"solar",
+"documentary photograph of a concentrated solar power tower, the receiver at the top glowing white, thousands of heliostat mirrors in rings across the desert, like Crescent Dunes, Nevada, midday"
+],
+[
+"tower",
+"documentary photograph of a hyperbolic concrete cooling tower of a power station from below, white vapour plume rising against blue sky"
+],
+[
+"actuator",
+"documentary product photograph of a humanoid robot's rotary joint actuator cut in half on a dark background, frameless motor windings, a strain-wave gear and a bearing, machined aluminium, studio light"
+],
+[
+"fibre",
+"macro photograph of the cut ends of a bundle of optical fibres glowing blue-white with laser light, black background, shallow depth of field"
+]
+],
+"avoid": "text, logos, people, sci-fi glow added to real hardware."
+},
+"3": {
+"prompt": "documentary photograph of a vast AI training hall inside a hyperscale data centre, seen from a mezzanine, dozens of long straight rows of black liquid-cooled server racks with hot-aisle containment, yellow overhead fibre trays and silver power busways running the length of the hall, coolant pipes at the row ends, polished grey concrete floor, even white LED ceiling light, one technician in a hi-vis vest far down an aisle for scale, deep perspective, 24mm lens, natural colour --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "glass cubes or islands of racks, glowing blue fog, curved rows, screens with text."
+},
+"4": {
+"prompt": "documentary photograph of a clean wiped blackboard in a quiet mathematics seminar room, three-quarter view from the left, the dark slate surface with faint chalk haze from old erasing, an aluminium chalk ledge with a few sticks of white chalk and a felt eraser, a shaft of afternoon sunlight from a window falling diagonally across the board with dust in the air, nothing written on it, natural colour, 35mm lens --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "any writing or equations, people, classroom posters."
+},
+"5": {
+"prompt": "documentary photograph of four materials-science specimens laid in a row on a grey anti-static lab mat: a cut-open cylindrical lithium-ion battery cell showing its rolled electrode layers, a dark grey ferrite magnet block, a cut-open spiral-wound reverse-osmosis water membrane element, and a small tungsten plasma-facing tile with a machined surface, soft overhead laboratory light, top-down three-quarter view, macro detail, natural colour --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "glowing materials, holograms, text on labels."
+},
+"6": {
+"prompt": "documentary photograph of a bedside table in a child's bedroom at three in the morning, a smartphone lying face up with a dark blank screen, a digital ear thermometer, a glass of water and a small medicine bottle with no label, the corner of a blanket on the bed, lit only by a warm dim night light, quiet and close, 50mm lens, natural colour, slight grain --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "text, brands, faces, lit phone screen."
+},
+"7": {
+"prompt": "documentary photograph of a solar installation robot at work on a utility-scale solar farm in the California desert, a tracked vehicle with an industrial robot arm and a vacuum gripper placing a large solar panel onto a single-axis tracker row, a second tracked vehicle beside it carrying stacked panels, long finished rows of panels stretching to the mountains, two workers in hard hats and hi-vis vests watching from a safe distance, low morning sun, dust, 50mm lens, natural colour --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "humanoid robots, drones, people under the panel, logos."
+},
+"8": {
+"prompt": "documentary photograph at night of a superload convoy carrying a huge power transformer along a closed country road in England, the grey steel transformer tank without bushings sitting on a long multi-axle hydraulic platform trailer, a heavy-haul tractor unit at the front pulling forward and a second tractor pushing at the rear, amber beacons, police escort cars with blue lights ahead, escort crew in hi-vis vests walking beside at a distance, wet tarmac reflecting the lights, wide view from the verge, 35mm lens, natural colour --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "cab facing backwards, people under the load, text or logos on the tank."
+},
+"9": {
+"prompt": "documentary photograph of a power electronics factory floor, a straight motorised roller conveyor carrying open grey steel electrical cabinets, at each station a technician in an ESD smock and safety glasses fitting power modules, copper busbars and liquid-cooling pipes into a cabinet, torque tools hanging from balancers, parts racks with heatsinks, yellow floor markings, a caged high-voltage test bay at the end of the line, bright even factory light, 35mm lens at eye level, natural colour --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "pallets on the conveyor, glowing parts, text on screens."
+},
+"10": {
+"prompt": "documentary photograph of transmission line construction in hilly country, a heavy-lift Sikorsky S-64 Air-Crane helicopter hovering above a half-built steel lattice transmission tower, lowering the tower's top section on a long line, two lineworkers in harnesses on the tower guiding it with taglines from the side, a crawler crane erecting the next tower along the line, cable drums and a tensioner trailer on the access road below, clear morning light, telephoto from a distance, natural colour --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "drones, people under the load, sci-fi robots."
+},
+"11": {
+"prompt": "macro photograph of a finished 300 millimetre silicon wafer covered in a precise grid of identical processor dies, lying on a black vacuum chuck, raking light making rainbow diffraction across the die pattern, shallow depth of field, cleanroom yellow light at the edge, natural colour --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "text, glowing circuits, a hand with wrong fingers."
+},
+"12": {
+"prompt": "satellite image looking straight down at a vast new special economic zone beside a deepwater port in the desert, about 8 km across: along the coast a long straight quay with berthed container ships and rows of ship-to-shore gantry cranes, dark blue harbour basins; inland a precise rectilinear grid of hundreds of large identical factory halls with white and solar-panelled roofs, wide straight roads and truck yards, the outermost blocks still bare steel frames on cleared sand; at the edge a large solar field, a battery yard and a high-voltage substation with a transmission line leaving across the desert; morning light from the east, short shadows, true colour, slight atmospheric haze, like a Sentinel-2 true-colour scene --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "skyline, high-rises, tilt-shift, ships out of scale with cranes, text or logos on roofs."
+},
+"13": {
+"prompt": "documentary photograph of a modular chemical plant assembled from standard process skids, a row of identical shipping-container-sized steel frames each holding a stainless steel reactor vessel, pumps, a heat exchanger and insulated pipework, connected to each other by flanged pipes under a steel pipe rack, grated walkways and ladders, one engineer in coveralls and a hard hat checking a valve, overcast daylight in an industrial park, symmetric composition seen square-on, natural colour --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "glowing liquids, hazard symbols, text. (The shot mirrors the frame down the middle in code, so a square-on, symmetric view works best.)"
+},
+"14": {
+"prompt": "photograph on the Moon near the south pole, a long straight electromagnetic launch rail made of repeated coil segments running across grey regolith on a low compacted embankment toward the horizon, a solar array field and a cable line beside it, a small rover at the loading end, the Sun very low on the horizon casting extremely long hard shadows, pitch black sky with no stars visible, harsh contrast, no atmosphere, documentary NASA photo look, 35mm lens --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "blue sky, air glow, flames, astronauts, stars in a sunlit frame."
+},
+"15": {
+"prompt": "photograph in low Earth orbit of a reusable orbital tug docked nose to nose with a cylindrical propellant depot, the depot's tanks wrapped in gold and silver multilayer insulation under a sunshield, both craft with flat solar array wings, a short robotic arm on the tug, Earth's blue curve and clouds below, black space, hard single-source sunlight, like the real photos of the MEV-1 servicing spacecraft docking with Intelsat 901 --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "engine flames while docked, stars, lens flare, text or flags."
+},
+"16": {
+"prompt": "underwater documentary photograph of an offshore coral tree nursery in the Florida Keys, several white PVC coral trees tethered to the sandy seabed, branches hung with fragments of staghorn coral on fishing line, a scuba diver tending one tree, sunlight rays in clear blue water, healthy fish, natural colour, wide-angle underwater lens --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "neon coral colours, mermaid-like divers, text."
+},
+"17": {
+"prompt": "documentary aerial-view photograph at golden hour of a huge basalt quarry with terraced benches, several driverless yellow haul trucks on the haul road, beyond it a rock grinding mill building with tall silos and a rail loop where a long unit train of hopper wagons is loading, and beyond that farmland stretching to the horizon with dark grey strips of spread rock dust across the fields, long shadows, natural colour, telephoto compression --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "people, cab-less trucks shown as robots with faces, text. (Geoff: almost no drones; this is a still from a high vantage, not a drone move.)"
+},
+"18": {
+"prompt": "documentary photograph of a direct air capture plant in Iceland, long rows of stacked grey collector containers each faced with a wall of large black fans, pipe racks between the rows, a geothermal power plant steaming in the background, mossy lava field, overcast light, one technician in a hi-vis jacket for scale, natural colour, 35mm lens --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": ""
+},
+"19": {
+"prompt": "photograph of a deep-space probe far beyond Pluto, a compact spacecraft with a large white high-gain dish antenna facing back toward a tiny bright Sun that is only a star among stars, a radioisotope power generator on a short boom, a long thin magnetometer boom, gold thermal blanket on the body, faint light on the dish, black space, sharp engineering detail like NASA spacecraft photography --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "solar panels, flames, nebula backgrounds, text."
+},
+"20": {
+"prompt": "photograph from orbit of an ocean planet around another star, a curved limb filling the lower half of the frame, deep blue ocean with a bright sunglint, scattered white clouds, a thin blue atmosphere glowing at the edge, a slightly orange star low near the limb, black space above, realism like an astronaut's photograph of Earth from the space station, unfamiliar coastlines --ar 16:9 --style raw --s 50",
+"sub": [],
+"avoid": "Earth's continents, rings, multiple moons, text."
+}
+}
