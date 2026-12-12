@@ -44,3 +44,18 @@ Film now (all real footage already): 31:05 steelworks skyline ("Heavy industry m
 | Electric arc furnace, electrodes, sparks (2 frames) | Unknown | Tempting for "runs electricity through molten ore" but WRONG: an arc furnace melts scrap, it doesn't strip oxygen from ore | SKIP for that line (accuracy) |
 | Hot strip mill (ArcelorMittal Ghent) | belgium.arcelormittal.com/en/work-environment/hot-strip-mill/ | Corporate photo | SKIP (slab-on-rollers shot does the same) |
 | Hot slab in a long mill hall; slab under rolls; strip in rolls; forging press | Unknown | Generic steel | SKIP unless we want a third steel shot |
+
+## Batch 4 (16 images: chips, power, LNG, forecasting)
+
+| Image | Source | Fit | Verdict |
+|---|---|---|---|
+| ISS solar arrays against Earth's limb | NASA iss017e012652, public domain (Commons curid 4934248) | Opening burst "solar" circle (now an AI CSP-tower still) | USE: free, real, striking |
+| Power plant, dark plume, pylons ("Saudi Arabia") | Unknown | L93 "…natural gas power plants built for the race keep running for forty years" (P4 Bet, ~25:35) | CAREFUL: black smoke means oil or coal; gas turbines don't smoke. Wrong for a gas line |
+| Chip power & cooling mix 2020-2028 (photo of a vendor slide) | Unknown conference slide | "…coolant running through them" (28:00) | SKIP: adds numbers we don't say, logos, unsourced |
+| Le Creusot reactor-vessel factory | Leclercq, The Nuclear Age (1986), book | L115 "cargo ships powered by small nuclear reactors" | SKIP: 1986 book photo |
+| LNG tankers, terminals, FLNG, tank interior (7 images; Fuji LNG CC BY 2.0, Japanese terminal public domain) | Commons / Air Products / Reddit | Script never mentions LNG | SKIP |
+| Generic solar farm | Unknown stock | Solar already covered by real clips | SKIP |
+| Rocket Lab Gateway solar panels (web page) | rocketlabusa.com news | No line | SKIP |
+| Compute vs forecast error | Thompson, Ge & Manso, arXiv 2206.14007 (2022) | "AI forecasts weather" | SKIP: physics models not AI, log axes |
+| The Bitter Lesson (Sutton 2019) | incompleteideas.net | No line | SKIP |
+| Weather radar, Atlanta | TV/app screenshot | "AI forecasts weather" | SKIP |
