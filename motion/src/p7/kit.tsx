@@ -54,8 +54,9 @@ export const cueAfter = (L: string, ws: string[], t0: number, fallback: number, 
 
 // small mono source caption, bottom-left (house rule)
 // G9 (docs/viz_audit.md §5; 11 Dec (2)): out of the subtitle band, one line under the title / label block, top-left (x 110, y 180)
-export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number}> = ({t, o = 1, c = '#C9C2B6', top = 180}) => (
-  <div style={{position: 'absolute', left: 110, top, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o,
+// `left` (QA 12 Dec, additive): for a shot drawn inside a frame that starts right of x 110
+export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110}) => (
+  <div style={{position: 'absolute', left, top, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o,
     textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>
 );
 // a direct label on footage (narrator voice). G9: top-left, where the titles sit (x 110, y 64); `y` kept for old calls, ignored

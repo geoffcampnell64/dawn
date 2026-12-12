@@ -114,7 +114,7 @@ export const RingExo: React.FC<{at: number}> = ({at}) => {
   const passes = [96, 64, 40, 24, 14, 8, 4, 2, 1];
   const pi = Math.min(passes.length - 1, Math.floor(u01(t, C.planet, C.clouds) * passes.length));
   const block = passes[pi];
-  const PW = 1280, PH = 720, px = 960 - PW / 2, py = 540 - PH / 2 + 20;
+  const CY = 575, PW = 1120, PH = 630, px = 960 - PW / 2, py = CY - PH / 2;   // QA 12 Dec: was 1280 x 720 centred at 560, under the two-line source
   const k = lerp(1, 1.05, u01(t, C.planet, C.clouds + 1.5));
   const canvas = useCanvas((ctx) => {
     if (!img) return;
@@ -123,16 +123,16 @@ export const RingExo: React.FC<{at: number}> = ({at}) => {
       const nw = Math.max(2, Math.round(PW / block)), nh = Math.max(2, Math.round(PH / block));
       const off = new OffscreenCanvas(nw, nh); const o = off.getContext('2d')!; o.drawImage(img, 0, 0, nw, nh);
       ctx.save(); ctx.globalAlpha = disc; ctx.imageSmoothingEnabled = block <= 1;
-      ctx.translate(960, 560); ctx.scale(k, k); ctx.drawImage(off, -PW / 2, -PH / 2, PW, PH); ctx.restore();
+      ctx.translate(960, CY); ctx.scale(k, k); ctx.drawImage(off, -PW / 2, -PH / 2, PW, PH); ctx.restore();
       ctx.strokeStyle = 'rgba(245,230,222,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(px, py, PW, PH);
     }
     if (ring > 0) {
       ctx.save(); ctx.globalAlpha = ring;
       for (let a = 0; a < 720; a++) { const th = (a / 720) * Math.PI * 2, w = 3 + 2.5 * (0.5 + 0.5 * Math.sin(th * 3 + t * 0.8)) * (0.6 + 0.4 * hash(a, Math.floor(t * 6)));
         const rr = 300 + 6 * Math.sin(th * 2 + t * 0.3);
-        ctx.fillStyle = th % 1.3 < 0.65 ? '#F2E2C8' : '#D8C3A0'; ctx.fillRect(960 + Math.cos(th) * rr - w / 2, 560 + Math.sin(th) * rr - w / 2, w, w); }
-      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(960, 560, 60, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,233,196,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(960, 560, 60, 0, Math.PI * 2); ctx.stroke();   // the Sun, blocked
+        ctx.fillStyle = th % 1.3 < 0.65 ? '#F2E2C8' : '#D8C3A0'; ctx.fillRect(960 + Math.cos(th) * rr - w / 2, CY + Math.sin(th) * rr - w / 2, w, w); }
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(960, CY, 60, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,233,196,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(960, CY, 60, 0, Math.PI * 2); ctx.stroke();   // the Sun, blocked
       ctx.restore();
     }
   }, [t, block, img]);
@@ -291,7 +291,7 @@ const PPM = (climate.ppm as [number, number][]).map(([y, v]) => [y + 0.5, v] as 
 const SIMP = (climate.sim as [number, number][]).map(([q, p]) => [q + 0.25, p] as [number, number]);
 const SPK = SIMP.reduce((m, q) => (q[1] > m[1] ? q : m), SIMP[0]), SEND = SIMP[SIMP.length - 1];
 const V1988 = PPM.find(([x]) => x === 1988.5)![1];
-const P = {l: 230, r: W - 300, t: 270, b: 800};
+const P = {l: 230, r: W - 300, t: 300, b: 800};   // QA 12 Dec: t 270 -> 300, the today label clear of the two-line source
 // the drawdown from the plateau to 350 in n years (an S-curve: slow start as the industry scales, slow end as the air thins)
 const down = (n: number, y: number) => { const u = Math.max(0, Math.min(1, (y - SEND[0]) / n)); return SEND[1] - (SEND[1] - 350) * (u * u * (3 - 2 * u)); };
 export const Co2: React.FC<{at: number}> = ({at}) => {
@@ -329,7 +329,7 @@ export const Co2: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(2029)} y={yp(426) - 40} t={`simulation: peak ${Math.round(SPK[1])} ppm in ${Math.floor(SPK[0] + 1e-6)}`} size={20} mono c={MIST} right={zx > 0.5} o={1 - fade(t, C.removing - 0.6, C.removing)} />
     <Lab x={xp(1988.5) + 16} y={yp(350) + 16} t="350 · 1988" size={30} />
     <Lab x={xp(2140) + 10} y={yp(420)} t="back to 350: 100 to 250 years" size={30} o={fade(t, C.brought, C.down)} />
-    <Lab x={xp(2140) + 10} y={yp(420) + 44} t="rock weathering at the scale of all mining today" size={20} mono c={MIST} o={fade(t, C.brought + 0.3, C.down + 0.3)} />
+    <Lab x={xp(2140) + 10} y={yp(420) + 44} t="rock weathering at the scale of all mining today" size={20} mono c={MIST} o={fade(t, C.brought + 0.2, C.brought + 0.8)} />   {/* QA 12 Dec: was in only ~0.3 s before the cut */}
     <Lab x={P.l + 14} y={yp(280) - 40} t="280 · pre-industrial" size={20} mono c={MIST} />
     <Caption t="NOAA GML Mauna Loa annual means, 1959-2025 · dashed: this film's simulation to the end of 2040 (typical good run, not a forecast) · beyond 2040: the range Part Six gives (100 to 250 years to 350 ppm), illustrative, not simulated" top={190} />
   </AbsoluteFill>;

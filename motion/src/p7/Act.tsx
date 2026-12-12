@@ -45,7 +45,7 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
   const cur = Math.min(ROWS.length - 1, Math.floor(u01(t, at + 0.35, end - 0.25) * ROWS.length));
   return <AbsoluteFill style={{background: '#0A0806'}}>
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '45% 50%'}}>
-      <div style={{position: 'absolute', left: 330, top: 210, width: 1260, height: 620, background: PAPER, boxShadow: '0 20px 60px rgba(0,0,0,0.7)', opacity: fade(t, at - 0.1, at + 0.25)}}>
+      <div style={{position: 'absolute', left: 330, top: 236, width: 1260, height: 620, background: PAPER,   /* QA 12 Dec: 210 -> 236, clear of the source line */ boxShadow: '0 20px 60px rgba(0,0,0,0.7)', opacity: fade(t, at - 0.1, at + 0.25)}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 28, padding: '34px 48px 20px', borderBottom: `2px solid #C9B9A6`}}>
           <div style={{width: 96, height: 96, borderRadius: 48, background: '#CBB9A5', position: 'relative', overflow: 'hidden'}}>
             <div style={{position: 'absolute', left: 30, top: 16, width: 36, height: 36, borderRadius: 18, background: '#A8927C'}} />
@@ -61,7 +61,7 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
           </div>; })}
       </div>
       {/* the reader's pen tip, moving down the rows */}
-      <div style={{position: 'absolute', left: 1440 + 8 * Math.sin(t * 5), top: 380 + 128 * cur, width: 0, height: 0,
+      <div style={{position: 'absolute', left: 1440 + 8 * Math.sin(t * 5), top: 406 + 128 * cur, width: 0, height: 0,
         borderLeft: '14px solid transparent', borderRight: '14px solid transparent', borderTop: `40px solid ${EMB.hot}`, transform: 'rotate(-35deg)', opacity: fade(t, at + 0.2, at + 0.5)}} />
     </AbsoluteFill>
     <Lab x={110} y={80} t="where do your representatives stand?" size={38} o={fade(t, at, at + 0.4)} />
