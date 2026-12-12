@@ -31,3 +31,16 @@ Screenshots (most from one video essay with "Source:" captions). Checklist page:
 | ORNL laser + vials | "Oak Ridge National Laboratory, CC BY 2.0, via Wikimedia Commons" (file not located) | L69 / materials | MAYBE: free licence, beautiful, but no robot |
 | LIBS diagram | Palleschi, ChemTexts 6, 18 (2020) | none | SKIP |
 | Bottling-plant floor | Unknown | No line (no robots visible) | SKIP |
+
+## Batch 3 (10 steel images)
+
+Film now (all real footage already): 31:05 steelworks skyline ("Heavy industry makes the basic materials…", ~4 s); 31:09-31:18 furnace clip ("steel 7-9 % of CO2 … burning coal to strip the oxygen out of iron ore", ~9 s); 31:19 molten oxide electrolysis diagram (code).
+
+| Image | Source | Fit | Verdict |
+|---|---|---|---|
+| Ladle charging a converter, modern plant (Korean safety sign) | Unknown (POSCO/Hyundai Steel style) | 31:09 second half of the furnace shot; or the burst "steel ladle" circle | BEST of batch: modern, clean, real scale |
+| Glowing slab on rollers, steam | Unknown | 31:05 "basic materials of the modern world", after the skyline | GOOD |
+| Ladle pouring, worker signalling | Unknown | Burst "steel ladle" circle (centred ladle) | GOOD for the circle |
+| Electric arc furnace, electrodes, sparks (2 frames) | Unknown | Tempting for "runs electricity through molten ore" but WRONG: an arc furnace melts scrap, it doesn't strip oxygen from ore | SKIP for that line (accuracy) |
+| Hot strip mill (ArcelorMittal Ghent) | belgium.arcelormittal.com/en/work-environment/hot-strip-mill/ | Corporate photo | SKIP (slab-on-rollers shot does the same) |
+| Hot slab in a long mill hall; slab under rolls; strip in rolls; forging press | Unknown | Generic steel | SKIP unless we want a third steel shot |
