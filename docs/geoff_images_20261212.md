@@ -59,3 +59,16 @@ Film now (all real footage already): 31:05 steelworks skyline ("Heavy industry m
 | Compute vs forecast error | Thompson, Ge & Manso, arXiv 2206.14007 (2022) | "AI forecasts weather" | SKIP: physics models not AI, log axes |
 | The Bitter Lesson (Sutton 2019) | incompleteideas.net | No line | SKIP |
 | Weather radar, Atlanta | TV/app screenshot | "AI forecasts weather" | SKIP |
+
+## Batch 5 (8 desalination images)
+
+Film now: L113 at 32:00. Girl at a water pump (~5 s, "about 2 billion people"), then "Turning seawater into fresh water" cost bars for ~17 s (32:05-32:22; the first ~4 s is an empty axis). No real desalination image anywhere.
+
+| Image | Source | Fit | Verdict |
+|---|---|---|---|
+| RO plant hall, green/white pipes, membrane racks | James Grellier, CC BY-SA 3.0, Wikimedia Commons | 3-4 s under "…costs under forty cents a cubic metre at the best plants today", then the bars | USE: free, real, fills the empty start of the chart |
+| Coastal power + desalination complex, tanks, turquoise sea (looks like Jebel Ali, Dubai) | Unknown | Same line; the chart names Hassyan, Dubai | GOOD alternative if the source is found |
+| Shuqaiq 3 RO plant interior | almarwater.com gallery (corporate) | Same line | MAYBE (permission needed) |
+| MSF / hybrid plants (Sasakura, Saudi hybrid, Gulf aerial) | Corporate / Facebook | Thermal distillation: the older tech, not membranes | SKIP (wrong tech for "AI-designed membranes") |
+| Brine discharge diffuser | Guillem.gilabert, CC BY-SA 4.0, Commons | No brine line | SKIP |
+| Intake pipes into the sea | Unknown stock | Generic | SKIP |
