@@ -9,7 +9,7 @@ import {FPS} from '../lib/theme';
 import {SHOTS, Shot} from './shots';
 import lines from '../../../vo/P2/lines.json';
 
-export const P2A_END = lines.lines.find((l) => l.line === 'L47')!.start;     // 221.883 (11 Dec L41 re-take)
+export const P2A_END = lines.lines.find((l) => l.line === 'L47')!.start;     // 229.627 (12 Dec paced; 221.883 before)
 export const P2A_FRAMES = Math.round(P2A_END * FPS);
 
 const warp = (w: [number, number][], t: number) => {

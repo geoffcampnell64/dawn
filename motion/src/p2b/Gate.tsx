@@ -15,10 +15,10 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT, ws} from './kit';
 import {BranchSpec, crossNode, crossStep, drawClamp, drawForest, grow} from './nodeTree';
 
-const AT = 23.52;                        // 11 Dec L47 re-take ("The harder" at 23.60; was 23.68)
+const AT = ws(23.52);                        // 11 Dec L47 re-take ("The harder" at 23.60; was 23.68)
 const BASE = 830, LINE = 290, X0 = 990, X1 = 1740;   // G9: labels end above y 880
 // branches: target x on the line, label, ink, crossing cue (or null)
 const STEMS: {x: number; label: string; col: string; cross: null | [string, number]}[] = [

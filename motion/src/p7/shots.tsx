@@ -5,6 +5,7 @@
 // room; L137's call to action as three steps (inform, vote, write) cut on their words in whatever order the take says them (Act.tsx);
 // one continuous LCRT take at its own speed; the Sun-as-lens zoom (was the Hubble ring + the distance axis); the cuts this batch
 // touches are found by their words (cue/cueAny/cueAfter) so pending re-takes of L137/L143/L145 re-time them.
+// 12 Dec paced narration: the cuts still written as numbers were measured on the old timeline, so they are wrapped in W7 (vo/P7/warp.json).
 import React from 'react';
 import {Card, CARD_END, NEXT_IN} from './Card';
 import {Drift, Leverage, Question, Zones} from './Code';
@@ -16,7 +17,7 @@ import {Control, RecordMap} from './Watch';
 import {ACT, Ballot, Inform, Letter} from './Act';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
 import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Gas, Grid, Market, Meal, Lcrt, School, Units, Wasp, Whale} from './Footage';
-import {FPS, cue, cueAfter, cueAny, lineStart} from './kit';
+import {FPS, W7, cue, cueAfter, cueAny, lineStart} from './kit';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const at = (a: number, El: React.FC<{at: number}>): React.FC => () => <El at={a} />;
@@ -54,14 +55,14 @@ const PreBurst: React.FC<{at: number}> = ({at}) => <Chamber at={at} src="p7/vote
 
 export const SHOTS: Shot[] = [
   {id: 'P7-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent (cardout/CardExit), on top of P7-002
-  {id: 'P7-002 failures', a: NEXT_IN, b: 13.8, C: at(NEXT_IN, Failures)},  // T1 (Geoff 11 Dec); Drift retired
-  {id: 'P7-003 gas', a: 13.8, b: 21.8, C: at(13.8, Gas)},
-  {id: 'P7-005a units', a: 21.8, b: 25.15, C: at(21.8, Units)},                     // batch 4: ~1 s longer, a slow drift
-  {id: 'P7-005b ER-2', a: 25.15, b: 27.64, C: at(25.15, Er2)},
-  {id: 'P7-006 owners', a: 27.64, b: 35.36, C: at(27.64, Zones)},
-  {id: 'P7-006a record', a: 35.36, b: CONTROL_AT, C: at(35.36, RecordMap)},
-  {id: 'P7-006b control room', a: CONTROL_AT, b: 45.35, C: at(CONTROL_AT, Control)},
-  {id: 'P7-007 market', a: 45.35, b: LEV_AT, C: at(45.35, Market)},
+  {id: 'P7-002 failures', a: NEXT_IN, b: W7(13.8), C: at(NEXT_IN, Failures)},  // T1 (Geoff 11 Dec); Drift retired
+  {id: 'P7-003 gas', a: W7(13.8), b: W7(21.8), C: at(W7(13.8), Gas)},
+  {id: 'P7-005a units', a: W7(21.8), b: W7(25.15), C: at(W7(21.8), Units)},                     // batch 4: ~1 s longer, a slow drift
+  {id: 'P7-005b ER-2', a: W7(25.15), b: W7(27.64), C: at(W7(25.15), Er2)},
+  {id: 'P7-006 owners', a: W7(27.64), b: W7(35.36), C: at(W7(27.64), Zones)},
+  {id: 'P7-006a record', a: W7(35.36), b: CONTROL_AT, C: at(W7(35.36), RecordMap)},
+  {id: 'P7-006b control room', a: CONTROL_AT, b: W7(45.35), C: at(CONTROL_AT, Control)},
+  {id: 'P7-007 market', a: W7(45.35), b: LEV_AT, C: at(W7(45.35), Market)},
   {id: 'P7-007a leverage', a: LEV_AT, b: L137_ROWS[0].a, C: at(LEV_AT, Leverage)},
   ...L137_ROWS,
   {id: 'P7-010 lab', a: ACT.end, b: COMMON_AT, C: at(ACT.end, Lab139)},

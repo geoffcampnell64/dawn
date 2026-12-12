@@ -13,7 +13,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, D49, DRIFT, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, D49, DRIFT, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT, ws} from './kit';
 
 const LIME = INKS[1];
 // a sealed model box (as in P2-030b): front face at (x, y), side s; `ghost` = a dashed outline not yet built
@@ -34,7 +34,7 @@ const MB = {x: 190, y: 470, s: 190}, SB = {x: 610, y: 470, s: 190}, GATE = 520;
 const PANEL = {x: 1000, y: 240, w: 820, h: 600};
 
 export const Testing: React.FC = () => {
-  const AT = 96.85 + D49, t = useT(AT);
+  const AT = ws(96.85 + D49), t = useT(AT);
   const c = useMemo(() => ({ind: cue('L53', 'independent'), succ: cue('L53', 'successor'), out: cue('L53', 'Outside'), check: cue('L53', 'check'), signs: cue('L53', 'signs'),
     beh: cue('L53', 'behaves'), diff: cue('L53', 'differently'), wat: cue('L53', 'watched'), abil: cue('L53', 'abilities'), jump: cue('L53', 'jumped'), exp: cue('L53', 'expected')}), []);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
@@ -109,7 +109,7 @@ export const Testing: React.FC = () => {
 };
 
 export const SixtyDays: React.FC = () => {
-  const AT = 117.45 + D49, t = useT(AT);
+  const AT = ws(117.45 + D49), t = useT(AT);
   const c = useMemo(() => ({sixty: cue('L53', 'sixty'), days: cue('L53', 'days'), next: cue('L53', 'next'), out: cue('L53', 'outside', 2), real: cue('L53', 'real'), look: cue('L53', 'look')}), []);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const days = Math.floor(60 * u01(t, c.sixty, c.real + 0.1));

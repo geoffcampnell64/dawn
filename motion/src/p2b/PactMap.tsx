@@ -17,9 +17,9 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {feature} from 'topojson-client';
 import countries50 from 'world-atlas/countries-50m.json';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';
-import {Caption, Lab, MIST, STEEL, WHITE, cue, hash, smooth, u01, useT, D49, D55} from './kit';
+import {Caption, Lab, MIST, STEEL, WHITE, cue, hash, smooth, u01, useT, D49, D55, ws} from './kit';
 
-const AT = 146.113 + D49 + D55;
+const AT = ws(146.113 + D49 + D55);   // 12 Dec pacing: old span times through ws()
 const K = 9.2, KIMG = 12, RIMG = 118, OFF = 87;          // px per degree on screen at scale 1; the image's own scale; US at -11°, China at 191°
 const CX = 960, CY = 478;
 const COOL = '#3FA7C9', GLOW = '#8FE3FF', WARM = '#F06A2A', GREEN = '#19E3A1', COIN = '#E8C27A';
@@ -79,7 +79,7 @@ export const PactMap: React.FC = () => {
     china: cue('L55', 'China'), guar: cue('L55', 'guaranteed'), comp: cue('L55', 'computing'), models: cue('L55', 'models'), rev: cue('L55', 'revenue'), lead: cue('L55', 'China', 2),
     sept: cue('L55', 'September'), agreed: cue('L55', 'agreed'), chan: cue('L55', 'channel'), rep: cue('L55', 'reporting'), inc: cue('L55', 'incidents'),
     fixed: cue('L55', 'fixed'), probs: cue('L55', 'problems'), alone: cue('L55', 'alone'), clim: cue('L55', 'climate')}), []);
-  const END = AT + 35.74;
+  const END = ws(181.853 + D49 + D55);   // the shot's end (was AT + 35.74 on the old span)
   // the shot's slow turn and push (map space -> screen)
   const u = u01(t, AT, END), rot = -4 + 7 * u, sc = 1 + 0.05 * (u * u * (3 - 2 * u));
   const scr = (p: V): V => { const a = rad(rot), x = p[0] * Math.cos(a) + p[1] * Math.sin(a), y = -p[0] * Math.sin(a) + p[1] * Math.cos(a); return [CX + sc * x, CY + sc * y]; };

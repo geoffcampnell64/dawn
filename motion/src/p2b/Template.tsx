@@ -11,10 +11,10 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE, F_NARRATOR, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, Head, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, Head, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT, ws} from './kit';
 import {BranchSpec, drawClamp, drawForest, grow, mainAt} from './nodeTree';
 
-const END = 11.02;
+const END = ws(11.02);
 type P = [number, number];
 const DANGER_COL = INKS[2], WALL_X = 1660, WALL_T = 470, WALL_B = 860, PAUSE_G = 0.7;
 // [attach on trunk (0..1), end point, ink, growth from -> to (share of its steps), spurt rate, phase, label, label left]

@@ -7,7 +7,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import climate from './data/climate.json';
-import {Caption, EMB, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const T: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'middle' | 'end'; o?: number}> = ({x, y, t, size = 20, c = MIST, anchor = 'start', o = 1}) =>
   <text x={x} y={y} fill={c} opacity={o} fontSize={size} textAnchor={anchor} fontFamily={F_MACHINE}>{t}</text>;
@@ -75,7 +75,7 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
   const rHead = lerp(2025.5, 2041, smooth(u01(s, C.rem - 0.3, C.grow + 0.2)));      // "and removals grow"
   const stair = smooth(u01(s, C.scaled - 0.2, C.step + 0.3));                        // "scaled down step by step"
   const blink = s > C.part - 0.2 && s < C.two + 0.6;                                  // "the particles fall out": the points renew
-  const push = lerp(1, 1.03, u01(s, at, at + 25.5));
+  const push = lerp(1, 1.03, u01(s, at, W6(165.51)));                                // over the shot (old at + 25.5, warped)
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{opacity: fade(s, at, at + 0.6)}}>
       {/* the photo levelled: its layers rise 5.5° to the right; rotate them flat and put them on LIMB */}
@@ -156,7 +156,7 @@ export const PactCooling: React.FC<{at: number}> = ({at}) => {
   const w6 = smooth(u01(t, C.pact - 0.1, C.pact + 0.9));
   const c1 = smooth(u01(t, C.single - 0.2, C.temp + 0.2)), c2 = smooth(u01(t, C.sw - 0.3, C.off));
   const tick = snap(u01(t, C.off - 0.1, C.off + 0.3));
-  const light = u01(t, at, at + 6.2);
+  const light = u01(t, at, W6(171.71));                                              // old at + 6.2, warped
   const clause = (s: string, i: number, w: number, hi = false) => { const y = 200 + i * 62;
     return <React.Fragment key={s}>
       <div style={{position: 'absolute', left: 56, top: y, fontFamily: F_MACHINE, fontSize: 24, color: hi ? COOL : INK, opacity: hi ? 1 : 0.55}}>§{i + 1}</div>

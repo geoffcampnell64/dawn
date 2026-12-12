@@ -16,7 +16,7 @@ import land110 from 'world-atlas/land-110m.json';
 import countries50 from 'world-atlas/countries-50m.json';
 import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT, D49} from './kit';
+import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT, D49, ws} from './kit';
 import clusters from './clusters.json';
 import imsJson from './ims.json';
 
@@ -45,7 +45,7 @@ const IMS = (imsJson as unknown as Ims[]).map((r, i) => { const [x, y] = proj([r
 const WARM = '#E46C26';
 
 export const Clusters: React.FC = () => {
-  const AT = 72.453 + D49, t = useT(AT);
+  const AT = ws(72.453 + D49), t = useT(AT);
   const cEvery = cue('L51', 'every'), cSecret = cue('L51', 'secret'), cCompany = cue('L51', 'company'), cCountry = cue('L51', 'country'), cTreaty = cue('L51', 'treaty');
   const {pts, groups} = useMemo(() => {
     const rows = clusters as Row[];
@@ -121,7 +121,7 @@ export const Clusters: React.FC = () => {
 };
 
 export const Egress: React.FC = () => {
-  const AT = 84.35 + D49, t = useT(AT);
+  const AT = ws(84.35 + D49), t = useT(AT);
   const cWatch = cue('L51', 'watch'), cWithout = cue('L51', 'without'), cTouch = cue('L51', 'touch');
   const DC = {x: 180, y: 360, w: 520, h: 380}, LX = 1180;
   const lanes = [430, 490, 550, 610, 670];

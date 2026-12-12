@@ -7,10 +7,10 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {buildMind, drawMind} from '../abstract/Neural';
-import {MIST, WHITE, smooth, u01} from './kit';
+import {MIST, W2, WHITE, smooth, u01} from './kit';
 import {SimTag} from '../lib/SimTag';                       // G10: the premise dates are the film's scenario
 
-const C_2027 = 6.83, C_MOST = 8.27, C_STRETCH = 8.99, C_FIRST = 9.71, END = 10.6;
+const C_2027 = W2(6.83), C_MOST = W2(8.27), C_STRETCH = W2(8.99), C_FIRST = W2(9.71), END = W2(10.6);   // 12 Dec pacing: old Part times through W2
 const X0 = 210, X1 = 1710, Y = 640, TODAY = 2026 + 11.5 / 12, YEND = 2041;
 const xp = (y: number) => X0 + (y - TODAY) / (YEND - TODAY) * (X1 - X0);
 const HEAT = '#C4402F';

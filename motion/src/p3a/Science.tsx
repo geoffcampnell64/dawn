@@ -5,7 +5,7 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, continueRender, delayRender, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, easeInOut} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
-import {FPS, L} from './timing';
+import {FPS, L, wo} from './timing';
 import brainSecs from './brain_sections.json';
 import {onScreen} from '../credits';
 import {LABEL_INK, NZ, drawCell, proj} from './vcell';
@@ -15,11 +15,12 @@ const ramp = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1],
 const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
 const hash = (n: number) => { let h = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 const EMBER = '#F06A2A', WHITE = '#F5E6DE', MIST = '#A8895C', STEEL = '#AFB7C2';
-const w69 = (s: number) => L.L69 + s, w71 = (s: number) => L.L71 + s, w73 = (s: number) => L.L73 + s;
+// old in-line offsets (pre-pace line timing), warped onto the paced Part timeline (timing.ts wo)
+const w69 = (s: number) => wo('L69', s), w71 = (s: number) => wo('L71', s), w73 = (s: number) => wo('L73', s);
 
 // shot boundaries (Part seconds)
 export const SHOTS = {
-  lab: [L.L69 + 1.6, w69(9.76)], design: [w69(9.76), w69(18.4)], spec: [w69(18.4), w69(29.04)], quantum: [w69(29.04), w69(43.64)],
+  lab: [w69(1.6), w69(9.76)], design: [w69(9.76), w69(18.4)], spec: [w69(18.4), w69(29.04)], quantum: [w69(29.04), w69(43.64)],
   cat: [w69(43.64), L.L71], cell: [L.L71, w71(11.6)], trials: [w71(11.6), L.L73], brain: [L.L73, L.L75],
 } as Record<string, [number, number]>;
 
@@ -328,8 +329,9 @@ export const Trials: React.FC = () => {
   const laneB = ramp(t, w71(22.0), w71(22.7));
   const wholeHi = ramp(t, w71(35.7), w71(36.4)) * (1 - ramp(t, w71(42.3), w71(42.8)));   // lane B's remaining failures lit
   // which candidate is on the bench now (lane B screening stream), and whether the bench is showing a caught failure
-  const kNow = Math.floor((L71 - SCREEN0) / SCREEN_DT), onBench = kNow >= 0 && kNow < 34, uBench = (L71 - SCREEN0) / SCREEN_DT - kNow;
-  const caughtSoFar = Array.from({length: 34}, (_, k) => k).filter((k) => isCaught(k) && (L71 - SCREEN0) / SCREEN_DT > k + 0.6).length;
+  // (paced VO: the stream starts at the warped SCREEN0 and keeps its SCREEN_DT cadence; S0 is its new Part time)
+  const S0 = w71(SCREEN0), kNow = Math.floor((t - S0) / SCREEN_DT), onBench = kNow >= 0 && kNow < 34, uBench = (t - S0) / SCREEN_DT - kNow;
+  const caughtSoFar = Array.from({length: 34}, (_, k) => k).filter((k) => isCaught(k) && (t - S0) / SCREEN_DT > k + 0.6).length;
   useLayoutEffect(() => {
     const ctx = benchRef.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 440, 260);
     if (laneB <= 0) return;
@@ -349,7 +351,7 @@ export const Trials: React.FC = () => {
       else { // arrives from the bench after passing the virtual cell
         const k = j + Array.from({length: 34}, (_, q) => q).filter((q) => isCaught(q)).filter((q) => q - 0 <= j + 10).length; // approx stream order
         const order = (() => { let c = -1; for (let q = 0; q < 34; q++) { if (!isCaught(q)) c++; if (c === j) return q; } return 33; })();
-        const tb = w71(SCREEN0 + order * SCREEN_DT) + 0.06, a = snap((t - tb) / 0.4); void k; if (a <= 0) continue;
+        const tb = w71(SCREEN0) + order * SCREEN_DT + 0.06, a = snap((t - tb) / 0.4); void k; if (a <= 0) continue;
         x = 572 + (sx - 572) * a; y = 740 + (sy - 740) * a; o = Math.min(1, a * 2);
       }
       // trial progress: fills over the run; failures stop at their own point
@@ -447,7 +449,7 @@ const lane2Bottom = (b: number) => 238 + 258 + (608 + 258 - 238 - 258) * b;
 // -> Willett et al. 2023 Supplementary Video 1, cut 0.14 s before "Brain"; "...let a few paralysed people walk again" -> Lorach
 // et al. 2023 Supplementary Video 2, cut on "let" and held through "In the twenty thirties they become routine." Both CC BY 4.0
 // (assets/broll/P3/implants/, docs/sources_P3.md). Metzger et al. 2023 (avatar) is not open access: not used.
-const CUT_SPEECH = 11.7, CUT_WALK = 14.9;                                   // seconds into L73
+const CUT_SPEECH = w73(11.7) - L.L73, CUT_WALK = w73(14.9) - L.L73;          // seconds into L73 (old in-line times, warped)
 const SECS = (brainSecs as {sections: {y: number; hip: [number, number] | null}[]}).sections;
 const NSEC = SECS.length, EXPLODE = 3.3;
 const useBrainImages = () => {

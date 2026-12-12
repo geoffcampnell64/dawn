@@ -32,11 +32,13 @@ import {useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';
 import {PROBLEMS} from '../artcards/maths/data';
 import {buildPerson, drawPerson, idleWrite, Person} from '../abstract/People';
-import {FPS, L} from './timing';
+import {FPS, L, wo} from './timing';
 import l65 from '../../../vo/P3/L65.words.json';
 
-export const RIVER_END = L.L69 + 1.6;
+export const RIVER_END = wo('L69', 1.6);
 const A = L.L65, B = L.L67;                                   // word time -> Part time: A + s (L65), B + s (L67)
+// L67 beats were set as old in-line offsets (pre-pace line timing): b67(s) warps them onto the paced Part timeline (timing.ts wo)
+const b67 = (s: number) => wo('L67', s);
 // L65 cues come from the take's own word times (vo/P3/L65.words.json, VO v5 re-record), so a new take re-syncs itself;
 // w(word, n) = Part time of the n-th occurrence (0-based) of that exact word token. Throws if the take no longer says it.
 const W65 = l65 as [string, number, number][];
@@ -110,7 +112,7 @@ const CAREER = 40, N12 = 12000 / CAREER, N35 = 35000 / CAREER, GROWS = 20;
 const CROWD: Person[] = Array.from({length: N35}, (_, k) => buildPerson(k + 301));
 
 // falls, in rank order (the data has no solve dates), from "Since" to just before "fallen"; the unnamed top-ten solve is a count
-const T_FALL0 = B + 9.62, T_FALL1 = B + 11.9;
+const T_FALL0 = b67(9.62), T_FALL1 = b67(11.9);
 const SOLVED = ALL.filter((r) => r.solved && r.rank !== 1).sort((a, b) => a.rank - b.rank);
 const ORDER: (Th | 'plus1')[] = [RH];
 SOLVED.forEach((r) => { if (r.rank > 10 && !ORDER.includes('plus1')) ORDER.push('plus1'); ORDER.push(r); });
@@ -134,15 +136,15 @@ const KEYS: [number, number, number, number][] = [
   [w('The', 1) + 0.25, RWIDE[0] + 10, RWIDE[1] - 2, RWIDE[2] + 0.08],
   [w('million') + 0.08, FL_RHE[0] + 96, FL_RHE[1] + 42, 5.0],               // into the Riemann strand's end: the proof
   [T_OUT, FL_RHE[0] + 96, FL_RHE[1] + 42, 5.5],
-  [B + 0.2, RWIDE[0], RWIDE[1], RWIDE[2]],                                  // back out to the Riemann frame
-  [B + 2.3, WIDE[0], WIDE[1], WIDE[2]],                                     // on out: Goldbach draws back to 1742
-  [B + 2.9, WIDE[0] - 4, WIDE[1], WIDE[2] - 0.02],
-  [B + 4.6, 980, 392, 1.0],                                        // "three hundred ... open problems": the whole river
-  [B + 9.4, 990, 392, 1.04],
-  [B + 10.9, 1250, 392, 1.22],                                      // the falls (v10: the whole height of the river stays in frame)
-  [B + 15.6, 1256, 392, 1.24],
-  [B + 17.4, 960, 392, 1.0],                                       // three decades vs six months
-  [B + 19.9, 960, 400, 1.0],
+  [b67(0.2), RWIDE[0], RWIDE[1], RWIDE[2]],                                  // back out to the Riemann frame
+  [b67(2.3), WIDE[0], WIDE[1], WIDE[2]],                                     // on out: Goldbach draws back to 1742
+  [b67(2.9), WIDE[0] - 4, WIDE[1], WIDE[2] - 0.02],
+  [b67(4.6), 980, 392, 1.0],                                        // "three hundred ... open problems": the whole river
+  [b67(9.4), 990, 392, 1.04],
+  [b67(10.9), 1250, 392, 1.22],                                      // the falls (v10: the whole height of the river stays in frame)
+  [b67(15.6), 1256, 392, 1.24],
+  [b67(17.4), 960, 392, 1.0],                                       // three decades vs six months
+  [b67(19.9), 960, 400, 1.0],
   [RIVER_END + 0.1, 960, 400, 1.01],                               // researcher-years: the river recedes behind the careers grid
 ];
 const mono = (xs: number[], ys: number[]) => {
@@ -169,8 +171,8 @@ const flowAt = (t: number) => { const f = cl((t - (A - 1)) * FPS, 0, 2398), i = 
 // proof (it is older); every other strand arrives on "three hundred ... open problems".
 const T_MATH = w('mathematics,');
 const R_RUN: [number, number] = [T_MATH + 0.1, w('laboratory.') + 0.35];
-const G_RUN: [number, number] = [B + 0.45, B + 2.35];
-const T_ALL = B + 2.9;
+const G_RUN: [number, number] = [b67(0.45), b67(2.35)];
+const T_ALL = b67(2.9);
 const lin = (t: number, a: number, b: number) => { const u = cl((t - a) / (b - a)); return u < 0.1 ? (u * u) / 0.2 : u > 0.9 ? 1 - ((1 - u) * (1 - u)) / 0.2 : u; };
 // the drawn span of a strand now: [from year, to year] (nothing before it starts)
 const span = (th: Th, t: number): [number, number] => {
@@ -232,20 +234,20 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   const SX = (x: number) => (x - cx) * z + 960, SY = (y: number) => (y - cy) * z + 540;
   const flow = flowAt(t);
   const wl = Math.min(2, Math.sqrt(z));                                     // hairline weight grows a little with zoom
-  const top100 = rp(t, B + 14.24, B + 14.8) - rp(t, B + 19.6, B + 20.4); // "thirty-two of the top hundred": rank > 100 dims
+  const top100 = rp(t, b67(14.24), b67(14.8)) - rp(t, b67(19.6), b67(20.4)); // "thirty-two of the top hundred": rank > 100 dims
   const dimOf = (rank: number) => 1 - 0.72 * top100 * Number(rank > 100);
   const labels = rp(t, T_ALL + 1.0, T_ALL + 1.8);                          // the right-hand column, once the river is in
-  const fallsOn = rp(t, B + 9.56, B + 9.9);
+  const fallsOn = rp(t, b67(9.56), b67(9.9));
   const m = morphAt(t), gbL = live(GB, m), rhL = live(RH, m);
   const lv = (th: Th) => (th === GB ? gbL : th === RH ? rhL : th);
   const introOn = 1 - rp(t, T_ALL, T_ALL + 1.0);                           // intro labels and figures leave as the river arrives
-  const rySec = rp(t, B + 19.9, B + 20.8);                                 // researcher-years: the river recedes
+  const rySec = rp(t, b67(19.9), b67(20.8));                                 // researcher-years: the river recedes
   const back = 1 - 0.95 * rySec;
   const AYP = 830;                                                          // the axis pins here when the river is close (clear of subtitles)
   const zGate = rp(1 / z, 1 / 3.2, 1 / 2.6);                                // today-line labels: off while pushed into the proof
 
   // ---- 1992-2025 vs May-Nov 2026 (on the same linear axis)
-  const spanO = rp(t, B + 16.3, B + 16.9) * (1 - rp(t, B + 20.6, B + 21.6));
+  const spanO = rp(t, b67(16.3), b67(16.9)) * (1 - rp(t, b67(20.6), b67(21.6)));
   if (spanO > 0) {
     const x0 = SX(X(1992)), x1 = SX(X(2026)), y0 = SY(36), y1 = SY(704);
     ctx.fillStyle = rgba(EMBER, 0.09 * spanO); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
@@ -324,7 +326,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     for (let s = Math.max(0, th.len - TIP * u); s <= th.len; s += 6) { const [x, y] = at(th, Math.min(s, th.len)); if (first) { ctx.moveTo(SX(x), SY(y)); first = false; } else ctx.lineTo(SX(x), SY(y)); }
     ctx.lineTo(SX(ex), SY(ey)); ctx.stroke();
     ctx.fillStyle = rgba(MINT, o * u); ctx.beginPath(); ctx.arc(SX(ex), SY(ey), 1.6 * wl, 0, 6.283); ctx.fill();
-    if (th0 === RH) check(ctx, SX(ex) + 9 + 11 * Math.min(z, 1.6), SY(ey), 14 * Math.min(z, 1.6), drawP(t, th0.fallAt, 0.16), MINT, o * rp(t, T_OUT + 0.3, B + 0.3));
+    if (th0 === RH) check(ctx, SX(ex) + 9 + 11 * Math.min(z, 1.6), SY(ey), 14 * Math.min(z, 1.6), drawP(t, th0.fallAt, 0.16), MINT, o * rp(t, T_OUT + 0.3, b67(0.3)));
   });
   // open threads run on past the falls, dashed
   const runOn = rp(t, T_FALL1, T_FALL1 + 0.5);
@@ -361,7 +363,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     ctx.fillStyle = rgba(PAPER, o * nameOn * 0.5); ctx.fillRect(sx - 0.5, y + 12, 1, 22);
     text(ctx, name, sx - 2, y + 70, TY.body, PAPER, o * nameOn, {w: 600});
     text(ctx, `posed ${th.year}`, sx - 2, y + 108, TY.label, STEEL_L, o * posedOn, {mono: true});
-    const n = Math.max(0, Math.floor(Math.min(TE, yb) - Math.max(th.year!, ya))), sv = th === RH ? rp(t, T_OUT + 0.3, B + 0.3) : 0;
+    const n = Math.max(0, Math.floor(Math.min(TE, yb) - Math.max(th.year!, ya))), sv = th === RH ? rp(t, T_OUT + 0.3, b67(0.3)) : 0;
     text(ctx, `open for ${n} years`, sx - 2, y + 150, TY.body, PAPER, o * countOn * (1 - sv), {w: 500});
     text(ctx, `solved after ${n} years`, sx - 2, y + 150, TY.body, MINT, o * countOn * sv, {w: 600});
   };
@@ -405,7 +407,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   }
 
   // ---- the waterfall of code at the end of the Riemann thread (screen-anchored to it, scales with zoom)
-  const wf = rp(t, w('seventeen') - 0.08, w('seventeen') + 0.42) * (1 - rp(t, T_OUT - 0.2, B + 0.1));
+  const wf = rp(t, w('seventeen') - 0.08, w('seventeen') + 0.42) * (1 - rp(t, T_OUT - 0.2, b67(0.1)));
   if (wf > 0) {
     const s = z / 5, ox = SX(rhL.end[0]) + 40 * s, oy = SY(rhL.end[1]) + 12 * s, H = 560, scroll = (t - A) * 34;
     const sweep = rp(t, w('confirmed'), w('day.') + 0.04), reader = t - w('Alpöge');
@@ -468,8 +470,8 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   // its outline as a fixed reference while "thirty-five thousand" grows the same grid to 875 (44 columns). Key on the right: one
   // career = 40 years as a bar, against the machines' May -> Nov 2026 at the same scale (a 6-month sliver).
   if (rySec > 0) {
-    const keyOn = rp(t, B + 22.16, B + 22.7) * rySec;                      // "human mathematicians"
-    const T12 = B + 23.68, T35 = B + 25.08, PX = 23, PYR = 23, gx0 = 110, gy0 = 380;
+    const keyOn = rp(t, b67(22.16), b67(22.7)) * rySec;                      // "human mathematicians"
+    const T12 = b67(23.68), T35 = b67(25.08), PX = 23, PYR = 23, gx0 = 110, gy0 = 380;
     const appear = (k: number) => (k < N12 ? T12 + 0.9 * (k / N12) : T35 + 1.2 * ((k - N12) / (N35 - N12)));
     for (let k = 0; k < N35; k++) {
       const u = (t - appear(k)) / 0.18; if (u <= 0) continue;
@@ -499,7 +501,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
       const bw = 440;
       ctx.fillStyle = rgba(EMBER, 0.85 * keyOn); ctx.fillRect(kx, 520, bw, 18);
       text(ctx, '40 years', kx + bw + 14, 537, TY.label, EMBER, keyOn, {mono: true});
-      const mo = rp(t, B + 26.6, B + 27.2) * rySec;
+      const mo = rp(t, b67(26.6), b67(27.2)) * rySec;
       if (mo > 0) {
         ctx.fillStyle = rgba(MINT, mo); ctx.fillRect(kx, 600, Math.max(3, bw * (TE - TF) / CAREER), 18);
         text(ctx, 'AI: May to Nov 2026', kx + 22, 617, TY.label, MINT, mo, {w: 600});
@@ -510,7 +512,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   // ---- time axis: sticks to the bottom of the frame when the river is close
   {
     const pxYr = z * (XR - XL) / (TE - T0), stepY = [1, 5, 10, 25, 50, 100].find((s) => s * pxYr >= 190) ?? 100;
-    const ay = Math.min(SY(AXY), 830), o = Math.max(rp(t, w('mathematics,'), w('mathematics,') + 0.8), rp(t, B + 2.2, B + 3)) * (1 - rySec);
+    const ay = Math.min(SY(AXY), 830), o = Math.max(rp(t, w('mathematics,'), w('mathematics,') + 0.8), rp(t, b67(2.2), b67(3))) * (1 - rySec);
     ctx.fillStyle = rgba('#FFFFFF', 0.12 * o); ctx.fillRect(0, ay, 1920, 1);
     const tStart = Math.max(1650, Math.ceil((T0 + (cx - 960 / z - XL) / ((XR - XL) / (TE - T0))) / stepY) * stepY);
     for (let y = tStart; y <= 2020; y += stepY) {
@@ -531,38 +533,38 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     text(ctx, 'Levent Alpöge (Anthropic), with Claude', 80, 84, 40, PAPER, o, {w: 500});
     text(ctx, 'Riemann hypothesis · proof released Nov 2026', 80, 128, TY.label, STEEL_L, o * rp(t, w('Riemann'), w('Riemann') + 0.5));
   }
-  const binder = rp(t, B + 1.2, B + 1.8) * (1 - rp(t, B + 19.6, B + 20.2));
+  const binder = rp(t, b67(1.2), b67(1.8)) * (1 - rp(t, b67(19.6), b67(20.2)));
   title('Damon Binder: the 300 most-studied open problems', binder);
   if (binder > 0) {
     const counting = rp(t, T_FALL0 - 0.3, T_FALL0);
     const n = ORDER.filter((_, k) => t >= fallTime[k]).length;
     const big = counting > 0 ? String(n) : '300', sub = counting > 0 ? 'of 300 have fallen since May 2026' : 'problems';
-    const bo = binder * rp(t, B + 2.24, B + 2.6);
+    const bo = binder * rp(t, b67(2.24), b67(2.6));
     text(ctx, big, 80, 186, TY.hero, counting > 0 ? MINT : PAPER, bo, {w: 600});
     ctx.font = font(600, TY.hero); const bw = ctx.measureText(big).width;
     text(ctx, sub, 80 + bw + 18, 186, TY.body, STEEL_L, bo);
     // the strip: 300 hairlines, one per problem (a count, not seats); 3 ember = a normal year
-    const normal = rp(t, B + 7.36, B + 7.8) * (1 - rp(t, T_FALL0 - 0.4, T_FALL0));
+    const normal = rp(t, b67(7.36), b67(7.8)) * (1 - rp(t, T_FALL0 - 0.4, T_FALL0));
     for (let k = 0; k < 300; k++) {
       const o = ORDER[k], lit = k < n && counting > 0;
       const col = lit ? MINT : k < 3 && normal > 0 ? EMBER : '#FFFFFF';
       const a = lit ? 1 : k < 3 && normal > 0 ? normal : 0.16;
       ctx.fillStyle = rgba(col, bo * a); ctx.fillRect(80 + k * 2.2, 212, 1.2, lit || (k < 3 && normal > 0) ? 30 : 22);
     }
-    const third = rp(t, B + 11.96, B + 12.4);
+    const third = rp(t, b67(11.96), b67(12.4));
     ctx.fillStyle = rgba(PAPER, bo * third); ctx.fillRect(80 + 100 * 2.2 - 1, 204, 2, 46);
     text(ctx, 'almost a third', 80 + 100 * 2.2 - 6, 280, TY.label, PAPER, bo * third);
     text(ctx, 'a normal year: about 1%', 80, 290, TY.body, EMBER, bo * normal);
-    const top = rp(t, B + 14.24, B + 14.7);
+    const top = rp(t, b67(14.24), b67(14.7));
     text(ctx, '32 of the top 100', 80, 340, TY.key, MINT, bo * top, {w: 600});
   }
-  const est = rp(t, B + 20.2, B + 20.8);                                // after the Binder title is fully out (QA 12 Dec: no title-on-title dissolve)
+  const est = rp(t, b67(20.2), b67(20.8));                                // after the Binder title is fully out (QA 12 Dec: no title-on-title dissolve)
   title('Binder’s estimate of the human work', est);
   if (est > 0) {
-    text(ctx, '12,000', 80, 186, TY.hero, EMBER, snap(t, B + 24.16), {w: 600});
+    text(ctx, '12,000', 80, 186, TY.hero, EMBER, snap(t, b67(24.16)), {w: 600});
     ctx.font = font(600, TY.hero); const w12 = ctx.measureText('12,000 ').width;
-    text(ctx, 'to 35,000', 80 + w12, 186, TY.hero, EMBER, snap(t, B + 25.92), {w: 600});
-    text(ctx, 'researcher-years', 80, 236, 40, PAPER, rp(t, B + 26.4, B + 26.9));
+    text(ctx, 'to 35,000', 80 + w12, 186, TY.hero, EMBER, snap(t, b67(25.92)), {w: 600});
+    text(ctx, 'researcher-years', 80, 236, 40, PAPER, rp(t, b67(26.4), b67(26.9)));
   }
   // source line (the only small text): sources plus the method notes the frame no longer carries
   const srcB = (a: number, b: number) => rp(t, a, a + 0.4) * (1 - rp(t, b, b + 0.4));
@@ -578,9 +580,9 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   sl('Proof: L. Alpöge, Nov 2026 · Lean archive audit: arXiv 2611.37492', srcB(w('Levent'), T_OUT - 0.2));
   sl('Figures: progress on Goldbach by Hardy & Littlewood 1923 · Schnirelmann 1930 · Vinogradov 1937 · Chen 1973 · Helfgott 2013', srcB(T_OUT, T_ALL - 0.4));
   sl('Source: Damon Binder, "Quantifying the mathocalypse", LessWrong, 2 Dec 2026 · all 300 shown · year posed where published, else faded in', srcB(T_ALL, T_FALL0 - 0.4));
-  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · mint: solved since May 2026 · 95 of 300 = almost a third', srcB(T_FALL0 - 0.4, B + 14.0));
-  sl('Binder, 2 Dec 2026 · 32 = 31 named + 1 top-ten solve Binder does not name · ranks over 100 dimmed', srcB(B + 14.0, B + 19.6));
-  sl('Binder\'s straight-line and logarithmic fits, for the 88 problems solved by AI or with it · 1 figure = 40 researcher-years (one career; our unit)', rp(t, B + 20.0, B + 20.6));
+  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · mint: solved since May 2026 · 95 of 300 = almost a third', srcB(T_FALL0 - 0.4, b67(14.0)));
+  sl('Binder, 2 Dec 2026 · 32 = 31 named + 1 top-ten solve Binder does not name · ranks over 100 dimmed', srcB(b67(14.0), b67(19.6)));
+  sl('Binder\'s straight-line and logarithmic fits, for the 88 problems solved by AI or with it · 1 figure = 40 researcher-years (one career; our unit)', rp(t, b67(20.0), b67(20.6)));
 
   // one hard key from the upper left: a brightness falloff (no blur, no glow)
   const kg = ctx.createRadialGradient(150, 0, 0, 150, 0, 2400);

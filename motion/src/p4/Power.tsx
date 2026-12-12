@@ -13,7 +13,8 @@
 // RETIME: the beats inside "A terawatt is about the average output of China's whole power system, the largest in the world." are
 // FRACTIONS of it (SENT below), from cue('L91','terawatt',2) to cue('L91','By'); every other beat is a word cue. SENT set for the
 // 11 Dec re-take (Review 6): the camera leaves for China on "is about", lands on "whole"; the plants appear on "of China's",
-// pour into the 1 TW disc on "system,", and the data-centre sliver lands on "world." (sentence 21.41 -> 27.05 s).
+// pour into the 1 TW disc on "system,", and the data-centre sliver lands on "world." (sentence 21.41 -> 27.05 s; paced 12 Dec:
+// 22.17 -> 27.81 s, a uniform shift, so the fractions still land on the same words).
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {geoEquirectangular, geoPath} from 'd3-geo';

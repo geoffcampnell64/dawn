@@ -16,7 +16,7 @@ import {DualUseList} from './DualUse';                           // N25: the dua
 import {DesignEngine} from './DesignEngine';                     // batch 4: P2-017 one design engine, two targets
 import {C2Battle, SeaGiuk} from './DualUseMaps';                 // review 7 batch 4: real-ground C2 battlefield + GIUK sensor chart
 import {FeedsTailored, Handover} from './DualUseHumans';          // review 7 batch 4: one synthetic presenter per viewer + the command hand-off
-import {Caption, Clip, lineStart, pcue} from './kit';
+import {Caption, Clip, W2, W43, lineStart, pcue} from './kit';
 import {Leaked, ReadLittle} from './Dec26';                  // 11 Dec L41 re-take: P2-007b, P2-009b
 
 // real footage, graded with tools/gen/finish_clip.py into public/p2a (sources: docs/sources_P2.md)
@@ -30,24 +30,25 @@ export type ShotProps = {at: number; dur: number};
 export type Shot = {id: string; a: number; b: number; C: React.FC<ShotProps>; w?: [number, number][]; o?: number};
 
 // 11 Dec: L41 re-recorded with two new sentences (P2-007b leaked answer, P2-009b read very little); L41 shots re-landed on the
-// new words; everything from L43 on moves by D43 (= +17.92 s) against the take it was cut on (old L43 start 99.019).
-const D43 = lineStart('L43') - 99.019;
+// new words; everything from L43 on moved by D43 (= +17.92 s) against the take it was cut on (old L43 start 99.019).
+// 12 Dec pacing: numbers on the old Part timeline go through W2; the L43+ numbers (pre-11 Dec take) through W43 (= W2(x + 17.92)).
 const IN_DEC = pcue('L41', 'December') - 0.42, IT_CAN = pcue('L41', 'weaken') - 0.44, OR = pcue('L41', 'Or', 2) - 0.062, ANTH2 = pcue('L41', 'Anthropic', 2) - 0.1;
 const SOME = pcue('L41', 'Some', 2) - 0.1, PEOPLE = pcue('L41', 'People', 2) - 0.185, IN_SIM = pcue('L41', 'simulation') - 0.565, END41 = lineStart('L43') - 0.089;
-const mv = (id: string, a: number, b: number, C: React.FC<ShotProps>): Shot => ({id, a: a + D43, b: b + D43, C, o: a});
-// same cut points, but the shot gets the NEW Part time as `at` (its cues are pcue() words on the 11 Dec take)
-const nw = (id: string, a: number, b: number, C: React.FC<ShotProps>): Shot => ({id, a: a + D43, b: b + D43, C});
+// 12 Dec: mv shots now get the paced Part time as `at` too (their own numbers are wrapped in W43), so mv = nw
+const mv = (id: string, a: number, b: number, C: React.FC<ShotProps>): Shot => ({id, a: W43(a), b: W43(b), C});
+// same cut points, but the shot gets the NEW Part time as `at` (its cues are pcue() words)
+const nw = (id: string, a: number, b: number, C: React.FC<ShotProps>): Shot => ({id, a: W43(a), b: W43(b), C});
 
 export const SHOTS: Shot[] = [
   {id: 'P2-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent over the campus (cardout/CardExit)
-  {id: 'P2-002 stretch', a: NEXT_IN, b: 10.6, C: Stretch},         // starts under the card's dissolve; dives into P2-003's first mind (audit R1: no campus reuse)
-  {id: 'P2-003 takeoff+lineage', a: 10.6, b: 57.75, C: Takeoff},   // Minds -> lineage (21.63-52.99) -> Minds, one continuous shot
-  {id: 'P2-007 unseen (test light)', a: 57.75, b: IN_DEC, C: Unseen,                 // review 5 N16-N17, to the sprawl after "tested."
-    w: [[57.75, 57.75], [pcue('L41', 'hard'), 60.2], [pcue('L41', 'happening'), 61.44], [pcue('L41', 'learn'), 62.99], [pcue('L41', 'tested'), 65.31], [IN_DEC, 65.9]]},
+  {id: 'P2-002 stretch', a: NEXT_IN, b: W2(10.6), C: Stretch},         // starts under the card's dissolve; dives into P2-003's first mind (audit R1: no campus reuse)
+  {id: 'P2-003 takeoff+lineage', a: W2(10.6), b: W2(57.75), C: Takeoff},   // Minds -> lineage (21.63-52.99) -> Minds, one continuous shot
+  {id: 'P2-007 unseen (test light)', a: W2(57.75), b: IN_DEC, C: Unseen,                 // review 5 N16-N17, to the sprawl after "tested."
+    w: [[W2(57.75), 57.75], [pcue('L41', 'hard'), 60.2], [pcue('L41', 'happening'), 61.44], [pcue('L41', 'learn'), 62.99], [pcue('L41', 'tested'), 65.31], [IN_DEC, 65.9]]},
   {id: 'P2-007b leaked answer', a: IN_DEC, b: IT_CAN, C: Leaked},                     // 11 Dec: report p.34, 59% real vs 17% test-looking
   {id: 'P2-008 unseen (successor, copy)', a: IT_CAN, b: OR, C: Unseen,              // review 5 N18-N19
     w: [[IT_CAN, 66.0], [pcue('L41', 'weaken'), 66.31], [pcue('L41', 'safety'), 66.86], [pcue('L41', 'successor'), 67.95], [pcue('L41', 'copy'), 69.0],
-      [pcue('L41', 'somewhere'), 69.64], [pcue('L41', 'never'), 70.31], [pcue('L41', 'never') + 0.68, 70.88], [OR, 71.493]]},
+      [pcue('L41', 'somewhere'), 69.64], [pcue('L41', 'never'), 70.31], [pcue('L41', 'be', 4), 70.88], [OR, 71.493]]},   // 'be' 4 = "be." (was never + 0.68)
   {id: 'P2-009 approvals', a: OR, b: ANTH2, C: Approvals,                             // review 5 N20
     w: [[OR, 71.493], [pcue('L41', 'approving'), 73.72], [pcue('L41', 'longer') - 0.16, 75.0], [pcue('L41', 'approval'), 76.44], [ANTH2, 78.106]]},
   {id: 'P2-009b read very little', a: ANTH2, b: SOME, C: ReadLittle},                // 11 Dec: report p.11 + the reader under the agents' stream
@@ -61,10 +62,10 @@ export const SHOTS: Shot[] = [
   mv('P2-014a tls', 115.30, 118.08, Tls),
   mv('P2-014b grid', 118.08, 120.83, Grid),
   mv('P2-015 statements', 120.83, 147.45, PaperStatements),   // v06: every highlight held >= 1.2 s (N23)
-  {id: 'P2-017 design', a: 147.45 + D43, b: 154.48 + D43, C: DesignEngine},   // batch 4: one engine, the target swings from a disease protein to human cells (live word cues)
+  {id: 'P2-017 design', a: W43(147.45), b: W43(154.48), C: DesignEngine},   // batch 4: one engine, the target swings from a disease protein to human cells (live word cues)
   mv('P2-018 mirror', 154.48, 164.08, Mirror),                // N24: abundance contrast added
   mv('P2-019a holes', 164.08, 167.83, Holes),                // batch 4: ends 0.5 s after the attack path lands; the list takes the rest
-  {id: 'P2-019b dual-use list', a: 167.83 + D43, b: 171.48 + D43, C: DualUseList},   // N25; batch 4: in on 'just as fast for attackers', held 3.65 s to 'Drone'
+  {id: 'P2-019b dual-use list', a: W43(167.83), b: W43(171.48), C: DualUseList},   // N25; batch 4: in on 'just as fast for attackers', held 3.65 s to 'Drone'
   nw('P2-019c swarm C2', 171.48, 174.72, C2Battle),           // batch 4: C2 screen on real terrain, APP-6 units, swarm tracks, moving front (was SwarmC2)
   nw('P2-019d transparent sea', 174.72, 179.48, SeaGiuk),    // batch 4: GIUK bathymetric chart, arrays + cable sensing, every sub held (was TransparentSea)
   nw('P2-020 feeds', 179.48, 188.23, FeedsTailored),         // batch 4: one synthetic presenter, a video per viewer, the AI plan, small group vs state (was FeedsDeepfake)

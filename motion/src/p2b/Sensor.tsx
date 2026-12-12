@@ -8,9 +8,9 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, EMB, Head, Lab, MIST, STEEL, STEEL_D, WHITE, cue, hash, smooth, snap, u01, useT, D49} from './kit';
+import {Caption, EMB, Head, Lab, MIST, STEEL, STEEL_D, WHITE, cue, hash, smooth, snap, u01, useT, D49, ws} from './kit';
 
-const AT = 87.95 + D49;
+const AT = ws(87.95 + D49);
 const RK = {x: 360, y: 270, w: 330, h: 640};            // the rack (front)
 const BX = {x: 760, y: 300, w: 250, h: 170};            // the sensor box, clamped on the feed
 const FEED = 560;                                        // x of the power feed coming down into the rack

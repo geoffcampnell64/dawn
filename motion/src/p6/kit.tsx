@@ -7,6 +7,8 @@ import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
 import linesJson from '../../../vo/P6/lines.json';
 import wordsJson from '../../../vo/P6/words.json';
+import W6pts from '../../../vo/P6/warp.json';
+import {makeWarp} from '../lib/warp';
 import {onScreen} from '../credits';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -23,6 +25,10 @@ export const HEAT = {hot: '#E46C26', red: '#CD3313', deep: '#8C2A1F', dim: '#490
 export const EMB = {hot: '#E46C26', ember: '#DE531E', red: '#AE2E1F', dim: '#6D241C'};                      // people
 export const STEEL = '#AFB7C2', STEEL_D = '#7A8498';                                                         // neutral
 export const TODAY = 2026 + 11.5 / 12;                                                                       // Dec 2026
+
+// pacing warp (12 Dec, tools/vo/pace_all.py): old Part seconds -> new. Wrap every time written as a number on the OLD timeline;
+// never wrap cue()/lineStart() (already on the new timeline)
+export const W6 = makeWarp(W6pts);
 
 // Part seconds of the current frame inside a shot that starts at `at`
 export const useT = (at: number) => at + useCurrentFrame() / FPS;

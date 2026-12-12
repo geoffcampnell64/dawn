@@ -107,9 +107,11 @@ export const Petri: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/petri.mp4" push={0.04} /><Floor />
     <Label t="meat grown from animal cells" sub="at the price of farmed meat, late 2030s (in this version)" o={fade(s, at + 0.2, at + 0.6)} />
     </F>; };
-export const Drip: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L117', 'thirty');
+// 12 Dec pacing: "water for each plant" came in 1.6 s into the shot, 0.57 s before "irrigation (that waters each plant)"; the
+// sentence pause before "Crops" now opens the shot earlier, so the label keys to the word instead of the shot start.
+export const Drip: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L117', 'thirty'), tIrr = cue('L117', 'irrigation') - 0.57;
   return <F><Still25 img="p5/drip.jpg" push={0.08} drift={[0.02, 0.006]} /><Floor />
-    <Label t="water for each plant" o={fade(s, at + 1.6, at + 2.1) * (1 - fade(s, t30 - 0.6, t30 - 0.2))} />
+    <Label t="water for each plant" o={fade(s, tIrr, tIrr + 0.5) * (1 - fade(s, t30 - 0.6, t30 - 0.2))} />
     <Label t="about 30 % less water" sub="agriculture, in this version" o={fade(s, t30 - 0.2, t30 + 0.3)} />
     </F>; };
 

@@ -9,7 +9,7 @@ import {P2B_AT} from './kit';
 import lines from '../../../vo/P2/lines.json';
 
 const L61 = lines.lines.find((l) => l.line === 'L61')!;
-export const P2B_END = L61.start + L61.dur - P2B_AT + 2.0;     // L61 ends at 525.258 Part time (span 303.375; 11 Dec (2) L61 re-take +2.795 s); ~2 s tail on the coin, then black
+export const P2B_END = L61.start + L61.dur - P2B_AT + 2.0;     // L61 ends at 548.552 Part time (12 Dec paced; span 318.925; was 525.258 / 303.375); ~2 s tail on the coin, then black
 export const P2B_FRAMES = Math.round(P2B_END * FPS);
 
 export const P2B: React.FC<{voice?: boolean}> = ({voice = false}) => <AbsoluteFill style={{background: '#000'}}>

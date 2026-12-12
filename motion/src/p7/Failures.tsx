@@ -13,15 +13,19 @@
 // 11.34 they return, "the slower failures" · "years" 12.86 "over years" · the clock reaches 2041 at 13.07; last ends land ~13.7.
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {Caption, EMB, F_MACHINE, F_NARRATOR, FPS, H, MIST, STEEL, W, WHITE, cue, fade, hash, smooth, u01} from './kit';
+import {Caption, EMB, F_MACHINE, F_NARRATOR, FPS, H, MIST, STEEL, W, W7, WHITE, cue, fade, hash, smooth, u01} from './kit';
 import D from './wg5_pact_bad.json';
+import W7pts from '../../../vo/P7/warp.json';
+import {makeWarp} from '../lib/warp';
 
 const COOL = '#8FE3FF', COOL_HI = '#E8FBFF';                          // P2-011's "lost control" ink
 const WARM = EMB.hot, WARM_HI = '#FFC49A';                            // ember: people's decisions
 const TODAY = 2026 + 11.5 / 12, YEND = 2041.0;
-const SPEED = 1.85, T27 = 5.5;                                        // simulated years per second (constant); 2027.0 at T27
-const clock = (t: number) => Math.max(TODAY, Math.min(YEND, 2027 + SPEED * (t - T27)));
-const tAt = (y: number) => T27 + (y - 2027) / SPEED;                  // Part time at which the clock reaches year y
+const SPEED = 1.85, T27 = 5.5;                                        // simulated years per second (constant); 2027.0 at T27 (old Part seconds)
+// paced narration (12 Dec): the clock was timed on the old Part timeline; it now runs through the warp (W7, and its inverse W7i)
+const W7i = makeWarp((W7pts as number[][]).map(([o, n]) => [n, o]));
+const clock = (t: number) => Math.max(TODAY, Math.min(YEND, 2027 + SPEED * (W7i(t) - T27)));
+const tAt = (y: number) => W7(T27 + (y - 2027) / SPEED);              // Part time at which the clock reaches year y
 const PL = 270, PR = 1690, PT = 280, PB = 560, BASE = 840, PILE_S = 0.38;   // G9 (11 Dec (2)): BASE 900 -> 840, axis years end above y 880;   // threads above, the year columns below (711 runs -> 270 px)
 const xp = (y: number) => PL + (y - TODAY) / (YEND - TODAY) * (PR - PL);
 const YC = (PT + PB) / 2;

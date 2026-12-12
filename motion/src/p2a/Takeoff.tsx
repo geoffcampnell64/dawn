@@ -25,28 +25,28 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
-import {Caption, DRIFT, EMB, hash, smooth, snap, u01} from './kit';
+import {Caption, DRIFT, EMB, W2, hash, smooth, snap, u01} from './kit';
 import {buildPerson, drawPerson} from '../abstract/People';
 
-const AT = 10.6;
+const AT = W2(10.6);                                  // 12 Dec pacing: every Part time below was measured on the old timeline: W2
 const NG = 10;
 // spawn times (Part s): gen 2 on "trained", then the accelerating run on "Each generation arrives faster … check the last"
-const BORN = [-20, 13.0, 33.39, 34.0, 34.5, 34.95, 35.35, 35.7, 36.0, 36.3];
+const BORN = [-20, 13.0, 33.39, 34.0, 34.5, 34.95, 35.35, 35.7, 36.0, 36.3].map((b) => (b < 0 ? b : W2(b)));
 const GR = Array.from({length: NG}, (_, i) => 175 + 9 * i);                       // each generation a little bigger
 const GX = (() => { const x = [0]; for (let i = 1; i < NG; i++) x.push(x[i - 1] + (i === 1 ? 720 : 470)); return x; })();
 const GY = Array.from({length: NG}, (_, i) => (i % 2 ? 40 : -30) * (i > 1 ? 1 : 0.4));
-const RELAY_T = [16.99, 18.35, 18.99, 20.83];                                     // data, tasks, grades, safety tests
+const RELAY_T = [16.99, 18.35, 18.99, 20.83].map(W2);                                     // data, tasks, grades, safety tests
 const RELAY_L = ['training data', 'practice tasks', 'grades', 'safety tests'];
 const RELAY_INK = [1, 3, 5, 6];
-const CARRY_AT = 28.43, FENCE_AT = 54.27, SI_AT = 52.67, ELECT_AT = 56.15;
+const CARRY_AT = W2(28.43), FENCE_AT = W2(54.27), SI_AT = W2(52.67), ELECT_AT = W2(56.15);
 
 // ---- the lineage (illustrative) --------------------------------------------------------------------------------------
-const L_IN0 = 21.63, L_IN1 = 22.75, L_OUT0 = 51.99, L_OUT1 = 53.0;
+const L_IN0 = W2(21.63), L_IN1 = W2(22.75), L_OUT0 = W2(51.99), L_OUT1 = W2(53.0);
 const lam = (t: number) => smooth(u01(t, L_IN0, L_IN1)) * (1 - smooth(u01(t, L_OUT0, L_OUT1)));
 // the Minds-only marks (links, relays, people, labels) clear quickly as the lineage forms and return once the minds are home
-const mOnly = (t: number) => (t < 40 ? 1 - smooth(u01(t, L_IN0, L_IN0 + 0.3)) : smooth(u01(t, L_OUT1 - 0.35, L_OUT1)));
+const mOnly = (t: number) => (t < W2(40) ? 1 - smooth(u01(t, L_IN0, L_IN0 + 0.3)) : smooth(u01(t, L_OUT1 - 0.35, L_OUT1)));
 // lineage camera: framed on generations 1-2, then pulled back to the whole axis as "Each generation arrives faster"
-const lcam = (t: number) => { const u = smooth(u01(t, 32.91, 36.6)), fl = 1 - smooth(u01(t, F_OUT0, F_OUT0 + 0.95));
+const lcam = (t: number) => { const u = smooth(u01(t, W2(32.91), W2(36.6))), fl = 1 - smooth(u01(t, F_OUT0, F_OUT0 + 0.95));
   return {s: 1.75 + (1 - 1.75) * u, cx: 560 + (960 - 560) * u, cy: 405 + 65 * fl + (540 - 405) * u}; };
 const V = (t: number, x: number, y: number) => { const c = lcam(t); return {x: (x - c.cx) * c.s + W / 2, y: (y - c.cy) * c.s + H / 2, s: c.s}; };
 const MON = [0, 5, 8.5, 11, 12.8, 14.1, 15.05, 15.75, 16.25, 16.7];               // months from Jan 2027 (gaps 5 -> ½)
@@ -55,10 +55,10 @@ const gx = (i: number) => AX0 + MON[i] * PXM;
 const RL = Array.from({length: NG}, (_, i) => 66 - 2.2 * i);                      // lineage mind size (drawMind R)
 const OUT = Array.from({length: NG}, (_, i) => 34 * Math.pow(1.28, i)), REV = 13; // output grows; review stays the same
 const DR = [8, 22, 42, 70, 106, 150, 205, 270, 345, 430].map((d) => d * 0.72);                        // goal offset below the intent line (px): compounding (review 5 N15)
-const C_PEOPLE = 21.87, C_SAMPLE = 22.63, C_PRODUCES = 23.39, C_GOALS = 25.07, C_DRIFTED = 25.51, C_INTENDED = 26.59,
-  C_MAKERS = 26.99, C_DRIFT = 28.43, C_EVERY = 29.63, C_LEARNS = 31.87, C_EACH = 32.91, C_FASTER = 34.32, C_TEAM = 35.23,
-  C_CHECK = 36.11, C_SYSTEM = 38.19, C_MIS = 39.15, C_VISIBLE = 42.19, C_OUTSIDE = 42.59, C_EVEN = 43.79, C_EXACTLY = 44.75,
-  C_WHOSE = 47.39, C_INTENTIONS = 47.75, C_PEOPLE2 = 49.27, C_AGREED = 49.83, C_GOOD = 50.59;
+const C_PEOPLE = W2(21.87), C_SAMPLE = W2(22.63), C_PRODUCES = W2(23.39), C_GOALS = W2(25.07), C_DRIFTED = W2(25.51), C_INTENDED = W2(26.59),
+  C_MAKERS = W2(26.99), C_DRIFT = W2(28.43), C_EVERY = W2(29.63), C_LEARNS = W2(31.87), C_EACH = W2(32.91), C_FASTER = W2(34.32), C_TEAM = W2(35.23),
+  C_CHECK = W2(36.11), C_SYSTEM = W2(38.19), C_MIS = W2(39.15), C_VISIBLE = W2(42.19), C_OUTSIDE = W2(42.59), C_EVEN = W2(43.79), C_EXACTLY = W2(44.75),
+  C_WHOSE = W2(47.39), C_INTENTIONS = W2(47.75), C_PEOPLE2 = W2(49.27), C_AGREED = W2(49.83), C_GOOD = W2(50.59);
 // drift offset of generation i at time t (px below the intent line); 0 while it still matches
 const drOff = (i: number, t: number) => {
   const on = i === 0 ? smooth(u01(t, C_DRIFTED, C_DRIFTED + 0.7)) : i === 1 ? smooth(u01(t, C_LEARNS, C_LEARNS + 0.5)) : 1;
@@ -67,15 +67,15 @@ const drOff = (i: number, t: number) => {
 // which ink a mind shows: drifted (foreign DRIFT ink) or its own. "Visible from outside": the drift does not show.
 const driftedAt = (i: number, t: number) => {
   if (t >= C_OUTSIDE && t < L_OUT0) return false;
-  return i === 0 ? t >= 25.9 : i === 1 ? t >= C_LEARNS : true;
+  return i === 0 ? t >= W2(25.9) : i === 1 ? t >= C_LEARNS : true;
 };
 // the generation people are still checking: generation 1 at first; from "Each generation" they move on at a person's pace
-const checking = (t: number) => (t < 33.0 ? 0 : t < 35.0 ? 1 : 2);
+const checking = (t: number) => (t < W2(33.0) ? 0 : t < W2(35.0) ? 1 : 2);
 
 // camera keyframes for the MINDS parts: Part time -> world centre and zoom (eased between)
 const CAM: [number, number, number, number][] = [
-  [10.6, 0, 0, 1.18], [12.7, 40, 0, 1.12], [14.6, 360, 10, 0.98], [32.6, 372, 10, 1.0],
-  [38.6, GX[NG - 1] / 2 + 15, 40, 0.318], [57.8, GX[NG - 1] / 2 + 15, 40, 0.334],
+  [W2(10.6), 0, 0, 1.18], [W2(12.7), 40, 0, 1.12], [W2(14.6), 360, 10, 0.98], [W2(32.6), 372, 10, 1.0],
+  [W2(38.6), GX[NG - 1] / 2 + 15, 40, 0.318], [W2(57.8), GX[NG - 1] / 2 + 15, 40, 0.334],
 ];
 const cam = (t: number) => {
   let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
@@ -118,7 +118,7 @@ const CROWD = Array.from({length: 18}, (_, p) => ({x: 34 + (p % 3) * 52 + (hash(
 // Generation 1 pours out its work (documents, code, data tables: cool, machine) in a torrent that lands on a growing heap;
 // three reviewers at a desk beside it grab one item each, hold it up, tick it (warm) and put it on a small checked stack,
 // as fast as they can. The heap outgrows them, spills against their desk; the counters say it: produced thousands, checked a few.
-const F_IN = 21.7, F_OUT0 = 24.95, F_OUT1 = 25.35;
+const F_IN = W2(21.7), F_OUT0 = W2(24.95), F_OUT1 = W2(25.35);
 const FLOOR = 640, PILE_X = 300, DESK = {x0: 548, x1: 790}, STACK_X = 770;
 const SLOTS: [number, number][] = (() => { const a: [number, number, number][] = [];
   for (let r = 0; r < 18; r++) { const w = 380 - r * 20, n = Math.floor(w / 12); for (let q = 0; q < n; q++) a.push([PILE_X - w / 2 + (q + 0.5) * (w / n) + (hash(r, q) - 0.5) * 6, FLOOR - 6 - r * 9 + (hash(q, r) - 0.5) * 4, r + 2.5 * hash(q * 7 + r, 3)]); }
@@ -139,7 +139,7 @@ const drawItem = (ctx: CanvasRenderingContext2D, kind: number, x: number, y: num
   ctx.restore();
 };
 // a reviewer's cycle (P s): reach into the heap, lift the item to the eye, tick it, drop it on the checked stack
-const REV_P = 1.05, REV_T0 = 22.05;
+const REV_P = 1.05, REV_T0 = W2(22.05);
 const REVX = [600, 662, 724];
 const revCycle = (i: number, t: number) => { const s = t - REV_T0 - i * 0.33; return s < 0 ? {n: 0, u: -1} : {n: Math.floor(s / REV_P), u: (s % REV_P) / REV_P}; };
 export const checkedAt = (t: number) => [0, 1, 2].reduce((n, i) => n + revCycle(i, t).n, 0);
@@ -162,7 +162,7 @@ const floodScene = (ctx: CanvasRenderingContext2D, t: number, L: number, ppl: Re
   const nc = checkedAt(t);
   for (let q = 0; q < nc; q++) { const v = V(t, STACK_X + (hash(q, 31) - 0.5) * 6, FLOOR - 13 - q * 3.2); drawItem(ctx, Math.floor(hash(q, 32) * 3), v.x, v.y, v.s * 0.8, (hash(q, 33) - 0.5) * 0.2, fo, q + 900, 1); }
   REVX.forEach((rx, i) => {
-    const c = revCycle(i, t), p = V(t, rx, FLOOR), h = 64 * vs, on = smooth(u01(t, 21.87 + i * 0.1, 22.2 + i * 0.1));
+    const c = revCycle(i, t), p = V(t, rx, FLOOR), h = 64 * vs, on = smooth(u01(t, W2(21.87) + i * 0.1, W2(22.2) + i * 0.1));
     if (on <= 0) return;
     let arm: {x: number; y: number; ext: number} | undefined, item: [number, number, number] | undefined, turn = -0.6, write = 0.2;
     if (c.u >= 0) {
@@ -268,9 +268,9 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {L > 0.005 && <Lineage t={t} L={L} mpos={lpos} />}
-    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, 26.6, 27.4)) * Mo, 24))}
-    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, 10.8, 11.6) * (1 - u01(t, 32.6, 33.2)) * Mo, 22)}
-    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, 13.6, 14.2) * (1 - u01(t, 32.6, 33.2)) * Mo, 22)}
+    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, W2(26.6), W2(27.4))) * Mo, 24))}
+    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, W2(10.8), W2(11.6)) * (1 - u01(t, W2(32.6), W2(33.2))) * Mo, 22)}
+    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, W2(13.6), W2(14.2)) * (1 - u01(t, W2(32.6), W2(33.2))) * Mo, 22)}
     {lab(Math.min(si.x - 150, W - 470), si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * Mo, 26)}
     {lab(sx(GX[0] - 330) + 4, sy(-430) - 44, 'one private company', '#F5E6DE', fence, 28)}
     {lab(sx(GX[0] - 330) + 4, sy(560) + 16, 'whose leaders nobody elected', '#F5E6DE', smooth(u01(t, ELECT_AT, ELECT_AT + 0.4)), 26)}
@@ -283,7 +283,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   const born = BORN.map((b, i) => (i < 2 ? 1 : snap(u01(t, b, b + 0.35))));
   const last = born.reduce((k, b, i) => (b > 0 ? i : k), 0);
   const grow = (i: number) => (i < 2 ? smooth(u01(t, L_IN0 + 0.3, L_IN1 + 0.2)) : snap(u01(t, BORN[i] + 0.05, BORN[i] + 0.5)));
-  const ax = smooth(u01(t, L_IN0 + 0.2, L_IN1)), axT = smooth(u01(t, 35.4, 36.2));             // the dates arrive as the camera settles
+  const ax = smooth(u01(t, L_IN0 + 0.2, L_IN1)), axT = smooth(u01(t, W2(35.4), W2(36.2)));             // the dates arrive as the camera settles
   const fadeAt = (a: number, b: number) => smooth(u01(t, a, a + 0.35)) * (1 - smooth(u01(t, b, b + 0.4)));
   const outside = 1 - 0.85 * smooth(u01(t, C_VISIBLE, C_OUTSIDE + 0.2));                   // drift hidden from outside
   const goalVis = smooth(u01(t, C_GOALS, C_GOALS + 0.3)) * outside * (1 - smooth(u01(t, C_EXACTLY + 0.6, C_EXACTLY + 1.2)));
@@ -307,7 +307,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {/* the makers' intent: warm (people), dashed, drawn out of the makers */}
     <line x1={mk.x + 30} x2={mk.x + 30 + (AX1 + 60 - mk.x) * intent} y1={IY} y2={IY} stroke={HOT} strokeWidth={2} strokeDasharray="7 8" opacity={0.85} />
     {mono(gx(1) + 80, IY - 14, 'what its makers intended', HOT, fadeAt(C_MAKERS, C_EACH), 26)}
-    {mono(AX1 + 60, IY - 75, 'what its makers intended', HOT, fadeAt(36.3, C_EVEN - 0.3), 26, 'end')}
+    {mono(AX1 + 60, IY - 75, 'what its makers intended', HOT, fadeAt(W2(36.3), C_EVEN - 0.3), 26, 'end')}
     {mono(AX1 + 60, IY - 75, 'what its makers intend, exactly', HOT, fadeAt(C_EXACTLY, C_WHOSE - 0.2), 26, 'end')}
     {mono(mk.x - 52, IY - 30, 'its makers', HOT, Math.max(fadeAt(C_INTENDED + 0.2, C_EACH), fadeAt(C_WHOSE, C_PEOPLE2 - 0.2)), 24)}
     {mono(mk.x - 20, IY + 96, 'whose intentions?', WHITE, fadeAt(C_INTENTIONS, C_PEOPLE2 - 0.2), 32)}
@@ -340,7 +340,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {mono((gx(0) + gx(1)) / 2, IY - 178, 'everything it hands down:', '#9FEFFF', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
     {mono(gx(1) + 50, IY + DR[1] + 40, 'generation 2 learns it', DRIFT, fadeAt(C_LEARNS, C_EACH + 0.3), 24)}
     {/* gaps between generations: months -> weeks */}
-    {gaps.map(([i, s, at]) => { const o = smooth(u01(t, Math.max(at, BORN[i + 1], 35.6), Math.max(at, BORN[i + 1], 35.6) + 0.3)); return o > 0 && <g key={i} opacity={o}>
+    {gaps.map(([i, s, at]) => { const o = smooth(u01(t, Math.max(at, BORN[i + 1], W2(35.6)), Math.max(at, BORN[i + 1], W2(35.6)) + 0.3)); return o > 0 && <g key={i} opacity={o}>
       <line x1={gx(i)} x2={gx(i + 1)} y1={AY + 62} y2={AY + 62} stroke={WHITE} strokeWidth={1} opacity={0.6} />
       <line x1={gx(i)} x2={gx(i)} y1={AY + 56} y2={AY + 68} stroke={WHITE} opacity={0.6} /><line x1={gx(i + 1)} x2={gx(i + 1)} y1={AY + 56} y2={AY + 68} stroke={WHITE} opacity={0.6} />
       {mono(i === 8 ? gx(i + 1) + 12 : (gx(i) + gx(i + 1)) / 2, i === 8 ? AY + 70 : AY + 92, s, WHITE, 1, 22, i === 8 ? 'start' : 'middle')}</g>; })}

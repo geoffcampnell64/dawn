@@ -10,7 +10,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import climate from './data/climate.json';
 import co2 from './data/co2_mlo.json';
-import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 
 const EM = climate.emis as [number, number][];
 const TP = climate.temp as [number, number][];
@@ -268,7 +268,7 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
   const k350 = snap(u01(s, C.three - 0.1, C.fifty2 + 0.3));
   const kGap = snap(u01(s, C.far - 0.2, C.harder));
   const pk = fade(s, C.nine - 0.2, C.nine + 0.3) * (simHead >= PK.x ? 1 : 0);
-  const push = lerp(1, 1.035, u01(s, at, at + 17.1));
+  const push = lerp(1, 1.035, u01(s, at, W6(234.94)));                                // over the shot (old at + 17.1, warped)
   const endV = SIM_M[SIM_M.length - 1][1], xEnd = 2041.4;
   const lab = (x: number, y: number, t: string, o: number, anchor: 'start' | 'middle' | 'end' = 'start', size = 20) =>
     <text x={x} y={y} fill="#E6DDD0" fontSize={size} textAnchor={anchor} fontFamily={MONO} opacity={o} style={{paintOrder: 'stroke'}} stroke="#000" strokeWidth={4} strokeOpacity={0.55}>{t}</text>;

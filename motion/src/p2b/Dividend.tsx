@@ -6,9 +6,9 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {INKS} from '../abstract/Neural';
-import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, rng, smooth, snap, u01, useCanvas, useT, D49, D55} from './kit';
+import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, rng, smooth, snap, u01, useCanvas, useT, D49, D55, ws} from './kit';
 
-const AT = 216.215 + D49 + D55;
+const AT = ws(216.215 + D49 + D55), M_END = ws(216.215 + 24.0 + D49 + D55);   // 12 Dec pacing: old span times through ws(); M_END = old AT + 24 (the measure's end, 0.4 s before the cut)
 const FUND = {x: 840, y: 285, w: 200, h: 170};
 const SRC = [{x: 140, y: 250, w: 300, h: 90}, {x: 140, y: 410, w: 300, h: 90}];
 const CIT = {x: 1300, y: 245, w: 500, h: 260};
@@ -30,9 +30,9 @@ export const Dividend: React.FC = () => {
     trig: cue('L59', 'triggers'), fight: cue('L59', 'fight')}), []);
   const nodes = useMemo(() => SRC.map((b, k) => { const r = rng(300 + k); return Array.from({length: 60}, () => ({x: b.x + r() * b.w, y: b.y + r() * b.h, c: 1 + Math.floor(r() * 6), ph: r() * 9})); }), []);
   // the agency's measure (share of work changed) runs from "as work changes" to the end; steps when it crosses thresholds
-  const m = (x: number) => smooth(u01(x, c.work - 0.6, AT + 24.0)) * 0.96;
+  const m = (x: number) => smooth(u01(x, c.work - 0.6, M_END)) * 0.96;
   const TH = [0.12, 0.36, 0.62, 0.88];
-  const tx = (x: number) => CH.l + (CH.r - CH.l) * Math.max(0, Math.min(1, (x - (c.work - 0.6)) / (AT + 24.0 - (c.work - 0.6))));
+  const tx = (x: number) => CH.l + (CH.r - CH.l) * Math.max(0, Math.min(1, (x - (c.work - 0.6)) / (M_END - (c.work - 0.6))));
   const level = (x: number) => 1 + TH.filter((h) => m(x) >= h).length;       // 1 = from the start, 5 = full dividend
   const fundOn = smooth(u01(t, c.fund, c.fund + 0.5)), payOn = smooth(u01(t, c.pays, c.pays + 0.6));
   const levOn = [smooth(u01(t, c.comp, c.comp + 0.5)), smooth(u01(t, c.use, c.use + 0.5))];

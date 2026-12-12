@@ -1,15 +1,14 @@
 #!/bin/bash
-# P7 v10 (12 Dec) = v09 + the reversed burst picks up the real NASA solar-array circle. Output: renders/P7/P7_v10.mp4.
-
+# paced narration (tools/vo/pace_all.py), hard-coded times and sfx warped; supersedes 9l3_P7_v10.sh
 set -euo pipefail
 ROOT=/home/user/Dawn; cd $ROOT
 COMP=P7; ENTRY=src/p7/entry.tsx; CH=480
 # P7_FRAMES = round((last line start + dur + 2.0) * 24), as in src/p7/P7.tsx
 NF=$(python3 -I -c "import json; l=json.load(open('$ROOT/vo/P7/lines.json'))['lines'][-1]; print(round((l['start']+l['dur']+2.0)*24))")
-PIC=renders/P7/_${COMP}_v10_picture.mp4; OUT=renders/P7/${COMP}_v10.mp4
+PIC=renders/P7/_${COMP}_v11_picture.mp4; OUT=renders/P7/${COMP}_v11.mp4
 BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 HASH=$(cd $ROOT/motion && find src -type f -print0 | sort -z | xargs -0 md5sum | md5sum | cut -c1-10)
-W=$ROOT/renders/_chunks/${COMP}_v10-$HASH; B=$W/bundle; P=$W/public
+W=$ROOT/renders/_chunks/${COMP}_v11-$HASH; B=$W/bundle; P=$W/public
 mkdir -p renders/P7 $W
 cd $ROOT/motion
 if [ ! -f $B/index.html ]; then

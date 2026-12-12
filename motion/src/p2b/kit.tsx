@@ -6,12 +6,16 @@ import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideo
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
 import linesJson from '../../../vo/P2/lines.json';
 import wordsJson from '../../../vo/P2/words.json';
+import linesPre from '../../../vo/P2/prepace/lines.json';
+import wordsPre from '../../../vo/P2/prepace/words.json';
+import W2pts from '../../../vo/P2/warp.json';
+import {makeWarp} from '../lib/warp';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {useLayoutEffect, useRef} from 'react';
 import {H as HH, W as WW} from '../lib/theme';
 import {onScreen} from '../credits';
 
-export const P2B_AT = (linesJson as {lines: {line: string; start: number}[]}).lines.find((l) => l.line === 'L47')!.start;   // 221.883 (11 Dec L41 re-take; was 203.963)
+export const P2B_AT = (linesJson as {lines: {line: string; start: number}[]}).lines.find((l) => l.line === 'L47')!.start;   // 229.627 (12 Dec paced; 221.883 before)
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));        // hard ease-out (the minds' snap)
 export const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -62,13 +66,23 @@ export const PageCard: React.FC<{src: string; crop: [number, number, number, num
 const START: Record<string, number> = Object.fromEntries((linesJson as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
 const WORDS = wordsJson as unknown as Record<string, [string, number, number][]>;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-// L47 re-take (11 Dec, "in December 2026"): every shot from L49 on moves by D49 against the 46.101 s L49 start it was cut on
 export const lineSpan = (L: string) => START[L] - P2B_AT;
-export const D49 = lineSpan('L49') - 46.101;
+// 12 Dec pacing (tools/vo/pace_all.py, lib/warp.ts): W2 maps old (pre-pacing) Part Two seconds to paced ones. Every span time
+// written as a number below and in the shots was measured on the old span (old L47 start P2B_AT0 = 221.883): wrap it in ws().
+// cue()/lineSpan() are already paced (never wrap those). D49/D53/D55 are the 11 Dec re-take shifts, frozen on the OLD span
+// (computed from vo/P2/prepace), so `ws(x + D49)` = the paced span time of an old cut point.
+const START0: Record<string, number> = Object.fromEntries((linesPre as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
+const WORDS0 = wordsPre as unknown as Record<string, [string, number, number][]>;
+export const W2 = makeWarp(W2pts);
+export const P2B_AT0 = START0.L47;                                                       // 221.883
+export const ws = (s: number) => W2(P2B_AT0 + s) - P2B_AT;
+const lineSpan0 = (L: string) => START0[L] - P2B_AT0;
+// L47 re-take (11 Dec, "in December 2026"): every shot from L49 on moved by D49 against the 46.101 s L49 start it was cut on
+export const D49 = lineSpan0('L49') - 46.101;                                            // 12.147
 // L53 re-take (11 Dec, METR sentence): shots after "a real look at it." move by D53 (L53's own words, against "Most" at 30.08 s
 // in the take they were cut on); from L55 on by D55 (against the old L55 start, 146.238 + D49 in those coordinates)
-export const D53 = lineSpan('L53') + (WORDS.L53.find((w) => w[0] === 'Most')?.[1] ?? 30.08) - 30.08 - (97.029 + D49);
-export const D55 = lineSpan('L55') - (146.238 + D49);
+export const D53 = lineSpan0('L53') + (WORDS0.L53.find((w) => w[0] === 'Most')?.[1] ?? 30.08) - 30.08 - (97.029 + D49);   // 5.520
+export const D55 = lineSpan0('L55') - (146.238 + D49);                                   // 5.539
 export const cue = (L: string, w: string, n = 1, end = false) => {
   let k = 0;
   for (const [t, a, b] of WORDS[L]) if (norm(t).startsWith(norm(w)) && ++k === n) return START[L] - P2B_AT + (end ? b : a);

@@ -5,10 +5,10 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
-import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useT, D49} from './kit';
+import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useT, D49, ws} from './kit';
 import {CHIP} from './media';
 
-const AT = 58.753 + D49, END = 72.453 + D49;
+const AT = ws(58.753 + D49), END = ws(72.453 + D49);   // 12 Dec pacing: old span times through ws()
 
 export const Chip: React.FC = () => {
   const t = useT(AT);

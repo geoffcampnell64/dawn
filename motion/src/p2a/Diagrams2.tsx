@@ -3,7 +3,7 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
-import {Caption, EMB, MIST, WHITE, hash, rng, smooth, snap, u01} from './kit';
+import {Caption, EMB, MIST, W43, WHITE, hash, rng, smooth, snap, u01} from './kit';   // 12 Dec pacing: Mirror/Holes Part times (pre-11 Dec take) through W43
 
 // ---------------------------------------------------------------------------------------------------------------------
 // P2-018 (154.48 -> 164.08) "A synthetic cell built to make medicine is a step towards mirror life, organisms built from
@@ -54,22 +54,22 @@ const Mini: React.FC<{x: number; y: number; th: number; s: number; o: number}> =
 };
 export const Mirror: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
-  const th = 0.35 + (t - at) * 0.42, plane = smooth(u01(t, 157.76, 158.53)), twin = snap(u01(t, 159.96, 160.28));
-  const sep = 360 * smooth(u01(t, 157.53, 158.73)), cx = W / 2;
+  const th = 0.35 + (t - at) * 0.42, plane = smooth(u01(t, W43(157.76), W43(158.53))), twin = snap(u01(t, W43(159.96), W43(160.28)));
+  const sep = 360 * smooth(u01(t, W43(157.53), W43(158.73))), cx = W / 2;
   const field = useMemo(() => { const r = rng(2401), a: number[][] = []; while (a.length < 150) { const x = 70 + r() * 760, y = 210 + r() * 540; if (x < W / 2 - 60 && Math.hypot(x - 600, y - 468) > 220) a.push([x, y, r(), r()]); } return a; }, []);
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H}>
-      {field.map(([x, y, r1, r2], i) => { const o = smooth(u01(t, 155.0 + r1 * 1.3, 155.5 + r1 * 1.3)); if (o <= 0) return null;
+      {field.map(([x, y, r1, r2], i) => { const o = smooth(u01(t, W43(155.0) + r1 * 1.3, W43(155.5) + r1 * 1.3)); if (o <= 0) return null;
         return <Mini key={i} x={x + Math.sin(t * 0.3 + r2 * 6) * 6} y={y + Math.cos(t * 0.25 + r1 * 6) * 5} th={r2 * 6.28 + t * (0.2 + r1 * 0.3)} s={9 + r1 * 5} o={0.55 * o} />; })}
       <line x1={cx} x2={cx} y1={540 - 320 * plane} y2={540 + 250 * plane} stroke={WHITE} strokeOpacity={0.6} strokeWidth={1.2} />
       <Molecule cx={cx - sep} cy={468} th={th} mirror={false} scale={110} o={1} />
       {twin > 0 && <Molecule cx={cx + sep} cy={468} th={th} mirror scale={110} o={twin} />}
     </svg>
-    <div style={{position: 'absolute', left: 70, top: 118, padding: '2px 8px', background: 'rgba(0,0,0,0.8)', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: smooth(u01(t, 155.3, 155.8))}}>Earth's life: the L form, everywhere</div>
-    <div style={{position: 'absolute', left: 70, top: 158, padding: '2px 8px', background: 'rgba(0,0,0,0.8)', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: smooth(u01(t, 155.3, 155.8))}}>every protein in every known organism</div>
-    <div style={{position: 'absolute', left: cx + 60, top: 118, fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: smooth(u01(t, 160.3, 160.8))}}>mirror organisms: none known on Earth</div>
-    <div style={{position: 'absolute', left: cx + 60, top: 158, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: smooth(u01(t, 161.44, 161.94))}}>no immune system has ever met one</div>
-    <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 826, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, 154.83, 155.33)}}>L-alanine · the hand life builds proteins from</div>
+    <div style={{position: 'absolute', left: 70, top: 118, padding: '2px 8px', background: 'rgba(0,0,0,0.8)', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: smooth(u01(t, W43(155.3), W43(155.8)))}}>Earth's life: the L form, everywhere</div>
+    <div style={{position: 'absolute', left: 70, top: 158, padding: '2px 8px', background: 'rgba(0,0,0,0.8)', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: smooth(u01(t, W43(155.3), W43(155.8)))}}>every protein in every known organism</div>
+    <div style={{position: 'absolute', left: cx + 60, top: 118, fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: smooth(u01(t, W43(160.3), W43(160.8)))}}>mirror organisms: none known on Earth</div>
+    <div style={{position: 'absolute', left: cx + 60, top: 158, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: smooth(u01(t, W43(161.44), W43(161.94)))}}>no immune system has ever met one</div>
+    <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 826, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, W43(154.83), W43(155.33))}}>L-alanine · the hand life builds proteins from</div>
     <div style={{position: 'absolute', left: cx + sep - 400, width: 800, top: 826, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: twin}}>D-alanine · its mirror image</div>
     <div style={{position: 'absolute', left: cx + 14, top: 204, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: plane}}>mirror</div>
     <Caption tr top={40} t="Adamala et al., 'Confronting risks of mirror life', Science, December 2024 · alanine, one of the amino acids proteins are built from" />
@@ -98,12 +98,12 @@ const BUG = 7;
 export const Holes: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   const lh = 50, x0 = 240, y0 = 250;
-  const scanLine = Math.min(BUG, (t - 164.28) / 0.17), found = t >= 165.56;
-  const patch = snap(u01(t, 166.24, 166.53)), exploit = snap(u01(t, 167.04, 167.33));
+  const scanLine = Math.min(BUG, (t - W43(164.28)) / 0.17), found = t >= W43(165.56);
+  const patch = snap(u01(t, W43(166.24), W43(166.53))), exploit = snap(u01(t, W43(167.04), W43(167.33)));
   const by = y0 + BUG * lh;
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${1 + 0.04 * u01(t, at, 171.48)})`, transformOrigin: '40% 50%'}}>
-      {t >= 164.28 && !found && <div style={{position: 'absolute', left: x0 - 30, top: y0 + scanLine * lh - 6, width: 1060, height: lh, background: INKS[5], opacity: 0.18}} />}
+    <AbsoluteFill style={{transform: `scale(${1 + 0.04 * u01(t, at, W43(171.48))})`, transformOrigin: '40% 50%'}}>
+      {t >= W43(164.28) && !found && <div style={{position: 'absolute', left: x0 - 30, top: y0 + scanLine * lh - 6, width: 1060, height: lh, background: INKS[5], opacity: 0.18}} />}
       {CODE.map((l, i) => <div key={i} style={{position: 'absolute', left: x0, top: y0 + i * lh, fontFamily: F_MACHINE, fontSize: 30, whiteSpace: 'pre',
         color: i === BUG && found ? WHITE : '#AFB7C2'}}>{l}</div>)}
       {found && <div style={{position: 'absolute', left: x0 + 60, top: by - 6, width: 640, height: lh, border: `3px solid ${INKS[6]}`}} />}

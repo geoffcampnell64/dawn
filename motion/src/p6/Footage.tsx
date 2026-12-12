@@ -4,7 +4,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {easeInOut} from '../lib/theme';
-import {Caption, Clip, F_MACHINE, FPS, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, fade, lerp, rng, useT} from './kit';
+import {Caption, Clip, F_MACHINE, FPS, H, Lab, Label, Push, Shade, Still25, W, W6, WHITE, cue, fade, lerp, rng, useT} from './kit';
 
 // ---------- P6-007 L125 "Anyone without somewhere cool to go is then in danger within hours" ----------
 export const Street: React.FC = () => {
@@ -35,7 +35,7 @@ export const City: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = {heat: cue('L127', 'Heat'), nb: cue('L127', 'neighbourhood'), cool: cue('L127', 'cooling'), farm: cue('L127', 'farmers'), months: cue('L127', 'months'), ahead: cue('L127', 'ahead.', 1, true)};
   const keys: Key[] = [{t: at, x: 1700, y: 1350, k: 0.62}, {t: C.heat, x: 1900, y: 1500, k: 0.66}, {t: C.nb + 0.6, x: 2780, y: 2090, k: 1.55},
-    {t: C.farm - 0.2, x: 2800, y: 2080, k: 1.62}, {t: C.months + 0.2, x: 1500, y: 1350, k: 0.95}, {t: at + 13, x: 1420, y: 1320, k: 0.98}];
+    {t: C.farm - 0.2, x: 2800, y: 2080, k: 1.62}, {t: C.months + 0.2, x: 1500, y: 1350, k: 0.95}, {t: W6(93.39), x: 1420, y: 1320, k: 0.98}]   // last key: old at + 13, warped;
   const c = at0(keys, s), K = c.k;
   // keep the view inside the picture, below NASA's title bar (top 200 original px)
   const hw = W / 2 / K, hh = H / 2 / K;

@@ -12,7 +12,7 @@ import {geoEquirectangular, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import countries50 from 'world-atlas/countries-50m.json';
 import climate from './data/climate.json';
-import {Caption, F_MACHINE, HEAT, Lab, MIST, W, H, WHITE, cue, fade, lerp, smooth, u01, useT} from './kit';
+import {Caption, F_MACHINE, HEAT, Lab, MIST, W, W6, H, WHITE, cue, fade, lerp, smooth, u01, useT} from './kit';
 
 const proj = geoEquirectangular().scale(1800 / Math.PI).translate([1800, 900]);    // map space: x = (lon + 180) * 10, y = (90 - lat) * 10
 const gp = geoPath(proj);
@@ -31,7 +31,7 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
     people: cue('L125', 'people', 2, true), heat: cue('L125', 'heat'), approach: cue('L125', 'approaching'), stop: cue('L125', 'stop'), sweat: cue('L125', 'sweating', 1, true)}), []);
   const D3 = useMemo(() => [dOf(ID.india), dOf(ID.pakistan), dOf(ID.bangladesh)], []);
   // camera in map space: the region, centred so the subcontinent sits right of the text, a slow push
-  const k = 2.55 * (1 + 0.06 * smooth(u01(s, at, at + 15.7)));
+  const k = 2.55 * (1 + 0.06 * smooth(u01(s, at, W6(67.39))));   // over the shot (old at + 15.7, warped)
   const cx = 2585, cy = 665;
   const tx = W * 0.6 - cx * k, ty = H * 0.53 - cy * k;
   const lit = [fade(s, C.india, C.india + 0.4), fade(s, C.pak, C.pak + 0.4), fade(s, C.bang, C.bang + 0.4)];

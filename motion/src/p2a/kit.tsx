@@ -50,3 +50,15 @@ export const pcue = (L: string, w: string, n = 1, end = false) => {
   for (const [s, a, b] of WORDS[L]) if (normW(s).startsWith(normW(w)) && ++k === n) return START[L] + (end ? b : a);
   throw new Error(`cue not found: ${L} ${w} ${n}`);
 };
+
+// ---- 12 Dec pacing (tools/vo/pace_all.py, lib/warp.ts) ----
+// W2: old (pre-pacing) Part Two seconds -> paced Part Two seconds. Numbers written on the old timeline are wrapped in it;
+// pcue()/lineStart() are already paced (never wrap those).
+// W43: for the shots from L43 on, whose numbers were measured on the take with L43 at 99.019 (pre-11 Dec): + D43_0 (the
+// 11 Dec shift, frozen from the pre-pacing lines) puts them on the old Part timeline, then W2.
+import W2pts from '../../../vo/P2/warp.json';
+import linesPre from '../../../vo/P2/prepace/lines.json';
+import {makeWarp} from '../lib/warp';
+export const W2 = makeWarp(W2pts);
+export const D43_0 = (linesPre as {lines: {line: string; start: number}[]}).lines.find((l) => l.line === 'L43')!.start - 99.019;   // 17.92
+export const W43 = (t: number) => W2(t + D43_0);

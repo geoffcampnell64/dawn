@@ -14,7 +14,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import {Globe} from './Globe';
-import {Caption, Clip, F_MACHINE, F_NARRATOR, FPS, H, HEAT, Lab, Label, MIST, STEEL, Shade, Still25, W, WHITE, cue, fade, lerp, rng, smooth, snap, u01, useT} from './kit';
+import {Caption, Clip, F_MACHINE, F_NARRATOR, FPS, H, HEAT, Lab, Label, MIST, STEEL, Shade, Still25, W, W6, WHITE, cue, fade, lerp, rng, smooth, snap, u01, useT} from './kit';
 
 const CREST = HEAT.crest;
 const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
@@ -39,7 +39,7 @@ const XEDGE: [number, number][] = [[262, 128], [285, 160], [300, 200], [318, 250
 export const IntoStone: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({ac: cue('L131', 'acidic'), ba: cue('L131', 'basalt'), di: cue('L131', 'dissolves')}), []);
-  const end = at + 7.27;
+  const end = W6(198.45);                                                       // the cut (old at + 7.27, warped)
   const mac = fade(s, C.ba - 1.3, C.ba - 0.45);
   // the push into the hand specimen: k 1.3 -> 2.6 toward the grain, the grain drifting left of centre to make room for the loupe
   const u = easeInOut(u01(s, C.ba - 1.3, end));
@@ -123,7 +123,7 @@ const SHELL: [number, number][] = ([[65, 580], [80, 530], [95, 480], [110, 420],
 export const Boulder: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({slow: cue('L131', 'slow', 2), bou: cue('L131', 'boulder'), surf: cue('L131', 'surface')}), []);
-  const u = easeInOut(u01(s, at, at + 4.7)), k = 1.0 + 0.06 * u;
+  const u = easeInOut(u01(s, at, W6(209.0))), k = 1.0 + 0.06 * u;              // to the cut (old at + 4.7, warped)
   const tr = snap(u01(s, C.surf - 0.25, C.surf + 0.7));
   let len = 0; for (let i = 1; i < SHELL.length; i++) { const a = SHELL[i - 1], b = SHELL[i]; len += Math.hypot(b[0] - a[0], b[1] - a[1]); }
   const pts = SHELL.map(([x, y]) => `${x},${y}`).join(' ');
@@ -194,7 +194,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({farm: cue('L131', 'farmland'), same: cue('L131', 'same', 2), runs: cue('L131', 'runs'), few: cue('L131', 'few'), crops: cue('L131', 'crops'), min: cue('L131', 'minerals')}), []);
   const SOIL = Math.round((C.crops - 0.15 - at) * FPS);                         // hard cut to the soil close-up on "crops"
-  const end = at + 6.5;
+  const end = W6(217.85);                                                       // the cut (old at + 6.5, warped)
   const rise = fade(s, C.same - 0.45, C.same + 0.15);                           // ground -> orbit dissolve
   const k = lerp(FIELD_K0, FIELD_K1, easeInOut(u01(s, C.same - 0.45, end)));
   const tx = W / 2 - FIELD[0] * k, ty = H / 2 - FIELD[1] * k;
@@ -279,7 +279,7 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
     hund: cue('L133', 'hundred', 3), two: cue('L133', 'two', 1), years: cue('L133', 'years.') + 0.3}), []);
   const CUTS = C.tens + 0.35, CUT = Math.round((CUTS - at) * FPS);
   // altitude keyframes (km) after the cut, log-eased between
-  const K: [number, number][] = [[CUTS, 900], [C.tens + 1.7, 14000], [at + 7.4, 16500]];
+  const K: [number, number][] = [[CUTS, 900], [C.tens + 1.7, 14000], [W6(242.44), 16500]];   // last key: old at + 7.4, warped
   let i = 0; while (i < K.length - 2 && s > K[i + 1][0]) i++;
   const ku = easeInOut(u01(s, K[i][0], K[i + 1][0]));
   const altKm = Math.exp(lerp(Math.log(K[i][1]), Math.log(K[i + 1][1]), ku));

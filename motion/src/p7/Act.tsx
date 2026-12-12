@@ -7,7 +7,7 @@
 // Human work = warm (paper, ink, the reader's marks); nobody real is shown (the representative is a blank placeholder).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {Caption, EMB, F_MACHINE, F_NARRATOR, Lab, clauseStart, cueAfter, cueAny, fade, hasCue, lerp, lineStart, smooth, snap, u01, useT} from './kit';
+import {Caption, EMB, F_MACHINE, F_NARRATOR, Lab, W7, clauseStart, cueAfter, cueAny, fade, hasCue, lerp, lineStart, smooth, snap, u01, useT} from './kit';
 
 const PAPER = '#F2E6D8', INK = '#2A1E17';
 // ---- the schedule (Part seconds) ----
@@ -15,11 +15,11 @@ const PAPER = '#F2E6D8', INK = '#2A1E17';
 // treaties ... You might also write to them with one question: ..." Each step cuts at the start of the sentence that says it.
 const INFORM_WORDS = ['learning', 'learn', 'inform', 'research', 'find'];
 const HAS_INFORM = INFORM_WORDS.some((w) => hasCue('L137', w));
-const WRITE = cueAny('L137', ['write', 'writing'], 58.81);
+const WRITE = cueAny('L137', ['write', 'writing'], W7(58.81));             // fallbacks: old Part seconds, warped
 export const ACT = (() => {
   const letter = HAS_INFORM ? clauseStart('L137', WRITE) - 0.15 : cueAny('L137', ['question'], WRITE + 2) - 0.45;
   const inform = HAS_INFORM ? clauseStart('L137', cueAny('L137', INFORM_WORDS, 0)) - 0.3 : clauseStart('L137', WRITE) - 0.1;
-  const vote = cueAny('L137', ['vote'], 67.05), ballot = clauseStart('L137', vote) - 0.15;
+  const vote = cueAny('L137', ['vote'], W7(67.05)), ballot = clauseStart('L137', vote) - 0.15;
   const treaties = cueAny('L137', ['treaties', 'treaty'], ballot + 2);
   const treaty = cueAfter('L137', ['that', 'let', 'rivals'], treaties, treaties + 0.5) - 0.25;   // the ballot holds through "back the treaties"
   const grid = cueAny('L137', ['permitting', 'grid'], treaty + 2.8) - 0.4;

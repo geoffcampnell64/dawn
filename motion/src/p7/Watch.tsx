@@ -8,7 +8,7 @@
 // Machine = cool (the tracks, the record), people = ember.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
-import {Caption, EMB, F_MACHINE, FPS, H, Label, MIST, Shade, W, WHITE, cue, fade, hash, lerp, smooth, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, F_MACHINE, FPS, H, Label, MIST, Shade, W, W7, WHITE, cue, fade, hash, lerp, smooth, u01, useCanvas, useT} from './kit';
 
 const COOL = '#3FA7C9', COOL_HI = '#8FE3FF';
 const BLOCK = 96, NX = 30, NY = 20, NP = 150;
@@ -70,14 +70,14 @@ export const RecordMap: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const C = useMemo(() => ({rec: cue('L135', 'record'), said: cue('L135', 'said'), where: cue('L135', 'where'), go: cue('L135', 'go', 1, true)}), []);
   const said = fade(t, C.rec - 0.2, C.rec + 0.6), go = fade(t, C.said - 0.3, C.where + 0.2);
-  const k = lerp(1.0, 0.86, smooth(u01(t, at, at + 5)));
+  const k = lerp(1.0, 0.86, smooth(u01(t, at, W7(40.36))));                 // old at + 5 / 4.7 / 4.8: the build ends on "go", warped
   const RX = 1700, RY = 420;
-  const n = Math.round(lerp(0, 4.1e9, smooth(u01(t, C.rec - 0.2, at + 4.7))));
+  const n = Math.round(lerp(0, 4.1e9, smooth(u01(t, C.rec - 0.2, W7(40.06)))));
   const canvas = useCanvas((ctx) => {
     drawRecord(ctx, t - at, k, 860, 560, -0.21, go, said, RX, RY);
     // the record: one column, filling
     ctx.fillStyle = '#0B141C'; ctx.fillRect(RX - 70, 260, 140, 460); ctx.strokeStyle = COOL; ctx.lineWidth = 2; ctx.strokeRect(RX - 70, 260, 140, 460);
-    const fill = smooth(u01(t, C.rec - 0.2, at + 4.8));
+    const fill = smooth(u01(t, C.rec - 0.2, W7(40.16)));
     ctx.fillStyle = COOL; ctx.globalAlpha = 0.8;
     for (let r = 0; r < Math.floor(42 * fill); r++) ctx.fillRect(RX - 56, 704 - r * 10.5, 112 * (0.55 + 0.45 * hash(r, 3)), 5);
     ctx.globalAlpha = 1;
