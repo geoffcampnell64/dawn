@@ -58,7 +58,7 @@ export const SHOTS: Shot[] = [
   {id: 'P2-010b park', a: PEOPLE, b: IN_SIM, C: Park, o: 88.29},
   {id: 'P2-011 racing', a: IN_SIM, b: END41, C: Racing,
     w: [[IN_SIM, 92.51], [pcue('L41', 'lost'), 96.12], [pcue('L41', 'nearly'), 96.915], [pcue('L41', 'half'), 97.235], [END41, 98.93]]},
-  mv('P2-013a paper+lattice', 98.93, 115.30, PaperLattice),   // v06: paper pushed left, lattice toy model beside it (N22); absorbs old P2-013b; title held to the cut (N23)
+  {...mv('P2-013a paper+lattice', 98.93, 115.30, PaperLattice), a: END41},   // 12 Dec: starts on END41 (0.089 s before L43, as cut); W43(98.93) fell 0.04 s earlier in the stretched gap   // v06: paper pushed left, lattice toy model beside it (N22); absorbs old P2-013b; title held to the cut (N23)
   mv('P2-014a tls', 115.30, 118.08, Tls),
   mv('P2-014b grid', 118.08, 120.83, Grid),
   mv('P2-015 statements', 120.83, 147.45, PaperStatements),   // v06: every highlight held >= 1.2 s (N23)

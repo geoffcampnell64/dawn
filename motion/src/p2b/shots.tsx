@@ -45,7 +45,8 @@ export const SHOTS: Shot[] = [
   {id: 'P2-030b proof', a: ws(111.95 + D49), b: ws(117.45 + D49), C: Proof},
   {id: 'P2-030c sixty days', a: ws(117.45 + D49), b: METR_AT, C: SixtyDays},
   {id: 'P2-030d METR access', a: METR_AT, b: METR_END, C: Metr},          // 11 Dec L53 re-take: R&D Risk Update p. 21 + the evaluators inside the lab
-  {id: 'P2-033a weights', a: ws(126.913 + D49 + D53), b: ws(132.223 + D49 + D53), C: Weights},
+  // 12 Dec: P2-033a starts on METR_END ("Most" - 0.196, = 126.913 + D49 + D53 on the old span); ws() of it fell in the new pause before "Most"
+  {id: 'P2-033a weights', a: METR_END, b: ws(132.223 + D49 + D53), C: Weights},
   {id: 'P2-033b whistleblowers', a: ws(132.223 + D49 + D53), b: ws(135.473 + D49 + D53), C: Whistle},
   {id: 'P2-033c dna', a: ws(135.473 + D49 + D53), b: ws(138.183 + D49 + D53), C: Dna},
   {id: 'P2-033d grids water', a: ws(138.183 + D49 + D53), b: ws(142.553 + D49 + D53), C: Water},
