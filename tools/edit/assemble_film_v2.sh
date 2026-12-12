@@ -41,7 +41,7 @@ M=$OUT/Dawn_master_$stamp.mp4
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $M | tr -d ',[:space:]')
 # one-file 720p for sending (target ~370 MB total)
 vb=$(python3 -c "print(int(370e6*8/$dur/1000)-112)")k
-nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 1 -preset medium -an -f null /dev/null -passlogfile $OUT/_p2
+nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 1 -passlogfile $OUT/_p2 -preset medium -an -f null /dev/null
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 2 -preset medium -passlogfile $OUT/_p2 -c:a aac -b:a 112k -movflags +faststart $OUT/Dawn_${stamp}_720p.mp4
 rm -f $OUT/_p2*
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=960:-2 -c:v libx264 -crf 29 -preset veryfast -c:a aac -b:a 96k -movflags +faststart $OUT/Dawn_${stamp}_960.mp4
