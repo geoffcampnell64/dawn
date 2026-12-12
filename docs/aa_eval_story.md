@@ -1,6 +1,6 @@
 # AA-Robotics: story-editor verdict · 12 Dec 2026
 
-Lens: argument, clarity, pacing and arc. Read: CLAUDE.md, the AA notes, Part One (L1–L35), L105–L109, both audits, and six stills from SECTION-C_v09 (106 s).
+Lens: argument, clarity, pacing, arc. Sources: Part One, L105–L109, both audits, six SECTION-C_v09 stills.
 
 ## Ranking
 
@@ -15,7 +15,7 @@ Lens: argument, clarity, pacing and arc. Read: CLAUDE.md, the AA notes, Part One
 
 - **Argument.** L29–L31 blame motors, factories and power ("those supply chains set the pace"). AA measures whether a model can *steer* an arm. A viewer who hears "96 out of 100" asks why the physical crossover waits until 2040, and the film never answers.
 - **Clarity.** It would add a new source, a benchmark, a score scale and a speed ratio to Part One's densest stretch. premise_audit already calls that stretch "strong but dense".
-- **Charts.** Section C already has the stadium, the robot squares, the fleet bars, Two Crossovers and the odds strip. A METR-style scatter would be a weaker echo of A11.
+- **Charts.** Section C already has the stadium, the robot squares, the fleet bars, Two Crossovers and the odds strip.
 - **Credibility.** v0.1, eight easy tasks, one arm, a human judge, and December figures read off a chart. It is close to saturation and will soon be beaten or re-based, so it would be the film's weakest cited number.
 - **Arc.** Section C builds quietly from "slower clock" to L33 and L35. A failure montage gets a laugh where the film turns serious.
 - **Process.** Idea 1 needs a VO re-record and, as drafted, puts four numbers in one sentence. Idea 2 needs AA's permission.
