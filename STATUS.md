@@ -1,4 +1,5 @@
 # HANDOFF (12 Dec 2026, 00:40 UTC) — full film assembled: renders/FILM/Dawn_full_20261212_0001.mp4 (42:41), sent to Geoff in parts; Review 8 = https://claude.ai/artifact/RPfRssaZhG3bTnrLpszJuV
+- 12 Dec 05:16 UTC: Normal-player whole-film page published as NEW artifact "Dawn: the whole film" (https://claude.ai/artifact/VVdVYaKjyVYok6mjaAgRL7, slug e6bf3276…, review/r9b, MSE fmp4 segments, db notes9). Review 9 untouched.
 # (older handoff below)
 # HANDOFF (11 Dec 2026, ~22:25 UTC) — read this first in a new session
 - Everything (code, script v11 + script/parts, docs, data, render jobs) is on GitHub main. Renders/VO mp3s are NOT in git (large); a fresh machine must re-render.
