@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dawn: review 9</title>
+<style>:root{--bg:#0d0f12;--card:#16191e;--line:#2a2f37;--fg:#e8e6e1;--mut:#9aa1ab;--acc:#b6f24a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 80px}h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 16px}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}.stage video{position:absolute;inset:0;width:100%;height:100%;opacity:0}.stage video.on{opacity:1}
+.bar{display:flex;gap:10px;align-items:center;margin-top:10px}button{background:#222831;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;font:inherit}
+input[type=range]{flex:1;accent-color:var(--acc)}.t{font-variant-numeric:tabular-nums;color:var(--mut);min-width:118px;text-align:right}
+.chap{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chap button{font-size:13px;padding:4px 8px}
+textarea{width:100%;min-height:140px;margin-top:14px;background:#0f1216;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit}#saved{position:fixed;right:12px;bottom:10px;font-size:12px;color:var(--mut)}</style></head><body><main>
+<h1>Dawn: review 9 · the whole film, one continuous player</h1>
+<p class="sub">The final QA-fixed film (42:44), all sections joined in one continuous encode with smooth joins and levelled sound, played gaplessly at 960 px. Notes: “+ Note at current time” drops the film timecode. This page won't change while you use it; tell me in chat when you're done.</p>
+<div class="stage" id="stage"><video id="A" playsinline preload="auto"></video><video id="B" playsinline preload="auto"></video></div>
+<div class="bar"><button id="play">▶ Play</button><input id="seek" type="range" min="0" max="1000" value="0"><span class="t" id="time">0:00 / 0:00</span><button id="fs">⛶</button></div>
+<div class="chap" id="chap"></div>
+<div class="bar"><button id="stamp">+ Note at current time</button></div>
+<textarea id="notes" placeholder="Notes for the whole film. '+ Note at current time' adds the film timecode."></textarea>
+</main><div id="saved">Saving in this browser only</div>
+<script>
+const SEGS=[__SEGS__];
+const CH=[["Cold open",0],["Part One",43.5],["Section B",205.67],["Section C",370.17],["Part Two",476.17],["Two B",698.04],["Part Three",1003.42],["Three B",1211.67],["Part Four",1486.08],["Part Five",1757.75],["Part Six",2068.42],["Part Seven",2323.83]];
+const V=[document.getElementById("A"),document.getElementById("B")];let cur=0,act=0,start=[],total=0,playing=false,dragging=false;
+SEGS.forEach((s,i)=>{start.push(total);total+=s.d});
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
+function load(v,i,t=0){v.src="media/"+SEGS[i].f;v.dataset.i=i;v.currentTime=t;v.load&&0}
+function show(k){V.forEach((v,j)=>v.classList.toggle("on",j===k))}
+function prep(){const nxt=cur+1;const o=V[1-act];if(nxt<SEGS.length&&o.dataset.i!=String(nxt)){o.src="media/"+SEGS[nxt].f;o.dataset.i=nxt;o.preload="auto";o.currentTime=0}}
+function now(){return start[cur]+(V[act].currentTime||0)}
+function jump(T){T=Math.max(0,Math.min(total-0.05,T));let i=SEGS.length-1;for(let k=0;k<SEGS.length;k++){if(T<start[k]+SEGS[k].d){i=k;break}}
+ cur=i;const v=V[act];if(v.dataset.i!=String(i)){v.src="media/"+SEGS[i].f;v.dataset.i=i}
+ const off=T-start[i];const go=()=>{v.currentTime=off;show(act);if(playing)v.play();prep()};if(v.readyState>=1)go();else v.addEventListener("loadedmetadata",go,{once:true})}
+function swap(){if(cur>=SEGS.length-1){playing=false;btn();return}const o=V[1-act];cur++;act=1-act;o.currentTime=0;show(act);if(playing)o.play();V[1-act].pause();prep()}
+V.forEach((v,j)=>{v.addEventListener("ended",()=>{if(j===act)swap()});v.addEventListener("timeupdate",()=>{if(j!==act)return;if(!dragging){const t=now();seek.value=Math.round(t/total*1000);time.textContent=fmt(t)+" / "+fmt(total)}if(v.duration&&v.duration-v.currentTime<0.06&&playing)swap()})});
+const play=document.getElementById("play"),seek=document.getElementById("seek"),time=document.getElementById("time");
+function btn(){play.textContent=playing?"❚❚ Pause":"▶ Play"}
+play.onclick=()=>{playing=!playing;btn();if(playing)V[act].play();else V[act].pause()};
+seek.oninput=()=>{dragging=true;time.textContent=fmt(seek.value/1000*total)+" / "+fmt(total)};seek.onchange=()=>{dragging=false;jump(seek.value/1000*total)};
+document.getElementById("fs").onclick=()=>{const s=document.getElementById("stage");(s.requestFullscreen||s.webkitRequestFullscreen).call(s)};
+const chap=document.getElementById("chap");CH.forEach(([n,t])=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>jump(t);chap.appendChild(b)});
+V[0].src="media/"+SEGS[0].f;V[0].dataset.i=0;show(0);prep();time.textContent="0:00 / "+fmt(total);
+document.getElementById("stage").onclick=()=>play.click();
+// notes
+const KEY="dawn-review-9";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}let db=null;const saved=document.getElementById("saved");const ta=document.getElementById("notes");ta.value=st.text||"";
+async function save(){st.at=new Date().toString();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(db){try{await db.doc("notes9/film").set(st);saved.textContent="Saved"}catch(e){saved.textContent="Not saved to Claude yet"}}}
+let tm;ta.oninput=()=>{st.text=ta.value;clearTimeout(tm);tm=setTimeout(save,600)};
+document.getElementById("stamp").onclick=()=>{if(playing)play.click();ta.value=(ta.value?ta.value.replace(/\s*$/,"")+"\n":"")+"["+fmt(now())+"] ";ta.focus();ta.oninput()};
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const d=await c.use("db");if(!d)return;db=d;const snap=await db.collection("notes9").get();for(const s of snap.docs){if(s.id==="film"){const x=s.data();if(x&&x.text&&!st.text){st=x;ta.value=x.text}}}if(st.text)await db.doc("notes9/film").set(st);saved.textContent="Connected · saves automatically"}catch(e){saved.textContent="Saving in this browser only"}})();
+</script></body></html>
