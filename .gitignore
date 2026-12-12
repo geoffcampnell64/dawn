@@ -87,3 +87,4 @@ review/visual_tweaks/
 review/match_cuts/*.mp4
 review/stutter/*.mp4
 .claude/
+review/stutter/data/*.log
