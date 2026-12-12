@@ -15,3 +15,14 @@ Data: vo/*/lines.json + words.json for every line (table: tools output in this d
 - Not recommended: slowing the voice (time-stretch artefacts) or re-recording (credits, voice drift).
 - Work: hard-coded shot times must be re-mapped (p5 84, p2b 57, p6 55, p3b 52, p7 12, p2a 8, p4 4; Section A and P3A timelines) with an old->new time warp; then every section re-renders (~8-10 h queue) and the film is reassembled.
 - A/B samples: review/pacing/A_now_*.mp3 vs B_with_pauses_*.mp3 (P4 L95 +4.0 s, P5 L111 +3.3 s).
+
+## Middle ground (Geoff, 12 Dec: max ~2.5 min added)
+294 sentence boundaries in the narration, 134 of them after a sentence that carries a number. Added time by setting:
+| sentence pause (plain / with number) | added |
+|---|---|
+| 0.45 / 0.70 (B) | +120 s |
+| 0.35 / 0.60 | +92 s |
+| 0.30 / 0.55 (C, proposed) | +78 s |
+| 0 / 0.55 (numbers only) | +54 s |
+Paragraph gaps 0.7 -> 1.0 s (Part One 0.4 -> 1.0), ~12 topic turns at 1.6 s: about +36 s.
+Proposed C total: about +1:55 (film ~44:40). Samples: review/pacing/C_middle_*.mp3.
