@@ -326,7 +326,7 @@ export const Co2: React.FC<{at: number}> = ({at}) => {
     </svg>
     <Head t="Carbon dioxide in the air" sub="parts per million · Mauna Loa, Hawaii" />
     <Lab x={xp(1975)} y={yp(330) + 6} t="measured" size={22} mono c={MIST} o={1 - fade(t, C.removing - 0.6, C.removing)} />
-    <Lab x={xp(2029)} y={yp(426) - 40} t={`simulation: peak ${Math.round(SPK[1])} ppm in ${Math.floor(SPK[0] + 1e-6)}`} size={20} mono c={MIST} right={zx > 0.5} o={1 - fade(t, C.removing - 0.6, C.removing)} />
+    <Lab x={xp(2029)} y={yp(426) - 40} t={`simulation: peak about ${Math.round(SPK[1] / 5) * 5} ppm in ${Math.floor(SPK[0] + 1e-6)}`} size={20} mono c={MIST} right={zx > 0.5} o={1 - fade(t, C.removing - 0.6, C.removing)} />
     <Lab x={xp(1988.5) + 16} y={yp(350) + 16} t="350 · 1988" size={30} />
     <Lab x={xp(2140) + 10} y={yp(420)} t="back to 350: 100 to 250 years" size={30} o={fade(t, C.brought, C.down)} />
     <Lab x={xp(2140) + 10} y={yp(420) + 44} t="rock weathering at the scale of all mining today" size={20} mono c={MIST} o={fade(t, C.brought + 0.2, C.brought + 0.8)} />   {/* QA 12 Dec: was in only ~0.3 s before the cut */}

@@ -2,6 +2,7 @@
 # Whole-film assembly v2 (12 Dec 2026): ONE continuous encode instead of concat-copy.
 # - newest render of each section, in film order (same selection rules as v1)
 # - each section's audio is padded/trimmed to its picture length (no drift), with 10 ms fades at every join (no clicks)
+# - the ending holds the final title 3 s longer and fades to black
 # - two-pass EBU R128 loudness normalisation of the whole mix to -16 LUFS, true peak -1.5 dBTP
 # Outputs in renders/FILM/: Dawn_master_<stamp>.mp4 (1080p24, crf 18), Dawn_<stamp>_720p.mp4 (one file under 390 MB, for sending),
 # Dawn_<stamp>_960.mp4 (review proxy), manifest_<stamp>.txt.
@@ -11,20 +12,20 @@ OUT=renders/FILM; mkdir -p $OUT
 stamp=$(date -u +%Y%m%d_%H%M)
 newest(){ ls renders/$1/$2_v*.mp4 2>/dev/null | grep -v '_silent\|_picture' | sort -V | tail -1; }
 order=("P1 OPENING" "P1 SECTION-A" "P1 SECTION-B" "P1 SECTION-C" "P2 P2A" "P2 P2B" "P3 P3A" "P3 P3B" "P4 P4" "P5 P5" "P6 P6" "P7 P7")
-inputs=(); fv=""; fa=""; n=0; : > $OUT/manifest_$stamp.txt
+inputs=(); fv=""; fa=""; n=0; T=0; : > $OUT/manifest_$stamp.txt
 for e in "${order[@]}"; do set -- $e; f=$(newest $1 $2)
   [ "$2" = OPENING ] && { s=$(ls renders/P1/OPENING_v*_score.mp4 2>/dev/null | sort -V | tail -1); [ -n "$s" ] && f=$s; }
   [ -z "$f" ] && { echo "MISSING $2"; exit 1; }
   d=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$f" | tr -d ',[:space:]')
   echo "$2 $f $d" >> $OUT/manifest_$stamp.txt
-  inputs+=(-i "$f")
+  inputs+=(-i "$f"); T=$(python3 -c "print($T+$d)")
   fo=$(python3 -c "print(max(0.0,$d-0.010))")
   fv+="[$n:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=24,format=yuv420p,setpts=PTS-STARTPTS[v$n];"
   fa+="[$n:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:$d,asetpts=PTS-STARTPTS,afade=t=in:d=0.010,afade=t=out:st=$fo:d=0.010[a$n];"
   n=$((n+1))
 done
 cat_in=""; for ((i=0;i<n;i++)); do cat_in+="[v$i][a$i]"; done
-graph="${fv}${fa}${cat_in}concat=n=$n:v=1:a=1[v][a]"
+graph="${fv}${fa}${cat_in}concat=n=$n:v=1:a=1[vc][ac];[vc]tpad=stop_mode=clone:stop_duration=3,fade=t=out:st=$(python3 -c "print($T+0.5)"):d=2.5[v];[ac]apad=pad_dur=3,afade=t=out:st=$(python3 -c "print($T-0.2)"):d=1.5[a]"
 # pass 1: measure loudness of the joined mix (audio only)
 acat=""; for ((i=0;i<n;i++)); do acat+="[a$i]"; done
 meas=$(ffmpeg -hide_banner -nostats "${inputs[@]}" -filter_complex "${fa}${acat}concat=n=$n:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json[o]" -map "[o]" -f null - 2>&1 | sed -n '/^{/,/^}/p')

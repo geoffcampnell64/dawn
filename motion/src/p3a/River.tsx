@@ -566,7 +566,14 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   }
   // source line (the only small text): sources plus the method notes the frame no longer carries
   const srcB = (a: number, b: number) => rp(t, a, a + 0.4) * (1 - rp(t, b, b + 0.4));
-  const sl = (s: string, o: number) => text(ctx, s, 80, 1058, TY.src, STEEL, o * 0.9, {mono: true});
+  // G9 (QA 12 Dec): source lines top-right, right-aligned and wrapped (were at y 1058, in the subtitle band)
+  const sl = (s: string, o: number) => {
+    if (o <= 0.003) return;
+    ctx.font = font(400, TY.src, true); const lines: string[] = []; let cur = '';
+    for (const wd of s.split(' ')) { const nx = cur ? cur + ' ' + wd : wd; if (cur && ctx.measureText(nx).width > 760) { lines.push(cur); cur = wd; } else cur = nx; }
+    if (cur) lines.push(cur);
+    lines.forEach((ln, i) => text(ctx, ln, 1856, 52 + i * 24, TY.src, STEEL_L, o * 0.9, {mono: true, align: 'right'}));
+  };
   sl('Figures: progress on Riemann by Hadamard & de la Vallée Poussin 1896 · Hardy 1914 · Selberg 1942 · Levinson 1974 · Conrey 1989', srcB(T_MATH + 1.0, w('Levent') - 0.4));
   sl('Proof: L. Alpöge, Nov 2026 · Lean archive audit: arXiv 2611.37492', srcB(w('Levent'), T_OUT - 0.2));
   sl('Figures: progress on Goldbach by Hardy & Littlewood 1923 · Schnirelmann 1930 · Vinogradov 1937 · Chen 1973 · Helfgott 2013', srcB(T_OUT, T_ALL - 0.4));

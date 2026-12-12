@@ -27,10 +27,10 @@ const useT = (shot: string) => SHOTS[shot][0] + useCurrentFrame() / FPS;
 const Txt: React.FC<{x: number; y: number; size: number; o: number; c?: string; mono?: boolean; w?: number; align?: 'left' | 'right' | 'center'; children: React.ReactNode}> = ({x, y, size, o, c = WHITE, mono, w = 1200, align = 'left', children}) =>
   o <= 0 ? null : <div style={{position: 'absolute', left: align === 'right' ? x - w : align === 'center' ? x - w / 2 : x, top: y, width: w, textAlign: align, opacity: o, color: c, fontSize: size, lineHeight: 1.25,
     fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '118%', fontVariantNumeric: 'tabular-nums'}}>{children}</div>;
-const Source: React.FC<{children: React.ReactNode; o?: number}> = ({children, o = 1}) => <>
-  <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 16%)', opacity: o}} />
-  <Txt x={110} y={1036} size={18} o={o} mono c={MIST} w={1700}>{typeof children === 'string' ? onScreen(children) : children}</Txt>
-</>;
+// G9 (QA 12 Dec): top-right, right-aligned (as P3B's kit Source), never in the subtitle band; `top`/`w` per shot where a title runs wide
+const Source: React.FC<{children: React.ReactNode; o?: number; top?: number; w?: number}> = ({children, o = 1, top = 88, w = 640}) => o <= 0 ? null :
+  <div style={{position: 'absolute', right: 64, top, maxWidth: w, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: '#D8D2CA', opacity: o * 0.9,
+    textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{typeof children === 'string' ? onScreen(children) : children}</div>;
 const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, 1920, 1080); draw(ctx); }, deps); // eslint-disable-line
@@ -424,7 +424,7 @@ export const Trials: React.FC = () => {
     <Txt x={1422} y={LANES[0].r1 + 82} size={20} o={A} mono c={MIST} w={480}>fewer than 3 in 10 · measured</Txt>
     <Txt x={130} y={560} size={34} o={laneB} c="#9FE8FF" w={460}>With a virtual cell</Txt>
     <Txt x={132} y={610} size={20} o={laneB} mono c={MIST} w={460}>every candidate runs on the simulated cell first</Txt>
-    <Txt x={132} y={900} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
+    <Txt x={132} y={860} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
     <Txt x={1420} y={LANES[1].r1 + 22} size={40} o={B} c={INKS[5]} w={480}>11 of 24 pass</Txt>
     <Txt x={1422} y={LANES[1].r1 + 72} size={20} o={B} mono c={MIST} w={480}>about 45% · forecast</Txt>
     <Txt x={1422} y={LANES[1].r1 + 100} size={20} o={ramp(t, w71(31.5), w71(32.2))} mono c={WHITE} w={480}>1.5× as many new medicines, same trials</Txt>
@@ -434,7 +434,7 @@ export const Trials: React.FC = () => {
     {/* "It rises no further because ...": lane B's remaining failures are the ones a single cell cannot show */}
     <Txt x={640} y={526} size={26} o={whole} c="#E08A6E" w={1260}>13 still fail: effects that only show up across a whole body</Txt>
     <Txt x={642} y={566} size={20} o={immune} mono c={MIST} w={1260}>such as an immune reaction · a virtual cell cannot see them</Txt>
-    <Source>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS 2021) · trial size: US FDA · forecast: the film's scenario</Source>
+    <Source top={22} w={520}>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS 2021) · trial size: US FDA · forecast: the film's scenario</Source>
   </AbsoluteFill>;
 };
 const lane2Bottom = (b: number) => 238 + 258 + (608 + 258 - 238 - 258) * b;

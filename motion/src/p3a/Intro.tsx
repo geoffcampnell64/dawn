@@ -53,6 +53,14 @@ const text = (ctx: CanvasRenderingContext2D, s: string, x: number, y: number, px
   ctx.font = `${opt.w ?? 400} ${px}px ${opt.mono ? F_MACHINE : F_NARRATOR}`; ctx.textAlign = opt.align ?? 'left'; ctx.fillStyle = rgba(color, o); ctx.fillText(s, x, y);
 };
 const fmt = (n: number) => Math.round(n).toLocaleString('en-GB');
+// G9 (QA 12 Dec): the source line sits top-right, right-aligned under the SIMULATION tag (as P3B's kit Source), never in the subtitle band
+const srcTR = (ctx: CanvasRenderingContext2D, s: string, o: number, top = 88, maxW = 640) => {
+  if (o <= 0.003) return;
+  ctx.font = `400 ${TY.src}px ${F_MACHINE}`; const lines: string[] = []; let cur = '';
+  for (const wd of s.split(' ')) { const nx = cur ? cur + ' ' + wd : wd; if (cur && ctx.measureText(nx).width > maxW) { lines.push(cur); cur = wd; } else cur = nx; }
+  if (cur) lines.push(cur);
+  lines.forEach((ln, i) => text(ctx, ln, 1856, top + 17 + i * 24, TY.src, STEEL_L, o, {mono: true, align: 'right'}));
+};
 
 const useCanvas = (t: number, draw: (ctx: CanvasRenderingContext2D, t: number) => void) => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -124,8 +132,7 @@ const drawLines = (ctx: CanvasRenderingContext2D, t: number) => {
   text(ctx, 'machines', 1840, MY0 - 22, TY.key, MINT, rp(t, T_MACH - 0.05, T_MACH + 0.45), {w: 600, align: 'right'});
   text(ctx, 'all the people on Earth', 1840, PY - 26, TY.key, EMBER, rp(t, T_PEOPLE - 0.2, T_EARTH + 0.1), {w: 600, align: 'right'});
   text(ctx, 'combined', 1840, PY + 44, TY.label, EMBER, rp(t, T_COMB, T_COMB + 0.5), {align: 'right'});
-  text(ctx, `Thinking work a year at the start of 2030: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation) · people ${PEOP.toFixed(1)} trillion (ILO 2026 share)`,
-    80, 1058, TY.src, STEEL, 0.9 * rp(t, T_MACH, T_MACH + 0.5), {mono: true});
+  srcTR(ctx, `Thinking work a year at the start of 2030: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation) · people ${PEOP.toFixed(1)} trillion (ILO 2026 share)`, 0.9 * rp(t, T_MACH, T_MACH + 0.5));
 };
 
 // ======================= option 'count' =======================
@@ -147,8 +154,7 @@ const drawCount = (ctx: CanvasRenderingContext2D, t: number) => {
   };
   row(420, 'machines', MINT, hm, rp(t, T_MACH - 0.05, T_MACH + 0.45));
   row(760, 'all the people on Earth combined', EMBER, hp, rp(t, T_PEOPLE - 0.2, T_EARTH + 0.1));
-  text(ctx, `Rates at the start of 2030: machines ${fmt(RM)} hours a second (this film’s simulation, ${MACH.toFixed(0)} trillion a year) · people ${fmt(RPp)} (ILO 2026 thinking-work share, projected) · one linear scale`,
-    80, 1058, TY.src, STEEL, 0.9 * rp(t, T_MACH, T_MACH + 0.5), {mono: true});
+  srcTR(ctx, `Rates at the start of 2030: machines ${fmt(RM)} hours a second (this film’s simulation, ${MACH.toFixed(0)} trillion a year) · people ${fmt(RPp)} (ILO 2026 thinking-work share, projected) · one linear scale`, 0.9 * rp(t, T_MACH, T_MACH + 0.5));
 };
 
 // ======================= option 'cubes' (v10) =======================
@@ -209,8 +215,7 @@ const drawCubes = (ctx: CanvasRenderingContext2D, t: number) => {
     const [a, b] = IP(PC[0].gx + 1, PC[0].gz + 1);
     ctx.strokeStyle = rgba(EMBER, 0.7 * po); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(200, 596); ctx.lineTo(a - 10, b + 8); ctx.stroke();
   }
-  text(ctx, `Start of 2030, a year: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation; said in Part One as “${CN.y2030.say}”) · people ${PEOP.toFixed(1)} trillion (ILO 2026)`,
-    80, 1058, TY.src, STEEL, 0.9 * rp(t, T_MACH, T_MACH + 0.5), {mono: true});
+  srcTR(ctx, `Start of 2030, a year: machines ${MACH.toFixed(0)} trillion human-equivalent hours (this film’s simulation; said in Part One as “${CN.y2030.say}”) · people ${PEOP.toFixed(1)} trillion (ILO 2026)`, 0.9 * rp(t, T_MACH, T_MACH + 0.5));
 };
 
 export const ThinkingWork: React.FC<{at: number; variant?: IntroVariant}> = ({at, variant = INTRO_VARIANT}) => {
@@ -227,8 +232,8 @@ export const Observatory: React.FC = () => {
     <AbsoluteFill style={{transform: `scale(${1.03 + 0.04 * u})`, transformOrigin: '30% 62%'}}>
       <OffthreadVideo src={staticFile('p3a/clips/observatory_lapalma.mp4')} muted />
     </AbsoluteFill>
-    <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 16%)', opacity: cap}} />
-    <div style={{position: 'absolute', left: 80, top: 1040, fontFamily: F_MACHINE, fontSize: 18, color: STEEL_L, opacity: cap * 0.9}}>
+    {/* G9 (QA 12 Dec): credit top-right like P3B's kit Source, out of the subtitle band */}
+    <div style={{position: 'absolute', right: 64, top: 88, maxWidth: 640, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: '#D8D2CA', opacity: cap * 0.9, textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>
       Roque de los Muchachos Observatory, La Palma · Pixabay 29342 (Pentapfel)
     </div>
   </AbsoluteFill>;
