@@ -15,7 +15,7 @@ textarea{width:100%;min-height:140px;margin-top:14px;background:#0f1216;color:va
 <textarea id="notes" placeholder="Notes for the whole film. '+ Note at current time' adds the film timecode."></textarea>
 </main><div id="saved">Saving in this browser only</div>
 <script>
-const SEGS=[__SEGS__];
+const SEGS=[{f:"film_00.mp4",d:330.021},{f:"film_01.mp4",d:330.000},{f:"film_02.mp4",d:330.000},{f:"film_03.mp4",d:330.000},{f:"film_04.mp4",d:330.000},{f:"film_05.mp4",d:330.000},{f:"film_06.mp4",d:330.000},{f:"film_07.mp4",d:254.418}];
 const CH=[["Cold open",0],["Part One",43.5],["Section B",205.67],["Section C",370.17],["Part Two",476.17],["Two B",698.04],["Part Three",1003.42],["Three B",1211.67],["Part Four",1486.08],["Part Five",1757.75],["Part Six",2068.42],["Part Seven",2323.83]];
 const V=[document.getElementById("A"),document.getElementById("B")];let cur=0,act=0,start=[],total=0,playing=false,dragging=false;
 SEGS.forEach((s,i)=>{start.push(total);total+=s.d});
