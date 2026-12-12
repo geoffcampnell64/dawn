@@ -2,7 +2,8 @@
 # P3A v11 (Part Three L63-L73, Part time 0 -> start of L75 = 208.247 s, 4998 frames). QA of the assembled film (12 Dec, docs/qa_review_p3.md):
 # the four early-target labels in two staggered rows centred under their leaders (leaders no longer cut through labels; out of the
 # subtitle band); the virtual-cell captions lifted out of the subtitle band over a deeper floor; the quantum caption on one line;
-# the river's "Binder's estimate" title waits for the Binder title to leave (no title-on-title dissolve). Everything else as v10.
+# the river's "Binder's estimate" title waits for the Binder title to leave (no title-on-title dissolve).
+# G9: every P3A source/credit line moved top-right (intro, observatory, river, all Science shots); "caught on the computer" lifted to y 860. Everything else as v10.
 # Picture muted, then the VO lines muxed in at their vo/P3/lines.json starts (same mux as the previous P3A job). Output: renders/P3/P3A_v11.mp4
 set -euo pipefail
 ROOT=/home/user/Dawn; cd $ROOT

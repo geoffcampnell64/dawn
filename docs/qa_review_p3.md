@@ -19,7 +19,7 @@ Severity: A = clearly broken · B = polish · C = taste.
 | 18:39–18:49 | B | "quantum computers that correct their own errors · forecast" wraps, leaving "forecast" alone on a second line. | `p3a/Science.tsx` Quantum, w 900 | Yes. Width 980, so it fits on one line. |
 | 20:49.5 | B | Gene drive: "proven first · no gene drive has been released in the wild" dissolves on top of the "today: confined to labs…" box. | `p3b/GeneDrive.tsx`, box fades with `1 - proven` | Yes. The box fades out (37.75–38.05) before "proven" fades in (38.05). |
 | 20:13–20:22, 20:56, 21:14–21:20 | B | `Says` mono lines ("malaria, 2024 · WHO…", "health workers short by 2030…") are faint on bright footage (SEM, nurses' caps). | `p3b/kit.tsx` Says floor 0 → 0.72 from 52 % | Yes. Floor 0 → 0.85 from 45 %. |
-| all P3A shots | B | P3A source and credit lines still sit at the bottom (y ≈ 1036–1058, G9 band). P3B moved its own to top right. | `p3a/Science.tsx` Source, `p3a/River.tsx` `sl`, Intro | **No.** This is a systemic G9 change that needs a top-right slot checked shot by shot. Left for Geoff. |
+| all P3A shots | B | P3A source and credit lines sat at the bottom (y ≈ 1036–1058, G9 band); trials "caught on the computer" at y 900. | `p3a/Science.tsx` Source, `p3a/River.tsx` `sl`, `p3a/Intro.tsx` | Yes (coordinator request). All moved top-right, right-aligned and wrapped like P3B's kit Source (intro under the SIMULATION tag; river at top 52; trials at top 22, narrow, clear of both titles); "caught on the computer" to y 860. Checked on 16 stills across P3A. |
 | 17:37.5 | B | The Goldbach figures caption shows ~1 s before Goldbach appears, while only Riemann is on screen. | `p3a/River.tsx` `sl(... T_OUT ...)` | No (minor). |
 | 17:58.5–18:00.5 | B | After the river fades: ~1.5 s of nearly empty frame (title plus the fading decade band) under "Binder estimates…", before the careers key arrives. | `p3a/River.tsx` staging | No. Intended breath; could be tightened. |
 | 20:12–20:22, 22:03–22:09, 20:58–21:00 | B | Low-contrast small text on bright images: the SEM credit at top right, the women clip credit (white on white), the TB subline over bright bacteria. | `p3b/kit.tsx` Source; `p3b/TbFlu.tsx` | No. Credits could go to the description (G2). Geoff's call. |
@@ -70,9 +70,8 @@ None of the hits is an error.
 - 19:23–19:43 trials: lane B shows "caught on the computer: 10" plus 24 dosed, so 34 candidates, against 24 in lane A. It reads, but a sharp viewer may count.
 - 19:37–19:43: the trials chart holds ~6 s with only a caption change.
 - Part ends: P3B (like P4, P5, P6) hard-cuts to the next Part card. P2B alone fades to black first. Pick one convention?
-- P3A's bottom source lines (see the B row): move them top-right like P3B for G9, or leave them?
 
 ## Code changed (Part files only; no shared lib/kit files touched)
 
-`motion/src/p3a/River.tsx`, `motion/src/p3a/Science.tsx`, `motion/src/p3b/Pushback.tsx`, `motion/src/p3b/Review6.tsx`, `motion/src/p3b/GeneDrive.tsx`, `motion/src/p3b/kit.tsx` (P3B's own kit). `npx tsc --noEmit` is clean. Each fix was checked on a still rendered from the Part entries.
+`motion/src/p3a/River.tsx`, `motion/src/p3a/Science.tsx`, `motion/src/p3a/Intro.tsx`, `motion/src/p3b/Pushback.tsx`, `motion/src/p3b/Review6.tsx`, `motion/src/p3b/GeneDrive.tsx`, `motion/src/p3b/kit.tsx` (P3B's own kit). `npx tsc --noEmit` is clean. Each fix was checked on a still rendered from the Part entries.
 Re-render jobs queued: `render_queue/jobs/9k3_P3A_v11.sh`, `render_queue/jobs/9k4_P3B_v08.sh`.

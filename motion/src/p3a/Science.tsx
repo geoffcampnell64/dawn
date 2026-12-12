@@ -434,7 +434,7 @@ export const Trials: React.FC = () => {
     {/* "It rises no further because ...": lane B's remaining failures are the ones a single cell cannot show */}
     <Txt x={640} y={526} size={26} o={whole} c="#E08A6E" w={1260}>13 still fail: effects that only show up across a whole body</Txt>
     <Txt x={642} y={566} size={20} o={immune} mono c={MIST} w={1260}>such as an immune reaction · a virtual cell cannot see them</Txt>
-    <Source top={22} w={520}>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS 2021) · trial size: US FDA · forecast: the film's scenario</Source>
+    <Source top={22} w={380}>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS 2021) · trial size: US FDA · forecast: the film's scenario</Source>
   </AbsoluteFill>;
 };
 const lane2Bottom = (b: number) => 238 + 258 + (608 + 258 - 238 - 258) * b;
