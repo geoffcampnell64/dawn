@@ -27,3 +27,7 @@ A/V sync + error QA (frame every second against the word timings), as for the 12
 - Fonts: Inter / Inter Tight / JetBrains Mono / IBM Plex Mono are the "AI default" cluster (research). A film-wide type change is a big look decision: R6 will show options; Geoff decides.
 - Em dashes in on-screen text in 6 files; "load-bearing", "quietly", "serves as" etc. in repo text (scope to on-screen strings).
 - Feedlot clip (Geoff, 12 Dec): assets/broll/incoming_geoff_12dec/F30_wakanui_feedlot.mp4, 6 s aerial; for L117 "...factory farming, which confines tens of billions of animals..." before P5-025b Animals. Source/licence to confirm.
+
+## Verified false positives (lead, 12 Dec)
+- "Chart titles cut off at the top / left" (viewer AI): NOT in the film. The storyboard's timestamp box (top-left, 52x14 px on 320 px frames) covered the titles. Checked full frames at 17:28 ("Chips, stacked") and 17:28 old ("Levent Alpöge (Anthropic), with Claude"): intact.
+- "No Part Seven title card" (viewers AI + policy): the card is there (38:44 old: "Part Seven / The Ending"); the 4 s sampling skipped its title frames.
