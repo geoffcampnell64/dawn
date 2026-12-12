@@ -198,9 +198,9 @@
   "file": "burst/x_solar.jpg",
   "w": 1920,
   "h": 1080,
-  "cx": 955,
-  "cy": 595,
-  "r": 322
+  "cx": 960,
+  "cy": 540,
+  "r": 380
  },
  "tower": {
   "file": "burst/x_tower.jpg",

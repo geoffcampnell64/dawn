@@ -3,7 +3,7 @@
 // Colours: ember = people, inks = machines (alive: units drift and twitch on every frame), steel = money and tonnes,
 // heat = the planet (CO2).
 import React, {useMemo} from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {INKS} from '../abstract/Neural';
 import {Caption, COOL, EMB, H, Head, LINE, MIST, STEEL, STEEL_D, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
@@ -39,6 +39,12 @@ export const Desal: React.FC<{at: number}> = ({at}) => {
     </Svg>
     <Head t="Turning seawater into fresh water" sub="cost, US$ per cubic metre · measured dark · this film's scenario light" o={fade(s, at + 0.1, at + 0.6)} />
     <Src t="Hassyan IWP, Dubai (DEWA, 2023 award): $0.365/m³ · many older and smaller plants: over $1/m³ (World Bank, 'The Role of Desalination in an Increasingly Water-Scarce World', 2019) · mid-2030s: scenario" />
+    {/* 12 Dec: a real reverse-osmosis hall (James Grellier, CC BY-SA 3.0, Wikimedia Commons; credit in description) holds the
+        empty-axis start, slow tilt, then dissolves into the chart just before the first bar lands on "forty". */}
+    {s < t40 ? <AbsoluteFill style={{opacity: 1 - smooth(u01(s, t40 - 0.75, t40 - 0.1)), overflow: 'hidden', background: '#000'}}>
+      <Img src={staticFile('p5/desal_ro.jpg')} style={{position: 'absolute', left: 0, width: W, height: 2560,
+        top: lerp(-980, -760, u01(s, at, t40)), filter: 'saturate(0.78) brightness(0.88) contrast(1.04)'}} />
+    </AbsoluteFill> : null}
   </AbsoluteFill>;
 };
 

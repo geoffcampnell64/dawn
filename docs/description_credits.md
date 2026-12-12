@@ -274,3 +274,9 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Lunar Crater Radio Telescope deployment animation (L143): NASA/JPL-Caltech concept animation (NIAC study), now one take at its own speed (unchanged credit)
 - Data and references on screen: solar gravitational lens (Turyshev & Toth, NASA NIAC); Voyager 1 and 2 distances (NASA/JPL); Europa Clipper, JUICE (ESA), Psyche, Lucy, Dragonfly, Uranus Orbiter and Probe, New Horizons (NASA mission pages); Interstellar Probe study (Johns Hopkins APL for NASA); physical-work curves: this film's simulation (v5); CO2: NOAA GML Mauna Loa
 - Maps: Natural Earth via world-atlas (public domain)
+
+## Added 12 Dec 2026 (real photos replacing generated stills)
+- Opening burst, solar arrays: NASA, ISS017-E-012652 (4 Aug 2008), public domain. images.nasa.gov/details/iss017e012652
+- Part Four, silicon wafer: "Silicon Wafer" by Rob Bulmahn, CC BY 2.0, via Wikimedia Commons (flickr.com/photos/rbulmahn/49913961083). Cropped and colour-graded.
+- Part Five, reverse-osmosis desalination plant: James Grellier, CC BY-SA 3.0, via Wikimedia Commons ("Reverse osmosis desalination plant.JPG"). Cropped and colour-graded.
+- Closing quote: J. B. S. Haldane, Possible Worlds (1927).

@@ -1,7 +1,7 @@
 // P4-021 + P4-022 (L99, VO v7 take): a cut-away to the real chip, then what the light looks like. Every cue is in CUE below,
 // read from vo/P4/words.json by word, so a re-take only needs the words to stay.
 //  Times (021) "...roughly four and a half thousand times as much computing power in the world as there is today."
-//    The real wafer (Part One's a14 clip, re-graded), slow push; "4,500×" counts in on the words; footnote on "today".
+//    A real wafer (Rob Bulmahn, CC BY 2.0, Commons; credit in description), slow push; "4,500×" counts in on the words; footnote on "today".
 //  Chip (022), one idea per phrase:
 //    "AI helps lay out chips"            -> one die from above: blocks jitter among candidate spots and snap (the search)
 //    "and chips are stacked into three-dimensional blocks" -> a cross-section of a 12-high memory stack on its logic die,
@@ -43,7 +43,7 @@ export const Times: React.FC = () => {
   const v = Math.round(1 + 4499 * Math.pow(n, 2.2));
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{transform: `scale(${1.04 + 0.05 * u01(s, CUE.by0, CUE.ai)})`, transformOrigin: '70% 50%'}}>
-      <Img src={staticFile('p4/wafer.jpg')} style={{width: W, height: H, filter: 'saturate(0.8) brightness(0.85) contrast(1.05)'}} />
+      <Img src={staticFile('p4/wafer.jpg')} style={{width: W, height: H, filter: 'saturate(0.6) brightness(0.8) contrast(1.05)'}} />
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 72%)'}} />
     <div style={{position: 'absolute', left: 110, top: 300, opacity: fade(s, CUE.by0 + 0.22, CUE.by0 + 0.82)}}>
@@ -54,7 +54,7 @@ export const Times: React.FC = () => {
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(s, CUE.today, CUE.today + 0.6)}}>simulation · typical run that went well: ×4,556 (start of 2027 to end of 2040)</div>
     </div>
     <SimTag at={CUE.four} busy />
-    <Svg><Tag x={110} y={SRC_Y} t="Silicon wafer: the Part One clip, re-graded · Simulation (wargame v5, Pact), run 4316, computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
+    <Svg><Tag x={110} y={SRC_Y} t="Simulation (wargame v5, Pact), run 4316, computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
   </AbsoluteFill>;
 };
 
