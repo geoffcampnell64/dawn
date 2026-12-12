@@ -17,3 +17,17 @@ Screenshots (most from one video essay with "Source:" captions). Checklist page:
 | g06 | Frost crystals | Unsplash (Pascal Debrunner) | No line | SKIP |
 | g07 | Linz blast furnaces (historic) | voestalpine 2013 corporate booklet | Modern steelworks already at 31:05 | SKIP |
 | g08 | B/W steel pour | Unknown | Furnace clip already covers it | SKIP |
+
+## Batch 2 (9 images)
+
+| Image | Source | Fit | Verdict |
+|---|---|---|---|
+| NVIDIA switch chip with fibres on the package (photo) | NVIDIA YouTube "Dive Into NVIDIA Co-Packaged Optics-Based Switches" (kS8r7UcexJU); nvidia.com/silicon-photonics | P4 28:08 "Light replaces copper between chips" (now a code diagram) | USE: 2-3 s real insert before the diagram; the strongest of both batches. Credit in description (footage) |
+| NVIDIA CPO switch cutaway render | developer.nvidia.com blog "how industry collaboration fosters NVIDIA co-packaged optics" | Same beat | Alternative to the photo; prefer the real photo |
+| Ladle pouring into a furnace, sparks | Unknown | Opening burst "steel ladle" circle (MJ 2); or P5-015 | USE for the circle if the source is free |
+| Steel coils at a port | Unknown | No exact line (P5 steel) | SKIP unless P5 needs a cutaway |
+| AstraZeneca HTE lab, 6 panels | Douglas et al., ACS Catal. 15, 5229 (2025), doi 10.1021/acscatal.4c07969; licence unconfirmed | L69 "laboratories where robots run experiments" (18:08, now a real pipetting clip) | MAYBE as a paper page (real pharma lab); current clip already covers it |
+| Yaskawa dual-arm lab robot + thin-film diagram | Fleischer et al., J Lab Autom 21 (2016); mks.com | L69 | SKIP (the robot photo is 2016; diagram off-topic) |
+| ORNL laser + vials | "Oak Ridge National Laboratory, CC BY 2.0, via Wikimedia Commons" (file not located) | L69 / materials | MAYBE: free licence, beautiful, but no robot |
+| LIBS diagram | Palleschi, ChemTexts 6, 18 (2020) | none | SKIP |
+| Bottling-plant floor | Unknown | No line (no robots visible) | SKIP |
