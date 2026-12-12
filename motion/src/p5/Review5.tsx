@@ -182,7 +182,7 @@ const robot = (ctx: CanvasRenderingContext2D, x: number, y: number, k: number, p
 export const Lines: React.FC<P> = ({at}) => {
   const s = useT(at), t31 = cue('L107', 'million'), tBy = cue('L107', 'by', 3), tNear = cue('L107', 'nearly'), tYr = cue('L107', 'year', 3);
   const pull = smooth(u01(s, tBy - 0.1, tBy + 1.6));                    // 0 = one line close up, 1 = all 15 lines
-  const NL = 15, top = 240, gap = 42, x0 = 150, x1 = 1770, cy = top + 7 * gap;
+  const NL = 15, top = 262, gap = 42, x0 = 150, x1 = 1770, cy = top + 7 * gap;   // QA 12 Dec: top 240 -> 262, the top line's robots cleared the source line; bottom line y 850
   const zoom = lerp(3.0, 1.0, pull);
   const canvas = useCanvas((ctx) => {
     const cxw = lerp(440, W / 2, pull); ctx.save(); ctx.translate(W / 2, cy); ctx.scale(zoom, zoom); ctx.translate(-cxw, -cy);

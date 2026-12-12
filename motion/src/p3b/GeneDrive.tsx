@@ -123,7 +123,7 @@ export const GeneDrive: React.FC<{at: number}> = () => {
     <div style={{position: 'absolute', left: 110, top: 790, width: 820, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 32, color: PAPER, opacity: proven}}>
       proven first · no gene drive has been released in the wild</div>
     <div style={{position: 'absolute', left: 110, top: 800, padding: '8px 14px', border: `1.5px solid ${PAPER}`, fontFamily: F_MACHINE, fontSize: 22, color: PAPER,
-      opacity: fade(t, 34.9, 35.3) * (1 - proven), background: 'rgba(0,0,0,0.6)'}}>today: confined to labs and indoor cages</div>
+      opacity: fade(t, 34.9, 35.3) * (1 - fade(t, 37.75, 38.05)), background: 'rgba(0,0,0,0.6)'}}>today: confined to labs and indoor cages</div>
     <Source t="Model: drive allele p′ = p + 0.6·p(1−p), start 25% carriers · caged trials: Kyrou et al., Nature Biotechnology 2018; Hammond et al., Nature Communications 2021" />
   </AbsoluteFill>;
 };

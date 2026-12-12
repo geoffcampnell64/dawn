@@ -531,8 +531,11 @@ export const ChartWeeks: React.FC = () => {
       <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 6} t="≈42" size={44} c={INKS[6]} />
       <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 40} t="working weeks" size={24} />
       <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 72} t="10 × 168 h ÷ 40 h ≈ 42" size={22} mono c={K.mist} /></g>
-    <Caption lines={['assumptions from the script: 10× the best people\'s speed, 24/7 (168 h a week) · 40 h = a standard working week',
-      'output in hours of a top researcher\'s work · first half-hour at ×1 · clock times illustrative · linear axis']} />
+    {/* QA 12 Dec: four shorter lines (were two long ones) so the shared clock (x 852-1068, y 192-228) never sits on them */}
+    <Caption lines={['assumptions from the script: 10× the best people\'s speed, 24/7',
+      '(168 h a week) · 40 h = a standard working week',
+      'output in hours of a top researcher\'s work · first half-hour at ×1',
+      'clock times illustrative · linear axis']} />
   </Svg><Title t="One AI researcher, one week" sub="a person in ember, the AI in ink · hand = working pace, ring = the week" /></AbsoluteFill>;
 };
 
@@ -554,7 +557,9 @@ const AE_BREAK = 2025 + 275 / 365, AE_S0 = 15.3, AE_S1 = 32.3;           // 3 Oc
 const AE_LEVEL = (() => { const F = AECI.filter((p) => p[3] === 'f');     // the trend's value at the break (least squares, slopes fixed)
   return F.reduce((a, [x, v]) => a + v - (x < AE_BREAK ? AE_S0 : AE_S1) * (x - AE_BREAK), 0) / F.length; })();
 const aeTrend = (x: number) => AE_LEVEL + (x < AE_BREAK ? AE_S0 : AE_S1) * (x - AE_BREAK);
-const AP = {l: 230, r: 1560, t: 250, b: 860}, AX0 = 2024, AX1 = 2027, AY0 = 110, AY1 = 200;
+// QA 12 Dec: the plot starts at y 290 (was 250) so its 'AECI points' and today labels clear the three source lines (y 194-238), and
+// ends at 850 (was 860) so the 'Oct 2025' break label sits above the subtitle band
+const AP = {l: 230, r: 1560, t: 290, b: 850}, AX0 = 2024, AX1 = 2027, AY0 = 110, AY1 = 200;
 const axp = (x: number) => AP.l + ((x - AX0) / (AX1 - AX0)) * (AP.r - AP.l), ayp = (v: number) => AP.b - ((v - AY0) / (AY1 - AY0)) * (AP.b - AP.t);
 const AE_PRE = AECI.filter((p) => p[0] < AE_BREAK), AE_POST = AECI.filter((p) => p[0] >= AE_BREAK);
 const aeArrive = (i: number) => { const p = AECI[i]; if (p[0] < AE_BREAK) { const j = AE_PRE.indexOf(p); return 0.10 + (1.05 * j) / (AE_PRE.length - 1); }
@@ -577,7 +582,7 @@ export const ChartAeci: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     {[120, 140, 160, 180, 200].map((v) => <g key={v}><line x1={AP.l} x2={AP.r} y1={ayp(v)} y2={ayp(v)} stroke={K.line} strokeOpacity={0.4} strokeDasharray="2 6" />
       <Tag x={AP.l - 16} y={ayp(v) + 7} t={String(v)} size={20} c={K.mist} mono anchor="end" /></g>)}
-    <Tag x={AP.l - 16} y={AP.t - 36} t="AECI points" size={20} c={K.mist} mono anchor="start" />
+    <Tag x={AP.l - 16} y={AP.t - 26} t="AECI points" size={20} c={K.mist} mono anchor="start" />
     <line x1={AP.l} x2={AP.r} y1={AP.b} y2={AP.b} stroke={K.line} strokeWidth={1.5} />
     <line x1={AP.l} x2={AP.l} y1={AP.t - 20} y2={AP.b} stroke={K.line} strokeWidth={1} />
     {ticks.map(([y, t]) => <g key={t}><line x1={axp(y)} x2={axp(y)} y1={AP.b} y2={AP.b + 10} stroke={K.mist} strokeOpacity={0.6} />
@@ -587,7 +592,7 @@ export const ChartAeci: React.FC = () => {
       <Tag x={axp(AE_TODAY) - 10} y={AP.t - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" /></g>
     <g opacity={brk}>{/* the break the paper estimates */}
       <line x1={axp(AE_BREAK)} x2={axp(AE_BREAK)} y1={ayp(132)} y2={AP.b} stroke={K.white} strokeOpacity={0.5} strokeDasharray="4 6" />
-      <Tag x={axp(AE_BREAK)} y={AP.b + 70} t="Oct 2025" size={22} c={K.white} mono anchor="middle" /></g>
+      <Tag x={axp(AE_BREAK)} y={AP.b + 66} t="Oct 2025" size={22} c={K.white} mono anchor="middle" /></g>
     {l0 > 0 && <><path d={seg(AX0 + 0.05, h0)} fill="none" stroke="#000" strokeWidth={8} /><path d={seg(AX0 + 0.05, h0)} fill="none" stroke={INKS[1]} strokeWidth={3} /></>}
     {l1 > 0 && <><path d={seg(AE_BREAK, h1)} fill="none" stroke="#000" strokeWidth={8} /><path d={seg(AE_BREAK, h1)} fill="none" stroke={INKS[1]} strokeWidth={4} /></>}
     {AECI.map((p, i) => { const a = op(aeArrive(i), 0.12); if (a <= 0) return null; const x = axp(p[0]), y = ayp(p[1]) - (1 - snap(a)) * 24;

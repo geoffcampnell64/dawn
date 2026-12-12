@@ -79,7 +79,7 @@ export const Bet: React.FC = () => {
   const xp = (y: number) => P.l + ((y - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (v / YM) * (P.b - P.t);
   // the shared trunk (both futures) draws with the race; then the good branch; then the bad branch runs on
   const trunk = lerp(2026, 2032, smooth(u01(s, C.race - 0.3, C.afterwards + 0.3)));
-  const gEnd = lerp(2032, 2527, smooth(u01(s, C.clean, C.large + 0.6)) * (0.11 + 0.89 * z));
+  const gEnd = Math.min(X1, lerp(2032, 2527, smooth(u01(s, C.clean, C.large + 0.6)) * (0.11 + 0.89 * z)));   // QA 12 Dec: never past the axis end
   const bEnd = lerp(2032, lerp(2085, 2527, z), smooth(u01(s, C.isnt, C.forty + 1.4)));
   const pick = (A: [number, number][], a: number, b: number) => A.filter(([y]) => y >= a && y <= b).map(([y, v]) => [xp(y), yp(v)] as [number, number]);
   const pT = pick(AIR_B, 2026, trunk), pG = s >= C.clean ? pick(AIR_G, 2032, gEnd) : [], pB = s >= C.isnt ? pick(AIR_B, 2032, bEnd) : [];
@@ -112,7 +112,7 @@ export const Bet: React.FC = () => {
     <g opacity={fade(s, C.forty - 0.2, C.forty + 0.4) * (1 - z)}>
       <path d={`M${xp(2030)},${yp(pk[1]) - 30} V${yp(pk[1]) - 40} H${xp(2070)} V${yp(pk[1]) - 30}`} fill="none" stroke={DAY.ink2} strokeWidth={1.5} />
       <Tag x={xp(2050)} y={yp(pk[1]) - 52} t="if it isn't: they run the 40 years they are built for" size={22} c={RED} anchor="middle" /></g>
-    <g opacity={fade(s, C.carbon - 0.1, C.carbon + 0.4) * (1 - z)}><Tag x={xp(2071)} y={yp(pk[1]) + 30} t="then it decays slowly" size={20} c={DAY.mute} mono /></g>
+    <g opacity={fade(s, C.carbon - 0.1, C.carbon + 0.4) * (1 - z)}><Tag x={xp(2071)} y={yp(pk[1]) + 95} t="then it decays slowly" size={20} c={DAY.mute} mono /></g>
     <g opacity={fade(s, C.centuries - 0.3, C.centuries + 0.3)}>
       <Tag x={P.r + 20} y={yp(at(AIR_B, 2527)) - 6} t="in 2527: a quarter of" size={24} c={RED} />
       <Tag x={P.r + 20} y={yp(at(AIR_B, 2527)) + 22} t="all it emitted" size={24} c={RED} />
@@ -139,7 +139,7 @@ export const PRICE_CUE = {a: cue('L95', 'A'), factory: cue('L95', 'factory'), ri
 export const Price: React.FC = () => {
   const s = useT(), C = PRICE_CUE;
   const z = smooth(u01(s, C.steadily - 0.3, C.steadily + 1.0)), B = smooth(u01(s, C.and - 0.2, C.sunny + 0.1));
-  const P = {l: 230, r: 1150, t: 270, b: 820};
+  const P = {l: 230, r: 1030, t: 270, b: 820};   // QA 12 Dec: r 1150 -> 1030 so the price tag at the line's head ends left of the panel slot (x 1250)
   const X0 = lerp(1975, 2010, z), X1 = 2025.6, Y1 = lerp(140, 3, z);
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (Math.min(v, Y1 * 1.1) / Y1) * (P.b - P.t);
   const end = lerp(1975, 2025, smooth(u01(s, C.factory - 0.2, C.steadily + 0.4)));
@@ -158,7 +158,7 @@ export const Price: React.FC = () => {
   const bandD = gas.length > 1 ? pathOf(coal.map(([y, v]) => [ex(y), ey(v)])) + gas.slice().reverse().map(([y, v]) => `L${ex(y).toFixed(1)},${ey(v).toFixed(1)}`).join('') + 'Z' : '';
   const rec = fade(s, C.ever - 0.3, C.ever + 0.2);
   return <AbsoluteFill style={{background: DAY.paper}}>
-    <Svg><defs><linearGradient id="pv" gradientUnits="userSpaceOnUse" x1={230} y1={0} x2={1150} y2={0}><stop offset="0" stopColor={SOL.deep} /><stop offset="0.35" stopColor={SOL.indigo} /><stop offset="0.6" stopColor={SOL.violet} /><stop offset="0.85" stopColor={SOL.teal} /><stop offset="1" stopColor={SOL.sheen} /></linearGradient><SolarGrad id="pvA" x1={0} y1={1} x2={1} y2={0} o={0.22} /></defs>
+    <Svg><defs><linearGradient id="pv" gradientUnits="userSpaceOnUse" x1={P.l} y1={0} x2={P.r} y2={0}><stop offset="0" stopColor={SOL.deep} /><stop offset="0.35" stopColor={SOL.indigo} /><stop offset="0.6" stopColor={SOL.violet} /><stop offset="0.85" stopColor={SOL.teal} /><stop offset="1" stopColor={SOL.sheen} /></linearGradient><SolarGrad id="pvA" x1={0} y1={1} x2={1} y2={0} o={0.22} /></defs>
       {/* A: the panel */}
       <g opacity={1 - B}>
         <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
@@ -170,7 +170,7 @@ export const Price: React.FC = () => {
           <path d={dP} fill="none" stroke="url(#pv)" strokeWidth={4} strokeLinejoin="round" />
         </svg>
         {s > C.factory - 0.1 && (() => { const x = xp(head[0]), y = Math.max(P.t - 20, yp(head[1])), lab = `${money(head[1])} a watt`;
-          return <g transform={`translate(${x + 14},${y - 30})`}><path d={`M0,30 L18,6 H${30 + lab.length * 15} V54 H18 Z`} fill={DAY.ink} />
+          return <g transform={`translate(${x + 14},${y - 30})`}><path d={`M0,30 L18,6 H${36 + lab.length * 15.6} V54 H18 Z`} fill={DAY.ink} />
             <circle cx={18} cy={30} r={4} fill={DAY.paper} /><Tag x={30} y={40} t={lab} size={26} c="#FFFFFF" mono /></g>; })()}
         <g opacity={fade(s, C.steadily + 0.5, C.steadily + 0.9)}><Tag x={P.l + 30} y={P.t + 20} t="about 1,100 times cheaper than in 1975" size={30} c={DAY.ink} /></g>
       </g>

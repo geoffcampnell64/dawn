@@ -38,8 +38,10 @@ const L: React.FC<{x: number; y: number; t: React.ReactNode; a: number; size?: n
   ({x, y, t, a, size = 28, c = WHITE, mono, anchor = 'l'}) => a <= 0 ? null :
     <div style={{position: 'absolute', left: x, top: y, opacity: a, transform: anchor === 'c' ? 'translateX(-50%)' : undefined,
       fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '125%', fontSize: size, color: c, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{t}</div>;
+// QA 12 Dec (G9): the source line is the third line of the title block, top-left (was bottom-left, in the subtitle band); it wraps
+// before the footage window (x >= 1190) and the stadium's labels
 const Cap: React.FC<{t: string; a?: number}> = ({t, a = 1}) =>
-  <div style={{position: 'absolute', left: 64, bottom: 34, maxWidth: 1792, opacity: a, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, whiteSpace: 'pre-wrap'}}>{t}</div>;
+  <div style={{position: 'absolute', left: 110, top: 184, maxWidth: 1040, opacity: a, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, whiteSpace: 'pre-wrap'}}>{t}</div>;
 const Lead: React.FC<{pts: [number, number][]; a: number; dot?: string}> = ({pts, a, dot}) => a <= 0 ? null :
   <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: a}}>
     <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke="rgba(245,230,222,0.35)" strokeWidth={1.5} />

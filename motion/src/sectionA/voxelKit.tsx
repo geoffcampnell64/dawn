@@ -61,7 +61,8 @@ export const Timeline: React.FC<{win: [number, number]; year: number; events: TL
       <text x={xT - 10} y={AX.y - 22} fill={VC.paper} fontFamily={F_MACHINE} fontSize={20} textAnchor="end" opacity={0.8}>today</text></>}
     {events.filter((e) => e.op > 0 && inWin(e.y)).map((e, i) => <g key={i} opacity={e.op}>
       <rect x={X(e.y) - 5} y={AX.y - 5} width={10} height={10} fill={e.c} />
-      {e.top && <text x={Math.min(1896 - 7.2 * e.top.length, Math.max(24 + 7.2 * e.top.length, X(e.y)))} y={AX.y - 50} fill={e.c} fontFamily={F_MACHINE} fontSize={24} textAnchor="middle">{e.top}</text>}
+      {/* QA 12 Dec: 64 px side margins (were 24) */}
+      {e.top && <text x={Math.min(1856 - 7.2 * e.top.length, Math.max(64 + 7.2 * e.top.length, X(e.y)))} y={AX.y - 50} fill={e.c} fontFamily={F_MACHINE} fontSize={24} textAnchor="middle">{e.top}</text>}
       {e.bottom && <text x={X(e.y)} y={AX.y - 22} fill={VC.steel} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{e.bottom}</text>}
     </g>)}
     {/* the playhead */}
@@ -99,7 +100,8 @@ export const Key: React.FC<{op?: number; voxel?: number; y?: number; named?: boo
   <Txt x={1848} y={y} s={26} a="right" op={op}>{named ? '1 cube = 1 trillion hours of work a year' : <><CubeGlyph />= 1 trillion hours of work a year</>}</Txt>
   <Txt x={1848} y={y + 36} s={22} c={VC.dim} a="right" op={op * voxel}>1 voxel = 1 billion hours</Txt>
 </>;
-export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <Txt x={64} y={30} s={17} c={VC.dim} op={op}>{onScreen(text)}</Txt>;   // G9: top, not the subtitle band
+// QA 12 Dec: a soft black keyline (inherited text-shadow) keeps the line legible where B8's slab turns under it (5:21-5:30)
+export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <div style={{textShadow: '0 0 3px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)'}}><Txt x={64} y={30} s={17} c={VC.dim} op={op}>{onScreen(text)}</Txt></div>;   // G9: top, not the subtitle band
 
 // a leader from a projected point up to a label
 export const Leader: React.FC<{from: [number, number]; to: [number, number]; c: string; op: number; p?: number}> = ({from, to, c, op, p = 1}) => {

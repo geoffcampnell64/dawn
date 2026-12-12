@@ -322,6 +322,6 @@ export const Actuator: React.FC<{t0: number; t1: number}> = ({t0}) => {
       {label(cBat, proj(rig.cell, 0, 0, 0), 90, 'battery cell', 'Li-ion · the pack is in the torso')}
       {label(cSens, proj(rig.G.enc, 118 * D2R, 44, 80), -120, 'encoder', 'position sensor: disc + read head')}
     </Svg>
-    <Caption t="one humanoid joint actuator, running · illustration in code: speeds slowed, flex exaggerated ×6; tooth counts and the 100:1 ratio are real" />
+    <Caption under t="one humanoid joint actuator, running · illustration in code: speeds slowed, flex exaggerated ×6; tooth counts and the 100:1 ratio are real" />
   </AbsoluteFill>;
 };

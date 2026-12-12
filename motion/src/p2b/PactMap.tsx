@@ -44,7 +44,7 @@ type Hub = {n: string; lat: number; lon: number};
 const US_H: Hub[] = [{n: 'N. Virginia', lat: 39.0, lon: -77.5}, {n: 'Texas', lat: 32.4, lon: -99.7}, {n: 'Oregon', lat: 45.6, lon: -121.2}, {n: 'Iowa', lat: 41.3, lon: -95.9}];
 const CN_H: Hub[] = [{n: 'Inner Mongolia', lat: 41.0, lon: 113.1}, {n: 'Guizhou', lat: 26.4, lon: 106.6}, {n: 'Ningxia', lat: 37.5, lon: 105.2}, {n: 'Shanghai', lat: 31.2, lon: 121.5}];
 const OTHERS: (Hub & {lab: string; dx: number; dy: number})[] = [
-  {n: 'EU', lab: 'European Union', lat: 50.1, lon: 8.7, dx: 18, dy: -10}, {n: 'UK', lab: 'United Kingdom', lat: 51.5, lon: -0.1, dx: 18, dy: -4},
+  {n: 'EU', lab: 'European Union', lat: 50.1, lon: 8.7, dx: -18, dy: 12} /* QA 12 Dec: left of its hub (the UK's ring sat on it) */, {n: 'UK', lab: 'United Kingdom', lat: 51.5, lon: -0.1, dx: 18, dy: -4},
   {n: 'Canada', lab: 'Canada', lat: 45.5, lon: -73.6, dx: 16, dy: -30}, {n: 'Japan', lab: 'Japan', lat: 35.7, lon: 139.7, dx: 16, dy: -12},
   {n: 'Korea', lab: 'South Korea', lat: 37.6, lon: 127.0, dx: -16, dy: 14}, {n: 'India', lab: 'India', lat: 19.1, lon: 72.9, dx: 16, dy: -12},
   {n: 'Mexico', lab: 'Mexico', lat: 20.6, lon: -100.4, dx: -16, dy: 10},

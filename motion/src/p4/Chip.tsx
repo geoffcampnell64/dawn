@@ -459,6 +459,7 @@ export const Chip: React.FC = () => {
     {pG > 0 && <AbsoluteFill style={{opacity: pG}}><Mesh s={s} /></AbsoluteFill>}
     <Title t={title[0]} sub={title[1]} />
     {s >= CUE.by - 0.3 && <SimTag at={CUE.by} />}
-    <Svg><Tag x={110} y={SRC_Y} t={src} size={17} c={K.mist} mono /></Svg>
+    {/* QA 12 Dec: a black halo so the 1 mm ruler (top at y 160) passes behind the source line instead of striking through it */}
+    <Svg><text x={110} y={SRC_Y} fill={K.mist} fontSize={17} fontFamily={F_MACHINE} fontWeight={400} stroke="#000" strokeWidth={7} style={{paintOrder: 'stroke'}}>{src}</text></Svg>
   </AbsoluteFill>;
 };

@@ -126,7 +126,9 @@ export const Coin: React.FC = () => {
   const dip = 1 - smooth(u01(s, end - 1.3, end - 0.1)), sun = smooth(u01(s, 0, 2.6));
   return <AbsoluteFill style={{background: '#000', opacity: dip}}>
     <AbsoluteFill style={{transform: `scale(${1.02 + 0.03 * s / end})`}}>
-      <OffthreadVideo src={staticFile('p2b/coin.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      {/* QA 12 Dec: coin_fit.mp4 = coin.mp4 re-timed to this shot's 186 frames (tools/edit/p2b_coin_fit.py); the 122-frame clip ran
+          out 2.6 s early and froze face-on on the skulls under "the luck holds". Re-run the tool if the L61 cut changes. */}
+      <OffthreadVideo src={staticFile('p2b/coin_fit.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     </AbsoluteFill>
     {/* first sunrise, from screen right: warms only what is lit (overlay keeps the blacks black) */}
     <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(255,150,70,0.85) 0%, rgba(255,150,70,0.25) 45%, rgba(255,150,70,0) 70%)', mixBlendMode: 'overlay', opacity: 0.55 * sun}} />

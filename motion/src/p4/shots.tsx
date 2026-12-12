@@ -105,7 +105,7 @@ export const SHOTS: Shot[] = [
   {id: '026', at: B.sea, end: B.li, el: () => <Clip src="p4/sea.mp4" push={0.04} />},
   // "and lithium, and it produces no carbon and very little long-lived waste." (Review 6: lithium metal, not the drying ponds)
   {id: '027', at: B.li, end: B.hard, el: () => <><Push img="p4/r6_lithium.jpg" k0={1.04} k1={1.12} origin="55% 55%" />
-    <Label at={B.li + 0.2} t="lithium" sub="a soft metal, kept under oil: it reacts with air and water" until={B.hard - 0.05} /></>},
+    <Label at={B.li + 0.2} t="lithium" sub="a soft metal, kept under oil: it reacts with air and water" until={B.hard - 0.05} deep /></>},
   // "The hard parts are holding a plasma many times hotter than the Sun's core and building walls that survive it." (F12 plasma)
   {id: '028', at: B.hard, end: B.ai, el: () => <Hot />},
   // "AI already steers plasma in experimental reactors, and ... designs the magnets, the materials and the control systems."
@@ -114,6 +114,6 @@ export const SHOTS: Shot[] = [
   {id: '030', at: B.in, end: B.plants, el: () => <Gain />},
   // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail; ITER)
   {id: '031', at: B.plants, end: P4_END, el: () => <><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={F11_ITER_PIT.rate} push={0.04} origin="40% 50%" />
-    <Label at={B.plants + 0.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s" until={P4_END - 0.4} />
+    <Label at={B.plants + 0.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s" until={P4_END - 0.4} deep />
     <SimTag at={B.plants + 0.3} busy /><Source t={F11_ITER_PIT.caption} /></>},
 ];

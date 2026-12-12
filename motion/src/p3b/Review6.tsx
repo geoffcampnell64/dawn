@@ -139,7 +139,9 @@ export const HeartStroke: React.FC = () => {
     <Lab x={110} y={100} t="Heart disease" size={44} o={aO} />
     <div style={{position: 'absolute', left: sx + 44, top: sy - 18, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 21, color: '#F2A27A', opacity: ring, whiteSpace: 'nowrap'}}>a blocked heart artery</div>
     <Lab x={1010} y={100} t="Stroke" size={44} o={cO} />
-    <Lab x={1500} y={260} t="brain starved of blood" size={22} mono c={EMBER} o={cO * fade(s, w('L81', 'stroke') + 0.3, w('L81', 'stroke') + 0.6)} />
+    {/* QA 12 Dec: on the same dark chip as the heart label (it ran across the skull rim) */}
+    <div style={{position: 'absolute', left: 1500, top: 256, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 22, color: EMBER, whiteSpace: 'nowrap',
+      opacity: cO * fade(s, w('L81', 'stroke') + 0.3, w('L81', 'stroke') + 0.6)}}>brain starved of blood</div>
     <Lab x={110} y={792} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
     <Lab x={1010} y={792} t="7.0 million deaths a year" size={30} c={PAPER} o={n} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 838, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
@@ -236,7 +238,8 @@ export const Lowest: React.FC = () => {
         <div key={l} style={{width: 112}}><div style={{height: 12, background: c}} /><div style={{marginTop: 4, color: PAPER}}>{l}</div></div>)}</div>
       <div style={{marginTop: 26, color: PAPER, lineHeight: 1.5}}>{low.map(([n, v]) => <div key={n}>{n.replace('Central African Rep.', 'Central African Rep.').replace('S. Sudan', 'South Sudan')} · {v.toFixed(1)}</div>)}</div>
     </div>
-    <div style={{position: 'absolute', right: 64, top: 770, width: 600, textAlign: 'right', opacity: gain}}>
+    {/* QA 12 Dec: on the map-label chip (Outbreak.tsx) so Australia and the islands do not run through the text */}
+    <div style={{position: 'absolute', right: 64, top: 762, width: 600, textAlign: 'right', opacity: gain, background: 'rgba(10,18,28,0.85)', padding: '8px 14px', borderRadius: 6}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 36, color: COOL, whiteSpace: 'nowrap'}}>here, gains several times larger</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: PAPER, marginTop: 8, opacity: why}}>people here still die young of malaria, pneumonia, diarrhoea, TB and HIV, all preventable or treatable today</div>
     </div>

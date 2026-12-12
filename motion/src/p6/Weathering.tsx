@@ -137,10 +137,10 @@ export const Boulder: React.FC<{at: number}> = ({at}) => {
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 25%)'}} />
     <Shade />
-    <Lab x={64} y={56} t="a basalt boulder" size={40} shadow o={fade(s, C.bou - 0.2, C.bou + 0.3)} />
-    <Label t="natural weathering is slow" o={fade(s, C.slow - 0.3, C.slow + 0.3) * (1 - fade(s, C.surf - 0.5, C.surf - 0.1))} size={32} y={120} />
-    <Label t="the rain reaches only its outer skin" o={fade(s, C.surf - 0.1, C.surf + 0.4)} size={32} y={150} />
-    <Label t="a 1 m boulder: 6 m² of surface" o={fade(s, C.surf + 0.3, C.surf + 0.8)} size={26} y={108} />
+    <Lab x={110} y={64} t="a basalt boulder" size={40} shadow o={fade(s, C.bou - 0.2, C.bou + 0.3)} />
+    <Label t="natural weathering is slow" o={fade(s, C.slow - 0.3, C.slow + 0.3) * (1 - fade(s, C.surf - 0.5, C.surf - 0.1))} size={32} top={124} />
+    <Label t="the rain reaches only its outer skin" o={fade(s, C.surf - 0.1, C.surf + 0.4)} size={32} top={124} />
+    <Label t="a 1 m boulder: 6 m² of surface" o={fade(s, C.surf + 0.3, C.surf + 0.8)} size={26} top={172} />
   </AbsoluteFill>;
 };
 
@@ -154,7 +154,7 @@ export const Crush: React.FC<{at: number}> = ({at}) => {
   const i = Math.max(0, n - 1);
   const g = n === 0 ? 0 : snap(u01(s, T[i] - 0.05, T[i] + 0.25));
   const val = n === 0 ? 6 : lerp(i === 0 ? 6 : RUNGS[i - 1].a, RUNGS[i].a, g);
-  const x0 = 160, x1 = 1700, y = 905, X = (k: number) => lerp(x0, x1, k / 4);
+  const x0 = 160, x1 = 1700, y = 800, X = (k: number) => lerp(x0, x1, k / 4);   // G9 (QA 12 Dec): the scale lifted out of the subtitle band (was 905)
   const CUT = Math.round((T[3] - 0.03 - at) * FPS);
   return <AbsoluteFill style={{background: '#000'}}>
     {/* supplied ERW footage: a mobile crusher in a basalt quarry, then (on "fine") rock dust running through gloved hands */}
@@ -219,9 +219,9 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
         </>}
         <circle cx={cx} cy={cy} r={2.5} fill={WHITE} opacity={fade(s, C.same - 0.1, C.same + 0.2) * (1 - g)} />
         <g opacity={rise}>
-          <line x1={1760 - bar} x2={1760} y1={962} y2={962} stroke={WHITE} strokeWidth={2} />
-          <line x1={1760 - bar} x2={1760 - bar} y1={954} y2={970} stroke={WHITE} strokeWidth={2} /><line x1={1760} x2={1760} y1={954} y2={970} stroke={WHITE} strokeWidth={2} />
-          <text x={1760 - bar / 2} y={944} fill={WHITE} fontSize={20} fontFamily={F_MACHINE} textAnchor="middle">500 m</text>
+          <line x1={1760 - bar} x2={1760} y1={852} y2={852} stroke={WHITE} strokeWidth={2} />
+          <line x1={1760 - bar} x2={1760 - bar} y1={844} y2={860} stroke={WHITE} strokeWidth={2} /><line x1={1760} x2={1760} y1={844} y2={860} stroke={WHITE} strokeWidth={2} />
+          <text x={1760 - bar / 2} y={834} fill={WHITE} fontSize={20} fontFamily={F_MACHINE} textAnchor="middle">500 m</text>
         </g>
       </svg>
     </AbsoluteFill>
@@ -231,11 +231,11 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
     </Sequence>
     <Shade />
     <Label t="spread on farmland with ordinary farm spreaders" o={fade(s, C.farm - 0.3, C.farm + 0.2) * (1 - rise)} size={32} y={120} />
-    <Lab x={64} y={56} t="the same boulder, ground and spread: 6 hectares" size={36} shadow o={fade(s, C.same + 0.2, C.runs) * (s < C.crops - 0.15 ? 1 : 0)} />
-    <Lab x={64} y={104} t="245 m × 245 m, drawn to scale" size={22} mono c={MIST} shadow o={fade(s, C.same + 0.4, C.runs + 0.2) * (s < C.crops - 0.15 ? 1 : 0)} />
-    <Label t="it reacts within a few years" o={fade(s, C.few - 0.3, C.few + 0.2) * (1 - fade(s, C.crops - 0.4, C.crops))} size={32} y={120} />
+    <Lab x={110} y={64} t="the same boulder, ground and spread: 6 hectares" size={36} shadow o={fade(s, C.same + 0.2, C.runs) * (s < C.crops - 0.15 ? 1 : 0)} />
+    <Lab x={110} y={112} t="245 m × 245 m, drawn to scale" size={22} mono c={MIST} shadow o={fade(s, C.same + 0.4, C.runs + 0.2) * (s < C.crops - 0.15 ? 1 : 0)} />
+    <Label t="it reacts within a few years" o={fade(s, C.few - 0.3, C.few + 0.2) * (1 - fade(s, C.crops - 0.4, C.crops))} size={32} top={152} />
     <Label t="and the crops get the minerals" o={fade(s, C.crops - 0.1, C.crops + 0.3)} size={32} y={120} />
-    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} />
+    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} top={206} />
   </AbsoluteFill>;
 };
 
@@ -295,7 +295,7 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
   const y100 = smooth(u01(s, C.hund - 0.25, C.hund + 0.45)), y250 = smooth(u01(s, C.two - 0.1, C.years));
   const yr = 100 * y100 + 150 * y250;
   const pulse = yr > 0 ? 0.1 + 0.16 * (1 - ((yr / 5) % 1)) : 0.16;
-  const rx0 = 300, rx1 = 1620, ry = 880, RX = (y: number) => lerp(rx0, rx1, (y - 2040) / 250);
+  const rx0 = 300, rx1 = 1620, ry = 820, RX = (y: number) => lerp(rx0, rx1, (y - 2040) / 250);   // G9 (QA 12 Dec): the rule and its years out of the subtitle band (was 880)
   const onGlobe = s >= CUTS;
   return <AbsoluteFill style={{background: '#000'}}>
     <Sequence durationInFrames={CUT}><Clip src="p6/erw_haul.mp4" push={0.04} rate={0.9} /><Shade />
@@ -311,16 +311,16 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
           <line x1={RX(2140)} x2={RX(2140 + 150 * y250)} y1={ry} y2={ry} stroke={HEAT.hot} strokeWidth={3} strokeDasharray="12 9" />
           {[2040, 2140, 2290].map((y) => <g key={y} opacity={y === 2040 ? 1 : y === 2140 ? y100 : y250}>
             <line x1={RX(y)} x2={RX(y)} y1={ry - 12} y2={ry + 12} stroke={WHITE} strokeWidth={1.5} />
-            <text x={RX(y)} y={ry + 44} fill={WHITE} fontSize={22} fontFamily={F_MACHINE} textAnchor="middle">{y === 2040 ? '2040' : y === 2140 ? '2140 · 100 years' : '2290 · 250 years'}</text></g>)}
-          <text x={RX(2040 + yr)} y={ry - 22} fill={CREST} fontSize={22} fontFamily={F_MACHINE} textAnchor="middle">year {Math.max(1, Math.round(yr))}</text>
+            <text x={RX(y)} y={ry + 44} fill={WHITE} fontSize={22} fontFamily={F_MACHINE} textAnchor="middle" style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.75)" strokeWidth={4}>{y === 2040 ? '2040' : y === 2140 ? '2140 · 100 years' : '2290 · 250 years'}</text></g>)}
+          <text x={RX(2040 + yr)} y={ry - 22} fill={CREST} fontSize={22} fontFamily={F_MACHINE} textAnchor="middle" style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.75)" strokeWidth={4}>year {Math.max(1, Math.round(yr))}</text>
         </g>
       </svg>
     </Sequence>
-    <Lab x={64} y={56} t="one year's rock: 20 billion tonnes" size={36} shadow o={fade(s, C.tens + 1.2, C.tens + 1.7)} />
-    <Lab x={64} y={104} t="spread at 40 t per hectare, it covers 5 million km²: about a third of the world's cropland" size={22} mono c={MIST} shadow o={fade(s, C.year - 0.4, C.year + 0.1)} />
-    <Lab x={64} y={142} t="and again every year, for 100 to 250 years" size={30} shadow o={fade(s, C.hund - 0.3, C.hund + 0.2)} />
+    <Lab x={110} y={64} t="one year's rock: 20 billion tonnes" size={36} shadow o={fade(s, C.tens + 1.2, C.tens + 1.7)} />
+    <Lab x={110} y={112} t="spread at 40 t per hectare, it covers 5 million km²: about a third of the world's cropland" size={22} mono c={MIST} shadow o={fade(s, C.year - 0.4, C.year + 0.1)} />
+    <Lab x={110} y={150} t="and again every year, for 100 to 250 years" size={30} shadow o={fade(s, C.hund - 0.3, C.hund + 0.2)} />
     <Caption t={onGlobe ? 'NASA Blue Marble · 20 billion t ÷ 40 t/ha = 5 million km² (field brief central estimate) · world cropland 1,573 million ha (FAO) · years: the film\'s estimate, linear axis'
-      : 'A hauler tipping crushed basalt in a quarry · supplied footage'} />
+      : 'A hauler tipping crushed basalt in a quarry · supplied footage'} top={204} w={onGlobe ? 560 : 1640} />
   </AbsoluteFill>;
 };
 
@@ -332,7 +332,7 @@ const MINE = [{k: 'sand, gravel, crushed rock, limestone, clay', v: 47, f: 'none
 export const MiningBars: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({ind: cue('L133', 'industry'), comp: cue('L133', 'comparable'), all: cue('L133', 'all'), min: cue('L133', 'mining'), today: cue('L133', 'today')}), []);
-  const base = 930, top = 330, Y = (v: number) => base - ((base - top) * v) / 80;
+  const base = 850, top = 360, Y = (v: number) => base - ((base - top) * v) / 80;   // G9 (QA 12 Dec): lifted out of the subtitle band (was 930 / 330)
   const rk = smooth(u01(s, C.ind - 0.1, C.comp + 0.3)), rr = smooth(u01(s, C.comp, C.comp + 0.6));
   const mk = smooth(u01(s, C.all - 0.1, C.today));
   const xr = 1060, xm = 560, bw = 250;
@@ -358,7 +358,7 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
     {/* all mining today, stacked by kind */}
     {MINE.map((b) => { const v0 = acc, v1 = acc + b.v; acc = v1; const y0 = Y(Math.min(v0, 66 * mk)), y1 = Y(Math.min(v1, 66 * mk));
       return <div key={b.k} style={{position: 'absolute', left: xm, width: bw, top: y1, height: Math.max(0, y0 - y1), borderTop: y0 - y1 > 1 ? '1px solid rgba(0,0,0,0.8)' : undefined, ...stone('p6/stone_mine.jpg', b.f)}} />; })}
-    {(() => { let a = 0; return MINE.map((b) => { const mid = a + b.v / 2; a += b.v; return <Lab key={b.k} x={xm - 18} y={Y(mid) - 14} t={b.k === MINE[0].k ? 'sand, gravel, crushed rock, clay' : b.k} size={20} mono c={WHITE} right o={fade(s, C.min + 0.2, C.today)} />; }); })()}
+    {(() => { let a = 0; return MINE.map((b, j) => { const mid = j === 0 ? 33 : a + b.v / 2; a += b.v;   /* QA 12 Dec: the first label sits high in its block, clear of the 20 tick */ return <Lab key={b.k} x={xm - 18} y={Y(mid) - 14} t={b.k === MINE[0].k ? 'sand, gravel, crushed rock, clay' : b.k} size={20} mono c={WHITE} right o={fade(s, C.min + 0.2, C.today)} />; }); })()}
     <Lab x={xm} y={Y(66) - 92} t="all the mining humanity does today" size={28} o={fade(s, C.all, C.min + 0.2)} />
     <Lab x={xm} y={Y(66) - 52} t="≈ 66 billion t a year" size={22} mono c={MIST} o={fade(s, C.min, C.today)} />
     <Lab x={xr} y={Y(80) - 92} t="rock to bring CO₂ back to 350" size={28} o={fade(s, C.ind - 0.1, C.ind + 0.4)} />

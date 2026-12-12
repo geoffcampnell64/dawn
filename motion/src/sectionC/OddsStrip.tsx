@@ -80,6 +80,6 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
       {br > 0 && <g opacity={br}><line x1={xp(0)} x2={xp(0)} y1={Y0} y2={Y0 + 440} stroke={K.white} strokeWidth={1} strokeDasharray="3 5" opacity={0.6} /></g>}
     </Svg>
     <Title t="The odds" sub="lab leaders who have given a number · linear axis" />
-    <Caption t={'Amodei: Logan Bartlett Show, Oct 2023 (as reported); Axios AI+ Summit, Sep 2025 · Musk: Abundance Summit, Mar 2024 · Hassabis and Altman have given no figure\nbridge: Eurocode EN 1990 target reliability β = 3.8 over 50 years ≈ 7×10⁻⁵ · airliner: IATA Safety Report 2024, fatality risk 0.06 per million flights'} />
+    <Caption top t={'Amodei: Logan Bartlett Show, Oct 2023 (as reported); Axios AI+ Summit, Sep 2025 · Musk: Abundance Summit, Mar 2024 · Hassabis and Altman have given no figure\nbridge: Eurocode EN 1990 target reliability β = 3.8 over 50 years ≈ 7×10⁻⁵ · airliner: IATA Safety Report 2024, fatality risk 0.06 per million flights'} />
   </AbsoluteFill>;
 };

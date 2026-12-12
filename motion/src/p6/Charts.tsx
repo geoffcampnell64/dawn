@@ -18,7 +18,7 @@ const PPM = climate.ppm as [number, number][];
 const SIM = (climate.sim as [number, number, number, number, number][]).map(([q, e, r, p, g]) => ({x: q + 0.25, e, r, p, g}));   // value at the end of each quarter (net, removal, ppm, gross)
 const LINEC = '#6B5546';
 type Ax = {x0: number; x1: number; y0: number; y1: number};
-const P = {l: 230, r: W - 330, t: 230, b: 860};
+const P = {l: 230, r: W - 330, t: 290, b: 830};   // G9 (QA 12 Dec): plot between the source line (y 180) and the subtitle band (was t 230, b 860)
 const mk = (a: Ax) => ({xp: (x: number) => P.l + ((x - a.x0) / (a.x1 - a.x0)) * (P.r - P.l), yp: (v: number) => P.b - ((v - a.y0) / (a.y1 - a.y0)) * (P.b - P.t)});
 const path = (pts: [number, number][], xp: (x: number) => number, yp: (v: number) => number) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
 // the points of a series up to x = head (the last segment interpolated)
@@ -315,6 +315,6 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 90} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />
     <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · late 1980s" size={34} right o={fade(s, C.late, C.eighties)} shadow />
     <Lab x={mx(xEnd) - 18} y={my(400) - 20} t="far harder" size={28} right o={fade(s, C.far, C.harder)} shadow />
-    <Caption t={`CO2: NOAA GML monthly means Mar 1958-Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical good run; not a forecast) joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} />
+    <Caption t={`CO2: NOAA GML monthly means Mar 1958-Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical good run; not a forecast) joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} w={1300} />
   </AbsoluteFill>;
 };

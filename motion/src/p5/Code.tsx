@@ -118,17 +118,19 @@ export const Moe: React.FC<{at: number}> = ({at}) => {
     ctx.globalAlpha = 1;
   }, [s, n]);
   const lab = 1 - fade(s, tScale - 0.4, tScale);
+  // QA 12 Dec: 'oxygen out' moved right of the bubble column, clear of the source line; the two bottom lines lifted from y 1000
+  // (subtitle band) to y 858
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Svg>
       <g opacity={lab}>
         <g opacity={fade(s, at + 0.4, at + 0.9)}><T x={1290} y={610} t="molten iron ore" size={30} /><T x={1290} y={642} t="iron oxide in an oxide electrolyte, ~1,600 °C" size={20} c={MIST} mono /></g>
         <g opacity={fade(s, tElec, tElec + 0.4)}><T x={560} y={318} t="electricity in" size={30} anchor="end" /></g>
-        <g opacity={fade(s, tOx - 0.4, tOx)}><T x={1060} y={210} t="oxygen out" size={30} /></g>
+        <g opacity={fade(s, tOx - 0.4, tOx)}><T x={1120} y={262} t="oxygen out" size={30} /></g>
         <g opacity={fade(s, tOx + 0.4, tOx + 0.9)}><T x={1290} y={760} t="liquid iron" size={30} /></g>
-        <g opacity={fade(s, tPilot, tPilot + 0.4)}><T x={W / 2} y={1000} t="today: pilot cells only" size={30} anchor="middle" c={STEEL} /></g>
+        <g opacity={fade(s, tPilot, tPilot + 0.4)}><T x={W / 2} y={858} t="today: pilot cells only" size={30} anchor="middle" c={STEEL} /></g>
       </g>
-      <g opacity={fade(s, tScale + 0.8, tScale + 1.3)}><T x={W / 2} y={1000} t="mid-2030s, in this version: industrial scale" size={30} anchor="middle" c={STEEL} /></g>
+      <g opacity={fade(s, tScale + 0.8, tScale + 1.3)}><T x={W / 2} y={858} t="mid-2030s, in this version: industrial scale" size={30} anchor="middle" c={STEEL} /></g>
     </Svg>
     <Head t="Molten oxide electrolysis" sub="steel without coal · cutaway, not to scale" o={fade(s, at + 0.1, at + 0.6)} />
     <Caption t="Molten oxide electrolysis: Allanore, Yin and Sadoway, Nature 497, 353-356 (2013); pilot cells by Boston Metal, Woburn, Massachusetts" c={MIST} o={fade(s, at + 0.4, at + 1)} />

@@ -19,6 +19,7 @@ import {AbsoluteFill, interpolate} from 'remotion';
 import labour from '../data/labour.json';
 import {H, W} from '../lib/theme';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
+import {SimTag} from '../lib/SimTag';
 import {Caption, EMBER, INKS, clamp, cue, drawLive, hash, lin, makeLive, smooth, snap, useCanvas, useT} from '../sectionB/kit';
 
 type Row = {year: number; human_thinking_Thr: number; human_physical_Thr: number; machine_thinking_Thr: number; robot_physical_Thr: number; robot_fleet_millions: number};
@@ -249,6 +250,8 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
       {ph === 'b' && <g opacity={snap((T - cOnce - 0.6) / 0.4) * (1 - fall)}><Tag x={PL} y={PT - 30} t="each square: robots that build more robots" size={24} c={K.mist} mono /></g>}
     </Svg>
     <Title t={ti} sub={sub} />
-    <Caption t={caps[ph]} />
+    <Caption under t={caps[ph]} />
+    {/* QA 12 Dec (G10; L21: "every number from the simulation carries this mark"): the SIMULATION tag from the first simulated bar */}
+    <SimTag at={cIn - t0} />
   </AbsoluteFill>;
 };

@@ -97,16 +97,22 @@ export const Clusters: React.FC = () => {
   }, [t]);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const cn = groups.find((g) => g.k === 'China')!;
-  const [usx, usy] = proj([-112, 17])!, [cnx, cny] = proj([108, 14])!;    // label anchors: clear sea below each country
+  const [usx, usy] = proj([-112, 17])!, [cnx, cny] = proj([114, 16])!;    // QA 12 Dec: China's anchor off the Indochina coast, into the South China Sea    // label anchors: clear sea below each country
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01) * (1 - net)} />
     {ims && <Head t="A treaty that rests on evidence" sub={`the nuclear-test-ban monitoring network: stations in the US and China among them · ${IMS.length} facilities`} o={a(cAnd + 0.3)} />}
-    {ims && usS.length > 0 && <Lab x={usx} y={usy} t={HOSTS_GIVEN ? `United States · ${usS.length}` : 'United States'} size={20} mono c={'#0B1620'} o={a(cEvid)} center />}
-    {ims && cnS.length > 0 && <Lab x={cnx} y={cny} t={HOSTS_GIVEN ? `China · ${cnS.length}` : 'China'} size={20} mono c={'#0B1620'} o={a(cEvid)} center />}
-    <Lab x={cn.x + 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={'#3A3F48'} o={a(AT + 1.2) * (1 - net)} />
-    <Lab x={hx + 44} y={hy - 62} t="a secret training run" size={30} c={'#0B1620'} o={a(cSecret + 1.0) * (1 - net)} />
-    <Lab x={hx + 44} y={hy - 22} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={'#3A3F48'} o={a(cCompany) * (1 - net)} />
+    {/* QA 12 Dec: the host labels sit on the sea, so they are light (dark slate on the navy sea was invisible) */}
+    <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000'}}>{ims && usS.length > 0 && <Lab x={usx} y={usy} t={HOSTS_GIVEN ? `United States · ${usS.length}` : 'United States'} size={20} mono c={LANDC} o={a(cEvid)} center />}</div>
+    <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000'}}>{ims && cnS.length > 0 && <Lab x={cnx} y={cny} t={HOSTS_GIVEN ? `China · ${cnS.length}` : 'China'} size={20} mono c={LANDC} o={a(cEvid)} center />}</div>
+    {/* QA 12 Dec: left of China's ring (was right of it: Japan's ring sat on the text and it ran out onto the sea) */}
+    {/* QA 12 Dec: above the hidden run, over the Arctic (was over the Great Lakes clusters and half on the Atlantic, dark on dark);
+        white with the black halo the Pact map's labels use, so it reads on land and sea alike */}
+    <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 2px #000'}}>
+      <Lab x={cn.x - 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={WHITE} o={a(AT + 1.2) * (1 - net)} right />
+      <Lab x={hx - 30} y={hy - 116} t="a secret training run" size={30} c={WHITE} o={a(cSecret + 1.0) * (1 - net)} />
+      <Lab x={hx - 30} y={hy - 78} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={WHITE} o={a(cCompany) * (1 - net)} />
+    </div>
     <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: ims ? 0 : tally}}>
       {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting<br /><span style={{color: MIST, fontSize: 20}}>a treaty can rest on evidence</span></div>
     <Caption t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'

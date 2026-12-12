@@ -115,7 +115,7 @@ export const Approvals: React.FC<{at: number}> = ({at = AT}) => {
     const j = ns - 1 - k; if (j < 0) break;
     const y = logBottom - k * rowH + slide, a = ev[3][j], prev = j > 0 ? ev[3][j - 1] : a - 1.5;
     const dwell = a - prev, read = a < C_FORMAL ? Math.min(1, dwell / 1.1) : 0;
-    const txt = `#${48213 + j}  ${DEC[(j * 5 + Math.floor(hash(j, 3) * 3)) % DEC.length]}`;
+    const txt = `#${48213 + j}  ${DEC[(j * 5) % DEC.length]}`;   // QA 12 Dec: 5 and 12 coprime, so any 8 rows on screen differ (the random offset repeated rows)
     const pages = `rationale ${(1 + Math.floor(hash(j, 4) * 9)).toLocaleString()},${String(100 + Math.floor(hash(j, 5) * 900))} pages`;
     const o = Math.min(1, (y - 120) / 60);
     if (o <= 0) continue;

@@ -40,8 +40,11 @@ export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: u
 
 // ---- small mono caption, bottom-left (sources, "simulation", "illustrative") ----
 // G9 (Review 6): `under` puts the line top-right, right-aligned under the SIMULATION tag (lib/SimTag), out of the subtitle band
-export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean}> = ({t, o = 1, y = 34, under = false}) => (
-  <div style={under ? {position: 'absolute', right: 56, top: 82, maxWidth: 1100, textAlign: 'right', padding: '3px 8px', background: 'rgba(0,0,0,0.72)', borderRadius: 3, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
+// QA 12 Dec (G9, Section C): `top` puts it top-left as the third line of a chart title block (x 110, under the ChartKit Title's
+// subtitle, as Section A's chart captions), `maxW` caps its width (wraps before a picture on the right).
+export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number}> = ({t, o = 1, y = 34, under = false, top = false, maxW}) => (
+  <div style={under ? {position: 'absolute', right: 56, top: 82, maxWidth: maxW ?? 1100, textAlign: 'right', padding: '3px 8px', background: 'rgba(0,0,0,0.72)', borderRadius: 3, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
+    : top ? {position: 'absolute', left: 110, top: 184, maxWidth: maxW ?? W - 174, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
     : {position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>);
 
 // ---- the living ink web: nodes scattered in a region (rects), drifting, snapping each epoch; links form and break ----

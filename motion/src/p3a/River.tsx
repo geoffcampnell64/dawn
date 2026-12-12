@@ -556,7 +556,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     const top = rp(t, B + 14.24, B + 14.7);
     text(ctx, '32 of the top 100', 80, 340, TY.key, MINT, bo * top, {w: 600});
   }
-  const est = rp(t, B + 19.92, B + 20.6);
+  const est = rp(t, B + 20.2, B + 20.8);                                // after the Binder title is fully out (QA 12 Dec: no title-on-title dissolve)
   title('Binder’s estimate of the human work', est);
   if (est > 0) {
     text(ctx, '12,000', 80, 186, TY.hero, EMBER, snap(t, B + 24.16), {w: 600});

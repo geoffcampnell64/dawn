@@ -92,9 +92,11 @@ export const Shipyard: React.FC<P> = ({at}) => { const s = useT(at), tN = cue('L
 
 
 // L117
-export const Lab: React.FC<P> = ({at}) => { const s = useT(at), tM = cue('L117', 'microbes');
+// QA 12 Dec: the label lands on "Precision" (it came 1.5 s late, on "microbes"); a deeper top shade so it reads on the white wall
+export const Lab: React.FC<P> = ({at}) => { const s = useT(at), tP = cue('L117', 'precision');
   return <F><Clip src="p5/lab.mp4" push={0.04} /><Floor />
-    <Label t="precision fermentation" sub="microbes make specific proteins and fats" o={fade(s, tM - 0.4, tM + 0.1)} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0) 26%)', opacity: fade(s, tP - 0.4, tP + 0.1)}} />
+    <Label t="precision fermentation" sub="microbes make specific proteins and fats" o={fade(s, tP - 0.4, tP + 0.1)} />
     </F>; };
 export const Tanks: React.FC<P> = ({at}) => { const s = useT(at), tD = cue('L117', 'dairy');
   return <F><Clip src={F18_TANKS.src} from={F18_TANKS.from} rate={F18_TANKS.rate} push={0.06} origin="45% 40%" /><Floor />

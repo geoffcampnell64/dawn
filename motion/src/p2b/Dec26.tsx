@@ -29,7 +29,7 @@ const CV = {x: -1400, y: 140, w: 1100, rot: -1.4}, P20 = {x: 0, y: 0, w: 1100, r
 const sp = 1100 / 1800, KD = 1.1;
 const camOn = (p: {x: number; y: number}, px: number, py: number, sx: number, sy: number) => ({x: p.x + px * sp + (960 - sx) / KD, y: p.y + py * sp + (540 - sy) / KD});
 // the calendar (screen px), same page as Pacing: 136 x 150, 30 cells in six columns of five, step 152
-const X0 = 1130, STEP = 152, PW = 136, PH = 150, DAYS = 30;
+const X0 = 1170, STEP = 152, PW = 136, PH = 150, DAYS = 30;   // QA 12 Dec: 1130 -> 1170 and source plates max 680 wide, clear of the page edge
 const R1 = 250, R2 = 640;
 const START1 = 20, WAIT1 = 42;                                     // planned start: day 21 of the November page (illustrative); 6 weeks
 const frontX = (x0: number, d: number) => { const m = Math.floor(d / 30), r = d - 30 * m; return x0 + m * STEP + 5 + Math.ceil(r / 5) * 21; };
@@ -94,7 +94,7 @@ export const Delay: React.FC = () => {
     <Lab x={X0 + PW / 2} y={R2 + 3} t="days 1-30" size={22} mono center c={WHITE} o={r2} />
     <Lab x={X0 + PW + 48} y={R2 + 34} t="14 days" size={42} c={WHITE} o={done2} />
     <Lab x={X0 + PW + 48} y={R2 + 92} t="before it is used to improve the next" size={22} mono c={C.machine_cool} o={a(c.improve - 0.1)} />
-    <Caption tr shade t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" o={a(AT + 0.3)} />
+    <Caption tr shade top={44} maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" o={a(AT + 0.3)} />
   </PaperTable>;
 };
 
@@ -128,6 +128,6 @@ export const Metr: React.FC = () => {
     <Lab x={LABB.x + 20} y={LABB.y - 52} t="Anthropic" size={32} c={WHITE} o={panel} />
     <Lab x={LABB.x + 20} y={LABB.y + LABB.h + 24} t="METR: outside evaluators" size={28} c={EMB.hot} o={panel} />
     <Lab x={LABB.x + 20} y={LABB.y + LABB.h + 70} t="access comparable to an employee's" size={28} c={WHITE} o={a(c.comp - 0.1)} />
-    <Caption tr shade t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), p. 21 · lab and evaluators: illustrative" o={a(METR_AT + 0.3)} />
+    <Caption tr shade maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), p. 21 · lab and evaluators: illustrative" o={a(METR_AT + 0.3)} />
   </PaperTable>;
 };

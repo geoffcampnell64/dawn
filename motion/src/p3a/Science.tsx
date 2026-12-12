@@ -135,8 +135,10 @@ export const Specimens: React.FC = () => {
       const o = ramp(t, it.w, it.w + 0.5);
       const X = (it.x * 1.5 - ox) * k + ox, Y = (it.y * 1.5 - oy) * k + oy;
       return <React.Fragment key={i}>
-        <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: o}}><line x1={X} x2={X} y1={Y + 175} y2={840 + i * 40} stroke={WHITE} strokeWidth={1.2} /></svg>
-        <Txt x={i === 3 ? X + 10 : X - 10} y={846 + i * 40} size={24} o={o} mono w={520} align={i === 3 ? 'right' : 'left'}>{it.l}</Txt>
+        {/* QA 12 Dec: two staggered rows, each label centred under its leader (the old four-step stair ran leaders through the labels
+            above them and put rows 3-4 in the subtitle band) */}
+        <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: o}}><line x1={X} x2={X} y1={Y + 175} y2={840 + (i % 2) * 40} stroke={WHITE} strokeWidth={1.2} /></svg>
+        <Txt x={X} y={846 + (i % 2) * 40} size={24} o={o} mono w={560} align="center">{it.l}</Txt>
       </React.Fragment>;
     })}
     <Txt x={110} y={64} size={40} o={ramp(t, w69(18.6), w69(19.4))}>The early targets</Txt>
@@ -159,8 +161,8 @@ export const Quantum: React.FC = () => {
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 75% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.7) 100%)'}} />
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.75) 34%, rgba(0,0,0,0) 60%)', opacity: ramp(t, w69(29.2), w69(30.2))}} />
     <Txt x={110} y={90} size={96} o={ramp(t, w69(29.2), w69(29.9))}>2029</Txt>
-    <Txt x={114} y={215} size={26} o={ramp(t, w69(32.3), w69(33.1))} mono w={900}>quantum computers that correct their own errors · forecast</Txt>
-    <Txt x={114} y={300} size={26} o={ramp(t, w69(36.1), w69(36.9))} mono w={900} c={STEEL}>then machines ten times larger: first job, simulating chemistry and materials</Txt>
+    <Txt x={114} y={215} size={26} o={ramp(t, w69(32.3), w69(33.1))} mono w={980}>quantum computers that correct their own errors · forecast</Txt>
+    <Txt x={114} y={300} size={26} o={ramp(t, w69(36.1), w69(36.9))} mono w={980} c={STEEL}>then machines ten times larger: first job, simulating chemistry and materials</Txt>
     <Source>A dilution refrigerator, the cryostat a superconducting quantum computer runs in · UCL London Centre for Nanotechnology · CC BY 2.0</Source>
   </AbsoluteFill>;
 };
@@ -277,10 +279,11 @@ export const Cell: React.FC = () => {
       {tag('membrane', 40, 30, 28, -10, -150, rgb(2), seg * (1 - drugIn))}
       {tag('a drug that does not exist yet', 318, 22, 34, -40, -150, INKS[2], drugIn * (1 - ramp(t, w71(11.0), w71(11.5))))}
     </svg>
-    <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 22%)'}} />
-    <Txt x={110} y={930} size={22} o={1} mono w={800}>living cells: human heart-muscle cells in culture</Txt>
-    <Txt x={VC_X0} y={930} size={22} o={split} mono c="#9FE8FF" w={850}>the virtual cell: one heart-muscle cell · illustrative</Txt>
-    <Txt x={VC_X0} y={968} size={22} o={notMade} mono c={INKS[2]} w={850}>its predicted effect, before anyone makes the drug</Txt>
+    {/* QA 12 Dec: captions lifted out of the subtitle band (were y 930/968) and the floor deepened so they read on the bright culture */}
+    <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 22%, rgba(0,0,0,0) 36%)'}} />
+    <Txt x={110} y={842} size={22} o={1} mono w={800}>living cells: human heart-muscle cells in culture</Txt>
+    <Txt x={VC_X0} y={842} size={22} o={split} mono c="#9FE8FF" w={850}>the virtual cell: one heart-muscle cell · illustrative</Txt>
+    <Txt x={VC_X0} y={880} size={22} o={notMade} mono c={INKS[2]} w={850}>its predicted effect, before anyone makes the drug</Txt>
     <Txt x={VC_X0} y={64} size={20} o={split * ramp(t, w71(3.4), w71(4.0))} mono c="#7FA6BF" w={850}>{`volume 100 × 30 × 18 µm · slice ${String(Math.round(Math.max(0, Math.min(NZ - 0.01, scanZ)) + 1)).padStart(2, '0')} / ${NZ}`}</Txt>
   </AbsoluteFill>;
 };

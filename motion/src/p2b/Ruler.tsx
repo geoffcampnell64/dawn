@@ -83,7 +83,7 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     <Lab x={BAND.x + BAND.w + 20} y={Y0 - BAND.h + 40} t="this film's premise" size={20} mono c={MIST} />
     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 150} t="the Pact today:" size={24} o={a(pc.none)} right />}
     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 116} t="almost none exists" size={24} o={a(pc.none)} right />}
-    {pc && <Lab x={xp(TODAY) + 52} y={Y0 - 240} t="has to be in place before" size={30} o={a(pc.before + 0.5)} />}
+    {pc && <Lab x={xp(TODAY) + 52} y={Y0 - BAND.h - 58} t="has to be in place before" size={30} o={a(pc.before + 0.5)} />}{/* QA 12 Dec: above the premise box (was Y0 - 240, across its top edge) */}
     {lc && <Lab x={xp(TODAY) + 30} y={SH.hi - 58} t="people's share of all work: their leverage" size={24} c={EMB.hot} o={a(at + 0.4)} />}
     {lc && <Lab x={R - 4} y={SH.hi - 58} t="work done by AI and robots" size={24} c={COOL} right o={a(at + 2.6)} />}
     {lc && <Lab x={L - 14} y={SH.hi - 12} t="100%" size={18} mono c={MIST} right o={a(at + 0.4)} />}

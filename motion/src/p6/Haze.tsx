@@ -10,7 +10,7 @@ import {feature} from 'topojson-client';
 import countries110 from 'world-atlas/countries-110m.json';
 import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, W, WHITE, cue, fade, hash, lerp, smooth, u01, useT} from './kit';
 
-const MW = 1440, MH = 720, ML = 50, MT = 230;                                     // the map: 2:1, whole world
+const MW = 1320, MH = 660, ML = 60, MT = 230;                                     // the map: 2:1, whole world (G9, QA 12 Dec: was 1440 x 720, bottom out of the subtitle band)
 const proj = geoEquirectangular().scale(MW / (2 * Math.PI)).translate([ML + MW / 2, MT + MH / 2]);
 const gp = geoPath(proj);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -45,7 +45,7 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
   const sun = fade(s, C.haze - 0.2, C.haze + 0.5);
   const cool = fade(s, C.half - 0.3, C.deg);
   // the cross-section, right of the map
-  const XL = 1540, XR = 1856, YT = 300, YG = 900, ZB = YG - 0.62 * (YG - YT), ZT = YG - 0.78 * (YG - YT);   // 0..40 km, layer 20-25 km
+  const XL = 1500, XR = 1816, YT = 300, YG = 830, ZB = YG - 0.62 * (YG - YT), ZT = YG - 0.78 * (YG - YT);   // 0..40 km, layer 20-25 km
   const drops = useMemo(() => Array.from({length: 70}, (_, i) => ({x: XL + 8 + hash(i, 1) * (XR - XL - 16), y: ZT + hash(i, 2) * (ZB - ZT), r: 1.4 + hash(i, 3) * 1.6})), []);
   const ash = useMemo(() => Array.from({length: 26}, (_, i) => ({x: XL + 20 + hash(i, 7) * (XR - XL - 40), y0: hash(i, 8), v: 0.5 + hash(i, 9)})), []);
   const tt = s - at;

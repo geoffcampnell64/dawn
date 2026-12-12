@@ -45,7 +45,7 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
   // Delhi's season (expected hours a day beyond the limit), the cursor sweeping the year
   const dh = (climate.delhi as Record<string, number[]>)[b20 > 0.5 ? '2.0' : '1.5'];
   const day = Math.floor(((s - at) * 34) % 365);
-  const IW = 420, IH = 110, ix = 110, iy = 800;
+  const IW = 420, IH = 110, ix = 110, iy = 700;   // G9 (QA 12 Dec): the inset out of the subtitle band (was iy 800)
   const dmax = Math.max(...dh) * 1.15;
   const ip = dh.map((v, i) => `${i ? 'L' : 'M'}${(ix + (i / 364) * IW).toFixed(1)},${(iy + IH - (v / dmax) * IH).toFixed(1)}`).join('');
   const insetO = fade(s, C.heat, C.heat + 0.6);

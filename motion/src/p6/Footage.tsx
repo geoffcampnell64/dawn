@@ -17,9 +17,9 @@ export const Street: React.FC = () => {
 export const Ocean: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const cur = cue('L125', 'current'), may = cue('L125', 'may');
-  return <AbsoluteFill><Clip src="p6/ocean.mp4" push={0.02} /><Shade />
+  return <AbsoluteFill><Clip src="p6/ocean.mp4" push={0.02} /><Shade /><Shade />
     <Label t="the Gulf Stream, carrying warm water north" o={fade(s, cur, cur + 0.6)} size={36} y={140} />
-    <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} y={100} />
+    <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} top={116} />
     <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };
 
@@ -49,9 +49,9 @@ export const City: React.FC<{at: number}> = ({at}) => {
     </div>
     <Shade />
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 26%)'}} />
-    <Lab x={64} y={56} t="heat at the scale of a neighbourhood" o={fade(s, C.nb - 0.3, C.nb + 0.3) * (1 - fade(s, C.farm, C.farm + 0.4))} size={36} shadow />
-    <Lab x={64} y={108} t="cooling centres · illustrative" o={fade(s, C.cool, C.cool + 0.5) * (1 - fade(s, C.farm, C.farm + 0.4))} size={26} shadow />
-    <Lab x={64} y={56} t="farmland: seasonal forecasts, months ahead" o={fade(s, C.months - 0.3, C.months + 0.3)} size={36} shadow />
+    <Lab x={110} y={64} t="heat at the scale of a neighbourhood" o={fade(s, C.nb - 0.3, C.nb + 0.3) * (1 - fade(s, C.farm, C.farm + 0.4))} size={36} shadow />
+    <Lab x={110} y={116} t="cooling centres · illustrative" o={fade(s, C.cool, C.cool + 0.5) * (1 - fade(s, C.farm, C.farm + 0.4))} size={26} shadow />
+    <Lab x={110} y={64} t="farmland: seasonal forecasts, months ahead" o={fade(s, C.months - 0.3, C.months + 0.3)} size={36} shadow />
     <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15-35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
@@ -69,7 +69,7 @@ export const Coast: React.FC<{at: number}> = ({at}) => {
 export const Forest: React.FC<{at: number; src: string; credit: string}> = ({at, src, credit}) => {
   const s = useT(at);
   const th = cue('L127', 'thinning');
-  return <AbsoluteFill><Clip src={src} push={0.04} /><Shade />
+  return <AbsoluteFill><Clip src={src} push={0.04} /><Shade /><Shade />
     <Label t="thinning a forest so it is less likely to burn" o={fade(s, th - 0.4, th + 0.3)} size={30} y={110} />
     </AbsoluteFill>;
 };
@@ -101,7 +101,7 @@ export const Pinatubo: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), acc = cue('L129', 'fifteen');
   return <AbsoluteFill><Push src="p6/pinatubo_plume.jpg" k0={1.04} k1={1.12} origin="50% 40%" dy={-12} /><Shade />
     <Label t="Mount Pinatubo, Philippines · 12 June 1991" o={fade(s, at + 0.1, at + 0.6)} size={34} y={150} />
-    <Label t="about 15 million tonnes of sulfur dioxide, into the stratosphere" o={fade(s, acc - 0.5, acc)} size={26} y={104} />
+    <Label t="about 15 million tonnes of sulfur dioxide, into the stratosphere" o={fade(s, acc - 0.5, acc)} size={26} top={114} />
   </AbsoluteFill>;
 };
 // ---------- P6-020 L131 the planet's own cleaning: basalt and rain ----------

@@ -60,6 +60,6 @@ export const Card: React.FC = () => {
       <div style={{width: 360, height: 14, background: 'linear-gradient(90deg, #0b3b78, #5f9ccf, #f2f0ee, #d9895f, #7c0e0e)'}} />
       <div style={{display: 'flex', justifyContent: 'space-between', width: 360, fontFamily: F_MACHINE, fontSize: 19, color: MIST, marginTop: 6}}><span>cooler</span><span>warmer</span></div>
     </div>
-    <Caption t="NASA GISS Surface Temperature Analysis (GISTEMP v4), via NASA Scientific Visualization Studio (5603) · smoothed, five-year means · grey: no data" o={k0} />
+    <Caption t="NASA GISS Surface Temperature Analysis (GISTEMP v4), via NASA Scientific Visualization Studio (5603) · smoothed, five-year means · grey: no data" o={k0} w={720} />
   </AbsoluteFill>;
 };

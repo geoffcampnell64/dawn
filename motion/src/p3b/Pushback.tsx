@@ -25,6 +25,8 @@ const TOTAL = Object.values(DEATHS).reduce((a, b) => a + b, 0);
 const CLEARED = '#2FA3C2', FRONT = '#B9F2FF', GOLD = '#E8B04A';
 // deaths a year -> heat class (4 steps, one ember hue, more = brighter; Nigeria and DR Congo are the only two in the top step)
 const STEPS: [number, string, string][] = [[1, '#6a3a22', '1'], [1000, '#a1461f', '1,000'], [10000, '#d65a25', '10,000'], [50000, '#ff9a3c', '50,000+']];
+// QA 12 Dec: map labels sit on the Outbreak label chip (Outbreak.tsx) so land and site squares never run through the text
+const CHIP: React.CSSProperties = {background: 'rgba(10,18,28,0.85)', padding: '4px 8px', borderRadius: 6};
 const heat = (d: number) => { let c = STEPS[0][1]; for (const [v, col] of STEPS) if (d >= v) c = col; return c; };
 
 // AI-run rearing + release sites (illustrative) [lon, lat, start]: start in sim units, edges of the belt first, the core last
@@ -165,7 +167,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
   const k = part === 'b' ? 1 + 0.03 * u01(t, 39.0, 44.6) : 1 + 0.02 * u01(t, 22.7, 31.0), scr = (q: [number, number]) => [960 + (q[0] - 960) * k, 560 + (q[1] - 560) * k] as [number, number];
   const nig = scr(P([8.2, 9.4])), drc = scr(P([22, -3.5])), l1 = scr(P([-38, 16])), l2 = scr(P([-38, 4]));
   const nigeria = G.burdened.find((c) => c.n === 'Nigeria')!, congo = G.burdened.find((c) => c.n === 'Dem. Rep. Congo')!;
-  const hubLab = scr(P([62, -6])), labO = part === 'a' ? a(23.6) * (1 - a(26.0)) : 0;
+  const hubLab = scr(P([-86, -10])), labO = part === 'a' ? a(23.6) * (1 - a(26.0)) : 0;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,16,24,0.85) 0%, rgba(10,16,24,0) 17%)'}} />
@@ -175,29 +177,30 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
       <line x1={l1[0] + 8} y1={l1[1]} x2={nig[0]} y2={nig[1]} stroke={PAPER} strokeWidth={1.2} />
       <line x1={l2[0] + 8} y1={l2[1]} x2={drc[0]} y2={drc[1]} stroke={PAPER} strokeWidth={1.2} />
     </svg>
-    <Lab x={l1[0]} y={l1[1] - 14} t={`Nigeria ${Math.round(nigeria.d / 1000)},000`} size={22} mono o={labO} right />
-    <Lab x={l2[0]} y={l2[1] - 14} t={`DR Congo ${Math.round(congo.d / 1000)},000`} size={22} mono o={labO} right />
+    <Lab x={l1[0]} y={l1[1] - 18} t={<span style={CHIP}>{`Nigeria ${Math.round(nigeria.d / 1000)},000`}</span>} size={22} mono o={labO} right />
+    <Lab x={l2[0]} y={l2[1] - 18} t={<span style={CHIP}>{`DR Congo ${Math.round(congo.d / 1000)},000`}</span>} size={22} mono o={labO} right />
     {/* heat key (deaths a year), while the burden is the subject */}
     <div style={{position: 'absolute', left: 110, top: 760, fontFamily: F_MACHINE, fontSize: 19, color: MIST, opacity: part === 'a' ? a(23.2) * (1 - a(26.0)) : 0}}>
       malaria deaths a year, per country
       <div style={{display: 'flex', gap: 2, marginTop: 6}}>{STEPS.map(([, c, l]) => <div key={l} style={{width: 92}}><div style={{height: 12, background: c}} /><div style={{marginTop: 4, color: PAPER}}>{l}</div></div>)}</div>
     </div>
     {/* "run by AI from rearing to release" */}
-    <Lab x={hubLab[0] + 22} y={hubLab[1] - 46} t="AI-run rearing + release sites" size={24} mono c={INKS[1]} o={part === 'a' ? a(25.0) * (1 - a(27.4)) : 0} />
-    <Lab x={hubLab[0] + 22} y={hubLab[1] - 16} t="rear → sort → release" size={20} mono c={PAPER} o={part === 'a' ? a(25.5) * (1 - a(27.4)) : 0} />
+    {/* QA 12 Dec: moved from over Indonesia (it ran across the islands and their sites) to the open Pacific off Peru, right-aligned */}
+    <Lab x={hubLab[0]} y={hubLab[1] - 46} t="AI-run rearing + release sites" size={24} mono c={INKS[1]} o={part === 'a' ? a(25.0) * (1 - a(27.4)) : 0} right />
+    <Lab x={hubLab[0]} y={hubLab[1] - 16} t="rear → sort → release" size={20} mono c={PAPER} o={part === 'a' ? a(25.5) * (1 - a(27.4)) : 0} right />
     {/* a key for the simulated layer */}
     <div style={{position: 'absolute', left: 110, top: 760, fontFamily: F_MACHINE, fontSize: 19, color: PAPER, opacity: simOn * (part === 'a' ? a(26.3) : 1)}}>
       {[[kids > 0.5 ? GOLD : CLEARED, kids > 0.5 ? 'cleared · more children reach school age' : 'mosquitoes pushed back'], [FRONT, 'release front']].map(([c, l]) =>
         <div key={l} style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 6}}><div style={{width: 26, height: 12, background: c}} />{l}</div>)}
     </div>
     {/* counter: today's deaths that lie in cleared land */}
-    <div style={{position: 'absolute', right: 64, top: 770, textAlign: 'right', fontFamily: F_MACHINE, color: PAPER, opacity: simOn, textShadow: '0 1px 6px #000'}}>
+    <div style={{position: 'absolute', right: 64, top: 762, textAlign: 'right', fontFamily: F_MACHINE, color: PAPER, opacity: simOn, textShadow: '0 1px 6px #000', ...CHIP, background: 'rgba(10,18,28,0.92)', padding: '6px 12px'}}>
       <div style={{fontSize: 20, color: MIST}}>today's malaria deaths in cleared land</div>
       <div style={{fontSize: 60, color: kids > 0.5 ? GOLD : FRONT, fontVariantNumeric: 'tabular-nums'}}>{Math.round(share * 100)}%</div>
     </div>
     <SimTag at={part === 'a' ? 26.0 : 39.0} />
     <Source t={part === 'a'
       ? 'Deaths: WHO Global Health Observatory via Our World in Data (2024 est.) · push-back simulated: sites, order and fronts illustrative'
-      : 'Under-five share: WHO World Malaria Report · push-back simulated: sites, order and fronts illustrative'} />
+      : 'Under-five share: WHO World Malaria Report · push-back simulated: sites, order and fronts illustrative'} top={part === 'b' ? 150 : 88} />
   </AbsoluteFill>;
 };

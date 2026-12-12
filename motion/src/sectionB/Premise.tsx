@@ -285,7 +285,9 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           {gA > 0.01 && premMark(0.55 * gA, shift)}
           {a27 > 0 && <g opacity={a27 * (1 - gA)}><Tag x={xp(2028) + 12} y={LANE[0] + 22} t="2027 · this film’s premise" size={20} c={K.white} mono /></g>}
           {a28 > 0 && <g opacity={a28 * (1 - gA)}><Tag x={xp(2030) + 12} y={LANE[2] + 22} t={`${a29 > 0.5 ? '2028–29' : '2028'} · this film’s premise`} size={20} c={K.white} mono /></g>}
-          {laterA > 0.01 && <g opacity={laterA}><Tag x={xp(2030) + 12} y={LANE[0] + 22} t="if the dates slip: the same story, later · illustrative" size={20} c={MISTC} mono /></g>}
+          {/* QA 12 Dec: beside the bottom lane's shifted mark (2030-32; the "2028-29" label's place, which fades as the marks slide): on the top
+              lane it ran into "1,580 AI researchers, surveyed Dec 2024" */}
+          {laterA > 0.01 && <g opacity={laterA}><Tag x={xp(2032) + 12} y={LANE[2] + 22} t="if the dates slip: the same story, later · illustrative" size={20} c={MISTC} mono /></g>}
           <g opacity={aifA}>
             <Tag x={PR} y={LANE[0] - HMAX - 34} t="AI 2027 scenario" size={30} anchor="end" />
             <g opacity={logoA}><Tag x={PR} y={LANE[0] - HMAX - 8} t="AI Futures Project · ai-2027.com · the milestones in their scenario" size={19} c={STEEL} mono anchor="end" /></g>

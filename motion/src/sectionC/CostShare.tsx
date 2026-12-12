@@ -74,6 +74,6 @@ export const CostShare: React.FC<{t0: number}> = ({t0}) => {
       </g>
     </Svg>
     <Title t="What a humanoid costs" sub="share of the parts bill · estimate" />
-    <Caption t={'McKinsey estimate: actuators (the joints) make up roughly 40–60% of a humanoid’s bill of materials · model: Apptronik Apollo, joints marked approximately'} />
+    <Caption top t={'McKinsey estimate: actuators (the joints) make up roughly 40–60% of a humanoid’s bill of materials · model: Apptronik Apollo, joints marked approximately'} />
   </AbsoluteFill>;
 };

@@ -14,7 +14,8 @@ import {INKS} from '../abstract/Neural';
 const c01 = (t: number) => Math.max(0, Math.min(1, t));
 const smooth = (t: number) => { const u = c01(t); return u * u * (3 - 2 * u); };
 const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
-const Cap: React.FC<{t: string}> = ({t}) => <div style={{position: 'absolute', left: 64, bottom: 34, fontFamily: F_MACHINE, fontSize: 17, color: '#A8895C'}}>{t}</div>;
+// QA 12 Dec (G9): top-left like A03's source line (was bottom-left, in the subtitle band)
+const Cap: React.FC<{t: string}> = ({t}) => <div style={{position: 'absolute', left: 64, top: 14, fontFamily: F_MACHINE, fontSize: 17, color: '#A8895C'}}>{t}</div>;
 
 // Review 6 (Geoff, 11 Dec): the red/blue NASA Discover aisle is out; a labelled PLACEHOLDER until Geoff sources real footage
 // (blank dark-neutral frame, text only; no outline: G1). Footage list: docs/footage_requests_sectionA.md.

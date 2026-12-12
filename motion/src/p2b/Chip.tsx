@@ -21,7 +21,7 @@ export const Chip: React.FC = () => {
   const tick = Math.floor(t * 12);
   const lat = (45.5946 + (hash(tick, 1) - 0.5) * 0.0004).toFixed(4), lon = (122.6731 + (hash(tick, 2) - 0.5) * 0.0004).toFixed(4);
   const steps = Math.floor(Math.max(0, t - cWork) * 37) * 1311;
-  const hex = (n: number) => Array.from({length: n}, (_, i) => '0123456789abcdef'[Math.floor(hash(i + 7, t < cPass + 0.8 ? tick : 99) * 16)]).join('');
+  const hex = (n: number, s = 0) => Array.from({length: n}, (_, i) => '0123456789abcdef'[Math.floor(hash(i + 7 + s, t < cPass + 0.8 ? tick : 99) * 16)]).join('');   // QA 12 Dec: s = offset (both halves were identical)
   const sig = row(cPass), locked = t > cPass + 0.8;
   const panelX = 1180, panelY = 300;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
@@ -31,6 +31,8 @@ export const Chip: React.FC = () => {
         {/* the moving specular band of one hard light: brightens what is already lit, keeps blacks black */}
         {/* one hard light from above: the white table falls away into black */}
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.75) 78%, #000 96%)'}} />
+        {/* QA 12 Dec: the photo's right edge fades out (its lit table ended in a hard vertical edge, visible before the read-out) */}
+        <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 82%, #000 99%)'}} />
         <AbsoluteFill style={{background: `linear-gradient(105deg, rgba(255,255,255,0) ${(sweep - 0.18) * 100}%, rgba(255,255,255,0.55) ${sweep * 100}%, rgba(255,255,255,0) ${(sweep + 0.18) * 100}%)`, mixBlendMode: 'overlay'}} />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -46,7 +48,7 @@ export const Chip: React.FC = () => {
       <div style={{opacity: row(cWhere - 0.3), color: MIST, fontSize: 20, borderBottom: `1px solid ${STEEL}`, paddingBottom: 8, marginBottom: 14}}>CHIP 0x3F9A-11C2 · self-report</div>
       <div style={{opacity: row(cWhere)}}><span style={{color: MIST}}>LOCATION&nbsp;&nbsp;</span>{lat}° N {lon}° W<br /><span style={{color: MIST, fontSize: 20}}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;± 40 km · by signal delay</span></div>
       <div style={{opacity: row(cWork), marginTop: 18}}><span style={{color: MIST}}>WORKLOAD&nbsp;&nbsp;</span>inference<br /><span style={{color: MIST, fontSize: 20}}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;steps logged {(4_812_340 + steps).toLocaleString('en-US')}</span></div>
-      <div style={{opacity: sig, marginTop: 18}}><span style={{color: MIST}}>SIGNATURE </span>{hex(8)}…{hex(8)}</div>
+      <div style={{opacity: sig, marginTop: 18}}><span style={{color: MIST}}>SIGNATURE </span>{hex(8)}…{hex(8, 31)}</div>
       <div style={{opacity: smooth(u01(t, cPass + 0.8, cPass + 1.1)), marginTop: 18, display: 'inline-block', border: `2px solid ${WHITE}`, padding: '2px 12px', fontSize: 24, transform: `scale(${1.15 - 0.15 * snap(u01(t, cPass + 0.8, cPass + 1.05))})`}}>{locked ? 'VERIFIED · like a passport' : ''}</div>
     </div>
     <Caption t={`Read-out illustrative. Proposals: CNAS, "Secure, Governable Chips" (2024); US Chip Security Act (bill, 2025). ${CHIP.credit}`} o={light} />

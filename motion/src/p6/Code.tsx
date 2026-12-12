@@ -53,12 +53,13 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
     em: cue('L129', 'emissions'), down: cue('L129', 'down.', 1, true), map: cue('L129', 'map'), every: cue('L129', 'every'), mon: cue('L129', 'monitored', 1, true),
     with: cue('L129', 'With'), worse: cue('L129', 'worse', 1, true), rem: cue('L129', 'removals'), grow: cue('L129', 'grow', 1, true), part: cue('L129', 'particles', 2),
     two: cue('L129', 'two', 1, true), scaled: cue('L129', 'scaled'), step: cue('L129', 'step', 2, true), falls: cue('L129', 'falls', 1, true)}), []);
-  const P = {l: 230, r: 1600, t: 200, b: 580};
+  const P = {l: 230, r: 1600, t: 280, b: 580};                                       // G9 (QA 12 Dec): t 200 -> 280, under the source line
   const X0 = 2015, X1 = 2041.5, Y0 = 1.1, Y1 = 2.0;
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
   const pth = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
   const LIMB = 662, PHOTO_LIMB = 680;                                               // the levelled aerosol layers (white band) on screen
-  const EY0 = 850, EY1 = 950;                                                        // the emissions strip under the limb (0..50 Gt)
+  const EY0 = 770, EY1 = 850;                                                        // the emissions strip under the limb (0..50 Gt); G9 (QA 12 Dec): was 850-950, in the subtitle band
+  const IY = 466;                                                                    // G9 (QA 12 Dec): the step-down inset moved above the limb (was under it, LIMB + 20), clear of the lifted strip
   const ey = (v: number) => EY1 - (v / 50) * (EY1 - EY0);
   // heads: measured + the shared path to full scale, then the two paths part on "enough to stop the rise"
   const mHead = lerp(2015.5, 2026.5, smooth(u01(s, at + 0.2, at + 1.4)));
@@ -110,10 +111,10 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
         {rHead > 2025.6 && <path d={upTo(REM, rHead).map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${ey(v).toFixed(1)}`).join('')} fill="none" stroke={STEEL} strokeWidth={3} strokeDasharray="10 8" />}
       </g>
       {/* later: releases scaled down step by step as CO2 falls (illustrative; after the simulation's window) */}
-      {stair > 0 && (() => { const X0s = 1350, X1s = 1850, Y0s = LIMB + 150, Y1s = LIMB + 78, n = 5;
+      {stair > 0 && (() => { const X0s = 1350, X1s = 1850, Y0s = IY + 98, Y1s = IY + 50, n = 5;
         let d = `M${X0s},${Y1s} L${X0s + 110},${Y1s}`; for (let k = 1; k <= n; k++) { const xa = X0s + 110 + (k - 1) * ((X1s - X0s - 110) / n), xb = xa + (X1s - X0s - 110) / n, y = lerp(Y1s, Y0s, k / n); d += ` L${xa},${y} L${xb},${y}`; }
         return <g opacity={fade(s, C.scaled - 0.3, C.scaled + 0.1)}>
-          <rect x={X0s - 24} y={Y1s - 58} width={X1s - X0s + 48} height={Y0s - Y1s + 92} fill="rgba(8,10,16,0.78)" />
+          <rect x={X0s - 24} y={IY} width={X1s - X0s + 48} height={124} fill="rgba(8,10,16,0.78)" />
           <line x1={X0s} x2={X1s} y1={Y0s} y2={Y0s} stroke="#E6DDD0" strokeOpacity={0.4} />
           <clipPath id="stairc"><rect x={X0s - 4} y={Y1s - 10} width={(X1s - X0s + 8) * stair} height={Y0s - Y1s + 20} /></clipPath>
           <path d={d} fill="none" stroke="#7FD3F0" strokeWidth={3.5} clipPath="url(#stairc)" />
@@ -129,8 +130,8 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="side effects mapped: rainfall · ozone layer" size={20} mono c="#E6DDD0" right o={fade(s, C.map - 0.2, C.map + 0.3) * (1 - fade(s, C.every - 0.3, C.every))} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="every release monitored" size={22} c="#BFE6F2" right o={fade(s, C.every - 0.1, C.every + 0.3) * (1 - fade(s, C.part - 0.3, C.part))} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="the particles fall out within a year or two" size={20} mono c="#E6DDD0" right o={fade(s, C.part - 0.3, C.part + 0.2)} shadow />
-    <Lab x={1350} y={LIMB + 28} t="later: scaled down step by step as CO₂ falls" size={22} o={fade(s, C.scaled - 0.2, C.scaled + 0.3)} />
-    <Lab x={1350} y={LIMB + 160} t="release level · illustrative, after the peak" size={16} mono c="#E6DDD0" o={fade(s, C.scaled, C.scaled + 0.4)} />
+    <Lab x={1350} y={IY + 8} t="later: scaled down step by step as CO₂ falls" size={22} o={fade(s, C.scaled - 0.2, C.scaled + 0.3)} />
+    <Lab x={1350} y={IY + 102} t="release level · illustrative, after the peak" size={16} mono c="#E6DDD0" o={fade(s, C.scaled, C.scaled + 0.4)} />
     <Lab x={xp(2038.2)} y={EY1 + 4} t="removals, growing" size={18} mono c={STEEL} right o={fade(s, C.rem - 0.2, C.grow)} shadow />
     <Lab x={xp(2025.5) - 14} y={ey(43.3) - 14} t="net CO₂ emissions" size={20} mono c="#E6DDD0" right o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
     <Lab x={xp(2041) + 14} y={ey(EMN[EMN.length - 1][1]) - 16} t="falling" size={24} o={fade(s, C.down - 0.3, C.down + 0.3)} shadow />

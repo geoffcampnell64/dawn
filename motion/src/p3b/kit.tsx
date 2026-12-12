@@ -75,7 +75,7 @@ export const useLive = () => useCurrentFrame() / FPS + React.useContext(ShotStar
 export const Says: React.FC<{at: number; big: string; small?: string; y?: number; until?: number}> = ({at, big, small, y = 700, until = 999}) => {
   const s = useS(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <>
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,0.72) 100%)', opacity: o}} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.85) 100%)', opacity: o}} />
     <div style={{position: 'absolute', left: 120, top: y, opacity: o, transform: `translateY(${(1 - snap((s - at + 0.1) / 0.5)) * 18}px)`}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 84, color: PAPER, letterSpacing: '0.01em', fontVariantNumeric: 'tabular-nums'}}>{big}</div>
       {small && <div style={{fontFamily: F_MACHINE, fontSize: 28, color: '#D8D2CA', marginTop: 4}}>{small}</div>}

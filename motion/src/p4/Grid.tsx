@@ -259,10 +259,10 @@ export const Route: React.FC = () => {
         <rect x={0} y={0} width={280} height={190} fill={DAY.paper} stroke={DAY.ink2} strokeWidth={1.2} />
         <Locator />
       </g>
-      {/* 17 year-pages of approval, folding into days */}
+      {/* 17 year-pages of approval, folding into days (QA 12 Dec: d1-d3 land side by side, centred; they were stacked on one spot) */}
       <g opacity={tl}>
         <rect x={540} y={222} width={17 * 46 + 24} height={96} rx={4} fill={DAY.paper} opacity={0.92} />
-        {Array.from({length: 17}, (_, i) => { const x0 = 560 + i * 46, xf = 560 + 23 * 8, x = lerp(x0, xf, fold), o = i < 3 ? 1 : 1 - fold;
+        {Array.from({length: 17}, (_, i) => { const x0 = 560 + i * 46, xf = 560 + 46 * (7 + i), x = lerp(x0, xf, fold), o = i < 3 ? 1 : 1 - fold;
           return <g key={i} opacity={o}><rect x={x} y={262} width={40} height={50} rx={3} fill={i < 3 && fold > 0.5 ? DAY.cool : DAY.paper} stroke={DAY.ink2} strokeWidth={1.2} />
             <Tag x={x + 20} y={293} t={fold > 0.5 ? (i < 3 ? `d${i + 1}` : '') : String(2006 + i)} size={13} c={DAY.ink2} anchor="middle" mono /></g>; })}
         <Tag x={560} y={250} t={fold > 0.5 ? 'the review: days · simulation' : 'SunZia: proposed 2006, built from 2023 · 17 years'} size={22} c={DAY.ink} />
@@ -280,7 +280,7 @@ export const Route: React.FC = () => {
       <g opacity={tilt}>
         <circle cx={ax} cy={ay} r={7} fill="#FFFFFF" stroke={DAY.ink} strokeWidth={2} /><circle cx={bx} cy={by} r={7} fill="#FFFFFF" stroke={DAY.ink} strokeWidth={2} />
         <Tag x={ax - 14} y={ay - 14} t="central New Mexico" size={22} c={DAY.ink} anchor="end" /><Tag x={bx + 4} y={by + 34} t="Pinal County, Arizona" size={22} c={DAY.ink} />
-        <rect x={110} y={330} width={300} height={100} fill={DAY.paper} opacity={0.9} />
+        <rect x={110} y={330} width={370} height={100} fill={DAY.paper} opacity={0.9} />{/* QA 12 Dec: wide enough for "60 routes weighed · one chosen" */}
         <Tag x={130} y={392} t={`day ${day}`} size={52} c={DAY.ink} mono />
         <Tag x={130} y={420} t={chosen > 0.5 ? '60 routes weighed · one chosen' : `${Math.round(60 * searchU)} routes over real terrain`} size={18} c={DAY.mute} mono />
       </g>

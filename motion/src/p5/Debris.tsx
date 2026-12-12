@@ -9,7 +9,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {INKS} from '../abstract/Neural';
-import {Caption, Floor, H, Lab, Label, STEEL, STEEL_D, Svg, W, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+import {Caption, Floor, H, Lab, STEEL, STEEL_D, Svg, W, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 
 const PW = 956;                                           // panel width; 8 px gutter
 const LASER_IMG = 'p5/laser_ranging.jpg';                 // NASA GSFC_20171208_Archive_e001957, cropped to the panel
@@ -79,7 +79,8 @@ export const Debris: React.FC<{at: number}> = ({at}) => {
     <Lab x={64} y={104} t="a servicer grabs a spent rocket stage · drawn, illustrative" size={20} mono o={fade(s, tR + 0.2, tR + 0.6)} c="#D8D2CA" />
     <Lab x={PW + 8 + 56} y={60} t="ground-based lasers nudge small ones down" size={32} o={fade(s, tL + 0.1, tL + 0.5)} />
     <Lab x={PW + 8 + 56} y={104} t="to burn up in the atmosphere · NASA studied it in 2024" size={20} mono o={fade(s, tL + 0.3, tL + 0.7)} c="#D8D2CA" />
-    <Label t="decades of debris from earlier launches" o={fade(s, tD - 0.2, tD + 0.2)} />
+    {/* QA 12 Dec: the shared line sits low and centred across both panels (top-left it overprinted "robots capture the big pieces") */}
+    <div style={{textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}><Lab x={W / 2} y={822} t="decades of debris from earlier launches" size={40} anchor="middle" o={fade(s, tD - 0.2, tD + 0.2)} /></div>
     <Caption t="Ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024)" o={fade(s, at + 0.3, at + 0.9)} />
   </AbsoluteFill>;
 };

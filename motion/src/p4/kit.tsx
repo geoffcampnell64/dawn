@@ -40,10 +40,12 @@ export const Source: React.FC<{t: string; c?: string}> = ({t, c = '#C9C2B6'}) =>
 };
 // a direct label on footage (narrator face), bottom-left above the caption, landing on its word
 // (Review 6, G9 / docs/viz_audit.md §5: bottom 200 keeps the label block above y = 880, clear of the subtitle band)
-export const Label: React.FC<{at: number; t: string; sub?: string; until?: number; y?: number}> = ({at, t, sub, until = 1e9, y = 200}) => {
+// `deep`: a deeper shade of the same gradient, for bright footage where the white label would not read (QA 12 Dec: lithium, ITER)
+export const Label: React.FC<{at: number; t: string; sub?: string; until?: number; y?: number; deep?: boolean}> = ({at, t, sub, until = 1e9, y = 200, deep}) => {
   const s = useT(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <>
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%)', opacity: o}} />
+    <AbsoluteFill style={{background: deep ? 'linear-gradient(180deg, rgba(0,0,0,0) 42%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.85) 100%)'
+      : 'linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%)', opacity: o}} />
     <div style={{position: 'absolute', left: 64, bottom: y, opacity: o, transform: `translateY(${(1 - snap((s - at + 0.1) / 0.5)) * 14}px)`}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 52, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>{t}</div>
       {sub && <div style={{fontFamily: F_MACHINE, fontSize: 24, color: '#D8D2CA', marginTop: 4, textShadow: '0 1px 4px rgba(0,0,0,0.9)'}}>{sub}</div>}
