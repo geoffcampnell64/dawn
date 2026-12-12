@@ -1,0 +1,47 @@
+#!/bin/bash
+# Whole-film assembly v2 (12 Dec 2026): ONE continuous encode instead of concat-copy.
+# - newest render of each section, in film order (same selection rules as v1)
+# - each section's audio is padded/trimmed to its picture length (no drift), with 10 ms fades at every join (no clicks)
+# - two-pass EBU R128 loudness normalisation of the whole mix to -16 LUFS, true peak -1.5 dBTP
+# Outputs in renders/FILM/: Dawn_master_<stamp>.mp4 (1080p24, crf 18), Dawn_<stamp>_720p.mp4 (one file under 390 MB, for sending),
+# Dawn_<stamp>_960.mp4 (review proxy), manifest_<stamp>.txt.
+set -euo pipefail
+cd /home/user/Dawn
+OUT=renders/FILM; mkdir -p $OUT
+stamp=$(date -u +%Y%m%d_%H%M)
+newest(){ ls renders/$1/$2_v*.mp4 2>/dev/null | grep -v '_silent\|_picture' | sort -V | tail -1; }
+order=("P1 OPENING" "P1 SECTION-A" "P1 SECTION-B" "P1 SECTION-C" "P2 P2A" "P2 P2B" "P3 P3A" "P3 P3B" "P4 P4" "P5 P5" "P6 P6" "P7 P7")
+inputs=(); fv=""; fa=""; n=0; : > $OUT/manifest_$stamp.txt
+for e in "${order[@]}"; do set -- $e; f=$(newest $1 $2)
+  [ "$2" = OPENING ] && { s=$(ls renders/P1/OPENING_v*_score.mp4 2>/dev/null | sort -V | tail -1); [ -n "$s" ] && f=$s; }
+  [ -z "$f" ] && { echo "MISSING $2"; exit 1; }
+  d=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$f" | tr -d ',[:space:]')
+  echo "$2 $f $d" >> $OUT/manifest_$stamp.txt
+  inputs+=(-i "$f")
+  fo=$(python3 -c "print(max(0.0,$d-0.010))")
+  fv+="[$n:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=24,format=yuv420p,setpts=PTS-STARTPTS[v$n];"
+  fa+="[$n:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:$d,asetpts=PTS-STARTPTS,afade=t=in:d=0.010,afade=t=out:st=$fo:d=0.010[a$n];"
+  n=$((n+1))
+done
+cat_in=""; for ((i=0;i<n;i++)); do cat_in+="[v$i][a$i]"; done
+graph="${fv}${fa}${cat_in}concat=n=$n:v=1:a=1[v][a]"
+# pass 1: measure loudness of the joined mix (audio only)
+acat=""; for ((i=0;i<n;i++)); do acat+="[a$i]"; done
+meas=$(ffmpeg -hide_banner -nostats "${inputs[@]}" -filter_complex "${fa}${acat}concat=n=$n:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json[o]" -map "[o]" -f null - 2>&1 | sed -n '/^{/,/^}/p')
+mi=$(echo "$meas" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_i'],d['input_tp'],d['input_lra'],d['input_thresh'],d['target_offset'])")
+read MI MTP MLRA MTH OFF <<< "$mi"
+echo "loudness in: I=$MI TP=$MTP LRA=$MLRA" | tee -a $OUT/manifest_$stamp.txt
+ln="loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MTH:offset=$OFF:linear=true"
+# pass 2: one continuous encode
+bash render_queue/cpu_gate.sh
+nice -n 5 ffmpeg -v error -y "${inputs[@]}" -filter_complex "${graph};[a]${ln},aresample=48000[an]" -map "[v]" -map "[an]" \
+  -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart $OUT/Dawn_master_$stamp.mp4
+M=$OUT/Dawn_master_$stamp.mp4
+dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $M | tr -d ',[:space:]')
+# one-file 720p for sending (target ~370 MB total)
+vb=$(python3 -c "print(int(370e6*8/$dur/1000)-112)")k
+nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 1 -preset medium -an -f null /dev/null -passlogfile $OUT/_p2
+nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 2 -preset medium -passlogfile $OUT/_p2 -c:a aac -b:a 112k -movflags +faststart $OUT/Dawn_${stamp}_720p.mp4
+rm -f $OUT/_p2*
+nice -n 5 ffmpeg -v error -y -i $M -vf scale=960:-2 -c:v libx264 -crf 29 -preset veryfast -c:a aac -b:a 96k -movflags +faststart $OUT/Dawn_${stamp}_960.mp4
+echo "done $M ${dur}s" | tee -a $OUT/manifest_$stamp.txt
