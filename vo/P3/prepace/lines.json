@@ -1,0 +1,98 @@
+{
+ "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
+ "model": "eleven_v4",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit.",
+ "lines": [
+  {
+   "line": "L63",
+   "file": "L63.mp3",
+   "start": 1.0,
+   "dur": 2.273,
+   "holds": {}
+  },
+  {
+   "line": "L65",
+   "file": "L65.mp3",
+   "start": 5.773,
+   "dur": 47.961,
+   "holds": {}
+  },
+  {
+   "line": "L67",
+   "file": "L67.mp3",
+   "start": 54.433,
+   "dur": 27.951,
+   "holds": {}
+  },
+  {
+   "line": "L69",
+   "file": "L69.mp3",
+   "start": 83.084,
+   "dur": 53.551,
+   "holds": {}
+  },
+  {
+   "line": "L71",
+   "file": "L71.mp3",
+   "start": 137.336,
+   "dur": 48.588,
+   "holds": {}
+  },
+  {
+   "line": "L73",
+   "file": "L73.mp3",
+   "start": 186.623,
+   "dur": 20.924,
+   "holds": {}
+  },
+  {
+   "line": "L75",
+   "file": "L75.mp3",
+   "start": 208.247,
+   "dur": 58.122,
+   "holds": {}
+  },
+  {
+   "line": "L77",
+   "file": "L77.mp3",
+   "start": 267.07,
+   "dur": 52.506,
+   "holds": {}
+  },
+  {
+   "line": "L79",
+   "file": "L79.mp3",
+   "start": 320.276,
+   "dur": 39.158,
+   "holds": {}
+  },
+  {
+   "line": "L81",
+   "file": "L81.mp3",
+   "start": 360.133,
+   "dur": 20.924,
+   "holds": {}
+  },
+  {
+   "line": "L83",
+   "file": "L83.mp3",
+   "start": 381.758,
+   "dur": 31.556,
+   "holds": {}
+  },
+  {
+   "line": "L85",
+   "file": "L85.mp3",
+   "start": 414.013,
+   "dur": 27.246,
+   "holds": {}
+  },
+  {
+   "line": "L87",
+   "file": "L87.mp3",
+   "start": 441.959,
+   "dur": 38.687,
+   "holds": {}
+  }
+ ]
+}

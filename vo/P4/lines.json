@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit.",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
  "lines": [
   {
    "line": "L89",
@@ -14,42 +14,42 @@
    "line": "L91",
    "file": "L91.mp3",
    "start": 5.694,
-   "dur": 32.522,
+   "dur": 34.011,
    "holds": {}
   },
   {
    "line": "L93",
    "file": "L93.mp3",
-   "start": 38.917,
-   "dur": 29.727,
+   "start": 40.706,
+   "dur": 30.198,
    "holds": {}
   },
   {
    "line": "L95",
    "file": "L95.mp3",
-   "start": 69.344,
-   "dur": 63.869,
+   "start": 72.503,
+   "dur": 67.971,
    "holds": {}
   },
   {
    "line": "L97",
    "file": "L97.mp3",
-   "start": 133.913,
-   "dur": 50.442,
+   "start": 141.474,
+   "dur": 53.211,
    "holds": {}
   },
   {
    "line": "L99",
    "file": "L99.mp3",
-   "start": 185.056,
-   "dur": 45.087,
+   "start": 195.685,
+   "dur": 47.151,
    "holds": {}
   },
   {
    "line": "L101",
    "file": "L101.mp3",
-   "start": 230.843,
-   "dur": 38.844,
+   "start": 244.436,
+   "dur": 40.072,
    "holds": {}
   }
  ]

@@ -298,3 +298,9 @@
 06:34:58 start 9l0_OPENING_v14
 06:38:00 done  9l0_OPENING_v14
 06:38:00 start 9l1_P4_v10
+06:48:48 done  9l1_P4_v10
+06:48:48 start 9l2_P5_v09
+06:49:56 FAIL  9l2_P5_v09
+06:49:56 start 9l4_HALDANE_v01
+2026-12-12T06:50:10Z stopped 9l2_P5_v09 on purpose (superseded by the paced re-render); held
+06:50:37 done  9l4_HALDANE_v01

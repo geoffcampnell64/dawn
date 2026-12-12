@@ -1,55 +1,55 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines. L135 starts at 3.5 s: 2.5 s hold after the Part card (Geoff, 10 Dec) so the opening graphic gets room. Holds may be added in the edit.",
+ "note": "Gap 0.7 s between lines. L135 starts at 3.5 s: 2.5 s hold after the Part card (Geoff, 10 Dec) so the opening graphic gets room. Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
  "lines": [
   {
    "line": "L135",
    "file": "L135.mp3",
    "start": 3.5,
-   "dur": 41.326,
+   "dur": 42.344,
    "holds": {}
   },
   {
    "line": "L137",
    "file": "L137.mp3",
-   "start": 45.526,
-   "dur": 32.131,
+   "start": 46.844,
+   "dur": 33.332,
    "holds": {}
   },
   {
    "line": "L139",
    "file": "L139.mp3",
-   "start": 78.356,
+   "start": 81.177,
    "dur": 9.482,
    "holds": {}
   },
   {
    "line": "L141",
    "file": "L141.mp3",
-   "start": 88.539,
-   "dur": 38.844,
+   "start": 92.259,
+   "dur": 41.404,
    "holds": {}
   },
   {
    "line": "L143",
    "file": "L143.mp3",
-   "start": 128.083,
-   "dur": 57.731,
+   "start": 134.663,
+   "dur": 59.376,
    "holds": {}
   },
   {
    "line": "L145",
    "file": "L145.mp3",
-   "start": 186.513,
-   "dur": 16.431,
+   "start": 195.64,
+   "dur": 16.953,
    "holds": {}
   },
   {
    "line": "L147",
    "file": "L147.mp3",
-   "start": 203.644,
-   "dur": 31.869,
+   "start": 213.593,
+   "dur": 34.351,
    "holds": {}
   }
  ]

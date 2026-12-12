@@ -1,0 +1,56 @@
+{
+ "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
+ "model": "eleven_v4",
+ "note": "Gap 0.7 s between lines. L135 starts at 3.5 s: 2.5 s hold after the Part card (Geoff, 10 Dec) so the opening graphic gets room. Holds may be added in the edit.",
+ "lines": [
+  {
+   "line": "L135",
+   "file": "L135.mp3",
+   "start": 3.5,
+   "dur": 41.326,
+   "holds": {}
+  },
+  {
+   "line": "L137",
+   "file": "L137.mp3",
+   "start": 45.526,
+   "dur": 32.131,
+   "holds": {}
+  },
+  {
+   "line": "L139",
+   "file": "L139.mp3",
+   "start": 78.356,
+   "dur": 9.482,
+   "holds": {}
+  },
+  {
+   "line": "L141",
+   "file": "L141.mp3",
+   "start": 88.539,
+   "dur": 38.844,
+   "holds": {}
+  },
+  {
+   "line": "L143",
+   "file": "L143.mp3",
+   "start": 128.083,
+   "dur": 57.731,
+   "holds": {}
+  },
+  {
+   "line": "L145",
+   "file": "L145.mp3",
+   "start": 186.513,
+   "dur": 16.431,
+   "holds": {}
+  },
+  {
+   "line": "L147",
+   "file": "L147.mp3",
+   "start": 203.644,
+   "dur": 31.869,
+   "holds": {}
+  }
+ ]
+}
