@@ -132,7 +132,7 @@ const Concept: React.FC<{o: number}> = ({o}) => <Lab x={110} y={124} t="CONCEPT 
 export const Lcrt: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const shield = cue('L143', 'shielded'), listen = cue('L143', 'listen'), era = cue('L143', 'era');
-  return <AbsoluteFill><Clip src="p7/lcrt_take.mp4" push={0.04} origin="50% 56%" /><Shade /><Shade />
+  return <AbsoluteFill><Clip src="p7/lcrt_take.mp4" push={0.04} origin="50% 56%" rate={0.95} />{/* 6.42 s take, 6.70 s shot: no held last frame */}<Shade /><Shade />
     <Concept o={fade(t, at + 0.1, at + 0.5)} />
     <Label t="shielded from Earth's radio noise" size={34} o={fade(t, shield, shield + 0.4) * (1 - fade(t, listen - 0.6, listen - 0.2))} />
     <Label t="set to listen for the era before the first stars" size={34} o={fade(t, listen - 0.2, era)} />
@@ -152,7 +152,7 @@ export const Dextre: React.FC<{at: number}> = ({at}) => {
 // ---------- P7-017b "large enough to study the air of planets around other stars and look for the chemistry of life": JWST's WASP-39b ----------
 export const Wasp: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  return <AbsoluteFill><Clip src="p7/wasp.mp4" push={0.03} origin="70% 40%" />
+  return <AbsoluteFill><Clip src="p7/wasp.mp4" push={0.03} origin="70% 40%" rate={0.97} />{/* 5.0 s clip, 5.11 s shot */}
     <Label t="the air of a planet around another star" size={34} o={fade(t, at + 0.2, at + 0.6)} />
     <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
@@ -183,7 +183,7 @@ export const ExoLimb: React.FC<{at: number}> = ({at}) => {
 export const Baby: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const longer = cue('L147', 'longer');
-  return <AbsoluteFill><Clip src="p7/baby.mp4" push={0.03} origin="40% 45%" rate={0.92} />{/* 6.21 s clip, 6.66 s shot since the L147 re-record: 8% slower */}<Shade /><Shade />
+  return <AbsoluteFill><Clip src="p7/baby.mp4" push={0.03} origin="40% 45%" rate={0.83} />{/* 6.21 s clip, 7.38 s shot since the paced narration (was 0.92 for 6.66 s) */}<Shade /><Shade />
     <Label t="a far longer life than their parents" size={34} o={fade(t, longer - 0.4, longer + 0.2)} />
     <Caption t="A newborn asleep (Pixabay 170134, fernando_Batista35)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;

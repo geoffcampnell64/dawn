@@ -5,9 +5,9 @@ import {Afternoon, CARD_END, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard, 
 import {Animals, Desal, Tonnes, Wells} from './Charts';
 import {Plants} from './Plants';
 import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone, ZoneFuture, ZONE_CUT} from './Review5';
-import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
+import {Almeria, AlmeriaIss, Cement, Courier, Drip, Feedlot, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water} from './Footage';
-import {P5_END} from './kit';
+import {P5_END, cue} from './kit';
 import {Debris} from './Debris';
 import {makeWarp} from '../lib/warp';
 import W5pts from '../../../vo/P5/warp.json';
@@ -23,6 +23,7 @@ const D111 = 106.459 - 105.022;
 // The job-fair photo (MTA, CC BY 2.0, Wikimedia Commons) could not be downloaded tonight (Commons rate limit). When it is in
 // public/p5/jobfair.jpg, set this to true: the courier then plays only on "their wages come under pressure".
 export const HAVE_JOBFAIR = false;
+const FARM_CUT = Math.round((cue('L117', 'every') - 0.05) * 24) / 24;
 
 // (batch 3: the mass driver's generated still and its rail registration are gone; P5-030b is a placeholder)
 
@@ -65,7 +66,10 @@ export const SHOTS: Shot[] = [
   {id: 'P5-024a lab', a: W5(219.15 + D111), b: W5(226.95 + D111), C: Lab},
   {id: 'P5-024b tanks', a: W5(226.95 + D111), b: W5(235.75 + D111), C: Tanks},
   {id: 'P5-025a cell culture', a: W5(235.75 + D111), b: W5(240.55 + D111), C: Petri},
-  {id: 'P5-025b animals', a: W5(240.55 + D111), b: W5(246.75 + D111), C: Animals},
+  // 12 Dec: Geoff's feedlot clip (F30) under "factory farming, which confines tens of billions of animals", then the chart from
+  // the gap before "every year" (on the frame, between the two words)
+  {id: 'P5-025f feedlot', a: W5(240.55 + D111), b: FARM_CUT, C: Feedlot},
+  {id: 'P5-025b animals', a: FARM_CUT, b: W5(246.75 + D111), C: Animals},
   {id: 'P5-026 drip', a: W5(246.75 + D111), b: W5(255.15 + D111), C: Drip},
   {id: 'P5-027a launch', a: W5(255.15 + D111), b: W5(258.77 + D111), C: Launch},
   {id: 'P5-027b Orion and the Moon', a: W5(258.77 + D111), b: W5(263.87 + D111), C: Orion},

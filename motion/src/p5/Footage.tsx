@@ -107,6 +107,15 @@ export const Petri: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/petri.mp4" push={0.04} /><Floor />
     <Label t="meat grown from animal cells" sub="at the price of farmed meat, late 2030s (in this version)" o={fade(s, at + 0.2, at + 0.6)} />
     </F>; };
+// L117 "...the end of factory farming, which confines tens of billions of animals" (12 Dec): Geoff's supplied clip F30, a slow
+// aerial over a cattle feedlot, Wakanui, New Zealand (tools/edit/p5_r6_media.py; credit in the description only). Hands over to the
+// Animals chart (P5-025b) between "animals" and "every year".
+export const Feedlot: React.FC<P> = ({at}) => { const s = useT(at), tF = cue('L117', 'factory');
+  return <F><Clip src="p5/feedlot.mp4" push={0.04} origin="50% 60%" /><Floor />
+    {/* a deeper top shade (as Lab): the label sits on a pale sky */}
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0) 26%)', opacity: fade(s, tF - 0.2, tF + 0.3)}} />
+    <Label t="factory farming" sub="a cattle feedlot, Wakanui, New Zealand" o={fade(s, tF - 0.2, tF + 0.3)} />
+    </F>; };
 // 12 Dec pacing: "water for each plant" came in 1.6 s into the shot, 0.57 s before "irrigation (that waters each plant)"; the
 // sentence pause before "Crops" now opens the shot earlier, so the label keys to the word instead of the shot start.
 export const Drip: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L117', 'thirty'), tIrr = cue('L117', 'irrigation') - 0.57;

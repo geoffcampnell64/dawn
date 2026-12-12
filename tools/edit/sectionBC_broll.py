@@ -6,10 +6,11 @@ ROOT = Path(sys.argv[1]); SRC = ROOT / 'assets' / 'broll'; OUT = ROOT / 'motion'
 R = lambda *n: [str(ROOT / 'refs' / 'crops' / f'{x}.jpg') for x in n]
 #   out            source            in(s)  dur(s)  refs                 strength  shot / line
 CLIPS = [
+    # 12 Dec paced narration: c03_power 4.5 -> 4.8 s, c06_port 5.6 -> 5.9 s, c10_site 5.8 -> 6.1 s (their shots got longer: 4.54 incl. dissolve, 5.66, 5.89 s)
     ('c01_hall',    'BC_88220.mp4',    2.0,  7.0,  R('SAS2', 'S1'),     0.35),   # C1 "Physical work runs on a slower clock": factory hall, people small
-    ('c03_power',   'BC_121849.mp4',   2.0,  4.5,  R('I6', 'I9'),       0.30),   # C3 "the factories ... and the power those factories run on": power plant at sunset (alt: BC_10447 steelworks 10-14.5 s)
-    ('c06_port',    'C/bottleneck/pixabay_23008.mp4', 3.0, 5.6, R('I6', 'I9'), 0.35),   # C6 "supply chains set the pace ...": Kwai Chung container terminal, drone push (v2 note d; was c06_frame BC_109166 skyscraper)
-    ('c10_site',    'BC_41826.mp4',    3.0,  5.8,  R('I6', 'I4'),       0.35),   # C10 "what gets built first and who it's for": site, people small
+    ('c03_power',   'BC_121849.mp4',   2.0,  4.8,  R('I6', 'I9'),       0.30),   # C3 "the factories ... and the power those factories run on": power plant at sunset (alt: BC_10447 steelworks 10-14.5 s)
+    ('c06_port',    'C/bottleneck/pixabay_23008.mp4', 3.0, 5.9, R('I6', 'I9'), 0.35),   # C6 "supply chains set the pace ...": Kwai Chung container terminal, drone push (v2 note d; was c06_frame BC_109166 skyscraper)
+    ('c10_site',    'BC_41826.mp4',    3.0,  6.1,  R('I6', 'I4'),       0.35),   # C10 "what gets built first and who it's for": site, people small
     # C3a "the factories that make them": yellow robot arms assembling (Pixabay 141581). Was the C1 Geoff-sourced slot; Geoff kept
     # it (v04 review: "we don't have to refind the very first shot"), so no placeholder label. Same take and grade as before.
     ('c01_build',   'C/robots_built/pixabay_141581.mp4', 8.0, 6.6, R('SAS2', 'S1'), 0.30),

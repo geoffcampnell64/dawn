@@ -1,6 +1,6 @@
 // L75 "Projects like Debug ... raise mosquitoes by the million, sort out the males with machine vision and release males that
 // produce no offspring, so the population shrinks with every generation."
-// Footage: Geoff's supplied Debug clips only (F09a/b/c, 11 Dec), all at normal speed (Review 6: no other larvae footage; nothing
+// Footage: Geoff's supplied Debug clips only (F09a/b/c, 11 Dec), all at normal speed except F09c at 0.96 (paced VO, 12 Dec) (Review 6: no other larvae footage; nothing
 // after the release shot but the chart). Every phrase changes the picture:
 //   "raise mosquitoes by the million"  -> the larval tray + an adult emerging (F09a), a cage of millions (F09b); a count of males raised and released runs to Debug's real Fresno 2018 total (14.4 million)
 //   "sort out the males with machine vision" -> machine vision (minds' inks) snaps onto adults in the cage (F09b), male/female (illustrative)
@@ -15,7 +15,8 @@ import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Clip, Lab, MIST, PAPER, Source, fade, smooth, snap, u01, useS} from './kit';
+import {Clip, Lab, MIST, PAPER, Source, fade, smooth, snap, u01, useLive, useS} from './kit';
+import {toNew} from './time';
 import fres from './data/fresno2018.json';
 
 // mosquitoes in the cage mid-shot of F09b (clip 1.08-2.2 s, a near-static frame; 1920 x 1080), and the class the overlay gives each.
@@ -34,7 +35,7 @@ const CH = {x: 700, y: 250, w: 1080, h: 540};                         // chart b
 const UNT = '#D8D2CA';
 const HEAT = '#E8A64A';
 
-export const Sorting: React.FC<{at: number}> = ({at}) => {
+export const Sorting: React.FC<{at: number}> = () => {
   const s = useS();
   const count = Math.round(14.4e6 * smooth(u01(s, 12.6, 15.2)) / 1000) * 1000;   // "raise mosquitoes by the million"
   const back = smooth(u01(s, 19.42, 19.7));                                         // the chart, straight after the release shot
@@ -47,7 +48,8 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
   const head = (k: 'treated' | 'untreated') => { let last: [number, number] | null = null; for (const x of WEEKS) { const v = x[k], d = day(x.week) + 3; if (v === null) continue; if (d > g) break; last = [px(d), py(v)]; } return last; };
   const PKX = (px(day(PEAK[0])) + px(day(PEAK[1]))) / 2;
   const dateAt = new Date(Date.parse('2018-04-01') + Math.min(g, D1 - 7) * 864e5).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-  const sf = (x: number) => Math.round((x - at) * FPS);                   // shot-local frame of a time (L75 is v03 = live)
+  const t0 = useLive() - useCurrentFrame() / FPS;                          // this shot's LIVE start (paced VO, 12 Dec: L75 is no longer v03 = live)
+  const sf = (x: number) => Math.round((toNew(x) - t0) * FPS);           // shot-local frame of a v03 time
   const scan = (s - 15.8) / 0.7;                                          // a scan line crosses the cage on "sort out"
   const cut = [12.1, 13.31, 14.72, 15.76, 17.85, 19.42];                  // tray, emergence, cage of millions, sorting, release, chart
   return <AbsoluteFill style={{background: '#000'}}>
@@ -56,8 +58,8 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
     <Sequence from={sf(cut[1])} durationInFrames={sf(cut[2]) - sf(cut[1])} layout="none"><Clip src="p3b/f09a.mp4" from={4.12} push={0.02} /></Sequence>
     <Sequence from={sf(cut[2])} durationInFrames={sf(cut[3]) - sf(cut[2])} layout="none"><Clip src="p3b/f09b.mp4" from={0} push={0.02} /></Sequence>
     <Sequence from={sf(cut[3])} durationInFrames={sf(cut[4]) - sf(cut[3])} layout="none"><Clip src="p3b/f09b.mp4" from={1.1} push={0.0} /></Sequence>
-    {/* "release males": the release tube (F09c, 1.54 s at normal speed) */}
-    <Sequence from={sf(cut[4])} durationInFrames={sf(cut[5]) - sf(cut[4])} layout="none"><Clip src="p3b/f09c.mp4" from={0} push={0.02} /></Sequence>
+    {/* "release males": the release tube (F09c, 1.54 s; at 0.96 so it covers the 1.57 s shot) */}
+    <Sequence from={sf(cut[4])} durationInFrames={sf(cut[5]) - sf(cut[4])} layout="none"><Clip src="p3b/f09c.mp4" from={0} rate={0.96} push={0.02} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.5) 100%)', opacity: s < cut[5] ? 1 : 0}} />
     {/* machine vision on the cage mid-shot (clip 1.1-2.2 s, before the camera moves in) */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: 1 - fade(s, 16.75, 16.95)}}>

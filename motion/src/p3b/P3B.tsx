@@ -58,7 +58,7 @@ const SHOTS: Shot[] = [
   // "and the first new classes of antibiotics in decades."
   {at: 55.05, end: 58.75, el: () => <Antibiotics />},
   // L77 "Ordinary care changes even more. The world is short around eleven million health workers ..."
-  {at: 58.75, end: TELE_AT, el: () => <><Clip src="p3b/clinic.mp4" from={0} rate={0.95} push={0.03} />
+  {at: 58.75, end: TELE_AT, el: () => <><Clip src="p3b/clinic.mp4" from={0} rate={0.93} push={0.03} />{/* 0.95 -> 0.93: the paced shot (11.37 s) outlasted the 10.72 s source */}
     <Says at={62.5} big="11 million" small="health workers short by 2030 · WHO projection" until={68.0} />
     <Source t="A busy clinic · Pixabay video 83596 (tomalauphi)" /></>},
   // "By 2030, anyone with a phone also has access to advanced telehealth ... remember every detail of a person's history." Options A+B

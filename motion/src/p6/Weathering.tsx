@@ -49,6 +49,7 @@ export const IntoStone: React.FC<{at: number}> = ({at}) => {
   const tx = qx - GRAIN[0] * k, ty = qy - GRAIN[1] * k;
   // the loupe opens from the grain, just after "basalt", and pushes slowly
   const lo = snap(u01(s, C.ba + 0.35, C.ba + 1.05));
+  const XS = Math.round((C.ba + 0.35 - at) * FPS);                               // shot frame where the loupe (and the xpl clip) opens
   const lx = lerp(qx, LOUPE.x, lo), ly = lerp(qy, LOUPE.y, lo), ld = lerp(30, LOUPE.d, lo);
   const zk = 1 + 0.07 * u01(s, C.ba + 0.35, end);                               // slow push inside the field of view
   const sc = (LOUPE.d / XPL) * zk;
@@ -75,7 +76,8 @@ export const IntoStone: React.FC<{at: number}> = ({at}) => {
     {lo > 0 && <div style={{position: 'absolute', left: lx - ld / 2, top: ly - ld / 2, width: ld, height: ld, borderRadius: '50%', overflow: 'hidden', background: '#000',
       boxShadow: `0 0 0 2px ${CREST}, 0 10px 40px rgba(0,0,0,0.8)`}}>
       <div style={{position: 'absolute', left: (ld - XPL * sc * (ld / LOUPE.d)) / 2, top: (ld - XPL * sc * (ld / LOUPE.d)) / 2, width: XPL * sc * (ld / LOUPE.d), height: XPL * sc * (ld / LOUPE.d)}}>
-        <OffthreadVideo src={staticFile('p6/xpl.mp4')} startFrom={Math.round(0.5 * FPS)} muted style={{width: '100%', height: '100%'}} />
+        {/* paced: the 6 s clip starts when the loupe opens and ends on its last frame at the cut (it used to run out ~1.8 s early and hold) */}
+        <Sequence from={XS} layout="none"><OffthreadVideo src={staticFile('p6/xpl.mp4')} startFrom={Math.max(Math.round(0.5 * FPS), Math.round(6 * FPS) - 1 - (Math.round((end - at) * FPS) - XS))} muted style={{width: '100%', height: '100%'}} /></Sequence>
       </div>
     </div>}
     <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: re * lo}}>
@@ -226,7 +228,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
       </svg>
     </AbsoluteFill>
     {/* "while the crops get minerals they thrive on": the soil between the grass (supplied), Ca / Mg / K */}
-    <Sequence from={SOIL}><Clip src="p6/erw_soil.mp4" push={0.05} rate={0.95} />
+    <Sequence from={SOIL}><Clip src="p6/erw_soil.mp4" push={0.05} rate={0.9} />{/* paced: 2.67 s clip, 2.92 s on screen (was 0.95) */}
       {['calcium', 'magnesium', 'potassium'].map((t, i) => <Lab key={t} x={1400} y={300 + i * 64} t={t} size={44} shadow o={fade(s, C.min - 0.3 + i * 0.25, C.min + 0.1 + i * 0.25)} />)}
     </Sequence>
     <Shade />

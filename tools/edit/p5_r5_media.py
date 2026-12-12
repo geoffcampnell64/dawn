@@ -17,7 +17,7 @@ CLIPS = {
     'hall':      ('P5-005r5_40298.mp4', 9.0, 7.4, ''),                    # N57 P5-005a: precast factory hall frame going up, mobile crane
     'install':   ('P5-005r5_40054.mp4', 9.0, 4.4, ''),                    # N57 P5-005b: rigging heavy work on a chain hoist in a hall
     'commuters': ('P5-L109_36510.mp4', 0.4, 7.0, WARM),                   # N61 P5-010: commuters in a station corridor
-    'courier2':  ('P5/build/P5-012b_159457.mp4', 2.0, 5.8, ''),           # N62 P5-012: the same courier clip, trimmed to cover the shot
+    'courier2':  ('P5/build/P5-012b_159457.mp4', 1.6, 6.5, ''),           # N62 P5-012: the same courier clip, trimmed to cover the shot (12 Dec pacing: 6.25 s shot; in-point 2.0 -> 1.6, source ends 8.13)
     'care':      ('P5-L109_229071.mp4', 2.0, 8.7, WARM),                  # N63 P5-013: a carer helps a man in a wheelchair
     'ewaste':    ('P5-023r5_140076.mp4', 1.0, 5.6, ''),                   # G3 P5-023a: shredded circuit boards (replaces the drone shot)
 }
@@ -25,8 +25,10 @@ for n, (src, t0, dur, extra) in CLIPS.items():
     o = OUT / f'{n}.mp4'
     if (ONLY and n not in ONLY) or (not ONLY and o.exists()): continue
     vf = ','.join(x for x in ['fps=24', FIT, extra, POST] if x)
+    tmp = o.with_name(o.stem + '.part.mp4')         # write aside, then rename: render bundles hold hard links to the old file
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-t', str(dur), '-i', str(A / src), '-an', '-vf', vf,
-                    '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', str(o)], check=True)
+                    '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', str(tmp)], check=True)
+    tmp.replace(o)
     print('clip', n)
 
 # N56 P5-004: Jebel Ali port and its free zone (JAFZA) from the ISS, 10 June 2025 (NASA iss073e0247372, public domain).

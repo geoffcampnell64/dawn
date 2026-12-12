@@ -160,6 +160,7 @@ Supplied footage (Geoff, 11 Dec; fair use per Geoff):
 - Walking excavator guiding a long welded rail onto new sleepers (F16), Part Five L115 · supplied footage, ETF track-laying film
 - Ship's bow block lowered into a building dock (F17, one shot of a shipbuilding compilation), Part Five L115 · supplied footage, source TBC
 - Stainless fermentation tanks in a brewery (F18), Part Five L117 · supplied footage, source TBC
+- Cattle feedlot, Wakanui (Geoff's supplied clip): source and licence to confirm
 
 CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here with author, title and licence; see assets/broll/CREDITS.txt for the full list.
 

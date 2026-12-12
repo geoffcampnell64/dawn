@@ -8,24 +8,27 @@ import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {EMBER, MIST, PAPER, fade, snap, useLive, useS} from './kit';
-import {wl} from './time';
+import {toNew, wl} from './time';
 import {onScreen} from '../credits';
 
-type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
+type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; off?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
 export const PANELS: P[] = [
   {t: 165.0, src: 'p3b/f_liver.jpg', year: 'Mar 2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works', cr: 'Human liver tissue, H&E stain · Mikael Häggström, Wikimedia Commons, CC0'},
-  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 0, rate: 0.6, on: 162.8, len: 10.0, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
+  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 0, rate: 0.6, on: 163.91, off: 181.36, len: 10.0, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
   {t: 176.1, src: 'p3b/f_islet.jpg', year: 'May 2034', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet', cr: 'Human pancreatic islet, stained · Afferent, Wikimedia Commons, CC BY-SA 3.0'},
-  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, rate: 0.7, on: 174.6, len: 9.2, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
+  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, rate: 0.7, on: 175.93, off: 187.16, len: 9.2, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
   {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'Sep 2038', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
   {t: 187.5, src: 'p3b/f_cancer.jpg', year: 'Jun 2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
 ];
-// a footage panel plays only while it can be on screen (from p.on, slowed by p.rate); outside that window it holds the clip's
-// first or last frame (extracted to *_end.jpg), so it never runs past its end
-const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at, s}) => {
-  const on = p.on ?? at, run = ((p.len ?? 10) - (p.from ?? 0)) / (p.rate ?? 1) - 0.15, st = {width: '100%', height: '100%', objectFit: 'cover'} as const;
-  if (s >= on + run) return <Img src={staticFile(p.src.replace('.mp4', '_end.jpg'))} style={st} />;
-  return <Sequence from={Math.round((on - at) * FPS)} layout="none"><OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={p.rate ?? 1} muted style={st} /></Sequence>;
+// a footage panel plays only while it can be on screen: p.on .. p.off (v03 seconds: the panel's first and last visible moment on the
+// camera path), timed in LIVE seconds so the paced VO (12 Dec) cannot make it run past its end. p.rate is slowed just enough to
+// cover the visible span (never below 0.8 x p.rate); outside the window the panel holds the clip's last frame (*_end.jpg), off screen.
+const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at}) => {
+  const t = useLive(), t0 = t - useCurrentFrame() / FPS;                 // live seconds; t0 = this shot's live start
+  const on = toNew(p.on ?? at), off = toNew(p.off ?? (p.on ?? at) + 10), src = (p.len ?? 10) - (p.from ?? 0), r0 = p.rate ?? 1;
+  const rate = Math.min(r0, Math.max(0.8 * r0, src / (off - on + 0.25))), run = src / rate - 0.15, st = {width: '100%', height: '100%', objectFit: 'cover'} as const;
+  if (t >= on + run) return <Img src={staticFile(p.src.replace('.mp4', '_end.jpg'))} style={st} />;
+  return <Sequence from={Math.round((on - t0) * FPS)} layout="none"><OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={rate} muted style={st} /></Sequence>;
 };
 const GAP = 1150, PW = 1000, PH = 560, Y0 = 100;            // rail + dates end above y 880 (G9)
 

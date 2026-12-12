@@ -516,14 +516,16 @@ export const Brain: React.FC = () => {
       <text x={x + dx + (dx < 0 ? -10 : 10)} y={y + dy + 8} textAnchor={dx < 0 ? 'end' : 'start'} fill="#9FE8FF" fontFamily={F_MACHINE} fontSize={22}>{txt}</text></g>;
   const f = (x: number) => Math.round(x * FPS), total = f(L.L75 - L.L73);
   const push = (a: number, b: number) => 1.02 + 0.05 * Math.min(1, Math.max(0, (s - a) / (b - a)));
-  const clip = (src: string, a: number, b: number, origin: string) => <Sequence from={f(a)} durationInFrames={f(b) - f(a)}>
+  // rate: paced VO (12 Dec) lengthened the walk shot past its 6.92 s source; slow it just enough (floor 0.8), never a held frame
+  const clip = (src: string, a: number, b: number, origin: string, srcLen: number) => { const rate = Math.min(1, Math.max(0.8, (srcLen - 0.05) / (b - a)));
+    return <Sequence from={f(a)} durationInFrames={f(b) - f(a)}>
     <AbsoluteFill style={{overflow: 'hidden'}}><AbsoluteFill style={{transform: `scale(${push(a, b)})`, transformOrigin: origin}}>
-      <OffthreadVideo src={staticFile(src)} muted /></AbsoluteFill></AbsoluteFill></Sequence>;
+      <OffthreadVideo src={staticFile(src)} muted playbackRate={rate} /></AbsoluteFill></AbsoluteFill></Sequence>; };
   const speech = s >= CUT_SPEECH && s < CUT_WALK, walk = s >= CUT_WALK;
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
-    {clip('p3a/clips/implant_speech_willett2023.mp4', CUT_SPEECH, CUT_WALK, '30% 40%')}
-    {clip('p3a/clips/implant_walk_lorach2023.mp4', CUT_WALK, total / FPS, '52% 45%')}
+    {clip('p3a/clips/implant_speech_willett2023.mp4', CUT_SPEECH, CUT_WALK, '30% 40%', 3.5)}
+    {clip('p3a/clips/implant_walk_lorach2023.mp4', CUT_WALK, total / FPS, '52% 45%', 6.917)}
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 22%)'}} />
     {mapOn && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       {lab(hipXY[0], hipXY[1], -150, 150, 'hippocampus · memory, dementia', dem)}

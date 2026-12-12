@@ -103,7 +103,7 @@ export const Control: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '52% 48%'}}>
       {canvas}
-      <OffthreadVideo src={staticFile('p7/control_room.webm')} transparent muted playbackRate={0.985} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+      <OffthreadVideo src={staticFile('p7/control_room.webm')} transparent muted playbackRate={0.93} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     </AbsoluteFill>
     <Shade />
     <Label t="seized by a government: a digital dictatorship" size={34} o={fade(t, C.seized - 0.2, C.seized + 0.4)} />

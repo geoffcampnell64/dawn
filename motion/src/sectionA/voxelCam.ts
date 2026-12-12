@@ -4,17 +4,20 @@ import {FPS, H, W} from '../lib/theme';
 import L5W from '../../../vo/P1/L05.words.json';    // 11 Dec batch 4 re-take: hours, the cube named once ("picture each trillion of them as a cube")
 import P1W from '../../../vo/P1/words.json';
 import {CN} from './cubeNumbers';
+import {inLine} from './pace';
 import {cueIn, Word} from '../sectionB/spoken';
 import {AZ0, AZ_RATE, EL_A, lnDist, MX0, PM, Pose, RateSched, rateAt, smooth, lin, machine, machineYear, ZF} from './voxelWorld';
 
 // ================= A (comp clock t: frame 0 = the cut from the welder, on "hours," of L5) =================
 export const L5_AT = -0.91;                    // L5 starts 0.91 s before the cut, just before "hours." ("Count that work in" plays over the welder)
-export const L5_SPLIT = 573 / FPS;              // the silence (23.60-24.13 s) between "eight trillion hours." and "The", batch 4 take
+export const L5_SPLIT_OLD = 573 / FPS;          // the silence (23.60-24.13 s) between "eight trillion hours." and "The", batch 4 take
+// paced take (12 Dec): the same point through the pacing warp, on a whole frame (632 = 26.33 s, inside the new 26.04-27.30 s silence)
+export const L5_SPLIT = Math.round(inLine('L5', L5_SPLIT_OLD) * FPS) / FPS;
 export const HOLD_SUM = 29 / FPS, HOLD_SPLIT = 34 / FPS;
 const words = L5W as unknown as [string, number, number][];
 const atL5 = (t: number) => L5_AT + t + (t > L5_SPLIT ? HOLD_SUM : 0);
 export const L7_AT = atL5(words[words.length - 1][2]) + HOLD_SPLIT;
-export const CUT = L7_AT + 4.40;               // the cut to A10, in L7's gap ("quickly." ends 3.88, "The" 4.80)
+export const CUT = L7_AT + inLine('L7', 4.40);  // the cut to A10, in L7's gap ("quickly." ends 3.88, "The" 4.80); old-take time, warped
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const w5 = (w: string, n = 1, end = false) => { let k = 0; for (const [t, a, b] of words) if (norm(t) === w && ++k === n) return atL5(end ? b : a); throw new Error('no word ' + w); };
 const P1 = P1W as unknown as Record<string, [string, number, number][]>;
@@ -40,9 +43,11 @@ export const SCHED_A: RateSched = {t0: 0, lnd0: Math.log(0.5), r0: 0.25, steps: 
   [K.cube + 0.43, 1.6, -0.765], // settle to a slow drift over the history
   // batch 4 L5 take: the count and the history run ~0.6 s / ~1.9 s longer; this pair slows the drift (settle -> today) by just
   // enough (ln d -0.222) that the framing from "Today" on, A03's end and B8's start (SCHED_B) are as in the 11 Dec take
-  [K.cube + 0.43, 1.6, -0.0249], [K.today - 0.8, 1.4, 0.0249],
-  [K.today - 0.8, 1.4, 0.06], // today: the row runs out to 7.7 cubes
-  [K.eight - 1.8, 2.4, -0.085], // the hold: almost still, never stopped
+  // paced narration (12 Dec): the beats are further apart, so the three drift rates are re-solved (were -0.0249/+0.0249, 0.06,
+  // -0.085) to give the same ln d on "Today", on "eight" and at CUT as before: same framing from "Today" on, A03's end and B8's start
+  [K.cube + 0.43, 1.6, -0.02644], [K.today - 0.8, 1.4, 0.02644],
+  [K.today - 0.8, 1.4, 0.05225], // today: the row runs out to 7.7 cubes
+  [K.eight - 1.8, 2.4, -0.07770], // the hold: almost still, never stopped
 ]};
 export const poseA = (t: number): Pose => {
   const u = smooth(lin(t, K.rough + 0.33, K.rough + 5.93));                    // the corner drift starts as 1800 arrives

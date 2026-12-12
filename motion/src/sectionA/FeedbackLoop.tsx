@@ -16,6 +16,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {K, Svg, Tag} from '../charts/ChartKit';
+import {compClock} from './warpA';
 
 const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
 const c01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -28,10 +29,15 @@ const wOf = (v: number) => { const u = Math.min(v / C, 0.99999); return 8 * (1 -
 // landings: the head reaches ×2^j at LAND[j-1] (s into L13); lap 1 runs from "Say" (6.40), lap 2 from "successor" (12.04)
 export const SH = 245 / FPS;                                                    // the card's length in this shot's clock (Section A timeline v07)
 const OLD = [16.10, 16.84, 17.51, 18.14, 18.71, 19.24, 19.72, 20.17, 20.58, 20.96, 21.30, 21.62, 21.92, 22.19, 22.44, 22.67, 22.88];   // the v06 take's landings 3-19
-const T_SLAM = 30.72 - SH;                                                    // "limits"
-const M = (old: number) => 14.44 + ((old - 14.32) * (T_SLAM - 14.44)) / (23.30 - 14.32);   // the v06 run (landing 2 -> slam), scaled onto the new take
-const LAND = [9.55, 14.44, ...OLD.map(M)];
-const T_SAY = 6.40, T_SUCC = 12.04, T_RUN = M(21.40), T_STOP = M(22.50), T_HDW = 27.04 - SH;
+// paced narration (12 Dec): everything above and M() is on the OLD clock (the 11 Dec take, card = SH); wL maps an old clock time
+// onto the paced cut (warpA.ts compClock: both parts of A17-loop, the Good card skipped). Only word-timed beats are mapped.
+const wL = compClock('A17-loop');
+const T_SLAM_OLD = 30.72 - SH;
+const M = (old: number) => 14.44 + ((old - 14.32) * (T_SLAM_OLD - 14.44)) / (23.30 - 14.32);   // the v06 run (landing 2 -> slam), scaled onto the 11 Dec take
+const T_SLAM = wL(T_SLAM_OLD);                                                // "limits"
+const LAND = [9.55, 14.44, ...OLD.map(M)].map(wL);
+const T_SAY = wL(6.40), T_SUCC = wL(12.04), T_RUN = wL(M(21.40)), T_STOP = wL(M(22.50)), T_HDW = wL(27.04 - SH);
+const T_SMOOTH = wL(M(22.4)), T_LAP2 = wL(14.1), T_LAPTXT = wL(7.68), T_KEYOUT = wL(12.6), T_LABOUT = wL(M(22.95));
 const LAPS = ['1 month', '2 weeks', '1 week', '3½ days', '1¾ days', '21 hours', '10½ hours', '5¼ hours', '2½ hours', '79 minutes', '39 minutes',
   '20 minutes', '10 minutes', '5 minutes', '2½ minutes', '74 seconds', '37 seconds', '18 seconds', '9 seconds'];
 // births: generation 1 is up from frame 0; generation j+1 is born where lap j lands (generation 2 waits for "successor")
@@ -76,7 +82,7 @@ const TAB = (() => {
     : C * (1 - 0.01 * Math.exp(-(t - T_SLAM) / 2)));
   for (let f = 0; f < NF; f++) {
     const t = f / FPS; let kk = kr[f];
-    if (t < M(22.4)) { let a = 0, n = 0; for (let d = -3; d <= 3; d++) { const g = f + d; if (g >= 0 && g < NF) { a += kr[g]; n++; } } kk = a / n; } // 0.3 s smoothing
+    if (t < T_SMOOTH) { let a = 0, n = 0; for (let d = -3; d <= 3; d++) { const g = f + d; if (g >= 0 && g < NF) { a += kr[g]; n++; } } kk = a / n; } // 0.3 s smoothing
     const u = vu(t); k[f] = u > 0 ? Math.log2(u) : kk; v[f] = u > 0 ? u : Math.pow(2, kk);
   }
   const ly0 = (f: number) => Math.max(Math.log2(2.5), k[f] + Math.log2(1.25));
@@ -252,10 +258,10 @@ export const FeedbackLoop: React.FC = () => {
   const axA = c01((s - AX0) / (AX1 - AX0)), bxA = c01((s - AX1) / (AX2 - AX1));
   const lab = (t0: number, d = 0.2) => c01((s - t0) / d);
   const gNow = BORN.filter((b) => b <= s).length;                                // generation whose lap is running
-  const lapGen = s < T_SUCC ? 1 : s < 14.1 ? 1 : gNow;
-  const lapTxt = s < 7.68 ? '' : lapGen <= LAPS.length ? `generation ${lapGen} · ${LAPS[lapGen - 1]}` : `generation ${LAPS.length} · ${LAPS[LAPS.length - 1]}`;
+  const lapGen = s < T_SUCC ? 1 : s < T_LAP2 ? 1 : gNow;
+  const lapTxt = s < T_LAPTXT ? '' : lapGen <= LAPS.length ? `generation ${lapGen} · ${LAPS[lapGen - 1]}` : `generation ${LAPS.length} · ${LAPS[LAPS.length - 1]}`;
   const landed = LAND.filter((t) => t <= s).length, valTxt = times(Math.pow(2, landed));
-  const lx = rx + rr + 30, right = lx + 420 < W - 40, labA = (1 - c01((s - M(22.95)) / 0.2)) * lab(T_SAY);
+  const lx = rx + rr + 30, right = lx + 420 < W - 40, labA = (1 - c01((s - T_LABOUT) / 0.2)) * lab(T_SAY);
   const steelFlash = s >= T_HDW && s < T_HDW + 1.0 ? 1 : 0;
   const KT: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean; o?: number}> = ({o = 1, ...p}) =>
     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
@@ -273,7 +279,7 @@ export const FeedbackLoop: React.FC = () => {
         {[[0, 'start'], [4, '1 month'], [8, '2 months'], [12, '3 months']].map(([w, t]) => <Tag key={t as string} x={xp(w as number)} y={P.b + 40} t={t as string} size={26} c={K.mist} mono anchor="middle" />)}
         </g>
       {/* the ring, the generation and its lap time, the value reached */}
-      <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(12.6, 0.3))} />
+      <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(T_KEYOUT, 0.3))} />
       {lapTxt && <KT x={right ? lx : rx - rr - 30} y={ry + 50} t={lapTxt} size={28} mono anchor={right ? 'start' : 'end'} o={labA} />}
       {landed > 0 && <KT x={hx + (hx < 1500 ? 24 : -24)} y={hy + 14} t={valTxt} size={42} mono anchor={hx < 1500 ? 'start' : 'end'} o={labA} />}
       {/* the limit */}

@@ -11,6 +11,7 @@ import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
 import '@fontsource-variable/newsreader/opsz.css';
 import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
+import {compClock} from './warpA';
 
 const fontWait = delayRender('newsreader roman');
 Promise.all(['400 32px "Newsreader Variable"', '600 32px "Newsreader Variable"', 'italic 400 32px "Newsreader Variable"'].map((f) => document.fonts.load(f)))
@@ -20,11 +21,14 @@ const SERIF = '"Newsreader Variable", Georgia, serif';
 const PW = 1150, PH = 1488;                                  // the page, in stage px (letter proportions)
 const PAGE = {x: 385, y: 40, rot: -1.4};                     // on the table
 type Cam = {t: number; x: number; y: number; k: number};     // centre on page point (x, y) at scale k
+// paced narration (12 Dec): the times here are on the old take's shot clock; wG maps them onto the paced cut (warpA.ts)
+const wG = compClock('A18-good');
 const CAM: Cam[] = [
-  {t: 0, x: 575, y: 300, k: 1.30}, {t: 2.6, x: 575, y: 330, k: 1.38},       // the title and byline: "1965 ... I. J. Good"
-  {t: 3.9, x: 575, y: 905, k: 1.62}, {t: 6.4, x: 575, y: 915, k: 1.70},     // down to the passage before "intelligence"
-  {t: 8.6, x: 575, y: 990, k: 1.66}, {t: 10.3, x: 575, y: 1000, k: 1.70},  // "the last invention", under "singularity"
+  {t: 0, x: 575, y: 300, k: 1.30}, {t: wG(2.6), x: 575, y: 330, k: 1.38},       // the title and byline: "1965 ... I. J. Good"
+  {t: wG(3.9), x: 575, y: 905, k: 1.62}, {t: wG(6.4), x: 575, y: 915, k: 1.70},     // down to the passage before "intelligence"
+  {t: wG(8.6), x: 575, y: 990, k: 1.66}, {t: wG(10.3), x: 575, y: 1000, k: 1.70},  // "the last invention", under "singularity"
 ];
+const HL0 = wG(4.30), HL1 = wG(4.30 + 1.25);                // the highlighter sweeps over "intelligence explosion" 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const camAt = (s: number) => {
   let i = 0; while (i < CAM.length - 2 && s > CAM[i + 1].t) i++;
@@ -41,7 +45,7 @@ export const GoodCard: React.FC = () => {
   const s = useCurrentFrame() / FPS, c = camAt(s);
   const a = PAGE.rot * Math.PI / 180, dx = c.x - PW / 2, dy = c.y - PH / 2;        // the camera's page point on the stage, with the page's tilt
   const sx = PAGE.x + PW / 2 + dx * Math.cos(a) - dy * Math.sin(a), sy = PAGE.y + PH / 2 + dx * Math.sin(a) + dy * Math.cos(a);
-  const hl = (s - 4.30) / 1.25;
+  const hl = (s - HL0) / (HL1 - HL0);
   const capO = clamp01((s - 0.2) / 0.5);
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translate(${960 - sx * c.k}px, ${540 - sy * c.k}px) scale(${c.k})`, transformOrigin: '0 0'}}>

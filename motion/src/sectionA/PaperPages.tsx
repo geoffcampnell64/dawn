@@ -5,6 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ChartAeci} from './Charts';
 import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
+import {compClock} from './warpA';
 
 const PW = 1800, PH = 2330;
 type Hl = {x: number; y: number; w: number; h: number; t: number; d: number};     // page px; start and sweep time (s)
@@ -18,6 +19,10 @@ const onPage = (p: Page, px: number, py: number, k: number): Cam => {
   return {t: 0, x: p.x + cx + dx * Math.cos(a) - dy * Math.sin(a), y: p.y + cy + dx * Math.sin(a) + dy * Math.cos(a), k};
 };
 const at = (t: number, c: Cam): Cam => ({...c, t});
+// paced narration (12 Dec): every beat below was timed on the old take; w*() maps a shot-clock time onto the paced cut (warpA.ts),
+// hl() a highlighter sweep [t, t + d] (sweeps land on words, so both ends are warped)
+const wA10 = compClock('A10-paper'), wA12 = compClock('A12-paper');
+const hl = (w: (t: number) => number, h: Hl): Hl => ({...h, t: w(h.t), d: w(h.t + h.d) - w(h.t)});
 
 const PageEl: React.FC<{p: Page; s: number; z: number}> = ({p, s, z}) => {
   const k = p.w / PW;
@@ -65,15 +70,15 @@ const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
 // "The post-2023 doubling-time is 131 days under TH1.1," at the TOP of the page (lit on "doubles"), the whole figure under it
 // ("Time Horizon 1.1 shows a steeper trend from 2023 onwards", legend included), its caption and the following text.
 const A10_TH: Page = {src: 'paper/metr_th11_fig.png', x: 1000, y: 330, w: 900, rot: -1.5,
-  hl: [{x: 638, y: 284, w: 856, h: 36, t: 9.15, d: 1.1}]};
+  hl: [hl(wA10, {x: 638, y: 284, w: 856, h: 36, t: 9.15, d: 1.1})]};
 export const BEAT_A10: Beat = {
   pages: [{src: 'paper/metr_tasks_p1.png', x: 120, y: 60, w: 900, rot: -3,
-      hl: [{x: 397, y: 301, w: 1012, h: 96, t: 2.1, d: 1.0}, {x: 200, y: 420, w: 1405, h: 97, t: 3.0, d: 1.2}]},
+      hl: [hl(wA10, {x: 397, y: 301, w: 1012, h: 96, t: 2.1, d: 1.0}), hl(wA10, {x: 200, y: 420, w: 1405, h: 97, t: 3.0, d: 1.2})]},
     {src: 'paper/metr_th11_p1.png', x: 1020, y: -40, w: 760, rot: 5},
     A10_TH],
   push: 0, origin: [960, 540], drift: [0, 0],
   // title framed low (the 7-month line sits below frame); then the legend and the blue TH1.1 points beside it
-  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: 6.6, x: 585, y: 155, k: 2.28}, at(8.2, onPage(A10_TH, 900, 840, 1.42)), at(11.4, onPage(A10_TH, 900, 820, 1.5))],
+  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: wA10(6.6), x: 585, y: 155, k: 2.28}, at(wA10(8.2), onPage(A10_TH, 900, 840, 1.42)), at(wA10(11.4), onPage(A10_TH, 900, 820, 1.5))],
 };
 // A12 (L9 0 -> 13.24 s; Review 5 N1, 11 Dec): the narration says "In November 2026, METR reported", so the page is METR's own report
 // (METR, "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026", published 5 Nov 2026,
@@ -84,11 +89,15 @@ export const BEAT_A10: Beat = {
 // Highlight boxes in page px from the screenshot's own pixels (title lines, date). The 10 Dec Anthropic working-paper page
 // (rsi_wp2026-04_p2.png) is no longer used here: its date contradicted "November".
 const METR1: Page = {src: 'paper/metr_anthropic_p1.png', x: 510, y: 40, w: 900, rot: -1.5,
-  hl: [{x: 321, y: 307, w: 1165, h: 84, t: 1.80, d: 0.45}, {x: 334, y: 422, w: 1134, h: 76, t: 2.25, d: 0.45}, {x: 297, y: 545, w: 1208, h: 84, t: 2.70, d: 0.5},
-    {x: 952, y: 776, w: 264, h: 34, t: 3.88, d: 0.55}]};
+  hl: [hl(wA12, {x: 321, y: 307, w: 1165, h: 84, t: 1.80, d: 0.45}), hl(wA12, {x: 334, y: 422, w: 1134, h: 76, t: 2.25, d: 0.45}), hl(wA12, {x: 297, y: 545, w: 1208, h: 84, t: 2.70, d: 0.5}),
+    hl(wA12, {x: 952, y: 776, w: 264, h: 34, t: 3.88, d: 0.55})]};
 // 11 Dec re-take: "November" 3.88, "Anthropic's" 6.60; "In December" 10.52 (the cut to Anthropic's own report)
-export const A12_CUT = 6.55;                                          // "Anthropic's": the cut to the AECI chart
-export const A12_CUT2 = 10.45;                                        // "In December": the cut to Anthropic's AI R&D Risk Update
+export const A12_CUT = wA12(6.55);                                    // "Anthropic's": the cut to the AECI chart
+// "In December": the cut to Anthropic's AI R&D Risk Update, 0.07 s before "In" (10.52 on the old take). Re-derived from the word:
+// the paced take has a 0.8 s pause before "In", and the warped 10.45 would cut at the start of that pause.
+export const A12_CUT2 = wA12(10.52) - 0.07;
+// A12C's own clock starts on the cut's frame: old origin 10.45 s -> the new one
+const A12C_O = Math.round(10.45 * FPS) / FPS, A12C_N = Math.round(A12_CUT2 * FPS) / FPS, wA12c = (t: number) => wA12(A12C_O + t) - A12C_N;
 // A12c (11 Dec re-take, L9's new sentence: "In December, Anthropic said it had crossed its own threshold for AI that speeds up AI
 // research, sooner than it expected, and that AI is now likely a large part of the reason."): Anthropic, "AI R&D Risk Update:
 // December 2026", 10 Dec 2026 (PDF supplied by Geoff; pages rasterised at 1800 px wide with pdftoppm; boxes from pdftotext -bbox).
@@ -99,15 +108,15 @@ export const A12_CUT2 = 10.45;                                        // "In Dec
 // seems likely to be substantially AI-driven". Shot clock 0 = L9 10.45 s; words: December 0.19 · crossed 2.03 · threshold 2.83 ·
 // sooner 5.79 · expected 6.55 · AI 7.55 · likely 8.63 · reason 9.99 (shot ends 10.83, on the second "Anthropic").
 const AR1: Page = {src: 'paper/anthropic_rd_update_p1.png', x: 90, y: 40, w: 820, rot: -2.5,
-  hl: [{x: 212, y: 1100, w: 1056, h: 168, t: 0.25, d: 0.6}, {x: 212, y: 1902, w: 415, h: 60, t: 0.95, d: 0.4}]};
+  hl: [hl(wA12c, {x: 212, y: 1100, w: 1056, h: 168, t: 0.25, d: 0.6}), hl(wA12c, {x: 212, y: 1902, w: 415, h: 60, t: 0.95, d: 0.4})]};
 const AR17: Page = {src: 'paper/anthropic_rd_update_p17.png', x: 1010, y: 210, w: 900, rot: 1.2,
-  hl: [{x: 438, y: 1899, w: 464, h: 42, t: 2.10, d: 0.75}, {x: 910, y: 1899, w: 593, h: 42, t: 5.75, d: 0.6}, {x: 212, y: 1947, w: 410, h: 41, t: 6.35, d: 0.45}]};
+  hl: [hl(wA12c, {x: 438, y: 1899, w: 464, h: 42, t: 2.10, d: 0.75}), hl(wA12c, {x: 910, y: 1899, w: 593, h: 42, t: 5.75, d: 0.6}), hl(wA12c, {x: 212, y: 1947, w: 410, h: 41, t: 6.35, d: 0.45})]};
 const AR15: Page = {src: 'paper/anthropic_rd_update_p15.png', x: 1420, y: -330, w: 860, rot: -1.6,
-  hl: [{x: 454, y: 545, w: 1075, h: 42, t: 8.45, d: 0.8}, {x: 212, y: 593, w: 150, h: 41, t: 9.25, d: 0.25}]};
+  hl: [hl(wA12c, {x: 454, y: 545, w: 1075, h: 42, t: 8.45, d: 0.8}), hl(wA12c, {x: 212, y: 593, w: 150, h: 41, t: 9.25, d: 0.25})]};
 export const BEAT_A12C: Beat = {
   pages: [AR1, AR17, AR15], push: 0, origin: [960, 540], drift: [0, 0],
-  cam: [at(0, onPage(AR1, 830, 1120, 1.22)), at(1.5, onPage(AR1, 830, 1150, 1.27)), at(2.9, onPage(AR17, 900, 2050, 2.05)), at(7.2, onPage(AR17, 880, 2060, 2.15)),
-    at(8.3, onPage(AR15, 880, 820, 2.05)), at(10.9, onPage(AR15, 880, 830, 2.12))],
+  cam: [at(0, onPage(AR1, 830, 1120, 1.22)), at(wA12c(1.5), onPage(AR1, 830, 1150, 1.27)), at(wA12c(2.9), onPage(AR17, 900, 2050, 2.05)), at(wA12c(7.2), onPage(AR17, 880, 2060, 2.15)),
+    at(wA12c(8.3), onPage(AR15, 880, 820, 2.05)), at(wA12c(10.9), onPage(AR15, 880, 830, 2.12))],
   source: 'Anthropic · AI R&D Risk Update: December 2026 · 10 Dec 2026 · pp. 1, 17, 15',
 };
 export const BEAT_A12: Beat = {

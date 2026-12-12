@@ -20,7 +20,7 @@ import {Caption, Clip, W2, W43, lineStart, pcue} from './kit';
 import {Leaked, ReadLittle} from './Dec26';                  // 11 Dec L41 re-take: P2-007b, P2-009b
 
 // real footage, graded with tools/gen/finish_clip.py into public/p2a (sources: docs/sources_P2.md)
-const Park: React.FC<ShotProps> = () => <Clip src="p2a/park.mp4" push={0.04} origin="50% 55%" />;
+const Park: React.FC<ShotProps> = () => <Clip src="p2a/park.mp4" push={0.04} origin="50% 55%" rate={0.985} />;   // 12 Dec: the paced shot is 107 frames, the clip 106: played at 0.985 so it never holds its last frame
 const Grid: React.FC<ShotProps> = () => <AbsoluteFill><Clip src="p2a/grid.mp4" push={0.04} origin="55% 50%" /><Caption shade t="Transmission lines and a substation" /></AbsoluteFill>;
 
 export type ShotProps = {at: number; dur: number};

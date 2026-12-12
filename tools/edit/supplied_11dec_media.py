@@ -40,7 +40,8 @@ CLIPS = {
     # "2x speed" caption are not used): humanoids working a parts line, nearest one picking from a blue tray. The supplied clip
     # runs at 2x (its own caption), so 23.1-26.3 is played at half speed = real time (50 -> 25 -> 24 fps by dropping frames,
     # no interpolation). No logo or watermark in this stretch (the shelf's bin label is the factory's own).
-    'sectionC/c05_unitree': ('F23_unitree.webm', False, 23.1, 3.2, 'setpts=PTS*2,fps=24'),
+    # 12 Dec paced narration: the shot is now 6.82 s, so 23.1-26.65 (3.55 s -> 7.1 s; same shot, still no logo; was 3.2)
+    'sectionC/c05_unitree': ('F23_unitree.webm', False, 23.1, 3.55, 'setpts=PTS*2,fps=24'),
 }
 for n, (src, av1, t0, dur, pre) in CLIPS.items():
     o = PUB / f'{n}.mp4'

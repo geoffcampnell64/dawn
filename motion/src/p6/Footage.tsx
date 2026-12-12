@@ -17,7 +17,7 @@ export const Street: React.FC = () => {
 export const Ocean: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const cur = cue('L125', 'current'), may = cue('L125', 'may');
-  return <AbsoluteFill><Clip src="p6/ocean.mp4" push={0.02} /><Shade /><Shade />
+  return <AbsoluteFill><Clip src="p6/ocean.mp4" push={0.02} rate={0.97} />{/* paced: 9.5 s clip, 9.75 s shot (no freeze) */}<Shade /><Shade />
     <Label t="the Gulf Stream, carrying warm water north" o={fade(s, cur, cur + 0.6)} size={36} y={140} />
     <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} top={116} />
     <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;

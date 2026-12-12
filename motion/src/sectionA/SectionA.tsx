@@ -12,13 +12,16 @@ import {ChartMetr, ChartShare, ChartWeeks} from './Charts';
 import {FeedbackLoop} from './FeedbackLoop';
 import {A14Chips, A16Copies} from './Chips';
 import {GoodCard} from './GoodCard';
+import {A_TOTAL, AUDIO, Cue, Shot, SHOTS} from './warpA';
 
 const COMP: Record<string, React.FC> = {
   'A03-cubezone': CubeZone, 'A02-blackboard': Blackboard, 'A04-field': () => <CubeField part="L5" />, 'A09-field': () => <CubeField part="L7" />,
   'A10-paper': PaperA10, 'A11-metr': ChartMetr, 'A12-paper': PaperA12, 'A13-share': ChartShare, 'A15-weeks': ChartWeeks, 'A17-loop': FeedbackLoop,
   'A14-chips': A14Chips, 'A16-copies': A16Copies, 'A18-good': GoodCard,
 };
-export const SECTION_A_FRAMES = Math.round(tl.total * FPS);
+// paced narration (12 Dec, tools/vo/pace_all.py): timeline.json is the v08 cut on the old clock; warpA.ts maps it (and the voice,
+// now the paced takes vo/P1/L05..L13.mp3 copied to public/vo/*_paced.mp3) onto the new one
+export const SECTION_A_FRAMES = Math.round(A_TOTAL * FPS);
 
 // the world's paid work in hours, counting up over the night city and landing on "eight trillion"
 const CityCount: React.FC<{dur: number}> = ({dur}) => {
@@ -36,8 +39,6 @@ const CityCount: React.FC<{dur: number}> = ({dur}) => {
 };
 
 // from: a clip's source in-point (s); on a comp, how far into the comp's own clock the shot starts (A17-loop's second part)
-type Shot = {at: number; dur: number; kind: string; src: string; from?: number; lead?: number};
-type Cue = {at: number; src: string; from?: number; to?: number};
 // a comp whose first frame is held for `lead` frames before its own clock starts (A10 opens 0.38 s before "The")
 const Lead: React.FC<{lead: number; C: React.FC}> = ({lead, C}) => <>
   <Sequence durationInFrames={lead}><Freeze frame={0}><C /></Freeze></Sequence>
@@ -45,7 +46,7 @@ const Lead: React.FC<{lead: number; C: React.FC}> = ({lead, C}) => <>
 </>;
 
 export const SectionA: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
-  {(tl.shots as Shot[]).map((sh, i) => {
+  {(SHOTS as Shot[]).map((sh, i) => {
     const from = Math.round(sh.at * FPS), d = Math.round((sh.at + sh.dur) * FPS) - from, C = COMP[sh.src];
     return <Sequence key={i} from={from} durationInFrames={d}>
       {sh.kind === 'comp' ? (sh.lead ? <Lead lead={sh.lead} C={C} /> : sh.from ? <Sequence from={-Math.round(sh.from * FPS)}><C /></Sequence> : <C />)
@@ -53,6 +54,6 @@ export const SectionA: React.FC = () => <AbsoluteFill style={{background: '#000'
       {sh.kind === 'city' && <CityCount dur={sh.dur} />}
     </Sequence>;
   })}
-  {(tl.audio as Cue[]).map((a, i) => <Sequence key={'a' + i} from={Math.round(a.at * FPS)}>
+  {(AUDIO as Cue[]).map((a, i) => <Sequence key={'a' + i} from={Math.round(a.at * FPS)}>
     <Audio src={staticFile(a.src)} trimBefore={a.from} trimAfter={a.to} /></Sequence>)}
 </AbsoluteFill>;
