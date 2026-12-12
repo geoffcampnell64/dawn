@@ -28,7 +28,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {Caption, DRIFT, EMB, W2, hash, smooth, snap, u01} from './kit';
 import {buildPerson, drawPerson} from '../abstract/People';
 
-const AT = W2(10.6);                                  // 12 Dec pacing: every Part time below was measured on the old timeline: W2
+const AT = W2(10.6);                                  // 12 Dec pacing: every Part time below was measured on the old timeline: W2 (fades keep their length)
 const NG = 10;
 // spawn times (Part s): gen 2 on "trained", then the accelerating run on "Each generation arrives faster … check the last"
 const BORN = [-20, 13.0, 33.39, 34.0, 34.5, 34.95, 35.35, 35.7, 36.0, 36.3].map((b) => (b < 0 ? b : W2(b)));
@@ -269,8 +269,8 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {L > 0.005 && <Lineage t={t} L={L} mpos={lpos} />}
     {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, W2(26.6), W2(27.4))) * Mo, 24))}
-    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, W2(10.8), W2(11.6)) * (1 - u01(t, W2(32.6), W2(33.2))) * Mo, 22)}
-    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, W2(13.6), W2(14.2)) * (1 - u01(t, W2(32.6), W2(33.2))) * Mo, 22)}
+    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, W2(10.8), W2(11.6)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
+    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, W2(13.6), W2(14.2)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
     {lab(Math.min(si.x - 150, W - 470), si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * Mo, 26)}
     {lab(sx(GX[0] - 330) + 4, sy(-430) - 44, 'one private company', '#F5E6DE', fence, 28)}
     {lab(sx(GX[0] - 330) + 4, sy(560) + 16, 'whose leaders nobody elected', '#F5E6DE', smooth(u01(t, ELECT_AT, ELECT_AT + 0.4)), 26)}
