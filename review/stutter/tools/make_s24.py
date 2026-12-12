@@ -21,15 +21,18 @@ dec = ['-c:v', 'libvpx-vp9'] if a.alpha else []
 head = ['nice', '-n', '15', 'ffmpeg', '-v', 'error', '-y', '-threads', '2'] + dec + ['-i', a.src]
 enc = (['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-crf', '16', '-b:v', '0', '-row-mt', '1', '-auto-alt-ref', '0']
        if a.alpha else ['-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'])
-tail = ['-an', '-r', '24', '-threads', '2'] + enc + ['-metadata', 'comment=stutter_s24', a.out]
+tail = lambda: nframes + ['-an', '-r', '24', '-threads', '2'] + enc + ['-metadata', 'comment=stutter_s24', a.out]
 trim = f'trim=start_frame={a.start},setpts=PTS-STARTPTS'
+pad = 'tpad=stop_mode=clone:stop=2'                     # minterpolate never emits the last source frame: pad, then cut to length
+nframes = []
 MCI = 'minterpolate=fps={}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'
 info = {'src': a.src, 'src_fps': str(F), 'start': a.start, 'n_src': nsrc, 'mode': a.mode}
 if a.mode == 'conform':
-    g = f'{trim},setpts=N/(24*TB)'; info['speed'] = float(F / 24) ** -1 if False else float(Fraction(24) / F)
+    g = f'{trim},setpts=N/(24*TB)'; info['speed'] = float(Fraction(24) / F)
 elif a.mode in ('mci', 'blend'):
     rf = MCI.format(24) if a.mode == 'mci' else 'framerate=fps=24'
-    g = f'{trim},setpts=PTS/{a.speed},{rf}'; info['speed'] = a.speed
+    g = f'{trim},{pad},setpts=PTS/{a.speed},{rf}'; info['speed'] = a.speed
+    nframes = ['-frames:v', str(round(nsrc * 24 / (float(F) * a.speed)))]
 elif a.mode == 'sparse':
     nout = round(nsrc * 24 / (float(F) * a.speed)); k = nout - nsrc
     if k < 0: sys.exit('sparse needs speed below the source rate; use conform or mci')
@@ -46,16 +49,16 @@ elif a.mode == 'sparse':
             gaps.append(lo + int(np.argmin(dm[lo:hi])))
     odd = sorted(2 * g + 1 for g in gaps)
     sel = 'not(mod(n\\,2))' + ''.join(f'+eq(n\\,{o})' for o in odd)
-    F2 = 2 * F
+    F2 = 2 * F; nframes = ['-frames:v', str(nout)]
     if a.alpha:
-        g = (f'{trim},format=yuva420p,split[c][al];[c]format=yuv420p,{MCI.format(F2)}[c2];'
+        g = (f'{trim},{pad},format=yuva420p,split[c][al];[c]format=yuv420p,{MCI.format(F2)}[c2];'
              f'[al]alphaextract,framerate=fps={F2}[a2];[c2][a2]alphamerge,select=\'{sel}\',setpts=N/(24*TB),format=yuva420p')
     else:
-        g = f'{trim},{MCI.format(F2)},select=\'{sel}\',setpts=N/(24*TB)'
+        g = f'{trim},{pad},{MCI.format(F2)},select=\'{sel}\',setpts=N/(24*TB)'
     info.update(speed=a.speed, n_out=nout, inserts=k, insert_after_src_frames=gaps,
                 insert_motion=[round(float(dm[x]), 2) for x in gaps], median_motion=round(float(np.median(dm)), 2))
 else: sys.exit('bad mode')
-cmd = head + (['-filter_complex', f'[0:v]{g}[v]', '-map', '[v]'] if a.alpha else ['-vf', g]) + tail
+cmd = head + (['-filter_complex', f'[0:v]{g}[v]', '-map', '[v]'] if a.alpha else ['-vf', g]) + tail()
 subprocess.run(cmd, check=True)
 n = subprocess.check_output(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames',
                              '-of', 'csv=p=0'] + (['-c:v', 'libvpx-vp9'] if False else []) + [a.out]).decode().strip().strip(',')
