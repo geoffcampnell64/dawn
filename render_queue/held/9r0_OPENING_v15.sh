@@ -1,6 +1,11 @@
 #!/bin/bash
 # OPENING v15 (14 Dec) = v14, re-rendered after the M2 VO change (vo/P1: L3 re-recorded, L19 merged with L21, L21 removed). OPENING plays
 # only L1 and the score, so nothing in it should move: this render checks that (same length as v14; the join with SECTION-A is unchanged).
+# UPDATED 14 Dec (new cold open, Geoff): L1 now ends on "coin flip." and the new L2 (vo/P1/coldopen/L02.mp3, copied to
+# motion/public/open/L02.mp3) follows; the coin hangs through L2's question (new open/coin_cont.mp4, 256 frames; v14's kept as
+# coin_cont_v14.mp4) and the burst starts on L2's "in time". OPENING is now 1160 frames (48.33 s; v14 43.54 s). Remotion mixes L01/L02/
+# L15/L17 into the picture; mix_opening.py now reads the cut times from the source and fits the score to them (same arguments).
+# Needs review/coldopen/coldopen.diff applied to motion/src + tools first (the new coin clip does not fit the old OpeningFull).
 set -euo pipefail
 cd /home/user/Dawn/motion
 BR=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
