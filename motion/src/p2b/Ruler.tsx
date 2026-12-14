@@ -48,6 +48,12 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
     // machines' share (cool) rises; both draw left to right from "leverage", the machines' a beat later
     if (stage === 'laws') {
       const kP = smooth(u01(t, at + 0.2, at + 2.4)), kM = smooth(u01(t, at + 1.0, at + 3.2)), xEnd = (k: number) => xp(TODAY) + (R - xp(TODAY)) * k;
+      // lift (#34): each share stands on its own heat field, people's warm, the machines' cool, from its line down to 0 %
+      for (const [k, col, f] of [[kP, EMB.hot, (y: number) => 1 - machineShare(y)], [kM, COOL, machineShare]] as [number, string, (y: number) => number][]) {
+        if (k <= 0) continue; const g = ctx.createLinearGradient(0, SH.hi, 0, SH.lo); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.save(); ctx.beginPath(); ctx.moveTo(xp(TODAY), SH.lo);
+        for (let x = xp(TODAY); x <= xEnd(k); x += 4) { const yr = X0 + (x - L) / (R - L) * (X1 - X0); ctx.lineTo(x, ys(f(yr))); }
+        ctx.lineTo(xEnd(k), SH.lo); ctx.closePath(); ctx.globalAlpha = 0.2; ctx.fillStyle = g; ctx.filter = 'blur(2px)'; ctx.fill(); ctx.restore(); }
       ctx.setLineDash([14, 9]); ctx.lineWidth = 3.5;
       for (const [k, col, f] of [[kP, EMB.hot, (y: number) => 1 - machineShare(y)], [kM, COOL, machineShare]] as [number, string, (y: number) => number][]) {
         if (k <= 0) continue; ctx.strokeStyle = col; ctx.globalAlpha = 1; ctx.beginPath();
@@ -71,7 +77,11 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
       <text x={xp(TODAY) - 10} y={Y0 + 84} fill={MIST} fontSize={20} textAnchor="middle" fontFamily="IBM Plex Mono">Dec 2026 · today</text>
       <rect x={BAND.x} y={Y0 - BAND.h} width={BAND.w} height={BAND.h} fill="none" stroke={WHITE} strokeWidth={1} opacity={0.6} />
       {/* the Pact today: an almost empty outline */}
-      {pc && <g opacity={a(pc.none)}><rect x={xp(TODAY) + 8} y={Y0 - 150} width={34} height={150} fill="none" stroke={WHITE} strokeWidth={1.5} /><rect x={xp(TODAY) + 8} y={Y0 - 8} width={34} height={8} fill={WHITE} /></g>}
+      <defs><filter id="pactGlow" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="7" /></filter></defs>
+      {pc && <g opacity={a(pc.none)}><rect x={xp(TODAY) + 8} y={Y0 - 150} width={34} height={150} fill="none" stroke={WHITE} strokeWidth={1.5} /><rect x={xp(TODAY) + 8} y={Y0 - 8} width={34} height={8} fill={WHITE} />
+        {/* lift (#33): the little that exists of the Pact glows warm at the bottom of an empty glass column */}
+        <rect x={xp(TODAY) + 4} y={Y0 - 30} width={42} height={30} fill={EMB.hot} opacity={0.35} filter="url(#pactGlow)" />
+        <rect x={xp(TODAY) + 9} y={Y0 - 149} width={3} height={148} fill="#FFFFFF" opacity={0.18} /></g>}
       {/* in place before it arrives */}
       {pc && brK > 0 && <g><line x1={xp(TODAY) + 50} x2={xp(TODAY) + 50 + (BAND.x - 12 - xp(TODAY) - 50) * brK} y1={Y0 - 190} y2={Y0 - 190} stroke={WHITE} strokeWidth={3} />
         {brK > 0.98 && <line x1={BAND.x - 12} x2={BAND.x - 12} y1={Y0 - 210} y2={Y0 - 170} stroke={WHITE} strokeWidth={2} />}</g>}

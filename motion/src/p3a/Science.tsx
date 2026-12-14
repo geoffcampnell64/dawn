@@ -79,6 +79,20 @@ export const Design: React.FC = () => {
     ctx.strokeStyle = 'rgba(245,230,222,0.5)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X0, Y0); ctx.lineTo(X1, Y0); ctx.stroke();
     for (let e = 2; e <= 5; e++) { ctx.beginPath(); ctx.moveTo(xp(e), Y0); ctx.lineTo(xp(e), Y0 + 10); ctx.stroke(); }
     const edge = 3.2, n = Math.floor(160 * curve);
+    // sparkle (#42): the x axis is light, so draw it as light. A spectrum strip under the axis (infrared, red to violet, then
+    // ultraviolet) and, under the curve, the same colours at the strength they are absorbed: dark through the visible, a violet-UV
+    // glow above the 3.2 eV edge. (eV -> colour: 1.65-3.1 eV is visible light, 750-400 nm.)
+    const evCol = (e: number, al: number) => { const nm = 1240 / e; let r = 0, g = 0, b = 0;
+      if (nm >= 750) { r = 0.35; } else if (nm >= 620) { r = 1; g = (750 - nm) / 130 * 0.35; } else if (nm >= 580) { r = 1; g = 0.35 + (620 - nm) / 40 * 0.55; }
+      else if (nm >= 530) { r = (nm - 530) / 50; g = 0.9; } else if (nm >= 490) { g = 0.9; b = (530 - nm) / 40 * 0.8; } else if (nm >= 450) { g = (nm - 450) / 40 * 0.9; b = 1; }
+      else if (nm >= 400) { r = (450 - nm) / 50 * 0.5; b = 1; } else { r = 0.42; b = 0.75; al *= Math.max(0.35, 1 - (400 - nm) / 250); }
+      return `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},${al})`; };
+    if (curve > 0) { const sg = ctx.createLinearGradient(X0, 0, X1, 0), ag = ctx.createLinearGradient(X0, 0, X1, 0);
+      for (let k = 0; k <= 70; k++) { const e = E0 + (E1 - E0) * k / 70, a = 1 / (1 + Math.exp(-(e - edge) / 0.07)); sg.addColorStop(k / 70, evCol(e, 0.85)); ag.addColorStop(k / 70, evCol(e, 0.42 * a)); }
+      ctx.globalAlpha = curve; ctx.fillStyle = sg; ctx.fillRect(X0, Y0 + 14, (X1 - X0) * curve, 10);
+      ctx.save(); ctx.beginPath(); ctx.moveTo(X0, Y0);
+      for (let i = 0; i <= n; i++) { const e = E0 + (E1 - E0) * i / 160, a = 1 / (1 + Math.exp(-(e - edge) / 0.07)); ctx.lineTo(xp(e), Y0 - 20 - a * (Y0 - Y1 - 40)); }
+      ctx.lineTo(xp(E0 + (E1 - E0) * n / 160), Y0); ctx.closePath(); ctx.fillStyle = ag; ctx.filter = 'blur(2px)'; ctx.fill(); ctx.restore(); ctx.globalAlpha = 1; }
     ctx.strokeStyle = WHITE; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.beginPath();
     for (let i = 0; i <= n; i++) { const e = E0 + (E1 - E0) * i / 160, a = 1 / (1 + Math.exp(-(e - edge) / 0.07)); const y = Y0 - 20 - a * (Y0 - Y1 - 40); i ? ctx.lineTo(xp(e), y) : ctx.moveTo(xp(e), y); }
     ctx.stroke(); ctx.setLineDash([]);

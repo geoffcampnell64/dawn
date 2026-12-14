@@ -27,6 +27,7 @@ const P = [
 ];
 // the measured season: weekly means per trap (null = no valid collections that week)
 type Wk = {week: string; treated: number | null; untreated: number | null};
+const mhash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 const WEEKS = (fres as {weeks: Wk[]}).weeks.filter((x) => x.week >= '2018-04-02');
 const day = (d: string) => (Date.parse(d) - Date.parse('2018-04-01')) / 864e5;   // days from 1 Apr 2018
 const D1 = day('2018-12-10'), YMAX = 18;
@@ -97,6 +98,17 @@ export const Sorting: React.FC<{at: number}> = () => {
         <text x={CH.x - 16} y={py(v) + 7} textAnchor="end" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{v}</text></g>)}
       {['2018-05-01', '2018-07-01', '2018-09-01', '2018-11-01'].map((d) => <g key={d}><line x1={px(day(d))} x2={px(day(d))} y1={CH.y + CH.h} y2={CH.y + CH.h + 8} stroke={MIST} />
         <text x={px(day(d))} y={CH.y + CH.h + 34} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={20}>{new Date(d).toLocaleDateString('en-GB', {month: 'short', timeZone: 'UTC'})}</text></g>)}
+      {/* sparkle (#46): the counts are biting females per trap, so they are drawn as mosquitoes: under each line, small mosquito
+          silhouettes (a body and two wings) at the line's density, one per 0.8 per trap per week, hovering a little; the untreated
+          side fills with a swarm, the release side stays almost empty */}
+      {(['untreated', 'treated'] as const).map((k) => <g key={k} opacity={0.75}>{WEEKS.flatMap((x, wi) => { const v = x[k], d = day(x.week) + 3; if (v === null || d > g) return [];
+        const n = Math.round(v / 0.8), col = k === 'treated' ? HEAT : UNT;
+        return Array.from({length: n}, (_, j) => { const h1 = mhash(wi * 97 + j, k === 'treated' ? 3 : 1), h2 = mhash(wi * 131 + j, k === 'treated' ? 5 : 2), h3 = mhash(wi * 17 + j, 9);
+          const mx = px(d - 3.5 + 7 * h1) + 2.5 * Math.sin(s * 3.1 + j), my = py(v * h2 * 0.96) + 2 * Math.cos(s * 2.7 + j * 1.3), rot = -30 + 60 * h3;
+          return <g key={`${wi}-${j}`} transform={`translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${rot.toFixed(0)})`}>
+            <line x1={-4} y1={0} x2={4} y2={0} stroke={col} strokeWidth={1.4} strokeLinecap="round" />
+            <ellipse cx={-0.5} cy={-2.6} rx={3.2} ry={1.4} fill={col} opacity={0.55} transform="rotate(-25)" />
+            <ellipse cx={-0.5} cy={2.6} rx={3.2} ry={1.4} fill={col} opacity={0.55} transform="rotate(25)" /></g>; }); })}</g>)}
       <path d={line('untreated')} fill="none" stroke={UNT} strokeWidth={3.5} strokeLinejoin="round" />
       <path d={line('treated')} fill="none" stroke={HEAT} strokeWidth={4} strokeLinejoin="round" />
       {(['untreated', 'treated'] as const).map((k) => { const h = head(k); return h && g < D1 - 1 ? <circle key={k} cx={h[0]} cy={h[1]} r={6} fill={k === 'treated' ? HEAT : UNT} /> : null; })}

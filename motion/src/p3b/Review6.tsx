@@ -73,8 +73,12 @@ export const Cervical: React.FC = () => {
       const j = lm ? i : i - LMIC, cols = lm ? 62 : 10, x1 = lm ? 300 + (j % cols) * 13 : 1420 + (j % cols) * 13, y1 = 300 + Math.floor(j / cols) * 13;
       const x = x0 + (x1 - x0) * split, y = y0 + (y1 - y0) * split;
       const gone = lm && hash(i, 77) > share;
-      ctx.globalAlpha = o * (1 - away * 0.9) * (gone ? 0.12 : 1); ctx.fillStyle = lm || split < 0.3 ? EMBER : STEEL;
-      ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 6.283); ctx.fill();
+      // sparkle (#59): each hundred women is a small warm light, like a candle in a field: a soft halo and a very slow flicker
+      const fl = 0.86 + 0.14 * Math.sin(s * 1.3 + hash(i, 5) * 6.283), base = o * (1 - away * 0.9) * (gone ? 0.12 : 1);
+      ctx.fillStyle = lm || split < 0.3 ? EMBER : STEEL;
+      ctx.globalAlpha = base * 0.16 * fl; ctx.beginPath(); ctx.arc(x, y - 1, 8.5, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = base * fl; ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = base * 0.6 * fl; ctx.fillStyle = '#FFE7C2'; ctx.beginPath(); ctx.arc(x - 0.8, y - 1.2, 1.5, 0, 6.283); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }, [s]);
@@ -223,6 +227,11 @@ export const Lowest: React.FC = () => {
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 1920, 912); ctx.clip();
     const k = 1 + 0.03 * u01(s, 212.6, 220.5); ctx.translate(960 * (1 - k), 540 * (1 - k)); ctx.scale(k, k);
     ctx.fillStyle = '#16283A'; ctx.fill(G.sphere);
+    // sparkle (#65): where life is shortest burns warmest: each low-life-expectancy country's colour glows out (blurred, screened)
+    // under the exact fills, stronger the shorter the life (the #47 family)
+    if (lit > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(16px)';
+      G.cs.forEach((c) => { if (c.v === undefined || c.v >= 70) return; ctx.globalAlpha = lit * Math.min(0.9, (70 - c.v) / 16); ctx.fillStyle = leCol(c.v); ctx.fill(c.p); });
+      ctx.restore(); ctx.globalAlpha = 1; }
     G.cs.forEach((c) => { ctx.fillStyle = c.v !== undefined && c.v < 70 ? (lit > 0 ? leCol(c.v) : '#C5CCD3') : '#C5CCD3'; ctx.globalAlpha = c.v !== undefined && c.v < 70 ? lit : 1; ctx.fill(c.p); ctx.globalAlpha = 1; });
     G.cs.forEach((c) => { ctx.globalAlpha = 1; ctx.fillStyle = '#C5CCD3'; if (c.v !== undefined && c.v < 70 && lit < 1) { ctx.globalAlpha = 1 - lit; ctx.fill(c.p); } });
     ctx.globalAlpha = 1; ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 0.7; G.cs.forEach((c) => ctx.stroke(c.p));

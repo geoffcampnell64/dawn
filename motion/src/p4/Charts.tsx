@@ -4,7 +4,7 @@
 // the planet's CO2 wears heat; machines wear cool. Projections and simulation: dashed lines + the SimTag chip (G10).
 // Nothing that matters sits below y = 920 (G9: the subtitle band); only the small source line lives there.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import {Svg, Tag} from '../charts/ChartKit';
 import lawson from './lawson.json';
 import price from './price.json';
@@ -31,7 +31,7 @@ export const Race: React.FC = () => {
   const clock = Y1 * smooth(u01(s, C.chips - 0.1, C.them + 0.25));
   const yC = 430, yG = 700, done = 6;                                     // gas plant: about 5-7 years, drawn at 6
   const build = Math.min(1, clock / done);
-  return <AbsoluteFill style={{background: DAY.paper}}><Svg>
+  return <AbsoluteFill style={{background: DAY.paper}}><Svg><defs><filter id="raceGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" /></filter></defs>
     <line x1={P.l} x2={P.r} y1={840} y2={840} stroke={DAY.ink2} strokeWidth={1.5} />{/* r7: axis lifted out of the subtitle band */}
     {[0, 1, 2, 3, 4, 5, 6, 7].map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={832} y2={848} stroke={DAY.mute} />
       <Tag x={xp(y)} y={874} t={y === 0 ? 'ordered' : `${y} yr`} size={20} c={DAY.mute} anchor="middle" mono /></g>)}
@@ -50,6 +50,9 @@ export const Race: React.FC = () => {
       <clipPath id="rise"><rect x={-80} y={-180 * build} width={160} height={180 * build + 1} /></clipPath>
       <g clipPath="url(#rise)"><rect x={-70} y={-70} width={140} height={70} fill={DAY.slate} /><rect x={40} y={-170} width={22} height={170} fill={DAY.slate} /></g>
       {build >= 1 && <circle cx={51} cy={-190} r={14} fill={HEAT.hot} opacity={0.7} />}
+      {/* lift (#69): once it runs, the plant gives off heat: a soft warm plume rising from the stack and a glow along the hall */}
+      {build >= 1 && <g filter="url(#raceGlow)"><ellipse cx={51} cy={-215} rx={16} ry={30} fill={HEAT.hot} opacity={0.35} /><ellipse cx={58} cy={-262} rx={22} ry={28} fill={HEAT.hot} opacity={0.18} />
+        <rect x={-70} y={-16} width={140} height={16} fill={HEAT.hot} opacity={0.25} /></g>}
     </g>
     <line x1={xp(0)} x2={xp(clock)} y1={yG + 80} y2={yG + 80} stroke={DAY.slate} strokeWidth={2} opacity={0.6} />
   </Svg>
@@ -104,6 +107,13 @@ export const Bet: React.FC = () => {
       <Tag x={xp(y)} y={P.b + 34} t={String(y)} size={19} c={DAY.mute} anchor="middle" mono /></g>)}
     <line x1={xp(2026 + 11 / 12)} x2={xp(2026 + 11 / 12)} y1={P.t + 20} y2={P.b} stroke={DAY.ink} strokeWidth={1} opacity={0.45 * (1 - z)} />
     <Tag x={xp(2026 + 11 / 12) - 8} y={P.b - 12} t="today" size={18} c={DAY.mute} anchor="end" mono />
+    {/* sparkle (#73): what stays in the air is smoke. A slow charcoal smoke texture (seeded noise, drifting up) inside the CO₂
+        areas, darker where more of it remains; the lines and the areas' extents are unchanged */}
+    <defs><filter id="betSmoke" filterUnits="userSpaceOnUse" x={P.l} y={P.t - 300} width={P.r - P.l + 10} height={P.b - P.t + 1200}>
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves={4} seed={23} />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 1.4 -0.45" /></filter>
+      <clipPath id="betAir">{pT.length > 1 && <path d={area(pT)} />}{pB.length > 1 && <path d={area(pB)} />}{pG.length > 1 && <path d={area(pG)} />}{between && <path d={between} />}</clipPath></defs>
+    {pT.length > 1 && <g clipPath="url(#betAir)" opacity={0.5}><g transform={`translate(0 ${(-(s % 1000) * 3).toFixed(1)})`}><rect x={P.l} y={P.t - 300} width={P.r - P.l + 10} height={P.b - P.t + 1200} filter="url(#betSmoke)" /></g></g>}
     {between && <path d={between} fill={RED} fillOpacity={0.12 * both} />}
     {pT.length > 1 && <><path d={area(pT)} fill={RED} fillOpacity={0.12} /><path d={pathOf(pT)} fill="none" stroke={DAY.ink2} strokeWidth={3.5} strokeDasharray="14 9" /></>}
     {pB.length > 1 && <path d={pathOf(pB)} fill="none" stroke={RED} strokeWidth={3.5} strokeDasharray="14 9" />}
@@ -184,6 +194,10 @@ export const Price: React.FC = () => {
         <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
         <svg x={P.l} y={P.t - 40} width={P.r - P.l + 4} height={P.b - P.t + 41} viewBox={`${P.l} ${P.t - 40} ${P.r - P.l + 4} ${P.b - P.t + 41}`}>
           {bandD && <path d={bandD} fill={DAY.mute} fillOpacity={0.3} />}
+          {/* lift (#75): the gas and coal band carries the smoke texture of #73 (new fossil plants), the solar line stays clean */}
+          {bandD && <><defs><clipPath id="lzBand"><path d={bandD} /></clipPath><filter id="lzSmoke" filterUnits="userSpaceOnUse" x={P.l} y={P.t - 200} width={P.r - P.l} height={P.b - P.t + 1100}>
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.016" numOctaves={4} seed={29} /><feColorMatrix type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.17  0 0 0 0 0.16  0 0 0 1.4 -0.45" /></filter></defs>
+            <g clipPath="url(#lzBand)" opacity={0.5}><g transform={`translate(0 ${(-(s % 1000) * 3).toFixed(1)})`}><rect x={P.l} y={P.t - 200} width={P.r - P.l} height={P.b - P.t + 1100} filter="url(#lzSmoke)" /></g></g></>}
           {sol.length > 1 && <path d={pathOf(sol.map(([y, v]) => [ex(y), ey(v)]))} fill="none" stroke="url(#pv)" strokeWidth={4.5} strokeLinejoin="round" />}
         </svg>
         {gas.length > 7 && <Tag x={ex(2016.3)} y={ey(LZ_COAL[7]) - 14} t="new gas and coal plants" size={24} c={DAY.ink2} />}
@@ -379,28 +393,47 @@ const SIM = sim as [number, number, number, number][];
 export const FITS_CUE = {better: cue('L99', 'Better'), photonics: cue('L99', 'photonics'), how: cue('L99', 'how'), fits: cue('L99', 'fits'), power: cue('L99', 'power.')};
 const simAt = (y: number, k: 2 | 3) => { for (let i = 1; i < SIM.length; i++) if (y <= SIM[i][0]) { const a = SIM[i - 1], b = SIM[i], u = (y - a[0]) / (b[0] - a[0]); return a[k] + (b[k] - a[k]) * u; } return SIM[SIM.length - 1][k]; };
 const FD = {r: 150, y: 560, xs: [300, 630, 960, 1290, 1620]};
+// #84: the dies on each wafer (7.8 px pitch, about 1,100 a disc): position, which disc, angle fraction clockwise from 12, a seeded key
+const DIE = 7.8;
+const DIES = (() => { const out: {x: number; y: number; d: number; a: number; key: number}[] = [];
+  FD.xs.forEach((cx, d) => { for (let gy = -FD.r; gy <= FD.r; gy += DIE) for (let gx = -FD.r; gx <= FD.r; gx += DIE) { const px = gx + DIE / 2, py = gy + DIE / 2;
+    if (Math.hypot(px, py) > FD.r - 5) continue; let a = Math.atan2(px, -py) / (2 * Math.PI); if (a < 0) a += 1;
+    out.push({x: cx + px, y: FD.y + py, d, a, key: hash(out.length, 84)}); } });
+  return out; })();
 export const Fits: React.FC = () => {
   const s = useT(), C = FITS_CUE, f = useCurrentFrame(), ref = React.useRef<HTMLCanvasElement>(null);
   const yr = lerp(2027, 2040.75, smooth(u01(s, C.better - 0.2, C.fits)));
   const tw = simAt(yr, 2), comp = simAt(yr, 3), e0 = SIM[0][2], eEnd = SIM[SIM.length - 1][2], cEnd = SIM[SIM.length - 1][3];
   React.useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, 1920, 1080);
-    const n = Math.round(comp); ctx.fillStyle = '#FFFFFF';
-    for (let i = 0; i < n; i++) {
-      // a point uniform over the filled area: pick a terawatt value, then a radius and an angle inside that disc's sector
-      const v = hash(i, 1) * tw, d = Math.floor(v), full = Math.min(1, tw - d), a = (hash(i, 2) * full) * 2 * Math.PI, rr = Math.sqrt(hash(i, 3)) * (FD.r - 6);
-      if (d > 4) continue;
-      const x = FD.xs[d] + rr * Math.sin(a), y = FD.y - rr * Math.cos(a);
-      ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(x, y, n < 60 ? 4 : n < 600 ? 2.4 : 1.6, 0, 7); ctx.fill();
-    }
+    // Geoff 14 Dec (#84), what each part means: a disc = 1 TW of the world's power, drawn as a silicon wafer; the cool sector =
+    // the part of it AI uses (AI's electricity); a lit die = all of today's AI computing (exactly round(comp) dies are lit). So the
+    // share of powered dies that are lit is computing per watt: sparse in 2027, nearly every die by 2040 (about 50x)
+    const n = Math.round(comp), powered: number[] = [];
+    for (let k = 0; k < DIES.length; k++) { const q = DIES[k]; if (q.d < Math.floor(tw) || (q.d === Math.floor(tw) && q.a < tw - q.d)) powered.push(k); }
+    powered.sort((a, b) => DIES[a].key - DIES[b].key);
+    ctx.fillStyle = 'rgba(14,52,72,0.55)';
+    for (const k of powered) { const q = DIES[k]; ctx.fillRect(q.x - DIE / 2 + 0.6, q.y - DIE / 2 + 0.6, DIE - 1.2, DIE - 1.2); }
+    ctx.save(); ctx.shadowColor = '#7FD6F2'; ctx.shadowBlur = 5; ctx.fillStyle = '#E9FBFF';
+    for (let m = 0; m < Math.min(n, powered.length); m++) { const q = DIES[powered[m]]; ctx.fillRect(q.x - DIE / 2 + 0.6, q.y - DIE / 2 + 0.6, DIE - 1.2, DIE - 1.2); }
+    ctx.restore();
     ctx.globalAlpha = 1;
   }, [f]); // eslint-disable-line
   const gap = fade(s, C.fits - 0.2, C.fits + 0.4);
   return <AbsoluteFill style={{background: DAY.paper}}>
     <Svg>
-      {FD.xs.map((x, i) => { const fr = Math.max(0, Math.min(1, tw - i));
-        return <g key={i}><circle cx={x} cy={FD.y} r={FD.r} fill={DAY.pale} fillOpacity={0.5} stroke={DAY.ink2} strokeOpacity={0.4} strokeWidth={1.2} />
-          {fr > 0 && <path d={sector(x, FD.y, FD.r, 0, fr)} fill={DAY.cool} stroke={DAY.paper} strokeWidth={2} />}</g>; })}
+      {/* sparkle (#84): each terawatt disc is a silicon wafer (the Part's wafer photograph), pale and unpowered; AI's share of the
+          electricity lights its sector in the old cool, over the same wafer, so the dies show through the colour */}
+      <defs>{FD.xs.map((x, i) => <clipPath key={i} id={`wf${i}`}><circle cx={x} cy={FD.y} r={FD.r} /></clipPath>)}
+        {FD.xs.map((x, i) => { const fr = Math.max(0, Math.min(1, tw - i)); return fr > 0 && <clipPath key={i} id={`wfs${i}`}><path d={sector(x, FD.y, FD.r, 0, fr)} /></clipPath>; })}</defs>
+      {FD.xs.map((x, i) => { const fr = Math.max(0, Math.min(1, tw - i)), im = (f: string) => <image href={staticFile('p4/wafer.jpg')} x={x - FD.r * 1.9 - i * 37} y={FD.y - FD.r * 1.1 - (i % 2) * 40}
+          width={FD.r * 4.2} height={FD.r * 4.2 * 0.6875} preserveAspectRatio="xMidYMid slice" style={{filter: f}} />;
+        return <g key={i}>
+          <g clipPath={`url(#wf${i})`}>{im('grayscale(1) brightness(1.55) contrast(0.7)')}<circle cx={x} cy={FD.y} r={FD.r} fill={DAY.pale} fillOpacity={0.35} /></g>
+          {fr > 0 && <g clipPath={`url(#wfs${i})`}>{im('grayscale(1) brightness(1.2) contrast(1.35)')}<circle cx={x} cy={FD.y} r={FD.r} fill={DAY.cool} fillOpacity={0.5} /></g>}
+          {fr > 0 && <path d={sector(x, FD.y, FD.r, 0, fr)} fill="none" stroke={DAY.paper} strokeWidth={2} />}
+          <circle cx={x} cy={FD.y} r={FD.r} fill="none" stroke={DAY.ink2} strokeOpacity={0.55} strokeWidth={1.4} />
+          <circle cx={x} cy={FD.y} r={FD.r - 4} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={1} /></g>; })}
       <Tag x={FD.xs[0] - FD.r} y={FD.y - FD.r - 30} t="each disc: 1 TW, about China's whole power system today" size={20} c={DAY.mute} mono />
     </Svg>
     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
@@ -410,8 +443,8 @@ export const Fits: React.FC = () => {
       <g opacity={fade(s, C.better - 0.2, C.better + 0.3)}>
         <rect x={FD.xs[0] - FD.r} y={FD.y + FD.r + 40} width={22} height={22} fill={DAY.cool} />
         <Tag x={FD.xs[0] - FD.r + 34} y={FD.y + FD.r + 59} t={`AI's electricity: ${e0.toFixed(2)} → ${tw.toFixed(2)} TW (×${Math.round(tw / e0)})`} size={26} c={DAY.ink} />
-        <circle cx={FD.xs[2] - FD.r + 11} cy={FD.y + FD.r + 51} r={6} fill={DAY.cool} stroke={DAY.ink} strokeWidth={1} />
-        <Tag x={FD.xs[2] - FD.r + 34} y={FD.y + FD.r + 59} t={`${yr > 2040.6 ? 'computing: about 4,500×' : `computing ×${fmt(comp)}`} · 1 dot = all of today's AI computing`} size={26} c={DAY.ink} />
+        <rect x={FD.xs[2] - FD.r + 4} y={FD.y + FD.r + 44} width={14} height={14} fill="#E9FBFF" stroke={DAY.cool} strokeWidth={2} />
+        <Tag x={FD.xs[2] - FD.r + 34} y={FD.y + FD.r + 59} t={`${yr > 2040.6 ? 'computing: about 4,500×' : `computing ×${fmt(comp)}`} · 1 lit die = all of today's AI computing`} size={26} c={DAY.ink} />
       </g>
       <g opacity={gap}><Tag x={960} y={FD.y + FD.r + 130} t={`about ${Math.round(cEnd / (eEnd / e0) / 10) * 10} times more computing per watt`} size={40} c={DAY.ink} anchor="middle" />
         <Tag x={960} y={FD.y + FD.r + 166} t="better design, and photonics" size={22} c={DAY.mute} anchor="middle" mono /></g>
@@ -468,7 +501,7 @@ export const Gain: React.FC = () => {
   const ends = ([['ign', 'ignition'], ['10', 'Q = 10'], ['1', 'Q = 1 · breakeven'], ['0.1', 'Q = 0.1']] as [string, string][]).map(([k, t]) => { const c = CONT[k][CONT[k].length - 1]; return {k, t, y0: yp(c[1]), y: yp(c[1]) + 7}; });
   for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 26);
   const shown = LWD.records.filter((r) => r[1] <= year);
-  return <AbsoluteFill style={{background: DAY.paper}}><Svg>
+  return <AbsoluteFill style={{background: DAY.paper}}><Svg><defs><filter id="lawGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" /></filter></defs>
     <defs><clipPath id="plot"><rect x={P.l} y={P.t} width={P.r - P.l} height={P.b - P.t} /></clipPath></defs>
     <g clipPath="url(#plot)" opacity={onion}>
       {BANDS.map(([a, b, c]) => <path key={a} d={band(a, b)} fill={c} fillRule="evenodd" />)}
@@ -488,6 +521,8 @@ export const Gain: React.FC = () => {
       <Tag x={P.r + 14} y={y} t={t} size={20} c={DAY.ink} mono /></g>)}</g>
     {shown.map((r, i) => { const a = snap(u01(year, r[1], r[1] + 2)), g = u01(year, r[1], r[1] + 2.5);    // each record lands with a ring
       return <g key={i}><circle cx={xp(r[2])} cy={yp(r[3])} r={6.5 + 22 * g} fill="none" stroke={DAY.ink} strokeWidth={1.5} opacity={(1 - g) * 0.6} />
+        {/* lift (#86): each record is a small hot plasma point: a violet-white glow behind the exact dark mark */}
+        <circle cx={xp(r[2])} cy={yp(r[3])} r={13} fill="#B9A6FF" opacity={0.45 * a} filter="url(#lawGlow)" />
         <circle cx={xp(r[2])} cy={yp(r[3])} r={6.5} fill={DAY.ink} stroke={DAY.paper} strokeWidth={1.8} opacity={a} /></g>; })}
     {GLAB.map(([n, y, dx, dy, an]) => { const r = LWD.records.find((q) => q[0] === n && q[1] === y); if (!r || r[1] > year) return null;
       const x = xp(r[2]), yy = yp(r[3]), a = snap(u01(year, r[1] + 0.5, r[1] + 2.5));

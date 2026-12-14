@@ -24,7 +24,8 @@ const DEATHS = (burden as {deaths: Record<string, number>}).deaths;
 const TOTAL = Object.values(DEATHS).reduce((a, b) => a + b, 0);
 const CLEARED = '#2FA3C2', FRONT = '#B9F2FF', GOLD = '#E8B04A';
 // deaths a year -> heat class (4 steps, one ember hue, more = brighter; Nigeria and DR Congo are the only two in the top step)
-const STEPS: [number, string, string][] = [[1, '#6a3a22', '1'], [1000, '#a1461f', '1,000'], [10000, '#d65a25', '10,000'], [50000, '#ff9a3c', '50,000+']];
+// Geoff 14 Dec (#47): "red for death and blood": dried blood to fresh arterial red, darkest = fewest deaths, brightest = most
+const STEPS: [number, string, string][] = [[1, '#4E1418', '1'], [1000, '#801B20', '1,000'], [10000, '#B5222A', '10,000'], [50000, '#F03C3C', '50,000+']];
 // QA 12 Dec: map labels sit on the Outbreak label chip (Outbreak.tsx) so land and site squares never run through the text
 const CHIP: React.CSSProperties = {background: 'rgba(10,18,28,0.85)', padding: '4px 8px', borderRadius: 6};
 const heat = (d: number) => { let c = STEPS[0][1]; for (const [v, col] of STEPS) if (d >= v) c = col; return c; };
@@ -125,6 +126,12 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
     ctx.setTransform(k, 0, 0, k, 960 * (1 - k), 560 * (1 - k)); const px = 1 / k;
     ctx.fillStyle = '#16283A'; ctx.fill(G.sphere); ctx.strokeStyle = 'rgba(200,215,230,0.5)'; ctx.lineWidth = 1.2 * px; ctx.stroke(G.sphere);
     ctx.fillStyle = '#C5CCD3'; ctx.fill(G.borders);                                                 // land: light grey, nations outlined
+    // sparkle (#47): malaria as fever heat. Under the measured fills, each country's own heat class glows out into the land and sea
+    // around it (blurred, screened), strongest where deaths are highest; the fills on top keep their exact legend colours
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = `blur(${(16 * px).toFixed(1)}px)`;
+    G.burdened.forEach((c) => { const o = smooth(u01(fillIn * G.burdened.length - c.i, 0, 3)); if (o <= 0) return;
+      ctx.globalAlpha = o * (c.d >= 50000 ? 0.95 : c.d >= 10000 ? 0.75 : c.d >= 1000 ? 0.5 : 0.25); ctx.fillStyle = heat(c.d); ctx.fill(c.p); });
+    ctx.restore(); ctx.globalAlpha = 1;
     G.burdened.forEach((c) => { const o = smooth(u01(fillIn * G.burdened.length - c.i, 0, 3)); if (o <= 0) return; ctx.globalAlpha = o; ctx.fillStyle = heat(c.d); ctx.fill(c.p); });
     ctx.globalAlpha = 1; ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 0.7 * px; ctx.stroke(G.borders);
     // the simulated field, drawn at grid resolution and smoothed up, clipped to the countries with malaria
@@ -138,8 +145,19 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
           d[q * 4] = c0[0] + (fr[0] - c0[0]) * f; d[q * 4 + 1] = c0[1] + (fr[1] - c0[1]) * f; d[q * 4 + 2] = c0[2] + (fr[2] - c0[2]) * f; d[q * 4 + 3] = 255 * (0.35 + 0.6 * a); }
         else if (e > -band) { d[q * 4] = fr[0]; d[q * 4 + 1] = fr[1]; d[q * 4 + 2] = fr[2]; d[q * 4 + 3] = 120 * (1 + e / band); }   // barrier of releases ahead
       }
+      // fix (#50, Geoff: "the glitchy border"): grid cells on a border between two malaria countries belong to neither (their raster
+      // pixels are antialiased), so they stayed empty and the heat fill under them showed as a jagged brown line through cleared land.
+      // Two passes fill each empty cell from its strongest neighbour; the country-union clip still bounds the field.
+      for (let pass = 0; pass < 2; pass++) { const src = new Uint8ClampedArray(d);
+        for (let yy = 0; yy < GH; yy++) for (let xx = 0; xx < GW; xx++) { const q = yy * GW + xx; if (src[q * 4 + 3] > 0) continue; let best = -1, ba = 0;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const x2 = xx + dx, y2 = yy + dy; if (x2 < 0 || y2 < 0 || x2 >= GW || y2 >= GH) continue;
+            const n = y2 * GW + x2; if (src[n * 4 + 3] > ba) { ba = src[n * 4 + 3]; best = n; } }
+          if (best >= 0) { d[q * 4] = src[best * 4]; d[q * 4 + 1] = src[best * 4 + 1]; d[q * 4 + 2] = src[best * 4 + 2]; d[q * 4 + 3] = ba; } } }
       ic.putImageData(id, 0, 0);
       ctx.save(); ctx.clip(G.union); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, G.X0, G.Y0, GW * G.cw, GH * G.ch); ctx.restore();
+      // sparkle (#48/#50): the cleared land glows (cool as the mosquitoes are pushed back, a gold dawn once the children's gain shows)
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = `blur(${(12 * px).toFixed(1)}px)`; ctx.globalAlpha = 0.45;
       ctx.drawImage(img, G.X0, G.Y0, GW * G.cw, GH * G.ch); ctx.restore();
       // released males: specks in the barrier just ahead of the fronts
       G.specks.forEach((q, i) => { const e = U - G.U[q]; if (e > 0 || e < -0.03) return; if (hash(i, Math.floor(t * 6)) < 0.35) return;

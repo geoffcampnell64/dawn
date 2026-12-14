@@ -332,6 +332,7 @@ export const Supergrid: React.FC = () => {
   const dstrG = (pts: [number, number][]) => gp({type: 'LineString', coordinates: pts} as never) ?? '';
   const simU = smooth((s - C.join + 0.1) / 1.8);
   return <AbsoluteFill style={{background: DAY.sea}}><Svg>
+    <defs><filter id="sgGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter></defs>
     <path d={landP} fill={DAY.land} stroke={DAY.border} strokeWidth={0.8} />
     <path d={bord} fill="none" stroke={DAY.border} strokeWidth={0.7} opacity={0.8} />
     {REAL.map(([n, a, b], i) => {
@@ -339,13 +340,18 @@ export const Supergrid: React.FC = () => {
       const pts = line(a, b, u), ph = (s * 0.5 + i * 0.37) % 1, [px, py] = proj(geoInterpolate(a, b)(ph))!;
       const [mx, my] = proj(geoInterpolate(a, b)(0.5))!;
       return <g key={i}>
+        {/* sparkle (#82): an HVDC line is a cable carrying a lot of power: a soft warm current glow under the dark cable, and a lit
+            sheen along its top edge (the in-service links); the simulated routes get the same glow in their cool */}
+        <path d={dstrG(pts)} fill="none" stroke="#F2B35A" strokeWidth={11} strokeOpacity={0.35} strokeLinecap="round" filter="url(#sgGlow)" />
         <path d={dstrG(pts)} fill="none" stroke={DAY.ink} strokeWidth={3.2} strokeLinecap="round" />
+        <path d={dstrG(pts)} fill="none" stroke="#FFFFFF" strokeOpacity={0.4} strokeWidth={0.9} strokeLinecap="round" transform="translate(-0.6 -0.9)" />
         {u > 0.98 && <circle cx={px} cy={py} r={4.5} fill={DAY.paper} stroke={DAY.ink} strokeWidth={1.5} />}
         {n && u > 0.9 && <Tag x={mx + 12} y={my - 10} t={n} size={18} c={DAY.ink} mono />}
       </g>;
     })}
     {simU > 0 && SIMS.map(([a, b], i) => { const ph = (s * 0.5 + i * 0.29) % 1, [px, py] = proj(geoInterpolate(a, b)(ph))!;
-      return <g key={i}><path d={dstrG(line(a, b, simU))} fill="none" stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" strokeLinecap="round" />
+      return <g key={i}><path d={dstrG(line(a, b, simU))} fill="none" stroke={DAY.cool} strokeWidth={12} strokeOpacity={0.3} strokeLinecap="round" filter="url(#sgGlow)" />
+        <path d={dstrG(line(a, b, simU))} fill="none" stroke={DAY.cool} strokeWidth={3} strokeDasharray="12 7" strokeLinecap="round" />
         {simU > 0.98 && <circle cx={px} cy={py} r={4.5} fill={DAY.cool} />}</g>; })}
     <g opacity={fade(s, C.start + 0.3, C.start + 0.8)}><rect x={W - 600} y={250} width={500} height={92} fill={DAY.paper} opacity={0.9} />
       <line x1={W - 580} x2={W - 530} y1={284} y2={284} stroke={DAY.ink} strokeWidth={3.2} /><Tag x={W - 515} y={291} t="DC links in service today" size={22} c={DAY.ink} mono />

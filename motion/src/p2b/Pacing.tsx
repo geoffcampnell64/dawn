@@ -36,13 +36,21 @@ export const Pacing: React.FC = () => {
         if (appear <= 0) continue;
         const got = Math.max(0, Math.min(DAYS, days - m * DAYS));
         // the page: outline; header band lights once the month has begun
+        // sparkle (#27): each month is a page of a wall calendar, dim paper in a dark room, lit from above; the days are crossed off
+        // with an ember pen stroke over a faint wash, as a wait is counted on a calendar
+        { const pg = ctx.createLinearGradient(0, r.y, 0, r.y + PH); pg.addColorStop(0, '#2E2822'); pg.addColorStop(1, '#191512');
+          ctx.globalAlpha = appear * (got > 0 ? 1 : 0.55 * quiet); ctx.fillStyle = pg; ctx.fillRect(x, r.y, PW, PH);
+          ctx.fillStyle = '#000'; ctx.globalAlpha *= 0.5; ctx.fillRect(x + 2, r.y + PH, PW, 4); }
         ctx.globalAlpha = appear * (got > 0 ? 1 : 0.4 * quiet); ctx.strokeStyle = got > 0 ? WHITE : MIST; ctx.lineWidth = 1.2; ctx.strokeRect(x, r.y, PW, PH);
         if (got > 0) { ctx.fillStyle = 'rgba(245,230,222,0.10)'; ctx.fillRect(x, r.y, PW, 34); }
         // the days: 30 cells in six columns of five, filled column by column, so the filled part of a page reads left to
         // right on the same linear scale as the pages (the marker sits on the fill front); the newest is a brighter flash
         for (let d = 0; d < DAYS; d++) {
           const cx = x + 5 + Math.floor(d / 5) * 21, cy = r.y + 42 + (d % 5) * 21;
-          if (d < got) { ctx.globalAlpha = 1; ctx.fillStyle = d === got - 1 && got < DAYS && fill[i] < 1 ? WHITE : EMB.hot; ctx.fillRect(cx, cy, 17, 17); }
+          if (d < got) { const now = d === got - 1 && got < DAYS && fill[i] < 1, j = ((m * 31 + d) * 7) % 5 - 2;
+            ctx.globalAlpha = 0.32; ctx.fillStyle = now ? WHITE : EMB.hot; ctx.fillRect(cx, cy, 17, 17);
+            ctx.globalAlpha = 1; ctx.strokeStyle = now ? WHITE : EMB.hot; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(cx + 2, cy + 15 + j * 0.4); ctx.lineTo(cx + 15, cy + 2 - j * 0.4); ctx.stroke(); }
           else { ctx.globalAlpha = appear * 0.28 * (got > 0 ? 1 : quiet); ctx.strokeStyle = MIST; ctx.lineWidth = 1; ctx.strokeRect(cx + 0.5, cy + 0.5, 16, 16); }
         }
       }

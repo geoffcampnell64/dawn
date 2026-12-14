@@ -3,9 +3,9 @@
 // Colours: ember = people, inks = machines (alive: units drift and twitch on every frame), steel = money and tonnes,
 // heat = the planet (CO2).
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {AbsoluteFill, Img, getInputProps, staticFile} from 'remotion';
 import {INKS} from '../abstract/Neural';
-import {Caption, COOL, EMB, H, Head, LINE, MIST, STEEL, STEEL_D, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, COOL, EMB, F_MACHINE, H, Head, LINE, MIST, STEEL, STEEL_D, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const grid = 'rgba(255,255,255,0.07)';
 const Src: React.FC<{t: string}> = ({t}) => <Caption t={t} c={MIST} />;
@@ -13,11 +13,20 @@ const Src: React.FC<{t: string}> = ({t}) => <Caption t={t} c={MIST} />;
 // (11 Dec (2): P5-014 Steel and P5-017 Industry are replaced by the plant map, ./Plants.tsx; viz audit O1)
 
 // #92: one bar of seawater in a glass tank (side-on). Clip = the bar as it grows; the caustic layer drifts at a few px/s with Part time.
-const Water: React.FC<{x: number; y: number; w: number; h: number; k: number; s: number; clear: boolean; fadeOut: boolean}> = ({x, y, w, h, k, s, clear, fadeOut}) => {
+const Water: React.FC<{x: number; y: number; w: number; h: number; k: number; s: number; clear: boolean; fadeOut: boolean; coins?: number; coinW?: number}> = ({x, y, w, h, k, s, clear, fadeOut, coins = 0, coinW = 0}) => {
   if (w <= 0.5) return null;
   const id = `seaClip${k}`, dx = -((s * 7 + k * 137) % 400), dy = -((s * 2.2 + k * 41) % 120), dx2 = -((s * 4 + k * 71 + 180) % 400), dy2 = -((60 - s * 3 + k * 29 + 1200) % 120);
   const body = <>
     <rect x={x} y={y} width={w} height={h} fill={clear ? 'url(#seaClear)' : 'url(#seaDeep)'} />
+    {/* V1: coins resting on the tank floor, one per 5 ¢ of the axis, seen through the water (a veil over them, refracted a little) */}
+    {coins > 0 && <g clipPath={`url(#${id})`}><g filter="url(#coinRefract)">{Array.from({length: coins}, (_, i) => { const cx = x + coinW * (i + 0.5), cy = y + h - 17 - (i % 2) * 2, tilt = ((i * 37) % 9 - 4) * 0.9, rx = coinW * 0.4, ry = 10;
+        return <g key={i} transform={`rotate(${tilt} ${cx} ${cy})`}>
+          <ellipse cx={cx} cy={cy + 3.5} rx={rx} ry={ry} fill="#4A3A20" />
+          <rect x={cx - rx} y={cy} width={2 * rx} height={3.5} fill="#5E4A26" />
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="url(#coinFace)" stroke="#7A6232" strokeWidth={0.9} />
+          <ellipse cx={cx} cy={cy} rx={rx * 0.72} ry={ry * 0.72} fill="none" stroke="#F6E3AA" strokeOpacity={0.55} strokeWidth={1} />
+          <ellipse cx={cx - rx * 0.2} cy={cy - ry * 0.25} rx={rx * 0.28} ry={ry * 0.22} fill="#FFF3CF" opacity={0.35} /></g>; })}</g>
+      <rect x={x} y={y} width={w} height={h} fill={clear ? 'url(#seaClear)' : 'url(#seaDeep)'} opacity={0.34} /></g>}
     {/* the caustic network: two thin-filament layers drifting slowly in different directions (light through a moving surface) */}
     <g clipPath={`url(#${id})`} style={{mixBlendMode: 'screen'}} opacity={clear ? 0.3 : 0.2}>
       <g transform={`translate(${dx} ${dy})`}><rect x={x - 10} y={y - 10} width={w + 430} height={h + 140} filter="url(#caustic)" /></g>
@@ -35,8 +44,11 @@ const Water: React.FC<{x: number; y: number; w: number; h: number; k: number; s:
 };
 
 // ======================= P5-020 · desalination cost, US$ per cubic metre (bars land on their words) =======================
-export const Desal: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at);
+// #92 variants (Geoff 14 Dec: the axis is money per cubic metre). Flag: inputProps.desalVariant = 'v1' (coins on the tank floor),
+// 'v2' (a graduated glass vessel, the ¢ scale etched along its top edge in place of the axis), 'v3' (a small brass gauge at each
+// waterline reading the price). Default: V3 (Geoff's pick, 14 Dec).
+export const Desal: React.FC<{at: number; variant?: 'v1' | 'v2' | 'v3'}> = ({at, variant}) => {
+  const s = useT(at), V = variant ?? (getInputProps() as {desalVariant?: 'v1' | 'v2' | 'v3'}).desalVariant ?? 'v3';   // Geoff 14 Dec: V3 (the water-meter readout) is the look
   const t40 = cue('L113', 'forty'), t1 = cue('L113', 'dollar'), t20 = cue('L113', 'twenty', 1), tAff = cue('L113', 'afford');
   const P = {l: 520, r: 1640, y0: 330, gap: 175, h: 96}, X1 = 1.25, xp = (v: number) => P.l + (v / X1) * (P.r - P.l);
   const rows: {t: number; v: number; lab: string; sub: string; sim?: boolean; more?: boolean}[] = [
@@ -54,6 +66,11 @@ export const Desal: React.FC<{at: number}> = ({at}) => {
         <linearGradient id="seaDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3D6878" /><stop offset="0.55" stopColor="#24434F" /><stop offset="1" stopColor="#152A33" /></linearGradient>
         <linearGradient id="seaClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8DB4BF" /><stop offset="0.55" stopColor="#6693A0" /><stop offset="1" stopColor="#4A7684" /></linearGradient>
         <linearGradient id="seaFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.35} /></linearGradient>
+        <linearGradient id="coinFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F1D88C" /><stop offset="0.45" stopColor="#C49A48" /><stop offset="1" stopColor="#7A5A26" /></linearGradient>
+        <filter id="coinRefract" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.08" numOctaves={1} seed={3} result="t" /><feDisplacementMap in="SourceGraphic" in2="t" scale={3} /></filter>
+        <linearGradient id="glassBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" stopOpacity={0.16} /><stop offset="0.12" stopColor="#FFFFFF" stopOpacity={0.03} /><stop offset="0.85" stopColor="#FFFFFF" stopOpacity={0.02} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={0.12} /></linearGradient>
+        <radialGradient id="brass" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#F6E2A6" /><stop offset="0.5" stopColor="#C29A4A" /><stop offset="1" stopColor="#6E5224" /></radialGradient>
+        <radialGradient id="gaugeGlass" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stopColor="#1C2A30" /><stop offset="1" stopColor="#0A1014" /></radialGradient>
         <linearGradient id="moreFade" x1="0" x2="1"><stop offset="0.8" stopColor="#FFF" /><stop offset="1" stopColor="#FFF" stopOpacity={0} /></linearGradient>
         {[['caustic', 7, '0.011 0.026'], ['caustic2', 23, '0.018 0.04']].map(([id, seed, bf]) =>
           <filter key={id as string} id={id as string} x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
@@ -62,13 +79,32 @@ export const Desal: React.FC<{at: number}> = ({at}) => {
             <feGaussianBlur stdDeviation="0.6" />
           </filter>)}
       </defs>
-      <line x1={P.l} x2={P.l} y1={P.y0 - 40} y2={P.y0 + 3 * P.gap - 40} stroke={LINE} strokeWidth={1.5} />
+      {V !== 'v2' && <><line x1={P.l} x2={P.l} y1={P.y0 - 40} y2={P.y0 + 3 * P.gap - 40} stroke={LINE} strokeWidth={1.5} />
       {[0, 0.25, 0.5, 0.75, 1].map((v) => <g key={v} opacity={fade(s, at + 0.2, at + 0.7)}><line x1={xp(v)} x2={xp(v)} y1={P.y0 - 40} y2={P.y0 + 3 * P.gap - 40} stroke={grid} />
-        <T x={xp(v)} y={P.y0 + 3 * P.gap - 6} t={v === 0 ? '$0' : v === 1 ? '$1.00' : `${Math.round(v * 100)} ¢`} size={20} c={MIST} anchor="middle" mono /></g>)}
+        <T x={xp(v)} y={P.y0 + 3 * P.gap - 6} t={v === 0 ? '$0' : v === 1 ? '$1.00' : `${Math.round(v * 100)} ¢`} size={20} c={MIST} anchor="middle" mono /></g>)}</>}
+      {V === 'v1' && <g opacity={fade(s, at + 0.2, at + 0.7)}><T x={xp(1.05)} y={P.y0 - 58} t="1 coin = 5 ¢ of the cost of a cubic metre" size={20} c={MIST} anchor="end" mono /></g>}
       {rows.map((r, k) => { const g = snap((s - r.t) / 0.5), y = P.y0 + k * P.gap - 20; if (s < r.t - 0.2) return null;
         return <g key={k}>
           <T x={P.l - 24} y={y + P.h / 2 + 2} t={r.lab} size={28} anchor="end" o={fade(s, r.t - 0.2, r.t + 0.2)} />
-          <Water x={P.l} y={y} w={(xp(r.v) - P.l) * g} h={P.h} k={k} s={s} clear={!!r.sim} fadeOut={!!r.more} />
+          {V === 'v2' && <g opacity={fade(s, at + 0.2, at + 0.7)}>{/* the glass vessel, full scale length, rounded at both ends */}
+            <rect x={P.l - 6} y={y - 6} width={xp(1.2) - P.l + 12} height={P.h + 12} rx={14} fill="url(#glassBody)" stroke="#DDEBEF" strokeOpacity={0.32} strokeWidth={1.4} />
+            <rect x={P.l} y={y - 2} width={xp(1.2) - P.l} height={2} fill="#FFFFFF" opacity={0.14} /></g>}
+          <Water x={P.l} y={y} w={(xp(r.v) - P.l) * g} h={P.h} k={k} s={s} clear={!!r.sim} fadeOut={!!r.more}
+            coins={V === 'v1' ? Math.round((r.v * g) / 0.05) : 0} coinW={xp(0.05) - P.l} />
+          {V === 'v2' && <g opacity={fade(s, at + 0.2, at + 0.7)}>{/* the ¢ scale etched into the glass along the top edge: fine solid marks every 5 ¢, long ones every 25 ¢ */}
+            {Array.from({length: 24}, (_, i) => (i + 1) * 0.05).map((v) => { const big = Math.abs(v * 100 % 25) < 0.01 || Math.abs(v * 100 % 25 - 25) < 0.01;
+              return <line key={v} x1={xp(v)} x2={xp(v)} y1={y - 5} y2={y + (big ? 22 : 10)} stroke="#F2FAFC" strokeOpacity={big ? 0.75 : 0.45} strokeWidth={big ? 1.4 : 1} />; })}
+            {[0.25, 0.5, 0.75, 1].map((v) => <text key={v} x={xp(v) + 5} y={y + 21} fill="#F2FAFC" fillOpacity={0.75} fontFamily={F_MACHINE} fontSize={18}>{v === 1 ? '$1' : `${Math.round(v * 100)}¢`}</text>)}</g>}
+          {V === 'v3' && g > 0.98 && (() => { const gx = xp(r.v), digits = r.more ? '1.00+' : r.v.toFixed(r.v < 0.3 ? 2 : 3), cw = 15, ww = digits.length * cw + 12, bx = gx - ww / 2, by = y - 40;
+            return <g opacity={fade(s, r.t + 0.3, r.t + 0.7)}>{/* a water meter's register at the waterline: brass bezel, glass, number wheels showing $ per m³ */}
+              <line x1={gx} x2={gx} y1={by + 32} y2={y + P.h} stroke="#D9B970" strokeOpacity={0.6} strokeWidth={1.2} />
+              <rect x={bx - 22} y={by - 3} width={ww + 60} height={36} rx={6} fill="url(#brass)" stroke="#3A2C12" strokeWidth={1} />
+              <text x={bx - 14} y={by + 21} fill="#2A1E0A" fontFamily={F_MACHINE} fontSize={15} fontWeight={600}>$</text>
+              <rect x={bx} y={by + 3} width={ww} height={24} rx={3} fill="#0B0F12" />
+              {digits.split('').map((ch, q) => <g key={q}><rect x={bx + 6 + q * cw} y={by + 5} width={cw - 2} height={20} fill={ch === '.' || ch === '+' ? '#0B0F12' : '#15191C'} />
+                <text x={bx + 6 + q * cw + (cw - 2) / 2} y={by + 21} textAnchor="middle" fill="#F2EEE4" fontFamily={F_MACHINE} fontSize={17}>{ch}</text></g>)}
+              <text x={bx + ww + 5} y={by + 20} fill="#2A1E0A" fontFamily={F_MACHINE} fontSize={13} fontWeight={600}>/m³</text>
+              <rect x={bx} y={by + 3} width={ww} height={9} fill="#FFFFFF" opacity={0.08} /></g>; })()}
           <T x={xp(r.v) + (r.more ? 10 : 18)} y={y + P.h / 2 + 12} t={r.sub} size={30} o={fade(s, r.t + 0.3, r.t + 0.7)} />
         </g>; })}
       {/* "affordable for any coastal city": cut (text audit: a claim, not data) */}
@@ -221,14 +257,33 @@ export const Animals: React.FC<{at: number}> = ({at}) => {
       const on = snap((s - (tTens + i * 0.018)) / 0.3); if (on <= 0) continue;
       const dim = 1 - 0.55 * smooth(u01(s, tSight - 0.2, tSight + 1.6) * 1.4 - (c / cols) * 0.4);
       const x = x0 + c * pitch + Math.sin(s * sp + ph) * 6, y = y0 + rr * pitch + Math.cos(s * sp * 0.8 + ph) * 6;
-      ctx.globalAlpha = on * dim; ctx.fillStyle = '#E8DCCB'; ctx.beginPath(); ctx.arc(x, y, 13, 0, 6.283); ctx.fill();
+      // Geoff 14 Dec (#94): "more representative of the bad parts of factory farming". Each billion animals is one cage in a stack of
+      // battery cages, packed edge to edge under a cold strip light: a steel frame, three bars, and the animal's pale body pressed
+      // against them, too big for its cell (cropped by the frame). Sober: no faces, no blood, no motion beyond a faint shift.
+      const cx0 = x0 + c * pitch - pitch / 2, cy0 = y0 + rr * pitch - pitch / 2;
+      ctx.globalAlpha = on * dim; ctx.save(); ctx.beginPath(); ctx.rect(cx0 + 2, cy0 + 2, pitch - 4, pitch - 4); ctx.clip();
+      const lg = ctx.createLinearGradient(0, cy0, 0, cy0 + pitch); lg.addColorStop(0, '#2A2D31'); lg.addColorStop(1, '#0D0E10'); ctx.fillStyle = lg; ctx.fillRect(cx0, cy0, pitch, pitch);
+      const bx = cx0 + pitch / 2 + Math.sin(s * sp + ph) * 2, by = cy0 + pitch * 0.58;
+      const bg = ctx.createRadialGradient(bx - 8, by - 10, 4, bx, by, 34); bg.addColorStop(0, '#EFE4D2'); bg.addColorStop(0.7, '#B8AD9C'); bg.addColorStop(1, '#6E665A');
+      const dir = (i * 7) % 3 === 0 ? -1 : 1;                                                              // facing left or right
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.ellipse(bx, by + 2, 34, 22, -0.12 * dir, 0, 6.283); ctx.fill();          // body, wider than the cell
+      ctx.fillStyle = '#8F8676'; ctx.beginPath(); ctx.ellipse(bx - dir * 30, by - 8, 11, 14, 0.5 * dir, 0, 6.283); ctx.fill(); // tail feathers, pressed against the bars
+      ctx.fillStyle = '#D8CDBB'; ctx.beginPath(); ctx.arc(bx + dir * 22, by - 18, 9, 0, 6.283); ctx.fill();             // head, pushed forward through the front
+      ctx.fillStyle = '#7A2A22'; ctx.beginPath(); ctx.ellipse(bx + dir * 21, by - 27, 5, 3, 0, 0, 6.283); ctx.fill();    // a small dull comb
+      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(bx, by + 16, 30, 6, 0, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(cx0, cy0 + pitch - 9, pitch, 9);                    // the wire floor, in shadow
+      ctx.restore();
+      ctx.globalAlpha = on * dim; ctx.strokeStyle = '#8C9096'; ctx.lineWidth = 2; ctx.strokeRect(cx0 + 1, cy0 + 1, pitch - 2, pitch - 2);
+      ctx.strokeStyle = 'rgba(190,196,204,0.7)'; ctx.lineWidth = 1.3; ctx.beginPath();
+      for (const fx of [0.3, 0.5, 0.7]) { ctx.moveTo(cx0 + pitch * fx, cy0 + 2); ctx.lineTo(cx0 + pitch * fx, cy0 + pitch - 2); } ctx.stroke();
+      ctx.fillStyle = 'rgba(214,226,236,0.22)'; ctx.fillRect(cx0 + 2, cy0 + 2, pitch - 4, 2);                  // cold strip light on the top rail
     }
   }, [s]);
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Svg>
       <g opacity={fade(s, tTens + 1.0, tTens + 1.5)}><T x={x0 - 13} y={y0 + 5 * pitch + 30} t="≈ 80 billion land animals slaughtered for meat a year" size={34} />
-        <T x={x0 - 13} y={y0 + 5 * pitch + 66} t="1 dot = 1 billion animals · most of them chickens, most raised in factory farms" size={21} c={MIST} mono /></g>
+        <T x={x0 - 13} y={y0 + 5 * pitch + 66} t="1 cage = 1 billion animals · most of them chickens, most raised in factory farms" size={21} c={MIST} mono /></g>
     </Svg>
     <Head t="Farmed land animals" sub="measured, 2022" o={fade(s, at + 0.1, at + 0.6)} />
     <Src t="FAO, FAOSTAT livestock primary, 2022 (≈ 76 billion chickens) · factory-farm share: Sentience Institute, global estimates" />
@@ -255,6 +310,19 @@ export const Wells: React.FC<{at: number}> = ({at}) => {
     <Svg>
       <line x1={80} x2={W - 80} y1={top} y2={top} stroke={LINE} strokeWidth={1} />
       <T x={W - 80} y={top - 14} t="free space" size={20} c={MIST} anchor="end" mono />
+      {/* sparkle (#95): each well holds its world. The space inside the well darkens from free space down to the body, which lies at the
+          bottom as its own lit surface: Earth's blue limb with a thin atmosphere glow, the Moon's bare grey regolith (no air) */}
+      <defs>
+        <linearGradient id="wellE" gradientUnits="userSpaceOnUse" x1={0} y1={top} x2={0} y2={top + Math.max(1, dE)}><stop offset="0" stopColor="#000" stopOpacity={0} /><stop offset="0.7" stopColor="#0E2238" stopOpacity={0.45} /><stop offset="1" stopColor="#1D4E7E" stopOpacity={0.8} /></linearGradient>
+        <linearGradient id="wellM" gradientUnits="userSpaceOnUse" x1={0} y1={top} x2={0} y2={top + Math.max(1, dM)}><stop offset="0" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#5E5B57" stopOpacity={0.8} /></linearGradient>
+        <filter id="wellAir" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7" /></filter>
+      </defs>
+      {dE > 2 && <path d={well(cE, dE, 110) + `L${cE + 520},${top} L${cE - 520},${top} Z`} fill="url(#wellE)" />}
+      {dE > 2 && <g opacity={snap((s - at - 1.0) / 0.6)}>
+        <ellipse cx={cE} cy={top + dE + 2} rx={112} ry={9} fill="#7FC3F0" opacity={0.55} filter="url(#wellAir)" />
+        <path d={`M${cE - 110},${top + dE} Q${cE},${top + dE - 14} ${cE + 110},${top + dE}`} fill="none" stroke="#9FD8FF" strokeWidth={2.5} /></g>}
+      {dM > 1 && <g opacity={fade(s, tFrac - 0.3, tFrac)}><path d={well(cM, dM, 26) + `L${cM + 520},${top} L${cM - 520},${top} Z`} fill="url(#wellM)" />
+        <path d={`M${cM - 26},${top + dM} Q${cM},${top + dM - 4} ${cM + 26},${top + dM}`} fill="none" stroke="#C9C4BC" strokeWidth={2} /></g>}
       <path d={well(cE, dE, 110)} fill="none" stroke={WHITE} strokeWidth={2} />
       <path d={well(cM, dM, 26)} fill="none" stroke={WHITE} strokeWidth={2} opacity={fade(s, tFrac - 0.3, tFrac)} />
       <g opacity={fade(s, at + 1.0, at + 1.5)}><T x={cE} y={top + dE + 60} t="Earth · 62.6 MJ per kg" size={32} anchor="middle" /></g>

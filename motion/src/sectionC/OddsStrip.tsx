@@ -8,7 +8,7 @@
 // closes onto 10-25 % as "one in ten ... one in four" is said. The strip now holds through "Those odds are not fixed yet": the
 // band's edges loosen (dashed) and it breathes; the coin follows on "They move ...".
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, staticFile} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {Caption, IVORY, cue, hash, lin, smooth, snap, useCanvas, useT} from '../sectionB/kit';
@@ -35,10 +35,11 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
   const breathe = loose * 1.2 * Math.sin((T - cFixed) * 2.4);
   const bLo = 10 - breathe, bHi = 25 + breathe;
   const br = snap((T - cBridge) / 0.3), air = snap((T - cAir) / 0.3);
+  const coinA = smooth(lin(T, cOne - 0.6, cOne)) * (1 - 0.0 * haze), skullK = smooth(lin(T, cOne, cFour));
   const canvas = useCanvas((ctx) => {
     if (haze <= 0) return;
     // a haze of possible answers: hairline strokes across the strip, each flickering on its own; it fades as the band takes over
-    const a = haze * (1 - 0.75 * smooth(lin(T, cOne, cFour + 0.4))), ep = Math.floor(T / 0.12);
+    const a = haze * (1 - smooth(lin(T, cOne - 0.6, cOne))), ep = Math.floor(T / 0.12);
     ctx.fillStyle = IVORY;
     for (let k = 0; k < 360; k++) {
       const u = (k + 0.5) / 360, p = lo + (hi - lo) * u, x = xp(p);
@@ -58,6 +59,18 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
         <line x1={xp(bHi)} x2={xp(bHi)} y1={Y0 - 60} y2={MARKS[2].y + 40} stroke={K.white} strokeWidth={1.5} strokeDasharray="6 6" />
         <Tag x={xp(40)} y={Y0 - 120} t="not fixed yet" size={30} />
       </g>}
+      {/* Geoff 14 Dec (#19, "cook harder"): the odds as the film's own coin. Twenty coins under the strip, one per 5 points of the axis
+          (1 coin = a 1-in-20 chance). On "one in ten ... one in four" the first two turn to the skull face, and the next three, the
+          10-25 % the leaders disagree over, keep turning, never settling: odds you wouldn't accept for a bridge */}
+      {coinA > 0 && <g opacity={coinA}>{Array.from({length: 20}, (_, k) => { const cx = xp(k * 5 + 2.5), cy = Y0 + 50, r = 29;
+        const sure = k < 2, open = k >= 2 && k < 5, spin = open ? Math.cos((T - cOne) * (1.3 + 0.37 * k) + k * 1.7) : 1;
+        const skull = sure ? skullK > 0.5 : open ? skullK > 0.5 && spin < 0 : false, sx = open && skullK > 0 ? Math.max(0.08, Math.abs(spin)) : 1;
+        return <g key={k} transform={`translate(${cx} ${cy}) scale(${sx.toFixed(3)} 1)`}>
+          <clipPath id={`coin${k}`}><circle cx={0} cy={0} r={r} /></clipPath>
+          <image href={staticFile(skull ? 'coin/tails_patina.png' : 'coin/heads_patina.png')} x={-r} y={-r} width={2 * r} height={2 * r} clipPath={`url(#coin${k})`}
+            style={{filter: skull ? 'sepia(0.5) brightness(0.6) contrast(1.35)' : 'sepia(1) saturate(2.4) hue-rotate(-10deg) brightness(0.92) contrast(1.1)'}} />
+          <circle cx={0} cy={0} r={r} fill="none" stroke={skull ? '#E46C26' : '#F2D58A'} strokeOpacity={skull ? 0.9 : 0.5} strokeWidth={skull ? 2 : 1.2} /></g>; })}
+        <Tag x={xp(100)} y={Y0 + 104} t="1 coin = 5 points: a 1-in-20 chance" size={18} c={K.mist} mono anchor="end" /></g>}
       <line x1={L} x2={L + (R - L) * draw} y1={Y0} y2={Y0} stroke={K.white} strokeWidth={2} />
       {[0, 10, 25, 50, 75, 100].map((p) => draw >= p / 100 && <g key={p}><line x1={xp(p)} x2={xp(p)} y1={Y0} y2={Y0 + 12} stroke={K.mist} /><Tag x={xp(p)} y={Y0 - 18} t={`${p}%`} size={20} c={K.mist} mono anchor="middle" /></g>)}
       <Tag x={L} y={Y0 - 70} t="estimated chance of disaster" size={30} />
@@ -75,9 +88,9 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
       </g>; })}
       <g opacity={snap((T - cOpt) / 0.3)}><text x={1330} y={Y0 + 199} fontSize={22} fill={K.mist} fontFamily={F_MACHINE}>among the most optimistic</text></g>
       {band > 0.98 && <g><Tag x={xp(10)} y={Y0 - 120} t="1 in 10" size={30} anchor="middle" /><Tag x={xp(25)} y={Y0 - 120} t="1 in 4" size={30} anchor="middle" /></g>}
-      {br > 0 && <g opacity={br}><circle cx={xp(0)} cy={Y0 + 380} r={8} fill={K.white} /><Tag x={xp(0) + 24} y={Y0 + 388} t="a bridge, as designed: about 1 in 14,000 over 50 years" size={24} /></g>}
-      {air > 0 && <g opacity={air}><circle cx={xp(0)} cy={Y0 + 440} r={8} fill={K.white} /><Tag x={xp(0) + 24} y={Y0 + 448} t="an airliner flight: about 1 in 17 million" size={24} /></g>}
-      {br > 0 && <g opacity={br}><line x1={xp(0)} x2={xp(0)} y1={Y0} y2={Y0 + 440} stroke={K.white} strokeWidth={1} strokeDasharray="3 5" opacity={0.6} /></g>}
+      {br > 0 && <g opacity={br}><circle cx={xp(0)} cy={Y0 + 330} r={8} fill={K.white} /><Tag x={xp(0) + 24} y={Y0 + 338} t="a bridge, as designed: about 1 in 14,000 over 50 years" size={24} /></g>}
+      {air > 0 && <g opacity={air}><circle cx={xp(0)} cy={Y0 + 380} r={8} fill={K.white} /><Tag x={xp(0) + 24} y={Y0 + 388} t="an airliner flight: about 1 in 17 million" size={24} /></g>}
+      {br > 0 && <g opacity={br}><line x1={xp(0)} x2={xp(0)} y1={Y0} y2={Y0 + 380} stroke={K.white} strokeWidth={1} strokeDasharray="3 5" opacity={0.6} /></g>}
     </Svg>
     <Title t="The odds" sub="lab leaders who have given a number · linear axis" />
     <Caption top t={'Amodei: Logan Bartlett Show, Oct 2023 (as reported); Axios AI+ Summit, Sep 2025 · Musk: Abundance Summit, Mar 2024 · Hassabis and Altman have given no figure\nbridge: Eurocode EN 1990 target reliability β = 3.8 over 50 years ≈ 7×10⁻⁵ · airliner: IATA Safety Report 2024, fatality risk 0.06 per million flights'} />

@@ -155,6 +155,12 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
           for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n; i ? ctx.lineTo(xp(x), yp(hum(x))) : ctx.moveTo(xp(x), yp(hum(x))); }
           for (let i = n; i >= 0; i--) { const x = x0 + ((x1 - x0) * i) / n; ctx.lineTo(xp(x), yp(mac(x))); }
           ctx.closePath(); ctx.globalAlpha = al * a; ctx.fillStyle = col; ctx.fill(); };
+        // sparkle (#17): each line stands on its own heat field, a soft glow from the line down to the axis in its colour (warm people,
+        // cool machines), so the crossing reads as one heat rising through the other (the #16 family)
+        for (const [f, c, k] of [[hum, warm, 0.26], [mac, cool, 0.3]] as [(x: number) => number, string, number][]) {
+          const y0 = yp(0), g = ctx.createLinearGradient(0, yp(10), 0, y0); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.save(); ctx.beginPath(); for (let i = 0; i <= 80; i++) { const x = 2027 + ((end - 2027) * i) / 80; i ? ctx.lineTo(xp(x), yp(f(x))) : ctx.moveTo(xp(x), yp(f(x))); }
+          ctx.lineTo(xp(end), y0); ctx.lineTo(xp(2027), y0); ctx.closePath(); ctx.globalAlpha = k * a; ctx.fillStyle = g; ctx.filter = 'blur(3px)'; ctx.fill(); ctx.restore(); }
         seg(2027, Math.min(cross, end), warm, 0.3); seg(cross, end, cool, coolA);
         ctx.save(); ctx.filter = 'blur(7px)'; ctx.lineWidth = 9; ctx.globalAlpha = 0.45 * a;
         for (const [f, c] of [[hum, warm], [mac, cool]] as [(x: number) => number, string][]) { ctx.strokeStyle = c; ctx.beginPath();

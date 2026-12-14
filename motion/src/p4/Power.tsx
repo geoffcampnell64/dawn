@@ -114,11 +114,17 @@ export const Power: React.FC = () => {
     const [p0, p1] = seg(0, total), [n0, n1] = seg(0, lerp(1, NOW_TW, nowF) * (nowF > 0 ? 1 : 0)), [a0, a1] = seg(END[1] - END[2] * aiF, END[1]);
     const x = ux(i), y = uy(i), pop = snap(u01(total, i, i + 0.6));
     if (p1 <= p0) continue;
+    // sparkle (#72): electricity is light at night. Each terawatt disc is a disc of the Earth's city lights (NASA, a different crop
+    // per disc) under the old tints: pale for the simulated total, slate for today's grid, cool for AI; the sectors stay exact
     units.push(<g key={i} opacity={i === 0 ? 1 : pop}>
+      <defs><clipPath id={`twc${i}`}><path d={sector(x, y, UR, p0, p1)} /></clipPath></defs>
       {p1 - p0 < 1 && <circle cx={x} cy={y} r={UR} fill="none" stroke={DAY.ink2} strokeOpacity={0.3} strokeWidth={1} />}
-      <path d={sector(x, y, UR, p0, p1)} fill={DAY.pale} stroke={DAY.ink2} strokeWidth={1.4} />
-      {n1 > n0 && <path d={sector(x, y, UR, n0, n1)} fill={DAY.slate} />}
-      {aiF > 0 && a1 > a0 && <path d={sector(x, y, UR, a0, a1)} fill={DAY.cool} />}
+      <g clipPath={`url(#twc${i})`}><rect x={x - UR} y={y - UR} width={2 * UR} height={2 * UR} fill="#0A0E14" />
+        <image href={staticFile('earth/earth-night.jpg')} x={x - UR - (300 + ((i * 397) % 2600)) * (2 * UR / 260)} y={y - UR - (520 + ((i * 211) % 700)) * (2 * UR / 260)}
+          width={4096 * (2 * UR / 260)} height={2048 * (2 * UR / 260)} preserveAspectRatio="none" style={{filter: 'brightness(2.2) contrast(1.3)'}} /></g>
+      <path d={sector(x, y, UR, p0, p1)} fill={DAY.pale} fillOpacity={0.74} stroke={DAY.ink2} strokeWidth={1.4} />
+      {n1 > n0 && <path d={sector(x, y, UR, n0, n1)} fill={DAY.slate} fillOpacity={0.5} />}
+      {aiF > 0 && a1 > a0 && <path d={sector(x, y, UR, a0, a1)} fill={DAY.cool} fillOpacity={0.72} />}
     </g>);
   }
   const title: [string, string] = s < C.china - 0.1 ? ["The world's data centres", 'today'] : s < C.by - 0.1 ? ['A terawatt', "China's power system: every dot a real power plant"]

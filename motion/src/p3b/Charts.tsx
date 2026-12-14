@@ -68,6 +68,9 @@ export const Averted: React.FC<{at: number}> = ({at}) => {
     <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 10} y2={P.b} stroke={K.white} strokeWidth={1} opacity={0.45} />
     <Tag x={xp(TODAY) - 12} y={P.t - 22} t="Dec 2026 · today" size={20} c={K.white} anchor="end" mono />
     {fill > TODAY && <path d={line(fill) + `L${xp(fill)},${yp(0)}Z`} fill="url(#ag)" />}
+    {/* lift (#63): the lives averted glow at their edge, like a warm horizon (blurred ember along the curve) */}
+    <defs><filter id="agGlow" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="9" /></filter></defs>
+    {fill > TODAY && <path d={line(fill)} fill="none" stroke="#FF8A4C" strokeWidth={16} opacity={0.4} filter="url(#agGlow)" />}
     <path d={line(end)} fill="none" stroke={EMBER} strokeWidth={3.5} strokeDasharray="14 9" />
     <g opacity={lab}><circle cx={xp(X1)} cy={yp(PTS[PTS.length - 1][1])} r={7} fill={EMBER} />
       <Tag x={xp(X1) - 14} y={yp(5.49) - 40} t="5.5 million a year" size={36} anchor="end" />
@@ -124,6 +127,12 @@ export const LifeExp: React.FC<{at: number}> = ({at}) => {
     {ticksX.map((y) => <Tag key={y} x={xp(y)} y={P.b + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
     <line x1={xp(TODAY)} x2={xp(TODAY)} y1={P.t - 10} y2={P.b} stroke={K.white} strokeWidth={1} opacity={0.45} />
     <Tag x={xp(TODAY) - 12} y={P.t - 22} t="Dec 2026 · today" size={20} anchor="end" mono />
+    {/* sparkle (#64): the years a life holds, filled warm under the measured line (ember fading toward the axis), the edge glowing:
+        the line's height reads as how far into a life people get */}
+    <defs><linearGradient id="leYears" gradientUnits="userSpaceOnUse" x1={0} y1={P.t} x2={0} y2={P.b}><stop offset="0" stopColor={EMBER} stopOpacity={0.5} /><stop offset="1" stopColor={EMBER} stopOpacity={0.03} /></linearGradient>
+      <filter id="leGlow" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="7" /></filter></defs>
+    {md && <g clipPath="url(#lec)"><path d={md + `L${xp(Math.min(mEnd, 2023)).toFixed(1)},${P.b} L${xp(Math.max(X0, 1950)).toFixed(1)},${P.b} Z`} fill="url(#leYears)" />
+      <path d={md} fill="none" stroke="#FF9A5A" strokeWidth={12} opacity={0.35} filter="url(#leGlow)" /></g>}
     <g clipPath="url(#lec)"><path d={md} fill="none" stroke={EMBER} strokeWidth={3.5} /></g>
     {mEnd > 2022 && <Tag x={xp(2023) - 14} y={yp(73.17) - 26} t="73.2 · 2023, measured" size={24} anchor="end" />}
     {/* on course: from the measured knot */}
@@ -145,7 +154,11 @@ export const Mice: React.FC<{at: number}> = ({at}) => {
   const life = interpolate(s, [233.2, 234.5], [0, 124], clamp), tr = fade(s, 234.4, 234.8), u = interpolate(s, [234.9, 235.9], [0, 1], clamp), t2 = interpolate(s, [237.5, 239.0], [0, 1], {...clamp, easing: (q) => 1 - Math.pow(1 - q, 3)});
   const Line: React.FC<{y: number; rem: number; c: string; g: number; lab: string; sub: string}> = ({y, rem, c, g, lab, sub}) => <g>
     <line x1={xp(Math.max(A0, 0))} x2={xp(Math.max(A0, Math.min(124, life)))} y1={y} y2={y} stroke="#5d6470" strokeWidth={10} strokeLinecap="round" />
-    {g > 0 && <line x1={xp(124)} x2={xp(124 + rem * g)} y1={y} y2={y} stroke={c} strokeWidth={10} strokeLinecap="round" />}
+    {/* sparkle (#66): the rest of a life as a lit thread, glowing brighter toward its end */}
+    {g > 0 && <><defs><linearGradient id={`th${y}`} gradientUnits="userSpaceOnUse" x1={xp(124)} y1={0} x2={xp(124 + rem)} y2={0}><stop offset="0" stopColor={c} stopOpacity={0.55} /><stop offset="1" stopColor={c} /></linearGradient>
+      <filter id={`thg${y}`} x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="6" /></filter></defs>
+      <line x1={xp(124)} x2={xp(124 + rem * g)} y1={y} y2={y} stroke={c} strokeWidth={22} strokeLinecap="round" opacity={0.35} filter={`url(#thg${y})`} />
+      <line x1={xp(124)} x2={xp(124 + rem * g)} y1={y} y2={y} stroke={`url(#th${y})`} strokeWidth={10} strokeLinecap="round" /></>}
     {g > 0.98 && <><circle cx={xp(124 + rem)} cy={y} r={9} fill={c} /><Tag x={xp(124 + rem) + 22} y={y + 9} t={lab} size={30} c={c === '#9FE8FF' ? K.white : K.mist} /><Tag x={xp(124 + rem) + 22} y={y + 36} t={sub} size={18} c={K.mist} mono /></>}
   </g>;
   return <AbsoluteFill style={{background: '#000'}}><Svg>
@@ -193,6 +206,9 @@ export const Ageing: React.FC<{at: number; end?: number}> = ({at, end = 1e9}) =>
     <Tag x={xp(100)} y={y2 + 126} t="age · linear" size={18} c={K.mist} anchor="end" mono />
     {/* today's average life */}
     <line x1={xp(0)} x2={xp(Math.max(0.01, base))} y1={y1} y2={y1} stroke={EMBER} strokeWidth={14} strokeLinecap="round" />
+    {/* sparkle (#68): a life as a measuring rod: the ember bar gets a lit top edge and a shaded underside, like an enamelled ruler */}
+    <line x1={xp(0) + 4} x2={xp(Math.max(0.01, base)) - 4} y1={y1 - 4} y2={y1 - 4} stroke="#FFD2A8" strokeWidth={2} strokeOpacity={0.55} />
+    <line x1={xp(0) + 4} x2={xp(Math.max(0.01, base)) - 4} y1={y1 + 5} y2={y1 + 5} stroke="#000" strokeWidth={3} strokeOpacity={0.3} />
     <rect x={xp(73.2)} y={y1 - 7} width={xp(75.7) - xp(73.2)} height={14} fill="#AE2E1F" opacity={fade(s, 249.6, 250.0)} />
     <Tag x={xp(0)} y={y1 - 34} t="average life today · 73 years (world, 2023)" size={22} c={K.mist} mono />
     <Tag x={xp(75.9) + 14} y={y1 + 10} t="+2 to 3: curing cancer" size={28} c={K.mist} mono />
@@ -200,6 +216,8 @@ export const Ageing: React.FC<{at: number; end?: number}> = ({at, end = 1e9}) =>
     {/* slowing ageing by a quarter: the same milestones arrive later */}
     <g opacity={fade(s, 249.9, 250.3)}>
       <line x1={xp(0)} x2={xp(stretch(73.2))} y1={y2} y2={y2} stroke={EMBER} strokeWidth={14} strokeLinecap="round" />
+      <line x1={xp(0) + 4} x2={xp(stretch(73.2)) - 4} y1={y2 - 4} y2={y2 - 4} stroke="#FFD2A8" strokeWidth={2} strokeOpacity={0.55} />
+      <line x1={xp(0) + 4} x2={xp(stretch(73.2)) - 4} y1={y2 + 5} y2={y2 + 5} stroke="#000" strokeWidth={3} strokeOpacity={0.3} />
       {st > 0 && <line x1={xp(73.2)} x2={xp(stretch(73.2))} y1={y2} y2={y2} stroke={healthy > 0 ? '#9FE8FF' : '#de531e'} strokeOpacity={0.4 + 0.6 * healthy} strokeWidth={14} strokeLinecap="round" />}
       {MS.map(([a, t]) => <g key={t}><line x1={xp(stretch(a))} x2={xp(stretch(a))} y1={y2 - 14} y2={y2 + 14} stroke={K.white} strokeWidth={1.5} /><Tag x={xp(stretch(a))} y={y2 + 40} t={t} size={18} anchor="middle" c={K.white} mono />
         {a >= 40 && <line x1={xp(a)} x2={xp(stretch(a))} y1={y1 + 52} y2={y2 - 26} stroke={K.mist} strokeOpacity={0.5 * st} />}</g>)}

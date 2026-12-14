@@ -106,6 +106,8 @@ export const GeneDrive: React.FC<{at: number}> = () => {
         </g>
         <path d={pathOf(NORMAL, nN)} fill="none" stroke={WILD} strokeWidth={3.5} opacity={1 - 0.5 * wait} />
         {nN > 0.2 && <text x={gx(Math.min(G1, nN)) + 12} y={gy(NORMAL[0]) + 34} textAnchor="end" fill={WILD} fontFamily={F_MACHINE} fontSize={21} opacity={(1 - wait) * fade(t, 32.9, 33.2)}>normal inheritance: stays put</text>}
+        {/* lift (#49): the drive spreads like a light through the population: a soft glow under its curve */}
+        <path d={pathOf(DRIVE, nD)} fill="none" stroke={TRAIT} strokeWidth={14} opacity={0.3 * (1 - 0.55 * wait)} style={{filter: 'blur(6px)'}} />
         <path d={pathOf(DRIVE, nD)} fill="none" stroke={TRAIT} strokeWidth={4.5} opacity={1 - 0.55 * wait} />
         {nD > 0.2 && nD < G1 && <circle cx={gx(nD)} cy={gy(at(DRIVE, nD))} r={7} fill={TRAIT} />}
         <text x={gx(G1)} y={gy(0.86)} textAnchor="end" fill={TRAIT} fontFamily={F_MACHINE} fontSize={22} opacity={fade(t, 33.9, 34.2) * (1 - 0.55 * wait)}>gene drive: the whole population</text>

@@ -37,6 +37,9 @@ const ROOMS = (() => { const r = rng(505), out: [number, number, number, number]
     if (w > h) { const k = 0.3 + r() * 0.4; split(x, y, w * k, h, d + 1); split(x + w * k, y, w * (1 - k), h, d + 1); }
     else { const k = 0.3 + r() * 0.4; split(x, y, w, h * k, d + 1); split(x, y + h * k, w, h * (1 - k), d + 1); } };
   split(X, Y, Wd, Hd, 0); return out; })();
+// #87: the review volumes on the shelf, as fractions of the 4.5-year span: [start, width, tone (grey level), height px]
+const SPINES = (() => { const r = rng(870), out: [number, number, number, number][] = []; let u = 0;
+  while (u < 1) { const w = 0.008 + r() * 0.012; out.push([u, Math.min(w, 1 - u), 92 + Math.floor(r() * 36), 96 + Math.floor(r() * 14)]); u += w; } return out; })();
 export const Afternoon: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const tAft = cue('L105', 'afternoon'), tFive = cue('L105', 'five'), tPer = cue('L105', 'permits'), tRev = cue('L105', 'reviews'), tLaw = cue('L105', 'lawsuits'), tGr = cue('L105', 'ground');
@@ -74,7 +77,19 @@ export const Afternoon: React.FC<{at: number}> = ({at}) => {
         {tk.map(([h, l]) => <g key={l} opacity={h <= max ? 1 : 0}><line x1={xp(h)} x2={xp(h)} y1={A.y} y2={A.y + 10} stroke={MIST} /><T x={xp(h)} y={A.y + 40} t={l} size={20} c={MIST} anchor="middle" mono /></g>)}
         <rect x={A.l} y={A.y - 100} width={Math.max(1.5, xp(4) - A.l)} height={70} fill={INKS[1]} />
         <T x={Math.max(xp(4), A.l + 4) + 14} y={A.y - 50} t={zoomU < 0.5 ? 'an afternoon · 4 hours' : 'the afternoon'} size={26} c={INKS[1]} />
-        {wait > 0 && <rect x={A.l} y={A.y - 230} width={xp(wait) - A.l} height={110} fill={STEEL_D} />}
+        {/* sparkle (#87): the wait is the paperwork itself, a shelf of bound review volumes seen spine-on (grey covers in the old steel,
+            each with a pale title label and a shadowed edge); the shelf runs out with the wait, so its length stays the 4.5 years */}
+        {wait > 0 && <g>
+          <defs><clipPath id="eisShelf"><rect x={A.l} y={A.y - 232} width={xp(wait) - A.l} height={114} /></clipPath></defs>
+          <rect x={A.l} y={A.y - 230} width={xp(wait) - A.l} height={110} fill="#3E4450" />
+          <g clipPath="url(#eisShelf)">{SPINES.map(([u, w, tone, hgt], i) => { const x = A.l + u * (xp(HOURS_5Y) - A.l), ww = w * (xp(HOURS_5Y) - A.l), top = A.y - 120 - hgt;
+            return <g key={i}><rect x={x} y={top} width={ww - 1.2} height={hgt} fill={`rgb(${tone + 4},${tone + 8},${tone + 16})`} />
+              <rect x={x} y={top} width={Math.min(3, ww * 0.25)} height={hgt} fill="#FFFFFF" opacity={0.18} />
+              <rect x={x + ww - 4} y={top} width={2.8} height={hgt} fill="#000" opacity={0.35} />
+              <rect x={x + ww * 0.18} y={top + hgt * 0.16} width={ww * 0.62} height={Math.min(22, hgt * 0.2)} fill="#E9E3D6" opacity={0.7} />
+              <rect x={x + ww * 0.18} y={top + hgt * 0.78} width={ww * 0.62} height={2} fill="#E9E3D6" opacity={0.35} /></g>; })}</g>
+          <rect x={A.l} y={A.y - 121} width={xp(wait) - A.l} height={3} fill="#000" opacity={0.6} />
+        </g>}
         {[[tPer, 'permits', 0.18], [tRev, 'reviews', 0.5], [tLaw, 'lawsuits', 0.8]].map(([t, l, u]) => <g key={l as string} opacity={fade(s, t as number, (t as number) + 0.3)}>
           <T x={xp(HOURS_5Y * (u as number))} y={A.y - 250} t={l as string} size={28} anchor="middle" /></g>)}
         <g opacity={fade(s, tGr, tGr + 0.4)}><line x1={xp(HOURS_5Y)} x2={xp(HOURS_5Y)} y1={A.y - 290} y2={A.y} stroke={WHITE} strokeWidth={2} />

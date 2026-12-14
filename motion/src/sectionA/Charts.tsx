@@ -594,6 +594,13 @@ export const ChartAeci: React.FC = () => {
     <g opacity={brk}>{/* the break the paper estimates */}
       <line x1={axp(AE_BREAK)} x2={axp(AE_BREAK)} y1={ayp(132)} y2={AP.b} stroke={K.white} strokeOpacity={0.5} strokeDasharray="4 6" />
       <Tag x={axp(AE_BREAK)} y={AP.b + 66} t="Oct 2025" size={22} c={K.white} mono anchor="middle" /></g>
+    {/* sparkle (#4): the index as a heating rate. Under the trend, a lime heat-field glow (the film's chart glow, tokens.json) that
+        runs hotter after the Oct 2025 break, so "about twice as fast" reads as a brighter, steeper burn */}
+    <defs><linearGradient id="aeHeat" gradientUnits="userSpaceOnUse" x1={0} y1={AP.t} x2={0} y2={AP.b}><stop offset="0" stopColor={INKS[1]} stopOpacity={0.42} /><stop offset="1" stopColor={INKS[1]} stopOpacity={0} /></linearGradient>
+      <filter id="aeBlur" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="8" /></filter></defs>
+    {l0 > 0 && <path d={seg(AX0 + 0.05, h0) + `L${axp(h0).toFixed(1)},${AP.b} L${axp(AX0 + 0.05).toFixed(1)},${AP.b} Z`} fill="url(#aeHeat)" opacity={0.45} />}
+    {l1 > 0 && <><path d={seg(AE_BREAK, h1) + `L${axp(h1).toFixed(1)},${AP.b} L${axp(AE_BREAK).toFixed(1)},${AP.b} Z`} fill="url(#aeHeat)" opacity={0.9} />
+      <path d={seg(AE_BREAK, h1)} fill="none" stroke={INKS[1]} strokeWidth={14} opacity={0.35} filter="url(#aeBlur)" /></>}
     {l0 > 0 && <><path d={seg(AX0 + 0.05, h0)} fill="none" stroke="#000" strokeWidth={8} /><path d={seg(AX0 + 0.05, h0)} fill="none" stroke={INKS[1]} strokeWidth={3} /></>}
     {l1 > 0 && <><path d={seg(AE_BREAK, h1)} fill="none" stroke="#000" strokeWidth={8} /><path d={seg(AE_BREAK, h1)} fill="none" stroke={INKS[1]} strokeWidth={4} /></>}
     {AECI.map((p, i) => { const a = op(aeArrive(i), 0.12); if (a <= 0) return null; const x = axp(p[0]), y = ayp(p[1]) - (1 - snap(a)) * 24;

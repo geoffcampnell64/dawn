@@ -104,10 +104,10 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
   // Geoff 14 Dec (#99): under the line, a soft haze of gas rising slowly (warm ember-to-smoke, low contrast). Its density follows the
   // emissions (a horizontal opacity ramp keyed to each year's value: thick on the 2019-2033 plateau, thinning as the line falls) and
   // the simulated part is fainter, like its band. Deterministic: fixed-seed feTurbulence, moved upward by Part time only.
-  const hazeO = stage === 'sim' ? fade(s, C.sim! - 0.2, C.sim! + 0.8) : 0;
-  const hazePts = stage === 'sim' ? [...hist, ...simPts.slice(1)].filter(([x]) => x >= a.x0 - 1) : [];
+  const hazeO = stage === 'sim' ? fade(s, C.sim! - 0.2, C.sim! + 0.8) : stage === 'history' ? fade(s, at + 0.6, at + 1.6) : 0.7 * fade(s, at + 0.3, at + 1.0);   // #97 history, #105 removal (fainter: the gross line is dimmed there)   // sparkle (#97): the same rising gas under the measured record
+  const hazePts = stage !== 'history' ? [...hist, ...simPts.slice(1)].filter(([x]) => x >= a.x0 - 1) : hist;
   const hazeD = hazePts.length > 1 ? path(hazePts, xp, yp) + `L${xp(hazePts[hazePts.length - 1][0]).toFixed(1)},${yp(0)}L${xp(hazePts[0][0]).toFixed(1)},${yp(0)}Z` : '';
-  const hazeStops = stage === 'sim' ? [...EMH.filter(([x]) => x >= a.x0 - 1 && x <= E25[0]), ...SIMN.slice(1).filter(([x]) => x <= 2041.5)] : [];
+  const hazeStops = stage !== 'history' ? [...EMH.filter(([x]) => x >= a.x0 - 1 && x <= E25[0]), ...(stage === 'removal' ? SIMG : SIMN).slice(1).filter(([x]) => x <= 2041.5)] : EMH.filter(([x]) => x >= a.x0 - 1);
   const hazeX0 = xp(a.x0), hazeX1 = xp(a.x1), hazeRise = Math.max(0, s - at) * 9;   // px/s upward; the finer layer rises 1.8x faster (parallax)
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
@@ -140,7 +140,10 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
         {/* review_dataviz #99: 2025 -> today drawn solid (the GCB year-ahead projection), so the dash starts at the today marker */}
         {stage !== 'history' && simPts.length > 1 && <path d={path(upTo(stage === 'removal' ? SIMG : SIMN, Math.min(simHead, TODAY)), xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={simO} />}
         {stage === 'removal' && remPts.length > 1 && <>
-          <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(remPts[0][0])},${yp(0)}Z`} fill={STEEL} fillOpacity={0.16} />
+          {/* sparkle (#105): the removals are rock: the area is the crushed-stone photograph of Part Six's mining bars, lit cool */}
+          <defs><pattern id="remStone" patternUnits="userSpaceOnUse" width={360} height={360}><image href={staticFile('p6/stone_rock.jpg')} width={360} height={360} /></pattern></defs>
+          <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(remPts[0][0])},${yp(0)}Z`} fill="url(#remStone)" opacity={0.85} style={{filter: 'grayscale(0.4) brightness(0.9) contrast(1.15)'}} />
+          <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(remPts[0][0])},${yp(0)}Z`} fill={STEEL} fillOpacity={0.12} />
           <path d={path(remPts, xp, yp)} fill="none" stroke={STEEL} strokeWidth={4} strokeDasharray="14 10" /></>}
       </g>
       {stage === 'history' && <>
@@ -198,6 +201,11 @@ const trend = (a: number, b: number) => { const P = TP.filter(([x]) => x >= a &&
   const k = P.reduce((q, [x, v]) => q + (x - mx) * (v - my), 0) / P.reduce((q, [x]) => q + (x - mx) ** 2, 0); return {k, f: (x: number) => my + k * (x - mx)}; };
 const TR1 = trend(1970, 2010), TR2 = trend(2010, 2025);
 // accel: P6-005 without a page (the publisher's site is blocked here): the same chart continues, Hansen's claim read off the data
+// #98: anomaly -> heat colour (cool steel-blue below 0, dark at 0, ember, crest at the record years)
+// Geoff 14 Dec: "more heat effect": a thermal camera's ironbow (cold blue-black, violet, red, ember orange, yellow, white-hot)
+const tpHeat = (v: number) => { const st: [number, number[]][] = [[-0.5, [20, 30, 70]], [0, [52, 22, 74]], [0.45, [150, 24, 60]], [0.9, [222, 80, 30]], [1.25, [250, 170, 40]], [1.6, [255, 244, 210]]];
+  for (let i = 1; i < st.length; i++) if (v <= st[i][0]) { const [a0, c0] = st[i - 1], [a1, c1] = st[i], u = Math.max(0, (v - a0) / (a1 - a0));
+    return `rgb(${c0.map((c, j) => Math.round(c + (c1[j] - c) * u)).join(',')})`; } return 'rgb(245,211,160)'; };
 export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false}) => {
   const s = useT(at);
   const C = useMemo(() => ({half: cue('L123', 'one', 1), deg: cue('L123', 'degrees', 1, true), certain: cue('L123', 'certain', 1, true), tw: cue('L123', 'twenty', 1),
@@ -217,6 +225,23 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       <defs><clipPath id="tp"><rect x={P.l} y={0} width={P.r - P.l + 60} height={H} /></clipPath></defs>
       <Axes a={a} xt={[1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025].filter((x) => x >= a.x0)} yt={[-0.5, 0, 0.5, 1, 1.5, 2]} yl={(v) => (v > 0 ? `+${v}` : `${v}`)} o={fade(s, at, at + 0.4)} />
+      {/* sparkle (#98): each year a column of heat from 0 °C to its value, coloured by the anomaly (cool below the 1850-1900 mean,
+          ember above, crest at the hottest), soft-edged like a thermal image; the line stays the measurement */}
+      <defs><filter id="tpGlow" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="9" /></filter>
+        {/* heat haze: the columns' glow, wobbled by noise that rises (feOffset moves with Part time), above the hot years only */}
+        <filter id="tpHaze" filterUnits="userSpaceOnUse" x={P.l} y={P.t - 700} width={P.r - P.l + 80} height={P.b - P.t + 760}>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="g" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves={2} seed={4} result="n0" />
+          <feOffset in="n0" dx={0} dy={-Math.max(0, s - at) * 12} result="n" />
+          <feDisplacementMap in="g" in2="n" scale={26} xChannelSelector="R" yChannelSelector="G" /></filter></defs>
+      <g clipPath="url(#tp)">{(() => { const hx = Math.max(head, k24 > 0 ? 2023 + k24 : 0, k26 > 0 ? 2024 + 2 * k26 : 0);
+        const cols = TP.filter(([x]) => x <= hx + 1e-6 && x >= a.x0 - 1).map(([x, v]) => ({x, v, c: tpHeat(v)}));
+        const r = (o: number, blur?: boolean) => <g opacity={o} filter={blur ? 'url(#tpGlow)' : undefined}>{cols.map(({x, v, c}) =>
+          <rect key={x} x={xp(x - 0.5)} y={Math.min(yp(0), yp(v))} width={xp(x + 0.5) - xp(x - 0.5) + 0.6} height={Math.abs(yp(v) - yp(0))} fill={c} />)}</g>;
+        const hot = cols.filter(({v}) => v > 0.7);
+        return <>{r(0.85, true)}{r(0.55)}
+          <g filter="url(#tpHaze)" opacity={0.55} style={{mixBlendMode: 'screen'}} transform="translate(0 -26)">{hot.map(({x, v, c}) =>
+            <rect key={x} x={xp(x - 0.5)} y={yp(v) - 10} width={xp(x + 0.5) - xp(x - 0.5)} height={Math.max(0, yp(0.7) - yp(v)) + 10} fill={c} />)}</g></>; })()}</g>
       <g clipPath="url(#tp)">
       <line x1={P.l} x2={P.l + (P.r - P.l) * hair} y1={yp(1.5)} y2={yp(1.5)} stroke={WHITE} strokeWidth={1.6} />
       {pts.length > 1 && <path d={path(pts, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={3} strokeLinejoin="round" />}

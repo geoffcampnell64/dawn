@@ -35,6 +35,7 @@ export const EndoCalendar: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <Head t="Waiting for a diagnosis" sub="endometriosis · about 1 in 10 women of reproductive age" o={fade(s, 119.65, 120.1)} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      <defs><linearGradient id="diaryPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2C241D" /><stop offset="1" stopColor="#17120E" /></linearGradient></defs>
       <g opacity={dimL}>
         {/* month letters and year labels */}
         {Array.from({length: 12}, (_, c) => <text key={c} x={CX + c * (CW + GX) + CW / 2} y={CY - 14} fill={MIST} fontFamily={F_MACHINE} fontSize={16} textAnchor="middle" opacity={grid}>{MONTHS[c]}</text>)}
@@ -43,8 +44,12 @@ export const EndoCalendar: React.FC<{at: number}> = ({at}) => {
           const {x, y} = cell(m), shown = m < sweep, after = m > DIAG;
           const pain = shown && !(after && diag > 0) ? 1 : 0;
           return <g key={m} opacity={grid}>
-            <rect x={x} y={y} width={CW} height={CHt} rx={5} fill={after && diag > 0 ? '#101010' : '#161210'} stroke="#3a302a" strokeWidth={1} />
-            {pain > 0 && <rect x={x + 6} y={y + CHt - 15} width={(CW - 12) * (0.45 + 0.5 * ((m * 7) % 5) / 4)} height={8} rx={3} fill={EMBER} opacity={0.55 + 0.45 * ((m * 3) % 4) / 3} />}
+            {/* sparkle (#58): ten years of a worn appointment diary: each month a page (warm paper-dark, lit from the top, one faint ruled
+                line), the pain written in on it as a slanted ember stroke, the way a symptom diary is kept */}
+            <rect x={x} y={y} width={CW} height={CHt} rx={5} fill={after && diag > 0 ? '#101010' : 'url(#diaryPage)'} stroke="#4a3e34" strokeWidth={1} />
+            {!(after && diag > 0) && <line x1={x + 5} x2={x + CW - 5} y1={y + CHt * 0.42} y2={y + CHt * 0.42} stroke="#C9B9A2" strokeOpacity={0.12} />}
+            {pain > 0 && <rect x={x + 6} y={y + CHt - 15} width={(CW - 12) * (0.45 + 0.5 * ((m * 7) % 5) / 4)} height={7} rx={3.5} fill={EMBER} opacity={0.55 + 0.45 * ((m * 3) % 4) / 3}
+              transform={`rotate(${(((m * 11) % 7) - 3) * 0.9} ${x + CW / 2} ${y + CHt - 11})`} />}
           </g>;
         })}
         {/* the appointments: a ring on the month, and what she was told at the end of that row */}

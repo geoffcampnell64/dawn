@@ -44,6 +44,7 @@ const IMS = (imsJson as unknown as Ims[]).map((r, i) => { const [x, y] = proj([r
   return {x, y, ty: r[2], host, i}; });
 const WARM = '#E46C26';
 
+let BLOOM: HTMLCanvasElement | null = null;   // #28: thermal blooms drawn once into this, then blurred in one pass
 export const Clusters: React.FC = () => {
   const AT = ws(72.453 + D49), t = useT(AT);
   const cEvery = cue('L51', 'every'), cSecret = cue('L51', 'secret'), cCompany = cue('L51', 'company'), cCountry = cue('L51', 'country'), cTreaty = cue('L51', 'treaty');
@@ -65,6 +66,13 @@ export const Clusters: React.FC = () => {
     const ep = Math.floor(t / 0.7), te = t - ep * 0.7;
     const r = (n: number) => Math.max(2.2, Math.sqrt(n / 275796) * 26);
     const build = u01(t, AT, AT + 1.4);
+    // sparkle (#28): an AI supercomputer is hard to hide because it burns tens to hundreds of megawatts. Each cluster carries a
+    // soft thermal bloom sized by its chips (blurred, screened), the heat a satellite would see; the exact squares sit on top
+    { if (!BLOOM || BLOOM.width !== ctx.canvas.width) { BLOOM = document.createElement('canvas'); BLOOM.width = ctx.canvas.width; BLOOM.height = ctx.canvas.height; }
+      const ox = BLOOM.getContext('2d')!; ox.setTransform(ctx.getTransform()); ox.clearRect(-4000, -4000, 12000, 12000); ox.fillStyle = '#FF8A3C';
+      pts.forEach((p, k) => { if (k / pts.length > build) return; const R = r(p.n); ox.globalAlpha = 0.5 * (1 - 0.8 * net); ox.beginPath(); ox.arc(p.x, p.y, 4 + R * 1.6, 0, 6.283); ox.fill(); });
+      groups.forEach((g) => { const R = Math.max(10, Math.sqrt(g.n / 275796) * 26); ox.globalAlpha = 0.35 * (1 - 0.8 * net) * u01(t, AT + 0.6, AT + 1.6); ox.beginPath(); ox.arc(g.x, g.y, R, 0, 6.283); ox.fill(); });
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(9px)'; ctx.drawImage(BLOOM, 0, 0); ctx.restore(); ctx.globalAlpha = 1; }
     pts.forEach((p, k) => {
       if (k / pts.length > build) return;
       ctx.globalAlpha = 0.85 * (1 - 0.75 * net); ctx.fillStyle = INKS[1]; const R = r(p.n); ctx.fillRect(p.x - R / 2, p.y - R / 2, R, R); ctx.strokeStyle = TICK; ctx.lineWidth = 1; ctx.strokeRect(p.x - R / 2, p.y - R / 2, R, R);
@@ -90,6 +98,10 @@ export const Clusters: React.FC = () => {
     if (net > 0) IMS.forEach((s) => {
       const k = lit(s.i); if (k <= 0) return;
       ctx.globalAlpha = k; ctx.fillStyle = WARM; ctx.beginPath(); ctx.arc(s.x, s.y, 3.6, 0, 6.283); ctx.fill();
+      // sparkle (#29): every station is listening: a slow pulse ring keeps going out from each lit station (its own phase), so the
+      // network reads as a live listening grid, not a set of marks
+      { const ph = ((t - cAnd) * 0.45 + hash(s.i, 91)) % 1; ctx.globalAlpha = k * 0.45 * (1 - ph) * smooth(u01(t, cAnd + 1.8, cAnd + 2.6)); ctx.strokeStyle = WARM; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(s.x, s.y, 5 + 20 * ph, 0, 6.283); ctx.stroke(); ctx.globalAlpha = k; }
       if (k < 1 || t < cAnd + 1.6 + 1.3 * hash(s.i, 77)) { const q = u01(t, cAnd + 1.3 * hash(s.i, 77), cAnd + 1.3 * hash(s.i, 77) + 0.9); ctx.globalAlpha = 0.8 * (1 - q); ctx.strokeStyle = WARM; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(s.x, s.y, 4 + 14 * q, 0, 6.283); ctx.stroke(); }
       if (s.host) { ctx.globalAlpha = k * smooth(u01(t, cEvid - 0.2, cEvid + 0.3)); ctx.strokeStyle = TICK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(s.x, s.y, 7.5, 0, 6.283); ctx.stroke(); }
     });

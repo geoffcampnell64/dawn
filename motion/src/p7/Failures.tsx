@@ -140,8 +140,13 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
     for (let c = 0; c < 14; c++) {
       const a = cnt[c * 2], b = cnt[c * 2 + 1]; if (a + b === 0) continue;
       const x0 = xp(2027 + c) + 6, w = xp(2028 + c) - 6 - x0;
-      ctx.globalAlpha = 0.92; ctx.fillStyle = COOL; ctx.fillRect(x0, BASE - a * PILE_S, w, a * PILE_S);
+      // lift (#109): the piles carry the threads' light: a soft glow behind each and a lit top edge, cool loss of control under warm
+      ctx.save(); ctx.filter = 'blur(10px)'; ctx.globalAlpha = 0.45; ctx.fillStyle = COOL; ctx.fillRect(x0, BASE - a * PILE_S, w, a * PILE_S);
+      ctx.globalAlpha = 0.45 * warmDim; ctx.fillStyle = WARM; ctx.fillRect(x0, BASE - (a + b) * PILE_S, w, b * PILE_S); ctx.restore();
+      const gC = ctx.createLinearGradient(0, BASE - a * PILE_S, 0, BASE); gC.addColorStop(0, COOL); gC.addColorStop(1, 'rgba(20,60,80,0.9)');
+      ctx.globalAlpha = 0.92; ctx.fillStyle = gC; ctx.fillRect(x0, BASE - a * PILE_S, w, a * PILE_S);
       ctx.globalAlpha = 0.92 * warmDim; ctx.fillStyle = WARM; ctx.fillRect(x0, BASE - (a + b) * PILE_S, w, b * PILE_S);
+      ctx.globalAlpha = 0.7 * warmDim; ctx.fillStyle = '#FFE2C4'; ctx.fillRect(x0, BASE - (a + b) * PILE_S, w, 2);
     }
     ctx.globalAlpha = 1;
     // the clock's front: a fine line

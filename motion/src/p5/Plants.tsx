@@ -38,6 +38,9 @@ const share = (S: number[], yr: number) => {
 // map frame: Equal Earth, cropped to 56 S - 76 N (no plants beyond), left of the meter
 const X0 = 60, X1 = 1450, Y0 = 250, Y1 = 880;
 
+// one reusable offscreen canvas for the furnace glows (blurred once per frame, not per plant)
+let GLOW: HTMLCanvasElement | null = null;
+const glowCanvas = (w: number, h: number) => { if (!GLOW || GLOW.width !== w || GLOW.height !== h) { GLOW = document.createElement('canvas'); GLOW.width = w; GLOW.height = h; } return GLOW; };
 export const Plants: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({sup: cue('L111', 'superintelligence'), y40: cue('L111', 'forty', 1), third: cue('L111', 'third')}), []);
@@ -71,6 +74,13 @@ export const Plants: React.FC<{at: number}> = ({at}) => {
     ctx.strokeStyle = BORDER; ctx.lineWidth = 0.7; ctx.beginPath(); path(BORD); ctx.stroke();
     ctx.strokeStyle = 'rgba(200,215,230,0.5)'; ctx.lineWidth = 1.2; ctx.beginPath(); path({type: 'Sphere'} as any); ctx.stroke();
     ctx.restore();
+    // sparkle (#91): each plant is a furnace seen from orbit at night: a soft glow under its mark, sized by capacity, ember while it
+    // burns fossil fuel, cool once it runs on a new process (blurred, screened; the exact marks are drawn on top)
+    { const off = glowCanvas(ctx.canvas.width, ctx.canvas.height), ox = off.getContext('2d')!; ox.setTransform(ctx.getTransform()); ox.clearRect(-4000, -4000, 12000, 12000);
+      pts.forEach((p, i) => { const t0 = (p.steel ? tSteel : tCem) + hash(i, 5) * 0.9, a = Math.max(0, Math.min(1, (s - t0) / 0.25)); if (a <= 0) return;
+        const c = Math.max(0, Math.min(1, (v - p.cum) / 0.6)), fl = 0.85 + 0.15 * Math.sin(s * 2.3 + i);
+        ox.globalAlpha = a * 0.5 * fl; ox.fillStyle = c > 0.5 ? COLD : WARM; ox.beginPath(); ox.arc(p.x, p.y, p.r * 2.4 + 2, 0, 7); ox.fill(); });
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(6px)'; ctx.drawImage(off, 0, 0); ctx.restore(); ctx.globalAlpha = 1; }
     // two passes: fossil-fired first, plants on new processes on top so the turn reads in the dense clusters
     for (const pass of [0, 1]) pts.forEach((p, i) => {
       if ((v - p.cum > 0.3 ? 1 : 0) !== pass) return;

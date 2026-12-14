@@ -1,7 +1,7 @@
 // ======================= P7-013/014 · L141 "More than four in ten of the world's seven thousand languages are endangered. The same
 // tools let those communities build tutors of their own and record their stories while the elders who carry them are still alive."
-// The real map of the world's languages, in ONE colour (ember = people; Geoff 10 Dec: no endangered colouring, so the picture never
-// contradicts "four in ten"): 6,712 living spoken L1 languages from Glottolog 5.4 (CC BY 4.0) at their Glottolog coordinates
+// The real map of the world's languages (ember = people), the endangered ones in gold from "are endangered" (Geoff 14 Dec; was one
+// colour on 10 Dec): 6,712 living spoken L1 languages from Glottolog 5.4 (CC BY 4.0) at their Glottolog coordinates
 // (data/langs.json, built by the scratch script tools/langs.py from the CLDF release). Every phrase changes the picture:
 //   "More than four in ten"            the relief comes up; dots appear continent by continent, a tally counts them
 //   "of the world's seven thousand…"   the tally lands on 6,712 with "languages"
@@ -22,11 +22,19 @@ import countries50 from 'world-atlas/countries-50m.json';
 import {easeInOut} from '../lib/theme';
 import {Caption, EMB, F_MACHINE, Head, Lab, MIST, WHITE, cue, fade, hash, lerp, smooth, u01, useCanvas, useT} from './kit';
 import langs from './data/langs.json';
+import aesRaw from './data/langs_aes.json';
+import {useImageOnce} from '../lib/nightGround';
 
 const L = (langs as unknown as {rows: [number, number, string, string][]}).rows;
 const N = L.length;                                                                  // 6,712
 const COOL = '#3FA7C9';                                                              // machine (theme/tokens machine_cool)
 const DOT = EMB.hot;
+// Geoff 14 Dec (#112): endangered languages in a second ink. Glottolog's Agglomerated Endangerment Status (AES, CC BY 4.0), matched
+// to langs.json by name and coordinates (6,702 of 6,712 matched; 10 unmatched count as not endangered): 1 not endangered, 2 threatened,
+// 3 shifting, 4 moribund, 5 nearly extinct. Endangered = 2-5: 4,082 of 6,712 (61%), so "more than 4 in 10" holds (about 6 in 10).
+const AES = aesRaw as number[];
+const ENDANGERED = '#FFD27A';                                                      // warm gold, the same family as the ember dots
+const N_END = AES.filter((v) => v >= 2).length;
 const land = feature(land50 as never, (land50 as never as {objects: {land: never}}).objects.land) as never;
 // G12 (11 Dec (2)): the close view uses the film's shared map ground (slate sea, light land, hairline borders: p3b/Outbreak), with the
 // Papua New Guinea - Indonesia border, instead of a near-black coastline
@@ -97,6 +105,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
   const recK = (k: number) => smooth(u01(t, C.record + 0.06 * k, C.stories + 0.9 + 0.06 * k));
   const breathe = fade(t, C.still - 0.2, C.alive);
   const clear = fade(t, C.communities - 0.2, C.communities + 0.6) * (1 - fade(t, p0 + 0.2, p0 + 1.0));   // the thinning, close view only
+  const topo = useImageOnce('earth/earth-topology.png');
   const canvas = useCanvas((ctx) => {
     // coastline (vector, crisp at any zoom)
     if (coastO > 0.01) {
@@ -105,11 +114,17 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
       ctx.globalAlpha = coastO;
       ctx.beginPath(); ctx.rect(-20, -20, 1960, 1120); g(land); ctx.fillStyle = '#16283A'; ctx.fill('evenodd');      // sea
       ctx.beginPath(); g(land); ctx.fillStyle = '#C5CCD3'; ctx.fill();                                                  // land
+      // sparkle (#113): the land carries its relief (NASA's elevation map, multiplied in): the valleys darker, the ranges light, so the
+      // languages sit visibly in the valleys that separate them. The map is equirectangular, so the texture maps straight on.
+      if (topo) { const [ax, ay] = toScreen(cam, -180, 90), [bx, by] = toScreen(cam, 180, -90);
+        ctx.save(); ctx.beginPath(); g(land); ctx.clip(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = coastO * 0.7;
+        ctx.filter = 'contrast(1.6) brightness(1.15)'; ctx.drawImage(topo, ax, ay, bx - ax, by - ay); ctx.restore(); ctx.globalAlpha = coastO; }
       ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.beginPath(); g(borders); ctx.strokeStyle = '#5E6873'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.globalAlpha = 1;
     }
     // the languages: one ink
     const r0 = Math.min(6.5, 2.1 * Math.pow(cam.s / WORLD.s, 0.33));
+    const endO = fade(t, C.endangered - 0.1, C.endangered + 0.3);                   // the endangered languages turn gold on "are endangered"
     ctx.fillStyle = DOT;
     for (let i = 0; i < N; i++) {
       const sq = SEQ[i]; if (sq * N >= nShown) continue;
@@ -122,6 +137,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
       if (!named && clear > 0.01 && NEAR_WAVE[i]) { if (clear > 0.95) continue; }
       const a = named ? 1 : 1 - 0.8 * clear * (NEAR_WAVE[i] ? 1.25 : 1);
       if (a <= 0.01) continue;
+      ctx.fillStyle = AES[i] >= 2 && endO > 0.5 ? ENDANGERED : DOT;
       ctx.globalAlpha = 0.88 * pop * Math.min(1, a); ctx.beginPath(); ctx.arc(x, y, r0 * br * (named ? 1 + 0.35 * nameO : 1 - 0.45 * clear), 0, 6.2832); ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -146,7 +162,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
       }
     });
     ctx.globalAlpha = 1;
-  }, [t], '');
+  }, [t, topo], '');
   // the relief: the same equirectangular frame as the dots (75N..58S across 360 degrees)
   const rx = cam.sx + (-180 - cam.lon) * cam.s, ry = cam.sy - (75 - cam.lat) * cam.s;
   const tally = Math.min(N, nShown);
@@ -167,11 +183,13 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
     {/* the tally, then the narration's share, as words (one ink: the picture never singles out which ones) */}
     <Lab x={1810} y={70} t={`${tally.toLocaleString('en-GB')} languages`} size={30} mono c={MIST} right o={fade(t, C.more - 0.1, C.more + 0.3) * (1 - fade(t, z0 + 0.6, z0 + 1.2))} />
     <Lab x={1810} y={116} t={t < C.endangered ? 'more than 4 in 10' : 'more than 4 in 10 are endangered'} size={44} right o={o4} />
+    {/* the data behind it, and the key, as one direct line under the claim */}
+    <Lab x={1810} y={176} t={`gold: endangered · ${N_END.toLocaleString('en-GB')} of ${N.toLocaleString('en-GB')}, about 6 in 10 (Glottolog)`} size={22} mono c={ENDANGERED} right o={o4 * fade(t, C.endangered, C.endangered + 0.4)} />
     <Lab x={110} y={70} t="New Guinea" size={46} o={fade(t, C.tools, C.tools + 0.5)} />
     <Lab x={110} y={128} t={t < p0 ? 'Papua New Guinea · each dot one community\'s language' : 'the island and its neighbours · every dot a language'}
       size={22} mono c={MIST} o={fade(t, C.communities, C.communities + 0.5)} />
     <Lab x={110} y={164} t="their own tutors · their stories recorded" size={22} mono c={WHITE} o={fade(t, C.build, C.build + 0.4) * (1 - fade(t, p0, p0 + 0.4))} />
-    <Caption top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · 'more than 4 in 10 endangered': Ethnologue (SIL) · relief: NASA Blue Marble · tutors and recordings illustrative"
+    <Caption top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · endangered (threatened or worse): Glottolog AES (CC BY 4.0); Ethnologue (SIL) counts more than 4 in 10 · relief: NASA Blue Marble · tutors and recordings illustrative"
       o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, z0, z0 + 0.5))} />
   </AbsoluteFill>;
 };

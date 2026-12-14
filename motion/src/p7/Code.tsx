@@ -9,6 +9,8 @@ import {feature, mesh} from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
 import countries110 from 'world-atlas/countries-110m.json';
 import {buildMind, drawMind, INKS} from '../abstract/Neural';
+import {buildPerson, drawPerson, type Person} from '../abstract/People';
+import {useNightGround} from '../lib/nightGround';
 import {Caption, EMB, F_MACHINE, F_NARRATOR, H, Head, Lab, LINE, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 export const DRIFT = '#00D4FF';    // the drifted goal (p2a/kit): an ink that belongs to none of the seven
@@ -147,9 +149,12 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
     every: cue('L135', 'everyone'), lev: cue('L135', 'leverage')}), []);
   const grow = smooth(u01(t, C.few - 0.1, C.mega + 0.5));                       // the territories spread from their seats
   const ep = Math.floor(t / 0.6);
+  // sparkle (#110): ownership as who holds the lit world. The land is the real Earth at night (NASA), and each owner's territory is
+  // tinted in its ink with the city lights burning through it
+  const night = useNightGround('zones-ee', (p) => proj.invert!(p) as [number, number] | null);
   const canvas = useCanvas((ctx) => {
     ctx.fillStyle = '#16283A'; ctx.fill(spherePath);
-    ctx.fillStyle = '#C5CCD3'; ctx.fill(landPath);
+    ctx.fillStyle = night ? '#232A33' : '#C5CCD3'; ctx.fill(landPath);
     ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 0.7; ctx.stroke(borderPath);
     ctx.strokeStyle = 'rgba(200,215,230,0.5)'; ctx.lineWidth = 1.2; ctx.stroke(spherePath);
     // the territories: each owner's cells, inside a radius that grows from its seats, clipped to the land
@@ -159,7 +164,7 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
         ctx.save(); ctx.clip(landPath);
         ctx.beginPath(); SP.forEach((p, i) => { if (SEATS[i][2] === o) { ctx.moveTo(p[0] + R, p[1]); ctx.arc(p[0], p[1], R, 0, Math.PI * 2); } }); ctx.clip();
         ctx.beginPath(); CELLS.forEach((c, i) => { if (SEATS[i][2] !== o) return; c.forEach((v, k) => (k ? ctx.lineTo(v.x, v.y) : ctx.moveTo(v.x, v.y))); ctx.closePath(); });
-        ctx.globalAlpha = 0.62; ctx.fillStyle = CORP[o].ink; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.globalAlpha = night ? 0.5 : 0.62; ctx.fillStyle = CORP[o].ink; ctx.fill(); ctx.globalAlpha = 1;
         // the hard border where this owner meets another (only edges made by another owner's seat)
         ctx.strokeStyle = '#0A1018'; ctx.lineWidth = 3;
         CELLS.forEach((c, i) => { if (SEATS[i][2] !== o) return; c.forEach((v, k) => { const w = c[(k + 1) % c.length];
@@ -168,6 +173,7 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
       }
       ctx.strokeStyle = '#2A3440'; ctx.lineWidth = 1.4; ctx.stroke(landPath);
     }
+    if (night) { ctx.save(); ctx.clip(landPath); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.95; ctx.drawImage(night, 0, 0, W, H); ctx.restore(); ctx.globalAlpha = 1; }
     ctx.strokeStyle = '#0A1018'; ctx.lineWidth = 1.5;                          // dark edges so every ink reads on the land
     // people: the largest cities, ember; they dim on "everyone else loses the leverage"
     const dim = 1 - 0.75 * u01(t, C.every, C.lev + 0.4);
@@ -193,7 +199,7 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
     if (split > 0.98) { ctx.beginPath(); ctx.moveTo(mx + Math.cos(Math.PI * 0.15) * mr, my + Math.sin(Math.PI * 0.15) * mr); ctx.lineTo(mx - Math.cos(Math.PI * 0.15) * mr, my - Math.sin(Math.PI * 0.15) * mr); ctx.stroke(); }
     ctx.strokeStyle = '#8A847E'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.stroke();
     ctx.globalAlpha = 1;
-  }, [t]);
+  }, [t, night]);
   const lab = (o: number) => { const p = proj(CORP[o].lab)!; return <div key={o} style={{position: 'absolute', left: p[0], top: p[1], transform: 'translate(-50%, -50%)', fontFamily: F_MACHINE, fontSize: 24,
     color: '#F4F4F0', background: 'rgba(10,16,24,0.86)', border: `3px solid ${CORP[o].ink}`, padding: '3px 12px', borderRadius: 4, opacity: fade(t, C.mega - 0.2, C.mega + 0.4) * (1 - 0.4 * fade(t, C.zones, C.zones + 0.4))}}>{CORP[o].name}</div>; };
   return <AbsoluteFill>{canvas}
@@ -217,7 +223,16 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
 // shrinking year by year from 2029 as the machines take thinking work, then physical work; a bracket from today to 2030: the laws.
 const RL = 170, RR = 1750, RY = 640, RX0 = 2026, RX1 = 2042;
 const rx = (y: number) => RL + ((y - RX0) / (RX1 - RX0)) * (RR - RL);
-const lev = (y: number) => (y < 2029 ? 1 : Math.max(0.06, 1 - 0.94 * Math.pow((y - 2029) / 12, 0.8)));
+const levRaw = (y: number) => (y < 2029 ? 1 : Math.max(0.06, 1 - 0.94 * Math.pow((y - 2029) / 12, 0.8)));
+// Geoff 14 Dec (#111): "less sharp, more like the data": the same illustrative curve, Gaussian-smoothed (sigma 0.45 yr) so the bend at
+// 2029 and the floor near 2041 have no corners; tabulated every 0.02 yr
+const LEV_T = (() => { const out: number[] = []; for (let y = 2026; y <= 2043.0001; y += 0.02) { let a = 0, w = 0;
+  for (let d = -1.4; d <= 1.40001; d += 0.05) { const k = Math.exp(-(d * d) / (2 * 0.45 * 0.45)); a += k * levRaw(y + d); w += k; } out.push(a / w); } return out; })();
+const lev = (y: number) => { const f = (Math.min(2043, Math.max(2026, y)) - 2026) / 0.02, i = Math.floor(f), u = f - i; return LEV_T[i] + ((LEV_T[Math.min(LEV_T.length - 1, i + 1)] ?? LEV_T[i]) - LEV_T[i]) * u; };
+// the crowd inside the leverage: the film's figures (abstract/People), a seeded collage packed in rows
+const CROWD = (() => { const r = rng(1137), out: {x: number; y: number; h: number; p: Person}[] = [];
+  for (let row = 0; row < 11; row++) for (let x = RL - 20 + (row % 2) * 11; x < RR + 40; x += 21 + r() * 6) out.push({x, y: RY - row * 21 + (r() - 0.5) * 4, h: 26 + r() * 8, p: buildPerson(row * 977 + Math.round(x))});
+  return out; })();
 export const Leverage: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const C = useMemo(() => ({shrinks: cue('L137', 'shrinks'), every: cue('L137', 'every'), after: cue('L137', 'after'), nine: cue('L137', 'twenty-nine', 1, true),
@@ -227,21 +242,44 @@ export const Leverage: React.FC<{at: number}> = ({at}) => {
   for (let i = 0; i <= N; i++) { const y = lerp(2026.9, Math.max(2026.95, head), i / N); pts.push(`${rx(y).toFixed(1)},${(RY - 220 * lev(y)).toFixed(1)}`); }
   const band = `M${rx(2026.9)},${RY} L${pts.join(' L')} L${rx(Math.max(2026.95, head))},${RY} Z`;
   const kb = snap(u01(t, C.before - 0.1, C.laws + 0.3));
+  const crowd = useCanvas((ctx) => {                                     // the people whose work is the leverage, clipped to its shape
+    const pth = new Path2D(band); ctx.save(); ctx.clip(pth);
+    for (const f of CROWD) { if (f.x > rx(Math.max(2026.95, head)) + 20) continue; drawPerson(ctx, f.p, t, f.x, f.y, f.h, {alpha: 0.92}); }
+    ctx.restore();
+  }, [t, head], '');
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       <g opacity={fade(t, at, at + 0.4)} stroke={WHITE} strokeWidth={1.5}>
         <line x1={RL} x2={RR} y1={RY} y2={RY} strokeOpacity={0.6} />
         {Array.from({length: RX1 - RX0 + 1}, (_, i) => RX0 + i).map((y) => <line key={y} x1={rx(y)} x2={rx(y)} y1={RY - (y % 5 ? 7 : 14)} y2={RY + (y % 5 ? 7 : 14)} strokeOpacity={0.7} />)}
       </g>
-      <path d={band} fill={EMB.ember} opacity={0.9} />
+      {/* sparkle (#111): people's leverage as a bed of embers, the house colour of human work. The same ember fill, hotter at its
+          surface, a slow glowing coal texture inside, and a lit top edge; the area and its height stay the data */}
+      <defs>
+        <linearGradient id="levHeat" gradientUnits="userSpaceOnUse" x1={0} y1={RY - 220} x2={0} y2={RY}>
+          <stop offset="0" stopColor={EMB.ember} /><stop offset="0.5" stopColor={EMB.red} /><stop offset="1" stopColor={EMB.dim} /></linearGradient>
+        <filter id="levCoal" filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves={2} seed={5} />
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.7  0 0 0 0 0.28  0 0 0 4 -2.25" /></filter>
+        <filter id="levGlow" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5" /></filter>
+        <clipPath id="levClip"><path d={band} /></clipPath>
+      </defs>
+      <path d={band} fill="url(#levHeat)" opacity={0.92} />
+
       {/* the yearly steps: one tick per year as it shrinks */}
-      {Array.from({length: 12}, (_, i) => 2030 + i).filter((y) => y <= head).map((y) => <line key={y} x1={rx(y)} x2={rx(y)} y1={RY} y2={RY - 220 * lev(y)} stroke="#000" strokeWidth={2} />)}
+      {Array.from({length: 12}, (_, i) => 2030 + i).filter((y) => y <= head).map((y) => <line key={y} x1={rx(y)} x2={rx(y)} y1={RY} y2={RY - 220 * lev(y)} stroke="#000" strokeOpacity={0.45} strokeWidth={1} />)}
       <line x1={rx(TODAY)} x2={rx(TODAY)} y1={RY - 280} y2={RY + 20} stroke={WHITE} strokeOpacity={0.55} />
       <line x1={rx(2029)} x2={rx(2029)} y1={RY - 280} y2={RY + 20} stroke={WHITE} strokeOpacity={0.8 * fade(t, C.after, C.nine)} strokeDasharray="6 6" />
       {/* the laws: a bracket from today to 2030 */}
       <g opacity={kb} stroke={WHITE} strokeWidth={2} fill="none">
         <path d={`M${rx(TODAY)},${RY + 120} V${RY + 140} H${rx(TODAY) + (rx(2030) - rx(TODAY)) * kb} V${RY + 120}`} />
       </g>
+    </svg>
+    {crowd}
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+      <defs><filter id="levGlow2" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5" /></filter></defs>
+      <polyline points={pts.join(' ')} fill="none" stroke="#FFB070" strokeWidth={6} opacity={0.5} filter="url(#levGlow2)" />
+      <polyline points={pts.join(' ')} fill="none" stroke="#FFC48A" strokeWidth={1.6} opacity={0.9} />
     </svg>
     <Head t="People's leverage" sub="the economy still runs on their work · illustrative" o={fade(t, at, at + 0.5)} />
     {[2026, 2030, 2035, 2040].map((y) => <Lab key={y} x={rx(y)} y={RY + 30} t={String(y)} size={20} mono c={MIST} center o={fade(t, at, at + 0.4)} />)}

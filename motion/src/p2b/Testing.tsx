@@ -120,12 +120,17 @@ export const SixtyDays: React.FC = () => {
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       {[0, 1].map((p) => { const x0 = P.x + p * (P.w + P.gap);
         return <g key={p} opacity={a(AT + 0.1 + 0.2 * p)}>
-          <rect x={x0} y={P.y} width={P.w} height={P.h} fill="#0d0d0d" stroke={WHITE} strokeOpacity={0.55} strokeWidth={1.4} />
+          {/* sparkle (#31): a paper wall calendar in a dark room, each day crossed off with an ember pen stroke */}
+          <defs><linearGradient id={`sdPage${p}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2E2822" /><stop offset="1" stopColor="#191512" /></linearGradient></defs>
+          <rect x={x0 + 3} y={P.y + 4} width={P.w} height={P.h} fill="#000" opacity={0.5} />
+          <rect x={x0} y={P.y} width={P.w} height={P.h} fill={`url(#sdPage${p})`} stroke={WHITE} strokeOpacity={0.55} strokeWidth={1.4} />
           <rect x={x0} y={P.y} width={P.w} height={56} fill="rgba(245,230,222,0.08)" />
           <text x={x0 + 24} y={P.y + 38} fill={WHITE} fontFamily={F_MACHINE} fontSize={26}>{p ? 'days 31–60' : 'days 1–30'}</text>
           {Array.from({length: 30}, (_, d) => { const k = p * 30 + d, cx = x0 + 28 + (d % 7) * 74, cy = P.y + 80 + Math.floor(d / 7) * 66, on = k < days;
-            return <g key={d}><rect x={cx} y={cy} width={58} height={50} fill={on ? (k === days - 1 && days < 60 ? WHITE : EMB.hot) : 'none'} stroke={MIST} strokeOpacity={on ? 0 : 0.35} />
-              <text x={cx + 6} y={cy + 20} fill={on ? '#1a0c06' : MIST} fillOpacity={on ? 0.8 : 0.5} fontFamily={F_MACHINE} fontSize={15}>{k + 1}</text></g>; })}
+            const now = k === days - 1 && days < 60, col = now ? WHITE : EMB.hot, jj = ((k * 7) % 5 - 2) * 1.2;
+            return <g key={d}><rect x={cx} y={cy} width={58} height={50} fill={on ? col : 'none'} fillOpacity={on ? 0.3 : 0} stroke={MIST} strokeOpacity={on ? 0 : 0.35} />
+              {on && <path d={`M${cx + 8},${cy + 43 + jj * 0.3} L${cx + 50},${cy + 8 - jj * 0.3}`} stroke={col} strokeWidth={4} strokeLinecap="round" />}
+              <text x={cx + 6} y={cy + 20} fill={on ? '#F5E6DE' : MIST} fillOpacity={on ? 0.75 : 0.5} fontFamily={F_MACHINE} fontSize={15}>{k + 1}</text></g>; })}
         </g>; })}
       {/* the lab strip: model, gate, successor */}
       <ModelBox {...S.mb} />

@@ -258,6 +258,15 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
       {[0, 5, 10].map((v) => <g key={v}><line x1={G.l} x2={G.r} y1={yp(v)} y2={yp(v)} stroke="#FFFFFF" strokeOpacity={v ? 0.09 : 0.4} />
         <text x={G.l - 16} y={yp(v) + 7} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="end">{v}</text></g>)}
       {[2027, 2030, 2035, 2040].map((x) => <text key={x} x={xp(x)} y={G.b + 34} fill={MIST} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{x}</text>)}
+      {/* sparkle (#117): two heats. People's physical work glows ember under their line, the machines' glows cool under theirs, so the
+          crossover reads as one heat overtaking the other (the #16/#17 family); the gap keeps its red */}
+      <defs><filter id="gcGlow" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="10" /></filter>
+        <linearGradient id="gcWarm" gradientUnits="userSpaceOnUse" x1={0} y1={yp(8)} x2={0} y2={yp(0)}><stop offset="0" stopColor={EMB.hot} stopOpacity={0.55} /><stop offset="1" stopColor={EMB.hot} stopOpacity={0.04} /></linearGradient>
+        <linearGradient id="gcCool" gradientUnits="userSpaceOnUse" x1={0} y1={yp(12)} x2={0} y2={yp(0)}><stop offset="0" stopColor="#3FA7C9" stopOpacity={0.6} /><stop offset="1" stopColor="#3FA7C9" stopOpacity={0.05} /></linearGradient></defs>
+      {(() => { const ar = (key: 'human_physical_Thr' | 'robot_physical_Thr') => { const l = line(key); return l ? `${l} L${xp(headX).toFixed(1)},${yp(0)} L${xp(2027)},${yp(0)} Z` : ''; };
+        const hw = ar('human_physical_Thr'), mc = ar('robot_physical_Thr');
+        return <g opacity={fade(t, at + 0.2, at + 0.9)}><path d={hw} fill="url(#gcWarm)" /><path d={hw} fill="url(#gcWarm)" filter="url(#gcGlow)" opacity={0.7} />
+          <path d={mc} fill="url(#gcCool)" /><path d={mc} fill="url(#gcCool)" filter="url(#gcGlow)" opacity={0.8} /></g>; })()}
       <path d={gap} fill="#D03A1F" opacity={0.42 * (1 - close)} />
       <path d={line('human_physical_Thr')} fill="none" stroke={EMB.hot} strokeWidth={4} strokeDasharray="14 9" />
       <path d={line('robot_physical_Thr')} fill="none" stroke="#3FA7C9" strokeWidth={4} strokeDasharray="14 9" />
@@ -320,8 +329,12 @@ export const Co2: React.FC<{at: number}> = ({at}) => {
       <path d={path(SIMP)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" />
       <line x1={P.l} x2={P.r} y1={yp(350)} y2={yp(350)} stroke={WHITE} strokeWidth={1.6} />
       <circle cx={xp(1988.5)} cy={yp(V1988)} r={8} fill={WHITE} />
-      {/* the drawdown: a range (100 to 250 years), dotted edges, no simulation */}
-      <path d={band} fill={HEAT.hot} opacity={0.22} />
+      {/* the drawdown: a range (100 to 250 years), dotted edges, no simulation. sparkle (#118): the range is made of the rock that
+          does the work (rock weathering): the crushed-stone photograph of Part Six, warmed by the old ember tint */}
+      <defs><pattern id="co2Stone" patternUnits="userSpaceOnUse" width={300} height={300}><image href={staticFile('p6/stone_rock.jpg')} width={300} height={300} /></pattern>
+        <clipPath id="co2Band"><path d={band} /></clipPath></defs>
+      {band && <g clipPath="url(#co2Band)"><rect x={P.l} y={P.t} width={P.r - P.l} height={P.b - P.t} fill="url(#co2Stone)" opacity={0.55} style={{filter: 'grayscale(0.6) brightness(0.8)'}} /></g>}
+      <path d={band} fill={HEAT.hot} opacity={0.2} />
       {kd > 0 && <path d={path(Array.from({length: Math.floor((yEnd - SEND[0]) / 2) + 1}, (_, i) => [SEND[0] + i * 2, down(100, SEND[0] + i * 2)] as [number, number]))} fill="none" stroke={HEAT.hot} strokeWidth={2} strokeDasharray="3 7" />}
       {kd > 0 && <path d={path(Array.from({length: Math.floor((yEnd - SEND[0]) / 2) + 1}, (_, i) => [SEND[0] + i * 2, down(250, SEND[0] + i * 2)] as [number, number]))} fill="none" stroke={HEAT.hot} strokeWidth={2} strokeDasharray="3 7" />}
     </svg>

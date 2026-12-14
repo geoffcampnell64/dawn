@@ -44,6 +44,33 @@ export const Pfd: React.FC = () => {
         {[0, 1000, 2000, 3000].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={y(v)} y2={y(v)} stroke={MIST} strokeWidth={v ? 0.6 : 1.2} opacity={v ? 0.3 : 0.8} />
           <text x={P.l - 14} y={y(v) + 7} fill={MIST} fontSize={20} textAnchor="end" fontFamily="IBM Plex Mono">${v.toLocaleString('en-US')}</text></g>)}
         {PFD.map(([yr], i) => (yr % 4 === 2 || yr === 2026) && <text key={yr} x={x(i)} y={P.b + 34} fill={yr === 2026 ? WHITE : MIST} fontSize={18} textAnchor="middle" fontFamily="IBM Plex Mono">{yr}</text>)}
+        {/* sparkle (#36): the dividend is paid out of North Slope oil. Under the line, crude: near-black, warm-brown in its depth,
+            lit at the surface, with a thin oil-film sheen just below the line (the payments float on the resource) */}
+        <defs>
+          <linearGradient id="pfdOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5A3E26" /><stop offset="0.12" stopColor="#2E1F14" /><stop offset="0.5" stopColor="#140D08" /><stop offset="1" stopColor="#070504" /></linearGradient>
+          <linearGradient id="pfdSheen" gradientUnits="userSpaceOnUse" x1={P.l} y1={0} x2={P.r} y2={0}>
+            <stop offset="0" stopColor="#5E4AB2" /><stop offset="0.3" stopColor="#2A8FA6" /><stop offset="0.55" stopColor="#D6B25A" /><stop offset="0.8" stopColor="#B0507A" /><stop offset="1" stopColor="#5E4AB2" /></linearGradient>
+          <filter id="pfdSoft" x="-2%" y="-20%" width="104%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
+          {/* Geoff 14 Dec: "oil, iridescent". A thin-film slick: one noise field mapped through a rainbow table (violet, blue, teal, green,
+              gold, magenta) the way an oil film colours light, brightest at the surface and fading into the black crude below */}
+          <filter id="pfdSlick" filterUnits="userSpaceOnUse" x={P.l} y={P.t - 40} width={P.r - P.l + 40} height={P.b - P.t + 60}>
+            <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.009" numOctaves={3} seed={17} />
+            <feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.35 0.10 0.05 0.25 0.95 0.85 0.45 0.10 0.30" />
+              <feFuncG type="table" tableValues="0.10 0.30 0.75 0.85 0.80 0.25 0.10 0.55 0.10" />
+              <feFuncB type="table" tableValues="0.80 0.95 0.70 0.25 0.15 0.55 0.85 0.85 0.75" /></feComponentTransfer>
+          </filter>
+          <linearGradient id="pfdSlickFade" gradientUnits="userSpaceOnUse" x1={0} y1={P.t} x2={0} y2={P.b}><stop offset="0" stopColor="#FFF" stopOpacity={0.95} /><stop offset="0.55" stopColor="#FFF" stopOpacity={0.55} /><stop offset="1" stopColor="#FFF" stopOpacity={0.12} /></linearGradient>
+          <mask id="pfdSlickMask" maskUnits="userSpaceOnUse" x={0} y={0} width={1920} height={1080}><rect x={0} y={0} width={1920} height={1080} fill="url(#pfdSlickFade)" /></mask>
+        </defs>
+        {draw > 0.05 && (() => { const xe = draw >= N - 1 ? x(N - 1) : x(Math.floor(draw)) + (x(Math.floor(draw) + 1) - x(Math.floor(draw))) * (draw - Math.floor(draw)); const area = d + `L${xe.toFixed(1)} ${P.b}L${x(0)} ${P.b}Z`;
+          return <><path d={area} fill="url(#pfdOil)" opacity={0.95} />
+            <clipPath id="pfdArea"><path d={area} /></clipPath>
+            <g clipPath="url(#pfdArea)" mask="url(#pfdSlickMask)" style={{mixBlendMode: 'screen'}} opacity={0.62}>
+              <g transform={`translate(${(-(t - AT) * 4).toFixed(1)} 0)`}><rect x={P.l} y={P.t - 40} width={P.r - P.l + 40} height={P.b - P.t + 60} filter="url(#pfdSlick)" /></g></g>
+            {[1000, 2000, 3000].map((v) => <line key={v} x1={P.l} x2={P.r} y1={y(v)} y2={y(v)} stroke={MIST} strokeWidth={0.6} opacity={0.22} />)}
+            <path d={d} fill="none" stroke="url(#pfdSheen)" strokeWidth={12} opacity={0.42} filter="url(#pfdSoft)" transform="translate(0 8)" /></>; })()}
         <path d={d} fill="none" stroke={STEEL} strokeWidth={2.5} strokeLinejoin="round" />
         {PFD.map(([yr, v], i) => i <= draw && <circle key={yr} cx={x(i)} cy={y(v)} r={yr === 2026 ? 6 : 4.5} fill={yr === 2026 ? WHITE : STEEL} stroke="#000" strokeWidth={2} />)}
         {/* 2008: the one-off rebate paid on top (a separate payment, its own dot) */}
@@ -66,8 +93,15 @@ export const Pfd: React.FC = () => {
     {zIn > 0 && <div style={{position: 'absolute', inset: 0, opacity: zIn}}>
       <Head t="A far larger resource" sub="one unit, counted out" />
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+        <defs><linearGradient id="ingotE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F6A25A" /><stop offset="0.5" stopColor={EMB.ember} /><stop offset="1" stopColor="#7A2A12" /></linearGradient>
+          <linearGradient id="ingotS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E4E9EF" /><stop offset="0.5" stopColor={STEEL} /><stop offset="1" stopColor="#4A5260" /></linearGradient></defs>
         {Array.from({length: NSQ}, (_, i) => { const cx = i % G.cols, cy = Math.floor(i / G.cols), on = smooth(u01(fill - i, 0, 1)); if (on <= 0) return null;
-          return <rect key={i} x={G.x + cx * (G.cell + G.gap)} y={G.y + cy * (G.cell + G.gap)} width={G.cell} height={G.cell} rx={2} fill={i === 0 ? STEEL : EMB.ember} opacity={i === 0 ? 1 : 0.9 * on} />; })}
+          // sparkle (#37): money counted out as metal. Each square is a small cast ingot in the old colours (the fund in steel, the
+          // world's labour income in ember-gold), lit from the top left with a bevelled top face
+          const X = G.x + cx * (G.cell + G.gap), Y = G.y + cy * (G.cell + G.gap);
+          return <g key={i} opacity={i === 0 ? 1 : 0.95 * on}><rect x={X} y={Y} width={G.cell} height={G.cell} rx={2} fill={i === 0 ? 'url(#ingotS)' : 'url(#ingotE)'} />
+            <rect x={X + 3} y={Y + 3} width={G.cell - 6} height={G.cell - 9} rx={1.5} fill="#FFFFFF" opacity={0.13} />
+            <rect x={X} y={Y + G.cell - 3} width={G.cell} height={3} fill="#000" opacity={0.35} /></g>; })}
         <rect x={G.x - 5} y={G.y - 5} width={G.cell + 10} height={G.cell + 10} fill="none" stroke={WHITE} strokeWidth={1.5} opacity={a(cSame)} />
       </svg>
       <div style={{position: 'absolute', left: G.x, top: G.y - 64, fontFamily: F_MACHINE, fontSize: 22, color: WHITE, opacity: a(cSame)}}>
