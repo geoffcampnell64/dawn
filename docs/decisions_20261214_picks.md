@@ -46,3 +46,4 @@ Still open on the page: the ending, the chart fixes as a whole, the text edits, 
 - Heart/stroke real images + body option (b): approved, merged (4bc873d); whole-body trials now EXPERT FORECAST.
 - #112 languages: Geoff happy with the change. Kept as built (Glottolog AES threatened-or-worse = 4,082 of 6,712, about 6 in 10, gold; the narrated "more than 4 in 10" stays true). The "match 4 in 10" alternative does not exist in the data: shifting-or-worse is 2,484 (37 %), under 4 in 10.
 - Cold open: V1 question + answer C "voice" recorded as L2; J4 (Part Three -> Four) stays a hard cut.
+- Solar panel (P4 Price, Blender): Geoff "it's perfect" — keep the 12 cm gap, no re-render.
