@@ -46,7 +46,7 @@ export const TODAY = 2026 + 11.5 / 12;
 const PIN = 2027.5, SI: [number, number] = [2028, 2030], SLIP = 3;           // the premise: 2027; superintelligence 2028-29; slip 3 years
 const PIN_TOP = 618, FIG_Y = 596;                                           // pin head; the figures' ground line
 const P100 = 150;                                                           // forecast height scale: 100% = 150 px above the ruler
-const PH = 150, GROW = 3.2;                                                 // the person's height (px); the mind's final multiple
+const PH = 150, GROW = 3.6;                                                 // the person's height (px); the mind's final multiple (v2: bigger, Geoff)
 const settle = (t: number) => ease(Math.max(0, Math.min(1, t)));
 const inOut = (t: number) => easeInOut(Math.max(0, Math.min(1, t)));
 const arrive = Easing.bezier(0.34, 1.3, 0.64, 1);                          // the pin: a short overshoot, then rest
@@ -79,7 +79,9 @@ export const rulerCues = () => ({
  *  hand-off). `out` fades the B1 layer, `rulerO` the ruler itself (it dissolves into Premise's axis). Drawn inside Premise's push. */
 export const RulerSet: React.FC<{T: number; xp: (y: number) => number; ty: number; out: number; rulerO: number}> = ({T, xp, ty, out, rulerO}) => {
   const c = useMemo(rulerCues, []);
-  const mind = useMemo(() => buildMind(2027, 1500, 0, 80, true), []);
+  // v2 (Geoff 14 Dec: "it should be moving, and look smarter once it gets bigger"): the mind's own clock runs through its growth, so
+  // neurons are born and its clusters regroup as it grows (denser, busier = smarter), then keeps living at 1x; it breathes and bobs.
+  const mind = useMemo(() => buildMind(2027, 2200, 0, 40, true), []);
   const person = useMemo(() => buildPerson(3), []);
   const pv = 0.815 * PH * person.hs;                                        // the person's drawn height (People.tsx: head over shoulders)
   // the mind's vertical extent in its own units (3rd-97th percentile of its neurons' rest positions), so "same height" is measured
@@ -87,6 +89,11 @@ export const RulerSet: React.FC<{T: number; xp: (y: number) => number; ty: numbe
     const ys: number[] = [];
     for (let i = 0; i < mind.n; i++) if (mind.cl[i] >= 0) ys.push(mind.py[i] + mind.anchors[mind.cl[i]][0][1]);
     ys.sort((a, b) => a - b); return [ys[Math.floor(ys.length * 0.03)], ys[Math.floor(ys.length * 0.97)]];
+  }, [mind]);
+  const extX = useMemo(() => {
+    const xs: number[] = [];
+    for (let i = 0; i < mind.n; i++) if (mind.cl[i] >= 0) { const A = mind.anchors[mind.cl[i]][0], x = mind.px[i] + A[0], z = mind.pz[i] + A[2]; xs.push(Math.hypot(x, z)); }
+    xs.sort((a, b) => a - b); const h = xs[Math.floor(xs.length * 0.97)]; return [-h, h];   // screen half-width under any yaw
   }, [mind]);
 
   // ---- timings ----
@@ -96,7 +103,8 @@ export const RulerSet: React.FC<{T: number; xp: (y: number) => number; ty: numbe
   const mindA = settle(lin(T, c.mind, c.mind + 0.7)), perA = settle(lin(T, c.person, c.person + 0.7));
   const bandK = settle(lin(T, c.band, c.band + 1.0));
   const g = inOut(lin(T, c.grow, c.grow + 2.4));                            // the mind grows: equal skill -> far beyond
-  const slide = inOut(lin(T, c.slip, c.slip + 2.2)), ghostA = snap(lin(T, c.slip, c.slip + 0.3)) * (1 - inOut(lin(T, c.later + 0.5, c.later + 1.3)));
+  // v2 (Geoff): on the slip the pin, band and figures slide right as one; what they leave behind fades to black (no ghost stays)
+  const slide = inOut(lin(T, c.slip, c.slip + 2.2)), ghostA = snap(lin(T, c.slip, c.slip + 0.3)), leftA = 1 - inOut(lin(T, c.slip + 0.2, c.slip + 1.8));
   const anthK = settle(lin(T, c.anth, c.anth + 0.8)), aifK = settle(lin(T, c.aif, c.aif + 1.4)), espK = settle(lin(T, c.espai, c.espai + 1.6));
   const evenA = anthK;                                                      // the even-odds line arrives with the first forecast
   // text: full on its cue; the one it replaces recedes (0.45) or leaves
@@ -114,18 +122,22 @@ export const RulerSet: React.FC<{T: number; xp: (y: number) => number; ty: numbe
   const yP = (p: number) => ty - p * P100;
   const mindH = pv * (1 + (GROW - 1) * g);                                  // the mind's drawn height (equal to the person's at g = 0)
   const R = mindH / (ext[1] - ext[0]);                                      // drawMind radius for that drawn height
-  const mx = xPin + 50 + (xp(2030.3) - xPin - 50) * g, my = FIG_Y - ext[1] * R;  // feet on the ground line; drifts over the band as it grows
+  // v2: as it grows it steps back and stands BEHIND the person, towering over them (drawn under the person)
   const px = xPin - 60;
-  const dimSlip = 1 - 0.65 * ghostA;                                        // the figures in place step back while their copy moves
+  const xHalf = 0.5 * (extX[1] - extX[0]) * R, xMid = 0.5 * (extX[0] + extX[1]) * R;   // keep the whole mind inside the frame (left margin 70 px)
+  const mx = Math.max(xPin + 50 + (px + 30 - xPin - 50) * g, 70 + xHalf - xMid), my = FIG_Y - ext[1] * R + 6 * Math.sin(T * 0.8) * (0.4 + 0.6 * g);
+  const dimSlip = leftA;                                                    // the figures left behind fade to black
 
   // ---- canvases: the person (+ ghost), the mind, the ghost mind ----
   const people = useCanvas((ctx) => {
     if (out <= 0) return;
     if (perA > 0) drawPerson(ctx, person, T, px, FIG_Y, PH, {alpha: perA * out * dimSlip});
-    if (ghostA > 0 && perA > 0) drawPerson(ctx, person, T, px + dxSlip, FIG_Y, PH, {alpha: 0.5 * ghostA * out});
+    if (ghostA > 0 && perA > 0) drawPerson(ctx, person, T, px + dxSlip, FIG_Y, PH, {alpha: ghostA * out});
   }, [T, out, ghostA, dxSlip, dimSlip]);
-  const mindC = useCanvas((ctx) => { if (mindA > 0 && out > 0) drawMind(ctx, mind, 3 + T, mx, my, R * (0.85 + 0.15 * mindA), COOL); }, [T, mx, my, R, mindA, out]);
-  const ghostC = useCanvas((ctx) => { if (ghostA > 0 && mindA > 0 && out > 0) drawMind(ctx, mind, 3 + T, mx + dxSlip, my, R, COOL); }, [T, ghostA, dxSlip, mx, my, R, out]);
+  const ms = 2 + (T - c.mind) + 26 * g;                                       // the mind's clock: 26 s of its life pass during the growth
+  const breathe = 1 + 0.025 * Math.sin(T * 1.3);
+  const mindC = useCanvas((ctx) => { if (mindA > 0 && out > 0) drawMind(ctx, mind, ms, mx, my, R * (0.85 + 0.15 * mindA) * breathe, COOL); }, [T, mx, my, R, mindA, out]);
+  const ghostC = useCanvas((ctx) => { if (ghostA > 0 && mindA > 0 && out > 0) drawMind(ctx, mind, ms, mx + dxSlip, my, R * breathe, COOL); }, [T, ghostA, dxSlip, mx, my, R, out]);
 
   // ---- the ruler (HeatFrames Ruler, drawn on) ----
   const X0 = 2026, X1 = 2042, xEnd = xp(X0) + (xp(X1) - xp(X0)) * draw;
@@ -190,13 +202,13 @@ export const RulerSet: React.FC<{T: number; xp: (y: number) => number; ty: numbe
           <rect x={xp(ANTH) - 2} y={yP(0.5 + 0.25 * anthK)} width={4} height={(0.5 + 0.25 * anthK) * P100 * anthK} fill="url(#b1anth)" />
           <circle cx={xp(ANTH)} cy={yP(0.5)} r={5} fill={SRC.anth} opacity={anthK} />
         </g>}
-        {marks(0, 1)}
-        {ghostA > 0 && marks(dxSlip, 0.35 * ghostA)}
+        {marks(0, leftA)}
+        {ghostA > 0 && marks(dxSlip, ghostA)}
       </g>
     </svg>
-    <div style={{position: 'absolute', inset: 0, opacity: out}}>{people}</div>
     <div style={{position: 'absolute', inset: 0, opacity: mindA * out * dimSlip}}>{mindC}</div>
-    <div style={{position: 'absolute', inset: 0, opacity: 0.55 * ghostA * out}}>{ghostC}</div>
+    <div style={{position: 'absolute', inset: 0, opacity: ghostA * out}}>{ghostC}</div>
+    <div style={{position: 'absolute', inset: 0, opacity: out}}>{people}</div>
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <g opacity={out} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}>
         {pinLabA > 0 && <g opacity={pinLabA}><Tag x={xPin + 16} y={PIN_TOP + 10} t="automated AI researcher" size={30} /></g>}
