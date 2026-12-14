@@ -20,6 +20,8 @@ Page: https://claude.ai/artifact/K13L5SuhGoWg3gpcEeq1HF (db decisions_1214/picks
 | **Chart #18, "In the gap: one year, 2035" (P1C Fleet, 78.3 s)** | **Keep Now** ("18 old"). |
 | **Chart #63, "Deaths averted" (P3B Charts, 229.44 s)** | **Keep Now** ("old 63"); it also keeps the SIMULATION mark (his page pick). |
 
+**Correction (Geoff, 14 Dec): his "old" picks above (#5, #6, #9, #16, #18, #63) are about chart COLOUR only: keep each chart's old colours and look, but apply the planned TEXT changes to all of them.** ("sorry all the commands I'm sending are about chart colour, please change the text for all of those")
+
 Geoff, 14 Dec: "we're taking out all the unique parts of each graph! why???" The planned set mixed real fixes with style changes from the data-viz review. Proposed: redo as fixes only (wrong numbers, missing marks, legibility, subtitle band), keep every chart's own look; style changes go on a separate opt-in list. Awaiting his go.
 
 Still open on the page: the ending, the chart fixes as a whole, the text edits, the forecast/simulation rule, the five ambient clips.
