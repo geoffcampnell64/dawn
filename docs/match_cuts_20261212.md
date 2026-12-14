@@ -5,12 +5,51 @@ up with the globe… the coin could, through a camera shot, fade into it", and c
 (14 Dec): the coin becomes the recurring thread at chapter changes, and the film's last image is the coin landing and spinning on its
 edge, cut to black before it settles.
 
-Code: worktree `agent-aa97209cbef4b1ae1`, fast-forwarded to main `685d6e4` (all paced sections; 14 Dec action plan). The patch applies
-cleanly on top (checked against 685d6e4).
-Patch: `review/match_cuts/match_cuts.diff` (motion/src, tools/edit/assemble_film_v3.sh, render_queue/held/9p0_COIN-END_v01.sh; tools/coin/coin_land.py v2 is main's own, unchanged). Nothing committed; no code in the main tree was edited (only this doc and review/match_cuts/ are written there).
+Code: worktree `agent-aa97209cbef4b1ae1`, fast-forwarded to main `4f2540a` (all paced sections; 14 Dec action plan). The patch applies
+cleanly on top (checked against 4f2540a).
+Patch: `review/match_cuts/match_cuts.diff` (motion/src, tools/edit/assemble_film_v3.sh, render_queue/held/9p0_COIN-END_v01.sh and 9p1_COIN-DAWN_v01.sh, tools/coin/coin_dawn.py). Nothing committed; no code in the main tree was edited (only this doc and review/match_cuts/ are written there).
 Previews: `review/match_cuts/<join>.mp4` (960x540, about 3 s each side of the join, no sound) + `<join>_sheet.jpg` (keyframes, time
 from the cut). `<join>_BEFORE.mp4` is the same join cut from the current renders, for A/B. The previews were rendered just before the
 merge. The merge touched none of the frames shown.
+
+## J2-B v3: the rim ignites, done as a dawn from orbit (Geoff's pick, 14 Dec)
+
+Geoff picked J2-B and asked for it to be done better. My own critique of v2 was that near edge-on there is little face to drop, so it
+read as "the rim turns red and lands". v3 makes it a sunrise seen from the planet's night side.
+Preview: `review/match_cuts/J2B_v3_rim_into_P2.mp4`, `J2B_v3_rim_into_P2_BEFORE_AFTER.mp4` (current film | v3) and `_sheet.jpg`.
+Code: `cardout/CoinDawn.tsx` (new), `sectionC/SectionC.tsx` (j2 = 'dawn', now the default in `cardout/variant.ts`). The P2A card uses
+`COIN_ENTER`, as before. New coin move: `tools/coin/coin_dawn.py` (the same Blender coin, blender_coin.py untouched, a new light and
+camera only). Held job: `render_queue/held/9p1_COIN-DAWN_v01.sh` (1080p, 32 samples + denoise).
+
+s = seconds before the cut:
+- **2.5:** a cut on the coin, from c12_coin.mp4 to COIN-DAWN. Frame 1 continues C12 exactly: same camera, the coin where C12 has it,
+  turning at C12's 36°/s. Edge-on still falls on "took".
+- **2.5 → 0.9:** the light sets behind the coin. It starts at COIN-TURN's key position and swings round the right side, low, to
+  behind. Night falls across the face as it turns its dark side (tails) to the lens. The camera pushes in and down along the coin's
+  axis, with lens shift, until the lit top of the edge (the crescent) lies on the Part Two card's limb. In the comp, the fitted rim
+  (centre 1289, 1885, R 1070) is carried onto the limb as it looks with heat only at the rim (1289, 1872, R 1024).
+- **0.9 → 0.6:** the dark face hands over to the planet's night side (dark to dark; China's coast lights come up). The crescent stays.
+- **0.78 → 0.5:** the sun breaks over the rim at one point, 4° right of the crest: a hard bead in the cards' palette (near-white core
+  → amber → orange → red), flattened along the tangent, with no streaks or rings. It is gone by the cut.
+- **0.65 → 0.05:** from that point the ignition runs both ways along the limb like a terminator. The card's heat rim is revealed by an
+  angular wipe centred on the planet, and it consumes the coin's crescent as it goes.
+- **Card 0 → 1.2 s:** the heat blooms inward from the burning limb (`COIN_ENTER`); the type arrives as on every card.
+
+**For Geoff to decide:**
+1. The dark face that turns to the lens is the tails (skulls) side, because the turn's direction is fixed by C12. Lit only by the
+   environment it reads as night-side relief, not as skulls; the coin's heads face cannot be turned to the lens without reversing the
+   turn.
+2. A new render of the coin is needed: COIN-DAWN at 1080p (66 frames, 32 samples) before the film render. The preview uses the
+   960x540, 16-sample test render.
+3. The heat spreads from the sunrise point **along the rim**; the inward bloom on the card stays radial (the card's own bloom).
+   Making the inward spread start from the same point would need a second Earth layer in the card's first second (CardExit); it is
+   possible but not built.
+4. At s ≈ 1.6 the tails face catches the key for about 0.3 s as it turns through the light, before night falls. That moment is the
+   coin itself, not a graphic. Then, for about 0.5 s, the coin is lit only by the steel's sunrise reflections (env 0.4), and the comp
+   lifts it ×6 so its relief sparkles like a night side instead of going to black. With the light set earlier (`--lf`), the skull
+   glint gets shorter but the black stretch gets longer.
+5. The coin's reeded edge reads as a beaded line in close-up. The comp blurs it into one line of light (up to 5 px) as it reaches the
+   limb. At 1080p, check that it does not read as a dotted mark.
 
 ## v2 (14 Dec, after Geoff's review of the previews)
 
@@ -78,7 +117,7 @@ each card line (every Part line starts at 1.0 s; P7's L135 starts at 3.5 s). Not
 | Join | Now | Proposed | Length | Status |
 |---|---|---|---|---|
 | In P1 (inside OPENING) | coin → burst → title → card, continuous | keep | – | good |
-| **In P2** (SECTION-C → P2A) | coin edge-on, hard cut | **v2: the coin's face becomes the planet (J2-A)**, or the rim ignites (J2-B) | 2.6 s | **prototypes J2-A, J2-B** |
+| **In P2** (SECTION-C → P2A) | coin edge-on, hard cut | **v3 (Geoff's pick, J2-B): dawn from orbit, the rim ignites from one point** (v2: J2-A, J2-B) | 2.5 s | **prototype J2-B v3** |
 | **In P3** (P2B → P3A) | coin dips to black, cut | **v2: the orb in the hand becomes the globe** | 2.6 s | **prototype J3** |
 | **In P4** (P3B → P4) | lifespan chart, hard cut | **the chart's year axis becomes the Gap Ruler** | 1.9 s + 0.9 s | **prototype J4** |
 | **In P5** (P4 → P5) | ITER pit, hard cut | **the pit goes to heat vision and dissolves into the card** | 2.0 s | **prototype J5** |
