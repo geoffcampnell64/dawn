@@ -88,3 +88,7 @@ review/match_cuts/*.mp4
 review/stutter/*.mp4
 .claude/
 review/stutter/data/*.log
+review/stutter/frames/
+review/stutter/data/*.npz
+review/stutter/data/new/
+review/stutter/data/public/

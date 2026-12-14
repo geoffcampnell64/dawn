@@ -1,0 +1,147 @@
+== OPENING: 1044 fr; isolated repeats 2, drops 10
+  drop     11.29-  17.29s film  0:11.29 n=  6 every= 28.0 reg=0.20 r=1.44 motion=0.78
+  drop     24.88-  26.29s film  0:24.88 n=  3 every= 17.0 reg=0.00 r=1.75 motion=5.1
+== SECTION-A: 3892 fr; isolated repeats 16, drops 35
+  drop      0.00-   1.50s film  0:43.50 n=  3 every= 18.0 reg=0.00 r=1.47 motion=1.41
+  repeat    2.33-   4.92s film  0:45.83 n=  6 every=  5.0 reg=0.60 r=0.20 motion=2.83
+  drop     22.96-  25.00s film  1:06.46 n=  7 every=  6.0 reg=0.33 r=1.62 motion=1.07
+  freeze   85.50-  85.88s film  2:09.00 n=  9 every=  0.0 reg=0.00 r=0.00 motion=23.01
+  drop    115.00- 116.71s film  2:38.50 n=  8 every=  5.0 reg=0.43 r=2.51 motion=1.2
+  freeze  119.58- 120.12s film  2:43.08 n= 13 every=  0.0 reg=0.00 r=0.00 motion=0.94
+  drop    155.29- 156.21s film  3:18.79 n=  3 every= 11.0 reg=1.00 r=1.37 motion=0.23
+== SECTION-B: 3948 fr; isolated repeats 13, drops 22
+  drop     50.33-  50.67s film  4:16.00 n=  3 every=  4.0 reg=0.00 r=1.35 motion=0.77
+  drop    130.29- 132.38s film  5:35.96 n=  5 every= 15.0 reg=0.50 r=1.39 motion=0.39
+  repeat  157.71- 164.33s film  6:03.38 n= 11 every= 13.0 reg=0.20 r=0.16 motion=0.92
+  drop    161.38- 162.67s film  6:07.04 n=  3 every= 15.5 reg=0.00 r=1.68 motion=0.85
+== SECTION-C: 2544 fr; isolated repeats 6, drops 128
+  drop      3.17-   6.08s film  6:13.33 n= 26 every=  2.0 reg=0.92 r=1.39 motion=5.19
+  drop     11.08-  14.96s film  6:21.25 n= 23 every=  4.0 reg=0.95 r=1.34 motion=0.87
+  drop     32.04-  40.21s film  6:42.21 n= 36 every=  4.0 reg=0.91 r=1.81 motion=6.29
+  freeze   40.46-  41.17s film  6:50.62 n= 17 every=  0.0 reg=0.00 r=0.00 motion=6.19
+  drop     48.75-  51.83s film  6:58.92 n=  5 every= 13.0 reg=0.75 r=6.01 motion=0.16
+  drop     74.42-  79.46s film  7:24.58 n= 29 every=  4.0 reg=0.96 r=1.71 motion=5.34
+  freeze   79.67-  80.54s film  7:29.83 n= 21 every=  0.0 reg=0.00 r=0.00 motion=7.16
+== P2A: 5325 fr; isolated repeats 26, drops 47
+  repeat   55.12-  57.54s film  8:51.29 n=  4 every= 26.0 reg=0.33 r=0.65 motion=0.31
+  freeze   63.29-  65.62s film  8:59.46 n= 56 every=  0.0 reg=0.00 r=0.00 motion=1.86
+  freeze   70.58-  71.54s film  9:06.75 n= 23 every=  0.0 reg=0.00 r=0.00 motion=5.17
+  drop     78.88-  80.04s film  9:15.04 n=  3 every= 14.0 reg=0.00 r=1.52 motion=0.26
+  freeze   82.33-  82.88s film  9:18.50 n= 13 every=  0.0 reg=0.00 r=0.00 motion=2.75
+  repeat   89.54-  90.62s film  9:25.71 n=  3 every= 13.0 reg=0.00 r=0.60 motion=4.04
+  drop    106.08- 108.21s film  9:42.25 n=  3 every= 25.5 reg=0.00 r=1.59 motion=0.61
+  freeze  138.79- 139.04s film 10:14.96 n=  6 every=  0.0 reg=0.00 r=0.00 motion=1.52
+  drop    169.29- 170.88s film 10:45.46 n=  3 every= 19.0 reg=0.00 r=1.76 motion=0.09
+  drop    186.67- 186.83s film 11:02.83 n=  3 every=  2.0 reg=1.00 r=1.44 motion=0.2
+  drop    208.88- 218.88s film 11:25.04 n= 23 every=  8.0 reg=0.23 r=1.69 motion=3.81
+  freeze  215.58- 216.08s film 11:31.75 n= 12 every=  0.0 reg=0.00 r=0.00 motion=5.59
+  repeat  219.67- 221.71s film 11:35.83 n=  6 every=  6.0 reg=0.60 r=0.60 motion=0.48
+== P2B: 7329 fr; isolated repeats 15, drops 118
+  drop      3.33-  14.62s film 11:41.38 n= 15 every= 19.0 reg=0.00 r=1.46 motion=0.24
+  freeze   23.54-  25.08s film 12:01.58 n= 37 every=  0.0 reg=0.00 r=0.00 motion=1.35
+  freeze   34.12-  36.00s film 12:12.17 n= 45 every=  0.0 reg=0.00 r=0.00 motion=6.17
+  repeat   54.83-  56.83s film 12:32.88 n=  9 every=  7.0 reg=0.75 r=0.38 motion=0.23
+  freeze   65.12-  67.29s film 12:43.17 n= 52 every=  0.0 reg=0.00 r=0.00 motion=6.17
+  drop     96.62- 100.50s film 13:14.67 n=  7 every= 14.5 reg=0.83 r=2.13 motion=0.96
+  drop    153.62- 160.12s film 14:11.67 n= 28 every=  4.0 reg=0.89 r=1.77 motion=1.94
+  drop    209.54- 210.54s film 15:07.58 n=  3 every= 12.0 reg=0.00 r=1.61 motion=7.71
+  drop    213.00- 224.62s film 15:11.04 n= 40 every=  4.0 reg=0.72 r=1.48 motion=2.59
+  freeze  225.08- 225.42s film 15:23.12 n=  8 every=  0.0 reg=0.00 r=0.00 motion=3.86
+  drop    258.79- 262.79s film 15:56.83 n=  5 every= 24.0 reg=1.00 r=1.73 motion=2.9
+  freeze  267.75- 274.46s film 16:05.79 n=161 every=  0.0 reg=0.00 r=0.00 motion=1.62
+== P3A: 4998 fr; isolated repeats 15, drops 73
+  drop     38.88-  42.88s film 17:22.29 n= 12 every=  8.0 reg=0.27 r=1.42 motion=0.42
+  drop     73.21-  73.96s film 17:56.62 n=  3 every=  9.0 reg=0.00 r=1.81 motion=0.16
+  freeze   92.88-  98.88s film 18:16.29 n=144 every=  0.0 reg=0.00 r=0.00 motion=2.45
+  freeze  101.54- 102.75s film 18:24.96 n= 29 every=  0.0 reg=0.00 r=0.00 motion=0.67
+  drop    112.75- 114.42s film 18:36.17 n=  4 every= 16.0 reg=0.33 r=1.58 motion=1.56
+  repeat  124.92- 125.96s film 18:48.33 n=  3 every= 12.5 reg=0.00 r=0.04 motion=1.23
+  drop    183.46- 184.08s film 19:46.88 n=  5 every=  3.5 reg=0.50 r=1.42 motion=0.3
+  drop    187.08- 191.17s film 19:50.50 n= 13 every=  8.0 reg=1.00 r=2.99 motion=1.04
+  drop    197.04- 199.58s film 20:00.46 n=  4 every= 12.0 reg=0.67 r=1.48 motion=0.6
+  repeat  198.79- 200.29s film 20:02.21 n=  3 every= 18.0 reg=0.00 r=0.61 motion=1.74
+  drop    202.62- 207.46s film 20:06.04 n=  9 every= 14.5 reg=0.00 r=1.71 motion=0.69
+== P3B: 6586 fr; isolated repeats 18, drops 63
+  drop     39.83-  43.33s film 20:51.50 n=  7 every= 13.5 reg=0.00 r=1.45 motion=0.14
+  freeze   81.12-  81.88s film 21:32.79 n= 18 every=  0.0 reg=0.00 r=0.00 motion=5.62
+  drop    101.71- 102.04s film 21:53.38 n=  3 every=  4.0 reg=1.00 r=2.33 motion=0.09
+  drop    112.21- 118.38s film 22:03.88 n= 20 every=  4.0 reg=0.58 r=1.42 motion=0.78
+  freeze  145.46- 146.08s film 22:37.12 n= 15 every=  0.0 reg=0.00 r=0.00 motion=9.13
+  drop    162.25- 162.92s film 22:53.92 n=  5 every=  4.0 reg=1.00 r=1.39 motion=1.2
+  freeze  164.00- 165.92s film 22:55.67 n= 46 every=  0.0 reg=0.00 r=0.00 motion=1.42
+  drop    167.17- 167.38s film 22:58.83 n=  3 every=  2.5 reg=1.00 r=2.16 motion=0.21
+  repeat  180.38- 180.58s film 23:12.04 n=  3 every=  2.5 reg=1.00 r=0.67 motion=0.2
+  drop    190.50- 194.04s film 23:22.17 n=  6 every= 20.0 reg=0.20 r=1.46 motion=0.16
+  drop    197.88- 199.33s film 23:29.54 n=  3 every= 17.5 reg=0.00 r=1.39 motion=0.16
+  freeze  246.38- 249.12s film 24:18.04 n= 66 every=  0.0 reg=0.00 r=0.00 motion=2.26
+== P4: 6520 fr; isolated repeats 64, drops 88
+  repeat    5.92-   9.21s film 24:52.00 n= 29 every=  3.0 reg=0.96 r=0.48 motion=1.0
+  repeat   13.62-  15.29s film 24:59.71 n=  6 every=  8.0 reg=0.20 r=0.59 motion=0.12
+  freeze   23.67-  24.42s film 25:09.75 n= 18 every=  0.0 reg=0.00 r=0.00 motion=11.57
+  drop     69.33-  73.83s film 25:55.42 n= 28 every=  4.0 reg=1.00 r=1.67 motion=3.5
+  freeze   74.04-  75.04s film 26:00.12 n= 24 every=  0.0 reg=0.00 r=0.00 motion=3.65
+  repeat   76.17-  77.75s film 26:02.25 n=  6 every=  3.0 reg=0.60 r=0.01 motion=0.24
+  drop     78.04-  81.00s film 26:04.12 n=  7 every=  2.5 reg=0.67 r=1.51 motion=0.27
+  drop    106.50- 106.96s film 26:32.58 n=  4 every=  4.0 reg=1.00 r=1.34 motion=4.43
+  drop    138.79- 140.17s film 27:04.88 n=  3 every= 16.5 reg=0.00 r=1.33 motion=0.26
+  drop    163.04- 165.67s film 27:29.12 n=  6 every=  8.0 reg=0.20 r=1.42 motion=1.81
+  freeze  166.71- 168.33s film 27:32.79 n= 39 every=  0.0 reg=0.00 r=0.00 motion=1.11
+  freeze  177.50- 178.12s film 27:43.58 n= 15 every=  0.0 reg=0.00 r=0.00 motion=1.61
+  drop    187.62- 188.42s film 27:53.71 n=  3 every=  9.5 reg=0.00 r=1.63 motion=2.82
+  repeat  188.29- 189.38s film 27:54.38 n=  4 every=  9.0 reg=0.33 r=0.58 motion=2.25
+  drop    242.04- 248.42s film 28:48.12 n= 12 every=  9.0 reg=0.09 r=1.83 motion=2.48
+  repeat  243.75- 245.12s film 28:49.83 n=  4 every= 11.0 reg=0.33 r=0.58 motion=4.16
+  drop    251.42- 253.21s film 28:57.50 n=  5 every=  9.5 reg=0.00 r=2.51 motion=0.26
+  drop    269.42- 271.25s film 29:15.50 n=  3 every= 22.0 reg=0.00 r=1.67 motion=0.57
+== P5: 7456 fr; isolated repeats 41, drops 131
+  drop      5.96-  15.75s film 29:23.71 n= 16 every= 16.0 reg=0.13 r=1.78 motion=2.48
+  repeat   11.33-  12.58s film 29:29.08 n=  3 every= 15.0 reg=0.00 r=0.64 motion=2.63
+  freeze   14.46-  14.88s film 29:32.21 n= 10 every=  0.0 reg=0.00 r=0.00 motion=2.88
+  repeat   15.50-  17.12s film 29:33.25 n=  4 every=  6.0 reg=0.33 r=0.55 motion=0.14
+  drop     38.50-  46.58s film 29:56.25 n= 10 every= 24.0 reg=0.56 r=1.71 motion=1.32
+  drop     50.04-  51.17s film 30:07.79 n=  3 every= 13.5 reg=0.00 r=1.46 motion=0.21
+  drop     68.42-  83.04s film 30:26.17 n= 25 every= 12.0 reg=0.12 r=1.41 motion=0.61
+  drop     96.42-  96.88s film 30:54.17 n=  3 every=  5.5 reg=0.00 r=1.34 motion=9.75
+  repeat   97.25- 105.88s film 30:55.00 n= 21 every=  7.5 reg=0.10 r=0.66 motion=0.72
+  drop    107.58- 109.92s film 31:05.33 n=  7 every=  7.5 reg=0.33 r=1.35 motion=0.32
+  drop    162.54- 168.42s film 32:00.29 n= 22 every=  4.0 reg=0.52 r=1.48 motion=2.7
+  freeze  168.71- 171.58s film 32:06.46 n= 69 every=  0.0 reg=0.00 r=0.00 motion=3.07
+  drop    201.88- 202.25s film 32:39.62 n=  3 every=  4.5 reg=0.00 r=1.65 motion=2.31
+  drop    224.08- 226.42s film 33:01.83 n=  6 every=  8.0 reg=0.80 r=1.41 motion=1.13
+  freeze  242.04- 244.58s film 33:19.79 n= 61 every=  0.0 reg=0.00 r=0.00 motion=1.14
+  drop    256.83- 260.62s film 33:34.58 n= 14 every=  8.0 reg=0.38 r=1.39 motion=0.24
+  drop    283.75- 286.08s film 34:01.50 n=  7 every=  8.0 reg=0.00 r=1.46 motion=0.45
+== P6: 6130 fr; isolated repeats 23, drops 111
+  drop      7.88-   8.50s film 34:36.29 n=  4 every=  4.0 reg=0.67 r=1.95 motion=0.71
+  freeze   33.71-  51.71s film 35:02.12 n=432 every=  0.0 reg=0.00 r=0.00 motion=0.86
+  drop     60.00-  64.46s film 35:28.42 n=  6 every= 18.0 reg=0.20 r=1.51 motion=0.13
+  drop     67.88-  80.17s film 35:36.29 n= 62 every=  4.0 reg=0.92 r=1.70 motion=3.68
+  freeze   92.17-  95.04s film 36:00.58 n= 69 every=  0.0 reg=0.00 r=0.00 motion=1.41
+  freeze  100.79- 106.08s film 36:09.21 n=127 every=  0.0 reg=0.00 r=0.00 motion=0.89
+  drop    107.54- 115.08s film 36:15.96 n= 17 every=  9.5 reg=0.00 r=1.43 motion=0.61
+  drop    122.33- 123.79s film 36:30.75 n=  4 every= 15.0 reg=0.67 r=1.61 motion=0.8
+  freeze  123.29- 123.54s film 36:31.71 n=  6 every=  0.0 reg=0.00 r=0.00 motion=0.94
+  drop    166.88- 171.12s film 37:15.29 n=  6 every= 22.0 reg=0.60 r=2.17 motion=0.09
+  repeat  209.46- 212.21s film 37:57.88 n=  6 every= 14.0 reg=0.20 r=0.35 motion=1.29
+  freeze  218.50- 220.00s film 38:06.92 n= 36 every=  0.0 reg=0.00 r=0.00 motion=3.2
+== P7: 5700 fr; isolated repeats 50, drops 162
+  drop     25.42-  27.42s film 39:09.25 n=  8 every=  4.0 reg=0.71 r=1.61 motion=1.01
+  drop     40.58-  51.46s film 39:24.42 n= 56 every=  4.0 reg=0.85 r=1.69 motion=8.11
+  drop     59.04-  61.12s film 39:42.88 n=  7 every=  3.5 reg=0.67 r=1.46 motion=0.19
+  drop     83.96-  84.83s film 40:07.79 n=  3 every= 10.5 reg=0.00 r=1.55 motion=0.94
+  repeat   93.79-  95.21s film 40:17.62 n=  3 every= 17.0 reg=0.00 r=0.52 motion=0.72
+  freeze  107.46- 107.71s film 40:31.29 n=  6 every=  0.0 reg=0.00 r=0.00 motion=11.88
+  drop    107.79- 119.42s film 40:31.62 n= 37 every=  4.0 reg=0.53 r=1.73 motion=0.95
+  repeat  116.50- 119.21s film 40:40.33 n=  4 every= 27.0 reg=0.33 r=0.59 motion=0.19
+  freeze  126.92- 127.88s film 40:50.75 n= 23 every=  0.0 reg=0.00 r=0.00 motion=6.24
+  repeat  128.33- 132.08s film 40:52.17 n= 10 every= 10.0 reg=1.00 r=0.00 motion=12.49
+  drop    138.75- 140.00s film 41:02.58 n=  3 every= 15.0 reg=0.00 r=3.52 motion=0.39
+  repeat  142.88- 144.08s film 41:06.71 n=  3 every= 14.5 reg=0.00 r=0.52 motion=0.45
+  drop    143.46- 145.92s film 41:07.29 n=  8 every=  7.0 reg=0.43 r=1.45 motion=0.39
+  drop    150.08- 154.46s film 41:13.92 n= 20 every=  4.0 reg=0.68 r=1.55 motion=0.62
+  repeat  212.75- 215.88s film 42:16.58 n=  6 every= 13.0 reg=0.80 r=0.33 motion=0.39
+  drop    217.83- 221.00s film 42:21.67 n=  4 every= 25.0 reg=1.00 r=1.54 motion=1.62
+  repeat  218.17- 221.50s film 42:22.00 n=  5 every= 20.0 reg=1.00 r=0.28 motion=1.81
+  repeat  227.08- 229.33s film 42:30.92 n=  3 every= 27.0 reg=1.00 r=0.61 motion=0.62
+== END: 72 fr; isolated repeats 0, drops 3
+  drop      1.25-   1.88s film 42:42.58 n=  3 every=  7.5 reg=0.00 r=1.33 motion=0.24
