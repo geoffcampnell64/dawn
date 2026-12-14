@@ -25,6 +25,7 @@ Page: https://claude.ai/artifact/K13L5SuhGoWg3gpcEeq1HF (db decisions_1214/picks
 | **Chart #99, "CO₂ emissions, simulation" (P6 Charts, 54.2 s)** | Text changes, AND make it look related to CO₂ and greenhouse gases: a slow rising warm haze under the line, density following emissions. Look otherwise kept. |
 | **Chart #104, "Holding the temperature" (P6 Code, 173.6 s)** | **Keep old look** (photo and emissions strips stay), text changes; lower labels moved out of the subtitle band. |
 | **Chart #108, "Mining vs rock bars" (P6 Weathering, 259.5 s)** | **Keep old style** (terrain background, photo-textured bars); only improve contrast against the background (scrim behind the plot, brighter axis and labels, bar edges). |
+| **Chart #112, "About 7,000 languages" (P7 Languages, 125.5 s)** | **Keep old style**; only slightly brighter (land, sea, dots +15–25%, same hues). |
 
 **Correction (Geoff, 14 Dec): his "old" picks above (#5, #6, #9, #16, #18, #63) are about chart COLOUR only: keep each chart's old colours and look, but apply the planned TEXT changes to all of them.** ("sorry all the commands I'm sending are about chart colour, please change the text for all of those")
 
