@@ -200,3 +200,38 @@ Each entry has: the narration it plays under (word times in seconds from the sta
 - Is the sunglint on the ocean directly below the star?
 - Is the atmosphere thin, not a thick glow?
 - Is the upper-left black?
+
+---
+
+## 6. P5-021c · the future coastline lined with greenhouses (satellite)
+
+**Narration (P5 L113):** "At the new price, coastlines from North Africa to the Gulf that are bare sand today can be lined with greenhouses@33:49 growing food all year." (after the real Almería images P5-021a/b)
+**Labels in code:** top-left (P5), so the upper-left quarter must be calm. SIMULATION tag top-right.
+
+**Reality brief**
+1. **What it is:** a future desert coastline seen from orbit, built out the way Almería (Spain) already is: the "sea of plastic", about 300 km² of greenhouses visible from space (Landsat, Sentinel-2).
+2. **What is there:**
+   - Thousands of rectangular greenhouses (50–150 m long; white, pale grey and silver roofs) packed in an irregular patchwork along the coast.
+   - Narrow access roads between them, a coastal highway, and small green irrigation reservoirs.
+   - Every 15–20 km, a seawater desalination plant: a cluster of white rectangular sheds, round tanks, a short pier with an intake.
+   - Around them, bare ochre sand and gravel, dry wadis, a few towns.
+3. **People:** none visible (orbit).
+4. **Objects:** only what a real satellite image would show. No futuristic domes, no glowing structures, no text.
+5. **Reference:** NASA Earth Observatory "Greenhouses of Almería" (Landsat) and Copernicus Sentinel-2 true-colour scenes of El Ejido; the Red Sea coast of Saudi Arabia or Egypt for the desert-coast geography.
+
+**Layout (top-down, true-colour, nadir)**
+- The coastline runs as a long diagonal from lower-left to upper-right across the whole frame.
+- Deep blue-turquoise sea fills the lower-right triangle. Bare ochre desert and a low brown mountain range fill the upper-left. The upper-left quarter stays desert texture only, as calm space for the labels.
+- The greenhouse belt (2–5 km wide) hugs the shore along the full diagonal, with two desalination plants on the shoreline at about one-third and two-thirds along.
+- The roofs catch the sun as a soft glint. Green crop rows show through a few open greenhouses and the reservoirs.
+- Scale: about 60–80 km of coast across the frame, the view of a Landsat or Sentinel-2 scene.
+
+**Prompt**
+`true-colour satellite image looking straight down on a desert coastline, the shoreline running diagonally from lower left to upper right across the whole frame, turquoise and deep blue sea in the lower right, bare ochre sand, gravel plains and a low brown mountain ridge in the upper left, a continuous belt two to five kilometres wide of thousands of rectangular greenhouses with white, pale grey and silver plastic roofs packed in an irregular patchwork along the shore like the greenhouses of Almería seen from space, thin access roads between them, small green irrigation reservoirs, two seawater desalination plants on the shore made of white rectangular sheds, round tanks and a short pier, soft sun glint on the greenhouse roofs, a coastal highway, a small town, no clouds, sharp detail like a Landsat or Sentinel-2 scene, natural colour --ar 16:9 --style raw --s 50`
+
+**Avoid:** domes, glowing structures, futuristic buildings, text, map labels, grid lines, clouds over the coast, a curved or circular coastline, green desert.
+**Check before keeping:**
+- Is the coast one clean diagonal?
+- Do the greenhouses read as small rectangles at the right scale (not giant blocks)?
+- Is the upper-left desert only?
+- Is there no text?
