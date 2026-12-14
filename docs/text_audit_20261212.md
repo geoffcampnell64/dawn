@@ -142,3 +142,84 @@ The T5 grep found no real hits. "honesty probe", "leverage" and "grain" are all 
 Also clipped: `p4/Chip.tsx:451`. The single-line 17 px source runs to x ≈ 1956.
 
 
+## (c) Systemic patterns and one-place fixes
+
+1. **Gap Ruler year.**
+   - **Where:** `type/HeatFrames.tsx` hard-codes 2028.8 at lines 71, 77 and 104. The value is copied into `p7/Card.tsx` (ruler, line 39), `p5/Review5.tsx:233` and `p7/Space.tsx:277,281`.
+   - **Fix:** export `THINK_X = 2028.2` and `THINK_LABEL = 'thinking · 2028'` from HeatFrames, next to the existing `PHYS_X`, and import both in the three copies. One edit then fixes all 10 Part-card appearances.
+
+2. **Source captions under 18 px.**
+   - **Where:** each kit sets its own size. 16 px: `sectionA/Charts.tsx:20` (`Caption`) and `sectionB/Premise.tsx` (`cap`). 17 px: `sectionA/voxelKit.tsx:103` (`Source`), `sectionA/Chips.tsx:16`, `sectionA/FeedbackLoop.tsx:292`, `sectionB/kit.tsx:45-48` (also used by Section C, P2A and P3A), `sectionC/ArmLine.tsx:44`, `p3a/Science.tsx:33`, `p3a/Intro.tsx:236`, `p3b/kit.tsx:64`, `p3b/Firsts.tsx:71`, `p4/Charts.tsx:14` and `p4/Fusion.tsx:20`. The p2a, p2b, p5, p6 and p7 kits are already at 18 px.
+   - **Fix:** change `fontSize` to 18 in each kit; that is 12 edits.
+   - **P4 needs more:** its `Src` is a single-line SVG `<text>` that cannot wrap, which is why `p4/Chip.tsx:451` is clipped. Make it a wrapping `<div>`, as the other kits use.
+
+3. **Simulation, forecast and illustration.**
+   - **The film's own key:** Section B separates "SIMULATED · my model" from "EXPERT FORECASTS · not simulated", and `p3b/Firsts.tsx:79` already shows a manual "EXPERT FORECASTS" tag.
+   - **Fix, step 1:** add `export const ForecastTag = (p) => <SimTag {...p} label="EXPERT FORECASTS" />` to `lib/SimTag.tsx`; the `label` prop already exists.
+   - **Step 2:** use it in `p3b/P3B.tsx:42`.
+   - **Step 3:** in P3B, replace "· simulation" with "· forecast" or "· this film's scenario" (rows flagged SIM).
+   - **Step 4:** use "illustrative", never "simulation", for drawings: `p4/Grid.tsx:291`, `p7/Space.tsx:144` and `p3b/Pushback.tsx:203-204`.
+   - **Missing tags:** add `<SimTag>` to `p5/Review5.tsx` (Capacity, Lines), `p6/Charts.tsx` (Emissions in the sim and removal stages, Ppm), `p6/Code.tsx` (Termination) and `p7/Failures.tsx`.
+
+4. **Credits on screen.**
+   - **Why the filter misses them:** `credits.ts` `onScreen()` drops a segment only if it mentions Pixabay, supplied footage or a generated still. Photographer names and CC licences pass through.
+   - **One-place fix:** extend the filter so it also strips parenthetical credits. Inside each kept segment, remove `\((?:photo:[^)]*|[^)]*\bCC BY[^)]*|[^)]*public domain\)|DoD photo[^)]*)\)`, and drop segments that are only `CC BY …`, `NIAID, public domain`, `CDC PHIL …` or `UCL London Centre for Nanotechnology`.
+   - **Then:** route `p3a/Intro.tsx:237` and `p3b/Firsts.tsx` `cr` through it. The Firsts credits should simply be removed, because the `cr` strings are only credits.
+   - **Decision for Geoff:** `credits.ts` says agency credits stay on screen, and the brief says all footage credits go to the description. The tables follow the brief and keep only an agency name that identifies evidence, such as JWST, DSCOVR or ISS.
+
+5. **Internal ids in captions.** Edit the strings by hand, using the rewrites in the tables.
+
+   | Pattern | Where |
+   |---|---|
+   | `simulation (v5)` | Premise, HallV3, Fleet |
+   | `(wargame v5…)` | Threads, Ruler, Chip, Failures |
+   | `run 4316` | Premise ×2, Ruler, Chip |
+   | `(Pact)` | Power, Charts Fits, Review5 ×2 |
+   | `'no action' arm`, `Pact arm` | Threads, Failures |
+   | `(medoid)` | p3b Charts |
+
+   A blanket regex is unsafe here, because "the Pact" is a real term in the film.
+
+6. **The run has five names.** "typical run that goes well", "typical good run", "typical run that went well", "the Pact run" and "a typical run that goes well". Use `typical run that goes well` (present tense, as the narration uses).
+
+7. **≈ and ~ in labels (41 rows).**
+   - **Convention:** write "about" in every label and title. Keep ≈ and × only inside arithmetic in source lines.
+   - **Find them:** `rg -n "[~≈]" motion/src --glob '*.tsx'`, then check each string hit by eye.
+   - **Arrows:** the same goes for → in sentences (Dividend, Pushback, Review6, Fits caption, Wells caption). Arrows stay in UI and code art.
+
+8. **Hyphens in ranges (19 rows).** Use an en dash: `1-4`, `1.0-1.6`, `days 1-30`, `pp. 20-21`, `1982-2026`, `2010-2018`, `353-356`, `30-50 %`, `0.45-0.53`, `1951-1980`, `1850-1900` (×2), `1970-2010`, `2010-2025`, `June-July`, `20-25 km`, the Heat legend, `1959-2025` and `1,200-1,600`. Also write `%` without a space in P5 (`30 %`, `7 to 9 %`, `4.5 %`, `30 % less`), as everywhere else.
+
+9. **Production language on screen.** Use "illustration" in every case.
+   - "drawn in code" / "illustration in code" (Review6 ×3, TbFlu, Actuator, Weathering)
+   - "assumptions from the script"
+   - "said in Part One as"
+   - "the line says"
+   - "the view a moment ago"
+   - "field brief"
+   - "QUOTATION CARD"
+   - house colour names used as words: ink, ember, mint, voxel
+
+10. **Labels that echo the narration.**
+    - **Rule for the remaining pass:** a label on footage should name what the voice cannot show: a place, a date or a number. Cut labels that paraphrase the line being spoken.
+    - **Where they are:** this applies mainly to the `Label` component in the p2b, p4, p5 and p7 kits.
+    - **Descriptions of the picture:** the same applies to footage captions that describe what is on screen ("A busy clinic", "A road crew at work", the three `p5/supplied.ts` captions).
+    - **Leftover props:** captions the filter already empties (P3B "Pixabay video 6096", five in P7) should have their props deleted so no empty box renders.
+
+11. **Legends and colour-word subtitles go against "label directly".**
+    - `p5/Plants.tsx:100` (■ ●)
+    - `p7/Code.tsx:205` (■ ▪)
+    - `p7/Watch.tsx:91` (— ▬)
+    - the A13 and A15 subtitles ("machine work in ink, human work in ember")
+    - The fix is coloured words, with no glyphs.
+
+12. **The "today" tag has two orders.** `charts/curves.ts:15` (`TODAY_TAG`) and `p2a/Threads.tsx:214` say "today · Dec 2026". 15 other charts say "Dec 2026 · today". Change `TODAY_TAG` (one place) and Threads.
+
+13. **"linear axis" as a subtitle.** It appears in about 15 titles and subtitles, and stands alone as the Ruler subtitle. Linear axes are the house rule, so drop the words from titles and subtitles and keep them at most once in a source line. The one log chart (P4 Gain) says "log scale", which is correct.
+
+14. **Subtitle band.** Text is placed at y = 880-918 in `sectionC/ArmLine.tsx` (`L` at 852/890/880), `p3a/Science.tsx` (`Txt` at 842/880/886), `p4/Fusion.tsx:142` and `sectionC/OddsStrip.tsx:78-79`. A shared constant (`SAFE_BOTTOM = 860`, the baseline of the last line) in `lib/theme.ts` would stop this recurring.
+
+15. **"not a forecast" boilerplate.** It appears in about 15 captions. It is a factual disclaimer, not a contrast reframe, so keep it, in one form: `· not a forecast` at the end.
+
+16. **Haldane card.** It is rendered (`renders/P7/HALDANE_v01.mp4`) but missing from `tools/edit/assemble_film.sh` `order=(…)`. Add `"P7 HALDANE"` after P7, or the film loses its closing quote.
+
+17. **Em dashes.** Only four remain, so there is no systemic source. The list: `p4/shots.tsx:74` (placeholder), `p7/Civic.tsx:178,182` (dialogue) and `p7/Watch.tsx:91` (legend glyph). Spaced en dashes in prose: only `p3b/Sorting.tsx:94`. The Chrome panel in `p2a/Diagrams.tsx` copies real UI text, so keep it.
