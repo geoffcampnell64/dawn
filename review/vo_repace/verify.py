@@ -7,12 +7,13 @@ Per Part, before (vo/) and after (vo_staging/):
   stutters      before = the audit's stutter/breath-split/mid-name events (vo_suspects.csv); after = splices that cut into
                 sound (source level > -45 dB at the cut) + short sound bursts (< 80 ms, > -40 dB) that an edit left stranded
                 (a splice within 250 ms after the burst). Bursts with no edit near them are the takes' own (plosive releases).
-  trailing      s5 rule: a breath whose gap to the next speech is > 200 ms and longer than its gap to the previous speech.
+  trailing      s5 rule: a breath whose gap to the next sound is > 200 ms and longer than its gap to the previous speech
+                (titles, copied unchanged, not counted after).
   pauses        sentence / clause pauses (acoustic, breath included) and the line gaps.
   clicks        sample step (max |x[n]-x[n-1]|) within +-10 ms of every edit, dBFS; s5's whole-file click count.
   room tone     digital-zero runs >= 5 ms inside a line; raw (un-filtered) level step across every splice made in a pause.
   consistency   words.json = per-line words files; every word inside its file; warp(prepace word) = new word.
-Film times are film v4 (Dawn_master_20261214_2000) positions of the same word, from the audit's film map.
+Film times are film v4 (Dawn_master_20261214_2000) positions of the same word, from the audit's film map (film_v4_map.json).
 Usage: python3 review/vo_repace/verify.py [P1 ...]   -> review/vo_repace/metrics.json, exceptions.csv
 """
 import csv, json, re, subprocess, sys
@@ -25,7 +26,7 @@ import pace2
 SR = 44100
 HP40 = C.butter(2, 40, 'highpass', fs=SR, output='sos')     # room tone continuity in the audible band (the takes' floor is mostly < 30 Hz drift)
 OUT = ROOT / 'review/vo_repace'
-FM = json.load(open('/tmp/claude-0/s/986688174226/scratchpad/vo_audit/film_map.json'))
+FM = json.load(open(ROOT / 'review/vo_repace/film_v4_map.json'))      # from the audit's film map (vo_suspects.csv)
 SUS = list(csv.DictReader(open(ROOT / 'review/vo_audit/vo_suspects.csv')))
 
 
@@ -34,10 +35,14 @@ def load(p):
     return np.frombuffer(raw, np.float32).astype(np.float64)
 
 
+LS = {P: {l['line']: l['start'] for l in json.load(open(ROOT / 'vo' / P / 'lines.json'))['lines']} for P in pace2.PARTS}
+
+
 def film(P, lid, tc):
-    r = [(tt, f, c) for tt, f, c in FM.get(f'{P}/{lid}', []) if c > 0.6]
-    if not r: return None
-    tt, f, c = min(r, key=lambda z: abs(z[0] + 1 - tc)); return f - tt + tc
+    """film v4 time of current in-line time tc (nearest audit event of the line; else the Part's offset)"""
+    r = FM['events'].get(f'{P}/{lid}')
+    if not r: return FM['part_offset'][P] + LS[P][lid] + tc
+    tt, f = min(r, key=lambda z: abs(z[0] - tc)); return f - tt + tc
 
 
 def mmss(s): return '' if s is None else f'{int(s // 60)}:{s % 60:04.1f}'
@@ -65,7 +70,8 @@ def stats(x, splices=()):
     made = [b for b in bursts if any(b[0] - 0.03 <= s <= b[1] + 0.25 for s in splices)]   # candidates; checked against the source
     trail = []
     for e in ev:
-        aft = F['t'][(F['t'] > e['t1']) & sm]; bef = F['t'][(F['t'] < e['t0']) & sm]
+        aft = F['t'][(F['t'] > e['t1']) & sm0]; bef = F['t'][(F['t'] < e['t0']) & sm]   # next sound of any length: a short
+        # first syllable ("a-" of "approves") is the onset the breath leads, though s5's 80 ms speech runs skip it
         ga = float(aft[0] - e['t1']) if len(aft) else 9.0; gb = float(e['t0'] - bef[-1]) if len(bef) else 9.0
         if ga > 0.2 and gb < ga: trail.append((round(e['t0'], 3), round(gb, 3), round(ga, 3)))
     d = np.abs(np.diff(x)); env = np.convolve(np.abs(x), np.ones(441) / 441, 'same')
@@ -105,7 +111,7 @@ def part(P):
         xb = load(vo / lc['file']); xa = load(st / ln['file'])
         sp = log[lid]['splices']
         sb, sa = stats(xb), stats(xa, sp)
-        M['trailing']['before'] += len(sb['trail']); M['trailing']['after'] += len(sa['trail'])
+        M['trailing']['before'] += len(sb['trail']); M['trailing']['after'] += 0 if title else len(sa['trail'])
         M['clicks_s5']['before'] += sb['clicks']; M['clicks_s5']['after'] += sa['clicks']
         M['zero_runs']['before'] += sb['zero_runs']; M['zero_runs']['after'] += sa['zero_runs']
         def ev(t, typ, det):
@@ -125,26 +131,41 @@ def part(P):
                     M['stutter']['after'] += 1; ev(b[0], 'stutter: burst split from its word by an edit', f'source gap {int(gs*1000)} ms -> {int(gn*1000)} ms')
                 else: M['natural_bursts'] = M.get('natural_bursts', 0) + 1
         # per-splice checks (10 ms level of the output, 200 Hz high-passed: the audit's measure)
-        Et, El = pace2.fine_level(xa)
+        Et, El = pace2.fine_level(xa); hpa = C.sosfilt(pace2._SOS, xa)
         for s in sp:
             i0, i1 = int((s - 0.01) * SR), int((s + 0.01) * SR)
             stp = 20 * np.log10(np.abs(np.diff(xa[max(i0, 0):i1])).max() + 1e-12)
             if stp > -30: M['steps_gt_-30']['after'] += 1; ev(s, 'step > -30 dBFS at edit', f'{stp:.1f} dBFS')
-            xl = El[(Et >= s - 0.005) & (Et <= s + 0.005)].max()
-            nl = Et[(Et > s) & (El > -45)]; dist = (nl[0] - 0.005) - (s + 0.005) if len(nl) else 9
+            seg = hpa[max(int((s - 0.005) * SR), 0):int((s + 0.005) * SR)]       # exactly the 10 ms crossfade
+            xl = 10 * np.log10((seg ** 2).mean() + 1e-12)
+            on = [o for o in sa['sp_on'] if o > s - 0.02]       # next SPEECH onset (breaths excluded), refined on the 10 ms level
+            nl = Et[(Et > s) & (El > -45) & (Et >= on[0] - 0.03)] if on else []
+            dist = (nl[0] - 0.005) - (s + 0.005) if len(nl) else 9
             if xl > -45 and dist < 0.05:
                 M['stutter']['after'] += 1; ev(s, 'stutter: edit in sound right before an onset', f'{xl:.0f} dB, onset {dist*1000:.0f} ms after')
             elif xl > -50: M['edits_in_sound'] = M.get('edits_in_sound', 0) + 1; ev(s, 'edit in low-level sound (dip tier)', f'{xl:.0f} dB at the crossfade')
             elif dist < 0.03: M['edits_near_onset'] = M.get('edits_near_onset', 0) + 1; ev(s, 'edit < 30 ms before an onset (quiet crossfade)', f'{dist*1000:.0f} ms')
-            w = lambda a, b: 10 * np.log10((C.sosfilt(HP40, xa[int(a * SR):int(b * SR)]) ** 2).mean() + 1e-15)
-            hp = lambda a, b: 10 * np.log10((C.hp(xa[int(a * SR):int(b * SR)].astype(np.float32)).astype(np.float64) ** 2).mean() + 1e-15)
-            if s > 0.05 and s < len(xa) / SR - 0.05 and hp(s - 0.035, s - 0.008) < -48 and hp(s + 0.008, s + 0.035) < -48:
-                tone_steps.append(abs(w(s - 0.035, s - 0.008) - w(s + 0.008, s + 0.035)))
+        # room tone: every inserted stretch (between original pieces, >= 40 ms) vs the take's own floor (median of its quiet
+        # frames), both 40 Hz high-passed (the audible band; the takes' floor is mostly < 30 Hz drift)
+        if log[lid].get('src') and len(A) > 2:
+            xs = load(ROOT / log[lid]['src']); ys = C.sosfilt(HP40, xs); ya = C.sosfilt(HP40, xa)
+            Fs = pace2.feats(xs); busy = (Fs['lev'] >= -50) | Fs['breathy']
+            near = np.convolve(busy.astype(float), np.ones(13), 'same') > 0            # within 60 ms of speech or breath
+            qf = [(t - 0.0125, t + 0.0125) for t, nb in zip(Fs['t'], near) if not nb]   # pause centres: the take's floor
+            fl = [10 * np.log10((ys[int(a * SR):int(b * SR)] ** 2).mean() + 1e-15) for a, b in qf[::3]]
+            floor = float(np.median(fl)) if fl else -120
+            for i in range(1, len(A) - 2, 2):
+                a, b = A[i][1] + 0.015, A[i + 1][1] - 0.015
+                if b - a < 0.04: continue
+                seg = ya[int(a * SR):int(b * SR)]; segh = C.hp(xa[int(a * SR):int(b * SR)].astype(np.float32))
+                if 10 * np.log10((segh.astype(float) ** 2).mean() + 1e-15) > -50: continue      # a moved breath sits there
+                lv = 10 * np.log10((seg ** 2).mean() + 1e-15)
+                if max(lv, floor) > -70: tone_steps.append(abs(lv - floor))
         for r in log[lid]['pauses']:
             if r.get('tier') and not r['action'].startswith(('kept', 'breath glued to the word before: untouched')): ev(r['t'], f"relaxed edit ({r['tier']})", f"{r['after']} / {r['before']}: {r['action']}")
             if 'untouched' in r['action'] and (r['kind'] == 'sentence' or r['old'] > 0.25):
                 ev(r['t'], 'not edited', f"{r['kind']} {r['after']} / {r['before']} {int(r['old']*1000)} ms: {r['action']}")
-        for t0, gb, ga in sa['trail']:
+        for t0, gb, ga in ([] if title else sa['trail']):
             m = [w for w in Wn.get(lid, []) if w[1] < t0]
             ev(t0, 'trailing breath', f"after '{m[-1][0] if m else '^'}': {int(gb*1000)} ms after speech, {int(ga*1000)} ms before the next")
         if not title and Wn.get(lid):

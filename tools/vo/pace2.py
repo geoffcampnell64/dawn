@@ -58,7 +58,7 @@ RULES = dict(  # ms unless noted
     breath_pre_min=40, breath_post=(50, 120), carried_post=80,
     rate_ref=2.9, rate_exp=0.5, rate_clip=(0.9, 1.12), jitter=0.06,
     para_gap=(1100, 1500), turn_bonus=500,
-    xfade=10, quiet_db=-50, loud_db=-45, onset_guard=40, decay_guard=30, edge_fade=5, relaxed_guard=8, dip_max_db=-38,
+    xfade=10, quiet_db=-50, loud_db=-45, onset_guard=47, decay_guard=30, edge_fade=5, relaxed_guard=8, dip_max_db=-38,
 )
 NUMW = set('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen '
            'nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion half percent'.split())
@@ -72,6 +72,7 @@ SOURCES = {
 }
 PARTS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']
 _SOS = butter(4, 200, 'highpass', fs=SR, output='sos')
+_SOS40 = butter(2, 40, 'highpass', fs=SR, output='sos')
 XF = RULES['xfade'] / 1000
 
 
@@ -186,15 +187,23 @@ class Take:
 
 
 class Tone:
-    """the take's own room tone: its quiet stretches (< -50 dB, no breath, >= 60 ms, 20 ms trimmed off each end), joined
-    and looped with 20 ms equal-power crossfades. Never digital zero."""
+    """the take's own room tone: its quiet stretches (< -50 dB, no breath, >= 60 ms, 20 ms trimmed off each end) whose
+    level (40 Hz high-passed: the audible band) is at most 2 dB over the median stretch, so a stretch still carrying a
+    voice's low-frequency tail is not used; longest first, joined and looped with 20 ms equal-power crossfades. Never
+    digital zero (a take whose own floor is near zero gets its own near-zero floor)."""
     def __init__(self, x, F):
         q = (F['lev'] < RULES['quiet_db']) & ~F['breathy']
-        segs = []
-        for i, j in sorted(runs(q, 6, 0), key=lambda z: z[0] - z[1]):
+        cand = []
+        for i, j in runs(q, 6, 0):
             a, b = int((F['t'][i] + 0.02) * SR), int((F['t'][j - 1] - 0.02) * SR)
-            if b - a > int(0.04 * SR): segs.append(x[a:b].copy())
-            if sum(map(len, segs)) > 2 * SR: break
+            if b - a > int(0.04 * SR):
+                s_ = x[a:b]; cand.append((b - a, 10 * np.log10((sosfilt(_SOS40, s_ - s_.mean()) ** 2).mean() + 1e-15), a, b))
+        segs = []
+        if cand:
+            lim = float(np.median([c[1] for c in cand])) + 2
+            for n_, lv, a, b in sorted([c for c in cand if c[1] <= lim], reverse=True):
+                segs.append(x[a:b].copy())
+                if sum(map(len, segs)) > 2 * SR: break
         if not segs:                                   # no quiet stretch at all: the quietest 50 ms of the take
             i = int(np.argmin(F['lev'])); a = max(int((F['t'][i] - 0.025) * SR), 0); segs = [x[a:a + int(0.05 * SR)].copy()]
         self.buf = segs[0]
