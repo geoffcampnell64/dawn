@@ -32,9 +32,9 @@ export const SHOTS: Shot[] = [
   // Review 5 (11 Dec, N55-N63, G1-G5): new shots in ./Review5.tsx; nothing below changes a cut time except the P5-005 split at "It".
   {id: 'P5-002 tower going up (N55)', a: NEXT_IN, b: W5(14.40), C: HighRise},
   {id: 'P5-003 afternoon / five years', a: W5(14.40), b: W5(24.80), C: Afternoon},
-  // batch 3 (Geoff: "both"): the real zone today, then the future zone in this version (placeholder until the Midjourney still)
+  // batch 3 (Geoff: "both"): the real zone today, then the future zone in this version (14 Dec: the Midjourney still as a satellite mosaic)
   {id: 'P5-004 Jebel Ali zone from the ISS (N56, rhyme A): today', a: W5(24.80), b: ZONE_CUT, C: Zone},
-  {id: 'P5-004b future zone (PLACEHOLDER)', a: ZONE_CUT, b: W5(36.00), C: ZoneFuture},
+  {id: 'P5-004b future zone: satellite mosaic of the MJ still (14 Dec)', a: ZONE_CUT, b: W5(36.00), C: ZoneFuture},
   {id: 'P5-005a factory hall going up (N57)', a: W5(36.00), b: W5(43.10), C: Hall},
   {id: 'P5-005b machines installed (N57)', a: W5(43.10), b: W5(47.14), C: Install},
   {id: 'P5-006 technicians', a: W5(47.14), b: W5(49.81), C: Technicians},
@@ -52,8 +52,9 @@ export const SHOTS: Shot[] = [
   {id: 'P5-016 molten oxide cell', a: W5(119.64 + D111), b: W5(131.04 + D111), C: Moe},
   {id: 'P5-016b cement', a: W5(131.04 + D111), b: W5(134.45 + D111), C: Cement},
   {id: 'P5-017 plant map: steel and cement turning clean (O1)', a: W5(134.45 + D111), b: W5(148.85 + D111), C: Plants},
-  // batch 3: the Seedream stills (units, mass driver, tug) are rejected; placeholders until Geoff's Midjourney V9 stills
-  {id: 'P5-018 mirror (PLACEHOLDER)', a: W5(148.85 + D111), b: W5(161.04 + D111), C: ({at}) => <Mirror at={at} desc="a modular chemical plant: standard process units (reactor skids, columns, pipe racks) built in a factory and set side by side" />},
+  // batch 3: the Seedream stills (units, mass driver, tug) are rejected; 14 Dec: Geoff's Midjourney V9 stills for the units and the
+  // mass driver; the tug stays a placeholder (no still yet)
+  {id: 'P5-018 mirror: modular chemical plant (MJ still, 14 Dec)', a: W5(148.85 + D111), b: W5(161.04 + D111), C: ({at}) => <Mirror at={at} desc="a modular chemical plant: standard process units (reactor skids, columns, pipe racks) built in a factory and set side by side" />},
   {id: 'P5-019 water', a: W5(161.04 + D111), b: W5(167.24 + D111), C: Water},
   {id: 'P5-020 desalination cost', a: W5(167.24 + D111), b: W5(184.14 + D111), C: Desal},
   {id: 'P5-021a Almeria ISS', a: W5(184.14 + D111), b: W5(191.14 + D111), C: AlmeriaIss},
@@ -76,7 +77,7 @@ export const SHOTS: Shot[] = [
   {id: 'P5-028 south pole', a: W5(263.87 + D111), b: W5(273.55 + D111), C: SouthPole},
   {id: 'P5-029 wells', a: W5(273.55 + D111), b: W5(282.21 + D111), C: Wells},
   {id: 'P5-030a RASSOR', a: W5(282.21 + D111), b: W5(285.49 + D111), C: Rassor},
-  {id: 'P5-030b mass driver (PLACEHOLDER)', a: W5(285.49 + D111), b: W5(292.53 + D111), C: ({at}) => <MassDriver at={at} desc="an electromagnetic launcher on the Moon: a long straight rail on the regolith near the south pole, a capsule leaving its end into black sky" />},
+  {id: 'P5-030b mass driver (MJ still + 2.5D, 14 Dec)', a: W5(285.49 + D111), b: W5(292.53 + D111), C: ({at}) => <MassDriver at={at} desc="an electromagnetic launcher on the Moon: a long straight rail on the regolith near the south pole, a capsule leaving its end into black sky" />},
   {id: 'P5-031 tug and depot (PLACEHOLDER)', a: W5(292.53 + D111), b: W5(297.95 + D111), C: ({at}) => <Tug at={at} desc="a reusable orbital tug docked at a propellant depot in low Earth orbit, Earth below" />},
   // L119 VO v8 ("robots and ground-based lasers clear away decades of debris…"): L119 shots remapped word by word to the new take
   {id: 'P5-032a debris: robots + ground lasers', a: W5(297.95 + D111), b: W5(302.75 + D111), C: Debris},

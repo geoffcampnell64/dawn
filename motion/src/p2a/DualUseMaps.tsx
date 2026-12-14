@@ -4,10 +4,11 @@
 //               with heading vectors; the front line moves; the event feed outruns the operators.
 //  SeaGiuk      P2-019d "networks of sensors that find every submarine would weaken nuclear deterrence." A bathymetric
 //               chart of the GIUK gap / Norwegian Sea / Barents approach; seabed arrays and cable sensing switch on; every
-//               submarine's area of uncertainty collapses to a held track; a contact card shows the sonar picture.
+//               submarine's area of uncertainty collapses to a held track; a contact card shows the sonar picture and (14 Dec) a real
+//               clip of a submarine surfaced through Arctic ice (Geoff's F34).
 // Grounds: tools/data/p2a_dualuse_data.py (public/p2a/c2_base.jpg, sea_base.jpg; c2map.json, seamap.json).
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {Caption, EMB, WHITE, DRIFT, pcue, rng, smooth, snap, u01} from './kit';
 import c2 from './c2map.json';
@@ -324,7 +325,7 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
             {t > heldAt(s) && t < heldAt(s) + 0.5 && <circle cx={px} cy={py} r={18 + 120 * u01(t, heldAt(s), heldAt(s) + 0.5)} fill="none" stroke={DRIFT} strokeOpacity={1 - u01(t, heldAt(s), heldAt(s) + 0.5)} strokeWidth={2} />}
           </g>; })}
         {/* the card's leader */}
-        <line x1={cx0 + 140} y1={cy0 - 10} x2={1458} y2={560} stroke={DRIFT} strokeOpacity={0.6 * cardOn} strokeWidth={1.4} />
+        <line x1={cx0 + 140} y1={cy0 - 10} x2={1458} y2={540} stroke={DRIFT} strokeOpacity={0.6 * cardOn} strokeWidth={1.4} />
       </svg>
     </AbsoluteFill>
     {/* legend of the network (top-left, as the parts come on) */}
@@ -338,17 +339,26 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       <div style={{...mono(18, '#9CC3DA')}}>SUBMARINES HELD</div>
       <div style={{...mono(64, nHeld === SUBS.length ? DRIFT : WHITE), lineHeight: 1.1}}>{nHeld} / {SUBS.length}</div>
     </div>
-    {/* contact card: the held SSBN, its sonar picture (LOFAR waterfall with its tonals), a profile */}
-    <div style={{position: 'absolute', left: 1458, top: 520, width: 410, height: 300, background: 'rgba(5,12,18,0.92)', border: `1px solid ${DRIFT}`, opacity: cardOn, transform: `translateY(${(1 - cardOn) * 16}px)`}}>
+    {/* contact card: the held SSBN, a real picture of a found submarine, its sonar picture (LOFAR waterfall with its tonals), a profile.
+        14 Dec: the card grew upward (top 520 -> 450, clear of the KOLA label) for Geoff's supplied clip F34 (USS Toledo surfaced through Arctic ice; credit in the
+        description only), conformed 30 -> 24 fps by playing every frame (public/p2a/sub_ice.mp4); it starts as the card arrives. */}
+    <div style={{position: 'absolute', left: 1458, top: 450, width: 410, height: 382, background: 'rgba(5,12,18,0.92)', border: `1px solid ${DRIFT}`, opacity: cardOn, transform: `translateY(${(1 - cardOn) * 16}px)`}}>
       <div style={{position: 'absolute', left: 14, top: 10, ...mono(17, WHITE)}}>CONTACT {card.trk} · SSBN</div>
       <div style={{position: 'absolute', left: 14, top: 34, ...mono(13, '#9CC3DA')}}>DEPTH 160 M · 6 KN · HDG {card.hd} · CLASSIFIED 0.97</div>
-      <svg width={410} height={240} style={{position: 'absolute', left: 0, top: 58}}>
-        <rect x={14} y={6} width={220} height={150} fill="#020b10" stroke="rgba(0,212,255,0.4)" />
-        {[...Array(30).keys()].map((r) => { const age = r; return lof.map(([fx, a], j) => <rect key={`${r}_${j}`} x={14 + fx * 218} y={6 + r * 5} width={2.2} height={5}
+      <div style={{position: 'absolute', left: 14, top: 58, width: 382, height: 215, overflow: 'hidden', background: '#020b10', outline: '1px solid rgba(0,212,255,0.4)'}}>
+        <Sequence from={Math.round((heldAt(card) + 0.3 - at) * FPS)} layout="none">
+          <OffthreadVideo src={staticFile('p2a/sub_ice.mp4')} muted trimBefore={24} style={{width: 382, height: 215, objectFit: 'cover'}} />
+        </Sequence>
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 30, background: 'linear-gradient(180deg, rgba(2,11,16,0) 0%, rgba(2,11,16,0.78) 100%)'}} />
+        <div style={{position: 'absolute', left: 8, bottom: 6, ...mono(11, '#DCEBF2'), textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>REFERENCE · A SUBMARINE SURFACED THROUGH ARCTIC ICE</div>
+      </div>
+      <svg width={410} height={100} style={{position: 'absolute', left: 0, top: 280}}>
+        <rect x={14} y={4} width={250} height={72} fill="#020b10" stroke="rgba(0,212,255,0.4)" />
+        {[...Array(30).keys()].map((r) => { const age = r; return lof.map(([fx, a], j) => <rect key={`${r}_${j}`} x={14 + fx * 248} y={4 + r * 2.4} width={2.2} height={2.4}
           fill={DRIFT} opacity={a * (0.35 + 0.65 * Math.abs(Math.sin(t * 3 + j + age * 0.3)) ) * Math.min(1, (t - heldAt(card)) * 24 / Math.max(1, age + 1))} />); })}
-        <text x={14} y={172} fill="#9CC3DA" fontFamily={F_MACHINE} fontSize={12}>LOFAR · 0–400 HZ · TONALS MATCHED</text>
-        <path d={subProfile(150)} transform="translate(322,86) scale(1,1.25)" fill="#C9D4DC" />
-        <text x={325} y={135} fill="#9CC3DA" fontFamily={F_MACHINE} fontSize={12} textAnchor="middle">PROFILE MATCH</text>
+        <text x={14} y={92} fill="#9CC3DA" fontFamily={F_MACHINE} fontSize={12}>LOFAR · 0–400 HZ · TONALS MATCHED</text>
+        <path d={subProfile(112)} transform="translate(336,44) scale(1,1.25)" fill="#C9D4DC" />
+        <text x={336} y={74} fill="#9CC3DA" fontFamily={F_MACHINE} fontSize={12} textAnchor="middle">PROFILE MATCH</text>
       </svg>
     </div>
     <div style={{position: 'absolute', left: 90, top: 770, padding: '12px 20px', background: 'rgba(5,12,18,0.82)', ...mono(30, WHITE), opacity: u01(t, T_WEAK - 0.1, T_WEAK + 0.3)}}>

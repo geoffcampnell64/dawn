@@ -5,7 +5,7 @@ import {AbsoluteFill} from 'remotion';
 import lines from '../../../vo/P4/lines.json';
 import {PartCard, CARD_END, NEXT_IN} from './PartCard';
 import {Power} from './Power';
-import {Clip, Label, Placeholder, Push, SimTag, Source, Still25, cue} from './kit';
+import {Clip, Label, Placeholder, Push, SimTag, Source, Still25, cue, cueEnd} from './kit';
 import {Forecast, Route, Supergrid} from './Grid';
 import {Reversible} from './Compute';
 import {Chip, CUE as CHIP, Times} from './Chip';
@@ -26,6 +26,7 @@ const PH: React.FC<{t: string; note?: string}> = ({t, note}) => <AbsoluteFill><P
 const B = {
   race: at('L91', 'because', 1, -0.12), today: at('L91', 'Today', 1, -0.09), l93: at('L93', 'The', 1, -0.17), stack: at('L93', 'and', 1, -0.14), bet: at('L93', 'The', 4, -0.15),
   l95: at('L95', 'In', 1, -0.14), price: at('L95', 'A', 1, -0.07), fleet: at('L95', 'The', 3, -0.11), sim: at('L95', 'In', 5, -0.09), largest: at('L95', 'Solar', 4, -0.12),
+  forty: Math.round(cueEnd('L95', 'forty') * 24) / 24,   // 14 Dec: P4-009 runs to the end of "forty." (the Kling take, 0.69x)
   hour: at('L95', 'Hour', 1, -0.1), cheap: at('L95', 'Cheap', 1, -0.06), by: at('L95', 'By', 3, -0.02), l97: at('L97', 'The', 1, -0.19), iea: at('L97', 'estimates', 1, -0.2),
   single: at('L97', 'A', 1, -0.1), from: at('L97', 'From', 1, -0.12), are: at('L97', 'are', 1, -0.04), robots: at('L97', 'Robots', 1, -0.2), hv: at('L97', 'high-voltage', 1, -0.1),
   l99: at('L99', 'By', 1, -0.19), further: at('L99', 'Further', 1, -0.04), fusion: at('L101', 'Fusion', 1, -0.08), sea: at('L101', 'seawater', 1, -0.1), li: at('L101', 'and', 1, -0.05),
@@ -44,8 +45,10 @@ export const SHOTS: Shot[] = [
   // (Geoff, r7: the Seedream gas campus back, with the turbines' heat shimmer and faint exhaust haze in code: Exhaust.tsx)
   {id: '004', at: B.l93, end: B.stack, el: () => <><GasCampus />
     <Label at={cue('L93', 'data')} t="natural gas turbines beside a data centre" sub="as at xAI's Colossus (Memphis) and the Stargate campus (Abilene, Texas)" until={B.stack - 0.1} /></>},
-  // "and much of the American build-out is doing exactly that." (slot for real footage: a turbine stack's heat shimmer, close)
-  {id: '004b', at: B.stack, end: B.bet, el: () => <LibPH id="P4-004b" desc="close shot of a gas turbine exhaust stack with heat shimmer (Geoff's footage to come)" note="real footage slot" />},
+  // "and much of the American build-out is doing exactly that." 14 Dec: Geoff's supplied clip F31 (PBS Terra; credit in the description
+  // only), the thermal-camera aerial of a data centre's gas power plant, its exhaust stack glowing hot (3.5 s of the 4.67 s thermal part;
+  // the daylight stack after the source's cut is not needed). Conformed 23.976 -> 24 fps (tools/edit/supplied_14dec_media.py).
+  {id: '004b', at: B.stack, end: B.bet, el: () => <Clip src="p4/sup_stack_thermal.mp4" from={0.2} push={0.03} origin="52% 50%" />},
   // "The bet is ... the carbon from the takeoff stays in the air for centuries." (one CO2 stock, two futures)
   {id: '005', at: B.bet, end: B.l95, el: () => <Bet />},
   // L95 "In this version the clean build-out comes fast, and solar leads it." (Review 6: a real modern panel, not silhouettes)
@@ -55,10 +58,14 @@ export const SHOTS: Shot[] = [
   // "The world's solar fleet passed three terawatts ... under a tenth of the world's electricity in 2025."
   {id: '008', at: B.fleet, end: B.sim, el: () => <Capacity />},
   // "In the simulation, once robots take over the installation, the amount built each year grows more than tenfold by 2040."
-  {id: '009', at: B.sim, end: B.largest, el: () => <><PH t="robots installing solar panels on a utility-scale solar farm" note="Midjourney V9 still (Geoff), then 2.5D" />
-    <Label at={cue('L95', 'robots', 1)} t="robots install solar" sub="the amount built each year: more than tenfold by 2040" until={B.largest - 0.06} /><SimTag at={cue('L95', 'robots', 1)} busy /></>},
+  // 14 Dec: the Kling 4 image-to-video first take from Geoff's Midjourney still (gen/P4/robots_kling4; Geoff may approve a second take):
+  // frames 0-124 only (after ~5.2 s the base and cab morph), slowed 0.69x with motion-compensated interpolation to fill the shot, which now
+  // runs to the end of "forty." (the cut to P4-010 moved 0.67 s earlier, into the pause before "Solar"; tools/edit/supplied_14dec_media.py)
+  {id: '009', at: B.sim, end: B.forty, el: () => <><Clip src="p4/robots_kling4.mp4" push={0} />
+    <Label at={cue('L95', 'robots', 1)} t="robots install solar" sub="the amount built each year: more than tenfold by 2040" until={B.forty - 0.06} /><SimTag at={cue('L95', 'robots', 1)} busy /></>},
   // "Solar becomes the world's largest source of electricity, supplying nearly half of it."
-  {id: '010', at: B.largest, end: B.hour, el: () => <><Clip src="p4/solar_field.mp4" push={0.05} />
+  // (14 Dec: opens at the end of "forty." with the same Pixabay field re-trimmed 0.7 s earlier, solar_field_r7.mp4)
+  {id: '010', at: B.forty, end: B.hour, el: () => <><Clip src="p4/solar_field_r7.mp4" push={0.05} />
     <Label at={cue('L95', 'becomes')} t="solar: the largest source of electricity" sub="nearly half, by 2040" until={B.hour - 0.04} /><SimTag at={cue('L95', 'becomes')} busy /></>},
   // "Hour by hour, AI forecasts weather and demand, and it balances that much sunshine against millions of loads every second."
   {id: '011', at: B.hour, end: B.cheap, el: () => <Forecast />},

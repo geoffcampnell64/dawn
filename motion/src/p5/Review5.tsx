@@ -2,7 +2,7 @@
 // of things (a zone filling with halls, production lines), not charts. Warm = people, cool = machines.
 //  P5-002  N55  a tower going up, a crew fitting facade panels (Pixabay 37179)            replaces the rural slab pour
 //  P5-004  N56  Jebel Ali port and its free zone from the ISS (NASA iss073e0247372, PD) = "today"; then (batch 3, Geoff: "both")
-//               P5-004b the future zone "in this version" = PLACEHOLDER until Geoff's Midjourney still (docs/midjourney_prompts.md)
+//               P5-004b the future zone "in this version": (14 Dec) Geoff's Midjourney still as a satellite mosaic assembling (code)
 //  P5-005a N57  (batch 3) a 5-axis machining centre cutting a railway wheel (Pixabay 78332): machines making machine parts
 //               (replaced the precast factory hall going up: a building going up must be a high-rise)
 //  P5-005b N57  (batch 3) a technician wiring and testing a machine's control cabinet (Pixabay 159674) (replaced the chain hoist)
@@ -14,7 +14,6 @@
 // Credits: description only (G2). Sources: docs/sources_P5.md, Review 5 section.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {Placeholder} from '../lib/Placeholder';
 import labour from '../data/labour.json';
 import {Caption, Clip, COOL, COOL_E, EMB, F_MACHINE, Floor, H, Head, Label, LINE, MIST, STEEL, Svg, T, W, WHITE, cue, fade, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
 
@@ -36,7 +35,7 @@ export const HighRise: React.FC<P> = ({at}) => { const s = useT(at), tP = cue('L
 // the largest port-side free zones. A slow push into the zone; two place names with hairline leaders, then the phrase labels.
 const ZO: [number, number] = [930, 620];                             // push origin (frame px)
 // batch 3 (Geoff: "both"; G9): the real zone is "today" up to "where the rules…" (cut ZONE_CUT); the future zone "in this version"
-// follows (ZoneFuture, a placeholder until the Midjourney still). Phrase labels sit top-left, out of the subtitle band.
+// follows (ZoneFuture: since 14 Dec the Midjourney still as a satellite mosaic). Phrase labels sit top-left, out of the subtitle band.
 export const ZONE_CUT = cue('L105', 'where') - 0.07;
 const TopSteps: React.FC<{s: number; steps: [number, string, string?][]; end?: number}> = ({s, steps, end = 1e9}) => <>
   {steps.map(([t, l, sub], i) => { const nx = i + 1 < steps.length ? steps[i + 1][0] : end;
@@ -74,10 +73,68 @@ export const Zone: React.FC<P> = ({at}) => {
     <TopSteps s={s} steps={[[tZ, 'special economic zones', 'today: Jebel Ali, Dubai']]} />
   </F>;
 };
+// 14 Dec: the future zone = Geoff's Midjourney V9 still (assets/mj_v9/sez_satellite.png, Lanczos to 2400 px: public/p5/sez_mosaic.jpg),
+// built in code as a satellite mosaic assembling (Geoff: "as though the satellite is taking multiple shots of it during its orbit and
+// the images have been stitched together"). Five along-track swaths, tilted like a near-polar ground track, come in left to right,
+// one per phrase beat (cue() on vo/P5/words.json); each is a separate pass: its own tiny misregistration (rotation, offset), its own
+// exposure and colour balance, a thin seam, and a scan edge sweeping it north to south. The middle swath first arrives under thin
+// cloud; on "zone" a clear re-pass sweeps over it. A very slow overall push. On-screen metadata: one small mono line (the pass).
+const SW_TH = 11 * Math.PI / 180, SW_C = Math.cos(SW_TH), SW_S = Math.sin(SW_TH);
+const SW_U = W * SW_C + H * SW_S, SW_V0 = -W * SW_S, SW_V1 = H * SW_C, SW_H = SW_V1 - SW_V0 + 160, SW_VC = (SW_V0 + SW_V1) / 2, SW_SP = SW_U / 5;
+type Pass = {i: number; t0: number; f: string; d: number; dx: number; dy: number; cloud?: boolean; tag: string};
+const PASS_DUR = 1.1;
+const Swath: React.FC<{p: Pass; s: number}> = ({p, s}) => {
+  const k = (s - p.t0) / PASS_DUR; if (k <= 0) return null;
+  const pr = Math.min(1, k), ext = p.i === 0 ? -70 : p.i === 4 ? 70 : 0;           // the edge swaths reach past the frame
+  const u = SW_SP * (p.i + 0.5) + ext / 2, w = SW_SP + 26 + Math.abs(ext);
+  const cx = u * SW_C - SW_VC * SW_S, cy = u * SW_S + SW_VC * SW_C, L = cx - w / 2, Tp = cy - SW_H / 2;
+  return <div style={{position: 'absolute', left: L, top: Tp, width: w, height: SW_H, overflow: 'hidden', transform: `rotate(${SW_TH + p.d * Math.PI / 180}rad)`,
+    clipPath: `inset(0 0 ${(1 - pr) * 100}% 0)`}}>
+    <div style={{position: 'absolute', left: -L, top: -Tp, width: W, height: H, transform: `rotate(${-SW_TH}rad) translate(${p.dx}px, ${p.dy}px)`, transformOrigin: `${cx}px ${cy}px`}}>
+      <Img src={staticFile('p5/sez_mosaic.jpg')} style={{width: W, height: H, objectFit: 'cover', filter: p.f}} />
+    </div>
+    {p.cloud && <>
+      <svg width={w} height={SW_H} style={{position: 'absolute', inset: 0}}>
+        <filter id={`cl${p.i}`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.0055" numOctaves={5} seed={17} />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.93  0 0 0 0 0.94  0 0 0 0 0.96  1.9 0 0 0 -0.62" />
+        </filter>
+        <rect width={w} height={SW_H} filter={`url(#cl${p.i})`} opacity={0.82} />
+      </svg>
+      <div style={{position: 'absolute', inset: 0, background: 'rgba(214,220,228,0.14)'}} />
+    </>}
+    {/* the seam: a thin dark line down each long edge of the swath */}
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1.5, height: SW_H, background: 'rgba(6,8,10,0.55)'}} />
+    <div style={{position: 'absolute', right: 0, top: 0, width: 1.5, height: SW_H, background: 'rgba(6,8,10,0.4)'}} />
+    {/* the scan edge, with a faint sheen on the freshly read rows behind it */}
+    {k < 1 && <>
+      <div style={{position: 'absolute', left: 0, width: w, top: pr * SW_H - 70, height: 70, background: 'linear-gradient(180deg, rgba(225,238,250,0) 0%, rgba(225,238,250,0.13) 100%)'}} />
+      <div style={{position: 'absolute', left: 0, width: w, top: pr * SW_H - 1, height: 2, background: 'rgba(232,242,252,0.9)'}} />
+    </>}
+  </div>;
+};
 export const ZoneFuture: React.FC<P> = ({at}) => {
   const s = useT(at), tW = cue('L105', 'weeks'), tPow = cue('L105', 'power');
+  const tR = cue('L105', 'rules'), tA = cue('L105', 'advance'), tAp = cue('L105', 'approvals'), tZn = cue('L105', 'zone');
+  const passes: Pass[] = [
+    {i: 0, t0: at - 0.45, f: 'brightness(1.03) contrast(0.98) saturate(0.94)', d: 0, dx: 0, dy: 0, tag: 'pass 1'},
+    {i: 1, t0: tR - 0.1, f: 'brightness(0.95) contrast(1.05) saturate(1.04) hue-rotate(-4deg)', d: 0.18, dx: 3, dy: -2, tag: 'pass 2'},
+    {i: 2, t0: tA - 0.15, f: 'brightness(1.08) contrast(0.84) saturate(0.8)', d: -0.22, dx: -4, dy: 3, cloud: true, tag: 'pass 3 · cloud'},
+    {i: 3, t0: tAp - 0.1, f: 'brightness(1.05) contrast(0.96) saturate(0.9) sepia(0.06)', d: 0.12, dx: 2, dy: 4, tag: 'pass 4'},
+    {i: 4, t0: tW - 0.05, f: 'brightness(0.97) contrast(1.03) hue-rotate(-2deg)', d: -0.15, dx: -3, dy: -1, tag: 'pass 5'},
+    {i: 2, t0: tZn - 0.1, f: 'brightness(0.99) contrast(1.02) hue-rotate(3deg)', d: 0.05, dx: 1, dy: -3, tag: 'pass 6 · clear'},
+  ];
+  const cur = passes.filter((p) => s >= p.t0).pop() ?? passes[0];
+  const k = 1 + 0.045 * u01(s, at, at + 6.5);                                         // the slow push, linear
   return <F>
-    <Placeholder id="P5-004b" desc="satellite view of a vast new special economic zone at a deepwater port, the newest rows of factory halls still bare frames, its own solar field and substation" />
+    <AbsoluteFill style={{background: '#07090B', overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '50% 46%'}}>
+        {passes.map((p, j) => <Swath key={j} p={p} s={s} />)}
+      </AbsoluteFill>
+    </AbsoluteFill>
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0) 30%)'}} />
+    <div style={{position: 'absolute', right: 64, top: 74, fontFamily: F_MACHINE, fontSize: 17, letterSpacing: '0.06em', color: '#C9D1D8', opacity: 0.8,
+      textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{cur.tag}</div>
     <TopSteps s={s} steps={[[at + 0.1, 'rules settled in advance', 'in this version'], [tW - 0.2, 'approvals in weeks', 'in this version'], [tPow - 0.4, 'its own power', 'in this version']]} />
   </F>;
 };

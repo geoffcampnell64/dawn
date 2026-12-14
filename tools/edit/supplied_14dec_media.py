@@ -5,7 +5,7 @@ first take for P4-009, conformed / trimmed / graded with each section's existing
                              transfer toward the cool steel crops SAS2 + S1 at 0.45, as a20_towers, + its grain)
   p2a/sub_ice.mp4            P2-019d contact card: F34 (USS Toledo surfaced through Arctic ice, close), 30 -> 24 fps by playing every
                              frame (210 frames = 8.75 s); boot at the right edge cropped off; 960x540 for the card; P2 grade, cool, grain
-  p4/sup_stack_thermal.mp4   P4-004b: F31 (PBS Terra) thermal aerial only (source 0.125-4.79 s; the presenters' 2 frames and the daylight
+  p4/sup_stack_thermal.mp4   P4-004b: F31 (PBS Terra) thermal aerial only (source frames 3-114, 0.125-4.79 s; the presenters' 2 frames and the daylight
                              stack after the cut at 4.80 s left out); letterbox (1920x960) cropped, cover 1920x1080; 23.976 -> 24 every frame
   p4/robots_kling4.mp4       P4-009: Kling 4 first take, frames 0-124 only (the base and cab morph after ~5.2 s), slowed with
                              motion-compensated interpolation to fill the shot (rate SLOW below, ~0.69x), cover 1920x1080, P4 grade + grain
@@ -30,7 +30,7 @@ GRAIN = 'noise=alls=5:allf=t'
 MCI = 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'
 KLING_LAST = 124                    # last clean frame of the Kling take (5.17 s)
 KLING_FRAMES = 181                  # P4-009 shot: B.sim (frame 2450) -> end of "forty." (frame 2631)
-SLOW = (KLING_LAST + 1) / KLING_FRAMES
+SLOW = KLING_LAST / (KLING_FRAMES - 1)   # 0.689x: frame 124 lands on output frame 180
 
 def want(n): return (n in ONLY) if ONLY else True
 def run(cmd): subprocess.run(cmd, check=True)
@@ -62,11 +62,11 @@ if want('sup_stack_thermal') and (ONLY or not o.exists()):
 o = PUB / 'p4/robots_kling4.mp4'
 if want('robots_kling4') and (ONLY or not o.exists()):
     enc(ROOT / 'gen/P4/robots_kling4/P4-009_kling4_8s_a_0.mp4', o,
-        f'select=lte(n\\,{KLING_LAST}),setpts=N/(24*{SLOW:.6f}*TB),{MCI},{FIT},{G_P4},{GRAIN}', post=['-frames:v', str(KLING_FRAMES)])
+        f'select=lte(n\\,{KLING_LAST}),setpts=N*{KLING_FRAMES - 1}/{KLING_LAST}/(24*TB),{MCI},tpad=stop_mode=clone:stop=4,{FIT},{G_P4},{GRAIN}', post=['-frames:v', str(KLING_FRAMES)])
 
 o = PUB / 'p4/solar_field_r7.mp4'
 if want('solar_field_r7') and (ONLY or not o.exists()):
-    enc(ROOT / 'assets/broll/P4-008_152624.mp4', o, f'fps=24,{FIT},{G_P4}', pre=['-ss', '1.3', '-t', '6.8'])
+    enc(ROOT / 'assets/broll/P4-008_152624.mp4', o, f'fps=24,{FIT},{G_P4},eq=contrast=1.15:brightness=0.03:gamma=0.95', pre=['-ss', '1.3', '-t', '6.8'])
 
 def still(name, src, vf, depth=False):
     o = PUB / name

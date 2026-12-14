@@ -6,7 +6,7 @@ import {Placeholder} from '../lib/Placeholder';
 import {HeatFrames} from '../type/HeatFrames';
 import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
 import {INKS} from '../abstract/Neural';
-import {Caption, EMB, LINES, F_MACHINE, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, LINES, F_MACHINE, FPS, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 // ======================= P5-001 · "Part Five. The Hands." The approved heat-vision Earth card =======================
 // Face for Part Five (plan_film_wide, Earth motif): a port coast; the camera sits west of the Strait of Gibraltar looking east
@@ -138,13 +138,22 @@ export const Moe: React.FC<{at: number}> = ({at}) => {
 };
 
 // ======================= P5-018 · the mirror: one modular plant, two products =======================
-// batch 3: the generated still of the units is rejected (Geoff keeps only the two data-centre aerials and the sodium batteries);
-// a labelled placeholder until his Midjourney V9 still. When it arrives, restore the mirror split (git history: Mirror with img).
-export const Mirror: React.FC<{at: number; desc: string}> = ({at, desc}) => {
-  const s = useT(at), tFert = cue('L111', 'fertiliser'), tNerve = cue('L111', 'nerve'), tDays = cue('L111', 'days');
+// 14 Dec: Geoff's Midjourney V9 still (assets/mj_v9/chem_modular.png), square-on and symmetric, built for the mirror. Cropped so the seam
+// between the centre module and the next (x 763 of 1456) is the frame's centre line (public/p5/chem_mirror.jpg). The whole plant first:
+// "standard units, built in a factory"; on "Pact" the frame mirrors down the middle (the left half and its reflection), so one plant
+// stands for two products: "a nerve agent" lands left, "a fertiliser" right. Motion: no push; a slow rise (pedestal up, 28 px over the
+// shot), which keeps the two halves symmetric.
+export const Mirror: React.FC<{at: number; desc?: string; img?: string}> = ({at, img = 'p5/chem_mirror.jpg'}) => {
+  const s = useT(at), f = useCurrentFrame(), tFert = cue('L111', 'fertiliser'), tNerve = cue('L111', 'nerve'), tDays = cue('L111', 'days');
   const tUnits = cue('L111', 'units'), tPact = cue('L111', 'Pact');
+  const split = smooth(u01(s, tPact - 0.4, tPact + 0.8)), y = 14 - 28 * smooth(u01(f / FPS, 0, 13.5));
+  const pic = <Img src={staticFile(img)} style={{position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover', transform: `translateY(${y}px) scale(1.03)`, transformOrigin: '50% 50%'}} />;
+  const half = (flip: boolean) => <div style={{position: 'absolute', top: 0, height: H, width: W / 2, left: flip ? W / 2 : 0, overflow: 'hidden', transform: flip ? 'scaleX(-1)' : undefined}}>{pic}</div>;
   return <AbsoluteFill style={{background: '#000'}}>
-    <Placeholder id="P5-018" desc={desc} />
+    {split < 1 && <AbsoluteFill style={{opacity: 1 - split}}>{pic}</AbsoluteFill>}
+    {split > 0 && <AbsoluteFill style={{opacity: split}}>{half(false)}{half(true)}</AbsoluteFill>}
+    <Floor o={0.85} from={60} />
+    <Svg><line x1={W / 2} x2={W / 2} y1={0} y2={H * split} stroke="#111" strokeWidth={1.5} opacity={split} /></Svg>
     <Label t="standard units, built in a factory" o={fade(s, tUnits - 0.2, tUnits + 0.3) * (1 - fade(s, tPact - 0.4, tPact))} />
     <Label t="reconfigured in days" o={fade(s, tDays - 0.2, tDays + 0.3) * (1 - fade(s, tNerve - 0.6, tNerve - 0.2))} />
     <div style={{position: 'absolute', left: 110, top: 64, opacity: fade(s, tNerve - 0.1, tNerve + 0.3), fontFamily: 'inherit'}}>
@@ -170,12 +179,14 @@ export const SouthPole: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ======================= P5-030 · electromagnetic launcher (batch 3: placeholder until Geoff's Midjourney still) =======================
-// The generated still is rejected; when the new still arrives, restore the capsule overlay registered to its rail (git history).
-export const MassDriver: React.FC<{at: number; desc: string}> = ({at, desc}) => {
+// ======================= P5-030 · electromagnetic launcher =======================
+// 14 Dec: Geoff's Midjourney V9 still (assets/mj_v9/lunar_massdriver.png; public/p5/lunar_massdriver.jpg + depth map). Motion: a
+// locked-off hold with subtle 2.5D parallax (no push; the camera slides a hair, so the near rail and rover move against the far hills).
+export const MassDriver: React.FC<{at: number; desc?: string}> = ({at}) => {
   const s = useT(at), tShield = cue('L119', 'shielding');
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <Placeholder id="P5-030b" desc={desc} />
+    <Still25 img="p5/lunar_massdriver.jpg" push={0} drift={[0.014, 0.002]} />
+    <Floor o={0.6} />
     <Label t="electromagnetic launcher" sub="no rockets: the Moon has no air to slow a payload" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tShield - 0.4, tShield))} />
     <Label t="shielding, structure and fuel" o={fade(s, tShield, tShield + 0.4)} />
   </AbsoluteFill>;

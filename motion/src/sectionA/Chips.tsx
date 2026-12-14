@@ -1,13 +1,13 @@
 // Film audit 11 Dec (docs/audit_reuse_network.md, Geoff: no clip reused anywhere; the network motif is overused):
 //  * A14 chips ("…in data centres full of chips that already exist", 2.14 s): was NASA's Discover supercomputer aisle (red/blue
-//    floor light); Review 6: a labelled placeholder until real data-centre footage is found (docs/footage_requests_sectionA.md).
+//    floor light), then a labelled placeholder (Review 6); 14 Dec: Geoff's real server-aisle clip (F32).
 //  * A16 copies ("Now imagine you could hire as many copies as your chips can run.", 3.74 s): replaces a16_hall.mp4 (the same
 //    generated hall as B6-B7). Code: a top-down field of accelerator chips (glass-machine look: near-monochrome, ink accents). On
 //    "Now" one chip runs one copy (a square speck in the minds' inks, the same speck the Crowd's cohort uses); from "hire" the copies
 //    spread chip to chip, faster and faster, as the camera pulls back; by "run" every chip in the field runs one and the field's edge
 //    is in view: as many copies as the chips can run. Illustrative.
 import React, {useLayoutEffect, useRef} from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 
@@ -17,20 +17,14 @@ const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85e
 // QA 12 Dec (G9): top-left like A03's source line (was bottom-left, in the subtitle band)
 const Cap: React.FC<{t: string}> = ({t}) => <div style={{position: 'absolute', left: 64, top: 14, fontFamily: F_MACHINE, fontSize: 17, color: '#A8895C'}}>{t}</div>;
 
-// Review 6 (Geoff, 11 Dec): the red/blue NASA Discover aisle is out; a labelled PLACEHOLDER until Geoff sources real footage
-// (blank dark-neutral frame, text only; no outline: G1). Footage list: docs/footage_requests_sectionA.md.
-export const A14Chips: React.FC = () => {
-  const s = useCurrentFrame() / FPS, o = smooth(s / 0.25);
-  return <AbsoluteFill style={{background: '#121315'}}>
-    <div style={{position: 'absolute', left: 160, top: 300, right: 160, opacity: o}}>
-      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: '#AFB7C2', letterSpacing: '0.04em'}}>PLACEHOLDER · A14 · real footage to find (2–3 s)</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 40, lineHeight: 1.4, color: '#E8E6E1', marginTop: 34}}>
-        Inside a working AI data centre today: a long aisle of GPU racks (e.g. NVIDIA GB200 NVL72), white or neutral light,
-        status LEDs, overhead cable trays and cooling pipes; slow push down the aisle.</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: '#8A8F98', marginTop: 34}}>under "in data centres full of chips that already exist" (L11)</div>
-    </div>
-  </AbsoluteFill>;
-};
+// 14 Dec: Geoff's supplied clip F32, a real server aisle (Quincy, WA; source to confirm, credit in the description only), replaces the
+// Review 6 placeholder. Conformed 25 -> 24 fps by playing every frame (public/sectionA/a14_quincy.mp4, 100 frames = 4.17 s, Section A's
+// finish: tools/edit/supplied_14dec_media.py). The shot is 2.14 s ("chips" -> "Once", L11): it plays the clip's last 2.17 s (from
+// frame 47), where the slow tilt-up has the racks filling the frame and the aisle's far end in view.
+export const A14_FROM = 47;
+export const A14Chips: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
+  <OffthreadVideo src={staticFile('sectionA/a14_quincy.mp4')} muted trimBefore={A14_FROM} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</AbsoluteFill>;
 
 // ---- A16: the chip field ----
 const NX = 61, NY = 33, CX = 30, CY = 16;                     // chips; the first copy runs on the centre chip

@@ -263,3 +263,8 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-11,VO-L143,elevenlabs,eleven_v4,r8,424,y,vo/P7/L143.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L143_pre11dec3.mp3
 2026-12-11,VO-L143,elevenlabs,eleven_v4,r8,417,y,vo/P7/L143.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L143_pre11dec4.mp3
 2026-12-14,P4-009,fal,kling/v4/image-to-video,kling4_8s_a,~$1.26,test
+2026-12-14,P6-026b,fal,alibaba/happy-wan/prime/image-to-video,hwprime_quarry,~$0.2,failed
+2026-12-14,P6-019,fal,alibaba/happy-wan/prime/image-to-video,hwprime_dac,~$0.125,failed
+2026-12-14,P5-030b,fal,alibaba/happy-wan/prime/image-to-video,hwprime_lunar,~$0.2,failed
+2026-12-14,P5-018,fal,alibaba/happy-wan/prime/image-to-video,hwprime_chem,~$0.2,failed
+2026-12-14,P6-011,fal,alibaba/happy-wan/prime/image-to-video,hwprime_coral,~$0.15,failed
