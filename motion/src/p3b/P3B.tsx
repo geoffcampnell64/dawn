@@ -10,6 +10,7 @@ import {Clip, ForecastTag, Says, ShotStart, SimTag, Source, Still25} from './kit
 import {Ageing, Averted, LifeExp, Mice} from './Charts';
 import {Antibiotics, Flu, Tb} from './TbFlu';
 import {Body, Cervical, EndoScan, HeartStroke, Lowest, Meds} from './Review6';
+import {BodyOpt, BodyReal, HeartStrokeReal, MedFlags} from './Medical';
 import {Telehealth} from './Telehealth';
 import {Wearables} from './Wearables';
 import {Outbreak} from './Outbreak';
@@ -84,7 +85,8 @@ const SHOTS: Shot[] = [
   // "Cervical cancer kills around three hundred and fifty thousand women a year ... vaccination, screening and treatment ..."
   {at: 133.6, end: 145.5, el: () => <Cervical />},
   // L81 "Heart disease and stroke are the biggest killers, taking about sixteen million lives a year ... high blood pressure."
-  {at: 145.5, end: L81_CUT, el: () => <HeartStroke />},
+  // (14 Dec, Geoff: real imaging; the code-drawn pair stays reachable with the prop heart="old", p3b/Medical.tsx)
+  {at: 145.5, end: L81_CUT, el: () => <MedFlags.Consumer>{(f) => f.heart === 'old' ? <HeartStroke /> : <HeartStrokeReal />}</MedFlags.Consumer>},
   // "Affordable medicines we already have could control it. Today it is under control for only about one person in five. By the
   // mid-2030s, better care systems get it under control for half ..." (live time inside: the re-take's new sentence)
   {at: L81_CUT, end: L83_AT, el: (at) => <Meds at={at} />},
@@ -102,7 +104,8 @@ const SHOTS: Shot[] = [
   // "In very old mice, a gene therapy that resets cells to a younger state has already doubled their remaining lifespan."
   {at: 233.1, end: 240.1, el: (at) => <Mice at={at} />},
   // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."
-  {at: 240.1, end: 249.0, el: () => <Body />},
+  // (14 Dec, Geoff: a real-looking body as medical imaging; the dot body stays reachable with body="old", p3b/Medical.tsx)
+  {at: 240.1, end: 249.0, el: () => <MedFlags.Consumer>{(f) => f.body === 'old' ? <Body /> : <BodyReal opt={f.body} />}</MedFlags.Consumer>},
   // (14 Dec merge: Part Three now ends on the L88 coin callback, so J4's axis-to-ruler match is off; Ageing ends at L88; the Part Four
   // card cuts in with its ruler already up.)
   // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (holds 0.7 s past L87)
@@ -113,7 +116,10 @@ const SHOTS: Shot[] = [
   {at: L88_AT, end: END_V03, el: () => <><Clip src="sectionC/c12_coin.mp4" from={0} push={0.02} /><SimTag at={L88_AT} /></>},
 ];
 
-export const P3B: React.FC<{only?: number}> = ({only}) => <AbsoluteFill style={{background: '#000'}}>
+// heart / body: which version of the two medical-imaging shots (14 Dec); defaults are the real-imaging versions
+export const P3B: React.FC<{only?: number; heart?: 'old' | 'real'; body?: BodyOpt}> = ({only, heart = 'real', body = 'b'}) => <AbsoluteFill style={{background: '#000'}}>
+  <MedFlags.Provider value={{heart, body}}>
   {SHOTS.map((sh, i) => { const a = Math.round(toNew(sh.at) * FPS), b = Math.round(toNew(sh.end) * FPS);   // cuts in live frames
     return (only === undefined || only === i) && <Sequence key={i} from={a} durationInFrames={b - a}><ShotStart.Provider value={a / FPS}>{sh.el(sh.at)}</ShotStart.Provider></Sequence>; })}
+  </MedFlags.Provider>
 </AbsoluteFill>;
