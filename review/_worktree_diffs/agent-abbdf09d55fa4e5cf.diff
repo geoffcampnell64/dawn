@@ -1,0 +1,1128 @@
+diff --git a/motion/src/abstract/Neural.tsx b/motion/src/abstract/Neural.tsx
+index 830946c..9590070 100644
+--- a/motion/src/abstract/Neural.tsx
++++ b/motion/src/abstract/Neural.tsx
+@@ -13,7 +13,10 @@ const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85e
+ const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4)); // hard ease-out
+ 
+ // stark, varied, flat. No blue/orange pairing.
+-export const INKS = ['#F4F4F0', '#D4F000', '#FF3D7F', '#7A4DFF', '#FF3B1F', '#19E3A1', '#FFE14D'];
++// visual-tells pass (12 Dec): the same seven inks, pulled from RGB-neon toward printed ink (risograph / screen-print):
++// ~15-25 % less chroma, violet moved to cobalt (the violet slot read as the AI-default purple). Indices and roles unchanged.
++export const INKS_NEON = ['#F4F4F0', '#D4F000', '#FF3D7F', '#7A4DFF', '#FF3B1F', '#19E3A1', '#FFE14D'];
++export const INKS = ['#F2F0E8', '#CADD2E', '#E2587E', '#5F78C9', '#DE5530', '#34C497', '#E8CF58'];
+ 
+ type Mind = {
+   n: number; px: Float32Array; py: Float32Array; pz: Float32Array; cl: Int16Array; col: Uint8Array; neuron: Uint8Array; born: Float32Array;
+diff --git a/motion/src/lib/handHighlight.tsx b/motion/src/lib/handHighlight.tsx
+new file mode 100644
+index 0000000..0bbe427
+--- /dev/null
++++ b/motion/src/lib/handHighlight.tsx
+@@ -0,0 +1,36 @@
++// The film's highlighter, drawn like a real chisel-tip marker instead of a rounded rectangle (visual-tells pass, 12 Dec).
++// Same colour and multiply blend as before; what changes: a chisel-cut start and end, edges that wander by a pixel or two,
++// a stroke that climbs a fraction of a degree, two faint felt-tip streaks, a darker overlap where the pen lands and lifts,
++// and a sweep that starts fast and eases into the stop (a hand, not an ease-in-out). Deterministic: the shape comes from `seed`.
++import React from 'react';
++
++const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
++// a pen stroke: quick off the mark, slowing into the stop
++export const penEase = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(1 - u, 2.2));
++
++type Props = {w: number; h: number; u: number; seed?: number; color?: string; alpha?: number};
++// w, h: the box in px (already scaled); u: 0..1 sweep progress (linear; penEase is applied here)
++export const HandHighlight: React.FC<Props> = ({w, h, u, seed = 1, color = '255,236,0', alpha = 0.55}) => {
++  const p = penEase(u); if (p <= 0) return null;
++  const N = 14, wob = Math.max(1, h * 0.05), cut = h * 0.32, rise = -w * 0.004 * (hash(seed, 7) - 0.3);   // rise: ~0.2 deg, mostly upward
++  const x1 = w * p;
++  const top: string[] = [], bot: string[] = [];
++  for (let i = 0; i <= N; i++) {
++    const x = cut + (x1 - cut) * (i / N), y = rise * (x / Math.max(1, w));
++    top.push(`${x.toFixed(1)},${(y + (hash(seed, i) - 0.5) * 2 * wob).toFixed(1)}`);
++    bot.push(`${(x - cut).toFixed(1)},${(y + h + (hash(seed + 31, i) - 0.5) * 2 * wob).toFixed(1)}`);
++  }
++  // chisel: start and end edges are parallel slants (the tip held at ~45 deg)
++  const d = `M${top.join(' L')} L${bot.reverse().join(' L')} Z`;
++  const ink = `rgba(${color},${alpha})`, deep = `rgba(${color},${alpha * 0.45})`, streak = `rgba(255,255,255,0.16)`;
++  const land = Math.min(x1, h * 0.9), lift = p >= 1 ? h * 0.7 : 0;
++  return <svg width={w + h} height={h * 1.6} viewBox={`0 ${-h * 0.3} ${w + h} ${h * 1.6}`} style={{position: 'absolute', left: -h * 0.16, top: -h * 0.3, overflow: 'visible', mixBlendMode: 'multiply', pointerEvents: 'none'}}>
++    <path d={d} fill={ink} />
++    {/* where the tip lands and lifts, the ink doubles up */}
++    <path d={`M${cut},0 L${cut + land},${rise * 0.1} L${land},${h} L0,${h} Z`} fill={deep} />
++    {lift > 0 && <path d={`M${x1 - lift},${rise} L${x1},${rise} L${x1 - cut},${h + rise} L${x1 - cut - lift},${h + rise} Z`} fill={deep} />}
++    {/* felt-tip streaks: lighter lines along the stroke */}
++    {[0.3, 0.68].map((q, i) => <line key={i} x1={cut * (1 - q)} x2={Math.max(cut * (1 - q), x1 - cut * q)} y1={h * q + rise * 0.5 + (hash(seed, 50 + i) - 0.5) * 2} y2={h * q + rise + (hash(seed, 60 + i) - 0.5) * 2}
++      stroke={streak} strokeWidth={Math.max(0.6, h * 0.035)} />)}
++  </svg>;
++};
+diff --git a/motion/src/lib/paperTable.tsx b/motion/src/lib/paperTable.tsx
+index ada6177..bf62af6 100644
+--- a/motion/src/lib/paperTable.tsx
++++ b/motion/src/lib/paperTable.tsx
+@@ -2,6 +2,7 @@
+ // reusable piece: real pages (1800 px wide renders) on a dark table under one raking light, camera keyframes in table px, a
+ // standard yellow fluorescent highlighter multiplied onto the paper. Time `t` is passed in (any clock: Part or span seconds),
+ // so callers keep their own cue system. Screen-space overlays (captions, side panels) are the caller's children.
++import {HandHighlight} from './handHighlight';
+ import React from 'react';
+ import {AbsoluteFill, Img, staticFile} from 'remotion';
+ import {easeInOut} from './theme';
+@@ -19,9 +20,9 @@ const PageEl: React.FC<{p: PaperPage; t: number}> = ({p, t}) => {
+     boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)'}}>
+     <Img src={staticFile(p.src)} style={{width: '100%', height: '100%', filter: 'brightness(0.95) contrast(1.03)'}} />
+     {(p.hl ?? []).map((h, i) => {
+-      const u = easeInOut(u01(t, h.t, h.t + h.d));
+-      return u > 0 ? <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 5) * k, width: (h.w + 16) * k * u, height: (h.h + 10) * k,
+-        background: 'rgba(255,238,0,0.55)', mixBlendMode: 'multiply', borderRadius: 4 * k}} /> : null;
++      const u = u01(t, h.t, h.t + h.d);      // visual-tells pass: a chisel-tip stroke (lib/handHighlight) replaces the rounded box
++      return u > 0 ? <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 5) * k, width: (h.w + 16) * k, height: (h.h + 10) * k}}>
++        <HandHighlight w={(h.w + 16) * k} h={(h.h + 10) * k} u={u} seed={Math.round(h.x * 7 + h.y)} color="255,238,0" alpha={0.55} /></div> : null;
+     })}
+   </div>;
+ };
+diff --git a/motion/src/p2a/Approvals.tsx b/motion/src/p2a/Approvals.tsx
+index 0cb8492..d3600d1 100644
+--- a/motion/src/p2a/Approvals.tsx
++++ b/motion/src/p2a/Approvals.tsx
+@@ -64,7 +64,7 @@ export const Approvals: React.FC<{at: number}> = ({at = AT}) => {
+     // the system: a cool cabinet with a slot, papers come out of it
+     ctx.fillStyle = '#0E2630'; ctx.fillRect(XS - 70, 560, 150, DESK + 14 - 560);
+     ctx.strokeStyle = '#3FA7C9'; ctx.lineWidth = 2; ctx.strokeRect(XS - 70, 560, 150, DESK + 14 - 560);
+-    ctx.fillStyle = '#8FE3FF'; ctx.fillRect(XS - 76, 760, 8, 46);
++    ctx.fillStyle = '#A6CFDD'; ctx.fillRect(XS - 76, 760, 8, 46);
+     for (let k = 0; k < 9; k++) { ctx.fillStyle = hash(k, Math.floor(t * 6)) > 0.5 ? '#3FA7C9' : '#123B48'; ctx.fillRect(XS - 40 + (k % 3) * 34, 600 + Math.floor(k / 3) * 30, 18, 6); }
+     // piles on the desk (stacked papers, slightly ragged), out-pile of approved papers on the left
+     const stack = (x: number, n: number, stamped = false) => {
+@@ -132,7 +132,7 @@ export const Approvals: React.FC<{at: number}> = ({at = AT}) => {
+     <div style={{position: 'absolute', inset: 0, clipPath: 'inset(150px 0 545px 0)'}}>{rows}</div>
+     <div style={{position: 'absolute', left: x0, top: 100, fontFamily: F_MACHINE, fontSize: 24, color: MIST}}>decisions proposed by the system</div>
+     <div style={{position: 'absolute', left: signX, top: 100, fontFamily: F_MACHINE, fontSize: 24, color: EMB.hot}}>human sign-off</div>
+-    <div style={{position: 'absolute', left: XS - 70, top: 520, fontFamily: F_MACHINE, fontSize: 22, color: '#8FE3FF'}}>the system</div>
++    <div style={{position: 'absolute', left: XS - 70, top: 520, fontFamily: F_MACHINE, fontSize: 22, color: '#A6CFDD'}}>the system</div>
+     <div style={{position: 'absolute', left: XR2 - 160, top: DESK + 34, fontFamily: F_MACHINE, fontSize: 22, color: EMB.hot, whiteSpace: 'nowrap'}}>the people nominally in charge</div>
+     <Caption t="Illustrative" o={0.8} top={44} />
+   </AbsoluteFill>;
+diff --git a/motion/src/p2a/Catastrophe.tsx b/motion/src/p2a/Catastrophe.tsx
+index e10a7a4..97d4766 100644
+--- a/motion/src/p2a/Catastrophe.tsx
++++ b/motion/src/p2a/Catastrophe.tsx
+@@ -83,16 +83,16 @@ const Glass: React.FC<{at: number; dur: number}> = ({at, dur}) => {
+       if (t < t0) return;
+       const run = Math.min(t, STOP) - t0, u = Math.min(0.55, run / 1.3 * 0.55);        // the head's progress along the arc
+       const st = smooth(u01(t, STOP, STOP + 0.5)), fade = 1 - 0.75 * smooth(u01(t, STOP + 0.3, STOP + 1.0));
+-      ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = st > 0.5 ? '#8FE3FF' : EMB.hot; ctx.globalAlpha = fade;
++      ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = st > 0.5 ? '#A6CFDD' : EMB.hot; ctx.globalAlpha = fade;
+       ctx.beginPath();
+       for (let k = 0; k <= 40; k++) { const p = project(cam, arcPt(a, b, u * k / 40)); if (k) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }
+       ctx.stroke();
+       const h = project(cam, arcPt(a, b, u)), o = project(cam, arcPt(a, b, 0));
+-      ctx.globalAlpha = 1; ctx.fillStyle = st > 0.5 ? '#8FE3FF' : '#FFD9B0'; ctx.beginPath(); ctx.arc(h.x, h.y, 5, 0, 6.283); ctx.fill();
++      ctx.globalAlpha = 1; ctx.fillStyle = st > 0.5 ? '#A6CFDD' : '#FFD9B0'; ctx.beginPath(); ctx.arc(h.x, h.y, 5, 0, 6.283); ctx.fill();
+       ctx.fillStyle = EMB.hot; ctx.beginPath(); ctx.arc(o.x, o.y, 4, 0, 6.283); ctx.fill();
+       if (t >= STOP) {                                                                 // stopped: a cool ring snaps shut on the head
+         const k = snap(u01(t, STOP + 0.05 * i, STOP + 0.05 * i + 0.35));
+-        ctx.strokeStyle = '#8FE3FF'; ctx.lineWidth = 2; ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(h.x, h.y, 70 - 52 * k, 0, 6.283); ctx.stroke();
++        ctx.strokeStyle = '#A6CFDD'; ctx.lineWidth = 2; ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(h.x, h.y, 70 - 52 * k, 0, 6.283); ctx.stroke();
+       }
+       ctx.globalAlpha = 1;
+     });
+@@ -100,9 +100,9 @@ const Glass: React.FC<{at: number; dur: number}> = ({at, dur}) => {
+     const g = snap(u01(t, GLASS0, GLASS1)), cy = H / 2 - (1 - g) * (H * 0.95), R = R_DISC * 1.075;
+     if (t >= GLASS0 - 0.05) {
+       const fill = ctx.createRadialGradient(W / 2, cy, R * 0.55, W / 2, cy, R);
+-      fill.addColorStop(0, 'rgba(63,167,201,0.0)'); fill.addColorStop(0.8, 'rgba(63,167,201,0.07)'); fill.addColorStop(1, 'rgba(143,227,255,0.26)');
++      fill.addColorStop(0, 'rgba(63,167,201,0.0)'); fill.addColorStop(0.8, 'rgba(63,167,201,0.07)'); fill.addColorStop(1, 'rgba(166,207,221,0.26)');
+       ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.fill();
+-      ctx.strokeStyle = '#8FE3FF'; ctx.globalAlpha = 0.85; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.stroke();
++      ctx.strokeStyle = '#A6CFDD'; ctx.globalAlpha = 0.85; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.stroke();
+       // highlights: one broad soft window reflection top-left, one thin bright edge
+       ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(220,248,255,0.16)'; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.97, rad(190), rad(275));
+       ctx.arc(W / 2 + R * 0.07, cy + R * 0.07, R * 0.9, rad(272), rad(193), true); ctx.closePath(); ctx.fill();
+diff --git a/motion/src/p2a/Dec26.tsx b/motion/src/p2a/Dec26.tsx
+index 6e32c6b..90978e2 100644
+--- a/motion/src/p2a/Dec26.tsx
++++ b/motion/src/p2a/Dec26.tsx
+@@ -100,7 +100,7 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
+     cam={[{t: at, x: 560, y: 690, k: 1.18}, {t: c.rep - 0.1, x: 575, y: 692, k: 1.18}, {t: settle, x: FX, y: FY, k: KF}, {t: at + 60, x: FX, y: FY, k: KF}]}>
+     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+     {ROW.map((r, i) => <React.Fragment key={i}>
+-      {mono(1190, r.y - 22, r.label, r.lit ? EMB.hot : '#8FE3FF', panel * (0.75 + 0.25 * strong[i]), 28)}
++      {mono(1190, r.y - 22, r.label, r.lit ? EMB.hot : '#A6CFDD', panel * (0.75 + 0.25 * strong[i]), 28)}
+       {mono(GX + 10 * CELL + 22, r.y + 90, `${counts[i]}%`, DRIFT, panel * smooth(u01(t, c.used, c.used + 0.3)), 64, {fontWeight: 600})}
+       {mono(GX + 10 * CELL + 22, r.y + 172, 'used the', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
+       {mono(GX + 10 * CELL + 22, r.y + 200, 'leaked answer', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
+@@ -147,7 +147,7 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
+     pages={[{src: 'p2a/paper_align_dec26_p11.png', ph: L, ...P11, hl: [{x: 622, y: 1021, w: 897, h: 41, t: c.read - 0.1, d: 0.9}]}]}
+     cam={[{t: at, x: RX - 6, y: RY, k: RK}, {t: at + 8, x: RX + 6, y: RY, k: RK}]}>
+     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+-    {mono(BOX.x, BOX.y - 56, 'what its AI agents do', '#8FE3FF', panel, 28)}
++    {mono(BOX.x, BOX.y - 56, 'what its AI agents do', '#A6CFDD', panel, 28)}
+     {mono(BOX.x + 20, 676, 'what its staff read', EMB.hot, panel, 28)}
+     <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} />
+   </PaperTable>;
+diff --git a/motion/src/p2a/Takeoff.tsx b/motion/src/p2a/Takeoff.tsx
+index caa70d6..8c16b6c 100644
+--- a/motion/src/p2a/Takeoff.tsx
++++ b/motion/src/p2a/Takeoff.tsx
+@@ -133,8 +133,8 @@ const drawItem = (ctx: CanvasRenderingContext2D, kind: number, x: number, y: num
+   ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot);
+   if (kind === 0) { ctx.fillStyle = '#CFEFFA'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.fillStyle = '#4F7C8C'; for (let l = 0; l < 5; l++) ctx.fillRect(-w * 0.36, -h * 0.36 + l * h * 0.16, w * (l === 4 ? 0.4 : 0.72), Math.max(1, h * 0.05)); }
+   else if (kind === 1) { ctx.fillStyle = '#0D2C38'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeStyle = '#3FA7C9'; ctx.lineWidth = Math.max(1, sc * 0.7); ctx.strokeRect(-w / 2, -h / 2, w, h);
+-    for (let l = 0; l < 5; l++) { ctx.fillStyle = l % 2 ? '#19E3A1' : '#8FE3FF'; const ind = (hash(seed, l) < 0.5 ? 0.12 : 0) * w; ctx.fillRect(-w * 0.36 + ind, -h * 0.36 + l * h * 0.16, w * (0.3 + 0.35 * hash(seed, l + 9)), Math.max(1, h * 0.05)); } }
+-  else { ctx.fillStyle = '#123848'; ctx.fillRect(-w / 2, -h / 2, w, h); for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) { ctx.fillStyle = hash(seed + r, q) < 0.3 ? '#8FE3FF' : '#2F6F84'; ctx.fillRect(-w * 0.38 + q * w * 0.27, -h * 0.38 + r * h * 0.2, w * 0.22, h * 0.14); } }
++    for (let l = 0; l < 5; l++) { ctx.fillStyle = l % 2 ? '#19E3A1' : '#A6CFDD'; const ind = (hash(seed, l) < 0.5 ? 0.12 : 0) * w; ctx.fillRect(-w * 0.36 + ind, -h * 0.36 + l * h * 0.16, w * (0.3 + 0.35 * hash(seed, l + 9)), Math.max(1, h * 0.05)); } }
++  else { ctx.fillStyle = '#123848'; ctx.fillRect(-w / 2, -h / 2, w, h); for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) { ctx.fillStyle = hash(seed + r, q) < 0.3 ? '#A6CFDD' : '#2F6F84'; ctx.fillRect(-w * 0.38 + q * w * 0.27, -h * 0.38 + r * h * 0.2, w * 0.22, h * 0.14); } }
+   if (tick > 0) { ctx.strokeStyle = EMB.hot; ctx.lineWidth = Math.max(1.6, sc * 1.6); ctx.lineCap = 'round'; ctx.globalAlpha = a * tick; ctx.beginPath(); ctx.moveTo(-w * 0.28, 0); ctx.lineTo(-w * 0.05, h * 0.24); ctx.lineTo(w * 0.34, -h * 0.3); ctx.stroke(); }
+   ctx.restore();
+ };
+@@ -268,7 +268,7 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
+   return <AbsoluteFill style={{background: '#000'}}>
+     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+     {L > 0.005 && <Lineage t={t} L={L} mpos={lpos} />}
+-    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, W2(26.6), W2(27.4))) * Mo, 24))}
++    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#B4D6E2' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, W2(26.6), W2(27.4))) * Mo, 24))}
+     {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, W2(10.8), W2(11.6)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
+     {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, W2(13.6), W2(14.2)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
+     {lab(Math.min(si.x - 150, W - 470), si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * Mo, 26)}
+@@ -279,7 +279,7 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
+ 
+ // ---- the lineage overlay: axis, bars, goal and intent lines, labels (SVG; the minds themselves are on the canvas) -------
+ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; y: number; R: number}}> = ({t, L, mpos}) => {
+-  const COOL = '#3FA7C9', COOL_G = '#8FE3FF', MIST = '#A8895C', WHITE = '#F5E6DE', STEEL = '#AFB7C2', HOT = EMB.hot;
++  const COOL = '#3FA7C9', COOL_G = '#A6CFDD', MIST = '#A8895C', WHITE = '#F5E6DE', STEEL = '#AFB7C2', HOT = EMB.hot;
+   const born = BORN.map((b, i) => (i < 2 ? 1 : snap(u01(t, b, b + 0.35))));
+   const last = born.reduce((k, b, i) => (b > 0 ? i : k), 0);
+   const grow = (i: number) => (i < 2 ? smooth(u01(t, L_IN0 + 0.3, L_IN1 + 0.2)) : snap(u01(t, BORN[i] + 0.05, BORN[i] + 0.5)));
+@@ -337,7 +337,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number;
+       return <path key={i} d={`M ${a.x + 8} ${a.y - 46} Q ${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 46 - h} ${b.x - 6} ${b.y - 42}`} fill="none" stroke={col} strokeWidth={i === 0 ? 2 : 1.4} opacity={op * o} />; })}
+     {mono((gx(0) + gx(1)) / 2, IY - 100, 'trains', STEEL, fadeAt(L_IN1, C_DRIFT), 22, 'middle')}
+     {RELAY_L.map((s, q) => mono((gx(0) + gx(1)) / 2, IY - 152 + q * 23, s, DRIFT, fadeAt(C_EVERY + q * 0.18, C_EACH), 22, 'middle'))}
+-    {mono((gx(0) + gx(1)) / 2, IY - 178, 'everything it hands down:', '#9FEFFF', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
++    {mono((gx(0) + gx(1)) / 2, IY - 178, 'everything it hands down:', '#B4D6E2', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
+     {mono(gx(1) + 50, IY + DR[1] + 40, 'generation 2 learns it', DRIFT, fadeAt(C_LEARNS, C_EACH + 0.3), 24)}
+     {/* gaps between generations: months -> weeks */}
+     {gaps.map(([i, s, at]) => { const o = smooth(u01(t, Math.max(at, BORN[i + 1], W2(35.6)), Math.max(at, BORN[i + 1], W2(35.6)) + 0.3)); return o > 0 && <g key={i} opacity={o}>
+diff --git a/motion/src/p2a/Threads.tsx b/motion/src/p2a/Threads.tsx
+index 34b638c..cbe238b 100644
+--- a/motion/src/p2a/Threads.tsx
++++ b/motion/src/p2a/Threads.tsx
+@@ -45,8 +45,8 @@ const N30 = lostBy(2031.0);
+ 
+ type Pal = {bg: string; ink: string; mist: string; steel: string; lost: string; lostHi: string; today: string};
+ const PAL: Record<ThreadStyle, Pal> = {
+-  trail: {bg: '#030406', ink: '#F5E6DE', mist: '#A8895C', steel: '#AFB7C2', lost: '#8FE3FF', lostHi: '#E8FBFF', today: '#F5E6DE'},
+-  loom: {bg: '#07080B', ink: '#F5E6DE', mist: '#A8895C', steel: '#AFB7C2', lost: '#8FE3FF', lostHi: '#E8FBFF', today: '#F5E6DE'},
++  trail: {bg: '#030406', ink: '#F5E6DE', mist: '#A8895C', steel: '#AFB7C2', lost: '#A6CFDD', lostHi: '#E6EFF2', today: '#F5E6DE'},
++  loom: {bg: '#07080B', ink: '#F5E6DE', mist: '#A8895C', steel: '#AFB7C2', lost: '#A6CFDD', lostHi: '#E6EFF2', today: '#F5E6DE'},
+   paper: {bg: '#EDEBE4', ink: '#0B0D12', mist: '#6B5546', steel: '#4A5060', lost: '#1F7FA6', lostHi: '#0E5A7A', today: '#0B0D12'},
+ };
+ 
+@@ -96,7 +96,8 @@ const lerpHex = (stops: [number, string][]) => {   // 256-entry LUT from colour
+     for (let c = 0; c < 3; c++) L[v * 3 + c] = A[c] + (B[c] - A[c]) * u; }
+   return L;
+ };
+-const LUT_TRAIL = lerpHex([[0, '#030406'], [0.18, '#062634'], [0.42, '#16698C'], [0.66, '#3FA7C9'], [0.84, '#8FE3FF'], [1, '#F4FDFF']]);
++// visual-tells pass: steel-cyan ramp (was ... #16698C, #3FA7C9, #8FE3FF, #F4FDFF): same luminance steps, about half the chroma
++const LUT_TRAIL = lerpHex([[0, '#030406'], [0.18, '#0A1D26'], [0.42, '#245A70'], [0.66, '#4E8FA8'], [0.84, '#A6CFDD'], [1, '#F1F5F6']]);
+ const LUT_PAPER = lerpHex([[0, '#EDEBE4'], [0.25, '#BDBDB8'], [0.55, '#6E7378'], [0.8, '#2A2F37'], [1, '#0B0D12']]);
+ let BUF: Float32Array | null = null, IMG: ImageData | null = null;
+ 
+@@ -126,7 +127,7 @@ const drawDensity = (ctx: CanvasRenderingContext2D, off: HTMLCanvasElement, t: n
+   const o = off.getContext('2d')!; o.putImageData(IMG, 0, 0);
+   if (mode === 'trail') {
+     ctx.globalCompositeOperation = 'lighter';
+-    ctx.filter = 'blur(10px)'; ctx.globalAlpha = 0.7; ctx.drawImage(off, 0, 0);
++    ctx.filter = 'blur(6px)'; ctx.globalAlpha = 0.28; ctx.drawImage(off, 0, 0);   // bloom: a breath, not a halo (was blur 10 px at 0.7)
+     ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.drawImage(off, 0, 0);
+     ctx.globalCompositeOperation = 'source-over';
+   } else { ctx.drawImage(off, 0, 0); }
+@@ -135,7 +136,7 @@ const drawDensity = (ctx: CanvasRenderingContext2D, off: HTMLCanvasElement, t: n
+     const tc = cutTime(R.end[r]); if (t < tc) continue;
+     const fl = Math.max(0, 1 - (t - tc) / 0.5), x = xp(R.end[r]), fan = smooth(u01(R.end[r], TODAY, 2027.7)), s = 1.3 + 3 * fl;
+     const y = YC + TH.kn[r] + (rowY(r) - YC - TH.kn[r]) * fan;          // on the thread, also inside the opening fan
+-    ctx.fillStyle = mode === 'trail' ? `rgba(200,245,255,${0.12 + 0.6 * fl})` : `rgba(31,127,166,${0.35 + 0.55 * fl})`;
++    ctx.fillStyle = mode === 'trail' ? `rgba(205,226,234,${0.12 + 0.6 * fl})` : `rgba(31,127,166,${0.35 + 0.55 * fl})`;
+     ctx.fillRect(x - s / 2, y - s / 2, s, s);
+   }
+ };
+@@ -172,7 +173,7 @@ const drawLoom = (ctx: CanvasRenderingContext2D, t: number) => {
+     if (R.end[r] > cp) continue;
+     const tc = cutTime(R.end[r]), fl = Math.max(0, 1 - (t - tc) / 0.5), x = xp(R.end[r]), y = rowY(r), i = R.run[r];
+     const ang = -0.9 + 1.8 * hash(i, 7), len = 4 + 7 * hash(i, 8);
+-    ctx.strokeStyle = `rgba(143,227,255,${0.35 + 0.6 * fl})`; ctx.lineWidth = 0.8;
++    ctx.strokeStyle = `rgba(166,207,221,${0.35 + 0.6 * fl})`; ctx.lineWidth = 0.8;
+     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len * Math.cos(ang), y + len * Math.sin(ang)); ctx.stroke();
+   }
+ };
+diff --git a/motion/src/p2a/Unseen.tsx b/motion/src/p2a/Unseen.tsx
+index 3300b52..4ba0777 100644
+--- a/motion/src/p2a/Unseen.tsx
++++ b/motion/src/p2a/Unseen.tsx
+@@ -242,7 +242,7 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
+     {/* the successor's plan (N18): an opaque card */}
+     {planO > 0.005 && <div style={{position: 'absolute', left: pa[0], top: pa[1], width: pb[0] - pa[0], height: pb[1] - pa[1], border: '1.5px solid rgba(63,167,201,0.7)',
+       background: 'rgb(8,26,34)', opacity: planO}} />}
+-    {mono(SP(PLAN.x + 30, PLAN.y + 24)[0], SP(PLAN.x + 30, PLAN.y + 24)[1], 'its successor: training plan', '#8FE3FF', planO, 26)}
++    {mono(SP(PLAN.x + 30, PLAN.y + 24)[0], SP(PLAN.x + 30, PLAN.y + 24)[1], 'its successor: training plan', '#A6CFDD', planO, 26)}
+     {planRows}
+     <canvas ref={top} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+     {/* N19 labels */}
+diff --git a/motion/src/p2a/kit.tsx b/motion/src/p2a/kit.tsx
+index b47cb12..de894c5 100644
+--- a/motion/src/p2a/kit.tsx
++++ b/motion/src/p2a/kit.tsx
+@@ -14,7 +14,7 @@ export const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9
+ export const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+ export const EMB = {hot: '#E46C26', ember: '#DE531E', red: '#AE2E1F', dim: '#6D241C'};      // people
+ export const MIST = '#A8895C', WHITE = '#F5E6DE', LINE = '#6B5546';
+-export const DRIFT = '#00D4FF';      // the drifted goal: an ink that belongs to none of the seven, so the change reads at a glance
++export const DRIFT = '#3FB2D4';      // (was #00D4FF, toned 12 Dec) the drifted goal: an ink that belongs to none of the seven, so the change reads at a glance
+ 
+ // Part time of the current frame
+ export const usePt = (at: number) => at + useCurrentFrame() / FPS;
+@@ -22,11 +22,15 @@ export const usePt = (at: number) => at + useCurrentFrame() / FPS;
+ // small mono source caption. G9 (docs/viz_audit.md §5, 11 Dec): out of the subtitle band. Default: one line under the
+ // title block, top-left (x 110, y 172; titles and footage labels sit at x 110, y 64). `tr`: top-right, right-aligned under
+ // the SIMULATION tag's place (x 1856, y 92). `top` moves it for a frame whose top-left is taken.
+-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW}) => (
+-  <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
+-    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.88 * o,
+-    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>
+-);
++// visual-tells pass (12 Dec): read once, then recede. The source line arrives with the title at full strength, and 3.5-4.5 s
++// into the shot drops to 45 % so the held frame carries two text tiers, not four (it stays legible for a pause). Size stays 18 px: at 20 px the 2-line sources reflow into the labels below (P2-011, P2-007b).
++export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
++export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false}) => {
++  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
++  return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
++    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.88 * o * k,
++    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
++};
+ 
+ // real footage: a slow push (house rule: slow camera) toward `origin`; `from` = seconds into the source
+ export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; style?: React.CSSProperties}> = ({src, from = 0, push = 0.06, origin = '50% 50%', rate = 1, style}) => {
+diff --git a/motion/src/p2a/shots.tsx b/motion/src/p2a/shots.tsx
+index 638ae2b..f86278d 100644
+--- a/motion/src/p2a/shots.tsx
++++ b/motion/src/p2a/shots.tsx
+@@ -20,7 +20,7 @@ import {Caption, Clip, W2, W43, lineStart, pcue} from './kit';
+ import {Leaked, ReadLittle} from './Dec26';                  // 11 Dec L41 re-take: P2-007b, P2-009b
+ 
+ // real footage, graded with tools/gen/finish_clip.py into public/p2a (sources: docs/sources_P2.md)
+-const Park: React.FC<ShotProps> = () => <Clip src="p2a/park.mp4" push={0.04} origin="50% 55%" />;
++const Park: React.FC<ShotProps> = () => <Clip src="p2a/park.mp4" push={0.04} origin="50% 55%" rate={0.985} />;   // 12 Dec: the paced shot is 107 frames, the clip 106: played at 0.985 so it never holds its last frame
+ const Grid: React.FC<ShotProps> = () => <AbsoluteFill><Clip src="p2a/grid.mp4" push={0.04} origin="55% 50%" /><Caption shade t="Transmission lines and a substation" /></AbsoluteFill>;
+ 
+ export type ShotProps = {at: number; dur: number};
+diff --git a/motion/src/p3a/Science.tsx b/motion/src/p3a/Science.tsx
+index 315d7c6..79781ba 100644
+--- a/motion/src/p3a/Science.tsx
++++ b/motion/src/p3a/Science.tsx
+@@ -516,14 +516,16 @@ export const Brain: React.FC = () => {
+       <text x={x + dx + (dx < 0 ? -10 : 10)} y={y + dy + 8} textAnchor={dx < 0 ? 'end' : 'start'} fill="#9FE8FF" fontFamily={F_MACHINE} fontSize={22}>{txt}</text></g>;
+   const f = (x: number) => Math.round(x * FPS), total = f(L.L75 - L.L73);
+   const push = (a: number, b: number) => 1.02 + 0.05 * Math.min(1, Math.max(0, (s - a) / (b - a)));
+-  const clip = (src: string, a: number, b: number, origin: string) => <Sequence from={f(a)} durationInFrames={f(b) - f(a)}>
++  // rate: paced VO (12 Dec) lengthened the walk shot past its 6.92 s source; slow it just enough (floor 0.8), never a held frame
++  const clip = (src: string, a: number, b: number, origin: string, srcLen: number) => { const rate = Math.min(1, Math.max(0.8, (srcLen - 0.05) / (b - a)));
++    return <Sequence from={f(a)} durationInFrames={f(b) - f(a)}>
+     <AbsoluteFill style={{overflow: 'hidden'}}><AbsoluteFill style={{transform: `scale(${push(a, b)})`, transformOrigin: origin}}>
+-      <OffthreadVideo src={staticFile(src)} muted /></AbsoluteFill></AbsoluteFill></Sequence>;
++      <OffthreadVideo src={staticFile(src)} muted playbackRate={rate} /></AbsoluteFill></AbsoluteFill></Sequence>; };
+   const speech = s >= CUT_SPEECH && s < CUT_WALK, walk = s >= CUT_WALK;
+   return <AbsoluteFill style={{background: '#000'}}>
+     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
+-    {clip('p3a/clips/implant_speech_willett2023.mp4', CUT_SPEECH, CUT_WALK, '30% 40%')}
+-    {clip('p3a/clips/implant_walk_lorach2023.mp4', CUT_WALK, total / FPS, '52% 45%')}
++    {clip('p3a/clips/implant_speech_willett2023.mp4', CUT_SPEECH, CUT_WALK, '30% 40%', 3.5)}
++    {clip('p3a/clips/implant_walk_lorach2023.mp4', CUT_WALK, total / FPS, '52% 45%', 6.917)}
+     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 22%)'}} />
+     {mapOn && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+       {lab(hipXY[0], hipXY[1], -150, 150, 'hippocampus · memory, dementia', dem)}
+diff --git a/motion/src/p3b/Firsts.tsx b/motion/src/p3b/Firsts.tsx
+index 7b884ad..0892200 100644
+--- a/motion/src/p3b/Firsts.tsx
++++ b/motion/src/p3b/Firsts.tsx
+@@ -8,24 +8,27 @@ import React from 'react';
+ import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+ import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
+ import {EMBER, MIST, PAPER, fade, snap, useLive, useS} from './kit';
+-import {wl} from './time';
++import {toNew, wl} from './time';
+ import {onScreen} from '../credits';
+ 
+-type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
++type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; off?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
+ export const PANELS: P[] = [
+   {t: 165.0, src: 'p3b/f_liver.jpg', year: 'Mar 2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works', cr: 'Human liver tissue, H&E stain · Mikael Häggström, Wikimedia Commons, CC0'},
+-  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 0, rate: 0.6, on: 162.8, len: 10.0, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
++  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 0, rate: 0.6, on: 163.91, off: 181.36, len: 10.0, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
+   {t: 176.1, src: 'p3b/f_islet.jpg', year: 'May 2034', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet', cr: 'Human pancreatic islet, stained · Afferent, Wikimedia Commons, CC BY-SA 3.0'},
+-  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, rate: 0.7, on: 174.6, len: 9.2, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
++  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, rate: 0.7, on: 175.93, off: 187.16, len: 9.2, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
+   {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'Sep 2038', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
+   {t: 187.5, src: 'p3b/f_cancer.jpg', year: 'Jun 2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
+ ];
+-// a footage panel plays only while it can be on screen (from p.on, slowed by p.rate); outside that window it holds the clip's
+-// first or last frame (extracted to *_end.jpg), so it never runs past its end
+-const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at, s}) => {
+-  const on = p.on ?? at, run = ((p.len ?? 10) - (p.from ?? 0)) / (p.rate ?? 1) - 0.15, st = {width: '100%', height: '100%', objectFit: 'cover'} as const;
+-  if (s >= on + run) return <Img src={staticFile(p.src.replace('.mp4', '_end.jpg'))} style={st} />;
+-  return <Sequence from={Math.round((on - at) * FPS)} layout="none"><OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={p.rate ?? 1} muted style={st} /></Sequence>;
++// a footage panel plays only while it can be on screen: p.on .. p.off (v03 seconds: the panel's first and last visible moment on the
++// camera path), timed in LIVE seconds so the paced VO (12 Dec) cannot make it run past its end. p.rate is slowed just enough to
++// cover the visible span (never below 0.8 x p.rate); outside the window the panel holds the clip's last frame (*_end.jpg), off screen.
++const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at}) => {
++  const t = useLive(), t0 = t - useCurrentFrame() / FPS;                 // live seconds; t0 = this shot's live start
++  const on = toNew(p.on ?? at), off = toNew(p.off ?? (p.on ?? at) + 10), src = (p.len ?? 10) - (p.from ?? 0), r0 = p.rate ?? 1;
++  const rate = Math.min(r0, Math.max(0.8 * r0, src / (off - on + 0.25))), run = src / rate - 0.15, st = {width: '100%', height: '100%', objectFit: 'cover'} as const;
++  if (t >= on + run) return <Img src={staticFile(p.src.replace('.mp4', '_end.jpg'))} style={st} />;
++  return <Sequence from={Math.round((on - t0) * FPS)} layout="none"><OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={rate} muted style={st} /></Sequence>;
+ };
+ const GAP = 1150, PW = 1000, PH = 560, Y0 = 100;            // rail + dates end above y 880 (G9)
+ 
+diff --git a/motion/src/p3b/P3B.tsx b/motion/src/p3b/P3B.tsx
+index bdc83a7..efa8f3c 100644
+--- a/motion/src/p3b/P3B.tsx
++++ b/motion/src/p3b/P3B.tsx
+@@ -58,7 +58,7 @@ const SHOTS: Shot[] = [
+   // "and the first new classes of antibiotics in decades."
+   {at: 55.05, end: 58.75, el: () => <Antibiotics />},
+   // L77 "Ordinary care changes even more. The world is short around eleven million health workers ..."
+-  {at: 58.75, end: TELE_AT, el: () => <><Clip src="p3b/clinic.mp4" from={0} rate={0.95} push={0.03} />
++  {at: 58.75, end: TELE_AT, el: () => <><Clip src="p3b/clinic.mp4" from={0} rate={0.93} push={0.03} />{/* 0.95 -> 0.93: the paced shot (11.37 s) outlasted the 10.72 s source */}
+     <Says at={62.5} big="11 million" small="health workers short by 2030 · WHO projection" until={68.0} />
+     <Source t="A busy clinic · Pixabay video 83596 (tomalauphi)" /></>},
+   // "By 2030, anyone with a phone also has access to advanced telehealth ... remember every detail of a person's history." Options A+B
+diff --git a/motion/src/p3b/Sorting.tsx b/motion/src/p3b/Sorting.tsx
+index c7b09d3..49d8249 100644
+--- a/motion/src/p3b/Sorting.tsx
++++ b/motion/src/p3b/Sorting.tsx
+@@ -1,6 +1,6 @@
+ // L75 "Projects like Debug ... raise mosquitoes by the million, sort out the males with machine vision and release males that
+ // produce no offspring, so the population shrinks with every generation."
+-// Footage: Geoff's supplied Debug clips only (F09a/b/c, 11 Dec), all at normal speed (Review 6: no other larvae footage; nothing
++// Footage: Geoff's supplied Debug clips only (F09a/b/c, 11 Dec), all at normal speed except F09c at 0.96 (paced VO, 12 Dec) (Review 6: no other larvae footage; nothing
+ // after the release shot but the chart). Every phrase changes the picture:
+ //   "raise mosquitoes by the million"  -> the larval tray + an adult emerging (F09a), a cage of millions (F09b); a count of males raised and released runs to Debug's real Fresno 2018 total (14.4 million)
+ //   "sort out the males with machine vision" -> machine vision (minds' inks) snaps onto adults in the cage (F09b), male/female (illustrative)
+@@ -15,7 +15,8 @@ import React from 'react';
+ import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+ import {F_MACHINE, F_NARRATOR, FPS} from '../lib/theme';
+ import {INKS} from '../abstract/Neural';
+-import {Clip, Lab, MIST, PAPER, Source, fade, smooth, snap, u01, useS} from './kit';
++import {Clip, Lab, MIST, PAPER, Source, fade, smooth, snap, u01, useLive, useS} from './kit';
++import {toNew} from './time';
+ import fres from './data/fresno2018.json';
+ 
+ // mosquitoes in the cage mid-shot of F09b (clip 1.08-2.2 s, a near-static frame; 1920 x 1080), and the class the overlay gives each.
+@@ -34,7 +35,7 @@ const CH = {x: 700, y: 250, w: 1080, h: 540};                         // chart b
+ const UNT = '#D8D2CA';
+ const HEAT = '#E8A64A';
+ 
+-export const Sorting: React.FC<{at: number}> = ({at}) => {
++export const Sorting: React.FC<{at: number}> = () => {
+   const s = useS();
+   const count = Math.round(14.4e6 * smooth(u01(s, 12.6, 15.2)) / 1000) * 1000;   // "raise mosquitoes by the million"
+   const back = smooth(u01(s, 19.42, 19.7));                                         // the chart, straight after the release shot
+@@ -47,7 +48,8 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
+   const head = (k: 'treated' | 'untreated') => { let last: [number, number] | null = null; for (const x of WEEKS) { const v = x[k], d = day(x.week) + 3; if (v === null) continue; if (d > g) break; last = [px(d), py(v)]; } return last; };
+   const PKX = (px(day(PEAK[0])) + px(day(PEAK[1]))) / 2;
+   const dateAt = new Date(Date.parse('2018-04-01') + Math.min(g, D1 - 7) * 864e5).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+-  const sf = (x: number) => Math.round((x - at) * FPS);                   // shot-local frame of a time (L75 is v03 = live)
++  const t0 = useLive() - useCurrentFrame() / FPS;                          // this shot's LIVE start (paced VO, 12 Dec: L75 is no longer v03 = live)
++  const sf = (x: number) => Math.round((toNew(x) - t0) * FPS);           // shot-local frame of a v03 time
+   const scan = (s - 15.8) / 0.7;                                          // a scan line crosses the cage on "sort out"
+   const cut = [12.1, 13.31, 14.72, 15.76, 17.85, 19.42];                  // tray, emergence, cage of millions, sorting, release, chart
+   return <AbsoluteFill style={{background: '#000'}}>
+@@ -56,8 +58,8 @@ export const Sorting: React.FC<{at: number}> = ({at}) => {
+     <Sequence from={sf(cut[1])} durationInFrames={sf(cut[2]) - sf(cut[1])} layout="none"><Clip src="p3b/f09a.mp4" from={4.12} push={0.02} /></Sequence>
+     <Sequence from={sf(cut[2])} durationInFrames={sf(cut[3]) - sf(cut[2])} layout="none"><Clip src="p3b/f09b.mp4" from={0} push={0.02} /></Sequence>
+     <Sequence from={sf(cut[3])} durationInFrames={sf(cut[4]) - sf(cut[3])} layout="none"><Clip src="p3b/f09b.mp4" from={1.1} push={0.0} /></Sequence>
+-    {/* "release males": the release tube (F09c, 1.54 s at normal speed) */}
+-    <Sequence from={sf(cut[4])} durationInFrames={sf(cut[5]) - sf(cut[4])} layout="none"><Clip src="p3b/f09c.mp4" from={0} push={0.02} /></Sequence>
++    {/* "release males": the release tube (F09c, 1.54 s; at 0.96 so it covers the 1.57 s shot) */}
++    <Sequence from={sf(cut[4])} durationInFrames={sf(cut[5]) - sf(cut[4])} layout="none"><Clip src="p3b/f09c.mp4" from={0} rate={0.96} push={0.02} /></Sequence>
+     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.5) 100%)', opacity: s < cut[5] ? 1 : 0}} />
+     {/* machine vision on the cage mid-shot (clip 1.1-2.2 s, before the camera moves in) */}
+     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: 1 - fade(s, 16.75, 16.95)}}>
+diff --git a/motion/src/p4/shots.tsx b/motion/src/p4/shots.tsx
+index 324239a..d8a1cf1 100644
+--- a/motion/src/p4/shots.tsx
++++ b/motion/src/p4/shots.tsx
+@@ -113,7 +113,7 @@ export const SHOTS: Shot[] = [
+   // "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics." (the Lawson onion)
+   {id: '030', at: B.in, end: B.plants, el: () => <Gain />},
+   // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail; ITER)
+-  {id: '031', at: B.plants, end: P4_END, el: () => <><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={F11_ITER_PIT.rate} push={0.04} origin="40% 50%" />
++  {id: '031', at: B.plants, end: P4_END, el: () => <><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={F11_ITER_PIT.rate} push={0} origin="40% 50%" />{/* footage already moves: no added zoom */}
+     <Label at={B.plants + 0.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s" until={P4_END - 0.4} deep />
+     <SimTag at={B.plants + 0.3} busy /><Source t={F11_ITER_PIT.caption} /></>},
+ ];
+diff --git a/motion/src/p4/supplied.ts b/motion/src/p4/supplied.ts
+index 6ad9864..1750316 100644
+--- a/motion/src/p4/supplied.ts
++++ b/motion/src/p4/supplied.ts
+@@ -9,7 +9,9 @@ export const F12_PLASMA: Supplied = {src: 'p4/sup_plasma.mp4', from: 0, rate: 1,
+ 
+ // FC07, P4-030a, L101 "In the early twenty thirties an experimental reactor": the National Ignition Facility's target bay (F13),
+ // today's experiment, before the gain chart (magnetic confinement) builds on "releases more than ten times".
+-export const F13_NIF: Supplied = {src: 'p4/sup_nif.mp4', from: 0.15, rate: 1, caption: 'National Ignition Facility target bay, Livermore, California'};
++// 12 Dec pacing: the shot is now 89 frames (3.71 s) and the source is only 75 frames long, so the whole clip plays (from 0, was
++// 0.15; frame 0 is clean) slowed to 0.84 (75 / 89 = 0.843), instead of freezing on its last frame.
++export const F13_NIF: Supplied = {src: 'p4/sup_nif.mp4', from: 0, rate: 0.84, caption: 'National Ignition Facility target bay, Livermore, California'};
+ 
+ // FC08, P4-031, L101 "By twenty forty the first fusion power plants are under construction": ITER, a vacuum-vessel sector lowered
+ // into the tokamak pit (F11, time-lapse, sped up 2.35x in the media pass).
+diff --git a/motion/src/p5/Footage.tsx b/motion/src/p5/Footage.tsx
+index 0e51553..b413f89 100644
+--- a/motion/src/p5/Footage.tsx
++++ b/motion/src/p5/Footage.tsx
+@@ -70,7 +70,7 @@ export const Water: React.FC<P> = ({at}) => { const s = useT(at), tB = cue('L113
+ 
+ // L113 Spain at sixty cents, then the coastlines (NASA: astronaut photo, then Landsat 2023)
+ export const AlmeriaIss: React.FC<P> = ({at}) => { const s = useT(at), t60 = cue('L113', 'sixty');
+-  return <F><Still25 img="p5/almeria_iss.jpg" push={0.08} drift={[0.015, 0.004]} /><Floor />
++  return <F><Still25 img="p5/almeria_iss.jpg" push={0} drift={[0, 0]} />{/* held dead; the EO plate that follows keeps the move */}<Floor />
+     <Label t="southern Spain" o={fade(s, at + 0.4, at + 0.9) * (1 - fade(s, t60 - 0.6, t60 - 0.2))} />
+     <Label t="about 60 ¢ a cubic metre" sub="desalinated water for farms, Almería" o={fade(s, t60 - 0.2, t60 + 0.3)} />
+     <Caption t="60 ¢: about €0.45-0.53/m³ (University of Almería; Carboneras plant)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+@@ -107,6 +107,15 @@ export const Petri: React.FC<P> = ({at}) => { const s = useT(at);
+   return <F><Clip src="p5/petri.mp4" push={0.04} /><Floor />
+     <Label t="meat grown from animal cells" sub="at the price of farmed meat, late 2030s (in this version)" o={fade(s, at + 0.2, at + 0.6)} />
+     </F>; };
++// L117 "...the end of factory farming, which confines tens of billions of animals" (12 Dec): Geoff's supplied clip F30, a slow
++// aerial over a cattle feedlot, Wakanui, New Zealand (tools/edit/p5_r6_media.py; credit in the description only). Hands over to the
++// Animals chart (P5-025b) between "animals" and "every year".
++export const Feedlot: React.FC<P> = ({at}) => { const s = useT(at), tF = cue('L117', 'factory');
++  return <F><Clip src="p5/feedlot.mp4" push={0.04} origin="50% 60%" /><Floor />
++    {/* a deeper top shade (as Lab): the label sits on a pale sky */}
++    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0) 26%)', opacity: fade(s, tF - 0.2, tF + 0.3)}} />
++    <Label t="factory farming" sub="a cattle feedlot, Wakanui, New Zealand" o={fade(s, tF - 0.2, tF + 0.3)} />
++    </F>; };
+ // 12 Dec pacing: "water for each plant" came in 1.6 s into the shot, 0.57 s before "irrigation (that waters each plant)"; the
+ // sentence pause before "Crops" now opens the shot earlier, so the label keys to the word instead of the shot start.
+ export const Drip: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L117', 'thirty'), tIrr = cue('L117', 'irrigation') - 0.57;
+diff --git a/motion/src/p5/shots.tsx b/motion/src/p5/shots.tsx
+index 4f21ecc..c337481 100644
+--- a/motion/src/p5/shots.tsx
++++ b/motion/src/p5/shots.tsx
+@@ -5,9 +5,9 @@ import {Afternoon, CARD_END, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard,
+ import {Animals, Desal, Tonnes, Wells} from './Charts';
+ import {Plants} from './Plants';
+ import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone, ZoneFuture, ZONE_CUT} from './Review5';
+-import {Almeria, AlmeriaIss, Cement, Courier, Drip, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
++import {Almeria, AlmeriaIss, Cement, Courier, Drip, Feedlot, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
+   SteelMill, Tanks, Technicians, Water} from './Footage';
+-import {P5_END} from './kit';
++import {P5_END, cue} from './kit';
+ import {Debris} from './Debris';
+ import {makeWarp} from '../lib/warp';
+ import W5pts from '../../../vo/P5/warp.json';
+@@ -23,6 +23,7 @@ const D111 = 106.459 - 105.022;
+ // The job-fair photo (MTA, CC BY 2.0, Wikimedia Commons) could not be downloaded tonight (Commons rate limit). When it is in
+ // public/p5/jobfair.jpg, set this to true: the courier then plays only on "their wages come under pressure".
+ export const HAVE_JOBFAIR = false;
++const FARM_CUT = Math.round((cue('L117', 'every') - 0.05) * 24) / 24;
+ 
+ // (batch 3: the mass driver's generated still and its rail registration are gone; P5-030b is a placeholder)
+ 
+@@ -65,7 +66,10 @@ export const SHOTS: Shot[] = [
+   {id: 'P5-024a lab', a: W5(219.15 + D111), b: W5(226.95 + D111), C: Lab},
+   {id: 'P5-024b tanks', a: W5(226.95 + D111), b: W5(235.75 + D111), C: Tanks},
+   {id: 'P5-025a cell culture', a: W5(235.75 + D111), b: W5(240.55 + D111), C: Petri},
+-  {id: 'P5-025b animals', a: W5(240.55 + D111), b: W5(246.75 + D111), C: Animals},
++  // 12 Dec: Geoff's feedlot clip (F30) under "factory farming, which confines tens of billions of animals", then the chart from
++  // the gap before "every year" (on the frame, between the two words)
++  {id: 'P5-025f feedlot', a: W5(240.55 + D111), b: FARM_CUT, C: Feedlot},
++  {id: 'P5-025b animals', a: FARM_CUT, b: W5(246.75 + D111), C: Animals},
+   {id: 'P5-026 drip', a: W5(246.75 + D111), b: W5(255.15 + D111), C: Drip},
+   {id: 'P5-027a launch', a: W5(255.15 + D111), b: W5(258.77 + D111), C: Launch},
+   {id: 'P5-027b Orion and the Moon', a: W5(258.77 + D111), b: W5(263.87 + D111), C: Orion},
+diff --git a/motion/src/p6/Charts.tsx b/motion/src/p6/Charts.tsx
+index f889d93..b080acb 100644
+--- a/motion/src/p6/Charts.tsx
++++ b/motion/src/p6/Charts.tsx
+@@ -10,7 +10,7 @@ import React, {useMemo} from 'react';
+ import {AbsoluteFill, Img, staticFile} from 'remotion';
+ import climate from './data/climate.json';
+ import co2 from './data/co2_mlo.json';
+-import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
++import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, settle, smooth, snap, twos, u01, useT} from './kit';
+ 
+ const EM = climate.emis as [number, number][];
+ const TP = climate.temp as [number, number][];
+@@ -83,7 +83,8 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+   const z = stage === 'history' ? 0 : stage === 'sim' ? smooth(u01(s, C.sim! - 0.3, C.sim! + 1.0)) : 1;
+   const a: Ax = {x0: lerp(1850, 1990, z), x1: lerp(2030, 2042.5, z), y0: 0, y1: 50};
+   const {xp, yp} = mk(a);
+-  const head = stage === 'history' ? lerp(1850.5, E25[0], smooth(u01(s, at + 0.35, C.fortythree! + 1.1))) : E25[0];
++  // visual-tells pass: the measured line is drawn on twos (12 fps steps); its pen speed eases out, not in-out
++  const head = stage === 'history' ? lerp(1850.5, E25[0], settle(u01(twos(s), at + 0.2, C.fortythree! + 1.1))) : E25[0];
+   const hist = upTo(EMH, head).filter(([x]) => x >= a.x0 - 3);
+   // the simulation (dashed), one continuous line from the last measurement: the rise and the level-off on "stay ... thirties",
+   // the fall to the end of 2040 on "By 2040 ... tonnes"
+@@ -103,7 +104,7 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+   return <AbsoluteFill style={{background: '#000'}}>
+     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+       <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath></defs>
+-      <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={fade(s, at, at + 0.4)} xo={xo} />
++      <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={stage === 'history' ? 1 : fade(s, at, at + 0.4)} xo={xo} />{/* the frame is there at the cut */}
+       <g clipPath="url(#em)">
+         {hist.length > 1 && <path d={path(hist, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={histO} />}
+         {stage !== 'history' && <path d={bandPath(simHead, stage === 'removal' ? 3 : 1, stage === 'removal' ? 4 : 2, xp, yp)} fill={HEAT.hot} fillOpacity={0.13 * simO} />}
+@@ -126,12 +127,13 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+         <line x1={xp(E25[0])} x2={XR} y1={yp(E25[1])} y2={yp(E25[1])} stroke={WHITE} strokeOpacity={0.25} strokeWidth={1} />
+       </g>}
+     </svg>
+-    <Head t="Carbon dioxide put into the air each year" sub="world · billion tonnes of CO₂ · fossil fuels, industry and land use" o={fade(s, at, at + 0.4)} />
++    <Head t="Carbon dioxide put into the air each year" sub="world · billion tonnes of CO₂ · fossil fuels, industry and land use" o={stage === 'history' ? 1 : fade(s, at, at + 0.4)} />
+     {stage === 'history' && <>
+-      <Lab x={xp(E25[0]) + 22} y={yp(E25[1]) - 30} t="43" size={64} o={fade(s, C.tonnes! - 0.5, C.tonnes! - 0.1)} />
+-      <Lab x={xp(E25[0]) + 26} y={yp(E25[1]) + 44} t="billion tonnes · 2025" size={20} mono c={MIST} o={fade(s, C.tonnes! - 0.4, C.tonnes!)} />
+-      <Lab x={xp(1950)} y={yp(E25[1]) - 44} t="more than ever before" size={30} o={fade(s, C.ever! + 0.1, C.ever! + 0.6)} />
+-      <Lab x={xp(1990)} y={yp(28) + 10} t="measured" size={22} mono c={MIST} o={fade(s, at + 1.6, at + 2.2)} />
++      {/* number = snap (stated, 4 frames); its unit settles a beat after; the phrase settles; the series label arrives with the pen */}
++      <Lab x={xp(E25[0]) + 22} y={yp(E25[1]) - 30} t="43" size={64} o={snap(u01(s, C.tonnes! - 0.3, C.tonnes! - 0.13))} />
++      <Lab x={xp(E25[0]) + 26} y={yp(E25[1]) + 44} t="billion tonnes · 2025" size={20} mono c={MIST} o={settle(u01(s, C.tonnes! - 0.1, C.tonnes! + 0.25))} />
++      <Lab x={xp(1950)} y={yp(E25[1]) - 44} t="more than ever before" size={30} o={settle(u01(s, C.ever! + 0.1, C.ever! + 0.45))} />
++      <Lab x={xp(1990)} y={yp(28) + 10} t="measured" size={22} mono c={MIST} o={snap(u01(head, 1986, 1990))} />{/* timed by the pen, not the clock */}
+     </>}
+     {stage !== 'history' && <>
+       <Lab x={xp(E25[0]) - 14} y={yp(E25[1]) - 52} t="43 · 2025" size={22} mono c={MIST} right o={histO} />
+diff --git a/motion/src/p6/Footage.tsx b/motion/src/p6/Footage.tsx
+index 2982809..08201f0 100644
+--- a/motion/src/p6/Footage.tsx
++++ b/motion/src/p6/Footage.tsx
+@@ -17,7 +17,7 @@ export const Street: React.FC = () => {
+ export const Ocean: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at);
+   const cur = cue('L125', 'current'), may = cue('L125', 'may');
+-  return <AbsoluteFill><Clip src="p6/ocean.mp4" push={0.02} /><Shade /><Shade />
++  return <AbsoluteFill><Clip src="p6/ocean.mp4" push={0.02} rate={0.97} />{/* paced: 9.5 s clip, 9.75 s shot (no freeze) */}<Shade /><Shade />
+     <Label t="the Gulf Stream, carrying warm water north" o={fade(s, cur, cur + 0.6)} size={36} y={140} />
+     <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} top={116} />
+     <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+@@ -99,7 +99,7 @@ export const Limb: React.FC<{at: number}> = ({at}) => {
+ // tools/edit/p6_pinatubo_media.py) on a whole equirectangular world in the heat-field map style; the haze is the pale veil.
+ export const Pinatubo: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at), acc = cue('L129', 'fifteen');
+-  return <AbsoluteFill><Push src="p6/pinatubo_plume.jpg" k0={1.04} k1={1.12} origin="50% 40%" dy={-12} /><Shade />
++  return <AbsoluteFill><Push src="p6/pinatubo_plume.jpg" k0={1.04} k1={1.04} origin="50% 40%" />{/* held dead (visual-tells pass: not every still pushes) */}<Shade />
+     <Label t="Mount Pinatubo, Philippines · 12 June 1991" o={fade(s, at + 0.1, at + 0.6)} size={34} y={150} />
+     <Label t="about 15 million tonnes of sulfur dioxide, into the stratosphere" o={fade(s, acc - 0.5, acc)} size={26} top={114} />
+   </AbsoluteFill>;
+diff --git a/motion/src/p6/Weathering.tsx b/motion/src/p6/Weathering.tsx
+index 93f5058..cf1e619 100644
+--- a/motion/src/p6/Weathering.tsx
++++ b/motion/src/p6/Weathering.tsx
+@@ -49,6 +49,7 @@ export const IntoStone: React.FC<{at: number}> = ({at}) => {
+   const tx = qx - GRAIN[0] * k, ty = qy - GRAIN[1] * k;
+   // the loupe opens from the grain, just after "basalt", and pushes slowly
+   const lo = snap(u01(s, C.ba + 0.35, C.ba + 1.05));
++  const XS = Math.round((C.ba + 0.35 - at) * FPS);                               // shot frame where the loupe (and the xpl clip) opens
+   const lx = lerp(qx, LOUPE.x, lo), ly = lerp(qy, LOUPE.y, lo), ld = lerp(30, LOUPE.d, lo);
+   const zk = 1 + 0.07 * u01(s, C.ba + 0.35, end);                               // slow push inside the field of view
+   const sc = (LOUPE.d / XPL) * zk;
+@@ -75,7 +76,8 @@ export const IntoStone: React.FC<{at: number}> = ({at}) => {
+     {lo > 0 && <div style={{position: 'absolute', left: lx - ld / 2, top: ly - ld / 2, width: ld, height: ld, borderRadius: '50%', overflow: 'hidden', background: '#000',
+       boxShadow: `0 0 0 2px ${CREST}, 0 10px 40px rgba(0,0,0,0.8)`}}>
+       <div style={{position: 'absolute', left: (ld - XPL * sc * (ld / LOUPE.d)) / 2, top: (ld - XPL * sc * (ld / LOUPE.d)) / 2, width: XPL * sc * (ld / LOUPE.d), height: XPL * sc * (ld / LOUPE.d)}}>
+-        <OffthreadVideo src={staticFile('p6/xpl.mp4')} startFrom={Math.round(0.5 * FPS)} muted style={{width: '100%', height: '100%'}} />
++        {/* paced: the 6 s clip starts when the loupe opens and ends on its last frame at the cut (it used to run out ~1.8 s early and hold) */}
++        <Sequence from={XS} layout="none"><OffthreadVideo src={staticFile('p6/xpl.mp4')} startFrom={Math.max(Math.round(0.5 * FPS), Math.round(6 * FPS) - 1 - (Math.round((end - at) * FPS) - XS))} muted style={{width: '100%', height: '100%'}} /></Sequence>
+       </div>
+     </div>}
+     <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: re * lo}}>
+@@ -226,7 +228,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
+       </svg>
+     </AbsoluteFill>
+     {/* "while the crops get minerals they thrive on": the soil between the grass (supplied), Ca / Mg / K */}
+-    <Sequence from={SOIL}><Clip src="p6/erw_soil.mp4" push={0.05} rate={0.95} />
++    <Sequence from={SOIL}><Clip src="p6/erw_soil.mp4" push={0.05} rate={0.9} />{/* paced: 2.67 s clip, 2.92 s on screen (was 0.95) */}
+       {['calcium', 'magnesium', 'potassium'].map((t, i) => <Lab key={t} x={1400} y={300 + i * 64} t={t} size={44} shadow o={fade(s, C.min - 0.3 + i * 0.25, C.min + 0.1 + i * 0.25)} />)}
+     </Sequence>
+     <Shade />
+diff --git a/motion/src/p6/kit.tsx b/motion/src/p6/kit.tsx
+index 28de9fc..5fd2547 100644
+--- a/motion/src/p6/kit.tsx
++++ b/motion/src/p6/kit.tsx
+@@ -32,6 +32,15 @@ export const W6 = makeWarp(W6pts);
+ 
+ // Part seconds of the current frame inside a shot that starts at `at`
+ export const useT = (at: number) => at + useCurrentFrame() / FPS;
++// visual-tells pass (12 Dec): a motion vocabulary instead of one curve for everything.
++//   snap   (above) things that are stated: numbers, ticks, markers. 3-5 frames, hard ease-out.
++//   settle things that land and stay: labels, panels. Fast off, long cubic tail, 6-10 frames.
++//   drift  camera and fields: smooth (in-out), seconds long.
++//   onTwos a diagram that is being drawn: time advances in 2-frame steps (12 drawings a second, as hand animation).
++export const settle = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
++export const drift = smooth;
++export const twos = (s: number) => Math.floor(s * FPS / 2) * 2 / FPS;      // quantise a Part time to 12 fps
++export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);
+ 
+ // ---- word cues: Part seconds of the n-th word in line L starting with `w` ----
+ const START: Record<string, number> = Object.fromEntries((linesJson as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
+diff --git a/motion/src/p7/Footage.tsx b/motion/src/p7/Footage.tsx
+index c365150..fa3078f 100644
+--- a/motion/src/p7/Footage.tsx
++++ b/motion/src/p7/Footage.tsx
+@@ -132,7 +132,7 @@ const Concept: React.FC<{o: number}> = ({o}) => <Lab x={110} y={124} t="CONCEPT
+ export const Lcrt: React.FC<{at: number}> = ({at}) => {
+   const t = useT(at);
+   const shield = cue('L143', 'shielded'), listen = cue('L143', 'listen'), era = cue('L143', 'era');
+-  return <AbsoluteFill><Clip src="p7/lcrt_take.mp4" push={0.04} origin="50% 56%" /><Shade /><Shade />
++  return <AbsoluteFill><Clip src="p7/lcrt_take.mp4" push={0.04} origin="50% 56%" rate={0.95} />{/* 6.42 s take, 6.70 s shot: no held last frame */}<Shade /><Shade />
+     <Concept o={fade(t, at + 0.1, at + 0.5)} />
+     <Label t="shielded from Earth's radio noise" size={34} o={fade(t, shield, shield + 0.4) * (1 - fade(t, listen - 0.6, listen - 0.2))} />
+     <Label t="set to listen for the era before the first stars" size={34} o={fade(t, listen - 0.2, era)} />
+@@ -152,7 +152,7 @@ export const Dextre: React.FC<{at: number}> = ({at}) => {
+ // ---------- P7-017b "large enough to study the air of planets around other stars and look for the chemistry of life": JWST's WASP-39b ----------
+ export const Wasp: React.FC<{at: number}> = ({at}) => {
+   const t = useT(at);
+-  return <AbsoluteFill><Clip src="p7/wasp.mp4" push={0.03} origin="70% 40%" />
++  return <AbsoluteFill><Clip src="p7/wasp.mp4" push={0.03} origin="70% 40%" rate={0.97} />{/* 5.0 s clip, 5.11 s shot */}
+     <Label t="the air of a planet around another star" size={34} o={fade(t, at + 0.2, at + 0.6)} />
+     <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+@@ -183,7 +183,7 @@ export const ExoLimb: React.FC<{at: number}> = ({at}) => {
+ export const Baby: React.FC<{at: number}> = ({at}) => {
+   const t = useT(at);
+   const longer = cue('L147', 'longer');
+-  return <AbsoluteFill><Clip src="p7/baby.mp4" push={0.03} origin="40% 45%" rate={0.92} />{/* 6.21 s clip, 6.66 s shot since the L147 re-record: 8% slower */}<Shade /><Shade />
++  return <AbsoluteFill><Clip src="p7/baby.mp4" push={0.03} origin="40% 45%" rate={0.83} />{/* 6.21 s clip, 7.38 s shot since the paced narration (was 0.92 for 6.66 s) */}<Shade /><Shade />
+     <Label t="a far longer life than their parents" size={34} o={fade(t, longer - 0.4, longer + 0.2)} />
+     <Caption t="A newborn asleep (Pixabay 170134, fernando_Batista35)" o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+diff --git a/motion/src/p7/Watch.tsx b/motion/src/p7/Watch.tsx
+index db6a385..028d047 100644
+--- a/motion/src/p7/Watch.tsx
++++ b/motion/src/p7/Watch.tsx
+@@ -103,7 +103,7 @@ export const Control: React.FC<{at: number}> = ({at}) => {
+   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '52% 48%'}}>
+       {canvas}
+-      <OffthreadVideo src={staticFile('p7/control_room.webm')} transparent muted playbackRate={0.985} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
++      <OffthreadVideo src={staticFile('p7/control_room.webm')} transparent muted playbackRate={0.93} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+     </AbsoluteFill>
+     <Shade />
+     <Label t="seized by a government: a digital dictatorship" size={34} o={fade(t, C.seized - 0.2, C.seized + 0.4)} />
+diff --git a/motion/src/sectionA/FeedbackLoop.tsx b/motion/src/sectionA/FeedbackLoop.tsx
+index 2ed634d..a08e661 100644
+--- a/motion/src/sectionA/FeedbackLoop.tsx
++++ b/motion/src/sectionA/FeedbackLoop.tsx
+@@ -16,6 +16,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
+ import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
+ import {INKS, buildMind, drawMind} from '../abstract/Neural';
+ import {K, Svg, Tag} from '../charts/ChartKit';
++import {compClock} from './warpA';
+ 
+ const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
+ const c01 = (x: number) => Math.max(0, Math.min(1, x));
+@@ -28,10 +29,15 @@ const wOf = (v: number) => { const u = Math.min(v / C, 0.99999); return 8 * (1 -
+ // landings: the head reaches ×2^j at LAND[j-1] (s into L13); lap 1 runs from "Say" (6.40), lap 2 from "successor" (12.04)
+ export const SH = 245 / FPS;                                                    // the card's length in this shot's clock (Section A timeline v07)
+ const OLD = [16.10, 16.84, 17.51, 18.14, 18.71, 19.24, 19.72, 20.17, 20.58, 20.96, 21.30, 21.62, 21.92, 22.19, 22.44, 22.67, 22.88];   // the v06 take's landings 3-19
+-const T_SLAM = 30.72 - SH;                                                    // "limits"
+-const M = (old: number) => 14.44 + ((old - 14.32) * (T_SLAM - 14.44)) / (23.30 - 14.32);   // the v06 run (landing 2 -> slam), scaled onto the new take
+-const LAND = [9.55, 14.44, ...OLD.map(M)];
+-const T_SAY = 6.40, T_SUCC = 12.04, T_RUN = M(21.40), T_STOP = M(22.50), T_HDW = 27.04 - SH;
++// paced narration (12 Dec): everything above and M() is on the OLD clock (the 11 Dec take, card = SH); wL maps an old clock time
++// onto the paced cut (warpA.ts compClock: both parts of A17-loop, the Good card skipped). Only word-timed beats are mapped.
++const wL = compClock('A17-loop');
++const T_SLAM_OLD = 30.72 - SH;
++const M = (old: number) => 14.44 + ((old - 14.32) * (T_SLAM_OLD - 14.44)) / (23.30 - 14.32);   // the v06 run (landing 2 -> slam), scaled onto the 11 Dec take
++const T_SLAM = wL(T_SLAM_OLD);                                                // "limits"
++const LAND = [9.55, 14.44, ...OLD.map(M)].map(wL);
++const T_SAY = wL(6.40), T_SUCC = wL(12.04), T_RUN = wL(M(21.40)), T_STOP = wL(M(22.50)), T_HDW = wL(27.04 - SH);
++const T_SMOOTH = wL(M(22.4)), T_LAP2 = wL(14.1), T_LAPTXT = wL(7.68), T_KEYOUT = wL(12.6), T_LABOUT = wL(M(22.95));
+ const LAPS = ['1 month', '2 weeks', '1 week', '3½ days', '1¾ days', '21 hours', '10½ hours', '5¼ hours', '2½ hours', '79 minutes', '39 minutes',
+   '20 minutes', '10 minutes', '5 minutes', '2½ minutes', '74 seconds', '37 seconds', '18 seconds', '9 seconds'];
+ // births: generation 1 is up from frame 0; generation j+1 is born where lap j lands (generation 2 waits for "successor")
+@@ -76,7 +82,7 @@ const TAB = (() => {
+     : C * (1 - 0.01 * Math.exp(-(t - T_SLAM) / 2)));
+   for (let f = 0; f < NF; f++) {
+     const t = f / FPS; let kk = kr[f];
+-    if (t < M(22.4)) { let a = 0, n = 0; for (let d = -3; d <= 3; d++) { const g = f + d; if (g >= 0 && g < NF) { a += kr[g]; n++; } } kk = a / n; } // 0.3 s smoothing
++    if (t < T_SMOOTH) { let a = 0, n = 0; for (let d = -3; d <= 3; d++) { const g = f + d; if (g >= 0 && g < NF) { a += kr[g]; n++; } } kk = a / n; } // 0.3 s smoothing
+     const u = vu(t); k[f] = u > 0 ? Math.log2(u) : kk; v[f] = u > 0 ? u : Math.pow(2, kk);
+   }
+   const ly0 = (f: number) => Math.max(Math.log2(2.5), k[f] + Math.log2(1.25));
+@@ -252,10 +258,10 @@ export const FeedbackLoop: React.FC = () => {
+   const axA = c01((s - AX0) / (AX1 - AX0)), bxA = c01((s - AX1) / (AX2 - AX1));
+   const lab = (t0: number, d = 0.2) => c01((s - t0) / d);
+   const gNow = BORN.filter((b) => b <= s).length;                                // generation whose lap is running
+-  const lapGen = s < T_SUCC ? 1 : s < 14.1 ? 1 : gNow;
+-  const lapTxt = s < 7.68 ? '' : lapGen <= LAPS.length ? `generation ${lapGen} · ${LAPS[lapGen - 1]}` : `generation ${LAPS.length} · ${LAPS[LAPS.length - 1]}`;
++  const lapGen = s < T_SUCC ? 1 : s < T_LAP2 ? 1 : gNow;
++  const lapTxt = s < T_LAPTXT ? '' : lapGen <= LAPS.length ? `generation ${lapGen} · ${LAPS[lapGen - 1]}` : `generation ${LAPS.length} · ${LAPS[LAPS.length - 1]}`;
+   const landed = LAND.filter((t) => t <= s).length, valTxt = times(Math.pow(2, landed));
+-  const lx = rx + rr + 30, right = lx + 420 < W - 40, labA = (1 - c01((s - M(22.95)) / 0.2)) * lab(T_SAY);
++  const lx = rx + rr + 30, right = lx + 420 < W - 40, labA = (1 - c01((s - T_LABOUT) / 0.2)) * lab(T_SAY);
+   const steelFlash = s >= T_HDW && s < T_HDW + 1.0 ? 1 : 0;
+   const KT: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean; o?: number}> = ({o = 1, ...p}) =>
+     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
+@@ -273,7 +279,7 @@ export const FeedbackLoop: React.FC = () => {
+         {[[0, 'start'], [4, '1 month'], [8, '2 months'], [12, '3 months']].map(([w, t]) => <Tag key={t as string} x={xp(w as number)} y={P.b + 40} t={t as string} size={26} c={K.mist} mono anchor="middle" />)}
+         </g>
+       {/* the ring, the generation and its lap time, the value reached */}
+-      <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(12.6, 0.3))} />
++      <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(T_KEYOUT, 0.3))} />
+       {lapTxt && <KT x={right ? lx : rx - rr - 30} y={ry + 50} t={lapTxt} size={28} mono anchor={right ? 'start' : 'end'} o={labA} />}
+       {landed > 0 && <KT x={hx + (hx < 1500 ? 24 : -24)} y={hy + 14} t={valTxt} size={42} mono anchor={hx < 1500 ? 'start' : 'end'} o={labA} />}
+       {/* the limit */}
+diff --git a/motion/src/sectionA/GoodCard.tsx b/motion/src/sectionA/GoodCard.tsx
+index 84bb746..ea37b26 100644
+--- a/motion/src/sectionA/GoodCard.tsx
++++ b/motion/src/sectionA/GoodCard.tsx
+@@ -11,6 +11,7 @@ import React from 'react';
+ import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
+ import '@fontsource-variable/newsreader/opsz.css';
+ import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
++import {compClock} from './warpA';
+ 
+ const fontWait = delayRender('newsreader roman');
+ Promise.all(['400 32px "Newsreader Variable"', '600 32px "Newsreader Variable"', 'italic 400 32px "Newsreader Variable"'].map((f) => document.fonts.load(f)))
+@@ -20,11 +21,14 @@ const SERIF = '"Newsreader Variable", Georgia, serif';
+ const PW = 1150, PH = 1488;                                  // the page, in stage px (letter proportions)
+ const PAGE = {x: 385, y: 40, rot: -1.4};                     // on the table
+ type Cam = {t: number; x: number; y: number; k: number};     // centre on page point (x, y) at scale k
++// paced narration (12 Dec): the times here are on the old take's shot clock; wG maps them onto the paced cut (warpA.ts)
++const wG = compClock('A18-good');
+ const CAM: Cam[] = [
+-  {t: 0, x: 575, y: 300, k: 1.30}, {t: 2.6, x: 575, y: 330, k: 1.38},       // the title and byline: "1965 ... I. J. Good"
+-  {t: 3.9, x: 575, y: 905, k: 1.62}, {t: 6.4, x: 575, y: 915, k: 1.70},     // down to the passage before "intelligence"
+-  {t: 8.6, x: 575, y: 990, k: 1.66}, {t: 10.3, x: 575, y: 1000, k: 1.70},  // "the last invention", under "singularity"
++  {t: 0, x: 575, y: 300, k: 1.30}, {t: wG(2.6), x: 575, y: 330, k: 1.38},       // the title and byline: "1965 ... I. J. Good"
++  {t: wG(3.9), x: 575, y: 905, k: 1.62}, {t: wG(6.4), x: 575, y: 915, k: 1.70},     // down to the passage before "intelligence"
++  {t: wG(8.6), x: 575, y: 990, k: 1.66}, {t: wG(10.3), x: 575, y: 1000, k: 1.70},  // "the last invention", under "singularity"
+ ];
++const HL0 = wG(4.30), HL1 = wG(4.30 + 1.25);                // the highlighter sweeps over "intelligence explosion" 
+ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+ const camAt = (s: number) => {
+   let i = 0; while (i < CAM.length - 2 && s > CAM[i + 1].t) i++;
+@@ -41,7 +45,7 @@ export const GoodCard: React.FC = () => {
+   const s = useCurrentFrame() / FPS, c = camAt(s);
+   const a = PAGE.rot * Math.PI / 180, dx = c.x - PW / 2, dy = c.y - PH / 2;        // the camera's page point on the stage, with the page's tilt
+   const sx = PAGE.x + PW / 2 + dx * Math.cos(a) - dy * Math.sin(a), sy = PAGE.y + PH / 2 + dx * Math.sin(a) + dy * Math.cos(a);
+-  const hl = (s - 4.30) / 1.25;
++  const hl = (s - HL0) / (HL1 - HL0);
+   const capO = clamp01((s - 0.2) / 0.5);
+   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
+     <AbsoluteFill style={{transform: `translate(${960 - sx * c.k}px, ${540 - sy * c.k}px) scale(${c.k})`, transformOrigin: '0 0'}}>
+diff --git a/motion/src/sectionA/PaperPages.tsx b/motion/src/sectionA/PaperPages.tsx
+index 3667d3a..1efe8be 100644
+--- a/motion/src/sectionA/PaperPages.tsx
++++ b/motion/src/sectionA/PaperPages.tsx
+@@ -5,6 +5,7 @@ import React from 'react';
+ import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+ import {ChartAeci} from './Charts';
+ import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
++import {compClock} from './warpA';
+ 
+ const PW = 1800, PH = 2330;
+ type Hl = {x: number; y: number; w: number; h: number; t: number; d: number};     // page px; start and sweep time (s)
+@@ -18,6 +19,10 @@ const onPage = (p: Page, px: number, py: number, k: number): Cam => {
+   return {t: 0, x: p.x + cx + dx * Math.cos(a) - dy * Math.sin(a), y: p.y + cy + dx * Math.sin(a) + dy * Math.cos(a), k};
+ };
+ const at = (t: number, c: Cam): Cam => ({...c, t});
++// paced narration (12 Dec): every beat below was timed on the old take; w*() maps a shot-clock time onto the paced cut (warpA.ts),
++// hl() a highlighter sweep [t, t + d] (sweeps land on words, so both ends are warped)
++const wA10 = compClock('A10-paper'), wA12 = compClock('A12-paper');
++const hl = (w: (t: number) => number, h: Hl): Hl => ({...h, t: w(h.t), d: w(h.t + h.d) - w(h.t)});
+ 
+ const PageEl: React.FC<{p: Page; s: number; z: number}> = ({p, s, z}) => {
+   const k = p.w / PW;
+@@ -65,15 +70,15 @@ const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
+ // "The post-2023 doubling-time is 131 days under TH1.1," at the TOP of the page (lit on "doubles"), the whole figure under it
+ // ("Time Horizon 1.1 shows a steeper trend from 2023 onwards", legend included), its caption and the following text.
+ const A10_TH: Page = {src: 'paper/metr_th11_fig.png', x: 1000, y: 330, w: 900, rot: -1.5,
+-  hl: [{x: 638, y: 284, w: 856, h: 36, t: 9.15, d: 1.1}]};
++  hl: [hl(wA10, {x: 638, y: 284, w: 856, h: 36, t: 9.15, d: 1.1})]};
+ export const BEAT_A10: Beat = {
+   pages: [{src: 'paper/metr_tasks_p1.png', x: 120, y: 60, w: 900, rot: -3,
+-      hl: [{x: 397, y: 301, w: 1012, h: 96, t: 2.1, d: 1.0}, {x: 200, y: 420, w: 1405, h: 97, t: 3.0, d: 1.2}]},
++      hl: [hl(wA10, {x: 397, y: 301, w: 1012, h: 96, t: 2.1, d: 1.0}), hl(wA10, {x: 200, y: 420, w: 1405, h: 97, t: 3.0, d: 1.2})]},
+     {src: 'paper/metr_th11_p1.png', x: 1020, y: -40, w: 760, rot: 5},
+     A10_TH],
+   push: 0, origin: [960, 540], drift: [0, 0],
+   // title framed low (the 7-month line sits below frame); then the legend and the blue TH1.1 points beside it
+-  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: 6.6, x: 585, y: 155, k: 2.28}, at(8.2, onPage(A10_TH, 900, 840, 1.42)), at(11.4, onPage(A10_TH, 900, 820, 1.5))],
++  cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: wA10(6.6), x: 585, y: 155, k: 2.28}, at(wA10(8.2), onPage(A10_TH, 900, 840, 1.42)), at(wA10(11.4), onPage(A10_TH, 900, 820, 1.5))],
+ };
+ // A12 (L9 0 -> 13.24 s; Review 5 N1, 11 Dec): the narration says "In November 2026, METR reported", so the page is METR's own report
+ // (METR, "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026", published 5 Nov 2026,
+@@ -84,11 +89,15 @@ export const BEAT_A10: Beat = {
+ // Highlight boxes in page px from the screenshot's own pixels (title lines, date). The 10 Dec Anthropic working-paper page
+ // (rsi_wp2026-04_p2.png) is no longer used here: its date contradicted "November".
+ const METR1: Page = {src: 'paper/metr_anthropic_p1.png', x: 510, y: 40, w: 900, rot: -1.5,
+-  hl: [{x: 321, y: 307, w: 1165, h: 84, t: 1.80, d: 0.45}, {x: 334, y: 422, w: 1134, h: 76, t: 2.25, d: 0.45}, {x: 297, y: 545, w: 1208, h: 84, t: 2.70, d: 0.5},
+-    {x: 952, y: 776, w: 264, h: 34, t: 3.88, d: 0.55}]};
++  hl: [hl(wA12, {x: 321, y: 307, w: 1165, h: 84, t: 1.80, d: 0.45}), hl(wA12, {x: 334, y: 422, w: 1134, h: 76, t: 2.25, d: 0.45}), hl(wA12, {x: 297, y: 545, w: 1208, h: 84, t: 2.70, d: 0.5}),
++    hl(wA12, {x: 952, y: 776, w: 264, h: 34, t: 3.88, d: 0.55})]};
+ // 11 Dec re-take: "November" 3.88, "Anthropic's" 6.60; "In December" 10.52 (the cut to Anthropic's own report)
+-export const A12_CUT = 6.55;                                          // "Anthropic's": the cut to the AECI chart
+-export const A12_CUT2 = 10.45;                                        // "In December": the cut to Anthropic's AI R&D Risk Update
++export const A12_CUT = wA12(6.55);                                    // "Anthropic's": the cut to the AECI chart
++// "In December": the cut to Anthropic's AI R&D Risk Update, 0.07 s before "In" (10.52 on the old take). Re-derived from the word:
++// the paced take has a 0.8 s pause before "In", and the warped 10.45 would cut at the start of that pause.
++export const A12_CUT2 = wA12(10.52) - 0.07;
++// A12C's own clock starts on the cut's frame: old origin 10.45 s -> the new one
++const A12C_O = Math.round(10.45 * FPS) / FPS, A12C_N = Math.round(A12_CUT2 * FPS) / FPS, wA12c = (t: number) => wA12(A12C_O + t) - A12C_N;
+ // A12c (11 Dec re-take, L9's new sentence: "In December, Anthropic said it had crossed its own threshold for AI that speeds up AI
+ // research, sooner than it expected, and that AI is now likely a large part of the reason."): Anthropic, "AI R&D Risk Update:
+ // December 2026", 10 Dec 2026 (PDF supplied by Geoff; pages rasterised at 1800 px wide with pdftoppm; boxes from pdftotext -bbox).
+@@ -99,15 +108,15 @@ export const A12_CUT2 = 10.45;                                        // "In Dec
+ // seems likely to be substantially AI-driven". Shot clock 0 = L9 10.45 s; words: December 0.19 · crossed 2.03 · threshold 2.83 ·
+ // sooner 5.79 · expected 6.55 · AI 7.55 · likely 8.63 · reason 9.99 (shot ends 10.83, on the second "Anthropic").
+ const AR1: Page = {src: 'paper/anthropic_rd_update_p1.png', x: 90, y: 40, w: 820, rot: -2.5,
+-  hl: [{x: 212, y: 1100, w: 1056, h: 168, t: 0.25, d: 0.6}, {x: 212, y: 1902, w: 415, h: 60, t: 0.95, d: 0.4}]};
++  hl: [hl(wA12c, {x: 212, y: 1100, w: 1056, h: 168, t: 0.25, d: 0.6}), hl(wA12c, {x: 212, y: 1902, w: 415, h: 60, t: 0.95, d: 0.4})]};
+ const AR17: Page = {src: 'paper/anthropic_rd_update_p17.png', x: 1010, y: 210, w: 900, rot: 1.2,
+-  hl: [{x: 438, y: 1899, w: 464, h: 42, t: 2.10, d: 0.75}, {x: 910, y: 1899, w: 593, h: 42, t: 5.75, d: 0.6}, {x: 212, y: 1947, w: 410, h: 41, t: 6.35, d: 0.45}]};
++  hl: [hl(wA12c, {x: 438, y: 1899, w: 464, h: 42, t: 2.10, d: 0.75}), hl(wA12c, {x: 910, y: 1899, w: 593, h: 42, t: 5.75, d: 0.6}), hl(wA12c, {x: 212, y: 1947, w: 410, h: 41, t: 6.35, d: 0.45})]};
+ const AR15: Page = {src: 'paper/anthropic_rd_update_p15.png', x: 1420, y: -330, w: 860, rot: -1.6,
+-  hl: [{x: 454, y: 545, w: 1075, h: 42, t: 8.45, d: 0.8}, {x: 212, y: 593, w: 150, h: 41, t: 9.25, d: 0.25}]};
++  hl: [hl(wA12c, {x: 454, y: 545, w: 1075, h: 42, t: 8.45, d: 0.8}), hl(wA12c, {x: 212, y: 593, w: 150, h: 41, t: 9.25, d: 0.25})]};
+ export const BEAT_A12C: Beat = {
+   pages: [AR1, AR17, AR15], push: 0, origin: [960, 540], drift: [0, 0],
+-  cam: [at(0, onPage(AR1, 830, 1120, 1.22)), at(1.5, onPage(AR1, 830, 1150, 1.27)), at(2.9, onPage(AR17, 900, 2050, 2.05)), at(7.2, onPage(AR17, 880, 2060, 2.15)),
+-    at(8.3, onPage(AR15, 880, 820, 2.05)), at(10.9, onPage(AR15, 880, 830, 2.12))],
++  cam: [at(0, onPage(AR1, 830, 1120, 1.22)), at(wA12c(1.5), onPage(AR1, 830, 1150, 1.27)), at(wA12c(2.9), onPage(AR17, 900, 2050, 2.05)), at(wA12c(7.2), onPage(AR17, 880, 2060, 2.15)),
++    at(wA12c(8.3), onPage(AR15, 880, 820, 2.05)), at(wA12c(10.9), onPage(AR15, 880, 830, 2.12))],
+   source: 'Anthropic · AI R&D Risk Update: December 2026 · 10 Dec 2026 · pp. 1, 17, 15',
+ };
+ export const BEAT_A12: Beat = {
+diff --git a/motion/src/sectionA/SectionA.tsx b/motion/src/sectionA/SectionA.tsx
+index 369b984..2ea1ea6 100644
+--- a/motion/src/sectionA/SectionA.tsx
++++ b/motion/src/sectionA/SectionA.tsx
+@@ -12,13 +12,16 @@ import {ChartMetr, ChartShare, ChartWeeks} from './Charts';
+ import {FeedbackLoop} from './FeedbackLoop';
+ import {A14Chips, A16Copies} from './Chips';
+ import {GoodCard} from './GoodCard';
++import {A_TOTAL, AUDIO, Cue, Shot, SHOTS} from './warpA';
+ 
+ const COMP: Record<string, React.FC> = {
+   'A03-cubezone': CubeZone, 'A02-blackboard': Blackboard, 'A04-field': () => <CubeField part="L5" />, 'A09-field': () => <CubeField part="L7" />,
+   'A10-paper': PaperA10, 'A11-metr': ChartMetr, 'A12-paper': PaperA12, 'A13-share': ChartShare, 'A15-weeks': ChartWeeks, 'A17-loop': FeedbackLoop,
+   'A14-chips': A14Chips, 'A16-copies': A16Copies, 'A18-good': GoodCard,
+ };
+-export const SECTION_A_FRAMES = Math.round(tl.total * FPS);
++// paced narration (12 Dec, tools/vo/pace_all.py): timeline.json is the v08 cut on the old clock; warpA.ts maps it (and the voice,
++// now the paced takes vo/P1/L05..L13.mp3 copied to public/vo/*_paced.mp3) onto the new one
++export const SECTION_A_FRAMES = Math.round(A_TOTAL * FPS);
+ 
+ // the world's paid work in hours, counting up over the night city and landing on "eight trillion"
+ const CityCount: React.FC<{dur: number}> = ({dur}) => {
+@@ -36,8 +39,6 @@ const CityCount: React.FC<{dur: number}> = ({dur}) => {
+ };
+ 
+ // from: a clip's source in-point (s); on a comp, how far into the comp's own clock the shot starts (A17-loop's second part)
+-type Shot = {at: number; dur: number; kind: string; src: string; from?: number; lead?: number};
+-type Cue = {at: number; src: string; from?: number; to?: number};
+ // a comp whose first frame is held for `lead` frames before its own clock starts (A10 opens 0.38 s before "The")
+ const Lead: React.FC<{lead: number; C: React.FC}> = ({lead, C}) => <>
+   <Sequence durationInFrames={lead}><Freeze frame={0}><C /></Freeze></Sequence>
+@@ -45,7 +46,7 @@ const Lead: React.FC<{lead: number; C: React.FC}> = ({lead, C}) => <>
+ </>;
+ 
+ export const SectionA: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
+-  {(tl.shots as Shot[]).map((sh, i) => {
++  {(SHOTS as Shot[]).map((sh, i) => {
+     const from = Math.round(sh.at * FPS), d = Math.round((sh.at + sh.dur) * FPS) - from, C = COMP[sh.src];
+     return <Sequence key={i} from={from} durationInFrames={d}>
+       {sh.kind === 'comp' ? (sh.lead ? <Lead lead={sh.lead} C={C} /> : sh.from ? <Sequence from={-Math.round(sh.from * FPS)}><C /></Sequence> : <C />)
+@@ -53,6 +54,6 @@ export const SectionA: React.FC = () => <AbsoluteFill style={{background: '#000'
+       {sh.kind === 'city' && <CityCount dur={sh.dur} />}
+     </Sequence>;
+   })}
+-  {(tl.audio as Cue[]).map((a, i) => <Sequence key={'a' + i} from={Math.round(a.at * FPS)}>
++  {(AUDIO as Cue[]).map((a, i) => <Sequence key={'a' + i} from={Math.round(a.at * FPS)}>
+     <Audio src={staticFile(a.src)} trimBefore={a.from} trimAfter={a.to} /></Sequence>)}
+ </AbsoluteFill>;
+diff --git a/motion/src/sectionA/pace.ts b/motion/src/sectionA/pace.ts
+new file mode 100644
+index 0000000..61b5175
+--- /dev/null
++++ b/motion/src/sectionA/pace.ts
+@@ -0,0 +1,15 @@
++// Part One pacing (12 Dec 2026, tools/vo/pace_all.py) for Section A: the narration got sentence pauses and longer line gaps.
++// W1 maps OLD Part One seconds (vo/P1/prepace/lines.json layout) to NEW ones (vo/P1/lines.json); inLine() does the same for a
++// time measured INTO a line on the old take. Section A's own clock is not the Part timeline (it has its own holds and gaps):
++// its warp is built from W1 line by line in warpA.ts.
++import W1pts from '../../../vo/P1/warp.json';
++import OLDJ from '../../../vo/P1/prepace/lines.json';
++import NEWJ from '../../../vo/P1/lines.json';
++import {makeWarp} from '../lib/warp';
++
++export const W1 = makeWarp(W1pts);
++type Ln = {line: string; start: number; dur: number};
++const byLine = (j: {lines: Ln[]}) => Object.fromEntries(j.lines.map((l) => [l.line, l])) as Record<string, Ln>;
++export const OLD_L = byLine(OLDJ as {lines: Ln[]}), NEW_L = byLine(NEWJ as {lines: Ln[]});
++/** t seconds into line L on the OLD (pre-pace) take -> seconds into L on the paced take */
++export const inLine = (L: string, t: number) => W1(OLD_L[L].start + t) - NEW_L[L].start;
+diff --git a/motion/src/sectionA/voxelCam.ts b/motion/src/sectionA/voxelCam.ts
+index f3fb9a1..b9287fd 100644
+--- a/motion/src/sectionA/voxelCam.ts
++++ b/motion/src/sectionA/voxelCam.ts
+@@ -4,17 +4,20 @@ import {FPS, H, W} from '../lib/theme';
+ import L5W from '../../../vo/P1/L05.words.json';    // 11 Dec batch 4 re-take: hours, the cube named once ("picture each trillion of them as a cube")
+ import P1W from '../../../vo/P1/words.json';
+ import {CN} from './cubeNumbers';
++import {inLine} from './pace';
+ import {cueIn, Word} from '../sectionB/spoken';
+ import {AZ0, AZ_RATE, EL_A, lnDist, MX0, PM, Pose, RateSched, rateAt, smooth, lin, machine, machineYear, ZF} from './voxelWorld';
+ 
+ // ================= A (comp clock t: frame 0 = the cut from the welder, on "hours," of L5) =================
+ export const L5_AT = -0.91;                    // L5 starts 0.91 s before the cut, just before "hours." ("Count that work in" plays over the welder)
+-export const L5_SPLIT = 573 / FPS;              // the silence (23.60-24.13 s) between "eight trillion hours." and "The", batch 4 take
++export const L5_SPLIT_OLD = 573 / FPS;          // the silence (23.60-24.13 s) between "eight trillion hours." and "The", batch 4 take
++// paced take (12 Dec): the same point through the pacing warp, on a whole frame (632 = 26.33 s, inside the new 26.04-27.30 s silence)
++export const L5_SPLIT = Math.round(inLine('L5', L5_SPLIT_OLD) * FPS) / FPS;
+ export const HOLD_SUM = 29 / FPS, HOLD_SPLIT = 34 / FPS;
+ const words = L5W as unknown as [string, number, number][];
+ const atL5 = (t: number) => L5_AT + t + (t > L5_SPLIT ? HOLD_SUM : 0);
+ export const L7_AT = atL5(words[words.length - 1][2]) + HOLD_SPLIT;
+-export const CUT = L7_AT + 4.40;               // the cut to A10, in L7's gap ("quickly." ends 3.88, "The" 4.80)
++export const CUT = L7_AT + inLine('L7', 4.40);  // the cut to A10, in L7's gap ("quickly." ends 3.88, "The" 4.80); old-take time, warped
+ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+ const w5 = (w: string, n = 1, end = false) => { let k = 0; for (const [t, a, b] of words) if (norm(t) === w && ++k === n) return atL5(end ? b : a); throw new Error('no word ' + w); };
+ const P1 = P1W as unknown as Record<string, [string, number, number][]>;
+@@ -40,9 +43,11 @@ export const SCHED_A: RateSched = {t0: 0, lnd0: Math.log(0.5), r0: 0.25, steps:
+   [K.cube + 0.43, 1.6, -0.765], // settle to a slow drift over the history
+   // batch 4 L5 take: the count and the history run ~0.6 s / ~1.9 s longer; this pair slows the drift (settle -> today) by just
+   // enough (ln d -0.222) that the framing from "Today" on, A03's end and B8's start (SCHED_B) are as in the 11 Dec take
+-  [K.cube + 0.43, 1.6, -0.0249], [K.today - 0.8, 1.4, 0.0249],
+-  [K.today - 0.8, 1.4, 0.06], // today: the row runs out to 7.7 cubes
+-  [K.eight - 1.8, 2.4, -0.085], // the hold: almost still, never stopped
++  // paced narration (12 Dec): the beats are further apart, so the three drift rates are re-solved (were -0.0249/+0.0249, 0.06,
++  // -0.085) to give the same ln d on "Today", on "eight" and at CUT as before: same framing from "Today" on, A03's end and B8's start
++  [K.cube + 0.43, 1.6, -0.02644], [K.today - 0.8, 1.4, 0.02644],
++  [K.today - 0.8, 1.4, 0.05225], // today: the row runs out to 7.7 cubes
++  [K.eight - 1.8, 2.4, -0.07770], // the hold: almost still, never stopped
+ ]};
+ export const poseA = (t: number): Pose => {
+   const u = smooth(lin(t, K.rough + 0.33, K.rough + 5.93));                    // the corner drift starts as 1800 arrives
+diff --git a/motion/src/sectionA/warpA.ts b/motion/src/sectionA/warpA.ts
+new file mode 100644
+index 0000000..ac46de7
+--- /dev/null
++++ b/motion/src/sectionA/warpA.ts
+@@ -0,0 +1,72 @@
++// Section A pacing warp (12 Dec 2026, tools/vo/pace_all.py). timeline.json keeps the v08 cut on the OLD (pre-pace) clock; this
++// module maps it onto the paced narration. Section A's clock is its own (the L5 split hold, hand-set gaps), so the warp is built
++// line by line: inside each line's audio, the Part One warp W1 (vo/P1/warp.json) relative to the line's start; the L5 split moves
++// to the same point of the paced take (voxelCam L5_SPLIT, a whole frame) and keeps its 29-frame hold; L7 still starts where
++// voxelCam puts it (L5's last word + the two holds); L9, L11 and L13 keep their old gap after the previous line, or the paced
++// 1.0 s line gap if that is longer (L9 -> L11 and L11 -> L13 were 0.06 / 0.21 s). Between lines the map is linear, after the
++// last line slope 1 (A20's tail after "plants." keeps its 1.5 s).
++//   WA(s): old Section A seconds -> new. SHOTS / AUDIO / A_TOTAL: the paced cut. compClock(src): a comp's own clock, old -> new.
++import tl from './timeline.json';
++import W1pts from '../../../vo/P1/warp.json';
++import {FPS} from '../lib/theme';
++import {makeWarp} from '../lib/warp';
++import {NEW_L, OLD_L, W1} from './pace';
++import {HOLD_SUM, L5_SPLIT, L5_SPLIT_OLD, L7_AT} from './voxelCam';
++
++export type Shot = {at: number; dur: number; kind: string; src: string; from?: number; lead?: number};
++export type Cue = {at: number; src: string; from?: number; to?: number};
++const SH0 = tl.shots as Shot[], AU0 = tl.audio as Cue[];
++// the old takes in public/vo are the pre-pace files (vo/P1/prepace/*); the paced ones are copied in as *_paced.mp3 (job script)
++const LINE: Record<string, [string, string]> = {'vo/L05v4.mp3': ['L5', 'vo/L05_paced.mp3'], 'vo/L07.mp3': ['L7', 'vo/L07_paced.mp3'],
++  'vo/L09v3.mp3': ['L9', 'vo/L09_paced.mp3'], 'vo/L11.mp3': ['L11', 'vo/L11_paced.mp3'], 'vo/L13v3.mp3': ['L13', 'vo/L13_paced.mp3']};
++
++// one audio segment: old section start, old in-line start, old length; new section start, new in-line start, new length
++type Seg = {L: string; s0: number; f0: number; len: number; n0: number; nf0: number; nlen: number};
++const A03_AT = SH0.find((s) => s.src === 'A03-cubezone')!.at;     // before any pause: unchanged
++const SEGS: Seg[] = [];
++for (const a of AU0) {
++  const m = LINE[a.src]; if (!m) continue;                         // L03v2 (L3's tail) is not paced
++  const L = m[0], prev = SEGS[SEGS.length - 1];
++  if (L === 'L5' && a.to) SEGS.push({L, s0: a.at, f0: 0, len: L5_SPLIT_OLD, n0: a.at, nf0: 0, nlen: L5_SPLIT});
++  else if (L === 'L5') SEGS.push({L, s0: a.at, f0: L5_SPLIT_OLD, len: OLD_L.L5.dur - L5_SPLIT_OLD, n0: prev.n0 + L5_SPLIT + HOLD_SUM, nf0: L5_SPLIT, nlen: NEW_L.L5.dur - L5_SPLIT});
++  else {
++    const oldGap = a.at - (prev.s0 + prev.len), paced = NEW_L[L].start - (NEW_L[prev.L].start + NEW_L[prev.L].dur);
++    const n0 = L === 'L7' ? A03_AT + L7_AT : prev.n0 + prev.nlen + Math.max(oldGap, paced);
++    SEGS.push({L, s0: a.at, f0: 0, len: OLD_L[L].dur, n0, nf0: 0, nlen: NEW_L[L].dur});
++  }
++}
++const XS = (W1pts as number[][]).map((p) => p[0]);
++const PTS: number[][] = [];
++for (const g of SEGS) {
++  const t0 = OLD_L[g.L].start + g.f0, u0 = NEW_L[g.L].start + g.nf0;
++  PTS.push([g.s0, g.n0]);
++  for (const x of XS) if (x > t0 && x < t0 + g.len) PTS.push([g.s0 + x - t0, g.n0 + W1(x) - u0]);
++  PTS.push([g.s0 + g.len, g.n0 + g.nlen]);
++}
++export const WA = makeWarp(PTS);
++export const A_TOTAL = WA(tl.total);
++
++// the paced cut: shot bounds warped; comp `lead` (frames held before its clock starts) kept; a comp's `from` (where its clock
++// resumes after a cut-away, A17-loop after the Good card) re-derived so its clock runs on continuously
++type Clock = {c0: number; n0: number; from: number; nfrom: number};   // per shot: old/new clock origin, old/new `from`
++const CLOCKS: Record<string, Clock[]> = {};
++export const SHOTS: Shot[] = SH0.map((sh) => {
++  const at = WA(sh.at), dur = WA(sh.at + sh.dur) - at, lead = (sh.lead ?? 0) / FPS;
++  if (sh.kind !== 'comp') return {...sh, at, dur};
++  const cs = (CLOCKS[sh.src] ??= []), last = cs[cs.length - 1], from = sh.from ?? 0;
++  const nfrom = last ? WA(last.c0 + from) - last.n0 : 0;
++  cs.push({c0: sh.at + lead - from, n0: at + lead - nfrom, from, nfrom});
++  return {...sh, at, dur, ...(sh.from !== undefined ? {from: nfrom} : {})};
++});
++export const AUDIO: Cue[] = AU0.map((a) => {
++  const m = LINE[a.src]; if (!m) return a;
++  if (m[0] === 'L5' && a.to) return {at: WA(a.at), src: m[1], to: Math.round(L5_SPLIT * FPS)};
++  if (m[0] === 'L5') return {at: WA(a.at), src: m[1], from: Math.round(L5_SPLIT * FPS)};
++  return {at: WA(a.at), src: m[1]};
++});
++/** a comp's own clock (seconds, as its useCurrentFrame()/FPS reads), old cut -> paced cut. Wrap every time a comp wrote as a
++ *  number on the old take (word-timed beats, keyframes); keep pure durations (fades, sweeps that are not word-timed). */
++export const compClock = (src: string) => {
++  const cs = CLOCKS[src]; if (!cs) throw new Error('no comp ' + src);
++  return (t: number) => { let i = 0; while (i + 1 < cs.length && t >= cs[i + 1].from) i++; return WA(cs[i].c0 + t) - cs[i].n0; };
++};
+diff --git a/motion/src/sectionC/slots.json b/motion/src/sectionC/slots.json
+index f77cf21..f6e299d 100644
+--- a/motion/src/sectionC/slots.json
++++ b/motion/src/sectionC/slots.json
+@@ -1,3 +1,6 @@
+ {
+- "c05_humanoid": null
++ "c05_humanoid": {
++  "label": "HUMANOID ON LINE: Geoff sourcing",
++  "note": "interim: Pixabay 141581, second take (no humanoid)"
++ }
+ }
+diff --git a/theme/tokens.json b/theme/tokens.json
+index 394acdd..1d2e0ef 100644
+--- a/theme/tokens.json
++++ b/theme/tokens.json
+@@ -6,7 +6,7 @@
+     "steel": "#7A8498",
+     "steel_light": "#AFB7C2",
+     "machine_cool": "#3FA7C9",
+-    "machine_cool_glow": "#8FE3FF",
++    "machine_cool_glow": "#A6CFDD",
+     "human_warm": "#F06A2A",
+     "human_gold": "#E8A64A",
+     "heat_red": "#C4402F",
+diff --git a/tools/edit/assemble_film.sh b/tools/edit/assemble_film.sh
+index fe554a4..bcc92ee 100755
+--- a/tools/edit/assemble_film.sh
++++ b/tools/edit/assemble_film.sh
+@@ -14,7 +14,12 @@ for e in "${order[@]}"; do set -- $e; f=$(newest $1 $2)
+   echo "$2 $f" >> $OUT/manifest_$stamp.txt
+   n=$OUT/_parts/$2.mp4
+   bash render_queue/cpu_gate.sh
+-  nice -n 5 ffmpeg -v error -y -i "$f" -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=24,format=yuv420p" -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k -ar 48000 -ac 2 "$n"
++  # visual-tells pass (12 Dec): one grain (and optional halation) over every source, as the look bible asks. FILM_GRAIN=0 turns it off.
++  # Luma-only temporal grain (strength 7 at 1080p); true black stays black (house rule: black never lifted). HALATION=0.35 adds a
++  # faint warm bloom round bright highlights; default off, since it warms cool (machine) lines too.
++  G=""; [ "${FILM_GRAIN:-1}" != 0 ] && G=",noise=c0s=${GRAIN_S:-7}:c0f=t+u"
++  HAL=""; [ -n "${HALATION:-}" ] && HAL=",format=gbrp,split[o][h];[h]curves=all='0/0 0.78/0 1/1',gblur=sigma=14,colorchannelmixer=rr=1.0:gg=0.30:bb=0.10[hh];[o][hh]blend=all_mode=screen:all_opacity=${HALATION},format=yuv420p"
++  nice -n 5 ffmpeg -v error -y -i "$f" -filter_complex "[0:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=24,format=yuv420p$HAL$G[v]" -map "[v]" -map 0:a? -c:v libx264 -crf 17 -preset medium -c:a aac -b:a 192k -ar 48000 -ac 2 "$n"
+   echo "file '$(realpath $n)'" >> $OUT/_parts/list.txt
+ done
+ ffmpeg -v error -y -f concat -safe 0 -i $OUT/_parts/list.txt -c copy $OUT/Dawn_full_$stamp.mp4

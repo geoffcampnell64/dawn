@@ -1,0 +1,136 @@
+diff --git a/motion/src/lib/fonts.ts b/motion/src/lib/fonts.ts
+index f34ea8e..c7c917a 100644
+--- a/motion/src/lib/fonts.ts
++++ b/motion/src/lib/fonts.ts
+@@ -1,8 +1,5 @@
+-// Proposed type system (look bible v1 candidate): three voices
+-//  Archive  = Newsreader italic  (the past: Wells 1902, Haldane 1927, headlines of record)
+-//  Narrator = Archivo, width axis (titles, Part cards, labels; wide = calm & monumental)
+-//  Machine  = IBM Plex Mono      (numbers, units, dates, data)
+-// Inter / JetBrains Mono stay loaded so the v01/v02 chart renders reproduce.
++// SPECIMEN WORKTREE ONLY (docs/font_options_20261212.md): every candidate face is bundled; theme.ts picks the set from
++// --props fontset. The load check below throws if a set's face did not load, so a specimen can never show a fallback.
+ import '@fontsource/inter/400.css';
+ import '@fontsource/inter/500.css';
+ import '@fontsource/inter/600.css';
+@@ -12,13 +9,43 @@ import '@fontsource-variable/archivo/standard.css';
+ import '@fontsource-variable/newsreader/opsz-italic.css';
+ import '@fontsource/ibm-plex-mono/400.css';
+ import '@fontsource/ibm-plex-mono/500.css';
++// candidates
++import '@fontsource-variable/chivo-mono/wght.css';
++import '@fontsource-variable/atkinson-hyperlegible-mono/wght.css';
++import '@fontsource-variable/source-serif-4/opsz-italic.css';
++import '@fontsource-variable/encode-sans/wdth.css';
++import '@fontsource-variable/red-hat-mono/wght.css';
++import '@fontsource-variable/literata/opsz-italic.css';
++import '@fontsource/b612/400.css';
++import '@fontsource/b612/700.css';
++import '@fontsource/old-standard-tt/400-italic.css';
++import '@fontsource-variable/anybody/wdth.css';
++import '@fontsource-variable/sono/wght.css';
++import '@fontsource-variable/brygada-1918/wght-italic.css';
++import '@fontsource-variable/science-gothic/wdth.css';
++import '@fontsource/b612-mono/400.css';
++import '@fontsource/b612-mono/700.css';
++import '@fontsource-variable/zalando-sans/wdth.css';
++import '@fontsource-variable/azeret-mono/wght.css';
++import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+ import {continueRender, delayRender} from 'remotion';
++import {F_ARCHIVE, F_MACHINE, F_NARRATOR, FONTSET} from './theme';
+ 
++const first = (f: string) => f.split(',')[0].trim();
++const want = [`300 32px ${first(F_NARRATOR)}`, `200 32px ${first(F_NARRATOR)}`, `600 32px ${first(F_NARRATOR)}`,
++  `400 32px ${first(F_MACHINE)}`, `italic 300 32px ${first(F_ARCHIVE)}`, `italic 400 32px ${first(F_ARCHIVE)}`];
+ const handle = delayRender('fonts');
+-Promise.all([
+-  '400 32px "Inter"', '500 32px "Inter"', '600 32px "Inter"',
+-  '400 32px "JetBrains Mono"', '500 32px "JetBrains Mono"',
+-  '300 32px "Archivo Variable"', '600 32px "Archivo Variable"',
+-  'italic 300 32px "Newsreader Variable"',
+-  '400 32px "IBM Plex Mono"', '500 32px "IBM Plex Mono"',
+-].map((f) => document.fonts.load(f))).then(() => continueRender(handle), () => continueRender(handle));
++const fams = [F_NARRATOR, F_MACHINE, F_ARCHIVE].map((f) => first(f).replace(/["']/g, ''));
++const missingNow = () => {
++  const loaded = new Set([...document.fonts].filter((ff) => ff.status === 'loaded').map((ff) => ff.family.replace(/["']/g, '')));
++  return fams.filter((f) => !loaded.has(f));
++};
++// the stylesheets can attach after this module runs (seen in the Root bundle): load, check, retry for up to ~20 s
++(async () => {
++  for (let i = 0; i < 100; i++) {
++    await Promise.all(want.map((f) => document.fonts.load(f, 'Aa0123456789×')));
++    if (missingNow().length === 0) { console.log(`fontset ${FONTSET}: ${F_NARRATOR} / ${F_MACHINE} / ${F_ARCHIVE}`); continueRender(handle); return; }
++    await new Promise((r) => setTimeout(r, 200));
++  }
++  console.error(`fontset ${FONTSET}: NOT LOADED: ${missingNow().join(' | ')}`);   // no continueRender: the render times out
++})();
+diff --git a/motion/src/lib/theme.ts b/motion/src/lib/theme.ts
+index 3e2237a..48de2db 100644
+--- a/motion/src/lib/theme.ts
++++ b/motion/src/lib/theme.ts
+@@ -17,7 +17,22 @@ export const FONT_MONO = '"JetBrains Mono", ui-monospace, monospace';
+ export const pushScale = (frame: number) =>
+   1 + (tokens.motion.camera_push_pct_per_10s / 100) * (frame / (FPS * 10));
+ 
+-// v1 candidate type voices
+-export const F_ARCHIVE = '"Newsreader Variable", Georgia, serif';
+-export const F_NARRATOR = '"Archivo Variable", "Inter", sans-serif';
+-export const F_MACHINE = '"IBM Plex Mono", "JetBrains Mono", monospace';
++// v1 candidate type voices. SPECIMEN WORKTREE ONLY (docs/font_options_20261212.md): the set is picked at render time with
++// --props='{"fontset":"d1"}' so one bundle renders every option. The film's main tree keeps the plain three strings.
++import {getInputProps} from 'remotion';
++export const FONTSETS: Record<string, {narrator: string; machine: string; archive: string}> = {
++  current: {narrator: '"Archivo Variable", "Inter", sans-serif', machine: '"IBM Plex Mono", "JetBrains Mono", monospace', archive: '"Newsreader Variable", Georgia, serif'},
++  d1: {narrator: '"Archivo Variable", sans-serif', machine: '"Chivo Mono Variable", monospace', archive: '"Newsreader Variable", Georgia, serif'},
++  d2: {narrator: '"Archivo Variable", sans-serif', machine: '"Atkinson Hyperlegible Mono Variable", monospace', archive: '"Source Serif 4 Variable", Georgia, serif'},
++  d3: {narrator: '"Encode Sans Variable", sans-serif', machine: '"Red Hat Mono Variable", monospace', archive: '"Literata Variable", Georgia, serif'},
++  x1: {narrator: '"Archivo Variable", sans-serif', machine: '"B612", sans-serif', archive: '"Old Standard TT", Georgia, serif'},
++  x1lite: {narrator: '"Archivo Variable", sans-serif', machine: '"B612", sans-serif', archive: '"Newsreader Variable", Georgia, serif'},
++  x2: {narrator: '"Anybody Variable", sans-serif', machine: '"Sono Variable", monospace', archive: '"Brygada 1918 Variable", Georgia, serif'},
++  x3: {narrator: '"Science Gothic Variable", sans-serif', machine: '"B612 Mono", monospace', archive: '"Newsreader Variable", Georgia, serif'},
++  x4: {narrator: '"Zalando Sans Variable", sans-serif', machine: '"Azeret Mono Variable", monospace', archive: '"Bodoni Moda Variable", Georgia, serif'},
++};
++export const FONTSET = (() => { try { return String((getInputProps() as {fontset?: string}).fontset ?? 'current'); } catch { return 'current'; } })();
++const FS = FONTSETS[FONTSET] ?? FONTSETS.current;
++export const F_ARCHIVE = FS.archive;
++export const F_NARRATOR = FS.narrator;
++export const F_MACHINE = FS.machine;
+diff --git a/motion/src/type/WellsEarth.tsx b/motion/src/type/WellsEarth.tsx
+index 1266de6..d14d1ba 100644
+--- a/motion/src/type/WellsEarth.tsx
++++ b/motion/src/type/WellsEarth.tsx
+@@ -21,15 +21,20 @@
+ //     5.8-8.8  the rest dissolves word by word in reading order, draining away from the key line (each word over 1.8 s)
+ //     8.8-dur  the key line holds alone (the narration steps on it at 9.0 s), then fades with the attribution over the last 0.9 s
+ import React from 'react';
+-import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
++import {AbsoluteFill, Easing, getInputProps, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+ import '@fontsource-variable/inter-tight';
+ import {Earth} from '../earth/Earth';
+-import {FPS} from '../lib/theme';
++import {F_ARCHIVE, F_MACHINE, FPS} from '../lib/theme';
+ 
+ const KEEP = 'All this world is heavy with the promise of greater things';
+ const REST = 'and a day will come, one day in the unending succession of days, when beings, beings who are now latent in our thoughts … shall stand upon this earth as one stands upon a footstool, and shall laugh and reach out their hands amidst the stars.';
+ const WORDS = REST.split(' ');
+-const F = '"Inter Tight Variable", "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif';
++// SPECIMEN WORKTREE ONLY: the quote in the set's archive serif (italic), attribution in the machine voice as on the Haldane card;
++// --props wellsAsIs=true keeps the shipped Inter Tight for reference.
++const AS_IS = Boolean((getInputProps() as {wellsAsIs?: boolean}).wellsAsIs);
++const F = AS_IS ? '"Inter Tight Variable", "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif' : F_ARCHIVE;
++const FA = AS_IS ? F : F_MACHINE;
++const FS: 'italic' | 'normal' = AS_IS ? 'normal' : 'italic';
+ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+ const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+ const sine = Easing.inOut(Easing.sin);
+@@ -89,8 +94,8 @@ export const WellsEarth: React.FC = () => {
+         decl={lerp(0, -20, u)} sunLon={lerp(146, 150, u)} dLon={0} dSun={0} grade={lerp(0, 0.15, u)} dawn={1.4} lights={1} />
+       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
+         <div style={{width: 1240, transform: 'translateY(-70px)'}}>
+-          <p style={{fontFamily: F, fontWeight: 400, fontSize: 26, letterSpacing: '0.04em', color: '#B9B2A8', margin: '0 0 22px 0', opacity: lineA}}>H. G. Wells, 1902</p>
+-          <p style={{fontFamily: F, fontWeight: W0, fontSize: 40, lineHeight: 1.42, letterSpacing: '-0.005em', color: `rgb(${BASE.join(',')})`, margin: 0, opacity: lineA}}>
++          <p style={{fontFamily: FA, fontWeight: 400, fontSize: 26, letterSpacing: '0.04em', color: '#B9B2A8', margin: '0 0 22px 0', opacity: lineA}}>H. G. Wells, 1902</p>
++          <p style={{fontFamily: F, fontStyle: FS, fontWeight: W0, fontSize: 40, lineHeight: 1.42, letterSpacing: '-0.005em', color: `rgb(${BASE.join(',')})`, margin: 0, opacity: lineA}}>
+             <span style={{position: 'relative', display: 'inline-block', whiteSpace: 'pre'}}>
+               <Glyphs wght={wght} color={keepC} shadow={glowA > 0 ? `0 0 18px rgba(255,236,210,${glowA})` : undefined} />
+               {shA > 0.001 && <>
