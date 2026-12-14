@@ -75,8 +75,8 @@ export const Zone: React.FC<P> = ({at}) => {
 };
 // 14 Dec: the future zone = Geoff's Midjourney V9 still (assets/mj_v9/sez_satellite.png, Lanczos to 2400 px: public/p5/sez_mosaic.jpg),
 // built in code as a satellite mosaic assembling (Geoff: "as though the satellite is taking multiple shots of it during its orbit and
-// the images have been stitched together"). Five along-track swaths, tilted like a near-polar ground track, come in left to right,
-// one per phrase beat (cue() on vo/P5/words.json); each is a separate pass: its own tiny misregistration (rotation, offset), its own
+// the images have been stitched together"). Five along-track swaths, tilted like a near-polar ground track, come in pass by pass
+// (the port side first, three quarters read at the cut, so the frame opens on picture, the open sea fourth), one per phrase beat (cue() on vo/P5/words.json); each is a separate pass: its own tiny misregistration (rotation, offset), its own
 // exposure and colour balance, a thin seam, and a scan edge sweeping it north to south. The middle swath first arrives under thin
 // cloud; on "zone" a clear re-pass sweeps over it. A very slow overall push. On-screen metadata: one small mono line (the pass).
 const SW_TH = 11 * Math.PI / 180, SW_C = Math.cos(SW_TH), SW_S = Math.sin(SW_TH);
@@ -115,12 +115,12 @@ const Swath: React.FC<{p: Pass; s: number}> = ({p, s}) => {
 };
 export const ZoneFuture: React.FC<P> = ({at}) => {
   const s = useT(at), tW = cue('L105', 'weeks'), tPow = cue('L105', 'power');
-  const tR = cue('L105', 'rules'), tA = cue('L105', 'advance'), tAp = cue('L105', 'approvals'), tZn = cue('L105', 'zone');
+  const tR = cue('L105', 'rules'), tA = cue('L105', 'advance'), tAp = cue('L105', 'approvals'), tZn = cue('L105', 'zone', 2);   // #1 is 'zones' (cue matches prefixes)
   const passes: Pass[] = [
-    {i: 0, t0: at - 0.45, f: 'brightness(1.03) contrast(0.98) saturate(0.94)', d: 0, dx: 0, dy: 0, tag: 'pass 1'},
-    {i: 1, t0: tR - 0.1, f: 'brightness(0.95) contrast(1.05) saturate(1.04) hue-rotate(-4deg)', d: 0.18, dx: 3, dy: -2, tag: 'pass 2'},
-    {i: 2, t0: tA - 0.15, f: 'brightness(1.08) contrast(0.84) saturate(0.8)', d: -0.22, dx: -4, dy: 3, cloud: true, tag: 'pass 3 · cloud'},
-    {i: 3, t0: tAp - 0.1, f: 'brightness(1.05) contrast(0.96) saturate(0.9) sepia(0.06)', d: 0.12, dx: 2, dy: 4, tag: 'pass 4'},
+    {i: 1, t0: at - 0.85, f: 'brightness(0.95) contrast(1.05) saturate(1.04) hue-rotate(-4deg)', d: 0.18, dx: 3, dy: -2, tag: 'pass 1'},
+    {i: 2, t0: tR - 0.1, f: 'brightness(1.08) contrast(0.84) saturate(0.8)', d: -0.22, dx: -4, dy: 3, cloud: true, tag: 'pass 2 · cloud'},
+    {i: 3, t0: tA - 0.15, f: 'brightness(1.05) contrast(0.96) saturate(0.9) sepia(0.06)', d: 0.12, dx: 2, dy: 4, tag: 'pass 3'},
+    {i: 0, t0: tAp - 0.1, f: 'brightness(1.03) contrast(0.98) saturate(0.94)', d: 0, dx: 0, dy: 0, tag: 'pass 4'},
     {i: 4, t0: tW - 0.05, f: 'brightness(0.97) contrast(1.03) hue-rotate(-2deg)', d: -0.15, dx: -3, dy: -1, tag: 'pass 5'},
     {i: 2, t0: tZn - 0.1, f: 'brightness(0.99) contrast(1.02) hue-rotate(3deg)', d: 0.05, dx: 1, dy: -3, tag: 'pass 6 · clear'},
   ];
@@ -133,8 +133,8 @@ export const ZoneFuture: React.FC<P> = ({at}) => {
       </AbsoluteFill>
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0) 30%)'}} />
-    <div style={{position: 'absolute', right: 64, top: 74, fontFamily: F_MACHINE, fontSize: 17, letterSpacing: '0.06em', color: '#C9D1D8', opacity: 0.8,
-      textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{cur.tag}</div>
+    <div style={{position: 'absolute', right: 64, top: 74, fontFamily: F_MACHINE, fontSize: 17, letterSpacing: '0.06em', color: '#D6DDE3', opacity: 0.9,
+      textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 8px rgba(0,0,0,0.6)'}}>{cur.tag}</div>
     <TopSteps s={s} steps={[[at + 0.1, 'rules settled in advance', 'in this version'], [tW - 0.2, 'approvals in weeks', 'in this version'], [tPow - 0.4, 'its own power', 'in this version']]} />
   </F>;
 };

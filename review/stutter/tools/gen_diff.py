@@ -55,6 +55,9 @@ for c, old in [('p7/whale_eye.mp4', 'rate={0.9} push={0.03} origin="35% 40%"'), 
                ('p7/meal.mp4', 'push={0.06} origin="50% 55%" rate={0.95}')]:
     new = ' '.join(x for x in old.split(' ') if not x.startswith('rate='))
     ed('p7/Footage.tsx', c, f'src="{c}" {old}', f'src="{s24(c)}" {new}')
+ed('p7/Footage.tsx', 'p7/market.mp4', 'src="p7/market.mp4"', 'src="p7/market_s24.mp4"')
+ed('p5/Review5.tsx', 'p5/install_r6.mp4', '"p5/install_r6.mp4"', '"p5/install_r6_s24.mp4"')
+ed('p5/Footage.tsx', 'p5/launch.mp4', '"p5/launch.mp4"', '"p5/launch_s24.mp4"')
 shutil.rmtree(TMP, ignore_errors=True); out = []; missing = []
 for f, edits in sorted(E.items()):
     a = f'{TMP}/a/motion/src/{f}'; b = f'{TMP}/b/motion/src/{f}'

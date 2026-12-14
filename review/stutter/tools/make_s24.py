@@ -19,7 +19,7 @@ a = ap.parse_args()
 pr = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
                                          'stream=r_frame_rate', '-of', 'json', a.src]))['streams'][0]
 F = Fraction(pr['r_frame_rate'])
-dec = ['-c:v', 'libvpx-vp9'] if a.alpha else []
+dec = ['-c:v', 'libvpx-vp9'] if a.alpha and a.src.endswith('.webm') else []
 seek = (['-ss', str(a.ss)] if a.ss is not None else []) + (['-t', str(a.t)] if a.t is not None else [])
 head = ['nice', '-n', '15', 'ffmpeg', '-nostdin', '-v', 'error', '-y', '-threads', '2'] + seek + dec + ['-i', a.src]
 enc = (['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-crf', '16', '-b:v', '0', '-row-mt', '1', '-auto-alt-ref', '0']
@@ -33,7 +33,7 @@ fr = np.frombuffer(raw, np.uint8).reshape(-1, 180 * 320).astype(np.int16); nsrc 
 dm = np.abs(np.diff(fr, axis=0)).mean(axis=1)
 pad = 'tpad=stop_mode=clone:stop=2'                     # minterpolate never emits the last source frame: pad, then cut to length
 nframes = []
-MCI = 'minterpolate=fps={}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'
+MCI = 'minterpolate=fps={}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none'   # scd=none: no duplicated frame on fast motion
 info = {'src': a.src, 'src_fps': str(F), 'start': a.start, 'n_src': nsrc, 'mode': a.mode}
 if a.mode == 'conform':
     g = f'{trim},setpts=N/(24*TB)'; nframes = ['-frames:v', str(nsrc)]; info['speed'] = float(Fraction(24) / F)
