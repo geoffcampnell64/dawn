@@ -7,6 +7,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import climate from './data/climate.json';
+import {SimTag} from '../lib/SimTag';
 import {Caption, EMB, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 const T: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'middle' | 'end'; o?: number}> = ({x, y, t, size = 20, c = MIST, anchor = 'start', o = 1}) =>
@@ -58,7 +59,7 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
   const pth = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
   const LIMB = 662, PHOTO_LIMB = 680;                                               // the levelled aerosol layers (white band) on screen
-  const EY0 = 770, EY1 = 850;                                                        // the emissions strip under the limb (0..50 Gt); G9 (QA 12 Dec): was 850-950, in the subtitle band
+  const EY0 = 730, EY1 = 810;                                                        // the emissions strip under the limb (0..50 Gt); G9 (QA 12 Dec): was 850-950; 14 Dec (#104): 40 px higher, its labels clear of the subtitle band
   const IY = 466;                                                                    // G9 (QA 12 Dec): the step-down inset moved above the limb (was under it, LIMB + 20), clear of the lifted strip
   const ey = (v: number) => EY1 - (v / 50) * (EY1 - EY0);
   // heads: measured + the shared path to full scale, then the two paths part on "enough to stop the rise"
@@ -120,21 +121,22 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
           <path d={d} fill="none" stroke="#7FD3F0" strokeWidth={3.5} clipPath="url(#stairc)" />
         </g>; })()}
     </svg>
-    <Head t="Holding the temperature while emissions fall" sub="global surface temperature, °C above 1850-1900 · this film's simulation" o={fade(s, at, at + 0.5)} />
+    <Head t="Holding the temperature while emissions fall" sub="global surface temperature, °C above 1850–1900 · axis from +1.1 °C · this film's simulation" o={fade(s, at, at + 0.5)} />
     <Lab x={xp(2016.2)} y={yp(1.36) + 8} t="measured" size={20} mono c="#E6DDD0" o={fade(s, at + 0.8, at + 1.4)} shadow />
     <Lab x={xp(2041) + 16} y={yp(tAt(SIM_S, 2041)) - 22} t="held" size={44} o={fade(s, C.stop, C.temp + 0.2)} shadow />
-    <Lab x={xp(2041) + 18} y={yp(tAt(SIM_S, 2041)) + 34} t="heat stops getting worse" size={18} mono c="#E6DDD0" o={fade(s, C.with, C.worse)} shadow />
+    {/* "heat stops getting worse": cut (text audit: L129 echo) */}
     <Lab x={xp(2041) + 18} y={yp(tAt(SIM_N, 2041)) - 30} t="without the releases" size={20} mono c="#E6DDD0" o={fade(s, C.temp - 0.2, C.temp + 0.4)} shadow />
     <Lab x={xp(2036.4)} y={yp(1.84) - 14} t="the warming they hold back" size={22} c="#F5D3A0" right o={fade(s, C.temp, C.temp + 0.6)} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="releases from 2035, full scale by 2038" size={20} mono c="#E6DDD0" right o={relO * (1 - fade(s, C.map - 0.3, C.map))} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="side effects mapped: rainfall · ozone layer" size={20} mono c="#E6DDD0" right o={fade(s, C.map - 0.2, C.map + 0.3) * (1 - fade(s, C.every - 0.3, C.every))} shadow />
-    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="every release monitored" size={22} c="#BFE6F2" right o={fade(s, C.every - 0.1, C.every + 0.3) * (1 - fade(s, C.part - 0.3, C.part))} shadow />
-    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="the particles fall out within a year or two" size={20} mono c="#E6DDD0" right o={fade(s, C.part - 0.3, C.part + 0.2)} shadow />
+    {/* "every release monitored": cut (text audit: L129 echo) */}
+    {/* "the particles fall out within a year or two": cut (text audit: L129 echo) */}
     <Lab x={1350} y={IY + 8} t="later: scaled down step by step as CO₂ falls" size={22} o={fade(s, C.scaled - 0.2, C.scaled + 0.3)} />
     <Lab x={1350} y={IY + 102} t="release level · illustrative, after the peak" size={16} mono c="#E6DDD0" o={fade(s, C.scaled, C.scaled + 0.4)} />
     <Lab x={xp(2038.2)} y={EY1 + 4} t="removals, growing" size={18} mono c={STEEL} right o={fade(s, C.rem - 0.2, C.grow)} shadow />
     <Lab x={xp(2025.5) - 14} y={ey(43.3) - 14} t="net CO₂ emissions" size={20} mono c="#E6DDD0" right o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
     <Lab x={xp(2041) + 14} y={ey(EMN[EMN.length - 1][1]) - 16} t="falling" size={24} o={fade(s, C.down - 0.3, C.down + 0.3)} shadow />
+    <SimTag at={1.2} />
     <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast)" o={fade(s, at, at + 0.5)} />
   </AbsoluteFill>;
 };

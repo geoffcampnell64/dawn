@@ -200,9 +200,12 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
     <Head t="A few megacorporations" sub="illustrative · three owners divide the build-out" o={fade(t, at, at + 0.5)} />
     {[0, 1, 2].map(lab)}
     <Lab x={1700} y={540} t="the Moon" size={22} mono c={MIST} center o={fade(t, C.moon - 0.8, C.moon - 0.3)} />
+    {/* review #110: the two shares of the Moon carry their owners' letters (A: the lower-left half, C: the upper-right half, as split) */}
+    <Lab x={1677} y={428} t="A" size={30} mono c={WHITE} center o={fade(t, C.moon, C.moon + 0.5)} />
+    <Lab x={1723} y={338} t="C" size={30} mono c={WHITE} center o={fade(t, C.moon, C.moon + 0.5)} />
     {/* G9: the key sits under the title, out of the subtitle band */}
     <div style={{position: 'absolute', left: 110, top: 200, fontFamily: F_MACHINE, fontSize: 21, opacity: fade(t, C.zones - 0.3, C.zones + 0.3)}}>
-      <span style={{color: WHITE}}>■ zones at deepwater ports{t > C.robot - 0.4 ? ' · ▪ robot fleets' : ''}</span><span style={{color: EMB.hot}}>   ■ people: the largest cities</span></div>
+      <span style={{color: WHITE}}>zones at deepwater ports{t > C.robot - 0.4 ? ' · robot fleets' : ''}</span><span style={{color: EMB.hot}}>   ·   the largest cities</span></div>{/* text audit: no glyph swatches; each word in its own colour */}
     {PORTS.filter(([n]) => NAMED_PORTS.includes(n)).map(([n, la, lo], i) => { const p = proj([lo, la])!; return <div key={n} style={{position: 'absolute', left: p[0] + 16, top: p[1] + 12,
       fontFamily: F_MACHINE, fontSize: 16, color: '#E8EEF2', background: 'rgba(10,18,28,0.8)', padding: '1px 6px', borderRadius: 4, opacity: fade(t, C.zones + 0.2 + i * 0.05, C.zones + 0.6 + i * 0.05)}}>{n}</div>; })}
     <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners and borders invented" o={fade(t, at + 0.3, at + 0.8)} top={240} />
@@ -244,8 +247,8 @@ export const Leverage: React.FC<{at: number}> = ({at}) => {
     {[2026, 2030, 2035, 2040].map((y) => <Lab key={y} x={rx(y)} y={RY + 30} t={String(y)} size={20} mono c={MIST} center o={fade(t, at, at + 0.4)} />)}
     <Lab x={rx(TODAY)} y={RY - 318} t="Dec 2026 · today" size={20} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
     <Lab x={rx(2029) + 14} y={RY - 300} t="2029: shrinks every year after" size={22} mono c={WHITE} o={fade(t, C.after, C.nine + 0.2)} />
-    <Lab x={rx(TODAY)} y={RY + 160} t="laws written before 2030" size={34} o={fade(t, C.laws - 0.1, C.written)} />
-    <Caption t="Illustrative: leverage shrinks as machines pass people in thinking work (2029, simulation) and then physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} />
+    <Lab x={rx(TODAY)} y={RY + 160} t="laws written before 2030" size={34} o={Math.max(kb > 0 ? 0.85 * Math.min(1, kb * 3) : 0, fade(t, C.laws - 0.1, C.written))} />{/* review #111: the bracket is labelled on its entrance */}
+    <Caption t="Illustrative: leverage shrinks from 2029, as machines take over much of the office work, and again as they pass people in physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };
 

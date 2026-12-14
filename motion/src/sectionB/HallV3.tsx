@@ -122,8 +122,8 @@ const camAt = (u: number): Cam => {
 
 // ---- the count (simulation v5, Pact typical good run 4316, `eng`, end of quarter) and the model generations ----
 const GEN = [U.works + 0.1, U.works + 0.9, U.building + 0.45, U.building + 1.25];       // illustrative; steps land with the count
-const STEPS: [number, number, string, string][] = [[0, 322, '≈ 320 million', 'end of March 2027'], [GEN[1], 495, '≈ 500 million', 'end of June 2027'],
-  [GEN[2], 762, '≈ 760 million', 'end of September 2027'], [GEN[3], 1161, '≈ 1.2 billion', 'end of 2027']];
+const STEPS: [number, number, string, string][] = [[0, 322, 'about 320 million', 'end of March 2027'], [GEN[1], 495, 'about 500 million', 'end of June 2027'],
+  [GEN[2], 762, 'about 760 million', 'end of September 2027'], [GEN[3], 1161, 'about 1.2 billion', 'end of 2027']];
 const GR = [8, 14, 24, 40];                               // radius (m) of generation g: ~x1.7 a step
 
 // ---- the minds: a jittered lattice in every pod (hall 0: 6 x 6 x 2; the field: 3 x 3), filled in rank order as the count grows ----
@@ -601,9 +601,9 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
       {tagQW > 0 && <><KT x={tagAt[0]} y={tagAt[1] - 26} t="queries in" size={24} c={GOLD} mono anchor="middle" o={tagQW} /><KT x={tagAt[0]} y={tagAt[1] + 44} t="work out" size={24} c={GLASS} mono anchor="middle" o={tagQW} /></>}
     </Svg>
     {/* G9/G10 (Review 6): captions top-right under the SIMULATION tag, which holds while the simulated count is on screen */}
-    <Caption under t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
-    <Caption under t="simulation (v5), typical run that goes well · halls and model generations illustrative" o={capB} />
-    <Caption under t="illustrative · the internet, simplified" o={capC} />
+    <Caption under t="Dario Amodei, “Machines of Loving Grace”, Oct 2024" o={capA} />
+    <Caption under t="simulation, typical run that goes well · halls and model generations illustrative" o={capB} />
+    {/* "illustrative · the internet, simplified": cut (text audit) */}
     {rd > 0 && <div style={{opacity: rd}}><SimTag at={0} /></div>}
     {/* L23 r7 take: "Many people call that point AGI, artificial general intelligence." The ladder's AGI definition (Premise.tsx DEFS)
         lands on "AGI", top-left where the count stood (it left on "That changes"), on a soft black field */}

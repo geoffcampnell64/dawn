@@ -52,7 +52,13 @@ export const City: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={64} t="heat at the scale of a neighbourhood" o={fade(s, C.nb - 0.3, C.nb + 0.3) * (1 - fade(s, C.farm, C.farm + 0.4))} size={36} shadow />
     <Lab x={110} y={116} t="cooling centres · illustrative" o={fade(s, C.cool, C.cool + 0.5) * (1 - fade(s, C.farm, C.farm + 0.4))} size={26} shadow />
     <Lab x={110} y={64} t="farmland: seasonal forecasts, months ahead" o={fade(s, C.months - 0.3, C.months + 0.3)} size={36} shadow />
-    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15-35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
+    {/* review_dataviz #101: a °C scale for the thermal raster (approximating NASA's PIA24987 colour bar, 15–35 °C) */}
+    <div style={{position: 'absolute', left: 1430, top: 762, width: 380, padding: '10px 14px', background: 'rgba(0,0,0,0.62)', borderRadius: 6, opacity: fade(s, at + 0.2, at + 0.7)}}>
+      <div style={{fontFamily: F_MACHINE, fontSize: 20, color: WHITE}}>ground temperature at night</div>
+      <div style={{height: 14, marginTop: 8, background: 'linear-gradient(90deg, #2B3A8F 0%, #3A86C4 22%, #9FD3C7 42%, #F2E28B 60%, #F08A3C 80%, #C8202A 100%)'}} />
+      <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: F_MACHINE, fontSize: 20, color: WHITE, marginTop: 4}}><span>15 °C</span><span>25 °C</span><span>35 °C</span></div>
+    </div>
+    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15–35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 

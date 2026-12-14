@@ -176,7 +176,7 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
         <div style={{position: 'absolute', left: 12, top: 284, ...mono(12, DIM)}}>♥ {(1200 + i * 731) % 9000} · ↗ {(300 + i * 211) % 2000}</div>
         <div style={{position: 'absolute', left: 12, top: 308, width: CW - 24, ...mono(16, EMB.hot)}}>for {who}</div>
       </div>; })}
-    <div style={{position: 'absolute', left: 520, top: 840, ...mono(22, MIST), opacity: toGrid * (1 - toWall) * u01(t, T_EACH, T_EACH + 0.3)}}>eight viewers · eight different videos · one goal: keep them home on Thursday</div>
+    <div style={{position: 'absolute', left: 520, top: 840, ...mono(22, MIST), opacity: toGrid * (1 - toWall) * u01(t, T_EACH, T_EACH + 0.3)}}>a different video for each of 8 viewers, all made to keep them home on Thursday</div>
     {/* the plan (machine work) */}
     <div style={{position: 'absolute', left: 110, top: 150, width: 380, height: 430, border: `1px solid ${DRIFT}`, background: 'rgba(0,20,28,0.6)', opacity: planOn, boxSizing: 'border-box', padding: 16}}>
       <div style={{...mono(16, DRIFT), marginBottom: 14}}>AI PLANNER · CAMPAIGN “THURSDAY”</div>
@@ -184,16 +184,16 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
         return <div key={i} style={{...mono(17, d > 0.99 ? WHITE : DIM, {whiteSpace: 'normal', lineHeight: 1.3}), marginBottom: 14, display: 'flex'}}>
           <span style={{color: d > 0.99 ? DRIFT : DIM, width: 30, flex: 'none'}}>{d > 0.99 ? (i === 4 ? '↻' : '✓') : '·'}</span><span>{p}</span></div>; })}
     </div>
-    <div style={{position: 'absolute', left: 520, top: 582, ...mono(20, DIM), opacity: toWall}}>18,000 versions · each one made for someone</div>
+    <div style={{position: 'absolute', left: 520, top: 582, ...mono(20, DIM), opacity: toWall}}>18,000 versions, one for each audience</div>
     {/* who runs it */}
     <canvas ref={fig} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <div style={{position: 'absolute', left: 110, top: 650, ...mono(24, EMB.hot), opacity: u01(t, T_SMALL - 0.1, T_SMALL + 0.3)}}>now: a small group</div>
     <div style={{position: 'absolute', left: 110, top: 682, ...mono(18, DIM), opacity: u01(t, T_SMALL + 0.2, T_SMALL + 0.5)}}>+ the planner</div>
     <div style={{position: 'absolute', left: 1010, top: 650, ...mono(24, EMB.hot), opacity: u01(t, T_STATES - 0.5, T_STATES - 0.1)}}>once: a state troll farm, hundreds of staff</div>
-    <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE), opacity: u01(t, at + 0.1, at + 0.4) * (1 - toWall)}}>one synthetic speaker, a video for each viewer</div>
-    <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE), opacity: toWall * (1 - u01(t, T_SMALL - 0.2, T_SMALL))}}>an AI plans the whole campaign</div>
-    <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE), opacity: u01(t, T_SMALL, T_SMALL + 0.2)}}>within reach of a small group</div>
-    <Caption tr top={64} maxW={930} t={toWall < 0.5 ? 'Illustration: every face and voice is synthetic (nobody real); viewers, accounts and posts are invented · tailored persuasion: Salvi et al., Nature Human Behaviour (2025)' : 'Illustrative numbers · troll farm: Internet Research Agency, hundreds of staff (US Senate Intelligence Committee, 2019)'} />
+    {/* "one synthetic speaker, a video for each viewer": cut (text audit: restates L45) */}
+    {/* "an AI plans the whole campaign": cut (text audit: restates L45) */}
+    {/* "within reach of a small group": cut (text audit: restates L45) */}
+    <Caption tr top={64} maxW={930} t={toWall < 0.5 ? 'Illustration: every face and voice is synthetic; viewers, accounts and posts are invented · tailored persuasion: Salvi et al., "On the conversational persuasiveness of GPT-4", Nature Human Behaviour, 2025' : 'Illustrative numbers · troll farm: Internet Research Agency, hundreds of staff (US Senate Intelligence Committee, 2019)'} />
     <div style={{display: 'none'}}>{T_DO}</div>
   </AbsoluteFill>;
 };

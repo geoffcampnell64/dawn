@@ -15,6 +15,7 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Caption, EMB, F_MACHINE, F_NARRATOR, FPS, H, MIST, STEEL, W, W7, WHITE, cue, fade, hash, smooth, u01} from './kit';
 import D from './wg5_pact_bad.json';
+import {SimTag} from '../lib/SimTag';
 import W7pts from '../../../vo/P7/warp.json';
 import {makeWarp} from '../lib/warp';
 
@@ -162,7 +163,7 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
             <line x1={xp(y)} x2={xp(y)} y1={BASE} y2={BASE + 9} stroke={MIST} />
             {[2027, 2030, 2035, 2040].includes(y) && mono(xp(y), BASE + 34, String(y), MIST, 1, 20, 'middle')}</g>)}
           <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT - 50} y2={BASE + 9} stroke={WHITE} strokeDasharray="3 5" opacity={0.45} />
-          {mono(xp(TODAY) - 4, PT - 60, 'today · Dec 2026', MIST, 1, 20)}
+          {mono(xp(TODAY) - 4, PT - 60, 'Dec 2026 · today', MIST, 1, 20)}
           {mono(PR, PT - 60, 'simulated →', MIST, 0.8, 20, 'end')}
         </g>
         <text x={xp(2030.2)} y={PT - 16} fill={STEEL} fontFamily={F_NARRATOR} fontWeight={300} fontSize={40} style={{fontStretch: '125%'}} textAnchor="middle"
@@ -183,6 +184,7 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 56, color: WHITE}}>The runs that went badly</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{`${n(N)} of 10,000 simulated futures · each thread ends where that run first went badly`}</div>
     </div>
-    <Caption top={146} o={fade(t, at + 0.3, at + 1.0)} t={`Simulation (wargame v5), Pact arm, judged to 2040: the ${n(N)} runs that went badly, each to its first failure (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's own superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
+    <Caption top={146} o={fade(t, at + 0.3, at + 1.0)} t={`Simulation, the Pact's policies, judged to 2040: ${n(N)} runs went badly (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
+    <SimTag at={1.0} />
   </AbsoluteFill>;
 };

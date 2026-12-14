@@ -5,13 +5,13 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
-import {EMBER, EMBER_D, SimTag, Source, clamp, fade, smooth, snap, u01, useS} from './kit';
+import {EMBER, EMBER_D, ForecastTag, SimTag, Source, clamp, fade, smooth, snap, u01, useS} from './kit';
 import {interpolate} from 'remotion';
 import q from './data/averted.json';
 import le from './data/lifeexp.json';
 
 const useT = (_at: number) => useS();               // Part-local time of this frame
-const Src: React.FC<{t: string}> = ({t}) => <Source t={t} />;                 // top-right, out of the subtitle band (G9)
+const Src: React.FC<{t: string; top?: number}> = ({t, top}) => <Source t={t} top={top} />;                 // top-right, out of the subtitle band (G9)
 const TODAY = 2026 + 11 / 12;                                            // Dec 2026
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 const EmberGrad: React.FC<{id: string; v?: boolean}> = ({id, v}) => <linearGradient id={id} x1="0" y1="0" x2={v ? '0' : '1'} y2={v ? '1' : '0'}>
@@ -59,7 +59,7 @@ export const Averted: React.FC<{at: number}> = ({at}) => {
   let cum = 0; for (const [yq, v] of q as [number, number][]) if (yq + 0.25 <= fill + 1e-6) cum += v * 0.25;
   const lab = fade(s, 196.4, 196.9), lab2 = fade(s, 202.5, 202.95);
   // the 2040 bar: everyone expected to die that year; the averted 5.5 M lift off the top on "who would otherwise have died"
-  const bar = fade(s, 196.9, 197.4), lift = smooth(u01(s, 198.2, 199.4)), BXl = 1360, BW = 120, bt = 170, bb = 830, by = (m: number) => bb - (m / DEATHS_2040) * (bb - bt);
+  const bar = fade(s, 196.9, 197.4), lift = smooth(u01(s, 198.2, 199.4)), BXl = 1360, BW = 120, bt = 230, bb = 830, by = (m: number) => bb - (m / DEATHS_2040) * (bb - bt);
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#de531e" stopOpacity={0.55} /><stop offset="1" stopColor="#6d241c" stopOpacity={0.25} /></linearGradient></defs>
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
@@ -76,8 +76,9 @@ export const Averted: React.FC<{at: number}> = ({at}) => {
       <Tag x={xp(2035.2)} y={yp(1.25)} t={`${Math.round(cum * 10) / 10 >= 36.75 ? '37' : cum.toFixed(1)} million`} size={56} anchor="middle" c={K.white} />
       <Tag x={xp(2035.2)} y={yp(1.25) + 40} t="deaths averted, 2027 to 2040" size={22} anchor="middle" c={lab2 > 0.5 ? K.white : K.mist} mono />
     </g>}
-    {/* the 2040 bar */}
+    {/* the 2040 bar, on its own scale: a label says so (review #63: no dual scale without saying it) */}
     <g opacity={bar}>
+      <Tag x={BXl + BW / 2} y={bt - 52} t="2040 · its own scale" size={22} c={K.white} anchor="middle" mono />
       <rect x={BXl} y={by(DEATHS_2040)} width={BW} height={bb - by(DEATHS_2040)} rx={4} fill="#3b4250" />
       <rect x={BXl + lift * 150} y={by(DEATHS_2040) - lift * 30} width={BW} height={by(DEATHS_2040 - 5.5) - by(DEATHS_2040)} rx={4} fill={EMBER} />
       <rect x={BXl} y={by(DEATHS_2040) + 2} width={BW} height={by(DEATHS_2040 - 5.5) - by(DEATHS_2040) - 2} rx={4} fill="#000" opacity={lift} />
@@ -87,11 +88,10 @@ export const Averted: React.FC<{at: number}> = ({at}) => {
       <Tag x={BXl - 18} y={by(40) + 58} t="in 2040 (UN)" size={18} c={K.mist} anchor="end" mono />
     </g>
     <g opacity={lift}>
-      <Tag x={BXl + 150 + BW + 16} y={by(DEATHS_2040) - 4} t="5.5 M alive" size={28} />
+      <Tag x={BXl + 150 + BW + 16} y={by(DEATHS_2040) - 4} t="5.5 million alive" size={28} />
       <Tag x={BXl + 150 + BW + 16} y={by(DEATHS_2040) + 24} t="about 1 in 15" size={20} c={K.mist} mono />
     </g>
-    <Src t="Simulation: typical good run (medoid), deaths averted a year by quarter, 2027–2040 · expected deaths 2040: UN WPP 2024 medium" />
-  </Svg><Title t="Deaths averted" sub="people alive each year who would otherwise have died" /><SimTag at={193.3} /></AbsoluteFill>;
+  </Svg><Src t="Simulation: typical good run (medoid), deaths averted a year by quarter, 2027–2040 · expected deaths 2040: UN WPP 2024 medium" /><Title t="Deaths averted" sub="people alive each year who would otherwise have died" /><SimTag at={193.3} /></AbsoluteFill>;
 };
 
 // ---------------- L85 life expectancy (viz audit §4 row 1): measured to 2023 (UN WPP 2024 via OWID) solid; on course (WPP 2024
@@ -102,7 +102,7 @@ const wpp = (y: number) => y <= 2024 ? 73.17 + (y - 2023) * (73.3 - 73.17) : 73.
 void WPP;
 export const LifeExp: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), P = {l: 230, r: W - 560, t: 250, b: 830}, z = snap((s - 206.7) / 1.1);
-  const X0 = lerp(1950, 2000, z), X1 = 2041, Y0 = lerp(45, 62, z), Y1 = 80;                 // linear zoom onto the recent years
+  const X0 = lerp(1950, 2000, z), X1 = 2041, Y0 = lerp(45, 60, z), Y1 = 80;                 // linear zoom onto the recent years
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
   const meas = (le as [number, number][]).filter(([y]) => y >= 1950);
   const mEnd = interpolate(s, [205.4, 206.7], [1950, 2023], clamp);
@@ -116,7 +116,7 @@ export const LifeExp: React.FC<{at: number}> = ({at}) => {
   const upper = xs.map((x) => `${xp(x).toFixed(1)},${yp(band(x, 4)).toFixed(1)}`), lower = xs.slice().reverse().map((x) => `${xp(x).toFixed(1)},${yp(band(x, 3)).toFixed(1)}`);
   const mid = xs.map((x, i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(band(x, 3.5)).toFixed(1)}`).join('');
   const gap = fade(s, 211.0, 211.5), xe = xp(2041);
-  const ticksY = z < 0.5 ? [50, 60, 70, 80] : [65, 70, 75, 80], ticksX = z < 0.5 ? [1950, 1970, 1990, 2010, 2030] : [2000, 2010, 2020, 2030, 2040];
+  const ticksY = z < 0.5 ? [50, 60, 70, 80] : [60, 65, 70, 75, 80], ticksX = z < 0.5 ? [1950, 1970, 1990, 2010, 2030] : [2000, 2010, 2020, 2030, 2040];
   return <AbsoluteFill style={{background: '#000'}}><Svg>
     <defs><clipPath id="lec"><rect x={P.l} y={0} width={W} height={P.b} /></clipPath></defs>
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
@@ -128,14 +128,13 @@ export const LifeExp: React.FC<{at: number}> = ({at}) => {
     {mEnd > 2022 && <Tag x={xp(2023) - 14} y={yp(73.17) - 26} t="73.2 · 2023, measured" size={24} anchor="end" />}
     {/* on course: from the measured knot */}
     {c > 0 && <path d={`M${xp(2023)},${yp(73.17)} L${xp(Math.min(cx, 2024))},${yp(wpp(Math.min(cx, 2024)))} L${xp(cx)},${yp(wpp(cx))}`} fill="none" stroke="#AFB7C2" strokeWidth={2.5} strokeDasharray="2 7" strokeLinecap="round" />}
-    {c > 0.9 && <Tag x={xe + 30} y={yp(wpp(2041)) + 8} t={`on course · ${wpp(2040).toFixed(1)} (UN)`} size={22} c="#AFB7C2" mono />}
+    {c > 0.9 && <Tag x={xe + 30} y={yp(wpp(2041)) + 30} t={`UN on course · ${wpp(2040).toFixed(1)}`} size={22} c="#AFB7C2" mono />}
     {/* the film's forecast: a range band from today, dashed centre */}
     {f > 0 && <><polygon points={[...upper, ...lower].join(' ')} fill="rgba(228,108,38,0.22)" /><path d={mid} fill="none" stroke={EMBER} strokeWidth={3.5} strokeDasharray="14 9" /></>}
-    {f > 0.9 && <><Tag x={xe + 30} y={yp(now + 3.5) - 6} t="3 to 4 years more" size={36} /><Tag x={xe + 30} y={yp(now + 3.5) + 24} t="than today, by 2040 · simulation" size={20} c={K.mist} mono /></>}
+    {f > 0.9 && <><Tag x={xe + 30} y={yp(now + 3.5) - 6} t="3 to 4 years more" size={36} /><Tag x={xe + 30} y={yp(now + 3.5) + 24} t="than today, by 2040 · forecast" size={20} c={K.mist} mono /></>}
     <g opacity={gap}><path d={`M${xe + 10},${yp(wpp(2041))} h10 V${yp(now + 3.5)} h-10`} fill="none" stroke={K.white} strokeWidth={1.5} />
-      <Tag x={xe + 30} y={yp(wpp(2041)) + 40} t="about 1 year more than on course" size={22} mono /></g>
-    <Src t="Measured: UN World Population Prospects 2024 via Our World in Data (to 2023) · on course: WPP 2024 medium variant · forecast: simulation" />
-  </Svg><Title t="Life expectancy at birth, world" sub="years · measured solid · forecast dashed from today" /><SimTag at={207.9} /></AbsoluteFill>;
+      <Tag x={xe + 30} y={yp(wpp(2041)) + 62} t="about 1 year more than on course" size={22} mono /></g>
+  </Svg><Src t="Measured: UN World Population Prospects 2024 via Our World in Data (to 2023) · on course: WPP 2024 medium variant · forecast: this film's scenario" /><Title t="Life expectancy at birth, world" sub="years (axis from 60) · measured solid · forecast dashed from today" /><ForecastTag at={207.9} /></AbsoluteFill>;
 };
 
 // ---------------- L87 very old mice (viz audit §2.3 D2): a mouse's whole life as a ruler, 0-150 weeks. Treated at 124 weeks;
@@ -159,8 +158,7 @@ export const Mice: React.FC<{at: number}> = ({at}) => {
     <Line y={y2} rem={18.5} c="#9FE8FF" g={t2} lab="18.5 weeks more" sub="median · about double" />
     <g opacity={tr}><line x1={xp(124)} x2={xp(124)} y1={y1 - 70} y2={y2 + 40} stroke={K.white} strokeWidth={1.5} />
       <Tag x={xp(124) - 12} y={y1 - 80} t="treated at 124 weeks: very old for a mouse" size={22} anchor="end" mono /></g>
-    <Src t="Macip et al. 2024, Cellular Reprogramming · mice treated at 124 weeks · median remaining lifespan · one small study" />
-  </Svg><Title t="Very old mice: the rest of their lives" sub="a mouse's whole life, birth to 150 weeks" /></AbsoluteFill>;
+  </Svg><Src t={'Macip et al., "Gene therapy-mediated partial reprogramming extends lifespan and reverses age-related changes in aged mice", Cellular Reprogramming, 2024 · mice treated at 124 weeks · median remaining lifespan · one small study'} top={150} /><Title t="Remaining lifespan of very old mice" sub="weeks 100 to 150 of a mouse's life" /></AbsoluteFill>;
 };
 
 // ---------------- L87 close (viz audit §2.3 G1): a human life as a timeline, birth to 100. Today's average ~73 (world, 2023).
@@ -197,7 +195,7 @@ export const Ageing: React.FC<{at: number; end?: number}> = ({at, end = 1e9}) =>
     <line x1={xp(0)} x2={xp(Math.max(0.01, base))} y1={y1} y2={y1} stroke={EMBER} strokeWidth={14} strokeLinecap="round" />
     <rect x={xp(73.2)} y={y1 - 7} width={xp(75.7) - xp(73.2)} height={14} fill="#AE2E1F" opacity={fade(s, 249.6, 250.0)} />
     <Tag x={xp(0)} y={y1 - 34} t="average life today · 73 years (world, 2023)" size={22} c={K.mist} mono />
-    <Tag x={xp(75.9) + 14} y={y1 + 8} t="+2 to 3: curing cancer" size={22} c={K.mist} mono />
+    <Tag x={xp(75.9) + 14} y={y1 + 10} t="+2 to 3: curing cancer" size={28} c={K.mist} mono />
     {MS.map(([a, t]) => <g key={t} opacity={fade(s, 249.4, 249.8)}><line x1={xp(a)} x2={xp(a)} y1={y1 - 14} y2={y1 + 14} stroke={K.white} strokeWidth={1.5} /><Tag x={xp(a)} y={y1 + 40} t={t} size={18} anchor="middle" c={K.white} mono /></g>)}
     {/* slowing ageing by a quarter: the same milestones arrive later */}
     <g opacity={fade(s, 249.9, 250.3)}>

@@ -153,8 +153,8 @@ const itemT = (k: number) => U.country + (3 / FPS) * (k < 10 ? k : 10 + Math.flo
 // 1 mark = 25,000 engineer-equivalents. Rolls quarter by quarter during "For the first year or two".
 const PER = 25000;
 const STEPS: [number, number, string, string][] = [            // [time, millions, readout, date]
-  [0, 322, '≈ 320 million', 'end of March 2027'], [U.first + 0.2, 495, '≈ 500 million', 'end of June 2027'],
-  [U.first + 0.85, 762, '≈ 760 million', 'end of September 2027'], [U.first + 1.5, 1161, '≈ 1.2 billion', 'end of 2027']];
+  [0, 322, 'about 320 million', 'end of March 2027'], [U.first + 0.2, 495, 'about 500 million', 'end of June 2027'],
+  [U.first + 0.85, 762, 'about 760 million', 'end of September 2027'], [U.first + 1.5, 1161, 'about 1.2 billion', 'end of 2027']];
 const MK = STEPS.map((s) => Math.round((s[1] * 1e6) / PER));   // 12,880 ... 46,440 marks
 
 // ---- the minds: a jittered 6 x 6 x 2 lattice inside every pod; each pod fills evenly as the count grows ----

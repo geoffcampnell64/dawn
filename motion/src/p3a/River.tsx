@@ -253,9 +253,11 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     ctx.fillStyle = rgba(EMBER, 0.09 * spanO); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.fillStyle = rgba(EMBER, 0.6 * spanO); ctx.fillRect(x0, y0, 1, y1 - y0); ctx.fillRect(x1 - 1, y0, 1, y1 - y0);
     ctx.fillStyle = rgba(MINT, 0.5 * spanO); ctx.fillRect(SX(XF), y0, Math.max(2, SX(XR) - SX(XF)), y1 - y0);
-    text(ctx, 'previous three decades:', x1 - 10, y0 - 54, TY.body, EMBER, spanO, {align: 'right'});
-    text(ctx, 'fewer than 32', x1 - 10, y0 - 14, TY.body, EMBER, spanO, {align: 'right', w: 600});
-    text(ctx, 'since May: 32', SX(XR) + 12, y0 - 14, TY.body, MINT, spanO, {w: 600});
+    // review_dataviz #40: the two counts alone read as a tie; each now carries its time span (Binder publishes no exact earlier count)
+    text(ctx, '1992 to 2025, 34 years:', x1 - 10, y0 - 54, TY.body, EMBER, spanO, {align: 'right'});
+    text(ctx, 'fewer than 32 solved', x1 - 10, y0 - 14, TY.body, EMBER, spanO, {align: 'right', w: 600});
+    text(ctx, 'May to Nov 2026:', SX(XR) + 12, y0 - 54, TY.body, MINT, spanO, {w: 600});
+    text(ctx, '32 in 7 months', SX(XR) + 12, y0 - 14, TY.body, MINT, spanO, {w: 600});
   }
 
   // ---- the river: all 300 threads, each drawn over its own span; the 264 with no published year fade in out of a haze
@@ -534,7 +536,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     text(ctx, 'Riemann hypothesis · proof released Nov 2026', 80, 128, TY.label, STEEL_L, o * rp(t, w('Riemann'), w('Riemann') + 0.5));
   }
   const binder = rp(t, b67(1.2), b67(1.8)) * (1 - rp(t, b67(19.6), b67(20.2)));
-  title('Damon Binder: the 300 most-studied open problems', binder);
+  title('The 300 most-studied open problems (Damon Binder)', binder);
   if (binder > 0) {
     const counting = rp(t, T_FALL0 - 0.3, T_FALL0);
     const n = ORDER.filter((_, k) => t >= fallTime[k]).length;
@@ -580,7 +582,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   sl('Proof: L. Alpöge, Nov 2026 · Lean archive audit: arXiv 2611.37492', srcB(w('Levent'), T_OUT - 0.2));
   sl('Figures: progress on Goldbach by Hardy & Littlewood 1923 · Schnirelmann 1930 · Vinogradov 1937 · Chen 1973 · Helfgott 2013', srcB(T_OUT, T_ALL - 0.4));
   sl('Source: Damon Binder, "Quantifying the mathocalypse", LessWrong, 2 Dec 2026 · all 300 shown · year posed where published, else faded in', srcB(T_ALL, T_FALL0 - 0.4));
-  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · mint: solved since May 2026 · 95 of 300 = almost a third', srcB(T_FALL0 - 0.4, b67(14.0)));
+  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · green: solved since May 2026 · 95 of 300 = almost a third', srcB(T_FALL0 - 0.4, b67(14.0)));
   sl('Binder, 2 Dec 2026 · 32 = 31 named + 1 top-ten solve Binder does not name · ranks over 100 dimmed', srcB(b67(14.0), b67(19.6)));
   sl('Binder\'s straight-line and logarithmic fits, for the 88 problems solved by AI or with it · 1 figure = 40 researcher-years (one career; our unit)', rp(t, b67(20.0), b67(20.6)));
 

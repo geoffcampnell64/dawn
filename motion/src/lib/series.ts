@@ -49,3 +49,8 @@ export const niceStep = (max: number, n = 5) => {
   const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
   return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
 };
+
+// One set of simulation dates for the whole film (review_dataviz_20261212 §3.1): the v5 typical good run crosses people in
+// thinking work at 2028.2 (sectionC/Fleet computes it) and the narration says "in 2028". Every ruler and label reads these.
+export const THINK_X = 2028.2;
+export const THINK_LABEL = '2028';

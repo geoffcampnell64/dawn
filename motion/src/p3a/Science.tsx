@@ -8,6 +8,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {FPS, L, wo} from './timing';
 import brainSecs from './brain_sections.json';
 import {onScreen} from '../credits';
+import {ForecastTag} from '../lib/ForecastTag';
 import {LABEL_INK, NZ, drawCell, proj} from './vcell';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -298,7 +299,7 @@ export const Cell: React.FC = () => {
 // remaining failures; "Fewer failed trials" 42.6 s; "because every approved drug" 45.3 s (the cost line replaces the title, out of the subtitle band).
 const NV = 24, VW = 30, VH = 78;
 const SLOT = (j: number) => 650 + (j % 12) * 62;
-const LANES = [{r0: 352, r1: 470, top: 238}, {r0: 722, r1: 840, top: 608}];
+const LANES = [{r0: 352, r1: 470, top: 238}, {r0: 642, r1: 760, top: 528}];   // review_dataviz #43: the lower lane lifted 80 px, out of the subtitle band
 const PASS_A = new Set([1, 4, 8, 11, 14, 18, 21]), PASS_B = new Set([0, 2, 5, 7, 9, 12, 15, 16, 19, 20, 23]);
 const CAUGHT = 10, SCREEN0 = 22.8, SCREEN_DT = 0.11;                         // lane B: 34 candidates screened, 10 caught
 const isCaught = (k: number) => [2, 5, 9, 12, 15, 19, 22, 25, 28, 31].includes(k);
@@ -352,7 +353,7 @@ export const Trials: React.FC = () => {
         const k = j + Array.from({length: 34}, (_, q) => q).filter((q) => isCaught(q)).filter((q) => q - 0 <= j + 10).length; // approx stream order
         const order = (() => { let c = -1; for (let q = 0; q < 34; q++) { if (!isCaught(q)) c++; if (c === j) return q; } return 33; })();
         const tb = w71(SCREEN0) + order * SCREEN_DT + 0.06, a = snap((t - tb) / 0.4); void k; if (a <= 0) continue;
-        x = 572 + (sx - 572) * a; y = 740 + (sy - 740) * a; o = Math.min(1, a * 2);
+        x = 572 + (sx - 572) * a; y = 660 + (sy - 660) * a; o = Math.min(1, a * 2);
       }
       // trial progress: fills over the run; failures stop at their own point
       const ord = lane === 0 ? FAIL_A.indexOf(j) : -1;
@@ -396,7 +397,7 @@ export const Trials: React.FC = () => {
     });
   }
   // lane B: the candidate on the bench, a pink flash and a "caught" flag when the virtual cell predicts a failure
-  const benchVial = onBench && laneB > 0 ? <Vial x={572} y={740} cap={CAPS[kNow % CAPS.length]} liquid="rgba(120,200,215,0.85)" o={Math.min(1, uBench * 4) * (isCaught(kNow) ? 1 - snap((uBench - 0.55) / 0.4) : 1)} glow={isCaught(kNow) ? INKS[2] : undefined} /> : null;
+  const benchVial = onBench && laneB > 0 ? <Vial x={572} y={660} cap={CAPS[kNow % CAPS.length]} liquid="rgba(120,200,215,0.85)" o={Math.min(1, uBench * 4) * (isCaught(kNow) ? 1 - snap((uBench - 0.55) / 0.4) : 1)} glow={isCaught(kNow) ? INKS[2] : undefined} /> : null;
   const lineO = Math.max(ramp(t, w71(12.6), w71(13.2)), 0);
   const shelfO = ramp(t, w71(13.2), w71(13.7)) * (1 - ramp(t, w71(21.7), w71(22.3)));
   const dosed = ramp(t, w71(25.4), w71(26.0));
@@ -412,9 +413,9 @@ export const Trials: React.FC = () => {
       {[0, 1, 2].map((r) => <line key={r} x1={640} x2={1500} y1={672 + r * 92} y2={672 + r * 92} stroke="#5a4a40" strokeWidth={2} opacity={shelfO} />)}
       {els}{chips}{benchVial}
     </svg>
-    <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 640, width: 440, height: 260}} />
-    <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8)) * (1 - cost)} w={1700}>Drug candidates in the middle stage of trials (phase II)</Txt>
-    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2)) * (1 - cost)} mono c={MIST} w={1700}>each vial: one drug candidate · tested in a few hundred patients for months to two years</Txt>
+    <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 560, width: 440, height: 260}} />
+    <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8))} w={1700}>Drug candidates in the middle stage of trials (phase II)</Txt>
+    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2))} mono c={MIST} w={1700}>each vial: one drug candidate · tested in a few hundred patients for months to two years</Txt>
     <Txt x={606} y={176} size={20} o={lineO} mono c={WHITE} w={400}>first patient dosed</Txt>
     <Txt x={1420} y={176} size={20} o={lineO} mono c={WHITE} w={400}>passes on to phase III</Txt>
     <Txt x={130} y={250} size={34} o={ramp(t, w71(11.8), w71(12.4))} c={EMBER} w={440}>Today</Txt>
@@ -424,22 +425,23 @@ export const Trials: React.FC = () => {
     <Txt x={132} y={690} size={20} o={shelfO} mono c={MIST} w={440}>17 compounds, years of work each</Txt>
     <Txt x={1420} y={LANES[0].r1 + 30} size={40} o={A} c={WHITE} w={480}>7 of 24 pass</Txt>
     <Txt x={1422} y={LANES[0].r1 + 82} size={20} o={A} mono c={MIST} w={480}>fewer than 3 in 10 · measured</Txt>
-    <Txt x={130} y={560} size={34} o={laneB} c="#9FE8FF" w={460}>With a virtual cell</Txt>
-    <Txt x={132} y={610} size={20} o={laneB} mono c={MIST} w={460}>every candidate runs on the simulated cell first</Txt>
-    <Txt x={132} y={860} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
+    <Txt x={130} y={480} size={34} o={laneB} c="#9FE8FF" w={460}>With a virtual cell</Txt>
+    <Txt x={132} y={530} size={20} o={laneB} mono c={MIST} w={460}>every candidate runs on the simulated cell first</Txt>
+    <Txt x={132} y={780} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
     <Txt x={1420} y={LANES[1].r1 + 22} size={40} o={B} c={INKS[5]} w={480}>11 of 24 pass</Txt>
     <Txt x={1422} y={LANES[1].r1 + 72} size={20} o={B} mono c={MIST} w={480}>about 45% · forecast</Txt>
     <Txt x={1422} y={LANES[1].r1 + 100} size={20} o={ramp(t, w71(31.5), w71(32.2))} mono c={WHITE} w={480}>1.5× as many new medicines, same trials</Txt>
     <Txt x={640} y={LANES[0].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>17 failed trials</Txt>
     <Txt x={640} y={LANES[1].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>13 failed trials</Txt>
-    <Txt x={110} y={64} size={44} o={cost} w={1700}>Every approved drug carries the cost of the ones that failed</Txt>
+    {/* review #43: one title for the whole chart (the cost line is cut: L71 says it) */}
     {/* "It rises no further because ...": lane B's remaining failures are the ones a single cell cannot show */}
-    <Txt x={640} y={526} size={26} o={whole} c="#E08A6E" w={1260}>13 still fail: effects that only show up across a whole body</Txt>
-    <Txt x={642} y={566} size={20} o={immune} mono c={MIST} w={1260}>such as an immune reaction · a virtual cell cannot see them</Txt>
-    <Source top={22} w={380}>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS 2021) · trial size: US FDA · forecast: the film's scenario</Source>
+    <Txt x={640} y={494} size={26} o={whole} c="#E08A6E" w={1260}>13 still fail: effects that only show up across a whole body</Txt>
+    <Txt x={642} y={530} size={20} o={immune} mono c={MIST} w={1260}>such as an immune reaction · a virtual cell cannot see them</Txt>
+    <Source top={22} w={380}>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS, "Clinical Development Success Rates 2011–2020", 2021) · trial size: US FDA · forecast: the film's scenario</Source>
+    <ForecastTag at={Math.max(0, w71(29.0) - SHOTS.trials[0])} top={206} />   {/* review #43: '11 of 24' is a forecast: the expert-forecast mark */}
   </AbsoluteFill>;
 };
-const lane2Bottom = (b: number) => 238 + 258 + (608 + 258 - 238 - 258) * b;
+const lane2Bottom = (b: number) => 238 + 258 + (528 + 258 - 238 - 258) * b;
 
 // ---- P3-018 + P3-019 the brain gets a map (Review 5, N38: no dots, no network): a brain volume cut into 14 coronal sections
 // (MNI152 template, from tools/p3/brain_sections.py), laid out as serial atlas plates. A scan plane sweeps front to back; each

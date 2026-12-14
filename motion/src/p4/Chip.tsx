@@ -47,14 +47,14 @@ export const Times: React.FC = () => {
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 72%)'}} />
     <div style={{position: 'absolute', left: 110, top: 300, opacity: fade(s, CUE.by0 + 0.22, CUE.by0 + 0.82)}}>
-      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST}}>computing power in the world, end of 2040</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST}}>computing power in the world</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 300, lineHeight: 1.05, color: COOL_G, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em'}}>
         {v >= 4500 ? '4,500' : v.toLocaleString('en-US')}×</div>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, opacity: fade(s, CUE.times - 0.2, CUE.times + 0.3)}}>as much as today</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(s, CUE.today, CUE.today + 0.6)}}>simulation · typical run that went well: ×4,556 (start of 2027 to end of 2040)</div>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, opacity: fade(s, CUE.times - 0.2, CUE.times + 0.3)}}>about as much as today, end of 2040</div>
+      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(s, CUE.today, CUE.today + 0.6)}}>simulation · typical run that goes well: ×4,556, start of 2027 to end of 2040</div>
     </div>
     <SimTag at={CUE.four} busy />
-    <Svg><Tag x={110} y={SRC_Y} t="Simulation (wargame v5, Pact), run 4316, computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
+    <Svg><Tag x={110} y={SRC_Y} t="Simulation, typical run that goes well · computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
   </AbsoluteFill>;
 };
 

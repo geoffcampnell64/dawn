@@ -98,6 +98,7 @@ export const Clusters: React.FC = () => {
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const cn = groups.find((g) => g.k === 'China')!;
   const [usx, usy] = proj([-112, 17])!, [cnx, cny] = proj([114, 16])!;    // QA 12 Dec: China's anchor off the Indochina coast, into the South China Sea    // label anchors: clear sea below each country
+  const [secX, secY] = proj([150, 22])!, [hidX, hidY] = proj([-172, 14])!;   // label anchors on the sea: the western Pacific, the eastern Pacific
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01) * (1 - net)} />
@@ -109,12 +110,17 @@ export const Clusters: React.FC = () => {
     {/* QA 12 Dec: above the hidden run, over the Arctic (was over the Great Lakes clusters and half on the Atlantic, dark on dark);
         white with the black halo the Pact map's labels use, so it reads on land and sea alike */}
     <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 2px #000'}}>
-      <Lab x={cn.x - 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={WHITE} o={a(AT + 1.2) * (1 - net)} right />
-      <Lab x={hx - 30} y={hy - 116} t="a secret training run" size={30} c={WHITE} o={a(cSecret + 1.0) * (1 - net)} />
-      <Lab x={hx - 30} y={hy - 78} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={WHITE} o={a(cCompany) * (1 - net)} />
+      {/* review_dataviz #28: both labels off the land, on the sea, with leader lines; 24 px and up. The spoken
+          "inside a company … or inside a country" lines are cut (text audit: word for word with L51). */}
+      <Lab x={secX} y={secY - 8} t={`${cn.count} sites not published`} size={24} mono c={WHITE} o={a(AT + 1.2) * (1 - net)} />
+      <Lab x={hidX} y={hidY - 8} t="a secret training run" size={30} c={WHITE} o={a(cSecret + 1.0) * (1 - net)} />
     </div>
+    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      <line x1={secX - 8} y1={secY - 16} x2={cn.x + 18} y2={cn.y - 6} stroke={WHITE} strokeWidth={1.5} opacity={0.8 * a(AT + 1.2) * (1 - net)} />
+      <line x1={hidX + 170} y1={hidY - 14} x2={hx - 34} y2={hy + 20} stroke={WHITE} strokeWidth={1.5} opacity={0.8 * a(cSecret + 1.0) * (1 - net)} />
+    </svg>
     <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: ims ? 0 : tally}}>
-      {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting<br /><span style={{color: MIST, fontSize: 20}}>a treaty can rest on evidence</span></div>
+      {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting</div>
     <Caption t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'
       : 'Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; rings = sites not in the data, counted per country. Hidden run: illustrative.'} o={a(AT, 0.3)} />
   </AbsoluteFill>;

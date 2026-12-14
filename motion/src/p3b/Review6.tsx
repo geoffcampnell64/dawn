@@ -142,11 +142,11 @@ export const HeartStroke: React.FC = () => {
     {/* QA 12 Dec: on the same dark chip as the heart label (it ran across the skull rim) */}
     <div style={{position: 'absolute', left: 1500, top: 256, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 22, color: EMBER, whiteSpace: 'nowrap',
       opacity: cO * fade(s, w('L81', 'stroke') + 0.3, w('L81', 'stroke') + 0.6)}}>brain starved of blood</div>
-    <Lab x={110} y={792} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
-    <Lab x={1010} y={792} t="7.0 million deaths a year" size={30} c={PAPER} o={n} />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 838, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
+    <Lab x={110} y={782} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
+    <Lab x={1010} y={782} t="7.0 million deaths a year" size={30} c={PAPER} o={n} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 818, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
       16 million a year together: the biggest killers<span style={{fontFamily: F_MACHINE, fontSize: 22, color: EMBER, opacity: bp}}>{'   ·   much of it from high blood pressure'}</span></div>
-    <Source t="Coronary angiogram and head CT drawn in code from typical findings · deaths: WHO Global Health Estimates 2021" />
+    <Source t="Coronary angiogram and head CT: illustrations based on typical findings · deaths: WHO Global Health Estimates 2021" />
   </AbsoluteFill>;
 };
 
@@ -198,10 +198,10 @@ export const Meds: React.FC<{at: number}> = () => {
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 50, color: PAPER}}>High blood pressure, under control</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST, marginTop: 8}}>100 people who have it · a reading under 140/90 = controlled</div>
       <div style={{marginTop: 60, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: base * (1 - up), transform: `translateY(${(1 - snap((t - one + 0.1) / 0.5)) * 14}px)`}}>about 1 in 5<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>today · WHO 2025</div></div>
-      <div style={{marginTop: -84, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: up}}>1 in 2<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>by the mid-2030s · simulation</div></div>
+      <div style={{marginTop: -84, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: up}}>1 in 2<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>by the mid-2030s · this film's scenario</div></div>
     </div>
     <SimTag at={w('L81', 'half') - 0.1} />
-    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: simulation' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
+    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: this film\'s scenario' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
   </AbsoluteFill>;
 };
 

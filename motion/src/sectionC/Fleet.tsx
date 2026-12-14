@@ -75,7 +75,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
   const X0 = 2024.4, X1c = 2040.6;
   const X1 = X1c;                                                   // v5: the physical crossover (2039.8) is inside the horizon
   const xp = (x: number) => PL + ((x - X0) / (X1 - X0)) * (PR - PL);
-  const PB = 880, PT = 250;
+  const PB = 840, PT = 250;   // review #16: x labels out of the subtitle band
   // 2036-2040 grow one after another from "2035" to "one and a half billion"; the axis zooms out with the tallest bar, so no bar ever leaves
   // the frame (v07, N8: no arrow hats). The ruler re-labels as it goes and the previous view (0-40 million) shrinks to a box.
   const zA = c2035 + 0.15, zDt = (c750 + 0.3 - zA) / 5, zEnd = zA + 5 * zDt;   // 2040 lands on "one and a half"
@@ -98,15 +98,15 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
   // "crossovers" and draws its lines on the same years.
   const rise = smooth(lin(T, cCross - 0.2, cCross + 0.25));
   const headT = interpolate(T, [cCross, cAbout + 0.3], [2027, 2040], clamp);
-  const phys = {t: 640, b: 930}, YP = 10;
+  const phys = {t: 580, b: 840}, YP = 10;   // review #17: both panels moved up, lower axis labels at y 876
   const ypP = (v: number) => phys.b - (v / YP) * (phys.b - phys.t);
-  const thk = {t: 210, b: 520}, ypT = (v: number) => thk.b - (Math.min(v, 10.6) / 10) * (thk.b - thk.t);
+  const thk = {t: 200, b: 460}, ypT = (v: number) => thk.b - (Math.min(v, 10.6) / 10) * (thk.b - thk.t);
   const brk = smooth(lin(T, cAbout, cApart));
   const pulse = (t: number) => { const d = T - t; return d < 0 ? 0 : d < 0.25 ? d / 0.25 : Math.max(0, 1 - (d - 0.25) / 0.9); };
   // ---------- (f) the gap: one year ----------
   const fA = smooth(lin(T, cThis, cThis + 0.6)), panelsA = 1 - fA;          // the crossover panels give way fully (no ghost text behind the gap)
   const grow = smooth(lin(T, cThis + 0.3, cThis + 1.6));
-  const GB = {x: 640, w: 240, b: 900, top: 250}, GS = {x: 1080, w: 240};
+  const GB = {x: 640, w: 240, b: 800, top: 290}, GS = {x: 1080, w: 240};   // review #18: baseline out of the band
   const y35T = R(2035).machine_thinking_Thr, y35P = R(2035).robot_physical_Thr;
   const webBar = useMemo(() => makeLive([{x: GB.x, y: GB.top, w: GB.w, h: GB.b - GB.top}], 3, 61), []); // eslint-disable-line
   const years = [2025, ...Array.from({length: 14}, (_, i) => 2027 + i)];
@@ -179,14 +179,14 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
   const mExit = (() => { for (let x = 2027; x < 2031; x += 0.002) if (machT(x) >= 10.6) return x; return 2029; })();   // leaves the 0-10 axis
   const titles: Record<string, [string, string]> = {
     b: ['Robots building robots', 'the fleet grows with itself · illustrative'],
-    c: ['Robots at work', 'millions · linear axis · simulation from today'], e: rise > 0.5 ? ['Two crossovers', 'trillion hours of work a year · simulation'] : ['Physical work', 'trillion hours a year · simulation'],
-    f: ['In the gap: one year, 2035', 'trillion hours a year · one linear axis · simulation'],
+    c: ['The robot fleet', 'millions of robots · simulation from today'], e: rise > 0.5 ? ['Two crossovers', 'trillion hours of work a year · simulation'] : ['Physical work', 'trillion hours a year · simulation'],
+    f: ['2035, a year in the gap', 'trillion hours a year · one linear axis · simulation'],
   };
   const caps: Record<string, string> = {
     b: 'illustrative',
-    c: 'solid: IFR World Robotics 2026, industrial robots in operation, end 2025 · dashed: simulation (v5, typical good run), all robots, 1 Jan: 28.6 million in 2035, 1,482 million in 2040 · counted differently',
-    e: 'simulation (v5), typical good run · both lines simulated (dashed) · crossings: thinking work 2028.2, physical work 2039.8 (11.6 years apart)',
-    f: 'simulation, typical good run · 2035 · both bars on the same linear axis',
+    c: 'solid: IFR, World Robotics 2026, industrial robots in operation, end 2025 · dashed: simulation, typical run that goes well, all robot types, 1 Jan: 28.6 million in 2035, 1,482 million in 2040 · IFR counts industrial robots only',
+    e: 'simulation, typical run that goes well · both lines simulated (dashed) · crossings: thinking work 2028.2, physical work 2039.8 (11.6 years apart)',
+    f: 'simulation, typical run that goes well · 2035 · both bars on the same linear axis',
   };
   const [ti, sub] = titles[ph];
   return <AbsoluteFill style={{background: '#000'}}>
@@ -195,14 +195,14 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
       {/* (c) bars: axis, ticks, labels */}
       {ph === 'c' || (ph === 'e' && barsA > 0) ? <g opacity={barsA}>
         <line x1={PL} x2={PR} y1={PB} y2={PB} stroke={K.line} strokeWidth={1.5} />
-        {ticks.map(([v, a]) => <g key={v} opacity={a}><line x1={PL - 10} x2={PL} y1={ypF(v)} y2={ypF(v)} stroke={K.mist} /><Tag x={PL - 16} y={ypF(v) + 7} t={`${v.toLocaleString('en-US')} m`} size={20} c={K.mist} mono anchor="end" /></g>)}
+        {ticks.map(([v, a]) => <g key={v} opacity={a}><line x1={PL - 10} x2={PL} y1={ypF(v)} y2={ypF(v)} stroke={K.mist} /><Tag x={PL - 16} y={ypF(v) + 7} t={`${v.toLocaleString('en-US')} M`} size={20} c={K.mist} mono anchor="end" /></g>)}
         {prevA > 0 && <g opacity={prevA}>
           <rect x={PL} y={ypF(40)} width={PR - PL} height={PB - ypF(40)} fill="none" stroke={K.white} strokeWidth={1.2} strokeDasharray="2 4" />
-          <Tag x={PL + 12} y={ypF(40) - 10} t="0–40 million: the view a moment ago" size={20} c={K.white} mono />
+          <Tag x={PL + 12} y={ypF(40) - 10} t="previous scale: 0–40 million" size={20} c={K.white} mono />
         </g>}
         {[2025, 2027, 2030, 2035, 2040].map((y) => <Tag key={y} x={xp(y)} y={PB + 38} t={String(y)} size={20} c={K.mist} mono anchor="middle" />)}
         <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT + 120} y2={PB} stroke={K.white} strokeWidth={1} opacity={0.5} /><Tag x={xp(TODAY) + 6} y={PT + 140} t="today" size={20} c={K.mist} mono />
-        {barGrow(2025) > 0.9 && early > 0 && <g opacity={early}><Tag x={xp(2025)} y={ypF(IFR2025) - 14} t="IFR · 5.1" size={20} anchor="middle" mono /></g>}
+        {barGrow(2025) > 0.9 && early > 0 && <g opacity={early}><Tag x={xp(2025) - 20} y={ypF(IFR2025) - 14} t="5.1 million · end 2025 (IFR)" size={20} anchor="start" mono /></g>}
         {T > c18 && early > 0 && <g opacity={snap((T - c18) / 0.3) * early}><Tag x={xp(2035)} y={ypF(R(2035).robot_fleet_millions) - 16} t="about 30 million · 2035" size={26} anchor="middle" /></g>}
         {T > zEnd - 0.05 && <g opacity={snap((T - zEnd + 0.05) / 0.3)}><Tag x={xp(2040) - 50} y={ypF(R(2040).robot_fleet_millions) + 8} t="nearly 1.5 billion · 2040" size={28} anchor="end" /></g>}
       </g> : null}
@@ -212,7 +212,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
         {[0, 5, 10].map((v) => <g key={v}><line x1={PL - 10} x2={PL} y1={ypP(v)} y2={ypP(v)} stroke={K.mist} /><Tag x={PL - 16} y={ypP(v) + 7} t={String(v)} size={20} c={K.mist} mono anchor="end" /></g>)}
         {[2027, 2030, 2035, 2040, 2042].filter((y) => y <= X1).map((y) => <Tag key={y} x={xp(y)} y={phys.b + 36} t={String(y)} size={20} c={K.mist} mono anchor="middle" />)}
         {X1 > 2040.7 && <rect x={xp(2040.5)} y={Math.min(thk.t, phys.t) * rise + phys.t * (1 - rise)} width={xp(X1) - xp(2040.5)} height={phys.b - (Math.min(thk.t, phys.t) * rise + phys.t * (1 - rise))} fill="#F5E6DE" opacity={0.06} />}
-        {X1 > 2041.5 && <Tag x={xp(2041.4)} y={phys.b - 14} t="extended past 2040" size={16} c={K.mist} mono anchor="middle" />}
+        {X1 > 2041.5 && <Tag x={xp(2041.4)} y={phys.b - 14} t="extended past 2040" size={20} c={K.mist} mono anchor="middle" />}
         <path d={path(peopleP, 2027, Math.max(2027.01, hEnd), ypP)} fill="none" stroke={PEOPLE} strokeWidth={5} strokeDasharray="18 8" />
         <path d={path(robotP, 2027, Math.max(2027.01, hEnd), ypP)} fill="none" stroke={ROBOT} strokeWidth={5} strokeDasharray="18 8" />
         {head > 2039.9 && <><Tag x={xp(hEnd) + 12} y={ypP(peopleP(hEnd)) + 26} t="people" size={24} /><Tag x={xp(hEnd) + 12} y={ypP(robotP(hEnd)) - 12} t="robots" size={24} /></>}
@@ -223,7 +223,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
           {[0, 5, 10].map((v) => <Tag key={v} x={PL - 16} y={ypT(v) + 7} t={String(v)} size={20} c={K.mist} mono anchor="end" />)}
           <path d={path(humT, 2027, Math.max(2027.01, headT), ypT)} fill="none" stroke={IVORY} strokeWidth={5} strokeDasharray="18 8" />
           <path d={path(machT, 2027, Math.max(2027.01, Math.min(mExit, headT)), ypT, 200)} fill="none" stroke={MACHINE} strokeWidth={5} strokeDasharray="18 8" />
-          {headT > mExit && <g opacity={snap((headT - mExit) / 1.5)}><Tag x={xp(mExit) + 14} y={thk.t + 22} t="machines: about 200 by 2030, nearly 190,000 by 2040 (off this axis)" size={20} c={MACHINE} mono /></g>}
+          {headT > mExit && <g opacity={snap((headT - mExit) / 1.5)}><Tag x={xp(mExit) + 14} y={thk.t + 22} t="machines: about 200 by 2030, nearly 190,000 by 2040 (off this axis)" size={26} c={MACHINE} mono /></g>}
           {headT > 2039.9 && <Tag x={xp(2040) + 12} y={ypT(humT(2040)) + 8} t="people" size={24} />}
           {headT > crossT && <g opacity={snap((headT - crossT) / 0.8)}><Cross x={xp(crossT)} y={ypT(humT(crossT))} top={thk.t} bot={thk.b} p={pulse(cThink)} />
           <Tag x={xp(crossT) - 22} y={ypT(humT(crossT)) - 24} t="thinking work · 2028" size={24} anchor="end" /></g>}
@@ -240,11 +240,14 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
         <rect x={GB.x} y={GB.b - (GB.b - GB.top) * grow} width={GB.w} height={(GB.b - GB.top) * grow} fill="none" stroke={MACHINE} strokeWidth={1.5} strokeDasharray="8 6" />
         <line x1={GS.x} x2={GS.x + GS.w} y1={GB.b - 1.5} y2={GB.b - 1.5} stroke={ROBOT} strokeWidth={3} />
         <Tag x={GB.x + GB.w / 2} y={GB.b + 40} t="thinking work by machines" size={24} anchor="middle" />
-        <Tag x={GB.x + GB.w / 2} y={GB.b + 70} t={`${y35T.toLocaleString('en-US')} trillion hours`} size={20} c={K.mist} mono anchor="middle" />
         <Tag x={GS.x + GS.w / 2} y={GB.b + 40} t="physical work by robots" size={24} anchor="middle" />
-        <Tag x={GS.x + GS.w / 2} y={GB.b + 70} t={`${y35P.toFixed(2)} trillion hours`} size={20} c={K.mist} mono anchor="middle" />
-        {T > cDesign && <g opacity={snap((T - cDesign) / 0.3)}><Tag x={GB.x + GB.w / 2} y={GB.top - 20} t="design" size={34} anchor="middle" /></g>}
-        {T > cBuild && <g opacity={snap((T - cBuild) / 0.3)}><Tag x={GS.x + GS.w / 2} y={GB.b - 22} t="build" size={34} anchor="middle" /></g>}
+        <g opacity={snap((grow - 0.9) / 0.1)}><Tag x={GB.x + GB.w / 2} y={GB.top - 16} t={`${y35T.toLocaleString('en-US')} trillion hours`} size={30} anchor="middle" /></g>
+        <g opacity={snap((grow - 0.9) / 0.1)}>{/* the robot bar is the point: a callout, because it is too small to see */}
+          <line x1={GS.x + GS.w / 2} x2={GS.x + GS.w / 2} y1={GB.b - 96} y2={GB.b - 10} stroke={K.white} strokeWidth={2} />
+          <path d={`M${GS.x + GS.w / 2 - 8},${GB.b - 22} L${GS.x + GS.w / 2},${GB.b - 8} L${GS.x + GS.w / 2 + 8},${GB.b - 22}`} fill="none" stroke={K.white} strokeWidth={2} />
+          <Tag x={GS.x + GS.w / 2} y={GB.b - 108} t={`${y35P.toFixed(2)} trillion hours, too small to see`} size={30} anchor="middle" /></g>
+        {T > cDesign && <g opacity={snap((T - cDesign) / 0.3)}><Tag x={GB.x + GB.w / 2} y={GB.top - 60} t="design" size={34} anchor="middle" /></g>}
+        {T > cBuild && <g opacity={snap((T - cBuild) / 0.3)}><Tag x={GS.x + GS.w / 2} y={GB.b - 160} t="build" size={34} anchor="middle" /></g>}
       </g>}
       {/* (b) label */}
       {ph === 'b' && <g opacity={snap((T - cOnce - 0.6) / 0.4) * (1 - fall)}><Tag x={PL} y={PT - 30} t="each square: robots that build more robots" size={24} c={K.mist} mono /></g>}

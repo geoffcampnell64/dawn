@@ -155,9 +155,12 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
       background: 'rgba(10,18,28,0.82)', padding: '2px 8px', borderRadius: 5}}>{L[i][2]}</div>; }) : null;
   const o4 = fade(t, C.four, C.four + 0.4) * (1 - fade(t, C.tools - 0.2, C.tools + 0.3));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    {/* Geoff 14 Dec (#112): the same map, slightly brighter: relief, sea, land and dots lifted together by 20% (hues and their relation kept) */}
+    <AbsoluteFill style={{filter: 'brightness(1.2)'}}>
     {reliefO > 0.01 && <Img src={staticFile('p7/topo.jpg')} style={{position: 'absolute', left: rx, top: ry, width: 360 * cam.s, height: 133.03 * cam.s, opacity: reliefO * fade(t, at, at + 0.6),
       filter: 'grayscale(0.85) sepia(0.35) brightness(0.30) contrast(1.25)'}} />}
     {canvas}
+    </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.72) 0px, rgba(0,0,0,0.45) 170px, rgba(0,0,0,0) 260px)'}} />
     {nameLabels}
     <Head t="About 7,000 languages" sub="each dot one language, where it is spoken" o={fade(t, at, at + 0.5) * (1 - fade(t, z0 + 0.6, z0 + 1.2))} />

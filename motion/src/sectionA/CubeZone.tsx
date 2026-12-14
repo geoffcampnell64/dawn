@@ -92,7 +92,7 @@ export const CubeZone: React.FC = () => {
   const openOp = 1 - lin(T, K.rough - 0.3, K.rough + 0.2);
   const dateOp = lin(T, K.rough - 0.1, K.rough + 0.4);
   const vcount = Math.min(1000, nv);
-  const unitTxt = T < T_OPEN1 ? (vcount < 1.5 ? 'billion hours · 1 voxel' : 'billion hours') : '= 1 trillion hours';
+  const unitTxt = T < T_OPEN1 ? (vcount < 1.5 ? 'billion hours · 1 block' : 'billion hours') : '= 1 trillion hours';
   const sub = T < K.nineteen + 0.4 ? (T > K.cube2 ? `${CN.y1800.say} trillion hours of work a year *` : '') : T < K.today ? (T > K.two ? `${CN.y1900.say} trillion hours of work a year *` : '')
     : 'today';
   const subOp = T < K.today ? fade(T, T < K.nineteen + 0.4 ? K.cube2 : K.two, T < K.nineteen + 0.4 ? K.nineteen + 0.1 : K.today - 0.2, 0.3) : fade(T, K.today, 99, 0.3);
@@ -123,7 +123,7 @@ export const CubeZone: React.FC = () => {
     <Key op={lin(T, K.cube + 0.6, K.cube + 1.2)} />
     {/* today's sum */}
     <Txt x={74} y={350} s={34} op={fade(T, K.billion, K.thinking)} p={wipe(T, K.billion)}>3.6 billion people at work</Txt>
-    <Txt x={74} y={392} s={34} op={fade(T, K.forty, K.thinking)} p={wipe(T, K.forty)}>{'× a little over 40 hours a week  × 52 weeks'}</Txt>
+    <Txt x={74} y={392} s={34} op={fade(T, K.forty, K.thinking)} p={wipe(T, K.forty)}>{'× a little over 40 hours a week × 52 weeks'}</Txt>
     <Txt x={74} y={450} s={44} c={VC.paper} op={fade(T, K.eight - 0.1)} p={wipe(T, K.eight, 0.5)}>{CN.today.say} trillion hours of work a year</Txt>
     <Txt x={74} y={498} s={36} op={fade(T, K.thinking)} p={wipe(T, K.thinking, 0.6)}>
       {'= '}<span style={{color: VC.gold}}>{CN.today.thinkSay} thinking</span>{' + '}<span style={{color: VC.ember}}>{CN.today.physSay} physical</span>
@@ -135,7 +135,7 @@ export const CubeZone: React.FC = () => {
     <Leader from={[physTop[0], physTop[1] - 10]} to={[physTop[0], physTop[1] - 40]} c={VC.ember} op={labP} />
     <Txt x={physTop[0]} y={physTop[1] - 54} s={30} c={VC.ember} a="center" op={labP}>physical or in person</Txt>
     <ScaleBar cam={cam} op={lin(T, 0.3, 0.9)} />
-    <Timeline win={[1790, 2050]} year={Math.max(1800, year)} events={events} op={lin(T, K.rough - 0.2, K.rough + 0.6)} />
+    <Timeline y={796} win={[1790, 2050]} year={Math.max(1800, year)} events={events} op={lin(T, K.rough - 0.2, K.rough + 0.6)} />
     {sources.map(([a, b, s], i) => <Source key={i} text={s} op={fade(T, a, b)} />)}
   </AbsoluteFill>;
 };

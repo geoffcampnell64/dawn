@@ -56,16 +56,17 @@ export const Pentagon: React.FC = () => {
 };
 
 // ---------- L53: the longer list (each item lights in a running list, top right) ----------
-const ITEMS = ['securing model weights', 'protecting whistleblowers', 'screening DNA orders', 'grids and water software', 'launch decisions in human hands'];
+// text audit: the list uses the five big Label strings, unchanged, and marks the current item by colour only (no ✓ › glyphs)
+const ITEMS = ['securing model weights', 'protecting whistleblowers', 'screening every order for synthetic DNA', "grids and water systems that can't be hijacked", 'nuclear launch decisions in human hands'];
 const List: React.FC<{k: number}> = ({k}) => {
   const f = useCurrentFrame();
   return <div style={{position: 'absolute', right: 70, top: 190, fontFamily: F_MACHINE, fontSize: 23, lineHeight: 1.6, textAlign: 'right', padding: '12px 16px', background: 'rgba(0,0,0,0.62)'}}>
-    {ITEMS.map((s, i) => <div key={s} style={{color: i === k ? WHITE : MIST, opacity: i < k ? 0.8 : i === k ? fadeIn(f, 0, 8) : 0.5}}>{i < k ? '✓ ' : i === k ? '› ' : '  '}{s}</div>)}
+    {ITEMS.map((s, i) => <div key={s} style={{color: i === k ? WHITE : MIST, opacity: i < k ? 0.8 : i === k ? fadeIn(f, 0, 8) : 0.5}}>{s}</div>)}
   </div>;
 };
 const Item: React.FC<{k: number; label: string; cap: string; children: React.ReactNode; labelAt?: number}> = ({k, label, cap, children, labelAt = 0}) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} /><Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} /></AbsoluteFill>;
+  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} />{cap && <Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} />}</AbsoluteFill>;
 };
 export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
   <Still src="hall" push={0.08} drift={[0.035, 0.004]} /></Item>;
@@ -73,7 +74,7 @@ export const Whistle: React.FC = () => <Item k={1} label="protecting whistleblow
   <Still src="capitol" push={0.06} drift={[0.03, 0.006]} /></Item>;
 export const Dna: React.FC = () => <Item k={2} label="screening every order for synthetic DNA" cap="Lab work with pipette racks · US framework for nucleic-acid synthesis screening (OSTP, 2024)">
   <Clip src="p2b/lab.mp4" push={0.04} /></Item>;
-export const Water: React.FC = () => <Item k={3} label="grids and water systems that can't be hijacked" cap="A water treatment plant's clarifier, from above">
+export const Water: React.FC = () => <Item k={3} label="grids and water systems that can't be hijacked" cap="">{/* caption cut (text audit: it describes the picture) */}
   <Clip src="p2b/water.mp4" push={0.03} /></Item>;
 export const Launch: React.FC = () => <Item k={4} label="nuclear launch decisions in human hands" cap="Missile launch control centre, Minot Air Force Base, 2012 (DoD photo) · US-China leaders' statement on human control, Nov 2024">
   <Still src="launch" push={0.06} drift={[0.03, 0.004]} /></Item>;

@@ -6,6 +6,7 @@ import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import climate from './data/climate.json';
 import {SimTag} from '../lib/SimTag';
+import {THINK_LABEL, THINK_X as THINK_SHARED} from '../lib/series';
 import labourData from '../data/labour.json';
 import {Caption, EMB, F_MACHINE, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, cueAfter, cueAny, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
 
@@ -228,7 +229,7 @@ const COOL_P = '#3FA7C9', COOL_HI_P = '#8FE3FF';
 // crosses at 2039.8) and on "closes" the gap's band shuts along the ruler beneath (as P5's Gap Ruler) and turns to the dawn's gold.
 // Palette (ember #E46C26, cool #3FA7C9 on black) validated with the dataviz validator: all checks pass; both lines labelled directly.
 const LB = labourData as {year: number; human_physical_Thr: number; robot_physical_Thr: number}[];
-const THINK_X = 2028.8, PHYS_X = (() => { for (let i = 1; i < LB.length; i++) { const a = LB[i - 1], b = LB[i]; const da = a.robot_physical_Thr - a.human_physical_Thr, db = b.robot_physical_Thr - b.human_physical_Thr;
+const THINK_X = THINK_SHARED, PHYS_X = (() => { for (let i = 1; i < LB.length; i++) { const a = LB[i - 1], b = LB[i]; const da = a.robot_physical_Thr - a.human_physical_Thr, db = b.robot_physical_Thr - b.human_physical_Thr;
   if (da < 0 && db >= 0) return a.year + -da / (db - da); } return 2040; })();
 const lerpY = (key: 'human_physical_Thr' | 'robot_physical_Thr', y: number) => { const i = Math.max(0, Math.min(LB.length - 2, Math.floor(y - LB[0].year))); const a = LB[i], b = LB[i + 1];
   return lerp(a[key], b[key], (y - a.year) / (b.year - a.year)); };
@@ -269,16 +270,16 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
       <rect x={bandL} y={RY - 6} width={Math.max(0, xp(PHYS_X) - bandL)} height={12} fill="#D03A1F" opacity={fade(t, at + 0.3, at + 0.8) * (1 - gold * 0.9)} />
       <circle cx={xp(PHYS_X)} cy={RY} r={8 + 10 * gold} fill="#E8A64A" opacity={gold} />
     </svg>
-    <Head t="Physical work, people and machines" sub="trillion hours a year · simulation, typical good run" o={fade(t, at, at + 0.5)} />
+    <Head t="Physical work, people and machines" sub="trillion hours a year · simulation, typical run that goes well" o={fade(t, at, at + 0.5)} />
     <SimTag at={0.3} />
     <Lab x={xp(2030.5)} y={yp(lerpY('human_physical_Thr', 2030.5)) - 48} t="people" size={26} mono c={EMB.hot} o={fade(t, at + 0.4, at + 0.9)} />
     <Lab x={xp(Math.min(headX, 2041.6)) + 12} y={yp(lerpY('robot_physical_Thr', Math.min(headX, 2041.6))) - 12} t="machines" size={26} mono c="#3FA7C9" o={fade(t, at + 0.8, at + 1.3)} />
     <Lab x={xp(2034)} y={yp(3.4)} t="the gap" size={30} c="#F08A6A" center o={fade(t, at + 1.0, at + 1.6) * (1 - close)} />
-    <Lab x={xp(THINK_X)} y={RY + 22} t="thinking work passed · late 2028" size={20} mono c={MIST} center o={fade(t, at + 0.5, at + 1.0)} />
+    <Lab x={xp(THINK_X)} y={RY + 22} t={`thinking work passed · ${THINK_LABEL}`} size={20} mono c={MIST} center o={fade(t, at + 0.5, at + 1.0)} />
     <Lab x={xp(PHYS_X) - 10} y={RY + 22} t="physical · around 2040" size={20} mono c={WHITE} right o={crossed} />
     <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="machines pass people" size={32} right o={fade(t, C.pass, C.pass + 0.4) * (1 - fade(t, C.closes - 0.4, C.closes))} />
-    <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="the gap closes" size={44} right o={fade(t, C.closes, C.closes + 0.5)} />
-    <Caption t={`This film's simulation (v5, typical good run, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in late 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} />
+    {/* "the gap closes": cut (text audit: narration echo) */}
+    <Caption t={`This film's simulation (typical run that goes well, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
 };
 
@@ -331,6 +332,8 @@ export const Co2: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(2140) + 10} y={yp(420)} t="back to 350: 100 to 250 years" size={30} o={fade(t, C.brought, C.down)} />
     <Lab x={xp(2140) + 10} y={yp(420) + 44} t="rock weathering at the scale of all mining today" size={20} mono c={MIST} o={fade(t, C.brought + 0.2, C.brought + 0.8)} />   {/* QA 12 Dec: was in only ~0.3 s before the cut */}
     <Lab x={P.l + 14} y={yp(280) - 40} t="280 · pre-industrial" size={20} mono c={MIST} />
-    <Caption t="NOAA GML Mauna Loa annual means, 1959-2025 · dashed: this film's simulation to the end of 2040 (typical good run, not a forecast) · beyond 2040: the range Part Six gives (100 to 250 years to 350 ppm), illustrative, not simulated" top={190} />
+    <Lab x={xp(SEND[0] + 22)} y={yp(down(175, SEND[0] + 45)) - 12} t="illustrative range" size={20} mono c={WHITE} o={fade(t, C.brought + 0.2, C.brought + 0.6)} />
+    <SimTag at={0.3} />
+    <Caption t="NOAA GML Mauna Loa annual means, 1959–2025 · dashed: this film's simulation to the end of 2040 (typical run that goes well, not a forecast) · beyond 2040: the range Part Six gives (100 to 250 years to 350 ppm), illustrative, not simulated" top={190} />
   </AbsoluteFill>;
 };

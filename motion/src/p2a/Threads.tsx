@@ -211,7 +211,7 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
           {years.map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={PB + 8} y2={PB + 18} stroke={P.mist} />
             {[2027, 2030, 2035, 2040].includes(y) && mono(xp(y), PB + 44, String(y), P.mist, 1, 20, 'middle')}</g>)}
           <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT - 30} y2={PB + 18} stroke={P.today} strokeWidth={1} opacity={0.45} />
-          {mono(xp(TODAY) - 6, PT - 40, 'today · Dec 2026', P.mist, 1, 20)}
+          {mono(xp(TODAY) + 8, PT - 10, 'Dec 2026 · today', P.mist, 1, 20)}
         </g>
         {/* the void = runs lost by each date: one direct label on its steep part, when the cut passes 2031 */}
         <g opacity={lab * snap(u01(cp, 2031.0, 2031.4))}>
@@ -219,8 +219,8 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
           {mono(xp(2031.0) + 12, PB - 24, `${N30.toLocaleString('en-US')} lost control by the end of 2030`, P.lost)}
         </g>
         <g opacity={lab}>
-          {mono(PR + 36, yLost + 36, `${nNow.toLocaleString('en-US')} lost control`, P.lost)}
-          {mono(PR + 36, yLost + 64, 'of AI by 2040', P.lost)}
+          {mono(PR + 36, yLost + 36, `${nNow.toLocaleString('en-US')} lost control`, P.lost, 1, 26)}
+          {mono(PR + 36, yLost + 68, 'of AI by 2040', P.lost, 1, 26)}
         </g>
         <g opacity={brk}>
           <line x1={PR + 18} x2={PR + 18} y1={yLost} y2={PB} stroke={P.lost} strokeWidth={2} />
@@ -229,17 +229,17 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
           {mono(PR + 36, PT + 30, `${(N - R.NL).toLocaleString('en-US')} kept control`, P.steel)}
           {mono(PR + 36, PT + 58, 'to the end of 2040', P.steel, 0.8)}
         </g>
-        <text x={PR + 32} y={yLost + 150} fill={P.lost} fontFamily={F_NARRATOR} fontWeight={300} fontSize={84} style={{fontStretch: '125%'}} opacity={pct}>45%</text>
+        <text x={PR + 32} y={yLost + 156} fill={P.lost} fontFamily={F_NARRATOR} fontWeight={300} fontSize={74} style={{fontStretch: '125%'}} opacity={pct}>45.5%</text>
         {mono(PR + 36, yLost + 186, 'nearly half', P.lost, pct * 0.85, 20)}
       </svg>
     </AbsoluteFill>
     <div style={{position: 'absolute', left: 110, top: 64}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 60, color: P.ink}}>In the simulation: labs and governments race</div>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 60, color: P.ink}}>Simulated runs where labs and governments race</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 24, color: P.mist, marginTop: 6}}>{variant === 'loom'
         ? 'one yarn = 50 simulated futures, from today to 2040 · it thins where runs lost control of AI'
         : 'one thread = one simulated future, from today to 2040 · brighter = more AI computing power'}</div>
     </div>
     <SimTag at={Math.max(0, C_SIM - at)} light={variant === 'paper'} />
-    <Caption c={variant === 'paper' ? '#3A3530' : undefined} t="Simulation (wargame v5), 'no action' arm: all 10,000 runs · loss of control of AI by the end of 2040 (any route): 4,548 runs, 45.5% · lost runs ordered by date, at the bottom · not a forecast" />
+    <Caption c={variant === 'paper' ? '#3A3530' : undefined} t="Simulation: all 10,000 runs with no coordinated action · loss of control of AI by the end of 2040, any route: 4,548 runs (45.5%) · lost runs at the bottom, ordered by date · not a forecast" />
   </AbsoluteFill>;
 };

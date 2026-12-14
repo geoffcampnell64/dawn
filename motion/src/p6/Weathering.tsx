@@ -15,7 +15,7 @@ import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame
 import {easeInOut} from '../lib/theme';
 import {SimTag} from '../lib/SimTag';
 import {Globe} from './Globe';
-import {Caption, Clip, F_MACHINE, F_NARRATOR, FPS, H, HEAT, Lab, Label, MIST, STEEL, Shade, Still25, W, W6, WHITE, cue, fade, lerp, rng, smooth, snap, u01, useT} from './kit';
+import {Caption, Clip, Head, F_MACHINE, F_NARRATOR, FPS, H, HEAT, Lab, Label, MIST, STEEL, Shade, Still25, W, W6, WHITE, cue, fade, lerp, rng, smooth, snap, u01, useT} from './kit';
 
 const CREST = HEAT.crest;
 const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
@@ -332,6 +332,9 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
 // of 95.1 Gt) + coal ≈ 9 (IEA Coal 2025, 2024). Rock for the air: 1,200-1,600 Gt CO₂ at 0.2-0.3 t CO₂ per t rock = 4,000-8,000 Gt, over
 // 250 -> 100 years = 16-80 Gt/yr (docs/field_brief_reality.md §3). Drawn as a range, never as one bar.
 const MINE = [{k: 'sand, gravel, crushed rock, limestone, clay', v: 47, f: 'none'}, {k: 'metal ores', v: 10, f: 'sepia(0.8) saturate(1.6) hue-rotate(-12deg) brightness(0.9)'}, {k: 'coal', v: 9, f: 'grayscale(1) brightness(0.5) contrast(1.5)'}];
+// #108 contrast (Geoff 14 Dec): the scrim's feathered shape, the bars' lift and light edge, a lighter label tone (>= 4.5:1 on the scrim)
+const SCRIM = 'radial-gradient(ellipse 52% 46% at 50% 55%, #000 0%, #000 55%, rgba(0,0,0,0.6) 78%, rgba(0,0,0,0) 100%)';
+const LIFT = 'brightness(1.14) contrast(1.12)', EDGE = 'inset 0 0 0 1px rgba(245,236,220,0.34), inset 0 2px 0 rgba(245,236,220,0.7)', MIST_L = '#D2BB92';
 export const MiningBars: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const C = useMemo(() => ({ind: cue('L133', 'industry'), comp: cue('L133', 'comparable'), all: cue('L133', 'all'), min: cue('L133', 'mining'), today: cue('L133', 'today')}), []);
@@ -344,14 +347,19 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{opacity: 0.55}}><Still25 src="p6/bingham.jpg" push={0.06} drift={[0.01, 0.004]} /></AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0.2) 100%)'}} />
+    {/* Geoff 14 Dec (#108): more contrast against the terrain, same style. A feathered scrim over the plot area only darkens and
+        desaturates the ground behind the bars, axis and labels (no box edge); bars get a light edge and a lift; axis and labels brighter. */}
+    <AbsoluteFill style={{backdropFilter: 'saturate(0.55) brightness(0.62)', WebkitBackdropFilter: 'saturate(0.55) brightness(0.62)',
+      WebkitMaskImage: SCRIM, maskImage: SCRIM, background: 'rgba(0,0,0,0.22)'}} />
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      {[0, 20, 40, 60, 80].map((v) => <g key={v}><line x1={360} x2={1500} y1={Y(v)} y2={Y(v)} stroke={WHITE} strokeOpacity={v === 0 ? 0.7 : 0.15} />
-        <text x={340} y={Y(v) + 7} fill={MIST} fontSize={20} fontFamily={F_MACHINE} textAnchor="end">{v}</text></g>)}
-      <text x={360} y={top - 40} fill={MIST} fontSize={20} fontFamily={F_MACHINE}>billion tonnes a year · linear</text>
+      {[0, 20, 40, 60, 80].map((v) => <g key={v}><line x1={360} x2={1500} y1={Y(v)} y2={Y(v)} stroke={WHITE} strokeOpacity={v === 0 ? 0.95 : 0.24} strokeWidth={v === 0 ? 1.5 : 1} />
+        {v === 0 && [360, 1500].map((x) => <line key={x} x1={x} x2={x} y1={base} y2={base + 8} stroke={WHITE} strokeOpacity={0.9} />)}
+        <text x={340} y={Y(v) + 7} fill={MIST_L} fontSize={20} fontFamily={F_MACHINE} textAnchor="end" style={{paintOrder: 'stroke'}} stroke="#000" strokeWidth={3} strokeOpacity={0.6}>{v}</text></g>)}
+      <text x={360} y={top - 40} fill={MIST_L} fontSize={20} fontFamily={F_MACHINE} style={{paintOrder: 'stroke'}} stroke="#000" strokeWidth={3} strokeOpacity={0.6}>billion tonnes a year · linear</text>
     </svg>
     {/* rock for the air: solid to 16 (250 years), a range up to 80 (100 years) that fades upward (v06, G1: no hatching, no dashed outline) */}
-    <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 * rk), height: base - Y(16 * rk), ...stone('p6/stone_rock.jpg')}} />
-    <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 + 64 * rr), height: Y(16) - Y(16 + 64 * rr), opacity: 0.55 * (rr > 0 ? 1 : 0), ...stone('p6/stone_rock.jpg', 'brightness(0.8)'),
+    <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 * rk), height: base - Y(16 * rk), ...stone('p6/stone_rock.jpg', LIFT), boxShadow: rk > 0.02 ? EDGE : undefined}} />
+    <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 + 64 * rr), height: Y(16) - Y(16 + 64 * rr), opacity: 0.6 * (rr > 0 ? 1 : 0), ...stone('p6/stone_rock.jpg', 'brightness(0.9) contrast(1.12)'), borderTop: rr > 0.02 ? '1.5px solid rgba(245,236,220,0.6)' : undefined,
       WebkitMaskImage: 'linear-gradient(0deg, #000 0%, rgba(0,0,0,0.25) 100%)', maskImage: 'linear-gradient(0deg, #000 0%, rgba(0,0,0,0.25) 100%)'}} />
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       {[[16, '250 years: 16'], [80, '100 years: 80']].map(([v, t]) => <g key={v as number} opacity={v === 16 ? rk : rr}>
@@ -360,13 +368,14 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
     </svg>
     {/* all mining today, stacked by kind */}
     {MINE.map((b) => { const v0 = acc, v1 = acc + b.v; acc = v1; const y0 = Y(Math.min(v0, 66 * mk)), y1 = Y(Math.min(v1, 66 * mk));
-      return <div key={b.k} style={{position: 'absolute', left: xm, width: bw, top: y1, height: Math.max(0, y0 - y1), borderTop: y0 - y1 > 1 ? '1px solid rgba(0,0,0,0.8)' : undefined, ...stone('p6/stone_mine.jpg', b.f)}} />; })}
-    {(() => { let a = 0; return MINE.map((b, j) => { const mid = j === 0 ? 33 : a + b.v / 2; a += b.v;   /* QA 12 Dec: the first label sits high in its block, clear of the 20 tick */ return <Lab key={b.k} x={xm - 18} y={Y(mid) - 14} t={b.k === MINE[0].k ? 'sand, gravel, crushed rock, clay' : b.k} size={20} mono c={WHITE} right o={fade(s, C.min + 0.2, C.today)} />; }); })()}
+      return <div key={b.k} style={{position: 'absolute', left: xm, width: bw, top: y1, height: Math.max(0, y0 - y1), borderTop: y0 - y1 > 1 ? '1px solid rgba(0,0,0,0.8)' : undefined, ...stone('p6/stone_mine.jpg', `${b.f === 'none' ? '' : b.f + ' '}${b.k === 'coal' ? 'brightness(1.55) contrast(1.1)' : LIFT}`), boxShadow: y0 - y1 > 1 ? EDGE : undefined}} />; })}
+    {(() => { let a = 0; return MINE.map((b, j) => { const mid = j === 0 ? 33 : a + b.v / 2; a += b.v;   /* QA 12 Dec: the first label sits high in its block, clear of the 20 tick */ return <Lab key={b.k} x={xm - 18} y={Y(mid) - 14} t={b.k === MINE[0].k ? 'sand, gravel, crushed rock, clay' : b.k} size={20} mono c={WHITE} right shadow o={fade(s, C.min + 0.2, C.today)} />; }); })()}
     <Lab x={xm} y={Y(66) - 92} t="all the mining humanity does today" size={28} o={fade(s, C.all, C.min + 0.2)} />
-    <Lab x={xm} y={Y(66) - 52} t="≈ 66 billion t a year" size={22} mono c={MIST} o={fade(s, C.min, C.today)} />
+    <Lab x={xm} y={Y(66) - 52} t="about 66 billion t a year" size={22} mono c={MIST_L} shadow o={fade(s, C.min, C.today)} />
     <Lab x={xr} y={Y(80) - 92} t="rock to bring CO₂ back to 350" size={28} o={fade(s, C.ind - 0.1, C.ind + 0.4)} />
     <Lab x={xr} y={Y(80) - 52} t="16 to 80 billion t a year" size={22} mono c={CREST} o={fade(s, C.comp, C.comp + 0.5)} />
-    <Caption t="Mining: UNEP IRP Global Resources Outlook 2024 (2020) + coal, IEA 2025 · rock: film estimate (1,200-1,600 Gt CO₂ at 0.2-0.3 t CO₂ per t rock, over 100-250 years)" />
+    <Caption t="Mining: UNEP IRP Global Resources Outlook 2024 (2020) + coal, IEA 2025 · rock: film estimate (1,200–1,600 Gt CO₂ at 0.2–0.3 t CO₂ per t rock, over 100–250 years)" />
+    <Head t="Rock to bring CO₂ back to 350" sub="against all mining today · billion tonnes a year · linear" o={fade(s, at, at + 0.4)} />{/* the planned one-line title ran off the frame: its second half moves to the subtitle */}
   </AbsoluteFill>;
 };
 

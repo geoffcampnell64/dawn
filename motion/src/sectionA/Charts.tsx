@@ -150,7 +150,7 @@ const fmt = (m: number) => (m < 90 ? `${Math.round(m)} minutes` : `${Math.round(
 // more 3.88 · two 4.28 · working 4.52 · days 5.12 · and 5.76 · curve 6.20 · it 6.76 · soon 7.04 · means 7.28 · weeks 7.48 (ends 8.28)
 const A11_ARR = [0.20, 0.45, 0.70, 1.45, 1.65, 2.50, 2.65, 2.80, 2.95, 3.10, 3.40, 3.58, 3.76, 3.94, 4.12, 4.30, 4.48, 4.66];
 const M_LAND = 5.12, T_LAST = 4.80, T_FIT = 5.70;                                        // readout lands on "days,"; last-measured label; trend draws
-const MP = {l: 230, r: W - 170, t: 250, b: 880}, MH = MP.b - MP.t, TOPV = 1 + 24 / MH;     // plot box; data shows up to 24 px above P.t
+const MP = {l: 230, r: W - 170, t: 250, b: 830}, MH = MP.b - MP.t, TOPV = 1 + 24 / MH;     // plot box; data shows up to 24 px above P.t
 const mxp = (x: number) => MP.l + ((x - X0) / (X1 - X0)) * (MP.r - MP.l), myr = (px: number) => X0 + ((px - MP.l) / (MP.r - MP.l)) * (X1 - X0);
 const sstep = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const STEPS = (() => { let top = Math.log(45); return PTS.map((p, i) => { const L = Math.log(Math.max(45, p.v / 0.86)), d = Math.max(0, L - top); top = Math.max(top, L); return {t: A11_ARR[i], d}; }); })();
@@ -268,6 +268,7 @@ export const ChartMetr: React.FC = () => {
         {dashOn && <><path d={bandD(dashHead)} fill={INKS[1]} fillOpacity={0.18} stroke="none" />
           <path d={path(LAST.x, dashHead, 80, ext)} fill="none" stroke="#000" strokeWidth={7} />
           <path d={path(LAST.x, dashHead, 80, ext)} fill="none" stroke={INKS[1]} strokeWidth={3.5} strokeDasharray="14 9" />
+          <KTag x={xp(LAST.x) + 14} y={yp(LAST.v) + 34} t="trend from Apr 2026" size={22} c={INKS[1]} mono o={c01((s - D0) / 0.3)} />
           {s < D1 && <rect x={xp(dashHead) - 6} y={yp(ext(dashHead)) - 6} width={12} height={12} fill={INKS[1]} stroke="#000" strokeWidth={2} />}</>}
         {arrived.map(({p}) => { const i = PTS.indexOf(p), a = c01((s - A11_ARR[i]) / 0.12), y = yp(p.v) + (1 - snap(a)) * -30;
           return <rect key={p.n} x={xp(p.x) - 5} y={y - 5} width={10} height={10} fill={K.white} stroke="#000" strokeWidth={2} opacity={a} />; })}
@@ -276,7 +277,7 @@ export const ChartMetr: React.FC = () => {
       {s > 2.32 && <g opacity={c01((s - 2.32) / 0.15) * (1 - c01((s - 3.4) / 0.3))}>
         <line x1={xp(gpt4.x) - 8} y1={yp(gpt4.v) - 8} x2={xp(gpt4.x) - 30} y2={yp(gpt4.v) - 46} stroke={K.white} strokeOpacity={0.6} />
         <KTag x={xp(gpt4.x) - 36} y={yp(gpt4.v) - 54} t="4 minutes · GPT-4, March 2023" size={28} anchor="end" /></g>}
-      {s > T_LAST && <KTag x={xp(LAST.x) - 20} y={stage1 ? yp(LAST.v) + 9 : yp(LAST.v) - 16} t={`${fmt(LAST.v)} · April 2026, last measured`} size={stage1 ? 28 : 24}
+      {s > T_LAST && <KTag x={xp(LAST.x) - 20} y={stage1 ? yp(LAST.v) + 9 : yp(LAST.v) - 16} t={`${fmt(LAST.v)} · Apr 2026, last measured`} size={stage1 ? 28 : 24}
         c={stage1 ? K.white : K.mist} anchor="end" o={stage1 ? c01((s - T_LAST) / 0.15) * (1 - c01((s - M_LAND) / 0.15)) : c01((s - D0) / 0.3)} />}
       {rA > 0 && <g opacity={rA}>
         <rect x={RB.x} y={RB.y} width={rW} height={RB.h} fill="#000" fillOpacity={0.9} stroke={landed ? K.white : K.line} strokeWidth={1.5} />
@@ -290,8 +291,8 @@ export const ChartMetr: React.FC = () => {
         {todayA >= 0.99 && <KTag x={xp(TODAY) - 10} y={P.t - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" />}</g>
       {s > D1 && <><KTag x={xp(TODAY) - 22} y={yp(ext(X_END)) + 132} t={PAYOFF} size={30} anchor="end" o={c01((s - D1) / 0.12)} />
         <KTag x={xp(TODAY) - 22} y={yp(ext(X_END)) + 162} t="if the trend holds" size={22} c={K.mist} anchor="end" o={c01((s - D1) / 0.12)} /></>}
-      <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success, bars = 95% CI · linear axis · working day = 8 hours of a skilled person',
-        `trend: METR's fit since 2023, doubling every ${Math.round(METR_DOUBLING_DAYS)} days (≈4 months) · dashed: from the last point · band: METR's 95% range, 104–158 days`]} />
+      <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success · bars: 95% confidence interval · working day = 8 hours of a skilled person',
+        `trend: METR's fit since 2023, doubling every ${Math.round(METR_DOUBLING_DAYS)} days (about 4 months) · dashed from the last point · band: METR's 95% range, 104–158 days`]} />
     </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
 };
 
@@ -308,7 +309,7 @@ export const ChartMetr: React.FC = () => {
 // headcount readout (ember, human work) on "its research work" (3.55-4.4); "under 1%" on "almost none" (5.05); the Jan 2026
 // tick lights on "start of 2026" (6.12).
 const SHOW_CODE = true;
-const PCT_PX = 5.6, BASE = 880, TOP = BASE - 100 * PCT_PX, PL = 250, PR = 1240, TX0 = 2025, TX1 = 2027;
+const PCT_PX = 5.6, BASE = 830, TOP = BASE - 100 * PCT_PX, PL = 250, PR = 1240, TX0 = 2025, TX1 = 2027;
 const tx = (y: number) => PL + ((y - TX0) / (TX1 - TX0)) * (PR - PL), py = (v: number) => BASE - v * PCT_PX;
 const mo = (y: number, m: number) => y + (m - 0.5) / 12;                               // mid-month
 // read from Anthropic's chart (R&D Automation Index v2026.07, monthly, AL4 "AI leads"): Mar-Aug are its printed labels; lo/hi = its
@@ -383,23 +384,22 @@ export const ChartShare: React.FC = () => {
     {LEAD.map((p) => { const t0 = arrive(p.x), a = pop(t0); if (a <= 0) return null; const y = py(p.v) + (1 - snap(a)) * -18, big = p === A || p === F;
       return <g key={p.x} opacity={a}>
         {p.lo !== undefined && <line x1={tx(p.x)} x2={tx(p.x)} y1={py(p.lo)} y2={py(p.hi!)} stroke={K.white} strokeOpacity={0.35} strokeWidth={1.5} />}
-        <rect x={tx(p.x) - (big ? 6 : 4.5)} y={y - (big ? 6 : 4.5)} width={big ? 12 : 9} height={big ? 12 : 9} fill={K.white} />
-        {p.lab && <Tag x={tx(p.x)} y={py(p.hi!) - 10} t={p.lab} size={18} c={K.white} mono anchor="middle" />}</g>; })}
+        <rect x={tx(p.x) - (big ? 6 : 4.5)} y={y - (big ? 6 : 4.5)} width={big ? 12 : 9} height={big ? 12 : 9} fill={K.white} /></g>; })}{/* review #5: per-point labels cut; only 'under 1% · Feb 2026' and '26% · Aug 2026' are labelled */}
     <g opacity={lab(2.95)}>
-      <Tag x={tx(A.x)} y={py(A.hi!) - 46} t="26%: Claude leads" size={30} anchor="middle" />
-      <Tag x={tx(A.x)} y={py(A.hi!) - 16} t="R&D staff time · Aug 2026" size={20} c={K.mist} mono anchor="middle" /></g>
+      <Tag x={tx(A.x)} y={py(A.hi!) - 46} t="26% · Aug 2026" size={30} anchor="middle" />
+      <Tag x={tx(A.x)} y={py(A.hi!) - 16} t="of R&D staff time, Claude leads" size={20} c={K.mist} mono anchor="middle" /></g>
     <g opacity={lab(5.05)}><polyline points={`${tx(F.x) - 8},${py(F.v) - 10} ${tx(F.x) - 40},${py(F.v) - 62}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
       <Tag x={tx(F.x) - 46} y={py(F.v) - 68} t="under 1% · Feb 2026" size={26} anchor="end" /></g>
     <g opacity={lab(HC_T[0])}><Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 92} t="the team also grew" size={28} />
       <Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 64} t="Anthropic staff, company-wide" size={20} c={K.mist} mono />
       <line x1={HC_X[0] - 20} x2={HC_X[1] + HC_BW + 20} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} /></g>
     {hc.map((h, i) => <g key={h.date} opacity={lab(HC_T[0] + i * 0.35 + 0.3)}>
-      <Tag x={h.x + HC_BW / 2} y={BASE - h.n * HC_PX - 14} t={`≈${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
+      <Tag x={h.x + HC_BW / 2} y={BASE - h.n * HC_PX - 14} t={`about ${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
       <Tag x={h.x + HC_BW / 2} y={BASE + 42} t={h.date} size={20} c={K.mist} mono anchor="middle" /></g>)}
     <Caption lines={['white: Anthropic R&D Automation Index v2026.07 (17 Sep 2026), monthly share of R&D staff time on tasks Claude leads, people supervising · bars: 90% intervals',
       SHOW_CODE ? 'grey: share of merged code written by Claude (Anthropic, 4 Jun 2026; Nov 2026: changes to the core codebase, 9 Nov 2026) · not joined to the white line' : '',
-      'staff: ≈3,800 early 2026 (Revelio Labs estimate), ≈5,300 Sep 2026 (S-1) · shares are estimates of time, not research output'].filter(Boolean)} />
-  </Svg><Title t="Claude's share of the work inside Anthropic" sub="machine work in ink, human work in ember · linear time axis" /></AbsoluteFill>;
+      'staff: about 3,800 early 2026 (Revelio Labs estimate), about 5,300 Sep 2026 (S-1) · shares are estimates of time, not of research output'].filter(Boolean)} />
+  </Svg><Title t="Claude's share of the work inside Anthropic" sub="share of R&D staff time on tasks Claude leads, Jan 2025 to Dec 2026" /></AbsoluteFill>;
 };
 
 // ---- A15 v04 (docs/design_week.md): two pace dials, a person (ember) and an AI researcher (ink), on one shared calendar that
@@ -428,9 +428,9 @@ const WK = (() => {
 const wkAt = (arr: Float64Array, t: number) => { const x = Math.max(0, Math.min(arr.length - 1.001, t / WK_DT)), i = Math.floor(x); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const clockTxt = (c: number) => { const d = Math.floor(c / 24), h = c - d * 24, hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return `${DAYS[d % 7]} ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; };
-const WFLOOR = 880, WTOP = 300, WH = WFLOOR - WTOP, DP = {x: 400, y: 520}, DA = {x: 1160, y: 520}, DR = 170, COLP = 660, COLA = 1420, COLW = 80;
+const WFLOOR = 800, WTOP = 300, WH = WFLOOR - WTOP, DP = {x: 400, y: 490}, DA = {x: 1160, y: 490}, DR = 170, COLP = 660, COLA = 1420, COLW = 80;
 const zWk = (t: number) => 4 * Math.pow(10, snap((t - 5.0) / 0.25) + snap((t - 6.34) / 0.25)) * Math.pow(4.5, snap((t - 7.74) / 0.25));
-const WLADDER = [1, 2, 4, 10, 20, 40, 100, 200, 400, 1000, 1500];
+const WLADDER = [1, 2, 4, 10, 20, 40, 100, 200, 500, 1000, 1500];   // review #6: lands on 0 / 500 / 1,000 / 1,500 h
 const hrs = (v: number) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + ' h';
 const ringAng = (c: number) => -Math.PI / 2 + (2 * Math.PI * (c - 9)) / 168;
 const T_LAND = 8.46, T_REL = 8.94, T_REL1 = 10.22;
@@ -502,6 +502,7 @@ export const ChartWeeks: React.FC = () => {
       <line x1={COLA - 10} x2={COLA + COLW + 10} y1={yv(v)} y2={yv(v)} stroke={K.line} strokeOpacity={0.5} strokeDasharray="2 6" />
       <Tag x={COLP + COLW + 22} y={yv(v) + 7} t={v.toLocaleString('en-US') + ' h'} size={20} c={K.mist} mono /></g>; })}
     <Tag x={COLP + COLW + 22} y={WTOP - 22} t="output · hours of work" size={20} c={K.mist} mono />
+    <Tag x={COLP + COLW + 22} y={WFLOOR + 7} t="0 h" size={20} c={K.mist} mono />
     {hiA && <g><path d={`M${COLA + 28},${WTOP - 6} L${COLA + 40},${WTOP - 18} L${COLA + 52},${WTOP - 6}`} fill="none" stroke={K.white} strokeWidth={2} />
       <KTag x={COLA + COLW / 2} y={WTOP - 30} t={`↑ ${hrs(wA)}`} size={24} anchor="middle" mono /></g>}
     {/* the shared clock */}
@@ -511,32 +512,32 @@ export const ChartWeeks: React.FC = () => {
       return <Tag key={p.x + d} x={p.x + Math.cos(a) * (DR + 62)} y={p.y + Math.sin(a) * (DR + 62) + 7} t={d[0]} size={20} c={K.mist} mono anchor="middle" />; }))}
     {/* who is who */}
     <g opacity={lab(1.84)}>
-      <KTag x={DP.x} y={DP.y + DR + 104} t="one of the best researchers · ×1" size={24} anchor="middle" mono />
-      <KTag x={DA.x} y={DA.y + DR + 104} t={`AI researcher · ×${Math.round(pA)}`} size={24} anchor="middle" mono c={pA > 1.05 ? INKS[1] : K.white} /></g>
-    <g opacity={lab(6.34)}><KTag x={DP.x} y={DP.y + DR + 136} t="9 to 5, Mon–Fri" size={24} anchor="middle" mono c={K.mist} /></g>
-    <g opacity={lab(6.66)}><KTag x={DA.x} y={DA.y + DR + 136} t="24/7" size={24} anchor="middle" mono c={K.mist} /></g>
+      <KTag x={DP.x} y={DP.y + DR + 96} t="one of the best researchers · ×1" size={24} anchor="middle" mono />
+      <KTag x={DA.x} y={DA.y + DR + 96} t={`AI researcher · ×${Math.round(pA)}`} size={24} anchor="middle" mono c={pA > 1.05 ? INKS[1] : K.white} /></g>
+    <g opacity={lab(6.34)}><KTag x={DP.x} y={DP.y + DR + 122} t="9 to 5, Mon–Fri" size={24} anchor="middle" mono c={K.mist} /></g>
+    <g opacity={lab(6.66)}><KTag x={DA.x} y={DA.y + DR + 122} t="24/7" size={24} anchor="middle" mono c={K.mist} /></g>
     {/* running totals under the columns */}
-    <KTag x={COLP + COLW / 2} y={WFLOOR + 42} t={hrs(wP)} size={30} anchor="middle" mono />
+    <KTag x={COLP + COLW / 2} y={WFLOOR + 42} t={hrs(Math.min(wP, 40))} size={30} anchor="middle" mono />
     <KTag x={COLA + COLW / 2} y={WFLOOR + 42} t={hrs(wA)} size={30} anchor="middle" mono c={INKS[1]} />
     <g opacity={lab(T_LAND)}>
       <KTag x={COLP + COLW / 2} y={WFLOOR + 74} t="one working week" size={24} anchor="middle" />
-      <KTag x={COLA + COLW / 2} y={WFLOOR + 74} t="≈42 working weeks" size={24} anchor="middle" /></g>
+      <KTag x={COLA + COLW / 2} y={WFLOOR + 74} t="42 working weeks" size={24} anchor="middle" /></g>
     {/* the bracket: the person's week = the AI's bottom 40 h block */}
     {s > T_REL - 0.2 && <g opacity={lab(T_REL - 0.2)}>
       <line x1={COLP + COLW} x2={COLA} y1={WFLOOR - step40} y2={WFLOOR - step40} stroke={EMBER[4]} strokeWidth={2} strokeDasharray="6 6" />
       <rect x={COLA - 2} y={WFLOOR - step40} width={COLW + 4} height={step40} fill="none" stroke={EMBER[4]} strokeWidth={2} />
-      <KTag x={(COLP + COLW + COLA) / 2 - 150} y={WFLOOR - step40 - 14} t="40 h = one working week" size={22} anchor="middle" mono c={EMBER[4]} /></g>}
-    {nBlk > 0 && s < T_REL1 + 0.1 && <KTag x={COLA + COLW + 16} y={WFLOOR - (nBlk - 0.5) * step40 + 9} t={String(nBlk)} size={26} mono c={INKS[6]} />}
+      <KTag x={(COLP + COLW + COLA) / 2 - 90} y={WFLOOR - step40 + 28} t="40 h = one working week" size={22} anchor="middle" mono c={EMBER[4]} /></g>}
+    {nBlk > 0 && s < T_REL1 && <KTag x={COLA + COLW + 16} y={WFLOOR - (nBlk - 0.5) * step40 + 9} t={String(nBlk)} size={26} mono c={INKS[6]} />}
     <g opacity={lab(T_REL1)}>
-      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 6} t="≈42" size={44} c={INKS[6]} />
+      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 6} t="42" size={44} c={INKS[6]} />
       <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 40} t="working weeks" size={24} />
-      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 72} t="10 × 168 h ÷ 40 h ≈ 42" size={22} mono c={K.mist} /></g>
+      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 72} t="10 × 168 h ÷ 40 h = 42" size={22} mono c={K.mist} /></g>
     {/* QA 12 Dec: four shorter lines (were two long ones) so the shared clock (x 852-1068, y 192-228) never sits on them */}
-    <Caption lines={['assumptions from the script: 10× the best people\'s speed, 24/7',
+    <Caption lines={['assumed: 10× the speed of the best researchers, working 24/7',
       '(168 h a week) · 40 h = a standard working week',
       'output in hours of a top researcher\'s work · first half-hour at ×1',
       'clock times illustrative · linear axis']} />
-  </Svg><Title t="One AI researcher, one week" sub="a person in ember, the AI in ink · hand = working pace, ring = the week" /></AbsoluteFill>;
+  </Svg><Title t="One AI researcher, one week" sub="a person and an AI researcher, on the same clock" /></AbsoluteFill>;
 };
 
 // ---- A12b (Review 5 N1, 11 Dec): the measurement behind "about twice as fast", redrawn from the public per-model scores.
@@ -559,7 +560,7 @@ const AE_LEVEL = (() => { const F = AECI.filter((p) => p[3] === 'f');     // the
 const aeTrend = (x: number) => AE_LEVEL + (x < AE_BREAK ? AE_S0 : AE_S1) * (x - AE_BREAK);
 // QA 12 Dec: the plot starts at y 290 (was 250) so its 'AECI points' and today labels clear the three source lines (y 194-238), and
 // ends at 850 (was 860) so the 'Oct 2025' break label sits above the subtitle band
-const AP = {l: 230, r: 1560, t: 290, b: 850}, AX0 = 2024, AX1 = 2027, AY0 = 110, AY1 = 200;
+const AP = {l: 230, r: 1560, t: 290, b: 790}, AX0 = 2024, AX1 = 2027, AY0 = 110, AY1 = 200;
 const axp = (x: number) => AP.l + ((x - AX0) / (AX1 - AX0)) * (AP.r - AP.l), ayp = (v: number) => AP.b - ((v - AY0) / (AY1 - AY0)) * (AP.b - AP.t);
 const AE_PRE = AECI.filter((p) => p[0] < AE_BREAK), AE_POST = AECI.filter((p) => p[0] >= AE_BREAK);
 const aeArrive = (i: number) => { const p = AECI[i]; if (p[0] < AE_BREAK) { const j = AE_PRE.indexOf(p); return 0.10 + (1.05 * j) / (AE_PRE.length - 1); }
@@ -608,5 +609,5 @@ export const ChartAeci: React.FC = () => {
     <Caption lines={["AECI = Anthropic's version of the Epoch Capabilities Index · scores: Kaplan, Anthropic, 4 Dec 2026 · models dated at internal release",
       'hollow = below the frontier, not in the trend · trend slopes and break (3 Oct 2025): Jones et al., Anthropic Institute WP 2026-04',
       "METR's estimate: report of 5 Nov 2026 (assessment Aug–Oct 2026) · Anthropic's: AI R&D Risk Update, 10 Dec 2026, p. 8 · linear axes"]} />
-  </Svg><Title t="Anthropic capability index" sub="data to 4 Dec 2026 · Anthropic's best model at each date" /></AbsoluteFill>;
+  </Svg><Title t="Anthropic capability index" sub="data to 4 Dec 2026 · Anthropic's best model at each date · index points (not from zero)" /></AbsoluteFill>;
 };

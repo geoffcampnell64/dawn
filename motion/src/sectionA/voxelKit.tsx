@@ -30,8 +30,9 @@ export const BigDate: React.FC<{year: number; op: number; sub?: string; subC?: s
 
 // the timeline: linear, a window [y0, y1] that can zoom; history solid, simulation dashed ink from the "today" mark
 export type TLEvent = {y: number; top?: string; bottom?: string; c: string; op: number};
-const AX = {x0: 120, x1: 1800, y: 872};                 // G9 (Review 6): the rule and all its labels sit above the subtitle band (y < 920)
-export const Timeline: React.FC<{win: [number, number]; year: number; events: TLEvent[]; op?: number}> = ({win, year, events, op = 1}) => {
+const AX0 = {x0: 120, x1: 1800, y: 872};                 // G9 (Review 6): the rule and all its labels sit above the subtitle band (y < 920)
+export const Timeline: React.FC<{win: [number, number]; year: number; events: TLEvent[]; op?: number; y?: number}> = ({win, year, events, op = 1, y: axY}) => {
+  const AX = {...AX0, y: axY ?? AX0.y};   // review_dataviz #2: CubeZone lifts its rule out of the subtitle band
   const X = (y: number) => AX.x0 + (AX.x1 - AX.x0) * (y - win[0]) / (win[1] - win[0]);
   const inWin = (y: number) => X(y) >= AX.x0 - 1 && X(y) <= AX.x1 + 1;
   const clampX = (y: number) => Math.max(AX.x0, Math.min(AX.x1, X(y)));

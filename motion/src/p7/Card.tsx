@@ -9,6 +9,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
 import {CardSub, PHYS_X} from '../type/HeatFrames';
 import {ease, F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
+import {THINK_LABEL, THINK_X} from '../lib/series';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], {...clamp, easing: ease});
@@ -30,13 +31,13 @@ const Ruler: React.FC<{s: number; y: number}> = ({s, y}) => {
       {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((yr) => (
         <line key={yr} x1={x(yr)} x2={x(yr)} y1={y - (yr % 5 === 0 ? 14 : 7)} y2={y + (yr % 5 === 0 ? 14 : 7)} strokeOpacity={0.7} />
       ))}
-      <rect x={x(2028.8)} y={y - 3} width={(x(PHYS_X) - x(2028.8)) * fade(s, 0.8, 2.6)} height={6} fill={GAP} stroke="none" />
+      <rect x={x(THINK_X)} y={y - 3} width={(x(PHYS_X) - x(THINK_X)) * fade(s, 0.8, 2.6)} height={6} fill={GAP} stroke="none" />
       {/* the cursor travels from today to the crossover and stops there */}
       <line x1={cur} x2={cur} y1={y - 44} y2={y + 44} strokeWidth={2} />
     </g>
     <g opacity={o} style={{...mono, paintOrder: 'stroke'}} fill={INK} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">
       {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={DIM}>{yr}</text>)}
-      <text x={x(2028.8)} y={y - 54} textAnchor="middle">thinking · late 2028</text>
+      <text x={x(THINK_X)} y={y - 54} textAnchor="middle">{`thinking · ${THINK_LABEL}`}</text>
       <text x={x(PHYS_X)} y={y - 54} textAnchor="end">physical · around 2040</text>
     </g>
   </svg>;

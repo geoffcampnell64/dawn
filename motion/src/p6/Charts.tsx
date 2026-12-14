@@ -9,6 +9,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import climate from './data/climate.json';
+import {SimTag} from '../lib/SimTag';
 import co2 from './data/co2_mlo.json';
 import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 
@@ -100,14 +101,44 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
   const kSix = stage === 'sim' ? snap(u01(s, C.still! - 0.1, C.still! + 0.7)) : 0;
   const XR = xp(2042.1);
   const kPeak = stage === 'sim' ? fade(s, C.level! - 0.1, C.level! + 0.5) * (1 - fade(s, C.by! - 0.2, C.by! + 0.4)) : 0;
+  // Geoff 14 Dec (#99): under the line, a soft haze of gas rising slowly (warm ember-to-smoke, low contrast). Its density follows the
+  // emissions (a horizontal opacity ramp keyed to each year's value: thick on the 2019-2033 plateau, thinning as the line falls) and
+  // the simulated part is fainter, like its band. Deterministic: fixed-seed feTurbulence, moved upward by Part time only.
+  const hazeO = stage === 'sim' ? fade(s, C.sim! - 0.2, C.sim! + 0.8) : 0;
+  const hazePts = stage === 'sim' ? [...hist, ...simPts.slice(1)].filter(([x]) => x >= a.x0 - 1) : [];
+  const hazeD = hazePts.length > 1 ? path(hazePts, xp, yp) + `L${xp(hazePts[hazePts.length - 1][0]).toFixed(1)},${yp(0)}L${xp(hazePts[0][0]).toFixed(1)},${yp(0)}Z` : '';
+  const hazeStops = stage === 'sim' ? [...EMH.filter(([x]) => x >= a.x0 - 1 && x <= E25[0]), ...SIMN.slice(1).filter(([x]) => x <= 2041.5)] : [];
+  const hazeX0 = xp(a.x0), hazeX1 = xp(a.x1), hazeRise = Math.max(0, s - at) * 9;   // px/s upward; the finer layer rises 1.8x faster (parallax)
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath></defs>
+      <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath>
+        {hazeO > 0 && <>
+          {/* two layers of rising wisps: vertically stretched, thresholded noise (gaps between plumes), warm smoke to ember */}
+          {[['emHaze', 11, '0.010 0.0032', '1.9 -0.62'], ['emHaze2', 29, '0.018 0.0055', '2.2 -0.85']].map(([id, seed, bf, al]) => <filter key={id as string} id={id as string} filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H + 800}>
+            <feTurbulence type="fractalNoise" baseFrequency={bf as string} numOctaves={3} seed={seed as number} />
+            <feColorMatrix type="matrix" values={`0.55 0 0 0 0.36  0.12 0 0 0 0.25  0 0 0 0 0.2  0 0 0 ${al}`} />
+            <feGaussianBlur stdDeviation="2" />
+          </filter>)}
+          {/* thin at the top: the gas fades as it rises toward the line */}
+          <linearGradient id="emHazeUp" gradientUnits="userSpaceOnUse" x1={0} y1={P.b} x2={0} y2={P.t}><stop offset="0" stopColor="#FFF" /><stop offset="0.55" stopColor="#FFF" stopOpacity={0.7} /><stop offset="1" stopColor="#FFF" stopOpacity={0.15} /></linearGradient>
+          <mask id="emHazeUpMask" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect x={0} y={0} width={W} height={H} fill="url(#emHazeUp)" /></mask>
+          <linearGradient id="emHazeRamp" gradientUnits="userSpaceOnUse" x1={hazeX0} y1={0} x2={hazeX1} y2={0}>
+            {hazeStops.map(([x, v], i) => <stop key={i} offset={Math.max(0, Math.min(1, (xp(x) - hazeX0) / (hazeX1 - hazeX0)))} stopColor="#FFF"
+              stopOpacity={Math.pow(Math.max(0, v) / 45, 1.6) * (x > TODAY ? 0.55 : 1)} />)}
+          </linearGradient>
+          <mask id="emHazeMask" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><path d={hazeD} fill="url(#emHazeRamp)" /></mask>
+        </>}
+      </defs>
+      {hazeO > 0 && hazeD && <g clipPath="url(#em)"><g mask="url(#emHazeMask)" opacity={0.66 * hazeO}><g mask="url(#emHazeUpMask)">
+        <g transform={`translate(0 ${-hazeRise.toFixed(2)})`}><rect x={P.l} y={P.t - 60} width={P.r - P.l + 4} height={P.b - P.t + 500} filter="url(#emHaze)" /></g>
+        <g transform={`translate(0 ${(-hazeRise * 1.8).toFixed(2)})`} opacity={0.75}><rect x={P.l} y={P.t - 60} width={P.r - P.l + 4} height={P.b - P.t + 700} filter="url(#emHaze2)" /></g></g></g></g>}
       <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={fade(s, at, at + 0.4)} xo={xo} />
       <g clipPath="url(#em)">
         {hist.length > 1 && <path d={path(hist, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={histO} />}
         {stage !== 'history' && <path d={bandPath(simHead, stage === 'removal' ? 3 : 1, stage === 'removal' ? 4 : 2, xp, yp)} fill={HEAT.hot} fillOpacity={0.13 * simO} />}
         {stage !== 'history' && simPts.length > 1 && <path d={path(simPts, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" strokeLinejoin="round" opacity={simO} />}
+        {/* review_dataviz #99: 2025 -> today drawn solid (the GCB year-ahead projection), so the dash starts at the today marker */}
+        {stage !== 'history' && simPts.length > 1 && <path d={path(upTo(stage === 'removal' ? SIMG : SIMN, Math.min(simHead, TODAY)), xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={simO} />}
         {stage === 'removal' && remPts.length > 1 && <>
           <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(remPts[0][0])},${yp(0)}Z`} fill={STEEL} fillOpacity={0.16} />
           <path d={path(remPts, xp, yp)} fill="none" stroke={STEEL} strokeWidth={4} strokeDasharray="14 10" /></>}
@@ -139,22 +170,25 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
     </>}
     {stage === 'sim' && <>
       <Lab x={xp(2028.2)} y={yp(44.6) + 16} t="simulation" size={22} mono c={MIST} o={fade(s, C.stay! - 0.2, C.stay! + 0.3)} />
-      <Lab x={xp(2037.6)} y={yp(PEAKQ.g) - 72} t="rises, then levels off" size={30} center o={kPeak} />
+      {/* "rises, then levels off": cut (text audit: the dashed line shows the shape) */}
       <Lab x={XR + 26} y={yp(SEND.e) - 46} t={FR.word} size={56} o={fade(s, C.tf! + 0.3, C.tf! + 0.8)} />
       <Lab x={XR + 28} y={yp(SEND.e) + 22} t="of what we emit now" size={24} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
-      <Lab x={XR + 28} y={yp(SEND.e) + 56} t="net · end of 2040" size={20} mono c={MIST} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
+      <Lab x={XR + 28} y={yp(SEND.e) + 56} t={`net · ${SEND.e.toFixed(0)} Gt in 2040`} size={20} mono c={MIST} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
       <Lab x={XR + 26} y={yp(E25[1]) - 16} t={`today's 43, in ${FR.parts}`} size={18} mono c={MIST} o={kSix} />
     </>}
     {stage === 'removal' && <>
       <Lab x={XR + 24} y={yp(SEND.r) - 46} t="nearly 7" size={56} o={fade(s, C.year! - 0.5, C.year!)} />
       <Lab x={XR + 26} y={yp(SEND.r) + 18} t="removed a year" size={22} c={WHITE} o={fade(s, C.year! - 0.4, C.year! + 0.1)} />
       <Lab x={XR + 26} y={yp(SEND.r) + 48} t="simulation, end 2040" size={18} mono c={MIST} o={fade(s, C.year! - 0.4, C.year! + 0.1)} />
-      <Lab x={XR + 24} y={yp(SEND.g) - 40} t="emitted" size={22} mono c={MIST} o={simO} />
-      <Lab x={xp(2033)} y={yp(4) - 2} t="removal" size={22} mono c={STEEL} o={fade(s, C.four! - 0.4, C.four!)} />
+      {/* review_dataviz #105: this line is gross emissions (the earlier chart ended on net): say so, and show the sum */}
+      <Lab x={XR + 24} y={yp(SEND.g) - 64} t={`emitted (gross) ${SEND.g.toFixed(1)}`} size={22} mono c={MIST} o={simO} />
+      <Lab x={XR + 24} y={yp(SEND.g) - 34} t={`net ${SEND.e.toFixed(0)} = ${SEND.g.toFixed(1)} − ${SEND.r.toFixed(1)}`} size={20} mono c={MIST} o={fade(s, C.year! - 0.2, C.year! + 0.3)} />
+      <Lab x={xp(2029)} y={yp(4) - 2} t={`removed · ${SEND.r.toFixed(1)}`} size={22} mono c={STEEL} o={fade(s, C.four! - 0.4, C.four!)} />
     </>}
+    {stage !== 'history' && <SimTag at={(stage === 'sim' ? C.stay! : C.by!) - at} />}
     <Caption t={stage === 'history'
       ? 'Global Carbon Budget 2025 (Friedlingstein et al., ESSD), via Our World in Data · CO₂ from fossil fuels, industry and land-use change · linear axis'
-      : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation (climate layer on the Pact run; not a forecast) · end of 2040: ${stage === 'removal' ? `emitted ${SEND.g.toFixed(1)} Gt, removed ${SEND.r.toFixed(1)} Gt` : `net ${SEND.e.toFixed(1)} Gt, peak ${PEAKQ.g.toFixed(1)} Gt in ${Math.floor(PEAKQ.x - 0.25)}`} · linear axis`} o={fade(s, at, at + 0.4)} />
+      : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation, typical run that goes well (not a forecast) · end of 2040: ${stage === 'removal' ? `emitted ${SEND.g.toFixed(1)} Gt, removed ${SEND.r.toFixed(1)} Gt` : `net ${SEND.e.toFixed(1)} Gt, peak ${PEAKQ.g.toFixed(1)} Gt in ${Math.floor(PEAKQ.x - 0.25)}`} · linear axis`} o={fade(s, at, at + 0.4)} />
   </AbsoluteFill>;
 };
 
@@ -249,7 +283,7 @@ for (let x = XJ; x <= 2041.0001; x += 1 / 12) {
 }
 const PBAND = (climate.sim_band as number[][]).filter((r) => r[0] >= XJ - 0.3).map((r) => { const x = Math.max(r[0], XJ), u = Math.min(1, Math.max(0, (x - XJ) / (X_OFF0 - XJ))), off = OFF * (1 - u * u * (3 - 2 * u));
   return [x, r[5] + off, r[6] + off] as [number, number, number]; });
-const MLO_X0 = 1958, MLO_X1 = 2042, MLO_L = 120, MLO_R = 1790, HZ = 711, PPX = 4.6;  // 350 ppm on the sea horizon (row 711 of the frame)
+const MLO_X0 = 1958, MLO_X1 = 2042, MLO_L = 120, MLO_R = 1790, HZ = 711, PPX = 3.2;   // review_dataviz #106: 3.2 px/ppm so a true x axis at 310 ppm sits at y 839, above the subtitle band  // 350 ppm on the sea horizon (row 711 of the frame)
 const mx = (x: number) => MLO_L + (x - MLO_X0) / (MLO_X1 - MLO_X0) * (MLO_R - MLO_L);
 const my = (v: number) => HZ - (v - 350) * PPX;
 const mpath = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${mx(x).toFixed(1)},${my(v).toFixed(1)}`).join('');
@@ -283,8 +317,11 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
       <defs><filter id="mloGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter></defs>
       {/* the horizon = 350 ppm: a hairline at first, it brightens left to right on "three hundred and fifty" */}
       <g opacity={fade(s, at + 0.2, at + 0.8)}>
+        {/* review #106: a true x axis at 310 ppm (no data below the axis any more); 350 stays the named horizon line */}
+        <line x1={MLO_L} x2={MLO_R} y1={my(310)} y2={my(310)} stroke={WHITE} strokeWidth={1.5} strokeOpacity={0.7} />
+        {lab(MLO_R + 30, my(310) + 7, '310', 1)}
         <line x1={MLO_L} x2={MLO_R} y1={HZ} y2={HZ} stroke={WHITE} strokeWidth={1} strokeOpacity={0.35} />
-        {[1960, 1980, 2000, 2020, 2040].map((x) => <g key={x}><line x1={mx(x)} x2={mx(x)} y1={HZ} y2={HZ + 10} stroke={WHITE} strokeOpacity={0.7} />{lab(mx(x), HZ + 36, String(x), 1, 'middle')}</g>)}
+        {[1960, 1980, 2000, 2020, 2040].map((x) => <g key={x}><line x1={mx(x)} x2={mx(x)} y1={my(310)} y2={my(310) + 10} stroke={WHITE} strokeOpacity={0.7} />{lab(mx(x), my(310) + 34, String(x), 1, 'middle')}</g>)}
         {[400, 450].map((v) => <g key={v}><line x1={MLO_R + 6} x2={MLO_R + 22} y1={my(v)} y2={my(v)} stroke={WHITE} strokeOpacity={0.7} />{lab(MLO_R + 30, my(v) + 7, String(v), 1)}</g>)}
         {lab(MLO_R + 30, HZ + 7, '350', 1)}
       </g>
@@ -313,8 +350,9 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
     <Lab x={mx(PK.x) + 4} y={my(PK.p) - 92} t={String(Math.round(PK.p / 5) * 5)} size={60} right o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} shadow />
     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 62} t={`peak ${Math.floor(PK.x + 1e-6)} · simulation`} size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 90} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />
-    <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · late 1980s" size={34} right o={fade(s, C.late, C.eighties)} shadow />
-    <Lab x={mx(xEnd) - 18} y={my(400) - 20} t="far harder" size={28} right o={fade(s, C.far, C.harder)} shadow />
-    <Caption t={`CO2: NOAA GML monthly means Mar 1958-Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical good run; not a forecast) joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} w={1300} />
+    <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · 1988" size={34} right o={fade(s, C.late, C.eighties)} shadow />
+    {/* "far harder": cut (text audit: narration echo) */}
+    <SimTag at={C.sim - at} />
+    <Caption t={`CO₂: NOAA GML monthly means, Mar 1958 to Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation, typical run that goes well (not a forecast), joined to the measured trend; peak about ${Math.round(PK.p / 5) * 5} ppm (${PK.p.toFixed(1)}) in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} w={1300} />
   </AbsoluteFill>;
 };

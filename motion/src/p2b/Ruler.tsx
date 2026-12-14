@@ -25,6 +25,7 @@ const machineShare = (yr: number) => { const y = Math.max(2027, Math.min(2032.99
 const SH = {lo: Y0 - 40, hi: Y0 - 340};                 // 0% and 100% of all work hours
 const ys = (share: number) => SH.lo + (SH.hi - SH.lo) * share;
 const COOL = '#3FA7C9';
+const CROSS = (() => { for (let y = 2027; y < 2032; y += 0.001) if (machineShare(y) >= 0.5) return y; return 2028.6; })();   // shares cross (about 2028.6)
 
 export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at}) => {
   const t = useT(at);
@@ -78,18 +79,23 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
       {lc && <g opacity={a(lc.laws - 0.2)}><line x1={xp(TODAY) + 10} x2={xp(TODAY) + 10 + (xp(2030) - xp(TODAY) - 10) * snap(u01(t, lc.laws, lc.y2030 + 0.4))} y1={Y0 - 420} y2={Y0 - 420} stroke={EMB.hot} strokeWidth={3} />
         <line x1={xp(2030)} x2={xp(2030)} y1={Y0 - 440} y2={Y0} stroke={EMB.hot} strokeWidth={2} opacity={snap(u01(t, lc.y2030, lc.y2030 + 0.3))} /></g>}
     </svg>
-    <Head t={pc ? 'Before it arrives' : 'While people still have leverage'} sub="linear axis" o={a(at, 0.01)} />
+    <Head t={pc ? 'Before superintelligence arrives' : "People's share of all work, 2026 to 2032"} sub={pc ? 'Dec 2026 to 2032' : ''} o={a(at, 0.01)} />
     <Lab x={BAND.x + BAND.w + 20} y={Y0 - BAND.h - 4} t="superintelligence · 2028 or 2029" size={30} />
     <Lab x={BAND.x + BAND.w + 20} y={Y0 - BAND.h + 40} t="this film's premise" size={20} mono c={MIST} />
     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 150} t="the Pact today:" size={24} o={a(pc.none)} right />}
     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 116} t="almost none exists" size={24} o={a(pc.none)} right />}
-    {pc && <Lab x={xp(TODAY) + 52} y={Y0 - BAND.h - 58} t="has to be in place before" size={30} o={a(pc.before + 0.5)} />}{/* QA 12 Dec: above the premise box (was Y0 - 240, across its top edge) */}
-    {lc && <Lab x={xp(TODAY) + 30} y={SH.hi - 58} t="people's share of all work: their leverage" size={24} c={EMB.hot} o={a(at + 0.4)} />}
+    {lc && <Lab x={xp(TODAY) + 30} y={SH.hi - 58} t="people's share of all work hours" size={24} c={EMB.hot} o={a(at + 0.4)} />}
     {lc && <Lab x={R - 4} y={SH.hi - 58} t="work done by AI and robots" size={24} c={COOL} right o={a(at + 2.6)} />}
     {lc && <Lab x={L - 14} y={SH.hi - 12} t="100%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
     {lc && <Lab x={L - 14} y={SH.lo - 12} t="0%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
     {lc && <Lab x={xp(TODAY) + 20} y={Y0 - 470} t="laws on sharing the gains: passed before 2030" size={30} o={a(lc.laws)} />}
-    <SimTag at={0.3} />
-    <Caption t={lc ? "Shares of all work hours a year (thinking and physical), the film's simulation (wargame v5, run 4316). Premise dates as in Part One." : "Premise dates as in Part One (AI Futures Project forecasts, Nov 2026, and the film's simulation). Illustrative."} o={a(at, 0.3)} />
+    {/* review #33: premise dates are the film's assumption, not simulation output, so the tag shows only on the simulated shares */}
+    {lc && <SimTag at={0.3} />}
+    {lc && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: `960px ${Y0}px`, opacity: a(at + 3.2)}}>
+      {/* review #34: the crossing of the two shares is labelled (a leader to the crossing; no added ring) */}
+      <line x1={xp(CROSS) + 12} y1={ys(0.5) - 12} x2={xp(CROSS) + 34} y2={ys(0.5) - 80} stroke={WHITE} strokeWidth={1.5} />
+    </svg>}
+    {lc && <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 2px #000'}}><Lab x={xp(CROSS) + 34} y={ys(0.5) - 118} t="machines do most of the work · 2028" size={26} o={a(at + 3.2)} /></div>}
+    <Caption t={lc ? "Shares of all work hours a year, thinking and physical · this film's simulation, typical run that goes well" : "Premise dates as in Part One (AI 2027 scenario; Anthropic economists, Dec 2026) · illustrative"} o={a(at, 0.3)} />
   </AbsoluteFill>;
 };

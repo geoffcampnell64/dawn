@@ -81,7 +81,7 @@ export const GeneDrive: React.FC<{at: number}> = () => {
     <div style={{position: 'absolute', left: 110, top: 70, width: 820, opacity: def}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 56, color: TRAIT}}>Gene drive</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 28, color: PAPER, lineHeight: 1.3, marginTop: 10}}>
-        a gene that copies itself onto the partner chromosome, so nearly every offspring inherits it, not half</div>
+        a gene that copies itself onto the partner chromosome, so nearly every offspring inherits it (normally half do)</div>
     </div>
     {/* labels on the chromosome pair */}
     <Lab x={HX0} y={HY[0] - AMP - 46} t="copy from one parent: carries the drive" size={21} mono c={TRAIT} o={hel * (1 - 0.6 * wait)} />
@@ -108,15 +108,21 @@ export const GeneDrive: React.FC<{at: number}> = () => {
         {nN > 0.2 && <text x={gx(Math.min(G1, nN)) + 12} y={gy(NORMAL[0]) + 34} textAnchor="end" fill={WILD} fontFamily={F_MACHINE} fontSize={21} opacity={(1 - wait) * fade(t, 32.9, 33.2)}>normal inheritance: stays put</text>}
         <path d={pathOf(DRIVE, nD)} fill="none" stroke={TRAIT} strokeWidth={4.5} opacity={1 - 0.55 * wait} />
         {nD > 0.2 && nD < G1 && <circle cx={gx(nD)} cy={gy(at(DRIVE, nD))} r={7} fill={TRAIT} />}
-        <text x={gx(G1)} y={gy(1) + 34} textAnchor="end" fill={TRAIT} fontFamily={F_MACHINE} fontSize={22} opacity={fade(t, 33.9, 34.2) * (1 - 0.55 * wait)}>gene drive: the whole population</text>
+        <text x={gx(G1)} y={gy(0.86)} textAnchor="end" fill={TRAIT} fontFamily={F_MACHINE} fontSize={22} opacity={fade(t, 33.9, 34.2) * (1 - 0.55 * wait)}>gene drive: the whole population</text>
+        {/* review_dataviz #49: the 25% start shown once, in the empty band below it */}
+        <text x={gx(0) + 12} y={gy(0.25) + 32} fill={PAPER} fontFamily={F_MACHINE} fontSize={20} opacity={fade(t, 32.6, 33.0)}>start: 25% carry it</text>
         {/* the two designs that must be proven first (illustrative, dashed) */}
         <path d={pathOf(LIMITED, nL)} fill="none" stroke={LIMIT} strokeWidth={3.5} strokeDasharray="12 8" />
         {nL > 0.2 && nL < G1 && <circle cx={gx(nL)} cy={gy(at(LIMITED, nL))} r={6} fill={LIMIT} />}
-        <text x={gx(4.2)} y={gy(Math.max(...LIMITED)) - 16} fill={LIMIT} fontFamily={F_MACHINE} fontSize={21} opacity={fade(t, 36.2, 36.5)}>limits itself: spreads, then fades out</text>
+        {/* review #49: labels moved into the empty area right of the curves, with leader lines */}
+        <g opacity={fade(t, 36.2, 36.5)}><line x1={gx(8.3) - 6} y1={gy(0.66) - 6} x2={gx(6) + 6} y2={gy(at(LIMITED, 6)) - 4} stroke={LIMIT} strokeWidth={1.2} />
+          <text x={gx(8.3)} y={gy(0.70)} fill={LIMIT} fontFamily={F_MACHINE} fontSize={21}>limits itself:</text>
+          <text x={gx(8.3)} y={gy(0.70) + 26} fill={LIMIT} fontFamily={F_MACHINE} fontSize={21}>spreads, then fades out</text></g>
         <path d={pathOf(REVERSED, nR)} fill="none" stroke={UNDO} strokeWidth={3.5} strokeDasharray="12 8" />
         {nR > 5 && <g opacity={fade(t, 37.4, 37.6)}><line x1={gx(5)} x2={gx(5)} y1={gy(0)} y2={gy(1) + 40} stroke={UNDO} strokeWidth={1.5} />
-          <text x={gx(5) + 10} y={gy(0.12)} fill={UNDO} fontFamily={F_MACHINE} fontSize={20}>second drive released</text></g>}
-        <text x={gx(G1)} y={gy(0.06) - 4} textAnchor="end" fill={UNDO} fontFamily={F_MACHINE} fontSize={21} opacity={fade(t, 37.9, 38.2)}>reversed: back to wild</text>
+          <text x={gx(5) - 10} y={gy(0.97)} textAnchor="end" fill={UNDO} fontFamily={F_MACHINE} fontSize={20}>second drive released</text></g>}
+        <g opacity={fade(t, 37.9, 38.2)}><line x1={gx(8.3) - 6} y1={gy(0.42) - 6} x2={gx(7) + 6} y2={gy(at(REVERSED, 7)) - 4} stroke={UNDO} strokeWidth={1.2} />
+          <text x={gx(8.3)} y={gy(0.42)} fill={UNDO} fontFamily={F_MACHINE} fontSize={21}>reversed: back to wild</text></g>
       </g>
     </svg>
     {/* "have been proven" */}

@@ -6,6 +6,7 @@ import {Parallax} from '../parallax/Parallax';
 import {onScreen} from '../credits';
 import {toNew, toOld} from './time';
 import {SimTag as LibSimTag} from '../lib/SimTag';
+import {ForecastTag as LibForecastTag} from '../lib/ForecastTag';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
@@ -90,3 +91,5 @@ export {W, H, FPS, F_MACHINE, F_NARRATOR};
 // G10 (docs/viz_audit.md §3): the film's one simulated-claim tag (lib/SimTag), top-right. `at` is in v03 time like every P3B literal.
 export const SimTag: React.FC<{at: number; label?: string; busy?: boolean}> = ({at, label, busy}) =>
   <LibSimTag at={toNew(at) - React.useContext(ShotStart)} label={label} busy={busy} />;
+// review_dataviz §3.4: the expert-forecast mark (lib/ForecastTag), same place and timebase as SimTag
+export const ForecastTag: React.FC<{at: number}> = ({at}) => <LibForecastTag at={toNew(at) - React.useContext(ShotStart)} />;

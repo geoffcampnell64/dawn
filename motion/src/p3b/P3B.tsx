@@ -6,7 +6,7 @@ import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
 import {L} from '../p3a/timing';
 import {LIVE_END, liveStart, toNew, toOld, w, wl} from './time';
-import {Clip, Says, ShotStart, SimTag, Source, Still25} from './kit';
+import {Clip, ForecastTag, Says, ShotStart, SimTag, Source, Still25} from './kit';
 import {Ageing, Averted, LifeExp, Mice} from './Charts';
 import {Antibiotics, Flu, Tb} from './TbFlu';
 import {Body, Cervical, EndoScan, HeartStroke, Lowest, Meds} from './Review6';
@@ -52,7 +52,7 @@ const SHOTS: Shot[] = [
   {at: 39.0, end: 44.55, el: (at) => <Pushback at={at} part="b" />},
   // "... as more children reaching school age." Real footage (Pixabay 292155; credit in the description)
   {at: 44.55, end: 46.7, el: () => <><Clip src="p3b/school.mp4" from={2.0} push={0.04} />
-    <Says at={44.65} big="more children reaching school age" small="every region cleared, within a few years" until={46.7} /><SimTag at={44.65} /></>},
+    <Says at={44.65} big="more children reaching school age" small="every region cleared, within a few years" until={46.7} /><ForecastTag at={44.65} /></>},
   // "Tuberculosis follows in the early 2030s, with a cure that takes one or two months instead of four to six," (Review 6: TB itself + a pill calendar)
   {at: 46.7, end: 52.95, el: () => <Tb />},
   // "followed by a universal flu vaccine" (a flu virus)
@@ -69,9 +69,9 @@ const SHOTS: Shot[] = [
   // "They're also there at three in the morning, in any language, when a child's fever won't come down."
   {at: NIGHT_AT, end: 87.9, el: (at) => <><Night at={at} /><SimTag at={NIGHT_AT} /></>},
   // "By the mid-2030s, anyone who wants one can wear a small sensor that tracks their health continuously and flags trouble ..." (N40)
-  {at: 87.9, end: WEAR_END, el: (at) => <><Wearables at={at} /><SimTag at={87.9} /></>},
+  {at: 87.9, end: WEAR_END, el: (at) => <><Wearables at={at} />{/* review #55: illustration, no tag */}</>},
   // "Sensors that read the genetic material in sewage and airport air around the world spot a never-before-seen virus or bacterium within a week"
-  {at: WEAR_END, end: 101.0, el: (at) => <><Outbreak at={at} /><SimTag at={WEAR_END} /></>},
+  {at: WEAR_END, end: 101.0, el: (at) => <><Outbreak at={at} />{/* review #56: illustration, no tag */}</>},
   // "Buildings clean their air the way cities have treated their water for a century."
   {at: 101.0, end: 105.6, el: () => <><Still25 img="p3b/air.jpg" push={0.08} drift={[0.014, 0.006]} /><Source t="Air-handling units on a building roof · hpgruesen, Pixabay" /></>},
   // L79 "Women were under-studied ... under-funded." (Review 6: less time on the consultation clip)
@@ -80,7 +80,7 @@ const SHOTS: Shot[] = [
   // "Endometriosis affects roughly one in ten women of reproductive age, often with severe pain, and in many countries" (imaging)
   {at: 112.2, end: 119.6, el: () => <EndoScan />},
   // "... it still takes seven to ten years to diagnose ... that wait falls to months."
-  {at: 119.6, end: 133.6, el: (at) => <><EndoCalendar at={at} /><SimTag at={125.4} /></>},
+  {at: 119.6, end: 133.6, el: (at) => <><EndoCalendar at={at} /><ForecastTag at={125.4} /></>},
   // "Cervical cancer kills around three hundred and fifty thousand women a year ... vaccination, screening and treatment ..."
   {at: 133.6, end: 145.5, el: () => <Cervical />},
   // L81 "Heart disease and stroke are the biggest killers, taking about sixteen million lives a year ... high blood pressure."

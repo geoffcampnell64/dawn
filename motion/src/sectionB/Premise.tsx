@@ -351,7 +351,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
       <AbsoluteFill>{canvas}</AbsoluteFill>
       <Svg>
         {tipA > 0.01 && <g opacity={tipA * (1 - 0.35 * fanA)}>
-          <KT x={tipX - 18} y={tipY + 40} t={`2040 · ${fmt(val(2040))}`} size={26} mono anchor="end" />
+          <KT x={tipX - 18} y={tipY + 40} t={`start of 2040 · ${fmt(val(2040))}`} size={26} mono anchor="end" />
           <KT x={tipX - 18} y={tipY + 70} t="a typical run that goes well" size={22} anchor="end" />
         </g>}
         {fanA > 0.01 && <g opacity={fanA}>

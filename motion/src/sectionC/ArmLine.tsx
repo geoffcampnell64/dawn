@@ -209,16 +209,17 @@ export const HumanoidsH2: React.FC<{t0: number}> = ({t0}) => {
   const rise = snap((T - cHum) / (cNew - cHum)), cBuilt = cShipE + 0.5;
   return <AbsoluteFill style={{background: '#000'}}>
     <Canvas draw={draw} deps={[T]} />
-    <TitleA t="Humanoids shipped in 2026" sub="1 mint voxel = 1 humanoid" a={fadeIn(T, cHum - 0.2, 0.5)} />
+    <TitleA t="Humanoids shipped in 2026" sub="1 green block = 1 humanoid" a={fadeIn(T, cHum - 0.2, 0.5)} />
     <Turntable x={200} y={640 + 0.25 * 150 * (1 - rise)} pxm={150} f={(T - cHum) * FPS + 24} a={fadeIn(T, cHum, 0.4)} />
     <L x={200} y={660} t="one humanoid · 1.73 m" a={rise} size={20} mono anchor="c" />
     <Lead pts={[[1416, 250], [1330, 250], [1215, 440]]} a={fadeIn(T, c60)} dot={MINT} />
     <L x={1430} y={230} t="about 60,000 humanoids" a={fadeIn(T, c60)} size={32} c={MINT} />
-    <L x={1430} y={272} t="shipped in 2026 · a year's shipments" a={fadeIn(T, cShip)} size={22} mono c={WHITE} />
+    <L x={1430} y={272} t="shipped in 2026 (full-year forecast)" a={fadeIn(T, cShip)} size={22} mono c={WHITE} />
     <L x={1430} y={330} t="Chinese companies: over 97%" a={fadeIn(T, cCh)} size={26} />
     <L x={1430} y={366} t="of shipments, first half of 2026" a={fadeIn(T, cCh)} size={20} mono c={STEEL_L} />
-    <Lead pts={[[1346, 900], [1300, 900], [1240, 770]]} a={fadeIn(T, cBuilt)} dot={EMBER} />
-    <L x={1360} y={880} t="a stadium built for 60,000 people" a={fadeIn(T, cBuilt)} size={28} c={EMBER} />
+    {/* review_dataviz #14: out of the subtitle band, above the stadium */}
+    <Lead pts={[[940, 304], [940, 340]]} a={fadeIn(T, cBuilt)} dot={EMBER} />
+    <L x={940} y={280} t="a stadium built for 60,000 people" a={fadeIn(T, cBuilt)} size={28} c={EMBER} anchor="c" />
     <Cap t={'humanoids: Smart Analytics Global, Aug 2026 (H1 2026 shipments ≈19,100, >97% by Chinese makers; full-year 2026 forecast ≈60,000) · model of a generic 60,000-seat stadium, every seat drawn · Apptronik Apollo'} a={fadeIn(T, cHum, 0.5)} />
   </AbsoluteFill>;
 };

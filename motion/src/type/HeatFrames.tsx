@@ -6,6 +6,7 @@ import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F_ARCHIVE, F_MACHINE, F_NARRATOR, FPS, H, W, ease} from '../lib/theme';
 import {SPACE, SPECTRAL, THERMAL, Stop, blotch, grain, groundV, lut, paintField, rim, vnoise} from '../lib/thermal';
+import {THINK_LABEL, THINK_X} from '../lib/series';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], {...clamp, easing: ease});
@@ -79,7 +80,7 @@ export const Ruler: React.FC<{s: number; part: number; y: number; ink: string; d
       </g>
       <g opacity={o * mm} stroke={ink} strokeWidth={1.5}>
         {/* the gap between the crossovers: a flat bar in DOG11 red, no halo */}
-        <rect x={x(2028.8)} y={y - 3} width={(x(PHYS_X) - x(2028.8)) * fade(s, 0.8, 2.6)} height={6} fill={gap} stroke="none" />
+        <rect x={x(THINK_X)} y={y - 3} width={(x(PHYS_X) - x(THINK_X)) * fade(s, 0.8, 2.6)} height={6} fill={gap} stroke="none" />
         {/* this Part's span: two thin brackets */}
         {[a, b].map((v, i) => <path key={i} d={`M${x(v) + (i ? -10 : 10)},${y - 44} H${x(v)} V${y + 44} H${x(v) + (i ? -10 : 10)}`} fill="none" />)}
       </g>
@@ -87,7 +88,7 @@ export const Ruler: React.FC<{s: number; part: number; y: number; ink: string; d
         {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={dim}>{yr}</text>)}
       </g>
       <g opacity={o * mm} style={{...mono, paintOrder: 'stroke'}} fill={ink} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">   {/* keyline: legible where the lifted ruler crosses the heat limb */}
-        <text x={x(2028.8)} y={y - 54} textAnchor="middle">thinking · late 2028</text>
+        <text x={x(THINK_X)} y={y - 54} textAnchor="middle">{`thinking · ${THINK_LABEL}`}</text>
         <text x={x(PHYS_X)} y={y - 54} textAnchor="end">physical · around 2040</text>
       </g>
     </svg>
@@ -114,7 +115,7 @@ export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: '
         let v = 0.02 + 0.05 * (y / H) + 0.02 * vnoise(x / 300, y / 220, s * 0.4);
         const d = Math.hypot(x - cx, y - cy) - R * 0.35;
         v = Math.max(v, 0.86 * Math.exp(-Math.max(0, d) / (R * 0.55)));
-        const c1 = xr(2028.8), c2 = c1 + (xr(PHYS_X) - c1) * capGrow;
+        const c1 = xr(THINK_X), c2 = c1 + (xr(PHYS_X) - c1) * capGrow;
         if (capGrow > 0) v = Math.max(v, 0.9 * Math.exp(-Math.max(0, capsule(x, y, c1, c2, ry, 9)) / 4));
         return v;
       }

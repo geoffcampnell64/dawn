@@ -64,7 +64,7 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
       <div style={{position: 'absolute', left: 1440 + 8 * Math.sin(t * 5), top: 406 + 128 * cur, width: 0, height: 0,
         borderLeft: '14px solid transparent', borderRight: '14px solid transparent', borderTop: `40px solid ${EMB.hot}`, transform: 'rotate(-35deg)', opacity: fade(t, at + 0.2, at + 0.5)}} />
     </AbsoluteFill>
-    <Lab x={110} y={80} t="where do your representatives stand?" size={38} o={fade(t, at, at + 0.4)} />
+    <Lab x={110} y={80} t="Your representative's record" size={38} o={fade(t, at, at + 0.4)} />
     <Steps on="inform" o={fade(t, at + 0.1, at + 0.5)} />
     <Caption t="Illustrative: a representative's public record (no real person)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
   </AbsoluteFill>;
@@ -92,7 +92,7 @@ export const Letter: React.FC<{at: number; end: number}> = ({at, end}) => {
         <div style={{position: 'absolute', left: 70, bottom: 46, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '112%', fontSize: 30, color: '#5A4636', opacity: sign}}>Yours, a constituent</div>
       </div>
     </AbsoluteFill>
-    <Lab x={110} y={80} t="one question, to whoever represents you" size={38} o={fade(t, at, at + 0.4)} />
+    {/* "one question, to whoever represents you": cut (text audit: the letter shows it) */}
     <Steps on="write" o={fade(t, at + 0.1, at + 0.5)} />
   </AbsoluteFill>;
 };
@@ -125,7 +125,7 @@ export const Ballot: React.FC<{at: number; end: number}> = ({at, end}) => {
         </div>)}
       </div>
     </AbsoluteFill>
-    <Lab x={110} y={80} t="vote for candidates who back the treaties and reforms" size={38} o={fade(t, at, at + 0.4)} />
+    {/* "vote for candidates who back the treaties and reforms": cut (text audit: L137 word for word; the ballot shows it) */}
     <Steps on="vote" o={fade(t, at + 0.1, at + 0.5)} />
     <Caption t="Illustrative ballot (no real candidates)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
   </AbsoluteFill>;

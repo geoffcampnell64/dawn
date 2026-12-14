@@ -36,6 +36,8 @@ export const Race: React.FC = () => {
     {[0, 1, 2, 3, 4, 5, 6, 7].map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={832} y2={848} stroke={DAY.mute} />
       <Tag x={xp(y)} y={874} t={y === 0 ? 'ordered' : `${y} yr`} size={20} c={DAY.mute} anchor="middle" mono /></g>)}
     <line x1={xp(clock)} x2={xp(clock)} y1={300} y2={840} stroke={DAY.ink} strokeWidth={1.5} opacity={0.5} />
+    {/* review_dataviz #69: the running clock is labelled */}
+    <Tag x={xp(clock) - 8} y={296} t="time since the order" size={20} c={DAY.ink} anchor="end" mono />
     <Tag x={P.l - 30} y={yC + 10} t="AI chips" size={34} anchor="end" c={DAY.ink} />
     <Tag x={P.l - 30} y={yC + 40} t="a new generation every year" size={19} anchor="end" c={DAY.mute} mono />
     {[1, 2, 3, 4, 5, 6, 7].map((y) => { const a = snap(u01(clock, y - 0.15, y + 0.15)); return a > 0 && <ChipIcon key={y} x={xp(y)} y={yC} s={0.6 + 0.4 * a} o={a} />; })}
@@ -52,7 +54,7 @@ export const Race: React.FC = () => {
     <line x1={xp(0)} x2={xp(clock)} y1={yG + 80} y2={yG + 80} stroke={DAY.slate} strokeWidth={2} opacity={0.6} />
   </Svg>
     <DayTitle t="Chips arrive faster than power" sub="from the day each is ordered · linear time" />
-    <Svg><Src t="Chips: a new data-centre GPU generation each year (Nvidia roadmap 2024–28) · gas plants: ~5–7 years order to power, with turbine backlogs (2025 reports)" /></Svg>
+    <Svg><Src t="Chips: a new data-centre GPU generation each year (Nvidia roadmap 2024–28) · gas plants: about 5–7 years from order to power, with turbine backlogs (2025 reports)" /></Svg>
   </AbsoluteFill>;
 };
 
@@ -97,7 +99,7 @@ export const Bet: React.FC = () => {
       <Tag x={P.l - 14} y={yp(v) + 7} t={String(v)} size={19} c={DAY.mute} anchor="end" mono /></g>)}
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
     <Tag x={P.l} y={P.t - 26} t="CO₂ from the race's gas plants still in the air" size={26} c={DAY.ink} />
-    <Tag x={P.l} y={P.t - 2} t="in years of their full output" size={18} c={DAY.mute} mono />
+    <Tag x={P.l} y={P.t - 2} t="CO₂ still in the air, in years' worth of the plants' emissions" size={18} c={DAY.mute} mono />
     {ticks.map((y) => <g key={y} opacity={tickO}><line x1={xp(y)} x2={xp(y)} y1={P.b} y2={P.b + 8} stroke={DAY.mute} />
       <Tag x={xp(y)} y={P.b + 34} t={String(y)} size={19} c={DAY.mute} anchor="middle" mono /></g>)}
     <line x1={xp(2026 + 11 / 12)} x2={xp(2026 + 11 / 12)} y1={P.t + 20} y2={P.b} stroke={DAY.ink} strokeWidth={1} opacity={0.45 * (1 - z)} />
@@ -119,7 +121,7 @@ export const Bet: React.FC = () => {
       <Tag x={P.r + 20} y={yp(at(AIR_G, 2527)) + 28} t="if the bet pays: far less" size={20} c={AMBER} mono /></g>
   </Svg>
     <DayTitle t="The bet" sub={z > 0.5 ? 'illustrative · linear time, zoomed out to five centuries' : 'natural gas now, clean power later · illustrative · linear time'} />
-    <Svg><Src t="Gas plant design life ~40 years (IEA) · CO₂ remaining: IPCC carbon-cycle impulse response (Joos et al. 2013, multi-model mean) · emission shapes illustrative" /></Svg>
+    <Svg><Src t="Gas plant design life about 40 years (IEA) · CO₂ remaining: IPCC carbon-cycle impulse response (Joos et al. 2013, multi-model mean) · emission shapes illustrative" /></Svg>
   </AbsoluteFill>;
 };
 
@@ -162,7 +164,7 @@ export const Price: React.FC = () => {
       {/* A: the panel */}
       <g opacity={1 - B}>
         <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
-        <g opacity={to}>{yt.map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.35} />
+        <g opacity={to}>{yt.filter((v) => v <= Y1 * 1.02).map((v) => <g key={v}>{/* review_dataviz #74: during the rescale, ticks above the axis top are dropped (they piled up at the clamp and mislabelled the curve) */}<line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.35} />
           <Tag x={P.l - 16} y={yp(v) + 7} t={z < 0.5 ? `$${v}` : `$${v.toFixed(2)}`} size={19} c={DAY.mute} anchor="end" mono /></g>)}
           {xt.map((x) => <Tag key={x} x={xp(x)} y={P.b + 36} t={String(x)} size={19} c={DAY.mute} anchor="middle" mono />)}</g>
         <svg x={P.l} y={P.t - 40} width={P.r - P.l + 4} height={P.b - P.t + 41} viewBox={`${P.l} ${P.t - 40} ${P.r - P.l + 4} ${P.b - P.t + 41}`}>
@@ -218,6 +220,7 @@ export const Capacity: React.FC = () => {
   const draw = lerp(X0, 2026.5, smooth(u01(s, C.fleet - 0.3, C.three + 0.6)));
   const meas = CAP.filter(([x]) => x <= Math.min(draw, 2025)).concat(draw < 2025 ? [[draw, capAt(draw)]] : []);
   const est = draw > 2025 ? CAP_EST.filter(([x]) => x <= draw).concat([[draw, capAt(draw)]]) : [];
+  const CELL = xp(2013) - xp(2011), G = 2.5, CH = 9;                       // #76: cell pitch = 2 years; backsheet gap; chamfer
   const ar = (p: [number, number][]) => p.length < 2 ? '' : `M${xp(p[0][0])},${P.b}` + p.map(([x, v]) => `L${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('') + `L${xp(p[p.length - 1][0])},${P.b}Z`;
   const ln = (p: [number, number][]) => pathOf(p.map(([x, v]) => [xp(x), yp(v)]));
   const three = fade(s, C.three - 0.1, C.three + 0.4), early = fade(s, C.early - 0.1, C.early + 0.4), was = fade(s, C.four - 0.3, C.four + 0.3);
@@ -229,8 +232,25 @@ export const Capacity: React.FC = () => {
     {[1, 2].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.4} />
       <Tag x={P.l - 16} y={yp(v) + 7} t={`${v} TW`} size={20} c={DAY.mute} anchor="end" mono /></g>)}
     {[2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026].map((x) => <Tag key={x} x={xp(x)} y={P.b + 36} t={String(x)} size={19} c={DAY.mute} anchor="middle" mono />)}
-    <path d={ar(meas)} fill="url(#pvF)" />
-    {est.length > 1 && <path d={ar(est)} fill="url(#pvE)" />}
+    {/* Geoff 14 Dec (#76): the area is a solar panel surface. Monocrystalline cells (deep blue-black, small chamfered corners,
+        faint silver busbars) on a light backsheet, one cell = 2 years wide and as many px tall, the grid anchored on the axes so
+        whole cells sit on the baseline. The cell iridescence (pvF) is the light on the panel, screened over the cells. The
+        clip is the area itself, so the cells are revealed as the curve draws. 2025-26 estimates: the same cells, lighter. */}
+    <defs>
+      <pattern id="pvCells" patternUnits="userSpaceOnUse" x={P.l} y={P.b} width={CELL} height={CELL}>
+        <rect width={CELL} height={CELL} fill="#E7EAEE" />
+        <path d={`M${G + CH},${G} H${CELL - G - CH} L${CELL - G},${G + CH} V${CELL - G - CH} L${CELL - G - CH},${CELL - G} H${G + CH} L${G},${CELL - G - CH} V${G + CH} Z`} fill="#0C1328" />
+        {[1, 3, 5, 7].map((k) => <line key={k} x1={(CELL * k) / 8} x2={(CELL * k) / 8} y1={G + 2} y2={CELL - G - 2} stroke="#C9D3E0" strokeOpacity={0.16} strokeWidth={1.5} />)}
+      </pattern>
+      <clipPath id="pvMeasClip"><path d={ar(meas) || 'M0,0Z'} /></clipPath>
+      <clipPath id="pvEstClip"><path d={ar(est) || 'M0,0Z'} /></clipPath>
+    </defs>
+    {meas.length > 1 && <g style={{isolation: 'isolate'}}>
+      <rect x={P.l} y={P.t - 40} width={P.r - P.l + 20} height={P.b - P.t + 40} fill="url(#pvCells)" clipPath="url(#pvMeasClip)" />
+      <path d={ar(meas)} fill="url(#pvF)" opacity={0.74} style={{mixBlendMode: 'screen'}} /></g>}
+    {est.length > 1 && <g opacity={0.5} style={{isolation: 'isolate'}}>
+      <rect x={P.l} y={P.t - 40} width={P.r - P.l + 20} height={P.b - P.t + 40} fill="url(#pvCells)" clipPath="url(#pvEstClip)" />
+      <path d={ar(est)} fill="url(#pvF)" opacity={0.74} style={{mixBlendMode: 'screen'}} /></g>}
     <path d={ln(meas)} fill="none" stroke={SOL.deep} strokeWidth={2.5} />
     {est.length > 1 && <path d={ln(est)} fill="none" stroke={SOL.deep} strokeWidth={2.5} strokeDasharray="8 6" />}
     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
@@ -255,7 +275,7 @@ export const Capacity: React.FC = () => {
     </g>
   </Svg>
     <DayTitle t="The world's solar fleet" sub="installed capacity at each year's end · terawatts · linear" />
-    <Svg><Src t="Capacity: IRENA; 2025–26 estimates (lighter, dashed): SolarPower Europe Global Market Outlook · electricity 2025: Ember Global Electricity Review (solar ≈ 8.6%)" /></Svg>
+    <Svg><Src t="Capacity: IRENA; 2025–26 estimates (lighter, dashed): SolarPower Europe, Global Market Outlook · electricity 2025: Ember, Global Electricity Review (solar 8.6%)" /></Svg>
   </AbsoluteFill>;
 };
 
@@ -386,18 +406,19 @@ export const Fits: React.FC = () => {
     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
     <Svg>
       <Tag x={FD.xs[4] + FD.r} y={FD.y - FD.r - 30} t={String(Math.floor(yr))} size={44} c={DAY.ink} anchor="end" mono />
+      {/* review_dataviz #84 (text only): the key states AI's electricity from and to, and what one dot is; the end reads 'about 4,500×' */}
       <g opacity={fade(s, C.better - 0.2, C.better + 0.3)}>
         <rect x={FD.xs[0] - FD.r} y={FD.y + FD.r + 40} width={22} height={22} fill={DAY.cool} />
-        <Tag x={FD.xs[0] - FD.r + 34} y={FD.y + FD.r + 59} t={`AI's electricity ×${Math.round(tw / e0)}`} size={30} c={DAY.ink} />
+        <Tag x={FD.xs[0] - FD.r + 34} y={FD.y + FD.r + 59} t={`AI's electricity: ${e0.toFixed(2)} → ${tw.toFixed(2)} TW (×${Math.round(tw / e0)})`} size={26} c={DAY.ink} />
         <circle cx={FD.xs[2] - FD.r + 11} cy={FD.y + FD.r + 51} r={6} fill={DAY.cool} stroke={DAY.ink} strokeWidth={1} />
-        <Tag x={FD.xs[2] - FD.r + 34} y={FD.y + FD.r + 59} t={`computing ×${fmt(comp)} · 1 dot = all of today's`} size={30} c={DAY.ink} />
+        <Tag x={FD.xs[2] - FD.r + 34} y={FD.y + FD.r + 59} t={`${yr > 2040.6 ? 'computing: about 4,500×' : `computing ×${fmt(comp)}`} · 1 dot = all of today's AI computing`} size={26} c={DAY.ink} />
       </g>
       <g opacity={gap}><Tag x={960} y={FD.y + FD.r + 130} t={`about ${Math.round(cEnd / (eEnd / e0) / 10) * 10} times more computing per watt`} size={40} c={DAY.ink} anchor="middle" />
         <Tag x={960} y={FD.y + FD.r + 166} t="better design, and photonics" size={22} c={DAY.mute} anchor="middle" mono /></g>
     </Svg>
-    <DayTitle t="How it fits" sub="AI's share of the world's power, and the computing it runs · start of 2027 to end of 2040" />
+    <DayTitle t="Computing per watt, 2027 to 2040" sub="AI's share of the world's power, and the computing it runs · start of 2027 to end of 2040" />
     <SimTag at={C.better} light />
-    <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · computing ×${fmt(cEnd)} (H100-equivalents) · AI power ${e0.toFixed(3)} → ${eEnd.toFixed(2)} TW (×${Math.round(eEnd / e0)})`} /></Svg>
+    <Svg><Src t={`Simulation, typical run that goes well · not a forecast · computing ×${fmt(cEnd)} (H100-equivalents) · AI power from ${e0.toFixed(3)} to ${eEnd.toFixed(2)} TW (×${Math.round(eEnd / e0)})`} /></Svg>
   </AbsoluteFill>;
 };
 

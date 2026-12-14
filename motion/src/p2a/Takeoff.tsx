@@ -273,7 +273,7 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
     {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, W2(13.6), W2(14.2)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
     {lab(Math.min(si.x - 150, W - 470), si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * Mo, 26)}
     {lab(sx(GX[0] - 330) + 4, sy(-430) - 44, 'one private company', '#F5E6DE', fence, 28)}
-    {lab(sx(GX[0] - 330) + 4, sy(560) + 16, 'whose leaders nobody elected', '#F5E6DE', smooth(u01(t, ELECT_AT, ELECT_AT + 0.4)), 26)}
+    {/* "whose leaders nobody elected": cut (text audit: L39 word for word) */}
   </AbsoluteFill>;
 };
 
@@ -297,7 +297,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   const kc = checking(t), kcx = gx(kc);
   const mk = {x: AX0 - 120, y: IY};                                                          // the makers, at the root of the intent line
   const nb = mpos(NG - 1), lc = lcam(t);
-  return <><Caption top={64} o={ax * L} t="Illustrative, not simulation output: one mind = one model generation; spacing, sizes and drift are drawn to show the argument" />
+  return <><Caption top={64} o={ax * L} t="Illustration, no simulation data: one mind = one model generation; spacing, sizes and drift drawn to show the argument" />
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}><g transform={`translate(${W / 2 - lc.cx * lc.s} ${H / 2 - lc.cy * lc.s}) scale(${lc.s})`}>
     {/* time axis (linear), the whole lineage on Jan 2027 - Jul 2028 */}
     <g opacity={axT}>
@@ -310,15 +310,14 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {mono(AX1 + 60, IY - 75, 'what its makers intended', HOT, fadeAt(W2(36.3), C_EVEN - 0.3), 26, 'end')}
     {mono(AX1 + 60, IY - 75, 'what its makers intend, exactly', HOT, fadeAt(C_EXACTLY, C_WHOSE - 0.2), 26, 'end')}
     {mono(mk.x - 52, IY - 30, 'its makers', HOT, Math.max(fadeAt(C_INTENDED + 0.2, C_EACH), fadeAt(C_WHOSE, C_PEOPLE2 - 0.2)), 24)}
-    {mono(mk.x - 20, IY + 96, 'whose intentions?', WHITE, fadeAt(C_INTENTIONS, C_PEOPLE2 - 0.2), 32)}
+    {/* "whose intentions?": cut (text audit) */}
     {/* "People have never agreed on what counts as good": a crowd, each with its own line of good */}
     {CROWD.map((p, k) => { const o = smooth(u01(t, C_PEOPLE2 + p.d * 0.12, C_PEOPLE2 + p.d * 0.12 + 0.3)), ln = smooth(u01(t, C_AGREED + p.d * 0.1, C_AGREED + p.d * 0.1 + 0.9));
       return o > 0 && <g key={k} opacity={o * 0.9}>
         <path d={`M ${p.x + 16} ${p.y - 30} C ${p.x + 300} ${p.y - 30}, ${p.x + 500} ${IY + p.h * 0.3}, ${p.x + 16 + 1500 * ln} ${IY + p.h}`} fill="none" stroke={HOT} strokeWidth={1.6} strokeDasharray="5 7" opacity={0.75} /></g>; })}
-    {mono(AX1 - 20, 196, 'what counts as good?', HOT, fadeAt(C_GOOD, L_OUT0), 26, 'end')}
+    {/* "what counts as good?": cut (text audit) */}
     {/* what generation 1 produces (a stream of pages onto a heap, canvas) and the people reviewing one page of it */}
-    {mono(REVX[0] - 30, 530, 'people review', HOT, fadeAt(C_PEOPLE, F_OUT0 - 0.2), 26)}
-    {mono(REVX[0] - 30, 530 + cw(1, 26) * 2.3, 'a small sample', HOT, fadeAt(C_SAMPLE, F_OUT0 - 0.2), 26)}
+    {/* "people review" / "a small sample": cut (text audit: the counters carry the point) */}
     {mono(835, 590, 'what it produced  ' + (produced(t) * 7).toLocaleString('en-US'), COOL_G, fadeAt(C_SAMPLE + 0.2, F_OUT0 - 0.2), 24)}
     {mono(835, 590 + cw(1, 24) * 2.3, 'people checked    ' + checkedAt(t), HOT, fadeAt(C_SAMPLE + 0.2, F_OUT0 - 0.2), 24)}
     {mono(gx(kc) - 25, IY - 175, 'people: still checking generation ' + (kc + 1), HOT, fadeAt(C_CHECK, C_VISIBLE), 24)}

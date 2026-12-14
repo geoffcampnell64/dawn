@@ -14,6 +14,8 @@
 // Credits: description only (G2). Sources: docs/sources_P5.md, Review 5 section.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {SimTag} from '../lib/SimTag';
+import {THINK_LABEL, THINK_X} from '../lib/series';
 import labour from '../data/labour.json';
 import {Caption, Clip, COOL, COOL_E, EMB, F_MACHINE, Floor, H, Head, Label, LINE, MIST, STEEL, Svg, T, W, WHITE, cue, fade, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
 
@@ -210,11 +212,12 @@ export const Capacity: React.FC<P> = ({at}) => {
         <T x={lx + 68} y={ly - 92} t="people's physical work" size={28} c={EMB.hot} /><T x={lx + 68} y={ly - 62} t={`${ppl.toFixed(1)} trillion hours a year`} size={20} c={EMB.hot} mono /></g>
       <g opacity={fade(s, land[0] + 0.4, land[0] + 0.9)}><T x={110} y={250} t="1 hall = 50 billion hours of physical work a year" size={21} c={COOL_E} mono /></g>
     </Svg>
-    <Head t="Machine capacity in the zones" sub="physical work machines can do · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
+    <Head t="Machine capacity for physical work" sub="world total; the zones lead · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
+    <SimTag at={0.6} />{/* review_dataviz #88 */}
     {k > 0 && <Label t={k === 4 && s > land[3] + 0.2 ? 'roughly doubling every year' : `${Ly} · ${v < 1 ? v.toFixed(2) : v.toFixed(1)} trillion hours a year`}
       sub={k === 4 && s > land[3] + 0.2 ? `${Ly} · ${v.toFixed(1)} trillion hours a year, ${Math.round(100 * v / ppl)} % of people's` : `${N[k - 1]} halls`}
       o={fade(s, land[0], land[0] + 0.3)} tr />}
-    <Caption t="Simulation (Pact) · typical run that went well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} />
+    <Caption t="Simulation, typical run that goes well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} />
   </F>;
 };
 
@@ -261,10 +264,11 @@ export const Lines: React.FC<P> = ({at}) => {
   return <F>
     {canvas}
     <Svg><g opacity={(1 - pull) * fade(s, at + 0.4, at + 0.9)}><T x={1180} y={cy - 70} t={`next one in ${Math.max(0, Math.ceil(EVERY31 - (s - at)))} s`} size={26} c={COOL_E} mono /></g></Svg>
-    <Head t="Humanoid robots built" sub="production lines, seen from the side · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
+    <Head t="Robots built a year" sub="production lines, seen from the side · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
+    <SimTag at={0.6} />{/* review_dataviz #89 */}
     <Steps s={s} steps={[[t31 - 0.2, '2031 · about 1 million a year', `one robot off the line every ${Math.round(EVERY31)} seconds`],
       [tNear - 0.1, '2038 · nearly 500 million a year', `${Math.round(PER_S38)} every second · about 5 × the cars and trucks the world builds a year`]]} tr />
-    <Caption t={`Simulation (Pact), typical good run · robots built a year, all types (${B38.toFixed(0)} M in 2038) · cars and trucks: about 90 M a year (OICA, 2024)`} c={MIST}
+    <Caption t={`Simulation, typical run that goes well · robots built a year, all types (${B38.toFixed(0)} million in 2038) · cars and trucks: about 90 million a year (OICA, 2024)`} c={MIST}
       o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tYr + 2, tYr + 3))} />
   </F>;
 };
@@ -283,14 +287,14 @@ export const Commuters: React.FC<P> = ({at}) => {
       <g opacity={o} stroke={WHITE} strokeWidth={1.5}>
         <line x1={l} x2={r} y1={y} y2={y} strokeOpacity={0.7} />
         {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((v) => <line key={v} x1={x(v)} x2={x(v)} y1={y - (v % 5 === 0 ? 14 : 7)} y2={y + (v % 5 === 0 ? 14 : 7)} strokeOpacity={0.8} />)}
-        <rect x={x(2028.8)} y={y - 3} width={(x(2040) - x(2028.8)) * gap} height={6} fill={GAP} stroke="none" />
+        <rect x={x(THINK_X)} y={y - 3} width={(x(2040) - x(THINK_X)) * gap} height={6} fill={GAP} stroke="none" />
         <line x1={cur} x2={cur} y1={y - 40} y2={y + 40} strokeWidth={2} />
       </g>
       <g opacity={o}>{[2026, 2030, 2035, 2040].map((v) => <T key={v} x={x(v)} y={y + 58} t={String(v)} size={22} c="#E8DCCB" anchor="middle" mono />)}
-        <T x={x(2028.8)} y={y - 56} t="thinking · late 2028" size={24} anchor="middle" c={COOL_E} mono />
+        <T x={x(THINK_X)} y={y - 56} t={`thinking · ${THINK_LABEL}`} size={24} anchor="middle" c={COOL_E} mono />
         <T x={x(2040)} y={y - 56} t="physical · around 2040" size={24} anchor="middle" c={COOL_E} mono /></g>
     </Svg>
-    <Label t="hard years for people who work for a living" o={fade(s, tHard, tHard + 0.4)} />
+    {/* "hard years for people who work for a living": cut (text audit: narration echo) */}
   </F>;
 };
 

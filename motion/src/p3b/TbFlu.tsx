@@ -8,7 +8,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';
-import {EMBER, Head, Lab, MIST, PAPER, SimTag, Source, Still25, fade, hash, smooth, snap, u01, useCanvas, useS} from './kit';
+import {EMBER, ForecastTag, Head, Lab, MIST, PAPER, Source, Still25, fade, hash, smooth, snap, u01, useCanvas, useS} from './kit';
 
 const COOL = '#9FE8FF';
 // ------------------------------- TB: the pill calendar -------------------------------
@@ -42,8 +42,8 @@ export const Tb: React.FC = () => {
     <Lab x={110} y={610} t="early 2030s" size={44} c={COOL} o={cal} />
     <Lab x={112} y={672} t={fc > 0.6 ? '1 to 2 months' : ''} size={34} o={cal} />
     <Lab x={112} y={720} t="forecast · this film's scenario" size={19} mono c={MIST} o={cal} />
-    <SimTag at={49.7} />
-    <Source t={cal < 0.5 ? 'Mycobacterium tuberculosis, SEM · CDC PHIL (Janice Carr), public domain' : 'Today: WHO consolidated TB guidelines (6-month standard; 4-month rifapentine–moxifloxacin, Dorman et al., NEJM 2021) · forecast: simulation'} />
+    <ForecastTag at={49.7} />
+    <Source t={cal < 0.5 ? 'Mycobacterium tuberculosis, scanning electron micrograph' : 'Today: WHO consolidated TB guidelines (6-month standard; 4-month rifapentine–moxifloxacin, Dorman et al., NEJM 2021) · forecast: this film\'s scenario'} />
   </AbsoluteFill>;
 };
 
@@ -82,8 +82,8 @@ export const Flu: React.FC = () => {
     <Lab x={112} y={476} t="so today's vaccine is remade every year" size={20} mono c={MIST} o={on} />
     <Lab x={110} y={570} t="the stalks barely change" size={30} c={COOL} o={fade(s, 53.6, 54.0)} />
     <Lab x={112} y={616} t="a universal vaccine aims there: every strain" size={20} mono c={MIST} o={fade(s, 53.7, 54.1)} />
-    <SimTag at={52.96} />
-    <Source t="Influenza A virion: haemagglutinin (head, stalk) and neuraminidase spikes · drawn in code" />
+    {/* review_dataviz #52: an illustration, not a simulated claim: no tag */}
+    <Source t="Influenza A virion: haemagglutinin (head, stalk) and neuraminidase spikes · illustration" />
   </AbsoluteFill>;
 };
 
@@ -112,7 +112,7 @@ export const Antibiotics: React.FC = () => {
       <text x={xp(2034.5)} y={Y - 40} textAnchor="middle" fill={COOL} fontFamily={F_MACHINE} fontSize={21} opacity={fut}>first new classes in decades</text>
     </svg>
     <Head t="New classes of antibiotics" sub="by year of discovery · linear time" o={on} />
-    <SimTag at={56.2} />
+    <ForecastTag at={56.2} />
     <Source t="Discovery years: Hutchings, Truman & Wilkinson, Curr Opin Microbiol 2019 · after today: this film's scenario (dashed)" />
   </AbsoluteFill>;
 };

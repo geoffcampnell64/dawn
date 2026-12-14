@@ -187,7 +187,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
     {/* "run by AI from rearing to release" */}
     {/* QA 12 Dec: moved from over Indonesia (it ran across the islands and their sites) to the open Pacific off Peru, right-aligned */}
     <Lab x={hubLab[0]} y={hubLab[1] - 46} t="AI-run rearing + release sites" size={24} mono c={INKS[1]} o={part === 'a' ? a(25.0) * (1 - a(27.4)) : 0} right />
-    <Lab x={hubLab[0]} y={hubLab[1] - 16} t="rear → sort → release" size={20} mono c={PAPER} o={part === 'a' ? a(25.5) * (1 - a(27.4)) : 0} right />
+    <Lab x={hubLab[0]} y={hubLab[1] - 16} t="rear, sort, release" size={20} mono c={PAPER} o={part === 'a' ? a(25.5) * (1 - a(27.4)) : 0} right />
     {/* a key for the simulated layer */}
     <div style={{position: 'absolute', left: 110, top: 760, fontFamily: F_MACHINE, fontSize: 19, color: PAPER, opacity: simOn * (part === 'a' ? a(26.3) : 1)}}>
       {[[kids > 0.5 ? GOLD : CLEARED, kids > 0.5 ? 'cleared · more children reach school age' : 'mosquitoes pushed back'], [FRONT, 'release front']].map(([c, l]) =>
@@ -200,7 +200,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
     </div>
     <SimTag at={part === 'a' ? 26.0 : 39.0} />
     <Source t={part === 'a'
-      ? 'Deaths: WHO Global Health Observatory via Our World in Data (2024 est.) · push-back simulated: sites, order and fronts illustrative'
+      ? 'Deaths: WHO Global Health Observatory via Our World in Data (2024 estimates) · push-back illustrative: sites, order and fronts'
       : 'Under-five share: WHO World Malaria Report · push-back simulated: sites, order and fronts illustrative'} top={part === 'b' ? 150 : 88} />
   </AbsoluteFill>;
 };

@@ -122,7 +122,7 @@ export const SixtyDays: React.FC = () => {
         return <g key={p} opacity={a(AT + 0.1 + 0.2 * p)}>
           <rect x={x0} y={P.y} width={P.w} height={P.h} fill="#0d0d0d" stroke={WHITE} strokeOpacity={0.55} strokeWidth={1.4} />
           <rect x={x0} y={P.y} width={P.w} height={56} fill="rgba(245,230,222,0.08)" />
-          <text x={x0 + 24} y={P.y + 38} fill={WHITE} fontFamily={F_MACHINE} fontSize={26}>{p ? 'days 31-60' : 'days 1-30'}</text>
+          <text x={x0 + 24} y={P.y + 38} fill={WHITE} fontFamily={F_MACHINE} fontSize={26}>{p ? 'days 31–60' : 'days 1–30'}</text>
           {Array.from({length: 30}, (_, d) => { const k = p * 30 + d, cx = x0 + 28 + (d % 7) * 74, cy = P.y + 80 + Math.floor(d / 7) * 66, on = k < days;
             return <g key={d}><rect x={cx} y={cy} width={58} height={50} fill={on ? (k === days - 1 && days < 60 ? WHITE : EMB.hot) : 'none'} stroke={MIST} strokeOpacity={on ? 0 : 0.35} />
               <text x={cx + 6} y={cy + 20} fill={on ? '#1a0c06' : MIST} fillOpacity={on ? 0.8 : 0.5} fontFamily={F_MACHINE} fontSize={15}>{k + 1}</text></g>; })}
@@ -133,12 +133,12 @@ export const SixtyDays: React.FC = () => {
       <rect x={S.gate - 6} y={S.mb.y - 40 + 60 * open} width={12} height={S.mb.s + 80} fill={STEEL} opacity={1 - open} />
       <ModelBox {...S.sb} ghost={1 - built} o={0.6 + 0.4 * built} />
     </svg>
-    <Head t="About sixty days" sub="this film's plan: no frontier model builds the next until outsiders have looked" />
+    <Head t="About 60 days" sub="this film's plan: no frontier model builds the next until outsiders have looked" />
     <Lab x={1560} y={P.y + 40} t={`day ${Math.max(days, 0)}`} size={42} o={a(c.sixty - 0.2)} />
     <Lab x={1560} y={P.y + 110} t="outside evaluators" size={28} c={EMB.hot} o={a(c.out - 0.2)} />
-    <Lab x={1560} y={P.y + 150} t="have a real look" size={28} c={EMB.hot} o={a(c.real - 0.2)} />
+    {/* "have a real look": cut (text audit: narration echo) */}
     <Lab x={S.mb.x + S.mb.s / 2} y={S.mb.y + S.mb.s + 22} t="model" size={26} center />
     <Lab x={S.sb.x + S.sb.s / 2 + 20} y={S.sb.y + S.sb.s + 22} t={built > 0.5 ? 'the next one: built' : 'the next one: waits'} size={26} center />
-    <Caption t="Illustrative. About sixty days is this film's plan, not an existing rule." o={a(AT, 0.3)} />
+    {/* source line cut (text audit: it repeats the subtitle) */}
   </AbsoluteFill>;
 };
