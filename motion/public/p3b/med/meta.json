@@ -20,5 +20,15 @@
   "dmax": 1433.083740234375,
   "src": "coronal MRI-like section computed from BodyParts3D anatomy (DBCLS)",
   "credit": "Coronal MRI-like section computed from BodyParts3D (DBCLS, CC BY-SA 2.1 JP) via the human-body atlas meshes (CC BY-SA 4.0)"
+ },
+ "heart": {
+  "file": "p3b/med/heart_angiogram.jpg",
+  "lesion": [
+   393.2,
+   333.6
+  ],
+  "r": 34,
+  "src": "coronary angiogram of a heart attack (STEMI)",
+  "credit": "Todt T, Maret E, Alfredsson J, Janzon M, Engvall J, Swahn E (2012), BMC Cardiovascular Disorders 12:9, CC BY 2.0, via Wikimedia Commons"
  }
 }
