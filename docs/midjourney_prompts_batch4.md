@@ -185,39 +185,47 @@ Each entry has: the narration it plays under (word times in seconds from the sta
 - Upper-left black?
 - No text?
 
-## 5. P7-023 · another world's oceans
+## 5. P7-023 · another world's oceans (v2, 14 Dec: must NOT look like Earth)
 
-**Narration (P7 L145, about 6.7 s):** "and@11.0 a telescope@11.3 that first shows us another@13.0 world's oceans@13.5 can one day be followed@15.0 by a probe@15.6 that goes there.@16.6"
-**Labels in code:** "another world's oceans", then on "probe": "a probe that goes there" (top-left).
+**Why v2:** v1 came out indistinguishable from Earth. v1's prompt itself said "realism like an astronaut's photograph of Earth", and Midjourney gives the first and most concrete subject the most weight, so it drew Earth. v2 builds the planet from what science expects of the most likely nearby ocean worlds, and keeps the word "Earth" out of the subject.
 
-**Reality brief**
-1. **Concept:** an Earth-sized ocean planet around a Sun-like or orange (K-type) star, as a probe arriving in orbit would see it. This is what NASA's Habitable Worlds Observatory is designed to find. It is a picture of a future result, so it stays restrained and photographic.
-2. **Look:**
-   - The planet's curved limb, deep blue ocean with a broad bright sunglint, cloud streets and a few storm spirals.
-   - A thin blue atmosphere with a faint green airglow line above it.
-   - A few small dark volcanic island chains, **no Earth continents**.
-   - The star sits low and slightly orange, just above the limb.
-3. **People:** none.
-4. **Objects:** the planet, its atmosphere, the star, black space. No rings, no big moons, no spacecraft.
-5. **References:** ISS astronaut photos of sunglint and of the limb at sunrise (NASA Gateway to Astronaut Photography); the DSCOVR EPIC full-disc images for colour.
+**The science:** the nearest candidate ocean worlds orbit red dwarfs (Proxima b, TRAPPIST-1e, TOI-700 d). They are likely tidally locked: one side always faces the star.
+- Climate models (e.g. Yang, Cowan & Abbot 2013) give these "eyeball planets":
+  - a round open ocean (the "pupil") right under the star;
+  - a thick bright swirl of storm cloud parked over it;
+  - ice everywhere else, deepening into a frozen, dark night side past the terminator.
+- The star looks about three times bigger than our Sun and orange-red. The light is ruddy and dim, so the whole world is amber, rust and slate, not blue-white.
+
+**Narration (P7 L145, about 6.7 s):** "…and a telescope@11.3 that first shows us another world's@13.2 oceans@13.5 can one day be followed@15.0 by a probe@15.6 that goes there.@16.6"
+**Labels in code:** "another world's oceans", then on "probe": "a probe that goes there" (top-left: keep the upper-left quarter black).
 
 **Layout**
-- The limb rises from the lower-left (about y 900 at x 0) to the right edge (about y 520 at x 1920). The planet fills the lower-right half.
-- The sunglint is a bright soft oval on the ocean at about x 1250-1500, y 700-800, under the star.
-- The star is a small bright disc just above the limb at about x 1450, y 470, with a soft warm halo.
-- One small island chain at about x 900, y 760.
-- **Upper-left quarter:** black space (the labels sit here).
-- **Light:** low warm starlight raking across the cloud tops so they cast long shadows; the ocean reads deep blue away from the glint.
+- The planet is a big gibbous disc filling the right two-thirds: centre about x 1180, y 560, radius about 520 px. It is lit from the right by the star (just out of frame, upper right), with a crisp curved terminator on the left third of the disc.
+- The open dark ocean "eye", round and about one-third of the disc, sits on the lit side under the star. A bright spiral storm cloud covers part of it.
+- Around the eye: a ring of broken sea ice, then smooth white-and-rust ice sheets to the terminator. Past the terminator the night side is dark, with faint ice glint.
+- A thin hazy atmosphere glows amber at the limb.
+- **Upper-left quarter:** black space with no stars (labels).
+- **Light:** warm, low-contrast red-orange starlight, no blue cast.
 
 **Prompt**
-`real photograph from orbit of an Earth-sized ocean planet around another star, the planet's curved limb rising from the lower left to the right side of the frame, the planet filling the lower right half, deep blue open ocean with a broad bright sunglint under the star, long cloud streets and two small storm spirals casting long shadows, a few small dark volcanic island chains, no continents, a thin blue atmosphere glowing along the limb with a faint green airglow line, a small slightly orange star just above the limb on the right with a soft warm halo, black space above with no stars, realism of an astronaut's photograph of Earth's sunglint from the International Space Station, 28mm lens, natural colour --ar 16:9 --style raw --s 50`
+`a tidally locked eyeball exoplanet seen from space, a huge gibbous planet filling the right side of the frame, one round dark open ocean under its star like the pupil of an eye, a bright spiral storm of white clouds parked over that ocean, a wide ring of broken sea ice around it, smooth rust-tinted ice sheets covering the rest of the planet, a crisp terminator with the frozen night side fading to black, a thin amber haze at the limb, lit from the right by an unseen red dwarf star, dim ruddy orange light, amber, rust and slate colours, no blue sky colour, photographic realism like a NASA space probe image, black space above with no stars --ar 16:9 --style raw --s 50 --no earth, continents, green land, blue marble, sun-like yellow light, rings, moons, text`
 
-**Avoid:** Earth's continents or recognisable coastlines, rings, multiple moons, spacecraft, stars in the sky, text, a fantasy colour palette.
+**How to steer Midjourney (I checked these against current guides for V7–V8; V9 should be similar, but confirm in its docs):**
+- **Put the distinctive thing first.** The opening words ("a tidally locked eyeball exoplanet…") carry the most weight; generic words like "planet from orbit" pull it toward Earth.
+- **Use `--no` for what it keeps drifting back to** (Earth, continents, blue marble). Don't write "not Earth" inside the prompt: naming Earth plants the idea.
+- **For variety, add `--chaos 20–30` on the first run**, then drop it once one grid has the right idea and vary from that image.
+- **An optional image reference makes it far more reliable.** Use one of NASA/JPL's red-dwarf exoplanet illustrations (e.g. the TRAPPIST-1 or Proxima b concepts, NASA media, generally free to use) as an image prompt at low weight (`--iw 0.5`), or as `--sref` for colour only.
+- **Keep `--style raw` and low `--s`** so it stays photographic instead of fantasy-art.
+
+**Avoid:** anything that looks like Earth from orbit (continents, green land, blue oceans with white swirls everywhere), a yellow Sun, rings, multiple moons, glowing fantasy colours, text.
 **Check before keeping:**
-- No continent that looks like one of Earth's?
-- Is the sunglint on the ocean directly below the star?
-- Is the atmosphere thin, not a thick glow?
+- Would a viewer mistake it for Earth? If yes, reject.
+- Is there clearly a dark round ocean on the lit side?
+- Is the light reddish?
 - Is the upper-left black?
+- Is the planet fully inside the frame on the right (not cut by the top edge)?
+
+If you'd rather keep the earlier "limb from orbit" framing, keep the same subject words and colour rules and use: "…seen from low orbit, the curved limb rising from lower left to right…".
 
 ---
 
