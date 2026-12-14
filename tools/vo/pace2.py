@@ -58,7 +58,7 @@ RULES = dict(  # ms unless noted
     breath_pre_min=40, breath_post=(50, 120), carried_post=80,
     rate_ref=2.9, rate_exp=0.5, rate_clip=(0.9, 1.12), jitter=0.06,
     para_gap=(1100, 1500), turn_bonus=500,
-    xfade=10, quiet_db=-50, loud_db=-45, onset_guard=30, decay_guard=30, edge_fade=5, relaxed_guard=8, dip_max_db=-38,
+    xfade=10, quiet_db=-50, loud_db=-45, onset_guard=40, decay_guard=30, edge_fade=5, relaxed_guard=8, dip_max_db=-38,
 )
 NUMW = set('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen '
            'nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion half percent'.split())
@@ -355,17 +355,17 @@ def repace_line(x, W, key, drop_tail_breath):
         if not cand and kind == 'sentence':
             cand = tk.relaxed(a, b)
             if cand: rec['tier'] = 'relaxed'
-        if not cand:
+        if not cand and not br:
             rec['action'] = 'no quiet point: untouched'; rec['new'] = rec['old']; recs.append(rec); continue
-        c1, c2 = cand[0], cand[-1]
+        c1, c2 = (cand[0], cand[-1]) if cand else (None, None)
         if br and near_end and d * 1000 > RULES['midphrase_max']:
             # TTS hesitation before the last 1-3 words: drop the breath here (only if it sits between two cut points) and
             # carry it to the next sentence pause
             b0, b1 = br
-            if not (c1 < b0 - 0.005 and c2 > b1 + 0.005):
+            if not (cand and c1 < b0 - 0.005 and c2 > b1 + 0.005):
                 rc = tk.relaxed(a, b); pr = [u for u in cand + rc if u < b0 - 0.005]; po = [u for u in cand + rc if u > b1 + 0.005]
                 if pr and po: c1, c2 = min(pr), max(po); rec['tier'] = 'relaxed'
-            if c1 < b0 - 0.005 and c2 > b1 + 0.005:
+            if c1 is not None and c1 < b0 - 0.005 and c2 > b1 + 0.005:
                 carry = tk.x[int((b0 - 0.01) * SR):int((b1 + 0.01) * SR)].copy()
                 T = RULES['midphrase_target'] / 1000; br = None; rec['action'] = 'hesitation closed, breath moved to next sentence'
             else:
@@ -380,6 +380,15 @@ def repace_line(x, W, key, drop_tail_breath):
         if br:
             b0, b1 = br
             pre = [u for u in cand if u <= b0 - 0.005]; post = [u for u in cand if u >= b1 + 0.005]
+            if not post:
+                post = [u for u in tk.relaxed(b1 + 0.005, b - 0.008)]
+                if post: rec['tier'] = 'relaxed'
+            if not pre:
+                pre = [u for u in tk.relaxed(a, b0 - 0.005)]
+                if pre: rec['tier'] = 'relaxed'
+            if not pre:                              # breath glued to the word before: the dip between them, if a real one
+                u, lv = glued_dip(tk, a, b0)
+                if u is not None: pre = [u]; rec['tier'] = f'glued breath, dip {lv:.0f} dB'
             gap_after = b - b1; post_t = float(np.clip(gap_after, *(np.array(RULES['breath_post']) / 1000)))
             cut_after = bool(post) and abs(gap_after - post_t) > 0.01
             post_new = post_t if cut_after else gap_after
@@ -411,17 +420,31 @@ def repace_line(x, W, key, drop_tail_breath):
     if drop_tail_breath and tail_from is not None:
         F = tk.F
         br = [(F['t'][i] - 0.0125, F['t'][j - 1] + 0.0125) for i, j in runs(F['breathy'] & (F['t'] > tail_from), 12, 2)]
-        cand = tk.cuts(tail_from, end)
-        if br and cand and cand[0] < br[0][0] and cand[0] > B.pos + 0.02:
+        cand = [u for u in tk.cuts(tail_from, end) if br and u < br[0][0]]
+        tier = None
+        if br and not cand:
+            u, lv = glued_dip(tk, tail_from, br[0][0])
+            if u is not None: cand = [u]; tier = f'glued breath, dip {lv:.0f} dB'
+        if br and cand and cand[0] > B.pos + 0.02:
             b0, b1 = br[0]; moved = x[int((b0 - 0.01) * SR):int((b1 + 0.01) * SR)].copy()
             B.o(B.pos, cand[0]); B.t(end - cand[0]); B.pos = end
             recs.append(dict(k=len(W) - 1, after=W[-1][0], before='$', kind='line end', t=round(b0, 3), old=round(end - tail_from, 3),
                              new=round(end - tail_from, 3), breath=True, synthetic=False, action='trailing breath removed'))
+            if tier: recs[-1]['tier'] = tier
     B.o(B.pos, end)
     y, o_, n_, splices = B.render()
     src_lev = [tk.level(u) for pc in B.pcs if pc[0] == 'o' for u in (pc[1], pc[2]) if 0.01 < u < end - 0.01]
     return dict(y=y, o=o_, n=n_, recs=recs, moved=moved, head=head, tk=tk, splices=splices, src_lev=src_lev,
                 carry_lost=carry is not None)
+
+
+def glued_dip(tk, a, b0):
+    """a breath that starts right on the end of a word: the quietest point between them, if it is a real dip (< -38 dB and
+    3 dB under both edges of the search window). The one edit allowed in sound: word decay -> room tone, 10 ms."""
+    t0, t1 = a - 0.015, b0 + 0.02
+    u, lv = tk.dip(t0, t1)
+    if u is None or lv > RULES['dip_max_db'] or lv > min(tk.level(t0), tk.level(t1)) - 3: return None, 0.0
+    return u, lv
 
 
 def map_words(W, o_, n_, lead):
@@ -602,7 +625,7 @@ def part(root, P, out_root):
         if a > mono[-1][0] and b >= mono[-1][1]: mono.append((a, b))
     json.dump([list(p) for p in mono], open(out / 'warp.json', 'w'))
     for ln, row in zip(lines, rows):
-        row.update(note=ln['note'], pauses=ln['recs'], splices=ln['splices'], src_cut_levels_db=[round(v, 1) for v in ln['src_lev']],
+        row.update(note=ln['note'], anchors=[[round(float(a), 4), round(float(b), 4)] for a, b in zip(ln['o'], ln['n'])], pauses=ln['recs'], splices=ln['splices'], src_cut_levels_db=[round(v, 1) for v in ln['src_lev']],
                    carry_lost=ln.get('carry_lost', False))
         log['lines'].append(row)
     log['warp_points'] = len(mono); log['warp_dropped'] = len(pts) - len(mono)

@@ -1,0 +1,393 @@
+part,line,t_new,part_t_new,film_v4,type,detail
+P1,L5,1.74,50.05,0:55.3,edit within 30 ms of an onset,15 ms
+P1,L5,4.85,53.17,0:58.8,edit within 30 ms of an onset,16 ms
+P1,L5,10.88,59.19,1:05.3,edit within 30 ms of an onset,11 ms
+P1,L5,20.74,69.05,1:16.4,edit within 30 ms of an onset,7 ms
+P1,L5,22.39,70.71,1:18.0,not edited,"none eight / trillion 315 ms: hesitation with breath, no quiet point around the breath: untouched"
+P1,L5,24.79,73.1,1:22.2,edit within 30 ms of an onset,11 ms
+P1,L5,27.54,75.85,1:25.1,edit within 30 ms of an onset,9 ms
+P1,L5,29.69,78.0,1:27.4,edit within 30 ms of an onset,27 ms
+P1,L5,33.46,81.77,1:31.2,edit within 30 ms of an onset,29 ms
+P1,L5,38.67,86.98,1:36.5,trailing breath,"after 'homes.': 38 ms after speech, 9000 ms before the next"
+P1,L7,6.84,95.24,1:45.5,edit within 30 ms of an onset,12 ms
+P1,L7,7.76,96.16,1:46.1,step > -30 dBFS at edit,-28.3 dBFS
+P1,L9,3.1,117.62,2:08.9,stutter: burst before an edit,10 ms burst
+P1,L9,3.64,118.16,2:09.7,edit within 30 ms of an onset,10 ms
+P1,L9,10.79,125.31,2:17.3,edit within 30 ms of an onset,12 ms
+P1,L9,11.76,126.28,2:18.3,edit within 30 ms of an onset,7 ms
+P1,L9,16.38,130.9,2:22.9,edit within 30 ms of an onset,24 ms
+P1,L9,21.61,136.13,2:28.2,edit within 30 ms of an onset,18 ms
+P1,L11,7.05,152.41,2:44.2,edit within 30 ms of an onset,6 ms
+P1,L11,14.78,160.13,2:52.0,edit within 30 ms of an onset,15 ms
+P1,L13,6.36,174.77,3:07.0,edit within 30 ms of an onset,10 ms
+P1,L13,12.8,181.22,3:13.7,edit within 30 ms of an onset,5 ms
+P1,L13,15.56,183.97,3:16.8,edit within 30 ms of an onset,8 ms
+P1,L13,25.93,194.34,3:28.3,edit within 30 ms of an onset,12 ms
+P1,L19,24.69,245.4,4:05.4,stutter: burst before an edit,10 ms burst
+P1,L19,24.76,245.47,4:05.5,stutter: burst before an edit,69 ms burst
+P1,L19,25.23,245.94,4:06.0,edit within 30 ms of an onset,10 ms
+P1,L19,35.4,256.11,4:16.9,edit within 30 ms of an onset,13 ms
+P1,L19,36.3,257.01,4:17.8,edit within 30 ms of an onset,15 ms
+P1,L19,38.31,259.02,4:20.1,edit within 30 ms of an onset,7 ms
+P1,L23,6.52,268.3,4:29.5,stutter: burst before an edit,19 ms burst
+P1,L23,7.17,268.96,4:30.2,edit within 30 ms of an onset,15 ms
+P1,L23,8.64,270.43,4:31.6,edit within 30 ms of an onset,6 ms
+P1,L23,11.47,273.25,4:34.3,edit within 30 ms of an onset,13 ms
+P1,L23,17.35,279.13,4:40.8,trailing breath,"after 'finish.': 38 ms after speech, 328 ms before the next"
+P1,L25,1.24,286.61,4:48.4,edit within 30 ms of an onset,13 ms
+P1,L25,14.5,299.88,5:03.0,edit within 30 ms of an onset,9 ms
+P1,L27,2.03,322.68,5:26.1,stutter: burst before an edit,60 ms burst
+P1,L27,2.08,322.73,5:26.1,trailing breath,"after 'change,': 87 ms after speech, 227 ms before the next"
+P1,L27,5.87,326.52,5:29.9,not edited,none crowd / of 255 ms: no quiet point: untouched
+P1,L27,8.28,328.93,5:32.3,edit within 30 ms of an onset,13 ms
+P1,L27,14.5,335.15,5:38.5,edit within 30 ms of an onset,19 ms
+P1,L29,4.7,353.55,5:56.5,step > -30 dBFS at edit,-28.8 dBFS
+P1,L29,4.7,353.55,5:56.5,edit within 30 ms of an onset,8 ms
+P1,L29,9.49,358.34,6:01.2,not edited,"clause sensors, / the 385 ms: breath glued to the word before: untouched"
+P1,L29,15.38,364.23,6:06.9,edit within 30 ms of an onset,15 ms
+P1,L29,18.63,367.48,6:10.3,edit within 30 ms of an onset,6 ms
+P1,L29,29.49,378.34,6:20.9,edit within 30 ms of an onset,17 ms
+P1,L31,9.41,394.67,6:37.4,edit within 30 ms of an onset,9 ms
+P1,L31,15.27,400.53,6:43.7,edit within 30 ms of an onset,14 ms
+P1,L33,3.16,416.89,7:00.6,edit within 30 ms of an onset,14 ms
+P1,L33,7.39,421.13,7:05.2,edit within 30 ms of an onset,15 ms
+P1,L33,12.81,426.55,7:10.8,edit within 30 ms of an onset,20 ms
+P1,L33,16.6,430.34,7:14.7,edit within 30 ms of an onset,8 ms
+P1,L35,2.44,435.16,7:19.2,stutter: burst before an edit,39 ms burst
+P1,L35,2.51,435.23,7:19.3,stutter: burst before an edit,40 ms burst
+P1,L35,3.25,435.97,7:20.1,stutter: burst before an edit,70 ms burst
+P1,L35,4.0,436.73,7:20.9,edit within 30 ms of an onset,5 ms
+P1,L35,15.68,448.41,7:33.5,edit within 30 ms of an onset,7 ms
+P1,L35,18.08,450.8,7:35.8,edit within 30 ms of an onset,19 ms
+P1,L35,24.19,456.91,7:42.1,edit within 30 ms of an onset,24 ms
+P2,L37,2.6,3.6,7:48.1,trailing breath,"after 'Pact.': 387 ms after speech, 9000 ms before the next"
+P2,L39,5.66,12.08,7:56.8,edit within 30 ms of an onset,14 ms
+P2,L39,9.16,15.59,8:00.6,edit within 30 ms of an onset,30 ms
+P2,L39,19.09,25.52,8:10.3,edit within 30 ms of an onset,7 ms
+P2,L39,22.41,28.84,8:13.8,edit within 30 ms of an onset,21 ms
+P2,L39,26.97,33.4,8:18.6,edit within 30 ms of an onset,10 ms
+P2,L39,31.49,37.91,8:23.0,edit within 30 ms of an onset,14 ms
+P2,L39,37.99,44.42,8:29.7,edit within 30 ms of an onset,9 ms
+P2,L39,43.71,50.14,8:35.4,edit within 30 ms of an onset,19 ms
+P2,L39,46.36,52.79,8:38.2,edit within 30 ms of an onset,6 ms
+P2,L39,49.97,56.39,8:42.0,edit within 30 ms of an onset,12 ms
+P2,L41,14.82,74.12,8:59.8,edit within 30 ms of an onset,13 ms
+P2,L41,20.18,79.49,9:05.8,edit within 30 ms of an onset,5 ms
+P2,L41,26.27,85.57,9:11.9,edit within 30 ms of an onset,13 ms
+P2,L41,33.18,92.48,9:18.8,edit within 30 ms of an onset,10 ms
+P2,L41,38.13,97.43,9:24.1,edit within 30 ms of an onset,13 ms
+P2,L41,41.05,100.35,9:27.0,edit within 30 ms of an onset,18 ms
+P2,L41,41.97,101.27,9:27.8,edit within 30 ms of an onset,10 ms
+P2,L41,52.84,112.14,9:39.2,edit within 30 ms of an onset,9 ms
+P2,L41,54.14,113.44,9:40.3,edit within 30 ms of an onset,13 ms
+P2,L43,16.54,136.07,10:03.4,edit within 30 ms of an onset,12 ms
+P2,L43,22.12,141.66,10:09.2,edit within 30 ms of an onset,10 ms
+P2,L43,28.47,148.0,10:15.3,edit within 30 ms of an onset,13 ms
+P2,L43,31.45,150.99,10:18.4,edit within 30 ms of an onset,7 ms
+P2,L43,37.88,157.42,10:24.9,edit within 30 ms of an onset,8 ms
+P2,L43,39.62,159.16,10:26.4,edit within 30 ms of an onset,17 ms
+P2,L45,3.31,172.34,10:40.0,edit within 30 ms of an onset,16 ms
+P2,L45,19.76,188.78,10:56.5,edit within 30 ms of an onset,17 ms
+P2,L46,3.77,214.7,11:22.3,not edited,"none to / kill. 315 ms: hesitation with breath, no quiet point around the breath: untouched"
+P2,L46,4.94,215.88,11:23.4,edit within 30 ms of an onset,16 ms
+P2,L46,8.76,219.7,11:27.5,edit within 30 ms of an onset,6 ms
+P2,L47,2.87,229.51,11:36.9,edit within 30 ms of an onset,14 ms
+P2,L47,7.05,233.69,11:41.1,stutter: burst before an edit,19 ms burst
+P2,L47,7.37,234.01,11:41.4,edit within 30 ms of an onset,9 ms
+P2,L47,11.17,237.81,11:45.5,step > -30 dBFS at edit,-28.5 dBFS
+P2,L47,11.17,237.81,11:45.5,edit within 30 ms of an onset,27 ms
+P2,L47,13.03,239.67,11:47.3,stutter: burst before an edit,39 ms burst
+P2,L47,13.78,240.42,11:48.0,edit within 30 ms of an onset,9 ms
+P2,L47,18.41,245.05,11:52.6,trailing breath,"after 'models,': 117 ms after speech, 207 ms before the next"
+P2,L47,28.27,254.91,12:02.7,edit within 30 ms of an onset,9 ms
+P2,L47,32.13,258.77,12:06.8,edit within 30 ms of an onset,16 ms
+P2,L47,33.96,260.6,12:08.4,edit within 30 ms of an onset,12 ms
+P2,L47,44.24,270.88,12:19.2,stutter: burst before an edit,70 ms burst
+P2,L47,45.07,271.71,12:20.7,edit within 30 ms of an onset,17 ms
+P2,L47,53.64,280.28,12:29.6,edit within 30 ms of an onset,10 ms
+P2,L49,4.43,291.27,12:40.4,stutter: burst before an edit,29 ms burst
+P2,L49,4.56,291.4,12:40.5,stutter: burst before an edit,50 ms burst
+P2,L49,4.63,291.47,12:40.6,stutter: burst before an edit,39 ms burst
+P2,L49,7.01,293.85,12:42.9,edit within 30 ms of an onset,7 ms
+P2,L49,10.52,297.35,12:46.3,edit within 30 ms of an onset,4 ms
+P2,L51,3.52,304.13,12:53.4,edit within 30 ms of an onset,5 ms
+P2,L51,5.94,306.54,12:55.8,trailing breath,"after 'the': 127 ms after speech, 228 ms before the next"
+P2,L51,28.66,329.26,13:19.3,stutter: burst before an edit,60 ms burst
+P2,L51,29.41,330.01,13:20.2,edit within 30 ms of an onset,11 ms
+P2,L53,11.1,350.17,13:40.5,trailing breath,"after 'watched,': 58 ms after speech, 458 ms before the next"
+P2,L53,11.72,350.79,13:41.1,edit within 30 ms of an onset,8 ms
+P2,L53,29.55,368.62,13:59.6,relaxed edit (relaxed),"at / it.: hesitation closed, breath moved to next sentence"
+P2,L53,30.44,369.51,14:01.0,relaxed edit (dip -46 dB),it. / A: breath moved in
+P2,L53,43.66,382.72,14:14.6,edit within 30 ms of an onset,13 ms
+P2,L53,50.41,389.48,14:21.5,stutter: burst before an edit,70 ms burst
+P2,L53,50.5,389.57,14:21.6,stutter: burst before an edit,59 ms burst
+P2,L55,3.48,397.85,14:30.0,not edited,none Pact / is 345 ms: no quiet point: untouched
+P2,L55,7.98,402.35,14:34.5,trailing breath,"after 'accept': 87 ms after speech, 248 ms before the next"
+P2,L55,10.99,405.37,14:37.5,not edited,"clause included, / get 335 ms: breath glued to the word before: untouched"
+P2,L55,24.75,419.12,14:51.9,not edited,"clause twenty-six, / the 265 ms: breath glued to the word before: untouched"
+P2,L57,3.83,440.73,15:14.5,edit within 30 ms of an onset,10 ms
+P2,L57,14.45,451.34,15:25.4,edit within 30 ms of an onset,11 ms
+P2,L57,18.95,455.85,15:29.9,stutter: burst before an edit,69 ms burst
+P2,L57,19.75,456.64,15:30.6,edit within 30 ms of an onset,14 ms
+P2,L57,24.37,461.27,15:35.4,edit within 30 ms of an onset,10 ms
+P2,L59,7.32,473.15,15:47.4,edit within 30 ms of an onset,13 ms
+P2,L59,17.12,482.96,15:57.6,edit within 30 ms of an onset,5 ms
+P2,L59,24.12,489.95,16:04.8,edit within 30 ms of an onset,18 ms
+P2,L59,29.36,495.19,16:10.8,edit within 30 ms of an onset,8 ms
+P2,L59,31.29,497.12,16:12.7,edit within 30 ms of an onset,17 ms
+P2,L59,32.78,498.61,16:14.0,edit within 30 ms of an onset,20 ms
+P2,L59,40.6,506.43,16:22.3,edit within 30 ms of an onset,13 ms
+P3,L65,6.7,12.48,17:07.6,stutter: burst before an edit,30 ms burst
+P3,L65,6.75,12.53,17:07.6,stutter: burst before an edit,50 ms burst
+P3,L65,7.39,13.16,17:08.2,edit within 30 ms of an onset,14 ms
+P3,L65,9.91,15.69,17:11.3,edit within 30 ms of an onset,8 ms
+P3,L65,12.04,17.81,17:13.2,edit within 30 ms of an onset,18 ms
+P3,L65,14.94,20.72,17:16.3,edit within 30 ms of an onset,17 ms
+P3,L65,17.97,23.74,17:19.1,edit within 30 ms of an onset,12 ms
+P3,L65,19.76,25.53,17:20.9,edit within 30 ms of an onset,11 ms
+P3,L65,23.74,29.51,17:25.3,edit within 30 ms of an onset,8 ms
+P3,L65,24.69,30.46,17:26.1,edit within 30 ms of an onset,19 ms
+P3,L65,30.54,36.32,17:32.4,edit within 30 ms of an onset,16 ms
+P3,L65,35.88,41.66,17:37.7,stutter: burst before an edit,10 ms burst
+P3,L65,40.48,46.25,17:43.0,edit within 30 ms of an onset,11 ms
+P3,L65,41.76,47.53,17:44.1,edit within 30 ms of an onset,20 ms
+P3,L65,45.83,51.61,17:48.6,edit within 30 ms of an onset,7 ms
+P3,L67,11.31,68.18,18:05.6,edit within 30 ms of an onset,6 ms
+P3,L67,13.88,70.75,18:08.6,edit within 30 ms of an onset,8 ms
+P3,L67,14.94,71.8,18:09.7,not edited,none the / top 275 ms: no quiet point: untouched
+P3,L67,15.45,72.32,18:10.2,trailing breath,"after 'the': 158 ms after speech, 268 ms before the next"
+P3,L67,18.32,75.18,18:13.1,not edited,none managed / combined. 255 ms: no quiet point: untouched
+P3,L67,20.35,77.22,18:15.5,edit within 30 ms of an onset,21 ms
+P3,L69,4.18,90.74,18:28.9,not edited,none laboratories / where 265 ms: breath glued to the word before: untouched
+P3,L69,9.32,95.87,18:34.5,edit within 30 ms of an onset,23 ms
+P3,L69,10.91,97.46,18:36.1,edit within 30 ms of an onset,13 ms
+P3,L69,13.67,100.22,18:38.9,edit within 30 ms of an onset,10 ms
+P3,L69,15.21,101.77,18:40.5,not edited,none want / and 305 ms: no quiet point: untouched
+P3,L69,28.12,114.67,18:53.4,trailing breath,"after 'reactor.': 58 ms after speech, 718 ms before the next"
+P3,L69,28.25,114.81,18:53.5,stutter: burst before an edit,70 ms burst
+P3,L69,28.95,115.5,18:54.3,edit within 30 ms of an onset,13 ms
+P3,L69,36.16,122.71,19:01.8,edit within 30 ms of an onset,9 ms
+P3,L69,43.79,130.34,19:10.0,step > -30 dBFS at edit,-29.9 dBFS
+P3,L69,43.79,130.34,19:10.0,edit within 30 ms of an onset,29 ms
+P3,L69,47.02,133.57,19:13.1,edit within 30 ms of an onset,11 ms
+P3,L71,11.79,153.56,19:33.2,edit within 30 ms of an onset,24 ms
+P3,L71,22.23,164.01,19:44.4,edit within 30 ms of an onset,12 ms
+P3,L71,35.46,177.24,19:58.2,stutter: burst before an edit,69 ms burst
+P3,L71,36.32,178.09,19:59.5,edit within 30 ms of an onset,15 ms
+P3,L73,11.69,204.16,20:25.6,edit within 30 ms of an onset,19 ms
+P3,L75,8.11,222.98,20:45.1,not edited,"clause forecasts, / a 275 ms: no quiet point: untouched"
+P3,L75,12.62,227.5,20:49.9,edit within 30 ms of an onset,11 ms
+P3,L75,20.5,235.38,20:57.7,edit within 30 ms of an onset,16 ms
+P3,L75,22.68,237.56,20:59.9,trailing breath,"after 'generation.': 8 ms after speech, 1027 ms before the next"
+P3,L75,22.82,237.7,21:00.0,stutter: burst before an edit,29 ms burst
+P3,L75,22.87,237.75,21:00.1,stutter: burst before an edit,60 ms burst
+P3,L75,23.82,238.7,21:01.2,edit within 30 ms of an onset,18 ms
+P3,L75,30.0,244.88,21:07.4,not edited,none a / time. 255 ms: no quiet point: untouched
+P3,L75,32.23,247.11,21:10.2,edit within 30 ms of an onset,29 ms
+P3,L75,40.33,255.21,21:18.2,edit within 30 ms of an onset,6 ms
+P3,L75,42.86,257.74,21:20.7,edit within 30 ms of an onset,16 ms
+P3,L75,48.03,262.91,21:25.9,edit within 30 ms of an onset,28 ms
+P3,L75,50.89,265.77,21:28.5,edit within 30 ms of an onset,6 ms
+P3,L75,54.32,269.2,21:31.9,edit within 30 ms of an onset,11 ms
+P3,L77,2.79,278.52,21:40.8,edit within 30 ms of an onset,21 ms
+P3,L77,11.59,287.32,21:50.1,edit within 30 ms of an onset,11 ms
+P3,L77,16.02,291.75,21:54.8,edit within 30 ms of an onset,12 ms
+P3,L77,20.25,295.98,21:59.5,not edited,none the / whole 255 ms: no quiet point: untouched
+P3,L77,20.33,296.07,21:59.6,edit within 30 ms of an onset,17 ms
+P3,L77,22.22,297.95,22:01.5,edit within 30 ms of an onset,8 ms
+P3,L77,25.21,300.94,22:04.6,edit within 30 ms of an onset,10 ms
+P3,L77,26.9,302.63,22:06.3,edit within 30 ms of an onset,22 ms
+P3,L77,30.49,306.22,22:10.5,edit within 30 ms of an onset,9 ms
+P3,L77,39.99,315.73,22:20.7,edit within 30 ms of an onset,17 ms
+P3,L77,44.32,320.06,22:25.0,edit within 30 ms of an onset,7 ms
+P3,L77,49.16,324.9,22:30.0,edit within 30 ms of an onset,5 ms
+P3,L79,10.18,340.41,22:45.3,trailing breath,"after 'age,': 18 ms after speech, 228 ms before the next"
+P3,L79,15.75,345.98,22:50.9,stutter: burst before an edit,69 ms burst
+P3,L79,16.49,346.72,22:52.2,edit within 30 ms of an onset,11 ms
+P3,L79,19.98,350.21,22:55.7,edit within 30 ms of an onset,12 ms
+P3,L79,28.33,358.56,23:04.0,edit within 30 ms of an onset,7 ms
+P3,L81,5.61,376.34,23:21.7,edit within 30 ms of an onset,17 ms
+P3,L81,8.54,379.26,23:25.1,edit within 30 ms of an onset,13 ms
+P3,L81,12.2,382.92,23:28.9,edit within 30 ms of an onset,20 ms
+P3,L81,16.39,387.12,23:33.7,edit within 30 ms of an onset,6 ms
+P3,L83,6.03,399.39,23:51.5,edit within 30 ms of an onset,13 ms
+P3,L83,10.92,404.28,23:56.4,edit within 30 ms of an onset,10 ms
+P3,L83,19.36,412.72,24:05.2,edit within 30 ms of an onset,5 ms
+P3,L83,22.73,416.09,24:08.5,edit within 30 ms of an onset,9 ms
+P3,L85,8.12,429.77,24:22.2,edit within 30 ms of an onset,9 ms
+P3,L85,12.03,433.69,24:26.1,stutter: burst before an edit,60 ms burst
+P3,L85,12.97,434.62,24:27.3,edit within 30 ms of an onset,30 ms
+P3,L85,20.4,442.06,24:34.8,edit within 30 ms of an onset,7 ms
+P3,L85,27.18,448.83,24:41.7,trailing breath,"after 'beat.': 18 ms after speech, 9000 ms before the next"
+P3,L87,1.73,452.52,24:45.3,stutter: burst before an edit,10 ms burst
+P3,L87,2.31,453.09,24:45.9,edit within 30 ms of an onset,25 ms
+P3,L87,9.07,459.86,24:52.7,edit within 30 ms of an onset,15 ms
+P3,L87,14.21,465.0,24:58.3,edit within 30 ms of an onset,11 ms
+P3,L87,33.69,484.48,25:18.5,edit within 30 ms of an onset,9 ms
+P3,L87,36.78,487.56,25:21.6,edit within 30 ms of an onset,13 ms
+P3,L88,2.67,493.9,25:27.6,edit within 30 ms of an onset,9 ms
+P4,L91,1.58,7.28,25:40.5,edit within 30 ms of an onset,18 ms
+P4,L91,7.71,13.4,25:46.6,edit within 30 ms of an onset,10 ms
+P4,L91,11.62,17.31,25:50.7,edit within 30 ms of an onset,9 ms
+P4,L91,21.7,27.39,26:01.1,edit within 30 ms of an onset,13 ms
+P4,L91,23.26,28.95,26:02.5,edit within 30 ms of an onset,9 ms
+P4,L91,28.26,33.96,26:07.7,edit within 30 ms of an onset,18 ms
+P4,L93,2.51,42.74,26:16.3,edit within 30 ms of an onset,14 ms
+P4,L93,19.72,59.96,26:33.8,trailing breath,"after 'large.': 8 ms after speech, 628 ms before the next"
+P4,L95,4.8,76.54,26:50.7,edit within 30 ms of an onset,8 ms
+P4,L95,10.06,81.79,26:55.9,edit within 30 ms of an onset,10 ms
+P4,L95,14.85,86.58,27:00.9,edit within 30 ms of an onset,4 ms
+P4,L95,22.83,94.56,27:09.5,edit within 30 ms of an onset,10 ms
+P4,L95,29.21,100.94,27:16.5,edit within 30 ms of an onset,12 ms
+P4,L95,40.22,111.95,27:28.1,edit within 30 ms of an onset,23 ms
+P4,L95,43.59,115.32,27:32.9,edit within 30 ms of an onset,23 ms
+P4,L95,49.99,121.73,27:39.2,edit within 30 ms of an onset,8 ms
+P4,L97,7.36,144.16,28:02.3,edit within 30 ms of an onset,4 ms
+P4,L97,19.12,155.93,28:14.9,edit within 30 ms of an onset,9 ms
+P4,L97,22.24,159.05,28:18.3,edit within 30 ms of an onset,21 ms
+P4,L97,25.39,162.2,28:21.4,edit within 30 ms of an onset,20 ms
+P4,L97,28.75,165.55,28:24.9,edit within 30 ms of an onset,24 ms
+P4,L97,34.69,171.5,28:31.1,edit within 30 ms of an onset,27 ms
+P4,L97,38.23,175.04,28:34.7,edit within 30 ms of an onset,16 ms
+P4,L97,40.35,177.16,28:36.7,edit within 30 ms of an onset,16 ms
+P4,L97,43.76,180.57,28:40.5,edit within 30 ms of an onset,12 ms
+P4,L97,45.51,182.32,28:42.1,edit within 30 ms of an onset,13 ms
+P4,L99,7.3,196.83,28:56.8,edit within 30 ms of an onset,21 ms
+P4,L99,13.23,202.76,29:02.7,edit within 30 ms of an onset,12 ms
+P4,L99,16.85,206.38,29:06.4,edit within 30 ms of an onset,14 ms
+P4,L99,25.37,214.9,29:15.2,edit within 30 ms of an onset,12 ms
+P4,L99,30.16,219.69,29:20.4,edit within 30 ms of an onset,13 ms
+P4,L99,36.04,225.57,29:26.4,edit within 30 ms of an onset,10 ms
+P4,L101,2.89,239.6,29:40.4,edit within 30 ms of an onset,21 ms
+P4,L101,5.55,242.26,29:42.9,edit within 30 ms of an onset,8 ms
+P4,L101,12.96,249.67,29:51.0,edit within 30 ms of an onset,10 ms
+P4,L101,14.5,251.21,29:52.5,stutter: burst before an edit,69 ms burst
+P4,L101,15.31,252.02,29:53.4,edit within 30 ms of an onset,15 ms
+P4,L101,18.77,255.48,29:56.7,edit within 30 ms of an onset,22 ms
+P4,L101,22.49,259.2,30:00.2,edit within 30 ms of an onset,11 ms
+P4,L101,24.56,261.27,30:02.3,stutter: burst before an edit,60 ms burst
+P4,L101,25.36,262.07,30:03.1,edit within 30 ms of an onset,7 ms
+P4,L101,33.26,269.97,30:11.5,edit within 30 ms of an onset,14 ms
+P5,L105,8.71,14.63,30:34.8,edit within 30 ms of an onset,4 ms
+P5,L105,22.75,28.68,30:49.2,edit within 30 ms of an onset,13 ms
+P5,L105,27.83,33.76,30:54.4,edit within 30 ms of an onset,11 ms
+P5,L107,3.22,40.16,31:00.6,edit within 30 ms of an onset,7 ms
+P5,L107,7.31,44.24,31:05.2,edit within 30 ms of an onset,12 ms
+P5,L107,10.19,47.13,31:08.1,edit within 30 ms of an onset,8 ms
+P5,L107,23.41,60.35,31:21.7,stutter: burst before an edit,50 ms burst
+P5,L107,28.43,65.36,31:27.7,edit within 30 ms of an onset,10 ms
+P5,L107,32.59,69.53,31:32.6,edit within 30 ms of an onset,7 ms
+P5,L109,1.81,82.39,31:45.2,edit within 30 ms of an onset,10 ms
+P5,L109,7.97,88.55,31:51.8,edit within 30 ms of an onset,11 ms
+P5,L109,14.51,95.09,31:58.4,stutter: burst before an edit,59 ms burst
+P5,L109,15.29,95.87,31:59.7,edit within 30 ms of an onset,11 ms
+P5,L109,20.56,101.14,32:05.0,edit within 30 ms of an onset,18 ms
+P5,L111,14.97,124.91,32:29.5,edit within 30 ms of an onset,11 ms
+P5,L111,18.4,128.35,32:32.9,edit within 30 ms of an onset,5 ms
+P5,L111,22.46,132.4,32:36.9,edit within 30 ms of an onset,19 ms
+P5,L111,26.55,136.5,32:41.0,edit within 30 ms of an onset,16 ms
+P5,L111,30.14,140.08,32:44.7,edit within 30 ms of an onset,14 ms
+P5,L111,30.7,140.64,32:45.2,not edited,none back / was 285 ms: no quiet point: untouched
+P5,L111,35.13,145.07,32:49.9,edit within 30 ms of an onset,4 ms
+P5,L111,43.87,153.82,32:58.8,stutter: burst before an edit,70 ms burst
+P5,L111,48.59,158.54,33:04.9,edit within 30 ms of an onset,17 ms
+P5,L113,16.16,182.96,33:30.0,edit within 30 ms of an onset,11 ms
+P5,L113,20.99,187.79,33:34.7,edit within 30 ms of an onset,7 ms
+P5,L113,23.49,190.29,33:37.9,edit within 30 ms of an onset,8 ms
+P5,L113,30.59,197.39,33:45.6,edit within 30 ms of an onset,6 ms
+P5,L115,8.87,215.46,34:03.3,edit within 30 ms of an onset,9 ms
+P5,L117,6.57,233.2,34:20.6,edit within 30 ms of an onset,8 ms
+P5,L117,14.74,241.37,34:28.8,edit within 30 ms of an onset,14 ms
+P5,L117,16.91,243.54,34:31.3,edit within 30 ms of an onset,12 ms
+P5,L117,23.46,250.09,34:37.8,edit within 30 ms of an onset,12 ms
+P5,L119,9.09,273.17,35:01.8,edit within 30 ms of an onset,7 ms
+P5,L119,18.94,283.01,35:12.3,edit within 30 ms of an onset,11 ms
+P5,L119,27.57,291.64,35:21.0,edit within 30 ms of an onset,11 ms
+P5,L119,38.02,302.1,35:31.3,edit within 30 ms of an onset,9 ms
+P5,L119,39.41,303.48,35:32.5,edit within 30 ms of an onset,9 ms
+P5,L119,43.37,307.44,35:36.7,edit within 30 ms of an onset,14 ms
+P6,L123,26.54,32.23,36:21.7,edit within 30 ms of an onset,20 ms
+P6,L123,30.12,35.81,36:25.1,edit within 30 ms of an onset,14 ms
+P6,L123,31.28,36.97,36:26.0,edit within 30 ms of an onset,13 ms
+P6,L123,34.01,39.71,36:28.8,stutter: burst before an edit,30 ms burst
+P6,L123,34.07,39.77,36:28.8,stutter: burst before an edit,59 ms burst
+P6,L123,36.95,42.65,36:32.0,edit within 30 ms of an onset,6 ms
+P6,L125,3.13,56.15,36:45.9,trailing breath,"after 'it.': 27 ms after speech, 517 ms before the next"
+P6,L125,4.87,57.89,36:47.4,edit within 30 ms of an onset,10 ms
+P6,L125,21.19,74.21,37:04.9,edit within 30 ms of an onset,12 ms
+P6,L127,11.98,94.54,37:25.0,edit within 30 ms of an onset,9 ms
+P6,L127,13.41,95.98,37:26.2,edit within 30 ms of an onset,6 ms
+P6,L127,26.87,109.43,37:39.7,edit within 30 ms of an onset,11 ms
+P6,L129,11.32,130.51,38:00.8,edit within 30 ms of an onset,16 ms
+P6,L129,22.12,141.31,38:12.3,edit within 30 ms of an onset,9 ms
+P6,L129,24.29,143.48,38:14.5,edit within 30 ms of an onset,10 ms
+P6,L129,29.78,148.97,38:21.3,edit within 30 ms of an onset,14 ms
+P6,L129,30.91,150.09,38:23.0,relaxed edit (dip -43 dB),down. / Superintelligent: retimed
+P6,L129,37.08,156.27,38:29.2,edit within 30 ms of an onset,9 ms
+P6,L129,42.53,161.72,38:35.0,edit within 30 ms of an onset,9 ms
+P6,L129,49.06,168.25,38:41.5,edit within 30 ms of an onset,7 ms
+P6,L129,49.81,169.0,38:43.5,stutter: burst before an edit,30 ms burst
+P6,L129,49.92,169.11,38:43.6,stutter: burst before an edit,50 ms burst
+P6,L129,50.2,169.39,38:43.9,stutter: burst before an edit,10 ms burst
+P6,L129,50.37,169.56,38:44.1,edit within 30 ms of an onset,20 ms
+P6,L131,3.62,179.71,38:54.1,edit within 30 ms of an onset,4 ms
+P6,L131,9.63,185.72,39:00.1,edit within 30 ms of an onset,13 ms
+P6,L131,14.21,190.3,39:04.6,not edited,none largest / share 285 ms: no quiet point: untouched
+P6,L131,18.72,194.81,39:09.3,edit within 30 ms of an onset,9 ms
+P6,L131,22.22,198.31,39:13.0,edit within 30 ms of an onset,14 ms
+P6,L131,26.15,202.25,39:17.0,edit within 30 ms of an onset,17 ms
+P6,L131,31.94,208.03,39:23.1,edit within 30 ms of an onset,10 ms
+P6,L131,40.4,216.49,39:31.7,edit within 30 ms of an onset,15 ms
+P6,L133,2.95,225.25,39:40.0,edit within 30 ms of an onset,7 ms
+P6,L133,7.07,229.36,39:44.1,not edited,none and / fifty-five 285 ms: no quiet point: untouched
+P6,L133,9.93,232.23,39:47.1,edit within 30 ms of an onset,14 ms
+P6,L133,11.97,234.27,39:49.2,edit within 30 ms of an onset,8 ms
+P6,L133,14.11,236.41,39:51.2,edit within 30 ms of an onset,12 ms
+P6,L133,16.07,238.37,39:53.0,edit within 30 ms of an onset,14 ms
+P6,L133,17.95,240.25,39:54.9,edit within 30 ms of an onset,7 ms
+P6,L133,25.85,248.14,40:03.3,edit within 30 ms of an onset,14 ms
+P7,L135,3.6,7.1,40:22.8,not edited,"clause takeoff, / when 345 ms: breath glued to the word before: untouched"
+P7,L135,7.51,11.01,40:27.0,edit within 30 ms of an onset,13 ms
+P7,L135,10.4,13.9,40:29.8,edit within 30 ms of an onset,10 ms
+P7,L135,13.21,16.71,40:32.8,edit within 30 ms of an onset,15 ms
+P7,L135,15.43,18.93,40:35.0,not edited,"clause disappear, / and 295 ms: breath glued to the word before: untouched"
+P7,L135,27.03,30.53,40:46.7,edit within 30 ms of an onset,8 ms
+P7,L135,28.96,32.46,40:48.7,edit within 30 ms of an onset,18 ms
+P7,L135,30.29,33.78,40:50.0,not edited,none leverage / to 345 ms: no quiet point: untouched
+P7,L135,36.85,40.35,40:56.9,edit within 30 ms of an onset,15 ms
+P7,L137,9.95,56.09,41:13.3,edit within 30 ms of an onset,5 ms
+P7,L137,13.25,59.38,41:16.7,edit within 30 ms of an onset,23 ms
+P7,L137,16.18,62.32,41:19.6,stutter: burst before an edit,60 ms burst
+P7,L137,16.92,63.06,41:20.2,edit within 30 ms of an onset,6 ms
+P7,L137,20.13,66.27,41:23.4,trailing breath,"after 'rivals': 8 ms after speech, 247 ms before the next"
+P7,L137,26.09,72.23,41:29.4,edit within 30 ms of an onset,10 ms
+P7,L137,27.98,74.12,41:31.2,stutter: burst before an edit,29 ms burst
+P7,L137,28.08,74.22,41:31.3,stutter: burst before an edit,69 ms burst
+P7,L137,28.42,74.56,41:32.0,edit within 30 ms of an onset,16 ms
+P7,L137,33.23,79.37,41:37.0,edit within 30 ms of an onset,5 ms
+P7,L139,7.02,93.11,41:50.7,edit within 30 ms of an onset,4 ms
+P7,L141,4.76,101.89,41:59.3,trailing breath,"after 'richer.': 48 ms after speech, 747 ms before the next"
+P7,L141,4.89,102.02,41:59.5,stutter: burst before an edit,59 ms burst
+P7,L141,14.23,111.36,42:09.1,trailing breath,"after 'wrote.': 38 ms after speech, 588 ms before the next"
+P7,L141,19.45,116.57,42:15.4,edit within 30 ms of an onset,14 ms
+P7,L141,27.69,124.81,42:24.0,edit within 30 ms of an onset,13 ms
+P7,L141,32.21,129.34,42:28.9,edit within 30 ms of an onset,10 ms
+P7,L143,10.03,147.2,42:47.0,edit within 30 ms of an onset,10 ms
+P7,L143,26.06,163.23,43:03.7,edit within 30 ms of an onset,17 ms
+P7,L143,26.87,164.04,43:04.6,edit within 30 ms of an onset,19 ms
+P7,L143,29.45,166.62,43:07.1,edit within 30 ms of an onset,10 ms
+P7,L143,35.52,172.69,43:13.2,edit within 30 ms of an onset,26 ms
+P7,L143,37.87,175.04,43:16.1,edit within 30 ms of an onset,15 ms
+P7,L143,44.02,181.19,43:22.2,edit within 30 ms of an onset,21 ms
+P7,L143,45.9,183.07,43:24.3,edit within 30 ms of an onset,9 ms
+P7,L143,50.63,187.8,43:29.5,edit within 30 ms of an onset,12 ms
+P7,L147,4.35,218.51,44:00.5,edit within 30 ms of an onset,8 ms
+P7,L147,6.63,220.79,44:03.1,edit within 30 ms of an onset,13 ms
+P7,L147,15.17,229.33,44:12.2,edit within 30 ms of an onset,9 ms
+P7,L147,19.06,233.22,44:16.1,stutter: burst before an edit,49 ms burst
+P7,L147,19.46,233.62,44:16.8,edit within 30 ms of an onset,10 ms
+P7,L147,22.17,236.33,44:19.5,stutter: burst before an edit,10 ms burst
+P7,L147,22.68,236.84,44:20.1,edit within 30 ms of an onset,15 ms
+P7,L147,24.04,238.2,44:21.4,edit within 30 ms of an onset,12 ms
+P7,L147,26.15,240.31,44:23.7,edit within 30 ms of an onset,13 ms
+P7,L147,29.55,243.71,44:27.4,edit within 30 ms of an onset,19 ms
