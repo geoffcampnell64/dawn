@@ -24,6 +24,7 @@ Page: https://claude.ai/artifact/K13L5SuhGoWg3gpcEeq1HF (db decisions_1214/picks
 | **Chart #93, "Critical minerals, late 2030s" (P5 Charts, 234.0 s)** | **Keep old look**, text changes, AND make it read as recycled minerals: mined tonnes as raw-ore blocks, the recycled tonne as a baled cube of copper wire, battery foil and board chips in the old confetti colours. |
 | **Chart #99, "CO₂ emissions, simulation" (P6 Charts, 54.2 s)** | Text changes, AND make it look related to CO₂ and greenhouse gases: a slow rising warm haze under the line, density following emissions. Look otherwise kept. |
 | **Chart #104, "Holding the temperature" (P6 Code, 173.6 s)** | **Keep old look** (photo and emissions strips stay), text changes; lower labels moved out of the subtitle band. |
+| **Chart #108, "Mining vs rock bars" (P6 Weathering, 259.5 s)** | **Keep old style** (terrain background, photo-textured bars); only improve contrast against the background (scrim behind the plot, brighter axis and labels, bar edges). |
 
 **Correction (Geoff, 14 Dec): his "old" picks above (#5, #6, #9, #16, #18, #63) are about chart COLOUR only: keep each chart's old colours and look, but apply the planned TEXT changes to all of them.** ("sorry all the commands I'm sending are about chart colour, please change the text for all of those")
 
