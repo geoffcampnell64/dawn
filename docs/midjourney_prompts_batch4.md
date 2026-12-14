@@ -95,42 +95,48 @@ Each entry has: the narration it plays under (word times in seconds from the sta
 
 ---
 
-## 3. P4-019 · robots string the lines
+## 3. P4-019 · robots string the lines (v2, 14 Dec: no people on the tower, the helicopter visibly unmanned)
 
-**Narration (P4 L97, about 1.4 s; the shot is short):** "Robots@45.9 string@46.4 the lines,@46.9" (cut on "and high-voltage"@47.3)
+**Why v2:** the v1 prompt put lineworkers on the tower and a piloted helicopter, so the picture said "people string the lines" while the narration says "Robots string the lines". The shot is very short (about 1.4 s), so "no human here" has to read at a glance.
+
+**Narration (P4 L97):** "Robots@45.9 string@46.4 the lines,@46.9" (cut on "and high-voltage"@47.3)
 **Label in code:** "robots string the lines" (bottom-left) + SIMULATION tag (top-right).
 
-**Reality brief**
-1. **Operation, place:** pulling the pilot line (a light synthetic rope) through stringing blocks on a new 400-500 kV line with a helicopter. A puller-tensioner then pulls the heavy conductor through behind it. This is done on BPA and Hydro-Québec lines and in Europe with a K-MAX or a light helicopter. In this version the helicopter flies autonomously (unmanned K-MAX flights are real), which is why the line says "robots".
+**Reality brief (v2)**
+1. **Operation, place:** pulling the pilot rope through stringing blocks on a new 400–500 kV line by helicopter, as utilities do today (BPA, Hydro-Québec; K-MAX and S-64 crews). In this version the aircraft flies itself.
+   - Unmanned K-MAX "TITAN" flights are real.
+   - Purpose-built pilotless cargo helicopters have no cockpit at all.
 2. **Equipment:**
-   - A galvanised steel lattice tower with wide cross-arms.
-   - Long insulator strings (green-tinted glass discs or grey polymer sheds) hanging straight down from the arms. A yellow multi-sheave stringing block (traveller) hangs at the bottom of each string.
-   - A bright orange synthetic pilot rope runs over the sheaves and back to the helicopter's long line.
-   - The helicopter is a Kaman K-MAX: red and white, intermeshing twin rotors, single seat. It flies level at cross-arm height, beside the line, about 30-40 m from the tower.
-3. **People:** two lineworkers on the cross-arm, hard hats and full-body fall-protection harnesses clipped to the steel, standing next to the block, not under the rope or the aircraft. No one on the ground below.
-4. **Objects:** towers, insulators, blocks, rope, helicopter, hills, a gravel access road far below. No drones and no machines doing invented tasks.
-5. **References:** Kaman K-MAX powerline-stringing photos (Swanson Group Aviation, Rotex); BPA and WAPA line-construction photos on Flickr (public domain / CC BY).
+   - **A K-MAX-class heavy-lift helicopter with NO COCKPIT WINDOWS:** an enclosed smooth nose with camera and lidar sensor domes and small antennas, intermeshing twin rotors, a long line from its hook. Same size and lifting power as today's.
+   - **Real "helicopter stringing blocks"** with flared guide arms (Sherman+Reilly and others make them so the aircraft can thread the rope without a lineworker at the block).
+   - **On a finished span:** a compact line robot riding the conductors on small wheels, installing spacers (Hydro-Québec's LineScout and LineRanger are real).
+3. **People:** none in frame. Nobody on the tower, nobody under the rope.
+4. **Objects:** towers, insulators, guide-arm blocks, orange pilot rope, the pilotless helicopter, the line robot, hills. No drones (quadcopters), no humanoid robots, nothing invented.
+5. **References:** Kaman K-MAX TITAN unmanned photos; Sherman+Reilly helicopter stringing blocks; Hydro-Québec LineScout/LineRanger photos; BPA/WAPA line-construction photos (Flickr, PD/CC BY).
 
 **Layout**
-- Low-angle telephoto from a hillside. The tower's upper half fills the right-centre (cross-arm across x 880-1500 at y ≈ 380). The tower body runs down off the frame bottom at x 1100-1300.
-- The helicopter sits at the left third, x 380-760, y 250-420, flying toward the tower. The orange rope curves gently from its hook to the nearest block.
-- The two lineworkers are small and sharp on the cross-arm near the block.
-- **Lower-left quarter:** soft distant hills in haze (the label sits here).
+- Low-angle telephoto from a hillside.
+- The tower's upper half fills the right-centre: cross-arm across x 880–1500 at y ≈ 380; the tower body runs off the bottom at x 1100–1300.
+- The pilotless helicopter at the left third (x 380–760, y 250–420), in clear side view so the windowless sensor nose reads. The orange rope curves from its long line into the guide arms of the nearest block.
+- A finished span in the middle ground on the right, with the small line robot sitting on the wires: grey, compact, with two wheels on the conductor.
+- **Lower-left quarter:** soft distant hills in haze (label).
 - **Top-right corner:** clear pale sky (SIMULATION tag).
-- **Light:** clear morning light from the left, so the galvanised steel glints and the orange rope reads against the sky.
+- **Light:** clear morning light from the left.
 
 **Prompt**
-`documentary telephoto photograph of high-voltage transmission line construction in hilly country on a clear morning, the upper half of a tall galvanised steel lattice transmission tower on the right with wide cross-arms, long insulator strings hanging straight down with yellow multi-sheave stringing blocks at their ends, a bright orange synthetic pilot rope running over the blocks, a red and white Kaman K-MAX helicopter with intermeshing twin rotors flying level at cross-arm height on the left of the frame pulling the orange rope toward the tower on a long line, two lineworkers in white hard hats and full-body harnesses clipped to the cross-arm beside the block at a safe distance from the rope, hazy blue hills far below, pale clear sky, low angle from a nearby hillside, 300mm lens, natural colour, realistic utility construction photo --ar 16:9 --style raw --s 50`
+`documentary telephoto photograph of high-voltage transmission line construction in hilly country on a clear morning, no people anywhere, an unmanned heavy-lift helicopter with intermeshing twin rotors and no cockpit windows, its nose an enclosed smooth fairing with camera and lidar sensor domes and small antennas, seen in clear side view at the left of the frame flying level at cross-arm height and pulling a bright orange pilot rope on a long line, the upper half of a tall galvanised steel lattice transmission tower on the right with wide cross-arms, long insulator strings hanging straight down, each ending in a large yellow helicopter stringing block with flared guide arms that catch the orange rope, on an already strung span of conductors in the middle ground a compact grey line robot riding on the wires on small wheels, hazy blue hills far below, pale clear sky, low angle from a nearby hillside, 300mm lens, natural colour, realistic utility construction photo --ar 16:9 --style raw --s 50`
 
-**Avoid:** drones, quadcopters, sci-fi robots, people under the helicopter or rope, sparks, a single-rotor helicopter, a tower with curved members.
+**Avoid (--no):** people, pilot, cockpit glass, windows, lineworkers, humanoid robots, quadcopter drones, sci-fi robots, text, logos.
 **Check before keeping:**
-- Two intermeshing rotors on the helicopter?
-- Insulator strings hang plumb?
-- Lattice members straight and symmetric?
-- Rope continuous from hook to block?
-- Workers clipped on?
+- No person anywhere, including tiny ones on the tower?
+- Does the helicopter's nose clearly have no windows?
+- Two intermeshing rotors?
+- Is the rope continuous into a block's guide arms?
+- Insulator strings plumb?
+- Lattice members straight?
+- If Midjourney keeps adding a cockpit, try "uncrewed cargo helicopter, cockpit replaced by a smooth sensor nose" and lower the image weight of any reference.
 
----
+**Fallback if it won't drop the people/cockpit:** I can mask the cockpit glazing to a matte sensor fairing in code, or cut the frame to the tower and blocks with only the rope and the rotor shadow from the helicopter.
 
 ## 4. P5-031 · a reusable tug refuels at a depot
 
