@@ -1,0 +1,494 @@
+--- a/motion/src/p3b/P3B.tsx
++++ b/motion/src/p3b/P3B.tsx
+@@ -10,6 +10,7 @@
+ import {Ageing, Averted, LifeExp, Mice} from './Charts';
+ import {Antibiotics, Flu, Tb} from './TbFlu';
+ import {Body, Cervical, EndoScan, HeartStroke, Lowest, Meds} from './Review6';
++import {BodyOpt, BodyReal, HeartStrokeReal, MedFlags} from './Medical';
+ import {Telehealth} from './Telehealth';
+ import {Wearables} from './Wearables';
+ import {Outbreak} from './Outbreak';
+@@ -84,7 +85,8 @@
+   // "Cervical cancer kills around three hundred and fifty thousand women a year ... vaccination, screening and treatment ..."
+   {at: 133.6, end: 145.5, el: () => <Cervical />},
+   // L81 "Heart disease and stroke are the biggest killers, taking about sixteen million lives a year ... high blood pressure."
+-  {at: 145.5, end: L81_CUT, el: () => <HeartStroke />},
++  // (14 Dec, Geoff: real imaging; the code-drawn pair stays reachable with the prop heart="old", p3b/Medical.tsx)
++  {at: 145.5, end: L81_CUT, el: () => <MedFlags.Consumer>{(f) => f.heart === 'old' ? <HeartStroke /> : <HeartStrokeReal />}</MedFlags.Consumer>},
+   // "Affordable medicines we already have could control it. Today it is under control for only about one person in five. By the
+   // mid-2030s, better care systems get it under control for half ..." (live time inside: the re-take's new sentence)
+   {at: L81_CUT, end: L83_AT, el: (at) => <Meds at={at} />},
+@@ -102,7 +104,8 @@
+   // "In very old mice, a gene therapy that resets cells to a younger state has already doubled their remaining lifespan."
+   {at: 233.1, end: 240.1, el: (at) => <Mice at={at} />},
+   // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."
+-  {at: 240.1, end: 249.0, el: () => <Body />},
++  // (14 Dec, Geoff: a real-looking body as medical imaging; the dot body stays reachable with body="old", p3b/Medical.tsx)
++  {at: 240.1, end: 249.0, el: () => <MedFlags.Consumer>{(f) => f.body === 'old' ? <Body /> : <BodyReal opt={f.body} />}</MedFlags.Consumer>},
+   // (14 Dec merge: Part Three now ends on the L88 coin callback, so J4's axis-to-ruler match is off; Ageing ends at L88; the Part Four
+   // card cuts in with its ruler already up.)
+   // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (holds 0.7 s past L87)
+@@ -113,7 +116,10 @@
+   {at: L88_AT, end: END_V03, el: () => <><Clip src="sectionC/c12_coin.mp4" from={0} push={0.02} /><SimTag at={L88_AT} /></>},
+ ];
+ 
+-export const P3B: React.FC<{only?: number}> = ({only}) => <AbsoluteFill style={{background: '#000'}}>
++// heart / body: which version of the two medical-imaging shots (14 Dec); defaults are the real-imaging versions
++export const P3B: React.FC<{only?: number; heart?: 'old' | 'real'; body?: BodyOpt}> = ({only, heart = 'real', body = 'b'}) => <AbsoluteFill style={{background: '#000'}}>
++  <MedFlags.Provider value={{heart, body}}>
+   {SHOTS.map((sh, i) => { const a = Math.round(toNew(sh.at) * FPS), b = Math.round(toNew(sh.end) * FPS);   // cuts in live frames
+     return (only === undefined || only === i) && <Sequence key={i} from={a} durationInFrames={b - a}><ShotStart.Provider value={a / FPS}>{sh.el(sh.at)}</ShotStart.Provider></Sequence>; })}
++  </MedFlags.Provider>
+ </AbsoluteFill>;
+diff --git a/motion/src/p3b/Medical.tsx b/motion/src/p3b/Medical.tsx
+new file mode 100644
+index 0000000..7ad8e12
+--- /dev/null
++++ b/motion/src/p3b/Medical.tsx
+@@ -0,0 +1,155 @@
++// P3B medical imaging, real (Geoff 14 Dec: the code-drawn angiogram, head CT and dot body were "false renderings").
++// Media: tools/edit/p3b_medical_media.py -> public/p3b/med/ (originals in assets/stills/medical/, credits in the video description,
++// docs/description_credits.md; never on screen beyond the short source line every P3B shot carries).
++//   HeartStrokeReal  L81 "Heart disease and stroke are the biggest killers, taking about sixteen million lives a year, and much of
++//                    that traces back to high blood pressure": a real coronary angiogram with a narrowed artery, then on "stroke" a
++//                    real head CT of an ischaemic stroke; each pushes slowly toward its lesion, a thin ring finds it. Labels,
++//                    counts and beats as in Review6 HeartStroke (the code-drawn version, still reachable with heart="old").
++//   BodyReal         L87 "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation
++//                    trials follow in the mid-2030s": the real fundus photo (NEI) shrinks into the eye of a whole-body image; on
++//                    "whole-body" the reset runs from that eye through the body (a geodesic wave: down the neck, arms, legs), the
++//                    image's grade turning from "aged" (dim, warm-grey, thin bone) to "young" (clean, cool-white, dense bone).
++//                    Options a/b/c (docs: review/p3b_medical/notes.md); the dot body stays reachable with body="old".
++import React from 'react';
++import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
++import {F_MACHINE, F_NARRATOR} from '../lib/theme';
++import {EMBER, Head, Lab, MIST, PAPER, SimTag, Source, fade, smooth, snap, u01, useS} from './kit';
++import {w} from './time';
++import meta from '../../public/p3b/med/meta.json';
++
++export type BodyOpt = 'old' | 'a' | 'b' | 'c';
++export const MedFlags = React.createContext<{heart: 'old' | 'real'; body: BodyOpt}>({heart: 'real', body: 'b'});
++
++const COOL = '#9FE8FF';                                               // as Review6 (the rail's forecast colour)
++type BodyMeta = {w: number; h: number; eye: [number, number]; dmax: number; src: string};
++const M = meta as unknown as Record<string, BodyMeta & Record<string, unknown>>;
++
++// ---------------------------------------------------------------- image data, loaded once per file
++const cache: Record<string, Promise<ImageData>> = {};
++const loadData = (file: string) => cache[file] ??= new Promise<ImageData>((ok, bad) => {
++  const im = new Image(); im.crossOrigin = 'anonymous';
++  im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
++    const x = c.getContext('2d', {willReadFrequently: true})!; x.drawImage(im, 0, 0); ok(x.getImageData(0, 0, c.width, c.height)); };
++  im.onerror = () => bad(new Error('p3b/Medical: cannot load ' + file)); im.src = staticFile(file);
++});
++const useData = (files: string[]) => {
++  const [h] = React.useState(() => delayRender('p3b med ' + files.join(',')));
++  const [d, setD] = React.useState<ImageData[] | null>(null);
++  React.useEffect(() => { Promise.all(files.map(loadData)).then((x) => { setD(x); continueRender(h); }); }, []); // eslint-disable-line
++  return d;
++};
++
++// ---------------------------------------------------------------- the wave body
++// aged + young grades of one image, a wave map (R,G = 16-bit geodesic distance from the eye, B = silhouette). r = the reset front
++// (px of the image), eyeR = the eye's own lit spot before the wave. The front carries a thin cool glow that rides the tissue.
++const GLOW = [0.56, 0.89, 1.0];
++export const WaveBody: React.FC<{opt: 'a' | 'b' | 'c'; r: number; eyeR: number; glow: number}> = ({opt, r, eyeR, glow}) => {
++  const m = M[`body_${opt}`], d = useData([`p3b/med/body_${opt}_aged.png`, `p3b/med/body_${opt}_young.png`, `p3b/med/body_${opt}_wave.png`]);
++  const ref = React.useRef<HTMLCanvasElement>(null);
++  React.useLayoutEffect(() => {
++    if (!d || !ref.current) return;
++    const [A, Y, Wv] = d, ctx = ref.current.getContext('2d')!, out = ctx.createImageData(m.w, m.h), o = out.data, a = A.data, y = Y.data, wv = Wv.data;
++    const E = 70, GW = 22, R = Math.max(r, 0), dm = m.dmax / 65535;
++    for (let i = 0; i < o.length; i += 4) {
++      const dist = (wv[i] * 256 + wv[i + 1]) * dm, sil = wv[i + 2] / 255;
++      let k = smooth((R + E / 2 - dist) / E);                                  // 1 behind the front
++      const ke = eyeR > 0 ? smooth((eyeR - dist) / 16) : 0; if (ke > k) k = ke;
++      const g = glow * sil * Math.exp(-(((dist - R) / GW) ** 2)), lum = (y[i] + y[i + 1] + y[i + 2]) / 765;
++      const gl = g * (0.1 + 0.6 * lum) * 255;
++      o[i] = a[i] + (y[i] - a[i]) * k + gl * GLOW[0]; o[i + 1] = a[i + 1] + (y[i + 1] - a[i + 1]) * k + gl * GLOW[1];
++      o[i + 2] = a[i + 2] + (y[i + 2] - a[i + 2]) * k + gl * GLOW[2]; o[i + 3] = 255;
++    }
++    ctx.putImageData(out, 0, 0);
++  }, [d, r, eyeR, glow]); // eslint-disable-line
++  return <canvas ref={ref} width={m.w} height={m.h} style={{width: '100%', height: '100%', display: 'block'}} />;
++};
++
++// ---------------------------------------------------------------- Body (L87), real imaging
++const RAIL: [number, string, string, boolean][] = [[2016, 'old mice, partial reset', 'Ocampo et al., Cell', true], [2020, 'old mice see again', 'Lu et al., Nature', true],
++  [2024, 'very old mice live longer', 'Macip et al.', true], [2026, 'first human trial · eye', 'optic nerve', true], [2035, 'whole-body trials', 'mid-2030s · simulation', false]];
++export const BodyReal: React.FC<{opt: 'a' | 'b' | 'c'}> = ({opt}) => {
++  const s = useS(), m = M[`body_${opt}`];
++  const BH = 770, BW = BH * m.w / m.h, BX = 1405 - BW / 2, BY = 92;            // the body on screen (feet clear of the subtitle band)
++  const k = 1 + 0.025 * u01(s, 242.9, 249.0);                                    // slow push, held on the eye
++  const EX = BX + m.eye[0] * BH / m.h, EY = BY + m.eye[1] * BH / m.h;           // the eye on screen (the push's origin)
++  const body = fade(s, 242.9, 243.6), eyeOn = fade(s, 243.4, 243.9), photo = 1 - smooth(u01(s, 243.5, 244.3));
++  const wv = u01(s, w('L87', 'whole-body') - 0.05, 248.4), r = smooth(wv) * (m.dmax + 80);
++  const glow = fade(s, w('L87', 'whole-body') - 0.05, w('L87', 'whole-body') + 0.3) * (1 - fade(s, 248.1, 248.7));
++  // the fundus photo flies into the body's eye as the body appears (it is the same eye: the trial starts there)
++  const PX = 560, PY = 395, PR = 185, fly = smooth(u01(s, 243.45, 244.3));
++  const fx = PX + (EX - PX) * fly, fy = PY + (EY - PY) * fly, fr = PR + (9 - PR) * fly;
++  const X0 = 150, X1 = 1180, rx = (y: number) => X0 + ((y - 2014) / (2040 - 2014)) * (X1 - X0), RY = 840;
++  return <AbsoluteFill style={{background: '#000'}}>
++    <div style={{position: 'absolute', left: BX, top: BY, width: BW, height: BH, transform: `scale(${k})`, transformOrigin: `${EX - BX}px ${EY - BY}px`, opacity: body}}>
++      <WaveBody opt={opt} r={r} eyeR={22 * eyeOn * m.h / BH} glow={glow} /></div>
++    {/* the eye trial: the real fundus photo (NEI), then it shrinks into the body's eye */}
++    <div style={{position: 'absolute', left: fx - fr, top: fy - fr, width: 2 * fr, height: 2 * fr, borderRadius: '50%', overflow: 'hidden',
++      opacity: fade(s, 240.1, 240.4) * (1 - fade(s, 244.05, 244.35))}}>
++      <Img src={staticFile('p3b/retina.jpg')} style={{position: 'absolute', left: -fr * 0.23, top: -fr * 0.08, width: fr * 2.45, height: fr * 2.14, objectFit: 'cover'}} /></div>
++    <Lab x={780} y={280} t="first human trial, 2026" size={36} o={fade(s, 240.6, 241.0) * photo} />
++    <Lab x={782} y={330} t="a cell-reset gene therapy for optic-nerve disease" size={20} mono c={MIST} o={fade(s, 240.8, 241.2) * photo} />
++    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
++      <circle cx={EX} cy={EY} r={16 + 10 * (1 - snap((s - 243.9) / 0.4))} fill="none" stroke={COOL} strokeWidth={1.5} opacity={eyeOn * (1 - fade(s, 245.6, 246.0))} />
++      <line x1={EX + 22} y1={EY - 6} x2={EX + 70} y2={EY - 30} stroke={COOL} strokeWidth={1.2} opacity={eyeOn * (1 - fade(s, 245.6, 246.0))} />
++    </svg>
++    <Lab x={EX + 78} y={EY - 48} t="eye: first" size={22} mono c={COOL} o={eyeOn * (1 - fade(s, 245.6, 246.0))} />
++    <Lab x={BX - 36} y={BY + 400} right t={<>whole body:<br />cells reset younger</>} size={28} c={COOL} o={fade(s, 247.0, 247.5)} />
++    {/* the rail: a real timeline, linear years (unchanged from the dot-body version) */}
++    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: fade(s, 240.3, 240.8)}}>
++      <line x1={X0} x2={rx(2026.92)} y1={RY} y2={RY} stroke={PAPER} strokeOpacity={0.6} strokeWidth={2} />
++      <line x1={rx(2026.92)} x2={X1} y1={RY} y2={RY} stroke={COOL} strokeOpacity={0.7} strokeWidth={3.5} strokeDasharray="14 9" />
++      {[2015, 2020, 2025, 2030, 2035, 2040].map((y) => <g key={y}><line x1={rx(y)} x2={rx(y)} y1={RY - 8} y2={RY + 8} stroke={MIST} /><text x={rx(y)} y={RY + 40} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={19}>{y}</text></g>)}
++      <line x1={rx(2026.92)} x2={rx(2026.92)} y1={RY - 120} y2={RY + 14} stroke={PAPER} strokeOpacity={0.45} />
++      {RAIL.map(([y, t1, t2, meas], i) => { const o = meas ? fade(s, 240.4 + i * 0.25, 240.7 + i * 0.25) : fade(s, 245.0, 245.4), x = rx(y), ly = RY - 58 - (i % 4) * 54;
++        return <g key={y} opacity={o}><circle cx={x} cy={RY} r={8} fill={meas ? PAPER : '#000'} stroke={meas ? PAPER : COOL} strokeWidth={2.5} />
++          <line x1={x} x2={x} y1={RY - 10} y2={ly + 10} stroke={MIST} strokeWidth={1} />
++          <text x={x} y={ly - 16} textAnchor="middle" fill={meas ? PAPER : COOL} fontFamily={F_MACHINE} fontSize={19}>{t1}</text>
++          <text x={x} y={ly + 4} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={16}>{y === 2035 ? t2 : `${y} · ${t2}`}</text></g>; })}
++    </svg>
++    <Head t="Resetting cells to a younger state" sub="measured solid · forecast dashed" o={fade(s, 240.2, 240.6) * (1 - photo)} />
++    <SimTag at={245.0} />
++    <Source t={`Fundus photograph: National Eye Institute, NIH, public domain · ${m.src} · the reset: illustrative`} under />
++  </AbsoluteFill>;
++};
++
++// ---------------------------------------------------------------- HeartStroke (L81), real imaging
++// Each panel is one real image, cropped by the media script to the panel's 4:3 at 2x, the lesion's panel position in meta.json.
++// The push is slow (4% over the shot) and anchored on the lesion, so the ring stays on it.
++type Panel = {file: string; lesion: [number, number]; r: number; rx?: number; ry?: number; rot?: number; src: string};
++const PW = 800, PHt = 600, HX = 110, SX = 1010, PY0 = 170;
++const ScanPanel: React.FC<{p: Panel; x: number; o: number; k: number}> = ({p, x, o, k}) =>
++  <div style={{position: 'absolute', left: x, top: PY0, width: PW, height: PHt, overflow: 'hidden', opacity: o, background: '#000'}}>
++    <Img src={staticFile(p.file)} style={{width: PW, height: PHt, transform: `scale(${k})`, transformOrigin: `${p.lesion[0]}px ${p.lesion[1]}px`}} />
++  </div>;
++export const HeartStrokeReal: React.FC = () => {
++  const s = useS(), H_ = M.heart as unknown as Panel, S_ = M.stroke as unknown as Panel;
++  const aO = fade(s, 145.5, 145.85), cO = fade(s, w('L81', 'stroke') - 0.1, w('L81', 'stroke') + 0.25);
++  const n = fade(s, w('L81', 'biggest') - 0.1, w('L81', 'biggest') + 0.3), tot = fade(s, w('L81', 'sixteen') - 0.05, w('L81', 'sixteen') + 0.3);
++  const bp = fade(s, w('L81', 'high') - 0.1, w('L81', 'high') + 0.3);
++  const k1 = 1.0 + 0.06 * smooth(u01(s, 145.5, 154.4)), k2 = 1.0 + 0.06 * smooth(u01(s, w('L81', 'stroke') - 0.1, 154.4));
++  const ring = snap((s - 146.0) / 0.4), mark = snap((s - w('L81', 'stroke') - 0.3) / 0.45);
++  const [hx, hy] = [HX + H_.lesion[0], PY0 + H_.lesion[1]], [cx, cy] = [SX + S_.lesion[0], PY0 + S_.lesion[1]];
++  const crx = (S_.rx ?? S_.r) * k2, cry = (S_.ry ?? S_.r) * k2;
++  return <AbsoluteFill style={{background: '#000'}}>
++    <ScanPanel p={H_} x={HX} o={aO} k={k1} />
++    <ScanPanel p={S_} x={SX} o={cO} k={k2} />
++    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
++      {ring > 0 && <circle cx={hx} cy={hy} r={(H_.r + 20 * (1 - ring)) * k1} fill="none" stroke={EMBER} strokeWidth={2.5} opacity={ring * aO} />}
++      {mark > 0 && <ellipse cx={cx} cy={cy} rx={crx + 16 * (1 - mark)} ry={cry + 16 * (1 - mark)} transform={`rotate(${S_.rot ?? 0} ${cx} ${cy})`} fill="none" stroke={EMBER} strokeWidth={2.5} opacity={mark * cO} />}
++      <line x1={SX + 222} y1={cy - 6} x2={cx - crx * 0.97} y2={cy - 6} stroke={EMBER} strokeWidth={2} opacity={cO * mark} />
++      <rect x={HX} y={PY0} width={PW} height={PHt} fill="none" stroke={`${PAPER}40`} strokeWidth={1.5} opacity={aO} />
++      <rect x={SX} y={PY0} width={PW} height={PHt} fill="none" stroke={`${PAPER}40`} strokeWidth={1.5} opacity={cO} />
++    </svg>
++    <Lab x={HX} y={100} t="Heart disease" size={44} o={aO} />
++    <div style={{position: 'absolute', left: hx + (H_.r + 12) * k1, top: hy - 18, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 21, color: '#F2A27A', opacity: ring * aO, whiteSpace: 'nowrap'}}>a blocked heart artery</div>
++    <Lab x={SX} y={100} t="Stroke" size={44} o={cO} />
++    {/* in the CT's own black, left of the head, level with the infarct (the patient's right hemisphere) */}
++    <div style={{position: 'absolute', left: SX + 22, top: cy - 36, width: 196, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 22, color: EMBER, lineHeight: 1.3,
++      opacity: cO * mark}}>brain starved<br />of blood</div>
++    <Lab x={HX} y={782} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
++    <Lab x={SX} y={782} t="7.0 million deaths a year" size={30} c={PAPER} o={n} />
++    <div style={{position: 'absolute', left: 0, right: 0, top: 818, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
++      16 million a year together: the biggest killers<span style={{fontFamily: F_MACHINE, fontSize: 22, color: EMBER, opacity: bp}}>{'   ·   much of it from high blood pressure'}</span></div>
++    <Source t="Real patient images, credits in the description · deaths: WHO Global Health Estimates 2021" />
++  </AbsoluteFill>;
++};
+diff --git a/tools/edit/p3b_body_blender.py b/tools/edit/p3b_body_blender.py
+new file mode 100644
+index 0000000..c066c6d
+--- /dev/null
++++ b/tools/edit/p3b_body_blender.py
+@@ -0,0 +1,67 @@
++# P3B Body (L87), options b and c: the BodyParts3D whole-body anatomy (DBCLS, CC BY-SA 2.1 JP; meshes as simplified in the
++# "human-body" atlas by A. Parrón, CC BY-SA 4.0, models/*.js decoded to GLB in assets/stills/medical/bodyparts3d/) seen front-on
++# through an orthographic camera (1.78 m frame height, 800 x 1600 px), written to assets/stills/medical/body_bp3d/:
++#   <tissue>.exr     a "thickness" pass per tissue class (skin, bone, cart, lung, heart, organ, brain, eye): an emission-only volume
++#                    inside that tissue's meshes, so the pixel grows with the path through it -> option (b), a projection radiograph
++#   cut_<y0>.npz     the meshes cut by the coronal plane y = y0 (bmesh bisect): 2D segments per tissue and structure -> option (c),
++#                    a coronal MRI-like section (even-odd filled in tools/edit/p3b_medical_media.py)
++# Run niced, one Blender at a time (CPU, Cycles at 24 samples, < 1 min):
++#   nice -n 15 /opt/blender-5.3.1-linux-x64/blender -b --factory-startup -P tools/edit/p3b_body_blender.py -- ROOT
++import bpy, bmesh, json, sys
++from pathlib import Path
++import numpy as np
++ROOT = Path(sys.argv[sys.argv.index('--') + 1]); SRC = ROOT / 'assets/stills/medical/bodyparts3d'; OUT = ROOT / 'assets/stills/medical/body_bp3d'
++OUT.mkdir(parents=True, exist_ok=True)
++CUTS = [-0.155, -0.130, -0.120, -0.090, -0.060, -0.040]           # coronal planes (m; the body faces -y, eyes at y = -0.16)
++bpy.ops.wm.read_factory_settings(use_empty=True)
++t = (SRC / 'anatomia.js').read_text(); j = json.loads(t[t.index('{'):t.rindex('}') + 1])
++EN = {p['id']: p['en'] for p in j['parts']}
++GUT = ('intestine', 'colon', 'stomach', 'duodenum', 'jejunum', 'ileum', 'cecum', 'rectum', 'esophagus')
++def tissue(sys_, nm):
++    if sys_ == 'teg': return 'skin' if nm == 'skin' else None
++    if sys_ == 'esq': return 'cart' if ('cartilage' in nm or 'disc' in nm) else 'bone'
++    if sys_ == 'mus': return 'muscle'
++    if sys_ == 'res': return 'lung' if ('lung' in nm or 'trachea' in nm or 'bronch' in nm) else 'organ'
++    if sys_ == 'car': return 'heart'
++    if sys_ == 'dig': return 'gut' if any(k in nm for k in GUT) else 'organ'
++    if sys_ == 'uri': return 'organ'
++    if sys_ == 'ner': return 'eye' if nm == 'eyeball' else ('csf' if ('ventric' in nm or 'choroid' in nm or 'aqueduct' in nm) else 'brain')
++objs = []
++for s in ['teg', 'esq', 'mus', 'res', 'car', 'dig', 'uri', 'ner']:
++    before = set(bpy.data.objects.keys()); bpy.ops.import_scene.gltf(filepath=str(SRC / f'{s}.glb')); new = set(bpy.data.objects.keys()) - before
++    for n in sorted(new):
++        o = bpy.data.objects[n]
++        if o.type != 'MESH': continue
++        nm = EN.get(n) or EN.get(o.parent.name if o.parent else '', '?'); g = tissue(s, nm)
++        if g: objs.append((g, nm, o))
++        else: o.hide_render = True
++# ---- (c) coronal cuts
++for y0 in CUTS:
++    segs = {}
++    for i, (g, nm, o) in enumerate(objs):
++        bm = bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world)
++        r = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, y0, 0), plane_no=(0, 1, 0), dist=1e-6)
++        cut = [e for e in r['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]
++        if cut: segs[f'{i}|{g}|{nm}'] = np.array([[e.verts[0].co.x, e.verts[0].co.z, e.verts[1].co.x, e.verts[1].co.z] for e in cut], np.float32)
++        bm.free()
++    np.savez_compressed(OUT / f'cut_{y0:+.3f}.npz', **segs); print('CUT', y0, len(segs))
++# ---- (b) thickness passes (the muscles are left out: the skin volume carries the soft tissue)
++mat = bpy.data.materials.new('vol'); mat.use_nodes = True; nt = mat.node_tree; nt.nodes.clear()
++out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); nt.links.new(em.outputs[0], out.inputs['Volume'])
++groups = {}
++for g, nm, o in objs:
++    o.data.materials.clear(); o.data.materials.append(mat)
++    if g == 'muscle': o.hide_render = True; continue
++    groups.setdefault({'gut': 'organ', 'csf': 'brain'}.get(g, g), []).append(o)
++sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 24; sc.cycles.use_denoising = False
++sc.cycles.max_bounces = 0; sc.cycles.volume_bounces = 0; sc.cycles.transparent_max_bounces = 64; sc.render.threads = 3
++w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[1].default_value = 0; sc.world = w
++sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 800, 1600, 100
++sc.render.image_settings.file_format = 'OPEN_EXR'; sc.render.image_settings.color_depth = '32'; sc.render.image_settings.color_mode = 'RGB'
++sc.view_settings.view_transform = 'Standard'
++cam = bpy.data.cameras.new('c'); cam.type = 'ORTHO'; cam.ortho_scale = 1.78; co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co
++co.location = (0, -5, 0.83); co.rotation_euler = (1.5707963, 0, 0)
++for g in groups:
++    for k, v in groups.items():
++        for o in v: o.hide_render = (k != g)
++    sc.render.filepath = str(OUT / f'{g}.exr'); bpy.ops.render.render(write_still=True); print('PASS', g)
+diff --git a/tools/edit/p3b_medical_media.py b/tools/edit/p3b_medical_media.py
+new file mode 100644
+index 0000000..a45e6ae
+--- /dev/null
++++ b/tools/edit/p3b_medical_media.py
+@@ -0,0 +1,212 @@
++"""P3B medical imaging (Geoff 14 Dec: the code-drawn angiogram, head CT and dot body were "false renderings").
++Prepares real images (Wikimedia Commons, PD / CC0 / CC BY / CC BY-SA; originals in assets/stills/medical/, credits in
++docs/description_credits.md) and the whole-body imaging options for the Body shot into motion/public/p3b/med/.
++  heart   L81 "Heart disease": a real coronary angiogram (cropped, graded; the narrowing's position -> med/meta.json)
++  stroke  L81 "and stroke": a real head CT of an ischaemic stroke (cropped, graded; the infarct's position -> med/meta.json)
++  body_a  L87 whole body, option (a): a real whole-body image, "aged" and "young" grades + a geodesic wave map from the eye
++  body_b  option (b): a projection radiograph rendered from BodyParts3D anatomy (Blender thickness passes,
++          tools/edit/p3b_body_passes_blender.py), bone density + contrast as the "aged" / "young" grade, same wave map
++  body_c  option (c): an anatomical-atlas plate (Albinus 1747, public domain) treated as an imaging plate, same wave map
++The wave map is the geodesic distance from one eye through the body silhouette (so the reset runs down the neck, arms and legs
++rather than jumping gaps), stored 16-bit in the R (high) and G (low) bytes of an RGB PNG; the silhouette is in B.
++Usage: python3 -I tools/edit/p3b_medical_media.py ROOT [part ...]"""
++import json, sys
++from pathlib import Path
++import numpy as np
++from PIL import Image, ImageFilter
++ROOT = Path(sys.argv[1]); ONLY = set(sys.argv[2:])
++SRC = ROOT / 'assets/stills/medical'; OUT = ROOT / 'motion/public/p3b/med'; OUT.mkdir(parents=True, exist_ok=True)
++META = OUT / 'meta.json'; meta = json.loads(META.read_text()) if META.exists() else {}
++want = lambda k: not ONLY or k in ONLY
++
++def save(a, name):
++    Image.fromarray(np.clip(np.asarray(a) * 255 + 0.5, 0, 255).astype(np.uint8)).save(OUT / name, optimize=True); print(OUT / name)
++
++def savej(a, name):
++    Image.fromarray(np.clip(np.asarray(a) * 255 + 0.5, 0, 255).astype(np.uint8)).save(OUT / name, quality=93); print(OUT / name)
++
++def geodesic(mask, seed, step=4):
++    """distance (px of the full-res mask) from `seed` (x, y) through `mask`, by 8-neighbour min-plus relaxation at 1/step res"""
++    h, w = mask.shape; m = np.asarray(Image.fromarray(mask.astype(np.uint8) * 255).resize((w // step, h // step), Image.BILINEAR)) > 40
++    D = np.full(m.shape, np.inf, np.float32); sx, sy = int(seed[0] / step), int(seed[1] / step); D[sy, sx] = 0
++    nb = [(dy, dx, np.hypot(dy, dx)) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
++    for it in range(4000):
++        P = np.pad(D, 1, constant_values=np.inf); new = D.copy()
++        for dy, dx, c in nb: new = np.minimum(new, P[1 + dy:1 + dy + D.shape[0], 1 + dx:1 + dx + D.shape[1]] + c)
++        new[~m] = np.inf
++        if np.array_equal(new, D): break
++        D = new
++    D[~np.isfinite(D)] = D[np.isfinite(D)].max() if np.isfinite(D).any() else 0
++    big = np.asarray(Image.fromarray(D * step).resize((w, h), Image.BILINEAR), np.float32)
++    return big
++
++def wavemap(name, mask, seed):
++    D = geodesic(mask, seed); dmax = float(D[mask].max()); q = np.clip(D / dmax * 65535, 0, 65535).astype(np.uint16)
++    rgb = np.stack([(q >> 8).astype(np.uint8), (q & 255).astype(np.uint8), (mask * 255).astype(np.uint8)], -1)
++    Image.fromarray(rgb).save(OUT / name, optimize=True); print(OUT / name, 'dmax', round(dmax)); return dmax
++
++def tint(g, rgb):          # grey (H, W) in 0..1 -> RGB with a tint
++    return np.clip(g[..., None] * np.array(rgb, np.float32)[None, None], 0, 1)
++
++def grain(shape, k, seed):
++    r = np.random.default_rng(seed); n = r.normal(0, 1, shape).astype(np.float32)
++    return np.asarray(Image.fromarray(((n * 40) + 128).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 128 - 1
++
++AGED, YOUNG = (1.0, 0.93, 0.84), (0.86, 0.96, 1.0)   # warm-grey, dimmer = aged; clean cool-white = young (the reset is the
++                                                     # film's cool "forecast" colour, as on the rail)
++# ---------------------------------------------------------------- heart / stroke panels (800 x 600 on screen, written at 2x)
++def panel(src, box, lesion, levels, tint_rgb, red_marks=False, vignette=0.35, unsharp=0.3, edge=0):
++    """crop `box` (x0, y0, x1, y1, source px; 4:3) -> 1600 x 1200 grey, levels (black, white, gamma), soft vignette, tint.
++    red_marks: the publisher's red arrow / asterisk are painted out (cv2 inpaint) before the grade. Returns the lesion in panel px."""
++    import cv2
++    im = cv2.imread(str(src), cv2.IMREAD_COLOR)
++    if red_marks:
++        b, g, r = [im[..., k].astype(int) for k in range(3)]
++        m = ((r > 120) & (r - g > 60) & (r - b > 60)).astype(np.uint8) * 255
++        m = cv2.dilate(m, np.ones((5, 5), np.uint8)); im = cv2.inpaint(im, m, 6, cv2.INPAINT_TELEA)
++    gr = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
++    if edge: gr = gr[edge:-edge, edge:-edge]; box = tuple(v - edge for v in box); lesion = (lesion[0] - edge, lesion[1] - edge)   # drop the frame line
++    x0, y0, x1, y1 = box; px, py = max(0, -x0), max(0, -y0)                 # a box past the image edge is padded with black
++    gr = np.pad(gr, ((py, max(0, y1 - gr.shape[0])), (px, max(0, x1 - gr.shape[1]))))[y0 + py:y1 + py, x0 + px:x1 + px]
++    gr = cv2.bilateralFilter(gr, 5, 0.06, 3)                                  # soften the source's JPEG blocks before upscaling
++    gr = cv2.resize(gr, (1600, 1200), interpolation=cv2.INTER_LANCZOS4)
++    if unsharp: gr = np.clip(gr + unsharp * (gr - cv2.GaussianBlur(gr, (0, 0), 3)), 0, 1)
++    lo, hi, gam = levels; gr = np.clip((gr - lo) / (hi - lo), 0, 1) ** gam
++    yy, xx = np.mgrid[0:1200, 0:1600]; d = np.hypot((xx - 800) / 800, (yy - 600) / 600)
++    gr = gr * (1 - vignette * np.clip((d - 0.55) / 0.75, 0, 1) ** 1.5)
++    k = 1600 / (x1 - x0); lx, ly = (lesion[0] - x0) * k / 2, (lesion[1] - y0) * k / 2
++    return tint(gr, tint_rgb), (round(lx, 1), round(ly, 1))
++IMG_TINT = (0.94, 0.98, 1.0)      # imaging: neutral grey, a breath cool (machine-made pictures)
++
++# Heart: "Coronary angiography of a patient with STEMI being treated with primary PCI, showing partial occlusion of left circumflex
++# coronary artery" (Todt et al. 2012, BMC Cardiovascular Disorders 12:9, CC BY 2.0, via Wikimedia Commons), 470 x 446. The
++# occlusion is where the journal's red arrow points (painted out with its asterisk); our ring marks it instead.
++if want('heart'):
++    f = 'Coronary_angiography_of_a_STEMI_patient,_showing_partial_occlusion_of_left_circumflex_coronary_artery.jpg'
++    img, les = panel(SRC / f, (0, 30, 470, 382), (231, 226), (0.10, 0.84, 1.3), IMG_TINT, red_marks=True)
++    savej(img, 'heart_angiogram.jpg')
++    meta['heart'] = {'file': 'p3b/med/heart_angiogram.jpg', 'lesion': les, 'r': 34,
++                     'src': 'coronary angiogram of a heart attack (STEMI)',
++                     'credit': 'Todt T, Maret E, Alfredsson J, Janzon M, Engvall J, Swahn E (2012), BMC Cardiovascular Disorders 12:9, CC BY 2.0, via Wikimedia Commons'}
++
++# Stroke: "CT scan of the brain with an MCA infarct" by Lucien Monfils (CC BY-SA 4.0, via Wikimedia Commons; the edited version
++# made for the Anatomist app), 2000 x 2502: an axial head CT with a large right middle-cerebral-artery infarct (the dark territory
++# on the image's left, the patient's right) pressing the ventricles across. The whole head is shown on the CT's own black, set
++# right of centre so the label sits in the black beside the infarct.
++if want('stroke'):
++    W2 = round(2502 * 4 / 3); x0 = -(W2 - 2000) // 2 - 350
++    img, les = panel(SRC / 'CT_Brain_MCA_Infarct.jpg', (x0, 0, x0 + W2, 2502), (522, 1084), (0.09, 0.92, 1.05), IMG_TINT, vignette=0.0, unsharp=0.0, edge=12)
++    savej(img, 'stroke_ct.jpg'); k = 600 / 2502
++    meta['stroke'] = {'file': 'p3b/med/stroke_ct.jpg', 'lesion': les, 'r': 90, 'rx': round(313 * k), 'ry': round(688 * k), 'rot': 13,
++                      'src': 'head CT of an ischaemic stroke (MCA infarct)',
++                      'credit': 'CT scan of the brain with an MCA infarct, Lucien Monfils, CC BY-SA 4.0, via Wikimedia Commons'}
++
++# ---------------------------------------------------------------- body (a): a real whole-body image
++# "Whole-body projectional radiograph in a major trauma case" (Lodox Statscan; Evangelopoulos, Deyle, Zimmermann, Exadaktylos 2009,
++# J Trauma Manag Outcomes, CC BY 2.0, via Wikimedia Commons), 1200 x 2675. The body is cut out of the trolley and sheets by its
++# own silhouette (blurred threshold, largest part, holes filled) and set on black; aged = flat, dim, warm-grey; young = full
++# contrast, cool-white. (The patient's leads, the metal on the right hip and both femur fractures stay: it is a trauma scan.)
++BODY_A = {'file': 'Whole_body_radiograph_in_trauma.jpg', 'box': (150, 70, 1080, 2650), 'eye': (533, 130), 'thr': 0.34}
++if want('body_a'):
++    import cv2
++    c = BODY_A; g = cv2.imread(str(SRC / c['file']), cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
++    x0, y0, x1, y1 = c['box']; g = g[y0:y1, x0:x1]; k = 1600 / (y1 - y0); w = round((x1 - x0) * k)
++    g = cv2.resize(g, (w, 1600), interpolation=cv2.INTER_AREA); pad = (800 - w) // 2
++    g = np.pad(g, ((0, 0), (pad, 800 - w - pad)))
++    m = (cv2.GaussianBlur(g, (0, 0), 5) > c['thr']).astype(np.uint8)
++    n, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
++    ff = (1 - m).astype(np.uint8); cv2.floodFill(ff, None, (0, 0), 2); mask = ff != 2
++    soft = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 2.5)
++    lv = lambda a, lo, hi, gam: np.clip((a - lo) / (hi - lo), 0, 1) ** gam
++    young = tint(lv(g, 0.30, 0.95, 1.1) * soft, YOUNG); aged = tint(lv(g, 0.22, 1.10, 1.35) * 0.82 * soft, AGED)
++    eye = ((c['eye'][0] - x0) * k + pad, (c['eye'][1] - y0) * k)
++    save(young, 'body_a_young.png'); save(aged, 'body_a_aged.png'); dmax = wavemap('body_a_wave.png', mask, eye)
++    meta['body_a'] = {'w': 800, 'h': 1600, 'eye': eye, 'dmax': dmax, 'src': 'whole-body radiograph of a trauma patient (Lodox)',
++                      'credit': 'Evangelopoulos DS, Deyle S, Zimmermann H, Exadaktylos AK (2009), J Trauma Manag Outcomes, CC BY 2.0, via Wikimedia Commons'}
++
++# ---------------------------------------------------------------- body (b): BodyParts3D projection radiograph
++if want('body_b'):
++    import imageio.v3 as iio
++    P = SRC / 'body_bp3d'
++    def rd(n):
++        a = np.asarray(iio.imread(P / f'{n}.exr')); return a.reshape(a.shape[-3], a.shape[-2], -1)[..., 0].astype(np.float32)
++    A = {n: rd(n) for n in ['skin', 'bone', 'cart', 'lung', 'heart', 'organ', 'eye']}
++    N = {k: v / max(1e-6, float(np.percentile(v[v > 0], 99.5))) for k, v in A.items()}
++    def xray(bone, soft, gam):
++        mu = soft * N['skin'] - 0.5 * N['lung'] + bone * N['bone'] + 0.35 * N['cart'] + 0.06 * N['heart'] + 0.04 * N['organ']
++        g = 1 - np.exp(-np.clip(mu, 0, None) * 1.5); return np.clip(g / (1 - np.exp(-1.5 * 1.7)), 0, 1) ** gam
++    mask = A['skin'] > 0.02 * A['skin'].max()
++    young = tint(xray(1.25, 0.62, 1.05), YOUNG)
++    aged = tint(np.clip(xray(0.62, 0.62, 1.35) * 0.80 + 0.035 * grain(mask.shape, 1, 7) * mask, 0, 1), AGED)
++    ys, xs = np.nonzero(A['eye'] > 0.3 * A['eye'].max()); eye = (float(xs[xs < A['eye'].shape[1] / 2].mean()), float(ys.mean()))
++    save(young, 'body_b_young.png'); save(aged, 'body_b_aged.png')
++    dmax = wavemap('body_b_wave.png', mask, eye)
++    meta['body_b'] = {'w': mask.shape[1], 'h': mask.shape[0], 'eye': eye, 'dmax': dmax, 'src': 'whole-body radiograph rendered from BodyParts3D anatomy (DBCLS)',
++                      'credit': 'Whole-body radiograph rendered from BodyParts3D (DBCLS, CC BY-SA 2.1 JP) via the human-body atlas meshes (CC BY-SA 4.0)'}
++
++# ---------------------------------------------------------------- body (c): a coronal MRI-like section of the same anatomy
++# The BodyParts3D meshes cut by coronal planes (cut_<y0>.npz), even-odd filled per structure, given T1-weighted grey levels (fat
++# bright, muscle dark grey, cortical bone black with bright marrow, lungs black, liver mid grey, eyes dark) with MRI texture, a coil
++# bias field and Rician noise. The slice follows the body: through the eyes for the head, mid-trunk for the torso and thighs,
++# further back for the shins. "Aged": thinner muscle (sarcopenia: more fat between the fibres), more noise, warm-grey and dimmer;
++# "young": full muscle, clean, cool-white.
++if want('body_c'):
++    import cv2
++    H, W = 1600, 800; S = H / 1.78; P = SRC / 'body_bp3d'
++    PL = [-0.155, -0.130, -0.120, -0.090, -0.060, -0.040]
++    def fill(a):
++        x0 = a[:, 0] * S + W / 2; y0 = (1.72 - a[:, 1]) * S; x1 = a[:, 2] * S + W / 2; y1 = (1.72 - a[:, 3]) * S
++        m = np.zeros((H, W + 1), np.int32)
++        lo = np.ceil(np.minimum(y0, y1) - 0.5).astype(int); hi = np.ceil(np.maximum(y0, y1) - 0.5).astype(int)
++        for k in np.nonzero(hi > lo)[0]:
++            rows = np.arange(max(lo[k], 0), min(hi[k], H)); yc = rows + 0.5
++            np.add.at(m, (rows, np.clip(np.ceil(x0[k] + (yc - y0[k]) * (x1[k] - x0[k]) / (y1[k] - y0[k]) - 0.5).astype(int), 0, W)), 1)
++        c = np.cumsum(m, 1); ok = (c[:, -1] % 2 == 0)[:, None]                 # rows with unbalanced crossings (open mesh) dropped
++        return ((c[:, :W] % 2) * ok).astype(bool)
++    def masks(y0):
++        Z = np.load(P / f'cut_{y0:+.3f}.npz'); G = {}
++        for key in Z.files:
++            g = key.split('|')[1]; G[g] = G.get(g, np.zeros((H, W), bool)) | fill(Z[key])
++        return G
++    MS = {y: masks(y) for y in PL}
++    blur = lambda a, r: cv2.GaussianBlur(a.astype(np.float32), (0, 0), r)
++    def tex(r, a, seed):
++        b = blur(np.random.default_rng(seed).normal(0, 1, (H, W)), r); return 1 + a * b / max(1e-6, float(b.std()))
++    TX = {k: tex(*v) for k, v in {'fat': (3, 0.035, 1), 'mus': (1.5, 0.10, 2), 'org': (2.5, 0.05, 3), 'gut': (2, 0.25, 4), 'lung': (3, 0.4, 5),
++                                  'brain': (2.5, 0.05, 6), 'bone': (2.5, 0.1, 7), 'marrow': (2, 0.08, 8)}.items()}
++    morph = lambda m, op, k: cv2.morphologyEx(m.astype(np.uint8), op, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0
++    def t1(M, mus_k):
++        z = lambda k: M.get(k, np.zeros((H, W), bool))
++        any_ = z('skin') | z('muscle') | z('bone') | z('organ') | z('lung') | z('brain') | z('gut') | z('heart')
++        ff = (~any_).astype(np.uint8); cv2.floodFill(ff, None, (0, 0), 2); solid = ff != 2       # the section's outline, holes filled
++        img = np.where(solid, 0.80 * TX['fat'], 0.0)
++        def put(m, v):
++            nonlocal img; img = np.where(m, v, img)
++        mus = morph(z('muscle'), cv2.MORPH_CLOSE, 7)
++        mus = morph(mus, cv2.MORPH_DILATE, mus_k) if mus_k > 0 else morph(mus, cv2.MORPH_ERODE, -mus_k) if mus_k < 0 else mus
++        put(mus & solid, 0.30 * TX['mus']); put(z('organ'), 0.46 * TX['org']); put(z('gut'), 0.36 * TX['gut']); put(z('heart'), 0.10)
++        put(z('lung'), 0.03 * TX['lung']); put(z('brain'), 0.50 * TX['brain']); put(z('csf'), 0.06); put(z('eye'), 0.10)
++        bone = z('bone'); put(bone, 0.05 * TX['bone']); put(morph(bone, cv2.MORPH_ERODE, 7), 0.72 * TX['marrow']); put(z('cart'), 0.18)
++        return img, solid
++    KEYS = [(2.0, -0.155), (1.47, -0.155), (1.40, -0.090), (0.62, -0.090), (0.48, -0.050), (0.10, -0.050), (0.04, -0.090), (-1.0, -0.090)]
++    zr = 1.72 - (np.arange(H) + 0.5) / S; ysl = np.interp(-zr, [-k[0] for k in KEYS], [k[1] for k in KEYS])
++    def body(mus_k, noise, seed):
++        IM = {y: t1(MS[y], mus_k) for y in PL}; out = np.zeros((H, W), np.float32); sil = np.zeros((H, W), np.float32)
++        p = np.array(PL)
++        for r in range(H):
++            i = min(max(int(np.searchsorted(p, ysl[r])), 1), len(p) - 1); a, b = p[i - 1], p[i]; u = (ysl[r] - a) / (b - a)
++            out[r] = IM[a][0][r] * (1 - u) + IM[b][0][r] * u; sil[r] = IM[a][1][r] * (1 - u) + IM[b][1][r] * u
++        rng = np.random.default_rng(seed)
++        bias = 1 + 0.10 * cv2.resize(blur(np.random.default_rng(9).normal(0, 1, (H // 16, W // 16)), 3) / 0.25, (W, H))
++        out = blur(out, 0.9) * bias
++        out = np.sqrt((out + rng.normal(0, noise, (H, W))) ** 2 + rng.normal(0, noise, (H, W)) ** 2)   # Rician, as magnitude MRI
++        keep = blur(morph(sil > 0.5, cv2.MORPH_DILATE, 9), 3)                 # true black ground: no noise floor off the body
++        return np.clip(out * keep, 0, 1), sil > 0.5
++    yg, mask = body(2, 0.022, 11); ag, _ = body(-3, 0.045, 12)
++    save(tint(yg, YOUNG), 'body_c_young.png'); save(tint(ag * 0.86, AGED), 'body_c_aged.png')
++    eye = tuple(meta['body_b']['eye']) if 'body_b' in meta else (373.7, 172.7)
++    dmax = wavemap('body_c_wave.png', mask, eye)
++    meta['body_c'] = {'w': W, 'h': H, 'eye': eye, 'dmax': dmax, 'src': 'coronal MRI-like section computed from BodyParts3D anatomy (DBCLS)',
++                      'credit': 'Coronal MRI-like section computed from BodyParts3D (DBCLS, CC BY-SA 2.1 JP) via the human-body atlas meshes (CC BY-SA 4.0)'}
++
++META.write_text(json.dumps(meta, indent=1)); print(META)

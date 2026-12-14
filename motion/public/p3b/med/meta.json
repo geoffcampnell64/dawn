@@ -30,5 +30,29 @@
   "r": 34,
   "src": "coronary angiogram of a heart attack (STEMI)",
   "credit": "Todt T, Maret E, Alfredsson J, Janzon M, Engvall J, Swahn E (2012), BMC Cardiovascular Disorders 12:9, CC BY 2.0, via Wikimedia Commons"
+ },
+ "stroke": {
+  "file": "p3b/med/stroke_ct.jpg",
+  "lesion": [
+   369.3,
+   260.0
+  ],
+  "r": 90,
+  "rx": 75,
+  "ry": 165,
+  "rot": 13,
+  "src": "head CT of an ischaemic stroke (MCA infarct)",
+  "credit": "CT scan of the brain with an MCA infarct, Lucien Monfils, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "body_a": {
+  "w": 800,
+  "h": 1600,
+  "eye": [
+   348.51937984496124,
+   37.2093023255814
+  ],
+  "dmax": 1635.516845703125,
+  "src": "whole-body radiograph of a trauma patient (Lodox)",
+  "credit": "Evangelopoulos DS, Deyle S, Zimmermann H, Exadaktylos AK (2009), J Trauma Manag Outcomes, CC BY 2.0, via Wikimedia Commons"
  }
 }
