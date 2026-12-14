@@ -17,5 +17,8 @@ Page: https://claude.ai/artifact/K13L5SuhGoWg3gpcEeq1HF (db decisions_1214/picks
 | **Chart #6, "One AI researcher, one week" (P1A ChartWeeks, Section A 125.9 s)** | **Keep the old version** ("#6 old one"). Leave `ChartWeeks` out of the chart fixes. |
 | **Chart #9, "AI computing power, 10,000 runs fan" (P1B Premise, Section B 64.7 s)** | **Keep the old version** ("#9 old one"). Leave the fan's legend/end-label change out. Note `sectionB/Premise.tsx` also carries text-example 01 (B1) edits: apply those only if the text edits are approved, and keep the fan as it is. |
 | **Chart #16, "Robots at work (bars)" (P1C Fleet, 60.5 s)** | **Keep the old version** ("16 old one"). The planned fix was: Fleet bars: flat robot-mint bars, dashed 6/5 edge on simulated, IFR solid; solid 50% previous-scale box; ticks '500 M'; base 840. Leave this shot's change out (the same component also has #17/#18). |
+| **Chart #18, "In the gap: one year, 2035" (P1C Fleet, 78.3 s)** | **Keep Now** ("18 old"). |
+
+Geoff, 14 Dec: "we're taking out all the unique parts of each graph! why???" The planned set mixed real fixes with style changes from the data-viz review. Proposed: redo as fixes only (wrong numbers, missing marks, legibility, subtitle band), keep every chart's own look; style changes go on a separate opt-in list. Awaiting his go.
 
 Still open on the page: the ending, the chart fixes as a whole, the text edits, the forecast/simulation rule, the five ambient clips.
