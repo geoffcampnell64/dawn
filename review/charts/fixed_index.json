@@ -33,7 +33,7 @@
   "still": "fixed/003_P1A_ChartMetr.jpg",
   "applied": [
    "plot bottom 880 -> 830 (labels out of the band)",
-   "'trend from Apr 2026 · if it holds' label at the dash start (old ink colour)",
+   "'trend from Apr 2026' label at the dash start (old ink colour; the planned '· if it holds' was clipped at the plot edge, and the payoff already says 'if the trend holds')",
    "'April' -> 'Apr' in the last-measured label",
    "source lines reworded (95% confidence interval; 'about 4 months')"
   ],
@@ -86,7 +86,7 @@
    "tick ladder lands on 0 / 500 / 1,000 / 1,500 h, '0 h' tick added",
    "person's total clamped to 40 h",
    "single '42' (the counter no longer ghosts under it); '≈42' -> '42', '≈ 42' -> '= 42'",
-   "labels under the dials re-spaced",
+   "labels under the dials re-spaced; '40 h = one working week' moved under its line, clear of the dial labels",
    "caption and subtitle rewritten (text audit)"
   ],
   "left_out": [

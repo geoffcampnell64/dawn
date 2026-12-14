@@ -33,4 +33,7 @@ Applied: text, numbers, units, tick text, source lines, data-mark positions wher
 - **#99 / #105:** 2025 -> today is drawn solid (GCB's year-ahead estimate) so the dash starts at the today marker, per the house rule. That is a line-style change, applied as an accuracy fix.
 - **#16:** the kept old look has dashed simulated-bar edges and a dotted previous-scale box (house rule on dotted outlines); see the opt-in list.
 - **Text-audit edits outside the 54 charts** came with the planned diff and stay in: DualUseHumans, Takeoff, p2b Footage and Testing, p7 Act, Hall/HallV3, p3b Review6 Meds. Drop those hunks if the text edits are not approved.
+- **#3:** the planned label 'trend from Apr 2026 · if it holds' was clipped at the plot's right edge; it is now 'trend from Apr 2026' (the payoff line already says 'if the trend holds').
+- **#6:** with the planned floor lift, the dial labels, '24/7' and '40 h = one working week' collided; the dial labels are re-spaced and the 40 h label sits under its dashed line.
+- **× glyph:** in the narrator type the multiplication sign renders as a small star-like mark at 26-30 px (#84 key, also in the current version). Worth a font check.
 - **#112:** the source caption at top 214 overlaps the map's Arctic relief in both the current and the fixed stills (not changed here).

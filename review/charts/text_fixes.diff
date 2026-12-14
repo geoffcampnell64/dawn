@@ -1,0 +1,1972 @@
+diff --git a/motion/src/lib/ForecastTag.tsx b/motion/src/lib/ForecastTag.tsx
+new file mode 100644
+index 0000000..4813325
+--- /dev/null
++++ b/motion/src/lib/ForecastTag.tsx
+@@ -0,0 +1,19 @@
++// The film's second claim mark (sectionB/SimRuns key, review_dataviz_20261212 §3.4): "↦ EXPERT FORECAST" for dated science,
++// medicine and space claims that come from experts, not from the film's simulation. Same metrics and place as SimTag.
++import React from 'react';
++import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
++import {F_MACHINE} from './theme';
++
++export const ForecastTag: React.FC<{at?: number; light?: boolean; label?: string; top?: number}> = ({at = 0, light = false, label = 'EXPERT FORECAST', top = 50}) => {
++  const frame = useCurrentFrame();
++  const {fps} = useVideoConfig();
++  const o = interpolate(frame, [at * fps, at * fps + 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
++  if (o <= 0) return null;
++  const col = light ? 'rgba(58,63,72,1)' : 'rgba(230,225,216,0.85)';
++  return (
++    <div style={{position: 'absolute', right: 64, top, display: 'flex', alignItems: 'center', gap: 10, opacity: o, pointerEvents: 'none'}}>
++      <svg width={23} height={12}><line x1={1} y1={2} x2={1} y2={10} stroke={col} strokeWidth={2} /><line x1={1} y1={6} x2={20} y2={6} stroke={col} strokeWidth={2} /><path d="M15 2 L21 6 L15 10" fill="none" stroke={col} strokeWidth={2} /></svg>
++      <span style={{fontFamily: F_MACHINE, fontSize: 20, letterSpacing: '0.18em', color: col, lineHeight: 1}}>{label}</span>
++    </div>
++  );
++};
+diff --git a/motion/src/lib/series.ts b/motion/src/lib/series.ts
+index fa8e909..2f2869d 100644
+--- a/motion/src/lib/series.ts
++++ b/motion/src/lib/series.ts
+@@ -49,3 +49,8 @@ export const niceStep = (max: number, n = 5) => {
+   const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+   return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+ };
++
++// One set of simulation dates for the whole film (review_dataviz_20261212 §3.1): the v5 typical good run crosses people in
++// thinking work at 2028.2 (sectionC/Fleet computes it) and the narration says "in 2028". Every ruler and label reads these.
++export const THINK_X = 2028.2;
++export const THINK_LABEL = '2028';
+diff --git a/motion/src/p2a/DualUseHumans.tsx b/motion/src/p2a/DualUseHumans.tsx
+index 18ecc57..8a997d1 100644
+--- a/motion/src/p2a/DualUseHumans.tsx
++++ b/motion/src/p2a/DualUseHumans.tsx
+@@ -176,7 +176,7 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
+         <div style={{position: 'absolute', left: 12, top: 284, ...mono(12, DIM)}}>♥ {(1200 + i * 731) % 9000} · ↗ {(300 + i * 211) % 2000}</div>
+         <div style={{position: 'absolute', left: 12, top: 308, width: CW - 24, ...mono(16, EMB.hot)}}>for {who}</div>
+       </div>; })}
+-    <div style={{position: 'absolute', left: 520, top: 840, ...mono(22, MIST), opacity: toGrid * (1 - toWall) * u01(t, T_EACH, T_EACH + 0.3)}}>eight viewers · eight different videos · one goal: keep them home on Thursday</div>
++    <div style={{position: 'absolute', left: 520, top: 840, ...mono(22, MIST), opacity: toGrid * (1 - toWall) * u01(t, T_EACH, T_EACH + 0.3)}}>a different video for each of 8 viewers, all made to keep them home on Thursday</div>
+     {/* the plan (machine work) */}
+     <div style={{position: 'absolute', left: 110, top: 150, width: 380, height: 430, border: `1px solid ${DRIFT}`, background: 'rgba(0,20,28,0.6)', opacity: planOn, boxSizing: 'border-box', padding: 16}}>
+       <div style={{...mono(16, DRIFT), marginBottom: 14}}>AI PLANNER · CAMPAIGN “THURSDAY”</div>
+@@ -184,16 +184,16 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
+         return <div key={i} style={{...mono(17, d > 0.99 ? WHITE : DIM, {whiteSpace: 'normal', lineHeight: 1.3}), marginBottom: 14, display: 'flex'}}>
+           <span style={{color: d > 0.99 ? DRIFT : DIM, width: 30, flex: 'none'}}>{d > 0.99 ? (i === 4 ? '↻' : '✓') : '·'}</span><span>{p}</span></div>; })}
+     </div>
+-    <div style={{position: 'absolute', left: 520, top: 582, ...mono(20, DIM), opacity: toWall}}>18,000 versions · each one made for someone</div>
++    <div style={{position: 'absolute', left: 520, top: 582, ...mono(20, DIM), opacity: toWall}}>18,000 versions, one for each audience</div>
+     {/* who runs it */}
+     <canvas ref={fig} width={W} height={H} style={{position: 'absolute', inset: 0}} />
+     <div style={{position: 'absolute', left: 110, top: 650, ...mono(24, EMB.hot), opacity: u01(t, T_SMALL - 0.1, T_SMALL + 0.3)}}>now: a small group</div>
+     <div style={{position: 'absolute', left: 110, top: 682, ...mono(18, DIM), opacity: u01(t, T_SMALL + 0.2, T_SMALL + 0.5)}}>+ the planner</div>
+     <div style={{position: 'absolute', left: 1010, top: 650, ...mono(24, EMB.hot), opacity: u01(t, T_STATES - 0.5, T_STATES - 0.1)}}>once: a state troll farm, hundreds of staff</div>
+-    <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE), opacity: u01(t, at + 0.1, at + 0.4) * (1 - toWall)}}>one synthetic speaker, a video for each viewer</div>
+-    <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE), opacity: toWall * (1 - u01(t, T_SMALL - 0.2, T_SMALL))}}>an AI plans the whole campaign</div>
+-    <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE), opacity: u01(t, T_SMALL, T_SMALL + 0.2)}}>within reach of a small group</div>
+-    <Caption tr top={64} maxW={930} t={toWall < 0.5 ? 'Illustration: every face and voice is synthetic (nobody real); viewers, accounts and posts are invented · tailored persuasion: Salvi et al., Nature Human Behaviour (2025)' : 'Illustrative numbers · troll farm: Internet Research Agency, hundreds of staff (US Senate Intelligence Committee, 2019)'} />
++    {/* "one synthetic speaker, a video for each viewer": cut (text audit: restates L45) */}
++    {/* "an AI plans the whole campaign": cut (text audit: restates L45) */}
++    {/* "within reach of a small group": cut (text audit: restates L45) */}
++    <Caption tr top={64} maxW={930} t={toWall < 0.5 ? 'Illustration: every face and voice is synthetic; viewers, accounts and posts are invented · tailored persuasion: Salvi et al., "On the conversational persuasiveness of GPT-4", Nature Human Behaviour, 2025' : 'Illustrative numbers · troll farm: Internet Research Agency, hundreds of staff (US Senate Intelligence Committee, 2019)'} />
+     <div style={{display: 'none'}}>{T_DO}</div>
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2a/Takeoff.tsx b/motion/src/p2a/Takeoff.tsx
+index caa70d6..3ef5281 100644
+--- a/motion/src/p2a/Takeoff.tsx
++++ b/motion/src/p2a/Takeoff.tsx
+@@ -273,7 +273,7 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
+     {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, W2(13.6), W2(14.2)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
+     {lab(Math.min(si.x - 150, W - 470), si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * Mo, 26)}
+     {lab(sx(GX[0] - 330) + 4, sy(-430) - 44, 'one private company', '#F5E6DE', fence, 28)}
+-    {lab(sx(GX[0] - 330) + 4, sy(560) + 16, 'whose leaders nobody elected', '#F5E6DE', smooth(u01(t, ELECT_AT, ELECT_AT + 0.4)), 26)}
++    {/* "whose leaders nobody elected": cut (text audit: L39 word for word) */}
+   </AbsoluteFill>;
+ };
+ 
+@@ -297,7 +297,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number;
+   const kc = checking(t), kcx = gx(kc);
+   const mk = {x: AX0 - 120, y: IY};                                                          // the makers, at the root of the intent line
+   const nb = mpos(NG - 1), lc = lcam(t);
+-  return <><Caption top={64} o={ax * L} t="Illustrative, not simulation output: one mind = one model generation; spacing, sizes and drift are drawn to show the argument" />
++  return <><Caption top={64} o={ax * L} t="Illustration, no simulation data: one mind = one model generation; spacing, sizes and drift drawn to show the argument" />
+   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}><g transform={`translate(${W / 2 - lc.cx * lc.s} ${H / 2 - lc.cy * lc.s}) scale(${lc.s})`}>
+     {/* time axis (linear), the whole lineage on Jan 2027 - Jul 2028 */}
+     <g opacity={axT}>
+@@ -310,15 +310,14 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number;
+     {mono(AX1 + 60, IY - 75, 'what its makers intended', HOT, fadeAt(W2(36.3), C_EVEN - 0.3), 26, 'end')}
+     {mono(AX1 + 60, IY - 75, 'what its makers intend, exactly', HOT, fadeAt(C_EXACTLY, C_WHOSE - 0.2), 26, 'end')}
+     {mono(mk.x - 52, IY - 30, 'its makers', HOT, Math.max(fadeAt(C_INTENDED + 0.2, C_EACH), fadeAt(C_WHOSE, C_PEOPLE2 - 0.2)), 24)}
+-    {mono(mk.x - 20, IY + 96, 'whose intentions?', WHITE, fadeAt(C_INTENTIONS, C_PEOPLE2 - 0.2), 32)}
++    {/* "whose intentions?": cut (text audit) */}
+     {/* "People have never agreed on what counts as good": a crowd, each with its own line of good */}
+     {CROWD.map((p, k) => { const o = smooth(u01(t, C_PEOPLE2 + p.d * 0.12, C_PEOPLE2 + p.d * 0.12 + 0.3)), ln = smooth(u01(t, C_AGREED + p.d * 0.1, C_AGREED + p.d * 0.1 + 0.9));
+       return o > 0 && <g key={k} opacity={o * 0.9}>
+         <path d={`M ${p.x + 16} ${p.y - 30} C ${p.x + 300} ${p.y - 30}, ${p.x + 500} ${IY + p.h * 0.3}, ${p.x + 16 + 1500 * ln} ${IY + p.h}`} fill="none" stroke={HOT} strokeWidth={1.6} strokeDasharray="5 7" opacity={0.75} /></g>; })}
+-    {mono(AX1 - 20, 196, 'what counts as good?', HOT, fadeAt(C_GOOD, L_OUT0), 26, 'end')}
++    {/* "what counts as good?": cut (text audit) */}
+     {/* what generation 1 produces (a stream of pages onto a heap, canvas) and the people reviewing one page of it */}
+-    {mono(REVX[0] - 30, 530, 'people review', HOT, fadeAt(C_PEOPLE, F_OUT0 - 0.2), 26)}
+-    {mono(REVX[0] - 30, 530 + cw(1, 26) * 2.3, 'a small sample', HOT, fadeAt(C_SAMPLE, F_OUT0 - 0.2), 26)}
++    {/* "people review" / "a small sample": cut (text audit: the counters carry the point) */}
+     {mono(835, 590, 'what it produced  ' + (produced(t) * 7).toLocaleString('en-US'), COOL_G, fadeAt(C_SAMPLE + 0.2, F_OUT0 - 0.2), 24)}
+     {mono(835, 590 + cw(1, 24) * 2.3, 'people checked    ' + checkedAt(t), HOT, fadeAt(C_SAMPLE + 0.2, F_OUT0 - 0.2), 24)}
+     {mono(gx(kc) - 25, IY - 175, 'people: still checking generation ' + (kc + 1), HOT, fadeAt(C_CHECK, C_VISIBLE), 24)}
+diff --git a/motion/src/p2a/Threads.tsx b/motion/src/p2a/Threads.tsx
+index 34b638c..88f6bfb 100644
+--- a/motion/src/p2a/Threads.tsx
++++ b/motion/src/p2a/Threads.tsx
+@@ -211,7 +211,7 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
+           {years.map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={PB + 8} y2={PB + 18} stroke={P.mist} />
+             {[2027, 2030, 2035, 2040].includes(y) && mono(xp(y), PB + 44, String(y), P.mist, 1, 20, 'middle')}</g>)}
+           <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT - 30} y2={PB + 18} stroke={P.today} strokeWidth={1} opacity={0.45} />
+-          {mono(xp(TODAY) - 6, PT - 40, 'today · Dec 2026', P.mist, 1, 20)}
++          {mono(xp(TODAY) + 8, PT - 10, 'Dec 2026 · today', P.mist, 1, 20)}
+         </g>
+         {/* the void = runs lost by each date: one direct label on its steep part, when the cut passes 2031 */}
+         <g opacity={lab * snap(u01(cp, 2031.0, 2031.4))}>
+@@ -219,8 +219,8 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
+           {mono(xp(2031.0) + 12, PB - 24, `${N30.toLocaleString('en-US')} lost control by the end of 2030`, P.lost)}
+         </g>
+         <g opacity={lab}>
+-          {mono(PR + 36, yLost + 36, `${nNow.toLocaleString('en-US')} lost control`, P.lost)}
+-          {mono(PR + 36, yLost + 64, 'of AI by 2040', P.lost)}
++          {mono(PR + 36, yLost + 36, `${nNow.toLocaleString('en-US')} lost control`, P.lost, 1, 26)}
++          {mono(PR + 36, yLost + 68, 'of AI by 2040', P.lost, 1, 26)}
+         </g>
+         <g opacity={brk}>
+           <line x1={PR + 18} x2={PR + 18} y1={yLost} y2={PB} stroke={P.lost} strokeWidth={2} />
+@@ -229,17 +229,17 @@ export const Racing: React.FC<{at: number; variant?: ThreadStyle}> = ({at, varia
+           {mono(PR + 36, PT + 30, `${(N - R.NL).toLocaleString('en-US')} kept control`, P.steel)}
+           {mono(PR + 36, PT + 58, 'to the end of 2040', P.steel, 0.8)}
+         </g>
+-        <text x={PR + 32} y={yLost + 150} fill={P.lost} fontFamily={F_NARRATOR} fontWeight={300} fontSize={84} style={{fontStretch: '125%'}} opacity={pct}>45%</text>
++        <text x={PR + 32} y={yLost + 156} fill={P.lost} fontFamily={F_NARRATOR} fontWeight={300} fontSize={74} style={{fontStretch: '125%'}} opacity={pct}>45.5%</text>
+         {mono(PR + 36, yLost + 186, 'nearly half', P.lost, pct * 0.85, 20)}
+       </svg>
+     </AbsoluteFill>
+     <div style={{position: 'absolute', left: 110, top: 64}}>
+-      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 60, color: P.ink}}>In the simulation: labs and governments race</div>
++      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 60, color: P.ink}}>Simulated runs where labs and governments race</div>
+       <div style={{fontFamily: F_MACHINE, fontSize: 24, color: P.mist, marginTop: 6}}>{variant === 'loom'
+         ? 'one yarn = 50 simulated futures, from today to 2040 · it thins where runs lost control of AI'
+         : 'one thread = one simulated future, from today to 2040 · brighter = more AI computing power'}</div>
+     </div>
+     <SimTag at={Math.max(0, C_SIM - at)} light={variant === 'paper'} />
+-    <Caption c={variant === 'paper' ? '#3A3530' : undefined} t="Simulation (wargame v5), 'no action' arm: all 10,000 runs · loss of control of AI by the end of 2040 (any route): 4,548 runs, 45.5% · lost runs ordered by date, at the bottom · not a forecast" />
++    <Caption c={variant === 'paper' ? '#3A3530' : undefined} t="Simulation: all 10,000 runs with no coordinated action · loss of control of AI by the end of 2040, any route: 4,548 runs (45.5%) · lost runs at the bottom, ordered by date · not a forecast" />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Footage.tsx b/motion/src/p2b/Footage.tsx
+index 2c9a0de..2984e7b 100644
+--- a/motion/src/p2b/Footage.tsx
++++ b/motion/src/p2b/Footage.tsx
+@@ -50,16 +50,17 @@ export const Pentagon: React.FC = () => {
+ };
+ 
+ // ---------- L53: the longer list (each item lights in a running list, top right) ----------
+-const ITEMS = ['securing model weights', 'protecting whistleblowers', 'screening DNA orders', 'grids and water software', 'launch decisions in human hands'];
++// text audit: the list uses the five big Label strings, unchanged, and marks the current item by colour only (no ✓ › glyphs)
++const ITEMS = ['securing model weights', 'protecting whistleblowers', 'screening every order for synthetic DNA', "grids and water systems that can't be hijacked", 'nuclear launch decisions in human hands'];
+ const List: React.FC<{k: number}> = ({k}) => {
+   const f = useCurrentFrame();
+   return <div style={{position: 'absolute', right: 70, top: 190, fontFamily: F_MACHINE, fontSize: 23, lineHeight: 1.6, textAlign: 'right', padding: '12px 16px', background: 'rgba(0,0,0,0.62)'}}>
+-    {ITEMS.map((s, i) => <div key={s} style={{color: i === k ? WHITE : MIST, opacity: i < k ? 0.8 : i === k ? fadeIn(f, 0, 8) : 0.5}}>{i < k ? '✓ ' : i === k ? '› ' : '  '}{s}</div>)}
++    {ITEMS.map((s, i) => <div key={s} style={{color: i === k ? WHITE : MIST, opacity: i < k ? 0.8 : i === k ? fadeIn(f, 0, 8) : 0.5}}>{s}</div>)}
+   </div>;
+ };
+ const Item: React.FC<{k: number; label: string; cap: string; children: React.ReactNode; labelAt?: number}> = ({k, label, cap, children, labelAt = 0}) => {
+   const f = useCurrentFrame();
+-  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} /><Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} /></AbsoluteFill>;
++  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} />{cap && <Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} />}</AbsoluteFill>;
+ };
+ export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
+   <Still src="hall" push={0.08} drift={[0.035, 0.004]} /></Item>;
+@@ -67,7 +68,7 @@ export const Whistle: React.FC = () => <Item k={1} label="protecting whistleblow
+   <Still src="capitol" push={0.06} drift={[0.03, 0.006]} /></Item>;
+ export const Dna: React.FC = () => <Item k={2} label="screening every order for synthetic DNA" cap="Lab work with pipette racks · US framework for nucleic-acid synthesis screening (OSTP, 2024)">
+   <Clip src="p2b/lab.mp4" push={0.04} /></Item>;
+-export const Water: React.FC = () => <Item k={3} label="grids and water systems that can't be hijacked" cap="A water treatment plant's clarifier, from above">
++export const Water: React.FC = () => <Item k={3} label="grids and water systems that can't be hijacked" cap="">{/* caption cut (text audit: it describes the picture) */}
+   <Clip src="p2b/water.mp4" push={0.03} /></Item>;
+ export const Launch: React.FC = () => <Item k={4} label="nuclear launch decisions in human hands" cap="Missile launch control centre, Minot Air Force Base, 2012 (DoD photo) · US-China leaders' statement on human control, Nov 2024">
+   <Still src="launch" push={0.06} drift={[0.03, 0.004]} /></Item>;
+diff --git a/motion/src/p2b/Map.tsx b/motion/src/p2b/Map.tsx
+index 5867c53..5299638 100644
+--- a/motion/src/p2b/Map.tsx
++++ b/motion/src/p2b/Map.tsx
+@@ -98,6 +98,7 @@ export const Clusters: React.FC = () => {
+   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
+   const cn = groups.find((g) => g.k === 'China')!;
+   const [usx, usy] = proj([-112, 17])!, [cnx, cny] = proj([114, 16])!;    // QA 12 Dec: China's anchor off the Indochina coast, into the South China Sea    // label anchors: clear sea below each country
++  const [secX, secY] = proj([150, 22])!, [hidX, hidY] = proj([-172, 14])!;   // label anchors on the sea: the western Pacific, the eastern Pacific
+   return <AbsoluteFill style={{background: '#000'}}>
+     {canvas}
+     <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01) * (1 - net)} />
+@@ -109,12 +110,17 @@ export const Clusters: React.FC = () => {
+     {/* QA 12 Dec: above the hidden run, over the Arctic (was over the Great Lakes clusters and half on the Atlantic, dark on dark);
+         white with the black halo the Pact map's labels use, so it reads on land and sea alike */}
+     <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 2px #000'}}>
+-      <Lab x={cn.x - 34} y={cn.y - 10} t={`${cn.count} sites not published`} size={18} mono c={WHITE} o={a(AT + 1.2) * (1 - net)} right />
+-      <Lab x={hx - 30} y={hy - 116} t="a secret training run" size={30} c={WHITE} o={a(cSecret + 1.0) * (1 - net)} />
+-      <Lab x={hx - 30} y={hy - 78} t={t < cCountry ? 'inside a company …' : '… or inside a country'} size={22} mono c={WHITE} o={a(cCompany) * (1 - net)} />
++      {/* review_dataviz #28: both labels off the land, on the sea, with leader lines; 24 px and up. The spoken
++          "inside a company … or inside a country" lines are cut (text audit: word for word with L51). */}
++      <Lab x={secX} y={secY - 8} t={`${cn.count} sites not published`} size={24} mono c={WHITE} o={a(AT + 1.2) * (1 - net)} />
++      <Lab x={hidX} y={hidY - 8} t="a secret training run" size={30} c={WHITE} o={a(cSecret + 1.0) * (1 - net)} />
+     </div>
++    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
++      <line x1={secX - 8} y1={secY - 16} x2={cn.x + 18} y2={cn.y - 6} stroke={WHITE} strokeWidth={1.5} opacity={0.8 * a(AT + 1.2) * (1 - net)} />
++      <line x1={hidX + 170} y1={hidY - 14} x2={hx - 34} y2={hy + 20} stroke={WHITE} strokeWidth={1.5} opacity={0.8 * a(cSecret + 1.0) * (1 - net)} />
++    </svg>
+     <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: ims ? 0 : tally}}>
+-      {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting<br /><span style={{color: MIST, fontSize: 20}}>a treaty can rest on evidence</span></div>
++      {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting</div>
+     <Caption t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'
+       : 'Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; rings = sites not in the data, counted per country. Hidden run: illustrative.'} o={a(AT, 0.3)} />
+   </AbsoluteFill>;
+diff --git a/motion/src/p2b/Ruler.tsx b/motion/src/p2b/Ruler.tsx
+index 2f75310..93fa528 100644
+--- a/motion/src/p2b/Ruler.tsx
++++ b/motion/src/p2b/Ruler.tsx
+@@ -25,6 +25,7 @@ const machineShare = (yr: number) => { const y = Math.max(2027, Math.min(2032.99
+ const SH = {lo: Y0 - 40, hi: Y0 - 340};                 // 0% and 100% of all work hours
+ const ys = (share: number) => SH.lo + (SH.hi - SH.lo) * share;
+ const COOL = '#3FA7C9';
++const CROSS = (() => { for (let y = 2027; y < 2032; y += 0.001) if (machineShare(y) >= 0.5) return y; return 2028.6; })();   // shares cross (about 2028.6)
+ 
+ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at}) => {
+   const t = useT(at);
+@@ -78,18 +79,23 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
+       {lc && <g opacity={a(lc.laws - 0.2)}><line x1={xp(TODAY) + 10} x2={xp(TODAY) + 10 + (xp(2030) - xp(TODAY) - 10) * snap(u01(t, lc.laws, lc.y2030 + 0.4))} y1={Y0 - 420} y2={Y0 - 420} stroke={EMB.hot} strokeWidth={3} />
+         <line x1={xp(2030)} x2={xp(2030)} y1={Y0 - 440} y2={Y0} stroke={EMB.hot} strokeWidth={2} opacity={snap(u01(t, lc.y2030, lc.y2030 + 0.3))} /></g>}
+     </svg>
+-    <Head t={pc ? 'Before it arrives' : 'While people still have leverage'} sub="linear axis" o={a(at, 0.01)} />
++    <Head t={pc ? 'Before superintelligence arrives' : "People's share of all work, 2026 to 2032"} sub={pc ? 'Dec 2026 to 2032' : ''} o={a(at, 0.01)} />
+     <Lab x={BAND.x + BAND.w + 20} y={Y0 - BAND.h - 4} t="superintelligence · 2028 or 2029" size={30} />
+     <Lab x={BAND.x + BAND.w + 20} y={Y0 - BAND.h + 40} t="this film's premise" size={20} mono c={MIST} />
+     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 150} t="the Pact today:" size={24} o={a(pc.none)} right />}
+     {pc && <Lab x={xp(TODAY) - 14} y={Y0 - 116} t="almost none exists" size={24} o={a(pc.none)} right />}
+-    {pc && <Lab x={xp(TODAY) + 52} y={Y0 - BAND.h - 58} t="has to be in place before" size={30} o={a(pc.before + 0.5)} />}{/* QA 12 Dec: above the premise box (was Y0 - 240, across its top edge) */}
+-    {lc && <Lab x={xp(TODAY) + 30} y={SH.hi - 58} t="people's share of all work: their leverage" size={24} c={EMB.hot} o={a(at + 0.4)} />}
++    {lc && <Lab x={xp(TODAY) + 30} y={SH.hi - 58} t="people's share of all work hours" size={24} c={EMB.hot} o={a(at + 0.4)} />}
+     {lc && <Lab x={R - 4} y={SH.hi - 58} t="work done by AI and robots" size={24} c={COOL} right o={a(at + 2.6)} />}
+     {lc && <Lab x={L - 14} y={SH.hi - 12} t="100%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
+     {lc && <Lab x={L - 14} y={SH.lo - 12} t="0%" size={18} mono c={MIST} right o={a(at + 0.4)} />}
+     {lc && <Lab x={xp(TODAY) + 20} y={Y0 - 470} t="laws on sharing the gains: passed before 2030" size={30} o={a(lc.laws)} />}
+-    <SimTag at={0.3} />
+-    <Caption t={lc ? "Shares of all work hours a year (thinking and physical), the film's simulation (wargame v5, run 4316). Premise dates as in Part One." : "Premise dates as in Part One (AI Futures Project forecasts, Nov 2026, and the film's simulation). Illustrative."} o={a(at, 0.3)} />
++    {/* review #33: premise dates are the film's assumption, not simulation output, so the tag shows only on the simulated shares */}
++    {lc && <SimTag at={0.3} />}
++    {lc && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: `960px ${Y0}px`, opacity: a(at + 3.2)}}>
++      {/* review #34: the crossing of the two shares is labelled (a leader to the crossing; no added ring) */}
++      <line x1={xp(CROSS) + 12} y1={ys(0.5) - 12} x2={xp(CROSS) + 34} y2={ys(0.5) - 80} stroke={WHITE} strokeWidth={1.5} />
++    </svg>}
++    {lc && <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 2px #000'}}><Lab x={xp(CROSS) + 34} y={ys(0.5) - 118} t="machines do most of the work · 2028" size={26} o={a(at + 3.2)} /></div>}
++    <Caption t={lc ? "Shares of all work hours a year, thinking and physical · this film's simulation, typical run that goes well" : "Premise dates as in Part One (AI 2027 scenario; Anthropic economists, Dec 2026) · illustrative"} o={a(at, 0.3)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Testing.tsx b/motion/src/p2b/Testing.tsx
+index 5696dc5..844aa03 100644
+--- a/motion/src/p2b/Testing.tsx
++++ b/motion/src/p2b/Testing.tsx
+@@ -122,7 +122,7 @@ export const SixtyDays: React.FC = () => {
+         return <g key={p} opacity={a(AT + 0.1 + 0.2 * p)}>
+           <rect x={x0} y={P.y} width={P.w} height={P.h} fill="#0d0d0d" stroke={WHITE} strokeOpacity={0.55} strokeWidth={1.4} />
+           <rect x={x0} y={P.y} width={P.w} height={56} fill="rgba(245,230,222,0.08)" />
+-          <text x={x0 + 24} y={P.y + 38} fill={WHITE} fontFamily={F_MACHINE} fontSize={26}>{p ? 'days 31-60' : 'days 1-30'}</text>
++          <text x={x0 + 24} y={P.y + 38} fill={WHITE} fontFamily={F_MACHINE} fontSize={26}>{p ? 'days 31–60' : 'days 1–30'}</text>
+           {Array.from({length: 30}, (_, d) => { const k = p * 30 + d, cx = x0 + 28 + (d % 7) * 74, cy = P.y + 80 + Math.floor(d / 7) * 66, on = k < days;
+             return <g key={d}><rect x={cx} y={cy} width={58} height={50} fill={on ? (k === days - 1 && days < 60 ? WHITE : EMB.hot) : 'none'} stroke={MIST} strokeOpacity={on ? 0 : 0.35} />
+               <text x={cx + 6} y={cy + 20} fill={on ? '#1a0c06' : MIST} fillOpacity={on ? 0.8 : 0.5} fontFamily={F_MACHINE} fontSize={15}>{k + 1}</text></g>; })}
+@@ -133,12 +133,12 @@ export const SixtyDays: React.FC = () => {
+       <rect x={S.gate - 6} y={S.mb.y - 40 + 60 * open} width={12} height={S.mb.s + 80} fill={STEEL} opacity={1 - open} />
+       <ModelBox {...S.sb} ghost={1 - built} o={0.6 + 0.4 * built} />
+     </svg>
+-    <Head t="About sixty days" sub="this film's plan: no frontier model builds the next until outsiders have looked" />
++    <Head t="About 60 days" sub="this film's plan: no frontier model builds the next until outsiders have looked" />
+     <Lab x={1560} y={P.y + 40} t={`day ${Math.max(days, 0)}`} size={42} o={a(c.sixty - 0.2)} />
+     <Lab x={1560} y={P.y + 110} t="outside evaluators" size={28} c={EMB.hot} o={a(c.out - 0.2)} />
+-    <Lab x={1560} y={P.y + 150} t="have a real look" size={28} c={EMB.hot} o={a(c.real - 0.2)} />
++    {/* "have a real look": cut (text audit: narration echo) */}
+     <Lab x={S.mb.x + S.mb.s / 2} y={S.mb.y + S.mb.s + 22} t="model" size={26} center />
+     <Lab x={S.sb.x + S.sb.s / 2 + 20} y={S.sb.y + S.sb.s + 22} t={built > 0.5 ? 'the next one: built' : 'the next one: waits'} size={26} center />
+-    <Caption t="Illustrative. About sixty days is this film's plan, not an existing rule." o={a(AT, 0.3)} />
++    {/* source line cut (text audit: it repeats the subtitle) */}
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p3a/River.tsx b/motion/src/p3a/River.tsx
+index 1341512..66e0816 100644
+--- a/motion/src/p3a/River.tsx
++++ b/motion/src/p3a/River.tsx
+@@ -253,9 +253,11 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
+     ctx.fillStyle = rgba(EMBER, 0.09 * spanO); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+     ctx.fillStyle = rgba(EMBER, 0.6 * spanO); ctx.fillRect(x0, y0, 1, y1 - y0); ctx.fillRect(x1 - 1, y0, 1, y1 - y0);
+     ctx.fillStyle = rgba(MINT, 0.5 * spanO); ctx.fillRect(SX(XF), y0, Math.max(2, SX(XR) - SX(XF)), y1 - y0);
+-    text(ctx, 'previous three decades:', x1 - 10, y0 - 54, TY.body, EMBER, spanO, {align: 'right'});
+-    text(ctx, 'fewer than 32', x1 - 10, y0 - 14, TY.body, EMBER, spanO, {align: 'right', w: 600});
+-    text(ctx, 'since May: 32', SX(XR) + 12, y0 - 14, TY.body, MINT, spanO, {w: 600});
++    // review_dataviz #40: the two counts alone read as a tie; each now carries its time span (Binder publishes no exact earlier count)
++    text(ctx, '1992 to 2025, 34 years:', x1 - 10, y0 - 54, TY.body, EMBER, spanO, {align: 'right'});
++    text(ctx, 'fewer than 32 solved', x1 - 10, y0 - 14, TY.body, EMBER, spanO, {align: 'right', w: 600});
++    text(ctx, 'May to Nov 2026:', SX(XR) + 12, y0 - 54, TY.body, MINT, spanO, {w: 600});
++    text(ctx, '32 in 7 months', SX(XR) + 12, y0 - 14, TY.body, MINT, spanO, {w: 600});
+   }
+ 
+   // ---- the river: all 300 threads, each drawn over its own span; the 264 with no published year fade in out of a haze
+@@ -534,7 +536,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
+     text(ctx, 'Riemann hypothesis · proof released Nov 2026', 80, 128, TY.label, STEEL_L, o * rp(t, w('Riemann'), w('Riemann') + 0.5));
+   }
+   const binder = rp(t, b67(1.2), b67(1.8)) * (1 - rp(t, b67(19.6), b67(20.2)));
+-  title('Damon Binder: the 300 most-studied open problems', binder);
++  title('The 300 most-studied open problems (Damon Binder)', binder);
+   if (binder > 0) {
+     const counting = rp(t, T_FALL0 - 0.3, T_FALL0);
+     const n = ORDER.filter((_, k) => t >= fallTime[k]).length;
+@@ -580,7 +582,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
+   sl('Proof: L. Alpöge, Nov 2026 · Lean archive audit: arXiv 2611.37492', srcB(w('Levent'), T_OUT - 0.2));
+   sl('Figures: progress on Goldbach by Hardy & Littlewood 1923 · Schnirelmann 1930 · Vinogradov 1937 · Chen 1973 · Helfgott 2013', srcB(T_OUT, T_ALL - 0.4));
+   sl('Source: Damon Binder, "Quantifying the mathocalypse", LessWrong, 2 Dec 2026 · all 300 shown · year posed where published, else faded in', srcB(T_ALL, T_FALL0 - 0.4));
+-  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · mint: solved since May 2026 · 95 of 300 = almost a third', srcB(T_FALL0 - 0.4, b67(14.0)));
++  sl('Binder, 2 Dec 2026 · solves shown in rank order (no dates published) · green: solved since May 2026 · 95 of 300 = almost a third', srcB(T_FALL0 - 0.4, b67(14.0)));
+   sl('Binder, 2 Dec 2026 · 32 = 31 named + 1 top-ten solve Binder does not name · ranks over 100 dimmed', srcB(b67(14.0), b67(19.6)));
+   sl('Binder\'s straight-line and logarithmic fits, for the 88 problems solved by AI or with it · 1 figure = 40 researcher-years (one career; our unit)', rp(t, b67(20.0), b67(20.6)));
+ 
+diff --git a/motion/src/p3a/Science.tsx b/motion/src/p3a/Science.tsx
+index 189e98a..140d342 100644
+--- a/motion/src/p3a/Science.tsx
++++ b/motion/src/p3a/Science.tsx
+@@ -8,6 +8,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
+ import {FPS, L, wo} from './timing';
+ import brainSecs from './brain_sections.json';
+ import {onScreen} from '../credits';
++import {ForecastTag} from '../lib/ForecastTag';
+ import {LABEL_INK, NZ, drawCell, proj} from './vcell';
+ 
+ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+@@ -298,7 +299,7 @@ export const Cell: React.FC = () => {
+ // remaining failures; "Fewer failed trials" 42.6 s; "because every approved drug" 45.3 s (the cost line replaces the title, out of the subtitle band).
+ const NV = 24, VW = 30, VH = 78;
+ const SLOT = (j: number) => 650 + (j % 12) * 62;
+-const LANES = [{r0: 352, r1: 470, top: 238}, {r0: 722, r1: 840, top: 608}];
++const LANES = [{r0: 352, r1: 470, top: 238}, {r0: 642, r1: 760, top: 528}];   // review_dataviz #43: the lower lane lifted 80 px, out of the subtitle band
+ const PASS_A = new Set([1, 4, 8, 11, 14, 18, 21]), PASS_B = new Set([0, 2, 5, 7, 9, 12, 15, 16, 19, 20, 23]);
+ const CAUGHT = 10, SCREEN0 = 22.8, SCREEN_DT = 0.11;                         // lane B: 34 candidates screened, 10 caught
+ const isCaught = (k: number) => [2, 5, 9, 12, 15, 19, 22, 25, 28, 31].includes(k);
+@@ -352,7 +353,7 @@ export const Trials: React.FC = () => {
+         const k = j + Array.from({length: 34}, (_, q) => q).filter((q) => isCaught(q)).filter((q) => q - 0 <= j + 10).length; // approx stream order
+         const order = (() => { let c = -1; for (let q = 0; q < 34; q++) { if (!isCaught(q)) c++; if (c === j) return q; } return 33; })();
+         const tb = w71(SCREEN0) + order * SCREEN_DT + 0.06, a = snap((t - tb) / 0.4); void k; if (a <= 0) continue;
+-        x = 572 + (sx - 572) * a; y = 740 + (sy - 740) * a; o = Math.min(1, a * 2);
++        x = 572 + (sx - 572) * a; y = 660 + (sy - 660) * a; o = Math.min(1, a * 2);
+       }
+       // trial progress: fills over the run; failures stop at their own point
+       const ord = lane === 0 ? FAIL_A.indexOf(j) : -1;
+@@ -396,7 +397,7 @@ export const Trials: React.FC = () => {
+     });
+   }
+   // lane B: the candidate on the bench, a pink flash and a "caught" flag when the virtual cell predicts a failure
+-  const benchVial = onBench && laneB > 0 ? <Vial x={572} y={740} cap={CAPS[kNow % CAPS.length]} liquid="rgba(120,200,215,0.85)" o={Math.min(1, uBench * 4) * (isCaught(kNow) ? 1 - snap((uBench - 0.55) / 0.4) : 1)} glow={isCaught(kNow) ? INKS[2] : undefined} /> : null;
++  const benchVial = onBench && laneB > 0 ? <Vial x={572} y={660} cap={CAPS[kNow % CAPS.length]} liquid="rgba(120,200,215,0.85)" o={Math.min(1, uBench * 4) * (isCaught(kNow) ? 1 - snap((uBench - 0.55) / 0.4) : 1)} glow={isCaught(kNow) ? INKS[2] : undefined} /> : null;
+   const lineO = Math.max(ramp(t, w71(12.6), w71(13.2)), 0);
+   const shelfO = ramp(t, w71(13.2), w71(13.7)) * (1 - ramp(t, w71(21.7), w71(22.3)));
+   const dosed = ramp(t, w71(25.4), w71(26.0));
+@@ -412,9 +413,9 @@ export const Trials: React.FC = () => {
+       {[0, 1, 2].map((r) => <line key={r} x1={640} x2={1500} y1={672 + r * 92} y2={672 + r * 92} stroke="#5a4a40" strokeWidth={2} opacity={shelfO} />)}
+       {els}{chips}{benchVial}
+     </svg>
+-    <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 640, width: 440, height: 260}} />
+-    <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8)) * (1 - cost)} w={1700}>Drug candidates in the middle stage of trials (phase II)</Txt>
+-    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2)) * (1 - cost)} mono c={MIST} w={1700}>each vial: one drug candidate · tested in a few hundred patients for months to two years</Txt>
++    <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 560, width: 440, height: 260}} />
++    <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8))} w={1700}>Drug candidates in the middle stage of trials (phase II)</Txt>
++    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2))} mono c={MIST} w={1700}>each vial: one drug candidate · tested in a few hundred patients for months to two years</Txt>
+     <Txt x={606} y={176} size={20} o={lineO} mono c={WHITE} w={400}>first patient dosed</Txt>
+     <Txt x={1420} y={176} size={20} o={lineO} mono c={WHITE} w={400}>passes on to phase III</Txt>
+     <Txt x={130} y={250} size={34} o={ramp(t, w71(11.8), w71(12.4))} c={EMBER} w={440}>Today</Txt>
+@@ -424,22 +425,23 @@ export const Trials: React.FC = () => {
+     <Txt x={132} y={690} size={20} o={shelfO} mono c={MIST} w={440}>17 compounds, years of work each</Txt>
+     <Txt x={1420} y={LANES[0].r1 + 30} size={40} o={A} c={WHITE} w={480}>7 of 24 pass</Txt>
+     <Txt x={1422} y={LANES[0].r1 + 82} size={20} o={A} mono c={MIST} w={480}>fewer than 3 in 10 · measured</Txt>
+-    <Txt x={130} y={560} size={34} o={laneB} c="#9FE8FF" w={460}>With a virtual cell</Txt>
+-    <Txt x={132} y={610} size={20} o={laneB} mono c={MIST} w={460}>every candidate runs on the simulated cell first</Txt>
+-    <Txt x={132} y={860} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
++    <Txt x={130} y={480} size={34} o={laneB} c="#9FE8FF" w={460}>With a virtual cell</Txt>
++    <Txt x={132} y={530} size={20} o={laneB} mono c={MIST} w={460}>every candidate runs on the simulated cell first</Txt>
++    <Txt x={132} y={780} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
+     <Txt x={1420} y={LANES[1].r1 + 22} size={40} o={B} c={INKS[5]} w={480}>11 of 24 pass</Txt>
+     <Txt x={1422} y={LANES[1].r1 + 72} size={20} o={B} mono c={MIST} w={480}>about 45% · forecast</Txt>
+     <Txt x={1422} y={LANES[1].r1 + 100} size={20} o={ramp(t, w71(31.5), w71(32.2))} mono c={WHITE} w={480}>1.5× as many new medicines, same trials</Txt>
+     <Txt x={640} y={LANES[0].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>17 failed trials</Txt>
+     <Txt x={640} y={LANES[1].r1 + 30} size={22} o={fewer} mono c="#E08A6E" w={700}>13 failed trials</Txt>
+-    <Txt x={110} y={64} size={44} o={cost} w={1700}>Every approved drug carries the cost of the ones that failed</Txt>
++    {/* review #43: one title for the whole chart (the cost line is cut: L71 says it) */}
+     {/* "It rises no further because ...": lane B's remaining failures are the ones a single cell cannot show */}
+-    <Txt x={640} y={526} size={26} o={whole} c="#E08A6E" w={1260}>13 still fail: effects that only show up across a whole body</Txt>
+-    <Txt x={642} y={566} size={20} o={immune} mono c={MIST} w={1260}>such as an immune reaction · a virtual cell cannot see them</Txt>
+-    <Source top={22} w={380}>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS 2021) · trial size: US FDA · forecast: the film's scenario</Source>
++    <Txt x={640} y={494} size={26} o={whole} c="#E08A6E" w={1260}>13 still fail: effects that only show up across a whole body</Txt>
++    <Txt x={642} y={530} size={20} o={immune} mono c={MIST} w={1260}>such as an immune reaction · a virtual cell cannot see them</Txt>
++    <Source top={22} w={380}>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS, "Clinical Development Success Rates 2011–2020", 2021) · trial size: US FDA · forecast: the film's scenario</Source>
++    <ForecastTag at={Math.max(0, w71(29.0) - SHOTS.trials[0])} top={206} />   {/* review #43: '11 of 24' is a forecast: the expert-forecast mark */}
+   </AbsoluteFill>;
+ };
+-const lane2Bottom = (b: number) => 238 + 258 + (608 + 258 - 238 - 258) * b;
++const lane2Bottom = (b: number) => 238 + 258 + (528 + 258 - 238 - 258) * b;
+ 
+ // ---- P3-018 + P3-019 the brain gets a map (Review 5, N38: no dots, no network): a brain volume cut into 14 coronal sections
+ // (MNI152 template, from tools/p3/brain_sections.py), laid out as serial atlas plates. A scan plane sweeps front to back; each
+diff --git a/motion/src/p3b/Charts.tsx b/motion/src/p3b/Charts.tsx
+index a33e89d..37a2f0b 100644
+--- a/motion/src/p3b/Charts.tsx
++++ b/motion/src/p3b/Charts.tsx
+@@ -5,13 +5,13 @@ import React from 'react';
+ import {AbsoluteFill, useCurrentFrame} from 'remotion';
+ import {F_MACHINE, FPS, H, W} from '../lib/theme';
+ import {K, Svg, Tag, Title} from '../charts/ChartKit';
+-import {EMBER, EMBER_D, SimTag, Source, clamp, fade, smooth, snap, u01, useS} from './kit';
++import {EMBER, EMBER_D, ForecastTag, SimTag, Source, clamp, fade, smooth, snap, u01, useS} from './kit';
+ import {interpolate} from 'remotion';
+ import q from './data/averted.json';
+ import le from './data/lifeexp.json';
+ 
+ const useT = (_at: number) => useS();               // Part-local time of this frame
+-const Src: React.FC<{t: string}> = ({t}) => <Source t={t} />;                 // top-right, out of the subtitle band (G9)
++const Src: React.FC<{t: string; top?: number}> = ({t, top}) => <Source t={t} top={top} />;                 // top-right, out of the subtitle band (G9)
+ const TODAY = 2026 + 11 / 12;                                            // Dec 2026
+ const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+ const EmberGrad: React.FC<{id: string; v?: boolean}> = ({id, v}) => <linearGradient id={id} x1="0" y1="0" x2={v ? '0' : '1'} y2={v ? '1' : '0'}>
+@@ -59,7 +59,7 @@ export const Averted: React.FC<{at: number}> = ({at}) => {
+   let cum = 0; for (const [yq, v] of q as [number, number][]) if (yq + 0.25 <= fill + 1e-6) cum += v * 0.25;
+   const lab = fade(s, 196.4, 196.9), lab2 = fade(s, 202.5, 202.95);
+   // the 2040 bar: everyone expected to die that year; the averted 5.5 M lift off the top on "who would otherwise have died"
+-  const bar = fade(s, 196.9, 197.4), lift = smooth(u01(s, 198.2, 199.4)), BXl = 1360, BW = 120, bt = 170, bb = 830, by = (m: number) => bb - (m / DEATHS_2040) * (bb - bt);
++  const bar = fade(s, 196.9, 197.4), lift = smooth(u01(s, 198.2, 199.4)), BXl = 1360, BW = 120, bt = 230, bb = 830, by = (m: number) => bb - (m / DEATHS_2040) * (bb - bt);
+   return <AbsoluteFill style={{background: '#000'}}><Svg>
+     <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#de531e" stopOpacity={0.55} /><stop offset="1" stopColor="#6d241c" stopOpacity={0.25} /></linearGradient></defs>
+     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
+@@ -76,8 +76,9 @@ export const Averted: React.FC<{at: number}> = ({at}) => {
+       <Tag x={xp(2035.2)} y={yp(1.25)} t={`${Math.round(cum * 10) / 10 >= 36.75 ? '37' : cum.toFixed(1)} million`} size={56} anchor="middle" c={K.white} />
+       <Tag x={xp(2035.2)} y={yp(1.25) + 40} t="deaths averted, 2027 to 2040" size={22} anchor="middle" c={lab2 > 0.5 ? K.white : K.mist} mono />
+     </g>}
+-    {/* the 2040 bar */}
++    {/* the 2040 bar, on its own scale: a label says so (review #63: no dual scale without saying it) */}
+     <g opacity={bar}>
++      <Tag x={BXl + BW / 2} y={bt - 52} t="2040 · its own scale" size={22} c={K.white} anchor="middle" mono />
+       <rect x={BXl} y={by(DEATHS_2040)} width={BW} height={bb - by(DEATHS_2040)} rx={4} fill="#3b4250" />
+       <rect x={BXl + lift * 150} y={by(DEATHS_2040) - lift * 30} width={BW} height={by(DEATHS_2040 - 5.5) - by(DEATHS_2040)} rx={4} fill={EMBER} />
+       <rect x={BXl} y={by(DEATHS_2040) + 2} width={BW} height={by(DEATHS_2040 - 5.5) - by(DEATHS_2040) - 2} rx={4} fill="#000" opacity={lift} />
+@@ -87,11 +88,10 @@ export const Averted: React.FC<{at: number}> = ({at}) => {
+       <Tag x={BXl - 18} y={by(40) + 58} t="in 2040 (UN)" size={18} c={K.mist} anchor="end" mono />
+     </g>
+     <g opacity={lift}>
+-      <Tag x={BXl + 150 + BW + 16} y={by(DEATHS_2040) - 4} t="5.5 M alive" size={28} />
++      <Tag x={BXl + 150 + BW + 16} y={by(DEATHS_2040) - 4} t="5.5 million alive" size={28} />
+       <Tag x={BXl + 150 + BW + 16} y={by(DEATHS_2040) + 24} t="about 1 in 15" size={20} c={K.mist} mono />
+     </g>
+-    <Src t="Simulation: typical good run (medoid), deaths averted a year by quarter, 2027–2040 · expected deaths 2040: UN WPP 2024 medium" />
+-  </Svg><Title t="Deaths averted" sub="people alive each year who would otherwise have died" /><SimTag at={193.3} /></AbsoluteFill>;
++  </Svg><Src t="Simulation: typical good run (medoid), deaths averted a year by quarter, 2027–2040 · expected deaths 2040: UN WPP 2024 medium" /><Title t="Deaths averted" sub="people alive each year who would otherwise have died" /><SimTag at={193.3} /></AbsoluteFill>;
+ };
+ 
+ // ---------------- L85 life expectancy (viz audit §4 row 1): measured to 2023 (UN WPP 2024 via OWID) solid; on course (WPP 2024
+@@ -102,7 +102,7 @@ const wpp = (y: number) => y <= 2024 ? 73.17 + (y - 2023) * (73.3 - 73.17) : 73.
+ void WPP;
+ export const LifeExp: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at), P = {l: 230, r: W - 560, t: 250, b: 830}, z = snap((s - 206.7) / 1.1);
+-  const X0 = lerp(1950, 2000, z), X1 = 2041, Y0 = lerp(45, 62, z), Y1 = 80;                 // linear zoom onto the recent years
++  const X0 = lerp(1950, 2000, z), X1 = 2041, Y0 = lerp(45, 60, z), Y1 = 80;                 // linear zoom onto the recent years
+   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
+   const meas = (le as [number, number][]).filter(([y]) => y >= 1950);
+   const mEnd = interpolate(s, [205.4, 206.7], [1950, 2023], clamp);
+@@ -116,7 +116,7 @@ export const LifeExp: React.FC<{at: number}> = ({at}) => {
+   const upper = xs.map((x) => `${xp(x).toFixed(1)},${yp(band(x, 4)).toFixed(1)}`), lower = xs.slice().reverse().map((x) => `${xp(x).toFixed(1)},${yp(band(x, 3)).toFixed(1)}`);
+   const mid = xs.map((x, i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(band(x, 3.5)).toFixed(1)}`).join('');
+   const gap = fade(s, 211.0, 211.5), xe = xp(2041);
+-  const ticksY = z < 0.5 ? [50, 60, 70, 80] : [65, 70, 75, 80], ticksX = z < 0.5 ? [1950, 1970, 1990, 2010, 2030] : [2000, 2010, 2020, 2030, 2040];
++  const ticksY = z < 0.5 ? [50, 60, 70, 80] : [60, 65, 70, 75, 80], ticksX = z < 0.5 ? [1950, 1970, 1990, 2010, 2030] : [2000, 2010, 2020, 2030, 2040];
+   return <AbsoluteFill style={{background: '#000'}}><Svg>
+     <defs><clipPath id="lec"><rect x={P.l} y={0} width={W} height={P.b} /></clipPath></defs>
+     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={K.line} strokeWidth={1.5} />
+@@ -128,14 +128,13 @@ export const LifeExp: React.FC<{at: number}> = ({at}) => {
+     {mEnd > 2022 && <Tag x={xp(2023) - 14} y={yp(73.17) - 26} t="73.2 · 2023, measured" size={24} anchor="end" />}
+     {/* on course: from the measured knot */}
+     {c > 0 && <path d={`M${xp(2023)},${yp(73.17)} L${xp(Math.min(cx, 2024))},${yp(wpp(Math.min(cx, 2024)))} L${xp(cx)},${yp(wpp(cx))}`} fill="none" stroke="#AFB7C2" strokeWidth={2.5} strokeDasharray="2 7" strokeLinecap="round" />}
+-    {c > 0.9 && <Tag x={xe + 30} y={yp(wpp(2041)) + 8} t={`on course · ${wpp(2040).toFixed(1)} (UN)`} size={22} c="#AFB7C2" mono />}
++    {c > 0.9 && <Tag x={xe + 30} y={yp(wpp(2041)) + 30} t={`UN on course · ${wpp(2040).toFixed(1)}`} size={22} c="#AFB7C2" mono />}
+     {/* the film's forecast: a range band from today, dashed centre */}
+     {f > 0 && <><polygon points={[...upper, ...lower].join(' ')} fill="rgba(228,108,38,0.22)" /><path d={mid} fill="none" stroke={EMBER} strokeWidth={3.5} strokeDasharray="14 9" /></>}
+-    {f > 0.9 && <><Tag x={xe + 30} y={yp(now + 3.5) - 6} t="3 to 4 years more" size={36} /><Tag x={xe + 30} y={yp(now + 3.5) + 24} t="than today, by 2040 · simulation" size={20} c={K.mist} mono /></>}
++    {f > 0.9 && <><Tag x={xe + 30} y={yp(now + 3.5) - 6} t="3 to 4 years more" size={36} /><Tag x={xe + 30} y={yp(now + 3.5) + 24} t="than today, by 2040 · forecast" size={20} c={K.mist} mono /></>}
+     <g opacity={gap}><path d={`M${xe + 10},${yp(wpp(2041))} h10 V${yp(now + 3.5)} h-10`} fill="none" stroke={K.white} strokeWidth={1.5} />
+-      <Tag x={xe + 30} y={yp(wpp(2041)) + 40} t="about 1 year more than on course" size={22} mono /></g>
+-    <Src t="Measured: UN World Population Prospects 2024 via Our World in Data (to 2023) · on course: WPP 2024 medium variant · forecast: simulation" />
+-  </Svg><Title t="Life expectancy at birth, world" sub="years · measured solid · forecast dashed from today" /><SimTag at={207.9} /></AbsoluteFill>;
++      <Tag x={xe + 30} y={yp(wpp(2041)) + 62} t="about 1 year more than on course" size={22} mono /></g>
++  </Svg><Src t="Measured: UN World Population Prospects 2024 via Our World in Data (to 2023) · on course: WPP 2024 medium variant · forecast: this film's scenario" /><Title t="Life expectancy at birth, world" sub="years (axis from 60) · measured solid · forecast dashed from today" /><ForecastTag at={207.9} /></AbsoluteFill>;
+ };
+ 
+ // ---------------- L87 very old mice (viz audit §2.3 D2): a mouse's whole life as a ruler, 0-150 weeks. Treated at 124 weeks;
+@@ -159,8 +158,7 @@ export const Mice: React.FC<{at: number}> = ({at}) => {
+     <Line y={y2} rem={18.5} c="#9FE8FF" g={t2} lab="18.5 weeks more" sub="median · about double" />
+     <g opacity={tr}><line x1={xp(124)} x2={xp(124)} y1={y1 - 70} y2={y2 + 40} stroke={K.white} strokeWidth={1.5} />
+       <Tag x={xp(124) - 12} y={y1 - 80} t="treated at 124 weeks: very old for a mouse" size={22} anchor="end" mono /></g>
+-    <Src t="Macip et al. 2024, Cellular Reprogramming · mice treated at 124 weeks · median remaining lifespan · one small study" />
+-  </Svg><Title t="Very old mice: the rest of their lives" sub="a mouse's whole life, birth to 150 weeks" /></AbsoluteFill>;
++  </Svg><Src t={'Macip et al., "Gene therapy-mediated partial reprogramming extends lifespan and reverses age-related changes in aged mice", Cellular Reprogramming, 2024 · mice treated at 124 weeks · median remaining lifespan · one small study'} top={150} /><Title t="Remaining lifespan of very old mice" sub="weeks 100 to 150 of a mouse's life" /></AbsoluteFill>;
+ };
+ 
+ // ---------------- L87 close (viz audit §2.3 G1): a human life as a timeline, birth to 100. Today's average ~73 (world, 2023).
+@@ -181,7 +179,7 @@ export const Ageing: React.FC<{at: number}> = ({at}) => {
+     <line x1={xp(0)} x2={xp(Math.max(0.01, base))} y1={y1} y2={y1} stroke={EMBER} strokeWidth={14} strokeLinecap="round" />
+     <rect x={xp(73.2)} y={y1 - 7} width={xp(75.7) - xp(73.2)} height={14} fill="#AE2E1F" opacity={fade(s, 249.6, 250.0)} />
+     <Tag x={xp(0)} y={y1 - 34} t="average life today · 73 years (world, 2023)" size={22} c={K.mist} mono />
+-    <Tag x={xp(75.9) + 14} y={y1 + 8} t="+2 to 3: curing cancer" size={22} c={K.mist} mono />
++    <Tag x={xp(75.9) + 14} y={y1 + 10} t="+2 to 3: curing cancer" size={28} c={K.mist} mono />
+     {MS.map(([a, t]) => <g key={t} opacity={fade(s, 249.4, 249.8)}><line x1={xp(a)} x2={xp(a)} y1={y1 - 14} y2={y1 + 14} stroke={K.white} strokeWidth={1.5} /><Tag x={xp(a)} y={y1 + 40} t={t} size={18} anchor="middle" c={K.white} mono /></g>)}
+     {/* slowing ageing by a quarter: the same milestones arrive later */}
+     <g opacity={fade(s, 249.9, 250.3)}>
+@@ -205,6 +203,5 @@ export const Ageing: React.FC<{at: number}> = ({at}) => {
+       <path d={`M${rx(2040.9)},${ry} H${lerp(rx(2040.9), rr, mk)}`} stroke={EMBER} strokeWidth={6} strokeDasharray="14 9" />
+       <text x={rr} y={ry - 30} textAnchor="end" fill={K.white} fontFamily={F_MACHINE} fontSize={24} opacity={mk}>the payoff, for most people alive today: after 2040</text>
+     </g>}
+-    <Src t="Estimates · cancer: Olshansky, Carnes & Cassel, Science 1990 · slowing ageing: the film's arithmetic (adult ageing slowed by 25%) · world life expectancy: UN WPP 2024" />
+-  </Svg><Title t="Where the larger gains are" sub="one human life, birth to 100" /><SimTag at={255.0} /></AbsoluteFill>;
++  </Svg><Src t="Estimates · cancer: Olshansky, Carnes & Cassel, Science 1990 · slowing ageing: the film's arithmetic (adult ageing slowed by 25%) · world life expectancy: UN WPP 2024" /><Title t="Where the larger gains are" sub="one human life, birth to 100" /><SimTag at={255.0} /></AbsoluteFill>;
+ };
+diff --git a/motion/src/p3b/GeneDrive.tsx b/motion/src/p3b/GeneDrive.tsx
+index 798dbb0..87794a0 100644
+--- a/motion/src/p3b/GeneDrive.tsx
++++ b/motion/src/p3b/GeneDrive.tsx
+@@ -81,7 +81,7 @@ export const GeneDrive: React.FC<{at: number}> = () => {
+     <div style={{position: 'absolute', left: 110, top: 70, width: 820, opacity: def}}>
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 56, color: TRAIT}}>Gene drive</div>
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 28, color: PAPER, lineHeight: 1.3, marginTop: 10}}>
+-        a gene that copies itself onto the partner chromosome, so nearly every offspring inherits it, not half</div>
++        a gene that copies itself onto the partner chromosome, so nearly every offspring inherits it (normally half do)</div>
+     </div>
+     {/* labels on the chromosome pair */}
+     <Lab x={HX0} y={HY[0] - AMP - 46} t="copy from one parent: carries the drive" size={21} mono c={TRAIT} o={hel * (1 - 0.6 * wait)} />
+@@ -108,15 +108,21 @@ export const GeneDrive: React.FC<{at: number}> = () => {
+         {nN > 0.2 && <text x={gx(Math.min(G1, nN)) + 12} y={gy(NORMAL[0]) + 34} textAnchor="end" fill={WILD} fontFamily={F_MACHINE} fontSize={21} opacity={(1 - wait) * fade(t, 32.9, 33.2)}>normal inheritance: stays put</text>}
+         <path d={pathOf(DRIVE, nD)} fill="none" stroke={TRAIT} strokeWidth={4.5} opacity={1 - 0.55 * wait} />
+         {nD > 0.2 && nD < G1 && <circle cx={gx(nD)} cy={gy(at(DRIVE, nD))} r={7} fill={TRAIT} />}
+-        <text x={gx(G1)} y={gy(1) + 34} textAnchor="end" fill={TRAIT} fontFamily={F_MACHINE} fontSize={22} opacity={fade(t, 33.9, 34.2) * (1 - 0.55 * wait)}>gene drive: the whole population</text>
++        <text x={gx(G1)} y={gy(0.86)} textAnchor="end" fill={TRAIT} fontFamily={F_MACHINE} fontSize={22} opacity={fade(t, 33.9, 34.2) * (1 - 0.55 * wait)}>gene drive: the whole population</text>
++        {/* review_dataviz #49: the 25% start shown once, in the empty band below it */}
++        <text x={gx(0) + 12} y={gy(0.25) + 32} fill={PAPER} fontFamily={F_MACHINE} fontSize={20} opacity={fade(t, 32.6, 33.0)}>start: 25% carry it</text>
+         {/* the two designs that must be proven first (illustrative, dashed) */}
+         <path d={pathOf(LIMITED, nL)} fill="none" stroke={LIMIT} strokeWidth={3.5} strokeDasharray="12 8" />
+         {nL > 0.2 && nL < G1 && <circle cx={gx(nL)} cy={gy(at(LIMITED, nL))} r={6} fill={LIMIT} />}
+-        <text x={gx(4.2)} y={gy(Math.max(...LIMITED)) - 16} fill={LIMIT} fontFamily={F_MACHINE} fontSize={21} opacity={fade(t, 36.2, 36.5)}>limits itself: spreads, then fades out</text>
++        {/* review #49: labels moved into the empty area right of the curves, with leader lines */}
++        <g opacity={fade(t, 36.2, 36.5)}><line x1={gx(8.3) - 6} y1={gy(0.66) - 6} x2={gx(6) + 6} y2={gy(at(LIMITED, 6)) - 4} stroke={LIMIT} strokeWidth={1.2} />
++          <text x={gx(8.3)} y={gy(0.70)} fill={LIMIT} fontFamily={F_MACHINE} fontSize={21}>limits itself:</text>
++          <text x={gx(8.3)} y={gy(0.70) + 26} fill={LIMIT} fontFamily={F_MACHINE} fontSize={21}>spreads, then fades out</text></g>
+         <path d={pathOf(REVERSED, nR)} fill="none" stroke={UNDO} strokeWidth={3.5} strokeDasharray="12 8" />
+         {nR > 5 && <g opacity={fade(t, 37.4, 37.6)}><line x1={gx(5)} x2={gx(5)} y1={gy(0)} y2={gy(1) + 40} stroke={UNDO} strokeWidth={1.5} />
+-          <text x={gx(5) + 10} y={gy(0.12)} fill={UNDO} fontFamily={F_MACHINE} fontSize={20}>second drive released</text></g>}
+-        <text x={gx(G1)} y={gy(0.06) - 4} textAnchor="end" fill={UNDO} fontFamily={F_MACHINE} fontSize={21} opacity={fade(t, 37.9, 38.2)}>reversed: back to wild</text>
++          <text x={gx(5) - 10} y={gy(0.97)} textAnchor="end" fill={UNDO} fontFamily={F_MACHINE} fontSize={20}>second drive released</text></g>}
++        <g opacity={fade(t, 37.9, 38.2)}><line x1={gx(8.3) - 6} y1={gy(0.42) - 6} x2={gx(7) + 6} y2={gy(at(REVERSED, 7)) - 4} stroke={UNDO} strokeWidth={1.2} />
++          <text x={gx(8.3)} y={gy(0.42)} fill={UNDO} fontFamily={F_MACHINE} fontSize={21}>reversed: back to wild</text></g>
+       </g>
+     </svg>
+     {/* "have been proven" */}
+diff --git a/motion/src/p3b/P3B.tsx b/motion/src/p3b/P3B.tsx
+index 9e923dc..7fdbab4 100644
+--- a/motion/src/p3b/P3B.tsx
++++ b/motion/src/p3b/P3B.tsx
+@@ -6,7 +6,7 @@ import {AbsoluteFill, Sequence} from 'remotion';
+ import {FPS} from '../lib/theme';
+ import {L} from '../p3a/timing';
+ import {LIVE_END, liveStart, toNew, toOld, w, wl} from './time';
+-import {Clip, Says, ShotStart, SimTag, Source, Still25} from './kit';
++import {Clip, ForecastTag, Says, ShotStart, SimTag, Source, Still25} from './kit';
+ import {Ageing, Averted, LifeExp, Mice} from './Charts';
+ import {Antibiotics, Flu, Tb} from './TbFlu';
+ import {Body, Cervical, EndoScan, HeartStroke, Lowest, Meds} from './Review6';
+@@ -50,7 +50,7 @@ const SHOTS: Shot[] = [
+   {at: 39.0, end: 44.55, el: (at) => <Pushback at={at} part="b" />},
+   // "... as more children reaching school age." Real footage (Pixabay 292155; credit in the description)
+   {at: 44.55, end: 46.7, el: () => <><Clip src="p3b/school.mp4" from={2.0} push={0.04} />
+-    <Says at={44.65} big="more children reaching school age" small="every region cleared, within a few years" until={46.7} /><SimTag at={44.65} /></>},
++    <Says at={44.65} big="more children reaching school age" small="every region cleared, within a few years" until={46.7} /><ForecastTag at={44.65} /></>},
+   // "Tuberculosis follows in the early 2030s, with a cure that takes one or two months instead of four to six," (Review 6: TB itself + a pill calendar)
+   {at: 46.7, end: 52.95, el: () => <Tb />},
+   // "followed by a universal flu vaccine" (a flu virus)
+@@ -67,9 +67,9 @@ const SHOTS: Shot[] = [
+   // "They're also there at three in the morning, in any language, when a child's fever won't come down."
+   {at: NIGHT_AT, end: 87.9, el: (at) => <><Night at={at} /><SimTag at={NIGHT_AT} /></>},
+   // "By the mid-2030s, anyone who wants one can wear a small sensor that tracks their health continuously and flags trouble ..." (N40)
+-  {at: 87.9, end: WEAR_END, el: (at) => <><Wearables at={at} /><SimTag at={87.9} /></>},
++  {at: 87.9, end: WEAR_END, el: (at) => <><Wearables at={at} />{/* review #55: illustration, no tag */}</>},
+   // "Sensors that read the genetic material in sewage and airport air around the world spot a never-before-seen virus or bacterium within a week"
+-  {at: WEAR_END, end: 101.0, el: (at) => <><Outbreak at={at} /><SimTag at={WEAR_END} /></>},
++  {at: WEAR_END, end: 101.0, el: (at) => <><Outbreak at={at} />{/* review #56: illustration, no tag */}</>},
+   // "Buildings clean their air the way cities have treated their water for a century."
+   {at: 101.0, end: 105.6, el: () => <><Still25 img="p3b/air.jpg" push={0.08} drift={[0.014, 0.006]} /><Source t="Air-handling units on a building roof · hpgruesen, Pixabay" /></>},
+   // L79 "Women were under-studied ... under-funded." (Review 6: less time on the consultation clip)
+@@ -78,7 +78,7 @@ const SHOTS: Shot[] = [
+   // "Endometriosis affects roughly one in ten women of reproductive age, often with severe pain, and in many countries" (imaging)
+   {at: 112.2, end: 119.6, el: () => <EndoScan />},
+   // "... it still takes seven to ten years to diagnose ... that wait falls to months."
+-  {at: 119.6, end: 133.6, el: (at) => <><EndoCalendar at={at} /><SimTag at={125.4} /></>},
++  {at: 119.6, end: 133.6, el: (at) => <><EndoCalendar at={at} /><ForecastTag at={125.4} /></>},
+   // "Cervical cancer kills around three hundred and fifty thousand women a year ... vaccination, screening and treatment ..."
+   {at: 133.6, end: 145.5, el: () => <Cervical />},
+   // L81 "Heart disease and stroke are the biggest killers, taking about sixteen million lives a year ... high blood pressure."
+diff --git a/motion/src/p3b/Pushback.tsx b/motion/src/p3b/Pushback.tsx
+index d20a007..eebb309 100644
+--- a/motion/src/p3b/Pushback.tsx
++++ b/motion/src/p3b/Pushback.tsx
+@@ -187,7 +187,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
+     {/* "run by AI from rearing to release" */}
+     {/* QA 12 Dec: moved from over Indonesia (it ran across the islands and their sites) to the open Pacific off Peru, right-aligned */}
+     <Lab x={hubLab[0]} y={hubLab[1] - 46} t="AI-run rearing + release sites" size={24} mono c={INKS[1]} o={part === 'a' ? a(25.0) * (1 - a(27.4)) : 0} right />
+-    <Lab x={hubLab[0]} y={hubLab[1] - 16} t="rear → sort → release" size={20} mono c={PAPER} o={part === 'a' ? a(25.5) * (1 - a(27.4)) : 0} right />
++    <Lab x={hubLab[0]} y={hubLab[1] - 16} t="rear, sort, release" size={20} mono c={PAPER} o={part === 'a' ? a(25.5) * (1 - a(27.4)) : 0} right />
+     {/* a key for the simulated layer */}
+     <div style={{position: 'absolute', left: 110, top: 760, fontFamily: F_MACHINE, fontSize: 19, color: PAPER, opacity: simOn * (part === 'a' ? a(26.3) : 1)}}>
+       {[[kids > 0.5 ? GOLD : CLEARED, kids > 0.5 ? 'cleared · more children reach school age' : 'mosquitoes pushed back'], [FRONT, 'release front']].map(([c, l]) =>
+@@ -200,7 +200,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
+     </div>
+     <SimTag at={part === 'a' ? 26.0 : 39.0} />
+     <Source t={part === 'a'
+-      ? 'Deaths: WHO Global Health Observatory via Our World in Data (2024 est.) · push-back simulated: sites, order and fronts illustrative'
++      ? 'Deaths: WHO Global Health Observatory via Our World in Data (2024 estimates) · push-back illustrative: sites, order and fronts'
+       : 'Under-five share: WHO World Malaria Report · push-back simulated: sites, order and fronts illustrative'} top={part === 'b' ? 150 : 88} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p3b/Review6.tsx b/motion/src/p3b/Review6.tsx
+index 08bdf5d..2aa8eb1 100644
+--- a/motion/src/p3b/Review6.tsx
++++ b/motion/src/p3b/Review6.tsx
+@@ -142,11 +142,11 @@ export const HeartStroke: React.FC = () => {
+     {/* QA 12 Dec: on the same dark chip as the heart label (it ran across the skull rim) */}
+     <div style={{position: 'absolute', left: 1500, top: 256, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 22, color: EMBER, whiteSpace: 'nowrap',
+       opacity: cO * fade(s, w('L81', 'stroke') + 0.3, w('L81', 'stroke') + 0.6)}}>brain starved of blood</div>
+-    <Lab x={110} y={792} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
+-    <Lab x={1010} y={792} t="7.0 million deaths a year" size={30} c={PAPER} o={n} />
+-    <div style={{position: 'absolute', left: 0, right: 0, top: 838, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
++    <Lab x={110} y={782} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
++    <Lab x={1010} y={782} t="7.0 million deaths a year" size={30} c={PAPER} o={n} />
++    <div style={{position: 'absolute', left: 0, right: 0, top: 818, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
+       16 million a year together: the biggest killers<span style={{fontFamily: F_MACHINE, fontSize: 22, color: EMBER, opacity: bp}}>{'   ·   much of it from high blood pressure'}</span></div>
+-    <Source t="Coronary angiogram and head CT drawn in code from typical findings · deaths: WHO Global Health Estimates 2021" />
++    <Source t="Coronary angiogram and head CT: illustrations based on typical findings · deaths: WHO Global Health Estimates 2021" />
+   </AbsoluteFill>;
+ };
+ 
+@@ -198,10 +198,10 @@ export const Meds: React.FC<{at: number}> = () => {
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 50, color: PAPER}}>High blood pressure, under control</div>
+       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST, marginTop: 8}}>100 people who have it · a reading under 140/90 = controlled</div>
+       <div style={{marginTop: 60, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: base * (1 - up), transform: `translateY(${(1 - snap((t - one + 0.1) / 0.5)) * 14}px)`}}>about 1 in 5<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>today · WHO 2025</div></div>
+-      <div style={{marginTop: -84, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: up}}>1 in 2<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>by the mid-2030s · simulation</div></div>
++      <div style={{marginTop: -84, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: up}}>1 in 2<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>by the mid-2030s · this film's scenario</div></div>
+     </div>
+     <SimTag at={w('L81', 'half') - 0.1} />
+-    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: simulation' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
++    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: this film\'s scenario' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p3b/TbFlu.tsx b/motion/src/p3b/TbFlu.tsx
+index 496e6e9..5090fcd 100644
+--- a/motion/src/p3b/TbFlu.tsx
++++ b/motion/src/p3b/TbFlu.tsx
+@@ -8,7 +8,7 @@
+ import React from 'react';
+ import {AbsoluteFill} from 'remotion';
+ import {F_MACHINE, F_NARRATOR} from '../lib/theme';
+-import {EMBER, Head, Lab, MIST, PAPER, SimTag, Source, Still25, fade, hash, smooth, snap, u01, useCanvas, useS} from './kit';
++import {EMBER, ForecastTag, Head, Lab, MIST, PAPER, Source, Still25, fade, hash, smooth, snap, u01, useCanvas, useS} from './kit';
+ 
+ const COOL = '#9FE8FF';
+ // ------------------------------- TB: the pill calendar -------------------------------
+@@ -42,8 +42,8 @@ export const Tb: React.FC = () => {
+     <Lab x={110} y={610} t="early 2030s" size={44} c={COOL} o={cal} />
+     <Lab x={112} y={672} t={fc > 0.6 ? '1 to 2 months' : ''} size={34} o={cal} />
+     <Lab x={112} y={720} t="forecast · this film's scenario" size={19} mono c={MIST} o={cal} />
+-    <SimTag at={49.7} />
+-    <Source t={cal < 0.5 ? 'Mycobacterium tuberculosis, SEM · CDC PHIL (Janice Carr), public domain' : 'Today: WHO consolidated TB guidelines (6-month standard; 4-month rifapentine–moxifloxacin, Dorman et al., NEJM 2021) · forecast: simulation'} />
++    <ForecastTag at={49.7} />
++    <Source t={cal < 0.5 ? 'Mycobacterium tuberculosis, scanning electron micrograph' : 'Today: WHO consolidated TB guidelines (6-month standard; 4-month rifapentine–moxifloxacin, Dorman et al., NEJM 2021) · forecast: this film\'s scenario'} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -82,8 +82,8 @@ export const Flu: React.FC = () => {
+     <Lab x={112} y={476} t="so today's vaccine is remade every year" size={20} mono c={MIST} o={on} />
+     <Lab x={110} y={570} t="the stalks barely change" size={30} c={COOL} o={fade(s, 53.6, 54.0)} />
+     <Lab x={112} y={616} t="a universal vaccine aims there: every strain" size={20} mono c={MIST} o={fade(s, 53.7, 54.1)} />
+-    <SimTag at={52.96} />
+-    <Source t="Influenza A virion: haemagglutinin (head, stalk) and neuraminidase spikes · drawn in code" />
++    {/* review_dataviz #52: an illustration, not a simulated claim: no tag */}
++    <Source t="Influenza A virion: haemagglutinin (head, stalk) and neuraminidase spikes · illustration" />
+   </AbsoluteFill>;
+ };
+ 
+@@ -112,7 +112,7 @@ export const Antibiotics: React.FC = () => {
+       <text x={xp(2034.5)} y={Y - 40} textAnchor="middle" fill={COOL} fontFamily={F_MACHINE} fontSize={21} opacity={fut}>first new classes in decades</text>
+     </svg>
+     <Head t="New classes of antibiotics" sub="by year of discovery · linear time" o={on} />
+-    <SimTag at={56.2} />
++    <ForecastTag at={56.2} />
+     <Source t="Discovery years: Hutchings, Truman & Wilkinson, Curr Opin Microbiol 2019 · after today: this film's scenario (dashed)" />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p3b/kit.tsx b/motion/src/p3b/kit.tsx
+index 8494074..e18c19d 100644
+--- a/motion/src/p3b/kit.tsx
++++ b/motion/src/p3b/kit.tsx
+@@ -6,6 +6,7 @@ import {Parallax} from '../parallax/Parallax';
+ import {onScreen} from '../credits';
+ import {toNew, toOld} from './time';
+ import {SimTag as LibSimTag} from '../lib/SimTag';
++import {ForecastTag as LibForecastTag} from '../lib/ForecastTag';
+ 
+ export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+ export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
+@@ -90,3 +91,5 @@ export {W, H, FPS, F_MACHINE, F_NARRATOR};
+ // G10 (docs/viz_audit.md §3): the film's one simulated-claim tag (lib/SimTag), top-right. `at` is in v03 time like every P3B literal.
+ export const SimTag: React.FC<{at: number; label?: string; busy?: boolean}> = ({at, label, busy}) =>
+   <LibSimTag at={toNew(at) - React.useContext(ShotStart)} label={label} busy={busy} />;
++// review_dataviz §3.4: the expert-forecast mark (lib/ForecastTag), same place and timebase as SimTag
++export const ForecastTag: React.FC<{at: number}> = ({at}) => <LibForecastTag at={toNew(at) - React.useContext(ShotStart)} />;
+diff --git a/motion/src/p4/Charts.tsx b/motion/src/p4/Charts.tsx
+index 35ae97c..bc21e35 100644
+--- a/motion/src/p4/Charts.tsx
++++ b/motion/src/p4/Charts.tsx
+@@ -36,6 +36,8 @@ export const Race: React.FC = () => {
+     {[0, 1, 2, 3, 4, 5, 6, 7].map((y) => <g key={y}><line x1={xp(y)} x2={xp(y)} y1={832} y2={848} stroke={DAY.mute} />
+       <Tag x={xp(y)} y={874} t={y === 0 ? 'ordered' : `${y} yr`} size={20} c={DAY.mute} anchor="middle" mono /></g>)}
+     <line x1={xp(clock)} x2={xp(clock)} y1={300} y2={840} stroke={DAY.ink} strokeWidth={1.5} opacity={0.5} />
++    {/* review_dataviz #69: the running clock is labelled */}
++    <Tag x={xp(clock) - 8} y={296} t="time since the order" size={20} c={DAY.ink} anchor="end" mono />
+     <Tag x={P.l - 30} y={yC + 10} t="AI chips" size={34} anchor="end" c={DAY.ink} />
+     <Tag x={P.l - 30} y={yC + 40} t="a new generation every year" size={19} anchor="end" c={DAY.mute} mono />
+     {[1, 2, 3, 4, 5, 6, 7].map((y) => { const a = snap(u01(clock, y - 0.15, y + 0.15)); return a > 0 && <ChipIcon key={y} x={xp(y)} y={yC} s={0.6 + 0.4 * a} o={a} />; })}
+@@ -52,7 +54,7 @@ export const Race: React.FC = () => {
+     <line x1={xp(0)} x2={xp(clock)} y1={yG + 80} y2={yG + 80} stroke={DAY.slate} strokeWidth={2} opacity={0.6} />
+   </Svg>
+     <DayTitle t="Chips arrive faster than power" sub="from the day each is ordered · linear time" />
+-    <Svg><Src t="Chips: a new data-centre GPU generation each year (Nvidia roadmap 2024–28) · gas plants: ~5–7 years order to power, with turbine backlogs (2025 reports)" /></Svg>
++    <Svg><Src t="Chips: a new data-centre GPU generation each year (Nvidia roadmap 2024–28) · gas plants: about 5–7 years from order to power, with turbine backlogs (2025 reports)" /></Svg>
+   </AbsoluteFill>;
+ };
+ 
+@@ -97,7 +99,7 @@ export const Bet: React.FC = () => {
+       <Tag x={P.l - 14} y={yp(v) + 7} t={String(v)} size={19} c={DAY.mute} anchor="end" mono /></g>)}
+     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
+     <Tag x={P.l} y={P.t - 26} t="CO₂ from the race's gas plants still in the air" size={26} c={DAY.ink} />
+-    <Tag x={P.l} y={P.t - 2} t="in years of their full output" size={18} c={DAY.mute} mono />
++    <Tag x={P.l} y={P.t - 2} t="CO₂ still in the air, in years' worth of the plants' emissions" size={18} c={DAY.mute} mono />
+     {ticks.map((y) => <g key={y} opacity={tickO}><line x1={xp(y)} x2={xp(y)} y1={P.b} y2={P.b + 8} stroke={DAY.mute} />
+       <Tag x={xp(y)} y={P.b + 34} t={String(y)} size={19} c={DAY.mute} anchor="middle" mono /></g>)}
+     <line x1={xp(2026 + 11 / 12)} x2={xp(2026 + 11 / 12)} y1={P.t + 20} y2={P.b} stroke={DAY.ink} strokeWidth={1} opacity={0.45 * (1 - z)} />
+@@ -119,7 +121,7 @@ export const Bet: React.FC = () => {
+       <Tag x={P.r + 20} y={yp(at(AIR_G, 2527)) + 28} t="if the bet pays: far less" size={20} c={AMBER} mono /></g>
+   </Svg>
+     <DayTitle t="The bet" sub={z > 0.5 ? 'illustrative · linear time, zoomed out to five centuries' : 'natural gas now, clean power later · illustrative · linear time'} />
+-    <Svg><Src t="Gas plant design life ~40 years (IEA) · CO₂ remaining: IPCC carbon-cycle impulse response (Joos et al. 2013, multi-model mean) · emission shapes illustrative" /></Svg>
++    <Svg><Src t="Gas plant design life about 40 years (IEA) · CO₂ remaining: IPCC carbon-cycle impulse response (Joos et al. 2013, multi-model mean) · emission shapes illustrative" /></Svg>
+   </AbsoluteFill>;
+ };
+ 
+@@ -162,7 +164,7 @@ export const Price: React.FC = () => {
+       {/* A: the panel */}
+       <g opacity={1 - B}>
+         <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
+-        <g opacity={to}>{yt.map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.35} />
++        <g opacity={to}>{yt.filter((v) => v <= Y1 * 1.02).map((v) => <g key={v}>{/* review_dataviz #74: during the rescale, ticks above the axis top are dropped (they piled up at the clamp and mislabelled the curve) */}<line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.35} />
+           <Tag x={P.l - 16} y={yp(v) + 7} t={z < 0.5 ? `$${v}` : `$${v.toFixed(2)}`} size={19} c={DAY.mute} anchor="end" mono /></g>)}
+           {xt.map((x) => <Tag key={x} x={xp(x)} y={P.b + 36} t={String(x)} size={19} c={DAY.mute} anchor="middle" mono />)}</g>
+         <svg x={P.l} y={P.t - 40} width={P.r - P.l + 4} height={P.b - P.t + 41} viewBox={`${P.l} ${P.t - 40} ${P.r - P.l + 4} ${P.b - P.t + 41}`}>
+@@ -218,6 +220,7 @@ export const Capacity: React.FC = () => {
+   const draw = lerp(X0, 2026.5, smooth(u01(s, C.fleet - 0.3, C.three + 0.6)));
+   const meas = CAP.filter(([x]) => x <= Math.min(draw, 2025)).concat(draw < 2025 ? [[draw, capAt(draw)]] : []);
+   const est = draw > 2025 ? CAP_EST.filter(([x]) => x <= draw).concat([[draw, capAt(draw)]]) : [];
++  const CELL = xp(2013) - xp(2011), G = 2.5, CH = 9;                       // #76: cell pitch = 2 years; backsheet gap; chamfer
+   const ar = (p: [number, number][]) => p.length < 2 ? '' : `M${xp(p[0][0])},${P.b}` + p.map(([x, v]) => `L${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('') + `L${xp(p[p.length - 1][0])},${P.b}Z`;
+   const ln = (p: [number, number][]) => pathOf(p.map(([x, v]) => [xp(x), yp(v)]));
+   const three = fade(s, C.three - 0.1, C.three + 0.4), early = fade(s, C.early - 0.1, C.early + 0.4), was = fade(s, C.four - 0.3, C.four + 0.3);
+@@ -229,8 +232,25 @@ export const Capacity: React.FC = () => {
+     {[1, 2].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={yp(v)} y2={yp(v)} stroke={DAY.line} strokeOpacity={0.4} />
+       <Tag x={P.l - 16} y={yp(v) + 7} t={`${v} TW`} size={20} c={DAY.mute} anchor="end" mono /></g>)}
+     {[2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026].map((x) => <Tag key={x} x={xp(x)} y={P.b + 36} t={String(x)} size={19} c={DAY.mute} anchor="middle" mono />)}
+-    <path d={ar(meas)} fill="url(#pvF)" />
+-    {est.length > 1 && <path d={ar(est)} fill="url(#pvE)" />}
++    {/* Geoff 14 Dec (#76): the area is a solar panel surface. Monocrystalline cells (deep blue-black, small chamfered corners,
++        faint silver busbars) on a light backsheet, one cell = 2 years wide and as many px tall, the grid anchored on the axes so
++        whole cells sit on the baseline. The cell iridescence (pvF) is the light on the panel, screened over the cells. The
++        clip is the area itself, so the cells are revealed as the curve draws. 2025-26 estimates: the same cells, lighter. */}
++    <defs>
++      <pattern id="pvCells" patternUnits="userSpaceOnUse" x={P.l} y={P.b} width={CELL} height={CELL}>
++        <rect width={CELL} height={CELL} fill="#E7EAEE" />
++        <path d={`M${G + CH},${G} H${CELL - G - CH} L${CELL - G},${G + CH} V${CELL - G - CH} L${CELL - G - CH},${CELL - G} H${G + CH} L${G},${CELL - G - CH} V${G + CH} Z`} fill="#0C1328" />
++        {[1, 3, 5, 7].map((k) => <line key={k} x1={(CELL * k) / 8} x2={(CELL * k) / 8} y1={G + 2} y2={CELL - G - 2} stroke="#C9D3E0" strokeOpacity={0.16} strokeWidth={1.5} />)}
++      </pattern>
++      <clipPath id="pvMeasClip"><path d={ar(meas) || 'M0,0Z'} /></clipPath>
++      <clipPath id="pvEstClip"><path d={ar(est) || 'M0,0Z'} /></clipPath>
++    </defs>
++    {meas.length > 1 && <g style={{isolation: 'isolate'}}>
++      <rect x={P.l} y={P.t - 40} width={P.r - P.l + 20} height={P.b - P.t + 40} fill="url(#pvCells)" clipPath="url(#pvMeasClip)" />
++      <path d={ar(meas)} fill="url(#pvF)" opacity={0.74} style={{mixBlendMode: 'screen'}} /></g>}
++    {est.length > 1 && <g opacity={0.5} style={{isolation: 'isolate'}}>
++      <rect x={P.l} y={P.t - 40} width={P.r - P.l + 20} height={P.b - P.t + 40} fill="url(#pvCells)" clipPath="url(#pvEstClip)" />
++      <path d={ar(est)} fill="url(#pvF)" opacity={0.74} style={{mixBlendMode: 'screen'}} /></g>}
+     <path d={ln(meas)} fill="none" stroke={SOL.deep} strokeWidth={2.5} />
+     {est.length > 1 && <path d={ln(est)} fill="none" stroke={SOL.deep} strokeWidth={2.5} strokeDasharray="8 6" />}
+     <line x1={P.l} x2={P.r} y1={P.b} y2={P.b} stroke={DAY.ink2} strokeWidth={1.5} />
+@@ -255,7 +275,7 @@ export const Capacity: React.FC = () => {
+     </g>
+   </Svg>
+     <DayTitle t="The world's solar fleet" sub="installed capacity at each year's end · terawatts · linear" />
+-    <Svg><Src t="Capacity: IRENA; 2025–26 estimates (lighter, dashed): SolarPower Europe Global Market Outlook · electricity 2025: Ember Global Electricity Review (solar ≈ 8.6%)" /></Svg>
++    <Svg><Src t="Capacity: IRENA; 2025–26 estimates (lighter, dashed): SolarPower Europe, Global Market Outlook · electricity 2025: Ember, Global Electricity Review (solar 8.6%)" /></Svg>
+   </AbsoluteFill>;
+ };
+ 
+@@ -386,18 +406,19 @@ export const Fits: React.FC = () => {
+     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
+     <Svg>
+       <Tag x={FD.xs[4] + FD.r} y={FD.y - FD.r - 30} t={String(Math.floor(yr))} size={44} c={DAY.ink} anchor="end" mono />
++      {/* review_dataviz #84 (text only): the key states AI's electricity from and to, and what one dot is; the end reads 'about 4,500×' */}
+       <g opacity={fade(s, C.better - 0.2, C.better + 0.3)}>
+         <rect x={FD.xs[0] - FD.r} y={FD.y + FD.r + 40} width={22} height={22} fill={DAY.cool} />
+-        <Tag x={FD.xs[0] - FD.r + 34} y={FD.y + FD.r + 59} t={`AI's electricity ×${Math.round(tw / e0)}`} size={30} c={DAY.ink} />
++        <Tag x={FD.xs[0] - FD.r + 34} y={FD.y + FD.r + 59} t={`AI's electricity: ${e0.toFixed(2)} → ${tw.toFixed(2)} TW (×${Math.round(tw / e0)})`} size={26} c={DAY.ink} />
+         <circle cx={FD.xs[2] - FD.r + 11} cy={FD.y + FD.r + 51} r={6} fill={DAY.cool} stroke={DAY.ink} strokeWidth={1} />
+-        <Tag x={FD.xs[2] - FD.r + 34} y={FD.y + FD.r + 59} t={`computing ×${fmt(comp)} · 1 dot = all of today's`} size={30} c={DAY.ink} />
++        <Tag x={FD.xs[2] - FD.r + 34} y={FD.y + FD.r + 59} t={`${yr > 2040.6 ? 'computing: about 4,500×' : `computing ×${fmt(comp)}`} · 1 dot = all of today's AI computing`} size={26} c={DAY.ink} />
+       </g>
+       <g opacity={gap}><Tag x={960} y={FD.y + FD.r + 130} t={`about ${Math.round(cEnd / (eEnd / e0) / 10) * 10} times more computing per watt`} size={40} c={DAY.ink} anchor="middle" />
+         <Tag x={960} y={FD.y + FD.r + 166} t="better design, and photonics" size={22} c={DAY.mute} anchor="middle" mono /></g>
+     </Svg>
+-    <DayTitle t="How it fits" sub="AI's share of the world's power, and the computing it runs · start of 2027 to end of 2040" />
++    <DayTitle t="Computing per watt, 2027 to 2040" sub="AI's share of the world's power, and the computing it runs · start of 2027 to end of 2040" />
+     <SimTag at={C.better} light />
+-    <Svg><Src t={`Simulation (Pact) · typical run that went well · not a forecast · computing ×${fmt(cEnd)} (H100-equivalents) · AI power ${e0.toFixed(3)} → ${eEnd.toFixed(2)} TW (×${Math.round(eEnd / e0)})`} /></Svg>
++    <Svg><Src t={`Simulation, typical run that goes well · not a forecast · computing ×${fmt(cEnd)} (H100-equivalents) · AI power from ${e0.toFixed(3)} to ${eEnd.toFixed(2)} TW (×${Math.round(eEnd / e0)})`} /></Svg>
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p4/Chip.tsx b/motion/src/p4/Chip.tsx
+index d9d65f4..d86dae9 100644
+--- a/motion/src/p4/Chip.tsx
++++ b/motion/src/p4/Chip.tsx
+@@ -47,14 +47,14 @@ export const Times: React.FC = () => {
+     </AbsoluteFill>
+     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 72%)'}} />
+     <div style={{position: 'absolute', left: 110, top: 300, opacity: fade(s, CUE.by0 + 0.22, CUE.by0 + 0.82)}}>
+-      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST}}>computing power in the world, end of 2040</div>
++      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST}}>computing power in the world</div>
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 300, lineHeight: 1.05, color: COOL_G, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em'}}>
+         {v >= 4500 ? '4,500' : v.toLocaleString('en-US')}×</div>
+-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, opacity: fade(s, CUE.times - 0.2, CUE.times + 0.3)}}>as much as today</div>
+-      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(s, CUE.today, CUE.today + 0.6)}}>simulation · typical run that went well: ×4,556 (start of 2027 to end of 2040)</div>
++      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, opacity: fade(s, CUE.times - 0.2, CUE.times + 0.3)}}>about as much as today, end of 2040</div>
++      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(s, CUE.today, CUE.today + 0.6)}}>simulation · typical run that goes well: ×4,556, start of 2027 to end of 2040</div>
+     </div>
+     <SimTag at={CUE.four} busy />
+-    <Svg><Tag x={110} y={SRC_Y} t="Simulation (wargame v5, Pact), run 4316, computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
++    <Svg><Tag x={110} y={SRC_Y} t="Simulation, typical run that goes well · computing in H100-equivalents · not a forecast" size={18} c={K.mist} mono /></Svg>
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p5/Charts.tsx b/motion/src/p5/Charts.tsx
+index c92e90c..7ea5e9b 100644
+--- a/motion/src/p5/Charts.tsx
++++ b/motion/src/p5/Charts.tsx
+@@ -12,6 +12,24 @@ const Src: React.FC<{t: string}> = ({t}) => <Caption t={t} c={MIST} />;
+ 
+ // (11 Dec (2): P5-014 Steel and P5-017 Industry are replaced by the plant map, ./Plants.tsx; viz audit O1)
+ 
++// #92: one bar of seawater in a glass tank (side-on). Clip = the bar as it grows; the caustic layer drifts at a few px/s with Part time.
++const Water: React.FC<{x: number; y: number; w: number; h: number; k: number; s: number; clear: boolean; fadeOut: boolean}> = ({x, y, w, h, k, s, clear, fadeOut}) => {
++  if (w <= 0.5) return null;
++  const id = `seaClip${k}`, dx = -((s * 7 + k * 137) % 400), dy = -((s * 2.2 + k * 41) % 120);
++  const body = <>
++    <rect x={x} y={y} width={w} height={h} fill={clear ? 'url(#seaClear)' : 'url(#seaDeep)'} />
++    <g clipPath={`url(#${id})`} style={{mixBlendMode: 'screen'}} opacity={clear ? 0.26 : 0.2}>
++      <g transform={`translate(${dx} ${dy})`}><rect x={x - 10} y={y - 10} width={w + 430} height={h + 140} filter="url(#caustic)" /></g></g>
++    <rect x={x} y={y} width={w} height={1.6} fill="#E6F4F7" opacity={clear ? 0.75 : 0.5} />
++    <rect x={x + 0.5} y={y + 0.5} width={Math.max(0, w - 1)} height={h - 1} fill="none" stroke="#DDEBEF" strokeOpacity={0.1} />
++  </>;
++  return <g>
++    <defs><clipPath id={id}><rect x={x} y={y} width={w} height={h} /></clipPath>
++      {fadeOut && <mask id={`seaMask${k}`} maskUnits="userSpaceOnUse" x={x} y={y - 2} width={w} height={h + 4}><rect x={x} y={y - 2} width={w} height={h + 4} fill="url(#moreFade)" /></mask>}</defs>
++    {fadeOut ? <g mask={`url(#seaMask${k})`}>{body}</g> : body}
++  </g>;
++};
++
+ // ======================= P5-020 · desalination cost, US$ per cubic metre (bars land on their words) =======================
+ export const Desal: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at);
+@@ -24,21 +42,34 @@ export const Desal: React.FC<{at: number}> = ({at}) => {
+   ];
+   return <AbsoluteFill style={{background: '#000'}}>
+     <Svg>
+-      <defs><linearGradient id="more" x1="0" x2="1"><stop offset="0.8" stopColor={STEEL_D} /><stop offset="1" stopColor={STEEL_D} stopOpacity={0} /></linearGradient></defs>
++      {/* Geoff 14 Dec (#92): the bars are seawater seen side-on in a glass tank. Measured rows: deeper, darker water; the mid-2030s
++          scenario row: lighter, clearer water ("measured dark · this film's scenario light"). Each lighter toward its surface, a faint
++          meniscus line on top, a slow low-contrast caustic shimmer drifting inside (feTurbulence, fixed seed, moved by Part time:
++          deterministic per frame). "more than $1" still fades out to the right, now into darkness. */}
++      <defs>
++        <linearGradient id="seaDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3D6878" /><stop offset="0.55" stopColor="#24434F" /><stop offset="1" stopColor="#152A33" /></linearGradient>
++        <linearGradient id="seaClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8DB4BF" /><stop offset="0.55" stopColor="#6693A0" /><stop offset="1" stopColor="#4A7684" /></linearGradient>
++        <linearGradient id="moreFade" x1="0" x2="1"><stop offset="0.8" stopColor="#FFF" /><stop offset="1" stopColor="#FFF" stopOpacity={0} /></linearGradient>
++        <filter id="caustic" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
++          <feTurbulence type="turbulence" baseFrequency="0.016 0.042" numOctaves={1} seed={7} result="n" />
++          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.86  0 0 0 0 0.95  0 0 0 0 0.98  -7 0 0 0 1.25" />
++          <feGaussianBlur stdDeviation="1.8" />
++        </filter>
++      </defs>
+       <line x1={P.l} x2={P.l} y1={P.y0 - 40} y2={P.y0 + 3 * P.gap - 40} stroke={LINE} strokeWidth={1.5} />
+       {[0, 0.25, 0.5, 0.75, 1].map((v) => <g key={v} opacity={fade(s, at + 0.2, at + 0.7)}><line x1={xp(v)} x2={xp(v)} y1={P.y0 - 40} y2={P.y0 + 3 * P.gap - 40} stroke={grid} />
+         <T x={xp(v)} y={P.y0 + 3 * P.gap - 6} t={v === 0 ? '$0' : v === 1 ? '$1.00' : `${Math.round(v * 100)} ¢`} size={20} c={MIST} anchor="middle" mono /></g>)}
+       {rows.map((r, k) => { const g = snap((s - r.t) / 0.5), y = P.y0 + k * P.gap - 20; if (s < r.t - 0.2) return null;
+         return <g key={k}>
+           <T x={P.l - 24} y={y + P.h / 2 + 2} t={r.lab} size={28} anchor="end" o={fade(s, r.t - 0.2, r.t + 0.2)} />
+-          {r.sim ? <rect x={P.l} y={y} width={(xp(r.v) - P.l) * g} height={P.h} fill={STEEL} />
+-            : <rect x={P.l} y={y} width={(xp(r.v) - P.l) * g} height={P.h} fill={r.more ? 'url(#more)' : STEEL_D} />}
++          <Water x={P.l} y={y} w={(xp(r.v) - P.l) * g} h={P.h} k={k} s={s} clear={!!r.sim} fadeOut={!!r.more} />
+           <T x={xp(r.v) + (r.more ? 10 : 18)} y={y + P.h / 2 + 12} t={r.sub} size={30} o={fade(s, r.t + 0.3, r.t + 0.7)} />
+         </g>; })}
+-      <g opacity={fade(s, tAff - 0.6, tAff)}><T x={xp(0.2) + 18} y={P.y0 + 2 * P.gap - 20 + P.h + 34} t="affordable for any coastal city" size={22} c={MIST} mono /></g>
++      {/* "affordable for any coastal city": cut (text audit: a claim, not data) */}
+     </Svg>
++    {/* no SIMULATION mark: the mid-2030s cost is a scenario assumption, not model output (decisions_20261214_text §3) */}
+     <Head t="Turning seawater into fresh water" sub="cost, US$ per cubic metre · measured dark · this film's scenario light" o={fade(s, at + 0.1, at + 0.6)} />
+-    <Src t="Hassyan IWP, Dubai (DEWA, 2023 award): $0.365/m³ · many older and smaller plants: over $1/m³ (World Bank, 'The Role of Desalination in an Increasingly Water-Scarce World', 2019) · mid-2030s: scenario" />
++    <Src t="Hassyan IWP, Dubai (DEWA, 2023 award): $0.365/m³ · many older and smaller plants: over $1/m³ (World Bank, 'The Role of Desalination in an Increasingly Water-Scarce World', 2019) · mid-2030s: this film's scenario" />
+     {/* 12 Dec: a real reverse-osmosis hall (James Grellier, CC BY-SA 3.0, Wikimedia Commons; credit in description) holds the
+         empty-axis start, slow tilt, then dissolves into the chart just before the first bar lands on "forty". */}
+     {s < t40 ? <AbsoluteFill style={{opacity: 1 - smooth(u01(s, t40 - 0.75, t40 - 0.1)), overflow: 'hidden', background: '#000'}}>
+@@ -54,24 +85,87 @@ export const Tonnes: React.FC<{at: number}> = ({at}) => {
+   const B = 250, gap = 60, x0 = (W - 4 * B - 3 * gap) / 2, y0 = 360;
+   const drop = (k: number) => snap((s - (tOne + k * 0.22)) / 0.45);
+   const rec = smooth(u01(s, tRec, tRec + 0.6));
+-  const canvas = useCanvas((ctx) => {                                     // the recycled tonne fills with machine-made flakes (alive)
+-    if (rec <= 0) return;
+-    const r = rng(41), x = x0 + 3 * (B + gap), y = y0;
+-    for (let i = 0; i < 260; i++) { const px = x + 10 + r() * (B - 20), py = y + 10 + r() * (B - 20), ph = r() * 6.28, c = INKS[1 + Math.floor(r() * 6)];
+-      if (r() > rec) continue; ctx.globalAlpha = 0.9; ctx.fillStyle = c; ctx.fillRect(px + Math.sin(s * 1.3 + ph) * 2.5, py + Math.cos(s * 1.1 + ph) * 2.5, 4, 4); }
++  // Geoff 14 Dec (#93): the blocks read as material, in the old colours. The three mined tonnes are dense raw ore: dark steel-grey rock
++  // faces, lit from the top left (one hard light), with a few small nickel/cobalt glints. The recycled tonne is a compacted bale: its old
++  // confetti inks become recognisable fragments (copper-wire bits, crumpled battery-foil flakes, circuit-board chips) pressed into a
++  // cube with slightly irregular edges, under the old cool tint. Everything is seeded (rng), so each frame is deterministic.
++  const canvas = useCanvas((ctx) => {
++    for (let k = 0; k < 4; k++) {
++      const d = drop(k); if (d <= 0) continue;
++      const x = x0 + k * (B + gap), y = y0 - (1 - d) * 80;
++      ctx.save(); ctx.globalAlpha = d;
++      if (k < 3) {                                                          // raw ore
++        ctx.beginPath(); ctx.rect(x, y, B, B); ctx.clip();
++        const g = ctx.createLinearGradient(x, y, x + B, y + B); g.addColorStop(0, '#454C58'); g.addColorStop(0.55, '#272B33'); g.addColorStop(1, '#121418');
++        ctx.fillStyle = g; ctx.fillRect(x, y, B, B);
++        const r = rng(500 + k * 31);
++        for (let i = 0; i < 2600; i++) {                                    // grain: the rock's crystalline texture
++          const gx = x + r() * B, gy = y + r() * B, v = r();
++          ctx.fillStyle = v > 0.5 ? `rgba(190,198,210,${0.05 + 0.07 * (v - 0.5)})` : `rgba(0,0,0,${0.12 + 0.25 * v})`; ctx.fillRect(gx, gy, 1 + (v > 0.9 ? 1 : 0), 1);
++        }
++        for (let i = 0; i < 170; i++) {                                     // fractured faces: lit faces lighter, turned-away faces darker, dark cracks
++          const cx = x + r() * B, cy = y + r() * B, rad = 6 + r() * 18, n = 4 + Math.floor(r() * 3), lit = r();
++          ctx.beginPath(); for (let v = 0; v < n; v++) { const a = (v / n) * 6.283 + r() * 0.9, rr = rad * (0.5 + 0.6 * r()); ctx[v ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
++          ctx.closePath(); ctx.fillStyle = lit > 0.62 ? `rgba(168,178,192,${0.06 + 0.13 * (lit - 0.62) / 0.38})` : `rgba(6,8,11,${0.10 + 0.22 * (0.62 - lit)})`; ctx.fill();
++          if (lit > 0.8) { ctx.strokeStyle = 'rgba(205,212,222,0.14)'; ctx.lineWidth = 0.8; ctx.stroke(); } else if (lit < 0.25) { ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 1; ctx.stroke(); }
++        }
++        for (let i = 0; i < 9; i++) {                                       // metallic glints (nickel white, cobalt blue-grey)
++          const gx = x + 12 + r() * (B - 24), gy = y + 12 + r() * (B - 24), sz = 1.2 + r() * 1.8, tw = 0.65 + 0.35 * Math.sin(s * 1.7 + i * 2.1 + k);
++          ctx.fillStyle = r() > 0.5 ? `rgba(232,238,245,${0.8 * tw})` : `rgba(160,182,216,${0.75 * tw})`;
++          ctx.beginPath(); ctx.arc(gx, gy, sz, 0, 6.283); ctx.fill();
++          ctx.fillStyle = `rgba(232,238,245,${0.18 * tw})`; ctx.fillRect(gx - 5, gy - 0.5, 10, 1); ctx.fillRect(gx - 0.5, gy - 5, 1, 10);
++        }
++        const sh = ctx.createLinearGradient(x, y, x + B, y + B); sh.addColorStop(0, 'rgba(255,255,255,0.06)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.35)');
++        ctx.fillStyle = sh; ctx.fillRect(x, y, B, B);
++      } else if (rec > 0) {                                                 // the recycled bale
++        const r = rng(41), J = 4, pts: [number, number][] = [];
++        for (let e = 0; e < 4; e++) for (let q = 0; q < 6; q++) { const u = q / 6, j = (r() - 0.5) * J;
++          pts.push(e === 0 ? [x + 3 + u * (B - 6), y + 3 + j] : e === 1 ? [x + B - 3 + j, y + 3 + u * (B - 6)] : e === 2 ? [x + B - 3 - u * (B - 6), y + B - 3 + j] : [x + 3 + j, y + B - 3 - u * (B - 6)]); }
++        ctx.beginPath(); pts.forEach(([px, py], v) => ctx[v ? 'lineTo' : 'moveTo'](px, py)); ctx.closePath(); ctx.clip();
++        ctx.fillStyle = '#15171B'; ctx.fillRect(x, y, B, B);
++        const COPPER = '#C06A28', FOIL = [INKS[1], INKS[5], INKS[6]], BOARD = [INKS[5], INKS[3]];
++        for (let i = 0; i < 1050; i++) {                                     // pressed flat: fragments lie mostly level, in layers
++          const kind = r(), px = x + r() * B, py = y + r() * B, rot = (r() - 0.5) * 0.9 + (r() > 0.85 ? 1.57 : 0), show = r();
++          if (show > rec) continue;
++          ctx.save(); ctx.translate(px, py); ctx.rotate(rot);
++          if (kind < 0.34) {                                                // copper-wire bits: short bent strands
++            const L = 10 + r() * 18, bend = (r() - 0.5) * 8;
++            ctx.strokeStyle = COPPER; ctx.lineWidth = 1.6 + r() * 1.2; ctx.lineCap = 'round'; ctx.globalAlpha = 0.9 * d;
++            ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.quadraticCurveTo(0, bend, L / 2, 0); ctx.stroke();
++            ctx.strokeStyle = 'rgba(255,214,170,0.55)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(-L / 2, -0.8); ctx.quadraticCurveTo(0, bend - 0.8, L / 2, -0.8); ctx.stroke();
++          } else if (kind < 0.7) {                                          // battery-foil flakes: crumpled thin quads, two-tone
++            const a = 4 + r() * 8, b = 1.5 + r() * 3.5, c = FOIL[Math.floor(r() * FOIL.length)];
++            ctx.globalAlpha = 0.62 * d; ctx.fillStyle = c;
++            ctx.beginPath(); ctx.moveTo(-a, -b * 0.6); ctx.lineTo(a * 0.4, -b); ctx.lineTo(a, b * 0.3); ctx.lineTo(-a * 0.3, b); ctx.closePath(); ctx.fill();
++            ctx.globalAlpha = 0.35 * d; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(a * 0.4, -b); ctx.lineTo(a, b * 0.3); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
++          } else {                                                          // circuit-board chips: a board fragment, a trace, an IC
++            const a = 4 + r() * 7, b = 2 + r() * 4, c = BOARD[Math.floor(r() * BOARD.length)];
++            ctx.globalAlpha = 0.66 * d; ctx.fillStyle = c; ctx.fillRect(-a, -b, 2 * a, 2 * b);
++            ctx.globalAlpha = 0.55 * d; ctx.fillStyle = '#0A0C10'; ctx.fillRect(-a * 0.35, -b * 0.45, a * 0.7, b * 0.9);
++            ctx.strokeStyle = INKS[6]; ctx.globalAlpha = 0.5 * d; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(-a, b * 0.7); ctx.lineTo(a * 0.6, b * 0.7); ctx.stroke();
++          }
++          ctx.restore();
++        }
++        ctx.globalAlpha = d;
++        const sh = ctx.createLinearGradient(x, y, x + B, y + B); sh.addColorStop(0, 'rgba(255,255,255,0.07)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.4)');
++        ctx.fillStyle = sh; ctx.fillRect(x, y, B, B);
++      }
++      ctx.restore();
++    }
+   }, [s, rec], false);
+   return <AbsoluteFill style={{background: '#000'}}>
+     {canvas}
+     <Svg>
+       {[0, 1, 2, 3].map((k) => { const d = drop(k), x = x0 + k * (B + gap), y = y0 - (1 - d) * 80;
+         return <g key={k} opacity={d}>
+-          <rect x={x} y={y} width={B} height={B} fill={k === 3 ? `rgba(63,167,201,${0.18 * rec})` : 'rgba(122,132,152,0.35)'} stroke={k === 3 && rec > 0.5 ? COOL : STEEL} strokeWidth={2} />
++          <rect x={x} y={y} width={B} height={B} fill={k === 3 ? `rgba(63,167,201,${0.18 * rec})` : 'none'} stroke={k === 3 && rec > 0.5 ? COOL : STEEL} strokeWidth={2} />
+           <T x={x + B / 2} y={y + B + 44} t="1 tonne" size={22} c={MIST} anchor="middle" mono />
+         </g>; })}
+       <g opacity={fade(s, tFour, tFour + 0.4)}><T x={x0} y={y0 - 70} t="every four tonnes of critical minerals the world uses" size={30} c={WHITE} /></g>
+       <g opacity={fade(s, tRec + 0.3, tRec + 0.8)}><T x={x0 + 3 * (B + gap) + B / 2} y={y0 + B + 100} t="one recycled" size={40} c={COOL_TXT} anchor="middle" /></g>
+       <g opacity={fade(s, tFour + 0.4, tFour + 0.8)}><T x={x0 + (3 * B + 2 * gap) / 2} y={y0 + B + 100} t="three newly mined" size={30} c={STEEL} anchor="middle" /></g>
+     </Svg>
++    {/* no SIMULATION mark: the recycled share is this film's scenario, not model output (decisions_20261214_text §3) */}
+     <Head t="Critical minerals, late 2030s" sub="in this version · 1 block = 1 tonne used" o={fade(s, at + 0.1, at + 0.6)} />
+     <Src t="This film's scenario (late 2030s), not a measured share · lithium, nickel, cobalt, copper, rare earths · compare IEA Global Critical Minerals Outlook 2024, recycling cases" />
+   </AbsoluteFill>;
+diff --git a/motion/src/p5/Review5.tsx b/motion/src/p5/Review5.tsx
+index 6e9d82c..61cf846 100644
+--- a/motion/src/p5/Review5.tsx
++++ b/motion/src/p5/Review5.tsx
+@@ -14,6 +14,8 @@
+ // Credits: description only (G2). Sources: docs/sources_P5.md, Review 5 section.
+ import React, {useMemo} from 'react';
+ import {AbsoluteFill, Img, staticFile} from 'remotion';
++import {SimTag} from '../lib/SimTag';
++import {THINK_LABEL, THINK_X} from '../lib/series';
+ import labour from '../data/labour.json';
+ import {Caption, Clip, COOL, COOL_E, EMB, F_MACHINE, Floor, H, Head, Label, LINE, MIST, STEEL, Svg, T, W, WHITE, cue, fade, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
+ 
+@@ -210,11 +212,12 @@ export const Capacity: React.FC<P> = ({at}) => {
+         <T x={lx + 68} y={ly - 92} t="people's physical work" size={28} c={EMB.hot} /><T x={lx + 68} y={ly - 62} t={`${ppl.toFixed(1)} trillion hours a year`} size={20} c={EMB.hot} mono /></g>
+       <g opacity={fade(s, land[0] + 0.4, land[0] + 0.9)}><T x={110} y={250} t="1 hall = 50 billion hours of physical work a year" size={21} c={COOL_E} mono /></g>
+     </Svg>
+-    <Head t="Machine capacity in the zones" sub="physical work machines can do · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
++    <Head t="Machine capacity for physical work" sub="world total; the zones lead · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
++    <SimTag at={0.6} />{/* review_dataviz #88 */}
+     {k > 0 && <Label t={k === 4 && s > land[3] + 0.2 ? 'roughly doubling every year' : `${Ly} · ${v < 1 ? v.toFixed(2) : v.toFixed(1)} trillion hours a year`}
+       sub={k === 4 && s > land[3] + 0.2 ? `${Ly} · ${v.toFixed(1)} trillion hours a year, ${Math.round(100 * v / ppl)} % of people's` : `${N[k - 1]} halls`}
+       o={fade(s, land[0], land[0] + 0.3)} tr />}
+-    <Caption t="Simulation (Pact) · typical run that went well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} />
++    <Caption t="Simulation, typical run that goes well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} />
+   </F>;
+ };
+ 
+@@ -261,10 +264,11 @@ export const Lines: React.FC<P> = ({at}) => {
+   return <F>
+     {canvas}
+     <Svg><g opacity={(1 - pull) * fade(s, at + 0.4, at + 0.9)}><T x={1180} y={cy - 70} t={`next one in ${Math.max(0, Math.ceil(EVERY31 - (s - at)))} s`} size={26} c={COOL_E} mono /></g></Svg>
+-    <Head t="Humanoid robots built" sub="production lines, seen from the side · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
++    <Head t="Robots built a year" sub="production lines, seen from the side · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
++    <SimTag at={0.6} />{/* review_dataviz #89 */}
+     <Steps s={s} steps={[[t31 - 0.2, '2031 · about 1 million a year', `one robot off the line every ${Math.round(EVERY31)} seconds`],
+       [tNear - 0.1, '2038 · nearly 500 million a year', `${Math.round(PER_S38)} every second · about 5 × the cars and trucks the world builds a year`]]} tr />
+-    <Caption t={`Simulation (Pact), typical good run · robots built a year, all types (${B38.toFixed(0)} M in 2038) · cars and trucks: about 90 M a year (OICA, 2024)`} c={MIST}
++    <Caption t={`Simulation, typical run that goes well · robots built a year, all types (${B38.toFixed(0)} million in 2038) · cars and trucks: about 90 million a year (OICA, 2024)`} c={MIST}
+       o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tYr + 2, tYr + 3))} />
+   </F>;
+ };
+@@ -283,14 +287,14 @@ export const Commuters: React.FC<P> = ({at}) => {
+       <g opacity={o} stroke={WHITE} strokeWidth={1.5}>
+         <line x1={l} x2={r} y1={y} y2={y} strokeOpacity={0.7} />
+         {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((v) => <line key={v} x1={x(v)} x2={x(v)} y1={y - (v % 5 === 0 ? 14 : 7)} y2={y + (v % 5 === 0 ? 14 : 7)} strokeOpacity={0.8} />)}
+-        <rect x={x(2028.8)} y={y - 3} width={(x(2040) - x(2028.8)) * gap} height={6} fill={GAP} stroke="none" />
++        <rect x={x(THINK_X)} y={y - 3} width={(x(2040) - x(THINK_X)) * gap} height={6} fill={GAP} stroke="none" />
+         <line x1={cur} x2={cur} y1={y - 40} y2={y + 40} strokeWidth={2} />
+       </g>
+       <g opacity={o}>{[2026, 2030, 2035, 2040].map((v) => <T key={v} x={x(v)} y={y + 58} t={String(v)} size={22} c="#E8DCCB" anchor="middle" mono />)}
+-        <T x={x(2028.8)} y={y - 56} t="thinking · late 2028" size={24} anchor="middle" c={COOL_E} mono />
++        <T x={x(THINK_X)} y={y - 56} t={`thinking · ${THINK_LABEL}`} size={24} anchor="middle" c={COOL_E} mono />
+         <T x={x(2040)} y={y - 56} t="physical · around 2040" size={24} anchor="middle" c={COOL_E} mono /></g>
+     </Svg>
+-    <Label t="hard years for people who work for a living" o={fade(s, tHard, tHard + 0.4)} />
++    {/* "hard years for people who work for a living": cut (text audit: narration echo) */}
+   </F>;
+ };
+ 
+diff --git a/motion/src/p6/Charts.tsx b/motion/src/p6/Charts.tsx
+index f889d93..79c6528 100644
+--- a/motion/src/p6/Charts.tsx
++++ b/motion/src/p6/Charts.tsx
+@@ -9,6 +9,7 @@
+ import React, {useMemo} from 'react';
+ import {AbsoluteFill, Img, staticFile} from 'remotion';
+ import climate from './data/climate.json';
++import {SimTag} from '../lib/SimTag';
+ import co2 from './data/co2_mlo.json';
+ import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+ 
+@@ -100,14 +101,38 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+   const kSix = stage === 'sim' ? snap(u01(s, C.still! - 0.1, C.still! + 0.7)) : 0;
+   const XR = xp(2042.1);
+   const kPeak = stage === 'sim' ? fade(s, C.level! - 0.1, C.level! + 0.5) * (1 - fade(s, C.by! - 0.2, C.by! + 0.4)) : 0;
++  // Geoff 14 Dec (#99): under the line, a soft haze of gas rising slowly (warm ember-to-smoke, low contrast). Its density follows the
++  // emissions (a horizontal opacity ramp keyed to each year's value: thick on the 2019-2033 plateau, thinning as the line falls) and
++  // the simulated part is fainter, like its band. Deterministic: fixed-seed feTurbulence, moved upward by Part time only.
++  const hazeO = stage === 'sim' ? fade(s, C.sim! - 0.2, C.sim! + 0.8) : 0;
++  const hazePts = stage === 'sim' ? [...hist, ...simPts.slice(1)].filter(([x]) => x >= a.x0 - 1) : [];
++  const hazeD = hazePts.length > 1 ? path(hazePts, xp, yp) + `L${xp(hazePts[hazePts.length - 1][0]).toFixed(1)},${yp(0)}L${xp(hazePts[0][0]).toFixed(1)},${yp(0)}Z` : '';
++  const hazeStops = stage === 'sim' ? [...EMH.filter(([x]) => x >= a.x0 - 1 && x <= E25[0]), ...SIMN.slice(1).filter(([x]) => x <= 2041.5)] : [];
++  const hazeX0 = xp(a.x0), hazeX1 = xp(a.x1), hazeRise = Math.max(0, s - at) * 5;
+   return <AbsoluteFill style={{background: '#000'}}>
+     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+-      <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath></defs>
++      <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath>
++        {hazeO > 0 && <>
++          <filter id="emHaze" filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H + 400}>
++            <feTurbulence type="fractalNoise" baseFrequency="0.0065 0.0032" numOctaves={3} seed={11} />
++            <feColorMatrix type="matrix" values="0.45 0 0 0 0.33  0.08 0 0 0 0.24  -0.03 0 0 0 0.21  0 0 0 0.9 -0.12" />
++          </filter>
++          <linearGradient id="emHazeRamp" gradientUnits="userSpaceOnUse" x1={hazeX0} y1={0} x2={hazeX1} y2={0}>
++            {hazeStops.map(([x, v], i) => <stop key={i} offset={Math.max(0, Math.min(1, (xp(x) - hazeX0) / (hazeX1 - hazeX0)))} stopColor="#FFF"
++              stopOpacity={Math.pow(Math.max(0, v) / 45, 1.6) * (x > TODAY ? 0.55 : 1)} />)}
++          </linearGradient>
++          <mask id="emHazeMask" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><path d={hazeD} fill="url(#emHazeRamp)" /></mask>
++        </>}
++      </defs>
++      {hazeO > 0 && hazeD && <g clipPath="url(#em)"><g mask="url(#emHazeMask)" opacity={0.62 * hazeO}>
++        <g transform={`translate(0 ${-hazeRise.toFixed(2)})`}><rect x={P.l} y={P.t - 60} width={P.r - P.l + 4} height={P.b - P.t + 260} filter="url(#emHaze)" /></g></g></g>}
+       <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={fade(s, at, at + 0.4)} xo={xo} />
+       <g clipPath="url(#em)">
+         {hist.length > 1 && <path d={path(hist, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={histO} />}
+         {stage !== 'history' && <path d={bandPath(simHead, stage === 'removal' ? 3 : 1, stage === 'removal' ? 4 : 2, xp, yp)} fill={HEAT.hot} fillOpacity={0.13 * simO} />}
+         {stage !== 'history' && simPts.length > 1 && <path d={path(simPts, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeDasharray="14 10" strokeLinejoin="round" opacity={simO} />}
++        {/* review_dataviz #99: 2025 -> today drawn solid (the GCB year-ahead projection), so the dash starts at the today marker */}
++        {stage !== 'history' && simPts.length > 1 && <path d={path(upTo(stage === 'removal' ? SIMG : SIMN, Math.min(simHead, TODAY)), xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={simO} />}
+         {stage === 'removal' && remPts.length > 1 && <>
+           <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(remPts[0][0])},${yp(0)}Z`} fill={STEEL} fillOpacity={0.16} />
+           <path d={path(remPts, xp, yp)} fill="none" stroke={STEEL} strokeWidth={4} strokeDasharray="14 10" /></>}
+@@ -139,22 +164,25 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+     </>}
+     {stage === 'sim' && <>
+       <Lab x={xp(2028.2)} y={yp(44.6) + 16} t="simulation" size={22} mono c={MIST} o={fade(s, C.stay! - 0.2, C.stay! + 0.3)} />
+-      <Lab x={xp(2037.6)} y={yp(PEAKQ.g) - 72} t="rises, then levels off" size={30} center o={kPeak} />
++      {/* "rises, then levels off": cut (text audit: the dashed line shows the shape) */}
+       <Lab x={XR + 26} y={yp(SEND.e) - 46} t={FR.word} size={56} o={fade(s, C.tf! + 0.3, C.tf! + 0.8)} />
+       <Lab x={XR + 28} y={yp(SEND.e) + 22} t="of what we emit now" size={24} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
+-      <Lab x={XR + 28} y={yp(SEND.e) + 56} t="net · end of 2040" size={20} mono c={MIST} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
++      <Lab x={XR + 28} y={yp(SEND.e) + 56} t={`net · ${SEND.e.toFixed(0)} Gt in 2040`} size={20} mono c={MIST} o={fade(s, C.tf! + 0.4, C.tf! + 0.9)} />
+       <Lab x={XR + 26} y={yp(E25[1]) - 16} t={`today's 43, in ${FR.parts}`} size={18} mono c={MIST} o={kSix} />
+     </>}
+     {stage === 'removal' && <>
+       <Lab x={XR + 24} y={yp(SEND.r) - 46} t="nearly 7" size={56} o={fade(s, C.year! - 0.5, C.year!)} />
+       <Lab x={XR + 26} y={yp(SEND.r) + 18} t="removed a year" size={22} c={WHITE} o={fade(s, C.year! - 0.4, C.year! + 0.1)} />
+       <Lab x={XR + 26} y={yp(SEND.r) + 48} t="simulation, end 2040" size={18} mono c={MIST} o={fade(s, C.year! - 0.4, C.year! + 0.1)} />
+-      <Lab x={XR + 24} y={yp(SEND.g) - 40} t="emitted" size={22} mono c={MIST} o={simO} />
+-      <Lab x={xp(2033)} y={yp(4) - 2} t="removal" size={22} mono c={STEEL} o={fade(s, C.four! - 0.4, C.four!)} />
++      {/* review_dataviz #105: this line is gross emissions (the earlier chart ended on net): say so, and show the sum */}
++      <Lab x={XR + 24} y={yp(SEND.g) - 64} t={`emitted (gross) ${SEND.g.toFixed(1)}`} size={22} mono c={MIST} o={simO} />
++      <Lab x={XR + 24} y={yp(SEND.g) - 34} t={`net ${SEND.e.toFixed(0)} = ${SEND.g.toFixed(1)} − ${SEND.r.toFixed(1)}`} size={20} mono c={MIST} o={fade(s, C.year! - 0.2, C.year! + 0.3)} />
++      <Lab x={xp(2029)} y={yp(4) - 2} t={`removed · ${SEND.r.toFixed(1)}`} size={22} mono c={STEEL} o={fade(s, C.four! - 0.4, C.four!)} />
+     </>}
++    {stage !== 'history' && <SimTag at={(stage === 'sim' ? C.stay! : C.by!) - at} />}
+     <Caption t={stage === 'history'
+       ? 'Global Carbon Budget 2025 (Friedlingstein et al., ESSD), via Our World in Data · CO₂ from fossil fuels, industry and land-use change · linear axis'
+-      : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation (climate layer on the Pact run; not a forecast) · end of 2040: ${stage === 'removal' ? `emitted ${SEND.g.toFixed(1)} Gt, removed ${SEND.r.toFixed(1)} Gt` : `net ${SEND.e.toFixed(1)} Gt, peak ${PEAKQ.g.toFixed(1)} Gt in ${Math.floor(PEAKQ.x - 0.25)}`} · linear axis`} o={fade(s, at, at + 0.4)} />
++      : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation, typical run that goes well (not a forecast) · end of 2040: ${stage === 'removal' ? `emitted ${SEND.g.toFixed(1)} Gt, removed ${SEND.r.toFixed(1)} Gt` : `net ${SEND.e.toFixed(1)} Gt, peak ${PEAKQ.g.toFixed(1)} Gt in ${Math.floor(PEAKQ.x - 0.25)}`} · linear axis`} o={fade(s, at, at + 0.4)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -249,7 +277,7 @@ for (let x = XJ; x <= 2041.0001; x += 1 / 12) {
+ }
+ const PBAND = (climate.sim_band as number[][]).filter((r) => r[0] >= XJ - 0.3).map((r) => { const x = Math.max(r[0], XJ), u = Math.min(1, Math.max(0, (x - XJ) / (X_OFF0 - XJ))), off = OFF * (1 - u * u * (3 - 2 * u));
+   return [x, r[5] + off, r[6] + off] as [number, number, number]; });
+-const MLO_X0 = 1958, MLO_X1 = 2042, MLO_L = 120, MLO_R = 1790, HZ = 711, PPX = 4.6;  // 350 ppm on the sea horizon (row 711 of the frame)
++const MLO_X0 = 1958, MLO_X1 = 2042, MLO_L = 120, MLO_R = 1790, HZ = 711, PPX = 3.2;   // review_dataviz #106: 3.2 px/ppm so a true x axis at 310 ppm sits at y 839, above the subtitle band  // 350 ppm on the sea horizon (row 711 of the frame)
+ const mx = (x: number) => MLO_L + (x - MLO_X0) / (MLO_X1 - MLO_X0) * (MLO_R - MLO_L);
+ const my = (v: number) => HZ - (v - 350) * PPX;
+ const mpath = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${mx(x).toFixed(1)},${my(v).toFixed(1)}`).join('');
+@@ -283,8 +311,11 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
+       <defs><filter id="mloGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter></defs>
+       {/* the horizon = 350 ppm: a hairline at first, it brightens left to right on "three hundred and fifty" */}
+       <g opacity={fade(s, at + 0.2, at + 0.8)}>
++        {/* review #106: a true x axis at 310 ppm (no data below the axis any more); 350 stays the named horizon line */}
++        <line x1={MLO_L} x2={MLO_R} y1={my(310)} y2={my(310)} stroke={WHITE} strokeWidth={1.5} strokeOpacity={0.7} />
++        {lab(MLO_R + 30, my(310) + 7, '310', 1)}
+         <line x1={MLO_L} x2={MLO_R} y1={HZ} y2={HZ} stroke={WHITE} strokeWidth={1} strokeOpacity={0.35} />
+-        {[1960, 1980, 2000, 2020, 2040].map((x) => <g key={x}><line x1={mx(x)} x2={mx(x)} y1={HZ} y2={HZ + 10} stroke={WHITE} strokeOpacity={0.7} />{lab(mx(x), HZ + 36, String(x), 1, 'middle')}</g>)}
++        {[1960, 1980, 2000, 2020, 2040].map((x) => <g key={x}><line x1={mx(x)} x2={mx(x)} y1={my(310)} y2={my(310) + 10} stroke={WHITE} strokeOpacity={0.7} />{lab(mx(x), my(310) + 34, String(x), 1, 'middle')}</g>)}
+         {[400, 450].map((v) => <g key={v}><line x1={MLO_R + 6} x2={MLO_R + 22} y1={my(v)} y2={my(v)} stroke={WHITE} strokeOpacity={0.7} />{lab(MLO_R + 30, my(v) + 7, String(v), 1)}</g>)}
+         {lab(MLO_R + 30, HZ + 7, '350', 1)}
+       </g>
+@@ -313,8 +344,9 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
+     <Lab x={mx(PK.x) + 4} y={my(PK.p) - 92} t={String(Math.round(PK.p / 5) * 5)} size={60} right o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} shadow />
+     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 62} t={`peak ${Math.floor(PK.x + 1e-6)} · simulation`} size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
+     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 90} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />
+-    <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · late 1980s" size={34} right o={fade(s, C.late, C.eighties)} shadow />
+-    <Lab x={mx(xEnd) - 18} y={my(400) - 20} t="far harder" size={28} right o={fade(s, C.far, C.harder)} shadow />
+-    <Caption t={`CO2: NOAA GML monthly means Mar 1958-Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation (Pact, typical good run; not a forecast) joined to the measured trend, peak ${PK.p.toFixed(1)} ppm in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} w={1300} />
++    <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · 1988" size={34} right o={fade(s, C.late, C.eighties)} shadow />
++    {/* "far harder": cut (text audit: narration echo) */}
++    <SimTag at={C.sim - at} />
++    <Caption t={`CO₂: NOAA GML monthly means, Mar 1958 to Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation, typical run that goes well (not a forecast), joined to the measured trend; peak about ${Math.round(PK.p / 5) * 5} ppm (${PK.p.toFixed(1)}) in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} w={1300} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/Code.tsx b/motion/src/p6/Code.tsx
+index 39d1487..ae2dabf 100644
+--- a/motion/src/p6/Code.tsx
++++ b/motion/src/p6/Code.tsx
+@@ -7,6 +7,7 @@
+ import React, {useMemo} from 'react';
+ import {AbsoluteFill, Img, staticFile} from 'remotion';
+ import climate from './data/climate.json';
++import {SimTag} from '../lib/SimTag';
+ import {Caption, EMB, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+ 
+ const T: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'middle' | 'end'; o?: number}> = ({x, y, t, size = 20, c = MIST, anchor = 'start', o = 1}) =>
+@@ -58,7 +59,7 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
+   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
+   const pth = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
+   const LIMB = 662, PHOTO_LIMB = 680;                                               // the levelled aerosol layers (white band) on screen
+-  const EY0 = 770, EY1 = 850;                                                        // the emissions strip under the limb (0..50 Gt); G9 (QA 12 Dec): was 850-950, in the subtitle band
++  const EY0 = 730, EY1 = 810;                                                        // the emissions strip under the limb (0..50 Gt); G9 (QA 12 Dec): was 850-950; 14 Dec (#104): 40 px higher, its labels clear of the subtitle band
+   const IY = 466;                                                                    // G9 (QA 12 Dec): the step-down inset moved above the limb (was under it, LIMB + 20), clear of the lifted strip
+   const ey = (v: number) => EY1 - (v / 50) * (EY1 - EY0);
+   // heads: measured + the shared path to full scale, then the two paths part on "enough to stop the rise"
+@@ -120,21 +121,22 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
+           <path d={d} fill="none" stroke="#7FD3F0" strokeWidth={3.5} clipPath="url(#stairc)" />
+         </g>; })()}
+     </svg>
+-    <Head t="Holding the temperature while emissions fall" sub="global surface temperature, °C above 1850-1900 · this film's simulation" o={fade(s, at, at + 0.5)} />
++    <Head t="Holding the temperature while emissions fall" sub="global surface temperature, °C above 1850–1900 · axis from +1.1 °C · this film's simulation" o={fade(s, at, at + 0.5)} />
+     <Lab x={xp(2016.2)} y={yp(1.36) + 8} t="measured" size={20} mono c="#E6DDD0" o={fade(s, at + 0.8, at + 1.4)} shadow />
+     <Lab x={xp(2041) + 16} y={yp(tAt(SIM_S, 2041)) - 22} t="held" size={44} o={fade(s, C.stop, C.temp + 0.2)} shadow />
+-    <Lab x={xp(2041) + 18} y={yp(tAt(SIM_S, 2041)) + 34} t="heat stops getting worse" size={18} mono c="#E6DDD0" o={fade(s, C.with, C.worse)} shadow />
++    {/* "heat stops getting worse": cut (text audit: L129 echo) */}
+     <Lab x={xp(2041) + 18} y={yp(tAt(SIM_N, 2041)) - 30} t="without the releases" size={20} mono c="#E6DDD0" o={fade(s, C.temp - 0.2, C.temp + 0.4)} shadow />
+     <Lab x={xp(2036.4)} y={yp(1.84) - 14} t="the warming they hold back" size={22} c="#F5D3A0" right o={fade(s, C.temp, C.temp + 0.6)} shadow />
+     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="releases from 2035, full scale by 2038" size={20} mono c="#E6DDD0" right o={relO * (1 - fade(s, C.map - 0.3, C.map))} shadow />
+     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="side effects mapped: rainfall · ozone layer" size={20} mono c="#E6DDD0" right o={fade(s, C.map - 0.2, C.map + 0.3) * (1 - fade(s, C.every - 0.3, C.every))} shadow />
+-    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="every release monitored" size={22} c="#BFE6F2" right o={fade(s, C.every - 0.1, C.every + 0.3) * (1 - fade(s, C.part - 0.3, C.part))} shadow />
+-    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="the particles fall out within a year or two" size={20} mono c="#E6DDD0" right o={fade(s, C.part - 0.3, C.part + 0.2)} shadow />
++    {/* "every release monitored": cut (text audit: L129 echo) */}
++    {/* "the particles fall out within a year or two": cut (text audit: L129 echo) */}
+     <Lab x={1350} y={IY + 8} t="later: scaled down step by step as CO₂ falls" size={22} o={fade(s, C.scaled - 0.2, C.scaled + 0.3)} />
+     <Lab x={1350} y={IY + 102} t="release level · illustrative, after the peak" size={16} mono c="#E6DDD0" o={fade(s, C.scaled, C.scaled + 0.4)} />
+     <Lab x={xp(2038.2)} y={EY1 + 4} t="removals, growing" size={18} mono c={STEEL} right o={fade(s, C.rem - 0.2, C.grow)} shadow />
+     <Lab x={xp(2025.5) - 14} y={ey(43.3) - 14} t="net CO₂ emissions" size={20} mono c="#E6DDD0" right o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
+     <Lab x={xp(2041) + 14} y={ey(EMN[EMN.length - 1][1]) - 16} t="falling" size={24} o={fade(s, C.down - 0.3, C.down + 0.3)} shadow />
++    <SimTag at={1.2} />
+     <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast)" o={fade(s, at, at + 0.5)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/Footage.tsx b/motion/src/p6/Footage.tsx
+index 96b1a9b..9a053d4 100644
+--- a/motion/src/p6/Footage.tsx
++++ b/motion/src/p6/Footage.tsx
+@@ -52,7 +52,13 @@ export const City: React.FC<{at: number}> = ({at}) => {
+     <Lab x={110} y={64} t="heat at the scale of a neighbourhood" o={fade(s, C.nb - 0.3, C.nb + 0.3) * (1 - fade(s, C.farm, C.farm + 0.4))} size={36} shadow />
+     <Lab x={110} y={116} t="cooling centres · illustrative" o={fade(s, C.cool, C.cool + 0.5) * (1 - fade(s, C.farm, C.farm + 0.4))} size={26} shadow />
+     <Lab x={110} y={64} t="farmland: seasonal forecasts, months ahead" o={fade(s, C.months - 0.3, C.months + 0.3)} size={36} shadow />
+-    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15-35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
++    {/* review_dataviz #101: a °C scale for the thermal raster (approximating NASA's PIA24987 colour bar, 15–35 °C) */}
++    <div style={{position: 'absolute', left: 1430, top: 762, width: 380, padding: '10px 14px', background: 'rgba(0,0,0,0.62)', borderRadius: 6, opacity: fade(s, at + 0.2, at + 0.7)}}>
++      <div style={{fontFamily: F_MACHINE, fontSize: 20, color: WHITE}}>ground temperature at night</div>
++      <div style={{height: 14, marginTop: 8, background: 'linear-gradient(90deg, #2B3A8F 0%, #3A86C4 22%, #9FD3C7 42%, #F2E28B 60%, #F08A3C 80%, #C8202A 100%)'}} />
++      <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: F_MACHINE, fontSize: 20, color: WHITE, marginTop: 4}}><span>15 °C</span><span>25 °C</span><span>35 °C</span></div>
++    </div>
++    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15–35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p6/Weathering.tsx b/motion/src/p6/Weathering.tsx
+index 7fe61b3..82b1147 100644
+--- a/motion/src/p6/Weathering.tsx
++++ b/motion/src/p6/Weathering.tsx
+@@ -15,7 +15,7 @@ import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame
+ import {easeInOut} from '../lib/theme';
+ import {SimTag} from '../lib/SimTag';
+ import {Globe} from './Globe';
+-import {Caption, Clip, F_MACHINE, F_NARRATOR, FPS, H, HEAT, Lab, Label, MIST, STEEL, Shade, Still25, W, W6, WHITE, cue, fade, lerp, rng, smooth, snap, u01, useT} from './kit';
++import {Caption, Clip, Head, F_MACHINE, F_NARRATOR, FPS, H, HEAT, Lab, Label, MIST, STEEL, Shade, Still25, W, W6, WHITE, cue, fade, lerp, rng, smooth, snap, u01, useT} from './kit';
+ 
+ const CREST = HEAT.crest;
+ const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
+@@ -332,6 +332,9 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
+ // of 95.1 Gt) + coal ≈ 9 (IEA Coal 2025, 2024). Rock for the air: 1,200-1,600 Gt CO₂ at 0.2-0.3 t CO₂ per t rock = 4,000-8,000 Gt, over
+ // 250 -> 100 years = 16-80 Gt/yr (docs/field_brief_reality.md §3). Drawn as a range, never as one bar.
+ const MINE = [{k: 'sand, gravel, crushed rock, limestone, clay', v: 47, f: 'none'}, {k: 'metal ores', v: 10, f: 'sepia(0.8) saturate(1.6) hue-rotate(-12deg) brightness(0.9)'}, {k: 'coal', v: 9, f: 'grayscale(1) brightness(0.5) contrast(1.5)'}];
++// #108 contrast (Geoff 14 Dec): the scrim's feathered shape, the bars' lift and light edge, a lighter label tone (>= 4.5:1 on the scrim)
++const SCRIM = 'radial-gradient(ellipse 52% 46% at 50% 55%, #000 0%, #000 55%, rgba(0,0,0,0.6) 78%, rgba(0,0,0,0) 100%)';
++const LIFT = 'brightness(1.14) contrast(1.12)', EDGE = 'inset 0 0 0 1px rgba(245,236,220,0.34), inset 0 2px 0 rgba(245,236,220,0.7)', MIST_L = '#D2BB92';
+ export const MiningBars: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at);
+   const C = useMemo(() => ({ind: cue('L133', 'industry'), comp: cue('L133', 'comparable'), all: cue('L133', 'all'), min: cue('L133', 'mining'), today: cue('L133', 'today')}), []);
+@@ -344,14 +347,19 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
+   return <AbsoluteFill style={{background: '#000'}}>
+     <AbsoluteFill style={{opacity: 0.55}}><Still25 src="p6/bingham.jpg" push={0.06} drift={[0.01, 0.004]} /></AbsoluteFill>
+     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0.2) 100%)'}} />
++    {/* Geoff 14 Dec (#108): more contrast against the terrain, same style. A feathered scrim over the plot area only darkens and
++        desaturates the ground behind the bars, axis and labels (no box edge); bars get a light edge and a lift; axis and labels brighter. */}
++    <AbsoluteFill style={{backdropFilter: 'saturate(0.55) brightness(0.62)', WebkitBackdropFilter: 'saturate(0.55) brightness(0.62)',
++      WebkitMaskImage: SCRIM, maskImage: SCRIM, background: 'rgba(0,0,0,0.22)'}} />
+     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+-      {[0, 20, 40, 60, 80].map((v) => <g key={v}><line x1={360} x2={1500} y1={Y(v)} y2={Y(v)} stroke={WHITE} strokeOpacity={v === 0 ? 0.7 : 0.15} />
+-        <text x={340} y={Y(v) + 7} fill={MIST} fontSize={20} fontFamily={F_MACHINE} textAnchor="end">{v}</text></g>)}
+-      <text x={360} y={top - 40} fill={MIST} fontSize={20} fontFamily={F_MACHINE}>billion tonnes a year · linear</text>
++      {[0, 20, 40, 60, 80].map((v) => <g key={v}><line x1={360} x2={1500} y1={Y(v)} y2={Y(v)} stroke={WHITE} strokeOpacity={v === 0 ? 0.95 : 0.24} strokeWidth={v === 0 ? 1.5 : 1} />
++        {v === 0 && [360, 1500].map((x) => <line key={x} x1={x} x2={x} y1={base} y2={base + 8} stroke={WHITE} strokeOpacity={0.9} />)}
++        <text x={340} y={Y(v) + 7} fill={MIST_L} fontSize={20} fontFamily={F_MACHINE} textAnchor="end" style={{paintOrder: 'stroke'}} stroke="#000" strokeWidth={3} strokeOpacity={0.6}>{v}</text></g>)}
++      <text x={360} y={top - 40} fill={MIST_L} fontSize={20} fontFamily={F_MACHINE} style={{paintOrder: 'stroke'}} stroke="#000" strokeWidth={3} strokeOpacity={0.6}>billion tonnes a year · linear</text>
+     </svg>
+     {/* rock for the air: solid to 16 (250 years), a range up to 80 (100 years) that fades upward (v06, G1: no hatching, no dashed outline) */}
+-    <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 * rk), height: base - Y(16 * rk), ...stone('p6/stone_rock.jpg')}} />
+-    <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 + 64 * rr), height: Y(16) - Y(16 + 64 * rr), opacity: 0.55 * (rr > 0 ? 1 : 0), ...stone('p6/stone_rock.jpg', 'brightness(0.8)'),
++    <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 * rk), height: base - Y(16 * rk), ...stone('p6/stone_rock.jpg', LIFT), boxShadow: rk > 0.02 ? EDGE : undefined}} />
++    <div style={{position: 'absolute', left: xr, width: bw, top: Y(16 + 64 * rr), height: Y(16) - Y(16 + 64 * rr), opacity: 0.6 * (rr > 0 ? 1 : 0), ...stone('p6/stone_rock.jpg', 'brightness(0.9) contrast(1.12)'), borderTop: rr > 0.02 ? '1.5px solid rgba(245,236,220,0.6)' : undefined,
+       WebkitMaskImage: 'linear-gradient(0deg, #000 0%, rgba(0,0,0,0.25) 100%)', maskImage: 'linear-gradient(0deg, #000 0%, rgba(0,0,0,0.25) 100%)'}} />
+     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+       {[[16, '250 years: 16'], [80, '100 years: 80']].map(([v, t]) => <g key={v as number} opacity={v === 16 ? rk : rr}>
+@@ -360,13 +368,14 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
+     </svg>
+     {/* all mining today, stacked by kind */}
+     {MINE.map((b) => { const v0 = acc, v1 = acc + b.v; acc = v1; const y0 = Y(Math.min(v0, 66 * mk)), y1 = Y(Math.min(v1, 66 * mk));
+-      return <div key={b.k} style={{position: 'absolute', left: xm, width: bw, top: y1, height: Math.max(0, y0 - y1), borderTop: y0 - y1 > 1 ? '1px solid rgba(0,0,0,0.8)' : undefined, ...stone('p6/stone_mine.jpg', b.f)}} />; })}
+-    {(() => { let a = 0; return MINE.map((b, j) => { const mid = j === 0 ? 33 : a + b.v / 2; a += b.v;   /* QA 12 Dec: the first label sits high in its block, clear of the 20 tick */ return <Lab key={b.k} x={xm - 18} y={Y(mid) - 14} t={b.k === MINE[0].k ? 'sand, gravel, crushed rock, clay' : b.k} size={20} mono c={WHITE} right o={fade(s, C.min + 0.2, C.today)} />; }); })()}
++      return <div key={b.k} style={{position: 'absolute', left: xm, width: bw, top: y1, height: Math.max(0, y0 - y1), borderTop: y0 - y1 > 1 ? '1px solid rgba(0,0,0,0.8)' : undefined, ...stone('p6/stone_mine.jpg', `${b.f === 'none' ? '' : b.f + ' '}${b.k === 'coal' ? 'brightness(1.55) contrast(1.1)' : LIFT}`), boxShadow: y0 - y1 > 1 ? EDGE : undefined}} />; })}
++    {(() => { let a = 0; return MINE.map((b, j) => { const mid = j === 0 ? 33 : a + b.v / 2; a += b.v;   /* QA 12 Dec: the first label sits high in its block, clear of the 20 tick */ return <Lab key={b.k} x={xm - 18} y={Y(mid) - 14} t={b.k === MINE[0].k ? 'sand, gravel, crushed rock, clay' : b.k} size={20} mono c={WHITE} right shadow o={fade(s, C.min + 0.2, C.today)} />; }); })()}
+     <Lab x={xm} y={Y(66) - 92} t="all the mining humanity does today" size={28} o={fade(s, C.all, C.min + 0.2)} />
+-    <Lab x={xm} y={Y(66) - 52} t="≈ 66 billion t a year" size={22} mono c={MIST} o={fade(s, C.min, C.today)} />
++    <Lab x={xm} y={Y(66) - 52} t="about 66 billion t a year" size={22} mono c={MIST_L} shadow o={fade(s, C.min, C.today)} />
+     <Lab x={xr} y={Y(80) - 92} t="rock to bring CO₂ back to 350" size={28} o={fade(s, C.ind - 0.1, C.ind + 0.4)} />
+     <Lab x={xr} y={Y(80) - 52} t="16 to 80 billion t a year" size={22} mono c={CREST} o={fade(s, C.comp, C.comp + 0.5)} />
+-    <Caption t="Mining: UNEP IRP Global Resources Outlook 2024 (2020) + coal, IEA 2025 · rock: film estimate (1,200-1,600 Gt CO₂ at 0.2-0.3 t CO₂ per t rock, over 100-250 years)" />
++    <Caption t="Mining: UNEP IRP Global Resources Outlook 2024 (2020) + coal, IEA 2025 · rock: film estimate (1,200–1,600 Gt CO₂ at 0.2–0.3 t CO₂ per t rock, over 100–250 years)" />
++    <Head t="Rock to bring CO₂ back to 350" sub="against all mining today · billion tonnes a year · linear" o={fade(s, at, at + 0.4)} />{/* the planned one-line title ran off the frame: its second half moves to the subtitle */}
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p7/Act.tsx b/motion/src/p7/Act.tsx
+index 7182245..710bd84 100644
+--- a/motion/src/p7/Act.tsx
++++ b/motion/src/p7/Act.tsx
+@@ -64,7 +64,7 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
+       <div style={{position: 'absolute', left: 1440 + 8 * Math.sin(t * 5), top: 406 + 128 * cur, width: 0, height: 0,
+         borderLeft: '14px solid transparent', borderRight: '14px solid transparent', borderTop: `40px solid ${EMB.hot}`, transform: 'rotate(-35deg)', opacity: fade(t, at + 0.2, at + 0.5)}} />
+     </AbsoluteFill>
+-    <Lab x={110} y={80} t="where do your representatives stand?" size={38} o={fade(t, at, at + 0.4)} />
++    <Lab x={110} y={80} t="Your representative's record" size={38} o={fade(t, at, at + 0.4)} />
+     <Steps on="inform" o={fade(t, at + 0.1, at + 0.5)} />
+     <Caption t="Illustrative: a representative's public record (no real person)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
+   </AbsoluteFill>;
+@@ -92,7 +92,7 @@ export const Letter: React.FC<{at: number; end: number}> = ({at, end}) => {
+         <div style={{position: 'absolute', left: 70, bottom: 46, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '112%', fontSize: 30, color: '#5A4636', opacity: sign}}>Yours, a constituent</div>
+       </div>
+     </AbsoluteFill>
+-    <Lab x={110} y={80} t="one question, to whoever represents you" size={38} o={fade(t, at, at + 0.4)} />
++    {/* "one question, to whoever represents you": cut (text audit: the letter shows it) */}
+     <Steps on="write" o={fade(t, at + 0.1, at + 0.5)} />
+   </AbsoluteFill>;
+ };
+@@ -125,7 +125,7 @@ export const Ballot: React.FC<{at: number; end: number}> = ({at, end}) => {
+         </div>)}
+       </div>
+     </AbsoluteFill>
+-    <Lab x={110} y={80} t="vote for candidates who back the treaties and reforms" size={38} o={fade(t, at, at + 0.4)} />
++    {/* "vote for candidates who back the treaties and reforms": cut (text audit: L137 word for word; the ballot shows it) */}
+     <Steps on="vote" o={fade(t, at + 0.1, at + 0.5)} />
+     <Caption t="Illustrative ballot (no real candidates)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
+   </AbsoluteFill>;
+diff --git a/motion/src/p7/Card.tsx b/motion/src/p7/Card.tsx
+index 1ab3913..41f8bd1 100644
+--- a/motion/src/p7/Card.tsx
++++ b/motion/src/p7/Card.tsx
+@@ -9,6 +9,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+ import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
+ import {CardSub, PHYS_X} from '../type/HeatFrames';
+ import {ease, F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
++import {THINK_LABEL, THINK_X} from '../lib/series';
+ 
+ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+ const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], {...clamp, easing: ease});
+@@ -30,13 +31,13 @@ const Ruler: React.FC<{s: number; y: number}> = ({s, y}) => {
+       {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((yr) => (
+         <line key={yr} x1={x(yr)} x2={x(yr)} y1={y - (yr % 5 === 0 ? 14 : 7)} y2={y + (yr % 5 === 0 ? 14 : 7)} strokeOpacity={0.7} />
+       ))}
+-      <rect x={x(2028.8)} y={y - 3} width={(x(PHYS_X) - x(2028.8)) * fade(s, 0.8, 2.6)} height={6} fill={GAP} stroke="none" />
++      <rect x={x(THINK_X)} y={y - 3} width={(x(PHYS_X) - x(THINK_X)) * fade(s, 0.8, 2.6)} height={6} fill={GAP} stroke="none" />
+       {/* the cursor travels from today to the crossover and stops there */}
+       <line x1={cur} x2={cur} y1={y - 44} y2={y + 44} strokeWidth={2} />
+     </g>
+     <g opacity={o} style={{...mono, paintOrder: 'stroke'}} fill={INK} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">
+       {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={DIM}>{yr}</text>)}
+-      <text x={x(2028.8)} y={y - 54} textAnchor="middle">thinking · late 2028</text>
++      <text x={x(THINK_X)} y={y - 54} textAnchor="middle">{`thinking · ${THINK_LABEL}`}</text>
+       <text x={x(PHYS_X)} y={y - 54} textAnchor="end">physical · around 2040</text>
+     </g>
+   </svg>;
+diff --git a/motion/src/p7/Code.tsx b/motion/src/p7/Code.tsx
+index 9d3fc3a..98df8db 100644
+--- a/motion/src/p7/Code.tsx
++++ b/motion/src/p7/Code.tsx
+@@ -200,9 +200,12 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
+     <Head t="A few megacorporations" sub="illustrative · three owners divide the build-out" o={fade(t, at, at + 0.5)} />
+     {[0, 1, 2].map(lab)}
+     <Lab x={1700} y={540} t="the Moon" size={22} mono c={MIST} center o={fade(t, C.moon - 0.8, C.moon - 0.3)} />
++    {/* review #110: the two shares of the Moon carry their owners' letters (A: the lower-left half, C: the upper-right half, as split) */}
++    <Lab x={1677} y={428} t="A" size={30} mono c={WHITE} center o={fade(t, C.moon, C.moon + 0.5)} />
++    <Lab x={1723} y={338} t="C" size={30} mono c={WHITE} center o={fade(t, C.moon, C.moon + 0.5)} />
+     {/* G9: the key sits under the title, out of the subtitle band */}
+     <div style={{position: 'absolute', left: 110, top: 200, fontFamily: F_MACHINE, fontSize: 21, opacity: fade(t, C.zones - 0.3, C.zones + 0.3)}}>
+-      <span style={{color: WHITE}}>■ zones at deepwater ports{t > C.robot - 0.4 ? ' · ▪ robot fleets' : ''}</span><span style={{color: EMB.hot}}>   ■ people: the largest cities</span></div>
++      <span style={{color: WHITE}}>zones at deepwater ports{t > C.robot - 0.4 ? ' · robot fleets' : ''}</span><span style={{color: EMB.hot}}>   ·   the largest cities</span></div>{/* text audit: no glyph swatches; each word in its own colour */}
+     {PORTS.filter(([n]) => NAMED_PORTS.includes(n)).map(([n, la, lo], i) => { const p = proj([lo, la])!; return <div key={n} style={{position: 'absolute', left: p[0] + 16, top: p[1] + 12,
+       fontFamily: F_MACHINE, fontSize: 16, color: '#E8EEF2', background: 'rgba(10,18,28,0.8)', padding: '1px 6px', borderRadius: 4, opacity: fade(t, C.zones + 0.2 + i * 0.05, C.zones + 0.6 + i * 0.05)}}>{n}</div>; })}
+     <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners and borders invented" o={fade(t, at + 0.3, at + 0.8)} top={240} />
+@@ -244,8 +247,8 @@ export const Leverage: React.FC<{at: number}> = ({at}) => {
+     {[2026, 2030, 2035, 2040].map((y) => <Lab key={y} x={rx(y)} y={RY + 30} t={String(y)} size={20} mono c={MIST} center o={fade(t, at, at + 0.4)} />)}
+     <Lab x={rx(TODAY)} y={RY - 318} t="Dec 2026 · today" size={20} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
+     <Lab x={rx(2029) + 14} y={RY - 300} t="2029: shrinks every year after" size={22} mono c={WHITE} o={fade(t, C.after, C.nine + 0.2)} />
+-    <Lab x={rx(TODAY)} y={RY + 160} t="laws written before 2030" size={34} o={fade(t, C.laws - 0.1, C.written)} />
+-    <Caption t="Illustrative: leverage shrinks as machines pass people in thinking work (2029, simulation) and then physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} />
++    <Lab x={rx(TODAY)} y={RY + 160} t="laws written before 2030" size={34} o={Math.max(kb > 0 ? 0.85 * Math.min(1, kb * 3) : 0, fade(t, C.laws - 0.1, C.written))} />{/* review #111: the bracket is labelled on its entrance */}
++    <Caption t="Illustrative: leverage shrinks from 2029, as machines take over much of the office work, and again as they pass people in physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p7/Failures.tsx b/motion/src/p7/Failures.tsx
+index fabd344..f3d6044 100644
+--- a/motion/src/p7/Failures.tsx
++++ b/motion/src/p7/Failures.tsx
+@@ -15,6 +15,7 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
+ import {AbsoluteFill, useCurrentFrame} from 'remotion';
+ import {Caption, EMB, F_MACHINE, F_NARRATOR, FPS, H, MIST, STEEL, W, W7, WHITE, cue, fade, hash, smooth, u01} from './kit';
+ import D from './wg5_pact_bad.json';
++import {SimTag} from '../lib/SimTag';
+ import W7pts from '../../../vo/P7/warp.json';
+ import {makeWarp} from '../lib/warp';
+ 
+@@ -162,7 +163,7 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
+             <line x1={xp(y)} x2={xp(y)} y1={BASE} y2={BASE + 9} stroke={MIST} />
+             {[2027, 2030, 2035, 2040].includes(y) && mono(xp(y), BASE + 34, String(y), MIST, 1, 20, 'middle')}</g>)}
+           <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT - 50} y2={BASE + 9} stroke={WHITE} strokeDasharray="3 5" opacity={0.45} />
+-          {mono(xp(TODAY) - 4, PT - 60, 'today · Dec 2026', MIST, 1, 20)}
++          {mono(xp(TODAY) - 4, PT - 60, 'Dec 2026 · today', MIST, 1, 20)}
+           {mono(PR, PT - 60, 'simulated →', MIST, 0.8, 20, 'end')}
+         </g>
+         <text x={xp(2030.2)} y={PT - 16} fill={STEEL} fontFamily={F_NARRATOR} fontWeight={300} fontSize={40} style={{fontStretch: '125%'}} textAnchor="middle"
+@@ -183,6 +184,7 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 56, color: WHITE}}>The runs that went badly</div>
+       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{`${n(N)} of 10,000 simulated futures · each thread ends where that run first went badly`}</div>
+     </div>
+-    <Caption top={146} o={fade(t, at + 0.3, at + 1.0)} t={`Simulation (wargame v5), Pact arm, judged to 2040: the ${n(N)} runs that went badly, each to its first failure (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's own superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
++    <Caption top={146} o={fade(t, at + 0.3, at + 1.0)} t={`Simulation, the Pact's policies, judged to 2040: ${n(N)} runs went badly (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
++    <SimTag at={1.0} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p7/Languages.tsx b/motion/src/p7/Languages.tsx
+index cf59a01..6f497a1 100644
+--- a/motion/src/p7/Languages.tsx
++++ b/motion/src/p7/Languages.tsx
+@@ -155,9 +155,12 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
+       background: 'rgba(10,18,28,0.82)', padding: '2px 8px', borderRadius: 5}}>{L[i][2]}</div>; }) : null;
+   const o4 = fade(t, C.four, C.four + 0.4) * (1 - fade(t, C.tools - 0.2, C.tools + 0.3));
+   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
++    {/* Geoff 14 Dec (#112): the same map, slightly brighter: relief, sea, land and dots lifted together by 20% (hues and their relation kept) */}
++    <AbsoluteFill style={{filter: 'brightness(1.2)'}}>
+     {reliefO > 0.01 && <Img src={staticFile('p7/topo.jpg')} style={{position: 'absolute', left: rx, top: ry, width: 360 * cam.s, height: 133.03 * cam.s, opacity: reliefO * fade(t, at, at + 0.6),
+       filter: 'grayscale(0.85) sepia(0.35) brightness(0.30) contrast(1.25)'}} />}
+     {canvas}
++    </AbsoluteFill>
+     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.72) 0px, rgba(0,0,0,0.45) 170px, rgba(0,0,0,0) 260px)'}} />
+     {nameLabels}
+     <Head t="About 7,000 languages" sub="each dot one language, where it is spoken" o={fade(t, at, at + 0.5) * (1 - fade(t, z0 + 0.6, z0 + 1.2))} />
+diff --git a/motion/src/p7/Space.tsx b/motion/src/p7/Space.tsx
+index 5ac22a7..07a844a 100644
+--- a/motion/src/p7/Space.tsx
++++ b/motion/src/p7/Space.tsx
+@@ -6,6 +6,7 @@ import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
+ import {easeInOut} from '../lib/theme';
+ import climate from './data/climate.json';
+ import {SimTag} from '../lib/SimTag';
++import {THINK_LABEL, THINK_X as THINK_SHARED} from '../lib/series';
+ import labourData from '../data/labour.json';
+ import {Caption, EMB, F_MACHINE, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, cueAfter, cueAny, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
+ 
+@@ -228,7 +229,7 @@ const COOL_P = '#3FA7C9', COOL_HI_P = '#8FE3FF';
+ // crosses at 2039.8) and on "closes" the gap's band shuts along the ruler beneath (as P5's Gap Ruler) and turns to the dawn's gold.
+ // Palette (ember #E46C26, cool #3FA7C9 on black) validated with the dataviz validator: all checks pass; both lines labelled directly.
+ const LB = labourData as {year: number; human_physical_Thr: number; robot_physical_Thr: number}[];
+-const THINK_X = 2028.8, PHYS_X = (() => { for (let i = 1; i < LB.length; i++) { const a = LB[i - 1], b = LB[i]; const da = a.robot_physical_Thr - a.human_physical_Thr, db = b.robot_physical_Thr - b.human_physical_Thr;
++const THINK_X = THINK_SHARED, PHYS_X = (() => { for (let i = 1; i < LB.length; i++) { const a = LB[i - 1], b = LB[i]; const da = a.robot_physical_Thr - a.human_physical_Thr, db = b.robot_physical_Thr - b.human_physical_Thr;
+   if (da < 0 && db >= 0) return a.year + -da / (db - da); } return 2040; })();
+ const lerpY = (key: 'human_physical_Thr' | 'robot_physical_Thr', y: number) => { const i = Math.max(0, Math.min(LB.length - 2, Math.floor(y - LB[0].year))); const a = LB[i], b = LB[i + 1];
+   return lerp(a[key], b[key], (y - a.year) / (b.year - a.year)); };
+@@ -269,16 +270,16 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
+       <rect x={bandL} y={RY - 6} width={Math.max(0, xp(PHYS_X) - bandL)} height={12} fill="#D03A1F" opacity={fade(t, at + 0.3, at + 0.8) * (1 - gold * 0.9)} />
+       <circle cx={xp(PHYS_X)} cy={RY} r={8 + 10 * gold} fill="#E8A64A" opacity={gold} />
+     </svg>
+-    <Head t="Physical work, people and machines" sub="trillion hours a year · simulation, typical good run" o={fade(t, at, at + 0.5)} />
++    <Head t="Physical work, people and machines" sub="trillion hours a year · simulation, typical run that goes well" o={fade(t, at, at + 0.5)} />
+     <SimTag at={0.3} />
+     <Lab x={xp(2030.5)} y={yp(lerpY('human_physical_Thr', 2030.5)) - 48} t="people" size={26} mono c={EMB.hot} o={fade(t, at + 0.4, at + 0.9)} />
+     <Lab x={xp(Math.min(headX, 2041.6)) + 12} y={yp(lerpY('robot_physical_Thr', Math.min(headX, 2041.6))) - 12} t="machines" size={26} mono c="#3FA7C9" o={fade(t, at + 0.8, at + 1.3)} />
+     <Lab x={xp(2034)} y={yp(3.4)} t="the gap" size={30} c="#F08A6A" center o={fade(t, at + 1.0, at + 1.6) * (1 - close)} />
+-    <Lab x={xp(THINK_X)} y={RY + 22} t="thinking work passed · late 2028" size={20} mono c={MIST} center o={fade(t, at + 0.5, at + 1.0)} />
++    <Lab x={xp(THINK_X)} y={RY + 22} t={`thinking work passed · ${THINK_LABEL}`} size={20} mono c={MIST} center o={fade(t, at + 0.5, at + 1.0)} />
+     <Lab x={xp(PHYS_X) - 10} y={RY + 22} t="physical · around 2040" size={20} mono c={WHITE} right o={crossed} />
+     <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="machines pass people" size={32} right o={fade(t, C.pass, C.pass + 0.4) * (1 - fade(t, C.closes - 0.4, C.closes))} />
+-    <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="the gap closes" size={44} right o={fade(t, C.closes, C.closes + 0.5)} />
+-    <Caption t={`This film's simulation (v5, typical good run, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in late 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} />
++    {/* "the gap closes": cut (text audit: narration echo) */}
++    <Caption t={`This film's simulation (typical run that goes well, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -331,6 +332,8 @@ export const Co2: React.FC<{at: number}> = ({at}) => {
+     <Lab x={xp(2140) + 10} y={yp(420)} t="back to 350: 100 to 250 years" size={30} o={fade(t, C.brought, C.down)} />
+     <Lab x={xp(2140) + 10} y={yp(420) + 44} t="rock weathering at the scale of all mining today" size={20} mono c={MIST} o={fade(t, C.brought + 0.2, C.brought + 0.8)} />   {/* QA 12 Dec: was in only ~0.3 s before the cut */}
+     <Lab x={P.l + 14} y={yp(280) - 40} t="280 · pre-industrial" size={20} mono c={MIST} />
+-    <Caption t="NOAA GML Mauna Loa annual means, 1959-2025 · dashed: this film's simulation to the end of 2040 (typical good run, not a forecast) · beyond 2040: the range Part Six gives (100 to 250 years to 350 ppm), illustrative, not simulated" top={190} />
++    <Lab x={xp(SEND[0] + 22)} y={yp(down(175, SEND[0] + 45)) - 12} t="illustrative range" size={20} mono c={WHITE} o={fade(t, C.brought + 0.2, C.brought + 0.6)} />
++    <SimTag at={0.3} />
++    <Caption t="NOAA GML Mauna Loa annual means, 1959–2025 · dashed: this film's simulation to the end of 2040 (typical run that goes well, not a forecast) · beyond 2040: the range Part Six gives (100 to 250 years to 350 ppm), illustrative, not simulated" top={190} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/sectionA/Charts.tsx b/motion/src/sectionA/Charts.tsx
+index e6b3a52..da34ffe 100644
+--- a/motion/src/sectionA/Charts.tsx
++++ b/motion/src/sectionA/Charts.tsx
+@@ -150,7 +150,7 @@ const fmt = (m: number) => (m < 90 ? `${Math.round(m)} minutes` : `${Math.round(
+ // more 3.88 · two 4.28 · working 4.52 · days 5.12 · and 5.76 · curve 6.20 · it 6.76 · soon 7.04 · means 7.28 · weeks 7.48 (ends 8.28)
+ const A11_ARR = [0.20, 0.45, 0.70, 1.45, 1.65, 2.50, 2.65, 2.80, 2.95, 3.10, 3.40, 3.58, 3.76, 3.94, 4.12, 4.30, 4.48, 4.66];
+ const M_LAND = 5.12, T_LAST = 4.80, T_FIT = 5.70;                                        // readout lands on "days,"; last-measured label; trend draws
+-const MP = {l: 230, r: W - 170, t: 250, b: 880}, MH = MP.b - MP.t, TOPV = 1 + 24 / MH;     // plot box; data shows up to 24 px above P.t
++const MP = {l: 230, r: W - 170, t: 250, b: 830}, MH = MP.b - MP.t, TOPV = 1 + 24 / MH;     // plot box; data shows up to 24 px above P.t
+ const mxp = (x: number) => MP.l + ((x - X0) / (X1 - X0)) * (MP.r - MP.l), myr = (px: number) => X0 + ((px - MP.l) / (MP.r - MP.l)) * (X1 - X0);
+ const sstep = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+ const STEPS = (() => { let top = Math.log(45); return PTS.map((p, i) => { const L = Math.log(Math.max(45, p.v / 0.86)), d = Math.max(0, L - top); top = Math.max(top, L); return {t: A11_ARR[i], d}; }); })();
+@@ -268,6 +268,7 @@ export const ChartMetr: React.FC = () => {
+         {dashOn && <><path d={bandD(dashHead)} fill={INKS[1]} fillOpacity={0.18} stroke="none" />
+           <path d={path(LAST.x, dashHead, 80, ext)} fill="none" stroke="#000" strokeWidth={7} />
+           <path d={path(LAST.x, dashHead, 80, ext)} fill="none" stroke={INKS[1]} strokeWidth={3.5} strokeDasharray="14 9" />
++          <KTag x={xp(LAST.x) + 14} y={yp(LAST.v) + 34} t="trend from Apr 2026" size={22} c={INKS[1]} mono o={c01((s - D0) / 0.3)} />
+           {s < D1 && <rect x={xp(dashHead) - 6} y={yp(ext(dashHead)) - 6} width={12} height={12} fill={INKS[1]} stroke="#000" strokeWidth={2} />}</>}
+         {arrived.map(({p}) => { const i = PTS.indexOf(p), a = c01((s - A11_ARR[i]) / 0.12), y = yp(p.v) + (1 - snap(a)) * -30;
+           return <rect key={p.n} x={xp(p.x) - 5} y={y - 5} width={10} height={10} fill={K.white} stroke="#000" strokeWidth={2} opacity={a} />; })}
+@@ -276,7 +277,7 @@ export const ChartMetr: React.FC = () => {
+       {s > 2.32 && <g opacity={c01((s - 2.32) / 0.15) * (1 - c01((s - 3.4) / 0.3))}>
+         <line x1={xp(gpt4.x) - 8} y1={yp(gpt4.v) - 8} x2={xp(gpt4.x) - 30} y2={yp(gpt4.v) - 46} stroke={K.white} strokeOpacity={0.6} />
+         <KTag x={xp(gpt4.x) - 36} y={yp(gpt4.v) - 54} t="4 minutes · GPT-4, March 2023" size={28} anchor="end" /></g>}
+-      {s > T_LAST && <KTag x={xp(LAST.x) - 20} y={stage1 ? yp(LAST.v) + 9 : yp(LAST.v) - 16} t={`${fmt(LAST.v)} · April 2026, last measured`} size={stage1 ? 28 : 24}
++      {s > T_LAST && <KTag x={xp(LAST.x) - 20} y={stage1 ? yp(LAST.v) + 9 : yp(LAST.v) - 16} t={`${fmt(LAST.v)} · Apr 2026, last measured`} size={stage1 ? 28 : 24}
+         c={stage1 ? K.white : K.mist} anchor="end" o={stage1 ? c01((s - T_LAST) / 0.15) * (1 - c01((s - M_LAND) / 0.15)) : c01((s - D0) / 0.3)} />}
+       {rA > 0 && <g opacity={rA}>
+         <rect x={RB.x} y={RB.y} width={rW} height={RB.h} fill="#000" fillOpacity={0.9} stroke={landed ? K.white : K.line} strokeWidth={1.5} />
+@@ -290,8 +291,8 @@ export const ChartMetr: React.FC = () => {
+         {todayA >= 0.99 && <KTag x={xp(TODAY) - 10} y={P.t - 2} t="Dec 2026 · today" size={20} c={K.mist} mono anchor="end" />}</g>
+       {s > D1 && <><KTag x={xp(TODAY) - 22} y={yp(ext(X_END)) + 132} t={PAYOFF} size={30} anchor="end" o={c01((s - D1) / 0.12)} />
+         <KTag x={xp(TODAY) - 22} y={yp(ext(X_END)) + 162} t="if the trend holds" size={22} c={K.mist} anchor="end" o={c01((s - D1) / 0.12)} /></>}
+-      <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success, bars = 95% CI · linear axis · working day = 8 hours of a skilled person',
+-        `trend: METR's fit since 2023, doubling every ${Math.round(METR_DOUBLING_DAYS)} days (≈4 months) · dashed: from the last point · band: METR's 95% range, 104–158 days`]} />
++      <Caption lines={['METR Time Horizon 1.1 · frontier models, 50% task success · bars: 95% confidence interval · working day = 8 hours of a skilled person',
++        `trend: METR's fit since 2023, doubling every ${Math.round(METR_DOUBLING_DAYS)} days (about 4 months) · dashed from the last point · band: METR's 95% range, 104–158 days`]} />
+     </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
+ };
+ 
+@@ -308,7 +309,7 @@ export const ChartMetr: React.FC = () => {
+ // headcount readout (ember, human work) on "its research work" (3.55-4.4); "under 1%" on "almost none" (5.05); the Jan 2026
+ // tick lights on "start of 2026" (6.12).
+ const SHOW_CODE = true;
+-const PCT_PX = 5.6, BASE = 880, TOP = BASE - 100 * PCT_PX, PL = 250, PR = 1240, TX0 = 2025, TX1 = 2027;
++const PCT_PX = 5.6, BASE = 830, TOP = BASE - 100 * PCT_PX, PL = 250, PR = 1240, TX0 = 2025, TX1 = 2027;
+ const tx = (y: number) => PL + ((y - TX0) / (TX1 - TX0)) * (PR - PL), py = (v: number) => BASE - v * PCT_PX;
+ const mo = (y: number, m: number) => y + (m - 0.5) / 12;                               // mid-month
+ // read from Anthropic's chart (R&D Automation Index v2026.07, monthly, AL4 "AI leads"): Mar-Aug are its printed labels; lo/hi = its
+@@ -383,23 +384,22 @@ export const ChartShare: React.FC = () => {
+     {LEAD.map((p) => { const t0 = arrive(p.x), a = pop(t0); if (a <= 0) return null; const y = py(p.v) + (1 - snap(a)) * -18, big = p === A || p === F;
+       return <g key={p.x} opacity={a}>
+         {p.lo !== undefined && <line x1={tx(p.x)} x2={tx(p.x)} y1={py(p.lo)} y2={py(p.hi!)} stroke={K.white} strokeOpacity={0.35} strokeWidth={1.5} />}
+-        <rect x={tx(p.x) - (big ? 6 : 4.5)} y={y - (big ? 6 : 4.5)} width={big ? 12 : 9} height={big ? 12 : 9} fill={K.white} />
+-        {p.lab && <Tag x={tx(p.x)} y={py(p.hi!) - 10} t={p.lab} size={18} c={K.white} mono anchor="middle" />}</g>; })}
++        <rect x={tx(p.x) - (big ? 6 : 4.5)} y={y - (big ? 6 : 4.5)} width={big ? 12 : 9} height={big ? 12 : 9} fill={K.white} /></g>; })}{/* review #5: per-point labels cut; only 'under 1% · Feb 2026' and '26% · Aug 2026' are labelled */}
+     <g opacity={lab(2.95)}>
+-      <Tag x={tx(A.x)} y={py(A.hi!) - 46} t="26%: Claude leads" size={30} anchor="middle" />
+-      <Tag x={tx(A.x)} y={py(A.hi!) - 16} t="R&D staff time · Aug 2026" size={20} c={K.mist} mono anchor="middle" /></g>
++      <Tag x={tx(A.x)} y={py(A.hi!) - 46} t="26% · Aug 2026" size={30} anchor="middle" />
++      <Tag x={tx(A.x)} y={py(A.hi!) - 16} t="of R&D staff time, Claude leads" size={20} c={K.mist} mono anchor="middle" /></g>
+     <g opacity={lab(5.05)}><polyline points={`${tx(F.x) - 8},${py(F.v) - 10} ${tx(F.x) - 40},${py(F.v) - 62}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
+       <Tag x={tx(F.x) - 46} y={py(F.v) - 68} t="under 1% · Feb 2026" size={26} anchor="end" /></g>
+     <g opacity={lab(HC_T[0])}><Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 92} t="the team also grew" size={28} />
+       <Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 64} t="Anthropic staff, company-wide" size={20} c={K.mist} mono />
+       <line x1={HC_X[0] - 20} x2={HC_X[1] + HC_BW + 20} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} /></g>
+     {hc.map((h, i) => <g key={h.date} opacity={lab(HC_T[0] + i * 0.35 + 0.3)}>
+-      <Tag x={h.x + HC_BW / 2} y={BASE - h.n * HC_PX - 14} t={`≈${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
++      <Tag x={h.x + HC_BW / 2} y={BASE - h.n * HC_PX - 14} t={`about ${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
+       <Tag x={h.x + HC_BW / 2} y={BASE + 42} t={h.date} size={20} c={K.mist} mono anchor="middle" /></g>)}
+     <Caption lines={['white: Anthropic R&D Automation Index v2026.07 (17 Sep 2026), monthly share of R&D staff time on tasks Claude leads, people supervising · bars: 90% intervals',
+       SHOW_CODE ? 'grey: share of merged code written by Claude (Anthropic, 4 Jun 2026; Nov 2026: changes to the core codebase, 9 Nov 2026) · not joined to the white line' : '',
+-      'staff: ≈3,800 early 2026 (Revelio Labs estimate), ≈5,300 Sep 2026 (S-1) · shares are estimates of time, not research output'].filter(Boolean)} />
+-  </Svg><Title t="Claude's share of the work inside Anthropic" sub="machine work in ink, human work in ember · linear time axis" /></AbsoluteFill>;
++      'staff: about 3,800 early 2026 (Revelio Labs estimate), about 5,300 Sep 2026 (S-1) · shares are estimates of time, not of research output'].filter(Boolean)} />
++  </Svg><Title t="Claude's share of the work inside Anthropic" sub="share of R&D staff time on tasks Claude leads, Jan 2025 to Dec 2026" /></AbsoluteFill>;
+ };
+ 
+ // ---- A15 v04 (docs/design_week.md): two pace dials, a person (ember) and an AI researcher (ink), on one shared calendar that
+@@ -428,9 +428,9 @@ const WK = (() => {
+ const wkAt = (arr: Float64Array, t: number) => { const x = Math.max(0, Math.min(arr.length - 1.001, t / WK_DT)), i = Math.floor(x); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
+ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+ const clockTxt = (c: number) => { const d = Math.floor(c / 24), h = c - d * 24, hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return `${DAYS[d % 7]} ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; };
+-const WFLOOR = 880, WTOP = 300, WH = WFLOOR - WTOP, DP = {x: 400, y: 520}, DA = {x: 1160, y: 520}, DR = 170, COLP = 660, COLA = 1420, COLW = 80;
++const WFLOOR = 800, WTOP = 300, WH = WFLOOR - WTOP, DP = {x: 400, y: 490}, DA = {x: 1160, y: 490}, DR = 170, COLP = 660, COLA = 1420, COLW = 80;
+ const zWk = (t: number) => 4 * Math.pow(10, snap((t - 5.0) / 0.25) + snap((t - 6.34) / 0.25)) * Math.pow(4.5, snap((t - 7.74) / 0.25));
+-const WLADDER = [1, 2, 4, 10, 20, 40, 100, 200, 400, 1000, 1500];
++const WLADDER = [1, 2, 4, 10, 20, 40, 100, 200, 500, 1000, 1500];   // review #6: lands on 0 / 500 / 1,000 / 1,500 h
+ const hrs = (v: number) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + ' h';
+ const ringAng = (c: number) => -Math.PI / 2 + (2 * Math.PI * (c - 9)) / 168;
+ const T_LAND = 8.46, T_REL = 8.94, T_REL1 = 10.22;
+@@ -502,6 +502,7 @@ export const ChartWeeks: React.FC = () => {
+       <line x1={COLA - 10} x2={COLA + COLW + 10} y1={yv(v)} y2={yv(v)} stroke={K.line} strokeOpacity={0.5} strokeDasharray="2 6" />
+       <Tag x={COLP + COLW + 22} y={yv(v) + 7} t={v.toLocaleString('en-US') + ' h'} size={20} c={K.mist} mono /></g>; })}
+     <Tag x={COLP + COLW + 22} y={WTOP - 22} t="output · hours of work" size={20} c={K.mist} mono />
++    <Tag x={COLP + COLW + 22} y={WFLOOR + 7} t="0 h" size={20} c={K.mist} mono />
+     {hiA && <g><path d={`M${COLA + 28},${WTOP - 6} L${COLA + 40},${WTOP - 18} L${COLA + 52},${WTOP - 6}`} fill="none" stroke={K.white} strokeWidth={2} />
+       <KTag x={COLA + COLW / 2} y={WTOP - 30} t={`↑ ${hrs(wA)}`} size={24} anchor="middle" mono /></g>}
+     {/* the shared clock */}
+@@ -511,32 +512,32 @@ export const ChartWeeks: React.FC = () => {
+       return <Tag key={p.x + d} x={p.x + Math.cos(a) * (DR + 62)} y={p.y + Math.sin(a) * (DR + 62) + 7} t={d[0]} size={20} c={K.mist} mono anchor="middle" />; }))}
+     {/* who is who */}
+     <g opacity={lab(1.84)}>
+-      <KTag x={DP.x} y={DP.y + DR + 104} t="one of the best researchers · ×1" size={24} anchor="middle" mono />
+-      <KTag x={DA.x} y={DA.y + DR + 104} t={`AI researcher · ×${Math.round(pA)}`} size={24} anchor="middle" mono c={pA > 1.05 ? INKS[1] : K.white} /></g>
+-    <g opacity={lab(6.34)}><KTag x={DP.x} y={DP.y + DR + 136} t="9 to 5, Mon–Fri" size={24} anchor="middle" mono c={K.mist} /></g>
+-    <g opacity={lab(6.66)}><KTag x={DA.x} y={DA.y + DR + 136} t="24/7" size={24} anchor="middle" mono c={K.mist} /></g>
++      <KTag x={DP.x} y={DP.y + DR + 96} t="one of the best researchers · ×1" size={24} anchor="middle" mono />
++      <KTag x={DA.x} y={DA.y + DR + 96} t={`AI researcher · ×${Math.round(pA)}`} size={24} anchor="middle" mono c={pA > 1.05 ? INKS[1] : K.white} /></g>
++    <g opacity={lab(6.34)}><KTag x={DP.x} y={DP.y + DR + 122} t="9 to 5, Mon–Fri" size={24} anchor="middle" mono c={K.mist} /></g>
++    <g opacity={lab(6.66)}><KTag x={DA.x} y={DA.y + DR + 122} t="24/7" size={24} anchor="middle" mono c={K.mist} /></g>
+     {/* running totals under the columns */}
+-    <KTag x={COLP + COLW / 2} y={WFLOOR + 42} t={hrs(wP)} size={30} anchor="middle" mono />
++    <KTag x={COLP + COLW / 2} y={WFLOOR + 42} t={hrs(Math.min(wP, 40))} size={30} anchor="middle" mono />
+     <KTag x={COLA + COLW / 2} y={WFLOOR + 42} t={hrs(wA)} size={30} anchor="middle" mono c={INKS[1]} />
+     <g opacity={lab(T_LAND)}>
+       <KTag x={COLP + COLW / 2} y={WFLOOR + 74} t="one working week" size={24} anchor="middle" />
+-      <KTag x={COLA + COLW / 2} y={WFLOOR + 74} t="≈42 working weeks" size={24} anchor="middle" /></g>
++      <KTag x={COLA + COLW / 2} y={WFLOOR + 74} t="42 working weeks" size={24} anchor="middle" /></g>
+     {/* the bracket: the person's week = the AI's bottom 40 h block */}
+     {s > T_REL - 0.2 && <g opacity={lab(T_REL - 0.2)}>
+       <line x1={COLP + COLW} x2={COLA} y1={WFLOOR - step40} y2={WFLOOR - step40} stroke={EMBER[4]} strokeWidth={2} strokeDasharray="6 6" />
+       <rect x={COLA - 2} y={WFLOOR - step40} width={COLW + 4} height={step40} fill="none" stroke={EMBER[4]} strokeWidth={2} />
+-      <KTag x={(COLP + COLW + COLA) / 2 - 150} y={WFLOOR - step40 - 14} t="40 h = one working week" size={22} anchor="middle" mono c={EMBER[4]} /></g>}
+-    {nBlk > 0 && s < T_REL1 + 0.1 && <KTag x={COLA + COLW + 16} y={WFLOOR - (nBlk - 0.5) * step40 + 9} t={String(nBlk)} size={26} mono c={INKS[6]} />}
++      <KTag x={(COLP + COLW + COLA) / 2 - 90} y={WFLOOR - step40 + 28} t="40 h = one working week" size={22} anchor="middle" mono c={EMBER[4]} /></g>}
++    {nBlk > 0 && s < T_REL1 && <KTag x={COLA + COLW + 16} y={WFLOOR - (nBlk - 0.5) * step40 + 9} t={String(nBlk)} size={26} mono c={INKS[6]} />}
+     <g opacity={lab(T_REL1)}>
+-      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 6} t="≈42" size={44} c={INKS[6]} />
++      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 6} t="42" size={44} c={INKS[6]} />
+       <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 40} t="working weeks" size={24} />
+-      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 72} t="10 × 168 h ÷ 40 h ≈ 42" size={22} mono c={K.mist} /></g>
++      <KTag x={COLA + COLW + 18} y={WFLOOR - 42 * step40 + 72} t="10 × 168 h ÷ 40 h = 42" size={22} mono c={K.mist} /></g>
+     {/* QA 12 Dec: four shorter lines (were two long ones) so the shared clock (x 852-1068, y 192-228) never sits on them */}
+-    <Caption lines={['assumptions from the script: 10× the best people\'s speed, 24/7',
++    <Caption lines={['assumed: 10× the speed of the best researchers, working 24/7',
+       '(168 h a week) · 40 h = a standard working week',
+       'output in hours of a top researcher\'s work · first half-hour at ×1',
+       'clock times illustrative · linear axis']} />
+-  </Svg><Title t="One AI researcher, one week" sub="a person in ember, the AI in ink · hand = working pace, ring = the week" /></AbsoluteFill>;
++  </Svg><Title t="One AI researcher, one week" sub="a person and an AI researcher, on the same clock" /></AbsoluteFill>;
+ };
+ 
+ // ---- A12b (Review 5 N1, 11 Dec): the measurement behind "about twice as fast", redrawn from the public per-model scores.
+@@ -559,7 +560,7 @@ const AE_LEVEL = (() => { const F = AECI.filter((p) => p[3] === 'f');     // the
+ const aeTrend = (x: number) => AE_LEVEL + (x < AE_BREAK ? AE_S0 : AE_S1) * (x - AE_BREAK);
+ // QA 12 Dec: the plot starts at y 290 (was 250) so its 'AECI points' and today labels clear the three source lines (y 194-238), and
+ // ends at 850 (was 860) so the 'Oct 2025' break label sits above the subtitle band
+-const AP = {l: 230, r: 1560, t: 290, b: 850}, AX0 = 2024, AX1 = 2027, AY0 = 110, AY1 = 200;
++const AP = {l: 230, r: 1560, t: 290, b: 790}, AX0 = 2024, AX1 = 2027, AY0 = 110, AY1 = 200;
+ const axp = (x: number) => AP.l + ((x - AX0) / (AX1 - AX0)) * (AP.r - AP.l), ayp = (v: number) => AP.b - ((v - AY0) / (AY1 - AY0)) * (AP.b - AP.t);
+ const AE_PRE = AECI.filter((p) => p[0] < AE_BREAK), AE_POST = AECI.filter((p) => p[0] >= AE_BREAK);
+ const aeArrive = (i: number) => { const p = AECI[i]; if (p[0] < AE_BREAK) { const j = AE_PRE.indexOf(p); return 0.10 + (1.05 * j) / (AE_PRE.length - 1); }
+@@ -608,5 +609,5 @@ export const ChartAeci: React.FC = () => {
+     <Caption lines={["AECI = Anthropic's version of the Epoch Capabilities Index · scores: Kaplan, Anthropic, 4 Dec 2026 · models dated at internal release",
+       'hollow = below the frontier, not in the trend · trend slopes and break (3 Oct 2025): Jones et al., Anthropic Institute WP 2026-04',
+       "METR's estimate: report of 5 Nov 2026 (assessment Aug–Oct 2026) · Anthropic's: AI R&D Risk Update, 10 Dec 2026, p. 8 · linear axes"]} />
+-  </Svg><Title t="Anthropic capability index" sub="data to 4 Dec 2026 · Anthropic's best model at each date" /></AbsoluteFill>;
++  </Svg><Title t="Anthropic capability index" sub="data to 4 Dec 2026 · Anthropic's best model at each date · index points (not from zero)" /></AbsoluteFill>;
+ };
+diff --git a/motion/src/sectionA/CubeZone.tsx b/motion/src/sectionA/CubeZone.tsx
+index 3e9a171..0fa1cb1 100644
+--- a/motion/src/sectionA/CubeZone.tsx
++++ b/motion/src/sectionA/CubeZone.tsx
+@@ -92,7 +92,7 @@ export const CubeZone: React.FC = () => {
+   const openOp = 1 - lin(T, K.rough - 0.3, K.rough + 0.2);
+   const dateOp = lin(T, K.rough - 0.1, K.rough + 0.4);
+   const vcount = Math.min(1000, nv);
+-  const unitTxt = T < T_OPEN1 ? (vcount < 1.5 ? 'billion hours · 1 voxel' : 'billion hours') : '= 1 trillion hours';
++  const unitTxt = T < T_OPEN1 ? (vcount < 1.5 ? 'billion hours · 1 block' : 'billion hours') : '= 1 trillion hours';
+   const sub = T < K.nineteen + 0.4 ? (T > K.cube2 ? `${CN.y1800.say} trillion hours of work a year *` : '') : T < K.today ? (T > K.two ? `${CN.y1900.say} trillion hours of work a year *` : '')
+     : 'today';
+   const subOp = T < K.today ? fade(T, T < K.nineteen + 0.4 ? K.cube2 : K.two, T < K.nineteen + 0.4 ? K.nineteen + 0.1 : K.today - 0.2, 0.3) : fade(T, K.today, 99, 0.3);
+@@ -123,7 +123,7 @@ export const CubeZone: React.FC = () => {
+     <Key op={lin(T, K.cube + 0.6, K.cube + 1.2)} />
+     {/* today's sum */}
+     <Txt x={74} y={350} s={34} op={fade(T, K.billion, K.thinking)} p={wipe(T, K.billion)}>3.6 billion people at work</Txt>
+-    <Txt x={74} y={392} s={34} op={fade(T, K.forty, K.thinking)} p={wipe(T, K.forty)}>{'× a little over 40 hours a week  × 52 weeks'}</Txt>
++    <Txt x={74} y={392} s={34} op={fade(T, K.forty, K.thinking)} p={wipe(T, K.forty)}>{'× a little over 40 hours a week × 52 weeks'}</Txt>
+     <Txt x={74} y={450} s={44} c={VC.paper} op={fade(T, K.eight - 0.1)} p={wipe(T, K.eight, 0.5)}>{CN.today.say} trillion hours of work a year</Txt>
+     <Txt x={74} y={498} s={36} op={fade(T, K.thinking)} p={wipe(T, K.thinking, 0.6)}>
+       {'= '}<span style={{color: VC.gold}}>{CN.today.thinkSay} thinking</span>{' + '}<span style={{color: VC.ember}}>{CN.today.physSay} physical</span>
+@@ -135,7 +135,7 @@ export const CubeZone: React.FC = () => {
+     <Leader from={[physTop[0], physTop[1] - 10]} to={[physTop[0], physTop[1] - 40]} c={VC.ember} op={labP} />
+     <Txt x={physTop[0]} y={physTop[1] - 54} s={30} c={VC.ember} a="center" op={labP}>physical or in person</Txt>
+     <ScaleBar cam={cam} op={lin(T, 0.3, 0.9)} />
+-    <Timeline win={[1790, 2050]} year={Math.max(1800, year)} events={events} op={lin(T, K.rough - 0.2, K.rough + 0.6)} />
++    <Timeline y={796} win={[1790, 2050]} year={Math.max(1800, year)} events={events} op={lin(T, K.rough - 0.2, K.rough + 0.6)} />
+     {sources.map(([a, b, s], i) => <Source key={i} text={s} op={fade(T, a, b)} />)}
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/sectionA/voxelKit.tsx b/motion/src/sectionA/voxelKit.tsx
+index 4253e18..b9a219f 100644
+--- a/motion/src/sectionA/voxelKit.tsx
++++ b/motion/src/sectionA/voxelKit.tsx
+@@ -30,8 +30,9 @@ export const BigDate: React.FC<{year: number; op: number; sub?: string; subC?: s
+ 
+ // the timeline: linear, a window [y0, y1] that can zoom; history solid, simulation dashed ink from the "today" mark
+ export type TLEvent = {y: number; top?: string; bottom?: string; c: string; op: number};
+-const AX = {x0: 120, x1: 1800, y: 872};                 // G9 (Review 6): the rule and all its labels sit above the subtitle band (y < 920)
+-export const Timeline: React.FC<{win: [number, number]; year: number; events: TLEvent[]; op?: number}> = ({win, year, events, op = 1}) => {
++const AX0 = {x0: 120, x1: 1800, y: 872};                 // G9 (Review 6): the rule and all its labels sit above the subtitle band (y < 920)
++export const Timeline: React.FC<{win: [number, number]; year: number; events: TLEvent[]; op?: number; y?: number}> = ({win, year, events, op = 1, y: axY}) => {
++  const AX = {...AX0, y: axY ?? AX0.y};   // review_dataviz #2: CubeZone lifts its rule out of the subtitle band
+   const X = (y: number) => AX.x0 + (AX.x1 - AX.x0) * (y - win[0]) / (win[1] - win[0]);
+   const inWin = (y: number) => X(y) >= AX.x0 - 1 && X(y) <= AX.x1 + 1;
+   const clampX = (y: number) => Math.max(AX.x0, Math.min(AX.x1, X(y)));
+diff --git a/motion/src/sectionB/Hall.tsx b/motion/src/sectionB/Hall.tsx
+index b7e983e..89208b0 100644
+--- a/motion/src/sectionB/Hall.tsx
++++ b/motion/src/sectionB/Hall.tsx
+@@ -153,8 +153,8 @@ const itemT = (k: number) => U.country + (3 / FPS) * (k < 10 ? k : 10 + Math.flo
+ // 1 mark = 25,000 engineer-equivalents. Rolls quarter by quarter during "For the first year or two".
+ const PER = 25000;
+ const STEPS: [number, number, string, string][] = [            // [time, millions, readout, date]
+-  [0, 322, '≈ 320 million', 'end of March 2027'], [U.first + 0.2, 495, '≈ 500 million', 'end of June 2027'],
+-  [U.first + 0.85, 762, '≈ 760 million', 'end of September 2027'], [U.first + 1.5, 1161, '≈ 1.2 billion', 'end of 2027']];
++  [0, 322, 'about 320 million', 'end of March 2027'], [U.first + 0.2, 495, 'about 500 million', 'end of June 2027'],
++  [U.first + 0.85, 762, 'about 760 million', 'end of September 2027'], [U.first + 1.5, 1161, 'about 1.2 billion', 'end of 2027']];
+ const MK = STEPS.map((s) => Math.round((s[1] * 1e6) / PER));   // 12,880 ... 46,440 marks
+ 
+ // ---- the minds: a jittered 6 x 6 x 2 lattice inside every pod; each pod fills evenly as the count grows ----
+diff --git a/motion/src/sectionB/HallV3.tsx b/motion/src/sectionB/HallV3.tsx
+index aff6bb5..4fdb3cc 100644
+--- a/motion/src/sectionB/HallV3.tsx
++++ b/motion/src/sectionB/HallV3.tsx
+@@ -122,8 +122,8 @@ const camAt = (u: number): Cam => {
+ 
+ // ---- the count (simulation v5, Pact typical good run 4316, `eng`, end of quarter) and the model generations ----
+ const GEN = [U.works + 0.1, U.works + 0.9, U.building + 0.45, U.building + 1.25];       // illustrative; steps land with the count
+-const STEPS: [number, number, string, string][] = [[0, 322, '≈ 320 million', 'end of March 2027'], [GEN[1], 495, '≈ 500 million', 'end of June 2027'],
+-  [GEN[2], 762, '≈ 760 million', 'end of September 2027'], [GEN[3], 1161, '≈ 1.2 billion', 'end of 2027']];
++const STEPS: [number, number, string, string][] = [[0, 322, 'about 320 million', 'end of March 2027'], [GEN[1], 495, 'about 500 million', 'end of June 2027'],
++  [GEN[2], 762, 'about 760 million', 'end of September 2027'], [GEN[3], 1161, 'about 1.2 billion', 'end of 2027']];
+ const GR = [8, 14, 24, 40];                               // radius (m) of generation g: ~x1.7 a step
+ 
+ // ---- the minds: a jittered lattice in every pod (hall 0: 6 x 6 x 2; the field: 3 x 3), filled in rank order as the count grows ----
+@@ -601,9 +601,9 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
+       {tagQW > 0 && <><KT x={tagAt[0]} y={tagAt[1] - 26} t="queries in" size={24} c={GOLD} mono anchor="middle" o={tagQW} /><KT x={tagAt[0]} y={tagAt[1] + 44} t="work out" size={24} c={GLASS} mono anchor="middle" o={tagQW} /></>}
+     </Svg>
+     {/* G9/G10 (Review 6): captions top-right under the SIMULATION tag, which holds while the simulated count is on screen */}
+-    <Caption under t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} />
+-    <Caption under t="simulation (v5), typical run that goes well · halls and model generations illustrative" o={capB} />
+-    <Caption under t="illustrative · the internet, simplified" o={capC} />
++    <Caption under t="Dario Amodei, “Machines of Loving Grace”, Oct 2024" o={capA} />
++    <Caption under t="simulation, typical run that goes well · halls and model generations illustrative" o={capB} />
++    {/* "illustrative · the internet, simplified": cut (text audit) */}
+     {rd > 0 && <div style={{opacity: rd}}><SimTag at={0} /></div>}
+     {/* L23 r7 take: "Many people call that point AGI, artificial general intelligence." The ladder's AGI definition (Premise.tsx DEFS)
+         lands on "AGI", top-left where the count stood (it left on "That changes"), on a soft black field */}
+diff --git a/motion/src/sectionB/Premise.tsx b/motion/src/sectionB/Premise.tsx
+index af8d77e..e65748e 100644
+--- a/motion/src/sectionB/Premise.tsx
++++ b/motion/src/sectionB/Premise.tsx
+@@ -331,7 +331,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
+       <AbsoluteFill>{canvas}</AbsoluteFill>
+       <Svg>
+         {tipA > 0.01 && <g opacity={tipA * (1 - 0.35 * fanA)}>
+-          <KT x={tipX - 18} y={tipY + 40} t={`2040 · ${fmt(val(2040))}`} size={26} mono anchor="end" />
++          <KT x={tipX - 18} y={tipY + 40} t={`start of 2040 · ${fmt(val(2040))}`} size={26} mono anchor="end" />
+           <KT x={tipX - 18} y={tipY + 70} t="a typical run that goes well" size={22} anchor="end" />
+         </g>}
+         {fanA > 0.01 && <g opacity={fanA}>
+diff --git a/motion/src/sectionC/ArmLine.tsx b/motion/src/sectionC/ArmLine.tsx
+index bb16d02..48baee1 100644
+--- a/motion/src/sectionC/ArmLine.tsx
++++ b/motion/src/sectionC/ArmLine.tsx
+@@ -209,16 +209,17 @@ export const HumanoidsH2: React.FC<{t0: number}> = ({t0}) => {
+   const rise = snap((T - cHum) / (cNew - cHum)), cBuilt = cShipE + 0.5;
+   return <AbsoluteFill style={{background: '#000'}}>
+     <Canvas draw={draw} deps={[T]} />
+-    <TitleA t="Humanoids shipped in 2026" sub="1 mint voxel = 1 humanoid" a={fadeIn(T, cHum - 0.2, 0.5)} />
++    <TitleA t="Humanoids shipped in 2026" sub="1 green block = 1 humanoid" a={fadeIn(T, cHum - 0.2, 0.5)} />
+     <Turntable x={200} y={640 + 0.25 * 150 * (1 - rise)} pxm={150} f={(T - cHum) * FPS + 24} a={fadeIn(T, cHum, 0.4)} />
+     <L x={200} y={660} t="one humanoid · 1.73 m" a={rise} size={20} mono anchor="c" />
+     <Lead pts={[[1416, 250], [1330, 250], [1215, 440]]} a={fadeIn(T, c60)} dot={MINT} />
+     <L x={1430} y={230} t="about 60,000 humanoids" a={fadeIn(T, c60)} size={32} c={MINT} />
+-    <L x={1430} y={272} t="shipped in 2026 · a year's shipments" a={fadeIn(T, cShip)} size={22} mono c={WHITE} />
++    <L x={1430} y={272} t="shipped in 2026 (full-year forecast)" a={fadeIn(T, cShip)} size={22} mono c={WHITE} />
+     <L x={1430} y={330} t="Chinese companies: over 97%" a={fadeIn(T, cCh)} size={26} />
+     <L x={1430} y={366} t="of shipments, first half of 2026" a={fadeIn(T, cCh)} size={20} mono c={STEEL_L} />
+-    <Lead pts={[[1346, 900], [1300, 900], [1240, 770]]} a={fadeIn(T, cBuilt)} dot={EMBER} />
+-    <L x={1360} y={880} t="a stadium built for 60,000 people" a={fadeIn(T, cBuilt)} size={28} c={EMBER} />
++    {/* review_dataviz #14: out of the subtitle band, above the stadium */}
++    <Lead pts={[[940, 304], [940, 340]]} a={fadeIn(T, cBuilt)} dot={EMBER} />
++    <L x={940} y={280} t="a stadium built for 60,000 people" a={fadeIn(T, cBuilt)} size={28} c={EMBER} anchor="c" />
+     <Cap t={'humanoids: Smart Analytics Global, Aug 2026 (H1 2026 shipments ≈19,100, >97% by Chinese makers; full-year 2026 forecast ≈60,000) · model of a generic 60,000-seat stadium, every seat drawn · Apptronik Apollo'} a={fadeIn(T, cHum, 0.5)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/sectionC/Fleet.tsx b/motion/src/sectionC/Fleet.tsx
+index 709c3fa..099ee0a 100644
+--- a/motion/src/sectionC/Fleet.tsx
++++ b/motion/src/sectionC/Fleet.tsx
+@@ -75,7 +75,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
+   const X0 = 2024.4, X1c = 2040.6;
+   const X1 = X1c;                                                   // v5: the physical crossover (2039.8) is inside the horizon
+   const xp = (x: number) => PL + ((x - X0) / (X1 - X0)) * (PR - PL);
+-  const PB = 880, PT = 250;
++  const PB = 840, PT = 250;   // review #16: x labels out of the subtitle band
+   // 2036-2040 grow one after another from "2035" to "one and a half billion"; the axis zooms out with the tallest bar, so no bar ever leaves
+   // the frame (v07, N8: no arrow hats). The ruler re-labels as it goes and the previous view (0-40 million) shrinks to a box.
+   const zA = c2035 + 0.15, zDt = (c750 + 0.3 - zA) / 5, zEnd = zA + 5 * zDt;   // 2040 lands on "one and a half"
+@@ -98,15 +98,15 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
+   // "crossovers" and draws its lines on the same years.
+   const rise = smooth(lin(T, cCross - 0.2, cCross + 0.25));
+   const headT = interpolate(T, [cCross, cAbout + 0.3], [2027, 2040], clamp);
+-  const phys = {t: 640, b: 930}, YP = 10;
++  const phys = {t: 580, b: 840}, YP = 10;   // review #17: both panels moved up, lower axis labels at y 876
+   const ypP = (v: number) => phys.b - (v / YP) * (phys.b - phys.t);
+-  const thk = {t: 210, b: 520}, ypT = (v: number) => thk.b - (Math.min(v, 10.6) / 10) * (thk.b - thk.t);
++  const thk = {t: 200, b: 460}, ypT = (v: number) => thk.b - (Math.min(v, 10.6) / 10) * (thk.b - thk.t);
+   const brk = smooth(lin(T, cAbout, cApart));
+   const pulse = (t: number) => { const d = T - t; return d < 0 ? 0 : d < 0.25 ? d / 0.25 : Math.max(0, 1 - (d - 0.25) / 0.9); };
+   // ---------- (f) the gap: one year ----------
+   const fA = smooth(lin(T, cThis, cThis + 0.6)), panelsA = 1 - fA;          // the crossover panels give way fully (no ghost text behind the gap)
+   const grow = smooth(lin(T, cThis + 0.3, cThis + 1.6));
+-  const GB = {x: 640, w: 240, b: 900, top: 250}, GS = {x: 1080, w: 240};
++  const GB = {x: 640, w: 240, b: 800, top: 290}, GS = {x: 1080, w: 240};   // review #18: baseline out of the band
+   const y35T = R(2035).machine_thinking_Thr, y35P = R(2035).robot_physical_Thr;
+   const webBar = useMemo(() => makeLive([{x: GB.x, y: GB.top, w: GB.w, h: GB.b - GB.top}], 3, 61), []); // eslint-disable-line
+   const years = [2025, ...Array.from({length: 14}, (_, i) => 2027 + i)];
+@@ -179,14 +179,14 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
+   const mExit = (() => { for (let x = 2027; x < 2031; x += 0.002) if (machT(x) >= 10.6) return x; return 2029; })();   // leaves the 0-10 axis
+   const titles: Record<string, [string, string]> = {
+     b: ['Robots building robots', 'the fleet grows with itself · illustrative'],
+-    c: ['Robots at work', 'millions · linear axis · simulation from today'], e: rise > 0.5 ? ['Two crossovers', 'trillion hours of work a year · simulation'] : ['Physical work', 'trillion hours a year · simulation'],
+-    f: ['In the gap: one year, 2035', 'trillion hours a year · one linear axis · simulation'],
++    c: ['The robot fleet', 'millions of robots · simulation from today'], e: rise > 0.5 ? ['Two crossovers', 'trillion hours of work a year · simulation'] : ['Physical work', 'trillion hours a year · simulation'],
++    f: ['2035, a year in the gap', 'trillion hours a year · one linear axis · simulation'],
+   };
+   const caps: Record<string, string> = {
+     b: 'illustrative',
+-    c: 'solid: IFR World Robotics 2026, industrial robots in operation, end 2025 · dashed: simulation (v5, typical good run), all robots, 1 Jan: 28.6 million in 2035, 1,482 million in 2040 · counted differently',
+-    e: 'simulation (v5), typical good run · both lines simulated (dashed) · crossings: thinking work 2028.2, physical work 2039.8 (11.6 years apart)',
+-    f: 'simulation, typical good run · 2035 · both bars on the same linear axis',
++    c: 'solid: IFR, World Robotics 2026, industrial robots in operation, end 2025 · dashed: simulation, typical run that goes well, all robot types, 1 Jan: 28.6 million in 2035, 1,482 million in 2040 · IFR counts industrial robots only',
++    e: 'simulation, typical run that goes well · both lines simulated (dashed) · crossings: thinking work 2028.2, physical work 2039.8 (11.6 years apart)',
++    f: 'simulation, typical run that goes well · 2035 · both bars on the same linear axis',
+   };
+   const [ti, sub] = titles[ph];
+   return <AbsoluteFill style={{background: '#000'}}>
+@@ -195,14 +195,14 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
+       {/* (c) bars: axis, ticks, labels */}
+       {ph === 'c' || (ph === 'e' && barsA > 0) ? <g opacity={barsA}>
+         <line x1={PL} x2={PR} y1={PB} y2={PB} stroke={K.line} strokeWidth={1.5} />
+-        {ticks.map(([v, a]) => <g key={v} opacity={a}><line x1={PL - 10} x2={PL} y1={ypF(v)} y2={ypF(v)} stroke={K.mist} /><Tag x={PL - 16} y={ypF(v) + 7} t={`${v.toLocaleString('en-US')} m`} size={20} c={K.mist} mono anchor="end" /></g>)}
++        {ticks.map(([v, a]) => <g key={v} opacity={a}><line x1={PL - 10} x2={PL} y1={ypF(v)} y2={ypF(v)} stroke={K.mist} /><Tag x={PL - 16} y={ypF(v) + 7} t={`${v.toLocaleString('en-US')} M`} size={20} c={K.mist} mono anchor="end" /></g>)}
+         {prevA > 0 && <g opacity={prevA}>
+           <rect x={PL} y={ypF(40)} width={PR - PL} height={PB - ypF(40)} fill="none" stroke={K.white} strokeWidth={1.2} strokeDasharray="2 4" />
+-          <Tag x={PL + 12} y={ypF(40) - 10} t="0–40 million: the view a moment ago" size={20} c={K.white} mono />
++          <Tag x={PL + 12} y={ypF(40) - 10} t="previous scale: 0–40 million" size={20} c={K.white} mono />
+         </g>}
+         {[2025, 2027, 2030, 2035, 2040].map((y) => <Tag key={y} x={xp(y)} y={PB + 38} t={String(y)} size={20} c={K.mist} mono anchor="middle" />)}
+         <line x1={xp(TODAY)} x2={xp(TODAY)} y1={PT + 120} y2={PB} stroke={K.white} strokeWidth={1} opacity={0.5} /><Tag x={xp(TODAY) + 6} y={PT + 140} t="today" size={20} c={K.mist} mono />
+-        {barGrow(2025) > 0.9 && early > 0 && <g opacity={early}><Tag x={xp(2025)} y={ypF(IFR2025) - 14} t="IFR · 5.1" size={20} anchor="middle" mono /></g>}
++        {barGrow(2025) > 0.9 && early > 0 && <g opacity={early}><Tag x={xp(2025) - 20} y={ypF(IFR2025) - 14} t="5.1 million · end 2025 (IFR)" size={20} anchor="start" mono /></g>}
+         {T > c18 && early > 0 && <g opacity={snap((T - c18) / 0.3) * early}><Tag x={xp(2035)} y={ypF(R(2035).robot_fleet_millions) - 16} t="about 30 million · 2035" size={26} anchor="middle" /></g>}
+         {T > zEnd - 0.05 && <g opacity={snap((T - zEnd + 0.05) / 0.3)}><Tag x={xp(2040) - 50} y={ypF(R(2040).robot_fleet_millions) + 8} t="nearly 1.5 billion · 2040" size={28} anchor="end" /></g>}
+       </g> : null}
+@@ -212,7 +212,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
+         {[0, 5, 10].map((v) => <g key={v}><line x1={PL - 10} x2={PL} y1={ypP(v)} y2={ypP(v)} stroke={K.mist} /><Tag x={PL - 16} y={ypP(v) + 7} t={String(v)} size={20} c={K.mist} mono anchor="end" /></g>)}
+         {[2027, 2030, 2035, 2040, 2042].filter((y) => y <= X1).map((y) => <Tag key={y} x={xp(y)} y={phys.b + 36} t={String(y)} size={20} c={K.mist} mono anchor="middle" />)}
+         {X1 > 2040.7 && <rect x={xp(2040.5)} y={Math.min(thk.t, phys.t) * rise + phys.t * (1 - rise)} width={xp(X1) - xp(2040.5)} height={phys.b - (Math.min(thk.t, phys.t) * rise + phys.t * (1 - rise))} fill="#F5E6DE" opacity={0.06} />}
+-        {X1 > 2041.5 && <Tag x={xp(2041.4)} y={phys.b - 14} t="extended past 2040" size={16} c={K.mist} mono anchor="middle" />}
++        {X1 > 2041.5 && <Tag x={xp(2041.4)} y={phys.b - 14} t="extended past 2040" size={20} c={K.mist} mono anchor="middle" />}
+         <path d={path(peopleP, 2027, Math.max(2027.01, hEnd), ypP)} fill="none" stroke={PEOPLE} strokeWidth={5} strokeDasharray="18 8" />
+         <path d={path(robotP, 2027, Math.max(2027.01, hEnd), ypP)} fill="none" stroke={ROBOT} strokeWidth={5} strokeDasharray="18 8" />
+         {head > 2039.9 && <><Tag x={xp(hEnd) + 12} y={ypP(peopleP(hEnd)) + 26} t="people" size={24} /><Tag x={xp(hEnd) + 12} y={ypP(robotP(hEnd)) - 12} t="robots" size={24} /></>}
+@@ -223,7 +223,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
+           {[0, 5, 10].map((v) => <Tag key={v} x={PL - 16} y={ypT(v) + 7} t={String(v)} size={20} c={K.mist} mono anchor="end" />)}
+           <path d={path(humT, 2027, Math.max(2027.01, headT), ypT)} fill="none" stroke={IVORY} strokeWidth={5} strokeDasharray="18 8" />
+           <path d={path(machT, 2027, Math.max(2027.01, Math.min(mExit, headT)), ypT, 200)} fill="none" stroke={MACHINE} strokeWidth={5} strokeDasharray="18 8" />
+-          {headT > mExit && <g opacity={snap((headT - mExit) / 1.5)}><Tag x={xp(mExit) + 14} y={thk.t + 22} t="machines: about 200 by 2030, nearly 190,000 by 2040 (off this axis)" size={20} c={MACHINE} mono /></g>}
++          {headT > mExit && <g opacity={snap((headT - mExit) / 1.5)}><Tag x={xp(mExit) + 14} y={thk.t + 22} t="machines: about 200 by 2030, nearly 190,000 by 2040 (off this axis)" size={26} c={MACHINE} mono /></g>}
+           {headT > 2039.9 && <Tag x={xp(2040) + 12} y={ypT(humT(2040)) + 8} t="people" size={24} />}
+           {headT > crossT && <g opacity={snap((headT - crossT) / 0.8)}><Cross x={xp(crossT)} y={ypT(humT(crossT))} top={thk.t} bot={thk.b} p={pulse(cThink)} />
+           <Tag x={xp(crossT) - 22} y={ypT(humT(crossT)) - 24} t="thinking work · 2028" size={24} anchor="end" /></g>}
+@@ -240,11 +240,14 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
+         <rect x={GB.x} y={GB.b - (GB.b - GB.top) * grow} width={GB.w} height={(GB.b - GB.top) * grow} fill="none" stroke={MACHINE} strokeWidth={1.5} strokeDasharray="8 6" />
+         <line x1={GS.x} x2={GS.x + GS.w} y1={GB.b - 1.5} y2={GB.b - 1.5} stroke={ROBOT} strokeWidth={3} />
+         <Tag x={GB.x + GB.w / 2} y={GB.b + 40} t="thinking work by machines" size={24} anchor="middle" />
+-        <Tag x={GB.x + GB.w / 2} y={GB.b + 70} t={`${y35T.toLocaleString('en-US')} trillion hours`} size={20} c={K.mist} mono anchor="middle" />
+         <Tag x={GS.x + GS.w / 2} y={GB.b + 40} t="physical work by robots" size={24} anchor="middle" />
+-        <Tag x={GS.x + GS.w / 2} y={GB.b + 70} t={`${y35P.toFixed(2)} trillion hours`} size={20} c={K.mist} mono anchor="middle" />
+-        {T > cDesign && <g opacity={snap((T - cDesign) / 0.3)}><Tag x={GB.x + GB.w / 2} y={GB.top - 20} t="design" size={34} anchor="middle" /></g>}
+-        {T > cBuild && <g opacity={snap((T - cBuild) / 0.3)}><Tag x={GS.x + GS.w / 2} y={GB.b - 22} t="build" size={34} anchor="middle" /></g>}
++        <g opacity={snap((grow - 0.9) / 0.1)}><Tag x={GB.x + GB.w / 2} y={GB.top - 16} t={`${y35T.toLocaleString('en-US')} trillion hours`} size={30} anchor="middle" /></g>
++        <g opacity={snap((grow - 0.9) / 0.1)}>{/* the robot bar is the point: a callout, because it is too small to see */}
++          <line x1={GS.x + GS.w / 2} x2={GS.x + GS.w / 2} y1={GB.b - 96} y2={GB.b - 10} stroke={K.white} strokeWidth={2} />
++          <path d={`M${GS.x + GS.w / 2 - 8},${GB.b - 22} L${GS.x + GS.w / 2},${GB.b - 8} L${GS.x + GS.w / 2 + 8},${GB.b - 22}`} fill="none" stroke={K.white} strokeWidth={2} />
++          <Tag x={GS.x + GS.w / 2} y={GB.b - 108} t={`${y35P.toFixed(2)} trillion hours, too small to see`} size={30} anchor="middle" /></g>
++        {T > cDesign && <g opacity={snap((T - cDesign) / 0.3)}><Tag x={GB.x + GB.w / 2} y={GB.top - 60} t="design" size={34} anchor="middle" /></g>}
++        {T > cBuild && <g opacity={snap((T - cBuild) / 0.3)}><Tag x={GS.x + GS.w / 2} y={GB.b - 160} t="build" size={34} anchor="middle" /></g>}
+       </g>}
+       {/* (b) label */}
+       {ph === 'b' && <g opacity={snap((T - cOnce - 0.6) / 0.4) * (1 - fall)}><Tag x={PL} y={PT - 30} t="each square: robots that build more robots" size={24} c={K.mist} mono /></g>}
+diff --git a/motion/src/type/HeatFrames.tsx b/motion/src/type/HeatFrames.tsx
+index eb1ba8b..100f094 100644
+--- a/motion/src/type/HeatFrames.tsx
++++ b/motion/src/type/HeatFrames.tsx
+@@ -6,6 +6,7 @@ import React, {useLayoutEffect, useRef} from 'react';
+ import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+ import {F_ARCHIVE, F_MACHINE, F_NARRATOR, FPS, H, W, ease} from '../lib/theme';
+ import {SPACE, SPECTRAL, THERMAL, Stop, blotch, grain, groundV, lut, paintField, rim, vnoise} from '../lib/thermal';
++import {THINK_LABEL, THINK_X} from '../lib/series';
+ 
+ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+ const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], {...clamp, easing: ease});
+@@ -68,13 +69,13 @@ const Ruler: React.FC<{s: number; part: number; y: number; ink: string; dim: str
+           <line key={yr} x1={x(yr)} x2={x(yr)} y1={y - (yr % 5 === 0 ? 14 : 7)} y2={y + (yr % 5 === 0 ? 14 : 7)} strokeOpacity={0.7} />
+         ))}
+         {/* the gap between the crossovers: a flat bar in DOG11 red, no halo */}
+-        <rect x={x(2028.8)} y={y - 3} width={(x(PHYS_X) - x(2028.8)) * fade(s, 0.8, 2.6)} height={6} fill={gap} stroke="none" />
++        <rect x={x(THINK_X)} y={y - 3} width={(x(PHYS_X) - x(THINK_X)) * fade(s, 0.8, 2.6)} height={6} fill={gap} stroke="none" />
+         {/* this Part's span: two thin brackets */}
+         {[a, b].map((v, i) => <path key={i} d={`M${x(v) + (i ? -10 : 10)},${y - 44} H${x(v)} V${y + 44} H${x(v) + (i ? -10 : 10)}`} fill="none" />)}
+       </g>
+       <g opacity={o} style={{...mono, paintOrder: 'stroke'}} fill={ink} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">   {/* keyline: legible where the lifted ruler crosses the heat limb */}
+         {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={dim}>{yr}</text>)}
+-        <text x={x(2028.8)} y={y - 54} textAnchor="middle">thinking · late 2028</text>
++        <text x={x(THINK_X)} y={y - 54} textAnchor="middle">{`thinking · ${THINK_LABEL}`}</text>
+         <text x={x(PHYS_X)} y={y - 54} textAnchor="end">physical · around 2040</text>
+       </g>
+     </svg>
+@@ -101,7 +102,7 @@ export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: '
+         let v = 0.02 + 0.05 * (y / H) + 0.02 * vnoise(x / 300, y / 220, s * 0.4);
+         const d = Math.hypot(x - cx, y - cy) - R * 0.35;
+         v = Math.max(v, 0.86 * Math.exp(-Math.max(0, d) / (R * 0.55)));
+-        const c1 = xr(2028.8), c2 = c1 + (xr(PHYS_X) - c1) * capGrow;
++        const c1 = xr(THINK_X), c2 = c1 + (xr(PHYS_X) - c1) * capGrow;
+         if (capGrow > 0) v = Math.max(v, 0.9 * Math.exp(-Math.max(0, capsule(x, y, c1, c2, ry, 9)) / 4));
+         return v;
+       }
