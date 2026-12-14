@@ -7,4 +7,4 @@ cd /home/user/Dawn
 for f in renders/P1/OPENING_v16_score.mp4 renders/P1/SECTION-A_v16.mp4 renders/P1/SECTION-B_v17.mp4 renders/P1/SECTION-C_v11.mp4 \
   renders/P2/P2A_v12.mp4 renders/P2/P2B_v11.mp4 renders/P3/P3A_v13.mp4 renders/P3/P3B_v10.mp4 renders/P4/P4_v14.mp4 renders/P5/P5_v13.mp4 \
   renders/P6/P6_v11.mp4 renders/P7/P7_v12.mp4 renders/P7/COIN-END_v02.mp4; do [ -s "$f" ] || { echo "MISSING $f"; exit 1; }; done
-bash tools/edit/assemble_film_v3.sh
+FILM_GRAIN=0 bash tools/edit/assemble_film_v3.sh   # Geoff 14 Dec: skip the film grain pass this time
