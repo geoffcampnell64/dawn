@@ -1,0 +1,792 @@
+[
+ {
+  "n": 1,
+  "chart": "Part cards' gap ruler",
+  "section": "P2A",
+  "component": "HeatFrames",
+  "still": "fixed/001_P2A_HeatFrames.jpg",
+  "applied": [
+   "gap ruler reads the shared THINK_X = 2028.2 and 'thinking · 2028' (was 'late 2028' at 2028.8), all Part cards (type/HeatFrames, p7/Card)"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 2,
+  "chart": "CubeZone 1800→2026",
+  "section": "P1A",
+  "component": "CubeZone",
+  "still": "fixed/002_P1A_CubeZone.jpg",
+  "applied": [
+   "timeline lifted to y 796, out of the subtitle band (voxelKit Timeline gets a y prop)",
+   "'1 voxel' -> '1 block'",
+   "double space removed in the '× 52 weeks' sum"
+  ],
+  "left_out": [
+   "'physical or in person' label in white with an ember swatch (instead of ember text)"
+  ]
+ },
+ {
+  "n": 3,
+  "chart": "How long a task AI can finish",
+  "section": "P1A",
+  "component": "ChartMetr",
+  "still": "fixed/003_P1A_ChartMetr.jpg",
+  "applied": [
+   "plot bottom 880 -> 830 (labels out of the band)",
+   "'trend from Apr 2026 · if it holds' label at the dash start (old ink colour)",
+   "'April' -> 'Apr' in the last-measured label",
+   "source lines reworded (95% confidence interval; 'about 4 months')"
+  ],
+  "left_out": [
+   "lime ink -> machine cyan for the trend line, band and labels",
+   "speckle right of the last point cut from 35% to 12% opacity"
+  ]
+ },
+ {
+  "n": 4,
+  "chart": "Anthropic capability index",
+  "section": "P1A",
+  "component": "Charts",
+  "still": "fixed/004_P1A_Charts.jpg",
+  "applied": [
+   "plot bottom 850 -> 790 (labels out of the band)",
+   "subtitle adds 'index points (not from zero)'"
+  ],
+  "left_out": [
+   "lime ink -> machine cyan for both trend segments and slope labels"
+  ]
+ },
+ {
+  "n": 5,
+  "chart": "Claude's share of the work",
+  "section": "P1A",
+  "component": "ChartShare",
+  "still": "fixed/005_P1A_ChartShare.jpg",
+  "applied": [
+   "base 880 -> 830 (out of the band)",
+   "per-point labels cut; only 'under 1% · Feb 2026' and '26% · Aug 2026' labelled",
+   "'26%: Claude leads' -> '26% · Aug 2026' / 'of R&D staff time, Claude leads'",
+   "'≈' -> 'about' on headcounts and source",
+   "subtitle rewritten (text audit): 'share of R&D staff time on tasks Claude leads, Jan 2025 to Dec 2026'"
+  ],
+  "left_out": [
+   "seven-ink minds tiles under the Claude curve -> one flat 10% cyan wash",
+   "code series: the line joining its two points removed (two unjoined points)",
+   "a vertical rule setting the headcount panel apart"
+  ]
+ },
+ {
+  "n": 6,
+  "chart": "One AI researcher, one week",
+  "section": "P1A",
+  "component": "ChartWeeks",
+  "still": "fixed/006_P1A_ChartWeeks.jpg",
+  "applied": [
+   "floor 880 -> 800 and dials up 30 px (out of the band)",
+   "tick ladder lands on 0 / 500 / 1,000 / 1,500 h, '0 h' tick added",
+   "person's total clamped to 40 h",
+   "single '42' (the counter no longer ghosts under it); '≈42' -> '42', '≈ 42' -> '= 42'",
+   "labels under the dials re-spaced",
+   "caption and subtitle rewritten (text audit)"
+  ],
+  "left_out": [
+   "the AI column's ink stack -> one flat cyan fill",
+   "lime -> cyan on the AI labels and running total"
+  ]
+ },
+ {
+  "n": 9,
+  "chart": "AI computing power, 10,000 runs fan",
+  "section": "P1B",
+  "component": "Premise",
+  "still": "fixed/009_P1B_Premise.jpg",
+  "applied": [
+   "fan tip reads 'start of 2040 · ×3,020' (was '2040')"
+  ],
+  "left_out": [
+   "legend replaced by end labels on each colour group at the fan's right edge"
+  ]
+ },
+ {
+  "n": 14,
+  "chart": "Humanoids shipped in 2026",
+  "section": "P1C",
+  "component": "ArmLine",
+  "still": "fixed/014_P1C_ArmLine.jpg",
+  "applied": [
+   "'a stadium built for 60,000 people' moved above the stadium, out of the subtitle band, with a short leader",
+   "'1 mint voxel' -> '1 green block'",
+   "'a year's shipments' -> '(full-year forecast)'"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 16,
+  "chart": "Robots at work (bars)",
+  "section": "P1C",
+  "component": "Fleet",
+  "still": "fixed/016_P1C_Fleet.jpg",
+  "applied": [
+   "base 880 -> 840 (x labels out of the band)",
+   "tick unit 'm' -> 'M'",
+   "previous-scale box label 'previous scale: 0–40 million'",
+   "IFR bar label '5.1 million · end 2025 (IFR)'",
+   "title 'The robot fleet', subtitle and source reworded"
+  ],
+  "left_out": [
+   "heat-ramp glowing bars (haze, shimmer, crest) -> flat 55% mint bars",
+   "simulated bars' edge 1.5 px ice dash -> 2 px mint dash 6/5",
+   "previous-scale box: dotted outline -> solid 50% line"
+  ]
+ },
+ {
+  "n": 17,
+  "chart": "Physical work / Two crossovers",
+  "section": "P1C",
+  "component": "Fleet",
+  "still": "fixed/017_P1C_Fleet.jpg",
+  "applied": [
+   "both panels moved up (thinking 200-460, physical 580-840), lower axis labels out of the band",
+   "'extended past 2040' 16 -> 20 px",
+   "off-axis machine label 20 -> 26 px",
+   "source reworded"
+  ],
+  "left_out": [
+   "one colour per entity across panels (people ember in both, machine thinking cyan, robots mint)",
+   "machine fill under the thinking line 20% -> 8%",
+   "an arrowhead where the machine line leaves the axis"
+  ]
+ },
+ {
+  "n": 18,
+  "chart": "In the gap: one year, 2035",
+  "section": "P1C",
+  "component": "Fleet",
+  "still": "fixed/018_P1C_Fleet.jpg",
+  "applied": [
+   "baseline 900 -> 800 and top 250 -> 290 (out of the band)",
+   "values at the bar tops: '… trillion hours' above the machine bar",
+   "callout to the robot bar: '0.11 trillion hours, too small to see' with a leader and arrowhead",
+   "'design' / 'build' labels moved clear of the callout",
+   "title '2035, a year in the gap'"
+  ],
+  "left_out": [
+   "machine bar: dashed outline + live web fill -> solid machine-cool bar",
+   "robot bar: base line -> a solid mint bar at true height"
+  ]
+ },
+ {
+  "n": 23,
+  "chart": "Labs and governments race",
+  "section": "P2A",
+  "component": "Threads",
+  "still": "fixed/023_P2A_Threads.jpg",
+  "applied": [
+   "today label moved off the source block ('Dec 2026 · today')",
+   "lost-control labels 26 px",
+   "'45%' -> '45.5%'",
+   "title 'Simulated runs where labs and governments race', source reworded"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 28,
+  "chart": "Hard to hide",
+  "section": "P2B",
+  "component": "Map",
+  "still": "fixed/028_P2B_Map.jpg",
+  "applied": [
+   "'188 sites not published' and 'a secret training run' moved onto the sea with leader lines, 24-30 px",
+   "'inside a company … or inside a country' cut (text audit)",
+   "'a treaty can rest on evidence' cut (text audit)"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 33,
+  "chart": "Before it arrives",
+  "section": "P2B",
+  "component": "Ruler",
+  "still": "fixed/033_P2B_Ruler.jpg",
+  "applied": [
+   "SIMULATION mark removed from the premise dates (an assumption, not model output)",
+   "title 'Before superintelligence arrives', subtitle 'Dec 2026 to 2032'",
+   "'has to be in place before' cut (text audit)",
+   "source reworded"
+  ],
+  "left_out": [
+   "bold zigzag relay stroke across the web removed"
+  ]
+ },
+ {
+  "n": 34,
+  "chart": "While people still have leverage",
+  "section": "P2B",
+  "component": "Ruler",
+  "still": "fixed/034_P2B_Ruler.jpg",
+  "applied": [
+   "crossing labelled 'machines do most of the work · 2028' with a leader to it",
+   "title \"People's share of all work, 2026 to 2032\"",
+   "label \"people's share of all work hours\"",
+   "SIMULATION mark kept here only",
+   "source reworded"
+  ],
+  "left_out": [
+   "bold zigzag relay stroke removed",
+   "a ring and dot drawn on the crossing"
+  ]
+ },
+ {
+  "n": 40,
+  "chart": "The 300 most-studied open problems",
+  "section": "P3A",
+  "component": "River",
+  "still": "fixed/040_P3A_River.jpg",
+  "applied": [
+   "each count carries its span: '1992 to 2025, 34 years: fewer than 32 solved' vs 'May to Nov 2026: 32 in 7 months'",
+   "title 'The 300 most-studied open problems (Damon Binder)'",
+   "source 'mint' -> 'green'"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 43,
+  "chart": "Drug candidates in phase II",
+  "section": "P3A",
+  "component": "Science",
+  "still": "fixed/043_P3A_Science.jpg",
+  "applied": [
+   "lower lane lifted 80 px, out of the subtitle band",
+   "EXPERT FORECAST mark on '11 of 24 pass'",
+   "one title throughout (the cost line cut)",
+   "source gives the report title"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 48,
+  "chart": "Pushed back, front by front",
+  "section": "P3B",
+  "component": "Pushback",
+  "still": "fixed/048_P3B_Pushback.jpg",
+  "applied": [
+   "'rear → sort → release' -> 'rear, sort, release'",
+   "source reworded ('2024 estimates'; 'push-back illustrative')"
+  ],
+  "left_out": [
+   "legend replaced by direct labels with leader lines on the first cleared region"
+  ]
+ },
+ {
+  "n": 49,
+  "chart": "Gene drive",
+  "section": "P3B",
+  "component": "GeneDrive",
+  "still": "fixed/049_P3B_GeneDrive.jpg",
+  "applied": [
+   "labels moved into empty areas with leader lines",
+   "'start: 25% carry it' shown once",
+   "subtitle '(normally half do)'"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 51,
+  "chart": "A cure for tuberculosis",
+  "section": "P3B",
+  "component": "TbFlu",
+  "still": "fixed/051_P3B_TbFlu.jpg",
+  "applied": [
+   "SIMULATION -> EXPERT FORECAST mark",
+   "source: 'forecast: this film's scenario'; SEM credit shortened"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 52,
+  "chart": "Universal flu vaccine",
+  "section": "P3B",
+  "component": "TbFlu",
+  "still": "fixed/052_P3B_TbFlu.jpg",
+  "applied": [
+   "SIMULATION mark removed (an illustration)",
+   "source 'drawn in code' -> 'illustration'"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 53,
+  "chart": "New classes of antibiotics",
+  "section": "P3B",
+  "component": "TbFlu",
+  "still": "fixed/053_P3B_TbFlu.jpg",
+  "applied": [
+   "SIMULATION -> EXPERT FORECAST mark"
+  ],
+  "left_out": [
+   "dotted today line -> solid 45%"
+  ]
+ },
+ {
+  "n": 55,
+  "chart": "Fasting glucose, a year",
+  "section": "P3B",
+  "component": "Wearables",
+  "still": "fixed/055_P3B_Wearables.jpg",
+  "applied": [
+   "SIMULATION mark removed (an illustration)"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 56,
+  "chart": "Sensors that read the sewage",
+  "section": "P3B",
+  "component": "Outbreak",
+  "still": "fixed/056_P3B_Outbreak.jpg",
+  "applied": [
+   "SIMULATION mark removed (an illustration)"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 60,
+  "chart": "Heart disease and stroke",
+  "section": "P3B",
+  "component": "Review6",
+  "still": "fixed/060_P3B_Review6.jpg",
+  "applied": [
+   "'9.1 / 7.0 million deaths a year' and the '16 million' total lifted 10-20 px so the total clears the subtitle band (panels untouched)",
+   "source 'drawn in code' -> 'illustrations based on typical findings'",
+   "Meds: 'simulation' -> \"this film's scenario\""
+  ],
+  "left_out": [
+   "both panels scaled to 82% so the numbers sit about 110 px higher"
+  ]
+ },
+ {
+  "n": 63,
+  "chart": "Deaths averted",
+  "section": "P3B",
+  "component": "Charts",
+  "still": "fixed/063_P3B_Charts.jpg",
+  "applied": [
+   "source line now renders (moved out of the <svg>)",
+   "'2040 · its own scale' label over the 2040 bar (bar top 170 -> 230 to make room)",
+   "'5.5 M alive' -> '5.5 million alive'",
+   "keeps SIMULATION (Geoff's pick)"
+  ],
+  "left_out": [
+   "ember gradient fill -> flat 12% ember wash",
+   "a vertical rule separating the 2040 bar"
+  ]
+ },
+ {
+  "n": 64,
+  "chart": "Life expectancy at birth, world",
+  "section": "P3B",
+  "component": "Charts",
+  "still": "fixed/064_P3B_Charts.jpg",
+  "applied": [
+   "source renders, forecast: \"this film's scenario\"",
+   "axis from 60 (zoomed Y0 62 -> 60, tick 60 added), subtitle says so",
+   "'UN on course · 72.x' label moved clear of the band label",
+   "'simulation' -> 'forecast' in the gain label",
+   "SIMULATION -> EXPERT FORECAST mark"
+  ],
+  "left_out": [
+   "UN on-course line: dotted 2.5 px -> solid 1 px"
+  ]
+ },
+ {
+  "n": 66,
+  "chart": "Very old mice",
+  "section": "P3B",
+  "component": "Charts",
+  "still": "fixed/066_P3B_Charts.jpg",
+  "applied": [
+   "source renders, full paper title, top 150",
+   "title 'Remaining lifespan of very old mice', subtitle 'weeks 100 to 150 of a mouse's life'"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 68,
+  "chart": "Where the larger gains are",
+  "section": "P3B",
+  "component": "Charts",
+  "still": "fixed/068_P3B_Charts.jpg",
+  "applied": [
+   "source renders",
+   "'+2 to 3: curing cancer' 22 -> 28 px"
+  ],
+  "left_out": [
+   "cancer gain drawn as a white 2 px cap instead of the dark-red block",
+   "the same label in white narrator type"
+  ]
+ },
+ {
+  "n": 69,
+  "chart": "Chips arrive faster than power",
+  "section": "P4",
+  "component": "Charts",
+  "still": "fixed/069_P4_Charts.jpg",
+  "applied": [
+   "running clock labelled 'time since the order'",
+   "source '~' -> 'about … from order to power'"
+  ],
+  "left_out": [
+   "the clock line removed once both rows have landed"
+  ]
+ },
+ {
+  "n": 73,
+  "chart": "The bet",
+  "section": "P4",
+  "component": "Charts",
+  "still": "fixed/073_P4_Charts.jpg",
+  "applied": [
+   "unit line \"CO₂ still in the air, in years' worth of the plants' emissions\"",
+   "source '~' -> 'about'"
+  ],
+  "left_out": [
+   "end labels recoloured to ink, each with a dashed key stroke in its series colour"
+  ]
+ },
+ {
+  "n": 74,
+  "chart": "The price of a solar panel",
+  "section": "P4",
+  "component": "Charts",
+  "still": "fixed/074_P4_Charts.jpg",
+  "applied": [
+   "bug fix: during the rescale, ticks above the axis top are dropped (they piled up at the clamp and mislabelled the curve)"
+  ],
+  "left_out": [
+   "no mid-shot rescale (1975-2025 view held), source drops 'axis rescaled'"
+  ]
+ },
+ {
+  "n": 76,
+  "chart": "The world's solar fleet",
+  "section": "P4",
+  "component": "Charts",
+  "still": "fixed/076_P4_Charts.jpg",
+  "applied": [
+   "source reworded (SolarPower Europe, Global Market Outlook; Ember, Global Electricity Review; 'solar 8.6%')"
+  ],
+  "left_out": [
+   "one solar hue at a 10% wash instead of the iridescent gradient",
+   "the 100-cell module lit in flat deep blue"
+  ],
+  "approved_look_change": "APPROVED LOOK CHANGE (Geoff): the area under the curve is a monocrystalline solar-panel surface (chamfered cells, faint busbars, light backsheet gaps, grid on the axes), the old iridescent gradient screened over it as light; 2025-26 estimates the same cells, lighter",
+  "extra_stills": [
+   "fixed/076_P4_Charts_end.jpg"
+  ]
+ },
+ {
+  "n": 77,
+  "chart": "Balancing the grid",
+  "section": "P4",
+  "component": "Grid",
+  "still": "fixed/077_P4_Grid.jpg",
+  "applied": [],
+  "left_out": [
+   "legend panel removed; symbols labelled in place on the map; the panel keeps only the clock, a forecast chip and the balance"
+  ]
+ },
+ {
+  "n": 82,
+  "chart": "Continental supergrids",
+  "section": "P4",
+  "component": "Grid",
+  "still": "fixed/082_P4_Grid.jpg",
+  "applied": [],
+  "left_out": [
+   "key removed; one in-service link and one simulated route labelled on the map (singular wording)"
+  ]
+ },
+ {
+  "n": 83,
+  "chart": "1× → 4,500×",
+  "section": "P4",
+  "component": "Chip",
+  "still": "fixed/083_P4_Chip.jpg",
+  "applied": [
+   "'about as much as today, end of 2040' (one number, one date)",
+   "sub-line and source reworded"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 84,
+  "chart": "How it fits",
+  "section": "P4",
+  "component": "Charts",
+  "still": "fixed/084_P4_Charts.jpg",
+  "applied": [
+   "key text: \"AI's electricity: 0.05 → 4.35 TW (×85)\" and '… · 1 dot = all of today's AI computing'; end reads 'computing: about 4,500×' (key at 26 px)",
+   "title 'Computing per watt, 2027 to 2040'",
+   "source reworded"
+  ],
+  "left_out": [
+   "legends removed; the electricity line set above the discs; a leader and ring to one dot; separate '… · end of 2040' label"
+  ]
+ },
+ {
+  "n": 88,
+  "chart": "Machine capacity in the zones",
+  "section": "P5",
+  "component": "Review5",
+  "still": "fixed/088_P5_Review5.jpg",
+  "applied": [
+   "SIMULATION mark added",
+   "title 'Machine capacity for physical work', subtitle 'world total; the zones lead'",
+   "source reworded"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 89,
+  "chart": "Humanoid robots built",
+  "section": "P5",
+  "component": "Review5",
+  "still": "fixed/089_P5_Review5.jpg",
+  "applied": [
+   "SIMULATION mark added",
+   "title 'Robots built a year'",
+   "source 'M' -> 'million', reworded"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 90,
+  "chart": "Gap ruler over footage",
+  "section": "P5",
+  "component": "Review5",
+  "still": "fixed/090_P5_Review5.jpg",
+  "applied": [
+   "gap ruler 'thinking · 2028' at THINK_X",
+   "'hard years for people who work for a living' cut (text audit)"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 92,
+  "chart": "Turning seawater into fresh water",
+  "section": "P5",
+  "component": "Charts",
+  "still": "fixed/092_P5_Charts.jpg",
+  "applied": [
+   "'affordable for any coastal city' cut (text audit)",
+   "source: \"mid-2030s: this film's scenario\"",
+   "no SIMULATION mark (scenario assumption, §3)"
+  ],
+  "left_out": [
+   "simulated bar outlined (dashed 6/5, 15% fill)",
+   "SIMULATION mark (contradicts §3)"
+  ],
+  "approved_look_change": "APPROVED LOOK CHANGE (Geoff): bars are seawater side-on in a glass tank (measured deep/dark, scenario clear/light), a slow deterministic caustic shimmer, a meniscus line, the 'more than $1' bar fading into darkness",
+  "extra_stills": [
+   "fixed/092_P5_Charts_minus3s.jpg"
+  ]
+ },
+ {
+  "n": 93,
+  "chart": "Critical minerals, late 2030s",
+  "section": "P5",
+  "component": "Charts",
+  "still": "fixed/093_P5_Charts.jpg",
+  "applied": [
+   "no SIMULATION mark (the share is this film's scenario, §3)"
+  ],
+  "left_out": [
+   "recycled tonne's confetti -> one flat 85% cyan fill",
+   "SIMULATION mark"
+  ],
+  "approved_look_change": "APPROVED LOOK CHANGE (Geoff): the mined tonnes are dark raw-ore blocks with small metallic glints; the recycled tonne is a compacted bale of copper-wire bits, battery-foil flakes and board chips in the old inks, under the old cool tint"
+ },
+ {
+  "n": 99,
+  "chart": "CO₂ emissions, simulation",
+  "section": "P6",
+  "component": "Charts",
+  "still": "fixed/099_P6_Charts.jpg",
+  "applied": [
+   "SIMULATION mark",
+   "2025 -> today drawn solid (dash starts at the today marker)",
+   "end label 'net · 15 Gt in 2040'",
+   "'rises, then levels off' cut (text audit)",
+   "source reworded"
+  ],
+  "left_out": [],
+  "approved_look_change": "APPROVED LOOK CHANGE (Geoff): a faint, slowly rising ember-to-smoke haze under the line, density following the emissions, fainter on the simulated part",
+  "extra_stills": [
+   "fixed/099_P6_Charts_minus3s.jpg"
+  ]
+ },
+ {
+  "n": 101,
+  "chart": "Delhi neighbourhood heat",
+  "section": "P6",
+  "component": "Heat",
+  "still": "fixed/101_P6_Heat.jpg",
+  "applied": [
+   "15-35 °C ground-temperature scale added (approximating NASA's colour bar)",
+   "source en dash"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 104,
+  "chart": "Holding the temperature",
+  "section": "P6",
+  "component": "Code",
+  "still": "fixed/104_P6_Code.jpg",
+  "applied": [
+   "SIMULATION mark",
+   "subtitle: en dash and 'axis from +1.1 °C'",
+   "'heat stops getting worse', 'every release monitored', 'the particles fall out …' cut (text audit)",
+   "emissions strip and its labels lifted 40 px, out of the subtitle band"
+  ],
+  "left_out": [
+   "photo of the limb removed (plain black)",
+   "emissions/removals strip removed",
+   "axis from +1.0 °C with a third tick"
+  ]
+ },
+ {
+  "n": 105,
+  "chart": "CO₂ emitted + removal",
+  "section": "P6",
+  "component": "Charts",
+  "still": "fixed/105_P6_Charts.jpg",
+  "applied": [
+   "'emitted (gross) 21.8', 'removed · 6.8', 'net 15 = 21.8 − 6.8' (old colours)",
+   "SIMULATION mark",
+   "source reworded"
+  ],
+  "left_out": [
+   "the 'emitted' label in white at full opacity"
+  ]
+ },
+ {
+  "n": 106,
+  "chart": "CO₂ over Mauna Loa",
+  "section": "P6",
+  "component": "Charts",
+  "still": "fixed/106_P6_Charts.jpg",
+  "applied": [
+   "true x axis at 310 ppm (3.2 px/ppm; no data below the axis)",
+   "'350 · late 1980s' -> '350 · 1988'",
+   "'far harder' cut (text audit)",
+   "SIMULATION mark",
+   "source 'peak about 455 ppm (457.2)'"
+  ],
+  "left_out": [
+   "350 as a dashed named line (horizon kept solid)"
+  ]
+ },
+ {
+  "n": 108,
+  "chart": "Mining vs rock bars",
+  "section": "P6",
+  "component": "Weathering",
+  "still": "fixed/108_P6_Weathering.jpg",
+  "applied": [
+   "title 'Rock to bring CO₂ back to 350', subtitle 'against all mining today · billion tonnes a year · linear' (the planned one-line title ran off the frame)",
+   "'≈ 66' -> 'about 66'; source en dashes"
+  ],
+  "left_out": [
+   "plain black ground, no aerial photo",
+   "flat greys for mining, flat rock fills, 25% range band"
+  ],
+  "approved_look_change": "APPROVED LOOK CHANGE (Geoff, contrast only): feathered scrim darkens and desaturates the terrain behind the plot; bars get a light edge and a brightness/contrast lift (coal lifted more); axis, ticks and mono labels brighter (labels measure about 8:1 or better on the still)"
+ },
+ {
+  "n": 109,
+  "chart": "The runs that went badly",
+  "section": "P7",
+  "component": "Failures",
+  "still": "fixed/109_P7_Failures.jpg",
+  "applied": [
+   "SIMULATION mark",
+   "'today · Dec 2026' -> 'Dec 2026 · today'",
+   "source reworded"
+  ],
+  "left_out": [
+   "dotted today line -> solid"
+  ]
+ },
+ {
+  "n": 110,
+  "chart": "A few megacorporations",
+  "section": "P7",
+  "component": "Code",
+  "still": "fixed/110_P7_Code.jpg",
+  "applied": [
+   "key row rewritten per the text audit: no ■ ▪ glyphs, 'people: the largest cities' -> 'the largest cities', each part in its colour",
+   "Moon shares labelled 'A' and 'C' on the existing split"
+  ],
+  "left_out": [
+   "owner colours changed (mint -> stone, violet lighter)",
+   "the Moon split redrawn as vertical halves",
+   "key row dropped"
+  ]
+ },
+ {
+  "n": 111,
+  "chart": "People's leverage",
+  "section": "P7",
+  "component": "Code",
+  "still": "fixed/111_P7_Code.jpg",
+  "applied": [
+   "'laws written before 2030' shows as the bracket enters",
+   "source no longer says 2029 is the thinking crossover"
+  ],
+  "left_out": []
+ },
+ {
+  "n": 112,
+  "chart": "About 7,000 languages",
+  "section": "P7",
+  "component": "Languages",
+  "still": "fixed/112_P7_Languages.jpg",
+  "applied": [],
+  "left_out": [
+   "standard map ground (slate sea, light land); caption drops 'relief: NASA Blue Marble'"
+  ],
+  "approved_look_change": "APPROVED LOOK CHANGE (Geoff): the map, sea and dots lifted 20% in brightness together (black sea stays black: the grade never lifts blacks)"
+ },
+ {
+  "n": 117,
+  "chart": "Physical work, people and machines",
+  "section": "P7",
+  "component": "GapCloses",
+  "still": "fixed/117_P7_GapCloses.jpg",
+  "applied": [
+   "'thinking work passed · 2028' at THINK_X",
+   "subtitle and source: 'typical run that goes well', 2028",
+   "'the gap closes' cut (text audit)"
+  ],
+  "left_out": [
+   "robots line cyan -> mint",
+   "'machines' label in white with a dashed mint key stroke"
+  ]
+ },
+ {
+  "n": 118,
+  "chart": "Carbon dioxide in the air",
+  "section": "P7",
+  "component": "Co2",
+  "still": "fixed/118_P7_Co2.jpg",
+  "applied": [
+   "'illustrative range' label on the drawdown band",
+   "SIMULATION mark",
+   "source en dash, reworded"
+  ],
+  "left_out": [
+   "dotted band edges removed (they are dotted outlines, which the house rule forbids: recommended)"
+  ]
+ }
+]
