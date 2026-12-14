@@ -122,6 +122,6 @@ export const Gate: React.FC = () => {
     <Lab x={590} y={700} t="safety tools" size={28} o={a(c.safety - 0.1)} />
     <Lab x={590 + 310 * 0.8} y={790} t="ready" size={24} mono c={MIST} o={a(c.safety - 0.1)} center />
     <Lab x={590} y={800} t="not ready" size={28} c={WHITE} o={a(c.arent)} />
-    <Caption t="Illustrative: this film's proposal for automatic pause rules" o={a(AT + 0.3)} />
+    <Caption t="Illustrative: this film's proposal for automatic pause rules" o={a(AT + 0.3)} since={t - AT - 0.3} />
   </AbsoluteFill>;
 };

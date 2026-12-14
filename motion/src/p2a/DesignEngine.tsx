@@ -120,7 +120,7 @@ export const DesignEngine: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {mono(110, 52, 'one design engine, two targets', WHITE, head, 32)}
-    <Caption top={104} o={head} t="Illustrative · a real precedent: Urbina et al., Nature Machine Intelligence (2022): a drug-discovery model, pointed the other way, proposed toxic molecules" />
+    <Caption top={104} o={head} since={t - at - 0.15} t="Illustrative · a real precedent: Urbina et al., Nature Machine Intelligence (2022): a drug-discovery model, pointed the other way, proposed toxic molecules" />
     {/* target labels (box headers) */}
     {mono(TX + 16, Y1 + 12, 'target: a disease protein', PROT, tgt1 * dim1, 22)}
     {mono(TX + 16, Y2 + 12, 'target: human cells', EMB.hot, tgt2, 22)}

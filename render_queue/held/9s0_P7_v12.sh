@@ -17,6 +17,7 @@ cd $ROOT/motion
 if [ ! -f $B/index.html ]; then
   rm -rf $B $P; mkdir -p $P
   for d in p7 earth plates burst; do if [ -d public/$d ]; then cp -al public/$d $P/; fi; done
+  mkdir -p $P/p6 && cp -l public/p6/stone_rock.jpg $P/p6/   # v12: P7-022 CO2's stone texture (src/p7/Space.tsx) was a 404 in v11
   bash $ROOT/render_queue/cpu_gate.sh
   npx remotion bundle $ENTRY --public-dir $P --out-dir $B --log=error
 fi

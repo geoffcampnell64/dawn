@@ -81,6 +81,6 @@ export const Debris: React.FC<{at: number}> = ({at}) => {
     <Lab x={PW + 8 + 56} y={104} t="to burn up in the atmosphere · NASA studied it in 2024" size={20} mono o={fade(s, tL + 0.3, tL + 0.7)} c="#D8D2CA" />
     {/* QA 12 Dec: the shared line sits low and centred across both panels (top-left it overprinted "robots capture the big pieces") */}
     <div style={{textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}><Lab x={W / 2} y={822} t="decades of debris from earlier launches" size={40} anchor="middle" o={fade(s, tD - 0.2, tD + 0.2)} /></div>
-    <Caption t="Ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024)" o={fade(s, at + 0.3, at + 0.9)} />
+    <Caption t="Ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} />
   </AbsoluteFill>;
 };

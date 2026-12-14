@@ -1,6 +1,6 @@
 // P5 code shots: the Part card, the afternoon vs the five years, the molten-oxide cell, the mirror, the lunar markers, the mass driver's capsule, debris and the beam.
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Globe} from '../p6/Globe';
 import {CARD6_AT0} from '../p6/Card';
 import {easeInOut} from '../lib/theme';
@@ -11,7 +11,7 @@ import {HeatFrames} from '../type/HeatFrames';
 import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
 import {CARD_FACE} from '../cardout/faces';
 import {INKS} from '../abstract/Neural';
-import {Caption, EMB, LINES, F_MACHINE, FPS, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, Clip, EMB, LINES, F_MACHINE, FPS, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 // ======================= P5-001 · "Part Five. The Hands." The approved heat-vision Earth card =======================
 // Face for Part Five (plan_film_wide, Earth motif): a port coast; the camera sits west of the Strait of Gibraltar looking east
@@ -96,7 +96,7 @@ export const Afternoon: React.FC<{at: number}> = ({at}) => {
           <T x={xp(HOURS_5Y) - 14} y={A.y - 312} anchor="end" t="ground breaks · 4.5 years" size={30} /></g>
       </g>
     </Svg>
-    <Caption t="US Council on Environmental Quality, 'Environmental Impact Statement Timelines (2010-2018)', 2020: 4.5 years on average from notice of intent to record of decision; litigation can add years" o={fade(s, tFive + 0.4, tFive + 1)} c={MIST} />
+    <Caption t="US Council on Environmental Quality, 'Environmental Impact Statement Timelines (2010-2018)', 2020: 4.5 years on average from notice of intent to record of decision; litigation can add years" o={fade(s, tFive + 0.4, tFive + 1)} since={s - tFive - 0.4} c={MIST} />
   </AbsoluteFill>;
 };
 
@@ -153,7 +153,7 @@ export const Moe: React.FC<{at: number}> = ({at}) => {
       <g opacity={fade(s, tScale + 0.8, tScale + 1.3)}><T x={W / 2} y={858} t="mid-2030s, in this version: industrial scale" size={30} anchor="middle" c={STEEL} /></g>
     </Svg>
     <Head t="Molten oxide electrolysis" sub="steel without coal · cutaway, not to scale" o={fade(s, at + 0.1, at + 0.6)} />
-    <Caption t="Molten oxide electrolysis: Allanore, Yin and Sadoway, Nature 497, 353-356 (2013); pilot cells by Boston Metal, Woburn, Massachusetts" c={MIST} o={fade(s, at + 0.4, at + 1)} />
+    <Caption t="Molten oxide electrolysis: Allanore, Yin and Sadoway, Nature 497, 353-356 (2013); pilot cells by Boston Metal, Woburn, Massachusetts" c={MIST} o={fade(s, at + 0.4, at + 1)} since={s - at - 0.4} />
   </AbsoluteFill>;
 };
 
@@ -161,14 +161,21 @@ export const Moe: React.FC<{at: number}> = ({at}) => {
 // 14 Dec: Geoff's Midjourney V9 still (assets/mj_v9/chem_modular.png), square-on and symmetric, built for the mirror. Cropped so the seam
 // between the centre module and the next (x 763 of 1456) is the frame's centre line (public/p5/chem_mirror.jpg). The whole plant first:
 // "standard units, built in a factory"; on "Pact" the frame mirrors down the middle (the left half and its reflection), so one plant
-// stands for two products: "a nerve agent" lands left, "a fertiliser" right. Motion: no push; a slow rise (pedestal up, 28 px over the
-// shot), which keeps the two halves symmetric.
-export const Mirror: React.FC<{at: number; desc?: string; img?: string}> = ({at, img = 'p5/chem_mirror.jpg'}) => {
-  const s = useT(at), f = useCurrentFrame(), tFert = cue('L111', 'fertiliser'), tNerve = cue('L111', 'nerve'), tDays = cue('L111', 'days');
+// stands for two products: "a nerve agent" lands left, "a fertiliser" right.
+// 14 Dec (b): the still is replaced by Geoff's approved HappyWan Prime take made from it (tools/edit/supplied_14dec_media.py), a Clip
+// with no added push (G1; the pedestal rise is gone). The whole plant plays the take (public/p5/chem_mirror.mp4, cropped as the still,
+// so frame 0's seam is on the centre line). The take orbits slowly right, so a playing mirror would slide the plant into and out of the
+// centre line; the mirrored halves therefore HOLD one frame: the take's frame 155, the split's last frame (shot frame 155 = tPact + 0.8 s),
+// re-cropped 30 px so its seam is back on the centre line (public/p5/chem_mirror_hold.jpg). The video plays to frame 155 of 193 (no
+// hold of a last frame), the held mirror carries the rest of the 13.5 s shot. `img` still takes a single picture for both (old still).
+export const Mirror: React.FC<{at: number; desc?: string; img?: string}> = ({at, img}) => {
+  const s = useT(at), tFert = cue('L111', 'fertiliser'), tNerve = cue('L111', 'nerve'), tDays = cue('L111', 'days');
   const tUnits = cue('L111', 'units'), tPact = cue('L111', 'Pact');
-  const split = smooth(u01(s, tPact - 0.4, tPact + 0.8)), y = 14 - 28 * smooth(u01(f / FPS, 0, 13.5));
-  const pic = <Img src={staticFile(img)} style={{position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover', transform: `translateY(${y}px) scale(1.03)`, transformOrigin: '50% 50%'}} />;
-  const half = (flip: boolean) => <div style={{position: 'absolute', top: 0, height: H, width: W / 2, left: flip ? W / 2 : 0, overflow: 'hidden', transform: flip ? 'scaleX(-1)' : undefined}}>{pic}</div>;
+  const split = smooth(u01(s, tPact - 0.4, tPact + 0.8));
+  const fill: React.CSSProperties = {position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover'};
+  const pic = img ? <Img src={staticFile(img)} style={fill} /> : <OffthreadVideo src={staticFile('p5/chem_mirror.mp4')} muted style={fill} />;
+  const held = <Img src={staticFile(img ?? 'p5/chem_mirror_hold.jpg')} style={fill} />;
+  const half = (flip: boolean) => <div style={{position: 'absolute', top: 0, height: H, width: W / 2, left: flip ? W / 2 : 0, overflow: 'hidden', transform: flip ? 'scaleX(-1)' : undefined}}>{held}</div>;
   return <AbsoluteFill style={{background: '#000'}}>
     {split < 1 && <AbsoluteFill style={{opacity: 1 - split}}>{pic}</AbsoluteFill>}
     {split > 0 && <AbsoluteFill style={{opacity: split}}>{half(false)}{half(true)}</AbsoluteFill>}
@@ -195,17 +202,18 @@ export const SouthPole: React.FC<{at: number}> = ({at}) => {
       <g opacity={fade(s, tNasa + 1.0, tNasa + 1.5)}><T x={1180} y={300} t="NASA: a permanent base, 2036" size={34} /><T x={1180} y={334} t="plan · near the pole" size={20} c={MIST} mono /></g>
       <g opacity={fade(s, tChina + 0.3, tChina + 0.8)}><T x={1180} y={410 + 30} t="China, ILRS first version: 2035" size={34} /><T x={1180} y={474} t="aim · near the pole" size={20} c={MIST} mono /></g>
     </Svg>
-    <Caption t="NASA Moon Base plans; CNSA statement on the ILRS" o={fade(s, at + 0.3, at + 0.9)} />
+    <Caption t="NASA Moon Base plans; CNSA statement on the ILRS" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate />
   </AbsoluteFill>;
 };
 
 // ======================= P5-030 · electromagnetic launcher =======================
-// 14 Dec: Geoff's Midjourney V9 still (assets/mj_v9/lunar_massdriver.png; public/p5/lunar_massdriver.jpg + depth map). Motion: a
-// locked-off hold with subtle 2.5D parallax (no push; the camera slides a hair, so the near rail and rover move against the far hills).
+// 14 Dec: Geoff's Midjourney V9 still (assets/mj_v9/lunar_massdriver.png). 14 Dec (b): replaced by his approved HappyWan Prime take
+// made from it (public/p5/lunar_massdriver.mp4, tools/edit/supplied_14dec_media.py: the rover backs off, the coil lights race down the
+// rail, the take's own slow push-in). A Clip with no added push (G1); 193 frames for a 169-frame shot.
 export const MassDriver: React.FC<{at: number; desc?: string}> = ({at}) => {
   const s = useT(at), tShield = cue('L119', 'shielding');
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <Still25 img="p5/lunar_massdriver.jpg" push={0} drift={[0.014, 0.002]} />
+    <Clip src="p5/lunar_massdriver.mp4" push={0} />
     <Floor o={0.6} />
     <Label t="electromagnetic launcher" sub="no rockets: the Moon has no air to slow a payload" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tShield - 0.4, tShield))} />
     <Label t="shielding, structure and fuel" o={fade(s, tShield, tShield + 0.4)} />
@@ -249,7 +257,7 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
       <g opacity={fade(s, tDem + 0.3, tDem + 0.8)}><T x={sat[0] + 34} y={sat[1] + 8} t="demonstration satellite · 2040" size={28} /></g>
       <g opacity={fade(s, tGround, tGround + 0.4)}><circle cx={gnd[0]} cy={gnd[1]} r={8} fill="none" stroke="#FFE9C2" strokeWidth={2} /><T x={gnd[0] + 18} y={gnd[1] + 44} t="receiver on the ground" size={26} /></g>
     </Svg>
-    <Caption t="Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} o={fade(s, at + 0.3, at + 0.9)} />
+    <Caption t="Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} />
     </AbsoluteFill>
   </AbsoluteFill>;
 };

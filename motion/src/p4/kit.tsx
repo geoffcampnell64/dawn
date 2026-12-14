@@ -44,11 +44,13 @@ export const twos = (s: number) => Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS;    
 export const useT2 = () => twos(useCurrentFrame() / FPS) + React.useContext(ShotStart);   // Part time on twos (useT for drawings)
 
 // small mono source caption, top-left (Review 6, G9: out of the subtitle band)
-// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
-// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
-export const Source: React.FC<{t: string; c?: string; hold?: boolean}> = ({t, c = '#C9C2B6', hold = false}) => {
-  const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s));
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength, holds 3.5 s and by 4.5 s after it FIRST
+// APPEARS drops to 45 % over charts and black grounds, 60 % over footage and photo plates (`plate`), so the held frame carries two
+// text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
+// first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
+export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
+export const Source: React.FC<{t: string; c?: string; hold?: boolean; since?: number; plate?: boolean}> = ({t, c = '#C9C2B6', hold = false, since, plate = false}) => {
+  const f = useCurrentFrame(), s = since ?? f / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s, plate));
   return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
     textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{onScreen(t)}</div>;
 };

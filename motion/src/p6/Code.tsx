@@ -137,7 +137,7 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(2025.5) - 14} y={ey(43.3) - 14} t="net CO₂ emissions" size={20} mono c="#E6DDD0" right o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
     <Lab x={xp(2041) + 14} y={ey(EMN[EMN.length - 1][1]) - 16} t="falling" size={24} o={fade(s, C.down - 0.3, C.down + 0.3)} shadow />
     <SimTag at={1.2} />
-    <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast)" o={fade(s, at, at + 0.5)} />
+    <Caption t="Measured: HadCRUT5 · dashed: this film's simulation (two-box energy balance on its emissions; releases hold the warming flat at full scale; not a forecast)" o={fade(s, at, at + 0.5)} since={s - at} />
   </AbsoluteFill>;
 };
 
@@ -224,7 +224,7 @@ export const Ruler2290: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(2041) + 4} y={y - 190} t="tens of billions of tonnes of rock a year" size={30} o={fade(s, C.tens, C.year)} />
     <Lab x={xp(2140)} y={y - 40} t="2140 · 100 years" size={24} center o={k100} />
     <Lab x={xp(2290)} y={y - 40} t="2290 · 250 years" size={24} center o={fade(s, C.years, C.years + 0.4)} />
-    <Caption t="Duration as narrated: the film's rough estimate for enhanced rock weathering at mining scale (not from the simulation) · linear axis" o={fade(s, at, at + 0.4)} />
+    <Caption t="Duration as narrated: the film's rough estimate for enhanced rock weathering at mining scale (not from the simulation) · linear axis" o={fade(s, at, at + 0.4)} since={s - at} />
   </AbsoluteFill>;
 };
 
@@ -287,6 +287,6 @@ export const Grind: React.FC<{at: number}> = ({at}) => {
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '112%', fontSize: 120, color: WHITE, fontVariantNumeric: 'tabular-nums', lineHeight: 1.1}}>{fmt(area)} m²</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: fade(s, C.flourE - 0.1, C.flourE + 0.3)}}>about 40 football pitches</div>
     </div>
-    <Caption t="Exposed surface of a 1 m cube cut into n pieces a side: 6n m² (arithmetic) · flour taken as 20 µm grains · after Beerling et al. 2020 (Nature)" o={fade(s, at, at + 0.4)} />
+    <Caption t="Exposed surface of a 1 m cube cut into n pieces a side: 6n m² (arithmetic) · flour taken as 20 µm grains · after Beerling et al. 2020 (Nature)" o={fade(s, at, at + 0.4)} since={s - at} />
   </AbsoluteFill>;
 };

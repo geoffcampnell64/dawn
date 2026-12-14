@@ -20,7 +20,7 @@ export const Ocean: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill><Clip src="p6/ocean_s24.mp4" push={0} />{/* paced: 9.5 s clip, 9.75 s shot (no freeze) */}<Shade /><Shade />
     <Label t="the Gulf Stream, carrying warm water north" o={fade(s, cur, cur + 0.6)} size={36} y={140} />
     <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} top={116} />
-    <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate /></AbsoluteFill>;
 };
 
 // ---------- P6-009 L127 heat forecasts to the neighbourhood: NASA ECOSTRESS over Delhi, camera keyframes in image px ----------
@@ -58,7 +58,7 @@ export const City: React.FC<{at: number}> = ({at}) => {
       <div style={{height: 14, marginTop: 8, background: 'linear-gradient(90deg, #2B3A8F 0%, #3A86C4 22%, #9FD3C7 42%, #F2E28B 60%, #F08A3C 80%, #C8202A 100%)'}} />
       <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: F_MACHINE, fontSize: 20, color: WHITE, marginTop: 4}}><span>15 °C</span><span>25 °C</span><span>35 °C</span></div>
     </div>
-    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15–35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
+    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15–35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -68,7 +68,7 @@ export const Coast: React.FC<{at: number}> = ({at}) => {
   const m = cue('L127', 'measured');
   return <AbsoluteFill><Clip src="p6/coast.mp4" push={0} /><Shade />
     <Label t="coastal waters, where alkaline minerals would be added" o={fade(s, m, m + 0.6)} size={30} y={110} />
-    <Caption t="Alkalinity additions: this film's scenario, after NASEM 2022 (ocean CO₂ removal)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Caption t="Alkalinity additions: this film's scenario, after NASEM 2022 (ocean CO₂ removal)" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate /></AbsoluteFill>;
 };
 
 // ---------- P6-012 L127 forestry crews thinning the forest ----------
@@ -89,7 +89,7 @@ export const Contrails: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), st = cue('L129', 'Stratospheric');
   return <AbsoluteFill><Clip src="p6/sai_787_contrails.mp4" push={0} origin="50% 45%" /><Shade />
     <Label t="existing large jets could reach the lower stratosphere toward the poles" o={fade(s, st + 0.2, st + 0.8)} size={30} y={110} />
-    <Caption t="Contrails are ice, not aerosol · jets: Duffey et al. 2025, Earth's Future (≈ 13 km near 60° N/S)" o={fade(s, at + 0.5, at + 1.1)} /></AbsoluteFill>;
+    <Caption t="Contrails are ice, not aerosol · jets: Duffey et al. 2025, Earth's Future (≈ 13 km near 60° N/S)" o={fade(s, at + 0.5, at + 1.1)} since={s - at - 0.5} plate /></AbsoluteFill>;
 };
 export const Limb: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), r = cue('L129', 'reflect');
@@ -128,7 +128,7 @@ export const Delta: React.FC<{at: number}> = ({at}) => {
 export const Spread: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   return <AbsoluteFill><Clip src="p6/spread.mp4" push={0} /><Shade />
-    <Caption t="Rock dust is spread with ordinary farm spreaders, like lime" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+    <Caption t="Rock dust is spread with ordinary farm spreaders, like lime" o={fade(s, at + 0.3, at + 0.8)} since={s - at - 0.3} plate /></AbsoluteFill>;
 };
 
 // ---------- P6-026 L133 mining at today's scale ----------
@@ -142,10 +142,11 @@ export const Mine: React.FC<{at: number}> = ({at}) => {
 // nursery (Coral Restoration Foundation style, Florida Keys: PVC trees tethered to the sand, staghorn fragments on line, one diver).
 // Prep (all three MJ stills, scratchpad p6_mj_media.py): Lanczos cover to 1920x1080 (x1.32), unsharp r 1.2 / 35 % / t 3, P6 still
 // grade (saturation 0.9, true-black LUT as tools/edit/p6_erw_media.py), Depth Anything V2 small depth map; grain from the 2.5D shader.
-// Motion: a locked-off hold (no zoom), the diver's eye drifting a few px so the near trees slide over the far ones.
+// 14 Dec (b): the still is replaced by Geoff's approved HappyWan Prime take made from it (public/p6/mj_coral.mp4, tools/edit/
+// p6_mj_media.py --clips: caustics, bubbles, fish, a diver's slight drift). A Clip with no added push (G1); 145 frames for a 134-frame shot.
 export const Coral: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), n = cue('L127', 'nurseries');
-  return <AbsoluteFill><Still25 src="p6/mj_coral.jpg" push={0} drift={[0.016, 0.002]} /><Shade />
+  return <AbsoluteFill><Clip src="p6/mj_coral.mp4" push={0} /><Shade />
     <Label t="coral grown on nursery trees, then replanted on the reef" o={fade(s, n - 0.4, n + 0.3)} size={30} /></AbsoluteFill>;
 };
 
@@ -153,12 +154,13 @@ export const Coral: React.FC<{at: number}> = ({at}) => {
 // public/p6/mj_dac.jpg = Geoff's Midjourney V9 still (assets/mj_v9/dac_fans.png): Climeworks-style collector modules in long rows at
 // Hellisheiði, Iceland, geothermal steam behind, one worker in hi-vis for scale. It REPLACES the drawn build in the cut (no intercut):
 // the shot is 3.7 s, too short to read two pictures, and the photo shows "long walls of giant fans" literally; the drawing (DacDrawn,
-// below) was only a stand-in while no usable photo existed. Motion: the one push of the three stills, down the aisle the walls line.
+// below) was only a stand-in while no usable photo existed. 14 Dec (b): the still is replaced by Geoff's approved HappyWan Prime take
+// made from it (public/p6/mj_dac.mp4, tools/edit/p6_mj_media.py --clips), a Clip with no added push (G1); 121 frames for an 88-frame shot.
 export const Dac: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  return <AbsoluteFill><Still25 src="p6/mj_dac.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}<Shade />
+  return <AbsoluteFill><Clip src="p6/mj_dac.mp4" push={0} /><Shade />
     <Label t="long walls of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} />
-    <Caption t="Direct air capture: collector rows like those at Hellisheiði, Iceland" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Caption t="Direct air capture: collector rows like those at Hellisheiði, Iceland" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate /></AbsoluteFill>;
 };
 
 // ---------- P6-019 fallback: the drawn plant (v06, Review 5 N71), no longer in the cut ----------
@@ -212,5 +214,5 @@ export const DacDrawn: React.FC<{at: number}> = ({at}) => {
     <AbsoluteFill style={{background: 'radial-gradient(120% 90% at 50% 52%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
     <Shade />
     <Label t="long walls of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />
-    <Caption t="Direct air capture as built at Hellisheiði, Iceland (drawn)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+    <Caption t="Direct air capture as built at Hellisheiði, Iceland (drawn)" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} /></AbsoluteFill>;
 };

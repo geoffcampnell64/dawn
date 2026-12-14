@@ -30,10 +30,11 @@ const Txt: React.FC<{x: number; y: number; size: number; o: number; c?: string; 
   o <= 0 ? null : <div style={{position: 'absolute', left: align === 'right' ? x - w : align === 'center' ? x - w / 2 : x, top: y, width: w, textAlign: align, opacity: o, color: c, fontSize: size, lineHeight: 1.25,
     fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '118%', fontVariantNumeric: 'tabular-nums'}}>{children}</div>;
 // G9 (QA 12 Dec): top-right, right-aligned (as P3B's kit Source), never in the subtitle band; `top`/`w` per shot where a title runs wide
-// visual tells E1 (14 Dec): read once, then recede to 45 % 3.5-4.5 s after the line appears (`since`: shot seconds when it does)
-const RECEDE = (sec: number) => 1 - 0.55 * (sec <= 3.5 ? 0 : sec >= 4.5 ? 1 : (sec - 3.5) * (sec - 3.5) * (3 - 2 * (sec - 3.5)));
-const Source: React.FC<{children: React.ReactNode; o?: number; top?: number; w?: number; since?: number; hold?: boolean}> = ({children, o = 1, top = 88, w = 640, since = 0, hold = false}) => {
-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS - since);
+// visual tells E1 (14 Dec): read once, then recede 3.5-4.5 s after the line FIRST appears (`since`: shot seconds when it does), to 45 %
+// over charts and black grounds, 60 % over footage and photo plates (`plate`)
+const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * (sec <= 3.5 ? 0 : sec >= 4.5 ? 1 : (sec - 3.5) * (sec - 3.5) * (3 - 2 * (sec - 3.5)));
+const Source: React.FC<{children: React.ReactNode; o?: number; top?: number; w?: number; since?: number; hold?: boolean; plate?: boolean}> = ({children, o = 1, top = 88, w = 640, since = 0, hold = false, plate = false}) => {
+  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(f / FPS - since, plate);
   return o <= 0 ? null :
   <div style={{position: 'absolute', right: 64, top, maxWidth: w, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: '#D8D2CA', opacity: o * 0.9 * k,
     textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{typeof children === 'string' ? onScreen(children) : children}</div>;
@@ -51,7 +52,7 @@ export const Lab: React.FC = () => {
     <AbsoluteFill style={{transform: `scale(${1.04 + 0.06 * u})`, transformOrigin: '55% 60%'}}>
       <OffthreadVideo src={staticFile('p3a/clips/lab_liquid_handler.mp4')} muted startFrom={12} />
     </AbsoluteFill>
-    <Source>A pipetting robot runs assays in an automated lab · Pixabay 76395 (lumosajans)</Source>
+    <Source plate>A pipetting robot runs assays in an automated lab · Pixabay 76395 (lumosajans)</Source>
   </AbsoluteFill>;
 };
 
@@ -163,7 +164,7 @@ export const Specimens: React.FC = () => {
       </React.Fragment>;
     })}
     <Txt x={110} y={64} size={40} o={ramp(t, w69(18.6), w69(19.4))}>The early targets</Txt>
-    <Source o={ramp(t, w69(18.6), w69(19.4))} since={w69(18.6) - SHOTS.spec[0]}>Generated still (objects only): Li-ion cell, ferrite magnet, reverse-osmosis membrane, tungsten test tile · not a forecast of these exact materials</Source>
+    <Source o={ramp(t, w69(18.6), w69(19.4))} since={w69(18.6) - SHOTS.spec[0]} plate>Generated still (objects only): Li-ion cell, ferrite magnet, reverse-osmosis membrane, tungsten test tile · not a forecast of these exact materials</Source>
   </AbsoluteFill>;
 };
 
@@ -184,7 +185,7 @@ export const Quantum: React.FC = () => {
     <Txt x={110} y={90} size={96} o={ramp(t, w69(29.2), w69(29.9))}>2029</Txt>
     <Txt x={114} y={215} size={26} o={ramp(t, w69(32.3), w69(33.1))} mono w={980}>quantum computers that correct their own errors · forecast</Txt>
     <Txt x={114} y={300} size={26} o={ramp(t, w69(36.1), w69(36.9))} mono w={980} c={STEEL}>then machines ten times larger: first job, simulating chemistry and materials</Txt>
-    <Source>A dilution refrigerator, the cryostat a superconducting quantum computer runs in · UCL London Centre for Nanotechnology · CC BY 2.0</Source>
+    <Source plate>A dilution refrigerator, the cryostat a superconducting quantum computer runs in · UCL London Centre for Nanotechnology · CC BY 2.0</Source>
   </AbsoluteFill>;
 };
 
@@ -564,7 +565,7 @@ export const Brain: React.FC = () => {
     <Txt x={112} y={126} size={24} o={walk ? 1 - routine : 0} mono c={WHITE} w={1500}>walking again: a brain–spine interface</Txt>
     <Txt x={112} y={126} size={24} o={walk ? routine : 0} mono c={WHITE} w={1500}>in the 2030s: routine · forecast</Txt>
     <Source o={mapOn ? 1 : 0}>Brain: MNI ICBM152 template (McConnell Brain Imaging Centre), coronal sections · counts: Siletti et al., Science 2023 · cell-type colours illustrative</Source>
-    <Source o={speech ? 1 : 0} since={CUT_SPEECH}>Willett et al., A high-performance speech neuroprosthesis, Nature 2023 · Supplementary Video 1 · CC BY 4.0</Source>
-    <Source o={walk ? 1 : 0} since={CUT_WALK}>Lorach et al., Walking naturally after spinal cord injury using a brain–spine interface, Nature 2023 · Supplementary Video 2 · CC BY 4.0</Source>
+    <Source o={speech ? 1 : 0} since={CUT_SPEECH} plate>Willett et al., A high-performance speech neuroprosthesis, Nature 2023 · Supplementary Video 1 · CC BY 4.0</Source>
+    <Source o={walk ? 1 : 0} since={CUT_WALK} plate>Lorach et al., Walking naturally after spinal cord injury using a brain–spine interface, Nature 2023 · Supplementary Video 2 · CC BY 4.0</Source>
   </AbsoluteFill>;
 };

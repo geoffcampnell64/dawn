@@ -106,6 +106,6 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
       <line x1={xp(CROSS) + 12} y1={ys(0.5) - 12} x2={xp(CROSS) + 34} y2={ys(0.5) - 80} stroke={WHITE} strokeWidth={1.5} />
     </svg>}
     {lc && <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 2px #000'}}><Lab x={xp(CROSS) + 34} y={ys(0.5) - 118} t="machines do most of the work · 2028" size={26} o={a(at + 3.2)} /></div>}
-    <Caption t={lc ? "Shares of all work hours a year, thinking and physical · this film's simulation, typical run that goes well" : "Premise dates as in Part One (AI 2027 scenario; Anthropic economists, Dec 2026) · illustrative"} o={a(at, 0.3)} />
+    <Caption t={lc ? "Shares of all work hours a year, thinking and physical · this film's simulation, typical run that goes well" : "Premise dates as in Part One (AI 2027 scenario; Anthropic economists, Dec 2026) · illustrative"} o={a(at, 0.3)} since={t - at} />
   </AbsoluteFill>;
 };

@@ -110,7 +110,7 @@ export const PactGlobe: React.FC = () => {
     <Lab x={kx + 20} y={ky - 46} t="climate" size={32} o={lab(c.clim - 0.6)} />
     <Lab x={kx + 20} y={ky - 4} t="a fixed share of computing" size={20} mono c={MIST} o={lab(c.fixed + 0.8)} />
     <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: lab(c.core)}}>The Pact's core · access in exchange for verification</div>
-    <Caption tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Earth: NASA Blue Marble and Black Marble.' : "Illustrative (this film's proposal). Earth: NASA Blue Marble and Black Marble."} />
+    <Caption tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Earth: NASA Blue Marble and Black Marble.' : "Illustrative (this film's proposal). Earth: NASA Blue Marble and Black Marble."} since={back > 0.5 ? t - c.sept - 0.1 : t > c.fixed ? t - c.fixed - 0.1 : t - AT} />
   </AbsoluteFill>;
 };
 

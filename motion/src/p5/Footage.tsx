@@ -26,7 +26,7 @@ export const Site: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L107
   return <F><Clip src="p5/housing_r6.mp4" push={0} origin="50% 40%" /><Floor />
     <Label t="30 to 50 % cheaper to build" sub="mid-2030s, in this version" o={fade(s, t30, t30 + 0.5) * (1 - fade(s, tRent - 0.8, tRent - 0.3))} />
     <Label t="renting or owning" o={fade(s, tRent - 0.3, tRent + 0.2)} />
-    <Caption t="30-50 %: this film's scenario (McKinsey 2019 puts modular savings at up to 20 % today)" o={fade(s, at + 0.4, at + 1)} /></F>; };
+    <Caption t="30-50 %: this film's scenario (McKinsey 2019 puts modular savings at up to 20 % today)" o={fade(s, at + 0.4, at + 1)} since={s - at - 0.4} plate /></F>; };
 
 // L109 "the office work that pays for mortgages"
 // 14 Dec: Geoff's own office clip (F35, tools/edit/supplied_14dec_b_media.py); the shot now ends on "while" (P5-011b takes over)
@@ -74,14 +74,14 @@ export const Cement: React.FC<P> = ({at}) => { const s = useT(at);
 export const Water: React.FC<P> = ({at}) => { const s = useT(at), tB = cue('L113', 'billion');
   return <F><Clip src="p5/water_s24.mp4" push={0} /><Floor />
     <Label t="about 2 billion people" sub="without safely managed drinking water" o={fade(s, tB, tB + 0.5)} />
-    <Caption t="2.1 billion: WHO/UNICEF Joint Monitoring Programme, 2025" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+    <Caption t="2.1 billion: WHO/UNICEF Joint Monitoring Programme, 2025" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate /></F>; };
 
 // L113 Spain at sixty cents, then the coastlines (NASA: astronaut photo, then Landsat 2023)
 export const AlmeriaIss: React.FC<P> = ({at}) => { const s = useT(at), t60 = cue('L113', 'sixty');
   return <F><Still25 img="p5/almeria_iss.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}<Floor />
     <Label t="southern Spain" o={fade(s, at + 0.4, at + 0.9) * (1 - fade(s, t60 - 0.6, t60 - 0.2))} />
     <Label t="about 60 ¢ a cubic metre" sub="desalinated water for farms, Almería" o={fade(s, t60 - 0.2, t60 + 0.3)} />
-    <Caption t="60 ¢: about €0.45-0.53/m³ (University of Almería; Carboneras plant)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+    <Caption t="60 ¢: about €0.45-0.53/m³ (University of Almería; Carboneras plant)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate /></F>; };
 export const Almeria: React.FC<P> = ({at}) => { const s = useT(at), tL = cue('L113', 'lined');
   return <F><Still25 img="p5/almeria_eo.jpg" push={0.1} drift={[0.01, 0.006]} /><Floor />
     <Label t="North Africa to the Gulf" sub="bare sand today, in this version lined with greenhouses" o={fade(s, tL - 0.2, tL + 0.4)} />

@@ -58,6 +58,7 @@ Part Seven grows from 249.9 s to 255.9 s, which is **6141 frames**.
 
 ## 5. Render job
 - `render_queue/held/9s0_P7_v12.sh` is a copy of done/9m5_P7_v11.sh with the version bumped to v12 and a new header. Frame count and VO mux come from vo/P7/lines.json, so **apply cta.diff in main before releasing it**. It is held, not queued.
+- There is one extra line in the job's public subset: `p6/stone_rock.jpg`. P7-022's stone texture (src/p7/Space.tsx Co2) is a 404 under the v11 job's subset (p7, earth, plates, burst). I saw the 404 in this preview too, so the stone pattern is missing from the preview; the v12 job fixes it.
 
 ## Open points for Geoff
 - The letter now has only about 2.6 s on screen before the card. The other option is to drop the letter when the card is on.

@@ -38,7 +38,7 @@ export const C_VO = ['L29', 'L31', 'L33', 'L35'];
 
 const clip = (src: string, caption?: string): React.FC<{t0: number}> => () => <AbsoluteFill style={{background: '#000'}}>
   <OffthreadVideo src={staticFile(src)} muted />
-  {caption && <Caption t={caption} />}
+  {caption && <Caption t={caption} plate />}
 </AbsoluteFill>;
 
 // placeholder label for a Geoff-sourced slot (null in slots.json once the real clip is in)

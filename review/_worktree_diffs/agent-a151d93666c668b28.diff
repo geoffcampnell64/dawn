@@ -1,0 +1,248 @@
+diff --git a/motion/src/open/OpeningFull.tsx b/motion/src/open/OpeningFull.tsx
+index 308e918..0aed34c 100644
+--- a/motion/src/open/OpeningFull.tsx
++++ b/motion/src/open/OpeningFull.tsx
+@@ -1,9 +1,9 @@
+ // The full opening, with the voice (re-cut 9 Dec per Geoff):
+ // Wells over the dawn limb -> (same shot) the night side as L1 begins -> Mission Control (thinking) -> the port control room
+ // -> palletising (physical) -> the researchers' survey (paper beat) -> the coin enters on "around" -> the burst starts on
+-// "well" and runs through the 2 s of no speech -> the Earth takes over and the title appears as L15 is spoken -> Part One.
++// "well" (v15: on L2's "in time") and runs through the 2 s of no speech -> the Earth takes over and the title appears as L15 is spoken -> Part One.
+ // Cut points are seconds into L01.mp3 from its word timings (vo/P1/words.json):
+-//   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "well" 19.40 · "there." ends 21.44
++//   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "flip." ends 17.04 (v15; L2's own clock: vo/P1/coldopen/L02.words.json)
+ // Coin: P1-004 (Blender) rendered; P1-004a (the hang) is its last test still until rendered.
+ // v10 (Geoff, review 3): the Wells shot rebuilt so both moves are plain to see (type/WellsEarth: one camera move from frame 0,
+ // ease-in to a constant rate; the key line bolds on a variable weight, a light sweep, then the rest dissolves word by word).
+@@ -15,6 +15,10 @@
+ // title comes from type/HeatFrames (CardSub).
+ // v09 (Geoff, 10 Dec): the Wells line bolds then brightens; the Earth eases into a constant slow spin; the survey's yellow
+ // highlighter as in Section A; the coin holds 3 frames longer into the burst (taken from the next holds, so the VO is unmoved).
++// v15 (14 Dec, new cold open, Geoff): L1 now stops on "coin flip." (L01.mp3 cut in the silence after it, short fade; "This film is
++// about..." is gone) and the new L2 (open/L02.mp3 = vo/P1/coldopen/L02.mp3) starts 0.55 s after "flip.", split in the silence after
++// "lives?" with 0.5 s more pause. The coin hangs through L2's question (open/coin_cont.mp4 re-timed by coin_remap.py, 256 frames) and the
++// burst starts on L2's "in time", so "and it lands well." rides the flashes. The title holds 1.0 s less (L17_AT = L15_AT + 4.6).
+ import React from 'react';
+ import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+ import {exitCurves} from '../cardout/CardExit';
+@@ -26,10 +30,16 @@ import {Burst, TitleMove, BURST_FRAMES, HOLDS} from './OpenBurst';
+ 
+ const sec = (s: number) => Math.round(s * FPS);
+ export const L1 = 9.0;                                         // the narration starts under the Wells line (it steps on it ~1.5 s)
+-const CUT = {think: 1.80, port: 4.0, phys: 7.71, paper: 11.42, coin: 15.10, burst: 19.40, lineEnd: 21.44};
+-export const BURST_AT = L1 + CUT.burst, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
++const CUT = {think: 1.80, port: 4.0, phys: 7.71, paper: 11.42, coin: 15.10, flip: 17.04};   // L01's clock; "flip." ends at 17.04
++const L01_OUT = 17.42;                                         // L01 stops here: "flip." has decayed by 17.29 (then digital silence to
++                                                               // "This" at 17.80); a 3-frame fade from 17.29, all inside the silence
++// L2 (L02.mp3's clock): starts `lead` s after "flip."; split at `split` s, in the silence between "lives?" (ends 4.08; audible to 3.86)
++// and "This" (4.40; audible from 4.38), with `gap` s of extra pause; the burst starts on "in" of "in time" (`inTime`, before the gap)
++export const L2V = {lead: 0.55, split: 4.2, gap: 0.5, inTime: 7.12};
++export const L02_AT = L1 + CUT.flip + L2V.lead;
++export const BURST_AT = L02_AT + L2V.gap + L2V.inTime, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
+ export const L15_AT = TITLE_AT + 0.5;                          // the title is spoken 0.5 s into the Earth (after ~3.2 s of no speech)
+-export const L17_AT = L15_AT + 5.6, END = L17_AT + 2.6 + 1.7;     // the title holds ~3.5 s after it is spoken; the card ~2.1 s after L17 (its exit)
++export const L17_AT = L15_AT + 4.6, END = L17_AT + 2.6 + 1.7;     // the title holds ~2.5 s after it is spoken (v15: 1.0 s less); the card ~2.1 s after L17 (its exit)
+ const XF = 1.2;                                                // title -> Part One: the heat bloom starts this long before L17
+ export const OPENING_FRAMES = sec(END);
+ // the card's exit (CardExit timing, opening clock): E = the end of L17's speech ("crossovers." 2.18 s in); Section A's first clip starts
+@@ -73,7 +83,10 @@ export const OpeningFull: React.FC = () => {
+         exitE={CARD_E - at(TITLE_AT) / FPS} exitN={CARD_N - at(TITLE_AT) / FPS} />)}
+       {seg(L17_AT - 0.3, END, <CardType />)}
+     </CardLayer>
+-    <Sequence from={at(L1)}><Audio src={staticFile('open/L01.mp3')} /></Sequence>
++    <Sequence from={at(L1)} durationInFrames={sec(L01_OUT)}>
++      <Audio src={staticFile('open/L01.mp3')} volume={(f) => Math.min(1, Math.max(0, (sec(L01_OUT) - f) / 3))} /></Sequence>
++    <Sequence from={at(L02_AT)} durationInFrames={sec(L2V.split)}><Audio src={staticFile('open/L02.mp3')} /></Sequence>
++    <Sequence from={at(L02_AT) + sec(L2V.split) + sec(L2V.gap)}><Audio src={staticFile('open/L02.mp3')} trimBefore={sec(L2V.split)} /></Sequence>
+     <Sequence from={at(L15_AT)}><Audio src={staticFile('open/L15.mp3')} /></Sequence>
+     <Sequence from={at(L17_AT)}><Audio src={staticFile('open/L17.mp3')} /></Sequence>
+   </AbsoluteFill>;
+diff --git a/review/coldopen/notes.md b/review/coldopen/notes.md
+new file mode 100644
+index 0000000..63d6f4f
+--- /dev/null
++++ b/review/coldopen/notes.md
+@@ -0,0 +1,40 @@
++# OPENING v15: new cold open (L1 to "coin flip." + L2), 14 Dec
++
++Files: `OPENING_v15_preview.mp4` (half scale, VO + fitted score + burst ticks), `coin_hang_sheet.jpg` (one frame every 0.5 s from "coin" to the burst, labelled with the word being spoken), `coldopen.diff` (motion/src + tools; applies to master a316714, checked with `git apply --cached --check`).
++
++## Timings (opening clock, 24 fps)
++| | v14 | v15 |
++|---|---|---|
++| coin enters ("around" cut, CUT.coin) | 24.08 s (f578) | same |
++| L01 stops | runs to "there." | cut at 26.417 s (L01 17.42 s), 3-frame fade from L01 17.29 s |
++| L02 starts | none | 26.583 s (f638), 0.54 s after "flip." (word end) |
++| L02 split, after "lives?" | none | at L02 4.208 s, +0.5 s pause: "This" at 31.48 s |
++| burst starts | 28.40 s on "well" (f682) | 34.21 s on "in (time)" (f821) |
++| title cut into the Earth | 33.13 s (f795) | 38.92 s (f934) |
++| L15 (title spoken) | 33.63 s | 39.42 s |
++| L17 (Part One) | L15 + 5.6 = 39.21 s | L15 + 4.6 = 44.00 s |
++| **OPENING length** | **1044 f = 43.50 s** | **1160 f = 48.33 s (+4.83 s)** |
++
++The Wells lead-in (L1 = 9.0 s) and everything before the coin are unchanged. The Part One card exit (CARD_E = L17 + 2.18, A_IN, CARD_N, END = L17 + 4.3) keeps the same timing relative to L17.
++
++## Word checks (measured on the rendered VO)
++- "flip." ends at 17.04 s in words.json, but its release is audible to 17.28 s. From 17.29 s there is digital silence (−87 dB) until "This" at 17.80 s. The cut at 17.42 s and its fade both fall inside that silence, so nothing is clipped and no "Th…" leaks in.
++- The audible gap from the end of "flip." to "Will" is about 0.32 s (the 0.55 s is counted from the words.json end). If it feels rushed, set `L2V.lead` to 0.75.
++- "lives?" is audible to 3.86 s and "This" starts at 4.38 s (words.json: 4.08 / 4.40). The split at 4.208 s lands in digital silence, so the pause is now about 1.0 s audible (0.82 s by the word timings).
++- "in" starts at 34.20 s and the burst at 34.208 s. "and it lands well." (35.12 to 36.20 s) plays over the flashes, and "well." ends 3.2 s before L15, the same gap as v14's "there.".
++
++## Coin (open/coin_cont.mp4, 256 frames = 243 to the burst + 13 of the burst's first beat)
++- The previous agent's clip had the right length (256 frames). Its code was lost, so I rebuilt `coin_remap.py` and regenerated the clip into the main tree. The result is near-identical to the previous agent's clip (mean frame difference below 0.5/255 from about 2 s on), and coin_cont_v14.mp4 is kept.
++- Remap: the entry speed is kept at v14's flick (2.5x) and the deceleration shape is solved from it (P = 6.51), so the coin slows by "coin flip." and then hangs through L2 at about ¼ speed. LAST = 133, VE, TAU and the push into the 720 px circle are unchanged. Its frame 243 matches v14's frame 104 (diff 0.4/255), so the burst's first circle (burst/x_coin_end.png) still lines up.
++- The 96 fps tail now starts at render frame 56 (v14: 112), because the slow part starts earlier. Re-make it with: `ffmpeg -i P1-004_v01.mp4 -vf "trim=start_frame=56:end_frame=139,setpts=PTS-STARTPTS,minterpolate=fps=96:mi_mode=mci" TAIL96.mp4`
++- What the sheet shows: heads on "flip.", tails (the skulls) through "which way it lands … lives?", edge-on on "This", then the coin rolls back to heads by "voice" and is square on "in time". No repeated frames, and no interpolation artefacts in the frames checked.
++
++## Score and SFX (tools/edit/mix_opening.py)
++- The cut times now come from `L2V` and `CUT.flip` in OpeningFull, and the 22 burst ticks follow the new burst (34.75 to 38.79 s).
++- Score fit: same arguments (LEAD 0.275). The script adds `title cut − (33.40 − LEAD)` = 5.79 s of the pre-burst pad by crossfading back in the score (2.5 s, equal power). It picks the jump point by matching chroma and level (27.08 → 21.28 s score clock, opening 26.8 s, just after L02 starts; match 0.95, level change under 2 dB). The burst run-up and the title hit are untouched. The hit lands at 38.96 s, 40 ms after the cut, the same offset as in v14. The fitted score is 48.33 s long, the same as the picture.
++- render_queue/held/9r0_OPENING_v15.sh: its audio steps work unchanged, so I did not edit it further.
++
++## For Geoff
++- **Title hold:** with 1.0 s taken off, the title fades in on L15 (39.4 s), is fully up from 41.1 s, and starts to fade at 41.8 s, about 0.2 s after "era." ends. It is fully readable for only about 0.7 s, against 1.7 s in v14. Worth a look in the preview.
++- Continuity at the join: OPENING's last frame matches teacher clip frame 23 (diff 2.6/255, about the clip's own frame-to-frame change), and SECTION-A picks the clip up at frame 24. The join stays continuous.
++- `npx tsc --noEmit -p .` passes.
+diff --git a/tools/edit/coin_remap.py b/tools/edit/coin_remap.py
+index 1d108fd..bad22e8 100644
+--- a/tools/edit/coin_remap.py
++++ b/tools/edit/coin_remap.py
+@@ -1,26 +1,33 @@
+ """One continuous coin shot from the P1-004 render, by editing alone (no re-render).
+-Time remap: the flick enters fast (~2.9x) and decelerates smoothly to a stop on heads, square to the lens (render frame
+-137), using a 96 fps motion-interpolated copy of the render for the slow end. Over the last second a gentle push centres the
++Time remap: the flick enters fast (2.5x) and decelerates smoothly to a coast on heads, square to the lens (render frame
++137), using a 96 fps motion-interpolated copy of the render for the slow end.
++v15 (14 Dec, new cold open): the shot now runs from "around" (L1) to L2's "in time", 243 frames instead of 104. The entry speed is
++kept (V0, the v14 flick) and the deceleration shape P is solved from it, so the coin slows within the first ~3 s (by "coin flip.")
++and then hangs through L2's question, still turning gently at ~1/4 speed, to the same end frame as v14 (LAST, VE, TAU and the push
++are unchanged, so the burst's first circle, open/coin_face_still.png, is unchanged). Over the last second a gentle push centres the
+ face at 720 px, ending at the burst's growth rate, so the burst's first circle is this exact frame.
+ Usage: python3 -I tools/edit/coin_remap.py P1-004.mp4 TAIL96.mp4 OUT.mp4 END.png
+-(TAIL96 = render frames 112-138 motion-interpolated to 96 fps: ffmpeg trim=start_frame=112:end_frame=139,minterpolate=fps=96:mi_mode=mci)"""
++(TAIL96 = render frames 56-138 motion-interpolated to 96 fps: ffmpeg trim=start_frame=56:end_frame=139,minterpolate=fps=96:mi_mode=mci;
++ v14 used 112-138: the longer hang reaches the slow end earlier)"""
+ import subprocess, sys, math
+ import numpy as np
+ from PIL import Image
+ src, tail, out, endpng = sys.argv[1:5]
+-T0 = 112
+-FPS, NB, HOLD0 = 24, 104, 13              # frames CUT.coin -> BURST_AT; the burst's first beat (the coin), which this clip now plays over
++T0 = 56                                   # the 96 fps tail starts here (below ~1x speed every output frame comes from it)
++FPS, NB, HOLD0 = 24, 243, 13              # frames CUT.coin -> BURST_AT (OpeningFull: at(BURST_AT) - at(L1 + CUT.coin) = 821 - 578; v14: 104);
++                                          # the burst's first beat (the coin), which this clip now plays over
+                                           # (13 since v09: Geoff, hang on the coin a few frames longer, still moving)
+ N = NB + HOLD0
+ LAST = 133                                # where the coast is at BURST_AT: heads, lit and readable (slightly oval)
+ VE = 0.25 * 24                            # it never stops: still turning at 1/4 speed (render frames per second) at BURST_AT,
+ TAU = 1.0                                 # then easing off a little more (time constant, s) until the cut to the network
+-P = 1.2                                   # deceleration shape
++V0 = 2.5 * 24                             # entry speed (render frames per second): the v14 flick
+ G = 0.05                                  # the burst's growth (per second)
+ C0, D0 = (961.5, 606.0), 679.0            # the coin face in render frame 134 (measured; width)
+ C1, D1 = (960.0, 540.0), 720.0            # the burst's shared circle
+-T, TP = (NB - 1) / FPS, NB / FPS          # remap end (frame 103); the push reaches 720 px on the burst's frame 0
+-V0 = VE + (LAST - VE * T) * (P + 1) / T   # start speed, so the integral lands on LAST
++T, TP = (NB - 1) / FPS, NB / FPS          # remap end (frame NB - 1); the push reaches 720 px on the burst's frame 0
++P = (V0 - VE) * T / (LAST - VE * T) - 1   # deceleration shape, so the integral lands on LAST (v14: P = 1.2, V0 = 61, over 104 frames)
++assert P > 0 and LAST - VE * T > 0
+ def read(path):
+     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+     fr = []
+@@ -29,7 +36,8 @@ def read(path):
+         if len(b) < 1920 * 1080 * 3: return fr
+         fr.append(b)
+ frames, tails = read(src)[:T0 + 1], read(tail)
+-print('src frames', len(frames), 'tail', len(tails))
++print('src frames', len(frames), 'tail', len(tails), 'P', round(P, 3))
++
+ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS), '-i', '-',
+                        '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+ TE = 1.25                                 # push duration
+@@ -40,7 +48,8 @@ for i in range(N):
+     else: s = LAST + VE * TAU * (1 - math.exp(-(u - T) / TAU))                         # coasting, never quite stopping
+     if s < T0: im = Image.frombytes('RGB', (1920, 1080), frames[int(round(s))])
+     else:                                 # slow end: blend the two nearest 96 fps frames (no repeated frames at low speed)
+-        q = min(len(tails) - 1.001, (s - T0) * 4); j = int(q); w = q - j
++        q = (s - T0) * 4; j = int(q); w = q - j
++        assert j + 1 < len(tails), 'TAIL96 too short: it must start at render frame T0'
+         a, b = (Image.frombytes('RGB', (1920, 1080), tails[k]) for k in (j, j + 1))
+         im = Image.blend(a, b, w)
+     x = min(1.0, max(0.0, (u - (TP - TE)) / TE))
+diff --git a/tools/edit/mix_opening.py b/tools/edit/mix_opening.py
+index 6eaf82d..38b0d96 100644
+--- a/tools/edit/mix_opening.py
++++ b/tools/edit/mix_opening.py
+@@ -1,24 +1,58 @@
+ """Mix the opening: VO (from the picture render) + score (ducked under the VO) + burst ticks on every burst cut.
+ Usage: python3 -I tools/edit/mix_opening.py PICTURE.mp4 SCORE.mp3 TICK.mp3 OUT.mp4 [MUSIC_LEAD_S]
+-MUSIC_LEAD_S trims the score's start so its title hit lands on the cut into the Earth (v3: hit at 33.40 s, cut at 33.125 s -> 0.275)."""
+-import re, subprocess, sys
++MUSIC_LEAD_S trims the score's start so its title hit lands on the cut into the Earth (v3: hit at 33.40 s, cut at 33.125 s -> 0.275).
++v15 (14 Dec, new cold open): the burst and the title cut come later (L2 + the coin hang), so the score is fitted to the picture: it plays
++as before up to the coin hang, then crossfades back by the extra time (the same pad, chroma-matched) so its hit still lands on the title
++cut; the burst's own run-up and everything after the hit play unchanged. With v14's timing the extra is 0 and nothing changes."""
++import math, re, subprocess, sys
+ from pathlib import Path
++import numpy as np
+ pic, score, tick, out = sys.argv[1:5]
+ LEAD = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
++HIT = 33.40                                              # OPEN_score_v3's title hit (score clock)
+ # timings straight from the picture's source, so the ticks can never drift from the cuts
+ SRC = Path(__file__).resolve().parents[2] / 'motion' / 'src' / 'open'
+ burst, full = (SRC / 'OpenBurst.tsx').read_text(), (SRC / 'OpeningFull.tsx').read_text()
+ HOLDS = [int(x) for x in re.search(r'HOLDS = \[([^\]]*)\]', burst).group(1).split(',')]
+-L1 = float(re.search(r'export const L1 = ([\d.]+)', full).group(1))
+-CB = float(re.search(r'burst: ([\d.]+)', full).group(1))
+-FPS, B0 = 24, round((L1 + CB) * 24)                     # Remotion's Sequence start frame (Math.round)
++obj = lambda name: {k: float(v) for k, v in re.findall(r'(\w+): ([\d.]+)', re.search(name + r' = \{([^}]*)\}', full).group(1))}
++L1, CUT, L2V = float(re.search(r'export const L1 = ([\d.]+)', full).group(1)), obj('const CUT'), obj('export const L2V')
++BURST_AT = L1 + CUT['flip'] + L2V['lead'] + L2V['gap'] + L2V['inTime']    # as OpeningFull (same order, so the same float)
++FPS = 24
++B0 = math.floor(BURST_AT * FPS + 0.5)                    # Remotion's Sequence start frame (Math.round)
+ cuts, f = [], B0
+ for h in HOLDS: f += h; cuts.append(f / FPS)              # a tick on every change of picture inside the burst
+-cuts = cuts[:-1]                                         # (the last change is into the Earth: the music's hit, no tick)
++TITLE = cuts[-1]                                         # the last change is into the Earth: the music's hit, no tick
++cuts = cuts[:-1]
+ n = len(cuts)
++# fit the score: EXTRA s more of the pre-burst pad, so the hit lands on the title cut
++EXTRA = TITLE - (HIT - LEAD)
++XF = 2.5                                                 # crossfade (s)
++SB = B0 / FPS + LEAD - EXTRA                             # the burst's start, score clock (the run-up from here is untouched)
++if EXTRA > 0.02:
++    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', score, '-ac', '1', '-ar', '22050', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
++    x, SR = np.frombuffer(raw, np.float32), 22050
++    def feat(t, w=2.0):                                  # chroma (pitch-class energy) and level around t
++        s, nf, acc = x[int((t - w / 2) * SR):int((t + w / 2) * SR)], 4096, np.zeros(12)
++        fr = np.fft.rfftfreq(nf, 1 / SR); m = (fr > 60) & (fr < 4000)
++        pc = (np.round(12 * np.log2(fr[m] / 440)) % 12).astype(int)
++        for i in range(0, len(s) - nf, nf // 2):
++            acc += np.bincount(pc, (np.abs(np.fft.rfft(s[i:i + nf] * np.hanning(nf))) ** 2)[m], 12)
++        return acc / np.linalg.norm(acc), 20 * np.log10(np.sqrt((s ** 2).mean()) + 1e-9)
++    def match(p):
++        (a, la), (b, lb) = feat(p), feat(p - EXTRA)
++        return a @ b - 0.01 * abs(la - lb)
++    # the jump (score clock P -> P - EXTRA) sits in the coin hang: after the coin enters, its crossfade over before the burst's run-up
++    lo, hi = max(CUT['coin'] + L1 + LEAD + XF / 2, EXTRA + XF / 2 + 1), SB - 0.3 - XF / 2
++    P = max(np.arange(lo, hi, 0.05), key=match)
++    print(f'score: +{EXTRA:.3f} s, jump at {P:.2f} -> {P - EXTRA:.2f} (score clock; opening {P - LEAD:.2f} s), match {match(P):.3f}')
++    music = (f'[1:a]atrim=start={LEAD},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[m1][m2]',
++             f'[m1]atrim=end={P - LEAD + XF / 2},asetpts=PTS-STARTPTS[p1]',
++             f'[m2]atrim=start={P - EXTRA - LEAD - XF / 2},asetpts=PTS-STARTPTS[p2]',
++             f'[p1][p2]acrossfade=d={XF}:c1=qsin:c2=qsin,volume=1.6[mus]')
++else:
++    music = (f'[1:a]atrim=start={LEAD},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=1.6[mus]',)
+ ins = ['-i', pic, '-i', score] + sum([['-i', tick] for _ in cuts], [])
+-fl = ['[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vo][sc]',
+-      f'[1:a]atrim=start={LEAD},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=1.6[mus]',
++fl = ['[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vo][sc]', *music,
+       '[mus][sc]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=400[duck]']
+ for i, t in enumerate(cuts):
+     g = 0.22 + 0.5 * (i / (n - 1)) ** 1.5                  # subtle at first, more present as the cuts quicken
+@@ -26,4 +60,4 @@ for i, t in enumerate(cuts):
+ fl.append(''.join(f'[t{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0[ticks]')
+ fl.append('[vo][duck][ticks]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]')
+ subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-t', subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', pic]).decode().strip(), out], check=True)
+-print('cuts', [round(c, 2) for c in cuts])
++print('burst', round(B0 / FPS, 3), 'title cut', round(TITLE, 3), 'cuts', [round(c, 2) for c in cuts])

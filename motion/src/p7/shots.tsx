@@ -8,13 +8,13 @@
 // 12 Dec paced narration: the cuts still written as numbers were measured on the old timeline, so they are wrapped in W7 (vo/P7/warp.json).
 import React from 'react';
 import {Card, CARD_END, NEXT_IN} from './Card';
-import {Drift, Leverage, Question, Zones} from './Code';
+import {Drift, Leverage, Zones} from './Code';
 import {Common, Lab139, Treaty} from './Civic';
 import {Failures} from './Failures';
 import {Languages} from './Languages';
 import {Co2, GapCloses, Probes, RingExo, SolarLens} from './Space';
 import {Control, RecordMap} from './Watch';
-import {ACT, Ballot, Inform, Letter} from './Act';
+import {ACT, Ballot, Inform, Letter, QuestionCard} from './Act';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
 import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Gas, Grid, Market, Meal, Lcrt, School, Units, Wasp, Whale} from './Footage';
 import {FPS, W7, cue, cueAfter, cueAny, lineStart} from './kit';
@@ -24,9 +24,14 @@ const at = (a: number, El: React.FC<{at: number}>): React.FC => () => <El at={a}
 
 // the close: the shot before the burst, the burst (its first frames iris that shot into the circle), then the coin
 // L147 re-recorded 11 Dec ("a child born in 2026"): the close's cuts follow its words (cues), same leads as the v03 cut.
+// v12 (14 Dec, Geoff's rewrite, take M1): "I made this film because the people I love will live through the next fifteen years, and so
+// will the people you love. In the version that goes well, a child ... We are still the ones deciding what comes next. ... It lands well
+// only if enough of us use our voice in time, starting with the people closest to us." "people" now first comes in "the people I love"
+// and "Humanity" is gone, so the meal and the chamber are found after the sentence before them (cueAfter). P7-024 (the dawn) holds
+// through "the people I love ... the people you love" with no cue of its own.
 export const NEWBORN_AT = cue('L147', 'child') - 0.29;  // P7-025 just before "a child"
-export const MEAL_AT = cue('L147', 'people') - 0.31;   // P7-026 just before "The people whose work"
-export const PRE_BURST = cue('L147', 'humanity') - 0.17; // P7-027 the chamber, voting, just before "Humanity"
+export const MEAL_AT = cueAfter('L147', ['people'], cue('L147', 'parents'), cue('L147', 'whose') - 0.55) - 0.31;   // P7-026 just before "The people whose work"
+export const PRE_BURST = cueAfter('L147', ['We', 'Humanity'], cue('L147', 'produce'), cue('L147', 'produce', 1, true) + 0.5) - 0.17;   // P7-027 the chamber, voting, just before "We are still"
 export const COIN_AT = cue('L147', 'coin') - 0.11;      // the coin arrives on "the coin is still in the air"
 export const BURST_AT = COIN_AT - BURST_REV_FRAMES / FPS;
 // batch 4 cues
@@ -42,10 +47,12 @@ const PROBES_AT = cueAfter('L143', ['In', 'By'], RINGEXO_AT + 3, RINGEXO_AT + 8)
 const GAP_AT = lineStart('L145') - 0.2;
 const CO2_AT = cueAny('L145', ['carbon'], GAP_AT + 7.4) - 0.31;
 const EXO_AT = cueAny('L145', ['telescope'], CO2_AT + 3.9) - 0.05;                      // +0.3 s to the CO2 drawdown (from the exoplanet still)
-// L137: the call to action, sorted by where the take says each step
+// L137: the call to action, sorted by where the take says each step. v12 (14 Dec, CTA option B): + the question card (Act.tsx
+// QUESTION_CARD) from just before "what"; L137's new last sentence ("Then talk about it ...") holds the beat's last shot to ACT.end.
 const L137_ROWS: Shot[] = (() => {
   const rows = [{id: 'P7-008i inform', a: ACT.inform, El: Inform}, {id: 'P7-008 letter', a: ACT.letter, El: Letter}, {id: 'P7-009v ballot', a: ACT.ballot, El: Ballot},
-    {id: 'P7-009a treaty', a: ACT.treaty, El: null}, {id: 'P7-009b grid', a: ACT.grid, El: null}].sort((x, y) => x.a - y.a);
+    {id: 'P7-009a treaty', a: ACT.treaty, El: null}, {id: 'P7-009b grid', a: ACT.grid, El: null},
+    ...(ACT.card !== null ? [{id: 'P7-008q question card', a: ACT.card, El: QuestionCard}] : [])].sort((x, y) => x.a - y.a);
   return rows.map((r, i) => { const b = i < rows.length - 1 ? rows[i + 1].a : ACT.end;
     const C: React.FC = r.El ? (() => { const E = r.El!; return () => <E at={r.a} end={b} />; })() : r.id === 'P7-009a treaty' ? at(r.a, Treaty) : at(r.a, Grid);
     return {id: r.id, a: r.a, b, C}; });

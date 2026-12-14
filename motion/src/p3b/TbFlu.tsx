@@ -43,7 +43,7 @@ export const Tb: React.FC = () => {
     <Lab x={112} y={672} t={fc > 0.6 ? '1 to 2 months' : ''} size={34} o={cal} />
     <Lab x={112} y={720} t="forecast · this film's scenario" size={19} mono c={MIST} o={cal} />
     <ForecastTag at={49.7} />
-    <Source t={cal < 0.5 ? 'Mycobacterium tuberculosis, scanning electron micrograph' : 'Today: WHO consolidated TB guidelines (6-month standard; 4-month rifapentine–moxifloxacin, Dorman et al., NEJM 2021) · forecast: this film\'s scenario'} />
+    <Source t={cal < 0.5 ? 'Mycobacterium tuberculosis, scanning electron micrograph' : 'Today: WHO consolidated TB guidelines (6-month standard; 4-month rifapentine–moxifloxacin, Dorman et al., NEJM 2021) · forecast: this film\'s scenario'} since={cal < 0.5 ? undefined : s - 49.55} plate={cal < 0.5} />
   </AbsoluteFill>;
 };
 

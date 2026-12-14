@@ -217,7 +217,7 @@ export const Capacity: React.FC<P> = ({at}) => {
     {k > 0 && <Label t={k === 4 && s > land[3] + 0.2 ? 'roughly doubling every year' : `${Ly} · ${v < 1 ? v.toFixed(2) : v.toFixed(1)} trillion hours a year`}
       sub={k === 4 && s > land[3] + 0.2 ? `${Ly} · ${v.toFixed(1)} trillion hours a year, ${Math.round(100 * v / ppl)} % of people's` : `${N[k - 1]} halls`}
       o={fade(s, land[0], land[0] + 0.3)} tr />}
-    <Caption t="Simulation, typical run that goes well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} />
+    <Caption t="Simulation, typical run that goes well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} since={s - at - 0.5} />
   </F>;
 };
 
@@ -269,7 +269,7 @@ export const Lines: React.FC<P> = ({at}) => {
     <Steps s={s} steps={[[t31 - 0.2, '2031 · about 1 million a year', `one robot off the line every ${Math.round(EVERY31)} seconds`],
       [tNear - 0.1, '2038 · nearly 500 million a year', `${Math.round(PER_S38)} every second · about 5 × the cars and trucks the world builds a year`]]} tr />
     <Caption t={`Simulation, typical run that goes well · robots built a year, all types (${B38.toFixed(0)} million in 2038) · cars and trucks: about 90 million a year (OICA, 2024)`} c={MIST}
-      o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tYr + 2, tYr + 3))} />
+      o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tYr + 2, tYr + 3))} since={s - at - 0.5} />
   </F>;
 };
 

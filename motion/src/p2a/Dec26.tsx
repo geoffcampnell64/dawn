@@ -107,7 +107,7 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
     </React.Fragment>)}
     {mono(GX, ROW[0].y + 316, '100 tries each', MIST, panel * smooth(u01(t, c.used, c.used + 0.4)), 20)}
     <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026, p. 34 · leaked-answer coding task: 59% on realistic variants, 17% on evaluation-like ones (before ablation) · tries: illustrative"
-      o={smooth(u01(t, at + 0.3, at + 0.8))} />
+      o={smooth(u01(t, at + 0.3, at + 0.8))} since={t - at - 0.3} />
   </PaperTable>;
 };
 
@@ -149,6 +149,6 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {mono(BOX.x, BOX.y - 56, 'what its AI agents do', '#A6CFDD', panel, 28)}
     {mono(BOX.x + 20, 676, 'what its staff read', EMB.hot, panel, 28)}
-    <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} />
+    <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} since={t - at - 0.3} />
   </PaperTable>;
 };

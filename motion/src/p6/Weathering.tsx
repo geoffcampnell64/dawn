@@ -100,7 +100,7 @@ export const IntoStone: React.FC<{at: number}> = ({at}) => {
     <Label t="rain + carbon dioxide: a weak acid" o={fade(s, C.ac - 0.2, C.ac + 0.4) * (1 - fade(s, C.ba - 0.8, C.ba - 0.4))} size={32} y={120} />
     <Label t="basalt: dark volcanic rock, rich in calcium and magnesium" o={fade(s, C.ba - 0.2, C.ba + 0.3) * (1 - fade(s, C.di - 0.4, C.di))} size={32} y={120} />
     <Label t="where acid water touches a crystal, the rock dissolves" o={fade(s, C.di, C.di + 0.4)} size={32} y={120} />
-    <Caption t="Water film and ions drawn in code" o={mac} />
+    <Caption t="Water film and ions drawn in code" o={mac} since={s - C.ba + 1.3} plate />
   </AbsoluteFill>;
 };
 
@@ -179,7 +179,7 @@ export const Crush: React.FC<{at: number}> = ({at}) => {
           <text x={X(k)} y={y + 40} fill={k === 4 ? CREST : MIST} fontSize={24} fontFamily={F_MACHINE} textAnchor={k === 0 ? 'start' : k === 4 ? 'end' : 'middle'}>{fmt(r.a)} m²</text>
         </g>; })}
     </svg>
-    <Caption t="Surface of 1 m³ cut into cubes of side d: 6 m² × (1 m ÷ d) · flour: grains of 0.1 mm, as assumed by Beerling et al. 2020 (Nature)" />
+    <Caption t="Surface of 1 m³ cut into cubes of side d: 6 m² × (1 m ÷ d) · flour: grains of 0.1 mm, as assumed by Beerling et al. 2020 (Nature)" plate />
   </AbsoluteFill>;
 };
 
@@ -238,7 +238,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={112} t="245 m × 245 m, drawn to scale" size={22} mono c={MIST} shadow o={fade(s, C.same + 0.4, C.runs + 0.2) * (s < C.crops - 0.15 ? 1 : 0)} />
     <Label t="it reacts within a few years" o={fade(s, C.few - 0.3, C.few + 0.2) * (1 - fade(s, C.crops - 0.4, C.crops))} size={32} top={152} />
     <Label t="and the crops get the minerals" o={fade(s, C.crops - 0.1, C.crops + 0.3)} size={32} y={120} />
-    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} top={206} />
+    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} since={s - C.same + 0.45} plate top={206} />
   </AbsoluteFill>;
 };
 
@@ -323,7 +323,7 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={112} t="spread at 40 t per hectare, it covers 5 million km²: about a third of the world's cropland" size={22} mono c={MIST} shadow o={fade(s, C.year - 0.4, C.year + 0.1)} />
     <Lab x={110} y={150} t="and again every year, for 100 to 250 years" size={30} shadow o={fade(s, C.hund - 0.3, C.hund + 0.2)} />
     <Caption t={onGlobe ? 'NASA Blue Marble · 20 billion t ÷ 40 t/ha = 5 million km² (field brief central estimate) · world cropland 1,573 million ha (FAO) · years: the film\'s estimate, linear axis'
-      : 'A hauler tipping crushed basalt in a quarry · supplied footage'} top={204} w={onGlobe ? 560 : 1640} />
+      : 'A hauler tipping crushed basalt in a quarry · supplied footage'} top={204} w={onGlobe ? 560 : 1640} since={onGlobe ? s - CUTS : undefined} plate={!onGlobe} />
   </AbsoluteFill>;
 };
 
@@ -386,16 +386,17 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
 // silos, a rail loop loading a unit train of hopper wagons (prep as Footage.tsx Coral). A depiction of the future, so it is marked
 // as P6 marks its simulated scenes: the source line names it "this film's future" (as the charts say "this film's simulation"), and
 // the film-wide SIMULATION tag (lib/SimTag, docs/viz_audit.md §8 lists 026b) sits top-right from "civilisation" to the last frame.
-// Motion: a slow lateral drift (no push): the frame trucks 48 px left at a constant speed (a 3 % overscan gives the room) while the
-// near benches slide over the far mill (2.5D); it never eases to a stop, so the silence at the end still moves.
+// 14 Dec (b): the still is replaced by Geoff's approved HappyWan Prime take made from it (public/p6/mj_quarry.mp4, tools/edit/
+// p6_mj_media.py --clips: the r2 take, frames 0-143 only, as a fifth truck appears after 6 s). A Clip with no added push (G1): the
+// trucks and the take's own slow move carry the close, so the silence at the end still moves. The 6 s take is shorter than the old
+// 7.8 s shot, so the cut moved later (p6/shots.tsx QUARRY_CUT, on "and robot-built industry"): 5.7 s, every frame played, no hold.
 export const FutureSlot: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), f = useCurrentFrame(), {durationInFrames} = useVideoConfig();
+  const s = useT(at);
   const civ = useMemo(() => cue('L133', 'civilisation'), []);
-  const tx = lerp(24, -24, f / Math.max(1, durationInFrames - 1));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `translateX(${tx.toFixed(2)}px) scale(1.03)`}}><Still25 src="p6/mj_quarry.jpg" push={0} drift={[-0.05, 0.004]} /></AbsoluteFill>
+    <Clip src="p6/mj_quarry.mp4" push={0} />
     <Shade />
-    <Caption t="A depiction of this film's future: a basalt quarry, grinding mill and rail loop at the scale of mining" o={fade(s, at + 0.3, at + 0.8)} top={64} />
+    <Caption t="A depiction of this film's future: a basalt quarry, grinding mill and rail loop at the scale of mining" o={fade(s, at + 0.3, at + 0.8)} since={s - at - 0.3} top={64} plate />
     <SimTag at={Math.max(0, civ - at - 0.1)} />
   </AbsoluteFill>;
 };

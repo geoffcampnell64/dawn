@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines. L135 starts at 3.5 s: 2.5 s hold after the Part card (Geoff, 10 Dec) so the opening graphic gets room. Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
+ "note": "Gap 0.7 s between lines. L135 starts at 3.5 s: 2.5 s hold after the Part card (Geoff, 10 Dec) so the opening graphic gets room. Holds may be added in the edit. | 14 Dec (CTA option B): L137 (option B) and L147 (Geoff's rewrite, take M1: 'the people I love ... starting with the people closest to us') re-recorded; old pre-pace takes kept as L137_v6.* and L147_v6.* here (other lines' starts unchanged: this file is the old timeline the warp maps from). | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
  "lines": [
   {
    "line": "L135",
@@ -14,42 +14,42 @@
    "line": "L137",
    "file": "L137.mp3",
    "start": 46.844,
-   "dur": 33.332,
+   "dur": 39.941,
    "holds": {}
   },
   {
    "line": "L139",
    "file": "L139.mp3",
-   "start": 81.177,
+   "start": 87.786,
    "dur": 9.482,
    "holds": {}
   },
   {
    "line": "L141",
    "file": "L141.mp3",
-   "start": 92.259,
+   "start": 98.868,
    "dur": 41.404,
    "holds": {}
   },
   {
    "line": "L143",
    "file": "L143.mp3",
-   "start": 134.663,
+   "start": 141.272,
    "dur": 59.376,
    "holds": {}
   },
   {
    "line": "L145",
    "file": "L145.mp3",
-   "start": 195.64,
+   "start": 202.249,
    "dur": 16.953,
    "holds": {}
   },
   {
    "line": "L147",
    "file": "L147.mp3",
-   "start": 213.593,
-   "dur": 34.351,
+   "start": 220.202,
+   "dur": 33.672,
    "holds": {}
   }
  ]

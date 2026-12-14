@@ -31,6 +31,6 @@ export const Corridor: React.FC<{t0: number}> = ({t0}) => {
       <Img src={staticFile('sectionB/b06_corridor.jpg')} style={{width: W, height: H}} />
       {canvas}
     </AbsoluteFill>
-    <Caption t={T >= cSrc ? '“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024' : ''} />
+    <Caption t={T >= cSrc ? '“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024' : ''} since={T - cSrc} plate />
   </AbsoluteFill>;
 };

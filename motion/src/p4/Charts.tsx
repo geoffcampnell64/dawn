@@ -11,7 +11,7 @@ import price from './price.json';
 import sim from './sim.json';
 import {DAY, DayTitle, FPS, HEAT, Placeholder, RECEDE, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
 
-const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean}> = ({t, c = DAY.mute, size = 17, hold = false}) => <g opacity={hold ? 1 : RECEDE(useCurrentFrame() / FPS)}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>;   // E1: recedes
+const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean; since?: number}> = ({t, c = DAY.mute, size = 17, hold = false, since}) => { const f = useCurrentFrame(); return <g opacity={hold ? 1 : RECEDE(since ?? f / FPS)}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>; };   // E1: recedes (`since`: seconds since the line appeared)
 const pathOf = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
 const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
 
@@ -212,7 +212,7 @@ export const Price: React.FC = () => {
     <Placeholder inset={[1250, 240, 560, 600]} t="exploded, rotating solar panel: glass, EVA, cells, EVA, backsheet, frame, junction box" note="Blender, Geoff's local session · docs/blender_prompts.md" />
     <DayTitle t={B > 0.5 ? 'The price of solar electricity' : 'The price of a solar panel'} sub={B > 0.5 ? 'US cents per kilowatt-hour from a new power plant · linear' : 'US dollars per watt of panel, adjusted for inflation · linear'} />
     <Svg><Src t={B > 0.5 ? 'Electricity from new plants: Lazard LCOE (v14, v15), yearly means, US, unsubsidised · record: Al Shuaibah PV tender, Saudi Arabia, 2021'
-      : 'Solar PV module prices: IRENA and Nemet (2009), via Our World in Data · 2024 US$ per watt · axis rescaled to 2010–2025 (same data)'} /></Svg>
+      : 'Solar PV module prices: IRENA and Nemet (2009), via Our World in Data · 2024 US$ per watt · axis rescaled to 2010–2025 (same data)'} since={B > 0.5 ? s - (C.and + C.sunny - 0.1) / 2 : undefined} /></Svg>
   </AbsoluteFill>;
 };
 

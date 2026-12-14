@@ -92,7 +92,7 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><g opacity={fade(t, at + 0.3, at + 0.8)}>
       <line x1={110} x2={110 + bar * s} y1={780} y2={780} stroke={WHITE} strokeWidth={2} /><line x1={110} x2={110} y1={772} y2={788} stroke={WHITE} strokeWidth={2} /><line x1={110 + bar * s} x2={110 + bar * s} y1={772} y2={788} stroke={WHITE} strokeWidth={2} /></g></svg>
     <Lab x={110} y={800} t={`${bar < 1 ? bar.toFixed(bar < 0.01 ? 3 : 2) : bar} AU${bar === 1 ? ' = the Sun to Earth' : ''}`} size={20} mono c={MIST} o={fade(t, at + 0.3, at + 0.8)} />
-    <Caption t="Solar gravitational lens: focal line from ~547 AU (Turyshev & Toth, NASA NIAC) · distances to scale; bend angles exaggerated (the real bend at the Sun's edge is 1.75 arcseconds) · Voyager 1: NASA/JPL" o={fade(t, at + 0.3, at + 0.8)} />
+    <Caption t="Solar gravitational lens: focal line from ~547 AU (Turyshev & Toth, NASA NIAC) · distances to scale; bend angles exaggerated (the real bend at the Sun's edge is 1.75 arcseconds) · Voyager 1: NASA/JPL" o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} />
   </AbsoluteFill>;
 };
 
@@ -142,7 +142,7 @@ export const RingExo: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={80} t="rebuilt: a planet around another star" size={34} o={fade(t, C.clearly - 0.2, C.clearly + 0.3) * (1 - fade(t, C.cont - 0.3, C.cont))} />
     <Lab x={110} y={80} t="continents, oceans, clouds" size={34} o={fade(t, C.cont - 0.2, C.cont + 0.3)} />
     <Lab x={1620} y={92} t={`reconstruction pass ${pi + 1} of ${passes.length}`} size={20} mono c={MIST} right o={fade(t, C.planet, C.planet + 0.3) * (1 - fade(t, C.clouds, C.clouds + 0.5))} />
-    <Caption t="Simulation, illustrative (after the NASA NIAC solar-gravitational-lens studies) · the planet: artist's concept of Kepler-186f, an Earth-size planet in its star's habitable zone (NASA Ames/SETI Institute/JPL-Caltech, T. Pyle; public domain)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="Simulation, illustrative (after the NASA NIAC solar-gravitational-lens studies) · the planet: artist's concept of Kepler-186f, an Earth-size planet in its star's habitable zone (NASA Ames/SETI Institute/JPL-Caltech, T. Pyle; public domain)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />
   </AbsoluteFill>;
 };
 
@@ -215,7 +215,7 @@ export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
     <Lab x={110} y={200} t="dozens more, bound for interstellar space" size={30} o={fade(t, C.fleet, C.fleet + 0.4)} />
     {VOYAGERS.map(([n, au, a]) => { const [x, y] = pos(au, a); return x > 100 && x < W - 200 && y > 260 && y < 860 ? <Lab key={n} x={x + 12} y={y - 26} t={`${n} · already there`} size={18} mono c="#C9C2B6" o={vo} shadow /> : null; })}
     <Lab x={PSX + 120 * s * 0.74 + 12} y={PSY + 120 * s * 0.67} t="heliopause · ~120 AU: interstellar space begins" size={18} mono c={HEAT.crest} o={fade(t, C.fleet - 0.4, C.fleet + 0.2)} shadow />
-    <Caption t="Europa Clipper (2030), JUICE (2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter (planned), New Horizons · interstellar probes: JHU APL study for NASA · solar-lens test mission: NASA JPL study · Voyagers: Dec 2026" top={250} o={fade(t, at + 0.3, at + 0.8)} />
+    <Caption t="Europa Clipper (2030), JUICE (2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter (planned), New Horizons · interstellar probes: JHU APL study for NASA · solar-lens test mission: NASA JPL study · Voyagers: Dec 2026" top={250} o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} />
   </AbsoluteFill>;
 };
 const COOL_P = '#3FA7C9', COOL_HI_P = '#A6CFDD';
@@ -288,7 +288,7 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(PHYS_X) - 10} y={RY + 22} t="physical · around 2040" size={20} mono c={WHITE} right o={crossed} />
     <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="machines pass people" size={32} right o={fade(t, C.pass, C.pass + 0.4) * (1 - fade(t, C.closes - 0.4, C.closes))} />
     {/* "the gap closes": cut (text audit: narration echo) */}
-    <Caption t={`This film's simulation (typical run that goes well, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t={`This film's simulation (typical run that goes well, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />
   </AbsoluteFill>;
 };
 

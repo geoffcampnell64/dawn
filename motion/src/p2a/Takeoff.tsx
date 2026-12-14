@@ -297,7 +297,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
   const kc = checking(t), kcx = gx(kc);
   const mk = {x: AX0 - 120, y: IY};                                                          // the makers, at the root of the intent line
   const nb = mpos(NG - 1), lc = lcam(t);
-  return <><Caption top={64} o={ax * L} t="Illustration, no simulation data: one mind = one model generation; spacing, sizes and drift drawn to show the argument" />
+  return <><Caption top={64} o={ax * L} since={t - L_IN0 - 0.2} t="Illustration, no simulation data: one mind = one model generation; spacing, sizes and drift drawn to show the argument" />
   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}><g transform={`translate(${W / 2 - lc.cx * lc.s} ${H / 2 - lc.cy * lc.s}) scale(${lc.s})`}>
     {/* time axis (linear), the whole lineage on Jan 2027 - Jul 2028 */}
     <g opacity={axT}>

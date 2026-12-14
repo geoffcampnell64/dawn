@@ -89,7 +89,7 @@ export const RecordMap: React.FC<{at: number}> = ({at}) => {
       the record<br /><span style={{color: MIST}}>{n.toLocaleString('en-GB')} people</span></div>
     <div style={{position: 'absolute', left: 110, top: 128, fontFamily: F_MACHINE, fontSize: 20, opacity: go}}>
       <span style={{color: EMB.hot}}>■ people</span><span style={{color: COOL_HI}}>   — where they went · ▬ what they said</span></div>
-    <Caption t="Illustrative: a city from above; every track and message kept by the systems that run it" o={fade(t, at + 0.3, at + 0.8)} />
+    <Caption t="Illustrative: a city from above; every track and message kept by the systems that run it" o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} />
   </AbsoluteFill>;
 };
 
@@ -107,6 +107,6 @@ export const Control: React.FC<{at: number}> = ({at}) => {
     </AbsoluteFill>
     <Shade />
     <Label t="seized by a government: a digital dictatorship" size={34} o={fade(t, C.seized - 0.2, C.seized + 0.4)} />
-    <Caption t="A surveillance control room (Pixabay 99048, JonnyWhatshisface) · on its monitors: the record, illustrative" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A surveillance control room (Pixabay 99048, JonnyWhatshisface) · on its monitors: the record, illustrative" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };

@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
-import {W6} from './kit';
+import {W6, cue} from './kit';
 import {Card, CARD_END} from './Card';
 import {Emissions, Ppm, Temp} from './Charts';
 import {Heat} from './Heat';
@@ -16,6 +16,7 @@ import {Boulder, Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, S
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const Todo = (label: string): React.FC => () => <AbsoluteFill style={{background: '#000', color: '#777', fontFamily: F_MACHINE, fontSize: 30, alignItems: 'center', justifyContent: 'center'}}>{label}</AbsoluteFill>;
 const at = (a: number, El: React.FC<{at: number}>): React.FC => () => <El at={a} />;
+const QUARRY_CUT = cue('L133', 'robot-built') - 0.3;                          // 14 Dec (b): the quarry clip's cut (P6-026a/b)
 
 export const SHOTS: Shot[] = [
   {id: 'P6-001/002 card + measured planet', a: 0, b: CARD_END, C: Card},
@@ -48,6 +49,8 @@ export const SHOTS: Shot[] = [
   // L133 re-take (path B wording): cut on "In the simulation", "It means", "That is", "and a civilisation"
   {id: 'P6-024 ppm', a: W6(217.84), b: W6(235.04), C: at(W6(217.84), Ppm)},
   {id: 'P6-025 a year of rock', a: W6(235.04), b: W6(242.88), C: at(W6(235.04), PullOut)},
-  {id: 'P6-026a size of all mining', a: W6(242.88), b: W6(247.6), C: at(W6(242.88), MiningBars)},
-  {id: 'P6-026b future operation (MJ quarry)', a: W6(247.6), b: W6(255.4), C: at(W6(247.6), FutureSlot)},
+  // 14 Dec (b): the quarry is now a 6 s clip (Weathering FutureSlot), so its cut moved from "and a civilisation" to "and robot-built
+  // industry" (0.14 s before "and"): 5.7 s, inside the take. The mining bars, complete by "today,", hold 2.1 s longer.
+  {id: 'P6-026a size of all mining', a: W6(242.88), b: QUARRY_CUT, C: at(W6(242.88), MiningBars)},
+  {id: 'P6-026b future operation (MJ quarry clip)', a: QUARRY_CUT, b: W6(255.4), C: at(QUARRY_CUT, FutureSlot)},
 ];

@@ -132,6 +132,6 @@ export const Sorting: React.FC<{at: number}> = () => {
       <div style={{fontFamily: F_MACHINE, fontSize: 21, color: PAPER, whiteSpace: 'nowrap', marginTop: 6}}>biting females at the July peak</div>
     </div>
     <Source t={back < 0.5 ? 'Debug (Verily) mosquito rearing, sorting and release · machine-vision overlay illustrative · Crawford et al., Nature Biotechnology 2020'
-      : 'Data: Crawford et al., Nature Biotechnology 38, 482–492 (2020), Source Data: 2018 BG-trap counts, weekly means · −95.5% = peak two-week suppression (95% CI 93.7–97.0), Suppl. Table 5'} w={760} />
+      : 'Data: Crawford et al., Nature Biotechnology 38, 482–492 (2020), Source Data: 2018 BG-trap counts, weekly means · −95.5% = peak two-week suppression (95% CI 93.7–97.0), Suppl. Table 5'} w={760} since={back < 0.5 ? undefined : s - 19.56} plate={back < 0.5} />
   </AbsoluteFill>;
 };

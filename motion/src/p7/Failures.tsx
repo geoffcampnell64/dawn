@@ -189,7 +189,7 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 56, color: WHITE}}>The runs that went badly</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{`${n(N)} of 10,000 simulated futures · each thread ends where that run first went badly`}</div>
     </div>
-    <Caption top={146} o={fade(t, at + 0.3, at + 1.0)} t={`Simulation, the Pact's policies, judged to 2040: ${n(N)} runs went badly (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
+    <Caption top={146} o={fade(t, at + 0.3, at + 1.0)} since={t - at - 0.3} t={`Simulation, the Pact's policies, judged to 2040: ${n(N)} runs went badly (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
     <SimTag at={1.0} />
   </AbsoluteFill>;
 };

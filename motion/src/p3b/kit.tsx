@@ -62,11 +62,13 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
 };
 
 // small mono source line: top-right, right-aligned under the SIMULATION slot (G9: nothing in the subtitle band; audit §5)
-// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
-// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
-export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean; hold?: boolean}> = ({t, dark, top = 88, w = 640, under, hold = false}) => {
-  const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s));
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength, holds 3.5 s and by 4.5 s after it FIRST
+// APPEARS drops to 45 % over charts and black grounds, 60 % over footage and photo plates (`plate`), so the held frame carries two
+// text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
+// first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
+export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
+export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean; hold?: boolean; since?: number; plate?: boolean}> = ({t, dark, top = 88, w = 640, under, hold = false, since, plate = false}) => {
+  const f = useCurrentFrame(), s = since ?? f / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s, plate));
   return <div style={{position: 'absolute', ...(under ? {left: 112, top: 168, maxWidth: 1100, textAlign: 'left'} : {right: 64, top, maxWidth: w, textAlign: 'right'}), fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.9,
     textShadow: dark ? undefined : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
 };

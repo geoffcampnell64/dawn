@@ -15,6 +15,15 @@ first take for P4-009, conformed / trimmed / graded with each section's existing
   p5/chem_mirror.jpg         P5-018: chem_modular.png, Lanczos x1.40, cropped so the seam between the centre module and the next one
                              (x 763 of 1456) lands on the frame's centre line, where the Mirror splits
   p5/lunar_massdriver.jpg    P5-030b: lunar_massdriver.png, cover 1920x1080, P5 grade, + depth map (Depth Anything V2 small) for 2.5D
+  p5/lunar_massdriver.mp4    P5-030b (14 Dec, replaces the still): the approved HappyWan Prime take made from it (gen/ambient/out), all
+                             193 frames at 24 fps (every frame played), cover 1920x1080, P5 grade, light grain as generated clips get
+                             (tools/gen/finish_clip.py alls=2; the assembly adds the rest)
+  p5/chem_mirror.mp4         P5-018 (14 Dec, replaces the still): the approved take made from chem_modular.png, same finish, cropped as
+                             chem_mirror.jpg (the take frames the still a little tighter: x1.0583 + crop 105,31 matches it within 2 px), so
+                             frame 0's module seam is on the centre line where the Mirror splits
+  p5/chem_mirror_hold.jpg    P5-018: the take's frame CHEM_HOLD (the split's last frame) for the mirrored half, held. The take orbits
+                             slowly right, so by then the seam has drifted CHEM_SEAM px left: this frame is cropped that much further
+                             left, which puts the seam back on the centre line
 Credits (footage only): docs/description_credits.md. Midjourney stills: no credit (STATUS.md).
 Usage: python3 -I tools/edit/supplied_14dec_media.py ROOT [name ...]   (no names = all; existing outputs are skipped)"""
 import subprocess, sys
@@ -79,3 +88,19 @@ def still(name, src, vf, depth=False):
 still('p5/sez_mosaic.jpg', MJ / 'sez_satellite.png', f'scale=2400:-2:flags=lanczos,unsharp=5:5:0.35,{G_P5}')
 still('p5/chem_mirror.jpg', MJ / 'chem_modular.png', f'scale=2038:1142:flags=lanczos,crop=1920:1080:108:31,unsharp=5:5:0.3,{G_P5}')
 still('p5/lunar_massdriver.jpg', MJ / 'lunar_massdriver.png', f'{FIT},unsharp=5:5:0.3,{G_P5}', depth=True)
+
+# 14 Dec: the approved ambient takes (G1: played as clips, no added push)
+GEN = ROOT / 'gen/ambient/out'; GEN_GRAIN = 'noise=alls=2:allf=t'
+CHEM_FIT = 'scale=2032:1143:flags=lanczos,crop=1920:1080:{x}:31'
+CHEM_HOLD, CHEM_SEAM = 155, 30      # Mirror: the split ends at shot frame 155 (tPact + 0.8 s); the seam is 30 px left of centre there
+o = PUB / 'p5/lunar_massdriver.mp4'
+if want('lunar_massdriver_clip') and (ONLY or not o.exists()):
+    enc(GEN / 'P5-030b_hwprime_lunar_0.mp4', o, f'setpts=N/(24*TB),{FIT},{G_P5},{GEN_GRAIN}')
+o = PUB / 'p5/chem_mirror.mp4'
+if want('chem_mirror_clip') and (ONLY or not o.exists()):
+    enc(GEN / 'P5-018_hwprime_chem_0.mp4', o, f'setpts=N/(24*TB),{CHEM_FIT.format(x=105)},unsharp=5:5:0.3,{G_P5},{GEN_GRAIN}')
+o = PUB / 'p5/chem_mirror_hold.jpg'
+if want('chem_mirror_clip') and (ONLY or not o.exists()):
+    run(['ffmpeg', '-v', 'error', '-y', '-i', str(GEN / 'P5-018_hwprime_chem_0.mp4'), '-vf',
+         f'select=eq(n\\,{CHEM_HOLD}),{CHEM_FIT.format(x=105 - CHEM_SEAM)},unsharp=5:5:0.3,{G_P5}', '-frames:v', '1', '-q:v', '2', str(o)])
+    print(o.relative_to(PUB))

@@ -53,10 +53,12 @@ export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: u
 // G9 (Review 6): `under` puts the line top-right, right-aligned under the SIMULATION tag (lib/SimTag), out of the subtitle band
 // QA 12 Dec (G9, Section C): `top` puts it top-left as the third line of a chart title block (x 110, under the ChartKit Title's
 // subtitle, as Section A's chart captions), `maxW` caps its width (wraps before a picture on the right).
-// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
-// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(lin(sec, 3.5, 4.5));
-export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number; hold?: boolean}> = ({t, o: o0 = 1, y = 34, under = false, top = false, maxW, hold = false}) => { const o = o0 * (hold ? 1 : RECEDE(useCurrentFrame() / FPS)); return (
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength, holds 3.5 s and by 4.5 s after it FIRST
+// APPEARS drops to 45 % over charts and black grounds, 60 % over footage and photo plates (`plate`), so the held frame carries two
+// text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
+// first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
+export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(lin(sec, 3.5, 4.5));
+export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o: o0 = 1, y = 34, under = false, top = false, maxW, hold = false, since, plate = false}) => { const f = useCurrentFrame(), o = o0 * (hold ? 1 : RECEDE(since ?? f / FPS, plate)); return (
   <div style={under ? {position: 'absolute', right: 56, top: 82, maxWidth: maxW ?? 1100, textAlign: 'right', padding: '3px 8px', background: 'rgba(0,0,0,0.72)', borderRadius: 3, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
     : top ? {position: 'absolute', left: 110, top: 184, maxWidth: maxW ?? W - 174, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
     : {position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>); };

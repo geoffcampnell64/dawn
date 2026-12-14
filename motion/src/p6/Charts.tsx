@@ -193,7 +193,7 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
     {stage !== 'history' && <SimTag at={(stage === 'sim' ? C.stay! : C.by!) - at} />}
     <Caption t={stage === 'history'
       ? 'Global Carbon Budget 2025 (Friedlingstein et al., ESSD), via Our World in Data · CO₂ from fossil fuels, industry and land-use change · linear axis'
-      : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation, typical run that goes well (not a forecast) · end of 2040: ${stage === 'removal' ? `emitted ${SEND.g.toFixed(1)} Gt, removed ${SEND.r.toFixed(1)} Gt` : `net ${SEND.e.toFixed(1)} Gt, peak ${PEAKQ.g.toFixed(1)} Gt in ${Math.floor(PEAKQ.x - 0.25)}`} · linear axis`} o={fade(s, at, at + 0.4)} />
+      : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation, typical run that goes well (not a forecast) · end of 2040: ${stage === 'removal' ? `emitted ${SEND.g.toFixed(1)} Gt, removed ${SEND.r.toFixed(1)} Gt` : `net ${SEND.e.toFixed(1)} Gt, peak ${PEAKQ.g.toFixed(1)} Gt in ${Math.floor(PEAKQ.x - 0.25)}`} · linear axis`} o={fade(s, at, at + 0.4)} since={s - at} />
   </AbsoluteFill>;
 };
 
@@ -273,7 +273,7 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
     <Lab x={xp(1870)} y={yp(0.75)} t="measured" size={22} mono c={MIST} o={snap(u01(head, 1872, 1880))} />{/* C3: timed by the pen */}
     <Caption t={accel && s > C.hansen - 0.3
       ? 'Hansen et al. 2025, "Global warming has accelerated" (Environment: Sci. & Policy for Sust. Dev.) · trends: least squares on HadCRUT5, this film'
-      : 'Met Office HadCRUT5, via Our World in Data · 2024: WMO State of the Global Climate 2024; Copernicus Global Climate Highlights 2024 · linear axis'} o={fade(s, at, at + 0.4)} />
+      : 'Met Office HadCRUT5, via Our World in Data · 2024: WMO State of the Global Climate 2024; Copernicus Global Climate Highlights 2024 · linear axis'} o={fade(s, at, at + 0.4)} since={accel && s > C.hansen - 0.3 ? s - C.hansen + 0.3 : s - at} />
   </AbsoluteFill>;
 };
 
@@ -381,6 +381,6 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
     <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · 1988" size={34} right o={fade(s, C.late, C.eighties)} shadow />
     {/* "far harder": cut (text audit: narration echo) */}
     <SimTag at={C.sim - at} />
-    <Caption t={`CO₂: NOAA GML monthly means, Mar 1958 to Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation, typical run that goes well (not a forecast), joined to the measured trend; peak about ${Math.round(PK.p / 5) * 5} ppm (${PK.p.toFixed(1)}) in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} w={1300} />
+    <Caption t={`CO₂: NOAA GML monthly means, Mar 1958 to Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation, typical run that goes well (not a forecast), joined to the measured trend; peak about ${Math.round(PK.p / 5) * 5} ppm (${PK.p.toFixed(1)}) in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} since={s - at} w={1300} />
   </AbsoluteFill>;
 };

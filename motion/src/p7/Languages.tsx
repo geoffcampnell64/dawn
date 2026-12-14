@@ -190,6 +190,6 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
       size={22} mono c={MIST} o={fade(t, C.communities, C.communities + 0.5)} />
     <Lab x={110} y={164} t="their own tutors · their stories recorded" size={22} mono c={WHITE} o={fade(t, C.build, C.build + 0.4) * (1 - fade(t, p0, p0 + 0.4))} />
     <Caption top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · endangered (threatened or worse): Glottolog AES (CC BY 4.0); Ethnologue (SIL) counts more than 4 in 10 · relief: NASA Blue Marble · tutors and recordings illustrative"
-      o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, z0, z0 + 0.5))} />
+      o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, z0, z0 + 0.5))} since={t - at - 0.3} />
   </AbsoluteFill>;
 };

@@ -97,6 +97,6 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
       {CLASSES.map(([t, c]) => <div key={t} style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6, fontFamily: F_MACHINE, fontSize: 18, color: WHITE}}>
         <div style={{width: 26, height: 16, background: c}} />{t}</div>)}
     </div>
-    <Caption t="Kong et al. 2026 (Zenodo 19898481), 15 CMIP6 models, middle-aged adults · physiology: Vecellio et al. 2022 · population: UN WPP 2024" o={fade(s, at, at + 0.5)} />
+    <Caption t="Kong et al. 2026 (Zenodo 19898481), 15 CMIP6 models, middle-aged adults · physiology: Vecellio et al. 2022 · population: UN WPP 2024" o={fade(s, at, at + 0.5)} since={s - at} />
   </AbsoluteFill>;
 };

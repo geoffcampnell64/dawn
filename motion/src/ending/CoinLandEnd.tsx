@@ -21,7 +21,7 @@ const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1],
 const Q_IN = 5.4, CITE_IN = 6.6, SHIFT = 330;
 
 /** src 'video': public/p7/coin_land.mp4 (the 1080p render, encoded); 'test': the low-res test frames (every 4th, held) */
-export const CoinLandEnd: React.FC<{src?: 'video' | 'test'; qv?: QV}> = ({src = 'video', qv = 'v0'}) => {
+export const CoinLandEnd: React.FC<{src?: 'video' | 'test'; qv?: QV}> = ({src = 'video', qv = 'widelit'}) => {
   const f = useCurrentFrame(), s = f / FPS;
   if (s >= CUT) return <AbsoluteFill style={{background: '#000'}} />;
   const push = 1 + 0.035 * s / CUT;                                                  // a slow push toward the coin
@@ -41,7 +41,7 @@ export const CoinLandEnd: React.FC<{src?: 'video' | 'test'; qv?: QV}> = ({src = 
 };
 
 // ---------------- the quote: typography options (Geoff 14 Dec: "more readable ... cool typography options") ----------------
-export type QV = 'v0' | 'editorial' | 'wide' | 'readalong' | 'stacked' | 'dawnlit';
+export type QV = 'v0' | 'editorial' | 'wide' | 'readalong' | 'stacked' | 'dawnlit' | 'widelit';
 const WORDS = 'I have no doubt that in reality the future will be vastly more surprising than anything I can imagine.'.split(' ');
 const PAPER = '#F3EEE6', GOLD = '#E9B872';
 const Cite: React.FC<{s: number; top: number; left?: number; size?: number}> = ({s, top, left = 140, size = 28}) =>
@@ -86,6 +86,18 @@ const Quote: React.FC<{qv: QV; s: number}> = ({qv, s}) => {
       {L('surprising', 112, 510, 1.0, {fontStyle: 'italic', color: GOLD})}
       {L('than anything I can imagine.', 52, 650, 1.6)}
       <Cite s={s} top={760} /></>;
+  }
+  if (qv === 'widelit') {   /* Geoff's pick (14 Dec): 2 + 5. The narrator's wide grotesk, light, "vastly more surprising" in bold, and the type catches
+     the coin's warm dawn light: a slow sweep from the right as it arrives, settling to warm paper with a gold edge on the right. Column 780 px
+     so the spinning coin never crosses it. */
+    const sweep = interpolate(s, [Q_IN, Q_IN + 2.4], [140, -20], clamp);
+    const lit: React.CSSProperties = {backgroundImage: `linear-gradient(100deg, ${PAPER} 0%, ${PAPER} ${sweep - 25}%, #FFE2B3 ${sweep}%, ${GOLD} ${sweep + 14}%, #FFE6C2 100%)`,
+      WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'};
+    return <>
+      <div style={{position: 'absolute', left: 110, top: 290, width: 720, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 58,
+        lineHeight: 1.17, letterSpacing: '-0.01em', opacity: o, filter: 'drop-shadow(0 0 14px rgba(0,0,0,0.95))', ...lit}}>
+        I have no doubt that in reality the future will be <span style={{fontWeight: 600}}>vastly more surprising</span> than anything I can imagine.</div>
+      <Cite s={s} top={740} left={110} /></>;
   }
   /* dawnlit: the type catches the same warm light as the coin, a slow sweep from the right as it arrives */
   const sweep = interpolate(s, [Q_IN, Q_IN + 2.2], [130, -30], clamp);

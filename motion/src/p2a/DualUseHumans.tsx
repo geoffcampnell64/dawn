@@ -193,7 +193,7 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
     {/* "one synthetic speaker, a video for each viewer": cut (text audit: restates L45) */}
     {/* "an AI plans the whole campaign": cut (text audit: restates L45) */}
     {/* "within reach of a small group": cut (text audit: restates L45) */}
-    <Caption tr top={64} maxW={930} t={toWall < 0.5 ? 'Illustration: every face and voice is synthetic; viewers, accounts and posts are invented · tailored persuasion: Salvi et al., "On the conversational persuasiveness of GPT-4", Nature Human Behaviour, 2025' : 'Illustrative numbers · troll farm: Internet Research Agency, hundreds of staff (US Senate Intelligence Committee, 2019)'} />
+    <Caption tr top={64} maxW={930} t={toWall < 0.5 ? 'Illustration: every face and voice is synthetic; viewers, accounts and posts are invented · tailored persuasion: Salvi et al., "On the conversational persuasiveness of GPT-4", Nature Human Behaviour, 2025' : 'Illustrative numbers · troll farm: Internet Research Agency, hundreds of staff (US Senate Intelligence Committee, 2019)'} since={toWall < 0.5 ? t - at : t - T_AI - 0.275} />
     <div style={{display: 'none'}}>{T_DO}</div>
   </AbsoluteFill>;
 };

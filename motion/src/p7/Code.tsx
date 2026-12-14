@@ -92,7 +92,7 @@ export const Drift: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={80} t="the slower failures" size={40} o={fade(t, C.slower, C.slower + 0.5)} />
     <Lab x={110} y={136} t={String(yr)} size={30} mono c={MIST} o={fade(t, C.slower + 0.2, C.slower + 0.6)} />
     <Lab x={330 - 7} y={975} t="people's checks" size={20} mono c={EMB.hot} o={fade(t, at + 0.8, at + 1.3) * (1 - 0.5 * u01(t, C.slower, C.slower + 1.2))} />
-    <Caption t="Simulation: the failure runs (racing labs) · illustrative" o={fade(t, at + 0.3, at + 0.8)} />
+    <Caption t="Simulation: the failure runs (racing labs) · illustrative" o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} />
   </AbsoluteFill>;
 };
 
@@ -214,11 +214,11 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
       <span style={{color: WHITE}}>zones at deepwater ports{t > C.robot - 0.4 ? ' · robot fleets' : ''}</span><span style={{color: EMB.hot}}>   ·   the largest cities</span></div>{/* text audit: no glyph swatches; each word in its own colour */}
     {PORTS.filter(([n]) => NAMED_PORTS.includes(n)).map(([n, la, lo], i) => { const p = proj([lo, la])!; return <div key={n} style={{position: 'absolute', left: p[0] + 16, top: p[1] + 12,
       fontFamily: F_MACHINE, fontSize: 16, color: '#E8EEF2', background: 'rgba(10,18,28,0.8)', padding: '1px 6px', borderRadius: 4, opacity: fade(t, C.zones + 0.2 + i * 0.05, C.zones + 0.6 + i * 0.05)}}>{n}</div>; })}
-    <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners and borders invented" o={fade(t, at + 0.3, at + 0.8)} top={240} />
+    <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners and borders invented" o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} top={240} />
   </AbsoluteFill>;
 };
 
-// ======================= P7-007a · "that leverage shrinks every year after 2029. The time to use it is before the laws are written."
+// ======================= P7-007a · "that leverage shrinks every year after 2029. The time to use your voice is before the laws are written."
 // The Gap Ruler, read as leverage: people's leverage (ember band, illustrative) full while the economy needs their work, then
 // shrinking year by year from 2029 as the machines take thinking work, then physical work; a bracket from today to 2030: the laws.
 const RL = 170, RR = 1750, RY = 640, RX0 = 2026, RX1 = 2042;
@@ -286,28 +286,12 @@ export const Leverage: React.FC<{at: number}> = ({at}) => {
     <Lab x={rx(TODAY)} y={RY - 318} t="Dec 2026 · today" size={20} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
     <Lab x={rx(2029) + 14} y={RY - 300} t="2029: shrinks every year after" size={22} mono c={WHITE} o={fade(t, C.after, C.nine + 0.2)} />
     <Lab x={rx(TODAY)} y={RY + 160} t="laws written before 2030" size={34} o={Math.max(kb > 0 ? 0.85 * Math.min(1, kb * 3) : 0, fade(t, C.laws - 0.1, C.written))} />{/* review #111: the bracket is labelled on its entrance */}
-    <Caption t="Illustrative: leverage shrinks from 2029, as machines take over much of the office work, and again as they pass people in physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} />
+    <Caption t="Illustrative: leverage shrinks from 2029, as machines take over much of the office work, and again as they pass people in physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} />
   </AbsoluteFill>;
 };
 
-// ======================= P7-008 · "Consider writing to whoever represents you with one question: what is your plan for sharing the gains
-// from AI before 2030?" The question, word by word on its words, in Archivo; held two seconds. The page breathes (slow push).
-const Q = ['What', 'is', 'your', 'plan', 'for', 'sharing', 'the', 'gains', 'from', 'AI', 'before', '2030?'];
-export const Question: React.FC<{at: number; end: number}> = ({at, end}) => {
-  const t = useT(at);
-  const times = useMemo(() => ([['what', 1], ['is', 2], ['your', 1], ['plan', 1], ['for', 1], ['sharing', 1], ['the', 4], ['gains', 1], ['from', 1], ['AI', 1], ['before', 2], ['twenty', 3]] as [string, number][])
-    .map(([w, n]) => cue('L137', w, n)), []);
-  const lead = cue('L137', 'Consider');
-  const k = lerp(1, 1.035, u01(t, at, end));
-  return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '40% 50%'}}>
-      <div style={{position: 'absolute', left: 160, top: 300, fontFamily: F_MACHINE, fontSize: 26, color: MIST, opacity: fade(t, lead, lead + 0.5)}}>one question, to whoever represents you</div>
-      <div style={{position: 'absolute', left: 150, top: 370, width: 1620, fontFamily: F_NARRATOR, fontWeight: 250, fontStretch: '118%', fontSize: 104, lineHeight: 1.12, color: WHITE, letterSpacing: '-0.01em'}}>
-        {Q.map((w, i) => <span key={i} style={{opacity: fade(t, times[i] - 0.05, times[i] + 0.2), color: w === '2030?' ? EMB.hot : WHITE}}>{w}{i < Q.length - 1 ? ' ' : ''}</span>)}
-      </div>
-    </AbsoluteFill>
-  </AbsoluteFill>;
-};
+// P7-008 the question: now Act.tsx (the letter, and the QUESTION_CARD card). The old "Consider writing ..." card was removed 14 Dec:
+// its cue word ("Consider") is not in any take since 11 Dec (3).
 
 // P7-009a treaty, P7-010 lab and P7-011 common ground: ./Civic.tsx (11 Dec, no minds: audit N14).
 

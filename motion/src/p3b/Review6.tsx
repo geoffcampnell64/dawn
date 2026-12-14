@@ -101,7 +101,7 @@ export const Cervical: React.FC = () => {
     <Lab x={990} y={780} t="screening" size={30} o={fade(s, 140.95, 141.2) * (1 - fade(s, 142.2, 142.45))} />
     <Lab x={1210} y={780} t="→ treatment" size={30} c={COOL} o={fade(s, 141.55, 141.8) * (1 - fade(s, 142.2, 142.45))} />
     <SimTag at={142.4} />
-    <Source t={away > 0.5 ? 'Pap smear drawn in code · vaccination, Odisha, India · DFID, CC BY-SA 2.0' : 'Deaths: WHO cervical cancer fact sheet (2022: ~350,000, 94% in low- and middle-income countries) · the fall: simulation'} />
+    <Source t={away > 0.5 ? 'Pap smear drawn in code · vaccination, Odisha, India · DFID, CC BY-SA 2.0' : 'Deaths: WHO cervical cancer fact sheet (2022: ~350,000, 94% in low- and middle-income countries) · the fall: simulation'} since={away > 0.5 ? s - 139.8 : s > 142.35 ? s - 142.35 : undefined} plate={away > 0.5} />
   </AbsoluteFill>;
 };
 const Cyto: React.FC<{s: number; o: number}> = ({s, o}) => {
@@ -205,7 +205,7 @@ export const Meds: React.FC<{at: number}> = () => {
       <div style={{marginTop: -84, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: up}}>1 in 2<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>by the mid-2030s · this film's scenario</div></div>
     </div>
     <SimTag at={w('L81', 'half') - 0.1} />
-    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: this film\'s scenario' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
+    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: this film\'s scenario' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} since={grid > 0.5 ? t - today - 0.2 : undefined} plate={grid <= 0.5} />
   </AbsoluteFill>;
 };
 

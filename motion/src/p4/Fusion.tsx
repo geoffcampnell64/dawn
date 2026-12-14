@@ -39,7 +39,7 @@ export const Hot: React.FC = () => {
         <Tag x={x - 130} y={yv(15) + 9} t="the Sun's core: ~15" size={28} anchor="end" c="#FFFFFF" />
         <Tag x={x - 130} y={(yv(15) + yv(150)) / 2} t="×10" size={48} anchor="end" c="#FFFFFF" /></g>
     </g></Svg>
-    <Source t={`${F12_PLASMA.caption} · Sun's core ≈ 15 million °C (NASA) · tokamak plasmas ≈ 150 million °C (ITER Organization)`} />
+    <Source t={`${F12_PLASMA.caption} · Sun's core ≈ 15 million °C (NASA) · tokamak plasmas ≈ 150 million °C (ITER Organization)`} plate />
   </AbsoluteFill>;
 };
 

@@ -17,10 +17,11 @@ const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0
 const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 const EMBER = ['#3a0f08', '#6d241c', '#ae2e1f', '#de531e', '#e46c26'];
 // G9 (Review 6): source lines sit under the chart title (third line of the title block), never in the subtitle band
-// visual tells E1 (14 Dec): read once, then recede to 45 % 3.5-4.5 s into the shot; `hold` opts out
+// visual tells E1 (14 Dec): read once, then recede to 45 % (charts) 3.5-4.5 s after the lines FIRST appear (`since`, default the
+// shot's clock); `hold` opts out
 const RECEDE = (sec: number) => 1 - 0.55 * (sec <= 3.5 ? 0 : sec >= 4.5 ? 1 : (sec - 3.5) * (sec - 3.5) * (3 - 2 * (sec - 3.5)));
-const Caption: React.FC<{lines: string[]; hold?: boolean}> = ({lines, hold = false}) => {
-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
+const Caption: React.FC<{lines: string[]; hold?: boolean; since?: number}> = ({lines, hold = false, since}) => {
+  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(since ?? f / FPS);
   return <g opacity={k}>{lines.map((t, i) => <Tag key={i} x={110} y={194 + i * 22} t={t} size={16} c={K.mist} mono />)}</g>;
 };
 

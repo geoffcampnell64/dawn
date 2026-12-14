@@ -14,7 +14,7 @@ export const Gas: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill><Still25 src="p7/gas.jpg" push={0} drift={[0, 0]} aspect={4 / 3} />{/* visual tells G2: held dead */}<Shade />
     <Label t="natural gas power plants built for the race keep running" o={fade(t, gas, gas + 0.5) * (1 - fade(t, climate - 0.4, climate))} size={36} />
     <Label t="the climate share of computing, never paid" o={fade(t, climate, climate + 0.5)} size={36} />
-    <Caption t="A natural-gas combined-cycle power plant (Wikimedia Commons, 'A view from a natural gas combined cycle power plant', CC BY-SA 4.0)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A natural-gas combined-cycle power plant (Wikimedia Commons, 'A view from a natural gas combined cycle power plant', CC BY-SA 4.0)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -25,7 +25,7 @@ export const Units: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Push src="p7/skid.jpg" k0={1.05} k1={1.08} origin="45% 45%" dx={-40} linear /><Shade />
     <Label t="a modular chemical plant makes the wrong thing" size={34} o={fade(t, at + 0.1, at + 0.5)} />
-    <Caption t="A process skid: pipework, flowmeters and pumps on one frame (Pixabay 2147446, Bru-nO)" o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t="A process skid: pipework, flowmeters and pumps on one frame (Pixabay 2147446, Bru-nO)" o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -34,7 +34,7 @@ export const Er2: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Clip src="p7/er2.mp4" push={0} origin="45% 55%" /><Shade />
     <Label t="the aerosol releases stop" size={34} o={fade(t, at + 0.1, at + 0.5)} />
-    <Caption t="NASA ER-2 high-altitude aircraft on the apron, NASA Armstrong, Palmdale (AFRC2023-13906, public domain)" o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t="NASA ER-2 high-altitude aircraft on the apron, NASA Armstrong, Palmdale (AFRC2023-13906, public domain)" o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -47,7 +47,7 @@ export const Market: React.FC<{at: number}> = ({at}) => {
   const work = cue('L137', 'work');
   return <AbsoluteFill><Clip src="p7/market_s24.mp4" push={0} origin="50% 50%" /><Shade />
     <Label t="the economy still runs on their work" size={36} o={fade(t, work - 1.2, work - 0.6)} />
-    <Caption t="A morning produce market, Vietnam (Pixabay 42932, MingMedia)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A morning produce market, Vietnam (Pixabay 42932, MingMedia)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -57,7 +57,7 @@ export const Grid: React.FC<{at: number}> = ({at}) => {
   const grid = cue('L137', 'grid');
   return <AbsoluteFill><Still25 src="p7/lineman.jpg" push={0.07} drift={[0.02, -0.006]} /><Shade />
     <Label t="permitting and grid reforms" size={36} o={fade(t, grid - 0.5, grid)} />
-    <Caption t="A WAPA lineman restoring power lines in Puerto Rico after Hurricane Maria, 2017 (US Department of Energy, public domain)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A WAPA lineman restoring power lines in Puerto Rico after Hurricane Maria, 2017 (US Department of Energy, public domain)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -68,7 +68,7 @@ export const School: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill><Clip src="p7/school.mp4" push={0} origin="35% 45%" /><Shade />
     <Label t="a tutor for every child" size={36} o={fade(t, tutor, tutor + 0.5) * (1 - fade(t, trans - 0.4, trans))} />
     <Label t="translation in the conversation" size={36} o={fade(t, trans, trans + 0.5)} />
-    <Caption t="A courtyard school, Pakistan (Pixabay 243610, ammarvid)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A courtyard school, Pakistan (Pixabay 243610, ammarvid)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -78,7 +78,7 @@ export const Elder: React.FC<{at: number; src: string; credit: string; from?: nu
   const rec = cue('L141', 'record');
   return <AbsoluteFill><Clip src={src} from={from} push={0} /><Shade />
     <Label t="recording the stories while the elders are alive" size={34} o={fade(t, rec - 0.3, rec + 0.3)} />
-    <Caption t={credit} o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t={credit} o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -105,7 +105,7 @@ export const Whale: React.FC<{at: number}> = ({at}) => {
     <Label t="decoding the clicks of sperm whales" size={34} o={fade(t, clicks - 0.3, clicks + 0.2) * (1 - fade(t, learn - 0.5, learn - 0.1))} />
     <Label t="what another intelligent species has been saying" size={34} o={fade(t, learn, learn + 0.5)} />
     <Caption t={t < eyeEnd ? 'A sperm whale, with its own sound: its clicks (David Trescot, Wikimedia Commons, CC BY-SA 3.0) · decoding: Project CETI (Sharma et al. 2024)'
-      : 'Sperm whale mother and calf off Mauritius (Gabriel Barathieu, Wikimedia Commons, CC BY-SA 2.0) · coda type: Gero et al. 2016'} o={fade(t, at + 0.2, at + 0.7)} />
+      : 'Sperm whale mother and calf off Mauritius (Gabriel Barathieu, Wikimedia Commons, CC BY-SA 2.0) · coda type: Gero et al. 2016'} o={fade(t, at + 0.2, at + 0.7)} since={t < eyeEnd ? t - at - 0.2 : t - eyeEnd} plate />
   </AbsoluteFill>;
 };
 
@@ -117,7 +117,7 @@ export const EpicMoon: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <Img src={staticFile('p7/epic_moon.jpg')} style={{position: 'absolute', width: 1440, height: 1440, left: 960 - 720 + lerp(40, -20, u), top: 540 - 720 + lerp(10, -10, u), transform: `scale(${lerp(0.9, 1.0, u)})`}} />
     <Lab x={110} y={80} t="the Moon's far side" size={36} o={fade(t, far, far + 0.4)} shadow />
-    <Caption t="The far side of the Moon crossing the Earth, NASA/NOAA DSCOVR EPIC, 16 July 2015 (public domain)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="The far side of the Moon crossing the Earth, NASA/NOAA DSCOVR EPIC, 16 July 2015 (public domain)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -136,7 +136,7 @@ export const Lcrt: React.FC<{at: number}> = ({at}) => {
     <Concept o={fade(t, at + 0.1, at + 0.5)} />
     <Label t="shielded from Earth's radio noise" size={34} o={fade(t, shield, shield + 0.4) * (1 - fade(t, listen - 0.6, listen - 0.2))} />
     <Label t="set to listen for the era before the first stars" size={34} o={fade(t, listen - 0.2, era)} />
-    <Caption t={LCRT_CREDIT} o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t={LCRT_CREDIT} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -145,7 +145,7 @@ export const Dextre: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Still25 src="p7/dextre.jpg" push={0} drift={[0, 0]} aspect={1.5} />{/* visual tells G2: held dead */}<Shade />
     <Label t="robots at work in orbit" size={34} o={fade(t, at + 0.2, at + 0.6)} />
-    <Caption t="Canadarm2 and Dextre, the station's robot arm and hand, above Cambodia at night, NASA ISS (iss073e0695937, 2025, public domain)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="Canadarm2 and Dextre, the station's robot arm and hand, above Cambodia at night, NASA ISS (iss073e0695937, 2025, public domain)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -154,7 +154,7 @@ export const Wasp: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Clip src="p7/wasp_s24.mp4" push={0.03} origin="70% 40%" />{/* 5.0 s clip, 5.11 s shot */}
     <Label t="the air of a planet around another star" size={34} o={fade(t, at + 0.2, at + 0.6)} />
-    <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -164,7 +164,7 @@ export const Ring: React.FC<{at: number}> = ({at}) => {
   const bends = cue('L143', 'bends');
   return <AbsoluteFill><Clip src="p7/ring.mp4" push={0} />
     <Label t="gravity bends light" size={34} o={fade(t, bends - 0.3, bends + 0.3)} />
-    <Caption t="An Einstein ring: a galaxy's light bent round a galaxy cluster, Hubble (GAL-CLUS-022058s; NASA/ESA, NASA SVS 13924)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="An Einstein ring: a galaxy's light bent round a galaxy cluster, Hubble (GAL-CLUS-022058s; NASA/ESA, NASA SVS 13924)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -185,7 +185,7 @@ export const Baby: React.FC<{at: number}> = ({at}) => {
   const longer = cue('L147', 'longer');
   return <AbsoluteFill><Clip src="p7/baby_s24.mp4" push={0} origin="40% 45%" />{/* 6.21 s clip, 7.38 s shot since the paced narration (was 0.92 for 6.66 s) */}<Shade /><Shade />
     <Label t="a far longer life than their parents" size={34} o={fade(t, longer - 0.4, longer + 0.2)} />
-    <Caption t="A newborn asleep (Pixabay 170134, fernando_Batista35)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="A newborn asleep (Pixabay 170134, fernando_Batista35)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
@@ -196,14 +196,14 @@ export const Meal: React.FC<{at: number}> = ({at}) => {
   const share = cue('L147', 'share');
   return <AbsoluteFill><Clip src="p7/meal_s24.mp4" push={0} origin="50% 55%" /><Shade />
     <Label t="sharing in what the machines produce" size={34} o={fade(t, share - 0.3, share + 0.3)} />
-    <Caption t="Three generations at one table (Pixabay 172667, Eaktas06)" o={fade(t, at + 0.2, at + 0.7)} />
+    <Caption t="Three generations at one table (Pixabay 172667, Eaktas06)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };
 
-// ---------- P7-027 "Humanity is still the one deciding what comes next" (the chamber; src set when the footage is in) ----------
+// ---------- P7-027 "We are still the ones deciding what comes next" (v12; was "Humanity is still the one deciding") (the chamber; src set when the footage is in) ----------
 export const Chamber: React.FC<{at: number; src: string; credit: string; still?: boolean}> = ({at, src, credit, still}) => {
   const t = useT(at);
   return <AbsoluteFill>{still ? <Still25 src={src} push={0.05} drift={[0.015, 0.003]} aspect={1.5} /> : <Clip src={src} push={0} />}<Shade />
-    <Caption t={credit} o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t={credit} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} plate />
   </AbsoluteFill>;
 };

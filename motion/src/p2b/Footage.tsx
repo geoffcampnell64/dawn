@@ -33,7 +33,7 @@ export const WhiteHouse: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Clip src="p2b/whitehouse.mp4" push={0} origin="50% 45%" />{shade}
     <Label t="the same government" o={fadeIn(f, 50)} />
-    <Caption shade t="The White House, Washington" o={fadeIn(f, 50)} /></AbsoluteFill>;
+    <Caption shade t="The White House, Washington" o={fadeIn(f, 50)} since={(f - 50) / FPS} plate /></AbsoluteFill>;
 };
 export const Commerce: React.FC = () => {
   const f = useCurrentFrame();
@@ -41,18 +41,18 @@ export const Commerce: React.FC = () => {
   // stone behind them smeared as they slid). A flat wall has no parallax to give: a plain slow push, centred on the door.
   return <AbsoluteFill><Push src="commerce" push={0.035} origin="52% 62%" />{shade}
     <Label t="export controls" o={fadeIn(f, 2)} />
-    <Caption shade t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption shade t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
 };
 export const Plant: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Clip src="p2b/plant.mp4" push={0} origin="70% 30%" />{shade}
-    <Label t="power-plant permits" o={fadeIn(f, 2)} /><Caption shade t="A nuclear power station, time-lapse" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Label t="power-plant permits" o={fadeIn(f, 2)} /><Caption shade t="A nuclear power station, time-lapse" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
 };
 export const Pentagon: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Still src="pentagon" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}{shade}
     <Label t="defence contracts" o={fadeIn(f, 2)} />
-    <Caption shade t="The Pentagon, 15 May 2023 (DoD photo, Staff Sgt. John Wright) · CDAO frontier-AI awards to four labs, July 2025" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption shade t="The Pentagon, 15 May 2023 (DoD photo, Staff Sgt. John Wright) · CDAO frontier-AI awards to four labs, July 2025" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
 };
 
 // ---------- L53: the longer list (each item lights in a running list, top right) ----------
@@ -66,7 +66,7 @@ const List: React.FC<{k: number}> = ({k}) => {
 };
 const Item: React.FC<{k: number; label: string; cap: string; children: React.ReactNode; labelAt?: number}> = ({k, label, cap, children, labelAt = 0}) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} />{cap && <Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} />}</AbsoluteFill>;
+  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} />{cap && <Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} plate />}</AbsoluteFill>;
 };
 export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
   <Still src="hall" push={0.08} drift={[0.035, 0.004]} /></Item>;
@@ -91,7 +91,7 @@ export const Work: React.FC<{cuts: number[]}> = ({cuts}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     {WORK.map(([src], i) => <Sequence key={src} from={at[i]} durationInFrames={(i < 2 ? at[i + 1] : durationInFrames) - at[i]}>
       <WorkClip src={`p2b/${src}`} /></Sequence>)}
-    {shade}<Caption shade t={WORK[k][1]} />
+    {shade}<Caption shade t={WORK[k][1]} since={s - [0, ...cuts][k]} plate />
   </AbsoluteFill>;
 };
 const WorkClip: React.FC<{src: string}> = ({src}) => {
@@ -110,7 +110,7 @@ export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
     {shade}
     <Label t="the intelligence curse" o={smooth(u01(s, 0.25, 0.75)) * (1 - smooth(u01(s, cut - 0.35, cut)))} />
     <Label t="after the resource curse" o={smooth(u01(s, cut + 0.1, cut + 0.5))} />
-    <Caption shade t={s < cut ? "An oil refinery · 'The Intelligence Curse', L. Drago and R. Laine (2025)" : 'An oil field in the desert, gas flares burning'} o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Caption shade t={s < cut ? "An oil refinery · 'The Intelligence Curse', L. Drago and R. Laine (2025)" : 'An oil field in the desert, gas flares burning'} o={fadeIn(f, 2)} since={s < cut ? s : s - cut} plate /></AbsoluteFill>;
 };
 
 // ---------- L59: a guaranteed job; Alaska ----------
@@ -119,12 +119,12 @@ export const Trail: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Clip src="p2b/civic_care_s24.mp4" push={0} />{shade}
     <Label t="a job for anyone who wants one" o={fadeIn(f, 8)} />
-    <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" o={fadeIn(f, 8)} /></AbsoluteFill>;
+    <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" o={fadeIn(f, 8)} since={(f - 8) / FPS} plate /></AbsoluteFill>;
 };
 export const Juneau: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Still src="juneau" push={0.07} drift={[0.03, 0.01]} />{shade}
-    <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} /></AbsoluteFill>;
+    <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
 };
 
 // ---------- P2-049: the coin, in first sunrise light; it never lands; its rim becomes Part Three's limb ----------

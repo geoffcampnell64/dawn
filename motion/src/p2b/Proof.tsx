@@ -57,6 +57,6 @@ export const Proof: React.FC = () => {
     <Lab x={TC.x} y={TC.y + TC.h + 14} t="agreed by both sides" size={22} mono c={EMB.hot} o={a(cAgreed)} />
     <Lab x={x + s / 2} y={y + s + 26} t="weights, code, data: never revealed" size={22} mono c={WHITE} center o={shut} />
     <Lab x={SL.x} y={SL.y + 96} t="the other side checks the proof" size={20} mono c={MIST} o={a(cItself)} />
-    <Caption t="Illustrative. Cryptographic proofs (e.g. zero-knowledge proofs) can show a model passed an agreed test without revealing it (US–China verification paper, SAIF et al., Nov 2026)." o={a(AT, 0.3)} />
+    <Caption t="Illustrative. Cryptographic proofs (e.g. zero-knowledge proofs) can show a model passed an agreed test without revealing it (US–China verification paper, SAIF et al., Nov 2026)." o={a(AT, 0.3)} since={t - AT} />
   </AbsoluteFill>;
 };

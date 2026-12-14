@@ -101,6 +101,6 @@ export const Dividend: React.FC = () => {
     <Lab x={CH.r - 10} y={CH.t - 44} t="full dividend" size={30} right o={a(c.full)} />
     <Lab x={CH.l + 20} y={CH.t - 66} t="measured by an independent statistical agency: each crossing triggers a step" size={22} mono c={WHITE} o={agency} />
     <Lab x={CH.l + 20} y={CH.t - 36} t="no vote needed at the worst moment" size={22} mono c={MIST} o={a(c.fight - 0.6)} />
-    <Caption t="Proposal, illustrative: no amounts or dates are implied" o={a(AT, 0.3)} />
+    <Caption t="Proposal, illustrative: no amounts or dates are implied" o={a(AT, 0.3)} since={t - AT} />
   </AbsoluteFill>;
 };

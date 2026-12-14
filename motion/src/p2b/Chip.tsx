@@ -51,6 +51,6 @@ export const Chip: React.FC = () => {
       <div style={{opacity: sig, marginTop: 18}}><span style={{color: MIST}}>SIGNATURE </span>{hex(8)}…{hex(8, 31)}</div>
       <div style={{opacity: smooth(u01(t, cPass + 0.8, cPass + 1.1)), marginTop: 18, display: 'inline-block', border: `2px solid ${WHITE}`, padding: '2px 12px', fontSize: 24, transform: `scale(${1.15 - 0.15 * snap(u01(t, cPass + 0.8, cPass + 1.05))})`}}>{locked ? 'VERIFIED · like a passport' : ''}</div>
     </div>
-    <Caption t={`Read-out illustrative. Proposals: CNAS, "Secure, Governable Chips" (2024); US Chip Security Act (bill, 2025). ${CHIP.credit}`} o={light} />
+    <Caption t={`Read-out illustrative. Proposals: CNAS, "Secure, Governable Chips" (2024); US Chip Security Act (bill, 2025). ${CHIP.credit}`} o={light} since={t - AT} />
   </AbsoluteFill>;
 };

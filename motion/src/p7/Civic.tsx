@@ -75,7 +75,7 @@ export const Treaty: React.FC<{at: number}> = ({at}) => {
     <Lab x={TRAY[0].x} y={TY + TH + 14} t="lab A's chips" size={20} mono c={MIST} o={lo} />
     <Lab x={TRAY[1].x} y={TY + TH + 14} t="lab B's chips" size={20} mono c={MIST} o={lo} />
      <Lab x={W / 2} y={TY - 70} t="inspectors swap sides" size={20} mono c={EMB.hot} center o={fade(t, C.rivals, C.rivals + 0.4)} />
-    <Caption t="The Pact (Part Two): chips that prove where they are, checked by rivals · illustrative" o={fade(t, at + 0.2, at + 0.7)} left={160} top={186} />
+    <Caption t="The Pact (Part Two): chips that prove where they are, checked by rivals · illustrative" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} left={160} top={186} />
   </AbsoluteFill>;
 };
 
@@ -157,7 +157,7 @@ export const Lab139: React.FC<{at: number}> = ({at}) => {
     <Lab x={1480} y={470} t="whistleblower protections" size={30} o={fade(t, C.whistle + 0.2, C.exist) * (1 - fade(t, C.racing - 0.3, C.racing))} />
     <Lab x={FX} y={FY + FH + 24} t="racing past what it can make safe" size={30} c={WHITE} o={fade(t, C.racing, C.safe) * (1 - fade(t, C.leave - 0.2, C.leave + 0.2))} />
     <Lab x={1330} y={600} t="leave publicly, together" size={34} o={fade(t, C.publicly, C.coll)} />
-    <Caption t="California SB 53 (2025) protects frontier-lab employees who report catastrophic risks · 'A Right to Warn about Advanced Artificial Intelligence', open letter by 13 current and former lab employees, June 2024" o={fade(t, at + 0.4, at + 1.0)} top={92} />
+    <Caption t="California SB 53 (2025) protects frontier-lab employees who report catastrophic risks · 'A Right to Warn about Advanced Artificial Intelligence', open letter by 13 current and former lab employees, June 2024" o={fade(t, at + 0.4, at + 1.0)} since={t - at - 0.4} top={92} />
   </AbsoluteFill>;
 };
 
@@ -280,6 +280,6 @@ export const Common: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={80} t="statements, and the group's approval" size={40} o={fade(t, C.statements, C.statements + 0.5) * lo} />
     <Lab x={110} y={136} t="the group liked the AI's better" size={30} o={fade(t, C.liked, C.liked + 0.5) * lo} />
     <Lab x={110} y={80} t="millions of people, one by one" size={40} o={fade(t, C.millions, C.millions + 0.6)} />
-    <Caption t={t < C.tools ? 'Tessler et al., "AI can help humans find common ground in democratic deliberation", Science (2024): groups of UK participants preferred the AI\'s statements to human mediators\' 56% of the time · statement text and approvals illustrative' : 'Illustrative'} o={fade(t, C.study - 0.2, C.study + 0.4)} />
+    <Caption t={t < C.tools ? 'Tessler et al., "AI can help humans find common ground in democratic deliberation", Science (2024): groups of UK participants preferred the AI\'s statements to human mediators\' 56% of the time · statement text and approvals illustrative' : 'Illustrative'} o={fade(t, C.study - 0.2, C.study + 0.4)} since={t < C.tools ? t - C.study + 0.2 : t - C.tools} />
   </AbsoluteFill>;
 };

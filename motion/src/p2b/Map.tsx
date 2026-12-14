@@ -134,7 +134,7 @@ export const Clusters: React.FC = () => {
     <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: ims ? 0 : tally}}>
       {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting</div>
     <Caption t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'
-      : 'Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; rings = sites not in the data, counted per country. Hidden run: illustrative.'} o={a(AT, 0.3)} />
+      : 'Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; rings = sites not in the data, counted per country. Hidden run: illustrative.'} o={a(AT, 0.3)} since={net > 0.5 ? t - cAnd - 0.15 : t - AT} />
   </AbsoluteFill>;
 };
 
@@ -177,6 +177,6 @@ export const Egress: React.FC = () => {
     <div style={{position: 'absolute', left: LX - 160, top: 820, width: 320, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: meter}}>
       outbound {count.toFixed(1)} TB<br /><span style={{color: MIST, fontSize: 20}}>{t > cWithout ? 'counted, never touched' : 'measuring'}</span></div>
     <Lab x={1520} y={320} t="untouched" size={22} mono c={MIST} o={a(cTouch - 0.3)} />
-    <Caption t="Illustrative: inspectors measure a data centre's outbound traffic without access to its contents" o={a(AT, 0.3)} />
+    <Caption t="Illustrative: inspectors measure a data centre's outbound traffic without access to its contents" o={a(AT, 0.3)} since={t - AT} />
   </AbsoluteFill>;
 };

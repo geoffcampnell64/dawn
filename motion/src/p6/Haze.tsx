@@ -87,6 +87,6 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
     <div style={{position: 'absolute', left: ML + 24, top: MT + MH - 168, padding: '14px 22px', background: 'rgba(14,18,28,0.82)', opacity: cool}}>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE}}>about half a degree cooler</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: '#E6DDD0', marginTop: 4}}>global average, 1992</div></div>
-    <Caption t="Aerosol: NASA SAGE II, 1020 nm optical depth (NASA Earth Observatory), redrawn · SO₂: Bluth et al. 1992 · cooling: Hansen et al. 1992; USGS Fact Sheet 113-97" o={fade(s, at, at + 0.4)} />
+    <Caption t="Aerosol: NASA SAGE II, 1020 nm optical depth (NASA Earth Observatory), redrawn · SO₂: Bluth et al. 1992 · cooling: Hansen et al. 1992; USGS Fact Sheet 113-97" o={fade(s, at, at + 0.4)} since={s - at} />
   </AbsoluteFill>;
 };

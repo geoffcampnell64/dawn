@@ -76,6 +76,6 @@ export const Pacing: React.FC = () => {
         <Lab x={mx} y={r.y + PH + 22} t="the fastest takeoffs" size={24} mono c={C.machine_cool} o={a(AT + 0.4)} center />
         <Lab x={X0 + Math.ceil(r.v) * STEP + 10} y={r.y + PH / 2 - 28} t={r.val} size={42} o={a(i ? c.eight : c.three, 0.3)} />
       </React.Fragment>; })}
-    <Caption t="Median delay in the fastest-takeoff cases · Jones et al., Anthropic Institute Working Paper 2026-04, Table 1 (economic model) · a page = 30 days" o={a(AT + 0.3)} />
+    <Caption t="Median delay in the fastest-takeoff cases · Jones et al., Anthropic Institute Working Paper 2026-04, Table 1 (economic model) · a page = 30 days" o={a(AT + 0.3)} since={t - AT - 0.3} />
   </AbsoluteFill>;
 };

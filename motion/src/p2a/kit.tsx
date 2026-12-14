@@ -33,11 +33,13 @@ export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      //
 // small mono source caption. G9 (docs/viz_audit.md §5, 11 Dec): out of the subtitle band. Default: one line under the
 // title block, top-left (x 110, y 172; titles and footage labels sit at x 110, y 64). `tr`: top-right, right-aligned under
 // the SIMULATION tag's place (x 1856, y 92). `top` moves it for a frame whose top-left is taken.
-// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
-// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false}) => {
-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength, holds 3.5 s and by 4.5 s after it FIRST
+// APPEARS drops to 45 % over charts and black grounds, 60 % over footage and photo plates (`plate`), so the held frame carries two
+// text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
+// first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
+export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
+export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false, since, plate = false}) => {
+  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(since ?? f / FPS, plate);
   return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
     fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.88 * o * k,
     padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;

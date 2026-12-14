@@ -108,7 +108,7 @@ export const Pfd: React.FC = () => {
         <span style={{display: 'inline-block', width: 16, height: 16, background: STEEL, marginRight: 10, verticalAlign: -2}} />1 square = the whole Alaska Permanent Fund<span style={{color: MIST}}> · $91.9 billion (30 June 2026)</span></div>
       <div style={{position: 'absolute', left: G.x, top: G.y + 18 * (G.cell + G.gap) + 8, width: 1200, fontFamily: F_MACHINE, fontSize: 22, color: WHITE, opacity: a(cRes)}}>
         <span style={{display: 'inline-block', width: 16, height: 16, background: EMB.ember, marginRight: 10, verticalAlign: -2}} />{Math.round(fill)} squares = the world's labour income, one year<span style={{color: MIST}}> · about $58 trillion (2024, estimate)</span></div>
-      <Caption t="Fund: Alaska Permanent Fund Corporation, audited fund balance, 30 June 2026. Labour income: ILO labour income share 2024 (52.5%) × World Bank world GDP 2024 ($111.3 trillion), estimate." />
+      <Caption t="Fund: Alaska Permanent Fund Corporation, audited fund balance, 30 June 2026. Labour income: ILO labour income share 2024 (52.5%) × World Bank world GDP 2024 ($111.3 trillion), estimate." since={t - cAI - 0.3} />
     </div>}
   </AbsoluteFill>;
 };

@@ -71,11 +71,13 @@ export const cueAfter = (L: string, ws: string[], t0: number, fallback: number, 
 // small mono source caption, bottom-left (house rule)
 // G9 (docs/viz_audit.md §5; 11 Dec (2)): out of the subtitle band, one line under the title / label block, top-left (x 110, y 180)
 // `left` (QA 12 Dec, additive): for a shot drawn inside a frame that starts right of x 110
-// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
-// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
-export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110, hold = false}) => {
-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength, holds 3.5 s and by 4.5 s after it FIRST
+// APPEARS drops to 45 % over charts and black grounds, 60 % over footage and photo plates (`plate`), so the held frame carries two
+// text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
+// first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
+export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
+export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110, hold = false, since, plate = false}) => {
+  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(since ?? f / FPS, plate);
   return <div style={{position: 'absolute', left, top, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o * k,
     textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>;
 };

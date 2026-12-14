@@ -172,7 +172,7 @@ export const PactMap: React.FC = () => {
     <Lab x={hx} y={hy - 30} t="US–China AI dialogue: incidents reported, government to government" size={20} mono c={MIST} center o={lab(c.chan + 0.3) * (1 - lab(c.fixed - 0.3, 0.5))} />
     <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: lab(c.core)}}>The Pact's core · access in exchange for verification</div>
     </div>
-    <Caption tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Map: NASA Blue Marble, north-polar view.' : "Illustrative (this film's proposal); data-centre regions approximate. Map: NASA Blue Marble, north-polar view."} />
+    <Caption tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Map: NASA Blue Marble, north-polar view.' : "Illustrative (this film's proposal); data-centre regions approximate. Map: NASA Blue Marble, north-polar view."} since={back > 0.5 ? t - c.sept - 0.1 : t > c.fixed - 0.1 ? t - c.fixed + 0.1 : t - AT} />
   </AbsoluteFill>;
 };
 

@@ -602,7 +602,7 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
     </Svg>
     {/* G9/G10 (Review 6): captions top-right under the SIMULATION tag, which holds while the simulated count is on screen */}
     <Caption under t="Dario Amodei, “Machines of Loving Grace”, Oct 2024" o={capA} />
-    <Caption under t="simulation, typical run that goes well · halls and model generations illustrative" o={capB} />
+    <Caption under t="simulation, typical run that goes well · halls and model generations illustrative" o={capB} since={u - U.first + 0.8} />
     {/* "illustrative · the internet, simplified": cut (text audit) */}
     {rd > 0 && <div style={{opacity: rd}}><SimTag at={0} /></div>}
     {/* L23 r7 take: "Many people call that point AGI, artificial general intelligence." The ladder's AGI definition (Premise.tsx DEFS)

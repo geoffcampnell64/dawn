@@ -1,0 +1,1282 @@
+diff --git a/motion/node_modules b/motion/node_modules
+new file mode 120000
+index 0000000..f721d93
+--- /dev/null
++++ b/motion/node_modules
+@@ -0,0 +1 @@
++/home/user/Dawn/motion/node_modules
+\ No newline at end of file
+diff --git a/motion/src/p2a/Dec26.tsx b/motion/src/p2a/Dec26.tsx
+index 90978e2..d8932f7 100644
+--- a/motion/src/p2a/Dec26.tsx
++++ b/motion/src/p2a/Dec26.tsx
+@@ -106,7 +106,7 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
+       {mono(GX + 10 * CELL + 22, r.y + 200, 'leaked answer', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
+     </React.Fragment>)}
+     {mono(GX, ROW[0].y + 316, '100 tries each', MIST, panel * smooth(u01(t, c.used, c.used + 0.4)), 20)}
+-    <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026, p. 34 · leaked-answer coding task: 59% on realistic variants, 17% on evaluation-like ones (before ablation) · tries: illustrative"
++    <Caption since={t - (at + 0.3)} tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026, p. 34 · leaked-answer coding task: 59% on realistic variants, 17% on evaluation-like ones (before ablation) · tries: illustrative"
+       o={smooth(u01(t, at + 0.3, at + 0.8))} />
+   </PaperTable>;
+ };
+@@ -149,6 +149,6 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
+     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+     {mono(BOX.x, BOX.y - 56, 'what its AI agents do', '#A6CFDD', panel, 28)}
+     {mono(BOX.x + 20, 676, 'what its staff read', EMB.hot, panel, 28)}
+-    <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} />
++    <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" since={t - (at + 0.3)} o={smooth(u01(t, at + 0.3, at + 0.8))} />
+   </PaperTable>;
+ };
+diff --git a/motion/src/p2a/DesignEngine.tsx b/motion/src/p2a/DesignEngine.tsx
+index 96a357e..60ae791 100644
+--- a/motion/src/p2a/DesignEngine.tsx
++++ b/motion/src/p2a/DesignEngine.tsx
+@@ -120,7 +120,7 @@ export const DesignEngine: React.FC<{at: number}> = ({at}) => {
+   return <AbsoluteFill>
+     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+     {mono(110, 52, 'one design engine, two targets', WHITE, head, 32)}
+-    <Caption top={104} o={head} t="Illustrative · a real precedent: Urbina et al., Nature Machine Intelligence (2022): a drug-discovery model, pointed the other way, proposed toxic molecules" />
++    <Caption top={104} since={t - (at + 0.15)} o={head} t="Illustrative · a real precedent: Urbina et al., Nature Machine Intelligence (2022): a drug-discovery model, pointed the other way, proposed toxic molecules" />
+     {/* target labels (box headers) */}
+     {mono(TX + 16, Y1 + 12, 'target: a disease protein', PROT, tgt1 * dim1, 22)}
+     {mono(TX + 16, Y2 + 12, 'target: human cells', EMB.hot, tgt2, 22)}
+diff --git a/motion/src/p2a/DualUseHumans.tsx b/motion/src/p2a/DualUseHumans.tsx
+index 1bd2d3c..f69da4b 100644
+--- a/motion/src/p2a/DualUseHumans.tsx
++++ b/motion/src/p2a/DualUseHumans.tsx
+@@ -193,7 +193,7 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
+     {/* "one synthetic speaker, a video for each viewer": cut (text audit: restates L45) */}
+     {/* "an AI plans the whole campaign": cut (text audit: restates L45) */}
+     {/* "within reach of a small group": cut (text audit: restates L45) */}
+-    <Caption tr top={64} maxW={930} t={toWall < 0.5 ? 'Illustration: every face and voice is synthetic; viewers, accounts and posts are invented · tailored persuasion: Salvi et al., "On the conversational persuasiveness of GPT-4", Nature Human Behaviour, 2025' : 'Illustrative numbers · troll farm: Internet Research Agency, hundreds of staff (US Senate Intelligence Committee, 2019)'} />
++    <Caption since={toWall >= 0.5 ? t - (T_AI + 0.27) : undefined} tr top={64} maxW={930} t={toWall < 0.5 ? 'Illustration: every face and voice is synthetic; viewers, accounts and posts are invented · tailored persuasion: Salvi et al., "On the conversational persuasiveness of GPT-4", Nature Human Behaviour, 2025' : 'Illustrative numbers · troll farm: Internet Research Agency, hundreds of staff (US Senate Intelligence Committee, 2019)'} />
+     <div style={{display: 'none'}}>{T_DO}</div>
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2a/Fallbacks.tsx b/motion/src/p2a/Fallbacks.tsx
+index aa2d01c..aadde25 100644
+--- a/motion/src/p2a/Fallbacks.tsx
++++ b/motion/src/p2a/Fallbacks.tsx
+@@ -95,7 +95,7 @@ export const Autonomy: React.FC<{at: number}> = ({at}) => {
+   const t = at + useCurrentFrame() / FPS;
+   return <AbsoluteFill>
+     <Clip src="p2a/perdix.mp4" push={0} origin="50% 50%" />
+-    <Caption shade o={u01(t, at + 0.6, at + 1.1)} t="US DoD Directive 3000.09 (2023): autonomous weapon systems must allow 'appropriate levels of human judgment over the use of force' · footage: Perdix autonomous drone swarm test, China Lake, 2016 (US DoD)" />
++    <Caption shade since={t - (at + 0.6)} o={u01(t, at + 0.6, at + 1.1)} t="US DoD Directive 3000.09 (2023): autonomous weapon systems must allow 'appropriate levels of human judgment over the use of force' · footage: Perdix autonomous drone swarm test, China Lake, 2016 (US DoD)" />
+   </AbsoluteFill>;
+ };
+ 
+@@ -105,7 +105,7 @@ export const Uncrewed: React.FC<{at: number}> = ({at}) => {
+   const t = at + useCurrentFrame() / FPS;
+   return <AbsoluteFill>
+     <Clip src="p2a/drone.mp4" push={0} origin="50% 55%" />
+-    <Caption shade o={u01(t, at + 0.3, at + 0.8)} t="An uncrewed Global Hawk lands with no one aboard · NASA, Wallops, 2013" />
++    <Caption shade since={t - (at + 0.3)} o={u01(t, at + 0.3, at + 0.8)} t="An uncrewed Global Hawk lands with no one aboard · NASA, Wallops, 2013" />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p2a/Papers.tsx b/motion/src/p2a/Papers.tsx
+index 260be81..2b3e570 100644
+--- a/motion/src/p2a/Papers.tsx
++++ b/motion/src/p2a/Papers.tsx
+@@ -85,7 +85,7 @@ const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra
+     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
+     {band && <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgb(10,9,8) 0px, rgb(10,9,8) 200px, rgba(10,9,8,0) 238px)', bottom: 'auto', height: 240}} />}
+     {band && <Timeline t={t} />}
+-    {caps.map((c, i) => t >= c.t0 && t < c.t1 && <Caption key={i} top={band ? 150 : 40} t={c.s} o={Math.min(u01(t, c.t0, c.t0 + 0.4), 1 - u01(t, c.t1 - 0.3, c.t1))} shade={!band} />)}
++    {caps.map((c, i) => t >= c.t0 && t < c.t1 && <Caption key={i} top={band ? 150 : 40} t={c.s} since={t - c.t0} o={Math.min(u01(t, c.t0, c.t0 + 0.4), 1 - u01(t, c.t1 - 0.3, c.t1))} shade={!band} />)}
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p2a/Takeoff.tsx b/motion/src/p2a/Takeoff.tsx
+index 32e110b..1853407 100644
+--- a/motion/src/p2a/Takeoff.tsx
++++ b/motion/src/p2a/Takeoff.tsx
+@@ -297,7 +297,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number;
+   const kc = checking(t), kcx = gx(kc);
+   const mk = {x: AX0 - 120, y: IY};                                                          // the makers, at the root of the intent line
+   const nb = mpos(NG - 1), lc = lcam(t);
+-  return <><Caption top={64} o={ax * L} t="Illustration, no simulation data: one mind = one model generation; spacing, sizes and drift drawn to show the argument" />
++  return <><Caption top={64} since={t - (L_IN0 + 0.2)} o={ax * L} t="Illustration, no simulation data: one mind = one model generation; spacing, sizes and drift drawn to show the argument" />
+   <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: L}}><g transform={`translate(${W / 2 - lc.cx * lc.s} ${H / 2 - lc.cy * lc.s}) scale(${lc.s})`}>
+     {/* time axis (linear), the whole lineage on Jan 2027 - Jul 2028 */}
+     <g opacity={axT}>
+diff --git a/motion/src/p2a/kit.tsx b/motion/src/p2a/kit.tsx
+index d9dd7e9..bb21f01 100644
+--- a/motion/src/p2a/kit.tsx
++++ b/motion/src/p2a/kit.tsx
+@@ -35,9 +35,13 @@ export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      //
+ // the SIMULATION tag's place (x 1856, y 92). `top` moves it for a frame whose top-left is taken.
+ // visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+ // 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false}) => {
+-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
++// 14 Dec follow-up: the recede counts from when the line FIRST APPEARS. `since` = seconds since it appeared, in the caller's own
++// clock (e.g. since={s - a} for o={fade(s, a, b)}); left out, the line is taken to be there from the shot's first frame. It holds
++// full strength 3.5 s, then eases down by 4.5 s. `plate`: the line sits over footage or a photo plate, so it recedes only to 60 %
++// (45 % over charts and black grounds, where it still reads).
++export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
++export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false, since, plate = false}) => {
++  const k = hold ? 1 : RECEDE(since ?? useCurrentFrame() / FPS, plate);
+   return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
+     fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.88 * o * k,
+     padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
+diff --git a/motion/src/p2b/Chip.tsx b/motion/src/p2b/Chip.tsx
+index e607862..d9590e1 100644
+--- a/motion/src/p2b/Chip.tsx
++++ b/motion/src/p2b/Chip.tsx
+@@ -51,6 +51,6 @@ export const Chip: React.FC = () => {
+       <div style={{opacity: sig, marginTop: 18}}><span style={{color: MIST}}>SIGNATURE </span>{hex(8)}…{hex(8, 31)}</div>
+       <div style={{opacity: smooth(u01(t, cPass + 0.8, cPass + 1.1)), marginTop: 18, display: 'inline-block', border: `2px solid ${WHITE}`, padding: '2px 12px', fontSize: 24, transform: `scale(${1.15 - 0.15 * snap(u01(t, cPass + 0.8, cPass + 1.05))})`}}>{locked ? 'VERIFIED · like a passport' : ''}</div>
+     </div>
+-    <Caption t={`Read-out illustrative. Proposals: CNAS, "Secure, Governable Chips" (2024); US Chip Security Act (bill, 2025). ${CHIP.credit}`} o={light} />
++    <Caption t={`Read-out illustrative. Proposals: CNAS, "Secure, Governable Chips" (2024); US Chip Security Act (bill, 2025). ${CHIP.credit}`} since={t - AT} o={light} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Dec26.tsx b/motion/src/p2b/Dec26.tsx
+index bce92e5..aa2d488 100644
+--- a/motion/src/p2b/Dec26.tsx
++++ b/motion/src/p2b/Dec26.tsx
+@@ -94,7 +94,7 @@ export const Delay: React.FC = () => {
+     <Lab x={X0 + PW / 2} y={R2 + 3} t="days 1-30" size={22} mono center c={WHITE} o={r2} />
+     <Lab x={X0 + PW + 48} y={R2 + 34} t="14 days" size={42} c={WHITE} o={done2} />
+     <Lab x={X0 + PW + 48} y={R2 + 92} t="before it is used to improve the next" size={22} mono c={C.machine_cool} o={a(c.improve - 0.1)} />
+-    <Caption tr shade top={44} maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" o={a(AT + 0.3)} />
++    <Caption tr shade top={44} maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" since={t - (AT + 0.3)} o={a(AT + 0.3)} />
+   </PaperTable>;
+ };
+ 
+@@ -128,6 +128,6 @@ export const Metr: React.FC = () => {
+     <Lab x={LABB.x + 20} y={LABB.y - 52} t="Anthropic" size={32} c={WHITE} o={panel} />
+     <Lab x={LABB.x + 20} y={LABB.y + LABB.h + 24} t="METR: outside evaluators" size={28} c={EMB.hot} o={panel} />
+     <Lab x={LABB.x + 20} y={LABB.y + LABB.h + 70} t="access comparable to an employee's" size={28} c={WHITE} o={a(c.comp - 0.1)} />
+-    <Caption tr shade maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), p. 21 · lab and evaluators: illustrative" o={a(METR_AT + 0.3)} />
++    <Caption tr shade maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), p. 21 · lab and evaluators: illustrative" since={t - (METR_AT + 0.3)} o={a(METR_AT + 0.3)} />
+   </PaperTable>;
+ };
+diff --git a/motion/src/p2b/Dividend.tsx b/motion/src/p2b/Dividend.tsx
+index d6731c6..2affee8 100644
+--- a/motion/src/p2b/Dividend.tsx
++++ b/motion/src/p2b/Dividend.tsx
+@@ -101,6 +101,6 @@ export const Dividend: React.FC = () => {
+     <Lab x={CH.r - 10} y={CH.t - 44} t="full dividend" size={30} right o={a(c.full)} />
+     <Lab x={CH.l + 20} y={CH.t - 66} t="measured by an independent statistical agency: each crossing triggers a step" size={22} mono c={WHITE} o={agency} />
+     <Lab x={CH.l + 20} y={CH.t - 36} t="no vote needed at the worst moment" size={22} mono c={MIST} o={a(c.fight - 0.6)} />
+-    <Caption t="Proposal, illustrative: no amounts or dates are implied" o={a(AT, 0.3)} />
++    <Caption t="Proposal, illustrative: no amounts or dates are implied" since={t - (AT)} o={a(AT, 0.3)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Footage.tsx b/motion/src/p2b/Footage.tsx
+index 6c4d9fd..607010e 100644
+--- a/motion/src/p2b/Footage.tsx
++++ b/motion/src/p2b/Footage.tsx
+@@ -33,7 +33,7 @@ export const WhiteHouse: React.FC = () => {
+   const f = useCurrentFrame();
+   return <AbsoluteFill><Clip src="p2b/whitehouse.mp4" push={0} origin="50% 45%" />{shade}
+     <Label t="the same government" o={fadeIn(f, 50)} />
+-    <Caption shade t="The White House, Washington" o={fadeIn(f, 50)} /></AbsoluteFill>;
++    <Caption shade t="The White House, Washington" since={(f - (50)) / FPS} o={fadeIn(f, 50)} /></AbsoluteFill>;
+ };
+ export const Commerce: React.FC = () => {
+   const f = useCurrentFrame();
+@@ -41,18 +41,18 @@ export const Commerce: React.FC = () => {
+   // stone behind them smeared as they slid). A flat wall has no parallax to give: a plain slow push, centred on the door.
+   return <AbsoluteFill><Push src="commerce" push={0.035} origin="52% 62%" />{shade}
+     <Label t="export controls" o={fadeIn(f, 2)} />
+-    <Caption shade t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" o={fadeIn(f, 2)} /></AbsoluteFill>;
++    <Caption shade t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" since={(f - (2)) / FPS} o={fadeIn(f, 2)} /></AbsoluteFill>;
+ };
+ export const Plant: React.FC = () => {
+   const f = useCurrentFrame();
+   return <AbsoluteFill><Clip src="p2b/plant.mp4" push={0} origin="70% 30%" />{shade}
+-    <Label t="power-plant permits" o={fadeIn(f, 2)} /><Caption shade t="A nuclear power station, time-lapse" o={fadeIn(f, 2)} /></AbsoluteFill>;
++    <Label t="power-plant permits" o={fadeIn(f, 2)} /><Caption shade t="A nuclear power station, time-lapse" since={(f - (2)) / FPS} o={fadeIn(f, 2)} /></AbsoluteFill>;
+ };
+ export const Pentagon: React.FC = () => {
+   const f = useCurrentFrame();
+   return <AbsoluteFill><Still src="pentagon" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}{shade}
+     <Label t="defence contracts" o={fadeIn(f, 2)} />
+-    <Caption shade t="The Pentagon, 15 May 2023 (DoD photo, Staff Sgt. John Wright) · CDAO frontier-AI awards to four labs, July 2025" o={fadeIn(f, 2)} /></AbsoluteFill>;
++    <Caption shade t="The Pentagon, 15 May 2023 (DoD photo, Staff Sgt. John Wright) · CDAO frontier-AI awards to four labs, July 2025" since={(f - (2)) / FPS} o={fadeIn(f, 2)} /></AbsoluteFill>;
+ };
+ 
+ // ---------- L53: the longer list (each item lights in a running list, top right) ----------
+@@ -66,7 +66,7 @@ const List: React.FC<{k: number}> = ({k}) => {
+ };
+ const Item: React.FC<{k: number; label: string; cap: string; children: React.ReactNode; labelAt?: number}> = ({k, label, cap, children, labelAt = 0}) => {
+   const f = useCurrentFrame();
+-  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} />{cap && <Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} />}</AbsoluteFill>;
++  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} />{cap && <Caption shade maxW={1150} t={cap} since={(f - (2)) / FPS} o={fadeIn(f, 2)} />}</AbsoluteFill>;
+ };
+ export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
+   <Still src="hall" push={0.08} drift={[0.035, 0.004]} /></Item>;
+@@ -110,7 +110,7 @@ export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
+     {shade}
+     <Label t="the intelligence curse" o={smooth(u01(s, 0.25, 0.75)) * (1 - smooth(u01(s, cut - 0.35, cut)))} />
+     <Label t="after the resource curse" o={smooth(u01(s, cut + 0.1, cut + 0.5))} />
+-    <Caption shade t={s < cut ? "An oil refinery · 'The Intelligence Curse', L. Drago and R. Laine (2025)" : 'An oil field in the desert, gas flares burning'} o={fadeIn(f, 2)} /></AbsoluteFill>;
++    <Caption shade t={s < cut ? "An oil refinery · 'The Intelligence Curse', L. Drago and R. Laine (2025)" : 'An oil field in the desert, gas flares burning'} since={s < cut ? (f - 2) / FPS : s - cut} o={fadeIn(f, 2)} /></AbsoluteFill>;
+ };
+ 
+ // ---------- L59: a guaranteed job; Alaska ----------
+@@ -119,12 +119,12 @@ export const Trail: React.FC = () => {
+   const f = useCurrentFrame();
+   return <AbsoluteFill><Clip src="p2b/civic_care_s24.mp4" push={0} />{shade}
+     <Label t="a job for anyone who wants one" o={fadeIn(f, 8)} />
+-    <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" o={fadeIn(f, 8)} /></AbsoluteFill>;
++    <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" since={(f - (8)) / FPS} o={fadeIn(f, 8)} /></AbsoluteFill>;
+ };
+ export const Juneau: React.FC = () => {
+   const f = useCurrentFrame();
+   return <AbsoluteFill><Still src="juneau" push={0.07} drift={[0.03, 0.01]} />{shade}
+-    <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} /></AbsoluteFill>;
++    <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" since={(f - (2)) / FPS} o={fadeIn(f, 2)} /></AbsoluteFill>;
+ };
+ 
+ // ---------- P2-049: the coin, in first sunrise light; it never lands; its rim becomes Part Three's limb ----------
+diff --git a/motion/src/p2b/Gate.tsx b/motion/src/p2b/Gate.tsx
+index bece545..84b333e 100644
+--- a/motion/src/p2b/Gate.tsx
++++ b/motion/src/p2b/Gate.tsx
+@@ -122,6 +122,6 @@ export const Gate: React.FC = () => {
+     <Lab x={590} y={700} t="safety tools" size={28} o={a(c.safety - 0.1)} />
+     <Lab x={590 + 310 * 0.8} y={790} t="ready" size={24} mono c={MIST} o={a(c.safety - 0.1)} center />
+     <Lab x={590} y={800} t="not ready" size={28} c={WHITE} o={a(c.arent)} />
+-    <Caption t="Illustrative: this film's proposal for automatic pause rules" o={a(AT + 0.3)} />
++    <Caption t="Illustrative: this film's proposal for automatic pause rules" since={t - (AT + 0.3)} o={a(AT + 0.3)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Globe.tsx b/motion/src/p2b/Globe.tsx
+index 35a4e5f..aaa12b0 100644
+--- a/motion/src/p2b/Globe.tsx
++++ b/motion/src/p2b/Globe.tsx
+@@ -110,7 +110,7 @@ export const PactGlobe: React.FC = () => {
+     <Lab x={kx + 20} y={ky - 46} t="climate" size={32} o={lab(c.clim - 0.6)} />
+     <Lab x={kx + 20} y={ky - 4} t="a fixed share of computing" size={20} mono c={MIST} o={lab(c.fixed + 0.8)} />
+     <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: lab(c.core)}}>The Pact's core · access in exchange for verification</div>
+-    <Caption tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Earth: NASA Blue Marble and Black Marble.' : "Illustrative (this film's proposal). Earth: NASA Blue Marble and Black Marble."} />
++    <Caption since={back > 0.5 ? t - (c.sept + 0.1) : t > c.fixed ? t - (c.fixed + 0.1) : undefined} tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Earth: NASA Blue Marble and Black Marble.' : "Illustrative (this film's proposal). Earth: NASA Blue Marble and Black Marble."} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p2b/Map.tsx b/motion/src/p2b/Map.tsx
+index ab2f122..0645169 100644
+--- a/motion/src/p2b/Map.tsx
++++ b/motion/src/p2b/Map.tsx
+@@ -133,7 +133,7 @@ export const Clusters: React.FC = () => {
+     </svg>
+     <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: ims ? 0 : tally}}>
+       {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting</div>
+-    <Caption t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'
++    <Caption since={net > 0.5 ? t - (cAnd + 0.15) : t - AT} t={net > 0.5 ? 'CTBT International Monitoring System: facility coordinates from the CTBTO IMS map (Aug 2021). AI clusters dimmed: Epoch AI (CC BY 4.0).'
+       : 'Epoch AI, GPU Clusters dataset (CC BY 4.0): 418 clusters; rings = sites not in the data, counted per country. Hidden run: illustrative.'} o={a(AT, 0.3)} />
+   </AbsoluteFill>;
+ };
+@@ -177,6 +177,6 @@ export const Egress: React.FC = () => {
+     <div style={{position: 'absolute', left: LX - 160, top: 820, width: 320, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: meter}}>
+       outbound {count.toFixed(1)} TB<br /><span style={{color: MIST, fontSize: 20}}>{t > cWithout ? 'counted, never touched' : 'measuring'}</span></div>
+     <Lab x={1520} y={320} t="untouched" size={22} mono c={MIST} o={a(cTouch - 0.3)} />
+-    <Caption t="Illustrative: inspectors measure a data centre's outbound traffic without access to its contents" o={a(AT, 0.3)} />
++    <Caption t="Illustrative: inspectors measure a data centre's outbound traffic without access to its contents" since={t - (AT)} o={a(AT, 0.3)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Pacing.tsx b/motion/src/p2b/Pacing.tsx
+index 396f509..c61c324 100644
+--- a/motion/src/p2b/Pacing.tsx
++++ b/motion/src/p2b/Pacing.tsx
+@@ -76,6 +76,6 @@ export const Pacing: React.FC = () => {
+         <Lab x={mx} y={r.y + PH + 22} t="the fastest takeoffs" size={24} mono c={C.machine_cool} o={a(AT + 0.4)} center />
+         <Lab x={X0 + Math.ceil(r.v) * STEP + 10} y={r.y + PH / 2 - 28} t={r.val} size={42} o={a(i ? c.eight : c.three, 0.3)} />
+       </React.Fragment>; })}
+-    <Caption t="Median delay in the fastest-takeoff cases · Jones et al., Anthropic Institute Working Paper 2026-04, Table 1 (economic model) · a page = 30 days" o={a(AT + 0.3)} />
++    <Caption t="Median delay in the fastest-takeoff cases · Jones et al., Anthropic Institute Working Paper 2026-04, Table 1 (economic model) · a page = 30 days" since={t - (AT + 0.3)} o={a(AT + 0.3)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Pact.tsx b/motion/src/p2b/Pact.tsx
+index 91e6aea..69144f0 100644
+--- a/motion/src/p2b/Pact.tsx
++++ b/motion/src/p2b/Pact.tsx
+@@ -120,6 +120,6 @@ export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 64, color: WHITE}}>The Pact</div>
+       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{stage === 'complete' && t > c.supp - 0.6 ? 'all of it built in time: a supposition' : "this film's proposal"}</div>
+     </div>
+-    <Caption t="The Pact: this film's proposal (illustrative)." o={intro ? a(c.pact) : 1} />
++    <Caption t="The Pact: this film's proposal (illustrative)." since={intro ? t - c.pact : undefined} o={intro ? a(c.pact) : 1} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/PactMap.tsx b/motion/src/p2b/PactMap.tsx
+index e141685..8756259 100644
+--- a/motion/src/p2b/PactMap.tsx
++++ b/motion/src/p2b/PactMap.tsx
+@@ -172,7 +172,7 @@ export const PactMap: React.FC = () => {
+     <Lab x={hx} y={hy - 30} t="US–China AI dialogue: incidents reported, government to government" size={20} mono c={MIST} center o={lab(c.chan + 0.3) * (1 - lab(c.fixed - 0.3, 0.5))} />
+     <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: lab(c.core)}}>The Pact's core · access in exchange for verification</div>
+     </div>
+-    <Caption tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Map: NASA Blue Marble, north-polar view.' : "Illustrative (this film's proposal); data-centre regions approximate. Map: NASA Blue Marble, north-polar view."} />
++    <Caption since={back > 0.5 ? t - (c.sept + 0.1) : t > c.fixed ? t - (c.fixed - 0.1) : undefined} tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Map: NASA Blue Marble, north-polar view.' : "Illustrative (this film's proposal); data-centre regions approximate. Map: NASA Blue Marble, north-polar view."} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p2b/Proof.tsx b/motion/src/p2b/Proof.tsx
+index a41008a..bbc8de5 100644
+--- a/motion/src/p2b/Proof.tsx
++++ b/motion/src/p2b/Proof.tsx
+@@ -57,6 +57,6 @@ export const Proof: React.FC = () => {
+     <Lab x={TC.x} y={TC.y + TC.h + 14} t="agreed by both sides" size={22} mono c={EMB.hot} o={a(cAgreed)} />
+     <Lab x={x + s / 2} y={y + s + 26} t="weights, code, data: never revealed" size={22} mono c={WHITE} center o={shut} />
+     <Lab x={SL.x} y={SL.y + 96} t="the other side checks the proof" size={20} mono c={MIST} o={a(cItself)} />
+-    <Caption t="Illustrative. Cryptographic proofs (e.g. zero-knowledge proofs) can show a model passed an agreed test without revealing it (US–China verification paper, SAIF et al., Nov 2026)." o={a(AT, 0.3)} />
++    <Caption t="Illustrative. Cryptographic proofs (e.g. zero-knowledge proofs) can show a model passed an agreed test without revealing it (US–China verification paper, SAIF et al., Nov 2026)." since={t - AT} o={a(AT, 0.3)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Ruler.tsx b/motion/src/p2b/Ruler.tsx
+index 1f2ba4d..82b3ce2 100644
+--- a/motion/src/p2b/Ruler.tsx
++++ b/motion/src/p2b/Ruler.tsx
+@@ -106,6 +106,6 @@ export const Ruler: React.FC<{stage: 'pact' | 'laws'; at: number}> = ({stage, at
+       <line x1={xp(CROSS) + 12} y1={ys(0.5) - 12} x2={xp(CROSS) + 34} y2={ys(0.5) - 80} stroke={WHITE} strokeWidth={1.5} />
+     </svg>}
+     {lc && <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 2px #000'}}><Lab x={xp(CROSS) + 34} y={ys(0.5) - 118} t="machines do most of the work · 2028" size={26} o={a(at + 3.2)} /></div>}
+-    <Caption t={lc ? "Shares of all work hours a year, thinking and physical · this film's simulation, typical run that goes well" : "Premise dates as in Part One (AI 2027 scenario; Anthropic economists, Dec 2026) · illustrative"} o={a(at, 0.3)} />
++    <Caption t={lc ? "Shares of all work hours a year, thinking and physical · this film's simulation, typical run that goes well" : "Premise dates as in Part One (AI 2027 scenario; Anthropic economists, Dec 2026) · illustrative"} since={t - at} o={a(at, 0.3)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Sensor.tsx b/motion/src/p2b/Sensor.tsx
+index fcd0c5e..277725e 100644
+--- a/motion/src/p2b/Sensor.tsx
++++ b/motion/src/p2b/Sensor.tsx
+@@ -92,6 +92,6 @@ export const Sensor: React.FC = () => {
+     <Lab x={BX.x + BX.w + 18} y={BX.y + 70} t="seal: tamper-evident, numbered" size={20} mono c={EMB.hot} o={seal} />
+     <Lab x={CAM.x + 88} y={CAM.y + 6} t="camera: inspectors' record" size={20} mono c={EMB.hot} o={cam} />
+     <Lab x={1240} y={330} t="as IAEA inspectors do at nuclear sites" size={26} c={EMB.hot} o={a(cNuc - 0.1)} />
+-    <Caption tr top={40} t="Illustrative. Jointly designed off-chip sensors at declared data centres (US–China verification paper, SAIF et al., Nov 2026); seals and cameras as IAEA safeguards inspectors use." o={a(AT, 0.3)} />
++    <Caption tr top={40} t="Illustrative. Jointly designed off-chip sensors at declared data centres (US–China verification paper, SAIF et al., Nov 2026); seals and cameras as IAEA safeguards inspectors use." since={t - AT} o={a(AT, 0.3)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p2b/Template.tsx b/motion/src/p2b/Template.tsx
+index c418dca..dcc7730 100644
+--- a/motion/src/p2b/Template.tsx
++++ b/motion/src/p2b/Template.tsx
+@@ -82,7 +82,7 @@ export const Template: React.FC = () => {
+     <Lab2 x={P(WALL_X, 0)[0] - 60} y={530} t="defences upgraded" o={a(c.up - 0.1)} right />
+     <div style={{position: 'absolute', right: W - P(WALL_X, 0)[0] + 60, top: 540, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
+     <Lab2 x={110} y={794} t="the rest of AI development carries on" o={a(c.rest)} />
+-    <Caption tr top={40} t="Illustrative: capabilities as branches of one network · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" o={a(0.3)} />
++    <Caption tr top={40} t="Illustrative: capabilities as branches of one network · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" since={t - 0.3} o={a(0.3)} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p2b/Testing.tsx b/motion/src/p2b/Testing.tsx
+index 172fb97..2df4f24 100644
+--- a/motion/src/p2b/Testing.tsx
++++ b/motion/src/p2b/Testing.tsx
+@@ -105,7 +105,7 @@ export const Testing: React.FC = () => {
+     <Lab x={RA.x + RA.w + 14} y={RA.y + RA.h * 0.05} t="unwatched" size={22} mono c={DRIFT} o={split} />
+     {row(PANEL.y + 330, 'abilities within what was expected?', 0.4 * a(c.ind + 0.6) + 0.6 * a(c.abil - 0.7), 'unexpected jump', jump, scanB)}
+     <Lab x={RB.x + RB.w * 0.15} y={RB.y + RB.h - 26} t="expected" size={22} mono c={STEEL} o={a(c.abil - 0.4)} />
+-    <Caption maxW={1150} t="Illustrative: pre-deployment evaluations by outside testers (behaviour when it believes it is unobserved; unexpected capability jumps)" o={a(AT, 0.3)} />
++    <Caption maxW={1150} t="Illustrative: pre-deployment evaluations by outside testers (behaviour when it believes it is unobserved; unexpected capability jumps)" since={t - AT} o={a(AT, 0.3)} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p2b/kit.tsx b/motion/src/p2b/kit.tsx
+index 9fc2245..c8f29ec 100644
+--- a/motion/src/p2b/kit.tsx
++++ b/motion/src/p2b/kit.tsx
+@@ -45,9 +45,13 @@ export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      //
+ // the SIMULATION tag's place (x 1856, y 92). `top` moves it for a frame whose top-left is taken.
+ // visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+ // 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false}) => {
+-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
++// 14 Dec follow-up: the recede counts from when the line FIRST APPEARS. `since` = seconds since it appeared, in the caller's own
++// clock (e.g. since={s - a} for o={fade(s, a, b)}); left out, the line is taken to be there from the shot's first frame. It holds
++// full strength 3.5 s, then eases down by 4.5 s. `plate`: the line sits over footage or a photo plate, so it recedes only to 60 %
++// (45 % over charts and black grounds, where it still reads).
++export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
++export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false, since, plate = false}) => {
++  const k = hold ? 1 : RECEDE(since ?? useCurrentFrame() / FPS, plate);
+   return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
+     fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o * k,
+     padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
+diff --git a/motion/src/p3b/Review6.tsx b/motion/src/p3b/Review6.tsx
+index ef3d008..fba3de4 100644
+--- a/motion/src/p3b/Review6.tsx
++++ b/motion/src/p3b/Review6.tsx
+@@ -101,7 +101,7 @@ export const Cervical: React.FC = () => {
+     <Lab x={990} y={780} t="screening" size={30} o={fade(s, 140.95, 141.2) * (1 - fade(s, 142.2, 142.45))} />
+     <Lab x={1210} y={780} t="→ treatment" size={30} c={COOL} o={fade(s, 141.55, 141.8) * (1 - fade(s, 142.2, 142.45))} />
+     <SimTag at={142.4} />
+-    <Source t={away > 0.5 ? 'Pap smear drawn in code · vaccination, Odisha, India · DFID, CC BY-SA 2.0' : 'Deaths: WHO cervical cancer fact sheet (2022: ~350,000, 94% in low- and middle-income countries) · the fall: simulation'} />
++    <Source since={away > 0.5 ? s - 139.8 : s > 142.35 ? s - 142.35 : undefined} t={away > 0.5 ? 'Pap smear drawn in code · vaccination, Odisha, India · DFID, CC BY-SA 2.0' : 'Deaths: WHO cervical cancer fact sheet (2022: ~350,000, 94% in low- and middle-income countries) · the fall: simulation'} />
+   </AbsoluteFill>;
+ };
+ const Cyto: React.FC<{s: number; o: number}> = ({s, o}) => {
+@@ -205,7 +205,7 @@ export const Meds: React.FC<{at: number}> = () => {
+       <div style={{marginTop: -84, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 46, color: COOL, opacity: up}}>1 in 2<div style={{fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>by the mid-2030s · this film's scenario</div></div>
+     </div>
+     <SimTag at={w('L81', 'half') - 0.1} />
+-    <Source t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: this film\'s scenario' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
++    <Source since={grid > 0.5 ? t - (today + 0.2) : undefined} t={grid > 0.5 ? 'Control today: WHO Global report on hypertension 2025 (1.4 billion with hypertension, about 1 in 5 controlled) · mid-2030s: this film\'s scenario' : 'Amlodipine 3D structure computed with RDKit · WHO Model List of Essential Medicines'} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p3b/Sorting.tsx b/motion/src/p3b/Sorting.tsx
+index 6e064b2..499da3f 100644
+--- a/motion/src/p3b/Sorting.tsx
++++ b/motion/src/p3b/Sorting.tsx
+@@ -131,7 +131,7 @@ export const Sorting: React.FC<{at: number}> = () => {
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 72, color: HEAT, lineHeight: 1}}>−95.5%</div>
+       <div style={{fontFamily: F_MACHINE, fontSize: 21, color: PAPER, whiteSpace: 'nowrap', marginTop: 6}}>biting females at the July peak</div>
+     </div>
+-    <Source t={back < 0.5 ? 'Debug (Verily) mosquito rearing, sorting and release · machine-vision overlay illustrative · Crawford et al., Nature Biotechnology 2020'
++    <Source since={back >= 0.5 ? s - 19.56 : undefined} t={back < 0.5 ? 'Debug (Verily) mosquito rearing, sorting and release · machine-vision overlay illustrative · Crawford et al., Nature Biotechnology 2020'
+       : 'Data: Crawford et al., Nature Biotechnology 38, 482–492 (2020), Source Data: 2018 BG-trap counts, weekly means · −95.5% = peak two-week suppression (95% CI 93.7–97.0), Suppl. Table 5'} w={760} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p3b/TbFlu.tsx b/motion/src/p3b/TbFlu.tsx
+index 4e7a0c6..df16fe5 100644
+--- a/motion/src/p3b/TbFlu.tsx
++++ b/motion/src/p3b/TbFlu.tsx
+@@ -43,7 +43,7 @@ export const Tb: React.FC = () => {
+     <Lab x={112} y={672} t={fc > 0.6 ? '1 to 2 months' : ''} size={34} o={cal} />
+     <Lab x={112} y={720} t="forecast · this film's scenario" size={19} mono c={MIST} o={cal} />
+     <ForecastTag at={49.7} />
+-    <Source t={cal < 0.5 ? 'Mycobacterium tuberculosis, scanning electron micrograph' : 'Today: WHO consolidated TB guidelines (6-month standard; 4-month rifapentine–moxifloxacin, Dorman et al., NEJM 2021) · forecast: this film\'s scenario'} />
++    <Source since={cal >= 0.5 ? s - 49.55 : undefined} t={cal < 0.5 ? 'Mycobacterium tuberculosis, scanning electron micrograph' : 'Today: WHO consolidated TB guidelines (6-month standard; 4-month rifapentine–moxifloxacin, Dorman et al., NEJM 2021) · forecast: this film\'s scenario'} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p3b/kit.tsx b/motion/src/p3b/kit.tsx
+index b55aff8..6c45cb0 100644
+--- a/motion/src/p3b/kit.tsx
++++ b/motion/src/p3b/kit.tsx
+@@ -64,9 +64,13 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
+ // small mono source line: top-right, right-aligned under the SIMULATION slot (G9: nothing in the subtitle band; audit §5)
+ // visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+ // 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+-export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean; hold?: boolean}> = ({t, dark, top = 88, w = 640, under, hold = false}) => {
+-  const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s));
++// 14 Dec follow-up: the recede counts from when the line FIRST APPEARS. `since` = seconds since it appeared, in the caller's own
++// clock (e.g. since={s - a} for o={fade(s, a, b)}); left out, the line is taken to be there from the shot's first frame. It holds
++// full strength 3.5 s, then eases down by 4.5 s. `plate`: the line sits over footage or a photo plate, so it recedes only to 60 %
++// (45 % over charts and black grounds, where it still reads).
++export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
++export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean; hold?: boolean; since?: number; plate?: boolean}> = ({t, dark, top = 88, w = 640, under, hold = false, since, plate = false}) => {
++  const s = useCurrentFrame() / FPS, o = (since === undefined ? fade(s, 0.3, 0.9) : fade(since, 0, 0.6)) * (hold ? 1 : RECEDE(since ?? s - 0.3, plate));   // `since`: a line that arrives late fades in then
+   return <div style={{position: 'absolute', ...(under ? {left: 112, top: 168, maxWidth: 1100, textAlign: 'left'} : {right: 64, top, maxWidth: w, textAlign: 'right'}), fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.9,
+     textShadow: dark ? undefined : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
+ };
+diff --git a/motion/src/p4/Charts.tsx b/motion/src/p4/Charts.tsx
+index f987b5e..e29b761 100644
+--- a/motion/src/p4/Charts.tsx
++++ b/motion/src/p4/Charts.tsx
+@@ -11,7 +11,7 @@ import price from './price.json';
+ import sim from './sim.json';
+ import {DAY, DayTitle, FPS, HEAT, Placeholder, RECEDE, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
+ 
+-const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean}> = ({t, c = DAY.mute, size = 17, hold = false}) => <g opacity={hold ? 1 : RECEDE(useCurrentFrame() / FPS)}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>;   // E1: recedes
++const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean; since?: number}> = ({t, c = DAY.mute, size = 17, hold = false, since}) => <g opacity={hold ? 1 : RECEDE(since ?? useCurrentFrame() / FPS)}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>;   // E1: recedes
+ const pathOf = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
+ const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
+ 
+@@ -211,7 +211,7 @@ export const Price: React.FC = () => {
+     </Svg>
+     <Placeholder inset={[1250, 240, 560, 600]} t="exploded, rotating solar panel: glass, EVA, cells, EVA, backsheet, frame, junction box" note="Blender, Geoff's local session · docs/blender_prompts.md" />
+     <DayTitle t={B > 0.5 ? 'The price of solar electricity' : 'The price of a solar panel'} sub={B > 0.5 ? 'US cents per kilowatt-hour from a new power plant · linear' : 'US dollars per watt of panel, adjusted for inflation · linear'} />
+-    <Svg><Src t={B > 0.5 ? 'Electricity from new plants: Lazard LCOE (v14, v15), yearly means, US, unsubsidised · record: Al Shuaibah PV tender, Saudi Arabia, 2021'
++    <Svg><Src since={B > 0.5 ? s - (C.and + C.sunny - 0.1) / 2 : undefined} t={B > 0.5 ? 'Electricity from new plants: Lazard LCOE (v14, v15), yearly means, US, unsubsidised · record: Al Shuaibah PV tender, Saudi Arabia, 2021'
+       : 'Solar PV module prices: IRENA and Nemet (2009), via Our World in Data · 2024 US$ per watt · axis rescaled to 2010–2025 (same data)'} /></Svg>
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p4/kit.tsx b/motion/src/p4/kit.tsx
+index e6bfc0b..cea9724 100644
+--- a/motion/src/p4/kit.tsx
++++ b/motion/src/p4/kit.tsx
+@@ -46,9 +46,13 @@ export const useT2 = () => twos(useCurrentFrame() / FPS) + React.useContext(Shot
+ // small mono source caption, top-left (Review 6, G9: out of the subtitle band)
+ // visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+ // 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+-export const Source: React.FC<{t: string; c?: string; hold?: boolean}> = ({t, c = '#C9C2B6', hold = false}) => {
+-  const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s));
++// 14 Dec follow-up: the recede counts from when the line FIRST APPEARS. `since` = seconds since it appeared, in the caller's own
++// clock (e.g. since={s - a} for o={fade(s, a, b)}); left out, the line is taken to be there from the shot's first frame. It holds
++// full strength 3.5 s, then eases down by 4.5 s. `plate`: the line sits over footage or a photo plate, so it recedes only to 60 %
++// (45 % over charts and black grounds, where it still reads).
++export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
++export const Source: React.FC<{t: string; c?: string; hold?: boolean; since?: number; plate?: boolean}> = ({t, c = '#C9C2B6', hold = false, since, plate = false}) => {
++  const s = useCurrentFrame() / FPS, o = (since === undefined ? fade(s, 0.3, 0.9) : fade(since, 0, 0.6)) * (hold ? 1 : RECEDE(since ?? s - 0.3, plate));   // `since`: a line that arrives late fades in then
+   return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
+     textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{onScreen(t)}</div>;
+ };
+diff --git a/motion/src/p5/Code.tsx b/motion/src/p5/Code.tsx
+index 7bc92df..c63d1ce 100644
+--- a/motion/src/p5/Code.tsx
++++ b/motion/src/p5/Code.tsx
+@@ -96,7 +96,7 @@ export const Afternoon: React.FC<{at: number}> = ({at}) => {
+           <T x={xp(HOURS_5Y) - 14} y={A.y - 312} anchor="end" t="ground breaks · 4.5 years" size={30} /></g>
+       </g>
+     </Svg>
+-    <Caption t="US Council on Environmental Quality, 'Environmental Impact Statement Timelines (2010-2018)', 2020: 4.5 years on average from notice of intent to record of decision; litigation can add years" o={fade(s, tFive + 0.4, tFive + 1)} c={MIST} />
++    <Caption t="US Council on Environmental Quality, 'Environmental Impact Statement Timelines (2010-2018)', 2020: 4.5 years on average from notice of intent to record of decision; litigation can add years" since={s - (tFive + 0.4)} o={fade(s, tFive + 0.4, tFive + 1)} c={MIST} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -153,7 +153,7 @@ export const Moe: React.FC<{at: number}> = ({at}) => {
+       <g opacity={fade(s, tScale + 0.8, tScale + 1.3)}><T x={W / 2} y={858} t="mid-2030s, in this version: industrial scale" size={30} anchor="middle" c={STEEL} /></g>
+     </Svg>
+     <Head t="Molten oxide electrolysis" sub="steel without coal · cutaway, not to scale" o={fade(s, at + 0.1, at + 0.6)} />
+-    <Caption t="Molten oxide electrolysis: Allanore, Yin and Sadoway, Nature 497, 353-356 (2013); pilot cells by Boston Metal, Woburn, Massachusetts" c={MIST} o={fade(s, at + 0.4, at + 1)} />
++    <Caption t="Molten oxide electrolysis: Allanore, Yin and Sadoway, Nature 497, 353-356 (2013); pilot cells by Boston Metal, Woburn, Massachusetts" c={MIST} since={s - (at + 0.4)} o={fade(s, at + 0.4, at + 1)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -195,7 +195,7 @@ export const SouthPole: React.FC<{at: number}> = ({at}) => {
+       <g opacity={fade(s, tNasa + 1.0, tNasa + 1.5)}><T x={1180} y={300} t="NASA: a permanent base, 2036" size={34} /><T x={1180} y={334} t="plan · near the pole" size={20} c={MIST} mono /></g>
+       <g opacity={fade(s, tChina + 0.3, tChina + 0.8)}><T x={1180} y={410 + 30} t="China, ILRS first version: 2035" size={34} /><T x={1180} y={474} t="aim · near the pole" size={20} c={MIST} mono /></g>
+     </Svg>
+-    <Caption t="NASA Moon Base plans; CNSA statement on the ILRS" o={fade(s, at + 0.3, at + 0.9)} />
++    <Caption t="NASA Moon Base plans; CNSA statement on the ILRS" since={s - (at + 0.3)} o={fade(s, at + 0.3, at + 0.9)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -249,7 +249,7 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
+       <g opacity={fade(s, tDem + 0.3, tDem + 0.8)}><T x={sat[0] + 34} y={sat[1] + 8} t="demonstration satellite · 2040" size={28} /></g>
+       <g opacity={fade(s, tGround, tGround + 0.4)}><circle cx={gnd[0]} cy={gnd[1]} r={8} fill="none" stroke="#FFE9C2" strokeWidth={2} /><T x={gnd[0] + 18} y={gnd[1] + 44} t="receiver on the ground" size={26} /></g>
+     </Svg>
+-    <Caption t="Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} o={fade(s, at + 0.3, at + 0.9)} />
++    <Caption t="Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} since={s - (at + 0.3)} o={fade(s, at + 0.3, at + 0.9)} />
+     </AbsoluteFill>
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p5/Debris.tsx b/motion/src/p5/Debris.tsx
+index f6ee7bc..2ba9c70 100644
+--- a/motion/src/p5/Debris.tsx
++++ b/motion/src/p5/Debris.tsx
+@@ -81,6 +81,6 @@ export const Debris: React.FC<{at: number}> = ({at}) => {
+     <Lab x={PW + 8 + 56} y={104} t="to burn up in the atmosphere · NASA studied it in 2024" size={20} mono o={fade(s, tL + 0.3, tL + 0.7)} c="#D8D2CA" />
+     {/* QA 12 Dec: the shared line sits low and centred across both panels (top-left it overprinted "robots capture the big pieces") */}
+     <div style={{textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}><Lab x={W / 2} y={822} t="decades of debris from earlier launches" size={40} anchor="middle" o={fade(s, tD - 0.2, tD + 0.2)} /></div>
+-    <Caption t="Ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024)" o={fade(s, at + 0.3, at + 0.9)} />
++    <Caption t="Ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024)" since={s - (at + 0.3)} o={fade(s, at + 0.3, at + 0.9)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p5/Footage.tsx b/motion/src/p5/Footage.tsx
+index 4edd623..489ad2b 100644
+--- a/motion/src/p5/Footage.tsx
++++ b/motion/src/p5/Footage.tsx
+@@ -26,7 +26,7 @@ export const Site: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L107
+   return <F><Clip src="p5/housing_r6.mp4" push={0} origin="50% 40%" /><Floor />
+     <Label t="30 to 50 % cheaper to build" sub="mid-2030s, in this version" o={fade(s, t30, t30 + 0.5) * (1 - fade(s, tRent - 0.8, tRent - 0.3))} />
+     <Label t="renting or owning" o={fade(s, tRent - 0.3, tRent + 0.2)} />
+-    <Caption t="30-50 %: this film's scenario (McKinsey 2019 puts modular savings at up to 20 % today)" o={fade(s, at + 0.4, at + 1)} /></F>; };
++    <Caption t="30-50 %: this film's scenario (McKinsey 2019 puts modular savings at up to 20 % today)" since={s - (at + 0.4)} o={fade(s, at + 0.4, at + 1)} /></F>; };
+ 
+ // L109 "the office work that pays for mortgages"
+ // 14 Dec: Geoff's own office clip (F35, tools/edit/supplied_14dec_b_media.py); the shot now ends on "while" (P5-011b takes over)
+@@ -74,14 +74,14 @@ export const Cement: React.FC<P> = ({at}) => { const s = useT(at);
+ export const Water: React.FC<P> = ({at}) => { const s = useT(at), tB = cue('L113', 'billion');
+   return <F><Clip src="p5/water_s24.mp4" push={0} /><Floor />
+     <Label t="about 2 billion people" sub="without safely managed drinking water" o={fade(s, tB, tB + 0.5)} />
+-    <Caption t="2.1 billion: WHO/UNICEF Joint Monitoring Programme, 2025" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
++    <Caption t="2.1 billion: WHO/UNICEF Joint Monitoring Programme, 2025" since={s - (at + 0.3)} o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+ 
+ // L113 Spain at sixty cents, then the coastlines (NASA: astronaut photo, then Landsat 2023)
+ export const AlmeriaIss: React.FC<P> = ({at}) => { const s = useT(at), t60 = cue('L113', 'sixty');
+   return <F><Still25 img="p5/almeria_iss.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}<Floor />
+     <Label t="southern Spain" o={fade(s, at + 0.4, at + 0.9) * (1 - fade(s, t60 - 0.6, t60 - 0.2))} />
+     <Label t="about 60 ¢ a cubic metre" sub="desalinated water for farms, Almería" o={fade(s, t60 - 0.2, t60 + 0.3)} />
+-    <Caption t="60 ¢: about €0.45-0.53/m³ (University of Almería; Carboneras plant)" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
++    <Caption t="60 ¢: about €0.45-0.53/m³ (University of Almería; Carboneras plant)" since={s - (at + 0.3)} o={fade(s, at + 0.3, at + 0.9)} /></F>; };
+ export const Almeria: React.FC<P> = ({at}) => { const s = useT(at), tL = cue('L113', 'lined');
+   return <F><Still25 img="p5/almeria_eo.jpg" push={0.1} drift={[0.01, 0.006]} /><Floor />
+     <Label t="North Africa to the Gulf" sub="bare sand today, in this version lined with greenhouses" o={fade(s, tL - 0.2, tL + 0.4)} />
+diff --git a/motion/src/p5/Review5.tsx b/motion/src/p5/Review5.tsx
+index eb9fdb0..6651044 100644
+--- a/motion/src/p5/Review5.tsx
++++ b/motion/src/p5/Review5.tsx
+@@ -217,7 +217,7 @@ export const Capacity: React.FC<P> = ({at}) => {
+     {k > 0 && <Label t={k === 4 && s > land[3] + 0.2 ? 'roughly doubling every year' : `${Ly} · ${v < 1 ? v.toFixed(2) : v.toFixed(1)} trillion hours a year`}
+       sub={k === 4 && s > land[3] + 0.2 ? `${Ly} · ${v.toFixed(1)} trillion hours a year, ${Math.round(100 * v / ppl)} % of people's` : `${N[k - 1]} halls`}
+       o={fade(s, land[0], land[0] + 0.3)} tr />}
+-    <Caption t="Simulation, typical run that goes well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} />
++    <Caption t="Simulation, typical run that goes well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} since={s - (at + 0.5)} o={fade(s, at + 0.5, at + 1.0)} />
+   </F>;
+ };
+ 
+@@ -268,7 +268,7 @@ export const Lines: React.FC<P> = ({at}) => {
+     <SimTag at={0.6} />{/* review_dataviz #89 */}
+     <Steps s={s} steps={[[t31 - 0.2, '2031 · about 1 million a year', `one robot off the line every ${Math.round(EVERY31)} seconds`],
+       [tNear - 0.1, '2038 · nearly 500 million a year', `${Math.round(PER_S38)} every second · about 5 × the cars and trucks the world builds a year`]]} tr />
+-    <Caption t={`Simulation, typical run that goes well · robots built a year, all types (${B38.toFixed(0)} million in 2038) · cars and trucks: about 90 million a year (OICA, 2024)`} c={MIST}
++    <Caption since={s - (at + 0.5)} t={`Simulation, typical run that goes well · robots built a year, all types (${B38.toFixed(0)} million in 2038) · cars and trucks: about 90 million a year (OICA, 2024)`} c={MIST}
+       o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tYr + 2, tYr + 3))} />
+   </F>;
+ };
+diff --git a/motion/src/p5/kit.tsx b/motion/src/p5/kit.tsx
+index 1bf89ca..a0898e3 100644
+--- a/motion/src/p5/kit.tsx
++++ b/motion/src/p5/kit.tsx
+@@ -61,9 +61,13 @@ export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      //
+ // block, top-left (x 110, y 178). `tr`: top-right, right-aligned under the SIMULATION tag's place. `top` moves it.
+ // visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+ // 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+-export const Caption: React.FC<{t: string; o?: number; c?: string; tr?: boolean; top?: number; hold?: boolean}> = ({t, o = 1, c = '#D8D2CA', tr = false, top, hold = false}) => {
+-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
++// 14 Dec follow-up: the recede counts from when the line FIRST APPEARS. `since` = seconds since it appeared, in the caller's own
++// clock (e.g. since={s - a} for o={fade(s, a, b)}); left out, the line is taken to be there from the shot's first frame. It holds
++// full strength 3.5 s, then eases down by 4.5 s. `plate`: the line sits over footage or a photo plate, so it recedes only to 60 %
++// (45 % over charts and black grounds, where it still reads).
++export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
++export const Caption: React.FC<{t: string; o?: number; c?: string; tr?: boolean; top?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#D8D2CA', tr = false, top, hold = false, since, plate = false}) => {
++  const k = hold ? 1 : RECEDE(since ?? useCurrentFrame() / FPS, plate);
+   return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: 760, textAlign: 'right'} : {left: 110, top: top ?? 178, maxWidth: 1640}),
+     fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.92 * o * k, textShadow: '0 1px 3px rgba(0,0,0,0.9)'} as React.CSSProperties}>{onScreen(t)}</div>;
+ };
+diff --git a/motion/src/p6/Card.tsx b/motion/src/p6/Card.tsx
+index 38e22ab..c695ede 100644
+--- a/motion/src/p6/Card.tsx
++++ b/motion/src/p6/Card.tsx
+@@ -64,6 +64,6 @@ export const Card: React.FC = () => {
+       <div style={{width: 360, height: 14, background: 'linear-gradient(90deg, #0b3b78, #5f9ccf, #f2f0ee, #d9895f, #7c0e0e)'}} />
+       <div style={{display: 'flex', justifyContent: 'space-between', width: 360, fontFamily: F_MACHINE, fontSize: 19, color: MIST, marginTop: 6}}><span>cooler</span><span>warmer</span></div>
+     </div>
+-    <Caption t="NASA GISS Surface Temperature Analysis (GISTEMP v4), via NASA Scientific Visualization Studio (5603) · smoothed, five-year means · grey: no data" o={k0} w={720} />
++    <Caption t="NASA GISS Surface Temperature Analysis (GISTEMP v4), via NASA Scientific Visualization Studio (5603) · smoothed, five-year means · grey: no data" since={s - 3.9} o={k0} w={720} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/Charts.tsx b/motion/src/p6/Charts.tsx
+index 43262fc..6b0a4d1 100644
+--- a/motion/src/p6/Charts.tsx
++++ b/motion/src/p6/Charts.tsx
+@@ -191,7 +191,7 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+       <Lab x={xp(2029)} y={yp(4) - 2} t={`removed · ${SEND.r.toFixed(1)}`} size={22} mono c={STEEL} o={fade(s, C.four! - 0.4, C.four!)} />
+     </>}
+     {stage !== 'history' && <SimTag at={(stage === 'sim' ? C.stay! : C.by!) - at} />}
+-    <Caption t={stage === 'history'
++    <Caption since={s - at} t={stage === 'history'
+       ? 'Global Carbon Budget 2025 (Friedlingstein et al., ESSD), via Our World in Data · CO₂ from fossil fuels, industry and land-use change · linear axis'
+       : `Measured: Global Carbon Budget 2025 · dashed: this film's simulation, typical run that goes well (not a forecast) · end of 2040: ${stage === 'removal' ? `emitted ${SEND.g.toFixed(1)} Gt, removed ${SEND.r.toFixed(1)} Gt` : `net ${SEND.e.toFixed(1)} Gt, peak ${PEAKQ.g.toFixed(1)} Gt in ${Math.floor(PEAKQ.x - 0.25)}`} · linear axis`} o={fade(s, at, at + 0.4)} />
+   </AbsoluteFill>;
+@@ -271,7 +271,7 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
+       <Lab x={xp(2023.5)} y={yp(1.95)} t="record heat" size={24} center o={kr} />
+     </>}
+     <Lab x={xp(1870)} y={yp(0.75)} t="measured" size={22} mono c={MIST} o={snap(u01(head, 1872, 1880))} />{/* C3: timed by the pen */}
+-    <Caption t={accel && s > C.hansen - 0.3
++    <Caption since={accel && s > C.hansen - 0.3 ? s - (C.hansen - 0.3) : s - at} t={accel && s > C.hansen - 0.3
+       ? 'Hansen et al. 2025, "Global warming has accelerated" (Environment: Sci. & Policy for Sust. Dev.) · trends: least squares on HadCRUT5, this film'
+       : 'Met Office HadCRUT5, via Our World in Data · 2024: WMO State of the Global Climate 2024; Copernicus Global Climate Highlights 2024 · linear axis'} o={fade(s, at, at + 0.4)} />
+   </AbsoluteFill>;
+@@ -381,6 +381,6 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
+     <Lab x={mx(1988.5) - 14} y={HZ - 66} t="350 · 1988" size={34} right o={fade(s, C.late, C.eighties)} shadow />
+     {/* "far harder": cut (text audit: narration echo) */}
+     <SimTag at={C.sim - at} />
+-    <Caption t={`CO₂: NOAA GML monthly means, Mar 1958 to Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation, typical run that goes well (not a forecast), joined to the measured trend; peak about ${Math.round(PK.p / 5) * 5} ppm (${PK.p.toFixed(1)}) in ${Math.floor(PK.x + 1e-6)}`} o={fade(s, at, at + 0.4)} w={1300} />
++    <Caption t={`CO₂: NOAA GML monthly means, Mar 1958 to Oct 2026 (hairline), seasonally adjusted (bold) · dashed: this film's simulation, typical run that goes well (not a forecast), joined to the measured trend; peak about ${Math.round(PK.p / 5) * 5} ppm (${PK.p.toFixed(1)}) in ${Math.floor(PK.x + 1e-6)}`} since={s - (at)} o={fade(s, at, at + 0.4)} w={1300} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/Code.tsx b/motion/src/p6/Code.tsx
+index ae2dabf..d775404 100644
+--- a/motion/src/p6/Code.tsx
++++ b/motion/src/p6/Code.tsx
+@@ -224,7 +224,7 @@ export const Ruler2290: React.FC<{at: number}> = ({at}) => {
+     <Lab x={xp(2041) + 4} y={y - 190} t="tens of billions of tonnes of rock a year" size={30} o={fade(s, C.tens, C.year)} />
+     <Lab x={xp(2140)} y={y - 40} t="2140 · 100 years" size={24} center o={k100} />
+     <Lab x={xp(2290)} y={y - 40} t="2290 · 250 years" size={24} center o={fade(s, C.years, C.years + 0.4)} />
+-    <Caption t="Duration as narrated: the film's rough estimate for enhanced rock weathering at mining scale (not from the simulation) · linear axis" o={fade(s, at, at + 0.4)} />
++    <Caption t="Duration as narrated: the film's rough estimate for enhanced rock weathering at mining scale (not from the simulation) · linear axis" since={s - (at)} o={fade(s, at, at + 0.4)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -287,6 +287,6 @@ export const Grind: React.FC<{at: number}> = ({at}) => {
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '112%', fontSize: 120, color: WHITE, fontVariantNumeric: 'tabular-nums', lineHeight: 1.1}}>{fmt(area)} m²</div>
+       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: fade(s, C.flourE - 0.1, C.flourE + 0.3)}}>about 40 football pitches</div>
+     </div>
+-    <Caption t="Exposed surface of a 1 m cube cut into n pieces a side: 6n m² (arithmetic) · flour taken as 20 µm grains · after Beerling et al. 2020 (Nature)" o={fade(s, at, at + 0.4)} />
++    <Caption t="Exposed surface of a 1 m cube cut into n pieces a side: 6n m² (arithmetic) · flour taken as 20 µm grains · after Beerling et al. 2020 (Nature)" since={s - (at)} o={fade(s, at, at + 0.4)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/Footage.tsx b/motion/src/p6/Footage.tsx
+index 225311c..3ddaa06 100644
+--- a/motion/src/p6/Footage.tsx
++++ b/motion/src/p6/Footage.tsx
+@@ -20,7 +20,7 @@ export const Ocean: React.FC<{at: number}> = ({at}) => {
+   return <AbsoluteFill><Clip src="p6/ocean_s24.mp4" push={0} />{/* paced: 9.5 s clip, 9.75 s shot (no freeze) */}<Shade /><Shade />
+     <Label t="the Gulf Stream, carrying warm water north" o={fade(s, cur, cur + 0.6)} size={36} y={140} />
+     <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} top={116} />
+-    <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
++    <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" since={s - (at + 0.2)} o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+ };
+ 
+ // ---------- P6-009 L127 heat forecasts to the neighbourhood: NASA ECOSTRESS over Delhi, camera keyframes in image px ----------
+@@ -58,7 +58,7 @@ export const City: React.FC<{at: number}> = ({at}) => {
+       <div style={{height: 14, marginTop: 8, background: 'linear-gradient(90deg, #2B3A8F 0%, #3A86C4 22%, #9FD3C7 42%, #F2E28B 60%, #F08A3C 80%, #C8202A 100%)'}} />
+       <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: F_MACHINE, fontSize: 20, color: WHITE, marginTop: 4}}><span>15 °C</span><span>25 °C</span><span>35 °C</span></div>
+     </div>
+-    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15–35 °C) · squares illustrative" o={fade(s, at + 0.2, at + 0.7)} />
++    <Caption t="NASA/JPL ECOSTRESS ground temperature, Delhi and towns to its north-west, night of 5 May 2022 (15–35 °C) · squares illustrative" since={s - (at + 0.2)} o={fade(s, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -68,7 +68,7 @@ export const Coast: React.FC<{at: number}> = ({at}) => {
+   const m = cue('L127', 'measured');
+   return <AbsoluteFill><Clip src="p6/coast.mp4" push={0} /><Shade />
+     <Label t="coastal waters, where alkaline minerals would be added" o={fade(s, m, m + 0.6)} size={30} y={110} />
+-    <Caption t="Alkalinity additions: this film's scenario, after NASEM 2022 (ocean CO₂ removal)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
++    <Caption t="Alkalinity additions: this film's scenario, after NASEM 2022 (ocean CO₂ removal)" since={s - (at + 0.2)} o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+ };
+ 
+ // ---------- P6-012 L127 forestry crews thinning the forest ----------
+@@ -89,7 +89,7 @@ export const Contrails: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at), st = cue('L129', 'Stratospheric');
+   return <AbsoluteFill><Clip src="p6/sai_787_contrails.mp4" push={0} origin="50% 45%" /><Shade />
+     <Label t="existing large jets could reach the lower stratosphere toward the poles" o={fade(s, st + 0.2, st + 0.8)} size={30} y={110} />
+-    <Caption t="Contrails are ice, not aerosol · jets: Duffey et al. 2025, Earth's Future (≈ 13 km near 60° N/S)" o={fade(s, at + 0.5, at + 1.1)} /></AbsoluteFill>;
++    <Caption t="Contrails are ice, not aerosol · jets: Duffey et al. 2025, Earth's Future (≈ 13 km near 60° N/S)" since={s - (at + 0.5)} o={fade(s, at + 0.5, at + 1.1)} /></AbsoluteFill>;
+ };
+ export const Limb: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at), r = cue('L129', 'reflect');
+@@ -128,7 +128,7 @@ export const Delta: React.FC<{at: number}> = ({at}) => {
+ export const Spread: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at);
+   return <AbsoluteFill><Clip src="p6/spread.mp4" push={0} /><Shade />
+-    <Caption t="Rock dust is spread with ordinary farm spreaders, like lime" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
++    <Caption t="Rock dust is spread with ordinary farm spreaders, like lime" since={s - (at + 0.3)} o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
+ };
+ 
+ // ---------- P6-026 L133 mining at today's scale ----------
+@@ -158,7 +158,7 @@ export const Dac: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at);
+   return <AbsoluteFill><Still25 src="p6/mj_dac.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}<Shade />
+     <Label t="long walls of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} />
+-    <Caption t="Direct air capture: collector rows like those at Hellisheiði, Iceland" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
++    <Caption t="Direct air capture: collector rows like those at Hellisheiði, Iceland" since={s - (at + 0.2)} o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+ };
+ 
+ // ---------- P6-019 fallback: the drawn plant (v06, Review 5 N71), no longer in the cut ----------
+@@ -212,5 +212,5 @@ export const DacDrawn: React.FC<{at: number}> = ({at}) => {
+     <AbsoluteFill style={{background: 'radial-gradient(120% 90% at 50% 52%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
+     <Shade />
+     <Label t="long walls of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} y={110} />
+-    <Caption t="Direct air capture as built at Hellisheiði, Iceland (drawn)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
++    <Caption t="Direct air capture as built at Hellisheiði, Iceland (drawn)" since={s - (at + 0.2)} o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/Haze.tsx b/motion/src/p6/Haze.tsx
+index bffc2c7..52adf64 100644
+--- a/motion/src/p6/Haze.tsx
++++ b/motion/src/p6/Haze.tsx
+@@ -87,6 +87,6 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
+     <div style={{position: 'absolute', left: ML + 24, top: MT + MH - 168, padding: '14px 22px', background: 'rgba(14,18,28,0.82)', opacity: cool}}>
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE}}>about half a degree cooler</div>
+       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: '#E6DDD0', marginTop: 4}}>global average, 1992</div></div>
+-    <Caption t="Aerosol: NASA SAGE II, 1020 nm optical depth (NASA Earth Observatory), redrawn · SO₂: Bluth et al. 1992 · cooling: Hansen et al. 1992; USGS Fact Sheet 113-97" o={fade(s, at, at + 0.4)} />
++    <Caption t="Aerosol: NASA SAGE II, 1020 nm optical depth (NASA Earth Observatory), redrawn · SO₂: Bluth et al. 1992 · cooling: Hansen et al. 1992; USGS Fact Sheet 113-97" since={s - (at)} o={fade(s, at, at + 0.4)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/Heat.tsx b/motion/src/p6/Heat.tsx
+index 890fb53..7b4aba1 100644
+--- a/motion/src/p6/Heat.tsx
++++ b/motion/src/p6/Heat.tsx
+@@ -97,6 +97,6 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
+       {CLASSES.map(([t, c]) => <div key={t} style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6, fontFamily: F_MACHINE, fontSize: 18, color: WHITE}}>
+         <div style={{width: 26, height: 16, background: c}} />{t}</div>)}
+     </div>
+-    <Caption t="Kong et al. 2026 (Zenodo 19898481), 15 CMIP6 models, middle-aged adults · physiology: Vecellio et al. 2022 · population: UN WPP 2024" o={fade(s, at, at + 0.5)} />
++    <Caption t="Kong et al. 2026 (Zenodo 19898481), 15 CMIP6 models, middle-aged adults · physiology: Vecellio et al. 2022 · population: UN WPP 2024" since={s - (at)} o={fade(s, at, at + 0.5)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/Weathering.tsx b/motion/src/p6/Weathering.tsx
+index 12894c7..43ed1d9 100644
+--- a/motion/src/p6/Weathering.tsx
++++ b/motion/src/p6/Weathering.tsx
+@@ -100,7 +100,7 @@ export const IntoStone: React.FC<{at: number}> = ({at}) => {
+     <Label t="rain + carbon dioxide: a weak acid" o={fade(s, C.ac - 0.2, C.ac + 0.4) * (1 - fade(s, C.ba - 0.8, C.ba - 0.4))} size={32} y={120} />
+     <Label t="basalt: dark volcanic rock, rich in calcium and magnesium" o={fade(s, C.ba - 0.2, C.ba + 0.3) * (1 - fade(s, C.di - 0.4, C.di))} size={32} y={120} />
+     <Label t="where acid water touches a crystal, the rock dissolves" o={fade(s, C.di, C.di + 0.4)} size={32} y={120} />
+-    <Caption t="Water film and ions drawn in code" o={mac} />
++    <Caption t="Water film and ions drawn in code" since={s - (C.ba - 1.3)} o={mac} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -238,7 +238,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
+     <Lab x={110} y={112} t="245 m × 245 m, drawn to scale" size={22} mono c={MIST} shadow o={fade(s, C.same + 0.4, C.runs + 0.2) * (s < C.crops - 0.15 ? 1 : 0)} />
+     <Label t="it reacts within a few years" o={fade(s, C.few - 0.3, C.few + 0.2) * (1 - fade(s, C.crops - 0.4, C.crops))} size={32} top={152} />
+     <Label t="and the crops get the minerals" o={fade(s, C.crops - 0.1, C.crops + 0.3)} size={32} y={120} />
+-    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} top={206} />
++    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" since={s - (C.same - 0.45)} o={rise * (s < C.crops - 0.15 ? 1 : 0)} top={206} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -322,7 +322,7 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
+     <Lab x={110} y={64} t="one year's rock: 20 billion tonnes" size={36} shadow o={fade(s, C.tens + 1.2, C.tens + 1.7)} />
+     <Lab x={110} y={112} t="spread at 40 t per hectare, it covers 5 million km²: about a third of the world's cropland" size={22} mono c={MIST} shadow o={fade(s, C.year - 0.4, C.year + 0.1)} />
+     <Lab x={110} y={150} t="and again every year, for 100 to 250 years" size={30} shadow o={fade(s, C.hund - 0.3, C.hund + 0.2)} />
+-    <Caption t={onGlobe ? 'NASA Blue Marble · 20 billion t ÷ 40 t/ha = 5 million km² (field brief central estimate) · world cropland 1,573 million ha (FAO) · years: the film\'s estimate, linear axis'
++    <Caption since={onGlobe ? s - CUTS : undefined} t={onGlobe ? 'NASA Blue Marble · 20 billion t ÷ 40 t/ha = 5 million km² (field brief central estimate) · world cropland 1,573 million ha (FAO) · years: the film\'s estimate, linear axis'
+       : 'A hauler tipping crushed basalt in a quarry · supplied footage'} top={204} w={onGlobe ? 560 : 1640} />
+   </AbsoluteFill>;
+ };
+@@ -395,7 +395,7 @@ export const FutureSlot: React.FC<{at: number}> = ({at}) => {
+   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+     <AbsoluteFill style={{transform: `translateX(${tx.toFixed(2)}px) scale(1.03)`}}><Still25 src="p6/mj_quarry.jpg" push={0} drift={[-0.05, 0.004]} /></AbsoluteFill>
+     <Shade />
+-    <Caption t="A depiction of this film's future: a basalt quarry, grinding mill and rail loop at the scale of mining" o={fade(s, at + 0.3, at + 0.8)} top={64} />
++    <Caption t="A depiction of this film's future: a basalt quarry, grinding mill and rail loop at the scale of mining" since={s - (at + 0.3)} o={fade(s, at + 0.3, at + 0.8)} top={64} />
+     <SimTag at={Math.max(0, civ - at - 0.1)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p6/kit.tsx b/motion/src/p6/kit.tsx
+index 03be87b..c7000a6 100644
+--- a/motion/src/p6/kit.tsx
++++ b/motion/src/p6/kit.tsx
+@@ -57,9 +57,13 @@ export const cue = (L: string, w: string, n = 1, end = false) => {
+ // label block, top-left (x 110, y 180); `top` and `w` (max width) per shot where the picture needs it
+ // visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+ // 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+-export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; w?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, w = 1640, hold = false}) => {
+-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
++// 14 Dec follow-up: the recede counts from when the line FIRST APPEARS. `since` = seconds since it appeared, in the caller's own
++// clock (e.g. since={s - a} for o={fade(s, a, b)}); left out, the line is taken to be there from the shot's first frame. It holds
++// full strength 3.5 s, then eases down by 4.5 s. `plate`: the line sits over footage or a photo plate, so it recedes only to 60 %
++// (45 % over charts and black grounds, where it still reads).
++export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
++export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; w?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, w = 1640, hold = false, since, plate = false}) => {
++  const k = hold ? 1 : RECEDE(since ?? useCurrentFrame() / FPS, plate);
+   return <div style={{position: 'absolute', left: 110, top, maxWidth: w, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o * k,
+     textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>;
+ };
+diff --git a/motion/src/p7/Act.tsx b/motion/src/p7/Act.tsx
+index 710bd84..5aa1397 100644
+--- a/motion/src/p7/Act.tsx
++++ b/motion/src/p7/Act.tsx
+@@ -66,7 +66,7 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
+     </AbsoluteFill>
+     <Lab x={110} y={80} t="Your representative's record" size={38} o={fade(t, at, at + 0.4)} />
+     <Steps on="inform" o={fade(t, at + 0.1, at + 0.5)} />
+-    <Caption t="Illustrative: a representative's public record (no real person)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
++    <Caption t="Illustrative: a representative's public record (no real person)" top={186} since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.6)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -127,6 +127,6 @@ export const Ballot: React.FC<{at: number; end: number}> = ({at, end}) => {
+     </AbsoluteFill>
+     {/* "vote for candidates who back the treaties and reforms": cut (text audit: L137 word for word; the ballot shows it) */}
+     <Steps on="vote" o={fade(t, at + 0.1, at + 0.5)} />
+-    <Caption t="Illustrative ballot (no real candidates)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
++    <Caption t="Illustrative ballot (no real candidates)" top={186} since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.6)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p7/Civic.tsx b/motion/src/p7/Civic.tsx
+index 1cbf539..9e1a739 100644
+--- a/motion/src/p7/Civic.tsx
++++ b/motion/src/p7/Civic.tsx
+@@ -75,7 +75,7 @@ export const Treaty: React.FC<{at: number}> = ({at}) => {
+     <Lab x={TRAY[0].x} y={TY + TH + 14} t="lab A's chips" size={20} mono c={MIST} o={lo} />
+     <Lab x={TRAY[1].x} y={TY + TH + 14} t="lab B's chips" size={20} mono c={MIST} o={lo} />
+      <Lab x={W / 2} y={TY - 70} t="inspectors swap sides" size={20} mono c={EMB.hot} center o={fade(t, C.rivals, C.rivals + 0.4)} />
+-    <Caption t="The Pact (Part Two): chips that prove where they are, checked by rivals · illustrative" o={fade(t, at + 0.2, at + 0.7)} left={160} top={186} />
++    <Caption t="The Pact (Part Two): chips that prove where they are, checked by rivals · illustrative" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} left={160} top={186} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -157,7 +157,7 @@ export const Lab139: React.FC<{at: number}> = ({at}) => {
+     <Lab x={1480} y={470} t="whistleblower protections" size={30} o={fade(t, C.whistle + 0.2, C.exist) * (1 - fade(t, C.racing - 0.3, C.racing))} />
+     <Lab x={FX} y={FY + FH + 24} t="racing past what it can make safe" size={30} c={WHITE} o={fade(t, C.racing, C.safe) * (1 - fade(t, C.leave - 0.2, C.leave + 0.2))} />
+     <Lab x={1330} y={600} t="leave publicly, together" size={34} o={fade(t, C.publicly, C.coll)} />
+-    <Caption t="California SB 53 (2025) protects frontier-lab employees who report catastrophic risks · 'A Right to Warn about Advanced Artificial Intelligence', open letter by 13 current and former lab employees, June 2024" o={fade(t, at + 0.4, at + 1.0)} top={92} />
++    <Caption t="California SB 53 (2025) protects frontier-lab employees who report catastrophic risks · 'A Right to Warn about Advanced Artificial Intelligence', open letter by 13 current and former lab employees, June 2024" since={t - (at + 0.4)} o={fade(t, at + 0.4, at + 1.0)} top={92} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -280,6 +280,6 @@ export const Common: React.FC<{at: number}> = ({at}) => {
+     <Lab x={110} y={80} t="statements, and the group's approval" size={40} o={fade(t, C.statements, C.statements + 0.5) * lo} />
+     <Lab x={110} y={136} t="the group liked the AI's better" size={30} o={fade(t, C.liked, C.liked + 0.5) * lo} />
+     <Lab x={110} y={80} t="millions of people, one by one" size={40} o={fade(t, C.millions, C.millions + 0.6)} />
+-    <Caption t={t < C.tools ? 'Tessler et al., "AI can help humans find common ground in democratic deliberation", Science (2024): groups of UK participants preferred the AI\'s statements to human mediators\' 56% of the time · statement text and approvals illustrative' : 'Illustrative'} o={fade(t, C.study - 0.2, C.study + 0.4)} />
++    <Caption t={t < C.tools ? 'Tessler et al., "AI can help humans find common ground in democratic deliberation", Science (2024): groups of UK participants preferred the AI\'s statements to human mediators\' 56% of the time · statement text and approvals illustrative' : 'Illustrative'} since={t < C.tools ? t - (C.study - 0.2) : t - C.tools} o={fade(t, C.study - 0.2, C.study + 0.4)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p7/Close.tsx b/motion/src/p7/Close.tsx
+index ab7edc9..7d7aa96 100644
+--- a/motion/src/p7/Close.tsx
++++ b/motion/src/p7/Close.tsx
+@@ -21,7 +21,7 @@ export const Dawn: React.FC<{at: number}> = ({at}) => {
+   const t = useT(at);
+   return <AbsoluteFill>
+     <Earth lat={28} lon={22} alt={0.32} pitch={38} heading={10} decl={-20} sunLon={150} dLon={4} dSun={-58} grade={0} dawn={1.4} lights={1} />
+-    <Caption t="NASA Blue Marble and Black Marble (city lights) · the dawn line computed for December" o={fade(t, at + 0.4, at + 1.0)} />
++    <Caption t="NASA Blue Marble and Black Marble (city lights) · the dawn line computed for December" since={t - (at + 0.4)} o={fade(t, at + 0.4, at + 1.0)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -69,7 +69,7 @@ export const CoinClose: React.FC<{at: number}> = ({at}) => {
+     </AbsoluteFill>}
+     <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', ...wide(250), fontSize: 30, letterSpacing: '0.62em', paddingLeft: '0.62em', color: '#C9CDD2', opacity: a}}>THE DAWN OF THE</div>
+     <div style={{position: 'absolute', left: 0, right: 0, top: 382, textAlign: 'center', ...wide(300), fontSize: 82, letterSpacing: '0.16em', paddingLeft: '0.16em', color: '#F5E6DE', opacity: b}}>SUPERINTELLIGENCE ERA</div>
+-    <Caption t="NASA ISS photograph iss061e123823, orbital sunrise over the limb" o={fade(t, making + 0.6, making + 1.4) * 0.8} />
++    <Caption t="NASA ISS photograph iss061e123823, orbital sunrise over the limb" since={t - (making + 0.6)} o={fade(t, making + 0.6, making + 1.4) * 0.8} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p7/Code.tsx b/motion/src/p7/Code.tsx
+index f75bacc..ef17e8f 100644
+--- a/motion/src/p7/Code.tsx
++++ b/motion/src/p7/Code.tsx
+@@ -92,7 +92,7 @@ export const Drift: React.FC<{at: number}> = ({at}) => {
+     <Lab x={110} y={80} t="the slower failures" size={40} o={fade(t, C.slower, C.slower + 0.5)} />
+     <Lab x={110} y={136} t={String(yr)} size={30} mono c={MIST} o={fade(t, C.slower + 0.2, C.slower + 0.6)} />
+     <Lab x={330 - 7} y={975} t="people's checks" size={20} mono c={EMB.hot} o={fade(t, at + 0.8, at + 1.3) * (1 - 0.5 * u01(t, C.slower, C.slower + 1.2))} />
+-    <Caption t="Simulation: the failure runs (racing labs) · illustrative" o={fade(t, at + 0.3, at + 0.8)} />
++    <Caption t="Simulation: the failure runs (racing labs) · illustrative" since={t - (at + 0.3)} o={fade(t, at + 0.3, at + 0.8)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -214,7 +214,7 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
+       <span style={{color: WHITE}}>zones at deepwater ports{t > C.robot - 0.4 ? ' · robot fleets' : ''}</span><span style={{color: EMB.hot}}>   ·   the largest cities</span></div>{/* text audit: no glyph swatches; each word in its own colour */}
+     {PORTS.filter(([n]) => NAMED_PORTS.includes(n)).map(([n, la, lo], i) => { const p = proj([lo, la])!; return <div key={n} style={{position: 'absolute', left: p[0] + 16, top: p[1] + 12,
+       fontFamily: F_MACHINE, fontSize: 16, color: '#E8EEF2', background: 'rgba(10,18,28,0.8)', padding: '1px 6px', borderRadius: 4, opacity: fade(t, C.zones + 0.2 + i * 0.05, C.zones + 0.6 + i * 0.05)}}>{n}</div>; })}
+-    <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners and borders invented" o={fade(t, at + 0.3, at + 0.8)} top={240} />
++    <Caption t="Illustrative: the failure runs' concentration of ownership; port and city locations real, owners and borders invented" since={t - (at + 0.3)} o={fade(t, at + 0.3, at + 0.8)} top={240} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -286,7 +286,7 @@ export const Leverage: React.FC<{at: number}> = ({at}) => {
+     <Lab x={rx(TODAY)} y={RY - 318} t="Dec 2026 · today" size={20} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
+     <Lab x={rx(2029) + 14} y={RY - 300} t="2029: shrinks every year after" size={22} mono c={WHITE} o={fade(t, C.after, C.nine + 0.2)} />
+     <Lab x={rx(TODAY)} y={RY + 160} t="laws written before 2030" size={34} o={Math.max(kb > 0 ? 0.85 * Math.min(1, kb * 3) : 0, fade(t, C.laws - 0.1, C.written))} />{/* review #111: the bracket is labelled on its entrance */}
+-    <Caption t="Illustrative: leverage shrinks from 2029, as machines take over much of the office work, and again as they pass people in physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} />
++    <Caption t="Illustrative: leverage shrinks from 2029, as machines take over much of the office work, and again as they pass people in physical work (around 2040) · 2030: the Pact's domestic laws" since={t - (at + 0.3)} o={fade(t, at + 0.3, at + 0.8)} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p7/Failures.tsx b/motion/src/p7/Failures.tsx
+index 33db4df..8c4f8a8 100644
+--- a/motion/src/p7/Failures.tsx
++++ b/motion/src/p7/Failures.tsx
+@@ -189,7 +189,7 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
+       <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 56, color: WHITE}}>The runs that went badly</div>
+       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{`${n(N)} of 10,000 simulated futures · each thread ends where that run first went badly`}</div>
+     </div>
+-    <Caption top={146} o={fade(t, at + 0.3, at + 1.0)} t={`Simulation, the Pact's policies, judged to 2040: ${n(N)} runs went badly (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
++    <Caption top={146} since={t - (at + 0.3)} o={fade(t, at + 0.3, at + 1.0)} t={`Simulation, the Pact's policies, judged to 2040: ${n(N)} runs went badly (cool: loss of control, ${n(NLOC)}; warm: war, nuclear use, power seizure, misuse) · takeoff: 1 year before to 3 after each run's superintelligence; ${n(NIN)} (${Math.round(100 * NIN / N)}%) failed inside it · not a forecast`} />
+     <SimTag at={1.0} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p7/Footage.tsx b/motion/src/p7/Footage.tsx
+index 06a955f..3ec4dd5 100644
+--- a/motion/src/p7/Footage.tsx
++++ b/motion/src/p7/Footage.tsx
+@@ -14,7 +14,7 @@ export const Gas: React.FC<{at: number}> = ({at}) => {
+   return <AbsoluteFill><Still25 src="p7/gas.jpg" push={0} drift={[0, 0]} aspect={4 / 3} />{/* visual tells G2: held dead */}<Shade />
+     <Label t="natural gas power plants built for the race keep running" o={fade(t, gas, gas + 0.5) * (1 - fade(t, climate - 0.4, climate))} size={36} />
+     <Label t="the climate share of computing, never paid" o={fade(t, climate, climate + 0.5)} size={36} />
+-    <Caption t="A natural-gas combined-cycle power plant (Wikimedia Commons, 'A view from a natural gas combined cycle power plant', CC BY-SA 4.0)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="A natural-gas combined-cycle power plant (Wikimedia Commons, 'A view from a natural gas combined cycle power plant', CC BY-SA 4.0)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -25,7 +25,7 @@ export const Units: React.FC<{at: number}> = ({at}) => {
+   const t = useT(at);
+   return <AbsoluteFill><Push src="p7/skid.jpg" k0={1.05} k1={1.08} origin="45% 45%" dx={-40} linear /><Shade />
+     <Label t="a modular chemical plant makes the wrong thing" size={34} o={fade(t, at + 0.1, at + 0.5)} />
+-    <Caption t="A process skid: pipework, flowmeters and pumps on one frame (Pixabay 2147446, Bru-nO)" o={fade(t, at + 0.2, at + 0.6)} />
++    <Caption t="A process skid: pipework, flowmeters and pumps on one frame (Pixabay 2147446, Bru-nO)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.6)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -34,7 +34,7 @@ export const Er2: React.FC<{at: number}> = ({at}) => {
+   const t = useT(at);
+   return <AbsoluteFill><Clip src="p7/er2.mp4" push={0} origin="45% 55%" /><Shade />
+     <Label t="the aerosol releases stop" size={34} o={fade(t, at + 0.1, at + 0.5)} />
+-    <Caption t="NASA ER-2 high-altitude aircraft on the apron, NASA Armstrong, Palmdale (AFRC2023-13906, public domain)" o={fade(t, at + 0.2, at + 0.6)} />
++    <Caption t="NASA ER-2 high-altitude aircraft on the apron, NASA Armstrong, Palmdale (AFRC2023-13906, public domain)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.6)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -47,7 +47,7 @@ export const Market: React.FC<{at: number}> = ({at}) => {
+   const work = cue('L137', 'work');
+   return <AbsoluteFill><Clip src="p7/market_s24.mp4" push={0} origin="50% 50%" /><Shade />
+     <Label t="the economy still runs on their work" size={36} o={fade(t, work - 1.2, work - 0.6)} />
+-    <Caption t="A morning produce market, Vietnam (Pixabay 42932, MingMedia)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="A morning produce market, Vietnam (Pixabay 42932, MingMedia)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -57,7 +57,7 @@ export const Grid: React.FC<{at: number}> = ({at}) => {
+   const grid = cue('L137', 'grid');
+   return <AbsoluteFill><Still25 src="p7/lineman.jpg" push={0.07} drift={[0.02, -0.006]} /><Shade />
+     <Label t="permitting and grid reforms" size={36} o={fade(t, grid - 0.5, grid)} />
+-    <Caption t="A WAPA lineman restoring power lines in Puerto Rico after Hurricane Maria, 2017 (US Department of Energy, public domain)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="A WAPA lineman restoring power lines in Puerto Rico after Hurricane Maria, 2017 (US Department of Energy, public domain)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -68,7 +68,7 @@ export const School: React.FC<{at: number}> = ({at}) => {
+   return <AbsoluteFill><Clip src="p7/school.mp4" push={0} origin="35% 45%" /><Shade />
+     <Label t="a tutor for every child" size={36} o={fade(t, tutor, tutor + 0.5) * (1 - fade(t, trans - 0.4, trans))} />
+     <Label t="translation in the conversation" size={36} o={fade(t, trans, trans + 0.5)} />
+-    <Caption t="A courtyard school, Pakistan (Pixabay 243610, ammarvid)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="A courtyard school, Pakistan (Pixabay 243610, ammarvid)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -78,7 +78,7 @@ export const Elder: React.FC<{at: number; src: string; credit: string; from?: nu
+   const rec = cue('L141', 'record');
+   return <AbsoluteFill><Clip src={src} from={from} push={0} /><Shade />
+     <Label t="recording the stories while the elders are alive" size={34} o={fade(t, rec - 0.3, rec + 0.3)} />
+-    <Caption t={credit} o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t={credit} since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -104,7 +104,7 @@ export const Whale: React.FC<{at: number}> = ({at}) => {
+     <Lab x={110} y={730} t="a coda: 1 + 1 + 3 clicks (schematic)" size={20} mono c="#C9C2B6" o={fade(t, clicks, clicks + 0.4)} shadow />
+     <Label t="decoding the clicks of sperm whales" size={34} o={fade(t, clicks - 0.3, clicks + 0.2) * (1 - fade(t, learn - 0.5, learn - 0.1))} />
+     <Label t="what another intelligent species has been saying" size={34} o={fade(t, learn, learn + 0.5)} />
+-    <Caption t={t < eyeEnd ? 'A sperm whale, with its own sound: its clicks (David Trescot, Wikimedia Commons, CC BY-SA 3.0) · decoding: Project CETI (Sharma et al. 2024)'
++    <Caption since={t < eyeEnd ? t - (at + 0.2) : t - eyeEnd} t={t < eyeEnd ? 'A sperm whale, with its own sound: its clicks (David Trescot, Wikimedia Commons, CC BY-SA 3.0) · decoding: Project CETI (Sharma et al. 2024)'
+       : 'Sperm whale mother and calf off Mauritius (Gabriel Barathieu, Wikimedia Commons, CC BY-SA 2.0) · coda type: Gero et al. 2016'} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+@@ -117,7 +117,7 @@ export const EpicMoon: React.FC<{at: number}> = ({at}) => {
+   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+     <Img src={staticFile('p7/epic_moon.jpg')} style={{position: 'absolute', width: 1440, height: 1440, left: 960 - 720 + lerp(40, -20, u), top: 540 - 720 + lerp(10, -10, u), transform: `scale(${lerp(0.9, 1.0, u)})`}} />
+     <Lab x={110} y={80} t="the Moon's far side" size={36} o={fade(t, far, far + 0.4)} shadow />
+-    <Caption t="The far side of the Moon crossing the Earth, NASA/NOAA DSCOVR EPIC, 16 July 2015 (public domain)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="The far side of the Moon crossing the Earth, NASA/NOAA DSCOVR EPIC, 16 July 2015 (public domain)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -136,7 +136,7 @@ export const Lcrt: React.FC<{at: number}> = ({at}) => {
+     <Concept o={fade(t, at + 0.1, at + 0.5)} />
+     <Label t="shielded from Earth's radio noise" size={34} o={fade(t, shield, shield + 0.4) * (1 - fade(t, listen - 0.6, listen - 0.2))} />
+     <Label t="set to listen for the era before the first stars" size={34} o={fade(t, listen - 0.2, era)} />
+-    <Caption t={LCRT_CREDIT} o={fade(t, at + 0.2, at + 0.6)} />
++    <Caption t={LCRT_CREDIT} since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.6)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -145,7 +145,7 @@ export const Dextre: React.FC<{at: number}> = ({at}) => {
+   const t = useT(at);
+   return <AbsoluteFill><Still25 src="p7/dextre.jpg" push={0} drift={[0, 0]} aspect={1.5} />{/* visual tells G2: held dead */}<Shade />
+     <Label t="robots at work in orbit" size={34} o={fade(t, at + 0.2, at + 0.6)} />
+-    <Caption t="Canadarm2 and Dextre, the station's robot arm and hand, above Cambodia at night, NASA ISS (iss073e0695937, 2025, public domain)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="Canadarm2 and Dextre, the station's robot arm and hand, above Cambodia at night, NASA ISS (iss073e0695937, 2025, public domain)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -154,7 +154,7 @@ export const Wasp: React.FC<{at: number}> = ({at}) => {
+   const t = useT(at);
+   return <AbsoluteFill><Clip src="p7/wasp_s24.mp4" push={0.03} origin="70% 40%" />{/* 5.0 s clip, 5.11 s shot */}
+     <Label t="the air of a planet around another star" size={34} o={fade(t, at + 0.2, at + 0.6)} />
+-    <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -164,7 +164,7 @@ export const Ring: React.FC<{at: number}> = ({at}) => {
+   const bends = cue('L143', 'bends');
+   return <AbsoluteFill><Clip src="p7/ring.mp4" push={0} />
+     <Label t="gravity bends light" size={34} o={fade(t, bends - 0.3, bends + 0.3)} />
+-    <Caption t="An Einstein ring: a galaxy's light bent round a galaxy cluster, Hubble (GAL-CLUS-022058s; NASA/ESA, NASA SVS 13924)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="An Einstein ring: a galaxy's light bent round a galaxy cluster, Hubble (GAL-CLUS-022058s; NASA/ESA, NASA SVS 13924)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -185,7 +185,7 @@ export const Baby: React.FC<{at: number}> = ({at}) => {
+   const longer = cue('L147', 'longer');
+   return <AbsoluteFill><Clip src="p7/baby_s24.mp4" push={0} origin="40% 45%" />{/* 6.21 s clip, 7.38 s shot since the paced narration (was 0.92 for 6.66 s) */}<Shade /><Shade />
+     <Label t="a far longer life than their parents" size={34} o={fade(t, longer - 0.4, longer + 0.2)} />
+-    <Caption t="A newborn asleep (Pixabay 170134, fernando_Batista35)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="A newborn asleep (Pixabay 170134, fernando_Batista35)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -196,7 +196,7 @@ export const Meal: React.FC<{at: number}> = ({at}) => {
+   const share = cue('L147', 'share');
+   return <AbsoluteFill><Clip src="p7/meal_s24.mp4" push={0} origin="50% 55%" /><Shade />
+     <Label t="sharing in what the machines produce" size={34} o={fade(t, share - 0.3, share + 0.3)} />
+-    <Caption t="Three generations at one table (Pixabay 172667, Eaktas06)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="Three generations at one table (Pixabay 172667, Eaktas06)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -204,6 +204,6 @@ export const Meal: React.FC<{at: number}> = ({at}) => {
+ export const Chamber: React.FC<{at: number; src: string; credit: string; still?: boolean}> = ({at, src, credit, still}) => {
+   const t = useT(at);
+   return <AbsoluteFill>{still ? <Still25 src={src} push={0.05} drift={[0.015, 0.003]} aspect={1.5} /> : <Clip src={src} push={0} />}<Shade />
+-    <Caption t={credit} o={fade(t, at + 0.2, at + 0.6)} />
++    <Caption t={credit} since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.6)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p7/Languages.tsx b/motion/src/p7/Languages.tsx
+index 5968951..3b44899 100644
+--- a/motion/src/p7/Languages.tsx
++++ b/motion/src/p7/Languages.tsx
+@@ -189,7 +189,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
+     <Lab x={110} y={128} t={t < p0 ? 'Papua New Guinea · each dot one community\'s language' : 'the island and its neighbours · every dot a language'}
+       size={22} mono c={MIST} o={fade(t, C.communities, C.communities + 0.5)} />
+     <Lab x={110} y={164} t="their own tutors · their stories recorded" size={22} mono c={WHITE} o={fade(t, C.build, C.build + 0.4) * (1 - fade(t, p0, p0 + 0.4))} />
+-    <Caption top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · endangered (threatened or worse): Glottolog AES (CC BY 4.0); Ethnologue (SIL) counts more than 4 in 10 · relief: NASA Blue Marble · tutors and recordings illustrative"
++    <Caption since={t - (at + 0.3)} top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · endangered (threatened or worse): Glottolog AES (CC BY 4.0); Ethnologue (SIL) counts more than 4 in 10 · relief: NASA Blue Marble · tutors and recordings illustrative"
+       o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, z0, z0 + 0.5))} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p7/Space.tsx b/motion/src/p7/Space.tsx
+index 27f8ae1..9832ca6 100644
+--- a/motion/src/p7/Space.tsx
++++ b/motion/src/p7/Space.tsx
+@@ -92,7 +92,7 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
+     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><g opacity={fade(t, at + 0.3, at + 0.8)}>
+       <line x1={110} x2={110 + bar * s} y1={780} y2={780} stroke={WHITE} strokeWidth={2} /><line x1={110} x2={110} y1={772} y2={788} stroke={WHITE} strokeWidth={2} /><line x1={110 + bar * s} x2={110 + bar * s} y1={772} y2={788} stroke={WHITE} strokeWidth={2} /></g></svg>
+     <Lab x={110} y={800} t={`${bar < 1 ? bar.toFixed(bar < 0.01 ? 3 : 2) : bar} AU${bar === 1 ? ' = the Sun to Earth' : ''}`} size={20} mono c={MIST} o={fade(t, at + 0.3, at + 0.8)} />
+-    <Caption t="Solar gravitational lens: focal line from ~547 AU (Turyshev & Toth, NASA NIAC) · distances to scale; bend angles exaggerated (the real bend at the Sun's edge is 1.75 arcseconds) · Voyager 1: NASA/JPL" o={fade(t, at + 0.3, at + 0.8)} />
++    <Caption t="Solar gravitational lens: focal line from ~547 AU (Turyshev & Toth, NASA NIAC) · distances to scale; bend angles exaggerated (the real bend at the Sun's edge is 1.75 arcseconds) · Voyager 1: NASA/JPL" since={t - (at + 0.3)} o={fade(t, at + 0.3, at + 0.8)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -142,7 +142,7 @@ export const RingExo: React.FC<{at: number}> = ({at}) => {
+     <Lab x={110} y={80} t="rebuilt: a planet around another star" size={34} o={fade(t, C.clearly - 0.2, C.clearly + 0.3) * (1 - fade(t, C.cont - 0.3, C.cont))} />
+     <Lab x={110} y={80} t="continents, oceans, clouds" size={34} o={fade(t, C.cont - 0.2, C.cont + 0.3)} />
+     <Lab x={1620} y={92} t={`reconstruction pass ${pi + 1} of ${passes.length}`} size={20} mono c={MIST} right o={fade(t, C.planet, C.planet + 0.3) * (1 - fade(t, C.clouds, C.clouds + 0.5))} />
+-    <Caption t="Simulation, illustrative (after the NASA NIAC solar-gravitational-lens studies) · the planet: artist's concept of Kepler-186f, an Earth-size planet in its star's habitable zone (NASA Ames/SETI Institute/JPL-Caltech, T. Pyle; public domain)" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="Simulation, illustrative (after the NASA NIAC solar-gravitational-lens studies) · the planet: artist's concept of Kepler-186f, an Earth-size planet in its star's habitable zone (NASA Ames/SETI Institute/JPL-Caltech, T. Pyle; public domain)" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -215,7 +215,7 @@ export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
+     <Lab x={110} y={200} t="dozens more, bound for interstellar space" size={30} o={fade(t, C.fleet, C.fleet + 0.4)} />
+     {VOYAGERS.map(([n, au, a]) => { const [x, y] = pos(au, a); return x > 100 && x < W - 200 && y > 260 && y < 860 ? <Lab key={n} x={x + 12} y={y - 26} t={`${n} · already there`} size={18} mono c="#C9C2B6" o={vo} shadow /> : null; })}
+     <Lab x={PSX + 120 * s * 0.74 + 12} y={PSY + 120 * s * 0.67} t="heliopause · ~120 AU: interstellar space begins" size={18} mono c={HEAT.crest} o={fade(t, C.fleet - 0.4, C.fleet + 0.2)} shadow />
+-    <Caption t="Europa Clipper (2030), JUICE (2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter (planned), New Horizons · interstellar probes: JHU APL study for NASA · solar-lens test mission: NASA JPL study · Voyagers: Dec 2026" top={250} o={fade(t, at + 0.3, at + 0.8)} />
++    <Caption t="Europa Clipper (2030), JUICE (2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter (planned), New Horizons · interstellar probes: JHU APL study for NASA · solar-lens test mission: NASA JPL study · Voyagers: Dec 2026" top={250} since={t - (at + 0.3)} o={fade(t, at + 0.3, at + 0.8)} />
+   </AbsoluteFill>;
+ };
+ const COOL_P = '#3FA7C9', COOL_HI_P = '#A6CFDD';
+@@ -288,7 +288,7 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
+     <Lab x={xp(PHYS_X) - 10} y={RY + 22} t="physical · around 2040" size={20} mono c={WHITE} right o={crossed} />
+     <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="machines pass people" size={32} right o={fade(t, C.pass, C.pass + 0.4) * (1 - fade(t, C.closes - 0.4, C.closes))} />
+     {/* "the gap closes": cut (text audit: narration echo) */}
+-    <Caption t={`This film's simulation (typical run that goes well, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t={`This film's simulation (typical run that goes well, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/p7/Watch.tsx b/motion/src/p7/Watch.tsx
+index 81b503e..1b0934b 100644
+--- a/motion/src/p7/Watch.tsx
++++ b/motion/src/p7/Watch.tsx
+@@ -89,7 +89,7 @@ export const RecordMap: React.FC<{at: number}> = ({at}) => {
+       the record<br /><span style={{color: MIST}}>{n.toLocaleString('en-GB')} people</span></div>
+     <div style={{position: 'absolute', left: 110, top: 128, fontFamily: F_MACHINE, fontSize: 20, opacity: go}}>
+       <span style={{color: EMB.hot}}>■ people</span><span style={{color: COOL_HI}}>   — where they went · ▬ what they said</span></div>
+-    <Caption t="Illustrative: a city from above; every track and message kept by the systems that run it" o={fade(t, at + 0.3, at + 0.8)} />
++    <Caption t="Illustrative: a city from above; every track and message kept by the systems that run it" since={t - (at + 0.3)} o={fade(t, at + 0.3, at + 0.8)} />
+   </AbsoluteFill>;
+ };
+ 
+@@ -107,6 +107,6 @@ export const Control: React.FC<{at: number}> = ({at}) => {
+     </AbsoluteFill>
+     <Shade />
+     <Label t="seized by a government: a digital dictatorship" size={34} o={fade(t, C.seized - 0.2, C.seized + 0.4)} />
+-    <Caption t="A surveillance control room (Pixabay 99048, JonnyWhatshisface) · on its monitors: the record, illustrative" o={fade(t, at + 0.2, at + 0.7)} />
++    <Caption t="A surveillance control room (Pixabay 99048, JonnyWhatshisface) · on its monitors: the record, illustrative" since={t - (at + 0.2)} o={fade(t, at + 0.2, at + 0.7)} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/p7/kit.tsx b/motion/src/p7/kit.tsx
+index 979c4e6..95f4664 100644
+--- a/motion/src/p7/kit.tsx
++++ b/motion/src/p7/kit.tsx
+@@ -73,9 +73,13 @@ export const cueAfter = (L: string, ws: string[], t0: number, fallback: number,
+ // `left` (QA 12 Dec, additive): for a shot drawn inside a frame that starts right of x 110
+ // visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+ // 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+-export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110, hold = false}) => {
+-  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
++// 14 Dec follow-up: the recede counts from when the line FIRST APPEARS. `since` = seconds since it appeared, in the caller's own
++// clock (e.g. since={s - a} for o={fade(s, a, b)}); left out, the line is taken to be there from the shot's first frame. It holds
++// full strength 3.5 s, then eases down by 4.5 s. `plate`: the line sits over footage or a photo plate, so it recedes only to 60 %
++// (45 % over charts and black grounds, where it still reads).
++export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
++export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110, hold = false, since, plate = false}) => {
++  const k = hold ? 1 : RECEDE(since ?? useCurrentFrame() / FPS, plate);
+   return <div style={{position: 'absolute', left, top, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o * k,
+     textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>;
+ };
+diff --git a/motion/src/sectionB/Corridor.tsx b/motion/src/sectionB/Corridor.tsx
+index 2abc785..df9b176 100644
+--- a/motion/src/sectionB/Corridor.tsx
++++ b/motion/src/sectionB/Corridor.tsx
+@@ -31,6 +31,6 @@ export const Corridor: React.FC<{t0: number}> = ({t0}) => {
+       <Img src={staticFile('sectionB/b06_corridor.jpg')} style={{width: W, height: H}} />
+       {canvas}
+     </AbsoluteFill>
+-    <Caption t={T >= cSrc ? '“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024' : ''} />
++    <Caption since={T - cSrc} t={T >= cSrc ? '“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024' : ''} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/sectionB/Hall.tsx b/motion/src/sectionB/Hall.tsx
+index 89208b0..dfac168 100644
+--- a/motion/src/sectionB/Hall.tsx
++++ b/motion/src/sectionB/Hall.tsx
+@@ -483,7 +483,7 @@ const HallAC: React.FC<{t0: number; variant?: HallVariant}> = ({variant = 'C'})
+       {tagJob > 0 && <><KT x={1880} y={SQ.y + 100} t="a skilled professional's job," size={26} anchor="end" o={tagJob} /><KT x={1880} y={SQ.y + 134} t="start to finish" size={26} anchor="end" o={tagJob} /></>}
+     </Svg>
+     <Caption t="“a country of geniuses in a datacenter” · Dario Amodei, Machines of Loving Grace, 2024" o={capA} under />
+-    <Caption under t={`simulation (v5), typical run that goes well · 1 mark = ${PER.toLocaleString('en-US')} engineer-equivalents (work, not copies) · campus layout illustrative`} o={capB * (VR === 'C' ? 1 - snap((u - U.that - 0.9) / 0.3) : 1)} />
+-    {VR === 'C' && <Caption under t="campus: simulation (v5), 1 mark = 25,000 engineer-equivalents · the field beyond it is illustrative, not counted" o={snap((u - U.that - 1.0) / 0.3)} />}
++    <Caption under since={u - (U.first - 0.8)} t={`simulation (v5), typical run that goes well · 1 mark = ${PER.toLocaleString('en-US')} engineer-equivalents (work, not copies) · campus layout illustrative`} o={capB * (VR === 'C' ? 1 - snap((u - U.that - 0.9) / 0.3) : 1)} />
++    {VR === 'C' && <Caption under since={u - (U.that + 1.0)} t="campus: simulation (v5), 1 mark = 25,000 engineer-equivalents · the field beyond it is illustrative, not counted" o={snap((u - U.that - 1.0) / 0.3)} />}
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/sectionB/Ruler.tsx b/motion/src/sectionB/Ruler.tsx
+index f7b1cbe..15a61a9 100644
+--- a/motion/src/sectionB/Ruler.tsx
++++ b/motion/src/sectionB/Ruler.tsx
+@@ -62,6 +62,6 @@ export const Ruler: React.FC<{t0: number}> = ({t0}) => {
+       </Svg>
+     </AbsoluteFill>
+     <Title t="The premise" sub="linear axis · machine work in ink" />
+-    <Caption t={T >= cAF ? 'AI Futures Project forecasts, Nov 2026' : ''} />
++    <Caption since={T - cAF} t={T >= cAF ? 'AI Futures Project forecasts, Nov 2026' : ''} />
+   </AbsoluteFill>;
+ };
+diff --git a/motion/src/sectionB/kit.tsx b/motion/src/sectionB/kit.tsx
+index 069ea56..e44622f 100644
+--- a/motion/src/sectionB/kit.tsx
++++ b/motion/src/sectionB/kit.tsx
+@@ -55,8 +55,12 @@ export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: u
+ // subtitle, as Section A's chart captions), `maxW` caps its width (wraps before a picture on the right).
+ // visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+ // 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+-export const RECEDE = (sec: number) => 1 - 0.55 * smooth(lin(sec, 3.5, 4.5));
+-export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number; hold?: boolean}> = ({t, o: o0 = 1, y = 34, under = false, top = false, maxW, hold = false}) => { const o = o0 * (hold ? 1 : RECEDE(useCurrentFrame() / FPS)); return (
++// 14 Dec follow-up: the recede counts from when the line FIRST APPEARS. `since` = seconds since it appeared, in the caller's own
++// clock (e.g. since={s - a} for o={fade(s, a, b)}); left out, the line is taken to be there from the shot's first frame. It holds
++// full strength 3.5 s, then eases down by 4.5 s. `plate`: the line sits over footage or a photo plate, so it recedes only to 60 %
++// (45 % over charts and black grounds, where it still reads).
++export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(lin(sec, 3.5, 4.5));
++export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o: o0 = 1, y = 34, under = false, top = false, maxW, hold = false, since, plate = false}) => { const o = o0 * (hold ? 1 : RECEDE(since ?? useCurrentFrame() / FPS, plate)); return (
+   <div style={under ? {position: 'absolute', right: 56, top: 82, maxWidth: maxW ?? 1100, textAlign: 'right', padding: '3px 8px', background: 'rgba(0,0,0,0.72)', borderRadius: 3, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
+     : top ? {position: 'absolute', left: 110, top: 184, maxWidth: maxW ?? W - 174, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
+     : {position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>); };
+diff --git a/motion/src/sectionC/SectionC.tsx b/motion/src/sectionC/SectionC.tsx
+index d01808b..19f3d7d 100644
+--- a/motion/src/sectionC/SectionC.tsx
++++ b/motion/src/sectionC/SectionC.tsx
+@@ -38,7 +38,7 @@ export const C_VO = ['L29', 'L31', 'L33', 'L35'];
+ 
+ const clip = (src: string, caption?: string): React.FC<{t0: number}> => () => <AbsoluteFill style={{background: '#000'}}>
+   <OffthreadVideo src={staticFile(src)} muted />
+-  {caption && <Caption t={caption} />}
++  {caption && <Caption t={caption} plate />}
+ </AbsoluteFill>;
+ 
+ // placeholder label for a Geoff-sourced slot (null in slots.json once the real clip is in)

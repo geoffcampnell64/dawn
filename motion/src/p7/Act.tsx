@@ -1,9 +1,12 @@
-// P7 L137, the call to action (batch 4, Geoff; narration change pending): three steps, each its own picture:
+// P7 L137, the call to action (batch 4, Geoff; CTA option B re-take 14 Dec): three steps, each its own picture:
 //   learn   "Start by learning where the people who represent you stand"   a representative's record, read line by line
 //   vote    "Then vote for candidates who back the treaties ..."          a paper ballot, marked (then the treaty, the grid)
-//   write   "You might also write to them with one question: ..."         a letter, the question written out on its words
+//   write   "You might also write to them with one question: ..."         a letter; then (QUESTION_CARD) the question as a clean card
 // Every cut is found in vo/P7/words.json by its words (cueAny), so a re-recorded L137 re-times itself, in whatever order it says the
-// steps (the take of 11 Dec (3) says learn, vote, write). The step strip numbers the steps in narration order.
+// steps (the takes of 11 Dec (3) and 14 Dec say learn, vote, write). The step strip numbers the steps in narration order.
+// 14 Dec take adds a last sentence, "Then talk about it with the people closest to you, because many of them have not heard any of this
+// yet." It gets no picture or text of its own: the last shot of the beat (the question card, or the letter with the flag off) holds
+// through it to the L139 cut.
 // Human work = warm (paper, ink, the reader's marks); nobody real is shown (the representative is a blank placeholder).
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -11,8 +14,13 @@ import {Caption, EMB, F_MACHINE, F_NARRATOR, Lab, W7, clauseStart, cueAfter, cue
 
 const PAPER = '#F2E6D8', INK = '#2A1E17';
 // ---- the schedule (Part seconds) ----
-// L137 as re-recorded 11 Dec (3): "Start by learning where the people who represent you stand. Then vote for candidates who back the
-// treaties ... You might also write to them with one question: ..." Each step cuts at the start of the sentence that says it.
+// L137 as re-recorded 14 Dec (CTA option B): "... The time to use your voice is before the laws are written. Start by learning where the
+// people who represent you stand. Then vote for candidates who back the treaties ... You might also write to them with one question:
+// what is your plan for sharing the gains from AI before 2030? Then talk about it with the people closest to you, ..."
+// Each step cuts at the start of the sentence that says it.
+// QUESTION_CARD (14 Dec, default ON): the question itself as a clean card (narrator type, P7 card style), cut in just before "what" and
+// held through the last sentence. Off: the letter writes the question on its words and holds to the end of the beat (as v11).
+export const QUESTION_CARD = true;
 const INFORM_WORDS = ['learning', 'learn', 'inform', 'research', 'find'];
 const HAS_INFORM = INFORM_WORDS.some((w) => hasCue('L137', w));
 const WRITE = cueAny('L137', ['write', 'writing'], W7(58.81));             // fallbacks: old Part seconds, warped
@@ -24,7 +32,10 @@ export const ACT = (() => {
   const treaty = cueAfter('L137', ['that', 'let', 'rivals'], treaties, treaties + 0.5) - 0.25;   // the ballot holds through "back the treaties"
   const grid = cueAny('L137', ['permitting', 'grid'], treaty + 2.8) - 0.4;
   const end = lineStart('L139') - 0.16;                                     // P7-010 (the lab) starts just before L139
-  return {inform, letter, ballot, treaty, grid, end};
+  // the question card: just before the question's first word ("what", after "question:"); null when off or the take has no question
+  const said = hasCue('L137', 'question') && hasCue('L137', 'gains');
+  const card = QUESTION_CARD && said ? cueAfter('L137', ['what'], cueAny('L137', ['question'], letter), letter + 3) - 0.25 : null;
+  return {inform, letter, ballot, treaty, grid, card, end};
 })();
 // the steps in the order the narration says them (for the strip's numbers)
 const ORDER = (['inform', 'vote', 'write'] as const).map((k) => ({k, at: k === 'inform' ? ACT.inform : k === 'vote' ? ACT.ballot : ACT.letter})).sort((a, b) => a.at - b.at).map((s) => s.k);
@@ -66,19 +77,20 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
     </AbsoluteFill>
     <Lab x={110} y={80} t="Your representative's record" size={38} o={fade(t, at, at + 0.4)} />
     <Steps on="inform" o={fade(t, at + 0.1, at + 0.5)} />
-    <Caption t="Illustrative: a representative's public record (no real person)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t="Illustrative: a representative's public record (no real person)" top={186} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} />
   </AbsoluteFill>;
 };
 
 // ======================= write: a letter; the question written out on its words (as the old P7-008 card), held to the cut
 const Q = ['What', 'is', 'your', 'plan', 'for', 'sharing', 'the', 'gains', 'from', 'AI', 'before', '2030?'];
 const QCUE = ['what', 'is', 'your', 'plan', 'for', 'sharing', 'the', 'gains', 'from', 'AI', 'before', 'twenty'];   // found one after another from "question"
+// Part seconds of each word of the question: on its words when the take says the question; otherwise written out evenly over the shot
+const qTimes = (at: number, end: number) => { const said = hasCue('L137', 'question') && hasCue('L137', 'gains');
+  let t0 = said ? cueAny('L137', ['question'], at) : at;
+  return QCUE.map((w, i) => { const even = lerp(at + 0.6, end - 1.2, i / (Q.length - 1)); if (!said) return even; const c = cueAfter('L137', [w], t0 + 0.01, even); t0 = c; return c; }); };
 export const Letter: React.FC<{at: number; end: number}> = ({at, end}) => {
   const t = useT(at);
-  // on its words when the take says the question; otherwise written out evenly over the shot
-  const times = useMemo(() => { const said = hasCue('L137', 'question') && hasCue('L137', 'gains');
-    let t0 = said ? cueAny('L137', ['question'], at) : at;
-    return QCUE.map((w, i) => { const even = lerp(at + 0.6, end - 1.2, i / (Q.length - 1)); if (!said) return even; const c = cueAfter('L137', [w], t0 + 0.01, even); t0 = c; return c; }); }, [at, end]);
+  const times = useMemo(() => qTimes(at, end), [at, end]);
   const k = lerp(1.0, 1.035, u01(t, at, end));
   const sign = fade(t, times[Q.length - 1] + 0.4, times[Q.length - 1] + 0.9);
   return <AbsoluteFill style={{background: '#0A0806'}}>
@@ -94,6 +106,23 @@ export const Letter: React.FC<{at: number; end: number}> = ({at, end}) => {
     </AbsoluteFill>
     {/* "one question, to whoever represents you": cut (text audit: the letter shows it) */}
     <Steps on="write" o={fade(t, at + 0.1, at + 0.5)} />
+  </AbsoluteFill>;
+};
+
+// ======================= the question card (QUESTION_CARD): the question alone, in the narrator type, left-aligned as the P7 card
+// (x 150, Archivo wide, INK; the date in the ember of people's decisions), written on its words, then held through "Then talk about
+// it with the people closest to you ..." (no new text). The card breathes (slow push), nothing below y ~720.
+export const QuestionCard: React.FC<{at: number; end: number}> = ({at, end}) => {
+  const t = useT(at);
+  const times = useMemo(() => qTimes(at, end), [at, end]);
+  const k = lerp(1.0, 1.03, u01(t, at, end));
+  return <AbsoluteFill style={{background: '#000'}}>
+    <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '30% 45%'}}>
+      <div style={{position: 'absolute', left: 150, top: 330, width: 1560, fontFamily: F_NARRATOR, fontWeight: 250, fontStretch: '118%', fontSize: 104, lineHeight: 1.12,
+        color: '#F5E6DE', letterSpacing: '-0.01em'}}>
+        {Q.map((w, i) => <span key={i} style={{opacity: fade(t, times[i] - 0.05, times[i] + 0.2), color: w === '2030?' ? EMB.hot : '#F5E6DE'}}>{w}{i < Q.length - 1 ? ' ' : ''}</span>)}
+      </div>
+    </AbsoluteFill>
   </AbsoluteFill>;
 };
 
@@ -127,6 +156,6 @@ export const Ballot: React.FC<{at: number; end: number}> = ({at, end}) => {
     </AbsoluteFill>
     {/* "vote for candidates who back the treaties and reforms": cut (text audit: L137 word for word; the ballot shows it) */}
     <Steps on="vote" o={fade(t, at + 0.1, at + 0.5)} />
-    <Caption t="Illustrative ballot (no real candidates)" top={186} o={fade(t, at + 0.2, at + 0.6)} />
+    <Caption t="Illustrative ballot (no real candidates)" top={186} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} />
   </AbsoluteFill>;
 };
