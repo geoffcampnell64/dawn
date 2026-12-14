@@ -18,8 +18,7 @@
    "at": 3.5,
    "dur": 2.1184,
    "kind": "clip",
-   "src": "sectionA/a02_welder.mp4",
-   "from": 2.6
+   "src": "sectionA/a02_welder_s24.mp4"
   },
   {
    "at": 5.6184,
@@ -99,7 +98,7 @@
    "at": 158.3685,
    "dur": 3.78,
    "kind": "clip",
-   "src": "sectionA/a20_towers.mp4"
+   "src": "sectionA/a20_towers_s24.mp4"
   }
  ],
  "audio": [

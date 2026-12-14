@@ -14,9 +14,9 @@ import {onScreen} from '../credits';
 type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; off?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
 export const PANELS: P[] = [
   {t: 165.0, src: 'p3b/f_liver.jpg', year: 'Mar 2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works', cr: 'Human liver tissue, H&E stain · Mikael Häggström, Wikimedia Commons, CC0'},
-  {t: 171.0, src: 'p3b/f_blood.mp4', vid: true, from: 0, rate: 0.6, on: 163.91, off: 181.36, len: 10.0, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
+  {t: 171.0, src: 'p3b/f_blood_s24.mp4', vid: true, from: 0, rate: 1, on: 163.91, off: 181.36, len: 18.0833, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
   {t: 176.1, src: 'p3b/f_islet.jpg', year: 'May 2034', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet', cr: 'Human pancreatic islet, stained · Afferent, Wikimedia Commons, CC BY-SA 3.0'},
-  {t: 181.7, src: 'p3b/f_heart.mp4', vid: true, from: 0, rate: 0.7, on: 175.93, off: 187.16, len: 9.2, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
+  {t: 181.7, src: 'p3b/f_heart_s24.mp4', vid: true, from: 0, rate: 1, on: 175.93, off: 187.16, len: 13.1667, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
   {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'Sep 2038', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
   {t: 187.5, src: 'p3b/f_cancer.jpg', year: 'Jun 2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
 ];

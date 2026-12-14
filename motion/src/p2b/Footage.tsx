@@ -77,7 +77,7 @@ export const Launch: React.FC = () => <Item k={4} label="nuclear launch decision
 // automatic box sealer taping cartons on a roller line. Cut on "the economy" and "machines" (cuts passed in span-relative seconds).
 // Batch 4 fix: each clip now starts at its own cut (its own Sequence). Before, every clip played on the shot's clock, so the
 // cashiers ran out of footage mid-beat and froze, and the third clip (a filling line) showed only its last frame.
-const WORK: [string, string][] = [['work2_road.mp4', 'A road crew at work'], ['work2_checkout.mp4', 'Supermarket cashiers at the tills'], ['work3_machines.mp4', 'An automatic box sealer taping cartons']];
+const WORK: [string, string][] = [['work2_road.mp4', 'A road crew at work'], ['work2_checkout.mp4', 'Supermarket cashiers at the tills'], ['work3_machines_s24.mp4', 'An automatic box sealer taping cartons']];
 export const Work: React.FC<{cuts: number[]}> = ({cuts}) => {
   const f = useCurrentFrame(), s = f / FPS, {durationInFrames} = useVideoConfig();
   const k = s < cuts[0] ? 0 : s < cuts[1] ? 1 : 2, at = [0, ...cuts].map((x) => Math.round(x * FPS));
@@ -98,8 +98,8 @@ const WorkClip: React.FC<{src: string}> = ({src}) => {
 export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
   const f = useCurrentFrame(), s = f / FPS, c = Math.round(cut * FPS), {durationInFrames} = useVideoConfig();
   return <AbsoluteFill style={{background: '#000'}}>
-    <Sequence durationInFrames={c}><Clip src="p2b/oil_refinery.mp4" push={0.03} origin="35% 55%" /></Sequence>
-    <Sequence from={c} durationInFrames={durationInFrames - c}><Clip src="p2b/oil_field.mp4" push={0.025} /></Sequence>
+    <Sequence durationInFrames={c}><Clip src="p2b/oil_refinery_s24.mp4" push={0.03} origin="35% 55%" /></Sequence>
+    <Sequence from={c} durationInFrames={durationInFrames - c}><Clip src="p2b/oil_field_s24.mp4" push={0.025} /></Sequence>
     {shade}
     <Label t="the intelligence curse" o={smooth(u01(s, 0.25, 0.75)) * (1 - smooth(u01(s, cut - 0.35, cut)))} />
     <Label t="after the resource curse" o={smooth(u01(s, cut + 0.1, cut + 0.5))} />
@@ -110,7 +110,7 @@ export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
 // batch 4: civic work on real footage, no 2.5D (the trail-crew still's parallax looked wrong): a preschool teacher at work
 export const Trail: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Clip src="p2b/civic_care.mp4" push={0.02} />{shade}
+  return <AbsoluteFill><Clip src="p2b/civic_care_s24.mp4" push={0.02} />{shade}
     <Label t="a job for anyone who wants one" o={fadeIn(f, 8)} />
     <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" o={fadeIn(f, 8)} /></AbsoluteFill>;
 };

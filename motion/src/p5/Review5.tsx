@@ -141,11 +141,11 @@ export const ZoneFuture: React.FC<P> = ({at}) => {
 
 // ======================= P5-005a/b · N57 "What those zones build first is more factories … starts production" =======================
 export const Hall: React.FC<P> = ({at}) => { const s = useT(at), tM = cue('L107', 'more'), tC = cue('L107', 'cell');
-  return <F><Clip src="p5/factory_r6.mp4" push={0.03} origin="45% 55%" /><Floor />
+  return <F><Clip src="p5/factory_r6_s24.mp4" push={0.03} origin="45% 55%" /><Floor />
     <Steps s={s} steps={[[tM, 'more factories'], [tC - 0.2, 'a factory cell makes a copy of itself', 'early 2030s, in this version']]} /></F>; };
 export const Install: React.FC<P> = ({at}) => {
   const s = useT(at), t1 = cue('L107', 'builds'), t2 = cue('L107', 'installs'), t3 = cue('L107', 'tests'), t4 = cue('L107', 'starts');
-  return <F><Clip src="p5/install_r6.mp4" push={0.04} origin="55% 40%" /><Floor />
+  return <F><Clip src="p5/install_r6_s24.mp4" push={0.04} origin="55% 40%" /><Floor />
     <Steps s={s} steps={[[Math.max(at + 0.1, t1 - 0.1), 'it builds the machines'], [t2, 'installs them'], [t3, 'tests them'], [t4, 'starts production']]} /></F>; };
 
 // ======================= P5-007 · N58 "capacity in the zones doubles roughly every year" =======================

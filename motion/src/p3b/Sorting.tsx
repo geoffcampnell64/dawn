@@ -54,12 +54,12 @@ export const Sorting: React.FC<{at: number}> = () => {
   const cut = [12.1, 13.31, 14.72, 15.76, 17.85, 19.42];                  // tray, emergence, cage of millions, sorting, release, chart
   return <AbsoluteFill style={{background: '#000'}}>
     {/* "raise mosquitoes by the million": the larval tray, an adult emerging, the cage of millions; then the sorting mid-shot */}
-    <Sequence from={sf(cut[0])} durationInFrames={sf(cut[1]) - sf(cut[0])} layout="none"><Clip src="p3b/f09a.mp4" from={0.79} push={0.02} /></Sequence>
-    <Sequence from={sf(cut[1])} durationInFrames={sf(cut[2]) - sf(cut[1])} layout="none"><Clip src="p3b/f09a.mp4" from={4.12} push={0.02} /></Sequence>
-    <Sequence from={sf(cut[2])} durationInFrames={sf(cut[3]) - sf(cut[2])} layout="none"><Clip src="p3b/f09b.mp4" from={0} push={0.02} /></Sequence>
-    <Sequence from={sf(cut[3])} durationInFrames={sf(cut[4]) - sf(cut[3])} layout="none"><Clip src="p3b/f09b.mp4" from={1.1} push={0.0} /></Sequence>
+    <Sequence from={sf(cut[0])} durationInFrames={sf(cut[1]) - sf(cut[0])} layout="none"><Clip src="p3b/f09a_s24.mp4" from={0.79} push={0.02} /></Sequence>
+    <Sequence from={sf(cut[1])} durationInFrames={sf(cut[2]) - sf(cut[1])} layout="none"><Clip src="p3b/f09a_s24.mp4" from={4.12} push={0.02} /></Sequence>
+    <Sequence from={sf(cut[2])} durationInFrames={sf(cut[3]) - sf(cut[2])} layout="none"><Clip src="p3b/f09b_s24.mp4" from={0} push={0.02} /></Sequence>
+    <Sequence from={sf(cut[3])} durationInFrames={sf(cut[4]) - sf(cut[3])} layout="none"><Clip src="p3b/f09b_s24.mp4" from={1.1} push={0.0} /></Sequence>
     {/* "release males": the release tube (F09c, 1.54 s; at 0.96 so it covers the 1.57 s shot) */}
-    <Sequence from={sf(cut[4])} durationInFrames={sf(cut[5]) - sf(cut[4])} layout="none"><Clip src="p3b/f09c.mp4" from={0} rate={0.96} push={0.02} /></Sequence>
+    <Sequence from={sf(cut[4])} durationInFrames={sf(cut[5]) - sf(cut[4])} layout="none"><Clip src="p3b/f09c_s24.mp4" from={0} push={0.02} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.5) 100%)', opacity: s < cut[5] ? 1 : 0}} />
     {/* machine vision on the cage mid-shot (clip 1.1-2.2 s, before the camera moves in) */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: 1 - fade(s, 16.75, 16.95)}}>

@@ -161,8 +161,8 @@ export const Crush: React.FC<{at: number}> = ({at}) => {
   const CUT = Math.round((T[3] - 0.03 - at) * FPS);
   return <AbsoluteFill style={{background: '#000'}}>
     {/* supplied ERW footage: a mobile crusher in a basalt quarry, then (on "fine") rock dust running through gloved hands */}
-    <Sequence durationInFrames={CUT}><Clip src="p6/erw_crusher.mp4" push={0.03} rate={0.8} /></Sequence>
-    <Sequence from={CUT}><Clip src="p6/erw_flour.mp4" push={0.04} rate={0.8} from={0.3} /></Sequence>
+    <Sequence durationInFrames={CUT}><Clip src="p6/erw_crusher_s24.mp4" push={0.03} /></Sequence>
+    <Sequence from={CUT}><Clip src="p6/erw_flour_s24.mp4" push={0.04} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.8) 100%)'}} />
     <div style={{position: 'absolute', left: 110, top: 250}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST}}>the same 1 m³ of rock, crushed</div>
@@ -209,7 +209,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
   const bar = (500 / MPX) * k;
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{opacity: 1 - rise, overflow: 'hidden'}}>
-      <Clip src="p6/erw_spread.mp4" push={0.04} rate={0.85} />
+      <Clip src="p6/erw_spread_s24.mp4" push={0.04} />
     </AbsoluteFill>
     <AbsoluteFill style={{opacity: rise, overflow: 'hidden'}}>
       <Img src={staticFile('p6/calcite.jpg')} style={{position: 'absolute', left: 0, top: 0, width: CAL_W, height: CAL_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${k})`}} />
@@ -229,7 +229,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
       </svg>
     </AbsoluteFill>
     {/* "while the crops get minerals they thrive on": the soil between the grass (supplied), Ca / Mg / K */}
-    <Sequence from={SOIL}><Clip src="p6/erw_soil.mp4" push={0.05} rate={0.9} />{/* paced: 2.67 s clip, 2.92 s on screen (was 0.95) */}
+    <Sequence from={SOIL}><Clip src="p6/erw_soil_s24.mp4" push={0.05} />{/* paced: 2.67 s clip, 2.92 s on screen (was 0.95) */}
       {['calcium', 'magnesium', 'potassium'].map((t, i) => <Lab key={t} x={1400} y={300 + i * 64} t={t} size={44} shadow o={fade(s, C.min - 0.3 + i * 0.25, C.min + 0.1 + i * 0.25)} />)}
     </Sequence>
     <Shade />
@@ -301,7 +301,7 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
   const rx0 = 300, rx1 = 1620, ry = 820, RX = (y: number) => lerp(rx0, rx1, (y - 2040) / 250);   // G9 (QA 12 Dec): the rule and its years out of the subtitle band (was 880)
   const onGlobe = s >= CUTS;
   return <AbsoluteFill style={{background: '#000'}}>
-    <Sequence durationInFrames={CUT}><Clip src="p6/erw_haul.mp4" push={0.04} rate={0.9} /><Shade />
+    <Sequence durationInFrames={CUT}><Clip src="p6/erw_haul_s24.mp4" push={0.04} /><Shade />
       <Label t="grinding and spreading rock" o={fade(s, C.gr - 0.3, C.gr + 0.2)} size={32} y={120} /></Sequence>
     <Sequence from={CUT}>
       <AbsoluteFill>

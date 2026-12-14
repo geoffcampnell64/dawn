@@ -52,7 +52,7 @@ export const SHOTS: Shot[] = [
   // "The bet is ... the carbon from the takeoff stays in the air for centuries." (one CO2 stock, two futures)
   {id: '005', at: B.bet, end: B.l95, el: () => <Bet />},
   // L95 "In this version the clean build-out comes fast, and solar leads it." (Review 6: a real modern panel, not silhouettes)
-  {id: '006', at: B.l95, end: B.price, el: () => <Clip src="p4/r6_solar.mp4" push={0.05} />},
+  {id: '006', at: B.l95, end: B.price, el: () => <Clip src="p4/r6_solar_s24.mp4" push={0.05} />},
   // "A solar panel is a factory product ... the cheapest electricity there has ever been." (panel price, then electricity price)
   {id: '007', at: B.price, end: B.fleet, el: () => <Price />},
   // "The world's solar fleet passed three terawatts ... under a tenth of the world's electricity in 2025."

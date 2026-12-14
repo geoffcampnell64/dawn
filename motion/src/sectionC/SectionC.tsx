@@ -60,7 +60,7 @@ export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
   ['C4h humanoids', tC4h, HumanoidsH2],
   // v07 (film audit R9: no clip reused; review 5 N12): C5 was a second take of C3a's Pixabay 141581; now Geoff's supplied F23
   // Unitree (humanoids working a parts line, real time; tools/edit/supplied_11dec_media.py). No on-screen credit (supplied footage).
-  ['C5 humanoid', tC5, clip('sectionC/c05_unitree.mp4')],
+  ['C5 humanoid', tC5, clip('sectionC/c05_unitree_s24.mp4')],
   ['C6 port', tC6, clip('sectionC/c06_port.mp4')],
   ['C7a cost share', tC7a, CostShare],
   ['C7b-C9 fleet', tC7, Fleet],

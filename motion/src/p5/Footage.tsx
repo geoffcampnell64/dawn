@@ -64,7 +64,7 @@ export const Cement: React.FC<P> = ({at}) => { const s = useT(at);
 
 // L113 "About two billion people lack safe drinking water"
 export const Water: React.FC<P> = ({at}) => { const s = useT(at), tB = cue('L113', 'billion');
-  return <F><Clip src="p5/water.mp4" push={0.03} /><Floor />
+  return <F><Clip src="p5/water_s24.mp4" push={0.03} /><Floor />
     <Label t="about 2 billion people" sub="without safely managed drinking water" o={fade(s, tB, tB + 0.5)} />
     <Caption t="2.1 billion: WHO/UNICEF Joint Monitoring Programme, 2025" o={fade(s, at + 0.3, at + 0.9)} /></F>; };
 
@@ -126,7 +126,7 @@ export const Drip: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L117
 
 // L119
 export const Launch: React.FC<P> = ({at}) => { const s = useT(at);
-  return <F><Clip src="p5/launch.mp4" push={0.02} /><Floor />
+  return <F><Clip src="p5/launch_s24.mp4" push={0.02} /><Floor />
     <Label t="Artemis II · April 2026" o={fade(s, at + 0.3, at + 0.8)} />
     </F>; };
 export const Orion: React.FC<P> = ({at}) => { const s = useT(at), t72 = cue('L119', 'nineteen');

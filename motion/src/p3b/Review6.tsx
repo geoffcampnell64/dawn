@@ -174,7 +174,7 @@ export const Meds: React.FC<{at: number}> = () => {
   const base = fade(t, one - 0.1, one + 0.3), pulse = Math.max(0, 1 - Math.abs(t - five - 0.15) / 0.45);
   const sf = (x: number) => Math.round((x - t0) * FPS);
   return <AbsoluteFill style={{background: '#000'}}>
-    <Sequence from={0} durationInFrames={Math.max(1, sf(today))} layout="none"><Clip src="p3b/bp.mp4" from={0} push={0.03} /></Sequence>
+    <Sequence from={0} durationInFrames={Math.max(1, sf(today))} layout="none"><Clip src="p3b/bp_s24.mp4" from={0} push={0.03} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 62%)', opacity: card}} />
     <Molecule s={t} cx={1480} cy={420} sc={52} o={card} />
     <div style={{position: 'absolute', left: 1180, top: 650, opacity: card, fontFamily: F_MACHINE, color: PAPER}}>

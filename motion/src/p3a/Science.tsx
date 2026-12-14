@@ -525,7 +525,7 @@ export const Brain: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
     {clip('p3a/clips/implant_speech_willett2023.mp4', CUT_SPEECH, CUT_WALK, '30% 40%', 3.5)}
-    {clip('p3a/clips/implant_walk_lorach2023.mp4', CUT_WALK, total / FPS, '52% 45%', 6.917)}
+    {clip('p3a/clips/implant_walk_lorach2023_s24.mp4', CUT_WALK, total / FPS, '52% 45%', 7.9583)}
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 22%)'}} />
     {mapOn && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       {lab(hipXY[0], hipXY[1], -150, 150, 'hippocampus · memory, dementia', dem)}

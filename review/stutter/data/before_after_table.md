@@ -20,7 +20,7 @@
 | p3b/f_heart.mp4 | 24 fps | rate 0.7 | mci | 0.7x | 72 repeats | rep 0 / drop 0 / dup 0 in 221 fr | rep 3 / drop 4 / dup 0 in 316 fr, cv 0.748 | 221→316 |
 | p3a/clips/implant_walk_lorach2023.mp4 | 24 fps | rate 0.870158 | mci | 0.8702x | 32 repeats | rep 0 / drop 8 / dup 0 in 166 fr | rep 3 / drop 4 / dup 0 in 191 fr, cv 0.499 | 166→191 |
 | p7/baby.mp4 | 24 fps | rate 0.83 | mci | 0.83x | 41 repeats | rep 1 / drop 2 / dup 0 in 149 fr | rep 14 / drop 6 / dup 0 in 180 fr, cv 0.299 | 149→180 |
-| p6/ocean.mp4 | 30 fps (baked: file is 24 fps, made with fps=24) | rate 0.97 | sparse (+7 mci frames) | 0.97x | 8 repeats, 57 drops | rep 0 / drop 57 / dup 0 in 228 fr | rep 0 / drop 53 / dup 0 in 235 fr, cv 0.343 | 228→235 |
+| p6/ocean.mp4 | 30 fps (baked: file is 24 fps, made with fps=24) | rate 0.97 | conform | 0.8x | 8 repeats, 57 drops | rep 0 / drop 57 / dup 0 in 228 fr | rep 0 / drop 0 / dup 0 in 294 fr, cv 0.01 | 294→294 |
 | p4/sup_nif.mp4 | 23.976 fps (baked: file is 24 fps, made with fps=24) | rate 0.84 | mci | 0.84x | 40 repeats | rep 0 / drop 0 / dup 0 in 75 fr | rep 6 / drop 0 / dup 0 in 89 fr, cv 0.154 | 75→89 |
 | p6/erw_crusher.mp4 | 25 fps (baked: file is 24 fps, made with fps=24) | rate 0.8 | mci | 0.8x | 48 repeats, 7 drops | rep 1 / drop 1 / dup 0 in 62 fr | rep 1 / drop 1 / dup 0 in 78 fr, cv 0.239 | 65→78 |
 | p6/erw_flour.mp4 | 25 fps (baked: file is 24 fps, made with fps=24) | rate 0.8 | mci | 0.8x | 48 repeats, 7 drops | rep 0 / drop 0 / dup 0 in 48 fr | rep 0 / drop 0 / dup 0 in 52 fr, cv 0.119 | 43→52 |

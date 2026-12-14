@@ -581,16 +581,16 @@
  },
  {
   "clip": "p6/ocean.mp4",
-  "mode": "sparse",
+  "mode": "conform",
   "rate_before": 0.97,
   "F": 30,
   "baked": true,
   "model_rep_per240": 8,
   "model_drop_per240": 57,
-  "speed_after": 0.97,
-  "n_src": 228,
-  "out_frames": 235,
-  "inserts": 7,
+  "speed_after": 0.8,
+  "n_src": 294,
+  "out_frames": 294,
+  "inserts": "",
   "file_before": [
    228,
    0,
@@ -600,12 +600,12 @@
    0.311
   ],
   "after": [
-   235,
+   294,
    0,
-   53,
    0,
-   5.28,
-   0.343
+   0,
+   4.96,
+   0.01
   ]
  },
  {

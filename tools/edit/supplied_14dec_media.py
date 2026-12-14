@@ -43,10 +43,12 @@ def enc(src, out, vf, pre=(), post=()):
                         '-of', 'csv=p=0', str(out)], capture_output=True, text=True).stdout.strip()
     print(out.relative_to(PUB), d)
 
+# 14 Dec stutter audit (docs/stutter_audit_20261212.md §7): F32 and F31's thermal part carry 15 duplicate frames each. F32 now comes
+# from the de-duplicated 100-frame file (same length as before); F31's duplicates are dropped in the select (97 frames, 4.04 s).
 o = PUB / 'sectionA/a14_quincy.mp4'
 if want('a14_quincy') and (ONLY or not o.exists()):
     tmp = o.with_name('_a14_quincy.mp4')
-    run(['ffmpeg', '-v', 'error', '-y', '-i', str(SRC / 'F32_quincy_server_aisle.mp4'), '-an', '-vf', 'setpts=N/(24*TB),scale=1920:1080:flags=lanczos',
+    run(['ffmpeg', '-v', 'error', '-y', '-i', str(SRC / 'F32_quincy_server_aisle_s24_100fr.mp4'), '-an', '-vf', 'setpts=N/(24*TB),scale=1920:1080:flags=lanczos',
          '-r', '24', '-c:v', 'libx264', '-crf', '12', str(tmp)])
     refs = [str(ROOT / 'refs/crops' / f'{x}.jpg') for x in ('SAS2', 'S1')]
     run([sys.executable, '-I', str(ROOT / 'tools/gen/finish_clip.py'), str(tmp), str(o), '0.45', *refs]); tmp.unlink(); print(o.name)
@@ -57,7 +59,7 @@ if want('sub_ice') and (ONLY or not o.exists()):
 
 o = PUB / 'p4/sup_stack_thermal.mp4'
 if want('sup_stack_thermal') and (ONLY or not o.exists()):
-    enc(SRC / 'F31_pbs_terra_turbines_thermal.mp4', o, f'select=between(n\\,3\\,114),setpts=N/(24*TB),crop=1920:960:0:60,{FIT},{G_P4}')
+    enc(SRC / 'F31_pbs_terra_turbines_thermal.mp4', o, f'select=between(n\\,3\\,114)*not(eq(n\\,8)+eq(n\\,13)+eq(n\\,18)+eq(n\\,32)+eq(n\\,37)+eq(n\\,51)+eq(n\\,56)+eq(n\\,61)+eq(n\\,75)+eq(n\\,80)+eq(n\\,85)+eq(n\\,99)+eq(n\\,104)+eq(n\\,105)+eq(n\\,109)),setpts=N/(24*TB),crop=1920:960:0:60,{FIT},{G_P4}')
 
 o = PUB / 'p4/robots_kling4.mp4'
 if want('robots_kling4') and (ONLY or not o.exists()):

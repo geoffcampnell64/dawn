@@ -11,7 +11,7 @@ export const F12_PLASMA: Supplied = {src: 'p4/sup_plasma.mp4', from: 0, rate: 1,
 // today's experiment, before the gain chart (magnetic confinement) builds on "releases more than ten times".
 // 12 Dec pacing: the shot is now 89 frames (3.71 s) and the source is only 75 frames long, so the whole clip plays (from 0, was
 // 0.15; frame 0 is clean) slowed to 0.84 (75 / 89 = 0.843), instead of freezing on its last frame.
-export const F13_NIF: Supplied = {src: 'p4/sup_nif.mp4', from: 0, rate: 0.84, caption: 'National Ignition Facility target bay, Livermore, California'};
+export const F13_NIF: Supplied = {src: 'p4/sup_nif_s24.mp4', from: 0, rate: 1, caption: 'National Ignition Facility target bay, Livermore, California'};
 
 // FC08, P4-031, L101 "By twenty forty the first fusion power plants are under construction": ITER, a vacuum-vessel sector lowered
 // into the tokamak pit (F11, time-lapse, sped up 2.35x in the media pass).

@@ -1,5 +1,5 @@
---- a/motion/src/open/OpeningFull.tsx	2026-12-14 03:02:05.794076356 +0000
-+++ b/motion/src/open/OpeningFull.tsx	2026-12-14 03:02:05.794229223 +0000
+--- a/motion/src/open/OpeningFull.tsx	2026-12-14 03:11:18.350906740 +0000
++++ b/motion/src/open/OpeningFull.tsx	2026-12-14 03:11:18.351047331 +0000
 @@ -55,9 +55,9 @@
    const seg = (a: number, b: number, el: React.ReactNode) => <Sequence from={at(a)} durationInFrames={span(a, b)}>{el}</Sequence>;
    return <AbsoluteFill style={{background: '#000'}}>
@@ -12,8 +12,8 @@
      {seg(L1 + CUT.paper, L1 + CUT.coin, <PaperBeat />)}
      {/* one continuous coin (P1-004 time-remapped, tools/edit/coin_remap.py): flicked up from below, slowing to a coast on heads
          (never a full stop), centred at 720 px, growing with the burst through its first beat */}
---- a/motion/src/p2a/shots.tsx	2026-12-14 03:02:05.802151702 +0000
-+++ b/motion/src/p2a/shots.tsx	2026-12-14 03:02:05.802245003 +0000
+--- a/motion/src/p2a/shots.tsx	2026-12-14 03:11:18.355480361 +0000
++++ b/motion/src/p2a/shots.tsx	2026-12-14 03:11:18.355607521 +0000
 @@ -20,7 +20,7 @@
  import {Leaked, ReadLittle} from './Dec26';                  // 11 Dec L41 re-take: P2-007b, P2-009b
  
@@ -23,8 +23,8 @@
  const Grid: React.FC<ShotProps> = () => <AbsoluteFill><Clip src="p2a/grid.mp4" push={0.04} origin="55% 50%" /><Caption shade t="Transmission lines and a substation" /></AbsoluteFill>;
  
  export type ShotProps = {at: number; dur: number};
---- a/motion/src/p2b/Footage.tsx	2026-12-14 03:02:05.806967116 +0000
-+++ b/motion/src/p2b/Footage.tsx	2026-12-14 03:02:05.807098496 +0000
+--- a/motion/src/p2b/Footage.tsx	2026-12-14 03:11:18.361953293 +0000
++++ b/motion/src/p2b/Footage.tsx	2026-12-14 03:11:18.362068483 +0000
 @@ -77,7 +77,7 @@
  // automatic box sealer taping cartons on a roller line. Cut on "the economy" and "machines" (cuts passed in span-relative seconds).
  // Batch 4 fix: each clip now starts at its own cut (its own Sequence). Before, every clip played on the shot's clock, so the
@@ -54,8 +54,8 @@
      <Label t="a job for anyone who wants one" o={fadeIn(f, 8)} />
      <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" o={fadeIn(f, 8)} /></AbsoluteFill>;
  };
---- a/motion/src/p3a/Science.tsx	2026-12-14 03:02:05.818016284 +0000
-+++ b/motion/src/p3a/Science.tsx	2026-12-14 03:02:05.818297555 +0000
+--- a/motion/src/p3a/Science.tsx	2026-12-14 03:11:18.366955911 +0000
++++ b/motion/src/p3a/Science.tsx	2026-12-14 03:11:18.367183955 +0000
 @@ -525,7 +525,7 @@
    return <AbsoluteFill style={{background: '#000'}}>
      <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
@@ -65,8 +65,8 @@
      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 22%)'}} />
      {mapOn && <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
        {lab(hipXY[0], hipXY[1], -150, 150, 'hippocampus · memory, dementia', dem)}
---- a/motion/src/p3b/Firsts.tsx	2026-12-14 03:02:05.819949220 +0000
-+++ b/motion/src/p3b/Firsts.tsx	2026-12-14 03:02:05.820074589 +0000
+--- a/motion/src/p3b/Firsts.tsx	2026-12-14 03:11:18.368675976 +0000
++++ b/motion/src/p3b/Firsts.tsx	2026-12-14 03:11:18.368782545 +0000
 @@ -14,9 +14,9 @@
  type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; off?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
  export const PANELS: P[] = [
@@ -79,8 +79,8 @@
    {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'Sep 2038', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
    {t: 187.5, src: 'p3b/f_cancer.jpg', year: 'Jun 2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
  ];
---- a/motion/src/p3b/P3B.tsx	2026-12-14 03:02:05.831155625 +0000
-+++ b/motion/src/p3b/P3B.tsx	2026-12-14 03:02:05.831265879 +0000
+--- a/motion/src/p3b/P3B.tsx	2026-12-14 03:11:18.374941080 +0000
++++ b/motion/src/p3b/P3B.tsx	2026-12-14 03:11:18.375036463 +0000
 @@ -58,7 +58,7 @@
    // "and the first new classes of antibiotics in decades."
    {at: 55.05, end: 58.75, el: () => <Antibiotics />},
@@ -108,8 +108,8 @@
    // "In very old mice, a gene therapy that resets cells to a younger state has already doubled their remaining lifespan."
    {at: 233.1, end: 240.1, el: (at) => <Mice at={at} />},
    // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."
---- a/motion/src/p3b/Review6.tsx	2026-12-14 03:02:05.832558307 +0000
-+++ b/motion/src/p3b/Review6.tsx	2026-12-14 03:02:05.832734110 +0000
+--- a/motion/src/p3b/Review6.tsx	2026-12-14 03:11:18.376468423 +0000
++++ b/motion/src/p3b/Review6.tsx	2026-12-14 03:11:18.376640894 +0000
 @@ -174,7 +174,7 @@
    const base = fade(t, one - 0.1, one + 0.3), pulse = Math.max(0, 1 - Math.abs(t - five - 0.15) / 0.45);
    const sf = (x: number) => Math.round((x - t0) * FPS);
@@ -119,8 +119,8 @@
      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 62%)', opacity: card}} />
      <Molecule s={t} cx={1480} cy={420} sc={52} o={card} />
      <div style={{position: 'absolute', left: 1180, top: 650, opacity: card, fontFamily: F_MACHINE, color: PAPER}}>
---- a/motion/src/p3b/Sorting.tsx	2026-12-14 03:02:05.834237895 +0000
-+++ b/motion/src/p3b/Sorting.tsx	2026-12-14 03:02:05.834355301 +0000
+--- a/motion/src/p3b/Sorting.tsx	2026-12-14 03:11:18.379356855 +0000
++++ b/motion/src/p3b/Sorting.tsx	2026-12-14 03:11:18.379451087 +0000
 @@ -54,12 +54,12 @@
    const cut = [12.1, 13.31, 14.72, 15.76, 17.85, 19.42];                  // tray, emergence, cage of millions, sorting, release, chart
    return <AbsoluteFill style={{background: '#000'}}>
@@ -139,8 +139,8 @@
      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.5) 100%)', opacity: s < cut[5] ? 1 : 0}} />
      {/* machine vision on the cage mid-shot (clip 1.1-2.2 s, before the camera moves in) */}
      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: 1 - fade(s, 16.75, 16.95)}}>
---- a/motion/src/p4/shots.tsx	2026-12-14 03:02:05.835663015 +0000
-+++ b/motion/src/p4/shots.tsx	2026-12-14 03:02:05.835757343 +0000
+--- a/motion/src/p4/shots.tsx	2026-12-14 03:11:18.382416483 +0000
++++ b/motion/src/p4/shots.tsx	2026-12-14 03:11:18.382524517 +0000
 @@ -52,7 +52,7 @@
    // "The bet is ... the carbon from the takeoff stays in the air for centuries." (one CO2 stock, two futures)
    {id: '005', at: B.bet, end: B.l95, el: () => <Bet />},
@@ -150,8 +150,8 @@
    // "A solar panel is a factory product ... the cheapest electricity there has ever been." (panel price, then electricity price)
    {id: '007', at: B.price, end: B.fleet, el: () => <Price />},
    // "The world's solar fleet passed three terawatts ... under a tenth of the world's electricity in 2025."
---- a/motion/src/p4/supplied.ts	2026-12-14 03:02:05.837123351 +0000
-+++ b/motion/src/p4/supplied.ts	2026-12-14 03:02:05.837202508 +0000
+--- a/motion/src/p4/supplied.ts	2026-12-14 03:11:18.383860340 +0000
++++ b/motion/src/p4/supplied.ts	2026-12-14 03:11:18.383915088 +0000
 @@ -11,7 +11,7 @@
  // today's experiment, before the gain chart (magnetic confinement) builds on "releases more than ten times".
  // 12 Dec pacing: the shot is now 89 frames (3.71 s) and the source is only 75 frames long, so the whole clip plays (from 0, was
@@ -161,8 +161,8 @@
  
  // FC08, P4-031, L101 "By twenty forty the first fusion power plants are under construction": ITER, a vacuum-vessel sector lowered
  // into the tokamak pit (F11, time-lapse, sped up 2.35x in the media pass).
---- a/motion/src/p5/Footage.tsx	2026-12-14 03:02:05.846918050 +0000
-+++ b/motion/src/p5/Footage.tsx	2026-12-14 03:02:05.847024059 +0000
+--- a/motion/src/p5/Footage.tsx	2026-12-14 03:11:18.385124200 +0000
++++ b/motion/src/p5/Footage.tsx	2026-12-14 03:11:18.385204526 +0000
 @@ -64,7 +64,7 @@
  
  // L113 "About two billion people lack safe drinking water"
@@ -181,8 +181,8 @@
      <Label t="Artemis II · April 2026" o={fade(s, at + 0.3, at + 0.8)} />
      </F>; };
  export const Orion: React.FC<P> = ({at}) => { const s = useT(at), t72 = cue('L119', 'nineteen');
---- a/motion/src/p5/Review5.tsx	2026-12-14 03:02:05.854997322 +0000
-+++ b/motion/src/p5/Review5.tsx	2026-12-14 03:02:05.855156830 +0000
+--- a/motion/src/p5/Review5.tsx	2026-12-14 03:11:18.386565637 +0000
++++ b/motion/src/p5/Review5.tsx	2026-12-14 03:11:18.386686916 +0000
 @@ -141,11 +141,11 @@
  
  // ======================= P5-005a/b · N57 "What those zones build first is more factories … starts production" =======================
@@ -197,8 +197,8 @@
      <Steps s={s} steps={[[Math.max(at + 0.1, t1 - 0.1), 'it builds the machines'], [t2, 'installs them'], [t3, 'tests them'], [t4, 'starts production']]} /></F>; };
  
  // ======================= P5-007 · N58 "capacity in the zones doubles roughly every year" =======================
---- a/motion/src/p6/Footage.tsx	2026-12-14 03:02:05.856833169 +0000
-+++ b/motion/src/p6/Footage.tsx	2026-12-14 03:02:05.856942365 +0000
+--- a/motion/src/p6/Footage.tsx	2026-12-14 03:11:18.390905690 +0000
++++ b/motion/src/p6/Footage.tsx	2026-12-14 03:11:18.390990140 +0000
 @@ -17,7 +17,7 @@
  export const Ocean: React.FC<{at: number}> = ({at}) => {
    const s = useT(at);
@@ -208,8 +208,8 @@
      <Label t="the Gulf Stream, carrying warm water north" o={fade(s, cur, cur + 0.6)} size={36} y={140} />
      <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} top={116} />
      <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
---- a/motion/src/p6/Weathering.tsx	2026-12-14 03:02:05.858182700 +0000
-+++ b/motion/src/p6/Weathering.tsx	2026-12-14 03:02:05.858439968 +0000
+--- a/motion/src/p6/Weathering.tsx	2026-12-14 03:11:18.398744532 +0000
++++ b/motion/src/p6/Weathering.tsx	2026-12-14 03:11:18.398976041 +0000
 @@ -161,8 +161,8 @@
    const CUT = Math.round((T[3] - 0.03 - at) * FPS);
    return <AbsoluteFill style={{background: '#000'}}>
@@ -248,8 +248,8 @@
        <Label t="grinding and spreading rock" o={fade(s, C.gr - 0.3, C.gr + 0.2)} size={32} y={120} /></Sequence>
      <Sequence from={CUT}>
        <AbsoluteFill>
---- a/motion/src/p7/Footage.tsx	2026-12-14 03:02:05.859986637 +0000
-+++ b/motion/src/p7/Footage.tsx	2026-12-14 03:02:05.860140805 +0000
+--- a/motion/src/p7/Footage.tsx	2026-12-14 03:11:18.400326002 +0000
++++ b/motion/src/p7/Footage.tsx	2026-12-14 03:11:18.400457040 +0000
 @@ -45,7 +45,7 @@
  export const Market: React.FC<{at: number}> = ({at}) => {
    const t = useT(at);
@@ -304,8 +304,8 @@
      <Label t="sharing in what the machines produce" size={34} o={fade(t, share - 0.3, share + 0.3)} />
      <Caption t="Three generations at one table (Pixabay 172667, Eaktas06)" o={fade(t, at + 0.2, at + 0.7)} />
    </AbsoluteFill>;
---- a/motion/src/p7/Watch.tsx	2026-12-14 03:02:05.864280079 +0000
-+++ b/motion/src/p7/Watch.tsx	2026-12-14 03:02:05.864371455 +0000
+--- a/motion/src/p7/Watch.tsx	2026-12-14 03:11:18.402898746 +0000
++++ b/motion/src/p7/Watch.tsx	2026-12-14 03:11:18.402968440 +0000
 @@ -103,7 +103,7 @@
    return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
      <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '52% 48%'}}>
@@ -315,8 +315,8 @@
      </AbsoluteFill>
      <Shade />
      <Label t="seized by a government: a digital dictatorship" size={34} o={fade(t, C.seized - 0.2, C.seized + 0.4)} />
---- a/motion/src/sectionA/timeline.json	2026-12-14 03:02:05.873938899 +0000
-+++ b/motion/src/sectionA/timeline.json	2026-12-14 03:02:05.874032023 +0000
+--- a/motion/src/sectionA/timeline.json	2026-12-14 03:11:18.406977117 +0000
++++ b/motion/src/sectionA/timeline.json	2026-12-14 03:11:18.407050283 +0000
 @@ -18,8 +18,7 @@
     "at": 3.5,
     "dur": 2.1184,
@@ -336,8 +336,8 @@
    }
   ],
   "audio": [
---- a/motion/src/sectionC/SectionC.tsx	2026-12-14 03:02:05.875480695 +0000
-+++ b/motion/src/sectionC/SectionC.tsx	2026-12-14 03:02:05.875616729 +0000
+--- a/motion/src/sectionC/SectionC.tsx	2026-12-14 03:11:18.410928012 +0000
++++ b/motion/src/sectionC/SectionC.tsx	2026-12-14 03:11:18.410994755 +0000
 @@ -60,7 +60,7 @@
    ['C4h humanoids', tC4h, HumanoidsH2],
    // v07 (film audit R9: no clip reused; review 5 N12): C5 was a second take of C3a's Pixabay 141581; now Geoff's supplied F23

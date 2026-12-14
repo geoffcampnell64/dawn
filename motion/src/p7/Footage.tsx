@@ -45,7 +45,7 @@ export const Er2: React.FC<{at: number}> = ({at}) => {
 export const Market: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const work = cue('L137', 'work');
-  return <AbsoluteFill><Clip src="p7/market.mp4" push={0.04} origin="50% 50%" /><Shade />
+  return <AbsoluteFill><Clip src="p7/market_s24.mp4" push={0.04} origin="50% 50%" /><Shade />
     <Label t="the economy still runs on their work" size={36} o={fade(t, work - 1.2, work - 0.6)} />
     <Caption t="A morning produce market, Vietnam (Pixabay 42932, MingMedia)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
@@ -95,7 +95,7 @@ export const Whale: React.FC<{at: number}> = ({at}) => {
   const marks: number[] = [];
   for (let rep = 0; rep < 12; rep++) CODA.forEach((c) => marks.push(clicks - 0.2 + rep * 1.1 + c * 0.9));
   return <AbsoluteFill>
-    {t < eyeEnd ? <Clip src="p7/whale_eye.mp4" rate={0.9} push={0.03} origin="35% 40%" /> : <Still25 src="p7/whale.jpg" push={0.06} drift={[-0.02, 0.003]} />}<Shade />
+    {t < eyeEnd ? <Clip src="p7/whale_eye_s24.mp4" push={0.03} origin="35% 40%" /> : <Still25 src="p7/whale.jpg" push={0.06} drift={[-0.02, 0.003]} />}<Shade />
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       {marks.filter((m) => t >= m).map((m, i) => { const x = 110 + (m - clicks + 0.2) * 150, age = t - m;
         return x < W - 100 ? <line key={i} x1={x} x2={x} y1={800 - 40 * Math.exp(-age * 3)} y2={800 + 40 * Math.exp(-age * 3) + 6} stroke={WHITE} strokeWidth={3} opacity={0.55 + 0.45 * Math.exp(-age * 2)} /> : null; })}
@@ -132,7 +132,7 @@ const Concept: React.FC<{o: number}> = ({o}) => <Lab x={110} y={124} t="CONCEPT 
 export const Lcrt: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const shield = cue('L143', 'shielded'), listen = cue('L143', 'listen'), era = cue('L143', 'era');
-  return <AbsoluteFill><Clip src="p7/lcrt_take.mp4" push={0.04} origin="50% 56%" rate={0.95} />{/* 6.42 s take, 6.70 s shot: no held last frame */}<Shade /><Shade />
+  return <AbsoluteFill><Clip src="p7/lcrt_take_s24.mp4" push={0.04} origin="50% 56%" />{/* 6.42 s take, 6.70 s shot: no held last frame */}<Shade /><Shade />
     <Concept o={fade(t, at + 0.1, at + 0.5)} />
     <Label t="shielded from Earth's radio noise" size={34} o={fade(t, shield, shield + 0.4) * (1 - fade(t, listen - 0.6, listen - 0.2))} />
     <Label t="set to listen for the era before the first stars" size={34} o={fade(t, listen - 0.2, era)} />
@@ -152,7 +152,7 @@ export const Dextre: React.FC<{at: number}> = ({at}) => {
 // ---------- P7-017b "large enough to study the air of planets around other stars and look for the chemistry of life": JWST's WASP-39b ----------
 export const Wasp: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
-  return <AbsoluteFill><Clip src="p7/wasp.mp4" push={0.03} origin="70% 40%" rate={0.97} />{/* 5.0 s clip, 5.11 s shot */}
+  return <AbsoluteFill><Clip src="p7/wasp_s24.mp4" push={0.03} origin="70% 40%" />{/* 5.0 s clip, 5.11 s shot */}
     <Label t="the air of a planet around another star" size={34} o={fade(t, at + 0.2, at + 0.6)} />
     <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
@@ -183,7 +183,7 @@ export const ExoLimb: React.FC<{at: number}> = ({at}) => {
 export const Baby: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const longer = cue('L147', 'longer');
-  return <AbsoluteFill><Clip src="p7/baby.mp4" push={0.03} origin="40% 45%" rate={0.83} />{/* 6.21 s clip, 7.38 s shot since the paced narration (was 0.92 for 6.66 s) */}<Shade /><Shade />
+  return <AbsoluteFill><Clip src="p7/baby_s24.mp4" push={0.03} origin="40% 45%" />{/* 6.21 s clip, 7.38 s shot since the paced narration (was 0.92 for 6.66 s) */}<Shade /><Shade />
     <Label t="a far longer life than their parents" size={34} o={fade(t, longer - 0.4, longer + 0.2)} />
     <Caption t="A newborn asleep (Pixabay 170134, fernando_Batista35)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
@@ -194,7 +194,7 @@ export const Baby: React.FC<{at: number}> = ({at}) => {
 export const Meal: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   const share = cue('L147', 'share');
-  return <AbsoluteFill><Clip src="p7/meal.mp4" push={0.06} origin="50% 55%" rate={0.95} /><Shade />
+  return <AbsoluteFill><Clip src="p7/meal_s24.mp4" push={0.06} origin="50% 55%" /><Shade />
     <Label t="sharing in what the machines produce" size={34} o={fade(t, share - 0.3, share + 0.3)} />
     <Caption t="Three generations at one table (Pixabay 172667, Eaktas06)" o={fade(t, at + 0.2, at + 0.7)} />
   </AbsoluteFill>;
