@@ -281,3 +281,8 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Part Four, silicon wafer: "Silicon Wafer" by Rob Bulmahn, CC BY 2.0, via Wikimedia Commons (flickr.com/photos/rbulmahn/49913961083). Cropped and colour-graded.
 - Part Five, reverse-osmosis desalination plant: James Grellier, CC BY-SA 3.0, via Wikimedia Commons ("Reverse osmosis desalination plant.JPG"). Cropped and colour-graded.
 - Closing quote: J. B. S. Haldane, Possible Worlds (1927).
+
+## Added 14 Dec 2026 (Geoff's supplied clips replacing placeholders)
+- Part One, "data centres full of chips": server aisle, Quincy, Washington (F32) · Geoff's supplied clip; source and licence to confirm
+- Part Two, sensor-network contact card: USS Toledo surfaced through Arctic ice (F34; F33 is the wide of the same scene) · Geoff's supplied clip; likely U.S. Navy (public domain), to confirm
+- Part Four, "natural gas in turbines beside it": thermal-camera aerial of a data centre's gas power plant (F31) · PBS Terra, Geoff's supplied clip; licence to confirm
