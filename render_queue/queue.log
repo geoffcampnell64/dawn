@@ -378,3 +378,5 @@
 16:46:07 queued 9t5_P4_v14 (solar panel)
 16:46:29 done  9r0_SECTION-B_v17
 16:46:29 start 9r0_SECTION-C_v11
+17:39:28 container restarted (17:35); requeued 9r0_SECTION-C_v11, runner restarted
+17:39:28 start 9r0_SECTION-C_v11
