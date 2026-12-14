@@ -29,8 +29,8 @@
   "start": 77,
   "ss": null,
   "t": null,
-  "pre": "",
-  "why": "29.97 fps at rate 1; in-point 62/24 s = source frame 77"
+  "pre": "decimate=cycle=6",
+  "why": "29.97 file that is 25 fps content + 1 duplicate in 6 (measured): decimate the duplicates, then conform 25->24 (0.96x); in-point 62/24 s = source frame 77"
  },
  {
   "out": "sectionC/c05_unitree.mp4",

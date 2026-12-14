@@ -41,7 +41,7 @@ Verdicts are KEEP, REWRITE or CUT. Placeholder frames are marked **PH** in the v
 
 ## (a) Summary
 
-**Coverage.** The AST pass extracted about 3,070 string literals from the 160 source files the twelve sections reach. Code, cue words and CSS were filtered out, and the on-screen text was checked against the shot lists. It is recorded in **681 table rows**: plain labels are grouped, and every string with a problem has its own row.
+**Coverage.** The AST pass extracted about 3,070 string literals from the 160 source files the twelve sections reach. Code, cue words and CSS were filtered out, and the on-screen text was checked against the shot lists. It is recorded in **680 table rows**: plain labels are grouped, and every string with a problem has its own row.
 
 Added since the brief: the P5 feedlot label (Part Five, `p5/Footage.tsx:117`) and the P4 Times source tag (`p4/Chip.tsx:57`). P5 Desal has a new photo layer but no new text.
 
@@ -51,7 +51,7 @@ Geoff's family review asked to reduce on-screen text. To follow that, every labe
 
 | KEEP | REWRITE | CUT | Placeholder (PH) |
 |---|---|---|---|
-| 387 | 222 | 57 | 15 (14 fine; 1 to reword) |
+| 386 | 222 | 57 | 15 (14 fine; 1 to reword) |
 
 - About 18 REWRITE rows are partial cuts ("keep X, cut Y").
 - In total about 85 individual strings leave the screen. Most are narration echoes, descriptions of the footage, and photo credits.
@@ -66,7 +66,7 @@ Geoff's family review asked to reduce on-screen text. To follow that, every labe
 | SIZE under 18 px | 35 | most are source lines at 16-17 px |
 | CREDIT on screen | 27 | |
 | T8 vague source | 25 | |
-| SIM tag missing or misapplied | 20 | |
+| SIM tag missing or misapplied | 19 | |
 | RANGE (hyphen in a range) | 19 | |
 | T3 announcing or aphorism | 16 | |
 | T1 placeholder | 15 | |
