@@ -198,17 +198,6 @@
   "why": ""
  },
  {
-  "out": "p6/ocean.mp4",
-  "src": "p6/ocean.mp4",
-  "mode": "sparse",
-  "speed": 0.97,
-  "start": 0,
-  "ss": null,
-  "t": null,
-  "pre": "",
-  "why": "slowed; NB file also has baked 30->24 drops (prep recipe not in tools/): rebuild from NASA SVS source recommended"
- },
- {
   "out": "p4/sup_nif.mp4",
   "src": "/home/user/Dawn/assets/broll/incoming_geoff_11dec/F13_nif.mp4",
   "mode": "mci",
@@ -427,5 +416,16 @@
   "t": 3.9,
   "pre": "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,colorlevels=rimin=0.06:gimin=0.06:bimin=0.06,eq=contrast=1.05",
   "why": "baked 30->24"
+ },
+ {
+  "out": "p6/ocean.mp4",
+  "src": "/home/user/Dawn/assets/broll/P6/008/svs5425_perpetual_ocean2_gulfstream_205-317s_1080p30.mp4",
+  "mode": "conform",
+  "speed": 1,
+  "start": 0,
+  "ss": 10.0,
+  "t": 9.8,
+  "pre": "colorlevels=rimin=0.06:gimin=0.06:bimin=0.06,eq=contrast=1.05",
+  "why": "file baked 30->24 + rate 0.97; source + in-point found by frame matching (svs5425 frame 300, corr 0.998), grade = the standard POST (fit 1.125x-26); conform = 0.8x"
  }
 ]

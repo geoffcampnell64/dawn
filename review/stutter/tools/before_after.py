@@ -26,7 +26,7 @@ def measured(npz):
     m = np.median(np.delete(w, 6, axis=1), axis=1); r = d / np.maximum(m, 1e-6); nm = np.abs(r - 1) < 0.2
     iso = np.zeros(len(d), bool); iso[1:-1] = (np.abs(r[1:-1] - 1) > 0.3) & (np.abs(d[1:-1] - m[1:-1]) > 0.04) & nm[:-2] & nm[2:] & (m[1:-1] > 0.08) & (d[1:-1] < 4 * m[1:-1] + 1)
     return len(d), int((iso & (r < 1)).sum()), int((iso & (r > 1)).sum()), int(((d < 0.02) & (m > 0.3)).sum()), round(float(np.median(d)), 2), round(float(np.std(r[m > 0.08])), 3) if (m > 0.08).any() else 0
-OLDRATE = {'p7/wasp.mp4': 0.97, 'p7/control_room.webm': 0.93}
+OLDRATE = {'p7/wasp.mp4': 0.97, 'p7/control_room.webm': 0.93, 'p6/ocean.mp4': 0.97}
 last = {}
 for l in open(f'{D}/data/s24_results.jsonl'):
     x = json.loads(l)
