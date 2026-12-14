@@ -1,6 +1,8 @@
 #!/bin/bash
-# P7 v12 (14 Dec, CTA option B): L137/L147 re-takes laid into the paced vo/P7 layout (L137 +6.6 s, L139-L145 +6.609 s, L147 -0.81 s;
-# ~255.7 s); the question card (src/p7/Act.tsx QUESTION_CARD, default ON) and L137's new last sentence held on it; supersedes 9m5_P7_v11.sh
+# P7 v12 (14 Dec): L137 re-take (CTA option B) and L147 re-take (Geoff's rewrite, take M1) laid into the paced vo/P7 layout
+# (L137 39.941 s, L139-L145 +6.609 s, L147 33.672 s; 6141 frames); the question card (src/p7/Act.tsx QUESTION_CARD, default ON) held
+# through L137's new last sentence; L147 close re-cued (meal, chamber on "We are still", title on "people closest to us").
+# Needs review/cta/cta.diff applied in the main tree first. Supersedes 9m5_P7_v11.sh
 set -euo pipefail
 ROOT=/home/user/Dawn; cd $ROOT
 COMP=P7; ENTRY=src/p7/entry.tsx; CH=480
