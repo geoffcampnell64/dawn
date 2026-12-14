@@ -5,7 +5,7 @@ import {Afternoon, CARD_END, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard, 
 import {Animals, Desal, Tonnes, Wells} from './Charts';
 import {Plants} from './Plants';
 import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone, ZoneFuture, ZONE_CUT} from './Review5';
-import {Almeria, AlmeriaIss, Cement, Courier, Drip, Feedlot, Furnace, JobFair, Lab, Launch, Office, Orion, Petri, Rail, Rassor, Shipyard, Site,
+import {Almeria, AlmeriaIss, Cement, Courier, Drip, Feedlot, Furnace, JobFair, Lab, Launch, MeatPan, Office, Orion, Petri, Unload, Rail, Rassor, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water} from './Footage';
 import {P5_END, cue} from './kit';
 import {Debris} from './Debris';
@@ -23,6 +23,8 @@ const D111 = 106.459 - 105.022;
 // The job-fair photo (MTA, CC BY 2.0, Wikimedia Commons) could not be downloaded tonight (Commons rate limit). When it is in
 // public/p5/jobfair.jpg, set this to true: the courier then plays only on "their wages come under pressure".
 export const HAVE_JOBFAIR = false;
+const UNLOAD_IN = Math.round((cue('L109', 'while') - 0.08) * 24) / 24;
+const MEAT_IN = Math.round((cue('L117', 'reaches') - 0.08) * 24) / 24;
 const FARM_CUT = Math.round((cue('L117', 'every') - 0.05) * 24) / 24;
 
 // (batch 3: the mass driver's generated still and its rail registration are gone; P5-030b is a placeholder)
@@ -42,7 +44,9 @@ export const SHOTS: Shot[] = [
   {id: 'P5-008 production lines multiply (N59)', a: W5(59.88), b: W5(67.90), C: Lines},
   {id: 'P5-009 housing estate', a: W5(67.90), b: W5(77.94), C: Site},
   {id: 'P5-010 commuters + Gap Ruler (N61)', a: W5(77.94), b: W5(86.43), C: Commuters},
-  {id: 'P5-011 office', a: W5(86.43), b: W5(92.73), C: Office},
+  // 14 Dec: the office cuts on "while" to Geoff's container-unloading robot (P5-011b) for "robots are still too few ... physical jobs"
+  {id: 'P5-011 office', a: W5(86.43), b: UNLOAD_IN, C: Office},
+  {id: 'P5-011b robot unloading', a: UNLOAD_IN, b: W5(92.73), C: Unload},
   ...(HAVE_JOBFAIR ? [{id: 'P5-012a job fair', a: W5(92.73), b: W5(95.93), C: JobFair}, {id: 'P5-012b courier', a: W5(95.93), b: W5(98.15), C: Courier}]
     : [{id: 'P5-012 courier', a: W5(92.73), b: W5(98.15), C: Courier}]),
   {id: 'P5-013 a carer: dividend + job guarantee (N63)', a: W5(98.15), b: W5(104.95 + D111), C: Care},
@@ -66,7 +70,9 @@ export const SHOTS: Shot[] = [
   {id: 'P5-023b one in four tonnes', a: W5(213.84 + D111), b: W5(219.15 + D111), C: Tonnes},
   {id: 'P5-024a lab', a: W5(219.15 + D111), b: W5(226.95 + D111), C: Lab},
   {id: 'P5-024b tanks', a: W5(226.95 + D111), b: W5(235.75 + D111), C: Tanks},
-  {id: 'P5-025a cell culture', a: W5(235.75 + D111), b: W5(240.55 + D111), C: Petri},
+  // 14 Dec: cells, then Geoff's cultured meat in a pan on "reaches the price of farmed meat"
+  {id: 'P5-025a cell culture', a: W5(235.75 + D111), b: MEAT_IN, C: Petri},
+  {id: 'P5-025a2 cultured meat', a: MEAT_IN, b: W5(240.55 + D111), C: MeatPan},
   // 12 Dec: Geoff's feedlot clip (F30) under "factory farming, which confines tens of billions of animals", then the chart from
   // the gap before "every year" (on the frame, between the two words)
   {id: 'P5-025f feedlot', a: W5(240.55 + D111), b: FARM_CUT, C: Feedlot},

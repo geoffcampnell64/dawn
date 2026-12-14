@@ -29,9 +29,17 @@ export const Site: React.FC<P> = ({at}) => { const s = useT(at), t30 = cue('L107
     <Caption t="30-50 %: this film's scenario (McKinsey 2019 puts modular savings at up to 20 % today)" o={fade(s, at + 0.4, at + 1)} /></F>; };
 
 // L109 "the office work that pays for mortgages"
+// 14 Dec: Geoff's own office clip (F35, tools/edit/supplied_14dec_b_media.py); the shot now ends on "while" (P5-011b takes over)
 export const Office: React.FC<P> = ({at}) => { const s = useT(at);
-  return <F><Clip src="p5/office.mp4" push={0.03} /><Floor />
+  return <F><Clip src="p5/office_r7.mp4" push={0} /><Floor />
     <Label t="office work" o={fade(s, at + 0.6, at + 1.1)} />
+    </F>; };
+
+// L109 "...while robots are still too few to change most physical jobs" (14 Dec, Geoff's F36): one robot unloading a shipping
+// container onto a conveyor, the kind of physical job robots are only starting to take. No push (the clip has its own move).
+export const Unload: React.FC<P> = ({at}) => { const s = useT(at), tF = cue('L109', 'few');
+  return <F><Clip src="p5/unload.mp4" push={0} /><Floor />
+    <Label t="robots are still few" sub="a robot unloading a shipping container, today" o={fade(s, tF - 0.3, tF + 0.2)} />
     </F>; };
 
 // L109 "Millions of people end up competing for the work that's left"
@@ -105,7 +113,13 @@ export const Tanks: React.FC<P> = ({at}) => { const s = useT(at), tD = cue('L117
     </F>; };
 export const Petri: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/petri.mp4" push={0.04} /><Floor />
-    <Label t="meat grown from animal cells" sub="at the price of farmed meat, late 2030s (in this version)" o={fade(s, at + 0.2, at + 0.6)} />
+    <Label t="meat grown from animal cells" o={fade(s, at + 0.2, at + 0.6)} />
+    </F>; };
+// L117 "...reaches the price of farmed meat in the late 2030s" (14 Dec, Geoff's F37): cultured meat, raw, in a pan. The brand mark
+// in the source's corner is cropped out (supplied_14dec_b_media.py); credit in the description only.
+export const MeatPan: React.FC<P> = ({at}) => { const s = useT(at), tP = cue('L117', 'price');
+  return <F><Clip src="p5/meat_pan.mp4" push={0} /><Floor />
+    <Label t="the price of farmed meat" sub="late 2030s, in this version" o={fade(s, tP - 0.3, tP + 0.2)} />
     </F>; };
 // L117 "...the end of factory farming, which confines tens of billions of animals" (12 Dec): Geoff's supplied clip F30, a slow
 // aerial over a cattle feedlot, Wakanui, New Zealand (tools/edit/p5_r6_media.py; credit in the description only). Hands over to the

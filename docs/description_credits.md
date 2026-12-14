@@ -286,3 +286,8 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Part One, "data centres full of chips": server aisle, Quincy, Washington (F32) · Geoff's supplied clip; source and licence to confirm
 - Part Two, sensor-network contact card: USS Toledo surfaced through Arctic ice (F34; F33 is the wide of the same scene) · Geoff's supplied clip; likely U.S. Navy (public domain), to confirm
 - Part Four, "natural gas in turbines beside it": thermal-camera aerial of a data centre's gas power plant (F31) · PBS Terra, Geoff's supplied clip; licence to confirm
+
+## 14 Dec (b): Geoff's supplied clips
+- F35 open-plan office (Part Five, L109 "office work"): supplied by Geoff, source and licence to confirm.
+- F36 robot unloading a shipping container onto a conveyor (Part Five, L109 "robots are still too few"): supplied by Geoff, source, maker and licence to confirm.
+- F37 cultured meat in a pan (Part Five, L117 "reaches the price of farmed meat"): supplied by Geoff; the source carries a brand mark (cropped out on screen), company and licence to confirm.
