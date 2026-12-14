@@ -13,22 +13,30 @@ from fractions import Fraction
 ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('out')
 ap.add_argument('--mode', required=True); ap.add_argument('--speed', type=float, default=1.0)
 ap.add_argument('--start', type=int, default=0); ap.add_argument('--alpha', action='store_true')
+ap.add_argument('--ss', type=float); ap.add_argument('--t', type=float)
+ap.add_argument('--pre', default='', help='filters after the trim, before the retime (e.g. the prep script FIT + grade)')
 a = ap.parse_args()
-pr = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_frames', '-show_entries',
-                                         'stream=r_frame_rate,nb_read_frames', '-of', 'json', a.src]))['streams'][0]
-F = Fraction(pr['r_frame_rate']); nsrc = int(pr['nb_read_frames']) - a.start
+pr = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                                         'stream=r_frame_rate', '-of', 'json', a.src]))['streams'][0]
+F = Fraction(pr['r_frame_rate'])
 dec = ['-c:v', 'libvpx-vp9'] if a.alpha else []
-head = ['nice', '-n', '15', 'ffmpeg', '-v', 'error', '-y', '-threads', '2'] + dec + ['-i', a.src]
+seek = (['-ss', str(a.ss)] if a.ss is not None else []) + (['-t', str(a.t)] if a.t is not None else [])
+head = ['nice', '-n', '15', 'ffmpeg', '-nostdin', '-v', 'error', '-y', '-threads', '2'] + seek + dec + ['-i', a.src]
 enc = (['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-crf', '16', '-b:v', '0', '-row-mt', '1', '-auto-alt-ref', '0']
        if a.alpha else ['-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'])
 tail = lambda: nframes + ['-an', '-r', '24', '-threads', '2'] + enc + ['-metadata', 'comment=stutter_s24', a.out]
-trim = f'trim=start_frame={a.start},setpts=PTS-STARTPTS'
+trim = f'trim=start_frame={a.start},setpts=PTS-STARTPTS' + (',' + a.pre if a.pre else '')
+# source frames actually used (after seek/trim), counted by decoding at 320 px; dm = motion between consecutive frames
+raw = subprocess.run(['nice', '-n', '15', 'ffmpeg', '-nostdin', '-v', 'error'] + seek + dec + ['-i', a.src, '-vf', f'trim=start_frame={a.start},scale=320:180:flags=area,format=gray',
+                      '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
+fr = np.frombuffer(raw, np.uint8).reshape(-1, 180 * 320).astype(np.int16); nsrc = len(fr)
+dm = np.abs(np.diff(fr, axis=0)).mean(axis=1)
 pad = 'tpad=stop_mode=clone:stop=2'                     # minterpolate never emits the last source frame: pad, then cut to length
 nframes = []
 MCI = 'minterpolate=fps={}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1'
 info = {'src': a.src, 'src_fps': str(F), 'start': a.start, 'n_src': nsrc, 'mode': a.mode}
 if a.mode == 'conform':
-    g = f'{trim},setpts=N/(24*TB)'; info['speed'] = float(Fraction(24) / F)
+    g = f'{trim},setpts=N/(24*TB)'; nframes = ['-frames:v', str(nsrc)]; info['speed'] = float(Fraction(24) / F)
 elif a.mode in ('mci', 'blend'):
     rf = MCI.format(24) if a.mode == 'mci' else 'framerate=fps=24'
     g = f'{trim},{pad},setpts=PTS/{a.speed},{rf}'; info['speed'] = a.speed
@@ -36,11 +44,6 @@ elif a.mode in ('mci', 'blend'):
 elif a.mode == 'sparse':
     nout = round(nsrc * 24 / (float(F) * a.speed)); k = nout - nsrc
     if k < 0: sys.exit('sparse needs speed below the source rate; use conform or mci')
-    # motion between consecutive source frames (luma, 320 px)
-    raw = subprocess.run(['nice', '-n', '15', 'ffmpeg', '-v', 'error'] + dec + ['-i', a.src, '-vf', f'{trim},scale=320:180:flags=area,format=gray',
-                          '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
-    fr = np.frombuffer(raw, np.uint8).reshape(-1, 180 * 320).astype(np.int16)
-    dm = np.abs(np.diff(fr, axis=0)).mean(axis=1)            # dm[g] = motion between frame g and g+1
     gaps = []
     if k > 0:
         edges = np.linspace(1, len(dm) - 1, k + 1)              # keep away from the first and last frame
