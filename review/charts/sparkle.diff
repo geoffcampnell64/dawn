@@ -1,0 +1,231 @@
+diff --git a/motion/src/p2b/Pfd.tsx b/motion/src/p2b/Pfd.tsx
+index fe8459a..d8c4311 100644
+--- a/motion/src/p2b/Pfd.tsx
++++ b/motion/src/p2b/Pfd.tsx
+@@ -44,6 +44,18 @@ export const Pfd: React.FC = () => {
+         {[0, 1000, 2000, 3000].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={y(v)} y2={y(v)} stroke={MIST} strokeWidth={v ? 0.6 : 1.2} opacity={v ? 0.3 : 0.8} />
+           <text x={P.l - 14} y={y(v) + 7} fill={MIST} fontSize={20} textAnchor="end" fontFamily="IBM Plex Mono">${v.toLocaleString('en-US')}</text></g>)}
+         {PFD.map(([yr], i) => (yr % 4 === 2 || yr === 2026) && <text key={yr} x={x(i)} y={P.b + 34} fill={yr === 2026 ? WHITE : MIST} fontSize={18} textAnchor="middle" fontFamily="IBM Plex Mono">{yr}</text>)}
++        {/* sparkle (#36): the dividend is paid out of North Slope oil. Under the line, crude: near-black, warm-brown in its depth,
++            lit at the surface, with a thin oil-film sheen just below the line (the payments float on the resource) */}
++        <defs>
++          <linearGradient id="pfdOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5A3E26" /><stop offset="0.12" stopColor="#2E1F14" /><stop offset="0.5" stopColor="#140D08" /><stop offset="1" stopColor="#070504" /></linearGradient>
++          <linearGradient id="pfdSheen" gradientUnits="userSpaceOnUse" x1={P.l} y1={0} x2={P.r} y2={0}>
++            <stop offset="0" stopColor="#5E4AB2" /><stop offset="0.3" stopColor="#2A8FA6" /><stop offset="0.55" stopColor="#D6B25A" /><stop offset="0.8" stopColor="#B0507A" /><stop offset="1" stopColor="#5E4AB2" /></linearGradient>
++          <filter id="pfdSoft" x="-2%" y="-20%" width="104%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
++        </defs>
++        {draw > 0.05 && (() => { const xe = draw >= N - 1 ? x(N - 1) : x(Math.floor(draw)) + (x(Math.floor(draw) + 1) - x(Math.floor(draw))) * (draw - Math.floor(draw)); const area = d + `L${xe.toFixed(1)} ${P.b}L${x(0)} ${P.b}Z`;
++          return <><path d={area} fill="url(#pfdOil)" opacity={0.95} />
++            {[1000, 2000, 3000].map((v) => <line key={v} x1={P.l} x2={P.r} y1={y(v)} y2={y(v)} stroke={MIST} strokeWidth={0.6} opacity={0.22} />)}
++            <path d={d} fill="none" stroke="url(#pfdSheen)" strokeWidth={12} opacity={0.42} filter="url(#pfdSoft)" transform="translate(0 8)" /></>; })()}
+         <path d={d} fill="none" stroke={STEEL} strokeWidth={2.5} strokeLinejoin="round" />
+         {PFD.map(([yr, v], i) => i <= draw && <circle key={yr} cx={x(i)} cy={y(v)} r={yr === 2026 ? 6 : 4.5} fill={yr === 2026 ? WHITE : STEEL} stroke="#000" strokeWidth={2} />)}
+         {/* 2008: the one-off rebate paid on top (a separate payment, its own dot) */}
+diff --git a/motion/src/p3b/Pushback.tsx b/motion/src/p3b/Pushback.tsx
+index eebb309..e7c9e5b 100644
+--- a/motion/src/p3b/Pushback.tsx
++++ b/motion/src/p3b/Pushback.tsx
+@@ -125,6 +125,12 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
+     ctx.setTransform(k, 0, 0, k, 960 * (1 - k), 560 * (1 - k)); const px = 1 / k;
+     ctx.fillStyle = '#16283A'; ctx.fill(G.sphere); ctx.strokeStyle = 'rgba(200,215,230,0.5)'; ctx.lineWidth = 1.2 * px; ctx.stroke(G.sphere);
+     ctx.fillStyle = '#C5CCD3'; ctx.fill(G.borders);                                                 // land: light grey, nations outlined
++    // sparkle (#47): malaria as fever heat. Under the measured fills, each country's own heat class glows out into the land and sea
++    // around it (blurred, screened), strongest where deaths are highest; the fills on top keep their exact legend colours
++    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = `blur(${(16 * px).toFixed(1)}px)`;
++    G.burdened.forEach((c) => { const o = smooth(u01(fillIn * G.burdened.length - c.i, 0, 3)); if (o <= 0) return;
++      ctx.globalAlpha = o * (c.d >= 50000 ? 0.95 : c.d >= 10000 ? 0.75 : c.d >= 1000 ? 0.5 : 0.25); ctx.fillStyle = heat(c.d); ctx.fill(c.p); });
++    ctx.restore(); ctx.globalAlpha = 1;
+     G.burdened.forEach((c) => { const o = smooth(u01(fillIn * G.burdened.length - c.i, 0, 3)); if (o <= 0) return; ctx.globalAlpha = o; ctx.fillStyle = heat(c.d); ctx.fill(c.p); });
+     ctx.globalAlpha = 1; ctx.strokeStyle = '#8D97A1'; ctx.lineWidth = 0.7 * px; ctx.stroke(G.borders);
+     // the simulated field, drawn at grid resolution and smoothed up, clipped to the countries with malaria
+diff --git a/motion/src/p4/Charts.tsx b/motion/src/p4/Charts.tsx
+index bc21e35..de701af 100644
+--- a/motion/src/p4/Charts.tsx
++++ b/motion/src/p4/Charts.tsx
+@@ -4,7 +4,7 @@
+ // the planet's CO2 wears heat; machines wear cool. Projections and simulation: dashed lines + the SimTag chip (G10).
+ // Nothing that matters sits below y = 920 (G9: the subtitle band); only the small source line lives there.
+ import React from 'react';
+-import {AbsoluteFill, useCurrentFrame} from 'remotion';
++import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
+ import {Svg, Tag} from '../charts/ChartKit';
+ import lawson from './lawson.json';
+ import price from './price.json';
+@@ -398,9 +398,18 @@ export const Fits: React.FC = () => {
+   const gap = fade(s, C.fits - 0.2, C.fits + 0.4);
+   return <AbsoluteFill style={{background: DAY.paper}}>
+     <Svg>
+-      {FD.xs.map((x, i) => { const fr = Math.max(0, Math.min(1, tw - i));
+-        return <g key={i}><circle cx={x} cy={FD.y} r={FD.r} fill={DAY.pale} fillOpacity={0.5} stroke={DAY.ink2} strokeOpacity={0.4} strokeWidth={1.2} />
+-          {fr > 0 && <path d={sector(x, FD.y, FD.r, 0, fr)} fill={DAY.cool} stroke={DAY.paper} strokeWidth={2} />}</g>; })}
++      {/* sparkle (#84): each terawatt disc is a silicon wafer (the Part's wafer photograph), pale and unpowered; AI's share of the
++          electricity lights its sector in the old cool, over the same wafer, so the dies show through the colour */}
++      <defs>{FD.xs.map((x, i) => <clipPath key={i} id={`wf${i}`}><circle cx={x} cy={FD.y} r={FD.r} /></clipPath>)}
++        {FD.xs.map((x, i) => { const fr = Math.max(0, Math.min(1, tw - i)); return fr > 0 && <clipPath key={i} id={`wfs${i}`}><path d={sector(x, FD.y, FD.r, 0, fr)} /></clipPath>; })}</defs>
++      {FD.xs.map((x, i) => { const fr = Math.max(0, Math.min(1, tw - i)), im = (f: string) => <image href={staticFile('p4/wafer.jpg')} x={x - FD.r * 1.9 - i * 37} y={FD.y - FD.r * 1.1 - (i % 2) * 40}
++          width={FD.r * 4.2} height={FD.r * 4.2 * 0.6875} preserveAspectRatio="xMidYMid slice" style={{filter: f}} />;
++        return <g key={i}>
++          <g clipPath={`url(#wf${i})`}>{im('grayscale(1) brightness(1.55) contrast(0.7)')}<circle cx={x} cy={FD.y} r={FD.r} fill={DAY.pale} fillOpacity={0.35} /></g>
++          {fr > 0 && <g clipPath={`url(#wfs${i})`}>{im('grayscale(1) brightness(1.2) contrast(1.35)')}<circle cx={x} cy={FD.y} r={FD.r} fill={DAY.cool} fillOpacity={0.66} /></g>}
++          {fr > 0 && <path d={sector(x, FD.y, FD.r, 0, fr)} fill="none" stroke={DAY.paper} strokeWidth={2} />}
++          <circle cx={x} cy={FD.y} r={FD.r} fill="none" stroke={DAY.ink2} strokeOpacity={0.55} strokeWidth={1.4} />
++          <circle cx={x} cy={FD.y} r={FD.r - 4} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={1} /></g>; })}
+       <Tag x={FD.xs[0] - FD.r} y={FD.y - FD.r - 30} t="each disc: 1 TW, about China's whole power system today" size={20} c={DAY.mute} mono />
+     </Svg>
+     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0}} />
+diff --git a/motion/src/p5/Charts.tsx b/motion/src/p5/Charts.tsx
+index 7d9774c..4d00cf2 100644
+--- a/motion/src/p5/Charts.tsx
++++ b/motion/src/p5/Charts.tsx
+@@ -221,14 +221,22 @@ export const Animals: React.FC<{at: number}> = ({at}) => {
+       const on = snap((s - (tTens + i * 0.018)) / 0.3); if (on <= 0) continue;
+       const dim = 1 - 0.55 * smooth(u01(s, tSight - 0.2, tSight + 1.6) * 1.4 - (c / cols) * 0.4);
+       const x = x0 + c * pitch + Math.sin(s * sp + ph) * 6, y = y0 + rr * pitch + Math.cos(s * sp * 0.8 + ph) * 6;
+-      ctx.globalAlpha = on * dim; ctx.fillStyle = '#E8DCCB'; ctx.beginPath(); ctx.arc(x, y, 13, 0, 6.283); ctx.fill();
++      // sparkle (#94): each mark is a livestock ear tag (the plastic tag every farmed animal wears), in the old cream, swinging a little
++      ctx.globalAlpha = on * dim; ctx.save(); ctx.translate(x, y - 6); ctx.rotate(Math.sin(s * sp * 1.3 + ph) * 0.12);
++      const tag = () => { ctx.beginPath(); ctx.moveTo(-5, -14); ctx.lineTo(5, -14); ctx.lineTo(7, -6); ctx.quadraticCurveTo(15, -4, 15, 6); ctx.lineTo(15, 16);
++        ctx.quadraticCurveTo(15, 22, 9, 22); ctx.lineTo(-9, 22); ctx.quadraticCurveTo(-15, 22, -15, 16); ctx.lineTo(-15, 6); ctx.quadraticCurveTo(-15, -4, -7, -6); ctx.closePath(); };
++      const g = ctx.createLinearGradient(-15, -14, 15, 22); g.addColorStop(0, '#F4EADB'); g.addColorStop(0.6, '#E8DCCB'); g.addColorStop(1, '#B9AD9C');
++      tag(); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1; ctx.stroke();
++      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(0, -8, 2.6, 0, 6.283); ctx.fill();                 // the stud hole
++      ctx.fillStyle = 'rgba(60,50,40,0.55)'; ctx.fillRect(-8, 6, 16, 2); ctx.fillRect(-8, 11, 11, 2);     // a stamped number, unreadable at this size
++      ctx.restore();
+     }
+   }, [s]);
+   return <AbsoluteFill style={{background: '#000'}}>
+     {canvas}
+     <Svg>
+       <g opacity={fade(s, tTens + 1.0, tTens + 1.5)}><T x={x0 - 13} y={y0 + 5 * pitch + 30} t="≈ 80 billion land animals slaughtered for meat a year" size={34} />
+-        <T x={x0 - 13} y={y0 + 5 * pitch + 66} t="1 dot = 1 billion animals · most of them chickens, most raised in factory farms" size={21} c={MIST} mono /></g>
++        <T x={x0 - 13} y={y0 + 5 * pitch + 66} t="1 tag = 1 billion animals · most of them chickens, most raised in factory farms" size={21} c={MIST} mono /></g>
+     </Svg>
+     <Head t="Farmed land animals" sub="measured, 2022" o={fade(s, at + 0.1, at + 0.6)} />
+     <Src t="FAO, FAOSTAT livestock primary, 2022 (≈ 76 billion chickens) · factory-farm share: Sentience Institute, global estimates" />
+@@ -255,6 +263,19 @@ export const Wells: React.FC<{at: number}> = ({at}) => {
+     <Svg>
+       <line x1={80} x2={W - 80} y1={top} y2={top} stroke={LINE} strokeWidth={1} />
+       <T x={W - 80} y={top - 14} t="free space" size={20} c={MIST} anchor="end" mono />
++      {/* sparkle (#95): each well holds its world. The space inside the well darkens from free space down to the body, which lies at the
++          bottom as its own lit surface: Earth's blue limb with a thin atmosphere glow, the Moon's bare grey regolith (no air) */}
++      <defs>
++        <linearGradient id="wellE" gradientUnits="userSpaceOnUse" x1={0} y1={top} x2={0} y2={top + Math.max(1, dE)}><stop offset="0" stopColor="#000" stopOpacity={0} /><stop offset="0.7" stopColor="#0E2238" stopOpacity={0.45} /><stop offset="1" stopColor="#1D4E7E" stopOpacity={0.8} /></linearGradient>
++        <linearGradient id="wellM" gradientUnits="userSpaceOnUse" x1={0} y1={top} x2={0} y2={top + Math.max(1, dM)}><stop offset="0" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#5E5B57" stopOpacity={0.8} /></linearGradient>
++        <filter id="wellAir" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7" /></filter>
++      </defs>
++      {dE > 2 && <path d={well(cE, dE, 110) + `L${cE + 520},${top} L${cE - 520},${top} Z`} fill="url(#wellE)" />}
++      {dE > 2 && <g opacity={snap((s - at - 1.0) / 0.6)}>
++        <ellipse cx={cE} cy={top + dE + 2} rx={112} ry={9} fill="#7FC3F0" opacity={0.55} filter="url(#wellAir)" />
++        <path d={`M${cE - 110},${top + dE} Q${cE},${top + dE - 14} ${cE + 110},${top + dE}`} fill="none" stroke="#9FD8FF" strokeWidth={2.5} /></g>}
++      {dM > 1 && <g opacity={fade(s, tFrac - 0.3, tFrac)}><path d={well(cM, dM, 26) + `L${cM + 520},${top} L${cM - 520},${top} Z`} fill="url(#wellM)" />
++        <path d={`M${cM - 26},${top + dM} Q${cM},${top + dM - 4} ${cM + 26},${top + dM}`} fill="none" stroke="#C9C4BC" strokeWidth={2} /></g>}
+       <path d={well(cE, dE, 110)} fill="none" stroke={WHITE} strokeWidth={2} />
+       <path d={well(cM, dM, 26)} fill="none" stroke={WHITE} strokeWidth={2} opacity={fade(s, tFrac - 0.3, tFrac)} />
+       <g opacity={fade(s, at + 1.0, at + 1.5)}><T x={cE} y={top + dE + 60} t="Earth · 62.6 MJ per kg" size={32} anchor="middle" /></g>
+diff --git a/motion/src/p5/Code.tsx b/motion/src/p5/Code.tsx
+index 26d3efe..0edebf7 100644
+--- a/motion/src/p5/Code.tsx
++++ b/motion/src/p5/Code.tsx
+@@ -32,6 +32,9 @@ const ROOMS = (() => { const r = rng(505), out: [number, number, number, number]
+     if (w > h) { const k = 0.3 + r() * 0.4; split(x, y, w * k, h, d + 1); split(x + w * k, y, w * (1 - k), h, d + 1); }
+     else { const k = 0.3 + r() * 0.4; split(x, y, w, h * k, d + 1); split(x, y + h * k, w, h * (1 - k), d + 1); } };
+   split(X, Y, Wd, Hd, 0); return out; })();
++// #87: the review volumes on the shelf, as fractions of the 4.5-year span: [start, width, tone (grey level), height px]
++const SPINES = (() => { const r = rng(870), out: [number, number, number, number][] = []; let u = 0;
++  while (u < 1) { const w = 0.008 + r() * 0.012; out.push([u, Math.min(w, 1 - u), 92 + Math.floor(r() * 36), 96 + Math.floor(r() * 14)]); u += w; } return out; })();
+ export const Afternoon: React.FC<{at: number}> = ({at}) => {
+   const s = useT(at);
+   const tAft = cue('L105', 'afternoon'), tFive = cue('L105', 'five'), tPer = cue('L105', 'permits'), tRev = cue('L105', 'reviews'), tLaw = cue('L105', 'lawsuits'), tGr = cue('L105', 'ground');
+@@ -69,7 +72,19 @@ export const Afternoon: React.FC<{at: number}> = ({at}) => {
+         {tk.map(([h, l]) => <g key={l} opacity={h <= max ? 1 : 0}><line x1={xp(h)} x2={xp(h)} y1={A.y} y2={A.y + 10} stroke={MIST} /><T x={xp(h)} y={A.y + 40} t={l} size={20} c={MIST} anchor="middle" mono /></g>)}
+         <rect x={A.l} y={A.y - 100} width={Math.max(1.5, xp(4) - A.l)} height={70} fill={INKS[1]} />
+         <T x={Math.max(xp(4), A.l + 4) + 14} y={A.y - 50} t={zoomU < 0.5 ? 'an afternoon · 4 hours' : 'the afternoon'} size={26} c={INKS[1]} />
+-        {wait > 0 && <rect x={A.l} y={A.y - 230} width={xp(wait) - A.l} height={110} fill={STEEL_D} />}
++        {/* sparkle (#87): the wait is the paperwork itself, a shelf of bound review volumes seen spine-on (grey covers in the old steel,
++            each with a pale title label and a shadowed edge); the shelf runs out with the wait, so its length stays the 4.5 years */}
++        {wait > 0 && <g>
++          <defs><clipPath id="eisShelf"><rect x={A.l} y={A.y - 232} width={xp(wait) - A.l} height={114} /></clipPath></defs>
++          <rect x={A.l} y={A.y - 230} width={xp(wait) - A.l} height={110} fill="#3E4450" />
++          <g clipPath="url(#eisShelf)">{SPINES.map(([u, w, tone, hgt], i) => { const x = A.l + u * (xp(HOURS_5Y) - A.l), ww = w * (xp(HOURS_5Y) - A.l), top = A.y - 120 - hgt;
++            return <g key={i}><rect x={x} y={top} width={ww - 1.2} height={hgt} fill={`rgb(${tone + 4},${tone + 8},${tone + 16})`} />
++              <rect x={x} y={top} width={Math.min(3, ww * 0.25)} height={hgt} fill="#FFFFFF" opacity={0.18} />
++              <rect x={x + ww - 4} y={top} width={2.8} height={hgt} fill="#000" opacity={0.35} />
++              <rect x={x + ww * 0.18} y={top + hgt * 0.16} width={ww * 0.62} height={Math.min(22, hgt * 0.2)} fill="#E9E3D6" opacity={0.7} />
++              <rect x={x + ww * 0.18} y={top + hgt * 0.78} width={ww * 0.62} height={2} fill="#E9E3D6" opacity={0.35} /></g>; })}</g>
++          <rect x={A.l} y={A.y - 121} width={xp(wait) - A.l} height={3} fill="#000" opacity={0.6} />
++        </g>}
+         {[[tPer, 'permits', 0.18], [tRev, 'reviews', 0.5], [tLaw, 'lawsuits', 0.8]].map(([t, l, u]) => <g key={l as string} opacity={fade(s, t as number, (t as number) + 0.3)}>
+           <T x={xp(HOURS_5Y * (u as number))} y={A.y - 250} t={l as string} size={28} anchor="middle" /></g>)}
+         <g opacity={fade(s, tGr, tGr + 0.4)}><line x1={xp(HOURS_5Y)} x2={xp(HOURS_5Y)} y1={A.y - 290} y2={A.y} stroke={WHITE} strokeWidth={2} />
+diff --git a/motion/src/p6/Charts.tsx b/motion/src/p6/Charts.tsx
+index 24f4561..cb80345 100644
+--- a/motion/src/p6/Charts.tsx
++++ b/motion/src/p6/Charts.tsx
+@@ -104,10 +104,10 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+   // Geoff 14 Dec (#99): under the line, a soft haze of gas rising slowly (warm ember-to-smoke, low contrast). Its density follows the
+   // emissions (a horizontal opacity ramp keyed to each year's value: thick on the 2019-2033 plateau, thinning as the line falls) and
+   // the simulated part is fainter, like its band. Deterministic: fixed-seed feTurbulence, moved upward by Part time only.
+-  const hazeO = stage === 'sim' ? fade(s, C.sim! - 0.2, C.sim! + 0.8) : 0;
+-  const hazePts = stage === 'sim' ? [...hist, ...simPts.slice(1)].filter(([x]) => x >= a.x0 - 1) : [];
++  const hazeO = stage === 'sim' ? fade(s, C.sim! - 0.2, C.sim! + 0.8) : stage === 'history' ? fade(s, at + 0.6, at + 1.6) : 0;   // sparkle (#97): the same rising gas under the measured record
++  const hazePts = stage === 'sim' ? [...hist, ...simPts.slice(1)].filter(([x]) => x >= a.x0 - 1) : stage === 'history' ? hist : [];
+   const hazeD = hazePts.length > 1 ? path(hazePts, xp, yp) + `L${xp(hazePts[hazePts.length - 1][0]).toFixed(1)},${yp(0)}L${xp(hazePts[0][0]).toFixed(1)},${yp(0)}Z` : '';
+-  const hazeStops = stage === 'sim' ? [...EMH.filter(([x]) => x >= a.x0 - 1 && x <= E25[0]), ...SIMN.slice(1).filter(([x]) => x <= 2041.5)] : [];
++  const hazeStops = stage === 'sim' ? [...EMH.filter(([x]) => x >= a.x0 - 1 && x <= E25[0]), ...SIMN.slice(1).filter(([x]) => x <= 2041.5)] : stage === 'history' ? EMH.filter(([x]) => x >= a.x0 - 1) : [];
+   const hazeX0 = xp(a.x0), hazeX1 = xp(a.x1), hazeRise = Math.max(0, s - at) * 9;   // px/s upward; the finer layer rises 1.8x faster (parallax)
+   return <AbsoluteFill style={{background: '#000'}}>
+     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+@@ -198,6 +198,10 @@ const trend = (a: number, b: number) => { const P = TP.filter(([x]) => x >= a &&
+   const k = P.reduce((q, [x, v]) => q + (x - mx) * (v - my), 0) / P.reduce((q, [x]) => q + (x - mx) ** 2, 0); return {k, f: (x: number) => my + k * (x - mx)}; };
+ const TR1 = trend(1970, 2010), TR2 = trend(2010, 2025);
+ // accel: P6-005 without a page (the publisher's site is blocked here): the same chart continues, Hansen's claim read off the data
++// #98: anomaly -> heat colour (cool steel-blue below 0, dark at 0, ember, crest at the record years)
++const tpHeat = (v: number) => { const st: [number, number[]][] = [[-0.5, [44, 90, 134]], [0, [58, 44, 40]], [0.6, [140, 42, 31]], [1.1, [228, 108, 38]], [1.6, [245, 211, 160]]];
++  for (let i = 1; i < st.length; i++) if (v <= st[i][0]) { const [a0, c0] = st[i - 1], [a1, c1] = st[i], u = Math.max(0, (v - a0) / (a1 - a0));
++    return `rgb(${c0.map((c, j) => Math.round(c + (c1[j] - c) * u)).join(',')})`; } return 'rgb(245,211,160)'; };
+ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false}) => {
+   const s = useT(at);
+   const C = useMemo(() => ({half: cue('L123', 'one', 1), deg: cue('L123', 'degrees', 1, true), certain: cue('L123', 'certain', 1, true), tw: cue('L123', 'twenty', 1),
+@@ -217,6 +221,14 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
+     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+       <defs><clipPath id="tp"><rect x={P.l} y={0} width={P.r - P.l + 60} height={H} /></clipPath></defs>
+       <Axes a={a} xt={[1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025].filter((x) => x >= a.x0)} yt={[-0.5, 0, 0.5, 1, 1.5, 2]} yl={(v) => (v > 0 ? `+${v}` : `${v}`)} o={fade(s, at, at + 0.4)} />
++      {/* sparkle (#98): each year a column of heat from 0 °C to its value, coloured by the anomaly (cool below the 1850-1900 mean,
++          ember above, crest at the hottest), soft-edged like a thermal image; the line stays the measurement */}
++      <defs><filter id="tpGlow" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="6" /></filter></defs>
++      <g clipPath="url(#tp)">{(() => { const hx = Math.max(head, k24 > 0 ? 2023 + k24 : 0, k26 > 0 ? 2024 + 2 * k26 : 0);
++        const cols = TP.filter(([x]) => x <= hx + 1e-6 && x >= a.x0 - 1).map(([x, v]) => ({x, v, c: tpHeat(v)}));
++        const r = (o: number, blur?: boolean) => <g opacity={o} filter={blur ? 'url(#tpGlow)' : undefined}>{cols.map(({x, v, c}) =>
++          <rect key={x} x={xp(x - 0.5)} y={Math.min(yp(0), yp(v))} width={xp(x + 0.5) - xp(x - 0.5) + 0.6} height={Math.abs(yp(v) - yp(0))} fill={c} />)}</g>;
++        return <>{r(0.55, true)}{r(0.42)}</>; })()}</g>
+       <g clipPath="url(#tp)">
+       <line x1={P.l} x2={P.l + (P.r - P.l) * hair} y1={yp(1.5)} y2={yp(1.5)} stroke={WHITE} strokeWidth={1.6} />
+       {pts.length > 1 && <path d={path(pts, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={3} strokeLinejoin="round" />}
+diff --git a/motion/src/p7/Code.tsx b/motion/src/p7/Code.tsx
+index 98df8db..a0caf37 100644
+--- a/motion/src/p7/Code.tsx
++++ b/motion/src/p7/Code.tsx
+@@ -233,7 +233,22 @@ export const Leverage: React.FC<{at: number}> = ({at}) => {
+         <line x1={RL} x2={RR} y1={RY} y2={RY} strokeOpacity={0.6} />
+         {Array.from({length: RX1 - RX0 + 1}, (_, i) => RX0 + i).map((y) => <line key={y} x1={rx(y)} x2={rx(y)} y1={RY - (y % 5 ? 7 : 14)} y2={RY + (y % 5 ? 7 : 14)} strokeOpacity={0.7} />)}
+       </g>
+-      <path d={band} fill={EMB.ember} opacity={0.9} />
++      {/* sparkle (#111): people's leverage as a bed of embers, the house colour of human work. The same ember fill, hotter at its
++          surface, a slow glowing coal texture inside, and a lit top edge; the area and its height stay the data */}
++      <defs>
++        <linearGradient id="levHeat" gradientUnits="userSpaceOnUse" x1={0} y1={RY - 220} x2={0} y2={RY}>
++          <stop offset="0" stopColor={EMB.hot} /><stop offset="0.35" stopColor={EMB.ember} /><stop offset="1" stopColor={EMB.red} /></linearGradient>
++        <filter id="levCoal" filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
++          <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves={2} seed={5} />
++          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.7  0 0 0 0 0.28  0 0 0 4 -2.25" /></filter>
++        <filter id="levGlow" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5" /></filter>
++        <clipPath id="levClip"><path d={band} /></clipPath>
++      </defs>
++      <path d={band} fill="url(#levHeat)" opacity={0.92} />
++      <g clipPath="url(#levClip)" style={{mixBlendMode: 'screen'}} opacity={0.38}>
++        <g transform={`translate(${(-(t - at) * 6).toFixed(1)} 0)`}><rect x={RL - 40} y={RY - 260} width={RR - RL + 400} height={280} filter="url(#levCoal)" /></g></g>
++      <polyline points={pts.join(' ')} fill="none" stroke="#FFB070" strokeWidth={6} opacity={0.55} filter="url(#levGlow)" />
++      <polyline points={pts.join(' ')} fill="none" stroke="#FFC48A" strokeWidth={1.6} opacity={0.9} />
+       {/* the yearly steps: one tick per year as it shrinks */}
+       {Array.from({length: 12}, (_, i) => 2030 + i).filter((y) => y <= head).map((y) => <line key={y} x1={rx(y)} x2={rx(y)} y1={RY} y2={RY - 220 * lev(y)} stroke="#000" strokeWidth={2} />)}
+       <line x1={rx(TODAY)} x2={rx(TODAY)} y1={RY - 280} y2={RY + 20} stroke={WHITE} strokeOpacity={0.55} />

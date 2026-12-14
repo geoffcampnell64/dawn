@@ -7,23 +7,14 @@ Approved look changes Geoff asked for separately (#76, #92, #93, #99, #108, #112
 | # | Chart | What it would change | Planned still |
 |---|---|---|---|
 | 2 | CubeZone 1800→2026 | 'physical or in person' label in white with an ember swatch (instead of ember text) | planned/002_P1A_CubeZone.jpg |
-| 3 | How long a task AI can finish | lime ink -> machine cyan for the trend line, band and labels | planned/003_P1A_ChartMetr.jpg |
 | 3 | How long a task AI can finish | speckle right of the last point cut from 35% to 12% opacity | planned/003_P1A_ChartMetr.jpg |
-| 4 | Anthropic capability index | lime ink -> machine cyan for both trend segments and slope labels | planned/004_P1A_Charts.jpg |
-| 5 | Claude's share of the work | seven-ink minds tiles under the Claude curve -> one flat 10% cyan wash | planned/005_P1A_ChartShare.jpg |
 | 5 | Claude's share of the work | code series: the line joining its two points removed (two unjoined points) | planned/005_P1A_ChartShare.jpg |
 | 5 | Claude's share of the work | a vertical rule setting the headcount panel apart | planned/005_P1A_ChartShare.jpg |
-| 6 | One AI researcher, one week | the AI column's ink stack -> one flat cyan fill | planned/006_P1A_ChartWeeks.jpg |
-| 6 | One AI researcher, one week | lime -> cyan on the AI labels and running total | planned/006_P1A_ChartWeeks.jpg |
 | 9 | AI computing power, 10,000 runs fan | legend replaced by end labels on each colour group at the fan's right edge | planned/009_P1B_Premise.jpg |
-| 16 | Robots at work (bars) | heat-ramp glowing bars (haze, shimmer, crest) -> flat 55% mint bars | planned/016_P1C_Fleet.jpg |
-| 16 | Robots at work (bars) | simulated bars' edge 1.5 px ice dash -> 2 px mint dash 6/5 | planned/016_P1C_Fleet.jpg |
 | 16 | Robots at work (bars) | previous-scale box: dotted outline -> solid 50% line | planned/016_P1C_Fleet.jpg |
-| 17 | Physical work / Two crossovers | one colour per entity across panels (people ember in both, machine thinking cyan, robots mint) | planned/017_P1C_Fleet.jpg |
 | 17 | Physical work / Two crossovers | machine fill under the thinking line 20% -> 8% | planned/017_P1C_Fleet.jpg |
 | 17 | Physical work / Two crossovers | an arrowhead where the machine line leaves the axis | planned/017_P1C_Fleet.jpg |
 | 18 | In the gap: one year, 2035 | machine bar: dashed outline + live web fill -> solid machine-cool bar | planned/018_P1C_Fleet.jpg |
-| 18 | In the gap: one year, 2035 | robot bar: base line -> a solid mint bar at true height | planned/018_P1C_Fleet.jpg |
 | 33 | Before it arrives | bold zigzag relay stroke across the web removed | planned/033_P2B_Ruler.jpg |
 | 34 | While people still have leverage | bold zigzag relay stroke removed | planned/034_P2B_Ruler.jpg |
 | 34 | While people still have leverage | a ring and dot drawn on the crossing | planned/034_P2B_Ruler.jpg |
@@ -44,7 +35,6 @@ Approved look changes Geoff asked for separately (#76, #92, #93, #99, #108, #112
 | 82 | Continental supergrids | key removed; one in-service link and one simulated route labelled on the map (singular wording) | planned/082_P4_Grid.jpg |
 | 84 | How it fits | legends removed; the electricity line set above the discs; a leader and ring to one dot; separate '… · end of 2040' label | planned/084_P4_Charts.jpg |
 | 92 | Turning seawater into fresh water | simulated bar outlined (dashed 6/5, 15% fill) | planned/092_P5_Charts.jpg |
-| 93 | Critical minerals, late 2030s | recycled tonne's confetti -> one flat 85% cyan fill | planned/093_P5_Charts.jpg |
 | 104 | Holding the temperature | photo of the limb removed (plain black) | planned/104_P6_Code.jpg |
 | 104 | Holding the temperature | emissions/removals strip removed | planned/104_P6_Code.jpg |
 | 104 | Holding the temperature | axis from +1.0 °C with a third tick | planned/104_P6_Code.jpg |
@@ -53,15 +43,12 @@ Approved look changes Geoff asked for separately (#76, #92, #93, #99, #108, #112
 | 108 | Mining vs rock bars | plain black ground, no aerial photo | planned/108_P6_Weathering.jpg |
 | 108 | Mining vs rock bars | flat greys for mining, flat rock fills, 25% range band | planned/108_P6_Weathering.jpg |
 | 109 | The runs that went badly | dotted today line -> solid | planned/109_P7_Failures.jpg |
-| 110 | A few megacorporations | owner colours changed (mint -> stone, violet lighter) | planned/110_P7_Code.jpg |
 | 110 | A few megacorporations | the Moon split redrawn as vertical halves | planned/110_P7_Code.jpg |
 | 110 | A few megacorporations | key row dropped | planned/110_P7_Code.jpg |
 | 112 | About 7,000 languages | standard map ground (slate sea, light land); caption drops 'relief: NASA Blue Marble' | planned/112_P7_Languages.jpg |
-| 117 | Physical work, people and machines | robots line cyan -> mint | planned/117_P7_GapCloses.jpg |
-| 117 | Physical work, people and machines | 'machines' label in white with a dashed mint key stroke | planned/117_P7_GapCloses.jpg |
 | 118 | Carbon dioxide in the air | dotted band edges removed (they are dotted outlines, which the house rule forbids: recommended) | planned/118_P7_Co2.jpg |
 
 Notes:
-- The film-wide machine colour switch (cyan thinking, mint robots, lime retired) was ticked on the decision page, but it changes every chart above that uses it (#3, #4, #5, #6, #16, #17, #18, #117). If Geoff wants it, apply it as one global pass rather than chart by chart.
+- Geoff, 14 Dec: each chart keeps its own colours (the film-wide steel and machine-colour rule is for non-chart glows only), so the planned cyan/mint/lime swaps and per-entity recolours are dropped from this list.
 - #118's dotted band edges, #53 and #109's dotted today lines and #64's dotted on-course line are dotted strokes. The house rule bans dotted outlines and hatched fills; only #118's (the edges of a band) is an outline, so that one is the strongest candidate.
 - #16's previous-scale box and simulated bars also have dashed/dotted edges in the current (kept) look.

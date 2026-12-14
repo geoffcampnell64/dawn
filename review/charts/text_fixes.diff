@@ -875,21 +875,25 @@ index d9d65f4..d86dae9 100644
  };
  
 diff --git a/motion/src/p5/Charts.tsx b/motion/src/p5/Charts.tsx
-index c92e90c..7ea5e9b 100644
+index c92e90c..7d9774c 100644
 --- a/motion/src/p5/Charts.tsx
 +++ b/motion/src/p5/Charts.tsx
-@@ -12,6 +12,24 @@ const Src: React.FC<{t: string}> = ({t}) => <Caption t={t} c={MIST} />;
+@@ -12,6 +12,28 @@ const Src: React.FC<{t: string}> = ({t}) => <Caption t={t} c={MIST} />;
  
  // (11 Dec (2): P5-014 Steel and P5-017 Industry are replaced by the plant map, ./Plants.tsx; viz audit O1)
  
 +// #92: one bar of seawater in a glass tank (side-on). Clip = the bar as it grows; the caustic layer drifts at a few px/s with Part time.
 +const Water: React.FC<{x: number; y: number; w: number; h: number; k: number; s: number; clear: boolean; fadeOut: boolean}> = ({x, y, w, h, k, s, clear, fadeOut}) => {
 +  if (w <= 0.5) return null;
-+  const id = `seaClip${k}`, dx = -((s * 7 + k * 137) % 400), dy = -((s * 2.2 + k * 41) % 120);
++  const id = `seaClip${k}`, dx = -((s * 7 + k * 137) % 400), dy = -((s * 2.2 + k * 41) % 120), dx2 = -((s * 4 + k * 71 + 180) % 400), dy2 = -((60 - s * 3 + k * 29 + 1200) % 120);
 +  const body = <>
 +    <rect x={x} y={y} width={w} height={h} fill={clear ? 'url(#seaClear)' : 'url(#seaDeep)'} />
-+    <g clipPath={`url(#${id})`} style={{mixBlendMode: 'screen'}} opacity={clear ? 0.26 : 0.2}>
-+      <g transform={`translate(${dx} ${dy})`}><rect x={x - 10} y={y - 10} width={w + 430} height={h + 140} filter="url(#caustic)" /></g></g>
++    {/* the caustic network: two thin-filament layers drifting slowly in different directions (light through a moving surface) */}
++    <g clipPath={`url(#${id})`} style={{mixBlendMode: 'screen'}} opacity={clear ? 0.3 : 0.2}>
++      <g transform={`translate(${dx} ${dy})`}><rect x={x - 10} y={y - 10} width={w + 430} height={h + 140} filter="url(#caustic)" /></g>
++      <g transform={`translate(${dx2} ${dy2})`} opacity={0.7}><rect x={x - 10} y={y - 10} width={w + 430} height={h + 140} filter="url(#caustic2)" /></g></g>
++    {/* depth: the water darkens toward the floor of the tank */}
++    <rect x={x} y={y + h * 0.45} width={w} height={h * 0.55} fill="url(#seaFloor)" />
 +    <rect x={x} y={y} width={w} height={1.6} fill="#E6F4F7" opacity={clear ? 0.75 : 0.5} />
 +    <rect x={x + 0.5} y={y + 0.5} width={Math.max(0, w - 1)} height={h - 1} fill="none" stroke="#DDEBEF" strokeOpacity={0.1} />
 +  </>;
@@ -903,7 +907,7 @@ index c92e90c..7ea5e9b 100644
  // ======================= P5-020 · desalination cost, US$ per cubic metre (bars land on their words) =======================
  export const Desal: React.FC<{at: number}> = ({at}) => {
    const s = useT(at);
-@@ -24,21 +42,34 @@ export const Desal: React.FC<{at: number}> = ({at}) => {
+@@ -24,21 +46,36 @@ export const Desal: React.FC<{at: number}> = ({at}) => {
    ];
    return <AbsoluteFill style={{background: '#000'}}>
      <Svg>
@@ -915,12 +919,14 @@ index c92e90c..7ea5e9b 100644
 +      <defs>
 +        <linearGradient id="seaDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3D6878" /><stop offset="0.55" stopColor="#24434F" /><stop offset="1" stopColor="#152A33" /></linearGradient>
 +        <linearGradient id="seaClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8DB4BF" /><stop offset="0.55" stopColor="#6693A0" /><stop offset="1" stopColor="#4A7684" /></linearGradient>
++        <linearGradient id="seaFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.35} /></linearGradient>
 +        <linearGradient id="moreFade" x1="0" x2="1"><stop offset="0.8" stopColor="#FFF" /><stop offset="1" stopColor="#FFF" stopOpacity={0} /></linearGradient>
-+        <filter id="caustic" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
-+          <feTurbulence type="turbulence" baseFrequency="0.016 0.042" numOctaves={1} seed={7} result="n" />
-+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.86  0 0 0 0 0.95  0 0 0 0 0.98  -7 0 0 0 1.25" />
-+          <feGaussianBlur stdDeviation="1.8" />
-+        </filter>
++        {[['caustic', 7, '0.011 0.026'], ['caustic2', 23, '0.018 0.04']].map(([id, seed, bf]) =>
++          <filter key={id as string} id={id as string} x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
++            <feTurbulence type="turbulence" baseFrequency={bf as string} numOctaves={1} seed={seed as number} result="n" />
++            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.88  0 0 0 0 0.97  0 0 0 0 1  -15 0 0 0 1.35" />
++            <feGaussianBlur stdDeviation="0.6" />
++          </filter>)}
 +      </defs>
        <line x1={P.l} x2={P.l} y1={P.y0 - 40} y2={P.y0 + 3 * P.gap - 40} stroke={LINE} strokeWidth={1.5} />
        {[0, 0.25, 0.5, 0.75, 1].map((v) => <g key={v} opacity={fade(s, at + 0.2, at + 0.7)}><line x1={xp(v)} x2={xp(v)} y1={P.y0 - 40} y2={P.y0 + 3 * P.gap - 40} stroke={grid} />
@@ -943,7 +949,7 @@ index c92e90c..7ea5e9b 100644
      {/* 12 Dec: a real reverse-osmosis hall (James Grellier, CC BY-SA 3.0, Wikimedia Commons; credit in description) holds the
          empty-axis start, slow tilt, then dissolves into the chart just before the first bar lands on "forty". */}
      {s < t40 ? <AbsoluteFill style={{opacity: 1 - smooth(u01(s, t40 - 0.75, t40 - 0.1)), overflow: 'hidden', background: '#000'}}>
-@@ -54,24 +85,87 @@ export const Tonnes: React.FC<{at: number}> = ({at}) => {
+@@ -54,24 +91,119 @@ export const Tonnes: React.FC<{at: number}> = ({at}) => {
    const B = 250, gap = 60, x0 = (W - 4 * B - 3 * gap) / 2, y0 = 360;
    const drop = (k: number) => snap((s - (tOne + k * 0.22)) / 0.45);
    const rec = smooth(u01(s, tRec, tRec + 0.6));
@@ -984,34 +990,62 @@ index c92e90c..7ea5e9b 100644
 +        }
 +        const sh = ctx.createLinearGradient(x, y, x + B, y + B); sh.addColorStop(0, 'rgba(255,255,255,0.06)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.35)');
 +        ctx.fillStyle = sh; ctx.fillRect(x, y, B, B);
++        ctx.fillStyle = 'rgba(214,220,228,0.28)'; ctx.fillRect(x, y, B, 1.5); ctx.fillRect(x, y, 1.5, B);       // rim light from the top left
++        ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(x, y + B - 2, B, 2); ctx.fillRect(x + B - 2, y, 2, B);
 +      } else if (rec > 0) {                                                 // the recycled bale
 +        const r = rng(41), J = 4, pts: [number, number][] = [];
 +        for (let e = 0; e < 4; e++) for (let q = 0; q < 6; q++) { const u = q / 6, j = (r() - 0.5) * J;
 +          pts.push(e === 0 ? [x + 3 + u * (B - 6), y + 3 + j] : e === 1 ? [x + B - 3 + j, y + 3 + u * (B - 6)] : e === 2 ? [x + B - 3 - u * (B - 6), y + B - 3 + j] : [x + 3 + j, y + B - 3 - u * (B - 6)]); }
 +        ctx.beginPath(); pts.forEach(([px, py], v) => ctx[v ? 'lineTo' : 'moveTo'](px, py)); ctx.closePath(); ctx.clip();
-+        ctx.fillStyle = '#15171B'; ctx.fillRect(x, y, B, B);
-+        const COPPER = '#C06A28', FOIL = [INKS[1], INKS[5], INKS[6]], BOARD = [INKS[5], INKS[3]];
-+        for (let i = 0; i < 1050; i++) {                                     // pressed flat: fragments lie mostly level, in layers
-+          const kind = r(), px = x + r() * B, py = y + r() * B, rot = (r() - 0.5) * 0.9 + (r() > 0.85 ? 1.57 : 0), show = r();
++        ctx.fillStyle = '#121316'; ctx.fillRect(x, y, B, B);
++        // 1) the compressed mass: small dull shards packed edge to edge (greys and browns), each with a dark rim
++        for (let i = 0; i < 520; i++) {
++          if (r() > rec) { r(); r(); r(); r(); continue; }
++          const px = x + r() * B, py = y + r() * B, a = 5 + r() * 9, v = 26 + Math.floor(r() * 40), rot = (r() - 0.5) * 0.8;
++          ctx.save(); ctx.translate(px, py); ctx.rotate(rot); ctx.globalAlpha = d;
++          ctx.fillStyle = `rgb(${v + 6},${v + 3},${v})`; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 1;
++          ctx.beginPath(); ctx.moveTo(-a, -a * 0.35); ctx.lineTo(a * 0.6, -a * 0.5); ctx.lineTo(a, a * 0.25); ctx.lineTo(-a * 0.4, a * 0.45); ctx.closePath(); ctx.fill(); ctx.stroke();
++          ctx.restore();
++        }
++        // 2) the recovered materials, in the old confetti inks made dull and physical, each casting a small shadow
++        const mix = (h: string, k: string, t: number) => { const p = (c: string, o: number) => parseInt(c.slice(o, o + 2), 16), q = (o: number) => Math.round(p(h, o) * (1 - t) + p(k, o) * t);
++          return `rgb(${q(1)},${q(3)},${q(5)})`; };
++        const FOIL = [mix(INKS[1], '#6E7068', 0.55), mix(INKS[6], '#7A7468', 0.5), mix(INKS[2], '#6A6266', 0.6), '#9EA3A8'], BOARD = [mix(INKS[5], '#0C3A2A', 0.55), mix(INKS[3], '#1A1238', 0.5)];
++        const glints: [number, number][] = [];
++        for (let i = 0; i < 190; i++) {
++          const kind = r(), px = x + 6 + r() * (B - 12), py = y + 6 + r() * (B - 12), rot = (r() - 0.5) * 0.9 + (r() > 0.85 ? 1.57 : 0), show = r(), z1 = r(), z2 = r(), z3 = r();
 +          if (show > rec) continue;
-+          ctx.save(); ctx.translate(px, py); ctx.rotate(rot);
-+          if (kind < 0.34) {                                                // copper-wire bits: short bent strands
-+            const L = 10 + r() * 18, bend = (r() - 0.5) * 8;
-+            ctx.strokeStyle = COPPER; ctx.lineWidth = 1.6 + r() * 1.2; ctx.lineCap = 'round'; ctx.globalAlpha = 0.9 * d;
++          ctx.save(); ctx.translate(px, py); ctx.rotate(rot); ctx.globalAlpha = d;
++          ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 2; ctx.shadowOffsetX = 1.2; ctx.shadowOffsetY = 1.6;
++          if (kind < 0.36) {                                                // copper-wire bits: short bent strands, a bright line along the top
++            const L = 14 + z1 * 22, bend = (z2 - 0.5) * 10, w = 2.4 + z3 * 1.4;
++            ctx.strokeStyle = '#9C5424'; ctx.lineWidth = w; ctx.lineCap = 'round';
 +            ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.quadraticCurveTo(0, bend, L / 2, 0); ctx.stroke();
-+            ctx.strokeStyle = 'rgba(255,214,170,0.55)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(-L / 2, -0.8); ctx.quadraticCurveTo(0, bend - 0.8, L / 2, -0.8); ctx.stroke();
-+          } else if (kind < 0.7) {                                          // battery-foil flakes: crumpled thin quads, two-tone
-+            const a = 4 + r() * 8, b = 1.5 + r() * 3.5, c = FOIL[Math.floor(r() * FOIL.length)];
-+            ctx.globalAlpha = 0.62 * d; ctx.fillStyle = c;
-+            ctx.beginPath(); ctx.moveTo(-a, -b * 0.6); ctx.lineTo(a * 0.4, -b); ctx.lineTo(a, b * 0.3); ctx.lineTo(-a * 0.3, b); ctx.closePath(); ctx.fill();
-+            ctx.globalAlpha = 0.35 * d; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(a * 0.4, -b); ctx.lineTo(a, b * 0.3); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
-+          } else {                                                          // circuit-board chips: a board fragment, a trace, an IC
-+            const a = 4 + r() * 7, b = 2 + r() * 4, c = BOARD[Math.floor(r() * BOARD.length)];
-+            ctx.globalAlpha = 0.66 * d; ctx.fillStyle = c; ctx.fillRect(-a, -b, 2 * a, 2 * b);
-+            ctx.globalAlpha = 0.55 * d; ctx.fillStyle = '#0A0C10'; ctx.fillRect(-a * 0.35, -b * 0.45, a * 0.7, b * 0.9);
-+            ctx.strokeStyle = INKS[6]; ctx.globalAlpha = 0.5 * d; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(-a, b * 0.7); ctx.lineTo(a * 0.6, b * 0.7); ctx.stroke();
++            ctx.shadowColor = 'transparent'; ctx.strokeStyle = '#E9A46C'; ctx.lineWidth = w * 0.35;
++            ctx.beginPath(); ctx.moveTo(-L / 2 + 1, -w * 0.25); ctx.quadraticCurveTo(0, bend - w * 0.25, L / 2 - 1, -w * 0.25); ctx.stroke();
++            if (z1 > 0.8) glints.push([px + Math.cos(rot) * L * 0.2, py + Math.sin(rot) * L * 0.2]);
++          } else if (kind < 0.7) {                                          // battery-foil flakes: crumpled, dull, a lit fold and a dark fold
++            const a = 7 + z1 * 10, b = 4 + z2 * 6, c = FOIL[Math.floor(z3 * FOIL.length)];
++            ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-a, -b * 0.5); ctx.lineTo(a * 0.3, -b); ctx.lineTo(a, b * 0.2); ctx.lineTo(-a * 0.2, b); ctx.closePath(); ctx.fill();
++            ctx.shadowColor = 'transparent';
++            ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.moveTo(-a, -b * 0.5); ctx.lineTo(a * 0.3, -b); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
++            ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.moveTo(a, b * 0.2); ctx.lineTo(-a * 0.2, b); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill();
++            if (z2 > 0.88) glints.push([px, py]);
++          } else {                                                          // circuit-board chips: green or violet board, gold traces, a black IC
++            const a = 7 + z1 * 8, b = 4.5 + z2 * 5, c = BOARD[z3 > 0.7 ? 1 : 0];
++            ctx.fillStyle = c; ctx.fillRect(-a, -b, 2 * a, 2 * b);
++            ctx.shadowColor = 'transparent';
++            ctx.strokeStyle = '#B8963E'; ctx.lineWidth = 0.9; ctx.globalAlpha = 0.8 * d;
++            ctx.beginPath(); ctx.moveTo(-a + 1.5, b * 0.55); ctx.lineTo(a * 0.2, b * 0.55); ctx.lineTo(a * 0.45, b * 0.1); ctx.moveTo(-a + 1.5, -b * 0.6); ctx.lineTo(-a * 0.2, -b * 0.6); ctx.stroke();
++            ctx.globalAlpha = d; ctx.fillStyle = '#0B0C0E'; ctx.fillRect(a * 0.2, -b * 0.45, a * 0.45, b * 0.6);
++            ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(-a, -b, 2 * a, 1);
 +          }
 +          ctx.restore();
++        }
++        for (const [gx, gy] of glints.slice(0, 12)) {                       // a few specular glints on wire and foil
++          const tw = 0.7 + 0.3 * Math.sin(s * 1.9 + gx * 0.07);
++          ctx.globalAlpha = d * tw; ctx.fillStyle = '#FFF4E6'; ctx.beginPath(); ctx.arc(gx, gy, 1.6, 0, 6.283); ctx.fill();
++          ctx.globalAlpha = 0.35 * d * tw; ctx.fillRect(gx - 6, gy - 0.5, 12, 1); ctx.fillRect(gx - 0.5, gy - 6, 1, 12);
 +        }
 +        ctx.globalAlpha = d;
 +        const sh = ctx.createLinearGradient(x, y, x + B, y + B); sh.addColorStop(0, 'rgba(255,255,255,0.07)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.4)');
@@ -1022,6 +1056,10 @@ index c92e90c..7ea5e9b 100644
    }, [s, rec], false);
    return <AbsoluteFill style={{background: '#000'}}>
      {canvas}
++    {/* #93: real rock grain on the three ore blocks (the stone photograph used by Part Six's mining bars), overlaid on the drawn faces */}
++    {[0, 1, 2].map((k) => { const d = drop(k); return d > 0 && <div key={k} style={{position: 'absolute', left: x0 + k * (B + gap), top: y0 - (1 - d) * 80, width: B, height: B,
++      backgroundImage: `url(${staticFile('p6/stone_mine.jpg')})`, backgroundSize: '640px auto', backgroundPosition: `${-60 - k * 170}px ${-80 - k * 60}px`,
++      filter: 'grayscale(0.85) contrast(1.45) brightness(0.85)', mixBlendMode: 'screen', opacity: 0.42 * d}} />; })}
      <Svg>
        {[0, 1, 2, 3].map((k) => { const d = drop(k), x = x0 + k * (B + gap), y = y0 - (1 - d) * 80;
          return <g key={k} opacity={d}>
@@ -1098,7 +1136,7 @@ index 6e9d82c..61cf846 100644
  };
  
 diff --git a/motion/src/p6/Charts.tsx b/motion/src/p6/Charts.tsx
-index f889d93..79c6528 100644
+index f889d93..24f4561 100644
 --- a/motion/src/p6/Charts.tsx
 +++ b/motion/src/p6/Charts.tsx
 @@ -9,6 +9,7 @@
@@ -1109,7 +1147,7 @@ index f889d93..79c6528 100644
  import co2 from './data/co2_mlo.json';
  import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
  
-@@ -100,14 +101,38 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+@@ -100,14 +101,44 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
    const kSix = stage === 'sim' ? snap(u01(s, C.still! - 0.1, C.still! + 0.7)) : 0;
    const XR = xp(2042.1);
    const kPeak = stage === 'sim' ? fade(s, C.level! - 0.1, C.level! + 0.5) * (1 - fade(s, C.by! - 0.2, C.by! + 0.4)) : 0;
@@ -1120,16 +1158,21 @@ index f889d93..79c6528 100644
 +  const hazePts = stage === 'sim' ? [...hist, ...simPts.slice(1)].filter(([x]) => x >= a.x0 - 1) : [];
 +  const hazeD = hazePts.length > 1 ? path(hazePts, xp, yp) + `L${xp(hazePts[hazePts.length - 1][0]).toFixed(1)},${yp(0)}L${xp(hazePts[0][0]).toFixed(1)},${yp(0)}Z` : '';
 +  const hazeStops = stage === 'sim' ? [...EMH.filter(([x]) => x >= a.x0 - 1 && x <= E25[0]), ...SIMN.slice(1).filter(([x]) => x <= 2041.5)] : [];
-+  const hazeX0 = xp(a.x0), hazeX1 = xp(a.x1), hazeRise = Math.max(0, s - at) * 5;
++  const hazeX0 = xp(a.x0), hazeX1 = xp(a.x1), hazeRise = Math.max(0, s - at) * 9;   // px/s upward; the finer layer rises 1.8x faster (parallax)
    return <AbsoluteFill style={{background: '#000'}}>
      <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
 -      <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath></defs>
 +      <defs><clipPath id="em"><rect x={P.l} y={0} width={P.r - P.l + 4} height={H} /></clipPath>
 +        {hazeO > 0 && <>
-+          <filter id="emHaze" filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H + 400}>
-+            <feTurbulence type="fractalNoise" baseFrequency="0.0065 0.0032" numOctaves={3} seed={11} />
-+            <feColorMatrix type="matrix" values="0.45 0 0 0 0.33  0.08 0 0 0 0.24  -0.03 0 0 0 0.21  0 0 0 0.9 -0.12" />
-+          </filter>
++          {/* two layers of rising wisps: vertically stretched, thresholded noise (gaps between plumes), warm smoke to ember */}
++          {[['emHaze', 11, '0.010 0.0032', '1.9 -0.62'], ['emHaze2', 29, '0.018 0.0055', '2.2 -0.85']].map(([id, seed, bf, al]) => <filter key={id as string} id={id as string} filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H + 800}>
++            <feTurbulence type="fractalNoise" baseFrequency={bf as string} numOctaves={3} seed={seed as number} />
++            <feColorMatrix type="matrix" values={`0.55 0 0 0 0.36  0.12 0 0 0 0.25  0 0 0 0 0.2  0 0 0 ${al}`} />
++            <feGaussianBlur stdDeviation="2" />
++          </filter>)}
++          {/* thin at the top: the gas fades as it rises toward the line */}
++          <linearGradient id="emHazeUp" gradientUnits="userSpaceOnUse" x1={0} y1={P.b} x2={0} y2={P.t}><stop offset="0" stopColor="#FFF" /><stop offset="0.55" stopColor="#FFF" stopOpacity={0.7} /><stop offset="1" stopColor="#FFF" stopOpacity={0.15} /></linearGradient>
++          <mask id="emHazeUpMask" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect x={0} y={0} width={W} height={H} fill="url(#emHazeUp)" /></mask>
 +          <linearGradient id="emHazeRamp" gradientUnits="userSpaceOnUse" x1={hazeX0} y1={0} x2={hazeX1} y2={0}>
 +            {hazeStops.map(([x, v], i) => <stop key={i} offset={Math.max(0, Math.min(1, (xp(x) - hazeX0) / (hazeX1 - hazeX0)))} stopColor="#FFF"
 +              stopOpacity={Math.pow(Math.max(0, v) / 45, 1.6) * (x > TODAY ? 0.55 : 1)} />)}
@@ -1137,8 +1180,9 @@ index f889d93..79c6528 100644
 +          <mask id="emHazeMask" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><path d={hazeD} fill="url(#emHazeRamp)" /></mask>
 +        </>}
 +      </defs>
-+      {hazeO > 0 && hazeD && <g clipPath="url(#em)"><g mask="url(#emHazeMask)" opacity={0.62 * hazeO}>
-+        <g transform={`translate(0 ${-hazeRise.toFixed(2)})`}><rect x={P.l} y={P.t - 60} width={P.r - P.l + 4} height={P.b - P.t + 260} filter="url(#emHaze)" /></g></g></g>}
++      {hazeO > 0 && hazeD && <g clipPath="url(#em)"><g mask="url(#emHazeMask)" opacity={0.66 * hazeO}><g mask="url(#emHazeUpMask)">
++        <g transform={`translate(0 ${-hazeRise.toFixed(2)})`}><rect x={P.l} y={P.t - 60} width={P.r - P.l + 4} height={P.b - P.t + 500} filter="url(#emHaze)" /></g>
++        <g transform={`translate(0 ${(-hazeRise * 1.8).toFixed(2)})`} opacity={0.75}><rect x={P.l} y={P.t - 60} width={P.r - P.l + 4} height={P.b - P.t + 700} filter="url(#emHaze2)" /></g></g></g></g>}
        <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={fade(s, at, at + 0.4)} xo={xo} />
        <g clipPath="url(#em)">
          {hist.length > 1 && <path d={path(hist, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={histO} />}
@@ -1149,7 +1193,7 @@ index f889d93..79c6528 100644
          {stage === 'removal' && remPts.length > 1 && <>
            <path d={path(remPts, xp, yp) + `L${xp(remPts[remPts.length - 1][0])},${yp(0)}L${xp(remPts[0][0])},${yp(0)}Z`} fill={STEEL} fillOpacity={0.16} />
            <path d={path(remPts, xp, yp)} fill="none" stroke={STEEL} strokeWidth={4} strokeDasharray="14 10" /></>}
-@@ -139,22 +164,25 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
+@@ -139,22 +170,25 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) =>
      </>}
      {stage === 'sim' && <>
        <Lab x={xp(2028.2)} y={yp(44.6) + 16} t="simulation" size={22} mono c={MIST} o={fade(s, C.stay! - 0.2, C.stay! + 0.3)} />
@@ -1180,7 +1224,7 @@ index f889d93..79c6528 100644
    </AbsoluteFill>;
  };
  
-@@ -249,7 +277,7 @@ for (let x = XJ; x <= 2041.0001; x += 1 / 12) {
+@@ -249,7 +283,7 @@ for (let x = XJ; x <= 2041.0001; x += 1 / 12) {
  }
  const PBAND = (climate.sim_band as number[][]).filter((r) => r[0] >= XJ - 0.3).map((r) => { const x = Math.max(r[0], XJ), u = Math.min(1, Math.max(0, (x - XJ) / (X_OFF0 - XJ))), off = OFF * (1 - u * u * (3 - 2 * u));
    return [x, r[5] + off, r[6] + off] as [number, number, number]; });
@@ -1189,7 +1233,7 @@ index f889d93..79c6528 100644
  const mx = (x: number) => MLO_L + (x - MLO_X0) / (MLO_X1 - MLO_X0) * (MLO_R - MLO_L);
  const my = (v: number) => HZ - (v - 350) * PPX;
  const mpath = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${mx(x).toFixed(1)},${my(v).toFixed(1)}`).join('');
-@@ -283,8 +311,11 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
+@@ -283,8 +317,11 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
        <defs><filter id="mloGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter></defs>
        {/* the horizon = 350 ppm: a hairline at first, it brightens left to right on "three hundred and fifty" */}
        <g opacity={fade(s, at + 0.2, at + 0.8)}>
@@ -1202,7 +1246,7 @@ index f889d93..79c6528 100644
          {[400, 450].map((v) => <g key={v}><line x1={MLO_R + 6} x2={MLO_R + 22} y1={my(v)} y2={my(v)} stroke={WHITE} strokeOpacity={0.7} />{lab(MLO_R + 30, my(v) + 7, String(v), 1)}</g>)}
          {lab(MLO_R + 30, HZ + 7, '350', 1)}
        </g>
-@@ -313,8 +344,9 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
+@@ -313,8 +350,9 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
      <Lab x={mx(PK.x) + 4} y={my(PK.p) - 92} t={String(Math.round(PK.p / 5) * 5)} size={60} right o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} shadow />
      <Lab x={mx(PK.x) + 20} y={my(PK.p) + 62} t={`peak ${Math.floor(PK.x + 1e-6)} · simulation`} size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
      <Lab x={mx(PK.x) + 20} y={my(PK.p) + 90} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />

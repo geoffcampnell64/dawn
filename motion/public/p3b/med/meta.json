@@ -1,0 +1,12 @@
+{
+ "body_b": {
+  "w": 800,
+  "h": 1600,
+  "eye": [
+   373.74205607476637,
+   172.71828358208955
+  ],
+  "dmax": 1442.486328125,
+  "credit": "Whole-body radiograph rendered from BodyParts3D (DBCLS, CC BY-SA 2.1 JP) via the human-body atlas meshes (CC BY-SA 4.0)"
+ }
+}
