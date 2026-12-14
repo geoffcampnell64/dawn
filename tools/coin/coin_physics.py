@@ -22,7 +22,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sc = bpy.context.scene; coin = bpy.data.objects['COIN']; cam = bpy.data.objects['cam']
 R = 0.019
 FPS, DUR, CUT_S = 24, 13.0, 12.4
-TCUT = float(opt('--tcut', '5.06'))       # sim second on screen at the cut: the biggest swing yet, before it goes down
+TCUT = float(opt('--tcut', '4.92'))       # sim second at the cut: passing back through upright after nearly falling tails (-49 deg)
 GROUND = -R                                # blender z = sim z + GROUND (sim floor at z = 0)
 
 # ---------- the simulation ----------
