@@ -21,6 +21,9 @@ Page: https://claude.ai/artifact/K13L5SuhGoWg3gpcEeq1HF (db decisions_1214/picks
 | **Chart #63, "Deaths averted" (P3B Charts, 229.44 s)** | **Keep Now** ("old 63"); it also keeps the SIMULATION mark (his page pick). |
 | **Chart #76, "The world's solar fleet" (P4 Charts, 95.5 s)** | **Keep old colours** (iridescent gradient), apply text changes, AND redesign the fill to look like a solar panel ("we need to fix it so it looks more solar panel-y"): PV cell grid clipped to the area, gradient as the panel's sheen. The one approved look change. |
 | **Chart #92, "Turning seawater into fresh water" (P5 Charts, 195.5 s)** | **Keep old look**, apply text changes (no SIMULATION mark: it is a scenario assumption), AND give it a seawater feel in the film's art style: bars as water in a glass tank, measured darker/deeper, scenario lighter/clearer, slow subtle caustic shimmer, meniscus line ("more of a seawater vibe, in line with the art style"). |
+| **Chart #93, "Critical minerals, late 2030s" (P5 Charts, 234.0 s)** | **Keep old look**, text changes, AND make it read as recycled minerals: mined tonnes as raw-ore blocks, the recycled tonne as a baled cube of copper wire, battery foil and board chips in the old confetti colours. |
+| **Chart #99, "CO₂ emissions, simulation" (P6 Charts, 54.2 s)** | Text changes, AND make it look related to CO₂ and greenhouse gases: a slow rising warm haze under the line, density following emissions. Look otherwise kept. |
+| **Chart #104, "Holding the temperature" (P6 Code, 173.6 s)** | **Keep old look** (photo and emissions strips stay), text changes; lower labels moved out of the subtitle band. |
 
 **Correction (Geoff, 14 Dec): his "old" picks above (#5, #6, #9, #16, #18, #63) are about chart COLOUR only: keep each chart's old colours and look, but apply the planned TEXT changes to all of them.** ("sorry all the commands I'm sending are about chart colour, please change the text for all of those")
 
