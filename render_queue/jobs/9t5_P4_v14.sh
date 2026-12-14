@@ -15,7 +15,7 @@ mkdir -p renders/P4 $W
 cd $ROOT/motion
 if [ ! -f $B/index.html ]; then
   rm -rf $B $P; mkdir -p $P
-  for d in p4 earth; do if [ -d public/$d ]; then cp -al public/$d $P/; fi; done
+  for d in p4 earth parallax; do if [ -d public/$d ]; then cp -al public/$d $P/; fi; done
   bash $ROOT/render_queue/cpu_gate.sh
   npx remotion bundle $ENTRY --public-dir $P --out-dir $B --log=error
 fi

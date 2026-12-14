@@ -1,4 +1,5 @@
 #!/bin/bash
+# 14 Dec 17:45 retry: OddsStrip now draws coin/*_patina.png and an Earth texture; coin/ and earth/ added to the bundle public (v11 failed on the 404s).
 # Part One Section C (L29-L35) v11 (14 Dec): as v10, re-rendered after the M2 VO change (L21 removed, L19 shorter: L29 starts 47.6 s earlier on the
 # Part One timeline). Every time in Section C is a cue()/lineStart() of L29-L35, so its own cut is unchanged; supersedes 9m1_SECTION-C_v10.
 set -euo pipefail
@@ -36,7 +37,7 @@ mkdir -p renders/P1 $W
 cd $ROOT/motion
 if [ ! -f $B/index.html ]; then
   rm -rf $B $P; mkdir -p $P
-  cp -al public/sectionC $P/
+  cp -al public/sectionC public/coin public/earth public/logos public/paper public/sectionB public/parallax $P/
   bash $ROOT/render_queue/cpu_gate.sh
   npx remotion bundle $ENTRY --public-dir $P --out-dir $B --log=error
 fi
