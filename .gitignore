@@ -99,3 +99,5 @@ review/decisions/site_built/
 assets/p4/solar_panel/*.png
 assets/p4/*.mov
 review/vo_audit/*.wav
+review/coin/astra/*.wav
+review/coin/astra/*.mp4

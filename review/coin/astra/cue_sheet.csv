@@ -1,0 +1,1194 @@
+time_s,type,level_dBFS,measure
+0.888000,strike,-6.19,isolated peak
+0.888000,surface textures begin,-35.26,rolling 100 ms RMS right
+0.888437,reed,-37.01,peak estimate
+0.891375,early reflection path,-32.64,continuous send peak right
+0.892292,reed,-18.07,peak estimate
+0.896333,early reflection path,-38.03,continuous send peak right
+0.902479,early reflection path,-40.64,continuous send peak right
+0.905833,early reflection path,-45.03,continuous send peak right
+1.310000,hop,-14.19,isolated peak
+1.314167,reed,-25.87,peak estimate
+1.529000,hop,-20.19,isolated peak
+1.530771,reed,-35.46,peak estimate
+1.535833,reed,-36.37,peak estimate
+1.575000,rim tick,-36.25,isolated peak
+1.576896,reed,-48.13,peak estimate
+1.689000,rim tick,-21.44,isolated peak
+1.694000,reed,-33.72,peak estimate
+1.837000,rim tick,-20.69,isolated peak
+1.841375,reed,-33.28,peak estimate
+1.974000,rim tick,-18.75,isolated peak
+1.975521,reed,-31.13,peak estimate
+2.099000,rim tick,-18.19,isolated peak
+2.099396,reed,-32.52,peak estimate
+2.104729,reed,-35.63,peak estimate
+2.226000,rim tick,-18.19,isolated peak
+2.228167,reed,-30.06,peak estimate
+2.401000,rim tick,-19.99,isolated peak
+2.402250,reed,-36.87,peak estimate
+2.406646,reed,-34.41,peak estimate
+2.491000,rim tick,-23.19,isolated peak
+2.494458,reed,-35.55,peak estimate
+2.577000,rim tick,-22.27,isolated peak
+2.578625,reed,-34.08,peak estimate
+2.679000,rim tick,-20.69,isolated peak
+2.680708,reed,-37.28,peak estimate
+2.684687,reed,-34.27,peak estimate
+2.814000,rim tick,-21.44,isolated peak
+2.814167,reed,-67.73,peak estimate
+2.820021,reed,-34.08,peak estimate
+2.949000,rim tick,-21.44,isolated peak
+2.952250,reed,-33.45,peak estimate
+2.958396,reed,-59.15,peak estimate
+3.073000,rim tick,-18.19,isolated peak
+3.075479,reed,-36.11,peak estimate
+3.080083,reed,-31.45,peak estimate
+3.223000,rim tick,-18.75,isolated peak
+3.226000,reed,-30.47,peak estimate
+3.231542,reed,-37.88,peak estimate
+3.361000,rim tick,-18.75,isolated peak
+3.364333,reed,-33.51,peak estimate
+3.369104,reed,-36.82,peak estimate
+3.467000,rim tick,-18.19,isolated peak
+3.469417,reed,-35.68,peak estimate
+3.474521,reed,-32.72,peak estimate
+3.533000,rim tick,-20.69,isolated peak
+3.535271,reed,-41.3,peak estimate
+3.540188,reed,-34.18,peak estimate
+3.624000,rim tick,-18.75,isolated peak
+3.627667,reed,-33.67,peak estimate
+3.632917,reed,-33.22,peak estimate
+3.711000,rim tick,-18.19,isolated peak
+3.715729,reed,-33.15,peak estimate
+3.720312,reed,-35.18,peak estimate
+3.760000,rim tick,-26.71,isolated peak
+3.764896,reed,-41.97,peak estimate
+3.769292,reed,-40.08,peak estimate
+3.808000,rim tick,-22.27,isolated peak
+3.814188,reed,-34.01,peak estimate
+3.818708,reed,-47.91,peak estimate
+3.853000,rim tick,-25.37,isolated peak
+3.856438,reed,-43.68,peak estimate
+3.862979,reed,-39.29,peak estimate
+3.894000,rim tick,-24.21,isolated peak
+3.895000,reed,-56.43,peak estimate
+3.899958,reed,-36.35,peak estimate
+3.906500,reed,-58.13,peak estimate
+3.932000,rim tick,-30.23,isolated peak
+3.932688,reed,-68.18,peak estimate
+3.939167,reed,-42.49,peak estimate
+3.943563,reed,-49.66,peak estimate
+3.984000,rim tick,-19.99,isolated peak
+3.986937,reed,-42.6,peak estimate
+3.992271,reed,-34.23,peak estimate
+3.997937,reed,-34.94,peak estimate
+4.003646,reed,-56.38,peak estimate
+4.004000,chatter,-38.23,isolated peak
+4.009729,reed,-52.99,peak estimate
+4.010979,chatter,-39.29,isolated peak
+4.014000,reed,-50.35,peak estimate
+4.019083,reed,-47.89,peak estimate
+4.020292,chatter,-38.96,isolated peak
+4.024896,reed,-39.64,peak estimate
+4.025979,chatter,-36.57,isolated peak
+4.031042,chatter,-33.62,isolated peak
+4.031313,reed,-38.66,peak estimate
+4.035750,reed,-37.76,peak estimate
+4.036604,chatter,-36.52,isolated peak
+4.041208,reed,-36.19,peak estimate
+4.043125,chatter,-38.54,isolated peak
+4.046333,reed,-39.43,peak estimate
+4.050521,chatter,-34.67,isolated peak
+4.052042,reed,-38.53,peak estimate
+4.057792,reed,-37.63,peak estimate
+4.058604,chatter,-41.83,isolated peak
+4.063229,reed,-41.91,peak estimate
+4.067375,reed,-42.34,peak estimate
+4.070896,chatter,-41.61,isolated peak
+4.073646,reed,-39.49,peak estimate
+4.075521,chatter,-43.44,isolated peak
+4.078792,reed,-40.69,peak estimate
+4.083563,reed,-42.42,peak estimate
+4.086729,chatter,-43.59,isolated peak
+4.089250,reed,-34.98,peak estimate
+4.093562,reed,-32.43,peak estimate
+4.095875,chatter,-45.58,isolated peak
+4.098417,reed,-42.01,peak estimate
+4.105104,reed,-31.68,peak estimate
+4.107938,chatter,-40.82,isolated peak
+4.110292,reed,-30.51,peak estimate
+4.114708,reed,-27.63,peak estimate
+4.115167,chatter,-34.02,isolated peak
+4.120542,reed,-29.58,peak estimate
+4.124875,chatter,-30.16,isolated peak
+4.125604,reed,-28.37,peak estimate
+4.129958,chatter,-36.03,isolated peak
+4.132292,reed,-33.14,peak estimate
+4.137458,reed,-35.14,peak estimate
+4.138917,chatter,-32.84,isolated peak
+4.144750,reed,-33.1,peak estimate
+4.150104,chatter,-35.9,isolated peak
+4.150208,reed,-35.37,peak estimate
+4.157250,reed,-35.84,peak estimate
+4.159208,chatter,-39.42,isolated peak
+4.163271,reed,-32.2,peak estimate
+4.163542,chatter,-40.13,isolated peak
+4.168229,reed,-37.28,peak estimate
+4.169146,chatter,-38.52,isolated peak
+4.175562,reed,-31.55,peak estimate
+4.175750,chatter,-34.57,isolated peak
+4.182292,reed,-39.85,peak estimate
+4.182375,chatter,-38.95,isolated peak
+4.187417,reed,-37.11,peak estimate
+4.193583,chatter,-35.65,isolated peak
+4.194083,reed,-30.88,peak estimate
+4.199104,chatter,-33.33,isolated peak
+4.199625,reed,-33.62,peak estimate
+4.204500,chatter,-29.95,isolated peak
+4.204708,reed,-25.59,peak estimate
+4.210667,reed,-25.14,peak estimate
+4.210938,chatter,-25.52,isolated peak
+4.216708,reed,-30.38,peak estimate
+4.217812,chatter,-27.82,isolated peak
+4.221583,reed,-29.79,peak estimate
+4.223458,chatter,-32.99,isolated peak
+4.227104,reed,-29.57,peak estimate
+4.233625,reed,-31.44,peak estimate
+4.234250,chatter,-36.78,isolated peak
+4.238937,reed,-33.37,peak estimate
+4.241625,chatter,-40.19,isolated peak
+4.243479,reed,-38.7,peak estimate
+4.248542,reed,-38.83,peak estimate
+4.249021,chatter,-37.86,isolated peak
+4.254688,reed,-30.92,peak estimate
+4.258583,chatter,-35.12,isolated peak
+4.259917,reed,-39.57,peak estimate
+4.264750,reed,-33.88,peak estimate
+4.269479,chatter,-34.21,isolated peak
+4.270292,reed,-36.71,peak estimate
+4.275792,reed,-40.15,peak estimate
+4.277521,chatter,-36.11,isolated peak
+4.281542,reed,-33.79,peak estimate
+4.282979,chatter,-28.53,isolated peak
+4.286604,reed,-35.24,peak estimate
+4.292250,reed,-26.92,peak estimate
+4.292917,chatter,-27.37,isolated peak
+4.297229,chatter,-25.91,isolated peak
+4.299146,reed,-30.52,peak estimate
+4.305229,reed,-31.21,peak estimate
+4.308542,chatter,-31.63,isolated peak
+4.311458,reed,-30.58,peak estimate
+4.315104,chatter,-32.43,isolated peak
+4.316604,reed,-33.87,peak estimate
+4.321521,chatter,-34.93,isolated peak
+4.323688,reed,-38.13,peak estimate
+4.329313,reed,-32.32,peak estimate
+4.330146,chatter,-37.73,isolated peak
+4.336771,reed,-34.41,peak estimate
+4.337104,chatter,-38.71,isolated peak
+4.342187,reed,-33.66,peak estimate
+4.345750,chatter,-38.09,isolated peak
+4.349646,reed,-30.75,peak estimate
+4.354917,reed,-37.52,peak estimate
+4.356542,chatter,-35.4,isolated peak
+4.361500,reed,-35.27,peak estimate
+4.366854,chatter,-31.51,isolated peak
+4.368750,reed,-34.31,peak estimate
+4.374375,reed,-27.39,peak estimate
+4.375896,chatter,-26.89,isolated peak
+4.380354,reed,-33.61,peak estimate
+4.384458,chatter,-29.86,isolated peak
+4.387021,reed,-29.9,peak estimate
+4.388937,chatter,-26.75,isolated peak
+4.392938,reed,-30.53,peak estimate
+4.394333,chatter,-30.07,isolated peak
+4.397604,reed,-29.19,peak estimate
+4.400750,chatter,-31.68,isolated peak
+4.404604,reed,-27.44,peak estimate
+4.409354,reed,-27.05,peak estimate
+4.409438,chatter,-29.21,isolated peak
+4.413958,chatter,-33.71,isolated peak
+4.415479,reed,-31.5,peak estimate
+4.420792,reed,-34.42,peak estimate
+4.423813,chatter,-38.72,isolated peak
+4.426146,reed,-40.68,peak estimate
+4.431000,chatter,-37.67,isolated peak
+4.432563,reed,-39.41,peak estimate
+4.436958,reed,-32.61,peak estimate
+4.439479,chatter,-35.76,isolated peak
+4.443375,reed,-31.5,peak estimate
+4.448000,reed,-36.5,peak estimate
+4.449958,chatter,-39.05,isolated peak
+4.453458,reed,-33.16,peak estimate
+4.454396,chatter,-38.58,isolated peak
+4.459354,reed,-27.89,peak estimate
+4.461917,chatter,-29.72,isolated peak
+4.466188,reed,-29.28,peak estimate
+4.471958,reed,-30.6,peak estimate
+4.472979,chatter,-27.18,isolated peak
+4.477958,reed,-28.41,peak estimate
+4.478042,chatter,-31.6,isolated peak
+4.483854,reed,-26.77,peak estimate
+4.485958,chatter,-29.9,isolated peak
+4.488937,reed,-32.26,peak estimate
+4.496646,reed,-31.31,peak estimate
+4.497396,chatter,-31.02,isolated peak
+4.501583,chatter,-36.11,isolated peak
+4.502813,reed,-37.94,peak estimate
+4.506938,chatter,-31.83,isolated peak
+4.510042,reed,-32.18,peak estimate
+4.515667,reed,-35.04,peak estimate
+4.515833,chatter,-34.89,isolated peak
+4.521896,reed,-30.95,peak estimate
+4.526458,chatter,-32.75,isolated peak
+4.529646,reed,-37.82,peak estimate
+4.535667,reed,-34.64,peak estimate
+4.536875,chatter,-32.65,isolated peak
+4.541646,reed,-34.24,peak estimate
+4.545250,chatter,-30.58,isolated peak
+4.549396,reed,-34.8,peak estimate
+4.556167,reed,-25.93,peak estimate
+4.556354,chatter,-29.56,isolated peak
+4.560771,reed,-28.59,peak estimate
+4.567292,chatter,-28.77,isolated peak
+4.567417,reed,-28.07,peak estimate
+4.574021,reed,-30.63,peak estimate
+4.576271,chatter,-31.12,isolated peak
+4.578854,reed,-30.46,peak estimate
+4.585813,reed,-34.62,peak estimate
+4.585958,chatter,-34.95,isolated peak
+4.590479,reed,-36.03,peak estimate
+4.595646,chatter,-37.83,isolated peak
+4.596208,reed,-35.34,peak estimate
+4.602583,reed,-36.56,peak estimate
+4.603688,chatter,-40.75,isolated peak
+4.608396,reed,-33.93,peak estimate
+4.611771,chatter,-36.44,isolated peak
+4.612896,reed,-30.62,peak estimate
+4.618458,chatter,-37.73,isolated peak
+4.619187,reed,-35.22,peak estimate
+4.625521,reed,-29.71,peak estimate
+4.626542,chatter,-36.78,isolated peak
+4.630542,reed,-39.0,peak estimate
+4.635250,chatter,-31.72,isolated peak
+4.636375,reed,-32.1,peak estimate
+4.642229,reed,-33.41,peak estimate
+4.643937,chatter,-29.95,isolated peak
+4.648604,reed,-28.37,peak estimate
+4.649958,chatter,-31.62,isolated peak
+4.655104,reed,-26.96,peak estimate
+4.660312,chatter,-25.88,isolated peak
+4.662208,reed,-32.62,peak estimate
+4.667271,reed,-26.69,peak estimate
+4.667396,chatter,-28.04,isolated peak
+4.673417,reed,-26.39,peak estimate
+4.675187,chatter,-30.62,isolated peak
+4.680542,reed,-31.33,peak estimate
+4.683542,chatter,-31.53,isolated peak
+4.688542,reed,-32.72,peak estimate
+4.693187,chatter,-34.58,isolated peak
+4.694104,reed,-32.06,peak estimate
+4.701021,reed,-35.98,peak estimate
+4.703521,chatter,-31.78,isolated peak
+4.707583,reed,-33.94,peak estimate
+4.711021,chatter,-35.24,isolated peak
+4.714958,reed,-37.13,peak estimate
+4.722188,chatter,-29.9,isolated peak
+4.722437,reed,-31.31,peak estimate
+4.729479,reed,-35.79,peak estimate
+4.733917,chatter,-31.32,isolated peak
+4.734833,reed,-31.01,peak estimate
+4.740750,chatter,-31.21,isolated peak
+4.742771,reed,-27.02,peak estimate
+4.746896,chatter,-27.05,isolated peak
+4.749187,reed,-31.29,peak estimate
+4.753312,chatter,-25.1,isolated peak
+4.755021,reed,-33.77,peak estimate
+4.761833,reed,-27.89,peak estimate
+4.764875,chatter,-27.72,isolated peak
+4.766875,reed,-30.94,peak estimate
+4.772437,chatter,-27.89,isolated peak
+4.772437,reed,-32.02,peak estimate
+4.779896,reed,-29.98,peak estimate
+4.780188,chatter,-34.75,isolated peak
+4.785563,reed,-29.16,peak estimate
+4.786729,chatter,-36.89,isolated peak
+4.790271,reed,-36.06,peak estimate
+4.796396,reed,-37.37,peak estimate
+4.797208,chatter,-34.38,isolated peak
+4.801604,reed,-35.98,peak estimate
+4.802187,chatter,-36.19,isolated peak
+4.806896,chatter,-37.77,isolated peak
+4.808375,reed,-31.6,peak estimate
+4.813562,reed,-32.91,peak estimate
+4.813875,chatter,-38.14,isolated peak
+4.820271,chatter,-35.24,isolated peak
+4.820833,reed,-30.09,peak estimate
+4.826250,reed,-27.78,peak estimate
+4.828146,chatter,-34.25,isolated peak
+4.833292,reed,-32.6,peak estimate
+4.836792,chatter,-30.62,isolated peak
+4.839396,reed,-25.03,peak estimate
+4.841229,chatter,-26.12,isolated peak
+4.844479,reed,-33.82,peak estimate
+4.852208,reed,-30.74,peak estimate
+4.852292,chatter,-28.66,isolated peak
+4.859542,reed,-32.47,peak estimate
+4.861104,chatter,-28.03,isolated peak
+4.865271,reed,-29.41,peak estimate
+4.865812,chatter,-35.36,isolated peak
+4.872979,reed,-34.57,peak estimate
+4.877438,chatter,-34.7,isolated peak
+4.879583,reed,-32.56,peak estimate
+4.883500,chatter,-33.2,isolated peak
+4.885771,reed,-33.65,peak estimate
+4.893125,reed,-30.9,peak estimate
+4.893229,chatter,-36.3,isolated peak
+4.900708,reed,-29.24,peak estimate
+4.904187,chatter,-34.86,isolated peak
+4.906854,reed,-30.38,peak estimate
+4.913812,reed,-33.11,peak estimate
+4.914729,chatter,-33.81,isolated peak
+4.921958,reed,-25.21,peak estimate
+4.922250,chatter,-26.88,isolated peak
+4.928521,reed,-26.54,peak estimate
+4.933042,chatter,-24.38,isolated peak
+4.934062,reed,-29.38,peak estimate
+4.940167,reed,-30.65,peak estimate
+4.940313,chatter,-31.41,isolated peak
+4.947438,reed,-28.83,peak estimate
+4.948167,chatter,-30.03,isolated peak
+4.953479,reed,-33.94,peak estimate
+4.957312,chatter,-33.96,isolated peak
+4.958979,reed,-32.44,peak estimate
+4.964750,chatter,-33.44,isolated peak
+4.965167,reed,-32.49,peak estimate
+4.970500,chatter,-36.64,isolated peak
+4.971208,reed,-35.13,peak estimate
+4.977417,reed,-37.7,peak estimate
+4.977542,chatter,-38.29,isolated peak
+4.982833,reed,-39.46,peak estimate
+4.985625,chatter,-40.33,isolated peak
+4.988792,reed,-31.29,peak estimate
+4.996021,reed,-32.48,peak estimate
+4.996521,chatter,-32.34,isolated peak
+5.002354,reed,-30.35,peak estimate
+5.007146,chatter,-33.06,isolated peak
+5.008833,reed,-31.58,peak estimate
+5.014208,reed,-28.57,peak estimate
+5.014729,chatter,-26.27,isolated peak
+5.019604,chatter,-31.67,isolated peak
+5.021687,reed,-27.31,peak estimate
+5.027667,reed,-31.76,peak estimate
+5.028167,chatter,-26.84,isolated peak
+5.035750,reed,-30.62,peak estimate
+5.036417,chatter,-28.24,isolated peak
+5.041729,reed,-31.54,peak estimate
+5.042521,chatter,-34.7,isolated peak
+5.047875,chatter,-32.47,isolated peak
+5.050083,reed,-30.55,peak estimate
+5.056083,reed,-34.64,peak estimate
+5.058479,chatter,-34.7,isolated peak
+5.063667,reed,-40.84,peak estimate
+5.069042,chatter,-36.67,isolated peak
+5.072104,reed,-35.76,peak estimate
+5.078708,reed,-29.29,peak estimate
+5.079562,chatter,-30.35,isolated peak
+5.085708,reed,-33.09,peak estimate
+5.086938,chatter,-35.39,isolated peak
+5.093521,reed,-26.86,peak estimate
+5.094521,chatter,-32.67,isolated peak
+5.100458,reed,-30.77,peak estimate
+5.101813,chatter,-27.38,isolated peak
+5.105875,reed,-28.08,peak estimate
+5.111167,chatter,-26.39,isolated peak
+5.114021,reed,-30.03,peak estimate
+5.119500,reed,-26.5,peak estimate
+5.121604,chatter,-29.87,isolated peak
+5.126500,reed,-34.15,peak estimate
+5.129604,chatter,-37.04,isolated peak
+5.132604,reed,-34.95,peak estimate
+5.138687,reed,-38.03,peak estimate
+5.139125,chatter,-39.53,isolated peak
+5.145979,reed,-37.73,peak estimate
+5.147208,chatter,-37.95,isolated peak
+5.150958,reed,-32.16,peak estimate
+5.154167,chatter,-35.04,isolated peak
+5.158250,reed,-36.46,peak estimate
+5.161375,chatter,-38.39,isolated peak
+5.163479,reed,-39.72,peak estimate
+5.167958,chatter,-37.95,isolated peak
+5.169667,reed,-37.82,peak estimate
+5.174042,chatter,-32.03,isolated peak
+5.176354,reed,-28.27,peak estimate
+5.179188,chatter,-34.84,isolated peak
+5.184146,reed,-31.28,peak estimate
+5.186292,chatter,-33.1,isolated peak
+5.190729,reed,-30.02,peak estimate
+5.195062,chatter,-29.56,isolated peak
+5.197625,reed,-30.71,peak estimate
+5.203104,chatter,-28.99,isolated peak
+5.204375,reed,-31.37,peak estimate
+5.209271,chatter,-32.92,isolated peak
+5.210229,reed,-33.96,peak estimate
+5.217750,chatter,-31.02,isolated peak
+5.219062,reed,-34.36,peak estimate
+5.222250,chatter,-38.51,isolated peak
+5.226125,reed,-37.81,peak estimate
+5.233771,chatter,-39.73,isolated peak
+5.234396,reed,-36.63,peak estimate
+5.240812,reed,-35.26,peak estimate
+5.243688,chatter,-34.54,isolated peak
+5.247875,reed,-34.23,peak estimate
+5.248104,chatter,-34.88,isolated peak
+5.254062,chatter,-32.42,isolated peak
+5.256604,reed,-38.15,peak estimate
+5.259333,chatter,-33.26,isolated peak
+5.263333,reed,-32.84,peak estimate
+5.269771,chatter,-29.45,isolated peak
+5.270000,reed,-32.97,peak estimate
+5.278583,reed,-34.62,peak estimate
+5.278667,chatter,-29.26,isolated peak
+5.286083,reed,-25.22,peak estimate
+5.290250,chatter,-25.95,isolated peak
+5.291167,reed,-31.2,peak estimate
+5.295979,chatter,-31.53,isolated peak
+5.298500,reed,-31.79,peak estimate
+5.305813,reed,-30.89,peak estimate
+5.306771,chatter,-34.04,isolated peak
+5.311187,reed,-34.36,peak estimate
+5.313417,chatter,-36.12,isolated peak
+5.318937,reed,-34.53,peak estimate
+5.322917,chatter,-38.57,isolated peak
+5.324146,reed,-42.17,peak estimate
+5.330604,reed,-35.54,peak estimate
+5.334500,chatter,-40.76,isolated peak
+5.337854,reed,-36.07,peak estimate
+5.344500,reed,-36.69,peak estimate
+5.344708,chatter,-41.19,isolated peak
+5.349708,reed,-31.74,peak estimate
+5.355667,chatter,-34.35,isolated peak
+5.357042,reed,-31.87,peak estimate
+5.363917,chatter,-32.81,isolated peak
+5.364500,reed,-29.53,peak estimate
+5.370458,reed,-34.66,peak estimate
+5.373354,chatter,-32.8,isolated peak
+5.377500,reed,-28.23,peak estimate
+5.380167,chatter,-28.14,isolated peak
+5.384583,reed,-26.99,peak estimate
+5.386583,chatter,-33.99,isolated peak
+5.391792,chatter,-34.92,isolated peak
+5.392354,reed,-30.85,peak estimate
+5.398438,chatter,-31.93,isolated peak
+5.400313,reed,-32.55,peak estimate
+5.406979,chatter,-38.93,isolated peak
+5.409021,reed,-36.82,peak estimate
+5.415146,reed,-33.36,peak estimate
+5.418000,chatter,-37.46,isolated peak
+5.422500,reed,-33.84,peak estimate
+5.426042,chatter,-34.92,isolated peak
+5.430875,reed,-35.38,peak estimate
+5.434125,chatter,-38.73,isolated peak
+5.439979,reed,-31.92,peak estimate
+5.444750,chatter,-33.54,isolated peak
+5.446167,reed,-30.46,peak estimate
+5.453667,reed,-28.68,peak estimate
+5.454604,chatter,-33.74,isolated peak
+5.460604,reed,-28.44,peak estimate
+5.465750,chatter,-29.92,isolated peak
+5.468292,reed,-34.11,peak estimate
+5.472646,chatter,-27.46,isolated peak
+5.475958,reed,-28.04,peak estimate
+5.479792,chatter,-34.57,isolated peak
+5.483146,reed,-32.57,peak estimate
+5.487125,chatter,-37.19,isolated peak
+5.488604,reed,-38.22,peak estimate
+5.493563,chatter,-37.82,isolated peak
+5.496771,reed,-36.62,peak estimate
+5.500167,chatter,-42.45,isolated peak
+5.503458,reed,-38.78,peak estimate
+5.507125,chatter,-40.57,isolated peak
+5.509646,reed,-39.44,peak estimate
+5.512875,chatter,-42.77,isolated peak
+5.517000,reed,-34.2,peak estimate
+5.519833,chatter,-39.63,isolated peak
+5.522583,reed,-32.06,peak estimate
+5.524333,chatter,-38.88,isolated peak
+5.528896,reed,-34.52,peak estimate
+5.530437,chatter,-37.98,isolated peak
+5.536625,chatter,-39.26,isolated peak
+5.537583,reed,-33.46,peak estimate
+5.544375,reed,-30.76,peak estimate
+5.545250,chatter,-31.77,isolated peak
+5.550187,reed,-28.74,peak estimate
+5.551771,chatter,-29.19,isolated peak
+5.557875,reed,-30.29,peak estimate
+5.559729,chatter,-29.08,isolated peak
+5.564625,reed,-30.64,peak estimate
+5.566271,chatter,-32.13,isolated peak
+5.573542,reed,-34.86,peak estimate
+5.577271,chatter,-31.59,isolated peak
+5.580479,reed,-31.92,peak estimate
+5.586375,chatter,-38.24,isolated peak
+5.590271,reed,-35.69,peak estimate
+5.597292,chatter,-39.87,isolated peak
+5.597583,reed,-33.4,peak estimate
+5.602854,chatter,-39.35,isolated peak
+5.606979,reed,-35.91,peak estimate
+5.611750,chatter,-36.92,isolated peak
+5.614917,reed,-36.35,peak estimate
+5.621396,reed,-36.1,peak estimate
+5.623083,chatter,-37.24,isolated peak
+5.630896,reed,-33.6,peak estimate
+5.633000,chatter,-35.58,isolated peak
+5.639521,reed,-33.61,peak estimate
+5.640458,chatter,-30.04,isolated peak
+5.646000,reed,-32.58,peak estimate
+5.651333,chatter,-27.58,isolated peak
+5.654438,reed,-25.3,peak estimate
+5.659667,chatter,-33.64,isolated peak
+5.661437,reed,-34.99,peak estimate
+5.666667,chatter,-34.9,isolated peak
+5.667854,reed,-27.78,peak estimate
+5.675396,reed,-28.56,peak estimate
+5.678271,chatter,-38.15,isolated peak
+5.683104,reed,-34.36,peak estimate
+5.689188,chatter,-37.01,isolated peak
+5.689396,reed,-33.34,peak estimate
+5.696604,reed,-39.89,peak estimate
+5.698167,chatter,-42.29,isolated peak
+5.705208,reed,-35.88,peak estimate
+5.708938,chatter,-38.96,isolated peak
+5.712333,reed,-38.53,peak estimate
+5.716083,chatter,-43.52,isolated peak
+5.718521,reed,-41.24,peak estimate
+5.725542,reed,-40.69,peak estimate
+5.727750,chatter,-37.85,isolated peak
+5.734187,reed,-32.36,peak estimate
+5.738021,chatter,-33.21,isolated peak
+5.741667,reed,-31.52,peak estimate
+5.745042,chatter,-29.68,isolated peak
+5.748708,reed,-26.7,peak estimate
+5.749583,chatter,-33.59,isolated peak
+5.754812,chatter,-33.44,isolated peak
+5.756875,reed,-31.96,peak estimate
+5.763687,chatter,-34.1,isolated peak
+5.765083,reed,-37.2,peak estimate
+5.769354,chatter,-32.25,isolated peak
+5.773750,reed,-34.01,peak estimate
+5.778542,chatter,-38.04,isolated peak
+5.781438,reed,-35.49,peak estimate
+5.787063,chatter,-38.53,isolated peak
+5.789979,reed,-37.52,peak estimate
+5.794688,chatter,-38.27,isolated peak
+5.800333,reed,-35.09,peak estimate
+5.805396,chatter,-39.3,isolated peak
+5.809292,reed,-36.62,peak estimate
+5.814250,chatter,-39.24,isolated peak
+5.818208,reed,-34.77,peak estimate
+5.823667,chatter,-37.82,isolated peak
+5.825354,reed,-37.81,peak estimate
+5.834521,chatter,-34.15,isolated peak
+5.834937,reed,-34.44,peak estimate
+5.840208,chatter,-30.4,isolated peak
+5.842292,reed,-31.33,peak estimate
+5.850104,chatter,-29.48,isolated peak
+5.851792,reed,-29.16,peak estimate
+5.858542,reed,-31.57,peak estimate
+5.861896,chatter,-35.15,isolated peak
+5.867708,reed,-27.46,peak estimate
+5.869917,chatter,-37.27,isolated peak
+5.874104,reed,-35.43,peak estimate
+5.878042,chatter,-35.35,isolated peak
+5.882125,reed,-42.88,peak estimate
+5.885396,chatter,-43.43,isolated peak
+5.890979,reed,-36.06,peak estimate
+5.895167,chatter,-44.77,isolated peak
+5.897958,reed,-33.57,peak estimate
+5.905500,reed,-37.06,peak estimate
+5.905875,chatter,-41.19,isolated peak
+5.911042,chatter,-40.11,isolated peak
+5.914146,reed,-35.92,peak estimate
+5.919812,chatter,-38.84,isolated peak
+5.922063,reed,-36.75,peak estimate
+5.927437,chatter,-40.46,isolated peak
+5.928500,reed,-35.12,peak estimate
+5.932771,chatter,-40.58,isolated peak
+5.937500,chatter,-33.45,isolated peak
+5.938500,reed,-30.82,peak estimate
+5.942750,chatter,-30.82,isolated peak
+5.945563,reed,-27.96,peak estimate
+5.948688,chatter,-34.66,isolated peak
+5.954271,chatter,-29.92,isolated peak
+5.954958,reed,-30.0,peak estimate
+5.962917,chatter,-33.78,isolated peak
+5.963438,reed,-33.24,peak estimate
+5.972229,reed,-36.22,peak estimate
+5.974687,chatter,-38.1,isolated peak
+5.982771,chatter,-38.3,isolated peak
+5.983104,reed,-37.96,peak estimate
+5.987500,chatter,-37.74,isolated peak
+5.990646,reed,-35.27,peak estimate
+5.996271,chatter,-38.46,isolated peak
+6.001812,reed,-34.77,peak estimate
+6.002438,chatter,-37.38,isolated peak
+6.009792,reed,-36.86,peak estimate
+6.010021,chatter,-39.59,isolated peak
+6.018187,chatter,-38.93,isolated peak
+6.019125,reed,-37.26,peak estimate
+6.028375,chatter,-40.52,isolated peak
+6.028937,reed,-30.44,peak estimate
+6.033250,chatter,-37.89,isolated peak
+6.039937,reed,-36.23,peak estimate
+6.044021,chatter,-34.15,isolated peak
+6.048854,reed,-31.64,peak estimate
+6.051125,chatter,-28.96,isolated peak
+6.057771,chatter,-30.13,isolated peak
+6.057792,reed,-32.92,peak estimate
+6.066104,chatter,-33.58,isolated peak
+6.066208,reed,-27.64,peak estimate
+6.070979,chatter,-31.12,isolated peak
+6.073229,reed,-31.63,peak estimate
+6.077250,chatter,-36.96,isolated peak
+6.082292,chatter,-33.88,isolated peak
+6.083521,reed,-39.87,peak estimate
+6.091521,reed,-37.44,peak estimate
+6.091625,chatter,-38.6,isolated peak
+6.097250,chatter,-44.65,isolated peak
+6.100708,reed,-36.85,peak estimate
+6.106562,chatter,-44.94,isolated peak
+6.107792,reed,-38.66,peak estimate
+6.112771,chatter,-42.45,isolated peak
+6.115646,reed,-35.87,peak estimate
+6.122792,chatter,-40.13,isolated peak
+6.125479,reed,-37.29,peak estimate
+6.130833,chatter,-43.58,isolated peak
+6.133292,reed,-38.28,peak estimate
+6.138021,chatter,-42.98,isolated peak
+6.141250,reed,-34.52,peak estimate
+6.142708,chatter,-37.71,isolated peak
+6.151875,chatter,-33.07,isolated peak
+6.151917,reed,-37.88,peak estimate
+6.159833,chatter,-35.99,isolated peak
+6.161708,reed,-33.59,peak estimate
+6.167542,chatter,-33.22,isolated peak
+6.168646,reed,-30.24,peak estimate
+6.175313,chatter,-36.4,isolated peak
+6.179042,reed,-29.83,peak estimate
+6.180833,chatter,-33.31,isolated peak
+6.189938,reed,-32.27,peak estimate
+6.192604,chatter,-33.99,isolated peak
+6.198229,reed,-36.59,peak estimate
+6.200812,chatter,-38.6,isolated peak
+6.210604,reed,-37.56,peak estimate
+6.212708,chatter,-43.46,isolated peak
+6.219083,reed,-38.78,peak estimate
+6.224792,chatter,-39.92,isolated peak
+6.229667,reed,-38.34,peak estimate
+6.236896,chatter,-40.98,isolated peak
+6.241542,reed,-39.27,peak estimate
+6.242312,chatter,-42.1,isolated peak
+6.252292,reed,-34.52,peak estimate
+6.254250,chatter,-35.37,isolated peak
+6.259167,chatter,-35.99,isolated peak
+6.260521,reed,-33.0,peak estimate
+6.270021,chatter,-35.62,isolated peak
+6.271771,reed,-28.82,peak estimate
+6.275729,chatter,-35.65,isolated peak
+6.281062,chatter,-29.94,isolated peak
+6.282792,reed,-29.78,peak estimate
+6.289354,chatter,-31.96,isolated peak
+6.291271,reed,-33.91,peak estimate
+6.298604,chatter,-34.92,isolated peak
+6.300917,reed,-30.25,peak estimate
+6.307938,chatter,-33.5,isolated peak
+6.310292,reed,-32.45,peak estimate
+6.318812,chatter,-40.44,isolated peak
+6.320188,reed,-31.92,peak estimate
+6.324354,chatter,-36.37,isolated peak
+6.330042,reed,-37.45,peak estimate
+6.334375,chatter,-39.05,isolated peak
+6.340562,reed,-40.3,peak estimate
+6.343292,chatter,-44.36,isolated peak
+6.347896,reed,-38.87,peak estimate
+6.349125,chatter,-45.19,isolated peak
+6.354750,chatter,-40.4,isolated peak
+6.356687,reed,-37.43,peak estimate
+6.366792,reed,-32.82,peak estimate
+6.367250,chatter,-45.65,isolated peak
+6.373229,chatter,-39.09,isolated peak
+6.378083,reed,-37.63,peak estimate
+6.378333,chatter,-43.54,isolated peak
+6.386000,reed,-34.18,peak estimate
+6.390875,chatter,-39.85,isolated peak
+6.395917,reed,-34.68,peak estimate
+6.400812,chatter,-38.61,isolated peak
+6.405542,reed,-33.53,peak estimate
+6.407604,chatter,-35.42,isolated peak
+6.416688,reed,-36.22,peak estimate
+6.419229,chatter,-31.64,isolated peak
+6.427937,chatter,-34.61,isolated peak
+6.428396,reed,-32.15,peak estimate
+6.439271,chatter,-33.61,isolated peak
+6.439958,reed,-37.75,peak estimate
+6.445146,chatter,-38.49,isolated peak
+6.449083,reed,-34.94,peak estimate
+6.456604,chatter,-38.0,isolated peak
+6.463188,reed,-40.89,peak estimate
+6.468354,chatter,-38.49,isolated peak
+6.474271,chatter,-43.63,isolated peak
+6.475062,reed,-40.19,peak estimate
+6.485250,chatter,-40.2,isolated peak
+6.486125,reed,-38.84,peak estimate
+6.493646,chatter,-42.5,isolated peak
+6.499313,reed,-33.95,peak estimate
+6.505479,chatter,-38.34,isolated peak
+6.509167,reed,-37.21,peak estimate
+6.510333,chatter,-37.59,isolated peak
+6.516896,chatter,-35.03,isolated peak
+6.520021,reed,-38.43,peak estimate
+6.522167,chatter,-32.64,isolated peak
+6.528937,chatter,-33.15,isolated peak
+6.534479,reed,-36.49,peak estimate
+6.534937,chatter,-31.99,isolated peak
+6.544542,chatter,-29.69,isolated peak
+6.545333,reed,-30.42,peak estimate
+6.554271,reed,-28.32,peak estimate
+6.554708,chatter,-36.01,isolated peak
+6.564104,chatter,-35.96,isolated peak
+6.565688,reed,-35.47,peak estimate
+6.570396,chatter,-34.36,isolated peak
+6.575333,reed,-32.15,peak estimate
+6.576187,chatter,-37.11,isolated peak
+6.582562,chatter,-38.88,isolated peak
+6.587667,reed,-38.17,peak estimate
+6.590125,chatter,-39.46,isolated peak
+6.595729,chatter,-43.34,isolated peak
+6.597000,reed,-38.66,peak estimate
+6.603271,chatter,-44.56,isolated peak
+6.609979,reed,-38.6,peak estimate
+6.614625,chatter,-46.54,isolated peak
+6.619646,reed,-35.29,peak estimate
+6.625125,chatter,-41.23,isolated peak
+6.632167,reed,-36.26,peak estimate
+6.633542,chatter,-40.04,isolated peak
+6.643000,reed,-35.61,peak estimate
+6.644521,chatter,-41.08,isolated peak
+6.649500,chatter,-36.03,isolated peak
+6.652125,reed,-35.04,peak estimate
+6.657917,chatter,-36.12,isolated peak
+6.663500,chatter,-31.73,isolated peak
+6.666104,reed,-30.55,peak estimate
+6.674688,chatter,-34.41,isolated peak
+6.679563,reed,-33.79,peak estimate
+6.680854,chatter,-34.49,isolated peak
+6.690250,reed,-32.13,peak estimate
+6.690542,chatter,-32.9,isolated peak
+6.701375,chatter,-38.39,isolated peak
+6.704833,reed,-33.26,peak estimate
+6.713646,chatter,-41.24,isolated peak
+6.717542,reed,-41.34,peak estimate
+6.725062,chatter,-43.93,isolated peak
+6.729563,reed,-37.03,peak estimate
+6.732667,chatter,-39.51,isolated peak
+6.743271,chatter,-41.32,isolated peak
+6.743979,reed,-36.99,peak estimate
+6.752333,chatter,-41.12,isolated peak
+6.758854,reed,-38.15,peak estimate
+6.761896,chatter,-39.55,isolated peak
+6.770937,reed,-30.93,peak estimate
+6.771813,chatter,-38.6,isolated peak
+6.778354,chatter,-36.89,isolated peak
+6.784542,reed,-32.6,peak estimate
+6.790500,chatter,-31.01,isolated peak
+6.800063,chatter,-37.53,isolated peak
+6.800417,reed,-30.23,peak estimate
+6.809312,chatter,-34.01,isolated peak
+6.813229,reed,-34.54,peak estimate
+6.814250,chatter,-33.23,isolated peak
+6.824083,reed,-40.42,peak estimate
+6.826625,chatter,-39.71,isolated peak
+6.834167,chatter,-43.91,isolated peak
+6.836167,reed,-42.37,peak estimate
+6.845063,chatter,-44.65,isolated peak
+6.850750,reed,-40.08,peak estimate
+6.850896,chatter,-48.13,isolated peak
+6.860229,chatter,-48.26,isolated peak
+6.863167,reed,-41.67,peak estimate
+6.872438,chatter,-46.06,isolated peak
+6.874771,reed,-35.16,peak estimate
+6.884875,chatter,-42.63,isolated peak
+6.888229,reed,-36.4,peak estimate
+6.896104,chatter,-43.17,isolated peak
+6.901813,reed,-40.38,peak estimate
+6.906833,chatter,-34.49,isolated peak
+6.916313,reed,-32.16,peak estimate
+6.918958,chatter,-38.85,isolated peak
+6.924354,chatter,-36.2,isolated peak
+6.929417,reed,-34.69,peak estimate
+6.933313,chatter,-38.15,isolated peak
+6.943062,chatter,-34.81,isolated peak
+6.944354,reed,-31.2,peak estimate
+6.955479,chatter,-40.2,isolated peak
+6.962146,chatter,-44.0,isolated peak
+6.962958,reed,-39.62,peak estimate
+6.966917,chatter,-45.83,isolated peak
+6.979479,chatter,-42.51,isolated peak
+6.979583,reed,-43.32,peak estimate
+6.984729,chatter,-41.51,isolated peak
+6.991208,chatter,-39.75,isolated peak
+6.996562,reed,-38.55,peak estimate
+7.001000,rolling tick,-40.98,isolated peak
+7.010396,reed,-37.38,peak estimate
+7.029146,reed,-36.74,peak estimate
+7.030188,rolling tick,-42.32,isolated peak
+7.043646,reed,-32.9,peak estimate
+7.062437,reed,-35.66,peak estimate
+7.075833,reed,-36.76,peak estimate
+7.078542,rolling tick,-41.57,isolated peak
+7.094125,reed,-38.66,peak estimate
+7.107021,reed,-44.5,peak estimate
+7.123396,reed,-43.03,peak estimate
+7.137688,rolling tick,-44.78,isolated peak
+7.141917,reed,-40.69,peak estimate
+7.156104,rolling tick,-44.95,isolated peak
+7.156917,reed,-35.89,peak estimate
+7.173625,reed,-41.14,peak estimate
+7.193542,reed,-31.59,peak estimate
+7.212625,reed,-34.78,peak estimate
+7.222292,rolling tick,-45.48,isolated peak
+7.228729,reed,-34.12,peak estimate
+7.254729,reed,-32.36,peak estimate
+7.273438,reed,-30.12,peak estimate
+7.275083,rolling tick,-49.07,isolated peak
+7.298417,reed,-31.65,peak estimate
+7.320521,reed,-28.15,peak estimate
+7.342437,rolling tick,-36.79,isolated peak
+7.342688,reed,-30.51,peak estimate
+7.369042,reed,-23.94,peak estimate
+7.373604,rolling tick,-36.97,isolated peak
+7.386896,reed,-25.75,peak estimate
+7.401833,rolling tick,-39.68,isolated peak
+7.413104,reed,-26.7,peak estimate
+7.430000,swing 16 deg,-37.35,rolling 100 ms RMS right
+7.432146,reed,-29.45,peak estimate
+7.455312,reed,-28.31,peak estimate
+7.470104,rolling tick,-46.58,isolated peak
+7.481500,reed,-21.4,peak estimate
+7.492813,rolling tick,-38.26,isolated peak
+7.514333,reed,-22.8,peak estimate
+7.529896,rolling tick,-39.47,isolated peak
+7.545000,reed,-24.36,peak estimate
+7.580979,reed,-30.29,peak estimate
+7.590458,rolling tick,-42.8,isolated peak
+7.614458,reed,-29.36,peak estimate
+7.642021,reed,-28.26,peak estimate
+7.661562,rolling tick,-43.53,isolated peak
+7.681813,reed,-24.76,peak estimate
+7.685229,rolling tick,-40.89,isolated peak
+7.712187,reed,-25.93,peak estimate
+7.717333,rolling tick,-48.21,isolated peak
+7.746604,reed,-22.7,peak estimate
+7.771333,rolling tick,-45.82,isolated peak
+7.772583,reed,-32.59,peak estimate
+7.800792,reed,-22.92,peak estimate
+7.810000,swing 18 deg,-36.67,rolling 100 ms RMS right
+7.832229,rolling tick,-40.67,isolated peak
+7.835292,reed,-28.39,peak estimate
+7.861833,reed,-25.05,peak estimate
+7.877729,rolling tick,-42.34,isolated peak
+7.888104,reed,-25.76,peak estimate
+7.913833,rolling tick,-45.48,isolated peak
+7.922146,reed,-35.99,peak estimate
+7.952104,reed,-26.23,peak estimate
+7.962813,rolling tick,-47.96,isolated peak
+7.972375,reed,-27.79,peak estimate
+7.990687,rolling tick,-47.25,isolated peak
+8.000667,reed,-27.94,peak estimate
+8.020000,swing 17 deg,-36.64,rolling 100 ms RMS right
+8.023687,rolling tick,-45.32,isolated peak
+8.028063,reed,-24.97,peak estimate
+8.047854,reed,-31.6,peak estimate
+8.054250,rolling tick,-45.23,isolated peak
+8.076042,reed,-27.06,peak estimate
+8.094812,reed,-29.99,peak estimate
+8.116083,rolling tick,-49.14,isolated peak
+8.117917,reed,-31.64,peak estimate
+8.143729,reed,-30.86,peak estimate
+8.167458,reed,-24.94,peak estimate
+8.186000,reed,-27.9,peak estimate
+8.186521,rolling tick,-43.36,isolated peak
+8.211813,rolling tick,-48.21,isolated peak
+8.212271,reed,-22.0,peak estimate
+8.236854,rolling tick,-44.53,isolated peak
+8.239292,reed,-24.46,peak estimate
+8.260000,swing 21 deg,-34.14,rolling 100 ms RMS right
+8.261250,reed,-29.97,peak estimate
+8.287729,reed,-22.91,peak estimate
+8.299167,rolling tick,-48.04,isolated peak
+8.315167,reed,-23.54,peak estimate
+8.341958,rolling tick,-48.53,isolated peak
+8.345271,reed,-29.44,peak estimate
+8.369750,rolling tick,-44.22,isolated peak
+8.376354,reed,-28.32,peak estimate
+8.410687,reed,-27.99,peak estimate
+8.417813,rolling tick,-52.34,isolated peak
+8.435271,reed,-25.96,peak estimate
+8.465354,reed,-24.26,peak estimate
+8.488875,rolling tick,-46.31,isolated peak
+8.500604,reed,-19.09,peak estimate
+8.530000,swing 20 deg,-34.54,rolling 100 ms RMS right
+8.541396,rolling tick,-40.86,isolated peak
+8.541854,reed,-26.62,peak estimate
+8.569729,rolling tick,-42.67,isolated peak
+8.572062,reed,-23.32,peak estimate
+8.610646,reed,-26.37,peak estimate
+8.615229,rolling tick,-46.69,isolated peak
+8.647417,reed,-31.06,peak estimate
+8.685375,rolling tick,-48.4,isolated peak
+8.687771,reed,-35.3,peak estimate
+8.726521,reed,-29.31,peak estimate
+8.735917,rolling tick,-50.58,isolated peak
+8.760604,reed,-35.91,peak estimate
+8.761021,rolling tick,-43.34,isolated peak
+8.784562,reed,-28.27,peak estimate
+8.818292,reed,-26.82,peak estimate
+8.825458,rolling tick,-46.55,isolated peak
+8.844833,reed,-23.95,peak estimate
+8.860000,swing 26 deg,-33.56,rolling 100 ms RMS right
+8.862979,rolling tick,-45.65,isolated peak
+8.868917,reed,-22.23,peak estimate
+8.889500,rolling tick,-46.81,isolated peak
+8.897479,reed,-18.23,peak estimate
+8.919271,reed,-20.04,peak estimate
+8.941021,rolling tick,-48.32,isolated peak
+8.944271,reed,-25.03,peak estimate
+8.980396,reed,-27.86,peak estimate
+9.010958,reed,-30.05,peak estimate
+9.018146,rolling tick,-44.57,isolated peak
+9.038375,reed,-35.06,peak estimate
+9.075938,reed,-38.58,peak estimate
+9.106875,rolling tick,-51.25,isolated peak
+9.109542,reed,-36.75,peak estimate
+9.154458,reed,-34.06,peak estimate
+9.168667,rolling tick,-47.05,isolated peak
+9.189000,reed,-30.5,peak estimate
+9.214979,rolling tick,-46.55,isolated peak
+9.236542,reed,-25.7,peak estimate
+9.262208,rolling tick,-46.37,isolated peak
+9.270479,reed,-18.4,peak estimate
+9.310000,swing 25 deg,-32.58,rolling 100 ms RMS right
+9.312896,reed,-20.27,peak estimate
+9.319479,rolling tick,-40.92,isolated peak
+9.351958,reed,-20.86,peak estimate
+9.376875,rolling tick,-45.12,isolated peak
+9.384562,reed,-25.11,peak estimate
+9.429187,reed,-23.89,peak estimate
+9.460958,rolling tick,-44.83,isolated peak
+9.464354,reed,-30.69,peak estimate
+9.487604,reed,-27.79,peak estimate
+9.501750,rolling tick,-44.39,isolated peak
+9.513708,reed,-27.21,peak estimate
+9.531604,reed,-32.01,peak estimate
+9.546271,reed,-31.82,peak estimate
+9.562104,reed,-29.35,peak estimate
+9.568979,rolling tick,-51.88,isolated peak
+9.577292,reed,-35.8,peak estimate
+9.589063,reed,-32.69,peak estimate
+9.602021,reed,-35.35,peak estimate
+9.616875,reed,-38.61,peak estimate
+9.628771,reed,-39.97,peak estimate
+9.638792,reed,-40.91,peak estimate
+9.645500,rolling tick,-46.88,isolated peak
+9.649875,reed,-43.11,peak estimate
+9.663125,reed,-38.09,peak estimate
+9.666750,rolling tick,-52.11,isolated peak
+9.674271,reed,-40.16,peak estimate
+9.684479,reed,-37.35,peak estimate
+9.696104,reed,-40.56,peak estimate
+9.702938,rolling tick,-47.72,isolated peak
+9.707562,reed,-46.48,peak estimate
+9.718854,reed,-45.77,peak estimate
+9.727875,reed,-41.89,peak estimate
+9.737229,reed,-36.66,peak estimate
+9.747875,reed,-38.0,peak estimate
+9.756771,reed,-38.47,peak estimate
+9.765500,reed,-35.53,peak estimate
+9.772521,reed,-35.47,peak estimate
+9.782021,reed,-32.98,peak estimate
+9.789479,reed,-35.14,peak estimate
+9.795896,rolling tick,-46.11,isolated peak
+9.799437,reed,-34.7,peak estimate
+9.806771,reed,-36.84,peak estimate
+9.817187,reed,-27.67,peak estimate
+9.824854,reed,-31.89,peak estimate
+9.835021,reed,-33.07,peak estimate
+9.847271,reed,-28.56,peak estimate
+9.858083,reed,-22.44,peak estimate
+9.870833,rolling tick,-46.95,isolated peak
+9.871688,reed,-26.23,peak estimate
+9.890521,reed,-23.08,peak estimate
+9.909250,reed,-28.06,peak estimate
+9.925500,reed,-19.89,peak estimate
+9.929354,rolling tick,-44.17,isolated peak
+9.952771,reed,-23.61,peak estimate
+9.973375,reed,-17.77,peak estimate
+9.980000,swing 35 deg,-33.09,rolling 100 ms RMS right
+10.002500,reed,-21.63,peak estimate
+10.023083,rolling tick,-40.8,isolated peak
+10.029917,reed,-23.08,peak estimate
+10.055479,rolling tick,-45.49,isolated peak
+10.058563,reed,-21.7,peak estimate
+10.092896,reed,-19.01,peak estimate
+10.115375,reed,-22.07,peak estimate
+10.145708,rolling tick,-48.42,isolated peak
+10.145958,reed,-23.08,peak estimate
+10.165917,reed,-26.73,peak estimate
+10.177812,rolling tick,-45.45,isolated peak
+10.188458,reed,-24.74,peak estimate
+10.202875,rolling tick,-44.82,isolated peak
+10.212583,reed,-28.0,peak estimate
+10.239917,reed,-31.09,peak estimate
+10.262167,reed,-30.99,peak estimate
+10.275792,rolling tick,-47.46,isolated peak
+10.284333,reed,-35.3,peak estimate
+10.304979,reed,-37.63,peak estimate
+10.321917,reed,-39.45,peak estimate
+10.346042,reed,-39.25,peak estimate
+10.364104,reed,-36.97,peak estimate
+10.372729,rolling tick,-54.35,isolated peak
+10.384146,reed,-33.77,peak estimate
+10.399062,reed,-39.23,peak estimate
+10.415042,reed,-35.79,peak estimate
+10.434333,reed,-40.04,peak estimate
+10.448979,reed,-38.35,peak estimate
+10.463333,reed,-39.68,peak estimate
+10.472000,rolling tick,-48.54,isolated peak
+10.481687,reed,-40.83,peak estimate
+10.497646,reed,-38.33,peak estimate
+10.508437,reed,-40.7,peak estimate
+10.523917,reed,-34.86,peak estimate
+10.539271,reed,-41.09,peak estimate
+10.550479,reed,-41.68,peak estimate
+10.566479,reed,-31.65,peak estimate
+10.567146,rolling tick,-48.94,isolated peak
+10.577083,reed,-39.78,peak estimate
+10.590042,reed,-32.2,peak estimate
+10.604271,reed,-37.63,peak estimate
+10.605688,rolling tick,-47.89,isolated peak
+10.617042,reed,-30.55,peak estimate
+10.626771,reed,-26.35,peak estimate
+10.639437,reed,-25.15,peak estimate
+10.651167,reed,-24.53,peak estimate
+10.659958,reed,-31.11,peak estimate
+10.669792,reed,-29.8,peak estimate
+10.670625,rolling tick,-49.77,isolated peak
+10.679292,reed,-26.72,peak estimate
+10.689354,reed,-29.51,peak estimate
+10.699458,reed,-26.14,peak estimate
+10.710417,reed,-28.7,peak estimate
+10.718229,reed,-24.51,peak estimate
+10.723062,rolling tick,-48.19,isolated peak
+10.727854,reed,-28.22,peak estimate
+10.739417,reed,-26.71,peak estimate
+10.753208,reed,-25.9,peak estimate
+10.762937,reed,-26.65,peak estimate
+10.774833,reed,-22.03,peak estimate
+10.786021,reed,-26.24,peak estimate
+10.790146,rolling tick,-47.86,isolated peak
+10.798583,reed,-27.82,peak estimate
+10.811375,reed,-19.82,peak estimate
+10.823604,reed,-27.31,peak estimate
+10.833042,reed,-29.28,peak estimate
+10.847354,reed,-23.07,peak estimate
+10.850000,swing 38 deg,-31.46,rolling 100 ms RMS right
+10.859250,reed,-24.59,peak estimate
+10.863062,rolling tick,-47.03,isolated peak
+10.870396,reed,-25.12,peak estimate
+10.883833,reed,-21.19,peak estimate
+10.894104,reed,-23.01,peak estimate
+10.905792,reed,-24.0,peak estimate
+10.922104,reed,-21.69,peak estimate
+10.935021,reed,-19.5,peak estimate
+10.944229,rolling tick,-42.81,isolated peak
+10.946208,reed,-24.47,peak estimate
+10.961354,reed,-22.61,peak estimate
+10.974958,reed,-22.19,peak estimate
+10.993771,reed,-26.26,peak estimate
+11.009333,reed,-26.81,peak estimate
+11.024000,rolling tick,-45.73,isolated peak
+11.033750,reed,-22.8,peak estimate
+11.055271,reed,-21.76,peak estimate
+11.075583,rolling tick,-46.6,isolated peak
+11.093542,reed,-25.72,peak estimate
+11.141333,reed,-26.56,peak estimate
+11.178437,rolling tick,-51.53,isolated peak
+11.196083,reed,-30.25,peak estimate
+11.206792,rolling tick,-47.78,isolated peak
+11.266625,rolling tick,-53.37,isolated peak
+11.292500,reed,-31.02,peak estimate
+11.331917,rolling tick,-54.99,isolated peak
+11.357208,reed,-35.21,peak estimate
+11.388146,rolling tick,-47.35,isolated peak
+11.392229,reed,-36.12,peak estimate
+11.427563,reed,-34.18,peak estimate
+11.452813,reed,-37.09,peak estimate
+11.474042,reed,-31.18,peak estimate
+11.475188,rolling tick,-46.21,isolated peak
+11.497375,reed,-30.64,peak estimate
+11.512250,rolling tick,-50.97,isolated peak
+11.520021,reed,-35.63,peak estimate
+11.537771,reed,-31.79,peak estimate
+11.556250,reed,-31.08,peak estimate
+11.557000,rolling tick,-47.59,isolated peak
+11.574854,reed,-32.1,peak estimate
+11.588792,reed,-27.96,peak estimate
+11.600271,reed,-29.02,peak estimate
+11.604938,rolling tick,-47.25,isolated peak
+11.612854,reed,-32.46,peak estimate
+11.628042,reed,-24.49,peak estimate
+11.641208,reed,-27.96,peak estimate
+11.653875,reed,-24.04,peak estimate
+11.669438,reed,-25.32,peak estimate
+11.675729,rolling tick,-43.81,isolated peak
+11.685104,reed,-28.78,peak estimate
+11.701063,reed,-24.15,peak estimate
+11.714792,reed,-27.88,peak estimate
+11.729875,reed,-18.52,peak estimate
+11.747917,reed,-19.98,peak estimate
+11.763646,reed,-23.76,peak estimate
+11.767167,rolling tick,-47.06,isolated peak
+11.779604,reed,-23.95,peak estimate
+11.792750,reed,-24.04,peak estimate
+11.811042,reed,-18.57,peak estimate
+11.820521,rolling tick,-46.63,isolated peak
+11.825750,reed,-18.48,peak estimate
+11.830000,swing 50 deg,-30.46,rolling 100 ms RMS right
+11.845833,reed,-24.42,peak estimate
+11.861000,reed,-24.38,peak estimate
+11.883042,reed,-15.23,peak estimate
+11.890500,rolling tick,-43.05,isolated peak
+11.899729,reed,-21.52,peak estimate
+11.920625,rolling tick,-40.97,isolated peak
+11.922646,reed,-23.51,peak estimate
+11.951833,reed,-24.51,peak estimate
+11.958083,rolling tick,-42.34,isolated peak
+11.978687,reed,-21.24,peak estimate
+12.009792,reed,-21.97,peak estimate
+12.048125,reed,-20.88,peak estimate
+12.063479,rolling tick,-42.68,isolated peak
+12.085979,reed,-29.64,peak estimate
+12.118771,reed,-24.65,peak estimate
+12.160562,rolling tick,-50.76,isolated peak
+12.173625,reed,-24.39,peak estimate
+12.187437,rolling tick,-49.48,isolated peak
+12.214896,reed,-29.36,peak estimate
+12.255812,rolling tick,-53.35,isolated peak
+12.272958,reed,-39.82,peak estimate
+12.328750,reed,-36.92,peak estimate
+12.334771,rolling tick,-55.67,isolated peak
+12.366854,rolling tick,-51.69,isolated peak
+12.394000,rim grain,-46.19,isolated peak
+12.395000,cut fade,-59.8,rolling 100 ms RMS right
+12.395750,reed,-40.23,peak estimate
