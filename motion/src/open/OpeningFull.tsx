@@ -35,7 +35,7 @@ const L01_OUT = 17.42;                                         // L01 stops here
                                                                // "This" at 17.80); a 3-frame fade from 17.29, all inside the silence
 // L2 (L02.mp3's clock): starts `lead` s after "flip."; split at `split` s, in the silence between "lives?" (ends 4.08; audible to 3.86)
 // and "This" (4.40; audible from 4.38), with `gap` s of extra pause; the burst starts on "in" of "in time" (`inTime`, before the gap)
-export const L2V = {lead: 0.75, split: 4.2, gap: 0.5, inTime: 7.12};
+export const L2V = {lead: 0.75, split: 4.2, gap: 0.5, inTime: 7.04};   // 14 Dec: take D1a ("…lands in our favour."): silence 3.85-4.25, "in" 7.04
 export const L02_AT = L1 + CUT.flip + L2V.lead;
 export const BURST_AT = L02_AT + L2V.gap + L2V.inTime, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
 export const L15_AT = TITLE_AT + 0.5;                          // the title is spoken 0.5 s into the Earth (after ~3.2 s of no speech)
