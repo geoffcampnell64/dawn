@@ -7,6 +7,7 @@
    172.71828358208955
   ],
   "dmax": 1442.486328125,
+  "src": "whole-body radiograph rendered from BodyParts3D anatomy (DBCLS)",
   "credit": "Whole-body radiograph rendered from BodyParts3D (DBCLS, CC BY-SA 2.1 JP) via the human-body atlas meshes (CC BY-SA 4.0)"
  },
  "body_c": {
@@ -17,6 +18,7 @@
    172.71828358208955
   ],
   "dmax": 1433.083740234375,
+  "src": "coronal MRI-like section computed from BodyParts3D anatomy (DBCLS)",
   "credit": "Coronal MRI-like section computed from BodyParts3D (DBCLS, CC BY-SA 2.1 JP) via the human-body atlas meshes (CC BY-SA 4.0)"
  }
 }
