@@ -56,12 +56,19 @@ elif a.mode == 'sparse':
     if a.alpha:
         g = (f'{trim},{pad},format=yuva420p,split[c][al];[c]format=yuv420p,{MCI.format(F2)}[c2];'
              f'[al]alphaextract,framerate=fps={F2}[a2];[c2][a2]alphamerge,select=\'{sel}\',setpts=N/(24*TB),format=yuva420p')
-    else:
-        g = f'{trim},{pad},{MCI.format(F2)},select=\'{sel}\',setpts=N/(24*TB)'
+    else:   # only the inserted midpoints are interpolated: a 4-frame window around each gap, 2x mci, its middle frame; interleave by time
+        Ff = float(F); br = ''.join(f'[w{i}]' for i in range(k)); parts = [f'{trim},{pad},split={k + 1}[b]{br}']
+        for i, gp in enumerate(sorted(gaps)):
+            w0 = max(0, gp - 1); mid = 2 * (gp - w0) + 1
+            parts.append(f"[w{i}]trim=start_frame={w0}:end_frame={gp + 3},setpts=PTS-STARTPTS,{MCI.format(F2)},select='eq(n\\,{mid})',setpts=({gp}+0.5)/({Ff:.6f}*TB)[m{i}]")
+        ins = ''.join(f'[m{i}]' for i in range(k))
+        g = ';'.join(parts) + (f';[b]{ins}interleave=nb_inputs={k + 1},setpts=N/(24*TB)' if k else ';[b]setpts=N/(24*TB)')
+        a.alpha = 'graph'          # use -filter_complex below (no alpha)
     info.update(speed=a.speed, n_out=nout, inserts=k, insert_after_src_frames=gaps,
                 insert_motion=[round(float(dm[x]), 2) for x in gaps], median_motion=round(float(np.median(dm)), 2))
 else: sys.exit('bad mode')
 cmd = head + (['-filter_complex', f'[0:v]{g}[v]', '-map', '[v]'] if a.alpha else ['-vf', g]) + tail()
+if a.alpha == 'graph': enc[:] = ['-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart']; cmd = head + ['-filter_complex', f'[0:v]{g}[v]', '-map', '[v]'] + tail()
 subprocess.run(cmd, check=True)
 n = subprocess.check_output(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames',
                              '-of', 'csv=p=0'] + (['-c:v', 'libvpx-vp9'] if False else []) + [a.out]).decode().strip().strip(',')
