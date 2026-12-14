@@ -1,4 +1,4 @@
-"""COIN-LAND (proposal, 14 Dec; docs/match_cuts_20261212.md "The last image"): the film's last image. The SAME coin (geometry, faces,
+"""SUPERSEDED by tools/coin/coin_physics.py (real simulation, 14 Dec). COIN-LAND (proposal, 14 Dec; docs/match_cuts_20261212.md "The last image"): the film's last image. The SAME coin (geometry, faces,
 steel, lights and lens built by tools/coin/blender_coin.py, untouched: run it first in the same Blender call with --mode none) is given
 a new move and a floor: it drops in still turning end over end at COIN-TURN's 60 deg/s, lands on its edge, spins about the vertical
 (heads, edge, tails, edge flickering past the lens), and as the spin dies it leans further and further, so the lean swings toward
