@@ -78,7 +78,9 @@ export const SHOTS: Shot[] = [
   {id: '013t', at: R5.truck, end: R5.robot, el: () => <><Push img="p4/r5_truck.jpg" k0={1.03} k1={1.09} x0={10} x1={-30} />
     <Label at={R5.truck + 0.1} t="electric long-haul trucks" sub="today: a Volvo FH Electric on the A16, Rotterdam" until={R5.robot} /></>},
   // "and robots that work a full shift" (Geoff, r7: Robonaut out; slot for real humanoid footage at work)
-  {id: '013r', at: R5.robot, end: B.l97, el: () => <><LibPH id="P4-013r" desc="a humanoid robot working a full shift in a factory or warehouse (Agility Digit, Figure, Apptronik Apollo) — footage to come" note="real footage slot" />
+  // 14 Dec: Geoff's F38, a humanoid carrying a tote in a logistics warehouse (tools/edit/supplied_14dec_b_media.py; title card and
+  // corner logo left out; credit in the description only)
+  {id: '013r', at: R5.robot, end: B.l97, el: () => <><Clip src="p4/digit_shift.mp4" push={0} />
     <Label at={R5.robot + 0.1} t="and robots that work a full shift" until={B.l97 - 0.03} /></>},
   // L97 "The grid costs almost as much as the panels ... rarely where people live." (held into the IEA sentence: Geoff, longer on people)
   {id: '014', at: B.l97, end: B.iea, el: () => <SunPeople />},

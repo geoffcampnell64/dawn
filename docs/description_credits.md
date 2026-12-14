@@ -291,3 +291,4 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - F35 open-plan office (Part Five, L109 "office work"): supplied by Geoff, source and licence to confirm.
 - F36 robot unloading a shipping container onto a conveyor (Part Five, L109 "robots are still too few"): supplied by Geoff, source, maker and licence to confirm.
 - F37 cultured meat in a pan (Part Five, L117 "reaches the price of farmed meat"): supplied by Geoff; the source carries a brand mark (cropped out on screen), company and licence to confirm.
+- F38 humanoid robot carrying a tote in a logistics warehouse (Part Four, L95 "and robots that work a full shift"): supplied by Geoff; the source carries a logistics company's title card and corner logo (left out on screen); source and licence to confirm.
