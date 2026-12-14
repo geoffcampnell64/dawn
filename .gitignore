@@ -92,3 +92,4 @@ review/stutter/frames/
 review/stutter/data/*.npz
 review/stutter/data/new/
 review/stutter/data/public/
+review/decisions/site/
