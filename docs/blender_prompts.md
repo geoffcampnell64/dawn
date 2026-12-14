@@ -9,7 +9,7 @@ Paste everything below the line into the Claude Code session on the PC, opened i
 Build a short Blender animation: one crystalline-silicon solar panel, exploded into its real layers, turning slowly. It plays in
 the right-hand slot of Part Four's price chart (P4-007, motion/src/p4/Charts.tsx `Price`, the grey PLACEHOLDER at x 1250, y 240,
 560 × 600 px) under L95: "A solar panel is a factory product, so rising production has made panels steadily cheaper, and in
-sunny places they now make the cheapest electricity there has ever been." (Part seconds 74.0 to 84.0, so 10 s.)
+sunny places they now make the cheapest electricity there has ever been." (After the 12 Dec re-pacing: Part seconds 75.5 to 84.5, so the shot is 9.0 s; render the full 10 s for handles.)
 
 1. `git pull`. Write the script as `tools/blender/solar_panel.py` (new file); everything is built in code, no downloads.
 2. **The panel (real proportions, a 60-cell-format module scaled down to a 6 × 10 grid of half-cut cells is fine):** about
