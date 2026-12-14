@@ -138,40 +138,52 @@ Each entry has: the narration it plays under (word times in seconds from the sta
 
 **Fallback if it won't drop the people/cockpit:** I can mask the cockpit glazing to a matte sensor fairing in code, or cut the frame to the tower and blocks with only the rope and the rotor shadow from the helicopter.
 
-## 4. P5-031 · a reusable tug refuels at a depot
+## 4. P5-031 · a reusable tug refuels at a depot (v2, 14 Dec: must read as a TUG, not a satellite)
 
-**Narration (P5 L119, about 5.4 s):** "Reusable@38.9 tugs,@39.6 refuelled@40.2 at depots@40.8 in space,@41.2 haul@42.0 cargo@42.3 from orbit@42.9 to orbit,@43.5" (cut on "robots"@44.3)
-**Labels in code:** "a tug refuels at a depot", then on "haul": "cargo, orbit to orbit" (top-left).
+**Why v2:** the v1 picture looked like a stock satellite (a box with big solar wings). A tug is a propulsion vehicle that works: big engine, exposed propellant tanks, a robotic arm holding cargo, plugged into a fuel depot, visibly used many times.
 
-**Reality brief**
-1. **Concept:** in-space cryogenic refuelling (ULA cislunar depot studies, NASA cryogenic fluid management demonstrations) and orbital tugs (Northrop Grumman MEV, which really docked with Intelsat 901 in 2020).
-2. **Equipment:**
-   - **The depot:** a long cylinder (about 30 m) of two large propellant tanks wrapped in gold Kapton and silver multilayer insulation, a white sunshield cone at the sun end, flat white radiator panels, a ring-shaped docking adapter at the docking end, two roll-out solar array wings (flexible blue-grey blankets on booms).
-   - **The tug:** smaller (about 10 m), a squat cylinder with its own MLI-wrapped tanks, four clusters of small thrusters, a dark main engine bell at the far end, a short two-joint robotic arm folded at its side, and one pair of rigid solar panels. It is docked nose to the depot's adapter with a short refuelling line across the joint.
-3. **People:** none.
-4. **Objects:** the two spacecraft, Earth below, black space. No stars (exposure for the sunlit craft), no flames while docked.
-5. **References:** NASA and Northrop Grumman photos of MEV-1 docked with Intelsat 901 (real, 2020); ULA depot concept art (`docs/future_refs_space.md` §6); ISS photos for how MLI and radiators look in sunlight.
+**Narration (P5 L119, about 5.4 s):** "Reusable@38.9 tugs,@39.6 refuelled@40.2 at depots@40.8 in space,@41.2 haul@42.0 cargo@42.3 from orbit@42.9 to orbit,@43.5"
+**Labels in code:** "a tug refuels at a depot", then on "haul": "cargo, orbit to orbit" (top-left, so the upper-left quarter must stay black space).
+
+**Reality brief (v2)**
+1. **What it is:** an orbital transfer vehicle ("space tug").
+   - Real ones today: Northrop Grumman's MEV (docked to Intelsat 901 in 2020) and its MRV with robotic arms; Impulse Space Helios; Firefly Elytra; D-Orbit ION.
+   - Depots: ULA and NASA cryogenic depot studies, with in-orbit refuelling couplings (NASA OSAM, Orbit Fab RAFTI ports).
+2. **The tug's equipment:**
+   - **An open truss frame**, so you see the hardware, not a box. Two large propellant tanks (one spherical, one cylindrical) wrapped in worn gold and silver insulation.
+   - **One large main engine bell at the rear**, dark metal with heat tint (bronze to blue) from many burns.
+   - **Four thruster clusters** at the corners.
+   - **A long jointed robotic arm (two booms, an elbow, a wrist, a gripper end-effector)** mounted at the front, holding a boxy cargo module by its grapple fixture.
+   - **A docking and refuelling probe** on its side, plugged into the depot.
+   - Two compact roll-out solar arrays, small relative to the vehicle.
+3. **Signs of reuse:**
+   - scuffed and patched insulation, darker in places;
+   - the heat-tinted engine;
+   - small wear marks around the refuelling port;
+   - spare grapple fixtures along the truss.
+   Nothing cartoonish, no text.
+4. **The depot:** partly in frame at the left middle edge: a long insulated tank with a refuelling boom reaching to the tug's port. Earth's limb below, black space above.
+5. **People:** none. Lighting from one sun only.
 
 **Layout**
-- Earth's daylit limb curves across the lower third: from about y 820 at the left to y 700 at the right, with clouds and blue ocean, and a thin blue atmosphere line.
-- The depot lies horizontally from x 520 to 1500 at y 330-520, the sunshield on the left.
-- The tug docks on the right end, x 1500-1800, its engine bell facing right.
-- Solar wings spread above and below the depot, but stay clear of the top-left quarter.
-- **Upper-left quarter:** black space only (the labels sit here).
-- **Light:** hard single sun from the upper right, crisp shadows, the gold MLI glowing, an Earth-shine fill from below.
+- The tug fills the centre, x 520–1500, y 300–720, in three-quarter view from slightly above, so the truss, tanks, engine bell (pointing right/back) and arm all read.
+- The arm reaches forward and down-right, holding the cargo module at about x 1500–1760, y 520–760.
+- The depot enters from the left edge at mid height (y 480–700) with its boom plugged into the tug's side port.
+- Earth's daylit limb across the bottom (y 780–1080), blue ocean and white clouds.
+- **Upper-left quarter:** black space only (labels).
+- **Light:** hard sunlight from the upper right, crisp shadows, warm glints on the gold insulation, the engine's heat tint visible.
 
 **Prompt**
-`real photograph in low Earth orbit, a long cylindrical propellant depot lying horizontally across the middle of the frame, its two large tanks wrapped in crinkled gold and silver multilayer insulation, a white sunshield cone at its left end, flat white radiator panels and two roll-out solar array wings of blue-grey flexible blankets on booms, a smaller reusable orbital tug docked nose to nose at the depot's right end through a ring-shaped docking adapter, the tug wrapped in gold insulation with small thruster clusters, a dark engine bell pointing right and a short folded robotic arm, a short refuelling line across the docking joint, Earth's daylit curved limb with white clouds and blue ocean across the bottom third, thin blue atmosphere line, black space above with no stars, hard single sunlight from the upper right with crisp shadows, like the real photos of the MEV-1 servicing spacecraft docked with Intelsat 901, sharp detail, natural colour --ar 16:9 --style raw --s 50`
+`realistic photograph in low Earth orbit of a reusable orbital tug at work, not a satellite: an open truss-frame spacecraft with two large exposed propellant tanks wrapped in worn, patched gold and silver insulation, one large main engine bell at the rear with dark heat-tinted bronze and blue metal from many burns, four thruster clusters at its corners, a long jointed robotic arm with two booms, an elbow, a wrist and a gripper end-effector reaching forward and holding a boxy cargo module by its grapple fixture, small roll-out solar arrays, the tug plugged by its side refuelling port into a refuelling boom from a long insulated propellant depot entering from the left edge, Earth's daylit curved limb with blue ocean and white clouds across the bottom of the frame, black space above with no stars, hard single sunlight from the upper right with crisp shadows, three-quarter view from slightly above, sharp industrial detail like real photos of the MEV servicing spacecraft docked to Intelsat 901 --ar 16:9 --style raw --s 50`
 
-**Avoid:** stars, engine flames, lens flare, text, flags, logos, people, glowing parts, the solar wings in the top-left.
+**Avoid (--no):** satellite dish, big solar wings dominating, boxy satellite bus, stars, engine flames, lens flare, text, flags, logos, people, glowing parts, anything in the top-left.
 **Check before keeping:**
-- One sun only (all shadows the same way)?
-- Docking ring aligned?
-- Solar arrays flat and rectangular?
-- No text?
+- Does it read as a tug at a glance (engine + tanks + arm + cargo), not a satellite?
+- Is the arm jointed and actually holding the cargo?
+- Is the refuelling boom connected?
+- One sun only?
 - Upper-left black?
-
----
+- No text?
 
 ## 5. P7-023 · another world's oceans
 
