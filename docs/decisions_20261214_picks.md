@@ -40,3 +40,6 @@ Still open on the page: the ending, the chart fixes as a whole, the text edits, 
 - L27: says "ours": keep.
 - Narration: record all but the thesis (L3 re-record, M2 replacing L19+L21, Part Three callback b as L88). Thesis: Geoff unsure about T5; offered old / T5 / middle ("…before 2030" added to the old sentence). Pending.
 - J3 (into Part Three): "Change it": "what's with both of these sucking". J3 is being rebuilt to the J2-B v3 standard in the same dawn/ignite grammar; J4-J6 and X2 re-judged (raise or keep the plain cut).
+- B1 "the ruler is set" v2 (living, denser mind standing behind the person; left-behind figures fade on the slip): Geoff: "now perfect" (14 Dec ~08:30 EST).
+- #92 seawater: water-meter readout (V3). Coin: "do whatever you need, don't lose any data" -> match cuts round 3 merged, COIN-DAWN3 queued.
+- Chart looks page: picks in db charts_1214/picks (most B charts yes; notes on #3, #19, #36, #47, #84, #94, #98, #111, #112, #50; #20 keep plain; lift #55 no).
