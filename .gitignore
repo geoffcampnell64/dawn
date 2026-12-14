@@ -101,3 +101,4 @@ assets/p4/*.mov
 review/vo_audit/*.wav
 review/coin/astra/*.wav
 review/coin/astra/*.mp4
+vo_staging/
