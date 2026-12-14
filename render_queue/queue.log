@@ -403,3 +403,5 @@
 19:57:33 zz_FILM_v4: FILM_GRAIN=0 (Geoff)
 20:00:55 done  9u0_SECTION-C_v11
 20:00:55 start zz_FILM_v4
+20:42:32 done  zz_FILM_v4
+21:40:33 hourly check: machine restarted ~21:20, queue empty, runner restarted
