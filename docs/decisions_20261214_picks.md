@@ -27,6 +27,8 @@ Page: https://claude.ai/artifact/K13L5SuhGoWg3gpcEeq1HF (db decisions_1214/picks
 | **Chart #108, "Mining vs rock bars" (P6 Weathering, 259.5 s)** | **Keep old style** (terrain background, photo-textured bars); only improve contrast against the background (scrim behind the plot, brighter axis and labels, bar edges). |
 | **Chart #112, "About 7,000 languages" (P7 Languages, 125.5 s)** | **Keep old style**; only slightly brighter (land, sea, dots +15–25%, same hues). |
 
+| **B1 "This film is a scenario" (Section B, L19)** | **Fully replanned** ("way way too much info"). Geoff picked "the ruler is set": the film's ruler draws 2026–2040; pin at 2027 "automated AI researcher" with a mind and a human of equal height; band 2028–29 "superintelligence" as the mind towers; one small source line each for AI 2027 and the Anthropic odds; on "dates slip" a faint copy slides right. AGI moves to L23 where it is narrated. Being built (review/b1/). |
+
 **Correction (Geoff, 14 Dec): his "old" picks above (#5, #6, #9, #16, #18, #63) are about chart COLOUR only: keep each chart's old colours and look, but apply the planned TEXT changes to all of them.** ("sorry all the commands I'm sending are about chart colour, please change the text for all of those")
 
 Geoff, 14 Dec: "we're taking out all the unique parts of each graph! why???" The planned set mixed real fixes with style changes from the data-viz review. Proposed: redo as fixes only (wrong numbers, missing marks, legibility, subtitle band), keep every chart's own look; style changes go on a separate opt-in list. Awaiting his go.
