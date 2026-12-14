@@ -5,7 +5,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
-import {EMBER, EMBER_D, ForecastTag, SimTag, Source, clamp, fade, smooth, snap, u01, useS} from './kit';
+import {EMBER, EMBER_D, ForecastTag, SimTag, Source, clamp, fade, smooth, snap, u01, useS, useT2} from './kit';
 import {interpolate} from 'remotion';
 import q from './data/averted.json';
 import le from './data/lifeexp.json';
@@ -49,13 +49,13 @@ export const Causes: React.FC<{at: number}> = ({at}) => {
 const PTS = (q as [number, number][]).map(([yq, v]) => [yq + 0.25, v] as [number, number]);   // each quarter's rate at the quarter's end
 const DEATHS_2040 = 79.95;                                                                       // UN WPP 2024 medium, world deaths in 2040 (millions)
 export const Averted: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), P = {l: 230, r: 1180, t: 250, b: 830}, X0 = 2024, X1 = 2041;
+  const s = useT(at), s2 = useT2(), P = {l: 230, r: 1180, t: 250, b: 830}, X0 = 2024, X1 = 2041;   // s2: on twos, for the pens (C4, 14 Dec)
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (v / 6) * (P.b - P.t);
-  const end = interpolate(s, [193.3, 196.6], [TODAY, X1], {...clamp, easing: (u) => u * u * (3 - 2 * u)});
+  const end = interpolate(s2, [193.3, 196.6], [TODAY, X1], {...clamp, easing: (u) => u * u * (3 - 2 * u)});
   // the line: straight between the run's own quarterly values (no smoothing), from zero at today
   const line = (upto: number) => { let d = `M${xp(TODAY)},${yp(0)}`; let px = TODAY, pv = 0;
     for (const [x, v] of PTS) { if (x <= TODAY) continue; if (x > upto) { const u = (upto - px) / (x - px); d += `L${xp(upto)},${yp(pv + (v - pv) * u)}`; break; } d += `L${xp(x)},${yp(v)}`; px = x; pv = v; } return d; };
-  const fill = interpolate(s, [201.3, 202.95], [TODAY, X1], clamp);
+  const fill = interpolate(s2, [201.3, 202.95], [TODAY, X1], clamp);
   let cum = 0; for (const [yq, v] of q as [number, number][]) if (yq + 0.25 <= fill + 1e-6) cum += v * 0.25;
   const lab = fade(s, 196.4, 196.9), lab2 = fade(s, 202.5, 202.95);
   // the 2040 bar: everyone expected to die that year; the averted 5.5 M lift off the top on "who would otherwise have died"
@@ -104,14 +104,14 @@ const WPP: [number, number][] = [[2023, 73.17], [2024, 73.3], [2050, 77.4]];    
 const wpp = (y: number) => y <= 2024 ? 73.17 + (y - 2023) * (73.3 - 73.17) : 73.3 + ((y - 2024) / 26) * (77.4 - 73.3);
 void WPP;
 export const LifeExp: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), P = {l: 230, r: W - 560, t: 250, b: 830}, z = snap((s - 206.7) / 1.1);
+  const s = useT(at), s2 = useT2(), P = {l: 230, r: W - 560, t: 250, b: 830}, z = snap((s - 206.7) / 1.1);   // s2: the pens on twos (C4); the zoom z on ones
   const X0 = lerp(1950, 2000, z), X1 = 2041, Y0 = lerp(45, 60, z), Y1 = 80;                 // linear zoom onto the recent years
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - Y0) / (Y1 - Y0)) * (P.b - P.t);
   const meas = (le as [number, number][]).filter(([y]) => y >= 1950);
-  const mEnd = interpolate(s, [205.4, 206.7], [1950, 2023], clamp);
+  const mEnd = interpolate(s2, [205.4, 206.7], [1950, 2023], clamp);
   const md = meas.filter(([y]) => y <= mEnd && y >= X0 - 1).map(([y, v], i) => `${i ? 'L' : 'M'}${xp(Math.max(y, X0)).toFixed(1)},${yp(v).toFixed(1)}`).join('');
   const now = wpp(TODAY);
-  const c = snap((s - 207.1) / 1.0), f = snap((s - 207.9) / 1.2);
+  const c = snap((s2 - 207.1) / 1.0), f = snap((s2 - 207.9) / 1.2);
   const cx = lerp(2023, 2041, c), fx = lerp(TODAY, 2041, f);
   // band edges: over on course from today, reaching +3 / +4 over today by 2040, with a gentle concave curve
   const band = (y: number, add: number) => { const u = Math.max(0, (y - TODAY) / (2040.92 - TODAY)); return wpp(y) + (now + add - wpp(2040.92)) * Math.pow(u, 0.8); };

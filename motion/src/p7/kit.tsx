@@ -32,6 +32,16 @@ export const W7 = makeWarp(W7pts);
 
 // Part seconds of the current frame inside a shot that starts at `at`
 export const useT = (at: number) => at + useCurrentFrame() / FPS;
+// visual tells C1 (14 Dec, from the p6/kit prototype): a motion vocabulary instead of one curve for everything.
+//   snap   (above) things that are stated: numbers, ticks, markers. 3-5 frames, hard ease-out.
+//   settle things that land and stay: labels, panels. Fast off, long cubic tail (for draws over ~3 s prefer 1-(1-t)^2).
+//   drift  camera and fields: smooth (in-out), seconds long.
+//   twos   a drawing being drawn: time advances in 2-frame steps (12 drawings a second, as hand animation). Never on camera
+//          moves, pans or fields.
+export const settle = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+export const drift = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const twos = (s: number) => Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS;      // quantise a time (s) to 12 fps
+export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      // Part time on twos (useT for drawings)
 
 // ---- word cues: Part seconds of the n-th word in line L starting with `w` ----
 const START: Record<string, number> = Object.fromEntries((linesJson as {lines: {line: string; start: number}[]}).lines.map((l) => [l.line, l.start]));
@@ -61,10 +71,14 @@ export const cueAfter = (L: string, ws: string[], t0: number, fallback: number, 
 // small mono source caption, bottom-left (house rule)
 // G9 (docs/viz_audit.md §5; 11 Dec (2)): out of the subtitle band, one line under the title / label block, top-left (x 110, y 180)
 // `left` (QA 12 Dec, additive): for a shot drawn inside a frame that starts right of x 110
-export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110}) => (
-  <div style={{position: 'absolute', left, top, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o,
-    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>
-);
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110, hold = false}) => {
+  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
+  return <div style={{position: 'absolute', left, top, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o * k,
+    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>;
+};
 // a direct label on footage (narrator voice). G9: top-left, where the titles sit (x 110, y 64); `y` kept for old calls, ignored
 export const Label: React.FC<{t: string; o?: number; y?: number; size?: number}> = ({t, o = 1, size = 40}) => (
   <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: size, color: WHITE, opacity: o,
@@ -89,7 +103,8 @@ export const Shade: React.FC = () => <><AbsoluteFill style={{background: 'linear
   <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 14%, rgba(0,0,0,0) 28%)'}} /></>;
 
 // real footage: slow push (house rule: slow camera); `from` = seconds into the (pre-trimmed) source
-export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; x?: number; k0?: number}> = ({src, from = 0, push = 0.05, origin = '50% 50%', rate = 1, x = 0, k0 = 1}) => {
+// visual tells G1 (14 Dec): real footage already moves, so it gets no added push by default; pass `push` only to move toward a named detail
+export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; x?: number; k0?: number}> = ({src, from = 0, push = 0, origin = '50% 50%', rate = 1, x = 0, k0 = 1}) => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = f / Math.max(1, durationInFrames - 1);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translateX(${x * u}px) scale(${k0 + push * u})`, transformOrigin: origin}}>

@@ -22,7 +22,7 @@ import {Caption, Lab, MIST, STEEL, WHITE, cue, hash, smooth, u01, useT, D49, D55
 const AT = ws(146.113 + D49 + D55);   // 12 Dec pacing: old span times through ws()
 const K = 9.2, KIMG = 12, RIMG = 118, OFF = 87;          // px per degree on screen at scale 1; the image's own scale; US at -11°, China at 191°
 const CX = 960, CY = 478;
-const COOL = '#3FA7C9', GLOW = '#8FE3FF', WARM = '#F06A2A', GREEN = '#19E3A1', COIN = '#E8C27A';
+const COOL = '#3FA7C9', GLOW = '#A6CFDD', WARM = '#F06A2A', GREEN = '#19E3A1', COIN = '#E8C27A';
 type V = [number, number];
 const rad = (d: number) => (d * Math.PI) / 180;
 // map space (before the shot's turn and push): origin at the pole

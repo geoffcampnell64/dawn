@@ -10,7 +10,7 @@ import {AbsoluteFill} from 'remotion';
 import {buildPerson, drawPaper, drawPerson, drawSpeech} from '../abstract/People';
 import {Caption, EMB, F_MACHINE, F_NARRATOR, Lab, MIST, STEEL_D, W, H, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
 
-const COOL = '#3FA7C9', COOL_HI = '#8FE3FF', COOL_D = '#0E2630';
+const COOL = '#3FA7C9', COOL_HI = '#A6CFDD', COOL_D = '#0E2630';
 const PAPER = '#F5E6DE';
 const tick = (ctx: CanvasRenderingContext2D, x: number, y: number, s: number, k: number) => {   // an ember tick drawn in, k 0..1
   if (k <= 0) return;

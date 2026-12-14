@@ -136,6 +136,6 @@ export const CubeZone: React.FC = () => {
     <Txt x={physTop[0]} y={physTop[1] - 54} s={30} c={VC.ember} a="center" op={labP}>physical or in person</Txt>
     <ScaleBar cam={cam} op={lin(T, 0.3, 0.9)} />
     <Timeline y={796} win={[1790, 2050]} year={Math.max(1800, year)} events={events} op={lin(T, K.rough - 0.2, K.rough + 0.6)} />
-    {sources.map(([a, b, s], i) => <Source key={i} text={s} op={fade(T, a, b)} />)}
+    {sources.map(([a, b, s], i) => <Source key={i} text={s} op={fade(T, a, b)} since={T - a} />)}
   </AbsoluteFill>;
 };

@@ -30,9 +30,14 @@ const Txt: React.FC<{x: number; y: number; size: number; o: number; c?: string; 
   o <= 0 ? null : <div style={{position: 'absolute', left: align === 'right' ? x - w : align === 'center' ? x - w / 2 : x, top: y, width: w, textAlign: align, opacity: o, color: c, fontSize: size, lineHeight: 1.25,
     fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '118%', fontVariantNumeric: 'tabular-nums'}}>{children}</div>;
 // G9 (QA 12 Dec): top-right, right-aligned (as P3B's kit Source), never in the subtitle band; `top`/`w` per shot where a title runs wide
-const Source: React.FC<{children: React.ReactNode; o?: number; top?: number; w?: number}> = ({children, o = 1, top = 88, w = 640}) => o <= 0 ? null :
-  <div style={{position: 'absolute', right: 64, top, maxWidth: w, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: '#D8D2CA', opacity: o * 0.9,
+// visual tells E1 (14 Dec): read once, then recede to 45 % 3.5-4.5 s after the line appears (`since`: shot seconds when it does)
+const RECEDE = (sec: number) => 1 - 0.55 * (sec <= 3.5 ? 0 : sec >= 4.5 ? 1 : (sec - 3.5) * (sec - 3.5) * (3 - 2 * (sec - 3.5)));
+const Source: React.FC<{children: React.ReactNode; o?: number; top?: number; w?: number; since?: number; hold?: boolean}> = ({children, o = 1, top = 88, w = 640, since = 0, hold = false}) => {
+  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS - since);
+  return o <= 0 ? null :
+  <div style={{position: 'absolute', right: 64, top, maxWidth: w, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: '#D8D2CA', opacity: o * 0.9 * k,
     textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{typeof children === 'string' ? onScreen(children) : children}</div>;
+};
 const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, 1920, 1080); draw(ctx); }, deps); // eslint-disable-line
@@ -127,7 +132,7 @@ export const Design: React.FC = () => {
     <Txt x={160 + (3.2 - 1.5) / 3.5 * 660 + 14} y={330} size={22} o={want} mono c={INKS[1]}>absorbs from 3.2 eV: wanted</Txt>
     <Txt x={1360} y={180} size={34} o={build > 0.05 ? 1 : 0} align="center" w={900}>A structure that has it</Txt>
     <Txt x={1360} y={880} size={22} o={done} align="center" mono w={900} c={MIST}>SrTiO₃, a perovskite · band gap about 3.2 eV, measured</Txt>
-    <Source o={ramp(t, w69(10.2), w69(11.2))}>Illustration of inverse design · structure: Materials Project mp-5229 (CC BY 4.0) · Sr ink, Ti violet, O white</Source>
+    <Source o={ramp(t, w69(10.2), w69(11.2))} since={w69(10.2) - SHOTS.design[0]}>Illustration of inverse design · structure: Materials Project mp-5229 (CC BY 4.0) · Sr ink, Ti violet, O white</Source>
   </AbsoluteFill>;
 };
 
@@ -158,7 +163,7 @@ export const Specimens: React.FC = () => {
       </React.Fragment>;
     })}
     <Txt x={110} y={64} size={40} o={ramp(t, w69(18.6), w69(19.4))}>The early targets</Txt>
-    <Source o={ramp(t, w69(18.6), w69(19.4))}>Generated still (objects only): Li-ion cell, ferrite magnet, reverse-osmosis membrane, tungsten test tile · not a forecast of these exact materials</Source>
+    <Source o={ramp(t, w69(18.6), w69(19.4))} since={w69(18.6) - SHOTS.spec[0]}>Generated still (objects only): Li-ion cell, ferrite magnet, reverse-osmosis membrane, tungsten test tile · not a forecast of these exact materials</Source>
   </AbsoluteFill>;
 };
 
@@ -261,7 +266,7 @@ export const Cell: React.FC = () => {
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 960, 1080);
     if (split <= 0) return;
-    drawCell(ctx, {...view, built, scanZ: Math.max(0, Math.min(NZ - 0.01, scanZ)), fx: spread > 0 ? {...ENTRY, r: 8 + 215 * easeInOut(spread)} : null});
+    drawCell(ctx, {...view, built, scanZ: Math.max(0, Math.min(NZ - 0.01, scanZ)), fx: spread > 0 ? {...ENTRY, r: 8 + 215 * easeInOut(spread)} : null, glow: 0.6, frame: '#B4D6E2'});   // visual tells B3: additive glow -40 %, steel frame
     // the drug: small molecules (a ring with a tail) drifting in from outside the cell to one patch of membrane
     if (drugIn > 0) for (let k = 0; k < 14; k++) {
       const u = Math.min(1, Math.max(0, drugIn * 1.6 - k * 0.045)); if (u <= 0) continue;
@@ -298,7 +303,7 @@ export const Cell: React.FC = () => {
     {/* QA 12 Dec: captions lifted out of the subtitle band (were y 930/968) and the floor deepened so they read on the bright culture */}
     <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 22%, rgba(0,0,0,0) 36%)'}} />
     <Txt x={110} y={842} size={22} o={1} mono w={800}>living cells: human heart-muscle cells in culture</Txt>
-    <Txt x={VC_X0} y={842} size={22} o={split} mono c="#9FE8FF" w={850}>the virtual cell: one heart-muscle cell · illustrative</Txt>
+    <Txt x={VC_X0} y={842} size={22} o={split} mono c="#B4D6E2" w={850}>the virtual cell: one heart-muscle cell · illustrative</Txt>
     <Txt x={VC_X0} y={880} size={22} o={notMade} mono c={INKS[2]} w={850}>its predicted effect, before anyone makes the drug</Txt>
     <Txt x={VC_X0} y={64} size={20} o={split * ramp(t, w71(3.4), w71(4.0))} mono c="#7FA6BF" w={850}>{`volume 100 × 30 × 18 µm · slice ${String(Math.round(Math.max(0, Math.min(NZ - 0.01, scanZ)) + 1)).padStart(2, '0')} / ${NZ}`}</Txt>
   </AbsoluteFill>;
@@ -559,7 +564,7 @@ export const Brain: React.FC = () => {
     <Txt x={112} y={126} size={24} o={walk ? 1 - routine : 0} mono c={WHITE} w={1500}>walking again: a brain–spine interface</Txt>
     <Txt x={112} y={126} size={24} o={walk ? routine : 0} mono c={WHITE} w={1500}>in the 2030s: routine · forecast</Txt>
     <Source o={mapOn ? 1 : 0}>Brain: MNI ICBM152 template (McConnell Brain Imaging Centre), coronal sections · counts: Siletti et al., Science 2023 · cell-type colours illustrative</Source>
-    <Source o={speech ? 1 : 0}>Willett et al., A high-performance speech neuroprosthesis, Nature 2023 · Supplementary Video 1 · CC BY 4.0</Source>
-    <Source o={walk ? 1 : 0}>Lorach et al., Walking naturally after spinal cord injury using a brain–spine interface, Nature 2023 · Supplementary Video 2 · CC BY 4.0</Source>
+    <Source o={speech ? 1 : 0} since={CUT_SPEECH}>Willett et al., A high-performance speech neuroprosthesis, Nature 2023 · Supplementary Video 1 · CC BY 4.0</Source>
+    <Source o={walk ? 1 : 0} since={CUT_WALK}>Lorach et al., Walking naturally after spinal cord injury using a brain–spine interface, Nature 2023 · Supplementary Video 2 · CC BY 4.0</Source>
   </AbsoluteFill>;
 };

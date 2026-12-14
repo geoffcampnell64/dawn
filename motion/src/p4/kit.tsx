@@ -16,7 +16,8 @@ export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as co
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));        // hard ease-out (the minds' snap)
 export const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 export const u01 = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
-export const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], clamp);
+// visual tells C1 (14 Dec): the linear fade is retired; every fade now settles (fast off, cubic tail). Timings unchanged.
+export const fade = (s: number, a: number, b: number) => settle(u01(s, a, b));
 export const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 export const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 export const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -31,10 +32,23 @@ export const TODAY = 2026 + 11 / 12;                                            
 export const ShotStart = React.createContext(0);
 export const useT = () => useCurrentFrame() / FPS + React.useContext(ShotStart);                 // Part time of this frame
 export const useU = () => { const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(); return f / Math.max(1, durationInFrames - 1); };
+// visual tells C1 (14 Dec, from the p6/kit prototype): a motion vocabulary instead of one curve for everything.
+//   snap   (above) things that are stated: numbers, ticks, markers. 3-5 frames, hard ease-out.
+//   settle things that land and stay: labels, panels. Fast off, long cubic tail (for draws over ~3 s prefer 1-(1-t)^2).
+//   drift  camera and fields: smooth (in-out), seconds long.
+//   twos   a drawing being drawn: time advances in 2-frame steps (12 drawings a second, as hand animation). Never on camera
+//          moves, pans or fields.
+export const settle = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+export const drift = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const twos = (s: number) => Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS;      // quantise a time (s) to 12 fps
+export const useT2 = () => twos(useCurrentFrame() / FPS) + React.useContext(ShotStart);   // Part time on twos (useT for drawings)
 
 // small mono source caption, top-left (Review 6, G9: out of the subtitle band)
-export const Source: React.FC<{t: string; c?: string}> = ({t, c = '#C9C2B6'}) => {
-  const o = fade(useCurrentFrame() / FPS, 0.3, 0.9);
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+export const Source: React.FC<{t: string; c?: string; hold?: boolean}> = ({t, c = '#C9C2B6', hold = false}) => {
+  const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s));
   return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
     textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{onScreen(t)}</div>;
 };
@@ -54,7 +68,8 @@ export const Label: React.FC<{at: number; t: string; sub?: string; until?: numbe
 };
 
 // real footage (already trimmed and graded to the look by ffmpeg): slow push, optional slow drift
-export const Clip: React.FC<{src: string; from?: number; rate?: number; push?: number; origin?: string; x?: number}> = ({src, from = 0, rate = 1, push = 0.04, origin = '50% 50%', x = 0}) => {
+// visual tells G1 (14 Dec): real footage already moves, so it gets no added push by default; pass `push` only to move toward a named detail
+export const Clip: React.FC<{src: string; from?: number; rate?: number; push?: number; origin?: string; x?: number}> = ({src, from = 0, rate = 1, push = 0, origin = '50% 50%', x = 0}) => {
   const u = useU();
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translateX(${x * u}px) scale(${1 + push * u})`, transformOrigin: origin}}>

@@ -32,6 +32,17 @@ export const lineEnd = (L: string) => { const ws = WORDS[L]; return START[L] + w
 
 export const useT = (t0: number) => t0 + useCurrentFrame() / FPS;
 
+// visual tells C1 (14 Dec, from the p6/kit prototype): a motion vocabulary instead of one curve for everything.
+//   snap   (above) things that are stated: numbers, ticks, markers. 3-5 frames, hard ease-out.
+//   settle things that land and stay: labels, panels. Fast off, long cubic tail (for draws over ~3 s prefer 1-(1-t)^2).
+//   drift  camera and fields: smooth (in-out), seconds long.
+//   twos   a drawing being drawn: time advances in 2-frame steps (12 drawings a second, as hand animation). Never on camera
+//          moves, pans or fields.
+export const settle = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+export const drift = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const twos = (s: number) => Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS;      // quantise a time (s) to 12 fps
+export const useT2 = (t0: number) => t0 + twos(useCurrentFrame() / FPS);      // Part One time on twos (useT for drawings)
+
 export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[], w = W, h = H) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => { const ctx = ref.current!.getContext('2d')!; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h); draw(ctx); }, deps); // eslint-disable-line
@@ -42,10 +53,13 @@ export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: u
 // G9 (Review 6): `under` puts the line top-right, right-aligned under the SIMULATION tag (lib/SimTag), out of the subtitle band
 // QA 12 Dec (G9, Section C): `top` puts it top-left as the third line of a chart title block (x 110, under the ChartKit Title's
 // subtitle, as Section A's chart captions), `maxW` caps its width (wraps before a picture on the right).
-export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number}> = ({t, o = 1, y = 34, under = false, top = false, maxW}) => (
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+export const RECEDE = (sec: number) => 1 - 0.55 * smooth(lin(sec, 3.5, 4.5));
+export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number; hold?: boolean}> = ({t, o: o0 = 1, y = 34, under = false, top = false, maxW, hold = false}) => { const o = o0 * (hold ? 1 : RECEDE(useCurrentFrame() / FPS)); return (
   <div style={under ? {position: 'absolute', right: 56, top: 82, maxWidth: maxW ?? 1100, textAlign: 'right', padding: '3px 8px', background: 'rgba(0,0,0,0.72)', borderRadius: 3, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
     : top ? {position: 'absolute', left: 110, top: 184, maxWidth: maxW ?? W - 174, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
-    : {position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>);
+    : {position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>); };
 
 // ---- the living ink web: nodes scattered in a region (rects), drifting, snapping each epoch; links form and break ----
 export type LiveWeb = {x: Float32Array; y: Float32Array; c: Uint8Array; ph: Float32Array; cl: Int32Array; nb: Int32Array; n: number};

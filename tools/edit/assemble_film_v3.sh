@@ -6,7 +6,7 @@
 # - each section's audio is padded/trimmed to its picture length (no drift), with 10 ms fades at every join (no clicks)
 # - the ending holds the final title 3 s longer and fades to black
 # - two-pass EBU R128 loudness normalisation of the whole mix to -16 LUFS, true peak -1.5 dBTP
-# Outputs in renders/FILM/: Dawn_master_<stamp>.mp4 (1080p24, crf 18), Dawn_<stamp>_720p.mp4 (one file under 390 MB, for sending),
+# Outputs in renders/FILM/: Dawn_master_<stamp>.mp4 (1080p24, crf 17 since v3.2, so the grain survives), Dawn_<stamp>_720p.mp4 (one file under 390 MB, for sending),
 # Dawn_<stamp>_960.mp4 (review proxy), manifest_<stamp>.txt.
 set -euo pipefail
 cd /home/user/Dawn
@@ -30,17 +30,26 @@ for e in "${order[@]}"; do set -- $e; f=$(newest $1 $2)
 done
 cat_in=""; for ((i=0;i<n;i++)); do cat_in+="[v$i][a$i]"; done
 graph="${fv}${fa}${cat_in}concat=n=$n:v=1:a=1[v][a]"   # the film ends on COIN-END's own cut to black (no hold, no fade)
+# v3.2 (14 Dec, visual tells D1, the look bible's "one grain pass"): one luma grain over the whole film, at the master encode.
+# Temporal uniform grain, strength GRAIN_S (default 7 at 1080p). True black stays black (house rule: black never lifted): the grain
+# is masked out below luma 18 and ramps in fully by luma 36, so it lives in lines, fills, plates and footage. FILM_GRAIN=0 turns it off.
+VOUT="[v]"
+if [ "${FILM_GRAIN:-1}" != 0 ]; then
+  graph+=";[v]split=3[g0][g1][g2];[g1]noise=c0s=${GRAIN_S:-7}:c0f=t+u[gn];[g2]lutyuv=y='clip((val-18)*14,0,255)':u=0:v=0[gm];[g0][gn][gm]maskedmerge[vg]"
+  VOUT="[vg]"
+fi
 # pass 1: measure loudness of the joined mix (audio only)
 acat=""; for ((i=0;i<n;i++)); do acat+="[a$i]"; done
 meas=$(ffmpeg -hide_banner -nostats "${inputs[@]}" -filter_complex "${fa}${acat}concat=n=$n:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json[o]" -map "[o]" -f null - 2>&1 | sed -n '/^{/,/^}/p')
 mi=$(echo "$meas" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_i'],d['input_tp'],d['input_lra'],d['input_thresh'],d['target_offset'])")
 read MI MTP MLRA MTH OFF <<< "$mi"
 echo "loudness in: I=$MI TP=$MTP LRA=$MLRA" | tee -a $OUT/manifest_$stamp.txt
+echo "grain: FILM_GRAIN=${FILM_GRAIN:-1} GRAIN_S=${GRAIN_S:-7} (crf 17)" >> $OUT/manifest_$stamp.txt
 ln="loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MTH:offset=$OFF:linear=true"
 # pass 2: one continuous encode
 bash render_queue/cpu_gate.sh
-nice -n 5 ffmpeg -v error -y "${inputs[@]}" -filter_complex "${graph};[a]${ln},aresample=48000[an]" -map "[v]" -map "[an]" \
-  -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart $OUT/Dawn_master_$stamp.mp4
+nice -n 5 ffmpeg -v error -y "${inputs[@]}" -filter_complex "${graph};[a]${ln},aresample=48000[an]" -map "$VOUT" -map "[an]" \
+  -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart $OUT/Dawn_master_$stamp.mp4
 M=$OUT/Dawn_master_$stamp.mp4
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $M | tr -d ',[:space:]')
 # one-file 720p for sending (target ~370 MB total)

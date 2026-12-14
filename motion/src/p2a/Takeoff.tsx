@@ -133,8 +133,8 @@ const drawItem = (ctx: CanvasRenderingContext2D, kind: number, x: number, y: num
   ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot);
   if (kind === 0) { ctx.fillStyle = '#CFEFFA'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.fillStyle = '#4F7C8C'; for (let l = 0; l < 5; l++) ctx.fillRect(-w * 0.36, -h * 0.36 + l * h * 0.16, w * (l === 4 ? 0.4 : 0.72), Math.max(1, h * 0.05)); }
   else if (kind === 1) { ctx.fillStyle = '#0D2C38'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeStyle = '#3FA7C9'; ctx.lineWidth = Math.max(1, sc * 0.7); ctx.strokeRect(-w / 2, -h / 2, w, h);
-    for (let l = 0; l < 5; l++) { ctx.fillStyle = l % 2 ? '#19E3A1' : '#8FE3FF'; const ind = (hash(seed, l) < 0.5 ? 0.12 : 0) * w; ctx.fillRect(-w * 0.36 + ind, -h * 0.36 + l * h * 0.16, w * (0.3 + 0.35 * hash(seed, l + 9)), Math.max(1, h * 0.05)); } }
-  else { ctx.fillStyle = '#123848'; ctx.fillRect(-w / 2, -h / 2, w, h); for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) { ctx.fillStyle = hash(seed + r, q) < 0.3 ? '#8FE3FF' : '#2F6F84'; ctx.fillRect(-w * 0.38 + q * w * 0.27, -h * 0.38 + r * h * 0.2, w * 0.22, h * 0.14); } }
+    for (let l = 0; l < 5; l++) { ctx.fillStyle = l % 2 ? '#19E3A1' : '#A6CFDD'; const ind = (hash(seed, l) < 0.5 ? 0.12 : 0) * w; ctx.fillRect(-w * 0.36 + ind, -h * 0.36 + l * h * 0.16, w * (0.3 + 0.35 * hash(seed, l + 9)), Math.max(1, h * 0.05)); } }
+  else { ctx.fillStyle = '#123848'; ctx.fillRect(-w / 2, -h / 2, w, h); for (let r = 0; r < 4; r++) for (let q = 0; q < 3; q++) { ctx.fillStyle = hash(seed + r, q) < 0.3 ? '#A6CFDD' : '#2F6F84'; ctx.fillRect(-w * 0.38 + q * w * 0.27, -h * 0.38 + r * h * 0.2, w * 0.22, h * 0.14); } }
   if (tick > 0) { ctx.strokeStyle = EMB.hot; ctx.lineWidth = Math.max(1.6, sc * 1.6); ctx.lineCap = 'round'; ctx.globalAlpha = a * tick; ctx.beginPath(); ctx.moveTo(-w * 0.28, 0); ctx.lineTo(-w * 0.05, h * 0.24); ctx.lineTo(w * 0.34, -h * 0.3); ctx.stroke(); }
   ctx.restore();
 };
@@ -268,7 +268,7 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {L > 0.005 && <Lineage t={t} L={L} mpos={lpos} />}
-    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#9FEFFF' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, W2(26.6), W2(27.4))) * Mo, 24))}
+    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#B4D6E2' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, W2(26.6), W2(27.4))) * Mo, 24))}
     {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, W2(10.8), W2(11.6)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
     {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, W2(13.6), W2(14.2)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
     {lab(Math.min(si.x - 150, W - 470), si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * Mo, 26)}
@@ -279,7 +279,7 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
 
 // ---- the lineage overlay: axis, bars, goal and intent lines, labels (SVG; the minds themselves are on the canvas) -------
 const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; y: number; R: number}}> = ({t, L, mpos}) => {
-  const COOL = '#3FA7C9', COOL_G = '#8FE3FF', MIST = '#A8895C', WHITE = '#F5E6DE', STEEL = '#AFB7C2', HOT = EMB.hot;
+  const COOL = '#3FA7C9', COOL_G = '#A6CFDD', MIST = '#A8895C', WHITE = '#F5E6DE', STEEL = '#AFB7C2', HOT = EMB.hot;
   const born = BORN.map((b, i) => (i < 2 ? 1 : snap(u01(t, b, b + 0.35))));
   const last = born.reduce((k, b, i) => (b > 0 ? i : k), 0);
   const grow = (i: number) => (i < 2 ? smooth(u01(t, L_IN0 + 0.3, L_IN1 + 0.2)) : snap(u01(t, BORN[i] + 0.05, BORN[i] + 0.5)));
@@ -336,7 +336,7 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
       return <path key={i} d={`M ${a.x + 8} ${a.y - 46} Q ${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 46 - h} ${b.x - 6} ${b.y - 42}`} fill="none" stroke={col} strokeWidth={i === 0 ? 2 : 1.4} opacity={op * o} />; })}
     {mono((gx(0) + gx(1)) / 2, IY - 100, 'trains', STEEL, fadeAt(L_IN1, C_DRIFT), 22, 'middle')}
     {RELAY_L.map((s, q) => mono((gx(0) + gx(1)) / 2, IY - 152 + q * 23, s, DRIFT, fadeAt(C_EVERY + q * 0.18, C_EACH), 22, 'middle'))}
-    {mono((gx(0) + gx(1)) / 2, IY - 178, 'everything it hands down:', '#9FEFFF', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
+    {mono((gx(0) + gx(1)) / 2, IY - 178, 'everything it hands down:', '#B4D6E2', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
     {mono(gx(1) + 50, IY + DR[1] + 40, 'generation 2 learns it', DRIFT, fadeAt(C_LEARNS, C_EACH + 0.3), 24)}
     {/* gaps between generations: months -> weeks */}
     {gaps.map(([i, s, at]) => { const o = smooth(u01(t, Math.max(at, BORN[i + 1], W2(35.6)), Math.max(at, BORN[i + 1], W2(35.6)) + 0.3)); return o > 0 && <g key={i} opacity={o}>

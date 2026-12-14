@@ -126,7 +126,7 @@ const drawDensity = (ctx: CanvasRenderingContext2D, off: HTMLCanvasElement, t: n
   const o = off.getContext('2d')!; o.putImageData(IMG, 0, 0);
   if (mode === 'trail') {
     ctx.globalCompositeOperation = 'lighter';
-    ctx.filter = 'blur(10px)'; ctx.globalAlpha = 0.7; ctx.drawImage(off, 0, 0);
+    ctx.filter = 'blur(6px)'; ctx.globalAlpha = 0.28; ctx.drawImage(off, 0, 0);   // visual tells B3 (14 Dec): bloom a breath, not a halo (was blur 10 px at 0.7). The palette is chart #23's own and stays
     ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.drawImage(off, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
   } else { ctx.drawImage(off, 0, 0); }

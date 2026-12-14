@@ -4,6 +4,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {easeInOut, FPS} from '../lib/theme';
+import {HandHighlight, hlTwos} from '../lib/handHighlight';
 import {Caption, EMB, MIST, W43, WHITE, smooth, snap, u01} from './kit';   // 12 Dec pacing: every Part time here (pre-11 Dec take) goes through W43
 import {F_MACHINE} from '../lib/theme';
 import {LatticeToy, ToyKind} from './LatticeToy';
@@ -20,9 +21,10 @@ const PageEl: React.FC<{p: Page; t: number}> = ({p, t}) => {
     boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)'}}>
     <Img src={staticFile(p.src)} style={{width: '100%', height: '100%', filter: 'brightness(0.95) contrast(1.03)'}} />
     {(p.hl ?? []).map((h, i) => {
-      const u = easeInOut(u01(t, h.t, h.t + h.d));
-      return <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 5) * k, width: (h.w + 16) * k * u, height: (h.h + 10) * k,
-        background: 'rgba(255,238,0,0.55)', mixBlendMode: 'multiply', borderRadius: 4 * k}} />;
+      // visual tells F1 + C4 (14 Dec): a chisel-tip stroke (lib/handHighlight) on twos replaces the rounded box swept on easeInOut
+      const u = u01(hlTwos(t), h.t, h.t + h.d);
+      return u > 0 ? <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 5) * k, width: (h.w + 16) * k, height: (h.h + 10) * k}}>
+        <HandHighlight w={(h.w + 16) * k} h={(h.h + 10) * k} u={u} seed={Math.round(h.x * 7 + h.y)} color="255,238,0" alpha={0.55} /></div> : null;
     })}
   </div>;
 };

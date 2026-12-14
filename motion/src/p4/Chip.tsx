@@ -22,7 +22,9 @@ import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {INKS} from '../abstract/Neural';
 import {F_MACHINE, F_NARRATOR, H, MIST, SRC_Y, STEEL, STEEL_D, SimTag, W, WHITE, EMB, cue, cueEnd, drawHeat, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 
-const COOL = '#3FA7C9', COOL_G = '#8FE3FF', COPPER = '#C07A45';
+const COOL = '#3FA7C9', COOL_G = '#A6CFDD', COPPER = '#C07A45';      // COOL_G: steel-ice (visual tells B1, 14 Dec; was #8FE3FF)
+const TIMES_INK = '#8FE3FF';
+const GLOW = 0.6;                 // visual tells B3 (14 Dec): the additive ('lighter') halos at 60 % of their old alpha; the white beam cores unchanged      // chart #83 (1× → 4,500×) keeps its own colour (Geoff 14 Dec: each chart keeps its colours)
 
 // ---- every cue of 021 and 022 (Part seconds) ----
 export const CUE = {
@@ -48,7 +50,7 @@ export const Times: React.FC = () => {
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 72%)'}} />
     <div style={{position: 'absolute', left: 110, top: 300, opacity: fade(s, CUE.by0 + 0.22, CUE.by0 + 0.82)}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST}}>computing power in the world</div>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 300, lineHeight: 1.05, color: COOL_G, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em'}}>
+      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 300, lineHeight: 1.05, color: TIMES_INK, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em'}}>
         {v >= 4500 ? '4,500' : v.toLocaleString('en-US')}×</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, opacity: fade(s, CUE.times - 0.2, CUE.times + 0.3)}}>about as much as today, end of 2040</div>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#C9C2B6', marginTop: 14, opacity: fade(s, CUE.today, CUE.today + 0.6)}}>simulation · typical run that goes well: ×4,556, start of 2027 to end of 2040</div>
@@ -159,9 +161,9 @@ const Stack: React.FC<{s: number}> = ({s}) => {
     const up = u01(s, CUE.travels - 0.1, CUE.mm + 0.5);
     if (up > 0 && up < 1) {
       const x = X(TSV_X[6]), y = Y(H_ * up);
-      const g = ctx.createRadialGradient(x, y, 0, x, y, 26); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(143,227,255,0.9)'); g.addColorStop(1, 'rgba(143,227,255,0)');
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 26); g.addColorStop(0, `rgba(255,255,255,${GLOW})`); g.addColorStop(0.25, `rgba(166,207,221,${0.9 * GLOW})`); g.addColorStop(1, 'rgba(166,207,221,0)');
       ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(x - 26, y - 26, 52, 52);
-      ctx.fillStyle = 'rgba(143,227,255,0.55)'; ctx.fillRect(x - 1.5, y, 3, BASE_Y - y); ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = `rgba(166,207,221,${0.55 * GLOW})`; ctx.fillRect(x - 1.5, y, 3, BASE_Y - y); ctx.globalCompositeOperation = 'source-over';
     }
   }, [f]); // eslint-disable-line
   // labels and rulers
@@ -207,7 +209,7 @@ const Stack: React.FC<{s: number}> = ({s}) => {
 const glowLine = (ctx: CanvasRenderingContext2D, pts: [number, number][], core: number, a: number) => {
   // a coherent beam: wide faint halo, tight bright core, white-hot centre
   ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  for (const [w, c, al] of [[22, '143,227,255', 0.05], [10, '143,227,255', 0.12], [4, '143,227,255', 0.5], [1.6, '255,255,255', 0.95]] as [number, string, number][]) {
+  for (const [w, c, al] of [[22, '166,207,221', 0.05 * GLOW], [10, '166,207,221', 0.12 * GLOW], [4, '166,207,221', 0.5 * GLOW], [1.6, '255,255,255', 0.95]] as [number, string, number][]) {
     ctx.strokeStyle = `rgba(${c},${al * a})`; ctx.lineWidth = w * core; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
   }
   ctx.globalCompositeOperation = 'source-over';
@@ -247,7 +249,7 @@ const Link: React.FC<{s: number}> = ({s}) => {
       const n = Math.max(2, Math.round(route.length * beam)), core = route.slice(0, n);
       glowLine(ctx, core, 1, 0.5);
       for (let p = 0; p < 16; p++) { const u = ((s * 0.42 + p / 16) % 1); if (u > beam || hash(p, 3) < 0.3) continue; const [x, y] = route[Math.floor(u * (route.length - 1))], g = ctx.createRadialGradient(x, y, 0, x, y, 20);
-        g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.3, 'rgba(143,227,255,0.6)'); g.addColorStop(1, 'rgba(143,227,255,0)'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(x - 20, y - 20, 40, 40); ctx.globalCompositeOperation = 'source-over'; }
+        g.addColorStop(0, `rgba(255,255,255,${0.95 * GLOW})`); g.addColorStop(0.3, `rgba(166,207,221,${0.6 * GLOW})`); g.addColorStop(1, 'rgba(166,207,221,0)'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(x - 20, y - 20, 40, 40); ctx.globalCompositeOperation = 'source-over'; }
     }
   }, [f]); // eslint-disable-line
   const pkg = (P: number[], k: number) => <g key={k}>
@@ -296,9 +298,9 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
         const bit = BITS[((k % 16) + 16) % 16]; if (!bit || x < x0 || x > x1) continue;
         const edge = Math.min(1, (x - x0) / 80, (x1 - x) / 80);
         const g = ctx.createLinearGradient(x - 44, 0, x + 44, 0);
-        g.addColorStop(0, 'rgba(143,227,255,0)'); g.addColorStop(0.5, `rgba(255,255,255,${0.95 * pul * edge})`); g.addColorStop(1, 'rgba(143,227,255,0)');
+        g.addColorStop(0, 'rgba(166,207,221,0)'); g.addColorStop(0.5, `rgba(255,255,255,${0.95 * pul * edge})`); g.addColorStop(1, 'rgba(166,207,221,0)');
         ctx.fillStyle = g; ctx.fillRect(x - 44, yG - 4, 88, 8);
-        const h = ctx.createRadialGradient(x, yG, 0, x, yG, 46); h.addColorStop(0, `rgba(143,227,255,${0.35 * pul * edge})`); h.addColorStop(1, 'rgba(143,227,255,0)');
+        const h = ctx.createRadialGradient(x, yG, 0, x, yG, 46); h.addColorStop(0, `rgba(166,207,221,${0.35 * GLOW * pul * edge})`); h.addColorStop(1, 'rgba(166,207,221,0)');
         ctx.fillStyle = h; ctx.fillRect(x - 46, yG - 46, 92, 92);
       }
       ctx.globalCompositeOperation = 'source-over';
@@ -400,7 +402,7 @@ const Mesh: React.FC<{s: number}> = ({s}) => {
       xs.push(x); const a = evolve(inputAt(s - (x - X_IN) / VPX), x);
       for (let i = 0; i < N; i++) pw[i].push(Math.min(1.2, a[i][0] ** 2 + a[i][1] ** 2));
     }
-    for (const [w, c, al] of [[16, '143,227,255', 0.10], [6, '143,227,255', 0.4], [2, '255,255,255', 0.95]] as [number, string, number][]) {
+    for (const [w, c, al] of [[16, '166,207,221', 0.10 * GLOW], [6, '166,207,221', 0.4 * GLOW], [2, '255,255,255', 0.95]] as [number, string, number][]) {
       ctx.lineWidth = w; ctx.lineCap = 'round';
       for (let i = 0; i < N; i++) for (let k = 1; k < xs.length; k++) {
         ctx.strokeStyle = `rgba(${c},${al * pw[i][k]})`; ctx.beginPath();
@@ -410,10 +412,10 @@ const Mesh: React.FC<{s: number}> = ({s}) => {
     // the input spots on the gratings, the rings and detectors light with what reaches them
     for (let i = 0; i < N; i++) {
       const y = MY0 + i * PITCH, p0 = pw[i][0] ?? 0, pe = xs.length && xs[xs.length - 1] > X_OUT + 100 ? pw[i][pw[i].length - 1] : 0;
-      const g = ctx.createRadialGradient(X_IN - 56, y, 0, X_IN - 56, y, 40); g.addColorStop(0, `rgba(143,227,255,${0.5 * p0})`); g.addColorStop(1, 'rgba(143,227,255,0)');
+      const g = ctx.createRadialGradient(X_IN - 56, y, 0, X_IN - 56, y, 40); g.addColorStop(0, `rgba(166,207,221,${0.5 * GLOW * p0})`); g.addColorStop(1, 'rgba(166,207,221,0)');
       ctx.fillStyle = g; ctx.fillRect(X_IN - 100, y - 40, 90, 80);
-      if (pe > 0) { ctx.strokeStyle = `rgba(143,227,255,${0.45 * pe})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X_OUT + 40, y - 26, 20, 0, 7); ctx.stroke();
-        ctx.fillStyle = `rgba(143,227,255,${0.55 * pe})`; ctx.fillRect(X_OUT + 140, y - 12, 46, 24); }
+      if (pe > 0) { ctx.strokeStyle = `rgba(166,207,221,${0.45 * pe})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X_OUT + 40, y - 26, 20, 0, 7); ctx.stroke();
+        ctx.fillStyle = `rgba(166,207,221,${0.55 * pe})`; ctx.fillRect(X_OUT + 140, y - 12, 46, 24); }
     }
     ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
   }, [f]); // eslint-disable-line

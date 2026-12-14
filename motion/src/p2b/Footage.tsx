@@ -31,7 +31,7 @@ const Push: React.FC<{src: string; push?: number; origin?: string}> = ({src, pus
 // ---------- L47: the government's levers (one government, three levers) ----------
 export const WhiteHouse: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Clip src="p2b/whitehouse.mp4" push={0.04} origin="50% 45%" />{shade}
+  return <AbsoluteFill><Clip src="p2b/whitehouse.mp4" push={0} origin="50% 45%" />{shade}
     <Label t="the same government" o={fadeIn(f, 50)} />
     <Caption shade t="The White House, Washington" o={fadeIn(f, 50)} /></AbsoluteFill>;
 };
@@ -45,12 +45,12 @@ export const Commerce: React.FC = () => {
 };
 export const Plant: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Clip src="p2b/plant.mp4" push={0.03} origin="70% 30%" />{shade}
+  return <AbsoluteFill><Clip src="p2b/plant.mp4" push={0} origin="70% 30%" />{shade}
     <Label t="power-plant permits" o={fadeIn(f, 2)} /><Caption shade t="A nuclear power station, time-lapse" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 export const Pentagon: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Still src="pentagon" push={0.06} drift={[0.02, 0.01]} />{shade}
+  return <AbsoluteFill><Still src="pentagon" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}{shade}
     <Label t="defence contracts" o={fadeIn(f, 2)} />
     <Caption shade t="The Pentagon, 15 May 2023 (DoD photo, Staff Sgt. John Wright) · CDAO frontier-AI awards to four labs, July 2025" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
@@ -71,11 +71,11 @@ const Item: React.FC<{k: number; label: string; cap: string; children: React.Rea
 export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
   <Still src="hall" push={0.08} drift={[0.035, 0.004]} /></Item>;
 export const Whistle: React.FC = () => <Item k={1} label="protecting whistleblowers" cap="California State Capitol, Sacramento (photo: Andre m, CC BY-SA 3.0) · California's SB 53 (2025) protects whistleblowers at frontier AI labs">
-  <Still src="capitol" push={0.06} drift={[0.03, 0.006]} /></Item>;
+  <Still src="capitol" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}</Item>;
 export const Dna: React.FC = () => <Item k={2} label="screening every order for synthetic DNA" cap="Lab work with pipette racks · US framework for nucleic-acid synthesis screening (OSTP, 2024)">
-  <Clip src="p2b/lab.mp4" push={0.04} /></Item>;
+  <Clip src="p2b/lab.mp4" push={0} /></Item>;
 export const Water: React.FC = () => <Item k={3} label="grids and water systems that can't be hijacked" cap="">{/* caption cut (text audit: it describes the picture) */}
-  <Clip src="p2b/water.mp4" push={0.03} /></Item>;
+  <Clip src="p2b/water.mp4" push={0} /></Item>;
 export const Launch: React.FC = () => <Item k={4} label="nuclear launch decisions in human hands" cap="Missile launch control centre, Minot Air Force Base, 2012 (DoD photo) · US-China leaders' statement on human control, Nov 2024">
   <Still src="launch" push={0.06} drift={[0.03, 0.004]} /></Item>;
 
@@ -105,8 +105,8 @@ const WorkClip: React.FC<{src: string}> = ({src}) => {
 export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
   const f = useCurrentFrame(), s = f / FPS, c = Math.round(cut * FPS), {durationInFrames} = useVideoConfig();
   return <AbsoluteFill style={{background: '#000'}}>
-    <Sequence durationInFrames={c}><Clip src="p2b/oil_refinery_s24.mp4" push={0.03} origin="35% 55%" /></Sequence>
-    <Sequence from={c} durationInFrames={durationInFrames - c}><Clip src="p2b/oil_field_s24.mp4" push={0.025} /></Sequence>
+    <Sequence durationInFrames={c}><Clip src="p2b/oil_refinery_s24.mp4" push={0} origin="35% 55%" /></Sequence>
+    <Sequence from={c} durationInFrames={durationInFrames - c}><Clip src="p2b/oil_field_s24.mp4" push={0} /></Sequence>
     {shade}
     <Label t="the intelligence curse" o={smooth(u01(s, 0.25, 0.75)) * (1 - smooth(u01(s, cut - 0.35, cut)))} />
     <Label t="after the resource curse" o={smooth(u01(s, cut + 0.1, cut + 0.5))} />
@@ -117,7 +117,7 @@ export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
 // batch 4: civic work on real footage, no 2.5D (the trail-crew still's parallax looked wrong): a preschool teacher at work
 export const Trail: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Clip src="p2b/civic_care_s24.mp4" push={0.02} />{shade}
+  return <AbsoluteFill><Clip src="p2b/civic_care_s24.mp4" push={0} />{shade}
     <Label t="a job for anyone who wants one" o={fadeIn(f, 8)} />
     <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" o={fadeIn(f, 8)} /></AbsoluteFill>;
 };

@@ -116,9 +116,11 @@ export type CellDraw = View & {
   scanZ?: number | null;     // the tomogram plane (slice units), or null
   fx?: {x: number; y: number; z: number; r: number} | null;   // drug effect: a sphere of radius r voxels around (x, y, z)
   alpha?: number; box?: number;
+  glow?: number;             // visual tells (B1/B3, 14 Dec): scales the additive ('lighter') emission; Science.tsx Cell (19:08) passes 0.6
+  frame?: string;            // the tomogram plane's outline (default the old cyan, kept for the chart #43 thumbnail)
 };
 export const drawCell = (ctx: CanvasRenderingContext2D, d: CellDraw) => {
-  const V = getVol(), {S, yaw, elev} = d, built = d.built ?? 1, alpha = d.alpha ?? 1;
+  const V = getVol(), {S, yaw, elev} = d, built = d.built ?? 1, alpha = d.alpha ?? 1, glow = d.glow ?? 1;
   const c = Math.cos(yaw), s = Math.sin(yaw), se = Math.sin(elev);
   const a = S * c, b = S * se * s, cc = -S * s, dd = S * se * c;
   const zTop = built * NZ;
@@ -137,7 +139,7 @@ export const drawCell = (ctx: CanvasRenderingContext2D, d: CellDraw) => {
     ctx.setTransform(a, b, cc, dd, o[0], o[1]);
     const above = d.scanZ != null && z > d.scanZ ? 0.85 : 1;
     const edge = Math.min(1, zTop - z);                                   // the newest slice fades in
-    ctx.globalAlpha = alpha * above * edge; ctx.globalCompositeOperation = 'lighter';   // emission: dense structures glow, the volume stays see-through
+    ctx.globalAlpha = alpha * above * edge * glow; ctx.globalCompositeOperation = 'lighter';   // emission: dense structures glow, the volume stays see-through
     const dz = d.fx ? (z - d.fx.z) * ZR : 0, rz = d.fx && d.fx.r > 0 ? d.fx.r * d.fx.r - dz * dz : 0;
     if (rz > 0) {                                                         // inside the effect sphere the "after" colours replace the "before"
       const r = Math.sqrt(rz);
@@ -147,7 +149,7 @@ export const drawCell = (ctx: CanvasRenderingContext2D, d: CellDraw) => {
     ctx.globalCompositeOperation = 'source-over';
     if (d.scanZ != null && z === Math.floor(d.scanZ)) {
       ctx.globalAlpha = alpha * 0.86; ctx.drawImage(V.tomo[z], 0, 0);
-      ctx.globalAlpha = alpha; ctx.strokeStyle = '#9FE8FF'; ctx.lineWidth = 2.2 / S; ctx.strokeRect(0, 0, NX, NY);
+      ctx.globalAlpha = alpha; ctx.strokeStyle = d.frame ?? '#9FE8FF'; ctx.lineWidth = 2.2 / S; ctx.strokeRect(0, 0, NX, NY);
     }
   }
   ctx.restore();

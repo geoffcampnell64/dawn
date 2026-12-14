@@ -64,7 +64,7 @@ export const Approvals: React.FC<{at: number}> = ({at = AT}) => {
     // the system: a cool cabinet with a slot, papers come out of it
     ctx.fillStyle = '#0E2630'; ctx.fillRect(XS - 70, 560, 150, DESK + 14 - 560);
     ctx.strokeStyle = '#3FA7C9'; ctx.lineWidth = 2; ctx.strokeRect(XS - 70, 560, 150, DESK + 14 - 560);
-    ctx.fillStyle = '#8FE3FF'; ctx.fillRect(XS - 76, 760, 8, 46);
+    ctx.fillStyle = '#A6CFDD'; ctx.fillRect(XS - 76, 760, 8, 46);
     for (let k = 0; k < 9; k++) { ctx.fillStyle = hash(k, Math.floor(t * 6)) > 0.5 ? '#3FA7C9' : '#123B48'; ctx.fillRect(XS - 40 + (k % 3) * 34, 600 + Math.floor(k / 3) * 30, 18, 6); }
     // piles on the desk (stacked papers, slightly ragged), out-pile of approved papers on the left
     const stack = (x: number, n: number, stamped = false) => {
@@ -132,7 +132,7 @@ export const Approvals: React.FC<{at: number}> = ({at = AT}) => {
     <div style={{position: 'absolute', inset: 0, clipPath: 'inset(150px 0 545px 0)'}}>{rows}</div>
     <div style={{position: 'absolute', left: x0, top: 100, fontFamily: F_MACHINE, fontSize: 24, color: MIST}}>decisions proposed by the system</div>
     <div style={{position: 'absolute', left: signX, top: 100, fontFamily: F_MACHINE, fontSize: 24, color: EMB.hot}}>human sign-off</div>
-    <div style={{position: 'absolute', left: XS - 70, top: 520, fontFamily: F_MACHINE, fontSize: 22, color: '#8FE3FF'}}>the system</div>
+    <div style={{position: 'absolute', left: XS - 70, top: 520, fontFamily: F_MACHINE, fontSize: 22, color: '#A6CFDD'}}>the system</div>
     <div style={{position: 'absolute', left: XR2 - 160, top: DESK + 34, fontFamily: F_MACHINE, fontSize: 22, color: EMB.hot, whiteSpace: 'nowrap'}}>the people nominally in charge</div>
     <Caption t="Illustrative" o={0.8} top={44} />
   </AbsoluteFill>;

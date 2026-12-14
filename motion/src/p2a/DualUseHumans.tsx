@@ -240,7 +240,7 @@ export const Handover: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     <div style={{position: 'absolute', left: BX, top: 64, ...mono(18, DIM)}}>NATIONAL COMMAND · USE-OF-FORCE AUTHORITY</div>
     {STAGES.map(([n, name, sub], i) => { const on = i <= stage, cur = i === stage, k = stageK(i);
       return <div key={n} style={{position: 'absolute', left: BX + i * (BW / 4), top: 96, width: BW / 4 - 12, height: 92, boxSizing: 'border-box',
-        border: `2px solid ${on ? DRIFT : RULE}`, background: on ? `rgba(0,212,255,${0.06 + 0.12 * (cur ? k : 0.3)})` : 'transparent'}}>
+        border: `2px solid ${on ? DRIFT : RULE}`, background: on ? `rgba(63,178,212,${0.06 + 0.12 * (cur ? k : 0.3)})` : 'transparent'}}>
         <div style={{position: 'absolute', left: 14, top: 10, ...mono(26, on ? WHITE : DIM)}}>{n} · {name}</div>
         <div style={{position: 'absolute', left: 14, top: 52, ...mono(19, on ? (i === 0 ? EMB.hot : '#BFEFFF') : DIM)}}>{sub}</div>
         {i < 3 && <div style={{position: 'absolute', right: -14, top: 34, ...mono(22, on ? DRIFT : DIM)}}>›</div>}
@@ -284,7 +284,7 @@ export const Handover: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       <div style={{position: 'absolute', left: 18, top: 8, ...mono(16, DIM)}}>WHO HOLDS THE CHOICE · ONE SEAT PER COUNTRY</div>
       {SEATS.map((s, i) => { const k = u01(t, seatAt(i), seatAt(i) + 0.2); const x = 18 + i * 110;
         return <div key={s} style={{position: 'absolute', left: x, top: 44, width: 98, height: 160, border: `2px solid ${k > 0.5 ? DRIFT : EMB.ember}`, boxSizing: 'border-box',
-          background: k > 0.5 ? 'rgba(0,212,255,0.12)' : 'rgba(222,83,30,0.10)'}}>
+          background: k > 0.5 ? 'rgba(63,178,212,0.12)' : 'rgba(222,83,30,0.10)'}}>
           <div style={{position: 'absolute', left: 0, width: 94, top: 10, textAlign: 'center', ...mono(18, WHITE)}}>{s}</div>
           <svg width={94} height={80} style={{position: 'absolute', top: 40}}>
             {k <= 0.5 ? <g><circle cx={47} cy={22} r={11} fill={EMB.ember} /><path d="M29,66 L29,48 Q29,36 47,36 Q65,36 65,48 L65,66 Z" fill={EMB.ember} /></g>

@@ -11,7 +11,7 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import climate from './data/climate.json';
 import {SimTag} from '../lib/SimTag';
 import co2 from './data/co2_mlo.json';
-import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+import {Caption, F_MACHINE, F_NARRATOR, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, W6, WHITE, cue, fade, hash, lerp, smooth, snap, twos, u01, useT} from './kit';
 
 const EM = climate.emis as [number, number][];
 const TP = climate.temp as [number, number][];
@@ -84,14 +84,16 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
   const z = stage === 'history' ? 0 : stage === 'sim' ? smooth(u01(s, C.sim! - 0.3, C.sim! + 1.0)) : 1;
   const a: Ax = {x0: lerp(1850, 1990, z), x1: lerp(2030, 2042.5, z), y0: 0, y1: 50};
   const {xp, yp} = mk(a);
-  const head = stage === 'history' ? lerp(1850.5, E25[0], smooth(u01(s, at + 0.35, C.fortythree! + 1.1))) : E25[0];
+  // visual tells C4 (14 Dec): the pens are drawings, so they advance on twos (`s2`); camera, haze and labels stay on ones
+  const s2 = twos(s);
+  const head = stage === 'history' ? lerp(1850.5, E25[0], smooth(u01(s2, at + 0.35, C.fortythree! + 1.1))) : E25[0];
   const hist = upTo(EMH, head).filter(([x]) => x >= a.x0 - 3);
   // the simulation (dashed), one continuous line from the last measurement: the rise and the level-off on "stay ... thirties",
   // the fall to the end of 2040 on "By 2040 ... tonnes"
-  const simHead = stage === 'sim' ? (s < C.level! - 0.1 ? lerp(E25[0], 2031.5, smooth(u01(s, C.stay! - 0.3, C.up!))) : s < C.then! - 0.1 ? lerp(2031.5, 2035, smooth(u01(s, C.level! - 0.1, C.thirties! + 0.2)))
-    : lerp(2035, 2041, smooth(u01(s, C.then! - 0.1, C.over! + 0.2)))) : stage === 'removal' ? 2041 : E25[0];
+  const simHead = stage === 'sim' ? (s2 < C.level! - 0.1 ? lerp(E25[0], 2031.5, smooth(u01(s2, C.stay! - 0.3, C.up!))) : s2 < C.then! - 0.1 ? lerp(2031.5, 2035, smooth(u01(s2, C.level! - 0.1, C.thirties! + 0.2)))
+    : lerp(2035, 2041, smooth(u01(s2, C.then! - 0.1, C.over! + 0.2)))) : stage === 'removal' ? 2041 : E25[0];
   const simPts = upTo(stage === 'removal' ? SIMG : SIMN, simHead);
-  const remHead = stage === 'removal' ? lerp(2025.5, 2041, smooth(u01(s, C.by! + 0.4, C.year! - 0.3))) : 2025.5;
+  const remHead = stage === 'removal' ? lerp(2025.5, 2041, smooth(u01(s2, C.by! + 0.4, C.year! - 0.3))) : 2025.5;
   const remPts = upTo(SIMR, remHead);
   const histO = stage === 'removal' ? 0.55 : 1;
   const simO = stage === 'removal' ? 0.55 : 1;
@@ -132,7 +134,7 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
       {hazeO > 0 && hazeD && <g clipPath="url(#em)"><g mask="url(#emHazeMask)" opacity={0.66 * hazeO}><g mask="url(#emHazeUpMask)">
         <g transform={`translate(0 ${-hazeRise.toFixed(2)})`}><rect x={P.l} y={P.t - 60} width={P.r - P.l + 4} height={P.b - P.t + 500} filter="url(#emHaze)" /></g>
         <g transform={`translate(0 ${(-hazeRise * 1.8).toFixed(2)})`} opacity={0.75}><rect x={P.l} y={P.t - 60} width={P.r - P.l + 4} height={P.b - P.t + 700} filter="url(#emHaze2)" /></g></g></g></g>}
-      <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={fade(s, at, at + 0.4)} xo={xo} />
+      <Axes a={a} xt={xt.filter((x) => x >= a.x0 && x <= a.x1)} yt={[0, 10, 20, 30, 40, 50]} yl={(v) => `${v}`} o={1} xo={xo} />{/* C2 (14 Dec): the frame is there at the cut (hard cut in) */}
       <g clipPath="url(#em)">
         {hist.length > 1 && <path d={path(hist, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={4} strokeLinejoin="round" opacity={histO} />}
         {stage !== 'history' && <path d={bandPath(simHead, stage === 'removal' ? 3 : 1, stage === 'removal' ? 4 : 2, xp, yp)} fill={HEAT.hot} fillOpacity={0.13 * simO} />}
@@ -160,12 +162,12 @@ export const Emissions: React.FC<{stage: Stage; at: number}> = ({stage, at}) => 
         <line x1={xp(E25[0])} x2={XR} y1={yp(E25[1])} y2={yp(E25[1])} stroke={WHITE} strokeOpacity={0.25} strokeWidth={1} />
       </g>}
     </svg>
-    <Head t="Carbon dioxide put into the air each year" sub="world · billion tonnes of CO₂ · fossil fuels, industry and land use" o={fade(s, at, at + 0.4)} />
+    <Head t="Carbon dioxide put into the air each year" sub="world · billion tonnes of CO₂ · fossil fuels, industry and land use" o={1} />
     {stage === 'history' && <>
       <Lab x={xp(E25[0]) + 22} y={yp(E25[1]) - 30} t="43" size={64} o={fade(s, C.tonnes! - 0.5, C.tonnes! - 0.1)} />
       <Lab x={xp(E25[0]) + 26} y={yp(E25[1]) + 44} t="billion tonnes · 2025" size={20} mono c={MIST} o={fade(s, C.tonnes! - 0.4, C.tonnes!)} />
       <Lab x={xp(1950)} y={yp(E25[1]) - 44} t="more than ever before" size={30} o={fade(s, C.ever! + 0.1, C.ever! + 0.6)} />
-      <Lab x={xp(1990)} y={yp(28) + 10} t="measured" size={22} mono c={MIST} o={fade(s, at + 1.6, at + 2.2)} />
+      <Lab x={xp(1990)} y={yp(28) + 10} t="measured" size={22} mono c={MIST} o={snap(u01(head, 1986, 1990))} />{/* C3: timed by the pen, not the clock */}
     </>}
     {stage !== 'history' && <>
       <Lab x={xp(E25[0]) - 14} y={yp(E25[1]) - 52} t="43 · 2025" size={22} mono c={MIST} right o={histO} />
@@ -215,7 +217,7 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
   const a: Ax = {x0: lerp(1850, 1950, zx), x1: 2030, y0: -0.5, y1: 2.0};
   const {xp, yp} = mk(a);
   const lab24 = 1 - zx;
-  const head = lerp(1850, 2023, smooth(u01(s, at + 0.2, C.tw - 0.15)));
+  const head = lerp(1850, 2023, smooth(u01(twos(s), at + 0.2, C.tw - 0.15)));   // C4: the pen on twos
   const pts = upTo(TP.filter(([x]) => x <= 2023), head);
   const y24 = TP.find(([x]) => x === 2024)![1], y25 = TP.find(([x]) => x === 2025)![1], y26 = TP.find(([x]) => x === 2026)![1];
   const k24 = snap(u01(s, C.tw - 0.1, C.tw + 0.35));
@@ -224,7 +226,7 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       <defs><clipPath id="tp"><rect x={P.l} y={0} width={P.r - P.l + 60} height={H} /></clipPath></defs>
-      <Axes a={a} xt={[1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025].filter((x) => x >= a.x0)} yt={[-0.5, 0, 0.5, 1, 1.5, 2]} yl={(v) => (v > 0 ? `+${v}` : `${v}`)} o={fade(s, at, at + 0.4)} />
+      <Axes a={a} xt={[1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025].filter((x) => x >= a.x0)} yt={[-0.5, 0, 0.5, 1, 1.5, 2]} yl={(v) => (v > 0 ? `+${v}` : `${v}`)} o={1} />{/* C2: there at the cut */}
       {/* sparkle (#98): each year a column of heat from 0 °C to its value, coloured by the anomaly (cool below the 1850-1900 mean,
           ember above, crest at the hottest), soft-edged like a thermal image; the line stays the measurement */}
       <defs><filter id="tpGlow" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="9" /></filter>
@@ -256,7 +258,7 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
       {kr > 0 && [2023, 2024].map((y) => <circle key={y} cx={xp(y)} cy={yp(TP.find(([x]) => x === y)![1])} r={16 + 30 * (1 - kr)} fill="none" stroke={WHITE} strokeWidth={1.5} opacity={kr} />)}
       </g>
     </svg>
-    <Head t="Global surface temperature" sub="°C above 1850-1900 · measured, yearly" o={fade(s, at, at + 0.4)} />
+    <Head t="Global surface temperature" sub="°C above 1850-1900 · measured, yearly" o={1} />
     <Lab x={P.l + 14} y={yp(1.5) - 44} t="1.5 °C" size={30} o={fade(s, C.half, C.deg)} />
     <Lab x={xp(2024) - 30} y={yp(y24) - 120} t="2024" size={44} right o={fade(s, C.tw + 0.2, C.tw + 0.6) * lab24} />
     <Lab x={xp(2024) - 30} y={yp(y24) - 66} t="first calendar year above 1.5" size={24} right o={fade(s, C.first, C.first + 0.5) * lab24} />
@@ -268,7 +270,7 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
       <Lab x={xp(2009)} y={yp(1.2) - 52} t="accelerating" size={36} right o={k2} />
       <Lab x={xp(2023.5)} y={yp(1.95)} t="record heat" size={24} center o={kr} />
     </>}
-    <Lab x={xp(1870)} y={yp(0.75)} t="measured" size={22} mono c={MIST} o={fade(s, at + 1.4, at + 2.0)} />
+    <Lab x={xp(1870)} y={yp(0.75)} t="measured" size={22} mono c={MIST} o={snap(u01(head, 1872, 1880))} />{/* C3: timed by the pen */}
     <Caption t={accel && s > C.hansen - 0.3
       ? 'Hansen et al. 2025, "Global warming has accelerated" (Environment: Sci. & Policy for Sust. Dev.) · trends: least squares on HadCRUT5, this film'
       : 'Met Office HadCRUT5, via Our World in Data · 2024: WMO State of the Global Climate 2024; Copernicus Global Climate Highlights 2024 · linear axis'} o={fade(s, at, at + 0.4)} />
@@ -320,8 +322,9 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
   const C = useMemo(() => ({sim: cue('L133', 'simulation'), conc: cue('L133', 'concentration'), peak: cue('L133', 'peak'), fifty: cue('L133', 'fifty'), nine: cue('L133', 'forty', 1, true),
     then: cue('L133', 'then'), fall: cue('L133', 'fall', 2, true), bring: cue('L133', 'Bringing'), three: cue('L133', 'three'), fifty2: cue('L133', 'fifty', 2, true),
     late: cue('L133', 'late'), eighties: cue('L133', 'eighties', 1, true), far: cue('L133', 'far'), harder: cue('L133', 'harder', 1, true)}), []);
-  const head = lerp(1958.2, XJ, smooth(u01(s, at + 0.5, C.conc + 0.2)));                // the measured record draws from the ground up
-  const simHead = s < C.then ? lerp(XJ, PK.x, smooth(u01(s, C.peak - 0.3, C.nine + 0.1))) : lerp(PK.x, 2041, smooth(u01(s, C.then, C.fall + 0.2)));
+  const s2 = twos(s);                                                                       // C4: the pens on twos
+  const head = lerp(1958.2, XJ, smooth(u01(s2, at + 0.5, C.conc + 0.2)));                // the measured record draws from the ground up
+  const simHead = s2 < C.then ? lerp(XJ, PK.x, smooth(u01(s2, C.peak - 0.3, C.nine + 0.1))) : lerp(PK.x, 2041, smooth(u01(s2, C.then, C.fall + 0.2)));
   const mM = upToX(MLO, head, 1), mD = upToX(MLO, head, 2);
   const sT = simHead > XJ ? upToX(SIM_M, simHead, 1) : [], sS = simHead > XJ ? upToX(SIM_M, simHead, 2) : [];
   const k350 = snap(u01(s, C.three - 0.1, C.fifty2 + 0.3));
@@ -332,7 +335,7 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
   const lab = (x: number, y: number, t: string, o: number, anchor: 'start' | 'middle' | 'end' = 'start', size = 20) =>
     <text x={x} y={y} fill="#E6DDD0" fontSize={size} textAnchor={anchor} fontFamily={MONO} opacity={o} style={{paintOrder: 'stroke'}} stroke="#000" strokeWidth={4} strokeOpacity={0.55}>{t}</text>;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <AbsoluteFill style={{opacity: fade(s, at, at + 0.6)}}>
+    <AbsoluteFill>{/* C2: the photo is there at the cut */}
       <Img src={staticFile('p6/mlo_tower.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H, transform: `scale(${push})`, transformOrigin: `58% ${(HZ / H * 100).toFixed(2)}%`,
         filter: 'saturate(0.42) brightness(0.48) contrast(1.15)'}} />
       {/* deep sky at the top so the lines carry the light; the lava a little crushed */}
@@ -341,7 +344,7 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       <defs><filter id="mloGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter></defs>
       {/* the horizon = 350 ppm: a hairline at first, it brightens left to right on "three hundred and fifty" */}
-      <g opacity={fade(s, at + 0.2, at + 0.8)}>
+      <g>{/* C2: the axes are there at the cut */}
         {/* review #106: a true x axis at 310 ppm (no data below the axis any more); 350 stays the named horizon line */}
         <line x1={MLO_L} x2={MLO_R} y1={my(310)} y2={my(310)} stroke={WHITE} strokeWidth={1.5} strokeOpacity={0.7} />
         {lab(MLO_R + 30, my(310) + 7, '310', 1)}
@@ -369,9 +372,9 @@ export const Ppm: React.FC<{at: number}> = ({at}) => {
       {/* how far back: from the end of the run down to the horizon */}
       <g opacity={kGap}><line x1={mx(xEnd)} x2={mx(xEnd)} y1={my(endV)} y2={lerp(my(endV), HZ, kGap)} stroke={WHITE} strokeWidth={2} />
         <path d={`M${mx(xEnd) - 9},${HZ - 14} L${mx(xEnd)},${HZ} L${mx(xEnd) + 9},${HZ - 14}`} fill="none" stroke={WHITE} strokeWidth={2} opacity={kGap > 0.97 ? 1 : 0} /></g>
-      {lab(mx(1966), my(321) - 18, 'measured here', fade(s, at + 1.4, at + 2.0))}
+      {lab(mx(1966), my(321) - 18, 'measured here', snap(u01(head, 1962, 1966)))}{/* C3: timed by the pen */}
     </svg>
-    <Head t="Carbon dioxide over Mauna Loa" sub="parts per million · measured at this observatory since 1958" o={fade(s, at, at + 0.5)} />
+    <Head t="Carbon dioxide over Mauna Loa" sub="parts per million · measured at this observatory since 1958" o={1} />
     <Lab x={mx(PK.x) + 4} y={my(PK.p) - 92} t={String(Math.round(PK.p / 5) * 5)} size={60} right o={fade(s, C.fifty - 0.2, C.fifty + 0.3)} shadow />
     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 62} t={`peak ${Math.floor(PK.x + 1e-6)} · simulation`} size={20} mono c="#E6DDD0" right o={fade(s, C.nine - 0.2, C.nine + 0.3)} shadow />
     <Lab x={mx(PK.x) + 20} y={my(PK.p) + 90} t="then starts to fall" size={20} mono c="#E6DDD0" right o={fade(s, C.then, C.fall)} shadow />

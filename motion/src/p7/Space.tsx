@@ -8,7 +8,7 @@ import climate from './data/climate.json';
 import {SimTag} from '../lib/SimTag';
 import {THINK_LABEL, THINK_X as THINK_SHARED} from '../lib/series';
 import labourData from '../data/labour.json';
-import {Caption, EMB, F_MACHINE, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, cueAfter, cueAny, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, F_MACHINE, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, cueAfter, cueAny, fade, hash, lerp, smooth, snap, twos, u01, useCanvas, useT} from './kit';
 
 // ======================= P7-018/019a · L143 "Further out, the Sun's own gravity bends light. About five hundred and fifty times farther
 // from the Sun than Earth is, that bending brings a distant star system into focus." (pending re-take: "the Sun itself becomes a
@@ -36,7 +36,7 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
   const s = Math.exp(lerp(Math.log(S0), Math.log(S1), z));
   const xAU = (au: number) => SX + au * s;
   const rSun = Math.max(R_SUN * s, 7);
-  const rays = smooth(u01(t, at + 0.4, C.bends + 0.5));               // light drawn in from the left
+  const rays = smooth(u01(twos(t), at + 0.4, C.bends + 0.5));         // light drawn in from the left (C4, 14 Dec: on twos; the zoom stays on ones)
   const conv = fade(t, C.lightIn - 0.2, C.focus);                        // the focal line lights
   const craft = fade(t, C.focus - 0.8, C.focus);
   const F_END = 547 * S1;                                                // the b = 1 focus, px from the Sun at the end (held on screen)
@@ -79,7 +79,7 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
   const bar = niceBar(s);
   const fx = SX + Math.min(547 * s, F_END);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}
-    <Head t={C.scope > 0 && C.scope < C.bends ? 'The Sun as a telescope' : 'The Sun bends light'} sub="to scale, zooming out · bend angles exaggerated" o={fade(t, at, at + 0.5)} />
+    <Head t={C.scope > 0 && C.scope < C.bends ? 'The Sun as a telescope' : 'The Sun bends light'} sub="to scale, zooming out · bend angles exaggerated" o={1} />{/* C2 (14 Dec): there at the cut */}
     <Lab x={SX} y={SY + Math.max(R_SUN * s, 7) + 30} t="the Sun" size={22} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
     <Lab x={40} y={SY - 150} t="light from a distant star system, far behind the Sun" size={20} mono c={HEAT.crest} o={fade(t, at + 0.5, at + 1.0) * (1 - fade(t, C.about, C.about + 0.5))} />
     <Lab x={SX + 100} y={SY + 120} t="gravity bends the light that grazes the Sun" size={30} o={fade(t, C.bends - 0.2, C.bends + 0.3) * (1 - fade(t, C.about, C.about + 0.4))} />
@@ -218,7 +218,7 @@ export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
     <Caption t="Europa Clipper (2030), JUICE (2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter (planned), New Horizons · interstellar probes: JHU APL study for NASA · solar-lens test mission: NASA JPL study · Voyagers: Dec 2026" top={250} o={fade(t, at + 0.3, at + 0.8)} />
   </AbsoluteFill>;
 };
-const COOL_P = '#3FA7C9', COOL_HI_P = '#8FE3FF';
+const COOL_P = '#3FA7C9', COOL_HI_P = '#A6CFDD';
 
 // ======================= P7-021 · L145 "Around 2040, machines pass people in physical work too, and the gap this film has lived in closes."
 // Batch 4 (Geoff; dataviz pass): the timeline showed nothing. Now the actual data, one linear axis: physical work per year, people
@@ -239,7 +239,7 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
   const C = useMemo(() => ({around: cueAny('L145', ['Around', 'By'], at + 0.2), pass: cueAny('L145', ['pass'], at + 2.2), physical: cueAny('L145', ['physical'], at + 2.9),
     gap: cueAny('L145', ['gap'], at + 4.7), closes: cueAny('L145', ['closes', 'close'], at + 6.1)}), [at]);
   const xp = (x: number) => G.l + ((x - G.x0) / (G.x1 - G.x0)) * (G.r - G.l), yp = (v: number) => G.b - ((v - G.y0) / (G.y1 - G.y0)) * (G.b - G.t);
-  const head = lerp(2027, G.x1, smooth(u01(t, at + 0.1, C.pass + 0.25)));          // the lines draw to the crossover on "pass", then on
+  const head = lerp(2027, G.x1, smooth(u01(twos(t), at + 0.1, C.pass + 0.25)));    // the lines draw to the crossover on "pass", then on (C4: on twos)
   const headX = Math.min(head, G.x1);
   const line = (key: 'human_physical_Thr' | 'robot_physical_Thr') => { const pts: string[] = []; for (let y = 2027; y <= headX + 1e-6; y += 0.1) pts.push(`${xp(y).toFixed(1)},${yp(lerpY(key, Math.min(y, headX))).toFixed(1)}`);
     return pts.length > 1 ? 'M' + pts.join(' L') : ''; };
@@ -279,7 +279,7 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
       <rect x={bandL} y={RY - 6} width={Math.max(0, xp(PHYS_X) - bandL)} height={12} fill="#D03A1F" opacity={fade(t, at + 0.3, at + 0.8) * (1 - gold * 0.9)} />
       <circle cx={xp(PHYS_X)} cy={RY} r={8 + 10 * gold} fill="#E8A64A" opacity={gold} />
     </svg>
-    <Head t="Physical work, people and machines" sub="trillion hours a year · simulation, typical run that goes well" o={fade(t, at, at + 0.5)} />
+    <Head t="Physical work, people and machines" sub="trillion hours a year · simulation, typical run that goes well" o={1} />{/* C2 (14 Dec): there at the cut */}
     <SimTag at={0.3} />
     <Lab x={xp(2030.5)} y={yp(lerpY('human_physical_Thr', 2030.5)) - 48} t="people" size={26} mono c={EMB.hot} o={fade(t, at + 0.4, at + 0.9)} />
     <Lab x={xp(Math.min(headX, 2041.6)) + 12} y={yp(lerpY('robot_physical_Thr', Math.min(headX, 2041.6))) - 12} t="machines" size={26} mono c="#3FA7C9" o={fade(t, at + 0.8, at + 1.3)} />
@@ -311,7 +311,7 @@ export const Co2: React.FC<{at: number}> = ({at}) => {
   const a = {x0: 1955, x1: lerp(2042, 2300, zx), y0: 280, y1: 470};
   const xp = (x: number) => P.l + ((x - a.x0) / (a.x1 - a.x0)) * (P.r - P.l), yp = (v: number) => P.b - ((v - a.y0) / (a.y1 - a.y0)) * (P.b - P.t);
   const path = (pts: [number, number][]) => pts.map(([x, v], i) => `${i ? 'L' : 'M'}${xp(x).toFixed(1)},${yp(v).toFixed(1)}`).join('');
-  const kd = smooth(u01(t, C.brought - 0.2, C.down + 0.5));
+  const kd = smooth(u01(twos(t), C.brought - 0.2, C.down + 0.5));       // C4 (14 Dec): the range is drawn on twos; the zoom-out (zx) stays on ones
   const yEnd = SEND[0] + 250 * kd;                                                // the range drawn left to right
   const band = (() => { const up: string[] = [], lo: string[] = [];
     for (let y = SEND[0]; y <= yEnd + 1e-6; y += 2) { const yy = Math.min(y, yEnd); up.push(`${xp(yy).toFixed(1)},${yp(down(250, yy)).toFixed(1)}`); lo.unshift(`${xp(yy).toFixed(1)},${yp(down(100, yy)).toFixed(1)}`); }

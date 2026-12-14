@@ -17,7 +17,12 @@ const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0
 const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 const EMBER = ['#3a0f08', '#6d241c', '#ae2e1f', '#de531e', '#e46c26'];
 // G9 (Review 6): source lines sit under the chart title (third line of the title block), never in the subtitle band
-const Caption: React.FC<{lines: string[]}> = ({lines}) => <>{lines.map((t, i) => <Tag key={i} x={110} y={194 + i * 22} t={t} size={16} c={K.mist} mono />)}</>;
+// visual tells E1 (14 Dec): read once, then recede to 45 % 3.5-4.5 s into the shot; `hold` opts out
+const RECEDE = (sec: number) => 1 - 0.55 * (sec <= 3.5 ? 0 : sec >= 4.5 ? 1 : (sec - 3.5) * (sec - 3.5) * (3 - 2 * (sec - 3.5)));
+const Caption: React.FC<{lines: string[]; hold?: boolean}> = ({lines, hold = false}) => {
+  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
+  return <g opacity={k}>{lines.map((t, i) => <Tag key={i} x={110} y={194 + i * 22} t={t} size={16} c={K.mist} mono />)}</g>;
+};
 
 // ---- the ink web: a fixed field of clustered nodes over a box; any region draws just the nodes inside it ----
 type Web = {x: Float32Array; y: Float32Array; c: Uint8Array; cl: Int16Array; nb: Int32Array; cx: number[]; cy: number[]};
@@ -192,15 +197,16 @@ if (WEEKS_END < 4.5 || WEEKS_END >= 5.5) throw new Error(`A11 payoff wording ("a
 if (LAST.v < 2 * WD) throw new Error('A11: last measurement is not more than two working days');
 export const ChartMetr: React.FC = () => {
   const frame = useCurrentFrame(), s = frame / FPS, P = MP;
+  const s2 = (frame - (frame % 2)) / FPS;          // visual tells C4 (14 Dec): the pens (points, fit, dashed run) on twos; the y zoom on ones
   const gens = useMemo(buildGens, []);
   const z = yMaxAt(s);
   const xp = mxp, yp = (v: number) => P.b - (v / z) * MH;
   // the measured frontier: arrived points, the newest segment growing over 0.12 s
-  const arrived = PTS.map((p, i) => ({p, a: c01((s - A11_ARR[i]) / 0.12)})).filter((q) => q.a > 0);
+  const arrived = PTS.map((p, i) => ({p, a: c01((s2 - A11_ARR[i]) / 0.12)})).filter((q) => q.a > 0);
   const poly = arrived.map(({p, a}, j) => { if (a >= 1 || j === 0) return {x: p.x, v: p.v}; const b = arrived[j - 1].p; return {x: b.x + (p.x - b.x) * a, v: b.v + (p.v - b.v) * a}; });
   const polyV = (x: number) => { for (let j = 1; j < poly.length; j++) if (x <= poly[j].x) { const a = poly[j - 1], b = poly[j]; return x < a.x ? -1 : a.v + ((b.v - a.v) * (x - a.x)) / (b.x - a.x); } return -1; };
-  const f1 = c01((s - T_FIT) / 0.7), fitHead = FIT_X0 + (LAST.x - FIT_X0) * (1 - Math.pow(1 - f1, 2));
-  const dashOn = s >= D0, dashHead = dashOn ? dashHeadAt(s) : LAST.x;
+  const f1 = c01((s2 - T_FIT) / 0.7), fitHead = FIT_X0 + (LAST.x - FIT_X0) * (1 - Math.pow(1 - f1, 2));
+  const dashOn = s2 >= D0, dashHead = dashOn ? dashHeadAt(s2) : LAST.x;
   const canvas = useCanvas((ctx) => {
     if (poly.length < 2 && !dashOn) return;
     ctx.beginPath(); ctx.rect(P.l, P.t - 24, P.r - P.l + 40, MH + 24); ctx.clip();

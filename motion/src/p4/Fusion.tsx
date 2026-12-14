@@ -14,17 +14,17 @@ import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remoti
 import * as THREE from 'three';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {INKS} from '../abstract/Neural';
-import {Clip, H, SRC_Y, STEEL, SimTag, Source, W, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+import {Clip, FPS, H, RECEDE, SRC_Y, STEEL, SimTag, Source, W, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 import {F12_PLASMA} from './supplied';
 
-const Src: React.FC<{t: string}> = ({t}) => <Tag x={110} y={SRC_Y} t={t} size={17} c={K.mist} mono />;
+const Src: React.FC<{t: string; hold?: boolean}> = ({t, hold = false}) => <g opacity={hold ? 1 : RECEDE(useCurrentFrame() / FPS)}><Tag x={110} y={SRC_Y} t={t} size={17} c={K.mist} mono /></g>;   // E1: recedes
 
 export const Hot: React.FC = () => {
   const s = useT(), tP = cue('L101', 'many'), tS = cue('L101', "Sun's");
   const p = snap((s - tP) / 1.0), q = snap((s - tS) / 0.6), o = fade(s, tP - 0.3, tP + 0.2);
   const x = 1700, y0 = 820, y1 = 300, yv = (v: number) => y0 - (v / 150) * (y0 - y1);
   return <AbsoluteFill style={{background: '#000'}}>
-    <Clip src={F12_PLASMA.src} from={F12_PLASMA.from} rate={F12_PLASMA.rate} push={0.05} />
+    <Clip src={F12_PLASMA.src} from={F12_PLASMA.from} rate={F12_PLASMA.rate} push={0} />
     <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 22%, rgba(0,0,0,0) 40%)', opacity: o}} />
     <Svg><g opacity={o}>
       <rect x={x - 9} y={y1 - 10} width={18} height={y0 - y1 + 20} rx={9} fill="none" stroke="#FFFFFF" strokeOpacity={0.7} strokeWidth={2} />

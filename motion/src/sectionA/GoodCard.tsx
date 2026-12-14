@@ -11,6 +11,7 @@ import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
 import '@fontsource-variable/newsreader/opsz.css';
 import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
+import {HandHighlight} from '../lib/handHighlight';
 import {compClock} from './warpA';
 
 const fontWait = delayRender('newsreader roman');
@@ -37,15 +38,17 @@ const camAt = (s: number) => {
 };
 
 // the film's highlighter (PaperPages.tsx): fluorescent yellow, a little wider than the type, sweeping left to right
-const Hl: React.FC<{p: number; children: React.ReactNode}> = ({p, children}) => <span style={{whiteSpace: 'nowrap', padding: '0 6px', margin: '0 -6px',
-  backgroundImage: 'linear-gradient(rgba(255,234,0,0.62), rgba(255,234,0,0.62))', backgroundRepeat: 'no-repeat', backgroundSize: `${100 * easeInOut(clamp01(p))}% 92%`,
-  backgroundPosition: '0 60%', borderRadius: 4}}>{children}</span>;
+// visual tells F1 (14 Dec): a chisel-tip stroke (lib/handHighlight, fitted to the span) replaces the CSS background box; the same
+// box as before (92 % of the line, sitting at 60 %), the ink under the type (multiply)
+const Hl: React.FC<{p: number; children: React.ReactNode}> = ({p, children}) => <span style={{whiteSpace: 'nowrap', padding: '0 6px', margin: '0 -6px', position: 'relative'}}>
+  <span style={{position: 'absolute', left: 0, right: 0, top: '6%', bottom: '2%'}}><HandHighlight w={380} h={45} u={clamp01(p)} seed={4301} color="255,234,0" alpha={0.62} fit /></span>
+  <span style={{position: 'relative'}}>{children}</span></span>;
 
 export const GoodCard: React.FC = () => {
   const s = useCurrentFrame() / FPS, c = camAt(s);
   const a = PAGE.rot * Math.PI / 180, dx = c.x - PW / 2, dy = c.y - PH / 2;        // the camera's page point on the stage, with the page's tilt
   const sx = PAGE.x + PW / 2 + dx * Math.cos(a) - dy * Math.sin(a), sy = PAGE.y + PH / 2 + dx * Math.sin(a) + dy * Math.cos(a);
-  const hl = (s - HL0) / (HL1 - HL0);
+  const hl = (Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS - HL0) / (HL1 - HL0);   // C4: the sweep on twos
   const capO = clamp01((s - 0.2) / 0.5);
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translate(${960 - sx * c.k}px, ${540 - sy * c.k}px) scale(${c.k})`, transformOrigin: '0 0'}}>

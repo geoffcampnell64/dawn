@@ -11,7 +11,7 @@ import {AbsoluteFill} from 'remotion';
 import {F_MACHINE, F_NARRATOR} from '../lib/theme';
 import {EMBER, MIST, PAPER, hash, useCanvas} from './kit';
 
-const COOL = '#9FE8FF', UI = `${F_NARRATOR}, "Noto Sans", sans-serif`;
+const COOL = '#B4D6E2', UI = `${F_NARRATOR}, "Noto Sans", sans-serif`;
 const Title: React.FC<{t: string; sub: string}> = ({t, sub}) => <div style={{position: 'absolute', left: 110, top: 56}}>
   <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 52, color: PAPER}}>{t}</div>
   <div style={{fontFamily: F_MACHINE, fontSize: 21, color: MIST, marginTop: 6}}>{sub}</div></div>;
@@ -91,7 +91,7 @@ export const OptB: React.FC = () => {
       {['Jan 2031', 'Jul 2031', 'Jan 2032', 'Jun 2032'].map((t, i) => <text key={t} x={xp([0, 6, 12, 17][i])} y={Y0 + SER.length * RH} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={16}>{t}</text>)}
     </svg>
     {/* the finding */}
-    <div style={{position: 'absolute', left: 1360, top: 220, width: 470, padding: '20px 22px', borderRadius: 10, background: 'rgba(159,232,255,0.08)', border: `1.5px solid ${COOL}`, fontFamily: F_MACHINE, color: PAPER}}>
+    <div style={{position: 'absolute', left: 1360, top: 220, width: 470, padding: '20px 22px', borderRadius: 10, background: 'rgba(180,214,226,0.08)', border: `1.5px solid ${COOL}`, fontFamily: F_MACHINE, color: PAPER}}>
       <div style={{fontSize: 16, color: COOL, letterSpacing: '0.1em'}}>AI · ACROSS 6 SOURCES</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, marginTop: 10, lineHeight: 1.15}}>Early kidney decline, likely</div>
       <div style={{fontSize: 16, color: MIST, marginTop: 14, lineHeight: 1.5}}>eGFR −11 in 18 months · albumin rising · BP up 9 mmHg · waking at night more · daily ibuprofen. Each value is still in range, so no single visit would flag it.</div>
@@ -134,7 +134,7 @@ export const OptC: React.FC = () => {
         <div style={{fontSize: 15, color: MIST, letterSpacing: '0.1em'}}>STANDARD READ</div>
         <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, marginTop: 6}}>Sinus rhythm, 70 bpm</div>
         <div style={{fontSize: 16, color: MIST, marginTop: 4}}>no acute changes · "normal ECG"</div></div>
-      <div style={{padding: '14px 18px', borderRadius: 10, border: `1.5px solid ${COOL}`, background: 'rgba(159,232,255,0.08)', marginTop: 18}}>
+      <div style={{padding: '14px 18px', borderRadius: 10, border: `1.5px solid ${COOL}`, background: 'rgba(180,214,226,0.08)', marginTop: 18}}>
         <div style={{fontSize: 15, color: COOL, letterSpacing: '0.1em'}}>AI READ</div>
         <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, marginTop: 6, lineHeight: 1.15}}>Weak heart pump likely</div>
         <div style={{fontSize: 16, color: PAPER, marginTop: 6}}>ejection fraction under 40% · probability 0.86</div>

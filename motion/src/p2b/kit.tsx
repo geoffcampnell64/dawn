@@ -29,14 +29,29 @@ export const STEEL = '#AFB7C2', STEEL_D = '#7A8498';                            
 // span time (s) of the current frame inside a shot that starts at `at` (span s)
 export const useT = (at: number) => at + useCurrentFrame() / FPS;
 
+// visual tells C1 (14 Dec, from the p6/kit prototype): a motion vocabulary instead of one curve for everything.
+//   snap   (above) things that are stated: numbers, ticks, markers. 3-5 frames, hard ease-out.
+//   settle things that land and stay: labels, panels. Fast off, long cubic tail (for draws over ~3 s prefer 1-(1-t)^2).
+//   drift  camera and fields: smooth (in-out), seconds long.
+//   twos   a drawing being drawn: time advances in 2-frame steps (12 drawings a second, as hand animation). Never on camera
+//          moves, pans or fields.
+export const settle = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+export const drift = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const twos = (s: number) => Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS;      // quantise a time (s) to 12 fps
+export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      // span time on twos (useT for drawings)
+
 // small mono source caption. G9 (docs/viz_audit.md §5, 11 Dec): out of the subtitle band. Default: one line under the
 // title block, top-left (x 110, y 172; titles and footage labels sit at x 110, y 64). `tr`: top-right, right-aligned under
 // the SIMULATION tag's place (x 1856, y 92). `top` moves it for a frame whose top-left is taken.
-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW}) => (
-  <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
-    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o,
-    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>
-);
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false}) => {
+  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
+  return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
+    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o * k,
+    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
+};
 // a direct label on footage (narrator voice). G9: top-left, where the chart titles sit (x 110, y 64); `y` kept for old calls
 export const Label: React.FC<{t: string; o?: number; y?: number}> = ({t, o = 1}) => (
   <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: WHITE, opacity: o,
@@ -44,7 +59,8 @@ export const Label: React.FC<{t: string; o?: number; y?: number}> = ({t, o = 1})
 );
 
 // real footage: slow push (house rule: slow camera); `from` = seconds into the source; `grade` = CSS filter string
-export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; filter?: string}> = ({src, from = 0, push = 0.05, origin = '50% 50%', rate = 1, filter}) => {
+// visual tells G1 (14 Dec): real footage already moves, so it gets no added push by default; pass `push` only to move toward a named detail
+export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; filter?: string}> = ({src, from = 0, push = 0, origin = '50% 50%', rate = 1, filter}) => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), k = 1 + push * f / Math.max(1, durationInFrames - 1);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: origin, filter}}>
@@ -90,7 +106,7 @@ export const cue = (L: string, w: string, n = 1, end = false) => {
 };
 
 // the drifted-goal ink and the mind helpers (copied from p2a/Takeoff so the rhyme uses the same rule; folders stay independent)
-export const DRIFT = '#00D4FF';
+export const DRIFT = '#3FB2D4';      // (was #00D4FF; toned 14 Dec, visual tells B1/B2) the drifted goal: an ink that belongs to none of the seven
 export const driftIndex = (m: ReturnType<typeof buildMind>) => {
   const cnt = new Array(INKS.length).fill(0); let n = 0;
   for (let i = 0; i < m.col.length; i++) if (m.neuron[i]) { cnt[m.col[i]]++; n++; }

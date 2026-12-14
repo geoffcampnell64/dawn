@@ -45,7 +45,7 @@ export const SHOTS: Shot[] = [
   // L89 "Part Four. The Engine."
   {id: '001', at: 0, end: CARD_END, el: () => <PartCard />},          // exit: cool-down + micro-descent (cardout/CardExit), on top of 002
   // L91 "Through the 2030s, the limit on AI is electricity,"
-  {id: '002', at: NEXT_IN, end: B.race, el: () => <Clip src="p4/lines_plants.mp4" push={0.05} />},
+  {id: '002', at: NEXT_IN, end: B.race, el: () => <Clip src="p4/lines_plants.mp4" push={0.05} />},   // G1 exception: under the card exit (cardout/CardExit), kept as approved
   // "because chips can be built faster than the power plants to run them." (Review 6: a second shot under the limit)
   {id: '002b', at: B.race, end: B.today, el: () => <Race />},
   // "Today the world's data centres ... About a quarter of it goes to AI." (the world, China's plants, the terawatt discs)
@@ -57,11 +57,11 @@ export const SHOTS: Shot[] = [
   // "and much of the American build-out is doing exactly that." 14 Dec: Geoff's supplied clip F31 (PBS Terra; credit in the description
   // only), the thermal-camera aerial of a data centre's gas power plant, its exhaust stack glowing hot (3.5 s of the 4.67 s thermal part;
   // the daylight stack after the source's cut is not needed). Conformed 23.976 -> 24 fps (tools/edit/supplied_14dec_media.py).
-  {id: '004b', at: B.stack, end: B.bet, el: () => <Clip src="p4/sup_stack_thermal.mp4" from={0.2} push={0.03} origin="52% 50%" />},
+  {id: '004b', at: B.stack, end: B.bet, el: () => <Clip src="p4/sup_stack_thermal.mp4" from={0.2} push={0} origin="52% 50%" />},
   // "The bet is ... the carbon from the takeoff stays in the air for centuries." (one CO2 stock, two futures)
   {id: '005', at: B.bet, end: B.l95, el: () => <Bet />},
   // L95 "In this version the clean build-out comes fast, and solar leads it." (Review 6: a real modern panel, not silhouettes)
-  {id: '006', at: B.l95, end: B.price, el: () => <Clip src="p4/r6_solar_s24.mp4" push={0.05} />},
+  {id: '006', at: B.l95, end: B.price, el: () => <Clip src="p4/r6_solar_s24.mp4" push={0} />},
   // "A solar panel is a factory product ... the cheapest electricity there has ever been." (panel price, then electricity price)
   {id: '007', at: B.price, end: B.fleet, el: () => <Price />},
   // "The world's solar fleet passed three terawatts ... under a tenth of the world's electricity in 2025."
@@ -74,12 +74,12 @@ export const SHOTS: Shot[] = [
     <Label at={cue('L95', 'robots', 1)} t="robots install solar" sub="the amount built each year: more than tenfold by 2040" until={B.forty - 0.06} /><SimTag at={cue('L95', 'robots', 1)} busy /></>},
   // "Solar becomes the world's largest source of electricity, supplying nearly half of it."
   // (14 Dec: opens at the end of "forty." with the same Pixabay field re-trimmed 0.7 s earlier, solar_field_r7.mp4)
-  {id: '010', at: B.forty, end: B.hour, el: () => <><Clip src="p4/solar_field_r7.mp4" push={0.05} />
+  {id: '010', at: B.forty, end: B.hour, el: () => <><Clip src="p4/solar_field_r7.mp4" push={0} />
     <Label at={cue('L95', 'becomes')} t="solar: the largest source of electricity" sub="nearly half, by 2040" until={B.hour - 0.04} /><SimTag at={cue('L95', 'becomes')} busy /></>},
   // "Hour by hour, AI forecasts weather and demand, and it balances that much sunshine against millions of loads every second."
   {id: '011', at: B.hour, end: B.cheap, el: () => <Forecast />},
   // "Cheap sodium batteries, built from one of the most abundant elements on Earth, carry the power through the night." (kept Seedream)
-  {id: '012', at: B.cheap, end: B.by, el: () => <><Still25 img="p4/bess.jpg" push={0.07} drift={[0.012, 0.003]} />
+  {id: '012', at: B.cheap, end: B.by, el: () => <><Still25 img="p4/bess.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}
     <Label at={cue('L95', 'sodium')} t="sodium-ion batteries" sub="sodium: about 2.4% of Earth's crust, extracted from salt" until={B.by - 0.02} /></>},
   // "By the mid-2030s the best batteries hold twice as much energy per kilogram as today's," (the cell and the shift clock)
   {id: '013', at: B.by, end: R5.truck, el: () => <WhKg />},
@@ -117,10 +117,10 @@ export const SHOTS: Shot[] = [
   // "Further out, after 2040, is the reversible computer ... throw away as heat."
   {id: '025', at: B.further, end: B.fusion, el: () => <Reversible />},
   // L101 "Fusion is the longer-term prize." (Review 6: open on large fusion infrastructure: the National Ignition Facility's target bay)
-  {id: '026a', at: B.fusion, end: B.sea, el: () => <><Clip src={F13_NIF.src} from={F13_NIF.from} rate={F13_NIF.rate} push={0.04} />
+  {id: '026a', at: B.fusion, end: B.sea, el: () => <><Clip src={F13_NIF.src} from={F13_NIF.from} rate={F13_NIF.rate} push={0} />
     <Label at={B.fusion + 0.2} t="fusion experiments today" sub="the National Ignition Facility, Livermore, California" until={B.sea - 0.05} /></>},
   // "Its fuel comes from seawater"
-  {id: '026', at: B.sea, end: B.li, el: () => <Clip src="p4/sea.mp4" push={0.04} />},
+  {id: '026', at: B.sea, end: B.li, el: () => <Clip src="p4/sea.mp4" push={0} />},
   // "and lithium, and it produces no carbon and very little long-lived waste." (Review 6: lithium metal, not the drying ponds)
   {id: '027', at: B.li, end: B.hard, el: () => <><Push img="p4/r6_lithium.jpg" k0={1.04} k1={1.12} origin="55% 55%" />
     <Label at={B.li + 0.2} t="lithium" sub="a soft metal, kept under oil: it reacts with air and water" until={B.hard - 0.05} deep /></>},
@@ -137,7 +137,7 @@ export const SHOTS: Shot[] = [
   {id: '031', at: B.plants, end: P4_END, el: () => <>
     {J5 === 'heat'
       ? <HeatLead part={5}><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0.1} origin="40% 50%" /></HeatLead>
-      : <Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0.04} origin="40% 50%" />}
+      : <Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0} origin="40% 50%" />}
     <Label at={B.plants + 0.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s" until={P4_END - (J5 === 'heat' ? 2.0 : 0.4)} deep />
     <Fade until={J5 === 'heat' ? P4_END - 2.0 : 1e9}><SimTag at={B.plants + 0.3} busy /><Source t={F11_ITER_PIT.caption} /></Fade></>},
 ];

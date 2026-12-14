@@ -5,6 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ChartAeci} from './Charts';
 import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
+import {HandHighlight, hlTwos} from '../lib/handHighlight';
 import {compClock} from './warpA';
 
 const PW = 1800, PH = 2330;
@@ -30,9 +31,10 @@ const PageEl: React.FC<{p: Page; s: number; z: number}> = ({p, s, z}) => {
     boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)'}}>
     <Img src={staticFile(p.src)} style={{width: '100%', filter: 'brightness(0.95) contrast(1.03)'}} />
     {(p.hl ?? []).map((h, i) => {
-      const u = easeInOut(Math.max(0, Math.min(1, (s - h.t) / h.d)));
-      return <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 4) * k, width: (h.w + 16) * k * u, height: (h.h + 8) * k,
-        background: 'rgba(255,234,0,0.62)', mixBlendMode: 'multiply', borderRadius: 4 * k}} />;
+      // visual tells F1 + C4 (14 Dec): a chisel-tip stroke (lib/handHighlight) on twos replaces the rounded box swept on easeInOut
+      const u = Math.max(0, Math.min(1, (hlTwos(s) - h.t) / h.d));
+      return u > 0 ? <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 4) * k, width: (h.w + 16) * k, height: (h.h + 8) * k}}>
+        <HandHighlight w={(h.w + 16) * k} h={(h.h + 8) * k} u={u} seed={Math.round(h.x * 7 + h.y)} color="255,234,0" alpha={0.62} /></div> : null;
     })}
     {p.dof && <>                                                     {/* shallow focus: only the band that matters is sharp */}
       <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: p.dof[0] * k, backdropFilter: `blur(${p.dof[2]}px)`}} />

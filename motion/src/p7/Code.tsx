@@ -13,7 +13,7 @@ import {buildPerson, drawPerson, type Person} from '../abstract/People';
 import {useNightGround} from '../lib/nightGround';
 import {Caption, EMB, F_MACHINE, F_NARRATOR, H, Head, Lab, LINE, MIST, STEEL, TODAY, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
-export const DRIFT = '#00D4FF';    // the drifted goal (p2a/kit): an ink that belongs to none of the seven
+export const DRIFT = '#3FB2D4';    // the drifted goal (p2a/kit): an ink that belongs to none of the seven
 const driftIndex = (m: ReturnType<typeof buildMind>) => {
   const cnt = new Array(INKS.length).fill(0); let n = 0;
   for (let i = 0; i < m.col.length; i++) if (m.neuron[i]) { cnt[m.col[i]]++; n++; }

@@ -17,7 +17,7 @@ import {Svg, Tag} from '../charts/ChartKit';
 import dots from './europe_dots_v2.json';
 import terr from './terrain.json';
 import routes from './routes.json';
-import {DAY, DayTitle, EMB, H, HEAT, SOL, SRC_Y, SimTag, W, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+import {DAY, DayTitle, EMB, H, HEAT, SOL, SRC_Y, SimTag, W, cue, fade, hash, lerp, smooth, snap, twos, u01, useT} from './kit';
 
 const borders = mesh(countries50 as never, (countries50 as never as {objects: {countries: never}}).objects.countries) as never;
 const land = feature(countries50 as never, (countries50 as never as {objects: {land?: never; countries: never}}).objects.countries) as never;
@@ -227,7 +227,7 @@ export const Route: React.FC = () => {
   rig.camera.up.set(0, 1, 0); if (pitch > 0.001) rig.camera.up.set(0, 0, 1); rig.camera.lookAt(tgt); rig.camera.updateMatrixWorld(); rig.camera.updateProjectionMatrix();
   const scr = (v3: THREE.Vector3): [number, number] => { const p = v3.clone().project(rig.camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
   const day = Math.min(7, 1 + Math.floor(Math.max(0, s - C.survey) / ((C.week - C.survey) / 7)));
-  const searchU = u01(s, C.survey - 0.2, C.week), chosen = smooth(u01(s, C.week - 0.4, C.week + 0.4));
+  const searchU = u01(twos(s), C.survey - 0.2, C.week) /* C4: drawn in on twos */, chosen = smooth(u01(s, C.week - 0.4, C.week + 0.4));
   useLayoutEffect(() => {
     if (!dem) return;
     rig.cands.forEach((l, i) => { const on = searchU > i / 60 * 0.85, flick = 0.35 + 0.45 * hash(i, Math.floor(s * 6));

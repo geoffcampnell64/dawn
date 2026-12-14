@@ -9,9 +9,9 @@ import {Svg, Tag} from '../charts/ChartKit';
 import lawson from './lawson.json';
 import price from './price.json';
 import sim from './sim.json';
-import {DAY, DayTitle, HEAT, Placeholder, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
+import {DAY, DayTitle, FPS, HEAT, Placeholder, RECEDE, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
 
-const Src: React.FC<{t: string; c?: string}> = ({t, c = DAY.mute}) => <Tag x={110} y={SRC_Y} t={t} size={17} c={c} mono />;
+const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean}> = ({t, c = DAY.mute, size = 17, hold = false}) => <g opacity={hold ? 1 : RECEDE(useCurrentFrame() / FPS)}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>;   // E1: recedes
 const pathOf = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
 const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
 
@@ -381,7 +381,7 @@ export const Grid80: React.FC = () => {
       <div style={{fontFamily: 'inherit'}} />
     </div>
     <DayTitle t="Power lines" sub="lengths to scale · the Earth to the Sun" c="#EDF2F7" c2="#9FB0C2" />
-    <Svg><Tag x={110} y={SRC_Y} t="IEA, Electricity Grids and Secure Energy Transitions (2023): ~80 million km added or refurbished by 2040, equal to the existing grid · Earth–Sun 149.6 million km" size={18} c="#8FA2B6" mono /></Svg>
+    <Svg><Src c="#8FA2B6" t="IEA, Electricity Grids and Secure Energy Transitions (2023): ~80 million km added or refurbished by 2040, equal to the existing grid · Earth–Sun 149.6 million km" size={18} /></Svg>
   </AbsoluteFill>;
 };
 

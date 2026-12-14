@@ -29,7 +29,7 @@ const Steps: React.FC<{s: number; steps: [number, string, string?][]; end?: numb
 
 // ======================= P5-002 · N55 "people still do most of the world's physical work" =======================
 export const HighRise: React.FC<P> = ({at}) => { const s = useT(at), tP = cue('L105', 'physical');
-  return <F><Clip src="p5/highrise.mp4" push={0.04} origin="45% 45%" /><Floor />
+  return <F><Clip src="p5/highrise.mp4" push={0.04} origin="45% 45%" />{/* G1 exception: under the card exit (cardout/CardExit), kept as approved */}<Floor />
     <Label t="physical work: still mostly people" o={fade(s, tP - 0.2, tP + 0.3)} /></F>; };
 
 // ======================= P5-004 · N56 special economic zones at deepwater ports: Jebel Ali from the ISS =======================
@@ -143,11 +143,11 @@ export const ZoneFuture: React.FC<P> = ({at}) => {
 
 // ======================= P5-005a/b · N57 "What those zones build first is more factories … starts production" =======================
 export const Hall: React.FC<P> = ({at}) => { const s = useT(at), tM = cue('L107', 'more'), tC = cue('L107', 'cell');
-  return <F><Clip src="p5/factory_r6_s24.mp4" push={0.03} origin="45% 55%" /><Floor />
+  return <F><Clip src="p5/factory_r6_s24.mp4" push={0} origin="45% 55%" /><Floor />
     <Steps s={s} steps={[[tM, 'more factories'], [tC - 0.2, 'a factory cell makes a copy of itself', 'early 2030s, in this version']]} /></F>; };
 export const Install: React.FC<P> = ({at}) => {
   const s = useT(at), t1 = cue('L107', 'builds'), t2 = cue('L107', 'installs'), t3 = cue('L107', 'tests'), t4 = cue('L107', 'starts');
-  return <F><Clip src="p5/install_r6_s24.mp4" push={0.04} origin="55% 40%" /><Floor />
+  return <F><Clip src="p5/install_r6_s24.mp4" push={0} origin="55% 40%" /><Floor />
     <Steps s={s} steps={[[Math.max(at + 0.1, t1 - 0.1), 'it builds the machines'], [t2, 'installs them'], [t3, 'tests them'], [t4, 'starts production']]} /></F>; };
 
 // ======================= P5-007 · N58 "capacity in the zones doubles roughly every year" =======================
@@ -282,7 +282,7 @@ export const Commuters: React.FC<P> = ({at}) => {
   const X0 = 2026, X1 = 2042, l = 160, r = W - 160, y = 800, x = (v: number) => l + ((v - X0) / (X1 - X0)) * (r - l);
   const o = fade(s, at + 0.3, at + 1.0), gap = smooth(u01(s, at + 0.5, tHard + 0.6));
   const cur = x(lerp(2026.9, 2029.0, smooth(u01(s, t29 - 0.8, t29 + 0.4))));
-  return <F><Clip src="p5/commuters_r6.mp4" push={0.03} origin="50% 40%" /><Floor o={1} from={40} /><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.75) 100%)'}} />
+  return <F><Clip src="p5/commuters_r6.mp4" push={0} origin="50% 40%" /><Floor o={1} from={40} /><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.75) 100%)'}} />
     <Svg>
       <g opacity={o} stroke={WHITE} strokeWidth={1.5}>
         <line x1={l} x2={r} y1={y} y2={y} strokeOpacity={0.7} />
@@ -301,12 +301,12 @@ export const Commuters: React.FC<P> = ({at}) => {
 // ======================= P5-013 · N63 "the dividend and the job guarantee have to grow as fast as the jobs disappear" =======================
 export const Care: React.FC<P> = ({at}) => {
   const s = useT(at), tDom = cue('L109', 'domestic'), tDiv = cue('L109', 'dividend'), tGrow = cue('L109', 'grow');
-  return <F><Clip src="p5/care.mp4" push={0.04} origin="55% 45%" /><Floor />
+  return <F><Clip src="p5/care.mp4" push={0} origin="55% 45%" /><Floor />
     <Steps s={s} steps={[[tDom - 0.1, 'the Pact at home, tested'], [tDiv - 0.1, 'the dividend and the job guarantee'], [tGrow - 0.1, 'growing as fast as the jobs disappear']]} /></F>;
 };
 
 // ======================= P5-023a · G3 "Old phones and batteries are stripped down to their materials by machines" =======================
 export const EWaste: React.FC<P> = ({at}) => { const s = useT(at);
-  return <F><Clip src="p5/ewaste.mp4" push={0.05} origin="50% 60%" /><Floor />
+  return <F><Clip src="p5/ewaste.mp4" push={0} origin="50% 60%" /><Floor />
     <Label t="stripped down to their materials, by machines" o={fade(s, at + 0.5, at + 1.0)} /></F>; };
 void LINE; void F_MACHINE;

@@ -83,16 +83,16 @@ const Glass: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       if (t < t0) return;
       const run = Math.min(t, STOP) - t0, u = Math.min(0.55, run / 1.3 * 0.55);        // the head's progress along the arc
       const st = smooth(u01(t, STOP, STOP + 0.5)), fade = 1 - 0.75 * smooth(u01(t, STOP + 0.3, STOP + 1.0));
-      ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = st > 0.5 ? '#8FE3FF' : EMB.hot; ctx.globalAlpha = fade;
+      ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = st > 0.5 ? '#A6CFDD' : EMB.hot; ctx.globalAlpha = fade;
       ctx.beginPath();
       for (let k = 0; k <= 40; k++) { const p = project(cam, arcPt(a, b, u * k / 40)); if (k) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }
       ctx.stroke();
       const h = project(cam, arcPt(a, b, u)), o = project(cam, arcPt(a, b, 0));
-      ctx.globalAlpha = 1; ctx.fillStyle = st > 0.5 ? '#8FE3FF' : '#FFD9B0'; ctx.beginPath(); ctx.arc(h.x, h.y, 5, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillStyle = st > 0.5 ? '#A6CFDD' : '#FFD9B0'; ctx.beginPath(); ctx.arc(h.x, h.y, 5, 0, 6.283); ctx.fill();
       ctx.fillStyle = EMB.hot; ctx.beginPath(); ctx.arc(o.x, o.y, 4, 0, 6.283); ctx.fill();
       if (t >= STOP) {                                                                 // stopped: a cool ring snaps shut on the head
         const k = snap(u01(t, STOP + 0.05 * i, STOP + 0.05 * i + 0.35));
-        ctx.strokeStyle = '#8FE3FF'; ctx.lineWidth = 2; ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(h.x, h.y, 70 - 52 * k, 0, 6.283); ctx.stroke();
+        ctx.strokeStyle = '#A6CFDD'; ctx.lineWidth = 2; ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(h.x, h.y, 70 - 52 * k, 0, 6.283); ctx.stroke();
       }
       ctx.globalAlpha = 1;
     });
@@ -100,9 +100,9 @@ const Glass: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     const g = snap(u01(t, GLASS0, GLASS1)), cy = H / 2 - (1 - g) * (H * 0.95), R = R_DISC * 1.075;
     if (t >= GLASS0 - 0.05) {
       const fill = ctx.createRadialGradient(W / 2, cy, R * 0.55, W / 2, cy, R);
-      fill.addColorStop(0, 'rgba(63,167,201,0.0)'); fill.addColorStop(0.8, 'rgba(63,167,201,0.07)'); fill.addColorStop(1, 'rgba(143,227,255,0.26)');
+      fill.addColorStop(0, 'rgba(63,167,201,0.0)'); fill.addColorStop(0.8, 'rgba(63,167,201,0.07)'); fill.addColorStop(1, 'rgba(166,207,221,0.26)');
       ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = '#8FE3FF'; ctx.globalAlpha = 0.85; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = '#A6CFDD'; ctx.globalAlpha = 0.85; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.stroke();
       // highlights: one broad soft window reflection top-left, one thin bright edge
       ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(220,248,255,0.16)'; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.97, rad(190), rad(275));
       ctx.arc(W / 2 + R * 0.07, cy + R * 0.07, R * 0.9, rad(272), rad(193), true); ctx.closePath(); ctx.fill();

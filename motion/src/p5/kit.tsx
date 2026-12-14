@@ -15,7 +15,8 @@ export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as co
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
 export const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 export const u01 = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
-export const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], clamp);
+// visual tells C1 (14 Dec): the linear fade is retired; every fade now settles (fast off, cubic tail). Timings unchanged.
+export const fade = (s: number, a: number, b: number) => settle(u01(s, a, b));
 export const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 export const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 export const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -44,14 +45,28 @@ export const P5_END = LAST.start + LAST.dur + 2.0;          // ~2 s after the la
 
 // span seconds of this frame inside a shot that starts at `at`
 export const useT = (at: number) => at + useCurrentFrame() / FPS;
+// visual tells C1 (14 Dec, from the p6/kit prototype): a motion vocabulary instead of one curve for everything.
+//   snap   (above) things that are stated: numbers, ticks, markers. 3-5 frames, hard ease-out.
+//   settle things that land and stay: labels, panels. Fast off, long cubic tail (for draws over ~3 s prefer 1-(1-t)^2).
+//   drift  camera and fields: smooth (in-out), seconds long.
+//   twos   a drawing being drawn: time advances in 2-frame steps (12 drawings a second, as hand animation). Never on camera
+//          moves, pans or fields.
+export const settle = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+export const drift = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const twos = (s: number) => Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS;      // quantise a time (s) to 12 fps
+export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      // span time on twos (useT for drawings)
 
 // ---- captions and labels ----
 // small mono source caption. G9 (docs/viz_audit.md §5; 11 Dec (2)): out of the subtitle band, one line under the title / label
 // block, top-left (x 110, y 178). `tr`: top-right, right-aligned under the SIMULATION tag's place. `top` moves it.
-export const Caption: React.FC<{t: string; o?: number; c?: string; tr?: boolean; top?: number}> = ({t, o = 1, c = '#D8D2CA', tr = false, top}) => (
-  <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: 760, textAlign: 'right'} : {left: 110, top: top ?? 178, maxWidth: 1640}),
-    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.92 * o, textShadow: '0 1px 3px rgba(0,0,0,0.9)'} as React.CSSProperties}>{onScreen(t)}</div>
-);
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+export const Caption: React.FC<{t: string; o?: number; c?: string; tr?: boolean; top?: number; hold?: boolean}> = ({t, o = 1, c = '#D8D2CA', tr = false, top, hold = false}) => {
+  const k = hold ? 1 : RECEDE(useCurrentFrame() / FPS);
+  return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: 760, textAlign: 'right'} : {left: 110, top: top ?? 178, maxWidth: 1640}),
+    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.92 * o * k, textShadow: '0 1px 3px rgba(0,0,0,0.9)'} as React.CSSProperties}>{onScreen(t)}</div>;
+};
 // a soft shade so type reads on footage (no glow): darkens the top, where the labels sit (G9), and the bottom, where subtitles sit
 export const Floor: React.FC<{o?: number; from?: number}> = ({o = 1, from = 58}) => <>
   <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,0) ${from}%, rgba(0,0,0,0.5) 100%)`, opacity: o}} />
@@ -80,7 +95,8 @@ export const Head: React.FC<{t: string; sub?: string; o?: number}> = ({t, sub, o
 
 // ---- pictures ----
 // real footage: trimmed in (`from` s into the source), slow push; the grade is baked in by ffmpeg (public/p5/*.mp4)
-export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; x?: number}> = ({src, from = 0, push = 0.04, origin = '50% 50%', rate = 1, x = 0}) => {
+// visual tells G1 (14 Dec): real footage already moves, so it gets no added push by default; pass `push` only to move toward a named detail
+export const Clip: React.FC<{src: string; from?: number; push?: number; origin?: string; rate?: number; x?: number}> = ({src, from = 0, push = 0, origin = '50% 50%', rate = 1, x = 0}) => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = f / Math.max(1, durationInFrames - 1);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translateX(${x * u}px) scale(${1 + push * u})`, transformOrigin: origin}}>

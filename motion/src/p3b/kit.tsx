@@ -10,7 +10,8 @@ import {ForecastTag as LibForecastTag} from '../lib/ForecastTag';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
-export const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], clamp);
+// visual tells C1 (14 Dec): the linear fade is retired; every fade now settles (fast off, cubic tail). Timings unchanged.
+export const fade = (s: number, a: number, b: number) => settle(u01(s, a, b));
 export const u01 = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 export const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 export const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
@@ -38,7 +39,8 @@ export const EMBER_D = '#AE2E1F';
 export const PAPER = '#F5E6DE', MIST = '#A8895C', LINE = '#6B5546', STEEL = '#AFB7C2';
 
 // footage: trimmed in (seconds into the source), slow push, optional playback rate (slowed clips read as calmer)
-export const Clip: React.FC<{src: string; from?: number; rate?: number; push?: number; origin?: string; x?: number}> = ({src, from = 0, rate = 1, push = 0.04, origin = '50% 50%', x = 0}) => {
+// visual tells G1 (14 Dec): real footage already moves, so it gets no added push by default; pass `push` only to move toward a named detail
+export const Clip: React.FC<{src: string; from?: number; rate?: number; push?: number; origin?: string; x?: number}> = ({src, from = 0, rate = 1, push = 0, origin = '50% 50%', x = 0}) => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = f / Math.max(1, durationInFrames - 1);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translateX(${x * u}px) scale(${1 + push * u})`, transformOrigin: origin}}>
@@ -60,8 +62,11 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
 };
 
 // small mono source line: top-right, right-aligned under the SIMULATION slot (G9: nothing in the subtitle band; audit §5)
-export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean}> = ({t, dark, top = 88, w = 640, under}) => {
-  const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9);
+// visual tells E1 (14 Dec): read once, then recede. A source line arrives at full strength and 3.5-4.5 s into the shot drops to
+// 45 %, so the held frame carries two text tiers, not four (it stays legible). `hold` opts out. Size and G9 position unchanged.
+export const RECEDE = (sec: number) => 1 - 0.55 * smooth(u01(sec, 3.5, 4.5));
+export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean; hold?: boolean}> = ({t, dark, top = 88, w = 640, under, hold = false}) => {
+  const s = useCurrentFrame() / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s));
   return <div style={{position: 'absolute', ...(under ? {left: 112, top: 168, maxWidth: 1100, textAlign: 'left'} : {right: 64, top, maxWidth: w, textAlign: 'right'}), fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.9,
     textShadow: dark ? undefined : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
 };
@@ -73,6 +78,16 @@ export const ShotStart = React.createContext(0);                    // the shot'
 export const useS = () => toOld(useCurrentFrame() / FPS + React.useContext(ShotStart));
 // this frame's time in LIVE P3B seconds (pair with time.ts wl()): for beats under words the v03 take never said
 export const useLive = () => useCurrentFrame() / FPS + React.useContext(ShotStart);
+// visual tells C1 (14 Dec, from the p6/kit prototype): a motion vocabulary instead of one curve for everything.
+//   snap   (above) things that are stated: numbers, ticks, markers. 3-5 frames, hard ease-out.
+//   settle things that land and stay: labels, panels. Fast off, long cubic tail (for draws over ~3 s prefer 1-(1-t)^2).
+//   drift  camera and fields: smooth (in-out), seconds long.
+//   twos   a drawing being drawn: time advances in 2-frame steps (12 drawings a second, as hand animation). Never on camera
+//          moves, pans or fields.
+export const settle = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+export const drift = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const twos = (s: number) => Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS;      // quantise a time (s) to 12 fps
+export const useT2 = () => toOld(twos(useCurrentFrame() / FPS) + React.useContext(ShotStart));   // useS() on twos (v03 time), for drawings
 export const Says: React.FC<{at: number; big: string; small?: string; y?: number; until?: number}> = ({at, big, small, y = 700, until = 999}) => {
   const s = useS(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <>

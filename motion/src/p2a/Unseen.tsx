@@ -242,7 +242,7 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
     {/* the successor's plan (N18): an opaque card */}
     {planO > 0.005 && <div style={{position: 'absolute', left: pa[0], top: pa[1], width: pb[0] - pa[0], height: pb[1] - pa[1], border: '1.5px solid rgba(63,167,201,0.7)',
       background: 'rgb(8,26,34)', opacity: planO}} />}
-    {mono(SP(PLAN.x + 30, PLAN.y + 24)[0], SP(PLAN.x + 30, PLAN.y + 24)[1], 'its successor: training plan', '#8FE3FF', planO, 26)}
+    {mono(SP(PLAN.x + 30, PLAN.y + 24)[0], SP(PLAN.x + 30, PLAN.y + 24)[1], 'its successor: training plan', '#A6CFDD', planO, 26)}
     {planRows}
     <canvas ref={top} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {/* N19 labels */}

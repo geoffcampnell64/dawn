@@ -102,7 +102,10 @@ export const Key: React.FC<{op?: number; voxel?: number; y?: number; named?: boo
   <Txt x={1848} y={y + 36} s={22} c={VC.dim} a="right" op={op * voxel}>1 voxel = 1 billion hours</Txt>
 </>;
 // QA 12 Dec: a soft black keyline (inherited text-shadow) keeps the line legible where B8's slab turns under it (5:21-5:30)
-export const Source: React.FC<{text: string; op: number}> = ({text, op}) => <div style={{textShadow: '0 0 3px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)'}}><Txt x={64} y={30} s={17} c={VC.dim} op={op}>{onScreen(text)}</Txt></div>;   // G9: top, not the subtitle band
+// visual tells E1 (14 Dec): read once, then recede to 45 % 3.5-4.5 s after it appears. `since` = seconds since the line came on
+// (the caller's clock); leave it out to hold the line at full strength.
+export const RECEDE = (sec: number) => 1 - 0.55 * smooth(lin(sec, 3.5, 4.5));
+export const Source: React.FC<{text: string; op: number; since?: number}> = ({text, op, since}) => <div style={{textShadow: '0 0 3px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)'}}><Txt x={64} y={30} s={17} c={VC.dim} op={op * (since === undefined ? 1 : RECEDE(since))}>{onScreen(text)}</Txt></div>;   // G9: top, not the subtitle band
 
 // a leader from a projected point up to a label
 export const Leader: React.FC<{from: [number, number]; to: [number, number]; c: string; op: number; p?: number}> = ({from, to, c, op, p = 1}) => {

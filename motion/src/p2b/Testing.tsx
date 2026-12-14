@@ -13,7 +13,8 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, D49, DRIFT, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT, ws} from './kit';
+import {Caption, D49, EMB, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT, ws} from './kit';
+const DRIFT = '#00D4FF';      // chart #31 (About sixty days) keeps its own colours (Geoff 14 Dec); the kit's DRIFT is now steel-toned #3FB2D4
 
 const LIME = INKS[1];
 // a sealed model box (as in P2-030b): front face at (x, y), side s; `ghost` = a dashed outline not yet built

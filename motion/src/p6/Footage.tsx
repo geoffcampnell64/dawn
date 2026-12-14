@@ -9,7 +9,7 @@ import {Caption, Clip, F_MACHINE, FPS, H, Lab, Label, Push, Shade, Still25, W, W
 // ---------- P6-007 L125 "Anyone without somewhere cool to go is then in danger within hours" ----------
 export const Street: React.FC = () => {
   const f = useCurrentFrame() / FPS;
-  return <AbsoluteFill><Clip src="p6/street.mp4" push={0.035} origin="50% 40%" /><Shade />
+  return <AbsoluteFill><Clip src="p6/street.mp4" push={0} origin="50% 40%" /><Shade />
     </AbsoluteFill>;
 };
 
@@ -17,7 +17,7 @@ export const Street: React.FC = () => {
 export const Ocean: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const cur = cue('L125', 'current'), may = cue('L125', 'may');
-  return <AbsoluteFill><Clip src="p6/ocean_s24.mp4" push={0.02} />{/* paced: 9.5 s clip, 9.75 s shot (no freeze) */}<Shade /><Shade />
+  return <AbsoluteFill><Clip src="p6/ocean_s24.mp4" push={0} />{/* paced: 9.5 s clip, 9.75 s shot (no freeze) */}<Shade /><Shade />
     <Label t="the Gulf Stream, carrying warm water north" o={fade(s, cur, cur + 0.6)} size={36} y={140} />
     <Label t="may already be weakening: early, disputed evidence" o={fade(s, may, may + 0.6)} size={26} top={116} />
     <Caption t="Surface currents from an ocean model · weakening: IPCC AR6, low confidence" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
@@ -66,7 +66,7 @@ export const City: React.FC<{at: number}> = ({at}) => {
 export const Coast: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
   const m = cue('L127', 'measured');
-  return <AbsoluteFill><Clip src="p6/coast.mp4" push={0.04} /><Shade />
+  return <AbsoluteFill><Clip src="p6/coast.mp4" push={0} /><Shade />
     <Label t="coastal waters, where alkaline minerals would be added" o={fade(s, m, m + 0.6)} size={30} y={110} />
     <Caption t="Alkalinity additions: this film's scenario, after NASEM 2022 (ocean CO₂ removal)" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };
@@ -75,7 +75,7 @@ export const Coast: React.FC<{at: number}> = ({at}) => {
 export const Forest: React.FC<{at: number; src: string; credit: string}> = ({at, src, credit}) => {
   const s = useT(at);
   const th = cue('L127', 'thinning');
-  return <AbsoluteFill><Clip src={src} push={0.04} /><Shade /><Shade />
+  return <AbsoluteFill><Clip src={src} push={0} /><Shade /><Shade />
     <Label t="thinning a forest so it is less likely to burn" o={fade(s, th - 0.4, th + 0.3)} size={30} y={110} />
     </AbsoluteFill>;
 };
@@ -87,7 +87,7 @@ export const Forest: React.FC<{at: number; src: string; credit: string}> = ({at,
 // seasonal injection at ~13 km near 60° N/S with existing large jets (~35% of the efficiency of 20 km subtropical, ~3x the material).
 export const Contrails: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), st = cue('L129', 'Stratospheric');
-  return <AbsoluteFill><Clip src="p6/sai_787_contrails.mp4" push={0.03} origin="50% 45%" /><Shade />
+  return <AbsoluteFill><Clip src="p6/sai_787_contrails.mp4" push={0} origin="50% 45%" /><Shade />
     <Label t="existing large jets could reach the lower stratosphere toward the poles" o={fade(s, st + 0.2, st + 0.8)} size={30} y={110} />
     <Caption t="Contrails are ice, not aerosol · jets: Duffey et al. 2025, Earth's Future (≈ 13 km near 60° N/S)" o={fade(s, at + 0.5, at + 1.1)} /></AbsoluteFill>;
 };
@@ -105,7 +105,7 @@ export const Limb: React.FC<{at: number}> = ({at}) => {
 // tools/edit/p6_pinatubo_media.py) on a whole equirectangular world in the heat-field map style; the haze is the pale veil.
 export const Pinatubo: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), acc = cue('L129', 'fifteen');
-  return <AbsoluteFill><Push src="p6/pinatubo_plume.jpg" k0={1.04} k1={1.12} origin="50% 40%" dy={-12} /><Shade />
+  return <AbsoluteFill><Push src="p6/pinatubo_plume.jpg" k0={1.04} k1={1.04} origin="50% 40%" />{/* visual tells G2: held dead */}<Shade />
     <Label t="Mount Pinatubo, Philippines · 12 June 1991" o={fade(s, at + 0.1, at + 0.6)} size={34} y={150} />
     <Label t="about 15 million tonnes of sulfur dioxide, into the stratosphere" o={fade(s, acc - 0.5, acc)} size={26} top={114} />
   </AbsoluteFill>;
@@ -113,21 +113,21 @@ export const Pinatubo: React.FC<{at: number}> = ({at}) => {
 // ---------- P6-020 L131 the planet's own cleaning: basalt and rain ----------
 export const Basalt: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  return <AbsoluteFill><Clip src="p6/basalt.mp4" push={0.04} /><Shade /></AbsoluteFill>;
+  return <AbsoluteFill><Clip src="p6/basalt.mp4" push={0} /><Shade /></AbsoluteFill>;
 };
 export const Rain: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), b = cue('L131', 'basalt');
-  return <AbsoluteFill><Clip src="p6/rain.mp4" push={0.05} k0={1.25} origin="88% 55%" /><Shade />
+  return <AbsoluteFill><Clip src="p6/rain.mp4" push={0} k0={1.25} origin="88% 55%" /><Shade />
     <Label t="rain, slightly acidic, slowly dissolving volcanic rock" o={fade(s, b - 0.4, b + 0.3)} size={30} y={110} /></AbsoluteFill>;
 };
 export const Delta: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), t = cue('L131', 'tens');
-  return <AbsoluteFill><Still25 src="p6/delta.jpg" push={0.07} drift={[0.02, 0.004]} /><Shade /><Shade />
+  return <AbsoluteFill><Still25 src="p6/delta.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}<Shade /><Shade />
     <Label t="to the sea, locked away for tens of thousands of years" o={fade(s, t - 0.4, t + 0.3)} size={30} y={110} /></AbsoluteFill>;
 };
 export const Spread: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  return <AbsoluteFill><Clip src="p6/spread.mp4" push={0.04} /><Shade />
+  return <AbsoluteFill><Clip src="p6/spread.mp4" push={0} /><Shade />
     <Caption t="Rock dust is spread with ordinary farm spreaders, like lime" o={fade(s, at + 0.3, at + 0.8)} /></AbsoluteFill>;
 };
 
@@ -156,7 +156,7 @@ export const Coral: React.FC<{at: number}> = ({at}) => {
 // below) was only a stand-in while no usable photo existed. Motion: the one push of the three stills, down the aisle the walls line.
 export const Dac: React.FC<{at: number}> = ({at}) => {
   const s = useT(at);
-  return <AbsoluteFill><Still25 src="p6/mj_dac.jpg" push={0.06} drift={[0.006, 0.003]} /><Shade />
+  return <AbsoluteFill><Still25 src="p6/mj_dac.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}<Shade />
     <Label t="long walls of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} />
     <Caption t="Direct air capture: collector rows like those at Hellisheiði, Iceland" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
 };

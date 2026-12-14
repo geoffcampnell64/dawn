@@ -294,13 +294,13 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
         {/* detection zones: broad soft bands either side of each array, widening */}
         {ARRAYS.map((a, i) => { const pts = a.map(([lo, la]) => prj(lo, la)); const o = arrOn(i);
           return <g key={`z${i}`} opacity={o}>
-            <path d={spline(pts)} fill="none" stroke="rgba(0,212,255,0.13)" strokeWidth={40 + 210 * cover} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={spline(pts)} fill="none" stroke="rgba(0,212,255,0.10)" strokeWidth={20 + 90 * cover} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={spline(pts)} fill="none" stroke="rgba(63,178,212,0.13)" strokeWidth={40 + 210 * cover} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={spline(pts)} fill="none" stroke="rgba(63,178,212,0.10)" strokeWidth={20 + 90 * cover} strokeLinecap="round" strokeLinejoin="round" />
           </g>; })}
         {CABLES.map((c, i) => { const pts = c.map(([lo, la]) => prj(lo, la)); const o = cabOn(i);
           return <g key={`c${i}`}><path d={spline(pts)} fill="none" stroke="rgba(220,226,232,0.35)" strokeWidth={1.6} />
             <path d={spline(pts)} fill="none" stroke={DRIFT} strokeWidth={2.4} opacity={o} />
-            <path d={spline(pts)} fill="none" stroke="rgba(0,212,255,0.12)" strokeWidth={10 + 120 * cover} strokeLinecap="round" opacity={o} /></g>; })}
+            <path d={spline(pts)} fill="none" stroke="rgba(63,178,212,0.12)" strokeWidth={10 + 120 * cover} strokeLinecap="round" opacity={o} /></g>; })}
         {ARRAYS.map((a, i) => { const pts = a.map(([lo, la]) => prj(lo, la)); const o = arrOn(i); const seg: number[][] = [];
           for (let j = 0; j < pts.length - 1; j++) for (let q = 0; q < 6; q++) seg.push([lerp(pts[j][0], pts[j + 1][0], q / 6), lerp(pts[j][1], pts[j + 1][1], q / 6)]);
           seg.push(pts[pts.length - 1]);
@@ -329,12 +329,12 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       </svg>
     </AbsoluteFill>
     {/* legend of the network (top-left, as the parts come on) */}
-    <div style={{position: 'absolute', left: 84, top: 46, width: 700, height: 268, background: 'rgba(5,12,18,0.88)', border: '1px solid rgba(0,212,255,0.25)'}} />
+    <div style={{position: 'absolute', left: 84, top: 46, width: 700, height: 268, background: 'rgba(5,12,18,0.88)', border: '1px solid rgba(63,178,212,0.25)'}} />
     <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE)}}>a sensor network over the sea lanes</div>
     {[['seabed hydrophone arrays', T_NET + 0.1, 'box'], ['undersea cables listening as microphones', T_SEN, 'line'], ['fused by AI into tracks', T_FIND, 'held']].map(([l, a, kind], i) =>
       <div key={i} style={{position: 'absolute', left: 110, top: 112 + i * 36, ...mono(21, '#CFE7F2'), opacity: u01(t, a as number, (a as number) + 0.3)}}>
         <span style={{display: 'inline-block', width: 26, height: kind === 'line' ? 3 : 12, marginRight: 14, verticalAlign: 'middle', background: kind === 'held' ? 'transparent' : DRIFT, border: kind === 'held' ? `2px solid ${WHITE}` : 'none'}} />{l}</div>)}
-    <div style={{position: 'absolute', right: 48, top: 46, width: 250, height: 128, background: 'rgba(5,12,18,0.88)', border: '1px solid rgba(0,212,255,0.25)'}} />
+    <div style={{position: 'absolute', right: 48, top: 46, width: 250, height: 128, background: 'rgba(5,12,18,0.88)', border: '1px solid rgba(63,178,212,0.25)'}} />
     <div style={{position: 'absolute', right: 64, top: 60, textAlign: 'right'}}>
       <div style={{...mono(18, '#9CC3DA')}}>SUBMARINES HELD</div>
       <div style={{...mono(64, nHeld === SUBS.length ? DRIFT : WHITE), lineHeight: 1.1}}>{nHeld} / {SUBS.length}</div>
@@ -345,7 +345,7 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     <div style={{position: 'absolute', left: 1458, top: 450, width: 410, height: 382, background: 'rgba(5,12,18,0.92)', border: `1px solid ${DRIFT}`, opacity: cardOn, transform: `translateY(${(1 - cardOn) * 16}px)`}}>
       <div style={{position: 'absolute', left: 14, top: 10, ...mono(17, WHITE)}}>CONTACT {card.trk} · SSBN</div>
       <div style={{position: 'absolute', left: 14, top: 34, ...mono(13, '#9CC3DA')}}>DEPTH 160 M · 6 KN · HDG {card.hd} · CLASSIFIED 0.97</div>
-      <div style={{position: 'absolute', left: 14, top: 58, width: 382, height: 215, overflow: 'hidden', background: '#020b10', outline: '1px solid rgba(0,212,255,0.4)'}}>
+      <div style={{position: 'absolute', left: 14, top: 58, width: 382, height: 215, overflow: 'hidden', background: '#020b10', outline: '1px solid rgba(63,178,212,0.4)'}}>
         <Sequence from={Math.round((heldAt(card) + 0.3 - at) * FPS)} layout="none">
           <OffthreadVideo src={staticFile('p2a/sub_ice.mp4')} muted trimBefore={24} style={{width: 382, height: 215, objectFit: 'cover'}} />
         </Sequence>
@@ -353,7 +353,7 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
         <div style={{position: 'absolute', left: 8, bottom: 6, ...mono(11, '#DCEBF2'), textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>REFERENCE · A SUBMARINE SURFACED THROUGH ARCTIC ICE</div>
       </div>
       <svg width={410} height={100} style={{position: 'absolute', left: 0, top: 280}}>
-        <rect x={14} y={4} width={250} height={72} fill="#020b10" stroke="rgba(0,212,255,0.4)" />
+        <rect x={14} y={4} width={250} height={72} fill="#020b10" stroke="rgba(63,178,212,0.4)" />
         {[...Array(30).keys()].map((r) => { const age = r; return lof.map(([fx, a], j) => <rect key={`${r}_${j}`} x={14 + fx * 248} y={4 + r * 2.4} width={2.2} height={2.4}
           fill={DRIFT} opacity={a * (0.35 + 0.65 * Math.abs(Math.sin(t * 3 + j + age * 0.3)) ) * Math.min(1, (t - heldAt(card)) * 24 / Math.max(1, age + 1))} />); })}
         <text x={14} y={92} fill="#9CC3DA" fontFamily={F_MACHINE} fontSize={12}>LOFAR · 0–400 HZ · TONALS MATCHED</text>

@@ -9,7 +9,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {H, SRC_Y, STEEL, W, cue, drawHeat, fade, hash, lerp, smooth, u01, useT} from './kit';
 
-const COOL = '#3FA7C9', COOL_G = '#8FE3FF';
+const COOL = '#3FA7C9', COOL_G = '#A6CFDD';
 export const REV_CUE = {further: cue('L99', 'Further'), reversible: cue('L99', 'reversible'), chip: cue('L99', 'chip'), run: cue('L99', 'run'), backwards: cue('L99', 'backwards'),
   recover: cue('L99', 'recover'), heat: cue('L99', 'heat.')};
 const N = 10, yA = 420, yB = 760, l = 240, r = W - 240, gw = (r - l) / N, gx = (g: number) => l + (g + 0.5) * gw;
@@ -33,7 +33,7 @@ export const Reversible: React.FC = () => {
     }, 10, 8);
     // the reversible chip reads cool: a faint blue cast round its gates (no heat to show)
     if (rev > 0) { ctx.globalCompositeOperation = 'lighter';
-      for (let g = 0; g < N; g++) { const x = gx(g), gr = ctx.createRadialGradient(x, yB, 0, x, yB, 70); gr.addColorStop(0, `rgba(63,167,201,${0.32 * rev})`); gr.addColorStop(1, 'rgba(63,167,201,0)'); ctx.fillStyle = gr; ctx.fillRect(x - 70, yB - 70, 140, 140); }
+      for (let g = 0; g < N; g++) { const x = gx(g), gr = ctx.createRadialGradient(x, yB, 0, x, yB, 70); gr.addColorStop(0, `rgba(63,167,201,${0.32 * 0.6 * rev})`);   /* visual tells B3: additive glow -40 % */ gr.addColorStop(1, 'rgba(63,167,201,0)'); ctx.fillStyle = gr; ctx.fillRect(x - 70, yB - 70, 140, 140); }
       ctx.globalCompositeOperation = 'source-over'; }
   }, [f]); // eslint-disable-line
   const els: React.ReactNode[] = [];

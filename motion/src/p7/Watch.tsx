@@ -10,7 +10,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 import {Caption, EMB, F_MACHINE, FPS, H, Label, MIST, Shade, W, W7, WHITE, cue, fade, hash, lerp, smooth, u01, useCanvas, useT} from './kit';
 
-const COOL = '#3FA7C9', COOL_HI = '#8FE3FF';
+const COOL = '#3FA7C9', COOL_HI = '#A6CFDD';
 const BLOCK = 96, NX = 30, NY = 20, NP = 150;
 // person i walks the street grid one block at a time; at each corner hash() picks the next street (never straight back)
 const DIRS: [number, number][] = [[1, 0], [0, 1], [-1, 0], [0, -1]];

@@ -11,7 +11,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE, F_NARRATOR, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
-import {Caption, Head, MIST, STEEL, WHITE, cue, smooth, snap, u01, useCanvas, useT, ws} from './kit';
+import {Caption, Head, MIST, STEEL, WHITE, cue, smooth, snap, twos, u01, useCanvas, useT, ws} from './kit';
 import {BranchSpec, drawClamp, drawForest, grow, mainAt} from './nodeTree';
 
 const END = ws(11.02);
@@ -41,9 +41,11 @@ export const Template: React.FC = () => {
   const c = useMemo(() => ({cap: cue('L47', 'capability'), pause: cue('L47', 'pause'), up: cue('L47', 'upgraded'), rest: cue('L47', 'rest')}), []);
   const F = useMemo(() => grow(SPECS), []);
   // independent growth: each branch has its own spurts (monotonic: rate 1 + 0.8 cos)
-  const g = (g0: number, g1: number, om: number, ph: number) => { const s = (x: number) => x + 0.8 * Math.sin(om * x + ph) / om; return g0 + (g1 - g0) * (s(t) - s(0)) / (s(END) - s(0)); };
+  // visual tells C4 (14 Dec): the branches are a drawing, so their growth advances on twos (t2); the push and the sway stay on ones
+  const t2 = twos(t);
+  const g = (g0: number, g1: number, om: number, ph: number) => { const s = (x: number) => x + 0.8 * Math.sin(om * x + ph) / om; return g0 + (g1 - g0) * (s(t2) - s(0)) / (s(END) - s(0)); };
   const dSteps = SPECS[DANGER].steps;
-  const gd = t < c.cap ? 0 : PAUSE_G * dSteps * Math.pow(Math.min(1, u01(t, c.cap, c.pause)), 0.85) + 1;   // the dangerous branch: fast, then held
+  const gd = t2 < c.cap ? 0 : PAUSE_G * dSteps * Math.pow(Math.min(1, u01(t2, c.cap, c.pause)), 0.85) + 1;   // the dangerous branch: fast, then held
   const clock = [g(0.86, 1, 0.9, 0) * TRUNK_STEPS, ...MAIN.map(([, , , g0, g1, om, ph], k) => g(g0, g1, om, ph) * SPECS[k + 1].steps), gd];
   const clampK = snap(u01(t, c.pause - 0.08, c.pause + 0.18));
   const held = SPECS.map((_, b) => (b === DANGER ? smooth(u01(t, c.pause, c.pause + 0.4)) : 0));
