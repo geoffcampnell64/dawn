@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / 'review/vo_audit/analysis')); sys.path.insert(0, s
 import common as C          # the audit's detectors
 import pace2
 SR = 44100
+HP40 = C.butter(2, 40, 'highpass', fs=SR, output='sos')     # room tone continuity in the audible band (the takes' floor is mostly < 30 Hz drift)
 OUT = ROOT / 'review/vo_repace'
 FM = json.load(open('/tmp/claude-0/s/986688174226/scratchpad/vo_audit/film_map.json'))
 SUS = list(csv.DictReader(open(ROOT / 'review/vo_audit/vo_suspects.csv')))
@@ -61,7 +62,7 @@ def stats(x, splices=()):
         if j - i < 8 and F['lev'][i:j].max() > -40:
             nxt = [a for a, b in rr if a >= j and b - a >= 8]
             if nxt and (nxt[0] - j) * 0.01 >= 0.15: bursts.append((float(F['t'][i]), float(F['t'][j - 1])))
-    made = [b for b in bursts if any(b[1] - 0.03 <= s <= b[1] + 0.25 for s in splices)]
+    made = [b for b in bursts if any(b[0] - 0.03 <= s <= b[1] + 0.25 for s in splices)]   # candidates; checked against the source
     trail = []
     for e in ev:
         aft = F['t'][(F['t'] > e['t1']) & sm]; bef = F['t'][(F['t'] < e['t0']) & sm]
@@ -72,7 +73,8 @@ def stats(x, splices=()):
     z = np.abs(x) < 2 ** -20; zr = [(i, j) for i, j in C.runs(z[int(0.02 * SR):-int(0.02 * SR)], int(0.005 * SR), 0)]
     sp = np.where(sm)[0]
     head = float(F['t'][sp[0]] - 0.0125) if len(sp) else 0.0; tail = float(len(x) / SR - F['t'][sp[-1]] - 0.0125) if len(sp) else 0.0
-    return dict(F=F, sm=sm, bursts=bursts, made=made, trail=trail, clicks=clicks, zero_runs=len(zr), head=head, tail=tail)
+    sp_on = [float(F['t'][i]) - 0.0125 for i, j in C.runs(sm, 1, 0)]
+    return dict(F=F, sm=sm, sp_on=sp_on, bursts=bursts, made=made, trail=trail, clicks=clicks, zero_runs=len(zr), head=head, tail=tail)
 
 
 def pauses(x, W):
@@ -109,25 +111,37 @@ def part(P):
         def ev(t, typ, det):
             f = film(P, lid, to_cur(Wn[lid], Wc[lid], t)) if Wn.get(lid) and Wc.get(lid) else None
             EX.append(dict(part=P, line=lid, t_new=round(t, 2), part_t_new=round(ln['start'] + t, 2), film_v4=mmss(f), type=typ, detail=det))
-        for b in sa['made']: M['stutter']['after'] += 1; ev(b[0], 'stutter: burst before an edit', f'{int((b[1]-b[0])*1000)+10} ms burst')
-        lev = log[lid]['src_cut_levels_db']
-        hot = [v for v in lev if v > -45]
-        M['stutter']['after'] += len(hot)
-        # per-splice checks
-        Fa = sa['F']; on = Fa['t'][sa['sm']]
+        # stutters: a short burst next to an edit counts only if the edit separated it from the speech it ran into in the
+        # source take (source gap to the next speech < 150 ms, new gap >= 150 ms); bursts the take already had are natural
+        A = np.array(log[lid].get('anchors') or [[0, 0]])
+        if sa['made'] and log[lid].get('src'):
+            xs = load(ROOT / log[lid]['src']); off = log[lid].get('src_off') or 0.0; ss = stats(xs)
+            for b in sa['made']:
+                k = [i for i in range(0, len(A) - 1, 2) if A[i][1] - 1e-3 <= b[1] <= A[i + 1][1] + 1e-3]
+                if not k: M['stutter']['after'] += 1; ev(b[0], 'stutter: burst in inserted tone', ''); continue
+                ts = A[k[0]][0] + (b[1] - A[k[0]][1]) + off
+                gs = min([o - ts for o in ss['sp_on'] if o > ts + 0.005], default=9); gn = min([o - b[1] for o in sa['sp_on'] if o > b[1] + 0.005], default=9)
+                if gs < 0.15 <= gn:
+                    M['stutter']['after'] += 1; ev(b[0], 'stutter: burst split from its word by an edit', f'source gap {int(gs*1000)} ms -> {int(gn*1000)} ms')
+                else: M['natural_bursts'] = M.get('natural_bursts', 0) + 1
+        # per-splice checks (10 ms level of the output, 200 Hz high-passed: the audit's measure)
+        Et, El = pace2.fine_level(xa)
         for s in sp:
             i0, i1 = int((s - 0.01) * SR), int((s + 0.01) * SR)
             stp = 20 * np.log10(np.abs(np.diff(xa[max(i0, 0):i1])).max() + 1e-12)
             if stp > -30: M['steps_gt_-30']['after'] += 1; ev(s, 'step > -30 dBFS at edit', f'{stp:.1f} dBFS')
-            nxt = on[on > s]
-            if len(nxt) and nxt[0] - 0.0125 - s < 0.03 and nxt[0] - 0.0125 - s > -0.005:
-                ev(s, 'edit within 30 ms of an onset', f'{(nxt[0]-0.0125-s)*1000:.0f} ms')
-            w = lambda a, b: 10 * np.log10((xa[int(a * SR):int(b * SR)] ** 2).mean() + 1e-15)
+            xl = El[(Et >= s - 0.005) & (Et <= s + 0.005)].max()
+            nl = Et[(Et > s) & (El > -45)]; dist = (nl[0] - 0.005) - (s + 0.005) if len(nl) else 9
+            if xl > -45 and dist < 0.05:
+                M['stutter']['after'] += 1; ev(s, 'stutter: edit in sound right before an onset', f'{xl:.0f} dB, onset {dist*1000:.0f} ms after')
+            elif xl > -50: M['edits_in_sound'] = M.get('edits_in_sound', 0) + 1; ev(s, 'edit in low-level sound (dip tier)', f'{xl:.0f} dB at the crossfade')
+            elif dist < 0.03: M['edits_near_onset'] = M.get('edits_near_onset', 0) + 1; ev(s, 'edit < 30 ms before an onset (quiet crossfade)', f'{dist*1000:.0f} ms')
+            w = lambda a, b: 10 * np.log10((C.sosfilt(HP40, xa[int(a * SR):int(b * SR)]) ** 2).mean() + 1e-15)
             hp = lambda a, b: 10 * np.log10((C.hp(xa[int(a * SR):int(b * SR)].astype(np.float32)).astype(np.float64) ** 2).mean() + 1e-15)
             if s > 0.05 and s < len(xa) / SR - 0.05 and hp(s - 0.035, s - 0.008) < -48 and hp(s + 0.008, s + 0.035) < -48:
                 tone_steps.append(abs(w(s - 0.035, s - 0.008) - w(s + 0.008, s + 0.035)))
         for r in log[lid]['pauses']:
-            if r.get('tier'): ev(r['t'], f"relaxed edit ({r['tier']})", f"{r['after']} / {r['before']}: {r['action']}")
+            if r.get('tier') and not r['action'].startswith(('kept', 'breath glued to the word before: untouched')): ev(r['t'], f"relaxed edit ({r['tier']})", f"{r['after']} / {r['before']}: {r['action']}")
             if 'untouched' in r['action'] and (r['kind'] == 'sentence' or r['old'] > 0.25):
                 ev(r['t'], 'not edited', f"{r['kind']} {r['after']} / {r['before']} {int(r['old']*1000)} ms: {r['action']}")
         for t0, gb, ga in sa['trail']:

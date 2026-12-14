@@ -552,9 +552,10 @@ def part(root, P, out_root):
                               splices=[], src_lev=[], note='copied as is', lead=0.0, head=None, carry_lost=False))
             continue
         x, W, old, pairs, off, note = source(root, P, l, Wpre, out)
+        srcf = re.search(r'source (\S+)', note); srcf = srcf.group(1) if srcf else f'vo/{P}/prepace/{l["file"]}'
         nxt = L[i + 1]['line'] if i + 1 < len(L) else None
         r = repace_line(x, W, f'{P}{lid}', drop_tail_breath=True)
-        r.update(l=l, W=None, Wt=W, copy=False, off=off, pairs=pairs, old=old, note=note, lead=0.0,
+        r.update(l=l, W=None, Wt=W, copy=False, off=off, src=srcf, src_off=off or 0.0, pairs=pairs, old=old, note=note, lead=0.0,
                  move_ok=lid not in nomove and nxt is not None and nxt not in nomove)
         lines.append(r)
     # moved line-end breaths lead the next line if it has no breath of its own before its first word
@@ -625,7 +626,7 @@ def part(root, P, out_root):
         if a > mono[-1][0] and b >= mono[-1][1]: mono.append((a, b))
     json.dump([list(p) for p in mono], open(out / 'warp.json', 'w'))
     for ln, row in zip(lines, rows):
-        row.update(note=ln['note'], anchors=[[round(float(a), 4), round(float(b), 4)] for a, b in zip(ln['o'], ln['n'])], pauses=ln['recs'], splices=ln['splices'], src_cut_levels_db=[round(v, 1) for v in ln['src_lev']],
+        row.update(src=ln.get('src'), src_off=ln.get('src_off'), note=ln['note'], anchors=[[round(float(a), 4), round(float(b), 4)] for a, b in zip(ln['o'], ln['n'])], pauses=ln['recs'], splices=ln['splices'], src_cut_levels_db=[round(v, 1) for v in ln['src_lev']],
                    carry_lost=ln.get('carry_lost', False))
         log['lines'].append(row)
     log['warp_points'] = len(mono); log['warp_dropped'] = len(pts) - len(mono)
