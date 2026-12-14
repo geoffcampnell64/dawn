@@ -5,7 +5,8 @@
 // Exit: cardout/CardExit (cool-down + micro-descent) into the power lines at sunset.
 import React from 'react';
 import {HeatFrames} from '../type/HeatFrames';
-import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
+import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
+import {CARD_FACE} from '../cardout/faces';
 import lines from '../../../vo/P4/lines.json';
 
 const L = Object.fromEntries(lines.lines.map((l) => [l.line, l]));
@@ -13,7 +14,9 @@ export const CARD_E = L.L89.start + L.L89.dur, CARD_N = L.L91.start;    // "...T
 export const CARD_END = cardEnd(CARD_N), NEXT_IN = nextIn(CARD_N);
 
 // Card progression k = 0.4 (cardout/CardExit cardStage, docs/card_progression.md).
-export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={5.55}
-  earth={{lat: 21, lon: -6, heading: 90, decl: -20, dLon: 1.4, dSun: 0, grade: 0, lights: 1, heat: 1, heatR: 1.45, ...cardStage(4, -6)}}>
-  <HeatFrames variant="part" part={4} mode="thermal" overlay />
+// Match cut (12 Dec, docs/match_cuts_20261212.md): P3B's lifespan chart ends on its year axis, morphed into this card's Gap Ruler;
+// the ruler is already up at frame 0 (carry) and the planet rises out of black under it (fade 0.9 s, heat blooming from the rim).
+export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={CARD_FACE[4].span} earth={CARD_FACE[4].earth}
+  enter={{fade: 0.9, bloom: 1.4, h0: 0.25}}>
+  <HeatFrames variant="part" part={4} mode="thermal" overlay carry />
 </CardExit>;

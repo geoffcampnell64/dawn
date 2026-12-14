@@ -55,25 +55,38 @@ const capsule = (x: number, y: number, x0: number, x1: number, cy: number, r: nu
   return Math.hypot(dx, y - cy) - r;
 };
 
-const Ruler: React.FC<{s: number; part: number; y: number; ink: string; dim: string; gap?: string}> = ({s, part, y, ink, dim, gap = '#D03A1F'}) => {
-  const X0 = 2026, X1 = 2042, l = 160, r = W - 160;
-  const x = (yr: number) => l + ((yr - X0) / (X1 - X0)) * (r - l);
+// carry (match cuts, 12 Dec): the axis, its ticks and year labels are already up at frame 0 (carried in from the previous shot's
+// axis, e.g. P3B's lifespan chart -> Part Four); the gap bar, brackets and crossover labels arrive as on every card.
+// morph (match cuts, 12 Dec): on the card's exit the ruler becomes the next shot's year axis: k 0 -> 1 moves the line to `y` and each
+// year to x(yr), ticks to `tick` (top, bottom offsets) and fades the year labels, the gap bar, brackets and crossover labels (marks 1 -> 0).
+// Years for which keep(yr) is false fade with the labels (outside the next axis).
+export type RulerMorph = {k: number; y: number; x: (yr: number) => number; tick: (yr: number) => [number, number]; marks: number; keep: (yr: number) => boolean; l: number; r: number; ink?: string};
+export const Ruler: React.FC<{s: number; part: number; y: number; ink: string; dim: string; gap?: string; carry?: boolean; morph?: RulerMorph}> = ({s, part, y: y0, ink, dim, gap = '#D03A1F', carry = false, morph}) => {
+  const X0 = 2026, X1 = 2042, l0 = 160, r0 = W - 160, mk = morph?.k ?? 0;
+  const xc = (yr: number) => l0 + ((yr - X0) / (X1 - X0)) * (r0 - l0);
+  const x = (yr: number) => morph ? xc(yr) + (morph.x(yr) - xc(yr)) * mk : xc(yr);
+  const y = morph ? y0 + (morph.y - y0) * mk : y0, l = morph ? l0 + (morph.l - l0) * mk : l0, r = morph ? r0 + (morph.r - r0) * mk : r0;
   const [a, b] = SPAN[part];
-  const o = fade(s, 0.4, 1.4);
+  const mm = morph?.marks ?? 1, o = fade(s, 0.4, 1.4), oa = carry ? 1 : o;
+  const tk = (yr: number): [number, number] => { const c = yr % 5 === 0 ? 14 : 7; if (!morph) return [y - c, y + c]; const [t0, t1] = morph.tick(yr); return [y - c + (t0 + c) * mk, y + c + (t1 - c) * mk]; };
   return (
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <g opacity={o} stroke={ink} strokeWidth={1.5}>
+      <g opacity={oa} stroke={morph?.ink && mk > 0 ? morph.ink : ink} strokeWidth={1.5}>
         <line x1={l} x2={r} y1={y} y2={y} strokeOpacity={0.6} />
         {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((yr) => (
-          <line key={yr} x1={x(yr)} x2={x(yr)} y1={y - (yr % 5 === 0 ? 14 : 7)} y2={y + (yr % 5 === 0 ? 14 : 7)} strokeOpacity={0.7} />
+          <line key={yr} x1={x(yr)} x2={x(yr)} y1={tk(yr)[0]} y2={tk(yr)[1]} strokeOpacity={0.7 * (!morph || morph.keep(yr) ? 1 : mm)} />
         ))}
+      </g>
+      <g opacity={o * mm} stroke={ink} strokeWidth={1.5}>
         {/* the gap between the crossovers: a flat bar in DOG11 red, no halo */}
         <rect x={x(2028.8)} y={y - 3} width={(x(PHYS_X) - x(2028.8)) * fade(s, 0.8, 2.6)} height={6} fill={gap} stroke="none" />
         {/* this Part's span: two thin brackets */}
         {[a, b].map((v, i) => <path key={i} d={`M${x(v) + (i ? -10 : 10)},${y - 44} H${x(v)} V${y + 44} H${x(v) + (i ? -10 : 10)}`} fill="none" />)}
       </g>
-      <g opacity={o} style={{...mono, paintOrder: 'stroke'}} fill={ink} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">   {/* keyline: legible where the lifted ruler crosses the heat limb */}
+      <g opacity={oa * mm} style={{...mono, paintOrder: 'stroke'}} fill={ink} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">
         {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={x(yr)} y={y + 64} textAnchor="middle" fill={dim}>{yr}</text>)}
+      </g>
+      <g opacity={o * mm} style={{...mono, paintOrder: 'stroke'}} fill={ink} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">   {/* keyline: legible where the lifted ruler crosses the heat limb */}
         <text x={x(2028.8)} y={y - 54} textAnchor="middle">thinking · late 2028</text>
         <text x={x(PHYS_X)} y={y - 54} textAnchor="end">physical · around 2040</text>
       </g>
@@ -83,7 +96,7 @@ const Ruler: React.FC<{s: number; part: number; y: number; ink: string; dim: str
 
 export type HeatVariant = 'part' | 'number' | 'title' | 'wells';
 // overlay: the Part card's type and ruler only (no field), over a live heat-vision Earth (the opening's title -> Part One)
-export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: 'thermal' | 'spectral'; plate?: string; overlay?: boolean}> = ({variant, part = 3, mode = 'thermal', plate, overlay = false}) => {
+export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: 'thermal' | 'spectral'; plate?: string; overlay?: boolean; carry?: boolean; ruler?: boolean}> = ({variant, part = 3, mode = 'thermal', plate, overlay = false, carry = false, ruler = true}) => {
   const frame = useCurrentFrame();
   const s = frame / FPS;
 
@@ -126,7 +139,7 @@ export const HeatFrames: React.FC<{variant: HeatVariant; part?: number; mode?: '
           </div>
           <CardSub part={part} s={s} ink={spectral ? dim : '#D9C7B4'} />
         </div>
-        <Ruler s={s} part={part} y={ry} ink={ink} dim={dim} gap={spectral ? '#111110' : '#D03A1F'} />
+        {ruler && <Ruler s={s} part={part} y={ry} ink={ink} dim={dim} gap={spectral ? '#111110' : '#D03A1F'} carry={carry} />}   {/* ruler={false}: the card draws it itself (a morphing exit, p2a/Card) */}
       </AbsoluteFill>
     );
   }

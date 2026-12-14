@@ -1,10 +1,16 @@
 // P2B real pictures: footage (graded in one ffmpeg pass into public/p2b) and real photos given 2.5D parallax (depth maps
 // in public/p2b). Sources and licences: docs/sources_P2.md (P2B section) and assets/broll/CREDITS.txt.
-import React from 'react';
+import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Parallax} from '../parallax/Parallax';
 import {F_MACHINE, FPS} from '../lib/theme';
 import {Caption, Clip, Label, MIST, WHITE, smooth, u01} from './kit';
+import {CoinToLimb, decel} from '../cardout/CoinLead';
+import {CoinMorph} from '../cardout/CoinMorph';
+import {CoinDawn3, DAWN3_FRAMES} from '../cardout/CoinDawn3';
+import {Frame} from '../cardout/CoinLead';
+import {getInputProps} from 'remotion';
+import {J3} from '../cardout/variant';
 
 const shade = <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.62) 100%)'}} />;   // G9: labels and captions now at the top
 const fadeIn = (f: number, a = 6, d = 10) => smooth((f - a) / d);
@@ -120,17 +126,41 @@ export const Juneau: React.FC = () => {
     <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 
-// ---------- P2-049: the coin, in first sunrise light; it never lands; dip to black ----------
-export const Coin: React.FC = () => {
-  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = f / FPS, end = durationInFrames / FPS;
-  const dip = 1 - smooth(u01(s, end - 1.3, end - 0.1)), sun = smooth(u01(s, 0, 2.6));
-  return <AbsoluteFill style={{background: '#000', opacity: dip}}>
-    <AbsoluteFill style={{transform: `scale(${1.02 + 0.03 * s / end})`}}>
-      {/* QA 12 Dec: coin_fit.mp4 = coin.mp4 re-timed to this shot's 186 frames (tools/edit/p2b_coin_fit.py); the 122-frame clip ran
-          out 2.6 s early and froze face-on on the skulls under "the luck holds". Re-run the tool if the L61 cut changes. */}
-      <OffthreadVideo src={staticFile('p2b/coin_fit.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-    </AbsoluteFill>
-    {/* first sunrise, from screen right: warms only what is lit (overlay keeps the blacks black) */}
-    <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(255,150,70,0.85) 0%, rgba(255,150,70,0.25) 45%, rgba(255,150,70,0) 70%)', mixBlendMode: 'overlay', opacity: 0.55 * sun}} />
+// ---------- P2-049: the coin, in first sunrise light; it never lands; its rim becomes Part Three's limb ----------
+// Match cut (12 Dec, docs/match_cuts_20261212.md; was: a 1.2 s dip to black, then a hard cut to the card). Up to the hand-and-sun
+// face (COIN-TURN render 217, on "where they do") the coin turns exactly as p2b/coin_fit.mp4 did (p2b/coin.mp4 = render 163-284,
+// played at 121/185); from there it decelerates and hangs 10 deg short of edge-on (render 249) while the camera lays its lit rim
+// on the Part Three limb (cardout/CoinLead). The skulls no longer turn up under the end.
+const COIN_M = 122, R0 = 163;                               // p2b/coin.mp4: COIN-TURN render frames 163..284
+// J3 v3 (round 3, docs/match_cuts_20261212.md): the coin comes round to heads (the hand and the sun) and hangs there (render 199 -> 219 by
+// 2.5 s before the cut); then cardout/CoinDawn3 dissolves it into COIN-DAWN3 and the dawn breaks on the Part Three limb. The shot's slow
+// 2-5 % push eases back to 1 over the dissolve so the Blender plate's own push takes over without a jump.
+const DAWN3_SRC = (f: number) => `${(getInputProps() as {dawn3Dir?: string}).dawn3Dir ?? 'p2b/coin_dawn3'}/${String(f).padStart(4, '0')}.png`;
+const Coin3: React.FC<{v0: number; end: number; sunrise: React.ReactNode}> = ({v0, end, sunrise}) => {
+  const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), s = f / FPS;
+  const q = useMemo(() => decel(199 - R0, v0, (199 - R0) / v0, 219 - R0, n - DAWN3_FRAMES), [v0, n]);
+  const k0 = 1.02 + 0.03 * s / end, push = k0 + (1 - k0) * smooth(u01(s, end - 2.4, end - 1.3));
+  const plate = <Frame src="p2b/coin.mp4" q={q(f)} />;
+  return <AbsoluteFill style={{background: '#000'}}>
+    <Sequence durationInFrames={n - DAWN3_FRAMES}><AbsoluteFill style={{transform: `scale(${k0})`}}>{plate}</AbsoluteFill></Sequence>
+    <Sequence from={n - DAWN3_FRAMES} durationInFrames={DAWN3_FRAMES}>
+      <AbsoluteFill style={{transform: `scale(${push})`}}><CoinDawn3 src={DAWN3_SRC} prev={plate} /></AbsoluteFill>
+    </Sequence>
+    {sunrise}
   </AbsoluteFill>;
+};
+
+export const Coin: React.FC = () => {
+  const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), s = f / FPS, end = n / FPS;
+  const sun = smooth(u01(s, 0, 2.6)), v0 = (COIN_M - 1) / (n - 1);
+  const qEdge = useMemo(() => decel(217 - R0, v0, (217 - R0) / v0, 249 - R0, n - 1), [v0, n]);
+  // 14 Dec, J3 'orb': it comes round to the hand-and-sun face and stays (render 199 -> 219), and the camera dives into the orb in the hand
+  const qOrb = useMemo(() => decel(199 - R0, v0, (199 - R0) / v0, 219 - R0, n - 1), [v0, n]);
+  const sunrise = <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(255,150,70,0.85) 0%, rgba(255,150,70,0.25) 45%, rgba(255,150,70,0) 70%)', mixBlendMode: 'overlay', opacity: 0.55 * sun * (J3 === 'orb' ? 1 - smooth(u01(s, end - 2.6, end - 1.9)) : J3 === 'dawn' ? 1 - smooth(u01(s, end - 2.2, end - 1.3)) : 1)}} />;
+  if (J3 === 'dawn') return <Coin3 v0={v0} end={end} sunrise={sunrise} />;
+  if (J3 === 'orb') return <CoinMorph src="p2b/coin.mp4" q={qOrb} part={3} mode="orb" heads="p2b" k0={(t) => 1.02 + 0.03 * t / end}>{sunrise}</CoinMorph>;
+  return <CoinToLimb src="p2b/coin.mp4" q={qEdge} part={3} k0={(t) => 1.02 + 0.03 * t / end}>
+    {/* first sunrise, from screen right: warms only what is lit (overlay keeps the blacks black) */}
+    {sunrise}
+  </CoinToLimb>;
 };

@@ -103,6 +103,8 @@ const SHOTS: Shot[] = [
   {at: 233.1, end: 240.1, el: (at) => <Mice at={at} />},
   // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."
   {at: 240.1, end: 249.0, el: () => <Body />},
+  // (14 Dec merge: Part Three now ends on the L88 coin callback, so J4's axis-to-ruler match is off; Ageing ends at L88; the Part Four
+  // card cuts in with its ruler already up.)
   // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (holds 0.7 s past L87)
   {at: 249.0, end: L88_AT, el: (at) => <Ageing at={at} />},
   // L88 (14 Dec): "None of these cures arrives on its own. They come in the runs where the agreements were made before 2030." A quiet hold on

@@ -1,10 +1,15 @@
 // P5 code shots: the Part card, the afternoon vs the five years, the molten-oxide cell, the mirror, the lunar markers, the mass driver's capsule, debris and the beam.
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Globe} from '../p6/Globe';
+import {CARD6_AT0} from '../p6/Card';
+import {easeInOut} from '../lib/theme';
+const io = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeInOut});
 import {Earth} from '../earth/Earth';
 import {Placeholder} from '../lib/Placeholder';
 import {HeatFrames} from '../type/HeatFrames';
-import {CardExit, cardEnd, cardStage, nextIn} from '../cardout/CardExit';
+import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
+import {CARD_FACE} from '../cardout/faces';
 import {INKS} from '../abstract/Neural';
 import {Caption, EMB, LINES, F_MACHINE, FPS, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
@@ -16,8 +21,8 @@ const L5 = Object.fromEntries(LINES.map((l) => [l.line, l]));
 export const CARD_E = L5.L103.start + L5.L103.dur, CARD_N = L5.L105.start;    // "...The Hands." ends; L105 starts
 export const CARD_END = cardEnd(CARD_N), NEXT_IN = nextIn(CARD_N);
 // Card progression k = 0.6 (cardout/CardExit cardStage, docs/card_progression.md).
-export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={5.70}
-  earth={{lat: 33, lon: -14, heading: 82, decl: 0, dLon: 1.6, dSun: 0, grade: 0, lights: 1, heat: 1, heatR: 1.45, ...cardStage(5, -14)}}>
+// (the face lives in cardout/faces.ts, same numbers, so P4's last shot can dissolve into this card's frame 0)
+export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={CARD_FACE[5].span} earth={CARD_FACE[5].earth}>
   <HeatFrames variant="part" part={5} mode="thermal" overlay />
 </CardExit>;
 
@@ -206,8 +211,23 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
       ctx.lineTo(lerp(sat[0], gnd[0], beam), lerp(sat[1], gnd[1], beam)); ctx.stroke(); }
     const on = fade(s, tDem, tDem + 0.4); if (on > 0) { ctx.globalAlpha = on; ctx.fillStyle = WHITE; ctx.fillRect(sat[0] - 16, sat[1] - 3, 32, 6); ctx.fillRect(sat[0] - 3, sat[1] - 8, 6, 16); }
   }, [s, beam], false);
+  // Match cut into Part Six (12 Dec, docs/match_cuts_20261212.md; was a hard cut from this limb to the card's limb): after "ground."
+  // the camera climbs off low orbit (one eased move, the last 2.0 s) onto the Part Six card's own camera and face (p6/Card CARD6_AT0),
+  // the heat blooming out of the limb on the way up; the last 0.25 s hand over to the card's Globe at the same camera, so the cut
+  // to P6 frame 0 is the same picture. The labels and the beam leave as the climb starts.
+  const {durationInFrames: dF} = useVideoConfig(), fl = useCurrentFrame(), u = fl / Math.max(1, dF - 1), e = u * u * (3 - 2 * u) * 0.5 + u * 0.5;
+  // round 3: the climb starts under "ground" (2.6 s, was 2.0) on a gentle S-curve (smoothstep, was the strong bezier that packed the
+  // 64 deg swing into ~0.5 s), and the turn to the card's face is spread over the whole climb, so it reads as a climb, not a whip
+  const end = at + dF / FPS, mvu = Math.min(1, Math.max(0, (s - (end - 2.6)) / (2.6 - 1 / FPS))), mv = mvu * mvu * (3 - 2 * mvu), out = 1 - fade(s, end - 2.2, end - 1.6), C6 = CARD6_AT0;
+  const lonA = -8 + 0.8 * e, sunA = 88 + 1.5 * e;
+  const cam = {lat: lerp(30, C6.lat, mv), lon: lerp(lonA, C6.lon, mv), alt: Math.exp(lerp(Math.log(0.12), Math.log(C6.alt), mv)), pitch: lerp(58, C6.pitch, mv),
+    heading: lerp(95, C6.heading, mv), decl: lerp(-8, C6.decl, mv), sunLon: lerp(sunA, C6.sunLon, mv), dawn: lerp(1.0, C6.dawn, mv),
+    shiftX: C6.shiftX * mv, shiftY: C6.shiftY * mv, heat: 1, heatR: 1.45 * io(s, end - 1.5, end - 0.3)};
+  const gO = io(s, end - 0.3, end - 1 / FPS);
   return <AbsoluteFill style={{background: '#000'}}>
-    <Earth lat={30} lon={-8} alt={0.12} pitch={58} heading={95} decl={-8} sunLon={88} dLon={0.8} dSun={1.5} grade={0.1} dawn={1.0} lights={1} />
+    <Earth {...cam} dLon={0} dSun={0} grade={0.1 * (1 - mv)} lights={1} />
+    {gO > 0 && <AbsoluteFill style={{opacity: gO}}><Globe {...cam} lights={1} anomMix={0} year={1980} /></AbsoluteFill>}
+    <AbsoluteFill style={{opacity: out}}>
     {canvas}
     <Svg>
       {/* the debris beat itself is P5-032a (Debris.tsx); here the remaining specks keep drifting */}
@@ -215,6 +235,7 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
       <g opacity={fade(s, tGround, tGround + 0.4)}><circle cx={gnd[0]} cy={gnd[1]} r={8} fill="none" stroke="#FFE9C2" strokeWidth={2} /><T x={gnd[0] + 18} y={gnd[1] + 44} t="receiver on the ground" size={26} /></g>
     </Svg>
     <Caption t="Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} o={fade(s, at + 0.3, at + 0.9)} />
+    </AbsoluteFill>
   </AbsoluteFill>;
 };
 

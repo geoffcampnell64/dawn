@@ -8,7 +8,7 @@
 //   N-0.73 -> N+0.27  slow dissolve to the next shot, which starts at nextIn(N) underneath this layer (zIndex keeps the card on top)
 // The card's Earth drift is written against Part time (not the Sequence length), so its motion up to the old cut is unchanged.
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Earth, EarthProps} from '../earth/Earth';
 import {FPS, easeInOut} from '../lib/theme';
 
@@ -38,8 +38,23 @@ export const cardStage = (part: number, lon: number) => {
   };
 };
 
-// Earth's own drift curve (earth/Earth.tsx), continued linearly past its old end so the drift never stops or jumps
-const driftE = (u: number) => u <= 1 ? (u * u * (3 - 2 * u)) * 0.5 + u * 0.5 : 1 + 0.5 * (u - 1);
+// Earth's own drift curve (earth/Earth.tsx), continued linearly past its old end so the drift never stops or jumps, and before
+// frame 0 at its starting rate (0.5), so a lead-in (CardLead, in the previous composition's last frames) runs into the card unbroken
+const driftE = (u: number) => u < 0 ? 0.5 * u : u <= 1 ? (u * u * (3 - 2 * u)) * 0.5 + u * 0.5 : 1 + 0.5 * (u - 1);
+/** the card's Earth longitude at Part frame f (may be negative: a lead-in before the card) */
+export const cardLon = (earth: EarthProps, span: number, f: number) =>
+  (earth.lon ?? 0) + (earth.dLon ?? 0) * driftE(f / Math.max(1, Math.round(span * FPS) - 1));
+
+// Match-cut entries (12 Dec, docs/match_cuts_20261212.md). A card that is led into by a match (the coin's rim, a chart's axis) starts
+// from the matched picture instead of a cut to full heat:
+//   bloom: the heat starts as a burning rim (heatR h0) and spreads inward to the approved bloom over `bloom` s (the Part One entry,
+//          OpenBurst TitleMove, does the same over 2.6 s);
+//   fade:  the planet rises out of black under what was carried in (the ruler), over `fade` s.
+export type CardEnter = {h0?: number; bloom?: number; fade?: number};
+export const enterCurves = (t: number, enter?: CardEnter) => ({
+  heatE: !enter?.bloom ? 1 : lerp((enter.h0 ?? 0.2) / 1.45, 1, io(t, 0, enter.bloom)),
+  earthO: !enter?.fade ? 1 : io(t, 0, enter.fade),
+});
 
 /** the exit's curves at Part time t (s): type opacity, heat-radius factor, sun slide, push scale factor, card-layer opacity. Shared by
  *  CardExit and the Part One card (open/OpeningFull.tsx), which builds its card from the opening's title move rather than an Earth here. */
@@ -58,18 +73,31 @@ export const CardExit: React.FC<{
   sunTo?: number; dawnTo?: number;   // first light behind the limb, if the card's sun is elsewhere (P2)
   push?: number; origin?: string;    // the micro-descent: scale and the point it pushes toward (the limb)
   children: React.ReactNode;         // the card's type (HeatFrames overlay or the Part's own)
-}> = ({E, N, earth, span, sunTo, dawnTo, push = 0.04, origin = '60% 80%', children}) => {
+  enter?: CardEnter;                 // match-cut entry (bloom from the rim / rise out of black); none = the approved cut-in
+  keep?: React.ReactNode;            // match-cut exit: a layer that does not fade with the type or take the push (P2's ruler -> year line)
+}> = ({E, N, earth, span, sunTo, dawnTo, push = 0.04, origin = '60% 80%', children, enter, keep}) => {
   const f = useCurrentFrame(), t = f / FPS;
-  const F0 = Math.round(span * FPS);
-  const lon = (earth.lon ?? 0) + (earth.dLon ?? 0) * driftE(f / Math.max(1, F0 - 1));
+  const lon = cardLon(earth, span, f);
   const {typeO, heatK, sunK, k, o} = exitCurves(t, E, N, push);
-  const heatR = (earth.heatR ?? 1.45) * heatK;
+  const {heatE, earthO} = enterCurves(t, enter);
+  const heatR = (earth.heatR ?? 1.45) * heatK * heatE;
   const sunLon = sunTo === undefined ? earth.sunLon : lerp(earth.sunLon ?? 0, sunTo, sunK);
   const dawn = dawnTo === undefined ? earth.dawn : lerp(earth.dawn ?? 0, dawnTo, sunK);
   return <AbsoluteFill style={{zIndex: 2, opacity: o, background: '#000'}}>
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: origin}}>
-      <Earth {...earth} lon={lon} dLon={0} heatR={heatR} sunLon={sunLon} dawn={dawn} />
+      <AbsoluteFill style={{opacity: earthO}}><Earth {...earth} lon={lon} dLon={0} heatR={heatR} sunLon={sunLon} dawn={dawn} /></AbsoluteFill>
       {typeO > 0 && <AbsoluteFill style={{opacity: typeO}}>{children}</AbsoluteFill>}
     </AbsoluteFill>
+    {keep}
+  </AbsoluteFill>;
+};
+
+/** The next card's Earth, drawn in the LAST frames of the previous composition (a Sequence that ends on the cut): Part time runs
+ *  -d/FPS .. -1/FPS, so the frame after this one (the card's frame 0, in the next render) continues it exactly. heatR(t) and the
+ *  layer's opacity are the caller's (t = Part time of the next card, negative). */
+export const CardLead: React.FC<{earth: EarthProps; span: number; heatR?: (t: number) => number; opacity?: (t: number) => number}> = ({earth, span, heatR, opacity}) => {
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), fp = f - durationInFrames, t = fp / FPS;
+  return <AbsoluteFill style={{opacity: opacity ? opacity(t) : 1}}>
+    <Earth {...earth} lon={cardLon(earth, span, fp)} dLon={0} heatR={heatR ? heatR(t) : earth.heatR} />
   </AbsoluteFill>;
 };

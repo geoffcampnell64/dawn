@@ -15,6 +15,10 @@ export const CARD_END = 8.89;
 // Card progression k = 0.8 (cardout/CardExit cardStage, docs/card_progression.md): the card starts higher, with more of the disc
 // up and the sun at mid-morning; the pull-back then carries on from there to the whole measured planet.
 const ST = cardStage(6, 56);
+// the card's frame 0, as the Globe below draws it at s = 0 (m = 0, no drift, no orbit): P5's last shot climbs onto exactly this
+// (match cut, 12 Dec, docs/match_cuts_20261212.md)
+export const CARD6_AT0 = {lat: 17, lon: 56, alt: ST.alt, pitch: ST.pitch, heading: 78, decl: -20, sunLon: ST.sunLon, heat: 1, heatR: 1.45,
+  shiftX: ST.shiftX, shiftY: ST.shiftY, dawn: ST.dawn, anomMix: 0, year: 1980};
 const M0 = 3.1, M1 = 6.26;                   // the pull-back off the card, easing into the orbit
 const O0 = 3.4, O1 = 5.77, OMEGA = 7;         // the orbit ramps up to OMEGA deg/s, then stays constant to the cut
 // the year run (v06, Review 5 N64: "random jumps; smooth, recent years only"): one continuous, eased run 1980 -> 2025 over

@@ -14,6 +14,15 @@ import {GasCampus} from './Exhaust';
 import {Placeholder as LibPH} from '../lib/Placeholder';
 import {Hot, Steer} from './Fusion';
 import {F11_ITER_PIT, F13_NIF} from './supplied';
+import {HeatLead} from '../cardout/HeatLead';
+import {J5} from '../cardout/variant';   // round 3: the heat-vision dissolve is dropped by default (a plain cut beats a weak effect)
+import {useCurrentFrame, interpolate} from 'remotion';
+import {FPS, ShotStart} from './kit';
+// fades its children out over the 0.4 s before `until` (Part time)
+const Fade: React.FC<{until: number; children: React.ReactNode}> = ({until, children}) => {
+  const t = React.useContext(ShotStart) + useCurrentFrame() / FPS;
+  return <AbsoluteFill style={{opacity: interpolate(t, [until - 0.4, until], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>{children}</AbsoluteFill>;
+};
 import {Bet, Capacity, Fits, Gain, Grid80, Price, Race, WhKg} from './Charts';
 
 const last = lines.lines[lines.lines.length - 1];
@@ -122,7 +131,13 @@ export const SHOTS: Shot[] = [
   // "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics." (the Lawson onion)
   {id: '030', at: B.in, end: B.plants, el: () => <Gain />},
   // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail; ITER)
-  {id: '031', at: B.plants, end: P4_END, el: () => <><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={F11_ITER_PIT.rate} push={0.04} origin="40% 50%" />
-    <Label at={B.plants + 0.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s" until={P4_END - 0.4} deep />
-    <SimTag at={B.plants + 0.3} busy /><Source t={F11_ITER_PIT.caption} /></>},
+  // Match cut into Part Five (12 Dec, docs/match_cuts_20261212.md; was a hard cut to the card): in the 2 s after the last word the
+  // pit goes over to the cards' heat vision and dissolves into the Part Five card's frame 0 (cardout/HeatLead). The label leaves first.
+  // The time-lapse plays at 0.75 so its scene jump (source frame 151, 6.3 s) never shows (at 1.0 it fell ~2 s before the cut).
+  {id: '031', at: B.plants, end: P4_END, el: () => <>
+    {J5 === 'heat'
+      ? <HeatLead part={5}><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0.1} origin="40% 50%" /></HeatLead>
+      : <Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0.04} origin="40% 50%" />}
+    <Label at={B.plants + 0.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s" until={P4_END - (J5 === 'heat' ? 2.0 : 0.4)} deep />
+    <Fade until={J5 === 'heat' ? P4_END - 2.0 : 1e9}><SimTag at={B.plants + 0.3} busy /><Source t={F11_ITER_PIT.caption} /></Fade></>},
 ];

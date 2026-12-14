@@ -166,14 +166,30 @@ export const Mice: React.FC<{at: number}> = ({at}) => {
 // ---------------- L87 close (viz audit §2.3 G1): a human life as a timeline, birth to 100. Today's average ~73 (world, 2023).
 // A cancer cure adds a sliver (+2-3). Slowing ageing by a quarter stretches the later years (biological ages arrive later), +15,
 // most of them healthy. Then the Gap Ruler below: the payoff for most people alive today comes after 2040. ----------------
-export const Ageing: React.FC<{at: number}> = ({at}) => {
+// Match cut into Part Four (12 Dec, docs/match_cuts_20261212.md; was a hard cut to the card): in the 2 s after the last word the chart
+// clears (end-1.9 -> end-1.3) except its year axis, which slides and re-spaces (end-1.6 -> cut) into the Part card's Gap Ruler exactly
+// as type/HeatFrames draws it at frame 0 with `carry` (y 810, 2026-2042 over x 160-1760, ticks 14/7, labels 26 px at y+64 in the card's
+// dim ink); Part Four's planet then rises out of black under it (p4/PartCard enter.fade).
+export const Ageing: React.FC<{at: number; end?: number}> = ({at, end = 1e9}) => {
   const s = useT(at), l = 230, r = W - 200, xp = (a: number) => l + (a / 100) * (r - l);
+  const keep = 1 - fade(s, end - 1.9, end - 1.3), mr = smooth(u01(s, end - 1.6, end - 1 / FPS));
   const y1 = 300, y2 = 470, base = interpolate(s, [249.1, 250.2], [0, 73.2], clamp), st = smooth(u01(s, 250.3, 252.4));
   const stretch = (a: number) => a <= 25 ? a : 25 + (a - 25) * (1 + st * (15 / 48.2));   // ages after 25 spread so 73.2 -> 88.2
   const healthy = fade(s, 253.7, 254.2), ruler = fade(s, 255.0, 255.6), mk = snap((s - 256.8) / 0.9);
   const X0 = 2026, X1 = 2046, rl = 230, rr = W - 200, ry = 760, rx = (y: number) => rl + ((y - X0) / (X1 - X0)) * (rr - rl);
   const MS: [number, string][] = [[6, 'school'], [20, 'work'], [40, '40'], [50, '50'], [60, '60'], [70, '70']];
+  // the year axis, morphing into the card's Gap Ruler (mr 0 -> 1)
+  const cx = (y: number) => 160 + ((y - 2026) / 16) * (W - 320), mx = (y: number) => lerp(rx(y), cx(y), mr), my = lerp(ry, 810, mr);
+  const axis = <g>
+    <line x1={lerp(rl, 160, mr)} x2={lerp(rr, W - 160, mr)} y1={my} y2={my} stroke={K.white} strokeOpacity={0.6} strokeWidth={1.5} />
+    {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((y) => { const tl = lerp(y % 5 === 0 ? 12 : 6, y % 5 === 0 ? 14 : 7, mr), past = y > 2042 ? 1 - fade(s, end - 1.6, end - 0.8) : 1;
+      return <line key={y} x1={mx(y)} x2={mx(y)} y1={my - tl} y2={my + tl} stroke={K.white} strokeOpacity={0.7 * past} strokeWidth={1.5} />; })}
+    {[2026, 2030, 2035, 2040, 2045].map((y) => <text key={y} x={mx(y)} y={my + lerp(40, 64, mr)} fill={K.mist} fontSize={lerp(20, 26, mr)} textAnchor="middle" fontFamily={F_MACHINE}
+      letterSpacing={`${0.02 * mr}em`} stroke="#000" strokeOpacity={0.55 * mr} strokeWidth={4} strokeLinejoin="round" style={{paintOrder: 'stroke'}}
+      opacity={y > 2042 ? 1 - fade(s, end - 1.6, end - 0.9) : 1}>{y}</text>)}
+  </g>;
   return <AbsoluteFill style={{background: '#000'}}><Svg>
+    <g opacity={keep}>
     <defs><EmberGrad id="bg" /></defs>
     {[0, 20, 40, 60, 80, 100].map((a) => <g key={a}><line x1={xp(a)} x2={xp(a)} y1={y1 - 60} y2={y2 + 60} stroke="rgba(255,255,255,0.06)" /><Tag x={xp(a)} y={y2 + 96} t={`${a}`} size={20} c={K.mist} anchor="middle" mono /></g>)}
     <Tag x={xp(100)} y={y2 + 126} t="age · linear" size={18} c={K.mist} anchor="end" mono />
@@ -193,18 +209,17 @@ export const Ageing: React.FC<{at: number}> = ({at}) => {
       {st > 0.95 && <Tag x={xp(stretch(73.2)) + 16} y={y2 + 10} t="+15 years" size={40} />}
       <g opacity={healthy}><Tag x={xp(80)} y={y2 - 34} t="most of them healthy" size={22} c="#9FE8FF" mono /></g>
     </g>
-    {/* the Gap Ruler: when the payoff arrives */}
-    <g opacity={ruler}>
-      <line x1={rl} x2={rr} y1={ry} y2={ry} stroke={K.white} strokeOpacity={0.6} strokeWidth={1.5} />
-      {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((y) => <line key={y} x1={rx(y)} x2={rx(y)} y1={ry - (y % 5 === 0 ? 12 : 6)} y2={ry + (y % 5 === 0 ? 12 : 6)} stroke={K.white} strokeOpacity={0.7} />)}
-      {[2026, 2030, 2035, 2040, 2045].map((y) => <Tag key={y} x={rx(y)} y={ry + 40} t={String(y)} size={20} c={K.mist} anchor="middle" mono />)}
+    </g>
+    {/* the Gap Ruler: when the payoff arrives (its axis stays through the tail and becomes Part Four's card ruler) */}
+    <g opacity={ruler}>{axis}</g>
+    <g opacity={ruler * keep}>
       <line x1={rx(2026.92)} x2={rx(2026.92)} y1={ry - 30} y2={ry + 14} stroke={K.white} strokeOpacity={0.45} />
       <Tag x={rx(2026.92) + 10} y={ry - 34} t="Dec 2026 · today" size={19} mono />
     </g>
-    {mk > 0 && <g>
+    {mk > 0 && <g opacity={keep}>
       <path d={`M${rx(2040.9)},${ry} H${lerp(rx(2040.9), rr, mk)}`} stroke={EMBER} strokeWidth={6} strokeDasharray="14 9" />
       <text x={rr} y={ry - 30} textAnchor="end" fill={K.white} fontFamily={F_MACHINE} fontSize={24} opacity={mk}>the payoff, for most people alive today: after 2040</text>
     </g>}
-    <Src t="Estimates · cancer: Olshansky, Carnes & Cassel, Science 1990 · slowing ageing: the film's arithmetic (adult ageing slowed by 25%) · world life expectancy: UN WPP 2024" />
-  </Svg><Title t="Where the larger gains are" sub="one human life, birth to 100" /><SimTag at={255.0} /></AbsoluteFill>;
+  </Svg><AbsoluteFill style={{opacity: keep}}><Src t="Estimates · cancer: Olshansky, Carnes & Cassel, Science 1990 · slowing ageing: the film's arithmetic (adult ageing slowed by 25%) · world life expectancy: UN WPP 2024" />
+    <Title t="Where the larger gains are" sub="one human life, birth to 100" /><SimTag at={255.0} /></AbsoluteFill></AbsoluteFill>;
 };

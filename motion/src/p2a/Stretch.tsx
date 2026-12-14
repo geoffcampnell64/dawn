@@ -13,6 +13,7 @@ import {SimTag} from '../lib/SimTag';                       // G10: the premise 
 const C_2027 = W2(6.83), C_MOST = W2(8.27), C_STRETCH = W2(8.99), C_FIRST = W2(9.71), END = W2(10.6);   // 12 Dec pacing: old Part times through W2
 const X0 = 210, X1 = 1710, Y = 640, TODAY = 2026 + 11.5 / 12, YEND = 2041;
 const xp = (y: number) => X0 + (y - TODAY) / (YEND - TODAY) * (X1 - X0);
+export const STRETCH_Y = Y, STRETCH_TODAY = TODAY, stretchX = xp;   // the Part Two card's ruler lands on this line (p2a/Card ExitRuler)
 const HEAT = '#C4402F';
 // P2-003's first frame: generation 1 at (W/2, H/2 + 20), R = 175 * 2.1 * 1.18
 const R_END = 175 * 2.1 * 1.18, MX = (xp(2027) + xp(2029)) / 2, MY = Y - 120, R0 = 58;
@@ -25,7 +26,8 @@ export const Stretch: React.FC<{at: number}> = ({at}) => {
   const dv = u01(t, C_FIRST + 0.15, END), e = dv * dv * (3 - 2 * dv);
   const S = Math.exp(Math.log(R_END / R0) * e), cx = MX + (W / 2 - MX) * e, cy = MY + (H / 2 + 20 - MY) * e;
   const tr = (x: number, y: number) => ({x: (x - MX) * S + cx, y: (y - MY) * S + cy});
-  const ax = smooth(u01(t, at, at + 0.5)), yr = smooth(u01(t, C_2027, C_2027 + 0.45));
+  const ax = 1, yr =   // 12 Dec match cut: the card's ruler becomes this line, so it is up from the first frame (was a 0.5 s draw-in)
+    smooth(u01(t, C_2027, C_2027 + 0.45));
   const band = smooth(u01(t, C_STRETCH - 0.3, C_STRETCH + 0.5)), mo = smooth(u01(t, C_FIRST - 0.35, C_FIRST + 0.1));
   const lab = smooth(u01(t, C_MOST, C_MOST + 0.4)) * (1 - smooth(u01(t, C_FIRST + 0.25, C_FIRST + 0.55)));
   const fade = 1 - smooth(u01(t, C_FIRST + 0.2, C_FIRST + 0.6));                // the year line clears as the dive starts
