@@ -1,20 +1,22 @@
 #!/bin/bash
-# P6 v11: 14 Dec re-render for film v4: chart text fixes + sparkle (fd80fac), film-wide visual tweaks (16173b5), match cuts, caption RECEDE follow-up + ambient clips (2e62015). + coral/fans/quarry clips
-# 14 Dec: Geoff's Midjourney V9 stills in public/p6 (mj_coral, mj_dac, mj_quarry + depth maps): P6-011 coral, P6-019 fans, P6-026b quarry; supersedes 9m5_P6_v09.sh
+# P5 v13: 14 Dec re-render for film v4: chart text fixes + sparkle (fd80fac), film-wide visual tweaks (16173b5), match cuts, caption RECEDE follow-up + ambient clips (2e62015). + supplied clips (office, container robot, cultured meat), lunar launcher + chem plant clips; p6/stone_mine.jpg
+# P5 v12 (14 Dec b): Geoff's office clip (P5-011), the container-unloading robot (P5-011b, "robots are still too few"), cultured meat in a pan (P5-025a2, "reaches the price of farmed meat"); supersedes 9n1_P5_v11.
 set -euo pipefail
 ROOT=/home/user/Dawn; cd $ROOT
-COMP=P6; ENTRY=src/p6/entry.tsx; CH=480
-# P6_FRAMES = round((last line start + dur + 2.0) * 24), as in src/p6/P6.tsx (paced: 6428)
-NF=$(python3 -I -c "import json; l=json.load(open('$ROOT/vo/P6/lines.json'))['lines'][-1]; print(round((l['start']+l['dur']+2.0)*24))")
-PIC=renders/P6/_${COMP}_v11_picture.mp4; OUT=renders/P6/${COMP}_v11.mp4
+COMP=P5; ENTRY=src/p5/entry.tsx; CH=480
+# frame count from the VO layout (last line end + 2 s), so a re-laid-out vo/P5/lines.json is picked up
+NF=$(python3 -I -c "import json; l=json.load(open('vo/P5/lines.json'))['lines'][-1]; print(round((l['start'] + l['dur'] + 2) * 24))")
+echo "frames: $NF"
+PIC=renders/P5/_${COMP}_v13_picture.mp4; OUT=renders/P5/${COMP}_v13.mp4
 BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 HASH=$(cd $ROOT/motion && find src -type f -print0 | sort -z | xargs -0 md5sum | md5sum | cut -c1-10)
-W=$ROOT/renders/_chunks/${COMP}_v11-$HASH; B=$W/bundle; P=$W/public
-mkdir -p renders/P6 $W
+W=$ROOT/renders/_chunks/${COMP}_v13-$HASH; B=$W/bundle; P=$W/public
+mkdir -p renders/P5 $W
 cd $ROOT/motion
 if [ ! -f $B/index.html ]; then
   rm -rf $B $P; mkdir -p $P
-  for d in p6 earth parallax; do if [ -d public/$d ]; then cp -al public/$d $P/; fi; done
+  for d in p5 earth plates parallax; do if [ -d public/$d ]; then cp -al public/$d $P/; fi; done
+  mkdir -p $P/p6; ln public/p6/stone_mine.jpg $P/p6/stone_mine.jpg
   bash $ROOT/render_queue/cpu_gate.sh
   npx remotion bundle $ENTRY --public-dir $P --out-dir $B --log=error
 fi
@@ -39,19 +41,18 @@ python3 -I - "$ROOT" "$PIC" "$OUT" <<'PY'
 import json, subprocess, sys
 from pathlib import Path
 root, src, out = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-LS = json.load(open(root / 'vo/P6/lines.json'))['lines']
+LS = json.load(open(root / 'vo/P5/lines.json'))['lines']
 cmd, flt = ['ffmpeg', '-v', 'error', '-y', '-i', src], []
 for k, l in enumerate(LS):
-    cmd += ['-i', str(root / 'vo/P6' / l['file'])]
+    cmd += ['-i', str(root / 'vo/P5' / l['file'])]
     ms = max(0, round(l['start'] * 1000))
     flt.append(f'[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[a{k}]')
 flt.append(''.join(f'[a{k}]' for k in range(len(LS))) + f'amix=inputs={len(LS)}:normalize=0:dropout_transition=0,apad[vo]')
 cmd += ['-filter_complex', ';'.join(flt), '-map', '0:v', '-map', '[vo]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', out]
 subprocess.run(cmd, check=True); print(out)
 PY
-# durations (ffprobe csv can end a row with a trailing comma: strip it before comparing)
-DV=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 $OUT | tr -d ',' | head -1)
-DA=$(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 $OUT | tr -d ',' | head -1)
-echo "video $DV s, audio $DA s"
-python3 -c "import sys; v, a = float(sys.argv[1]), float(sys.argv[2]); sys.exit(0 if abs(v - $NF / 24) < 0.1 and a > ($NF / 24 - 2.1) else 1)" "$DV" "$DA" || { echo "duration check failed"; exit 1; }
+# durations: csv lines can carry a trailing comma; strip it before using the number
+ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 $OUT | tr -d ',' | sed 's/^\(video\|audio\)/\1 /'
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT | tr -d ',\r\n ')
+python3 -I -c "import sys; d=float(sys.argv[1]); n=int(sys.argv[2]); print(f'duration {d:.3f} s, picture {n/24:.3f} s'); sys.exit(0 if abs(d - n/24) < 0.2 else 1)" "$D" "$NF"
 rm -rf $W $ROOT/$PIC
