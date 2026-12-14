@@ -4,12 +4,13 @@
 // the planet's CO2 wears heat; machines wear cool. Projections and simulation: dashed lines + the SimTag chip (G10).
 // Nothing that matters sits below y = 920 (G9: the subtitle band); only the small source line lives there.
 import React from 'react';
-import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 import {Svg, Tag} from '../charts/ChartKit';
 import lawson from './lawson.json';
 import price from './price.json';
 import sim from './sim.json';
-import {DAY, DayTitle, FPS, HEAT, Placeholder, RECEDE, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
+import panelLayers from './solar_panel_layers.json';
+import {DAY, DayTitle, FPS, HEAT, RECEDE, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, settle, smooth, snap, u01, useT} from './kit';
 
 const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean; since?: number}> = ({t, c = DAY.mute, size = 17, hold = false, since}) => { const f = useCurrentFrame(); return <g opacity={hold ? 1 : RECEDE(since ?? f / FPS)}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>; };   // E1: recedes (`since`: seconds since the line appeared)
 const pathOf = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
@@ -148,6 +149,51 @@ const LZ_GAS = [8.3, 8.3, 7.6, 7.5, 7.4, 7.4, 6.4, 6.3, 6.0, 5.8, 5.6, 5.9, 6.0]
 const LZ_COAL = [11.1, 11.1, 11.1, 10.2, 10.5, 10.9, 10.8, 10.2, 10.2, 10.2, 10.9, 11.2, 10.8];
 export const PRICE_CUE = {a: cue('L95', 'A'), factory: cue('L95', 'factory'), rising: cue('L95', 'rising'), steadily: cue('L95', 'steadily'),
   and: cue('L95', 'and', 2), sunny: cue('L95', 'sunny'), cheapest: cue('L95', 'cheapest'), ever: cue('L95', 'ever'), end: cue('L95', 'The', 3)};
+// The panel (P4-007, tools/blender/solar_panel.py): an exploded crystalline-silicon module turning slowly, rendered at 2x with
+// alpha (1120 x 1200, 252 frames from the shot's first frame) and shown at half size in the slot. Frames 1-36 the layers rise
+// apart, then it turns 50 deg. Its layer labels are drawn here and ride the layers: each hangs off a point that stays visible
+// for the whole turn (the front-right corner; the frame's right rail; the junction box's centre), read from the projected
+// track in solar_panel_layers.json, with a short solid leader. They land one by one once the layers have opened.
+type PanelPt = [number, number];
+const PANEL = {x: 1250, y: 240, w: 560, h: 600, k: 0.5};
+const P_TRACK = panelLayers.track as unknown as Record<string, Record<string, PanelPt[]>>;
+const P_KEYS = Object.keys(P_TRACK).map(Number).sort((a, b) => a - b);
+const panelAt = (layer: string, f: number, pick: (p: PanelPt[]) => PanelPt): PanelPt => {   // f: clip frame, 1-based like the PNGs
+  const g = Math.max(P_KEYS[0], Math.min(P_KEYS[P_KEYS.length - 1], f));
+  const j = Math.max(1, P_KEYS.findIndex((v) => v >= g)), a = P_KEYS[j - 1], b = P_KEYS[j], u = b > a ? (g - a) / (b - a) : 0;
+  const pa = pick(P_TRACK[String(a)][layer]), pb = pick(P_TRACK[String(b)][layer]);
+  return [PANEL.x + lerp(pa[0], pb[0], u) * PANEL.k, PANEL.y + lerp(pa[1], pb[1], u) * PANEL.k];
+};
+// track rows: [centre, corner -x-y, +x-y, +x+y, -x+y]; +x is the junction-box end, +x+y the corner nearest the label side
+const corner = (p: PanelPt[]) => p[3];
+const PANEL_LABELS: {key: string; t: string; pick: (p: PanelPt[]) => PanelPt; below?: boolean}[] = [
+  {key: 'glass', t: 'glass', pick: corner},
+  {key: 'eva_front', t: 'EVA', pick: corner},
+  {key: 'cells', t: 'cells', pick: corner},
+  {key: 'eva_back', t: 'EVA', pick: corner},
+  {key: 'backsheet', t: 'backsheet', pick: corner},
+  {key: 'frame', t: 'frame', pick: (p) => [(p[3][0] + p[4][0]) / 2, (p[3][1] + p[4][1]) / 2]},   // mid right rail (glass owns the corner)
+  {key: 'jbox', t: 'junction box', pick: (p) => p[0], below: true},
+];
+const PANEL_LAND = 1.6, PANEL_STEP = 0.42;   // shot seconds: after the rise (1.5 s), one label every 0.42 s, the last by ~4.1 s ("steadily")
+const PanelLabels: React.FC = () => {
+  const f = useCurrentFrame(), sec = f / FPS;
+  return <Svg>{PANEL_LABELS.map((l, i) => {
+    const o = settle(u01(sec, PANEL_LAND + i * PANEL_STEP, PANEL_LAND + i * PANEL_STEP + 0.35));
+    if (o <= 0) return null;
+    const [ax, ay] = panelAt(l.key, f + 1, l.pick), d = snap(u01(sec, PANEL_LAND + i * PANEL_STEP, PANEL_LAND + i * PANEL_STEP + 0.2));
+    const [ex, ey] = l.below ? [ax, ay + 10 + 16 * d] : [ax + 6 + 30 * d, ay];
+    return <g key={l.key} opacity={o}>
+      <circle cx={ax} cy={ay} r={2.4} fill={DAY.mute} />
+      <line x1={ax} y1={ay} x2={ex} y2={ey} stroke={DAY.mute} strokeWidth={1.4} />
+      {l.below ? <Tag x={ax} y={ey + 19} t={l.t} size={18} c={DAY.mute} anchor="middle" mono /> : <Tag x={ex + 7} y={ay + 6} t={l.t} size={18} c={DAY.mute} mono />}
+    </g>; })}</Svg>;
+};
+const PanelSlot: React.FC = () => <>
+  <OffthreadVideo src={staticFile('p4/solar_panel.webm')} transparent muted style={{position: 'absolute', left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h}} />
+  <PanelLabels />
+</>;
+
 export const Price: React.FC = () => {
   const s = useT(), C = PRICE_CUE;
   const z = smooth(u01(s, C.steadily - 0.3, C.steadily + 1.0)), B = smooth(u01(s, C.and - 0.2, C.sunny + 0.1));
@@ -209,7 +255,7 @@ export const Price: React.FC = () => {
           <Tag x={ex(2021) - 18} y={ey(1.04) + 34} t="record bid, sunny Saudi Arabia, 2021" size={18} c={DAY.mute} anchor="end" mono /></g>
       </g>}
     </Svg>
-    <Placeholder inset={[1250, 240, 560, 600]} t="exploded, rotating solar panel: glass, EVA, cells, EVA, backsheet, frame, junction box" note="Blender, Geoff's local session · docs/blender_prompts.md" />
+    <PanelSlot />
     <DayTitle t={B > 0.5 ? 'The price of solar electricity' : 'The price of a solar panel'} sub={B > 0.5 ? 'US cents per kilowatt-hour from a new power plant · linear' : 'US dollars per watt of panel, adjusted for inflation · linear'} />
     <Svg><Src t={B > 0.5 ? 'Electricity from new plants: Lazard LCOE (v14, v15), yearly means, US, unsubsidised · record: Al Shuaibah PV tender, Saudi Arabia, 2021'
       : 'Solar PV module prices: IRENA and Nemet (2009), via Our World in Data · 2024 US$ per watt · axis rescaled to 2010–2025 (same data)'} since={B > 0.5 ? s - (C.and + C.sunny - 0.1) / 2 : undefined} /></Svg>
