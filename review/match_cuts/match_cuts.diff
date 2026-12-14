@@ -155,6 +155,85 @@ index 0000000..a482ccc
 +      background: 'radial-gradient(closest-side, rgba(255,246,228,1) 0%, rgba(255,228,184,1) 12%, rgba(242,170,90,0.92) 24%, rgba(209,92,41,0.6) 46%, rgba(208,58,31,0.2) 74%, rgba(208,58,31,0) 100%)'}} />}
 +  </AbsoluteFill>;
 +};
+diff --git a/motion/src/cardout/CoinDawn3.tsx b/motion/src/cardout/CoinDawn3.tsx
+new file mode 100644
+index 0000000..b2412ad
+--- /dev/null
++++ b/motion/src/cardout/CoinDawn3.tsx
+@@ -0,0 +1,73 @@
++// J3 v3: P2B's coin -> the Part Three card, in J2-B v3's grammar (the coin's lit rim becomes the limb, a dawn breaks over it; Geoff
++// approved that for Part Two and asked for Part Three to match: "what's with both of these sucking"; docs/match_cuts_20261212.md).
++// Varied, not copied: heads (the hand holding the orb) instead of tails; the coin does not turn, the light moves; night crosses the
++// hand and the orb holds the light last (the coin's own sun sets); the crescent and the sunrise are on the right shoulder of the limb,
++// not the crest; the ignition then runs mostly one way, right to left, along the limb.
++//   s = seconds before the cut (the end of P2B)
++//   2.5 -> 2.0  P2B's coin (p2b/coin.mp4, hanging on heads) dissolves into COIN-DAWN3 frame 1 (same pose and light; the clip rides the plate's
++//               first camera move so nothing ghosts)
++//               (tools/coin/coin_dawn3.py: the same Blender coin, a new light and camera only); eased, the dawn plate warmed to P2B's grade
++//   2.4 -> 0.9  the light slides round behind the coin: night crosses the hand, the orb glows last; the camera pushes in and down
++//               until the lit crescent on the rim's right shoulder lies on the card's limb
++//   1.15 -> 0.45 the dark face hands over to the planet's night side (dark to dark; eased 0.7 s, as J2 v3b)
++//   0.85       the sun breaks over the limb at +24 deg (right shoulder): a hard bead in the cards' palette, gone by the cut
++//   0.7 -> 0.05 from there the ignition runs along the limb, consuming the coin's crescent
++//   card 0 -> 1.2 the heat blooms inward (CardExit enter = COIN_ENTER), the type as on every card.
++// Smoothness (J2's lessons): every fade eased; no blend-mode switch (the coin plate is screen-blended over black from its first frame,
++// the dissolve from P2B's clip is that clip ON TOP fading out, so nothing changes mode); no black blink: the coin never leaves the frame.
++import React from 'react';
++import {AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
++import {CardLead} from './CardExit';
++import {CARD_FACE} from './faces';
++import {COIN_ENTER} from './CoinLead';
++import {FPS, easeInOut} from '../lib/theme';
++
++const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
++const io = (t: number, a: number, b: number) => a < b ? interpolate(t, [a, b], [0, 1], {...clamp, easing: easeInOut}) : interpolate(t, [b, a], [1, 0], {...clamp, easing: easeInOut});
++// the coin's lit rim at COIN-DAWN3 frame 60 and the Part Three limb with the heat only at the rim: both fitted on renders (see doc)
++export const RIM3 = {cx: 1300, cy: 1705, R: 984};      // COIN-DAWN3 frame 60, the rim's top edge (crest 1300, 721; 1740, 829; 1900, 925)
++export const LIMB3 = {cx: 1291, cy: 1670, R: 942};   // P3A frame 0 with enter = COIN_ENTER (heatR 0.2), luminance > 45
++const SUN_A = 24;
++export const DAWN3_FRAMES = 60;
++// the dawn plate's coin over its first 15 frames (bbox centre and width, 1080p; the Blender camera starts its push at once), so P2B's
++// clip rides the same move during the dissolve: no ghost (the first preview showed a second rim 20-40 px below)
++const TRACK: [number, number, number][] = [[959, 498.5, 676], [959.5, 501, 677], [960.5, 502.5, 679], [961.5, 508.5, 681], [963.5, 514, 685],
++  [966.5, 523.5, 691], [969.5, 532, 697], [971.5, 543.5, 705], [976, 556.5, 714], [980, 571, 724], [985, 587.5, 734], [989.5, 604.5, 745],
++  [995, 613.5, 758], [1001.5, 633, 773], [1006.5, 654, 787]];
++const track = (f: number) => { const [x, y, w] = TRACK[Math.min(TRACK.length - 1, f)];
++  return `translate(${x - 959}px, ${y - 498.5}px) scale(${w / 676})`; };
++
++/** f: frame within the last 2.5 s; prev: P2B's own coin (frame-blended clip) for the dissolve; src: COIN-DAWN3 frame path */
++export const CoinDawn3: React.FC<{src: (f: number) => string; prev: React.ReactNode; rim?: typeof RIM3; limb?: typeof LIMB3}> = ({src, prev, rim = RIM3, limb = LIMB3}) => {
++  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), sr = (durationInFrames - f) / FPS;
++  const face = CARD_FACE[3], e = io(f, 0, DAWN3_FRAMES - 1);
++  const dis = io(f, 0, 12);                                           // P2B's clip -> the dawn plate (0.5 s, while the camera barely moves)
++  const keep = io(sr, 1.15, 0.45);                                    // the coin's face -> the night side
++  const sweep = io(sr, 0.7, 0.05) * 76;                               // reaches the left end of the visible limb (-49 deg) from +24
++  const wedge = (inside: string, outside: string) => `conic-gradient(from ${SUN_A - sweep - 4}deg at ${limb.cx}px ${limb.cy}px, ${outside} 0deg, ${inside} 4deg, ${inside} ${2 * sweep + 4}deg, ${outside} ${2 * sweep + 8}deg)`;
++  const coinMask = sweep > 0 ? wedge('transparent', 'black') : undefined;
++  const heatMask = wedge('black', 'transparent');
++  const a = SUN_A * Math.PI / 180, px = limb.cx + limb.R * Math.sin(a), py = limb.cy - limb.R * Math.cos(a);
++  const fl = io(sr, 0.9, 0.65) * (1 - io(sr, 0.55, 0.06)), fr = 30 + 130 * io(sr, 0.9, 0.55);
++  const warm = 1 - io(sr, 2.2, 1.2);                                  // the plate wears P2B's warm grade at the dissolve, losing it to the night
++  const nightF = Math.round(1.2 * FPS);
++  const k = 1 + (limb.R / rim.R - 1) * e;
++  return <AbsoluteFill style={{background: '#000'}}>
++    <Sequence from={durationInFrames - nightF} durationInFrames={nightF}>
++      <AbsoluteFill style={{opacity: keep}}><CardLead earth={{...face.earth, heat: 0}} span={face.span} /></AbsoluteFill>
++      {sweep > 0 && <AbsoluteFill style={{WebkitMaskImage: heatMask, maskImage: heatMask}}>
++        <CardLead earth={face.earth} span={face.span} heatR={() => COIN_ENTER.h0 ?? 0.2} />
++      </AbsoluteFill>}
++    </Sequence>
++    {sr > 0.05 && <AbsoluteFill style={{mixBlendMode: 'screen', WebkitMaskImage: coinMask, maskImage: coinMask,
++      transform: `translate(${(limb.cx - rim.cx) * e}px, ${(limb.cy - rim.cy) * e}px) scale(${k})`, transformOrigin: `${rim.cx}px ${rim.cy}px`,
++      filter: `sepia(${0.45 * warm}) saturate(${1 + 0.25 * warm}) contrast(${1 + 0.5 * keep}) brightness(${1 - 0.4 * keep}) blur(${4 * io(sr, 1.3, 0.7)}px)`}}>
++      <Img src={staticFile(src(Math.max(1, Math.min(DAWN3_FRAMES, f + 1))))} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
++    </AbsoluteFill>}
++    {/* P2B's clip on top, fading out: a true cross-dissolve with no change of blend mode */}
++    {dis < 1 && <AbsoluteFill style={{opacity: 1 - dis, transform: track(f), transformOrigin: '959px 498.5px'}}>{prev}</AbsoluteFill>}
++    {fl > 0 && <div style={{position: 'absolute', left: px - fr * 1.6, top: py - fr * 0.28, width: fr * 3.2, height: fr * 0.56, borderRadius: '50%',
++      transform: `rotate(${SUN_A}deg)`, mixBlendMode: 'screen', opacity: fl,
++      background: 'radial-gradient(closest-side, rgba(255,246,228,1) 0%, rgba(255,228,184,1) 12%, rgba(242,170,90,0.92) 24%, rgba(209,92,41,0.6) 46%, rgba(208,58,31,0.2) 74%, rgba(208,58,31,0) 100%)'}} />}
++  </AbsoluteFill>;
++};
 diff --git a/motion/src/cardout/CoinLead.tsx b/motion/src/cardout/CoinLead.tsx
 new file mode 100644
 index 0000000..99f0a00
@@ -438,81 +517,21 @@ index 0000000..b4d9b42
 +};
 diff --git a/motion/src/cardout/variant.ts b/motion/src/cardout/variant.ts
 new file mode 100644
-index 0000000..45d1206
+index 0000000..47e2420
 --- /dev/null
 +++ b/motion/src/cardout/variant.ts
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,11 @@
 +// Which coin transformation leads into Part Two / Part Three (docs/match_cuts_20261212.md). Defaults = the recommendation; previews pick
 +// another with --props='{"j2":"rim"}' etc. 'v1' = the first prototype (rim laid on the limb, cross-blended; Geoff: "very weak").
 +import {getInputProps} from 'remotion';
 +// 14 Dec: Geoff picked J2-B (the rim ignites) and asked for it done better: 'dawn' (J2-B v3, cardout/CoinDawn) is the default now.
-+const P = getInputProps() as {j2?: 'dawn' | 'face' | 'rim' | 'v1'; j3?: 'orb' | 'v1'};
++const P = getInputProps() as {j2?: 'dawn' | 'face' | 'rim' | 'v1'; j3?: 'dawn' | 'orb' | 'v1'};
 +export const J2: 'dawn' | 'face' | 'rim' | 'v1' = P.j2 ?? 'dawn';
-+export const J3: 'orb' | 'v1' = P.j3 ?? 'orb';
-diff --git a/motion/src/ending/CoinLandEnd.tsx b/motion/src/ending/CoinLandEnd.tsx
-new file mode 100644
-index 0000000..b3da75d
---- /dev/null
-+++ b/motion/src/ending/CoinLandEnd.tsx
-@@ -0,0 +1,46 @@
-+// THE END (Geoff, 14 Dec): the film's last image. COIN-LAND (tools/coin/coin_land.py v2: the one coin model, a new move) lands,
-+// bounces, rises onto its edge and spins with a lean that keeps changing side; Haldane's line comes up beside it and is read over the
-+// spin; at CUT (12.4 s, the render's CUT_S) everything cuts to black before the coin decides which way to fall. 2 s of black, end.
-+// Order in the film (tools/edit/assemble_film_v3.sh): ... P7 -> COIN-END (this) -> end. It replaces the HALDANE card section and the
-+// assembly's 2.5 s fade-out.
-+//   0.0  the coin drops into frame (the coin that fell out of P7-028's frame), 1.0 first strike, 1.42 a smaller hop, 1.66 up and spinning
-+//   5.4 -> 6.4  the quote fades in (left column, the coin kept clear on the right third); 6.6 -> 7.4 the citation
-+//   12.4  hard cut to black (the quote is on screen 7.0 s, fully legible ~6 s: 17 words); 12.4 -> 14.4 black
-+// Layout: the plate slides 330 px right so the coin spins in the right third (x ~1330); its left 520 px fade to black (the floor's
-+// light falls away under the type). Grade: P7-028's dawn, a warm overlay from screen right (light from the future), true blacks.
-+// Sound (mixed in the render job): sfx/coin_ping_v1.mp3 at 1.00 s (0 dB) and 1.42 s (-8 dB); then silence to the cut.
-+import React from 'react';
-+import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame} from 'remotion';
-+import {C, F_ARCHIVE, F_MACHINE, FPS, ease} from '../lib/theme';
-+
-+export const CUT = 12.4, BLACK = 2.0;
-+export const COIN_END_FRAMES = Math.round((CUT + BLACK) * FPS);
-+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-+const fade = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], {...clamp, easing: ease});
-+const Q_IN = 5.4, CITE_IN = 6.6, SHIFT = 330;
-+
-+/** src 'video': public/p7/coin_land.mp4 (the 1080p render, encoded); 'test': the low-res test frames (every 4th, held) */
-+export const CoinLandEnd: React.FC<{src?: 'video' | 'test'}> = ({src = 'video'}) => {
-+  const f = useCurrentFrame(), s = f / FPS;
-+  if (s >= CUT) return <AbsoluteFill style={{background: '#000'}} />;
-+  const push = 1 + 0.035 * s / CUT;                                                  // a slow push toward the coin
-+  const plate = src === 'video'
-+    ? <OffthreadVideo src={staticFile('p7/coin_land.mp4')} muted style={{width: '100%', height: '100%'}} />
-+    : <Img src={staticFile(`coin_land_test/${String(1 + 4 * Math.floor(f / 4)).padStart(4, '0')}.png`)} style={{width: '100%', height: '100%'}} />;
-+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-+    <AbsoluteFill style={{transform: `translateX(${SHIFT}px) scale(${push})`, transformOrigin: '52% 52%',
-+      WebkitMaskImage: 'linear-gradient(90deg, transparent 0px, black 520px)', maskImage: 'linear-gradient(90deg, transparent 0px, black 520px)'}}>
-+      {plate}
-+    </AbsoluteFill>
-+    {/* P7-028's dawn: warm light from screen right, only on what is lit */}
-+    <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(255,150,70,0.8) 0%, rgba(255,150,70,0.2) 50%, rgba(255,150,70,0) 75%)', mixBlendMode: 'overlay', opacity: 0.5}} />
-+    {/* Haldane, read over the spin */}
-+    <div style={{position: 'absolute', left: 150, top: 330, width: 780, fontFamily: F_ARCHIVE, fontStyle: 'italic', fontWeight: 300, fontSize: 60,
-+      lineHeight: 1.3, color: C.paper, opacity: fade(s, Q_IN, Q_IN + 1.0), letterSpacing: '-0.005em', fontVariationSettings: '"opsz" 72',
-+      textShadow: '0 0 18px rgba(0,0,0,0.9)'}}>
-+      <span style={{marginLeft: '-0.42em', opacity: 0.6}}>“</span>I have no doubt that in reality the future will be vastly more surprising than anything I can imagine.<span style={{opacity: 0.6}}>”</span>
-+    </div>
-+    <div style={{position: 'absolute', left: 150, top: 740, fontFamily: F_MACHINE, fontSize: 28, color: C.steel_light, letterSpacing: '0.02em',
-+      opacity: fade(s, CITE_IN, CITE_IN + 0.8)}}>J. B. S. Haldane · Possible Worlds · 1927</div>
-+  </AbsoluteFill>;
-+};
-diff --git a/motion/src/ending/entry.tsx b/motion/src/ending/entry.tsx
-new file mode 100644
-index 0000000..66e4392
---- /dev/null
-+++ b/motion/src/ending/entry.tsx
-@@ -0,0 +1,6 @@
-+// Preview entry for the film's ending (COIN-END). The film renders it from here too (render job: picture, then the coin_ping mix).
-+import React from 'react';
-+import {Composition, registerRoot} from 'remotion';
-+import '../lib/fonts';
-+import {CoinLandEnd, COIN_END_FRAMES} from './CoinLandEnd';
-+registerRoot(() => <Composition id="COIN-END" component={CoinLandEnd} durationInFrames={COIN_END_FRAMES} fps={24} width={1920} height={1080} defaultProps={{src: 'video' as const}} />);
++// 14 Dec (round 3): J3 rebuilt in J2-B v3's grammar ('dawn', cardout/CoinDawn3); 'orb' and 'v1' kept for comparison
++export const J3: 'dawn' | 'orb' | 'v1' = P.j3 ?? 'dawn';
++// round 3 (14 Dec): J5 (P4 -> Part Five) 'cut' = the plain hard cut (the ITER clip still plays at 0.75 so its scene jump never shows);
++// 'heat' = the round-1 heat-vision dissolve (judged an effect, not a transformation)
++export const J5: 'cut' | 'heat' = (getInputProps() as {j5?: 'cut' | 'heat'}).j5 ?? 'cut';
 diff --git a/motion/src/p2a/Card.tsx b/motion/src/p2a/Card.tsx
 index dd85664..d6bec43 100644
 --- a/motion/src/p2a/Card.tsx
@@ -580,10 +599,10 @@ index 323f4db..de35b04 100644
    const lab = smooth(u01(t, C_MOST, C_MOST + 0.4)) * (1 - smooth(u01(t, C_FIRST + 0.25, C_FIRST + 0.55)));
    const fade = 1 - smooth(u01(t, C_FIRST + 0.2, C_FIRST + 0.6));                // the year line clears as the dive starts
 diff --git a/motion/src/p2b/Footage.tsx b/motion/src/p2b/Footage.tsx
-index 2c9a0de..ec3b567 100644
+index 2c9a0de..9a2d903 100644
 --- a/motion/src/p2b/Footage.tsx
 +++ b/motion/src/p2b/Footage.tsx
-@@ -1,10 +1,13 @@
+@@ -1,10 +1,16 @@
  // P2B real pictures: footage (graded in one ffmpeg pass into public/p2b) and real photos given 2.5D parallax (depth maps
  // in public/p2b). Sources and licences: docs/sources_P2.md (P2B section) and assets/broll/CREDITS.txt.
 -import React from 'react';
@@ -594,11 +613,14 @@ index 2c9a0de..ec3b567 100644
  import {Caption, Clip, Label, MIST, WHITE, smooth, u01} from './kit';
 +import {CoinToLimb, decel} from '../cardout/CoinLead';
 +import {CoinMorph} from '../cardout/CoinMorph';
++import {CoinDawn3, DAWN3_FRAMES} from '../cardout/CoinDawn3';
++import {Frame} from '../cardout/CoinLead';
++import {getInputProps} from 'remotion';
 +import {J3} from '../cardout/variant';
  
  const shade = <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.62) 100%)'}} />;   // G9: labels and captions now at the top
  const fadeIn = (f: number, a = 6, d = 10) => smooth((f - a) / d);
-@@ -120,17 +123,22 @@ export const Juneau: React.FC = () => {
+@@ -120,17 +126,41 @@ export const Juneau: React.FC = () => {
      <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} /></AbsoluteFill>;
  };
  
@@ -609,6 +631,24 @@ index 2c9a0de..ec3b567 100644
 +// played at 121/185); from there it decelerates and hangs 10 deg short of edge-on (render 249) while the camera lays its lit rim
 +// on the Part Three limb (cardout/CoinLead). The skulls no longer turn up under the end.
 +const COIN_M = 122, R0 = 163;                               // p2b/coin.mp4: COIN-TURN render frames 163..284
++// J3 v3 (round 3, docs/match_cuts_20261212.md): the coin comes round to heads (the hand and the sun) and hangs there (render 199 -> 219 by
++// 2.5 s before the cut); then cardout/CoinDawn3 dissolves it into COIN-DAWN3 and the dawn breaks on the Part Three limb. The shot's slow
++// 2-5 % push eases back to 1 over the dissolve so the Blender plate's own push takes over without a jump.
++const DAWN3_SRC = (f: number) => `${(getInputProps() as {dawn3Dir?: string}).dawn3Dir ?? 'p2b/coin_dawn3'}/${String(f).padStart(4, '0')}.png`;
++const Coin3: React.FC<{v0: number; end: number; sunrise: React.ReactNode}> = ({v0, end, sunrise}) => {
++  const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), s = f / FPS;
++  const q = useMemo(() => decel(199 - R0, v0, (199 - R0) / v0, 219 - R0, n - DAWN3_FRAMES), [v0, n]);
++  const k0 = 1.02 + 0.03 * s / end, push = k0 + (1 - k0) * smooth(u01(s, end - 2.4, end - 1.3));
++  const plate = <Frame src="p2b/coin.mp4" q={q(f)} />;
++  return <AbsoluteFill style={{background: '#000'}}>
++    <Sequence durationInFrames={n - DAWN3_FRAMES}><AbsoluteFill style={{transform: `scale(${k0})`}}>{plate}</AbsoluteFill></Sequence>
++    <Sequence from={n - DAWN3_FRAMES} durationInFrames={DAWN3_FRAMES}>
++      <AbsoluteFill style={{transform: `scale(${push})`}}><CoinDawn3 src={DAWN3_SRC} prev={plate} /></AbsoluteFill>
++    </Sequence>
++    {sunrise}
++  </AbsoluteFill>;
++};
++
  export const Coin: React.FC = () => {
 -  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = f / FPS, end = durationInFrames / FPS;
 -  const dip = 1 - smooth(u01(s, end - 1.3, end - 0.1)), sun = smooth(u01(s, 0, 2.6));
@@ -623,7 +663,8 @@ index 2c9a0de..ec3b567 100644
 +  const qEdge = useMemo(() => decel(217 - R0, v0, (217 - R0) / v0, 249 - R0, n - 1), [v0, n]);
 +  // 14 Dec, J3 'orb': it comes round to the hand-and-sun face and stays (render 199 -> 219), and the camera dives into the orb in the hand
 +  const qOrb = useMemo(() => decel(199 - R0, v0, (199 - R0) / v0, 219 - R0, n - 1), [v0, n]);
-+  const sunrise = <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(255,150,70,0.85) 0%, rgba(255,150,70,0.25) 45%, rgba(255,150,70,0) 70%)', mixBlendMode: 'overlay', opacity: 0.55 * sun * (J3 === 'orb' ? 1 - smooth(u01(s, end - 2.6, end - 1.9)) : 1)}} />;
++  const sunrise = <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(255,150,70,0.85) 0%, rgba(255,150,70,0.25) 45%, rgba(255,150,70,0) 70%)', mixBlendMode: 'overlay', opacity: 0.55 * sun * (J3 === 'orb' ? 1 - smooth(u01(s, end - 2.6, end - 1.9)) : J3 === 'dawn' ? 1 - smooth(u01(s, end - 2.2, end - 1.3)) : 1)}} />;
++  if (J3 === 'dawn') return <Coin3 v0={v0} end={end} sunrise={sunrise} />;
 +  if (J3 === 'orb') return <CoinMorph src="p2b/coin.mp4" q={qOrb} part={3} mode="orb" heads="p2b" k0={(t) => 1.02 + 0.03 * t / end}>{sunrise}</CoinMorph>;
 +  return <CoinToLimb src="p2b/coin.mp4" q={qEdge} part={3} k0={(t) => 1.02 + 0.03 * t / end}>
      {/* first sunrise, from screen right: warms only what is lit (overlay keeps the blacks black) */}
@@ -633,7 +674,7 @@ index 2c9a0de..ec3b567 100644
 +  </CoinToLimb>;
  };
 diff --git a/motion/src/p3a/PartCard.tsx b/motion/src/p3a/PartCard.tsx
-index e0e32ce..ef50ec9 100644
+index e0e32ce..0e71277 100644
 --- a/motion/src/p3a/PartCard.tsx
 +++ b/motion/src/p3a/PartCard.tsx
 @@ -4,14 +4,17 @@
@@ -644,7 +685,7 @@ index e0e32ce..ef50ec9 100644
 +import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
 +import {CARD_FACE} from '../cardout/faces';
 +import {COIN_ENTER} from '../cardout/CoinLead';
-+import {J3} from '../cardout/variant';   // 'orb' lands on the card at full heat
++import {J3} from '../cardout/variant';   // 'orb' lands on the card at full heat; 'dawn' and 'v1' bloom in from the burning rim
  import {DUR, L} from './timing';
  
  export const CARD_E = L.L63 + DUR.L63, CARD_N = L.L65;          // "...The Mind." ends; L65 starts
@@ -654,7 +695,7 @@ index e0e32ce..ef50ec9 100644
 -export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={CARD_N}
 -  earth={{lat: 3, lon: 8, heading: 90, decl: 0, dLon: 1.4, dSun: 0, grade: 0, lights: 1, heat: 1, heatR: 1.45, ...cardStage(3, 8)}}>
 +// Match cut (12 Dec, docs/match_cuts_20261212.md): P2B's coin rim lands on this limb, so the heat blooms in from that rim.
-+export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={CARD_FACE[3].span} earth={CARD_FACE[3].earth} enter={J3 === 'v1' ? COIN_ENTER : undefined}>
++export const PartCard: React.FC = () => <CardExit E={CARD_E} N={CARD_N} span={CARD_FACE[3].span} earth={CARD_FACE[3].earth} enter={J3 === 'orb' ? undefined : COIN_ENTER}>
    <HeatFrames variant="part" part={3} mode="thermal" overlay />
  </CardExit>;
 diff --git a/motion/src/p3b/Charts.tsx b/motion/src/p3b/Charts.tsx
@@ -760,14 +801,15 @@ index a89aa50..d3ae1ba 100644
 +  <HeatFrames variant="part" part={4} mode="thermal" overlay carry />
  </CardExit>;
 diff --git a/motion/src/p4/shots.tsx b/motion/src/p4/shots.tsx
-index 791087f..8608978 100644
+index a7ba316..396eddc 100644
 --- a/motion/src/p4/shots.tsx
 +++ b/motion/src/p4/shots.tsx
-@@ -14,6 +14,14 @@ import {GasCampus} from './Exhaust';
+@@ -14,6 +14,15 @@ import {GasCampus} from './Exhaust';
  import {Placeholder as LibPH} from '../lib/Placeholder';
  import {Hot, Steer} from './Fusion';
  import {F11_ITER_PIT, F13_NIF} from './supplied';
 +import {HeatLead} from '../cardout/HeatLead';
++import {J5} from '../cardout/variant';   // round 3: the heat-vision dissolve is dropped by default (a plain cut beats a weak effect)
 +import {useCurrentFrame, interpolate} from 'remotion';
 +import {FPS, ShotStart} from './kit';
 +// fades its children out over the 0.4 s before `until` (Part time)
@@ -778,7 +820,7 @@ index 791087f..8608978 100644
  import {Bet, Capacity, Fits, Gain, Grid80, Price, Race, WhKg} from './Charts';
  
  const last = lines.lines[lines.lines.length - 1];
-@@ -120,7 +128,11 @@ export const SHOTS: Shot[] = [
+@@ -122,7 +131,13 @@ export const SHOTS: Shot[] = [
    // "In the early 2030s an experimental reactor releases more than ten times the power ... settles the physics." (the Lawson onion)
    {id: '030', at: B.in, end: B.plants, el: () => <Gain />},
    // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail; ITER)
@@ -789,12 +831,14 @@ index 791087f..8608978 100644
 +  // pit goes over to the cards' heat vision and dissolves into the Part Five card's frame 0 (cardout/HeatLead). The label leaves first.
 +  // The time-lapse plays at 0.75 so its scene jump (source frame 151, 6.3 s) never shows (at 1.0 it fell ~2 s before the cut).
 +  {id: '031', at: B.plants, end: P4_END, el: () => <>
-+    <HeatLead part={5}><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0.1} origin="40% 50%" /></HeatLead>
-+    <Label at={B.plants + 0.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s" until={P4_END - 2.0} deep />
-+    <Fade until={P4_END - 2.0}><SimTag at={B.plants + 0.3} busy /><Source t={F11_ITER_PIT.caption} /></Fade></>},
++    {J5 === 'heat'
++      ? <HeatLead part={5}><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0.1} origin="40% 50%" /></HeatLead>
++      : <Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0.04} origin="40% 50%" />}
++    <Label at={B.plants + 0.3} t="first fusion power plants under construction by 2040" sub="feeding the grid in the 2040s" until={P4_END - (J5 === 'heat' ? 2.0 : 0.4)} deep />
++    <Fade until={J5 === 'heat' ? P4_END - 2.0 : 1e9}><SimTag at={B.plants + 0.3} busy /><Source t={F11_ITER_PIT.caption} /></Fade></>},
  ];
 diff --git a/motion/src/p5/Code.tsx b/motion/src/p5/Code.tsx
-index 26d3efe..5d0530e 100644
+index 26d3efe..ea3295e 100644
 --- a/motion/src/p5/Code.tsx
 +++ b/motion/src/p5/Code.tsx
 @@ -1,10 +1,15 @@
@@ -826,7 +870,7 @@ index 26d3efe..5d0530e 100644
    <HeatFrames variant="part" part={5} mode="thermal" overlay />
  </CardExit>;
  
-@@ -206,8 +211,21 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
+@@ -206,8 +211,23 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
        ctx.lineTo(lerp(sat[0], gnd[0], beam), lerp(sat[1], gnd[1], beam)); ctx.stroke(); }
      const on = fade(s, tDem, tDem + 0.4); if (on > 0) { ctx.globalAlpha = on; ctx.fillStyle = WHITE; ctx.fillRect(sat[0] - 16, sat[1] - 3, 32, 6); ctx.fillRect(sat[0] - 3, sat[1] - 8, 6, 16); }
    }, [s, beam], false);
@@ -835,7 +879,9 @@ index 26d3efe..5d0530e 100644
 +  // the heat blooming out of the limb on the way up; the last 0.25 s hand over to the card's Globe at the same camera, so the cut
 +  // to P6 frame 0 is the same picture. The labels and the beam leave as the climb starts.
 +  const {durationInFrames: dF} = useVideoConfig(), fl = useCurrentFrame(), u = fl / Math.max(1, dF - 1), e = u * u * (3 - 2 * u) * 0.5 + u * 0.5;
-+  const end = at + dF / FPS, mv = io(s, end - 2.0, end - 1 / FPS), out = 1 - fade(s, end - 1.7, end - 1.2), C6 = CARD6_AT0;
++  // round 3: the climb starts under "ground" (2.6 s, was 2.0) on a gentle S-curve (smoothstep, was the strong bezier that packed the
++  // 64 deg swing into ~0.5 s), and the turn to the card's face is spread over the whole climb, so it reads as a climb, not a whip
++  const end = at + dF / FPS, mvu = Math.min(1, Math.max(0, (s - (end - 2.6)) / (2.6 - 1 / FPS))), mv = mvu * mvu * (3 - 2 * mvu), out = 1 - fade(s, end - 2.2, end - 1.6), C6 = CARD6_AT0;
 +  const lonA = -8 + 0.8 * e, sunA = 88 + 1.5 * e;
 +  const cam = {lat: lerp(30, C6.lat, mv), lon: lerp(lonA, C6.lon, mv), alt: Math.exp(lerp(Math.log(0.12), Math.log(C6.alt), mv)), pitch: lerp(58, C6.pitch, mv),
 +    heading: lerp(95, C6.heading, mv), decl: lerp(-8, C6.decl, mv), sunLon: lerp(sunA, C6.sunLon, mv), dawn: lerp(1.0, C6.dawn, mv),
@@ -849,7 +895,7 @@ index 26d3efe..5d0530e 100644
      {canvas}
      <Svg>
        {/* the debris beat itself is P5-032a (Debris.tsx); here the remaining specks keep drifting */}
-@@ -215,6 +233,7 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
+@@ -215,6 +235,7 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
        <g opacity={fade(s, tGround, tGround + 0.4)}><circle cx={gnd[0]} cy={gnd[1]} r={8} fill="none" stroke="#FFE9C2" strokeWidth={2} /><T x={gnd[0] + 18} y={gnd[1] + 44} t="receiver on the ground" size={26} /></g>
      </Svg>
      <Caption t="Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} o={fade(s, at + 0.3, at + 0.9)} />
@@ -1010,66 +1056,42 @@ index eb1ba8b..b454432 100644
        </AbsoluteFill>
      );
    }
-diff --git a/render_queue/held/9p0_COIN-END_v01.sh b/render_queue/held/9p0_COIN-END_v01.sh
+diff --git a/render_queue/held/9p2_COIN-DAWN3_v01.sh b/render_queue/held/9p2_COIN-DAWN3_v01.sh
 new file mode 100644
-index 0000000..eaaba0b
+index 0000000..b3bf0e3
 --- /dev/null
-+++ b/render_queue/held/9p0_COIN-END_v01.sh
-@@ -0,0 +1,19 @@
-+#!/bin/bash
-+# COIN-END v01 (the film's ending; docs/match_cuts_20261212.md "The ending"). HELD: run once renders/coin/COIN-LAND/ has all 312 frames
-+# (tools/coin/coin_land.py v2, 1080p). 1) the PNG frames -> motion/public/p7/coin_land.mp4 (frames 1..298 = 0 -> CUT 12.4 s; the
-+# handle after CUT is not used); 2) the COIN-END composition (motion/src/ending: coin in the right third, Haldane read over the spin,
-+# hard cut to black at 12.4 s, 2 s black); 3) sound: sfx/coin_ping_v1.mp3 on the first strike (1.00 s) and the hop (1.42 s, -8 dB).
-+set -euo pipefail
-+ROOT=/home/user/Dawn; cd $ROOT
-+n=$(ls renders/coin/COIN-LAND/*.png | wc -l); [ "$n" -ge 298 ] || { echo "COIN-LAND has $n frames, need 298"; exit 1; }
-+bash render_queue/cpu_gate.sh
-+ffmpeg -v error -y -framerate 24 -start_number 1 -i renders/coin/COIN-LAND/%04d.png -frames:v 298 -c:v libx264 -crf 14 -pix_fmt yuv420p motion/public/p7/coin_land.mp4
-+cd motion
-+BR=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
-+bash $ROOT/render_queue/cpu_gate.sh
-+npx remotion render src/ending/entry.tsx COIN-END ../renders/P7/_COIN-END_v01_picture.mp4 --concurrency 4 --gl=swangle --browser-executable=$BR --timeout=120000 --log=error --muted
-+cd $ROOT
-+ffmpeg -v error -y -i renders/P7/_COIN-END_v01_picture.mp4 -i sfx/coin_ping_v1.mp3 -i sfx/coin_ping_v1.mp3 -filter_complex \
-+  "[1:a]adelay=1000|1000,volume=1.0[p1];[2:a]adelay=1420|1420,volume=0.4[p2];anullsrc=r=48000:cl=stereo,atrim=0:14.4[s];[s][p1][p2]amix=inputs=3:normalize=0,atrim=0:14.4[a]" \
-+  -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -shortest renders/P7/COIN-END_v01.mp4
-+rm -f renders/P7/_COIN-END_v01_picture.mp4
-diff --git a/render_queue/held/9p1_COIN-DAWN_v01.sh b/render_queue/held/9p1_COIN-DAWN_v01.sh
-new file mode 100644
-index 0000000..6ba9199
---- /dev/null
-+++ b/render_queue/held/9p1_COIN-DAWN_v01.sh
++++ b/render_queue/held/9p2_COIN-DAWN3_v01.sh
 @@ -0,0 +1,12 @@
 +#!/bin/bash
-+# COIN-DAWN v01 (J2-B v3, SECTION-C -> Part Two; docs/match_cuts_20261212.md). HELD for Geoff's OK on the preview
-+# (review/match_cuts/J2B_v3_rim_into_P2.mp4). The same Blender coin (tools/coin/blender_coin.py untouched) with a new light and camera
-+# move (tools/coin/coin_dawn.py), 1080p, Cycles 32 samples + denoise, 66 frames; frames 1-60 are used. One Blender at a time.
-+# Then SECTION-C re-renders with the default j2 = 'dawn' (cardout/variant.ts), and P2A with its COIN_ENTER bloom.
++# COIN-DAWN3 v01 (J3 v3, P2B -> Part Three; docs/match_cuts_20261212.md "Round 3"). HELD for Geoff's OK on
++# review/match_cuts/J3_v3_dawn_into_P3.mp4. The same Blender coin (tools/coin/blender_coin.py untouched), a new light and camera
++# move (tools/coin/coin_dawn3.py), 1080p, Cycles 32 samples + denoise, 66 frames (1-60 used). One Blender at a time; after COIN-DAWN.
++# Then P2B re-renders with j3 = 'dawn' (the default, cardout/variant.ts) and P3A with its COIN_ENTER bloom.
 +set -euo pipefail
 +ROOT=/home/user/Dawn; cd $ROOT
 +bash render_queue/cpu_gate.sh
-+nice -n 10 /opt/blender-5.3.1-linux-x64/blender -b -P tools/coin/blender_coin.py -P tools/coin/coin_dawn.py -- --mode none --env 0.4 --pct 100 --samples 32
-+mkdir -p motion/public/sectionC/c12_dawn
-+for i in $(seq 1 60); do f=$(printf %04d $i); cp renders/coin/COIN-DAWN/$f.png motion/public/sectionC/c12_dawn/$f.png; done
-+echo "COIN-DAWN frames in motion/public/sectionC/c12_dawn; queue SECTION-C and P2A"
-diff --git a/tools/coin/coin_dawn.py b/tools/coin/coin_dawn.py
++nice -n 10 /opt/blender-5.3.1-linux-x64/blender -b -P tools/coin/blender_coin.py -P tools/coin/coin_dawn3.py -- --mode none --env 0.4 --pct 100 --samples 32
++mkdir -p motion/public/p2b/coin_dawn3
++for i in $(seq 1 60); do f=$(printf %04d $i); cp renders/coin/COIN-DAWN3/$f.png motion/public/p2b/coin_dawn3/$f.png; done
++echo "COIN-DAWN3 frames in motion/public/p2b/coin_dawn3; queue P2B and P3A"
+diff --git a/tools/coin/coin_dawn3.py b/tools/coin/coin_dawn3.py
 new file mode 100644
-index 0000000..3ddb478
+index 0000000..ce1df4a
 --- /dev/null
-+++ b/tools/coin/coin_dawn.py
-@@ -0,0 +1,100 @@
-+"""COIN-DAWN (J2-B v3, 14 Dec; docs/match_cuts_20261212.md): the coin at the end of Part One becomes the night side of the planet. The SAME
-+coin (tools/coin/blender_coin.py, untouched: run it first in the same Blender call with --mode none) with a new light and camera only:
-+- frame 1 continues C12 exactly: COIN-TURN's camera (100 mm, (0.035, -0.30, -0.045)), the coin where c12_coin.mp4 has it 2.5 s before the cut (theta 144,
-+  COIN-TURN's convention: heads to the lens at 90, edge-on at 180, tails at 270), so the cut from c12_coin.mp4 is a cut on the same coin;
-+- the coin keeps turning (36 deg/s, C12's rate, easing to 15 deg/s) until its dark face (tails) is ~8 deg off square to the lens;
-+- the light is BEHIND it, high and to the right: only a thin crescent of rim catches it, the face stays dark (a little sunrise
-+  environment in the steel, --env 0.15): a planet's night side just before sunrise;
-+- the camera pushes in and down on the coin's axis, with lens shift, so at the last frame the rim circle sits exactly where the Part
-+  Two card's limb is (centre 1289, 1880 px, radius 1044 px at 1920x1080): f = 100/36 x 1920 = 5333 px, distance = f x R / 1044.
-+  blender -b -P tools/coin/blender_coin.py -P tools/coin/coin_dawn.py -- --mode none --env 0.4 [--test] [--pct 50] [--samples 16] [--lf 26]
-+--test: 25 %, 8 samples, frames 1, 30, 60. Frames -> renders/coin/COIN-DAWN[_test]/####.png (60 frames = 2.5 s; 6 frames handle).
++++ b/tools/coin/coin_dawn3.py
+@@ -0,0 +1,98 @@
++"""COIN-DAWN3 (J3 v3, 14 Dec; docs/match_cuts_20261212.md): the coin that ends Part Two becomes the Part Three planet with a dawn, in
++J2-B v3's grammar (its lit rim becomes the limb and the sun breaks over it) but varied: a different face, no turn, a different sunrise.
++The SAME coin (tools/coin/blender_coin.py, untouched: run it first in the same Blender call with --mode none), a new light and camera:
++- frame 1 = P2B's coin at its hang: heads (the hand holding the orb, the rays) square to COIN-TURN's lens (theta 95 = render 219), lit
++  by COIN-TURN's key and cool rim, so P2B's coin.mp4 dissolves into it;
++- the coin does not turn (it drifts 3 deg): the LIGHT moves. It slides round from the key's place to behind the coin, low on the right,
++  so night falls across the hand and the rays from left to right; the domed orb, standing proud of the face, holds the light longest;
++- the camera pushes in and down onto the coin's axis (12 deg above it, so the top of the edge shows) with lens shift, so at frame 60
++  the rim lies on the Part Three card's limb (haze edge: centre 1293, 1715 px, R 975 at 1920x1080); the lit crescent sits on the
++  upper RIGHT of the rim (J2-B's on the crest), where the sun will break.
++  blender -b -P tools/coin/blender_coin.py -P tools/coin/coin_dawn3.py -- --mode none --env 0.4 [--test] [--pct 50] [--samples 16]
++Frames -> renders/coin/COIN-DAWN3[_test]/####.png (frames 1-60 used: the last 2.5 s of P2B; 6 frames handle).
 +"""
 +import math, os, sys
 +import bpy
@@ -1083,33 +1105,31 @@ index 0000000..3ddb478
 +R = 0.019
 +FPS, N = 24, 66                       # 2.5 s move + handle
 +F_END = 60                            # the frame that must match the card's limb (the cut is after frame 60)
-+LF = int(opt('--lf', '26'))           # the light is behind the coin from this frame (44 let the skull face catch the key mid-turn, pass 2)
-+TH0, TH1 = float(opt('--th0', '144')), 262.0   # theta at frame 1 = C12's coin at the cut (render 94.6, 36 deg/s; edge-on at 180 lands on "took") -> 8 deg short of the tails face
-+Z = 0.0055                            # COIN-TURN's height mid-shot
++LF = int(opt('--lf', '40'))           # the light is behind the coin from this frame (the night crossing the hand is the event: slower than J2's)
++TH0, TH1 = float(opt('--th0', '95')), float(opt('--th1', '98'))   # heads square to the lens (render 219 = P2B's hang), a 3 deg drift
++Z = 0.0062                            # COIN-TURN's height at render 219 (z eases 0.004 -> 0.007 over its 14 s)
++WOB = 3.8                              # COIN-TURN's slight precession about Z at render 219 (4 sin(0.9 t), t = 9.08 s)
 +
-+# light: the front key and the cool rim off; one small hard light behind the coin, high and right
-+for o in bpy.data.objects:
-+    if o.type == 'LIGHT': o.data.energy = 0.0
++# light: COIN-TURN's key off (the moving light takes its place); its cool rim fades out with the day
++lights = [o for o in bpy.data.objects if o.type == 'LIGHT']
++for o in lights: o.data.energy = 0.0
++cool = next((o for o in lights if abs(o.location.x + 0.10) < 1e-3), None)    # blender_coin.py's 'rim' light at (-0.10, 0.14, 0.02)
 +L = bpy.data.lights.new('back', 'AREA'); L.size = float(opt('--lsize', '0.012')); L.energy = float(opt('--energy', '20')); L.color = (1, 0.93, 0.85)
 +back = bpy.data.objects.new('back', L); sc.collection.objects.link(back)
 +
 +
 +def smooth(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
-+def theta(f):                          # C12's 36 deg/s (1.5 deg/frame) easing to 15 deg/s (0.62), landing on TH1 at F_END (cubic Hermite)
-+    h = F_END - 1
-+    if f >= F_END: return TH1 + 0.62 * (f - F_END)
-+    u = (f - 1) / h
-+    h00, h10, h01, h11 = 2*u**3 - 3*u**2 + 1, u**3 - 2*u**2 + u, -2*u**3 + 3*u**2, u**3 - u**2
-+    return h00 * TH0 + h10 * h * 1.5 + h01 * TH1 + h11 * h * 0.62
++def theta(f): return TH0 + (TH1 - TH0) * (f - 1) / (F_END - 1)   # no turn: a slow drift (the coin hangs, as P2B left it)
 +
 +cd = cam.data; cd.lens = 100; cd.sensor_fit = 'HORIZONTAL'; cd.sensor_width = 36; cd.dof.use_dof = False
 +cd.clip_start = 0.002                 # the end distance is 0.097 m: Blender's default near clip (0.1 m) cut the coin away (test 3)
-+c0, aim0 = Vector((0.035, -0.30, -0.045)), Vector((0, 0, 0.004))
++aim0 = Vector((0, 0, 0.004)); c0 = aim0 + (Vector((0.035, -0.30, -0.045)) - aim0) * 0.987   # COIN-TURN's camera at render 219 (its 2 % push)
 +fpx = 100 / 36 * 1920
-+d1 = fpx * R / 1044
-+SX1, SY1 = -(1289 - 960) / 1920, (1880 - 540) / 1920
++CX, CY, CR = 1293, 1715, 975          # the Part Three card's limb (haze edge, frame 0 of P3A)
++d1 = fpx * R / CR
++SX1, SY1 = -(CX - 960) / 1920, (CY - 540) / 1920
 +th_end = math.radians(TH1)
-+m_end = -Vector((0, -math.sin(th_end), math.cos(th_end)))          # tails normal at the end (toward the lens)
++m_end = Vector((0, -math.sin(th_end), math.cos(th_end)))           # heads normal at the end (toward the lens)
 +# the lens sits ELEV above the coin's axis, so the top of the reeded edge shows as a thin band, lit from behind: the crescent (a coin
 +# seen exactly on its axis shows no edge at all; test 1). The rim reads 2 % flatter than a circle (cos 12 deg), corrected in the comp.
 +ELEV = float(opt('--elev', '12'))
@@ -1122,7 +1142,7 @@ index 0000000..3ddb478
 +sc.frame_start, sc.frame_end = 1, N
 +for f in range(1, N + 1):
 +    sc.frame_set(f)
-+    coin.rotation_euler = (math.radians(theta(f)), 0, 0); coin.location = (0, 0, Z)
++    coin.rotation_euler = (math.radians(theta(f)), 0, math.radians(WOB)); coin.location = (0, 0, Z)
 +    coin.keyframe_insert('rotation_euler'); coin.keyframe_insert('location')
 +    e = smooth((f - 1) / (F_END - 1))
 +    # distance eases in log space (an even push), the axis turns from COIN-TURN's view to the coin's axis, the shift slides in
@@ -1134,20 +1154,19 @@ index 0000000..3ddb478
 +    cd.shift_x, cd.shift_y = SX1 * e, SY1 * e
 +    for k in ('location', 'rotation_euler'): cam.keyframe_insert(k)
 +    cd.keyframe_insert('shift_x'); cd.keyframe_insert('shift_y')
-+    # the light sets behind the coin: it starts where COIN-TURN's key is (front right, so the cut from C12 holds), swings round the right
-+    # side, low (17 deg up: passing overhead lit the skull face full on mid-turn, test 4), and behind
-+    # by frame LF, and night falls across the face; at the end only the top of the edge catches it: the crescent
++    # the light slides from the key's place round the right, low, to behind the coin: night crosses the hand from the left
 +    u = smooth((f - 1) / (LF - 1))
-+    D0, D1 = Vector((0.16, -0.02, 0.05)).normalized(), Vector((float(opt('--lx', '0.05')), 0.14, float(opt('--lz', '0.045')))).normalized()
++    D0, D1 = Vector((0.16, -0.02, 0.05)).normalized(), Vector((float(opt('--lx', '0.10')), 0.12, float(opt('--lz', '0.05')))).normalized()
 +    dl = D0.slerp(D1, u) if hasattr(D0, 'slerp') else D0.lerp(D1, u).normalized()
 +    bk = Vector((0, 0, Z)) + dl * 0.16
 +    back.location = bk; back.rotation_euler = (Vector((0, 0, Z)) - bk).to_track_quat('-Z', 'Y').to_euler()
 +    L.energy = 9 + (float(opt('--energy', '40')) - 9) * u; L.size = 0.03 + (float(opt('--lsize', '0.012')) - 0.03) * u
 +    L.keyframe_insert('energy'); L.keyframe_insert('size')
++    if cool: cool.data.energy = 2.5 * (1 - u); cool.data.keyframe_insert('energy')
 +    for k in ('location', 'rotation_euler'): back.keyframe_insert(k)
 +
 +sc.render.use_motion_blur = False
-+out = os.path.join(ROOT, 'renders', 'coin', 'COIN-DAWN_test' if TEST else opt('--outname', 'COIN-DAWN')); os.makedirs(out, exist_ok=True)
++out = os.path.join(ROOT, 'renders', 'coin', 'COIN-DAWN3_test' if TEST else opt('--outname', 'COIN-DAWN3')); os.makedirs(out, exist_ok=True)
 +sc.render.resolution_percentage = 25 if TEST else int(opt('--pct', '50'))
 +sc.cycles.samples = 8 if TEST else int(opt('--samples', '16'))
 +sc.render.use_overwrite = False; sc.render.use_placeholder = True

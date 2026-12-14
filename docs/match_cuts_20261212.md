@@ -12,6 +12,43 @@ Previews: `review/match_cuts/<join>.mp4` (960x540, about 3 s each side of the jo
 from the cut). `<join>_BEFORE.mp4` is the same join cut from the current renders, for A/B. The previews were rendered just before the
 merge. The merge touched none of the frames shown.
 
+## Round 3 (14 Dec): J3 rebuilt in J2-B v3's grammar; J4-J6 and X2 judged
+
+Geoff, on J3 (orb → globe) and the old cut it replaces: "what's with both of these sucking". J2-B v3 (dawn from orbit, with the
+v3b smoothing) is approved and untouched here.
+
+**J3 v3: the hand's light sets and the dawn breaks** (`J3_v3_dawn_into_P3.mp4`, `_BEFORE_AFTER.mp4`, `_sheet.jpg`). It uses the same
+gesture as J2: the coin's lit rim becomes the limb, and the sun breaks over it. It is varied so it is not a copy:
+- **Heads, not tails.** P2B's coin comes round to the hand and the sun (render 199 → 219) and hangs there. The coin no longer turns;
+  the light moves.
+- **0 → 0.5 s:** P2B's clip dissolves (eased) into COIN-DAWN3 frame 1. The new render is the same Blender coin
+  (`tools/coin/coin_dawn3.py`: a new light and camera move only) in the same pose and light. The clip rides the plate's first
+  camera move, so nothing ghosts.
+- **Night crosses the hand.** The key slides round behind the coin on the right, so night crosses the hand from the left. **The orb
+  in the hand holds the light longest**: the coin's own sun sets as the planet's rises.
+- **The crescent forms on the rim's right shoulder** and the camera pushes it onto the Part Three limb. The comp maps the fitted rim
+  (1300, 1705, R 984) onto the limb with its heat at the rim only (1291, 1670, R 942).
+- **The sun breaks at +24°** (J2: at the crest), and the ignition runs mostly right to left along the limb. The card blooms in from
+  the rim (`COIN_ENTER`).
+- **Smoothness rules applied:** every fade is eased; no blend mode changes (the plate is screen-blended over black from its first
+  frame, and the outgoing clip sits on top fading out); no blink or flash (the coin is lit, dimmed, and lit at the rim, never black).
+
+Files: `cardout/CoinDawn3.tsx` (new), `p2b/Footage.tsx` (`Coin3`; the shot's 2-5 % push eases out over the dissolve),
+`p3a/PartCard.tsx`, `cardout/variant.ts` (`j3` default `'dawn'`). New render: `render_queue/held/9p2_COIN-DAWN3_v01.sh` (1080p,
+32 samples), to run after COIN-DAWN. The preview uses a 960x540, 16-sample render.
+
+Open: the coin's crescent sits up to ~20 px above the limb on the far right for about 0.3 s before the ignition consumes it
+(fine-tune RIM3 on the 1080p frames).
+
+**The other joins, judged against that bar:**
+
+| Join | Verdict | Why |
+|---|---|---|
+| J4 (P3B axis → Gap Ruler) | **keep** (round-1 build) | A real transformation of the chart's own object (the axis becomes the ruler), readable in one viewing, and it lands exactly on the card's frame 0. It is a graphic match, not a dawn, and that is right for a data Part; a rest between coin chapters. |
+| J5 (P4 fusion pit → Part Five) | **plain cut** (now the default: `j5 = 'cut'`; `'heat'` keeps the old build) | The heat-vision filter plus dissolve is an effect, not a transformation. The pit has nothing that becomes the planet. The one real fix stays: the ITER time-lapse plays at 0.75, so its scene jump (source frame 151) never shows before the cut. |
+| J6 (P5 orbit → Part Six) | **keep, improved (J6 v3)** (`J6_v3_orbit_into_P6*.mp4`) | It is the same Earth rig, so the climb is a true continuous camera move onto the card. In round 1 the 64° swing was packed into about 0.5 s (a whip). Now the climb starts under "ground", runs 2.6 s on a gentle S-curve, and the labels leave first. |
+| X2 (Part Two card ruler → year line) | **keep** | It works inside one composition: the ruler visibly becomes the next shot's axis. Clean, and no effect. |
+
 ## J2-B v3: the rim ignites, done as a dawn from orbit (Geoff's pick, 14 Dec)
 
 Geoff picked J2-B and asked for it to be done better. My own critique of v2 was that near edge-on there is little face to drop, so it
