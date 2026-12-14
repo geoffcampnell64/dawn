@@ -34,3 +34,9 @@ Page: https://claude.ai/artifact/K13L5SuhGoWg3gpcEeq1HF (db decisions_1214/picks
 Geoff, 14 Dec: "we're taking out all the unique parts of each graph! why???" The planned set mixed real fixes with style changes from the data-viz review. Proposed: redo as fixes only (wrong numbers, missing marks, legibility, subtitle band), keep every chart's own look; style changes go on a separate opt-in list. Awaiting his go.
 
 Still open on the page: the ending, the chart fixes as a whole, the text edits, the forecast/simulation rule, the five ambient clips.
+
+## Round 2 page (P1jzj75ob3yVqdduezCbEP), 14 Dec ~06:47 EST
+- Ending (physics coin): approved.
+- L27: says "ours": keep.
+- Narration: record all but the thesis (L3 re-record, M2 replacing L19+L21, Part Three callback b as L88). Thesis: Geoff unsure about T5; offered old / T5 / middle ("…before 2030" added to the old sentence). Pending.
+- J3 (into Part Three): "Change it": "what's with both of these sucking". J3 is being rebuilt to the J2-B v3 standard in the same dawn/ignite grammar; J4-J6 and X2 re-judged (raise or keep the plain cut).
