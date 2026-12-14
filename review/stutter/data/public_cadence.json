@@ -25,6 +25,19 @@
   "drop_r": 1.73,
   "exact_dups": 0
  },
+ "open_physical_flamecut.mp4": {
+  "frames": 113,
+  "moving": 113,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 4,
+  "drop_every": 17.0,
+  "drop_reg": 0.33,
+  "drop_r": 1.61,
+  "exact_dups": 0
+ },
  "open_thinking_office.mp4": {
   "frames": 77,
   "moving": 77,
@@ -77,6 +90,19 @@
   "drop_r": 1.47,
   "exact_dups": 0
  },
+ "p2a_perdix.mp4": {
+  "frames": 137,
+  "moving": 137,
+  "repeat": 3,
+  "repeat_every": 56.5,
+  "repeat_reg": 0.0,
+  "repeat_r": 0.58,
+  "drop": 7,
+  "drop_every": 18.0,
+  "drop_reg": 0.0,
+  "drop_r": 1.7,
+  "exact_dups": 0
+ },
  "p2b_civic_care.mp4": {
   "frames": 134,
   "moving": 134,
@@ -101,6 +127,19 @@
   "drop_every": 0,
   "drop_reg": 0,
   "drop_r": 0,
+  "exact_dups": 0
+ },
+ "p2b_lab.mp4": {
+  "frames": 96,
+  "moving": 96,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 3,
+  "drop_every": 24.0,
+  "drop_reg": 1.0,
+  "drop_r": 1.8,
   "exact_dups": 0
  },
  "p2b_oil_field.mp4": {
@@ -155,6 +194,19 @@
   "drop_r": 1.78,
   "exact_dups": 0
  },
+ "p2b_whitehouse.mp4": {
+  "frames": 120,
+  "moving": 120,
+  "repeat": 1,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0.7,
+  "drop": 10,
+  "drop_every": 12.0,
+  "drop_reg": 0.11,
+  "drop_r": 1.38,
+  "exact_dups": 0
+ },
  "p2b_work2_checkout.mp4": {
   "frames": 72,
   "moving": 72,
@@ -166,6 +218,19 @@
   "drop_every": 12.0,
   "drop_reg": 0.33,
   "drop_r": 1.45,
+  "exact_dups": 0
+ },
+ "p2b_work2_road.mp4": {
+  "frames": 82,
+  "moving": 82,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 4,
+  "drop_every": 14.0,
+  "drop_reg": 0.33,
+  "drop_r": 1.75,
   "exact_dups": 0
  },
  "p2b_work3_machines.mp4": {
@@ -194,6 +259,32 @@
   "drop_r": 1.79,
   "exact_dups": 0
  },
+ "p3a_clips_implant_speech_willett2023.mp4": {
+  "frames": 84,
+  "moving": 84,
+  "repeat": 1,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0.55,
+  "drop": 7,
+  "drop_every": 8.0,
+  "drop_reg": 0.0,
+  "drop_r": 1.51,
+  "exact_dups": 0
+ },
+ "p3a_clips_implant_walk_lorach2023.mp4": {
+  "frames": 166,
+  "moving": 166,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 8,
+  "drop_every": 17.0,
+  "drop_reg": 0.14,
+  "drop_r": 2.11,
+  "exact_dups": 0
+ },
  "p3a_clips_lab_liquid_handler.mp4": {
   "frames": 305,
   "moving": 305,
@@ -205,6 +296,58 @@
   "drop_every": 38.0,
   "drop_reg": 0.0,
   "drop_r": 1.49,
+  "exact_dups": 0
+ },
+ "p3a_clips_observatory_lapalma.mp4": {
+  "frames": 120,
+  "moving": 120,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
+ "p3b_bp.mp4": {
+  "frames": 282,
+  "moving": 282,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
+ "p3b_clinic.mp4": {
+  "frames": 268,
+  "moving": 268,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
+ "p3b_elderly.mp4": {
+  "frames": 317,
+  "moving": 317,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 3,
+  "drop_every": 102.0,
+  "drop_reg": 0.0,
+  "drop_r": 1.33,
   "exact_dups": 0
  },
  "p3b_f09a.mp4": {
@@ -220,6 +363,19 @@
   "drop_r": 2.2,
   "exact_dups": 0
  },
+ "p3b_f09b.mp4": {
+  "frames": 82,
+  "moving": 82,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 1,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 1.3,
+  "exact_dups": 0
+ },
  "p3b_f09c.mp4": {
   "frames": 37,
   "moving": 37,
@@ -233,9 +389,48 @@
   "drop_r": 0,
   "exact_dups": 0
  },
+ "p3b_f_blood.mp4": {
+  "frames": 250,
+  "moving": 250,
+  "repeat": 1,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0.56,
+  "drop": 17,
+  "drop_every": 12.5,
+  "drop_reg": 0.0,
+  "drop_r": 1.72,
+  "exact_dups": 0
+ },
  "p3b_f_heart.mp4": {
   "frames": 221,
   "moving": 221,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
+ "p3b_school.mp4": {
+  "frames": 343,
+  "moving": 343,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
+ "p3b_women.mp4": {
+  "frames": 438,
+  "moving": 438,
   "repeat": 0,
   "repeat_every": 0,
   "repeat_reg": 0,
@@ -270,6 +465,32 @@
   "drop_every": 4.0,
   "drop_reg": 0.97,
   "drop_r": 1.7,
+  "exact_dups": 0
+ },
+ "p4_sea.mp4": {
+  "frames": 120,
+  "moving": 120,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 5,
+  "drop_every": 24.0,
+  "drop_reg": 1.0,
+  "drop_r": 1.73,
+  "exact_dups": 0
+ },
+ "p4_solar_field.mp4": {
+  "frames": 144,
+  "moving": 144,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 6,
+  "drop_every": 3.0,
+  "drop_reg": 0.8,
+  "drop_r": 1.35,
   "exact_dups": 0
  },
  "p4_sup_iter_pit.mp4": {
@@ -324,6 +545,45 @@
   "drop_r": 1.36,
   "exact_dups": 0
  },
+ "p5_commuters_r6.mp4": {
+  "frames": 230,
+  "moving": 230,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 11,
+  "drop_every": 12.0,
+  "drop_reg": 0.2,
+  "drop_r": 1.34,
+  "exact_dups": 0
+ },
+ "p5_courier2.mp4": {
+  "frames": 156,
+  "moving": 156,
+  "repeat": 1,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0.69,
+  "drop": 2,
+  "drop_every": 2.0,
+  "drop_reg": 0,
+  "drop_r": 1.32,
+  "exact_dups": 0
+ },
+ "p5_ewaste.mp4": {
+  "frames": 134,
+  "moving": 134,
+  "repeat": 6,
+  "repeat_every": 2.0,
+  "repeat_reg": 0.6,
+  "repeat_r": 0.65,
+  "drop": 3,
+  "drop_every": 65.0,
+  "drop_reg": 0.0,
+  "drop_r": 1.52,
+  "exact_dups": 0
+ },
  "p5_factory_r6.mp4": {
   "frames": 192,
   "moving": 192,
@@ -376,6 +636,19 @@
   "drop_r": 1.6,
   "exact_dups": 0
  },
+ "p5_install_r6.mp4": {
+  "frames": 106,
+  "moving": 106,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 5,
+  "drop_every": 24.0,
+  "drop_reg": 0.75,
+  "drop_r": 1.89,
+  "exact_dups": 0
+ },
  "p5_lab.mp4": {
   "frames": 197,
   "moving": 197,
@@ -389,6 +662,19 @@
   "drop_r": 1.62,
   "exact_dups": 0
  },
+ "p5_launch.mp4": {
+  "frames": 94,
+  "moving": 94,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 22,
+  "drop_every": 4.0,
+  "drop_reg": 0.95,
+  "drop_r": 1.71,
+  "exact_dups": 0
+ },
  "p5_office.mp4": {
   "frames": 164,
   "moving": 164,
@@ -400,6 +686,19 @@
   "drop_every": 15.0,
   "drop_reg": 0.4,
   "drop_r": 1.46,
+  "exact_dups": 0
+ },
+ "p5_orion.mp4": {
+  "frames": 132,
+  "moving": 0,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
   "exact_dups": 0
  },
  "p5_petri.mp4": {
@@ -493,6 +792,19 @@
   "drop_r": 1.58,
   "exact_dups": 0
  },
+ "p6_basalt.mp4": {
+  "frames": 139,
+  "moving": 139,
+  "repeat": 1,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0.67,
+  "drop": 7,
+  "drop_every": 21.0,
+  "drop_reg": 0.0,
+  "drop_r": 1.4,
+  "exact_dups": 0
+ },
  "p6_coast.mp4": {
   "frames": 221,
   "moving": 221,
@@ -517,6 +829,19 @@
   "drop_every": 0,
   "drop_reg": 0,
   "drop_r": 1.72,
+  "exact_dups": 0
+ },
+ "p6_erw_flour.mp4": {
+  "frames": 48,
+  "moving": 48,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
   "exact_dups": 0
  },
  "p6_erw_haul.mp4": {
@@ -584,6 +909,45 @@
   "drop_r": 1.71,
   "exact_dups": 0
  },
+ "p6_rain.mp4": {
+  "frames": 192,
+  "moving": 192,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 4,
+  "drop_every": 24.0,
+  "drop_reg": 0.67,
+  "drop_r": 1.37,
+  "exact_dups": 0
+ },
+ "p6_sai_787_contrails.mp4": {
+  "frames": 198,
+  "moving": 197,
+  "repeat": 4,
+  "repeat_every": 23.0,
+  "repeat_reg": 0.67,
+  "repeat_r": 0.58,
+  "drop": 6,
+  "drop_every": 20.0,
+  "drop_reg": 0.2,
+  "drop_r": 1.66,
+  "exact_dups": 0
+ },
+ "p6_spread.mp4": {
+  "frames": 152,
+  "moving": 152,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
  "p6_street.mp4": {
   "frames": 120,
   "moving": 120,
@@ -595,6 +959,19 @@
   "drop_every": 4.0,
   "drop_reg": 0.58,
   "drop_r": 1.46,
+  "exact_dups": 0
+ },
+ "p6_xpl.mp4": {
+  "frames": 144,
+  "moving": 144,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 34,
+  "drop_every": 4.0,
+  "drop_reg": 0.94,
+  "drop_r": 1.48,
   "exact_dups": 0
  },
  "p7_baby.mp4": {
@@ -623,6 +1000,32 @@
   "drop_r": 1.36,
   "exact_dups": 0
  },
+ "p7_control_room.webm": {
+  "frames": 120,
+  "moving": 120,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 22,
+  "drop_every": 4.0,
+  "drop_reg": 0.76,
+  "drop_r": 1.82,
+  "exact_dups": 0
+ },
+ "p7_er2.mp4": {
+  "frames": 77,
+  "moving": 77,
+  "repeat": 1,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0.67,
+  "drop": 11,
+  "drop_every": 4.0,
+  "drop_reg": 0.6,
+  "drop_r": 1.62,
+  "exact_dups": 0
+ },
  "p7_lcrt_take.mp4": {
   "frames": 154,
   "moving": 139,
@@ -634,6 +1037,19 @@
   "drop_every": 19.0,
   "drop_reg": 0.2,
   "drop_r": 1.92,
+  "exact_dups": 0
+ },
+ "p7_market.mp4": {
+  "frames": 159,
+  "moving": 159,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 39,
+  "drop_every": 4.0,
+  "drop_reg": 1.0,
+  "drop_r": 1.68,
   "exact_dups": 0
  },
  "p7_meal.mp4": {
@@ -675,6 +1091,32 @@
   "drop_r": 1.79,
   "exact_dups": 0
  },
+ "p7_wasp.mp4": {
+  "frames": 120,
+  "moving": 120,
+  "repeat": 1,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0.69,
+  "drop": 18,
+  "drop_every": 4.0,
+  "drop_reg": 0.59,
+  "drop_r": 1.73,
+  "exact_dups": 0
+ },
+ "p7_whale_eye.mp4": {
+  "frames": 94,
+  "moving": 94,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
  "sectionA_a01v2_line.mp4": {
   "frames": 65,
   "moving": 65,
@@ -701,6 +1143,71 @@
   "drop_r": 1.47,
   "exact_dups": 0
  },
+ "sectionA_a02_welder.mp4": {
+  "frames": 150,
+  "moving": 150,
+  "repeat": 20,
+  "repeat_every": 6.0,
+  "repeat_reg": 0.84,
+  "repeat_r": 0.2,
+  "drop": 1,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 1.31,
+  "exact_dups": 0
+ },
+ "sectionA_a14_campus.mp4": {
+  "frames": 121,
+  "moving": 121,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 2,
+  "drop_every": 40.0,
+  "drop_reg": 0,
+  "drop_r": 1.86,
+  "exact_dups": 0
+ },
+ "sectionA_a20_towers.mp4": {
+  "frames": 125,
+  "moving": 125,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
+ "sectionC_c01_build.mp4": {
+  "frames": 158,
+  "moving": 158,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 40,
+  "drop_every": 3.0,
+  "drop_reg": 0.87,
+  "drop_r": 1.38,
+  "exact_dups": 0
+ },
+ "sectionC_c01_hall.mp4": {
+  "frames": 168,
+  "moving": 168,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
+  "exact_dups": 0
+ },
  "sectionC_c03_power.mp4": {
   "frames": 115,
   "moving": 115,
@@ -714,6 +1221,19 @@
   "drop_r": 1.38,
   "exact_dups": 0
  },
+ "sectionC_c04_line.mp4": {
+  "frames": 154,
+  "moving": 154,
+  "repeat": 1,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0.38,
+  "drop": 2,
+  "drop_every": 36.0,
+  "drop_reg": 0,
+  "drop_r": 1.68,
+  "exact_dups": 0
+ },
  "sectionC_c05_unitree.mp4": {
   "frames": 171,
   "moving": 171,
@@ -725,6 +1245,45 @@
   "drop_every": 24.0,
   "drop_reg": 0.67,
   "drop_r": 1.78,
+  "exact_dups": 0
+ },
+ "sectionC_c06_port.mp4": {
+  "frames": 142,
+  "moving": 142,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 35,
+  "drop_every": 4.0,
+  "drop_reg": 1.0,
+  "drop_r": 1.82,
+  "exact_dups": 0
+ },
+ "sectionC_c10_site.mp4": {
+  "frames": 146,
+  "moving": 146,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 35,
+  "drop_every": 4.0,
+  "drop_reg": 0.97,
+  "drop_r": 1.71,
+  "exact_dups": 0
+ },
+ "sectionC_c12_coin.mp4": {
+  "frames": 207,
+  "moving": 207,
+  "repeat": 0,
+  "repeat_every": 0,
+  "repeat_reg": 0,
+  "repeat_r": 0,
+  "drop": 0,
+  "drop_every": 0,
+  "drop_reg": 0,
+  "drop_r": 0,
   "exact_dups": 0
  }
 }

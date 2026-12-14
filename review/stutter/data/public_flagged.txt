@@ -1,0 +1,39 @@
+open_thinking_office.mp4                      fr=  77 mov=  77 rep=  0/ 0.0 reg0.00 r0.00 | drop=  3/24.0 reg1.00 r1.65 | dups=0
+p2b_civic_care.mp4                            fr= 134 mov= 134 rep=  0/ 0.0 reg0.00 r0.00 | drop=  6/24.0 reg1.00 r1.76 | dups=0
+p2b_lab.mp4                                   fr=  96 mov=  96 rep=  0/ 0.0 reg0.00 r0.00 | drop=  3/24.0 reg1.00 r1.80 | dups=0
+p2b_oil_field.mp4                             fr= 130 mov= 130 rep=  0/ 0.0 reg0.00 r0.00 | drop= 16/ 4.0 reg0.60 r1.35 | dups=0
+p2b_oil_refinery.mp4                          fr=  82 mov=  82 rep=  0/ 0.0 reg0.00 r0.00 | drop= 20/ 4.0 reg1.00 r1.82 | dups=0
+p2b_water.mp4                                 fr= 144 mov= 144 rep=  0/ 0.0 reg0.00 r0.00 | drop= 33/ 4.0 reg0.97 r1.78 | dups=0
+p2b_work3_machines.mp4                        fr=  91 mov=  91 rep=  1/ 0.0 reg0.00 r0.70 | drop= 11/ 4.0 reg0.60 r1.70 | dups=0
+p4_lines_plants.mp4                           fr= 202 mov= 202 rep= 60/ 3.0 reg0.90 r0.33 | drop=  0/ 0.0 reg0.00 r0.00 | dups=0
+p4_r6_solar.mp4                               fr= 156 mov= 156 rep=  0/ 0.0 reg0.00 r0.00 | drop= 36/ 4.0 reg0.97 r1.70 | dups=0
+p4_sea.mp4                                    fr= 120 mov= 120 rep=  0/ 0.0 reg0.00 r0.00 | drop=  5/24.0 reg1.00 r1.73 | dups=0
+p4_solar_field.mp4                            fr= 144 mov= 144 rep=  0/ 0.0 reg0.00 r0.00 | drop=  6/ 3.0 reg0.80 r1.35 | dups=0
+p5_ewaste.mp4                                 fr= 134 mov= 134 rep=  6/ 2.0 reg0.60 r0.65 | drop=  3/65.0 reg0.00 r1.52 | dups=0
+p5_factory_r6.mp4                             fr= 192 mov= 192 rep=  1/ 0.0 reg0.00 r0.64 | drop=  5/24.0 reg0.75 r1.70 | dups=0
+p5_install_r6.mp4                             fr= 106 mov= 106 rep=  0/ 0.0 reg0.00 r0.00 | drop=  5/24.0 reg0.75 r1.89 | dups=0
+p5_launch.mp4                                 fr=  94 mov=  94 rep=  0/ 0.0 reg0.00 r0.00 | drop= 22/ 4.0 reg0.95 r1.71 | dups=0
+p5_steelmill.mp4                              fr= 147 mov= 147 rep=  2/17.0 reg0.00 r0.61 | drop=  4/32.0 reg0.67 r1.42 | dups=0
+p5_sup_hull.mp4                               fr= 117 mov= 113 rep=  0/ 0.0 reg0.00 r0.00 | drop=  0/ 0.0 reg0.00 r0.00 | dups=9
+p5_water.mp4                                  fr= 159 mov= 159 rep=  0/ 0.0 reg0.00 r0.00 | drop= 24/ 4.0 reg0.61 r1.58 | dups=0
+p6_coast.mp4                                  fr= 221 mov= 221 rep=  0/ 0.0 reg0.00 r0.00 | drop= 54/ 4.0 reg0.89 r1.53 | dups=0
+p6_erw_spread.mp4                             fr=  72 mov=  72 rep=  0/ 0.0 reg0.00 r0.00 | drop=  3/24.0 reg1.00 r1.74 | dups=0
+p6_ocean.mp4                                  fr= 228 mov= 228 rep=  0/ 0.0 reg0.00 r0.00 | drop= 57/ 4.0 reg1.00 r1.71 | dups=0
+p6_rain.mp4                                   fr= 192 mov= 192 rep=  0/ 0.0 reg0.00 r0.00 | drop=  4/24.0 reg0.67 r1.37 | dups=0
+p6_sai_787_contrails.mp4                      fr= 198 mov= 197 rep=  4/23.0 reg0.67 r0.58 | drop=  6/20.0 reg0.20 r1.66 | dups=0
+p6_street.mp4                                 fr= 120 mov= 120 rep=  0/ 0.0 reg0.00 r0.00 | drop= 13/ 4.0 reg0.58 r1.46 | dups=0
+p6_xpl.mp4                                    fr= 144 mov= 144 rep=  0/ 0.0 reg0.00 r0.00 | drop= 34/ 4.0 reg0.94 r1.48 | dups=0
+p7_control_room.webm                          fr= 120 mov= 120 rep=  0/ 0.0 reg0.00 r0.00 | drop= 22/ 4.0 reg0.76 r1.82 | dups=0
+p7_er2.mp4                                    fr=  77 mov=  77 rep=  1/ 0.0 reg0.00 r0.67 | drop= 11/ 4.0 reg0.60 r1.62 | dups=0
+p7_market.mp4                                 fr= 159 mov= 159 rep=  0/ 0.0 reg0.00 r0.00 | drop= 39/ 4.0 reg1.00 r1.68 | dups=0
+p7_meal.mp4                                   fr= 125 mov= 125 rep=  0/ 0.0 reg0.00 r0.00 | drop=  5/24.0 reg1.00 r1.65 | dups=0
+p7_ring.mp4                                   fr= 101 mov=  87 rep=  0/ 0.0 reg0.00 r0.00 | drop= 21/ 4.0 reg1.00 r1.87 | dups=0
+p7_school.mp4                                 fr= 206 mov= 206 rep=  0/ 0.0 reg0.00 r0.00 | drop= 30/ 4.0 reg0.59 r1.79 | dups=0
+p7_wasp.mp4                                   fr= 120 mov= 120 rep=  1/ 0.0 reg0.00 r0.69 | drop= 18/ 4.0 reg0.59 r1.73 | dups=0
+sectionA_a01v2_teacher.mp4                    fr=  82 mov=  82 rep=  0/ 0.0 reg0.00 r0.00 | drop=  4/12.0 reg0.67 r1.47 | dups=0
+sectionA_a02_welder.mp4                       fr= 150 mov= 150 rep= 20/ 6.0 reg0.84 r0.20 | drop=  1/ 0.0 reg0.00 r1.31 | dups=0
+sectionC_c01_build.mp4                        fr= 158 mov= 158 rep=  0/ 0.0 reg0.00 r0.00 | drop= 40/ 3.0 reg0.87 r1.38 | dups=0
+sectionC_c03_power.mp4                        fr= 115 mov= 115 rep=  0/ 0.0 reg0.00 r0.00 | drop= 28/ 4.0 reg1.00 r1.38 | dups=0
+sectionC_c05_unitree.mp4                      fr= 171 mov= 171 rep=  0/ 0.0 reg0.00 r0.00 | drop=  4/24.0 reg0.67 r1.78 | dups=0
+sectionC_c06_port.mp4                         fr= 142 mov= 142 rep=  0/ 0.0 reg0.00 r0.00 | drop= 35/ 4.0 reg1.00 r1.82 | dups=0
+sectionC_c10_site.mp4                         fr= 146 mov= 146 rep=  0/ 0.0 reg0.00 r0.00 | drop= 35/ 4.0 reg0.97 r1.71 | dups=0
