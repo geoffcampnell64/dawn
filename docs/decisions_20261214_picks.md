@@ -19,6 +19,7 @@ Page: https://claude.ai/artifact/K13L5SuhGoWg3gpcEeq1HF (db decisions_1214/picks
 | **Chart #16, "Robots at work (bars)" (P1C Fleet, 60.5 s)** | **Keep the old version** ("16 old one"). The planned fix was: Fleet bars: flat robot-mint bars, dashed 6/5 edge on simulated, IFR solid; solid 50% previous-scale box; ticks '500 M'; base 840. Leave this shot's change out (the same component also has #17/#18). |
 | **Chart #18, "In the gap: one year, 2035" (P1C Fleet, 78.3 s)** | **Keep Now** ("18 old"). |
 | **Chart #63, "Deaths averted" (P3B Charts, 229.44 s)** | **Keep Now** ("old 63"); it also keeps the SIMULATION mark (his page pick). |
+| **Chart #76, "The world's solar fleet" (P4 Charts, 95.5 s)** | **Keep old colours** (iridescent gradient), apply text changes, AND redesign the fill to look like a solar panel ("we need to fix it so it looks more solar panel-y"): PV cell grid clipped to the area, gradient as the panel's sheen. The one approved look change. |
 
 **Correction (Geoff, 14 Dec): his "old" picks above (#5, #6, #9, #16, #18, #63) are about chart COLOUR only: keep each chart's old colours and look, but apply the planned TEXT changes to all of them.** ("sorry all the commands I'm sending are about chart colour, please change the text for all of those")
 
