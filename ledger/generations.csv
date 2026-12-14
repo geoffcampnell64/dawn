@@ -282,6 +282,6 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-14,VO-L147,elevenlabs,eleven_v4,cta-B,237,y,vo/P7/L147.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L147_v6.mp3
 2026-12-14,VO-L147,elevenlabs,eleven_v4,cta-M1,243,y,vo/P7/L147.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L147_ctaB1x.mp3
 2026-12-14,VO-L19,elevenlabs,eleven_v4,d2-L19,287,y,vo/P1/L19.mp3 re-record (Nikita FFWn2gkdfM9NuC7y9yVZ); old take L19_m2.mp3
-2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-a,77,pending,"vo/P1/coldopen/takes/L02_d1a.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take a of 3"
-2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-b,77,pending,"vo/P1/coldopen/takes/L02_d1b.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take b of 3"
-2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-c,77,pending,"vo/P1/coldopen/takes/L02_d1c.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take c of 3"
+2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-a,77,y,"vo/P1/coldopen/takes/L02_d1a.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take a of 3"
+2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-b,77,n,"vo/P1/coldopen/takes/L02_d1b.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take b of 3"
+2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-c,77,n,"vo/P1/coldopen/takes/L02_d1c.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take c of 3"
