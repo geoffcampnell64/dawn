@@ -42,9 +42,15 @@ export const makeDots = () => {
 // 11 Dec r7 L21 take: "This film follows one typical run among the ones that go well. We'll come back to the runs that go badly. On screen,
 // every number from the simulation carries this mark." sort on "This film", ring after "well", the rest dims on "badly"; from "carries"
 // the ringed run leaves the grid (Premise.tsx flies it to the corner, where it becomes the SIMULATION tag on "mark").
+// 14 Dec M2 take (L21 merged into L19): "... and follow one typical run that goes well. Dates for science, medicine and space come from
+// expert forecasts. On screen, the simulation's numbers carry this mark and the forecasts carry this one." The runs fly home after
+// "goes well." (Premise cM); sort on "Dates", the go-well split after "expert forecasts.", the rest dims, the ring on "On screen",
+// the ringed run flies on "carry" and lands as the SIMULATION tag on "mark".
 export type GridCues = {sort: number; go: number; well: number; dont: number; fly: number; land: number};
-export const gridCues = (): GridCues => ({sort: cue('L21', ['this film', 'numbers']), go: cue('L21', 'go'), well: cue('L21', 'well', 1, true),
-  dont: cue('L21', ['badly', 'don']), fly: cue('L21', 'carries'), land: cue('L21', 'mark', 1, true) - 0.25});
+export const gridCues = (): GridCues => {
+  const go = cue('L19', 'forecasts', 1, true) + 0.2;
+  return {sort: cue('L19', 'dates'), go, well: cue('L19', 'on screen'), dont: go + 0.6, fly: cue('L19', 'carry'), land: cue('L19', 'mark', 1, true) - 0.25};
+};
 
 /** a dot's value 0..1 (its 2040 computing power within the 10-90% range), alive: a slow quantile wobble */
 export const dotV = (d: Dot, T: number) => {
@@ -108,11 +114,12 @@ const Icon: React.FC<{k: string; c: string}> = ({k, c}) => {
   </svg>;
 };
 export const GridAreas: React.FC<{T: number; c: GridCues}> = ({T, c}) => {
-  const cExp = cue('L21', 'expert');
-  const AREAS: [string, number][] = [['computing power', cue('L21', 'computing')], ['electricity', cue('L21', 'electricity')], ['robots', cue('L21', 'robots')], ['factories', cue('L21', 'factories')], ['emissions', cue('L21', 'emissions')]];
-  const EXPERT: [string, number][] = [['science', cue('L21', 'science')], ['medicine', cue('L21', 'medicine')], ['space', cue('L21', 'space')]];
+  // M2 take: the five simulated areas are no longer named; they land in turn on "simulation's" (... numbers carry this mark)
+  const cExp = cue('L19', 'expert'), cSim = cue('L19', 'simulations');
+  const AREAS: [string, number][] = ['computing power', 'electricity', 'robots', 'factories', 'emissions'].map((t, i) => [t, cSim + 0.12 * i]);
+  const EXPERT: [string, number][] = [['science', cue('L19', 'science')], ['medicine', cue('L19', 'medicine')], ['space', cue('L19', 'space')]];
   const t0 = AREAS[0][1] - 0.6;
-  if (T < t0) return null;
+  if (T < Math.min(t0, EXPERT[0][1] - 0.4)) return null;
   const card = (a: number) => ({opacity: a, transform: `translateY(${(1 - a) * 12}px)`});
   const item = (t: string, at: number, col: string) => { const a = snap((T - at) / 0.25);
     return <div key={t} style={{display: 'flex', alignItems: 'center', gap: 10, marginRight: 30, marginTop: 12, ...card(a)}}><Icon k={t} c={col} />

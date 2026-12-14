@@ -22,6 +22,9 @@ const LS = Object.fromEntries((lines.lines as {line: string; start: number; dur:
 const T0 = LS.L75.start;
 export const liveStart = (line: string) => LS[line].start - T0;
 export const LIVE_END = LS.L87.start + LS.L87.dur - T0;                    // end of L87, live P3B seconds
+// 14 Dec: L88 ("None of these cures arrives on its own. They come in the runs where the agreements were made before 2030.") follows L87
+// as the medicine section's last line. It has no v03 words, so it adds no warp anchors (the warp still ends on L87's words).
+export const LAST_END = LS.L88 ? LS.L88.start + LS.L88.dur - T0 : LIVE_END;   // end of the last line (L88), live P3B seconds
 const OLD = v03 as unknown as {starts: Record<string, number>; words: Record<string, Wd[]>};
 export const OLD_END = 259.18;                                            // end of L87 in v03 time
 

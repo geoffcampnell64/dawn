@@ -14,11 +14,11 @@ import {CubesB8} from '../sectionA/CubesB8';   // B8-B9: the cube world, continu
 export const B_START = lineStart('L19');
 export const B_END = lineStart('L29');                  // Section C starts on L29
 export const SECTION_B_FRAMES = Math.round((B_END - B_START) * FPS);
-export const B_VO = ['L19', 'L21', 'L23', 'L25', 'L27'];
+export const B_VO = ['L19', 'L23', 'L25', 'L27'];                  // 14 Dec: L21 merged into L19 (M2)
 
 // [id, absolute start, component]
 export const B_SHOTS: [string, number, React.FC<{t0: number}> | null][] = [
-  ['B1-B5 premise', lineStart('L19'), Premise],     // docs/design_premise.md: one continuous shot, L19 -> L23
+  ['B1-B5 premise', lineStart('L19'), Premise],     // one continuous shot, L19 -> L23 (B1: RulerSet.tsx; B2-B5: docs/design_premise.md)
   ['B6-B7 hall', lineStart('L23'), Hall],
   ['B8-B9 cubes', lineStart('L25'), CubesB8],
   ['B10-B11 crowd', lineStart('L27'), Crowd],

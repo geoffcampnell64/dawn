@@ -19,9 +19,10 @@ import {Sorting} from './Sorting';
 import {Pushback} from './Pushback';
 import {GeneDrive} from './GeneDrive';
 import {Night} from './Night';
+import {LAST_END} from './time';                                     // 14 Dec: the P3B span now ends on L88
 
 export const P3B_START = L.L75;                                     // L75 start on the Part timeline (vo/P3/lines.json)
-export const P3B_SECONDS = Math.round((LIVE_END + 2) * 100) / 100;     // to the end of L87 + 2 s tail (live VO timing)
+export const P3B_SECONDS = Math.round((LAST_END + 2) * 100) / 100;     // to the end of L88 (was L87) + 2 s tail (live VO timing)
 const END_V03 = toOld(P3B_SECONDS);                                 // the same moment in v03 time (shot times below are v03, see time.ts)
 export const P3B_FRAMES = Math.round(P3B_SECONDS * FPS);
 
@@ -32,6 +33,7 @@ const TELE_AT = w('L77', 'By') - 0.25, NIGHT_AT = w('L77', 'at') - 0.15;
 // "sewage" (the map's sensor sites now land on "sewage" and "airport", Outbreak.tsx)
 const WEAR_END = toOld(wl('L77', 'sewage') - 0.25);  // telehealth from just before "By 2030" to "... there | at three"
 const L83_AT = toOld(liveStart('L83') - 0.1);                         // the gallery opens on L83 "Expert forecasts" (11 Dec re-take)
+const L88_AT = toOld(liveStart('L88') - 0.3);                         // 14 Dec: the coin, just before L88 (its clip is 8.6 s; the shot 8.57 s)
 const SHOTS: Shot[] = [
   // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ... a vaccine ... ninety percent"
   {at: 0, end: 12.1, el: () => <><Still25 img="p3b/rbc_sem.jpg" push={0.09} drift={[0.016, 0.006]} />
@@ -101,8 +103,12 @@ const SHOTS: Shot[] = [
   {at: 233.1, end: 240.1, el: (at) => <Mice at={at} />},
   // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."
   {at: 240.1, end: 249.0, el: () => <Body />},
-  // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (+2 s tail)
-  {at: 249.0, end: END_V03, el: (at) => <Ageing at={at} />},
+  // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (holds 0.7 s past L87)
+  {at: 249.0, end: L88_AT, el: (at) => <Ageing at={at} />},
+  // L88 (14 Dec): "None of these cures arrives on its own. They come in the runs where the agreements were made before 2030." A quiet hold on
+  // the film's coin: the approved Section C turn (public/sectionC/c12_coin.mp4, the same render, not regenerated), no text; the runs are
+  // the simulation's, so the SIMULATION tag. (+2 s tail)
+  {at: L88_AT, end: END_V03, el: () => <><Clip src="sectionC/c12_coin.mp4" from={0} push={0.02} /><SimTag at={L88_AT} /></>},
 ];
 
 export const P3B: React.FC<{only?: number}> = ({only}) => <AbsoluteFill style={{background: '#000'}}>

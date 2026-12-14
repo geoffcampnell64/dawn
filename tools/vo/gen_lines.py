@@ -12,6 +12,8 @@ Per line:
   4. Keep the old take: Lnn.mp3 -> Lnn_v4.mp3, Lnn.words.json -> Lnn_v4.words.json (P1 has no per-line words files:
      the old words are copied out of vo/P1/words.json). Then write the new Lnn.mp3 + Lnn.words.json.
      A line whose Lnn_v4.mp3 already exists is skipped (never generated twice).
+     A NEW line (listed in lines.json, but with no Lnn.mp3 on disk yet; add its entry first) keeps no old take and is
+     loudness-matched to the line before it in lines.json.
   5. Loudness: integrated loudness (EBU R128) of the new take is matched to the old take of the same line when they
      differ by >= 0.5 LU (gain + libmp3lame 128k re-encode; duration is unchanged). The unprocessed take stays in the
      scratchpad.
@@ -109,6 +111,11 @@ def gen(lid, prompt_id, keep='v4'):
     old_mp3, old_wj = folder / f'{stem}_{keep}.mp3', folder / f'{stem}_{keep}.words.json'
     if old_mp3.exists():
         print(f'{lid}: {old_mp3.name} exists, already re-recorded; skipped (no call)'); return None
+    new_line = not mp3.exists()
+    if new_line:                       # a new line: loudness reference = the previous line's take
+        L = json.load(open(folder / 'lines.json', encoding='utf-8'))['lines']
+        i = [l['line'] for l in L].index(lid); assert i > 0, lid
+        ref_mp3 = folder / L[i - 1]['file']
     text = tts(script_line(lid))
     assert not re.search(r'\d', text), (lid, text)
     req = urllib.request.Request(URL, data=json.dumps({'text': text, 'model_id': MODEL}).encode(),
@@ -124,21 +131,24 @@ def gen(lid, prompt_id, keep='v4'):
     d = json.loads(raw)
     credits = next((hdr[k] for k in hdr if k.lower() == 'character-cost'), None) or len(text)
     # keep the old take
-    old_words = json.load(open(wj, encoding='utf-8')) if wj.exists() else \
-        json.load(open(folder / 'words.json', encoding='utf-8'))[lid]
-    shutil.move(mp3, old_mp3)
-    if wj.exists(): shutil.move(wj, old_wj)
-    else: old_wj.write_text(json.dumps(old_words, separators=(',', ':')), encoding='utf-8')
+    if not new_line:
+        old_words = json.load(open(wj, encoding='utf-8')) if wj.exists() else \
+            json.load(open(folder / 'words.json', encoding='utf-8'))[lid]
+        shutil.move(mp3, old_mp3)
+        if wj.exists(): shutil.move(wj, old_wj)
+        else: old_wj.write_text(json.dumps(old_words, separators=(',', ':')), encoding='utf-8')
+        ref_mp3 = old_mp3
     # new take
     raw_mp3 = SCRATCH / f'{lid}.raw.mp3'
     raw_mp3.write_bytes(base64.b64decode(d['audio_base64']))
     words = words_from(d['alignment'])
     wj.write_text(json.dumps(words, separators=(',', ':')), encoding='utf-8')
-    i_old, i_new, gain = match(raw_mp3, old_mp3, mp3)
+    i_old, i_new, gain = match(raw_mp3, ref_mp3, mp3)
     i_fin, pk_fin = loudness(mp3)
     with open(ROOT / 'ledger/generations.csv', 'a', newline='', encoding='utf-8') as f:
         csv.writer(f).writerow([datetime.date.today().isoformat(), f'VO-{lid}', 'elevenlabs', MODEL, prompt_id, credits, 'y',
-                                f'{mp3.relative_to(ROOT)} re-record (Nikita {VOICE}); old take {old_mp3.name}'])
+                                f'{mp3.relative_to(ROOT)} ' + (f'new line (Nikita {VOICE}); loudness matched to {ref_mp3.name}'
+                                if new_line else f're-record (Nikita {VOICE}); old take {old_mp3.name}')])
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(mp3)],
                                capture_output=True, text=True).stdout)
     res = dict(line=lid, part=folder.name, chars=len(text), credits=credits, dur=round(dur, 3), I_old=i_old,

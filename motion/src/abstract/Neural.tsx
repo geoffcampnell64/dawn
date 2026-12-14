@@ -79,7 +79,8 @@ export const buildMind = (seed: number, nNeuron = 2600, nDust = 7000, dur = 12, 
 
 const SNAP = 4 / 24; // seconds a snap takes
 
-export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: number, oy: number, R: number) => {
+// `inks` (optional, 7 colours): recolour the seven ink slots (e.g. sectionB/RulerSet's cool machine family); default inks
+export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: number, oy: number, R: number, inks: string[] = INKS) => {
   const {n, px, py, pz, cl, col, neuron, born, ea, eb, elong, adj, anchors, epochs} = m;
   let e = 0;
   while (e + 1 < epochs.length && epochs[e + 1] <= s) e++;
@@ -123,8 +124,8 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: 
   const alive = (ed: number, q: number) => q >= 0 && hash(ed, q) < (elong[ed] ? 0.22 : 0.72);
   const lw = Math.max(0.7, R / 900);
   ctx.lineWidth = lw;
-  for (let pc = 0; pc < INKS.length; pc++) {
-    ctx.strokeStyle = INKS[pc];
+  for (let pc = 0; pc < inks.length; pc++) {
+    ctx.strokeStyle = inks[pc];
     ctx.globalAlpha = pc === 0 ? 0.2 : 0.34;
     ctx.beginPath();
     for (let ed = 0; ed < ea.length; ed++) {
@@ -163,14 +164,14 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: 
     const want = 9 + Math.floor(hash(q + 3, e) * 16);
     let dst = order[order.length - 1];
     for (let h = order.length - 1; h > 0; h--) if (dep[order[h]] === want) { dst = order[h]; break; }
-    const inkI = 1 + ((q + e) % (INKS.length - 1));
+    const inkI = 1 + ((q + e) % (inks.length - 1));
     const depthNow = (te - 0.08) * FPS * HOPS;
     if (depthNow <= 0) continue;
     const found = depthNow >= dep[dst];
     const hold = te - 0.08 - dep[dst] / (FPS * HOPS); // seconds since found
     // flood (thin) — visible only while searching and for 3 frames after
     if (!found || hold < 3 / FPS) {
-      ctx.strokeStyle = INKS[inkI];
+      ctx.strokeStyle = inks[inkI];
       ctx.globalAlpha = 0.3;
       ctx.lineWidth = lw;
       ctx.beginPath();
@@ -184,7 +185,7 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: 
       ctx.globalAlpha = 1;
     }
     if (found) {
-      ctx.strokeStyle = INKS[inkI];
+      ctx.strokeStyle = inks[inkI];
       ctx.lineWidth = Math.max(2.5, R / 190);
       ctx.lineJoin = 'miter';
       ctx.beginPath();
@@ -192,7 +193,7 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: 
       const nodes = [v];
       while (prev[v] >= 0) { v = prev[v]; ctx.lineTo(X[v], Y[v]); nodes.push(v); }
       ctx.stroke();
-      ctx.fillStyle = INKS[inkI];
+      ctx.fillStyle = inks[inkI];
       const w = Math.max(5, R / 95);
       for (const u of nodes) ctx.fillRect(X[u] - w / 2, Y[u] - w / 2, w, w);
       const W2 = w * 2.4;
@@ -203,8 +204,8 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: 
 
   // ---- dots: crisp squares, batched by ink; neurons bigger ----
   const dot = Math.max(1, R / 320);
-  for (let pc = 0; pc < INKS.length; pc++) {
-    ctx.fillStyle = INKS[pc];
+  for (let pc = 0; pc < inks.length; pc++) {
+    ctx.fillStyle = inks[pc];
     for (let i = 0; i < n; i++) {
       if (!V[i] || col[i] !== pc) continue;
       const depth = 0.55 + 0.45 * Math.max(0, Math.min(1, (1.2 - D[i]) / 2));

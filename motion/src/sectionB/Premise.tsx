@@ -1,3 +1,11 @@
+// v15 (14 Dec, M2 narration + "the ruler is set"): L19 and L21 are ONE line now (vo/P1, 14 Dec take; L21 removed). B1 is
+//  sectionB/RulerSet.tsx (B1_RULER = true): the film's ruler, one pin, one band, a mind beside a person, the forecasts as
+//  cumulative bands, the slip; its ruler becomes this chart's time axis at "I built a simulation". The v14 ladder/calendar below
+//  stays reachable with B1_RULER = false (its cues fall back to "never" where the M2 take lacks the words). B2-B5 are re-cued to
+//  the M2 words (no look change): hand-off on "built", the pen lands on "2040", the fan on "ten thousand", no shock flash (the
+//  line no longer says "shocks"), the grid from "goes well." (SimRuns gridCues), the SIMULATION tag on "this mark" and the
+//  EXPERT FORECAST tag (lib/ForecastTag) under it on "this one". AGI is not in B1; it lands in the Hall on L23's "AGI" (HallV3,
+//  DEFS below).
 // v14 (11 Dec batch 4, L19 re-take "This film is a scenario ... That first step follows AI 2027 ..."):
 //  - "This film is a scenario": a title line (centre, 104 px light) on the opening words, "built on one assumption about timing" under
 //    it; on "timing" it lifts into a small header top-left and stays through L19 while the ladder and calendar fade up (out of the
@@ -36,6 +44,8 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {F_MACHINE, F_NARRATOR, H} from '../lib/theme';
 import {SimTag} from '../lib/SimTag';
+import {ForecastTag} from '../lib/ForecastTag';
+import {RulerSet} from './RulerSet';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {cue, hash, lin, lineStart, smooth, snap, useCanvas, useT} from './kit';
 import {CLIMB, CURVE, TODAY_TAG} from '../charts/curves';
@@ -43,11 +53,13 @@ import {C, Dot, GridAreas, GridCues, GridTags, N, OUTCOME, Y, drawGrid, gridCues
 import TR from '../data/wg5_traces.json';
 import wg5 from '../data/wg5_runs.json';
 
+export const B1_RULER = true;                                            // v15 B1 (RulerSet.tsx); false = the v14 ladder and calendar
 const STEEL = '#AFB7C2', MISTC = '#A8895C', INK_W = CURVE.compute.ink;
 const SRC = {aif: '#A07AF6', espai: '#1FA6B8', anth: '#DC7F45'};          // forecast sources (validated, dark)
 const SIM_DASH = [14, 9];
-const PR = 1800, PT = 250, Y0 = 840, TY0 = 812, X0 = 2026.6;
-const PL19 = 640, PL21 = 200, X1_19 = 2044.6, X1_21 = 2040.5;
+const PR = 1800, PT = 250, Y0 = 840, TY0 = B1_RULER ? 810 : 812, X0 = 2026.6;
+// with B1_RULER the L19 x mapping IS the Part card ruler's (type/HeatFrames Ruler: 2026-2042 over x 160-1760, y 810)
+const PL19 = B1_RULER ? 220 : 640, PL21 = 200, X1_19 = B1_RULER ? 2042.4 : 2044.6, X1_21 = 2040.5;
 const LANE = [400, 572, 744];                                             // lane baselines: researcher · AGI · superintelligence (L19)
 const HMAX = 100;                                                         // forecast height above a baseline
 const TODAY = 2026 + 11.5 / 12;
@@ -100,14 +112,19 @@ const ESPAI = {p10: 2027, p50: 2042};
 export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const T = useT(t0);
   // ---- cues (absolute Part One seconds) ----
-  const c27 = cue('L19', '2027'), c28 = cue('L19', '2028'), c29 = cue('L19', '2029');
-  const cSlip = cue('L19', 'slip'), cLater = cue('L19', 'later', 1, true), cL21 = lineStart('L21'), c2040 = cue('L21', '2040');
-  const c10k = cue('L21', ['ten thousand', '4,000', 'four thousand']), cShock = cue('L21', 'shocks'), cM = cue('L21', 'simulation', 2), gc = gridCues();
-  const tL23 = lineStart('L23');
-  const cFut = cue('L19', 'futures'), cA27 = cue('L19', 'follows'), cAuto = cue('L19', 'automated', 2), cUnless = cue('L19', 'unless');
-  const cScen = cue('L19', 'scenario'), cBuilt = cue('L19', 'built'), cTiming = cue('L19', 'timing', 1, true);
-  const cEcon = cue('L19', ['December', 'economists']), cBet = cue('L19', 'better');
-  const defAt = DEFS.map((d) => d.at());
+  // v14 B1 cues (the ladder; B1_RULER = false): words the M2 take no longer says resolve to "never" (Infinity)
+  const cs = (w: string | string[], n = 1, end = false) => { try { return cue('L19', w, n, end); } catch { return Infinity; } };
+  const c27 = cs('2027'), c28 = cs('2028'), c29 = cs('2029');
+  const cSlip = cs('slip'), cLater = cs('later', 1, true);
+  // B2-B5 on the M2 words: "I built a simulation of the years to 2040, ran each set of policy choices ten thousand times, and follow
+  // one typical run that goes well. ... On screen, the simulation's numbers carry this mark and the forecasts carry this one."
+  const cL21 = cue('L19', 'built') - 0.2, c2040 = cue('L19', '2040');
+  const c10k = cue('L19', ['ten thousand', '10,000']), cShock = Infinity, cM = cue('L19', 'well', 1, true) + 0.1, gc = gridCues();
+  const tL23 = lineStart('L23'), cThisOne = cue('L19', 'this one');
+  const cFut = cs('futures'), cA27 = cs('follows'), cAuto = cs('automated', 2), cUnless = cs('unless');
+  const cScen = cs('scenario'), cBuilt = cs('built'), cTiming = cs('timing', 1, true);
+  const cEcon = cs(['December', 'economists']), cBet = cs('better');
+  const defAt = DEFS.map((d) => { try { return d.at(); } catch { return Infinity; } });
 
   // ---- scales ----
   const drop = smooth(lin(T, cL21, cL21 + 1.4));
@@ -123,22 +140,24 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const retract = smooth(lin(T, cM, cM + 0.9));
   const push = 1 + 0.04 * (T - t0) / (tL23 - t0);
   const bigA = 1 - smooth(lin(T, cL21, cL21 + 0.9));                    // the L19 layer hands over to the run chart
-  const calA = smooth(lin(T, cTiming - 0.15, cTiming + 0.45));
+  const calA = B1_RULER ? smooth(lin(T, cL21 + 0.2, cL21 + 1.0)) : smooth(lin(T, cTiming - 0.15, cTiming + 0.45));
+  const calB = B1_RULER ? 0 : bigA;                                       // the calendar's L19 dress (cells, centred labels): v14 only
+  const oldB1 = B1_RULER ? 0 : 1;
   const a27 = snap((T - c27) / 0.3), a28 = snap((T - c28) / 0.3), a29 = snap((T - c29) / 0.25);
   const slide = smooth(lin(T, cSlip, cSlip + 2.4)), gA = snap(lin(T, cSlip, cSlip + 0.3)) * bigA;
   const laterA = snap(lin(T, cLater - 0.3, cLater)) * bigA;
   const fanA = snap(lin(T, c10k, c10k + 0.4)) * mo;
   const defA = defAt.map((t) => snap(lin(T, t, t + 0.4)) * bigA);
-  const rungA = smooth(lin(T, cTiming - 0.15, cTiming + 0.45)) * bigA;    // the empty ladder (names) comes up as the title lifts
-  const aifA = smooth(lin(T, cA27, cA27 + 0.6)) * bigA, logoA = snap(lin(T, cFut - 0.1, cFut + 0.3)) * bigA;
+  const rungA = smooth(lin(T, cTiming - 0.15, cTiming + 0.45)) * bigA * oldB1;    // the empty ladder (names) comes up as the title lifts
+  const aifA = smooth(lin(T, cA27, cA27 + 0.6)) * bigA * oldB1, logoA = snap(lin(T, cFut - 0.1, cFut + 0.3)) * bigA * oldB1;
   const stepA = A27.map((_, j) => smooth(lin(T, cA27 + 0.5 + j * 0.45, cA27 + 1.0 + j * 0.45)) * bigA);
   const autoA = snap(lin(T, cAuto, cAuto + 0.3)) * (1 - smooth(lin(T, cAuto + 2.6, cAuto + 3.4)));   // "automated within that year"
   const unlessA = snap(lin(T, cUnless, cUnless + 0.35)) * bigA;
   // the title: "This film is a scenario" (centre) -> a header top-left from "timing" until the L19 layer hands over
-  const ttlA = smooth(lin(T, t0, t0 + 0.35)) * bigA, scenA = snap(lin(T, cScen - 0.05, cScen + 0.3)), subA = snap(lin(T, cBuilt, cBuilt + 0.35));
+  const ttlA = smooth(lin(T, t0, t0 + 0.35)) * bigA * oldB1, scenA = snap(lin(T, cScen - 0.05, cScen + 0.3)), subA = snap(lin(T, cBuilt, cBuilt + 0.35));
   const lift = smooth(lin(T, cTiming - 0.7, cTiming + 0.1));
-  const espA = smooth(lin(T, defAt[1], defAt[1] + 0.8)) * bigA;
-  const anthA = smooth(lin(T, cEcon, cEcon + 0.6)) * bigA, betA = snap(lin(T, cBet, cBet + 0.35)) * bigA;
+  const espA = smooth(lin(T, defAt[1], defAt[1] + 0.8)) * bigA * oldB1;
+  const anthA = smooth(lin(T, cEcon, cEcon + 0.6)) * bigA * oldB1, betA = snap(lin(T, cBet, cBet + 0.35)) * bigA;
   // the tag's birth (L21 "carries this mark"): the ringed typical run leaves the grid on "carries" and flies to the top-right corner,
   // where it flattens into the tag's dash glyph and the SIMULATION tag (lib/SimTag) comes up on "mark"
   const simAt = gc.land - t0;
@@ -246,7 +265,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
   const cap = T >= cM + 0.7 ? 'simulation (v5): the Pact’s policies, 10,000 runs · one dot = one run, coloured by outcome to 2040 · size = its AI computing power in 2040 · ring: the typical run that goes well (run 4316)'
     : T >= cL21 + 0.5 ? 'simulation (v5): AI computing power, × today (104 million H100-equivalents, 2027 Q1) · hairlines: all 10,000 runs of the Pact’s policies, coloured by outcome · dashed: the typical run that goes well (run 4316) · linear axes'
-    : T >= c27 - 0.2 ? 'white: this film’s premise · AI 2027 scenario, AI Futures Project (ai-2027.com, milestone table) · AI Impacts survey of 1,580 AI researchers (Dec 2024, pub. Sep 2026) · Anthropic economists (Dec 2026) · linear calendar' : '';
+    : !B1_RULER && T >= c27 - 0.2 ? 'white: this film’s premise · AI 2027 scenario, AI Futures Project (ai-2027.com, milestone table) · AI Impacts survey of 1,580 AI researchers (Dec 2024, pub. Sep 2026) · Anthropic economists (Dec 2026) · linear calendar' : '';
   const shift = 2 * slide;
   const premMark = (o: number, dx: number) => <g opacity={o}>
     {a27 > 0 && <rect x={xp(2027 + dx)} y={LANE[0] + 6} width={(xp(2028) - xp(2027)) * a27} height={16} fill={K.white} />}
@@ -267,20 +286,20 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
         {/* ---- the calendar: year cells, quarter ticks, today ---- */}
         <g opacity={calA * mo}>
           {years.map((y) => { const xa = xp(y), xb = Math.min(xp(y + 1), PR), w = xb - xa; if (w <= 2) return null;
-            const hot = (y === 2027 && a27 > 0) || ((y === 2028 || y === 2029) && a28 > 0);
+            const hot = !B1_RULER && ((y === 2027 && a27 > 0) || ((y === 2028 || y === 2029) && a28 > 0));
             return <g key={y}>
-              <rect x={xa + 1} y={TY} width={w - 2} height={40} fill={y % 2 ? '#1A2333' : '#222D40'} opacity={bigA * 0.95 + 0.05} />
+              {!B1_RULER && <rect x={xa + 1} y={TY} width={w - 2} height={40} fill={y % 2 ? '#1A2333' : '#222D40'} opacity={bigA * 0.95 + 0.05} />}
               {hot && <rect x={xa + 1} y={TY} width={w - 2} height={4} fill={K.white} opacity={bigA} />}
-              {[0.25, 0.5, 0.75].map((qq) => <line key={qq} x1={xa + w * qq} x2={xa + w * qq} y1={TY} y2={TY + 7} stroke={STEEL} strokeOpacity={0.45 * bigA} />)}
-              <line x1={xa} x2={xa} y1={TY} y2={TY + 10} stroke={STEEL} strokeOpacity={1 - bigA} />
-              <Tag x={xa + (bigA > 0.5 ? w / 2 : 0)} y={bigA > 0.5 ? TY + 28 : TY + 38} t={String(y)} size={19} c={hot && bigA > 0.5 ? K.white : y === 2040 && T > c2040 ? K.white : STEEL} mono anchor="middle" />
+              {[0.25, 0.5, 0.75].map((qq) => <line key={qq} x1={xa + w * qq} x2={xa + w * qq} y1={TY} y2={TY + 7} stroke={STEEL} strokeOpacity={0.45 * calB} />)}
+              <line x1={xa} x2={xa} y1={TY} y2={TY + 10} stroke={STEEL} strokeOpacity={1 - calB} />
+              <Tag x={xa + (calB > 0.5 ? w / 2 : 0)} y={calB > 0.5 ? TY + 28 : TY + 38} t={String(y)} size={19} c={hot && calB > 0.5 ? K.white : y === 2040 && T > c2040 ? K.white : STEEL} mono anchor="middle" />
             </g>; })}
           <line x1={PL - 20} x2={PR + 20} y1={TY} y2={TY} stroke={STEEL} strokeWidth={1.5} />
-          <line x1={xp(TODAY)} x2={xp(TODAY)} y1={(LANE[0] - HMAX - 30) * bigA + (TY - 26 - (TY - PT) * yA) * (1 - bigA)} y2={TY + 40} stroke={K.white} strokeOpacity={0.45} strokeWidth={1} />
-          <Tag x={xp(TODAY) + 8} y={(LANE[0] - HMAX - 36) * bigA + (TY - 34 - (TY - PT - 20) * yA) * (1 - bigA)} t={TODAY_TAG} size={19} c={STEEL} mono anchor={bigA > 0.5 ? 'end' : 'start'} />
+          <line x1={xp(TODAY)} x2={xp(TODAY)} y1={(LANE[0] - HMAX - 30) * calB + (TY - 26 - (TY - PT) * yA) * (1 - calB)} y2={TY + 40} stroke={K.white} strokeOpacity={0.45} strokeWidth={1} />
+          <Tag x={xp(TODAY) + 8} y={(LANE[0] - HMAX - 36) * calB + (TY - 34 - (TY - PT - 20) * yA) * (1 - calB)} t={TODAY_TAG} size={19} c={STEEL} mono anchor={calB > 0.5 ? 'end' : 'start'} />
         </g>
         {/* ---- L19: the premise (white rug under each baseline), the slip, the sources (labelled directly, right-aligned) ---- */}
-        {bigA > 0.01 && <g opacity={bigA}>
+        {!B1_RULER && bigA > 0.01 && <g opacity={bigA}>
           {premMark(gA > 0 ? 1 - 0.6 * gA : 1, 0)}
           {gA > 0.01 && premMark(0.55 * gA, shift)}
           {a27 > 0 && <g opacity={a27 * (1 - gA)}><Tag x={xp(2028) + 12} y={LANE[0] + 22} t="2027 · this film’s premise" size={20} c={K.white} mono /></g>}
@@ -327,6 +346,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           <KT x={xp(2028) + 8} y={Y0 - 74} t="2028–29 · superintelligence" size={20} mono />
         </g>}
       </Svg>
+      {B1_RULER && T < cL21 + 1.2 && <RulerSet T={T} xp={xp} ty={TY} out={1 - smooth(lin(T, cL21 - 0.5, cL21 + 0.3))} rulerO={1 - smooth(lin(T, cL21 + 0.2, cL21 + 1.0))} />}
       {logoA > 0.01 && <Img src={staticFile('logos/aifutures_white.svg')} style={{position: 'absolute', left: PR - 360, top: LANE[0] - HMAX - 86, width: 72, height: 72, opacity: logoA}} />}
       <AbsoluteFill>{canvas}</AbsoluteFill>
       <Svg>
@@ -353,6 +373,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
     {cap && <div style={{position: 'absolute', left: morph > 0.5 ? 110 : 64, top: morph > 0.5 ? 196 : 22, right: 360, fontFamily: F_MACHINE, fontSize: 16, lineHeight: 1.35, color: MISTC}}>{cap}</div>}
     <TagFlight T={T} t0={t0} gc={gc} dots={dots} push={push} />
     <SimTag at={simAt} />
+    <ForecastTag at={cThisOne - t0} top={84} />
   </AbsoluteFill>;
 };
 

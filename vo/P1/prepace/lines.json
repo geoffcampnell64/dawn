@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "TTS text = script text, except METR spoken as 'Meter' and years written out as words",
+ "note": "TTS text = script text, except METR spoken as 'Meter' and years written out as words | 14 Dec (M2): L19 re-recorded as the merged L19+L21 line, L21 removed (its take stays on disk as vo/P1/L21.mp3); L3 re-recorded; old pre-pace takes kept as L19_v5.* here and vo/P1/L03_v4.mp3.",
  "lines": [
   {
    "line": "L1",
@@ -14,9 +14,9 @@
   {
    "line": "L3",
    "file": "L03.mp3",
-   "credits": 261,
+   "credits": 26,
    "start": 32.108,
-   "dur": 15.804,
+   "dur": 3.709,
    "holds": {}
   },
   {
@@ -78,17 +78,9 @@
   {
    "line": "L19",
    "file": "L19.mp3",
-   "credits": 379,
+   "credits": 269,
    "start": 209.273,
-   "dur": 49.476,
-   "holds": {}
-  },
-  {
-   "line": "L21",
-   "file": "L21.mp3",
-   "credits": 201,
-   "start": 259.149,
-   "dur": 30.746,
+   "dur": 37.564,
    "holds": {}
   },
   {

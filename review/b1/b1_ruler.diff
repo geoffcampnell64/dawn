@@ -1,0 +1,609 @@
+diff --git a/motion/src/abstract/Neural.tsx b/motion/src/abstract/Neural.tsx
+index 830946c..4ac3cd4 100644
+--- a/motion/src/abstract/Neural.tsx
++++ b/motion/src/abstract/Neural.tsx
+@@ -79,7 +79,8 @@ export const buildMind = (seed: number, nNeuron = 2600, nDust = 7000, dur = 12,
+ 
+ const SNAP = 4 / 24; // seconds a snap takes
+ 
+-export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: number, oy: number, R: number) => {
++// `inks` (optional, 7 colours): recolour the seven ink slots (e.g. sectionB/RulerSet's cool machine family); default inks
++export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox: number, oy: number, R: number, inks: string[] = INKS) => {
+   const {n, px, py, pz, cl, col, neuron, born, ea, eb, elong, adj, anchors, epochs} = m;
+   let e = 0;
+   while (e + 1 < epochs.length && epochs[e + 1] <= s) e++;
+@@ -123,8 +124,8 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox:
+   const alive = (ed: number, q: number) => q >= 0 && hash(ed, q) < (elong[ed] ? 0.22 : 0.72);
+   const lw = Math.max(0.7, R / 900);
+   ctx.lineWidth = lw;
+-  for (let pc = 0; pc < INKS.length; pc++) {
+-    ctx.strokeStyle = INKS[pc];
++  for (let pc = 0; pc < inks.length; pc++) {
++    ctx.strokeStyle = inks[pc];
+     ctx.globalAlpha = pc === 0 ? 0.2 : 0.34;
+     ctx.beginPath();
+     for (let ed = 0; ed < ea.length; ed++) {
+@@ -163,14 +164,14 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox:
+     const want = 9 + Math.floor(hash(q + 3, e) * 16);
+     let dst = order[order.length - 1];
+     for (let h = order.length - 1; h > 0; h--) if (dep[order[h]] === want) { dst = order[h]; break; }
+-    const inkI = 1 + ((q + e) % (INKS.length - 1));
++    const inkI = 1 + ((q + e) % (inks.length - 1));
+     const depthNow = (te - 0.08) * FPS * HOPS;
+     if (depthNow <= 0) continue;
+     const found = depthNow >= dep[dst];
+     const hold = te - 0.08 - dep[dst] / (FPS * HOPS); // seconds since found
+     // flood (thin) — visible only while searching and for 3 frames after
+     if (!found || hold < 3 / FPS) {
+-      ctx.strokeStyle = INKS[inkI];
++      ctx.strokeStyle = inks[inkI];
+       ctx.globalAlpha = 0.3;
+       ctx.lineWidth = lw;
+       ctx.beginPath();
+@@ -184,7 +185,7 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox:
+       ctx.globalAlpha = 1;
+     }
+     if (found) {
+-      ctx.strokeStyle = INKS[inkI];
++      ctx.strokeStyle = inks[inkI];
+       ctx.lineWidth = Math.max(2.5, R / 190);
+       ctx.lineJoin = 'miter';
+       ctx.beginPath();
+@@ -192,7 +193,7 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox:
+       const nodes = [v];
+       while (prev[v] >= 0) { v = prev[v]; ctx.lineTo(X[v], Y[v]); nodes.push(v); }
+       ctx.stroke();
+-      ctx.fillStyle = INKS[inkI];
++      ctx.fillStyle = inks[inkI];
+       const w = Math.max(5, R / 95);
+       for (const u of nodes) ctx.fillRect(X[u] - w / 2, Y[u] - w / 2, w, w);
+       const W2 = w * 2.4;
+@@ -203,8 +204,8 @@ export const drawMind = (ctx: CanvasRenderingContext2D, m: Mind, s: number, ox:
+ 
+   // ---- dots: crisp squares, batched by ink; neurons bigger ----
+   const dot = Math.max(1, R / 320);
+-  for (let pc = 0; pc < INKS.length; pc++) {
+-    ctx.fillStyle = INKS[pc];
++  for (let pc = 0; pc < inks.length; pc++) {
++    ctx.fillStyle = inks[pc];
+     for (let i = 0; i < n; i++) {
+       if (!V[i] || col[i] !== pc) continue;
+       const depth = 0.55 + 0.45 * Math.max(0, Math.min(1, (1.2 - D[i]) / 2));
+diff --git a/motion/src/p3b/P3B.tsx b/motion/src/p3b/P3B.tsx
+index 9e923dc..73e9966 100644
+--- a/motion/src/p3b/P3B.tsx
++++ b/motion/src/p3b/P3B.tsx
+@@ -19,9 +19,10 @@ import {Sorting} from './Sorting';
+ import {Pushback} from './Pushback';
+ import {GeneDrive} from './GeneDrive';
+ import {Night} from './Night';
++import {LAST_END} from './time';                                     // 14 Dec: the P3B span now ends on L88
+ 
+ export const P3B_START = L.L75;                                     // L75 start on the Part timeline (vo/P3/lines.json)
+-export const P3B_SECONDS = Math.round((LIVE_END + 2) * 100) / 100;     // to the end of L87 + 2 s tail (live VO timing)
++export const P3B_SECONDS = Math.round((LAST_END + 2) * 100) / 100;     // to the end of L88 (was L87) + 2 s tail (live VO timing)
+ const END_V03 = toOld(P3B_SECONDS);                                 // the same moment in v03 time (shot times below are v03, see time.ts)
+ export const P3B_FRAMES = Math.round(P3B_SECONDS * FPS);
+ 
+@@ -32,6 +33,7 @@ const TELE_AT = w('L77', 'By') - 0.25, NIGHT_AT = w('L77', 'at') - 0.15;
+ // "sewage" (the map's sensor sites now land on "sewage" and "airport", Outbreak.tsx)
+ const WEAR_END = toOld(wl('L77', 'sewage') - 0.25);  // telehealth from just before "By 2030" to "... there | at three"
+ const L83_AT = toOld(liveStart('L83') - 0.1);                         // the gallery opens on L83 "Expert forecasts" (11 Dec re-take)
++const L88_AT = toOld(liveStart('L88') - 0.3);                         // 14 Dec: the coin, just before L88 (its clip is 8.6 s; the shot 8.57 s)
+ const SHOTS: Shot[] = [
+   // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ... a vaccine ... ninety percent"
+   {at: 0, end: 12.1, el: () => <><Still25 img="p3b/rbc_sem.jpg" push={0.09} drift={[0.016, 0.006]} />
+@@ -101,8 +103,12 @@ const SHOTS: Shot[] = [
+   {at: 233.1, end: 240.1, el: (at) => <Mice at={at} />},
+   // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."
+   {at: 240.1, end: 249.0, el: () => <Body />},
+-  // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (+2 s tail)
+-  {at: 249.0, end: END_V03, el: (at) => <Ageing at={at} />},
++  // "Slowing human ageing by a quarter would add something like fifteen years ... that payoff arrives after 2040." (holds 0.7 s past L87)
++  {at: 249.0, end: L88_AT, el: (at) => <Ageing at={at} />},
++  // L88 (14 Dec): "None of these cures arrives on its own. They come in the runs where the agreements were made before 2030." A quiet hold on
++  // the film's coin: the approved Section C turn (public/sectionC/c12_coin.mp4, the same render, not regenerated), no text; the runs are
++  // the simulation's, so the SIMULATION tag. (+2 s tail)
++  {at: L88_AT, end: END_V03, el: () => <><Clip src="sectionC/c12_coin.mp4" from={0} push={0.02} /><SimTag at={L88_AT} /></>},
+ ];
+ 
+ export const P3B: React.FC<{only?: number}> = ({only}) => <AbsoluteFill style={{background: '#000'}}>
+diff --git a/motion/src/p3b/time.ts b/motion/src/p3b/time.ts
+index b5c6fae..96163ff 100644
+--- a/motion/src/p3b/time.ts
++++ b/motion/src/p3b/time.ts
+@@ -22,6 +22,9 @@ const LS = Object.fromEntries((lines.lines as {line: string; start: number; dur:
+ const T0 = LS.L75.start;
+ export const liveStart = (line: string) => LS[line].start - T0;
+ export const LIVE_END = LS.L87.start + LS.L87.dur - T0;                    // end of L87, live P3B seconds
++// 14 Dec: L88 ("None of these cures arrives on its own. They come in the runs where the agreements were made before 2030.") follows L87
++// as the medicine section's last line. It has no v03 words, so it adds no warp anchors (the warp still ends on L87's words).
++export const LAST_END = LS.L88 ? LS.L88.start + LS.L88.dur - T0 : LIVE_END;   // end of the last line (L88), live P3B seconds
+ const OLD = v03 as unknown as {starts: Record<string, number>; words: Record<string, Wd[]>};
+ export const OLD_END = 259.18;                                            // end of L87 in v03 time
+ 
+diff --git a/motion/src/sectionB/Premise.tsx b/motion/src/sectionB/Premise.tsx
+index af8d77e..3f22ed1 100644
+--- a/motion/src/sectionB/Premise.tsx
++++ b/motion/src/sectionB/Premise.tsx
+@@ -1,3 +1,11 @@
++// v15 (14 Dec, M2 narration + "the ruler is set"): L19 and L21 are ONE line now (vo/P1, 14 Dec take; L21 removed). B1 is
++//  sectionB/RulerSet.tsx (B1_RULER = true): the film's ruler, one pin, one band, a mind beside a person, the forecasts as
++//  cumulative bands, the slip; its ruler becomes this chart's time axis at "I built a simulation". The v14 ladder/calendar below
++//  stays reachable with B1_RULER = false (its cues fall back to "never" where the M2 take lacks the words). B2-B5 are re-cued to
++//  the M2 words (no look change): hand-off on "built", the pen lands on "2040", the fan on "ten thousand", no shock flash (the
++//  line no longer says "shocks"), the grid from "goes well." (SimRuns gridCues), the SIMULATION tag on "this mark" and the
++//  EXPERT FORECAST tag (lib/ForecastTag) under it on "this one". AGI is not in B1; it lands in the Hall on L23's "AGI" (HallV3,
++//  DEFS below).
+ // v14 (11 Dec batch 4, L19 re-take "This film is a scenario ... That first step follows AI 2027 ..."):
+ //  - "This film is a scenario": a title line (centre, 104 px light) on the opening words, "built on one assumption about timing" under
+ //    it; on "timing" it lifts into a small header top-left and stays through L19 while the ladder and calendar fade up (out of the
+@@ -36,6 +44,8 @@ import React, {useMemo} from 'react';
+ import {AbsoluteFill, Img, staticFile} from 'remotion';
+ import {F_MACHINE, F_NARRATOR, H} from '../lib/theme';
+ import {SimTag} from '../lib/SimTag';
++import {ForecastTag} from '../lib/ForecastTag';
++import {RulerSet} from './RulerSet';
+ import {K, Svg, Tag, Title} from '../charts/ChartKit';
+ import {cue, hash, lin, lineStart, smooth, snap, useCanvas, useT} from './kit';
+ import {CLIMB, CURVE, TODAY_TAG} from '../charts/curves';
+@@ -43,11 +53,13 @@ import {C, Dot, GridAreas, GridCues, GridTags, N, OUTCOME, Y, drawGrid, gridCues
+ import TR from '../data/wg5_traces.json';
+ import wg5 from '../data/wg5_runs.json';
+ 
++export const B1_RULER = true;                                            // v15 B1 (RulerSet.tsx); false = the v14 ladder and calendar
+ const STEEL = '#AFB7C2', MISTC = '#A8895C', INK_W = CURVE.compute.ink;
+ const SRC = {aif: '#A07AF6', espai: '#1FA6B8', anth: '#DC7F45'};          // forecast sources (validated, dark)
+ const SIM_DASH = [14, 9];
+-const PR = 1800, PT = 250, Y0 = 840, TY0 = 812, X0 = 2026.6;
+-const PL19 = 640, PL21 = 200, X1_19 = 2044.6, X1_21 = 2040.5;
++const PR = 1800, PT = 250, Y0 = 840, TY0 = B1_RULER ? 810 : 812, X0 = 2026.6;
++// with B1_RULER the L19 x mapping IS the Part card ruler's (type/HeatFrames Ruler: 2026-2042 over x 160-1760, y 810)
++const PL19 = B1_RULER ? 220 : 640, PL21 = 200, X1_19 = B1_RULER ? 2042.4 : 2044.6, X1_21 = 2040.5;
+ const LANE = [400, 572, 744];                                             // lane baselines: researcher · AGI · superintelligence (L19)
+ const HMAX = 100;                                                         // forecast height above a baseline
+ const TODAY = 2026 + 11.5 / 12;
+@@ -100,14 +112,19 @@ const ESPAI = {p10: 2027, p50: 2042};
+ export const Premise: React.FC<{t0: number}> = ({t0}) => {
+   const T = useT(t0);
+   // ---- cues (absolute Part One seconds) ----
+-  const c27 = cue('L19', '2027'), c28 = cue('L19', '2028'), c29 = cue('L19', '2029');
+-  const cSlip = cue('L19', 'slip'), cLater = cue('L19', 'later', 1, true), cL21 = lineStart('L21'), c2040 = cue('L21', '2040');
+-  const c10k = cue('L21', ['ten thousand', '4,000', 'four thousand']), cShock = cue('L21', 'shocks'), cM = cue('L21', 'simulation', 2), gc = gridCues();
+-  const tL23 = lineStart('L23');
+-  const cFut = cue('L19', 'futures'), cA27 = cue('L19', 'follows'), cAuto = cue('L19', 'automated', 2), cUnless = cue('L19', 'unless');
+-  const cScen = cue('L19', 'scenario'), cBuilt = cue('L19', 'built'), cTiming = cue('L19', 'timing', 1, true);
+-  const cEcon = cue('L19', ['December', 'economists']), cBet = cue('L19', 'better');
+-  const defAt = DEFS.map((d) => d.at());
++  // v14 B1 cues (the ladder; B1_RULER = false): words the M2 take no longer says resolve to "never" (Infinity)
++  const cs = (w: string | string[], n = 1, end = false) => { try { return cue('L19', w, n, end); } catch { return Infinity; } };
++  const c27 = cs('2027'), c28 = cs('2028'), c29 = cs('2029');
++  const cSlip = cs('slip'), cLater = cs('later', 1, true);
++  // B2-B5 on the M2 words: "I built a simulation of the years to 2040, ran each set of policy choices ten thousand times, and follow
++  // one typical run that goes well. ... On screen, the simulation's numbers carry this mark and the forecasts carry this one."
++  const cL21 = cue('L19', 'built') - 0.2, c2040 = cue('L19', '2040');
++  const c10k = cue('L19', ['ten thousand', '10,000']), cShock = Infinity, cM = cue('L19', 'well', 1, true) + 0.1, gc = gridCues();
++  const tL23 = lineStart('L23'), cThisOne = cue('L19', 'this one');
++  const cFut = cs('futures'), cA27 = cs('follows'), cAuto = cs('automated', 2), cUnless = cs('unless');
++  const cScen = cs('scenario'), cBuilt = cs('built'), cTiming = cs('timing', 1, true);
++  const cEcon = cs(['December', 'economists']), cBet = cs('better');
++  const defAt = DEFS.map((d) => { try { return d.at(); } catch { return Infinity; } });
+ 
+   // ---- scales ----
+   const drop = smooth(lin(T, cL21, cL21 + 1.4));
+@@ -123,22 +140,24 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
+   const retract = smooth(lin(T, cM, cM + 0.9));
+   const push = 1 + 0.04 * (T - t0) / (tL23 - t0);
+   const bigA = 1 - smooth(lin(T, cL21, cL21 + 0.9));                    // the L19 layer hands over to the run chart
+-  const calA = smooth(lin(T, cTiming - 0.15, cTiming + 0.45));
++  const calA = B1_RULER ? smooth(lin(T, cL21 + 0.2, cL21 + 1.0)) : smooth(lin(T, cTiming - 0.15, cTiming + 0.45));
++  const calB = B1_RULER ? 0 : bigA;                                       // the calendar's L19 dress (cells, centred labels): v14 only
++  const oldB1 = B1_RULER ? 0 : 1;
+   const a27 = snap((T - c27) / 0.3), a28 = snap((T - c28) / 0.3), a29 = snap((T - c29) / 0.25);
+   const slide = smooth(lin(T, cSlip, cSlip + 2.4)), gA = snap(lin(T, cSlip, cSlip + 0.3)) * bigA;
+   const laterA = snap(lin(T, cLater - 0.3, cLater)) * bigA;
+   const fanA = snap(lin(T, c10k, c10k + 0.4)) * mo;
+   const defA = defAt.map((t) => snap(lin(T, t, t + 0.4)) * bigA);
+-  const rungA = smooth(lin(T, cTiming - 0.15, cTiming + 0.45)) * bigA;    // the empty ladder (names) comes up as the title lifts
+-  const aifA = smooth(lin(T, cA27, cA27 + 0.6)) * bigA, logoA = snap(lin(T, cFut - 0.1, cFut + 0.3)) * bigA;
++  const rungA = smooth(lin(T, cTiming - 0.15, cTiming + 0.45)) * bigA * oldB1;    // the empty ladder (names) comes up as the title lifts
++  const aifA = smooth(lin(T, cA27, cA27 + 0.6)) * bigA * oldB1, logoA = snap(lin(T, cFut - 0.1, cFut + 0.3)) * bigA * oldB1;
+   const stepA = A27.map((_, j) => smooth(lin(T, cA27 + 0.5 + j * 0.45, cA27 + 1.0 + j * 0.45)) * bigA);
+   const autoA = snap(lin(T, cAuto, cAuto + 0.3)) * (1 - smooth(lin(T, cAuto + 2.6, cAuto + 3.4)));   // "automated within that year"
+   const unlessA = snap(lin(T, cUnless, cUnless + 0.35)) * bigA;
+   // the title: "This film is a scenario" (centre) -> a header top-left from "timing" until the L19 layer hands over
+-  const ttlA = smooth(lin(T, t0, t0 + 0.35)) * bigA, scenA = snap(lin(T, cScen - 0.05, cScen + 0.3)), subA = snap(lin(T, cBuilt, cBuilt + 0.35));
++  const ttlA = smooth(lin(T, t0, t0 + 0.35)) * bigA * oldB1, scenA = snap(lin(T, cScen - 0.05, cScen + 0.3)), subA = snap(lin(T, cBuilt, cBuilt + 0.35));
+   const lift = smooth(lin(T, cTiming - 0.7, cTiming + 0.1));
+-  const espA = smooth(lin(T, defAt[1], defAt[1] + 0.8)) * bigA;
+-  const anthA = smooth(lin(T, cEcon, cEcon + 0.6)) * bigA, betA = snap(lin(T, cBet, cBet + 0.35)) * bigA;
++  const espA = smooth(lin(T, defAt[1], defAt[1] + 0.8)) * bigA * oldB1;
++  const anthA = smooth(lin(T, cEcon, cEcon + 0.6)) * bigA * oldB1, betA = snap(lin(T, cBet, cBet + 0.35)) * bigA;
+   // the tag's birth (L21 "carries this mark"): the ringed typical run leaves the grid on "carries" and flies to the top-right corner,
+   // where it flattens into the tag's dash glyph and the SIMULATION tag (lib/SimTag) comes up on "mark"
+   const simAt = gc.land - t0;
+@@ -246,7 +265,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
+     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
+   const cap = T >= cM + 0.7 ? 'simulation (v5): the Pact’s policies, 10,000 runs · one dot = one run, coloured by outcome to 2040 · size = its AI computing power in 2040 · ring: the typical run that goes well (run 4316)'
+     : T >= cL21 + 0.5 ? 'simulation (v5): AI computing power, × today (104 million H100-equivalents, 2027 Q1) · hairlines: all 10,000 runs of the Pact’s policies, coloured by outcome · dashed: the typical run that goes well (run 4316) · linear axes'
+-    : T >= c27 - 0.2 ? 'white: this film’s premise · AI 2027 scenario, AI Futures Project (ai-2027.com, milestone table) · AI Impacts survey of 1,580 AI researchers (Dec 2024, pub. Sep 2026) · Anthropic economists (Dec 2026) · linear calendar' : '';
++    : !B1_RULER && T >= c27 - 0.2 ? 'white: this film’s premise · AI 2027 scenario, AI Futures Project (ai-2027.com, milestone table) · AI Impacts survey of 1,580 AI researchers (Dec 2024, pub. Sep 2026) · Anthropic economists (Dec 2026) · linear calendar' : '';
+   const shift = 2 * slide;
+   const premMark = (o: number, dx: number) => <g opacity={o}>
+     {a27 > 0 && <rect x={xp(2027 + dx)} y={LANE[0] + 6} width={(xp(2028) - xp(2027)) * a27} height={16} fill={K.white} />}
+@@ -267,20 +286,20 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
+         {/* ---- the calendar: year cells, quarter ticks, today ---- */}
+         <g opacity={calA * mo}>
+           {years.map((y) => { const xa = xp(y), xb = Math.min(xp(y + 1), PR), w = xb - xa; if (w <= 2) return null;
+-            const hot = (y === 2027 && a27 > 0) || ((y === 2028 || y === 2029) && a28 > 0);
++            const hot = !B1_RULER && ((y === 2027 && a27 > 0) || ((y === 2028 || y === 2029) && a28 > 0));
+             return <g key={y}>
+-              <rect x={xa + 1} y={TY} width={w - 2} height={40} fill={y % 2 ? '#1A2333' : '#222D40'} opacity={bigA * 0.95 + 0.05} />
++              {!B1_RULER && <rect x={xa + 1} y={TY} width={w - 2} height={40} fill={y % 2 ? '#1A2333' : '#222D40'} opacity={bigA * 0.95 + 0.05} />}
+               {hot && <rect x={xa + 1} y={TY} width={w - 2} height={4} fill={K.white} opacity={bigA} />}
+-              {[0.25, 0.5, 0.75].map((qq) => <line key={qq} x1={xa + w * qq} x2={xa + w * qq} y1={TY} y2={TY + 7} stroke={STEEL} strokeOpacity={0.45 * bigA} />)}
+-              <line x1={xa} x2={xa} y1={TY} y2={TY + 10} stroke={STEEL} strokeOpacity={1 - bigA} />
+-              <Tag x={xa + (bigA > 0.5 ? w / 2 : 0)} y={bigA > 0.5 ? TY + 28 : TY + 38} t={String(y)} size={19} c={hot && bigA > 0.5 ? K.white : y === 2040 && T > c2040 ? K.white : STEEL} mono anchor="middle" />
++              {[0.25, 0.5, 0.75].map((qq) => <line key={qq} x1={xa + w * qq} x2={xa + w * qq} y1={TY} y2={TY + 7} stroke={STEEL} strokeOpacity={0.45 * calB} />)}
++              <line x1={xa} x2={xa} y1={TY} y2={TY + 10} stroke={STEEL} strokeOpacity={1 - calB} />
++              <Tag x={xa + (calB > 0.5 ? w / 2 : 0)} y={calB > 0.5 ? TY + 28 : TY + 38} t={String(y)} size={19} c={hot && calB > 0.5 ? K.white : y === 2040 && T > c2040 ? K.white : STEEL} mono anchor="middle" />
+             </g>; })}
+           <line x1={PL - 20} x2={PR + 20} y1={TY} y2={TY} stroke={STEEL} strokeWidth={1.5} />
+-          <line x1={xp(TODAY)} x2={xp(TODAY)} y1={(LANE[0] - HMAX - 30) * bigA + (TY - 26 - (TY - PT) * yA) * (1 - bigA)} y2={TY + 40} stroke={K.white} strokeOpacity={0.45} strokeWidth={1} />
+-          <Tag x={xp(TODAY) + 8} y={(LANE[0] - HMAX - 36) * bigA + (TY - 34 - (TY - PT - 20) * yA) * (1 - bigA)} t={TODAY_TAG} size={19} c={STEEL} mono anchor={bigA > 0.5 ? 'end' : 'start'} />
++          <line x1={xp(TODAY)} x2={xp(TODAY)} y1={(LANE[0] - HMAX - 30) * calB + (TY - 26 - (TY - PT) * yA) * (1 - calB)} y2={TY + 40} stroke={K.white} strokeOpacity={0.45} strokeWidth={1} />
++          <Tag x={xp(TODAY) + 8} y={(LANE[0] - HMAX - 36) * calB + (TY - 34 - (TY - PT - 20) * yA) * (1 - calB)} t={TODAY_TAG} size={19} c={STEEL} mono anchor={calB > 0.5 ? 'end' : 'start'} />
+         </g>
+         {/* ---- L19: the premise (white rug under each baseline), the slip, the sources (labelled directly, right-aligned) ---- */}
+-        {bigA > 0.01 && <g opacity={bigA}>
++        {!B1_RULER && bigA > 0.01 && <g opacity={bigA}>
+           {premMark(gA > 0 ? 1 - 0.6 * gA : 1, 0)}
+           {gA > 0.01 && premMark(0.55 * gA, shift)}
+           {a27 > 0 && <g opacity={a27 * (1 - gA)}><Tag x={xp(2028) + 12} y={LANE[0] + 22} t="2027 · this film’s premise" size={20} c={K.white} mono /></g>}
+@@ -327,6 +346,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
+           <KT x={xp(2028) + 8} y={Y0 - 74} t="2028–29 · superintelligence" size={20} mono />
+         </g>}
+       </Svg>
++      {B1_RULER && T < cL21 + 1.2 && <RulerSet T={T} xp={xp} ty={TY} out={1 - smooth(lin(T, cL21 - 0.5, cL21 + 0.3))} rulerO={1 - smooth(lin(T, cL21 + 0.2, cL21 + 1.0))} />}
+       {logoA > 0.01 && <Img src={staticFile('logos/aifutures_white.svg')} style={{position: 'absolute', left: PR - 360, top: LANE[0] - HMAX - 86, width: 72, height: 72, opacity: logoA}} />}
+       <AbsoluteFill>{canvas}</AbsoluteFill>
+       <Svg>
+@@ -353,6 +373,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
+     {cap && <div style={{position: 'absolute', left: morph > 0.5 ? 110 : 64, top: morph > 0.5 ? 196 : 22, right: 360, fontFamily: F_MACHINE, fontSize: 16, lineHeight: 1.35, color: MISTC}}>{cap}</div>}
+     <TagFlight T={T} t0={t0} gc={gc} dots={dots} push={push} />
+     <SimTag at={simAt} />
++    <ForecastTag at={cThisOne - t0} top={84} />
+   </AbsoluteFill>;
+ };
+ 
+diff --git a/motion/src/sectionB/RulerSet.tsx b/motion/src/sectionB/RulerSet.tsx
+new file mode 100644
+index 0000000..b03e755
+--- /dev/null
++++ b/motion/src/sectionB/RulerSet.tsx
+@@ -0,0 +1,211 @@
++// B1 v15 "The ruler is set" (Geoff, 14 Dec: "b1 needs to be fully fully replanned, way way too much info"; plan approved as
++// "the ruler is set"; M2 narration, one L19 that now also carries the old L21). One idea on screen at a time: at most one label
++// and one small source line at full strength (the one before recedes), no title, no definitions sidebar, no calendar.
++//   "This film is a scenario."            black; the film's ruler draws across: the SAME ruler as the Part cards' gap ruler
++//                                         (type/HeatFrames.tsx Ruler: 2026-2042, x 160-1760, y 810, ink #F5E6DE 1.5 px at 0.6,
++//                                         yearly ticks 7 px / 14 px every fifth year at 0.7, 26 px mono labels 2026 2030 2035 2040
++//                                         in #A8895C at y + 64 with the black keyline), plus a small "today · Dec 2026" tick.
++//   "in 2027 an AI can do the work of the best researchers"
++//                                         a pin drops on 2027, "automated AI researcher"; above it a small mind (the seven-ink
++//                                         neural cluster, abstract/Neural.tsx, recoloured to the cool machine family) arrives on
++//                                         "AI" and a person (abstract/People.tsx, ember) on "best": the SAME height = equal skill.
++//   "within a year or two it becomes a superintelligence"
++//                                         a soft band over 2028-29 sweeps in on "within"; "superintelligence" on its word; the mind
++//                                         grows from "becomes" until it towers over the person (3.2x), drifting over the band.
++//                                         Anthropic's economists (Dec 2026, better than even by the end of 2028) as an orange bar
++//                                         that crosses a faint even-odds line at end-2028, with its source line.
++//   "That timing follows AI 2027, a scenario from the AI Futures Project"
++//                                         "AI 2027 · AI Futures Project" under the pin; on "Futures" the AI Futures forecasters' own
++//                                         spread (data/aif_dists.json: mean of the team's four distributions, served 11 Dec 2026) as
++//                                         a cumulative band; it crosses even odds in 2031 (the four medians: 2030.0-2031.75).
++//   "and if it slips, most of what follows still happens later."
++//                                         a faint copy of the pin, band and both figures slides three years right, same spacing,
++//                                         then fades; on "most" the AI Impacts survey (1,580 AI researchers, Dec 2024: human-level
++//                                         AI 10% by 2027, 50% by 2042) draws as the slow end of the range.
++//   "I built a simulation ..."            hand-off: the B1 layer fades; the ruler stays and becomes the run chart's time axis
++//                                         (Premise passes its own x mapping and axis height, so the ruler moves with the zoom and
++//                                         the drop, and dissolves into the axis Premise draws).
++// The three forecasts share one height scale: height = the chance the milestone has happened by that date (0 on the ruler,
++// 100% = 150 px), so each crosses the even-odds line where its source puts the odds at one half. Each source measures its own
++// milestone (AI Futures: AI fully automates coding; Anthropic: far more capable than the best humans at most thinking work;
++// AI Impacts: human-level machine intelligence), said in its label or source line. Not simulated: no SIMULATION tag here.
++import React, {useMemo} from 'react';
++import {Easing} from 'remotion';
++import {F_MACHINE, ease, easeInOut} from '../lib/theme';
++import {Tag} from '../charts/ChartKit';
++import {TODAY_TAG} from '../charts/curves';
++import {buildMind, drawMind} from '../abstract/Neural';
++import {buildPerson, drawPerson} from '../abstract/People';
++import {cue, lin, snap, useCanvas} from './kit';
++import AIF from '../data/aif_dists.json';
++
++const INK = '#F5E6DE', DIM = '#A8895C', STEEL = '#AFB7C2';                  // the Part card ruler's ink and label colours
++const SRC = {aif: '#A07AF6', espai: '#1FA6B8', anth: '#DC7F45'};            // forecast sources (validated, dark; Premise.tsx)
++const COOL = ['#F4F4F0', '#3FA7C9', '#8FE3FF', '#19E3A1', '#7A4DFF', '#AFB7C2', '#4F7BFF'];   // the mind's seven inks, cool family
++export const TODAY = 2026 + 11.5 / 12;
++const PIN = 2027.5, SI: [number, number] = [2028, 2030], SLIP = 3;           // the premise: 2027; superintelligence 2028-29; slip 3 years
++const PIN_TOP = 618, FIG_Y = 596;                                           // pin head; the figures' ground line
++const P100 = 150;                                                           // forecast height scale: 100% = 150 px above the ruler
++const PH = 150, GROW = 3.2;                                                 // the person's height (px); the mind's final multiple
++const settle = (t: number) => ease(Math.max(0, Math.min(1, t)));
++const inOut = (t: number) => easeInOut(Math.max(0, Math.min(1, t)));
++const arrive = Easing.bezier(0.34, 1.3, 0.64, 1);                          // the pin: a short overshoot, then rest
++
++// AI Futures Project team: mean of the four published distributions (quarterly pdf from 2026 Q1), cumulative at each bin's end.
++// Mass from 2050 on sits in the last bin, so the curve is drawn only to the ruler's end (2042).
++const AIF_CDF = (() => {
++  const P = Object.values((AIF as unknown as {pdf: Record<string, number[]>}).pdf), n = P[0].length;
++  const pts: [number, number][] = [[AIF.bin0, 0]]; let c = 0;
++  for (let i = 0; i < n; i++) { c += P.reduce((s, p) => s + p[i], 0) / P.length; pts.push([AIF.bin0 + AIF.step * (i + 1), c]); }
++  return pts;
++})();
++const aifAt = (y: number) => { for (let i = 1; i < AIF_CDF.length; i++) if (AIF_CDF[i][0] >= y) { const [x0, c0] = AIF_CDF[i - 1], [x1, c1] = AIF_CDF[i]; return c0 + (c1 - c0) * (y - x0) / (x1 - x0); } return 1; };
++const AIF_HALF = (() => { for (let y = 2026; y < 2042; y += 0.01) if (aifAt(y) >= 0.5) return y; return 2042; })();   // 2030.8
++const ESPAI = {p10: 2027, p50: 2042};                                       // AI Impacts ESPAI 2024 (Premise.tsx): HLMI 10% / 50%
++const ANTH = 2029.0;                                                        // Anthropic economists: better than even by end of 2028
++
++export type RulerCues = ReturnType<typeof rulerCues>;
++export const rulerCues = () => ({
++  ruler: cue('L19', 'this') + 0.1, today: cue('L19', 'scenario'),
++  pin: cue('L19', '2027'), pinLab: cue('L19', '2027') + 0.3,
++  mind: cue('L19', 'AI'), person: cue('L19', 'best'),
++  band: cue('L19', 'within'), siLab: cue('L19', 'superintelligence'), grow: cue('L19', 'becomes'),
++  anth: cue('L19', 'superintelligence', 1, true) + 0.15,
++  a27: cue('L19', 'follows'), aif: cue('L19', 'futures'), aifLab: cue('L19', 'project', 1, true),
++  slip: cue('L19', 'slips'), espai: cue('L19', 'most'), later: cue('L19', 'later', 1, true),
++});
++
++/** B1. `xp` and `ty` are Premise's x mapping and axis height (equal to the Part card ruler's through B1; they zoom and drop at the
++ *  hand-off). `out` fades the B1 layer, `rulerO` the ruler itself (it dissolves into Premise's axis). Drawn inside Premise's push. */
++export const RulerSet: React.FC<{T: number; xp: (y: number) => number; ty: number; out: number; rulerO: number}> = ({T, xp, ty, out, rulerO}) => {
++  const c = useMemo(rulerCues, []);
++  const mind = useMemo(() => buildMind(2027, 1500, 0, 80, true), []);
++  const person = useMemo(() => buildPerson(3), []);
++  const pv = 0.815 * PH * person.hs;                                        // the person's drawn height (People.tsx: head over shoulders)
++  // the mind's vertical extent in its own units (3rd-97th percentile of its neurons' rest positions), so "same height" is measured
++  const ext = useMemo(() => {
++    const ys: number[] = [];
++    for (let i = 0; i < mind.n; i++) if (mind.cl[i] >= 0) ys.push(mind.py[i] + mind.anchors[mind.cl[i]][0][1]);
++    ys.sort((a, b) => a - b); return [ys[Math.floor(ys.length * 0.03)], ys[Math.floor(ys.length * 0.97)]];
++  }, [mind]);
++
++  // ---- timings ----
++  const draw = settle(lin(T, c.ruler, c.ruler + 1.7));                     // the ruler draws left to right
++  const todayA = snap(lin(T, c.today, c.today + 0.3));
++  const pinK = T < c.pin ? 0 : arrive(Math.min(1, (T - c.pin) / 0.45)), pinA = snap(lin(T, c.pin, c.pin + 0.15));
++  const mindA = settle(lin(T, c.mind, c.mind + 0.7)), perA = settle(lin(T, c.person, c.person + 0.7));
++  const bandK = settle(lin(T, c.band, c.band + 1.0));
++  const g = inOut(lin(T, c.grow, c.grow + 2.4));                            // the mind grows: equal skill -> far beyond
++  const slide = inOut(lin(T, c.slip, c.slip + 2.2)), ghostA = snap(lin(T, c.slip, c.slip + 0.3)) * (1 - inOut(lin(T, c.later + 0.5, c.later + 1.3)));
++  const anthK = settle(lin(T, c.anth, c.anth + 0.8)), aifK = settle(lin(T, c.aif, c.aif + 1.4)), espK = settle(lin(T, c.espai, c.espai + 1.6));
++  const evenA = anthK;                                                      // the even-odds line arrives with the first forecast
++  // text: full on its cue; the one it replaces recedes (0.45) or leaves
++  const on = (t: number, d = 0.3) => snap(lin(T, t, t + d));
++  const recede = (t: number, to = 0.45) => 1 - (1 - to) * snap(lin(T, t, t + 0.4));
++  const pinLabA = on(c.pinLab) * recede(c.siLab, 0);
++  const siLabA = on(c.siLab) * recede(c.aifLab) * recede(c.slip, 0.6);
++  const anthSrcA = on(c.anth + 0.3) * recede(c.a27, 0);
++  const a27SrcA = on(c.a27) * recede(c.slip, 0.3);
++  const aifLabA = on(c.aifLab) * recede(c.espai + 0.5);
++  const espLabA = on(c.espai + 0.5);
++
++  // ---- geometry ----
++  const xPin = xp(PIN), xs0 = xp(SI[0]), xs1 = xp(SI[1]), dxSlip = (xp(PIN + SLIP) - xPin) * slide;
++  const yP = (p: number) => ty - p * P100;
++  const mindH = pv * (1 + (GROW - 1) * g);                                  // the mind's drawn height (equal to the person's at g = 0)
++  const R = mindH / (ext[1] - ext[0]);                                      // drawMind radius for that drawn height
++  const mx = xPin + 50 + (xp(2030.3) - xPin - 50) * g, my = FIG_Y - ext[1] * R;  // feet on the ground line; drifts over the band as it grows
++  const px = xPin - 60;
++  const dimSlip = 1 - 0.65 * ghostA;                                        // the figures in place step back while their copy moves
++
++  // ---- canvases: the person (+ ghost), the mind, the ghost mind ----
++  const people = useCanvas((ctx) => {
++    if (out <= 0) return;
++    if (perA > 0) drawPerson(ctx, person, T, px, FIG_Y, PH, {alpha: perA * out * dimSlip});
++    if (ghostA > 0 && perA > 0) drawPerson(ctx, person, T, px + dxSlip, FIG_Y, PH, {alpha: 0.5 * ghostA * out});
++  }, [T, out, ghostA, dxSlip, dimSlip]);
++  const mindC = useCanvas((ctx) => { if (mindA > 0 && out > 0) drawMind(ctx, mind, 3 + T, mx, my, R * (0.85 + 0.15 * mindA), COOL); }, [T, mx, my, R, mindA, out]);
++  const ghostC = useCanvas((ctx) => { if (ghostA > 0 && mindA > 0 && out > 0) drawMind(ctx, mind, 3 + T, mx + dxSlip, my, R, COOL); }, [T, ghostA, dxSlip, mx, my, R, out]);
++
++  // ---- the ruler (HeatFrames Ruler, drawn on) ----
++  const X0 = 2026, X1 = 2042, xEnd = xp(X0) + (xp(X1) - xp(X0)) * draw;
++  const tickA = (yr: number) => Math.max(0, Math.min(1, (xEnd - xp(yr)) / 40));
++  const ruler = <g opacity={rulerO}>
++    <g stroke={INK} strokeWidth={1.5}>
++      {draw > 0 && <line x1={xp(X0)} x2={xEnd} y1={ty} y2={ty} strokeOpacity={0.6} />}
++      {Array.from({length: X1 - X0 + 1}, (_, i) => X0 + i).map((yr) => tickA(yr) > 0 &&
++        <line key={yr} x1={xp(yr)} x2={xp(yr)} y1={ty - (yr % 5 === 0 ? 14 : 7)} y2={ty + (yr % 5 === 0 ? 14 : 7)} strokeOpacity={0.7 * tickA(yr)} />)}
++    </g>
++    <g opacity={out} style={{fontFamily: F_MACHINE, fontSize: 26, letterSpacing: '0.02em', paintOrder: 'stroke'}} fill={DIM} stroke="#000" strokeOpacity={0.55} strokeWidth={4} strokeLinejoin="round">
++      {[2026, 2030, 2035, 2040].map((yr) => <text key={yr} x={xp(yr)} y={ty + 64} textAnchor="middle" opacity={tickA(yr)}>{yr}</text>)}
++    </g>
++    {todayA > 0 && <g opacity={todayA * out}>
++      <line x1={xp(TODAY)} x2={xp(TODAY)} y1={ty - 24} y2={ty + 24} stroke={INK} strokeWidth={1.5} />
++      <Tag x={xp(TODAY) - 8} y={ty - 30} t={TODAY_TAG} size={19} c={STEEL} mono anchor="end" />
++    </g>}
++  </g>;
++
++  // the premise marks (pin, band), drawn twice: in place, and as the slip's ghost
++  const marks = (dx: number, o: number) => <g opacity={o} transform={`translate(${dx} 0)`}>
++    {bandK > 0 && <rect x={xs0} y={PIN_TOP} width={(xs1 - xs0) * bandK} height={ty - PIN_TOP} fill="url(#b1band)" />}
++    {bandK > 0 && <line x1={xs0} x2={xs0 + (xs1 - xs0) * bandK} y1={ty} y2={ty} stroke="#fff" strokeWidth={4} />}
++    {pinA > 0 && <g transform={`translate(0 ${-90 * (1 - pinK)})`} opacity={pinA}>
++      <line x1={xPin} x2={xPin} y1={PIN_TOP} y2={ty} stroke="#fff" strokeWidth={2} />
++      <circle cx={xPin} cy={PIN_TOP} r={7} fill="#fff" />
++    </g>}
++  </g>;
++
++  // the forecasts: cumulative bands on one scale, each crossing the even-odds line at its source's date
++  const path = (f: (y: number) => number, a: number, b: number, k: number) => {
++    const e = a + (b - a) * k; let d = `M${xp(a)},${yP(f(a))}`;
++    for (let y = a; y < e; y += 0.05) d += `L${xp(y)},${yP(f(y))}`;
++    return {line: d + `L${xp(e)},${yP(f(e))}`, area: d + `L${xp(e)},${yP(f(e))}L${xp(e)},${ty}L${xp(a)},${ty}Z`, end: e};
++  };
++  const esp = (y: number) => y <= ESPAI.p10 ? 0.1 * Math.max(0, (y - 2024.9) / (ESPAI.p10 - 2024.9)) : 0.1 + 0.4 * (y - ESPAI.p10) / (ESPAI.p50 - ESPAI.p10);
++  const aifP = path(aifAt, 2026, X1, aifK), espP = path(esp, TODAY, X1, espK);
++  const fc = (o: number) => o * out;
++
++  return <>
++    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
++      <defs>
++        <linearGradient id="b1band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="1" stopColor="#fff" stopOpacity={0.16} /></linearGradient>
++        <linearGradient id="b1anth" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={SRC.anth} stopOpacity={1} /><stop offset="0.5" stopColor={SRC.anth} stopOpacity={1} /><stop offset="1" stopColor={SRC.anth} stopOpacity={0} /></linearGradient>
++      </defs>
++      {ruler}
++      <g opacity={out}>
++        {/* the even-odds line: where each forecast crosses one half */}
++        {evenA > 0 && <g opacity={evenA}>
++          <line x1={xp(X0)} x2={xp(X1)} y1={yP(0.5)} y2={yP(0.5)} stroke={STEEL} strokeOpacity={0.3} strokeWidth={1} />
++          <Tag x={xp(X0) - 10} y={yP(0.5) + 6} t="50%" size={17} c={STEEL} mono anchor="end" />
++        </g>}
++        {espK > 0 && <g opacity={0.9}>
++          <path d={espP.area} fill={SRC.espai} fillOpacity={0.14} /><path d={espP.line} fill="none" stroke={SRC.espai} strokeWidth={2} />
++          {[ESPAI.p10, ESPAI.p50].map((y) => y <= espP.end && <circle key={y} cx={xp(y)} cy={yP(esp(y))} r={5} fill={SRC.espai} />)}
++        </g>}
++        {aifK > 0 && <g opacity={0.9 - 0.25 * espK}>
++          <path d={aifP.area} fill={SRC.aif} fillOpacity={0.16} /><path d={aifP.line} fill="none" stroke={SRC.aif} strokeWidth={2} />
++          {AIF_HALF <= aifP.end && <circle cx={xp(AIF_HALF)} cy={yP(0.5)} r={5} fill={SRC.aif} />}
++        </g>}
++        {anthK > 0 && <g opacity={0.95 - 0.3 * aifK}>
++          <rect x={xp(ANTH) - 2} y={yP(0.5 + 0.25 * anthK)} width={4} height={(0.5 + 0.25 * anthK) * P100 * anthK} fill="url(#b1anth)" />
++          <circle cx={xp(ANTH)} cy={yP(0.5)} r={5} fill={SRC.anth} opacity={anthK} />
++        </g>}
++        {marks(0, 1)}
++        {ghostA > 0 && marks(dxSlip, 0.35 * ghostA)}
++      </g>
++    </svg>
++    <div style={{position: 'absolute', inset: 0, opacity: out}}>{people}</div>
++    <div style={{position: 'absolute', inset: 0, opacity: mindA * out * dimSlip}}>{mindC}</div>
++    <div style={{position: 'absolute', inset: 0, opacity: 0.55 * ghostA * out}}>{ghostC}</div>
++    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
++      <g opacity={out} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}>
++        {pinLabA > 0 && <g opacity={pinLabA}><Tag x={xPin + 16} y={PIN_TOP + 10} t="automated AI researcher" size={30} /></g>}
++        {a27SrcA > 0 && <g opacity={a27SrcA}><Tag x={xPin + 16} y={PIN_TOP + 38} t="AI 2027 · AI Futures Project" size={19} c={STEEL} mono /></g>}
++        {siLabA > 0 && <g opacity={siLabA}><Tag x={xs1 + 16} y={PIN_TOP + 10} t="superintelligence" size={30} /></g>}
++        {anthSrcA > 0 && <g opacity={anthSrcA}><Tag x={xs1 + 16} y={PIN_TOP + 38} t="better than even odds by end of 2028 · Anthropic economists, Dec 2026" size={19} c={SRC.anth} mono /></g>}
++        {aifLabA > 0 && <g opacity={aifLabA}><Tag x={xp(X1)} y={yP(aifAt(X1)) - 14} t="AI Futures forecasters, automated coding · 50% by 2031" size={20} c={SRC.aif} mono anchor="end" /></g>}
++        {espLabA > 0 && <g opacity={espLabA}><Tag x={xp(X1)} y={yP(0.5) - 12} t="1,580 AI researchers, human-level AI · 50% by 2042" size={20} c={SRC.espai} mono anchor="end" /></g>}
++      </g>
++    </svg>
++  </>;
++};
+diff --git a/motion/src/sectionB/SectionB.tsx b/motion/src/sectionB/SectionB.tsx
+index 6a4ebd6..a930612 100644
+--- a/motion/src/sectionB/SectionB.tsx
++++ b/motion/src/sectionB/SectionB.tsx
+@@ -14,11 +14,11 @@ import {CubesB8} from '../sectionA/CubesB8';   // B8-B9: the cube world, continu
+ export const B_START = lineStart('L19');
+ export const B_END = lineStart('L29');                  // Section C starts on L29
+ export const SECTION_B_FRAMES = Math.round((B_END - B_START) * FPS);
+-export const B_VO = ['L19', 'L21', 'L23', 'L25', 'L27'];
++export const B_VO = ['L19', 'L23', 'L25', 'L27'];                  // 14 Dec: L21 merged into L19 (M2)
+ 
+ // [id, absolute start, component]
+ export const B_SHOTS: [string, number, React.FC<{t0: number}> | null][] = [
+-  ['B1-B5 premise', lineStart('L19'), Premise],     // docs/design_premise.md: one continuous shot, L19 -> L23
++  ['B1-B5 premise', lineStart('L19'), Premise],     // one continuous shot, L19 -> L23 (B1: RulerSet.tsx; B2-B5: docs/design_premise.md)
+   ['B6-B7 hall', lineStart('L23'), Hall],
+   ['B8-B9 cubes', lineStart('L25'), CubesB8],
+   ['B10-B11 crowd', lineStart('L27'), Crowd],
+diff --git a/motion/src/sectionB/SimRuns.tsx b/motion/src/sectionB/SimRuns.tsx
+index 986327e..5f7bade 100644
+--- a/motion/src/sectionB/SimRuns.tsx
++++ b/motion/src/sectionB/SimRuns.tsx
+@@ -42,9 +42,15 @@ export const makeDots = () => {
+ // 11 Dec r7 L21 take: "This film follows one typical run among the ones that go well. We'll come back to the runs that go badly. On screen,
+ // every number from the simulation carries this mark." sort on "This film", ring after "well", the rest dims on "badly"; from "carries"
+ // the ringed run leaves the grid (Premise.tsx flies it to the corner, where it becomes the SIMULATION tag on "mark").
++// 14 Dec M2 take (L21 merged into L19): "... and follow one typical run that goes well. Dates for science, medicine and space come from
++// expert forecasts. On screen, the simulation's numbers carry this mark and the forecasts carry this one." The runs fly home after
++// "goes well." (Premise cM); sort on "Dates", the go-well split after "expert forecasts.", the rest dims, the ring on "On screen",
++// the ringed run flies on "carry" and lands as the SIMULATION tag on "mark".
+ export type GridCues = {sort: number; go: number; well: number; dont: number; fly: number; land: number};
+-export const gridCues = (): GridCues => ({sort: cue('L21', ['this film', 'numbers']), go: cue('L21', 'go'), well: cue('L21', 'well', 1, true),
+-  dont: cue('L21', ['badly', 'don']), fly: cue('L21', 'carries'), land: cue('L21', 'mark', 1, true) - 0.25});
++export const gridCues = (): GridCues => {
++  const go = cue('L19', 'forecasts', 1, true) + 0.2;
++  return {sort: cue('L19', 'dates'), go, well: cue('L19', 'on screen'), dont: go + 0.6, fly: cue('L19', 'carry'), land: cue('L19', 'mark', 1, true) - 0.25};
++};
+ 
+ /** a dot's value 0..1 (its 2040 computing power within the 10-90% range), alive: a slow quantile wobble */
+ export const dotV = (d: Dot, T: number) => {
+@@ -108,11 +114,12 @@ const Icon: React.FC<{k: string; c: string}> = ({k, c}) => {
+   </svg>;
+ };
+ export const GridAreas: React.FC<{T: number; c: GridCues}> = ({T, c}) => {
+-  const cExp = cue('L21', 'expert');
+-  const AREAS: [string, number][] = [['computing power', cue('L21', 'computing')], ['electricity', cue('L21', 'electricity')], ['robots', cue('L21', 'robots')], ['factories', cue('L21', 'factories')], ['emissions', cue('L21', 'emissions')]];
+-  const EXPERT: [string, number][] = [['science', cue('L21', 'science')], ['medicine', cue('L21', 'medicine')], ['space', cue('L21', 'space')]];
++  // M2 take: the five simulated areas are no longer named; they land in turn on "simulation's" (... numbers carry this mark)
++  const cExp = cue('L19', 'expert'), cSim = cue('L19', 'simulations');
++  const AREAS: [string, number][] = ['computing power', 'electricity', 'robots', 'factories', 'emissions'].map((t, i) => [t, cSim + 0.12 * i]);
++  const EXPERT: [string, number][] = [['science', cue('L19', 'science')], ['medicine', cue('L19', 'medicine')], ['space', cue('L19', 'space')]];
+   const t0 = AREAS[0][1] - 0.6;
+-  if (T < t0) return null;
++  if (T < Math.min(t0, EXPERT[0][1] - 0.4)) return null;
+   const card = (a: number) => ({opacity: a, transform: `translateY(${(1 - a) * 12}px)`});
+   const item = (t: string, at: number, col: string) => { const a = snap((T - at) / 0.25);
+     return <div key={t} style={{display: 'flex', alignItems: 'center', gap: 10, marginRight: 30, marginTop: 12, ...card(a)}}><Icon k={t} c={col} />
+diff --git a/tools/vo/gen_lines.py b/tools/vo/gen_lines.py
+index 131ea4e..55e44bc 100644
+--- a/tools/vo/gen_lines.py
++++ b/tools/vo/gen_lines.py
+@@ -12,6 +12,8 @@ Per line:
+   4. Keep the old take: Lnn.mp3 -> Lnn_v4.mp3, Lnn.words.json -> Lnn_v4.words.json (P1 has no per-line words files:
+      the old words are copied out of vo/P1/words.json). Then write the new Lnn.mp3 + Lnn.words.json.
+      A line whose Lnn_v4.mp3 already exists is skipped (never generated twice).
++     A NEW line (listed in lines.json, but with no Lnn.mp3 on disk yet; add its entry first) keeps no old take and is
++     loudness-matched to the line before it in lines.json.
+   5. Loudness: integrated loudness (EBU R128) of the new take is matched to the old take of the same line when they
+      differ by >= 0.5 LU (gain + libmp3lame 128k re-encode; duration is unchanged). The unprocessed take stays in the
+      scratchpad.
+@@ -109,6 +111,11 @@ def gen(lid, prompt_id, keep='v4'):
+     old_mp3, old_wj = folder / f'{stem}_{keep}.mp3', folder / f'{stem}_{keep}.words.json'
+     if old_mp3.exists():
+         print(f'{lid}: {old_mp3.name} exists, already re-recorded; skipped (no call)'); return None
++    new_line = not mp3.exists()
++    if new_line:                       # a new line: loudness reference = the previous line's take
++        L = json.load(open(folder / 'lines.json', encoding='utf-8'))['lines']
++        i = [l['line'] for l in L].index(lid); assert i > 0, lid
++        ref_mp3 = folder / L[i - 1]['file']
+     text = tts(script_line(lid))
+     assert not re.search(r'\d', text), (lid, text)
+     req = urllib.request.Request(URL, data=json.dumps({'text': text, 'model_id': MODEL}).encode(),
+@@ -124,21 +131,24 @@ def gen(lid, prompt_id, keep='v4'):
+     d = json.loads(raw)
+     credits = next((hdr[k] for k in hdr if k.lower() == 'character-cost'), None) or len(text)
+     # keep the old take
+-    old_words = json.load(open(wj, encoding='utf-8')) if wj.exists() else \
+-        json.load(open(folder / 'words.json', encoding='utf-8'))[lid]
+-    shutil.move(mp3, old_mp3)
+-    if wj.exists(): shutil.move(wj, old_wj)
+-    else: old_wj.write_text(json.dumps(old_words, separators=(',', ':')), encoding='utf-8')
++    if not new_line:
++        old_words = json.load(open(wj, encoding='utf-8')) if wj.exists() else \
++            json.load(open(folder / 'words.json', encoding='utf-8'))[lid]
++        shutil.move(mp3, old_mp3)
++        if wj.exists(): shutil.move(wj, old_wj)
++        else: old_wj.write_text(json.dumps(old_words, separators=(',', ':')), encoding='utf-8')
++        ref_mp3 = old_mp3
+     # new take
+     raw_mp3 = SCRATCH / f'{lid}.raw.mp3'
+     raw_mp3.write_bytes(base64.b64decode(d['audio_base64']))
+     words = words_from(d['alignment'])
+     wj.write_text(json.dumps(words, separators=(',', ':')), encoding='utf-8')
+-    i_old, i_new, gain = match(raw_mp3, old_mp3, mp3)
++    i_old, i_new, gain = match(raw_mp3, ref_mp3, mp3)
+     i_fin, pk_fin = loudness(mp3)
+     with open(ROOT / 'ledger/generations.csv', 'a', newline='', encoding='utf-8') as f:
+         csv.writer(f).writerow([datetime.date.today().isoformat(), f'VO-{lid}', 'elevenlabs', MODEL, prompt_id, credits, 'y',
+-                                f'{mp3.relative_to(ROOT)} re-record (Nikita {VOICE}); old take {old_mp3.name}'])
++                                f'{mp3.relative_to(ROOT)} ' + (f'new line (Nikita {VOICE}); loudness matched to {ref_mp3.name}'
++                                if new_line else f're-record (Nikita {VOICE}); old take {old_mp3.name}')])
+     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(mp3)],
+                                capture_output=True, text=True).stdout)
+     res = dict(line=lid, part=folder.name, chars=len(text), credits=credits, dur=round(dur, 3), I_old=i_old,

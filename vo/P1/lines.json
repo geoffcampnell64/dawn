@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "TTS text = script text, except METR spoken as 'Meter' and years written out as words | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
+ "note": "TTS text = script text, except METR spoken as 'Meter' and years written out as words | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/. | 14 Dec (M2): L19 is the merged L19+L21 line (new take, paced), L21 removed; L3 re-recorded (L5 start unchanged); vo/P1/prepace updated to match.",
  "lines": [
   {
    "line": "L1",
@@ -14,9 +14,9 @@
   {
    "line": "L3",
    "file": "L03.mp3",
-   "credits": 261,
+   "credits": 26,
    "start": 32.108,
-   "dur": 15.804,
+   "dur": 3.709,
    "holds": {}
   },
   {
@@ -78,24 +78,16 @@
   {
    "line": "L19",
    "file": "L19.mp3",
-   "credits": 379,
+   "credits": 269,
    "start": 220.711,
-   "dur": 53.055,
-   "holds": {}
-  },
-  {
-   "line": "L21",
-   "file": "L21.mp3",
-   "credits": 201,
-   "start": 274.766,
-   "dur": 33.62,
+   "dur": 40.072,
    "holds": {}
   },
   {
    "line": "L23",
    "file": "L23.mp3",
    "credits": 295,
-   "start": 309.385,
+   "start": 261.782,
    "dur": 23.301,
    "holds": {}
   },
@@ -103,7 +95,7 @@
    "line": "L25",
    "file": "L25.mp3",
    "credits": 249,
-   "start": 333.687,
+   "start": 286.084,
    "dur": 35.709,
    "holds": {}
   },
@@ -111,7 +103,7 @@
    "line": "L27",
    "file": "L27.mp3",
    "credits": 460,
-   "start": 370.396,
+   "start": 322.793,
    "dur": 26.358,
    "holds": {}
   },
@@ -119,7 +111,7 @@
    "line": "L29",
    "file": "L29.mp3",
    "credits": 584,
-   "start": 398.354,
+   "start": 350.751,
    "dur": 34.638,
    "holds": {}
   },
@@ -127,7 +119,7 @@
    "line": "L31",
    "file": "L31.mp3",
    "credits": 202,
-   "start": 433.992,
+   "start": 386.389,
    "dur": 28.003,
    "holds": {}
   },
@@ -135,7 +127,7 @@
    "line": "L33",
    "file": "L33.mp3",
    "credits": 129,
-   "start": 463.595,
+   "start": 415.992,
    "dur": 18.625,
    "holds": {}
   },
@@ -143,7 +135,7 @@
    "line": "L35",
    "file": "L35.mp3",
    "credits": 379,
-   "start": 483.221,
+   "start": 435.617,
    "dur": 26.697,
    "holds": {}
   }

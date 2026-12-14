@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit.",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 14 Dec: L88 added (new line, end of the medicine section).",
  "lines": [
   {
    "line": "L63",
@@ -93,6 +93,14 @@
    "start": 441.959,
    "dur": 38.687,
    "holds": {}
+  },
+  {
+   "line": "L88",
+   "file": "L88.mp3",
+   "start": 481.346,
+   "dur": 6.191,
+   "holds": {},
+   "credits": 50
   }
  ]
 }

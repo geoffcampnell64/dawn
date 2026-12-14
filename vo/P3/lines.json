@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 14 Dec: L88 added (new line, end of the medicine section). | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
  "lines": [
   {
    "line": "L63",
@@ -93,6 +93,14 @@
    "start": 468.507,
    "dur": 40.438,
    "holds": {}
+  },
+  {
+   "line": "L88",
+   "file": "L88.mp3",
+   "start": 509.944,
+   "dur": 6.269,
+   "holds": {},
+   "credits": 50
   }
  ]
 }
