@@ -386,3 +386,5 @@
 17:54:45 done  9s0_P7_v12
 17:54:45 start 9t0_P2A_v12
 18:00:13 queued zz_FILM_v4 (Geoff: send when assembled)
+18:40:50 container restarted 17:59; requeued 9t0_P2A_v12, runner restarted
+18:40:50 start 9t0_P2A_v12
