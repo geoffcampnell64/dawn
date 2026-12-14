@@ -1,9 +1,9 @@
 // The full opening, with the voice (re-cut 9 Dec per Geoff):
 // Wells over the dawn limb -> (same shot) the night side as L1 begins -> Mission Control (thinking) -> the port control room
 // -> palletising (physical) -> the researchers' survey (paper beat) -> the coin enters on "around" -> the burst starts on
-// "well" and runs through the 2 s of no speech -> the Earth takes over and the title appears as L15 is spoken -> Part One.
+// "well" (v15: on L2's "in time") and runs through the 2 s of no speech -> the Earth takes over and the title appears as L15 is spoken -> Part One.
 // Cut points are seconds into L01.mp3 from its word timings (vo/P1/words.json):
-//   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "well" 19.40 · "there." ends 21.44
+//   "more" 1.80 · "than every person" 4.0 · "A decade" 5.90 · "Several" 11.42 · "around" 15.10 · "flip." ends 17.04 (v15; L2's own clock: vo/P1/coldopen/L02.words.json)
 // Coin: P1-004 (Blender) rendered; P1-004a (the hang) is its last test still until rendered.
 // v10 (Geoff, review 3): the Wells shot rebuilt so both moves are plain to see (type/WellsEarth: one camera move from frame 0,
 // ease-in to a constant rate; the key line bolds on a variable weight, a light sweep, then the rest dissolves word by word).
@@ -15,6 +15,10 @@
 // title comes from type/HeatFrames (CardSub).
 // v09 (Geoff, 10 Dec): the Wells line bolds then brightens; the Earth eases into a constant slow spin; the survey's yellow
 // highlighter as in Section A; the coin holds 3 frames longer into the burst (taken from the next holds, so the VO is unmoved).
+// v15 (14 Dec, new cold open, Geoff): L1 now stops on "coin flip." (L01.mp3 cut in the silence after it, short fade; "This film is
+// about..." is gone) and the new L2 (open/L02.mp3 = vo/P1/coldopen/L02.mp3) starts 0.55 s after "flip.", split in the silence after
+// "lives?" with 0.5 s more pause. The coin hangs through L2's question (open/coin_cont.mp4 re-timed by coin_remap.py, 256 frames) and the
+// burst starts on L2's "in time", so "and it lands well." rides the flashes. The title holds 1.0 s less (L17_AT = L15_AT + 4.6).
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {exitCurves} from '../cardout/CardExit';
@@ -26,10 +30,16 @@ import {Burst, TitleMove, BURST_FRAMES, HOLDS} from './OpenBurst';
 
 const sec = (s: number) => Math.round(s * FPS);
 export const L1 = 9.0;                                         // the narration starts under the Wells line (it steps on it ~1.5 s)
-const CUT = {think: 1.80, port: 4.0, phys: 7.71, paper: 11.42, coin: 15.10, burst: 19.40, lineEnd: 21.44};
-export const BURST_AT = L1 + CUT.burst, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
+const CUT = {think: 1.80, port: 4.0, phys: 7.71, paper: 11.42, coin: 15.10, flip: 17.04};   // L01's clock; "flip." ends at 17.04
+const L01_OUT = 17.42;                                         // L01 stops here: "flip." has decayed by 17.29 (then digital silence to
+                                                               // "This" at 17.80); a 3-frame fade from 17.29, all inside the silence
+// L2 (L02.mp3's clock): starts `lead` s after "flip."; split at `split` s, in the silence between "lives?" (ends 4.08; audible to 3.86)
+// and "This" (4.40; audible from 4.38), with `gap` s of extra pause; the burst starts on "in" of "in time" (`inTime`, before the gap)
+export const L2V = {lead: 0.55, split: 4.2, gap: 0.5, inTime: 7.12};
+export const L02_AT = L1 + CUT.flip + L2V.lead;
+export const BURST_AT = L02_AT + L2V.gap + L2V.inTime, TITLE_AT = BURST_AT + BURST_FRAMES / FPS;
 export const L15_AT = TITLE_AT + 0.5;                          // the title is spoken 0.5 s into the Earth (after ~3.2 s of no speech)
-export const L17_AT = L15_AT + 5.6, END = L17_AT + 2.6 + 1.7;     // the title holds ~3.5 s after it is spoken; the card ~2.1 s after L17 (its exit)
+export const L17_AT = L15_AT + 4.6, END = L17_AT + 2.6 + 1.7;     // the title holds ~2.5 s after it is spoken (v15: 1.0 s less); the card ~2.1 s after L17 (its exit)
 const XF = 1.2;                                                // title -> Part One: the heat bloom starts this long before L17
 export const OPENING_FRAMES = sec(END);
 // the card's exit (CardExit timing, opening clock): E = the end of L17's speech ("crossovers." 2.18 s in); Section A's first clip starts
@@ -73,7 +83,10 @@ export const OpeningFull: React.FC = () => {
         exitE={CARD_E - at(TITLE_AT) / FPS} exitN={CARD_N - at(TITLE_AT) / FPS} />)}
       {seg(L17_AT - 0.3, END, <CardType />)}
     </CardLayer>
-    <Sequence from={at(L1)}><Audio src={staticFile('open/L01.mp3')} /></Sequence>
+    <Sequence from={at(L1)} durationInFrames={sec(L01_OUT)}>
+      <Audio src={staticFile('open/L01.mp3')} volume={(f) => Math.min(1, Math.max(0, (sec(L01_OUT) - f) / 3))} /></Sequence>
+    <Sequence from={at(L02_AT)} durationInFrames={sec(L2V.split)}><Audio src={staticFile('open/L02.mp3')} /></Sequence>
+    <Sequence from={at(L02_AT) + sec(L2V.split) + sec(L2V.gap)}><Audio src={staticFile('open/L02.mp3')} trimBefore={sec(L2V.split)} /></Sequence>
     <Sequence from={at(L15_AT)}><Audio src={staticFile('open/L15.mp3')} /></Sequence>
     <Sequence from={at(L17_AT)}><Audio src={staticFile('open/L17.mp3')} /></Sequence>
   </AbsoluteFill>;
