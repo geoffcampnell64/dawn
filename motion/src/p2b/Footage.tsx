@@ -62,29 +62,13 @@ const Item: React.FC<{k: number; label: string; cap: string; children: React.Rea
 export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
   <Hall /></Item>;
 
-// 14 Dec note 8 (D7 B): the Frontier hall without the depth-map 2.5D (its displacement tore the rack edges): a plain slow linear
-// push 1.00 -> 1.04, plus one soft light sweep drawn in code that travels down the row of cabinets toward the far end of the aisle
-// (perspective-correct: it slows and shrinks as it recedes), on the glossy doors and the floor only (clipped to them; the ceiling
-// stays put). No status LEDs are drawn: the photo shows none (the cabinet fronts are full-height printed door panels; a scan of the
-// image for small bright saturated points finds only labels, logos and the teal cable trays), so none are invented.
-// Geometry in the photo's 1024-px frame (hall.jpg is 2560x1440), measured: the row's top edge (520,180) -> (1005,360), its foot
-// (520,560) -> (1005,465); the near cabinet's front 325-515; the aisle's vanishing point ~(1010, 420).
-const HALL_CLIP = [[325, 190], [515, 176], [1005, 360], [1012, 470], [1024, 492], [1024, 576], [325, 576]];
+// 14 Dec note 8 (D7, then Geoff 15 Dec: "remove the light shine"): the Frontier hall without the depth-map 2.5D (its displacement
+// tore the rack edges): a plain slow linear push 1.00 -> 1.04 and nothing else (no sweep, no invented status lights).
 const Hall: React.FC = () => {
-  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = f / Math.max(1, durationInFrames - 1), k = 1 + 0.04 * u;
-  const s = Math.min(1, Math.max(0, (f / FPS - 0.6) / 4.4)), A = 2, d = (1 - 1 / (1 + A * s)) / (1 - 1 / (1 + A));   // 0.6 s -> 5.0 s
-  const x = 450 + (1000 - 450) * d, y = 380 + (418 - 380) * d, r = 160 * (1 - 0.75 * d), o = 0.46 * Math.sin(Math.PI * s);
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), k = 1 + 0.04 * f / Math.max(1, durationInFrames - 1);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '60% 52%'}}>
       <Img src={staticFile('p2b/hall.jpg')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} />
-      {o > 0.002 && <svg width={1920} height={1080} viewBox="0 0 1024 576" preserveAspectRatio="none" style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}}>
-        <defs><clipPath id="hallClip"><polygon points={HALL_CLIP.map((p) => p.join(',')).join(' ')} /></clipPath>
-          <radialGradient id="hallSweep"><stop offset="0" stopColor="#DCEBF5" stopOpacity={1} /><stop offset="0.45" stopColor="#9FC3DA" stopOpacity={0.45} /><stop offset="1" stopColor="#000" stopOpacity={0} /></radialGradient></defs>
-        <g clipPath="url(#hallClip)" opacity={o}>
-          <ellipse cx={x} cy={y} rx={r * 0.6} ry={r * 1.6} fill="url(#hallSweep)" />
-          <ellipse cx={x + r * 0.15} cy={y + r * 0.9} rx={r * 0.7} ry={r * 0.32} fill="url(#hallSweep)" opacity={0.6} />{/* its pool on the floor */}
-        </g>
-      </svg>}
     </AbsoluteFill>
   </AbsoluteFill>;
 };
