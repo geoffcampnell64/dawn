@@ -43,3 +43,6 @@ Still open on the page: the ending, the chart fixes as a whole, the text edits, 
 - B1 "the ruler is set" v2 (living, denser mind standing behind the person; left-behind figures fade on the slip): Geoff: "now perfect" (14 Dec ~08:30 EST).
 - #92 seawater: water-meter readout (V3). Coin: "do whatever you need, don't lose any data" -> match cuts round 3 merged, COIN-DAWN3 queued.
 - Chart looks page: picks in db charts_1214/picks (most B charts yes; notes on #3, #19, #36, #47, #84, #94, #98, #111, #112, #50; #20 keep plain; lift #55 no).
+- Heart/stroke real images + body option (b): approved, merged (4bc873d); whole-body trials now EXPERT FORECAST.
+- #112 languages: Geoff happy with the change. Kept as built (Glottolog AES threatened-or-worse = 4,082 of 6,712, about 6 in 10, gold; the narrated "more than 4 in 10" stays true). The "match 4 in 10" alternative does not exist in the data: shifting-or-worse is 2,484 (37 %), under 4 in 10.
+- Cold open: V1 question + answer C "voice" recorded as L2; J4 (Part Three -> Four) stays a hard cut.
