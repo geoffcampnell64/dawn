@@ -1,0 +1,5 @@
+BodyParts3D whole-body anatomy, as simplified and grouped by system in "Anatomía en capas (Layered Human Anatomy)"
+by Alexis Parrón, https://github.com/niuxito/human-body (models/*.js: meshoptimizer-compressed GLB in base64, decoded here to *.glb;
+data/anatomia.js = part names). Meshes and cards: CC BY-SA 4.0 (LICENSE-contenido.md), adapted from BodyParts3D,
+(c) The Database Center for Life Science (DBCLS), Japan, CC BY-SA 2.1 Japan, https://lifesciencedb.jp/bp3d/
+Fetched 14 Dec 2026 for the P3B Body shot (options b, c): tools/edit/p3b_body_blender.py, tools/edit/p3b_medical_media.py
