@@ -9,10 +9,11 @@
 //  PullOut     P6-025   supplied quarry footage (hauler tipping basalt) -> the globe; one year's rock (20 Gt at 40 t/ha =
 //                       5 million km²) as a square to scale; then year after year to 2140 / 2290 on a linear rule
 //  MiningBars  P6-026a  stone-textured linear bars over Bingham Canyon: rock for the air as a range (16-80 Gt/yr) vs all mining today (~66 Gt/yr)
-//  FutureSlot  P6-026b  LABELLED PLACEHOLDER for the generated future-operation still (awaiting Geoff's yes on the reality brief)
+//  FutureSlot  P6-026b  the future operation: Geoff's Midjourney quarry still, slow lateral drift, SIMULATION tag
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {easeInOut} from '../lib/theme';
+import {SimTag} from '../lib/SimTag';
 import {Globe} from './Globe';
 import {Caption, Clip, F_MACHINE, F_NARRATOR, FPS, H, HEAT, Lab, Label, MIST, STEEL, Shade, Still25, W, W6, WHITE, cue, fade, lerp, rng, smooth, snap, u01, useT} from './kit';
 
@@ -369,18 +370,23 @@ export const MiningBars: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ======================= P6-026b  PLACEHOLDER: the future operation (generated still, not yet approved) =======================
+// ======================= P6-026b  the future operation (14 Dec: Geoff's Midjourney V9 still) =======================
+// "... and a civilisation with superintelligence and robot-built industry is the first one able to attempt it." Then ~2 s of silence
+// to the end of the Part (and P7's card, whose line starts 3.5 s in): the picture carries the close on its own.
+// public/p6/mj_quarry.jpg = assets/mj_v9/erw_quarry.png: a basalt quarry, driverless haul trucks on the benches, the grinding mill and
+// silos, a rail loop loading a unit train of hopper wagons (prep as Footage.tsx Coral). A depiction of the future, so it is marked
+// as P6 marks its simulated scenes: the source line names it "this film's future" (as the charts say "this film's simulation"), and
+// the film-wide SIMULATION tag (lib/SimTag, docs/viz_audit.md §8 lists 026b) sits top-right from "civilisation" to the last frame.
+// Motion: a slow lateral drift (no push): the frame trucks 48 px left at a constant speed (a 3 % overscan gives the room) while the
+// near benches slide over the far mill (2.5D); it never eases to a stop, so the silence at the end still moves.
 export const FutureSlot: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at);
-  const C = useMemo(() => ({civ: cue('L133', 'civilisation'), rob: cue('L133', 'robot-built'), first: cue('L133', 'first')}), []);
-  const lines: [number, string][] = [[C.civ, 'a basalt quarry worked by driverless haul trucks'], [C.rob, 'mill buildings, silos and a rail loop loading a unit train of hoppers'],
-    [C.first, 'dark-grey strips of rock dust across farmland to the horizon, golden hour']];
-  return <AbsoluteFill style={{background: '#07080B'}}>
-    <div style={{position: 'absolute', left: 120, top: 120, right: 120, bottom: 120, border: `2px dashed ${MIST}`, opacity: 0.6}} />
-    <div style={{position: 'absolute', left: 170, top: 160, fontFamily: F_MACHINE, fontSize: 24, color: MIST}}>PLACEHOLDER · P6-026b · the future operation (generated still, waiting for Geoff's yes on the reality brief)</div>
-    <div style={{position: 'absolute', left: 170, top: 420}}>
-      {lines.map(([t0, t], i) => <div key={i} style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '115%', fontSize: 40, color: WHITE, marginBottom: 26, opacity: fade(s, t0 - 0.2, t0 + 0.3)}}>{t}</div>)}
-    </div>
-    <div style={{position: 'absolute', left: 170, bottom: 160, fontFamily: F_MACHINE, fontSize: 20, color: MIST}}>docs/field_design.md §3b · docs/footage_requests_p6.md (real-footage fallback listed)</div>
+  const s = useT(at), f = useCurrentFrame(), {durationInFrames} = useVideoConfig();
+  const civ = useMemo(() => cue('L133', 'civilisation'), []);
+  const tx = lerp(24, -24, f / Math.max(1, durationInFrames - 1));
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translateX(${tx.toFixed(2)}px) scale(1.03)`}}><Still25 src="p6/mj_quarry.jpg" push={0} drift={[-0.05, 0.004]} /></AbsoluteFill>
+    <Shade />
+    <Caption t="A depiction of this film's future: a basalt quarry, grinding mill and rail loop at the scale of mining" o={fade(s, at + 0.3, at + 0.8)} top={64} />
+    <SimTag at={Math.max(0, civ - at - 0.1)} />
   </AbsoluteFill>;
 };

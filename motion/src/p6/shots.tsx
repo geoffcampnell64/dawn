@@ -37,7 +37,7 @@ export const SHOTS: Shot[] = [
   {id: 'P6-016 held (managed cooling)', a: W6(140.01), b: W6(165.51), C: at(W6(140.01), Termination)},          // "In this version ... as carbon dioxide falls."
   {id: 'P6-017 Pact', a: W6(165.51), b: W6(172.23), C: at(W6(165.51), PactCooling)},
   {id: 'P6-018 removal', a: W6(172.23), b: W6(182.36), C: () => <Emissions stage="removal" at={W6(172.23)} />},
-  {id: 'P6-019 fans', a: W6(182.36), b: W6(186.02), C: at(W6(182.36), Dac)},
+  {id: 'P6-019 fans (MJ still)', a: W6(182.36), b: W6(186.02), C: at(W6(182.36), Dac)},
   {id: 'P6-020a basalt', a: W6(186.02), b: W6(191.18), C: at(W6(186.02), Basalt)},
   // rock weathering, design B "Follow the boulder" (Weathering.tsx; docs/field_design.md)
   {id: 'P6-020b into the stone', a: W6(191.18), b: W6(198.45), C: at(W6(191.18), IntoStone)},
@@ -49,5 +49,5 @@ export const SHOTS: Shot[] = [
   {id: 'P6-024 ppm', a: W6(217.84), b: W6(235.04), C: at(W6(217.84), Ppm)},
   {id: 'P6-025 a year of rock', a: W6(235.04), b: W6(242.88), C: at(W6(235.04), PullOut)},
   {id: 'P6-026a size of all mining', a: W6(242.88), b: W6(247.6), C: at(W6(242.88), MiningBars)},
-  {id: 'P6-026b future operation (PLACEHOLDER)', a: W6(247.6), b: W6(255.4), C: at(W6(247.6), FutureSlot)},
+  {id: 'P6-026b future operation (MJ quarry)', a: W6(247.6), b: W6(255.4), C: at(W6(247.6), FutureSlot)},
 ];

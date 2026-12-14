@@ -131,18 +131,37 @@ export const Mine: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill><Still25 src="p6/bingham.jpg" push={0.1} drift={[0.014, 0.005]} /><Shade /></AbsoluteFill>;
 };
 
-// ---------- P6-011 L127 coral nursery: PLACEHOLDER (Review 5: the Seedream still is dropped, G6) ----------
-export const Coral: React.FC<{at: number}> = () => <AbsoluteFill style={{background: '#2A2D33', alignItems: 'center', justifyContent: 'center'}}>
-  <div style={{fontFamily: F_MACHINE, fontSize: 30, color: '#E6E2DA', textAlign: 'center', maxWidth: 1300, lineHeight: 1.5}}>PLACEHOLDER · coral bred to survive hotter water, grown in a nursery and replanted<br />(Midjourney / footage to come)</div>
-</AbsoluteFill>;
+// ---------- P6-011 L127 "Coral bred to survive hotter water is grown in nurseries and replanted on damaged reefs" ----------
+// public/p6/mj_coral.jpg = Geoff's Midjourney V9 still (14 Dec, assets/mj_v9/coral_nursery.png, 1456x816): an offshore coral tree
+// nursery (Coral Restoration Foundation style, Florida Keys: PVC trees tethered to the sand, staghorn fragments on line, one diver).
+// Prep (all three MJ stills, scratchpad p6_mj_media.py): Lanczos cover to 1920x1080 (x1.32), unsharp r 1.2 / 35 % / t 3, P6 still
+// grade (saturation 0.9, true-black LUT as tools/edit/p6_erw_media.py), Depth Anything V2 small depth map; grain from the 2.5D shader.
+// Motion: a locked-off hold (no zoom), the diver's eye drifting a few px so the near trees slide over the far ones.
+export const Coral: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at), n = cue('L127', 'nurseries');
+  return <AbsoluteFill><Still25 src="p6/mj_coral.jpg" push={0} drift={[0.016, 0.002]} /><Shade />
+    <Label t="coral grown on nursery trees, then replanted on the reef" o={fade(s, n - 0.4, n + 0.3)} size={30} /></AbsoluteFill>;
+};
 
-// ---------- P6-019 L131 "long walls of giant fans" (v06, Review 5 N71: the Seedream still is gone; code build, no generation) ----------
+// ---------- P6-019 L131 "Some is pulled straight out of the air by long walls of giant fans," (14 Dec: Geoff's MJ still) ----------
+// public/p6/mj_dac.jpg = Geoff's Midjourney V9 still (assets/mj_v9/dac_fans.png): Climeworks-style collector modules in long rows at
+// Hellisheiði, Iceland, geothermal steam behind, one worker in hi-vis for scale. It REPLACES the drawn build in the cut (no intercut):
+// the shot is 3.7 s, too short to read two pictures, and the photo shows "long walls of giant fans" literally; the drawing (DacDrawn,
+// below) was only a stand-in while no usable photo existed. Motion: the one push of the three stills, down the aisle the walls line.
+export const Dac: React.FC<{at: number}> = ({at}) => {
+  const s = useT(at);
+  return <AbsoluteFill><Still25 src="p6/mj_dac.jpg" push={0.06} drift={[0.006, 0.003]} /><Shade />
+    <Label t="long walls of fans pulling CO₂ out of the air" o={fade(s, at + 0.3, at + 0.9)} size={30} />
+    <Caption t="Direct air capture: collector rows like those at Hellisheiði, Iceland" o={fade(s, at + 0.2, at + 0.7)} /></AbsoluteFill>;
+};
+
+// ---------- P6-019 fallback: the drawn plant (v06, Review 5 N71), no longer in the cut ----------
 // No freely licensed photo of a full DAC plant was found (Commons has only a 2015 single demonstration unit in Bern; Openverse
 // throttled; the Climeworks/Hellisheiði files are deleted). So a drawn plant, kept plain and true to the real layout (Climeworks
 // Orca/Mammoth, Hellisheiði: stacked collector modules, each face a grid of large fans, set in long rows): two rows of modules two
 // tiers high face each other down a long aisle on a dark lava plain at dusk; the camera walks slowly down the aisle; every fan turns.
 // Machine = cool: steel housings, slate sky. Distant geothermal steam on the horizon (the plant runs on the Hellisheiði geothermal plant).
-export const Dac: React.FC<{at: number}> = ({at}) => {
+export const DacDrawn: React.FC<{at: number}> = ({at}) => {
   const s = useT(at), tt = s - at;
   const F = 900, HZ = 600, CAMY = 1.7, camZ = -2 + 0.55 * tt, yaw = -2.6;       // walk 2 m down the aisle over the shot
   const prj = (x: number, y: number, z: number) => { const zz = z - camZ; return zz <= 0.3 ? null : [W / 2 + F * (x - yaw) / zz, HZ - F * (y - CAMY) / zz, zz] as [number, number, number]; };
