@@ -145,3 +145,11 @@ Each chart takes one material, used once and clearly. The prototypes hold to the
 ## Prototype notes
 - All nine were checked at full size: values, axes and labels unchanged and clear; nothing in the subtitle band. #36's oil is deliberately dark (crude on a black ground); the sheen carries it. #47's glow sits under the exact legend fills. #84 keeps the disc sectors exact; the dies show through the colour. #94 changes one word of text: '1 dot' -> '1 tag'.
 - Not prototyped, and harder: the map grounds that need a reprojected night-lights texture (#28, #82, #110) and the swarm of #46. The rest are one-component changes like the prototypes.
+
+## #92 money variants (Geoff, 14 Dec: the axis is money per cubic metre)
+Behind a flag (`Desal` prop `variant`, or render inputProps `{desalVariant: 'v1' | 'v2' | 'v3'}`; unset = the approved tank). Code in `sparkle.diff`.
+- **V1 coins** (`sparkle/092_P5_Charts_v1_coins.jpg`): generic gold coins lie on the tank floor, one per 5 ¢ of the axis (7 / 21, running into the fade / 4), seen through a veil of water and refracted slightly; "1 coin = 5 ¢ of the cost of a cubic metre" above the plot.
+- **V2 vessel** (`sparkle/092_P5_Charts_v2_vessel.jpg`): each bar is a full-scale glass measuring vessel with the ¢ scale etched along its top edge (solid marks every 5 ¢, labels at 25¢/50¢/75¢/$1) in place of the axis; the water fills to the price.
+- **V3 meter** (`sparkle/092_P5_Charts_v3_gauge.jpg`): a small brass water-meter register at each waterline reads "$ 0.365 /m³", "$ 1.00+ /m³", "$ 0.20 /m³".
+- Checks 1.5 s earlier: the same names with `_minus1p5s`.
+- **Recommendation: V1.** It reads as money at a glance (coins) and the tank already is the cubic metre. The look stays intact, and the count is exact against the axis. V3 spells out "$ per m³" most literally, but it repeats the price label and is small. V2 is elegant, but the labels sit inside the glass and it says "measurement" more than "money".
