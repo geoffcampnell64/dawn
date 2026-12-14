@@ -7,7 +7,7 @@
 //                                         in #A8895C at y + 64 with the black keyline), plus a small "today · Dec 2026" tick.
 //   "in 2027 an AI can do the work of the best researchers"
 //                                         a pin drops on 2027, "automated AI researcher"; above it a small mind (the seven-ink
-//                                         neural cluster, abstract/Neural.tsx, recoloured to the cool machine family) arrives on
+//                                         neural cluster, abstract/Neural.tsx, in its own seven inks as everywhere in the film) arrives on
 //                                         "AI" and a person (abstract/People.tsx, ember) on "best": the SAME height = equal skill.
 //   "within a year or two it becomes a superintelligence"
 //                                         a soft band over 2028-29 sweeps in on "within"; "superintelligence" on its word; the mind
@@ -34,14 +34,14 @@ import {Easing} from 'remotion';
 import {F_MACHINE, ease, easeInOut} from '../lib/theme';
 import {Tag} from '../charts/ChartKit';
 import {TODAY_TAG} from '../charts/curves';
-import {buildMind, drawMind} from '../abstract/Neural';
+import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {buildPerson, drawPerson} from '../abstract/People';
 import {cue, lin, snap, useCanvas} from './kit';
 import AIF from '../data/aif_dists.json';
 
 const INK = '#F5E6DE', DIM = '#A8895C', STEEL = '#AFB7C2';                  // the Part card ruler's ink and label colours
 const SRC = {aif: '#A07AF6', espai: '#1FA6B8', anth: '#DC7F45'};            // forecast sources (validated, dark; Premise.tsx)
-const COOL = ['#F4F4F0', '#3FA7C9', '#8FE3FF', '#19E3A1', '#7A4DFF', '#AFB7C2', '#4F7BFF'];   // the mind's seven inks, cool family
+const COOL = INKS;   // the film's own seven-ink mind (Geoff 14 Dec: the cool-only recolour broke the film's mind colours)
 export const TODAY = 2026 + 11.5 / 12;
 const PIN = 2027.5, SI: [number, number] = [2028, 2030], SLIP = 3;           // the premise: 2027; superintelligence 2028-29; slip 3 years
 const PIN_TOP = 618, FIG_Y = 596;                                           // pin head; the figures' ground line
