@@ -1,0 +1,16 @@
+[
+ {
+  "shot": "P6-026b",
+  "endpoint": "alibaba/happy-wan/prime/image-to-video",
+  "tag": "hwprime_quarry_r2",
+  "est_usd": 0.2,
+  "input": {
+   "start_image_url": "@file:assets/mj_v9/erw_quarry.png",
+   "duration": 8,
+   "resolution": "1080p",
+   "aspect_ratio": "16:9",
+   "audio": false,
+   "prompt": "Documentary telephoto footage at normal speed, one continuous shot. Every yellow driverless haul truck drives slowly in the same direction, toward the right side of the frame, along the benched haul road, each trailing a thin plume of pale dust that drifts and settles in the low warm sunlight; no truck drives toward the left and no truck turns around. The long train of hopper wagons on the rail loop creeps forward a few metres. A faint heat haze shimmers over the pit. Camera: locked-off telephoto with an extremely slow, smooth drift to the right; no zoom, no shake, no cuts. The terrain, benches, silos, mill buildings and rail loop stay rigid and unchanged; the trucks keep their size and stay on the road; no new vehicles or people appear."
+  }
+ }
+]
