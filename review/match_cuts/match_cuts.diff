@@ -76,10 +76,10 @@ index 34f9fc9..e3fc739 100644
  };
 diff --git a/motion/src/cardout/CoinDawn.tsx b/motion/src/cardout/CoinDawn.tsx
 new file mode 100644
-index 0000000..68b1a3f
+index 0000000..a482ccc
 --- /dev/null
 +++ b/motion/src/cardout/CoinDawn.tsx
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,75 @@
 +// J2-B v3, "the rim ignites" done as a dawn from orbit (Geoff picked J2-B on 14 Dec: "I think you could do the rim ignites better";
 +// docs/match_cuts_20261212.md). The last 2.5 s of SECTION-C, ending on the Part Two card's frame 0.
 +//   s = seconds before the cut
@@ -114,17 +114,21 @@ index 0000000..68b1a3f
 +  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), sr = (durationInFrames - f) / FPS;   // sr: seconds before the cut (2.5 .. 1/24)
 +  const face = CARD_FACE[2], e = io(f, 0, DAWN_FRAMES - 1);
 +  // the coin: the dim face drops out (only the crescent's bright pixels survive) as the night side takes over
-+  const keep = lin(sr, 0.9, 0.6);                      // 0 -> 1: face gone
++  const keep = io(sr, 1.15, 0.45);                     // 0 -> 1: face gone (v3b, Geoff 14 Dec "fade a tiny bit smoother": 0.7 s eased, was 0.3 s linear)
 +  const sweep = io(sr, 0.65, 0.05) * 52;               // half-angle of the burning stretch of limb (deg); 52 covers the visible arc (+-40)
 +  const wedge = (inside: string, outside: string) => `conic-gradient(from ${SUN_A - sweep - 4}deg at ${LB.cx}px ${LB.cy}px, ${outside} 0deg, ${inside} 4deg, ${inside} ${2 * sweep + 4}deg, ${outside} ${2 * sweep + 8}deg)`;
 +  const coinMask = sweep > 0 ? wedge('transparent', 'black') : undefined;          // the heat eats the crescent
 +  const heatMask = wedge('black', 'transparent');
 +  // the sun breaking: a hard bead on the limb at SUN_A, flattened along the tangent, peaking at 0.6 s and settling into the burning rim
 +  const a = SUN_A * Math.PI / 180, px = LB.cx + LB.R * Math.sin(a), py = LB.cy - LB.R * Math.cos(a);
-+  const fl = lin(sr, 0.78, 0.6) * (1 - lin(sr, 0.5, 0.06)), fr = 24 + 110 * lin(sr, 0.78, 0.5);   // gone by the cut (the card has no flare)   // kept above the subtitle band
-+  const nightF = Math.round(0.9 * FPS);
++  const fl = io(sr, 0.8, 0.58) * (1 - io(sr, 0.5, 0.06)), fr = 24 + 110 * io(sr, 0.8, 0.5);   // gone by the cut (the card has no flare)   // kept above the subtitle band
++  const nightF = Math.round(1.2 * FPS);
 +  // the darkest stretch (light behind, the edge not yet in view): lift the coin so its moonlit relief keeps it in the frame
-+  const lift = 1 + 5 * lin(sr, 1.45, 1.2) * (1 - lin(sr, 0.95, 0.7));   // after the face has left the key (earlier, it blew out)
++  const lift = 1 + 5 * io(sr, 1.5, 1.15) * (1 - io(sr, 1.05, 0.6));
++  // temporal smoothing amount: 0 outside the turn through the key, 1 across it (Dawn frames 6 -> 12 in, 30 -> 38 out)
++  const sm = io(f, 6, 12) * (1 - io(f, 30, 38));
++  const wts: [number, number][] = [[0, 1 - 0.6 * sm], [-1, 0.2 * sm], [1, 0.2 * sm], [-2, 0.1 * sm], [2, 0.1 * sm]];   // triangular: the far taps faint, so the fast push reads as motion blur, not ghosts
++  let cum = 0; const taps: [number, number][] = wts.filter(([, w]) => w > 1e-4).map(([k, w]) => { cum += w; return [k, w / cum]; });   // stacked normal-blend layers = weighted average   // after the face has left the key (earlier, it blew out)
 +  return <AbsoluteFill style={{background: '#000'}}>
 +    {/* the planet: night side, then the burning limb revealed from the sunrise point */}
 +    <Sequence from={durationInFrames - nightF} durationInFrames={nightF}>
@@ -134,12 +138,15 @@ index 0000000..68b1a3f
 +      </AbsoluteFill>}
 +    </Sequence>
 +    {/* the coin (COIN-DAWN), cool at the cut like C12, its face falling dark; screen-blended once the planet is under it */}
-+    {sr > 0.05 && <AbsoluteFill style={{mixBlendMode: keep > 0 ? 'screen' : 'normal', WebkitMaskImage: coinMask, maskImage: coinMask,
++    {sr > 0.05 && <AbsoluteFill style={{mixBlendMode: 'screen',   /* always screen: over black it equals normal, so the planet's arrival has no one-frame switch */ WebkitMaskImage: coinMask, maskImage: coinMask,
 +      // the rim from Blender lands on the haze-edge circle (C2); carry it onto the limb itself (LB): scale about C2's centre, move the
 +      // centre onto LB's (the fitted rim is already round: the reeded lip's top makes up the 2 % the 12 deg view takes off)
 +      transform: `translateY(${(LB.cy - C2.cy) * e}px) scale(${1 + (LB.R / C2.R - 1) * e}, ${1 + (LB.R / C2.R - 1) * e})`, transformOrigin: `${C2.cx}px ${C2.cy}px`,
-+      filter: `saturate(${0.7 + 0.3 * e}) contrast(${1 + 0.6 * keep}) brightness(${(1 - 0.45 * keep) * lift}) blur(${5 * lin(sr, 1.4, 0.7)}px)`}}>   {/* the blur melts the reeded edge's beading into one line of light as it nears the limb */}
-+      <Img src={staticFile(src(Math.min(DAWN_FRAMES, f + 1)))} style={{width: '100%', height: '100%'}} />
++      filter: `saturate(${0.7 + 0.3 * e}) contrast(${1 + 0.6 * keep}) brightness(${(1 - 0.45 * keep) * lift}) blur(${5 * io(sr, 1.4, 0.7)}px)`}}>   {/* the blur melts the reeded edge's beading into one line of light as it nears the limb */}
++      {/* v3b: around the turn through the key (frames ~10-34) the render goes black for 3 frames, flashes off the face for 6, then
++          drops dark. A 5-frame temporal average there (weights eased in and out) turns blink + flash into one soft swell. */}
++      {taps.map(([k, o]) => <Img key={k} src={staticFile(src(Math.max(1, Math.min(DAWN_FRAMES, f + 1 + k))))}
++        style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: o}} />)}
 +      <AbsoluteFill style={{background: 'rgba(60,90,140,1)', mixBlendMode: 'soft-light', opacity: 0.35 * (1 - e)}} />
 +    </AbsoluteFill>}
 +    {/* the sun breaks over the rim */}
@@ -866,7 +873,7 @@ index af86cf6..38e22ab 100644
  const O0 = 3.4, O1 = 5.77, OMEGA = 7;         // the orbit ramps up to OMEGA deg/s, then stays constant to the cut
  // the year run (v06, Review 5 N64: "random jumps; smooth, recent years only"): one continuous, eased run 1980 -> 2025 over
 diff --git a/motion/src/sectionC/SectionC.tsx b/motion/src/sectionC/SectionC.tsx
-index d741a0c..535748b 100644
+index d741a0c..d01808b 100644
 --- a/motion/src/sectionC/SectionC.tsx
 +++ b/motion/src/sectionC/SectionC.tsx
 @@ -12,8 +12,15 @@
@@ -887,7 +894,7 @@ index d741a0c..535748b 100644
  import {FPS} from '../lib/theme';
  import {Caption, clamp, cue, lineStart} from '../sectionB/kit';
  import {F_MACHINE} from '../lib/theme';
-@@ -51,6 +58,26 @@ const FadeOut: React.FC<{at: number; frames: number; children: React.ReactNode}>
+@@ -51,6 +58,34 @@ const FadeOut: React.FC<{at: number; frames: number; children: React.ReactNode}>
  
  const tC1b = cue('L29', 'Every'), tC2 = cue('L29', 'the'), tC3b = cue('L29', 'and', 3), tC4 = cue('L29', 'more'), tC4h = cue('L29', 'Humanoids'), tC5 = cue('L29', 'They'), tC6 = lineStart('L31');
  const tC7a = cue('L31', 'expand', 1, true) + 0.3, tC7 = cue('L31', 'Once'), tC10 = cue('L33', 'decisions') - 0.08, tC11 = lineStart('L35'), tC12 = cue('L35', 'They');
@@ -899,6 +906,11 @@ index d741a0c..535748b 100644
 +// 14 Dec (Geoff: v1 "very weak; way more transformative"): J2-A 'face' hangs on the heads face-on (render ~74, from 46 deg before it,
 +// i.e. it comes round on "version" and stays) and the face becomes the planet (cardout/CoinMorph); J2-B 'rim' keeps v1's edge hang and
 +// ignites the rim. Variant: cardout/variant.ts.
++const HAND = 8;
++const C12Over: React.FC<{n: number}> = ({n}) => {
++  const f = useCurrentFrame(), u = Math.min(1, (f + 1) / (HAND + 1)), o = 1 - u * u * (3 - 2 * u);
++  return <AbsoluteFill style={{opacity: o}}><OffthreadVideo src={staticFile('sectionC/c12_coin.mp4')} startFrom={n - DAWN_FRAMES} muted /></AbsoluteFill>;
++};
 +const CoinC12: React.FC<{t0: number}> = () => {
 +  const {durationInFrames: n} = useVideoConfig();
 +  const qEdge = useMemo(() => decel(C12_TOOK - 36 / 0.6, 1, C12_TOOK - 36 / 0.6, C12_TOOK - 4 / 0.6, n - 1), [n]);
@@ -908,13 +920,16 @@ index d741a0c..535748b 100644
 +  if (J2 === 'dawn') return <AbsoluteFill style={{background: '#000'}}>
 +    <Sequence durationInFrames={n - DAWN_FRAMES}><OffthreadVideo src={staticFile('sectionC/c12_coin.mp4')} muted /></Sequence>
 +    <Sequence from={n - DAWN_FRAMES} durationInFrames={DAWN_FRAMES}><CoinDawn src={DAWN_SRC} /></Sequence>
++    {/* v3b (Geoff 14 Dec, "fade a tiny bit smoother"): c12 carries on under-then-over for 8 frames and dissolves into COIN-DAWN,
++        so the switch between the two renders (a 20% light step) is never a cut */}
++    <Sequence from={n - DAWN_FRAMES} durationInFrames={HAND}><C12Over n={n} /></Sequence>
 +  </AbsoluteFill>;
 +  return <CoinMorph src="sectionC/c12_coin.mp4" q={J2 === 'face' ? qFace : qEdge} part={2} mode={J2 as 'face' | 'rim'} heads="c12" dur={J2 === 'face' ? 2.6 : 2.4} />;
 +};
  export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
    ['C1 steel hall', C_START, clip('sectionC/c01_hall.mp4')],
    ['C3a robots building', tC1b, clip('sectionC/c01_build.mp4')],
-@@ -66,10 +93,11 @@ export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
+@@ -66,10 +101,11 @@ export const C_SHOTS: [string, number, React.FC<{t0: number}>, number?][] = [
    ['C7b-C9 fleet', tC7, Fleet],
    ['C10 site', tC10, clip('sectionC/c10_site.mp4')],
    ['C11 odds', tC11, OddsStrip],
