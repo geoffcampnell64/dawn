@@ -1,16 +1,63 @@
-# Match cuts in and out of the Part cards (12 Dec, updated 14 Dec)
+# Match cuts in and out of the Part cards (12 Dec, updated 14 Dec: v2 after Geoff's review)
 
 Brief: Geoff, "anytime we can do a clever edit in or out of the chapter intro markers… the globe turns into a globe, or the circle lined
 up with the globe… the coin could, through a camera shot, fade into it", and check every join in and out of the cards. Family review
 (14 Dec): the coin becomes the recurring thread at chapter changes, and the film's last image is the coin landing and spinning on its
 edge, cut to black before it settles.
 
-Code: worktree `agent-aa97209cbef4b1ae1`, fast-forwarded to main `466e9b1` (all paced sections; 14 Dec action plan). The patch applies
-cleanly on top (no motion/src change on main since `957828c`).
-Patch: `review/match_cuts/match_cuts.diff` (motion/src + tools/coin). Nothing committed. The main tree was not edited.
+Code: worktree `agent-aa97209cbef4b1ae1`, fast-forwarded to main `685d6e4` (all paced sections; 14 Dec action plan). The patch applies
+cleanly on top (checked against 685d6e4).
+Patch: `review/match_cuts/match_cuts.diff` (motion/src, tools/edit/assemble_film_v3.sh, render_queue/held/9p0_COIN-END_v01.sh; tools/coin/coin_land.py v2 is main's own, unchanged). Nothing committed; no code in the main tree was edited (only this doc and review/match_cuts/ are written there).
 Previews: `review/match_cuts/<join>.mp4` (960x540, about 3 s each side of the join, no sound) + `<join>_sheet.jpg` (keyframes, time
 from the cut). `<join>_BEFORE.mp4` is the same join cut from the current renders, for A/B. The previews were rendered just before the
 merge. The merge touched none of the frames shown.
+
+## v2 (14 Dec, after Geoff's review of the previews)
+
+Geoff: J2 was "very weak; it needs to be way more transformative". The v1 coin rim was laid on the limb and blended across, which read
+as a cross-fade. v2 makes the transformation the event: the coin's own pixels turn into the planet, in about 2.5 s, readable in one
+viewing. New file `cardout/CoinMorph.tsx`. The variant is picked in `cardout/variant.ts`; the defaults are the recommendation.
+
+| Option | What you see (s = seconds before the cut) | Preview |
+|---|---|---|
+| **J2-A, the face becomes the planet (recommended for Part Two)** | The coin comes round to heads (the hand and the sun) on "version" and stays. s 2.5 → 1.3: the camera pushes in as the steel heats through the cards' thermal palette. Then the face erodes by its own brightness: recesses first, then relief, then the rim. What shows through is the planet, in the same palette, its disc locked to the coin's circle. s 1.3 → 0: the planet's own camera descends from that whole-globe view onto the card's limb. The card itself is unchanged (full heat at frame 0). | `J2A_face_into_P2*.mp4`, `_sheet.jpg` |
+| **J2-B, the rim ignites** | The coin hangs 10° short of edge-on. Its lit rim ignites (red-orange, everything else burns away) and sweeps down onto the horizon while the dark face drops out of frame. The rim becomes the limb, then the heat blooms inward on the card. | `J2B_rim_into_P2*.mp4` |
+| **J3, the orb in the hand becomes the globe (Part Three, a variation)** | The coin comes round to the hand-and-sun face and stays under "where the luck holds as well". s 2.6 → 1.4: the camera dives at the orb the hand holds as the coin heats. The orb opens from its centre into the globe (the planet's disc locked to the orb's circle). The hand and the rays erode and fly past the lens while the globe's camera descends onto the Part Three card. It rhymes with the opening, where the camera pushes into the same sphere (P1-004a → the burst). | `J3_orb_into_P3*.mp4` |
+
+Each option comes with `*_BEFORE_AFTER.mp4` (current film | v2, side by side) and a keyframe sheet. My pick: **J2-A + J3**. They
+are one idea told twice with a different gesture: the whole face becomes the planet, then the small globe in the hand becomes the
+planet. J2-B is the weaker of the two J2 options: near edge-on there is little face to drop, so it reads mostly as "the rim turns red
+and lands". (`J2_coin_into_P2.mp4` and `J3_coin_into_P3.mp4` are v1, kept for reference.)
+
+How it works (all three): the coin clips are re-timed in code as before (no new coin frames). One SVG filter maps the coin through
+the cards' palette and turns pixels darker than a rising threshold transparent (`HeatErode`). The planet underneath is the next card's
+Earth (`CardLead`). In A and J3 it starts as a whole-globe view (the card's face seen straight down from altitude 1.82, disc radius
+440 px at frame centre), scaled with CSS so its disc sits exactly on the coin's circle, the orb's or the face's (measured: face r 333 px,
+orb r 72-74 px). Then that Earth's own camera moves to the card's altitude, pitch and lens shift, so the last frame is the card's frame 0.
+Risks: the orb is enlarged about ×6 before it opens (soft, but it is already heat-mapped by then). The erosion edge is luminance-keyed,
+so it follows the relief: that is the point, but very dark recesses go first even at the rim.
+
+## The ending (Geoff's decision, 14 Dec)
+
+Order: **P7 → COIN-END → end.** COIN-END (`motion/src/ending/`, new composition, own entry) replaces the HALDANE card section and the
+assembly's 2.5 s fade (`tools/edit/assemble_film_v3.sh`: order changed, the graph's hold and fade removed; the film ends on COIN-END's
+own black).
+- **Plate**: COIN-LAND v2 (`tools/coin/coin_land.py`, main's version, copied unchanged into the diff): the coin drops in, strikes at
+  1.0 s, hops at 1.42 s, rises onto its edge at 1.66 s, then spins with a lean that keeps changing side. The render's CUT_S is 12.4 s.
+- **Layout**: the coin spins in the right third. The plate slides 330 px right (coin centre ~x 1330, about 430 px tall), and its left
+  520 px fade to black, so the floor's light falls away under the type. Haldane's line sits in the left column (x 150, top 330, width
+  780, Newsreader italic 60 px, 4 lines, as the old card set it), with the citation at y 740 (F_MACHINE 28 px). Everything is above
+  y 880.
+- **Timing**: 0–5.4 s the coin alone (drop, strike, hop, the spin finds its rhythm). Quote fades in 5.4 → 6.4 s, citation 6.6 → 7.4 s.
+  It holds over the spin and the wobble to **12.4 s: a hard cut to black** with the quote still up, before the coin falls either way.
+  The quote is on screen 7.0 s, fully legible about 6 s (17 words). Then 2.0 s of black; the composition is 14.4 s.
+- **Grade**: P7-028's dawn, a warm overlay from screen right (light from the future) that warms only what is lit, true blacks, and a
+  3.5 % push toward the coin.
+- **Sound**: `sfx/coin_ping_v1.mp3` (an existing take) on the strike (1.00 s) and the hop (1.42 s, −8 dB), then silence to the cut.
+- **Render**: `render_queue/held/9p0_COIN-END_v01.sh` (held until renders/coin/COIN-LAND has 298 frames): PNGs →
+  public/p7/coin_land.mp4 → the composition → the ping mix → renders/P7/COIN-END_v01.mp4.
+- **Prototype**: `END_coin_haldane_test.mp4` + `_sheet.jpg`, built from the low-res test frames (COIN-LAND_v2test, every 4th frame
+  held, so the motion strobes). It checks layout and timing only.
 
 ## How joins work, and the rule that follows
 
@@ -31,8 +78,8 @@ each card line (every Part line starts at 1.0 s; P7's L135 starts at 3.5 s). Not
 | Join | Now | Proposed | Length | Status |
 |---|---|---|---|---|
 | In P1 (inside OPENING) | coin → burst → title → card, continuous | keep | – | good |
-| **In P2** (SECTION-C → P2A) | coin edge-on, hard cut | **the coin's rim lands on the limb** | 2.0 s + 1.2 s bloom | **prototype J2** |
-| **In P3** (P2B → P3A) | coin dips to black, cut | **the coin's rim lands on the limb** | 2.0 s + 1.2 s bloom | **prototype J3** |
+| **In P2** (SECTION-C → P2A) | coin edge-on, hard cut | **v2: the coin's face becomes the planet (J2-A)**, or the rim ignites (J2-B) | 2.6 s | **prototypes J2-A, J2-B** |
+| **In P3** (P2B → P3A) | coin dips to black, cut | **v2: the orb in the hand becomes the globe** | 2.6 s | **prototype J3** |
 | **In P4** (P3B → P4) | lifespan chart, hard cut | **the chart's year axis becomes the Gap Ruler** | 1.9 s + 0.9 s | **prototype J4** |
 | **In P5** (P4 → P5) | ITER pit, hard cut | **the pit goes to heat vision and dissolves into the card** | 2.0 s | **prototype J5** |
 | **In P6** (P5 → P6) | orbital limb, hard cut | **the camera climbs off low orbit onto the card** | 2.0 s | **prototype J6** |
@@ -44,11 +91,11 @@ each card line (every Part line starts at 1.0 s; P7's L135 starts at 3.5 s). Not
 | Out P5 | dissolve into the workers | hard cut on L105 | 0 | designed |
 | Out P6 | limb → measured globe | keep (approved) | – | good |
 | Out P7 | dissolve into "the runs that went badly" | the Gap Ruler becomes that chart's time axis | ~1.5 s | designed |
-| **End of film** | coin falls out of frame; fade on the Haldane card | **the coin lands, spins on its edge, wobbles; cut to black** | ~6.9 s | **motion test** |
+| **End of film** | coin falls out of frame; fade on the Haldane card | **COIN-END: the coin lands and spins, Haldane read over it, cut to black at 12.4 s** | 14.4 s | **prototype** |
 
 ## In-joins
 
-### J2 · SECTION-C → Part Two: the coin's rim becomes the limb (prototyped)
+### J2 v1 · SECTION-C → Part Two: the coin's rim becomes the limb (superseded by v2 above)
 Now: C12 (`sectionC/c12_coin.mp4`) turns edge-on on "took", runs 1.5 s, then hard-cuts to the card at full heat.
 Frame by frame (s = seconds before the cut):
 - Up to the heads face-on (COIN-TURN render frame 73, on "version"), the clip plays as cut.
@@ -66,7 +113,7 @@ Risk: edge-on no longer lands on "took" (the coin is still closing on it). The t
 linear blend of neighbouring frames (as coin_c12.py does). No new coin frames. The cool steel grade meets the warm limb, which reads as
 dawn arriving. The coin is enlarged ×1.45 from 1080p, so it softens in the last second, under the dissolve.
 
-### J3 · P2B → Part Three: the coin's rim becomes the limb (prototyped)
+### J3 v1 · P2B → Part Three: the coin's rim becomes the limb (superseded by v2 above)
 Now: the coin turns past edge-on and dips to black over 1.2 s as the skulls start to come up, then a hard cut to the card.
 Proposed: the same machinery as J2. Up to the hand-and-sun face (render 217, "where they do"), the coin turns exactly as coin_fit.mp4
 did (now drawn from `p2b/coin.mp4` at the same 121/185 rate, in code). Then it decelerates and hangs at render 249 under "where the luck
@@ -171,7 +218,7 @@ decides), stays out of the three middle chapters, and closes the film twice: sti
 every card, the only honest source is more renders of the same Blender model (below). Re-using COIN-TURN frames would break the
 no-reuse rule.
 
-## The last image: the coin lands and spins on its edge
+## The last image: the coin lands and spins on its edge (first proposal; superseded by "The ending" above)
 
 **How the coin is made.** It is one Blender model, built by `tools/coin/blender_coin.py`: the approved faces become height maps and a
 displaced relief, with reeded steel, the sunrise environment, the key and rim lights and the 100 mm lens. Every coin shot so far is a
