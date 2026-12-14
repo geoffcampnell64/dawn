@@ -268,11 +268,6 @@ export const Takeoff: React.FC<{at?: number}> = ({at = AT}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {L > 0.005 && <Lineage t={t} L={L} mpos={lpos} />}
-    {RELAY_T.map((rt, q) => lab(sx(GX[0] + (GX[1] - GX[0]) * (0.36 + 0.02 * q)), sy((GY[0] + GY[1]) / 2 + (q - 1.5) * 74) - 38, RELAY_L[q], t >= CARRY_AT ? '#B4D6E2' : INKS[RELAY_INK[q]], u01(t, rt, rt + 0.25) * (1 - u01(t, W2(26.6), W2(27.4))) * Mo, 24))}
-    {lab(sx(GX[0]) - 40, sy(GY[0] - GR[0] * 1.45) - 30, 'generation 1', '#C9C2B6', u01(t, W2(10.8), W2(11.6)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
-    {lab(sx(GX[1]) - 40, sy(GY[1] - GR[1] * 1.45) - 30, 'generation 2', '#C9C2B6', u01(t, W2(13.6), W2(14.2)) * (1 - u01(t, W2(33.2) - 0.6, W2(33.2))) * Mo, 22)}
-    {lab(Math.min(si.x - 150, W - 470), si.y - si.R * 1.05 - 46, 'the first superintelligence', '#F5E6DE', smooth(u01(t, SI_AT, SI_AT + 0.4)) * Mo, 26)}
-    {lab(sx(GX[0] - 330) + 4, sy(-430) - 44, 'one private company', '#F5E6DE', fence, 28)}
     {/* "whose leaders nobody elected": cut (text audit: L39 word for word) */}
   </AbsoluteFill>;
 };
@@ -306,10 +301,6 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     </g>
     {/* the makers' intent: warm (people), dashed, drawn out of the makers */}
     <line x1={mk.x + 30} x2={mk.x + 30 + (AX1 + 60 - mk.x) * intent} y1={IY} y2={IY} stroke={HOT} strokeWidth={2} strokeDasharray="7 8" opacity={0.85} />
-    {mono(gx(1) + 80, IY - 14, 'what its makers intended', HOT, fadeAt(C_MAKERS, C_EACH), 26)}
-    {mono(AX1 + 60, IY - 75, 'what its makers intended', HOT, fadeAt(W2(36.3), C_EVEN - 0.3), 26, 'end')}
-    {mono(AX1 + 60, IY - 75, 'what its makers intend, exactly', HOT, fadeAt(C_EXACTLY, C_WHOSE - 0.2), 26, 'end')}
-    {mono(mk.x - 52, IY - 30, 'its makers', HOT, Math.max(fadeAt(C_INTENDED + 0.2, C_EACH), fadeAt(C_WHOSE, C_PEOPLE2 - 0.2)), 24)}
     {/* "whose intentions?": cut (text audit) */}
     {/* "People have never agreed on what counts as good": a crowd, each with its own line of good */}
     {CROWD.map((p, k) => { const o = smooth(u01(t, C_PEOPLE2 + p.d * 0.12, C_PEOPLE2 + p.d * 0.12 + 0.3)), ln = smooth(u01(t, C_AGREED + p.d * 0.1, C_AGREED + p.d * 0.1 + 0.9));
@@ -318,25 +309,18 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     {/* "what counts as good?": cut (text audit) */}
     {/* what generation 1 produces (a stream of pages onto a heap, canvas) and the people reviewing one page of it */}
     {/* "people review" / "a small sample": cut (text audit: the counters carry the point) */}
-    {mono(835, 590, 'what it produced  ' + (produced(t) * 7).toLocaleString('en-US'), COOL_G, fadeAt(C_SAMPLE + 0.2, F_OUT0 - 0.2), 24)}
-    {mono(835, 590 + cw(1, 24) * 2.3, 'people checked    ' + checkedAt(t), HOT, fadeAt(C_SAMPLE + 0.2, F_OUT0 - 0.2), 24)}
-    {mono(gx(kc) - 25, IY - 175, 'people: still checking generation ' + (kc + 1), HOT, fadeAt(C_CHECK, C_VISIBLE), 24)}
     {/* the gap between what it was meant to want and what it wants: it compounds at every hand-down */}
     <polygon points={[`${gx(0) - 95},${IY}`, `${gx(last)},${IY}`, ...MON.slice(0, last + 1).map((_, i) => `${gx(i)},${IY + drOff(i, t)}`).reverse(), `${gx(0) - 95},${IY + drOff(0, t)}`].join(' ')}
       fill={DRIFT} opacity={0.13 * goalVis} />
     {/* the goal line (DRIFT ink): through each mind; it slips a little further below the intent at each hand-down */}
     <g opacity={goalVis}>
       <polyline points={[`${gx(0) - 95},${IY + drOff(0, t)}`, ...MON.slice(0, last + 1).map((_, i) => `${gx(i)},${IY + drOff(i, t)}`)].join(' ')} fill="none" stroke={DRIFT} strokeWidth={2.2} opacity={0.95} />
-      {mono(gx(0) + 78, IY + drOff(0, t) + 30, 'its goals', DRIFT, fadeAt(C_GOALS, C_EACH), 24)}
-      {mono(gx(0) + 78 + cw(10, 24), IY + drOff(0, t) + 30, '· drifted slightly', DRIFT, fadeAt(C_DRIFTED + 0.3, C_EACH), 24)}
     </g>
     {/* hand-downs: arcs gen i -> i+1. The first carries everything it hands down, in the drift ink */}
     {MON.slice(0, NG - 1).map((_, i) => { const a = mpos(i), b = mpos(i + 1), o = i === 0 ? ax : born[i + 1]; if (o <= 0) return null;
       const h = Math.min(50, (b.x - a.x) * 0.45), col = i === 0 && t < C_DRIFT ? STEEL : DRIFT, op = i === 0 && t < C_DRIFT ? 0.5 : 0.8 * outside;
       return <path key={i} d={`M ${a.x + 8} ${a.y - 46} Q ${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 46 - h} ${b.x - 6} ${b.y - 42}`} fill="none" stroke={col} strokeWidth={i === 0 ? 2 : 1.4} opacity={op * o} />; })}
     {mono((gx(0) + gx(1)) / 2, IY - 100, 'trains', STEEL, fadeAt(L_IN1, C_DRIFT), 22, 'middle')}
-    {RELAY_L.map((s, q) => mono((gx(0) + gx(1)) / 2, IY - 152 + q * 23, s, DRIFT, fadeAt(C_EVERY + q * 0.18, C_EACH), 22, 'middle'))}
-    {mono((gx(0) + gx(1)) / 2, IY - 178, 'everything it hands down:', '#B4D6E2', fadeAt(C_DRIFT, C_EACH), 22, 'middle')}
     {mono(gx(1) + 50, IY + DR[1] + 40, 'generation 2 learns it', DRIFT, fadeAt(C_LEARNS, C_EACH + 0.3), 24)}
     {/* gaps between generations: months -> weeks */}
     {gaps.map(([i, s, at]) => { const o = smooth(u01(t, Math.max(at, BORN[i + 1], W2(35.6)), Math.max(at, BORN[i + 1], W2(35.6)) + 0.3)); return o > 0 && <g key={i} opacity={o}>
@@ -349,14 +333,12 @@ const Lineage: React.FC<{t: number; L: number; mpos: (i: number) => {x: number; 
     <g opacity={fadeAt(C_MIS, C_VISIBLE)}>
       <line x1={nb.x + 60} x2={nb.x + 60} y1={IY} y2={IY + DR[NG - 1]} stroke={DRIFT} strokeWidth={2} />
       <line x1={nb.x + 54} x2={nb.x + 66} y1={IY} y2={IY} stroke={DRIFT} strokeWidth={2} /><line x1={nb.x + 54} x2={nb.x + 66} y1={IY + DR[NG - 1]} y2={IY + DR[NG - 1]} stroke={DRIFT} strokeWidth={2} />
-      {mono(nb.x + 76, IY + DR[NG - 1] / 2 + 12, 'misaligned', DRIFT, 1, 34)}
     </g>
     {/* "no reason to expect the problem to be visible from outside": what an outsider sees: every generation on target */}
     <g opacity={fadeAt(C_VISIBLE, C_EVEN)}>
       <rect x={AX0 - 120} y={IY + 22} width={AX1 - AX0 + 260} height={AY - IY - 30} fill="#000" opacity={0.8} />
       {MON.map((_, i) => <circle key={i} cx={gx(i)} cy={IY} r={RL[i] * 0.8} fill="none" stroke={STEEL} strokeWidth={1.2} opacity={0.7} />)}
     </g>
-    {mono(1870, 200, 'seen from outside: every generation looks on target', STEEL, fadeAt(C_OUTSIDE, C_EVEN), 26, 'end')}
     {/* header */}
   </g></svg></>;
 };

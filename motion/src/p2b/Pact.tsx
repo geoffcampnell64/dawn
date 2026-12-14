@@ -116,10 +116,5 @@ export const Pact: React.FC<{stage: Stage; at: number}> = ({stage, at}) => {
         <div style={{position: 'absolute', inset: 0, backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', opacity: dimI}}>{intlLeaf}</div>
       </div>
     </div>
-    <div style={{position: 'absolute', left: 110, top: 64, opacity: intro ? a(c.pact - 0.2) : 1}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 64, color: WHITE}}>The Pact</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>{stage === 'complete' && t > c.supp - 0.6 ? 'all of it built in time: a supposition' : "this film's proposal"}</div>
-    </div>
-    <Caption t="The Pact: this film's proposal (illustrative)." o={intro ? a(c.pact) : 1} since={intro ? t - c.pact : undefined} />
   </AbsoluteFill>;
 };

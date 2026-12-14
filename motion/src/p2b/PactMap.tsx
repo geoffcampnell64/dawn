@@ -101,7 +101,7 @@ export const PactMap: React.FC = () => {
   // streams from the US and China to each accepting country (alternating sources)
   const STREAMS = useMemo(() => others.map((p, i) => bow(i % 2 ? CN_C : US_C, p, 0.12)), [others]);
   // the climate panel sits over the Arctic (screen space, centre of the frame); each hub's green slice flows into its intake
-  const PNL = {x: 720, y: 290, w: 480, h: 290};
+  const PNL = {x: 720, y: 346, w: 480, h: 234};   // 14 Dec labels: panel title removed, the panel shrinks from the top (bottom and intake unchanged)
   const intake: V = [PNL.x + 10, PNL.y + PNL.h + 2];            // the panel takes the green stream in at its lower left
   const packets = (q: [V, V, V], n: number, speed: number, seed: number, draw: (x: number, y: number, o: number, k: number) => React.ReactNode, op: number) => op <= 0.01 ? null :
     Array.from({length: n}, (_, k) => { const ph = (t * speed + hash(k, seed)) % 1, [x, y] = qAt(q, ph); return draw(x, y, op * Math.min(1, Math.sin(ph * Math.PI) * 3), k); });
@@ -161,16 +161,11 @@ export const PactMap: React.FC = () => {
     <Lab x={ux + 40} y={uy - 150} t="United States" size={30} o={lab(AT + 0.3)} />
     <Lab x={cx - 40} y={cy - 150} t="China" size={30} c={t > c.china ? WHITE : '#E6E1D8'} o={lab(AT + 0.3)} right />
     {OTHERS.map((h, i) => { const [x, y] = P(h.lat, h.lon); return <Lab key={h.n} x={x + h.dx} y={y + h.dy - 12} t={h.lab} size={18} mono c={MIST} right={h.dx < 0} o={ringK(i) * (1 - 0.6 * siphon)} />; })}
-    <Lab x={ax} y={ay - 50} t="access: computing power, models, a share of revenue" size={24} center o={lab(c.acc + 0.3) * (1 - back) * (1 - lab(c.ctry))} />
-    <Lab x={vx} y={vy + 14} t="verification: chip accounting, inspected data centres" size={24} center o={lab(c.ver + 0.3) * (1 - back) * (1 - lab(c.ctry))} />
     {/* the three things that flow, each named once beside its glyph as it is said */}
     {[[c.comp, 'computing power', 'chip'], [c.models, 'capable models', 'model'], [c.rev, 'a share of the revenue', 'coin']].map(([at, s, g], i) => {
-      const o = lab((at as number) - 0.1) * (1 - back) * (1 - siphon);
+      const o = lab((at as number) - 0.1) * (1 - lab(c.sept - 0.2, 0.6));   // 14 Dec note 8: once hidden for the channel beat they stay hidden (no return before the panel)
       return <div key={s as string} style={{position: 'absolute', left: 760, top: 300 + 46 * i, display: 'flex', alignItems: 'center', gap: 14, opacity: o, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: WHITE, textShadow: '0 0 8px #000, 0 0 3px #000'}}>
         <svg width={26} height={26} style={{overflow: 'visible'}}>{g === 'chip' ? <Chip x={13} y={13} o={1} s={1.3} /> : g === 'model' ? <Model x={13} y={13} o={1} /> : <Coin x={13} y={13} o={1} />}</svg>{s}</div>; })}
-    <Lab x={hx} y={hy - 70} t="AI incident channel · agreed Sept 2026" size={30} c={WARM} center o={lab(c.agreed) * (1 - lab(c.fixed - 0.3, 0.5))} />
-    <Lab x={hx} y={hy - 30} t="US–China AI dialogue: incidents reported, government to government" size={20} mono c={MIST} center o={lab(c.chan + 0.3) * (1 - lab(c.fixed - 0.3, 0.5))} />
-    <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: lab(c.core)}}>The Pact's core · access in exchange for verification</div>
     </div>
     <Caption tr top={40} t={back > 0.5 ? 'US–China AI dialogue, September 2026: agreed AI incident channel. Map: NASA Blue Marble, north-polar view.' : "Illustrative (this film's proposal); data-centre regions approximate. Map: NASA Blue Marble, north-polar view."} since={back > 0.5 ? t - c.sept - 0.1 : t > c.fixed - 0.1 ? t - c.fixed + 0.1 : t - AT} />
   </AbsoluteFill>;
@@ -179,10 +174,8 @@ export const PactMap: React.FC = () => {
 // the climate share: what the diverted computing does (three rows, each fed by the green stream and visibly working)
 const ClimatePanel: React.FC<{x: number; y: number; w: number; h: number; o: number; t: number; c0: number}> = ({x, y, w, h, o, t, c0}) => {
   const row = (i: number) => smooth(u01(t, c0 + 0.5 * i, c0 + 0.5 * i + 0.5));
-  const RH = 62, top = 76;
+  const RH = 62, top = 20;
   return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, opacity: o, background: 'rgba(8,16,22,0.86)', outline: `1px solid ${GREEN}`}}>
-    <div style={{position: 'absolute', left: 20, top: 14, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: WHITE}}>climate work</div>
-    <div style={{position: 'absolute', left: 20, top: 52, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>a fixed share of every data centre's output</div>
     <svg width={w} height={h} style={{position: 'absolute', inset: 0}}>
       {/* the intake: green compute rising from below into a header bar that splits three ways */}
       {[0, 1, 2].map((i) => { const yy = top + 14 + i * RH + RH / 2, k = row(i); return <g key={i} opacity={k}>

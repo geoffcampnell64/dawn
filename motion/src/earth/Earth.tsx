@@ -15,6 +15,7 @@ uniform sampler2D day; uniform sampler2D night; uniform sampler2D heatLut;
 uniform float heat; uniform float heatR; uniform vec2 shift;
 uniform vec3 camPos; uniform mat3 camRot; uniform float fov; uniform float aspect;
 uniform vec3 sun; uniform float t; uniform float grade; uniform float lights; uniform float exposure; uniform float dawn;
+uniform vec4 coolW[3];                                         // cool wave: xyz = origin (Earth-fixed unit), w = radius (rad); w < 0 = off
 in vec2 vUv; out vec4 outColor;
 const float PI = 3.14159265;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -52,7 +53,13 @@ void main(){
     vec3 dayc = d * (lit * 1.25) + d * vec3(1., .45, .2) * twilight * .35;
     // city lights: warm sodium, only on the dark side, a faint flicker-free bloom from the mip
     float darkness = smoothstep(.08, -.12, mu);
-    vec3 cityL = nl * vec3(1., .62, .30) * 1.6 * lights * darkness;
+    // P2-010a (14 Dec): the city lights can change hands: inside a cool wave (ragged, region-like front) the same lights burn in
+    // the machine's cool colour at the same brightness
+    float cw = 0.;
+    for (int i = 0; i < 3; i++) if (coolW[i].w >= 0.) {
+      float ang = acos(clamp(dot(n, coolW[i].xyz), -1., 1.)) + .11 * sin(n.x * 7.3 + 1.) * sin(n.y * 6.1 + 2.) * sin(n.z * 5.7 + 3.) + .04 * sin(n.x * 23. + n.z * 19.);
+      cw = max(cw, smoothstep(coolW[i].w, coolW[i].w - .09, ang)); }
+    vec3 cityL = nl * mix(vec3(1., .62, .30), vec3(.40, .80, 1.05), cw) * 1.6 * lights * darkness;
     // atmosphere looking through the edge of the disc: haze builds toward the limb
     float view = clamp(dot(n, -rd), 0., 1.);
     float haze = pow(1. - view, 3.);
@@ -115,12 +122,13 @@ export type EarthProps = {
   dLon?: number; dSun?: number; dAlt?: number; dPitch?: number;   // change over the shot
   grade?: number; lights?: number; exposure?: number; dawn?: number;
   heat?: number; heatR?: number; shiftX?: number; shiftY?: number;   // heat vision (0..1), its bloom front (0 limb .. 1.3 all), lens shift (px)
+  coolWave?: {lat: number; lon: number; r: number}[];   // up to 3 waves turning city lights cool (r: radius in degrees, < 0 = not started)
 };
 
 export const Earth: React.FC<EarthProps> = ({
   lat = 30, lon = 20, alt = 0.08, pitch = 58, heading = 90, roll = 0, fov = 50,
   decl = -20, sunLon = 115, dLon = 3, dSun = 0, dAlt = 0, dPitch = 0, grade = 0.4, lights = 1, exposure = 1, dawn = 0,
-  heat = 0, heatR = 0, shiftX = 0, shiftY = 0,
+  heat = 0, heatR = 0, shiftX = 0, shiftY = 0, coolWave = [],
 }) => {
   const frame = useCurrentFrame(); const {durationInFrames} = useVideoConfig();
   const host = useRef<HTMLDivElement>(null);
@@ -131,7 +139,8 @@ export const Earth: React.FC<EarthProps> = ({
     const uni = {day: {value: null as THREE.Texture | null}, night: {value: null as THREE.Texture | null},
       camPos: {value: new THREE.Vector3()}, camRot: {value: new THREE.Matrix3()}, fov: {value: rad(fov)}, aspect: {value: W / H},
       sun: {value: new THREE.Vector3()}, t: {value: 0}, grade: {value: grade}, lights: {value: lights}, exposure: {value: exposure}, dawn: {value: dawn},
-      heat: {value: 0}, heatR: {value: 0}, shift: {value: new THREE.Vector2()}, heatLut: {value: heatTex()}};
+      heat: {value: 0}, heatR: {value: 0}, shift: {value: new THREE.Vector2()}, heatLut: {value: heatTex()},
+      coolW: {value: [0, 1, 2].map(() => new THREE.Vector4(0, 1, 0, -1))}};
     const mat = new THREE.ShaderMaterial({uniforms: uni, vertexShader: vert, fragmentShader: frag, glslVersion: THREE.GLSL3});
     const scene = new THREE.Scene(); scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
     return {renderer, scene, camera: new THREE.Camera(), uni};
@@ -166,7 +175,8 @@ export const Earth: React.FC<EarthProps> = ({
     rig.uni.sun.value.copy(unit(decl, sunLon + dSun * e));
     rig.uni.t.value = frame / 24; rig.uni.grade.value = grade; rig.uni.lights.value = lights; rig.uni.exposure.value = exposure; rig.uni.dawn.value = dawn;
     rig.uni.heat.value = heat; rig.uni.heatR.value = heatR; rig.uni.shift.value.set(shiftX / W, -shiftY / H);
+    rig.uni.coolW.value.forEach((v, i) => { const c = coolWave[i]; if (!c) { v.set(0, 1, 0, -1); return; } const d = unit(c.lat, c.lon); v.set(d.x, d.y, d.z, c.r < 0 ? -1 : rad(c.r)); });
     rig.renderer.render(rig.scene, rig.camera);
-  }, [frame, ready, rig, lat, lon, alt, pitch, heading, roll, decl, sunLon, dLon, dSun, dAlt, dPitch, durationInFrames, grade, lights, exposure, dawn, heat, heatR, shiftX, shiftY]);
+  }, [frame, ready, rig, lat, lon, alt, pitch, heading, roll, decl, sunLon, dLon, dSun, dAlt, dPitch, durationInFrames, grade, lights, exposure, dawn, heat, heatR, shiftX, shiftY, JSON.stringify(coolWave)]);
   return <AbsoluteFill style={{background: '#000'}}><div ref={host} style={{position: 'absolute', inset: 0}} /></AbsoluteFill>;
 };

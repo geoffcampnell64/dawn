@@ -104,24 +104,13 @@ export const Gate: React.FC = () => {
   </div>;
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <Head t="Pauses as a matter of course" sub="illustrative" />
     <div style={{position: 'absolute', left: CARD.x, top: CARD.y, width: CARD.w, height: 300, background: '#151922', outline: '1px solid rgba(175,183,194,0.45)'}}>
-      <div style={{position: 'absolute', left: 24, top: 16, fontFamily: F_MACHINE, fontSize: 22, letterSpacing: 4, color: MIST}}>RULES</div>
       {ruleRow(R1, c.writ, c.writ + 1.0, fire1, 1, 58)}
       {ruleRow(R2, c.broad, c.broad + 1.2, fire2, 2, 170)}
       {nFired > 0 && <div style={{position: 'absolute', right: 24, top: 16, fontFamily: F_MACHINE, fontSize: 22, color: WHITE}}>rule 1 fired: {nFired}×</div>}
     </div>
-    <div style={{position: 'absolute', left: X1 + 52, top: LINE - 28, fontFamily: F_MACHINE, fontSize: 22, lineHeight: 1.15, color: WHITE, opacity: 0.85}}>danger<br />line</div>
     {stems.map((s) => <React.Fragment key={s.label}>
       <div style={{position: 'absolute', left: s.x, top: LINE - 56, transform: 'translate(-50%, -100%)', textAlign: 'center', whiteSpace: 'pre', fontFamily: '"Archivo Variable", "Inter", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 26, lineHeight: 1.1, color: s.col}}>{s.label.replace(' ', '\n')}</div>
-      {s.cross && <Lab x={s.x} y={LINE - 176} t="paused" size={30} o={a(s.at + 0.15)} center />}
     </React.Fragment>)}
-    <Lab x={DIAL.x - DIAL.r - 12} y={DIAL.y - 34} t="slow" size={24} mono c={MIST} o={a(c.broad - 0.1)} right />
-    <Lab x={DIAL.x + DIAL.r + 12} y={DIAL.y - 34} t="full" size={24} mono c={MIST} o={a(c.broad - 0.1)} />
-    <Lab x={DIAL.x} y={DIAL.y + 28} t="pace of all AI development" size={28} o={a(c.broad - 0.1)} center />
-    <Lab x={590} y={700} t="safety tools" size={28} o={a(c.safety - 0.1)} />
-    <Lab x={590 + 310 * 0.8} y={790} t="ready" size={24} mono c={MIST} o={a(c.safety - 0.1)} center />
-    <Lab x={590} y={800} t="not ready" size={28} c={WHITE} o={a(c.arent)} />
-    <Caption t="Illustrative: this film's proposal for automatic pause rules" o={a(AT + 0.3)} since={t - AT - 0.3} />
   </AbsoluteFill>;
 };

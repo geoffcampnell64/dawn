@@ -21,7 +21,7 @@ import {Leaked, ReadLittle} from './Dec26';                  // 11 Dec L41 re-ta
 
 // real footage, graded with tools/gen/finish_clip.py into public/p2a (sources: docs/sources_P2.md)
 const Park: React.FC<ShotProps> = () => <Clip src="p2a/park_s24.mp4" push={0} origin="50% 55%" />;   // 12 Dec: the paced shot is 107 frames, the clip 106: played at 0.985 so it never holds its last frame
-const Grid: React.FC<ShotProps> = () => <AbsoluteFill><Clip src="p2a/grid.mp4" push={0} origin="55% 50%" /><Caption shade t="Transmission lines and a substation" plate /></AbsoluteFill>;
+const Grid: React.FC<ShotProps> = () => <AbsoluteFill><Clip src="p2a/grid.mp4" push={0} origin="55% 50%" /></AbsoluteFill>;   // 14 Dec labels audit: caption removed
 
 export type ShotProps = {at: number; dur: number};
 // a/b = start/end on the Part Two timeline (11 Dec re-takes). `w` = time warp for shots cut on an earlier take: [new Part time,
@@ -52,9 +52,7 @@ export const SHOTS: Shot[] = [
   {id: 'P2-009 approvals', a: OR, b: ANTH2, C: Approvals,                             // review 5 N20
     w: [[OR, 71.493], [pcue('L41', 'approving'), 73.72], [pcue('L41', 'longer') - 0.16, 75.0], [pcue('L41', 'approval'), 76.44], [ANTH2, 78.106]]},
   {id: 'P2-009b read very little', a: ANTH2, b: SOME, C: ReadLittle},                // 11 Dec: report p.11 + the reader under the agents' stream
-  {id: 'P2-010a catastrophe', a: SOME, b: PEOPLE, C: Catastrophe,                     // review 5 N21
-    w: [[SOME, 78.106], [pcue('L41', 'Some', 2), 78.275], [pcue('L41', 'others'), 80.995], [pcue('L41', 'takes'), 81.995], [pcue('L41', 'good'), 84.275],
-      [pcue('L41', 'using'), 86.195], [pcue('L41', 'each'), 87.395], [PEOPLE, 88.29]]},
+  {id: 'P2-010a catastrophe', a: SOME, b: PEOPLE, C: Catastrophe},                   // review 5 N21; 14 Dec D5: the lattice, timed on its own words (pcue), no warp
   {id: 'P2-010b park', a: PEOPLE, b: IN_SIM, C: Park, o: 88.29},
   {id: 'P2-011 racing', a: IN_SIM, b: END41, C: Racing,
     w: [[IN_SIM, 92.51], [pcue('L41', 'lost'), 96.12], [pcue('L41', 'nearly'), 96.915], [pcue('L41', 'half'), 97.235], [END41, 98.93]]},

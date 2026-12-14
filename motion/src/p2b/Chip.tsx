@@ -37,8 +37,6 @@ export const Chip: React.FC = () => {
       </AbsoluteFill>
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.78) 62%, rgba(0,0,0,0.9) 100%)', opacity: row(cWhere - 0.4)}} />
-    <Head t="Verification" sub="the international half" o={smooth(u01(t, cVer, cVer + 0.4))} />
-    <Lab x={CHIP.lx} y={CHIP.ly} t="the chip itself · an NVIDIA H100" o={smooth(u01(t, cChip, cChip + 0.4)) * (1 - smooth(u01(t, cWhere, cWhere + 0.4)))} />
     {/* the read-out: a hairline from the chip to the block */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <line x1={CHIP.px} y1={CHIP.py} x2={CHIP.px + (panelX - 20 - CHIP.px) * row(cWhere - 0.3)} y2={CHIP.py + (panelY + 40 - CHIP.py) * row(cWhere - 0.3)} stroke={WHITE} strokeWidth={1.2} opacity={0.8} />

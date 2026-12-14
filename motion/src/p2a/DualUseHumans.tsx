@@ -176,7 +176,6 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
         <div style={{position: 'absolute', left: 12, top: 284, ...mono(12, DIM)}}>♥ {(1200 + i * 731) % 9000} · ↗ {(300 + i * 211) % 2000}</div>
         <div style={{position: 'absolute', left: 12, top: 308, width: CW - 24, ...mono(16, EMB.hot)}}>for {who}</div>
       </div>; })}
-    <div style={{position: 'absolute', left: 520, top: 840, ...mono(22, MIST), opacity: toGrid * (1 - toWall) * u01(t, T_EACH, T_EACH + 0.3)}}>a different video for each of 8 viewers, all made to keep them home on Thursday</div>
     {/* the plan (machine work) */}
     <div style={{position: 'absolute', left: 110, top: 150, width: 380, height: 430, border: `1px solid ${DRIFT}`, background: 'rgba(0,20,28,0.6)', opacity: planOn, boxSizing: 'border-box', padding: 16}}>
       <div style={{...mono(16, DRIFT), marginBottom: 14}}>AI PLANNER · CAMPAIGN “THURSDAY”</div>
@@ -187,9 +186,7 @@ export const FeedsTailored: React.FC<{at: number; dur: number}> = ({at}) => {
     <div style={{position: 'absolute', left: 520, top: 582, ...mono(20, DIM), opacity: toWall}}>18,000 versions, one for each audience</div>
     {/* who runs it */}
     <canvas ref={fig} width={W} height={H} style={{position: 'absolute', inset: 0}} />
-    <div style={{position: 'absolute', left: 110, top: 650, ...mono(24, EMB.hot), opacity: u01(t, T_SMALL - 0.1, T_SMALL + 0.3)}}>now: a small group</div>
     <div style={{position: 'absolute', left: 110, top: 682, ...mono(18, DIM), opacity: u01(t, T_SMALL + 0.2, T_SMALL + 0.5)}}>+ the planner</div>
-    <div style={{position: 'absolute', left: 1010, top: 650, ...mono(24, EMB.hot), opacity: u01(t, T_STATES - 0.5, T_STATES - 0.1)}}>once: a state troll farm, hundreds of staff</div>
     {/* "one synthetic speaker, a video for each viewer": cut (text audit: restates L45) */}
     {/* "an AI plans the whole campaign": cut (text audit: restates L45) */}
     {/* "within reach of a small group": cut (text audit: restates L45) */}
@@ -225,7 +222,6 @@ export const Handover: React.FC<{at: number; dur: number}> = ({at, dur}) => {
   const nH = shown.filter((r) => r.who === 'H').length, nA = shown.length - nH;
   const seatAt = (i: number) => i === 0 ? T_RIV : i === SEATS.length - 1 ? T_KEEP : T_NO + 0.12 + (i - 1) * ((T_AFF + 0.5 - T_NO) / (SEATS.length - 2));
   const veto = 1 - u01(t, T_KEEP, T_KEEP + 0.3);
-  const final = u01(t, T_HANDS2 - 0.1, T_HANDS2 + 0.3);
   // incoming tracks on the threat board
   const tracks = useMemo(() => { const r = rng(55); return [...Array(60).keys()].map((i) => ({y: r(), sp: 0.5 + r(), t0: i < 6 ? -2 + r() * 2 : r() * 6, c: r()})); }, []);
   const nTr = (u: number) => u < T_RIV ? 6 : 6 + Math.floor(54 * smooth(u01(u, T_RIV, T_NO)));
@@ -276,7 +272,6 @@ export const Handover: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       <div style={{position: 'absolute', left: 18, top: 170, ...mono(15, '#fff', {lineHeight: '22px', paddingLeft: 8})}}>06:00</div>
       <div style={{position: 'absolute', left: 18, top: 210, ...mono(18, DIM)}}>time we have</div>
       <div style={{position: 'absolute', left: 18, top: 238, width: 860 * Math.min(1, win / 360) + 2, height: 22, background: win < 360 ? '#FF9A7A' : '#7FD6A0'}} />
-      <div style={{position: 'absolute', left: 18, top: 280, ...mono(20, '#FF9A7A'), opacity: u01(t, T_HANDS + 0.2, T_HANDS + 0.5)}}>too slow to decide in time · unless the system decides</div>
       <div style={{position: 'absolute', left: 18, top: 330, ...mono(16, DIM), opacity: u01(t, T_RIV, T_RIV + 0.3)}}>RIVAL · authority delegated to its AI</div>
     </div>
     {/* one seat per country */}
@@ -297,9 +292,7 @@ export const Handover: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     <canvas ref={fig} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <div style={{position: 'absolute', left: 320, top: 760, ...mono(18, veto > 0.5 ? EMB.hot : DIM), opacity: 0}}>.</div>
     <div style={{position: 'absolute', left: 1290, top: 64, ...mono(18, veto > 0.5 ? EMB.hot : DIM)}}>HUMAN VETO <span style={{border: `1px solid ${veto > 0.5 ? EMB.hot : DIM}`, padding: '0 8px'}}>{veto > 0.5 ? 'ARMED' : 'BYPASSED'}</span></div>
-    <div style={{position: 'absolute', left: 0, top: 360, width: W, textAlign: 'center', opacity: final}}>
-      <span style={{...mono(54, DRIFT), background: 'rgba(7,9,12,0.92)', padding: '18px 36px', border: `2px solid ${DRIFT}`}}>COMMAND AUTHORITY: <span style={{color: EMB.hot, textDecoration: 'line-through'}}>HUMAN</span> → AI</span>
-    </div>
+    {/* 14 Dec labels audit (UNSURE, director: remove): the COMMAND AUTHORITY: HUMAN -> AI banner is cut; the console's HUMAN VETO: BYPASSED carries it */}
     <Caption tr top={196} maxW={700} t="Illustrative: invented countries, systems and timings" o={0} />
   </AbsoluteFill>;
 };

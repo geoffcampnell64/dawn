@@ -279,8 +279,6 @@ export const FeedbackLoop: React.FC = () => {
         {[[0, 'start'], [4, '1 month'], [8, '2 months'], [12, '3 months']].map(([w, t]) => <Tag key={t as string} x={xp(w as number)} y={P.b + 40} t={t as string} size={26} c={K.mist} mono anchor="middle" />)}
         </g>
       {/* the ring, the generation and its lap time, the value reached */}
-      <KT x={right ? lx : rx - rr - 30} y={ry - 92} t="one lap = one generation's work" size={26} mono c={K.mist} anchor={right ? 'start' : 'end'} o={lab(T_SAY) * (1 - lab(T_KEYOUT, 0.3))} />
-      {lapTxt && <KT x={right ? lx : rx - rr - 30} y={ry + 50} t={lapTxt} size={28} mono anchor={right ? 'start' : 'end'} o={labA} />}
       {landed > 0 && <KT x={hx + (hx < 1500 ? 24 : -24)} y={hy + 14} t={valTxt} size={42} mono anchor={hx < 1500 ? 'start' : 'end'} o={labA} />}
       {/* the limit */}
       {limA > 0 && <g opacity={limA}>

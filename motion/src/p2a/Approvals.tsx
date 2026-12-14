@@ -130,10 +130,5 @@ export const Approvals: React.FC<{at: number}> = ({at = AT}) => {
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     <div style={{position: 'absolute', inset: 0, clipPath: 'inset(150px 0 545px 0)'}}>{rows}</div>
-    <div style={{position: 'absolute', left: x0, top: 100, fontFamily: F_MACHINE, fontSize: 24, color: MIST}}>decisions proposed by the system</div>
-    <div style={{position: 'absolute', left: signX, top: 100, fontFamily: F_MACHINE, fontSize: 24, color: EMB.hot}}>human sign-off</div>
-    <div style={{position: 'absolute', left: XS - 70, top: 520, fontFamily: F_MACHINE, fontSize: 22, color: '#A6CFDD'}}>the system</div>
-    <div style={{position: 'absolute', left: XR2 - 160, top: DESK + 34, fontFamily: F_MACHINE, fontSize: 22, color: EMB.hot, whiteSpace: 'nowrap'}}>the people nominally in charge</div>
-    <Caption t="Illustrative" o={0.8} top={44} />
   </AbsoluteFill>;
 };

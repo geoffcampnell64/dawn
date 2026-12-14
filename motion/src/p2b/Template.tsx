@@ -69,19 +69,10 @@ export const Template: React.FC = () => {
   const [tx, ty] = P(tip.x, tip.y);
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <Head t="A template" sub="the encryption episode, late 2026" />
-    <div style={{position: 'absolute', right: W - 860, top: 826, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>AI development</div>{/* G9: beside the trunk's base, not under it */}
     {labels.map((l) => { if (!l) return null; const [x, y] = P(l.x, l.y);
       return <div key={l.label} style={{position: 'absolute', ...(l.left ? {right: W - x + 34} : {left: x + 34}), top: y - 22, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 12px #000',
         fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 30, color: l.ink, whiteSpace: 'nowrap', opacity: 0.95 * a(0.2, 0.6) * smooth(u01(clock[l.k + 1] / l.full, 0.7, 0.86))}}>{l.label}</div>; })}
-    <div style={{position: 'absolute', right: W - P(WALL_X + 10, 0)[0], top: P(0, WALL_T)[1] - 44, fontFamily: F_MACHINE, fontSize: 24, color: STEEL}}>encryption in use</div>
-    <Lab2 x={960} y={828} t="a dangerous capability" o={a(c.cap)} />
-    <div style={{position: 'absolute', left: 960, top: 836, fontFamily: F_MACHINE, fontSize: 22, color: DANGER_COL, opacity: 0.9 * a(c.cap + 0.3), textShadow: HALO}}>breaking encryption</div>
-    <Lab2 x={tx - 150} y={ty - 96} t="paused" o={a(c.pause)} />
-    <div style={{position: 'absolute', left: tx - 150, top: ty - 92, opacity: a(c.pause + 0.3), fontFamily: F_MACHINE, fontSize: 22, color: MIST, lineHeight: 1.3, textShadow: HALO}}>the NSA asked two labs<br />to pause (New York Times)</div>
-    <Lab2 x={P(WALL_X, 0)[0] - 60} y={530} t="defences upgraded" o={a(c.up - 0.1)} right />
     <div style={{position: 'absolute', right: W - P(WALL_X, 0)[0] + 60, top: 540, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: a(c.up + 0.3), whiteSpace: 'nowrap'}}>post-quantum encryption<br />(NSA advisory, 2 Dec 2026)</div>
-    <Lab2 x={110} y={794} t="the rest of AI development carries on" o={a(c.rest)} />
     <Caption tr top={40} t="Illustrative: capabilities as branches of one network · sources: Anthropic research post · NSA advisory, 2 Dec 2026 · the pause request as reported by the New York Times" o={a(0.3)} since={t - 0.3} />
   </AbsoluteFill>;
 };

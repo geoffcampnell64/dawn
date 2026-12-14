@@ -57,7 +57,6 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
       {loose > 0 && <g opacity={loose}>
         <line x1={xp(bLo)} x2={xp(bLo)} y1={Y0 - 60} y2={MARKS[2].y + 40} stroke={K.white} strokeWidth={1.5} strokeDasharray="6 6" />
         <line x1={xp(bHi)} x2={xp(bHi)} y1={Y0 - 60} y2={MARKS[2].y + 40} stroke={K.white} strokeWidth={1.5} strokeDasharray="6 6" />
-        <Tag x={xp(40)} y={Y0 - 120} t="not fixed yet" size={30} />
       </g>}
       {/* Geoff 14 Dec (#19, "cook harder"): the odds as the film's own coin. Twenty coins under the strip, one per 5 points of the axis
           (1 coin = a 1-in-20 chance). On "one in ten ... one in four" the first two turn to the skull face, and the next three, the
@@ -74,7 +73,6 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
       <line x1={L} x2={L + (R - L) * draw} y1={Y0} y2={Y0} stroke={K.white} strokeWidth={2} />
       {[0, 10, 25, 50, 75, 100].map((p) => draw >= p / 100 && <g key={p}><line x1={xp(p)} x2={xp(p)} y1={Y0} y2={Y0 + 12} stroke={K.mist} /><Tag x={xp(p)} y={Y0 - 18} t={`${p}%`} size={20} c={K.mist} mono anchor="middle" /></g>)}
       <Tag x={L} y={Y0 - 70} t="estimated chance of disaster" size={30} />
-      <g opacity={snap((T - cPrec) / 0.3) * (1 - snap((T - cEst) / 0.4))}><Tag x={xp(50)} y={Y0 - 120} t="no one can calculate it precisely" size={30} anchor="middle" /></g>
       {MARKS.map((m, i) => { const n = nameA(i), v = valA(i); if (n <= 0) return null; return <g key={i}>
         <g opacity={v}>
           {m.hi > m.lo && <line x1={xp(m.lo)} x2={xp(m.hi)} y1={m.y} y2={m.y} stroke={K.white} strokeWidth={3} />}
@@ -86,7 +84,6 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
           {`${m.who} · ${m.when}`}<tspan opacity={v}>{` · ${range(m)}`}</tspan>
         </text>
       </g>; })}
-      <g opacity={snap((T - cOpt) / 0.3)}><text x={1330} y={Y0 + 199} fontSize={22} fill={K.mist} fontFamily={F_MACHINE}>among the most optimistic</text></g>
       {band > 0.98 && <g><Tag x={xp(10)} y={Y0 - 120} t="1 in 10" size={30} anchor="middle" /><Tag x={xp(25)} y={Y0 - 120} t="1 in 4" size={30} anchor="middle" /></g>}
       {br > 0 && <g opacity={br}><circle cx={xp(0)} cy={Y0 + 330} r={8} fill={K.white} /><Tag x={xp(0) + 24} y={Y0 + 338} t="a bridge, as designed: about 1 in 14,000 over 50 years" size={24} /></g>}
       {air > 0 && <g opacity={air}><circle cx={xp(0)} cy={Y0 + 380} r={8} fill={K.white} /><Tag x={xp(0) + 24} y={Y0 + 388} t="an airliner flight: about 1 in 17 million" size={24} /></g>}

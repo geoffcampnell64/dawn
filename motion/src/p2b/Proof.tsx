@@ -52,11 +52,6 @@ export const Proof: React.FC = () => {
     {/* the stamp: lands on the face on "passed" */}
     <div style={{position: 'absolute', left: x + s / 2, top: y + s / 2 - 30, transform: `translate(-50%, -50%) rotate(-9deg) scale(${1.6 - 0.6 * stamp})`, opacity: stamp,
       border: `5px solid ${EMB.hot}`, padding: '6px 26px', fontFamily: F_NARRATOR, fontWeight: 600, fontStretch: '125%', fontSize: 64, letterSpacing: 6, color: EMB.hot}}>PASSED</div>
-    <Head t="Proof without disclosure" sub="a sealed test result" o={a(cLab - 0.5)} />
-    <Lab x={x + s / 2 + d / 2} y={y - d * 0.6 - 56} t="a lab's model" size={30} center o={a(cModel - 0.2)} />
-    <Lab x={TC.x} y={TC.y + TC.h + 14} t="agreed by both sides" size={22} mono c={EMB.hot} o={a(cAgreed)} />
-    <Lab x={x + s / 2} y={y + s + 26} t="weights, code, data: never revealed" size={22} mono c={WHITE} center o={shut} />
-    <Lab x={SL.x} y={SL.y + 96} t="the other side checks the proof" size={20} mono c={MIST} o={a(cItself)} />
     <Caption t="Illustrative. Cryptographic proofs (e.g. zero-knowledge proofs) can show a model passed an agreed test without revealing it (US–China verification paper, SAIF et al., Nov 2026)." o={a(AT, 0.3)} since={t - AT} />
   </AbsoluteFill>;
 };

@@ -6,7 +6,7 @@
 //     own dot above its year (joined by a hairline); the 2022 and 2026 relief is inside the paid amount and said so.
 //  2. "a resource far larger": one square = the whole Alaska Permanent Fund ($91.9 bn); one year of the world's labour income
 //     (≈ $58 tn) is counted out in the same squares, ≈ 636 of them, filling out from the first. One unit, nothing to misread.
-import React from 'react';
+import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
 import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, smooth, u01, useT, D49, D55, ws} from './kit';
@@ -23,10 +23,40 @@ const P = {l: 230, r: 1590, t: 300, b: 800}, YMAX = 3500;   // year labels end a
 // APFC: audited total fund balance $91.9 bn at 30 Jun 2026 (APFC press release, 2 Sep 2026). World labour income 2024 (estimate):
 // ILOSTAT labour income share of GDP, World, 2024 = 52.5% (SDG_1041_NOC_RT_A) x World Bank world GDP 2024 ≈ $111.3 tn = ≈ $58.4 tn.
 const APF = 91.9e9, LABOUR = 0.525 * 111.3e12, NSQ = Math.round(LABOUR / APF);    // 636 squares
+// 14 Dec note 10 (D6): the area is BANKNOTE ENGRAVING (guilloche), not an oil slick: the dividend is money. Two families of
+// fine sine lines in counter-phase (they interlace into the lens mesh of a note's lathe work), each line's amplitude swelling
+// along x like a rope border, plus one rosette (sixteen phase-shifted polar sine curves) low in the area. Hairlines in the
+// line's own steel, fading toward the baseline; the payments line stays clean on top.
+const guilloche = () => {
+  const out: string[] = [], W = P.r - P.l, H = P.b - P.t + 20;
+  for (let fam = 0; fam < 2; fam++) for (let i = 0; i * 13 < H; i++) {
+    const y0 = P.t - 10 + i * 13, ph = fam * Math.PI + i * 0.42;
+    let d = '';
+    for (let k = 0; k <= 340; k++) { const xx = P.l + (k / 340) * W, u = (xx - P.l) / W;
+      const A = 9 + 4 * Math.sin(u * Math.PI * 7 + i * 0.25);
+      d += (k ? 'L' : 'M') + xx.toFixed(1) + ' ' + (y0 + A * Math.sin(u * W / 64 * 2 * Math.PI + ph)).toFixed(1); }
+    out.push(d);
+  }
+  return out;
+};
+const rosette = (cx: number, cy: number, R: number) => {
+  const out: string[] = [];
+  for (let j = 0; j < 14; j++) { let d = ''; const ph = (j / 14) * 2 * Math.PI;     // one period of the 14-lobe wave: a wreath
+    for (let k = 0; k <= 720; k++) { const th = (k / 720) * 2 * Math.PI, r = R * (0.74 + 0.16 * Math.sin(14 * th + ph) + 0.06 * Math.sin(42 * th - 3 * ph));
+      d += (k ? 'L' : 'M') + (cx + r * Math.cos(th)).toFixed(1) + ' ' + (cy + r * Math.sin(th)).toFixed(1); }
+    out.push(d + 'Z'); }
+  for (let j = 0; j < 10; j++) { let d = ''; const ph = (j / 10) * 2 * Math.PI;       // the inner rosette: 9 lobes, interlaced
+    for (let k = 0; k <= 480; k++) { const th = (k / 480) * 2 * Math.PI, r = R * 0.46 * (0.66 + 0.3 * Math.sin(9 * th + ph));
+      d += (k ? 'L' : 'M') + (cx + r * Math.cos(th)).toFixed(1) + ' ' + (cy + r * Math.sin(th)).toFixed(1); }
+    out.push(d + 'Z'); }
+  return out;
+};
 const G = {cols: 36, cell: 24, gap: 4, x: 456, y: 300};      // 18 rows: y 300 -> 804; labels above and below end by y 840
 
 export const Pfd: React.FC = () => {
   const t = useT(AT);
+  const RC = [P.l + (P.r - P.l) * 18 / 44, P.b - 128, 118];   // the medallion: centred under 2000, the area's tallest early stretch
+  const engr = useMemo(guilloche, []), rose = useMemo(() => rosette(RC[0], RC[1], RC[2]), []); // eslint-disable-line
   const cBooms = cue('L59', 'booms'), cBusts = cue('L59', 'busts'), cAI = cue('L59', 'dividend', 3) - 0.48, cSame = cue('L59', 'same', 1), cRes = cue('L59', 'resource'), cLarger = cue('L59', 'larger');
   const N = PFD.length, x = (i: number) => P.l + (i / (N - 1)) * (P.r - P.l), y = (v: number) => P.b - (v / YMAX) * (P.b - P.t);
   const draw = (N - 1) * smooth(u01(t, AT + 0.1, cBooms + 0.3));      // years drawn so far (continuous)
@@ -44,33 +74,21 @@ export const Pfd: React.FC = () => {
         {[0, 1000, 2000, 3000].map((v) => <g key={v}><line x1={P.l} x2={P.r} y1={y(v)} y2={y(v)} stroke={MIST} strokeWidth={v ? 0.6 : 1.2} opacity={v ? 0.3 : 0.8} />
           <text x={P.l - 14} y={y(v) + 7} fill={MIST} fontSize={20} textAnchor="end" fontFamily="IBM Plex Mono">${v.toLocaleString('en-US')}</text></g>)}
         {PFD.map(([yr], i) => (yr % 4 === 2 || yr === 2026) && <text key={yr} x={x(i)} y={P.b + 34} fill={yr === 2026 ? WHITE : MIST} fontSize={18} textAnchor="middle" fontFamily="IBM Plex Mono">{yr}</text>)}
-        {/* sparkle (#36): the dividend is paid out of North Slope oil. Under the line, crude: near-black, warm-brown in its depth,
-            lit at the surface, with a thin oil-film sheen just below the line (the payments float on the resource) */}
         <defs>
-          <linearGradient id="pfdOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5A3E26" /><stop offset="0.12" stopColor="#2E1F14" /><stop offset="0.5" stopColor="#140D08" /><stop offset="1" stopColor="#070504" /></linearGradient>
-          <linearGradient id="pfdSheen" gradientUnits="userSpaceOnUse" x1={P.l} y1={0} x2={P.r} y2={0}>
-            <stop offset="0" stopColor="#5E4AB2" /><stop offset="0.3" stopColor="#2A8FA6" /><stop offset="0.55" stopColor="#D6B25A" /><stop offset="0.8" stopColor="#B0507A" /><stop offset="1" stopColor="#5E4AB2" /></linearGradient>
-          <filter id="pfdSoft" x="-2%" y="-20%" width="104%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
-          {/* Geoff 14 Dec: "oil, iridescent". A thin-film slick: one noise field mapped through a rainbow table (violet, blue, teal, green,
-              gold, magenta) the way an oil film colours light, brightest at the surface and fading into the black crude below */}
-          <filter id="pfdSlick" filterUnits="userSpaceOnUse" x={P.l} y={P.t - 40} width={P.r - P.l + 40} height={P.b - P.t + 60}>
-            <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.009" numOctaves={3} seed={17} />
-            <feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" />
-            <feComponentTransfer>
-              <feFuncR type="table" tableValues="0.35 0.10 0.05 0.25 0.95 0.85 0.45 0.10 0.30" />
-              <feFuncG type="table" tableValues="0.10 0.30 0.75 0.85 0.80 0.25 0.10 0.55 0.10" />
-              <feFuncB type="table" tableValues="0.80 0.95 0.70 0.25 0.15 0.55 0.85 0.85 0.75" /></feComponentTransfer>
-          </filter>
-          <linearGradient id="pfdSlickFade" gradientUnits="userSpaceOnUse" x1={0} y1={P.t} x2={0} y2={P.b}><stop offset="0" stopColor="#FFF" stopOpacity={0.95} /><stop offset="0.55" stopColor="#FFF" stopOpacity={0.55} /><stop offset="1" stopColor="#FFF" stopOpacity={0.12} /></linearGradient>
-          <mask id="pfdSlickMask" maskUnits="userSpaceOnUse" x={0} y={0} width={1920} height={1080}><rect x={0} y={0} width={1920} height={1080} fill="url(#pfdSlickFade)" /></mask>
+          <linearGradient id="pfdBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1B1F26" /><stop offset="0.5" stopColor="#0C0E12" /><stop offset="1" stopColor="#050607" /></linearGradient>
+          <linearGradient id="pfdEngrFade" gradientUnits="userSpaceOnUse" x1={0} y1={P.t} x2={0} y2={P.b}><stop offset="0" stopColor="#FFF" stopOpacity={1} /><stop offset="0.6" stopColor="#FFF" stopOpacity={0.62} /><stop offset="1" stopColor="#FFF" stopOpacity={0.25} /></linearGradient>
+          <mask id="pfdEngrMask" maskUnits="userSpaceOnUse" x={0} y={0} width={1920} height={1080}><rect x={0} y={0} width={1920} height={1080} fill="url(#pfdEngrFade)" /></mask>
         </defs>
         {draw > 0.05 && (() => { const xe = draw >= N - 1 ? x(N - 1) : x(Math.floor(draw)) + (x(Math.floor(draw) + 1) - x(Math.floor(draw))) * (draw - Math.floor(draw)); const area = d + `L${xe.toFixed(1)} ${P.b}L${x(0)} ${P.b}Z`;
-          return <><path d={area} fill="url(#pfdOil)" opacity={0.95} />
+          return <><path d={area} fill="url(#pfdBase)" />
             <clipPath id="pfdArea"><path d={area} /></clipPath>
-            <g clipPath="url(#pfdArea)" mask="url(#pfdSlickMask)" style={{mixBlendMode: 'screen'}} opacity={0.62}>
-              <g transform={`translate(${(-(t - AT) * 4).toFixed(1)} 0)`}><rect x={P.l} y={P.t - 40} width={P.r - P.l + 40} height={P.b - P.t + 60} filter="url(#pfdSlick)" /></g></g>
+            <g clipPath="url(#pfdArea)" mask="url(#pfdEngrMask)" fill="none" stroke={STEEL} strokeWidth={0.9}>
+              <g opacity={0.6}>{engr.map((p, i) => <path key={i} d={p} />)}</g>
+              <circle cx={RC[0]} cy={RC[1]} r={RC[2] * 0.99} fill="#0E1015" stroke="none" />
+              <circle cx={RC[0]} cy={RC[1]} r={RC[2] * 0.99} opacity={0.7} />
+              <g opacity={0.75} strokeWidth={0.9}>{rose.map((p, i) => <path key={i} d={p} />)}</g></g>
             {[1000, 2000, 3000].map((v) => <line key={v} x1={P.l} x2={P.r} y1={y(v)} y2={y(v)} stroke={MIST} strokeWidth={0.6} opacity={0.22} />)}
-            <path d={d} fill="none" stroke="url(#pfdSheen)" strokeWidth={12} opacity={0.42} filter="url(#pfdSoft)" transform="translate(0 8)" /></>; })()}
+</>; })()}
         <path d={d} fill="none" stroke={STEEL} strokeWidth={2.5} strokeLinejoin="round" />
         {PFD.map(([yr, v], i) => i <= draw && <circle key={yr} cx={x(i)} cy={y(v)} r={yr === 2026 ? 6 : 4.5} fill={yr === 2026 ? WHITE : STEEL} stroke="#000" strokeWidth={2} />)}
         {/* 2008: the one-off rebate paid on top (a separate payment, its own dot) */}
@@ -86,12 +104,10 @@ export const Pfd: React.FC = () => {
       <Lab x={x(i08) - 14} y={y(PFD[i08][1] + REBATE_2008) - 14} t="2008: + $1,200 one-off rebate" size={18} mono c={MIST} right o={a(cBooms + 0.2)} />
       <Lab x={P.r + 14} y={y(1200) - 14} t="2026: $1,200" size={18} mono c={WHITE} o={a(cBooms + 0.3)} />
       <Lab x={P.r + 14} y={y(1200) + 10} t={RELIEF[2026]} size={16} mono c={MIST} o={a(cBooms + 0.3)} />
-      <Lab x={P.l + 20} y={P.t - 70} t="paid to every resident, every year since 1982" size={30} o={a(AT + 0.3, 0.5)} />
       <Head t="Alaska's dividend" sub="US dollars per person, nominal · linear axis" />
       <Caption t="Alaska Permanent Fund Dividend, pfd.alaska.gov (payment per resident, 1982-2026). One-off energy payments marked." />
     </div>
     {zIn > 0 && <div style={{position: 'absolute', inset: 0, opacity: zIn}}>
-      <Head t="A far larger resource" sub="one unit, counted out" />
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
         <defs><linearGradient id="ingotE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F6A25A" /><stop offset="0.5" stopColor={EMB.ember} /><stop offset="1" stopColor="#7A2A12" /></linearGradient>
           <linearGradient id="ingotS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E4E9EF" /><stop offset="0.5" stopColor={STEEL} /><stop offset="1" stopColor="#4A5260" /></linearGradient></defs>

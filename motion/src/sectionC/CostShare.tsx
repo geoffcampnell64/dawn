@@ -6,7 +6,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
-import {Caption, INKS, cue, drawLive, lin, makeLive, smooth, snap, useCanvas, useT} from '../sectionB/kit';
+import {Caption, INKS, cue, hash, lin, smooth, snap, useCanvas, useT} from '../sectionB/kit';
 
 const ROBOT = INKS[5];
 // Apollo front frame (motion/public/sectionC/c4_hum/0001.png, 512 px): joint centres in source px, marked approximately
@@ -20,6 +20,39 @@ const S = 1.6, CX = 440, TOP = 215;           // shown at 1.6x (clear of the tit
 const sx = (x: number) => CX + (x - 257) * S, sy = (y: number) => TOP + (y - 28) * S;
 const BAR = {x: 880, y: 500, w: 880, h: 120};
 
+// 14 Dec note 4 (D6): the joints' share is MACHINED STEEL (why joints are expensive: precision manufacturing), not the machine-
+// mind web. Drawn once into an offscreen canvas the size of the bar: brushed grain (noise stretched along x), a cylindrical
+// light profile, a slight cool cast toward the joints' mint, and a fine cut rack of gear teeth along the top and bottom edges
+// with lit flanks. A slow specular sweep is added per frame.
+const steelTexture = (w: number, h: number) => {
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d')!, img = ctx.createImageData(w, h), d = img.data;
+  const vn = (x: number, row: number) => { const i = Math.floor(x), f = x - i, k = f * f * (3 - 2 * f); return hash(i, row) * (1 - k) + hash(i + 1, row) * k; };
+  const TOOTH = 9, PITCH = 11;                                       // rack strip height / tooth pitch (px)
+  for (let y = 0; y < h; y++) {
+    const v = y / (h - 1), light = 0.36 + 0.42 * Math.exp(-(((v - 0.3) / 0.2) ** 2)) + 0.1 * Math.exp(-(((v - 0.78) / 0.08) ** 2)) - 0.12 * v;
+    const rowA = hash(y, 3) - 0.5, rowB = hash(y >> 1, 7) - 0.5, ph = hash(y, 11) * 50;
+    for (let x = 0; x < w; x++) {
+      let L = light + 0.07 * rowA + 0.05 * rowB + 0.06 * (vn(x / 70 + ph, y) - 0.5) + 0.025 * (vn(x / 9 + ph, y + 999) - 0.5);
+      // the racks: trapezoid teeth (flat tops, 20° flanks); gaps dark, flanks catch the light on one side
+      const edge = y < TOOTH ? y : y >= h - TOOTH ? h - 1 - y : -1;
+      if (edge >= 0) {
+        const depth = 1 - edge / TOOTH, half = PITCH * (0.27 + 0.18 * depth), u = ((x % PITCH) + PITCH) % PITCH - PITCH / 2;
+        if (Math.abs(u) > half) L = 0.07 + 0.05 * depth;                                   // gap between teeth
+        else if (Math.abs(u) > half - 1.2) L = u < 0 ? 0.82 : 0.28;                         // flanks: lit / shaded
+        else L = 0.5 + 0.2 * (1 - depth) + 0.04 * rowA;                                  // tooth face
+      }
+      if (y === TOOTH || y === h - 1 - TOOTH) L = 0.12;                                     // the cut line under the rack
+      if (y === TOOTH + 1 || y === h - 2 - TOOTH) L = Math.min(1, L + 0.25);               // its lit lip
+      L = Math.max(0, Math.min(1, L));
+      const o = (y * w + x) * 4;
+      d[o] = 205 * L + 8; d[o + 1] = 222 * L + 10; d[o + 2] = 224 * L + 12; d[o + 3] = 255;   // steel, a hair toward mint
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return cv;
+};
+
 export const CostShare: React.FC<{t0: number}> = ({t0}) => {
   const T = useT(t0);
   const cJ = cue('L31', 'joints'), cMake = cue('L31', 'make'), cHalf = cue('L31', 'half'), cCost = cue('L31', 'costs', 1, true);
@@ -28,10 +61,18 @@ export const CostShare: React.FC<{t0: number}> = ({t0}) => {
   const barA = snap((T - cMake + 0.1) / 0.35);
   const share = 0.5 * smooth(lin(T, cMake + 0.15, cHalf + 0.3));
   const halfA = snap((T - cHalf) / 0.3);
-  const web = useMemo(() => makeLive([{x: BAR.x, y: BAR.y, w: BAR.w / 2, h: BAR.h}], 2.4, 23), []);
+  const steel = useMemo(() => steelTexture(BAR.w, BAR.h), []);
   const canvas = useCanvas((ctx) => {
-    if (share > 0) { ctx.globalAlpha = 0.2; ctx.fillStyle = ROBOT; ctx.fillRect(BAR.x, BAR.y, BAR.w * share, BAR.h); ctx.globalAlpha = 1; }
-    drawLive(ctx, web, T, (x) => x <= BAR.x + BAR.w * share, 1, true);
+    const fw = BAR.w * share;
+    if (fw > 0.5) {
+      ctx.save(); ctx.beginPath(); ctx.rect(BAR.x, BAR.y, fw, BAR.h); ctx.clip();
+      ctx.globalAlpha = 0.92; ctx.drawImage(steel, BAR.x, BAR.y); ctx.globalAlpha = 1;
+      // a soft specular sweep crosses the steel once, slowly (light on a turning part)
+      const sx0 = BAR.x - 160 + (BAR.w * 0.5 + 320) * lin(T, cMake, cCost + 1.2), g = ctx.createLinearGradient(sx0 - 110, 0, sx0 + 110, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(235,250,246,0.16)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(BAR.x, BAR.y, fw, BAR.h);
+      ctx.restore();
+    }
     // hairlines: every joint to the joints' share of the bill (they draw on "make up")
     const d = smooth(lin(T, cMake, cMake + 0.8));
     if (d > 0) {
@@ -56,10 +97,6 @@ export const CostShare: React.FC<{t0: number}> = ({t0}) => {
     </AbsoluteFill>
     {canvas}
     <Svg>
-      <g opacity={snap((T - cJ) / 0.3)}>
-        <Tag x={sx(342) + 60} y={sy(120) - 40} t="the joints" size={28} c={ROBOT} />
-        <Tag x={sx(342) + 60} y={sy(120) - 8} t="each one an actuator: motor, gearbox, sensor" size={20} c={K.mist} mono />
-      </g>
       <g opacity={barA}>
         <rect x={BAR.x} y={BAR.y} width={BAR.w} height={BAR.h} fill="none" stroke={K.white} strokeWidth={1.5} />
         <line x1={BAR.x + BAR.w * share} x2={BAR.x + BAR.w * share} y1={BAR.y} y2={BAR.y + BAR.h} stroke={ROBOT} strokeWidth={3} />

@@ -81,7 +81,6 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
       const x = PIV[0] + (fx - PIV[0]) * 6, y = PIV[1] + (fy - PIV[1]) * 6;
       if (x > -60 && x < W + 60 && y > -60 && y < H + 60) continue;        // the k = 1 frame stays clear
       if (fx > 1220 && fx < 1700 && fy < 312) continue;                      // the networks' board and its label
-      if (fx > 1600 && fy < 110) continue;                                 // "illustrative"
       a.push([x, y, v, ph]);
     }
     return a;
@@ -302,19 +301,8 @@ export const Crowd: React.FC<{t0: number}> = ({t0}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Svg>
-      <g opacity={smooth(lin(u, c.crowd + 0.3, c.crowd + 0.8)) * near}><Tag x={BP.x + 78} y={290} t="24 people" size={30} c={EMBER[4]} mono anchor="middle" /></g>
       <g opacity={smooth(lin(u, c.because + 0.8, c.because + 1.3)) * near}><Tag x={BM.x + 78} y={290} t={nShown ? `${nShown.toLocaleString('en-US')} AI copies` : '24 AI copies'} size={30} c={K.white} mono anchor="middle" /></g>
-      <g opacity={boardA * fa(c.once, c.hour - 0.2)}><Tag x={962} y={168} t="the same problem" size={28} c={K.mist} mono anchor="middle" /></g>
-      <g opacity={fa(c.hour, c.hourEnd + 0.6)}><Tag x={962} y={168} t="one hour" size={28} c={K.white} mono anchor="middle" /></g>
-      {/* QA 12 Dec: the trainee's line lifted out of the subtitle band (was y 937), and the copy's line moved beside its network (it sat on
-          the decades bar and on this line) */}
-      <g opacity={fa(c.skip, c.mil) * near}><Tag x={TRX - 40} y={TRY + 52} t="decades of training (time-lapse)" size={28} c={K.mist} mono anchor="middle" /></g>
-      <g opacity={fa(c.dec, c.copy - 0.2)}><Tag x={mindXY(NB)[0] + mindXY(NB)[2] + 24} y={mindXY(NB)[1] + 10} t="a copy: no training" size={28} c={K.mist} mono /></g>
-      <g opacity={fa(c.copy, c.mil + 1.6)}><Tag x={962} y={330} t="each new copy starts with everything learned" size={28} c={LIME} mono anchor="middle" /></g>
-      <g opacity={fa(c.mil + 0.8, 99)}><Tag x={BP.x + 78} y={290} t="24 people" size={30} c={EMBER[4]} mono anchor="middle" />
-        <Tag x={BM.x + 78} y={290} t="copies working together" size={30} c={K.white} mono anchor="middle" />
-        <Tag x={64} y={360} t="hundreds shown; the line says millions" size={28} c={K.mist} mono /></g>
-      <Tag x={1856} y={64} t="illustrative" size={24} c={K.mist} mono anchor="end" />
+      {/* 14 Dec labels audit: the other tags (24 people, the same problem, one hour, decades of training, a copy, each new copy …, copies working together, hundreds shown …, illustrative) removed */}
     </Svg>
   </AbsoluteFill>;
 };

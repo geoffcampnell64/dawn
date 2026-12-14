@@ -181,16 +181,11 @@ export const ArmLine: React.FC<{t0: number}> = ({t0}) => {
   const rect = {x: 1190 * p, y: 120 * p, w: 1920 + (640 - 1920) * p, h: 1080 + (360 - 1080) * p};
   return <AbsoluteFill style={{background: '#000'}}>
     <Canvas draw={draw} deps={[T, rig]} />
-    <TitleA t="Robots at work" sub="nearly all robot arms on production lines" a={fadeIn(T, c5 + 0.6, 0.5)} />
-    <L x={110} y={800} t="industrial robots at work: more than 5 million" a={fadeIn(T, cInd)} size={34} />
     <L x={110} y={852} t="in one line, an arm every 3 m: about 15,000 km" a={fadeIn(T, cWork)} size={26} mono c={YELLOW} />
-    <L x={110} y={890} t="longer than the Earth is wide (12,742 km)" a={fadeIn(T, cNearly)} size={22} mono c={WHITE} />
-    <L x={bu + 170} y={bv + 10} t="one robot arm · 1.42 m reach" a={fadeIn(T, cArms)} size={20} mono />
     <div style={{position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, overflow: 'hidden', border: p > 0.02 ? `1px solid rgba(175,183,194,${0.6 * p})` : 'none'}}>
       <OffthreadVideo src={staticFile('sectionC/c04_line.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.08) saturate(0.82) brightness(0.8)'}} />
     </div>
     <L x={1190} y={492} t="a real line · car body welding" a={fadeIn(T, c5 + 1.2)} size={20} mono c={STEEL_L} />
-    <L x={1190} y={522} t="on production lines" a={fadeIn(T, cLines)} size={20} mono c={YELLOW} />
     <Cap t={'IFR World Robotics 2026: 5.08 million industrial robots in operation (end 2025) · 5.08 M × 3 m = 15,240 km (spacing and stations illustrative) · KUKA KR 10 R1420 (recoloured) · footage: car body shop'} a={fadeIn(T, c5 + 1.2, 0.5)} />
   </AbsoluteFill>;
 };
@@ -209,14 +204,7 @@ export const HumanoidsH2: React.FC<{t0: number}> = ({t0}) => {
   const rise = snap((T - cHum) / (cNew - cHum)), cBuilt = cShipE + 0.5;
   return <AbsoluteFill style={{background: '#000'}}>
     <Canvas draw={draw} deps={[T]} />
-    <TitleA t="Humanoids shipped in 2026" sub="1 green block = 1 humanoid" a={fadeIn(T, cHum - 0.2, 0.5)} />
     <Turntable x={200} y={640 + 0.25 * 150 * (1 - rise)} pxm={150} f={(T - cHum) * FPS + 24} a={fadeIn(T, cHum, 0.4)} />
-    <L x={200} y={660} t="one humanoid · 1.73 m" a={rise} size={20} mono anchor="c" />
-    <Lead pts={[[1416, 250], [1330, 250], [1215, 440]]} a={fadeIn(T, c60)} dot={MINT} />
-    <L x={1430} y={230} t="about 60,000 humanoids" a={fadeIn(T, c60)} size={32} c={MINT} />
-    <L x={1430} y={272} t="shipped in 2026 (full-year forecast)" a={fadeIn(T, cShip)} size={22} mono c={WHITE} />
-    <L x={1430} y={330} t="Chinese companies: over 97%" a={fadeIn(T, cCh)} size={26} />
-    <L x={1430} y={366} t="of shipments, first half of 2026" a={fadeIn(T, cCh)} size={20} mono c={STEEL_L} />
     {/* review_dataviz #14: out of the subtitle band, above the stadium */}
     <Lead pts={[[940, 304], [940, 340]]} a={fadeIn(T, cBuilt)} dot={EMBER} />
     <L x={940} y={280} t="a stadium built for 60,000 people" a={fadeIn(T, cBuilt)} size={28} c={EMBER} anchor="c" />

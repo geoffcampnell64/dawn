@@ -95,7 +95,11 @@ export const DesignEngine: React.FC<{at: number}> = ({at}) => {
       ctx.beginPath(); ctx.moveTo(ox, EY); ctx.lineTo(RX, y + BOX.h / 2); ctx.stroke(); if (!R.done) { ctx.fillStyle = '#AFB7C2'; for (let k = 0; k < 3; k++) { const u = ((t * 2.2 + k / 3) % 1); ctx.fillRect(ox + (RX - ox) * u - 5, EY + (y + BOX.h / 2 - EY) * u - 5, 10, 10); } } ctx.restore(); };
     out(Y1, R1, dim1, GREEN); out(Y2, R2, 1, RED);
     // the engine (the film's mind), busier while it designs
-    ctx.save(); ctx.globalAlpha = eng; drawMind(ctx, mind, t * ((R1.on && !R1.done) || (R2.on && !R2.done) ? 1.6 : 1), EX, EY, 250); ctx.restore();
+    // 14 Dec note 6: shot-local mind clock (the mind's epochs end at ~22 s; absolute Part time froze it). 1x, 1.6x while a run
+    // is on, integrated so the speed change never jumps; starts 2 s in, ends ~12 s in (well inside the epochs).
+    const busy = (a: number, b: number) => Math.max(0, Math.min(t, b) - Math.max(at, a));
+    const ms = 2 + (t - at) + 0.6 * (busy(c.des - 0.1, c.drug) + busy(c.des2 - 0.1, c.path));
+    ctx.save(); ctx.globalAlpha = eng; drawMind(ctx, mind, ms, EX, EY, 250); ctx.restore();
     // target 1: the disease protein; target 2: human cells
     protein(ctx, TX + 200, Y1 + 130, 74, tgt1 * dim1);
     cells(ctx, TX + 200, Y2 + 120, 300, tgt2);
@@ -116,24 +120,9 @@ export const DesignEngine: React.FC<{at: number}> = ({at}) => {
   }, [t]); // eslint-disable-line
   const mono = (x: number, y: number, s: string, col: string, o: number, size = 24, extra: React.CSSProperties = {}) => o > 0.005 &&
     <div key={s + x + y} style={{position: 'absolute', left: x, top: y, fontFamily: F_MACHINE, fontSize: size, color: col, opacity: o, whiteSpace: 'nowrap', ...extra}}>{s}</div>;
-  const sameO = smooth(u01(t, c.path + 0.1, c.path + 0.45));
   return <AbsoluteFill>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-    {mono(110, 52, 'one design engine, two targets', WHITE, head, 32)}
     <Caption top={104} o={head} since={t - at - 0.15} t="Illustrative · a real precedent: Urbina et al., Nature Machine Intelligence (2022): a drug-discovery model, pointed the other way, proposed toxic molecules" />
-    {/* target labels (box headers) */}
-    {mono(TX + 16, Y1 + 12, 'target: a disease protein', PROT, tgt1 * dim1, 22)}
-    {mono(TX + 16, Y2 + 12, 'target: human cells', EMB.hot, tgt2, 22)}
-    {/* results */}
-    {mono(RX + 16, Y1 + 12, R1.done ? 'result: a medicine' : 'designing…', R1.done ? GREEN : '#AFB7C2', (R1.on ? 1 : 0) * dim1, 22)}
-    {mono(RX + 16, Y1 + 196, 'fit', MIST, (R1.on ? 1 : 0) * dim1, 20)}
-    {mono(RX + 16, Y2 + 12, R2.done ? 'result: a pathogen design' : 'designing…', R2.done ? RED : '#AFB7C2', R2.on ? 1 : 0, 22)}
-    {mono(RX + 16, Y2 + 196, 'fit', MIST, R2.on ? 1 : 0, 20)}
-    {mono(RX, Y1 + BOX.h + 12, 'binds the disease protein, blocks it', GREEN, res1 * dim1, 22)}
-    {mono(RX, Y2 + BOX.h + 12, 'binds human cells, attacks them', RED, res2, 22)}
-    {/* the engine */}
-    {mono(EX, EY + 190, 'the AI design engine', WHITE, eng * (1 - sameO), 26, {transform: 'translateX(-50%)'})}
-    {mono(EX, EY + 190, 'same engine · same process', WHITE, sameO, 26, {transform: 'translateX(-50%)'})}
-    {mono(EX, EY + 226, 'only the target changed', '#C9C2B6', sameO, 22, {transform: 'translateX(-50%)'})}
+    {mono(EX, EY + 190, 'the AI design engine', WHITE, eng, 26, {transform: 'translateX(-50%)'})}
   </AbsoluteFill>;
 };

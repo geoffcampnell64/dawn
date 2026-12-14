@@ -13,16 +13,22 @@ import {AbsoluteFill} from 'remotion';
 import {geoContains, geoEqualEarth, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
+import land50 from 'world-atlas/land-50m.json';
 import countries50 from 'world-atlas/countries-50m.json';
 import {F_MACHINE} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {Caption, Head, Lab, MIST, STEEL, WHITE, cue, hash, smooth, snap, u01, useCanvas, useT, D49, ws} from './kit';
 import clusters from './clusters.json';
 import imsJson from './ims.json';
+import imsMarks from './ims_marks.json';   // 14 Dec note 7: hydrophone stations + island stations (tools/data/ims_marks.mjs)
 
 const land = feature(land110 as never, (land110 as never as {objects: {land: never}}).objects.land) as never;
 const proj = geoEqualEarth().fitExtent([[150, 215], [1770, 900]], land)   // G9: the whole map above the subtitle band;
-const landPath = new Path2D(geoPath(proj)(land) ?? '');
+// 14 Dec note 7: the land is drawn from Natural Earth 50m (world-atlas land-50m, public domain) so islands exist; the framing stays
+// fitted to 110m as before. Stations on islands too small for the map (or 1-dp coordinates a few km off a coast) get a small land
+// disc under them (ims_marks.islet); the six hydrophone stations are rings, not dots (ims_marks.hydro).
+const land50F = feature(land50 as never, (land50 as never as {objects: {land: never}}).objects.land) as never;
+const landPath = new Path2D(geoPath(proj)(land50F) ?? '');
 // G7/G12 (docs/viz_audit.md §6, 11 Dec): one map ground, as P3B Outbreak: slate-navy sea (the Equal Earth sphere), light land,
 // hairline borders. Marks on it: cluster ink, IMS warm, ticks and host rings in dark slate (was white on near-black land).
 const seaPath = new Path2D(geoPath(proj)({type: 'Sphere'} as never) ?? '');
@@ -41,7 +47,9 @@ const TERR = {US: C50.features.find((f) => f.id === '840'), CN: C50.features.fin
 const HOSTS_GIVEN = (imsJson as unknown as Ims[]).some((r) => r[3]);
 const IMS = (imsJson as unknown as Ims[]).map((r, i) => { const [x, y] = proj([r[1], r[0]])!;
   const host = r[3] || (TERR.US && geoContains(TERR.US as never, [r[1], r[0]]) ? 'US' : TERR.CN && geoContains(TERR.CN as never, [r[1], r[0]]) ? 'CN' : '');
-  return {x, y, ty: r[2], host, i}; });
+  return {x, y, ty: r[2], host, i, hydro: imsMarks.hydro.includes(i), islet: imsMarks.islet.includes(i)}; });
+const HYDRO_LAB = IMS.filter((s) => s.hydro).sort((a, b) => Math.abs(a.x - proj([72.4, -7.3])![0]) - Math.abs(b.x - proj([72.4, -7.3])![0]))[0];   // Chagos (HA8): the label sits on the open Indian Ocean to its right
+const HYDRO = '#FFB487';   // the hydrophone ring: the network's warm, lighter
 const WARM = '#E46C26';
 
 let BLOOM: HTMLCanvasElement | null = null;   // #28: thermal blooms drawn once into this, then blurred in one pass
@@ -63,6 +71,7 @@ export const Clusters: React.FC = () => {
   const usS = host('US'), cnS = host('CN');
   const canvas = useCanvas((ctx) => {
     ctx.fillStyle = SEA; ctx.fill(seaPath); ctx.fillStyle = LANDC; ctx.fill(landPath); ctx.strokeStyle = BORDER; ctx.lineWidth = 0.7; ctx.stroke(borderPath);
+    ctx.beginPath(); IMS.forEach((s) => { if (s.islet) { ctx.moveTo(s.x + 6, s.y); ctx.arc(s.x, s.y, 6, 0, 6.283); } }); ctx.fill();   // the stations' islands (a rim of land round the dot)
     const ep = Math.floor(t / 0.7), te = t - ep * 0.7;
     const r = (n: number) => Math.max(2.2, Math.sqrt(n / 275796) * 26);
     const build = u01(t, AT, AT + 1.4);
@@ -97,12 +106,13 @@ export const Clusters: React.FC = () => {
     // the nuclear-test-ban monitoring network (real station coordinates): each station lights with a short ping
     if (net > 0) IMS.forEach((s) => {
       const k = lit(s.i); if (k <= 0) return;
-      ctx.globalAlpha = k; ctx.fillStyle = WARM; ctx.beginPath(); ctx.arc(s.x, s.y, 3.6, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = k; ctx.fillStyle = WARM; ctx.beginPath(); ctx.arc(s.x, s.y, 3.6, 0, 6.283); if (!s.hydro) ctx.fill();
+      if (s.hydro) { ctx.strokeStyle = HYDRO; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(s.x, s.y, 7, 0, 6.283); ctx.stroke(); }   // hydrophones: a ring on the sea, no listening pulse
       // sparkle (#29): every station is listening: a slow pulse ring keeps going out from each lit station (its own phase), so the
       // network reads as a live listening grid, not a set of marks
-      { const ph = ((t - cAnd) * 0.45 + hash(s.i, 91)) % 1; ctx.globalAlpha = k * 0.45 * (1 - ph) * smooth(u01(t, cAnd + 1.8, cAnd + 2.6)); ctx.strokeStyle = WARM; ctx.lineWidth = 1;
+      if (!s.hydro) { const ph = ((t - cAnd) * 0.45 + hash(s.i, 91)) % 1; ctx.globalAlpha = k * 0.45 * (1 - ph) * smooth(u01(t, cAnd + 1.8, cAnd + 2.6)); ctx.strokeStyle = WARM; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(s.x, s.y, 5 + 20 * ph, 0, 6.283); ctx.stroke(); ctx.globalAlpha = k; }
-      if (k < 1 || t < cAnd + 1.6 + 1.3 * hash(s.i, 77)) { const q = u01(t, cAnd + 1.3 * hash(s.i, 77), cAnd + 1.3 * hash(s.i, 77) + 0.9); ctx.globalAlpha = 0.8 * (1 - q); ctx.strokeStyle = WARM; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(s.x, s.y, 4 + 14 * q, 0, 6.283); ctx.stroke(); }
+      if (!s.hydro && (k < 1 || t < cAnd + 1.6 + 1.3 * hash(s.i, 77))) { const q = u01(t, cAnd + 1.3 * hash(s.i, 77), cAnd + 1.3 * hash(s.i, 77) + 0.9); ctx.globalAlpha = 0.8 * (1 - q); ctx.strokeStyle = WARM; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(s.x, s.y, 4 + 14 * q, 0, 6.283); ctx.stroke(); }
       if (s.host) { ctx.globalAlpha = k * smooth(u01(t, cEvid - 0.2, cEvid + 0.3)); ctx.strokeStyle = TICK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(s.x, s.y, 7.5, 0, 6.283); ctx.stroke(); }
     });
     ctx.globalAlpha = 1;
@@ -110,7 +120,7 @@ export const Clusters: React.FC = () => {
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const cn = groups.find((g) => g.k === 'China')!;
   const [usx, usy] = proj([-112, 17])!, [cnx, cny] = proj([114, 16])!;    // QA 12 Dec: China's anchor off the Indochina coast, into the South China Sea    // label anchors: clear sea below each country
-  const [secX, secY] = proj([150, 22])!, [hidX, hidY] = proj([-172, 14])!;   // label anchors on the sea: the western Pacific, the eastern Pacific
+  const [secX, secY] = proj([150, 22])!;   // label anchor on the sea: the western Pacific
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <Head t="Hard to hide" sub="known AI supercomputers · dot area = chips" o={a(AT, 0.01) * (1 - net)} />
@@ -124,12 +134,11 @@ export const Clusters: React.FC = () => {
     <div style={{position: 'absolute', inset: 0, textShadow: '0 0 6px #000, 0 0 3px #000, 0 0 2px #000'}}>
       {/* review_dataviz #28: both labels off the land, on the sea, with leader lines; 24 px and up. The spoken
           "inside a company … or inside a country" lines are cut (text audit: word for word with L51). */}
+      {ims && <Lab x={HYDRO_LAB.x + 16} y={HYDRO_LAB.y - 12} t="○ hydrophones, at sea" size={18} mono c={HYDRO} o={a(cEvid + 0.4)} />}
       <Lab x={secX} y={secY - 8} t={`${cn.count} sites not published`} size={24} mono c={WHITE} o={a(AT + 1.2) * (1 - net)} />
-      <Lab x={hidX} y={hidY - 8} t="a secret training run" size={30} c={WHITE} o={a(cSecret + 1.0) * (1 - net)} />
     </div>
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <line x1={secX - 8} y1={secY - 16} x2={cn.x + 18} y2={cn.y - 6} stroke={WHITE} strokeWidth={1.5} opacity={0.8 * a(AT + 1.2) * (1 - net)} />
-      <line x1={hidX + 170} y1={hidY - 14} x2={hx - 34} y2={hy + 20} stroke={WHITE} strokeWidth={1.5} opacity={0.8 * a(cSecret + 1.0) * (1 - net)} />
     </svg>
     <div style={{position: 'absolute', right: 110, top: 80, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: ims ? 0 : tally}}>
       {pts.length + groups.reduce((s, g) => s + g.count, 0) + 1} clusters reporting</div>
@@ -171,12 +180,7 @@ export const Egress: React.FC = () => {
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <Head t="Watching what leaves" sub="illustrative" o={a(AT, 0.01)} />
-    <Lab x={DC.x} y={DC.y + DC.h + 16} t="a data centre" size={30} />
-    <Lab x={LX} y={232} t="the inspectors' meter" size={30} o={meter} center />
     <div style={{position: 'absolute', left: LX - 160, top: 820, width: 320, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 24, color: WHITE, opacity: meter}}>
       outbound {count.toFixed(1)} TB<br /><span style={{color: MIST, fontSize: 20}}>{t > cWithout ? 'counted, never touched' : 'measuring'}</span></div>
-    <Lab x={1520} y={320} t="untouched" size={22} mono c={MIST} o={a(cTouch - 0.3)} />
-    <Caption t="Illustrative: inspectors measure a data centre's outbound traffic without access to its contents" o={a(AT, 0.3)} since={t - AT} />
   </AbsoluteFill>;
 };

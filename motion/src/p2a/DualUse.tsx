@@ -23,7 +23,6 @@ export const DualUseList: React.FC<{at: number; dur: number}> = ({at}) => {
   const rows = Math.ceil(ITEMS.length / 2), colW = 820, x0 = 150, y0 = 190, lh = 56;
   const head = smooth(u01(s, 0.05, 0.4));
   return <AbsoluteFill style={{background: '#000'}}>
-    <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 26, color: MIST, opacity: head}}>dual use · the rest of the list</div>
     {ITEMS.map((it, i) => {
       const col = Math.floor(i / rows), row = i % rows, on = 0.25 + i * 0.065, k = snap(u01(s, on, on + 0.2));
       if (k <= 0) return null;

@@ -102,8 +102,6 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
     {ROW.map((r, i) => <React.Fragment key={i}>
       {mono(1190, r.y - 22, r.label, r.lit ? EMB.hot : '#A6CFDD', panel * (0.75 + 0.25 * strong[i]), 28)}
       {mono(GX + 10 * CELL + 22, r.y + 90, `${counts[i]}%`, DRIFT, panel * smooth(u01(t, c.used, c.used + 0.3)), 64, {fontWeight: 600})}
-      {mono(GX + 10 * CELL + 22, r.y + 172, 'used the', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
-      {mono(GX + 10 * CELL + 22, r.y + 200, 'leaked answer', '#AFC6D3', panel * smooth(u01(t, c.used, c.used + 0.4)), 22)}
     </React.Fragment>)}
     {mono(GX, ROW[0].y + 316, '100 tries each', MIST, panel * smooth(u01(t, c.used, c.used + 0.4)), 20)}
     <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026, p. 34 · leaked-answer coding task: 59% on realistic variants, 17% on evaluation-like ones (before ablation) · tries: illustrative"
@@ -148,7 +146,6 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
     cam={[{t: at, x: RX - 6, y: RY, k: RK}, {t: at + 8, x: RX + 6, y: RY, k: RK}]}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {mono(BOX.x, BOX.y - 56, 'what its AI agents do', '#A6CFDD', panel, 28)}
-    {mono(BOX.x + 20, 676, 'what its staff read', EMB.hot, panel, 28)}
     <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} since={t - at - 0.3} />
   </PaperTable>;
 };

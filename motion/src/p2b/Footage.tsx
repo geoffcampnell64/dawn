@@ -31,45 +31,63 @@ const Push: React.FC<{src: string; push?: number; origin?: string}> = ({src, pus
 // ---------- L47: the government's levers (one government, three levers) ----------
 export const WhiteHouse: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Clip src="p2b/whitehouse.mp4" push={0} origin="50% 45%" />{shade}
-    <Label t="the same government" o={fadeIn(f, 50)} />
-    <Caption shade t="The White House, Washington" o={fadeIn(f, 50)} since={(f - 50) / FPS} plate /></AbsoluteFill>;
+  void f;   // 14 Dec labels audit: label and caption removed (the picture says it), and with them the top shade
+  return <AbsoluteFill><Clip src="p2b/whitehouse.mp4" push={0} origin="50% 45%" /></AbsoluteFill>;
 };
 export const Commerce: React.FC = () => {
   const f = useCurrentFrame();
   // N31 (review 5): the 2.5D move tore the flat facade (the depth map has the lamp post and lanterns as near layers, so the
   // stone behind them smeared as they slid). A flat wall has no parallax to give: a plain slow push, centred on the door.
   return <AbsoluteFill><Push src="commerce" push={0.035} origin="52% 62%" />{shade}
-    <Label t="export controls" o={fadeIn(f, 2)} />
     <Caption shade t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
 };
 export const Plant: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Clip src="p2b/plant.mp4" push={0} origin="70% 30%" />{shade}
-    <Label t="power-plant permits" o={fadeIn(f, 2)} /><Caption shade t="A nuclear power station, time-lapse" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
+  void f;   // 14 Dec labels audit: label and caption removed, and the top shade with them
+  return <AbsoluteFill><Clip src="p2b/plant.mp4" push={0} origin="70% 30%" /></AbsoluteFill>;
 };
 export const Pentagon: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Still src="pentagon" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}{shade}
-    <Label t="defence contracts" o={fadeIn(f, 2)} />
     <Caption shade t="The Pentagon, 15 May 2023 (DoD photo, Staff Sgt. John Wright) · CDAO frontier-AI awards to four labs, July 2025" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
 };
 
 // ---------- L53: the longer list (each item lights in a running list, top right) ----------
-// text audit: the list uses the five big Label strings, unchanged, and marks the current item by colour only (no ✓ › glyphs)
-const ITEMS = ['securing model weights', 'protecting whistleblowers', 'screening every order for synthetic DNA', "grids and water systems that can't be hijacked", 'nuclear launch decisions in human hands'];
-const List: React.FC<{k: number}> = ({k}) => {
+// 14 Dec labels audit: the running list (top right, on its own dark box) and the big item labels are removed: they repeated the
+// narration word for word. The credit captions stay, on the top shade (no shade where there is no caption).
+const Item: React.FC<{k: number; label: string; cap: string; children: React.ReactNode; labelAt?: number}> = ({cap, children}) => {
   const f = useCurrentFrame();
-  return <div style={{position: 'absolute', right: 70, top: 190, fontFamily: F_MACHINE, fontSize: 23, lineHeight: 1.6, textAlign: 'right', padding: '12px 16px', background: 'rgba(0,0,0,0.62)'}}>
-    {ITEMS.map((s, i) => <div key={s} style={{color: i === k ? WHITE : MIST, opacity: i < k ? 0.8 : i === k ? fadeIn(f, 0, 8) : 0.5}}>{s}</div>)}
-  </div>;
-};
-const Item: React.FC<{k: number; label: string; cap: string; children: React.ReactNode; labelAt?: number}> = ({k, label, cap, children, labelAt = 0}) => {
-  const f = useCurrentFrame();
-  return <AbsoluteFill>{children}{shade}<List k={k} /><Label t={label} o={fadeIn(f, labelAt * FPS + 2)} />{cap && <Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} plate />}</AbsoluteFill>;
+  return <AbsoluteFill>{children}{cap && shade}{cap && <Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} plate />}</AbsoluteFill>;
 };
 export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
-  <Still src="hall" push={0.08} drift={[0.035, 0.004]} /></Item>;
+  <Hall /></Item>;
+
+// 14 Dec note 8 (D7 B): the Frontier hall without the depth-map 2.5D (its displacement tore the rack edges): a plain slow linear
+// push 1.00 -> 1.04, plus one soft light sweep drawn in code that travels down the row of cabinets toward the far end of the aisle
+// (perspective-correct: it slows and shrinks as it recedes), on the glossy doors and the floor only (clipped to them; the ceiling
+// stays put). No status LEDs are drawn: the photo shows none (the cabinet fronts are full-height printed door panels; a scan of the
+// image for small bright saturated points finds only labels, logos and the teal cable trays), so none are invented.
+// Geometry in the photo's 1024-px frame (hall.jpg is 2560x1440), measured: the row's top edge (520,180) -> (1005,360), its foot
+// (520,560) -> (1005,465); the near cabinet's front 325-515; the aisle's vanishing point ~(1010, 420).
+const HALL_CLIP = [[325, 190], [515, 176], [1005, 360], [1012, 470], [1024, 492], [1024, 576], [325, 576]];
+const Hall: React.FC = () => {
+  const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = f / Math.max(1, durationInFrames - 1), k = 1 + 0.04 * u;
+  const s = Math.min(1, Math.max(0, (f / FPS - 0.6) / 4.4)), A = 2, d = (1 - 1 / (1 + A * s)) / (1 - 1 / (1 + A));   // 0.6 s -> 5.0 s
+  const x = 450 + (1000 - 450) * d, y = 380 + (418 - 380) * d, r = 160 * (1 - 0.75 * d), o = 0.46 * Math.sin(Math.PI * s);
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: '60% 52%'}}>
+      <Img src={staticFile('p2b/hall.jpg')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} />
+      {o > 0.002 && <svg width={1920} height={1080} viewBox="0 0 1024 576" preserveAspectRatio="none" style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}}>
+        <defs><clipPath id="hallClip"><polygon points={HALL_CLIP.map((p) => p.join(',')).join(' ')} /></clipPath>
+          <radialGradient id="hallSweep"><stop offset="0" stopColor="#DCEBF5" stopOpacity={1} /><stop offset="0.45" stopColor="#9FC3DA" stopOpacity={0.45} /><stop offset="1" stopColor="#000" stopOpacity={0} /></radialGradient></defs>
+        <g clipPath="url(#hallClip)" opacity={o}>
+          <ellipse cx={x} cy={y} rx={r * 0.6} ry={r * 1.6} fill="url(#hallSweep)" />
+          <ellipse cx={x + r * 0.15} cy={y + r * 0.9} rx={r * 0.7} ry={r * 0.32} fill="url(#hallSweep)" opacity={0.6} />{/* its pool on the floor */}
+        </g>
+      </svg>}
+    </AbsoluteFill>
+  </AbsoluteFill>;
+};
 export const Whistle: React.FC = () => <Item k={1} label="protecting whistleblowers" cap="California State Capitol, Sacramento (photo: Andre m, CC BY-SA 3.0) · California's SB 53 (2025) protects whistleblowers at frontier AI labs">
   <Still src="capitol" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}</Item>;
 export const Dna: React.FC = () => <Item k={2} label="screening every order for synthetic DNA" cap="Lab work with pipette racks · US framework for nucleic-acid synthesis screening (OSTP, 2024)">
@@ -91,7 +109,7 @@ export const Work: React.FC<{cuts: number[]}> = ({cuts}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     {WORK.map(([src], i) => <Sequence key={src} from={at[i]} durationInFrames={(i < 2 ? at[i + 1] : durationInFrames) - at[i]}>
       <WorkClip src={`p2b/${src}`} /></Sequence>)}
-    {shade}<Caption shade t={WORK[k][1]} since={s - [0, ...cuts][k]} plate />
+    {/* 14 Dec labels audit: the per-clip captions (they described the picture) and their shade removed */}
   </AbsoluteFill>;
 };
 const WorkClip: React.FC<{src: string}> = ({src}) => {
@@ -107,24 +125,22 @@ export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <Sequence durationInFrames={c}><Clip src="p2b/oil_refinery_s24.mp4" push={0} origin="35% 55%" /></Sequence>
     <Sequence from={c} durationInFrames={durationInFrames - c}><Clip src="p2b/oil_field_s24.mp4" push={0} /></Sequence>
-    {shade}
-    <Label t="the intelligence curse" o={smooth(u01(s, 0.25, 0.75)) * (1 - smooth(u01(s, cut - 0.35, cut)))} />
-    <Label t="after the resource curse" o={smooth(u01(s, cut + 0.1, cut + 0.5))} />
-    <Caption shade t={s < cut ? "An oil refinery · 'The Intelligence Curse', L. Drago and R. Laine (2025)" : 'An oil field in the desert, gas flares burning'} o={fadeIn(f, 2)} since={s < cut ? s : s - cut} plate /></AbsoluteFill>;
+    {/* 14 Dec labels audit: both big labels and the oil-field caption removed; the refinery credit stays until the cut */}
+    {s < cut && shade}
+    {s < cut && <Caption shade t="An oil refinery · 'The Intelligence Curse', L. Drago and R. Laine (2025)" o={fadeIn(f, 2)} since={s} plate />}</AbsoluteFill>;
 };
 
 // ---------- L59: a guaranteed job; Alaska ----------
 // batch 4: civic work on real footage, no 2.5D (the trail-crew still's parallax looked wrong): a preschool teacher at work
 export const Trail: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Clip src="p2b/civic_care_s24.mp4" push={0} />{shade}
-    <Label t="a job for anyone who wants one" o={fadeIn(f, 8)} />
-    <Caption shade t="A preschool teacher at work: care, schools, libraries, public works" o={fadeIn(f, 8)} since={(f - 8) / FPS} plate /></AbsoluteFill>;
+  void f;   // 14 Dec labels audit: label and caption removed, and the top shade with them
+  return <AbsoluteFill><Clip src="p2b/civic_care_s24.mp4" push={0} /></AbsoluteFill>;
 };
 export const Juneau: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill><Still src="juneau" push={0.07} drift={[0.03, 0.01]} />{shade}
-    <Label t="Alaska" o={fadeIn(f, 3.2 * FPS)} /><Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
+    <Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
 };
 
 // ---------- P2-049: the coin, in first sunrise light; it never lands; its rim becomes Part Three's limb ----------

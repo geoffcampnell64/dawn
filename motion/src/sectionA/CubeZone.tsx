@@ -120,14 +120,7 @@ export const CubeZone: React.FC = () => {
       <Txt x={74} y={300} s={32} c={VC.paper} op={openOp}>{unitTxt}</Txt>
     </>}
     <BigDate year={year} op={dateOp} sub={sub} subC={VC.steel} subOp={subOp} />
-    <Key op={lin(T, K.cube + 0.6, K.cube + 1.2)} />
-    {/* today's sum */}
-    <Txt x={74} y={350} s={34} op={fade(T, K.billion, K.thinking)} p={wipe(T, K.billion)}>3.6 billion people at work</Txt>
-    <Txt x={74} y={392} s={34} op={fade(T, K.forty, K.thinking)} p={wipe(T, K.forty)}>{'× a little over 40 hours a week × 52 weeks'}</Txt>
-    <Txt x={74} y={450} s={44} c={VC.paper} op={fade(T, K.eight - 0.1)} p={wipe(T, K.eight, 0.5)}>{CN.today.say} trillion hours of work a year</Txt>
-    <Txt x={74} y={498} s={36} op={fade(T, K.thinking)} p={wipe(T, K.thinking, 0.6)}>
-      {'= '}<span style={{color: VC.gold}}>{CN.today.thinkSay} thinking</span>{' + '}<span style={{color: VC.ember}}>{CN.today.physSay} physical</span>
-    </Txt>
+    {/* 14 Dec labels audit: the cube key (UNSURE: removed) and today's spoken sum (3.6 billion × 40 h × 52 = nearly 8 trillion = 2 + 6) removed */}
     {/* group labels: names only; the spoken shares ("about a quarter", "the rest") are on the sum line above */}
     {/* thinking sits at the row's far end now (N4), higher on screen in perspective: its label goes beside it, clear of the sum line */}
     <Leader from={[thinkSide[0] + 10, thinkSide[1]]} to={[thinkSide[0] + 40, thinkSide[1]]} c={VC.gold} op={labT} />

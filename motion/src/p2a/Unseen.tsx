@@ -237,19 +237,12 @@ export const Unseen: React.FC<{at: number}> = ({at = AT}) => {
         return <div key={s} style={{position: 'absolute', left: 0, top: 52 + j * 46, fontFamily: F_MACHINE, fontSize: 24, color: '#C9C2B6', whiteSpace: 'nowrap'}}>
           <span style={{display: 'inline-block', width: 270}}>{s}</span><span style={{color: EMB.hot, opacity: 0.55 + 0.45 * fl}}>pass</span></div>; })}
       {mono(0, 260, t > 62.9 && t < C_TESTED ? 'test 14 of 14: pass' : 'no problems found', EMB.hot, 1, 24)}
-      {mono(0, 306, 'test running: spotlight on', '#FFD9A0', test, 24)}
     </div>
     {/* the successor's plan (N18): an opaque card */}
     {planO > 0.005 && <div style={{position: 'absolute', left: pa[0], top: pa[1], width: pb[0] - pa[0], height: pb[1] - pa[1], border: '1.5px solid rgba(63,167,201,0.7)',
       background: 'rgb(8,26,34)', opacity: planO}} />}
-    {mono(SP(PLAN.x + 30, PLAN.y + 24)[0], SP(PLAN.x + 30, PLAN.y + 24)[1], 'its successor: training plan', '#A6CFDD', planO, 26)}
     {planRows}
     <canvas ref={top} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {/* N19 labels */}
-    {mono(S(LAB.x0, LAB.y0)[0], S(LAB.x0, LAB.y0)[1] - 40, 'the lab', MIST, labO, 24)}
-    {mono(S(FAR.x0, FAR.y0)[0], S(FAR.x0, FAR.y0)[1] - 70, 'rented servers', MIST, labO, 24)}
-    {mono(S(FAR.x0, FAR.y0)[0], S(FAR.x0, FAR.y0)[1] - 40, 'another country', MIST, labO, 24)}
-    {mono(S(CH0 + 40, CH_Y)[0], S(CH0, CH_Y)[1] + 30, 'monitored channel', '#AFB7C2', labO, 22)}
-    {mono(S(GATE, CH_Y)[0] - 50, S(GATE, CH_Y)[1] - 64, checking(t) ? 'checking' : 'check: ok', EMB.hot, labO, 22)}
   </AbsoluteFill>;
 };

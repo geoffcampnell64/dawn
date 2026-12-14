@@ -330,7 +330,6 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
     </AbsoluteFill>
     {/* legend of the network (top-left, as the parts come on) */}
     <div style={{position: 'absolute', left: 84, top: 46, width: 700, height: 268, background: 'rgba(5,12,18,0.88)', border: '1px solid rgba(63,178,212,0.25)'}} />
-    <div style={{position: 'absolute', left: 110, top: 64, ...mono(26, WHITE)}}>a sensor network over the sea lanes</div>
     {[['seabed hydrophone arrays', T_NET + 0.1, 'box'], ['undersea cables listening as microphones', T_SEN, 'line'], ['fused by AI into tracks', T_FIND, 'held']].map(([l, a, kind], i) =>
       <div key={i} style={{position: 'absolute', left: 110, top: 112 + i * 36, ...mono(21, '#CFE7F2'), opacity: u01(t, a as number, (a as number) + 0.3)}}>
         <span style={{display: 'inline-block', width: 26, height: kind === 'line' ? 3 : 12, marginRight: 14, verticalAlign: 'middle', background: kind === 'held' ? 'transparent' : DRIFT, border: kind === 'held' ? `2px solid ${WHITE}` : 'none'}} />{l}</div>)}
@@ -349,8 +348,6 @@ export const SeaGiuk: React.FC<{at: number; dur: number}> = ({at, dur}) => {
         <Sequence from={Math.round((heldAt(card) + 0.3 - at) * FPS)} layout="none">
           <OffthreadVideo src={staticFile('p2a/sub_ice.mp4')} muted trimBefore={24} style={{width: 382, height: 215, objectFit: 'cover'}} />
         </Sequence>
-        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 30, background: 'linear-gradient(180deg, rgba(2,11,16,0) 0%, rgba(2,11,16,0.78) 100%)'}} />
-        <div style={{position: 'absolute', left: 8, bottom: 6, ...mono(11, '#DCEBF2'), textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>REFERENCE · A SUBMARINE SURFACED THROUGH ARCTIC ICE</div>
       </div>
       <svg width={410} height={100} style={{position: 'absolute', left: 0, top: 280}}>
         <rect x={14} y={4} width={250} height={72} fill="#020b10" stroke="rgba(63,178,212,0.4)" />

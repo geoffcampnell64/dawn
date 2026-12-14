@@ -184,12 +184,12 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
   const machT = (x: number) => val('machine_thinking_Thr', x, true), humT = (x: number) => val('human_thinking_Thr', x);
   const mExit = (() => { for (let x = 2027; x < 2031; x += 0.002) if (machT(x) >= 10.6) return x; return 2029; })();   // leaves the 0-10 axis
   const titles: Record<string, [string, string]> = {
-    b: ['Robots building robots', 'the fleet grows with itself · illustrative'],
+    b: ['', ''],   // 14 Dec labels audit: title + 'illustrative' removed (L31 says it; a plain drawing)
     c: ['The robot fleet', 'millions of robots · simulation from today'], e: rise > 0.5 ? ['Two crossovers', 'trillion hours of work a year · simulation'] : ['Physical work', 'trillion hours a year · simulation'],
     f: ['2035, a year in the gap', 'trillion hours a year · one linear axis · simulation'],
   };
   const caps: Record<string, string> = {
-    b: 'illustrative',
+    b: '',   // 14 Dec labels audit
     c: 'solid: IFR, World Robotics 2026, industrial robots in operation, end 2025 · dashed: simulation, typical run that goes well, all robot types, 1 Jan: 28.6 million in 2035, 1,482 million in 2040 · IFR counts industrial robots only',
     e: 'simulation, typical run that goes well · both lines simulated (dashed) · crossings: thinking work 2028.2, physical work 2039.8 (11.6 years apart)',
     f: 'simulation, typical run that goes well · 2035 · both bars on the same linear axis',
@@ -252,11 +252,7 @@ export const Fleet: React.FC<{t0: number}> = ({t0}) => {
           <line x1={GS.x + GS.w / 2} x2={GS.x + GS.w / 2} y1={GB.b - 96} y2={GB.b - 10} stroke={K.white} strokeWidth={2} />
           <path d={`M${GS.x + GS.w / 2 - 8},${GB.b - 22} L${GS.x + GS.w / 2},${GB.b - 8} L${GS.x + GS.w / 2 + 8},${GB.b - 22}`} fill="none" stroke={K.white} strokeWidth={2} />
           <Tag x={GS.x + GS.w / 2} y={GB.b - 108} t={`${y35P.toFixed(2)} trillion hours, too small to see`} size={30} anchor="middle" /></g>
-        {T > cDesign && <g opacity={snap((T - cDesign) / 0.3)}><Tag x={GB.x + GB.w / 2} y={GB.top - 60} t="design" size={34} anchor="middle" /></g>}
-        {T > cBuild && <g opacity={snap((T - cBuild) / 0.3)}><Tag x={GS.x + GS.w / 2} y={GB.b - 160} t="build" size={34} anchor="middle" /></g>}
       </g>}
-      {/* (b) label */}
-      {ph === 'b' && <g opacity={snap((T - cOnce - 0.6) / 0.4) * (1 - fall)}><Tag x={PL} y={PT - 30} t="each square: robots that build more robots" size={24} c={K.mist} mono /></g>}
     </Svg>
     <Title t={ti} sub={sub} />
     <Caption under t={caps[ph]} />

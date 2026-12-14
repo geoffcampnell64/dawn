@@ -55,6 +55,5 @@ export const A16Copies: React.FC = () => {
   }, [f]); // eslint-disable-line react-hooks/exhaustive-deps
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-    <Cap t="illustrative · one square = one copy of the AI at work on one chip" />
   </AbsoluteFill>;
 };

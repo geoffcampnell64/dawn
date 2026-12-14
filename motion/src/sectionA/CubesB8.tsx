@@ -149,7 +149,6 @@ export const CubesB8: React.FC = () => {
     <div style={{position: 'absolute', inset: 0, opacity: 1 - gone, transform: `translate(${push.cx - B9_END.cx}px, ${push.cy - B9_END.cy}px) scale(${push.z})`,
       transformOrigin: `${B9_END.cx}px ${B9_END.cy}px`}}><VHost world={world} /></div>
     <canvas ref={ink} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-    {gone > 0 && <div style={{opacity: gone}}><Svg><Tag x={1856} y={64} t="illustrative" size={24} c={CK.mist} mono anchor="end" /></Svg></div>}   {/* the Crowd's caption, in place before the cut */}
     <AbsoluteFill style={{opacity: 1 - gone}}>
     <BigDate year={year} op={1} sub="simulation" subC={VC.ink} />
     <Key op={1} voxel={1 - lin(u, SWAP, SWAP + 1)} y={124} named={false} />
@@ -162,7 +161,6 @@ export const CubesB8: React.FC = () => {
     <Txt x={tTop[0]} y={tTop[1] - 76} s={28} c={VC.gold} a="center" op={fade(u, -1, K.by + 0.3)}>people · thinking</Txt>
     <Leader from={[mTop[0], mTop[1] - 10]} to={[mTop[0], mTop[1] - 60]} c={VC.ink} op={passOp} />
     <Txt x={mTop[0]} y={mTop[1] - 76} s={28} c={VC.ink} a="center" op={passOp}>machines · thinking</Txt>
-    <Txt x={(tTop[0] + mTop[0]) / 2} y={Math.min(tTop[1], mTop[1]) - 170} s={36} c={VC.paper} a="center" op={passOp} p={wipe(u, T_PASS, 0.5)}>machines pass people at thinking work</Txt>
     <Txt x={(tTop[0] + mTop[0]) / 2} y={Math.min(tTop[1], mTop[1]) - 128} s={28} c={VC.ink} a="center" op={passOp} p={wipe(u, T_PASS + 0.2, 0.5)}>{`${CN.passSay} · simulation`}</Txt>
     {/* the payoff, right column */}
     <Txt x={RX} y={420} s={34} c={VC.paper} a="right" op={fade(u, K.nRatio)} p={wipe(u, K.nRatio, 0.5)}>{`${CN.ratio.say} × all human work`}</Txt>

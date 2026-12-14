@@ -13,7 +13,9 @@ CLIPS = [
     ('c10_site',    'BC_41826.mp4',    3.0,  6.1,  R('I6', 'I4'),       0.35),   # C10 "what gets built first and who it's for": site, people small
     # C3a "the factories that make them": yellow robot arms assembling (Pixabay 141581). Was the C1 Geoff-sourced slot; Geoff kept
     # it (v04 review: "we don't have to refind the very first shot"), so no placeholder label. Same take and grade as before.
-    ('c01_build',   'C/robots_built/pixabay_141581.mp4', 8.0, 6.6, R('SAS2', 'S1'), 0.30),
+    # 14 Dec note 1: the source has its own scene cut at 8.08 s (warehouse take -> arms); in at 8.0 left 2 stray warehouse frames
+    # (SECTION-C 5:54.67). In-point 8.12 starts clean on the arms (source runs to 21.6 s, dur unchanged).
+    ('c01_build',   'C/robots_built/pixabay_141581.mp4', 8.12, 6.6, R('SAS2', 'S1'), 0.30),
 ]
 # Pre-grade before the reference transfer (clip -> ffmpeg filters). C6 is hazy daylight: cooler and down (plan_sectionC_v2.md).
 PRE = {'c06_port': 'eq=brightness=-0.05:saturation=0.82:gamma=0.92,colorbalance=rs=-0.04:gs=-0.01:bs=0.05:rm=-0.03:bm=0.03'}

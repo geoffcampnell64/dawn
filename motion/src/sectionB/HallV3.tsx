@@ -594,11 +594,7 @@ export const HallV3: React.FC<{variant: V3}> = ({variant}) => {
         <Tag x={66} y={146} t={`engineer-equivalents · ${date}`} size={24} c={K.mist} mono />
         <Tag x={66} y={196} t="United States: 340 million people" size={24} c={EMBER} mono />
       </g>
-      {MPl && tagModel > 0 && (VR === 'D'
-        ? <KT x={MPl[0] - mR - 22} y={MPl[1] + 9} t="the next model" size={30} anchor="end" o={tagModel} />
-        : <KT x={MPl[0] - mR * 1.1 - 22} y={MPl[1] - 10} t="the next model" size={30} anchor="end" o={tagModel} />)}
-      {tagNet > 0 && <KT x={HUBS[1][0] + netX - 34} y={HUBS[1][1] - 6} t="the internet" size={30} anchor="end" o={tagNet} />}
-      {tagQW > 0 && <><KT x={tagAt[0]} y={tagAt[1] - 26} t="queries in" size={24} c={GOLD} mono anchor="middle" o={tagQW} /><KT x={tagAt[0]} y={tagAt[1] + 44} t="work out" size={24} c={GLASS} mono anchor="middle" o={tagQW} /></>}
+      {/* 14 Dec labels audit: 'the next model', 'the internet', 'queries in / work out' removed (they labelled the animation) */}
     </Svg>
     {/* G9/G10 (Review 6): captions top-right under the SIMULATION tag, which holds while the simulated count is on screen */}
     <Caption under t="Dario Amodei, “Machines of Loving Grace”, Oct 2024" o={capA} />

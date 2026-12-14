@@ -4,16 +4,22 @@
 //     ways it ends badly, cuts accelerating: cyberattack (a ransom screen), markets, an empty apron in a hazmat suit,
 //     a chemical-disaster drill, a city gone dark, a missile in its silo, the bomb. The circle grows as it speeds up and,
 //     as in the opening, hands over to the Earth at the same place and size ("In others", 80.75).
-// 2 · THE GLASS (82.0 -> 88.29): on "takes control" a glass sphere (cool = machine) comes down over the night Earth and
-//     closes round it; the cities' warm lights stay on under it ("our own good"). On "using nuclear weapons" two launch
-//     arcs rise (Dombarovsky -> Beijing, Yumen -> Moscow, warm) and on "each other" they stop dead under the glass: a cool
-//     ring snaps round each head and the trails cool and fade. No network motif (N14).
+// 2 · THE LATTICE (14 Dec, D5 "A then B", replacing the glass bubble and the two launch arcs). Timed on the words (pcue), no warp:
+//   "In others, a system"     the data centres light, cool (machine)
+//   "takes control"           a cool lattice grows out of them along the real infrastructure: undersea cables, shipping lanes,
+//                             long-distance power lines (latticeData.ts: real hops), then low-orbit tracks wrap the planet:
+//                             it holds the whole of it by "our own good"
+//   "our own good, perhaps"   region by region the cities' warm lights turn the machine's cool colour in a slow wave (Earth
+//                             coolWave): the lights stay on, they just aren't ours
+//   "nuclear weapons"         the two real launch sites (Dombarovsky, Yumen) light warm, then the lattice closes on them and holds
+//                             them still: no arcs, no explosions. Slow, quiet, total, polite.
 // Photos: Pixabay Content License (assets/broll/CREDITS.txt; credits in the description, none on screen).
-import React, {useLayoutEffect, useRef} from 'react';
-import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import React, {useLayoutEffect, useMemo, useRef} from 'react';
+import {AbsoluteFill, Freeze, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {FPS, H, W} from '../lib/theme';
 import {Earth} from '../earth/Earth';
-import {EMB, smooth, snap, u01} from './kit';
+import {EMB, pcue, smooth, u01} from './kit';
+import {CABLES, DATA_CENTRES, LANES, LAUNCH_SITES, LL, ORBITS, POWER} from './latticeData';
 
 const AT = 78.106;
 // [file, focus x, focus y (fractions of the photo), hold (frames)]: legible first, quick flashes, the bomb held
@@ -63,69 +69,119 @@ const project = (c: ReturnType<typeof camAt>, p: V3) => {
   const v: V3 = [p[0] - c.pos[0], p[1] - c.pos[1], p[2] - c.pos[2]], z = dot(v, c.fwd), tf = Math.tan(rad(FOV / 2));
   return {x: W / 2 + (dot(v, c.right) / z) / (tf * W / H) * W / 2, y: H / 2 - (dot(v, c.up) / z) / tf * H / 2};
 };
-// a launch: great circle from A to B with a ballistic lift
-const arcPt = (a: [number, number], b: [number, number], u: number): V3 => {
-  const A = unit(a[0], a[1]), B = unit(b[0], b[1]), om = Math.acos(Math.min(1, dot(A, B))), s = Math.sin(om);
-  const k1 = Math.sin((1 - u) * om) / s, k2 = Math.sin(u * om) / s, r = 1 + 0.32 * Math.sin(Math.PI * u);
-  return [(A[0] * k1 + B[0] * k2) * r, (A[1] * k1 + B[1] * k2) * r, (A[2] * k1 + B[2] * k2) * r];
+// a route: its hops joined by great circles, sampled every ~0.6 deg, each sample with the time the lattice reaches it
+const slerp = (A: V3, B: V3, u: number, r = 1): V3 => { const om = Math.acos(Math.max(-1, Math.min(1, dot(A, B)))), s = Math.sin(om) || 1, k1 = Math.sin((1 - u) * om) / s, k2 = Math.sin(u * om) / s;
+  return [(A[0] * k1 + B[0] * k2) * r, (A[1] * k1 + B[1] * k2) * r, (A[2] * k1 + B[2] * k2) * r]; };
+type Route = {pts: V3[]; reach: number[]; kind: 'cable' | 'lane' | 'power'};
+const DC = DATA_CENTRES.map(([la, lo]) => unit(la, lo));
+const distDC = (p: V3) => Math.min(...DC.map((d) => Math.acos(Math.max(-1, Math.min(1, dot(p, d))))));
+const ROUTES: Route[] = (() => {
+  const out: Route[] = [];
+  const add = (hops: LL[], kind: Route['kind']) => { const pts: V3[] = [];
+    for (let i = 0; i + 1 < hops.length; i++) { const A = unit(...hops[i]), B = unit(...hops[i + 1]), n = Math.max(2, Math.ceil(Math.acos(Math.min(1, dot(A, B))) / rad(0.6)));
+      for (let k = i ? 1 : 0; k <= n; k++) pts.push(slerp(A, B, k / n)); }
+    out.push({pts, reach: [], kind}); };
+  CABLES.forEach((h) => add(h, 'cable')); LANES.forEach((h) => add(h, 'lane')); POWER.forEach((h) => add(h, 'power'));
+  // reach: the lattice spreads FROM the data centres ALONG each route: a route is entered at its point nearest a data centre and
+  // grows both ways from there (distance along the route + that point's distance from the data centre)
+  out.forEach((r) => { const d0 = r.pts.map(distDC); let m = 0; d0.forEach((d, i) => { if (d < d0[m]) m = i; });
+    let acc = d0[m]; r.reach[m] = acc;
+    for (let i = m + 1; i < r.pts.length; i++) { acc += Math.acos(Math.min(1, dot(r.pts[i - 1], r.pts[i]))); r.reach[i] = acc; }
+    acc = d0[m]; for (let i = m - 1; i >= 0; i--) { acc += Math.acos(Math.min(1, dot(r.pts[i + 1], r.pts[i]))); r.reach[i] = acc; } });
+  const mx = Math.max(...out.flatMap((r) => r.reach)); out.forEach((r) => { r.reach = r.reach.map((x) => x / mx); });
+  return out;
+})();
+// low-orbit tracks (r = 1.09 Earth radii, ~570 km): circle with inclination i and ascending node at lon L
+const ORB_R = 1.09;
+const orbitPt = (inc: number, node: number, th: number): V3 => {
+  const x0 = Math.cos(th), y0 = Math.sin(th) * Math.sin(rad(inc)), z0 = Math.sin(th) * Math.cos(rad(inc));   // in the node frame: x along the node
+  const N = unit(0, node), E = unit(0, node + 90), U: V3 = [0, 1, 0];                                        // node dir, 90 deg east, north pole
+  return [(N[0] * x0 + U[0] * y0 + E[0] * z0) * ORB_R, (N[1] * x0 + U[1] * y0 + E[1] * z0) * ORB_R, (N[2] * x0 + U[2] * y0 + E[2] * z0) * ORB_R];
 };
-const LAUNCH: [[number, number], [number, number], number][] = [[[51.1, 59.85], [39.9, 116.4], 86.19], [[40.1, 96.5], [55.75, 37.6], 86.52]];
-const STOP = 87.3, GLASS0 = 81.9, GLASS1 = 82.6;
+const COOL = '#8FD6EE', COOL_HI = '#DFF6FF';
+// visible: a surface point faces the camera; a point above the surface is not behind the globe
+const facing = (c: ReturnType<typeof camAt>, p: V3) => { const k = dot(p, c.pos) - 1; return k > 0 ? Math.min(1, k / 0.25) : 0; };
+const clear = (c: ReturnType<typeof camAt>, p: V3) => {
+  const d: V3 = [p[0] - c.pos[0], p[1] - c.pos[1], p[2] - c.pos[2]], L = Math.hypot(...d), u: V3 = [d[0] / L, d[1] / L, d[2] / L];
+  const b = dot(c.pos, u), cc = dot(c.pos, c.pos) - 1, disc = b * b - cc; if (disc <= 0) return 1;
+  const t0 = -b - Math.sqrt(disc); return t0 > 0 && t0 < L ? 0 : 1;
+};
 
-const Glass: React.FC<{at: number; dur: number}> = ({at, dur}) => {
+const Lattice: React.FC<{at: number; dur: number}> = ({at, dur}) => {
   const f = useCurrentFrame(), t = at + f / FPS;
   const ref = useRef<HTMLCanvasElement>(null);
+  const c = useMemo(() => ({others: pcue('L41', 'others'), takes: pcue('L41', 'takes'), control: pcue('L41', 'control'), good: pcue('L41', 'good'),
+    nuc: pcue('L41', 'nuclear'), weap: pcue('L41', 'weapons'), each: pcue('L41', 'each')}), []);
+  const nodeA = smooth(u01(t, c.others + 0.25, c.others + 0.9));                    // "a system": the data centres light
+  const grow = u01(t, c.takes - 0.25, c.good - 0.1);                                 // the ground lattice: from "takes" to "good"
+  const orb = u01(t, c.control, c.good + 0.9);                                       // the orbit tracks close round the planet
+  const wave = u01(t, c.good - 0.2, c.nuc + 0.3);                                    // the lights change hands
   useLayoutEffect(() => {
     const ctx = ref.current!.getContext('2d')!; ctx.clearRect(0, 0, W, H);
     const cam = camAt(f / Math.max(1, Math.round(dur * FPS) - 1));
-    // the launches: warm trails that rise, then stop dead under the glass
-    LAUNCH.forEach(([a, b, t0], i) => {
-      if (t < t0) return;
-      const run = Math.min(t, STOP) - t0, u = Math.min(0.55, run / 1.3 * 0.55);        // the head's progress along the arc
-      const st = smooth(u01(t, STOP, STOP + 0.5)), fade = 1 - 0.75 * smooth(u01(t, STOP + 0.3, STOP + 1.0));
-      ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = st > 0.5 ? '#A6CFDD' : EMB.hot; ctx.globalAlpha = fade;
-      ctx.beginPath();
-      for (let k = 0; k <= 40; k++) { const p = project(cam, arcPt(a, b, u * k / 40)); if (k) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }
-      ctx.stroke();
-      const h = project(cam, arcPt(a, b, u)), o = project(cam, arcPt(a, b, 0));
-      ctx.globalAlpha = 1; ctx.fillStyle = st > 0.5 ? '#A6CFDD' : '#FFD9B0'; ctx.beginPath(); ctx.arc(h.x, h.y, 5, 0, 6.283); ctx.fill();
-      ctx.fillStyle = EMB.hot; ctx.beginPath(); ctx.arc(o.x, o.y, 4, 0, 6.283); ctx.fill();
-      if (t >= STOP) {                                                                 // stopped: a cool ring snaps shut on the head
-        const k = snap(u01(t, STOP + 0.05 * i, STOP + 0.05 * i + 0.35));
-        ctx.strokeStyle = '#A6CFDD'; ctx.lineWidth = 2; ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(h.x, h.y, 70 - 52 * k, 0, 6.283); ctx.stroke();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalCompositeOperation = 'lighter';
+    // the ground lattice: each route drawn up to where the lattice has reached; a brighter front where it is still growing
+    const front = grow * 1.04;
+    ROUTES.forEach((r) => {
+      const w = r.kind === 'power' ? 1.4 : r.kind === 'cable' ? 1.5 : 1.2, base = r.kind === 'lane' ? 0.5 : 0.68;
+      for (let i = 1; i < r.pts.length; i++) {
+        const re = Math.max(r.reach[i], r.reach[i - 1]); if (re > front) continue;
+        const v = Math.min(facing(cam, r.pts[i]), facing(cam, r.pts[i - 1])); if (v <= 0) continue;
+        const a = project(cam, r.pts[i - 1]), b = project(cam, r.pts[i]), hot = Math.max(0, 1 - (front - re) / 0.05);
+        ctx.globalAlpha = v * (base + 0.45 * hot); ctx.strokeStyle = hot > 0.3 ? COOL_HI : COOL; ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
-      ctx.globalAlpha = 1;
     });
-    // the glass: a sphere lowered over the Earth, then closed round it
-    const g = snap(u01(t, GLASS0, GLASS1)), cy = H / 2 - (1 - g) * (H * 0.95), R = R_DISC * 1.075;
-    if (t >= GLASS0 - 0.05) {
-      const fill = ctx.createRadialGradient(W / 2, cy, R * 0.55, W / 2, cy, R);
-      fill.addColorStop(0, 'rgba(63,167,201,0.0)'); fill.addColorStop(0.8, 'rgba(63,167,201,0.07)'); fill.addColorStop(1, 'rgba(166,207,221,0.26)');
-      ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = '#A6CFDD'; ctx.globalAlpha = 0.85; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.stroke();
-      // highlights: one broad soft window reflection top-left, one thin bright edge
-      ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(220,248,255,0.16)'; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.97, rad(190), rad(275));
-      ctx.arc(W / 2 + R * 0.07, cy + R * 0.07, R * 0.9, rad(272), rad(193), true); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = 'rgba(240,252,255,0.5)'; ctx.beginPath(); ctx.ellipse(W / 2 - R * 0.52, cy - R * 0.62, 26, 12, rad(-40), 0, 6.283); ctx.fill();
-      ctx.globalAlpha = 0.5; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(220,248,255,0.55)'; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.93, rad(198), rad(250)); ctx.stroke();
-      ctx.globalAlpha = 0.35; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.88, rad(205), rad(228)); ctx.stroke();
-      ctx.globalAlpha = 0.25; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2, cy, R * 0.95, rad(20), rad(48)); ctx.stroke();
-      // the seam where it closes: a cool flash as it lands
-      const fl = (1 - smooth(u01(t, GLASS1, GLASS1 + 0.6))) * (t >= GLASS1 - 0.05 ? 1 : 0);
-      if (fl > 0) { ctx.globalAlpha = fl; ctx.lineWidth = 5; ctx.strokeStyle = '#DFF8FF'; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, 6.283); ctx.stroke(); }
-      ctx.globalAlpha = 1;
-    }
+    // the orbit tracks: each grows from its start phase until it closes; the part behind the Earth is hidden
+    if (orb > 0) ORBITS.forEach(([inc, node, ph], k) => {
+      const len = 2 * Math.PI * Math.min(1, Math.max(0, orb * 1.4 - k * 0.035)); if (len <= 0) return;
+      const n = Math.ceil(len / rad(1.5)); let prev: V3 | null = null;
+      ctx.lineWidth = 1; ctx.strokeStyle = COOL;
+      for (let i = 0; i <= n; i++) { const p = orbitPt(inc, node, rad(ph) + (len * i) / n);
+        if (prev) { const v = clear(cam, p) * clear(cam, prev); if (v > 0) { const a = project(cam, prev), b = project(cam, p); ctx.globalAlpha = 0.42; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+        prev = p; }
+      // one satellite on each closed track, moving slowly
+      if (len >= 2 * Math.PI - 0.01) { const p = orbitPt(inc, node, rad(ph) + (t - c.good) * 0.08 + k); if (clear(cam, p)) { const q = project(cam, p); ctx.globalAlpha = 0.9; ctx.fillStyle = COOL_HI; ctx.fillRect(q.x - 2, q.y - 2, 4, 4); } }
+    });
+    // the data centres: small cool squares, the lattice's roots
+    if (nodeA > 0) DC.forEach((p) => { const v = facing(cam, p); if (v <= 0) return; const q = project(cam, p);
+      ctx.globalAlpha = nodeA * v * 0.22; ctx.fillStyle = COOL; ctx.beginPath(); ctx.arc(q.x, q.y, 7, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = nodeA * v; ctx.fillStyle = COOL_HI; ctx.fillRect(q.x - 2.5, q.y - 2.5, 5, 5); });
+    // "nuclear weapons": the launch sites light warm, then the lattice closes on them and holds them still
+    ctx.globalCompositeOperation = 'source-over';
+    LAUNCH_SITES.forEach((ll, i) => {
+      const on = smooth(u01(t, c.nuc - 0.05 + 0.12 * i, c.nuc + 0.35 + 0.12 * i)); if (on <= 0) return;
+      const p = unit(...ll), q = project(cam, p), hold = smooth(u01(t, c.weap + 0.1 + 0.1 * i, c.each + 0.1 + 0.1 * i));
+      const breathe = 1 + 0.25 * Math.sin((t - c.nuc) * 7) * (1 - hold);              // alive, then held still
+      const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, 26 * breathe); g.addColorStop(0, 'rgba(255,170,110,0.85)'); g.addColorStop(1, 'rgba(228,108,38,0)');
+      ctx.globalAlpha = on; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, 26 * breathe, 0, 6.283); ctx.fill();
+      ctx.fillStyle = EMB.hot; ctx.beginPath(); ctx.arc(q.x, q.y, 4, 0, 6.283); ctx.fill();
+      if (hold > 0) {
+        // tethers to the nearest lattice points, then a cool square closes round the site
+        const near = ROUTES.flatMap((r) => r.pts).map((pp) => [Math.acos(Math.min(1, dot(pp, p))), pp] as [number, V3]).sort((a, b) => a[0] - b[0]);
+        const picks: V3[] = []; for (const [, pp] of near) { if (picks.every((x) => Math.acos(Math.min(1, dot(x, pp))) > rad(6))) picks.push(pp); if (picks.length === 3) break; }
+        ctx.globalAlpha = 0.8 * hold; ctx.strokeStyle = COOL; ctx.lineWidth = 1.2;
+        picks.forEach((pp) => { const e = project(cam, pp); ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + (q.x - e.x) * hold, e.y + (q.y - e.y) * hold); ctx.stroke(); });
+        const s = 40 - 22 * hold; ctx.globalAlpha = 0.95 * hold; ctx.strokeStyle = COOL_HI; ctx.lineWidth = 1.6; ctx.strokeRect(q.x - s / 2, q.y - s / 2, s, s);
+      }
+    });
+    ctx.globalAlpha = 1;
   }, [f]); // eslint-disable-line
+  // the lights change hands: three waves from the lattice's densest roots (Europe, the Gulf, China's hubs), a beat apart
+  const W0: LL[] = [[50.5, 7.0], [25.5, 51.0], [34.0, 110.0]];
+  const coolWave = W0.map(([lat, lon], i) => ({lat, lon, r: wave <= 0 ? -1 : Math.max(0, (wave - 0.12 * i) / (1 - 0.24)) * 110}));
   return <AbsoluteFill style={{background: '#000'}}>
-    <Earth lat={LAT} lon={LON} alt={ALT} pitch={0} heading={0} decl={-20} sunLon={-120} dLon={DLON} grade={0.1} lights={1.7} fov={FOV} />
+    <Earth lat={LAT} lon={LON} alt={ALT} pitch={0} heading={0} decl={-20} sunLon={-120} dLon={DLON} grade={0.1} lights={1.7} fov={FOV} coolWave={coolWave} />
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
   </AbsoluteFill>;
 };
 
 export const Catastrophe: React.FC<{at: number; dur: number}> = ({at = AT, dur}) => {
-  const gAt = at + BURST_F / FPS, gDur = dur - BURST_F / FPS;
+  const f = useCurrentFrame();
+  // the burst plays its 64 frames unchanged, spread to end on "In others" (it was warped onto the old take before)
+  const inAt = pcue('L41', 'others') - 0.16, bF = Math.max(1, Math.round((inAt - at) * FPS)), gDur = dur - bF / FPS;
   return <AbsoluteFill style={{background: '#000'}}>
-    <Sequence durationInFrames={BURST_F}><Burst /></Sequence>
-    <Sequence from={BURST_F} durationInFrames={Math.round(gDur * FPS)}><Glass at={gAt} dur={gDur} /></Sequence>
+    <Sequence durationInFrames={bF}><Freeze frame={Math.min(BURST_F - 0.001, f * BURST_F / bF)}><Burst /></Freeze></Sequence>
+    <Sequence from={bF} durationInFrames={Math.round(gDur * FPS)}><Lattice at={at + bF / FPS} dur={gDur} /></Sequence>
   </AbsoluteFill>;
 };

@@ -88,10 +88,7 @@ export const GridTags: React.FC<{T: number; dots: Dot[]; c: GridCues; o: number}
         <Tag x={GX - 16} y={GY + 8} t="go well" size={22} anchor="end" />
         <Tag x={GX - 16} y={SPLIT + 30} t="the rest" size={22} anchor="end" c={K.mist} />
       </g>}
-      {ring > 0.6 && <g opacity={smooth((ring - 0.6) / 0.4)}>   {/* (ring fades as the run flies to the corner) */}
-        <Tag x={GX} y={GY - 30} t="a typical run that goes well: the one we follow" size={28} />
-        <line x1={GX + 600} x2={mx} y1={GY - 38} y2={my - 15} stroke={K.white} strokeWidth={1} />
-      </g>}
+      {/* 14 Dec labels audit: 'a typical run that goes well: the one we follow' and its leader removed (L19 says it; the ringed run becomes the SIMULATION tag) */}
     </g>
   </Svg>;
 };

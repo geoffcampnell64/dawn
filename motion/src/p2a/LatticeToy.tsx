@@ -53,8 +53,6 @@ export const LatticeToy: React.FC<{t: number; ox: number; oy: number; kind?: Toy
       <rect x={B1[0] - 6} y={B1[1] - 6} width={12} height={12} fill="#AFB7C2" /><rect x={B2[0] - 6} y={B2[1] - 6} width={12} height={12} fill="#AFB7C2" />
     </g>}
     {kind === 'B' ? <>
-      <Lbl x={-R + 10} y={R + 60} z={20 * ls} o={smooth(u01(t, cue.pts, cue.pts + 0.5))} c={MIST} s="a lattice: whole-number mixes of two arrows" />
-      <Lbl x={-R + 10} y={R + 60 + 30 * ls} z={20 * ls} o={bs} c="#AFB7C2" s="public: a long, skewed basis" />
     </> : <>
       <Lbl x={-R + 10} y={-R - 30} o={smooth(u01(t, cue.pts, cue.pts + 0.5))} c={MIST} s="a lattice: every whole-number mix of two arrows" />
       <Lbl x={B2[0] - 10} y={B2[1] + 40} o={bs} c="#AFB7C2" a="end" s="the public key: long, skewed arrows" />
@@ -69,9 +67,6 @@ export const LatticeToy: React.FC<{t: number; ox: number; oy: number; kind?: Toy
       <circle cx={tgt[0] - 17} cy={tgt[1] + 13} r={30} fill="none" stroke={INKS[2]} strokeWidth={2} />
       <rect x={tgt[0] - 7} y={tgt[1] - 7} width={14} height={14} fill={INKS[2]} />
       <line x1={tgt[0]} y1={tgt[1]} x2={tgt[0] - 17} y2={tgt[1] + 13} stroke={INKS[2]} strokeWidth={2} />
-      <Lbl x={-R + 10} y={R + 60 + 60 * ls} z={20 * ls} o={1} c={INKS[2]} s="public: a point near the lattice" />
-      <Lbl x={-R + 10} y={R + 60 + 90 * ls} z={20 * ls} o={1} c={INKS[2]} s="secret: which point it hides near" />
-      <Lbl x={-R + 10} y={R + 60 + 120 * ls} z={20 * ls} o={1} c={MIST} s="real keys: hundreds of dimensions" />
     </g>}
     <Lbl x={-R + 10} y={R + 76} o={kind === 'B' ? 0 : smooth(u01(t, cue.note, cue.note + 0.5))} c={MIST} s="easy to see in 2 dimensions · encryption uses hundreds" />
   </g>;

@@ -280,7 +280,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
             <line x1={PL} x2={PR} y1={y} y2={y} stroke={STEEL} strokeOpacity={0.35} />
             <text x={64} y={y - 52} fill={K.white} fillOpacity={0.35 + 0.65 * defA[i]} fontFamily={F_NARRATOR} fontWeight={500} fontSize={36} style={{fontStretch: '115%'}}>{DEFS[i].term}</text>
             <g opacity={defA[i]}><foreignObject x={64} y={y - 40} width={PL19 - 100} height={80}>
-              <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontSize: 25, lineHeight: 1.3, color: '#D9D5CC'}}>{DEFS[i].def}</div></foreignObject></g>
+              <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontSize: 25, lineHeight: 1.3, color: '#D9D5CC'}}>{i === 0 ? '' : DEFS[i].def}</div></foreignObject></g>   {/* 14 Dec labels audit: the automated AI researcher's definition is removed (L19 says it); the lane name stays */}
           </g>)}
         </g>}
         {/* ---- the calendar: year cells, quarter ticks, today ---- */}
@@ -306,7 +306,6 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           {a28 > 0 && <g opacity={a28 * (1 - gA)}><Tag x={xp(2030) + 12} y={LANE[2] + 22} t={`${a29 > 0.5 ? '2028–29' : '2028'} · this film’s premise`} size={20} c={K.white} mono /></g>}
           {/* QA 12 Dec: beside the bottom lane's shifted mark (2030-32; the "2028-29" label's place, which fades as the marks slide): on the top
               lane it ran into "1,580 AI researchers, surveyed Dec 2024" */}
-          {laterA > 0.01 && <g opacity={laterA}><Tag x={xp(2032) + 12} y={LANE[2] + 22} t="if the dates slip: the same story, later · illustrative" size={20} c={MISTC} mono /></g>}
           <g opacity={aifA}>
             <Tag x={PR} y={LANE[0] - HMAX - 34} t="AI 2027 scenario" size={30} anchor="end" />
             <g opacity={logoA}><Tag x={PR} y={LANE[0] - HMAX - 8} t="AI Futures Project · ai-2027.com · the milestones in their scenario" size={19} c={STEEL} mono anchor="end" /></g>

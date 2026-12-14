@@ -90,17 +90,7 @@ export const Dividend: React.FC = () => {
   const x2 = useMemo(() => { let x = c.work - 0.6; while (m(x) < TH[1] && x < AT + 30) x += 0.05; return tx(x); }, []);   // eslint-disable-line
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <Head t="A national AI dividend" sub="proposal, illustrative" o={a(AT, 0.01)} />
-    <Lab x={FUND.x + FUND.w / 2} y={FUND.y + FUND.h + 12} t="the fund" size={30} center o={fundOn} />
-    <Lab x={CIT.x} y={CIT.y + CIT.h + 8} t="every citizen, from the start" size={30} o={payOn} />
-    <Lab x={SRC[0].x} y={SRC[0].y - 40} t="levy on computing" size={26} o={levOn[0]} />
-    <Lab x={SRC[1].x} y={SRC[1].y - 40} t="levy on AI model use" size={26} o={levOn[1]} />
     <Lab x={CH.l - 20} y={CH.b - (CH.b - CH.t) / 5 - 20} t="payment per person" size={20} mono c={MIST} right o={chartOn} />
     <Lab x={CH.r + 40} y={CH.b - 34} t="as work changes →" size={20} mono c={MIST} right o={chartOn} />
-    <Lab x={x2 - 14} y={CH.b - (CH.b - CH.t) * 0.4 - 44} t="stronger wage supports" size={26} right o={a(c.wage)} />{/* QA 12 Dec: ends before the next riser (it crossed it) */}
-    <Lab x={CH.r - 10} y={CH.t - 44} t="full dividend" size={30} right o={a(c.full)} />
-    <Lab x={CH.l + 20} y={CH.t - 66} t="measured by an independent statistical agency: each crossing triggers a step" size={22} mono c={WHITE} o={agency} />
-    <Lab x={CH.l + 20} y={CH.t - 36} t="no vote needed at the worst moment" size={22} mono c={MIST} o={a(c.fight - 0.6)} />
-    <Caption t="Proposal, illustrative: no amounts or dates are implied" o={a(AT, 0.3)} since={t - AT} />
   </AbsoluteFill>;
 };

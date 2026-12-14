@@ -86,12 +86,6 @@ export const Sensor: React.FC = () => {
         <text x={CAM.x + 88} y={CAM.y - 23} fill={EMB.hot} fontFamily={F_MACHINE} fontSize={18}>REC</text>
       </g>}
     </svg>
-    <Head t="Sensors both sides build" sub="power and heat, sealed and filmed" o={a(cSens - 0.3)} />
-    <Lab x={RK.x} y={RK.y + RK.h + 14} t="a server rack" size={26} c={MIST} />
-    <Lab x={sx + 45} y={BX.y - 40} t={halves > 0.98 ? 'built together · open design' : 'one half from each side'} size={22} mono c={WHITE} center o={a(cBoth - 0.1)} />
-    <Lab x={BX.x + BX.w + 18} y={BX.y + 70} t="seal: tamper-evident, numbered" size={20} mono c={EMB.hot} o={seal} />
-    <Lab x={CAM.x + 88} y={CAM.y + 6} t="camera: inspectors' record" size={20} mono c={EMB.hot} o={cam} />
-    <Lab x={1240} y={330} t="as IAEA inspectors do at nuclear sites" size={26} c={EMB.hot} o={a(cNuc - 0.1)} />
     <Caption tr top={40} t="Illustrative. Jointly designed off-chip sensors at declared data centres (US–China verification paper, SAIF et al., Nov 2026); seals and cameras as IAEA safeguards inspectors use." o={a(AT, 0.3)} since={t - AT} />
   </AbsoluteFill>;
 };

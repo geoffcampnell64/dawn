@@ -86,14 +86,9 @@ export const Delay: React.FC = () => {
         {x: 835, y: 1336, w: 741, h: 41, t: c.using - 0.1, d: 0.7}, {x: 212, y: 1384, w: 818, h: 41, t: c.using + 0.6, d: 0.6}]}]}   // we will not apply that model … future frontier AI models.
     cam={[{t: AT, ...FC, k: 1.0}, {t: onP20 - 0.55, ...FC, k: 1.0}, {t: onP20, ...F20, k: KD}, {t: toP21, ...F20, k: KD}, {t: toP21 + 0.6, ...F21, k: KD}, {t: AT + 30, ...F21, k: KD}]}>
     {canvas}
-    <Lab x={X0} y={R1 - 84} t="next major training run" size={32} o={panel} />
     {['Nov 2026', 'Dec 2026', 'Jan 2027'].map((m, i) => <Lab key={m} x={X0 + i * STEP + PW / 2} y={R1 + 3} t={m} size={22} mono center c={i === 0 || START1 + fill1 > i * 30 ? WHITE : MIST} o={panel} />)}
     <Lab x={frontX(X0, START1 + fill1)} y={R1 + PH + 22} t={fill1 > 0 ? 'now: January 2027' : 'planned: November 2026'} size={22} mono c={C.machine_cool} o={panel} center />
-    <Lab x={X0 + 3 * STEP - 140} y={R1 + PH + 62} t="at least 6 weeks" size={30} c={WHITE} o={done1} />
-    <Lab x={X0} y={R2 - 84} t="each new frontier model" size={32} o={r2} />
     <Lab x={X0 + PW / 2} y={R2 + 3} t="days 1-30" size={22} mono center c={WHITE} o={r2} />
-    <Lab x={X0 + PW + 48} y={R2 + 34} t="14 days" size={42} c={WHITE} o={done2} />
-    <Lab x={X0 + PW + 48} y={R2 + 92} t="before it is used to improve the next" size={22} mono c={C.machine_cool} o={a(c.improve - 0.1)} />
     <Caption tr shade top={44} maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" o={a(AT + 0.3)} since={t - AT - 0.3} />
   </PaperTable>;
 };
@@ -125,9 +120,6 @@ export const Metr: React.FC = () => {
       {[0, 1, 2].map((i) => { const x0 = LABB.x - 60 - i * 50, x1 = LABB.x + 300 - i * 14, y = LABB.y + 170 + i * 70;
         return <Fig key={i} x={x0 + (x1 - x0) * smooth(u01(walk, i * 0.12, 0.76 + i * 0.12))} y={y} />; })}
     </svg>
-    <Lab x={LABB.x + 20} y={LABB.y - 52} t="Anthropic" size={32} c={WHITE} o={panel} />
-    <Lab x={LABB.x + 20} y={LABB.y + LABB.h + 24} t="METR: outside evaluators" size={28} c={EMB.hot} o={panel} />
-    <Lab x={LABB.x + 20} y={LABB.y + LABB.h + 70} t="access comparable to an employee's" size={28} c={WHITE} o={a(c.comp - 0.1)} />
     <Caption tr shade maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), p. 21 · lab and evaluators: illustrative" o={a(METR_AT + 0.3)} since={t - METR_AT - 0.3} />
   </PaperTable>;
 };

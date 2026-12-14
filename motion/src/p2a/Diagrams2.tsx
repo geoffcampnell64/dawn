@@ -65,13 +65,6 @@ export const Mirror: React.FC<{at: number}> = ({at}) => {
       <Molecule cx={cx - sep} cy={468} th={th} mirror={false} scale={110} o={1} />
       {twin > 0 && <Molecule cx={cx + sep} cy={468} th={th} mirror scale={110} o={twin} />}
     </svg>
-    <div style={{position: 'absolute', left: 70, top: 118, padding: '2px 8px', background: 'rgba(0,0,0,0.8)', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: smooth(u01(t, W43(155.3), W43(155.8)))}}>Earth's life: the L form, everywhere</div>
-    <div style={{position: 'absolute', left: 70, top: 158, padding: '2px 8px', background: 'rgba(0,0,0,0.8)', fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: smooth(u01(t, W43(155.3), W43(155.8)))}}>every protein in every known organism</div>
-    <div style={{position: 'absolute', left: cx + 60, top: 118, fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: smooth(u01(t, W43(160.3), W43(160.8)))}}>mirror organisms: none known on Earth</div>
-    <div style={{position: 'absolute', left: cx + 60, top: 158, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: smooth(u01(t, W43(161.44), W43(161.94)))}}>no immune system has ever met one</div>
-    <div style={{position: 'absolute', left: cx - sep - 400, width: 800, top: 826, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: u01(t, W43(154.83), W43(155.33))}}>L-alanine · the hand life builds proteins from</div>
-    <div style={{position: 'absolute', left: cx + sep - 400, width: 800, top: 826, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 26, color: WHITE, opacity: twin}}>D-alanine · its mirror image</div>
-    <div style={{position: 'absolute', left: cx + 14, top: 204, fontFamily: F_MACHINE, fontSize: 22, color: MIST, opacity: plane}}>mirror</div>
     <Caption tr top={40} t="Adamala et al., 'Confronting risks of mirror life', Science, December 2024 · alanine, one of the amino acids proteins are built from" />
   </AbsoluteFill>;
 };
@@ -107,7 +100,6 @@ export const Holes: React.FC<{at: number}> = ({at}) => {
       {CODE.map((l, i) => <div key={i} style={{position: 'absolute', left: x0, top: y0 + i * lh, fontFamily: F_MACHINE, fontSize: 30, whiteSpace: 'pre',
         color: i === BUG && found ? WHITE : '#AFB7C2'}}>{l}</div>)}
       {found && <div style={{position: 'absolute', left: x0 + 60, top: by - 6, width: 640, height: lh, border: `3px solid ${INKS[6]}`}} />}
-      {found && <div style={{position: 'absolute', left: x0 + 720, top: by + 6, fontFamily: F_MACHINE, fontSize: 24, color: INKS[6]}}>unchecked length</div>}
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         {patch > 0 && <path d={`M${x0 + 980},${by + 20} H${x0 + 1010} V${by - 150}`} stroke={INKS[5]} strokeWidth={3} fill="none" opacity={patch} />}
         {exploit > 0 && <path d={`M${x0 + 980},${by + 20} H${x0 + 1010} V${by + 190}`} stroke={INKS[4]} strokeWidth={3} fill="none" opacity={exploit} />}

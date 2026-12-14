@@ -94,18 +94,8 @@ export const Testing: React.FC = () => {
       {[0, 1, 2, 3].map((k) => <Person key={k} x={PANEL.x + PANEL.w - 220 + k * 50 + 260 * (1 - ppl)} y={PANEL.y - 18} o={ppl * (k < 3 || ppl > 0.9 ? 1 : 0)} />)}
     </svg>
     {canvas}
-    <Head t="Independent testing" sub="before any model builds its successor" />
-    <Lab x={LAB.x + 16} y={LAB.y + 12} t="the lab" size={24} mono c={MIST} />
-    <Lab x={MB.x + MB.s / 2} y={MB.y + MB.s + 24} t="new model" size={28} center />
-    <Lab x={SB.x + SB.s / 2 + 20} y={SB.y + SB.s + 24} t="its successor: waits" size={28} center o={a(c.succ - 0.2)} />
-    <Lab x={PANEL.x + 24} y={PANEL.y + 20} t="OUTSIDE EVALUATORS' TESTS" size={22} mono c={MIST} o={a(c.ind, 0.5)} />
-    <Lab x={PANEL.x + PANEL.w - 230} y={PANEL.y - 84} t="outside evaluators" size={28} c={EMB.hot} o={ppl} right />
     {row(PANEL.y + 80, 'same behaviour when it thinks it\'s unwatched?', 0.4 * a(c.ind + 0.4) + 0.6 * a(c.check - 0.3), 'differs', smooth(u01(t, c.wat - 0.1, c.wat + 0.2)), scanA)}
-    <Lab x={RA.x + RA.w + 14} y={RA.y + RA.h * 0.55 - 4} t="watched" size={22} mono c={WHITE} o={a(c.check)} />
-    <Lab x={RA.x + RA.w + 14} y={RA.y + RA.h * 0.05} t="unwatched" size={22} mono c={DRIFT} o={split} />
     {row(PANEL.y + 330, 'abilities within what was expected?', 0.4 * a(c.ind + 0.6) + 0.6 * a(c.abil - 0.7), 'unexpected jump', jump, scanB)}
-    <Lab x={RB.x + RB.w * 0.15} y={RB.y + RB.h - 26} t="expected" size={22} mono c={STEEL} o={a(c.abil - 0.4)} />
-    <Caption maxW={1150} t="Illustrative: pre-deployment evaluations by outside testers (behaviour when it believes it is unobserved; unexpected capability jumps)" o={a(AT, 0.3)} since={t - AT} />
   </AbsoluteFill>;
 };
 
@@ -139,12 +129,8 @@ export const SixtyDays: React.FC = () => {
       <rect x={S.gate - 6} y={S.mb.y - 40 + 60 * open} width={12} height={S.mb.s + 80} fill={STEEL} opacity={1 - open} />
       <ModelBox {...S.sb} ghost={1 - built} o={0.6 + 0.4 * built} />
     </svg>
-    <Head t="About 60 days" sub="this film's plan: no frontier model builds the next until outsiders have looked" />
     <Lab x={1560} y={P.y + 40} t={`day ${Math.max(days, 0)}`} size={42} o={a(c.sixty - 0.2)} />
-    <Lab x={1560} y={P.y + 110} t="outside evaluators" size={28} c={EMB.hot} o={a(c.out - 0.2)} />
     {/* "have a real look": cut (text audit: narration echo) */}
-    <Lab x={S.mb.x + S.mb.s / 2} y={S.mb.y + S.mb.s + 22} t="model" size={26} center />
-    <Lab x={S.sb.x + S.sb.s / 2 + 20} y={S.sb.y + S.sb.s + 22} t={built > 0.5 ? 'the next one: built' : 'the next one: waits'} size={26} center />
     {/* source line cut (text audit: it repeats the subtitle) */}
   </AbsoluteFill>;
 };
