@@ -98,3 +98,4 @@ review/decisions/site_charts/
 review/decisions/site_built/
 assets/p4/solar_panel/*.png
 assets/p4/*.mov
+review/vo_audit/*.wav
