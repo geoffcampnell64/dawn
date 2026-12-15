@@ -1,0 +1,52 @@
+"""Build the film-length light-Foley track from the spotting lists (mixing only: every sound is an ElevenLabs file from
+sfx/light/lib; this script only places and levels them, as an editor would).
+Reads sfx/light/spotting_*.csv (section, time_s, duration_s, event, sound_id, gain_db, under_speech, note) and places each
+sound at its section's film start + time_s, at BASE + gain_db dB (each library sound first normalised to -20 LUFS);
+sounds under speech get UNDER extra dB of attenuation unless they are under 1 s. Skips (and says so) any sound inside the
+Astra Foley windows, OPENING or COIN-END. Usage: python3 -I tools/sfx/light_track.py MANIFEST OUT.wav [--base -12] [--under -4]
+"""
+import csv, glob, re, subprocess, sys
+from pathlib import Path
+import numpy as np
+
+ROOT = Path('/home/user/Dawn'); SR = 48000
+a = sys.argv[1:]; man, out = a[0], a[1]
+BASE = float(a[a.index('--base') + 1]) if '--base' in a else -12.0
+UNDER = float(a[a.index('--under') + 1]) if '--under' in a else -4.0
+KEEP_OUT = [('OPENING', 0, 1e9), ('COIN-END', 0, 1e9), ('SECTION-A', 123.0, 1e9), ('SECTION-C', 5.0, 12.25), ('SECTION-C', 100.8, 1e9),
+            ('P2B', 303.2, 1e9), ('P3B', 274.7, 1e9), ('P4', 75.0, 87.6), ('P7', 237.1, 1e9)]
+starts, durs, t = {}, {}, 0.0
+for line in open(man):
+    p = line.split()
+    if len(p) == 3 and re.fullmatch(r'[A-Z0-9-]+', p[0]):
+        try: d = float(p[2])
+        except ValueError: continue
+        starts[p[0]], durs[p[0]] = t, d; t += d
+FILM = t
+buf = np.zeros((int(round(FILM * SR)) + 10 * SR, 2), np.float32)
+cache = {}
+def load(sid):
+    if sid not in cache:
+        f = ROOT / 'sfx/light/lib' / f'{sid}.mp3'
+        if not f.exists(): cache[sid] = None
+        else:
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-af', 'loudnorm=I=-20:TP=-2', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                                 capture_output=True).stdout
+            cache[sid] = np.frombuffer(raw, np.float32).reshape(-1, 2)
+    return cache[sid]
+n = skipped = 0
+for f in sorted(glob.glob(str(ROOT / 'sfx/light/spotting_*.csv'))):
+    for r in csv.DictReader(open(f)):
+        sec, ts = r['section'].strip(), float(r['time_s'])
+        if sec not in starts: skipped += 1; continue
+        if any(sec == s and lo <= ts <= hi for s, lo, hi in KEEP_OUT): print('skip (Foley/keep-out)', sec, ts, r['sound_id']); skipped += 1; continue
+        x = load(r['sound_id'].strip())
+        if x is None: print('skip (no sound)', r['sound_id']); skipped += 1; continue
+        dur = float(r.get('duration_s') or 0) or len(x) / SR
+        g = BASE + float(r.get('gain_db') or 0) + (UNDER if r.get('under_speech', 'n').strip().lower().startswith('y') and dur > 1.0 else 0)
+        y = x[:int(min(len(x), dur * SR + 0.3 * SR))] * (10 ** (g / 20))
+        fade = min(len(y), int(0.03 * SR)); y = y.copy(); y[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        i = int(round((starts[sec] + ts) * SR)); buf[i:i + len(y)] += y[:len(buf) - i]; n += 1
+buf = buf[:int(round(FILM * SR))]
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', out], input=buf.tobytes(), check=True)
+print(f'{n} sounds placed, {skipped} skipped ->', out)

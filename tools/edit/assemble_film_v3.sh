@@ -43,6 +43,11 @@ if [ -n "${MUSIC_CUES:-}" ]; then
   python3 -I tools/edit/music_track.py $OUT/manifest_$stamp.txt "$MUSIC_CUES" $OUT/_music_$stamp.wav --target ${MUSIC_TARGET:-18} | tee -a $OUT/manifest_$stamp.txt
   inputs+=(-i $OUT/_music_$stamp.wav); FX="${FX:+$FX;}[$((n+XN)):a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[mu]"; XS="$XS[mu]"; XN=$((XN+1))
 fi
+# v3.5 (15 Dec): the light Foley (cubes, paper, charts, whooshes; ElevenLabs library sfx/light/lib, spotting sfx/light/spotting_*.csv)
+if [ "${LIGHT_SFX:-0}" != 0 ]; then
+  python3 -I tools/sfx/light_track.py $OUT/manifest_$stamp.txt $OUT/_light_$stamp.wav | tail -1 | tee -a $OUT/manifest_$stamp.txt
+  inputs+=(-i $OUT/_light_$stamp.wav); FX="${FX:+$FX;}[$((n+XN)):a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[lx]"; XS="$XS[lx]"; XN=$((XN+1))
+fi
 if [ $XN -gt 0 ]; then
   graph="${fv}${fa}${cat_in}concat=n=$n:v=1:a=1[v][a0];${FX};[a0]${XS}amix=inputs=$((XN+1)):normalize=0:duration=first[a]"
 fi   # the film ends on COIN-END's own cut to black (no hold, no fade)
@@ -74,6 +79,6 @@ dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $M | tr -d ',[:
 vb=$(python3 -c "print(int(370e6*8/$dur/1000)-112)")k
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 1 -passlogfile $OUT/_p2 -preset medium -an -f null /dev/null
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 2 -preset medium -passlogfile $OUT/_p2 -c:a aac -b:a 112k -movflags +faststart $OUT/Dawn_${stamp}_720p.mp4
-rm -f $OUT/_p2* $OUT/_foley_*.wav $OUT/_music_*.wav
+rm -f $OUT/_p2* $OUT/_foley_*.wav $OUT/_music_*.wav $OUT/_light_*.wav
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=960:-2 -c:v libx264 -crf 29 -preset veryfast -c:a aac -b:a 96k -movflags +faststart $OUT/Dawn_${stamp}_960.mp4
 echo "done $M ${dur}s" | tee -a $OUT/manifest_$stamp.txt
