@@ -14,8 +14,11 @@ report. Work reel by reel, and only on the reels named in RUN_THIS_PART.txt.
 
 THE REELS
 - PART 1: 7 reels (106 segments, 1182 s of picture, 1500 s with the sync leaders),
-  sent now in zips 1-5. PART 2: 1 reel (4 segments, 77 s of picture): the shots that change in v8, SENT SEPARATELY
-  later in zip 6, cut from the v8 renders; its cue times are from the new code and plans and are to be confirmed on the v8 picture.
+  zips 1-5. PART 2: 1 reel (4 segments, 77 s of picture): the motion graphics that changed in v8,
+  zip 6, rendered from the current (v8) code; its cue times are measured on those renders.
+- B-ROLL AMBIENCE: 3 reels (68 segments, 709 s of picture), zips 7-9: quiet documentary sound under every real-footage
+  shot (rules in the B-ROLL AMBIENCE section below). The shots that changed in v8 are rendered from the current code.
+- BURSTS: 1 reel (2 segments), zip 10: the burst ticks of the two payoff bursts (rules in the BURSTS section below).
   All reels: 960x540, 24 fps, H.264.
   Each reel holds the segments of one sound world (listed below), in film order. Before every segment: 2.0 s of black with a one-frame white
   flash and a one-frame 1 kHz beep at its very start (the 2-pop: exactly 2.0 s before the segment's first frame), the segment id written
@@ -91,6 +94,39 @@ EXCLUSIONS (never add sound here; these already have their own designed or Astra
   (SECTION-C 6.5-11.25), the solar panel (P4 76.5-86.6), the cold open (OPENING) and the final coin scene (COIN-END): not in any reel.
 - B-roll (real footage): not in any reel; leave silent any footage at a segment edge. Paper, highlighter, stamps, pens: ElevenLabs.
 
+B-ROLL AMBIENCE (zips 7 onward; reels R09-R11)
+- Today the real footage has music only. Give every real-footage shot quiet, documentary-real sound: what a location recordist would
+  have caught, cleaned: room tone, machinery hum, office murmur, lab clinks, wind over fields, distant traffic, crowd walla with NO
+  intelligible words (no speech, no singing). It makes the footage feel real; it must never be noticed for itself.
+- Level: always below the motion-graphics Foley and well under the voice: beds about -40 to -34 dBFS short-term, spot sounds at most
+  -26 dBFS peak. While a word is spoken, carve 1-4 kHz by 8-12 dB (use the word timings, as for the graphics); in speech gaps the bed may
+  open up by about 3 dB, never more.
+- Each segment lists its SHOTS with their in and out times (cut to cut) and a kind as the edit knows it. Sound only between a shot's in
+  and out: fade in over 4-6 frames at the cut in, out over 4-6 frames at the cut out; at a cut between two shots, change the sound with a
+  2-3 frame crossfade. The 0.25 s handles at segment edges belong to motion graphics: leave them silent.
+- Real-time footage: a bed for the place plus synced spot sounds where the action is clear on screen (a door, a tool, footsteps, a weld,
+  a machine cycle, a pour), sparse and true to the frame. Slowed, archival, time-lapse footage, generated clips and still photos: only
+  a very faint bed (about -44 dBFS) or silence. It is your call per shot: look at the picture, and STATE IT in your report, one line per
+  shot: what you saw (real time or slowed, still or moving), what you gave it, and its level.
+- Keep places consistent: the same kind of place sounds the same across the film (factory halls, offices, clinics, outdoors).
+- No music-like tones: no pitched drones, pads, risers, whooshes, stingers or hits. Graphics laid over footage (listed as "graphic over
+  the footage") get no sound of their own; the bed simply continues under them.
+- Nothing inside the exclusions: the crescendo (SECTION-A from 124.0), the coins, the actuator and solar-panel Foley, the cold open from
+  23.6 s, the catastrophe burst (P2A 97.0-100.42) and the reversed burst and coin at the end of P7 (from 235.667), COIN-END. The reels
+  already stop short of them.
+
+BURSTS (zip after the B-roll zips; reel R12): the payoff bursts, voiced like the cold open's burst
+- The film's circle-burst language (photos flashing in one circle) has one sound: a single short tick on every change of picture, the
+  cold open's tick. The reference is burst_tick_v1.mp3 in the zip: the exact tick used under the cold-open burst. Match its character
+  (same identity: its attack, body, length, brightness and space), but do not paste the file: make each tick yourself, slightly
+  different every time (pitch within +-2 %, brightness and decay a touch different), so 23 fast ticks never sound like a loop.
+- One tick exactly on each listed frame (the frames are measured on the render: each is a change of picture). No tick on the burst's
+  first frame (B2: the cut in; B3: the iris). B2: no tick on the last change (the hand-off to the Earth) and nothing after it. B3: the
+  last tick (238.375 s) hands over to the coin's own Foley 0.25 s later: nothing at or after 238.625 s (the segment's last frame).
+- Gain: each tick lists a linear gain relative to the reference tick's own level (peak of your tick = reference peak x gain).
+  B2 rises (0.22 to 0.72) as the cuts quicken; B3 is the mirror, falling (0.72 to 0.22) as the cuts slow. Ticks may sit under speech.
+- Nothing else in these two segments: no air, no whoosh, no bed, no music.
+
 DELIVERY (strict)
 - Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned
   file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.
@@ -111,6 +147,10 @@ DELIVERY (strict)
     R06_maps1: R06_maps1_part1.wav, R06_maps1_part2.wav   (reel 187.7 s, 11 segments)
     R07_machines1: R07_machines1_part1.wav, R07_machines1_part2.wav   (reel 157.8 s, 15 segments)
     R08_v8changes: R08_v8changes_part1.wav   (reel 89.0 s, 4 segments, PART 2: sent separately)
+    R09_broll1: R09_broll1_part1.wav, R09_broll1_part2.wav, R09_broll1_part3.wav, R09_broll1_part4.wav   (reel 324.5 s, 28 segments)
+    R10_broll2: R10_broll2_part1.wav, R10_broll2_part2.wav, R10_broll2_part3.wav, R10_broll2_part4.wav   (reel 310.2 s, 22 segments)
+    R11_broll3: R11_broll3_part1.wav, R11_broll3_part2.wav, R11_broll3_part3.wav, R11_broll3_part4.wav   (reel 277.9 s, 18 segments)
+    R12_bursts1: R12_bursts1_part1.wav   (reel 12.8 s, 2 segments)
 
 CHECKS BEFORE YOU RETURN (report the numbers)
 - every voiced event within 1 frame of its picture event; no sound in any 2-pop leader or more than 0.5 s into a black tail; no clicks,
@@ -1495,82 +1535,759 @@ REEL R07_machines1  (machines: 157.8 s, 15 segments, 2 parts)
     f0041 /   1.70 s  (0.9 s)  each ticks the other lab's chips one by one  [LEAVE SILENT: ElevenLabs paper/pen/stamp sound already]
 
 ==================================================================================================================================
-REEL R08_v8changes  (mixed: 89.0 s, 4 segments, 1 parts)   PART 2: SENT SEPARATELY (zip 6, from the v8 renders; cue times TO CONFIRM ON v8: the picture wins)
+REEL R08_v8changes  (mixed: 89.0 s, 4 segments, 1 parts)   PART 2 (zip 6): rendered from the current v8 code; cue times measured on that picture
 ==================================================================================================================================
 
-  (PART 2, sent separately: renders/P1/SECTION-B_v20.mp4; the v7 picture of this shot is never sent)
+  (picture rendered from the current v8 code: SECTION-B_0.mp4)
 [R08-01] SECTION-B 0.00-26.42 s | film 00:03:35:20 (v7 position) | 26.42 s = 634 f | reel 2.00-28.42 s | R08_v8changes_part1.wav
   Message: PART 2 (v8b rebuild). L19 is about AI timing only: the 2027 premise (an AI as good as the best researchers), the simulation's machine thinking work taking off and superintelligence in late 2028, and the AI Futures Project's newest forecasts lining up with them; if it slips, it all happens later. (No people line and no crossover here: that comes later in the film.)
-  Sound: Calm and clear: the viewer reads a chart while he speaks, so few, small sounds. The time axis drawing on: one soft graphite draw. The premise pin dropping on 2027: one small wooden tick. On 'within' the y axis comes up and the machine line (cool, dashed) draws from today and runs off the top: one fine, cool glass-rod draw that lifts gently as the line steepens and simply stops at the top (no riser, no hit). The superintelligence tick dropping: one tiny, thin, cool tick. Row 1 band landing above the pin: a soft settle. The five forecasters' dots dropping one by one (0.2 s apart): five tiny, light snaps, each slightly different. The faint guide drawing down: nothing, or the faintest draw. The slip (a ghost of the machine line sliding two years right and fading): one soft, slow, airy slide that fades with it. Axis zooming out to 2040: one soft air move; the pen drawing the typical run: a soft draw. Leave every label, tag and the strip title silent. TIMES TO CONFIRM ON THE v8 PICTURE: sync to what you see.
+  Sound: Calm and clear: the viewer reads a chart while he speaks, so few, small sounds. The time axis drawing on: one soft graphite draw. The premise pin dropping on 2027: one small wooden tick. On 'within' the y axis comes up and the machine line (cool, dashed) draws from today and runs off the top: one fine, cool glass-rod draw that lifts gently as the line steepens and simply stops at the top (no riser, no hit). The superintelligence tick dropping: one tiny, thin, cool tick. Row 1 band landing above the pin: a soft settle. The five forecasters' dots dropping one by one (0.2 s apart): five tiny, light snaps, each slightly different. The faint guide drawing down: nothing, or the faintest draw. The slip (a ghost of the machine line sliding two years right and fading): one soft, slow, airy slide that fades with it. Axis zooming out to 2040: one soft air move; the pen drawing the typical run: a soft draw. Leave every label, tag and the strip title silent. The picture is rendered from the current (v8) code: sync to it.
   Narration: "This film is a scenario. It assumes that in 2027 an AI can do the work of the best researchers and that within a year or two it becomes a super intelligence. That timing follows AI 2027, a scenario from the AI futures project whose forecasts have mostly held so far and if it slips most of what follows still happens later. I built a simulation of the years to 2040, ran each set of policy choices"
   Speech gaps (seg s): 1.14-2.18, 6.38-6.98, 9.58-10.72, 13.06-13.60, 21.38-22.44, 24.66-25.20
   Cues:
-    f0002 /   0.10 s  (1.7 s)  the time axis (2026.5-2030.5) draws on left to right with its yearly ticks ("This") [time to confirm on v8]
-    f0021 /   0.88 s  (0.3 s)  "today, Dec 2026" tick appears ("scenario") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0072 /   3.00 s  (0.4 s)  the white premise pin drops on 2027 ("2027") [time to confirm on v8]
-    f0138 /   5.76 s  (0.3 s)  "AI as good as the best researchers, 2027" lands ("best") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0171 /   7.14 s  (0.8 s)  the y axis "thinking work, cubes a year" comes up with the machine line ("within") [time to confirm on v8]
-    f0176 /   7.34 s  (2.6 s)  the pen draws the machine line (cool, dashed from today) and it leaves the top of the plot (arrow); SIMULATION tag [time to confirm on v8]
-    f0192 /   8.00 s  (0.3 s)  "machine thinking work" and "about 40 cubes a year by 2029, off this scale" land ("two") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0215 /   8.96 s  (0.3 s)  the dashed superintelligence tick drops at 2028.68 ("super"); its label lands [time to confirm on v8]
-    f0272 /  11.32 s  (0.3 s)  EXPERT FORECAST strip title and tag come in ("follows") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0290 /  12.10 s  (0.4 s)  row 1: the 2027 band lands above the pin (second "2027") [time to confirm on v8]
-    f0355 /  14.80 s  (1.1 s)  row 2: five forecasters' dots drop in one by one (snap), 0.2 s apart: 14.8, 15.0, 15.2, 15.4, 15.6 ("Futures") [time to confirm on v8]
-    f0376 /  15.68 s  (0.3 s)  row 2 label lands ("whose") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0387 /  16.14 s  (0.8 s)  a faint guide draws down from the strip to the superintelligence tick ("forecasts") [time to confirm on v8]
-    f0452 /  18.84 s  (2.2 s)  the slip: a faint copy of the machine line and the superintelligence tick slides 2 years right and fades by about 21.6 ("slips") [time to confirm on v8]
-    f0539 /  22.44 s  (0.8 s)  hand-off: the B1 layer fades; the axis stays ("I built") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0567 /  23.64 s  (1.0 s)  the axis zooms out to 2040 and becomes the run chart's axis ("years to 2040") [time to confirm on v8]
-    f0576 /  24.00 s  (1.9 s)  the pen draws the typical run to 2040 (as in v7) [time to confirm on v8]
+    f0002 /   0.10 s  (1.7 s)  the time axis (2026.5-2030.5) draws on left to right with its yearly ticks ("This") [timed on the v8 render]
+    f0021 /   0.88 s  (0.3 s)  "today, Dec 2026" tick appears ("scenario") [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0075 /   3.12 s  (0.4 s)  the white premise pin drops on 2027 ("2027") [timed on the v8 render]
+    f0142 /   5.92 s  (0.3 s)  "AI as good as the best researchers, 2027" lands ("best") [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0171 /   7.14 s  (0.8 s)  the y axis "thinking work, cubes a year" comes up with the machine line ("within") [timed on the v8 render]
+    f0176 /   7.34 s  (2.6 s)  the pen draws the machine line (cool, dashed from today) and it leaves the top of the plot (arrow); SIMULATION tag [timed on the v8 render]
+    f0192 /   8.00 s  (0.3 s)  "machine thinking work" and "about 40 cubes a year by 2029, off this scale" land ("two") [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0219 /   9.12 s  (0.3 s)  the dashed superintelligence tick drops at 2028.68 ("super"); its label lands [timed on the v8 render]
+    f0278 /  11.58 s  (0.3 s)  EXPERT FORECAST strip title and tag come in ("follows") [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0300 /  12.50 s  (0.4 s)  row 1: the 2027 band lands above the pin (second "2027") [timed on the v8 render]
+    f0367 /  15.29 s  (1.1 s)  row 2: five forecasters' dots drop in one by one (snap), about 0.2 s apart: 15.29, 15.5, 15.7, 15.9, 16.1 ("Futures") [timed on the v8 render]
+    f0378 /  15.75 s  (0.3 s)  row 2 label lands ("whose") [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0386 /  16.10 s  (0.8 s)  a faint guide draws down from the strip to the superintelligence tick ("forecasts") [timed on the v8 render]
+    f0459 /  19.12 s  (2.0 s)  the slip: a faint copy of the machine line and the superintelligence tick slides 2 years right and fades by about 21.2 ("slips") [timed on the v8 render]
+    f0528 /  22.00 s  (0.8 s)  hand-off: the B1 layer fades; the axis stays ("I built") [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0567 /  23.64 s  (1.0 s)  the axis zooms out to 2040 and becomes the run chart's axis ("years to 2040") [timed on the v8 render]
+    f0576 /  24.00 s  (1.9 s)  the pen draws the typical run to 2040 (as in v7) [timed on the v8 render]
 
-  (PART 2, sent separately: renders/P1/SECTION-C_v13.mp4; the v7 picture of this shot is never sent)
+  (picture rendered from the current v8 code: SECTION-C_1006.mp4)
 [R08-02] SECTION-C 41.92-45.58 s | film 00:06:25:21 (v7 position) | 3.67 s = 88 f | reel 31.42-35.08 s | R08_v8changes_part1.wav
   Message: PART 2 (v8: the humanoid now turns). 'The joints alone make up roughly half of what a humanoid costs': the joints are the expensive, machined part.
-  Sound: The Apollo humanoid turning slowly (left 3/4 to right 3/4) with a slow push: almost silent: at most a faint, smooth air presence that follows the turn's ease in and out (no motor whine: it is a model on a turntable, not a robot moving). The joint rings lighting one by one: a run of tiny, cool, precise metal ticks (one per ring, 0.05 s apart, far-side joints quieter), the clearest sound of the shot. The parts-bill bar drawing and hairlines running to it: a fine draw. The machined-steel share filling to half: a soft, dry rack-and-tooth glide (a fine-toothed steel texture sliding, quiet), ending with no hit. Silence before the hard cut. TIMES TO CONFIRM ON THE v8 PICTURE.
+  Sound: The Apollo humanoid turning slowly (left 3/4 to right 3/4) with a slow push: almost silent: at most a faint, smooth air presence that follows the turn's ease in and out (no motor whine: it is a model on a turntable, not a robot moving). The joint rings lighting one by one: a run of tiny, cool, precise metal ticks (one per ring, 0.05 s apart, far-side joints quieter), the clearest sound of the shot. The parts-bill bar drawing and hairlines running to it: a fine draw. The machined-steel share filling to half: a soft, dry rack-and-tooth glide (a fine-toothed steel texture sliding, quiet), ending with no hit. Silence before the hard cut. The picture is rendered from the current (v8) code: sync to it.
   Narration: "The joints alone make up roughly half of what a humanoid costs."
   Speech gaps (seg s): 2.94-3.67
   Cues:
-    f0000 /   0.00 s  (3.7 s)  the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in [time to confirm on v8]
-    f0003 /   0.14 s  (0.6 s)  the joint rings light one by one, 0.05 s apart (far-side joints dimmer) ("joints") [time to confirm on v8]
-    f0013 /   0.55 s  (0.8 s)  the parts-bill bar draws and hairlines run from the joints to it ("make") [time to confirm on v8]
-    f0019 /   0.80 s  (0.9 s)  the joints' machined-steel share fills to half (rack-toothed steel texture, a slow light sweep) [time to confirm on v8]
-    f0035 /   1.44 s  (0.3 s)  "half" lands ("half") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0088 /   3.67 s  (0.0 s)  hard cut into the fleet shot on "Once" (segment end) [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0000 /   0.00 s  (3.7 s)  the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in [timed on the v8 render]
+    f0003 /   0.14 s  (0.6 s)  the joint rings light one by one, 0.05 s apart (far-side joints dimmer) ("joints") [timed on the v8 render]
+    f0013 /   0.55 s  (0.8 s)  the parts-bill bar draws and hairlines run from the joints to it ("make") [timed on the v8 render]
+    f0019 /   0.80 s  (0.9 s)  the joints' machined-steel share fills to half (rack-toothed steel texture, a slow light sweep) [timed on the v8 render]
+    f0035 /   1.44 s  (0.3 s)  "half" lands ("half") [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0088 /   3.67 s  (0.0 s)  hard cut into the fleet shot on "Once" (segment end) [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
 
-  (PART 2, sent separately: renders/P3/P3B_v12.mp4; the v7 picture of this shot is never sent)
+  (picture rendered from the current v8 code: P3B_4260.mp4)
 [R08-03] P3B 177.50-206.42 s | film 00:23:06:09 (v7 position) | 28.92 s = 694 f | reel 38.08-67.00 s | R08_v8changes_part1.wav
   Message: PART 2 (v8: new camera timing). A string of medical firsts, each dated, read one after another along a rail of years (expert forecasts).
-  Sound: The panels are real photos and footage: they get NO sound of their own. Only the camera's glide between panels is voiced: for each glide, one very soft, low air move (about 1.15 s, rising and falling with the glide's speed), identical in character each time, quieter than anything else in the film; the first arrival and the year rail drawing on: one soft graphite draw. Nothing at the cards' arrivals, nothing on the dates. If in doubt, quieter. TIMES TO CONFIRM ON THE v8 PICTURE.
+  Sound: The panels are real photos and footage: they get NO sound of their own. Only the camera's glide between panels is voiced: for each glide, one very soft, low air move (about 1.15 s, rising and falling with the glide's speed), identical in character each time, quieter than anything else in the film; the first arrival and the year rail drawing on: one soft graphite draw. Nothing at the cards' arrivals, nothing on the dates. If in doubt, quieter. The picture is rendered from the current (v8) code: sync to it.
   Narration: "Around 2032, a single gene edit lowers a person's cholesterol for the rest of their life. Alzheimer's is caught by a blood test years before the first symptom and stopped there. People with type 1 diabetes receive lab -grown insulin cells that need no immune -suppressing drugs, and damaged hearts are regrown. HIV gets a functional cure in the late 2030s, and by 2040, there are drugs that stop cancer before it becomes a tumour."
   Speech gaps (seg s): 0.00-0.98, 1.90-2.50, 6.36-7.12, 11.18-11.80, 19.26-20.32, 24.50-25.04, 27.88-28.92
   Cues:
-    f0000 /   0.00 s  (0.7 s)  the gallery opens: the camera drifts in along the year rail; EXPERT FORECASTS mark [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0016 /   0.68 s  (0.6 s)  arrives at panel 1 (Mar 2032, liver cells; photo) as "Around" starts; the year rail draws on [time to confirm on v8]
-    f0153 /   6.36 s  (1.1 s)  glide to panel 2 (Oct 2033, blood samples; footage), arriving 7.51 [time to confirm on v8]
-    f0268 /  11.18 s  (1.1 s)  glide to panel 3 (May 2034, pancreatic islet; photo), arriving 12.33 [time to confirm on v8]
-    f0408 /  17.00 s  (1.1 s)  glide to panel 4 (Feb 2036, heart-muscle microtissue; footage), arriving 18.15 [time to confirm on v8]
-    f0462 /  19.26 s  (1.1 s)  glide to panel 5 (Sep 2038, HIV on a T cell; photo), arriving 20.41 [time to confirm on v8]
-    f0561 /  23.36 s  (1.1 s)  glide to panel 6 (Jun 2040, cancer cells; photo), arriving 24.51 [time to confirm on v8]
-    f0669 /  27.88 s  (1.0 s)  the camera keeps drifting at its floor speed; cut to the deaths-averted chart at the segment end [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0000 /   0.00 s  (0.7 s)  the gallery opens: the camera drifts in along the year rail; EXPERT FORECASTS mark [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0021 /   0.88 s  (0.3 s)  arrives at panel 1 (Mar 2032, liver cells; photo) as "Around" starts; the year rail draws on [timed on the v8 render]
+    f0166 /   6.90 s  (1.2 s)  glide to panel 2 (Oct 2033, blood samples; footage); fastest 7.2-7.8, arriving about 8.1 [timed on the v8 render]
+    f0282 /  11.75 s  (1.3 s)  glide to panel 3 (May 2034, pancreatic islet; photo); fastest 12.0-12.75, arriving about 13.0 [timed on the v8 render]
+    f0420 /  17.50 s  (1.2 s)  glide to panel 4 (Feb 2036, heart-muscle microtissue; footage); fastest 17.8-18.45, arriving about 18.75 [timed on the v8 render]
+    f0478 /  19.90 s  (1.4 s)  glide to panel 5 (Sep 2038, HIV on a T cell; photo); fastest 20.2-20.95, arriving about 21.25 [timed on the v8 render]
+    f0564 /  23.50 s  (1.4 s)  glide to panel 6 (Jun 2040, cancer cells; photo); fastest 23.8-24.6, arriving about 24.9 [timed on the v8 render]
+    f0669 /  27.88 s  (1.0 s)  the camera keeps drifting at its floor speed; cut to the deaths-averted chart at the segment end [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
 
-  (PART 2, sent separately: renders/P1/SECTION-C_v13.mp4; the v7 picture of this shot is never sent)
+  (picture rendered from the current v8 code: SECTION-C_2024.mp4)
 [R08-04] SECTION-C 84.33-102.29 s | film 00:07:08:07 (v7 position) | 17.96 s = 431 f | reel 70.00-87.96 s | R08_v8changes_part1.wav
   Message: PART 2 (v8: more rows and real flipping coins). Nobody can calculate the odds; even the most optimistic lab leaders say 1 in 10 to 1 in 4, and others who have given a number put it far higher (up to 70%); we would not accept that for a bridge or an airliner; the odds are not fixed yet.
-  Sound: The coins are THE film's coin (the steel medal of the coin scenes) seen small: never give them the full coin flick or ping (that motif belongs to the coin scenes, and the real coin follows at 102.3). The coins flip continuously, but a continuous flip is NOT voiced (no beds): each coin sounds only once, as it appears, with one tiny, soft, high metallic flutter-tick (a small steel disc turning once, very quiet, -32 dBFS). The haze covering the strip: a very soft airy granular hush. The four rows (Hinton, Bengio, Christiano, Kokotajlo) landing one by one toward doom (0.25 s apart): four of those tiny coin ticks in a short descending staircase (each a little lower and darker as the estimates rise toward 70%), then nothing while they flip. The rows receding and the leaders' three coins landing: three tiny ticks, 0.3 s apart. The haze closing onto 10-25%: a soft inward air closing. The row of 20 strip coins fading up: nothing; the first two turning over to the skull face and staying (9.8-11.5 s): two faint, soft, dark turns that settle; the three that keep turning (10-25%): not voiced after their first turn. Bridge and airliner marks at about 0: two small, very clean wooden ticks (certainty). The band's edges loosening and breathing: a slow, faint breathing hush. Everything faded by 17.9 s: the coin's own Foley starts at the segment end. TIMES TO CONFIRM ON THE v8 PICTURE.
+  Sound: The coins are THE film's coin (the steel medal of the coin scenes) seen small: never give them the full coin flick or ping (that motif belongs to the coin scenes, and the real coin follows at 102.3). The coins flip continuously, but a continuous flip is NOT voiced (no beds): each coin sounds only once, as it appears, with one tiny, soft, high metallic flutter-tick (a small steel disc turning once, very quiet, -32 dBFS). The haze covering the strip: a very soft airy granular hush. The four rows (Hinton, Bengio, Christiano, Kokotajlo) landing one by one toward doom (0.25 s apart): four of those tiny coin ticks in a short descending staircase (each a little lower and darker as the estimates rise toward 70%), then nothing while they flip. The rows receding and the leaders' three coins landing: three tiny ticks, 0.3 s apart. The haze closing onto 10-25%: a soft inward air closing. The row of 20 strip coins fading up: nothing; the first two turning over to the skull face and staying (9.8-11.5 s): two faint, soft, dark turns that settle; the three that keep turning (10-25%): not voiced after their first turn. Bridge and airliner marks at about 0: two small, very clean wooden ticks (certainty). The band's edges loosening and breathing: a slow, faint breathing hush. Everything faded by 17.9 s: the coin's own Foley starts at the segment end. The picture is rendered from the current (v8) code: sync to it.
   Narration: "Nobody can calculate the odds of getting through that gap precisely. The people running the leading labs are among the most optimistic, and even their estimates of disaster land between 1 in 10 and 1 in 4. We wouldn't accept odds like that for a bridge or an airliner. Those odds are not fixed yet."
   Speech gaps (seg s): 2.85-3.99, 6.57-7.31, 11.53-12.33, 14.81-15.69, 17.29-17.96
   Cues:
-    f0000 /   0.00 s  (0.3 s)  the strip is up from the first frame, after the site clip [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0014 /   0.57 s  (0.5 s)  a haze of possible answers covers the whole strip ("calculate") [time to confirm on v8]
-    f0099 /   4.11 s  (0.9 s)  the three lab leaders' names land, 0.3 s apart ("people") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
-    f0134 /   5.57 s  (1.1 s)  four more rows (Hinton, Bengio, Christiano, Kokotajlo; estimates within 10-70%) land one by one at 44 px spacing, 0.25 s apart (5.57, 5.82, 6.07, 6.32), ordered by estimate toward doom, each with its own coin flipping end over end and never stopping ("among") [time to confirm on v8]
-    f0191 /   7.97 s  (0.8 s)  the four rows recede; the leaders' coins and ranges land 0.3 s apart (8.17, 8.47, 8.77), each coin flipping ("estimates") [time to confirm on v8]
-    f0191 /   7.97 s  (3.6 s)  the haze closes onto the 10-25% band ("estimates" to "four") [time to confirm on v8]
-    f0220 /   9.17 s  (0.6 s)  a row of 20 coins along the strip fades up ("one" - 0.6) [time to confirm on v8]
-    f0234 /   9.77 s  (1.8 s)  the strip's coins (one per 5 points): the first two turn over to the skull face and stay; the next three (10-25%) keep turning, never settling; the rest stay still ("one" to "four") [time to confirm on v8]
-    f0332 /  13.83 s  (0.3 s)  bridge mark lands at about 0 ("bridge") [time to confirm on v8]
-    f0351 /  14.63 s  (0.3 s)  airliner mark lands at about 0 ("airliner") [time to confirm on v8]
-    f0394 /  16.41 s  (1.5 s)  the band's edges loosen (dashed) and breathe ("not fixed yet") [time to confirm on v8]
-    f0431 /  17.96 s  (0.0 s)  segment end: the coin scene (already Astra Foley) starts at 102.3 [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0000 /   0.00 s  (0.3 s)  the strip is up from the first frame, after the site clip [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0022 /   0.92 s  (0.5 s)  a haze of possible answers covers the whole strip ("calculate") [timed on the v8 render]
+    f0101 /   4.21 s  (0.9 s)  the three lab leaders' names land, 0.3 s apart ("people") [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+    f0134 /   5.57 s  (1.1 s)  four more rows (Hinton, Bengio, Christiano, Kokotajlo; estimates within 10-70%) land one by one at 44 px spacing, 0.25 s apart (5.57, 5.82, 6.07, 6.32), ordered by estimate toward doom, each with its own coin flipping end over end and never stopping ("among") [timed on the v8 render]
+    f0191 /   7.97 s  (0.8 s)  the four rows recede; the leaders' coins and ranges land 0.3 s apart (8.17, 8.47, 8.77), each coin flipping ("estimates") [timed on the v8 render]
+    f0191 /   7.97 s  (3.6 s)  the haze closes onto the 10-25% band ("estimates" to "four") [timed on the v8 render]
+    f0220 /   9.17 s  (0.6 s)  a row of 20 coins along the strip fades up ("one" - 0.6) [timed on the v8 render]
+    f0234 /   9.77 s  (1.8 s)  the strip's coins (one per 5 points): the first two turn over to the skull face and stay; the next three (10-25%) keep turning, never settling; the rest stay still ("one" to "four") [timed on the v8 render]
+    f0332 /  13.83 s  (0.3 s)  bridge mark lands at about 0 ("bridge") [timed on the v8 render]
+    f0351 /  14.63 s  (0.3 s)  airliner mark lands at about 0 ("airliner") [timed on the v8 render]
+    f0394 /  16.41 s  (1.5 s)  the band's edges loosen (dashed) and breathe ("not fixed yet") [timed on the v8 render]
+    f0431 /  17.96 s  (0.0 s)  segment end: the coin scene (already Astra Foley) starts at 102.3 [timed on the v8 render]  [LEAVE SILENT: text: silent by design]
+
+==================================================================================================================================
+REEL R09_broll1  (broll: 324.5 s, 28 segments, 4 parts)   B-ROLL AMBIENCE
+==================================================================================================================================
+
+  (picture rendered from the current v8 code: OPENING_240.mp4)
+[R09-01] OPENING 10.25-13.12 s | film 00:00:10:06 (v7 position) | 2.88 s = 69 f | reel 2.00-4.88 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "machines will likely be doing more of the world's thinking work than"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.25 s  (2.4 s)  SHOT a real office at work, real time (Pixabay 38919, v8: real speed) [real-time footage] [v8 picture]
+
+[R09-02] OPENING 12.62-20.67 s | film 00:00:12:15 | 8.04 s = 193 f | reel 7.88-15.92 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "thinking work than every person on Earth combined. A decade or so after that, they will be doing more of its physical work as well. Several of"
+  Speech gaps (seg s): 2.39-3.28, 7.14-7.82
+  Cues:
+    f0006 /   0.25 s  (3.8 s)  SHOT control room, P1-003 (generated clip, slow 2.5D) [generated clip]
+    f0098 /   4.08 s  (3.7 s)  SHOT robotic flame-cutting of steel girders (FERROFLEX, real footage, slow push) [real-time footage]
+
+[R09-03] SECTION-A 0.00-5.83 s | film 00:00:48:23 | 5.83 s = 140 f | reel 18.92-24.75 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "In an ordinary week, most of the world's adults go to work. Count that work in hours"
+  Speech gaps (seg s): 3.68-4.40
+  Cues:
+    f0000 /   0.00 s  (1.9 s)  SHOT teacher at the board (clip, under the Part One card dissolve) [archival / agency footage]
+    f0045 /   1.88 s  (1.6 s)  SHOT production line clip [real-time footage]
+    f0084 /   3.50 s  (2.1 s)  SHOT welder clip, sparks [real-time footage]
+
+[R09-04] SECTION-A 103.88-111.38 s | film 00:02:32:20 | 7.50 s = 180 f | reel 27.75-35.25 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "AI research happens almost entirely on computers, in data centers full of chips that already exist. Once an"
+  Speech gaps (seg s): 3.06-3.81, 6.34-6.89
+  Cues:
+    f0006 /   0.27 s  (4.8 s)  SHOT data campus aerial (clip) [real-time footage]
+    f0122 /   5.07 s  (2.2 s)  SHOT real server aisle (supplied clip F32) [real-time footage]
+
+[R09-05] SECTION-B 40.83-45.50 s | film 00:04:16:16 | 4.67 s = 112 f | reel 38.25-42.92 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Dario Amode, who runs anthropic, describes where this leads as a country"
+  Speech gaps (seg s): 0.93-1.39
+  Cues:
+    f0006 /   0.24 s  (4.2 s)  SHOT the data-centre hall photo (approved still) before the wireframe draws over it [still photo] (suggested: the wire and minds drawn over it from "country" are render; B-roll: no sound in this pass)
+
+[R09-06] SECTION-C 0.00-6.50 s | film 00:05:43:23 | 6.50 s = 156 f | reel 45.92-52.42 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Physical work runs on a slower clock. Every robot has to be built, and so does everything behind it,"
+  Speech gaps (seg s): 2.06-2.80
+  Cues:
+    f0000 /   0.00 s  (2.8 s)  SHOT steel hall (clip) [real-time footage]
+    f0067 /   2.79 s  (3.7 s)  SHOT yellow robot arms assembling (clip) [real-time footage]
+
+[R09-07] SECTION-C 15.29-16.12 s | film 00:05:59:06 | 0.83 s = 20 f | reel 55.42-56.25 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "more than 5"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.27 s  (0.3 s)  SHOT real car body shop (clip) before it shrinks [real-time footage]
+
+[R09-08] SECTION-C 29.04-42.17 s | film 00:06:13:00 | 13.12 s = 315 f | reel 59.25-72.38 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "They matter because they can work anywhere built for people, including the factories that make more robots. For the next few years, those supply chains set the pace, and they take years to expand. The joints"
+  Speech gaps (seg s): 5.58-7.24, 10.24-10.76, 12.16-12.92
+  Cues:
+    f0006 /   0.27 s  (7.1 s)  SHOT Unitree humanoids on a parts line (clip) [real-time footage]
+    f0177 /   7.38 s  (5.5 s)  SHOT container port aerial (clip) [real-time footage]
+
+[R09-09] SECTION-C 77.96-84.58 s | film 00:07:01:22 | 6.62 s = 159 f | reel 75.38-82.00 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "The decisions that matter in those years are about what gets built first and who it's for. Nobody"
+  Speech gaps (seg s): 4.76-6.14
+  Cues:
+    f0006 /   0.26 s  (6.1 s)  SHOT house foundation pour, drone (clip) [real-time footage]
+
+[R09-10] P2A 107.62-112.42 s | film 00:09:22:07 | 4.79 s = 115 f | reel 85.00-89.79 s | R09_broll1_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "People then live comfortably and no longer decide anything that matters. In the simulation,"
+  Speech gaps (seg s): 3.72-4.52
+  Cues:
+    f0006 /   0.24 s  (4.3 s)  SHOT park footage [real-time footage]
+
+[R09-11] P2A 138.67-141.83 s | film 00:09:53:08 | 3.17 s = 76 f | reel 92.79-95.96 s | R09_broll1_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "and are power grids controls in the right hands. Days later,"
+  Speech gaps (seg s): 2.13-2.81
+  Cues:
+    f0006 /   0.23 s  (2.7 s)  SHOT power grid footage [real-time footage]
+
+[R09-12] P2A 209.75-219.96 s | film 00:11:04:10 | 10.21 s = 245 f | reel 98.96-109.17 s | R09_broll1_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Military's now have to decide whether a machine may choose for itself to kill. A war that sends no soldiers home dead is far easier to start, and once a"
+  Speech gaps (seg s): 0.00-1.07, 5.23-5.89
+  Cues:
+    f0006 /   0.27 s  (5.8 s)  SHOT Perdix swarm release, real DoD footage [archival / agency footage]
+    f0146 /   6.07 s  (3.9 s)  SHOT Global Hawk landing, NASA footage [archival / agency footage]
+
+[R09-13] P2B 10.88-23.96 s | film 00:11:32:03 | 13.08 s = 314 f | reel 112.17-125.25 s | R09_broll1_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "The labs had every reason to listen. The same government can use export controls to hold back the release of their most capable models, approves their power plant permits, and awards the defence contracts many of them now hold. The harder"
+  Speech gaps (seg s): 2.03-2.87, 7.18-7.77, 9.12-9.52, 12.05-12.89
+  Cues:
+    f0006 /   0.27 s  (12.6 s)  SHOT White House, Commerce, power plant, Pentagon (footage and photos) [still photo]
+
+[R09-14] P2B 147.75-167.96 s | film 00:13:49:00 | 20.21 s = 485 f | reel 128.25-148.46 s | R09_broll1_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Most people in the field would also sign a longer list. It starts with securing model weights and protecting whistleblowers inside the labs. It goes on to screening every order for synthetic DNA, proving that the software running grids and water systems can't be hijacked, and keeping nuclear launch decisions in human hands. None"
+  Speech gaps (seg s): 2.85-3.53, 7.45-8.05, 11.19-11.69, 15.17-15.77, 18.43-19.77
+  Cues:
+    f0006 /   0.26 s  (19.7 s)  SHOT longer list: Frontier hall, Capitol, lab, grids and water, launch control (photos and footage) [still photo]
+
+[R09-15] P2B 214.00-230.25 s | film 00:14:55:06 | 16.25 s = 390 f | reel 151.46-167.71 s | R09_broll1_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Ordinary people have always had leverage because the economy needed their work, and as machines take over that work, the leverage drains away. Some researchers call this the intelligence curse. After the resource curse that leaves oil rich countries with rich rulers and poor citizens. The"
+  Speech gaps (seg s): 7.28-7.98, 10.32-10.92, 15.26-16.24
+  Cues:
+    f0006 /   0.25 s  (15.8 s)  SHOT road crew, cashiers, box sealer; refinery and oil field (footage) [real-time footage] (suggested: box sealer is a machine with no sound of its own; B-roll: no sound in this pass)
+
+  (picture rendered from the current v8 code: P2B_6312.mp4)
+[R09-16] P2B 263.21-273.46 s | film 00:15:44:11 (v7 position) | 10.25 s = 246 f | reel 170.71-180.96 s | R09_broll1_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Anyone who wants a job is guaranteed one because work gives people more than an income. There's already a working model. Since 1982, Alaska has paid every"
+  Speech gaps (seg s): 4.85-5.61, 6.79-7.51, 8.47-8.99
+  Cues:
+    f0006 /   0.25 s  (2.6 s)  SHOT preschool: a teacher and children playing on the floor (Pixabay 185023, real time), under "Anyone who wants a job is guaranteed one," [real-time footage] [v8 picture]
+    f0068 /   2.83 s  (2.6 s)  SHOT NPS trail crew at work on the Grand Canyon North Rim (photo, very slow plain push), cut 2 frames before "because" [still photo] [v8 picture]
+    f0131 /   5.46 s  (4.5 s)  SHOT Juneau, Alaska, from above (photo) [still photo] [v8 picture]
+
+[R09-17] P3A 13.00-16.79 s | film 00:16:46:16 | 3.79 s = 91 f | reel 183.96-187.75 s | R09_broll1_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Science is where that shows first. It has already started in mathematics,"
+  Speech gaps (seg s): 1.84-2.58
+  Cues:
+    f0006 /   0.25 s  (3.3 s)  SHOT La Palma observatory over the cloud sea (time-lapse footage) [time-lapse] (suggested: wind over the cloud sea)
+
+[R09-18] P3A 87.92-96.42 s | film 00:18:01:14 | 8.50 s = 204 f | reel 190.75-199.25 s | R09_broll1_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "done on paper, so next come laboratories, where robots run experiments around the clock, and an AI decides what to try next. By around"
+  Speech gaps (seg s): 0.38-1.00, 2.36-3.02, 5.28-5.72, 7.56-8.18
+  Cues:
+    f0006 /   0.24 s  (8.0 s)  SHOT pipetting robot in an automated lab (Pixabay footage) [real-time footage] (suggested: liquid-handler servo whirr and pipette clicks)
+
+[R09-19] P3A 105.04-130.62 s | film 00:18:18:17 | 25.58 s = 614 f | reel 202.25-227.83 s | R09_broll1_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "The early targets include batteries that store more energy, magnets without rare earths, membranes that filter water cheaply, and alloys that keep their strength inside a fusion reactor. In 2029 come the first quantum computers that correct their own errors well enough to run long calculations. Machines 10 times larger follow, and their first job is simulating the chemistry and materials that ordinary computers can't. Among"
+  Speech gaps (seg s): 2.70-3.24, 6.76-7.18, 9.92-10.72, 16.86-17.90, 24.82-25.32
+  Cues:
+    f0006 /   0.25 s  (10.6 s)  SHOT generated still of four specimens (battery, magnet, membrane, tile), light lands on each [still photo]
+    f0258 /  10.75 s  (14.6 s)  SHOT dilution refrigerator photo, crane down its stages [still photo] (suggested: cryocooler pulse-tube chuff)
+
+[R09-20] P3A 204.12-214.29 s | film 00:19:57:19 | 10.17 s = 244 f | reel 230.83-241.00 s | R09_broll1_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Brain implants that restore lost speech, and ones that have led a few paralyzed people walk again already exist. In the 2030s they become routine."
+  Speech gaps (seg s): 2.24-2.69, 6.13-6.91, 8.72-10.17
+  Cues:
+    f0006 /   0.27 s  (3.2 s)  SHOT brain-implant speech decoding clip (Willett 2023) [archival / agency footage]
+    f0082 /   3.42 s  (6.5 s)  SHOT paralysed patient walking with a spinal implant (Lorach 2023) [archival / agency footage] (suggested: footsteps, walker)
+
+[R09-21] P3B 0.00-15.83 s | film 00:20:08:21 | 15.83 s = 380 f | reel 244.00-259.83 s | R09_broll1_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Malaria kills around 600 ,000 people a year. A single dose cure arrives around 2030, and on current forecasts, a vaccine that's about 90 % effective a few years later. Projects like debug have shown you can raise mosquitoes by the million,"
+  Speech gaps (seg s): 3.08-3.98, 6.08-6.88, 7.96-8.62, 11.74-12.50
+  Cues:
+    f0000 /   0.00 s  (12.6 s)  SHOT malaria-infected red blood cell, SEM still (held) [still photo]
+    f0302 /  12.58 s  (3.0 s)  SHOT Debug footage: larval tray, adult emerging, cage of millions [real-time footage] (suggested: mosquito whine, water tray)
+    f0317 /  13.22 s  (2.6 s)  graphic over the footage: "14.4 million" males counter runs (overlay on footage)  [LEAVE SILENT: text: silent by design]
+
+[R09-22] P3B 18.25-20.33 s | film 00:20:27:03 | 2.08 s = 50 f | reel 262.83-264.92 s | R09_broll1_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "and release males that produce no offspring,"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.25 s  (1.6 s)  SHOT release tube in a street (F09c) [real-time footage] (suggested: air puff, mosquitoes out)
+
+[R09-23] P3B 45.54-48.33 s | film 00:20:54:10 | 2.79 s = 67 f | reel 267.92-270.71 s | R09_broll1_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "as more children reaching school age. Tuberculosis"
+  Speech gaps (seg s): 1.76-2.54
+  Cues:
+    f0006 /   0.26 s  (2.3 s)  SHOT children at school (Pixabay) [real-time footage]
+
+[R09-24] P3B 60.54-72.62 s | film 00:21:09:10 | 12.08 s = 290 f | reel 273.71-285.79 s | R09_broll1_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Ordinary care changes even more. The world is short around 11 million health workers, so most people get a few rushed minutes with a doctor who has a waiting room full of other patients. By 2030,"
+  Speech gaps (seg s): 2.28-3.14, 5.84-6.38, 10.90-11.92
+  Cues:
+    f0006 /   0.25 s  (11.6 s)  SHOT a busy clinic (Pixabay footage) [real-time footage]
+
+[R09-25] P3B 86.42-91.92 s | film 00:21:35:07 | 5.50 s = 132 f | reel 288.79-294.29 s | R09_broll1_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "also there at three in the morning, in any language when a child's fever won't come down. By the mid -2030s,"
+  Speech gaps (seg s): 4.16-4.88
+  Cues:
+    f0006 /   0.24 s  (5.0 s)  SHOT generated bedside still at 3 a.m. (phone screen in code) [still photo]
+    f0007 /   0.28 s  (0.4 s)  graphic over the footage: parent's message appears on the phone  [LEAVE SILENT: text: silent by design]
+    f0019 /   0.78 s  (1.9 s)  graphic over the footage: replies arrive in Swahili, Hindi, Spanish  [LEAVE SILENT: text: silent by design]
+
+[R09-26] P3B 109.92-115.04 s | film 00:21:58:19 | 5.12 s = 123 f | reel 297.29-302.42 s | R09_broll1_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Buildings clean their air the way cities have treated their water for a century."
+  Speech gaps (seg s): 3.92-5.12
+  Cues:
+    f0006 /   0.26 s  (4.6 s)  SHOT air-handling units on a roof (photo) [still photo] (suggested: HVAC hum)
+
+  (picture rendered from the current v8 code: P3B_2760.mp4)
+[R09-27] P3B 115.17-122.29 s | film 00:22:04:01 (v7 position) | 7.12 s = 171 f | reel 305.42-312.54 s | R09_broll1_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Women were understudied for most of modern medicine's history, and the conditions that mainly affect them were underfunded. Endometriosis"
+  Speech gaps (seg s): 3.23-3.65, 5.81-7.05
+  Cues:
+    f0006 /   0.25 s  (1.5 s)  SHOT 1931 NCI immunology lab photo (public domain), slow plain push [still photo] [v8 picture]
+    f0042 /   1.75 s  (1.8 s)  SHOT 1931 NCI metabolism lab photo (public domain), slow plain push [still photo] [v8 picture]
+    f0085 /   3.54 s  (3.3 s)  SHOT EEG recording clip (Pixabay 40353) [real-time footage] [v8 picture]
+
+[R09-28] P3B 121.79-129.71 s | film 00:22:10:16 | 7.92 s = 190 f | reel 315.54-323.46 s | R09_broll1_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Endometriosis affects roughly one in ten women of reproductive age, often with severe pain, and in many countries it still takes seven to"
+  Speech gaps (seg s): 0.00-0.43, 5.37-5.87
+  Cues:
+    f0006 /   0.26 s  (7.4 s)  SHOT endometriosis histology slide, slow push [still photo]
+
+==================================================================================================================================
+REEL R10_broll2  (broll: 310.2 s, 22 segments, 4 parts)   B-ROLL AMBIENCE
+==================================================================================================================================
+
+[R10-01] P3B 155.62-168.12 s | film 00:22:44:12 | 12.50 s = 300 f | reel 2.00-14.50 s | R10_broll2_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Heart disease and stroke are the biggest killers, taking about 60 million lives a year, and much of that traces back to high blood pressure. Affordable medicines we already have could control it. Today,"
+  Speech gaps (seg s): 2.38-2.84, 5.28-5.69, 7.97-8.74
+  Cues:
+    f0006 /   0.24 s  (9.6 s)  SHOT real angiogram and head CT (ring finds each lesion in code) [real-time footage]
+    f0219 /   9.12 s  (0.8 s)  graphic over the footage: four medicine names land beside a spinning molecule  [LEAVE SILENT: text: silent by design]
+    f0227 /   9.45 s  (2.8 s)  SHOT blood-pressure cuff clip [real-time footage] (suggested: cuff pump and release hiss)
+
+[R10-02] P3B 235.83-248.96 s | film 00:24:04:17 | 13.12 s = 315 f | reel 17.50-30.62 s | R10_broll2_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Aging is the longer project. Curing cancer outright would add only two or three years to average life expectancy, because people then die of something else, so the larger gains come from slowing aging itself. In very"
+  Speech gaps (seg s): 1.77-2.41, 6.61-7.03
+  Cues:
+    f0006 /   0.26 s  (12.6 s)  SHOT elderly people (Pixabay footage) [real-time footage]
+
+[R10-03] P4 4.75-9.83 s | film 00:24:58:11 | 5.08 s = 122 f | reel 33.62-38.71 s | R10_broll2_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Through the 2030s, the limit on AI is electricity, because chips"
+  Speech gaps (seg s): 0.00-0.53, 3.91-4.81
+  Cues:
+    f0006 /   0.25 s  (4.6 s)  SHOT power lines and plants clip [real-time footage]
+
+[R10-04] P4 39.83-51.54 s | film 00:25:33:13 | 11.71 s = 281 f | reel 41.71-53.42 s | R10_broll2_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "The early build -out is dirty. The fastest way to power a data center today is to burn natural gas in turbines beside it, and much of the American build -out is doing exactly that. The bet"
+  Speech gaps (seg s): 0.00-0.43, 1.87-2.89, 10.89-11.43
+  Cues:
+    f0006 /   0.25 s  (8.0 s)  SHOT generated gas-turbine campus still (heat shimmer in code) [still photo] (suggested: gas turbine roar)
+    f0198 /   8.25 s  (3.2 s)  SHOT thermal aerial of a gas plant stack (PBS Terra) [archival / agency footage] (suggested: turbine roar)
+
+[R10-05] P4 71.33-76.50 s | film 00:26:05:01 | 5.17 s = 124 f | reel 56.42-61.58 s | R10_broll2_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "In this version, the clean build -out comes fast, and solar leads it."
+  Speech gaps (seg s): 2.85-3.41, 4.45-5.17
+  Cues:
+    f0006 /   0.25 s  (4.9 s)  SHOT modern solar panel footage [real-time footage]
+
+[R10-06] P4 99.46-112.33 s | film 00:26:33:04 | 12.88 s = 309 f | reel 64.58-77.46 s | R10_broll2_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "In the simulation, once robots take over the installation, the amount built each year grows more than tenfold by 2040. Solar becomes the world's largest source of electricity, supplying nearly half of it. Hour by"
+  Speech gaps (seg s): 0.80-1.42, 2.92-3.68, 7.06-7.78, 10.62-11.14
+  Cues:
+    f0006 /   0.25 s  (7.8 s)  SHOT LUMI robot laying solar panels (Luminous Robotics footage) [real-time footage] (suggested: robot arm servo and panel set-down)
+    f0193 /   8.04 s  (4.6 s)  SHOT solar field footage [real-time footage]
+
+[R10-07] P4 119.92-126.62 s | film 00:26:53:15 | 6.71 s = 161 f | reel 80.46-87.17 s | R10_broll2_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Cheap sodium batteries, built from one of the most abundant elements on Earth, carry the power through the night. By the mid"
+  Speech gaps (seg s): 1.18-1.70, 5.50-6.24
+  Cues:
+    f0006 /   0.25 s  (6.2 s)  SHOT sodium battery storage still (held) [still photo] (suggested: inverter hum)
+
+[R10-08] P4 131.42-136.96 s | film 00:27:05:03 | 5.54 s = 133 f | reel 90.17-95.71 s | R10_broll2_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "enough for electric long haul trucks and robots that work a full shift. The"
+  Speech gaps (seg s): 3.88-5.50
+  Cues:
+    f0006 /   0.25 s  (2.0 s)  SHOT electric long-haul truck photo, slow push [still photo] (suggested: truck pass)
+    f0055 /   2.29 s  (3.0 s)  SHOT humanoid robot carrying totes (GXO time-lapse) [time-lapse] (suggested: servo whirr)
+
+[R10-09] P4 169.71-182.75 s | film 00:27:43:10 | 13.04 s = 313 f | reel 98.71-111.75 s | R10_broll2_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "From around 2030, the giant custom -built transformers that take years to arrive are replaced by solid state versions, built from power electronics on ordinary assembly lines. Robots string the lines, and high -voltage"
+  Speech gaps (seg s): 1.15-1.75, 10.07-10.77, 12.01-12.63
+  Cues:
+    f0006 /   0.25 s  (5.1 s)  SHOT transformer convoy (HappyWan clip) [generated clip] (suggested: heavy haul rumble)
+    f0129 /   5.37 s  (5.5 s)  SHOT solid-state transformer assembly line (HappyWan clip) [generated clip] (suggested: factory line)
+    f0262 /  10.91 s  (1.9 s)  SHOT pilotless helicopter stringing lines (HappyWan clip) [generated clip] (suggested: helicopter rotor)
+
+[R10-10] P4 189.17-197.08 s | film 00:28:02:21 | 7.92 s = 190 f | reel 114.75-122.67 s | R10_broll2_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "By the end of 2040, there's roughly four and a half thousand times as much computing power in the world as there is today. AI helps"
+  Speech gaps (seg s): 1.65-2.07, 6.83-7.59
+  Cues:
+    f0006 /   0.25 s  (7.4 s)  SHOT real wafer photo, slow push [still photo]
+    f0066 /   2.76 s  (1.4 s)  graphic over the footage: "4,500x" counts in over the wafer  [LEAVE SILENT: text: silent by design]
+
+[R10-11] P4 236.62-245.83 s | film 00:28:50:08 | 9.21 s = 221 f | reel 125.67-134.87 s | R10_broll2_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Fusion is the longer -term prize. Its fuel comes from seawater and lithium, and it produces no carbon and very little long -lived waste. The hard"
+  Speech gaps (seg s): 2.12-2.81, 5.07-5.78, 8.56-9.09
+  Cues:
+    f0006 /   0.26 s  (3.8 s)  SHOT National Ignition Facility target bay clip [real-time footage]
+    f0097 /   4.04 s  (2.5 s)  SHOT sea footage [real-time footage]
+    f0157 /   6.54 s  (2.4 s)  SHOT lithium metal photo [still photo]
+
+[R10-12] P4 269.79-278.33 s | film 00:29:23:12 | 8.54 s = 205 f | reel 137.87-146.42 s | R10_broll2_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "By 2040, the first fusion power plants are under construction, and in the 2040s, they start feeding the grid."
+  Speech gaps (seg s): 3.29-3.85, 6.21-8.54
+  Cues:
+    f0006 /   0.25 s  (8.3 s)  SHOT ITER pit construction time-lapse [time-lapse] (suggested: cranes, construction)
+
+[R10-13] P5 4.96-14.67 s | film 00:29:37:00 | 9.71 s = 233 f | reel 149.42-159.12 s | R10_broll2_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Through the 2030s, people still do most of the world's physical work, and the limit on progress moves from designing things to building them. A"
+  Speech gaps (seg s): 8.74-9.60
+  Cues:
+    f0006 /   0.24 s  (9.2 s)  SHOT tower going up, crew fitting facade panels [real-time footage] (suggested: construction)
+
+[R10-14] P5 24.88-30.75 s | film 00:29:56:22 | 5.88 s = 141 f | reel 162.12-168.00 s | R10_broll2_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Countries that want the gains early set up special economic zones, usually at deepwater supports, where the rules"
+  Speech gaps (seg s): 5.05-5.55
+  Cues:
+    f0006 /   0.24 s  (5.4 s)  SHOT Jebel Ali port and free zone from the ISS [archival / agency footage]
+
+[R10-15] P5 36.42-51.25 s | film 00:30:08:11 | 14.83 s = 356 f | reel 171.00-185.83 s | R10_broll2_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "What those zones build first is more factories. By the early 2030s, a factory cell can make a copy of itself. It builds the machines, installs them, tests them, and starts production, while people set the goals and check the work. The copy"
+  Speech gaps (seg s): 2.62-3.52, 6.86-7.66, 8.48-9.16, 11.32-11.82, 13.84-14.54
+  Cues:
+    f0006 /   0.25 s  (7.5 s)  SHOT 5-axis machining centre cutting a railway wheel [real-time footage] (suggested: machining)
+    f0187 /   7.78 s  (4.1 s)  SHOT technician wiring a control cabinet [real-time footage]
+    f0285 /  11.86 s  (2.7 s)  SHOT technicians [real-time footage]
+
+[R10-16] P5 69.08-80.50 s | film 00:30:41:03 | 11.42 s = 274 f | reel 188.83-200.25 s | R10_broll2_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "By the mid 2030s, housing and infrastructure cost 30 to 50 % less to build, which for many young families is the difference between renting and owning. Even"
+  Speech gaps (seg s): 5.42-5.86, 9.22-11.06
+  Cues:
+    f0006 /   0.25 s  (10.9 s)  SHOT housing estate construction site [real-time footage]
+
+[R10-17] P5 89.08-101.54 s | film 00:31:01:03 | 12.46 s = 299 f | reel 203.25-215.71 s | R10_broll2_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "on much of the office work that pays for mortgages, while robots are still too few to change most physical jobs. Millions of people end up competing for the work that's left, and their wages come under pressure. This is when"
+  Speech gaps (seg s): 2.14-2.76, 5.82-6.72, 9.44-9.90, 11.22-11.96
+  Cues:
+    f0006 /   0.27 s  (2.5 s)  SHOT office workers [real-time footage]
+    f0066 /   2.75 s  (3.9 s)  SHOT robot unloading a container [real-time footage] (suggested: robot servo, boxes)
+    f0161 /   6.70 s  (5.5 s)  SHOT courier [real-time footage]
+
+  (picture rendered from the current v8 code: P5_2419.mp4)
+[R10-18] P5 101.00-110.00 s | film 00:31:13:01 (v7 position) | 9.00 s = 216 f | reel 218.71-227.71 s | R10_broll2_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "This is when the domestic half of the pact is tested, because the dividend and the job guarantee have to grow as fast as the jobs disappear. Heavy"
+  Speech gaps (seg s): 7.20-8.74
+  Cues:
+    f0006 /   0.25 s  (8.5 s)  SHOT a real neonatal unit: a nurse at an open incubator, shot through the incubator row (Pixabay 66598, real speed) [real-time footage] [v8 picture]
+
+[R10-19] P5 109.50-125.08 s | film 00:31:21:13 | 15.58 s = 374 f | reel 230.71-246.29 s | R10_broll2_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Heavy industry makes the basic materials of the modern world, and a large share of its emissions. Steel alone produces 7 to 9 % of the world's carbon dioxide, because it's made by burning coal to strip the oxygen out of iron ore. A newer"
+  Speech gaps (seg s): 5.36-6.20, 9.98-10.80, 14.54-15.26
+  Cues:
+    f0006 /   0.25 s  (6.0 s)  SHOT steelworks [real-time footage] (suggested: industrial roar)
+    f0150 /   6.23 s  (9.1 s)  SHOT molten iron pour [real-time footage] (suggested: pour roar)
+
+[R10-20] P5 136.33-140.33 s | film 00:31:48:09 | 4.00 s = 96 f | reel 249.29-253.29 s | R10_broll2_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "alongside cement made without fossil -fired kilns. What held"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.24 s  (3.5 s)  SHOT cement works [real-time footage]
+
+[R10-21] P5 154.29-173.17 s | film 00:32:06:08 | 18.88 s = 453 f | reel 256.29-275.17 s | R10_broll2_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Chemical plants become modular too, built from standard units in a factory. The pact watches them closely, because a plant that can be reconfigured in days can make a nerve agent as easily as a fertilizer. About two billion people lack safe drinking water, and many of them live within reach of the sea. Turning"
+  Speech gaps (seg s): 5.45-5.99, 10.53-12.05, 15.43-15.89, 17.83-18.57
+  Cues:
+    f0006 /   0.26 s  (12.1 s)  SHOT modular chemical plant (HappyWan clip) [generated clip] (suggested: plant hum)
+    f0296 /  12.32 s  (6.3 s)  SHOT water [real-time footage]
+
+[R10-22] P5 189.96-221.04 s | film 00:32:42:00 | 31.08 s = 746 f | reel 278.17-309.25 s | R10_broll2_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Farmers in southern Spain already grow vegetables in greenhouses watered from the sea at about 60 cents a cubic meter. At the new price, coastlines from North Africa to the Gulf that are bare sand today can be lined with greenhouses growing food all year. Robots lay high -speed rail at thousands of kilometres a year, and robotic shipyards turn out cargo ships powered by small nuclear reactors. Old phones and batteries are stripped down to their materials by machines, and by the 2030s, one in"
+  Speech gaps (seg s): 6.50-7.15, 7.96-8.42, 15.10-16.32, 19.94-20.44, 24.50-25.50, 28.66-29.26
+  Cues:
+    f0006 /   0.26 s  (8.2 s)  SHOT Almeria greenhouses from the ISS / Landsat [archival / agency footage]
+    f0202 /   8.42 s  (8.0 s)  SHOT future coast (Midjourney still) [still photo]
+    f0393 /  16.38 s  (4.2 s)  SHOT robotic rail laying [real-time footage] (suggested: track machine)
+    f0493 /  20.55 s  (4.8 s)  SHOT shipyard [real-time footage]
+    f0608 /  25.32 s  (5.5 s)  SHOT shredded circuit boards [real-time footage] (suggested: shredder)
+
+==================================================================================================================================
+REEL R11_broll3  (broll: 277.9 s, 18 segments, 4 parts)   B-ROLL AMBIENCE
+==================================================================================================================================
+
+[R11-01] P5 226.21-252.46 s | film 00:33:18:06 | 26.25 s = 630 f | reel 2.00-28.25 s | R11_broll3_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Food changes too. Precision fermentation uses microbes to make specific proteins and fats. By the early 2030s, tanks like the ones that brew beer are producing real dairy proteins, egg whites, and the fats that make food rich with no animal involved. Meat grown from animal cells reaches the price of farmed meat in the late 2030s, and the end of factory farming, which confines tens of billions of animals every year,"
+  Speech gaps (seg s): 1.32-1.92, 5.94-6.88, 12.04-12.60, 12.86-13.26, 16.20-17.16, 23.28-23.86
+  Cues:
+    f0006 /   0.24 s  (8.1 s)  SHOT fermentation lab [real-time footage]
+    f0201 /   8.36 s  (8.8 s)  SHOT fermentation tanks [real-time footage]
+    f0412 /  17.15 s  (1.6 s)  SHOT cell culture [real-time footage]
+    f0451 /  18.79 s  (3.2 s)  SHOT cultured meat in a pan [real-time footage] (suggested: sizzle)
+    f0528 /  21.99 s  (4.0 s)  SHOT feedlot (F30) [real-time footage]
+    f0589 /  24.54 s  (1.6 s)  graphic over the footage: 80 battery cages appear (1 = a billion animals)  [LEAVE SILENT: text: silent by design]
+
+[R11-02] P5 254.29-283.04 s | film 00:33:46:08 | 28.75 s = 690 f | reel 31.25-60.00 s | R11_broll3_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Crop spread for heat and drought, an irrigation that waters each plant individually, cut agriculture's water use by about 30%. In April 2026, Artemis II carried four astronauts around the moon, the first crude flight there since 1972. NASA plans a permanent base near the Lunar South Pole by 2036, and China aims to finish the first version of its own research station there by 2035. In"
+  Speech gaps (seg s): 4.44-4.98, 7.90-9.28, 11.28-11.74, 14.40-14.86, 17.84-18.42, 22.44-23.06, 27.80-28.54
+  Cues:
+    f0006 /   0.25 s  (9.2 s)  SHOT sorghum in sun, drip irrigation [real-time footage] (suggested: drip)
+    f0227 /   9.46 s  (4.0 s)  SHOT Artemis II launch [archival / agency footage] (suggested: rocket roar)
+    f0323 /  13.46 s  (5.3 s)  SHOT Orion and the Moon [archival / agency footage]
+    f0451 /  18.79 s  (9.7 s)  SHOT lunar south pole LRO mosaic [still photo]
+
+[R11-03] P5 291.25-307.62 s | film 00:34:23:07 | 16.38 s = 393 f | reel 63.00-79.38 s | R11_broll3_part1.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Machines extract oxygen and iron from the lunar soil, and electromagnetic launches throw the material into space without rockets, where it becomes shielding, structure, and fuel. Reusable tugs refueled at depots in space haul cargo from orbit to orbit. Robots"
+  Speech gaps (seg s): 7.14-7.78, 9.08-9.58, 9.90-10.72, 15.76-16.16
+  Cues:
+    f0006 /   0.27 s  (3.3 s)  SHOT RASSOR excavator test [archival / agency footage] (suggested: digging robot)
+    f0085 /   3.54 s  (7.1 s)  SHOT lunar mass driver (HappyWan clip) [generated clip] (suggested: coil launch)
+    f0255 /  10.62 s  (5.5 s)  SHOT tug and depot still [still photo]
+
+[R11-04] P6 68.25-82.54 s | film 00:35:58:21 | 14.29 s = 343 f | reel 82.38-96.67 s | R11_broll3_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Anyone without somewhere cool to go is then in danger within hours. In the North Atlantic, the current that carries warm water north and shapes the climate of Europe and Eastern North America may already be weakening. Superintelligence"
+  Speech gaps (seg s): 3.55-4.49, 5.33-5.79, 12.09-14.01
+  Cues:
+    f0006 /   0.23 s  (4.3 s)  SHOT street footage [real-time footage]
+    f0109 /   4.53 s  (9.5 s)  SHOT ocean current [real-time footage]
+
+[R11-05] P6 103.25-139.25 s | film 00:36:33:21 | 36.00 s = 864 f | reel 99.67-135.67 s | R11_broll3_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Coral bred to survive hotter water is grown in nurseries and replanted on damaged reefs. Robotic forestry crews restore and manage around 10 million hectares of forest a year, thinning and clearing them so they're far less likely to burn. The hardest decision is whether to cool the planet directly. Stratospheric aerosol injection releases fine particles high in the atmosphere to reflect a small fraction of sunlight back into space. Mount Pinatubo did the same by accident in 1991. It sent about 15 million tonnes of sulphur dioxide into the stratosphere, where it became"
+  Speech gaps (seg s): 5.07-5.87, 11.09-11.55, 14.25-15.87, 18.77-19.49, 26.41-27.13, 35.33-35.77
+  Cues:
+    f0006 /   0.27 s  (5.4 s)  SHOT coral nursery [real-time footage]
+    f0137 /   5.71 s  (9.9 s)  SHOT forestry machines chipping thinned wood [real-time footage] (suggested: forestry machine, chipper)
+    f0376 /  15.65 s  (8.2 s)  SHOT 787 contrails [real-time footage] (suggested: jet pass)
+    f0572 /  23.84 s  (3.3 s)  SHOT Earth limb [archival / agency footage]
+    f0651 /  27.14 s  (8.6 s)  SHOT Pinatubo eruption column [archival / agency footage] (suggested: eruption rumble)
+
+[R11-06] P6 185.83-195.21 s | film 00:37:56:11 | 9.38 s = 225 f | reel 138.67-148.04 s | R11_broll3_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "is pulled straight out of the air by long walls of giant fans, and the largest share comes from speeding up the way the planet has always cleaned its own air. Rain absorbs"
+  Speech gaps (seg s): 8.17-8.71
+  Cues:
+    f0006 /   0.26 s  (3.7 s)  SHOT direct-air-capture fans (Midjourney still) [still photo] (suggested: fan wall hum)
+    f0094 /   3.92 s  (5.2 s)  SHOT basalt (photo) [still photo] (suggested: rain)
+
+[R11-07] P6 212.42-214.92 s | film 00:38:23:01 | 2.50 s = 60 f | reel 151.04-153.54 s | R11_broll3_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Grind the same rock as fine as flour and spread"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.26 s  (2.0 s)  SHOT real crusher (supplied ERW footage) [real-time footage] (suggested: crusher)
+    f0020 /   0.85 s  (0.4 s)  graphic over the footage: grind ladder step 1: the rock splits finer, surface count grows  [LEAVE SILENT: text: silent by design]
+    f0026 /   1.09 s  (0.4 s)  graphic over the footage: grind ladder step 2: the rock splits finer, surface count grows  [LEAVE SILENT: text: silent by design]
+    f0035 /   1.45 s  (0.4 s)  graphic over the footage: grind ladder step 3: the rock splits finer, surface count grows  [LEAVE SILENT: text: silent by design]
+    f0046 /   1.93 s  (0.4 s)  graphic over the footage: grind ladder step 4: the rock splits finer, surface count grows  [LEAVE SILENT: text: silent by design]
+
+[R11-08] P6 239.71-242.21 s | film 00:38:50:08 | 2.50 s = 60 f | reel 156.54-159.04 s | R11_broll3_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "It means grinding and spreading tens of"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.26 s  (2.0 s)  SHOT quarry hauler tipping basalt (supplied footage) [real-time footage] (suggested: hauler tipping rock)
+
+[R11-09] P6 254.71-260.62 s | film 00:39:05:08 | 5.92 s = 142 f | reel 162.04-167.96 s | R11_broll3_part2.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "and robot -built industry is the first one able to attempt it."
+  Speech gaps (seg s): 3.65-5.92
+  Cues:
+    f0006 /   0.23 s  (5.6 s)  SHOT future quarry operation (Midjourney clip) [generated clip]
+
+[R11-10] P7 13.83-28.12 s | film 00:39:25:02 | 14.29 s = 343 f | reel 170.96-185.25 s | R11_broll3_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Natural gas power plants built for the race keep running. The dividend falls behind the jobs that disappear, and the climate share of computing never gets paid for. A modular chemical plant makes the wrong thing, or the aerosol releases stop in a war. A few megacorporations"
+  Speech gaps (seg s): 2.59-3.05, 4.87-5.51, 8.05-8.73, 13.25-14.03
+  Cues:
+    f0006 /   0.24 s  (7.9 s)  SHOT gas combined-cycle plant still (held) [still photo] (suggested: plant hum)
+    f0195 /   8.11 s  (3.4 s)  SHOT process skid photo [still photo]
+    f0277 /  11.55 s  (2.5 s)  SHOT ER-2 aircraft on the apron [archival / agency footage] (suggested: jet idle)
+
+[R11-11] P7 45.54-52.25 s | film 00:39:56:19 | 6.71 s = 161 f | reel 188.25-194.96 s | R11_broll3_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Ordinary people have leveraged over all of this right now, because the economy still runs on their work, and that"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.24 s  (6.2 s)  SHOT morning produce market, Vietnam [real-time footage] (suggested: market bustle)
+
+[R11-12] P7 67.46-72.38 s | film 00:40:18:17 | 4.92 s = 118 f | reel 197.96-202.88 s | R11_broll3_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "and the permitting and grid reforms that let the clean build out move fast. You might"
+  Speech gaps (seg s): 0.00-0.42, 3.86-4.74
+  Cues:
+    f0006 /   0.26 s  (4.4 s)  SHOT lineman restoring power lines (photo) [still photo]
+
+[R11-13] P7 116.25-124.75 s | film 00:41:07:12 | 8.50 s = 204 f | reel 205.88-214.38 s | R11_broll3_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Every child can have a tutor that knows exactly what they understand and what they're ready for next, and translation disappears into the conversation."
+  Speech gaps (seg s): 4.99-5.43, 7.55-8.50
+  Cues:
+    f0006 /   0.26 s  (8.0 s)  SHOT school / tutor footage [real-time footage]
+
+[R11-14] P7 136.79-163.50 s | film 00:41:28:01 | 26.71 s = 641 f | reel 217.38-244.08 s | R11_broll3_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "Researchers are already using AI to decode the clicks of sperm whales, and within our lifetimes we may learn what another intelligent species has been saying. On the far side of the moon, shielded from Earth's radio noise, a telescope is set to listen for the era before the first stars formed. Robots assemble telescopes in orbit large enough to study the air of planets around other stars and look for the chemistry of life. Further"
+  Speech gaps (seg s): 0.00-0.49, 4.47-5.13, 9.47-10.45, 17.91-18.63
+  Cues:
+    f0006 /   0.24 s  (10.0 s)  SHOT sperm whales [real-time footage] (suggested: whale clicks)
+    f0246 /  10.27 s  (1.8 s)  SHOT far side of the Moon (EPIC) [still photo]
+    f0289 /  12.05 s  (6.6 s)  SHOT lunar crater radio telescope concept clip [generated clip]
+    f0447 /  18.62 s  (3.3 s)  SHOT Dextre robot arm on the ISS [archival / agency footage] (suggested: servo)
+    f0525 /  21.87 s  (4.6 s)  SHOT JWST WASP-39b spectrum visual [still photo]
+
+[R11-15] P7 207.38-214.21 s | film 00:42:38:15 | 6.83 s = 164 f | reel 247.08-253.92 s | R11_broll3_part3.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "and a telescope that first shows us another world's oceans can one day be followed by a probe that goes there. I"
+  Speech gaps (seg s): 5.47-6.60
+  Cues:
+    f0006 /   0.26 s  (6.6 s)  SHOT another world (still) [still photo]
+
+[R11-16] P7 222.71-229.75 s | film 00:42:53:23 | 7.04 s = 169 f | reel 256.92-263.96 s | R11_broll3_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "child born in 2026 in the poorest parts of the world can expect a far longer life than their parents. The people"
+  Speech gaps (seg s): 5.93-6.83
+  Cues:
+    f0000 /   0.00 s  (6.8 s)  SHOT newborn [real-time footage]
+
+  (picture rendered from the current v8 code: P7_5500.mp4)
+[R11-17] P7 229.25-234.17 s | film 00:43:00:12 (v7 position) | 4.92 s = 118 f | reel 266.96-271.88 s | R11_broll3_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "The people whose work the machines take over share in what the machines produce. We are"
+  Speech gaps (seg s): 3.85-4.63
+  Cues:
+    f0006 /   0.25 s  (4.4 s)  SHOT a city crowd walking at sunset past park railings (p7/crowd_84973, real time), L147 "share in what the machines produce" [real-time footage] [v8 picture]
+
+[R11-18] P7 233.67-235.67 s | film 00:43:04:22 | 2.00 s = 48 f | reel 274.88-276.88 s | R11_broll3_part4.wav
+  Message: Real footage: the place itself, heard quietly, so it feels documented, not staged.
+  Sound: Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). Graphics over the footage: no sound. Under the voice always.
+  Narration: "We are still the ones deciding what"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.24 s  (1.8 s)  SHOT European Parliament voting (photo) [still photo]
+
+==================================================================================================================================
+REEL R12_bursts1  (bursts: 12.8 s, 2 segments, 1 parts)   BURSTS (reference: burst_tick_v1.mp3)
+==================================================================================================================================
+
+  (picture rendered from the current v8 code: P2A_2330.mp4)
+[R12-01] P2A 97.08-100.71 s | film 00:09:11:18 (v7 position) | 3.62 s = 87 f | reel 2.00-5.62 s | R12_bursts1_part1.wav
+  Message: The circle burst: the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.
+  Sound: Only the ticks (BURSTS rules): one per listed frame, at the listed gain, matching burst_tick_v1.mp3 in character, each slightly different.
+  Narration: "Some of these paths end in catastrophe. In others,"
+  Speech gaps (seg s): 2.10-3.18
+  Cues:
+    f0008 /   0.33 s  (0.0 s)  the burst cuts in (first frame of the burst): no tick  [LEAVE SILENT: text: silent by design]
+    f0021 /   0.88 s  (0.1 s)  tick 1 of 6: change of picture; gain 0.22 (linear, on the reference tick's level)
+    f0031 /   1.29 s  (0.1 s)  tick 2 of 6: change of picture; gain 0.265 (linear, on the reference tick's level)
+    f0042 /   1.75 s  (0.1 s)  tick 3 of 6: change of picture; gain 0.346 (linear, on the reference tick's level)
+    f0051 /   2.12 s  (0.1 s)  tick 4 of 6: change of picture; gain 0.452 (linear, on the reference tick's level)
+    f0058 /   2.42 s  (0.1 s)  tick 5 of 6: change of picture; gain 0.578 (linear, on the reference tick's level)
+    f0066 /   2.75 s  (0.1 s)  tick 6 of 6: change of picture; gain 0.72 (linear, on the reference tick's level)
+    f0081 /   3.38 s  (0.0 s)  hand-off to the Earth (the last change): no tick, and nothing after it  [LEAVE SILENT: text: silent by design]
+
+  (picture rendered from the current v8 code: P7_5650.mp4)
+[R12-02] P7 235.42-238.62 s | film 00:43:06:16 (v7 position) | 3.21 s = 77 f | reel 8.62-11.83 s | R12_bursts1_part1.wav
+  Message: The circle burst: the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.
+  Sound: Only the ticks (BURSTS rules): one per listed frame, at the listed gain, matching burst_tick_v1.mp3 in character, each slightly different.
+  Narration: "deciding what comes next. None of it is guaranteed, and the coin"
+  Speech gaps (seg s): 0.96-1.74, 2.36-2.98
+  Cues:
+    f0006 /   0.25 s  (0.0 s)  the chamber irises into the circle (12 frames): no tick  [LEAVE SILENT: text: silent by design]
+    f0018 /   0.75 s  (0.1 s)  tick 1 of 23: change of picture; gain 0.72 (linear, on the reference tick's level)
+    f0020 /   0.83 s  (0.1 s)  tick 2 of 23: change of picture; gain 0.686 (linear, on the reference tick's level)
+    f0022 /   0.92 s  (0.1 s)  tick 3 of 23: change of picture; gain 0.653 (linear, on the reference tick's level)
+    f0024 /   1.00 s  (0.1 s)  tick 4 of 23: change of picture; gain 0.621 (linear, on the reference tick's level)
+    f0026 /   1.08 s  (0.1 s)  tick 5 of 23: change of picture; gain 0.59 (linear, on the reference tick's level)
+    f0028 /   1.17 s  (0.1 s)  tick 6 of 23: change of picture; gain 0.56 (linear, on the reference tick's level)
+    f0030 /   1.25 s  (0.1 s)  tick 7 of 23: change of picture; gain 0.53 (linear, on the reference tick's level)
+    f0032 /   1.33 s  (0.1 s)  tick 8 of 23: change of picture; gain 0.501 (linear, on the reference tick's level)
+    f0034 /   1.42 s  (0.1 s)  tick 9 of 23: change of picture; gain 0.474 (linear, on the reference tick's level)
+    f0036 /   1.50 s  (0.1 s)  tick 10 of 23: change of picture; gain 0.447 (linear, on the reference tick's level)
+    f0038 /   1.58 s  (0.1 s)  tick 11 of 23: change of picture; gain 0.421 (linear, on the reference tick's level)
+    f0040 /   1.67 s  (0.1 s)  tick 12 of 23: change of picture; gain 0.397 (linear, on the reference tick's level)
+    f0042 /   1.75 s  (0.1 s)  tick 13 of 23: change of picture; gain 0.373 (linear, on the reference tick's level)
+    f0044 /   1.83 s  (0.1 s)  tick 14 of 23: change of picture; gain 0.351 (linear, on the reference tick's level)
+    f0046 /   1.92 s  (0.1 s)  tick 15 of 23: change of picture; gain 0.33 (linear, on the reference tick's level)
+    f0049 /   2.04 s  (0.1 s)  tick 16 of 23: change of picture; gain 0.31 (linear, on the reference tick's level)
+    f0052 /   2.17 s  (0.1 s)  tick 17 of 23: change of picture; gain 0.291 (linear, on the reference tick's level)
+    f0055 /   2.29 s  (0.1 s)  tick 18 of 23: change of picture; gain 0.274 (linear, on the reference tick's level)
+    f0058 /   2.42 s  (0.1 s)  tick 19 of 23: change of picture; gain 0.259 (linear, on the reference tick's level)
+    f0061 /   2.54 s  (0.1 s)  tick 20 of 23: change of picture; gain 0.245 (linear, on the reference tick's level)
+    f0064 /   2.67 s  (0.1 s)  tick 21 of 23: change of picture; gain 0.234 (linear, on the reference tick's level)
+    f0067 /   2.79 s  (0.1 s)  tick 22 of 23: change of picture; gain 0.225 (linear, on the reference tick's level)
+    f0071 /   2.96 s  (0.1 s)  tick 23 of 23: change of picture; gain 0.22 (linear, on the reference tick's level)
+    f0077 /   3.21 s  (0.0 s)  the coin (238.625): its own Astra Foley; nothing at or after this frame  [LEAVE SILENT: text: silent by design]
 
 END OF MASTER PROMPT

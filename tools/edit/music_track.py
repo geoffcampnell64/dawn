@@ -6,7 +6,9 @@ places, levels, carves and fades them, as an editor would). r3 mix design with G
   - the carve: while he speaks, the 1-4 kHz band of the music ducks harder (sidechain from the section's own audio; 4:1 since 15 Dec, Geoff: music too quiet at 20:1);
   - Foley features: inside each Foley window the music is held at least FOLEY_GAP dB under the Foley's level;
   - no music in the Section A crescendo (123.0 s to the section end), in COIN-END, or in OPENING (it has its own score).
-Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18]
+  - --stingers (v8 payoffs plan 4.3): after the cues, before the Foley hold and the mutes: bed ducks, the stingers ("gap", "under",
+    "swell"), then the named gap lifts and rides on the music bus. Every stinger is an ElevenLabs file, cut, levelled and faded here.
+Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18] [--stingers music/stingers_v8.json]
 CUES.json: [{"cue": "P2-1", "section": "P2A", "start_s": 0.0, "file": "music/score/P2-1_v2.mp3", "offset_s": 0.0,
              "dur_s": 61.3, "fade_in": 0.3, "fade_out": 1.5}, ...]  (section-local start; offset_s = where in the file to begin)
 """
@@ -17,6 +19,7 @@ import numpy as np
 ROOT = Path('/home/user/Dawn'); SR = 48000
 a = sys.argv[1:]; man, cues_f, out = a[0], a[1], a[2]
 TARGET = float(a[a.index('--target') + 1]) if '--target' in a else 18.0
+STINGERS = a[a.index('--stingers') + 1] if '--stingers' in a else None
 FOLEY_GAP = 10.0
 MUTE = [('SECTION-A', 123.0, None), ('COIN-END', 0.0, None), ('OPENING', 0.0, None)]
 sys.path.insert(0, str(ROOT / 'tools/edit'))
@@ -38,9 +41,10 @@ def pcm(path, ss=None, dur=None):
           ['-i', str(path), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32).reshape(-1, 2).copy()
 
-def bed(voice_wav, music, off, dur, gain, fi, fo, path):
+def bed(voice_wav, music, off, dur, gain, fi, fo, path, level=True):
+    lv = "loudnorm=I=-24:LRA=7:TP=-3,acompressor=threshold=0.1:ratio=3:attack=1000:release=2500:knee=6," if level else ""   # level=False: a stinger's own shape is kept
     g = (f"[1:a]atrim={off}:{off + dur},asetpts=N/SR/TB,aresample={SR},aformat=channel_layouts=stereo,"
-         f"loudnorm=I=-24:LRA=7:TP=-3,acompressor=threshold=0.1:ratio=3:attack=1000:release=2500:knee=6,volume={gain}dB,asplit=3[m1][m2][m3];"
+         f"{lv}volume={gain}dB,asplit=3[m1][m2][m3];"
          f"[m1]lowpass=f=1000:p=2,lowpass=f=1000:p=2[lo];[m2]highpass=f=1000:p=2,highpass=f=1000:p=2,lowpass=f=4000:p=2,lowpass=f=4000:p=2[mid];"
          f"[m3]highpass=f=4000:p=2,highpass=f=4000:p=2[hi];"
          f"[mid][0:a]sidechaincompress=threshold=0.02:ratio=4:attack=150:release=900:makeup=1:knee=6[midd];"
@@ -115,6 +119,88 @@ for c in json.load(open(cues_f)):
     fails = re.search(r'FAIL \(over 2 s under [0-9.]+ dB\): (\d+)', rep or '')
     report.append(f"{c['cue']:10s} {sec:10s} at film {starts[sec] + s0:8.2f} s  gain {gain:+6.1f} dB  median {med if med is not None else float('nan'):5.1f} dB  fails {fails.group(1) if fails else '-'}  rider {cut:4.1f} dB")
     print(report[-1], flush=True)
+
+# ---- v8 stingers stage (docs/v8/payoffs_plan.md 4.3) -------------------------------------------------------------------
+def film_t(sec, t): return starts[sec] + t
+
+def bus_gain(sec, t0, t1, db, ramp, label):
+    """A fader move on the music bus (everything placed so far): db held across t0..t1, cosine ramps of `ramp` s inside the span."""
+    i0, i1 = int(round(film_t(sec, t0) * SR)), int(round(film_t(sec, t1) * SR))
+    n = i1 - i0
+    if n <= 0: return
+    r = max(1, min(int(ramp * SR), n // 2))
+    shape = np.ones(n); w = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, r)); shape[:r] = w; shape[-r:] = w[::-1]
+    buf[i0:i1] *= (10 ** (db * shape / 20)).astype(np.float32)[:, None]
+    print(f'{label}: {sec} {t0:.2f}-{t1:.2f} {db:+.1f} dB (ramps {r / SR:.2f} s)', flush=True)
+
+def voice_ref(sec, t):
+    """The voice's median short-term loudness over the 10 s around t (speech frames only, as contrast_check counts them)."""
+    v = tmp / 'vref.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(max(0, t - 5)), '-t', '10', '-i', str(ROOT / files[sec]), '-vn', '-ac', '2', '-ar', str(SR), str(v)], check=True)
+    V = ebur(v); loud = np.sort(V[V[:, 0] > -70, 0]); ref = loud[int(len(loud) * 0.9)]
+    return float(np.median(V[(V[:, 0] > ref - 10) & (V[:, 1] > -70), 1]))
+
+def apply_env(path, times, dbs):
+    """Multiply a rendered stinger by a gain curve in dB (piecewise linear through (time, dB) points): a fader, nothing more."""
+    x = pcm(path); t = np.arange(len(x)) / SR
+    x *= (10 ** (np.interp(t, times, dbs) / 20)).astype(np.float32)[:, None]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', str(path)], input=x.tobytes(), check=True)
+
+def stingers(spec_f):
+    S = json.load(open(ROOT / spec_f if not Path(spec_f).is_absolute() else spec_f)); out = []
+    live = [s for s in S.get('stingers', []) if s.get('mode', 'off') != 'off' and s['section'] in starts]
+    for s in S.get('stingers', []):
+        if s not in live: print(f"stinger {s['id']}: not placed ({s.get('why_off', 'off')})")
+    for s in live:                                       # 1. bed ducks first, so the stinger itself is not ducked
+        if s.get('duck'): bus_gain(s['section'], s['duck'][0], s['duck'][1], s['duck_bed_db'], s.get('duck_ramp', 0.3), f"bed duck for {s['id']}")
+    for s in live:                                       # 2. the stingers
+        sec, at, dur, off = s['section'], s['at_s'], s['dur_s'], s['in_s']
+        asset = ROOT / s['asset']; fi, fo = s.get('fade_in', 0.05), s.get('fade_out', 1.0)
+        voice, path = tmp / f"sv_{s['id']}.wav", tmp / f"st_{s['id']}.wav"
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(at), '-t', str(dur), '-i', str(ROOT / files[sec]), '-vn', '-ac', '2', '-ar', str(SR), str(voice)], check=True)
+        mode, note, gain, cut = s['mode'], '', 0.0, 0.0
+        if mode == 'under':                               # one fixed gain at the approved contrast, carve on, rider on (as a cue)
+            lo, hi = -40.0, 24.0
+            for _ in range(9):
+                gain = (lo + hi) / 2; bed(voice, asset, off, dur, gain, fi, fo, path)
+                med, rep = contrast(voice, path)
+                if med is None or abs(med - TARGET) < 0.4: break
+                lo, hi = (gain, hi) if med > TARGET else (lo, gain)
+            cut = ride(voice, path); med, rep = contrast(voice, path); note = f'median {med if med is not None else float("nan"):.1f} dB'
+        else:                                             # gap / swell: the gesture's own shape kept (no levelling), carve on
+            vref = voice_ref(sec, at)
+            bed(voice, asset, off, dur, 0.0, fi, fo, path, level=False)
+            M = ebur(path)[:, 0]
+            if mode == 'gap':
+                gain = vref + s.get('peak_db', -8.0) - M.max()
+                bed(voice, asset, off, dur, gain, fi, fo, path, level=False)
+                tn = s['next_s'] - at; tail = 0.0             # the tail: at least 15 dB under the voice from 0.3 s after the next word
+                for _ in range(4):
+                    M = ebur(path)[:, 0]; tt = (np.arange(len(M)) + 1) * 0.1   # momentary frame ends; window = the 0.4 s before
+                    over = M[tt - 0.4 >= tn + 0.3].max(initial=-120) - (vref - 15.0)
+                    if over <= 0: break
+                    tail += over + 0.3; apply_env(path, [0, tn, tn + 0.3, dur + 1], [0, 0, -(over + 0.3), -(over + 0.3)])
+                cut = ride(voice, path)
+                note = f"vref {vref:.1f} LUFS, peak {vref + s.get('peak_db', -8.0):.1f}, tail -{tail:.1f} dB from {s['next_s'] + 0.3:.2f}"
+            else:                                         # swell: held part at to_db under the voice, fader from from_db at the rise; gain frozen, hard stop
+                tr, th = s['rise_s'] - at, s['hold_s'] - at
+                tt = (np.arange(len(M)) + 1) * 0.1; held = M[(tt - 0.4 >= th) & (tt <= dur)]
+                gain = vref + s['to_db'] - float(np.median(held))
+                bed(voice, asset, off, dur, gain, fi, fo, path, level=False)
+                d = s['from_db'] - s['to_db']
+                apply_env(path, [0, tr - 0.02, tr, th, dur + 1], [0, 0, d, 0, 0])
+                note = f"vref {vref:.1f} LUFS, {abs(s['from_db']):.0f} -> {abs(s['to_db']):.0f} dB under from {s['rise_s']:.2f} to {s['hold_s']:.2f}, stop {at + dur:.3f}"
+        x = pcm(path); i = int(round(film_t(sec, at) * SR))
+        buf[i:i + len(x)] += x[:len(buf) - i]
+        out.append(f"{s['id']:10s} {sec:10s} at film {film_t(sec, at):8.2f} s ({at:.2f}-{at + dur:.2f})  {mode:5s} gain {gain:+6.1f} dB  {note}  rider {cut:4.1f} dB")
+        print(out[-1], flush=True)
+    for L in S.get('lifts', []):                         # 3. named gap lifts and rides on the music bus
+        if L['section'] in starts: bus_gain(L['section'], L['from_s'], L['to_s'], L['db'], L.get('ramp_s', 0.3), 'lift')
+    for R_ in S.get('rides', []):
+        if R_['section'] in starts: bus_gain(R_['section'], R_['from_s'], R_['to_s'], R_['db'], R_.get('ramp_s', 0.6), 'ride')
+    return out
+
+if STINGERS: report += ['--- stingers ' + STINGERS] + stingers(STINGERS)
 
 def window_rms_db(x):
     return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)

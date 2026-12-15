@@ -248,7 +248,7 @@ def main():
     S = list(csv.DictReader(open(D / 'segments.csv'))); C = list(csv.DictReader(open(D / 'cues.csv')))
     Wj = json.load(open(D / 'narration_words.json')); Wd = Wj['words']
     reels = json.load(open(D / 'reels.json'))
-    missing = [s['segment'] for s in S if not note_for(s['section'], float(s['section_in_s']))]
+    missing = [s['segment'] for s in S if s['batch'] in ('PART1', 'PART2') and not note_for(s['section'], float(s['section_in_s']))]
     if missing: print('NO NOTE for', missing)
     tot_pic = sum(float(s['length_s']) for s in S); tot_reel = sum(r['length_s'] for r in reels)
     parts = [(r['id'], p) for r in reels for p in range(1, r['parts'] + 1)]
@@ -272,8 +272,13 @@ def main():
     P1 = [r for r in reels if r['batch'] == 'PART1']; P2 = [r for r in reels if r['batch'] == 'PART2']
     S1 = [x for x in S if x['batch'] == 'PART1']; S2 = [x for x in S if x['batch'] == 'PART2']
     w(f'- PART 1: {len(P1)} reels ({len(S1)} segments, {sum(float(x["length_s"]) for x in S1):.0f} s of picture, {sum(r["length_s"] for r in P1):.0f} s with the sync leaders),')
-    w(f'  sent now in zips 1-5. PART 2: {len(P2)} reel ({len(S2)} segments, {sum(float(x["length_s"]) for x in S2):.0f} s of picture): the shots that change in v8, SENT SEPARATELY')
-    w('  later in zip 6, cut from the v8 renders; its cue times are from the new code and plans and are to be confirmed on the v8 picture.')
+    w(f'  zips 1-5. PART 2: {len(P2)} reel ({len(S2)} segments, {sum(float(x["length_s"]) for x in S2):.0f} s of picture): the motion graphics that changed in v8,')
+    w('  zip 6, rendered from the current (v8) code; its cue times are measured on those renders.')
+    PB = [r for r in reels if r['batch'] == 'BROLL']; SB = [x for x in S if x['batch'] == 'BROLL']
+    PU = [r for r in reels if r['batch'] == 'BURSTS']; SU = [x for x in S if x['batch'] == 'BURSTS']
+    w(f'- B-ROLL AMBIENCE: {len(PB)} reels ({len(SB)} segments, {sum(float(x["length_s"]) for x in SB):.0f} s of picture), zips 7-{6 + len(PB)}: quiet documentary sound under every real-footage')
+    w('  shot (rules in the B-ROLL AMBIENCE section below). The shots that changed in v8 are rendered from the current code.')
+    w(f'- BURSTS: {len(PU)} reel ({len(SU)} segments), zip {7 + len(PB)}: the burst ticks of the two payoff bursts (rules in the BURSTS section below).')
     w('  All reels: 960x540, 24 fps, H.264.')
     w('  Each reel holds the segments of one sound world (listed below), in film order. Before every segment: 2.0 s of black with a one-frame white')
     w('  flash and a one-frame 1 kHz beep at its very start (the 2-pop: exactly 2.0 s before the segment\'s first frame), the segment id written')
@@ -350,6 +355,39 @@ def main():
     w('  (SECTION-C 6.5-11.25), the solar panel (P4 76.5-86.6), the cold open (OPENING) and the final coin scene (COIN-END): not in any reel.')
     w('- B-roll (real footage): not in any reel; leave silent any footage at a segment edge. Paper, highlighter, stamps, pens: ElevenLabs.')
     w('')
+    w('B-ROLL AMBIENCE (zips 7 onward; reels R09-R11)')
+    w('- Today the real footage has music only. Give every real-footage shot quiet, documentary-real sound: what a location recordist would')
+    w('  have caught, cleaned: room tone, machinery hum, office murmur, lab clinks, wind over fields, distant traffic, crowd walla with NO')
+    w('  intelligible words (no speech, no singing). It makes the footage feel real; it must never be noticed for itself.')
+    w('- Level: always below the motion-graphics Foley and well under the voice: beds about -40 to -34 dBFS short-term, spot sounds at most')
+    w('  -26 dBFS peak. While a word is spoken, carve 1-4 kHz by 8-12 dB (use the word timings, as for the graphics); in speech gaps the bed may')
+    w('  open up by about 3 dB, never more.')
+    w('- Each segment lists its SHOTS with their in and out times (cut to cut) and a kind as the edit knows it. Sound only between a shot\'s in')
+    w('  and out: fade in over 4-6 frames at the cut in, out over 4-6 frames at the cut out; at a cut between two shots, change the sound with a')
+    w('  2-3 frame crossfade. The 0.25 s handles at segment edges belong to motion graphics: leave them silent.')
+    w('- Real-time footage: a bed for the place plus synced spot sounds where the action is clear on screen (a door, a tool, footsteps, a weld,')
+    w('  a machine cycle, a pour), sparse and true to the frame. Slowed, archival, time-lapse footage, generated clips and still photos: only')
+    w('  a very faint bed (about -44 dBFS) or silence. It is your call per shot: look at the picture, and STATE IT in your report, one line per')
+    w('  shot: what you saw (real time or slowed, still or moving), what you gave it, and its level.')
+    w('- Keep places consistent: the same kind of place sounds the same across the film (factory halls, offices, clinics, outdoors).')
+    w('- No music-like tones: no pitched drones, pads, risers, whooshes, stingers or hits. Graphics laid over footage (listed as "graphic over')
+    w('  the footage") get no sound of their own; the bed simply continues under them.')
+    w('- Nothing inside the exclusions: the crescendo (SECTION-A from 124.0), the coins, the actuator and solar-panel Foley, the cold open from')
+    w('  23.6 s, the catastrophe burst (P2A 97.0-100.42) and the reversed burst and coin at the end of P7 (from 235.667), COIN-END. The reels')
+    w('  already stop short of them.')
+    w('')
+    w('BURSTS (zip after the B-roll zips; reel R12): the payoff bursts, voiced like the cold open\'s burst')
+    w('- The film\'s circle-burst language (photos flashing in one circle) has one sound: a single short tick on every change of picture, the')
+    w('  cold open\'s tick. The reference is burst_tick_v1.mp3 in the zip: the exact tick used under the cold-open burst. Match its character')
+    w('  (same identity: its attack, body, length, brightness and space), but do not paste the file: make each tick yourself, slightly')
+    w('  different every time (pitch within +-2 %, brightness and decay a touch different), so 23 fast ticks never sound like a loop.')
+    w('- One tick exactly on each listed frame (the frames are measured on the render: each is a change of picture). No tick on the burst\'s')
+    w('  first frame (B2: the cut in; B3: the iris). B2: no tick on the last change (the hand-off to the Earth) and nothing after it. B3: the')
+    w('  last tick (238.375 s) hands over to the coin\'s own Foley 0.25 s later: nothing at or after 238.625 s (the segment\'s last frame).')
+    w('- Gain: each tick lists a linear gain relative to the reference tick\'s own level (peak of your tick = reference peak x gain).')
+    w('  B2 rises (0.22 to 0.72) as the cuts quicken; B3 is the mirror, falling (0.72 to 0.22) as the cuts slow. Ticks may sit under speech.')
+    w('- Nothing else in these two segments: no air, no whoosh, no bed, no music.')
+    w('')
     w('DELIVERY (strict)')
     w('- Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned')
     w('  file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.')
@@ -378,18 +416,28 @@ def main():
         w('')
         w('=' * 130)
         w(f"REEL {r['id']}  ({r['world']}: {r['length_s']:.1f} s, {len(r['segments'])} segments, {r['parts']} parts)"
-          + ("   PART 2: SENT SEPARATELY (zip 6, from the v8 renders; cue times TO CONFIRM ON v8: the picture wins)" if r['batch'] == 'PART2' else ''))
+          + {'PART2': '   PART 2 (zip 6): rendered from the current v8 code; cue times measured on that picture', 'BROLL': '   B-ROLL AMBIENCE',
+             'BURSTS': '   BURSTS (reference: burst_tick_v1.mp3)'}.get(r['batch'], ''))
         w('=' * 130)
         for s in [x for x in S if x['reel'] == r['id']]:
-            n = note_for(s['section'], float(s['section_in_s']))
+            n = note_for(s['section'], float(s['section_in_s'])) if s['batch'] in ('PART1', 'PART2') else None
+            if s['batch'] == 'BROLL':
+                n = ('Real footage: the place itself, heard quietly, so it feels documented, not staged.',
+                     'Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; '
+                     'slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). '
+                     'Graphics over the footage: no sound. Under the voice always.')
+            if s['batch'] == 'BURSTS':
+                n = ('The circle burst: ' + ('the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.'
+                     if s['section'] == 'P2A' else 'the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.'),
+                     'Only the ticks (BURSTS rules): one per listed frame, at the listed gain, matching burst_tick_v1.mp3 in character, each slightly different.')
             Lg = float(s['length_s']); words = Wd.get(s['segment'], [])
             w('')
-            if s['batch'] == 'PART2': w(f"  (PART 2, sent separately: {s['picture']}; the v7 picture of this shot is never sent)")
-            w(f"[{s['segment']}] {s['section']} {float(s['section_in_s']):.2f}-{float(s['section_out_s']):.2f} s | film {tc(float(s['film_in_s']))}{' (v7 position)' if s['batch'] == 'PART2' else ''} | "
+            if s['picture'].startswith('review/'): w(f"  (picture rendered from the current v8 code: {s['picture'].rsplit('/', 1)[1]})")
+            w(f"[{s['segment']}] {s['section']} {float(s['section_in_s']):.2f}-{float(s['section_out_s']):.2f} s | film {tc(float(s['film_in_s']))}{' (v7 position)' if s['picture'].startswith('review/') else ''} | "
               f"{Lg:.2f} s = {s['length_frames']} f | reel {float(s['start_reel_s']):.2f}-{float(s['end_reel_s']):.2f} s | {s['part_file']}")
             if n:
                 w('  Message: ' + n[0]); w('  Sound: ' + n[1])
-            mk = min(((abs(k[1] - float(s['section_in_s'])), k) for k in MINDS if k[0] == s['section']), default=(99, None))
+            mk = min(((abs(k[1] - float(s['section_in_s'])), k) for k in MINDS if k[0] == s['section'] and s['batch'] in ('PART1', 'PART2')), default=(99, None))
             if mk[0] <= 2.0 and MINDS[mk[1]]:
                 w("  MINDS (the minds' voice, scaled to the count): " + MINDS[mk[1]])
             txt = ' '.join(x[0] for x in words)
@@ -410,7 +458,16 @@ def main():
         wr.writerow(['segment', 'batch', 'reel', 'world', 'section', 'section_in_s', 'section_out_s', 'film_in_s', 'film_out_s', 'film_in_tc', 'length_s',
                      'astra_events', 'silent_events', 'narration', 'message', 'sound'])
         for s in S:
-            n = note_for(s['section'], float(s['section_in_s'])) or ('', '')
+            n = note_for(s['section'], float(s['section_in_s'])) if s['batch'] in ('PART1', 'PART2') else None
+            if s['batch'] == 'BROLL':
+                n = ('Real footage: the place itself, heard quietly, so it feels documented, not staged.',
+                     'Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; '
+                     'slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). '
+                     'Graphics over the footage: no sound. Under the voice always.')
+            if s['batch'] == 'BURSTS':
+                n = ('The circle burst: ' + ('the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.'
+                     if s['section'] == 'P2A' else 'the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.'),
+                     'Only the ticks (BURSTS rules): one per listed frame, at the listed gain, matching burst_tick_v1.mp3 in character, each slightly different.') or ('', '')
             cs = [c for c in C if c['segment'] == s['segment']]
             wr.writerow([s['segment'], s['batch'], s['reel'], s['world'], s['section'], s['section_in_s'], s['section_out_s'], s['film_in_s'], s['film_out_s'],
                          tc(float(s['film_in_s'])), s['length_s'], sum(c['who'].startswith('astra') for c in cs), sum(not c['who'].startswith('astra') for c in cs),

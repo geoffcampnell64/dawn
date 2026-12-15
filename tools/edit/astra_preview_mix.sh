@@ -1,7 +1,9 @@
 #!/bin/bash
+# v2 (Geoff: Astra too quiet, mix unbalanced; reference = the cold-open burst ticks): Astra +3 dB (was -3), and the music ducks
+# under Astra's events (sidechain from the Astra stem, threshold -50 dBFS, ratio 1.6: about 4 dB at a typical event, 6 at loud ones).
 # Preview: v7 picture + v7 mix rebuilt with Astra's motion-graphics Foley (the matching ElevenLabs light sounds muted). Audio-only rebuild.
 set -euo pipefail
-cd /home/user/Dawn; S=/tmp/claude-0/s/986688174226/scratchpad; G=${ASTRA_G:--3}
+cd /home/user/Dawn; S=/tmp/claude-0/s/986688174226/scratchpad; G=${ASTRA_G:-3}; DR=${DUCK_RATIO:-1.6}; OUTF=${OUTF:-review/v8/Dawn_v7_astra_preview_720p.mp4}
 M=renders/FILM/manifest_20261215_1421.txt
 inputs=(); fa=""; n=0
 while read sec f d; do case "$sec" in [A-Z]*) [[ "$d" =~ ^[0-9.]+$ ]] || continue; [ -f "$f" ] || continue
@@ -9,12 +11,12 @@ while read sec f d; do case "$sec" in [A-Z]*) [[ "$d" =~ ^[0-9.]+$ ]] || continu
   fa+="[$n:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:$d,asetpts=PTS-STARTPTS,afade=t=in:d=0.010,afade=t=out:st=$fo:d=0.010[a$n];"; n=$((n+1));; esac
 done < $M
 cat=""; for ((i=0;i<n;i++)); do cat+="[a$i]"; done
-inputs+=(-i $S/foley_v7.wav -i review/music/stems/music_v7b.wav -i $S/light_v7m.wav -i sfx/foley_v8/astra_graphics_v7timing.wav)
-x="[$n:a]aformat=sample_fmts=fltp:channel_layouts=stereo[fx];[$((n+1)):a]aformat=sample_fmts=fltp:channel_layouts=stereo[mu];[$((n+2)):a]aformat=sample_fmts=fltp:channel_layouts=stereo[lx];[$((n+3)):a]aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${G}dB[as]"
+inputs+=(-i $S/foley_v7.flac -i review/music/stems/music_v7b.wav -i $S/light_v7m.flac -i sfx/foley_v8/astra_graphics_v7timing.wav)
+x="[$n:a]aformat=sample_fmts=fltp:channel_layouts=stereo[fx];[$((n+1)):a]aformat=sample_fmts=fltp:channel_layouts=stereo[mu0];[$((n+2)):a]aformat=sample_fmts=fltp:channel_layouts=stereo[lx];[$((n+3)):a]aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${G}dB,asplit=2[as][sc];[mu0][sc]sidechaincompress=threshold=0.00316:ratio=${DR}:attack=15:release=300:level_sc=1[mu]"
 chain="${fa}${cat}concat=n=$n:v=0:a=1[m0];$x;[m0][fx][mu][lx][as]amix=inputs=5:normalize=0:duration=first"
 meas=$(ffmpeg -hide_banner -nostats "${inputs[@]}" -filter_complex "${chain},loudnorm=I=-14:TP=-1:LRA=11:print_format=json[o]" -map "[o]" -f null - 2>&1 | sed -n '/^{/,/^}/p')
 read MI MTP MLRA MTH OFF <<< $(echo "$meas" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_i'],d['input_tp'],d['input_lra'],d['input_thresh'],d['target_offset'])")
 echo "in I=$MI TP=$MTP"
 ffmpeg -v error -y "${inputs[@]}" -i renders/FILM/Dawn_20261215_1421_720p.mp4 -filter_complex "${chain},loudnorm=I=-14:TP=-1:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MTH:offset=$OFF:linear=true,aresample=48000[an]" \
-  -map $((n+4)):v -map "[an]" -c:v copy -c:a aac -b:a 160k -movflags +faststart -shortest review/v8/Dawn_v7_astra_preview_720p.mp4
+  -map $((n+4)):v -map "[an]" -c:v copy -c:a aac -b:a 160k -movflags +faststart -shortest $OUTF
 echo done

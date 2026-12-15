@@ -10,10 +10,12 @@ MANIFEST the film manifest the stem is for (renders/FILM/manifest_*.txt): sectio
          placed at its section's start + section_in_s, so the stem follows the sections even if their order or lengths change.
          A section whose INTERNAL timing changed needs a --shift JSON {"SECTION": seconds, ...} (or {"SECTION": [[from_s, shift_s], ...]}
          for a shift that starts part-way in), or a new Astra pass for the shots that moved.
+--batch  only these batches (comma list: PART1, PART2, BROLL, BURSTS), e.g. one stem for the graphics and bursts, one for the B-roll beds.
 --tail   seconds of ring-out kept after each segment's last frame (faded out), never into the next segment, an excluded Astra
          window or the end of the section (default 0.5; the reel gives Astra 1.0 s of black after each segment).
 Checks printed: missing parts, parts shorter than the segments they hold, sound in the 2-pop lead (beep or bleed: should be
 silent), peak level per segment. Writes OUT.wav (48 kHz, 24-bit, stereo) and OUT.csv (the placement log).
+Reel picture offsets measured after the build (picture_offsets_*.csv next to segments.csv) are applied per segment.
 Sections not in the manifest are skipped (and said so)."""
 import csv, json, subprocess, sys
 from pathlib import Path
@@ -52,6 +54,12 @@ def load(name):
     cache[name] = np.frombuffer(raw, np.float32).reshape(-1, 2); return cache[name]
 
 rows = list(csv.DictReader(open(SEGS)))
+if '--batch' in args: rows = [r for r in rows if r.get('batch', 'PART1') in opt('--batch', '').split(',')]   # e.g. PART1,PART2,BURSTS or BROLL
+# measured picture offsets (frames) of built reels against their source: +k = the reel shows source frame i+k at its frame i (the reel
+# builder's seek dropped the first frame), so a sound synced to the reel belongs k frames later on the film
+OFF = {}
+for f in SEGS.parent.glob('picture_offsets_*.csv'):
+    for r in csv.DictReader(open(f)): OFF[r['segment']] = int(r['picture_offset_frames'])
 buf = np.zeros((int(round(film_len * SR)) + SR, 2), np.float32)
 log, missing = [], set()
 for i, r in enumerate(rows):
@@ -75,7 +83,7 @@ for i, r in enumerate(rows):
     k = int(0.004 * SR); seg[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]      # 4 ms de-click at the head
     lead = x[max(0, i0 - int(2.0 * SR)):max(0, i0 - int(0.1 * SR))]          # the 2-pop lead, beep frame included
     lead_db = 20 * np.log10(np.abs(lead).max() + 1e-9) if len(lead) else -999
-    at = starts[sec][0] + a_in + shift(sec, a_in); j = int(round(at * SR))
+    at = starts[sec][0] + a_in + shift(sec, a_in) + OFF.get(r['segment'], 0) / 24; j = int(round(at * SR))
     buf[j:j + len(seg)] += GAIN * seg[:max(0, len(buf) - j)]
     pk = 20 * np.log10(np.abs(seg).max() + 1e-9)
     log.append([r['segment'], sec, a_in, b_in, round(at, 4), round(tail, 3), round(pk, 1), round(lead_db, 1), round(short / SR, 3)])

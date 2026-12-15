@@ -429,7 +429,7 @@ def build_segment(s):
     sec = s['section']; a, b = float(s['section_in_s']), float(s['section_out_s']); D = b - a; N = int(s['length_frames'])
     fa = float(s['film_in_s']); pic = PICTURE.get(sec); sp = span_for(sec, a, b)
     if sp: pic = None
-    out = SCR / f"{s['segment']}_p1_{sec}_{int(round(a * FPS))}_{N}{'_' + Path(pic).stem if pic else ''}{'_span' if sp else ''}.mov"
+    out = SCR / f"{s['segment']}_p1_{sec}_{int(round(a * FPS))}_{N}{'_' + Path(pic).stem if pic else ''}{'_span3' if sp else '_h'}.mov"
     if out.exists() and out.stat().st_size > 0: return out
     dt = lambda x, y, size, text: (f"drawtext=fontfile={FONT}:fontsize={size}:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=4:"
                                    f"x={x}:y={y}:text='{text}'")
@@ -438,11 +438,12 @@ def build_segment(s):
     # burnt in: segment id and section (top left), segment frame / seconds and film (or section) timecode (bottom left)
     src, seek, clock = (ROOT / pic, a, f"{sec} %{{pts\\:hms\\:{a:.4f}}}") if pic else (FILM, fa, f"film %{{pts\\:hms\\:{fa:.4f}}}")
     if sp: src, seek, clock = sp[1], a - sp[0], f"{sec} v8 %{{pts\\:hms\\:{a:.4f}}}"
+    seek = max(0.0, (round(seek * FPS) - 0.5) / FPS)     # half a frame early: the accurate seek then starts exactly on the wanted frame
     burn = ','.join([dt(8, 8, 20, f"{s['segment']}  {sec}  {a:.2f}-{b:.2f}s"),
                      dt(8, 'h-32', 20, f"seg f%{{eif\\:n\\:d\\:3}}  %{{pts\\:flt}}s   {clock}")])
     fv = (f"color=black:s={W}x{H}:r={FPS}:d={LEAD}[lead];[lead]drawbox=x=0:y=0:w={W}:h={H}:color=white:t=fill:enable='eq(n,0)',"
           + dt('(w-tw)/2', '(h-th)/2', 30, f"{s['segment']}  2-pop") + ":enable='gte(n,1)'[pop];"
-          f"[0:v]trim=end_frame={N},setpts=PTS-STARTPTS,scale={W}:{H}:flags=bicubic,fps={FPS},{burn}[seg];"
+          f"[0:v]trim=end_frame={N},setpts=N/({FPS}*TB),scale={W}:{H}:flags=bicubic,fps={FPS},{burn}[seg];"
           f"color=black:s={W}x{H}:r={FPS}:d={TAIL}[tail];[pop][seg][tail]concat=n=3:v=1:a=0,format=yuv420p[v]")
     g = 10 ** (VO_GAIN_DB / 20)
     # audio: the 2-pop beep, then the narration ONLY (the section render's own track, which is narration alone), low; then silence.
@@ -471,7 +472,7 @@ def build(batch='PART1', only=None):
         lst = SCR / f"{r['id']}.txt"; lst.write_text(''.join(f"file '{f}'\n" for f in files))
         tmp = SCR / f"{r['id']}.tmp.mp4"
         for attempt in range(3):            # write, verify the length, then move into place (a truncated file was seen once)
-            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
+            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '31' if batch == 'BROLL' else '27',
                  '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(tmp)])
             d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(tmp)], capture_output=True, text=True).stdout.strip()
             if d and abs(float(d) - r['length_s']) < 0.1: break
