@@ -143,11 +143,6 @@ export const Telehealth: React.FC<{at: number}> = () => {
   const ans = fade(t, cHist + 0.15, cHist + 0.5);
   return <AbsoluteFill style={{background: BG, overflow: 'hidden', fontFamily: UI}}>
     {canvas}
-    {/* title, top-left */}
-    <div style={{position: 'absolute', left: 110, top: 52, opacity: head}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 48, color: INK}}>Advanced telehealth</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 19, color: INK2, marginTop: 4}}>on any phone · forecast for 2030 · an illustrative patient</div>
-    </div>
     {/* the literature: what it is and how much */}
     <div style={{position: 'absolute', left: BX, top: 146, width: BW, display: 'flex', justifyContent: 'space-between', fontFamily: F_MACHINE, fontSize: 19, color: INK2, opacity: wall}}>
       <span>the medical literature · PubMed records read: <span style={{color: INK, fontVariantNumeric: 'tabular-nums'}}>{count.toLocaleString('en-US')}</span></span>

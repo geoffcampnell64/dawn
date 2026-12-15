@@ -445,25 +445,18 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     if (reader > 0) {                                                      // Alpöge, still reading
       const ry = oy + Math.min(H, 20 + reader * 24) * s;
       ctx.fillStyle = rgba(EMBER, wf); ctx.beginPath(); ctx.arc(ox - 8 * s, ry, 4.5 * s, 0, 6.283); ctx.fill();
-      const ro = wf * rp(t, w('Alpöge') + 0.14, w('Alpöge') + 0.64), rs = 'Alpöge, still reading';      // on a black plate: it sits over the river's threads
-      if (ro > 0) { ctx.font = font(400, TY.label * s); const rw = ctx.measureText(rs).width;
-        ctx.fillStyle = `rgba(0,0,0,${(0.85 * ro).toFixed(3)})`; ctx.fillRect(ox - 26 * s - rw, ry - 24 * s, rw + 14 * s, 42 * s); }
-      text(ctx, rs, ox - 18 * s, ry + 9 * s, TY.label * s, EMBER, ro, {align: 'right'});
+      // 14 Dec labels audit (REMOVE): "Alpöge, still reading" and its black plate (L65 says it); the reader's dot stays
     }
     text(ctx, '17,000,000', ox, oy - 62 * s, TY.hero * s, MINT, wf * snap(t, w('million')), {w: 600});
     // "lines of Lean, a language for proofs that a computer can check": Lean is named on screen as it is spoken
     const c1 = 'lines of Lean, ';
-    text(ctx, c1, ox, oy - 18 * s, TY.body * s, PAPER, wf * rp(t, w('lines'), w('Lean,')), {w: 600});
-    ctx.font = font(600, TY.body * s); const c1w = ctx.measureText(c1).width;
-    text(ctx, 'a language for proofs that a computer can check', ox + c1w, oy - 18 * s, TY.body * s, PAPER, wf * rp(t, w('language'), w('language') + 0.5));
+    // 14 Dec labels audit (REMOVE): "lines of Lean, a language for proofs that a computer can check" was the narration word for word
+    void c1;
     // v06: solved = a big drawn check mark that lands on "day." (the proof confirmed), the words beside it
     const ok = snap(t, w('day.')) * wf;
     check(ctx, rx + 62 * s, oy + 232 * s, 128 * s, drawP(t, w('day.') - 0.06, 0.24), MINT, wf);
-    text(ctx, 'confirmed within a day', rx + 150 * s, oy + 250 * s, TY.key * s, MINT, ok, {w: 600});
-    text(ctx, 'by the Lean and Mathlib teams', rx + 150 * s, oy + 296 * s, TY.label * s, PAPER, ok);
     if (on76) {                                                            // the re-record's beat: the same proof in 76,000 lines
-      text(ctx, '5 days later, another team’s rewrite:', rx, oy + 374 * s, TY.body * s, PAPER, wf * rp(t, L65_76K!, L65_76K! + 0.5));
-      text(ctx, '76,000 lines', bx + 44 * s, by + hh * s, TY.key * s, MINT, wf * snap(t, w('seventy-six')), {w: 600});
+      text(ctx, '5 days later, another team’s rewrite', rx, oy + 374 * s, TY.body * s, PAPER, wf * rp(t, L65_76K!, L65_76K! + 0.5));
     }
   }
 
@@ -532,8 +525,6 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   }
   {
     const o = rp(t, w('Levent'), w('Levent') + 0.54) * (1 - rp(t, B - 0.6, B));
-    text(ctx, 'Levent Alpöge (Anthropic), with Claude', 80, 84, 40, PAPER, o, {w: 500});
-    text(ctx, 'Riemann hypothesis · proof released Nov 2026', 80, 128, TY.label, STEEL_L, o * rp(t, w('Riemann'), w('Riemann') + 0.5));
   }
   const binder = rp(t, b67(1.2), b67(1.8)) * (1 - rp(t, b67(19.6), b67(20.2)));
   title('The 300 most-studied open problems (Damon Binder)', binder);
@@ -555,8 +546,6 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
     }
     const third = rp(t, b67(11.96), b67(12.4));
     ctx.fillStyle = rgba(PAPER, bo * third); ctx.fillRect(80 + 100 * 2.2 - 1, 204, 2, 46);
-    text(ctx, 'almost a third', 80 + 100 * 2.2 - 6, 280, TY.label, PAPER, bo * third);
-    text(ctx, 'a normal year: about 1%', 80, 290, TY.body, EMBER, bo * normal);
     const top = rp(t, b67(14.24), b67(14.7));
     text(ctx, '32 of the top 100', 80, 340, TY.key, MINT, bo * top, {w: 600});
   }

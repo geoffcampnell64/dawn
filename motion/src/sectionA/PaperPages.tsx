@@ -7,12 +7,13 @@ import {ChartAeci} from './Charts';
 import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
 import {HandHighlight, hlTwos} from '../lib/handHighlight';
 import {compClock} from './warpA';
+import {FLift, FPage, FGroup, Focus, FocusPage, FULL, LiftOut, TableDim, camTransform, focusAt, groupLines} from '../lib/paperFocus';
 
 const PW = 1800, PH = 2330;
 type Hl = {x: number; y: number; w: number; h: number; t: number; d: number};     // page px; start and sweep time (s)
 type Page = {src: string; x: number; y: number; w: number; rot: number; hl?: Hl[]; dof?: [number, number, number]};   // dof: sharp band y0-y1 (page px), blur outside
 type Cam = {t: number; x: number; y: number; k: number};           // camera keyframe: centre on (x, y) at scale k
-type Beat = {pages: Page[]; push: number; origin: [number, number]; drift: [number, number]; k0?: number; cam?: Cam[]; source?: string};   // source: small caption, bottom-left
+type Beat = {pages: Page[]; push: number; origin: [number, number]; drift: [number, number]; k0?: number; cam?: Cam[]; source?: string; lifts?: FLift[]};   // source: small caption, bottom-left
 
 // a point on a page (page px, 1800-wide space) -> table (stage) coordinates, with the page's rotation about its centre
 const onPage = (p: Page, px: number, py: number, k: number): Cam => {
@@ -25,17 +26,18 @@ const at = (t: number, c: Cam): Cam => ({...c, t});
 const wA10 = compClock('A10-paper'), wA12 = compClock('A12-paper');
 const hl = (w: (t: number) => number, h: Hl): Hl => ({...h, t: w(h.t), d: w(h.t + h.d) - w(h.t)});
 
-const PageEl: React.FC<{p: Page; s: number; z: number}> = ({p, s, z}) => {
+const PageEl: React.FC<{p: Page; s: number; z: number; focus?: {i: number; pages: FPage[]; gs: FGroup[]; fo: Focus; camK: number}}> = ({p, s, z, focus}) => {
   const k = p.w / PW;
   return <div style={{position: 'absolute', left: p.x, top: p.y, width: p.w, height: PH * k, transform: `rotate(${p.rot}deg)`, zIndex: z,
     boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)'}}>
-    <Img src={staticFile(p.src)} style={{width: '100%', filter: 'brightness(0.95) contrast(1.03)'}} />
+    {(() => { const body = <><Img src={staticFile(p.src)} style={{position: 'absolute', left: 0, top: 0, width: '100%', filter: 'brightness(0.95) contrast(1.03)'}} />
     {(p.hl ?? []).map((h, i) => {
       // visual tells F1 + C4 (14 Dec): a chisel-tip stroke (lib/handHighlight) on twos replaces the rounded box swept on easeInOut
       const u = Math.max(0, Math.min(1, (hlTwos(s) - h.t) / h.d));
       return u > 0 ? <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 4) * k, width: (h.w + 16) * k, height: (h.h + 8) * k}}>
         <HandHighlight w={(h.w + 16) * k} h={(h.h + 8) * k} u={u} seed={Math.round(h.x * 7 + h.y)} color="255,234,0" alpha={0.62} /></div> : null;
-    })}
+    })}</>;
+    return focus ? <FocusPage page={focus.i} pages={focus.pages} gs={focus.gs} fo={focus.fo} camK={focus.camK}>{body}</FocusPage> : body; })()}
     {p.dof && <>                                                     {/* shallow focus: only the band that matters is sharp */}
       <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: p.dof[0] * k, backdropFilter: `blur(${p.dof[2]}px)`}} />
       <div style={{position: 'absolute', left: 0, top: p.dof[1] * k, width: '100%', bottom: 0, backdropFilter: `blur(${p.dof[2]}px)`}} />
@@ -43,21 +45,26 @@ const PageEl: React.FC<{p: Page; s: number; z: number}> = ({p, s, z}) => {
   </div>;
 };
 
-const camStyle = (cam: Cam[], s: number): React.CSSProperties => {
+const camAt = (cam: Cam[], s: number) => {
   let i = 0; while (i < cam.length - 2 && s > cam[i + 1].t) i++;
   const a = cam[i], b = cam[i + 1], u = easeInOut(Math.max(0, Math.min(1, (s - a.t) / (b.t - a.t))));
-  const x = a.x + (b.x - a.x) * u, y = a.y + (b.y - a.y) * u, k = a.k + (b.k - a.k) * u;
-  return {transform: `translate(${960 - x * k}px, ${540 - y * k}px) scale(${k})`, transformOrigin: '0 0'};
+  return {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, k: a.k + (b.k - a.k) * u};
 };
 
 const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), s = f / FPS, u = easeInOut(f / Math.max(1, durationInFrames - 1));
   const k = (beat.k0 ?? 1) + beat.push * u;
+  // 14 Dec (D3): the gentle punch-in + dim/blur with each highlight, and the lift-out on the lines the film most needs remembered (lib/paperFocus)
+  const fp: FPage[] = beat.pages.map((p) => ({x: p.x, y: p.y, w: p.w, rot: p.rot, pw: PW, ph: PH}));
+  const gs = React.useMemo(() => groupLines(fp, beat.pages.flatMap((p, i) => (p.hl ?? []).map((h) => ({page: i, ...h}))), FULL, beat.lifts ?? [], durationInFrames / FPS, 0), [beat, durationInFrames]);   // eslint-disable-line
+  const fo = beat.cam ? focusAt(fp, gs, camAt(beat.cam, s), s) : undefined;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
-    <AbsoluteFill style={beat.cam ? camStyle(beat.cam, s) : {transform: `translate(${beat.drift[0] * u}px, ${beat.drift[1] * u}px) scale(${k})`, transformOrigin: `${beat.origin[0]}px ${beat.origin[1]}px`}}>
-      {beat.pages.map((p, i) => <PageEl key={i} p={p} s={s} z={i + 1} />)}
+    {fo && <TableDim fo={fo} />}
+    <AbsoluteFill style={fo ? camTransform(fo.cam) : {transform: `translate(${beat.drift[0] * u}px, ${beat.drift[1] * u}px) scale(${k})`, transformOrigin: `${beat.origin[0]}px ${beat.origin[1]}px`}}>
+      {beat.pages.map((p, i) => <PageEl key={i} p={p} s={s} z={i + 1} focus={fo ? {i, pages: fp, gs, fo, camK: fo.cam.k} : undefined} />)}
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
+    {fo && <LiftOut pages={fp} fo={fo} />}
     {beat.source && <div style={{position: 'absolute', left: 52, top: 30, padding: '7px 12px', background: 'rgba(0,0,0,0.78)', borderRadius: 3,
       fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: '#C9C2B6', opacity: Math.max(0, Math.min(1, (s - 0.3) / 0.6))}}>{beat.source}</div>}
   </AbsoluteFill>;
@@ -81,6 +88,7 @@ export const BEAT_A10: Beat = {
   push: 0, origin: [960, 540], drift: [0, 0],
   // title framed low (the 7-month line sits below frame); then the legend and the blue TH1.1 points beside it
   cam: [{t: 0, x: 585, y: 165, k: 2.1}, {t: wA10(6.6), x: 585, y: 155, k: 2.28}, at(wA10(8.2), onPage(A10_TH, 900, 840, 1.42)), at(wA10(11.4), onPage(A10_TH, 900, 820, 1.5))],
+  lifts: [{page: 2, y: 284, text: 'The post-2023 doubling-time is 131 days', hold: 1.2}],   // 14 Dec (D3): the pace, lifted out
 };
 // A12 (L9 0 -> 13.24 s; Review 5 N1, 11 Dec): the narration says "In November 2026, METR reported", so the page is METR's own report
 // (METR, "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026", published 5 Nov 2026,
@@ -120,6 +128,7 @@ export const BEAT_A12C: Beat = {
   cam: [at(0, onPage(AR1, 830, 1120, 1.22)), at(wA12c(1.5), onPage(AR1, 830, 1150, 1.27)), at(wA12c(2.9), onPage(AR17, 900, 2050, 2.05)), at(wA12c(7.2), onPage(AR17, 880, 2060, 2.15)),
     at(wA12c(8.3), onPage(AR15, 880, 820, 2.05)), at(wA12c(10.9), onPage(AR15, 880, 830, 2.12))],
   source: 'Anthropic · AI R&D Risk Update: December 2026 · 10 Dec 2026 · pp. 1, 17, 15',
+  lifts: [{page: 1, y: 1899, text: 'we have crossed this threshold sooner—and with less generally capable AIs—than we had expected', hold: 1.4}],   // 14 Dec (D3)
 };
 export const BEAT_A12: Beat = {
   pages: [METR1], push: 0, origin: [960, 540], drift: [0, 0],

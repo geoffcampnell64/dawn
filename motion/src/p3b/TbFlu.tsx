@@ -26,9 +26,7 @@ export const Tb: React.FC = () => {
   const fc = u01(s, 49.72, 50.9), td = u01(s, 51.44, 52.5);
   return <AbsoluteFill style={{background: '#000'}}>
     <Still25 img="p3b/tb_sem.jpg" push={0.08} drift={[-0.014, 0.006]} />
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 24%)'}} />
     <AbsoluteFill style={{background: '#000', opacity: 0.8 * cal}} />
-    <Head t="Tuberculosis" sub="the bacterium that causes it · electron micrograph" o={fade(s, 46.9, 47.3) * (1 - cal)} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: cal}}>
       {Array.from({length: 6}, (_, m) => <text key={m} x={BX + m * (BW + BG) + BW / 2} y={250} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={22}>month {m + 1}</text>)}
       <Row y={290} solid={120} range={180} c={EMBER} fill={td} />
@@ -77,13 +75,7 @@ export const Flu: React.FC = () => {
   }, [s]);
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <Head t="A universal flu vaccine" sub="influenza virus, drawn to its real structure" o={on} />
-    <Lab x={110} y={430} t="the heads keep changing" size={30} c={EMBER} o={on} />
-    <Lab x={112} y={476} t="so today's vaccine is remade every year" size={20} mono c={MIST} o={on} />
-    <Lab x={110} y={570} t="the stalks barely change" size={30} c={COOL} o={fade(s, 53.6, 54.0)} />
-    <Lab x={112} y={616} t="a universal vaccine aims there: every strain" size={20} mono c={MIST} o={fade(s, 53.7, 54.1)} />
     {/* review_dataviz #52: an illustration, not a simulated claim: no tag */}
-    <Source t="Influenza A virion: haemagglutinin (head, stalk) and neuraminidase spikes · illustration" />
   </AbsoluteFill>;
 };
 
@@ -113,7 +105,6 @@ export const Antibiotics: React.FC = () => {
       <g opacity={fade(s, 55.9, 56.3)}><path d={`M${xp(1962)},${Y - 250} H${xp(today)}`} stroke={EMBER} strokeWidth={2} />
         <text x={(xp(1962) + xp(today)) / 2 + 60} y={Y - 266} textAnchor="middle" fill={PAPER} fontFamily={F_MACHINE} fontSize={21}>against the worst Gram-negative germs: no new class since 1962</text></g>
       {fut > 0 && [2031.5, 2034, 2037.5].map((y, i) => <g key={y} opacity={smooth(u01(fut, i * 0.25, i * 0.25 + 0.4))}><circle cx={xp(y)} cy={Y} r={12} fill={COOL} fillOpacity={0.15} stroke={COOL} strokeWidth={2.5} /><circle cx={xp(y)} cy={Y} r={3} fill="#F7F1E6" opacity={0.85} /></g>)}
-      <text x={xp(2034.5)} y={Y - 40} textAnchor="middle" fill={COOL} fontFamily={F_MACHINE} fontSize={21} opacity={fut}>first new classes in decades</text>
     </svg>
     <Head t="New classes of antibiotics" sub="by year of discovery · linear time" o={on} />
     <ForecastTag at={56.2} />

@@ -8,6 +8,7 @@ import {Caption, Clip, Label, MIST, WHITE, smooth, u01} from './kit';
 import {CoinToLimb, decel} from '../cardout/CoinLead';
 import {CoinMorph} from '../cardout/CoinMorph';
 import {CoinDawn3, DAWN3_FRAMES} from '../cardout/CoinDawn3';
+import {CoinSpin3, SPIN3_FRAMES, SPIN3_DIS} from '../cardout/CoinSpin3';
 import {Frame} from '../cardout/CoinLead';
 import {getInputProps} from 'remotion';
 import {J3} from '../cardout/variant';
@@ -151,13 +152,31 @@ const Coin3: React.FC<{v0: number; end: number; sunrise: React.ReactNode}> = ({v
   </AbsoluteFill>;
 };
 
+// J3 v4 'spin' (14 Dec notes, item 12; cardout/CoinSpin3): no hang. p2b/coin.mp4 plays at its own pace (no deceleration) until the
+// Blender plate (tools/coin/coin_spin3.py, the last SPIN3_FRAMES of the shot) takes over mid-turn; the coin keeps its momentum, comes
+// face-on spinning, flies at the lens and its whole disc lands on the Part Three planet.
+const SPIN3_SRC = (f: number) => `${(getInputProps() as {spin3Dir?: string}).spin3Dir ?? 'p2b/coin_spin3'}/${String(f).padStart(4, '0')}.png`;
+const Spin3: React.FC<{v0: number; end: number; sunrise: React.ReactNode}> = ({v0, end, sunrise}) => {
+  const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), FA = n - SPIN3_FRAMES;
+  const k0 = (g: number) => 1.02 + 0.03 * (g / FPS) / end;
+  const clip = (g: number) => <Frame src="p2b/coin.mp4" q={Math.min(COIN_M - 1, v0 * g)} />;
+  return <AbsoluteFill style={{background: '#000'}}>
+    <Sequence durationInFrames={FA}><AbsoluteFill style={{transform: `scale(${k0(f)})`}}>{clip(f)}</AbsoluteFill></Sequence>
+    <Sequence from={FA} durationInFrames={SPIN3_FRAMES}>
+      <CoinSpin3 src={SPIN3_SRC} prev={f - FA < SPIN3_DIS + 1 ? clip(f) : null} k0={(g) => k0(g + FA)} />
+    </Sequence>
+    {sunrise}
+  </AbsoluteFill>;
+};
+
 export const Coin: React.FC = () => {
   const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), s = f / FPS, end = n / FPS;
   const sun = smooth(u01(s, 0, 2.6)), v0 = (COIN_M - 1) / (n - 1);
   const qEdge = useMemo(() => decel(217 - R0, v0, (217 - R0) / v0, 249 - R0, n - 1), [v0, n]);
   // 14 Dec, J3 'orb': it comes round to the hand-and-sun face and stays (render 199 -> 219), and the camera dives into the orb in the hand
   const qOrb = useMemo(() => decel(199 - R0, v0, (199 - R0) / v0, 219 - R0, n - 1), [v0, n]);
-  const sunrise = <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(255,150,70,0.85) 0%, rgba(255,150,70,0.25) 45%, rgba(255,150,70,0) 70%)', mixBlendMode: 'overlay', opacity: 0.55 * sun * (J3 === 'orb' ? 1 - smooth(u01(s, end - 2.6, end - 1.9)) : J3 === 'dawn' ? 1 - smooth(u01(s, end - 2.2, end - 1.3)) : 1)}} />;
+  const sunrise = <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(255,150,70,0.85) 0%, rgba(255,150,70,0.25) 45%, rgba(255,150,70,0) 70%)', mixBlendMode: 'overlay', opacity: 0.55 * sun * (J3 === 'orb' ? 1 - smooth(u01(s, end - 2.6, end - 1.9)) : J3 === 'dawn' || J3 === 'spin' ? 1 - smooth(u01(s, end - 2.2, end - 1.3)) : 1)}} />;
+  if (J3 === 'spin') return <Spin3 v0={v0} end={end} sunrise={sunrise} />;
   if (J3 === 'dawn') return <Coin3 v0={v0} end={end} sunrise={sunrise} />;
   if (J3 === 'orb') return <CoinMorph src="p2b/coin.mp4" q={qOrb} part={3} mode="orb" heads="p2b" k0={(t) => 1.02 + 0.03 * t / end}>{sunrise}</CoinMorph>;
   return <CoinToLimb src="p2b/coin.mp4" q={qEdge} part={3} k0={(t) => 1.02 + 0.03 * t / end}>

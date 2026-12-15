@@ -179,9 +179,10 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const heads: [number, number, string, string][] = part === 'a'
     ? [[22.7, 26.1, 'Where malaria kills today', 'estimated deaths per country, 2024 · measured (WHO)'],
-       [26.15, 99, 'Pushed back, front by front', 'release fronts spread from AI-run sites; a barrier of released males just ahead']]
-    : [[39.0, 41.8, 'Most of those deaths are small children', 'about 3 in 4 malaria deaths in Africa are children under five · WHO'],
-       [41.84, 99, 'Every region cleared', 'within a few years, more children live to reach school age']];
+       // 14 Dec labels audit (REMOVE): 'Pushed back, front by front' (+ sub), 'Most of those deaths are small children' and 'Every region
+       // cleared' (+ sub) repeated the narration; the WHO number under the second stays as a source line (KEEP-CONTEXT)
+      ]
+    : [[39.0, 99, '', 'about 3 in 4 malaria deaths in Africa are children under five · WHO']];
   const k = part === 'b' ? 1 + 0.03 * u01(t, 39.0, 44.6) : 1 + 0.02 * u01(t, 22.7, 31.0), scr = (q: [number, number]) => [960 + (q[0] - 960) * k, 560 + (q[1] - 560) * k] as [number, number];
   const nig = scr(P([8.2, 9.4])), drc = scr(P([22, -3.5])), l1 = scr(P([-38, 16])), l2 = scr(P([-38, 4]));
   const nigeria = G.burdened.find((c) => c.n === 'Nigeria')!, congo = G.burdened.find((c) => c.n === 'Dem. Rep. Congo')!;
@@ -202,10 +203,7 @@ export const Pushback: React.FC<{at: number; part: 'a' | 'b'}> = ({part}) => {
       malaria deaths a year, per country
       <div style={{display: 'flex', gap: 2, marginTop: 6}}>{STEPS.map(([, c, l]) => <div key={l} style={{width: 92}}><div style={{height: 12, background: c}} /><div style={{marginTop: 4, color: PAPER}}>{l}</div></div>)}</div>
     </div>
-    {/* "run by AI from rearing to release" */}
     {/* QA 12 Dec: moved from over Indonesia (it ran across the islands and their sites) to the open Pacific off Peru, right-aligned */}
-    <Lab x={hubLab[0]} y={hubLab[1] - 46} t="AI-run rearing + release sites" size={24} mono c={INKS[1]} o={part === 'a' ? a(25.0) * (1 - a(27.4)) : 0} right />
-    <Lab x={hubLab[0]} y={hubLab[1] - 16} t="rear, sort, release" size={20} mono c={PAPER} o={part === 'a' ? a(25.5) * (1 - a(27.4)) : 0} right />
     {/* a key for the simulated layer */}
     <div style={{position: 'absolute', left: 110, top: 760, fontFamily: F_MACHINE, fontSize: 19, color: PAPER, opacity: simOn * (part === 'a' ? a(26.3) : 1)}}>
       {[[kids > 0.5 ? GOLD : CLEARED, kids > 0.5 ? 'cleared · more children reach school age' : 'mosquitoes pushed back'], [FRONT, 'release front']].map(([c, l]) =>

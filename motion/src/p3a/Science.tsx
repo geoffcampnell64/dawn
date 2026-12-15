@@ -128,11 +128,7 @@ export const Design: React.FC = () => {
     });
   }, [t, curve, want, build]);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}
-    <Txt x={160} y={250} size={34} o={curve}>The property you want</Txt>
     <Txt x={160} y={790} size={20} o={curve} mono c={MIST}>photon energy (eV) · light absorbed above the edge</Txt>
-    <Txt x={160 + (3.2 - 1.5) / 3.5 * 660 + 14} y={330} size={22} o={want} mono c={INKS[1]}>absorbs from 3.2 eV: wanted</Txt>
-    <Txt x={1360} y={180} size={34} o={build > 0.05 ? 1 : 0} align="center" w={900}>A structure that has it</Txt>
-    <Txt x={1360} y={880} size={22} o={done} align="center" mono w={900} c={MIST}>SrTiO₃, a perovskite · band gap about 3.2 eV, measured</Txt>
     <Source o={ramp(t, w69(10.2), w69(11.2))} since={w69(10.2) - SHOTS.design[0]}>Illustration of inverse design · structure: Materials Project mp-5229 (CC BY 4.0) · Sr ink, Ti violet, O white</Source>
   </AbsoluteFill>;
 };
@@ -163,7 +159,6 @@ export const Specimens: React.FC = () => {
         <Txt x={X} y={846 + (i % 2) * 40} size={24} o={o} mono w={560} align="center">{it.l}</Txt>
       </React.Fragment>;
     })}
-    <Txt x={110} y={64} size={40} o={ramp(t, w69(18.6), w69(19.4))}>The early targets</Txt>
     <Source o={ramp(t, w69(18.6), w69(19.4))} since={w69(18.6) - SHOTS.spec[0]} plate>Generated still (objects only): Li-ion cell, ferrite magnet, reverse-osmosis membrane, tungsten test tile · not a forecast of these exact materials</Source>
   </AbsoluteFill>;
 };
@@ -183,8 +178,8 @@ export const Quantum: React.FC = () => {
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 75% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.7) 100%)'}} />
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.75) 34%, rgba(0,0,0,0) 60%)', opacity: ramp(t, w69(29.2), w69(30.2))}} />
     <Txt x={110} y={90} size={96} o={ramp(t, w69(29.2), w69(29.9))}>2029</Txt>
-    <Txt x={114} y={215} size={26} o={ramp(t, w69(32.3), w69(33.1))} mono w={980}>quantum computers that correct their own errors · forecast</Txt>
-    <Txt x={114} y={300} size={26} o={ramp(t, w69(36.1), w69(36.9))} mono w={980} c={STEEL}>then machines ten times larger: first job, simulating chemistry and materials</Txt>
+    {/* 14 Dec labels audit: the narration's words removed (REMOVE); the forecast status moves to the EXPERT FORECAST mark */}
+    <ForecastTag at={Math.max(0, w69(29.2) - SHOTS.quantum[0])} />
     <Source plate>A dilution refrigerator, the cryostat a superconducting quantum computer runs in · UCL London Centre for Nanotechnology · CC BY 2.0</Source>
   </AbsoluteFill>;
 };
@@ -237,12 +232,6 @@ export const Catalyst: React.FC = () => {
     ctx.globalAlpha = 1;
   }, [t, swap]);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.8) 18%, rgba(0,0,0,0) 38%)'}} />
-    <Txt x={110} y={64} size={40} o={ramp(t, w69(44.8), w69(45.6))}>A catalyst: the surface where a reaction goes faster</Txt>
-    <Txt x={112} y={124} size={24} o={ramp(t, w69(47.4), w69(48.2))} mono c={MIST}>molecules land, a bond to the surface forms, they split and leave</Txt>
-    <Txt x={112} y={170} size={26} o={1 - swap} mono c={STEEL}>platinum</Txt>
-    <Txt x={112} y={170} size={26} o={swap} mono c={INKS[1]}>an AI-designed surface, without platinum · illustrative</Txt>
-    <Source>Illustration: a close-packed metal surface like platinum (111), seen at an angle · no specific catalyst is shown</Source>
   </AbsoluteFill>;
 };
 
@@ -295,18 +284,10 @@ export const Cell: React.FC = () => {
     <div style={{position: 'absolute', left: 960, top: 0, width: 960, height: 1080, opacity: split, background: 'radial-gradient(ellipse at 50% 50%, #0b1620 0%, #04070a 70%)'}} />
     <canvas ref={ref} width={960} height={1080} style={{position: 'absolute', left: 960, top: 0, width: 960, height: 1080, opacity: split}} />
     <svg width={960} height={1080} style={{position: 'absolute', left: 960, top: 0}}>
-      {tag('nuclei', 166, 61, 22, -40, -190, rgb(3), seg * (1 - drugIn))}
-      {tag('mitochondria', 110, 49, 29, -50, 170, rgb(6), seg)}
-      {tag('myofibrils', 300, 95, 26, 30, 150, rgb(5), seg)}
-      {tag('membrane', 40, 30, 28, -10, -150, rgb(2), seg * (1 - drugIn))}
-      {tag('a drug that does not exist yet', 318, 22, 34, -40, -150, INKS[2], drugIn * (1 - ramp(t, w71(11.0), w71(11.5))))}
     </svg>
     {/* QA 12 Dec: captions lifted out of the subtitle band (were y 930/968) and the floor deepened so they read on the bright culture */}
     <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 22%, rgba(0,0,0,0) 36%)'}} />
     <Txt x={110} y={842} size={22} o={1} mono w={800}>living cells: human heart-muscle cells in culture</Txt>
-    <Txt x={VC_X0} y={842} size={22} o={split} mono c="#B4D6E2" w={850}>the virtual cell: one heart-muscle cell · illustrative</Txt>
-    <Txt x={VC_X0} y={880} size={22} o={notMade} mono c={INKS[2]} w={850}>its predicted effect, before anyone makes the drug</Txt>
-    <Txt x={VC_X0} y={64} size={20} o={split * ramp(t, w71(3.4), w71(4.0))} mono c="#7FA6BF" w={850}>{`volume 100 × 30 × 18 µm · slice ${String(Math.round(Math.max(0, Math.min(NZ - 0.01, scanZ)) + 1)).padStart(2, '0')} / ${NZ}`}</Txt>
   </AbsoluteFill>;
 };
 
@@ -435,18 +416,13 @@ export const Trials: React.FC = () => {
     </svg>
     <canvas ref={benchRef} width={440} height={260} style={{position: 'absolute', left: 120, top: 560, width: 440, height: 260}} />
     <Txt x={110} y={64} size={44} o={ramp(t, w71(12.0), w71(12.8))} w={1700}>Drug candidates in the middle stage of trials (phase II)</Txt>
-    <Txt x={112} y={128} size={22} o={ramp(t, w71(12.4), w71(13.2))} mono c={MIST} w={1700}>each vial: one drug candidate · tested in a few hundred patients for months to two years</Txt>
     <Txt x={606} y={176} size={20} o={lineO} mono c={WHITE} w={400}>first patient dosed</Txt>
     <Txt x={1420} y={176} size={20} o={lineO} mono c={WHITE} w={400}>passes on to phase III</Txt>
     <Txt x={130} y={250} size={34} o={ramp(t, w71(11.8), w71(12.4))} c={EMBER} w={440}>Today</Txt>
-    <Txt x={132} y={300} size={20} o={ramp(t, w71(11.8), w71(12.4))} mono c={MIST} w={430}>candidates go straight from the lab into patients</Txt>
-    <Txt x={132} y={372} size={20} o={ramp(t, w71(17.6), w71(18.3))} mono c="#E08A6E" w={440}>stopped: the drug did not do what was expected inside the body</Txt>
-    <Txt x={132} y={640} size={34} o={shelfO} c="#E08A6E" w={440}>Shelved</Txt>
     <Txt x={132} y={690} size={20} o={shelfO} mono c={MIST} w={440}>17 compounds, years of work each</Txt>
     <Txt x={1420} y={LANES[0].r1 + 30} size={40} o={A} c={WHITE} w={480}>7 of 24 pass</Txt>
     <Txt x={1422} y={LANES[0].r1 + 82} size={20} o={A} mono c={MIST} w={480}>fewer than 3 in 10 · measured</Txt>
     <Txt x={130} y={480} size={34} o={laneB} c="#9FE8FF" w={460}>With a virtual cell</Txt>
-    <Txt x={132} y={530} size={20} o={laneB} mono c={MIST} w={460}>every candidate runs on the simulated cell first</Txt>
     <Txt x={132} y={780} size={20} o={laneB} mono c={INKS[2]} w={440}>{`caught on the computer: ${caughtSoFar}`}</Txt>
     <Txt x={1420} y={LANES[1].r1 + 22} size={40} o={B} c={INKS[5]} w={480}>11 of 24 pass</Txt>
     <Txt x={1422} y={LANES[1].r1 + 72} size={20} o={B} mono c={MIST} w={480}>about 45% · forecast</Txt>
@@ -456,7 +432,6 @@ export const Trials: React.FC = () => {
     {/* review #43: one title for the whole chart (the cost line is cut: L71 says it) */}
     {/* "It rises no further because ...": lane B's remaining failures are the ones a single cell cannot show */}
     <Txt x={640} y={494} size={26} o={whole} c="#E08A6E" w={1260}>13 still fail: effects that only show up across a whole body</Txt>
-    <Txt x={642} y={530} size={20} o={immune} mono c={MIST} w={1260}>such as an immune reaction · a virtual cell cannot see them</Txt>
     <Source top={22} w={380}>Phase II to III, 2011–2020: 28.9% (BIO, Informa &amp; QLS, "Clinical Development Success Rates 2011–2020", 2021) · trial size: US FDA · forecast: the film's scenario</Source>
     <ForecastTag at={Math.max(0, w71(29.0) - SHOTS.trials[0])} top={206} />   {/* review #43: '11 of 24' is a forecast: the expert-forecast mark */}
   </AbsoluteFill>;
@@ -553,17 +528,14 @@ export const Brain: React.FC = () => {
       {lab(hipXY[0], hipXY[1], -150, 150, 'hippocampus · memory, dementia', dem)}
       {lab(pfc[0], pfc[1], 70, -120, 'prefrontal cortex · mood, depression', dep)}
     </svg>}
-    <Txt x={110} y={64} size={44} o={ramp(t, w73(0.7), w73(1.5)) * (mapOn ? 1 : 0)}>A map of the human brain, cell by cell</Txt>
     <Txt x={112} y={126} size={22} o={ramp(t, w73(2.4), w73(3.4)) * (mapOn ? 1 : 0)} mono c={MIST} w={1600}>a first draft today (2023): over 3,000 cell subtypes from about 3 million cells</Txt>
     {mapOn && <div style={{position: 'absolute', left: 1450, top: 220, fontFamily: F_MACHINE, fontSize: 22, color: '#9FE8FF', lineHeight: 1.7, fontVariantNumeric: 'tabular-nums', opacity: ramp(t, w73(0.3), w73(0.8))}}>
       <div>{`sections   ${String(nCut).padStart(2, ' ')} / ${NSEC}`}</div>
       <div style={{opacity: ramp(t, w73(2.2), w73(2.6))}}>{`cells      ${Math.round(cellsN).toLocaleString('en-US')}${cellsN >= 3_000_000 ? '+' : ''}`}</div>
       <div style={{opacity: ramp(t, w73(2.2), w73(2.6))}}>{`cell types ${Math.round(typesN).toLocaleString('en-US')}`}</div>
     </div>}
-    <Txt x={110} y={64} size={44} o={mapOn ? 0 : 1}>Brain implants that already exist</Txt>
-    <Txt x={112} y={126} size={24} o={speech ? 1 : 0} mono c={WHITE} w={1500}>restoring speech: the words appear as she tries to say them</Txt>
-    <Txt x={112} y={126} size={24} o={walk ? 1 - routine : 0} mono c={WHITE} w={1500}>walking again: a brain–spine interface</Txt>
-    <Txt x={112} y={126} size={24} o={walk ? routine : 0} mono c={WHITE} w={1500}>in the 2030s: routine · forecast</Txt>
+    {/* "in the 2030s: routine · forecast" removed (labels audit): the forecast is marked by the EXPERT FORECAST tag on its words */}
+    {walk && routine > 0 && <ForecastTag at={Math.max(0, w73(18.6) - SHOTS.brain[0])} />}
     <Source o={mapOn ? 1 : 0}>Brain: MNI ICBM152 template (McConnell Brain Imaging Centre), coronal sections · counts: Siletti et al., Science 2023 · cell-type colours illustrative</Source>
     <Source o={speech ? 1 : 0} since={CUT_SPEECH} plate>Willett et al., A high-performance speech neuroprosthesis, Nature 2023 · Supplementary Video 1 · CC BY 4.0</Source>
     <Source o={walk ? 1 : 0} since={CUT_WALK} plate>Lorach et al., Walking naturally after spinal cord injury using a brain–spine interface, Nature 2023 · Supplementary Video 2 · CC BY 4.0</Source>

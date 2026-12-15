@@ -64,17 +64,13 @@ export const Outbreak: React.FC<{at: number}> = ({at}) => {
   const parts: [string, number, string][] = [['human', 0.62, '#5C6B78'], ['known bacteria', 0.31, '#3E7C99'], ['known viruses', 0.066, '#79B8D6'], ['unknown', 0.004, FLAG]];
   return <AbsoluteFill style={{background: '#0A1018'}}>
     {canvas}
-    <div style={{position: 'absolute', left: 110, top: 56, fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 48, color: PAPER, opacity: sens}}>Sensors that read the sewage and the air</div>
-    <div style={{position: 'absolute', left: 112, top: 122, fontFamily: F_MACHINE, fontSize: 20, color: MIST, opacity: sens}}>sampled and sequenced every day, looking for anything new</div>
     {/* direct labels: the two kinds of sensor */}
     <div style={{position: 'absolute', left: proj([-128, 47])![0] - 300, top: proj([-128, 47])![1] - 14, width: 300, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.25, color: COOL, opacity: fade(s, WW, WW + 0.3), background: 'rgba(10,18,28,0.85)', padding: '4px 8px', borderRadius: 6}}>wastewater plants<br />(real sampling sites)</div>
-    <div style={{position: 'absolute', left: proj([-52, 24])![0], top: proj([-52, 24])![1], width: 260, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.25, color: '#E8FBFF', opacity: fade(s, AIRP, AIRP + 0.3), background: 'rgba(10,18,28,0.85)', padding: '4px 8px', borderRadius: 6}}>airports: air and<br />aircraft wastewater</div>
     {/* the day counter */}
     <div style={{position: 'absolute', right: 64, top: 96, textAlign: 'right', opacity: cases ? 1 : 0}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 20, color: flagged ? COOL : MIST}}>{flagged ? 'caught in under a week' : 'since the first cases'}</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 72, color: flagged ? COOL : PAPER, fontVariantNumeric: 'tabular-nums'}}>day {d}</div>
     </div>
-    <div style={{position: 'absolute', left: home[0] - 330, top: home[1] - 80, width: 300, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 19, color: EMBER, opacity: fade(s, CASES + 0.05, CASES + 0.3)}}><span style={{background: 'rgba(10,18,28,0.85)', padding: '4px 8px', borderRadius: 6}}>first cases</span></div>
     {/* sequencing band */}
     <div style={{position: 'absolute', left: 110, top: 728, width: W - 220, height: 170, opacity: seqOn, background: 'rgba(10,16,24,0.82)', borderRadius: 8, padding: '6px 10px'}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 18, color: MIST}}>the city's wastewater, sampled and sequenced every day · real sites: WastewaterSCAN (US), NICD (South Africa), ESR (New Zealand) · outbreak illustrative</div>
@@ -85,8 +81,6 @@ export const Outbreak: React.FC<{at: number}> = ({at}) => {
         {parts.map(([n, f, c]) => <div key={n} style={{width: `${Math.max(f, 0.012) * 100}%`, background: c, height: 30}} />)}
       </div>
       <div style={{position: 'absolute', left: 700, top: 80, width: 640, fontFamily: F_MACHINE, fontSize: 16, color: MIST}}>human 62% · known bacteria 31% · known viruses 6.6% · <span style={{color: FLAG}}>unknown 0.4%</span></div>
-      <div style={{position: 'absolute', left: 1380, top: 30, width: 330, fontFamily: F_MACHINE, fontSize: 21, lineHeight: 1.3, color: FLAG, opacity: fade(s, HIT, HIT + 0.25)}}>no match in any database: a new virus</div>
-      <div style={{position: 'absolute', left: 1380, top: 100, width: 400, fontFamily: F_MACHINE, fontSize: 21, color: COOL, opacity: fade(s, HIT + 0.3, HIT + 0.5)}}>flagged on day 5</div>
     </div>
   </AbsoluteFill>;
 };

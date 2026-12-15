@@ -2,8 +2,8 @@
 // rail of years, left to right, never back: each first is a real image (micrograph, lab footage) that the camera arrives at on its
 // words. Every first carries a month and year (consistent with the narration's 'around 2032', 'late 2030s', 'by 2040').
 // The dates are EXPERT FORECASTS read against the film's timeline, not simulation output, so (viz_audit §3: external forecasts are
-// not tagged) no SIMULATION tag: the opening says "Expert forecasts" on its words, and a small note holds top-right.
-// The opening runs on live time (useLive/wl): the v03 take never said "Expert forecasts, read against this timeline".
+// not tagged) no SIMULATION tag: the EXPERT FORECASTS mark holds top-right from the line's first frame (14 Dec: the spoken opening
+// "Expert forecasts, read against this timeline, then give a string of firsts." is cut; the line now starts "Around 2032").
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
@@ -14,9 +14,9 @@ import {onScreen} from '../credits';
 type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; off?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
 export const PANELS: P[] = [
   {t: 165.0, src: 'p3b/f_liver.jpg', year: 'Mar 2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works', cr: 'Human liver tissue, H&E stain · Mikael Häggström, Wikimedia Commons, CC0'},
-  {t: 171.0, src: 'p3b/f_blood_s24.mp4', vid: true, from: 0, rate: 1, on: 163.91, off: 181.36, len: 18.0833, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
+  {t: 171.0, src: 'p3b/f_blood_s24.mp4', vid: true, from: 0, rate: 1, on: 161.6, off: 178.1, len: 18.0833, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
   {t: 176.1, src: 'p3b/f_islet.jpg', year: 'May 2034', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet', cr: 'Human pancreatic islet, stained · Afferent, Wikimedia Commons, CC BY-SA 3.0'},
-  {t: 181.7, src: 'p3b/f_heart_s24.mp4', vid: true, from: 0, rate: 1, on: 175.93, off: 187.16, len: 13.1667, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
+  {t: 181.7, src: 'p3b/f_heart_s24.mp4', vid: true, from: 0, rate: 1, on: 174.3, off: 185.95, len: 13.1667, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
   {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'Sep 2038', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
   {t: 187.5, src: 'p3b/f_cancer.jpg', year: 'Jun 2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
 ];
@@ -31,17 +31,36 @@ const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at}) => {
   return <Sequence from={Math.round((on - t0) * FPS)} layout="none"><OffthreadVideo src={staticFile(p.src)} startFrom={Math.round((p.from ?? 0) * FPS)} playbackRate={rate} muted style={st} /></Sequence>;
 };
 const GAP = 1150, PW = 1000, PH = 560, Y0 = 100;            // rail + dates end above y 880 (G9)
+const VMIN = 40, VPK = 650, LEAD = 0.55;                                // px/s at each card (never 0); the drift-in from the left (x GAP)
+const PAUSE = [0.2, 0.2, 0.1, -0.3, 0.55, 0.5];               // each card's pause centre, s after its word (v03): evens the gaps
+/** the camera's rail position (px) at v03 time s; s0 = the shot's first frame. Speed = VMIN + one raised-cosine bump per gap. */
+export const camX = (s: number, s0: number) => {
+  const C = PANELS.map((p, i) => p.t + PAUSE[i]);
+  const a0 = Math.min(s0, C[0] - 0.5), lead = Math.min(GAP * LEAD, (VPK + VMIN) / 2 * (C[0] - a0));   // the drift-in never outruns VPK
+  const keys: [number, number][] = [[a0, -lead], ...C.map((c, i) => [c, i * GAP] as [number, number])];
+  if (s >= keys[keys.length - 1][0]) return keys[keys.length - 1][1] + VMIN * (s - keys[keys.length - 1][0]);
+  if (s <= keys[0][0]) return keys[0][1] - VMIN * (keys[0][0] - s);
+  let k = 0; while (s > keys[k + 1][0]) k++;
+  const [c0, x0] = keys[k], [c1, x1] = keys[k + 1], D = c1 - c0, u = (s - c0) / D, B = 2 * (x1 - x0 - VMIN * D) / D;
+  return x0 + VMIN * D * u + B * D / 2 * (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI));
+};
 
 export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) => {
   const s = useS();
-  // camera: holds on each panel, travels between them (0.9 s, eased); before the first it drifts in from the left
-  let cx = -GAP * 0.55 + (GAP * 0.55) * easeInOut(Math.min(1, Math.max(0, (s - 162.8) / 2.2)));
-  for (let i = 1; i < PANELS.length; i++) { const t0 = PANELS[i].t - 0.7; cx += GAP * easeInOut(Math.min(1, Math.max(0, (s - t0) / 0.9))); }
-  cx += 18 * (s - 162.8) / 30;                                             // never fully still
-  const t = useLive(), ex = wl('L83', 'Expert'), tl = wl('L83', 'timeline,'), ar = wl('L83', 'Around');
-  const rail = interpolate(t, [ex, tl + 0.4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const title = fade(t, ex - 0.1, ex + 0.35) * (1 - fade(t, ar - 1.1, ar - 0.5)), sub = fade(t, wl('L83', 'read') - 0.1, wl('L83', 'read') + 0.35);
-  const note = fade(t, ar - 0.9, ar - 0.4);
+  // 14 Dec notes (item 15): ONE continuous glide. The old path moved 1150 px in 0.9 s on a steep in-out ease and then held dead
+  // (peaks 164-179 px/frame, 0 px/frame between). Now the camera's speed is drawn directly: a floor of VMIN (it never stops) plus one
+  // raised-cosine bump per gap, so the speed is smooth (C1, zero acceleration at each card) and slows to a near-pause over every card.
+  // The pause centres sit a little after each card's word (PAUSE) so the short gaps (2.5 s at "hearts"/"HIV") are evened out and the
+  // peak stays at or under ~28 px/frame at 1080p. Before the first card it eases in from the left; after the last it keeps drifting.
+  const cx = camX(s, at);
+  const t = useLive(), ar = wl('L83', 'Around');
+  // L83 re-paced (14 Dec, D4 A): "Expert forecasts, read against this timeline, then give a string of firsts." is cut from the audio,
+  // so nothing here is cued to those words any more: the rail draws on from the shot's first frame into "Around", and the
+  // EXPERT FORECASTS mark is up from the line's start. The opening title (and its "read against this film's timeline") is removed:
+  // it repeated the narration (labels audit, REMOVE) and its words are gone.
+  const t0 = toNew(at);
+  const rail = interpolate(t, [t0, Math.max(t0 + 0.8, ar + 0.6)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeInOut});
+  const note = fade(t, t0, t0 + 0.3);
   const xOf = (i: number) => W / 2 + i * GAP - cx;
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     {/* the rail */}
@@ -62,18 +81,10 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
         </div>
       </div>;
     })}
-    {PANELS.map((p, i) => { const x = xOf(i); if (x < -PW || x > W + PW) return null; const on = fade(s, p.t - 0.3, p.t + 0.2);
-      return <div key={'l' + i} style={{position: 'absolute', left: x - PW / 2, top: Y0 + PH + 22, width: PW, opacity: 0.25 + 0.75 * on}}>
-        <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34, color: PAPER, lineHeight: 1.2}}>{p.label}</div>
-        <div style={{fontFamily: F_MACHINE, fontSize: 18, color: MIST, marginTop: 8}}>{p.src2}</div>
-      </div>; })}
+    {/* the panel captions ("one gene edit lowers cholesterol for life" / "liver cells, where the edited gene works" ...) are removed:
+        labels audit REMOVE (they repeat the narration); the dates on the rail and the credit line stay */}
     {(() => { let i = 0; while (i < PANELS.length - 1 && s >= PANELS[i + 1].t - 0.7) i++;
       return <div style={{position: 'absolute', left: 112, top: 52, maxWidth: 1300, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>{onScreen(credits ?? `${PANELS[i].cr ?? ''} · dates: expert forecasts, read against this film's timeline`)}</div>; })()}
-    {/* the opening: "Expert forecasts, read against this timeline" */}
-    <div style={{position: 'absolute', left: 110, top: 330, opacity: title, transform: `translateY(${(1 - snap((t - ex + 0.1) / 0.5)) * 16}px)`, textShadow: '0 1px 8px #000'}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 72, color: PAPER}}>Expert forecasts</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 26, color: MIST, marginTop: 10, opacity: sub}}>read against this film's timeline</div>
-    </div>
     {/* held note (not the SIMULATION tag: these dates are external forecasts) */}
     <div style={{position: 'absolute', right: 64, top: 50, textAlign: 'right', opacity: note, fontFamily: F_MACHINE}}>
       <div style={{fontSize: 20, letterSpacing: '0.18em', color: 'rgba(230,225,216,0.85)'}}>EXPERT FORECASTS</div>

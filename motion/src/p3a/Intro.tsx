@@ -124,7 +124,6 @@ const drawLines = (ctx: CanvasRenderingContext2D, t: number) => {
   }
   ctx.restore();
   // type (screen space)
-  text(ctx, 'in the run this film follows', 80, 128, TY.key, STEEL_L, rp(t, T_RUN - 0.1, T_RUN + 0.4) * (1 - rp(t, T_2030 - 0.35, T_2030 - 0.05)));
   text(ctx, '2030', 80, 128, TY.hero, PAPER, rp(t, T_2030 - 0.25, T_2030 + 0.35), {w: 600});
   ctx.font = `600 ${TY.hero}px ${F_NARRATOR}`; const yw = ctx.measureText('2030').width;
   text(ctx, 'thinking work done in a year', 80 + yw + 22, 128, TY.body, STEEL_L, rp(t, T_THINK - 0.1, T_THINK + 0.5));
@@ -142,7 +141,6 @@ const T_END = SCI_IN + SCI_X;
 const SCALE = 1700 / (RM * (T_END - T_2030));                                 // px per hour, one scale for both tapes
 const drawCount = (ctx: CanvasRenderingContext2D, t: number) => {
   const el = Math.max(0, t - T_2030), hm = RM * el, hp = RPp * el;
-  text(ctx, 'in the run this film follows', 80, 128, TY.key, STEEL_L, rp(t, T_RUN - 0.1, T_RUN + 0.4) * (1 - rp(t, T_2030 - 0.35, T_2030 - 0.05)));
   text(ctx, '2030', 80, 128, TY.hero, PAPER, rp(t, T_2030 - 0.25, T_2030 + 0.35), {w: 600});
   ctx.font = `600 ${TY.hero}px ${F_NARRATOR}`; const yw = ctx.measureText('2030').width;
   text(ctx, 'hours of thinking work done since “2030”', 80 + yw + 22, 128, TY.body, STEEL_L, rp(t, T_THINK - 0.1, T_THINK + 0.5));
@@ -199,7 +197,6 @@ const drawCubes = (ctx: CanvasRenderingContext2D, t: number) => {
   all.forEach((c) => { const u = (t - c.at) / 0.38; if (u <= 0) return; const e = eo(u); cube(ctx, c.gx, c.gz, c.col, Math.min(1, u * 2.2), 70 * (1 - e)); });
   ctx.restore();
   // type (screen space)
-  text(ctx, 'in the run this film follows', 80, 128, TY.key, STEEL_L, rp(t, T_RUN - 0.1, T_RUN + 0.4) * (1 - rp(t, T_2030 - 0.35, T_2030 - 0.05)));
   text(ctx, '2030', 80, 128, TY.hero, PAPER, rp(t, T_2030 - 0.25, T_2030 + 0.35), {w: 600});
   ctx.font = `600 ${TY.hero}px ${F_NARRATOR}`; const yw = ctx.measureText('2030').width;
   text(ctx, 'thinking work done in a year', 80 + yw + 22, 128, TY.body, STEEL_L, rp(t, T_2030, T_2030 + 0.5));

@@ -33,14 +33,12 @@ const TELE_AT = w('L77', 'By') - 0.25, NIGHT_AT = w('L77', 'at') - 0.15;
 // v07 (Geoff 11 Dec: wearables slower, hold the payoff longer): the wearables shot borrows ~1.9 s from the outbreak map, cutting just before
 // "sewage" (the map's sensor sites now land on "sewage" and "airport", Outbreak.tsx)
 const WEAR_END = toOld(wl('L77', 'sewage') - 0.25);  // telehealth from just before "By 2030" to "... there | at three"
-const L83_AT = toOld(liveStart('L83') - 0.1);                         // the gallery opens on L83 "Expert forecasts" (11 Dec re-take)
+const L83_AT = toOld(liveStart('L83') - 0.1);                         // the gallery opens on L83's first word (14 Dec: "Around 2032" once the opening sentence is cut)
+const WOMEN_CUT = w('L79', 'and') - 0.08;                           // "... history, | and the conditions"
 const L88_AT = toOld(liveStart('L88') - 0.3);                         // 14 Dec: the coin, just before L88 (its clip is 8.6 s; the shot 8.57 s)
 const SHOTS: Shot[] = [
   // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ... a vaccine ... ninety percent"
   {at: 0, end: 12.1, el: () => <><Still25 img="p3b/rbc_sem.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}
-    <Says at={1.3} big="610,000 deaths a year" small="malaria, 2024 · WHO World Malaria Report" until={3.7} />
-    <Says at={3.95} big="single-dose cure · ~2030" small="forecast" until={8.3} />
-    <Says at={8.5} big="vaccine ~90% effective" small="a few years later · forecast" until={12.1} />
     <SimTag at={3.95} />
     <Source t="Red blood cell infected with malaria parasites, scanning electron micrograph · NIAID, public domain" plate /></>},
   // "Projects like Debug ... raise mosquitoes by the million, sort out the males with machine vision ... shrinks with every generation."
@@ -52,8 +50,7 @@ const SHOTS: Shot[] = [
   // "Because most of those deaths are of small children, every region cleared shows up within a few years" (the same map, held longer)
   {at: 39.0, end: 44.55, el: (at) => <Pushback at={at} part="b" />},
   // "... as more children reaching school age." Real footage (Pixabay 292155; credit in the description)
-  {at: 44.55, end: 46.7, el: () => <><Clip src="p3b/school.mp4" from={2.0} push={0} />
-    <Says at={44.65} big="more children reaching school age" small="every region cleared, within a few years" until={46.7} /><ForecastTag at={44.65} /></>},
+  {at: 44.55, end: 46.7, el: () => <><Clip src="p3b/school.mp4" from={2.0} push={0} /><ForecastTag at={44.65} /></>},
   // "Tuberculosis follows in the early 2030s, with a cure that takes one or two months instead of four to six," (Review 6: TB itself + a pill calendar)
   {at: 46.7, end: 52.95, el: () => <Tb />},
   // "followed by a universal flu vaccine" (a flu virus)
@@ -62,7 +59,6 @@ const SHOTS: Shot[] = [
   {at: 55.05, end: 58.75, el: () => <Antibiotics />},
   // L77 "Ordinary care changes even more. The world is short around eleven million health workers ..."
   {at: 58.75, end: TELE_AT, el: () => <><Clip src="p3b/clinic_s24.mp4" from={0} push={0} />{/* 0.95 -> 0.93: the paced shot (11.37 s) outlasted the 10.72 s source */}
-    <Says at={62.5} big="11 million" small="health workers short by 2030 · WHO projection" until={68.0} />
     <Source t="A busy clinic · Pixabay video 83596 (tomalauphi)" plate /></>},
   // "By 2030, anyone with a phone also has access to advanced telehealth ... remember every detail of a person's history." Options A+B
   // combined (docs/telehealth_options.md, Chosen: A+B): the literature at scale + six records, each normal, a kidney drift across them
@@ -76,8 +72,12 @@ const SHOTS: Shot[] = [
   // "Buildings clean their air the way cities have treated their water for a century."
   {at: 101.0, end: 105.6, el: () => <><Still25 img="p3b/air.jpg" push={0.08} drift={[0.014, 0.006]} /><Source t="Air-handling units on a building roof · hpgruesen, Pixabay" plate /></>},
   // L79 "Women were under-studied ... under-funded." (Review 6: less time on the consultation clip)
-  {at: 105.6, end: 112.2, el: () => <><Clip src="p3b/women_s24.mp4" from={0} push={0} />
+  // 14 Dec notes (item 14): two clips, cut on "and the conditions": the first (49816) shows a pregnant patient, a weak fit for the line,
+  // so the second half is a different real consultation (Pixabay 94427: a woman and her doctor), graded to the first (conform 25 -> 24)
+  {at: 105.6, end: WOMEN_CUT, el: () => <><Clip src="p3b/women_s24.mp4" from={0} push={0} />
     <Source t="A gynaecology consultation · Pixabay video 49816 (Hassas_Arts)" plate /></>},
+  {at: WOMEN_CUT, end: 112.2, el: () => <><Clip src="p3b/women2_s24.mp4" from={0} push={0} />
+    <Source t="A consultation · Pixabay video 94427 (faizanhanif1414)" plate /></>},
   // "Endometriosis affects roughly one in ten women of reproductive age, often with severe pain, and in many countries" (imaging)
   {at: 112.2, end: 119.6, el: () => <EndoScan />},
   // "... it still takes seven to ten years to diagnose ... that wait falls to months."
@@ -90,7 +90,7 @@ const SHOTS: Shot[] = [
   // "Affordable medicines we already have could control it. Today it is under control for only about one person in five. By the
   // mid-2030s, better care systems get it under control for half ..." (live time inside: the re-take's new sentence)
   {at: L81_CUT, end: L83_AT, el: (at) => <Meds at={at} />},
-  // L83 "Expert forecasts, read against this timeline, then give a string of firsts ..." (one continuous move along the years; each
+  // L83 "Around 2032 a single gene edit ..." (14 Dec: its opening sentence is cut; one continuous move along the years; each
   // first dated; an 'expert forecasts' note, not the SIMULATION tag)
   {at: L83_AT, end: 192.55, el: (at) => <Firsts at={at} />},
   // L85 "Adding up those forecasts, by the end of 2040 about five and a half million people a year ..."

@@ -141,7 +141,8 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
     ctx.fillStyle = '#F5E6DE'; ctx.fillRect(BOX.x + 330, 850, 70, 8);
     ctx.restore();
   }, [f]); // eslint-disable-line
-  return <PaperTable t={t} shade={panel} shadeAt={0.52}
+  // 14 Dec (D3 lift-out, one of the four lines the film most needs remembered): the people in charge cannot watch the work
+  return <PaperTable t={t} shade={panel} shadeAt={0.52} lifts={[{page: 0, y: 1021, text: 'we read very little of our total internal traffic ourselves', hold: 1.6}]}
     pages={[{src: 'p2a/paper_align_dec26_p11.png', ph: L, ...P11, hl: [{x: 622, y: 1021, w: 897, h: 41, t: c.read - 0.1, d: 0.9}]}]}
     cam={[{t: at, x: RX - 6, y: RY, k: RK}, {t: at + 8, x: RX + 6, y: RY, k: RK}]}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />

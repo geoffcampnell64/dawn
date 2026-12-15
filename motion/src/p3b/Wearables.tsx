@@ -114,13 +114,11 @@ export const Wearables: React.FC<{at: number}> = () => {
       {/* the glucose patch (CGM): a small disc worn on the upper arm */}
       <div style={{position: 'absolute', left: 300, top: 160, width: 112, height: 112, borderRadius: 56, background: 'radial-gradient(circle at 40% 35%, #f4f2ee, #c8c5bf 70%, #9d9a94)', boxShadow: '0 10px 30px rgba(0,0,0,0.6)', opacity: fade(s, C_ON + 0.2, C_ON + 0.6)}}>
         <div style={{position: 'absolute', left: 46, top: 46, width: 20, height: 20, borderRadius: 10, background: '#8d8a84'}} /></div>
-      <div style={{position: 'absolute', left: 16, top: 400, width: 420, fontFamily: F_MACHINE, fontSize: 20, color: MIST, opacity: fade(s, C_ON + 0.2, C_ON + 0.6)}}>a watch and a glucose patch · worn by choice</div>
     </div>
     {/* row labels: name left of each trace, value and time span */}
     {ROWS.map((r, i) => { const a = rows(i) * (1 - z); return a <= 0 ? null : <React.Fragment key={r.name}>
       <div style={{position: 'absolute', left: DX0, top: RY0 + i * RH - 20, fontFamily: F_MACHINE, fontSize: 18, color: r.col, opacity: a}}>{r.name} <span style={{color: MIST}}>· {r.val(s)}</span></div>
       <div style={{position: 'absolute', right: W - DX1, top: RY0 + i * RH - 20, fontFamily: F_MACHINE, fontSize: 16, color: MIST, opacity: a}}>{r.span}</div></React.Fragment>; })}
-    <div style={{position: 'absolute', left: DX0, top: 92, fontFamily: F_MACHINE, fontSize: 20, color: MIST, opacity: rows(0) * (1 - z)}}>one person, measured continuously</div>
     {/* the year view's labels */}
     <div style={{position: 'absolute', left: DX0, top: 232, fontFamily: F_MACHINE, fontSize: 22, color: AMBER, opacity: yr}}>fasting glucose, every night for a year</div>
     <div style={{position: 'absolute', left: DX0 + 8, top: 300 + 460 - (6.1 - 4.4) / 2.6 * 460 - 32, width: 520, fontFamily: F_MACHINE, fontSize: 18, color: MIST, opacity: yr}}>6.1 mmol/L · where prediabetes begins (WHO)</div>

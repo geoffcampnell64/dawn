@@ -86,14 +86,10 @@ export const BodyReal: React.FC<{opt: 'a' | 'b' | 'c'}> = ({opt}) => {
     <div style={{position: 'absolute', left: fx - fr, top: fy - fr, width: 2 * fr, height: 2 * fr, borderRadius: '50%', overflow: 'hidden',
       opacity: fade(s, 240.1, 240.4) * (1 - fade(s, 244.05, 244.35))}}>
       <Img src={staticFile('p3b/retina.jpg')} style={{position: 'absolute', left: -fr * 0.23, top: -fr * 0.08, width: fr * 2.45, height: fr * 2.14, objectFit: 'cover'}} /></div>
-    <Lab x={780} y={280} t="first human trial, 2026" size={36} o={fade(s, 240.6, 241.0) * photo} />
-    <Lab x={782} y={330} t="a cell-reset gene therapy for optic-nerve disease" size={20} mono c={MIST} o={fade(s, 240.8, 241.2) * photo} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       <circle cx={EX} cy={EY} r={16 + 10 * (1 - snap((s - 243.9) / 0.4))} fill="none" stroke={COOL} strokeWidth={1.5} opacity={eyeOn * (1 - fade(s, 245.6, 246.0))} />
       <line x1={EX + 22} y1={EY - 6} x2={EX + 70} y2={EY - 30} stroke={COOL} strokeWidth={1.2} opacity={eyeOn * (1 - fade(s, 245.6, 246.0))} />
     </svg>
-    <Lab x={EX + 78} y={EY - 48} t="eye: first" size={22} mono c={COOL} o={eyeOn * (1 - fade(s, 245.6, 246.0))} />
-    <Lab x={BX - 36} y={BY + 400} right t={<>whole body:<br />cells reset younger</>} size={28} c={COOL} o={fade(s, 247.0, 247.5)} />
     {/* the rail: a real timeline, linear years (unchanged from the dot-body version) */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: fade(s, 240.3, 240.8)}}>
       <line x1={X0} x2={rx(2026.92)} y1={RY} y2={RY} stroke={PAPER} strokeOpacity={0.6} strokeWidth={2} />
@@ -106,7 +102,7 @@ export const BodyReal: React.FC<{opt: 'a' | 'b' | 'c'}> = ({opt}) => {
           <text x={x} y={ly - 16} textAnchor="middle" fill={meas ? PAPER : COOL} fontFamily={F_MACHINE} fontSize={19}>{t1}</text>
           <text x={x} y={ly + 4} textAnchor="middle" fill={MIST} fontFamily={F_MACHINE} fontSize={16}>{y === 2035 ? t2 : `${y} · ${t2}`}</text></g>; })}
     </svg>
-    <Head t="Resetting cells to a younger state" sub="measured solid · forecast dashed" o={fade(s, 240.2, 240.6) * (1 - photo)} />
+    <Head t="" sub="measured solid · forecast dashed" o={fade(s, 240.2, 240.6) * (1 - photo)} />
     <ForecastTag at={245.0} />   {/* whole-body trials are an expert forecast (decisions_20261214_text.md §3) */}
     <Source t={`Fundus photograph: National Eye Institute, NIH, public domain · ${m.src} · the reset: illustrative`} under />
   </AbsoluteFill>;
@@ -140,14 +136,10 @@ export const HeartStrokeReal: React.FC = () => {
       <rect x={HX} y={PY0} width={PW} height={PHt} fill="none" stroke={`${PAPER}40`} strokeWidth={1.5} opacity={aO} />
       <rect x={SX} y={PY0} width={PW} height={PHt} fill="none" stroke={`${PAPER}40`} strokeWidth={1.5} opacity={cO} />
     </svg>
-    <Lab x={HX} y={100} t="Heart disease" size={44} o={aO} />
     <div style={{position: 'absolute', left: hx + (H_.r + 12) * k1, top: hy - 18, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 21, color: '#F2A27A', opacity: ring * aO, whiteSpace: 'nowrap'}}>a blocked heart artery</div>
-    <Lab x={SX} y={100} t="Stroke" size={44} o={cO} />
     {/* in the CT's own black, left of the head, level with the infarct (the patient's right hemisphere) */}
     <div style={{position: 'absolute', left: SX + 22, top: cy - 36, width: 196, padding: '3px 9px', background: 'rgba(0,0,0,0.75)', borderRadius: 4, fontFamily: F_MACHINE, fontSize: 22, color: EMBER, lineHeight: 1.3,
       opacity: cO * mark}}>brain starved<br />of blood</div>
-    <Lab x={HX} y={782} t="9.1 million deaths a year" size={30} c={PAPER} o={n} />
-    <Lab x={SX} y={782} t="7.0 million deaths a year" size={30} c={PAPER} o={n} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 818, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
       16 million a year together: the biggest killers<span style={{fontFamily: F_MACHINE, fontSize: 22, color: EMBER, opacity: bp}}>{'   ·   much of it from high blood pressure'}</span></div>
     <Source t="Real patient images, credits in the description · deaths: WHO Global Health Estimates 2021" />

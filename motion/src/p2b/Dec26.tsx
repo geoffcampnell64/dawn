@@ -73,7 +73,8 @@ export const Delay: React.FC = () => {
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const done1 = a(c.weeks + 0.35, 0.3), done2 = a(c.days + 0.2, 0.3);
   const F20 = camOn(P20, 212, 690, 70, 470), F21 = camOn(P21, 212, 1290, 70, 470), FC = camOn(CV, 212, 1100, 160, 520);
-  return <PaperTable t={t} shade={panel} shadeAt={0.53}
+  // 14 Dec (D3 lift-out, one of the four lines the film most needs remembered): the human choice that buys time
+  return <PaperTable t={t} shade={panel} shadeAt={0.53} lifts={[{page: 1, y: 753, text: 'delay this training run by at least six weeks', hold: 1.3}]}
     pages={[
       {src: 'p2b/paper_rnd_dec26_p01.png', ph: L, ...CV, hl: [{x: 212, y: 1091, w: 1056, h: 184, t: c.dec, d: 0.55}]},
       {src: 'p2b/paper_rnd_dec26_p20.png', ph: L, ...P20, hl: [

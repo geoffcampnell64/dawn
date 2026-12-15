@@ -79,13 +79,9 @@ export const GeneDrive: React.FC<{at: number}> = () => {
     <canvas ref={ref} width={1920} height={1080} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     {/* the definition */}
     <div style={{position: 'absolute', left: 110, top: 70, width: 820, opacity: def}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 56, color: TRAIT}}>Gene drive</div>
       <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 28, color: PAPER, lineHeight: 1.3, marginTop: 10}}>
         a gene that copies itself onto the partner chromosome, so nearly every offspring inherits it (normally half do)</div>
     </div>
-    {/* labels on the chromosome pair */}
-    <Lab x={HX0} y={HY[0] - AMP - 46} t="copy from one parent: carries the drive" size={21} mono c={TRAIT} o={hel * (1 - 0.6 * wait)} />
-    <Lab x={HX0} y={HY[1] - AMP - 46} t={copy > 0.6 ? 'partner copy: now carries it too' : cut > 0.3 ? 'the drive cuts the partner copy here' : 'copy from the other parent: wild type'} size={21} mono c={copy > 0.6 ? TRAIT : PAPER} o={hel * (1 - 0.6 * wait)} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       {cut > 0 && copy < 0.6 && <g opacity={cut * (1 - smooth(u01(copy, 0.3, 0.6)))}><path d={`M${segX},${HY[0] + AMP + 14} L${segX},${HY[1] - AMP - 14}`} stroke={TRAIT} strokeWidth={2} strokeDasharray="6 6" />
         <polygon points={`${segX - 8},${HY[1] - AMP - 26} ${segX + 8},${HY[1] - AMP - 26} ${segX},${HY[1] - AMP - 12}`} fill={TRAIT} /></g>}

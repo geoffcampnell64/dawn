@@ -27,33 +27,20 @@ import leC from './data/lifeexp_countries.json';
 const COOL = '#9FE8FF', STEEL = '#AFB7C2';
 
 // ================================ EndoScan ================================
+// 14 Dec notes (item 14): the code-drawn ultrasound is replaced by a REAL image: a histology slide of endometriosis (H&E stain, Wikimedia
+// Commons, reusable licence; credit on screen and in docs/description_credits.md). A slow push only. The short definition stays (Geoff);
+// the scan callouts and the "1 in 10 women" card are gone (labels audit: REMOVE). A soft shade top-left keeps the definition legible on
+// the bright pink slide.
+export const ENDO = {img: 'p3b/endo_he.jpg', credit: 'Endometriosis in the wall of a fallopian tube, micrograph, H&E stain · Ed Uthman, CC BY 2.0 · prevalence: WHO fact sheet, endometriosis'};
 export const EndoScan: React.FC = () => {
-  const s = useS(), f = useCurrentFrame();
-  const X = 410, Y = 150, k = 1.0 + 0.04 * u01(s, 112.2, 119.6);
-  const canvas = useCanvas((ctx) => {
-    const {a, b, mix} = ultrasound(f);
-    ctx.save(); ctx.translate(X + US.ax, Y + US.ay); ctx.scale(k, k); ctx.translate(-US.ax, -US.ay + 6 * Math.sin(s * 0.9));   // probe sway
-    ctx.globalAlpha = fade(s, 112.2, 112.5); ctx.drawImage(a, 0, 0); ctx.globalAlpha *= mix; ctx.drawImage(b, 0, 0); ctx.restore();
-  }, [f]);
-  const P = (tx: number, tr: number) => { const an = tx * US.half, r = tr * US.R; return [X + US.ax + (Math.sin(an) * r) * k, Y + US.ay + (Math.cos(an) * r - US.ay * 0) * k] as [number, number]; };
-  const [c1x, c1y] = P(0.26, 0.53), [c2x, c2y] = P(0.62, 0.53), [cyx, cyy] = P(0.44, 0.40), [utx, uty] = P(-0.36, 0.30);
-  const cal = fade(s, 116.2, 116.6), lab = fade(s, 116.4, 116.8);
-  return <AbsoluteFill style={{background: '#000'}}>
-    {canvas}
-    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-      {/* depth scale along the sector edge */}
-      {Array.from({length: 8}, (_, i) => { const [x, y] = P(1.02, (i + 1) / 8); return <g key={i}><line x1={x} x2={x + 10} y1={y} y2={y} stroke="#9aa" /><text x={x + 16} y={y + 6} fill="#9aa" fontFamily={F_MACHINE} fontSize={16}>{(i + 1) * 2}</text></g>; })}
-      <g opacity={cal}><line x1={c1x} y1={c1y} x2={c2x} y2={c2y} stroke="#E8F070" strokeWidth={1.5} strokeDasharray="5 5" />
-        {[[c1x, c1y], [c2x, c2y]].map(([x, y], i) => <path key={i} d={`M${x - 9},${y} H${x + 9} M${x},${y - 9} V${y + 9}`} stroke="#E8F070" strokeWidth={2} />)}
-        <text x={c2x + 16} y={c2y + 6} fill="#E8F070" fontFamily={F_MACHINE} fontSize={20}>D1 3.6 cm</text></g>
-    </svg>
-    <div style={{position: 'absolute', left: X + 40, top: Y + 70, fontFamily: F_MACHINE, fontSize: 16, color: '#9aa', lineHeight: 1.4}}>TV 7.5 MHz<br />depth 16 cm · gain 52</div>
-    <Lab x={cyx - 40} y={cyy - 70} t="endometrioma" size={26} c={PAPER} o={lab} />
-    <Lab x={cyx - 40} y={cyy - 38} t="endometriosis on an ovary" size={18} mono c={MIST} o={lab} />
-    <Lab x={utx - 120} y={uty - 30} t="uterus" size={22} mono c={MIST} o={lab} />
-    <Head t="Endometriosis" sub="tissue like the womb's lining grows outside it · a 'chocolate cyst' on ultrasound" o={fade(s, 112.3, 112.8)} />
-    <Says at={113.95} big="1 in 10 women" small="of reproductive age · WHO" until={119.6} y={640} />
-    <Source t="Transvaginal ultrasound, drawn in code from typical findings · prevalence: WHO fact sheet, endometriosis" />
+  const s = useS(), k = 1.0 + 0.05 * smooth(u01(s, 112.2, 119.6));
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <Img src={staticFile(ENDO.img)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '30% 45%',
+      filter: 'brightness(0.86) contrast(1.04) saturate(0.92)', opacity: fade(s, 112.2, 112.5)}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 62% 48% at 0% 0%, rgba(8,5,6,0.9) 0%, rgba(8,5,6,0.8) 50%, rgba(8,5,6,0) 100%)'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 42% 30% at 100% 0%, rgba(8,5,6,0.85) 0%, rgba(8,5,6,0.7) 50%, rgba(8,5,6,0) 100%)'}} />{/* under the source line */}
+    <Head t="Endometriosis" sub="tissue like the womb's lining grows outside it" o={fade(s, 112.3, 112.8)} />
+    <Source t={ENDO.credit} plate />
   </AbsoluteFill>;
 };
 
@@ -91,15 +78,11 @@ export const Cervical: React.FC = () => {
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST}}>deaths a year</div></div>
     <Lab x={300} y={240} t={fall > 0 ? `low- and middle-income countries · ${yr}` : 'low- and middle-income countries · 94%'} size={26} c={EMBER} o={split * dotsO} />
     <Lab x={1420} y={240} t="high-income · 6%" size={26} c={STEEL} o={split * dotsO * (1 - fall)} />
-    <Lab x={300} y={300 + 54 * 13 + 18} t="deaths fall steeply through the 2030s" size={30} c={PAPER} o={fade(s, 142.6, 143.0)} />
     <Lab x={302} y={300 + 54 * 13 + 60} t="the depth of the fall is illustrative" size={18} mono c={MIST} o={fade(s, 142.6, 143.0)} />
     {/* vaccination (short) and screening */}
     <div style={{position: 'absolute', left: 110, top: 200, width: 820, height: 560, overflow: 'hidden', opacity: fade(s, 139.65, 139.9) * (1 - fade(s, 142.2, 142.45)), outline: `1.5px solid ${PAPER}40`}}>
       <Img src={staticFile('p3b/vaccination.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + 0.04 * u01(s, 139.6, 142.4)})`}} /></div>
-    <Lab x={110} y={780} t="vaccination (HPV)" size={30} o={fade(s, 139.75, 140.0) * (1 - fade(s, 142.2, 142.45))} />
     <Cyto s={s} o={fade(s, 140.95, 141.2) * (1 - fade(s, 142.2, 142.45))} />
-    <Lab x={990} y={780} t="screening" size={30} o={fade(s, 140.95, 141.2) * (1 - fade(s, 142.2, 142.45))} />
-    <Lab x={1210} y={780} t="→ treatment" size={30} c={COOL} o={fade(s, 141.55, 141.8) * (1 - fade(s, 142.2, 142.45))} />
     <SimTag at={142.4} />
     <Source t={away > 0.5 ? 'Pap smear drawn in code · vaccination, Odisha, India · DFID, CC BY-SA 2.0' : 'Deaths: WHO cervical cancer fact sheet (2022: ~350,000, 94% in low- and middle-income countries) · the fall: simulation'} since={away > 0.5 ? s - 139.8 : s > 142.35 ? s - 142.35 : undefined} plate={away > 0.5} />
   </AbsoluteFill>;
@@ -111,8 +94,6 @@ const Cyto: React.FC<{s: number; o: number}> = ({s, o}) => {
   return <AbsoluteFill style={{mixBlendMode: 'lighten'}}>{canvas}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: o * fade(s, 141.3, 141.5)}}>
       <rect x={X} y={Y} width={bw * k} height={bh * k} fill="none" stroke="#C2185B" strokeWidth={3} />
-      <rect x={X} y={Y - 34} width={250} height={30} fill="#C2185B" />
-      <text x={X + 10} y={Y - 12} fill="#fff" fontFamily={F_MACHINE} fontSize={19}>abnormal cells · HSIL</text>
     </svg></AbsoluteFill>;
 };
 
@@ -182,10 +163,8 @@ export const Meds: React.FC<{at: number}> = () => {
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 62%)', opacity: card}} />
     <Molecule s={t} cx={1480} cy={420} sc={52} o={card} />
     <div style={{position: 'absolute', left: 1180, top: 650, opacity: card, fontFamily: F_MACHINE, color: PAPER}}>
-      <div style={{fontSize: 20, color: MIST, marginBottom: 10}}>amlodipine, turning · one of the medicines we already have</div>
       {MEDS.map(([n, c], i) => <div key={n} style={{display: 'flex', gap: 14, alignItems: 'baseline', marginBottom: 6, opacity: fade(t, pills + 0.45 + i * 0.18, pills + 0.7 + i * 0.18)}}>
         <span style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 34}}>{n}</span><span style={{fontSize: 18, color: MIST}}>{c}</span></div>)}
-      <div style={{fontSize: 19, color: COOL, marginTop: 10}}>generic · on the WHO Essential Medicines List</div>
     </div>
     {/* 100 people with high blood pressure, as their readings: controlled (under 140/90) cool, not controlled ember */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: grid}}>
@@ -247,11 +226,7 @@ export const Lowest: React.FC = () => {
         <div key={l} style={{width: 112}}><div style={{height: 12, background: c}} /><div style={{marginTop: 4, color: PAPER}}>{l}</div></div>)}</div>
       <div style={{marginTop: 26, color: PAPER, lineHeight: 1.5}}>{low.map(([n, v]) => <div key={n}>{n.replace('Central African Rep.', 'Central African Rep.').replace('S. Sudan', 'South Sudan')} · {v.toFixed(1)}</div>)}</div>
     </div>
-    {/* QA 12 Dec: on the map-label chip (Outbreak.tsx) so Australia and the islands do not run through the text */}
-    <div style={{position: 'absolute', right: 64, top: 762, width: 600, textAlign: 'right', opacity: gain, background: 'rgba(10,18,28,0.85)', padding: '8px 14px', borderRadius: 6}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 36, color: COOL, whiteSpace: 'nowrap'}}>here, gains several times larger</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 20, color: PAPER, marginTop: 8, opacity: why}}>people here still die young of malaria, pneumonia, diarrhoea, TB and HIV, all preventable or treatable today</div>
-    </div>
+    {/* 14 Dec labels audit: 'here, gains several times larger' and its sub (the list of diseases) removed with their chip: L85 says it */}
     <SimTag at={w('L85', 'several') - 0.1} />
     <Source t="Life expectancy: UN WPP 2024 via Our World in Data · the gain: simulation" top={150} />
   </AbsoluteFill>;

@@ -8,6 +8,7 @@ import {HandHighlight, hlTwos} from '../lib/handHighlight';
 import {Caption, EMB, MIST, W43, WHITE, smooth, snap, u01} from './kit';   // 12 Dec pacing: every Part time here (pre-11 Dec take) goes through W43
 import {F_MACHINE} from '../lib/theme';
 import {LatticeToy, ToyKind} from './LatticeToy';
+import {FPage, FGroup, Focus, FocusPage, LiftOut, Region, TableDim, camTransform, focusAt, groupLines} from '../lib/paperFocus';
 
 const PW = 1800;
 type Hl = {x: number; y: number; w: number; h: number; t: number; d: number};   // page px (1800-wide page); Part time it starts, sweep (s)
@@ -15,24 +16,24 @@ type Page = {src: string; ph: number; x: number; y: number; w: number; rot: numb
 type Cam = {t: number; x: number; y: number; k: number};                         // Part time: centre (x, y) at scale k
 type Cap = {t0: number; t1: number; s: string};
 
-const PageEl: React.FC<{p: Page; t: number}> = ({p, t}) => {
+const PageEl: React.FC<{p: Page; t: number; focus?: {i: number; pages: FPage[]; gs: FGroup[]; fo: Focus; camK: number}}> = ({p, t, focus}) => {
   const k = p.w / PW;
   return <div style={{position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.ph * k, transform: `rotate(${p.rot}deg)`,
     boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)'}}>
-    <Img src={staticFile(p.src)} style={{width: '100%', height: '100%', filter: 'brightness(0.95) contrast(1.03)'}} />
+    {(() => { const body = <><Img src={staticFile(p.src)} style={{position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', filter: 'brightness(0.95) contrast(1.03)'}} />
     {(p.hl ?? []).map((h, i) => {
       // visual tells F1 + C4 (14 Dec): a chisel-tip stroke (lib/handHighlight) on twos replaces the rounded box swept on easeInOut
       const u = u01(hlTwos(t), h.t, h.t + h.d);
       return u > 0 ? <div key={i} style={{position: 'absolute', left: (h.x - 8) * k, top: (h.y - 5) * k, width: (h.w + 16) * k, height: (h.h + 10) * k}}>
         <HandHighlight w={(h.w + 16) * k} h={(h.h + 10) * k} u={u} seed={Math.round(h.x * 7 + h.y)} color="255,238,0" alpha={0.55} /></div> : null;
-    })}
+    })}</>;
+    return focus ? <FocusPage page={focus.i} pages={focus.pages} gs={focus.gs} fo={focus.fo} camK={focus.camK}>{body}</FocusPage> : body; })()}
   </div>;
 };
-const camStyle = (cam: Cam[], t: number): React.CSSProperties => {
+const camAt = (cam: Cam[], t: number) => {
   let i = 0; while (i < cam.length - 2 && t > cam[i + 1].t) i++;
   const a = cam[i], b = cam[i + 1], u = easeInOut(u01(t, a.t, b.t));
-  const x = a.x + (b.x - a.x) * u, y = a.y + (b.y - a.y) * u, k = a.k + (b.k - a.k) * u;
-  return {transform: `translate(${960 - x * k}px, ${540 - y * k}px) scale(${k})`, transformOrigin: '0 0'};
+  return {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, k: a.k + (b.k - a.k) * u};
 };
 // ---- batch 4: the episode's timeline (one fast sequence): a dated ruler across a dark band at the top of both paper shots.
 // Each document drops onto its date as it lands in the narration; a warm bar runs from the first to the latest date.
@@ -77,13 +78,20 @@ const Timeline: React.FC<{t: number}> = ({t}) => {
   </svg>;
 };
 
-const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra?: (t: number) => React.ReactNode; tOverride?: number; band?: boolean}> = ({at, pages, cam, caps, extra, tOverride, band}) => {
+// 14 Dec (D3): each highlight brings the gentle punch-in + dim/blur of lib/paperFocus, inside `region` (clear of the timeline band and of
+// the lattice toy, which stays on the shot's own camera so it never moves with the punch-in)
+const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra?: (t: number) => React.ReactNode; tOverride?: number; band?: boolean; region?: Region}> = ({at, pages, cam, caps, extra, tOverride, band, region = [70, 260, 1850, 860]}) => {
   const t = tOverride ?? at + useCurrentFrame() / FPS;
+  const fp: FPage[] = pages.map((p) => ({x: p.x, y: p.y, w: p.w, rot: p.rot, pw: PW, ph: p.ph}));
+  const gs = React.useMemo(() => groupLines(fp, pages.flatMap((p, i) => (p.hl ?? []).map((h) => ({page: i, ...h}))), region), [pages, region]);   // eslint-disable-line
+  const base = camAt(cam, t), fo = focusAt(fp, gs, base, t, region);
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
-    <AbsoluteFill style={camStyle(cam, t)}>{pages.map((p, i) => <PageEl key={i} p={p} t={t} />)}
-      {extra && <svg width={4000} height={3000} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{extra(t)}</svg>}</AbsoluteFill>
+    <TableDim fo={fo} />
+    <AbsoluteFill style={camTransform(fo.cam)}>{pages.map((p, i) => <PageEl key={i} p={p} t={t} focus={{i, pages: fp, gs, fo, camK: fo.cam.k}} />)}</AbsoluteFill>
+    {extra && <AbsoluteFill style={camTransform(base)}><svg width={4000} height={3000} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{extra(t)}</svg></AbsoluteFill>}
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
     {band && <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgb(10,9,8) 0px, rgb(10,9,8) 200px, rgba(10,9,8,0) 238px)', bottom: 'auto', height: 240}} />}
+    <LiftOut pages={fp} fo={fo} hl="255,238,0" region={region} />
     {band && <Timeline t={t} />}
     {caps.map((c, i) => t >= c.t0 && t < c.t1 && <Caption key={i} top={band ? 150 : 40} t={c.s} o={Math.min(u01(t, c.t0, c.t0 + 0.4), 1 - u01(t, c.t1 - 0.3, c.t1))} since={t - c.t0} shade={!band} />)}
   </AbsoluteFill>;
@@ -99,7 +107,7 @@ const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra
 // v06 boxes: measured from the page image's own ink (row/column projection), not pdftotext (the v05 boxes sat ~25 px low and short).
 const L = 2329, P1X = 420, P1Y = 40, P1W = 980, OX = 1760, OY = 360, TOY_S = 0.6;
 export const LATTICE_CUES = {pts: W43(107.98), basis: W43(109.3), sample: W43(112.1), found: W43(113.6), note: W43(114.05)};
-export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: number}> = ({at, toy = 'B', tOverride}) => <Table at={at} tOverride={tOverride} band
+export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: number}> = ({at, toy = 'B', tOverride}) => <Table at={at} tOverride={tOverride} band region={[70, 260, 1400, 860]}
   pages={[
     {src: 'p2a/paper_lattice_4.png', ph: L, x: -40, y: 330, w: 760, rot: -6},
     {src: 'p2a/paper_lattice_3.png', ph: L, x: 140, y: -150, w: 760, rot: -3.5},

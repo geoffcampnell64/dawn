@@ -79,16 +79,12 @@ export const Sorting: React.FC<{at: number}> = () => {
         </g>;
       })}
     </svg>
-    <div style={{position: 'absolute', left: 110, top: 64, fontFamily: F_MACHINE, fontSize: 24, color: INKS[1], opacity: fade(s, 15.85, 16.1) * (1 - fade(s, 17.6, 17.85)), textShadow: '0 1px 6px #000'}}>
-      machine vision · sorting by sex<div style={{fontSize: 20, color: '#D8D2CA', marginTop: 6}}>only males are released: males do not bite</div></div>
     {/* "raise mosquitoes by the million" */}
     <div style={{position: 'absolute', right: 90, top: 56, padding: '12px 20px', background: 'rgba(0,0,0,0.62)', textAlign: 'right', fontFamily: F_MACHINE, color: PAPER, opacity: fade(s, 12.4, 12.8) * (1 - fade(s, 15.55, 15.8))}}>
-      <div style={{fontSize: 20, color: '#D8D2CA'}}>male mosquitoes raised and released</div>
       <div style={{fontSize: 64, color: INKS[1], fontVariantNumeric: 'tabular-nums'}}>{count.toLocaleString('en-US')}</div>
       <div style={{fontSize: 20, color: '#D8D2CA', opacity: fade(s, 15.0, 15.4)}}>Debug · Fresno, California · 2018 season</div>
     </div>
     {/* "produce no offspring" */}
-    <Lab x={110} y={150} t="their eggs never hatch" size={52} o={fade(s, 18.6, 18.95) * (1 - fade(s, 19.3, 19.42))} />
     {/* "so the population shrinks with every generation": the measured season */}
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: back}}>
       <rect x={px(day(REL[0]))} y={CH.y} width={px(day(REL[1])) - px(day(REL[0]))} height={CH.h} fill="rgba(232,166,74,0.07)" />

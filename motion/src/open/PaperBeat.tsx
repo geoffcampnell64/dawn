@@ -6,19 +6,20 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {easeInOut, FPS, H, W} from '../lib/theme';
 import {HandHighlight} from '../lib/handHighlight';
+import {FLine, FPage, Focus, FocusPage, TableDim, camTransform, focusAt, groupLines} from '../lib/paperFocus';
 
-const Page: React.FC<{src: string; x: number; y: number; w: number; rot: number; z: number}> = ({src, x, y, w, rot, z}) => (
+const Page: React.FC<{src: string; x: number; y: number; w: number; rot: number; z: number; fo?: Focus; camK?: number}> = ({src, x, y, w, rot, z, fo, camK = 1}) => (
   <Img src={staticFile(src)} style={{position: 'absolute', left: x, top: y, width: w, transform: `rotate(${rot}deg)`, zIndex: z,
-    boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)', filter: 'brightness(0.96) contrast(1.02)'}} />
+    boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)', filter: `brightness(${0.96 * (1 - 0.3 * (fo?.f ?? 0))}) contrast(1.02)${fo && fo.f > 0 ? ` blur(${(2.2 * fo.f / camK).toFixed(2)}px)` : ''}`}} />
 );
 
 // page 1's title, in page pixels (1275 x 1650 scan): the two lines a highlighter sweeps across
 const HL = [{x: 146, y: 200, w: 1004, h: 50}, {x: 458, y: 250, w: 356, h: 50}];
-const Page1: React.FC<{x: number; y: number; w: number; rot: number; hl: number}> = ({x, y, w, rot, hl}) => {
+const Page1: React.FC<{x: number; y: number; w: number; rot: number; hl: number; focus?: {pages: FPage[]; gs: ReturnType<typeof groupLines>; fo: Focus; camK: number}}> = ({x, y, w, rot, hl, focus}) => {
   const k = w / 1275;
   return <div style={{position: 'absolute', left: x, top: y, width: w, height: 1650 * k, transform: `rotate(${rot}deg)`, zIndex: 3,
     boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)'}}>
-    <Img src={staticFile('paper/espai_p1-01.png')} style={{width: '100%', filter: 'brightness(0.96) contrast(1.02)'}} />
+    {(() => { const body = <><Img src={staticFile('paper/espai_p1-01.png')} style={{position: 'absolute', left: 0, top: 0, width: '100%', filter: 'brightness(0.96) contrast(1.02)'}} />
     {HL.map((r, i) => {
       const t = Math.max(0, Math.min(1, hl * 2 - i * 0.8));                   // line 1, then line 2
       // the film's highlighter (sectionA/PaperPages.tsx): fluorescent yellow multiplied onto the paper, the pen's tip a
@@ -26,19 +27,28 @@ const Page1: React.FC<{x: number; y: number; w: number; rot: number; hl: number}
       // visual tells F1 (14 Dec): a chisel-tip stroke (lib/handHighlight) replaces the rounded box (the sweep is on twos: see `hl` below)
       return t > 0 ? <div key={i} style={{position: 'absolute', left: (r.x - 6) * k, top: (r.y - 3) * k, width: (r.w + 12) * k, height: (r.h + 6) * k}}>
         <HandHighlight w={(r.w + 12) * k} h={(r.h + 6) * k} u={t} seed={r.x * 7 + r.y} color="255,234,0" alpha={0.62} /></div> : null;
-    })}
+    })}</>;
+    return focus ? <FocusPage page={0} pages={focus.pages} gs={focus.gs} fo={focus.fo} camK={focus.camK}>{body}</FocusPage> : body; })()}
   </div>;
 };
 
+// 14 Dec (D3): the title's two lines get the film's gentle punch-in and the dim/blur of the rest (lib/paperFocus). The old push (1 -> 1.55
+// about 50 % 30 %) is the base camera; the focus grows the lit title toward ~36 px x-height (the line's width caps it) and eases back.
+const P1: FPage = {x: 460, y: 150, w: 1000, rot: -2, pw: 1275, ph: 1650};
+const LINES: FLine[] = HL.map((r, i) => ({page: 0, ...r, t: 0.5 + i * 0.64, d: 0.8}));   // the sweeps below: hl*2 - i*0.8 over 1.6 s from 0.5 s
 export const PaperBeat: React.FC = () => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = easeInOut(f / Math.max(1, durationInFrames - 1));
   const k = 1.0 + 0.55 * u, tx = -40 * u, ty = 60 * u;                          // push in on the title
   const hl = Math.max(0, Math.min(1, ((f - (f % 2)) / FPS - 0.5) / 1.6));   // C4: the sweep on twos                  // the highlighter lands on "researchers" (0.52 s in) and sweeps the title
+  const gs = React.useMemo(() => groupLines([P1], LINES, undefined, [], durationInFrames / FPS, 0), [durationInFrames]);
+  const O = {x: 960, y: 324}, base = {x: O.x + (960 - O.x - tx) / k, y: O.y + (540 - O.y - ty) / k, k};
+  const fo = focusAt([P1], gs, base, f / FPS), camK = fo.cam.k;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
-    <AbsoluteFill style={{transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: '50% 30%'}}>
-      <Page src="paper/espai_p23-23.png" x={1180} y={90} w={720} rot={6} z={1} />
-      <Page src="paper/espai_p22-22.png" x={40} y={140} w={720} rot={-6} z={2} />
-      <Page1 x={460} y={150} w={1000} rot={-2} hl={hl} />
+    <TableDim fo={fo} />
+    <AbsoluteFill style={camTransform(fo.cam)}>
+      <Page src="paper/espai_p23-23.png" x={1180} y={90} w={720} rot={6} z={1} fo={fo} camK={camK} />
+      <Page src="paper/espai_p22-22.png" x={40} y={140} w={720} rot={-6} z={2} fo={fo} camK={camK} />
+      <Page1 x={460} y={150} w={1000} rot={-2} hl={hl} focus={{pages: [P1], gs, fo, camK}} />
     </AbsoluteFill>
     {/* one raking light from the right: the far side of the table falls off into shadow */}
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
