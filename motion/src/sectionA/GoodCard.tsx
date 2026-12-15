@@ -10,7 +10,7 @@
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
 import '@fontsource-variable/newsreader/opsz.css';
-import {easeInOut, FPS} from '../lib/theme';
+import {easeInOut, F_NARRATOR, FPS} from '../lib/theme';
 import {HandHighlight} from '../lib/handHighlight';
 import {compClock} from './warpA';
 
@@ -29,7 +29,10 @@ const CAM: Cam[] = [
   {t: wG(3.9), x: 575, y: 905, k: 1.62}, {t: wG(6.4), x: 575, y: 915, k: 1.70},     // down to the passage before "intelligence"
   {t: wG(8.6), x: 575, y: 990, k: 1.66}, {t: wG(10.3), x: 575, y: 1000, k: 1.70},  // "the last invention", under "singularity"
 ];
-const HL0 = wG(4.30), HL1 = wG(4.30 + 1.25);                // the highlighter sweeps over "intelligence explosion" 
+const HL0 = wG(4.30), HL1 = wG(4.30 + 1.25);
+// v8 (Geoff 15 Dec: "when we have the paper about the singularity, could we render the word singularity in big text on theme"):
+// on "singularity" the page dims and the word is set large in the film's title type (Archivo, wide, heavy), held to the cut.
+const SING0 = wG(8.80), SING1 = wG(9.15);                // the highlighter sweeps over "intelligence explosion" 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const camAt = (s: number) => {
   let i = 0; while (i < CAM.length - 2 && s > CAM[i + 1].t) i++;
@@ -76,6 +79,15 @@ export const GoodCard: React.FC = () => {
       </div>
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
+    {(() => {
+      const u = Math.max(0, Math.min(1, (s - SING0) / (SING1 - SING0))), e = u * u * (3 - 2 * u);
+      if (u <= 0) return null;
+      return <><AbsoluteFill style={{background: `rgba(6,5,4,${0.62 * e})`}} />
+        <AbsoluteFill style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{fontFamily: F_NARRATOR, fontWeight: 800, fontStretch: '125%', fontVariationSettings: '"wdth" 125', fontSize: 150, letterSpacing: '0.04em',
+            color: '#F2EEE6', opacity: e, transform: `scale(${0.97 + 0.03 * e + 0.012 * Math.max(0, s - SING1)})`, textShadow: '0 4px 30px rgba(0,0,0,0.6)'}}>SINGULARITY</div>
+        </AbsoluteFill></>;
+    })()}
     {/* v8 credits (audit A7): the grey source chip is cut; the card's own typeset footer cites Good (1965), and the full citation is in
         the description */}
   </AbsoluteFill>;

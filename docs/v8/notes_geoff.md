@@ -25,3 +25,5 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - AI Futures chart: build it and show a rendered preview before it goes in (Geoff, 15 Dec).
 - Astra send-off must include the v8-corrected graphics (AI Futures chart, Apollo cost-share shot, medical slideshow): PART 1 (unchanged shots, v7 picture) now, PART 2 (changed shots) from the v8 section renders.
 - Odds graphic (Section C, L33-L35): add Daniel Kokotajlo and other high-estimate forecasters to show the gulf toward doom, more coins flipping, coins slightly more real (Geoff, 15 Dec).
+- Astra: all superintelligence node-graph scenes share one sound identity that scales with the count on screen; never step on the singularity shot (Geoff, 15 Dec).
+- I. J. Good card: the word SINGULARITY in big title type on "singularity" (Geoff, 15 Dec): done (sectionA/GoodCard.tsx).
