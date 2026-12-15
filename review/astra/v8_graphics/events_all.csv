@@ -52,6 +52,7 @@ SECTION-A,118.91,0.6,"axis zooms out (-> 1,800 h)",astra,,air_whoosh,render; tri
 SECTION-A,119.63,0.8,the week clock lands on Mon 09:00,astra,charts,tick_soft,render
 SECTION-A,120.11,1.3,a relay counts the 40 h blocks 1 -> 42,astra,minds,counter_run,render
 SECTION-A,123.24,1.0,copies spread chip to chip across the field,astra,machines,shimmer,render; must end before 124.5 (crescendo); trim to 1.0 s
+SECTION-A,151.13,1.6,SINGULARITY handwritten in marker on the Good page (GoodCard.tsx; write-on starts 151.21 s),"skip:Astra crescendo (the singularity / intelligence explosion, 124.5 to the end; 0.5 s clearance before it)",minds,marker_write,"render; force: Geoff 15 Dec, placed inside the keep-out on his say-so"
 SECTION-B,0.1,1.5,the film ruler draws across (2026-2042),v8-part2,charts,line_draw,render
 SECTION-B,3.11,0.6,a pin drops on 2027,v8-part2,charts,tick_soft,render
 SECTION-B,4.47,1.0,a small mind arrives above the pin,v8-part2,minds,pulse_low,render
@@ -134,13 +135,13 @@ SECTION-C,68.57,1.1,thinking crossing pulses,astra,minds,pulse_low,render
 SECTION-C,70.1,1.1,physical crossing pulses,astra,minds,pulse_low,render
 SECTION-C,72.82,1.6,"push into the gap: one year (2035) on one axis, the thinking bar fills the frame",astra,charts,tonal_rise,render
 SECTION-C,78.22,6.1,"house foundation pour, drone (clip)",broll,charts,-,broll; B-roll: no sound in this pass
-SECTION-C,85.2,1.5,a haze of possible answers covers the odds strip,astra,minds,shimmer,render
-SECTION-C,88.51,0.6,lab leaders' names land,silent-text,charts,tick_soft,render
-SECTION-C,92.51,0.6,their marks land on the strip,astra,charts,tick_soft,render
-SECTION-C,94.39,2.2,the haze closes onto 10-25%,astra,,air_whoosh,render
-SECTION-C,98.51,0.6,bridge mark lands at ~0,astra,charts,tick_soft,render
-SECTION-C,99.11,0.6,airliner mark lands at ~0,astra,charts,tick_soft,render
-SECTION-C,100.9,1.2,"band edges loosen and breathe (""not fixed yet"")",astra,minds,pulse_low,render; ends before the coin at 102.3
+SECTION-C,85.2,1.5,a haze of possible answers covers the odds strip,v8-part2,minds,shimmer,render
+SECTION-C,88.51,0.6,lab leaders' names land,v8-part2,charts,tick_soft,render
+SECTION-C,92.51,0.6,their marks land on the strip,v8-part2,charts,tick_soft,render
+SECTION-C,94.39,2.2,the haze closes onto 10-25%,v8-part2,,air_whoosh,render
+SECTION-C,98.51,0.6,bridge mark lands at ~0,v8-part2,charts,tick_soft,render
+SECTION-C,99.11,0.6,airliner mark lands at ~0,v8-part2,charts,tick_soft,render
+SECTION-C,100.9,1.2,"band edges loosen and breathe (""not fixed yet"")",v8-part2,minds,pulse_low,render; ends before the coin at 102.3
 P2A,6.83,0.6,"""2027"" lands on the year line",silent-text,charts,tick_soft,render
 P2A,8.27,1.2,the takeoff stretch heats red,astra,charts,tonal_rise,render
 P2A,9.71,1.0,generation 1 appears; the camera dives into it,astra,minds,air_whoosh,render

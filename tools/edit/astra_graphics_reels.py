@@ -55,21 +55,24 @@ EXCLUDE = {  # existing Astra Foley (and the designed sections), section-local s
 # and the plans named below: every time is "to confirm on v8" (one frame check per event on the new render before building).
 V8_CHANGED = [
     dict(section='SECTION-B', a=0.0, b=634 / FPS, world='charts', render='renders/P1/SECTION-B_v20.mp4',
-         label='L19 AI 2027 / AI Futures forecast chart, rebuilt (docs/v8/ai2027_chart.md section 4; RulerSet.tsx, Premise.tsx)',
-         events=[(0.00, 1.0, 'the time axis (2026.5-2030.5) draws on with the today marker and the people line (warm, solid to today)'),
-                 (3.00, 0.5, 'the premise pin drops on 2027 ("2027")'),
-                 (5.76, 0.4, 'pin label lands ("best")', 'text'),
-                 (7.34, 1.6, 'the machine line (cool, dashed) draws from today and crosses the people line ("within")'),
-                 (8.40, 0.5, 'open crossover ring appears on the crossing'),
-                 (8.96, 0.4, '"superintelligence, late 2028" tick and label land ("super")', 'text'),
-                 (10.72, 0.8, 'purple forecast strip title and EXPERT FORECAST mark come in ("That timing")', 'text'),
-                 (12.10, 0.6, 'row 1: the 2027 band lands above the pin ("2027")'),
-                 (13.82, 2.4, 'row 2: five forecasters\' dots drop in one by one (snap), about 13.8, 14.4, 15.0, 15.6, 16.1'),
-                 (14.60, 1.5, 'faint guides draw down from the strip to the crossover and superintelligence ticks'),
-                 (18.84, 2.5, 'the slip: a faint copy of the machine line, crossover and tick slides 2 years right and fades ("slips")'),
-                 (22.44, 0.8, 'strip and labels fade', 'text'),
+         label='L19 AI 2027 / AI Futures forecast chart, rebuilt (v8b: RulerSet.tsx header; no people line, no crossover)',
+         events=[(0.10, 1.7, 'the time axis (2026.5-2030.5) draws on left to right with its yearly ticks ("This")'),
+                 (0.88, 0.3, '"today, Dec 2026" tick appears ("scenario")', 'text'),
+                 (3.00, 0.4, 'the white premise pin drops on 2027 ("2027")'),
+                 (5.76, 0.3, '"AI as good as the best researchers, 2027" lands ("best")', 'text'),
+                 (7.14, 0.8, 'the y axis "thinking work, cubes a year" comes up with the machine line ("within")'),
+                 (7.34, 2.6, 'the pen draws the machine line (cool, dashed from today) and it leaves the top of the plot (arrow); SIMULATION tag'),
+                 (8.00, 0.3, '"machine thinking work" and "about 40 cubes a year by 2029, off this scale" land ("two")', 'text'),
+                 (8.96, 0.35, 'the dashed superintelligence tick drops at 2028.68 ("super"); its label lands'),
+                 (11.32, 0.3, 'EXPERT FORECAST strip title and tag come in ("follows")', 'text'),
+                 (12.10, 0.4, 'row 1: the 2027 band lands above the pin (second "2027")'),
+                 (14.80, 1.05, 'row 2: five forecasters\' dots drop in one by one (snap), 0.2 s apart: 14.8, 15.0, 15.2, 15.4, 15.6 ("Futures")'),
+                 (15.68, 0.3, 'row 2 label lands ("whose")', 'text'),
+                 (16.14, 0.8, 'a faint guide draws down from the strip to the superintelligence tick ("forecasts")'),
+                 (18.84, 2.2, 'the slip: a faint copy of the machine line and the superintelligence tick slides 2 years right and fades by about 21.6 ("slips")'),
+                 (22.44, 0.8, 'hand-off: the B1 layer fades; the axis stays ("I built")', 'text'),
                  (23.64, 1.0, 'the axis zooms out to 2040 and becomes the run chart\'s axis ("years to 2040")'),
-                 (24.00, 1.9, 'the pen draws the typical run to 2040 (hand-off into the run chart, as in v7)')]),
+                 (24.00, 1.9, 'the pen draws the typical run to 2040 (as in v7)')]),
     dict(section='SECTION-C', a=1006 / FPS, b=1094 / FPS, world='machines', render='renders/P1/SECTION-C_v13.mp4',
          label='C7a cost share under L31 "The joints alone ...": the Apollo humanoid now turns (CostShare.tsx, tools/blender/apollo_turn.py)',
          events=[(0.00, 3.67, 'the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in'),
@@ -88,6 +91,20 @@ V8_CHANGED = [
                  (19.26, 1.15, 'glide to panel 5 (Sep 2038, HIV on a T cell; photo), arriving 20.41'),
                  (23.36, 1.15, 'glide to panel 6 (Jun 2040, cancer cells; photo), arriving 24.51'),
                  (27.88, 1.0, 'the camera keeps drifting at its floor speed; cut to the deaths-averted chart at the segment end', 'text')]),
+    dict(section='SECTION-C', a=2024 / FPS, b=2455 / FPS, world='charts', render='renders/P1/SECTION-C_v13.mp4',
+         label='C11 odds strip under L35: 4 more rows (10-70%) on "among the most optimistic", every row a flipping Blender coin sprite (OddsStrip.tsx; review/v8/odds_preview.mp4)',
+         events=[(0.00, 0.3, 'the strip is up from the first frame, after the site clip', 'text'),
+                 (0.57, 0.5, 'a haze of possible answers covers the whole strip ("calculate")'),
+                 (4.11, 0.9, 'the three lab leaders\' names land, 0.3 s apart ("people")', 'text'),
+                 (5.57, 1.05, 'four more rows (Hinton, Bengio, Christiano, Kokotajlo; estimates within 10-70%) land one by one at 44 px spacing, 0.25 s apart (5.57, 5.82, 6.07, 6.32), ordered by estimate toward doom, each with its own coin flipping end over end and never stopping ("among")'),
+                 (7.97, 0.8, 'the four rows recede; the leaders\' coins and ranges land 0.3 s apart (8.17, 8.47, 8.77), each coin flipping ("estimates")'),
+                 (7.97, 3.56, 'the haze closes onto the 10-25% band ("estimates" to "four")'),
+                 (9.17, 0.6, 'a row of 20 coins along the strip fades up ("one" - 0.6)'),
+                 (9.77, 1.76, 'the strip\'s coins (one per 5 points): the first two turn over to the skull face and stay; the next three (10-25%) keep turning, never settling; the rest stay still ("one" to "four")'),
+                 (13.83, 0.3, 'bridge mark lands at about 0 ("bridge")'),
+                 (14.63, 0.3, 'airliner mark lands at about 0 ("airliner")'),
+                 (16.41, 1.5, 'the band\'s edges loosen (dashed) and breathe ("not fixed yet")'),
+                 (17.96, 0.0, 'segment end: the coin scene (already Astra Foley) starts at 102.3', 'text')]),
 ]
 
 # ---------------------------------------------------------------- classification
@@ -341,8 +358,15 @@ def build(batch='PART1', only=None):
                 if not (ROOT / PICTURE[sec]).exists(): raise SystemExit(f'missing render {PICTURE[sec]}')
         files = [build_segment(s) for s in mine]
         lst = SCR / f"{r['id']}.txt"; lst.write_text(''.join(f"file '{f}'\n" for f in files))
-        run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
-             '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(OUT / f"{r['id']}.mp4")])
+        tmp = SCR / f"{r['id']}.tmp.mp4"
+        for attempt in range(3):            # write, verify the length, then move into place (a truncated file was seen once)
+            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
+                 '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(tmp)])
+            d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(tmp)], capture_output=True, text=True).stdout.strip()
+            if d and abs(float(d) - r['length_s']) < 0.1: break
+            print('reel check failed, retrying', r['id'], d, flush=True)
+        else: raise SystemExit(f"{r['id']}: could not write a valid reel")
+        __import__('shutil').move(str(tmp), str(OUT / f"{r['id']}.mp4"))
         print(OUT / f"{r['id']}.mp4", round((OUT / f"{r['id']}.mp4").stat().st_size / 1e6, 2), 'MB', flush=True)
 
 # passes: one Astra session each, grouped by sound world and kept to about 400 s of reel (a session's worth of work and video context)
@@ -378,6 +402,7 @@ def zips(batch='PART1'):
             z.write(SCR / 'RUN_THIS_PART.txt', f'{top}/RUN_THIS_PART.txt')
             for f in common: z.write(f, f'{top}/{f.name}')
             for r in g: z.write(OUT / f"{r['id']}.mp4", f"{top}/{r['id']}.mp4")
+        if zp.stat().st_size > 25e6: print('WARNING: over 25 MB:', zp.name)
         print(zp.name, round(zp.stat().st_size / 1e6, 2), 'MB', [r['id'] for r in g], round(sum(r['length_s'] for r in g), 1), 's', len(parts), 'audio files')
 
 if __name__ == '__main__':
