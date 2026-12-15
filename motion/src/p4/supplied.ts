@@ -22,5 +22,5 @@ export const F11_ITER_PIT: Supplied = {src: 'p4/sup_iter_pit.mp4', from: 0, rate
 // cover-cropped and graded by tools/edit/notes1214_p4p6_media.py. `context` is the kept "today: ..." line (labels audit KEEP-CONTEXT).
 // PENDING (Commons returned HTTP 429 to every download this session): until the new photos are in public/p4, these point at the old
 // files, and the truck's context line is empty (the old photo is a construction tipper, not a tractor unit).
-export const ETRUCK = {img: 'p4/r5_truck.jpg', origin: '50% 55%', context: ''};
-export const LITHIUM = {img: 'p4/r6_lithium.jpg', origin: '55% 55%'};
+export const ETRUCK = {img: 'p4/truck_volvo_fhe.jpg', origin: '40% 62%', context: ''};   // Volvo FH Electric tractor, Matti Blume, CC BY-SA 4.0 (Commons)
+export const LITHIUM = {img: 'p4/lithium_crystal.jpg', origin: '40% 50%'};   // Crystalline lithium 2, AdvancedTinkering, CC BY-SA 4.0 (Commons)

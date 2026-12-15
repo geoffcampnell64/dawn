@@ -7,8 +7,8 @@ CH = 480
 JOBS = [('Cold open', '9w0_OPENING_v17', 'renders/P1/OPENING_v17.mp4'), ('Section A', '9w1_SECTION-A_v17', 'renders/P1/SECTION-A_v17.mp4'),
         ('Section B', '9w2_SECTION-B_v18', 'renders/P1/SECTION-B_v18.mp4'), ('Section C', '9w3_SECTION-C_v12', 'renders/P1/SECTION-C_v12.mp4'),
         ('Part 2a', '9w4_P2A_v13', 'renders/P2/P2A_v13.mp4'), ('Part 3a', '9w5_P3A_v14', 'renders/P3/P3A_v14.mp4'),
-        ('Part 3b', '9w6_P3B_v11', 'renders/P3/P3B_v11.mp4'), ('Part 4', '9w7_P4_v15', 'renders/P4/P4_v15.mp4'),
-        ('Part 5', '9w8_P5_v14', 'renders/P5/P5_v14.mp4'), ('Part 6', '9w9_P6_v12', 'renders/P6/P6_v12.mp4'),
+        ('Part 3b', '9w6_P3B_v11', 'renders/P3/P3B_v11.mp4'), ('Part 4', '9y2_P4_v16', 'renders/P4/P4_v16.mp4'),
+        ('Part 5', '9y3_P5_v15', 'renders/P5/P5_v15.mp4'), ('Part 6', '9w9_P6_v12', 'renders/P6/P6_v12.mp4'),
         ('Part 7', '9x0_P7_v13', 'renders/P7/P7_v13.mp4'), ('Part 2b', '9y1_P2B_v12', 'renders/P2/P2B_v12.mp4')]
 def dur(f):
     try: return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip().strip(','))

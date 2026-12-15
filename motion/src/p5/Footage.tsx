@@ -104,7 +104,7 @@ export const Feedlot: React.FC<P> = () => <F><Clip src="p5/feedlot.mp4" push={0}
 // thirty percent." 14 Dec notes (item 7): the hand-planting still is replaced by two real shots, cut on the "and" before
 // "irrigation": red sorghum (a crop bred for heat and drought) in hard sun (Pixabay 263587, TimePROTV), then drip irrigation at
 // plant level (see DRIP_IMG; credits in docs/description_credits.md). The 30 % is this film's scenario: SIMULATION tag on "cut".
-export const DRIP_IMG = 'p5/drip.jpg';   // PENDING: the Commons drip-irrigation photo (HTTP 429 all session); the old still until then
+export const DRIP_IMG = 'p5/drip_commons.jpg';   // Chinakohl Bestand mit Tropfbewaesserung, Josef Schlaghecken, CC BY-SA 4.0 (Commons); depth: Depth Anything V2 small
 export const DRIP_CUT = Math.round((cue('L117', 'and', 5) - 0.06) * 24) / 24;       // "heat and(4) drought, and(5) irrigation"
 export const Drip: React.FC<P> = ({at}) => { const tCut = cue('L117', 'cut', 1);
   return <F><Still25 img={DRIP_IMG} push={0.05} drift={[0.012, 0.002]} /><SimTag at={Math.max(0, tCut - at - 0.1)} busy /></F>; };
