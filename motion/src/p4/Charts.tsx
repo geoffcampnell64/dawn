@@ -17,6 +17,15 @@ import {SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean; since?: number}> = ({t, c = DAY.mute, size = SOURCE_TYPE.fontSize, hold = false, since}) => { const f = useCurrentFrame(); return <g opacity={SOURCE_TYPE.opacity * (hold ? 1 : SOURCE_RECEDE(since ?? f / FPS))}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>; };   // E1: recedes (`since`: seconds since the line appeared)
 const pathOf = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
 const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
+// v8 (Geoff 15 Dec: "some of the graphs get stuttery at the end of their movement"): a line drawn by keeping only the data points
+// up to the moving end advanced one sample at a time (a year, or half a year), so as its ease slowed the head and its tag jumped
+// 10-57 px and then held for several frames (Price, Bet). These charts are meant to move smoothly (no "on twos" here), so a drawn
+// line now always ends exactly at its moving end, its last point interpolated between the samples either side.
+const upTo = (A: [number, number][], b: number): [number, number][] => {
+  const out = A.filter(([x]) => x <= b + 1e-6), last = out[out.length - 1], nx = A.find(([x]) => x > b + 1e-6);
+  if (last && nx && b - last[0] > 1e-6) out.push([b, last[1] + (nx[1] - last[1]) * (b - last[0]) / (nx[0] - last[0])]);
+  return out;
+};
 
 // =============== 002b (L91 "because chips can be built faster than the power plants to run them") ===============
 // A race on one linear clock from the day both are ordered: a new data-centre chip generation lands every year while one gas
@@ -89,12 +98,12 @@ export const Bet: React.FC = () => {
   const trunk = lerp(2026, 2032, smooth(u01(s, C.race - 0.3, C.afterwards + 0.3)));
   const gEnd = Math.min(X1, lerp(2032, 2527, smooth(u01(s, C.clean, C.large + 0.6)) * (0.11 + 0.89 * z)));   // QA 12 Dec: never past the axis end
   const bEnd = lerp(2032, lerp(2085, 2527, z), smooth(u01(s, C.isnt, C.forty + 1.4)));
-  const pick = (A: [number, number][], a: number, b: number) => A.filter(([y]) => y >= a && y <= b).map(([y, v]) => [xp(y), yp(v)] as [number, number]);
+  const pick = (A: [number, number][], a: number, b: number) => upTo(A, b).filter(([y]) => y >= a).map(([y, v]) => [xp(y), yp(v)] as [number, number]);
   const pT = pick(AIR_B, 2026, trunk), pG = s >= C.clean ? pick(AIR_G, 2032, gEnd) : [], pB = s >= C.isnt ? pick(AIR_B, 2032, bEnd) : [];
   const area = (p: [number, number][]) => p.length < 2 ? '' : `M${p[0][0]},${P.b}` + p.map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join('') + `L${p[p.length - 1][0]},${P.b}Z`;
   // the bet itself: the area between the two futures, shaded once both exist
   const both = fade(s, C.forty, C.forty + 0.8);
-  const between = (() => { const g = AIR_G.filter(([y]) => y >= 2032 && y <= Math.min(gEnd, bEnd)), b = AIR_B.filter(([y]) => y >= 2032 && y <= Math.min(gEnd, bEnd));
+  const between = (() => { const m = Math.min(gEnd, bEnd), g = upTo(AIR_G, m).filter(([y]) => y >= 2032), b = upTo(AIR_B, m).filter(([y]) => y >= 2032);
     if (g.length < 2) return ''; return pathOf(b.map(([y, v]) => [xp(y), yp(v)])) + g.slice().reverse().map(([y, v]) => `L${xp(y).toFixed(1)},${yp(v).toFixed(1)}`).join('') + 'Z'; })();
   const ticks = z < 0.5 ? [2020, 2030, 2040, 2050, 2060, 2070, 2080] : [2100, 2200, 2300, 2400, 2500];
   const tickO = z < 0.5 ? 1 - z * 2 : z * 2 - 1;
@@ -203,7 +212,7 @@ export const Price: React.FC = () => {
   const X0 = lerp(1975, 2010, z), X1 = 2025.6, Y1 = lerp(140, 3, z);
   const xp = (x: number) => P.l + ((x - X0) / (X1 - X0)) * (P.r - P.l), yp = (v: number) => P.b - (Math.min(v, Y1 * 1.1) / Y1) * (P.b - P.t);
   const end = lerp(1975, 2025, smooth(u01(s, C.factory - 0.2, C.steadily + 0.4)));
-  const pts = PR.filter(([x]) => x <= end + 1e-6 && x >= X0 - 1);
+  const pts = upTo(PR, end).filter(([x]) => x >= X0 - 1);
   const dP = pathOf(pts.map(([x, v]) => [xp(x), yp(v)]));
   const head = pts[pts.length - 1] ?? PR[0];
   const yt = z < 0.5 ? [0, 20, 40, 60, 80, 100, 120, 140] : [0, 0.5, 1, 1.5, 2, 2.5, 3], xt = z < 0.5 ? [1975, 1985, 1995, 2005, 2015, 2025] : [2010, 2015, 2020, 2025];
@@ -213,7 +222,7 @@ export const Price: React.FC = () => {
   const ez = smooth(u01(s, C.cheapest - 0.6, C.cheapest + 0.6)), EY = lerp(37, 12, ez);
   const ex = (y: number) => P.l + ((y - 2008.5) / (2022.5 - 2008.5)) * (P.r - P.l), ey = (c: number) => P.b - (Math.min(c, EY * 1.08) / EY) * (P.b - P.t);
   const eDraw = lerp(2009, 2021, smooth(u01(s, C.sunny - 0.1, C.cheapest + 0.1)));
-  const ser = (v: number[]) => LZ_YEARS.map((y, i) => [y, v[i]] as [number, number]).filter(([y]) => y <= eDraw + 1e-6);
+  const ser = (v: number[]) => upTo(LZ_YEARS.map((y, i) => [y, v[i]] as [number, number]), eDraw);
   const sol = ser(LZ_SOL), gas = ser(LZ_GAS), coal = ser(LZ_COAL);
   const bandD = gas.length > 1 ? pathOf(coal.map(([y, v]) => [ex(y), ey(v)])) + gas.slice().reverse().map(([y, v]) => `L${ex(y).toFixed(1)},${ey(v).toFixed(1)}`).join('') + 'Z' : '';
   const rec = fade(s, C.ever - 0.3, C.ever + 0.2);
@@ -248,7 +257,7 @@ export const Price: React.FC = () => {
             <g clipPath="url(#lzBand)" opacity={0.5}><g transform={`translate(0 ${(-(s % 1000) * 3).toFixed(1)})`}><rect x={P.l} y={P.t - 200} width={P.r - P.l} height={P.b - P.t + 1100} filter="url(#lzSmoke)" /></g></g></>}
           {sol.length > 1 && <path d={pathOf(sol.map(([y, v]) => [ex(y), ey(v)]))} fill="none" stroke="url(#pv)" strokeWidth={4.5} strokeLinejoin="round" />}
         </svg>
-        {gas.length > 7 && <Tag x={ex(2016.3)} y={ey(LZ_COAL[7]) - 14} t="new gas and coal plants" size={24} c={DAY.ink2} />}
+        {eDraw >= 2016 - 1e-6 && <Tag x={ex(2016.3)} y={ey(LZ_COAL[7]) - 14} t="new gas and coal plants" size={24} c={DAY.ink2} />}
         {sol.length > 1 && <Tag x={ex(sol[sol.length - 1][0]) + 14} y={ey(sol[sol.length - 1][1]) + 26} t="new solar" size={26} c={SOL.cell} />}
         <g opacity={fade(s, C.cheapest - 0.4, C.cheapest)}><circle cx={ex(2016)} cy={ey(5.9)} r={9} fill="none" stroke={DAY.ink} strokeWidth={2.5} />
           <Tag x={ex(2016) + 6} y={ey(5.9) - 22} t="cheaper than new gas and coal" size={22} c={DAY.ink} /></g>
@@ -354,9 +363,11 @@ export const WhKg: React.FC = () => {
   const dots: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const i = r * cols + c, today = r % 2 === 0, k = today ? Math.floor(i / 2) : 30 + Math.floor(i / 2);
-    const on = today ? a * 30 > k : b * 30 > k - 30;
-    if (!on) continue;
-    dots.push(<circle key={i} cx={cx0 + 45 + c * px} cy={cy0 + chh - 55 - r * py} r={14} fill={today ? DAY.slate : DAY.cool} />);
+    // v8 (stutter): each dot grows in as the count passes it (was: popped whole, so as the count's ease slowed the last dots
+    // arrived as isolated pops 2-4 frames apart); the fill now ends exactly when the ease does
+    const g = Math.max(0, Math.min(1, today ? a * 30 - k : b * 30 - (k - 30)));
+    if (g <= 0) continue;
+    dots.push(<circle key={i} cx={cx0 + 45 + c * px} cy={cy0 + chh - 55 - r * py} r={14 * settle(g)} opacity={Math.min(1, 0.4 + g)} fill={today ? DAY.slate : DAY.cool} />);
   }
   const D = {x: 1420, y: 560, r: 260};
   const arc = (h0: number, h1: number, r: number) => { const p = (h: number) => [D.x + r * Math.sin(h / 24 * 2 * Math.PI), D.y - r * Math.cos(h / 24 * 2 * Math.PI)];

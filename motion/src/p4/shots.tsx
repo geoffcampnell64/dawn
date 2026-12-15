@@ -36,7 +36,7 @@ const B = {
   race: at('L91', 'because', 1, -0.12), today: at('L91', 'Today', 1, -0.09), l93: at('L93', 'The', 1, -0.17), stack: at('L93', 'and', 1, -0.14), bet: at('L93', 'The', 4, -0.15),
   l95: at('L95', 'In', 1, -0.14), price: at('L95', 'A', 1, -0.07), fleet: at('L95', 'The', 3, -0.11), sim: at('L95', 'In', 5, -0.09), largest: at('L95', 'Solar', 4, -0.12),
   forty: Math.round(cueEnd('L95', 'forty') * 24) / 24,   // 14 Dec: P4-009 runs to the end of "forty." (the Kling take, 0.69x)
-  hour: at('L95', 'Hour', 1, -0.1), cheap: at('L95', 'Cheap', 1, -0.06), by: at('L95', 'By', 3, -0.02), l97: at('L97', 'The', 1, -0.19), iea: at('L97', 'estimates', 1, -0.2),
+  hour: at('L95', 'Hour', 1, -0.1), cheap: at('L95', 'Cheap', 1, -0.06), built: at('L95', 'built', 1, -0.06), by: at('L95', 'By', 3, -0.02), l97: at('L97', 'The', 1, -0.19), iea: at('L97', 'estimates', 1, -0.2),
   single: at('L97', 'A', 1, -0.1), from: at('L97', 'From', 1, -0.12), are: at('L97', 'are', 1, -0.04), robots: at('L97', 'Robots', 1, -0.2), hv: at('L97', 'high-voltage', 1, -0.1),
   l99: at('L99', 'By', 1, -0.19), further: at('L99', 'Further', 1, -0.04), fusion: at('L101', 'Fusion', 1, -0.08), sea: at('L101', 'seawater', 1, -0.1), mid: Math.round((cue('L101', 'seawater') - 0.1 + cueEnd('L101', 'waste')) / 2 * 24) / 24,
   hard: at('L101', 'The', 2, -0.12), ai: at('L101', 'AI', 1, -0.14), in: at('L101', 'In', 3, -0.12), plants: at('L101', 'By', 1, -0.04),
@@ -82,7 +82,11 @@ export const SHOTS: Shot[] = [
   // "Hour by hour, AI forecasts weather and demand, and it balances that much sunshine against millions of loads every second."
   {id: '011', at: B.hour, end: B.cheap, el: () => <Forecast />},
   // "Cheap sodium batteries, built from one of the most abundant elements on Earth, carry the power through the night." (kept Seedream)
-  {id: '012', at: B.cheap, end: B.by, el: () => <Still25 img="p4/bess.jpg" push={0} drift={[0, 0]} />},   // visual tells G2: held dead
+  // v8 (Geoff 15 Dec: "a second shot of sodium batteries that we didn't end up including ... the first third, and then we show the large
+  // scale batteries"): 012a = a real GM sodium-ion cell (Geoff's g03, the optional insert offered 12 Dec; tools/edit/v8_fixes4_media.sh,
+  // credit in docs/description_credits.md) under "Cheap sodium batteries,", cut to the yard in the pause before "built" (28% of the slot)
+  {id: '012a', at: B.cheap, end: B.built, el: () => <Still25 img="p4/gm_sodium_cell.jpg" push={0} drift={[0, 0]} />},   // held dead, as the yard
+  {id: '012', at: B.built, end: B.by, el: () => <Still25 img="p4/bess.jpg" push={0} drift={[0, 0]} />},   // visual tells G2: held dead
   // "By the mid-2030s the best batteries hold twice as much energy per kilogram as today's," (the cell and the shift clock)
   {id: '013', at: B.by, end: R5.truck, el: () => <WhKg />},
   // "enough for electric long-haul trucks": a real electric long-haul tractor unit on a highway (14 Dec notes: the old photo was a
@@ -104,12 +108,14 @@ export const SHOTS: Shot[] = [
   // "From around 2030, the giant custom-built transformers that take years to arrive"
   // Geoff's Midjourney V9 stills, batch 4 (15 Dec), brought to life with HappyWan Prime (Geoff's yes, 15 Dec; gen/mj_video): 017 convoy,
   // 018 solid-state line, 019 pilotless stringing (from 1.5 s: the helicopter mid-pull)
+  // v8 (Geoff 15 Dec): 019 plays the take reversed (p4/mjv_stringing_rev.mp4, tools/edit/v8_fixes4_media.sh) so the helicopter backs
+  // away from the tower drawing the rope up through the blocks; from 1.5 s = reversed frames 36-80 of 121 (all real frames)
   {id: '017', at: B.from, end: B.are, el: () => <Clip src="p4/mjv_convoy.mp4" push={0} />},
   // "are replaced by solid-state versions, built from power electronics on ordinary assembly lines."
   {id: '018', at: B.are, end: B.robots, el: () => <><Clip src="p4/mjv_sst_line.mp4" push={0} />{/* Geoff's Midjourney V9 still, batch 4 §2 */}
     <SimTag at={cue('L97', 'replaced')} busy /></>},
   // "Robots string the lines,"
-  {id: '019', at: B.robots, end: B.hv, el: () => <><Clip src="p4/mjv_stringing.mp4" from={1.5} push={0} />{/* Geoff's Midjourney V9 still, batch 4 §3 v2 (pilotless helicopter, line robot) */}
+  {id: '019', at: B.robots, end: B.hv, el: () => <><Clip src="p4/mjv_stringing_rev.mp4" from={1.5} push={0} />{/* Geoff's Midjourney V9 still, batch 4 §3 v2 (pilotless helicopter, line robot) */}
     <SimTag at={cue('L97', 'Robots')} busy /></>},
   // "and high-voltage cables over land and under the sea join national grids into continental supergrids."
   {id: '020', at: B.hv, end: B.l99, el: () => <Supergrid />},

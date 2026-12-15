@@ -351,3 +351,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Part Five, L109 "the dividend and the job guarantee": a nurse at the incubators of a neonatal unit · Pixabay video 66598 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-66598/
 - Part Two, L59 "Anyone who wants a job is guaranteed one" (first half, restored 15 Dec): a preschool teacher at work with children · Pixabay video 185023 by u_1hbl77nf3n | Pixabay Content License | https://pixabay.com/videos/id-185023/
 - Part Seven, L147 "The people whose work the machines take over share in what the machines produce": an evening crowd walking home at golden hour · Pixabay video 84973 by alexborodai | Pixabay Content License | https://pixabay.com/videos/id-84973/
+
+## 15 Dec: v8 picture fixes (Part Four)
+- Part Four, L95 "Cheap sodium batteries," (P4-012a): a GM sodium-ion cell · still from General Motors' press video, "Why sodium-ion batteries will reshape grid-scale energy storage" (Kurt Kelty), news.gm.com, 9 June 2026 · Geoff's supplied screenshot (g03); press material, licence to confirm (fair use)
