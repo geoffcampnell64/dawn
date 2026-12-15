@@ -36,7 +36,7 @@ const B = {
   race: at('L91', 'because', 1, -0.12), today: at('L91', 'Today', 1, -0.09), l93: at('L93', 'The', 1, -0.17), stack: at('L93', 'and', 1, -0.14), bet: at('L93', 'The', 4, -0.15),
   l95: at('L95', 'In', 1, -0.14), price: at('L95', 'A', 1, -0.07), fleet: at('L95', 'The', 3, -0.11), sim: at('L95', 'In', 5, -0.09), largest: at('L95', 'Solar', 4, -0.12),
   forty: Math.round(cueEnd('L95', 'forty') * 24) / 24,   // 14 Dec: P4-009 runs to the end of "forty." (the Kling take, 0.69x)
-  hour: at('L95', 'Hour', 1, -0.1), cheap: at('L95', 'Cheap', 1, -0.06), built: at('L95', 'built', 1, -0.06), by: at('L95', 'By', 3, -0.02), l97: at('L97', 'The', 1, -0.19), iea: at('L97', 'estimates', 1, -0.2),
+  hour: at('L95', 'Hour', 1, -0.1), cheap: at('L95', 'Cheap', 1, -0.06), built: at('L95', 'built', 2, -0.06), by: at('L95', 'By', 3, -0.02), l97: at('L97', 'The', 1, -0.19), iea: at('L97', 'estimates', 1, -0.2),
   single: at('L97', 'A', 1, -0.1), from: at('L97', 'From', 1, -0.12), are: at('L97', 'are', 1, -0.04), robots: at('L97', 'Robots', 1, -0.2), hv: at('L97', 'high-voltage', 1, -0.1),
   l99: at('L99', 'By', 1, -0.19), further: at('L99', 'Further', 1, -0.04), fusion: at('L101', 'Fusion', 1, -0.08), sea: at('L101', 'seawater', 1, -0.1), mid: Math.round((cue('L101', 'seawater') - 0.1 + cueEnd('L101', 'waste')) / 2 * 24) / 24,
   hard: at('L101', 'The', 2, -0.12), ai: at('L101', 'AI', 1, -0.14), in: at('L101', 'In', 3, -0.12), plants: at('L101', 'By', 1, -0.04),
