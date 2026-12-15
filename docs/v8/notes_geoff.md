@@ -44,3 +44,6 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Bursts (P2A catastrophe, P7 reversed close): voiced by Astra, modelled on the cold-open burst tick (Geoff, 15 Dec).
 - Holds: none (my call, Geoff unsure what they were; they would shift timing after Astra). Apollo caption: "approximately" dropped (Geoff). Paper leftovers B03/B17: being fixed.
 - Wet-bulb line (L125): no change; no cooling-centre shot (Geoff, 15 Dec). The heat map loses its flame motif, keeping the mood.
+- Mix plan for the v8 assembly (16 Dec, from the Astra inventory): Astra graphics stem +3 dB, B-roll stem 0 dB (3 dB under the graphics; beds measured louder),
+  music ducks only under the graphics stem (slow, shallow); light pass mutes every row Astra voices plus the 33 text-landing ticks; P7 placement uses
+  review/v8/p7_vo_shift.json; the dawn close (P7 214-222.7) stays music-only; contrast_check before delivery.

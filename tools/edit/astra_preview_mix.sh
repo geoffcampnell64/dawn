@@ -14,7 +14,7 @@ while read sec f d; do case "$sec" in [A-Z]*) [[ "$d" =~ ^[0-9.]+$ ]] || continu
 done < $M
 cat=""; for ((i=0;i<n;i++)); do cat+="[a$i]"; done
 inputs+=(-i $S/foley_v7.flac -i review/music/stems/music_v7b.wav -i $S/light_v7m.flac -i ${GFX:-sfx/foley_v8/astra_gfx_v7t.flac} -i ${BROLL:-sfx/foley_v8/astra_broll_v7t.flac})
-x="[$n:a]aformat=sample_fmts=fltp:channel_layouts=stereo[fx];[$((n+1)):a]aformat=sample_fmts=fltp:channel_layouts=stereo[mu0];[$((n+2)):a]aformat=sample_fmts=fltp:channel_layouts=stereo[lx];[$((n+3)):a]aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${G}dB,asplit=2[as][sc];[mu0][sc]sidechaincompress=threshold=0.00316:ratio=${DR}:attack=60:release=900:level_sc=1[mu];[$((n+4)):a]aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${G}dB[br]"
+x="[$n:a]aformat=sample_fmts=fltp:channel_layouts=stereo[fx];[$((n+1)):a]aformat=sample_fmts=fltp:channel_layouts=stereo[mu0];[$((n+2)):a]aformat=sample_fmts=fltp:channel_layouts=stereo[lx];[$((n+3)):a]aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${G}dB,asplit=2[as][sc];[mu0][sc]sidechaincompress=threshold=0.00316:ratio=${DR}:attack=60:release=900:level_sc=1[mu];[$((n+4)):a]aformat=sample_fmts=fltp:channel_layouts=stereo,volume=${GB:-0}dB[br]"
 chain="${fa}${cat}concat=n=$n:v=0:a=1[m0];$x;[m0][fx][mu][lx][as][br]amix=inputs=6:normalize=0:duration=first"
 meas=$(ffmpeg -hide_banner -nostats "${inputs[@]}" -filter_complex "${chain},loudnorm=I=-14:TP=-1:LRA=11:print_format=json[o]" -map "[o]" -f null - 2>&1 | sed -n '/^{/,/^}/p')
 read MI MTP MLRA MTH OFF <<< $(echo "$meas" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_i'],d['input_tp'],d['input_lra'],d['input_thresh'],d['target_offset'])")
