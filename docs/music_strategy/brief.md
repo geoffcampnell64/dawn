@@ -3,6 +3,9 @@
 ## The film
 "Humanity's Coin Flip: The Dawn of the Superintelligence Era", Geoff's narrated YouTube video essay, about 43:40. One narrator throughout. Structure: cold open + Part One (sections OPENING, SECTION-A, -B, -C), Part Two "The Takeoff and the Pact" (P2A, P2B), Part Three "The Mind" (P3A, P3B), Part Four "The Engine" (P4), Part Five "The Hands" (P5), Part Six "The Home" (P6), the Ending (P7), then a final silent coin scene (COIN-END, 14.25 s). Narration text: script/parts/*.txt (lines tagged L<n>). Timing: vo/<P>/lines.json and vo/<P>/<Lnn>.words.json. Shot lists: shots/*.csv and docs/11_shot_breakdown.md (skim only what you need). Visual rule across the film: human work is warm, machine work is cool.
 
+## The governing rule (Geoff, 15 Dec)
+"Everything that we're doing with the music is in service of the message. And quality of the content." Variation, responsiveness and novelty are only good when they help the viewer understand and feel the argument. Any idea that draws attention to itself, competes with the narration or the picture, or decorates without meaning is cut. Every proposal must say how each idea serves the message.
+
 ## Where we are
 - Approved strategy so far: docs/music_plan_v5.md (read it).
 - Three 60 s tests were made over the Part Two opening (Part card + line L39). Plans: music/plans/vibe_A.json, vibe_B.json, vibe_C.json. Geoff picked **C (hybrid: electronic pulse for explanation, strings/organ/low brass for emotional turns)**.
