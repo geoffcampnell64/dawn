@@ -1,44 +1,45 @@
-P1-1       SECTION-A  at film    53.67 s  gain  -13.0 dB  median  15.7 dB  fails 0  rider  3.6 dB
-P1-2       SECTION-A  at film    99.79 s  gain  -14.4 dB  median  15.7 dB  fails 0  rider  3.4 dB
-P1-3       SECTION-B  at film   238.33 s  gain  -12.6 dB  median  28.0 dB  fails 0  rider  5.0 dB
-P1-4       SECTION-C  at film   345.36 s  gain  -10.7 dB  median  15.6 dB  fails 0  rider  5.1 dB
-P1-5       SECTION-C  at film   444.10 s  gain  -14.4 dB  median  14.9 dB  fails 0  rider  0.0 dB
-P2-7       P2B        at film   984.52 s  gain   +8.3 dB  median  19.1 dB  fails 0  rider  5.1 dB
-P2-1       P2A        at film   454.67 s  gain  -18.2 dB  median  28.9 dB  fails 0  rider  5.4 dB
-P2-2       P2A        at film   512.77 s  gain  -11.6 dB  median  15.6 dB  fails 0  rider  4.0 dB
-P2-3       P2A        at film   582.23 s  gain  -12.5 dB  median  17.3 dB  fails 0  rider  5.0 dB
-P2-4       P2B        at film   682.61 s  gain  -13.0 dB  median  16.5 dB  fails 0  rider  5.9 dB
-P2-5       P2B        at film   739.51 s  gain  -15.2 dB  median  19.5 dB  fails 0  rider  5.1 dB
-P2-6       P2B        at film   889.97 s  gain  -13.2 dB  median  16.9 dB  fails 0  rider  5.0 dB
-P3-1       P3A        at film   993.67 s  gain  -11.2 dB  median  21.0 dB  fails 0  rider  5.3 dB
-P3-2       P3A        at film  1050.55 s  gain  -15.8 dB  median  19.0 dB  fails 0  rider  5.0 dB
-P3-3       P3A        at film  1158.01 s  gain  -14.4 dB  median  16.0 dB  fails 0  rider  6.0 dB
-P3-4       P3B        at film  1212.91 s  gain  -10.7 dB  median  23.8 dB  fails 0  rider  5.0 dB
-P3-5       P3B        at film  1281.44 s  gain  -14.0 dB  median  15.6 dB  fails 0  rider  3.7 dB
-P3-6       P3B        at film  1387.47 s  gain  -12.6 dB  median  16.5 dB  fails 0  rider  3.0 dB
-P3-7       P3B        at film  1474.25 s  gain  -10.7 dB  median  17.4 dB  fails 0  rider  4.0 dB
-P4-2       P4         at film  1719.42 s  gain   -6.3 dB  median  34.6 dB  fails 0  rider  8.1 dB
-P4-S       P4         at film  1493.71 s  gain  -14.9 dB  median  20.2 dB  fails 0  rider  5.5 dB
-P4-1a      P4         at film  1533.96 s  gain  -11.6 dB  median  16.1 dB  fails 0  rider  2.9 dB
-P4-1b      P4         at film  1563.70 s  gain  -11.6 dB  median  15.5 dB  fails 0  rider  3.7 dB
-P5-2a      P5         at film  1881.92 s  gain  -13.5 dB  median  15.8 dB  fails 0  rider  3.4 dB
-P5-2b      P5         at film  1938.81 s  gain  -13.5 dB  median  14.5 dB  fails 0  rider  3.8 dB
-P5-3       P5         at film  2034.30 s  gain  -11.8 dB  median  32.8 dB  fails 0  rider  5.2 dB
-P5-S       P5         at film  1772.04 s  gain   +5.9 dB  median  39.2 dB  fails 0  rider  9.5 dB
-P5-1       P5         at film  1808.89 s  gain  -14.9 dB  median  15.4 dB  fails 0  rider  1.5 dB
-P6-1       P6         at film  2090.62 s  gain  -12.1 dB  median  16.8 dB  fails 0  rider  5.1 dB
-P6-2       P6         at film  2171.35 s  gain  -12.6 dB  median  17.5 dB  fails 0  rider  5.0 dB
-P6-3       P6         at film  2285.52 s  gain  -13.2 dB  median  17.1 dB  fails 0  rider  5.0 dB
-P7-1       P7         at film  2351.25 s  gain  -10.0 dB  median  21.6 dB  fails 0  rider  5.1 dB
-P7-2       P7         at film  2446.58 s  gain  -13.5 dB  median  15.6 dB  fails 0  rider  3.6 dB
-P7-3a      P7         at film  2546.06 s  gain  -14.0 dB  median  15.6 dB  fails 0  rider  3.5 dB
-P7-3-OPEN  P7         at film  2579.90 s  gain  -15.4 dB  median  14.9 dB  fails 0  rider  0.4 dB
-P7-3b      P7         at film  2589.70 s  gain  -14.0 dB  median  19.1 dB  fails 0  rider  0.0 dB
+P1-1       SECTION-A  at film    53.67 s  gain  -12.6 dB  median  15.5 dB  fails 0  rider  3.8 dB
+P1-2       SECTION-A  at film    99.79 s  gain  -14.0 dB  median  16.7 dB  fails 0  rider  4.4 dB
+P1-3       SECTION-B  at film   238.33 s  gain   -6.7 dB  median  20.1 dB  fails 0  rider  5.0 dB
+P1-4       SECTION-C  at film   345.36 s  gain  -10.7 dB  median  16.1 dB  fails 0  rider  5.9 dB
+P1-5       SECTION-C  at film   444.10 s  gain  -14.4 dB  median  15.2 dB  fails 0  rider  0.0 dB
+P2-7       P2B        at film   984.52 s  gain   +6.2 dB  median  18.8 dB  fails 0  rider  3.8 dB
+P2-1       P2A        at film   454.67 s  gain  -12.7 dB  median  23.5 dB  fails 0  rider  5.1 dB
+P2-2       P2A        at film   512.77 s  gain  -11.6 dB  median  15.3 dB  fails 0  rider  1.5 dB
+P2-3       P2A        at film   582.23 s  gain  -10.7 dB  median  16.2 dB  fails 0  rider  4.7 dB
+P2-4       P2B        at film   682.61 s  gain  -13.5 dB  median  15.9 dB  fails 0  rider  2.7 dB
+P2-5       P2B        at film   739.51 s  gain  -15.8 dB  median  20.2 dB  fails 0  rider  5.2 dB
+P2-6       P2B        at film   889.97 s  gain  -11.6 dB  median  17.0 dB  fails 0  rider  5.5 dB
+P3-1       P3A        at film   993.67 s  gain   -9.4 dB  median  19.4 dB  fails 0  rider  5.0 dB
+P3-2       P3A        at film  1050.55 s  gain  -13.6 dB  median  19.7 dB  fails 0  rider  5.0 dB
+P3-3       P3A        at film  1158.01 s  gain  -14.4 dB  median  16.4 dB  fails 0  rider  4.6 dB
+P3-4       P3B        at film  1212.91 s  gain   -4.7 dB  median  17.8 dB  fails 0  rider  5.0 dB
+P3-5       P3B        at film  1281.44 s  gain  -14.4 dB  median  16.2 dB  fails 0  rider  4.5 dB
+P3-6       P3B        at film  1387.47 s  gain  -12.6 dB  median  16.9 dB  fails 0  rider  2.8 dB
+P3-7       P3B        at film  1474.25 s  gain   -9.3 dB  median  18.3 dB  fails 0  rider  3.9 dB
+P4-2       P4         at film  1719.42 s  gain   -3.6 dB  median  31.8 dB  fails 0  rider  5.0 dB
+P4-S       P4         at film  1493.71 s  gain  -15.4 dB  median  19.7 dB  fails 0  rider  5.0 dB
+P4-1a      P4         at film  1533.96 s  gain  -11.6 dB  median  16.1 dB  fails 0  rider  1.5 dB
+P4-1b      P4         at film  1563.70 s  gain  -11.6 dB  median  16.0 dB  fails 0  rider  3.4 dB
+P5-2a      P5         at film  1881.92 s  gain  -13.5 dB  median  16.2 dB  fails 0  rider  4.0 dB
+P5-2b      P5         at film  1938.81 s  gain  -13.5 dB  median  15.1 dB  fails 0  rider  4.0 dB
+P5-3       P5         at film  2034.30 s  gain   -6.0 dB  median  25.9 dB  fails 0  rider  5.0 dB
+P5-S       P5         at film  1772.04 s  gain   +5.0 dB  median  43.4 dB  fails 0  rider  9.7 dB
+P5-1       P5         at film  1808.89 s  gain  -14.4 dB  median  15.7 dB  fails 0  rider  1.8 dB
+P6-1       P6         at film  2090.62 s  gain  -10.7 dB  median  15.7 dB  fails 0  rider  4.8 dB
+P6-2       P6         at film  2171.35 s  gain  -10.2 dB  median  15.7 dB  fails 0  rider  4.7 dB
+P6-3       P6         at film  2285.52 s  gain  -11.6 dB  median  16.5 dB  fails 0  rider  2.9 dB
+P7-1       P7         at film  2351.25 s  gain   -4.1 dB  median  16.1 dB  fails 0  rider  5.3 dB
+P7-2       P7         at film  2448.87 s  gain  -13.5 dB  median  15.9 dB  fails 0  rider  3.7 dB
+P7-3a      P7         at film  2548.35 s  gain  -13.5 dB  median  15.5 dB  fails 0  rider  5.2 dB
+P7-3-OPEN  P7         at film  2582.19 s  gain  -15.4 dB  median  14.9 dB  fails 0  rider  0.0 dB
+P7-3b      P7         at film  2591.99 s  gain  -13.5 dB  median  17.5 dB  fails 0  rider  0.0 dB
 --- stingers music/stingers_v8.json
-S1@B       SECTION-B  at film   279.27 s (63.44-68.24)  gap   gain   -7.6 dB  vref -22.8 LUFS, peak -30.8, tail -2.3 dB from 64.90  rider  0.0 dB
-S2a@C      SECTION-C  at film   438.26 s (94.30-100.64)  under gain   -5.5 dB  median 17.8 dB  rider  4.6 dB
-S2b@P2A    P2A        at film   552.09 s (97.42-100.34)  swell gain  -24.1 dB  vref -24.1 LUFS, 18 -> 11 dB under from 98.27 to 98.95, stop 100.340  rider  0.0 dB
-S3@P2A     P2A        at film   573.05 s (118.38-120.98)  gap   gain  -24.0 dB  vref -23.1 LUFS, peak -31.1, tail -0.0 dB from 119.84  rider  0.0 dB
-S4@P2B     P2B        at film   754.07 s (72.82-77.77)  gap   gain  -15.0 dB  vref -24.3 LUFS, peak -32.3, tail -7.3 dB from 74.29  rider  0.0 dB
-S5@P3B     P3B        at film  1423.25 s (214.38-220.78)  under gain   -9.5 dB  median 17.2 dB  rider  3.4 dB
-S3@P5      P5         at film  1937.72 s (165.68-167.28)  gap   gain  -24.8 dB  vref -23.9 LUFS, peak -31.9, tail -0.0 dB from 167.07  rider  0.0 dB
+S1@B       SECTION-B  at film   278.03 s (62.20-69.70)  gap   gain  -11.8 dB  vref -22.8 LUFS, bed -40.8, cap -37.8, fader -2.8..+0.0 dB, tail -0.0 dB from 64.60  rider  0.0 dB
+S2a@C      SECTION-C  at film   438.26 s (94.30-100.64)  under gain   -6.5 dB  median 15.5 dB  rider  0.5 dB
+S2b@P2A    P2A        at film   551.07 s (96.40-100.34)  swell gain  -27.8 dB  vref -23.9 LUFS, 21 -> 15 dB under from 98.27 to 98.95, stop 100.340  rider  0.0 dB
+S3@P2A     P2A        at film   571.27 s (116.60-120.40)  gap   gain  -31.0 dB  vref -22.9 LUFS, bed -40.9 (dry: voice - target), cap -37.9, fader +0.0..+0.0 dB, tail -0.0 dB from 119.54  rider  0.0 dB
+S4@P2B     P2B        at film   752.15 s (70.90-76.40)  gap   gain  -25.2 dB  vref -24.4 LUFS, bed -43.4, cap -40.4, fader +0.0..+0.5 dB, tail -0.0 dB from 73.99  rider  0.0 dB
+S5@P3B     P3B        at film  1423.25 s (214.38-220.78)  under gain   -9.5 dB  median 17.1 dB  rider  3.2 dB
+S3@P5      P5         at film  1936.04 s (164.00-167.30)  gap   gain  -26.7 dB  vref -24.2 LUFS, bed -37.1, cap -34.1, fader -0.4..+0.0 dB, tail -0.0 dB from 166.77  rider  0.0 dB
+gap ride: 301 sentence ends checked, up to 102 ridden per pass
