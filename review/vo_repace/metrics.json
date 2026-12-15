@@ -1,0 +1,782 @@
+{
+ "P1": {
+  "part": "P1",
+  "metrics": {
+   "stutter": {
+    "before": 33,
+    "after": 0
+   },
+   "trailing": {
+    "before": 5,
+    "after": 1
+   },
+   "clicks_s5": {
+    "before": 9069,
+    "after": 9184
+   },
+   "steps_gt_-30": {
+    "before": 22,
+    "after": 0
+   },
+   "zero_runs": {
+    "before": 41,
+    "after": 0
+   },
+   "trailing_audit_before": 13,
+   "word_final_release": {
+    "before": 1,
+    "after": 0
+   },
+   "natural_bursts": 8,
+   "edits_near_onset": 16
+  },
+  "pauses_before": {
+   "sentence": {
+    "n": 52,
+    "median": 745,
+    "p10": 565,
+    "p90": 1284,
+    "max": 1444,
+    "over_900": 17,
+    "over_1150": 11
+   },
+   "clause": {
+    "n": 61,
+    "median": 295,
+    "p10": 155,
+    "p90": 425,
+    "max": 524,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "pauses_after": {
+   "sentence": {
+    "n": 52,
+    "median": 700,
+    "p10": 547,
+    "p90": 833,
+    "max": 905,
+    "over_900": 2,
+    "over_1150": 0
+   },
+   "clause": {
+    "n": 65,
+    "median": 285,
+    "p10": 228,
+    "p90": 391,
+    "max": 524,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "line_gaps_before": {
+   "n": 16,
+   "median": 1311,
+   "p10": 905,
+   "p90": 1926,
+   "max": 12908,
+   "over_900": 14,
+   "over_1150": 14
+  },
+  "line_gaps_after": {
+   "n": 16,
+   "median": 1500,
+   "p10": 883,
+   "p90": 4800,
+   "max": 12908,
+   "over_900": 14,
+   "over_1150": 13
+  },
+  "tone_step_db": {
+   "n": 52,
+   "median": 3.6,
+   "max": 29.4,
+   "over_6": 22
+  },
+  "max_start_shift": -3.736,
+  "end_before": 462.31,
+  "end_after": 458.5,
+  "consistency": [
+   "L3: words outside the file",
+   "L5: dur 39.001 vs decoded 38.958",
+   "L7: dur 25.025 vs decoded 24.984",
+   "L11: dur 21.812 vs decoded 21.762",
+   "L13: dur 38.165 vs decoded 38.120",
+   "L23: dur 22.309 vs decoded 22.271",
+   "L25: dur 33.933 vs decoded 33.898",
+   "L27: dur 26.593 vs decoded 26.543",
+   "L29: dur 35.135 vs decoded 35.091",
+   "L31: dur 26.88 vs decoded 26.831",
+   "L35: dur 25.339 vs decoded 25.296",
+   "warp: 0 of 1211 word starts off by > 5 ms (worst 0 ms)"
+  ]
+ },
+ "P2": {
+  "part": "P2",
+  "metrics": {
+   "stutter": {
+    "before": 37,
+    "after": 0
+   },
+   "trailing": {
+    "before": 6,
+    "after": 0
+   },
+   "clicks_s5": {
+    "before": 9930,
+    "after": 9989
+   },
+   "steps_gt_-30": {
+    "before": 26,
+    "after": 0
+   },
+   "zero_runs": {
+    "before": 55,
+    "after": 0
+   },
+   "trailing_audit_before": 22,
+   "word_final_release": {
+    "before": 0,
+    "after": 0
+   },
+   "edits_near_onset": 16,
+   "natural_bursts": 10,
+   "edits_in_sound": 2
+  },
+  "pauses_before": {
+   "sentence": {
+    "n": 68,
+    "median": 774,
+    "p10": 565,
+    "p90": 1260,
+    "max": 1435,
+    "over_900": 16,
+    "over_1150": 11
+   },
+   "clause": {
+    "n": 69,
+    "median": 335,
+    "p10": 143,
+    "p90": 466,
+    "max": 655,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "pauses_after": {
+   "sentence": {
+    "n": 68,
+    "median": 660,
+    "p10": 551,
+    "p90": 778,
+    "max": 1114,
+    "over_900": 1,
+    "over_1150": 0
+   },
+   "clause": {
+    "n": 69,
+    "median": 315,
+    "p10": 244,
+    "p90": 394,
+    "max": 645,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "line_gaps_before": {
+   "n": 13,
+   "median": 1319,
+   "p10": 1234,
+   "p90": 2025,
+   "max": 3251,
+   "over_900": 13,
+   "over_1150": 13
+  },
+  "line_gaps_after": {
+   "n": 13,
+   "median": 1540,
+   "p10": 1500,
+   "p90": 2185,
+   "max": 3251,
+   "over_900": 13,
+   "over_1150": 13
+  },
+  "tone_step_db": {
+   "n": 42,
+   "median": 2.6,
+   "max": 27.5,
+   "over_6": 16
+  },
+  "max_start_shift": -11.004,
+  "end_before": 548.55,
+  "end_after": 537.0,
+  "consistency": [
+   "L37: dur 2.926 vs decoded 2.880",
+   "L37: words outside the file",
+   "L39: dur 51.722 vs decoded 51.678",
+   "L45: dur 40.568 vs decoded 40.529",
+   "L46: dur 14.472 vs decoded 14.430",
+   "L47: dur 58.619 vs decoded 58.573",
+   "L51: dur 37.46 vs decoded 37.409",
+   "L55: dur 40.777 vs decoded 40.746",
+   "L57: dur 27.794 vs decoded 27.743",
+   "L59: dur 45.401 vs decoded 45.358",
+   "warp: 1 of 1540 word starts off by > 5 ms (worst 142 ms)"
+  ]
+ },
+ "P3": {
+  "part": "P3",
+  "metrics": {
+   "stutter": {
+    "before": 22,
+    "after": 1
+   },
+   "trailing": {
+    "before": 2,
+    "after": 0
+   },
+   "clicks_s5": {
+    "before": 12767,
+    "after": 12174
+   },
+   "steps_gt_-30": {
+    "before": 15,
+    "after": 2
+   },
+   "zero_runs": {
+    "before": 48,
+    "after": 0
+   },
+   "trailing_audit_before": 6,
+   "word_final_release": {
+    "before": 2,
+    "after": 0
+   },
+   "natural_bursts": 10,
+   "edits_near_onset": 16
+  },
+  "pauses_before": {
+   "sentence": {
+    "n": 56,
+    "median": 815,
+    "p10": 624,
+    "p90": 1329,
+    "max": 1565,
+    "over_900": 24,
+    "over_1150": 19
+   },
+   "clause": {
+    "n": 71,
+    "median": 304,
+    "p10": 135,
+    "p90": 444,
+    "max": 525,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "pauses_after": {
+   "sentence": {
+    "n": 55,
+    "median": 745,
+    "p10": 595,
+    "p90": 850,
+    "max": 905,
+    "over_900": 3,
+    "over_1150": 0
+   },
+   "clause": {
+    "n": 68,
+    "median": 309,
+    "p10": 224,
+    "p90": 414,
+    "max": 455,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "line_gaps_before": {
+   "n": 13,
+   "median": 1335,
+   "p10": 1213,
+   "p90": 1939,
+   "max": 2847,
+   "over_900": 13,
+   "over_1150": 13
+  },
+  "line_gaps_after": {
+   "n": 13,
+   "median": 1500,
+   "p10": 1499,
+   "p90": 2000,
+   "max": 2847,
+   "over_900": 13,
+   "over_1150": 13
+  },
+  "tone_step_db": {
+   "n": 38,
+   "median": 7.2,
+   "max": 42.5,
+   "over_6": 20
+  },
+  "max_start_shift": -18.211,
+  "end_before": 516.21,
+  "end_after": 498.08,
+  "consistency": [
+   "L63: dur 2.273 vs decoded 2.240",
+   "L63: words outside the file",
+   "L65: dur 49.972 vs decoded 49.921",
+   "L67: dur 28.526 vs decoded 28.484",
+   "L71: dur 49.476 vs decoded 49.436",
+   "L73: dur 20.767 vs decoded 20.727",
+   "L75: dur 59.611 vs decoded 59.576",
+   "L77: dur 53.264 vs decoded 53.233",
+   "L79: dur 39.158 vs decoded 39.122",
+   "L81: dur 21.447 vs decoded 21.410",
+   "L83: dur 27.141 vs decoded 27.096",
+   "L85: dur 27.664 vs decoded 27.619",
+   "L87: dur 39.314 vs decoded 39.267",
+   "L88: dur 6.348 vs decoded 6.314",
+   "warp: 1 of 1363 word starts off by > 5 ms (worst 127 ms)"
+  ]
+ },
+ "P4": {
+  "part": "P4",
+  "metrics": {
+   "stutter": {
+    "before": 21,
+    "after": 0
+   },
+   "trailing": {
+    "before": 2,
+    "after": 0
+   },
+   "clicks_s5": {
+    "before": 6589,
+    "after": 6556
+   },
+   "steps_gt_-30": {
+    "before": 14,
+    "after": 0
+   },
+   "zero_runs": {
+    "before": 28,
+    "after": 0
+   },
+   "trailing_audit_before": 4,
+   "word_final_release": {
+    "before": 1,
+    "after": 0
+   },
+   "edits_near_onset": 4,
+   "natural_bursts": 2
+  },
+  "pauses_before": {
+   "sentence": {
+    "n": 32,
+    "median": 840,
+    "p10": 644,
+    "p90": 1343,
+    "max": 1485,
+    "over_900": 11,
+    "over_1150": 7
+   },
+   "clause": {
+    "n": 39,
+    "median": 314,
+    "p10": 169,
+    "p90": 409,
+    "max": 464,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "pauses_after": {
+   "sentence": {
+    "n": 30,
+    "median": 745,
+    "p10": 634,
+    "p90": 844,
+    "max": 1015,
+    "over_900": 1,
+    "over_1150": 0
+   },
+   "clause": {
+    "n": 39,
+    "median": 314,
+    "p10": 252,
+    "p90": 377,
+    "max": 434,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "line_gaps_before": {
+   "n": 6,
+   "median": 1669,
+   "p10": 1261,
+   "p90": 2402,
+   "max": 2809,
+   "over_900": 6,
+   "over_1150": 6
+  },
+  "line_gaps_after": {
+   "n": 6,
+   "median": 1820,
+   "p10": 1499,
+   "p90": 2404,
+   "max": 2809,
+   "over_900": 6,
+   "over_1150": 6
+  },
+  "tone_step_db": {
+   "n": 14,
+   "median": 3.1,
+   "max": 27.9,
+   "over_6": 4
+  },
+  "max_start_shift": -7.587,
+  "end_before": 284.51,
+  "end_after": 276.35,
+  "consistency": [
+   "L89: dur 2.194 vs decoded 2.160",
+   "L89: words outside the file",
+   "L91: dur 33.384 vs decoded 33.345",
+   "L93: dur 29.78 vs decoded 29.739",
+   "L95: dur 63.974 vs decoded 63.928",
+   "L97: dur 51.409 vs decoded 51.378",
+   "L99: dur 45.74 vs decoded 45.705",
+   "L101: dur 39.497 vs decoded 39.450",
+   "warp: 1 of 754 word starts off by > 5 ms (worst 120 ms)"
+  ]
+ },
+ "P5": {
+  "part": "P5",
+  "metrics": {
+   "stutter": {
+    "before": 19,
+    "after": 0
+   },
+   "trailing": {
+    "before": 0,
+    "after": 0
+   },
+   "clicks_s5": {
+    "before": 6336,
+    "after": 6287
+   },
+   "steps_gt_-30": {
+    "before": 12,
+    "after": 0
+   },
+   "zero_runs": {
+    "before": 26,
+    "after": 0
+   },
+   "trailing_audit_before": 7,
+   "word_final_release": {
+    "before": 0,
+    "after": 0
+   },
+   "natural_bursts": 3,
+   "edits_near_onset": 7
+  },
+  "pauses_before": {
+   "sentence": {
+    "n": 31,
+    "median": 884,
+    "p10": 625,
+    "p90": 1424,
+    "max": 1535,
+    "over_900": 15,
+    "over_1150": 14
+   },
+   "clause": {
+    "n": 49,
+    "median": 315,
+    "p10": 153,
+    "p90": 428,
+    "max": 524,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "pauses_after": {
+   "sentence": {
+    "n": 30,
+    "median": 739,
+    "p10": 654,
+    "p90": 849,
+    "max": 895,
+    "over_900": 0,
+    "over_1150": 0
+   },
+   "clause": {
+    "n": 49,
+    "median": 304,
+    "p10": 232,
+    "p90": 405,
+    "max": 485,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "line_gaps_before": {
+   "n": 8,
+   "median": 1366,
+   "p10": 1273,
+   "p90": 2207,
+   "max": 2814,
+   "over_900": 8,
+   "over_1150": 8
+  },
+  "line_gaps_after": {
+   "n": 8,
+   "median": 1520,
+   "p10": 1500,
+   "p90": 2293,
+   "max": 2814,
+   "over_900": 8,
+   "over_1150": 8
+  },
+  "tone_step_db": {
+   "n": 31,
+   "median": 0.9,
+   "max": 34.6,
+   "over_6": 7
+  },
+  "max_start_shift": -8.593,
+  "end_before": 326.08,
+  "end_after": 316.58,
+  "consistency": [
+   "L103: words outside the file",
+   "L105: dur 29.701 vs decoded 29.653",
+   "L107: dur 41.927 vs decoded 41.892",
+   "L109: dur 28.16 vs decoded 28.126",
+   "L111: dur 55.745 vs decoded 55.696",
+   "L113: dur 38.609 vs decoded 38.563",
+   "warp: 0 of 868 word starts off by > 5 ms (worst 0 ms)"
+  ]
+ },
+ "P6": {
+  "part": "P6",
+  "metrics": {
+   "stutter": {
+    "before": 14,
+    "after": 1
+   },
+   "trailing": {
+    "before": 2,
+    "after": 0
+   },
+   "clicks_s5": {
+    "before": 7029,
+    "after": 7024
+   },
+   "steps_gt_-30": {
+    "before": 9,
+    "after": 0
+   },
+   "zero_runs": {
+    "before": 25,
+    "after": 0
+   },
+   "trailing_audit_before": 3,
+   "word_final_release": {
+    "before": 1,
+    "after": 1
+   },
+   "natural_bursts": 7,
+   "edits_in_sound": 1,
+   "edits_near_onset": 1
+  },
+  "pauses_before": {
+   "sentence": {
+    "n": 30,
+    "median": 810,
+    "p10": 611,
+    "p90": 1105,
+    "max": 1465,
+    "over_900": 9,
+    "over_1150": 3
+   },
+   "clause": {
+    "n": 30,
+    "median": 294,
+    "p10": 93,
+    "p90": 435,
+    "max": 494,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "pauses_after": {
+   "sentence": {
+    "n": 28,
+    "median": 714,
+    "p10": 591,
+    "p90": 828,
+    "max": 875,
+    "over_900": 0,
+    "over_1150": 0
+   },
+   "clause": {
+    "n": 32,
+    "median": 304,
+    "p10": 246,
+    "p90": 383,
+    "max": 435,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "line_gaps_before": {
+   "n": 6,
+   "median": 1600,
+   "p10": 1238,
+   "p90": 2387,
+   "max": 2848,
+   "over_900": 6,
+   "over_1150": 6
+  },
+  "line_gaps_after": {
+   "n": 6,
+   "median": 1750,
+   "p10": 1499,
+   "p90": 2499,
+   "max": 2848,
+   "over_900": 6,
+   "over_1150": 6
+  },
+  "tone_step_db": {
+   "n": 33,
+   "median": 21.3,
+   "max": 34.3,
+   "over_6": 24
+  },
+  "max_start_shift": -7.215,
+  "end_before": 265.83,
+  "end_after": 258.64,
+  "consistency": [
+   "L121: dur 2.194 vs decoded 2.160",
+   "L121: words outside the file",
+   "L123: dur 46.106 vs decoded 46.066",
+   "L125: dur 27.742 vs decoded 27.708",
+   "L127: dur 35.344 vs decoded 35.303",
+   "L129: dur 55.04 vs decoded 54.989",
+   "L131: dur 44.983 vs decoded 44.934",
+   "L133: dur 36.493 vs decoded 36.455",
+   "warp: 0 of 722 word starts off by > 5 ms (worst 0 ms)"
+  ]
+ },
+ "P7": {
+  "part": "P7",
+  "metrics": {
+   "stutter": {
+    "before": 19,
+    "after": 0
+   },
+   "trailing": {
+    "before": 1,
+    "after": 0
+   },
+   "clicks_s5": {
+    "before": 5330,
+    "after": 5306
+   },
+   "steps_gt_-30": {
+    "before": 14,
+    "after": 0
+   },
+   "zero_runs": {
+    "before": 24,
+    "after": 0
+   },
+   "trailing_audit_before": 5,
+   "edits_near_onset": 3,
+   "word_final_release": {
+    "before": 0,
+    "after": 1
+   },
+   "natural_bursts": 5
+  },
+  "pauses_before": {
+   "sentence": {
+    "n": 28,
+    "median": 855,
+    "p10": 583,
+    "p90": 1268,
+    "max": 1425,
+    "over_900": 11,
+    "over_1150": 7
+   },
+   "clause": {
+    "n": 34,
+    "median": 345,
+    "p10": 225,
+    "p90": 451,
+    "max": 625,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "pauses_after": {
+   "sentence": {
+    "n": 28,
+    "median": 705,
+    "p10": 562,
+    "p90": 811,
+    "max": 884,
+    "over_900": 0,
+    "over_1150": 0
+   },
+   "clause": {
+    "n": 34,
+    "median": 305,
+    "p10": 225,
+    "p90": 425,
+    "max": 485,
+    "over_900": 0,
+    "over_1150": 0
+   }
+  },
+  "line_gaps_before": {
+   "n": 6,
+   "median": 1538,
+   "p10": 1262,
+   "p90": 1824,
+   "max": 1846,
+   "over_900": 6,
+   "over_1150": 6
+  },
+  "line_gaps_after": {
+   "n": 6,
+   "median": 1639,
+   "p10": 1500,
+   "p90": 2005,
+   "max": 2010,
+   "over_900": 6,
+   "over_1150": 6
+  },
+  "tone_step_db": {
+   "n": 22,
+   "median": 1.9,
+   "max": 30.0,
+   "over_6": 10
+  },
+  "max_start_shift": -5.812,
+  "end_before": 253.87,
+  "end_after": 246.15,
+  "consistency": [
+   "L135: dur 41.456 vs decoded 41.408",
+   "L137: dur 38.74 vs decoded 38.709",
+   "L139: dur 9.273 vs decoded 9.240",
+   "L141: dur 39.184 vs decoded 39.140",
+   "L143: dur 57.626 vs decoded 57.588",
+   "L145: dur 16.509 vs decoded 16.472",
+   "L147: dur 31.765 vs decoded 31.718",
+   "warp: 22 of 719 word starts off by > 5 ms (worst 6616 ms)"
+  ]
+ }
+}

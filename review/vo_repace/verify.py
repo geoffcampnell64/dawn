@@ -12,7 +12,8 @@ Per Part, before (vo/) and after (vo_staging/):
                 the word's own release (/t/, /s/, /sh/), counted apart as word_final_release.
   pauses        sentence / clause pauses (acoustic, breath included) and the line gaps.
   clicks        sample step (max |x[n]-x[n-1]|) within +-10 ms of every edit, dBFS; s5's whole-file click count.
-  room tone     digital-zero runs >= 5 ms inside a line; raw (un-filtered) level step across every splice made in a pause.
+  room tone     digital-zero runs >= 5 ms inside a line; level step (40 Hz+) between each inserted stretch and the original
+                pause audio right next to it.
   consistency   words.json = per-line words files; every word inside its file; warp(prepace word) = new word.
 Film times are film v4 (Dawn_master_20261214_2000) positions of the same word, from the audit's film map (film_v4_map.json).
 Usage: python3 review/vo_repace/verify.py [P1 ...]   -> review/vo_repace/metrics.json, exceptions.csv
@@ -96,7 +97,10 @@ def pauses(x, W):
     out = {'sentence': [], 'clause': [], 'none': []}
     for p in ps:
         if p.get('synth'): continue
-        out[pace2.punct(W[p['k']][0])].append(p['b'] - p['a'])
+        b = p['b']; F = tk.F                              # a short loud word (< 60 ms: "A", "It") ends the pause
+        m = np.where((F['t'] > p['a'] + 0.05) & (F['t'] < b) & F['speech'] & (F['lev'] > -35))[0]
+        if len(m): b = F['t'][m[0]] - 0.0125
+        out[pace2.punct(W[p['k']][0])].append(b - p['a'])
     return out
 
 
@@ -153,22 +157,20 @@ def part(P):
                 M['stutter']['after'] += 1; ev(s, 'stutter: edit in sound right before an onset', f'{xl:.0f} dB, onset {dist*1000:.0f} ms after')
             elif xl > -50: M['edits_in_sound'] = M.get('edits_in_sound', 0) + 1; ev(s, 'edit in low-level sound (dip tier)', f'{xl:.0f} dB at the crossfade')
             elif dist < 0.03: M['edits_near_onset'] = M.get('edits_near_onset', 0) + 1; ev(s, 'edit < 30 ms before an onset (quiet crossfade)', f'{dist*1000:.0f} ms')
-        # room tone: every inserted stretch (between original pieces, >= 40 ms) vs the take's own floor (median of its quiet
-        # frames), both 40 Hz high-passed (the audible band; the takes' floor is mostly < 30 Hz drift)
-        if log[lid].get('src') and len(A) > 2:
-            xs = load(ROOT / log[lid]['src']); ys = C.sosfilt(HP40, xs); ya = C.sosfilt(HP40, xa)
-            Fs = pace2.feats(xs); busy = (Fs['lev'] >= -50) | Fs['breathy']
-            near = np.convolve(busy.astype(float), np.ones(13), 'same') > 0            # within 60 ms of speech or breath
-            qf = [(t - 0.0125, t + 0.0125) for t, nb in zip(Fs['t'], near) if not nb]   # pause centres: the take's floor
-            fl = [10 * np.log10((ys[int(a * SR):int(b * SR)] ** 2).mean() + 1e-15) for a, b in qf[::3]]
-            floor = float(np.median(fl)) if fl else -120
+        # room tone: every inserted stretch (between original pieces, >= 40 ms; not a moved breath) against the original
+        # audio right next to it (15-45 ms outside the crossfade, where that is a pause: < -50 dB at 200 Hz), 40 Hz high-
+        # passed (the audible band; the takes' floor is mostly < 30 Hz drift). The step is what the ear could hear.
+        if len(A) > 2:
+            ya = C.sosfilt(HP40, xa)
+            lvl = lambda z, a, b: 10 * np.log10((z[max(int(a * SR), 0):int(b * SR)] ** 2).mean() + 1e-15)
             for i in range(1, len(A) - 2, 2):
-                a, b = A[i][1] + 0.015, A[i + 1][1] - 0.015
-                if b - a < 0.04: continue
-                seg = ya[int(a * SR):int(b * SR)]; segh = C.hp(xa[int(a * SR):int(b * SR)].astype(np.float32))
-                if 10 * np.log10((segh.astype(float) ** 2).mean() + 1e-15) > -50: continue      # a moved breath sits there
-                lv = 10 * np.log10((seg ** 2).mean() + 1e-15)
-                if max(lv, floor) > -70: tone_steps.append(abs(lv - floor))
+                a, b = A[i][1], A[i + 1][1]
+                if b - a < 0.06 or lvl(hpa, a + 0.015, b - 0.015) > -50: continue
+                lv = lvl(ya, a + 0.015, b - 0.015)
+                for u, v in ((a - 0.045, a - 0.015), (b + 0.015, b + 0.045)):
+                    if lvl(hpa, u, v) < -50:
+                        nb = lvl(ya, u, v)
+                        if max(lv, nb) > -75: tone_steps.append(abs(lv - nb))
         for r in log[lid]['pauses']:
             if r.get('tier') and not r['action'].startswith(('kept', 'breath glued to the word before: untouched')): ev(r['t'], f"relaxed edit ({r['tier']})", f"{r['after']} / {r['before']}: {r['action']}")
             if 'untouched' in r['action'] and (r['kind'] == 'sentence' or r['old'] > 0.25):

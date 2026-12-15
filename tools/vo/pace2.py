@@ -193,6 +193,15 @@ class Take:
         if skip is not None: m &= ~((self.Et >= skip[0] - 0.005) & (self.Et <= skip[1] + 0.005))
         return not m.any()
 
+    def local_quiet(self, a, b, skip=None):
+        """the longest stretch below -52 dB inside the pause [a, b] (not the breath), 10 ms trimmed each end, >= 50 ms"""
+        m = (self.Et >= a) & (self.Et <= b) & (self.El < RULES['quiet_db'] - 2)
+        if skip is not None: m &= ~((self.Et >= skip[0] - 0.01) & (self.Et <= skip[1] + 0.01))
+        rr = runs(m, 1, 0)
+        if not rr: return None
+        i, j = max(rr, key=lambda z: z[1] - z[0]); u, v = self.Et[i] + 0.01, self.Et[j - 1] - 0.01
+        return (float(u), float(v)) if v - u >= 0.05 else None
+
     def cuts(self, t0, t1):
         m = self.cut_ok & (self.Et >= t0) & (self.Et <= t1)
         return [float(t) for t in self.Et[m]]
@@ -225,9 +234,12 @@ class Tone:
         for s in segs[1:]: self.buf = xfade_cat(self.buf, s, int(0.02 * SR))
         self.buf -= self.buf.mean()
 
-    def get(self, n):
-        y = self.buf.copy()
-        while len(y) < n: y = xfade_cat(y, self.buf, int(0.02 * SR))
+    def get(self, n, x=None, local=None):
+        """n samples of room tone: looped from the pause's own quiet stretch `local` (u, v) when there is one, so the floor
+        matches the audio on both sides of the edit; else the take's tone."""
+        src = x[int(local[0] * SR):int(local[1] * SR)].copy() if local is not None else self.buf
+        y = src.copy()
+        while len(y) < n: y = xfade_cat(y, src, int(0.02 * SR))
         return y[:n]
 
 
@@ -345,7 +357,9 @@ class Builder:
         if self.pcs and self.pcs[-1][0] == 'o' and abs(self.pcs[-1][2] - u) < 1e-9: self.pcs[-1] = ('o', self.pcs[-1][1], v)
         else: self.pcs.append(('o', u, v))
 
-    def t(self, n): self.pcs.append(('t', max(n, 0.015)))
+    here = None    # (a, b, breath) of the pause being rebuilt: its own quiet stretch is the room tone used there
+
+    def t(self, n): self.pcs.append(('t', max(n, 0.015), self.tk.local_quiet(*self.here) if self.here else None))
     def c(self, seg): self.pcs.append(('c', seg))
 
     def render(self):
@@ -353,7 +367,7 @@ class Builder:
         y = np.zeros(0); anchors, splices = [], []
         for pc in self.pcs:
             if pc[0] == 'o': seg = x[int(round(pc[1] * SR)):int(round(pc[2] * SR))]
-            elif pc[0] == 't': seg = tone.get(int(round(pc[1] * SR)) + 2 * xfn)
+            elif pc[0] == 't': seg = tone.get(int(round(pc[1] * SR)) + 2 * xfn, x, pc[2])
             else: seg = pc[1]
             n0 = len(y) / SR - (XF if len(y) else 0)
             if pc[0] == 'o': anchors += [(pc[1], n0), (pc[2], n0 + len(seg) / SR)]
@@ -371,6 +385,7 @@ def repace_line(x, W, key, drop_tail_breath):
     B = Builder(tk); recs, carry, cuts_used = [], None, []
     for p in pauses:
         a, b, k = p['a'], p['b'], p['k']; d = b - a; kind = punct(W[k][0]); br = p['breath']
+        B.here = (a - 0.05, b + 0.05, br)
         T = target(W, k, kind, d, f'{key}{k}')
         rec = dict(k=k, after=W[k][0], before=W[k + 1][0], kind=kind, t=round(a, 3), old=round(d, 3), breath=bool(br),
                    synthetic=bool(p.get('synth')), action='kept')
@@ -461,7 +476,7 @@ def repace_line(x, W, key, drop_tail_breath):
             if u is not None: cand = [u]; tier = f'glued breath, dip {lv:.0f} dB'
         if br and cand and cand[0] > B.pos + 0.02 and tk.clear(cand[0], end, skip=br[0]):
             b0, b1 = br[0]; moved = x[int((b0 - 0.01) * SR):int((b1 + 0.01) * SR)].copy()
-            B.o(B.pos, cand[0]); B.t(end - cand[0]); B.pos = end
+            B.here = (tail_from, end, br[0]); B.o(B.pos, cand[0]); B.t(end - cand[0]); B.pos = end
             recs.append(dict(k=len(W) - 1, after=W[-1][0], before='$', kind='line end', t=round(b0, 3), old=round(end - tail_from, 3),
                              new=round(end - tail_from, 3), breath=True, synthetic=False, action='trailing breath removed'))
             if tier: recs[-1]['tier'] = tier
@@ -649,7 +664,7 @@ def part(root, P, out_root):
     pts = [(0.0, 0.0)]
     for ln, s in zip(lines, starts):
         lid = ln['l']['line']; pl = pre.get(lid, ln['l']); p0 = pl['start']
-        pts += [(p0, s), (p0 + pl['dur'], s + len(ln['y']) / SR)]
+        pts += [(p0, s + ln['lead']), (p0 + pl['dur'], s + len(ln['y']) / SR)]     # a moved-in lead breath sits before p0
         if ln['off'] is not None:
             for o, n in zip(ln['o'], ln['n']): pts.append((p0 + o + ln['off'], s + n))
         for i, j in ln['pairs']:
