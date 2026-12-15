@@ -119,12 +119,10 @@ export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
 };
 
 // ---------- L59: a guaranteed job; Alaska ----------
-// batch 4: civic work on real footage, no 2.5D (the trail-crew still's parallax looked wrong): a preschool teacher at work
-export const Trail: React.FC = () => {
-  const f = useCurrentFrame();
-  void f;   // 14 Dec labels audit: label and caption removed, and the top shade with them
-  return <AbsoluteFill><Clip src="p2b/civic_care_s24.mp4" push={0} /></AbsoluteFill>;
-};
+// v8 documentary swap (Geoff 15 Dec, docs/v8/stock_feel_survey.md #3; was a set-dressed preschool, Pixabay 185023): a real NPS trail crew
+// at work on the Grand Canyon's North Rim (Grand Canyon Conservancy / L. Cisneros, public domain). A plain, very slow push: no 2.5D,
+// since the earlier trail-crew parallax looked wrong. Credit in the description.
+export const Trail: React.FC = () => <AbsoluteFill><Push src="trail_crew_gcc" push={0.03} origin="45% 50%" /></AbsoluteFill>;
 export const Juneau: React.FC = () => {
   const f = useCurrentFrame();
   void f;   // v8 credits (audit E18): the photo credit removed; Cullen328 (CC BY-SA 4.0) is in the description

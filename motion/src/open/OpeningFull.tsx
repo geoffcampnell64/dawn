@@ -69,7 +69,9 @@ export const OpeningFull: React.FC = () => {
     {seg(0, L1 + CUT.think, <WellsEarth />)}
     {/* 14 Dec notes (office swap): Geoff's F35 office clip (720p, upscaled: Real-ESRGAN general-x4v3 blended with Lanczos; the cold
         open's warm grade; tools/edit/notes1214_p4p6_media.py); the old Pixabay 27091 clip moved to P5's "mortgages" shot */}
-    {seg(L1 + CUT.think, L1 + CUT.port, <OffthreadVideo src={staticFile('open/office_f35_s24.mp4')} muted />)}
+    {/* v8 (Geoff 15 Dec): a real office at work in real time (Pixabay 38919, AlexKopeykin), real speed (fps=24, no interpolation), the
+        cold open's warm grade (tools/edit/v8_doc_media.sh); was the F35 time-lapse */}
+    {seg(L1 + CUT.think, L1 + CUT.port, <OffthreadVideo src={staticFile('open/office_38919.mp4')} muted />)}
     {seg(L1 + CUT.port, L1 + CUT.phys, <OffthreadVideo src={staticFile('open/P1-003_v02.mp4')} muted startFrom={sec(1.2)} />)}
     {seg(L1 + CUT.phys, L1 + CUT.paper, <SlowPush><OffthreadVideo src={staticFile('open/physical_flamecut_s24.mp4')} muted /></SlowPush>)}  {/* real: robotic flame-cutting of steel girders (FERROFLEX AG, CC BY 3.0, Wikimedia Commons); replaced the generated palletising shot */}
     {seg(L1 + CUT.paper, L1 + CUT.coin, <PaperBeat />)}

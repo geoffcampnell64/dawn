@@ -116,8 +116,6 @@ Footage and photos from Pixabay (Pixabay Content License), including:
 - Pixabay video 47023 by bhumitt | Pixabay Content License | https://
 - Pixabay video 49815 (Hassas_Arts
 - Pixabay video 49815 by Hassas_Arts | Pixabay Content License | http
-- Pixabay video 49816 (Hassas_Arts
-- Pixabay video 49816 by Hassas_Arts | Pixabay Content License | http
 - Pixabay video 50352 by meztravel | Pixabay Content License | https:
 - Pixabay video 50568 by MingMedia | Pixabay Content License | https:
 - Pixabay video 53364 (Close-UpStock
@@ -202,7 +200,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Rigging work on a chain hoist in a heavy-industry hall (Part Five L107): Pixabay video 40054 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-40054/
 - Technicians at a ring-welding fixture, NASA Michoud Assembly Facility, Aug 2026 (Part Five L107): NASA, public domain
 - Commuters in a station corridor (Part Five L109): Pixabay video 36510 by Joker911 | Pixabay Content License | https://pixabay.com/videos/id-36510/
-- A carer helps a man in a wheelchair (Part Five L109): Pixabay video 229071 by Amorn_mimi | Pixabay Content License | https://pixabay.com/videos/id-229071/
 - Shredded circuit boards at a recycling plant (Part Five L115): Pixabay video 140076 by ke_nny | Pixabay Content License | https://pixabay.com/videos/id-140076/
 - Part Five photos formerly captioned on screen: Almería greenhouses from the ISS (ISS008, NASA, public domain); Almería, Landsat 9, 24 May 2022 (NASA Earth Observatory, Lauren Dauphin, public domain); the Moon's south pole, LRO mosaic (NASA/GSFC/Arizona State University, PIA13523, public domain); Artemis II launch and flight day 6 (NASA, public domain); RASSOR (NASA, public domain); NASA Goddard Laser Ranging Facility (NASA, public domain); the debris servicer is drawn, after Astroscale's ADRAS-J2 plan
 - Part Five generated illustrations (named here, never on screen): modular chemical units, lunar mass driver, orbital tug at a depot (Seedream 5.5, grounded in real photos and NASA/ULA concept art)
@@ -264,7 +261,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - An automatic box sealer taping cartons (Part Two L57, "as machines take over that work"): Pixabay video 8686 by matlevesque | Pixabay Content License | https://pixabay.com/videos/id-8686/ (replaces Pixabay 81241)
 - An oil refinery and derrick at sunset (Part Two L57, "the intelligence curse"): Pixabay video 67364 by ChristianBodhi | Pixabay Content License | https://pixabay.com/videos/id-67364/
 - A desert oil field with gas flares (Part Two L57, "the resource curse"): Pixabay video 220153 by Engin_Akyurt | Pixabay Content License | https://pixabay.com/videos/id-220153/ (replaces the Lyleton pumpjack photo, Words in the Wind, CC BY-SA 4.0)
-- A preschool teacher at work with children (Part Two L59, "Anyone who wants a job is guaranteed one"): Pixabay video 185023 by u_1hbl77nf3n | Pixabay Content License | https://pixabay.com/videos/id-185023/ (replaces the NPS trail-crew photo)
 - The Pact map (Part Two L55): NASA Blue Marble (public domain), reprojected to a north-polar view
 
 ## Part Seven, batch 4 (11 Dec, review 7 notes)
@@ -288,7 +284,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Part Four, "natural gas in turbines beside it": thermal-camera aerial of a data centre's gas power plant (F31) · PBS Terra, Geoff's supplied clip; licence to confirm
 
 ## 14 Dec (b): Geoff's supplied clips
-- F35 open-plan office (Part Five, L109 "office work"): supplied by Geoff, source and licence to confirm.
 - F36 robot unloading a shipping container onto a conveyor (Part Five, L109 "robots are still too few"): supplied by Geoff, source, maker and licence to confirm.
 - F37 cultured meat in a pan (Part Five, L117 "reaches the price of farmed meat"): supplied by Geoff; the source carries a brand mark (cropped out on screen), company and licence to confirm.
 - F38 humanoid robot carrying a tote in a logistics warehouse (Part Four, L95 "and robots that work a full shift"): supplied by Geoff; the source carries a logistics company's title card and corner logo (left out on screen); source and licence to confirm.
@@ -306,7 +301,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 
 ## Part Three B, 14 Dec notes (item 14: endometriosis, the women's consultation)
 - Endometriosis, histology (P3B L79 "Endometriosis affects roughly one in ten women"): "Endometriosis in Wall of Fallopian Tube" (H&E stain, hysterectomy and salpingo-oophorectomy specimen) by Ed Uthman from Houston, TX, USA · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Endometriosis_in_Wall_of_Fallopian_Tube_(4771220585).jpg (original: https://www.flickr.com/photos/euthman/4771220585) · cropped to 16:9, graded darker. Replaces the code-drawn ultrasound.
-- A consultation, a woman and her doctor (P3B L79 "and the conditions that mainly affect them were under-funded"): Pixabay video 94427 by faizanhanif1414 | Pixabay Content License | https://pixabay.com/videos/id-94427/ · conformed 25 -> 24 fps, graded to match Pixabay 49816
 
 
 ## 14 Dec notes, Parts Four to Six + the office swap (review/build_p4p6)
@@ -317,7 +311,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Part Five, L117 "Crops bred for heat and drought," (P5-026a): red sorghum in hard sun · Pixabay video 263587 by TimePROTV | Pixabay Content License | https://pixabay.com/videos/id-263587/
 - Part Five, L117 "and irrigation that waters each plant individually" (P5-026b) · Chinese cabbage with drip irrigation · photo Josef Schlaghecken, Wikimedia Commons, File:Chinakohl Bestand mit Tropfbewässerung, Josef Schlaghecken.jpg, CC BY-SA 4.0 (replaces Pixabay 2382186)
 - Part Five, L109 "office work that pays for mortgages" (P5-011): people at work in an open-plan office · Pixabay video 27091 by chuduyen215 | Pixabay Content License | https://pixabay.com/videos/id-27091/ (moved here from the cold open).
-- Cold open, L1 "thinking work": F35 open-plan office time-lapse · Geoff's supplied clip (moved here from Part Five; upscaled with Real-ESRGAN realesr-general-x4v3, BSD-3-Clause model).
 - Part Five, L111 modular chemical plant (P5-018): Geoff's Midjourney V9 still animated with HappyWan Prime (generated; no credit needed, named here for the disclosure).
 - NASA, now credited on screen as well (public domain): Artemis II launch, Kennedy Space Center, 1 April 2026; Orion and the Moon, Artemis II flight day 6; RASSOR regolith excavator, Kennedy Space Center; technicians at a ring-welding fixture, Michoud Assembly Facility; Jebel Ali from the ISS (iss073e0247372); Almería from the ISS (ISS008-E-14686); Almería, Landsat 9 (NASA Earth Observatory); the Moon's south pole, LRO mosaic (NASA/GSFC/ASU); NASA Goddard Laser Ranging Facility; Earth's limb, STS-52 (sts052-15-007).
 - Part Six, L127 heat forecasts (P6-009): coded explainer; model mesh after GraphCast (Lam et al., Science 2023); coastlines Natural Earth via world-atlas; the Phoenix street grid is drawn, not mapped.
@@ -349,3 +342,11 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 
 ## 15 Dec: Part One C7a humanoid turntable (L31 "The joints alone make up roughly half of what a humanoid costs.")
 - Apptronik Apollo 3D model: "Apptronik Apollo Description (MJCF)", MuJoCo Menagerie (Google DeepMind / Apptronik), Apache License 2.0 · https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo (rendered in Blender as a turntable; pose and materials ours)
+
+
+## 15 Dec: v8 documentary swaps (Geoff note 1; replaces Pixabay 49816, 94427, 185023, 229071 and the F35 office time-lapse)
+- Cold open, L1 "thinking work": office staff at work · Pixabay video 38919 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-38919/
+- Part Two, L59 "Anyone who wants a job is guaranteed one": trail crew at work on Bright Angel Point Trail, Grand Canyon North Rim, May 2025 · Grand Canyon Conservancy / L. Cisneros, public domain (Public Domain Mark), via Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Trail_Crew_Working_on_Bright_Angel_Point_Trail_-_54551877430.jpg
+- Part Three, L79 "Women were under-studied ...": Immunology Laboratory and Metabolism Branch at the Central Cancer Research Labs, 1931 · National Cancer Institute (NCI Visuals Online #1866, #1864), public domain, via Wikimedia Commons
+- Part Three, L79 "... under-funded": a clinician reviews EEG maps in a hospital · Pixabay video 40353 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-40353/
+- Part Five, L109 "the dividend and the job guarantee": a nurse at the incubators of a neonatal unit · Pixabay video 66598 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-66598/

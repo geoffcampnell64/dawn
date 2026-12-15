@@ -294,7 +294,9 @@ export const Commuters: React.FC<P> = ({at}) => {
 
 // ======================= P5-013 · N63 "the dividend and the job guarantee have to grow as fast as the jobs disappear" =======================
 export const Care: React.FC<P> = ({at}) => {
-  return <F><Clip src="p5/care.mp4" push={0} origin="55% 45%" /></F>;   // 14 Dec labels audit: the three labels and their Floor removed
+  // v8 documentary swap (Geoff 15 Dec, docs/v8/stock_feel_survey.md #5; was an acted physio moment, Pixabay 229071): a real neonatal
+  // unit, a nurse at an open incubator, shot through the incubator row (Pixabay 66598, AlexKopeykin; real speed). Credit in the description.
+  return <F><Clip src="p5/nicu_66598.mp4" push={0} /></F>;
 };
 
 // ======================= P5-023a · G3 "Old phones and batteries are stripped down to their materials by machines" =======================

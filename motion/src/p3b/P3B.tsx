@@ -6,7 +6,7 @@ import {AbsoluteFill, Sequence} from 'remotion';
 import {FPS} from '../lib/theme';
 import {L} from '../p3a/timing';
 import {LIVE_END, liveStart, toNew, toOld, w, wl} from './time';
-import {Clip, ForecastTag, Says, ShotStart, SimTag, Source, Still25} from './kit';
+import {Clip, ForecastTag, Push, Says, ShotStart, SimTag, Source, Still25} from './kit';
 import {Ageing, Averted, LifeExp, Mice} from './Charts';
 import {Antibiotics, Flu, Tb} from './TbFlu';
 import {Body, Cervical, EndoScan, HeartStroke, Lowest, Meds} from './Review6';
@@ -35,6 +35,7 @@ const TELE_AT = w('L77', 'By') - 0.25, NIGHT_AT = w('L77', 'at') - 0.15;
 const WEAR_END = toOld(wl('L77', 'sewage') - 0.25);  // telehealth from just before "By 2030" to "... there | at three"
 const L83_AT = toOld(liveStart('L83') - 0.1);                         // the gallery opens on L83's first word (14 Dec: "Around 2032" once the opening sentence is cut)
 const WOMEN_CUT = w('L79', 'and') - 0.08;                           // "... history, | and the conditions"
+const WOMEN_MID = w('L79', 'most') - 0.08;                          // v8 (Geoff 15 Dec): 1931 lab A -> lab B on "... under-studied for | most of"
 const L88_AT = toOld(liveStart('L88') - 0.3);                         // 14 Dec: the coin, just before L88 (its clip is 8.6 s; the shot 8.57 s)
 const SHOTS: Shot[] = [
   // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ... a vaccine ... ninety percent"
@@ -71,13 +72,13 @@ const SHOTS: Shot[] = [
   {at: WEAR_END, end: 101.0, el: (at) => <><Outbreak at={at} />{/* review #56: illustration, no tag */}</>},
   // "Buildings clean their air the way cities have treated their water for a century."
   {at: 101.0, end: 105.6, el: () => <><Still25 img="p3b/air.jpg" push={0.08} drift={[0.014, 0.006]} />{/* v8 credits (audit G13): removed */}</>},
-  // L79 "Women were under-studied ... under-funded." (Review 6: less time on the consultation clip)
-  // 14 Dec notes (item 14): two clips, cut on "and the conditions": the first (49816) shows a pregnant patient, a weak fit for the line,
-  // so the second half is a different real consultation (Pixabay 94427: a woman and her doctor), graded to the first (conform 25 -> 24)
-  {at: 105.6, end: WOMEN_CUT, el: () => <><Clip src="p3b/women_s24.mp4" from={0} push={0} />
-    {/* v8 credits (audit G14): removed */}</>},
-  {at: WOMEN_CUT, end: 112.2, el: () => <><Clip src="p3b/women2_s24.mp4" from={0} push={0} />
-    {/* v8 credits (audit G15): removed */}</>},
+  // L79 "Women were under-studied ... under-funded." v8 documentary swap (Geoff 15 Dec, docs/v8/stock_feel_survey.md #2/#4; was two staged
+  // consultations, Pixabay 49816 + 94427): two real 1931 NCI lab photos (public domain), hard cut on "most of", each a slow plain push;
+  // then a real hospital EEG room (Pixabay 40353, real speed; its taskbar blurred and the right-hand monitor cropped off,
+  // tools/edit/v8_doc_media.sh). Credits in the description.
+  {at: 105.6, end: WOMEN_MID, el: () => <Push img="p3b/nci_immunology_1931.jpg" k0={1.02} k1={1.06} origin="58% 50%" />},
+  {at: WOMEN_MID, end: WOMEN_CUT, el: () => <Push img="p3b/nci_metabolism_1931.jpg" k0={1.02} k1={1.06} origin="60% 50%" />},
+  {at: WOMEN_CUT, end: 112.2, el: () => <Clip src="p3b/eeg_40353.mp4" from={0} push={0} />},
   // "Endometriosis affects roughly one in ten women of reproductive age, often with severe pain, and in many countries" (imaging)
   {at: 112.2, end: 119.6, el: () => <EndoScan />},
   // "... it still takes seven to ten years to diagnose ... that wait falls to months."
