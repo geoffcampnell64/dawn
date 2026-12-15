@@ -40,67 +40,28 @@
   {
    "id": "S2b@P2A",
    "stinger": "S2",
-   "asset": "music/stingers/ST-RISK-A_v1.mp3",
-   "edit": [
-    [
-     6.16,
-     10.05
-    ],
-    [
-     3.6,
-     7.5
-    ],
-    [
-     3.75,
-     7.5
-    ],
-    [
-     3.6,
-     7.35
-    ],
-    [
-     3.7,
-     7.5
-    ],
-    [
-     3.6,
-     7.45
-    ],
-    [
-     3.65,
-     7.5
-    ]
-   ],
-   "xfade": [
-    0.45,
-    1.5,
-    1.5,
-    1.5,
-    1.5,
-    1.5,
-    1.5
-   ],
-   "edit_note": "editing only: the lead-in rub and the swell (6.16-10.05, cut just before the take's dead stop at 10.10), then the take's steady rub (chunk 1, 3.6-7.5 s, no onsets) six times with phase-matched 1.5 s crossfades",
+   "asset": "music/stingers/ST-RISK-ARC_v1.mp3",
    "in_s": 0.0,
    "dur_s": 17.75,
    "section": "P2A",
    "at_s": 96.4,
    "mode": "arc",
-   "rise_s": 98.27,
-   "hold_s": 98.95,
-   "rise_from_db": -6,
+   "rise_s": 98.0,
+   "hold_s": 98.6,
+   "rise_from_db": -3,
    "peak_db": -15,
    "sustain_s": 100.4,
-   "sustain_db": -18.5,
+   "sustain_db": -18.0,
    "fade_in": 1.0,
    "fade_out": 2.0,
-   "words": "...what its own AI agents do. | Some of these paths end in catastrophe. In others, a system takes control ... no longer decide anything that matters.",
-   "why": "#6 (Geoff 15 Dec): the bad-outcome payoff runs from the catastrophe burst through the takeover and the park shot (P2-010b out at P2A 112.145); swell under the burst is the peak (bed +3, +1.5 lift), then the rub held at bed level under the takeover, fading out over 2 s under 'In the simulation'; sustain 17 dB under the voice (after the lift) so the lattice's Astra Foley reads over it",
+   "words": "...what its own AI agents do. | Some of these paths end in catastrophe. In others, a system takes control ... AI stops us hurting ourselves ... no-control future ... people in the park (P2-010b out at 112.145)",
+   "why": "#6 (Geoff 15-16 Dec): ONE continuous string arc (new take ST-RISK-ARC_v1, conditioned on ST-RISK-A) from 96.40: swells under the burst (peak bed +3 incl. 1.5 lift), held steady in the same strings from 100.40 at 16.5 dB under the voice (a slow fader levels the take's own 6 s breathing), 2 s fade 112.15-114.15; replaces the looped edit of ST-RISK-A",
    "contrast_except": [
     97.4,
     100.45,
     "designed swell under the catastrophe burst"
-   ]
+   ],
+   "flatten": true
   },
   {
    "id": "S3@P2A",
@@ -139,26 +100,6 @@
    "why": "#9 DAWN answered on the Pact; v8b: the answer chord enters under 'what the takeoff produces' and holds through the gap at bed level",
    "over_bed_db": 3,
    "duck_ramp": 1.2
-  },
-  {
-   "id": "S5@P3B",
-   "stinger": "S5",
-   "asset": "music/stingers/ST-HUMAN_v1.mp3",
-   "in_s": 4.1,
-   "dur_s": 6.4,
-   "section": "P3B",
-   "at_s": 214.38,
-   "mode": "under",
-   "fade_in": 0.5,
-   "fade_out": 1.2,
-   "duck_bed_db": -3,
-   "duck": [
-    214.0,
-    220.5
-   ],
-   "words": "... are alive, and over the whole period something like thirty-seven million deaths are averted.",
-   "why": "#11 HUMAN under the bloom; its last note (asset 9.0 s) starts in the gap at 219.28",
-   "duck_ramp": 1.0
   },
   {
    "id": "S3@P5",
@@ -214,5 +155,6 @@
    "P4 266.6-270.1 -5"
   ]
  },
- "lift_db": 1.5
+ "lift_db": 1.5,
+ "removed_v8c": "16 Dec (Geoff): S5@P3B (ST-HUMAN organ bump + its P3-6 bed duck) removed; S2b replaced by the ST-RISK-ARC take"
 }
