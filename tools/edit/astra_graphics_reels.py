@@ -67,9 +67,9 @@ KW = [('maps', r'\bmap\b|world|earth|globe|continent|orbit|planet|\bsun\b|moon|t
       ('machines', r'robot|\barms?\b|kuka|actuator|\bchip|\bdies?\b|laser|plasma|coil|magnet|tank|bubble|melt|anode|vial|servicer|'
                    r'satellite|sensor box|gauge|molecule|protein|helic|virion|dna|brain|tomogram|virtual cell|catalyst|perovskite|atom|'
                    r'interferometer|wafer|via|copper|cooling channels|reactor|camera on its bracket|production line|cage'),
-      ('cubes', r'cube|voxel|block|square|disc|\bhalls?\b|seats|pills?\b|bale'),
       ('minds', r'mind|network|relay|generation|lattice|thread|creature|tentacle|swarm|node|tree|branch|cohort|query|copies|trace|'
-                r'drift|wall of|cards')]
+                r'drift|wall of|cards?\b|camps'),
+      ('cubes', r'cube|voxel|block|square|disc|\bhalls?\b|seats|pills?\b|bale')]
 SID_WORLD = {**{k: 'cubes' for k in ('voxel_pour', 'cube_settle', 'voxel_flight', 'cube_cascade', 'cube_land', 'grit_crunch', 'token_stack', 'pill_cascade')},
              **{k: 'minds' for k in ('relay_click', 'shimmer', 'data_shimmer', 'network_pulse', 'pulse_low', 'clamp_snap')},
              **{k: 'machines' for k in ('servo', 'bubbling_flow', 'vial_clink')},
@@ -110,7 +110,8 @@ def load_events():
                 if xa <= a < xb: a = xb
                 if xa < b <= xb: b = xa
         if b - a < 0.25: e['cls'] = 'broll-overlay'
-        elif a != e['t']: e['d'] = round(b - a, 3); e['t'] = round(a, 3); e['note'] += '; start moved to the end of the footage'
+        elif a != e['t'] or b != e['t'] + e['d']:
+            e['note'] += '; trimmed clear of the footage'; e['d'] = round(b - a, 3); e['t'] = round(a, 3)
     return ev
 
 def segments(ev):
@@ -206,8 +207,11 @@ def words():
         f = SECS[sec]['file']
         pcm = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(f), '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
         x = np.frombuffer(pcm, np.float32)
-        res, _ = m.transcribe(x, word_timestamps=True, beam_size=5, vad_filter=False, language='en')
-        Wd = [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for r in res for w in r.words]
+        cache = SCR / f'words_{sec}.json'           # whisper is slow on the CPU: keep each section's words
+        if cache.exists(): Wd = json.load(open(cache))
+        else:
+            res, _ = m.transcribe(x, word_timestamps=True, beam_size=5, vad_filter=False, language='en')
+            Wd = [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for r in res for w in r.words]; json.dump(Wd, open(cache, 'w'))
         # gap check: the level between words (gaps over 0.8 s) must be near silence if the track is narration only
         gaps, prev = [], 0.0
         for _, a, b in Wd:
@@ -231,7 +235,7 @@ def tc(t):
 
 def build_segment(s):
     sec = s['section']; a, b = float(s['section_in_s']), float(s['section_out_s']); D = b - a; N = int(s['length_frames'])
-    fa = float(s['film_in_s']); out = SCR / f"{s['segment']}.mov"
+    fa = float(s['film_in_s']); out = SCR / f"{s['segment']}_{s['section']}_{int(round(a * FPS))}_{N}.mov"
     if out.exists() and out.stat().st_size > 0: return out
     dt = lambda x, y, size, text: (f"drawtext=fontfile={FONT}:fontsize={size}:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=4:"
                                    f"x={x}:y={y}:text='{text}'")

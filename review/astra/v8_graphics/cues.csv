@@ -57,12 +57,6 @@ R01-08,R01_cubes1,P5,221.15,0.358,9,124.275,0.6,tonne block 2 of ore drops into 
 R01-08,R01_cubes1,P5,221.37,0.578,14,124.495,0.6,tonne block 3 of ore drops into the row,astra,cube_land,y
 R01-08,R01_cubes1,P5,221.59,0.798,19,124.715,0.6,tonne block 4 of ore drops into the row,astra,cube_land,y
 R01-08,R01_cubes1,P5,224.65,3.858,93,127.775,0.8,one block turns into a compacted recycled bale (cool),astra,grit_crunch,y
-R01-09,R01_cubes1,P7,105.03,0.488,12,132.655,1.2,the group of six pulls apart into two camps,astra,air_whoosh_soft,y
-R01-09,R01_cubes1,P7,106.91,2.368,57,134.535,1.5,the AI's statement card types itself between them,elevenlabs paper (leave silent),pen_write,y
-R01-09,R01_cubes1,P7,108.27,3.728,89,135.895,1.2,the mediator's paper card beside it,elevenlabs paper (leave silent),paper_slide,y
-R01-09,R01_cubes1,P7,108.87,4.328,104,136.495,1.0,approval discs land on each card,astra,dots_flurry,y
-R01-09,R01_cubes1,P7,111.95,7.408,178,139.575,2.0,pull out to a wall of thousands of cards,astra,air_whoosh_long,y
-R01-09,R01_cubes1,P7,113.67,9.128,219,141.295,1.5,cards read one by one,elevenlabs paper (leave silent),paper_riffle,y
 R02-01,R02_minds1,SECTION-A,46.29,0.498,12,2.498,1.2,"the physical group dims (""Machines will overtake"")",astra,pulse_low,y
 R02-02,R02_minds1,SECTION-B,98.56,0.518,12,7.81,2.4,push into the carpet network continues across the cut,astra,air_whoosh,y
 R02-02,R02_minds1,SECTION-B,102.26,4.218,101,11.51,1.2,"the network settles into the cohort, 23 others grow in",astra,shimmer,y
@@ -126,7 +120,7 @@ R02-11,R02_minds1,P2B,29.43,5.722,137,144.972,1.5,every branch slows to a crawl,
 R02-11,R02_minds1,P2B,31.31,7.602,182,146.852,0.6,the safety gauge sits below ready; rule 2 lights,astra,tick_soft,y
 R02-11,R02_minds1,P2B,32.06,8.352,200,147.602,1.0,R&D Risk Update cover on the table,elevenlabs paper (leave silent),paper_slide,y
 R02-11,R02_minds1,P2B,32.26,8.552,205,147.802,0.6,"highlighter: ""December 2026""",elevenlabs paper (leave silent),hl_stroke,y
-R02-12,R02_minds1,P2B,213.3,0.508,12,151.55,1.0,the domestic leaf's ember rule glows,astra,pulse_low,y
+R02-12,R02_minds1,P2B,213.3,0.508,12,151.55,0.95,the domestic leaf's ember rule glows,astra,pulse_low,y
 R02-13,R02_minds1,P3A,33.35,0.517,12,156.017,2.0,"""had been open since 1859"": a bright pulse runs along the strand",astra,network_pulse,y
 R02-13,R02_minds1,P3A,36.59,3.757,90,159.257,1.6,push into the end of the Riemann strand (zoom 2.2x to 5x),astra,air_whoosh_soft,y
 R02-13,R02_minds1,P3A,37.38,4.547,109,160.047,0.9,17 strands of code grow down in a quick cascade,astra,data_shimmer,y
@@ -139,6 +133,13 @@ R02-16,R02_minds1,P7,39.11,0.485,12,181.152,0.8,archive shelf uprights light up 
 R02-16,R02_minds1,P7,39.95,1.325,32,181.992,1.4,the uprights unravel into the record map: every person leaves a trace,astra,data_shimmer,y
 R02-16,R02_minds1,P7,40.61,1.985,48,182.652,1.6,every trace bends into one cool node,astra,network_pulse,y
 R02-16,R02_minds1,P7,43.54,4.915,118,185.582,0.6,everything but the traces goes dark,astra,air_whoosh_soft,y
+R02-17,R02_minds1,P7,74.41,0.493,12,190.285,0.6,the question card cuts in; words land on their words,astra,card_in,y
+R02-18,R02_minds1,P7,105.03,0.488,12,194.988,1.2,the group of six pulls apart into two camps,astra,air_whoosh_soft,y
+R02-18,R02_minds1,P7,106.91,2.368,57,196.868,1.5,the AI's statement card types itself between them,elevenlabs paper (leave silent),pen_write,y
+R02-18,R02_minds1,P7,108.27,3.728,89,198.228,1.2,the mediator's paper card beside it,elevenlabs paper (leave silent),paper_slide,y
+R02-18,R02_minds1,P7,108.87,4.328,104,198.828,1.0,approval discs land on each card,astra,dots_flurry,y
+R02-18,R02_minds1,P7,111.95,7.408,178,201.908,2.0,pull out to a wall of thousands of cards,astra,air_whoosh_long,y
+R02-18,R02_minds1,P7,113.67,9.128,219,203.628,1.5,cards read one by one,elevenlabs paper (leave silent),paper_riffle,y
 R03-01,R03_charts1,SECTION-A,63.35,0.517,12,2.517,4.5,"measured points arrive one by one, the readout ticking up",astra,counter_run,y
 R03-01,R03_charts1,SECTION-A,68.27,5.437,130,7.437,1.0,"readout lands on ""more than two working days""",astra,tick_soft,y
 R03-01,R03_charts1,SECTION-A,68.85,6.017,144,8.017,1.0,trend line draws,astra,line_draw,y
@@ -475,17 +476,16 @@ R05-14,R05_charts3,P7,11.34,6.382,153,184.298,2.0,slower failures fray and settl
 R05-15,R05_charts3,P7,52.04,0.04,1,189.956,0.6,leverage ruler with the crowd of figures appears,astra,card_in,y
 R05-15,R05_charts3,P7,52.78,0.78,19,190.696,3.0,the crowd shrinks along the ruler to 2041,astra,chart_draw,y
 R05-15,R05_charts3,P7,54.34,2.34,56,192.256,0.6,dashed 2029 line drops in,astra,pen_tick,y
-R05-16,R05_charts3,P7,74.41,0.493,12,197.785,0.6,the question card cuts in; words land on their words,astra,card_in,y
-R05-17,R05_charts3,P7,86.13,0.505,12,202.505,0.6,the lab in building section appears,astra,card_in,y
-R05-18,R05_charts3,P7,91.21,0.502,12,207.21,2.0,the machine hall fills with racks; cool light rises through the floors,astra,swell_low,y
-R05-18,R05_charts3,P7,93.17,2.462,59,209.17,2.0,thirteen walk out together,astra,dots_flurry,y
-R05-19,R05_charts3,P7,124.7,0.2,5,214.95,2.4,"6,712 language dots appear continent by continent; tally counts",astra,dots_flurry,y
-R05-19,R05_charts3,P7,125.37,0.87,21,215.62,2.0,"tally counter runs to 6,712",astra,counter_tick,y
-R05-19,R05_charts3,P7,128.09,3.59,86,218.34,0.8,endangered languages turn gold,astra,swell_low,y
-R05-19,R05_charts3,P7,129.01,4.51,108,219.26,2.0,camera flies to New Guinea,astra,air_whoosh_long,y
-R05-19,R05_charts3,P7,131.26,6.76,162,221.51,0.8,a tutor square joins each named language,astra,dots_flurry,y
-R05-19,R05_charts3,P7,132.94,8.44,203,223.19,1.2,each draws a recording waveform,astra,chart_draw,y
-R05-19,R05_charts3,P7,133.98,9.48,228,224.23,1.6,"pull back: the whole island, every dot a language",astra,air_whoosh_soft,y
+R05-16,R05_charts3,P7,86.13,0.505,12,197.796,0.6,the lab in building section appears,astra,card_in,y
+R05-17,R05_charts3,P7,91.21,0.502,12,202.501,2.0,the machine hall fills with racks; cool light rises through the floors,astra,swell_low,y
+R05-17,R05_charts3,P7,93.17,2.462,59,204.462,2.0,thirteen walk out together,astra,dots_flurry,y
+R05-18,R05_charts3,P7,124.7,0.2,5,210.241,2.4,"6,712 language dots appear continent by continent; tally counts",astra,dots_flurry,y
+R05-18,R05_charts3,P7,125.37,0.87,21,210.911,2.0,"tally counter runs to 6,712",astra,counter_tick,y
+R05-18,R05_charts3,P7,128.09,3.59,86,213.631,0.8,endangered languages turn gold,astra,swell_low,y
+R05-18,R05_charts3,P7,129.01,4.51,108,214.551,2.0,camera flies to New Guinea,astra,air_whoosh_long,y
+R05-18,R05_charts3,P7,131.26,6.76,162,216.801,0.8,a tutor square joins each named language,astra,dots_flurry,y
+R05-18,R05_charts3,P7,132.94,8.44,203,218.481,1.2,each draws a recording waveform,astra,chart_draw,y
+R05-18,R05_charts3,P7,133.98,9.48,228,219.521,1.6,"pull back: the whole island, every dot a language",astra,air_whoosh_soft,y
 R06-01,R06_maps1,P2A,100.59,0.507,12,2.507,1.0,the data centres light on the Earth,astra,pulse_low,y
 R06-01,R06_maps1,P2A,101.88,1.797,43,3.797,2.2,"a cool lattice grows along cables, lanes and power lines, orbits wrap the planet",astra,shimmer,y
 R06-01,R06_maps1,P2A,104.2,4.117,99,6.117,2.0,region by region the cities' lights turn cool,astra,shimmer,y
@@ -600,14 +600,14 @@ R07-10,R07_machines1,P5,133.75,8.917,214,118.167,1.8,one cell becomes a line of 
 R07-11,R07_machines1,P5,175.82,0.487,12,124.07,1.0,seawater tank bar fills to its price (best plants today: 36.5 c); brass gauge settles,astra,bubbling_flow,y
 R07-11,R07_machines1,P5,179.32,3.987,96,127.57,1.0,seawater tank bar fills to its price (many others: over $1); brass gauge settles,astra,bubbling_flow,y
 R07-12,R07_machines1,P5,186.85,0.517,12,132.684,1.0,seawater tank bar fills to its price (mid-2030s: 20 c); brass gauge settles,astra,bubbling_flow,y
-R07-13,R07_machines1,P5,253.51,0.51,12,137.802,1.8,the cages dim from left to right,astra,swell_low,y
-R07-14,R07_machines1,P5,307.43,0.055,1,143.264,0.9,servicer closes on a tumbling spent stage,astra,air_whoosh_soft,y
-R07-14,R07_machines1,P5,309.23,1.855,45,145.064,0.5,its arm grabs the adapter ring,astra,pen_tick,y
-R07-14,R07_machines1,P5,309.23,1.855,45,145.064,1.2,the tumble is damped,astra,swell_low,y
-R07-14,R07_machines1,P5,310.47,3.095,74,146.304,1.5,debris dots wink out,astra,dots_flurry,y
-R07-14,R07_machines1,P5,313.59,6.215,149,149.423,0.4,demonstration satellite appears,astra,dot_pop,y
-R07-14,R07_machines1,P5,314.75,7.375,177,150.584,0.8,power beam runs from the satellite to the ground,astra,scan_sweep,y
-R07-14,R07_machines1,P5,315.99,8.615,207,151.824,0.4,ground station ring lands,astra,dot_pop,y
-R07-15,R07_machines1,P7,65.31,0.518,12,156.352,0.6,two chip trays under numbered tamper seals,astra,card_in,y
-R07-15,R07_machines1,P7,65.57,0.778,19,156.612,0.9,the two inspectors cross over,astra,air_whoosh_soft,y
-R07-15,R07_machines1,P7,66.49,1.698,41,157.532,0.9,each ticks the other lab's chips one by one,elevenlabs paper (leave silent),pen_tick,y
+R07-13,R07_machines1,P5,253.51,0.51,12,137.802,1.03,the cages dim from left to right,astra,swell_low,y
+R07-14,R07_machines1,P5,307.43,0.055,1,141.889,0.9,servicer closes on a tumbling spent stage,astra,air_whoosh_soft,y
+R07-14,R07_machines1,P5,309.23,1.855,45,143.689,0.5,its arm grabs the adapter ring,astra,pen_tick,y
+R07-14,R07_machines1,P5,309.23,1.855,45,143.689,1.2,the tumble is damped,astra,swell_low,y
+R07-14,R07_machines1,P5,310.47,3.095,74,144.929,1.5,debris dots wink out,astra,dots_flurry,y
+R07-14,R07_machines1,P5,313.59,6.215,149,148.048,0.4,demonstration satellite appears,astra,dot_pop,y
+R07-14,R07_machines1,P5,314.75,7.375,177,149.209,0.8,power beam runs from the satellite to the ground,astra,scan_sweep,y
+R07-14,R07_machines1,P5,315.99,8.615,207,150.449,0.4,ground station ring lands,astra,dot_pop,y
+R07-15,R07_machines1,P7,65.31,0.518,12,154.977,0.6,two chip trays under numbered tamper seals,astra,card_in,y
+R07-15,R07_machines1,P7,65.57,0.778,19,155.237,0.9,the two inspectors cross over,astra,air_whoosh_soft,y
+R07-15,R07_machines1,P7,66.49,1.698,41,156.157,0.9,each ticks the other lab's chips one by one,elevenlabs paper (leave silent),pen_tick,y

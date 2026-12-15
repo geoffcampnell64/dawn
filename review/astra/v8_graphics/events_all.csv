@@ -1,5 +1,5 @@
 section,section_s,duration_s,event,class,world,light_pass_sound,note
-SECTION-A,0.0,1.9,"teacher at the board (clip, under the Part One card dissolve)",broll,charts,-,broll; B-roll: no sound in this pass
+SECTION-A,0.0,1.9,"teacher at the board (clip, under the Part One card dissolve)",broll,minds,-,broll; B-roll: no sound in this pass
 SECTION-A,1.88,1.6,production line clip,broll,machines,-,broll; B-roll: no sound in this pass
 SECTION-A,3.5,2.1,"welder clip, sparks",broll,charts,-,broll; B-roll: no sound in this pass
 SECTION-A,5.77,2.7,"voxels pour in 1 -> 1,000 as the camera pulls back (Powers of Ten)",astra,cubes,voxel_pour,render
@@ -50,7 +50,7 @@ SECTION-A,116.17,0.6,output axis zooms out (4 -> 40 h),astra,,air_whoosh,render;
 SECTION-A,117.51,0.6,axis zooms out again (-> 400 h),astra,,air_whoosh,render; trim 0.6 s
 SECTION-A,118.91,0.6,"axis zooms out (-> 1,800 h)",astra,,air_whoosh,render; trim 0.6 s
 SECTION-A,119.63,0.8,the week clock lands on Mon 09:00,astra,charts,tick_soft,render
-SECTION-A,120.11,1.3,a relay counts the 40 h blocks 1 -> 42,astra,cubes,counter_run,render
+SECTION-A,120.11,1.3,a relay counts the 40 h blocks 1 -> 42,astra,minds,counter_run,render
 SECTION-A,123.24,1.0,copies spread chip to chip across the field,astra,machines,shimmer,render; must end before 124.5 (crescendo); trim to 1.0 s
 SECTION-B,0.1,1.5,the film ruler draws across (2026-2042),astra,charts,line_draw,render
 SECTION-B,3.11,0.6,a pin drops on 2027,astra,charts,tick_soft,render
@@ -83,7 +83,7 @@ SECTION-B,55.24,1.6,"one cable to the internet, queries in, work out",astra,mind
 SECTION-B,56.14,1.0,one person's query pulses in,astra,minds,pulse_low,render
 SECTION-B,57.68,0.8,B8's first cube builds voxel by voxel,astra,cubes,voxel_pour,render
 SECTION-B,58.48,1.0,the cube completes,astra,cubes,cube_settle,render
-SECTION-B,60.25,0.9,AGI definition card fades up,astra,charts,paper_slide,render
+SECTION-B,60.25,0.9,AGI definition card fades up,astra,minds,paper_slide,render
 SECTION-B,64.8,3.28,the machines' ink voxels fill a cube beside the humans,astra,cubes,voxel_pour,render
 SECTION-B,68.08,1.0,"machines equal human thinking work (2 cubes) on ""2028""",astra,cubes,cube_settle,render
 SECTION-B,68.8,1.6,camera pulls out to the 15 x 15 square,astra,cubes,air_whoosh,render
@@ -110,7 +110,7 @@ SECTION-C,0.0,2.8,steel hall (clip),broll,cubes,-,broll; B-roll: no sound in thi
 SECTION-C,2.79,3.7,yellow robot arms assembling (clip),broll,machines,-,broll; B-roll: no sound in this pass
 SECTION-C,11.23,4.3,power plant at sunset (clip),skip:Astra actuator,charts,-,broll; B-roll: no sound in this pass
 SECTION-C,15.56,0.3,real car body shop (clip) before it shrinks,broll,charts,-,broll; B-roll: no sound in this pass
-SECTION-C,15.86,1.19,"the footage shrinks to a window, the code line of arms opens out",astra,machines,air_whoosh,render; start moved to the end of the footage
+SECTION-C,15.86,1.19,"the footage shrinks to a window, the code line of arms opens out",astra,machines,air_whoosh,render; trimmed clear of the footage
 SECTION-C,16.05,2.22,"KUKA arms appear one by one down the line to the horizon, each working",astra,machines,servo,render
 SECTION-C,19.37,1.5,"arms working, nearest ones close to camera",astra,machines,servo,render
 SECTION-C,21.8,1.2,cut to the voxel stadium; Apollo turntable rises in,astra,cubes,air_whoosh,render
@@ -256,7 +256,7 @@ P2B,8.22,1.2,the wall takes three new plates,astra,minds,clamp_snap,render; thre
 P2B,9.14,1.8,the rest of the tree keeps growing past it,astra,minds,relay_click,render
 P2B,11.14,12.58,"White House, Commerce, power plant, Pentagon (footage and photos)",broll,charts,-,broll; B-roll: no sound in this pass
 P2B,23.72,1.5,the node tree fans into five branches toward the danger line,astra,minds,relay_click,render
-P2B,24.79,1.6,rule 1 types onto the card,el-paper,charts,type_soft,render
+P2B,24.79,1.6,rule 1 types onto the card,el-paper,minds,type_soft,render
 P2B,25.72,0.6,encryption crosses the line; the clamp snaps on by itself,astra,minds,clamp_snap,render
 P2B,27.56,0.6,biology crosses; the clamp closes again,astra,minds,clamp_snap,render
 P2B,28.95,1.6,rule 2 types; the pace dial swings toward slow,el-paper,charts,type_soft,render
@@ -318,7 +318,7 @@ P2B,203.59,1.0,the gap ruler 2026-2032,astra,charts,line_draw,render
 P2B,203.88,0.6,the Pact's near-empty outline at today,astra,charts,tick_soft,render
 P2B,207.12,1.0,a bracket runs from today to the band,silent-text,charts,line_draw,render
 P2B,210.02,1.0,"the charter, open; the domestic leaf lights",el-paper,charts,paper_slide,render; page settle
-P2B,213.3,1.0,the domestic leaf's ember rule glows,astra,minds,pulse_low,render
+P2B,213.3,0.95,the domestic leaf's ember rule glows,astra,minds,pulse_low,render; trimmed clear of the footage
 P2B,214.25,15.77,"road crew, cashiers, box sealer; refinery and oil field (footage)",broll,charts,-,broll; box sealer is a machine with no sound of its own; B-roll: no sound in this pass
 P2B,230.02,1.2,the ruler returns: one 100% area of all work hours,astra,charts,line_draw,render
 P2B,233.55,1.6,people's share drains as machine work rises,astra,charts,tonal_rise,render
@@ -360,7 +360,7 @@ P3A,48.32,1.7,"the 17 strands squeeze into one 76,000-line bar",astra,,air_whoos
 P3A,51.69,1.5,ember reader dot crawls down the code,astra,minds,data_shimmer,"render; optional, very quiet"
 P3A,54.55,2.6,pull back out of the code to the Riemann frame,astra,,air_whoosh_soft,render
 P3A,57.33,1.9,Goldbach strand draws backwards from today to 1742 as the frame opens,astra,charts,chart_draw,render
-P3A,58.08,0.5,Binder title card in,silent-text,charts,card_in,render
+P3A,58.08,0.5,Binder title card in,silent-text,minds,card_in,render
 P3A,59.78,1.6,all 300 problem threads spring in across the river,astra,minds,data_shimmer,render; long under speech: keep it soft (auto -9)
 P3A,66.28,1.5,camera moves to the falls (May 2026),astra,,air_whoosh_soft,render
 P3A,66.5,2.4,"about 94 solved threads drop over the falls, a check on each end",astra,minds,dots_flurry,render; long under speech: keep it soft (auto -9)
@@ -419,14 +419,14 @@ P3B,38.17,1.1,reversal drive line draws (dashed),astra,charts,chart_draw,render
 P3B,40.2,0.6,"back to the push-back map, simulation moved on",astra,maps,air_whoosh_soft,render
 P3B,43.09,0.8,cleared land turns gold,astra,charts,swell_low,render
 P3B,45.8,2.3,children at school (Pixabay),broll,charts,-,broll; —
-P3B,48.1,0.48,"TB bacterium SEM, then the pill calendar card",astra,cubes,card_in,render; start moved to the end of the footage
+P3B,48.1,0.48,"TB bacterium SEM, then the pill calendar card",astra,minds,card_in,render; trimmed clear of the footage
 P3B,51.22,1.2,forecast regimen: 1-2 months of daily pills fill the calendar,astra,cubes,pill_cascade,render
 P3B,52.94,1.1,today's 4-6 months of pills fill in,astra,cubes,pill_cascade,render
 P3B,54.46,0.4,spinning flu virion in,astra,machines,air_whoosh_soft,render
 P3B,56.7,1.0,antibiotic classes pop onto the discovery timeline,astra,cubes,dots_flurry,render
 P3B,57.7,1.0,three forecast new classes appear after today,astra,charts,dot_pop,render
 P3B,60.79,11.6,a busy clinic (Pixabay footage),broll,charts,-,broll; —
-P3B,72.39,0.68,phone snaps into the telehealth board,astra,charts,card_in,render; start moved to the end of the footage
+P3B,72.39,0.68,phone snaps into the telehealth board,astra,charts,card_in,render; trimmed clear of the footage
 P3B,73.71,1.4,patient question types out on the phone,el-paper,charts,phone_tap,render
 P3B,77.11,1.0,"six AI specialists join, one by one",astra,charts,dots_flurry,render
 P3B,78.4,0.8,six record panels snap in,astra,charts,card_in,render
@@ -437,7 +437,7 @@ P3B,85.19,0.5,"finding lands: early kidney decline, GP visit booked",astra,chart
 P3B,86.66,5.0,generated bedside still at 3 a.m. (phone screen in code),broll,charts,-,broll; —
 P3B,86.7,0.4,parent's message appears on the phone,broll-overlay,charts,dot_pop,render (overlay on broll); quiet scene
 P3B,87.2,1.9,"replies arrive in Swahili, Hindi, Spanish",broll-overlay,charts,dot_pop,"render (overlay on broll); one soft pop per reply, 3 placements"
-P3B,91.66,0.4,watch and skin patch drawn in,astra,charts,card_in,render; start moved to the end of the footage
+P3B,91.66,0.4,watch and skin patch drawn in,astra,charts,card_in,render; trimmed clear of the footage
 P3B,94.27,0.4,wearer switches health sensing on,astra,charts,pen_tick,render
 P3B,94.91,2.0,nine live body traces snap in row by row,astra,minds,chart_draw,render
 P3B,97.24,1.2,glucose takes the frame,astra,,air_whoosh_soft,render
@@ -453,11 +453,11 @@ P3B,105.87,0.5,unknown sequence flagged; day counter stops at day 5,astra,charts
 P3B,110.18,4.6,air-handling units on a roof (photo),broll,charts,-,broll; HVAC hum
 P3B,115.42,6.6,two consultation clips,broll,charts,-,broll; —
 P3B,122.05,7.4,"endometriosis histology slide, slow push",broll,charts,-,broll; —
-P3B,129.45,0.57,calendar grid of ten years appears,astra,charts,card_in,render; start moved to the end of the footage
+P3B,129.45,0.57,calendar grid of ten years appears,astra,charts,card_in,render; trimmed clear of the footage
 P3B,130.18,1.5,her pain months fill in ember across the years,astra,charts,dots_flurry,render
 P3B,132.08,1.6,"appointments ringed one after another, each dismissed",astra,charts,pen_tick,render; place 3-4 ticks 0.27 s apart
 P3B,134.58,0.5,year 8: surgery finds endometriosis,el-paper,charts,stamp,render
-P3B,135.54,0.6,the AI version: one year card,astra,charts,card_in,render
+P3B,135.54,0.6,the AI version: one year card,astra,minds,card_in,render
 P3B,136.34,0.4,first visit taken seriously,astra,charts,pen_tick,render
 P3B,141.69,0.5,diagnosis in months lands,astra,charts,dot_pop,render
 P3B,143.92,1.6,"3,500 death dots fill in (1 dot = 100 women)",astra,charts,dots_flurry,render; long under speech: keep it soft (auto -9)
@@ -469,7 +469,7 @@ P3B,152.25,2.8,deaths fall steeply: dots drain away,astra,charts,dots_flurry,ren
 P3B,155.87,9.6,real angiogram and head CT (ring finds each lesion in code),broll,charts,-,broll; —
 P3B,164.74,0.8,four medicine names land beside a spinning molecule,broll-overlay,machines,dots_flurry,render (overlay on broll)
 P3B,165.07,2.8,blood-pressure cuff clip,broll,charts,-,broll; cuff pump and release hiss
-P3B,167.87,0.59,100 blood-pressure readings come up,astra,charts,card_in,render; start moved to the end of the footage
+P3B,167.87,0.59,100 blood-pressure readings come up,astra,charts,card_in,render; trimmed clear of the footage
 P3B,170.27,0.9,readings take their colour: 21 controlled,astra,charts,dots_flurry,render
 P3B,171.3,0.5,"controlled readings pulse; ""about 1 in 5"" lands",astra,charts,dot_pop,render
 P3B,175.89,1.0,controlled share rises to 1 in 2,astra,charts,dots_flurry,render
@@ -534,7 +534,7 @@ P4,94.62,0.6,the 10x10-cell module appears,astra,charts,card_in,render
 P4,96.22,1.2,8.6 of 100 cells light (under a tenth),astra,charts,dots_flurry,render
 P4,99.71,7.8,LUMI robot laying solar panels (Luminous Robotics footage),broll,machines,-,broll; robot arm servo and panel set-down
 P4,107.5,4.6,solar field footage,broll,charts,-,broll; —
-P4,112.1,0.78,map of Europe in; terminator starts sweeping,astra,maps,air_whoosh_soft,render; start moved to the end of the footage
+P4,112.1,0.78,map of Europe in; terminator starts sweeping,astra,maps,air_whoosh_soft,render; trimmed clear of the footage
 P4,113.46,2.0,the AI's forecast of the cloud fades in,astra,minds,data_shimmer,render
 P4,115.88,3.0,"power flows along the lines, shunted as clouds pass",astra,minds,network_pulse,render
 P4,120.17,6.2,sodium battery storage still (held),broll,charts,-,broll; inverter hum
@@ -620,7 +620,7 @@ P5,95.78,5.5,courier,broll,charts,-,broll; —
 P5,101.26,8.5,a carer at work,broll,charts,-,broll; —
 P5,109.75,6.0,steelworks,broll,charts,-,broll; industrial roar
 P5,115.73,9.1,molten iron pour,broll,charts,-,broll; pour roar
-P5,124.83,0.74,molten-oxide cell cutaway drawn in,astra,charts,card_in,render; start moved to the end of the footage
+P5,124.83,0.74,molten-oxide cell cutaway drawn in,astra,charts,card_in,render; trimmed clear of the footage
 P5,126.07,0.6,current switches on through the melt,astra,machines,swell_low,render
 P5,128.01,3.0,oxygen bubbles rise from the anode; iron collects,astra,machines,bubbling_flow,render
 P5,133.75,1.8,one cell becomes a line of six,astra,,air_whoosh_soft,render
@@ -651,7 +651,7 @@ P5,243.36,1.6,cell culture,broll,charts,-,broll; —
 P5,245.0,3.2,cultured meat in a pan,broll,charts,-,broll; sizzle
 P5,248.2,4.0,feedlot (F30),broll,charts,-,broll; —
 P5,250.75,1.6,80 battery cages appear (1 = a billion animals),broll-overlay,machines,dots_flurry,render
-P5,253.51,1.8,the cages dim from left to right,astra,machines,swell_low,render
+P5,253.51,1.03,the cages dim from left to right,astra,machines,swell_low,render; trimmed clear of the footage
 P5,254.54,9.2,"sorghum in sun, drip irrigation",broll,maps,-,broll; drip
 P5,263.75,4.0,Artemis II launch,broll,charts,-,broll; rocket roar
 P5,267.75,5.3,Orion and the Moon,broll,maps,-,broll; —
@@ -792,15 +792,15 @@ P7,67.21,0.4,each ticks the other seal,el-paper,charts,pen_tick,render
 P7,67.72,4.4,lineman restoring power lines (photo),broll,charts,-,broll; —
 P7,72.1,0.6,the letter slides in,el-paper,charts,paper_slide,render
 P7,72.7,1.6,"pen writes ""To my representative""",el-paper,charts,pen_write,render
-P7,74.41,0.6,the question card cuts in; words land on their words,astra,charts,card_in,render
+P7,74.41,0.6,the question card cuts in; words land on their words,astra,minds,card_in,render
 P7,86.13,0.6,the lab in building section appears,astra,charts,card_in,render
 P7,88.25,0.8,one person's report goes out of the building,el-paper,charts,paper_slide,render
 P7,91.21,2.0,the machine hall fills with racks; cool light rises through the floors,astra,cubes,swell_low,render
 P7,93.17,2.0,thirteen walk out together,astra,charts,dots_flurry,render; soft footfall-like plinks
-P7,105.03,1.2,the group of six pulls apart into two camps,astra,,air_whoosh_soft,render
-P7,106.91,1.5,the AI's statement card types itself between them,el-paper,charts,pen_write,render
-P7,108.27,1.2,the mediator's paper card beside it,el-paper,charts,paper_slide,render
-P7,108.87,1.0,approval discs land on each card,astra,cubes,dots_flurry,render
+P7,105.03,1.2,the group of six pulls apart into two camps,astra,minds,air_whoosh_soft,render
+P7,106.91,1.5,the AI's statement card types itself between them,el-paper,minds,pen_write,render
+P7,108.27,1.2,the mediator's paper card beside it,el-paper,minds,paper_slide,render
+P7,108.87,1.0,approval discs land on each card,astra,minds,dots_flurry,render
 P7,111.95,2.0,pull out to a wall of thousands of cards,astra,minds,air_whoosh_long,render
 P7,113.67,1.5,cards read one by one,el-paper,minds,paper_riffle,render
 P7,116.51,8.0,school / tutor footage,broll,charts,-,broll; —

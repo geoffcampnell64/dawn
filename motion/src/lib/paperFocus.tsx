@@ -1,9 +1,9 @@
 // Paper focus (14 Dec notes, D3: "a little too hard to read, especially on a phone ... make sure it's not too dramatic").
 // One shared layer for every paper shot (lib/paperTable, sectionA/PaperPages, p2a/Papers, open/PaperBeat). Same look; three additions:
 //   1. a gentle punch-in with each highlight: the camera eases in (0.8 s, starting just before the pen lands) until the highlighted
-//      line's letters reach about 40 px x-height at 1080p (XH), never more than the frame region allows (the whole lit phrase stays in
+//      line's letters reach about 34 px x-height at 1080p (XH; 40 before v8), never more than the frame region allows (the whole lit phrase stays in
 //      frame), never below the shot's own framing; it holds while the line is read and eases back out (or glides to the next line);
-//   2. the rest of the page dims (DIM, ~30 %) and softens (BLUR px at 1080p) with the same envelope; the lit line keeps a sharp band;
+//   2. the rest of the page dims (DIM, ~18 % since v8) and softens (BLUR px at 1080p) with the same envelope; the lit line keeps a sharp band;
 //   3. for the few lines the film most needs remembered, a light lift-out: after the sweep the phrase rises a little off the page in
 //      clean type (a paper slip with the same highlighter under the words) while the page dims a little more, then settles back.
 // Highlights are grouped: consecutive sweeps on one page that follow within GAP s and still fit the region at the target size
@@ -12,15 +12,22 @@ import React from 'react';
 import {AbsoluteFill, interpolate} from 'remotion';
 import {easeInOut, F_ARCHIVE} from './theme';
 
-export const XH = 40, DIM = 0.3, DIM_LIFT = 0.5, BLUR = 2.2;
-const RISE = 1.2, LEAD = 0.7, HOLD = 1.1, FALL = 1.0, GAP = 1.3, KMAX = 2.4, MERGE_XH = 22;   // KMAX: never more than 2.4x the shot's own framing
+// v8 (Geoff 15 Dec, paper survey G): "some of the paper movements are too dramatic": a gentler push (KMAX 2.4 -> 1.6, XH 40 -> 34),
+// slower in and out (RISE 1.2 -> 1.6, LEAD 0.7 -> 1.0, FALL 1.0 -> 1.3) and a lighter dim (DIM 0.3 -> 0.18, BLUR 2.2 -> 1.0)
+export const XH = 34, DIM = 0.18, DIM_LIFT = 0.5, BLUR = 1.0;
+const RISE = 1.6, LEAD = 1.0, HOLD = 1.1, FALL = 1.3, GAP = 1.3, KMAX = 1.6, MERGE_XH = 22;   // KMAX: never more than 1.6x the shot's own framing
+// v8 (Geoff 15 Dec, paper survey G2): a stroke with `xh: NOPUNCH` lights in place at the shot's own framing: no punch, no dim, so a
+// date or header lights while the title stays in frame (such strokes are left out of the focus groups; the page still draws them)
+export const NOPUNCH = 999;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const io = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {...clamp, easing: easeInOut});
 
 export type FPage = {x: number; y: number; w: number; rot: number; pw: number; ph: number};      // on the table; page image px size
 export type FLine = {page: number; x: number; y: number; w: number; h: number; t: number; d: number; xh?: number};
-export type FLift = {page: number; y: number; text: string; hold?: number};                      // the group on `page` containing y
-export type FGroup = {page: number; x0: number; y0: number; x1: number; y1: number; t0: number; t1: number; xh: number; lift?: FLift; tIn: number; tOut: number; fall: number};
+// v8 (Geoff 15 Dec, paper survey G3): `early` rises with the sweep (the group's t0) instead of after it, and holds to the shot's end
+// (no fall into the cut: pass the shot end to groupLines / PaperTable `end`)
+export type FLift = {page: number; y: number; text: string; hold?: number; early?: boolean};      // the group on `page` containing y
+export type FGroup = {page: number; x0: number; y0: number; x1: number; y1: number; t0: number; t1: number; xh: number; lift?: FLift; tIn: number; tOut: number; fall: number; toEnd?: boolean};
 export type Cam = {x: number; y: number; k: number};
 export type Region = [number, number, number, number];                                          // screen px: x0, y0, x1, y1
 export const FULL: Region = [70, 110, 1850, 860];
@@ -33,7 +40,7 @@ export const pageToTable = (p: FPage, px: number, py: number) => {
 
 /** group a shot's highlight sweeps into focus targets (sorted by time) */
 export const groupLines = (pages: FPage[], lines: FLine[], region: Region = FULL, lifts: FLift[] = [], shotEnd = 1e9, shotStart = -1e9): FGroup[] => {
-  const ls = [...lines].sort((a, b) => a.t - b.t), out: FGroup[] = [];
+  const ls = lines.filter((l) => (l.xh ?? 0) < NOPUNCH).sort((a, b) => a.t - b.t), out: FGroup[] = [];   // v8 (survey G2): NOPUNCH strokes stay out of the focus
   const rw = region[2] - region[0], rh = region[3] - region[1];
   for (const l of ls) {
     const xh = l.xh ?? 0.41 * l.h, g = out[out.length - 1], s = pages[l.page].w / pages[l.page].pw;
@@ -50,13 +57,15 @@ export const groupLines = (pages: FPage[], lines: FLine[], region: Region = FULL
     }
     out.push({page: l.page, x0: l.x, y0: l.y, x1: l.x + l.w, y1: l.y + l.h, t0: l.t, t1: l.t + l.d, xh, tIn: 0, tOut: 0, fall: FALL});
   }
-  // a lift-out rises after the LAST lit piece of its passage on that page (the whole phrase has been read by then)
-  for (const lf of lifts) { const gs = out.filter((q) => q.page === lf.page && q.y1 >= lf.y - 2); const g = gs[gs.length - 1]; if (g) g.lift = lf; }
+  // a lift-out goes with the FIRST group on its page that contains its line (v8, Geoff 15 Dec, paper survey G3: the last group with
+  // y1 >= y picked a later passage on the same page, so the P2B slip rose after the narrator had moved on)
+  for (const lf of lifts) { const g = out.find((q) => q.page === lf.page && q.y0 <= lf.y + 2 && q.y1 >= lf.y - 2); if (g) g.lift = lf; }
   out.forEach((g) => { g.tIn = Math.max(g.t0 - LEAD, shotStart); });                 // a shot that opens on a sweep starts still, then eases in
   out.forEach((g, i) => {
-    const want = g.t1 + (g.lift ? 0.25 + (g.lift.hold ?? 1.9) + 0.5 : HOLD), nx = out[i + 1];
+    const want = g.lift?.early ? 1e9 : g.t1 + (g.lift ? 0.25 + (g.lift.hold ?? 1.9) + 0.5 : HOLD), nx = out[i + 1];
     // a lift-out may hold past the next line's lead-in (up to just before its sweep); the next punch-in then starts from it
     g.tOut = Math.min(want, nx ? (g.lift ? nx.t0 - 0.2 : nx.tIn) : 1e9, shotEnd);
+    g.toEnd = !!g.lift?.early && g.tOut >= shotEnd;                                       // v8 (survey B11): held to the cut, no fall
     if (nx && nx.tIn < g.tOut) nx.tIn = g.tOut;
     g.fall = nx && nx.tIn <= g.tOut + 0.01 ? RISE : FALL;                               // a glide into the next line: complementary ramps
   });
@@ -91,8 +100,8 @@ export const focusAt = (pages: FPage[], gs: FGroup[], base: Cam, t: number, regi
   const k = Math.exp(Math.log(base.k) * (1 - f) + Math.log(kf) * f);
   const cam = {x: base.x + (x - base.x) * f, y: base.y + (y - base.y) * f, k};
   let lift = 0, liftG: FGroup | undefined;
-  gs.forEach((g) => { if (!g.lift) return; const a = g.t1 + 0.2, b = g.tOut - 0.05;
-    const v = Math.min(io(t, a, a + 0.5), 1 - io(t, b - 0.5, b)); if (v > lift) { lift = v; liftG = g; } });
+  gs.forEach((g) => { if (!g.lift) return; const a = g.lift.early ? g.t0 : g.t1 + 0.2, b = g.tOut - 0.05;   // v8 (survey G3): `early` rises with the sweep
+    const v = Math.min(io(t, a, a + 0.5), g.toEnd ? 1 : 1 - io(t, b - 0.5, b)); if (v > lift) { lift = v; liftG = g; } });
   return {cam, f, w, lift, liftG};
 };
 

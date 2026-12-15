@@ -6,11 +6,11 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {easeInOut, FPS, H, W} from '../lib/theme';
 import {HandHighlight} from '../lib/handHighlight';
-import {FLine, FPage, Focus, FocusPage, TableDim, camTransform, focusAt, groupLines} from '../lib/paperFocus';
+import {BLUR, DIM, FLine, FPage, Focus, FocusPage, NOPUNCH, TableDim, camTransform, focusAt, groupLines, pageToTable} from '../lib/paperFocus';
 
 const Page: React.FC<{src: string; x: number; y: number; w: number; rot: number; z: number; fo?: Focus; camK?: number}> = ({src, x, y, w, rot, z, fo, camK = 1}) => (
   <Img src={staticFile(src)} style={{position: 'absolute', left: x, top: y, width: w, transform: `rotate(${rot}deg)`, zIndex: z,
-    boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)', filter: `brightness(${0.96 * (1 - 0.3 * (fo?.f ?? 0))}) contrast(1.02)${fo && fo.f > 0 ? ` blur(${(2.2 * fo.f / camK).toFixed(2)}px)` : ''}`}} />
+    boxShadow: '0 30px 60px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.5)', filter: `brightness(${0.96 * (1 - DIM * (fo?.f ?? 0))}) contrast(1.02)${fo && fo.f > 0 ? ` blur(${(BLUR * fo.f / camK).toFixed(2)}px)` : ''}`}} />
 );
 
 // page 1's title, in page pixels (1275 x 1650 scan): the two lines a highlighter sweeps across
@@ -33,15 +33,19 @@ const Page1: React.FC<{x: number; y: number; w: number; rot: number; hl: number;
 };
 
 // 14 Dec (D3): the title's two lines get the film's gentle punch-in and the dim/blur of the rest (lib/paperFocus). The old push (1 -> 1.55
-// about 50 % 30 %) is the base camera; the focus grows the lit title toward ~36 px x-height (the line's width caps it) and eases back.
+// about 50 % 30 %) is the base camera; the focus grows the lit title toward ~36 px x-height (the line's width caps it) and eases back. (Superseded in v8: see below.)
 const P1: FPage = {x: 460, y: 150, w: 1000, rot: -2, pw: 1275, ph: 1650};
-const LINES: FLine[] = HL.map((r, i) => ({page: 0, ...r, t: 0.5 + i * 0.64, d: 0.8}));   // the sweeps below: hl*2 - i*0.8 over 1.6 s from 0.5 s
+// v8 (Geoff 15 Dec, paper survey B01): both title lines light in place (xh: NOPUNCH): no punch, no dim, the title and date stay in frame
+const LINES: FLine[] = HL.map((r, i) => ({page: 0, ...r, t: 0.5 + i * 0.64, d: 0.8, xh: NOPUNCH}));   // the sweeps below: hl*2 - i*0.8 over 1.6 s from 0.5 s
+// v8 (survey B01): the shot opens already framed on the page head (title, authors, "September 2026": page y ~200-460) at 1.55x and
+// only pushes slowly (1.55 -> 1.67x), leaning a little onto the title; the cut stays locked on "Several" (OpeningFull CUT.paper)
+const HEAD0 = pageToTable(P1, 648, 345), HEAD1 = pageToTable(P1, 648, 318);
 export const PaperBeat: React.FC = () => {
   const f = useCurrentFrame(), {durationInFrames} = useVideoConfig(), u = easeInOut(f / Math.max(1, durationInFrames - 1));
-  const k = 1.0 + 0.55 * u, tx = -40 * u, ty = 60 * u;                          // push in on the title
+  const k = 1.55 + 0.12 * u;                                                  // v8 (survey B01): was 1.0 + 0.55u from the whole table
   const hl = Math.max(0, Math.min(1, ((f - (f % 2)) / FPS - 0.5) / 1.6));   // C4: the sweep on twos                  // the highlighter lands on "researchers" (0.52 s in) and sweeps the title
   const gs = React.useMemo(() => groupLines([P1], LINES, undefined, [], durationInFrames / FPS, 0), [durationInFrames]);
-  const O = {x: 960, y: 324}, base = {x: O.x + (960 - O.x - tx) / k, y: O.y + (540 - O.y - ty) / k, k};
+  const base = {x: HEAD0.x + (HEAD1.x - HEAD0.x) * u, y: HEAD0.y + (HEAD1.y - HEAD0.y) * u, k};
   const fo = focusAt([P1], gs, base, f / FPS), camK = fo.cam.k;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     <TableDim fo={fo} />
