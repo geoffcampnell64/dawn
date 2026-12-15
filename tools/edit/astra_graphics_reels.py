@@ -424,7 +424,8 @@ def plan():
             zf = [f for f in zf if int(f.stem.rsplit('_', 1)[1]) / FPS <= z['a'] + pic_shift(z['section'], z['a']) + 1e-3]
             evs = [dict(section=z['section'], t=round(z['a'] + x[0], 3), d=x[1], event=x[2], light_sid='-', under_speech='y', note=bname.lower(),
                         cls='silent-text' if len(x) > 3 else 'astra', world=z['world']) for x in z['events']]
-            zs.append(dict(render=zf[-1].relative_to(ROOT).as_posix() if zf else None, section=z['section'], a=round(z['a'], 4), b=round(z['b'], 4),
+            fa_, fb_ = round(z['a'] * FPS) / FPS, round(z['b'] * FPS) / FPS          # whole frames
+            zs.append(dict(render=zf[-1].relative_to(ROOT).as_posix() if zf else None, section=z['section'], a=round(fa_, 4), b=round(fb_, 4),
                            ev=[e for e in evs if e['cls'] == 'astra'], el=[e for e in evs if e['cls'] != 'astra'], world=z['world'], label=z['label'], kind=z['kind']))
         add(zs, base, bname)
     for sg in S:                              # picture: a span render of the current code when one covers the segment
