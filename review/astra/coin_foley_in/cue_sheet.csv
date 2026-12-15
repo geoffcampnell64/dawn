@@ -1,0 +1,44 @@
+segment,name,segment_s,reel_s,type,isolated_peak_dBFS,sample_peak_segment_s
+1,open,0.45,2.45,nail scrape and release,-21,0.449583
+1,open,0.45,2.45,steel release,-10,0.474167
+1,open,0.5,2.5,edge flutter,-34,0.508229
+1,open,0.531,2.531,face reflection,-37,0.531
+1,open,0.62,2.62,upward displacement,-26,0.62
+1,open,0.875,2.875,edge flutter,-32,0.875
+1,open,1.541667,3.541667,edge flutter,-34,1.541667
+1,open,1.56,3.56,tumble air,-42,1.56
+1,open,1.791667,3.791667,edge flutter,-36,1.820438
+1,open,2.833333,4.833333,edge flutter,-37,2.833333
+1,open,3.041667,5.041667,edge flutter,-39,3.041667
+1,open,3.541667,5.541667,edge flutter,-42,3.541667
+1,open,5.4,7.4,suspended air,-57,5.4
+1,open,6.125,8.125,edge flutter,-49,6.116292
+1,open,8.291667,10.291667,edge flutter,-55,8.291667
+2,c12,0.625,17.025,edge flutter,-36,0.625
+2,c12,2.041667,18.441667,edge flutter,-34,2.041667
+2,c12,2.13,18.53,rotation,-41,2.13
+2,c12,2.99,19.39,face reflection,-49,2.99
+2,c12,4.04,20.44,face reflection,-49,4.04
+2,c12,6.625,23.025,edge flutter,-38,6.625
+2,c12,7.041667,23.441667,edge flutter,-42,7.041667
+2,c12,7.5,23.9,edge flutter,-46,7.5
+2,c12,7.83,24.23,dawn air,-23.5,7.83
+3,p2b,1.208333,29.016333,edge flutter,-33,1.208333
+3,p2b,2.33,30.138,face reflection,-45,2.33
+3,p2b,2.44,30.248,rotation,-39,2.44
+3,p2b,4.46,32.268,approach flutter,-37,4.46
+3,p2b,4.89,32.698,approach flutter,-34,4.89
+3,p2b,5.16,32.968,approach flutter,-31,5.16
+3,p2b,5.192,33.0,near pass,-20,5.197208
+3,p2b,5.34,33.148,approach flutter,-30,5.34
+3,p2b,6.625,34.433,edge flutter,-39,6.625
+3,p2b,6.98,34.788,planet air,-24,6.98
+4,p3b,1.875,40.433,edge flutter,-34,1.875
+4,p3b,3.41,41.968,rotation,-42,3.41
+4,p3b,4.09,42.648,face reflection,-49,4.09
+4,p3b,6.916667,45.474667,edge flutter,-29,6.916667
+4,p3b,7.98,46.538,face reflection,-48,7.98
+5,p7,0.27,50.453,face reflection,-45,0.27
+5,p7,1.02,51.203,limb rotation,-39,1.02
+5,p7,2.61,52.793,rim turning,-36,2.61
+5,p7,4.317,54.5,exit,-23.5,4.304896

@@ -29,7 +29,14 @@ for e in "${order[@]}"; do set -- $e; f=$(newest $1 $2)
   n=$((n+1))
 done
 cat_in=""; for ((i=0;i<n;i++)); do cat_in+="[v$i][a$i]"; done
-graph="${fv}${fa}${cat_in}concat=n=$n:v=1:a=1[v][a]"   # the film ends on COIN-END's own cut to black (no hold, no fade)
+graph="${fv}${fa}${cat_in}concat=n=$n:v=1:a=1[v][a]"
+# v3.3 (15 Dec): the Foley track (Geoff's Astra coin Foley, sfx/foley_v5) is mixed in BEFORE loudness normalisation, at film times
+# from this manifest (tools/edit/foley_track.py). FOLEY=0 turns it off.
+FX=""
+if [ "${FOLEY:-1}" != 0 ] && python3 -I tools/edit/foley_track.py $OUT/manifest_$stamp.txt $OUT/_foley_$stamp.wav >> $OUT/manifest_$stamp.txt; then
+  inputs+=(-i $OUT/_foley_$stamp.wav); FX="[$n:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[fx]"
+  graph="${fv}${fa}${cat_in}concat=n=$n:v=1:a=1[v][a0];${FX};[a0][fx]amix=inputs=2:normalize=0:duration=first[a]"
+fi   # the film ends on COIN-END's own cut to black (no hold, no fade)
 # v3.2 (14 Dec, visual tells D1, the look bible's "one grain pass"): one luma grain over the whole film, at the master encode.
 # Temporal uniform grain, strength GRAIN_S (default 7 at 1080p). True black stays black (house rule: black never lifted): the grain
 # is masked out below luma 18 and ramps in fully by luma 36, so it lives in lines, fills, plates and footage. FILM_GRAIN=0 turns it off.
@@ -40,7 +47,8 @@ if [ "${FILM_GRAIN:-1}" != 0 ]; then
 fi
 # pass 1: measure loudness of the joined mix (audio only)
 acat=""; for ((i=0;i<n;i++)); do acat+="[a$i]"; done
-meas=$(ffmpeg -hide_banner -nostats "${inputs[@]}" -filter_complex "${fa}${acat}concat=n=$n:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json[o]" -map "[o]" -f null - 2>&1 | sed -n '/^{/,/^}/p')
+if [ -n "$FX" ]; then MCHAIN="${fa}${acat}concat=n=$n:v=0:a=1[m0];${FX};[m0][fx]amix=inputs=2:normalize=0:duration=first,loudnorm="; else MCHAIN="${fa}${acat}concat=n=$n:v=0:a=1,loudnorm="; fi
+meas=$(ffmpeg -hide_banner -nostats "${inputs[@]}" -filter_complex "${MCHAIN}I=-16:TP=-1.5:LRA=11:print_format=json[o]" -map "[o]" -f null - 2>&1 | sed -n '/^{/,/^}/p')
 mi=$(echo "$meas" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_i'],d['input_tp'],d['input_lra'],d['input_thresh'],d['target_offset'])")
 read MI MTP MLRA MTH OFF <<< "$mi"
 echo "loudness in: I=$MI TP=$MTP LRA=$MLRA" | tee -a $OUT/manifest_$stamp.txt
@@ -56,6 +64,6 @@ dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $M | tr -d ',[:
 vb=$(python3 -c "print(int(370e6*8/$dur/1000)-112)")k
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 1 -passlogfile $OUT/_p2 -preset medium -an -f null /dev/null
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 2 -preset medium -passlogfile $OUT/_p2 -c:a aac -b:a 112k -movflags +faststart $OUT/Dawn_${stamp}_720p.mp4
-rm -f $OUT/_p2*
+rm -f $OUT/_p2* $OUT/_foley_*.wav
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=960:-2 -c:v libx264 -crf 29 -preset veryfast -c:a aac -b:a 96k -movflags +faststart $OUT/Dawn_${stamp}_960.mp4
 echo "done $M ${dur}s" | tee -a $OUT/manifest_$stamp.txt
