@@ -173,7 +173,9 @@ export const Quantum: React.FC = () => {
   const y = -160 - u * (Hh - 1080 - 900);
   const sweep = -0.3 + 1.6 * ((t - a) / (b - a));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <div style={{position: 'absolute', left: 960 - 0.47 * Wd, top: y, width: Wd, height: Hh}}>
+    {/* QA phase 0 (16 Dec): the crane moves by transform, not `top` (stutter audit §8: `top` snapped to whole pixels, so the slow
+        end of the ease stepped 0-1-1-1-1-0 px per frame, measured on rendered frames) */}
+    <div style={{position: 'absolute', left: 960 - 0.47 * Wd, top: 0, transform: `translate3d(0, ${y}px, 0)`, width: Wd, height: Hh}}>
       <Img src={staticFile('p3a/fridge.jpg')} style={{width: '100%', height: '100%', filter: 'contrast(1.08) brightness(0.92)'}} />
       <div style={{position: 'absolute', inset: 0, background: `linear-gradient(105deg, rgba(0,0,0,0) ${sweep * 100 - 18}%, rgba(255,240,220,0.13) ${sweep * 100}%, rgba(0,0,0,0) ${sweep * 100 + 18}%)`, mixBlendMode: 'screen'}} />
     </div>

@@ -37,7 +37,7 @@ P7-3b      P7         at film  2591.99 s  gain  -13.5 dB  median  17.5 dB  fails
 --- stingers music/stingers_v8.json
 S1@B       SECTION-B  at film   278.03 s (62.20-69.70)  gap   gain  -10.3 dB  vref -22.8 LUFS, bed -40.8, cap -36.3, fader -2.8..+0.0 dB, tail -0.0 dB from 64.60  rider  0.0 dB
 S2a@C      SECTION-C  at film   438.26 s (94.30-100.64)  under gain   -5.0 dB  median 15.4 dB (lift +1.5)  rider  1.9 dB
-S2b@P2A    P2A        at film   551.07 s (96.40-114.15)  arc   gain  -16.6 dB  vref -24.0/-24.1 LUFS, swell to 13.5 dB under the voice (98.27-98.95), sustain 15.5 dB under from 100.40, fade out from 112.15, swell offset -9.8 dB  rider  0.0 dB
+S2b@P2A    P2A        at film   551.07 s (96.40-114.15)  arc   gain  -18.1 dB  vref -24.0/-24.1 LUFS, swell to 13.5 dB under the voice (98.27-98.95), sustain 17.0 dB under from 100.40, fade out from 112.15, swell offset -8.3 dB  rider  0.0 dB
 S3@P2A     P2A        at film   571.27 s (116.60-120.40)  gap   gain  -29.5 dB  vref -22.9 LUFS, bed -40.9 (dry: voice - target), cap -36.4, fader +0.0..+0.0 dB, tail -0.0 dB from 119.54  rider  0.0 dB
 S4@P2B     P2B        at film   752.15 s (70.90-76.40)  gap   gain  -23.7 dB  vref -24.4 LUFS, bed -43.4, cap -38.9, fader +0.0..+0.5 dB, tail -0.0 dB from 73.99  rider  0.0 dB
 S5@P3B     P3B        at film  1423.25 s (214.38-220.78)  under gain   -8.0 dB  median 17.1 dB (lift +1.5)  rider  4.6 dB

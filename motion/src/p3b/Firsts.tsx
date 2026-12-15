@@ -99,7 +99,9 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
       const x = xOf(i); if (x < -PW || x > W + PW) return null;
       const on = fade(s, p.t - 0.5, p.t), past = fade(s, (PANELS[i + 1]?.t ?? 999) - 0.4, (PANELS[i + 1]?.t ?? 999) + 0.4);
       const lit = 0.35 + 0.65 * on - 0.4 * past, k = 1.0 + 0.06 * Math.max(0, Math.min(1, (s - p.t + 1) / 8));
-      return <div key={i} style={{position: 'absolute', left: x - PW / 2, top: Y0, width: PW, height: PH, overflow: 'hidden', opacity: Math.max(0.15, lit),
+      // QA phase 0 (16 Dec): placed by transform, not `left`: Chrome snapped `left` to whole pixels, so at the 40 px/s card drift the
+      // panels stepped 1-2-2 px per frame against the rail's smooth 1.7 (measured on rendered frames); translate3d keeps the sub-pixel
+      return <div key={i} style={{position: 'absolute', left: 0, top: Y0, transform: `translate3d(${x - PW / 2}px, 0, 0)`, width: PW, height: PH, overflow: 'hidden', opacity: Math.max(0.15, lit),
         outline: `1.5px solid ${on > 0.5 && past < 0.5 ? EMBER : 'rgba(245,230,222,0.25)'}`}}>
         <div style={{width: '100%', height: '100%', transform: `scale(${k})`}}>
           {p.vid ? <VidPanel p={p} at={at} s={s} /> : <Img src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}

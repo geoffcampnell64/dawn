@@ -94,7 +94,9 @@ export const SwarmSea: React.FC<{at: number}> = ({at}) => {
 export const Autonomy: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   return <AbsoluteFill>
-    <Clip src="p2a/perdix.mp4" push={0} origin="50% 50%" />
+    {/* QA phase 0 (16 Dec): perdix.mp4 is 137 frames, the paced L46a shot 140: it held its last frame for 3 frames before the cut.
+        perdix_s24.mp4 = the same file with 3 motion-compensated midpoints at its stillest frames (review/stutter/tools/make_s24.py sparse) */}
+    <Clip src="p2a/perdix_s24.mp4" push={0} origin="50% 50%" />
     {/* v8 credits (audit D13): trimmed, bottom-left; the full Perdix credit (DVIDS 103983712) is in the description */}
     <Caption credit o={u01(t, at + 0.6, at + 1.1)} since={t - at - 0.6} t="DoD Directive 3000.09 (2023) · footage: US DoD" />
   </AbsoluteFill>;

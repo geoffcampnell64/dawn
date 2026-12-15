@@ -114,7 +114,9 @@ const SHOTS: Shot[] = [
   // L88 (14 Dec): "None of these cures arrives on its own. They come in the runs where the agreements were made before 2030." A quiet hold on
   // the film's coin: the approved Section C turn (public/sectionC/c12_coin.mp4, the same render, not regenerated), no text; the runs are
   // the simulation's, so the SIMULATION tag. (+2 s tail)
-  {at: L88_AT, end: END_V03, el: () => <><Clip src="sectionC/c12_coin.mp4" from={0} push={0.02} /><SimTag at={L88_AT} /></>},
+  // QA phase 0 (16 Dec): c12_coin.mp4 is 197 frames since the 14 Dec P1 pacing; this shot is 207, so it froze for its last 10 frames.
+  // p3b/coin_l88.mp4 is the same cut of the same render, run on to 207 frames (tools/edit/coin_l88.py; frame 0 identical).
+  {at: L88_AT, end: END_V03, el: () => <><Clip src="p3b/coin_l88.mp4" from={0} push={0.02} /><SimTag at={L88_AT} /></>},
 ];
 
 // heart / body: which version of the two medical-imaging shots (14 Dec); defaults are the real-imaging versions

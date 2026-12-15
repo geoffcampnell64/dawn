@@ -40,6 +40,21 @@ export const settle = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 -
 export const drift = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 export const twos = (s: number) => Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS;      // quantise a time (s) to 12 fps
 export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      // span time on twos (useT for drawings)
+// QA phase 0 (16 Dec): the calendar marker (Pacing, Delay) as a continuous position. Calendar pages: 30 day cells in six columns of
+// five (21 px), the page `step` px apart, its first column at x0 + 5. The old marker sat on Math.ceil(days / 5) columns of an integer
+// day count, so it jumped 21 px every 2-3 frames (stutter audit §8: P2B 57.3-59.7 s, a repeat every 6). Here `d` is the fractional
+// day count from d0 (the marker's start) to dEnd (its last integer day); the marker glides on the fill front and lands exactly where
+// the old one rested (dEnd rounded up to a whole column, or the page's last column on a page boundary). Before the first day and
+// across each page gap it eases over one day. `pre` = its x before any day is filled (only used when d0 = 0).
+export const calFront = (x0: number, step: number, d: number, d0: number, dEnd: number, pre: number) => {
+  const r0 = dEnd % 30, land = r0 === 0 ? dEnd : dEnd - r0 + 5 * Math.ceil(r0 / 5);
+  const dp = dEnd > d0 ? d0 + (Math.min(d, dEnd) - d0) * (land - d0) / (dEnd - d0) : d0;
+  if (dp <= 0) return pre;
+  const m = Math.ceil(dp / 30) - 1, r = dp - 30 * m, x = x0 + m * step + 5 + 21 * r / 5;
+  if (r >= 1) return x;
+  const from = m === 0 ? pre : x0 + (m - 1) * step + 5 + 126, to = x0 + m * step + 5 + 21 / 5;
+  return from + (to - from) * r;
+};
 
 // small mono source caption. G9 (docs/viz_audit.md §5, 11 Dec): out of the subtitle band. Default: one line under the
 // title block, top-left (x 110, y 172; titles and footage labels sit at x 110, y 64). `tr`: top-right, right-aligned under
