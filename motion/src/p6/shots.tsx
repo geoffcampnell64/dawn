@@ -17,7 +17,7 @@ import {Boulder, Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, S
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const Todo = (label: string): React.FC => () => <AbsoluteFill style={{background: '#000', color: '#777', fontFamily: F_MACHINE, fontSize: 30, alignItems: 'center', justifyContent: 'center'}}>{label}</AbsoluteFill>;
 const at = (a: number, El: React.FC<{at: number}>): React.FC => () => <El at={a} />;
-export const HOLD_FULL_LOOP = true;
+export const HOLD_FULL_LOOP = false;
 const STONE_END = Math.round((cue('L131', 'rocks') + 12.0) * 24) / 24;   // the turn: 288 frames from "rocks"
 const QUARRY_CUT = cue('L133', 'robot-built') - 0.3;                          // 14 Dec (b): the quarry clip's cut (P6-026a/b)
 

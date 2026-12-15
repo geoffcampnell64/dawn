@@ -31,7 +31,7 @@ const cellEnd = (f: number): Pt => { const c = at('cell', f, CENTRE), l = at('ce
 
 // Labels and caption: kept per the v04 brief. NOTE main's 14 Dec labels audit (review/notes_1214/labels_audit.md) marks all four
 // callouts and the caption REMOVE; set LABELS = false to follow it (the render needs no change either way).
-const LABELS = false;
+const LABELS = true;
 // text rows (px): the labels' leaders run vertically from their part to a fixed row, so the text slides only sideways
 const ROW = {motor: 160, encoder: 330, gear: 800};
 

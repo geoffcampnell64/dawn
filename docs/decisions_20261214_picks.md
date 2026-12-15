@@ -53,3 +53,4 @@ Still open on the page: the ending, the chart fixes as a whole, the text edits, 
 - Oak Ridge (P2B Weights/Hall): Geoff 15 Dec 'remove the light shine' -> plain linear push 1.00->1.04 only.
 - Alaska dividend (P2B Pfd): Geoff 15 Dec picked A, gold (warm fill, engraved lines, no medallion) = pfdLook default.
 - Sun-lens reconstructed planet = the MJ eyeball ocean world (Geoff 15 Dec 'yes'); motion/public/p7/sgl_planet.png built from gen/mj/batch4/P7-023_exoplanet_preview.webp (eye centred, disc + limb + amber rim); rebuild from the full-res MJ file when Geoff sends it.
+- 15 Dec (Geoff): basalt loupe NOT held over the river shot (HOLD_FULL_LOOP = false: river-to-sea shot kept, ~3 s of the turn); actuator part labels KEPT (LABELS = true); paper highlights that don't pass the phone check accepted (the narration reads them); languages map OK (key 44 % Ethnologue, dots Glottolog, caption says so).
