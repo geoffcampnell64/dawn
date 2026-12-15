@@ -1,0 +1,497 @@
+section,time_s,duration_s,event,sound_id,gain_db,under_speech,note
+P3A,8.78,2.4,"200 machine cubes land row by row on the floor grid (one layer, 20 x 10)",cube_cascade,-9,y,render; long under speech: keep it soft (auto -9)
+P3A,11.36,0.6,people's first cube lands (ember),cube_land,-3,y,"render; short hit under ""the people"""
+P3A,11.68,0.6,people's second cube lands,cube_land,-6,y,render
+P3A,13.25,3.3,La Palma observatory over the cloud sea (time-lapse footage),-,,y,broll; wind over the cloud sea
+P3A,16.89,3.0,Riemann strand draws 1859 to today on a still frame,chart_draw,-9,y,render
+P3A,21.05,0.4,Nov 2026 marker and axis tag land,dot_pop,-12,y,render
+P3A,33.35,2.0,"""had been open since 1859"": a bright pulse runs along the strand",network_pulse,-12,y,render
+P3A,36.59,1.6,push into the end of the Riemann strand (zoom 2.2x to 5x),air_whoosh_soft,-9,y,render
+P3A,37.38,0.9,17 strands of code grow down in a quick cascade,data_shimmer,-9,y,render
+P3A,38.02,0.4,"""17,000,000"" snaps in",dot_pop,-9,y,render
+P3A,44.24,1.2,white check line sweeps down the 17 strands,scan_sweep,-9,y,render
+P3A,45.30,0.5,big mint check mark is drawn: proof confirmed,pen_tick,-3,y,render; key beat; short
+P3A,48.32,1.7,"the 17 strands squeeze into one 76,000-line bar",air_whoosh_soft,-12,y,render
+P3A,51.69,1.5,ember reader dot crawls down the code,data_shimmer,-15,y,"render; optional, very quiet"
+P3A,54.55,2.6,pull back out of the code to the Riemann frame,air_whoosh_soft,-9,y,render
+P3A,57.33,1.9,Goldbach strand draws backwards from today to 1742 as the frame opens,chart_draw,-9,y,render
+P3A,58.08,0.5,Binder title card in,card_in,-12,y,render
+P3A,59.78,1.6,all 300 problem threads spring in across the river,data_shimmer,-9,y,render; long under speech: keep it soft (auto -9)
+P3A,66.28,1.5,camera moves to the falls (May 2026),air_whoosh_soft,-12,y,render
+P3A,66.50,2.4,"about 94 solved threads drop over the falls, a check on each end",dots_flurry,-9,y,render; long under speech: keep it soft (auto -9)
+P3A,68.95,0.4,"""almost a third"" figure lands",dot_pop,-9,y,render
+P3A,71.49,0.6,"""32 of the top 100"": ranks beyond 100 dim",swell_low,-12,y,render
+P3A,73.55,1.0,1992-2025 vs May-Nov 2026 spans drawn on the axis,chart_draw,-12,y,render
+P3A,77.34,1.0,the river recedes behind the careers grid,air_whoosh_soft,-12,y,render
+P3A,81.12,1.0,"300 career figures fill the grid (12,000 researcher-years)",dots_flurry,-9,y,render
+P3A,82.52,1.3,"the grid grows on to 875 figures (35,000)",dots_flurry,-9,y,render
+P3A,84.04,0.6,the machines' 6-month sliver lands beside the 40-year bar,dot_pop,-9,y,render
+P3A,88.16,8.0,pipetting robot in an automated lab (Pixabay footage),-,,y,broll; liquid-handler servo whirr and pipette clicks
+P3A,96.38,2.4,"""designed backwards"": the wanted band-gap curve draws",chart_draw,-9,y,render
+P3A,100.56,0.5,"target band highlighted (""you specify the property"")",highlighter,-9,y,render
+P3A,102.59,1.6,the perovskite structure assembles atom by atom,dots_flurry,-9,y,render
+P3A,103.79,0.4,"structure complete, match confirmed",dot_pop,-9,y,render
+P3A,105.29,10.6,"generated still of four specimens (battery, magnet, membrane, tile), light lands on each",-,,y,broll; —
+P3A,115.79,14.6,"dilution refrigerator photo, crane down its stages",-,,y,broll; cryocooler pulse-tube chuff
+P3A,130.75,2.0,catalyst surface in: molecules land and bonds snap (loop under shot),dots_flurry,-15,y,render; very quiet bed under the whole shot
+P3A,137.02,1.6,the platinum surface turns into the new ink design,data_shimmer,-9,y,render
+P3A,144.87,1.4,"frame splits: real heart cells left, virtual cell right",air_whoosh_soft,-12,y,render (beside broll footage)
+P3A,145.27,2.7,"tomogram plane sweeps up, reconstructing the virtual cell",scan_sweep,-9,y,render
+P3A,147.67,0.8,organelle segmentation labels click on,dots_flurry,-15,y,render
+P3A,149.37,0.5,a new drug enters the virtual cell,dot_pop,-6,y,render
+P3A,150.37,3.0,its predicted effect spreads through the cell volume,swell_low,-12,y,render
+P3A,153.95,1.2,24 drug vials slide into the trial row,vial_clink,-9,y,render; long under speech: keep it soft (auto -9)
+P3A,155.72,2.3,"today's 17 failures stop one at a time, each stamped with a red X",stamp_run,-9,y,render; frame-checked at 157.0 s
+P3A,156.22,2.5,stamped vials lifted onto the Shelved shelves one by one,vial_clink,-12,y,render
+P3A,158.44,0.9,7 passing vials move on to phase III,vial_clink,-9,y,render
+P3A,164.42,0.7,lane B and the virtual-cell bench appear,card_in,-12,y,render
+P3A,165.22,3.7,34 candidates run across the virtual-cell bench; 10 caught (pink flash),scan_sweep,-12,y,render
+P3A,169.32,1.5,lane B trial runs; its few failures stop and are stamped,stamp_run,-15,y,render; trim to ~4 hits
+P3A,170.97,0.9,11 passing vials move on to phase III,vial_clink,-9,y,render
+P3A,178.54,0.7,lane B's remaining failures light up (whole-body effects),swell_low,-12,y,render
+P3A,188.39,1.2,cost chips fly from each failed trial onto the drugs that pass,token_stack,-9,y,render
+P3A,193.01,4.8,scan plane sweeps front to back across 14 brain sections,scan_sweep,-9,y,render
+P3A,195.06,3.1,"cells / cell types counters run to 3,000,000+ and 3,313",counter_tick,-12,y,render
+P3A,199.20,0.6,"""dementia"" lights the hippocampus",dot_pop,-12,y,render
+P3A,199.85,0.6,"""depression"" lights the prefrontal sections",dot_pop,-12,y,render
+P3A,204.39,3.2,brain-implant speech decoding clip (Willett 2023),-,,y,broll; —
+P3A,207.55,6.5,paralysed patient walking with a spinal implant (Lorach 2023),-,,y,"broll; footsteps, walker"
+P3B,0.00,12.6,"malaria-infected red blood cell, SEM still (held)",-,,y,broll; —
+P3B,12.58,3.0,"Debug footage: larval tray, adult emerging, cage of millions",-,,y,"broll; mosquito whine, water tray"
+P3B,13.22,2.6,"""14.4 million"" males counter runs (overlay on footage)",counter_tick,-12,y,render (overlay on broll)
+P3B,16.42,0.7,machine-vision scan line crosses the cage,scan_sweep,-9,y,render (overlay on broll)
+P3B,16.47,0.8,"detection boxes snap onto each mosquito, male/female flags",dots_flurry,-9,y,render (overlay on broll)
+P3B,18.50,1.6,release tube in a street (F09c),-,,y,"broll; air puff, mosquitoes out"
+P3B,20.35,1.7,Fresno 2018 trap chart: both season lines draw,chart_draw,-9,y,render
+P3B,23.94,1.5,"malaria burden fills the world map, heaviest first",swell_low,-12,y,render
+P3B,25.94,0.5,AI-run rearing/release hubs appear,dots_flurry,-9,y,render
+P3B,27.04,4.0,"release fronts spread outward, land clears",data_shimmer,-12,y,render
+P3B,32.15,0.4,two DNA helices spin in,air_whoosh_soft,-12,y,render
+P3B,33.07,0.4,the drive cuts the partner copy,pen_tick,-9,y,render
+P3B,33.47,1.5,drive copies itself in; chart lines draw (normal vs drive),chart_draw,-9,y,render
+P3B,36.57,1.2,self-limiting design line draws (dashed),chart_draw,-12,y,render
+P3B,38.17,1.1,reversal drive line draws (dashed),chart_draw,-12,y,render
+P3B,40.20,0.6,"back to the push-back map, simulation moved on",air_whoosh_soft,-12,y,render
+P3B,43.09,0.8,cleared land turns gold,swell_low,-9,y,render
+P3B,45.80,2.3,children at school (Pixabay),-,,y,broll; —
+P3B,48.08,0.5,"TB bacterium SEM, then the pill calendar card",card_in,-12,y,render
+P3B,51.22,1.2,forecast regimen: 1-2 months of daily pills fill the calendar,pill_cascade,-9,y,render
+P3B,52.94,1.1,today's 4-6 months of pills fill in,pill_cascade,-9,y,render
+P3B,54.46,0.4,spinning flu virion in,air_whoosh_soft,-12,y,render
+P3B,56.70,1.0,antibiotic classes pop onto the discovery timeline,dots_flurry,-9,y,render
+P3B,57.70,1.0,three forecast new classes appear after today,dot_pop,-9,y,render
+P3B,60.79,11.6,a busy clinic (Pixabay footage),-,,y,broll; —
+P3B,72.37,0.7,phone snaps into the telehealth board,card_in,-6,y,render
+P3B,73.71,1.4,patient question types out on the phone,phone_tap,-12,y,render
+P3B,77.11,1.0,"six AI specialists join, one by one",dots_flurry,-12,y,render
+P3B,78.40,0.8,six record panels snap in,card_in,-9,y,render
+P3B,81.14,1.3,journal pages stream up and zoom out to 36 million,paper_riffle,-9,y,render
+P3B,82.69,0.6,three matching papers lift out as citations,paper_slide,-9,y,render
+P3B,83.49,0.8,18 months of history unroll in all six records,chart_draw,-12,y,render
+P3B,85.19,0.5,"finding lands: early kidney decline, GP visit booked",pen_tick,-6,y,render
+P3B,86.66,5.0,generated bedside still at 3 a.m. (phone screen in code),-,,y,broll; —
+P3B,86.70,0.4,parent's message appears on the phone,dot_pop,-15,y,render (overlay on broll); quiet scene
+P3B,87.20,1.9,"replies arrive in Swahili, Hindi, Spanish",dot_pop,-15,y,"render (overlay on broll); one soft pop per reply, 3 placements"
+P3B,91.46,0.6,watch and skin patch drawn in,card_in,-12,y,render
+P3B,94.27,0.4,wearer switches health sensing on,pen_tick,-12,y,render
+P3B,94.91,2.0,nine live body traces snap in row by row,chart_draw,-9,y,render
+P3B,97.24,1.2,glucose takes the frame,air_whoosh_soft,-9,y,render
+P3B,97.69,2.6,a year of fasting glucose draws,chart_draw,-12,y,render
+P3B,98.34,0.4,machine flag lands at month 3,dot_pop,-6,y,render
+P3B,99.95,0.5,routine appointment at month 10 marked,pen_tick,-9,y,render
+P3B,100.50,0.9,"""7 months earlier"" span draws",chart_draw,-9,y,render
+P3B,103.21,0.7,wastewater sensor sites land across the world map,dots_flurry,-9,y,render
+P3B,103.62,0.6,airport sensors land,dots_flurry,-12,y,render
+P3B,104.46,1.3,sample sequenced: reads scroll,scan_sweep,-12,y,render
+P3B,104.92,0.5,first cases appear in one city,dot_pop,-9,y,render
+P3B,105.87,0.5,unknown sequence flagged; day counter stops at day 5,pen_tick,-6,y,render
+P3B,110.18,4.6,air-handling units on a roof (photo),-,,y,broll; HVAC hum
+P3B,115.42,6.6,two consultation clips,-,,y,broll; —
+P3B,122.05,7.4,"endometriosis histology slide, slow push",-,,y,broll; —
+P3B,129.42,0.6,calendar grid of ten years appears,card_in,-12,y,render
+P3B,130.18,1.5,her pain months fill in ember across the years,dots_flurry,-15,y,render
+P3B,132.08,1.6,"appointments ringed one after another, each dismissed",pen_tick,-9,y,render; place 3-4 ticks 0.27 s apart
+P3B,134.58,0.5,year 8: surgery finds endometriosis,stamp,-9,y,render
+P3B,135.54,0.6,the AI version: one year card,card_in,-9,y,render
+P3B,136.34,0.4,first visit taken seriously,pen_tick,-12,y,render
+P3B,141.69,0.5,diagnosis in months lands,dot_pop,-6,y,render
+P3B,143.92,1.6,"3,500 death dots fill in (1 dot = 100 women)",dots_flurry,-9,y,render; long under speech: keep it soft (auto -9)
+P3B,147.92,1.3,dots split by country income group,air_whoosh_soft,-12,y,render
+P3B,149.71,0.4,vaccination photo panel slides in,card_in,-12,y,render (panel of broll)
+P3B,151.00,0.4,screening smear panel slides in,card_in,-12,y,render (panel of broll)
+P3B,152.05,0.4,panels leave,card_out,-12,y,render
+P3B,152.25,2.8,deaths fall steeply: dots drain away,dots_flurry,-9,y,render
+P3B,155.87,9.6,real angiogram and head CT (ring finds each lesion in code),-,,y,broll; —
+P3B,164.74,0.8,four medicine names land beside a spinning molecule,dots_flurry,-15,y,render (overlay on broll)
+P3B,165.07,2.8,blood-pressure cuff clip,-,,y,broll; cuff pump and release hiss
+P3B,167.86,0.6,100 blood-pressure readings come up,card_in,-9,y,render
+P3B,170.27,0.9,readings take their colour: 21 controlled,dots_flurry,-9,y,render
+P3B,171.30,0.5,"controlled readings pulse; ""about 1 in 5"" lands",dot_pop,-6,y,render
+P3B,175.89,1.0,controlled share rises to 1 in 2,dots_flurry,-9,y,render
+P3B,178.19,0.6,camera arrives at panel 1 (Mar 2032 cholesterol); year tag lands,card_in,-12,y,render (glide over broll panels)
+P3B,178.39,1.4,the year rail draws on,chart_draw,-12,y,render
+P3B,184.11,0.6,camera arrives at panel 2 (Oct 2033 Alzheimer blood test); year tag lands,card_in,-12,y,render (glide over broll panels)
+P3B,189.09,0.6,camera arrives at panel 3 (May 2034 insulin cells); year tag lands,card_in,-12,y,render (glide over broll panels)
+P3B,194.71,0.6,camera arrives at panel 4 (Feb 2036 hearts regrown); year tag lands,card_in,-12,y,render (glide over broll panels)
+P3B,197.52,0.6,camera arrives at panel 5 (Sep 2038 HIV cure); year tag lands,card_in,-12,y,render (glide over broll panels)
+P3B,200.87,0.6,camera arrives at panel 6 (Jun 2040 cancer drugs); year tag lands,card_in,-12,y,render (glide over broll panels)
+P3B,207.54,3.3,deaths-averted rate draws dashed from today,chart_draw,-9,y,render
+P3B,211.14,0.6,tall bar: every death expected in 2040 (80 M),bar_rise,-6,y,render
+P3B,212.44,1.2,the averted 5.5 M lift off the bar,air_whoosh_soft,-9,y,render
+P3B,215.38,1.6,area under the rate fills to the 37 M total,swell_low,-9,y,render
+P3B,221.05,1.1,life-expectancy chart zooms in,air_whoosh_soft,-9,y,render
+P3B,221.45,1.0,measured line draws,chart_draw,-9,y,render
+P3B,222.25,1.2,forecast band (+3 to +4 years) opens,chart_draw,-12,y,render
+P3B,225.35,0.5,gap label lands,dot_pop,-12,y,render
+P3B,227.28,0.6,map of life expectancy: lowest countries light up,swell_low,-12,y,render
+P3B,236.09,12.6,elderly people (Pixabay footage),-,,y,broll; —
+P3B,248.83,1.3,mouse's life ruler grows to 124 weeks,bar_rise,-9,y,render
+P3B,250.28,0.4,treatment marker lands at 124 weeks,pen_tick,-9,y,render
+P3B,250.83,1.0,untreated remaining life bar grows,bar_rise,-12,y,render
+P3B,253.31,1.2,linear zoom onto the end of life,air_whoosh_soft,-9,y,render
+P3B,253.40,1.5,treated remaining life doubles,bar_rise,-9,y,render; long under speech: keep it soft (auto -9)
+P3B,256.16,0.4,fundus photo panel and dated rail,card_in,-12,y,render (photo panel)
+P3B,256.46,1.2,measured milestones tick onto the rail,dots_flurry,-12,y,render
+P3B,259.51,0.9,fundus photo shrinks into the eye of the body image,air_whoosh_soft,-9,y,render
+P3B,259.96,0.4,ring closes on the eye,dot_pop,-9,y,render
+P3B,261.12,3.0,rejuvenation wave runs from the eye through the body,swell_low,-9,y,render
+P3B,265.43,1.1,a human life bar grows to 73,bar_rise,-9,y,render
+P3B,265.93,0.4,cancer cure sliver (+2-3 years) lands,dot_pop,-9,y,render
+P3B,267.76,1.8,"""+15 years"" grows on the end of the life",bar_rise,-9,y,render; long under speech: keep it soft (auto -9)
+P3B,271.11,0.6,Gap Ruler appears below,chart_draw,-12,y,render
+P3B,272.89,0.9,payoff marker lands after 2040,pen_tick,-6,y,render
+P3B,274.31,0.6,"chart clears to its axis, which slides toward the Part Four ruler",card_out,-12,y,render; ends before the coin Foley at 276.2
+P4,5.00,4.6,power lines and plants clip,-,,y,broll; —
+P4,9.78,3.0,the race: chips build fast while the gas plant bar crawls,bar_rise,-9,y,render
+P4,10.76,0.5,chips row completes,pen_tick,-12,y,render
+P4,13.33,0.6,"paper world map in (Blue Marble), daylight style",paper_slide,-9,y,render
+P4,14.49,0.8,largest data-centre markets appear as cool points,dots_flurry,-9,y,render
+P4,16.03,2.0,readouts: under 0.1 TW; 1-2 %,counter_tick,-12,y,render
+P4,22.52,1.4,camera flies in to China,air_whoosh_soft,-9,y,render
+P4,23.63,1.0,"China's 4,235 power plants appear",dots_flurry,-6,y,render
+P4,24.96,1.2,the plants pour into one 1 TW disc,data_shimmer,-9,y,render
+P4,26.30,0.5,the world's data centres land as a sliver of the disc,dot_pop,-6,y,render
+P4,29.07,0.8,the map gives way to paper; the disc becomes a unit,paper_slide,-9,y,render
+P4,31.31,1.2,17.4 pale discs laid out (2040),cube_cascade,-12,y,"render; discs settling, light"
+P4,34.71,0.8,today's 3.5 discs go solid,dot_pop,-9,y,render
+P4,37.52,1.0,the last 4.35 discs turn machine-cool (AI),swell_low,-9,y,render
+P4,40.08,8.0,generated gas-turbine campus still (heat shimmer in code),-,,y,broll; gas turbine roar
+P4,48.08,3.2,thermal aerial of a gas plant stack (PBS Terra),-,,y,broll; turbine roar
+P4,53.03,1.6,CO2 chart: the shared trunk draws with the race,chart_draw,-9,y,render
+P4,57.01,2.8,the good branch draws,chart_draw,-12,y,render
+P4,61.01,3.9,the bad branch runs on,chart_draw,-9,y,render
+P4,64.89,0.8,the bet: area between the futures shades,swell_low,-12,y,render
+P4,68.05,1.5,time axis zooms out to 2527,air_whoosh_long,-9,y,render; long under speech: keep it soft (auto -9)
+P4,71.58,4.9,modern solar panel footage,-,,y,broll; —
+P4,87.06,2.0,solar capacity area draws 2011-2026,chart_draw,-9,y,render
+P4,88.20,0.5,"""3 TW"" lands",dot_pop,-9,y,render
+P4,92.08,0.5,"""3x in four years"" marker",pen_tick,-12,y,render
+P4,94.62,0.6,the 10x10-cell module appears,card_in,-12,y,render
+P4,96.22,1.2,8.6 of 100 cells light (under a tenth),dots_flurry,-9,y,render
+P4,99.71,7.8,LUMI robot laying solar panels (Luminous Robotics footage),-,,y,broll; robot arm servo and panel set-down
+P4,107.50,4.6,solar field footage,-,,y,broll; —
+P4,112.08,0.8,map of Europe in; terminator starts sweeping,air_whoosh_soft,-12,y,render
+P4,113.46,2.0,the AI's forecast of the cloud fades in,data_shimmer,-12,y,render
+P4,115.88,3.0,"power flows along the lines, shunted as clouds pass",network_pulse,-9,y,render
+P4,120.17,6.2,sodium battery storage still (held),-,,y,broll; inverter hum
+P4,127.73,1.0,today's 30 dots fill the cell,dots_flurry,-12,y,render
+P4,128.83,1.4,the mid-2030s fill the other 30 slots: twice the energy,dots_flurry,-9,y,render; long under speech: keep it soft (auto -9)
+P4,129.03,1.5,the shift clock arc sweeps,chart_draw,-12,y,render
+P4,131.67,2.0,"electric long-haul truck photo, slow push",-,,y,broll; truck pass
+P4,133.71,3.0,humanoid robot carrying totes (GXO time-lapse),-,,y,broll; servo whirr
+P4,141.41,1.5,world sunlight map warms up,swell_low,-12,y,render
+P4,143.01,1.5,night lights come up over it; the sun dims,data_shimmer,-12,y,render
+P4,148.45,2.0,80 million km of new cable unrolls (Earth to Sun scale),chart_draw,-9,y,render
+P4,153.06,1.6,"today's whole grid unrolls beside it, the same length",chart_draw,-9,y,render
+P4,155.98,1.0,locator and SunZia timeline (17 years) draw,chart_draw,-12,y,render
+P4,159.07,1.6,camera tilts into 3D terrain survey,air_whoosh_long,-9,y,render
+P4,162.46,2.6,60 candidate routes draw over the terrain,data_shimmer,-9,y,render
+P4,164.94,0.8,one route chosen,pen_tick,-6,y,render
+P4,165.57,1.0,impact statement writes itself,pen_write,-12,y,render
+P4,166.31,1.0,17 year-pages fold into a few day cells,paper_riffle,-6,y,render
+P4,169.96,5.1,transformer convoy (HappyWan clip),-,,y,broll; heavy haul rumble
+P4,175.08,5.5,solid-state transformer assembly line (HappyWan clip),-,,y,broll; factory line
+P4,180.62,1.9,pilotless helicopter stringing lines (HappyWan clip),-,,y,broll; helicopter rotor
+P4,182.61,1.0,real HVDC links draw across Europe and Asia,chart_draw,-9,y,render
+P4,185.31,3.0,pulses run along the links; simulated links dash in,network_pulse,-9,y,render
+P4,189.42,7.4,"real wafer photo, slow push",-,,y,broll; —
+P4,191.93,1.4,"""4,500x"" counts in over the wafer",counter_tick,-9,y,render (overlay on broll)
+P4,197.61,1.3,blocks jitter among spots on the die and snap into place,dots_flurry,-9,y,render
+P4,199.45,1.8,12 memory dies land one by one on the logic die,cube_cascade,-9,y,render; frame-checked at 200.2 s; long under speech: keep it soft (auto -9)
+P4,201.59,1.4,stack opens; cooling channels appear,bubbling_flow,-9,y,render
+P4,203.47,1.0,signal climbs a copper via; 1 mm ruler,chart_draw,-12,y,render
+P4,205.19,1.0,"1 cm ruler runs ten times as far, off screen",air_whoosh_soft,-9,y,render
+P4,206.91,1.0,copper bus dims; glass fibre lights with laser,swell_low,-9,y,render
+P4,210.03,2.0,laser pulses in glass above jostling hot electrons,network_pulse,-12,y,render
+P4,216.79,2.0,interferometer mesh: beams split and recombine,data_shimmer,-9,y,render
+P4,219.66,2.6,wafer discs: powered dies light up year by year to 2040,dots_flurry,-9,y,render
+P4,228.19,1.5,today's chip gates radiate heat,swell_low,-12,y,render
+P4,231.67,1.6,reversible chip runs backwards; energy flows back along the line,air_whoosh_soft,-9,y,render
+P4,236.88,3.8,National Ignition Facility target bay clip,-,,y,broll; —
+P4,240.67,2.5,sea footage,-,,y,broll; —
+P4,243.17,2.4,lithium metal photo,-,,y,broll; —
+P4,247.59,1.4,thermometer rises to 150 million C beside the plasma (overlay),bar_rise,-9,y,render (overlay on broll)
+P4,248.79,0.4,Sun's core mark at 15 lands,pen_tick,-12,y,render (overlay on broll)
+P4,253.19,2.5,network controller reads sensors and sets coil currents; plasma changes shape,network_pulse,-9,y,render
+P4,258.47,0.8,magnets light,swell_low,-12,y,render
+P4,259.36,0.6,wall tiles light,dot_pop,-12,y,render
+P4,260.56,0.6,controller lights,dot_pop,-12,y,render
+P4,261.88,3.0,Lawson chart: the record runs 1966 to 2020,chart_draw,-9,y,render
+P4,265.62,0.5,the experimental reactor lands past 10x gain,dot_pop,-6,y,render
+P4,268.43,1.0,"""settles the physics"": the point sits in the ignition zone",swell_low,-12,y,render
+P4,270.04,8.3,ITER pit construction time-lapse,-,,y,"broll; cranes, construction"
+P5,5.20,9.2,"tower going up, crew fitting facade panels",-,,y,broll; construction
+P5,16.15,2.0,a factory floor plan draws itself while a clock runs 13:00 to 17:00,pen_write,-12,y,render
+P5,16.45,2.0,the clock ticks through the afternoon,counter_tick,-15,y,render
+P5,20.05,1.6,time axis zooms out from hours to years: the afternoon collapses to a hairline,air_whoosh_long,-9,y,render; long under speech: keep it soft (auto -9)
+P5,20.89,3.0,the wait runs out to 4.5 years; review volumes fill the shelf,chart_draw,-9,y,render
+P5,21.09,0.4,"""permits"" tag lands",dot_pop,-12,y,render
+P5,21.65,0.4,"""reviews"" tag lands",dot_pop,-12,y,render
+P5,22.37,0.4,"""lawsuits"" tag lands",dot_pop,-12,y,render
+P5,23.97,0.5,"""breaks ground"" marker at 4.5 years",pen_tick,-6,y,render
+P5,25.12,5.4,Jebel Ali port and free zone from the ISS,-,,y,broll; —
+P5,30.69,0.9,"satellite swath pass sweeps in (""rules"")",scan_sweep,-12,y,render (code mosaic of a generated still)
+P5,31.49,0.9,"satellite swath pass sweeps in (""advance"")",scan_sweep,-12,y,render (code mosaic of a generated still)
+P5,32.37,0.9,"satellite swath pass sweeps in (""approvals"")",scan_sweep,-12,y,render (code mosaic of a generated still)
+P5,33.09,0.9,"satellite swath pass sweeps in (""weeks"")",scan_sweep,-12,y,render (code mosaic of a generated still)
+P5,33.80,0.9,"satellite swath pass sweeps in (""zone"")",scan_sweep,-12,y,render (code mosaic of a generated still)
+P5,36.67,7.5,5-axis machining centre cutting a railway wheel,-,,y,broll; machining
+P5,44.20,4.1,technician wiring a control cabinet,-,,y,broll; —
+P5,48.28,2.7,technicians,-,,y,broll; —
+P5,52.18,1.4,year 1: cool halls rise on the plot of people's work (6 halls),cube_cascade,-9,y,render
+P5,54.48,1.4,year 2: cool halls rise on the plot of people's work (18 halls),cube_cascade,-9,y,render
+P5,57.12,1.4,year 3: cool halls rise on the plot of people's work (42 halls),cube_cascade,-9,y,render
+P5,58.76,1.4,year 4: cool halls rise on the plot of people's work (91 halls),cube_cascade,-9,y,render; long under speech: keep it soft (auto -9)
+P5,61.18,0.8,"one production line close up, a robot every 32 s",card_in,-12,y,render
+P5,63.06,0.5,"""1 million a year"" lands",dot_pop,-9,y,render
+P5,65.29,1.7,pull out: production lines multiply to 15,air_whoosh_long,-9,y,render
+P5,65.59,1.2,new lines snap on outward from the centre,dots_flurry,-9,y,render
+P5,65.79,1.4,lines speed up: 15 robots every second,data_shimmer,-9,y,render
+P5,69.33,10.9,housing estate construction site,-,,y,broll; —
+P5,80.55,0.7,Gap Ruler fades in over rush-hour footage,card_in,-12,y,render (overlay on broll)
+P5,86.67,1.2,ruler cursor slides to 2029,paper_slide,-12,y,render (overlay on broll)
+P5,89.35,2.5,office workers,-,,y,broll; —
+P5,91.83,3.9,robot unloading a container,-,,y,"broll; robot servo, boxes"
+P5,95.78,5.5,courier,-,,y,broll; —
+P5,101.26,8.5,a carer at work,-,,y,broll; —
+P5,109.75,6.0,steelworks,-,,y,broll; industrial roar
+P5,115.73,9.1,molten iron pour,-,,y,broll; pour roar
+P5,124.77,0.8,molten-oxide cell cutaway drawn in,card_in,-12,y,render
+P5,126.07,0.6,current switches on through the melt,swell_low,-9,y,render
+P5,128.01,3.0,oxygen bubbles rise from the anode; iron collects,bubbling_flow,-9,y,render
+P5,133.75,1.8,one cell becomes a line of six,air_whoosh_soft,-9,y,render
+P5,136.57,3.5,cement works,-,,y,broll; —
+P5,140.40,1.2,world map: every steel plant appears; steel's CO2 share lands,dots_flurry,-9,y,render
+P5,141.70,1.2,every cement kiln appears; cement share lands,dots_flurry,-9,y,render
+P5,145.03,4.0,simulation runs to 2040: plants turn cool one by one,data_shimmer,-9,y,render
+P5,150.38,0.6,"""more than a third"" share meter lands",dot_pop,-6,y,render
+P5,154.55,12.1,modular chemical plant (HappyWan clip),-,,y,broll; plant hum
+P5,166.61,6.3,water,-,,y,broll; —
+P5,175.82,1.0,seawater tank bar fills to its price (best plants today: 36.5 c); brass gauge settles,bubbling_flow,-9,y,render
+P5,179.32,1.0,seawater tank bar fills to its price (many others: over $1); brass gauge settles,bubbling_flow,-9,y,render
+P5,186.85,1.0,seawater tank bar fills to its price (mid-2030s: 20 c); brass gauge settles,bubbling_flow,-6,y,render
+P5,189.14,0.5,"""any coastal city can afford"" lands",pen_tick,-12,y,render
+P5,190.22,8.2,Almeria greenhouses from the ISS / Landsat,-,,y,broll; —
+P5,198.38,8.0,future coast (Midjourney still),-,,y,broll; —
+P5,206.34,4.2,robotic rail laying,-,,y,broll; track machine
+P5,210.51,4.8,shipyard,-,,y,broll; —
+P5,215.28,5.5,shredded circuit boards,-,,y,broll; shredder
+P5,220.93,0.6,tonne block 1 of ore drops into the row,cube_land,-6,y,render
+P5,221.15,0.6,tonne block 2 of ore drops into the row,cube_land,-9,y,render
+P5,221.37,0.6,tonne block 3 of ore drops into the row,cube_land,-9,y,render
+P5,221.59,0.6,tonne block 4 of ore drops into the row,cube_land,-9,y,render
+P5,224.65,0.8,one block turns into a compacted recycled bale (cool),grit_crunch,-6,y,render
+P5,226.45,8.1,fermentation lab,-,,y,broll; —
+P5,234.57,8.8,fermentation tanks,-,,y,broll; —
+P5,243.36,1.6,cell culture,-,,y,broll; —
+P5,245.00,3.2,cultured meat in a pan,-,,y,broll; sizzle
+P5,248.20,4.0,feedlot (F30),-,,y,broll; —
+P5,250.75,1.6,80 battery cages appear (1 = a billion animals),dots_flurry,-9,y,render
+P5,253.51,1.8,the cages dim from left to right,swell_low,-12,y,render
+P5,254.54,9.2,"sorghum in sun, drip irrigation",-,,y,broll; drip
+P5,263.75,4.0,Artemis II launch,-,,y,broll; rocket roar
+P5,267.75,5.3,Orion and the Moon,-,,y,broll; —
+P5,273.08,9.7,lunar south pole LRO mosaic,-,,y,broll; —
+P5,283.07,1.2,Earth's gravity well draws down (62.6 MJ/kg),chart_draw,-9,y,render
+P5,283.27,2.5,loads climbing out of each well (loop under the shot),data_shimmer,-15,y,render
+P5,289.18,0.8,the Moon's shallow well draws (2.8 MJ/kg),chart_draw,-6,y,render
+P5,291.52,3.3,RASSOR excavator test,-,,y,broll; digging robot
+P5,294.79,7.1,lunar mass driver (HappyWan clip),-,,y,broll; coil launch
+P5,301.87,5.5,tug and depot still,-,,y,broll; —
+P5,307.43,0.9,servicer closes on a tumbling spent stage,air_whoosh_soft,-12,y,render
+P5,309.23,0.5,its arm grabs the adapter ring,pen_tick,-6,y,render; a clasp; could be a small latch click
+P5,309.23,1.2,the tumble is damped,swell_low,-12,y,render
+P5,310.47,1.5,debris dots wink out,dots_flurry,-12,y,render (next shot Orbit)
+P5,313.59,0.4,demonstration satellite appears,dot_pop,-9,y,render
+P5,314.75,0.8,power beam runs from the satellite to the ground,scan_sweep,-6,y,render
+P5,315.99,0.4,ground station ring lands,dot_pop,-9,y,render
+P6,5.70,2.0,the camera pulls straight back off the card into an orbit of the disc,air_whoosh_long,-12,y,render; after the Part card; card itself left to the music
+P6,6.00,2.9,measured anomalies run 1980 to 2025 across the globe like a tide,swell_low,-12,y,render
+P6,9.24,3.0,emissions history line draws 1850 to 2025,chart_draw,-9,y,render
+P6,10.27,0.5,"""43 billion tonnes"" lands at the head",dot_pop,-6,y,render
+P6,15.07,0.6,"""more than ever before"" record marked",pen_tick,-12,y,render
+P6,16.52,3.6,temperature heat columns and line draw 1850 to 2023,chart_draw,-9,y,render
+P6,17.12,0.6,1.5 C hairline snaps across,pen_tick,-9,y,render
+P6,20.40,0.5,2024 lands above the line,dot_pop,-6,y,render
+P6,24.59,1.6,the window narrows to recent decades,air_whoosh_soft,-9,y,render
+P6,26.47,0.8,first trend line snaps,pen_tick,-12,y,render
+P6,27.77,0.8,steeper trend line snaps,pen_tick,-9,y,render
+P6,28.99,0.8,record years glow,swell_low,-12,y,render
+P6,32.49,1.3,emissions chart zooms to 1990-2042 for the simulation,air_whoosh_soft,-9,y,render
+P6,33.62,2.5,dashed simulation rises,chart_draw,-12,y,render
+P6,40.53,1.2,levels off around 2033,chart_draw,-12,y,render
+P6,42.66,3.1,falls to the end of 2040,chart_draw,-9,y,render
+P6,49.92,0.6,"""a third of what we emit now"" lands",dot_pop,-6,y,render
+P6,53.02,0.8,world heat map (wet-bulb hours) comes up,swell_low,-12,y,render
+P6,56.18,4.0,one straight zoom into South Asia,air_whoosh_long,-9,y,render
+P6,57.18,0.4,India lit on its name,dot_pop,-12,y,render
+P6,57.93,0.4,Pakistan lit on its name,dot_pop,-12,y,render
+P6,58.65,0.4,Bangladesh lit on its name,dot_pop,-12,y,render
+P6,61.85,0.6,"Delhi's season inset appears, cursor sweeping the year",card_in,-12,y,render
+P6,62.19,2.7,the heat layer builds from 1.5 to 2.0 C,swell_low,-9,y,render
+P6,68.48,4.3,street footage,-,,y,broll; —
+P6,72.78,9.5,ocean current,-,,y,broll; —
+P6,82.72,3.8,AI weather mesh passes signals at each 6-hour tick,network_pulse,-9,y,render
+P6,82.72,3.8,forecast clock T+06 h ... T+54 h,counter_tick,-15,y,render
+P6,85.19,2.5,one straight zoom onto Phoenix; the grid refines to street blocks,air_whoosh_long,-9,y,render
+P6,89.87,0.8,cooling-centre pins drop into the hottest blocks,dots_flurry,-6,y,render; 5-6 pins 0.09 s apart
+P6,91.00,0.7,cut to farmland view with the seasonal outlook strip,paper_slide,-12,y,render
+P6,91.89,1.5,the season-ahead outlook strip fills,chart_draw,-12,y,render
+P6,95.79,3.0,"harbour cross-section: alkaline dose runs into the outfall, plume spreads",bubbling_flow,-9,y,render
+P6,98.07,0.8,pH gauge rises back toward pre-industrial,bar_rise,-9,y,render
+P6,101.19,0.9,the reef downstream warms into life,swell_low,-12,y,render
+P6,103.52,5.4,coral nursery,-,,y,broll; —
+P6,108.96,9.9,forestry machines chipping thinned wood,-,,y,"broll; forestry machine, chipper"
+P6,118.90,8.2,787 contrails,-,,y,broll; jet pass
+P6,127.09,3.3,Earth limb,-,,y,broll; —
+P6,130.39,8.6,Pinatubo eruption column,-,,y,broll; eruption rumble
+P6,139.17,1.0,"world map: Pinatubo marked, the haze starts in the tropics",dot_pop,-9,y,render
+P6,139.52,1.5,the SAGE II haze spreads into a veil over the planet; sunlight sent back,data_shimmer,-9,y,render
+P6,142.39,0.8,"""about half a degree"" lands",dot_pop,-6,y,render
+P6,144.61,1.6,held: temperature line draws over the veil photo,chart_draw,-12,y,render (chart over photo)
+P6,144.70,0.7,release points of light appear in the layer,dots_flurry,-12,y,render
+P6,145.76,1.4,the two dashed paths split: held flat vs warming,chart_draw,-9,y,render
+P6,147.66,1.0,net CO2 strip falls below,chart_draw,-12,y,render
+P6,154.16,1.4,a check ring passes along every release,scan_sweep,-9,y,render
+P6,159.76,0.9,removals strip grows,bar_rise,-12,y,render
+P6,161.51,1.5,the release points blink and renew,dots_flurry,-12,y,render
+P6,164.79,1.5,release level steps down after the peak,chart_draw,-12,y,render
+P6,168.08,0.8,"the Pact charter from Part Two, lit from the upper left",paper_slide,-9,y,render
+P6,168.79,1.0,"clause §6 ""planetary cooling, run jointly"" is written in",pen_write,-9,y,render
+P6,169.89,1.0,its first condition writes in,pen_write,-12,y,render
+P6,173.15,0.6,second condition writes in,pen_write,-12,y,render
+P6,173.84,0.9,a row of seven seals stamped across the clause,stamp_run,-6,y,render; frame-checked at 174.0 s; trim to 7 hits
+P6,179.95,4.0,removal line draws below zero to 2040 (nearly 7 Gt),chart_draw,-9,y,render
+P6,183.59,0.5,"""nearly 7 billion tonnes"" lands",dot_pop,-6,y,render
+P6,186.09,3.7,direct-air-capture fans (Midjourney still),-,,y,broll; fan wall hum
+P6,189.75,5.2,basalt (photo),-,,y,broll; rain
+P6,198.06,0.8,push into the basalt hand specimen,air_whoosh_soft,-9,y,render (move on photo)
+P6,198.96,0.7,the loupe opens on the thin section,card_in,-9,y,render
+P6,200.54,1.5,water film and ions leave the crystal edge,bubbling_flow,-12,y,render
+P6,203.17,0.6,"""carried down rivers to the sea"" over the ISS delta",card_in,-15,y,render (label over broll)
+P6,205.62,1.5,"ions carried out to sea, locked away",swell_low,-12,y,render
+P6,210.98,1.0,one hairline traces the boulder's skin,chart_draw,-9,y,render (trace on photo)
+P6,212.68,2.0,real crusher (supplied ERW footage),-,,y,broll; crusher
+P6,213.27,0.4,"grind ladder step 1: the rock splits finer, surface count grows",grit_crunch,-12,y,render
+P6,213.51,0.4,"grind ladder step 2: the rock splits finer, surface count grows",grit_crunch,-12,y,render
+P6,213.87,0.4,"grind ladder step 3: the rock splits finer, surface count grows",grit_crunch,-12,y,render
+P6,214.35,0.4,"grind ladder step 4: the rock splits finer, surface count grows",grit_crunch,-6,y,render
+P6,214.50,0.5,"""6 hectares: about 8 football pitches"" lands",dot_pop,-9,y,render
+P6,216.23,1.8,ground view rises to the same field from orbit (6 ha to scale),air_whoosh_long,-9,y,render
+P6,216.68,1.5,the spread grains appear across the field,dots_flurry,-9,y,render
+P6,217.62,2.0,grains fade as they react,data_shimmer,-12,y,render
+P6,222.46,3.5,Keeling curve draws in the sky over Mauna Loa,chart_draw,-9,y,render (chart over photo)
+P6,227.65,1.9,dashed simulation climbs to the 2040 peak,chart_draw,-12,y,render
+P6,231.85,0.5,peak ~455 ppm lands,dot_pop,-6,y,render
+P6,232.28,1.1,then starts to fall,chart_draw,-12,y,render
+P6,234.85,0.6,350 ppm laid on the sea horizon,pen_tick,-9,y,render
+P6,238.42,0.7,the gap to 350 brackets,pen_tick,-9,y,render
+P6,239.97,2.0,quarry hauler tipping basalt (supplied footage),-,,y,broll; hauler tipping rock
+P6,242.90,1.0,pull out to the globe: one year of rock as a square to scale,air_whoosh_long,-9,y,render
+P6,244.79,0.7,year after year: the rule runs to 2140,counter_tick,-9,y,render
+P6,245.69,1.2,and on to 2290,counter_tick,-9,y,render
+P6,248.66,1.4,stone bar rises: rock to bring CO2 back to 350 (16-80 Gt a year),bar_rise,-9,y,render (bars over photo); long under speech: keep it soft (auto -9)
+P6,250.50,1.5,all of today's mining stacks up beside it (66 Gt),bar_rise,-9,y,render (bars over photo)
+P6,254.94,5.6,future quarry operation (Midjourney clip),-,,y,broll; —
+P7,5.45,0.8,"4,948 failed-run threads leave the today knot",data_shimmer,-9,y,render
+P7,5.62,2.4,"the takeoff burst: threads snap with flashes, broken ends drop into their year columns",dots_flurry,-9,y,render; long under speech: keep it soft (auto -9)
+P7,6.70,0.4,"""takeoff"" label",dot_pop,-12,y,render
+P7,8.62,0.8,people's failures step back: lost control,swell_low,-12,y,render
+P7,11.34,2.0,slower failures fray and settle; the count by year builds,dots_flurry,-12,y,render
+P7,14.07,7.9,gas combined-cycle plant still (held),-,,y,broll; plant hum
+P7,21.94,3.4,process skid photo,-,,y,broll; —
+P7,25.38,2.5,ER-2 aircraft on the apron,-,,y,broll; jet idle
+P7,27.99,1.4,three corporations carve up the world map from their seats,data_shimmer,-9,y,render
+P7,28.05,0.6,owner labels snap on,card_in,-12,y,render
+P7,29.73,0.6,the real port zones light up in their owners' ink,dots_flurry,-9,y,render
+P7,30.33,0.8,a robot fleet swarms beside each,dots_flurry,-12,y,render
+P7,31.47,0.9,the Moon splits between two owners,air_whoosh_soft,-9,y,render
+P7,32.65,1.2,the people (ember cities) dim,swell_low,-12,y,render
+P7,39.11,0.8,archive shelf uprights light up cool (over the Stasi archive photo),scan_sweep,-9,y,render (overlay on photo)
+P7,39.95,1.4,the uprights unravel into the record map: every person leaves a trace,data_shimmer,-9,y,render
+P7,40.61,1.6,every trace bends into one cool node,network_pulse,-9,y,render
+P7,43.54,0.6,everything but the traces goes dark,air_whoosh_soft,-12,y,render
+P7,45.78,6.2,"morning produce market, Vietnam",-,,y,broll; market bustle
+P7,52.04,0.6,leverage ruler with the crowd of figures appears,card_in,-12,y,render
+P7,52.78,3.0,the crowd shrinks along the ruler to 2041,chart_draw,-9,y,render
+P7,54.34,0.6,dashed 2029 line drops in,pen_tick,-12,y,render
+P7,57.73,0.6,"""before the laws are written"" bracket snaps",pen_tick,-9,y,render
+P7,59.38,0.6,a representative's record (paper) slides in,paper_slide,-9,y,render
+P7,59.63,2.6,"the record is read line by line, each row highlighted",highlighter,-12,y,"render; one stroke per row, 4-5 placements"
+P7,63.17,0.5,paper ballot slides onto the table,paper_slide,-9,y,render
+P7,64.10,0.5,the X goes in the box of candidate 2,pen_tick,-3,y,render
+P7,64.71,0.6,ballot folded into the box,paper_slide,-12,y,render
+P7,65.31,0.6,two chip trays under numbered tamper seals,card_in,-12,y,render
+P7,65.57,0.9,the two inspectors cross over,air_whoosh_soft,-15,y,render
+P7,66.49,0.9,each ticks the other lab's chips one by one,pen_tick,-9,y,render; frame-checked at 66.6 s; ~6 quick ticks
+P7,67.21,0.4,each ticks the other seal,pen_tick,-6,y,render
+P7,67.72,4.4,lineman restoring power lines (photo),-,,y,broll; —
+P7,72.10,0.6,the letter slides in,paper_slide,-9,y,render
+P7,72.70,1.6,"pen writes ""To my representative""",pen_write,-12,y,render
+P7,74.41,0.6,the question card cuts in; words land on their words,card_in,-6,y,render
+P7,86.13,0.6,the lab in building section appears,card_in,-12,y,render
+P7,88.25,0.8,one person's report goes out of the building,paper_slide,-9,y,render
+P7,91.21,2.0,the machine hall fills with racks; cool light rises through the floors,swell_low,-9,y,render
+P7,93.17,2.0,thirteen walk out together,dots_flurry,-12,y,render; soft footfall-like plinks
+P7,105.03,1.2,the group of six pulls apart into two camps,air_whoosh_soft,-12,y,render
+P7,106.91,1.5,the AI's statement card types itself between them,pen_write,-12,y,render
+P7,108.27,1.2,the mediator's paper card beside it,paper_slide,-12,y,render
+P7,108.87,1.0,approval discs land on each card,dots_flurry,-9,y,render
+P7,111.95,2.0,pull out to a wall of thousands of cards,air_whoosh_long,-9,y,render
+P7,113.67,1.5,cards read one by one,paper_riffle,-12,y,render
+P7,116.51,8.0,school / tutor footage,-,,y,broll; —
+P7,124.70,2.4,"6,712 language dots appear continent by continent; tally counts",dots_flurry,-9,y,render; frame-check: dots filling at 125.5 s; long under speech: keep it soft (auto -9)
+P7,125.37,2.0,"tally counter runs to 6,712",counter_tick,-12,y,render
+P7,128.09,0.8,endangered languages turn gold,swell_low,-9,y,render
+P7,129.01,2.0,camera flies to New Guinea,air_whoosh_long,-9,y,render
+P7,131.26,0.8,a tutor square joins each named language,dots_flurry,-12,y,render
+P7,132.94,1.2,each draws a recording waveform,chart_draw,-12,y,render
+P7,133.98,1.6,"pull back: the whole island, every dot a language",air_whoosh_soft,-12,y,render
+P7,137.03,10.0,sperm whales,-,,y,broll; whale clicks
+P7,147.06,1.8,far side of the Moon (EPIC),-,,y,broll; —
+P7,148.84,6.6,lunar crater radio telescope concept clip,-,,y,broll; —
+P7,155.41,3.3,Dextre robot arm on the ISS,-,,y,broll; servo
+P7,158.66,4.6,JWST WASP-39b spectrum visual,-,,y,broll; —
+P7,163.51,1.0,the Sun as a lens: rays drawn past the limb,chart_draw,-12,y,render
+P7,166.61,6.0,"camera zooms out 11,000x along the axis; rays bend to their focus",air_whoosh_long,-9,y,render; long under speech: keep it soft (auto -9)
+P7,174.85,0.6,the light comes into focus at 550 AU,dot_pop,-6,y,render
+P7,175.23,0.8,Einstein ring around the blocked Sun,swell_low,-12,y,render
+P7,176.77,0.8,the ring opens into the image frame,air_whoosh_soft,-9,y,render
+P7,177.27,1.9,the craft scans the planet image one pixel at a time,scan_sweep,-9,y,render
+P7,179.12,2.0,"sharper passes until continents, oceans and clouds show",data_shimmer,-9,y,render
+P7,183.39,1.5,solar system plan view: planets and probes moving on real orbits,data_shimmer,-15,y,render
+P7,185.42,0.8,"the solar-lens sundiver sets out, whips round the Sun",air_whoosh_soft,-9,y,render
+P7,187.48,2.5,camera pulls out; probes head to every corner,air_whoosh_long,-9,y,render
+P7,192.09,2.0,the interstellar fleet lights up; pull out past the heliopause,dots_flurry,-9,y,render
+P7,196.65,2.0,physical-work lines draw from today (people and machines),chart_draw,-9,y,render
+P7,198.69,0.6,the machine line crosses the people line (2039.8),pen_tick,-6,y,render
+P7,202.26,1.2,the gap band shuts along the ruler and turns gold,swell_low,-9,y,render; long under speech: keep it soft (auto -9)
+P7,203.87,0.6,Part Six's CO2 chart returns,card_in,-12,y,render
+P7,204.44,1.4,time axis zooms out to 2300,air_whoosh_long,-9,y,render
+P7,205.76,1.5,drawdown range drawn back to 350 ppm over 100-250 years,chart_draw,-9,y,render
+P7,207.63,6.6,another world (still),-,,y,broll; —
+P7,214.22,8.5,"P1-002's night side: dawn sweeps across the lights (render, left quiet on purpose)",-,,y,broll; —
+P7,222.69,6.8,newborn,-,,y,broll; —
+P7,229.52,4.4,shared meal,-,,y,broll; —
+P7,233.91,1.8,European Parliament voting (photo),-,,y,broll; —
+P7,235.67,2.9,the chamber irises into a circle; the opening burst of 23 circles runs backwards to the coin,burst_ticks_rev,-9,y,"render; reuse sfx/burst_tick_v2.mp3 (existing, played reversed in the edit) or air_whoosh_soft; must end by 238.6 (coin Foley)"
