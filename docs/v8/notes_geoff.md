@@ -24,3 +24,4 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Medical slideshow v8b approved: "The new slideshow is great." (Geoff, 15 Dec)
 - AI Futures chart: build it and show a rendered preview before it goes in (Geoff, 15 Dec).
 - Astra send-off must include the v8-corrected graphics (AI Futures chart, Apollo cost-share shot, medical slideshow): PART 1 (unchanged shots, v7 picture) now, PART 2 (changed shots) from the v8 section renders.
+- Odds graphic (Section C, L33-L35): add Daniel Kokotajlo and other high-estimate forecasters to show the gulf toward doom, more coins flipping, coins slightly more real (Geoff, 15 Dec).
