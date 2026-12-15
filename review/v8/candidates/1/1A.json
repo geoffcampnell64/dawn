@@ -1,0 +1,16 @@
+{
+ "title": "Revealed: The Golden Temple (HD Version), langar hall sequence",
+ "source_url": "https://commons.wikimedia.org/wiki/File:Revealed-_The_Golden_Temple_(HD_Version).webm",
+ "licence": "CC BY 3.0 (YouTube CC-BY, licence-reviewed on Commons)",
+ "author": "Indian Diplomacy (Ministry of External Affairs, India)",
+ "attribution": "\"Revealed: The Golden Temple\" by Indian Diplomacy (MEA India), CC BY 3.0, via Wikimedia Commons",
+ "notes": "1920x1080 documentary film, 11 min 15 s. Wide langar hall: rows of people eating on the floor, a sevadar walking the aisle. Alternative take 502.6-506.5 s (women eating, medium). The video file could NOT be downloaded here (upload.wikimedia.org returns HTTP 429 to this network); fetch on the PC from https://upload.wikimedia.org/wikipedia/commons/transcoded/2/29/Revealed-_The_Golden_Temple_%28HD_Version%29.webm/Revealed-_The_Golden_Temple_%28HD_Version%29.webm.1080p.vp9.webm (or the original). Usable shot is ~3.8 s against a 4.4 s slot: run at ~0.86x or hold the last frame. Burnt-in subtitles appear elsewhere in the film but not in these two takes.",
+ "shot": 1,
+ "candidate": "1A",
+ "kind": "video",
+ "file": null,
+ "in_s": 509.0,
+ "out_s": 512.8,
+ "reference_frame_1920": "1A_frame_src.jpg",
+ "usable_seconds": 3.8
+}

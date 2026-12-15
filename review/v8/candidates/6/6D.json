@@ -1,0 +1,24 @@
+{
+ "title": "Mission Control Houston during the Artemis I launch (backup)",
+ "source_url": "https://images.nasa.gov/details/jsc2022m000284-Mission%20Control%20Houston%20During%20Artemis%20I%20Launch",
+ "licence": "Public domain (NASA)",
+ "author": "NASA / Johnson Space Center",
+ "attribution": "NASA/JSC",
+ "notes": "Backup (control room). Real flight controllers on launch night at their consoles, flight director standing behind; calm real-time handheld. Excerpt re-encoded (CRF 14) from the 1920x1080 \"large\" file, 666 s; also 0-11.8 s of the source (two controllers at one console). Other NASA backup: jsc2021m000184 Artemis I FCR simulation B-roll, wide room 143.5-164.3 s.",
+ "shot": 6,
+ "candidate": "6D",
+ "kind": "video",
+ "file": "6D_Mission_Control_Houston_during_the_Artem_excerpt.mp4",
+ "excerpt_of_source_s": [
+  40,
+  56
+ ],
+ "in_s": 2.3,
+ "out_s": 14.4,
+ "in_s_source": 42.3,
+ "out_s_source": 54.4,
+ "width": 1920,
+ "height": 1080,
+ "duration_s": 16.0,
+ "usable_seconds": 12.1
+}

@@ -110,11 +110,11 @@ const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra
 const L = 2329, P1X = 420, P1Y = 40, P1W = 980, OX = 1760, OY = 360, TOY_S = 0.6;
 export const LATTICE_CUES = {pts: W43(107.98), basis: W43(109.3), sample: W43(112.1), found: W43(113.6), note: W43(114.05)};
 // v8 (Geoff 15 Dec, paper survey B12): the settle (from 106.93) frames the page head (title, "Anthropic", "November 2026": page y
-// 346-586) at k 1.6 (was 1.2, title ~16 px cap), so the title reads from the settle and the date lights in place (NOPUNCH; its punch
-// cropped the title). k 1.6 is the most that keeps the page's right edge (~x 1290) off the toy model's dark table; the title's own
+// 346-586) at k 1.55 (was 1.2, title ~16 px cap), so the title reads from the settle and the date lights in place (NOPUNCH; its punch
+// cropped the title). k 1.55 is the most that keeps the page's right edge (~x 1240) clear of the toy model's dots (~x 1270); the title's own
 // punch (131.3) still grows it to ~2.5. The toy stays where v7 had it on screen (it rode the old k-1.2 camera; now screen-fixed).
 const LAT_P1: FPage = {x: P1X, y: P1Y, w: P1W, rot: 1.2, pw: PW, ph: L};
-const LAT_K = 1.6, LAT_F = frameOn(LAT_P1, 899, 466, 510, 560, LAT_K), LAT_F2 = frameOn(LAT_P1, 899, 462, 514, 560, LAT_K);
+const LAT_K = 1.55, LAT_F = frameOn(LAT_P1, 899, 466, 483, 560, LAT_K), LAT_F2 = frameOn(LAT_P1, 899, 462, 487, 560, LAT_K);
 const LAT_CAM: Cam[] = [{t: W43(98.93), x: 760, y: 620, k: 0.62}, {t: W43(105.13), x: 1060, y: 470, k: 0.8}, {t: W43(106.93), ...LAT_F}, {t: W43(115.3), ...LAT_F2}];
 const TOY_SX = (1698 - 1276) * 1.2 + 960, TOY_SY = (282 - 348) * 1.2 + 540;     // the toy's v7 screen position (table 1698, 282 under the k-1.2 framing)
 export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: number}> = ({at, toy = 'B', tOverride}) => <Table at={at} tOverride={tOverride} band region={[70, 260, 1400, 860]}
