@@ -40,3 +40,6 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Approved: delete renders/FILM/Dawn_master_20261215_1421.mp4 (v7 master, 2.5 GB) once the v8 section renders start. Keep the v7 720p (Astra PART 1 reels were cut from it).
 - Shot 1 (P7 L147): 1bD (evening crowd toward the sun) then 1bE (Seoul night-market stall), cut on "share" (Geoff, 15 Dec).
 - Shot 3 (P2B L59): first half the original preschool clip, cut on "because" to 3B trail crew for the second half (Geoff, 15 Dec).
+- Shot 1: 1bD for the whole slot (Geoff, 15 Dec).
+- Bursts (P2A catastrophe, P7 reversed close): voiced by Astra, modelled on the cold-open burst tick (Geoff, 15 Dec).
+- Holds: none (my call, Geoff unsure what they were; they would shift timing after Astra). Apollo caption keeps "approximately" (accurate). Paper leftovers B03/B17: being fixed.
