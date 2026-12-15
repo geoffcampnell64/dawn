@@ -1,14 +1,14 @@
 #!/bin/bash
-# FILM v8 (STAGED 16 Dec, NOT queued: Geoff gives the go; then move to render_queue/jobs/ once every v8 section render exists).
+# FILM v8 (STAGED 15 Dec, NOT queued: Geoff gives the go; then move to render_queue/jobs/ once every v8 section render exists).
 # = v7 + assemble_film_v3.sh v3.7: the three Astra stems built at assembly on this manifest (graphics +3 dB with the music ducking under
 # it only; B-roll beds 0 dB; room tone 0 dB), all v7-clock placements shifted by review/v8/p7_vo_shift.json (P7 +2.291667 s after 78.673,
 # the L137 re-record; also moves the P7 coin Foley to the v8 COIN_AT 240.917), the light pass with the Astra/text-tick mutes
 # (review/astra/v8_graphics/light_mute_v8.csv from tools/sfx/build_light_mute_v8.py: 570 keys, 571 spotting rows), the v8 score
 # (review/music/stems/music_v8.wav, built on P7 +2.2917 s, length-checked), and the voice contrast report in the manifest (never blocks).
-# Dry run of the same flags on the v7 renders + shifted P7 audio: 16 Dec (scratchpad v8asm/dry).
+# Dry run of the same flags on the v7 renders + shifted P7 audio: 15 Dec (scratchpad v8asm/dry).
 set -euo pipefail
 cd /home/user/Dawn
-# guard: every newest section render must have the v8 code length (frames from motion/src *_FRAMES, checked 16 Dec); COIN-END may be the
+# guard: every newest section render must have the v8 code length (frames from motion/src *_FRAMES, checked 15 Dec); COIN-END may be the
 # reused v04 (342 fr) or a re-render (346 fr: CUT 12.4 + 2.0 s black)
 python3 -I - <<'PY'
 import glob, re, subprocess, sys

@@ -8,7 +8,7 @@
 # - two-pass EBU R128 loudness normalisation of the whole mix to -16 LUFS, true peak -1.5 dBTP
 # Outputs in renders/FILM/: Dawn_master_<stamp>.mp4 (1080p24, crf 17 since v3.2, so the grain survives), Dawn_<stamp>_720p.mp4 (one file under 390 MB, for sending),
 # Dawn_<stamp>_960.mp4 (review proxy), manifest_<stamp>.txt.
-# v3.7 (16 Dec, film v8). New flags (all off by default, so v3.6 jobs run exactly as before):
+# v3.7 (15 Dec, film v8). New flags (all off by default, so v3.6 jobs run exactly as before):
 #   ASTRA=1            three Astra stems placed at assembly time from review/astra/v8_graphics_in (tools/edit/astra_graphics_track.py,
 #                      on THIS manifest): graphics (PART1,PART2,BURSTS,Z11,Z12,Z13,Z12B,Z19) at ASTRA_GFX_DB (+3), B-roll beds (BROLL) at
 #                      ASTRA_BROLL_DB (0), room tone (ROOM) at ASTRA_ROOM_DB (0). ASTRA_IN overrides the returns folder.
@@ -90,7 +90,7 @@ if [ "${LIGHT_SFX:-0}" != 0 ]; then
   python3 -I tools/sfx/light_track.py $OUT/manifest_$stamp.txt $OUT/_light_$stamp.wav "${LM[@]}" | tail -1 | tee -a $OUT/manifest_$stamp.txt
   to_flac $OUT/_light_$stamp.wav; add_stem $OUT/_light_$stamp.flac lx; XS="$XS[lx]"
 fi
-# v3.7 (16 Dec): Astra's motion-graphics Foley, B-roll beds and room tone (review/astra/v8_graphics/README.md 6-6d), placed on this manifest
+# v3.7 (15 Dec): Astra's motion-graphics Foley, B-roll beds and room tone (review/astra/v8_graphics/README.md 6-6d), placed on this manifest
 if [ "$ASTRA" = 1 ]; then
   AIN=${ASTRA_IN:-review/astra/v8_graphics_in}
   for st in "gfx PART1,PART2,BURSTS,Z11,Z12,Z13,Z12B,Z19 ${ASTRA_GFX_DB:-3}" "broll BROLL ${ASTRA_BROLL_DB:-0}" "room ROOM ${ASTRA_ROOM_DB:-0}"; do

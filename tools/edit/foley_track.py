@@ -2,7 +2,7 @@
 assembly manifest: each segment WAV starts at its section's film start + the segment's offset in that section (the same offsets
 tools/edit/astra_reels.py cut the coin reel at). python3 -I tools/edit/foley_track.py MANIFEST OUT.wav
 Sections not in the manifest, or WAVs not on disk, are skipped (and said so).
-v8 (16 Dec): [--shift JSON] places each segment at its offset + the section's shift ({"SECTION": s} or {"SECTION": [[from_s, s], ...]},
+v8 (15 Dec): [--shift JSON] places each segment at its offset + the section's shift ({"SECTION": s} or {"SECTION": [[from_s, s], ...]},
 review/v8/p7_vo_shift.json: P7 +2.291667 s after 78.673, so seg5_p7 moves to P7 240.917 = the v8 COIN_AT). Without it, as before."""
 import json, subprocess, sys
 from pathlib import Path
