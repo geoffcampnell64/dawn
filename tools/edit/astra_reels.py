@@ -17,6 +17,11 @@ def seg_vo(name):
         return ROOT / 'renders/P1/OPENING_v17.mp4', 23.6, 35.0, 'self'
     if name == 'loop':      # Section A: "Each generation then improves the next one..." through "intelligence explosion ... singularity."
         f = ROOT / 'renders/P1/SECTION-A_v17.mp4'; return f, 124.5, dur(f), 'self'      # 15 Dec: to the END of the scene (Section A's last frame)
+    if name == 'panel':     # Part Four P4-007: the exploded solar panel (shot frames 1836-2077 of P4, rendered separately)
+        l = L('P4'); s0 = 1836 / FPS
+        return SCR / 'seg_panel.mp4', 0, None, [(ROOT / 'vo/P4' / l['L95']['file'], l['L95']['start'] - s0)]
+    if name == 'act':       # Section C, C2: the actuator comes apart (tC2 = L29 'the' .. tC3b = third 'and')
+        return ROOT / 'renders/P1/SECTION-C_v12.mp4', 156 / FPS, 270 / FPS, 'self'
     if name == 'c12':       # Section C's coin (L35 "They...") through the J2-B dawn into Part Two
         f = ROOT / 'renders/P1/SECTION-C_v12.mp4'; d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip().strip(','))
         return f, 102.3, d, 'self'
@@ -70,12 +75,13 @@ def edge_on(f, a, D):
     return out
 
 def reel(kind):
-    names = {'coin': ['open', 'c12', 'p2b', 'p3b', 'p7'], 'crescendo': ['loop'], 'mech': []}[kind]
+    names = {'coin': ['open', 'c12', 'p2b', 'p3b', 'p7'], 'crescendo': ['loop'], 'mech': ['panel', 'act']}[kind]
     files, rows, cues, t = [], [], [], 0.0
     for i, n in enumerate(names, 1):
         f, D = build_segment(n, i); files.append(f)
         rows.append([i, n, round(t, 3), round(t + LEAD, 3), round(t + LEAD + D, 3), round(D, 3)])
-        for fr in edge_on(f, 0, D): cues.append([i, n, 'coin edge-on', round(t + LEAD + fr / FPS, 3), round(fr / FPS, 3), fr])
+        if kind == 'coin':
+          for fr in edge_on(f, 0, D): cues.append([i, n, 'coin edge-on', round(t + LEAD + fr / FPS, 3), round(fr / FPS, 3), fr])
         t += LEAD + D + TAIL
     lst = SCR / f'{kind}_list.txt'; lst.write_text(''.join(f"file '{f}'\n" for f in files))
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(OUT / f'{kind}_reel.mp4')])

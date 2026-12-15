@@ -131,22 +131,49 @@ each voice entry, the chord's arrival (target 35.5 s) and the cut (target 38.9 s
 
 ## Run 3 · The mechanical reel (exploded solar panel + robot-joint actuator)
 
-**Attach:** `mech_reel.mp4`, `mech_segments.csv`, `mech_cues.csv` (I will send these after Part Four renders, around 12:30 am EST).
+**Attach:** `mech_reel.mp4`, `mech_segments.csv`, `mech_cues.csv`.
 
 ```
-You are a film sound designer and an audio programmer. Make the Foley for two exploded-view shots (attached reel, 24 fps, a
-2-pop 2.0 s before each segment; the audio is narration for reference only, never return it). Build the sound in code, render,
-mux, listen, fix; do not ask questions; list assumptions.
+You are a film sound designer and an audio programmer. Make the Foley for two exploded-view shots of a documentary (attached reel,
+24 fps, 1920x1080; before each segment there are 2.0 s of black with a one-frame white flash and a one-frame 1 kHz beep at the very
+start: that "2-pop" is exactly 2.0 s before the segment's first frame; then the segment, then 1.0 s of black). mech_segments.csv
+gives each segment's pop, start and end in reel seconds. The reel's audio is the NARRATION, for reference only: never include the
+narration, the beeps or any music in what you return. You cannot output audio directly, so build the sound in code (numpy/scipy/
+soundfile + ffmpeg), render, mux onto the reel, watch and listen to your result, and fix what is off. Do not stop to ask questions;
+choose the most physically realistic option and list your assumptions.
 
-1. A solar panel opens into its layers and turns (aluminium frame, glass, EVA sheets, cells, backsheet, junction box). Each layer
-   separating: a soft, precise slide and a faint lift-off (glass: a low smooth "shhh" with a tiny high tick; the frame: a light
-   aluminium tick). Gentle, studio-quiet, like a premium product film.
-2. A robot-joint actuator comes apart along its axis while turning (finned aluminium housing, frameless motor, strain-wave gear,
-   cross-roller bearing, encoder, battery cell, screws). On "motors" the motor half opens, on "gearboxes" the gear half, on
-   "batteries" the cell slides in, all apart by "sensors": machined-metal slides, small bearing clicks, a soft magnetic
-   "thunk" as the rotor leaves the stator, screws backing out (tiny ticks), the cell's smooth slide.
-mech_cues.csv gives the frame each part starts and stops moving (from the render's own data). Every sound lands on its frame.
-Dry, close, quiet, under the narration (keep it out of 1-4 kHz when words are spoken). No music, no whooshes bigger than the
-parts. Deliverables: one WAV per segment (48 kHz, 24-bit, exactly the segment's length), stems if possible, a muxed preview,
-the code, a report.
+mech_cues.csv comes from the Blender renders' own tracking data (not from video detection): for every part, the frame it starts to
+separate, the frame it moves fastest and the frame it settles, in segment seconds and frames. Trust these over your own detection.
+
+SEGMENT 1 · A SOLAR PANEL OPENS INTO ITS LAYERS (10.08 s; on a pale chart page, the panel small at the right)
+- Layers, top to bottom: tempered glass, front EVA film, the silicon cells, back EVA film, backsheet, aluminium frame, junction box.
+- 0.0-1.33 s: the closed panel opens upward into its layers (each layer's start / fastest / settle frames are in the cues). Each
+  layer separating: a soft, precise slide and a faint lift-off. Glass: a low smooth "shhh" with a tiny high tick as it clears the
+  frame. EVA films: almost silent, a faint plastic whisper. Cells: a light, crisp brittle shimmer. Backsheet: a soft papery slide.
+  Junction box: a small plastic click as it drops away (settles last, 1.33 s).
+- 1.33-10.08 s: the open stack turns slowly (50 degrees over the shot) while a price chart draws on the left: only the faintest
+  air/room presence, nothing that competes with the narration. Labels appear one by one from 1.6 s, every 0.42 s: no sound.
+- Gentle, studio-quiet, like a premium product film.
+
+SEGMENT 2 · A ROBOT-JOINT ACTUATOR COMES APART (4.75 s; on black, the joint large in frame)
+- Parts: finned aluminium housing (the reference, it stays), frameless motor stator (copper windings) and its magnet rotor,
+  strain-wave gear (wave generator, flexspline, circular spline), cross-roller output bearing and flange, absolute encoder disc and
+  its circuit board, rear cover, screws, and a 21700 battery cell that slides in from the lower left.
+- Narration over it (segment seconds): "the motors (0.12), gearboxes (0.88), batteries (1.76) and sensors (2.61), the factories
+  that make them (3.49)...". The assembly turns slowly the whole time.
+- 0.29-0.54 s: the parts start to separate along the axis (cover, output, circuit board, flexspline, circular spline, encoder,
+  rotor, wave generator, stator, in that order: see the cues); fastest at 0.88-1.38 s; most settle at 1.88-2.08 s; the
+  flexspline at 2.54 s; the output flange keeps drifting until 4.5 s.
+- Sounds: machined-metal slides; small bearing ticks; a soft magnetic "thunk" as the rotor leaves the stator; the screws backing
+  out (tiny ticks); the strain-wave gear's fine-toothed release (a light dry ratchet, very short); the encoder disc a glassy tick;
+  the battery cell a smooth cylindrical slide, landing softly as it settles (2.08 s). Each sound lands on its cue frame.
+
+RULES: dry, close, quiet, no reverb wash, no music, no whooshes bigger than the parts. The narration runs throughout: keep the sound
+out of 1-4 kHz while words are spoken, and let the clearest events (the rotor's thunk, the cell landing) sit in small gaps.
+Peaks around -20 dBFS (the loudest event -14 dBFS), nothing above -1 dBTP.
+
+DELIVERABLES: seg1_panel.wav and seg2_act.wav (48 kHz, 24-bit, stereo, each exactly its segment's length from its first frame, sound
+only); stems if possible (slides, ticks/clicks, air); a preview MP4 of the reel with your sound only (2-pop beeps kept); a cue
+sheet of every sound event; the code; a short report with the measured offset of each event from its cue (target under one frame,
+42 ms).
 ```
