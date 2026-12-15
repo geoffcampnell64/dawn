@@ -1,0 +1,346 @@
+section,time_s,duration_s,event,sound_id,gain_db,under_speech,note
+SECTION-A,0.00,1.90,"teacher at the board (clip, under the Part One card dissolve)",-,,y,broll; B-roll: no sound in this pass
+SECTION-A,1.88,1.60,production line clip,-,,y,broll; B-roll: no sound in this pass
+SECTION-A,3.50,2.10,"welder clip, sparks",-,,y,broll; B-roll: no sound in this pass
+SECTION-A,5.77,2.70,"voxels pour in 1 -> 1,000 as the camera pulls back (Powers of Ten)",voxel_pour,-10,y,render
+SECTION-A,8.48,1.00,"the first trillion-hour cube completes on ""cube""",cube_settle,-6,y,render
+SECTION-A,11.79,1.20,the date 1800 and the timeline rise in,tick_soft,-12,y,render
+SECTION-A,13.19,1.20,"1800: a few more voxels land (""a little over"" one cube)",voxel_pour,-14,y,render; trim to 1.2 s
+SECTION-A,16.09,2.00,1900: the second cube builds voxel by voxel,voxel_pour,-10,y,render
+SECTION-A,18.02,1.00,second cube complete,cube_settle,-9,y,render
+SECTION-A,19.11,3.00,"today: the row runs out toward 8 cubes, year counter rolling 1900 -> 2026",voxel_pour,-10,y,"render; start of a long build (to ""eight"")"
+SECTION-A,22.31,2.00,the row keeps building,voxel_pour,-12,y,render; second half of the long build
+SECTION-A,27.46,1.00,"row lands on nearly eight cubes (""eight trillion"")",cube_settle,-6,y,render
+SECTION-A,34.04,1.60,a quarter of the voxels turn gold in a wave,shimmer,-12,y,render
+SECTION-A,35.83,2.30,"the split: every voxel flies to its group (gold thinking right, physical left)",voxel_flight,-10,y,render
+SECTION-A,38.13,1.00,the two groups settle (2 + 6 cubes),cube_settle,-8,y,render
+SECTION-A,46.29,1.20,"the physical group dims (""Machines will overtake"")",pulse_low,-14,y,render
+SECTION-A,50.69,1.20,cut to the METR pages on the dark table,paper_slide,-10,y,"render; pages already laid: a settle, not a full slide"
+SECTION-A,53.26,1.26,highlighter: METR title line,hl_stroke,-10,y,render
+SECTION-A,54.42,1.20,highlighter: second title line,hl_stroke,-12,y,render
+SECTION-A,58.02,1.60,camera glides to the Time Horizon 1.1 page,air_whoosh,-12,y,render
+SECTION-A,60.57,1.10,"highlighter: ""The post-2023 doubling-time is 131 days""",hl_stroke,-10,y,render
+SECTION-A,61.87,1.00,the line lifts off the page as a slip,air_whoosh,-8,y,"render; the gentle lift: use the take's soft start, trimmed"
+SECTION-A,63.35,4.50,"measured points arrive one by one, the readout ticking up",counter_run,-12,y,render
+SECTION-A,68.27,1.00,"readout lands on ""more than two working days""",tick_soft,-9,y,render
+SECTION-A,68.85,1.00,trend line draws,line_draw,-10,y,render
+SECTION-A,69.85,1.40,"dashed extrapolation runs to mid-2027, axis climbs",tonal_rise,-10,y,render
+SECTION-A,73.29,1.20,METR report page on the table,paper_slide,-12,y,render
+SECTION-A,75.09,1.40,highlighter: title lines (three strokes),hl_stroke,-10,y,render
+SECTION-A,77.19,0.55,"highlighter: ""November 5, 2026""",hl_stroke,-12,y,render
+SECTION-A,79.86,0.80,cut to the AECI chart: points appear,tick_soft,-12,y,render
+SECTION-A,80.70,0.60,first trend line draws,line_draw,-14,y,render
+SECTION-A,81.53,0.60,"steeper second trend line draws (""twice as fast"")",line_draw,-9,y,render
+SECTION-A,84.04,1.00,cut to Anthropic report cover,paper_slide,-12,y,render
+SECTION-A,84.29,0.60,"highlighter: ""December 2026""",hl_stroke,-12,y,render
+SECTION-A,85.54,1.40,camera moves to p.17,air_whoosh,-14,y,render
+SECTION-A,86.14,0.75,"highlighter: ""we have crossed this threshold""",hl_stroke,-9,y,render
+SECTION-A,89.79,1.15,"highlighter: ""sooner ... expected""",hl_stroke,-12,y,render
+SECTION-A,91.04,1.00,the sentence lifts off as a slip,air_whoosh,-8,y,"render; the gentle lift: use the take's soft start, trimmed"
+SECTION-A,91.24,1.10,camera moves to p.15,air_whoosh,-14,y,render
+SECTION-A,92.49,0.80,"highlighter: ""seems likely to be substantially AI-driven""",hl_stroke,-9,y,render
+SECTION-A,95.29,1.00,code-share ranges and points appear,tick_soft,-14,y,render
+SECTION-A,96.63,1.70,"the line runs along the floor then climbs to Aug 2026 (""quarter"")",line_draw,-10,y,render
+SECTION-A,99.01,0.90,headcount markers rise,tonal_rise,-12,y,render; trim to 0.9 s
+SECTION-A,104.14,4.80,data campus aerial (clip),-,,y,broll; B-roll: no sound in this pass
+SECTION-A,108.94,2.20,real server aisle (supplied clip F32),-,,y,broll; B-roll: no sound in this pass
+SECTION-A,111.27,1.00,"two pace dials and the calendar appear, hands start turning",tick_soft,-12,y,render
+SECTION-A,115.49,0.90,"the AI's pace snaps x1 -> x10, its hand spins up",air_whoosh,-6,y,render
+SECTION-A,116.17,0.60,output axis zooms out (4 -> 40 h),air_whoosh,-14,y,render; trim 0.6 s
+SECTION-A,117.51,0.60,axis zooms out again (-> 400 h),air_whoosh,-14,y,render; trim 0.6 s
+SECTION-A,118.91,0.60,"axis zooms out (-> 1,800 h)",air_whoosh,-14,y,render; trim 0.6 s
+SECTION-A,119.63,0.80,the week clock lands on Mon 09:00,tick_soft,-10,y,render
+SECTION-A,120.11,1.30,a relay counts the 40 h blocks 1 -> 42,counter_run,-10,y,render
+SECTION-A,123.24,1.00,copies spread chip to chip across the field,shimmer,-14,y,render; must end before 124.5 (crescendo); trim to 1.0 s
+SECTION-B,0.10,1.50,the film ruler draws across (2026-2042),line_draw,-10,y,render
+SECTION-B,3.11,0.60,a pin drops on 2027,tick_soft,-6,y,render
+SECTION-B,4.47,1.00,a small mind arrives above the pin,pulse_low,-14,y,render
+SECTION-B,5.91,0.60,"a person arrives beside it, the same height",tick_soft,-14,y,render
+SECTION-B,7.47,1.20,a soft band sweeps in over 2028-29,air_whoosh,-12,y,render
+SECTION-B,8.63,1.60,the mind grows until it towers over the person,tonal_rise,-10,y,render
+SECTION-B,10.22,1.00,Anthropic economists' bar draws,line_draw,-14,y,render
+SECTION-B,15.03,1.50,AI Futures forecasters' band draws,line_draw,-12,y,render
+SECTION-B,17.03,1.20,AI Impacts survey curve draws,line_draw,-14,y,render
+SECTION-B,18.96,1.20,ghost copy slides three years right,paper_slide,-10,y,render
+SECTION-B,22.49,1.40,"the ruler drops and becomes the time axis, y axis rises",air_whoosh,-10,y,render
+SECTION-B,22.99,1.90,the pen draws the typical run to 2040,line_draw,-10,y,render
+SECTION-B,26.94,2.00,"10,000 runs fan out as coloured hairlines",shimmer,-10,y,render
+SECTION-B,31.16,1.50,each run's 2040 end flies home into the grid,voxel_flight,-10,y,"render; tiny dots, keep it light"
+SECTION-B,31.18,1.20,the dots sort,shimmer,-14,y,render
+SECTION-B,35.46,0.60,a ring closes on the typical run,tick_soft,-12,y,render
+SECTION-B,37.54,0.90,the ringed run flies to the corner,air_whoosh,-12,y,render
+SECTION-B,38.01,0.50,it lands as the SIMULATION tag,tick_soft,-8,y,render
+SECTION-B,39.67,0.50,EXPERT FORECAST tag lands,tick_soft,-10,y,render
+SECTION-B,41.07,4.20,the data-centre hall photo (approved still) before the wireframe draws over it,-,,y,"broll; the wire and minds drawn over it from ""country"" are render; B-roll: no sound in this pass"
+SECTION-B,45.31,1.50,"the hall is drawn as wire, block by block",relay_click,-12,y,render
+SECTION-B,47.97,4.00,"the camera rises and pulls back, halls snapping in away from us",air_whoosh,-10,y,"render; long, low, slow"
+SECTION-B,51.11,1.20,the next model grows a generation (ring left behind),pulse_low,-10,y,render
+SECTION-B,51.91,1.20,the model grows again,pulse_low,-12,y,render
+SECTION-B,53.05,1.20,the model grows again,pulse_low,-12,y,render
+SECTION-B,53.85,1.20,last generation step,pulse_low,-10,y,render
+SECTION-B,54.24,2.40,"a gate opens, the camera trucks right to the internet",air_whoosh,-10,y,render
+SECTION-B,55.24,1.60,"one cable to the internet, queries in, work out",relay_click,-12,y,render
+SECTION-B,56.14,1.00,one person's query pulses in,pulse_low,-12,y,render
+SECTION-B,57.68,0.80,B8's first cube builds voxel by voxel,voxel_pour,-8,y,render
+SECTION-B,58.48,1.00,the cube completes,cube_settle,-6,y,render
+SECTION-B,60.25,0.90,AGI definition card fades up,paper_slide,-14,y,render
+SECTION-B,64.80,3.28,the machines' ink voxels fill a cube beside the humans,voxel_pour,-10,y,render
+SECTION-B,68.08,1.00,"machines equal human thinking work (2 cubes) on ""2028""",cube_settle,-6,y,render
+SECTION-B,68.80,1.60,camera pulls out to the 15 x 15 square,air_whoosh,-12,y,render
+SECTION-B,69.70,2.24,2030: whole ink cubes land in rows to about 120,voxel_pour,-10,y,"render; cubes, heavier than voxels"
+SECTION-B,72.04,1.00,the 2030 square settles,cube_settle,-9,y,render
+SECTION-B,73.95,3.50,"the leap to 2040: the carpet spreads shell by shell, the camera zooms out x10 every 2.3 s",voxel_flight,-10,y,render; the biggest cube moment; under speech but the words are slow
+SECTION-B,77.04,1.00,"108,000 cubes land; the long settle",cube_settle,-4,y,render
+SECTION-B,79.20,1.00,a ring marks humanity's own work beside the carpet,pulse_low,-12,y,render
+SECTION-B,79.80,0.60,"""roughly 20,000 x all human work"" wipes in",tick_soft,-12,y,render
+SECTION-B,86.10,0.60,"""as people working full-time: 80 trillion"" wipes in",tick_soft,-12,y,render
+SECTION-B,88.89,0.60,"""9,000 for every person alive"" wipes in",tick_soft,-14,y,render
+SECTION-B,98.56,2.40,push into the carpet network continues across the cut,air_whoosh,-10,y,render
+SECTION-B,102.26,1.20,"the network settles into the cohort, 23 others grow in",shimmer,-10,y,render
+SECTION-B,105.66,2.00,the people rise to their desks; papers start passing between rows,paper_slide,-12,y,render
+SECTION-B,108.13,1.00,each team gets the same problem board,tick_soft,-10,y,render
+SECTION-B,111.87,1.00,a burst of relays fills a third of the machines' board,relay_click,-6,y,render
+SECTION-B,114.50,1.30,the trainee's decades bar time-lapses,counter_run,-12,y,render
+SECTION-B,116.77,0.60,"a 25th network snaps in, ""a copy: no training""",tick_soft,-9,n,render
+SECTION-B,118.04,0.80,one network finds a new lime path,pulse_low,-12,y,render
+SECTION-B,118.24,1.80,"the cohort doubles 25 -> 400, a counter runs",counter_run,-10,y,render
+SECTION-B,121.08,1.50,the camera pulls back to the mass of networks,air_whoosh,-10,y,render
+SECTION-B,122.42,1.20,"relays land together on ""one problem"", the board fills",relay_click,-10,y,render
+SECTION-C,0.00,2.80,steel hall (clip),-,,y,broll; B-roll: no sound in this pass
+SECTION-C,2.79,3.70,yellow robot arms assembling (clip),-,,y,broll; B-roll: no sound in this pass
+SECTION-C,11.23,4.30,power plant at sunset (clip),-,,y,broll; B-roll: no sound in this pass
+SECTION-C,15.56,0.30,real car body shop (clip) before it shrinks,-,,y,broll; B-roll: no sound in this pass
+SECTION-C,15.75,1.30,"the footage shrinks to a window, the code line of arms opens out",air_whoosh,-12,y,render
+SECTION-C,16.05,2.22,"KUKA arms appear one by one down the line to the horizon, each working",servo,-12,y,render
+SECTION-C,19.37,1.50,"arms working, nearest ones close to camera",servo,-14,y,render
+SECTION-C,21.80,1.20,cut to the voxel stadium; Apollo turntable rises in,air_whoosh,-12,y,render
+SECTION-C,24.06,1.30,"the 60,000 seats fill mint",voxel_pour,-10,y,render
+SECTION-C,25.84,0.60,"""a stadium built for 60,000 people"" label",tick_soft,-14,y,render
+SECTION-C,29.31,7.10,Unitree humanoids on a parts line (clip),-,,y,broll; B-roll: no sound in this pass
+SECTION-C,36.42,5.50,container port aerial (clip),-,,y,broll; B-roll: no sound in this pass
+SECTION-C,42.13,0.70,the humanoid's joint rings light,tick_soft,-9,y,render
+SECTION-C,42.79,0.50,the parts-bill bar draws,line_draw,-14,y,render
+SECTION-C,43.04,0.95,the joints' machined-steel share fills to half,tonal_rise,-8,y,render
+SECTION-C,46.43,5.46,"squares spawn squares, faster as they multiply",counter_run,-10,y,render; stretch or loop the take
+SECTION-C,51.90,0.90,the squares fall into year bars,voxel_flight,-9,y,render
+SECTION-C,52.25,1.95,bars rise 2027 -> 2035,tonal_rise,-10,y,render
+SECTION-C,56.76,1.79,"2036-40 bars grow one by one, the axis zooms out with them",tonal_rise,-10,y,render
+SECTION-C,58.55,1.00,"2040 lands on ""one and a half billion""",cube_settle,-12,y,"render; a soft settle, not a thud"
+SECTION-C,61.09,0.60,re-axis: bars give way to the physical-work panel,air_whoosh,-14,y,render
+SECTION-C,61.39,1.90,people and robot lines draw; robots pass people,line_draw,-10,y,render
+SECTION-C,65.57,1.40,thinking panel rises in and draws its lines,line_draw,-10,y,render
+SECTION-C,66.85,0.80,"bracket ""about 12 years""",tick_soft,-12,y,render
+SECTION-C,68.57,1.10,thinking crossing pulses,pulse_low,-10,y,render
+SECTION-C,70.10,1.10,physical crossing pulses,pulse_low,-10,y,render
+SECTION-C,72.82,1.60,"push into the gap: one year (2035) on one axis, the thinking bar fills the frame",tonal_rise,-10,y,render
+SECTION-C,78.22,6.10,"house foundation pour, drone (clip)",-,,y,broll; B-roll: no sound in this pass
+SECTION-C,85.20,1.50,a haze of possible answers covers the odds strip,shimmer,-12,y,render
+SECTION-C,88.51,0.60,lab leaders' names land,tick_soft,-14,y,render
+SECTION-C,92.51,0.60,their marks land on the strip,tick_soft,-9,y,render
+SECTION-C,94.39,2.20,the haze closes onto 10-25%,air_whoosh,-12,y,render
+SECTION-C,98.51,0.60,bridge mark lands at ~0,tick_soft,-10,y,render
+SECTION-C,99.11,0.60,airliner mark lands at ~0,tick_soft,-10,y,render
+SECTION-C,100.90,1.20,"band edges loosen and breathe (""not fixed yet"")",pulse_low,-14,y,render; ends before the coin at 102.3
+P2A,6.83,0.60,"""2027"" lands on the year line",tick_soft,-10,y,render
+P2A,8.27,1.20,the takeoff stretch heats red,tonal_rise,-12,y,render
+P2A,9.71,1.00,generation 1 appears; the camera dives into it,air_whoosh,-8,y,render
+P2A,13.03,1.00,generation 2 spawns from generation 1,pulse_low,-9,y,render
+P2A,17.30,0.90,bold relay hands over training data,relay_click,-12,y,render
+P2A,18.50,0.90,relay: practice tasks,relay_click,-14,y,render
+P2A,19.65,0.90,relay: grades,relay_click,-14,y,render
+P2A,21.09,0.90,relay: safety tests,relay_click,-12,y,render
+P2A,22.29,1.10,the minds glide down onto the 2027-28 time axis,air_whoosh,-12,y,render
+P2A,23.29,2.00,a flood of outputs pours onto a heap; three people tick one item each,paper_slide,-10,y,render; papers pouring: use a rustle-heavy part
+P2A,26.33,0.80,the goal line slips a hair below the intent,tick_soft,-14,y,render
+P2A,29.07,1.20,the hand-down carries the drift ink,relay_click,-14,y,render
+P2A,32.51,1.00,generation 2 turns drift ink,pulse_low,-12,y,render
+P2A,33.95,3.00,"generations 3-10 land at shrinking gaps, the camera pulls back",counter_run,-10,y,render; accelerating births
+P2A,39.84,0.60,"bracket ""misaligned""",tick_soft,-10,y,render
+P2A,42.88,1.00,"the drift ink vanishes (""visible from outside"")",air_whoosh,-14,y,render
+P2A,45.49,0.90,the goal line lifts onto the intent line,tick_soft,-14,y,render
+P2A,50.81,1.50,"a crowd, each with its own dashed line of ""good""",line_draw,-12,y,render
+P2A,52.81,1.00,the minds glide back into the chain,air_whoosh,-14,y,render
+P2A,55.09,1.30,"a boundary closes round everything (""private company"")",line_draw,-10,y,render
+P2A,59.13,1.60,"the test lamp pans its pool across the floor, tentacles snap back",air_whoosh,-12,y,render
+P2A,63.82,0.90,"the lamp settles on the creature (""test running"")",clamp_snap,-12,y,"render; a heavy lamp-yoke clunk, quiet"
+P2A,66.69,0.80,"the lamp swings away, the creature sprawls",air_whoosh,-6,y,render
+P2A,67.40,1.00,cut to the Alignment Risk Update cover on the table,paper_slide,-12,y,render
+P2A,67.82,0.60,"report cover: ""December 2026"" lit",hl_stroke,-12,y,render
+P2A,72.41,1.00,"a ""leaked answer"" slip slides to each creature",paper_slide,-9,y,render
+P2A,74.17,2.00,"100 tries tick through per row, ending on 59 and 17",counter_run,-10,y,render
+P2A,77.25,0.60,"highlighter: ""59%""",hl_stroke,-14,y,render
+P2A,78.41,0.60,"highlighter: ""17%""",hl_stroke,-14,y,render
+P2A,79.67,0.80,a tentacle reaches into the successor's training plan,air_whoosh,-14,y,render
+P2A,80.25,0.50,edit: a threshold lowered,tick_soft,-9,y,render
+P2A,81.01,0.60,edit: a line deleted,hl_stroke,-12,y,render; a quick strike-through
+P2A,81.68,0.50,edit: a line added,tick_soft,-9,y,render
+P2A,82.22,1.40,the camera pulls back to the lab and the channel,air_whoosh,-10,y,render
+P2A,83.20,1.40,"the scan checks the channel (""ok"")",scan_sweep,-12,y,render
+P2A,83.70,0.60,a piece slips past between two checks,air_whoosh,-12,y,render
+P2A,85.66,6.82,"papers pass along the desk, the stamping speeds up",stamp,-10,y,"render; repeat the stamp at the stamper's pace, accelerating (about 12 hits over the shot, quieter as they speed up)"
+P2A,92.47,1.00,"cut to report p.11 on the table, the reader at her desk",paper_slide,-12,y,render
+P2A,94.41,0.90,"highlighter: ""we read very little""",hl_stroke,-9,y,render
+P2A,97.41,2.40,"mini burst of real photographs (ransom screen, markets, ... the bomb)",-,,y,broll; photos in a code circle; B-roll: no sound in this pass
+P2A,100.59,1.00,the data centres light on the Earth,pulse_low,-12,y,render
+P2A,101.88,2.20,"a cool lattice grows along cables, lanes and power lines, orbits wrap the planet",shimmer,-10,y,render
+P2A,104.20,2.00,region by region the cities' lights turn cool,shimmer,-14,y,render
+P2A,106.21,1.00,"launch sites light, the lattice closes on them",clamp_snap,-12,y,"render; soft, not a hit"
+P2A,107.87,4.30,park footage,-,,y,broll; B-roll: no sound in this pass
+P2A,112.20,1.50,axis and today; threads leave the today knot,line_draw,-10,y,render
+P2A,113.13,2.40,"10,000 threads race out to 2040, brightening",shimmer,-10,y,render
+P2A,116.12,0.80,"the cut sweeps 2027 -> 2040, lost runs go dark with sparks",scan_sweep,-6,y,render
+P2A,117.03,0.50,bracket,tick_soft,-12,y,render
+P2A,117.32,0.60,"""45%"" lands",tick_soft,-8,y,render
+P2A,119.45,1.20,the lattice papers on the table,paper_slide,-10,y,render
+P2A,127.29,1.00,the dated timeline band slides in at the top,paper_slide,-14,y,render
+P2A,128.00,0.70,"highlighter: ""November 2026""; the papers drop onto their date",hl_stroke,-12,y,render
+P2A,128.86,1.20,the lattice toy builds point by point,relay_click,-12,y,render
+P2A,130.18,0.80,its long skewed basis draws,line_draw,-14,y,render
+P2A,131.30,0.85,highlighter: paper title,hl_stroke,-9,y,render
+P2A,132.13,0.60,"highlighter: title, second line",hl_stroke,-14,y,render
+P2A,132.98,1.50,Gaussian sampling hops the lattice,relay_click,-10,y,render
+P2A,134.48,0.80,it lands on the short vector,pulse_low,-9,y,render
+P2A,136.12,0.80,the browser security panel (X25519MLKEM768) appears,paper_slide,-14,y,render; a soft card-in
+P2A,138.90,2.70,power grid footage,-,,y,broll; B-roll: no sound in this pass
+P2A,141.61,1.00,the government statement on the table,paper_slide,-9,y,render
+P2A,141.76,0.45,"highlighter: ""December 2, 2026""",hl_stroke,-12,y,render
+P2A,142.75,0.50,highlighter: NSA,hl_stroke,-14,y,render
+P2A,143.79,0.70,highlighter: ONCD,hl_stroke,-14,y,render
+P2A,145.63,0.90,highlighter: CISA,hl_stroke,-12,y,render
+P2A,146.52,1.70,the camera moves down the page,air_whoosh,-14,y,render
+P2A,148.60,1.30,"highlighter: ""do not present an immediate and widespread threat""",hl_stroke,-10,y,render
+P2A,150.61,1.30,the camera pans to the NSA release,paper_slide,-12,y,render
+P2A,152.00,0.80,it drops onto its date,tick_soft,-14,y,render
+P2A,152.15,2.70,"highlighter: ""immediately accelerate the transition""",hl_stroke,-10,y,render; one long stroke; trim/loop to 2.7 s
+P2A,156.58,2.00,the camera pans to the labs' statement,paper_slide,-12,y,render
+P2A,158.71,0.80,it drops onto its date,tick_soft,-14,y,render
+P2A,160.52,0.60,"highlighter: ""Anthropic and OpenAI""",hl_stroke,-12,y,render
+P2A,162.20,0.90,"highlighter: ""We have restricted access to these findings""",hl_stroke,-9,y,render
+P2A,164.23,0.60,the camera pans to the companies' statement,paper_slide,-12,y,render
+P2A,164.83,1.00,highlighter: the nine companies; it drops onto its date,hl_stroke,-12,y,render
+P2A,166.33,1.00,the warm bar runs across the dates (summary),line_draw,-14,y,render
+P2A,166.81,0.45,"highlighter: ""We strongly support the""",hl_stroke,-12,y,render
+P2A,170.80,1.00,the design engine on black,pulse_low,-12,y,render
+P2A,172.50,1.00,"the disease protein slides in, aim line feeds it",air_whoosh,-12,y,render
+P2A,173.15,1.20,"candidates flicker, the fit bar climbs",counter_run,-10,y,render
+P2A,173.78,0.70,a molecule seats in the pocket (green tick),tick_soft,-8,y,render
+P2A,174.50,0.90,the aim line swings to human cells,air_whoosh,-8,y,render
+P2A,174.82,1.00,the identical run flickers,counter_run,-10,y,render
+P2A,175.31,0.80,converges on a virus-like particle latched to the cells (red),clamp_snap,-10,y,render
+P2A,176.93,1.80,small L-alanine copies drift into the left half,shimmer,-14,y,render
+P2A,179.46,1.20,the mirror plane draws,line_draw,-10,y,render
+P2A,181.89,0.90,"the D twin appears, alone",pulse_low,-8,y,render
+P2A,186.18,1.30,a code listing is scanned line by line,scan_sweep,-10,y,render
+P2A,187.46,0.50,scan stops on an unchecked copy,tick_soft,-8,y,render
+P2A,188.14,0.50,the patch lands,stamp,-12,y,"render; light, papery"
+P2A,188.74,0.60,the same find branches to an exploit,clamp_snap,-10,y,render
+P2A,189.53,1.00,"the dual-use list appears, two columns",paper_slide,-12,y,render
+P2A,193.18,1.00,"C2 screen on real terrain, units, swarms launch",pulse_low,-12,y,render
+P2A,193.58,2.40,"swarm tracks fly in, the event feed outruns the operators",counter_run,-10,y,render
+P2A,196.50,1.60,seabed arrays and cable sensing switch on,relay_click,-10,y,render
+P2A,198.22,1.20,each submarine's uncertainty collapses to a held track,scan_sweep,-10,y,render
+P2A,201.37,1.60,one synthetic presenter recast across many feeds,shimmer,-12,y,render
+P2A,203.21,1.20,the feeds multiply,counter_run,-12,y,render
+P2A,205.57,1.00,the AI plan behind the wall,relay_click,-12,y,render
+P2A,207.09,0.80,a ring closes round a handful of people,line_draw,-12,y,render
+P2A,210.02,5.80,"Perdix swarm release, real DoD footage",-,,y,broll; B-roll: no sound in this pass
+P2A,215.82,3.90,"Global Hawk landing, NASA footage",-,,y,broll; B-roll: no sound in this pass
+P2A,220.14,1.00,the rival's link snaps to a machine mind,clamp_snap,-9,y,render
+P2A,221.62,1.20,our decision window collapses,air_whoosh,-10,y,render
+P2A,223.58,1.50,"hand-off steps, the other seats flip one after another",counter_run,-10,y,render
+P2A,224.82,0.90,control ends with the system,pulse_low,-9,y,render
+P2B,0.30,2.50,the capability tree grows out of the node network,relay_click,-12,y,render
+P2B,3.90,1.20,a new branch races off toward the steel wall,air_whoosh,-10,y,render
+P2B,6.62,0.60,the steel clamp closes on its tip,clamp_snap,-4,y,render
+P2B,8.22,1.20,the wall takes three new plates,clamp_snap,-10,y,render; three small plate settles
+P2B,9.14,1.80,the rest of the tree keeps growing past it,relay_click,-14,y,render
+P2B,11.14,12.58,"White House, Commerce, power plant, Pentagon (footage and photos)",-,,y,broll; B-roll: no sound in this pass
+P2B,23.72,1.50,the node tree fans into five branches toward the danger line,relay_click,-14,y,render
+P2B,24.79,1.60,rule 1 types onto the card,type_soft,-10,y,render
+P2B,25.72,0.60,encryption crosses the line; the clamp snaps on by itself,clamp_snap,-6,y,render
+P2B,27.56,0.60,biology crosses; the clamp closes again,clamp_snap,-8,y,render
+P2B,28.95,1.60,rule 2 types; the pace dial swings toward slow,type_soft,-10,y,render
+P2B,29.43,1.50,every branch slows to a crawl,tonal_rise,-14,y,render; optional: a gentle settle under the slowdown; skip if the take reads as a rise
+P2B,31.31,0.60,the safety gauge sits below ready; rule 2 lights,tick_soft,-10,y,render
+P2B,32.06,1.00,R&D Risk Update cover on the table,paper_slide,-9,y,render
+P2B,32.26,0.60,"highlighter: ""December 2026""",hl_stroke,-12,y,render
+P2B,34.58,1.00,"camera to p.20, calendar pages Nov-Jan",paper_slide,-12,y,render
+P2B,36.58,1.60,"42 day cells fill, pushing the run marker into January",counter_run,-10,y,render
+P2B,41.07,1.00,the first 14 cells of a page fill,counter_run,-12,y,render
+P2B,43.47,0.60,the cool marker steps off day 14,tick_soft,-10,y,render
+P2B,45.05,1.00,two rows of month pages on one scale,paper_slide,-12,y,render
+P2B,48.10,1.00,the freeze row starts filling,counter_run,-14,y,render
+P2B,49.90,2.96,"the freeze row fills day by day, pushing the takeoff marker 3.4 months right",counter_run,-10,y,render
+P2B,53.80,1.00,the wait row starts,tick_soft,-14,y,render
+P2B,56.96,1.72,the wait row fills 7.9 pages,counter_run,-10,y,render
+P2B,58.68,1.20,"marker lands at ""about 8""",cube_settle,-12,n,render; soft settle
+P2B,60.96,2.00,loose blank sheets drift on black,paper_slide,-14,y,render
+P2B,62.60,1.20,the sheets gather into one closed charter,paper_slide,-10,y,render
+P2B,64.60,0.60,its title is set on the cover,stamp,-12,y,"render; a light press, not a slam"
+P2B,66.30,1.20,the cover opens like a book: the left leaf,paper_slide,-10,y,render; page turn
+P2B,69.54,1.20,the right leaf opens,paper_slide,-10,y,render; page turn
+P2B,73.52,1.50,a hard light sweeps across the chip out of black (photo on a tilted plane),scan_sweep,-10,y,render; photo with code light and orbit: counted as render
+P2B,82.73,1.20,"LOCATION row attaches, digits ticking",counter_run,-12,y,render
+P2B,84.01,0.60,WORKLOAD row,tick_soft,-12,y,render
+P2B,85.53,0.90,SIGNATURE resolves,pulse_low,-9,y,render
+P2B,87.65,1.20,world map of real clusters,air_whoosh,-14,y,render
+P2B,88.03,1.60,"each cluster starts reporting, a tick per epoch",relay_click,-10,y,render
+P2B,90.47,1.00,a hidden cluster surfaces as its chips report,pulse_low,-8,y,render
+P2B,95.71,2.00,clusters dim; the CTBT monitoring stations light station by station,counter_run,-10,y,render
+P2B,99.52,1.60,streams leave a data centre and pass the measuring line,scan_sweep,-10,y,render
+P2B,103.50,0.60,the sensor box closes from two halves,clamp_snap,-8,y,render
+P2B,106.94,0.80,rack power gauge comes alive,counter_run,-14,y,render
+P2B,107.62,0.80,exhaust temperature gauge comes alive,counter_run,-14,y,render
+P2B,109.28,0.50,a numbered tamper seal snaps across the seam,stamp,-8,y,render
+P2B,109.96,0.60,"a camera on its bracket turns on, REC",tick_soft,-10,y,render
+P2B,118.46,1.20,evaluators walk in through the lab line,tick_soft,-14,y,render
+P2B,119.54,1.50,the evaluation panel runs row by row,line_draw,-12,y,render
+P2B,121.94,0.70,the traces part; the row flags,pulse_low,-9,y,render
+P2B,125.61,0.70,"the stepped trace jumps out of its band, flagged",pulse_low,-9,y,render
+P2B,128.12,0.60,the sealed model box locks,clamp_snap,-10,y,render
+P2B,129.84,0.50,PASSED stamp lands on the box,stamp,-4,y,render
+P2B,130.16,0.90,the agreed test feeds in on a hairline,line_draw,-14,y,render
+P2B,130.96,1.00,"a proof slip goes out to the other side, checked",paper_slide,-10,y,render
+P2B,134.52,7.28,the sixty-day wall calendar fills day by day,counter_run,-14,y,render; long: use two takes back to back
+P2B,141.60,1.20,the gate lifts and the successor is built,clamp_snap,-10,y,render
+P2B,142.91,1.00,R&D Risk Update p.21 on the table,paper_slide,-12,y,render
+P2B,143.18,0.70,"highlighter: ""A team from METR now has such access""",hl_stroke,-10,y,render
+P2B,145.06,1.00,"highlighter: ""comparable to ... an employee""; evaluators sit at the model",hl_stroke,-12,y,render
+P2B,148.01,19.70,"longer list: Frontier hall, Capitol, lab, grids and water, launch control (photos and footage)",-,,y,broll; B-roll: no sound in this pass
+P2B,167.71,1.50,north-polar Pact map; hubs glow alone,air_whoosh,-12,y,render
+P2B,172.09,1.20,"access flows one way, inspection rings the other",relay_click,-10,y,render
+P2B,175.15,2.40,the other hubs are ringed one by one,tick_soft,-10,y,"render; one tick per ring: place 4-5 times across the span, or one longer counter_run"
+P2B,178.39,0.80,China is ringed,pulse_low,-8,y,render
+P2B,179.75,2.40,"streams of chips, models and revenue glyphs flow to everyone",shimmer,-10,y,render
+P2B,194.49,1.20,one warm line joins Washington and Beijing; a report crosses it,line_draw,-10,y,render
+P2B,199.55,2.00,green compute peels off every hub into the shared climate panel,shimmer,-12,y,render
+P2B,203.59,1.00,the gap ruler 2026-2032,line_draw,-12,y,render
+P2B,203.88,0.60,the Pact's near-empty outline at today,tick_soft,-12,y,render
+P2B,207.12,1.00,a bracket runs from today to the band,line_draw,-10,y,render
+P2B,210.02,1.00,"the charter, open; the domestic leaf lights",paper_slide,-10,y,render; page settle
+P2B,213.30,1.00,the domestic leaf's ember rule glows,pulse_low,-12,y,render
+P2B,214.25,15.77,"road crew, cashiers, box sealer; refinery and oil field (footage)",-,,y,broll; box sealer is a machine with no sound of its own; B-roll: no sound in this pass
+P2B,230.02,1.20,the ruler returns: one 100% area of all work hours,line_draw,-12,y,render
+P2B,233.55,1.60,people's share drains as machine work rises,tonal_rise,-10,y,render
+P2B,236.48,0.60,the 2030 deadline marker lands,tick_soft,-8,y,render
+P2B,243.63,1.00,the fund appears,pulse_low,-10,y,render
+P2B,244.59,1.60,it pays every citizen: notes flow out,paper_slide,-12,y,render; banknotes: a soft flutter
+P2B,246.90,1.60,levies on computing and model use flow in,paper_slide,-12,y,render
+P2B,251.34,0.80,the agency measure rises; the payment steps up,tick_soft,-9,y,render
+P2B,254.22,0.80,step: wage supports,tick_soft,-12,y,render
+P2B,255.38,0.80,"step: full dividend, citizens lit",pulse_low,-9,y,render
+P2B,258.48,0.60,the agency triggers a step by itself,stamp,-12,y,render
+P2B,263.45,9.75,preschool teacher; Juneau (footage),-,,y,broll; B-roll: no sound in this pass
+P2B,273.30,3.20,"the Alaska dividend line draws year by year, a dot per payment",line_draw,-10,y,render; stretch or two takes
+P2B,276.40,0.60,highest payment ringed,tick_soft,-10,y,render
+P2B,276.88,0.60,lowest payment ringed,tick_soft,-10,y,render
+P2B,281.59,0.80,the chart gives way; one square = the whole Alaska fund,cube_settle,-12,y,render; a soft settle
+P2B,282.41,1.88,"~636 squares count out, filling from the first",voxel_pour,-10,y,render
+P2B,286.02,0.90,"the charter, every clause written",paper_slide,-12,y,render
+P2B,289.50,0.50,ticks: verification (two clauses),tick_soft,-9,y,render; pen ticks; second hit +0.3 s
+P2B,290.18,0.50,tick: testing,tick_soft,-9,y,render
+P2B,291.10,0.50,ticks: treaty (two clauses),tick_soft,-9,y,render; second hit +0.3 s
+P2B,291.52,1.00,two signatures are drawn,pen_sign,-6,y,render
+P2B,292.39,0.50,two ember seals stamp,stamp,-3,y,render; second hit 0.2 s later
+P2B,292.92,0.80,the four domestic clauses tick,tick_soft,-10,y,render; four hits 0.2 s apart
+P2B,296.72,2.50,first light: the terminator sweeps west over the Pacific,tonal_rise,-12,y,"render; airy, ends before the coin at 304.67"
