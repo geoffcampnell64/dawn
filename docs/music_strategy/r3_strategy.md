@@ -323,3 +323,7 @@ The lean plan is about 26 min (some savings overlap). At 900 per minute it costs
 | 3 | Under-speech level: the pilot at a 17 dB and a 20 dB median, beside VIBE-C at 14 | 20 dB with the carve, unless 17 sounds clearly better on earbuds and still leaves no listen span. |
 | 4 | Edit holds | Approve HD1, HD3, HD6, HD12, HD13 and HD14 (+13 s). The other eight only where the picture wants the pause anyway. |
 | 5 | Spending rule once the pilot measures the price | At 1,100 per minute or less: the full plan, retakes released per Part. Above that: the cut order down to 26 min, with retakes capped at what the remaining 75,000 allows. |
+
+
+## Addendum, 15 Dec: tone balance (Geoff)
+Geoff liked the auditions and wants the plan basically unchanged, with about 20% change and less pensive or sad overall. The rule is in brief.md ("Tone balance"). Measured on the auditions (tools/music/mood_meter.py): the darker first choices were the coin motif A (42), warm bed (44), cool bed A (30), the Mind A (46) and synth ladder II A (48). Brighter alternatives scored higher: coin motif B (49), the Pact A/B (62/71), the Mind B (70), the Engine B (63), the Home A (64). Where Geoff has not picked, a non-risk cue takes the brighter option. Every non-risk prompt gets the warm/hopeful wording, clear major key, +8% BPM and the sad-negatives list; risk cues keep their colour but lose "mournful" words. Each generated cue is measured before it is mixed; a non-risk cue under 55 is regenerated or replaced.
