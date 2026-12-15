@@ -8,3 +8,7 @@ Rules:
 - Under speech, a sound is either short (under about 1 s) or very quiet; the voice must stay clear (docs/music_strategy/brief.md, voice contrast).
 - A score now plays under most of the film (music/cues_v1.json, music/spotting_v3.csv): sounds sit with it, not against it. Prefer fewer, better sounds: aim for one event every 5-20 s on average, more where the picture is busy with physical action, none where the film is quiet on purpose.
 - Times are section-local seconds on the current renders (the sections listed in the newest renders/FILM/manifest_*.txt).
+
+## Geoff, 15 Dec (later)
+- Be generous with sound effects over our own renders (graphs spooling up, cubes moving, robots being built); none over B-roll for now.
+- "I don't want any more Astra generated clips unless absolutely necessary, maybe one more at most." Any B-roll pass is ElevenLabs only (reused ambience beds per scene type plus library hits), with at most one Astra run kept for the single moment that truly needs it.
