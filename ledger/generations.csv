@@ -291,3 +291,6 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,P4-019,fal,alibaba/happy-wan/prime/image-to-video,hwprime_stringing,~$0.125,y (P4-019 stringing, kept (from 1.5 s))
 2026-12-15,P5-031,fal,alibaba/happy-wan/prime/image-to-video,hwprime_tug,~$0.2,y (P5-031 tug, kept)
 2026-12-15,P7-023,fal,alibaba/happy-wan/prime/image-to-video,hwprime_exoplanet,~$0.2,y (P7-023 eyeball world, kept)
+2026-12-15,VIBE-C,elevenlabs-api,music_v1,vibe_C.json (60 s),no cost header,pending
+2026-12-15,VIBE-A,elevenlabs-api,music_v1,vibe_A.json (60 s),no cost header,pending
+2026-12-15,VIBE-B,elevenlabs-api,music_v1,vibe_B.json (60 s),no cost header,pending
