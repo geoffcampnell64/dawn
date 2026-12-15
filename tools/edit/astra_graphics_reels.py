@@ -247,7 +247,14 @@ Z13 = [
          events=[(0.0, 9.08, 'SHOT a busy city crossing at rush hour seen from above: cars, a cyclist, crowds crossing [real-time footage]'),
                  (0.3, 0.7, 'the Gap Ruler fades in over the footage'), (6.42, 1.2, 'the ruler\'s cursor slides to 2029')]),
 ]
-EXTRA = [('Z12', 'chapter', Z12, 'z12'), ('Z13', 'overlay', Z13, 'z13')]
+# Z12B (zip 14): the Part One card ("The Two Crossovers", OPENING 44.5-48.9, after the title; Astra's R14 notes: it was not in reel R14).
+# Same chapter identity; reference: R14_reference_card_P2A.wav (the P2A card as Astra voiced it), in zip 14.
+Z12B = [dict(section='OPENING', a=1050 / FPS, b=1174 / FPS, world='chapter', kind='card', label='OPENING Part One card: "The Two Crossovers" (the last card of the cold open, after the title)',
+             events=[(0.75, 0.6, 'the card fades up out of black: the Earth\'s limb in heat vision, the title and the ruler'),
+                     (1.35, 2.15, 'hold (the score plays the card\'s tone)', 'text'),
+                     (3.5, 1.25, 'the card\'s exit: the heat cools and fades'),
+                     (4.75, 0.42, 'dissolve into the classroom footage of SECTION-A (its B-roll bed takes over there)', 'text')])]
+EXTRA = [('Z12', 'chapter', Z12, 'z12'), ('Z13', 'overlay', Z13, 'z13'), ('Z12B', 'chapterb', Z12B, 'z12')]
 
 # ---------------------------------------------------------------- ZIP 14+: ROOM TONE (Geoff said yes, 15 Dec)
 # A faint, neutral room presence under the code-built scenes so cuts from footage beds to graphics never drop to digital silence. Whole
@@ -271,8 +278,15 @@ def room_zones(sec, a, b):
     foot = [(float(c['section_s']), float(c['section_s']) + float(c['duration_s'])) for c in C if c['section'] == sec and c['event'].startswith('SHOT ')]
     foot += [(float(r['section_in_s']), float(r['section_out_s'])) for r in SG.values() if r['section'] == sec and r['batch'] in ('Z11', 'Z13') and r['world'] in ('broll', 'fusion', 'overlay')]
     if sec == 'P4': foot = [x for x in foot if not (abs(x[0] - 245.583) < 0.1)] + [(245.583, 252.0), (236.875, 240.667)]
-    paper = [(float(e['section_s']), float(e['section_s']) + max(1.0, float(e['duration_s']))) for e in csv.DictReader(open(OUT / 'events_all.csv'))
-             if e['section'] == sec and e['class'] == 'el-paper' and not (sec == 'P7' and float(e['section_s']) >= 80.96)]
+    pe = []                         # paper scenes: clusters of ElevenLabs paper rows (gaps under 5 s), on the v7 clock
+    for e in csv.DictReader(open(OUT / 'events_all.csv')):
+        if e['section'] != sec or e['class'] != 'el-paper': continue
+        t0 = float(e['section_s']) - (2.291667 if sec == 'P7' and float(e['section_s']) >= 78.673 + 2.29 else 0.0)
+        pe.append((t0, t0 + max(1.0, float(e['duration_s']))))
+    paper = []
+    for x0, x1 in sorted(pe):
+        if paper and x0 - paper[-1][1] < 5.0: paper[-1][1] = max(paper[-1][1], x1 + 1.0)
+        else: paper.append([x0 - 0.5, x1 + 1.0])
     cool = [(float(r['section_in_s']), float(r['section_out_s'])) for r in SG.values() if r['section'] == sec and r['batch'] == 'PART1' and r['world'] in ('minds', 'machines')]
     grid = sorted({a, b} | {round(x, 3) for iv in foot + paper + cool for x in iv if a < x < b})
     out = []
@@ -281,7 +295,12 @@ def room_zones(sec, a, b):
         z = 'FOOTAGE' if any(p <= m < q for p, q in foot) else 'PAPER' if any(p <= m < q for p, q in paper) else 'COOL' if any(p <= m < q for p, q in cool) else 'GRAPHICS'
         if out and out[-1][2] == z: out[-1][1] = x1
         else: out.append([x0, x1, z])
-    return [o for o in out if o[1] - o[0] > 0.04]
+    out = [o for o in out if o[1] - o[0] > 0.04]
+    merged = []                     # no flicker: a non-footage zone under 2 s takes its previous neighbour's shade
+    for o in out:
+        if merged and o[2] != 'FOOTAGE' and merged[-1][2] != 'FOOTAGE' and (o[1] - o[0] < 2.0 or merged[-1][2] == o[2]): merged[-1][1] = o[1]
+        else: merged.append(o)
+    return merged
 
 def room_segments():
     segs = []
@@ -552,7 +571,7 @@ def plan():
         json.dump(fr + nr, open(OUT / 'reels.json', 'w'), indent=1)
         reels = [r for r in reels if r['batch'] not in keep]; S = [s for s in S if s.get('reel') in {r['reel'] for r in reels}]
         print('zips 1-10 frozen from', FROZEN.name, '+', len(nr), 'new reels')
-    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS', 'Z11', 'Z12', 'Z13', 'ROOM'):
+    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS', 'Z11', 'Z12', 'Z13', 'Z12B', 'ROOM'):
         R = [r for r in reels if r['batch'] == b]; SS = [s for r in R for s in r['segs']]
         print(b, len(R), 'reels,', len(SS), 'segments,', round(sum(s['b'] - s['a'] for s in SS), 1), 's of picture,', round(sum(r['len'] for r in R), 1), 's of reel')
     for r in reels: print(r['id'], r['batch'], len(r['segs']), 'segments', round(r['len'], 1), 's', r['parts'], 'parts')
@@ -641,7 +660,8 @@ def build_segment(s):
            f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={g:.4f},apad=whole_dur={D},atrim=0:{D}[ref];"
            f"anullsrc=r=48000:cl=stereo,atrim=0:{TAIL}[at];[beep][ref][at]concat=n=3:v=0:a=1[a]")
     run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{seek:.5f}', '-an', '-i', str(src), '-vn', '-i', str(narr),
-         '-filter_complex', fv + ';' + fa_, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-c:a', 'pcm_s16le', str(out)])
+         '-filter_complex', fv + ';' + fa_, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22' if small else '14',
+         *(['-c:a', 'aac', '-b:a', '160k'] if small else ['-c:a', 'pcm_s16le']), str(out)])
     return out
 
 def build(batch='PART1', only=None):
@@ -667,6 +687,8 @@ def build(batch='PART1', only=None):
             print('reel check failed, retrying', r['id'], d, flush=True)
         else: raise SystemExit(f"{r['id']}: could not write a valid reel")
         __import__('shutil').move(str(tmp), str(OUT / f"{r['id']}.mp4"))
+        if batch == 'ROOM':                     # the disk is tight: the long room segments are not kept
+            for f in files: f.unlink(missing_ok=True)
         print(OUT / f"{r['id']}.mp4", round((OUT / f"{r['id']}.mp4").stat().st_size / 1e6, 2), 'MB', flush=True)
 
 # passes: one Astra session each, grouped by sound world and kept to about 400 s of reel (a session's worth of work and video context)
@@ -690,7 +712,9 @@ def zips(batch='PART1'):
     elif batch == 'PART2': todo = [(n2, [r for r in reels if r['batch'] == 'PART2'])]
     elif batch == 'BROLL': todo = [(n7 + i, g) for i, g in enumerate(br)]
     elif batch == 'BURSTS': todo = [(nb, [r for r in reels if r['batch'] == 'BURSTS'])]
-    elif batch == 'ROOM': todo = [(nb + 4 + i, [r]) for i, r in enumerate([r for r in reels if r['batch'] == 'ROOM'])]
+    elif batch == 'ROOM':
+        rr_ = [r for r in reels if r['batch'] == 'ROOM']; cb = [r for r in reels if r['batch'] == 'Z12B']
+        todo = [(nb + 4 + i, (cb if i == 0 else []) + [r]) for i, r in enumerate(rr_)]
     else: todo = [(nb + {'Z11': 1, 'Z12': 2, 'Z13': 3}[batch], [r for r in reels if r['batch'] == batch])]
     n_all = max(nb + 1, todo[-1][0])
     for i, g in todo:
@@ -703,11 +727,16 @@ def zips(batch='PART1'):
             f"The CSVs and the prompt cover every reel of the film; ignore the rows and sections for reels that are not in this zip.\n"
             f"Return exactly these files (48 kHz stereo WAV, {'16-bit, ' if batch == 'ROOM' else ''}each under 30 MB): {', '.join(parts)}\n"
             f"The reels' audio is the narration only (low) plus the 2-pop beeps: no music and no sound effects are in it. Never return the narration or beeps.\n")
+        if any(r['batch'] == 'Z12B' for r in g):
+            with open(SCR / 'RUN_THIS_PART.txt', 'a') as fh:
+                fh.write("Also in this zip: the Part One card (reel " + next(r['id'] for r in g if r['batch'] == 'Z12B') + "), with the same CHAPTER IDENTITY as reel R14. "
+                         "R14_reference_card_P2A.wav is the P2A card as you voiced it in R14: match its character so all seven cards sound the same.\n")
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_STORED) as z:
             z.write(SCR / 'RUN_THIS_PART.txt', f'{top}/RUN_THIS_PART.txt')
             for f in common: z.write(f, f'{top}/{f.name}')
             for r in g: z.write(OUT / f"{r['id']}.mp4", f"{top}/{r['id']}.mp4")
             if batch == 'BURSTS': z.write(ROOT / 'sfx/burst_tick_v1.mp3', f'{top}/burst_tick_v1.mp3')
+            if any(r['batch'] == 'Z12B' for r in g): z.write(OUT / 'R14_reference_card_P2A.wav', f'{top}/R14_reference_card_P2A.wav')
         if zp.stat().st_size > 25e6: print('WARNING: over 25 MB:', zp.name)
         print(zp.name, round(zp.stat().st_size / 1e6, 2), 'MB', [r['id'] for r in g], round(sum(r['length_s'] for r in g), 1), 's', len(parts), 'audio files')
 
@@ -715,7 +744,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     while '--picture' in a:                    # --picture SECTION=path (repeatable): cut that section from this render instead
         i = a.index('--picture'); k, v = a[i + 1].split('=', 1); PICTURE[k] = v; del a[i:i + 2]
-    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS', 'z11': 'Z11', 'z12': 'Z12', 'z13': 'Z13', 'room': 'ROOM'}
+    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS', 'z11': 'Z11', 'z12': 'Z12', 'z13': 'Z13', 'room': 'ROOM', 'z12b': 'Z12B'}
     cmd = a[0]; batch = next((B[x] for x in a[1:] if x in B), 'PART1'); rest = [x for x in a[1:] if x not in B]
     if cmd == 'plan': plan()
     elif cmd == 'words': words()

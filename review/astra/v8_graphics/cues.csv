@@ -853,3 +853,256 @@ R15-03,R15_overlay1,P4,191.93,0.222,5,15.43,1.4,"the ""4,500x"" figure counts in
 R15-04,R15_overlay1,P5,80.25,0.0,0,20.083,9.08,"SHOT a busy city crossing at rush hour seen from above: cars, a cyclist, crowds crossing [real-time footage]",astra,-,y
 R15-04,R15_overlay1,P5,80.55,0.3,7,20.383,0.7,the Gap Ruler fades in over the footage,astra,-,y
 R15-04,R15_overlay1,P5,86.67,6.42,154,26.503,1.2,the ruler's cursor slides to 2029,astra,-,y
+R16-01,R16_chapterb1,OPENING,44.5,0.75,18,2.75,0.6,"the card fades up out of black: the Earth's limb in heat vision, the title and the ruler",astra,-,y
+R16-01,R16_chapterb1,OPENING,45.1,1.35,32,3.35,2.15,hold (the score plays the card's tone),text lands (leave silent),-,y
+R16-01,R16_chapterb1,OPENING,47.25,3.5,84,5.5,1.25,the card's exit: the heat cools and fades,astra,-,y
+R16-01,R16_chapterb1,OPENING,48.5,4.75,114,6.75,0.42,dissolve into the classroom footage of SECTION-A (its B-roll bed takes over there),text lands (leave silent),-,y
+R17-01,R17_room1,SECTION-A,0.0,0.0,0,2.0,3.48,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-01,R17_room1,SECTION-A,3.5,3.5,84,5.5,2.1,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-01,R17_room1,SECTION-A,5.6,5.6,134,7.6,40.192,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-01,R17_room1,SECTION-A,45.792,45.792,1099,47.792,2.291,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R17-01,R17_room1,SECTION-A,48.083,48.083,1154,50.083,2.107,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-01,R17_room1,SECTION-A,50.19,50.19,1205,52.19,13.68,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R17-01,R17_room1,SECTION-A,63.87,63.87,1533,65.87,8.92,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-01,R17_room1,SECTION-A,72.79,72.79,1747,74.79,21.7,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R17-01,R17_room1,SECTION-A,94.49,94.49,2268,96.49,9.65,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-01,R17_room1,SECTION-A,104.14,104.14,2499,106.14,7.0,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-01,R17_room1,SECTION-A,111.14,111.14,2667,113.14,12.86,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-01,R17_room1,SECTION-A,123.0,123.0,2952,125.0,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R17-02,R17_room1,SECTION-B,0.0,0.0,0,129.0,41.07,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-02,R17_room1,SECTION-B,41.07,41.07,986,170.07,4.2,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-02,R17_room1,SECTION-B,45.27,45.27,1086,174.27,52.772,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-02,R17_room1,SECTION-B,98.042,98.042,2353,227.042,7.118,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R17-02,R17_room1,SECTION-B,105.16,105.16,2524,234.16,3.5,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R17-02,R17_room1,SECTION-B,108.66,108.66,2608,237.66,15.548,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R17-02,R17_room1,SECTION-B,124.208,124.208,2981,253.208,3.917,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-03,R17_room1,SECTION-C,0.0,0.0,0,260.125,6.49,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-03,R17_room1,SECTION-C,5.5,5.5,132,265.625,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R17-04,R17_room1,SECTION-C,11.25,0.0,0,269.625,4.31,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-04,R17_room1,SECTION-C,11.25,0.0,0,269.625,1.0,fade IN over 1.0 s from nothing (an exclusion ends here),text lands (leave silent),-,y
+R17-04,R17_room1,SECTION-C,15.56,4.31,103,273.935,0.3,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-04,R17_room1,SECTION-C,15.875,4.625,111,274.25,10.083,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R17-04,R17_room1,SECTION-C,25.958,14.708,353,284.333,3.352,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-04,R17_room1,SECTION-C,29.31,18.06,433,287.685,7.1,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-04,R17_room1,SECTION-C,36.42,25.17,604,294.795,5.5,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-04,R17_room1,SECTION-C,41.92,30.67,736,300.295,36.3,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-04,R17_room1,SECTION-C,78.22,66.97,1607,336.595,6.1,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R17-04,R17_room1,SECTION-C,84.32,73.07,1754,342.695,17.972,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-04,R17_room1,SECTION-C,101.292,90.042,2161,359.667,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R17-05,R17_room1,P2A,0.0,0.0,0,363.667,7.75,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-05,R17_room1,P2A,7.75,7.75,186,371.417,15.04,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R17-05,R17_room1,P2A,22.79,22.79,547,386.457,3.5,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R17-05,R17_room1,P2A,26.29,26.29,631,389.957,11.252,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R17-05,R17_room1,P2A,37.542,37.542,901,401.209,12.75,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R17-05,R17_room1,P2A,50.292,50.292,1207,413.959,16.608,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R17-05,R17_room1,P2A,66.9,66.9,1606,430.567,30.1,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R17-05,R17_room1,P2A,96.0,96.0,2304,459.667,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R18-01,R18_room2,P2A,100.75,0.0,0,2.0,7.12,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-01,R18_room2,P2A,100.75,0.0,0,2.0,1.0,fade IN over 1.0 s from nothing (an exclusion ends here),text lands (leave silent),-,y
+R18-01,R18_room2,P2A,107.87,7.12,171,9.12,4.3,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-01,R18_room2,P2A,112.17,11.42,274,13.42,6.78,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-01,R18_room2,P2A,118.95,18.2,437,20.2,2.7,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-01,R18_room2,P2A,121.65,20.9,502,22.9,5.14,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-01,R18_room2,P2A,126.79,26.04,625,28.04,7.34,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-01,R18_room2,P2A,134.13,33.38,801,35.38,4.77,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-01,R18_room2,P2A,138.9,38.15,916,40.15,2.7,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-01,R18_room2,P2A,141.6,40.85,980,42.85,27.21,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-01,R18_room2,P2A,168.81,68.06,1633,70.06,18.83,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-01,R18_room2,P2A,187.64,86.89,2085,88.89,2.5,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-01,R18_room2,P2A,190.14,89.39,2145,91.39,19.88,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-01,R18_room2,P2A,210.02,109.27,2622,111.27,9.7,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-01,R18_room2,P2A,219.72,118.97,2855,120.97,6.863,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-02,R18_room2,P2B,0.0,0.0,0,130.833,11.125,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-02,R18_room2,P2B,11.14,11.14,267,141.973,12.58,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-02,R18_room2,P2B,23.72,23.72,569,154.553,0.57,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-02,R18_room2,P2B,24.29,24.29,583,155.123,12.29,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-02,R18_room2,P2B,36.58,36.58,878,167.413,23.88,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-02,R18_room2,P2B,60.46,60.46,1451,191.293,12.54,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-02,R18_room2,P2B,73.0,73.0,1752,203.833,2.625,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-02,R18_room2,P2B,75.625,75.625,1815,206.458,9.405,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-02,R18_room2,P2B,85.03,85.03,2041,215.863,2.5,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-02,R18_room2,P2B,87.53,87.53,2101,218.363,7.678,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-02,R18_room2,P2B,95.208,95.208,2285,226.041,6.334,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-03,R18_room2,P2B,101.542,0.0,0,235.375,7.238,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-03,R18_room2,P2B,108.78,7.238,174,242.613,2.5,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-03,R18_room2,P2B,111.28,9.738,234,245.113,18.06,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-03,R18_room2,P2B,129.34,27.798,667,263.173,3.62,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-03,R18_room2,P2B,132.96,31.418,754,266.793,9.45,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-03,R18_room2,P2B,142.41,40.868,981,276.243,5.6,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-03,R18_room2,P2B,148.01,46.468,1115,281.843,19.7,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-03,R18_room2,P2B,167.71,66.168,1588,301.543,35.415,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-04,R18_room2,P2B,203.125,0.0,0,339.958,6.395,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-04,R18_room2,P2B,209.52,6.395,153,346.353,4.73,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-04,R18_room2,P2B,214.25,11.125,267,351.083,15.77,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-04,R18_room2,P2B,230.02,26.895,645,366.853,14.07,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-04,R18_room2,P2B,244.09,40.965,983,380.923,3.1,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-04,R18_room2,P2B,247.19,44.065,1058,384.023,10.79,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-04,R18_room2,P2B,257.98,54.855,1317,394.813,2.5,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-04,R18_room2,P2B,260.48,57.355,1377,397.313,2.978,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-04,R18_room2,P2B,263.458,60.333,1448,400.291,9.75,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-04,R18_room2,P2B,273.208,70.083,1682,410.041,12.312,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-04,R18_room2,P2B,285.52,82.395,1977,422.353,9.4,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R18-04,R18_room2,P2B,294.92,91.795,2203,431.753,9.747,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-04,R18_room2,P2B,303.667,100.542,2413,440.5,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R18-05,R18_room2,P3A,0.0,0.0,0,444.5,13.25,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-05,R18_room2,P3A,13.25,13.25,318,457.75,3.3,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-05,R18_room2,P3A,16.55,16.55,397,461.05,16.283,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-05,R18_room2,P3A,32.833,32.833,788,477.333,6.042,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R18-05,R18_room2,P3A,38.875,38.875,933,483.375,49.285,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-05,R18_room2,P3A,88.16,88.16,2116,532.66,8.0,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R18-05,R18_room2,P3A,96.16,96.16,2308,540.66,9.13,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R18-05,R18_room2,P3A,105.29,105.29,2527,549.79,2.293,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-01,R19_room3,P3A,107.583,0.0,0,2.0,22.807,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-01,R19_room3,P3A,130.39,22.807,547,24.807,2.943,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R19-01,R19_room3,P3A,133.333,25.75,618,27.75,3.167,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-01,R19_room3,P3A,136.5,28.917,694,30.917,2.708,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R19-01,R19_room3,P3A,139.208,31.625,759,33.625,5.167,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-01,R19_room3,P3A,144.375,36.792,883,38.792,10.845,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R19-01,R19_room3,P3A,155.22,47.637,1143,49.637,4.738,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R19-01,R19_room3,P3A,159.958,52.375,1257,54.375,8.862,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-01,R19_room3,P3A,168.82,61.237,1470,63.237,3.0,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R19-01,R19_room3,P3A,171.82,64.237,1542,66.237,32.57,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-01,R19_room3,P3A,204.39,96.807,2323,98.807,9.66,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-01,R19_room3,P3A,214.05,106.467,2555,108.467,1.158,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,0.0,0.0,0,112.625,17.417,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-02,R19_room3,P3B,17.417,17.417,418,130.042,1.083,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,18.5,18.5,444,131.125,1.6,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-02,R19_room3,P3B,20.1,20.1,482,132.725,25.7,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,45.8,45.8,1099,158.425,2.3,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-02,R19_room3,P3B,48.1,48.1,1154,160.725,12.69,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,60.79,60.79,1459,173.415,11.6,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-02,R19_room3,P3B,72.39,72.39,1737,185.015,0.82,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,73.21,73.21,1757,185.835,2.9,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R19-02,R19_room3,P3B,76.11,76.11,1827,188.735,4.53,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,80.64,80.64,1935,193.265,5.86,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R19-02,R19_room3,P3B,86.5,86.5,2076,199.125,5.16,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-02,R19_room3,P3B,91.66,91.66,2200,204.285,18.52,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,110.18,110.18,2644,222.805,4.6,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-02,R19_room3,P3B,114.78,114.78,2755,227.405,0.637,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,115.417,115.417,2770,228.042,6.625,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-02,R19_room3,P3B,122.05,122.05,2929,234.675,7.4,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-02,R19_room3,P3B,129.45,129.45,3107,242.075,4.63,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-02,R19_room3,P3B,134.08,134.08,3218,246.705,4.003,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R19-03,R19_room3,P3B,138.083,0.0,0,253.708,17.787,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-03,R19_room3,P3B,155.87,17.787,427,271.495,12.0,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-03,R19_room3,P3B,167.87,29.787,715,283.495,68.22,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-03,R19_room3,P3B,236.09,98.007,2352,351.715,12.6,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-03,R19_room3,P3B,248.69,110.607,2655,364.315,27.518,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-03,R19_room3,P3B,275.208,137.125,3291,390.833,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R19-04,R19_room3,P4,0.0,0.0,0,394.833,5.0,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-04,R19_room3,P4,5.0,5.0,120,399.833,4.6,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-04,R19_room3,P4,9.6,9.6,230,404.433,30.48,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-04,R19_room3,P4,40.08,40.08,962,434.913,11.2,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-04,R19_room3,P4,51.28,51.28,1231,446.113,20.3,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R19-04,R19_room3,P4,71.58,71.58,1718,466.413,4.9,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R19-04,R19_room3,P4,75.5,75.5,1812,470.333,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R20-01,R20_room4,P4,86.583,0.0,0,2.0,13.127,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-01,R20_room4,P4,86.583,0.0,0,2.0,1.0,fade IN over 1.0 s from nothing (an exclusion ends here),text lands (leave silent),-,y
+R20-01,R20_room4,P4,99.71,13.127,315,15.127,12.39,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-01,R20_room4,P4,112.1,25.517,612,27.517,8.067,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R20-01,R20_room4,P4,120.167,33.584,806,35.584,6.208,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-01,R20_room4,P4,126.375,39.792,955,41.792,5.295,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-01,R20_room4,P4,131.67,45.087,1082,47.087,2.0,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-01,R20_room4,P4,133.67,47.087,1130,49.087,0.04,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-01,R20_room4,P4,133.71,47.127,1131,49.127,3.0,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-01,R20_room4,P4,136.71,50.127,1203,52.127,28.36,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-01,R20_room4,P4,165.07,78.487,1884,80.487,4.89,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R20-01,R20_room4,P4,169.96,83.377,2001,85.377,5.1,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-01,R20_room4,P4,175.08,88.497,2124,90.497,5.5,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-01,R20_room4,P4,180.62,94.037,2257,96.037,1.838,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-02,R20_room4,P4,182.458,0.0,0,100.875,0.062,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-02,R20_room4,P4,182.52,0.062,1,100.937,6.9,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-02,R20_room4,P4,189.42,6.962,167,107.837,7.4,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-02,R20_room4,P4,196.82,14.362,345,115.237,0.305,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-02,R20_room4,P4,197.125,14.667,352,115.542,15.5,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R20-02,R20_room4,P4,212.625,30.167,724,131.042,3.667,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-02,R20_room4,P4,216.292,33.834,812,134.709,6.583,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R20-02,R20_room4,P4,222.875,40.417,970,141.292,4.833,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-02,R20_room4,P4,227.708,45.25,1086,146.125,6.167,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R20-02,R20_room4,P4,233.875,51.417,1234,152.292,3.0,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-02,R20_room4,P4,236.875,54.417,1306,155.292,8.695,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-02,R20_room4,P4,245.583,63.125,1515,164.0,6.417,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-02,R20_room4,P4,252.0,69.542,1669,170.417,18.04,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-02,R20_room4,P4,270.04,87.582,2102,188.457,8.293,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-03,R20_room4,P5,0.0,0.0,0,199.75,5.2,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-03,R20_room4,P5,5.2,5.2,125,204.95,9.2,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-03,R20_room4,P5,14.4,14.4,346,214.15,1.25,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-03,R20_room4,P5,15.65,15.65,376,215.4,3.5,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R20-03,R20_room4,P5,19.15,19.15,460,218.9,5.97,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-03,R20_room4,P5,25.12,25.12,603,224.87,5.4,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-03,R20_room4,P5,30.52,30.52,732,230.27,6.15,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R20-03,R20_room4,P5,36.67,36.67,880,236.42,7.5,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-03,R20_room4,P5,44.2,44.2,1061,243.95,6.78,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-03,R20_room4,P5,50.98,50.98,1224,250.73,18.35,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-03,R20_room4,P5,69.33,69.33,1664,269.08,10.9,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-03,R20_room4,P5,80.25,80.25,1926,280.0,9.083,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-03,R20_room4,P5,89.35,89.35,2144,289.1,6.38,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-03,R20_room4,P5,95.73,95.73,2298,295.48,0.05,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-03,R20_room4,P5,95.78,95.78,2299,295.53,10.428,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-04,R20_room4,P5,106.208,0.0,0,308.958,18.622,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-04,R20_room4,P5,124.833,18.625,447,327.583,11.737,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R20-04,R20_room4,P5,136.57,30.362,729,339.32,3.5,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-04,R20_room4,P5,140.07,33.862,813,342.82,14.48,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-04,R20_room4,P5,154.55,48.342,1160,357.3,18.36,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-04,R20_room4,P5,172.91,66.702,1601,375.66,2.423,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-04,R20_room4,P5,175.333,69.125,1659,378.083,5.584,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R20-04,R20_room4,P5,180.917,74.709,1793,383.667,5.416,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-04,R20_room4,P5,186.333,80.125,1923,389.083,3.887,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R20-04,R20_room4,P5,190.22,84.012,2016,392.97,22.155,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,212.375,0.0,0,418.125,8.405,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,220.78,8.405,202,426.53,5.67,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-05,R20_room4,P5,226.45,14.075,338,432.2,8.1,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,234.57,22.195,533,440.32,10.39,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,245.0,32.625,783,450.75,7.2,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,252.2,39.825,956,457.95,2.34,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-05,R20_room4,P5,254.54,42.165,1012,460.29,9.2,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,263.75,51.375,1233,469.5,9.3,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,273.08,60.705,1457,478.83,9.7,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,282.78,70.405,1690,488.53,8.74,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R20-05,R20_room4,P5,291.52,79.145,1899,497.27,15.85,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R20-05,R20_room4,P5,307.375,95.0,2280,513.125,11.208,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R21-01,R21_room5,P6,0.0,0.0,0,2.0,68.48,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-01,R21_room5,P6,68.48,68.48,1644,70.48,13.8,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-01,R21_room5,P6,82.28,82.28,1975,84.28,21.24,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-01,R21_room5,P6,103.52,103.52,2484,105.52,5.4,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-01,R21_room5,P6,108.96,108.96,2615,110.96,9.9,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-01,R21_room5,P6,118.86,118.86,2853,120.86,0.04,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-01,R21_room5,P6,118.9,118.9,2854,120.9,11.433,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-02,R21_room5,P6,130.333,0.0,0,135.333,8.657,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-02,R21_room5,P6,138.99,8.657,208,143.99,28.59,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-02,R21_room5,P6,167.58,37.247,894,172.58,8.26,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R21-02,R21_room5,P6,175.84,45.507,1092,180.84,10.25,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-02,R21_room5,P6,186.09,55.757,1338,191.09,8.86,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-02,R21_room5,P6,194.95,64.617,1551,199.95,12.883,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-02,R21_room5,P6,207.833,77.5,1860,212.833,7.209,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-02,R21_room5,P6,215.042,84.709,2033,220.042,24.928,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-02,R21_room5,P6,239.97,109.637,2631,244.97,2.0,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-02,R21_room5,P6,241.97,111.637,2679,246.97,12.97,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-02,R21_room5,P6,254.94,124.607,2991,259.94,5.6,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-02,R21_room5,P6,260.54,130.207,3125,265.54,0.085,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-03,R21_room5,P7,0.0,0.0,0,268.625,14.07,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-03,R21_room5,P7,14.07,14.07,338,282.695,11.27,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-03,R21_room5,P7,25.38,25.38,609,294.005,2.5,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-03,R21_room5,P7,27.88,27.88,669,296.505,10.745,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-03,R21_room5,P7,38.625,38.625,927,307.25,7.155,"MACHINE graphics (minds, machines): COOL room tone",astra,-,y
+R21-03,R21_room5,P7,45.78,45.78,1099,314.405,6.2,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-03,R21_room5,P7,51.98,51.98,1248,320.605,6.9,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-03,R21_room5,P7,58.88,58.88,1413,327.505,8.84,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R21-03,R21_room5,P7,67.72,67.72,1625,336.345,4.4,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-03,R21_room5,P7,72.12,72.12,1731,340.745,3.505,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R21-03,R21_room5,P7,75.625,75.625,1815,344.25,3.042,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-04,R21_room5,P7,78.667,0.0,0,350.292,9.081,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-04,R21_room5,P7,87.748,9.081,218,359.373,2.5,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R21-04,R21_room5,P7,90.248,11.581,278,361.873,16.16,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-04,R21_room5,P7,106.408,27.741,666,378.033,10.102,PAPER / HUMAN scene: WARM room tone,astra,-,y
+R21-04,R21_room5,P7,116.51,37.843,908,388.135,8.0,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-04,R21_room5,P7,124.51,45.843,1100,396.135,12.52,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-04,R21_room5,P7,137.03,58.363,1401,408.655,10.0,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-04,R21_room5,P7,147.06,68.393,1641,418.685,16.2,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-04,R21_room5,P7,163.26,84.593,2030,434.885,44.37,"GRAPHICS: room tone, warm or cool by the picture (ember/paper/people = warm, machine ink = cool, otherwise neutral)",astra,-,y
+R21-04,R21_room5,P7,207.63,128.963,3095,479.255,6.578,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-04,R21_room5,P7,213.208,134.541,3229,484.833,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R21-05,R21_room5,P7,222.708,0.0,0,488.833,6.782,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-05,R21_room5,P7,222.708,0.0,0,488.833,1.0,fade IN over 1.0 s from nothing (an exclusion ends here),text lands (leave silent),-,y
+R21-05,R21_room5,P7,229.5,6.792,163,495.625,6.167,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
+R21-05,R21_room5,P7,234.667,11.959,287,500.792,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y

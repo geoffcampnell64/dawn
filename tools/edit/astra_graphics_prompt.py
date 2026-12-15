@@ -433,7 +433,12 @@ def main():
     w('  footage under R15-01 to R15-03 already has a B-roll bed from zips 7-9 (do not add another); R15-04 has none: give it a quiet B-ROLL')
     w('  AMBIENCE bed (a city street from above: traffic, a crossing, distant voices with no intelligible words) under the ruler\'s sounds.')
     w('')
-    w('ZIP 14 onward (reels R16+): ROOM TONE, a faint continuous floor under the code-built scenes (Geoff, 15 Dec)')
+    w('ZIP 14 also carries reel R16: the Part One card ("The Two Crossovers", the last card of the cold open), which reel R14 did not include.')
+    w('- Same CHAPTER IDENTITY as R14 (arrival bloom, silent hold, cooling exhale). R14_reference_card_P2A.wav in the zip is the P2A card as you')
+    w('  voiced it: match it (same synthesis and settings) so all seven cards sound alike. The card dissolves into classroom footage at the end:')
+    w('  let the exhale finish by then (that footage has its own B-roll bed).')
+    w('')
+    w('ZIP 14 onward (reels R17-R21): ROOM TONE, a faint continuous floor under the code-built scenes (Geoff, 15 Dec)')
     w('- Today a cut from a footage bed into a graphic drops to digital silence. Give the code-built scenes (charts, maps, cubes, minds, cards,')
     w('  paper scenes) one faint, neutral ROOM PRESENCE: a very low, steady air of a quiet room, felt more than heard. Never a hum, a drone')
     w('  with pitch, a pad or anything musical: broadband, gently shaped noise of real air and room, with no tonal peaks (check the spectrum).')
@@ -483,7 +488,8 @@ def main():
         w(f"REEL {r['id']}  ({r['world']}: {r['length_s']:.1f} s, {len(r['segments'])} segments, {r['parts']} parts)"
           + {'PART2': '   PART 2 (zip 6): rendered from the current v8 code; cue times measured on that picture', 'BROLL': '   B-ROLL AMBIENCE',
              'BURSTS': '   BURSTS (reference: burst_tick_v1.mp3)', 'Z11': '   ZIP 11 (replaces earlier sound in these windows)',
-             'Z12': '   ZIP 12: CHAPTER IDENTITY', 'Z13': '   ZIP 13: GRAPHICS OVER FOOTAGE', 'ROOM': '   ROOM TONE (16-bit returns)'}.get(r['batch'], ''))
+             'Z12': '   ZIP 12: CHAPTER IDENTITY', 'Z13': '   ZIP 13: GRAPHICS OVER FOOTAGE', 'ROOM': '   ROOM TONE (16-bit returns)',
+             'Z12B': '   ZIP 14: the Part One card, CHAPTER IDENTITY (match R14_reference_card_P2A.wav)'}.get(r['batch'], ''))
         w('=' * 130)
         for s in [x for x in S if x['reel'] == r['id']]:
             n = note_for(s['section'], float(s['section_in_s'])) if s['batch'] in ('PART1', 'PART2') else None
@@ -495,7 +501,7 @@ def main():
             if s['batch'] == 'Z11':
                 sid_k = (s['section'], round(float(s['section_in_s']), 2))
                 n = Z11_NOTES.get(sid_k) or note_for(s['section'], float(s['section_in_s']))
-            if s['batch'] == 'Z12':
+            if s['batch'] in ('Z12', 'Z12B'):
                 n = ('A new Part begins: the film\'s chapter marker. The same moment seven times, so the viewer feels the structure.',
                      'CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music\'s card tone owns it), the cooling '
                      'exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).')
@@ -550,7 +556,7 @@ def main():
             if s['batch'] == 'Z11':
                 sid_k = (s['section'], round(float(s['section_in_s']), 2))
                 n = Z11_NOTES.get(sid_k) or note_for(s['section'], float(s['section_in_s']))
-            if s['batch'] == 'Z12':
+            if s['batch'] in ('Z12', 'Z12B'):
                 n = ('A new Part begins: the film\'s chapter marker. The same moment seven times, so the viewer feels the structure.',
                      'CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music\'s card tone owns it), the cooling '
                      'exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).')

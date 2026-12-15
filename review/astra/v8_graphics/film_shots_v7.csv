@@ -1,0 +1,297 @@
+shot,section,sec_in,sec_out,film_in,length,motion,covered,on_screen,astra,astra_segments,excluded,elevenlabs,text_ticks,music,n_events
+1,OPENING,0.0,10.5,0.0,10.5,0.27,1.0,,Astra B-roll,R09-01,cold open (designed score + its own sound),,0,no,0
+2,OPENING,10.5,12.88,10.5,2.38,6.3,1.0,,Astra B-roll,R09-01 R09-02,cold open (designed score + its own sound),,0,no,0
+3,OPENING,12.88,16.71,12.88,3.83,0.29,1.0,,Astra B-roll,R09-01 R09-02,cold open (designed score + its own sound),,0,no,0
+4,OPENING,16.71,20.42,16.71,3.71,2.0,1.0,,Astra B-roll,R09-02,cold open (designed score + its own sound),,0,no,0
+5,OPENING,20.42,24.08,20.42,3.67,2.19,1.0,,Astra B-roll,R09-02,cold open (designed score + its own sound); cold-open coin flip (Astra),,0,no,0
+6,OPENING,24.08,35.21,24.08,11.13,1.42,1.0,,,,cold-open coin flip (Astra); cold open burst and title (designed),,0,no,0
+7,OPENING,35.21,35.5,35.21,0.29,0.44,1.0,,,,cold open burst and title (designed),,0,no,0
+8,OPENING,35.5,35.79,35.5,0.29,1.21,1.0,,,,cold open burst and title (designed),,0,no,0
+9,OPENING,35.79,36.08,35.79,0.29,0.38,1.0,,,,cold open burst and title (designed),,0,no,0
+10,OPENING,36.08,36.38,36.08,0.29,0.94,1.0,,,,cold open burst and title (designed),,0,no,0
+11,OPENING,36.38,36.62,36.38,0.25,0.77,1.0,,,,cold open burst and title (designed),,0,no,0
+12,OPENING,36.62,36.88,36.62,0.25,0.65,1.0,,,,cold open burst and title (designed),,0,no,0
+13,OPENING,36.88,37.29,36.88,0.42,11.78,1.0,,,,cold open burst and title (designed),,0,no,0
+14,OPENING,37.29,37.67,37.29,0.38,7.06,1.0,,,,cold open burst and title (designed),,0,no,0
+15,OPENING,37.67,38.0,37.67,0.33,13.88,1.0,,,,cold open burst and title (designed),,0,no,0
+16,OPENING,38.0,38.29,38.0,0.29,5.64,1.0,,,,cold open burst and title (designed),,0,no,0
+17,OPENING,38.29,38.54,38.29,0.25,5.73,1.0,,,,cold open burst and title (designed),,0,no,0
+18,OPENING,38.54,38.83,38.54,0.29,19.53,1.0,,,,cold open burst and title (designed),,0,no,0
+19,OPENING,38.83,48.96,38.83,10.12,1.26,1.0,,,,cold open burst and title (designed),,0,no,0
+20,SECTION-A,0.0,1.88,48.96,1.88,0.66,1.0,"teacher at the board (clip, under the Part One card dissolve)",Astra B-roll,R09-03,,,0,no,1
+21,SECTION-A,1.88,3.5,50.83,1.62,2.09,1.0,production line clip,Astra B-roll,R09-03,,,0,no,2
+22,SECTION-A,3.5,5.63,52.46,2.12,1.46,1.0,"welder clip, sparks",Astra B-roll; Astra P1,R01-01 R09-03,,,0,yes,1
+23,SECTION-A,5.63,50.71,54.58,45.08,0.59,0.71,"voxels pour in 1 -> 1,000 as the camera pulls back (Powers of Ten)",Astra B-roll; Astra P1,R01-01 R01-02 R02-01 R09-03,,paper/pen: paper_slide,0,yes,14
+24,SECTION-A,50.71,63.17,99.67,12.46,2.82,0.03,cut to the METR pages on the dark table,Astra P1,R03-01,,"paper/pen: air_whoosh,hl_stroke,paper_slide",0,yes,6
+25,SECTION-A,63.17,73.29,112.12,10.12,0.18,0.86,"measured points arrive one by one, the readout ticking up",Astra P1,R03-01,,paper/pen: paper_slide,0,yes,5
+26,SECTION-A,73.29,79.88,122.25,6.58,3.87,0.08,METR report page on the table,Astra P1,R03-02,,"paper/pen: hl_stroke,paper_slide",0,yes,4
+27,SECTION-A,79.88,84.04,128.83,4.17,0.06,0.69,cut to the AECI chart: points appear,Astra P1,R03-02,,paper/pen: paper_slide,0,yes,4
+28,SECTION-A,84.04,91.42,133.0,7.38,5.8,0.0,cut to Anthropic report cover,,,,"paper/pen: air_whoosh,hl_stroke,paper_slide",0,yes,7
+29,SECTION-A,91.42,95.0,140.38,3.58,7.25,0.06,camera moves to p.15,Astra P1,R03-03,,"paper/pen: air_whoosh,hl_stroke",0,yes,2
+30,SECTION-A,95.0,104.13,143.96,9.12,0.03,0.63,code-share ranges and points appear,Astra B-roll; Astra P1,R03-03 R09-04,,,0,yes,3
+31,SECTION-A,104.13,108.96,153.08,4.83,1.13,1.0,data campus aerial (clip),Astra B-roll,R09-04,,,0,yes,2
+32,SECTION-A,108.96,111.17,157.92,2.21,2.19,1.0,real server aisle (supplied clip F32),Astra B-roll; Astra P1,R03-04 R09-04,,,0,yes,1
+33,SECTION-A,111.17,122.42,160.12,11.25,0.37,1.0,"two pace dials and the calendar appear, hands start turning",Astra B-roll; Astra P1,R03-04 R09-04,,,0,yes,7
+34,SECTION-A,122.42,142.5,171.38,20.08,0.57,0.98,copies spread chip to chip across the field,Astra P1,R03-04,crescendo (Astra),,0,no,1
+35,SECTION-A,142.5,153.0,191.46,10.5,1.24,1.0,SINGULARITY handwritten in marker on the Good page (GoodCard.tsx; write-on starts 151.21 s),,,crescendo (Astra),,0,no,1
+36,SECTION-A,153.0,163.13,201.96,10.12,0.65,1.0,,,,crescendo (Astra),,0,no,0
+37,SECTION-A,163.13,166.88,212.08,3.75,0.26,1.0,,,,crescendo (Astra),,0,no,0
+38,SECTION-B,0.0,41.08,215.83,41.08,0.25,0.96,the data-centre hall photo (approved still) before the wireframe draws over it,Astra B-roll; Astra P1; Astra P2,R03-05 R08-01 R09-05,,,1,yes,20
+39,SECTION-B,41.08,64.58,256.92,23.5,0.96,1.0,the data-centre hall photo (approved still) before the wireframe draws over it,Astra B-roll; Astra P1,R01-03 R09-05,,,0,yes,13
+40,SECTION-B,64.58,128.12,280.42,63.54,0.63,0.61,the machines' ink voxels fill a cube beside the humans,Astra P1,R01-03 R02-02 R02-03,,paper/pen: paper_slide,3,yes,22
+41,SECTION-C,0.0,2.79,343.96,2.79,2.88,1.0,steel hall (clip),Astra B-roll,R09-06,,,0,yes,2
+42,SECTION-C,2.79,6.5,346.75,3.71,1.65,1.0,yellow robot arms assembling (clip),Astra B-roll,R09-06,actuator (Astra),,0,yes,1
+43,SECTION-C,6.5,11.25,350.46,4.75,1.49,1.0,power plant at sunset (clip),,,actuator (Astra),,0,yes,1
+44,SECTION-C,11.25,21.79,355.21,10.54,1.41,0.62,real car body shop (clip) before it shrinks,Astra B-roll; Astra P1,R07-01 R09-07,,,0,yes,5
+45,SECTION-C,21.79,29.29,365.75,7.5,0.14,0.59,cut to the voxel stadium; Apollo turntable rises in,Astra B-roll; Astra P1,R07-01 R09-08,,,1,yes,3
+46,SECTION-C,29.29,36.42,373.25,7.12,1.24,1.0,Unitree humanoids on a parts line (clip),Astra B-roll,R09-08,,,0,yes,1
+47,SECTION-C,36.42,42.08,380.38,5.67,2.08,1.0,container port aerial (clip),Astra B-roll; Astra P2,R08-02 R09-08,,,0,yes,1
+48,SECTION-C,42.08,78.21,386.04,36.12,0.15,0.91,the humanoid's joint rings light,Astra B-roll; Astra P1; Astra P2,R03-06 R08-02 R09-08 R09-09,,,1,yes,15
+49,SECTION-C,78.21,84.33,422.17,6.12,1.67,1.0,"house foundation pour, drone (clip)",Astra B-roll; Astra P2,R08-04 R09-09,,,0,yes,1
+50,SECTION-C,84.33,110.71,428.29,26.38,0.3,1.0,a haze of possible answers covers the odds strip,Astra B-roll; Astra P2,R08-04 R09-09,coin (Astra),,0,yes,7
+51,P2A,0.0,67.42,454.67,67.42,0.54,0.86,"""2027"" lands on the year line",Astra P1; Astra z12,R02-04 R02-05 R03-07 R14-01,,paper/pen: paper_slide,2,yes,24
+52,P2A,67.42,79.46,522.08,12.04,2.05,0.54,cut to the Alignment Risk Update cover on the table,Astra P1,R02-05 R03-08,,"paper/pen: hl_stroke,paper_slide",0,yes,6
+53,P2A,79.46,92.46,534.12,13.0,0.69,0.44,a tentacle reaches into the successor's training plan,Astra P1,R03-08,,"paper/pen: hl_stroke,stamp",0,yes,8
+54,P2A,92.46,97.42,547.12,4.96,1.47,0.07,"mini burst of real photographs (ransom screen, markets, ... the bomb)",Astra bursts,R12-01,,"paper/pen: hl_stroke,paper_slide",0,no,3
+55,P2A,97.42,97.96,552.08,0.54,0.86,1.0,"mini burst of real photographs (ransom screen, markets, ... the bomb)",Astra bursts,R12-01,,,0,no,1
+56,P2A,97.96,98.38,552.62,0.42,0.44,1.0,,Astra bursts,R12-01,,,0,no,0
+57,P2A,98.38,99.21,553.04,0.83,1.51,1.0,,Astra bursts,R12-01,,,0,no,0
+58,P2A,99.21,99.5,553.88,0.29,0.6,1.0,,Astra bursts,R12-01,,,0,no,0
+59,P2A,99.5,99.83,554.17,0.33,1.7,1.0,,Astra bursts,R12-01,,,0,no,0
+60,P2A,99.83,100.46,554.5,0.62,2.0,1.0,,Astra P1; Astra bursts,R06-01 R12-01,,,0,no,0
+61,P2A,100.46,107.88,555.12,7.42,0.12,1.0,park footage,Astra B-roll; Astra P1; Astra bursts,R06-01 R09-10 R12-01,,,0,no,5
+62,P2A,107.88,112.17,562.54,4.29,0.19,1.0,park footage,Astra B-roll,R09-10,,,0,no,1
+63,P2A,112.17,119.46,566.83,7.29,0.5,0.73,axis and today; threads leave the today knot,Astra B-roll; Astra P1,R02-06 R09-10,,paper/pen: paper_slide,2,no,6
+64,P2A,119.46,136.13,574.12,16.67,1.38,0.47,the lattice papers on the table,Astra P1,R02-07,,"paper/pen: hl_stroke,paper_slide",0,yes,10
+65,P2A,136.13,138.92,590.79,2.79,0.0,0.58,power grid footage,Astra B-roll; Astra P1,R02-07 R09-11,,,0,yes,2
+66,P2A,138.92,141.63,593.58,2.71,0.48,1.0,power grid footage,Astra B-roll,R09-11,,paper/pen: paper_slide,0,yes,2
+67,P2A,141.63,168.92,596.29,27.29,3.75,0.12,the government statement on the table,Astra B-roll; Astra P1,R03-09 R09-11,,"paper/pen: air_whoosh,hl_stroke,paper_slide,tick_soft",0,yes,18
+68,P2A,168.92,193.0,623.58,24.08,0.31,1.0,the design engine on black,Astra P1,R03-09,,paper/pen: stamp,0,yes,15
+69,P2A,193.0,196.21,647.67,3.21,0.83,1.0,"C2 screen on real terrain, units, swarms launch",Astra P1,R03-09,,,0,yes,2
+70,P2A,196.21,201.13,650.88,4.92,0.21,1.0,seabed arrays and cable sensing switch on,Astra P1,R03-09,,,0,yes,2
+71,P2A,201.13,210.0,655.79,8.88,0.43,0.86,one synthetic presenter recast across many feeds,Astra B-roll; Astra P1,R03-09 R09-12,,,0,yes,4
+72,P2A,210.0,215.83,664.67,5.83,2.78,1.0,"Perdix swarm release, real DoD footage",Astra B-roll,R09-12,,,0,no,2
+73,P2A,215.83,219.71,670.5,3.88,2.92,1.0,"Global Hawk landing, NASA footage",Astra B-roll; Astra P1,R02-08 R09-12,,,0,no,1
+74,P2A,219.71,226.58,674.38,6.88,0.14,0.96,the rival's link snaps to a machine mind,Astra B-roll; Astra P1,R02-08 R09-12,,,0,no,4
+75,P2B,0.0,11.13,681.25,11.12,0.11,1.0,the capability tree grows out of the node network,Astra B-roll; Astra P1,R02-09 R09-13,,,0,yes,5
+76,P2B,11.13,15.0,692.38,3.88,0.28,1.0,"White House, Commerce, power plant, Pentagon (footage and photos)",Astra B-roll,R09-13,,,0,yes,1
+77,P2B,15.0,18.67,696.25,3.67,0.4,1.0,,Astra B-roll,R09-13,,,0,yes,0
+78,P2B,18.67,20.67,699.92,2.0,0.35,1.0,,Astra B-roll,R09-13,,,0,yes,0
+79,P2B,20.67,23.71,701.92,3.04,0.04,1.0,,Astra B-roll; Astra P1,R02-10 R09-13,,,0,yes,0
+80,P2B,23.71,32.04,704.96,8.33,0.09,1.0,the node tree fans into five branches toward the danger line,Astra B-roll; Astra P1,R02-10 R09-13,,paper/pen: type_soft,0,yes,7
+81,P2B,32.04,45.04,713.29,13.0,1.94,0.72,R&D Risk Update cover on the table,Astra P1,R02-10 R03-10,,"paper/pen: hl_stroke,paper_slide",0,yes,6
+82,P2B,45.04,60.96,726.29,15.92,0.06,0.97,two rows of month pages on one scale,Astra P1,R03-10,,,0,yes,6
+83,P2B,60.96,73.5,742.21,12.54,1.12,0.04,loose blank sheets drift on black,Astra P1,R07-02,,"paper/pen: paper_slide,stamp",0,yes,5
+84,P2B,73.5,87.67,754.75,14.17,0.23,0.53,a hard light sweeps across the chip out of black (photo on a tilted plane),Astra P1,R03-11 R07-02,,paper/pen: pulse_low,0,yes,5
+85,P2B,87.67,99.42,768.92,11.75,0.05,0.73,world map of real clusters,Astra P1,R03-11 R07-03,,,0,yes,4
+86,P2B,99.42,142.92,780.67,43.5,0.13,0.84,streams leave a data centre and pass the measuring line,Astra P1,R03-12 R07-03,,"paper/pen: paper_slide,stamp",0,yes,17
+87,P2B,142.92,148.0,824.17,5.08,0.6,0.15,R&D Risk Update p.21 on the table,Astra B-roll; Astra P1,R03-12 R09-14,,"paper/pen: hl_stroke,paper_slide",0,yes,3
+88,P2B,148.0,153.25,829.25,5.25,0.29,1.0,"longer list: Frontier hall, Capitol, lab, grids and water, launch control (photos and footage)",Astra B-roll,R09-14,,,0,yes,1
+89,P2B,153.25,156.83,834.5,3.58,0.04,1.0,,Astra B-roll,R09-14,,,0,yes,0
+90,P2B,156.83,159.42,838.08,2.58,4.67,1.0,,Astra B-roll,R09-14,,,0,yes,0
+91,P2B,159.42,163.67,840.67,4.25,0.76,1.0,,Astra B-roll,R09-14,,,0,yes,0
+92,P2B,163.67,167.71,844.92,4.04,0.34,1.0,,Astra B-roll; Astra P1,R06-02 R09-14,,,0,yes,0
+93,P2B,167.71,203.58,848.96,35.88,0.15,0.69,north-polar Pact map; hubs glow alone,Astra B-roll; Astra P1,R03-13 R06-02 R09-14,,,0,no,7
+94,P2B,203.58,210.0,884.83,6.42,0.06,0.25,the gap ruler 2026-2032,Astra P1,R03-13,,,1,yes,3
+95,P2B,210.0,214.25,891.25,4.25,0.31,0.34,"road crew, cashiers, box sealer; refinery and oil field (footage)",Astra B-roll; Astra P1,R02-11 R09-15,,paper/pen: paper_slide,0,yes,3
+96,P2B,214.25,216.71,895.5,2.46,4.29,1.0,"road crew, cashiers, box sealer; refinery and oil field (footage)",Astra B-roll,R09-15,,,0,yes,1
+97,P2B,216.71,218.67,897.96,1.96,3.27,1.0,,Astra B-roll,R09-15,,,0,yes,0
+98,P2B,218.67,221.92,899.92,3.25,1.4,1.0,,Astra B-roll,R09-15,,,0,yes,0
+99,P2B,221.92,225.0,903.17,3.08,0.54,1.0,,Astra B-roll,R09-15,,,0,yes,0
+100,P2B,225.0,230.0,906.25,5.0,2.52,1.0,,Astra B-roll; Astra P1,R03-14 R09-15,,,0,yes,0
+101,P2B,230.0,239.08,911.25,9.08,0.12,0.84,the ruler returns: one 100% area of all work hours,Astra B-roll; Astra P1,R03-14 R09-15,,,0,yes,3
+102,P2B,239.08,263.46,920.33,24.38,0.17,0.57,preschool teacher; Juneau (footage),Astra B-roll; Astra P1,R03-15 R09-16,,"paper/pen: paper_slide,stamp",0,yes,8
+103,P2B,263.46,268.67,944.71,5.21,1.92,1.0,preschool teacher; Juneau (footage),Astra B-roll,R09-16,,,0,yes,1
+104,P2B,268.67,273.21,949.92,4.54,0.46,1.0,,Astra B-roll; Astra P1,R03-16 R09-16,,,0,yes,0
+105,P2B,273.21,286.04,954.46,12.83,0.15,0.68,"the Alaska dividend line draws year by year, a dot per payment",Astra B-roll; Astra P1,R01-04 R03-16 R09-16,,paper/pen: paper_slide,0,yes,6
+106,P2B,286.04,296.71,967.29,10.67,0.01,0.05,"the charter, every clause written",Astra P1,R06-03,,"paper/pen: paper_slide,pen_sign,stamp,tick_soft",0,yes,7
+107,P2B,296.71,304.67,977.96,7.96,0.07,0.39,first light: the terminator sweeps west over the Pacific,Astra P1,R06-03,,,0,yes,1
+108,P2B,304.67,312.42,985.92,7.75,1.94,1.0,,,,coin (Astra),,0,yes,0
+109,P3A,0.0,88.17,993.67,88.17,0.29,0.71,La Palma observatory over the cloud sea (time-lapse footage),Astra B-roll; Astra P1; Astra z12,R01-05 R02-12 R03-17 R03-18 R03-19 R09-17 R09-18 R14-02,,,4,yes,28
+110,P3A,88.17,96.13,1081.83,7.96,1.17,1.0,pipetting robot in an automated lab (Pixabay footage),Astra B-roll,R09-18,,,0,yes,1
+111,P3A,96.13,105.29,1089.79,9.17,0.12,0.97,"generated still of four specimens (battery, magnet, membrane, tile), light lands on each",Astra B-roll; Astra P1,R04-01 R09-18 R09-19,,,0,yes,5
+112,P3A,105.29,115.79,1098.96,10.5,0.11,1.0,"generated still of four specimens (battery, magnet, membrane, tile), light lands on each",Astra B-roll,R09-19,,,0,yes,2
+113,P3A,115.79,130.75,1109.46,14.96,2.43,1.0,"dilution refrigerator photo, crane down its stages",Astra B-roll; Astra P1,R07-04 R09-19,,,0,yes,2
+114,P3A,130.75,142.08,1124.42,11.33,0.63,0.47,catalyst surface in: molecules land and bonds snap (loop under shot),Astra P1,R02-13 R07-04,,,0,yes,2
+115,P3A,142.08,153.83,1135.75,11.75,1.59,0.8,"frame splits: real heart cells left, virtual cell right",Astra P1,R07-05,,,1,no,5
+116,P3A,153.83,204.38,1147.5,50.54,0.24,0.59,24 drug vials slide into the trial row,Astra B-roll; Astra P1,R04-02 R04-03 R04-04 R07-05 R09-20,,paper/pen: stamp_run,0,yes,14
+117,P3A,204.38,207.54,1198.04,3.17,1.27,1.0,brain-implant speech decoding clip (Willett 2023),Astra B-roll,R09-20,,,0,yes,1
+118,P3A,207.54,215.21,1201.21,7.67,0.36,0.88,paralysed patient walking with a spinal implant (Lorach 2023),Astra B-roll,R09-20,,,0,yes,1
+119,P3B,0.0,12.58,1208.88,12.58,0.06,1.0,"malaria-infected red blood cell, SEM still (held)",Astra B-roll,R09-21,,,0,yes,2
+120,P3B,12.58,13.75,1221.46,1.17,2.68,1.0,"Debug footage: larval tray, adult emerging, cage of millions",Astra B-roll; Astra z13,R09-21 R15-01,,,0,yes,2
+121,P3B,13.75,15.33,1222.62,1.58,7.28,1.0,,Astra B-roll; Astra z13,R09-21 R15-01,,,0,yes,0
+122,P3B,15.33,16.33,1224.21,1.0,6.06,1.0,,Astra B-roll; Astra z13,R09-21 R15-01,,,0,yes,0
+123,P3B,16.33,18.5,1225.21,2.17,11.28,0.62,release tube in a street (F09c),Astra B-roll; Astra z13,R09-22 R15-01,,,0,yes,3
+124,P3B,18.5,20.08,1227.38,1.58,1.64,1.0,release tube in a street (F09c),Astra B-roll; Astra P1,R04-05 R09-22,,,0,yes,1
+125,P3B,20.08,23.58,1228.96,3.5,0.17,1.0,Fresno 2018 trap chart: both season lines draw,Astra B-roll; Astra P1,R04-05 R09-22,,,0,yes,1
+126,P3B,23.58,32.17,1232.46,8.58,0.13,1.0,"malaria burden fills the world map, heaviest first",Astra P1,R04-05,,,0,yes,4
+127,P3B,32.17,40.21,1241.04,8.04,0.14,1.0,two DNA helices spin in,Astra P1,R04-05,,,0,yes,6
+128,P3B,40.21,45.79,1249.08,5.58,0.12,0.81,"back to the push-back map, simulation moved on",Astra B-roll; Astra P1,R04-05 R09-23,,,0,yes,2
+129,P3B,45.79,48.08,1254.67,2.29,2.8,1.0,children at school (Pixabay),Astra B-roll; Astra P1,R01-06 R09-23,,,0,yes,1
+130,P3B,48.08,54.46,1256.96,6.38,0.48,1.0,"TB bacterium SEM, then the pill calendar card",Astra B-roll; Astra P1,R01-06 R09-23,,,0,yes,3
+131,P3B,54.46,60.79,1263.33,6.33,0.24,0.8,a busy clinic (Pixabay footage),Astra B-roll; Astra P1,R01-06 R09-24,,,0,yes,4
+132,P3B,60.79,72.33,1269.67,11.54,2.52,1.0,a busy clinic (Pixabay footage),Astra B-roll,R09-24,,,0,no,1
+133,P3B,72.33,86.67,1281.21,14.33,0.46,0.77,generated bedside still at 3 a.m. (phone screen in code),Astra B-roll; Astra P1; Astra z13,R04-06 R04-07 R09-24 R09-25 R15-02,,"paper/pen: paper_riffle,paper_slide,phone_tap",0,yes,9
+134,P3B,86.67,91.42,1295.54,4.75,0.49,1.0,generated bedside still at 3 a.m. (phone screen in code),Astra B-roll; Astra z13,R09-25 R15-02,,,0,yes,3
+135,P3B,91.42,102.92,1300.29,11.5,0.1,1.0,watch and skin patch drawn in,Astra B-roll; Astra P1,R04-08 R09-25,,,0,yes,8
+136,P3B,102.92,110.17,1311.79,7.25,0.04,0.59,wastewater sensor sites land across the world map,Astra B-roll; Astra P1,R04-08 R09-26,,,0,yes,5
+137,P3B,110.17,115.42,1319.04,5.25,0.44,0.98,air-handling units on a roof (photo),Astra B-roll,R09-26 R09-27,,,0,yes,1
+138,P3B,115.42,118.71,1324.29,3.29,0.48,1.0,two consultation clips,Astra B-roll,R09-27,,,0,yes,1
+139,P3B,118.71,122.04,1327.58,3.33,0.69,1.0,,Astra B-roll,R09-27 R09-28,,,0,yes,0
+140,P3B,122.04,129.38,1330.92,7.33,0.97,1.0,"endometriosis histology slide, slow push",Astra B-roll,R09-27 R09-28,,,0,yes,1
+141,P3B,129.38,151.04,1338.25,21.67,0.23,0.82,calendar grid of ten years appears,Astra B-roll; Astra P1,R04-09 R04-10 R09-28,,paper/pen: stamp,0,yes,11
+142,P3B,151.04,152.08,1359.92,1.04,1.3,1.0,screening smear panel slides in,Astra P1,R04-10,,,0,yes,2
+143,P3B,152.08,165.08,1360.96,13.0,0.35,1.0,real angiogram and head CT (ring finds each lesion in code),Astra B-roll; Astra P1,R04-10 R10-01,,,0,yes,5
+144,P3B,165.08,167.67,1373.96,2.58,1.52,1.0,blood-pressure cuff clip,Astra B-roll,R10-01,,,0,no,1
+145,P3B,167.67,178.38,1376.54,10.71,0.68,1.0,100 blood-pressure readings come up,Astra B-roll; Astra P1; Astra P2,R04-11 R08-03 R10-01,,,0,no,5
+146,P3B,178.38,206.79,1387.25,28.42,2.69,0.99,camera arrives at panel 1 (Mar 2032 cholesterol); year tag lands,Astra P2,R08-03,,,0,yes,7
+147,P3B,206.79,227.17,1415.67,20.38,0.08,0.99,deaths-averted rate draws dashed from today,Astra P1,R04-12,,,1,yes,8
+148,P3B,227.17,236.08,1436.04,8.92,0.07,0.18,map of life expectancy: lowest countries light up,Astra B-roll; Astra P1,R04-12 R10-02,,,0,yes,1
+149,P3B,236.08,248.71,1444.96,12.62,1.4,1.0,elderly people (Pixabay footage),Astra B-roll; Astra P1,R04-13 R10-02,,,0,no,1
+150,P3B,248.71,284.83,1457.58,36.12,0.27,0.95,mouse's life ruler grows to 124 weeks,Astra B-roll; Astra P1,R04-13 R10-02,coin (Astra),,0,yes,15
+151,P4,0.0,9.58,1493.71,9.58,0.84,1.0,power lines and plants clip,Astra B-roll; Astra P1; Astra z12,R04-14 R10-03 R14-03,,,0,yes,1
+152,P4,9.58,40.08,1503.29,30.5,0.66,0.87,generated gas-turbine campus still (heat shimmer in code),Astra B-roll; Astra P1,R04-14 R06-04 R10-03 R10-04,,,0,no,14
+153,P4,40.08,48.08,1533.79,8.0,0.24,1.0,generated gas-turbine campus still (heat shimmer in code),Astra B-roll,R10-04,,,0,yes,2
+154,P4,48.08,51.33,1541.79,3.25,0.58,1.0,thermal aerial of a gas plant stack (PBS Terra),Astra B-roll,R10-04,,,0,yes,1
+155,P4,51.33,71.58,1545.04,20.25,0.04,0.89,modern solar panel footage,Astra B-roll; Astra P1; Astra z11,R04-15 R10-04 R10-05 R13-06,,,0,yes,6
+156,P4,71.58,76.5,1565.29,4.92,2.22,1.0,modern solar panel footage,Astra B-roll,R10-05,solar panel (Astra),,0,yes,1
+157,P4,76.5,99.71,1570.21,23.21,0.14,0.94,solar capacity area draws 2011-2026,Astra B-roll; Astra P1,R04-16 R10-06,solar panel (Astra),,1,yes,5
+158,P4,99.71,107.5,1593.42,7.79,2.29,1.0,LUMI robot laying solar panels (Luminous Robotics footage),Astra B-roll,R10-06,,,0,yes,2
+159,P4,107.5,112.08,1601.21,4.58,0.69,1.0,solar field footage,Astra B-roll; Astra P1,R02-14 R10-06,,,0,yes,1
+160,P4,112.08,120.17,1605.79,8.08,0.5,0.95,map of Europe in; terminator starts sweeping,Astra B-roll; Astra P1,R02-14 R10-06 R10-07,,,0,yes,3
+161,P4,120.17,126.38,1613.88,6.21,0.07,1.0,sodium battery storage still (held),Astra B-roll; Astra z11,R10-07 R13-03,,,0,yes,1
+162,P4,126.38,131.67,1620.08,5.29,0.06,0.83,today's 30 dots fill the cell,Astra B-roll; Astra P1; Astra z11,R04-17 R10-07 R10-08 R13-07,,,0,yes,3
+163,P4,131.67,133.71,1625.38,2.04,0.51,1.0,"electric long-haul truck photo, slow push",Astra B-roll,R10-08,,,0,yes,1
+164,P4,133.71,136.71,1627.42,3.0,2.84,1.0,humanoid robot carrying totes (GXO time-lapse),Astra B-roll,R10-08,,,0,yes,1
+165,P4,136.71,145.63,1630.42,8.92,0.12,0.56,world sunlight map warms up,Astra B-roll; Astra P1,R06-05 R10-08,,,0,yes,2
+166,P4,145.63,156.0,1639.33,10.38,0.02,1.0,80 million km of new cable unrolls (Earth to Sun scale),Astra P1,R06-05,,,0,yes,3
+167,P4,156.0,169.96,1649.71,13.96,0.56,0.76,locator and SunZia timeline (17 years) draw,Astra B-roll; Astra P1,R06-05 R10-09,,"paper/pen: paper_riffle,pen_write",0,yes,6
+168,P4,169.96,175.08,1663.67,5.12,0.74,1.0,transformer convoy (HappyWan clip),Astra B-roll,R10-09,,,0,yes,2
+169,P4,175.08,180.63,1668.79,5.54,0.23,1.0,solid-state transformer assembly line (HappyWan clip),Astra B-roll; Astra z11,R10-09 R13-04,,,0,yes,2
+170,P4,180.63,182.5,1674.33,1.88,0.24,1.0,pilotless helicopter stringing lines (HappyWan clip),Astra B-roll; Astra P1; Astra z11,R06-06 R10-09 R13-04,,,0,yes,1
+171,P4,182.5,189.42,1676.21,6.92,0.03,0.96,real HVDC links draw across Europe and Asia,Astra B-roll; Astra P1,R06-06 R10-09 R10-10,,,0,yes,2
+172,P4,189.42,196.83,1683.12,7.42,0.68,1.0,"real wafer photo, slow push",Astra B-roll; Astra z13,R10-10 R15-03,,,0,no,2
+173,P4,196.83,219.5,1690.54,22.67,0.78,0.84,blocks jitter among spots on the die and snap into place,Astra B-roll; Astra P1,R07-06 R07-07 R10-10,,,0,no,8
+174,P4,219.5,225.67,1713.21,6.17,0.14,0.55,wafer discs: powered dies light up year by year to 2040,Astra P1,R07-07,,,0,no,1
+175,P4,225.67,236.88,1719.38,11.21,0.24,0.57,today's chip gates radiate heat,Astra B-roll; Astra P1; Astra z11,R07-08 R10-11 R13-01,,,0,yes,2
+176,P4,236.88,240.67,1730.58,3.79,1.11,1.0,National Ignition Facility target bay clip,Astra B-roll; Astra z11,R10-11 R13-01,,,0,yes,1
+177,P4,240.67,243.17,1734.38,2.5,0.88,1.0,sea footage,Astra B-roll; Astra z11,R10-11 R13-01,,,0,yes,1
+178,P4,243.17,245.58,1736.88,2.42,0.43,1.0,lithium metal photo,Astra B-roll; Astra z11,R10-11 R13-02,,,0,yes,1
+179,P4,245.58,252.0,1739.29,6.42,5.55,1.0,thermometer rises to 150 million C beside the plasma (overlay),Astra B-roll; Astra z11,R10-11 R13-02,,,0,yes,2
+180,P4,252.0,262.08,1745.71,10.08,0.16,0.93,network controller reads sensors and sets coil currents; plasma changes shape,Astra P1,R04-18,,,0,yes,5
+181,P4,262.08,270.04,1755.79,7.96,0.02,1.0,ITER pit construction time-lapse,Astra B-roll; Astra P1,R04-18 R10-12,,,0,yes,3
+182,P4,270.04,278.33,1763.75,8.29,0.22,1.0,ITER pit construction time-lapse,Astra B-roll; Astra P1,R04-18 R10-12,,,0,yes,1
+183,P5,0.0,14.42,1772.04,14.42,1.27,1.0,"tower going up, crew fitting facade panels",Astra B-roll; Astra z12,R10-13 R14-04,,,0,yes,1
+184,P5,14.42,25.13,1786.46,10.71,0.15,0.88,Jebel Ali port and free zone from the ISS,Astra B-roll; Astra P1,R04-19 R10-13 R10-14,,paper/pen: pen_write,3,no,9
+185,P5,25.13,30.46,1797.17,5.33,0.29,1.0,Jebel Ali port and free zone from the ISS,Astra B-roll,R10-14,,,0,no,1
+186,P5,30.46,36.67,1802.5,6.21,0.9,0.82,"satellite swath pass sweeps in (""rules"")",Astra B-roll; Astra P1,R07-09 R10-14 R10-15,,,0,no,5
+187,P5,36.67,44.21,1808.71,7.54,0.7,1.0,5-axis machining centre cutting a railway wheel,Astra B-roll,R10-15,,,0,yes,2
+188,P5,44.21,48.29,1816.25,4.08,0.72,1.0,technician wiring a control cabinet,Astra B-roll,R10-15,,,0,yes,2
+189,P5,48.29,51.0,1820.33,2.71,0.44,1.0,technicians,Astra B-roll,R10-15,,,0,yes,1
+190,P5,51.0,61.08,1823.04,10.08,0.11,0.96,year 1: cool halls rise on the plot of people's work (6 halls),Astra B-roll; Astra P1,R01-07 R10-15,,,0,yes,4
+191,P5,61.08,69.33,1833.12,8.25,0.63,0.84,housing estate construction site,Astra B-roll; Astra P1,R01-07 R10-16,,,1,yes,6
+192,P5,69.33,80.25,1841.38,10.92,0.21,1.0,housing estate construction site,Astra B-roll; Astra z13,R10-16 R15-04,,,0,yes,1
+193,P5,80.25,89.33,1852.29,9.08,8.29,1.0,Gap Ruler fades in over rush-hour footage,Astra B-roll; Astra z13,R10-16 R10-17 R15-04,,,0,no,2
+194,P5,89.33,91.83,1861.38,2.5,2.75,1.0,office workers,Astra B-roll,R10-17,,,0,no,2
+195,P5,91.83,95.79,1863.88,3.96,1.69,1.0,robot unloading a container,Astra B-roll,R10-17,,,0,no,2
+196,P5,95.79,101.25,1867.83,5.46,11.21,1.0,courier,Astra B-roll,R10-17 R10-18,,,0,no,1
+197,P5,101.25,109.75,1873.29,8.5,0.58,1.0,a carer at work,Astra B-roll,R10-17 R10-18 R10-19,,,0,no,2
+198,P5,109.75,115.75,1881.79,6.0,0.12,1.0,steelworks,Astra B-roll,R10-18 R10-19,,,0,yes,2
+199,P5,115.75,124.79,1887.79,9.04,0.16,1.0,molten iron pour,Astra B-roll,R10-19,,,0,yes,1
+200,P5,124.79,136.58,1896.83,11.79,0.59,0.99,cement works,Astra B-roll; Astra P1,R07-10 R10-19 R10-20,,,0,yes,5
+201,P5,136.58,140.08,1908.62,3.5,0.03,1.0,cement works,Astra B-roll; Astra P1,R04-20 R10-20,,,0,yes,1
+202,P5,140.08,154.54,1912.12,14.46,0.12,0.68,world map: every steel plant appears; steel's CO2 share lands,Astra B-roll; Astra P1,R04-20 R10-20 R10-21,,,1,yes,4
+203,P5,154.54,166.63,1926.58,12.08,0.2,1.0,modular chemical plant (HappyWan clip),Astra B-roll,R10-21,,,0,yes,2
+204,P5,166.63,172.92,1938.67,6.29,1.27,1.0,water,Astra B-roll,R10-21,,,0,yes,1
+205,P5,172.92,190.21,1944.96,17.29,0.64,0.47,seawater tank bar fills to its price (best plants today: 36.5 c); brass gauge settles,Astra B-roll; Astra P1,R07-11 R07-12 R10-21 R10-22,,,1,yes,4
+206,P5,190.21,197.33,1962.25,7.12,0.03,1.0,Almeria greenhouses from the ISS / Landsat,Astra B-roll,R10-22,,,0,yes,1
+207,P5,197.33,198.38,1969.38,1.04,0.8,1.0,,Astra B-roll,R10-22,,,0,yes,0
+208,P5,198.38,206.33,1970.42,7.96,0.17,1.0,future coast (Midjourney still),Astra B-roll,R10-22,,,0,yes,1
+209,P5,206.33,210.5,1978.38,4.17,0.72,1.0,robotic rail laying,Astra B-roll,R10-22,,,0,yes,1
+210,P5,210.5,215.29,1982.54,4.79,0.49,1.0,shipyard,Astra B-roll,R10-22,,,0,yes,2
+211,P5,215.29,220.75,1987.33,5.46,0.19,1.0,shredded circuit boards,Astra B-roll,R10-22,,,0,yes,1
+212,P5,220.75,226.46,1992.79,5.71,0.11,0.97,fermentation lab,Astra B-roll; Astra P1,R01-08 R10-22 R11-01,,,0,yes,6
+213,P5,226.46,234.58,1998.5,8.12,0.92,1.0,fermentation lab,Astra B-roll,R11-01,,,0,yes,2
+214,P5,234.58,243.38,2006.62,8.79,0.16,1.0,fermentation tanks,Astra B-roll,R11-01,,,0,yes,2
+215,P5,243.38,245.0,2015.42,1.62,1.49,1.0,cell culture,Astra B-roll,R11-01,,,0,yes,2
+216,P5,245.0,248.21,2017.04,3.21,2.25,1.0,cultured meat in a pan,Astra B-roll,R11-01,,,0,yes,2
+217,P5,248.21,252.21,2020.25,4.0,0.61,1.0,feedlot (F30),Astra B-roll,R11-01,,,0,yes,2
+218,P5,252.21,254.54,2024.25,2.33,0.15,0.77,"sorghum in sun, drip irrigation",Astra B-roll; Astra P1,R07-13 R11-01 R11-02,,,0,yes,2
+219,P5,254.54,256.54,2026.58,2.0,2.45,1.0,"sorghum in sun, drip irrigation",Astra B-roll; Astra P1,R07-13 R11-02,,,0,yes,1
+220,P5,256.54,263.75,2028.58,7.21,0.34,1.0,Artemis II launch,Astra B-roll,R11-02,,,0,yes,1
+221,P5,263.75,267.75,2035.79,4.0,0.13,1.0,Artemis II launch,Astra B-roll,R11-02,,,0,yes,2
+222,P5,267.75,273.08,2039.79,5.33,0.03,1.0,Orion and the Moon,Astra B-roll,R11-02,,,0,yes,2
+223,P5,273.08,282.75,2045.12,9.67,0.28,1.0,lunar south pole LRO mosaic,Astra B-roll,R11-02,,,0,yes,1
+224,P5,282.75,291.5,2054.79,8.75,0.06,0.92,Earth's gravity well draws down (62.6 MJ/kg),Astra B-roll; Astra P1,R06-07 R11-02 R11-03,,,0,yes,3
+225,P5,291.5,294.79,2063.54,3.29,0.18,1.0,RASSOR excavator test,Astra B-roll,R11-03,,,0,yes,2
+226,P5,294.79,301.88,2066.83,7.08,0.17,1.0,lunar mass driver (HappyWan clip),Astra B-roll,R11-03,,,0,yes,2
+227,P5,301.88,307.38,2073.92,5.5,0.17,1.0,tug and depot still,Astra B-roll; Astra P1,R07-14 R11-03,,,0,yes,1
+228,P5,307.38,312.13,2079.42,4.75,0.24,1.0,servicer closes on a tumbling spent stage,Astra B-roll; Astra P1,R07-14 R11-03,,,0,yes,4
+229,P5,312.13,318.58,2084.17,6.46,1.54,0.75,demonstration satellite appears,Astra P1,R07-14,,,0,yes,3
+230,P6,0.0,8.88,2090.62,8.88,0.87,1.0,the camera pulls straight back off the card into an orbit of the disc,Astra P1; Astra z12,R06-08 R14-05,,,0,yes,2
+231,P6,8.88,68.46,2099.5,59.58,0.19,0.74,emissions history line draws 1850 to 2025,Astra B-roll; Astra P1,R04-21 R05-01 R06-08 R06-09 R11-04,,,3,yes,22
+232,P6,68.46,72.79,2159.08,4.33,10.65,1.0,street footage,Astra B-roll,R11-04,,,0,yes,2
+233,P6,72.79,82.33,2163.42,9.54,0.65,1.0,ocean current,Astra B-roll; Astra P1,R05-02 R11-04,,,0,yes,1
+234,P6,82.33,94.42,2172.96,12.08,1.83,1.0,AI weather mesh passes signals at each 6-hour tick,Astra B-roll; Astra P1,R05-02 R11-04,,,0,yes,6
+235,P6,94.42,103.54,2185.04,9.12,0.08,0.94,coral nursery,Astra B-roll; Astra P1,R05-02 R11-05,,,0,yes,4
+236,P6,103.54,108.96,2194.17,5.42,0.66,1.0,coral nursery,Astra B-roll,R11-05,,,0,yes,1
+237,P6,108.96,118.92,2199.58,9.96,0.32,1.0,forestry machines chipping thinned wood,Astra B-roll,R11-05,,,0,yes,2
+238,P6,118.92,127.08,2209.54,8.17,0.66,1.0,787 contrails,Astra B-roll,R11-05,,,0,yes,1
+239,P6,127.08,130.38,2217.71,3.29,0.16,1.0,Earth limb,Astra B-roll,R11-05,,,0,yes,1
+240,P6,130.38,138.96,2221.0,8.58,0.0,1.0,Pinatubo eruption column,Astra B-roll,R11-05,,,0,yes,1
+241,P6,138.96,143.42,2229.58,4.46,0.26,1.0,"world map: Pinatubo marked, the haze starts in the tropics",Astra B-roll; Astra P1,R05-03 R11-05,,,1,yes,3
+242,P6,143.42,168.08,2234.04,24.67,0.05,0.65,held: temperature line draws over the veil photo,Astra P1,R05-03 R05-04 R05-05,,paper/pen: paper_slide,0,yes,9
+243,P6,168.08,175.71,2258.71,7.62,0.07,0.0,"the Pact charter from Part Two, lit from the upper left",,,,"paper/pen: paper_slide,pen_write,stamp_run",0,yes,5
+244,P6,175.71,186.08,2266.33,10.38,0.05,0.51,removal line draws below zero to 2040 (nearly 7 Gt),Astra B-roll; Astra P1,R05-06 R11-06,,,1,no,2
+245,P6,186.08,189.75,2276.71,3.67,0.73,1.0,direct-air-capture fans (Midjourney still),Astra B-roll,R11-06,,,0,no,2
+246,P6,189.75,194.83,2280.38,5.08,0.14,1.0,basalt (photo),Astra B-roll,R11-06,,,0,no,1
+247,P6,194.83,201.96,2285.46,7.12,3.78,0.49,push into the basalt hand specimen,Astra B-roll; Astra P1,R05-07 R11-06,,,0,yes,3
+248,P6,201.96,207.83,2292.58,5.88,0.19,0.57,"""carried down rivers to the sea"" over the ISS delta",Astra P1; Astra z11,R05-07 R05-08 R13-05,,,0,yes,2
+249,P6,207.83,212.67,2298.46,4.83,0.35,1.0,one hairline traces the boulder's skin,Astra B-roll; Astra P1; Astra z11,R05-08 R11-07 R13-05,,,0,yes,1
+250,P6,212.67,213.88,2303.29,1.21,0.44,1.0,real crusher (supplied ERW footage),Astra B-roll; Astra z11,R11-07 R13-05,,,0,yes,4
+251,P6,213.88,215.04,2304.5,1.17,3.34,1.0,"grind ladder step 3: the rock splits finer, surface count grows",Astra B-roll; Astra z11,R11-07 R13-05,,,1,yes,3
+252,P6,215.04,218.83,2305.67,3.79,0.87,0.81,ground view rises to the same field from orbit (6 ha to scale),Astra P1; Astra z11,R05-09 R13-05,,,0,yes,3
+253,P6,218.83,221.96,2309.46,3.12,1.71,1.0,,Astra P1,R05-09,,,0,yes,0
+254,P6,221.96,239.96,2312.58,18.0,0.03,1.0,Keeling curve draws in the sky over Mauna Loa,Astra B-roll; Astra P1,R05-09 R11-08,,,0,yes,6
+255,P6,239.96,242.13,2330.58,2.17,0.69,1.0,quarry hauler tipping basalt (supplied footage),Astra B-roll,R11-08,,,0,yes,1
+256,P6,242.13,248.04,2332.75,5.92,2.08,0.96,pull out to the globe: one year of rock as a square to scale,Astra B-roll; Astra P1,R05-10 R11-08,,,0,yes,3
+257,P6,248.04,254.96,2338.67,6.92,0.12,0.69,future quarry operation (Midjourney clip),Astra B-roll; Astra P1,R05-10 R11-09,,,0,yes,3
+258,P6,254.96,260.62,2345.58,5.67,0.24,1.0,future quarry operation (Midjourney clip),Astra B-roll,R11-09,,,0,yes,1
+259,P7,0.0,14.08,2351.25,14.08,0.47,1.0,gas combined-cycle plant still (held),Astra B-roll; Astra P1; Astra z12,R05-11 R11-10 R14-06,,,1,yes,6
+260,P7,14.08,21.96,2365.33,7.88,0.02,1.0,gas combined-cycle plant still (held),Astra B-roll,R11-10,,,0,yes,2
+261,P7,21.96,25.38,2373.21,3.42,0.71,1.0,process skid photo,Astra B-roll,R11-10,,,0,yes,1
+262,P7,25.38,27.92,2376.62,2.54,0.52,1.0,ER-2 aircraft on the apron,Astra B-roll; Astra P1,R06-10 R11-10,,,0,yes,1
+263,P7,27.92,35.5,2379.17,7.58,0.06,0.86,three corporations carve up the world map from their seats,Astra B-roll; Astra P1,R06-10 R11-10,,,1,yes,6
+264,P7,35.5,45.79,2386.75,10.29,1.32,0.62,"morning produce market, Vietnam",Astra B-roll; Astra P1,R02-15 R11-11,,,0,yes,5
+265,P7,45.79,51.96,2397.04,6.17,4.15,1.0,"morning produce market, Vietnam",Astra B-roll,R11-11,,,0,no,1
+266,P7,51.96,59.29,2403.21,7.33,0.06,0.6,leverage ruler with the crowd of figures appears,Astra B-roll; Astra P1,R05-12 R11-11,,,1,no,4
+267,P7,59.29,63.17,2410.54,3.88,0.88,0.0,a representative's record (paper) slides in,,,,"paper/pen: highlighter,paper_slide",0,no,2
+268,P7,63.17,65.29,2414.42,2.12,1.2,0.24,paper ballot slides onto the table,Astra P1,R07-15,,"paper/pen: paper_slide,pen_tick",0,no,3
+269,P7,65.29,67.71,2416.54,2.42,0.43,0.84,two chip trays under numbered tamper seals,Astra B-roll; Astra P1,R07-15 R11-12,,paper/pen: pen_tick,0,no,4
+270,P7,67.71,72.08,2418.96,4.38,0.2,1.0,lineman restoring power lines (photo),Astra B-roll,R11-12,,,0,no,1
+271,P7,72.08,74.42,2423.33,2.33,1.56,0.34,the letter slides in,Astra B-roll; Astra P1,R02-16 R11-12,,"paper/pen: paper_slide,pen_write",0,no,2
+272,P7,74.42,116.5,2425.67,42.08,0.8,0.43,the question card cuts in; words land on their words,Astra B-roll; Astra P1,R02-16 R02-17 R05-13 R05-14 R11-13,,"paper/pen: paper_riffle,paper_slide,pen_write",0,yes,11
+273,P7,116.5,124.5,2467.75,8.0,1.06,1.0,school / tutor footage,Astra B-roll; Astra P1,R05-15 R11-13,,,0,yes,1
+274,P7,124.5,137.04,2475.75,12.54,1.77,0.95,sperm whales,Astra B-roll; Astra P1,R05-15 R11-13 R11-14,,,0,yes,8
+275,P7,137.04,147.08,2488.29,10.04,6.97,1.0,sperm whales,Astra B-roll,R11-14,,,0,yes,2
+276,P7,147.08,148.83,2498.33,1.75,0.18,1.0,far side of the Moon (EPIC),Astra B-roll,R11-14,,,0,yes,1
+277,P7,148.83,155.42,2500.08,6.58,0.11,1.0,lunar crater radio telescope concept clip,Astra B-roll,R11-14,,,0,yes,2
+278,P7,155.42,158.67,2506.67,3.25,0.06,1.0,Dextre robot arm on the ISS,Astra B-roll,R11-14,,,0,yes,2
+279,P7,158.67,163.29,2509.92,4.62,0.25,1.0,JWST WASP-39b spectrum visual,Astra B-roll; Astra P1; Astra z11,R06-11 R11-14 R13-08,,,0,yes,1
+280,P7,163.29,203.75,2514.54,40.46,0.23,1.0,the Sun as a lens: rays drawn past the limb,Astra B-roll; Astra P1; Astra z11,R06-11 R11-14 R13-08,,,0,yes,14
+281,P7,203.75,207.63,2555.0,3.88,0.19,1.0,Part Six's CO2 chart returns,Astra B-roll; Astra P1,R06-11 R11-15,,,0,yes,3
+282,P7,207.63,214.21,2558.88,6.58,0.1,1.0,another world (still),Astra B-roll,R11-15,,,0,yes,1
+283,P7,214.21,222.71,2565.46,8.5,0.28,1.0,newborn,Astra B-roll,R11-16,"the dawn close (music only, by design)",,0,yes,2
+284,P7,222.71,229.5,2573.96,6.79,0.21,1.0,newborn,Astra B-roll,R11-16 R11-17,,,0,yes,1
+285,P7,229.5,233.92,2580.75,4.42,0.59,1.0,shared meal,Astra B-roll,R11-16 R11-17 R11-18,,,0,yes,2
+286,P7,233.92,235.67,2585.17,1.75,0.52,1.0,European Parliament voting (photo),Astra B-roll; Astra bursts,R11-17 R11-18 R12-02,,,0,yes,1
+287,P7,235.67,236.17,2586.92,0.5,3.6,1.0,the chamber irises into a circle; the opening burst of 23 circles runs backwards to the coin,Astra B-roll; Astra bursts,R11-18 R12-02,,,0,yes,1
+288,P7,236.17,236.42,2587.42,0.25,27.31,1.0,,Astra bursts,R12-02,,,0,yes,0
+289,P7,236.42,237.0,2587.67,0.58,15.21,1.0,,Astra bursts,R12-02,,,0,yes,0
+290,P7,237.0,237.25,2588.25,0.25,23.68,1.0,,Astra bursts,R12-02,,,0,yes,0
+291,P7,237.25,237.58,2588.5,0.33,21.23,1.0,,Astra bursts,R12-02,,,0,yes,0
+292,P7,237.58,237.83,2588.83,0.25,11.46,1.0,,Astra bursts,R12-02,,,0,yes,0
+293,P7,237.83,238.08,2589.08,0.25,15.46,1.0,,Astra bursts,R12-02,,,0,yes,0
+294,P7,238.08,238.38,2589.33,0.29,5.41,1.0,,Astra bursts,R12-02,,,0,yes,0
+295,P7,238.38,248.17,2589.62,9.79,1.12,1.0,,Astra bursts,R12-02,coin (Astra),,0,yes,0
+296,COIN-END,0.0,14.25,2599.42,14.25,6.83,1.0,,,,"final coin scene (Astra, Foley only)",,0,no,0

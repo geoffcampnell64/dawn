@@ -331,5 +331,84 @@
    "R15-03",
    "R15-04"
   ]
+ },
+ {
+  "id": "R16_chapterb1",
+  "batch": "Z12B",
+  "world": "chapterb",
+  "length_s": 8.167,
+  "parts": 1,
+  "segments": [
+   "R16-01"
+  ]
+ },
+ {
+  "id": "R17_room1",
+  "batch": "ROOM",
+  "world": "room",
+  "length_s": 461.667,
+  "parts": 4,
+  "segments": [
+   "R17-01",
+   "R17-02",
+   "R17-03",
+   "R17-04",
+   "R17-05"
+  ]
+ },
+ {
+  "id": "R18_room2",
+  "batch": "ROOM",
+  "world": "room",
+  "length_s": 553.083,
+  "parts": 5,
+  "segments": [
+   "R18-01",
+   "R18-02",
+   "R18-03",
+   "R18-04",
+   "R18-05"
+  ]
+ },
+ {
+  "id": "R19_room3",
+  "batch": "ROOM",
+  "world": "room",
+  "length_s": 472.333,
+  "parts": 4,
+  "segments": [
+   "R19-01",
+   "R19-02",
+   "R19-03",
+   "R19-04"
+  ]
+ },
+ {
+  "id": "R20_room4",
+  "batch": "ROOM",
+  "world": "room",
+  "length_s": 525.333,
+  "parts": 5,
+  "segments": [
+   "R20-01",
+   "R20-02",
+   "R20-03",
+   "R20-04",
+   "R20-05"
+  ]
+ },
+ {
+  "id": "R21_room5",
+  "batch": "ROOM",
+  "world": "room",
+  "length_s": 502.792,
+  "parts": 5,
+  "segments": [
+   "R21-01",
+   "R21-02",
+   "R21-03",
+   "R21-04",
+   "R21-05"
+  ]
  }
 ]
