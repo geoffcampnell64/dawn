@@ -44,7 +44,7 @@ Sources: [OpenAI GPT-6.3 Astra model page](https://developers.openai.com/api/doc
 | Reels | 7 | 1 | 3 | 1 |
 | Audio files back (each under 30 MB) | 19 | 1 | 12 | 1 |
 
-Out of 841 spotted events: 537 go to Astra; 105 paper/handling events stay ElevenLabs; 33 text/number landings are silent by design; 115 B-roll rows and 18 graphics laid on footage are not sent; 29 events in the four v8-changed shots are replaced by their new timing (PART 2). Full audit: `events_all.csv`.
+Out of 844 spotted events: 537 go to Astra; 108 paper/handling events stay ElevenLabs; 33 text/number landings are silent by design; 115 B-roll rows and 18 graphics laid on footage are not sent; 29 events in the four v8-changed shots are replaced by their new timing (PART 2). Full audit: `events_all.csv`.
 
 How the seconds were kept down: only the seconds around events are cut (0.5 s before each event, 0.6 s after it ends), neighbours closer
 than 3 s are merged (a new segment costs 3 s of 2-pop and tail), B-roll and static holds between are dropped, text landings drive no
@@ -72,6 +72,7 @@ segment, and every reel is 960x540 H.264 (CRF 27, animation tune; B-roll reels C
 | `v8_graphics_part16.zip` | 13.8 MB | R19_room3 | 472 | 4 |
 | `v8_graphics_part17.zip` | 16.8 MB | R20_room4 | 525 | 5 |
 | `v8_graphics_part18.zip` | 15.5 MB | R21_room5 | 503 | 5 |
+| `v8_graphics_part19.zip` | 1.9 MB | R22_a13_1 | 20 | 1 |
 
 | Reel | World | Segments | Length | File | Return files |
 |---|---|---|---|---|---|
@@ -96,26 +97,27 @@ segment, and every reel is 960x540 H.264 (CRF 27, animation tune; B-roll reels C
 | R19_room3 | room | 4 | 472.3 s | 12.9 MB | `R19_room3_part1.wav`, `R19_room3_part2.wav`, `R19_room3_part3.wav`, `R19_room3_part4.wav` |
 | R20_room4 | room | 5 | 525.3 s | 15.9 MB | `R20_room4_part1.wav`, `R20_room4_part2.wav`, `R20_room4_part3.wav`, `R20_room4_part4.wav`, `R20_room4_part5.wav` |
 | R21_room5 | room | 5 | 502.8 s | 14.6 MB | `R21_room5_part1.wav`, `R21_room5_part2.wav`, `R21_room5_part3.wav`, `R21_room5_part4.wav`, `R21_room5_part5.wav` |
+| R22_a13_1 | a13_ | 2 | 20.0 s | 1.0 MB | `R22_a13_1_part1.wav` |
 
 ## 3. Usage estimate against the plan (ChatGPT Plus, GPT-6.3 Astra)
 
-- Work: 18 passes (one per zip), **one task each**, plus at most one short follow-up per pass if a file comes back wrong:
-  **18-36 messages/tasks in all**. Each pass is a long code-execution task, so plan for **two passes per 5-hour
-  window**: about 9 windows (two to three days). The weekly cap is the real limit: if the Usage page shows the weekly
+- Work: 19 passes (one per zip), **one task each**, plus at most one short follow-up per pass if a file comes back wrong:
+  **19-38 messages/tasks in all**. Each pass is a long code-execution task, so plan for **two passes per 5-hour
+  window**: about 10 windows (two to three days). The weekly cap is the real limit: if the Usage page shows the weekly
   meter above half after four passes, space the rest over the week. Zip 10 (bursts) is tiny and can share a window with anything.
-- Video: 5211 s of reel in all, at most about 400 s per pass (about 130-160K tokens a pass at 1 frame/s).
-- Uploads: 18 zips (largest 23.2 MB, all under 25 MB; 512 MB allowed). Return: 60 WAVs of at most 27.4 MB
-  (24-bit; 95 s at 48 kHz stereo), about 1501 MB in all, each under Claude Code's 30 MB upload limit.
+- Video: 5231 s of reel in all, at most about 400 s per pass (about 130-160K tokens a pass at 1 frame/s).
+- Uploads: 19 zips (largest 23.2 MB, all under 25 MB; 512 MB allowed). Return: 61 WAVs of at most 27.4 MB
+  (24-bit; 95 s at 48 kHz stereo), about 1506 MB in all, each under Claude Code's 30 MB upload limit.
 - Metering per second of video or per generation, and a monthly allowance, could not be confirmed and do not appear to exist for
   ChatGPT plans (usage is message/task based).
 
 ## 4. How to run it
-1. For each zip, in order 1 to 18: a new Astra 6.3 session (Codex or Work, code execution, high reasoning). Attach the zip and send:
+1. For each zip, in order 1 to 19: a new Astra 6.3 session (Codex or Work, code execution, high reasoning). Attach the zip and send:
    "Unzip the attached file and follow MASTER_PROMPT.txt inside it exactly, for the reels named in RUN_THIS_PART.txt; the files it
    names are in the same folder." Download the WAVs it returns (names in RUN_THIS_PART.txt) into one folder, e.g.
    `review/astra/v8_graphics_in/`.
 2. Place them on the film (any manifest; section-relative):
-   `python3 -I tools/edit/astra_graphics_track.py review/astra/v8_graphics_in renders/FILM/manifest_<v8>.txt sfx/foley_v8/astra_graphics.wav --batch PART1,PART2,BURSTS,Z11,Z12,Z13,Z12B --shift review/v8/p7_vo_shift.json`
+   `python3 -I tools/edit/astra_graphics_track.py review/astra/v8_graphics_in renders/FILM/manifest_<v8>.txt sfx/foley_v8/astra_graphics.wav --batch PART1,PART2,BURSTS,Z11,Z12,Z13,Z12B,Z19 --shift review/v8/p7_vo_shift.json`
    `python3 -I tools/edit/astra_graphics_track.py review/astra/v8_graphics_in renders/FILM/manifest_<v8>.txt sfx/foley_v8/astra_room.wav --batch ROOM --shift review/v8/p7_vo_shift.json`
    `python3 -I tools/edit/astra_graphics_track.py review/astra/v8_graphics_in renders/FILM/manifest_<v8>.txt sfx/foley_v8/astra_broll.wav --batch BROLL --shift review/v8/p7_vo_shift.json`
    It cuts each segment out of its part file by `segments.csv`, keeps up to 0.5 s of ring-out (never into the next segment or an
@@ -180,6 +182,12 @@ segment, and every reel is 960x540 H.264 (CRF 27, animation tune; B-roll reels C
   R14_reference_card_P2A.wav so it matches the other six.
 - Placement: a third stem, `--batch ROOM` (and `--shift review/v8/p7_vo_shift.json`); R16 goes with the graphics stem (`Z12B`).
 
+## 6d. Zip 19: SECTION-A 95.0-108.96 rebuilt
+- Reel R22: the new typeset report page (paper stays ElevenLabs: no Astra sound), the A13 chart rebuilt (line, two staff bars, the cool
+  "about 43,000 agents" bar with the scale zoom-out) and the campus clip trimmed at its head (B-roll bed re-cut). Rendered from the code
+  (spans/z19); SECTION-A length unchanged. Z19 REPLACES earlier sound in its windows (the old R03-03 and the campus part of R09-03), like
+  Z11; room tone (ROOM) is never muted by these re-cuts, it is the floor. Return: R22_a13_1_part1.wav.
+
 ## 7. Notes and open points
 - PART 2 (zip 6, rendered from the current code): SECTION-B 0-26.4 (L19 AI Futures chart, v8b: no people line or crossover, the y axis comes with the machine
   line on "within"), SECTION-C 41.9-45.6 (C7a cost share, the humanoid now turns), SECTION-C 84.3-102.3 (C11 odds strip: 4 more rows,
@@ -213,7 +221,9 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R03-01 | 1 | SECTION-A | 62.83-71.83 | 01:51:19 | 9.0 s | 4/0 | METR time horizons: AI task length has grown from minutes to more than two working days, and the curve points to weeks. |
 | R03-02 | 1 | SECTION-A | 79.38-82.75 | 02:08:08 | 3.4 s | 3/0 | Anthropic's models improving about twice as fast. |
 | R03-03 | 1 | SECTION-A | 94.79-100.50 | 02:23:18 | 5.7 s | 3/0 | AI now leads about a quarter of Anthropic's research work. |
+| R22-01 | 9 | SECTION-A | 95.00-105.67 | 02:23:23 | 10.7 s | 4/2 | AI now does a large share of Anthropic's own research work: the evidence on paper, then the chart: Claude's share climbs, the staff grow a little, and about 43,000 agents dwarf them. |
 | R09-04 | L | SECTION-A | 103.88-111.38 | 02:32:20 | 7.5 s | 2/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R22-02 | 9 | SECTION-A | 105.67-108.96 | 02:34:15 | 3.3 s | 1/0 | AI research happens in data centres like this one. |
 | R03-04 | 1 | SECTION-A | 111.12-124.00 | 02:40:02 | 12.9 s | 8/0 | An AI researcher works ten times faster and never stops: about 40 working weeks per week; then copies spread. |
 | R08-01 | 2 | SECTION-B | 0.00-26.42 | 03:35:20 | 26.4 s | 11/6 | L19 is about AI timing only: the 2027 premise (an AI as good as the best researchers), the simulation's machine thinking work taking off and superintelligence in late 2028, and the AI Futures Project's newest forecasts lining up with them; if it slips, it all happens later. (No people line and no crossover here: that comes later in the film.) |
 | R17-02 | M | SECTION-B | 0.00-128.12 | 03:35:20 | 128.1 s | 7/0 | The floor of the film: the scene never drops to digital silence between the footage beds. |
