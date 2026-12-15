@@ -483,3 +483,5 @@
 22:52:20 start b02b_SECTION-A_v19
 22:58:06 done  b02b_SECTION-A_v19
 22:58:06 start b04_SECTION-C_v13
+23:40 runner found down (container restart); running job re-queued, runner restarted (chunks already rendered are reused)
+23:40:23 start b04_SECTION-C_v13
