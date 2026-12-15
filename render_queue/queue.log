@@ -468,3 +468,4 @@
 16:40 hourly: disk low; removed v7-era 0711/1229 720p films, OPENING v17, SECTION-B v17, unpicked candidate 3C, scratch renders
 17:53 hourly: runner up, no new failures; disk 3.7 GB free (no stale bundles or chunks; v7 master kept until v8 renders start, per Geoff)
 18:44 hourly: runner was down (no job running), restarted; jobs/ empty; disk 3.3 GB free (no stale bundles or chunks)
+19:40 disk: removed superseded v6-era section renders (2.5 GB); the v7 section renders are kept
