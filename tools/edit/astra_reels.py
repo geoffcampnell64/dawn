@@ -16,7 +16,7 @@ def seg_vo(name):
     if name == 'open':      # cold open v17 (picture + L1/L2, no score): the coin enters at L1+15.10 = 24.10 s, burst at 34.33
         return ROOT / 'renders/P1/OPENING_v17.mp4', 23.6, 35.0, 'self'
     if name == 'loop':      # Section A: "Each generation then improves the next one..." through "intelligence explosion ... singularity."
-        return ROOT / 'renders/P1/SECTION-A_v17.mp4', 124.5, 157.0, 'self'
+        f = ROOT / 'renders/P1/SECTION-A_v17.mp4'; return f, 124.5, dur(f), 'self'      # 15 Dec: to the END of the scene (Section A's last frame)
     if name == 'c12':       # Section C's coin (L35 "They...") through the J2-B dawn into Part Two
         f = ROOT / 'renders/P1/SECTION-C_v12.mp4'; d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip().strip(','))
         return f, 102.3, d, 'self'

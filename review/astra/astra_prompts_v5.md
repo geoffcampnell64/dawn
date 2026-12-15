@@ -73,45 +73,58 @@ no clipping, no exact repeats; silence where the segment says silence.
 
 ---
 
-## Run 2 · The crescendo (Section A, the intelligence explosion)
+## Run 2 · The crescendo (Section A: the intelligence explosion, to the end of the scene)
 
-**Attach:** `crescendo_reel.mp4`, `crescendo_segments.csv`.
+**Attach:** `crescendo_reel.mp4` (v2, 42.4 s, to the end of the scene), `crescendo_segments.csv`.
 
 ```
-You are a film composer-sound designer and an audio programmer. Make one ORIGINAL rising sound for the attached 32.5 s segment of a
+You are a film composer-sound designer and an audio programmer. Make one ORIGINAL rising sound for the attached 42.4 s segment of a
 documentary (24 fps; a 2-pop 2.0 s before its first frame: a one-frame flash and beep; its audio is the narration, for reference
 only, never return it). You cannot output audio directly, so build it in code (numpy/scipy), render, mux, listen, fix. Do not ask
 questions; list your assumptions.
 
-WHAT IT IS: the moment the film explains recursive self-improvement. The narration (segment seconds, measured from the word
-timings): "Each generation (3.0) then improves the next one, and each improvement (5.7) makes the following one easier to find.
-Say a system (9.5) spends a month finding a way to make training twice as efficient. It hands that trick (13.9) to its successor,
-which finds the next one (15.9) in a couple of weeks. In 1965 (18.6) the mathematician I. J. Good (21.3) called a loop like this
-an intelligence explosion (23.6). It is the idea (25.1) behind what most people now call the singularity (27.5)." The voice ends
-at 28.5 s. On screen: a swarm of AI "minds" whose doubling curve climbs (0-20 s), then I. J. Good's 1965 page, where "intelligence
-explosion" is highlighted at about 22 s.
+WHAT IT IS: the film's explanation of recursive self-improvement, the "intelligence explosion", and its limit. Narration (segment
+seconds, from the word timings): "Each generation (3.0) then improves the next one, and each improvement (5.7) makes the following
+one easier to find. Say a system (9.5) spends a month finding a way to make training twice as efficient. It hands that trick (13.9)
+to its successor, which finds the next one (15.9) in a couple of weeks. In 1965 (18.6) the mathematician I. J. Good (21.3) called a
+loop like this an intelligence explosion (23.6). It is the idea (25.1) behind what most people now call the singularity (27.5).
+Its first stage (29.0) needs no new hardware, only better software (32.0), so it runs until it reaches the limits of the existing
+chips (35.5). From then on (36.5), progress is held back by the physical (38.9) world of chips and power plants (40.6)."
+
+WHAT IS ON SCREEN:
+- 0-18 s: a swarm of coloured AI "minds" on a chart of "effective computing power of the same chips", doubling: x2 at one
+  month, then the gaps shrinking.
+- 18.6-28 s: I. J. Good's 1965 page; "intelligence explosion" is highlighted at about 22 s.
+- 29-35.5 s: back to the chart. The curve climbs x4, then rockets almost vertically to x16,000 and beyond, and the swarm floods
+  up into a ceiling labelled "limit of what these chips can do", hitting it as the narration says "chips." (35.5 s).
+- 35.5-38.9 s: pressed against the ceiling, no further rise.
+- 38.9 s: hard cut to real footage of power-station cooling towers ("the physical world of chips and power plants").
+- 42.4 s: the scene ends (the next scene starts in silence).
 
 THE IDEA: a convergence crescendo in the spirit of the THX "Deep Note" (many voices drifting from chaos into one huge chord), but
-ORIGINAL: do not copy its pitches, chord, timbre or timeline (it is trademarked).
-- Start (3.0 s) with two low, close voices, slightly detuned, near-silent.
-- Each new "generation" adds a voice: at the narration's beats (3.0, 5.7, 9.5, 13.9, 15.9, then faster: 18.6, 19.6, 20.4, 21.1,
-  21.7, 22.2, 22.7, 23.1) a new voice enters at a random pitch in a narrow mid band, gliding. The gaps shrink, so voices pile up
-  faster: the takeoff.
-- The cluster swells and widens (rising and spreading over several octaves) from about 17 s.
-- At "explosion" (23.6 s) every voice converges onto one huge, open, consonant chord across five or six octaves (your
-  own choice of root and voicing), the peak of the build.
-- Hold it under "It is the idea behind what most people now call the singularity" (25.1-28.5 s), then let it thin out and decay
-  to nothing by 31.5 s.
+ORIGINAL: do not copy its pitches, chord, timbre or timeline (it is trademarked). Four movements:
+1. THE LOOP (3.0-18.6 s): two low, close, slightly detuned voices at 3.0 s, near-silent. Each "generation" adds a voice at
+   the narration's beats (3.0, 5.7, 9.5, 13.9, 15.9), each entering at a random pitch in a narrow mid band and gliding. A slow,
+   steady build.
+2. THE IDEA (18.6-28.5 s, Good's page): hold the tension rather than release it: a suspended, unresolved cluster, quieter, under
+   the quote, with one small swell on "intelligence explosion" (23.6 s). Leave room for the voice.
+3. THE EXPLOSION (29.0-35.5 s, the curve rockets): the real crescendo. New voices pile in at shrinking gaps (29.0, 30.7, 32.0,
+   32.9, 33.6, 34.1, 34.5, 34.8, 35.0, 35.2), the cluster rises and spreads over several octaves, everything converges, and at
+   35.5 s, exactly as the swarm hits the ceiling, every voice lands on one huge, open, consonant chord across five or six octaves
+   (your own root and voicing). The loudest moment of the piece.
+4. THE CEILING, THEN THE PHYSICAL WORLD (35.5-42.4 s): hold the chord but pressed flat (no further rise: a strained, held
+   sustain) under "From then on, progress is held back". At the hard cut at 38.9 s, cut the chord off with the picture (a 30-60 ms
+   fade, not a tail) and leave only a low, physical, industrial rumble (cooling towers, power plants: below 150 Hz, felt more than
+   heard) that fades out by 42.2 s.
 - Timbre: rich, slightly organic additive/subtractive synthesis (saws or bowed-string-like partials, slow vibrato per voice), dark
   and huge, not sci-fi beeps; no drums, no melody.
 
-UNDER THE VOICE: the narration never stops, so the build lives in the lows (<250 Hz) and highs (>4 kHz) with a gentle dip
-1-4 kHz whenever a word is spoken. Its loudest moment lands in the short gap between "explosion" and "It is the idea" (24.3-25.0 s). Peaks: -8 dBFS at the
-chord, -28 dBFS at the start, nothing above -1 dBTP.
+UNDER THE VOICE: the narration hardly stops, so the build lives in the lows (<250 Hz) and highs (>4 kHz), with a gentle dip
+1-4 kHz whenever a word is spoken. Peaks: -8 dBFS at the 35.5 s chord, -28 dBFS at the start, nothing above -1 dBTP.
 
-DELIVERABLES: crescendo.wav (48 kHz, 24-bit, stereo, exactly 32.5 s from the segment's first frame, music only), stems
-(low bed / voices / high shimmer) if possible, a muxed preview with the narration, the code, a report with the time of each
-voice entry and the chord's peak.
+DELIVERABLES: crescendo.wav (48 kHz, 24-bit, stereo, exactly 42.4 s from the segment's first frame, music only), stems
+(low bed / voices / high shimmer / rumble) if possible, a muxed preview with the narration, the code, and a report with the time of
+each voice entry, the chord's arrival (target 35.5 s) and the cut (target 38.9 s).
 ```
 
 ---
