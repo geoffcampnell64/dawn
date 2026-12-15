@@ -1,0 +1,72 @@
+Music auditions, 15 Dec (ElevenLabs Music v2.5, about 3,000 credits)
+Listen: review/music/music_auditions_15dec.mp3 (about 6 minutes; spoken titles by a free voice, not ElevenLabs)
+Mark each: A, B, C or neither. Anvil and timpani are approved; no piano, drum kit, vocals or lead guitar.
+
+1. Coin motif  (The film's recurring tune at each Part card.)
+   A: Glassy synth with a horn below, over organ
+   B: Solo horn over strings
+   Your pick: ____    File: music/aud/AUD-01.mp3
+
+2. Synth ladder I  (The synth growing with the machines, first half of the ladder (also Part One's sound).)
+   A: Stage one: a pure sine pulse with pizzicato strings
+   B: Stage two: a moving analog arpeggio, filter opening
+   C: Stage three: FM bells over a wavetable pad
+   Your pick: ____    File: music/aud/AUD-02.mp3
+
+3. Synth ladder II  (The ladder's later stage, and the broken version for the takeoff's drift and the Ending's recap of the bad runs.)
+   A: Stage four: a granular cloud with sequences in canon
+   B: Degraded: tape-warped and bit-crushed
+   Your pick: ____    File: music/aud/AUD-03.mp3
+
+4. Human motif  (The human idea. B is the Ending's machine and human together.)
+   A: Cellos in unison over organ
+   B: Cellos with a warm synth in unison
+   Your pick: ____    File: music/aud/AUD-04.mp3
+
+5. Risk  (Risk: loss of control, no melody.)
+   A: Double basses rubbing D against E-flat, with beating sub tones
+   B: Bass clarinet and contrabassoon cluster
+   Your pick: ____    File: music/aud/AUD-05.mp3
+
+6. Bed, warm  (What plays quietly under your voice in human passages.)
+   Warm bed: cellos, basses, organ pedal, high harmonics
+   Your pick: ____    File: music/aud/AUD-06.mp3
+
+7. Bed, cool  (What plays quietly under your voice in machine passages.)
+   A: Cool bed: sub-bass and a filtered analog pad
+   B: Granular cloud on one chord
+   Your pick: ____    File: music/aud/AUD-07.mp3
+
+8. Part Two A: the takeoff  (Part Two A, the takeoff.)
+   A: Glassy string tremolo and bass clarinet over a sub pulse
+   B: Bowed vibraphone and cymbal over a sub pulse
+   Your pick: ____    File: music/aud/AUD-08.mp3
+
+9. Part Two B: the Pact  (Part Two B, the Pact.)
+   A: Chamber strings, then a horn choir
+   B: Low brass chorale with organ
+   Your pick: ____    File: music/aud/AUD-09.mp3
+
+10. Part Three: the Mind  (Part Three, the Mind.)
+   A: Harp and FM arpeggio over violin harmonics
+   B: Celesta with harp
+   Your pick: ____    File: music/aud/AUD-10.mp3
+
+11. Part Four: the Engine  (Part Four, the Engine.)
+   A: Modular synth sequence in 5/4, tuba, trombone, timpani
+   B: Low strings, spiccato, with timpani
+   Your pick: ____    File: music/aud/AUD-11.mp3
+
+12. Part Five: the Hands  (Part Five, the Hands.)
+   A: Synth sequence doubled by vibraphone and pizzicato, one anvil hit
+   B: Cimbalom ostinato
+   Your pick: ____    File: music/aud/AUD-12.mp3
+
+13. Part Six: the Home  (Part Six, the Home.)
+   A: Alto flute, low strings and harp
+   B: Two French horns over low strings
+   Your pick: ____    File: music/aud/AUD-13.mp3
+
+14. Ending  (The ending, before it lands on the opener's own music.)
+   The ending: the opener's palette, warmed
+   Your pick: ____    File: music/aud/AUD-14.mp3
