@@ -35,3 +35,6 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Shot 4 (P3B L79, second half): 4B (crop or blur the Philips badge and Windows desktop).
 - Shot 5 (P5 L109): 5B (neonatal nurse).
 - Shot 6 (cold open L1): 6B (office staff at laptops, real time).
+
+## Disk (Geoff, 15 Dec)
+- Approved: delete renders/FILM/Dawn_master_20261215_1421.mp4 (v7 master, 2.5 GB) once the v8 section renders start. Keep the v7 720p (Astra PART 1 reels were cut from it).
