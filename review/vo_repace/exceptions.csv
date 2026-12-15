@@ -39,7 +39,6 @@ P1,L31,23.44,408.69,6:52.1,edit < 30 ms before an onset (quiet crossfade),0 ms
 P1,L35,2.57,435.74,7:19.4,edit in low-level sound (dip tier),-50 dB at the crossfade
 P2,L41,14.16,73.47,8:59.1,relaxed edit (relaxed),"answer, / used: retimed, breath leads"
 P2,L41,14.83,74.13,8:59.8,edit < 30 ms before an onset (quiet crossfade),4 ms
-P2,L43,15.95,135.49,10:02.6,trailing breath,"after 'on.': 18 ms after speech, 348 ms before the next"
 P2,L45,16.11,185.16,10:52.7,relaxed edit (relaxed),"recognise. / Software: retimed, breath leads"
 P2,L45,17.12,186.16,10:53.7,edit < 30 ms before an onset (quiet crossfade),2 ms
 P2,L45,23.55,192.6,11:00.5,relaxed edit (relaxed),"long. / Drone: retimed, breath leads"
@@ -87,7 +86,7 @@ P3,L69,15.21,101.78,18:40.2,relaxed edit (relaxed),"want / and: retimed, breath 
 P3,L69,15.84,102.4,18:40.8,edit < 30 ms before an onset (quiet crossfade),11 ms
 P3,L69,38.02,124.58,19:03.4,relaxed edit (relaxed),"follow, / and: retimed, breath leads"
 P3,L69,38.78,125.34,19:04.1,edit < 30 ms before an onset (quiet crossfade),2 ms
-P3,L69,44.07,130.63,19:10.0,step > -30 dBFS at edit,-29.9 dBFS
+P3,L69,44.07,130.63,19:10.0,"step > -30 dBFS next to an edit, in the take itself",-29.9 dBFS (source -29.6)
 P3,L71,27.02,169.08,19:49.2,relaxed edit (relaxed),"dosed, / and: retimed, breath leads"
 P3,L71,27.76,169.83,19:49.9,edit < 30 ms before an onset (quiet crossfade),1 ms
 P3,L73,7.79,200.55,20:21.5,relaxed edit (relaxed),depression / a: breath glued to the word before: tail after breath shortened
@@ -98,7 +97,7 @@ P3,L75,17.34,232.57,20:54.6,relaxed edit (relaxed),"vision / and: retimed, breat
 P3,L75,18.27,233.5,20:55.5,edit < 30 ms before an onset (quiet crossfade),10 ms
 P3,L75,30.0,245.23,21:07.3,not edited,none a / time. 255 ms: no quiet point: untouched
 P3,L75,46.12,261.35,21:23.9,relaxed edit (relaxed),"age. / Tuberculosis: retimed, breath leads"
-P3,L77,2.77,278.93,21:40.7,step > -30 dBFS at edit,-26.9 dBFS
+P3,L77,2.77,278.93,21:40.7,"step > -30 dBFS next to an edit, in the take itself",-26.9 dBFS (source -26.6)
 P3,L77,5.46,281.63,21:43.4,relaxed edit (relaxed),"workers, / so: retimed, breath leads"
 P3,L77,6.08,282.24,21:44.0,edit < 30 ms before an onset (quiet crossfade),7 ms
 P3,L77,15.32,291.49,21:53.8,relaxed edit (relaxed),"telehealth, / something: retimed, breath leads"
@@ -112,7 +111,6 @@ P3,L77,43.38,319.55,22:24.0,relaxed edit (relaxed),"world / spot: retimed, breat
 P3,L77,44.37,320.53,22:25.0,edit < 30 ms before an onset (quiet crossfade),10 ms
 P3,L79,22.8,353.51,22:58.5,relaxed edit (relaxed),"visit, / and: retimed, breath leads"
 P3,L79,23.42,354.13,22:59.2,edit < 30 ms before an onset (quiet crossfade),-4 ms
-P3,L85,21.32,443.34,24:35.7,stutter: burst split from its word by an edit,source gap 143 ms -> 207 ms
 P3,L85,22.71,444.73,24:37.1,relaxed edit (relaxed),"that, / because: retimed, breath leads"
 P3,L85,26.95,448.96,24:41.3,"relaxed edit (glued breath, dip -59 dB)","beat. / $: trailing breath removed, moved to lead L87"
 P3,L87,6.57,457.75,24:50.0,relaxed edit (relaxed),"expectancy, / because: retimed, breath leads"

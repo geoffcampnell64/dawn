@@ -7,7 +7,7 @@
     "after": 0
    },
    "trailing": {
-    "before": 5,
+    "before": 3,
     "after": 1
    },
    "clicks_s5": {
@@ -89,11 +89,9 @@
    "over_900": 14,
    "over_1150": 13
   },
-  "tone_step_db": {
-   "n": 48,
-   "median": 7.7,
-   "max": 37.0,
-   "over_6": 29
+  "tone": {
+   "local": 97,
+   "take": 6
   },
   "max_start_shift": -3.736,
   "end_before": 462.31,
@@ -122,7 +120,7 @@
    },
    "trailing": {
     "before": 6,
-    "after": 1
+    "after": 0
    },
    "clicks_s5": {
     "before": 9930,
@@ -203,17 +201,9 @@
    "over_900": 13,
    "over_1150": 13
   },
-  "tone_step_hp200_db": {
-   "n": 64,
-   "median": 11.3,
-   "p90": 28.9,
-   "over_6": 46
-  },
-  "tone_step_db": {
-   "n": 64,
-   "median": 8.1,
-   "max": 44.7,
-   "over_6": 38
+  "tone": {
+   "local": 107,
+   "take": 9
   },
   "max_start_shift": -11.004,
   "end_before": 548.55,
@@ -237,10 +227,10 @@
   "metrics": {
    "stutter": {
     "before": 22,
-    "after": 1
+    "after": 0
    },
    "trailing": {
-    "before": 2,
+    "before": 1,
     "after": 0
    },
    "clicks_s5": {
@@ -249,7 +239,7 @@
    },
    "steps_gt_-30": {
     "before": 15,
-    "after": 2
+    "after": 0
    },
    "zero_runs": {
     "before": 48,
@@ -260,8 +250,9 @@
     "before": 2,
     "after": 0
    },
-   "natural_bursts": 10,
-   "edits_near_onset": 16
+   "natural_bursts": 11,
+   "edits_near_onset": 16,
+   "steps_in_take": 2
   },
   "pauses_before": {
    "sentence": {
@@ -321,11 +312,9 @@
    "over_900": 13,
    "over_1150": 13
   },
-  "tone_step_db": {
-   "n": 75,
-   "median": 6.9,
-   "max": 33.9,
-   "over_6": 43
+  "tone": {
+   "local": 99,
+   "take": 20
   },
   "max_start_shift": -18.211,
   "end_before": 516.21,
@@ -356,7 +345,7 @@
     "after": 0
    },
    "trailing": {
-    "before": 2,
+    "before": 1,
     "after": 0
    },
    "clicks_s5": {
@@ -437,11 +426,9 @@
    "over_900": 6,
    "over_1150": 6
   },
-  "tone_step_db": {
-   "n": 42,
-   "median": 9.1,
-   "max": 25.5,
-   "over_6": 29
+  "tone": {
+   "local": 52,
+   "take": 7
   },
   "max_start_shift": -7.587,
   "end_before": 284.51,
@@ -547,17 +534,9 @@
    "over_900": 8,
    "over_1150": 8
   },
-  "tone_step_hp200_db": {
-   "n": 37,
-   "median": 8.7,
-   "p90": 21.4,
-   "over_6": 26
-  },
-  "tone_step_db": {
-   "n": 37,
-   "median": 11.4,
-   "max": 24.1,
-   "over_6": 29
+  "tone": {
+   "local": 57,
+   "take": 14
   },
   "max_start_shift": -8.593,
   "end_before": 326.08,
@@ -580,7 +559,7 @@
     "after": 1
    },
    "trailing": {
-    "before": 2,
+    "before": 1,
     "after": 0
    },
    "clicks_s5": {
@@ -662,11 +641,9 @@
    "over_900": 6,
    "over_1150": 6
   },
-  "tone_step_db": {
-   "n": 38,
-   "median": 8.0,
-   "max": 31.3,
-   "over_6": 22
+  "tone": {
+   "local": 49,
+   "take": 6
   },
   "max_start_shift": -7.215,
   "end_before": 265.83,
@@ -772,11 +749,9 @@
    "over_900": 6,
    "over_1150": 6
   },
-  "tone_step_db": {
-   "n": 32,
-   "median": 8.6,
-   "max": 29.8,
-   "over_6": 23
+  "tone": {
+   "local": 48,
+   "take": 9
   },
   "max_start_shift": -5.812,
   "end_before": 253.87,
