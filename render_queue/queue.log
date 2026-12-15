@@ -460,3 +460,5 @@
 13:57:44 start zz_FILM_v7
 13:59:19 FAIL  zz_FILM_v7
 13:59:31 stopped zz_FILM_v7 on purpose: Geoff wants the music louder (rebuild at 15 dB, gentler carve); v7 re-queued after the music rebuild
+14:21:25 queued zz_FILM_v7 again (music_v7b at 15 dB)
+14:21:39 start zz_FILM_v7
