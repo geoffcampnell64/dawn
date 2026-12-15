@@ -131,17 +131,10 @@ export const Steer: React.FC = () => {
         {outs.map(([n], k) => { const [cx, cy] = coilScr[k % coilScr.length], x = lerp(n[1], cx, ph), y = lerp(n[2], cy, ph * ph);
           return <g key={k}><path d={`M${n[1] + 9},${n[2]} C${n[1] - 200},${n[2]} ${cx + 300},${cy} ${cx},${cy}`} fill="none" stroke={INKS[5]} strokeWidth={1} opacity={0.4} />
             <rect x={x - 3} y={y - 3} width={6} height={6} fill={INKS[5]} /></g>; })}
-        <Tag x={1380} y={250} t="sensors in" size={18} c={K.mist} mono /><Tag x={1760} y={250} t="coil currents out" size={18} c={K.mist} mono anchor="end" />
         <rect x={1360} y={262} width={420} height={420} fill="none" stroke={ctl > 0 ? '#FFFFFF' : 'none'} strokeWidth={2} opacity={ctl} />
-        <Tag x={1390} y={730} t="a learned controller" size={30} c="#FFFFFF" />
-        <Tag x={1390} y={762} t="sets the coil currents 10,000 times a second" size={19} c={K.mist} mono />
       </g>
-      <g opacity={fade(s, C.steers, C.steers + 0.3)}><Tag x={110} y={860} t={`plasma shape: ${SNAMES[ku > 0.5 ? nxt : idx]}`} size={26} c="#FFE3FA" mono /></g>
-      <g opacity={mag}><Tag x={1390} y={812} t="designs the magnets," size={28} c="#FFD9A8" /></g>
-      <g opacity={mat}><Tag x={1390} y={846} t="the wall materials" size={28} c="#FFFFFF" /></g>
-      <g opacity={ctl}><Tag x={1390} y={880} t="and the control systems" size={28} c={INKS[5]} /></g>
+      {/* 14 Dec labels audit: callouts removed (they repeated the narration) */}
     </Svg>
-    <Title t="AI already steers plasma" sub="a tokamak, cut away · the shapes held on TCV, Lausanne" />
     <SimTag at={C.version} busy />
     <Svg><Src t="Degrave et al., Nature 602, 414–419 (2022): one learned controller (EPFL, DeepMind) held these plasma shapes on the TCV tokamak · drawing after ITER/JET-class machines" /></Svg>
   </AbsoluteFill>;

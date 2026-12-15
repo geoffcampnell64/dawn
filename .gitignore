@@ -104,3 +104,8 @@ review/coin/astra/*.mp4
 vo_staging/
 footage/supplied_1214/*.mp4
 review/build_p3/build.diff
+
+# VO re-pace listening files (14 Dec): big, kept on disk only
+review/vo_repace/*.wav
+review/actuator/media/*.mov
+review/build_p4p6/build.diff

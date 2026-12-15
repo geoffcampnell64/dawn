@@ -6,11 +6,17 @@
 // published layers; no interpolation). World -> a push into India, Pakistan and Bangladesh only (each lit on its name); the layer
 // builds 1.5 -> 2.0 on "approaching the point". Alive: a slow push, and Delhi's season plays in an inset (the same paper's hourly
 // exceedance probability, summed per day), its cursor sweeping the year.
+// 14 Dec notes (item 8, D8): it opens on the WHOLE WORLD (the Kong layer is global) during "Most of the danger falls on people who
+// did little to cause it", then moves in slowly to South Asia on "Across India, Pakistan and Bangladesh" (one straight zoom about
+// the fixed point of the two views, scale eased in log space), then the slow push holds. Restyled: a dark ocean, land a dark neutral,
+// thin coastlines (world-atlas land-50m) with faint borders, the published classes in their own warm ramp (the PNGs' colours), a
+// clean key. The labels audit removes "India · Pakistan · Bangladesh" and the population line (the narration says them).
 import React, {useMemo} from 'react';
 import {AbsoluteFill, staticFile} from 'remotion';
 import {geoEquirectangular, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import countries50 from 'world-atlas/countries-50m.json';
+import land50 from 'world-atlas/land-50m.json';
 import climate from './data/climate.json';
 import {Caption, F_MACHINE, HEAT, Lab, MIST, W, W6, H, WHITE, cue, fade, lerp, smooth, u01, useT} from './kit';
 
@@ -19,6 +25,8 @@ const gp = geoPath(proj);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const FC = feature(countries50 as any, (countries50 as any).objects.countries) as unknown as {features: {id: string; properties: {name: string}}[]};
 const D_ALL = FC.features.map((f) => gp(f as never) ?? '').join('');
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const D_LAND = gp(feature(land50 as any, (land50 as any).objects.land) as never) ?? '';
 const ID = {india: '356', pakistan: '586', bangladesh: '050'};
 const dOf = (id: string) => gp(FC.features.find((f) => f.id === id) as never) ?? '';
 const CLASSES: [string, string][] = [['1-50', '#8C2A1F'], ['50-200', '#CD3313'], ['200-500', '#E46C26'], ['500+', '#F5D3A0']];
@@ -30,10 +38,17 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
   const C = useMemo(() => ({across: cue('L125', 'Across'), india: cue('L125', 'India'), pak: cue('L125', 'Pakistan'), bang: cue('L125', 'Bangladesh'), home: cue('L125', 'home'),
     people: cue('L125', 'people', 2, true), heat: cue('L125', 'heat'), approach: cue('L125', 'approaching'), stop: cue('L125', 'stop'), sweat: cue('L125', 'sweating', 1, true)}), []);
   const D3 = useMemo(() => [dOf(ID.india), dOf(ID.pakistan), dOf(ID.bangladesh)], []);
-  // camera in map space: the region, centred so the subcontinent sits right of the text, a slow push
-  const k = 2.55 * (1 + 0.06 * smooth(u01(s, at, W6(67.39))));   // over the shot (old at + 15.7, warped)
-  const cx = 2585, cy = 665;
-  const tx = W * 0.6 - cx * k, ty = H * 0.53 - cy * k;
+  // camera in map space (x = (lon + 180) * 10, y = (90 - lat) * 10). View 0: the whole world (3600 px wide -> 1920), its top under the
+  // title; view 1: South Asia, the subcontinent right of the text (as before). screen = map * k + t. The move is a zoom about the
+  // fixed point p of the two views (p * k0 + t0 = p * k1 + t1), k eased in log space, so the region grows straight out of the world.
+  const k0 = W / 3600, t0: [number, number] = [0, 200 - 60 * k0];
+  const kA = 2.55, cx = 2585, cy = 665, t1: [number, number] = [W * 0.6 - cx * kA, H * 0.53 - cy * kA];
+  const mv = smooth(u01(s, C.across - 0.6, C.bang + 1.4));                 // the move in, on the narration (~4 s)
+  const push = 1 + 0.05 * smooth(u01(s, C.bang + 1.4, W6(67.39)));         // then the slow push, as before
+  const pX = (t1[0] - t0[0]) / (k0 - kA), pY = (t1[1] - t0[1]) / (k0 - kA), qX = pX * k0 + t0[0], qY = pY * k0 + t0[1];
+  const kM = Math.exp(lerp(Math.log(k0), Math.log(kA), mv));
+  let tx = qX - pX * kM, ty = qY - pY * kM, k = kM;
+  if (push > 1) { const fx = W * 0.6, fy = H * 0.53; tx = fx - (fx - tx) * push; ty = fy - (fy - ty) * push; k = kM * push; }
   const lit = [fade(s, C.india, C.india + 0.4), fade(s, C.pak, C.pak + 0.4), fade(s, C.bang, C.bang + 0.4)];
   const b20 = smooth(u01(s, C.approach - 0.3, C.stop + 0.3));            // 1.5 -> 2.0 °C
   const only3 = fade(s, C.india, C.bang + 0.4);                          // the neighbours ease back a little (still readable)
@@ -52,20 +67,21 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       <defs><clipPath id="land"><path d={D_ALL} /></clipPath>
-        <radialGradient id="sea" cx="58%" cy="45%" r="75%"><stop offset="0%" stopColor="#1E2638" /><stop offset="100%" stopColor="#121826" /></radialGradient>
+        <radialGradient id="sea" cx="58%" cy="45%" r="75%"><stop offset="0%" stopColor="#0B1119" /><stop offset="100%" stopColor="#05080C" /></radialGradient>
         <filter id="hglow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2" /></filter></defs>
       <rect x={0} y={0} width={W} height={H} fill="url(#sea)" />
       <g transform={`translate(${tx},${ty}) scale(${k})`}>
-        {/* land: the cool body; the three countries a shade lighter */}
-        <path d={D_ALL} fill="#3B4263" stroke="#7E88AE" strokeOpacity={0.55} strokeWidth={0.7 * sw} />
-        {D3.map((d, i) => <path key={i} d={d} fill="#475077" />)}
+        {/* land: a dark neutral body; the three countries a shade lighter once named */}
+        <path d={D_LAND} fill="#1C2026" />
+        {D3.map((d, i) => <path key={i} d={d} fill="#272C34" opacity={lit[i]} />)}
         {/* the heat: a soft glow under the crisp classes (heat-field look) */}
         <g opacity={1 - 0.3 * only3}><Layer x="1p5" o={(1 - b20) * 0.9} glow /><Layer x="2p0" o={b20 * 0.9} glow /></g>
         <g opacity={0.88 - 0.3 * only3}><Layer x="1p5" o={1 - b20} /><Layer x="2p0" o={b20} /></g>
         <g clipPath="url(#three)">{/* the three countries at full strength */}
           <Layer x="1p5" o={(1 - b20) * only3} /><Layer x="2p0" o={b20 * only3} /></g>
-        <path d={D_ALL} fill="none" stroke="#9AA3C6" strokeOpacity={0.35} strokeWidth={0.6 * sw} />
-        {D3.map((d, i) => <path key={i} d={d} fill="none" stroke={WHITE} strokeWidth={1.8 * sw} opacity={lit[i]} />)}
+        <path d={D_ALL} fill="none" stroke="#8E97A8" strokeOpacity={0.18} strokeWidth={0.5 * sw} />{/* borders, faint */}
+        <path d={D_LAND} fill="none" stroke="#B9C1CE" strokeOpacity={0.7} strokeWidth={0.75 * sw} />{/* coastlines, thin */}
+        {D3.map((d, i) => <path key={i} d={d} fill="none" stroke={WHITE} strokeWidth={1.4 * sw} opacity={lit[i] * 0.9} />)}
         <circle cx={mx(DELHI.lon)} cy={my(DELHI.lat)} r={5 * sw} fill={WHITE} opacity={insetO} />
       </g>
       <defs><clipPath id="three">{D3.map((d, i) => <path key={i} d={d} />)}</clipPath></defs>
@@ -73,7 +89,7 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       {/* the season inset */}
       <g opacity={insetO}>
-        <rect x={ix - 20} y={iy - 70} width={IW + 40} height={IH + 120} fill="rgba(14,18,28,0.82)" stroke="#7E88AE" strokeOpacity={0.35} />
+        <rect x={ix - 20} y={iy - 70} width={IW + 40} height={IH + 120} fill="rgba(6,9,13,0.86)" />
         <path d={ip} fill="none" stroke={HEAT.hot} strokeWidth={2} />
         <line x1={ix} x2={ix + IW} y1={iy + IH} y2={iy + IH} stroke={MIST} strokeOpacity={0.6} />
         <line x1={ix + (day / 364) * IW} x2={ix + (day / 364) * IW} y1={iy} y2={iy + IH} stroke={WHITE} strokeOpacity={0.8} />
@@ -89,13 +105,11 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
       <div style={{fontFamily: F_MACHINE, fontSize: 21, color: '#E6DDD0', marginTop: 6}}>projection · hours a year beyond what an adult's body can cool · mean of 15 climate models</div>
     </div>
     <Lab x={110} y={250} t={b20 > 0.5 ? 'at 2.0 °C of global warming' : 'at 1.5 °C of global warming'} size={34} shadow o={fade(s, at + 0.3, at + 0.9)} />
-    <Lab x={110} y={300} t="India · Pakistan · Bangladesh" size={28} shadow o={fade(s, C.india, C.bang + 0.4)} />
-    <Lab x={110} y={340} t="1.9 billion people (UN, 2024)" size={20} mono c="#E6DDD0" shadow o={fade(s, C.home, C.people)} />
-    {/* class key */}
-    <div style={{position: 'absolute', left: 110, top: 410, opacity: fade(s, at + 0.3, at + 0.9), padding: '10px 14px', background: 'rgba(14,18,28,0.8)'}}>
-      <div style={{fontFamily: F_MACHINE, fontSize: 17, color: MIST, marginBottom: 8}}>hours a year</div>
-      {CLASSES.map(([t, c]) => <div key={t} style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6, fontFamily: F_MACHINE, fontSize: 18, color: WHITE}}>
-        <div style={{width: 26, height: 16, background: c}} />{t}</div>)}
+    {/* class key: one horizontal ramp, the classes' own colours, the hours under each step */}
+    <div style={{position: 'absolute', left: 110, top: 312, opacity: fade(s, at + 0.3, at + 0.9), textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>
+      <div style={{fontFamily: F_MACHINE, fontSize: 17, color: '#C9C2B6', marginBottom: 8}}>hours a year beyond the limit</div>
+      <div style={{display: 'flex', gap: 3}}>{CLASSES.map(([t, c]) => <div key={t} style={{width: 92}}>
+        <div style={{height: 12, background: c}} /><div style={{fontFamily: F_MACHINE, fontSize: 17, color: WHITE, marginTop: 6}}>{t}</div></div>)}</div>
     </div>
     <Caption t="Kong et al. 2026 (Zenodo 19898481), 15 CMIP6 models, middle-aged adults · physiology: Vecellio et al. 2022 · population: UN WPP 2024" o={fade(s, at, at + 0.5)} since={s - at} />
   </AbsoluteFill>;

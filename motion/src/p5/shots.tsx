@@ -1,11 +1,11 @@
 // The P5 cut: one row per shot, a/b = start/end in Part Five seconds (= span seconds; frame 0 = Part time 0), cut on the
 // recorded words (vo/P5/words.json). Hard cuts; nothing returns to an earlier picture.
 import React from 'react';
-import {Afternoon, CARD_END, MassDriver, Mirror, Moe, NEXT_IN, Orbit, PartCard, SouthPole, Tug} from './Code';
+import {Afternoon, CARD_END, ChemPlant, MassDriver, Moe, NEXT_IN, Orbit, PartCard, SouthPole, Tug} from './Code';
 import {Animals, Desal, Tonnes, Wells} from './Charts';
 import {Plants} from './Plants';
 import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone, ZoneFuture, ZONE_CUT} from './Review5';
-import {Almeria, AlmeriaIss, Cement, Courier, Drip, Feedlot, Furnace, JobFair, Lab, Launch, MeatPan, Office, Orion, Petri, Unload, Rail, Rassor, Shipyard, Site,
+import {Almeria, AlmeriaIss, Cement, Courier, Crops, DRIP_CUT, Drip, Feedlot, Furnace, JobFair, Lab, Launch, MeatPan, Office, Orion, Petri, Unload, Rail, Rassor, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water} from './Footage';
 import {P5_END, cue} from './kit';
 import {Debris} from './Debris';
@@ -58,7 +58,8 @@ export const SHOTS: Shot[] = [
   {id: 'P5-017 plant map: steel and cement turning clean (O1)', a: W5(134.45 + D111), b: W5(148.85 + D111), C: Plants},
   // batch 3: the Seedream stills (units, mass driver, tug) are rejected; 14 Dec: Geoff's Midjourney V9 stills for the units and the
   // mass driver; the tug stays a placeholder (no still yet)
-  {id: 'P5-018 mirror: modular chemical plant (MJ still, 14 Dec)', a: W5(148.85 + D111), b: W5(161.04 + D111), C: ({at}) => <Mirror at={at} desc="a modular chemical plant: standard process units (reactor skids, columns, pipe racks) built in a factory and set side by side" />},
+  // 14 Dec notes: the mirror is dropped; the plant clip plays full frame
+  {id: 'P5-018 modular chemical plant (MJ still -> HappyWan take, full frame)', a: W5(148.85 + D111), b: W5(161.04 + D111), C: ChemPlant},
   {id: 'P5-019 water', a: W5(161.04 + D111), b: W5(167.24 + D111), C: Water},
   {id: 'P5-020 desalination cost', a: W5(167.24 + D111), b: W5(184.14 + D111), C: Desal},
   {id: 'P5-021a Almeria ISS', a: W5(184.14 + D111), b: W5(191.14 + D111), C: AlmeriaIss},
@@ -77,7 +78,9 @@ export const SHOTS: Shot[] = [
   // the gap before "every year" (on the frame, between the two words)
   {id: 'P5-025f feedlot', a: W5(240.55 + D111), b: FARM_CUT, C: Feedlot},
   {id: 'P5-025b animals', a: FARM_CUT, b: W5(246.75 + D111), C: Animals},
-  {id: 'P5-026 drip', a: W5(246.75 + D111), b: W5(255.15 + D111), C: Drip},
+  // 14 Dec notes: two real shots split on "and irrigation": sorghum in hard sun, then drip irrigation at plant level
+  {id: 'P5-026a crops bred for heat and drought', a: W5(246.75 + D111), b: DRIP_CUT, C: Crops},
+  {id: 'P5-026b drip irrigation', a: DRIP_CUT, b: W5(255.15 + D111), C: Drip},
   {id: 'P5-027a launch', a: W5(255.15 + D111), b: W5(258.77 + D111), C: Launch},
   {id: 'P5-027b Orion and the Moon', a: W5(258.77 + D111), b: W5(263.87 + D111), C: Orion},
   {id: 'P5-028 south pole', a: W5(263.87 + D111), b: W5(273.55 + D111), C: SouthPole},

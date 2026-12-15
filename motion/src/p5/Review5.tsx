@@ -17,7 +17,8 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {SimTag} from '../lib/SimTag';
 import {THINK_LABEL, THINK_X} from '../lib/series';
 import labour from '../data/labour.json';
-import {Caption, Clip, COOL, COOL_E, EMB, F_MACHINE, Floor, H, Head, Label, LINE, MIST, STEEL, Svg, T, W, WHITE, cue, fade, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
+import {drawRobot, ROBOT_KINDS, RobotKind, RobotPal} from './robots';
+import {Caption, Clip, COOL, COOL_E, EMB, F_MACHINE, Floor, H, Head, Label, LINE, MIST, STEEL, Svg, T, W, WHITE, cue, fade, hash, lerp, smooth, snap, u01, useCanvas, useT} from './kit';
 
 type P = {at: number};
 const F: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{background: '#000'}}>{children}</AbsoluteFill>;
@@ -28,9 +29,9 @@ const Steps: React.FC<{s: number; steps: [number, string, string?][]; end?: numb
 </>;
 
 // ======================= P5-002 · N55 "people still do most of the world's physical work" =======================
-export const HighRise: React.FC<P> = ({at}) => { const s = useT(at), tP = cue('L105', 'physical');
-  return <F><Clip src="p5/highrise.mp4" push={0.04} origin="45% 45%" />{/* G1 exception: under the card exit (cardout/CardExit), kept as approved */}<Floor />
-    <Label t="physical work: still mostly people" o={fade(s, tP - 0.2, tP + 0.3)} /></F>; };
+// 14 Dec labels audit: the label (it repeated the narration) and its Floor shade are removed
+export const HighRise: React.FC<P> = () =>
+  <F><Clip src="p5/highrise.mp4" push={0.04} origin="45% 45%" />{/* G1 exception: under the card exit (cardout/CardExit), kept as approved */}</F>;
 
 // ======================= P5-004 · N56 special economic zones at deepwater ports: Jebel Ali from the ISS =======================
 // Real photo, real geography (G7): the port basins and container terminals, and behind them the grid of Jebel Ali Free Zone, one of
@@ -47,32 +48,19 @@ const TopSteps: React.FC<{s: number; steps: [number, string, string?][]; end?: n
       {sub && <div style={{fontFamily: F_MACHINE, fontSize: 22, color: '#E8DCCB', marginTop: 6, textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{sub}</div>}
     </div>; })}
 </>;
-const PORT: [number, number] = [1060, 330], ZONE: [number, number] = [880, 720];   // the terminals; the zone's grid (frame px at k = 1)
 export const Zone: React.FC<P> = ({at}) => {
-  const s = useT(at), tZ = cue('L105', 'special'), tD = cue('L105', 'deepwater');
+  const s = useT(at), tZ = cue('L105', 'special');
   const k = 1.0 + 0.08 * smooth(u01(s, at, ZONE_CUT));
-  const reg = ([x, y]: [number, number]): [number, number] => [ZO[0] + (x - ZO[0]) * k, ZO[1] + (y - ZO[1]) * k];
-  const [px, py] = reg(PORT), [zx, zy] = reg(ZONE);
-  const pin = (x: number, y: number, t: string, sub: string, o: number, dx: number, dy: number) => {
-    const tx = x + dx + (dx > 0 ? 14 : -14), bw = Math.max(t.length * 16.5, sub.length * 12.2) + 28, bx = dx > 0 ? tx - 14 : tx - bw + 14;
-    return <g opacity={o}>
-      <line x1={x} y1={y} x2={x + dx} y2={y + dy} stroke={WHITE} strokeWidth={1.5} />
-      <circle cx={x} cy={y} r={9} fill="none" stroke="#000" strokeWidth={5} strokeOpacity={0.6} /><circle cx={x} cy={y} r={9} fill="none" stroke={WHITE} strokeWidth={2.5} />
-      <rect x={bx} y={y + dy - 26} width={bw} height={78} rx={4} fill="rgba(0,0,0,0.62)" />
-      <T x={tx} y={y + dy + 8} t={t} size={30} anchor={dx > 0 ? 'start' : 'end'} />
-      <T x={tx} y={y + dy + 38} t={sub} size={20} c="#E8DCCB" anchor={dx > 0 ? 'start' : 'end'} mono /></g>;
-  };
   return <F>
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <Img src={staticFile('p5/jebelali.jpg')} style={{width: W, height: H, objectFit: 'cover', transform: `scale(${k})`, transformOrigin: `${ZO[0]}px ${ZO[1]}px`}} />
     </AbsoluteFill>
     <Floor o={0.9} from={62} />
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0) 30%)'}} />
-    <Svg>
-      {pin(px, py, 'Jebel Ali port', 'deepwater container terminals', fade(s, tD - 0.3, tD + 0.2), 240, -150)}
-      {pin(zx, zy, 'Jebel Ali Free Zone, Dubai', 'factories and warehouses behind the port', fade(s, tZ + 0.2, tZ + 0.7), -330, -190)}
-    </Svg>
-    <TopSteps s={s} steps={[[tZ, 'special economic zones', 'today: Jebel Ali, Dubai']]} />
+    {/* 14 Dec labels audit: the two place pins and "special economic zones" are removed; "today: Jebel Ali, Dubai" is kept (context) */}
+    <div style={{position: 'absolute', left: 110, top: 70, opacity: fade(s, tZ - 0.15, tZ + 0.25), fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300,
+      fontStretch: '125%', fontSize: 34, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>today: Jebel Ali, Dubai</div>
+    <Caption t="Jebel Ali port and free zone from the International Space Station, 10 June 2025 (NASA iss073e0247372)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate top={124} />
   </F>;
 };
 // 14 Dec: the future zone = Geoff's Midjourney V9 still (assets/mj_v9/sez_satellite.png, Lanczos to 2400 px: public/p5/sez_mosaic.jpg),
@@ -137,18 +125,16 @@ export const ZoneFuture: React.FC<P> = ({at}) => {
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.25) 16%, rgba(0,0,0,0) 30%)'}} />
     <div style={{position: 'absolute', right: 64, top: 74, fontFamily: F_MACHINE, fontSize: 17, letterSpacing: '0.06em', color: '#D6DDE3', opacity: 0.9,
       textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 8px rgba(0,0,0,0.6)'}}>{cur.tag}</div>
-    <TopSteps s={s} steps={[[at + 0.1, 'rules settled in advance', 'in this version'], [tW - 0.2, 'approvals in weeks', 'in this version'], [tPow - 0.4, 'its own power', 'in this version']]} />
+    {/* 14 Dec labels audit: the three phrase labels are removed; their "in this version" marker becomes the SIMULATION tag */}
+    <SimTag at={0.1} busy />
   </F>;
 };
 
 // ======================= P5-005a/b · N57 "What those zones build first is more factories … starts production" =======================
-export const Hall: React.FC<P> = ({at}) => { const s = useT(at), tM = cue('L107', 'more'), tC = cue('L107', 'cell');
-  return <F><Clip src="p5/factory_r6_s24.mp4" push={0} origin="45% 55%" /><Floor />
-    <Steps s={s} steps={[[tM, 'more factories'], [tC - 0.2, 'a factory cell makes a copy of itself', 'early 2030s, in this version']]} /></F>; };
-export const Install: React.FC<P> = ({at}) => {
-  const s = useT(at), t1 = cue('L107', 'builds'), t2 = cue('L107', 'installs'), t3 = cue('L107', 'tests'), t4 = cue('L107', 'starts');
-  return <F><Clip src="p5/install_r6_s24.mp4" push={0} origin="55% 40%" /><Floor />
-    <Steps s={s} steps={[[Math.max(at + 0.1, t1 - 0.1), 'it builds the machines'], [t2, 'installs them'], [t3, 'tests them'], [t4, 'starts production']]} /></F>; };
+// 14 Dec labels audit: the labels and their Floor are removed; "early 2030s, in this version" becomes the SIMULATION tag on "cell"
+export const Hall: React.FC<P> = ({at}) => { const tC = cue('L107', 'cell');
+  return <F><Clip src="p5/factory_r6_s24.mp4" push={0} origin="45% 55%" /><SimTag at={Math.max(0, tC - at - 0.2)} busy /></F>; };
+export const Install: React.FC<P> = () => <F><Clip src="p5/install_r6_s24.mp4" push={0} origin="55% 40%" /><SimTag at={0} busy /></F>;
 
 // ======================= P5-007 · N58 "capacity in the zones doubles roughly every year" =======================
 // Grounded in the simulation (../data/labour.json = data/wargame_labour_by_year.csv, wargame v5 Pact run 4316, 1 Jan of each year):
@@ -214,9 +200,8 @@ export const Capacity: React.FC<P> = ({at}) => {
     </Svg>
     <Head t="Machine capacity for physical work" sub="world total; the zones lead · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
     <SimTag at={0.6} />{/* review_dataviz #88 */}
-    {k > 0 && <Label t={k === 4 && s > land[3] + 0.2 ? 'roughly doubling every year' : `${Ly} · ${v < 1 ? v.toFixed(2) : v.toFixed(1)} trillion hours a year`}
-      sub={k === 4 && s > land[3] + 0.2 ? `${Ly} · ${v.toFixed(1)} trillion hours a year, ${Math.round(100 * v / ppl)} % of people's` : `${N[k - 1]} halls`}
-      o={fade(s, land[0], land[0] + 0.3)} tr />}
+    {/* 14 Dec labels audit: the closing "roughly doubling every year" state is removed; the year / value read-out stays */}
+    {k > 0 && <Label t={`${Ly} · ${v < 1 ? v.toFixed(2) : v.toFixed(1)} trillion hours a year`} sub={`${N[k - 1]} halls`} o={fade(s, land[0], land[0] + 0.3)} tr />}
     <Caption t="Simulation, typical run that goes well · not a forecast · robots' physical work, 1 Jan of each year (world; the zones lead)" c={MIST} o={fade(s, at + 0.5, at + 1.0)} since={s - at - 0.5} />
   </F>;
 };
@@ -230,14 +215,20 @@ export const Capacity: React.FC<P> = ({at}) => {
 const FL: Record<number, number> = Object.fromEntries((labour as {year: number; robot_fleet_millions: number}[]).map((r) => [r.year, r.robot_fleet_millions]));
 const B31 = FL[2032] - FL[2031], B38 = FL[2039] - FL[2038];
 const PER_S38 = B38 * 1e6 / (365.25 * 86400), EVERY31 = (365.25 * 86400) / (B31 * 1e6);
-const robot = (ctx: CanvasRenderingContext2D, x: number, y: number, k: number, ph: number) => {   // side view, walking right; feet at y
-  const sw = Math.sin(ph) * 0.45, lw = 3.2 * k;
-  ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.strokeStyle = COOL_E; ctx.fillStyle = COOL_E;
-  const hip: [number, number] = [x, y - 20 * k], sh: [number, number] = [x + 1 * k, y - 36 * k];
-  ctx.beginPath(); ctx.moveTo(hip[0], hip[1]); ctx.lineTo(x + Math.sin(sw) * 20 * k, y); ctx.moveTo(hip[0], hip[1]); ctx.lineTo(x - Math.sin(sw) * 20 * k, y); ctx.stroke();
-  ctx.fillRect(x - 4.5 * k, y - 38 * k, 9 * k, 19 * k);                                               // torso
-  ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(sh[0] - Math.sin(sw) * 13 * k, sh[1] + 14 * k); ctx.stroke();
-  ctx.beginPath(); ctx.arc(x + 1 * k, y - 44 * k, 5 * k, 0, 6.283); ctx.fill();                       // head
+// 14 Dec notes (item 5): the stick figure read as a person. The robots are now humanoid robot silhouettes (./robots.ts: a tall
+// battery-backpack biped, a compact biped, a broad industrial biped, a reverse-knee biped and a wheeled-base humanoid), cool
+// (machine work). Each line has its own mix of designs, its own speed, phase and spacing, and the odd gap, so the lines march
+// off independently; each robot's gait phase is its own.
+const RPAL: RobotPal = {shell: COOL_E, limb: '#4FB3D6', far: '#2A6F8A', dark: '#0B2C38', glow: '#E8FBFF', gap: '#000'};
+const ROBOT_H = 38;                                                              // reference height in px at the wide (zoom 1) view
+const lineSpec = (i: number) => {
+  const main = Math.floor(hash(i, 11) * ROBOT_KINDS) as RobotKind, second = ((main + 1 + Math.floor(hash(i, 12) * (ROBOT_KINDS - 1))) % ROBOT_KINDS) as RobotKind;
+  const v = 34 + 20 * hash(i, 13), spacing = v * (1.45 + 0.75 * hash(i, 14)), off = hash(i, 15) * spacing;
+  return {main, second, v, spacing, off};
+};
+const kindOf = (i: number, j: number, main: RobotKind, second: RobotKind): RobotKind => {
+  const h = hash(i * 131 + 7, j);
+  return h < 0.55 ? main : h < 0.85 ? second : (Math.floor(hash(i * 17 + 3, j) * ROBOT_KINDS) as RobotKind);
 };
 export const Lines: React.FC<P> = ({at}) => {
   const s = useT(at), t31 = cue('L107', 'million'), tBy = cue('L107', 'by', 3), tNear = cue('L107', 'nearly'), tYr = cue('L107', 'year', 3);
@@ -251,13 +242,17 @@ export const Lines: React.FC<P> = ({at}) => {
       if (on <= 0) continue; const y = top + i * gap;
       ctx.globalAlpha = on; ctx.strokeStyle = STEEL; ctx.lineWidth = 1.5 / zoom * 1.5; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
       ctx.fillStyle = 'rgba(175,183,194,0.55)'; ctx.fillRect(x0 - 26, y - 34, 22, 34);                 // the cell the robots come out of
-      // robots on this line: before the pull, line 7 carries one robot walking slowly (one every 32 s); after, 1 per second per line
-      const fast = smooth(u01(s, tBy + 0.4, tBy + 1.8)), v = lerp(38, 150, fast), spacing = lerp(1e9, 150, fast);
-      const k = 0.85;
-      if (fast < 0.02) { if (i === 7) { const x = x0 + 4 + (s - at) * v; robot(ctx, x, y - 1, k, (s - at) * 5); } continue; }
-      const off = ((s - tBy) * v + ((i * 61) % 150)) % spacing;
-      for (let x = x0 + off; x < x1 + 40; x += spacing) { if (x < x0) continue; ctx.globalAlpha = on * (x > x1 - 30 ? Math.max(0, 1 - (x - x1 + 30) / 60) : 1);
-        robot(ctx, x, y - 1, k, x * 0.06 + i); }
+      // robots on this line: before the pull, line 7 carries one robot walking slowly (one every 32 s); after, every line runs
+      const fast = smooth(u01(s, tBy + 0.4, tBy + 1.8));
+      if (fast < 0.02) { if (i === 7) { const d = (s - at) * 22; drawRobot(ctx, 0, x0 + 4 + d, y - 1, ROBOT_H, d, RPAL); } continue; }
+      const L = lineSpec(i), D = (s - tBy) * L.v + L.off;                 // distance the line has run; robot j is at x0 + D - j * spacing
+      for (let j = Math.ceil((D - (x1 + 40 - x0)) / L.spacing); j <= Math.floor(D / L.spacing); j++) {
+        if (hash(i * 31 + 3, j) < 0.08) continue;                          // the odd gap
+        const x = x0 + D - j * L.spacing + (hash(i * 7 + 1, j) - 0.5) * L.spacing * 0.25;
+        if (x < x0) continue;
+        ctx.globalAlpha = on * fast * (x > x1 - 30 ? Math.max(0, 1 - (x - x1 + 30) / 60) : 1) * Math.min(1, (x - x0) / 14);
+        drawRobot(ctx, kindOf(i, j, L.main, L.second), x, y - 1, ROBOT_H, x - x0, RPAL, hash(i * 5 + 2, j));
+      }
     }
     ctx.restore(); ctx.globalAlpha = 1;
   }, [s, zoom, pull]);
@@ -266,8 +261,7 @@ export const Lines: React.FC<P> = ({at}) => {
     <Svg><g opacity={(1 - pull) * fade(s, at + 0.4, at + 0.9)}><T x={1180} y={cy - 70} t={`next one in ${Math.max(0, Math.ceil(EVERY31 - (s - at)))} s`} size={26} c={COOL_E} mono /></g></Svg>
     <Head t="Robots built a year" sub="production lines, seen from the side · simulation, in this version" o={fade(s, at + 0.1, at + 0.6)} />
     <SimTag at={0.6} />{/* review_dataviz #89 */}
-    <Steps s={s} steps={[[t31 - 0.2, '2031 · about 1 million a year', `one robot off the line every ${Math.round(EVERY31)} seconds`],
-      [tNear - 0.1, '2038 · nearly 500 million a year', `${Math.round(PER_S38)} every second · about 5 × the cars and trucks the world builds a year`]]} tr />
+    {/* 14 Dec labels audit: the year/rate labels (they repeated the narration) are removed */}
     <Caption t={`Simulation, typical run that goes well · robots built a year, all types (${B38.toFixed(0)} million in 2038) · cars and trucks: about 90 million a year (OICA, 2024)`} c={MIST}
       o={fade(s, at + 0.5, at + 1.0) * (1 - fade(s, tYr + 2, tYr + 3))} since={s - at - 0.5} />
   </F>;
@@ -300,13 +294,9 @@ export const Commuters: React.FC<P> = ({at}) => {
 
 // ======================= P5-013 · N63 "the dividend and the job guarantee have to grow as fast as the jobs disappear" =======================
 export const Care: React.FC<P> = ({at}) => {
-  const s = useT(at), tDom = cue('L109', 'domestic'), tDiv = cue('L109', 'dividend'), tGrow = cue('L109', 'grow');
-  return <F><Clip src="p5/care.mp4" push={0} origin="55% 45%" /><Floor />
-    <Steps s={s} steps={[[tDom - 0.1, 'the Pact at home, tested'], [tDiv - 0.1, 'the dividend and the job guarantee'], [tGrow - 0.1, 'growing as fast as the jobs disappear']]} /></F>;
+  return <F><Clip src="p5/care.mp4" push={0} origin="55% 45%" /></F>;   // 14 Dec labels audit: the three labels and their Floor removed
 };
 
 // ======================= P5-023a · G3 "Old phones and batteries are stripped down to their materials by machines" =======================
-export const EWaste: React.FC<P> = ({at}) => { const s = useT(at);
-  return <F><Clip src="p5/ewaste.mp4" push={0} origin="50% 60%" /><Floor />
-    <Label t="stripped down to their materials, by machines" o={fade(s, at + 0.5, at + 1.0)} /></F>; };
+export const EWaste: React.FC<P> = () => <F><Clip src="p5/ewaste.mp4" push={0} origin="50% 60%" /></F>;   // 14 Dec labels audit: label + Floor removed
 void LINE; void F_MACHINE;

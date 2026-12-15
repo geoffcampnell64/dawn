@@ -54,19 +54,13 @@ export const Source: React.FC<{t: string; c?: string; hold?: boolean; since?: nu
   return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
     textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{onScreen(t)}</div>;
 };
-// a direct label on footage (narrator face), bottom-left above the caption, landing on its word
-// (Review 6, G9 / docs/viz_audit.md §5: bottom 200 keeps the label block above y = 880, clear of the subtitle band)
-// `deep`: a deeper shade of the same gradient, for bright footage where the white label would not read (QA 12 Dec: lithium, ITER)
-export const Label: React.FC<{at: number; t: string; sub?: string; until?: number; y?: number; deep?: boolean}> = ({at, t, sub, until = 1e9, y = 200, deep}) => {
+// 14 Dec labels audit (Geoff's D14): the big explainer Label and its bottom gradient are gone from Part Four (every one repeated the
+// narration). What is kept is real context the picture and narration do not give (where it is, what it is): a small line in the
+// source-caption style, top-left, landing on its word and leaving before `until`. No backdrop (a text shadow only).
+export const Context: React.FC<{at: number; t: string; until?: number}> = ({at, t, until = 1e9}) => {
   const s = useT(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
-  return <>
-    <AbsoluteFill style={{background: deep ? 'linear-gradient(180deg, rgba(0,0,0,0) 42%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.85) 100%)'
-      : 'linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%)', opacity: o}} />
-    <div style={{position: 'absolute', left: 64, bottom: y, opacity: o, transform: `translateY(${(1 - snap((s - at + 0.1) / 0.5)) * 14}px)`}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 52, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>{t}</div>
-      {sub && <div style={{fontFamily: F_MACHINE, fontSize: 24, color: '#D8D2CA', marginTop: 4, textShadow: '0 1px 4px rgba(0,0,0,0.9)'}}>{sub}</div>}
-    </div>
-  </>;
+  return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1500, fontFamily: F_MACHINE, fontSize: 22, lineHeight: 1.35, color: '#E2DCD3', opacity: 0.95 * o,
+    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.6)'}}>{t}</div>;
 };
 
 // real footage (already trimmed and graded to the look by ffmpeg): slow push, optional slow drift
@@ -83,8 +77,9 @@ export const Clip: React.FC<{src: string; from?: number; rate?: number; push?: n
 export const Still25: React.FC<{img: string; push?: number; drift?: [number, number]; grade?: number}> = ({img, push = 0.07, drift = [0.012, 0.004], grade = 0}) =>
   <Parallax image={img} depth={img.replace(/\.(jpg|png)$/, '_depth.png')} push={push} drift={drift} fog={0} grade={grade} aspect={16 / 9} />;
 // a plain still with a slow push and pan (satellite images: flat, so no depth)
-export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: string; x0?: number; x1?: number; y0?: number; y1?: number; filter?: string}> = ({img, k0 = 1.02, k1 = 1.1, origin = '50% 50%', x0 = 0, x1 = 0, y0 = 0, y1 = 0, filter}) => {
-  const u = easeInOut(useU());
+// `linear` (14 Dec notes): a constant-rate push, the house slow camera (no ease-in-out peak)
+export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: string; x0?: number; x1?: number; y0?: number; y1?: number; filter?: string; linear?: boolean}> = ({img, k0 = 1.02, k1 = 1.1, origin = '50% 50%', x0 = 0, x1 = 0, y0 = 0, y1 = 0, filter, linear}) => {
+  const u = linear ? useU() : easeInOut(useU());
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <Img src={staticFile(img)} style={{width: '100%', height: '100%', objectFit: 'cover', filter, transform: `translate(${lerp(x0, x1, u)}px, ${lerp(y0, y1, u)}px) scale(${lerp(k0, k1, u)})`, transformOrigin: origin}} />
   </AbsoluteFill>;

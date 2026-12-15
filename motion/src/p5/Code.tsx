@@ -11,6 +11,7 @@ import {HeatFrames} from '../type/HeatFrames';
 import {CardExit, cardEnd, nextIn} from '../cardout/CardExit';
 import {CARD_FACE} from '../cardout/faces';
 import {INKS} from '../abstract/Neural';
+import {SimTag} from '../lib/SimTag';
 import {Caption, Clip, EMB, LINES, F_MACHINE, FPS, Floor, H, HEAT, Head, Label, LINE, MIST, STEEL, STEEL_D, Still25, Svg, T, W, WHITE, cue, fade, hash, lerp, rng, smooth, snap, u01, useCanvas, useT} from './kit';
 
 // ======================= P5-001 · "Part Five. The Hands." The approved heat-vision Earth card =======================
@@ -69,7 +70,7 @@ export const Afternoon: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
     <div style={{position: 'absolute', right: 200, top: 96, fontFamily: F_MACHINE, fontSize: 64, color: WHITE, opacity: 1 - planOut, fontVariantNumeric: 'tabular-nums'}}>{String(hh).padStart(2, '0')}:{String(mm).padStart(2, '0')}</div>
-    <Head t="A better factory, designed" sub="one afternoon, by a superintelligence" o={fade(s, at + 0.2, at + 0.7) * (1 - planOut)} />
+    {/* 14 Dec labels audit: the "A better factory, designed" title (it repeated the narration) is removed */}
     <Head t="Before anyone breaks ground" sub="average time for a US environmental impact statement · linear time axis" o={fade(s, tFive + 0.6, tFive + 1.2)} />
     <Svg>
       <g opacity={axisOn}>
@@ -142,67 +143,30 @@ export const Moe: React.FC<{at: number}> = ({at}) => {
   // (subtitle band) to y 858
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
-    <Svg>
-      <g opacity={lab}>
-        <g opacity={fade(s, at + 0.4, at + 0.9)}><T x={1290} y={610} t="molten iron ore" size={30} /><T x={1290} y={642} t="iron oxide in an oxide electrolyte, ~1,600 °C" size={20} c={MIST} mono /></g>
-        <g opacity={fade(s, tElec, tElec + 0.4)}><T x={560} y={318} t="electricity in" size={30} anchor="end" /></g>
-        <g opacity={fade(s, tOx - 0.4, tOx)}><T x={1120} y={262} t="oxygen out" size={30} /></g>
-        <g opacity={fade(s, tOx + 0.4, tOx + 0.9)}><T x={1290} y={760} t="liquid iron" size={30} /></g>
-        <g opacity={fade(s, tPilot, tPilot + 0.4)}><T x={W / 2} y={858} t="today: pilot cells only" size={30} anchor="middle" c={STEEL} /></g>
-      </g>
-      <g opacity={fade(s, tScale + 0.8, tScale + 1.3)}><T x={W / 2} y={858} t="mid-2030s, in this version: industrial scale" size={30} anchor="middle" c={STEEL} /></g>
-    </Svg>
-    <Head t="Molten oxide electrolysis" sub="steel without coal · cutaway, not to scale" o={fade(s, at + 0.1, at + 0.6)} />
+    {/* 14 Dec labels audit: the title, the cutaway callouts and the today / mid-2030s lines are removed (they repeated the narration);
+        the paper credit stays, and the "in this version" marker becomes the SIMULATION tag when the cells scale up */}
+    <SimTag at={Math.max(0, tScale + 0.8 - at)} />
     <Caption t="Molten oxide electrolysis: Allanore, Yin and Sadoway, Nature 497, 353-356 (2013); pilot cells by Boston Metal, Woburn, Massachusetts" c={MIST} o={fade(s, at + 0.4, at + 1)} since={s - at - 0.4} />
   </AbsoluteFill>;
 };
 
-// ======================= P5-018 · the mirror: one modular plant, two products =======================
-// 14 Dec: Geoff's Midjourney V9 still (assets/mj_v9/chem_modular.png), square-on and symmetric, built for the mirror. Cropped so the seam
-// between the centre module and the next (x 763 of 1456) is the frame's centre line (public/p5/chem_mirror.jpg). The whole plant first:
-// "standard units, built in a factory"; on "Pact" the frame mirrors down the middle (the left half and its reflection), so one plant
-// stands for two products: "a nerve agent" lands left, "a fertiliser" right.
-// 14 Dec (b): the still is replaced by Geoff's approved HappyWan Prime take made from it (tools/edit/supplied_14dec_media.py), a Clip
-// with no added push (G1; the pedestal rise is gone). The whole plant plays the take (public/p5/chem_mirror.mp4, cropped as the still,
-// so frame 0's seam is on the centre line). The take orbits slowly right, so a playing mirror would slide the plant into and out of the
-// centre line; the mirrored halves therefore HOLD one frame: the take's frame 155, the split's last frame (shot frame 155 = tPact + 0.8 s),
-// re-cropped 30 px so its seam is back on the centre line (public/p5/chem_mirror_hold.jpg). The video plays to frame 155 of 193 (no
-// hold of a last frame), the held mirror carries the rest of the 13.5 s shot. `img` still takes a single picture for both (old still).
-export const Mirror: React.FC<{at: number; desc?: string; img?: string}> = ({at, img}) => {
-  const s = useT(at), tFert = cue('L111', 'fertiliser'), tNerve = cue('L111', 'nerve'), tDays = cue('L111', 'days');
-  const tUnits = cue('L111', 'units'), tPact = cue('L111', 'Pact');
-  const split = smooth(u01(s, tPact - 0.4, tPact + 0.8));
-  const fill: React.CSSProperties = {position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover'};
-  const pic = img ? <Img src={staticFile(img)} style={fill} /> : <OffthreadVideo src={staticFile('p5/chem_mirror.mp4')} muted style={fill} />;
-  const held = <Img src={staticFile(img ?? 'p5/chem_mirror_hold.jpg')} style={fill} />;
-  const half = (flip: boolean) => <div style={{position: 'absolute', top: 0, height: H, width: W / 2, left: flip ? W / 2 : 0, overflow: 'hidden', transform: flip ? 'scaleX(-1)' : undefined}}>{held}</div>;
-  return <AbsoluteFill style={{background: '#000'}}>
-    {split < 1 && <AbsoluteFill style={{opacity: 1 - split}}>{pic}</AbsoluteFill>}
-    {split > 0 && <AbsoluteFill style={{opacity: split}}>{half(false)}{half(true)}</AbsoluteFill>}
-    <Floor o={0.85} from={60} />
-    <Svg><line x1={W / 2} x2={W / 2} y1={0} y2={H * split} stroke="#111" strokeWidth={1.5} opacity={split} /></Svg>
-    <Label t="standard units, built in a factory" o={fade(s, tUnits - 0.2, tUnits + 0.3) * (1 - fade(s, tPact - 0.4, tPact))} />
-    <Label t="reconfigured in days" o={fade(s, tDays - 0.2, tDays + 0.3) * (1 - fade(s, tNerve - 0.6, tNerve - 0.2))} />
-    <div style={{position: 'absolute', left: 110, top: 64, opacity: fade(s, tNerve - 0.1, tNerve + 0.3), fontFamily: 'inherit'}}>
-      <Lbl t="a nerve agent" /></div>
-    <div style={{position: 'absolute', right: 64, top: 64, opacity: fade(s, tFert - 0.4, tFert), textAlign: 'right'}}><Lbl t="a fertiliser" /></div>
-  </AbsoluteFill>;
-};
-const Lbl: React.FC<{t: string}> = ({t}) => <div style={{fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>{t}</div>;
+// ======================= P5-018 · a modular chemical plant =======================
+// 14 Dec notes (item 6): the mirror motif is dropped. Geoff's approved HappyWan Prime take of his Midjourney plant plays full frame,
+// no split, no labels (the labels audit removes "standard units..." and "reconfigured in days"; "a nerve agent" / "a fertiliser" only
+// existed for the two halves). The take is 8 s, so it is slowed 0.57x with motion-compensated interpolation (public/p5/chem_full.mp4,
+// tools/edit/notes1214_p4p6_media.py) to fill the 13.5 s shot without a held frame.
+export const ChemPlant: React.FC<{at: number}> = () => <AbsoluteFill style={{background: '#000'}}>
+  <OffthreadVideo src={staticFile('p5/chem_full.mp4')} muted style={{position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover'}} />
+</AbsoluteFill>;
 
 // ======================= P5-028 · the lunar south pole (LRO mosaic, real) with the two planned bases =======================
 export const SouthPole: React.FC<{at: number}> = ({at}) => {
-  const s = useT(at), tNasa = cue('L119', 'NASA'), tChina = cue('L119', 'China');
+  const s = useT(at);
   return <AbsoluteFill>
     <Still25 img="p5/south_pole.jpg" push={0.08} drift={[0.015, 0.004]} />
     <Floor o={0.8} />
-    <Svg>
-      <g opacity={fade(s, tNasa + 0.6, tNasa + 1.1)}><circle cx={960} cy={540} r={9} fill="none" stroke={WHITE} strokeWidth={2} /><line x1={960} x2={960} y1={531} y2={420} stroke={WHITE} strokeWidth={1} />
-        <T x={970} y={410} t="the south pole" size={22} mono /></g>
-      <g opacity={fade(s, tNasa + 1.0, tNasa + 1.5)}><T x={1180} y={300} t="NASA: a permanent base, 2036" size={34} /><T x={1180} y={334} t="plan · near the pole" size={20} c={MIST} mono /></g>
-      <g opacity={fade(s, tChina + 0.3, tChina + 0.8)}><T x={1180} y={410 + 30} t="China, ILRS first version: 2035" size={34} /><T x={1180} y={474} t="aim · near the pole" size={20} c={MIST} mono /></g>
-    </Svg>
-    <Caption t="NASA Moon Base plans; CNSA statement on the ILRS" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate />
+    {/* 14 Dec labels audit: the pole marker and the two base labels are removed (the narration says them); the sources stay, with the LRO credit */}
+    <Caption t="The Moon's south pole, LRO mosaic (NASA/GSFC/Arizona State University) · NASA Moon Base plans; CNSA statement on the ILRS" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate />
   </AbsoluteFill>;
 };
 
@@ -210,13 +174,10 @@ export const SouthPole: React.FC<{at: number}> = ({at}) => {
 // 14 Dec: Geoff's Midjourney V9 still (assets/mj_v9/lunar_massdriver.png). 14 Dec (b): replaced by his approved HappyWan Prime take
 // made from it (public/p5/lunar_massdriver.mp4, tools/edit/supplied_14dec_media.py: the rover backs off, the coil lights race down the
 // rail, the take's own slow push-in). A Clip with no added push (G1); 193 frames for a 169-frame shot.
-export const MassDriver: React.FC<{at: number; desc?: string}> = ({at}) => {
-  const s = useT(at), tShield = cue('L119', 'shielding');
+export const MassDriver: React.FC<{at: number; desc?: string}> = () => {
+  // 14 Dec labels audit: both labels and their Floor are removed
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <Clip src="p5/lunar_massdriver.mp4" push={0} />
-    <Floor o={0.6} />
-    <Label t="electromagnetic launcher" sub="no rockets: the Moon has no air to slow a payload" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tShield - 0.4, tShield))} />
-    <Label t="shielding, structure and fuel" o={fade(s, tShield, tShield + 0.4)} />
   </AbsoluteFill>;
 };
 
@@ -254,8 +215,8 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
     {canvas}
     <Svg>
       {/* the debris beat itself is P5-032a (Debris.tsx); here the remaining specks keep drifting */}
-      <g opacity={fade(s, tDem + 0.3, tDem + 0.8)}><T x={sat[0] + 34} y={sat[1] + 8} t="demonstration satellite · 2040" size={28} /></g>
-      <g opacity={fade(s, tGround, tGround + 0.4)}><circle cx={gnd[0]} cy={gnd[1]} r={8} fill="none" stroke="#FFE9C2" strokeWidth={2} /><T x={gnd[0] + 18} y={gnd[1] + 44} t="receiver on the ground" size={26} /></g>
+      {/* 14 Dec labels audit: "demonstration satellite · 2040" / "receiver on the ground" removed; the receiver's ring stays */}
+      <g opacity={fade(s, tGround, tGround + 0.4)}><circle cx={gnd[0]} cy={gnd[1]} r={8} fill="none" stroke="#FFE9C2" strokeWidth={2} /></g>
     </Svg>
     <Caption t="Caltech's MAPLE beamed power in orbit and detected it on Earth in 2023" c={MIST} o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} />
     </AbsoluteFill>
@@ -263,12 +224,9 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
 };
 
 // ======================= P5-031 · reusable tugs refuelled at depots (batch 3: placeholder until Geoff's Midjourney still) =======================
-export const Tug: React.FC<{at: number; desc: string}> = ({at, desc}) => {
-  const s = useT(at), tHaul = cue('L119', 'haul');
+export const Tug: React.FC<{at: number; desc: string}> = ({desc}) => {
   return <AbsoluteFill>
-    <Placeholder id="P5-031" desc={desc} />
-    <Label t="a tug refuels at a depot" o={fade(s, at + 0.3, at + 0.8) * (1 - fade(s, tHaul - 0.3, tHaul))} />
-    <Label t="cargo, orbit to orbit" o={fade(s, tHaul, tHaul + 0.4)} />
+    <Placeholder id="P5-031" desc={desc} />{/* 14 Dec labels audit: the two labels are removed */}
   </AbsoluteFill>;
 };
 void Label; void EMB; void HEAT; void MIST;

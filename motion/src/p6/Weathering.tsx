@@ -11,7 +11,7 @@
 //  MiningBars  P6-026a  stone-textured linear bars over Bingham Canyon: rock for the air as a range (16-80 Gt/yr) vs all mining today (~66 Gt/yr)
 //  FutureSlot  P6-026b  the future operation: Geoff's Midjourney quarry still, slow lateral drift, SIMULATION tag
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, Loop, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import {SimTag} from '../lib/SimTag';
 import {Globe} from './Globe';
@@ -30,31 +30,39 @@ const ION_T = ['Ca²⁺', 'Mg²⁺', 'HCO₃⁻'];
 
 // ======================= P6-020b  INTO THE STONE =======================
 // public/p6/basalt_macro.jpg = James St. John, olivine basalt, Keeler, California (Flickr 16540711697, CC BY 2.0), 1024x864.
-// public/p6/xpl.mp4 = Geoff's supplied clip (11 Dec): a basalt thin section under crossed polars, a real circular microscope field,
-// 488x488, shown as a loupe at ~1.1x (never full frame). The water film and the ions are drawn on one real crystal edge in it.
+// 14 Dec notes (item 10): the thin section is the hero. Geoff's F04 (a basalt thin section under crossed polars, a real circular
+// microscope field) plays WHOLE: public/p6/xpl12.mp4, 12 s, in which the stage turns one full revolution, clockwise at a steady
+// ~30.1 deg/s (measured; tools/edit/notes1214_p4p6_media.py), so the field rotates continuously and the 12 s are one loop. The loupe is
+// 870 px (was 540), opens on "rocks" (was basalt + 0.35) and, with HOLD_FULL_LOOP (p6/shots.tsx), holds the full 12 s turn.
+// The water film and ions sit on one crystal edge (the big plagioclase's lower-left edge, in SOURCE FRAME 0 px) and turn with the
+// stage by the measured angle, so they stay on the crystal. The labels and the "drawn in code" caption are removed (labels audit),
+// and the Shade with them.
 const MAC_W = 1024, MAC_H = 864, GRAIN: [number, number] = [425, 232];       // an olivine grain (img px)
-const LOUPE = {x: 1350, y: 500, d: 540};                                        // centre and diameter on screen
-const XPL = 488;
-// the edge between the big white (plagioclase) crystal and the purple pyroxene, in clip px
-const XEDGE: [number, number][] = [[262, 128], [285, 160], [300, 200], [318, 250], [332, 292]];
-export const IntoStone: React.FC<{at: number}> = ({at}) => {
+const LOUPE = {x: 1180, y: 455, d: 870};                                        // centre and diameter on screen (bottom edge at y 890)
+const XPL = 488, XPL_DEG_S = 30.1;                                              // source field (px); the stage's turn, clockwise
+// the edge between the big white (plagioclase) crystal and the dark groundmass on its lower left, source frame 0 px; ions leave along -N
+const XEDGE: [number, number][] = [[155, 205], [170, 232], [185, 258], [198, 282], [208, 300]];
+const XN: [number, number] = [-0.86, 0.51];
+export const IntoStone: React.FC<{at: number; end: number}> = ({at, end}) => {
   const s = useT(at);
-  const C = useMemo(() => ({ac: cue('L131', 'acidic'), ba: cue('L131', 'basalt'), di: cue('L131', 'dissolves')}), []);
-  const end = W6(198.45);                                                       // the cut (old at + 7.27, warped)
-  const mac = fade(s, C.ba - 1.3, C.ba - 0.45);
-  // the push into the hand specimen: k 1.3 -> 2.6 toward the grain, the grain drifting left of centre to make room for the loupe
-  const u = easeInOut(u01(s, C.ba - 1.3, end));
+  const C = useMemo(() => ({ro: cue('L131', 'rocks'), ba: cue('L131', 'basalt'), di: cue('L131', 'dissolves')}), []);
+  const mac = fade(s, C.ro - 0.9, C.ro - 0.15);
+  // the push into the hand specimen: k 1.3 -> 2.6 toward the grain, the grain drifting left to make room for the loupe
+  const u = easeInOut(u01(s, C.ro - 0.9, Math.min(end, C.ro + 6)));
   const k = lerp(1.3, 2.6, u);
   const q0x = W / 2 + (GRAIN[0] - MAC_W / 2) * 1.3, q0y = H / 2 + (GRAIN[1] - MAC_H / 2) * 1.3;
-  const qx = lerp(q0x, 560, u), qy = lerp(q0y, 560, u);
+  const qx = lerp(q0x, 380, u), qy = lerp(q0y, 600, u);
   const tx = qx - GRAIN[0] * k, ty = qy - GRAIN[1] * k;
-  // the loupe opens from the grain, just after "basalt", and pushes slowly
-  const lo = snap(u01(s, C.ba + 0.35, C.ba + 1.05));
-  const XS = Math.round((C.ba + 0.35 - at) * FPS);                               // shot frame where the loupe (and the xpl clip) opens
+  // the loupe opens from the grain on "rocks"
+  const lo = snap(u01(s, C.ro, C.ro + 0.7));
+  const XS = Math.round((C.ro - at) * FPS);                                       // shot frame where the loupe (and the clip) opens
   const lx = lerp(qx, LOUPE.x, lo), ly = lerp(qy, LOUPE.y, lo), ld = lerp(30, LOUPE.d, lo);
-  const zk = 1 + 0.07 * u01(s, C.ba + 0.35, end);                               // slow push inside the field of view
-  const sc = (LOUPE.d / XPL) * zk;
-  const P = ([x, y]: [number, number]): [number, number] => [LOUPE.x + (x - XPL / 2) * sc, LOUPE.y + (y - XPL / 2) * sc];
+  const sc = LOUPE.d / XPL;
+  // the stage angle now (clip time since the loupe opened), and a source px -> screen px map that turns with it
+  const ct = Math.max(0, s - C.ro), phi = (XPL_DEG_S * ct) * Math.PI / 180, cph = Math.cos(phi), sph = Math.sin(phi);
+  const P = ([x, y]: [number, number]): [number, number] => { const dx = x - XPL / 2, dy = y - XPL / 2;
+    return [LOUPE.x + (dx * cph - dy * sph) * sc, LOUPE.y + (dx * sph + dy * cph) * sc]; };
+  const nx = XN[0] * cph - XN[1] * sph, ny = XN[0] * sph + XN[1] * cph;
   const re = fade(s, C.di - 0.3, C.di + 0.3);
   const film = XEDGE.map(P).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   const t = s - C.di;
@@ -66,41 +74,35 @@ export const IntoStone: React.FC<{at: number}> = ({at}) => {
     <AbsoluteFill style={{opacity: mac, overflow: 'hidden'}}>
       <Img src={staticFile('p6/basalt_macro.jpg')} style={{position: 'absolute', left: 0, top: 0, width: MAC_W, height: MAC_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${k})`}} />
       {/* hard side light: the far side of the rock falls off to black; darker on the right, where the loupe sits */}
-      <AbsoluteFill style={{background: `linear-gradient(110deg, rgba(0,0,0,0) 30%, rgba(0,0,0,${0.55 + 0.25 * lo}) 85%)`}} />
+      <AbsoluteFill style={{background: `linear-gradient(110deg, rgba(0,0,0,0) 22%, rgba(0,0,0,${0.55 + 0.3 * lo}) 62%)`}} />
     </AbsoluteFill>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: lo}}>
       {/* where the microscope looks: a ring on the grain, two hairlines to the loupe */}
       <circle cx={qx} cy={qy} r={34} fill="none" stroke={CREST} strokeWidth={2} />
-      {ring > 1 && [-1, 1].map((sg) => { const nx = (LOUPE.x - qx) / ring, ny = (LOUPE.y - qy) / ring, px = -ny * sg, py = nx * sg;
+      {ring > 1 && [-1, 1].map((sg) => { const ux = (LOUPE.x - qx) / ring, uy = (LOUPE.y - qy) / ring, px = -uy * sg, py = ux * sg;
         return <line key={sg} x1={qx + px * 34} y1={qy + py * 34} x2={lx + px * ld / 2} y2={ly + py * ld / 2} stroke={CREST} strokeWidth={1} opacity={0.6} />; })}
     </svg>
     {lo > 0 && <div style={{position: 'absolute', left: lx - ld / 2, top: ly - ld / 2, width: ld, height: ld, borderRadius: '50%', overflow: 'hidden', background: '#000',
       boxShadow: `0 0 0 2px ${CREST}, 0 10px 40px rgba(0,0,0,0.8)`}}>
-      <div style={{position: 'absolute', left: (ld - XPL * sc * (ld / LOUPE.d)) / 2, top: (ld - XPL * sc * (ld / LOUPE.d)) / 2, width: XPL * sc * (ld / LOUPE.d), height: XPL * sc * (ld / LOUPE.d)}}>
-        {/* paced: the 6 s clip starts when the loupe opens and ends on its last frame at the cut (it used to run out ~1.8 s early and hold) */}
-        <Sequence from={XS} layout="none"><OffthreadVideo src={staticFile('p6/xpl.mp4')} startFrom={Math.max(Math.round(0.5 * FPS), Math.round(6 * FPS) - 1 - (Math.round((end - at) * FPS) - XS))} muted style={{width: '100%', height: '100%'}} /></Sequence>
+      <div style={{position: 'absolute', left: 0, top: 0, width: ld, height: ld}}>
+        {/* the whole 12 s turn from its first frame; it loops (seamless) if the shot runs past it */}
+        <Sequence from={XS} layout="none"><Loop durationInFrames={288} layout="none"><OffthreadVideo src={staticFile('p6/xpl12.mp4')} muted style={{width: '100%', height: '100%'}} /></Loop></Sequence>
       </div>
     </div>}
     <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: re * lo}}>
       <defs><clipPath id="loupe"><circle cx={LOUPE.x} cy={LOUPE.y} r={LOUPE.d / 2 - 2} /></clipPath></defs>
       <g clipPath="url(#loupe)">
-        {/* the water film on the crystal's surface (cool hairline), and the ions leaving it into the groundmass */}
-        <polyline points={film} fill="none" stroke="#000" strokeWidth={9} opacity={0.6} strokeLinejoin="round" />
-        <polyline points={film} fill="none" stroke={STEEL} strokeWidth={4} strokeLinejoin="round" strokeDasharray="14 9" strokeDashoffset={-t * 40} />
+        {/* the water film on the crystal's surface (cool hairline), and the ions leaving it into the groundmass, turning with the stage */}
+        <polyline points={film} fill="none" stroke="#000" strokeWidth={11} opacity={0.6} strokeLinejoin="round" />
+        <polyline points={film} fill="none" stroke={STEEL} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" />{/* solid (house rule: no dotted lines) */}
         {t > -0.3 && IONS.map((p, i) => {
-          const ph = ((t * p.sp * 1.6 + p.ph) % 1 + 1) % 1, [ex, ey] = edgeAt(p.a);
-          const x = ex + ph * 260, y = ey + ph * 120 * (0.4 + p.dy) + Math.sin((t + p.ph) * 3) * 5, o = Math.min(1, ph * 6) * (1 - ph);
+          const ph = ((t * p.sp * 1.6 + p.ph) % 1 + 1) % 1, [ex, ey] = edgeAt(p.a), d = ph * 210, sd = (p.dy * 0.8) * d;
+          const x = ex + nx * d - ny * sd, y = ey + ny * d + nx * sd + Math.sin((t + p.ph) * 3) * 4, o = Math.min(1, ph * 6) * (1 - ph);
           const c = p.k === 2 ? CREST : WHITE;
-          return <g key={i} opacity={o}><circle cx={x} cy={y} r={7} fill={c} stroke="#000" strokeOpacity={0.5} />
-            {i < 6 && <text x={x + 12} y={y - 10} fill={c} fontSize={24} fontFamily={F_MACHINE} style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.7)" strokeWidth={4}>{ION_T[p.k]}</text>}</g>; })}
+          return <g key={i} opacity={o}><circle cx={x} cy={y} r={8} fill={c} stroke="#000" strokeOpacity={0.5} />
+            {i < 6 && <text x={x + 13} y={y - 11} fill={c} fontSize={26} fontFamily={F_MACHINE} style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,0.7)" strokeWidth={4}>{ION_T[p.k]}</text>}</g>; })}
       </g>
     </svg>
-    <Lab x={LOUPE.x} y={LOUPE.y + LOUPE.d / 2 + 18} t="a thin slice under the microscope (crossed polarisers)" size={20} mono c={MIST} center o={fade(s, C.ba + 0.8, C.ba + 1.2)} />
-    <Shade />
-    <Label t="rain + carbon dioxide: a weak acid" o={fade(s, C.ac - 0.2, C.ac + 0.4) * (1 - fade(s, C.ba - 0.8, C.ba - 0.4))} size={32} y={120} />
-    <Label t="basalt: dark volcanic rock, rich in calcium and magnesium" o={fade(s, C.ba - 0.2, C.ba + 0.3) * (1 - fade(s, C.di - 0.4, C.di))} size={32} y={120} />
-    <Label t="where acid water touches a crystal, the rock dissolves" o={fade(s, C.di, C.di + 0.4)} size={32} y={120} />
-    <Caption t="Water film and ions drawn in code" o={mac} since={s - C.ba + 1.3} plate />
   </AbsoluteFill>;
 };
 
@@ -140,7 +142,6 @@ export const Boulder: React.FC<{at: number}> = ({at}) => {
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 25%)'}} />
     <Shade />
-    <Lab x={110} y={64} t="a basalt boulder" size={40} shadow o={fade(s, C.bou - 0.2, C.bou + 0.3)} />
     <Label t="natural weathering is slow" o={fade(s, C.slow - 0.3, C.slow + 0.3) * (1 - fade(s, C.surf - 0.5, C.surf - 0.1))} size={32} top={124} />
     <Label t="the rain reaches only its outer skin" o={fade(s, C.surf - 0.1, C.surf + 0.4)} size={32} top={124} />
     <Label t="a 1 m boulder: 6 m² of surface" o={fade(s, C.surf + 0.3, C.surf + 0.8)} size={26} top={172} />
@@ -230,12 +231,10 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
     </AbsoluteFill>
     {/* "while the crops get minerals they thrive on": the soil between the grass (supplied), Ca / Mg / K */}
     <Sequence from={SOIL}><Clip src="p6/erw_soil_s24.mp4" push={0} />{/* paced: 2.67 s clip, 2.92 s on screen (was 0.95) */}
-      {['calcium', 'magnesium', 'potassium'].map((t, i) => <Lab key={t} x={1400} y={300 + i * 64} t={t} size={44} shadow o={fade(s, C.min - 0.3 + i * 0.25, C.min + 0.1 + i * 0.25)} />)}
     </Sequence>
     <Shade />
     <Label t="spread on farmland with ordinary farm spreaders" o={fade(s, C.farm - 0.3, C.farm + 0.2) * (1 - rise)} size={32} y={120} />
     <Lab x={110} y={64} t="the same boulder, ground and spread: 6 hectares" size={36} shadow o={fade(s, C.same + 0.2, C.runs) * (s < C.crops - 0.15 ? 1 : 0)} />
-    <Lab x={110} y={112} t="245 m × 245 m, drawn to scale" size={22} mono c={MIST} shadow o={fade(s, C.same + 0.4, C.runs + 0.2) * (s < C.crops - 0.15 ? 1 : 0)} />
     <Label t="it reacts within a few years" o={fade(s, C.few - 0.3, C.few + 0.2) * (1 - fade(s, C.crops - 0.4, C.crops))} size={32} top={152} />
     <Label t="and the crops get the minerals" o={fade(s, C.crops - 0.1, C.crops + 0.3)} size={32} y={120} />
     <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} since={s - C.same + 0.45} plate top={206} />
@@ -320,8 +319,7 @@ export const PullOut: React.FC<{at: number}> = ({at}) => {
       </svg>
     </Sequence>
     <Lab x={110} y={64} t="one year's rock: 20 billion tonnes" size={36} shadow o={fade(s, C.tens + 1.2, C.tens + 1.7)} />
-    <Lab x={110} y={112} t="spread at 40 t per hectare, it covers 5 million km²: about a third of the world's cropland" size={22} mono c={MIST} shadow o={fade(s, C.year - 0.4, C.year + 0.1)} />
-    <Lab x={110} y={150} t="and again every year, for 100 to 250 years" size={30} shadow o={fade(s, C.hund - 0.3, C.hund + 0.2)} />
+    {/* 14 Dec labels audit: removed (it repeated the narration) */}
     <Caption t={onGlobe ? 'NASA Blue Marble · 20 billion t ÷ 40 t/ha = 5 million km² (field brief central estimate) · world cropland 1,573 million ha (FAO) · years: the film\'s estimate, linear axis'
       : 'A hauler tipping crushed basalt in a quarry · supplied footage'} top={204} w={onGlobe ? 560 : 1640} since={onGlobe ? s - CUTS : undefined} plate={!onGlobe} />
   </AbsoluteFill>;

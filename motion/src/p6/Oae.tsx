@@ -7,7 +7,7 @@
 // shells and reef build more easily. Machine-run dosing and monitoring = cool; the living reef = warm. Nothing in the subtitle band.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {F_MACHINE, H, Head, Lab, W, WHITE, cue, fade, hash, lerp, smooth, u01, useCanvas, useT} from './kit';
+import {F_MACHINE, H, Head, Lab, MIST, W, WHITE, cue, fade, hash, lerp, smooth, u01, useCanvas, useT} from './kit';
 
 const SURF = 420, OUT = {x: 470, y: 690};
 const bed = (x: number) => 690 + 110 * smooth(u01(x, 300, 1500)) - 14 * Math.sin(x / 140);   // seabed depth (px)
@@ -76,10 +76,8 @@ export const Oae: React.FC<{at: number}> = ({at}) => {
     </svg>
     {buoys.map((x, i) => <div key={x} style={{position: 'absolute', left: x - 70, top: SURF - 74, width: 140, textAlign: 'center', fontFamily: F_MACHINE, fontSize: 19, color: '#E6F4F8',
       opacity: fade(s, at + 0.3 + i * 0.15, at + 0.8 + i * 0.15), textShadow: '0 1px 4px rgba(0,0,0,0.8)'}}>pH {pHloc(x).toFixed(2)}</div>)}
-    <Head t="Alkalinity added at the coast" sub="the 2030s, as first trialled in Halifax Harbour and the Gulf of Maine · illustrative" o={fade(s, at, at + 0.5)} />
-    <Lab x={OUT.x + 30} y={OUT.y + 18} t="a mild mineral (magnesium hydroxide) through an existing outfall" size={20} mono c="#E6F4F8" o={fade(s, C.meas, C.alk)} shadow />
-    <Lab x={buoys[0] - 60} y={SURF + 228} t="every release tracked: tracer dye, sensors, models" size={20} mono c="#BFE6F2" o={fade(s, C.alk, C.alk + 0.5)} shadow />
-    <Lab x={720} y={SURF - 170} t="the water draws more CO₂ from the air" size={22} c={WHITE} o={kRev} shadow />
+    {/* 14 Dec labels audit: the title and the three callouts are removed (they repeated the narration); the context line stays */}
+    <div style={{position: 'absolute', left: 110, top: 64, opacity: fade(s, at, at + 0.5), fontFamily: F_MACHINE, fontSize: 22, color: MIST, textShadow: '0 1px 4px rgba(0,0,0,0.8)'}}>the 2030s, as first trialled in Halifax Harbour and the Gulf of Maine · illustrative</div>
     {/* pH gauge, top right */}
     {(() => { const X0 = 1380, X1 = 1840, Y = 200, px = (v: number) => X0 + ((v - 7.95) / 0.3) * (X1 - X0), cur = pHloc(1360); return <div style={{opacity: fade(s, C.rev - 0.3, C.rev + 0.2)}}>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
@@ -89,8 +87,6 @@ export const Oae: React.FC<{at: number}> = ({at}) => {
           <text x={px(v as number)} y={Y + 34} fill="#E6DDD0" fontFamily={F_MACHINE} fontSize={18} textAnchor="middle">{t} · {(v as number).toFixed(2)}</text></g>)}
         <circle cx={px(cur)} cy={Y} r={9} fill="#7FD3F0" />
       </svg>
-      <Lab x={X0} y={Y - 58} t="pH at the reef, rising back" size={22} c={WHITE} />
     </div>; })()}
-    <Lab x={1340} y={bed(1500) - 150} t="shells and reefs build more easily" size={24} c="#F5D3A0" o={kReef} shadow />
   </AbsoluteFill>;
 };

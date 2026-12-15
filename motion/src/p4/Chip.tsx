@@ -77,8 +77,7 @@ const Floorplan: React.FC<{s: number}> = ({s}) => {
       const col = INKS[1 + (b % 6)];
       return <rect key={b} x={ox + (x + jx) * k} y={oy + (y + jy) * k} width={w * k} height={h * k} fill={col} fillOpacity={0.22} stroke={col} strokeWidth={1.3} />;
     })}
-    <g opacity={fade(s, CUE.lay, CUE.lay + 0.4)}><Tag x={ox + 400 * k + 30} y={oy + 40} t="blocks placed by AI" size={30} />
-      <Tag x={ox + 400 * k + 30} y={oy + 72} t="one chip, seen from above" size={20} c={K.mist} mono /></g>
+    {/* 14 Dec labels audit: callouts removed (they repeated the narration) */}
   </Svg>;
 };
 
@@ -175,32 +174,18 @@ const Stack: React.FC<{s: number}> = ({s}) => {
   return <>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
-      <g opacity={lab}>
-        <line x1={SX0 + 410 * S} x2={SX0 + 410 * S} y1={top - 6} y2={top - 30} stroke={K.white} strokeWidth={1} />
-        <Tag x={SX0 + 410 * S + 10} y={top - 34} t="copper through-silicon vias: wiring straight down the stack" size={22} mono />
-        <Tag x={RX + 34} y={BASE_Y - (LOGIC + 2 * (BOND + DRAM)) * S - 40} t="12 memory chips" size={30} c={K.white} />
-        <Tag x={RX + 34} y={BASE_Y - (LOGIC + 2 * (BOND + DRAM)) * S - 10} t="each about 45 µm thick" size={19} c={K.white} mono />
-        <Tag x={RX + 34} y={BASE_Y - 14} t="logic chip" size={24} c={COOL_G} />
-      </g>
-      <g opacity={lCool}><line x1={SX0 + SW * S - 40} x2={RX + 28} y1={coolY} y2={coolY} stroke={COOL_G} strokeWidth={1} />
-        <Tag x={RX + 34} y={coolY + 8} t="coolant channels" size={28} c={COOL_G} />
-        <Tag x={RX + 34} y={coolY + 36} t="in development" size={18} c={COOL_G} mono /></g>
+      {/* 14 Dec labels audit: callouts removed (they repeated the narration) */}
       {/* 1 mm, up the stack */}
       <g opacity={mm}>
         <line x1={RX} x2={RX} y1={BASE_Y} y2={BASE_Y - 1000 * S * mm} stroke={COOL_G} strokeWidth={3} />
         <line x1={RX - 10} x2={RX + 10} y1={BASE_Y} y2={BASE_Y} stroke={COOL_G} strokeWidth={2} />
         <line x1={RX - 10} x2={RX + 10} y1={BASE_Y - 1000 * S * mm} y2={BASE_Y - 1000 * S * mm} stroke={COOL_G} strokeWidth={2} />
-        <Tag x={RX + 20} y={BASE_Y - 1000 * S + 96} t="1 mm" size={38} c={COOL_G} />
-        <Tag x={RX + 20} y={BASE_Y - 1000 * S + 124} t="up the stack" size={20} c={COOL_G} mono />
       </g>
       {/* 1 cm, across a board: ten times as far, off the screen */}
       <g opacity={cm}>
         {/* r7: the ruler runs along the board itself; its words sit in the right-hand column, out of the subtitle band */}
         <line x1={SX0} x2={SX0 + 10000 * S * cm} y1={BASE_Y + 51} y2={BASE_Y + 51} stroke={STEEL} strokeWidth={3} />
         <line x1={SX0} x2={SX0} y1={BASE_Y + 39} y2={BASE_Y + 63} stroke={STEEL} strokeWidth={2} />
-        <Tag x={RX + 20} y={560} t="1 cm across a circuit board" size={26} c={STEEL} />
-        <Tag x={RX + 20} y={590} t="ten times as far: along the board," size={19} c={STEEL} mono />
-        <Tag x={RX + 20} y={614} t="off the screen →" size={19} c={STEEL} mono />
       </g>
     </Svg>
   </>;
@@ -261,13 +246,7 @@ const Link: React.FC<{s: number}> = ({s}) => {
   return <>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>{pkg(A, 0)}{pkg(B, 1)}</Svg>
-    <Svg>
-      <g opacity={fade(s, CUE.copper - 0.1, CUE.copper + 0.4)}><Tag x={(A[2] + B[0]) / 2} y={330} t="copper traces: dimmed" size={22} anchor="middle" c={COPPER} mono /></g>
-      <g opacity={fade(s, CUE.light, CUE.light + 0.5)}><Tag x={(A[2] + B[0]) / 2} y={812} t="glass fibre ribbon, laser light" size={26} anchor="middle" c={COOL_G} />
-        <Tag x={(A[2] + B[0]) / 2} y={842} t="bends no tighter than the fibre allows" size={19} anchor="middle" c={K.mist} mono /></g>
-      <g opacity={fade(s, CUE.between - 0.1, CUE.between + 0.4)}><Tag x={(A[0] + A[2]) / 2} y={A[1] - 18} t="chip" size={30} anchor="middle" /><Tag x={(B[0] + B[2]) / 2} y={B[1] - 18} t="chip" size={30} anchor="middle" />
-        <Tag x={A[2] - 45} y={A[3] + 30} t="optical engine" size={17} anchor="middle" c={COOL_G} mono /></g>
-    </Svg>
+    {/* 14 Dec labels audit: callouts removed (they repeated the narration) */}
   </>;
 };
 
@@ -318,13 +297,7 @@ const Lanes: React.FC<{s: number}> = ({s}) => {
   }, [f]); // eslint-disable-line
   return <>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
-    <Svg>
-      <g opacity={gO}><Tag x={x0} y={yG - 86} t="light in glass" size={34} c={COOL_G} /></g>
-      <g opacity={pul}><Tag x={x0 + 300} y={yG - 86} t="laser pulses: each one a bit" size={22} c={K.mist} mono /></g>
-      <g opacity={fade(s, CUE.wastes, CUE.wastes + 0.5)}><Tag x={x1} y={yG + 110} t="far less energy wasted" size={30} anchor="end" /></g>
-      <g opacity={mO}><Tag x={x0} y={yM - 150} t="electrons in metal" size={34} c={EMB.hot} />
-        <Tag x={x0 + 360} y={yM - 150} t="copper: the push becomes heat (thermal image)" size={22} c={K.mist} mono /></g>
-    </Svg>
+    {/* 14 Dec labels audit: callouts removed (they repeated the narration) */}
   </>;
 };
 
@@ -423,16 +396,7 @@ const Mesh: React.FC<{s: number}> = ({s}) => {
   const yB = MY0 + (N - 1) * PITCH + 160;
   return <>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
-    <Svg>
-      <g opacity={on}><Tag x={X_IN - 80} y={MY0 - 134} t="numbers in, as light" size={22} c={K.mist} mono />
-        <Tag x={X_OUT + 190} y={MY0 - 134} t="results out" size={22} c={K.mist} mono anchor="end" /></g>
-      <g opacity={lab(CUE.processors) * (1 - lab(CUE.arithmetic))}>
-        <Tag x={X_IN - 80} y={yB} t="grating couplers" size={20} c={K.white} mono />
-        <Tag x={X_MESH + 260} y={yB} t="interferometers · gold: heaters that set each one" size={20} c={K.white} mono />
-        <Tag x={X_OUT + 190} y={yB} t="rings · detectors" size={20} c={K.white} mono anchor="end" />
-      </g>
-      <g opacity={lab(CUE.arithmetic)}><Tag x={W / 2} y={yB} t="where two beams meet they interfere: a multiply and an add, done by the light itself" size={26} anchor="middle" /></g>
-    </Svg>
+    {/* 14 Dec labels audit: callouts removed (they repeated the narration) */}
   </>;
 };
 
@@ -459,7 +423,7 @@ export const Chip: React.FC = () => {
     {pE > 0 && <AbsoluteFill style={{opacity: pE}}><Link s={s} /></AbsoluteFill>}
     {pF > 0 && <AbsoluteFill style={{opacity: pF}}><Lanes s={s} /></AbsoluteFill>}
     {pG > 0 && <AbsoluteFill style={{opacity: pG}}><Mesh s={s} /></AbsoluteFill>}
-    <Title t={title[0]} sub={title[1]} />
+    {/* 14 Dec labels audit: the section titles are removed (they repeated the narration); the source lines stay */}
     {s >= CUE.by - 0.3 && <SimTag at={CUE.by} />}
     {/* QA 12 Dec: a black halo so the 1 mm ruler (top at y 160) passes behind the source line instead of striking through it */}
     <Svg><text x={110} y={SRC_Y} fill={K.mist} fontSize={17} fontFamily={F_MACHINE} fontWeight={400} stroke="#000" strokeWidth={7} style={{paintOrder: 'stroke'}}>{src}</text></Svg>

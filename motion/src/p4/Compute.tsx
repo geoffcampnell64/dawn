@@ -7,7 +7,7 @@
 import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
-import {H, SRC_Y, STEEL, W, cue, drawHeat, fade, hash, lerp, smooth, u01, useT} from './kit';
+import {H, SRC_Y, STEEL, SimTag, W, cue, drawHeat, fade, hash, lerp, smooth, u01, useT} from './kit';
 
 const COOL = '#3FA7C9', COOL_G = '#A6CFDD';
 export const REV_CUE = {further: cue('L99', 'Further'), reversible: cue('L99', 'reversible'), chip: cue('L99', 'chip'), run: cue('L99', 'run'), backwards: cue('L99', 'backwards'),
@@ -54,11 +54,9 @@ export const Reversible: React.FC = () => {
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0}} />
     <Svg>
       {els}
-      <Tag x={l - 40} y={yA - 120} t="today's chips: every erased bit leaves as heat" size={30} />
-      <g opacity={rev}><Tag x={l - 40} y={yB - 130} t={back ? 'run backwards: the energy comes back' : 'a reversible chip: computes without erasing'} size={30} c={back ? COOL_G : K.white} /></g>
-      <g opacity={fade(s, C.recover, C.recover + 0.5)}><Tag x={r + 40} y={yB + 90} t="cool: heat avoided, energy recovered" size={22} anchor="end" c={K.mist} mono /></g>
     </Svg>
-    <Title t="The reversible computer" sub="after 2040 · speculative · illustrative · heat shown as a thermal image" />
+    {/* 14 Dec labels audit: the title and the three callouts are removed; the physics source stays. "after 2040, speculative" -> SIMULATION */}
+    <SimTag at={C.further} busy />
     <Svg><Tag x={110} y={SRC_Y} t="Landauer's limit: erasing a bit costs at least kT·ln2 of heat; reversible logic avoids erasure (Landauer 1961; Bennett 1973) · drawing illustrative" size={17} c={K.mist} mono /></Svg>
   </AbsoluteFill>;
 };

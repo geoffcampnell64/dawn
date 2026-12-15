@@ -149,8 +149,7 @@ export const Forecast: React.FC = () => {
         <Tag x={1570} y={593} t="power flowing" size={20} c={DAY.ink} mono /><Tag x={1570} y={617} t="(width = how much)" size={18} c={DAY.mute} mono /></g>
       <g opacity={lab(C.millions)}>
         <Tag x={1545} y={680} t="supply" size={20} c={DAY.mute} mono /><rect x={1640} y={666} width={150 * st.dem / 110} height={16} fill="#E8A020" />
-        <Tag x={1545} y={714} t="demand" size={20} c={DAY.mute} mono /><rect x={1640} y={700} width={150 * st.dem / 110} height={16} fill={EMB.hot} />
-        <Tag x={1790} y={770} t="equal, every second" size={24} anchor="end" c={DAY.ink} /></g>
+        <Tag x={1545} y={714} t="demand" size={20} c={DAY.mute} mono /><rect x={1640} y={700} width={150 * st.dem / 110} height={16} fill={EMB.hot} /></g>
     </Svg>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(36,54,74,0.82) 0px, rgba(36,54,74,0.6) 200px, rgba(36,54,74,0) 280px)'}} />
     <DayTitle t="Balancing the grid" sub="Europe, one day · illustrative network" c="#FFFFFF" c2="#E6EDF4" />
@@ -280,9 +279,8 @@ export const Route: React.FC = () => {
       <g opacity={tilt}>
         <circle cx={ax} cy={ay} r={7} fill="#FFFFFF" stroke={DAY.ink} strokeWidth={2} /><circle cx={bx} cy={by} r={7} fill="#FFFFFF" stroke={DAY.ink} strokeWidth={2} />
         <Tag x={ax - 14} y={ay - 14} t="central New Mexico" size={22} c={DAY.ink} anchor="end" /><Tag x={bx + 4} y={by + 34} t="Pinal County, Arizona" size={22} c={DAY.ink} />
-        <rect x={110} y={330} width={370} height={100} fill={DAY.paper} opacity={0.9} />{/* QA 12 Dec: wide enough for "60 routes weighed · one chosen" */}
+        <rect x={110} y={330} width={250} height={80} fill={DAY.paper} opacity={0.9} />{/* 14 Dec labels audit: the routes line is removed; the day counter stays */}
         <Tag x={130} y={392} t={`day ${day}`} size={52} c={DAY.ink} mono />
-        <Tag x={130} y={420} t={chosen > 0.5 ? '60 routes weighed · one chosen' : `${Math.round(60 * searchU)} routes over real terrain`} size={18} c={DAY.mute} mono />
       </g>
     </Svg>
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${DAY.paper} 0px, ${DAY.paper} 222px, rgba(239,234,224,0) 236px)`}} />

@@ -31,7 +31,8 @@ const COOL = '#3FA7C9';                                                         
 const DOT = EMB.hot;
 // Geoff 14 Dec (#112): endangered languages in a second ink. Glottolog's Agglomerated Endangerment Status (AES, CC BY 4.0), matched
 // to langs.json by name and coordinates (6,702 of 6,712 matched; 10 unmatched count as not endangered): 1 not endangered, 2 threatened,
-// 3 shifting, 4 moribund, 5 nearly extinct. Endangered = 2-5: 4,082 of 6,712 (61%), so "more than 4 in 10" holds (about 6 in 10).
+// 3 shifting, 4 moribund, 5 nearly extinct. Endangered = 2-5: 4,082 of 6,712 (61%). 14 Dec notes: the on-screen key now states
+// Ethnologue's figure (about 44 %), which the narration uses; N_END is no longer shown.
 const AES = aesRaw as number[];
 const ENDANGERED = '#FFD27A';                                                      // warm gold, the same family as the ember dots
 const N_END = AES.filter((v) => v >= 2).length;
@@ -184,12 +185,16 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
     <Lab x={1810} y={70} t={`${tally.toLocaleString('en-GB')} languages`} size={30} mono c={MIST} right o={fade(t, C.more - 0.1, C.more + 0.3) * (1 - fade(t, z0 + 0.6, z0 + 1.2))} />
     <Lab x={1810} y={116} t={t < C.endangered ? 'more than 4 in 10' : 'more than 4 in 10 are endangered'} size={44} right o={o4} />
     {/* the data behind it, and the key, as one direct line under the claim */}
-    <Lab x={1810} y={176} t={`gold: endangered · ${N_END.toLocaleString('en-GB')} of ${N.toLocaleString('en-GB')}, about 6 in 10 (Glottolog)`} size={22} mono c={ENDANGERED} right o={o4 * fade(t, C.endangered, C.endangered + 0.4)} />
+    {/* 14 Dec notes (item 11, Geoff D15): the key is put on Ethnologue's definition (EGIDS 6b-9, "threatened" to "nearly extinct"),
+        about 44 % of living languages, so it matches the narration's "more than four in ten" (was Glottolog's AES count, 61 %). The dots
+        keep Glottolog's per-language status (the only open per-language source; Ethnologue's per-language data is not open), which
+        counts more of them threatened: the caption says so. */}
+    <Lab x={1810} y={176} t="gold: endangered · about 44 % of living languages (Ethnologue)" size={22} mono c={ENDANGERED} right o={o4 * fade(t, C.endangered, C.endangered + 0.4)} />
     <Lab x={110} y={70} t="New Guinea" size={46} o={fade(t, C.tools, C.tools + 0.5)} />
     <Lab x={110} y={128} t={t < p0 ? 'Papua New Guinea · each dot one community\'s language' : 'the island and its neighbours · every dot a language'}
       size={22} mono c={MIST} o={fade(t, C.communities, C.communities + 0.5)} />
     <Lab x={110} y={164} t="their own tutors · their stories recorded" size={22} mono c={WHITE} o={fade(t, C.build, C.build + 0.4) * (1 - fade(t, p0, p0 + 0.4))} />
-    <Caption top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · endangered (threatened or worse): Glottolog AES (CC BY 4.0); Ethnologue (SIL) counts more than 4 in 10 · relief: NASA Blue Marble · tutors and recordings illustrative"
+    <Caption top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · endangered: about 44 % of living languages (Ethnologue, SIL International); gold dots: Glottolog AES, threatened or worse (CC BY 4.0), a wider count · relief: NASA Blue Marble · tutors and recordings illustrative"
       o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, z0, z0 + 0.5))} since={t - at - 0.3} />
   </AbsoluteFill>;
 };

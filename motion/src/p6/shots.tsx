@@ -7,8 +7,9 @@ import {W6, cue} from './kit';
 import {Card, CARD_END} from './Card';
 import {Emissions, Ppm, Temp} from './Charts';
 import {Heat} from './Heat';
+import {Forecast} from './Forecast';
 import {PactCooling, Termination} from './Code';
-import {Basalt, City, Contrails, Forest, Limb, Ocean, Pinatubo, Street, Coral, Dac} from './Footage';
+import {Basalt, Contrails, Forest, Limb, Ocean, Pinatubo, Street, Coral, Dac} from './Footage';
 import {Haze} from './Haze';
 import {Oae} from './Oae';
 import {Boulder, Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, SpreadField} from './Weathering';
@@ -16,6 +17,8 @@ import {Boulder, Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, S
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const Todo = (label: string): React.FC => () => <AbsoluteFill style={{background: '#000', color: '#777', fontFamily: F_MACHINE, fontSize: 30, alignItems: 'center', justifyContent: 'center'}}>{label}</AbsoluteFill>;
 const at = (a: number, El: React.FC<{at: number}>): React.FC => () => <El at={a} />;
+export const HOLD_FULL_LOOP = true;
+const STONE_END = Math.round((cue('L131', 'rocks') + 12.0) * 24) / 24;   // the turn: 288 frames from "rocks"
 const QUARRY_CUT = cue('L133', 'robot-built') - 0.3;                          // 14 Dec (b): the quarry clip's cut (P6-026a/b)
 
 export const SHOTS: Shot[] = [
@@ -26,7 +29,8 @@ export const SHOTS: Shot[] = [
   {id: 'P6-006 wet-bulb map', a: W6(51.69), b: W6(67.44), C: at(W6(51.69), Heat)},
   {id: 'P6-007 street', a: W6(67.44), b: W6(71.74), C: Street},
   {id: 'P6-008 ocean current', a: W6(71.74), b: W6(80.39), C: at(W6(71.74), Ocean)},
-  {id: 'P6-009 heat forecast city', a: W6(80.39), b: W6(92.14), C: at(W6(80.39), City)},
+  // 14 Dec notes (D8): the coded forecast explainer (Forecast.tsx) replaces the zoomed ECOSTRESS map of Delhi
+  {id: 'P6-009 heat forecast: AI model -> Phoenix blocks -> seasonal outlook', a: W6(80.39), b: W6(92.14), C: at(W6(80.39), Forecast)},
   {id: 'P6-010 alkalinity (OAE cross-section)', a: W6(92.14), b: W6(100.74), C: at(W6(92.14), Oae)},
   {id: 'P6-011 coral nursery', a: W6(100.74), b: W6(106.09), C: at(W6(100.74), Coral)},
   {id: 'P6-012 forestry', a: W6(106.09), b: W6(115.24), C: () => <Forest at={W6(106.09)} src="p6/forestry_alt.mp4" credit="Forestry crew machines chipping thinned wood (Pixabay 141268)" />},
@@ -41,9 +45,18 @@ export const SHOTS: Shot[] = [
   {id: 'P6-019 fans (MJ still)', a: W6(182.36), b: W6(186.02), C: at(W6(182.36), Dac)},
   {id: 'P6-020a basalt', a: W6(186.02), b: W6(191.18), C: at(W6(186.02), Basalt)},
   // rock weathering, design B "Follow the boulder" (Weathering.tsx; docs/field_design.md)
-  {id: 'P6-020b into the stone', a: W6(191.18), b: W6(198.45), C: at(W6(191.18), IntoStone)},
-  {id: 'P6-021 river to sea', a: W6(198.45), b: W6(204.30), C: at(W6(198.45), DeltaIons)},
-  {id: 'P6-022a boulder', a: W6(204.30), b: W6(209.00), C: at(W6(204.30), Boulder)},
+  // 14 Dec notes (item 10): the thin section opens on "rocks" and HOLDS ITS FULL 12 s TURN (one revolution of the stage). That runs
+  // through "...rivers to the sea ... tens of thousands of years. The process is slow because a boulder exposes ..." so, with the
+  // hold, P6-021 (river to sea) is dropped and P6-022a (boulder) starts when the turn ends. HOLD_FULL_LOOP = false keeps the old cut
+  // (the loupe then shows the first ~3 s of the turn).
+  ...(HOLD_FULL_LOOP ? [
+    {id: 'P6-020b into the stone (full 12 s turn)', a: W6(191.18), b: STONE_END, C: () => <IntoStone at={W6(191.18)} end={STONE_END} />},
+    {id: 'P6-022a boulder', a: STONE_END, b: W6(209.00), C: at(STONE_END, Boulder)},
+  ] : [
+    {id: 'P6-020b into the stone', a: W6(191.18), b: W6(198.45), C: () => <IntoStone at={W6(191.18)} end={W6(198.45)} />},
+    {id: 'P6-021 river to sea', a: W6(198.45), b: W6(204.30), C: at(W6(198.45), DeltaIons)},
+    {id: 'P6-022a boulder', a: W6(204.30), b: W6(209.00), C: at(W6(204.30), Boulder)},
+  ]),
   {id: 'P6-022b crusher', a: W6(209.00), b: W6(211.35), C: at(W6(209.00), Crush)},
   {id: 'P6-023 spread -> field', a: W6(211.35), b: W6(217.84), C: at(W6(211.35), SpreadField)},
   // L133 re-take (path B wording): cut on "In the simulation", "It means", "That is", "and a civilisation"

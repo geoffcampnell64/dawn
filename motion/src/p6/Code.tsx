@@ -128,10 +128,8 @@ export const Termination: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(2041) + 18} y={yp(tAt(SIM_N, 2041)) - 30} t="without the releases" size={20} mono c="#E6DDD0" o={fade(s, C.temp - 0.2, C.temp + 0.4)} shadow />
     <Lab x={xp(2036.4)} y={yp(1.84) - 14} t="the warming they hold back" size={22} c="#F5D3A0" right o={fade(s, C.temp, C.temp + 0.6)} shadow />
     <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="releases from 2035, full scale by 2038" size={20} mono c="#E6DDD0" right o={relO * (1 - fade(s, C.map - 0.3, C.map))} shadow />
-    <Lab x={xp(SAI0) - 16} y={LIMB + 22} t="side effects mapped: rainfall · ozone layer" size={20} mono c="#E6DDD0" right o={fade(s, C.map - 0.2, C.map + 0.3) * (1 - fade(s, C.every - 0.3, C.every))} shadow />
     {/* "every release monitored": cut (text audit: L129 echo) */}
     {/* "the particles fall out within a year or two": cut (text audit: L129 echo) */}
-    <Lab x={1350} y={IY + 8} t="later: scaled down step by step as CO₂ falls" size={22} o={fade(s, C.scaled - 0.2, C.scaled + 0.3)} />
     <Lab x={1350} y={IY + 102} t="release level · illustrative, after the peak" size={16} mono c="#E6DDD0" o={fade(s, C.scaled, C.scaled + 0.4)} />
     <Lab x={xp(2038.2)} y={EY1 + 4} t="removals, growing" size={18} mono c={STEEL} right o={fade(s, C.rem - 0.2, C.grow)} shadow />
     <Lab x={xp(2025.5) - 14} y={ey(43.3) - 14} t="net CO₂ emissions" size={20} mono c="#E6DDD0" right o={fade(s, C.em - 0.4, C.em + 0.1)} shadow />
@@ -180,8 +178,7 @@ export const PactCooling: React.FC<{at: number}> = ({at}) => {
       {leaf(SPINE - LW - 10, 'INTERNATIONAL', 'keeps the takeoff under control', COOL, 1, <>
         {INTL.map((s, i) => clause(s, i, 1))}
         {clause('planetary cooling, run jointly', 5, w6, true)}
-        <div style={{position: 'absolute', left: 120, top: y6 + 44, fontFamily: F_MACHINE, fontSize: 21, color: INK, whiteSpace: 'nowrap', clipPath: `inset(0 ${100 * (1 - c1)}% 0 0)`}}>no single country sets the temperature</div>
-        <div style={{position: 'absolute', left: 120, top: y6 + 78, fontFamily: F_MACHINE, fontSize: 21, color: INK, whiteSpace: 'nowrap', clipPath: `inset(0 ${100 * (1 - c2)}% 0 0)`}}>or can switch it off</div>
+        {/* 14 Dec labels audit: the two lines under the clause ("no single country ...") are removed */}
         <svg width={LW} height={LH} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
           {Array.from({length: 7}, (_, i) => <Seal6 key={i} x={130 + i * 46} y={y6 + 150} k={smooth(u01(t, C.off - 0.25 + i * 0.07, C.off + 0.15 + i * 0.07))} />)}
           {tick > 0 && <text x={16} y={y6 + 26} fontFamily={F_NARRATOR} fontWeight={600} fontSize={32} fill={COOL} opacity={tick}>✓</text>}
@@ -189,10 +186,7 @@ export const PactCooling: React.FC<{at: number}> = ({at}) => {
       </>)}
       {leaf(SPINE + 10, 'DOMESTIC', 'shares what the takeoff produces', EMB.ember, 0.45, <>{DOM.map((s, i) => clause(s, i, 1))}</>)}
     </div>
-    <div style={{position: 'absolute', left: 110, top: 64}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 200, fontStretch: '125%', fontSize: 64, color: WHITE}}>The Pact</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST, marginTop: 6}}>this film's proposal</div>
-    </div>
+    {/* 14 Dec labels audit: the "The Pact / this film's proposal" title is removed */}
   </AbsoluteFill>;
 };
 

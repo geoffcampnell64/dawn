@@ -23,9 +23,9 @@ export const SunPeople: React.FC = () => {
       <Img src={staticFile('p4/blackmarble.jpg')} style={{position: 'absolute', left: X, top: Y + (15 / 180) * MH, width: MW, height: (133 / 180) * MH, opacity: lights, mixBlendMode: 'screen', filter: 'grayscale(1) brightness(2.4) contrast(1.5)'}} />
       <Svg>
         <g opacity={fade(s, C.sunniest - 0.1, C.sunniest + 0.3) * (1 - 0.5 * lights)}><Mark x={sx} y={sy} c="#FFF4D6" /><Mark x={ax} y={ay} c="#FFF4D6" /><Mark x={mx} y={my} c="#FFF4D6" />
-          <Tag x={sx} y={sy + 64} t="the sunniest land" size={32} c="#FFFFFF" anchor="middle" /></g>
+</g>{/* 14 Dec labels audit: "the sunniest land" / "where people live" removed; the marks stay */}
         <g opacity={fade(s, C.people - 0.1, C.people + 0.3)}><Mark x={ex} y={ey} c="#FFFFFF" /><Mark x={ix} y={iy} c="#FFFFFF" /><Mark x={cx} y={cy} c="#FFFFFF" /><Mark x={nx} y={ny} c="#FFFFFF" />
-          <Tag x={ex - 40} y={ey - 40} t="where people live" size={34} anchor="end" c="#FFFFFF" /></g>
+</g>
       </Svg>
     </AbsoluteFill>
     <DayTitle t={s < C.rarely - 0.2 ? 'Sunlight' : 'Sunlight, and people'} sub={s < C.rarely - 0.2 ? 'yearly sunshine on flat ground' : 'night lights, where people live, over the sunlight map'} />

@@ -81,12 +81,7 @@ export const Haze: React.FC<{at: number}> = ({at}) => {
     <Lab x={ML + MW - 10} y={MT + 14} t={k < 0.5 ? 'June-July 1991' : 'August-September 1991'} size={26} right shadow o={grow} />
     <Lab x={ML + MW - 10} y={MT + 50} t="haze measured by satellite" size={18} mono c="#E6DDD0" right shadow o={grow} />
     <Lab x={XL} y={YT - 64} t="20-25 km up" size={22} o={fade(s, at + 0.4, at + 1.0)} />
-    <Lab x={XL} y={YT - 34} t="the droplets send sunlight back" size={18} mono c="#E6DDD0" o={sun} />
-    <Lab x={XR + 8} y={ZT - 4} t="haze" size={16} mono c="#E6DDD0" o={grow} />
-    <Lab x={XL} y={YG + 14} t="the ash fell out within days" size={18} mono c="#AFB7C2" o={fade(s, at + 0.8, at + 1.4)} />
-    <div style={{position: 'absolute', left: ML + 24, top: MT + MH - 168, padding: '14px 22px', background: 'rgba(14,18,28,0.82)', opacity: cool}}>
-      <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 44, color: WHITE}}>about half a degree cooler</div>
-      <div style={{fontFamily: F_MACHINE, fontSize: 20, color: '#E6DDD0', marginTop: 4}}>global average, 1992</div></div>
+    {/* 14 Dec labels audit: removed (it repeated the narration) */}
     <Caption t="Aerosol: NASA SAGE II, 1020 nm optical depth (NASA Earth Observatory), redrawn · SO₂: Bluth et al. 1992 · cooling: Hansen et al. 1992; USGS Fact Sheet 113-97" o={fade(s, at, at + 0.4)} since={s - at} />
   </AbsoluteFill>;
 };
