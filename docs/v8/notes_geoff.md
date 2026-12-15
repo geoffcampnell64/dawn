@@ -50,3 +50,4 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Catastrophe burst: 6 ticks, no tick on the cut-in (my call; matches the cold-open rule). Room tone under code-built scenes: yes (Geoff, 16 Dec).
 - Anthropic "Evidence from scaling agents" (15 Dec 2026): Geoff approved on-screen changes 1-4 (43,000 agents bar on A13; L41 "over 10 workweeks to read"; A13 caption "restated by the Anthropic Institute"; checks on A12b and the staff numbers), fix the staff numbers, and add a paper shot of the report. L27 unchanged.
 - Final mix level for the Astra B-roll stem: 0 dB (alone it passes the voice check with 0 FAIL; +3 dB gave 11). Recheck the full background at assembly; drop to -3 dB if needed.
+- Final delivery (Geoff, 16 Dec): master only, no 720p/960; HEVC (x265 slower, CRF 20, 10-bit), AAC 256k.

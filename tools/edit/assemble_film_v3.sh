@@ -159,13 +159,16 @@ ln="loudnorm=I=$LI:TP=$LTP:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$
 # pass 2: one continuous encode
 bash render_queue/cpu_gate.sh
 nice -n 5 ffmpeg -v error -y "${inputs[@]}" -filter_complex "${graph};[a]${ln},aresample=48000[an]" -map "$VOUT" -map "[an]" \
-  -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart $OUT/Dawn_master_$stamp.mp4
+  ${VENC:--c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p} -c:a aac -b:a 256k -movflags +faststart $OUT/Dawn_master_$stamp.mp4   # v3.8: VENC overrides (FINAL: x265 slow 10-bit)
 M=$OUT/Dawn_master_$stamp.mp4
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $M | tr -d ',[:space:]')
+if [ "${NO_PROXIES:-0}" = 0 ]; then   # v3.8: NO_PROXIES=1 skips the 720p and 960 copies (Geoff: final master only)
 # one-file 720p for sending (target ~370 MB total)
 vb=$(python3 -c "print(int(370e6*8/$dur/1000)-112)")k
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 1 -passlogfile $OUT/_p2 -preset medium -an -f null /dev/null
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=1280:-2 -c:v libx264 -b:v $vb -pass 2 -preset medium -passlogfile $OUT/_p2 -c:a aac -b:a 112k -movflags +faststart $OUT/Dawn_${stamp}_720p.mp4
 rm -f $OUT/_p2* $OUT/_foley_*.wav $OUT/_music_*.wav $OUT/_light_*.wav $OUT/_foley_$stamp.flac $OUT/_music_$stamp.flac $OUT/_light_$stamp.flac $OUT/_astra_*_$stamp.flac   # v3.7: stems are FLAC; placement logs (_astra_*.csv/.log) and the background stem stay
 nice -n 5 ffmpeg -v error -y -i $M -vf scale=960:-2 -c:v libx264 -crf 29 -preset veryfast -c:a aac -b:a 96k -movflags +faststart $OUT/Dawn_${stamp}_960.mp4
+fi
+rm -f $OUT/_p2* $OUT/_foley_*.wav $OUT/_music_*.wav $OUT/_light_*.wav   # v3.8: stems cleaned with or without proxies
 echo "done $M ${dur}s" | tee -a $OUT/manifest_$stamp.txt

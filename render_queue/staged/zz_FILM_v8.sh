@@ -36,4 +36,4 @@ python3 -I tools/sfx/build_light_mute_v8.py review/astra/v8_graphics/light_mute_
 MUSIC_CUES=music/cues_v1.json MUSIC_PRE=review/music/stems/music_v8.wav MUSIC_TARGET=15 LIGHT_SFX=1 \
 LIGHT_MUTE=review/astra/v8_graphics/light_mute_v8.csv ASTRA=1 CLOCK_SHIFT=review/v8/p7_vo_shift.json \
 ASTRA_TRIMS=review/v8/mix_trims_v8.json CONTRAST_EXCEPT=review/v8/contrast_except_v8.json MUSIC_LEN_TOL=0.05 \
-LOUD_I=-14 LOUD_TP=-1 FILM_GRAIN=0 bash tools/edit/assemble_film_v3.sh
+LOUD_I=-14 LOUD_TP=-1 FILM_GRAIN=0 NO_PROXIES=1 VENC="-c:v libx265 -preset slower -crf 20 -pix_fmt yuv420p10le -tag:v hvc1 -x265-params aq-mode=3:log-level=error" bash tools/edit/assemble_film_v3.sh
