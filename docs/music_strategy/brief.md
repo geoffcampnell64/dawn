@@ -40,7 +40,8 @@ Geoff: the voice must always be easy to hear, "like the contrast guidelines for 
 - During speech: music plus Foley at least 20 dB below the voice in momentary loudness (400 ms windows), checked word by word. Foley hits of up to about 2 s are the allowed exception (so the coin and explode hits still land); sustained Foley under speech follows the rule.
 - **Carve, don't just turn down:** while he speaks, the music gives way in the speech-intelligibility band (about 1-4 kHz, where consonants live) more than elsewhere, so it keeps its low body and high air at a usable level. Composition helps too: under speech, prompts ask for low and high register material with no busy midrange.
 - Keep the voice itself steady: a narrow loudness range for the narration, so quiet words don't drop under the bed.
-- A checker (to build: tools/edit/contrast_check.py) reads the voice and the music/Foley stems, measures the contrast for every word and lists every spot under 20 dB, like a contrast checker for colours. A listening test plays the mix with a recorded loud-environment background (a real recording, used only for testing, never in the film).
+- Baseline (15 Dec): the three vibe previews sat a median 14 dB (A), 18 dB (B) and 14 dB (C) under the voice, with the worst 5% at about 8-9 dB. They fail the 20 dB rule; the score mix must duck and carve harder while he speaks.
+- A checker (built: tools/edit/contrast_check.py) reads the voice and the music/Foley stems, measures the contrast for every word and lists every spot under 20 dB, like a contrast checker for colours. A listening test plays the mix with a recorded loud-environment background (a real recording, used only for testing, never in the film).
 - Delivery loudness stays YouTube's -14 LUFS integrated, true peak -1 dBTP.
 
 ## Hard rules
