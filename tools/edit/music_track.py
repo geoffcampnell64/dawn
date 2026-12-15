@@ -56,7 +56,7 @@ for line in open(man):
         except ValueError: continue
         starts[p[0]], files[p[0]], durs[p[0]] = t, p[1], d; t += d
 FILM = t
-tmp = Path(tempfile.mkdtemp())
+tmp = Path(tempfile.mkdtemp()); import atexit, shutil; atexit.register(shutil.rmtree, tmp, True)   # v8b: the prep cache is ~1 GB; never leave it behind
 
 def pcm(path, ss=None, dur=None):
     cmd = ['ffmpeg', '-v', 'error'] + (['-ss', str(ss)] if ss is not None else []) + (['-t', str(dur)] if dur else []) + \

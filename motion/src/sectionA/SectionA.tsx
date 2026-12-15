@@ -8,15 +8,16 @@ import {Blackboard} from './Blackboard';
 import {CubeField} from './CubeField';
 import {CubeZone} from './CubeZone';
 import {PaperA10, PaperA12} from './PaperPages';
-import {ChartMetr, ChartShare, ChartWeeks} from './Charts';
+import {ChartMetr, ChartWeeks} from './Charts';
 import {FeedbackLoop} from './FeedbackLoop';
 import {A14Chips, A16Copies} from './Chips';
 import {GoodCard} from './GoodCard';
+import {ShareA13} from './InstitutePage';
 import {A_TOTAL, AUDIO, Cue, Shot, SHOTS} from './warpA';
 
 const COMP: Record<string, React.FC> = {
   'A03-cubezone': CubeZone, 'A02-blackboard': Blackboard, 'A04-field': () => <CubeField part="L5" />, 'A09-field': () => <CubeField part="L7" />,
-  'A10-paper': PaperA10, 'A11-metr': ChartMetr, 'A12-paper': PaperA12, 'A13-share': ChartShare, 'A15-weeks': ChartWeeks, 'A17-loop': FeedbackLoop,
+  'A10-paper': PaperA10, 'A11-metr': ChartMetr, 'A12-paper': PaperA12, 'A13-share': ShareA13, 'A15-weeks': ChartWeeks, 'A17-loop': FeedbackLoop,
   'A14-chips': A14Chips, 'A16-copies': A16Copies, 'A18-good': GoodCard,
 };
 // paced narration (12 Dec, tools/vo/pace_all.py): timeline.json is the v08 cut on the old clock; warpA.ts maps it (and the voice,

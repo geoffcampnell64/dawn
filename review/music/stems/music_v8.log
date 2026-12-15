@@ -1,58 +1,48 @@
-P1-1       SECTION-A  at film    53.67 s  gain  -12.6 dB  median  15.5 dB  fails 0  rider  3.8 dB
-P1-2       SECTION-A  at film    99.79 s  gain  -14.0 dB  median  16.7 dB  fails 0  rider  4.4 dB
-P1-3       SECTION-B  at film   238.33 s  gain   -6.7 dB  median  20.1 dB  fails 0  rider  5.0 dB
+P1-1       SECTION-A  at film    53.67 s  gain  -12.6 dB  median  15.6 dB  fails 0  rider  3.8 dB
+P1-2       SECTION-A  at film    99.79 s  gain  -14.0 dB  median  16.8 dB  fails 0  rider  4.4 dB
+P1-3       SECTION-B  at film   238.33 s  gain   -6.7 dB  median  20.1 dB  fails 0  rider  4.9 dB
 P1-4       SECTION-C  at film   345.36 s  gain  -10.7 dB  median  16.1 dB  fails 0  rider  5.9 dB
 P1-5       SECTION-C  at film   444.10 s  gain  -14.4 dB  median  15.2 dB  fails 0  rider  0.0 dB
 P2-7       P2B        at film   984.52 s  gain   +6.2 dB  median  18.8 dB  fails 0  rider  3.8 dB
-P2-1       P2A        at film   454.67 s  gain  -12.7 dB  median  23.5 dB  fails 0  rider  5.1 dB
-P2-2       P2A        at film   512.77 s  gain  -11.6 dB  median  15.3 dB  fails 0  rider  1.5 dB
+P2-1       P2A        at film   454.67 s  gain  -12.7 dB  median  23.4 dB  fails 0  rider  5.1 dB
+P2-2       P2A        at film   512.77 s  gain  -11.6 dB  median  15.2 dB  fails 0  rider  1.5 dB
 P2-3       P2A        at film   582.23 s  gain  -10.7 dB  median  16.2 dB  fails 0  rider  4.7 dB
 P2-4       P2B        at film   682.61 s  gain  -13.5 dB  median  15.9 dB  fails 0  rider  2.7 dB
-P2-5       P2B        at film   739.51 s  gain  -15.8 dB  median  20.2 dB  fails 0  rider  5.2 dB
+P2-5       P2B        at film   739.51 s  gain  -15.8 dB  median  20.1 dB  fails 0  rider  5.2 dB
 P2-6       P2B        at film   889.97 s  gain  -11.6 dB  median  17.0 dB  fails 0  rider  5.5 dB
-P3-1       P3A        at film   993.67 s  gain   -9.4 dB  median  19.4 dB  fails 0  rider  5.0 dB
-P3-2       P3A        at film  1050.55 s  gain  -13.6 dB  median  19.7 dB  fails 0  rider  5.0 dB
+P3-1       P3A        at film   993.67 s  gain   -9.4 dB  median  19.4 dB  fails 0  rider  5.1 dB
+P3-2       P3A        at film  1050.55 s  gain  -13.6 dB  median  19.7 dB  fails 0  rider  5.1 dB
 P3-3       P3A        at film  1158.01 s  gain  -14.4 dB  median  16.4 dB  fails 0  rider  4.6 dB
-P3-4       P3B        at film  1212.91 s  gain   -4.7 dB  median  17.8 dB  fails 0  rider  5.0 dB
+P3-4       P3B        at film  1212.91 s  gain   -4.7 dB  median  17.8 dB  fails 0  rider  5.1 dB
 P3-5       P3B        at film  1281.44 s  gain  -14.4 dB  median  16.2 dB  fails 0  rider  4.5 dB
-P3-6       P3B        at film  1387.47 s  gain  -12.6 dB  median  16.9 dB  fails 0  rider  2.8 dB
-P3-7       P3B        at film  1474.25 s  gain   -9.3 dB  median  18.3 dB  fails 0  rider  3.9 dB
-P4-2       P4         at film  1719.42 s  gain   -3.6 dB  median  31.8 dB  fails 0  rider  5.0 dB
+P3-6       P3B        at film  1387.47 s  gain  -12.6 dB  median  17.0 dB  fails 0  rider  2.8 dB
+P3-7       P3B        at film  1474.25 s  gain   -9.3 dB  median  18.2 dB  fails 0  rider  3.8 dB
+P4-2       P4         at film  1719.42 s  gain   -3.6 dB  median  31.9 dB  fails 0  rider  4.9 dB
 P4-S       P4         at film  1493.71 s  gain  -15.4 dB  median  19.7 dB  fails 0  rider  5.0 dB
-P4-1a      P4         at film  1533.96 s  gain  -11.6 dB  median  16.1 dB  fails 0  rider  1.5 dB
+P4-1a      P4         at film  1533.96 s  gain  -11.6 dB  median  16.1 dB  fails 0  rider  1.6 dB
 P4-1b      P4         at film  1563.70 s  gain  -11.6 dB  median  16.0 dB  fails 0  rider  3.4 dB
 P5-2a      P5         at film  1881.92 s  gain  -13.5 dB  median  16.2 dB  fails 0  rider  4.0 dB
 P5-2b      P5         at film  1938.81 s  gain  -13.5 dB  median  15.1 dB  fails 0  rider  4.0 dB
-P5-3       P5         at film  2034.30 s  gain   -6.0 dB  median  25.9 dB  fails 0  rider  5.0 dB
-P5-S       P5         at film  1772.04 s  gain   +5.0 dB  median  43.4 dB  fails 0  rider  9.7 dB
-P5-1       P5         at film  1808.89 s  gain  -14.4 dB  median  15.7 dB  fails 0  rider  1.8 dB
+P5-3       P5         at film  2034.30 s  gain   -6.0 dB  median  25.9 dB  fails 0  rider  5.1 dB
+P5-S       P5         at film  1772.04 s  gain   +5.0 dB  median  43.3 dB  fails 0  rider  9.7 dB
+P5-1       P5         at film  1808.89 s  gain  -14.4 dB  median  15.7 dB  fails 0  rider  1.9 dB
 P6-1       P6         at film  2090.62 s  gain  -10.7 dB  median  15.7 dB  fails 0  rider  4.8 dB
-P6-2       P6         at film  2171.35 s  gain  -10.2 dB  median  15.7 dB  fails 0  rider  4.7 dB
+P6-2       P6         at film  2171.35 s  gain  -10.2 dB  median  15.6 dB  fails 0  rider  4.8 dB
 P6-3       P6         at film  2285.52 s  gain  -11.6 dB  median  16.5 dB  fails 0  rider  2.9 dB
 P7-1       P7         at film  2351.25 s  gain   -4.1 dB  median  16.1 dB  fails 0  rider  5.3 dB
 P7-2       P7         at film  2448.87 s  gain  -13.5 dB  median  15.9 dB  fails 0  rider  3.7 dB
-P7-3a      P7         at film  2548.35 s  gain  -13.5 dB  median  15.5 dB  fails 0  rider  5.2 dB
-P7-3-OPEN  P7         at film  2582.19 s  gain  -15.4 dB  median  14.9 dB  fails 0  rider  0.0 dB
-P7-3b      P7         at film  2591.99 s  gain  -13.5 dB  median  17.5 dB  fails 0  rider  0.0 dB
-stinger S4@P6: not placed (no HD12 hold (Geoff, 15 Dec: no holds); the fallback is the named lift +3 dB in P6 233.51-233.99)
-bed duck for S1@B: SECTION-B 62.20-69.70 -6.0 dB (ramps 1.20 s)
-bed duck for S4@P2B: P2B 70.90-76.40 -5.0 dB (ramps 1.20 s)
-bed duck for S5@P3B: P3B 214.00-220.50 -3.0 dB (ramps 1.00 s)
-S1@B       SECTION-B  at film   278.03 s (62.20-69.70)  gap   gain  -11.8 dB  vref -22.8 LUFS, bed -40.8, cap -37.8, fader -2.8..+0.0 dB, tail -0.0 dB from 64.60  rider  0.0 dB
-S2a@C      SECTION-C  at film   438.26 s (94.30-100.64)  under gain   -6.5 dB  median 15.5 dB  rider  0.5 dB
-S2b@P2A    P2A        at film   551.07 s (96.40-100.34)  swell gain  -27.8 dB  vref -23.9 LUFS, 21 -> 15 dB under from 98.27 to 98.95, stop 100.340  rider  0.0 dB
-S3@P2A     P2A        at film   571.27 s (116.60-120.40)  gap   gain  -31.0 dB  vref -22.9 LUFS, bed -40.9 (dry: voice - target), cap -37.9, fader +0.0..+0.0 dB, tail -0.0 dB from 119.54  rider  0.0 dB
-S4@P2B     P2B        at film   752.15 s (70.90-76.40)  gap   gain  -25.2 dB  vref -24.4 LUFS, bed -43.4, cap -40.4, fader +0.0..+0.5 dB, tail -0.0 dB from 73.99  rider  0.0 dB
-S5@P3B     P3B        at film  1423.25 s (214.38-220.78)  under gain   -9.5 dB  median 17.1 dB  rider  3.2 dB
-S3@P5      P5         at film  1936.04 s (164.00-167.30)  gap   gain  -26.7 dB  vref -24.2 LUFS, bed -37.1, cap -34.1, fader -0.4..+0.0 dB, tail -0.0 dB from 166.77  rider  0.0 dB
-gap ride pass 1: 102 sentence ends ridden (of 301), deepest -8.8 dB, highest +19.8 dB
-gap ride pass 2: 42 sentence ends ridden (of 301), deepest -1.4 dB, highest +8.2 dB
-gap ride pass 3: 4 sentence ends ridden (of 301), deepest +0.0 dB, highest +1.9 dB
-Foley mech_actuator.wav: music down 17.5 dB in its window
-Foley mech_panel.wav: music down 25.0 dB in its window
-Foley seg2_c12.wav: music down 16.1 dB in its window
-Foley seg3_p2b.wav: music down 12.9 dB in its window
-Foley seg4_p3b.wav: music down 11.7 dB in its window
-Foley seg5_p7.wav: music down 18.4 dB in its window
-review/music/stems/music_v8.wav 2615.958 s
-exit 0
+[aost#0:0/pcm_s16le @ 0x560e22760840] Error submitting a packet to the muxer: No space left on device
+[out#0/wav @ 0x560e226f4b80] Error muxing a packet
+[out#0/wav @ 0x560e226f4b80] Error writing trailer: No space left on device
+[out#0/wav @ 0x560e226f4b80] Error closing file: No space left on device
+Traceback (most recent call last):
+  File "/home/user/Dawn/tools/edit/music_track.py", line 168, in <module>
+    cut = ride(voice, tmp / 'b.wav')
+  File "/home/user/Dawn/tools/edit/music_track.py", line 135, in ride
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', str(bed_wav)], input=x.tobytes(), check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '/tmp/tmpfm65ce3w/b.wav']' returned non-zero exit status 228.
+exit 1

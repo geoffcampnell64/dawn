@@ -25,7 +25,8 @@ import {NetSphere} from './abstract/NetSphere';
 import {SectionA, SECTION_A_FRAMES} from './sectionA/SectionA';
 import {SectionB, SECTION_B_FRAMES} from './sectionB/SectionB';
 import {SectionC, SECTION_C_FRAMES} from './sectionC/SectionC';
-import {ChartMetr, ChartShare, ChartWeeks} from './sectionA/Charts';
+import {ChartMetr, ChartWeeks} from './sectionA/Charts';
+import {ShareA13} from './sectionA/InstitutePage';
 import {PaperA10, PaperA12} from './sectionA/PaperPages';
 import {FeedbackLoop} from './sectionA/FeedbackLoop';
 import {CubeField} from './sectionA/CubeField';
@@ -89,7 +90,7 @@ export const Root: React.FC = () => (
     <Composition id="SECTION-B" component={SectionB} durationInFrames={SECTION_B_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="SECTION-C" component={SectionC} durationInFrames={SECTION_C_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="A11-metr" component={ChartMetr} durationInFrames={Math.round(9.6 * FPS)} fps={FPS} width={W} height={H} />
-    <Composition id="A13-share" component={ChartShare} durationInFrames={Math.round(7.9 * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="A13-share" component={ShareA13} durationInFrames={256} fps={FPS} width={W} height={H} />
     <Composition id="A15-weeks" component={ChartWeeks} durationInFrames={Math.round(11.5 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A10-paper" component={PaperA10} durationInFrames={Math.round((16.54 - 4.8) * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="A12-paper" component={PaperA12} durationInFrames={Math.round(14.24 * FPS)} fps={FPS} width={W} height={H} />

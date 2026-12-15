@@ -21,6 +21,7 @@ import {buildPerson, drawPerson} from '../abstract/People';
 import {Caption, DRIFT, EMB, MIST, WHITE, hash, pcue, smooth, u01} from './kit';
 import {drawCreature as drawCreatureN, makeCreature} from './Creature';
 import {spotPool, spotlight} from './Unseen';
+import {SRC_SCALING_AGENTS} from '../credits';
 
 const L = 2330;
 const mono = (x: number, y: number, s: string, col: string, o: number, size = 24, extra: React.CSSProperties = {}) => o > 0.005 &&
@@ -113,7 +114,7 @@ export const Leaked: React.FC<{at: number}> = ({at}) => {
 export const readCues = () => ({anth: pcue('L41', 'Anthropic', 2), read: pcue('L41', 'read'), little: pcue('L41', 'little'), agents: pcue('L41', 'agents'), some: pcue('L41', 'Some', 2)});
 const P11 = {x: 0, y: 0, w: 1200, rot: -0.9}, s11 = P11.w / 1800;
 const RK = 1.02, RX = P11.x + 212 * s11 + (960 - 70) / RK, RY = P11.y + 1021 * s11 + 70 / RK;
-const BOX = {x: 1110, y: 215, w: 700, h: 430};
+const BOX = {x: 1110, y: 310, w: 700, h: 335};               // v8: 95 px lower (was y 215, h 430) for the three-line measured header under the caption
 export const ReadLittle: React.FC<{at: number; dur?: number}> = ({at, dur}) => {
   const f = useCurrentFrame(), t = at + f / FPS;
   const c = useMemo(readCues, []);
@@ -148,7 +149,12 @@ export const ReadLittle: React.FC<{at: number; dur?: number}> = ({at, dur}) => {
     pages={[{src: 'p2a/paper_align_dec26_p11.png', ph: L, ...P11, hl: [{x: 622, y: 1021, w: 897, h: 41, t: c.read - 0.1, d: 0.9}]}]}
     cam={[{t: at, x: RX - 6, y: RY, k: RK}, {t: at + 8, x: RX + 6, y: RY, k: RK}]}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
-    {mono(BOX.x, BOX.y - 56, 'what its AI agents do', '#A6CFDD', panel, 28)}
-    <Caption tr maxW={590} t="Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · stream and reader: illustrative" o={smooth(u01(t, at + 0.3, at + 0.8))} since={t - at - 0.3} />
+    {/* v8 (Geoff 15 Dec): the illustrative header 'what its AI agents do' becomes the measured line (The Anthropic Institute, 15 Dec 2026,
+        p. 20: "in May 2026, an engineer would need over 10 workweeks to read what their agents write in one workweek"): the agents'
+        writing in their cool ink, the reading in the reader's ember; the stream and the reader stay illustrative */}
+    {mono(BOX.x, BOX.y - 112, 'May 2026 · one workweek of', '#A6CFDD', panel, 26)}
+    {mono(BOX.x, BOX.y - 78, "an engineer's agents' writing", '#A6CFDD', panel, 26)}
+    {mono(BOX.x, BOX.y - 44, '· over 10 workweeks to read', EMB.hot, panel, 26)}
+    <Caption tr maxW={590} t={`Anthropic, Alignment Risk Update: December 2026 (10 Dec), p. 11 · ${SRC_SCALING_AGENTS}, p. 20 · stream and reader: illustrative`} o={smooth(u01(t, at + 0.3, at + 0.8))} since={t - at - 0.3} />
   </PaperTable>;
 };

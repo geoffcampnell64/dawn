@@ -350,10 +350,10 @@ const valAt = (x: number) => { for (let i = 1; i < LEAD.length; i++) if (x <= LE
 const arrive = (x: number) => { let lo = H0, hi = H2; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (headAt(m) >= x - 1e-6) hi = m; else lo = m; } return hi; };
 const CODE = {range: {x: mo(2025, 2), lo: 1, hi: 4, t: 0.25}, may: {x: mo(2026, 5), v: 80, t: 0.9}, nov: {x: mo(2026, 11), v: 90, t: 1.15}};
 const TODAY_X = 2026 + 11 / 12 + 9 / 365;
-// bars: one linear scale (px per person / agent), 0.04 until the agent bar rises, then zooming out to K_END so 43,000 fits (top ~y 330)
+// bars: one linear scale (px per person / agent), 0.04 until the agent bar rises, then zooming out to K_END so 43,000 fits (top y 380, its label clear of the caption)
 const HC_BW = 92, HC_X = [1330, 1490], HC_T = [6.39, 6.69], HC_RISE = 0.45;   // staff bars on "start" and "of twenty"
 const HEAD = [{n: 2900, date: 'Feb 2026'}, {n: 5300, date: 'Sep 2026'}];
-const AG = {n: 43000, x: 1744, t: 7.03, rise: 0.9}, K0 = 0.04, K_END = 500 / AG.n, AG_INK = '#A6CFDD';   // on "twenty-six"
+const AG = {n: 43000, x: 1744, t: 7.03, rise: 0.9}, K0 = 0.04, K_END = 450 / AG.n, AG_INK = '#A6CFDD';   // on "twenty-six"
 export const ChartShare: React.FC<{t0?: number}> = ({t0 = A13_CUT}) => {
   const frame = useCurrentFrame(), s = t0 + frame / FPS;
   const g = s < H0 ? 0 : 1, headX = headAt(s), headV = valAt(headX);
