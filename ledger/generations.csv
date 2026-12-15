@@ -391,3 +391,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,SFX-bubbling_flow,elevenlabs-api,eleven_text_to_sound_v3,light foley (4.0 s),44,pending
 2026-12-15,SFX-phone_tap,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
 2026-12-15,SFX-grit_crunch,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.6 s),7,pending
+2026-12-15,P4-S+P4-1,elevenlabs-api,music_v2_5,P4-S+P4-1.json (156 s),no cost header,pending
+2026-12-15,P2-6,elevenlabs-api,music_v2_5,P2-6.json (90 s),no cost header,pending

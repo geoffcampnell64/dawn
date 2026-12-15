@@ -1,6 +1,7 @@
 """Build the film-length music track from the score cues (mixing only: every sound is an ElevenLabs file; this script only
 places, levels, carves and fades them, as an editor would). r3 mix design with Geoff's 18 dB:
   - per cue: a slow rider narrows the cue's own loudness range (loudnorm LRA 7, then a 1 s / 2.5 s compressor);
+  - a safety rider pulls the music down only where it would come within 12 dB of the voice (1 s / 2.5 s, max 10 dB);
   - one fixed gain per cue, chosen so the median under-speech contrast (tools/edit/contrast_check.py) is TARGET dB;
   - the carve: while he speaks, the 1-4 kHz band of the music ducks harder (sidechain from the section's own audio);
   - Foley features: inside each Foley window the music is held at least FOLEY_GAP dB under the Foley's level;
@@ -47,13 +48,41 @@ def bed(voice_wav, music, off, dur, gain, fi, fo, path):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voice_wav), '-i', str(music), '-filter_complex', g, '-map', '[o]',
                     '-t', str(dur), str(path)], check=True)
 
+def ebur(path):
+    err = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(path), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    f = lambda x: -120.0 if 'inf' in x else float(x)
+    return np.array([(f(m.group(1)), f(m.group(2))) for m in re.finditer(r'M:\s*(-?[\d.]+|-inf)\s+S:\s*(-?[\d.]+|-inf)', err)])
+
+RIDE_FLOOR, RIDE_MAX = 12.0, 10.0
+def ride(voice_wav, bed_wav):
+    """The safety rider (r3 strategy): where the music would come within RIDE_FLOOR dB of the voice while he speaks, pull it down
+    smoothly (1 s attack, 2.5 s release, at most RIDE_MAX dB); elsewhere the music is untouched. Returns the deepest cut in dB."""
+    V, B = ebur(voice_wav), ebur(bed_wav)
+    n = min(len(V), len(B))
+    if n == 0: return 0.0
+    V, B = V[:n], B[:n]
+    loud = np.sort(V[V[:, 0] > -70, 0]); ref = loud[int(len(loud) * 0.9)] if len(loud) else -20
+    speak = (V[:, 0] > ref - 10) & (V[:, 1] > -70)
+    deficit = np.where(speak, np.clip(RIDE_FLOOR - (V[:, 1] - B[:, 0]), 0, RIDE_MAX), 0.0)
+    g = np.zeros(n); a, r = 1 - np.exp(-0.1 / 0.3), 1 - np.exp(-0.1 / 2.5)   # 100 ms frames; reaches the cut within about 1 s
+    look = np.maximum.accumulate(deficit[::-1])[::-1]  # placeholder for shape
+    for i in range(n):
+        tgt = max(deficit[i:i + 8].max(), 0)            # look ahead 0.8 s so the dip is in place before the loud spot
+        g[i] = (g[i - 1] if i else 0) + ((a if tgt > (g[i - 1] if i else 0) else r) * (tgt - (g[i - 1] if i else 0)))
+    if g.max() < 0.3: return 0.0
+    x = pcm(bed_wav); t = np.arange(len(x)) / SR
+    env = 10 ** (-np.interp(t, np.arange(n) * 0.1, g) / 20)
+    x *= env[:, None].astype(np.float32)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', str(bed_wav)], input=x.tobytes(), check=True)
+    return float(g.max())
+
 def contrast(voice_wav, bed_wav):
     r = subprocess.run(['python3', '-I', str(ROOT / 'tools/edit/contrast_check.py'), str(voice_wav), str(bed_wav)], capture_output=True, text=True).stdout
     m = re.search(r'median ([-0-9.]+) dB', r)
     return (float(m.group(1)) if m else None), r
 
 buf = np.zeros((int(round(FILM * SR)) + SR, 2), np.float32)
-report = []; GAINS = {}   # gain_group -> gain (pieces of one cue share one level)
+report = []; GAINS = {}; SHARED = set()   # gain_group -> gain (pieces of one cue share one level)
 for c in json.load(open(cues_f)):
     sec = c['section']
     if sec not in starts: print('skip (section not in manifest)', c['cue']); continue
@@ -62,7 +91,7 @@ for c in json.load(open(cues_f)):
     s0, dur = c['start_s'], min(c['dur_s'], durs[sec] - c['start_s'])
     voice = tmp / f"v_{c['cue']}.wav"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s0), '-t', str(dur), '-i', str(ROOT / files[sec]), '-vn', '-ac', '2', '-ar', str(SR), str(voice)], check=True)
-    lo, hi, gain, med, rep = -36.0, 12.0, -10.0, None, ''
+    lo, hi, gain, med, rep = -36.0, 24.0, -10.0, None, ''
     grp = c.get('gain_group')
     if grp in GAINS:
         gain = GAINS[grp]; bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav'); med, rep = contrast(voice, tmp / 'b.wav')
@@ -73,10 +102,17 @@ for c in json.load(open(cues_f)):
         if abs(med - TARGET) < 0.4: break
         lo, hi = (gain, hi) if med > TARGET else (lo, gain)
     if grp and grp not in GAINS: GAINS[grp] = gain
+    cut = ride(voice, tmp / 'b.wav')
+    if cut > 6.0 and grp not in SHARED:   # a written peak needs more than 6 dB of riding: bring the whole cue down instead
+        gain -= cut - 6.0; GAINS[grp] = gain
+        bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav')
+        cut = ride(voice, tmp / 'b.wav')
+    SHARED.add(grp)
+    if cut: med, rep = contrast(voice, tmp / 'b.wav')
     x = pcm(tmp / 'b.wav'); i = int(round((starts[sec] + s0) * SR))
     buf[i:i + len(x)] += x[:len(buf) - i]
     fails = re.search(r'FAIL \(over 2 s under [0-9.]+ dB\): (\d+)', rep or '')
-    report.append(f"{c['cue']:10s} {sec:10s} at film {starts[sec] + s0:8.2f} s  gain {gain:+6.1f} dB  median {med if med is not None else float('nan'):5.1f} dB  fails {fails.group(1) if fails else '-'}")
+    report.append(f"{c['cue']:10s} {sec:10s} at film {starts[sec] + s0:8.2f} s  gain {gain:+6.1f} dB  median {med if med is not None else float('nan'):5.1f} dB  fails {fails.group(1) if fails else '-'}  rider {cut:4.1f} dB")
     print(report[-1], flush=True)
 
 def window_rms_db(x):

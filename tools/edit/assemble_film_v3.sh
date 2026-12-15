@@ -40,7 +40,8 @@ fi
 # MUSIC_TARGET dB under the voice, default 18, Geoff; the 1-4 kHz carve; Foley kept on top; no music in the crescendo, COIN-END
 # or OPENING) and mixes it in before loudness normalisation, beside the Foley.
 if [ -n "${MUSIC_CUES:-}" ]; then
-  python3 -I tools/edit/music_track.py $OUT/manifest_$stamp.txt "$MUSIC_CUES" $OUT/_music_$stamp.wav --target ${MUSIC_TARGET:-18} | tee -a $OUT/manifest_$stamp.txt
+  if [ -n "${MUSIC_PRE:-}" ]; then cp "$MUSIC_PRE" $OUT/_music_$stamp.wav; echo "music: prebuilt $MUSIC_PRE" >> $OUT/manifest_$stamp.txt   # built ahead on the same section lengths
+  else python3 -I tools/edit/music_track.py $OUT/manifest_$stamp.txt "$MUSIC_CUES" $OUT/_music_$stamp.wav --target ${MUSIC_TARGET:-18} | tee -a $OUT/manifest_$stamp.txt; fi
   inputs+=(-i $OUT/_music_$stamp.wav); FX="${FX:+$FX;}[$((n+XN)):a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[mu]"; XS="$XS[mu]"; XN=$((XN+1))
 fi
 # v3.5 (15 Dec): the light Foley (cubes, paper, charts, whooshes; ElevenLabs library sfx/light/lib, spotting sfx/light/spotting_*.csv)

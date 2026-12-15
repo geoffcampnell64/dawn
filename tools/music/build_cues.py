@@ -6,7 +6,7 @@ Usage: python3 -I tools/music/build_cues.py [OUT.json]"""
 import glob, json, re, sys
 from pathlib import Path
 ROOT = Path('/home/user/Dawn'); OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'music/cues_v1.json'
-PICK = {'P1-4': 'v1'}   # 15 Dec: P1-4 v1 measured brighter than v2 (43 vs 35)
+PICK = {'P1-4': 'v1', 'P2-6': 'v1'}   # 15 Dec: P1-4 v1 brighter than v2; P2-6 v2 and v3 both have a silent hole (12 s), v1 is whole
 DROP = {'P4-1': (27.10, 36.43), 'P5-2': (48.66, 56.89)}   # take seconds cut to silence (spliced back in at the sync)
 
 def take(plan):

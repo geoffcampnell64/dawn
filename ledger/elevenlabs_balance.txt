@@ -1,2 +1,3 @@
 2026-12-15 balance before pilot: 75791 (Geoff)
 2026-12-15 balance after pilot + 2 L1 voice takes: 74811 (Geoff). Pilot 63 s music + 114 voice chars = 980 credits -> music ~825 credits/min
+2026-12-15 balance after the score + SFX library: 36500 (Geoff). Spent 38311 since 74811: ~876 SFX, ~37.4k music (~44 min incl. retakes and the reset attempt) -> ~850 credits/min
