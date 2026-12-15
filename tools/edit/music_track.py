@@ -301,6 +301,11 @@ def stingers(spec_f):
                 pk = M2[(t2 >= th) & (t2 <= ts - 0.15)]
                 gp = (vp + s['peak_db'] + lift) - float(np.median(pk))      # the swell's own offset from the sustain gain
                 apply_env(path, [0, tr - 0.02, tr, th, ts - 0.15, ts + 0.35, dur + 1], [gp, gp, gp + s['rise_from_db'], gp, gp, 0, 0])
+                if s.get('flatten'):                      # 16 Dec: a slow fader holds the sustain at its median (the take breathes about 10 dB every 6 s)
+                    M3 = ebur(path)[:, 0]; t3 = (np.arange(len(M3)) + 1) * 0.1 - 0.2
+                    f3 = np.clip((vs + s['sustain_db'] + lift) - M3, -s.get('flatten_cut', 10.0), s.get('flatten_boost', 3.0))
+                    f3 = np.where((t3 >= ts + 0.35) & (t3 <= dur - fo - 0.3), f3, 0.0); f3 = np.convolve(f3, np.ones(15) / 15, 'same')
+                    apply_env(path, np.concatenate([[0], t3, [dur + 1]]), np.concatenate([[0], f3, [0]]))
                 note = (f"vref {vp:.1f}/{vs:.1f} LUFS, swell to {abs(s['peak_db'] + lift):.1f} dB under the voice ({s['rise_s']:.2f}-{s['hold_s']:.2f}), "
                         f"sustain {abs(s['sustain_db'] + lift):.1f} dB under from {s['sustain_s']:.2f}, fade out from {at + dur - fo:.2f}, swell offset {gp:+.1f} dB")
             else:                                         # swell: held part at to_db under the voice, fader from from_db at the rise; gain frozen, hard stop
