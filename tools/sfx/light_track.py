@@ -3,7 +3,7 @@ sfx/light/lib; this script only places and levels them, as an editor would).
 Reads sfx/light/spotting_*.csv (section, time_s, duration_s, event, sound_id, gain_db, under_speech, note) and places each
 sound at its section's film start + time_s, at BASE + gain_db dB (each library sound first normalised to -20 LUFS);
 sounds under speech get UNDER extra dB of attenuation unless they are under 1 s. Skips (and says so) any sound inside the
-Astra Foley windows, OPENING or COIN-END. Usage: python3 -I tools/sfx/light_track.py MANIFEST OUT.wav [--base -12] [--under -4]
+Astra Foley windows, OPENING from 22 s (the coin, burst and title; the paper beat's highlighter before it is allowed, Geoff 15 Dec) or COIN-END. Usage: python3 -I tools/sfx/light_track.py MANIFEST OUT.wav [--base -12] [--under -4]
 """
 import csv, glob, re, subprocess, sys
 from pathlib import Path
@@ -13,7 +13,7 @@ ROOT = Path('/home/user/Dawn'); SR = 48000
 a = sys.argv[1:]; man, out = a[0], a[1]
 BASE = float(a[a.index('--base') + 1]) if '--base' in a else -12.0
 UNDER = float(a[a.index('--under') + 1]) if '--under' in a else -4.0
-KEEP_OUT = [('OPENING', 0, 1e9), ('COIN-END', 0, 1e9), ('SECTION-A', 123.0, 1e9), ('SECTION-C', 5.0, 12.25), ('SECTION-C', 100.8, 1e9),
+KEEP_OUT = [('OPENING', 22.0, 1e9), ('COIN-END', 0, 1e9), ('SECTION-A', 123.0, 1e9), ('SECTION-C', 5.0, 12.25), ('SECTION-C', 100.8, 1e9),
             ('P2B', 303.2, 1e9), ('P3B', 274.7, 1e9), ('P4', 75.0, 87.6), ('P7', 237.1, 1e9)]
 starts, durs, t = {}, {}, 0.0
 for line in open(man):
