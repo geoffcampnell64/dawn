@@ -209,7 +209,8 @@ export const ChartMetr: React.FC = () => {
   const poly = arrived.map(({p, a}, j) => { if (a >= 1 || j === 0) return {x: p.x, v: p.v}; const b = arrived[j - 1].p; return {x: b.x + (p.x - b.x) * a, v: b.v + (p.v - b.v) * a}; });
   const polyV = (x: number) => { for (let j = 1; j < poly.length; j++) if (x <= poly[j].x) { const a = poly[j - 1], b = poly[j]; return x < a.x ? -1 : a.v + ((b.v - a.v) * (x - a.x)) / (b.x - a.x); } return -1; };
   const f1 = c01((s2 - T_FIT) / 0.7), fitHead = FIT_X0 + (LAST.x - FIT_X0) * (1 - Math.pow(1 - f1, 2));
-  const dashOn = s2 >= D0, dashHead = dashOn ? dashHeadAt(s2) : LAST.x;
+  // QA phase 0 (15 Dec): the dashed head on ones: the y zoom (on ones) is locked to it, so a head on twos bobbed 42 px every other frame
+  const dashOn = s >= D0, dashHead = dashOn ? dashHeadAt(s) : LAST.x;
   const canvas = useCanvas((ctx) => {
     if (poly.length < 2 && !dashOn) return;
     ctx.beginPath(); ctx.rect(P.l, P.t - 24, P.r - P.l + 40, MH + 24); ctx.clip();

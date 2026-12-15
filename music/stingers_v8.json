@@ -91,11 +91,11 @@
    "rise_from_db": -6,
    "peak_db": -15,
    "sustain_s": 100.4,
-   "sustain_db": -17,
+   "sustain_db": -18.5,
    "fade_in": 1.0,
    "fade_out": 2.0,
    "words": "...what its own AI agents do. | Some of these paths end in catastrophe. In others, a system takes control ... no longer decide anything that matters.",
-   "why": "#6 (Geoff 15 Dec): the bad-outcome payoff runs from the catastrophe burst through the takeover and the park shot (P2-010b out at P2A 112.145); swell under the burst is the peak (bed +3, +1.5 lift), then the rub held at bed level under the takeover, fading out over 2 s under 'In the simulation'",
+   "why": "#6 (Geoff 15 Dec): the bad-outcome payoff runs from the catastrophe burst through the takeover and the park shot (P2-010b out at P2A 112.145); swell under the burst is the peak (bed +3, +1.5 lift), then the rub held at bed level under the takeover, fading out over 2 s under 'In the simulation'; sustain 17 dB under the voice (after the lift) so the lattice's Astra Foley reads over it",
    "contrast_except": [
     97.4,
     100.45,
