@@ -6,7 +6,7 @@ import subprocess, sys
 from pathlib import Path
 import numpy as np
 ROOT = Path('/home/user/Dawn'); SR = 48000; F = ROOT / 'sfx/foley_v5'
-SEGS = [('OPENING', 23.6, 'seg1_open.wav'), ('SECTION-C', 102.3, 'seg2_c12.wav'), ('P2B', 7312 / 24, 'seg3_p2b.wav'),
+SEGS = [('OPENING', 23.6, 'seg1_open.wav'), ('SECTION-A', 124.5, 'crescendo.wav'), ('SECTION-C', 102.3, 'seg2_c12.wav'), ('P2B', 7312 / 24, 'seg3_p2b.wav'),
         ('P3B', 6629 / 24, 'seg4_p3b.wav'), ('P7', 5727 / 24, 'seg5_p7.wav')]
 man, out = sys.argv[1], sys.argv[2]
 starts, t = {}, 0.0
