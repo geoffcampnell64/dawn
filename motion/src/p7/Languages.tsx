@@ -183,7 +183,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
     <Head t="About 7,000 languages" sub="each dot one language, where it is spoken" o={fade(t, at, at + 0.5) * (1 - fade(t, z0 + 0.6, z0 + 1.2))} />
     {/* the tally, then the narration's share, as words (one ink: the picture never singles out which ones) */}
     <Lab x={1810} y={70} t={`${tally.toLocaleString('en-GB')} languages`} size={30} mono c={MIST} right o={fade(t, C.more - 0.1, C.more + 0.3) * (1 - fade(t, z0 + 0.6, z0 + 1.2))} />
-    <Lab x={1810} y={116} t={t < C.endangered ? 'more than 4 in 10' : 'more than 4 in 10 are endangered'} size={44} right o={o4} />
+    {/* 14 Dec notes (D14): "more than 4 in 10 (are endangered)" repeated the narration: removed */}
     {/* the data behind it, and the key, as one direct line under the claim */}
     {/* 14 Dec notes (item 11, Geoff D15): the key is put on Ethnologue's definition (EGIDS 6b-9, "threatened" to "nearly extinct"),
         about 44 % of living languages, so it matches the narration's "more than four in ten" (was Glottolog's AES count, 61 %). The dots
@@ -191,9 +191,7 @@ export const Languages: React.FC<{at: number}> = ({at}) => {
         counts more of them threatened: the caption says so. */}
     <Lab x={1810} y={176} t="gold: endangered · about 44 % of living languages (Ethnologue)" size={22} mono c={ENDANGERED} right o={o4 * fade(t, C.endangered, C.endangered + 0.4)} />
     <Lab x={110} y={70} t="New Guinea" size={46} o={fade(t, C.tools, C.tools + 0.5)} />
-    <Lab x={110} y={128} t={t < p0 ? 'Papua New Guinea · each dot one community\'s language' : 'the island and its neighbours · every dot a language'}
-      size={22} mono c={MIST} o={fade(t, C.communities, C.communities + 0.5)} />
-    <Lab x={110} y={164} t="their own tutors · their stories recorded" size={22} mono c={WHITE} o={fade(t, C.build, C.build + 0.4) * (1 - fade(t, p0, p0 + 0.4))} />
+    {/* 14 Dec notes (D14): the map-key repeat and "their own tutors · their stories recorded" removed; "New Guinea" stays */}
     <Caption top={214} t="Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank, 2026; CC BY 4.0): 6,712 living spoken languages at their recorded coordinates · endangered: about 44 % of living languages (Ethnologue, SIL International); gold dots: Glottolog AES, threatened or worse (CC BY 4.0), a wider count · relief: NASA Blue Marble · tutors and recordings illustrative"
       o={fade(t, at + 0.3, at + 0.8) * (1 - fade(t, z0, z0 + 0.5))} since={t - at - 0.3} />
   </AbsoluteFill>;
