@@ -1,0 +1,31 @@
+{
+ "job": {
+  "shot": "P7-023",
+  "endpoint": "alibaba/happy-wan/prime/image-to-video",
+  "tag": "hwprime_exoplanet",
+  "est_usd": 0.2,
+  "input": {
+   "start_image_url": "@file:gen/mj/batch4/P7-023_exoplanet_2000.webp",
+   "duration": 8,
+   "resolution": "1080p",
+   "aspect_ratio": "16:9",
+   "audio": false,
+   "prompt": "Real space probe footage at normal speed, one continuous shot. The spiral storm over the dark round ocean turns very slowly; its cloud arms curl gently; thin cloud bands drift slowly across the ice; the planet rotates almost imperceptibly. The terminator, the lit limb and the amber haze stay exactly where they are. Camera: completely static, no zoom, no shake, no cuts. The planet keeps its shape, size and colours; no stars, no moons, no rings, no new objects appear."
+  }
+ },
+ "result": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab678c9/LS3EQzv-VRf7vJZ7ESMrv_TIZUMiwB.mp4",
+   "content_type": "video/mp4",
+   "file_name": "LS3EQzv-VRf7vJZ7ESMrv_TIZUMiwB.mp4",
+   "file_size": 15446268,
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "duration": 8.041667,
+   "num_frames": 193
+  },
+  "duration": 8.041667
+ },
+ "secs": 684.7
+}

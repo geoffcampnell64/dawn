@@ -2,7 +2,7 @@
 // photos given motion (2.5D parallax from a depth map, or a slow camera move with code drawn on top). Generated stills (objects and
 // places only, no people) are captioned as illustrations. Sources and licences: docs/sources_P7.md, assets/broll/CREDITS.txt.
 import React from 'react';
-import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import {Placeholder} from '../lib/Placeholder';
 import {CapShade, Caption, Clip, FPS, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, cueAfter, fade, lerp, u01, useT} from './kit';
@@ -156,8 +156,9 @@ export const ExoLimb: React.FC<{at: number}> = ({at}) => {
   // batch 3 (11 Dec): the generated exoplanet still is rejected; placeholder until Geoff's Midjourney V9 still (p7/exolimb.jpg was it)
   // Geoff's Midjourney V9 still, batch 4 §5 v2 (15 Dec): the tidally locked "eyeball" ocean world (the same planet the Sun-lens shot
   // reconstructs). Held with a slow linear push toward the ocean eye.
-  const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), k = 1 + 0.04 * f / Math.max(1, n - 1);
-  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}><Img src={staticFile('p7/mj_exoplanet.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '50% 55%'}} />
+  // HappyWan Prime from that still (Geoff's yes, 15 Dec): the storm over the ocean eye turns slowly; camera static.
+  void useCurrentFrame; void useVideoConfig;
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}><OffthreadVideo src={staticFile('p7/mjv_exoplanet.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
   </AbsoluteFill>;
 };
 
