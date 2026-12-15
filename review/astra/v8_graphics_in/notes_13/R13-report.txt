@@ -1,0 +1,20 @@
+R13 • v8 replacement Foley • upload 11
+
+Replace the corresponding earlier windows. Keep the WAV aligned to the first pop position. The P7 timeline adjustment belongs to the placement script. No extra offset has been applied here.
+
+91.000 seconds, 4,368,000 samples per channel, stereo 48 kHz PCM 24-bit, 26,208,044 bytes. Zero sample error. Peak −19.866 dBFS, estimated 4× true peak −19.861 dBTP. No clipping. All eight 2-second leaders and 1-second tails are digital zero. The first and last six frames of each B-roll segment are also silent. No voice, reference audio, beeps or music are in the print.
+
+Frame numbers are local to the segment. Levels below are RMS over the segment or indicated layer unless marked peak. Speech EQ follows word timings with approximately 10 dB of mid-band attenuation. All eight segments were auditioned with narration and checked against sampled video frames and frame motion. The dust and solar-lens levels were adjusted and auditioned again. No unwanted clicks heard.
+
+01  Moving NIF hall, full shot. 60 Hz electrical body, ventilation and three distant structural ticks. −32.8 dBFS. The ticks are room details with no discrete picture counterpart.
+02  Fixed vessel. Faint current, then five breakdown contacts at 22, 23, 24, 28 and 32. The image is most exposed around 24–30. The strongest low contact marks the transition to sustained plasma at 32 as directed, −21.79 dBFS peak. A cropped brightness trace drives the steady sizzle over a 50 Hz coil with slow beating. Last four frames fade. No overlay cues.
+03  Held cell photo, clean lab air −46.1. Held yard photo, faint outdoor air and inverter −44.2. The crossfade spans frames 39–40 at the cut to the yard.
+04  Reversed generated helicopter. Steady distant rotor and wind −44.7, no pass-by.
+05  Moving crusher. Distant diesel and grind −37.3 with small rubble sounds at 48, 77 and 96. Dust obscures individual stones, so the three contacts follow motion in the discharge area. Gloved hands, soft dry sift −41.9, growing as material falls. Two-frame transition around the cut at 108. The readout is silent.
+06  CO2. Shared, clean and gas paths begin at 13, 107 and 213. Shading at 296 and time zoom at 373. The gas path starts faintly, later than its nominal cue.
+07  Battery. All 60 dots measured individually by sampling each dot centre. Two runs at 13–34 and 41–75 with the clock arc at 43. Same-frame pairs are spaced 13 ms apart within the frame.
+08  Solar lens. Rays at 11, pullback at 81, focus at 276, ring at 285, opening at 325, progressive scan at 341 and 384. Only the material visible in this 20-second replacement is voiced.
+
+The CSV gives the 92 individual rendered layers, including each battery tap. Isolated onsets cross −80 dBFS within 15.65 ms of their selected start frame, under one 41.67 ms frame. This measures scheduling against chosen visual anchors. It does not independently establish contact timing for obscured objects. Internal crossfades start one frame before the cut. Each isolated layer passed a unique waveform hash check. The breakdown and coil intentionally share frame 32. Isolated levels precede the final B-roll peak control.
+
+To reproduce, put the included scripts beside the extracted R13 inputs. Run python picture.py, bash review and python verify.py with Python, NumPy, SciPy, Pillow and FFmpeg installed. The preview is for review only.

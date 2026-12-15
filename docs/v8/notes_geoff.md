@@ -47,3 +47,4 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Mix plan for the v8 assembly (16 Dec, from the Astra inventory): Astra graphics stem +3 dB, B-roll stem 0 dB (3 dB under the graphics; beds measured louder),
   music ducks only under the graphics stem (slow, shallow); light pass mutes every row Astra voices plus the 33 text-landing ticks; P7 placement uses
   review/v8/p7_vo_shift.json; the dawn close (P7 214-222.7) stays music-only; contrast_check before delivery.
+- Catastrophe burst: 6 ticks, no tick on the cut-in (my call; matches the cold-open rule). Room tone under code-built scenes: yes (Geoff, 16 Dec).
