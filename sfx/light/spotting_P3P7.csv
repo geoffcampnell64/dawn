@@ -493,4 +493,4 @@ P7,214.22,8.5,P1-002's night side: the dawn sweeps across the lights,-,,y,render
 P7,222.69,6.8,newborn,-,,y,broll; —
 P7,229.52,4.4,shared meal,-,,y,broll; —
 P7,233.91,1.8,European Parliament voting (photo),-,,y,broll; —
-P7,235.67,2.9,the chamber irises into a circle; the opening burst of 23 circles runs backwards to the coin,burst_ticks_rev,-9,y,"render; reuse sfx/burst_tick_v2.mp3 (existing, played reversed in the edit) or air_whoosh_soft; must end by 238.6 (coin Foley)"
+P7,235.67,2.9,the chamber irises into a circle; the opening burst of 23 circles runs backwards to the coin,air_whoosh_soft,-9,y,"render; reuse sfx/burst_tick_v2.mp3 (existing, played reversed in the edit) or air_whoosh_soft; must end by 238.6 (coin Foley)"

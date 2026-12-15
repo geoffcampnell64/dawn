@@ -1,0 +1,222 @@
+[
+ {
+  "id": "tick_soft",
+  "prompt": "A single soft, dry wooden tick, like a small hardwood peg tapped once onto a felt-covered table, close-miked, very short, clean silence after.",
+  "duration_s": 0.5
+ },
+ {
+  "id": "air_whoosh",
+  "prompt": "A soft, slow, airy whoosh, like a sheet of heavy card swept gently past a microphone, warm and smooth, fading out naturally with no hiss tail.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "paper_slide",
+  "prompt": "A single sheet of thick paper sliding across a wooden desk and settling flat, close-miked, soft friction, quiet room.",
+  "duration_s": 1.2
+ },
+ {
+  "id": "hl_stroke",
+  "prompt": "One quick stroke of a chisel-tip highlighter pen dragged across a sheet of paper on a desk, felt tip squeak and drag, close-miked, dry.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "pulse_low",
+  "prompt": "A soft, low, round thump-bloom, like a felt mallet gently striking a large wooden marimba bar once in a dry room, warm with a short decay.",
+  "duration_s": 1.2
+ },
+ {
+  "id": "line_draw",
+  "prompt": "A soft graphite pencil drawing one long, smooth, continuous line on thick paper, steady and unhurried, close-miked and clean.",
+  "duration_s": 2.0
+ },
+ {
+  "id": "counter_run",
+  "prompt": "A run of tiny soft wooden clicks that starts slow and speeds up, like abacus beads flicked along a rod in quick succession, dry and close-miked, ending on one final click.",
+  "duration_s": 2.0
+ },
+ {
+  "id": "relay_click",
+  "prompt": "A short skittering hop of five tiny dry clicks moving from left to right, like small glass beads tapped one after another on a tabletop, delicate and close.",
+  "duration_s": 1.0
+ },
+ {
+  "id": "shimmer",
+  "prompt": "A dense, soft granular shimmer, like fine sand poured slowly onto a thin sheet of glass, airy and glittering, swelling in and fading away.",
+  "duration_s": 2.5
+ },
+ {
+  "id": "clamp_snap",
+  "prompt": "A small steel clamp snapping shut: one precise metallic clack with a short dull thud, close-miked in a quiet workshop, no echo.",
+  "duration_s": 0.6
+ },
+ {
+  "id": "cube_settle",
+  "prompt": "A heavy wooden block set down onto a felt-covered table: a soft, deep, muted thud with a brief woody resonance, close and clean.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "tonal_rise",
+  "prompt": "A soft rising rush of air through a narrow gap, gently climbing in pitch and then fading, smooth and breathy, a natural sound with no melody.",
+  "duration_s": 2.5
+ },
+ {
+  "id": "voxel_pour",
+  "prompt": "Hundreds of tiny wooden beads pouring in a steady stream onto a wooden tray and settling into place, soft dense pattering, close-miked, gradually slowing to a stop.",
+  "duration_s": 3.0
+ },
+ {
+  "id": "stamp",
+  "prompt": "A single rubber stamp pressed firmly onto a sheet of paper on a wooden desk, a crisp papery thump, close-miked and dry.",
+  "duration_s": 0.5
+ },
+ {
+  "id": "scan_sweep",
+  "prompt": "A soft electrical sweep as a bar of light passes slowly across a surface: a gentle airy hum with a faint glassy edge, smooth, fading out.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "voxel_flight",
+  "prompt": "A flurry of many small wooden blocks tossed through the air with a soft rushing whoosh, then clattering lightly and settling onto a table, close-miked.",
+  "duration_s": 2.5
+ },
+ {
+  "id": "servo",
+  "prompt": "A small industrial robot arm moving: a smooth electric servo motor whirr rising and falling in pitch, ending on a soft mechanical stop, clean and close-miked.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "type_soft",
+  "prompt": "Soft typing on a quiet mechanical keyboard, a short burst of about twelve muted, even keystrokes, close-miked in a dry room.",
+  "duration_s": 2.0
+ },
+ {
+  "id": "pen_sign",
+  "prompt": "A fountain pen writing a quick signature on thick paper: scratchy nib strokes and one final flick, close-miked and dry.",
+  "duration_s": 1.2
+ },
+ {
+  "id": "cube_land",
+  "prompt": "A single small solid block set down onto a hard felt-covered table, a soft deep thud with a short woody knock, close and clean, no reverb.",
+  "duration_s": 1.0
+ },
+ {
+  "id": "cube_cascade",
+  "prompt": "Dozens of small wooden blocks set down one after another in quick succession on a felt table, soft muted knocks accelerating then thinning out, close, dry.",
+  "duration_s": 3.0
+ },
+ {
+  "id": "paper_riffle",
+  "prompt": "A thick stack of paper pages riffled quickly under a thumb, a soft rapid flutter, close and dry.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "highlighter",
+  "prompt": "A felt highlighter pen drawn firmly across paper in one smooth stroke, soft squeaky felt drag, close.",
+  "duration_s": 1.0
+ },
+ {
+  "id": "pen_tick",
+  "prompt": "A quick felt-tip pen tick mark on thick paper, two short strokes, crisp and close, no room.",
+  "duration_s": 0.5
+ },
+ {
+  "id": "pen_write",
+  "prompt": "A fountain pen writing a short line of handwriting on thick paper, gentle nib scratches, close and quiet.",
+  "duration_s": 3.0
+ },
+ {
+  "id": "chart_draw",
+  "prompt": "A fine pen line drawn slowly and smoothly across paper with a faint airy breath of tone rising under it, soft, organic, no beeps.",
+  "duration_s": 3.0
+ },
+ {
+  "id": "bar_rise",
+  "prompt": "A soft warm low tonal swell rising in pitch over a second and a half, like air through a glass tube, ending gently, no music.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "swell_low",
+  "prompt": "A deep soft low swell of warm air and faint glassy resonance rising and fading, very gentle, no melody.",
+  "duration_s": 3.0
+ },
+ {
+  "id": "counter_tick",
+  "prompt": "A small mechanical tally counter clicking rapidly then slowing to a stop, soft dry clicks, close.",
+  "duration_s": 2.5
+ },
+ {
+  "id": "dots_flurry",
+  "prompt": "Dozens of tiny soft glass beads dropped onto felt in a scattered quick flurry, delicate muted plinks, close and dry.",
+  "duration_s": 2.0
+ },
+ {
+  "id": "dot_pop",
+  "prompt": "One small soft wooden bead tapped onto a felt surface, a single gentle tonal plink with a tiny warm resonance.",
+  "duration_s": 0.5
+ },
+ {
+  "id": "air_whoosh_soft",
+  "prompt": "A soft slow air whoosh passing close by, like a sheet of card swung through still air, smooth and gentle, no doppler.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "air_whoosh_long",
+  "prompt": "A long slow deep rush of air building and receding, like wind moving through a large hall, smooth, soft, no music.",
+  "duration_s": 4.0
+ },
+ {
+  "id": "card_in",
+  "prompt": "A stiff card slid quickly onto a smooth tabletop and stopping with a soft tap, close and clean.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "card_out",
+  "prompt": "A stiff card lifted and slid away off a smooth tabletop, a short soft swish, close and clean.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "data_shimmer",
+  "prompt": "A quiet granular shimmer of tiny glassy grains swelling and fading, airy and delicate, no melody.",
+  "duration_s": 3.0
+ },
+ {
+  "id": "network_pulse",
+  "prompt": "Soft rounded tonal pulses travelling one after another along a taut wire, gentle and organic, low level, no beeps.",
+  "duration_s": 3.0
+ },
+ {
+  "id": "stamp_run",
+  "prompt": "A rapid even series of about twelve soft rubber stamp hits on paper on a wooden desk, dull thumps, close and dry.",
+  "duration_s": 2.5
+ },
+ {
+  "id": "vial_clink",
+  "prompt": "Small glass vials set down one after another on a steel tray, delicate glass clinks and soft slides, close.",
+  "duration_s": 2.0
+ },
+ {
+  "id": "pill_cascade",
+  "prompt": "A small handful of hard tablets poured into a plastic pill organiser, light rattling clicks, close.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "token_stack",
+  "prompt": "Small plastic tokens dropped onto little stacks on a felt table, soft clicky clatter, close.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "bubbling_flow",
+  "prompt": "Gentle water flowing through a narrow tube with small bubbles rising and popping softly, close and calm.",
+  "duration_s": 4.0
+ },
+ {
+  "id": "phone_tap",
+  "prompt": "Fingertips tapping lightly on a glass phone screen, a short burst of soft taps, close, no electronic sounds.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "grit_crunch",
+  "prompt": "A short crunch of coarse stone grit pressed under a steel tool, dry and gritty, close.",
+  "duration_s": 0.6
+ }
+]
