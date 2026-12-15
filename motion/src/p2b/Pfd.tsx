@@ -7,7 +7,7 @@
 //  2. "a resource far larger": one square = the whole Alaska Permanent Fund ($91.9 bn); one year of the world's labour income
 //     (≈ $58 tn) is counted out in the same squares, ≈ 636 of them, filling out from the first. One unit, nothing to misread.
 import React, {useMemo} from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, getInputProps} from 'remotion';
 import {F_MACHINE} from '../lib/theme';
 import {Caption, EMB, Head, Lab, MIST, STEEL, WHITE, cue, smooth, u01, useT, D49, D55, ws} from './kit';
 
@@ -80,6 +80,17 @@ export const Pfd: React.FC = () => {
           <mask id="pfdEngrMask" maskUnits="userSpaceOnUse" x={0} y={0} width={1920} height={1080}><rect x={0} y={0} width={1920} height={1080} fill="url(#pfdEngrFade)" /></mask>
         </defs>
         {draw > 0.05 && (() => { const xe = draw >= N - 1 ? x(N - 1) : x(Math.floor(draw)) + (x(Math.floor(draw) + 1) - x(Math.floor(draw))) * (draw - Math.floor(draw)); const area = d + `L${xe.toFixed(1)} ${P.b}L${x(0)} ${P.b}Z`;
+          const look = String((getInputProps() as {pfdLook?: string}).pfdLook ?? 'gold');
+          if (look === 'gold') return <><defs><linearGradient id="pfdGold" gradientUnits="userSpaceOnUse" x1={0} y1={P.t} x2={0} y2={P.b}>
+              <stop offset="0" stopColor="#F2C77A" stopOpacity={0.95} /><stop offset="0.55" stopColor="#B8803A" stopOpacity={0.75} /><stop offset="1" stopColor="#3A2510" stopOpacity={0.55} /></linearGradient></defs>
+            <path d={area} fill="url(#pfdGold)" />
+            <clipPath id="pfdArea"><path d={area} /></clipPath>
+            <g clipPath="url(#pfdArea)" stroke="#FFE6B8" strokeWidth={0.7} opacity={0.35}>{Array.from({length: 110}, (_, k) => <line key={k} x1={P.l} x2={P.r} y1={P.b - k * 4.6} y2={P.b - k * 4.6} />)}</g>
+            {[1000, 2000, 3000].map((v) => <line key={v} x1={P.l} x2={P.r} y1={y(v)} y2={y(v)} stroke="#000" strokeWidth={0.8} opacity={0.25} />)}</>;
+          if (look === 'bills') return <><path d={area} fill="#1A1C17" />
+            <clipPath id="pfdArea"><path d={area} /></clipPath>
+            <g clipPath="url(#pfdArea)">{Array.from({length: 125}, (_, k) => { const yy = P.b - k * 4; const off = (Math.sin(k * 12.9898) * 43758.5453) % 1; return <rect key={k} x={P.l + off * 6} y={yy - 3.2} width={P.r - P.l} height={3.2} fill={k % 9 === 0 ? '#C9CFB4' : k % 2 ? '#A7B091' : '#8E977A'} opacity={0.55 + 0.3 * Math.abs(off)} />; })}</g>
+            {[1000, 2000, 3000].map((v) => <line key={v} x1={P.l} x2={P.r} y1={y(v)} y2={y(v)} stroke="#000" strokeWidth={0.8} opacity={0.3} />)}</>;
           return <><path d={area} fill="url(#pfdBase)" />
             <clipPath id="pfdArea"><path d={area} /></clipPath>
             <g clipPath="url(#pfdArea)" mask="url(#pfdEngrMask)" fill="none" stroke={STEEL} strokeWidth={0.9}>
