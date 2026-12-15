@@ -9,8 +9,12 @@
  "candidate": "1C",
  "kind": "photo",
  "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Automatic_Chapati_Roti_making_in_Guru_ka_Langar_at_the_Golden_Temple.jpg/3840px-Automatic_Chapati_Roti_making_in_Guru_ka_Langar_at_the_Golden_Temple.jpg",
- "note_size": "3840px-wide thumbnail (Commons originals return HTTP 429 from this network; 3840px is the largest size thumb.wikimedia.org served)",
+ "note_size": "3840px thumbnail (original 4608x3456; upload.wikimedia.org originals returned HTTP 429 here; fetch the original on the PC if needed)",
  "width": 3840,
  "height": 2880,
- "file": "1C_Automatic_Chapati_Roti_making_in_Guru_ka.jpg"
+ "file": "1C_Automatic_Chapati_Roti_making_in_Guru_ka.jpg",
+ "original_size": [
+  4608,
+  3456
+ ]
 }

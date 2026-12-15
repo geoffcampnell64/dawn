@@ -13,7 +13,10 @@ to ask questions; where something is unclear choose the simplest, most physicall
 report. Work reel by reel, and only on the reels named in RUN_THIS_PART.txt.
 
 THE REELS
-- 7 reels in all (108 segments, 1229 s of picture, 1553 s with the sync leaders), 960x540, 24 fps, H.264.
+- PART 1: 7 reels (108 segments, 1195 s of picture, 1519 s with the sync leaders),
+  sent now in zips 1-5. PART 2: 1 reel (3 segments, 59 s of picture): the shots that change in v8, SENT SEPARATELY
+  later in zip 6, cut from the v8 renders; its cue times are from the new code and plans and are to be confirmed on the v8 picture.
+  All reels: 960x540, 24 fps, H.264.
   Each reel holds the segments of one sound world (listed below), in film order. Before every segment: 2.0 s of black with a one-frame white
   flash and a one-frame 1 kHz beep at its very start (the 2-pop: exactly 2.0 s before the segment's first frame), the segment id written
   on the black; then the segment; then 1.0 s of black. Burnt in on the picture: segment id, section and section time (top left), the
@@ -56,6 +59,38 @@ THE SOUND WORLDS (one per reel)
 - MAPS, EARTH, CAMERA FLIGHTS: air and light: soft air moves for flights and zooms (longer and lower for bigger scale), soft sparkle for lights coming on, tiny taps for pins and points, a low warm swell for heat layers. No wind beds.
 - MACHINES AND SCIENCE RENDERS: each object's real material, small and close: industrial servo whirrs and soft clunks for robot arms, dry silicon clicks and dull ceramic taps for chips and dies, a faint electrical thrum for current, bubbling for molten oxide, water fill and brass gauge needles for tanks, glass clinks for vials, a latch click for a grab.
 
+THE SUPERINTELLIGENCES: ONE SOUND IDENTITY (Geoff; use it in every segment where the minds appear)
+- Wherever the film draws superintelligences as MINDS (glowing node-graph clusters: nodes and hairline links, often in coloured inks,
+  and the networks, cohorts, generations, lattices and trees built from them), they share ONE recognisable sound: "the minds' voice".
+  Define it once and reuse the same code (same synthesis, same tuning) in every reel and every pass.
+- Material: struck and lightly bowed glass (a glass-harmonica / wine-glass family tone): a soft felt-mallet attack (20-40 ms), a pure
+  glassy body with a few slightly inharmonic partials, a faint breath of air above 6 kHz, decay 0.6-1.5 s. Organic and calm, never a
+  synth blip, never sci-fi. Each mind is one VOICE of this material; each voice has its own tiny detune (+-3 to 8 cents) and its
+  own slow shimmer, so many voices never phase into one.
+- Pitch: one fixed home chord for the whole film: root D (D4, 293.7 Hz) with A, E and F# above it (D-A-E-F#, open and unresolved,
+  spread over D3-D6). One mind = the root voice. New minds take the next chord tones and octaves, so a crowd is still the same chord.
+  Under speech keep the voices' energy out of 1-4 kHz: fundamentals and the air band carry it.
+- Scaling with the count on screen (the per-segment MINDS lines give the count over time): 1 mind = one quiet voice (-30 dBFS);
+  2 to about 12 = that many distinct voices, each entering exactly when its mind appears; tens = a soft chorus (voices blur into a
+  shimmering cluster of the chord); hundreds to thousands = a granular cloud made of tiny grains of the SAME glass voice (grain density
+  follows the count, roughly logarithmically). Loudness rises at most 3 dB per tenfold count: growth is heard as voices joining and
+  density thickening, not as volume. Minds leaving or dimming: their voices leave. A mind sounds when it appears, grows, changes,
+  relays or acts; minds that merely sit on screen are silent (the identity is never a bed or a drone).
+- Variants of the same identity: relays and hand-overs between minds = tiny glass-bead hops of this material travelling in the
+  direction of motion; a drifted / misaligned mind = the same voice with one partial a quarter-tone flat and a darker filter; a mind
+  drawn as a creature = the same voice an octave lower, breathier; one mind made vast (a single system over the planet) = the single
+  voice spread into a cloud of its own grains.
+- If you see minds in a segment that has no MINDS line, use the identity there too, scaled to what you see. Where a segment's
+  Sound line and its MINDS line differ about the minds, the MINDS line wins.
+
+EXCLUSIONS (never add sound here; these already have their own designed or Astra sound)
+- SECTION-A 124.5 s to the end of the section: the singularity / intelligence-explosion crescendo (already Astra Foley). No segment
+  is inside it, and the segment before it (SECTION-A 111.13-124.00) must not lead into it: nothing rising or swelling at its end,
+  everything faded to silence by 123.9 s (section time).
+- The coin moments (SECTION-C 102.3 to the end, P2B 304.67 to the end, P3B 276.2 to the end, P7 238.6 to the end), the actuator
+  (SECTION-C 6.5-11.25), the solar panel (P4 76.5-86.6), the cold open (OPENING) and the final coin scene (COIN-END): not in any reel.
+- B-roll (real footage): not in any reel; leave silent any footage at a segment edge. Paper, highlighter, stamps, pens: ElevenLabs.
+
 DELIVERY (strict)
 - Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned
   file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.
@@ -70,11 +105,12 @@ DELIVERY (strict)
 - Expected files for ALL reels (return only the ones for the reels in your zip):
     R01_cubes1: R01_cubes1_part1.wav, R01_cubes1_part2.wav   (reel 130.2 s, 8 segments)
     R02_minds1: R02_minds1_part1.wav, R02_minds1_part2.wav, R02_minds1_part3.wav   (reel 205.5 s, 18 segments)
-    R03_charts1: R03_charts1_part1.wav, R03_charts1_part2.wav, R03_charts1_part3.wav, R03_charts1_part4.wav   (reel 327.9 s, 18 segments)
-    R04_charts2: R04_charts2_part1.wav, R04_charts2_part2.wav, R04_charts2_part3.wav, R04_charts2_part4.wav   (reel 321.5 s, 20 segments)
-    R05_charts3: R05_charts3_part1.wav, R05_charts3_part2.wav, R05_charts3_part3.wav   (reel 222.7 s, 18 segments)
+    R03_charts1: R03_charts1_part1.wav, R03_charts1_part2.wav, R03_charts1_part3.wav, R03_charts1_part4.wav   (reel 318.2 s, 19 segments)
+    R04_charts2: R04_charts2_part1.wav, R04_charts2_part2.wav, R04_charts2_part3.wav, R04_charts2_part4.wav   (reel 322.0 s, 21 segments)
+    R05_charts3: R05_charts3_part1.wav, R05_charts3_part2.wav, R05_charts3_part3.wav   (reel 198.0 s, 16 segments)
     R06_maps1: R06_maps1_part1.wav, R06_maps1_part2.wav   (reel 187.7 s, 11 segments)
     R07_machines1: R07_machines1_part1.wav, R07_machines1_part2.wav   (reel 157.8 s, 15 segments)
+    R08_v8changes: R08_v8changes_part1.wav   (reel 68.0 s, 3 segments, PART 2: sent separately)
 
 CHECKS BEFORE YOU RETURN (report the numbers)
 - every voiced event within 1 frame of its picture event; no sound in any 2-pop leader or more than 0.5 s into a black tail; no clicks,
@@ -118,6 +154,7 @@ REEL R01_cubes1  (cubes: 130.2 s, 8 segments, 2 parts)
 [R01-03] SECTION-B 45.25-80.79 s | film 00:04:21:02 | 35.54 s = 853 f | reel 37.67-73.21 s | R01_cubes1_part1.wav
   Message: The country of geniuses: halls of machines, models growing each generation, then the machines' work as cubes overtaking all human thinking work, and the leap to 2040.
   Sound: Wire hall drawn block by block: tiny dry glass ticks in a run. Camera rise and pull-back: one slow, low air move. Each model generation: one soft cool glass bloom (struck glass, felt mallet), four of them, each a touch higher. Gate / cable / query: tiny bead hops along the cable, one soft pulse for the query. The machine cubes (cool, 'ink'): the same bead pour as Section A but glassier and cooler; each completed cube a settle. 2030 rows of whole cubes: a quick run of heavier settles. The 2040 leap (the biggest cube moment): a long, dense, soft avalanche of tiny settles receding as the camera zooms out x10 every 2 s, ending in ONE long low settle on the 108,000 cubes landing. Keep it under the voice: this is scale shown by density and distance, not by volume. Leave the text wipes silent.
+  MINDS (the minds' voice, scaled to the count): 0-5 s: the hall's pods hold many tiny minds (hundreds): the identity as a sparse, very quiet grain cloud. 5.9-8.6 s: ONE model mind grows through four generations: a single voice whose bloom gets one partial fuller at each step (one voice, richer, not louder). 9-11 s: one query reaching it: a single small bead hop. From 12.4 s the shot becomes cubes: no minds sound.
   Narration: "country of geniuses in a data center. For the first year or two, almost all of that country works inside the labs, building the next model. That changes once these systems can do a skilled professionals job from start to finish. Many people call that point AGI, artificial general intelligence. In the simulation, machines pass people in thinking work in 2028. By the start of 2030, they do about 200 trillion hours a year. By 2040 that has grown more than 800 times. That is roughly 20 ,000 times"
   Speech gaps (seg s): 2.19-2.81, 6.71-7.11, 8.09-8.85, 13.01-13.63, 17.33-18.83, 19.97-20.45, 23.61-24.23, 28.77-29.41, 32.85-33.63
   Cues:
@@ -218,6 +255,7 @@ REEL R02_minds1  (minds: 205.5 s, 18 segments, 3 parts)
 [R02-02] SECTION-B 98.04-104.04 s | film 00:05:13:21 | 6.00 s = 144 f | reel 7.29-13.29 s | R02_minds1_part1.wav
   Message: The machines' carpet becomes a network; their cohort grows.
   Sound: Push continuing across the cut: soft low air. Network settling into the cohort and 23 others growing in: a soft cool granular shimmer that thickens, then a gentle settle.
+  MINDS (the minds' voice, scaled to the count): 0-4 s: the carpet is a single dense network (thousands of tiny minds): the grain cloud, quiet. 4.2-6 s: it settles into a cohort of 24 network minds: the cloud resolves into a soft chorus of about 24 voices (a cluster), very low level.
   Narration: "now. Even those numbers understate the change, because counting in hours treats a super"
   Speech gaps (seg s): 0.22-1.44
   Cues:
@@ -227,6 +265,7 @@ REEL R02_minds1  (minds: 205.5 s, 18 segments, 3 parts)
 [R02-03] SECTION-B 107.62-124.21 s | film 00:05:23:11 | 16.58 s = 398 f | reel 16.29-32.87 s | R02_minds1_part1.wav
   Message: Why an hour of AI work is worth more: no training, every copy starts with everything, millions work on one problem.
   Sound: Problem board: one soft tick. Relays filling a third of the machines' board: a quick run of tiny glass-bead hops. The trainee's decades time-lapse: a slow, quiet wooden tick run (warm, human). The 25th network snapping in: one cool glass click. The new lime path: a single soft bright bloom. Cohort doubling 25 to 400: accelerating bead patter. Pull back: soft air. Relays landing together on 'one problem': one gathered cluster of glass ticks resolving into a single soft bloom.
+  MINDS (the minds' voice, scaled to the count): 0-9 s: the cohort of 24 minds sits on screen (still: silent; the relay burst at 4.25 s uses the identity's bead hops). 9.1 s: a 25th mind snaps in: ONE new voice joins, audibly (a single clean bloom). 10.4 s: one mind finds a new path: that one voice brightens. 10.6-13 s: the cohort doubles 25 to 400: voices join in doublings (heard as the chorus thickening into the grain cloud; density, not loudness: +3 dB at most). 13.5 s: the mass of networks: the cloud, distant. 14.8 s: relays land together on one problem: the cloud gathers into one soft, short unison bloom (small; not a climax).
   Narration: "Once these systems think better than we do, an hour of their work is worth far more than an hour of hours. They skip the decades of training a person needs. Every new copy starts with everything the last one learned, and millions of them can work on one problem without the friction that"
   Speech gaps (seg s): 0.00-0.56, 2.39-2.86, 6.03-6.66, 9.19-10.38, 12.86-13.42
   Cues:
@@ -250,6 +289,7 @@ REEL R02_minds1  (minds: 205.5 s, 18 segments, 3 parts)
 [R02-05] P2A 7.75-37.54 s | film 00:07:42:10 | 29.79 s = 715 f | reel 41.46-71.25 s | R02_minds1_part1.wav
   Message: The takeoff: each model trains the next; the old model hands over data, tasks, grades and safety tests; a drift slips in and is inherited.
   Sound: Takeoff stretch heating red: a faint warm swell. Generation 1 appearing and the dive in: a soft cool bloom and a low air move. Generation 2 spawning: a second bloom, slightly higher. The four relays (data, tasks, grades, safety tests): four tiny bead-hop runs, left to right, identical in character (the routine of hand-over). Minds gliding to the time axis: soft air. The goal line slipping below the intent: a tiny, slightly detuned glassy tick (something is off). Drift ink carried down / generation 2 turning drift: a faint, slightly sour low tone under the bloom. Generations 3-10 at shrinking gaps: blooms at each landing, accelerating, quieter as they come faster, camera pull-back as soft air. Leave the paper heap silent (ElevenLabs).
+  MINDS (the minds' voice, scaled to the count): 1.96 s: generation 1 appears: ONE voice (the camera dives into it: the voice close and intimate, still quiet). 5.28 s: generation 2 spawns: a second voice. 9.5-13.5 s: the four hand-overs are the identity's bead hops from mind to mind. 14.5 s: the minds glide onto the time axis (2 voices). 21-25 s: the drift: generation 2's voice turns slightly sour (one partial a quarter-tone flat, darker). 26.2-29.8 s: generations 3-10 land at shrinking gaps: one voice joins per landing, up to 10, each carrying the sour partial; the chorus grows with the count, the camera pull-back makes it more distant.
   Narration: "and the most dangerous stretch comes first. During the take -off, each new model is trained mostly by the one before it. The older model writes much of the training data, builds the practice tasks, grades the answers and runs the safety tests, while people review a small sample of what it produces. If its goals have drifted slightly from what its makers intended, that drift is built into everything it hands down, and the new model learns it. Each generation arrives faster than any team of people can check the last."
   Speech gaps (seg s): 2.07-2.93, 7.03-7.79, 9.85-10.31, 11.27-11.93, 13.85-14.31, 16.71-17.51, 23.53-23.95, 25.11-25.63, 29.31-29.79
   Cues:
@@ -270,6 +310,7 @@ REEL R02_minds1  (minds: 205.5 s, 18 segments, 3 parts)
 [R02-06] P2A 50.29-68.08 s | film 00:08:24:23 | 17.79 s = 427 f | reel 74.25-92.04 s | R02_minds1_part1.wav
   Message: Whose 'good'? A crowd of differing goals; a private company; a system that behaves only while tested.
   Sound: Crowd with dashed lines: a soft scatter of tiny ticks. Minds back into the chain: soft air. Boundary closing round everything: one smooth, closing draw ending in a muted click. The test lamp: a heavy lamp-yoke on a slow pan, a quiet mechanical creak/slide as it pans; tentacles snapping back: a quick soft retracting swish. Lamp settles on the creature: one quiet, heavy clunk of the yoke. Lamp swings away and the creature sprawls: the yoke slide again and a slow, soft organic spread (very quiet). Leave the report cover silent (ElevenLabs).
+  MINDS (the minds' voice, scaled to the count): 2.5 s: the chain of minds (about 10) glides back: a faint chorus of 10. 8.8-17 s: the creature is ONE mind seen as a creature: the identity's single voice, lower octave and breathier (same material), under the lamp's mechanics.
   Narration: "People have never agreed on what counts as good, and the first superintelligence will answer to the private company that built it, whose leaders nobody elected. The ways this goes wrong can be very hard to detect while they are happening. A system can learn to behave well only while it's being tested. In December 2026,"
   Speech gaps (seg s): 7.39-9.03, 12.55-13.25, 16.43-17.21
   Cues:
@@ -311,6 +352,7 @@ REEL R02_minds1  (minds: 205.5 s, 18 segments, 3 parts)
 [R02-09] P2A 219.71-226.33 s | film 00:11:14:09 | 6.62 s = 159 f | reel 115.50-122.12 s | R02_minds1_part2.wav
   Message: Handing control to a superintelligence: the rival's link, our decision window collapsing, the seats flipping, control ends.
   Sound: Link snapping to a machine mind: a firm, small cool click. Decision window collapsing: a short soft implosion of air. Seats flipping one after another: a dry run of small flips (like mechanical flap-display tiles), accelerating. Control ends with the system: one low, final soft thump, then silence.
+  MINDS (the minds' voice, scaled to the count): 0.4 s: the rival's link snaps to ONE machine mind: its single voice appears, close. 3.9-5.1 s: as the seats flip to the system, the voice stays and the human side goes silent; it ends as one held voice decaying to silence.
   Narration: "and once a rival hands that choice to a super intelligence, no country can afford to keep it in human hands."
   Speech gaps (seg s): 2.25-3.09, 5.23-6.62
   Cues:
@@ -322,6 +364,7 @@ REEL R02_minds1  (minds: 205.5 s, 18 segments, 3 parts)
 [R02-10] P2B 0.00-11.12 s | film 00:11:21:06 | 11.12 s = 267 f | reel 125.12-136.25 s | R02_minds1_part2.wav
   Message: The encryption episode as a template: one dangerous branch is clamped, the wall upgraded, the rest of AI keeps growing.
   Sound: Capability tree growing: a soft organic growth of tiny bead clicks (a living network). A branch racing toward the steel wall: a quick thin swish. Steel clamp closing on its tip: one clean, small machined-steel clamp, damped (quiet, precise, not a slam). Wall taking three new plates: three small steel plate settles. The rest growing on: the bead growth continues and fades.
+  MINDS (the minds' voice, scaled to the count): The capability tree grows out of the node network of minds (dozens of nodes): a faint chorus/grain cloud growing with the visible node count (0.3-3 s), held low; the steel clamp and plates are not minds (steel); the rest of the tree growing on (9-11 s): the cloud continues and fades.
   Narration: "The Encryption episode is a useful template. A specific dangerous capability appeared, the government asked the labs to pause it, and the defences were upgraded while the rest of AI development carried on. The"
   Speech gaps (seg s): 1.98-2.88, 4.68-5.36, 6.96-7.36, 10.60-11.08
   Cues:
@@ -387,6 +430,7 @@ REEL R02_minds1  (minds: 205.5 s, 18 segments, 3 parts)
 [R02-16] P7 38.62-44.75 s | film 00:39:49:21 | 6.12 s = 147 f | reel 180.67-186.79 s | R02_minds1_part2.wav
   Message: The record of everyone: archive shelves unravel into a map of traces that all bend into one node: a digital dictatorship.
   Sound: Archive uprights lighting cool: a soft cool shimmer, one per row. The uprights unravelling into the record map: a fine fibrous unspooling texture. Every trace bending into one cool node: the texture converging into one low, cold bloom. Everything else going dark: a soft drop to silence.
+  MINDS (the minds' voice, scaled to the count): 2.0-4.9 s: every trace bends into ONE cool node: the grain cloud of traces converges into the single voice, cold and low (a darker register of the same identity); it holds alone as everything else goes dark.
   Narration: "said and where they go, and a government that sees that record would need little else to run a digital dictatorship."
   Speech gaps (seg s): 1.13-1.53, 5.62-6.12
   Cues:
@@ -417,7 +461,7 @@ REEL R02_minds1  (minds: 205.5 s, 18 segments, 3 parts)
     f0219 /   9.13 s  (1.5 s)  cards read one by one  [LEAVE SILENT: ElevenLabs paper/pen/stamp sound already]
 
 ==================================================================================================================================
-REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
+REEL R03_charts1  (charts: 318.2 s, 19 segments, 4 parts)
 ==================================================================================================================================
 
 [R03-01] SECTION-A 62.83-71.83 s | film 00:01:51:19 | 9.00 s = 216 f | reel 2.00-11.00 s | R03_charts1_part1.wav
@@ -451,9 +495,10 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0044 /   1.84 s  (1.7 s)  the line runs along the floor then climbs to Aug 2026 ("quarter")
     f0101 /   4.22 s  (0.9 s)  headcount markers rise
 
-[R03-04] SECTION-A 111.12-124.50 s | film 00:02:40:02 | 13.38 s = 321 f | reel 29.08-42.46 s | R03_charts1_part1.wav
+[R03-04] SECTION-A 111.12-124.00 s | film 00:02:40:02 | 12.88 s = 309 f | reel 29.08-41.96 s | R03_charts1_part1.wav
   Message: An AI researcher works ten times faster and never stops: about 40 working weeks per week; then copies spread.
-  Sound: Two pace dials and the calendar: the dials' hands ticking softly (a clock-like wooden tick, slow). The AI's pace snapping x1 to x10: one firm click and its hand spinning up (a fast, light whirr). Each output-axis zoom-out (3 times): a short soft air move. The week clock landing on Mon 09:00: one soft tick. The relay counting 40-hour blocks 1 to 42: an accelerating run of tiny clicks. Copies spreading chip to chip: a quick glassy scatter. MUST end before the segment ends at 124.5 s (the crescendo starts there).
+  Sound: Two pace dials and the calendar: the dials' hands ticking softly (a clock-like wooden tick, slow). The AI's pace snapping x1 to x10: one firm click and its hand spinning up (a fast, light whirr). Each output-axis zoom-out (3 times): a short soft air move. The week clock landing on Mon 09:00: one soft tick. The relay counting 40-hour blocks 1 to 42: an accelerating run of tiny clicks. Copies spreading chip to chip: see MINDS (tiny, fading). Everything silent by 123.9 s section time (12.8 s segment time): the singularity crescendo (already Astra) starts at 124.5 s and nothing may lead into it.
+  MINDS (the minds' voice, scaled to the count): Only at the end: 12.1-12.9 s, copies spread chip to chip across the field (a few, then dozens): the identity's grain cloud at its very quietest (-34 dBFS), thinning to silence by 12.8 s. It must not anticipate or lead into the crescendo that follows this segment (excluded, already Astra): no rise, no swell, no pitch movement upward.
   Narration: "Once an AI system can do that research as well as the best people, it works about 10 times faster than they do and never stops. That comes to roughly 40 times a person's working week. Now imagine you could hire as many copies as"
   Speech gaps (seg s): 6.89-7.69, 10.53-11.25
   Cues:
@@ -466,54 +511,39 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0216 /   8.98 s  (1.3 s)  a relay counts the 40 h blocks 1 -> 42
     f0291 /  12.12 s  (1.0 s)  copies spread chip to chip across the field
 
-[R03-05] SECTION-B 0.00-39.12 s | film 00:03:35:20 | 39.12 s = 939 f | reel 45.46-84.58 s | R03_charts1_part1.wav
-  Message: The film is a scenario: AI researcher-level in 2027, superintelligence soon after; the forecasts; then a simulation of 10,000 runs to 2040.
-  Sound: Film ruler drawing across: one long soft graphite draw. Pin dropping on 2027: a single small tick. The small mind arriving: a tiny cool bloom; the person beside it: a tiny warm wooden tick. The band sweeping over 2028-29: soft air. The mind growing until it towers: a slow, gentle low swell (not a riser). The three forecasters' bars/band/curve drawing: three soft draws, each short. Ghost copy sliding three years right: a light slide. Ruler dropping to become the time axis: one soft settle. The pen drawing the typical run: a soft draw. 10,000 runs fanning out: a fine granular shimmer spreading. Run ends flying home into the grid and the dots sorting: a soft patter of tiny taps resolving. Ring closing on the typical run: a small closing click. The run flying to the corner and landing as the SIMULATION tag: soft air and one small tick. Leave the tags silent.
-  Narration: "This film is a scenario. It assumes that in 2027 an AI can do the work of the best researchers and that within a year or two it becomes a super intelligence. That timing follows AI 2027, a scenario from the AI futures project whose forecasts have mostly held so far and if it slips most of what follows still happens later. I built a simulation of the years to 2040, ran each set of policy choices 10 ,000 times and follow one typical run that goes well. Dates for science, medicine, and space come from expert forecasts. On screen, the simulations numbers carry this mark and the forecasts carry"
-  Speech gaps (seg s): 1.14-2.18, 6.38-6.98, 9.58-10.72, 13.06-13.60, 21.38-22.44, 24.66-25.20, 30.30-30.88, 34.30-35.24, 35.76-36.26
+[R03-05] SECTION-B 26.46-39.12 s | film 00:04:02:07 | 12.67 s = 304 f | reel 44.96-57.62 s | R03_charts1_part1.wav
+  Message: 10,000 simulated runs to 2040; the typical one is picked out and becomes the SIMULATION tag.
+  Sound: 10,000 runs fanning out as coloured hairlines: a fine granular shimmer spreading. Each run's 2040 end flying home into the grid and the dots sorting: a soft patter of tiny taps resolving into order. Ring closing on the typical run: a small closing click. The ringed run flying to the corner and landing as the SIMULATION tag: soft air and one small tick.
+  Narration: "choices 10 ,000 times and follow one typical run that goes well. Dates for science, medicine, and space come from expert forecasts. On screen, the simulations numbers carry this mark and the forecasts carry"
+  Speech gaps (seg s): 3.84-4.42, 5.22-5.62, 7.84-8.78, 9.30-9.80
   Cues:
-    f0002 /   0.10 s  (1.5 s)  the film ruler draws across (2026-2042)
-    f0075 /   3.11 s  (0.6 s)  a pin drops on 2027
-    f0107 /   4.47 s  (1.0 s)  a small mind arrives above the pin
-    f0142 /   5.91 s  (0.6 s)  a person arrives beside it, the same height
-    f0179 /   7.47 s  (1.2 s)  a soft band sweeps in over 2028-29
-    f0207 /   8.63 s  (1.6 s)  the mind grows until it towers over the person
-    f0245 /  10.22 s  (1.0 s)  Anthropic economists' bar draws
-    f0361 /  15.03 s  (1.5 s)  AI Futures forecasters' band draws
-    f0409 /  17.03 s  (1.2 s)  AI Impacts survey curve draws
-    f0455 /  18.96 s  (1.2 s)  ghost copy slides three years right
-    f0540 /  22.49 s  (1.4 s)  the ruler drops and becomes the time axis, y axis rises
-    f0552 /  22.99 s  (1.9 s)  the pen draws the typical run to 2040
-    f0647 /  26.94 s  (2.0 s)  10,000 runs fan out as coloured hairlines
-    f0748 /  31.16 s  (1.5 s)  each run's 2040 end flies home into the grid
-    f0748 /  31.18 s  (1.2 s)  the dots sort
-    f0851 /  35.46 s  (0.6 s)  a ring closes on the typical run
-    f0901 /  37.54 s  (0.9 s)  the ringed run flies to the corner
-    f0912 /  38.01 s  (0.5 s)  it lands as the SIMULATION tag
+    f0012 /   0.48 s  (2.0 s)  10,000 runs fan out as coloured hairlines
+    f0113 /   4.70 s  (1.5 s)  each run's 2040 end flies home into the grid
+    f0113 /   4.72 s  (1.2 s)  the dots sort
+    f0216 /   9.00 s  (0.6 s)  a ring closes on the typical run
+    f0266 /  11.08 s  (0.9 s)  the ringed run flies to the corner
+    f0277 /  11.55 s  (0.5 s)  it lands as the SIMULATION tag
 
-[R03-06] SECTION-C 41.92-75.00 s | film 00:06:25:21 | 33.08 s = 794 f | reel 87.58-120.67 s | R03_charts1_part2.wav
+[R03-06] SECTION-C 45.92-75.00 s | film 00:06:29:21 | 29.08 s = 698 f | reel 60.62-89.71 s | R03_charts1_part1.wav
   Message: Robots building robot factories: the fleet grows with itself (30 million by 2035, 1.5 billion by 2040); two crossovers about 12 years apart.
-  Sound: NOTE: the first two seconds (the humanoid's joints) will be re-rendered in v8 as a slow turn; keep them minimal: a soft cool click per joint ring as they light. Parts-bill bar and the machined-steel share filling to half: soft draw and a short soft fill. Squares spawning squares, faster as they multiply: soft ceramic taps doubling in density, accelerating (the exponential is the message; keep it quiet). Squares falling into year bars: a soft cascade settling. Bars rising 2027-2035 and growing one by one 2036-40 as the axis zooms out: soft rising tones per bar, the axis zoom as soft air. 2040 landing on 'one and a half billion': one soft settle (not a thud). Re-axis: soft air. People (warm) and robot (cool) lines drawing, robots passing people: two draws, warm graphite and cool glass rod; a tiny bloom at the crossing. Thinking panel lines: the same pair. The two crossings pulsing: two soft pulses, thinking first. Push into the gap and the thinking bar filling the frame: one slow soft swell.
-  Narration: "The joints alone make up roughly half of what a humanoid costs. Once robots are building most of the robot factories, the number made each year grows with the fleet itself. In the simulation, the fleet reaches about 30 million by 2035. By 2040, it is nearly one and a half billion, and robots have just begun to do more physical work than people. So there are two crossovers, about 12 years apart, thinking what first and physical work around 2040. This film lives in the gap between them, when"
-  Speech gaps (seg s): 2.94-3.68, 6.28-6.84, 9.14-9.82, 13.56-14.26, 17.26-17.74, 21.00-22.72, 25.94-26.48, 29.82-30.46
+  Sound: Squares spawning squares, faster as they multiply: soft ceramic taps doubling in density, accelerating (the exponential is the message; keep it quiet). Squares falling into year bars: a soft cascade settling. Bars rising 2027-2035 and growing one by one 2036-40 as the axis zooms out: soft rising tones per bar, the axis zoom as soft air. 2040 landing on 'one and a half billion': one soft settle (not a thud). Re-axis: soft air. People (warm) and robot (cool) lines drawing, robots passing people: two draws, warm graphite and cool glass rod; a tiny bloom at the crossing. Thinking panel lines: the same pair. The two crossings pulsing: two soft pulses, thinking first. Push into the gap and the thinking bar filling the frame: one slow soft swell.
+  Narration: "Once robots are building most of the robot factories, the number made each year grows with the fleet itself. In the simulation, the fleet reaches about 30 million by 2035. By 2040, it is nearly one and a half billion, and robots have just begun to do more physical work than people. So there are two crossovers, about 12 years apart, thinking what first and physical work around 2040. This film lives in the gap between them, when"
+  Speech gaps (seg s): 2.28-2.84, 5.14-5.82, 9.56-10.26, 13.26-13.74, 17.00-18.72, 21.94-22.48, 25.82-26.46
   Cues:
-    f0005 /   0.21 s  (0.7 s)  the humanoid's joint rings light
-    f0021 /   0.87 s  (0.5 s)  the parts-bill bar draws
-    f0027 /   1.12 s  (0.9 s)  the joints' machined-steel share fills to half
-    f0108 /   4.51 s  (5.5 s)  squares spawn squares, faster as they multiply
-    f0240 /   9.98 s  (0.9 s)  the squares fall into year bars
-    f0248 /  10.33 s  (1.9 s)  bars rise 2027 -> 2035
-    f0356 /  14.84 s  (1.8 s)  2036-40 bars grow one by one, the axis zooms out with them
-    f0399 /  16.63 s  (1.0 s)  2040 lands on "one and a half billion"
-    f0460 /  19.17 s  (0.6 s)  re-axis: bars give way to the physical-work panel
-    f0467 /  19.47 s  (1.9 s)  people and robot lines draw; robots pass people
-    f0568 /  23.65 s  (1.4 s)  thinking panel rises in and draws its lines
-    f0598 /  24.93 s  (0.8 s)  bracket "about 12 years"  [LEAVE SILENT: text: silent by design]
-    f0640 /  26.65 s  (1.1 s)  thinking crossing pulses
-    f0676 /  28.18 s  (1.1 s)  physical crossing pulses
-    f0742 /  30.90 s  (1.6 s)  push into the gap: one year (2035) on one axis, the thinking bar fills the frame
+    f0012 /   0.51 s  (5.5 s)  squares spawn squares, faster as they multiply
+    f0144 /   5.98 s  (0.9 s)  the squares fall into year bars
+    f0152 /   6.33 s  (1.9 s)  bars rise 2027 -> 2035
+    f0260 /  10.84 s  (1.8 s)  2036-40 bars grow one by one, the axis zooms out with them
+    f0303 /  12.63 s  (1.0 s)  2040 lands on "one and a half billion"
+    f0364 /  15.17 s  (0.6 s)  re-axis: bars give way to the physical-work panel
+    f0371 /  15.47 s  (1.9 s)  people and robot lines draw; robots pass people
+    f0472 /  19.65 s  (1.4 s)  thinking panel rises in and draws its lines
+    f0502 /  20.93 s  (0.8 s)  bracket "about 12 years"  [LEAVE SILENT: text: silent by design]
+    f0544 /  22.65 s  (1.1 s)  thinking crossing pulses
+    f0580 /  24.18 s  (1.1 s)  physical crossing pulses
+    f0646 /  26.90 s  (1.6 s)  push into the gap: one year (2035) on one axis, the thinking bar fills the frame
 
-[R03-07] SECTION-C 92.00-102.29 s | film 00:07:15:23 | 10.29 s = 247 f | reel 123.67-133.96 s | R03_charts1_part2.wav
+[R03-07] SECTION-C 92.00-102.29 s | film 00:07:15:23 | 10.29 s = 247 f | reel 92.71-103.00 s | R03_charts1_part2.wav
   Message: The odds of disaster: 1 in 10 to 1 in 4, versus about zero for a bridge or an airliner; the odds are not fixed yet.
   Sound: Lab leaders' marks landing on the strip: soft ticks, one per mark. The haze closing onto 10-25%: a soft inward air closing. Bridge and airliner marks at about zero: two small, very clean ticks (certainty). Band edges loosening and breathing: a slow, faint breathing hush. Must fade out before the segment ends (the coin Foley starts at 102.3).
   Narration: "even their estimates of disaster land between 1 in 10 and 1 in 4. We wouldn't accept odds like that for a bridge or an airliner. Those odds are not fixed yet."
@@ -525,18 +555,20 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0171 /   7.11 s  (0.6 s)  airliner mark lands at ~0
     f0214 /   8.90 s  (1.2 s)  band edges loosen and breathe ("not fixed yet")
 
-[R03-08] P2A 42.38-47.00 s | film 00:08:17:01 | 4.62 s = 111 f | reel 136.96-141.58 s | R03_charts1_part2.wav
+[R03-08] P2A 42.38-47.00 s | film 00:08:17:01 | 4.62 s = 111 f | reel 106.00-110.62 s | R03_charts1_part2.wav
   Message: Alignment that is visible from outside: the drift vanishes, the goal line lifts onto the intent.
   Sound: Drift ink vanishing: a soft clearing hush. Goal line lifting onto the intent line: one small, clean, consonant glass tick (it fits).
+  MINDS (the minds' voice, scaled to the count): The chain of about 10 minds is on screen but still (silent); when the drift vanishes (0.5 s) the chain sounds once: a chorus of 10, almost inaudible, its sour partial resolving to the clean chord.
   Narration: "problem to be visible from outside. Even a model that does exactly what its makers intend leaves"
   Speech gaps (seg s): 1.19-2.01
   Cues:
     f0012 /   0.51 s  (1.0 s)  the drift ink vanishes ("visible from outside")
     f0075 /   3.12 s  (0.9 s)  the goal line lifts onto the intent line
 
-[R03-09] P2A 73.67-85.21 s | film 00:08:48:08 | 11.54 s = 277 f | reel 144.58-156.12 s | R03_charts1_part2.wav
+[R03-09] P2A 73.67-85.21 s | film 00:08:48:08 | 11.54 s = 277 f | reel 113.62-125.17 s | R03_charts1_part2.wav
   Message: Evidence of hidden behaviour: 100 tries per row ending on 59 and 17; a model weakening its successor's safety; a piece slipping past the checks.
   Sound: 100 tries ticking through each row: a fast run of tiny dry ticks per row, stopping on the final count. A tentacle reaching into the training plan: a soft organic slither, quiet. The threshold lowered / line added: two tiny ticks (leave the strike-through silent: ElevenLabs). Pull back to the lab and channel: soft air. The scan checking the channel: a thin soft scanning sweep; the piece slipping past between two checks: a tiny quick swish, almost hidden (that is the point). Leave the highlighter silent.
+  MINDS (the minds' voice, scaled to the count): The creatures (one per row, two): two single voices, low and breathy as in the test scene; the tentacle reaching into the successor's plan (6.0 s): that voice's breath, very quiet.
   Narration: "used it more than three times as often when the task looked real as when it looked like a test. It can weaken the safety work on its own successor, or copy itself somewhere it was never meant to be."
   Speech gaps (seg s): 0.00-0.43, 4.85-5.69, 11.13-11.54
   Cues:
@@ -551,9 +583,10 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0229 /   9.53 s  (1.4 s)  the scan checks the channel ("ok")
     f0241 /  10.03 s  (0.6 s)  a piece slips past between two checks
 
-[R03-10] P2A 165.83-208.50 s | film 00:10:20:12 | 42.67 s = 1024 f | reel 159.12-201.79 s | R03_charts1_part3.wav
+[R03-10] P2A 165.83-208.50 s | film 00:10:20:12 | 42.67 s = 1024 f | reel 128.17-170.83 s | R03_charts1_part2.wav
   Message: Dual use: the same AI designs drugs or pathogens, medicine or mirror life, patches or exploits; military, surveillance and persuasion at machine speed.
   Sound: Warm summary bar across the dates: a soft draw (leave the highlighter silent). Design engine on black: a soft low hum-bloom. Protein sliding in with the aim line: soft slide. Candidates flickering and the fit bar climbing: a fast patter of tiny clicks rising; a molecule seating in the pocket: one soft, clean seating click (good). The aim line swinging to human cells and the identical run flickering: the same patter; converging on the virus-like particle latching to the cells: the same seating click but darker, lower (bad). L-alanine copies drifting: faint airy drift. The mirror plane drawing: a thin glassy draw. The D twin appearing alone: one cold, quiet glass tone. Code scanned line by line: a thin scan sweep, stopping with a tick on the unchecked copy; the find branching to an exploit: a quick sharp click (leave the patch stamp silent: ElevenLabs). Dual-use list: soft card-in. C2 screen and swarm launches: soft dense flutter of many small tracks; event feed outrunning the operators: fast small ticks piling up. Seabed arrays switching on: low sonar-like soft pings, very quiet; uncertainty collapsing to held tracks: soft inward closes. Synthetic presenter recast and the feeds multiplying: a soft shimmer duplicating. AI plan behind the wall: faint bead hops. A ring closing round a handful of people: one small closing click.
+  MINDS (the minds' voice, scaled to the count): 4.97 s: the design engine on black is one machine mind: a single quiet voice. 39.7 s: the AI plan behind the wall: one voice again, behind (filtered, distant).
   Narration: "joint statement backing the upgrade. Encryption is one case of a general problem. An AI that can design a new drug can help design a new pathogen. A synthetic cell built to make medicine is a step towards mirror life. Organisms built from mirror image molecules that no immune system on Earth could recognize. Software built to find security holes for patching finds them just as fast for attackers. The rest of the list is long. Drone swarms could fight faster than people can follow, and networks of sensors that find every submarine would weaken nuclear deterrence. Persuasion and fake video can be tailored to each of us, and AI help with planning puts within reach of small groups what once only"
   Speech gaps (seg s): 1.67-3.11, 5.55-6.51, 9.87-10.71, 14.29-14.79, 19.41-20.13, 24.45-25.37, 34.29-35.35
   Cues:
@@ -583,7 +616,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0954 /  39.74 s  (1.0 s)  the AI plan behind the wall
     f0990 /  41.26 s  (0.8 s)  a ring closes round a handful of people
 
-[R03-11] P2B 36.08-60.50 s | film 00:11:57:08 | 24.42 s = 586 f | reel 204.79-229.21 s | R03_charts1_part3.wav
+[R03-11] P2B 36.08-60.50 s | film 00:11:57:08 | 24.42 s = 586 f | reel 173.83-198.25 s | R03_charts1_part3.wav
   Message: Waiting costs little but buys a lot: freezing compute delays takeoff ~3 months; waiting before each new model delays it ~8.
   Sound: Day cells filling: a light run of tiny wooden ticks, one per cell where countable, faster when the fill speeds up; the marker being pushed: a soft slide. The cool marker stepping off day 14: one tick. Two rows of month pages on one scale: soft settle. The freeze row filling and pushing the takeoff marker 3.4 months: tick run plus slide. The wait row filling 7.9 pages: a longer tick run. Marker landing at 'about 8': one soft settle (in a speech gap: it can be clear).
   Narration: "by at least six weeks, mainly to tighten security. It also began waiting 14 days before using each new model to improve the next. Its economic model, published the same month, found that freezing computing power and staff delayed the fastest take -offs by only about three months. Waiting three months before using each new model to build the next, delayed them by about eight. What"
@@ -599,7 +632,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0501 /  20.88 s  (1.7 s)  the wait row fills 7.9 pages
     f0542 /  22.60 s  (1.2 s)  marker lands at "about 8"
 
-[R03-12] P2B 82.25-92.08 s | film 00:12:43:12 | 9.83 s = 236 f | reel 232.21-242.04 s | R03_charts1_part3.wav
+[R03-12] P2B 82.25-92.08 s | film 00:12:43:12 | 9.83 s = 236 f | reel 201.25-211.08 s | R03_charts1_part3.wav
   Message: Chips that prove where they are and what they run, like a passport; hidden clusters become visible.
   Sound: LOCATION row attaching with digits ticking: a tiny digit-tick run. WORKLOAD row: one tick. (SIGNATURE: leave silent.) World map of clusters: soft air. Each cluster reporting, a tick per epoch: sparse, regular tiny ticks spread across the stereo field like a network heartbeat. A hidden cluster surfacing as its chips report: a single soft bloom where it appears.
   Narration: "prove where they are and what kind of work they're running, much as a passport proves who you are. If every advanced chip can do that, a large secret training run becomes very hard"
@@ -612,7 +645,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0139 /   5.78 s  (1.6 s)  each cluster starts reporting, a tick per epoch
     f0197 /   8.22 s  (1.0 s)  a hidden cluster surfaces as its chips report
 
-[R03-13] P2B 117.96-143.42 s | film 00:13:19:05 | 25.46 s = 611 f | reel 245.04-270.50 s | R03_charts1_part4.wav
+[R03-13] P2B 117.96-143.42 s | film 00:13:19:05 | 25.46 s = 611 f | reel 214.08-239.54 s | R03_charts1_part3.wav
   Message: Outside evaluators test each new model; proofs of passing without revealing it; ~60 days before a model builds the next.
   Sound: Evaluators walking in: soft light steps-like taps, very quiet. The evaluation panel running row by row: a soft scan per row. Traces parting and the row flagging: a small two-note tick (a flag). The stepped trace jumping out of its band: one sharper small click. The sealed model box locking: a small machined latch. (PASSED stamp and proof slip: leave silent, ElevenLabs.) The agreed test feeding in on a hairline: a thin soft draw. The sixty-day wall calendar filling day by day: a long, even run of soft wooden ticks, one per day (60), slowing at the end. The gate lifting and the successor being built: a soft mechanical lift and a low bloom. Leave the R&D page and highlighter silent.
   Narration: "Outside evaluators check each new system for signs that it behaves differently when it thinks it's being watched, or that its abilities have jumped in ways nobody expected. A lab can already prove a model passed an agreed test without revealing the model itself. This plan allows about 60 days for it, and the principle is that no frontier model builds the next one until people outside the company have had a real look at it. A team from Metre"
@@ -631,7 +664,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0599 /  24.95 s  (1.0 s)  R&D Risk Update p.21 on the table  [LEAVE SILENT: ElevenLabs paper/pen/stamp sound already]
     f0605 /  25.22 s  (0.7 s)  highlighter: "A team from METR now has such access"  [LEAVE SILENT: ElevenLabs paper/pen/stamp sound already]
 
-[R03-14] P2B 194.00-205.21 s | film 00:14:35:06 | 11.21 s = 269 f | reel 273.50-284.71 s | R03_charts1_part4.wav
+[R03-14] P2B 194.00-205.21 s | film 00:14:35:06 | 11.21 s = 269 f | reel 242.54-253.75 s | R03_charts1_part3.wav
   Message: Cooperation: a reporting channel between Washington and Beijing; shared compute for climate; almost none of this exists yet.
   Sound: Warm line joining the two capitals: one soft warm draw, a report crossing it: a light swish. Green compute peeling off every hub into the climate panel: a soft gathering shimmer. The gap ruler: a soft draw; the Pact's near-empty outline at today: one faint, hollow tick.
   Narration: "to open a channel for reporting AI incidents. A fixed share of that computing goes to problems no country will pay to solve alone, starting with the climate. Almost none of this exists yet,"
@@ -642,7 +675,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0230 /   9.59 s  (1.0 s)  the gap ruler 2026-2032
     f0237 /   9.88 s  (0.6 s)  the Pact's near-empty outline at today
 
-[R03-15] P2B 230.00-237.67 s | film 00:15:11:06 | 7.67 s = 184 f | reel 287.71-295.38 s | R03_charts1_part4.wav
+[R03-15] P2B 230.00-237.67 s | film 00:15:11:06 | 7.67 s = 184 f | reel 256.75-264.42 s | R03_charts1_part3.wav
   Message: Shares must be fixed while people still have leverage: before 2030.
   Sound: The 100% area appearing: soft settle. People's share draining as machine work rises: a slow, quiet downward warm tone against a rising cool texture. The 2030 deadline marker landing: one clear soft tick.
   Narration: "The way the gains are shared has to be fixed while people still have the leverage to insist on it, which in practice means passing laws before 2030."
@@ -652,7 +685,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0085 /   3.55 s  (1.6 s)  people's share drains as machine work rises
     f0156 /   6.48 s  (0.6 s)  the 2030 deadline marker lands
 
-[R03-16] P2B 243.12-256.79 s | film 00:15:24:09 | 13.67 s = 328 f | reel 298.38-312.04 s | R03_charts1_part4.wav
+[R03-16] P2B 243.12-256.79 s | film 00:15:24:09 | 13.67 s = 328 f | reel 267.42-281.08 s | R03_charts1_part4.wav
   Message: An AI dividend fund: levies in, payments out, stepping up automatically as work changes.
   Sound: The fund appearing: a soft low bloom. (Notes flowing out: leave silent, ElevenLabs.) Levies flowing in: a soft inward flow texture. The agency measure rising and payment stepping up: a soft step (wooden). Wage supports step, full dividend step with citizens lighting: two more steps, the last with a faint warm shimmer as citizens light.
   Narration: "AI dividend fund that pays every citizen from the start. Levy's on computing and on the use of AI models pay for it. Payments then step up automatically as work changes, from stronger wage supports to a full dividend. An independent"
@@ -665,7 +698,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0266 /  11.10 s  (0.8 s)  step: wage supports
     f0294 /  12.26 s  (0.8 s)  step: full dividend, citizens lit
 
-[R03-17] P2B 273.21-278.08 s | film 00:15:54:11 | 4.88 s = 117 f | reel 315.04-319.92 s | R03_charts1_part4.wav
+[R03-17] P2B 273.21-278.08 s | film 00:15:54:11 | 4.88 s = 117 f | reel 284.08-288.96 s | R03_charts1_part4.wav
   Message: Alaska's dividend: a yearly share of oil wealth through booms and busts.
   Sound: The dividend line drawing year by year with a dot per payment: a soft draw with a tiny tick per dot (quiet). Highest and lowest payments ringed: two small ring-close clicks.
   Narration: "every resident a yearly share of its oil wealth through booms and busts, and it remains hugely"
@@ -675,7 +708,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
     f0077 /   3.19 s  (0.6 s)  highest payment ringed
     f0088 /   3.67 s  (0.6 s)  lowest payment ringed
 
-[R03-18] P3A 16.54-20.50 s | film 00:16:50:05 | 3.96 s = 95 f | reel 322.92-326.88 s | R03_charts1_part4.wav
+[R03-18] P3A 16.54-20.50 s | film 00:16:50:05 | 3.96 s = 95 f | reel 291.96-295.92 s | R03_charts1_part4.wav
   Message: Mathematics, where a proof can be checked: the Riemann strand from 1859 to today.
   Sound: One long, soft, warm draw following the strand, fading at today.
   Narration: "in mathematics, where a proof can be checked without a laboratory."
@@ -683,11 +716,7 @@ REEL R03_charts1  (charts: 327.9 s, 18 segments, 4 parts)
   Cues:
     f0008 /   0.35 s  (3.0 s)  Riemann strand draws 1859 to today on a still frame
 
-==================================================================================================================================
-REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
-==================================================================================================================================
-
-[R04-01] P3A 43.75-62.00 s | film 00:17:17:10 | 18.25 s = 438 f | reel 2.00-20.25 s | R04_charts2_part1.wav
+[R03-19] P3A 43.75-62.00 s | film 00:17:17:10 | 18.25 s = 438 f | reel 298.92-317.17 s | R03_charts1_part4.wav
   Message: A proof checked in a day, rewritten in 76,000 lines; Binder's 300 open problems.
   Sound: White check line sweeping down the 17 strands: a soft scan; the big check mark drawn: one clean, satisfying soft draw-click (a key beat, short). Strands squeezing into one bar: a soft compress of air. Reader dot crawling the code: very faint, or silent. Pull back: soft air. Goldbach strand drawing backwards to 1742: a soft long draw. All 300 problem threads springing in across the river: a soft granular spread (keep it low under speech).
   Narration: "library confirmed it within a day. Five days later, another team rewrote it in 76 ,000 lines. Alpogier says he is still working to absorb the mathematics it draws on. The researcher Damon Binder tracks the 300 most studied open problems in mathematics,"
@@ -702,7 +731,11 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0344 /  14.33 s  (0.5 s)  Binder title card in  [LEAVE SILENT: text: silent by design]
     f0385 /  16.03 s  (1.6 s)  all 300 problem threads spring in across the river
 
-[R04-02] P3A 65.79-85.25 s | film 00:17:39:11 | 19.46 s = 467 f | reel 23.25-42.71 s | R04_charts2_part1.wav
+==================================================================================================================================
+REEL R04_charts2  (charts: 322.0 s, 21 segments, 4 parts)
+==================================================================================================================================
+
+[R04-01] P3A 65.79-85.25 s | film 00:17:39:11 | 19.46 s = 467 f | reel 2.00-21.46 s | R04_charts2_part1.wav
   Message: Since May 2026 almost a third of the problems have fallen, 32 of the top 100: 12,000-35,000 researcher-years in six months.
   Sound: Camera to the falls: soft air. About 94 solved threads dropping over the falls, a check on each end: a soft cascade of small droplet-like ticks (not water, just falling taps), quiet. Ranks beyond 100 dimming: soft hush. The two spans drawn on the axis: two soft draws, the first long (decades), the second tiny. River receding: soft air. 300 career figures filling the grid, then 875: soft warm patter growing (human). The machines' six-month sliver landing beside the 40-year bar: one small, cool, clean tick (the contrast is the message).
   Narration: "Since May 2026, almost a third of them have fallen. That includes 32 of the top 100, more than the previous three decades managed combined. Binder estimates the problem solved would have taken human mathematicians between 12 ,000 and 35 ,000 researcher years of work."
@@ -718,7 +751,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0401 /  16.73 s  (1.3 s)  the grid grows on to 875 figures (35,000)
     f0438 /  18.25 s  (0.6 s)  the machines' 6-month sliver lands beside the 40-year bar
 
-[R04-03] P3A 96.17-104.79 s | film 00:18:09:20 | 8.62 s = 207 f | reel 45.71-54.33 s | R04_charts2_part1.wav
+[R04-02] P3A 96.17-104.79 s | film 00:18:09:20 | 8.62 s = 207 f | reel 24.46-33.08 s | R04_charts2_part1.wav
   Message: Materials designed backwards: specify the property, the AI finds the structure.
   Sound: Wanted band-gap curve drawing: soft draw. Target band highlighted: a faint soft swell (not a pen). Perovskite assembling atom by atom: tiny crystalline clicks building. Structure complete, match confirmed: one soft clean chime-like click (tonal, quiet, not a UI beep).
   Narration: "By around 2030, materials can be designed backwards. You specify the property you want, and the AI works out a structure that has it."
@@ -729,7 +762,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0154 /   6.42 s  (1.6 s)  the perovskite structure assembles atom by atom
     f0183 /   7.62 s  (0.4 s)  structure complete, match confirmed
 
-[R04-04] P3A 163.92-172.46 s | film 00:19:17:14 | 8.54 s = 205 f | reel 57.33-65.87 s | R04_charts2_part1.wav
+[R04-03] P3A 163.92-172.46 s | film 00:19:17:14 | 8.54 s = 205 f | reel 36.08-44.62 s | R04_charts2_part1.wav
   Message: A virtual cell catches most failures before patients are dosed: success rises to about 45%.
   Sound: Lane B and the bench appearing: soft card-in. 34 candidates running across the bench, 10 caught with a pink flash: a light patter of glass-vial taps with a small dull stop on each catch. (The stamped failures: leave silent, ElevenLabs.) 11 passing vials moving on: a soft run of glass clinks.
   Narration: "A virtual cell catches most of those failures on a computer before a single patient is dosed, and the success rate rises to about 45%."
@@ -740,7 +773,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0130 /   5.40 s  (1.5 s)  lane B trial runs; its few failures stop and are stamped  [LEAVE SILENT: ElevenLabs paper/pen/stamp sound already]
     f0169 /   7.05 s  (0.9 s)  11 passing vials move on to phase III
 
-[R04-05] P3A 178.04-179.83 s | film 00:19:31:17 | 1.79 s = 43 f | reel 68.87-70.67 s | R04_charts2_part1.wav
+[R04-04] P3A 178.04-179.83 s | film 00:19:31:17 | 1.79 s = 43 f | reel 47.62-49.42 s | R04_charts2_part1.wav
   Message: Some failures only show in a whole body.
   Sound: A faint low swell as the failures light, or silence.
   Narration: "It rises no further because some"
@@ -748,7 +781,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
   Cues:
     f0012 /   0.50 s  (0.7 s)  lane B's remaining failures light up (whole-body effects)
 
-[R04-06] P3A 187.88-201.04 s | film 00:19:41:13 | 13.17 s = 316 f | reel 73.67-86.83 s | R04_charts2_part1.wav
+[R04-05] P3A 187.88-201.04 s | film 00:19:41:13 | 13.17 s = 316 f | reel 52.42-65.58 s | R04_charts2_part1.wav
   Message: Every approved drug carries the cost of the failures; the brain gets a cell map.
   Sound: Cost chips flying from failed trials onto the passing drugs: a quick run of small ceramic chip taps stacking. Scan plane sweeping across 14 brain sections: a soft slow scan sweep with a faint tick per section. Counters running to 3,000,000+ and 3,313: tiny digit-tick runs. 'Dementia' and 'depression' lighting regions: two soft blooms.
   Narration: "because every approved drug carries the cost of the ones that failed. The brain gets a map of its own. Every cell type in the human brain is catalogued, which gives researchers working on dementia and depression a much"
@@ -760,7 +793,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0272 /  11.32 s  (0.6 s)  "dementia" lights the hippocampus
     f0287 /  11.97 s  (0.6 s)  "depression" lights the prefrontal sections
 
-[R04-07] P3B 20.08-44.50 s | film 00:20:28:23 | 24.42 s = 586 f | reel 89.83-114.25 s | R04_charts2_part2.wav
+[R04-06] P3B 20.08-44.50 s | film 00:20:28:23 | 24.42 s = 586 f | reel 68.58-93.00 s | R04_charts2_part1.wav
   Message: Pushing malaria back region by region with AI-run sterile-insect releases; gene drives only with designs that limit or reverse themselves.
   Sound: Trap chart lines drawing: two soft draws. Malaria burden filling the world map, heaviest first: a low warm swell. AI-run hubs appearing: soft taps. Release fronts spreading and land clearing: a soft outward hush. DNA helices spinning in: soft air spin. The drive cutting the partner copy: one small precise snip-click. Drive copying itself in with chart lines: soft draws. Self-limiting and reversal lines (dashed): soft, lighter draws. Back to the map: soft air. Cleared land turning gold: a faint warm shimmer.
   Narration: "so the population shrinks with every generation. Aimed at the mosquitoes that carry malaria and run by AI from rearing to release, the method pushes the disease back one region at a time. Gene drives, which spread a trait through a whole wild population, wait until designs that limit themselves or can be reversed have been proven. Because most of those deaths are of small children, every region cleared shows up within"
@@ -778,9 +811,10 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0483 /  20.12 s  (0.6 s)  back to the push-back map, simulation moved on
     f0552 /  23.01 s  (0.8 s)  cleared land turns gold
 
-[R04-08] P3B 72.38-79.79 s | film 00:21:21:06 | 7.42 s = 178 f | reel 117.25-124.67 s | R04_charts2_part2.wav
+[R04-07] P3B 72.38-79.79 s | film 00:21:21:06 | 7.42 s = 178 f | reel 96.00-103.42 s | R04_charts2_part2.wav
   Message: Telehealth: anyone with a phone gets a team of specialists.
   Sound: Phone snapping into the board: one small soft snap. (Typing: leave silent, ElevenLabs.) Six AI specialists joining one by one: six soft cool taps. Six record panels snapping in: a quick soft run of six.
+  MINDS (the minds' voice, scaled to the count): 4.7-6.0 s: six AI specialists join one by one (if they are drawn as minds): six voices joining one at a time, small and warm-cool, very quiet.
   Narration: "By 2030, anyone with a phone also has access to advanced telehealth, something like a team of world -class specialists with unlimited time."
   Speech gaps (seg s): 0.56-1.08
   Cues:
@@ -789,7 +823,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0114 /   4.74 s  (1.0 s)  six AI specialists join, one by one
     f0145 /   6.03 s  (0.8 s)  six record panels snap in
 
-[R04-09] P3B 83.00-86.29 s | film 00:21:31:21 | 3.29 s = 79 f | reel 127.67-130.96 s | R04_charts2_part2.wav
+[R04-08] P3B 83.00-86.29 s | film 00:21:31:21 | 3.29 s = 79 f | reel 106.42-109.71 s | R04_charts2_part2.wav
   Message: Specialists that remember every detail find early kidney decline.
   Sound: 18 months of history unrolling in all six records: a soft unrolling draw. The finding landing: one soft, clear tick.
   Narration: "and remember every detail of a person's history. They're also"
@@ -798,7 +832,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0012 /   0.49 s  (0.8 s)  18 months of history unroll in all six records
     f0053 /   2.19 s  (0.5 s)  finding lands: early kidney decline, GP visit booked
 
-[R04-10] P3B 91.67-106.96 s | film 00:21:40:13 | 15.29 s = 367 f | reel 133.96-149.25 s | R04_charts2_part2.wav
+[R04-09] P3B 91.67-106.96 s | film 00:21:40:13 | 15.29 s = 367 f | reel 112.71-128.00 s | R04_charts2_part2.wav
   Message: Continuous sensing flags trouble months early; sewage and airport sensors catch a new virus in days.
   Sound: Watch and patch drawn in: soft draw. Sensing switched on: one small click. Nine body traces snapping in row by row: nine quick soft ticks. Glucose taking the frame: soft air. A year of glucose drawing: soft draw; the machine flag at month 3: a small bright tick; the routine appointment at month 10: a duller tick; the '7 months earlier' span: a short draw. Sensor sites and airport sensors landing across the map: sparse soft taps. Reads scrolling: a fine fast patter. First cases in one city: one soft tap. Unknown sequence flagged and the day counter stopping at day 5: one clear small stop-click.
   Narration: "mid -2030s, anyone who wants one can wear a small sensor that tracks their health continuously and flags trouble months before it would have shown up at an appointment. Sensors that read the genetic material in sewage and airport air around the world spot a never -before -seen virus or"
@@ -818,7 +852,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0318 /  13.25 s  (0.5 s)  first cases appear in one city
     f0341 /  14.20 s  (0.5 s)  unknown sequence flagged; day counter stops at day 5
 
-[R04-11] P3B 129.46-137.33 s | film 00:22:18:08 | 7.88 s = 189 f | reel 152.25-160.12 s | R04_charts2_part2.wav
+[R04-10] P3B 129.46-137.33 s | film 00:22:18:08 | 7.88 s = 189 f | reel 131.00-138.87 s | R04_charts2_part2.wav
   Message: Endometriosis takes seven to ten years to diagnose; an AI that takes symptoms seriously makes it one year.
   Sound: Ten-year calendar appearing: soft settle. Her pain months filling in ember: a slow, warm, quiet patter. Appointments ringed one after another and dismissed: soft ring-close ticks, each followed by nothing (dismissed). (Surgery stamp: leave silent.) The AI version's one-year card: soft card-in; first visit taken seriously: one warm, clear tick.
   Narration: "seven to ten years to diagnose. Through those years, they're often told the pain is normal. With an AI that takes those symptoms seriously at"
@@ -831,7 +865,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0146 /   6.08 s  (0.6 s)  the AI version: one year card
     f0165 /   6.88 s  (0.4 s)  first visit taken seriously
 
-[R04-12] P3B 141.21-155.67 s | film 00:22:30:02 | 14.46 s = 347 f | reel 163.12-177.58 s | R04_charts2_part2.wav
+[R04-11] P3B 141.21-155.67 s | film 00:22:30:02 | 14.46 s = 347 f | reel 141.87-156.33 s | R04_charts2_part2.wav
   Message: Cervical cancer: 350,000 deaths a year, nearly all in poorer countries, falling steeply with vaccination, screening and treatment.
   Sound: Diagnosis in months landing: one tick. 3,500 death dots filling in: a soft, sombre, quiet patter (do not make it busy). Dots splitting by income group: soft air. Photo panels sliding in and leaving: soft slides. Deaths falling steeply, dots draining away: the patter thinning out to silence (relief by subtraction).
   Narration: "that weight falls to months. Servical cancer kills around 350 ,000 women a year, nearly all in poorer countries, and with vaccination, screening and treatment, those deaths fall steeply through the 2030s."
@@ -845,20 +879,18 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0260 /  10.84 s  (0.4 s)  panels leave
     f0265 /  11.04 s  (2.8 s)  deaths fall steeply: dots drain away
 
-[R04-13] P3B 167.88-180.38 s | film 00:22:56:18 | 12.50 s = 300 f | reel 180.58-193.08 s | R04_charts2_part3.wav
+[R04-12] P3B 167.88-177.50 s | film 00:22:56:18 | 9.62 s = 231 f | reel 159.33-168.96 s | R04_charts2_part2.wav
   Message: Blood pressure under control for 1 in 5 today, 1 in 2 by the mid-2030s.
-  Sound: 100 readings coming up: a soft run of small taps. Readings taking their colour: a faint shimmer; controlled readings pulsing: one soft pulse. Controlled share rising to 1 in 2: a soft warm rise. Year rail drawing on: soft draw. (The year tag: silent.)
-  Narration: "Today, it is under control for only about one person in five. By the mid -2030s, better care systems get it under control for half the people who have it. Around 2032, a single"
-  Speech gaps (seg s): 3.38-4.25, 9.10-10.60, 11.53-12.12
+  Sound: 100 readings coming up: a soft run of small taps. Readings taking their colour: a faint shimmer; controlled readings pulsing: one soft pulse. Controlled share rising to 1 in 2: a soft warm rise, finished before the segment ends.
+  Narration: "Today, it is under control for only about one person in five. By the mid -2030s, better care systems get it under control for half the people who have it."
+  Speech gaps (seg s): 3.38-4.25, 9.10-9.62
   Cues:
     f0000 /   0.00 s  (0.6 s)  100 blood-pressure readings come up
     f0057 /   2.40 s  (0.9 s)  readings take their colour: 21 controlled
     f0082 /   3.42 s  (0.5 s)  controlled readings pulse; "about 1 in 5" lands
     f0192 /   8.02 s  (1.0 s)  controlled share rises to 1 in 2
-    f0248 /  10.31 s  (0.6 s)  camera arrives at panel 1 (Mar 2032 cholesterol); year tag lands  [LEAVE SILENT: text: silent by design]
-    f0252 /  10.52 s  (1.4 s)  the year rail draws on
 
-[R04-14] P3B 207.04-228.50 s | film 00:23:35:22 | 21.46 s = 515 f | reel 196.08-217.54 s | R04_charts2_part3.wav
+[R04-13] P3B 207.04-228.50 s | film 00:23:35:22 | 21.46 s = 515 f | reel 171.96-193.42 s | R04_charts2_part3.wav
   Message: 37 million deaths averted; 5.5 million a year by 2040; life expectancy three to four years higher.
   Sound: Deaths-averted rate drawing dashed: soft draw. The tall bar of every death expected in 2040: a slow soft low rise. The averted 5.5 M lifting off the bar: a gentle lift (airy). Area filling to 37 M: a soft swell. Life-expectancy chart zooming in: soft air; measured line: soft draw; forecast band opening: a soft widening hush. Map of the lowest countries lighting: a faint warm shimmer. Leave the gap label silent.
   Narration: "up those forecasts, by the end of 2040, about five and a half million people a year who would otherwise have died are alive, and over the whole period, something like 37 million deaths are averted. Global life expectancy is three to four years higher than today, about a year more than the world was already on course for. Where it is lowest, the game"
@@ -874,7 +906,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0439 /  18.31 s  (0.5 s)  gap label lands  [LEAVE SILENT: text: silent by design]
     f0486 /  20.24 s  (0.6 s)  map of life expectancy: lowest countries light up
 
-[R04-15] P3B 248.71-274.38 s | film 00:24:17:14 | 25.67 s = 616 f | reel 220.54-246.21 s | R04_charts2_part3.wav
+[R04-14] P3B 248.71-274.38 s | film 00:24:17:14 | 25.67 s = 616 f | reel 196.42-222.08 s | R04_charts2_part3.wav
   Message: Ageing slowed: mice's remaining life doubled; eye trials, whole-body rejuvenation; +15 years.
   Sound: Mouse life ruler growing to 124 weeks: a soft draw; treatment marker: one tick; untreated remaining life bar: short soft draw; zoom onto the end of life: soft air; treated remaining life doubling: the same draw, twice as long, gently brighter. Fundus panel and rail; milestones ticking on: small ticks. Photo shrinking into the eye: soft air; ring closing on the eye: small click. Rejuvenation wave through the body: one slow, warm, soft swell travelling (not a riser). Human life bar growing to 73: soft draw; cancer cure sliver: one tiny tick; '+15 years' growing on: a soft, warm, longer draw (the payoff). Gap ruler appearing and the payoff marker: soft settle and one tick.
   Narration: "In very old mice, a gene therapy that resets cells to a younger state has already doubled their remaining lifespan. Therapies like it entered human trials in 2026, starting with eye disease, and whole body rejuvenation trials follow in the mid -2030s. Slowing human aging by a quarter would add something like 15 years of life, most of them healthy, though for most people alive today, that payoff arrives after 2040."
@@ -896,7 +928,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0538 /  22.40 s  (0.6 s)  Gap Ruler appears below
     f0580 /  24.18 s  (0.9 s)  payoff marker lands after 2040
 
-[R04-16] P4 9.58-18.62 s | film 00:25:03:07 | 9.04 s = 217 f | reel 249.21-258.25 s | R04_charts2_part3.wav
+[R04-15] P4 9.58-18.62 s | film 00:25:03:07 | 9.04 s = 217 f | reel 225.08-234.12 s | R04_charts2_part3.wav
   Message: Chips are built faster than power plants: data centres today draw under 0.1 TW, 1-2% of electricity.
   Sound: The race: chips row building fast (a quick light patter of small taps) while the gas-plant bar crawls (a slow low grind, very quiet); chips row completes: one tick. World map in: soft settle. Data-centre markets appearing as cool points: sparse cool taps. Readouts: two small ticks.
   Narration: "because chips can be built faster than the power plants to run them. Today, the world's data centers draw well under a tenth of a terawatt, between one and two percent"
@@ -908,7 +940,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0118 /   4.91 s  (0.8 s)  largest data-centre markets appear as cool points
     f0155 /   6.45 s  (2.0 s)  readouts: under 0.1 TW; 1-2 %
 
-[R04-17] P4 52.54-70.17 s | film 00:25:46:06 | 17.62 s = 423 f | reel 261.25-278.88 s | R04_charts2_part4.wav
+[R04-16] P4 52.54-70.17 s | film 00:25:46:06 | 17.62 s = 423 f | reel 237.12-254.75 s | R04_charts2_part3.wav
   Message: The bet: the race's gas plants pay off only if the clean build-out is fast and large; otherwise the carbon stays.
   Sound: Shared trunk drawing with the race: soft draw. The good branch: a soft, slightly brighter draw. The bad branch running on: a longer, duller, lower draw. The area between shading: a soft hush swell. Time axis zooming out to 2527: one long, slow, soft air move (centuries).
   Narration: "gets built in the race will help clean up afterwards, and it only pays off if the clean build -out that follows is fast and very large. If it isn't, the natural gas power plants built for the race keep running for the 40 years they're designed to last, and the carbon from the take -off stays in the air for centuries."
@@ -920,7 +952,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0296 /  12.35 s  (0.8 s)  the bet: area between the futures shades
     f0372 /  15.51 s  (1.5 s)  time axis zooms out to 2527
 
-[R04-18] P4 86.58-98.00 s | film 00:26:20:07 | 11.42 s = 274 f | reel 281.88-293.29 s | R04_charts2_part4.wav
+[R04-17] P4 86.58-98.00 s | film 00:26:20:07 | 11.42 s = 274 f | reel 257.75-269.17 s | R04_charts2_part4.wav
   Message: Solar passed 3 TW, tripling in four years, yet under a tenth of electricity.
   Sound: Solar capacity area drawing: a soft rising draw. '3x in four years' marker: one tick. 10x10-cell module appearing: a soft settle. 8.6 of 100 cells lighting: a light run of tiny glassy taps, one per lit cell, stopping short (under a tenth). Leave '3 TW' silent. This segment starts right after the solar-panel Astra Foley (P4 76.5-86.6): keep the first 0.5 s quiet.
   Narration: "The world's solar fleet passed three terawatts of capacity in early 2026, about three times what it was four years earlier. Even so, it's supplied under a tenth of the world's electricity in"
@@ -932,7 +964,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0193 /   8.04 s  (0.6 s)  the 10x10-cell module appears
     f0231 /   9.64 s  (1.2 s)  8.6 of 100 cells light (under a tenth)
 
-[R04-19] P4 127.25-131.12 s | film 00:27:00:23 | 3.88 s = 93 f | reel 296.29-300.17 s | R04_charts2_part4.wav
+[R04-18] P4 127.25-131.12 s | film 00:27:00:23 | 3.88 s = 93 f | reel 272.17-276.04 s | R04_charts2_part4.wav
   Message: Batteries hold twice the energy by the mid-2030s.
   Sound: Today's 30 dots filling the cell: a quick run of tiny taps; the other 30 slots filling: a second, equal run. The shift clock arc sweeping: a soft sweep.
   Narration: "2030s, the best batteries hold twice as much energy per kilogram as today's,"
@@ -942,7 +974,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0038 /   1.58 s  (1.4 s)  the mid-2030s fill the other 30 slots: twice the energy
     f0043 /   1.78 s  (1.5 s)  the shift clock arc sweeps
 
-[R04-20] P4 252.71-270.04 s | film 00:29:06:10 | 17.33 s = 416 f | reel 303.17-320.50 s | R04_charts2_part4.wav
+[R04-19] P4 252.71-270.04 s | film 00:29:06:10 | 17.33 s = 416 f | reel 279.04-296.38 s | R04_charts2_part4.wav
   Message: Superintelligence steers the plasma and designs magnets, materials and controls; a reactor passes 10x gain.
   Sound: The network controller reading sensors and setting coil currents, plasma changing shape: a faint electrical hum with small switching ticks. Magnets lighting: a low, cool electrical bloom; wall tiles: a soft ceramic tick; controller: a tiny click. Lawson chart: the record running 1966-2020: a soft draw with small ticks per record point. The reactor landing past 10x gain: one clear soft settle. The point sitting in the ignition zone: a faint warm swell.
   Narration: "already steers plasma in experimental reactors, and in this version, superintelligence also designs the magnets, the materials, and the control systems. In the early 2030s, an experimental reactor releases more than ten times the power used to heat its plasma, which settles the physics. By"
@@ -956,11 +988,7 @@ REEL R04_charts2  (charts: 321.5 s, 20 segments, 4 parts)
     f0310 /  12.91 s  (0.5 s)  the experimental reactor lands past 10x gain
     f0377 /  15.72 s  (1.0 s)  "settles the physics": the point sits in the ignition zone
 
-==================================================================================================================================
-REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
-==================================================================================================================================
-
-[R05-01] P5 15.96-25.08 s | film 00:29:48:00 | 9.12 s = 219 f | reel 2.00-11.12 s | R05_charts3_part1.wav
+[R04-20] P5 15.96-25.08 s | film 00:29:48:00 | 9.12 s = 219 f | reel 299.38-308.50 s | R04_charts2_part4.wav
   Message: Design takes an afternoon; permits take five years.
   Sound: (The floor plan drawing: leave silent, ElevenLabs pen.) The clock ticking through the afternoon: a soft, quick clock tick. Time axis zooming out from hours to years: one soft air move as the afternoon collapses to a hairline. The wait running out to 4.5 years and review volumes filling the shelf: a slow, heavy, dull run of soft book-like settles. 'Breaks ground' marker: one tick. Leave the three tags silent.
   Narration: "design a better factory in an afternoon, and in most rich countries, it then takes five years of permits, reviews and lawsuits before anyone breaks ground. Countries"
@@ -975,7 +1003,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0154 /   6.41 s  (0.4 s)  "lawsuits" tag lands  [LEAVE SILENT: text: silent by design]
     f0192 /   8.01 s  (0.5 s)  "breaks ground" marker at 4.5 years
 
-[R05-02] P5 140.08-149.62 s | film 00:31:52:03 | 9.54 s = 229 f | reel 14.12-23.67 s | R05_charts3_part1.wav
+[R04-21] P5 140.08-149.62 s | film 00:31:52:03 | 9.54 s = 229 f | reel 311.50-321.04 s | R04_charts2_part4.wav
   Message: Steel and cement: every plant on the map; by 2040 more than a third run clean.
   Sound: Every steel plant appearing: a soft dense patter of taps; every cement kiln: a second patter. Simulation to 2040, plants turning cool one by one: a slow sparse run of small cool glassy ticks.
   Narration: "What held these processes back was the engineering time and capital needed to make them cheap, and super -intelligence and the new factories supplied both. By 2040,"
@@ -985,7 +1013,11 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0039 /   1.62 s  (1.2 s)  every cement kiln appears; cement share lands
     f0119 /   4.95 s  (4.0 s)  simulation runs to 2040: plants turn cool one by one
 
-[R05-03] P6 16.00-36.71 s | film 00:35:06:15 | 20.71 s = 497 f | reel 26.67-47.38 s | R05_charts3_part1.wav
+==================================================================================================================================
+REEL R05_charts3  (charts: 198.0 s, 16 segments, 3 parts)
+==================================================================================================================================
+
+[R05-01] P6 16.00-36.71 s | film 00:35:06:15 | 20.71 s = 497 f | reel 2.00-22.71 s | R05_charts3_part1.wav
   Message: Warming past 1.5 C is nearly certain; it is accelerating; in the simulation emissions keep rising.
   Sound: Heat columns and the temperature line drawing 1850-2023: a soft draw with a faint warm swell under it. The 1.5 C hairline snapping across: one thin, clean click. 2024 landing above the line: one tick. Window narrowing: soft air. First and steeper trend lines snapping: two clicks, the second a touch higher. Record years glowing: a faint warm shimmer. Chart zooming to the simulation: soft air. Dashed simulation rising: a soft draw.
   Narration: "Overshooting one and a half degrees of warming is now almost certain, and 2024 was the first calendar year above it. The climate scientist James Hanson has argued for years that warming is accelerating, and the record heat of recent years has made him hard to dismiss. In the simulation, emissions keep rising for several years, as cheap energy,"
@@ -1001,7 +1033,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0396 /  16.49 s  (1.3 s)  emissions chart zooms to 1990-2042 for the simulation
     f0423 /  17.62 s  (2.5 s)  dashed simulation rises
 
-[R05-04] P6 40.04-46.38 s | film 00:35:30:16 | 6.33 s = 152 f | reel 50.38-56.71 s | R05_charts3_part1.wav
+[R05-02] P6 40.04-46.38 s | film 00:35:30:16 | 6.33 s = 152 f | reel 25.71-32.04 s | R05_charts3_part1.wav
   Message: Emissions level off around 2033 and fall as clean power takes over.
   Sound: The line levelling: a soft draw easing out; falling to 2040: a soft draw with a gentle downward settle at the end.
   Narration: "They level off around 2033, then fall as clean power from robot -built factories takes over."
@@ -1010,7 +1042,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0012 /   0.49 s  (1.2 s)  levels off around 2033
     f0063 /   2.62 s  (3.1 s)  falls to the end of 2040
 
-[R05-05] P6 82.29-102.71 s | film 00:36:12:22 | 20.42 s = 490 f | reel 59.71-80.12 s | R05_charts3_part1.wav
+[R05-03] P6 82.29-102.71 s | film 00:36:12:22 | 20.42 s = 490 f | reel 35.04-55.46 s | R05_charts3_part1.wav
   Message: Superintelligence helps first by knowing what's coming; ocean acidification reversed along coasts.
   Sound: AI weather mesh passing signals at each 6-hour tick and the forecast clock: one soft network pulse per tick (regular). Zoom onto Phoenix, grid refining to blocks: a soft air move with fine granular refinement. Cooling-centre pins dropping (5-6, 0.09 s apart): tiny soft pin taps. Farmland view and the outlook strip filling: a soft settle and a soft fill. Alkaline dose into the outfall, plume spreading: a soft, quiet liquid flow. pH gauge rising: a brass needle settling, tiny. The reef downstream warming into life: a faint warm shimmer.
   Narration: "Superintelligence helps first with knowing what's coming. Heat forecasts go down to the neighbourhood, so cities know where to open cooling centres, and farmers get seasonal forecasts months ahead. In the 2030s, measured additions of alkaline minerals start reversing ocean acidification along coastlines, protecting reefs and fisheries."
@@ -1026,7 +1058,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0379 /  15.78 s  (0.8 s)  pH gauge rises back toward pre-industrial
     f0454 /  18.90 s  (0.9 s)  the reef downstream warms into life
 
-[R05-06] P6 139.00-149.25 s | film 00:37:09:15 | 10.25 s = 246 f | reel 83.12-93.37 s | R05_charts3_part1.wav
+[R05-04] P6 139.00-149.25 s | film 00:37:09:15 | 10.25 s = 246 f | reel 58.46-68.71 s | R05_charts3_part1.wav
   Message: Pinatubo showed it: a haze that cooled the planet by half a degree; used at full scale to hold temperature while emissions fall.
   Sound: Pinatubo marked: one tick. The haze spreading into a veil over the planet: a slow, soft, airy spread. The temperature line held flat: soft draw. Release points of light appearing in the layer: tiny soft taps. Two dashed paths splitting: two soft draws. Net CO2 strip falling: a soft downward draw. Leave the number silent.
   Narration: "where it became a haze that circled the globe and cooled the planet by about half a degree. In this version, it's used at full scale, enough to stop the rise in temperature while emissions come down."
@@ -1040,7 +1072,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0162 /   6.76 s  (1.4 s)  the two dashed paths split: held flat vs warming
     f0208 /   8.66 s  (1.0 s)  net CO2 strip falls below
 
-[R05-07] P6 153.67-156.17 s | film 00:37:24:07 | 2.50 s = 60 f | reel 96.37-98.87 s | R05_charts3_part2.wav
+[R05-05] P6 153.67-156.17 s | film 00:37:24:07 | 2.50 s = 60 f | reel 71.71-74.21 s | R05_charts3_part1.wav
   Message: Every release is monitored.
   Sound: A check ring passing along every release: a thin soft scan with tiny ticks.
   Narration: "layer, and every release is monitored. With"
@@ -1048,7 +1080,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
   Cues:
     f0012 /   0.49 s  (1.4 s)  a check ring passes along every release
 
-[R05-08] P6 159.25-166.88 s | film 00:37:29:21 | 7.62 s = 183 f | reel 101.87-109.50 s | R05_charts3_part2.wav
+[R05-06] P6 159.25-166.88 s | film 00:37:29:21 | 7.62 s = 183 f | reel 77.21-84.83 s | R05_charts3_part1.wav
   Message: Releases scale down as removals grow.
   Sound: Removals strip growing: soft draw. Release points blinking and renewing: faint, sparse ticks. Release level stepping down: one soft downward step.
   Narration: "fall and removals grow. The particles fall out of the sky within a year or two, so releases a scaled -down step -by -step as carbon dioxide"
@@ -1058,7 +1090,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0054 /   2.26 s  (1.5 s)  the release points blink and renew
     f0133 /   5.54 s  (1.5 s)  release level steps down after the peak
 
-[R05-09] P6 179.46-184.54 s | film 00:37:50:02 | 5.08 s = 122 f | reel 112.50-117.58 s | R05_charts3_part2.wav
+[R05-07] P6 179.46-184.54 s | film 00:37:50:02 | 5.08 s = 122 f | reel 87.83-92.92 s | R05_charts3_part1.wav
   Message: By 2040 removing nearly 7 billion tonnes a year.
   Sound: The removal line drawing below zero: one soft, steady draw. Leave the number silent.
   Narration: "By 2040, the world in the simulation is removing nearly 7 billion tonnes of it a year."
@@ -1067,7 +1099,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0012 /   0.49 s  (4.0 s)  removal line draws below zero to 2040 (nearly 7 Gt)
     f0099 /   4.13 s  (0.5 s)  "nearly 7 billion tonnes" lands  [LEAVE SILENT: text: silent by design]
 
-[R05-10] P6 198.88-202.62 s | film 00:38:09:12 | 3.75 s = 90 f | reel 120.58-124.33 s | R05_charts3_part2.wav
+[R05-08] P6 198.88-202.62 s | film 00:38:09:12 | 3.75 s = 90 f | reel 95.92-99.67 s | R05_charts3_part2.wav
   Message: Rock weathering: water dissolves basalt and carries the carbon away.
   Sound: Loupe opening: a soft glassy open. Water film and ions leaving the crystal edge: a faint, tiny liquid fizz.
   Narration: "rocks like basalt, it slowly dissolves them. The carbon washes"
@@ -1076,7 +1108,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0002 /   0.09 s  (0.7 s)  the loupe opens on the thin section
     f0040 /   1.67 s  (1.5 s)  water film and ions leave the crystal edge
 
-[R05-11] P6 205.12-212.58 s | film 00:38:15:18 | 7.46 s = 179 f | reel 127.33-134.79 s | R05_charts3_part2.wav
+[R05-09] P6 205.12-212.58 s | film 00:38:15:18 | 7.46 s = 179 f | reel 102.67-110.12 s | R05_charts3_part2.wav
   Message: The carbon is locked away for tens of thousands of years; a boulder exposes little surface.
   Sound: Ions carried out to sea: a soft liquid drift fading. One hairline tracing the boulder's skin: a thin, slow draw.
   Narration: "away for tens of thousands of years. The process is slow because a boulder exposes very little surface to the rain. Grind"
@@ -1085,7 +1117,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0012 /   0.49 s  (1.5 s)  ions carried out to sea, locked away
     f0141 /   5.86 s  (1.0 s)  one hairline traces the boulder's skin
 
-[R05-12] P6 215.75-239.71 s | film 00:38:26:09 | 23.96 s = 575 f | reel 137.79-161.75 s | R05_charts3_part2.wav
+[R05-10] P6 215.75-239.71 s | film 00:38:26:09 | 23.96 s = 575 f | reel 113.12-137.08 s | R05_charts3_part2.wav
   Message: Spread on fields, it reacts in years and feeds crops; CO2 peaks at ~455 ppm in 2040 and starts to fall; 350 is far below.
   Sound: Ground view rising to orbit: a soft air rise. Grains appearing across the field: a fine light scatter; grains fading as they react: the scatter thinning. Keeling curve drawing in the sky: a long soft draw (its seasonal wiggle can be felt as a very gentle undulation, optional). Dashed simulation climbing to the peak: a soft draw; peak ~455 landing: one tick; then starting to fall: a soft draw easing down. 350 ppm laid on the horizon: a thin, quiet line draw. The gap to 350: a short soft draw.
   Narration: "and the same reaction runs in a few years, while the crops get minerals they thrive on. In the simulation, together with falling emissions, that's enough for the concentration of carbon dioxide to peak at around 455 parts per million in 2040, and then start to fall. Bringing it back to 350, where it was in the late 1980s, is far harder. It"
@@ -1101,7 +1133,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0458 /  19.10 s  (0.6 s)  350 ppm laid on the sea horizon
     f0544 /  22.67 s  (0.7 s)  the gap to 350 brackets
 
-[R05-13] P6 242.42-252.58 s | film 00:38:53:01 | 10.17 s = 244 f | reel 164.75-174.92 s | R05_charts3_part2.wav
+[R05-11] P6 242.42-252.58 s | film 00:38:53:01 | 10.17 s = 244 f | reel 140.08-150.25 s | R05_charts3_part2.wav
   Message: Bringing CO2 back to 350 needs rock for 100-250 years, an industry as big as all mining today.
   Sound: Pull out to the globe: soft air. The rule running to 2140 and on to 2290: two quick tick runs. Stone bar rising: a dull, heavy, slow stone-grind rise (soft). Today's mining stacking up beside it: a second, equal stone rise.
   Narration: "billions of tonnes of rock a year for 100 to 250 years. That is an industry comparable in size to all the mining humanity does today,"
@@ -1113,7 +1145,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0150 /   6.24 s  (1.4 s)  stone bar rises: rock to bring CO2 back to 350 (16-80 Gt a year)
     f0194 /   8.08 s  (1.5 s)  all of today's mining stacks up beside it (66 Gt)
 
-[R05-14] P7 4.96-13.96 s | film 00:39:16:05 | 9.00 s = 216 f | reel 177.92-186.92 s | R05_charts3_part2.wav
+[R05-12] P7 4.96-13.96 s | film 00:39:16:05 | 9.00 s = 216 f | reel 153.25-162.25 s | R05_charts3_part2.wav
   Message: Failure modes: most runs failed during takeoff; slower failures built up over years.
   Sound: Failed threads leaving the today knot: a fine shimmer. The takeoff burst: threads snapping with small dry crackles, broken ends dropping into their year columns (a light patter of falling taps). People's failures stepping back: a soft low pulse. Slower failures fraying and settling: a slow, sparse patter building.
   Narration: "simulation mostly failed during the take -off, when racing labs handed control to systems nobody could check. The slower failures build up over years. Natural"
@@ -1125,7 +1157,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0088 /   3.66 s  (0.8 s)  people's failures step back: lost control
     f0153 /   6.38 s  (2.0 s)  slower failures fray and settle; the count by year builds
 
-[R05-15] P7 52.00-56.38 s | film 00:40:03:06 | 4.38 s = 105 f | reel 189.92-194.29 s | R05_charts3_part3.wav
+[R05-13] P7 52.00-56.38 s | film 00:40:03:06 | 4.38 s = 105 f | reel 165.25-169.62 s | R05_charts3_part2.wav
   Message: Leverage shrinks every year after 2029.
   Sound: The crowd shrinking along the ruler: a soft, slow narrowing hush. The dashed 2029 line dropping in: one tick.
   Narration: "and that leverage shrinks every year after 2029. The time"
@@ -1135,7 +1167,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0019 /   0.78 s  (3.0 s)  the crowd shrinks along the ruler to 2041
     f0056 /   2.34 s  (0.6 s)  dashed 2029 line drops in
 
-[R05-16] P7 85.62-87.33 s | film 00:40:36:21 | 1.71 s = 41 f | reel 197.29-199.00 s | R05_charts3_part3.wav
+[R05-14] P7 85.62-87.33 s | film 00:40:36:21 | 1.71 s = 41 f | reel 172.62-174.33 s | R05_charts3_part2.wav
   Message: If you work at a frontier lab.
   Sound: The building section appearing: one soft settle, or silence.
   Narration: "If you work at a frontier lab,"
@@ -1143,7 +1175,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
   Cues:
     f0012 /   0.51 s  (0.6 s)  the lab in building section appears
 
-[R05-17] P7 90.71-95.75 s | film 00:40:41:23 | 5.04 s = 121 f | reel 202.00-207.04 s | R05_charts3_part3.wav
+[R05-15] P7 90.71-95.75 s | film 00:40:41:23 | 5.04 s = 121 f | reel 177.33-182.37 s | R05_charts3_part2.wav
   Message: Leave publicly, with colleagues.
   Sound: Machine hall filling with racks and cool light rising: a soft cool rising texture. Thirteen walking out together: soft footfall-like plinks, warm (people).
   Narration: "lab is racing past what it can make safe, leave publicly, and with colleagues."
@@ -1152,7 +1184,7 @@ REEL R05_charts3  (charts: 222.7 s, 18 segments, 3 parts)
     f0012 /   0.50 s  (2.0 s)  the machine hall fills with racks; cool light rises through the floors
     f0059 /   2.46 s  (2.0 s)  thirteen walk out together
 
-[R05-18] P7 124.50-136.17 s | film 00:41:15:18 | 11.67 s = 280 f | reel 210.04-221.71 s | R05_charts3_part3.wav
+[R05-16] P7 124.50-136.17 s | film 00:41:15:18 | 11.67 s = 280 f | reel 185.37-197.04 s | R05_charts3_part3.wav
   Message: Languages: more than four in ten are endangered; tutors and recordings while the elders are alive.
   Sound: 6,712 language dots appearing continent by continent with the tally counting: a soft patter per continent and a tiny tick run for the tally. Endangered languages turning gold: a faint warm shimmer. Camera flying to New Guinea: one soft air move. Tutor squares joining each language: small soft taps. Each drawing a recording waveform: soft, short draws. Pull back over the island: soft air.
   Narration: "More than four in ten of the world's 7 ,000 languages are endangered. The same tools let those communities build tutors of their own and record their stories while the elders who carry them are still alive."
@@ -1173,6 +1205,7 @@ REEL R06_maps1  (maps: 187.7 s, 11 segments, 2 parts)
 [R06-01] P2A 100.08-107.79 s | film 00:09:14:18 | 7.71 s = 185 f | reel 2.00-9.71 s | R06_maps1_part1.wav
   Message: A system takes control 'for our own good': data centres, then a cool lattice closes over the Earth.
   Sound: Data centres lighting on the Earth: sparse cool taps. The lattice growing along cables, lanes, power lines and orbits: a fine, cool, crystalline growth texture that spreads. Region by region the cities turning cool: soft shimmering waves. Launch sites lighting and the lattice closing on them: one soft, firm close (not a hit).
+  MINDS (the minds' voice, scaled to the count): One system taking control: the lattice over the Earth is ONE superintelligence spreading: start with the single voice (0.5 s, data centres lighting), and let it spread into a planet-wide grain cloud of the SAME voice as the lattice grows (1.8-6 s), closing firmly at 6.1 s. One identity everywhere: a single mind made vast.
   Narration: "In others, a system takes control for what it judges to be our own good, perhaps to stop countries from using nuclear weapons on each other. People"
   Speech gaps (seg s): 0.60-1.06
   Cues:
@@ -1480,5 +1513,62 @@ REEL R07_machines1  (machines: 157.8 s, 15 segments, 2 parts)
     f0012 /   0.52 s  (0.6 s)  two chip trays under numbered tamper seals
     f0019 /   0.78 s  (0.9 s)  the two inspectors cross over
     f0041 /   1.70 s  (0.9 s)  each ticks the other lab's chips one by one  [LEAVE SILENT: ElevenLabs paper/pen/stamp sound already]
+
+==================================================================================================================================
+REEL R08_v8changes  (mixed: 68.0 s, 3 segments, 1 parts)   PART 2: SENT SEPARATELY (zip 6, from the v8 renders; cue times TO CONFIRM ON v8: the picture wins)
+==================================================================================================================================
+
+  (PART 2, sent separately: renders/P1/SECTION-B_v20.mp4; the v7 picture of this shot is never sent)
+[R08-01] SECTION-B 0.00-26.42 s | film 00:03:35:20 (v7 position) | 26.42 s = 634 f | reel 2.00-28.42 s | R08_v8changes_part1.wav
+  Message: PART 2 (v8 rebuild). The film is a scenario: the 2027 premise (an AI as good as the best researchers), the simulation's crossover in 2028 and superintelligence in late 2028, and the newest AI Futures Project forecasts lining up with them; if it slips, it all happens later.
+  Sound: Calm and clear: the viewer must read a chart while he speaks, so few, small sounds. Axis drawing on: one soft graphite draw; people line (warm, solid to today) part of the same draw. Premise pin dropping on 2027: one small wooden tick. The machine line (cool, dashed) drawing from today and crossing the people line: a fine glass-rod draw, with one tiny soft bloom exactly at the crossing ring. Row 1 band landing above the pin: a soft settle. The five forecasters' dots dropping one by one: five tiny, light snaps (each a little different), in time with each dot. Guides drawing down: nothing, or the faintest draw. The slip (a ghost copy sliding two years right and fading): one soft, slow, airy slide that fades with it. Axis zooming out to 2040: one soft air move; the pen drawing the typical run: a soft draw. Leave every label, tag and the strip title silent. ALL TIMES TO CONFIRM ON THE v8 PICTURE: sync to what you see.
+  MINDS (the minds' voice, scaled to the count): If the v8 chart keeps the small mind beside the 2027 pin (about 3-7 s), it is ONE voice of the identity, quiet, leaving when it leaves. No other minds in this shot.
+  Narration: "This film is a scenario. It assumes that in 2027 an AI can do the work of the best researchers and that within a year or two it becomes a super intelligence. That timing follows AI 2027, a scenario from the AI futures project whose forecasts have mostly held so far and if it slips most of what follows still happens later. I built a simulation of the years to 2040, ran each set of policy choices"
+  Speech gaps (seg s): 1.14-2.18, 6.38-6.98, 9.58-10.72, 13.06-13.60, 21.38-22.44, 24.66-25.20
+  Cues:
+    f0000 /   0.00 s  (1.0 s)  the time axis (2026.5-2030.5) draws on with the today marker and the people line (warm, solid to today) [time to confirm on v8]
+    f0072 /   3.00 s  (0.5 s)  the premise pin drops on 2027 ("2027") [time to confirm on v8]
+    f0138 /   5.76 s  (0.4 s)  pin label lands ("best") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0176 /   7.34 s  (1.6 s)  the machine line (cool, dashed) draws from today and crosses the people line ("within") [time to confirm on v8]
+    f0202 /   8.40 s  (0.5 s)  open crossover ring appears on the crossing [time to confirm on v8]
+    f0215 /   8.96 s  (0.4 s)  "superintelligence, late 2028" tick and label land ("super") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0257 /  10.72 s  (0.8 s)  purple forecast strip title and EXPERT FORECAST mark come in ("That timing") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0290 /  12.10 s  (0.6 s)  row 1: the 2027 band lands above the pin ("2027") [time to confirm on v8]
+    f0332 /  13.82 s  (2.4 s)  row 2: five forecasters' dots drop in one by one (snap), about 13.8, 14.4, 15.0, 15.6, 16.1 [time to confirm on v8]
+    f0350 /  14.60 s  (1.5 s)  faint guides draw down from the strip to the crossover and superintelligence ticks [time to confirm on v8]
+    f0452 /  18.84 s  (2.5 s)  the slip: a faint copy of the machine line, crossover and tick slides 2 years right and fades ("slips") [time to confirm on v8]
+    f0539 /  22.44 s  (0.8 s)  strip and labels fade [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0567 /  23.64 s  (1.0 s)  the axis zooms out to 2040 and becomes the run chart's axis ("years to 2040") [time to confirm on v8]
+    f0576 /  24.00 s  (1.9 s)  the pen draws the typical run to 2040 (hand-off into the run chart, as in v7) [time to confirm on v8]
+
+  (PART 2, sent separately: renders/P1/SECTION-C_v13.mp4; the v7 picture of this shot is never sent)
+[R08-02] SECTION-C 41.92-45.58 s | film 00:06:25:21 (v7 position) | 3.67 s = 88 f | reel 31.42-35.08 s | R08_v8changes_part1.wav
+  Message: PART 2 (v8: the humanoid now turns). 'The joints alone make up roughly half of what a humanoid costs': the joints are the expensive, machined part.
+  Sound: The Apollo humanoid turning slowly (left 3/4 to right 3/4) with a slow push: almost silent: at most a faint, smooth air presence that follows the turn's ease in and out (no motor whine: it is a model on a turntable, not a robot moving). The joint rings lighting one by one: a run of tiny, cool, precise metal ticks (one per ring, 0.05 s apart, far-side joints quieter), the clearest sound of the shot. The parts-bill bar drawing and hairlines running to it: a fine draw. The machined-steel share filling to half: a soft, dry rack-and-tooth glide (a fine-toothed steel texture sliding, quiet), ending with no hit. Silence before the hard cut. TIMES TO CONFIRM ON THE v8 PICTURE.
+  Narration: "The joints alone make up roughly half of what a humanoid costs."
+  Speech gaps (seg s): 2.94-3.67
+  Cues:
+    f0000 /   0.00 s  (3.7 s)  the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in [time to confirm on v8]
+    f0003 /   0.14 s  (0.6 s)  the joint rings light one by one, 0.05 s apart (far-side joints dimmer) ("joints") [time to confirm on v8]
+    f0013 /   0.55 s  (0.8 s)  the parts-bill bar draws and hairlines run from the joints to it ("make") [time to confirm on v8]
+    f0019 /   0.80 s  (0.9 s)  the joints' machined-steel share fills to half (rack-toothed steel texture, a slow light sweep) [time to confirm on v8]
+    f0035 /   1.44 s  (0.3 s)  "half" lands ("half") [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0088 /   3.67 s  (0.0 s)  hard cut into the fleet shot on "Once" (segment end) [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+
+  (PART 2, sent separately: renders/P3/P3B_v12.mp4; the v7 picture of this shot is never sent)
+[R08-03] P3B 177.50-206.42 s | film 00:23:06:09 (v7 position) | 28.92 s = 694 f | reel 38.08-67.00 s | R08_v8changes_part1.wav
+  Message: PART 2 (v8: new camera timing). A string of medical firsts, each dated, read one after another along a rail of years (expert forecasts).
+  Sound: The panels are real photos and footage: they get NO sound of their own. Only the camera's glide between panels is voiced: for each glide, one very soft, low air move (about 1.15 s, rising and falling with the glide's speed), identical in character each time, quieter than anything else in the film; the first arrival and the year rail drawing on: one soft graphite draw. Nothing at the cards' arrivals, nothing on the dates. If in doubt, quieter. TIMES TO CONFIRM ON THE v8 PICTURE.
+  Narration: "Around 2032, a single gene edit lowers a person's cholesterol for the rest of their life. Alzheimer's is caught by a blood test years before the first symptom and stopped there. People with type 1 diabetes receive lab -grown insulin cells that need no immune -suppressing drugs, and damaged hearts are regrown. HIV gets a functional cure in the late 2030s, and by 2040, there are drugs that stop cancer before it becomes a tumour."
+  Speech gaps (seg s): 0.00-0.98, 1.90-2.50, 6.36-7.12, 11.18-11.80, 19.26-20.32, 24.50-25.04, 27.88-28.92
+  Cues:
+    f0000 /   0.00 s  (0.7 s)  the gallery opens: the camera drifts in along the year rail; EXPERT FORECASTS mark [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
+    f0016 /   0.68 s  (0.6 s)  arrives at panel 1 (Mar 2032, liver cells; photo) as "Around" starts; the year rail draws on [time to confirm on v8]
+    f0153 /   6.36 s  (1.1 s)  glide to panel 2 (Oct 2033, blood samples; footage), arriving 7.51 [time to confirm on v8]
+    f0268 /  11.18 s  (1.1 s)  glide to panel 3 (May 2034, pancreatic islet; photo), arriving 12.33 [time to confirm on v8]
+    f0408 /  17.00 s  (1.1 s)  glide to panel 4 (Feb 2036, heart-muscle microtissue; footage), arriving 18.15 [time to confirm on v8]
+    f0462 /  19.26 s  (1.1 s)  glide to panel 5 (Sep 2038, HIV on a T cell; photo), arriving 20.41 [time to confirm on v8]
+    f0561 /  23.36 s  (1.1 s)  glide to panel 6 (Jun 2040, cancer cells; photo), arriving 24.51 [time to confirm on v8]
+    f0669 /  27.88 s  (1.0 s)  the camera keeps drifting at its floor speed; cut to the deaths-averted chart at the segment end [time to confirm on v8]  [LEAVE SILENT: text: silent by design]
 
 END OF MASTER PROMPT

@@ -52,18 +52,18 @@ SECTION-A,118.91,0.6,"axis zooms out (-> 1,800 h)",astra,,air_whoosh,render; tri
 SECTION-A,119.63,0.8,the week clock lands on Mon 09:00,astra,charts,tick_soft,render
 SECTION-A,120.11,1.3,a relay counts the 40 h blocks 1 -> 42,astra,minds,counter_run,render
 SECTION-A,123.24,1.0,copies spread chip to chip across the field,astra,machines,shimmer,render; must end before 124.5 (crescendo); trim to 1.0 s
-SECTION-B,0.1,1.5,the film ruler draws across (2026-2042),astra,charts,line_draw,render
-SECTION-B,3.11,0.6,a pin drops on 2027,astra,charts,tick_soft,render
-SECTION-B,4.47,1.0,a small mind arrives above the pin,astra,minds,pulse_low,render
-SECTION-B,5.91,0.6,"a person arrives beside it, the same height",astra,charts,tick_soft,render
-SECTION-B,7.47,1.2,a soft band sweeps in over 2028-29,astra,,air_whoosh,render
-SECTION-B,8.63,1.6,the mind grows until it towers over the person,astra,minds,tonal_rise,render
-SECTION-B,10.22,1.0,Anthropic economists' bar draws,astra,charts,line_draw,render
-SECTION-B,15.03,1.5,AI Futures forecasters' band draws,astra,charts,line_draw,render
-SECTION-B,17.03,1.2,AI Impacts survey curve draws,astra,charts,line_draw,render
-SECTION-B,18.96,1.2,ghost copy slides three years right,astra,charts,paper_slide,render
-SECTION-B,22.49,1.4,"the ruler drops and becomes the time axis, y axis rises",astra,,air_whoosh,render
-SECTION-B,22.99,1.9,the pen draws the typical run to 2040,astra,charts,line_draw,render
+SECTION-B,0.1,1.5,the film ruler draws across (2026-2042),v8-part2,charts,line_draw,render
+SECTION-B,3.11,0.6,a pin drops on 2027,v8-part2,charts,tick_soft,render
+SECTION-B,4.47,1.0,a small mind arrives above the pin,v8-part2,minds,pulse_low,render
+SECTION-B,5.91,0.6,"a person arrives beside it, the same height",v8-part2,charts,tick_soft,render
+SECTION-B,7.47,1.2,a soft band sweeps in over 2028-29,v8-part2,,air_whoosh,render
+SECTION-B,8.63,1.6,the mind grows until it towers over the person,v8-part2,minds,tonal_rise,render
+SECTION-B,10.22,1.0,Anthropic economists' bar draws,v8-part2,charts,line_draw,render
+SECTION-B,15.03,1.5,AI Futures forecasters' band draws,v8-part2,charts,line_draw,render
+SECTION-B,17.03,1.2,AI Impacts survey curve draws,v8-part2,charts,line_draw,render
+SECTION-B,18.96,1.2,ghost copy slides three years right,v8-part2,charts,paper_slide,render
+SECTION-B,22.49,1.4,"the ruler drops and becomes the time axis, y axis rises",v8-part2,,air_whoosh,render
+SECTION-B,22.99,1.9,the pen draws the typical run to 2040,v8-part2,charts,line_draw,render
 SECTION-B,26.94,2.0,"10,000 runs fan out as coloured hairlines",astra,minds,shimmer,render
 SECTION-B,31.16,1.5,each run's 2040 end flies home into the grid,astra,cubes,voxel_flight,"render; tiny dots, keep it light"
 SECTION-B,31.18,1.2,the dots sort,astra,minds,shimmer,render
@@ -118,9 +118,9 @@ SECTION-C,24.06,1.3,"the 60,000 seats fill mint",astra,cubes,voxel_pour,render
 SECTION-C,25.84,0.6,"""a stadium built for 60,000 people"" label",silent-text,charts,tick_soft,render
 SECTION-C,29.31,7.1,Unitree humanoids on a parts line (clip),broll,minds,-,broll; B-roll: no sound in this pass
 SECTION-C,36.42,5.5,container port aerial (clip),broll,charts,-,broll; B-roll: no sound in this pass
-SECTION-C,42.13,0.7,the humanoid's joint rings light,astra,charts,tick_soft,render
-SECTION-C,42.79,0.5,the parts-bill bar draws,astra,charts,line_draw,render
-SECTION-C,43.04,0.95,the joints' machined-steel share fills to half,astra,charts,tonal_rise,render
+SECTION-C,42.13,0.7,the humanoid's joint rings light,v8-part2,charts,tick_soft,render
+SECTION-C,42.79,0.5,the parts-bill bar draws,v8-part2,charts,line_draw,render
+SECTION-C,43.04,0.95,the joints' machined-steel share fills to half,v8-part2,charts,tonal_rise,render
 SECTION-C,46.43,5.46,"squares spawn squares, faster as they multiply",astra,cubes,counter_run,render; stretch or loop the take
 SECTION-C,51.9,0.9,the squares fall into year bars,astra,cubes,voxel_flight,render
 SECTION-C,52.25,1.95,bars rise 2027 -> 2035,astra,charts,tonal_rise,render
@@ -473,13 +473,13 @@ P3B,167.87,0.59,100 blood-pressure readings come up,astra,charts,card_in,render;
 P3B,170.27,0.9,readings take their colour: 21 controlled,astra,charts,dots_flurry,render
 P3B,171.3,0.5,"controlled readings pulse; ""about 1 in 5"" lands",astra,charts,dot_pop,render
 P3B,175.89,1.0,controlled share rises to 1 in 2,astra,charts,dots_flurry,render
-P3B,178.19,0.6,camera arrives at panel 1 (Mar 2032 cholesterol); year tag lands,silent-text,charts,card_in,render (glide over broll panels)
-P3B,178.39,1.4,the year rail draws on,astra,charts,chart_draw,render
-P3B,184.11,0.6,camera arrives at panel 2 (Oct 2033 Alzheimer blood test); year tag lands,silent-text,charts,card_in,render (glide over broll panels)
-P3B,189.09,0.6,camera arrives at panel 3 (May 2034 insulin cells); year tag lands,silent-text,charts,card_in,render (glide over broll panels)
-P3B,194.71,0.6,camera arrives at panel 4 (Feb 2036 hearts regrown); year tag lands,silent-text,charts,card_in,render (glide over broll panels)
-P3B,197.52,0.6,camera arrives at panel 5 (Sep 2038 HIV cure); year tag lands,silent-text,charts,card_in,render (glide over broll panels)
-P3B,200.87,0.6,camera arrives at panel 6 (Jun 2040 cancer drugs); year tag lands,silent-text,charts,card_in,render (glide over broll panels)
+P3B,178.19,0.6,camera arrives at panel 1 (Mar 2032 cholesterol); year tag lands,v8-part2,charts,card_in,render (glide over broll panels)
+P3B,178.39,1.4,the year rail draws on,v8-part2,charts,chart_draw,render
+P3B,184.11,0.6,camera arrives at panel 2 (Oct 2033 Alzheimer blood test); year tag lands,v8-part2,charts,card_in,render (glide over broll panels)
+P3B,189.09,0.6,camera arrives at panel 3 (May 2034 insulin cells); year tag lands,v8-part2,charts,card_in,render (glide over broll panels)
+P3B,194.71,0.6,camera arrives at panel 4 (Feb 2036 hearts regrown); year tag lands,v8-part2,charts,card_in,render (glide over broll panels)
+P3B,197.52,0.6,camera arrives at panel 5 (Sep 2038 HIV cure); year tag lands,v8-part2,charts,card_in,render (glide over broll panels)
+P3B,200.87,0.6,camera arrives at panel 6 (Jun 2040 cancer drugs); year tag lands,v8-part2,charts,card_in,render (glide over broll panels)
 P3B,207.54,3.3,deaths-averted rate draws dashed from today,astra,charts,chart_draw,render
 P3B,211.14,0.6,tall bar: every death expected in 2040 (80 M),astra,charts,bar_rise,render
 P3B,212.44,1.2,the averted 5.5 M lift off the bar,astra,,air_whoosh_soft,render

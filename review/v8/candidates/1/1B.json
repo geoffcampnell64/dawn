@@ -9,8 +9,12 @@
  "candidate": "1B",
  "kind": "photo",
  "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Langar_%2C_participatory_community_kitchen_%2C_Golden_Temple_%2CAmritsar_01.jpg/3840px-Langar_%2C_participatory_community_kitchen_%2C_Golden_Temple_%2CAmritsar_01.jpg",
- "note_size": "3840px-wide thumbnail (Commons originals return HTTP 429 from this network; 3840px is the largest size thumb.wikimedia.org served)",
+ "note_size": "3840px thumbnail (original 4032x3024; upload.wikimedia.org originals returned HTTP 429 here; fetch the original on the PC if needed)",
  "width": 3840,
  "height": 2880,
- "file": "1B_Langar__participatory_community_kitchen.jpg"
+ "file": "1B_Langar__participatory_community_kitchen.jpg",
+ "original_size": [
+  4032,
+  3024
+ ]
 }

@@ -1,6 +1,7 @@
 [
  {
   "id": "R01_cubes1",
+  "batch": "PART1",
   "world": "cubes",
   "length_s": 130.167,
   "parts": 2,
@@ -17,6 +18,7 @@
  },
  {
   "id": "R02_minds1",
+  "batch": "PART1",
   "world": "minds",
   "length_s": 205.5,
   "parts": 3,
@@ -43,8 +45,9 @@
  },
  {
   "id": "R03_charts1",
+  "batch": "PART1",
   "world": "charts",
-  "length_s": 327.875,
+  "length_s": 318.167,
   "parts": 4,
   "segments": [
    "R03-01",
@@ -64,13 +67,15 @@
    "R03-15",
    "R03-16",
    "R03-17",
-   "R03-18"
+   "R03-18",
+   "R03-19"
   ]
  },
  {
   "id": "R04_charts2",
+  "batch": "PART1",
   "world": "charts",
-  "length_s": 321.5,
+  "length_s": 322.042,
   "parts": 4,
   "segments": [
    "R04-01",
@@ -92,13 +97,15 @@
    "R04-17",
    "R04-18",
    "R04-19",
-   "R04-20"
+   "R04-20",
+   "R04-21"
   ]
  },
  {
   "id": "R05_charts3",
+  "batch": "PART1",
   "world": "charts",
-  "length_s": 222.708,
+  "length_s": 198.041,
   "parts": 3,
   "segments": [
    "R05-01",
@@ -116,13 +123,12 @@
    "R05-13",
    "R05-14",
    "R05-15",
-   "R05-16",
-   "R05-17",
-   "R05-18"
+   "R05-16"
   ]
  },
  {
   "id": "R06_maps1",
+  "batch": "PART1",
   "world": "maps",
   "length_s": 187.708,
   "parts": 2,
@@ -142,6 +148,7 @@
  },
  {
   "id": "R07_machines1",
+  "batch": "PART1",
   "world": "machines",
   "length_s": 157.75,
   "parts": 2,
@@ -161,6 +168,18 @@
    "R07-13",
    "R07-14",
    "R07-15"
+  ]
+ },
+ {
+  "id": "R08_v8changes",
+  "batch": "PART2",
+  "world": "mixed",
+  "length_s": 68.0,
+  "parts": 1,
+  "segments": [
+   "R08-01",
+   "R08-02",
+   "R08-03"
   ]
  }
 ]

@@ -73,7 +73,7 @@ for i, r in enumerate(rows):
     if tail > 0:
         k = int(round(tail * SR)); seg[-k:] *= np.linspace(1, 0, k, dtype=np.float32)[:, None]
     k = int(0.004 * SR); seg[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]      # 4 ms de-click at the head
-    lead = x[max(0, i0 - int(1.9 * SR)):max(0, i0 - int(0.1 * SR))]
+    lead = x[max(0, i0 - int(2.0 * SR)):max(0, i0 - int(0.1 * SR))]          # the 2-pop lead, beep frame included
     lead_db = 20 * np.log10(np.abs(lead).max() + 1e-9) if len(lead) else -999
     at = starts[sec][0] + a_in + shift(sec, a_in); j = int(round(at * SR))
     buf[j:j + len(seg)] += GAIN * seg[:max(0, len(buf) - j)]

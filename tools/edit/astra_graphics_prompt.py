@@ -64,11 +64,15 @@ NOTES = {
  ('SECTION-A', 94.79): ("AI now leads about a quarter of Anthropic's research work.",
     "Ranges and points appearing: soft ticks. The line running along the floor then climbing: a soft draw that lifts in pitch only slightly as it climbs. Headcount markers rising: a short soft rise."),
  ('SECTION-A', 111.13): ("An AI researcher works ten times faster and never stops: about 40 working weeks per week; then copies spread.",
-    "Two pace dials and the calendar: the dials' hands ticking softly (a clock-like wooden tick, slow). The AI's pace snapping x1 to x10: one firm click and its hand spinning up (a fast, light whirr). Each output-axis zoom-out (3 times): a short soft air move. The week clock landing on Mon 09:00: one soft tick. The relay counting 40-hour blocks 1 to 42: an accelerating run of tiny clicks. Copies spreading chip to chip: a quick glassy scatter. MUST end before the segment ends at 124.5 s (the crescendo starts there)."),
- ('SECTION-B', 0.0): ("The film is a scenario: AI researcher-level in 2027, superintelligence soon after; the forecasts; then a simulation of 10,000 runs to 2040.",
-    "Film ruler drawing across: one long soft graphite draw. Pin dropping on 2027: a single small tick. The small mind arriving: a tiny cool bloom; the person beside it: a tiny warm wooden tick. The band sweeping over 2028-29: soft air. The mind growing until it towers: a slow, gentle low swell (not a riser). The three forecasters' bars/band/curve drawing: three soft draws, each short. Ghost copy sliding three years right: a light slide. Ruler dropping to become the time axis: one soft settle. The pen drawing the typical run: a soft draw. 10,000 runs fanning out: a fine granular shimmer spreading. Run ends flying home into the grid and the dots sorting: a soft patter of tiny taps resolving. Ring closing on the typical run: a small closing click. The run flying to the corner and landing as the SIMULATION tag: soft air and one small tick. Leave the tags silent."),
- ('SECTION-C', 41.92): ("Robots building robot factories: the fleet grows with itself (30 million by 2035, 1.5 billion by 2040); two crossovers about 12 years apart.",
-    "NOTE: the first two seconds (the humanoid's joints) will be re-rendered in v8 as a slow turn; keep them minimal: a soft cool click per joint ring as they light. Parts-bill bar and the machined-steel share filling to half: soft draw and a short soft fill. Squares spawning squares, faster as they multiply: soft ceramic taps doubling in density, accelerating (the exponential is the message; keep it quiet). Squares falling into year bars: a soft cascade settling. Bars rising 2027-2035 and growing one by one 2036-40 as the axis zooms out: soft rising tones per bar, the axis zoom as soft air. 2040 landing on 'one and a half billion': one soft settle (not a thud). Re-axis: soft air. People (warm) and robot (cool) lines drawing, robots passing people: two draws, warm graphite and cool glass rod; a tiny bloom at the crossing. Thinking panel lines: the same pair. The two crossings pulsing: two soft pulses, thinking first. Push into the gap and the thinking bar filling the frame: one slow soft swell."),
+    "Two pace dials and the calendar: the dials' hands ticking softly (a clock-like wooden tick, slow). The AI's pace snapping x1 to x10: one firm click and its hand spinning up (a fast, light whirr). Each output-axis zoom-out (3 times): a short soft air move. The week clock landing on Mon 09:00: one soft tick. The relay counting 40-hour blocks 1 to 42: an accelerating run of tiny clicks. Copies spreading chip to chip: see MINDS (tiny, fading). Everything silent by 123.9 s section time (12.8 s segment time): the singularity crescendo (already Astra) starts at 124.5 s and nothing may lead into it."),
+ ('SECTION-B', 0.0): ("PART 2 (v8 rebuild). The film is a scenario: the 2027 premise (an AI as good as the best researchers), the simulation's crossover in 2028 and superintelligence in late 2028, and the newest AI Futures Project forecasts lining up with them; if it slips, it all happens later.",
+    "Calm and clear: the viewer must read a chart while he speaks, so few, small sounds. Axis drawing on: one soft graphite draw; people line (warm, solid to today) part of the same draw. Premise pin dropping on 2027: one small wooden tick. The machine line (cool, dashed) drawing from today and crossing the people line: a fine glass-rod draw, with one tiny soft bloom exactly at the crossing ring. Row 1 band landing above the pin: a soft settle. The five forecasters' dots dropping one by one: five tiny, light snaps (each a little different), in time with each dot. Guides drawing down: nothing, or the faintest draw. The slip (a ghost copy sliding two years right and fading): one soft, slow, airy slide that fades with it. Axis zooming out to 2040: one soft air move; the pen drawing the typical run: a soft draw. Leave every label, tag and the strip title silent. ALL TIMES TO CONFIRM ON THE v8 PICTURE: sync to what you see."),
+ ('SECTION-B', 26.46): ("10,000 simulated runs to 2040; the typical one is picked out and becomes the SIMULATION tag.",
+    "10,000 runs fanning out as coloured hairlines: a fine granular shimmer spreading. Each run's 2040 end flying home into the grid and the dots sorting: a soft patter of tiny taps resolving into order. Ring closing on the typical run: a small closing click. The ringed run flying to the corner and landing as the SIMULATION tag: soft air and one small tick."),
+ ('SECTION-C', 41.92): ("PART 2 (v8: the humanoid now turns). 'The joints alone make up roughly half of what a humanoid costs': the joints are the expensive, machined part.",
+    "The Apollo humanoid turning slowly (left 3/4 to right 3/4) with a slow push: almost silent: at most a faint, smooth air presence that follows the turn's ease in and out (no motor whine: it is a model on a turntable, not a robot moving). The joint rings lighting one by one: a run of tiny, cool, precise metal ticks (one per ring, 0.05 s apart, far-side joints quieter), the clearest sound of the shot. The parts-bill bar drawing and hairlines running to it: a fine draw. The machined-steel share filling to half: a soft, dry rack-and-tooth glide (a fine-toothed steel texture sliding, quiet), ending with no hit. Silence before the hard cut. TIMES TO CONFIRM ON THE v8 PICTURE."),
+ ('SECTION-C', 45.92): ("Robots building robot factories: the fleet grows with itself (30 million by 2035, 1.5 billion by 2040); two crossovers about 12 years apart.",
+    "Squares spawning squares, faster as they multiply: soft ceramic taps doubling in density, accelerating (the exponential is the message; keep it quiet). Squares falling into year bars: a soft cascade settling. Bars rising 2027-2035 and growing one by one 2036-40 as the axis zooms out: soft rising tones per bar, the axis zoom as soft air. 2040 landing on 'one and a half billion': one soft settle (not a thud). Re-axis: soft air. People (warm) and robot (cool) lines drawing, robots passing people: two draws, warm graphite and cool glass rod; a tiny bloom at the crossing. Thinking panel lines: the same pair. The two crossings pulsing: two soft pulses, thinking first. Push into the gap and the thinking bar filling the frame: one slow soft swell."),
  ('SECTION-C', 92.0): ("The odds of disaster: 1 in 10 to 1 in 4, versus about zero for a bridge or an airliner; the odds are not fixed yet.",
     "Lab leaders' marks landing on the strip: soft ticks, one per mark. The haze closing onto 10-25%: a soft inward air closing. Bridge and airliner marks at about zero: two small, very clean ticks (certainty). Band edges loosening and breathing: a slow, faint breathing hush. Must fade out before the segment ends (the coin Foley starts at 102.3)."),
  ('P2A', 42.38): ("Alignment that is visible from outside: the drift vanishes, the goal line lifts onto the intent.",
@@ -116,7 +120,9 @@ NOTES = {
  ('P3B', 141.21): ("Cervical cancer: 350,000 deaths a year, nearly all in poorer countries, falling steeply with vaccination, screening and treatment.",
     "Diagnosis in months landing: one tick. 3,500 death dots filling in: a soft, sombre, quiet patter (do not make it busy). Dots splitting by income group: soft air. Photo panels sliding in and leaving: soft slides. Deaths falling steeply, dots draining away: the patter thinning out to silence (relief by subtraction)."),
  ('P3B', 167.88): ("Blood pressure under control for 1 in 5 today, 1 in 2 by the mid-2030s.",
-    "100 readings coming up: a soft run of small taps. Readings taking their colour: a faint shimmer; controlled readings pulsing: one soft pulse. Controlled share rising to 1 in 2: a soft warm rise. Year rail drawing on: soft draw. (The year tag: silent.)"),
+    "100 readings coming up: a soft run of small taps. Readings taking their colour: a faint shimmer; controlled readings pulsing: one soft pulse. Controlled share rising to 1 in 2: a soft warm rise, finished before the segment ends."),
+ ('P3B', 177.5): ("PART 2 (v8: new camera timing). A string of medical firsts, each dated, read one after another along a rail of years (expert forecasts).",
+    "The panels are real photos and footage: they get NO sound of their own. Only the camera's glide between panels is voiced: for each glide, one very soft, low air move (about 1.15 s, rising and falling with the glide's speed), identical in character each time, quieter than anything else in the film; the first arrival and the year rail drawing on: one soft graphite draw. Nothing at the cards' arrivals, nothing on the dates. If in doubt, quieter. TIMES TO CONFIRM ON THE v8 PICTURE."),
  ('P3B', 207.04): ("37 million deaths averted; 5.5 million a year by 2040; life expectancy three to four years higher.",
     "Deaths-averted rate drawing dashed: soft draw. The tall bar of every death expected in 2040: a slow soft low rise. The averted 5.5 M lifting off the bar: a gentle lift (airy). Area filling to 37 M: a soft swell. Life-expectancy chart zooming in: soft air; measured line: soft draw; forecast band opening: a soft widening hush. Map of the lowest countries lighting: a faint warm shimmer. Leave the gap label silent."),
  ('P3B', 248.71): ("Ageing slowed: mice's remaining life doubled; eye trials, whole-body rejuvenation; +15 years.",
@@ -202,6 +208,27 @@ NOTES = {
  ('P7', 64.79): ("Rivals checking each other's chips.", "Two chip trays under seals: soft settle. The two inspectors crossing over: soft air. (Their ticks: leave silent, ElevenLabs pen.)"),
 }
 
+# Segments drawn in the MINDS / node-graph style (abstract/Neural.tsx buildMind/drawMind and the networks built from it): the
+# on-screen count or density of superintelligences over time (segment seconds), for the one shared sound identity.
+MINDS = {
+ ('SECTION-B', 0.0): "If the v8 chart keeps the small mind beside the 2027 pin (about 3-7 s), it is ONE voice of the identity, quiet, leaving when it leaves. No other minds in this shot.",
+ ('SECTION-A', 111.13): "Only at the end: 12.1-12.9 s, copies spread chip to chip across the field (a few, then dozens): the identity's grain cloud at its very quietest (-34 dBFS), thinning to silence by 12.8 s. It must not anticipate or lead into the crescendo that follows this segment (excluded, already Astra): no rise, no swell, no pitch movement upward.",
+ ('SECTION-B', 45.25): "0-5 s: the hall's pods hold many tiny minds (hundreds): the identity as a sparse, very quiet grain cloud. 5.9-8.6 s: ONE model mind grows through four generations: a single voice whose bloom gets one partial fuller at each step (one voice, richer, not louder). 9-11 s: one query reaching it: a single small bead hop. From 12.4 s the shot becomes cubes: no minds sound.",
+ ('SECTION-B', 98.04): "0-4 s: the carpet is a single dense network (thousands of tiny minds): the grain cloud, quiet. 4.2-6 s: it settles into a cohort of 24 network minds: the cloud resolves into a soft chorus of about 24 voices (a cluster), very low level.",
+ ('SECTION-B', 107.63): "0-9 s: the cohort of 24 minds sits on screen (still: silent; the relay burst at 4.25 s uses the identity's bead hops). 9.1 s: a 25th mind snaps in: ONE new voice joins, audibly (a single clean bloom). 10.4 s: one mind finds a new path: that one voice brightens. 10.6-13 s: the cohort doubles 25 to 400: voices join in doublings (heard as the chorus thickening into the grain cloud; density, not loudness: +3 dB at most). 13.5 s: the mass of networks: the cloud, distant. 14.8 s: relays land together on one problem: the cloud gathers into one soft, short unison bloom (small; not a climax).",
+ ('SECTION-C', 84.71): "",
+ ('P2A', 7.75): "1.96 s: generation 1 appears: ONE voice (the camera dives into it: the voice close and intimate, still quiet). 5.28 s: generation 2 spawns: a second voice. 9.5-13.5 s: the four hand-overs are the identity's bead hops from mind to mind. 14.5 s: the minds glide onto the time axis (2 voices). 21-25 s: the drift: generation 2's voice turns slightly sour (one partial a quarter-tone flat, darker). 26.2-29.8 s: generations 3-10 land at shrinking gaps: one voice joins per landing, up to 10, each carrying the sour partial; the chorus grows with the count, the camera pull-back makes it more distant.",
+ ('P2A', 50.29): "2.5 s: the chain of minds (about 10) glides back: a faint chorus of 10. 8.8-17 s: the creature is ONE mind seen as a creature: the identity's single voice, lower octave and breathier (same material), under the lamp's mechanics.",
+ ('P2A', 42.38): "The chain of about 10 minds is on screen but still (silent); when the drift vanishes (0.5 s) the chain sounds once: a chorus of 10, almost inaudible, its sour partial resolving to the clean chord.",
+ ('P2A', 73.67): "The creatures (one per row, two): two single voices, low and breathy as in the test scene; the tentacle reaching into the successor's plan (6.0 s): that voice's breath, very quiet.",
+ ('P2A', 100.08): "One system taking control: the lattice over the Earth is ONE superintelligence spreading: start with the single voice (0.5 s, data centres lighting), and let it spread into a planet-wide grain cloud of the SAME voice as the lattice grows (1.8-6 s), closing firmly at 6.1 s. One identity everywhere: a single mind made vast.",
+ ('P2A', 219.71): "0.4 s: the rival's link snaps to ONE machine mind: its single voice appears, close. 3.9-5.1 s: as the seats flip to the system, the voice stays and the human side goes silent; it ends as one held voice decaying to silence.",
+ ('P2A', 165.83): "4.97 s: the design engine on black is one machine mind: a single quiet voice. 39.7 s: the AI plan behind the wall: one voice again, behind (filtered, distant).",
+ ('P2B', 0.0): "The capability tree grows out of the node network of minds (dozens of nodes): a faint chorus/grain cloud growing with the visible node count (0.3-3 s), held low; the steel clamp and plates are not minds (steel); the rest of the tree growing on (9-11 s): the cloud continues and fades.",
+ ('P3B', 72.38): "4.7-6.0 s: six AI specialists join one by one (if they are drawn as minds): six voices joining one at a time, small and warm-cool, very quiet.",
+ ('P7', 38.63): "2.0-4.9 s: every trace bends into ONE cool node: the grain cloud of traces converges into the single voice, cold and low (a darker register of the same identity); it holds alone as everything else goes dark.",
+}
+
 LEAVE_SILENT = {'elevenlabs paper (leave silent)': 'ElevenLabs paper/pen/stamp sound already', 'text lands (leave silent)': 'text: silent by design'}
 
 def note_for(sec, a):
@@ -245,7 +272,12 @@ def main():
     w('report. Work reel by reel, and only on the reels named in RUN_THIS_PART.txt.')
     w('')
     w('THE REELS')
-    w(f'- {len(reels)} reels in all ({len(S)} segments, {tot_pic:.0f} s of picture, {tot_reel:.0f} s with the sync leaders), 960x540, 24 fps, H.264.')
+    P1 = [r for r in reels if r['batch'] == 'PART1']; P2 = [r for r in reels if r['batch'] == 'PART2']
+    S1 = [x for x in S if x['batch'] == 'PART1']; S2 = [x for x in S if x['batch'] == 'PART2']
+    w(f'- PART 1: {len(P1)} reels ({len(S1)} segments, {sum(float(x["length_s"]) for x in S1):.0f} s of picture, {sum(r["length_s"] for r in P1):.0f} s with the sync leaders),')
+    w(f'  sent now in zips 1-5. PART 2: {len(P2)} reel ({len(S2)} segments, {sum(float(x["length_s"]) for x in S2):.0f} s of picture): the shots that change in v8, SENT SEPARATELY')
+    w('  later in zip 6, cut from the v8 renders; its cue times are from the new code and plans and are to be confirmed on the v8 picture.')
+    w('  All reels: 960x540, 24 fps, H.264.')
     w('  Each reel holds the segments of one sound world (listed below), in film order. Before every segment: 2.0 s of black with a one-frame white')
     w('  flash and a one-frame 1 kHz beep at its very start (the 2-pop: exactly 2.0 s before the segment\'s first frame), the segment id written')
     w('  on the black; then the segment; then 1.0 s of black. Burnt in on the picture: segment id, section and section time (top left), the')
@@ -289,6 +321,38 @@ def main():
           'machines': 'MACHINES AND SCIENCE RENDERS: each object\'s real material, small and close: industrial servo whirrs and soft clunks for robot arms, dry silicon clicks and dull ceramic taps for chips and dies, a faint electrical thrum for current, bubbling for molten oxide, water fill and brass gauge needles for tanks, glass clinks for vials, a latch click for a grab.'}
     for k, v in wd.items(): w('- ' + v)
     w('')
+    w('THE SUPERINTELLIGENCES: ONE SOUND IDENTITY (Geoff; use it in every segment where the minds appear)')
+    w('- Wherever the film draws superintelligences as MINDS (glowing node-graph clusters: nodes and hairline links, often in coloured inks,')
+    w('  and the networks, cohorts, generations, lattices and trees built from them), they share ONE recognisable sound: "the minds\' voice".')
+    w('  Define it once and reuse the same code (same synthesis, same tuning) in every reel and every pass.')
+    w('- Material: struck and lightly bowed glass (a glass-harmonica / wine-glass family tone): a soft felt-mallet attack (20-40 ms), a pure')
+    w('  glassy body with a few slightly inharmonic partials, a faint breath of air above 6 kHz, decay 0.6-1.5 s. Organic and calm, never a')
+    w('  synth blip, never sci-fi. Each mind is one VOICE of this material; each voice has its own tiny detune (+-3 to 8 cents) and its')
+    w('  own slow shimmer, so many voices never phase into one.')
+    w('- Pitch: one fixed home chord for the whole film: root D (D4, 293.7 Hz) with A, E and F# above it (D-A-E-F#, open and unresolved,')
+    w('  spread over D3-D6). One mind = the root voice. New minds take the next chord tones and octaves, so a crowd is still the same chord.')
+    w('  Under speech keep the voices\' energy out of 1-4 kHz: fundamentals and the air band carry it.')
+    w('- Scaling with the count on screen (the per-segment MINDS lines give the count over time): 1 mind = one quiet voice (-30 dBFS);')
+    w('  2 to about 12 = that many distinct voices, each entering exactly when its mind appears; tens = a soft chorus (voices blur into a')
+    w('  shimmering cluster of the chord); hundreds to thousands = a granular cloud made of tiny grains of the SAME glass voice (grain density')
+    w('  follows the count, roughly logarithmically). Loudness rises at most 3 dB per tenfold count: growth is heard as voices joining and')
+    w('  density thickening, not as volume. Minds leaving or dimming: their voices leave. A mind sounds when it appears, grows, changes,')
+    w('  relays or acts; minds that merely sit on screen are silent (the identity is never a bed or a drone).')
+    w('- Variants of the same identity: relays and hand-overs between minds = tiny glass-bead hops of this material travelling in the')
+    w('  direction of motion; a drifted / misaligned mind = the same voice with one partial a quarter-tone flat and a darker filter; a mind')
+    w('  drawn as a creature = the same voice an octave lower, breathier; one mind made vast (a single system over the planet) = the single')
+    w('  voice spread into a cloud of its own grains.')
+    w('- If you see minds in a segment that has no MINDS line, use the identity there too, scaled to what you see. Where a segment\'s')
+    w('  Sound line and its MINDS line differ about the minds, the MINDS line wins.')
+    w('')
+    w('EXCLUSIONS (never add sound here; these already have their own designed or Astra sound)')
+    w('- SECTION-A 124.5 s to the end of the section: the singularity / intelligence-explosion crescendo (already Astra Foley). No segment')
+    w('  is inside it, and the segment before it (SECTION-A 111.13-124.00) must not lead into it: nothing rising or swelling at its end,')
+    w('  everything faded to silence by 123.9 s (section time).')
+    w('- The coin moments (SECTION-C 102.3 to the end, P2B 304.67 to the end, P3B 276.2 to the end, P7 238.6 to the end), the actuator')
+    w('  (SECTION-C 6.5-11.25), the solar panel (P4 76.5-86.6), the cold open (OPENING) and the final coin scene (COIN-END): not in any reel.')
+    w('- B-roll (real footage): not in any reel; leave silent any footage at a segment edge. Paper, highlighter, stamps, pens: ElevenLabs.')
+    w('')
     w('DELIVERY (strict)')
     w('- Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned')
     w('  file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.')
@@ -302,7 +366,8 @@ def main():
     w('  if you make one for yourself, do not return it.')
     w('- Expected files for ALL reels (return only the ones for the reels in your zip):')
     for r in reels:
-        w(f"    {r['id']}: " + ', '.join(f"{r['id']}_part{p}.wav" for p in range(1, r['parts'] + 1)) + f"   (reel {r['length_s']:.1f} s, {len(r['segments'])} segments)")
+        w(f"    {r['id']}: " + ', '.join(f"{r['id']}_part{p}.wav" for p in range(1, r['parts'] + 1)) + f"   (reel {r['length_s']:.1f} s, {len(r['segments'])} segments"
+          + (', PART 2: sent separately)' if r['batch'] == 'PART2' else ')'))
     w('')
     w('CHECKS BEFORE YOU RETURN (report the numbers)')
     w('- every voiced event within 1 frame of its picture event; no sound in any 2-pop leader or more than 0.5 s into a black tail; no clicks,')
@@ -315,23 +380,29 @@ def main():
     for r in reels:
         w('')
         w('=' * 130)
-        w(f"REEL {r['id']}  ({r['world']}: {r['length_s']:.1f} s, {len(r['segments'])} segments, {r['parts']} parts)")
+        w(f"REEL {r['id']}  ({r['world']}: {r['length_s']:.1f} s, {len(r['segments'])} segments, {r['parts']} parts)"
+          + ("   PART 2: SENT SEPARATELY (zip 6, from the v8 renders; cue times TO CONFIRM ON v8: the picture wins)" if r['batch'] == 'PART2' else ''))
         w('=' * 130)
         for s in [x for x in S if x['reel'] == r['id']]:
             n = note_for(s['section'], float(s['section_in_s']))
             Lg = float(s['length_s']); words = Wd.get(s['segment'], [])
             w('')
-            w(f"[{s['segment']}] {s['section']} {float(s['section_in_s']):.2f}-{float(s['section_out_s']):.2f} s | film {tc(float(s['film_in_s']))} | "
+            if s['batch'] == 'PART2': w(f"  (PART 2, sent separately: {s['picture']}; the v7 picture of this shot is never sent)")
+            w(f"[{s['segment']}] {s['section']} {float(s['section_in_s']):.2f}-{float(s['section_out_s']):.2f} s | film {tc(float(s['film_in_s']))}{' (v7 position)' if s['batch'] == 'PART2' else ''} | "
               f"{Lg:.2f} s = {s['length_frames']} f | reel {float(s['start_reel_s']):.2f}-{float(s['end_reel_s']):.2f} s | {s['part_file']}")
             if n:
                 w('  Message: ' + n[0]); w('  Sound: ' + n[1])
+            mk = min(((abs(k[1] - float(s['section_in_s'])), k) for k in MINDS if k[0] == s['section']), default=(99, None))
+            if mk[0] <= 2.0 and MINDS[mk[1]]:
+                w("  MINDS (the minds' voice, scaled to the count): " + MINDS[mk[1]])
             txt = ' '.join(x[0] for x in words)
             w(f'  Narration: "{txt}"' if txt else '  Narration: none')
             g = gaps(words, Lg)
             w('  Speech gaps (seg s): ' + (', '.join(f'{a:.2f}-{b:.2f}' for a, b in g) if g else 'none'))
             w('  Cues:')
             for c in [c for c in C if c['segment'] == s['segment']]:
-                tag = '' if c['who'] == 'astra' else '  [LEAVE SILENT: ' + LEAVE_SILENT[c['who']] + ']'
+                who = c['who'].replace(' (time to confirm on v8)', '')
+                tag = '' if who == 'astra' else '  [LEAVE SILENT: ' + LEAVE_SILENT[who] + ']'
                 w(f"    f{int(c['segment_frame']):04d} / {float(c['segment_s']):6.2f} s  ({float(c['duration_s']):.1f} s)  {c['event']}{tag}")
     w('')
     w('END OF MASTER PROMPT')
@@ -339,13 +410,13 @@ def main():
     # inventory table (for README / review)
     with open(D / 'shots.csv', 'w', newline='') as fh:
         wr = csv.writer(fh)
-        wr.writerow(['segment', 'reel', 'world', 'section', 'section_in_s', 'section_out_s', 'film_in_s', 'film_out_s', 'film_in_tc', 'length_s',
+        wr.writerow(['segment', 'batch', 'reel', 'world', 'section', 'section_in_s', 'section_out_s', 'film_in_s', 'film_out_s', 'film_in_tc', 'length_s',
                      'astra_events', 'silent_events', 'narration', 'message', 'sound'])
         for s in S:
             n = note_for(s['section'], float(s['section_in_s'])) or ('', '')
             cs = [c for c in C if c['segment'] == s['segment']]
-            wr.writerow([s['segment'], s['reel'], s['world'], s['section'], s['section_in_s'], s['section_out_s'], s['film_in_s'], s['film_out_s'],
-                         tc(float(s['film_in_s'])), s['length_s'], sum(c['who'] == 'astra' for c in cs), sum(c['who'] != 'astra' for c in cs),
+            wr.writerow([s['segment'], s['batch'], s['reel'], s['world'], s['section'], s['section_in_s'], s['section_out_s'], s['film_in_s'], s['film_out_s'],
+                         tc(float(s['film_in_s'])), s['length_s'], sum(c['who'].startswith('astra') for c in cs), sum(not c['who'].startswith('astra') for c in cs),
                          ' '.join(x[0] for x in Wd.get(s['segment'], [])), n[0], n[1]])
     print(D / 'MASTER_PROMPT.txt', len('\n'.join(L).split()), 'words;', len(missing), 'segments without notes')
 

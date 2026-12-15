@@ -4,13 +4,21 @@
  "licence": "CC BY 3.0 (YouTube CC-BY, licence-reviewed on Commons)",
  "author": "Indian Diplomacy (Ministry of External Affairs, India)",
  "attribution": "\"Revealed: The Golden Temple\" by Indian Diplomacy (MEA India), CC BY 3.0, via Wikimedia Commons",
- "notes": "1920x1080 documentary film, 11 min 15 s. Wide langar hall: rows of people eating on the floor, a sevadar walking the aisle. Alternative take 502.6-506.5 s (women eating, medium). The video file could NOT be downloaded here (upload.wikimedia.org returns HTTP 429 to this network); fetch on the PC from https://upload.wikimedia.org/wikipedia/commons/transcoded/2/29/Revealed-_The_Golden_Temple_%28HD_Version%29.webm/Revealed-_The_Golden_Temple_%28HD_Version%29.webm.1080p.vp9.webm (or the original). Usable shot is ~3.8 s against a 4.4 s slot: run at ~0.86x or hold the last frame. Burnt-in subtitles appear elsewhere in the film but not in these two takes.",
+ "notes": "1920x1080 25 fps documentary film (11 min 15 s). Excerpt 498.6-513.6 s of the Commons 1080p transcode, re-encoded at CRF 14. Main take (in/out): wide langar hall, rows of people eating on the floor, a sevadar walking the aisle, 3.35 s (source 508.85-512.2). Second take: women eating, medium, 3.7 s (source 503.05-506.7 = excerpt 4.45-8.1). The slot is 4.4 s, so either run the wide take at ~0.8x or cut women-eating -> wide hall inside the slot. Earlier in the excerpt (0-3 s) volunteers ladle food along the rows. No subtitles in these takes (the film burns in subtitles over interviews elsewhere).",
  "shot": 1,
  "candidate": "1A",
  "kind": "video",
- "file": null,
- "in_s": 509.0,
- "out_s": 512.8,
- "reference_frame_1920": "1A_frame_src.jpg",
- "usable_seconds": 3.8
+ "file": "1A_Revealed__The_Golden_Temple__HD_Version_excerpt.mp4",
+ "excerpt_of_source_s": [
+  498.6,
+  513.6
+ ],
+ "in_s": 10.25,
+ "out_s": 13.6,
+ "in_s_source": 508.85,
+ "out_s_source": 512.2,
+ "width": 1920,
+ "height": 1080,
+ "duration_s": 15.0,
+ "usable_seconds": 3.35
 }

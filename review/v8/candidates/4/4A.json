@@ -1,0 +1,18 @@
+{
+ "title": "Woman researcher at a laboratory bench, India (Pixabay 262464)",
+ "source_url": "https://pixabay.com/videos/id-262464/",
+ "licence": "Pixabay Content License",
+ "author": "EqualStock",
+ "attribution": "Pixabay video 262464 by EqualStock (Pixabay Content License)",
+ "notes": "Same clip as 2C, second half (10.0-20.5 s, after her glance). If 2 is archival (2A/2B), this gives a then-and-now pair; if Geoff wants one image under the whole sentence, run 0.3-8.5 s across both slots (6.6 s).",
+ "shot": 4,
+ "candidate": "4A",
+ "kind": "video",
+ "file": "4A_Woman_researcher_at_a_laboratory_bench.mp4",
+ "in_s": 10.0,
+ "out_s": 20.5,
+ "width": 3840,
+ "height": 2160,
+ "duration_s": 21.88,
+ "usable_seconds": 10.5
+}

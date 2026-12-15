@@ -7,8 +7,13 @@ audio (music, Foley or light-SFX stems) goes into a reel.
   python3 -I tools/edit/astra_graphics_reels.py plan    -> review/astra/v8_graphics/{events,segments,cues}.csv (+ reels table)
   python3 -I tools/edit/astra_graphics_reels.py words   -> review/astra/v8_graphics/narration_words.json (faster-whisper on the
                                                            section renders' narration, segment-local word times) + gap check
-  python3 -I tools/edit/astra_graphics_reels.py build [reel]  -> review/astra/v8_graphics/<reel>.mp4
-  python3 -I tools/edit/astra_graphics_reels.py zip     -> review/astra/v8_graphics_part<N>.zip
+  python3 -I tools/edit/astra_graphics_reels.py build [R0x]  -> review/astra/v8_graphics/<reel>.mp4  (PART 1, from the v7 film picture)
+  python3 -I tools/edit/astra_graphics_reels.py zip          -> review/astra/v8_graphics_part1..5.zip   (PART 1)
+  PART 2 (the shots that change in v8; their v7 picture is never sent), once the v8 section renders exist:
+  python3 -I tools/edit/astra_graphics_reels.py build part2 --picture SECTION-B=renders/P1/SECTION-B_v20.mp4 \\
+      --picture SECTION-C=renders/P1/SECTION-C_v13.mp4 --picture P3B=renders/P3/P3B_v12.mp4
+  python3 -I tools/edit/astra_graphics_reels.py zip part2    -> review/astra/v8_graphics_part6.zip
+  --picture SECTION=path also works for PART 1 (cut that section from a newer section render, section-local time).
 
 Event list: sfx/light/spotting_P1P2.csv + spotting_P3P7.csv rows whose note says render (the spotting was built from the
 Remotion/Blender code timing and frame checks). Excluded: B-roll rows, graphics laid over moving B-roll, paper/handling events
@@ -40,9 +45,50 @@ def manifest():
     return secs
 SECS = manifest()
 EXCLUDE = {  # existing Astra Foley (and the designed sections), section-local seconds
-    'SECTION-A': [(124.5, 1e9, 'Astra crescendo')], 'SECTION-C': [(6.5, 11.25, 'Astra actuator'), (102.3, 1e9, 'Astra coin')],
+    'SECTION-A': [(124.0, 1e9, 'Astra crescendo (the singularity / intelligence explosion, 124.5 to the end; 0.5 s clearance before it)')], 'SECTION-C': [(6.5, 11.25, 'Astra actuator'), (102.3, 1e9, 'Astra coin')],
     'P2B': [(304.67, 1e9, 'Astra coin')], 'P3B': [(276.2, 1e9, 'Astra coin')], 'P4': [(76.5, 86.6, 'Astra solar panel')],
     'P7': [(238.6, 1e9, 'Astra coin')], 'OPENING': [(0, 1e9, 'designed')], 'COIN-END': [(0, 1e9, 'designed')]}
+
+# ---------------------------------------------------------------- PART 2: shots that change in v8 (Geoff, 15 Dec)
+# Their v7 picture is NOT sent. They are cut later from the v8 section renders (build part2 --picture SECTION=path). The windows are
+# section-local seconds on the v7 renders (the narration timing does not change); the events are the NEW timing, read from the code
+# and the plans named below: every time is "to confirm on v8" (one frame check per event on the new render before building).
+V8_CHANGED = [
+    dict(section='SECTION-B', a=0.0, b=634 / FPS, world='charts', render='renders/P1/SECTION-B_v20.mp4',
+         label='L19 AI 2027 / AI Futures forecast chart, rebuilt (docs/v8/ai2027_chart.md section 4; RulerSet.tsx, Premise.tsx)',
+         events=[(0.00, 1.0, 'the time axis (2026.5-2030.5) draws on with the today marker and the people line (warm, solid to today)'),
+                 (3.00, 0.5, 'the premise pin drops on 2027 ("2027")'),
+                 (5.76, 0.4, 'pin label lands ("best")', 'text'),
+                 (7.34, 1.6, 'the machine line (cool, dashed) draws from today and crosses the people line ("within")'),
+                 (8.40, 0.5, 'open crossover ring appears on the crossing'),
+                 (8.96, 0.4, '"superintelligence, late 2028" tick and label land ("super")', 'text'),
+                 (10.72, 0.8, 'purple forecast strip title and EXPERT FORECAST mark come in ("That timing")', 'text'),
+                 (12.10, 0.6, 'row 1: the 2027 band lands above the pin ("2027")'),
+                 (13.82, 2.4, 'row 2: five forecasters\' dots drop in one by one (snap), about 13.8, 14.4, 15.0, 15.6, 16.1'),
+                 (14.60, 1.5, 'faint guides draw down from the strip to the crossover and superintelligence ticks'),
+                 (18.84, 2.5, 'the slip: a faint copy of the machine line, crossover and tick slides 2 years right and fades ("slips")'),
+                 (22.44, 0.8, 'strip and labels fade', 'text'),
+                 (23.64, 1.0, 'the axis zooms out to 2040 and becomes the run chart\'s axis ("years to 2040")'),
+                 (24.00, 1.9, 'the pen draws the typical run to 2040 (hand-off into the run chart, as in v7)')]),
+    dict(section='SECTION-C', a=1006 / FPS, b=1094 / FPS, world='machines', render='renders/P1/SECTION-C_v13.mp4',
+         label='C7a cost share under L31 "The joints alone ...": the Apollo humanoid now turns (CostShare.tsx, tools/blender/apollo_turn.py)',
+         events=[(0.00, 3.67, 'the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in'),
+                 (0.14, 0.6, 'the joint rings light one by one, 0.05 s apart (far-side joints dimmer) ("joints")'),
+                 (0.55, 0.8, 'the parts-bill bar draws and hairlines run from the joints to it ("make")'),
+                 (0.80, 0.95, 'the joints\' machined-steel share fills to half (rack-toothed steel texture, a slow light sweep)'),
+                 (1.44, 0.3, '"half" lands ("half")', 'text'),
+                 (3.67, 0.0, 'hard cut into the fleet shot on "Once" (segment end)', 'text')]),
+    dict(section='P3B', a=4260 / FPS, b=4954 / FPS, world='maps', render='renders/P3/P3B_v12.mp4',
+         label='L83 "firsts" gallery: one camera glide along a rail of years past six image panels; camera timing changed (Firsts.tsx camX, MOVE 1.15 s)',
+         events=[(0.00, 0.7, 'the gallery opens: the camera drifts in along the year rail; EXPERT FORECASTS mark', 'text'),
+                 (0.68, 0.6, 'arrives at panel 1 (Mar 2032, liver cells; photo) as "Around" starts; the year rail draws on'),
+                 (6.36, 1.15, 'glide to panel 2 (Oct 2033, blood samples; footage), arriving 7.51'),
+                 (11.18, 1.15, 'glide to panel 3 (May 2034, pancreatic islet; photo), arriving 12.33'),
+                 (17.00, 1.15, 'glide to panel 4 (Feb 2036, heart-muscle microtissue; footage), arriving 18.15'),
+                 (19.26, 1.15, 'glide to panel 5 (Sep 2038, HIV on a T cell; photo), arriving 20.41'),
+                 (23.36, 1.15, 'glide to panel 6 (Jun 2040, cancer cells; photo), arriving 24.51'),
+                 (27.88, 1.0, 'the camera keeps drifting at its floor speed; cut to the deaths-averted chart at the segment end', 'text')]),
+]
 
 # ---------------------------------------------------------------- classification
 EL_IDS = {'paper_slide', 'hl_stroke', 'highlighter', 'stamp', 'stamp_run', 'pen_sign', 'pen_write', 'paper_riffle', 'type_soft', 'phone_tap'}
@@ -99,6 +145,9 @@ def load_events():
             else: e['cls'] = 'astra'
             e['world'] = world_of(text, r['sound_id'])
             ev.append(e)
+    for e in ev:                              # inside a v8-changed shot: its v7 timing is not used (PART 2 has its own events)
+        if any(w['section'] == e['section'] and w['a'] - 0.01 <= e['t'] < w['b'] for w in V8_CHANGED) and e['cls'] in ('astra', 'silent-text', 'el-paper'):
+            e['cls'] = 'v8-part2'
     # an event that sits on B-roll (a graphic laid over footage, or a spotting time inside a footage shot) is cut back to the part
     # of it that is clear of the footage, or dropped (B-roll gets no Astra sound)
     for e in ev:
@@ -120,7 +169,8 @@ def segments(ev):
     out = []
     for sec in SECS:
         E = sorted([e for e in ev if e['section'] == sec], key=lambda e: e['t'])
-        walls = [(e['t'], e['t'] + e['d']) for e in E if e['cls'] in ('broll', 'broll-overlay')] + [(a, b) for a, b, _ in EXCLUDE.get(sec, [])]
+        walls = [(e['t'], e['t'] + e['d']) for e in E if e['cls'] in ('broll', 'broll-overlay')] + [(a, b) for a, b, _ in EXCLUDE.get(sec, [])] + \
+                [(w['a'], w['b']) for w in V8_CHANGED if w['section'] == sec]
         A = [e for e in E if e['cls'] == 'astra']
         cur = None
         for e in A:
@@ -128,6 +178,8 @@ def segments(ev):
             for wa, wb in walls:            # trim the handles back from B-roll / excluded windows
                 if wb <= e['t'] + 0.05 and wb > a: a = wb
                 if wa >= e['t'] + e['d'] - 0.05 and wa < b: b = wa
+            for ea, eb, _ in EXCLUDE.get(sec, []):   # an existing Astra window is a hard stop (nothing runs into it)
+                if a < ea < b: b = ea
             a = max(a, 0.0, cur['b'] if cur else 0.0); b = min(b, SECS[sec]['dur'])
             if cur and a - cur['b'] < MERGE_GAP and not any(wa < a and wb > cur['b'] or (cur['b'] <= wa < a) for wa, wb in walls):
                 cur['b'] = max(cur['b'], b); cur['ev'].append(e)
@@ -155,6 +207,15 @@ def plan():
             if cur is None or cur['len'] + L > REEL_MAX_S:
                 n += 1; cur = dict(reel=f'{w}{n}', world=w, len=0.0, segs=[]); reels.append(cur)
             s['reel'] = cur['reel']; s['pop'] = cur['len']; cur['len'] += L; cur['segs'].append(s)
+    for r in reels: r['batch'] = 'PART1'
+    # PART 2 (sent separately, from the v8 section renders): one reel, one segment per changed shot, events in their new timing
+    cur = dict(reel='v8changes', world='mixed', len=0.0, segs=[], batch='PART2'); reels.append(cur)
+    for w in V8_CHANGED:
+        evs = [dict(section=w['section'], t=round(w['a'] + x[0], 3), d=x[1], event=x[2] + ' [time to confirm on v8]', light_sid='-', under_speech='y',
+                    note='v8', cls='silent-text' if len(x) > 3 else 'astra', world=w['world']) for x in w['events']]
+        sg = dict(section=w['section'], a=w['a'], b=w['b'], ev=[e for e in evs if e['cls'] == 'astra'], el=[e for e in evs if e['cls'] != 'astra'],
+                  world=w['world'], label=w['label'], render=w['render'], reel=cur['reel'], pop=cur['len'])
+        cur['len'] += LEAD + (w['b'] - w['a']) + TAIL; cur['segs'].append(sg); S.append(sg)
     # number reels R01.. and segments <reel>-<k>; parts of <= PART_MAX_S for the returned audio
     for i, r in enumerate(reels, 1):
         r['id'] = f'R{i:02d}_{r["reel"]}'
@@ -166,12 +227,12 @@ def plan():
         r['parts'] = part
     with open(OUT / 'segments.csv', 'w', newline='') as fh:
         wr = csv.writer(fh)
-        wr.writerow(['segment', 'reel', 'reel_file', 'part', 'part_file', 'part_start_reel_s', 'world', 'section', 'section_in_s', 'section_out_s',
-                     'film_in_s', 'film_out_s', 'length_s', 'length_frames', 'pop_at_reel_s', 'start_reel_s', 'end_reel_s', 'n_events', 'n_paper_events_silent'])
+        wr.writerow(['segment', 'batch', 'picture', 'reel', 'reel_file', 'part', 'part_file', 'part_start_reel_s', 'world', 'section', 'section_in_s', 'section_out_s',
+                     'film_in_s', 'film_out_s', 'length_s', 'length_frames', 'pop_at_reel_s', 'start_reel_s', 'end_reel_s', 'n_events', 'n_silent_events'])
         for r in reels:
             for s in r['segs']:
                 f0 = SECS[s['section']]['start']
-                wr.writerow([s['id'], r['id'], r['id'] + '.mp4', s['part'], f"{r['id']}_part{s['part']}.wav", round(s['part_start'], 4), s['world'], s['section'],
+                wr.writerow([s['id'], r['batch'], s.get('render', FILM.relative_to(ROOT).as_posix()), r['id'], r['id'] + '.mp4', s['part'], f"{r['id']}_part{s['part']}.wav", round(s['part_start'], 4), s['world'], s['section'],
                              round(s['a'], 4), round(s['b'], 4), round(f0 + s['a'], 4), round(f0 + s['b'], 4), round(s['b'] - s['a'], 4),
                              int(round((s['b'] - s['a']) * FPS)), round(s['pop'], 4), round(s['pop'] + LEAD, 4), round(s['pop'] + LEAD + s['b'] - s['a'], 4),
                              len(s['ev']), len(s['el'])])
@@ -183,16 +244,19 @@ def plan():
                 for e in sorted(s['ev'] + s['el'], key=lambda e: e['t']):
                     ss = max(0.0, e['t'] - s['a'])
                     wr.writerow([s['id'], r['id'], s['section'], e['t'], round(ss, 3), int(round(ss * FPS)), round(s['pop'] + LEAD + ss, 3), e['d'], e['event'],
-                                 {'astra': 'astra', 'el-paper': 'elevenlabs paper (leave silent)', 'silent-text': 'text lands (leave silent)'}[e['cls']],
+                                 {'astra': 'astra', 'el-paper': 'elevenlabs paper (leave silent)', 'silent-text': 'text lands (leave silent)'}[e['cls']]
+                                 + (' (time to confirm on v8)' if r['batch'] == 'PART2' else ''),
                                  e['light_sid'], e['under_speech']])
     with open(OUT / 'events_all.csv', 'w', newline='') as fh:
         wr = csv.writer(fh); wr.writerow(['section', 'section_s', 'duration_s', 'event', 'class', 'world', 'light_pass_sound', 'note'])
         for e in ev: wr.writerow([e['section'], e['t'], e['d'], e['event'], e['cls'], e['world'], e['light_sid'], e['note']])
-    json.dump([dict(id=r['id'], world=r['world'], length_s=round(r['len'], 3), parts=r['parts'], segments=[s['id'] for s in r['segs']]) for r in reels],
+    json.dump([dict(id=r['id'], batch=r['batch'], world=r['world'], length_s=round(r['len'], 3), parts=r['parts'], segments=[s['id'] for s in r['segs']]) for r in reels],
               open(OUT / 'reels.json', 'w'), indent=1)
-    tot = sum(r['len'] for r in reels); pic = sum(s['b'] - s['a'] for s in S)
-    for r in reels: print(r['id'], len(r['segs']), 'segments', round(r['len'], 1), 's', r['parts'], 'parts')
-    print(len(S), 'segments;', round(pic, 1), 's of picture;', round(tot, 1), 's of reel;', sum(e['cls'] == 'astra' for e in ev), 'astra events;',
+    for b in ('PART1', 'PART2'):
+        R = [r for r in reels if r['batch'] == b]; SS = [s for r in R for s in r['segs']]
+        print(b, len(R), 'reels,', len(SS), 'segments,', round(sum(s['b'] - s['a'] for s in SS), 1), 's of picture,', round(sum(r['len'] for r in R), 1), 's of reel')
+    for r in reels: print(r['id'], r['batch'], len(r['segs']), 'segments', round(r['len'], 1), 's', r['parts'], 'parts')
+    print(len(S), 'segments;', sum(e['cls'] == 'astra' for e in ev), 'astra events;',
           sum(e['cls'] == 'el-paper' for e in ev), 'paper events kept by ElevenLabs')
     return reels
 
@@ -233,34 +297,49 @@ FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
 def tc(t):
     f = int(round(t * FPS)); return f'{f // (3600 * FPS):02d}\\:{f // (60 * FPS) % 60:02d}\\:{f // FPS % 60:02d}\\:{f % FPS:02d}'
 
+PICTURE = {}   # section -> a different picture file (a section render, section-local time), from --picture SECTION=path
+
 def build_segment(s):
     sec = s['section']; a, b = float(s['section_in_s']), float(s['section_out_s']); D = b - a; N = int(s['length_frames'])
-    fa = float(s['film_in_s']); out = SCR / f"{s['segment']}_{s['section']}_{int(round(a * FPS))}_{N}.mov"
+    fa = float(s['film_in_s']); pic = PICTURE.get(sec)
+    out = SCR / f"{s['segment']}_p1_{sec}_{int(round(a * FPS))}_{N}{'_' + Path(pic).stem if pic else ''}.mov"
     if out.exists() and out.stat().st_size > 0: return out
     dt = lambda x, y, size, text: (f"drawtext=fontfile={FONT}:fontsize={size}:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=4:"
                                    f"x={x}:y={y}:text='{text}'")
-    # picture: the film v7 720p with its audio stripped (-an), accurate seek to the segment's first frame, N frames, scaled;
-    # burnt in: segment id and section (top left), segment frame / seconds and film timecode (bottom left)
+    # picture: the film v7 720p with its audio stripped (-an), accurate seek to the segment's first frame, N frames, scaled; or, for a
+    # section given with --picture, that render at the section-local time (PART 2: the v8 section renders).
+    # burnt in: segment id and section (top left), segment frame / seconds and film (or section) timecode (bottom left)
+    src, seek, clock = (ROOT / pic, a, f"{sec} %{{pts\\:hms\\:{a:.4f}}}") if pic else (FILM, fa, f"film %{{pts\\:hms\\:{fa:.4f}}}")
     burn = ','.join([dt(8, 8, 20, f"{s['segment']}  {sec}  {a:.2f}-{b:.2f}s"),
-                     dt(8, 'h-32', 20, f"seg f%{{eif\\:n\\:d\\:3}}  %{{pts\\:flt}}s   film %{{pts\\:hms\\:{fa:.4f}}}")])
-    fv = (f"color=black:s={W}x{H}:r={FPS}:d={LEAD}[lead];[lead]drawbox=x=0:y=0:w={W}:h={H}:color=white:t=fill:enable='lt(t,{1/FPS:.5f})',"
-          + dt('(w-tw)/2', '(h-th)/2', 30, f"{s['segment']}  2-pop") + f":enable='gte(t,{1/FPS:.5f})'[pop];"
+                     dt(8, 'h-32', 20, f"seg f%{{eif\\:n\\:d\\:3}}  %{{pts\\:flt}}s   {clock}")])
+    fv = (f"color=black:s={W}x{H}:r={FPS}:d={LEAD}[lead];[lead]drawbox=x=0:y=0:w={W}:h={H}:color=white:t=fill:enable='eq(n,0)',"
+          + dt('(w-tw)/2', '(h-th)/2', 30, f"{s['segment']}  2-pop") + ":enable='gte(n,1)'[pop];"
           f"[0:v]trim=end_frame={N},setpts=PTS-STARTPTS,scale={W}:{H}:flags=bicubic,fps={FPS},{burn}[seg];"
           f"color=black:s={W}x{H}:r={FPS}:d={TAIL}[tail];[pop][seg][tail]concat=n=3:v=1:a=0,format=yuv420p[v]")
     g = 10 ** (VO_GAIN_DB / 20)
-    # audio: the 2-pop beep, then the narration ONLY (the section render's own track, which is narration alone), low; then silence
-    fa_ = (f"sine=f=1000:d={1/FPS:.5f}:sample_rate=48000,volume=0.5,aformat=channel_layouts=stereo,apad=whole_dur={LEAD}[beep];"
+    # audio: the 2-pop beep, then the narration ONLY (the section render's own track, which is narration alone), low; then silence.
+    # Never the assembled film's audio (music, ElevenLabs Foley, light SFX).
+    narr = ROOT / pic if pic else SECS[sec]['file']
+    fa_ = (f"sine=f=1000:d={1/FPS:.5f}:sample_rate=48000,volume=4,aformat=channel_layouts=stereo,apad=whole_dur={LEAD}[beep];"
            f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={g:.4f},apad=whole_dur={D},atrim=0:{D}[ref];"
            f"anullsrc=r=48000:cl=stereo,atrim=0:{TAIL}[at];[beep][ref][at]concat=n=3:v=0:a=1[a]")
-    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{fa:.5f}', '-an', '-i', str(FILM), '-vn', '-i', str(SECS[sec]['file']),
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{seek:.5f}', '-an', '-i', str(src), '-vn', '-i', str(narr),
          '-filter_complex', fv + ';' + fa_, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-c:a', 'pcm_s16le', str(out)])
     return out
 
-def build(only=None):
+def build(batch='PART1', only=None):
+    """build PART1 (from the film v7 720p) or PART2 (the v8-changed shots: every section in it must be given with --picture)."""
     segs = list(csv.DictReader(open(OUT / 'segments.csv')))
     for r in json.load(open(OUT / 'reels.json')):
-        if only and r['id'] != only and not r['id'].startswith(only): continue
-        files = [build_segment(s) for s in segs if s['reel'] == r['id']]
+        if r['batch'] != batch or (only and not r['id'].startswith(only)): continue
+        mine = [s for s in segs if s['reel'] == r['id']]
+        if batch == 'PART2':
+            need = sorted({s['section'] for s in mine} - set(PICTURE))
+            if need: raise SystemExit(f"PART 2 is cut from the v8 section renders only: give --picture for {', '.join(need)} "
+                                      f"(e.g. {' '.join(f'--picture {s}=' + next(x['picture'] for x in mine if x['section'] == s) for s in need)})")
+            for sec in {s['section'] for s in mine}:
+                if not (ROOT / PICTURE[sec]).exists(): raise SystemExit(f'missing render {PICTURE[sec]}')
+        files = [build_segment(s) for s in mine]
         lst = SCR / f"{r['id']}.txt"; lst.write_text(''.join(f"file '{f}'\n" for f in files))
         run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '27',
              '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(OUT / f"{r['id']}.mp4")])
@@ -269,22 +348,27 @@ def build(only=None):
 # passes: one Astra session each, grouped by sound world and kept to about 400 s of reel (a session's worth of work and video context)
 PASSES = [['cubes', 'machines'], ['minds', 'maps'], ['charts1'], ['charts2'], ['charts3']]
 
-def zips():
-    """Self-contained zips, one per pass: the MASTER PROMPT, RUN_THIS_PART.txt, all CSVs and the word timings, and that pass's reels."""
+def zips(batch='PART1'):
+    """Self-contained zips, one per pass: RUN_THIS_PART.txt, the MASTER PROMPT, all CSVs and the word timings, and that pass's reels.
+    PART1 -> v8_graphics_part1..5.zip (now); PART2 -> v8_graphics_part6.zip (later, from the v8 section renders)."""
     reels = json.load(open(OUT / 'reels.json'))
     common = [OUT / n for n in ('MASTER_PROMPT.txt', 'segments.csv', 'cues.csv', 'narration_words.json', 'reels.json')]
-    groups = []
-    for keys in PASSES:
-        g = [r for r in reels if any(r['id'].split('_', 1)[1] == k or re.fullmatch(k + r'\d+', r['id'].split('_', 1)[1]) for k in keys)]
-        if g: groups.append(g)
-    left = [r for r in reels if not any(r in g for g in groups)]
+    p1 = [r for r in reels if r['batch'] == 'PART1']
+    groups = [[r for r in p1 if any(re.fullmatch(k + r'\d*', r['id'].split('_', 1)[1]) for k in keys)] for keys in PASSES]
+    groups = [g for g in groups if g]
+    left = [r for r in p1 if not any(r in g for g in groups)]
     if left: groups.append(left)
-    for z in ROOT.glob('review/astra/v8_graphics_part*.zip'): z.unlink()
-    for i, g in enumerate(groups, 1):
+    if batch == 'PART1':
+        todo = list(enumerate(groups, 1))
+        for z in ROOT.glob('review/astra/v8_graphics_part[1-5].zip'): z.unlink()
+    else:
+        todo = [(len(groups) + 1, [r for r in reels if r['batch'] == 'PART2'])]
+    n_all = len(groups) + 1
+    for i, g in todo:
         zp = ROOT / f'review/astra/v8_graphics_part{i}.zip'; top = f'v8_graphics_part{i}'
         parts = [f"{r['id']}_part{p}.wav" for r in g for p in range(1, r['parts'] + 1)]
         (SCR / 'RUN_THIS_PART.txt').write_text(
-            f"Pass {i} of {len(groups)} of the v8 motion-graphics Foley.\n"
+            f"Zip {i} of {n_all} of the v8 motion-graphics Foley ({'PART 2: the shots that changed in v8, cut from the v8 renders' if batch == 'PART2' else 'PART 1'}).\n"
             f"Follow MASTER_PROMPT.txt in this folder for these reels ONLY: {', '.join(r['id'] for r in g)} "
             f"({sum(r['length_s'] for r in g):.1f} s of reel, {sum(len(r['segments']) for r in g)} segments).\n"
             f"The CSVs and the prompt cover every reel of the film; ignore the rows and sections for reels that are not in this zip.\n"
@@ -294,11 +378,14 @@ def zips():
             z.write(SCR / 'RUN_THIS_PART.txt', f'{top}/RUN_THIS_PART.txt')
             for f in common: z.write(f, f'{top}/{f.name}')
             for r in g: z.write(OUT / f"{r['id']}.mp4", f"{top}/{r['id']}.mp4")
-        print(zp.name, round(zp.stat().st_size / 1e6, 2), 'MB', [r['id'] for r in g], round(sum(r['length_s'] for r in g), 1), 's', len(parts), 'parts')
+        print(zp.name, round(zp.stat().st_size / 1e6, 2), 'MB', [r['id'] for r in g], round(sum(r['length_s'] for r in g), 1), 's', len(parts), 'audio files')
 
 if __name__ == '__main__':
-    cmd = sys.argv[1]
+    a = sys.argv[1:]
+    while '--picture' in a:                    # --picture SECTION=path (repeatable): cut that section from this render instead
+        i = a.index('--picture'); k, v = a[i + 1].split('=', 1); PICTURE[k] = v; del a[i:i + 2]
+    cmd = a[0]; batch = 'PART2' if 'part2' in a[1:] else 'PART1'; rest = [x for x in a[1:] if x not in ('part1', 'part2')]
     if cmd == 'plan': plan()
     elif cmd == 'words': words()
-    elif cmd == 'build': build(sys.argv[2] if len(sys.argv) > 2 else None)
-    elif cmd == 'zip': zips()
+    elif cmd == 'build': build(batch, rest[0] if rest else None)
+    elif cmd == 'zip': zips(batch)
