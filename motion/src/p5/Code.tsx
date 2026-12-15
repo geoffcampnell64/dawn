@@ -232,7 +232,7 @@ const HeldPush: React.FC<{img: string; k1?: number; origin?: string}> = ({img, k
 export const Tug: React.FC<{at: number; desc: string}> = ({desc}) => {
   return <AbsoluteFill>
     {/* Geoff's Midjourney V9 still, batch 4 §4 v2 (15 Dec): a reusable tug (engine, tanks, arm with cargo) plugged into a depot. Held with a
-        slow linear push; void desc (the placeholder's text). The depot fills the top-left, so this shot carries no top-left label. */}
+        slow linear push; void desc (the placeholder's text). v2 still (15 Dec, 2000 px): depot lower-left, arm from the right, top-left black space. */}
     <HeldPush img="p5/mj_tug.jpg" k1={1.035} origin="55% 55%" />{void desc}
   </AbsoluteFill>;
 };
