@@ -88,7 +88,7 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
   }, [t]);
   const RY = 760, step = STEPS.find((v) => v * s >= 150) ?? 200;
   const ticks: React.ReactNode[] = [];
-  for (let k = 1; SX + k * step * s < W - 90; k++) ticks.push(<Lab key={k} x={SX + k * step * s} y={RY + 12} t={fmtAU(+(k * step).toPrecision(6))} size={17} mono c={MIST} center />);
+  for (let k = 1; SX + k * step * s < W - 90; k++) ticks.push(<Lab key={k} x={SX + k * step * s} y={RY + 12} t={step >= 1 ? (k * step).toLocaleString('en-GB') : (k * step).toFixed((String(step).split('.')[1] || '').length)} size={17} mono c={MIST} center />);
   const o0 = fade(t, at + 0.3, at + 0.8);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}
     <div style={{opacity: o0}}>{ticks}<Lab x={W - 40} y={RY + 36} t="AU from the Sun" size={17} mono c={MIST} right /></div>

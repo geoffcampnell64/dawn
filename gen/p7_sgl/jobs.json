@@ -1,0 +1,2 @@
+[{"shot": "P7-019b", "tag": "sgl_eyeball_expand", "endpoint": "bria/fibo-edit-1.5/expand", "est_usd": 0.04,
+  "input": {"image_url": "@file:gen/p7_sgl/eyeball_src.png", "canvas_size": [2200, 2200], "original_image_size": [1456, 816], "original_image_location": [380, 60], "retain_original_quality": true}}]
