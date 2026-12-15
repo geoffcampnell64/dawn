@@ -17,6 +17,8 @@ const PAPER = '#F2E6D8', INK = '#2A1E17';
 // L137 as re-recorded 14 Dec (CTA option B): "... The time to use your voice is before the laws are written. Start by learning where the
 // people who represent you stand. Then vote for candidates who back the treaties ... You might also write to them with one question:
 // what is your plan for sharing the gains from AI before 2030? Then talk about it with the people closest to you, ..."
+// (15 Dec: the question spliced to "what is your plan for keeping AI under human control, and for sharing its gains before 2030?";
+// L137 +2.29 s from the end of the question, L139 on +2.29 s: every cut here and after is on words, so it follows.)
 // Each step cuts at the start of the sentence that says it.
 // QUESTION_CARD (14 Dec, default ON): the question itself as a clean card (narrator type, P7 card style), cut in just before "what" and
 // held through the last sentence. Off: the letter writes the question on its words and holds to the end of the beat (as v11).
@@ -81,11 +83,12 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
 };
 
 // ======================= write: a letter; the question written out on its words (as the old P7-008 card), held to the cut
-// v8 (Geoff 15 Dec, letter option 3 + the gains): the letter asks about control as well as the gains. The narration still says
-// "what is your plan for sharing the gains from AI before 2030?": the words it says are written on their words; the added words
-// (null cue) are written evenly between the said words either side of them.
+// v8 (Geoff 15 Dec, letter option 3 + the gains): the letter asks about control as well as the gains. 15 Dec: L137's question
+// re-recorded to match (tools/vo/l137_question.py + l137_splice.py): "what is your plan for keeping AI under human control, and for
+// sharing its gains before 2030?", so every word is written on its own word (a null cue would be written evenly between the said
+// words either side of it).
 const Q = ['What', 'is', 'your', 'plan', 'for', 'keeping', 'AI', 'under', 'human', 'control,', 'and', 'for', 'sharing', 'its', 'gains', 'before', '2030?'];
-const QCUE: (string | null)[] = ['what', 'is', 'your', 'plan', 'for', null, null, null, null, null, null, null, 'sharing', null, 'gains', 'before', 'twenty'];
+const QCUE: (string | null)[] = ['what', 'is', 'your', 'plan', 'for', 'keeping', 'AI', 'under', 'human', 'control', 'and', 'for', 'sharing', 'its', 'gains', 'before', 'twenty'];
 // Part seconds of each word of the question: on its words when the take says the question; otherwise written out evenly over the shot
 const qTimes = (at: number, end: number) => { const said = hasCue('L137', 'question') && hasCue('L137', 'gains');
   let t0 = said ? cueAny('L137', ['question'], at) : at;

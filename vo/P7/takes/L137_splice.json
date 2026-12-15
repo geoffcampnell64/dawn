@@ -1,0 +1,15 @@
+{
+ "take": "a",
+ "A_old": 26.1,
+ "B_old": 32.5783,
+ "new_sentence_s": 8.77,
+ "old_sentence_s": 6.4783,
+ "shift_s": 2.291667,
+ "shift_frames": 55,
+ "gain_db": -0.77,
+ "I_old_sentence": -23.78,
+ "I_new_take": -23.01,
+ "dur_old": 38.709,
+ "dur_new": 41.0007,
+ "dur_diff": 2.2917
+}

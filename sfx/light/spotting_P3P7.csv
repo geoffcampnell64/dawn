@@ -447,50 +447,50 @@ P7,67.21,0.4,each ticks the other seal,pen_tick,-6,y,render
 P7,67.72,4.4,lineman restoring power lines (photo),-,,y,broll; —
 P7,72.10,0.6,the letter slides in,paper_slide,-9,y,render
 P7,72.70,1.6,"pen writes ""To my representative""",pen_write,-12,y,render
-P7,74.41,0.6,the question card cuts in; words land on their words,card_in,-6,y,render
-P7,86.13,0.6,the lab in building section appears,card_in,-12,y,render
-P7,88.25,0.8,one person's report goes out of the building,paper_slide,-9,y,render
-P7,91.21,2.0,the machine hall fills with racks; cool light rises through the floors,swell_low,-9,y,render
-P7,93.17,2.0,thirteen walk out together,dots_flurry,-12,y,render; soft footfall-like plinks
-P7,105.03,1.2,the group of six pulls apart into two camps,air_whoosh_soft,-12,y,render
-P7,106.91,1.5,the AI's statement card types itself between them,pen_write,-12,y,render
-P7,108.27,1.2,the mediator's paper card beside it,paper_slide,-12,y,render
-P7,108.87,1.0,approval discs land on each card,dots_flurry,-9,y,render
-P7,111.95,2.0,pull out to a wall of thousands of cards,air_whoosh_long,-9,y,render
-P7,113.67,1.5,cards read one by one,paper_riffle,-12,y,render
-P7,116.51,8.0,school / tutor footage,-,,y,broll; —
-P7,124.70,2.4,"6,712 language dots appear continent by continent; tally counts",dots_flurry,-9,y,render; frame-check: dots filling at 125.5 s; long under speech: keep it soft (auto -9)
-P7,125.37,2.0,"tally counter runs to 6,712",counter_tick,-12,y,render
-P7,128.09,0.8,endangered languages turn gold,swell_low,-9,y,render
-P7,129.01,2.0,camera flies to New Guinea,air_whoosh_long,-9,y,render
-P7,131.26,0.8,a tutor square joins each named language,dots_flurry,-12,y,render
-P7,132.94,1.2,each draws a recording waveform,chart_draw,-12,y,render
-P7,133.98,1.6,"pull back: the whole island, every dot a language",air_whoosh_soft,-12,y,render
-P7,137.03,10.0,sperm whales,-,,y,broll; whale clicks
-P7,147.06,1.8,far side of the Moon (EPIC),-,,y,broll; —
-P7,148.84,6.6,lunar crater radio telescope concept clip,-,,y,broll; —
-P7,155.41,3.3,Dextre robot arm on the ISS,-,,y,broll; servo
-P7,158.66,4.6,JWST WASP-39b spectrum visual,-,,y,broll; —
-P7,163.51,1.0,the Sun as a lens: rays drawn past the limb,chart_draw,-12,y,render
-P7,166.61,6.0,"camera zooms out 11,000x along the axis; rays bend to their focus",air_whoosh_long,-9,y,render; long under speech: keep it soft (auto -9)
-P7,174.85,0.6,the light comes into focus at 550 AU,dot_pop,-6,y,render
-P7,175.23,0.8,Einstein ring around the blocked Sun,swell_low,-12,y,render
-P7,176.77,0.8,the ring opens into the image frame,air_whoosh_soft,-9,y,render
-P7,177.27,1.9,the craft scans the planet image one pixel at a time,scan_sweep,-9,y,render
-P7,179.12,2.0,"sharper passes until continents, oceans and clouds show",data_shimmer,-9,y,render
-P7,183.39,1.5,solar system plan view: planets and probes moving on real orbits,data_shimmer,-15,y,render
-P7,185.42,0.8,"the solar-lens sundiver sets out, whips round the Sun",air_whoosh_soft,-9,y,render
-P7,187.48,2.5,camera pulls out; probes head to every corner,air_whoosh_long,-9,y,render
-P7,192.09,2.0,the interstellar fleet lights up; pull out past the heliopause,dots_flurry,-9,y,render
-P7,196.65,2.0,physical-work lines draw from today (people and machines),chart_draw,-9,y,render
-P7,198.69,0.6,the machine line crosses the people line (2039.8),pen_tick,-6,y,render
-P7,202.26,1.2,the gap band shuts along the ruler and turns gold,swell_low,-9,y,render; long under speech: keep it soft (auto -9)
-P7,203.87,0.6,Part Six's CO2 chart returns,card_in,-12,y,render
-P7,204.44,1.4,time axis zooms out to 2300,air_whoosh_long,-9,y,render
-P7,205.76,1.5,drawdown range drawn back to 350 ppm over 100-250 years,chart_draw,-9,y,render
-P7,207.63,6.6,another world (still),-,,y,broll; —
-P7,214.22,8.5,P1-002's night side: the dawn sweeps across the lights,-,,y,render; left silent on purpose: the close (music only); sound plan gives night Earth only a low airy tone
-P7,222.69,6.8,newborn,-,,y,broll; —
-P7,229.52,4.4,shared meal,-,,y,broll; —
-P7,233.91,1.8,European Parliament voting (photo),-,,y,broll; —
-P7,235.67,2.9,the chamber irises into a circle; the opening burst of 23 circles runs backwards to the coin,air_whoosh_soft,-9,y,"render; reuse sfx/burst_tick_v2.mp3 (existing, played reversed in the edit) or air_whoosh_soft; must end by 238.6 (coin Foley)"
+P7,74.60,0.6,the question card cuts in; words land on their words,card_in,-6,y,render
+P7,88.42,0.6,the lab in building section appears,card_in,-12,y,render
+P7,90.54,0.8,one person's report goes out of the building,paper_slide,-9,y,render
+P7,93.50,2.0,the machine hall fills with racks; cool light rises through the floors,swell_low,-9,y,render
+P7,95.46,2.0,thirteen walk out together,dots_flurry,-12,y,render; soft footfall-like plinks
+P7,107.32,1.2,the group of six pulls apart into two camps,air_whoosh_soft,-12,y,render
+P7,109.20,1.5,the AI's statement card types itself between them,pen_write,-12,y,render
+P7,110.56,1.2,the mediator's paper card beside it,paper_slide,-12,y,render
+P7,111.16,1.0,approval discs land on each card,dots_flurry,-9,y,render
+P7,114.24,2.0,pull out to a wall of thousands of cards,air_whoosh_long,-9,y,render
+P7,115.96,1.5,cards read one by one,paper_riffle,-12,y,render
+P7,118.80,8.0,school / tutor footage,-,,y,broll; —
+P7,126.99,2.4,"6,712 language dots appear continent by continent; tally counts",dots_flurry,-9,y,render; frame-check: dots filling at 125.5 s; long under speech: keep it soft (auto -9)
+P7,127.66,2.0,"tally counter runs to 6,712",counter_tick,-12,y,render
+P7,130.38,0.8,endangered languages turn gold,swell_low,-9,y,render
+P7,131.30,2.0,camera flies to New Guinea,air_whoosh_long,-9,y,render
+P7,133.55,0.8,a tutor square joins each named language,dots_flurry,-12,y,render
+P7,135.23,1.2,each draws a recording waveform,chart_draw,-12,y,render
+P7,136.27,1.6,"pull back: the whole island, every dot a language",air_whoosh_soft,-12,y,render
+P7,139.32,10.0,sperm whales,-,,y,broll; whale clicks
+P7,149.35,1.8,far side of the Moon (EPIC),-,,y,broll; —
+P7,151.13,6.6,lunar crater radio telescope concept clip,-,,y,broll; —
+P7,157.70,3.3,Dextre robot arm on the ISS,-,,y,broll; servo
+P7,160.95,4.6,JWST WASP-39b spectrum visual,-,,y,broll; —
+P7,165.80,1.0,the Sun as a lens: rays drawn past the limb,chart_draw,-12,y,render
+P7,168.90,6.0,"camera zooms out 11,000x along the axis; rays bend to their focus",air_whoosh_long,-9,y,render; long under speech: keep it soft (auto -9)
+P7,177.14,0.6,the light comes into focus at 550 AU,dot_pop,-6,y,render
+P7,177.52,0.8,Einstein ring around the blocked Sun,swell_low,-12,y,render
+P7,179.06,0.8,the ring opens into the image frame,air_whoosh_soft,-9,y,render
+P7,179.56,1.9,the craft scans the planet image one pixel at a time,scan_sweep,-9,y,render
+P7,181.41,2.0,"sharper passes until continents, oceans and clouds show",data_shimmer,-9,y,render
+P7,185.68,1.5,solar system plan view: planets and probes moving on real orbits,data_shimmer,-15,y,render
+P7,187.71,0.8,"the solar-lens sundiver sets out, whips round the Sun",air_whoosh_soft,-9,y,render
+P7,189.77,2.5,camera pulls out; probes head to every corner,air_whoosh_long,-9,y,render
+P7,194.38,2.0,the interstellar fleet lights up; pull out past the heliopause,dots_flurry,-9,y,render
+P7,198.94,2.0,physical-work lines draw from today (people and machines),chart_draw,-9,y,render
+P7,200.98,0.6,the machine line crosses the people line (2039.8),pen_tick,-6,y,render
+P7,204.55,1.2,the gap band shuts along the ruler and turns gold,swell_low,-9,y,render; long under speech: keep it soft (auto -9)
+P7,206.16,0.6,Part Six's CO2 chart returns,card_in,-12,y,render
+P7,206.73,1.4,time axis zooms out to 2300,air_whoosh_long,-9,y,render
+P7,208.05,1.5,drawdown range drawn back to 350 ppm over 100-250 years,chart_draw,-9,y,render
+P7,209.92,6.6,another world (still),-,,y,broll; —
+P7,216.51,8.5,P1-002's night side: the dawn sweeps across the lights,-,,y,render; left silent on purpose: the close (music only); sound plan gives night Earth only a low airy tone
+P7,224.98,6.8,newborn,-,,y,broll; —
+P7,231.81,4.4,shared meal,-,,y,broll; —
+P7,236.20,1.8,European Parliament voting (photo),-,,y,broll; —
+P7,237.96,2.9,the chamber irises into a circle; the opening burst of 23 circles runs backwards to the coin,air_whoosh_soft,-9,y,"render; reuse sfx/burst_tick_v2.mp3 (existing, played reversed in the edit) or air_whoosh_soft; must end by 238.6 (coin Foley)"

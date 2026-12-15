@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines. L135 starts at 3.5 s: 2.5 s hold after the Part card (Geoff, 10 Dec) so the opening graphic gets room. Holds may be added in the edit. | 14 Dec (CTA option B): L137 (option B) and L147 (Geoff's rewrite, take M1: 'the people I love ... starting with the people closest to us') re-recorded; old pre-pace takes kept as L137_v6.* and L147_v6.* here (other lines' starts unchanged: this file is the old timeline the warp maps from). | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/. | 14 Dec re-paced (tools/vo/pace2.py): acoustic pauses from prepace/ (sentence 450-750 ms, +150 after a number, cap 900; clause 200-420; line gap 1.1-1.5 s, +0.5 at turns), breaths lead, 10 ms crossfades, room tone; P1 L19 = 14 Dec take (prepace/L19_d2.mp3); P3 L83 first sentence cut.",
+ "note": "Gap 0.7 s between lines. L135 starts at 3.5 s: 2.5 s hold after the Part card (Geoff, 10 Dec) so the opening graphic gets room. Holds may be added in the edit. | 14 Dec (CTA option B): L137 (option B) and L147 (Geoff's rewrite, take M1: 'the people I love ... starting with the people closest to us') re-recorded; old pre-pace takes kept as L137_v6.* and L147_v6.* here (other lines' starts unchanged: this file is the old timeline the warp maps from). | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/. | 14 Dec re-paced (tools/vo/pace2.py): acoustic pauses from prepace/ (sentence 450-750 ms, +150 after a number, cap 900; clause 200-420; line gap 1.1-1.5 s, +0.5 at turns), breaths lead, 10 ms crossfades, room tone; P1 L19 = 14 Dec take (prepace/L19_d2.mp3); P3 L83 first sentence cut. | 15 Dec (Geoff): L137's question re-recorded and spliced in (tools/vo/l137_question.py + l137_splice.py): \"what is your plan for keeping AI under human control, and for sharing its gains before 2030?\"; old take L137_pre15dec.*. L137 +2.291667 s (55 frames) from L137-local 32.5783 s (Part 78.6733 s); later lines' starts + that shift; warp.json new-clock values shifted the same (stretched inside the replaced sentence).",
  "lines": [
   {
    "line": "L135",
@@ -14,41 +14,41 @@
    "line": "L137",
    "file": "L137.mp3",
    "start": 46.095,
-   "dur": 38.74,
+   "dur": 41.038,
    "holds": {}
   },
   {
    "line": "L139",
    "file": "L139.mp3",
-   "start": 86.09,
+   "start": 88.382,
    "dur": 9.273,
    "holds": {}
   },
   {
    "line": "L141",
    "file": "L141.mp3",
-   "start": 97.125,
+   "start": 99.417,
    "dur": 39.184,
    "holds": {}
   },
   {
    "line": "L143",
    "file": "L143.mp3",
-   "start": 137.22,
+   "start": 139.512,
    "dur": 57.626,
    "holds": {}
   },
   {
    "line": "L145",
    "file": "L145.mp3",
-   "start": 196.645,
+   "start": 198.937,
    "dur": 16.509,
    "holds": {}
   },
   {
    "line": "L147",
    "file": "L147.mp3",
-   "start": 214.39,
+   "start": 216.682,
    "dur": 31.765,
    "holds": {}
   }
