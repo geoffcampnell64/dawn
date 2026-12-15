@@ -462,3 +462,4 @@
 13:59:31 stopped zz_FILM_v7 on purpose: Geoff wants the music louder (rebuild at 15 dB, gentler carve); v7 re-queued after the music rebuild
 14:21:25 queued zz_FILM_v7 again (music_v7b at 15 dB)
 14:21:39 start zz_FILM_v7
+14:42:14 removed film v6 master (2.5 GB) to make room for v7; v6 720p and 960 kept
