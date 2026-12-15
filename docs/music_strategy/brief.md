@@ -62,3 +62,6 @@ Geoff: "I like the music a lot ... I want to make sure that the emotion and tone
 - Current palette ban (from Geoff, 9 Dec): no piano, drum kit, vocals or lead guitar. Unpitched orchestral percussion is allowed: anvil and timpani approved (Geoff, 15 Dec: "Anvil and timpani are great."). You may argue for an exception if it truly matters, but say so explicitly.
 - Budget: Geoff has about 85,000 ElevenLabs credits for all music and sound. Cost per minute of music is not yet known (being measured); design for efficiency (reuse, stems, short cues) and say how many minutes of generated music your strategy needs.
 - Never read videos, audio or images; never read the full script file (only script/parts). Don't generate anything paid. Don't touch render_queue/ or motion/.
+
+## Mix level, approved (Geoff, 15 Dec)
+Music at 15 dB under the voice (median under speech), gentler 1-4 kHz carve (4:1), safety rider at 12 dB: "I'm happy with the new volume." This is the delivery setting (tools/edit/music_track.py --target 15).
