@@ -86,3 +86,4 @@
 - IMS: exporter accepts IMSnnn (317 CTBTO-map facilities); Map finds US/China by territory, labels without counts. Job render_queue/jobs/9b4_P2B_v05.sh (99k superseded, left in held/). Stills: scratchpad p2b_n30/stills.
 - 15 Dec 08:00 UTC: film v5 done (renders/FILM/Dawn_master_20261215_0711.mp4, 720p sent; 43:34; Commons truck/lithium/drip in; all Astra Foley). Music: r3_strategy.md + spotting_v3 final; 14 auditions in review/music/ await Geoff's picks; next = paid pilot P2-1 after his balance. Delivery loudnorm still -16 LUFS: change to -14 at final.
 - Disk: Geoff OK'd deleting the v7 master (renders/FILM/Dawn_master_20261215_1421.mp4) when v8 renders start; keep the v7 720p.
+- Geoff 15 Dec: do NOT start v8 renders until he says go.
