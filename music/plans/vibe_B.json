@@ -1,0 +1,76 @@
+{
+ "cue": "VIBE-B",
+ "picture": "renders/P2/P2A_v13.mp4 0-60 s",
+ "composition_plan": {
+  "positive_global_styles": [
+   "modern documentary explainer underscore",
+   "plucked synth arpeggios and soft muted pizzicato",
+   "light clock-like tick percussion and a soft sub-bass pulse",
+   "airy synth pad",
+   "curious, forward-moving, minimal",
+   "96 BPM",
+   "D Dorian",
+   "clean and low in the mix, leaves room for a narrator",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "piano",
+   "drum kit",
+   "vocals",
+   "choir",
+   "guitar",
+   "lead melody",
+   "EDM drop",
+   "trap hi-hats",
+   "loud cymbals",
+   "trailer braams"
+  ],
+  "sections": [
+   {
+    "section_name": "Part card",
+    "positive_local_styles": [
+     "one bright plucked synth motif and a soft sub-bass hit, then a short pause"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6400,
+    "lines": []
+   },
+   {
+    "section_name": "Dangerous stretch",
+    "positive_local_styles": [
+     "tick percussion and a sub-bass pulse start, a sparse plucked arpeggio, curious"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 9200,
+    "lines": []
+   },
+   {
+    "section_name": "How the takeoff works",
+    "positive_local_styles": [
+     "the arpeggio settles into a steady sixteenth-note pattern, muted pizzicato joins, forward momentum, level volume"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 17900,
+    "lines": []
+   },
+   {
+    "section_name": "Each generation faster",
+    "positive_local_styles": [
+     "the filter closes, the bass drops to one pulsing low note, a detuned pad, uneasy, the tick continues"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": []
+   },
+   {
+    "section_name": "Whose intentions",
+    "positive_local_styles": [
+     "the percussion stops, only a low pad and a slow pulsing note remain, fading out"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15500,
+    "lines": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "cue": "VIBE-A",
+ "picture": "renders/P2/P2A_v13.mp4 0-60 s",
+ "composition_plan": {
+  "positive_global_styles": [
+   "cinematic documentary underscore",
+   "sustained strings and soft pipe organ",
+   "warm analog synth pads",
+   "a quiet ticking pulse",
+   "D major with Lydian colour",
+   "70 BPM",
+   "spacious, mixed to leave room for a narrator",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "piano",
+   "drum kit",
+   "vocals",
+   "choir",
+   "guitar",
+   "lead melody",
+   "EDM drop",
+   "trap hi-hats",
+   "loud cymbals",
+   "trailer braams"
+  ],
+  "sections": [
+   {
+    "section_name": "Part card",
+    "positive_local_styles": [
+     "one sustained organ chord with a high glassy synth tone, a rising four-note motif stated once, quiet"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6400,
+    "lines": []
+   },
+   {
+    "section_name": "Dangerous stretch",
+    "positive_local_styles": [
+     "a low string drone enters with a soft ticking pulse, very sparse"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 9200,
+    "lines": []
+   },
+   {
+    "section_name": "How the takeoff works",
+    "positive_local_styles": [
+     "warm analog pads move slowly, the ticking continues, cellos add a gentle ostinato, a slow build"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 17900,
+    "lines": []
+   },
+   {
+    "section_name": "Each generation faster",
+    "positive_local_styles": [
+     "the harmony darkens towards D minor, a soft low brass swell, the ticking tightens, tension"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": []
+   },
+   {
+    "section_name": "Whose intentions",
+    "positive_local_styles": [
+     "strings hold a long unresolved chord over an organ pedal note, thinning to near silence, ending on a held note"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15500,
+    "lines": []
+   }
+  ]
+ }
+}

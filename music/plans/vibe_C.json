@@ -1,0 +1,75 @@
+{
+ "cue": "VIBE-C",
+ "picture": "renders/P2/P2A_v13.mp4 0-60 s",
+ "composition_plan": {
+  "positive_global_styles": [
+   "documentary underscore blending a modern electronic pulse with orchestral strings",
+   "plucked synth arpeggios and a soft clock tick under explanation",
+   "sustained strings, soft low brass and pipe organ for the emotional turns",
+   "warm analog pads",
+   "D major moving to D Dorian",
+   "92 BPM",
+   "restrained, mixed to leave room for a narrator",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "piano",
+   "drum kit",
+   "vocals",
+   "choir",
+   "guitar",
+   "lead melody",
+   "EDM drop",
+   "trap hi-hats",
+   "loud cymbals",
+   "trailer braams"
+  ],
+  "sections": [
+   {
+    "section_name": "Part card",
+    "positive_local_styles": [
+     "a rising four-note motif on a glassy analog synth over a soft organ chord, spacious"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6400,
+    "lines": []
+   },
+   {
+    "section_name": "Dangerous stretch",
+    "positive_local_styles": [
+     "a soft clock tick and sub-bass pulse enter with a sparse plucked synth, a sense of risk"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 9200,
+    "lines": []
+   },
+   {
+    "section_name": "How the takeoff works",
+    "positive_local_styles": [
+     "a steady, curious plucked synth arpeggio with muted pizzicato while low strings hold a pedal note, forward momentum"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 17900,
+    "lines": []
+   },
+   {
+    "section_name": "Each generation faster",
+    "positive_local_styles": [
+     "strings swell in slowly and the harmony darkens, soft low brass enters, the arpeggio drops out, tension"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": []
+   },
+   {
+    "section_name": "Whose intentions",
+    "positive_local_styles": [
+     "the pulse stops, a long sustained string and organ chord, unresolved, thinning to near silence"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15500,
+    "lines": []
+   }
+  ]
+ }
+}
