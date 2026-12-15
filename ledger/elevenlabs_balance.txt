@@ -1,1 +1,2 @@
 2026-12-15 balance before pilot: 75791 (Geoff)
+2026-12-15 balance after pilot + 2 L1 voice takes: 74811 (Geoff). Pilot 63 s music + 114 voice chars = 980 credits -> music ~825 credits/min
