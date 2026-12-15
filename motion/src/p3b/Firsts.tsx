@@ -35,21 +35,30 @@ const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at}) => {
 };
 const GAP = 1150, PW = 1000, PH = 560, Y0 = 100;            // rail + dates end above y 880 (G9)
 const VMIN = 40, VPK = 650, LEAD = 0.55;                                // px/s at each card (never 0); the drift-in from the left (x GAP)
-/** the camera's rail position (px) at v03 time s; s0 = the shot's first frame.
- * v8 (Geoff, 15 Dec: "by the time we finish talking about something, it's already fully slid basically off the screen ... it's in
- * frame for almost the entire time we're talking about it"): each card is centred from just before its word (ARRIVE) until the
- * camera has to leave for the next one, drifting at VMIN (never a dead stop); the move to the next card happens only in the last
- * MOVE s before that card's word (shorter where the gap is short), on the same raised-cosine speed bump as before. */
-const ARRIVE = 0.35, MOVE = 2.2, MOVE_MIN = 1.5;
-export const camX = (s: number, s0: number, map: (x: number) => number = (x) => x) => {
-  const A = PANELS.map((p) => map(p.t - ARRIVE));
+/** the camera's rail position (px) at LIVE time s; s0 = the shot's first frame (live).
+ * v8 (Geoff, 15 Dec, twice: "it's already fully slid basically off the screen" / "you still skip off of some of them a little too
+ * early, especially the insulin one and for sure, the heart cells one"): the six items are read back to back (gaps of 0.2-0.4 s),
+ * so the cards are timed from the WORDS: each card is centred from its item's first word until that item's last word ends (drifting
+ * at VMIN, never a dead stop); only then does the camera move on, arriving MOVE s later, so the next card slides in over the first
+ * second of its own item. Nothing leaves while it is still being talked about. */
+const MOVE = 1.15;
+const ITEMS: [number, number][] = [                          // live [first word, end of last word] of each card's item in L83
+  [wl('L83', 'Around'), wl('L83', 'life', 1, true)],
+  [wl('L83', "Alzheimer's"), wl('L83', 'there', 1, true)],
+  [wl('L83', 'People'), wl('L83', 'drugs', 1, true)],
+  [wl('L83', 'damaged'), wl('L83', 'regrown', 1, true)],
+  [wl('L83', 'HIV'), wl('L83', 'thirties', 1, true)],
+  [wl('L83', 'by', 2), wl('L83', 'tumour', 1, true)],
+];
+export const camX = (s: number, s0: number, _map?: (x: number) => number) => {
   const keys: [number, number][] = [];
-  A.forEach((a, i) => {
-    const next = A[i + 1], mv = next === undefined ? 0 : Math.max(MOVE_MIN, Math.min(MOVE, 0.55 * (next - a)));
-    const leave = next === undefined ? a + 4 : next - mv, H = leave - a;
-    keys.push([a, i * GAP - VMIN * H / 2], [leave, i * GAP + VMIN * H / 2]);
+  let arrive = ITEMS[0][0] - 0.3;
+  ITEMS.forEach(([, end], i) => {
+    const leave = Math.max(end, arrive + 0.4), H = leave - arrive;
+    keys.push([arrive, i * GAP - VMIN * H / 2], [leave, i * GAP + VMIN * H / 2]);
+    if (i + 1 < ITEMS.length) arrive = Math.max(leave + MOVE, ITEMS[i + 1][0] - 0.3);
   });
-  const a0 = Math.min(s0, A[0] - 0.5), lead = Math.min(GAP * LEAD, (VPK + VMIN) / 2 * (A[0] - a0));   // the drift-in from the left
+  const a0 = Math.min(s0, keys[0][0] - 0.5), lead = Math.min(GAP * LEAD, (VPK + VMIN) / 2 * (keys[0][0] - a0));   // the drift-in
   keys.unshift([a0, keys[0][1] - lead]);
   if (s >= keys[keys.length - 1][0]) return keys[keys.length - 1][1] + VMIN * (s - keys[keys.length - 1][0]);
   if (s <= keys[0][0]) return keys[0][1] - VMIN * (keys[0][0] - s);
