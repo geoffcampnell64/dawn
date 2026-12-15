@@ -1,0 +1,217 @@
+{
+ "note": "v8 payoffs plan 4.3 (docs/v8/payoffs_plan.md); read by tools/edit/music_track.py --stingers. Section-local seconds on manifest_20261215_1421. Geoff 15 Dec: the five stingers yes, no holds.",
+ "stingers": [
+  {
+   "id": "S1@B",
+   "stinger": "S1",
+   "asset": "music/stingers/ST-CROSS-1_v1.mp3",
+   "in_s": 4.0,
+   "dur_s": 4.8,
+   "section": "SECTION-B",
+   "at_s": 63.44,
+   "mode": "gap",
+   "peak_db": -8,
+   "fade_in": 0.15,
+   "fade_out": 1.2,
+   "next_s": 64.6,
+   "duck_bed_db": -6,
+   "duck": [
+    63.0,
+    69.7
+   ],
+   "words": "artificial general intelligence. | In the simulation, machines pass people",
+   "why": "#2 first crossover in the clear (chunks 2-3: the sine over the cello)"
+  },
+  {
+   "id": "S2a@C",
+   "stinger": "S2",
+   "asset": "music/stingers/ST-RISK-A_v1.mp3",
+   "in_s": 0.0,
+   "dur_s": 6.34,
+   "section": "SECTION-C",
+   "at_s": 94.3,
+   "mode": "under",
+   "fade_in": 2.0,
+   "fade_out": 0.5,
+   "words": "even their estimates of disaster ... a bridge or an airliner. | Those odds are not fixed yet",
+   "why": "#4 RISK bed under the odds (chunk 1), crossfades 0.5 s into P1-5's D major hold at 100.14; no bed to duck (dry span)"
+  },
+  {
+   "id": "S2b@P2A",
+   "stinger": "S2",
+   "asset": "music/stingers/ST-RISK-A_v1.mp3",
+   "in_s": 7.18,
+   "dur_s": 2.92,
+   "section": "P2A",
+   "at_s": 97.42,
+   "mode": "swell",
+   "rise_s": 98.27,
+   "hold_s": 98.95,
+   "from_db": -18,
+   "to_db": -11,
+   "fade_in": 0.3,
+   "fade_out": 0.01,
+   "words": "Some of these paths end in catastrophe. | In others",
+   "why": "#6 RISK swell under the catastrophe burst; dead stop at 100.34, just before 'In' (100.37 in the v7 audio; the plan's 100.417 would clip it)",
+   "contrast_except": [
+    97.4,
+    100.45,
+    "designed swell under the catastrophe burst, stops before 'In others'"
+   ]
+  },
+  {
+   "id": "S3@P2A",
+   "stinger": "S3",
+   "asset": "music/stingers/ST-RISK-LAND_v1.mp3",
+   "in_s": 5.9,
+   "dur_s": 2.6,
+   "section": "P2A",
+   "at_s": 118.38,
+   "mode": "gap",
+   "peak_db": -8,
+   "fade_in": 0.25,
+   "fade_out": 1.0,
+   "next_s": 119.54,
+   "words": "lost control nearly half the time. | The same abilities",
+   "why": "#7 the rub blooms once after the number"
+  },
+  {
+   "id": "S4@P2B",
+   "stinger": "S4",
+   "asset": "music/stingers/ST-DAWN-ANSWER_v1.mp3",
+   "in_s": 6.0,
+   "dur_s": 4.95,
+   "section": "P2B",
+   "at_s": 72.82,
+   "mode": "gap",
+   "peak_db": -8,
+   "fade_in": 0.3,
+   "fade_out": 1.5,
+   "next_s": 73.99,
+   "duck_bed_db": -5,
+   "duck": [
+    72.6,
+    75.0
+   ],
+   "words": "which shares what the takeoff produces. | The international half rests on verification",
+   "why": "#9 DAWN answered on the Pact (chunk 2 plus decay)"
+  },
+  {
+   "id": "S5@P3B",
+   "stinger": "S5",
+   "asset": "music/stingers/ST-HUMAN_v1.mp3",
+   "in_s": 4.1,
+   "dur_s": 6.4,
+   "section": "P3B",
+   "at_s": 214.38,
+   "mode": "under",
+   "fade_in": 0.5,
+   "fade_out": 1.2,
+   "duck_bed_db": -3,
+   "duck": [
+    214.0,
+    220.5
+   ],
+   "words": "... are alive, and over the whole period something like thirty-seven million deaths are averted.",
+   "why": "#11 HUMAN under the bloom; its last note (asset 9.0 s) starts in the gap at 219.28"
+  },
+  {
+   "id": "S3@P5",
+   "stinger": "S3",
+   "asset": "music/stingers/ST-RISK-LAND_v1.mp3",
+   "in_s": 5.9,
+   "dur_s": 1.6,
+   "section": "P5",
+   "at_s": 165.68,
+   "mode": "gap",
+   "peak_db": -8,
+   "fade_in": 0.25,
+   "fade_out": 0.5,
+   "next_s": 166.77,
+   "words": "a nerve agent as easily as a fertiliser. | About two billion people",
+   "why": "#14 S3 reused: the rub blooms in the gap and crossfades 0.5 s into P5-2b at 166.77"
+  },
+  {
+   "id": "S4@P6",
+   "stinger": "S4",
+   "asset": "music/stingers/ST-DAWN-ANSWER_v1.mp3",
+   "in_s": 6.0,
+   "dur_s": 4.0,
+   "section": "P6",
+   "at_s": 233.51,
+   "mode": "off",
+   "words": "...and then start to fall. | (gap 0.74 s)",
+   "why": "#15 S4 reused, only with HD12",
+   "why_off": "no HD12 hold (Geoff, 15 Dec: no holds); the fallback is the named lift +3 dB in P6 233.51-233.99",
+   "fade_in": 0.3
+  }
+ ],
+ "lifts": [
+  {
+   "section": "SECTION-C",
+   "from_s": 63.35,
+   "to_s": 64.9,
+   "db": 3,
+   "why": "#3 two crossovers: both colours heard together"
+  },
+  {
+   "section": "P2A",
+   "from_s": 58.2,
+   "to_s": 59.15,
+   "db": 4,
+   "why": "#5 nobody elected: the B-flat over D alone"
+  },
+  {
+   "section": "P2B",
+   "from_s": 284.93,
+   "to_s": 286.58,
+   "db": 3,
+   "why": "#10 the dividend chorale's first bar in the clear"
+  },
+  {
+   "section": "P4",
+   "from_s": 70.09,
+   "to_s": 71.59,
+   "db": 3,
+   "why": "#12 the clean turn after 'centuries.'"
+  },
+  {
+   "section": "P4",
+   "from_s": 235.13,
+   "to_s": 236.82,
+   "db": 3,
+   "why": "#13 the fusion bloom before 'Fusion'"
+  },
+  {
+   "section": "P6",
+   "from_s": 233.51,
+   "to_s": 233.99,
+   "db": 3,
+   "why": "#15 carbon peak (S4 reuse fallback: no HD12)"
+  },
+  {
+   "section": "P7",
+   "from_s": 194.91,
+   "to_s": 196.5,
+   "db": 3,
+   "why": "#16 the Crossing reprise in the gap"
+  }
+ ],
+ "rides": [
+  {
+   "section": "P4",
+   "from_s": 266.6,
+   "to_s": 270.1,
+   "db": -5,
+   "ramp_s": 0.6,
+   "why": "#13 fusion peak off 'settles the physics' (HD9 declined: no holds)"
+  }
+ ],
+ "contrast_except_film": [
+  [
+   552.067,
+   555.117,
+   "P2A 97.40-100.45: designed swell under the catastrophe burst, stops before 'In others'"
+  ]
+ ]
+}

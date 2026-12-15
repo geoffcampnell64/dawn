@@ -399,8 +399,8 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,SFX-hl_sweep_18,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.8 s),20,pending
 2026-12-15,SFX-hl_sweep_26,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.6 s),29,pending
 2026-12-15,SFX-marker_write,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.6 s),18,pending
-2026-12-15,ST-CROSS-1,elevenlabs-api,music_v2_5,ST-CROSS-1.json (12 s),no cost header,pending
-2026-12-15,ST-RISK-A,elevenlabs-api,music_v2_5,ST-RISK-A.json (13 s),no cost header,pending
-2026-12-15,ST-RISK-LAND,elevenlabs-api,music_v2_5,ST-RISK-LAND.json (10 s),no cost header,pending
-2026-12-15,ST-DAWN-ANSWER,elevenlabs-api,music_v2_5,ST-DAWN-ANSWER.json (12 s),no cost header,pending
-2026-12-15,ST-HUMAN,elevenlabs-api,music_v2_5,ST-HUMAN.json (12 s),no cost header,pending
+2026-12-15,S1 ST-CROSS-1,elevenlabs-api,music_v2_5,music/plans/stingers/ST-CROSS-1.json (12 s),170,y,estimate at 850 credits/min (API sent no cost header); music/stingers/ST-CROSS-1_v1.mp3; v8 payoff stinger
+2026-12-15,S2 ST-RISK-A,elevenlabs-api,music_v2_5,music/plans/stingers/ST-RISK-A.json (13 s),184,y,estimate at 850 credits/min (API sent no cost header); music/stingers/ST-RISK-A_v1.mp3; v8 payoff stinger
+2026-12-15,S3 ST-RISK-LAND,elevenlabs-api,music_v2_5,music/plans/stingers/ST-RISK-LAND.json (10 s),142,y,estimate at 850 credits/min (API sent no cost header); music/stingers/ST-RISK-LAND_v1.mp3; v8 payoff stinger
+2026-12-15,S4 ST-DAWN-ANSWER,elevenlabs-api,music_v2_5,music/plans/stingers/ST-DAWN-ANSWER.json (12 s),170,y,estimate at 850 credits/min (API sent no cost header); music/stingers/ST-DAWN-ANSWER_v1.mp3; v8 payoff stinger
+2026-12-15,S5 ST-HUMAN,elevenlabs-api,music_v2_5,music/plans/stingers/ST-HUMAN.json (12 s),170,y,estimate at 850 credits/min (API sent no cost header); music/stingers/ST-HUMAN_v1.mp3; v8 payoff stinger
