@@ -473,3 +473,9 @@
 20:40 hourly: runner checked, queue empty, no new failures
 21:11 v8: 12 section jobs queued (b01-b12); v7 master deleted (Geoff OK'd at render start); FILM_v8 job stays staged until the music arc is final
 21:11:28 start b01_OPENING_v19
+21:15:21 done  b01_OPENING_v19
+21:15:21 start b02_SECTION-A_v18
+21:20:55 done  b02_SECTION-A_v18
+21:20:55 start b03_SECTION-B_v20
+22:40 runner was down after a session restart; b03 SECTION-B v20 re-queued, runner restarted
+22:40:20 start b03_SECTION-B_v20
