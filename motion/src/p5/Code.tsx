@@ -223,10 +223,17 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ======================= P5-031 · reusable tugs refuelled at depots (batch 3: placeholder until Geoff's Midjourney still) =======================
+// a generated still held on screen: a slow linear push only (no depth map, no parallax)
+const HeldPush: React.FC<{img: string; k1?: number; origin?: string}> = ({img, k1 = 1.03, origin = '50% 50%'}) => {
+  const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), k = 1 + (k1 - 1) * f / Math.max(1, n - 1);
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}><Img src={staticFile(img)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: origin}} /></AbsoluteFill>;
+};
+// ======================= P5-031 · reusable tugs refuelled at depots (Geoff's Midjourney still, 15 Dec) =======================
 export const Tug: React.FC<{at: number; desc: string}> = ({desc}) => {
   return <AbsoluteFill>
-    <Placeholder id="P5-031" desc={desc} />{/* 14 Dec labels audit: the two labels are removed */}
+    {/* Geoff's Midjourney V9 still, batch 4 §4 v2 (15 Dec): a reusable tug (engine, tanks, arm with cargo) plugged into a depot. Held with a
+        slow linear push; void desc (the placeholder's text). The depot fills the top-left, so this shot carries no top-left label. */}
+    <HeldPush img="p5/mj_tug.jpg" k1={1.035} origin="55% 55%" />{void desc}
   </AbsoluteFill>;
 };
 void Label; void EMB; void HEAT; void MIST;

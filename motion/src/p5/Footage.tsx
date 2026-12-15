@@ -4,7 +4,7 @@
 // now in daylight, from outside). The housing shot is a different estate and shoot from Section C's C10 (no clip or shoot
 // is used twice, audit S1, 11 Dec).
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {SimTag} from '../lib/SimTag';
 import {Caption, Clip, Floor, Still25, cue, fade, useT} from './kit';
 import {F16_RAIL, F17_HULL, F18_TANKS} from './supplied';
@@ -69,6 +69,16 @@ export const AlmeriaIss: React.FC<P> = ({at}) => { const s = useT(at);
 export const Almeria: React.FC<P> = ({at}) => { const s = useT(at), tL = cue('L113', 'lined');
   return <F><Still25 img="p5/almeria_eo.jpg" push={0.1} drift={[0.01, 0.006]} /><Floor />
     <Caption t="Almería, Landsat 9, 24 May 2022 (NASA Earth Observatory)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate />
+    <SimTag at={Math.max(0, tL - at - 0.2)} busy /></F>; };
+
+// P5-021c (15 Dec, Geoff's Midjourney V9 still, batch 4 §6): the FUTURE coastline lined with greenhouses (satellite view), from
+// "coastlines" to the end of L113. A slow linear push; a soft shadow top-left for the Part's caption area (the still's top-left is
+// mountains); SIMULATION on "lined" (the claim is the scenario's).
+export const AlmeriaFuture: React.FC<P> = ({at}) => { const s = useT(at), tL = cue('L113', 'lined');
+  const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), k = 1 + 0.035 * f / Math.max(1, n - 1);
+  return <F><AbsoluteFill style={{overflow: 'hidden'}}><Img src={staticFile('p5/mj_greenhouse_coast.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '55% 60%'}} /></AbsoluteFill>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 900px 420px at 0% 0%, rgba(0,0,0,0.5), rgba(0,0,0,0) 70%)'}} />
+    <Caption t="A depiction of this film's future: a desert coast lined with greenhouses (generated still)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate />
     <SimTag at={Math.max(0, tL - at - 0.2)} busy /></F>; };
 
 // L115 (both "in this version": the SIMULATION tag replaces the labels' markers)

@@ -5,7 +5,7 @@ import {Afternoon, CARD_END, ChemPlant, MassDriver, Moe, NEXT_IN, Orbit, PartCar
 import {Animals, Desal, Tonnes, Wells} from './Charts';
 import {Plants} from './Plants';
 import {Capacity, Care, Commuters, EWaste, Hall, HighRise, Install, Lines, Zone, ZoneFuture, ZONE_CUT} from './Review5';
-import {Almeria, AlmeriaIss, Cement, Courier, Crops, DRIP_CUT, Drip, Feedlot, Furnace, JobFair, Lab, Launch, MeatPan, Office, Orion, Petri, Unload, Rail, Rassor, Shipyard, Site,
+import {Almeria, AlmeriaFuture, AlmeriaIss, Cement, Courier, Crops, DRIP_CUT, Drip, Feedlot, Furnace, JobFair, Lab, Launch, MeatPan, Office, Orion, Petri, Unload, Rail, Rassor, Shipyard, Site,
   SteelMill, Tanks, Technicians, Water} from './Footage';
 import {P5_END, cue} from './kit';
 import {Debris} from './Debris';
@@ -63,7 +63,9 @@ export const SHOTS: Shot[] = [
   {id: 'P5-019 water', a: W5(161.04 + D111), b: W5(167.24 + D111), C: Water},
   {id: 'P5-020 desalination cost', a: W5(167.24 + D111), b: W5(184.14 + D111), C: Desal},
   {id: 'P5-021a Almeria ISS', a: W5(184.14 + D111), b: W5(191.14 + D111), C: AlmeriaIss},
-  {id: 'P5-021b Almeria Landsat (hero)', a: W5(191.14 + D111), b: W5(199.74 + D111), C: Almeria},
+  {id: 'P5-021b Almeria Landsat (hero)', a: W5(191.14 + D111), b: cue('L113', 'coastlines') - 0.15, C: Almeria},
+  // 15 Dec: the future coast (Geoff's Midjourney still) from "coastlines" to the old end of the Almeria shot
+  {id: 'P5-021c future coast (MJ still)', a: cue('L113', 'coastlines') - 0.15, b: W5(199.74 + D111), C: AlmeriaFuture},
   // batch 3: the F16 re-scan's rail-laying shot runs to "robotic" (203.80), so "robotic shipyards" lands on the shipyard
   {id: 'P5-022a rail', a: W5(199.74 + D111), b: W5(203.80 + D111), C: Rail},
   {id: 'P5-022b shipyard', a: W5(203.80 + D111), b: W5(208.44 + D111), C: Shipyard},

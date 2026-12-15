@@ -2,7 +2,7 @@
 // photos given motion (2.5D parallax from a depth map, or a slow camera move with code drawn on top). Generated stills (objects and
 // places only, no people) are captioned as illustrations. Sources and licences: docs/sources_P7.md, assets/broll/CREDITS.txt.
 import React from 'react';
-import {AbsoluteFill, Img, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import {Placeholder} from '../lib/Placeholder';
 import {CapShade, Caption, Clip, FPS, H, Lab, Label, Push, Shade, Still25, W, WHITE, cue, cueAfter, fade, lerp, u01, useT} from './kit';
@@ -154,7 +154,10 @@ export const Ring: React.FC<{at: number}> = ({at}) => {
 export const ExoLimb: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   // batch 3 (11 Dec): the generated exoplanet still is rejected; placeholder until Geoff's Midjourney V9 still (p7/exolimb.jpg was it)
-  return <AbsoluteFill><Placeholder id="P7-023" desc="an ocean planet around another star, seen from orbit: its limb, a thin atmosphere, sunglint on open water" />
+  // Geoff's Midjourney V9 still, batch 4 §5 v2 (15 Dec): the tidally locked "eyeball" ocean world (the same planet the Sun-lens shot
+  // reconstructs). Held with a slow linear push toward the ocean eye.
+  const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), k = 1 + 0.04 * f / Math.max(1, n - 1);
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}><Img src={staticFile('p7/mj_exoplanet.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: '50% 55%'}} />
   </AbsoluteFill>;
 };
 
