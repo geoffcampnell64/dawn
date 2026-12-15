@@ -70,7 +70,7 @@ scientific camera photograph from inside a tokamak fusion reactor during a plasm
 
 ## G. Two futures, one coin (15 Dec)
 
-The idea: one city from one hillside at one moment, split down the middle. One half shows the run that goes well, and the other shows the run that goes badly. Our Blender coin hangs in mid-flip over the seam.
+The idea: one whole city seen from a plane at one moment, split down the middle. One half shows the run that goes well, and the other shows the run that goes badly. Our Blender coin hangs in mid-flip over the seam.
 
 How it is built (Midjourney makes the two plates; the seam and the coin are done in code and Blender):
 1. Geoff makes plate G1 (the good city) from the prompt below. Pick the grid image with the clearest skyline and a horizon at about 40 % height.
@@ -79,16 +79,16 @@ How it is built (Midjourney makes the two plates; the seam and the coin are done
 4. Claude renders the film's coin in Blender. It is the same model, never regenerated, shot from a new camera angle that matches the plate's lens and height. The coin is about 45 % of the frame height, turned to three-quarters, mid-flip, with motion blur on the rim only. It has a warm key light from the good side and a cold rim light from the bad side, so each half lights its own side of the coin.
 5. Type goes in Archivo, and we test the image at 168 px on dark and light YouTube.
 
-G1, the good side:
+G1, the good side (v2, Geoff 15 Dec: bigger, as if seen from a plane):
 
 ```
-documentary landscape photograph at sunrise from a hillside park above a Mediterranean city of pale mid-rise buildings that runs down to a calm sea, solar panels on many flat roofs glinting gold, lines of green trees along the wide avenues, a light-rail train crossing a bridge, rooftop gardens, clear clean air so the far hills are crisp, the low sun from the left lays warm golden light across the city and long soft shadows, a few small figures walking on the park path in the foreground seen from behind, the horizon at about 40 percent of the frame height, open clear sky graded from pale gold to soft blue, rich saturated natural colour, 35mm lens at standing height, deep focus, large-format documentary photograph --ar 16:9 --style raw --s 100 --chaos 10 --no text, letters, words, numbers, logo, watermark, signage, screens, faces, coin, sun disc, lens flare, light rays, futuristic buildings, flying cars, drones, glowing structures
+oblique aerial photograph from an airliner window at about 2,000 metres at sunrise, a whole Mediterranean coastal metropolis spread below from edge to edge, thousands of pale mid-rise buildings in a dense grid running down to a wide calm bay, solar panels on countless flat roofs glinting gold, green parks and tree-lined boulevards cutting through the grid, a river and its bridges, light-rail lines and highways with flowing traffic, a busy port with ships, green hills rising behind the city, clear clean air so the far hills and the curve of the coast are crisp, the low sun from the left rakes warm golden light across the rooftops with long soft shadows, the horizon at about 35 percent of the frame height under open clear sky graded from pale gold to soft blue, rich saturated natural colour, 50mm lens, deep focus, crisp large-format aerial photograph --ar 16:9 --style raw --s 100 --chaos 10 --no text, letters, words, numbers, logo, watermark, map labels, signage, aircraft wing, window frame, coin, sun disc, lens flare, light rays, clouds over the city, futuristic buildings, skyscrapers, flying cars, drones, glowing structures
 ```
 
 G2, the bad side (Retexture on G1, same composition):
 
 ```
-the same documentary landscape photograph of the same Mediterranean city from the same hillside park at the same moment, but the city has gone dark and quiet, every window unlit, the solar roofs dull and grey under dust, the avenues empty of traffic, the light-rail train stopped on the bridge, the trees thin and brown, a thick flat brown-grey haze lies over the city and hides the far hills, the sky a cold overcast steel grey, flat cold light with no shadows, the park path empty, desaturated cold colour, large-format documentary photograph --ar 16:9 --style raw --s 100 --no text, letters, words, numbers, logo, watermark, signage, fire, flames, explosions, ruins, rubble, smoke plumes, skulls, robots, red sky, apocalyptic, zombies, faces, coin
+the same oblique aerial photograph of the same Mediterranean coastal metropolis from the same airliner height at the same moment, but the city has gone dark and still, every building unlit and grey, the solar roofs dull under dust, the parks brown and bare, the highways and bridges empty of traffic, the port idle with ships at anchor, a thick flat brown-grey haze lies over the whole city and swallows the hills behind it, the sky a cold overcast steel grey, flat cold light with no shadows, desaturated cold colour, crisp large-format aerial photograph --ar 16:9 --style raw --s 100 --no text, letters, words, numbers, logo, watermark, map labels, aircraft wing, window frame, fire, flames, explosions, ruins, rubble, smoke plumes, skulls, robots, red sky, apocalyptic, coin
 ```
 
 Notes:
