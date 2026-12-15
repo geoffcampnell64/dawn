@@ -433,10 +433,30 @@ def main():
     w('  footage under R15-01 to R15-03 already has a B-roll bed from zips 7-9 (do not add another); R15-04 has none: give it a quiet B-ROLL')
     w('  AMBIENCE bed (a city street from above: traffic, a crossing, distant voices with no intelligible words) under the ruler\'s sounds.')
     w('')
+    w('ZIP 14 onward (reels R16+): ROOM TONE, a faint continuous floor under the code-built scenes (Geoff, 15 Dec)')
+    w('- Today a cut from a footage bed into a graphic drops to digital silence. Give the code-built scenes (charts, maps, cubes, minds, cards,')
+    w('  paper scenes) one faint, neutral ROOM PRESENCE: a very low, steady air of a quiet room, felt more than heard. Never a hum, a drone')
+    w('  with pitch, a pad or anything musical: broadband, gently shaped noise of real air and room, with no tonal peaks (check the spectrum).')
+    w('- Two shades of the same room, changing only at cuts (1.0 s crossfade): WARM for paper, desk and human scenes (a touch more low-mid,')
+    w('  softer top: a wooden room), COOL for the machine graphics (a touch less low-mid, a little more clean air above 4 kHz: a glass-and-steel')
+    w('  room). GRAPHICS zones: choose by the picture (ember, paper or people = warm; machine ink, minds, chips = cool; otherwise between).')
+    w('- Level: about -50 to -46 dBFS RMS, steady (no swells), well under the B-roll beds and the graphics Foley; while a word is spoken, carve')
+    w('  1-4 kHz by 6-10 dB (use the word timings); never louder in the gaps.')
+    w('- FOOTAGE zones: a B-roll bed plays there. Fade the room tone out across the cut into the footage (over 6-10 frames, starting at the cut)')
+    w('  and back in across the cut out, so the floor is continuous: room tone and bed cross-fade at every cut. Outside the zones nothing else.')
+    w('- Exclusions (nothing at all; fade to nothing over 1.0 s where the cue list says so): the crescendo, the coins, COIN-END, the actuator and')
+    w('  the solar panel, the cold open, both bursts, and the dawn close (P7 214.2-222.7). The reels already stop at them.')
+    w('- SEAMLESS JOINS: a section is cut into several segments (at most 140 s each). Render each section\'s room tone as ONE continuous signal')
+    w('  (same generator, same seed) over the section time and slice it at the segment boundaries, so the segments butt together without a')
+    w('  seam. No fades at those joins (only at the exclusions and the footage zones).')
+    w('- Picture: 480x270 (room tone needs no frame sync; the cuts and zones are in the cue list). Delivery as usual, but 16-bit WAV:')
+    w('  every ROOM part is at most 150 s (150 s of 48 kHz stereo 16-bit = 28.8 MB).')
+    w('')
     w('DELIVERY (strict)')
     w('- Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned')
     w('  file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.')
-    w('- Each reel is already split into parts at segment boundaries so that every part is under 95 s (95 s of 48 kHz stereo 24-bit = 27.4 MB).')
+    w('- Each reel is already split into parts at segment boundaries so that every part is under 95 s (95 s of 48 kHz stereo 24-bit = 27.4 MB);')
+    w('  ROOM reels: parts of at most 150 s, returned as 16-bit (28.8 MB).')
     w('  A part starts at its first segment\'s 2-pop (segments.csv: part_start_reel_s) and ends at the end of its last segment\'s black tail.')
     w('  Name them exactly as in segments.csv (part_file), e.g. R01_cubes1_part1.wav, R01_cubes1_part2.wav, ... in order. Each part\'s time 0.0')
     w('  is its first 2-pop, so every sound sits at (reel seconds - part_start_reel_s). Do not trim leading silence; do not pad beyond the part.')
@@ -463,7 +483,7 @@ def main():
         w(f"REEL {r['id']}  ({r['world']}: {r['length_s']:.1f} s, {len(r['segments'])} segments, {r['parts']} parts)"
           + {'PART2': '   PART 2 (zip 6): rendered from the current v8 code; cue times measured on that picture', 'BROLL': '   B-ROLL AMBIENCE',
              'BURSTS': '   BURSTS (reference: burst_tick_v1.mp3)', 'Z11': '   ZIP 11 (replaces earlier sound in these windows)',
-             'Z12': '   ZIP 12: CHAPTER IDENTITY', 'Z13': '   ZIP 13: GRAPHICS OVER FOOTAGE'}.get(r['batch'], ''))
+             'Z12': '   ZIP 12: CHAPTER IDENTITY', 'Z13': '   ZIP 13: GRAPHICS OVER FOOTAGE', 'ROOM': '   ROOM TONE (16-bit returns)'}.get(r['batch'], ''))
         w('=' * 130)
         for s in [x for x in S if x['reel'] == r['id']]:
             n = note_for(s['section'], float(s['section_in_s'])) if s['batch'] in ('PART1', 'PART2') else None
@@ -485,6 +505,10 @@ def main():
                      'scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft '
                      'draw and slide), small and quiet, on top of the footage\'s own sound. Where the cue list has a SHOT line, also give that footage a '
                      'B-ROLL AMBIENCE bed (it has none yet).')
+            if s['batch'] == 'ROOM':
+                n = ('The floor of the film: the scene never drops to digital silence between the footage beds.',
+                     'ROOM TONE rules: render this section\'s room tone as one continuous signal and slice it here; follow the zones in the cue list; '
+                     'carve 1-4 kHz under words; fade fully out under FOOTAGE zones (the B-roll bed takes over at the cut) and at exclusions.')
             if s['batch'] == 'BURSTS':
                 n = ('The circle burst: ' + ('the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.'
                      if s['section'] == 'P2A' else 'the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.'),
@@ -536,6 +560,10 @@ def main():
                      'scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft '
                      'draw and slide), small and quiet, on top of the footage\'s own sound. Where the cue list has a SHOT line, also give that footage a '
                      'B-ROLL AMBIENCE bed (it has none yet).')
+            if s['batch'] == 'ROOM':
+                n = ('The floor of the film: the scene never drops to digital silence between the footage beds.',
+                     'ROOM TONE rules: render this section\'s room tone as one continuous signal and slice it here; follow the zones in the cue list; '
+                     'carve 1-4 kHz under words; fade fully out under FOOTAGE zones (the B-roll bed takes over at the cut) and at exclusions.')
             if s['batch'] == 'BURSTS':
                 n = ('The circle burst: ' + ('the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.'
                      if s['section'] == 'P2A' else 'the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.'),

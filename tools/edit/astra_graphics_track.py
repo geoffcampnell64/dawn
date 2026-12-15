@@ -11,7 +11,7 @@ MANIFEST the film manifest the stem is for (renders/FILM/manifest_*.txt): sectio
          A section whose INTERNAL timing changed needs a --shift JSON {"SECTION": seconds, ...} (or {"SECTION": [[from_s, shift_s], ...]}
          for a shift that starts part-way in), or a new Astra pass for the shots that moved.
 Zip 11 (batch Z11) supersedes: inside each Z11 segment's window every other segment's audio is muted, with 20 ms fades.
---batch  only these batches (comma list: PART1, PART2, BROLL, BURSTS), e.g. one stem for the graphics and bursts, one for the B-roll beds.
+--batch  only these batches (comma list: PART1, PART2, BROLL, BURSTS, Z11, Z12, Z13, ROOM), e.g. one stem for the graphics and bursts, one for the B-roll beds.
 --tail   seconds of ring-out kept after each segment's last frame (faded out), never into the next segment, an excluded Astra
          window or the end of the section (default 0.5; the reel gives Astra 1.0 s of black after each segment).
 Checks printed: missing parts, parts shorter than the segments they hold, sound in the 2-pop lead (beep or bleed: should be
@@ -83,7 +83,8 @@ for i, r in enumerate(rows):
     if short > 0: seg = np.vstack([seg, np.zeros((short, 2), np.float32)])
     if tail > 0:
         k = int(round(tail * SR)); seg[-k:] *= np.linspace(1, 0, k, dtype=np.float32)[:, None]
-    k = int(0.004 * SR); seg[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]      # 4 ms de-click at the head
+    if r.get('batch') != 'ROOM':                     # room tone is sliced from one continuous signal per section: joins need no de-click
+        k = int(0.004 * SR); seg[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]      # 4 ms de-click at the head
     lead = x[max(0, i0 - int(2.0 * SR)):max(0, i0 - int(0.1 * SR))]          # the 2-pop lead, beep frame included
     lead_db = 20 * np.log10(np.abs(lead).max() + 1e-9) if len(lead) else -999
     if r.get('batch') != 'Z11':
