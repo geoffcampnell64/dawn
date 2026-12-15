@@ -10,6 +10,7 @@ import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
+import {SRC_SCALING_AGENTS} from '../credits';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
@@ -304,7 +305,7 @@ export const ChartMetr: React.FC = () => {
     </Svg><Title t="How long a task AI can finish on its own" sub="timed by how long the same task takes a skilled person" /></AbsoluteFill>;
 };
 
-// ---- A13 (L9 14.24 s ->, 7.84 s on the old take; see A13_MAP): Claude's share of the work inside Anthropic, as a trend on a LINEAR time axis (Jan 2025 ->
+// ---- A13 (L9 21.71 s -> L11 1.53 s on the paced take; chart from A13_CUT, after the paper page): Claude's share of the work inside Anthropic, as a trend on a LINEAR time axis (Jan 2025 ->
 // Jan 2027, Dec 2026 "today" marker). Two different measures, never joined into one line (docs/sources_A13.md):
 //  * LEAD (the narrated measure, white squares + white line, the task log in inks beneath it = machine work; film audit 11 Dec): Anthropic R&D Automation Index,
 //    share of R&D staff time on tasks Claude leads with people supervising: the monthly series Aug 2025 -> Aug 2026 read from
@@ -312,11 +313,22 @@ export const ChartMetr: React.FC = () => {
 //  * CODE (context, mist hollow circles, thin line only between points of the same measure): share of code merged into
 //    Anthropic's codebase written by Claude: Feb 2025 "low single digits" (drawn as a 1-4% range), May 2026 ">80%"; Nov 2026
 //    ">90% of changes merged into the core codebase" is a different count, so it is its own unjoined diamond.
-// Word timing (L9, shot starts at 14.24 s): code context draws under "Anthropic says its AI" (0.25-1.2 s); the Feb 2026 lead
-// point on "Claude," (1.38); the lead line grows on "now leads about a quarter", landing 26% on "quarter" (2.95) and held; the
-// headcount readout (ember, human work) on "its research work" (3.55-4.4); "under 1%" on "almost none" (5.05); the Jan 2026
-// tick lights on "start of 2026" (6.12).
-const SHOW_CODE = true;
+// Word timing: see the v8 note below (the 15 Dec paper page now takes the first 5.75 s of the shot).
+// v8 (Geoff 15 Dec, The Anthropic Institute's "Evidence from scaling agents at Anthropic", 15 Dec 2026; docs/research/scaling_agents_*.md):
+//  * the shot opens on the report's typeset page (InstitutePage.tsx) for "Anthropic says its AI, Claude, now leads about a quarter of its
+//    research work, up from almost none" and cuts to this chart on "none" (A13_CUT); the chart no longer has a lead-in, so the grey code
+//    context (never narrated) is off (SHOW_CODE) to keep it readable in the shorter time; the shot runs 1.5 s longer into L11
+//    ("AI research happens almost"), taken from the head of the campus clip (timeline.json).
+//  * staff: about 2,900 in Feb 2026 replaces the Revelio estimate of 3,800 ("early 2026"). The report (p.3 + Fig. 1) gives about 5,300
+//    employees this fall and an employee trend of 2.7x, fitted to the counts on 30 Sep 2025 and 30 Sep 2026 (a straight line on its log
+//    axis): 5,300 / 2.7 = about 1,960 on 30 Sep 2025; mid-Feb 2026 is 0.38 y later: 1,963 x 2.7^0.38 = about 2,860 (Feb 1-28: 2,750-2,970;
+//    2.65-2.75x: 2,830-2,890). The Sep 2026 bar stays about 5,300 (S-1, 30 Sep 2026; the report: "this fall").
+//  * agents: a cool bar, about 43,000 agents running at any one time (Oct 2026, the most-used internal agent platform, p.3), rising on
+//    "twenty-six" just after the staff bars, while the one linear bar scale zooms out to fit it (house rule: no log axis). Instances,
+//    not workers: no multiplier, no "workers".
+// Shot clock 0 = the shot's first frame (section 95.000 s; L9 21.714 s on the paced take). Words: none 5.75 · at 6.15 · start 6.39 ·
+// twenty 6.79 · twenty-six 7.03-7.83 · L11 "AI" 9.14 · "almost" 10.28; the shot ends 10.67 (cut to the campus clip).
+const SHOW_CODE = false;
 const PCT_PX = 5.6, BASE = 830, TOP = BASE - 100 * PCT_PX, PL = 250, PR = 1240, TX0 = 2025, TX1 = 2027;
 const tx = (y: number) => PL + ((y - TX0) / (TX1 - TX0)) * (PR - PL), py = (v: number) => BASE - v * PCT_PX;
 const mo = (y: number, m: number) => y + (m - 0.5) / 12;                               // mid-month
@@ -331,27 +343,28 @@ const LEAD: LP[] = [
   {x: mo(2026, 7), v: 22, lo: 16.7, hi: 26.8, lab: '22%'}, {x: mo(2026, 8), v: 26, lo: 21.3, hi: 32.5}];
 const F = LEAD[6], A = LEAD[LEAD.length - 1];                                     // Feb 2026, Aug 2026
 // the head runs along the floor Aug 2025 -> Feb 2026 on "Claude," (1.38-2.1 s), then climbs to Aug 2026, landing on "quarter" (2.95 s)
-const headAt = (s: number) => s < 2.1 ? LEAD[0].x + (F.x - LEAD[0].x) * c01((s - 1.38) / 0.72) : F.x + (A.x - F.x) * snap((s - 2.1) / 0.85);
+export const A13_CUT = 138 / FPS;                                                  // 5.75 s, on "none": paper page -> chart
+const H0 = A13_CUT, H1 = 6.05, H2 = 6.75;                                            // head: floor run Aug 2025 -> Feb 2026, climb -> Aug 2026
+const headAt = (s: number) => s < H1 ? LEAD[0].x + (F.x - LEAD[0].x) * c01((s - H0) / (H1 - H0)) : F.x + (A.x - F.x) * snap((s - H1) / (H2 - H1));
 const valAt = (x: number) => { for (let i = 1; i < LEAD.length; i++) if (x <= LEAD[i].x) { const a = LEAD[i - 1], b = LEAD[i]; return a.v + (b.v - a.v) * (x - a.x) / (b.x - a.x); } return A.v; };
-const arrive = (x: number) => { let lo = 1.38, hi = 2.95; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (headAt(m) >= x - 1e-6) hi = m; else lo = m; } return hi; };
+const arrive = (x: number) => { let lo = H0, hi = H2; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (headAt(m) >= x - 1e-6) hi = m; else lo = m; } return hi; };
 const CODE = {range: {x: mo(2025, 2), lo: 1, hi: 4, t: 0.25}, may: {x: mo(2026, 5), v: 80, t: 0.9}, nov: {x: mo(2026, 11), v: 90, t: 1.15}};
 const TODAY_X = 2026 + 11 / 12 + 9 / 365;
-const HC_PX = 0.04, HC_BW = 92, HC_X = [1500, 1660], HC_T = [3.55, 4.4];
-const HEAD = [{n: 3800, date: 'early 2026'}, {n: 5300, date: 'Sep 2026'}];
-// VO 10 Dec RSI re-take: the shot now starts on L9 13.24 s ("Anthropic") and lasts 8.06 s; the beats above (timed on the old take, shot
-// 0 = old L9 14.24) are mapped word by word onto the new take: new shot time -> old shot time (says, AI, Claude, quarter, research,
-// none, start, end of shot).
-// 11 Dec re-take (L9 29.15 s): the shot starts on the second "Anthropic" (21.28 s into L9) and lasts 7.94 s; same words, new times.
-const A13_MAP: [number, number][] = [[0, 0], [0.48, 0.20], [1.04, 0.70], [1.64, 1.38], [3.28, 2.88], [4.12, 3.64], [5.76, 5.26], [6.40, 6.12], [7.94, 7.84]];
-const a13t = (x: number) => { if (x <= 0) return x; for (let i = 1; i < A13_MAP.length; i++) if (x <= A13_MAP[i][0]) { const [a, b] = A13_MAP[i - 1], [c, d] = A13_MAP[i]; return b + ((d - b) * (x - a)) / (c - a); }
-  const [c, d] = A13_MAP[A13_MAP.length - 1]; return d + (x - c); };
-export const ChartShare: React.FC = () => {
-  const frame = useCurrentFrame(), s = a13t(frame / FPS);
-  const g = s < 1.38 ? 0 : 1, headX = headAt(s), headV = valAt(headX);
+// bars: one linear scale (px per person / agent), 0.04 until the agent bar rises, then zooming out to K_END so 43,000 fits (top ~y 330)
+const HC_BW = 92, HC_X = [1330, 1490], HC_T = [6.39, 6.69], HC_RISE = 0.45;   // staff bars on "start" and "of twenty"
+const HEAD = [{n: 2900, date: 'Feb 2026'}, {n: 5300, date: 'Sep 2026'}];
+const AG = {n: 43000, x: 1744, t: 7.03, rise: 0.9}, K0 = 0.04, K_END = 500 / AG.n, AG_INK = '#A6CFDD';   // on "twenty-six"
+export const ChartShare: React.FC<{t0?: number}> = ({t0 = A13_CUT}) => {
+  const frame = useCurrentFrame(), s = t0 + frame / FPS;
+  const g = s < H0 ? 0 : 1, headX = headAt(s), headV = valAt(headX);
   const lead = [...LEAD.filter((p) => p.x < headX), {x: headX, v: headV}];          // real points passed + the head
-  const hc = HEAD.map((h, i) => { const k = snap((s - HC_T[0] - i * 0.35) / (HC_T[1] - HC_T[0] - 0.35)); return {...h, x: HC_X[i], hh: h.n * HC_PX * k}; });
+  const ag = snap((s - AG.t) / AG.rise), k = K0 + (K_END - K0) * ag, agH = AG.n * K_END * ag;   // the zoom-out runs with the agent bar
+  const hc = HEAD.map((h, i) => ({...h, x: HC_X[i], hh: h.n * k * snap((s - HC_T[i]) / HC_RISE)}));
   const canvas = useCanvas((ctx) => {
     for (const h of hc) drawEmber(ctx, h.x, BASE - h.hh, HC_BW, h.hh);
+    if (agH > 0.5) { ctx.save(); ctx.beginPath(); ctx.rect(AG.x, BASE - agH, HC_BW, agH); ctx.clip();   // machine work: the task log in inks
+      ctx.fillStyle = '#000'; ctx.fillRect(AG.x, BASE - agH, HC_BW, agH); drawLog(ctx, AG.x - 4, AG.x + HC_BW + 4, BASE - agH, BASE, s, 11, 5, 3, 40); ctx.restore();
+      ctx.strokeStyle = AG_INK; ctx.globalAlpha = 0.8; ctx.lineWidth = 2; ctx.strokeRect(AG.x + 1, BASE - agH + 1, HC_BW - 2, agH - 2); ctx.globalAlpha = 1; }
     if (g <= 0) return;
     const poly = () => { ctx.beginPath(); ctx.moveTo(tx(LEAD[0].x), BASE); for (const p of lead) ctx.lineTo(tx(p.x), py(p.v)); ctx.lineTo(tx(headX), BASE); ctx.closePath(); };
     ctx.save(); poly(); ctx.clip(); ctx.fillStyle = '#000'; ctx.fillRect(PL, TOP, PR - PL, BASE - TOP);
@@ -362,7 +375,7 @@ export const ChartShare: React.FC = () => {
   const cr = CODE.range, cm = CODE.may, cn = CODE.nov;
   const codeLine = c01((s - cr.t - 0.05) / (cm.t - cr.t - 0.05));                    // Feb 2025 -> May 2026, same measure
   const cx = cr.x + (cm.x - cr.x) * snap(codeLine), cv = (cr.lo + cr.hi) / 2 + (cm.v - (cr.lo + cr.hi) / 2) * snap(codeLine);
-  const jan26 = lab(6.12);
+  const jan26 = lab(6.39);
   const ticks: [number, string][] = [[2025, 'Jan 2025'], [2025.5, 'Jul 2025'], [2026, 'Jan 2026'], [2026.5, 'Jul 2026'], [2027, 'Jan 2027']];
   const hollow = (x: number, y: number, r = 7) => <circle cx={x} cy={y} r={r} fill="#000" stroke={K.mist} strokeWidth={2} />;
   return <AbsoluteFill style={{background: '#000'}}>{canvas}<Svg>
@@ -393,20 +406,25 @@ export const ChartShare: React.FC = () => {
       return <g key={p.x} opacity={a}>
         {p.lo !== undefined && <line x1={tx(p.x)} x2={tx(p.x)} y1={py(p.lo)} y2={py(p.hi!)} stroke={K.white} strokeOpacity={0.35} strokeWidth={1.5} />}
         <rect x={tx(p.x) - (big ? 6 : 4.5)} y={y - (big ? 6 : 4.5)} width={big ? 12 : 9} height={big ? 12 : 9} fill={K.white} /></g>; })}{/* review #5: per-point labels cut; only 'under 1% · Feb 2026' and '26% · Aug 2026' are labelled */}
-    <g opacity={lab(2.95)}>
+    <g opacity={lab(H2)}>
       <Tag x={tx(A.x)} y={py(A.hi!) - 46} t="26% · Aug 2026" size={30} anchor="middle" />
       <Tag x={tx(A.x)} y={py(A.hi!) - 16} t="of R&D staff time, Claude leads" size={20} c={K.mist} mono anchor="middle" /></g>
-    <g opacity={lab(5.05)}><polyline points={`${tx(F.x) - 8},${py(F.v) - 10} ${tx(F.x) - 40},${py(F.v) - 62}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
+    <g opacity={lab(H1 - 0.05)}><polyline points={`${tx(F.x) - 8},${py(F.v) - 10} ${tx(F.x) - 40},${py(F.v) - 62}`} fill="none" stroke={K.white} strokeOpacity={0.6} />
       <Tag x={tx(F.x) - 46} y={py(F.v) - 68} t="under 1% · Feb 2026" size={26} anchor="end" /></g>
-    <g opacity={lab(HC_T[0])}><Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 92} t="the team also grew" size={28} />
-      <Tag x={HC_X[0] - 10} y={BASE - 5300 * HC_PX - 64} t="Anthropic staff, company-wide" size={20} c={K.mist} mono />
-      <line x1={HC_X[0] - 20} x2={HC_X[1] + HC_BW + 20} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} /></g>
-    {hc.map((h, i) => <g key={h.date} opacity={lab(HC_T[0] + i * 0.35 + 0.3)}>
-      <Tag x={h.x + HC_BW / 2} y={BASE - h.n * HC_PX - 14} t={`about ${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
+    <g opacity={lab(HC_T[0])}><Tag x={HC_X[0] - 10} y={BASE - 5300 * k - 92} t="the team also grew" size={28} />
+      <Tag x={HC_X[0] - 10} y={BASE - 5300 * k - 64} t="Anthropic staff, company-wide" size={20} c={K.mist} mono />
+      <line x1={HC_X[0] - 20} x2={AG.x + HC_BW + 20} y1={BASE} y2={BASE} stroke={K.line} strokeWidth={1.5} /></g>
+    {hc.map((h, i) => <g key={h.date} opacity={lab(HC_T[i] + 0.3)}>
+      <Tag x={h.x + HC_BW / 2} y={BASE - h.n * k - 14} t={`about ${h.n.toLocaleString('en-US')}`} size={26} anchor="middle" />
       <Tag x={h.x + HC_BW / 2} y={BASE + 42} t={h.date} size={20} c={K.mist} mono anchor="middle" /></g>)}
+    {/* machine work, cool: the agents' bar label, right-aligned to the bar so the long line stays clear of the today marker */}
+    <g opacity={lab(AG.t + 0.45)}>
+      <Tag x={AG.x + HC_BW} y={BASE - agH - 46} t={`about ${AG.n.toLocaleString('en-US')}`} size={30} anchor="end" />
+      <Tag x={AG.x + HC_BW} y={BASE - agH - 16} t="agents running at any one time · Oct 2026" size={20} c={AG_INK} mono anchor="end" /></g>
     <Caption lines={['white: Anthropic R&D Automation Index v2026.07 (17 Sep 2026), monthly share of R&D staff time on tasks Claude leads, people supervising · bars: 90% intervals',
       SHOW_CODE ? 'grey: share of merged code written by Claude (Anthropic, 4 Jun 2026; Nov 2026: changes to the core codebase, 9 Nov 2026) · not joined to the white line' : '',
-      'staff: about 3,800 early 2026 (Revelio Labs estimate), about 5,300 Sep 2026 (S-1) · shares are estimates of time, not of research output'].filter(Boolean)} />
+      `26% (Aug 2026) restated by ${SRC_SCALING_AGENTS}, p. 3 · shares are estimates of time, not of research output`,
+      "staff: about 2,900 Feb 2026 (the report's employee trend), about 5,300 Sep 2026 (S-1) · agents: about 43,000 running at any one time, most-used internal platform, Oct 2026 (p. 3)"].filter(Boolean)} />
   </Svg><Title t="Claude's share of the work inside Anthropic" sub="share of R&D staff time on tasks Claude leads, Jan 2025 to Dec 2026" /></AbsoluteFill>;
 };
 
