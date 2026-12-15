@@ -393,3 +393,8 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,SFX-grit_crunch,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.6 s),7,pending
 2026-12-15,P4-S+P4-1,elevenlabs-api,music_v2_5,P4-S+P4-1.json (156 s),no cost header,pending
 2026-12-15,P2-6,elevenlabs-api,music_v2_5,P2-6.json (90 s),no cost header,pending
+2026-12-15,SFX-hl_sweep_05,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.5 s),6,pending
+2026-12-15,SFX-hl_sweep_08,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.8 s),9,pending
+2026-12-15,SFX-hl_sweep_12,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.2 s),13,pending
+2026-12-15,SFX-hl_sweep_18,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.8 s),20,pending
+2026-12-15,SFX-hl_sweep_26,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.6 s),29,pending

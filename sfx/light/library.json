@@ -218,5 +218,30 @@
   "id": "grit_crunch",
   "prompt": "A short crunch of coarse stone grit pressed under a steel tool, dry and gritty, close.",
   "duration_s": 0.6
+ },
+ {
+  "id": "hl_sweep_05",
+  "prompt": "A single chisel-tip highlighter pen drawn steadily across a sheet of paper on a wooden desk: soft felt-tip drag with a faint squeak, one continuous stroke from start to finish, close-miked, dry, no room sound, clean silence after. The stroke lasts about 0.5 seconds.",
+  "duration_s": 0.5
+ },
+ {
+  "id": "hl_sweep_08",
+  "prompt": "A single chisel-tip highlighter pen drawn steadily across a sheet of paper on a wooden desk: soft felt-tip drag with a faint squeak, one continuous stroke from start to finish, close-miked, dry, no room sound, clean silence after. The stroke lasts about 0.8 seconds.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "hl_sweep_12",
+  "prompt": "A single chisel-tip highlighter pen drawn steadily across a sheet of paper on a wooden desk: soft felt-tip drag with a faint squeak, one continuous stroke from start to finish, close-miked, dry, no room sound, clean silence after. The stroke lasts about 1.2 seconds.",
+  "duration_s": 1.2
+ },
+ {
+  "id": "hl_sweep_18",
+  "prompt": "A single chisel-tip highlighter pen drawn steadily across a sheet of paper on a wooden desk: soft felt-tip drag with a faint squeak, one continuous stroke from start to finish, close-miked, dry, no room sound, clean silence after. The stroke lasts about 1.8 seconds.",
+  "duration_s": 1.8
+ },
+ {
+  "id": "hl_sweep_26",
+  "prompt": "A single chisel-tip highlighter pen drawn steadily across a sheet of paper on a wooden desk: soft felt-tip drag with a faint squeak, one continuous stroke from start to finish, close-miked, dry, no room sound, clean silence after. The stroke lasts about 2.6 seconds.",
+  "duration_s": 2.6
  }
 ]

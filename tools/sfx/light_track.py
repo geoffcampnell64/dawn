@@ -35,8 +35,11 @@ def load(sid):
             cache[sid] = np.frombuffer(raw, np.float32).reshape(-1, 2)
     return cache[sid]
 n = skipped = 0
+HL = ROOT / 'sfx/light/highlighter_strokes.csv'   # v8 (Geoff): one highlighter sound per stroke, synced to the code's own stroke timing
+HL_IDS = {'hl_stroke', 'highlighter'}            # the old generic highlighter rows give way to the synced strokes
 for f in sorted(glob.glob(str(ROOT / 'sfx/light/spotting_*.csv'))):
     for r in csv.DictReader(open(f)):
+        if HL.exists() and r['sound_id'].strip() in HL_IDS: continue
         sec, ts = r['section'].strip(), float(r['time_s'])
         if sec not in starts: skipped += 1; continue
         if any(sec == s and lo <= ts <= hi for s, lo, hi in KEEP_OUT): print('skip (Foley/keep-out)', sec, ts, r['sound_id']); skipped += 1; continue
@@ -46,6 +49,17 @@ for f in sorted(glob.glob(str(ROOT / 'sfx/light/spotting_*.csv'))):
         g = BASE + float(r.get('gain_db') or 0) + (UNDER if r.get('under_speech', 'n').strip().lower().startswith('y') and dur > 1.0 else 0)
         y = x[:int(min(len(x), dur * SR + 0.3 * SR))] * (10 ** (g / 20))
         fade = min(len(y), int(0.03 * SR)); y = y.copy(); y[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        i = int(round((starts[sec] + ts) * SR)); buf[i:i + len(y)] += y[:len(buf) - i]; n += 1
+if HL.exists():
+    VAR = [(0.5, 'hl_sweep_05'), (0.8, 'hl_sweep_08'), (1.2, 'hl_sweep_12'), (1.8, 'hl_sweep_18'), (2.6, 'hl_sweep_26')]
+    for r in csv.DictReader(open(HL)):
+        sec, ts, d = r['section'].strip(), float(r['start_s']), float(r['dur_s'])
+        if sec not in starts or any(sec == s and lo <= ts <= hi for s, lo, hi in KEEP_OUT): skipped += 1; continue
+        sid = min(VAR, key=lambda v: abs(v[0] - d) if v[0] >= d * 0.9 else 99)[1]   # the nearest take that is not much shorter
+        x = load(sid)
+        if x is None: skipped += 1; continue
+        y = x[:int((d + 0.12) * SR)].copy() * (10 ** ((BASE - 2) / 20))
+        fl = min(len(y), int(0.08 * SR)); y[-fl:] *= np.linspace(1, 0, fl)[:, None]
         i = int(round((starts[sec] + ts) * SR)); buf[i:i + len(y)] += y[:len(buf) - i]; n += 1
 buf = buf[:int(round(FILM * SR))]
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', out], input=buf.tobytes(), check=True)
