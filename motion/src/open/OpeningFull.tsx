@@ -29,9 +29,11 @@ import {PaperBeat} from './PaperBeat';
 import {Burst, TitleMove, BURST_FRAMES, HOLDS} from './OpenBurst';
 
 const sec = (s: number) => Math.round(s * FPS);
-export const L1 = 9.0;                                         // the narration starts under the Wells line (it steps on it ~1.5 s)
-const CUT = {think: 1.80, port: 4.0, phys: 7.71, paper: 11.42, coin: 15.10, flip: 17.04};   // L01's clock; "flip." ends at 17.04
-const L01_OUT = 17.42;                                         // L01 stops here: "flip." has decayed by 17.29 (then digital silence to
+export const L1 = 8.5;                                         // the narration starts under the Wells line (it steps on it ~2 s)
+// v18 (15 Dec, Geoff, option A): L1's first sentence is now "By late twenty twenty-eight, ..." (new take spliced onto the old line,
+// vo/P1/coldopen/takes/L01s1_late2028_a.mp3); it runs 0.50 s longer, so L1 starts 0.50 s earlier and every later cut keeps its film time.
+const CUT = {think: 2.00, port: 4.38, phys: 8.21, paper: 11.92, coin: 15.60, flip: 17.54};   // L01's clock (v18 file); "flip." ends at 17.54
+const L01_OUT = 17.92;                                         // L01 stops here: "flip." has decayed by 17.29 (then digital silence to
                                                                // "This" at 17.80); a 3-frame fade from 17.29, all inside the silence
 // L2 (L02.mp3's clock): starts `lead` s after "flip."; split at `split` s, in the silence between "lives?" (ends 4.08; audible to 3.86)
 // and "This" (4.40; audible from 4.38), with `gap` s of extra pause; the burst starts on "in" of "in time" (`inTime`, before the gap)

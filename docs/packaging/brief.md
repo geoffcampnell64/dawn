@@ -14,3 +14,7 @@ An earlier AI viewer review said "Dawn of the Superintelligence Era" reads like 
 - Geoff runs Midjourney V9 himself from prompts we write; we never generate the thumbnail image. Seedream is banned. No artist names in prompts if a living artist would be imitated; no real logos or brands; no real people's likeness.
 - Typography is added in code, so the image must leave clean space for it and must not contain text.
 - Keep the user's email and personal details out of any web search.
+
+## Geoff, after round 1 thumbnails (15 Dec)
+- "I don't think I want the bridge, a little too much of an on the nose visual analogy."
+- "I would love vivid depictions of tech in a positive light."
