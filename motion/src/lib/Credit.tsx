@@ -1,4 +1,7 @@
-// v8 credits (Geoff, 15 Dec, option B of docs/v8/credits_audit.md): on-screen credits much more subtle, no grey box.
+// v8 credits (Geoff, 15 Dec, option B of docs/v8/credits_audit.md): on-screen credits much more subtle.
+// Geoff (later, 15 Dec): "the on-screen credits could have a little bit of a gray background behind them as long as they're in the
+// bottom left corner. I still want it to be subtle": the bottom-left <Credit> gets a faint dark plate (55 % black, times the 60 % line
+// opacity, so about a third), small padding; the in-place data and paper sources keep no box.
 // - Picture credits that stay on screen (photos, clips, agency pictures: "NASA", "DoD photo", "NIH" ...) go in <Credit>:
 //   bottom-left (left 64, bottom 40), one line, IBM Plex Mono 15 px at 60 %, a soft text shadow, no box. maxWidth 760, so it
 //   ends by about x 830, clear of the YouTube timestamp and controls in the bottom right.
@@ -9,7 +12,7 @@ import {useCurrentFrame} from 'remotion';
 import {F_MACHINE, FPS} from './theme';
 import {onScreen} from '../credits';
 
-export const CREDIT = {left: 64, bottom: 40, maxWidth: 760, size: 15, opacity: 0.6, color: '#E9E3D9', fadeSec: 0.4,
+export const CREDIT = {left: 56, bottom: 36, bg: 'rgba(14,14,14,0.55)', pad: '3px 9px 4px 8px', radius: 3, maxWidth: 760, size: 15, opacity: 0.6, color: '#E9E3D9', fadeSec: 0.4,
   shadow: '0 1px 2px rgba(0,0,0,0.8), 0 0 8px rgba(0,0,0,0.45)'};
 // the kept data and paper source lines: same faint small type, in place
 export const SOURCE_TYPE = {fontFamily: F_MACHINE, fontSize: 16, opacity: CREDIT.opacity, textShadow: CREDIT.shadow};
@@ -23,5 +26,5 @@ export const Credit: React.FC<{t: string; o?: number; since?: number}> = ({t, o 
   if (!txt || o <= 0) return null;
   return <div style={{position: 'absolute', left: CREDIT.left, bottom: CREDIT.bottom, maxWidth: CREDIT.maxWidth, whiteSpace: 'nowrap', overflow: 'hidden',
     textOverflow: 'ellipsis', fontFamily: F_MACHINE, fontSize: CREDIT.size, lineHeight: 1.3, letterSpacing: '0.02em', color: CREDIT.color,
-    opacity: CREDIT.opacity * o * k, textShadow: CREDIT.shadow}}>{txt}</div>;
+    opacity: CREDIT.opacity * o * k, textShadow: CREDIT.shadow, background: CREDIT.bg, padding: CREDIT.pad, borderRadius: CREDIT.radius}}>{txt}</div>;
 };
