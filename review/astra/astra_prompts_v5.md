@@ -1,0 +1,139 @@
+# Astra 6.3 prompts for film v5 Foley (15 Dec 2026)
+
+Three runs, each attaching ONE reel. Every reel has a sync pop before each segment, so the audio Astra returns can be lined up to
+the frame. Copy everything between the lines; attach the files named under "Attach".
+
+Ask for the same things back each time:
+- one WAV per segment (48 kHz, 24-bit, exactly the segment's length);
+- stems if it can;
+- a preview MP4 of the reel with the new sound only.
+
+---
+
+## Run 1 · The coin (cold-open flip + every coin moment)
+
+**Attach:** `coin_reel.mp4`, `coin_segments.csv`, `coin_cues.csv`. Optional: `coin_ping_v1.mp3` and the ending's audio
+(`coin_end_astra_v1.wav`), so the coin sounds like the same object everywhere.
+
+```
+You are a film sound designer and an audio programmer. Make the Foley for the attached reel: five moments from a documentary where
+the same coin appears. It is the film's main recurring image. The coin is a heavy steel medal, 38 mm across and 3 mm thick, about
+27 g, plain milled rim, raised relief on both faces. Every sound it makes must be the sound of this one real object. You
+cannot output audio directly, so make it by writing and running code (Python with numpy/scipy/soundfile, plus ffmpeg), then render,
+mux onto the reel, watch and listen to your own result, and fix what is off. Do not stop to ask questions; where something is
+unclear, choose the most physically realistic option and list your assumptions in your report.
+
+THE REEL
+- 24 fps, 1920x1080. Five segments in a row. Before each one there are 2.0 s of black with a one-frame white flash and a one-frame
+  1 kHz beep at the very start: that "2-pop" is exactly 2.0 s before the segment's first frame. Then the segment, then 1.0 s of
+  black. coin_segments.csv gives every segment's pop, start and end in reel seconds.
+- Its audio track is the film's NARRATION, for reference only, so you can hear where the voice is. Never include the narration,
+  the beeps or any music in what you return.
+- coin_cues.csv lists the frames where the coin turns edge-on (measured from the picture). Use them to sync the spin. Fast
+  events are easy to miss in video, so trust these frame numbers over your own detection.
+
+WHAT HAPPENS, SEGMENT BY SEGMENT (segment seconds)
+1. Cold open, the flip (11.4 s). At 0.50 s the coin enters from the bottom edge of the frame, flicked up off a thumb just out of
+   shot: a crisp thumb-nail flick and a small metallic ring as it leaves the nail at about 0.45 s. It rises, tumbling end over
+   end (the edge-on cues are each half-turn): a soft airy flutter whose rhythm follows the tumble, a faint whoosh as it rises,
+   and the faint ring of the spinning metal. It slows and hangs in the air in slow motion while the narration asks its question;
+   keep the hang almost silent (the tumble's flutter slowing and thinning, very low). The segment ends where a fast montage
+   starts: let the coin's sound fade out by then.
+2. Section C (about 10 s): the coin turns slowly in the dark, comes to an edge-on stop as the narration ends, and then
+   dissolves into a dawn over the planet. A slow, quiet rotating whir, low ring as faces catch the light, and a soft, airy
+   swell (not music) as it becomes the dawn.
+3. End of Part Two (7.8 s): the coin is spinning; it comes face-on and flies at the camera, and its whole disc becomes a
+   planet. Spin flutter speeding past the camera with a close, physical whoosh as the disc fills the frame, then a low, soft
+   air tone as it becomes the planet. No impacts.
+4. End of Part Three (8.6 s): the same coin turning slowly in the dark under a narrated callback. Quiet rotation, faint ring,
+   nothing louder than the narration.
+5. End of Part Seven (9.5 s): "the coin is still in the air": the coin appears over Earth's limb turning in the air, rises out
+   of frame as the camera tilts up to the title. A quiet airborne spin and a soft whoosh as it leaves frame.
+
+SOUND RULES
+- Slow motion: the picture is often slowed. Do not pitch-shift sounds to match: every sound keeps the natural pitch and
+  sharpness of a real coin; only the timing follows the picture.
+- Consistency: the same coin everywhere. A thick steel disc rings high (first plate modes near 10.5 kHz and 18 kHz plus fainter
+  partials); spin flutter is air moving past a disc (band-limited noise, 300 Hz-4 kHz, modulated at the tumble rate).
+- Space: dry, close, a small quiet room. No reverb wash, no music, no synthetic tones, no risers.
+- It sits UNDER narration: in segments 2-5 keep it in the lows (<250 Hz) and highs (>5 kHz) when words are spoken, and let it
+  speak in the gaps.
+
+LEVELS: the flick and ring in segment 1 peak near -10 dBFS; everything else -24 to -18 dBFS short-term; nothing above -1 dBTP.
+
+DELIVERABLES
+1. seg1_open.wav ... seg5_p7.wav: 48 kHz, 24-bit, stereo, each exactly its segment's length (from its first frame), sound only.
+2. Stems if possible (impacts/ring, flutter/whoosh, air).
+3. coin_preview.mp4: the reel with your sound only, 2-pop beeps kept.
+4. cue_sheet.csv of every sound event (segment, time, type, level), the code, and a short report.
+
+CHECKS (report the numbers): in each segment, the flick/ring/whoosh lands within one frame (42 ms) of its picture event; no clicks,
+no clipping, no exact repeats; silence where the segment says silence.
+```
+
+---
+
+## Run 2 · The crescendo (Section A, the intelligence explosion)
+
+**Attach:** `crescendo_reel.mp4`, `crescendo_segments.csv`.
+
+```
+You are a film composer-sound designer and an audio programmer. Make one ORIGINAL rising sound for the attached 32.5 s segment of a
+documentary (24 fps; a 2-pop 2.0 s before its first frame: a one-frame flash and beep; its audio is the narration, for reference
+only, never return it). You cannot output audio directly, so build it in code (numpy/scipy), render, mux, listen, fix. Do not ask
+questions; list your assumptions.
+
+WHAT IT IS: the moment the film explains recursive self-improvement. The narration (segment seconds, measured from the word
+timings): "Each generation (3.0) then improves the next one, and each improvement (5.7) makes the following one easier to find.
+Say a system (9.5) spends a month finding a way to make training twice as efficient. It hands that trick (13.9) to its successor,
+which finds the next one (15.9) in a couple of weeks. In 1965 (18.6) the mathematician I. J. Good (21.3) called a loop like this
+an intelligence explosion (23.6). It is the idea (25.1) behind what most people now call the singularity (27.5)." The voice ends
+at 28.5 s. On screen: a swarm of AI "minds" whose doubling curve climbs (0-20 s), then I. J. Good's 1965 page, where "intelligence
+explosion" is highlighted at about 22 s.
+
+THE IDEA: a convergence crescendo in the spirit of the THX "Deep Note" (many voices drifting from chaos into one huge chord), but
+ORIGINAL: do not copy its pitches, chord, timbre or timeline (it is trademarked).
+- Start (3.0 s) with two low, close voices, slightly detuned, near-silent.
+- Each new "generation" adds a voice: at the narration's beats (3.0, 5.7, 9.5, 13.9, 15.9, then faster: 18.6, 19.6, 20.4, 21.1,
+  21.7, 22.2, 22.7, 23.1) a new voice enters at a random pitch in a narrow mid band, gliding. The gaps shrink, so voices pile up
+  faster: the takeoff.
+- The cluster swells and widens (rising and spreading over several octaves) from about 17 s.
+- At "explosion" (23.6 s) every voice converges onto one huge, open, consonant chord across five or six octaves (your
+  own choice of root and voicing), the peak of the build.
+- Hold it under "It is the idea behind what most people now call the singularity" (25.1-28.5 s), then let it thin out and decay
+  to nothing by 31.5 s.
+- Timbre: rich, slightly organic additive/subtractive synthesis (saws or bowed-string-like partials, slow vibrato per voice), dark
+  and huge, not sci-fi beeps; no drums, no melody.
+
+UNDER THE VOICE: the narration never stops, so the build lives in the lows (<250 Hz) and highs (>4 kHz) with a gentle dip
+1-4 kHz whenever a word is spoken. Its loudest moment lands in the short gap between "explosion" and "It is the idea" (24.3-25.0 s). Peaks: -8 dBFS at the
+chord, -28 dBFS at the start, nothing above -1 dBTP.
+
+DELIVERABLES: crescendo.wav (48 kHz, 24-bit, stereo, exactly 32.5 s from the segment's first frame, music only), stems
+(low bed / voices / high shimmer) if possible, a muxed preview with the narration, the code, a report with the time of each
+voice entry and the chord's peak.
+```
+
+---
+
+## Run 3 · The mechanical reel (exploded solar panel + robot-joint actuator)
+
+**Attach:** `mech_reel.mp4`, `mech_segments.csv`, `mech_cues.csv` (I will send these after Part Four renders, around 12:30 am EST).
+
+```
+You are a film sound designer and an audio programmer. Make the Foley for two exploded-view shots (attached reel, 24 fps, a
+2-pop 2.0 s before each segment; the audio is narration for reference only, never return it). Build the sound in code, render,
+mux, listen, fix; do not ask questions; list assumptions.
+
+1. A solar panel opens into its layers and turns (aluminium frame, glass, EVA sheets, cells, backsheet, junction box). Each layer
+   separating: a soft, precise slide and a faint lift-off (glass: a low smooth "shhh" with a tiny high tick; the frame: a light
+   aluminium tick). Gentle, studio-quiet, like a premium product film.
+2. A robot-joint actuator comes apart along its axis while turning (finned aluminium housing, frameless motor, strain-wave gear,
+   cross-roller bearing, encoder, battery cell, screws). On "motors" the motor half opens, on "gearboxes" the gear half, on
+   "batteries" the cell slides in, all apart by "sensors": machined-metal slides, small bearing clicks, a soft magnetic
+   "thunk" as the rotor leaves the stator, screws backing out (tiny ticks), the cell's smooth slide.
+mech_cues.csv gives the frame each part starts and stops moving (from the render's own data). Every sound lands on its frame.
+Dry, close, quiet, under the narration (keep it out of 1-4 kHz when words are spoken). No music, no whooshes bigger than the
+parts. Deliverables: one WAV per segment (48 kHz, 24-bit, exactly the segment's length), stems if possible, a muxed preview,
+the code, a report.
+```
