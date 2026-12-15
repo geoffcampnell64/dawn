@@ -64,7 +64,8 @@ export const Timeline: React.FC<{win: [number, number]; year: number; events: TL
     {events.filter((e) => e.op > 0 && inWin(e.y)).map((e, i) => <g key={i} opacity={e.op}>
       <rect x={X(e.y) - 5} y={AX.y - 5} width={10} height={10} fill={e.c} />
       {/* QA 12 Dec: 64 px side margins (were 24) */}
-      {e.top && <text x={Math.min(1856 - 7.2 * e.top.length, Math.max(64 + 7.2 * e.top.length, X(e.y)))} y={AX.y - 50} fill={e.c} fontFamily={F_MACHINE} fontSize={24} textAnchor="middle">{e.top}</text>}
+      {e.top && <text x={Math.min(1856 - 7.2 * e.top.length, Math.max(64 + 7.2 * e.top.length, X(e.y)))} y={AX.y - 50} fill={e.c} fontFamily={F_MACHINE} fontSize={24} textAnchor="middle"
+        stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}>{e.top}</text>}   {/* QA phase 0 (15 Dec): black keyline: the label sits over the orange cubes (A03 1900-2026) */}
       {e.bottom && <text x={X(e.y)} y={AX.y - 22} fill={VC.steel} fontFamily={F_MACHINE} fontSize={20} textAnchor="middle">{e.bottom}</text>}
     </g>)}
     {/* the playhead */}

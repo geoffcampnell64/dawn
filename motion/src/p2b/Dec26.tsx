@@ -18,7 +18,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {C, F_MACHINE} from '../lib/theme';
 import {PaperTable} from '../lib/paperTable';
-import {Caption, EMB, Lab, MIST, STEEL, WHITE, cue, smooth, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, Lab, MIST, STEEL, WHITE, calFront, cue, smooth, u01, useCanvas, useT} from './kit';
 import {ModelBox} from './Testing';
 
 const L = 2330;
@@ -32,7 +32,6 @@ const camOn = (p: {x: number; y: number}, px: number, py: number, sx: number, sy
 const X0 = 1170, STEP = 152, PW = 136, PH = 150, DAYS = 30;   // QA 12 Dec: 1130 -> 1170 and source plates max 680 wide, clear of the page edge
 const R1 = 250, R2 = 640;
 const START1 = 20, WAIT1 = 42;                                     // planned start: day 21 of the November page (illustrative); 6 weeks
-const frontX = (x0: number, d: number) => { const m = Math.floor(d / 30), r = d - 30 * m; return x0 + m * STEP + 5 + Math.ceil(r / 5) * 21; };
 
 export const Delay: React.FC = () => {
   const AT = useMemo(DELAY_AT, []), t = useT(AT);
@@ -42,8 +41,8 @@ export const Delay: React.FC = () => {
   const onP20 = c.anth + 0.05, toP21 = c.also + 0.75;                    // camera: cover -> p.20 -> p.21
   const panel = smooth(u01(t, onP20 - 0.1, onP20 + 0.5));
   const r2 = smooth(u01(t, c.also - 0.1, c.also + 0.4));
-  const fill1 = Math.floor(WAIT1 * u01(t, c.least - 0.1, c.weeks + 0.45));
-  const fill2 = Math.floor(14 * u01(t, c.fourteen, c.days + 0.3));
+  const fill1f = WAIT1 * u01(t, c.least - 0.1, c.weeks + 0.45), fill1 = Math.floor(fill1f);
+  const fill2f = 14 * u01(t, c.fourteen, c.days + 0.3), fill2 = Math.floor(fill2f);
   const step = smooth(u01(t, c.improve - 0.1, c.improve + 0.4));
   const canvas = useCanvas((ctx) => {
     if (panel <= 0) return;
@@ -64,11 +63,12 @@ export const Delay: React.FC = () => {
     };
     // row 1: Nov, Dec, Jan; the 42 days from the planned start
     for (let m = 0; m < 3; m++) page(X0 + m * STEP, R1, (d) => { const k = m * 30 + d; return k >= START1 && k < START1 + fill1; }, panel, m === 0 || START1 + fill1 > m * 30);
-    marker(frontX(X0, START1 + fill1), R1, panel);
+    // QA phase 0 (16 Dec): both markers glide on the fill front (kit calFront), landing where the stepped ones rested
+    marker(calFront(X0, STEP, START1 + fill1f, START1, START1 + WAIT1, X0 - 14), R1, panel);
     // row 2: one page; the first 14 days of each new model
     page(X0, R2, (d) => d < fill2, r2, true);
-    const m0 = X0 + 5 + Math.ceil(fill2 / 5) * 21, mx = m0 + step * (X0 + PW + 14 - m0);
-    marker(fill2 > 0 ? mx : X0 - 2, R2, r2);
+    const m0 = calFront(X0, STEP, fill2f, 0, 14, X0 - 2), mx = m0 + step * (X0 + PW + 14 - m0);
+    marker(mx, R2, r2);
   }, [t], true);
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const done1 = a(c.weeks + 0.35, 0.3), done2 = a(c.days + 0.2, 0.3);
@@ -95,7 +95,7 @@ export const Delay: React.FC = () => {
     cam={[{t: AT, ...FCW, k: KC}, {t: onP20 - 0.1, ...FCW, k: KC}, {t: onP20 + 0.45, ...F20, k: KD}, {t: toP21, ...F20, k: KD}, {t: toP21 + 0.6, ...F21, k: KD}, {t: AT + 30, ...F21, k: KD}]}>
     {canvas}
     {['Nov 2026', 'Dec 2026', 'Jan 2027'].map((m, i) => <Lab key={m} x={X0 + i * STEP + PW / 2} y={R1 + 3} t={m} size={22} mono center c={i === 0 || START1 + fill1 > i * 30 ? WHITE : MIST} o={panel} />)}
-    <Lab x={frontX(X0, START1 + fill1)} y={R1 + PH + 22} t={fill1 > 0 ? 'now: January 2027' : 'planned: November 2026'} size={22} mono c={C.machine_cool} o={panel} center />
+    <Lab x={calFront(X0, STEP, START1 + fill1f, START1, START1 + WAIT1, X0 - 14)} y={R1 + PH + 22} t={fill1 > 0 ? 'now: January 2027' : 'planned: November 2026'} size={22} mono c={C.machine_cool} o={panel} center />
     <Lab x={X0 + PW / 2} y={R2 + 3} t="days 1-30" size={22} mono center c={WHITE} o={r2} />
     {/* v8 (paper survey B17 leftover): over the white cover and p.20 the caption gets the credit's faint dark plate, which fades out as the
         panel's shade comes in behind it */}

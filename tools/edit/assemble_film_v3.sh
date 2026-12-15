@@ -21,8 +21,11 @@
 #   CONTRAST=1         (default with ASTRA=1) after the mix, writes the background stem (everything but the narration) to
 #                      Dawn_<stamp>_background.flac and runs tools/edit/contrast_check.py (voice = the joined section audio) BEFORE loudness
 #                      normalisation (one linear gain on the whole mix: contrast unchanged). The report goes into the manifest; it never
-#                      blocks delivery (Geoff reads it). CONTRAST_EXCEPT=<json> is passed as --except.
-#   MUSIC_PRE length:  checked against the film length from the manifest: >0.05 s off is logged, >0.5 s stops (MUSIC_LEN_FORCE=1 overrides).
+#                      blocks delivery (Geoff reads it). CONTRAST_EXCEPT=<json>: exempt spans, [section, from_s, to_s, reason]
+#                      (section-local; or [start, end, reason] in film s), converted by tools/edit/mix_windows.py and passed as --except.
+#   ASTRA_TRIMS=<json> per-window level trims of the Astra stems: [stem (gfx|broll|room), section, from_s, to_s, dB, note], section-local
+#                      on the film's clock, full trim inside the window, 0.5 s ramps outside it (tools/edit/mix_windows.py; v8: review/v8/mix_trims_v8.json).
+#   MUSIC_PRE length:  checked against the film length from the manifest: >0.05 s off is logged, >MUSIC_LEN_TOL (0.5) s stops (MUSIC_LEN_FORCE=1 overrides).
 #   Every stem is stored as FLAC (lossless) as soon as it is built, to keep disk use down (each WAV is ~750 MB).
 #   Dry run (no new renders, no encode): MANIFEST_IN=<manifest> takes the section files and lengths from that manifest (audio files allowed),
 #   FILM_OUT=<dir> writes there instead of renders/FILM, DRY_RUN=1 stops after the stems, the background, the voice and the contrast check.
@@ -74,7 +77,7 @@ if [ -n "${MUSIC_CUES:-}" ]; then
     ffmpeg -v error -y -i "$MUSIC_PRE" -c:a flac $OUT/_music_$stamp.flac; echo "music: prebuilt $MUSIC_PRE" >> $OUT/manifest_$stamp.txt
     ML=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT/_music_$stamp.flac | tr -d ',[:space:]')
     MD=$(python3 -c "print(round($ML-$T,4))"); echo "music length $ML s, film $T s (diff $MD s)" | tee -a $OUT/manifest_$stamp.txt
-    if python3 -c "import sys; sys.exit(0 if abs($MD) > 0.5 else 1)" && [ "${MUSIC_LEN_FORCE:-0}" != 1 ]; then
+    if python3 -c "import sys; sys.exit(0 if abs($MD) > ${MUSIC_LEN_TOL:-0.5} else 1)" && [ "${MUSIC_LEN_FORCE:-0}" != 1 ]; then
       echo "STOP: MUSIC_PRE is $MD s off the film length: built on other section lengths? (MUSIC_LEN_FORCE=1 to go on)" | tee -a $OUT/manifest_$stamp.txt; exit 1
     elif python3 -c "import sys; sys.exit(0 if abs($MD) > 0.05 else 1)"; then echo "WARNING: music length differs from the film by $MD s" | tee -a $OUT/manifest_$stamp.txt; fi
   else python3 -I tools/edit/music_track.py $OUT/manifest_$stamp.txt "$MUSIC_CUES" $OUT/_music_$stamp.wav --target ${MUSIC_TARGET:-18} | tee -a $OUT/manifest_$stamp.txt
@@ -100,13 +103,21 @@ if [ "$ASTRA" = 1 ]; then
     grep -E '^(missing|warning)|sound in the 2-pop|ends .* before' $OUT/_astra_$1_$stamp.log | sed "s/^/  astra $1: /" | tee -a $OUT/manifest_$stamp.txt || true
     to_flac $w
   done
-  add_stem $OUT/_astra_gfx_$stamp.flac ag0 "volume=${ASTRA_GFX_DB:-3}dB"
+  TG=""; TB=""; TR=""
+  if [ -n "${ASTRA_TRIMS:-}" ]; then   # a broken trims file stops the run (set -e)
+    echo "astra trims: $ASTRA_TRIMS (section-local windows, 0.5 s ramps outside each window)" >> $OUT/manifest_$stamp.txt
+    TG=$(python3 -I tools/edit/mix_windows.py trims $OUT/manifest_$stamp.txt "$ASTRA_TRIMS" gfx 2>> $OUT/_trims_$stamp.log)
+    TB=$(python3 -I tools/edit/mix_windows.py trims $OUT/manifest_$stamp.txt "$ASTRA_TRIMS" broll 2>> $OUT/_trims_$stamp.log)
+    TR=$(python3 -I tools/edit/mix_windows.py trims $OUT/manifest_$stamp.txt "$ASTRA_TRIMS" room 2>> $OUT/_trims_$stamp.log)
+    sed 's/^/  /' $OUT/_trims_$stamp.log | tee -a $OUT/manifest_$stamp.txt; rm -f $OUT/_trims_$stamp.log
+  fi
+  add_stem $OUT/_astra_gfx_$stamp.flac ag0 "volume=${ASTRA_GFX_DB:-3}dB${TG:+,$TG}"
   if [ $DUCK = 1 ]; then   # the duck keys on the graphics stem only (never on B-roll or room)
     FX="$FX;[ag0]asplit=2[ag][agsc];[mu0][agsc]sidechaincompress=threshold=0.00316:ratio=${DUCK_RATIO:-1.4}:attack=60:release=900:level_sc=1[mu]"
     echo "music duck: under the Astra graphics stem, threshold -50 dBFS, ratio ${DUCK_RATIO:-1.4}, attack 60 ms, release 900 ms" >> $OUT/manifest_$stamp.txt
   else FX="$FX;[ag0]anull[ag]"; fi
-  add_stem $OUT/_astra_broll_$stamp.flac br "volume=${ASTRA_BROLL_DB:-0}dB"
-  add_stem $OUT/_astra_room_$stamp.flac rt "volume=${ASTRA_ROOM_DB:-0}dB"
+  add_stem $OUT/_astra_broll_$stamp.flac br "volume=${ASTRA_BROLL_DB:-0}dB${TB:+,$TB}"
+  add_stem $OUT/_astra_room_$stamp.flac rt "volume=${ASTRA_ROOM_DB:-0}dB${TR:+,$TR}"
   XS="$XS[ag][br][rt]"
 fi
 if [ $XN -gt 0 ]; then
@@ -120,7 +131,9 @@ if [ "$CONTRAST" = 1 ] && [ $XN -gt 0 ]; then
   nice -n 5 ffmpeg -v error -y "${inputs[@]}" -filter_complex "${FX};${XS}amix=inputs=$XN:normalize=0:duration=longest,atrim=0:$T[bg]" -map "[bg]" -c:a flac -sample_fmt s32 $BG
   nice -n 5 ffmpeg -v error -y "${inputs[@]}" -filter_complex "${fa}${acat}concat=n=$n:v=0:a=1[vo]" -map "[vo]" -c:a flac -sample_fmt s32 $VO
   echo "background stem: $BG (pre-loudnorm; the mix's loudnorm is one linear gain)" | tee -a $OUT/manifest_$stamp.txt
-  CE=(); [ -n "${CONTRAST_EXCEPT:-}" ] && CE=(--except "$CONTRAST_EXCEPT")
+  CE=(); if [ -n "${CONTRAST_EXCEPT:-}" ]; then   # section-local rows are converted to film time on this manifest
+    python3 -I tools/edit/mix_windows.py except $OUT/manifest_$stamp.txt "$CONTRAST_EXCEPT" $OUT/_except_$stamp.json 2>&1 | sed 's/^/  contrast /' | tee -a $OUT/manifest_$stamp.txt
+    CE=(--except $OUT/_except_$stamp.json); fi
   echo "contrast (tools/edit/contrast_check.py, voice = section audio, background = all other stems; report only, never blocks):" >> $OUT/manifest_$stamp.txt
   { python3 -I tools/edit/contrast_check.py $VO $BG "${CE[@]}" || echo "contrast: FAIL spans listed above (not blocking; for Geoff)"; } | sed 's/^/  /' | tee -a $OUT/manifest_$stamp.txt
   [ "${KEEP_VOICE:-0}" = 1 ] || rm -f $VO

@@ -12,10 +12,22 @@ import lines from '../../../vo/P2/lines.json';
 export const P2A_END = lines.lines.find((l) => l.line === 'L47')!.start;     // 229.627 (12 Dec paced; 221.883 before)
 export const P2A_FRAMES = Math.round(P2A_END * FPS);
 
+// QA phase 0 (16 Dec): monotone cubic (Fritsch-Carlson / PCHIP) through the same word anchors instead of straight segments. The
+// segments' speeds differ (P2-008: 0.71, 1.25, 0.88, 0.94, 0.80, 1.05 ...), so a move spanning an anchor changed speed in one frame:
+// the N19 pull-back went 33.3 > 33.8 > 31.1 > 32.0 and 24.0 > 22.4 > 25.7 > 21.8 px/frame at the anchors on "never" and "be". The
+// curve still passes through every anchor (every word lands where it did) and its speed is continuous.
 const warp = (w: [number, number][], t: number) => {
   let i = 0; while (i < w.length - 2 && t > w[i + 1][0]) i++;
-  const [a0, b0] = w[i], [a1, b1] = w[i + 1];
-  return b0 + (b1 - b0) * Math.max(0, Math.min(1, (t - a0) / (a1 - a0)));
+  const [a0, b0] = w[i], [a1, b1] = w[i + 1], h = a1 - a0, u = Math.max(0, Math.min(1, (t - a0) / h));
+  const d = (k: number) => (w[k + 1][1] - w[k][1]) / (w[k + 1][0] - w[k][0]);
+  const m = (k: number) => {                                                  // PCHIP tangent at anchor k
+    if (k === 0) return d(0); if (k === w.length - 1) return d(k - 1);
+    const d0 = d(k - 1), d1 = d(k); if (d0 * d1 <= 0) return 0;
+    const h0 = w[k][0] - w[k - 1][0], h1 = w[k + 1][0] - w[k][0], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0;
+    return (w1 + w2) / (w1 / d0 + w2 / d1);
+  };
+  const u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * b0 + (u3 - 2 * u2 + u) * h * m(i) + (-2 * u3 + 3 * u2) * b1 + (u3 - u2) * h * m(i + 1);
 };
 const Warped: React.FC<{sh: Shot}> = ({sh}) => {
   const f = useCurrentFrame(), w = sh.w!, oa = w[0][1], ob = w[w.length - 1][1], C = sh.C;
