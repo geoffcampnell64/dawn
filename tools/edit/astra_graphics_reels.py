@@ -51,7 +51,10 @@ EL_TO_ASTRA = {('SECTION-B', 18.96), ('P2A', 136.12), ('P2A', 189.53), ('P2B', 4
                ('P4', 13.33), ('P4', 29.07), ('P6', 91.00), ('SECTION-B', 60.25)}
 PAPER_RX = re.compile(r'on the table|camera moves to p\.|camera to p\.|time horizon 1\.1 page|down the page|pans to the (nsa|labs|companies)|'
                       r'lifts? off (the page|as a slip)|drops onto its date|highlighter|charter|clause|ballot|letter|signature|'
-                      r'ticks: |the four domestic clauses|record \(paper\)', re.I)
+                      r'ticks?: |the four domestic clauses|record \(paper\)|the x goes in the box|ticks the other', re.I)
+# words and numbers landing on screen: silent by design (the voice carries them; a tick on every label would be busy)
+TEXT_RX = re.compile(r'^"[^"]+"( figure)? (lands|snaps in|wipes in|counts in)|^"[^"]+" share meter|\blabels?\b|tags? lands?|\bbracket\b|'
+                     r'title card in|names land|gap label|lands at the head|record marked|^bracket', re.I)
 OVER_BROLL_RX = re.compile(r'overlay on broll|overlay on footage|label over broll|move on photo', re.I)
 WORLDS = {
     'cubes':    'Work cubes and solid blocks: voxels, cubes, discs, halls, ore blocks, squares, pills that stack and settle',
@@ -60,17 +63,17 @@ WORLDS = {
     'maps':     'Maps, Earth and camera flights: maps, globe, heat layers, zooms, the solar system',
     'machines': 'Machines and science renders: robot arms, production lines, chips and dies, plasma, cells, tanks, vials, satellites'}
 KW = [('maps', r'\bmap\b|world|earth|globe|continent|orbit|planet|\bsun\b|moon|terrain|europe|asia|china|india|pakistan|bangladesh|'
-               r'phoenix|new guinea|solar system|heliopause|cities|launch sites|hubs|clusters|stations|wastewater sensor|airport'),
+               r'phoenix|new guinea|solar system|heliopause|cities|launch sites|hubs|clusters|stations|wastewater sensor|airport|terminator|pacific'),
       ('machines', r'robot|\barms?\b|kuka|actuator|\bchip|\bdies?\b|laser|plasma|coil|magnet|tank|bubble|melt|anode|vial|servicer|'
                    r'satellite|sensor box|gauge|molecule|protein|helic|virion|dna|brain|tomogram|virtual cell|catalyst|perovskite|atom|'
-                   r'interferometer|wafer|via|copper|cooling channels|reactor|lamp|camera on its bracket|production line|cage'),
+                   r'interferometer|wafer|via|copper|cooling channels|reactor|camera on its bracket|production line|cage'),
       ('cubes', r'cube|voxel|block|square|disc|\bhalls?\b|seats|pills?\b|bale'),
       ('minds', r'mind|network|relay|generation|lattice|thread|creature|tentacle|swarm|node|tree|branch|cohort|query|copies|trace|'
                 r'drift|wall of|cards')]
 SID_WORLD = {**{k: 'cubes' for k in ('voxel_pour', 'cube_settle', 'voxel_flight', 'cube_cascade', 'cube_land', 'grit_crunch', 'token_stack', 'pill_cascade')},
              **{k: 'minds' for k in ('relay_click', 'shimmer', 'data_shimmer', 'network_pulse', 'pulse_low', 'clamp_snap')},
              **{k: 'machines' for k in ('servo', 'bubbling_flow', 'vial_clink')},
-             **{k: 'maps' for k in ('air_whoosh', 'air_whoosh_soft', 'air_whoosh_long')}}
+             **{k: None for k in ('air_whoosh', 'air_whoosh_soft', 'air_whoosh_long')}}   # camera moves: no vote unless a keyword says
 
 def world_of(text, sid):
     t = text.lower()
@@ -91,10 +94,23 @@ def load_events():
             elif 'left silent on purpose' in note or 'burst_tick' in note: e['cls'] = 'skip:designed'
             elif OVER_BROLL_RX.search(note): e['cls'] = 'broll-overlay'
             elif (sec, t) in EL_TO_ASTRA: e['cls'] = 'astra'
+            elif TEXT_RX.search(text): e['cls'] = 'silent-text'
             elif r['sound_id'] in EL_IDS or PAPER_RX.search(text): e['cls'] = 'el-paper'
             else: e['cls'] = 'astra'
             e['world'] = world_of(text, r['sound_id'])
             ev.append(e)
+    # an event that sits on B-roll (a graphic laid over footage, or a spotting time inside a footage shot) is cut back to the part
+    # of it that is clear of the footage, or dropped (B-roll gets no Astra sound)
+    for e in ev:
+        if e['cls'] != 'astra': continue
+        a, b = e['t'], e['t'] + e['d']
+        for x in ev:
+            if x['section'] == e['section'] and x['cls'] == 'broll':
+                xa, xb = x['t'], x['t'] + x['d']
+                if xa <= a < xb: a = xb
+                if xa < b <= xb: b = xa
+        if b - a < 0.25: e['cls'] = 'broll-overlay'
+        elif a != e['t']: e['d'] = round(b - a, 3); e['t'] = round(a, 3); e['note'] += '; start moved to the end of the footage'
     return ev
 
 def segments(ev):
@@ -111,7 +127,7 @@ def segments(ev):
             for wa, wb in walls:            # trim the handles back from B-roll / excluded windows
                 if wb <= e['t'] + 0.05 and wb > a: a = wb
                 if wa >= e['t'] + e['d'] - 0.05 and wa < b: b = wa
-            a = max(a, 0.0); b = min(b, SECS[sec]['dur'])
+            a = max(a, 0.0, cur['b'] if cur else 0.0); b = min(b, SECS[sec]['dur'])
             if cur and a - cur['b'] < MERGE_GAP and not any(wa < a and wb > cur['b'] or (cur['b'] <= wa < a) for wa, wb in walls):
                 cur['b'] = max(cur['b'], b); cur['ev'].append(e)
             else:
@@ -120,8 +136,9 @@ def segments(ev):
         s['a'] = round(round(s['a'] * FPS) / FPS, 4); s['b'] = round(round(s['b'] * FPS) / FPS, 4)
         s['el'] = [e for e in ev if e['section'] == s['section'] and e['cls'] == 'el-paper' and s['a'] <= e['t'] < s['b']]
         c = {}
-        for e in s['ev']: c[e['world']] = c.get(e['world'], 0) + 1
-        s['world'] = max(c, key=lambda k: (c[k], k == 'charts'))
+        for e in s['ev']:
+            if e['world']: c[e['world']] = c.get(e['world'], 0) + 1
+        s['world'] = max(c, key=lambda k: (c[k], k == 'charts')) if c else 'charts'
     return out
 
 def plan():
