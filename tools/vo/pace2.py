@@ -178,6 +178,18 @@ class Take:
         i, j = max(rr, key=lambda z: z[1] - z[0])
         return float(self.Et[m[i]]) - 0.005, float(self.Et[m[j - 1]]) + 0.005
 
+    def is_breath(self, br):
+        """an inhalation, not a consonant: >= 100 ms, peak <= -34 dB and median <= -38 dB (10 ms level, 200 Hz high-passed).
+        Word-final /sh/ /s/ /dz/ and aspirated /t/ look breath-like to the frame detector but are 15-20 dB louder."""
+        m = (self.Et >= br[0]) & (self.Et <= br[1])
+        return br[1] - br[0] >= 0.10 and m.any() and self.El[m].max() <= -34 and float(np.median(self.El[m])) <= -38
+
+    def clear(self, t0, t1, skip=None):
+        """True if nothing in [t0, t1] (except the breath `skip`) is above -42 dB: a stretch that may be replaced by tone"""
+        m = (self.Et >= t0) & (self.Et <= t1) & (self.El > -42)
+        if skip is not None: m &= ~((self.Et >= skip[0] - 0.005) & (self.Et <= skip[1] + 0.005))
+        return not m.any()
+
     def cuts(self, t0, t1):
         m = self.cut_ok & (self.Et >= t0) & (self.Et <= t1)
         return [float(t) for t in self.Et[m]]
@@ -244,7 +256,8 @@ def find_pauses(tk, W):
         if o_ <= 0:   # the alignment runs late (up to 0.6 s): a real pause (>= 150 ms quiet, or a breath) goes to the boundary
             k = min(range(1, len(W)), key=lambda kk: abs(W[kk][1] - b))   # whose next word starts nearest its end
             o_ = 0.001 if (q.sum() >= 15 or br) else 0.0
-        pauses.append(dict(a=a, b=b, k=k - 1, ov=o_, breath=tk.trim(max(br, key=lambda z: z[1] - z[0])) if br else None))
+        brt = tk.trim(max(br, key=lambda z: z[1] - z[0])) if br else None
+        pauses.append(dict(a=a, b=b, k=k - 1, ov=o_, breath=brt if brt and tk.is_breath(brt) else None))
     best = {}
     for p in pauses:      # one pause per word boundary (the longest overlapping one); others (stop closures) are left alone
         if p['ov'] > 0 and (p['k'] not in best or p['b'] - p['a'] > best[p['k']]['b'] - best[p['k']]['a']): best[p['k']] = p
@@ -367,6 +380,7 @@ def repace_line(x, W, key, drop_tail_breath):
         if not cand and not br:
             rec['action'] = 'no quiet point: untouched'; rec['new'] = rec['old']; recs.append(rec); continue
         c1, c2 = (cand[0], cand[-1]) if cand else (None, None)
+        if cand and not br: c2 = max(u for u in cand if tk.clear(c1, u))     # never replace a sound (a consonant) with tone
         if br and near_end and d * 1000 > RULES['midphrase_max']:
             # TTS hesitation before the last 1-3 words: drop the breath here (only if it sits between two cut points) and
             # carry it to the next sentence pause
@@ -374,6 +388,10 @@ def repace_line(x, W, key, drop_tail_breath):
             if not (cand and c1 < b0 - 0.005 and c2 > b1 + 0.005):
                 rc = tk.relaxed(a, b); pr = [u for u in cand + rc if u < b0 - 0.005]; po = [u for u in cand + rc if u > b1 + 0.005]
                 if pr and po: c1, c2 = min(pr), max(po); rec['tier'] = 'relaxed'
+            if c1 is not None and c1 < b0 - 0.005 and c2 > b1 + 0.005:          # the tone may only replace silence + the breath
+                ok1 = [u for u in sorted(set(cand + tk.relaxed(a, b))) if u < b0 - 0.005 and tk.clear(u, b0)]
+                ok2 = [u for u in sorted(set(cand + tk.relaxed(a, b))) if u > b1 + 0.005 and tk.clear(b1, u)]
+                c1, c2 = (ok1[0], ok2[-1]) if ok1 and ok2 else (None, None)
             if c1 is not None and c1 < b0 - 0.005 and c2 > b1 + 0.005:
                 carry = tk.x[int((b0 - 0.01) * SR):int((b1 + 0.01) * SR)].copy()
                 T = RULES['midphrase_target'] / 1000; br = None; rec['action'] = 'hesitation closed, breath moved to next sentence'
@@ -398,6 +416,8 @@ def repace_line(x, W, key, drop_tail_breath):
             if not pre:                              # breath glued to the word before: the dip between them, if a real one
                 u, lv = glued_dip(tk, a, b0)
                 if u is not None: pre = [u]; rec['tier'] = f'glued breath, dip {lv:.0f} dB'
+            if pre: pre = [u for u in pre if tk.clear(u, pre[-1])]           # replaced stretches hold no sound
+            if post: post = [u for u in post if tk.clear(post[0], u)]
             gap_after = b - b1; post_t = float(np.clip(gap_after, *(np.array(RULES['breath_post']) / 1000)))
             cut_after = bool(post) and abs(gap_after - post_t) > 0.01
             post_new = post_t if cut_after else gap_after
@@ -428,13 +448,14 @@ def repace_line(x, W, key, drop_tail_breath):
     end = len(x) / SR; moved = None
     if drop_tail_breath and tail_from is not None:
         F = tk.F
-        br = [(F['t'][i] - 0.0125, F['t'][j - 1] + 0.0125) for i, j in runs(F['breathy'] & (F['t'] > tail_from), 12, 2)]
+        br = [tk.trim((F['t'][i] - 0.0125, F['t'][j - 1] + 0.0125)) for i, j in runs(F['breathy'] & (F['t'] > tail_from), 12, 2)]
+        br = [z for z in br if tk.is_breath(z)][:1]
         cand = [u for u in tk.cuts(tail_from, end) if br and u < br[0][0]]
         tier = None
         if br and not cand:
             u, lv = glued_dip(tk, tail_from, br[0][0])
             if u is not None: cand = [u]; tier = f'glued breath, dip {lv:.0f} dB'
-        if br and cand and cand[0] > B.pos + 0.02:
+        if br and cand and cand[0] > B.pos + 0.02 and tk.clear(cand[0], end, skip=br[0]):
             b0, b1 = br[0]; moved = x[int((b0 - 0.01) * SR):int((b1 + 0.01) * SR)].copy()
             B.o(B.pos, cand[0]); B.t(end - cand[0]); B.pos = end
             recs.append(dict(k=len(W) - 1, after=W[-1][0], before='$', kind='line end', t=round(b0, 3), old=round(end - tail_from, 3),

@@ -7,7 +7,7 @@ Per Part, before (vo/) and after (vo_staging/):
   stutters      before = the audit's stutter/breath-split/mid-name events (vo_suspects.csv); after = splices that cut into
                 sound (source level > -45 dB at the cut) + short sound bursts (< 80 ms, > -40 dB) that an edit left stranded
                 (a splice within 250 ms after the burst). Bursts with no edit near them are the takes' own (plosive releases).
-  trailing      s5 rule: a breath whose gap to the next sound is > 200 ms and longer than its gap to the previous speech
+  trailing      s5 rule (inhalations only: peak <= -34 dB, median <= -38 dB): a breath whose gap to the next sound is > 200 ms and longer than its gap to the previous speech
                 (titles, copied unchanged, not counted after).
   pauses        sentence / clause pauses (acoustic, breath included) and the line gaps.
   clicks        sample step (max |x[n]-x[n-1]|) within +-10 ms of every edit, dBFS; s5's whole-file click count.
@@ -69,7 +69,11 @@ def stats(x, splices=()):
             if nxt and (nxt[0] - j) * 0.01 >= 0.15: bursts.append((float(F['t'][i]), float(F['t'][j - 1])))
     made = [b for b in bursts if any(b[0] - 0.03 <= s <= b[1] + 0.25 for s in splices)]   # candidates; checked against the source
     trail = []
-    for e in ev:
+    Et, El = pace2.fine_level(x)
+    def inhale(e):   # pace2's rule: word-final /sh/ /s/ /dz/ and aspirated /t/ look breath-like to s5 but are 15-20 dB louder
+        m = (Et >= e['t0']) & (Et <= e['t1'])
+        return m.any() and El[m].max() <= -34 and float(np.median(El[m])) <= -38
+    for e in [e for e in ev if inhale(e)]:
         aft = F['t'][(F['t'] > e['t1']) & sm0]; bef = F['t'][(F['t'] < e['t0']) & sm]   # next sound of any length: a short
         # first syllable ("a-" of "approves") is the onset the breath leads, though s5's 80 ms speech runs skip it
         ga = float(aft[0] - e['t1']) if len(aft) else 9.0; gb = float(e['t0'] - bef[-1]) if len(bef) else 9.0
