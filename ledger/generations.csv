@@ -308,3 +308,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,AUD-12,elevenlabs-api,music_v2_5,aud_12.json (14 s),no cost header,pending
 2026-12-15,AUD-13,elevenlabs-api,music_v2_5,aud_13.json (14 s),no cost header,pending
 2026-12-15,AUD-14,elevenlabs-api,music_v2_5,aud_14.json (15 s),no cost header,pending
+2026-12-15,P2-1-pilot,elevenlabs-api,music_v2_5,P2-1_pilot.json (63 s),no cost header,pending

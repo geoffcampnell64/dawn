@@ -39,7 +39,7 @@ if a and a[0] == '--plan':
     spec = json.load(open(a[1])); y, sr = librosa.load(a[2], sr=22050, mono=True); t = 0.0
     for i, c in enumerate(spec['composition_plan']['chunks']):
         d = c['duration_ms'] / 1000; seg = y[int(t * sr):int((t + d) * sr)]; t += d
-        row(f"{spec['cue']} {spec.get('role', '')[:18]} {'ABC'[i]}", measure(seg, sr))
+        row(f"{spec['cue']} {spec.get('role', '')[:18]} {('ABC'[i] if len(spec['composition_plan']['chunks']) <= 3 else str(i + 1))}", measure(seg, sr))
 else:
     for f in a:
         y, sr = librosa.load(f, sr=22050, mono=True); row(f.split('/')[-1], measure(y, sr))
