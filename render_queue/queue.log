@@ -437,3 +437,7 @@
 06:21:43 start 9y1_P2B_v12
 06:32:50 machine restarted again 06:32; runner + keeper restarted
 06:32:50 start 9y1_P2B_v12
+06:35:53 done  9y1_P2B_v12
+06:35:53 start 9y2_P4_v16
+06:40:46 machine restarted again 06:40 (sleeps when the session idles); runner + keeper restarted; staying active until the film is done
+06:40:46 start 9y2_P4_v16
