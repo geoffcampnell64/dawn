@@ -102,7 +102,15 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
 };
 
 // ======================= P7-019b · what a craft at 650 AU sees, and the image it builds
-const CX = 960, CY = 540, RF = 300, RP = 0.8 * RF, RS = 232;          // the frame (= the image), the planet disc, the Sun as seen
+const CX = 960, CY = 540, RF = 300, RS = 232;                         // the frame (= the image), the Sun as seen
+// v8 fix (Geoff 15 Dec: "It should fully fit within the circle ... lined up nicely"): the planet's disc is concentric with the ring and
+// fills it, a small even margin inside the ring's line (was 0.8 of its radius, the png assumed centred). The disc's true centre and
+// radius in p7/sgl_planet.png (1024 px) were fitted to its lit limb (least squares, median residual 0.5 px): centre (514.7, 511.6), r 483.6.
+const MARGIN = 14, RP = RF - MARGIN;                                   // the planet disc's radius on screen
+const PNG_CX = 514.7 / 1024, PNG_CY = 511.6 / 1024, PNG_R = 483.6 / 1024;
+// draw the png so its disc sits at (cx, cy) with radius r
+const drawPlanet = (o: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, img: HTMLImageElement, cx: number, cy: number, r: number) => {
+  const w = r / PNG_R; o.drawImage(img, cx - PNG_CX * w, cy - PNG_CY * w, w, w); };
 const NG = 26;                                                         // the first scan: NG x NG positions across the image plane
 export const RingExo: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
@@ -118,8 +126,8 @@ export const RingExo: React.FC<{at: number}> = ({at}) => {
   // the planet at a given resolution: an n x n grid over the frame's square (disc centred, radius RP)
   const grids = useMemo(() => {
     if (!img) return null;
-    const at_n = (n: number) => { const c = new OffscreenCanvas(n, n), o = c.getContext('2d')!; const k = n / 2 * (RP / RF) / 0.94;   // drawn 2k wide, the png's disc radius is 0.47 x 2k
-      o.imageSmoothingQuality = 'high'; o.drawImage(img, n / 2 - k, n / 2 - k, 2 * k, 2 * k); return {c, d: o.getImageData(0, 0, n, n).data}; };
+    const at_n = (n: number) => { const c = new OffscreenCanvas(n, n), o = c.getContext('2d')!;
+      o.imageSmoothingQuality = 'high'; drawPlanet(o, img, n / 2, n / 2, n / 2 * (RP / RF)); return {c, d: o.getImageData(0, 0, n, n).data}; };
     return {scan: at_n(NG), passes: [52, 104, 208, 416].map(at_n)};
   }, [img]);
   const open = smooth(u01(t, C.photo - 0.3, C.photo + 0.5));            // the ring opens into the image frame
@@ -162,7 +170,7 @@ export const RingExo: React.FC<{at: number}> = ({at}) => {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(p < 4 ? grids.passes[p - 1].c : grids.passes[3].c, x0, y0, 2 * RF, 2 * RF);
       if (p < 4) { ctx.globalAlpha = smooth(f); ctx.drawImage(grids.passes[p].c, x0, y0, 2 * RF, 2 * RF); }
-      if (pass >= 4 && img) { ctx.globalAlpha = smooth(pass - 4); ctx.imageSmoothingEnabled = true; const k = RP / 0.94; ctx.drawImage(img, CX - k, CY - k, 2 * k, 2 * k); }
+      if (pass >= 4 && img) { ctx.globalAlpha = smooth(pass - 4); ctx.imageSmoothingEnabled = true; drawPlanet(ctx, img, CX, CY, RP); }
     }
     ctx.restore();
   }, [t, grids, img]);
