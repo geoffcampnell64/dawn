@@ -26,10 +26,12 @@ The music helps a viewer follow a 44-minute argument. It tells them how to feel 
 Cold open (done, cinematic) → Part One: curious, building, laying out for the crescendo → Part Two: the most risk-heavy Part → Part Three: wonder → Parts Four and Five: momentum → Part Six: weight → Ending: risk, then the motif in full on the landing.
 
 ## The ending rhymes with the opening (Geoff, 15 Dec)
-The last cue echoes the opener: the same key, palette and motif, so the film closes the circle. The tone changes for the call to action (L147: "the people you love", "use our voice in time"). The opener builds tension to a hit and then silence; the ending turns that warm and human, with fewer low tones and more open strings and organ. It stays open through "the coin is still in the air" and resolves the motif only as the coin lands, so the Astra landing and the last chord are one moment. Two ways to make the echo exact:
+The last cue echoes the opener: the same key, palette and motif, so the film closes the circle. The tone changes for the call to action (L147: "the people you love", "use our voice in time"). The opener builds tension to a hit and then silence; the ending turns that warm and human, with fewer low tones and more open strings and organ. It stays open through "the coin is still in the air" and resolves on the last line, before the final coin scene, which has no music. Two ways to make the echo exact:
 - **Reuse the opener's own audio:** an ElevenLabs passage from OPEN_score_v3 (its motif or title hit), re-edited into the end, with a new ElevenLabs cue leading into it. Guaranteed to rhyme.
 - **New cue written to rhyme:** the motif described in the plan and played in a new tone. Freer, but the echo may be looser.
-**Chosen (Geoff, 15 Dec): reuse the opener's music.** A new cue for L145–L147 lands on a passage of OPEN_score_v3 under the coin.
+**Chosen (Geoff, 15 Dec): reuse the opener's music.** A new cue for L145–L147 lands on a passage of OPEN_score_v3.
+
+**No music in the final coin scene (Geoff, 15 Dec).** COIN-END (the last 14.25 s) carries only its Foley (the Astra landing audio). The ending cue resolves on the last words of L147 and has faded out by the cut to the coin; music_track.py stops all music at that cut.
 
 ## Timing: plan and generate now, not after the final render
 The narration is locked after the re-pace, and every cue is timed to it (lines.json, words.json), not to the cuts. Picture fixes inside a section don't move the voice, so cues stay valid. Music is mixed at film assembly (as the Foley is), so re-rendering a section never needs new music. Only a narration change would move a cue, and then only that cue is redone.
