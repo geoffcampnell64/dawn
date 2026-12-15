@@ -14,7 +14,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {useLayoutEffect, useRef} from 'react';
 import {H as HH, W as WW} from '../lib/theme';
 import {onScreen} from '../credits';
-import {Credit, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
+import {Credit, SOURCE_PLATE, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 
 export const P2B_AT = (linesJson as {lines: {line: string; start: number}[]}).lines.find((l) => l.line === 'L47')!.start;   // 229.627 (12 Dec paced; 221.883 before)
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -51,11 +51,14 @@ export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      //
 // v8 credits (option B, 15 Dec): no grey box (`shade` is ignored); same faint small type as lib/Credit (60 %, receding to 45 %);
 // `credit` = a picture credit (photo, footage, agency): bottom-left in lib/Credit.
 export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean; since?: number; plate?: boolean; credit?: boolean}> = ({t, o = 1, c = '#C9C2B6', tr = false, top, maxW, hold = false, since, credit = false}) => {
+export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean; since?: number; plate?: boolean; credit?: boolean; back?: number}> = ({t, o = 1, c = '#C9C2B6', tr = false, top, maxW, hold = false, since, credit = false, back = 0}) => {
   const f = useCurrentFrame(), k = hold ? 1 : SOURCE_RECEDE(since ?? f / FPS);
   if (credit) return <Credit t={t} o={o} since={since} />;
-  return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
-    ...SOURCE_TYPE, lineHeight: 1.35, color: c, opacity: SOURCE_TYPE.opacity * o * k}}>{onScreen(t)}</div>;
+  const pos: React.CSSProperties = tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'};
+  const type: React.CSSProperties = {...SOURCE_TYPE, lineHeight: 1.35, color: c, opacity: SOURCE_TYPE.opacity * o * k};
+  // v8 (Geoff 15 Dec, paper survey B17 leftover): `back` (0-1) = the credit's faint dark plate behind a caption that sits over a white page
+  if (back > 0) return <div style={{position: 'absolute', ...pos, ...SOURCE_PLATE(back * o)}}><div style={type}>{onScreen(t)}</div></div>;
+  return <div style={{position: 'absolute', ...pos, ...type}}>{onScreen(t)}</div>;
 };
 // a direct label on footage (narrator voice). G9: top-left, where the chart titles sit (x 110, y 64); `y` kept for old calls
 export const Label: React.FC<{t: string; o?: number; y?: number}> = ({t, o = 1}) => (

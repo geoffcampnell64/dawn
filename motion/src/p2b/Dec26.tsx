@@ -73,6 +73,10 @@ export const Delay: React.FC = () => {
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const done1 = a(c.weeks + 0.35, 0.3), done2 = a(c.days + 0.2, 0.3);
   const F20 = camOn(P20, 212, 690, 70, 470), F21 = camOn(P21, 212, 1290, 70, 470), FC = camOn(CV, 212, 1100, 160, 520);
+  // v8 (Geoff 15 Dec, paper survey B17 leftover): the cover is framed a little wider and higher (k 1.0 -> KC, centre moved by FCD) so the
+  // whole cover head, logo to "December 10, 2026", sits between y ~50 and ~840 (house rule: nothing important below y 880; the date was
+  // at y ~1010). Same keyframe times, so nothing moves against the narration.
+  const KC = 0.78, FCD = {x: 180, y: 118}, FCW = {x: FC.x + FCD.x, y: FC.y + FCD.y};
   // v8 (Geoff 15 Dec, paper survey B18): the 14 Dec lift-out of "delay this training run by at least six weeks" is gone (it rose after
   // the narrator had moved on to "fourteen days"); the highlight and the calendar carry it
   return <PaperTable t={t} shade={panel} shadeAt={0.53}
@@ -88,12 +92,14 @@ export const Delay: React.FC = () => {
         {x: 835, y: 1336, w: 741, h: 41, t: c.using - 0.1, d: 0.7}, {x: 212, y: 1384, w: 818, h: 41, t: c.using + 0.6, d: 0.6}]}]}   // we will not apply that model … future frontier AI models.
     // v8 (Geoff 15 Dec, paper survey B17): the cover holds 0.45 s longer (the glide to p.20 now runs onP20 - 0.1 -> onP20 + 0.45; the first
     // p.20 stroke, on "delayed", still lands after the camera)
-    cam={[{t: AT, ...FC, k: 1.0}, {t: onP20 - 0.1, ...FC, k: 1.0}, {t: onP20 + 0.45, ...F20, k: KD}, {t: toP21, ...F20, k: KD}, {t: toP21 + 0.6, ...F21, k: KD}, {t: AT + 30, ...F21, k: KD}]}>
+    cam={[{t: AT, ...FCW, k: KC}, {t: onP20 - 0.1, ...FCW, k: KC}, {t: onP20 + 0.45, ...F20, k: KD}, {t: toP21, ...F20, k: KD}, {t: toP21 + 0.6, ...F21, k: KD}, {t: AT + 30, ...F21, k: KD}]}>
     {canvas}
     {['Nov 2026', 'Dec 2026', 'Jan 2027'].map((m, i) => <Lab key={m} x={X0 + i * STEP + PW / 2} y={R1 + 3} t={m} size={22} mono center c={i === 0 || START1 + fill1 > i * 30 ? WHITE : MIST} o={panel} />)}
     <Lab x={frontX(X0, START1 + fill1)} y={R1 + PH + 22} t={fill1 > 0 ? 'now: January 2027' : 'planned: November 2026'} size={22} mono c={C.machine_cool} o={panel} center />
     <Lab x={X0 + PW / 2} y={R2 + 3} t="days 1-30" size={22} mono center c={WHITE} o={r2} />
-    <Caption tr shade top={44} maxW={680} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" o={a(AT + 0.3)} since={t - AT - 0.3} />
+    {/* v8 (paper survey B17 leftover): over the white cover and p.20 the caption gets the credit's faint dark plate, which fades out as the
+        panel's shade comes in behind it */}
+    <Caption tr shade top={44} maxW={680} back={1 - panel} t="Anthropic, AI R&D Risk Update: December 2026 (10 Dec), pp. 20-21 · day cells: one page = 30 days; the November start day is illustrative" o={a(AT + 0.3)} since={t - AT - 0.3} />
   </PaperTable>;
 };
 

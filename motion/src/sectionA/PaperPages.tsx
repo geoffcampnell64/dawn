@@ -6,7 +6,7 @@ import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig
 import {ChartAeci} from './Charts';
 import {easeInOut, FPS} from '../lib/theme';
 import {onScreen} from '../credits';
-import {SOURCE_TYPE} from '../lib/Credit';
+import {SOURCE_PLATE, SOURCE_TYPE} from '../lib/Credit';
 import {HandHighlight, hlTwos} from '../lib/handHighlight';
 import {compClock} from './warpA';
 import {FLift, FPage, FGroup, Focus, FocusPage, FULL, LiftOut, NOPUNCH, TableDim, camTransform, focusAt, groupLines} from '../lib/paperFocus';
@@ -15,7 +15,7 @@ const PW = 1800, PH = 2330;
 type Hl = {x: number; y: number; w: number; h: number; t: number; d: number; xh?: number};     // page px; start and sweep time (s); xh: NOPUNCH = light in place (v8, Geoff 15 Dec, paper survey G2)
 type Page = {src: string; x: number; y: number; w: number; rot: number; hl?: Hl[]; dof?: [number, number, number]};   // dof: sharp band y0-y1 (page px), blur outside
 type Cam = {t: number; x: number; y: number; k: number};           // camera keyframe: centre on (x, y) at scale k
-type Beat = {pages: Page[]; push: number; origin: [number, number]; drift: [number, number]; k0?: number; cam?: Cam[]; source?: string; lifts?: FLift[]};   // source: small caption, bottom-left
+type Beat = {pages: Page[]; push: number; origin: [number, number]; drift: [number, number]; k0?: number; cam?: Cam[]; source?: string; lifts?: FLift[]; plate?: boolean};   // source: small caption, top-left; plate: the credit's faint dark plate behind it (over white)
 
 // a point on a page (page px, 1800-wide space) -> table (stage) coordinates, with the page's rotation about its centre
 const onPage = (p: Page, px: number, py: number, k: number): Cam => {
@@ -68,8 +68,10 @@ const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
     {fo && <LiftOut pages={fp} fo={fo} />}
     {/* v8 credits (option B, 15 Dec): the paper source keeps its place but loses the grey chip (rgba 0.78): faint small type, soft shadow */}
-    {beat.source && <div style={{position: 'absolute', left: 52, top: 30, ...SOURCE_TYPE, lineHeight: 1.35, color: '#C9C2B6',
-      opacity: SOURCE_TYPE.opacity * Math.max(0, Math.min(1, (s - 0.3) / 0.6))}}>{onScreen(beat.source)}</div>}
+    {/* v8 (Geoff 15 Dec, paper survey B03 leftover): a beat whose source sits over a white page (`plate`) gets the credit's faint dark plate */}
+    {beat.source && (() => { const a = Math.max(0, Math.min(1, (s - 0.3) / 0.6));
+      return <div style={{position: 'absolute', left: beat.plate ? 44 : 52, top: beat.plate ? 27 : 30, ...(beat.plate ? SOURCE_PLATE(a) : {})}}>
+        <div style={{...SOURCE_TYPE, lineHeight: 1.35, color: '#C9C2B6', opacity: SOURCE_TYPE.opacity * a}}>{onScreen(beat.source)}</div></div>; })()}
   </AbsoluteFill>;
 };
 
@@ -96,6 +98,7 @@ export const BEAT_A10: Beat = {
   // v8 (Geoff 15 Dec, paper survey B02): the date, which was not on screen. Verified 15 Dec on metr.org: the post's own date line
   // reads "March 19, 2025" (arXiv 2503.14499 v1: 18 Mar 2025 UTC); Time Horizon 1.1: "January 29, 2026" (metr.org)
   source: 'METR · Measuring AI Ability to Complete Long Software Tasks · 19 Mar 2025 · Time Horizon 1.1 · 29 Jan 2026 · metr.org',
+  plate: true,   // v8 (paper survey B03 leftover): the camera fills the frame with white page, so the source line gets the faint dark plate
 };
 // A12 (L9 0 -> 13.24 s; Review 5 N1, 11 Dec): the narration says "In November 2026, METR reported", so the page is METR's own report
 // (METR, "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026", published 5 Nov 2026,
