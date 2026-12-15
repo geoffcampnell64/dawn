@@ -675,7 +675,7 @@ def part(root, P, out_root):
         if a > mono[-1][0] and b >= mono[-1][1]: mono.append((a, b))
     json.dump([list(p) for p in mono], open(out / 'warp.json', 'w'))
     for ln, row in zip(lines, rows):
-        tl = [pc for pc in (ln['tk'].pcs if False else ln.get('pcs', [])) if pc[0] == 't']
+        tl = [pc for pc in ln.get('pcs', []) if pc[0] == 't']
         row.update(tone_local=sum(1 for pc in tl if pc[2] is not None), tone_take=sum(1 for pc in tl if pc[2] is None), src=ln.get('src'), src_off=ln.get('src_off'), note=ln['note'], anchors=[[round(float(a), 4), round(float(b), 4)] for a, b in zip(ln['o'], ln['n'])], pauses=ln['recs'], splices=ln['splices'], src_cut_levels_db=[round(v, 1) for v in ln['src_lev']],
                    carry_lost=ln.get('carry_lost', False))
         log['lines'].append(row)

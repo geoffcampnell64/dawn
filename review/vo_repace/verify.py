@@ -113,7 +113,7 @@ def part(P):
     txt = pace2.script_text(ROOT)
     M = {k: dict(before=0, after=0) for k in ['stutter', 'trailing', 'clicks_s5', 'steps_gt_-30', 'zero_runs']}
     P_b = {'sentence': [], 'clause': []}; P_a = {'sentence': [], 'clause': []}
-    EX, tone_steps, tone_steps_hp, gaps_b, gaps_a = [], [], [], [], []
+    EX, gaps_b, gaps_a = [], [], []
     M['stutter']['before'] = sum(1 for r in SUS if r['part'] == P and r['type'].startswith(('stutter', 'breath split', 'mid-name')))
     M['trailing_audit_before'] = sum(1 for r in SUS if r['part'] == P and r['type'].startswith('trailing breath'))
     M['steps_gt_-30']['before'] = sum(1 for r in SUS if r['part'] == P and re.search(r'sample step (-?\d+) dBFS', r['evidence'])
