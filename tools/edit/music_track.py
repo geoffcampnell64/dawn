@@ -10,6 +10,9 @@ places, levels, carves and fades them, as an editor would). r3 mix design with G
     v8b: CARVE_RATIO:1 with a CARVE_RELEASE ms release, so it holds through line gaps and nothing pumps up when he stops);
   - Foley features: inside each Foley window the music is held at least FOLEY_GAP dB under the Foley's level;
   - no music in the Section A crescendo (123.0 s to the section end), in COIN-END, or in OPENING (it has its own score).
+  - v8b gap ride (Geoff 15 Dec): at every sentence end (word timings from tools/music/spot/timing.py) the music bus is ridden so
+    its level in the 1 s after the last word stays within GAP_TOL dB of the 1 s before (ramp in under the last word, hold through
+    the gap, hand back to the music over GAP_OUT s under the next words); not at cue entries/exits, stingers, Foley windows or mutes.
   - --stingers (v8 payoffs plan 4.3): after the cues, before the Foley hold and the mutes: bed ducks, the stingers ("gap", "under",
     "swell"), then the named gap lifts and rides on the music bus. Every stinger is an ElevenLabs file, cut, levelled and faded here.
 Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18] [--stingers music/stingers_v8.json]
@@ -27,6 +30,7 @@ STINGERS = a[a.index('--stingers') + 1] if '--stingers' in a else None
 FOLEY_GAP = 10.0
 CARVE_RATIO, CARVE_ATTACK, CARVE_RELEASE = 2, 300, 2500          # v8b gentle carve (was 4:1, 150 / 900 ms)
 RIDE_ATTACK, RIDE_RELEASE, RIDE_HOLD, RIDE_LOOK = 1.0, 3.5, 2.0, 1.5   # v8b slow rider (was 0.3 s / 2.5 s, no hold, 0.8 s look-ahead)
+GAP_TOL, GAP_MAX, GAP_IN, GAP_OUT = 1.0, 10.0, 0.4, 1.5             # v8b gap ride
 DRY_UNDER = 3.0                                                   # v8b: a gap stinger in a dry span sits at voice - TARGET - DRY_UNDER
 LEVEL_K, LEVEL_CUT, LEVEL_BOOST, LEVEL_WIN, LEVEL_SMOOTH = 0.8, 6.0, 3.0, 2.0, 1.5   # v8b slow leveller on each cue
 MUTE = [('SECTION-A', 123.0, None), ('COIN-END', 0.0, None), ('OPENING', 0.0, None)]
@@ -127,7 +131,7 @@ def contrast(voice_wav, bed_wav):
     return (float(m.group(1)) if m else None), r
 
 buf = np.zeros((int(round(FILM * SR)) + SR, 2), np.float32)
-report = []; GAINS = {}; SHARED = set()   # gain_group -> gain (pieces of one cue share one level)
+report = []; GAINS = {}; SHARED = set(); EDGES = []   # EDGES: cue entries and exits (film s)   # gain_group -> gain (pieces of one cue share one level)
 for c in json.load(open(cues_f)):
     sec = c['section']
     if sec not in starts: print('skip (section not in manifest)', c['cue']); continue
@@ -156,7 +160,7 @@ for c in json.load(open(cues_f)):
     SHARED.add(grp)
     if cut: med, rep = contrast(voice, tmp / 'b.wav')
     x = pcm(tmp / 'b.wav'); i = int(round((starts[sec] + s0) * SR))
-    buf[i:i + len(x)] += x[:len(buf) - i]
+    buf[i:i + len(x)] += x[:len(buf) - i]; EDGES += [starts[sec] + s0, starts[sec] + s0 + len(x) / SR]
     fails = re.search(r'FAIL \(over 2 s under [0-9.]+ dB\): (\d+)', rep or '')
     report.append(f"{c['cue']:10s} {sec:10s} at film {starts[sec] + s0:8.2f} s  gain {gain:+6.1f} dB  median {med if med is not None else float('nan'):5.1f} dB  fails {fails.group(1) if fails else '-'}  rider {cut:4.1f} dB")
     print(report[-1], flush=True)
@@ -262,6 +266,43 @@ def stingers(spec_f):
     return out
 
 if STINGERS: report += ['--- stingers ' + STINGERS] + stingers(STINGERS)
+
+def gap_ride():
+    """v8b: ride the music bus through every sentence end so it neither lifts nor drops when he stops (a fader, nothing more)."""
+    sys.path.insert(0, str(ROOT / 'tools/music/spot')); import timing
+    keep_out = [(e - 1.5, e + 1.5) for e in EDGES] + [(starts[sc] + a0 - 1, starts[sc] + (b0 if b0 is not None else durs[sc]) + 1) for sc, a0, b0 in MUTE if sc in starts]
+    for sc, off, wav in FOLEY:
+        f = ROOT / 'sfx/foley_v5' / wav
+        if sc in starts and f.exists(): keep_out.append((starts[sc] + off - 1, starts[sc] + off + len(pcm(f)) / SR + 1))
+    if STINGERS:
+        for st in json.load(open(ROOT / STINGERS if not Path(STINGERS).is_absolute() else STINGERS)).get('stingers', []):
+            if st.get('mode', 'off') != 'off' and st['section'] in starts:
+                keep_out.append((starts[st['section']] + st['at_s'] - 1, starts[st['section']] + st['at_s'] + st['dur_s'] + 1))
+    ends = sorted(starts[sc] + b for sc, (lines, _) in timing.SECTIONS.items() if sc in starts for _, ws in lines for w, a_, b in ws
+                  if re.search(r'[.?!]["\u201d\')]*$', w))
+    ends = [te for te in ends if not any(k0 <= te <= k1 for k0, k1 in keep_out)]
+    h, w = int(0.05 * SR), int(0.4 * SR); n_rode = 0
+    for it in range(3):
+        c = np.concatenate([[0.0], np.cumsum((buf.astype(np.float64) ** 2).mean(1))])
+        ctr = np.arange(0, len(buf), h); lo_, hi_ = np.clip(ctr - w // 2, 0, len(buf)), np.clip(ctr + w // 2, 0, len(buf))
+        L = 10 * np.log10((c[hi_] - c[lo_]) / np.maximum(hi_ - lo_, 1) + 1e-12); del c
+        G = np.zeros(len(L)); tf = np.arange(len(L)) * 0.05; moved = 0
+        for te in ends:
+            i0, i1, i2 = int(round((te - 1) / 0.05)), int(round(te / 0.05)), int(round((te + 1) / 0.05))
+            b_, a_ = L[i0:i1].mean(), L[i1:i2].mean()
+            if min(b_, a_) < -60 or abs(a_ - b_) <= GAP_TOL: continue
+            corr = float(np.clip(-(a_ - b_ - np.sign(a_ - b_) * GAP_TOL * 0.5), -GAP_MAX, GAP_MAX)); moved += 1
+            sh = np.interp(tf, [te - GAP_IN, te, te + 1.0, te + 1.0 + GAP_OUT], [0, 1, 1, 0], left=0, right=0)
+            sh = 0.5 - 0.5 * np.cos(np.pi * sh)
+            G += corr * sh
+        if not moved: break
+        n_rode = max(n_rode, moved)
+        for j0 in range(0, len(buf), 60 * SR):                   # apply in 60 s blocks (memory)
+            t = (np.arange(j0, min(len(buf), j0 + 60 * SR))) / SR
+            buf[j0:j0 + len(t)] *= (10 ** (np.interp(t, tf, G) / 20)).astype(np.float32)[:, None]
+        print(f'gap ride pass {it + 1}: {moved} sentence ends ridden (of {len(ends)}), deepest {G.min():+.1f} dB, highest {G.max():+.1f} dB', flush=True)
+    return f'gap ride: {len(ends)} sentence ends checked, up to {n_rode} ridden per pass'
+report.append(gap_ride())
 
 def window_rms_db(x):
     return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
