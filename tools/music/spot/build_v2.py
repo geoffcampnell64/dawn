@@ -65,7 +65,7 @@ C = [
  [(60.36,'"What would make the takeoff safe": the bass moves (pedal lets go)'),(64.60,'"Pact.": DAWN rises on horns, peaks in the gap at 72.72'),(73.99,'"rests on verification": pizzicato MACHINE cell, quartet'),(87.79,'"If every advanced chip": texture change'),(112.58,'"The second requirement": horn chord, new figure'),(127.96,'"A lab can already prove": figure moves up a register'),(148.21,'"a longer list": thins to one held tone')]),
 ('P2-B3','P2B',210.50,296.99,'weight',3,'low strings from silence','deceptive cadence on "supposition", decays by 296.99',[],'new',
  'low strings, string quartet, horns from 239.47; 3/4, 84 BPM; D major, B minor at the end',
- 'The domestic half is about people, so it is warm and in a human 3/4; Alaska opens it up; the build under "Suppose" lands on an unexpected minor chord, hope held honest.',
+ 'The domestic half is about people, so it is warm and in a human 3/4; Alaska opens it up; the build under "Suppose" lands on an unexpected minor chord, so the hope stays honest about how much must go right.',
  [(210.50,'"The domestic half": low strings, 3/4'),(222.19,'"intelligence curse": darker, cellos low'),(239.47,'"The package": horns enter, D major'),(256.64,'"An independent statistical agency": quartet alone, lighter'),(270.87,'"Since nineteen eighty-two, Alaska": wider, the lift'),(286.58,'"Suppose all of that": chorale builds'),(294.74,'"That\'s an enormous supposition": lands on B minor')]),
 ('P2-B4','P2B',303.27,312.417,'hold',1,'fades in on "within a few years"','with the coin Foley tail at the section end',[],'chunk of P2-B3',
  'held D chord, Lydian colour: violin harmonics and organ flute, no transients (COIN HOLD)',
