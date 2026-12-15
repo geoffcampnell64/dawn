@@ -188,26 +188,46 @@ BURSTS = [dict(section='P2A', a=2330 / FPS, b=2417 / FPS, label='B2 catastrophe 
 # re-rendered from the code. Placement prefers Z11: inside a Z11 window every earlier segment's audio is muted (tools/edit/
 # astra_graphics_track.py). Times are v7 estimates from the code's cues and the word timings; on the go they are measured on the span
 # renders (cuts) and written here before `plan`.
-Z11_READY = False
-Z11 = [
-    dict(section='P4', a=236.58, b=240.46, world='fusion', kind='feature',
+Z11_READY = True
+Z11 = [   # times measured on the span renders of the current code (cuts by frame difference)
+    dict(section='P4', a=5685 / FPS, b=5776 / FPS, world='fusion', kind='feature',
          label='P4-026a, L101 "Fusion is the longer-term prize.": the National Ignition Facility target bay (real footage, F13 NIF, a slow camera push)',
-         events=[(0.0, 3.88, 'the target bay: a vast, clean hall of laser beam tubes, the target chamber and platforms; the camera pushes in slowly and steadily the whole shot'),
-                 (3.88, 0.0, 'cut to the sea (segment end)', 'text')]),
-    dict(section='P4', a=245.60, b=251.80, world='fusion', kind='feature',
+         events=[(0.0, 3.79, 'SHOT the target bay: a vast, clean hall of laser beam tubes, the target chamber and platforms; the camera pushes in slowly and steadily the whole shot [real-time footage, slow push]')]),
+    dict(section='P4', a=5894 / FPS, b=6048 / FPS, world='fusion', kind='feature',
          label='P4-028, L101 "The hard parts are holding a plasma many times hotter than the Sun\'s core": plasma in a tokamak (real footage, F12, fixed in-vessel camera)',
-         events=[(0.0, 0.9, 'the dark vessel: inner wall tiles and the central column, a faint glow'),
-                 (0.92, 0.45, 'breakdown: the plasma forms in a few bright, ragged flashes (source frames 22-32)'),
-                 (1.4, 4.8, 'the plasma ring burns steadily, pink-violet and cyan, slowly brightening; the camera does not move'),
-                 (1.99, 1.4, 'thermometer overlay rises to 150 million C (graphic over the footage)', 'text'),
-                 (3.19, 0.4, "the Sun's core mark at 15 lands (graphic over the footage)", 'text'),
-                 (6.20, 0.0, 'cut to the AI-steered tokamak render (segment end)', 'text')]),
-    # (2) on the go, from the other agent's changes (windows measured on the new renders):
-    # P4 sodium battery slot (v7 B-roll 120.17-126.37): now a second shot first, then a cut to the battery site -> B-roll brief per shot
-    # P4 helicopter stringing lines (v7 B-roll 180.62-182.52): the clip now plays reversed -> B-roll brief (real-time look; spots follow the reversed motion)
-    # P7 sun-lens planet re-fitted into its ring (inside PART 1 R06-11, P7 163.25-207.63): about P7 174.6-181.3 -> graphics Foley, MINDS-free,
-    #    same sound as R06-11 (focus, ring, ring opening into the frame, pixel scan)
+         events=[(0.0, 0.92, 'the dark vessel: inner wall tiles and the central column, a faint glow'),
+                 (0.92, 0.42, 'breakdown: the plasma forms in a few bright, ragged flashes (picture changes at 0.92, 0.96, 1.00, 1.17, 1.33)'),
+                 (1.33, 5.08, 'the plasma ring burns steadily, pink-violet and cyan, slowly brightening; the camera does not move'),
+                 (1.9, 1.4, 'thermometer overlay rises to 150 million C (graphic over the footage)', 'text'),
+                 (3.2, 0.4, "the Sun's core mark at 15 lands (graphic over the footage)", 'text'),
+                 (6.42, 0.0, 'cut to the AI-steered tokamak render (segment end)', 'text')]),
+    dict(section='P4', a=2884 / FPS, b=3033 / FPS, world='broll', kind='broll',
+         label='P4 sodium slot (v8): 012a a GM sodium-ion cell (still, held dead), then 012 the battery yard (still, held dead)',
+         events=[(0.0, 1.667, 'SHOT a real GM sodium-ion battery cell (photo, held dead) [still photo]'),
+                 (1.667, 4.542, 'SHOT a battery storage yard (photo, held dead) [still photo]')]),
+    dict(section='P4', a=4335 / FPS, b=4380 / FPS, world='broll', kind='broll',
+         label='P4-019 (v8): pilotless helicopter stringing power lines, the clip now plays REVERSED (p4/mjv_stringing_rev.mp4, generated clip)',
+         events=[(0.0, 1.875, 'SHOT a pilotless helicopter stringing lines over a valley, the clip played in reverse [generated clip]: rotor sound must not betray the reversal (a steady, distant rotor; no spot sounds that only make sense forwards)')]),
+    dict(section='P6', a=4988 / FPS, b=5161 / FPS, world='broll', kind='broll',
+         label='P6-022b (v8): the boulder is gone; a rock crusher (erw_crusher_v8) then, 0.4 s before "Grind", rock dust in gloved hands (erw_flour_v8); the grind-ladder graphic over both',
+         events=[(0.0, 4.5, 'SHOT a mobile rock crusher at work in a quarry, dust rising [real-time footage]'),
+                 (4.5, 2.708, 'SHOT rock dust poured through gloved hands, close [real-time footage]'),
+                 (0.3, 6.6, 'grind ladder and its readout (6 m2 up to 484 m2 and beyond) over the footage (graphic, unchanged timing)', 'text')]),
+    # P4 graph smoothing (Charts.tsx Bet, WhKg): ends of moves eased; measured shifts over 2 frames -> re-cut the whole PART 1 segment
+    dict(section='P4', a=1261 / FPS, b=1684 / FPS, world='charts', kind='recut', recut_of='R04-15',
+         label='P4 re-cut of R04-15 (Bet: the CO2 chart and the bet): moves smoothed in v8; the bet shading now starts 4-5 frames earlier and settles 3 frames later'),
+    dict(section='P4', a=3054 / FPS, b=3147 / FPS, world='charts', kind='recut', recut_of='R04-17',
+         label='P4 re-cut of R04-17 (WhKg: battery energy per kilogram): the dot fills are now one smooth move each (0.8 s and 1.2 s), ends up to 22 frames later'),
+    # P7 sun-lens planet re-fitted into its ring (Lens.tsx), inside R06-11: v7 window; the span is rendered from the shifted v8 code
+    # (review/v8/p7_vo_shift.json: P7 +2.291667 s after 78.673), the reel builder seeks with that shift
+    dict(section='P7', a=3918 / FPS, b=4398 / FPS, world='maps', kind='recut', recut_of='R06-11 (the sun-lens part)',
+         label='P7 re-cut of the sun-lens part of R06-11 (Lens.tsx): the planet image now re-fitted into the Einstein ring'),
 ]
+FROZEN = OUT / 'frozen_zip1_10'   # segments/cues/reels as sent in zips 1-10: never re-planned (the spotting has moved on since)
+VO_SHIFT = ROOT / 'review/v8/p7_vo_shift.json'   # {"P7": [[from_s, shift_s]]}: v8 picture = v7 section time + shift after from_s
+def pic_shift(sec, a):
+    if not VO_SHIFT.exists(): return 0.0
+    return sum(float(sh) for fr, sh in json.load(open(VO_SHIFT)).get(sec, []) if a >= float(fr))
 
 # ---------------------------------------------------------------- classification
 EL_IDS = {'paper_slide', 'hl_stroke', 'highlighter', 'stamp', 'stamp_run', 'pen_sign', 'pen_write', 'paper_riffle', 'type_soft', 'phone_tap'}
@@ -354,9 +374,27 @@ def plan():
         evs += [dict(section=bu['section'], t=t, d=0.0, event=x, light_sid='-', under_speech='y', note='burst', cls='silent-text', world='bursts') for t, x in bu.get('silent', [])]
         bs.append(dict(section=bu['section'], a=bu['a'], b=bu['b'], ev=[e for e in evs if e['cls'] == 'astra'], el=[e for e in evs if e['cls'] != 'astra'], world='bursts', label=bu['label']))
     add(bs, 'bursts', 'BURSTS')
+    if Z11_READY:
+        zs = []
+        for z in Z11:
+            if z['kind'] == 'recut':     # the events as sent in zips 1-10 (frozen: the spotting has since moved to the v8 P7 clock)
+                W = {'astra': 'astra', 'elevenlabs paper (leave silent)': 'el-paper', 'text lands (leave silent)': 'silent-text'}
+                evs = [dict(section=c['section'], t=float(c['section_s']), d=float(c['duration_s']), event=c['event'] + ' [re-timed in v8: sync to this picture]',
+                            light_sid=c['light_pass_sound'], under_speech=c['under_speech'], note='recut', cls=W.get(c['who'].replace(' (time to confirm on v8)', ''), 'astra'),
+                            world=z['world']) for c in csv.DictReader(open(FROZEN / 'cues.csv'))
+                       if c['section'] == z['section'] and c['segment'].startswith('R0') and z['a'] - 1e-3 <= float(c['section_s']) < z['b']
+                       and c['segment'] in {r['segment'] for r in csv.DictReader(open(FROZEN / 'segments.csv')) if r['batch'] == 'PART1'}]
+            else:
+                evs = [dict(section=z['section'], t=round(z['a'] + x[0], 3), d=x[1], event=x[2], light_sid='-', under_speech='y', note='z11',
+                            cls='silent-text' if len(x) > 3 else 'astra', world=z['world']) for x in z['events']]
+            zf = sorted((SPAN_DIR / 'z11').glob(f"{z['section']}_*.mp4"), key=lambda f: int(f.stem.rsplit('_', 1)[1]))
+            zf = [f for f in zf if int(f.stem.rsplit('_', 1)[1]) / FPS <= z['a'] + pic_shift(z['section'], z['a']) + 1e-3]
+            zs.append(dict(render=zf[-1].relative_to(ROOT).as_posix() if zf else None, section=z['section'], a=round(z['a'], 4), b=round(z['b'], 4), ev=[e for e in evs if e['cls'] == 'astra'],
+                           el=[e for e in evs if e['cls'] != 'astra'], world=z['world'], label=z['label'], kind=z['kind'], recut_of=z.get('recut_of', '')))
+        add(zs, 'z11_', 'Z11')
     for sg in S:                              # picture: a span render of the current code when one covers the segment
         sp = span_for(sg['section'], sg['a'], sg['b'])
-        if sp: sg['render'] = sp[1].relative_to(ROOT).as_posix()
+        if sp and 'render' not in sg or (sp and sg.get('render', '').startswith('renders/')): sg['render'] = sp[1].relative_to(ROOT).as_posix()
     # number reels R01.. and segments <reel>-<k>; parts of <= PART_MAX_S for the returned audio
     for i, r in enumerate(reels, 1):
         r['id'] = f'R{i:02d}_{r["reel"]}'
@@ -393,7 +431,22 @@ def plan():
         for e in ev: wr.writerow([e['section'], e['t'], e['d'], e['event'], e['cls'], e['world'], e['light_sid'], e['note']])
     json.dump([dict(id=r['id'], batch=r['batch'], world=r['world'], length_s=round(r['len'], 3), parts=r['parts'], segments=[s['id'] for s in r['segs']]) for r in reels],
               open(OUT / 'reels.json', 'w'), indent=1)
-    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS'):
+    if FROZEN.exists():                       # keep zips 1-10 exactly as sent; only the new batches are planned
+        fz = list(csv.DictReader(open(FROZEN / 'segments.csv'))); keep = {r['batch'] for r in fz}
+        for name in ('segments.csv', 'cues.csv'):
+            hdr = next(csv.reader(open(FROZEN / name)))
+            new_rows = [r for r in csv.DictReader(open(OUT / name)) if (r.get('batch') or next((x['batch'] for x in csv.DictReader(open(OUT / 'segments.csv')) if x['segment'] == r['segment']), '')) not in keep] if name == 'segments.csv' else None
+            if name == 'cues.csv':
+                newseg = {r['segment'] for r in csv.DictReader(open(OUT / 'segments.csv')) if r['batch'] not in keep}
+                new_rows = [r for r in csv.DictReader(open(OUT / name)) if r['segment'] in newseg]
+            old_rows = list(csv.DictReader(open(FROZEN / name)))
+            with open(OUT / name, 'w', newline='') as fh:
+                w = csv.DictWriter(fh, fieldnames=hdr); w.writeheader(); w.writerows(old_rows); w.writerows(new_rows)
+        fr = json.load(open(FROZEN / 'reels.json')); nr = [r for r in json.load(open(OUT / 'reels.json')) if r['batch'] not in keep]
+        json.dump(fr + nr, open(OUT / 'reels.json', 'w'), indent=1)
+        reels = [r for r in reels if r['batch'] not in keep]; S = [s for s in S if s.get('reel') in {r['reel'] for r in reels}]
+        print('zips 1-10 frozen from', FROZEN.name, '+', len(nr), 'new reels')
+    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS', 'Z11'):
         R = [r for r in reels if r['batch'] == b]; SS = [s for r in R for s in r['segs']]
         print(b, len(R), 'reels,', len(SS), 'segments,', round(sum(s['b'] - s['a'] for s in SS), 1), 's of picture,', round(sum(r['len'] for r in R), 1), 's of reel')
     for r in reels: print(r['id'], r['batch'], len(r['segs']), 'segments', round(r['len'], 1), 's', r['parts'], 'parts')
@@ -454,6 +507,8 @@ PICTURE = {}   # section -> a different picture file (a section render, section-
 def build_segment(s):
     sec = s['section']; a, b = float(s['section_in_s']), float(s['section_out_s']); D = b - a; N = int(s['length_frames'])
     fa = float(s['film_in_s']); pic = PICTURE.get(sec); sp = span_for(sec, a, b)
+    if s.get('picture', '').startswith('review/astra/v8_graphics/spans/z11/'):
+        zf = ROOT / s['picture']; sp = (int(zf.stem.rsplit('_', 1)[1]) / FPS - pic_shift(sec, a), zf)   # z11 spans are v8 renders
     if sp: pic = None
     out = SCR / f"{s['segment']}_p1_{sec}_{int(round(a * FPS))}_{N}{'_' + Path(pic).stem if pic else ''}{'_span3' if sp else '_h'}.mov"
     if out.exists() and out.stat().st_size > 0: return out
@@ -498,7 +553,7 @@ def build(batch='PART1', only=None):
         lst = SCR / f"{r['id']}.txt"; lst.write_text(''.join(f"file '{f}'\n" for f in files))
         tmp = SCR / f"{r['id']}.tmp.mp4"
         for attempt in range(3):            # write, verify the length, then move into place (a truncated file was seen once)
-            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '31' if batch == 'BROLL' else '27',
+            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '31' if batch in ('BROLL', 'Z11') else '27',
                  '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(tmp)])
             d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(tmp)], capture_output=True, text=True).stdout.strip()
             if d and abs(float(d) - r['length_s']) < 0.1: break
@@ -527,13 +582,14 @@ def zips(batch='PART1'):
         for z in ROOT.glob('review/astra/v8_graphics_part[1-5].zip'): z.unlink()
     elif batch == 'PART2': todo = [(n2, [r for r in reels if r['batch'] == 'PART2'])]
     elif batch == 'BROLL': todo = [(n7 + i, g) for i, g in enumerate(br)]
-    else: todo = [(nb, [r for r in reels if r['batch'] == 'BURSTS'])]
-    n_all = nb
+    elif batch == 'BURSTS': todo = [(nb, [r for r in reels if r['batch'] == 'BURSTS'])]
+    else: todo = [(nb + 1, [r for r in reels if r['batch'] == batch])]
+    n_all = max(nb + 1, todo[-1][0])
     for i, g in todo:
         zp = ROOT / f'review/astra/v8_graphics_part{i}.zip'; top = f'v8_graphics_part{i}'
         parts = [f"{r['id']}_part{p}.wav" for r in g for p in range(1, r['parts'] + 1)]
         (SCR / 'RUN_THIS_PART.txt').write_text(
-            f"Zip {i} of {n_all} of the v8 Astra Foley ({dict(PART1='PART 1: motion graphics', PART2='PART 2: the motion graphics that changed in v8, rendered from the current code', BROLL='B-ROLL AMBIENCE: quiet documentary sound under the real footage', BURSTS='BURSTS: the payoff burst ticks; the reference tick burst_tick_v1.mp3 is in this folder')[batch]}).\n"
+            f"Zip {i} of {n_all} of the v8 Astra Foley ({dict(PART1='PART 1: motion graphics', PART2='PART 2: the motion graphics that changed in v8, rendered from the current code', BROLL='B-ROLL AMBIENCE: quiet documentary sound under the real footage', BURSTS='BURSTS: the payoff burst ticks; the reference tick burst_tick_v1.mp3 is in this folder', Z11='ZIP 11: the fusion footage as a Foley feature, and the shots that changed after zips 1-10')[batch]}).\n"
             f"Follow MASTER_PROMPT.txt in this folder for these reels ONLY: {', '.join(r['id'] for r in g)} "
             f"({sum(r['length_s'] for r in g):.1f} s of reel, {sum(len(r['segments']) for r in g)} segments).\n"
             f"The CSVs and the prompt cover every reel of the film; ignore the rows and sections for reels that are not in this zip.\n"
@@ -551,7 +607,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     while '--picture' in a:                    # --picture SECTION=path (repeatable): cut that section from this render instead
         i = a.index('--picture'); k, v = a[i + 1].split('=', 1); PICTURE[k] = v; del a[i:i + 2]
-    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS'}
+    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS', 'z11': 'Z11'}
     cmd = a[0]; batch = next((B[x] for x in a[1:] if x in B), 'PART1'); rest = [x for x in a[1:] if x not in B]
     if cmd == 'plan': plan()
     elif cmd == 'words': words()

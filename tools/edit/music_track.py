@@ -15,7 +15,10 @@ places, levels, carves and fades them, as an editor would). r3 mix design with G
     the gap, hand back to the music over GAP_OUT s under the next words); not at cue entries/exits, stingers, Foley windows or mutes.
   - --stingers (v8 payoffs plan 4.3): after the cues, before the Foley hold and the mutes: bed ducks, the stingers ("gap", "under",
     "swell"), then the named gap lifts and rides on the music bus. Every stinger is an ElevenLabs file, cut, levelled and faded here.
-Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18] [--stingers music/stingers_v8.json]
+  - --shift FILE ({"P7": [[78.673, 2.291667]]}, a re-recorded line): every cue start, stinger, duck, lift, ride, Foley window and
+    mute placed at or after a shift point in that section moves by its length; a cue that spans the point plays on, longer, unsplit.
+    The manifest must already carry the section's new length (and audio on the new clock, for the carve and the rider).
+Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18] [--stingers music/stingers_v8.json] [--shift FILE]
 CUES.json: [{"cue": "P2-1", "section": "P2A", "start_s": 0.0, "file": "music/score/P2-1_v2.mp3", "offset_s": 0.0,
              "dur_s": 61.3, "fade_in": 0.3, "fade_out": 1.5}, ...]  (section-local start; offset_s = where in the file to begin)
 """
@@ -27,6 +30,10 @@ ROOT = Path('/home/user/Dawn'); SR = 48000
 a = sys.argv[1:]; man, cues_f, out = a[0], a[1], a[2]
 TARGET = float(a[a.index('--target') + 1]) if '--target' in a else 18.0
 STINGERS = a[a.index('--stingers') + 1] if '--stingers' in a else None
+SHIFT = json.load(open(a[a.index('--shift') + 1])) if '--shift' in a else {}
+def sh(sec, t):
+    """Section-local time t on the new clock (after the --shift points of that section)."""
+    return t + sum(d for p0, d in SHIFT.get(sec, []) if t is not None and t >= p0) if t is not None else None
 FOLEY_GAP = 10.0
 CARVE_RATIO, CARVE_ATTACK, CARVE_RELEASE = 2, 300, 2500          # v8b gentle carve (was 4:1, 150 / 900 ms)
 RIDE_ATTACK, RIDE_RELEASE, RIDE_HOLD, RIDE_LOOK = 1.0, 3.5, 2.0, 1.5   # v8b slow rider (was 0.3 s / 2.5 s, no hold, 0.8 s look-ahead)
@@ -37,6 +44,7 @@ MUTE = [('SECTION-A', 123.0, None), ('COIN-END', 0.0, None), ('OPENING', 0.0, No
 sys.path.insert(0, str(ROOT / 'tools/edit'))
 FOLEY = [('SECTION-C', 156 / 24, 'mech_actuator.wav'), ('P4', 1836 / 24, 'mech_panel.wav'), ('SECTION-C', 102.3, 'seg2_c12.wav'),
          ('P2B', 7312 / 24, 'seg3_p2b.wav'), ('P3B', 6629 / 24, 'seg4_p3b.wav'), ('P7', 5727 / 24, 'seg5_p7.wav')]
+FOLEY = [(sc, sh(sc, o), w) for sc, o, w in FOLEY]; MUTE = [(sc, sh(sc, a_), sh(sc, b_)) for sc, a_, b_ in MUTE]
 
 starts, files, durs, t = {}, {}, {}, 0.0
 for line in open(man):
@@ -134,6 +142,9 @@ buf = np.zeros((int(round(FILM * SR)) + SR, 2), np.float32)
 report = []; GAINS = {}; SHARED = set(); EDGES = []   # EDGES: cue entries and exits (film s)   # gain_group -> gain (pieces of one cue share one level)
 for c in json.load(open(cues_f)):
     sec = c['section']
+    if SHIFT.get(sec):                                   # --shift: move the cue, or let a cue that spans the point play on, longer
+        c = dict(c); s_old = c['start_s']; c['start_s'] = sh(sec, s_old)
+        c['dur_s'] = sh(sec, s_old + c['dur_s'] - 1e-6) + 1e-6 - c['start_s']
     if sec not in starts: print('skip (section not in manifest)', c['cue']); continue
     music = ROOT / c['file']
     if not music.exists(): print('skip (no file)', c['cue'], music); continue
@@ -201,6 +212,13 @@ def apply_env(path, times, dbs):
 
 def stingers(spec_f):
     S = json.load(open(ROOT / spec_f if not Path(spec_f).is_absolute() else spec_f)); out = []
+    for s in S.get('stingers', []):                      # --shift: section-local times onto the new clock
+        if SHIFT.get(s['section']):
+            for k in ('at_s', 'next_s', 'rise_s', 'hold_s'):
+                if k in s: s[k] = sh(s['section'], s[k])
+            if s.get('duck'): s['duck'] = [sh(s['section'], x) for x in s['duck']]
+    for L in S.get('lifts', []) + S.get('rides', []):
+        if SHIFT.get(L['section']): L['from_s'], L['to_s'] = sh(L['section'], L['from_s']), sh(L['section'], L['to_s'])
     live = [s for s in S.get('stingers', []) if s.get('mode', 'off') != 'off' and s['section'] in starts]
     for s in S.get('stingers', []):
         if s not in live: print(f"stinger {s['id']}: not placed ({s.get('why_off', 'off')})")
@@ -277,7 +295,7 @@ def gap_ride():
     if STINGERS:
         for st in json.load(open(ROOT / STINGERS if not Path(STINGERS).is_absolute() else STINGERS)).get('stingers', []):
             if st.get('mode', 'off') != 'off' and st['section'] in starts:
-                keep_out.append((starts[st['section']] + st['at_s'] - 1, starts[st['section']] + st['at_s'] + st['dur_s'] + 1))
+                a0 = sh(st['section'], st['at_s']); keep_out.append((starts[st['section']] + a0 - 1, starts[st['section']] + a0 + st['dur_s'] + 1))
     ends = sorted(starts[sc] + b for sc, (lines, _) in timing.SECTIONS.items() if sc in starts for _, ws in lines for w, a_, b in ws
                   if re.search(r'[.?!]["\u201d\')]*$', w))
     ends = [te for te in ends if not any(k0 <= te <= k1 for k0, k1 in keep_out)]

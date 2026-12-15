@@ -226,6 +226,32 @@ MINDS = {
  ('P7', 38.63): "2.0-4.9 s: every trace bends into ONE cool node: the grain cloud of traces converges into the single voice, cold and low (a darker register of the same identity); it holds alone as everything else goes dark.",
 }
 
+Z11_NOTES = {
+ ('P4', 236.88): ("Fusion is the longer-term prize: the scale and seriousness of real fusion infrastructure.",
+    "A FEATURE, not a bed: the sound of the room itself, as if the camera's location sound were cleaned and slightly closer. A huge, quiet, "
+    "clean hall: deep air handling, a steady low electrical hum of the laser and capacitor bays (felt more than heard, below 120 Hz plus a "
+    "faint 2nd harmonic), very faint structural ticks of a big steel frame. The slow, steady push: no whoosh; let the room's air shift very "
+    "subtly with it. Under the voice the whole shot: hum and air about -34 to -30 dBFS short-term, carved 1-4 kHz on words."),
+ ('P4', 245.58): ("Holding a plasma many times hotter than the Sun's core: real fusion plasma, seen from inside the machine.",
+    "A FEATURE: the shot that must feel physically real. 0-0.92 s, the dark vessel: near silence, the faintest electrical presence. "
+    "0.92-1.33 s, BREAKDOWN: as the plasma forms in a few ragged flashes, a short, low electrical thump-crackle that follows each flash (one "
+    "main hit on the brightest flash at 1.33 s, peak at most -20 dBFS, short enough to sit under 'holding a plasma'). From 1.33 s, the "
+    "steady plasma: a deep magnetic-coil and transformer hum (fundamental around 50-100 Hz with a few harmonics, a slow beating), with a soft "
+    "electrical sizzle/hiss whose intensity follows the ring's brightness and grows slightly as it brightens; very subtle, irregular micro-"
+    "crackles in the hiss so it lives. The camera is fixed: no movement sound. No sci-fi tones, no risers, no music. The thermometer graphic "
+    "and the 15 mark are silent. Fade the plasma out over the last 4 frames at the cut (6.42 s)."),
+ ('P4', 120.17): ("Batteries: the sodium-ion cell, then storage at grid scale.",
+    "B-ROLL AMBIENCE rules: both shots are still photos held dead: a very faint bed or silence (your call; state it). If a bed: the cell, a "
+    "near-silent clean lab room; the yard, a faint outdoor air with a distant inverter hum."),
+ ('P4', 180.62): ("Lines strung by pilotless helicopters (generated clip, played reversed).",
+    "B-ROLL AMBIENCE rules: a generated clip, played in reverse: at most a faint, steady, distant rotor and wind, nothing that reveals the "
+    "reversal (no spot sounds tied to direction). Or silence (your call; state it)."),
+ ('P6', 207.83): ("Grinding the rock: from crushed stone to dust, the surface area that makes the reaction fast.",
+    "B-ROLL AMBIENCE rules, real-time footage: the crusher, a quarry bed of a mobile crusher working at a distance (diesel and a steady stony "
+    "grind, low, under the voice, about -36 dBFS), a few synced spots where stone clearly drops; cut at 4.5 s to the dust in gloved hands: "
+    "close, soft, dry granular trickle synced to the dust falling, very quiet. The grind-ladder graphic and its readout: silent."),
+}
+
 LEAVE_SILENT = {'elevenlabs paper (leave silent)': 'ElevenLabs paper/pen/stamp sound already', 'text lands (leave silent)': 'text: silent by design'}
 
 def note_for(sec, a):
@@ -388,6 +414,13 @@ def main():
     w('  B2 rises (0.22 to 0.72) as the cuts quicken; B3 is the mirror, falling (0.72 to 0.22) as the cuts slow. Ticks may sit under speech.')
     w('- Nothing else in these two segments: no air, no whoosh, no bed, no music.')
     w('')
+    w('ZIP 11 (reel R13): the fusion footage as a Foley feature, and the shots that changed after zips 1-10 (all rendered from the current code)')
+    w('- R13-01 and R13-02 are FEATURES (the NIF target bay and real tokamak plasma): richer than B-roll, still under the voice. R13-03 to')
+    w('  R13-05 follow the B-ROLL AMBIENCE rules. R13-06 and R13-07 are re-cuts of the PART 1 graphics R04-15 and R04-17 whose moves were')
+    w('  smoothed in v8, and R13-08 re-cuts the sun-lens part of R06-11 (the planet now fitted into its ring): same sounds as in PART 1,')
+    w('  re-synced to this picture. Everything in zip 11 replaces earlier sound in the same windows. (Section times in the tables are the')
+    w('  v7 clock; in P7 after 78.673 s the v8 picture runs 2.29 s later, which the placement handles: just sync to the picture you see.)')
+    w('')
     w('DELIVERY (strict)')
     w('- Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned')
     w('  file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.')
@@ -417,7 +450,7 @@ def main():
         w('=' * 130)
         w(f"REEL {r['id']}  ({r['world']}: {r['length_s']:.1f} s, {len(r['segments'])} segments, {r['parts']} parts)"
           + {'PART2': '   PART 2 (zip 6): rendered from the current v8 code; cue times measured on that picture', 'BROLL': '   B-ROLL AMBIENCE',
-             'BURSTS': '   BURSTS (reference: burst_tick_v1.mp3)'}.get(r['batch'], ''))
+             'BURSTS': '   BURSTS (reference: burst_tick_v1.mp3)', 'Z11': '   ZIP 11 (replaces earlier sound in these windows)'}.get(r['batch'], ''))
         w('=' * 130)
         for s in [x for x in S if x['reel'] == r['id']]:
             n = note_for(s['section'], float(s['section_in_s'])) if s['batch'] in ('PART1', 'PART2') else None
@@ -426,6 +459,9 @@ def main():
                      'Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; '
                      'slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). '
                      'Graphics over the footage: no sound. Under the voice always.')
+            if s['batch'] == 'Z11':
+                sid_k = (s['section'], round(float(s['section_in_s']), 2))
+                n = Z11_NOTES.get(sid_k) or note_for(s['section'], float(s['section_in_s']))
             if s['batch'] == 'BURSTS':
                 n = ('The circle burst: ' + ('the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.'
                      if s['section'] == 'P2A' else 'the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.'),
@@ -464,6 +500,9 @@ def main():
                      'Per shot (B-ROLL AMBIENCE rules): real-time footage gets a quiet bed of its place plus synced spots where the action is clear; '
                      'slowed, archival, time-lapse, generated or still shots get a very faint bed or silence (your call, stated per shot in the report). '
                      'Graphics over the footage: no sound. Under the voice always.')
+            if s['batch'] == 'Z11':
+                sid_k = (s['section'], round(float(s['section_in_s']), 2))
+                n = Z11_NOTES.get(sid_k) or note_for(s['section'], float(s['section_in_s']))
             if s['batch'] == 'BURSTS':
                 n = ('The circle burst: ' + ('the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.'
                      if s['section'] == 'P2A' else 'the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.'),
