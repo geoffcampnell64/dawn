@@ -145,7 +145,7 @@
    "mode": "off",
    "words": "...and then start to fall. | (gap 0.74 s)",
    "why": "#15 S4 reused, only with HD12",
-   "why_off": "no HD12 hold (Geoff, 15 Dec: no holds); the fallback is the named lift +3 dB in P6 233.51-233.99",
+   "why_off": "no HD12 hold (Geoff, 15 Dec: no holds); its fallback lift was removed in v8b (Geoff: no gap lifts), so nothing is placed here",
    "fade_in": 0.3
   }
  ],
