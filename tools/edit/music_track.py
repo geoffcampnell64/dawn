@@ -310,9 +310,8 @@ def gap_ride():
             b_, a_ = L[i0:i1].mean(), L[i1:i2].mean()
             if min(b_, a_) < -60 or abs(a_ - b_) <= GAP_TOL: continue
             corr = float(np.clip(-(a_ - b_ - np.sign(a_ - b_) * GAP_TOL * 0.5), -GAP_MAX, GAP_MAX)); moved += 1
-            sh = np.interp(tf, [te - GAP_IN, te, te + 1.0, te + 1.0 + GAP_OUT], [0, 1, 1, 0], left=0, right=0)
-            sh = 0.5 - 0.5 * np.cos(np.pi * sh)
-            G += corr * sh
+            bump = np.interp(tf, [te - GAP_IN, te, te + 1.0, te + 1.0 + GAP_OUT], [0, 1, 1, 0], left=0, right=0)
+            G += corr * (0.5 - 0.5 * np.cos(np.pi * bump))
         if not moved: break
         n_rode = max(n_rode, moved)
         for j0 in range(0, len(buf), 60 * SR):                   # apply in 60 s blocks (memory)
