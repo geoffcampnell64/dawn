@@ -1,5 +1,5 @@
 {
- "note": "v8 payoffs plan 4.3 (docs/v8/payoffs_plan.md); read by tools/edit/music_track.py --stingers. Section-local seconds on manifest_20261215_1421. Geoff 15 Dec: the five stingers yes, no holds. v8b (Geoff 15 Dec, 'blended, no dramatic changes in volume'): named gap lifts and the P4 ride removed; gap stingers enter under the last words (fade-in 1.2 s) at the bed level, at most 3 dB over it.",
+ "note": "v8 payoffs plan 4.3 (docs/v8/payoffs_plan.md); read by tools/edit/music_track.py --stingers. Section-local seconds on manifest_20261215_1421. Geoff 15 Dec: the five stingers yes, no holds. v8b (Geoff 15 Dec, 'blended, no dramatic changes in volume'): named gap lifts and the P4 ride removed; gap stingers enter under the last words (fade-in 1.2 s) at the bed level, at most 3 dB over it. v8b-2 (Geoff): every stinger +1.5 dB (lift_db); S2 at P2A runs on through the takeover and the park shot (arc), no dead stop.",
  "stingers": [
   {
    "id": "S1@B",
@@ -41,23 +41,65 @@
    "id": "S2b@P2A",
    "stinger": "S2",
    "asset": "music/stingers/ST-RISK-A_v1.mp3",
-   "in_s": 6.16,
-   "dur_s": 3.94,
+   "edit": [
+    [
+     6.16,
+     10.05
+    ],
+    [
+     3.6,
+     7.5
+    ],
+    [
+     3.75,
+     7.5
+    ],
+    [
+     3.6,
+     7.35
+    ],
+    [
+     3.7,
+     7.5
+    ],
+    [
+     3.6,
+     7.45
+    ],
+    [
+     3.65,
+     7.5
+    ]
+   ],
+   "xfade": [
+    0.45,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "edit_note": "editing only: the lead-in rub and the swell (6.16-10.05, cut just before the take's dead stop at 10.10), then the take's steady rub (chunk 1, 3.6-7.5 s, no onsets) six times with phase-matched 1.5 s crossfades",
+   "in_s": 0.0,
+   "dur_s": 17.75,
    "section": "P2A",
    "at_s": 96.4,
-   "mode": "swell",
+   "mode": "arc",
    "rise_s": 98.27,
    "hold_s": 98.95,
-   "from_db": -21,
-   "to_db": -15,
+   "rise_from_db": -6,
+   "peak_db": -15,
+   "sustain_s": 100.4,
+   "sustain_db": -17,
    "fade_in": 1.0,
-   "fade_out": 0.01,
-   "words": "Some of these paths end in catastrophe. | In others",
-   "why": "#6 RISK swell under the catastrophe burst; dead stop at 100.34, just before 'In' (100.37 in the v7 audio; the plan's 100.417 would clip it); v8b: capped at 3 dB over the approved bed level (voice -15): 21 -> 15 dB under the voice (dry-span bed = voice - 18, +3)",
+   "fade_out": 2.0,
+   "words": "...what its own AI agents do. | Some of these paths end in catastrophe. In others, a system takes control ... no longer decide anything that matters.",
+   "why": "#6 (Geoff 15 Dec): the bad-outcome payoff runs from the catastrophe burst through the takeover and the park shot (P2-010b out at P2A 112.145); swell under the burst is the peak (bed +3, +1.5 lift), then the rub held at bed level under the takeover, fading out over 2 s under 'In the simulation'",
    "contrast_except": [
     97.4,
     100.45,
-    "designed swell under the catastrophe burst, stops before 'In others'"
+    "designed swell under the catastrophe burst"
    ]
   },
   {
@@ -171,5 +213,6 @@
   "rides": [
    "P4 266.6-270.1 -5"
   ]
- }
+ },
+ "lift_db": 1.5
 }

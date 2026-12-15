@@ -200,6 +200,25 @@ def voice_ref(sec, t):
     V = ebur(v); loud = np.sort(V[V[:, 0] > -70, 0]); ref = loud[int(len(loud) * 0.9)]
     return float(np.median(V[(V[:, 0] > ref - 10) & (V[:, 1] > -70), 1]))
 
+def edit_take(s):
+    """An editor's splice of one take (no new sound): s["edit"] = [[in, out], ...] joined with s["xfade"] crossfades; each next
+    in-point is moved by up to 0.2 s to the best phase match with the outgoing audio, then an equal-gain crossfade where the two
+    are well correlated (r > 0.5), equal-power where not, so a held drone neither dips nor bumps at the joins."""
+    x = pcm(ROOT / s['asset']); E = s['edit']
+    y = x[int(E[0][0] * SR):int(E[0][1] * SR)].copy()
+    for (a0, b0), xf in zip(E[1:], s['xfade']):
+        n = int(xf * SR); tail = y[-n:].mean(1); best, ba = -2.0, a0
+        for a2 in np.arange(a0 - 0.2, a0 + 0.2, 0.0005):
+            cand = x[int(a2 * SR):int(a2 * SR) + n].mean(1)
+            r = float(np.dot(tail, cand) / (np.linalg.norm(tail) * np.linalg.norm(cand) + 1e-12))
+            if r > best: best, ba = r, a2
+        seg = x[int(ba * SR):int((b0 + ba - a0) * SR)]; t = np.linspace(0, 1, n, dtype=np.float32)[:, None]
+        fo, fi = (1 - t, t) if best > 0.5 else (np.cos(t * np.pi / 2), np.sin(t * np.pi / 2))
+        y = np.concatenate([y[:-n], y[-n:] * fo + seg[:n] * fi, seg[n:]])
+    f = tmp / f"edit_{s['id'].replace('@', '_')}.wav"
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', str(f)], input=y.astype(np.float32).tobytes(), check=True)
+    return f
+
 def bed_level(sec, t):
     """The bed's typical level around t: median momentary loudness of the music bus over t-8..t+8 where it plays (above -60 LUFS),
     so a written pause in the cue right at the stinger does not count as the bed; None where under 2 s of it plays (a dry span)."""
@@ -231,7 +250,8 @@ def stingers(spec_f):
         if s.get('duck'): bus_gain(s['section'], s['duck'][0], s['duck'][1], s['duck_bed_db'], s.get('duck_ramp', 1.0), f"bed duck for {s['id']}")
     for s in live:                                       # 2. the stingers
         sec, at, dur, off = s['section'], s['at_s'], s['dur_s'], s['in_s']
-        asset = ROOT / s['asset']; fi, fo = s.get('fade_in', 0.05), s.get('fade_out', 1.0)
+        asset = edit_take(s) if s.get('edit') else ROOT / s['asset']; fi, fo = s.get('fade_in', 0.05), s.get('fade_out', 1.0)
+        lift = s.get('lift_db', S.get('lift_db', 0.0))      # v8b (Geoff: "a little quiet ... just a touch"): every stinger up by lift_db
         voice, path = tmp / f"sv_{s['id']}.wav", tmp / f"st_{s['id']}.wav"
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(at), '-t', str(dur), '-i', str(ROOT / files[sec]), '-vn', '-ac', '2', '-ar', str(SR), str(voice)], check=True)
         mode, note, gain, cut = s['mode'], '', 0.0, 0.0
@@ -242,7 +262,8 @@ def stingers(spec_f):
                 med, rep = contrast(voice, path)
                 if med is None or abs(med - TARGET) < 0.4: break
                 lo, hi = (gain, hi) if med > TARGET else (lo, gain)
-            cut = ride(voice, path); med, rep = contrast(voice, path); note = f'median {med if med is not None else float("nan"):.1f} dB'
+            if lift: gain += lift; bed(voice, asset, off, dur, gain, fi, fo, path)
+            cut = ride(voice, path); med, rep = contrast(voice, path); note = f'median {med if med is not None else float("nan"):.1f} dB (lift {lift:+.1f})'
         else:                                             # gap / swell: the gesture's own shape kept (no levelling), carve on
             vref = voice_ref(sec, at)
             bed(voice, asset, off, dur, 0.0, fi, fo, path, level=False)
@@ -250,12 +271,12 @@ def stingers(spec_f):
             if mode == 'gap':                             # v8b blended: starts under the last words, sits in the bed, peaks at most over_bed_db above it
                 bl = BEDL[s['id']]; dry = bl is None
                 if dry: bl = vref - TARGET - DRY_UNDER        # no bed (a dry span): where the cues sit under speech (target, less the rider's usual cut)
-                cap = bl + s.get('over_bed_db', 3.0)
+                cap = bl + s.get('over_bed_db', 3.0) + lift
                 tt = (np.arange(len(M)) + 1) * 0.1 - 0.2      # momentary frame centres
                 valid = (M > M.max() - 30) & (tt >= fi) & (tt <= dur - fo)
-                gain = bl - float(np.median(M[valid]))        # the stinger's median at the bed level
+                gain = bl + lift - float(np.median(M[valid]))   # the stinger's median at the bed level (+ lift)
                 Lg = M + gain                                 # slow fader: peaks down to the cap, quiet passages up to bed - 3 (at most +6)
-                f = np.clip(cap - Lg, -12, 0) + np.where(valid, np.clip((bl - 3) - Lg, 0, 6), 0.0)
+                f = np.clip(cap - Lg, -12, 0) + np.where(valid, np.clip((bl - 3 + lift) - Lg, 0, 6), 0.0)
                 f = np.array([f[max(0, i - 4):i + 5].min() for i in range(len(f))])
                 f = np.convolve(f, np.ones(8) / 8, 'same')
                 bed(voice, asset, off, dur, gain, fi, fo, path, level=False)
@@ -263,12 +284,25 @@ def stingers(spec_f):
                 tn = s['next_s'] - at; tail = 0.0             # under the next words: at most the approved bed level, reached over 1 s
                 for _ in range(4):
                     M2 = ebur(path)[:, 0]; t2 = (np.arange(len(M2)) + 1) * 0.1
-                    over = M2[t2 - 0.4 >= tn + 1.0].max(initial=-120) - (vref - TARGET)
+                    over = M2[t2 - 0.4 >= tn + 1.0].max(initial=-120) - (vref - TARGET + lift)
                     if over <= 0: break
                     tail += over + 0.3; apply_env(path, [0, tn, tn + 1.0, dur + 1], [0, 0, -(over + 0.3), -(over + 0.3)])
                 cut = ride(voice, path)
                 note = (f"vref {vref:.1f} LUFS, bed {bl:.1f}{' (dry: voice - target)' if dry else ''}, cap {cap:.1f}, fader {f.min():+.1f}..{f.max():+.1f} dB, "
                         f"tail -{tail:.1f} dB from {s['next_s']:.2f}")
+            elif mode == 'arc':                           # v8b: the swell under the burst, then the colour held under the narration that follows
+                tr, th, ts = s['rise_s'] - at, s['hold_s'] - at, s['sustain_s'] - at
+                vp, vs = voice_ref(sec, s['hold_s']), voice_ref(sec, (s['sustain_s'] + at + dur - fo) / 2)
+                tt = (np.arange(len(M)) + 1) * 0.1 - 0.2
+                sus = M[(tt >= ts + 0.5) & (tt <= dur - fo)]
+                gain = vs + s['sustain_db'] + lift - float(np.median(sus))
+                bed(voice, asset, off, dur, gain, fi, fo, path, level=False)
+                M2 = ebur(path)[:, 0]; t2 = (np.arange(len(M2)) + 1) * 0.1 - 0.2
+                pk = M2[(t2 >= th) & (t2 <= ts - 0.15)]
+                gp = (vp + s['peak_db'] + lift) - float(np.median(pk))      # the swell's own offset from the sustain gain
+                apply_env(path, [0, tr - 0.02, tr, th, ts - 0.15, ts + 0.35, dur + 1], [gp, gp, gp + s['rise_from_db'], gp, gp, 0, 0])
+                note = (f"vref {vp:.1f}/{vs:.1f} LUFS, swell to {abs(s['peak_db'] + lift):.1f} dB under the voice ({s['rise_s']:.2f}-{s['hold_s']:.2f}), "
+                        f"sustain {abs(s['sustain_db'] + lift):.1f} dB under from {s['sustain_s']:.2f}, fade out from {at + dur - fo:.2f}, swell offset {gp:+.1f} dB")
             else:                                         # swell: held part at to_db under the voice, fader from from_db at the rise; gain frozen, hard stop
                 tr, th = s['rise_s'] - at, s['hold_s'] - at
                 tt = (np.arange(len(M)) + 1) * 0.1; held = M[(tt - 0.4 >= th) & (tt <= dur)]
