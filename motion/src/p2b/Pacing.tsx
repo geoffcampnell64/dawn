@@ -11,13 +11,13 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {C, F_MACHINE} from '../lib/theme';
-import {Caption, EMB, Head, Lab, MIST, WHITE, cue, lineSpan, smooth, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, Head, Lab, MIST, WHITE, calFront, cue, lineSpan, smooth, u01, useCanvas, useT} from './kit';
 
 export const PACING_AT = cue('L47', 'economic') - 0.38;      // 11 Dec L47 re-take: on "Its economic model" (was 32.16)
 const AT = PACING_AT;
-const frontX = (days: number) => { const m = Math.floor(days / 30), r = days - 30 * m;
-  return r === 0 && m > 0 ? X0 + (m - 1) * STEP + 5 + 6 * 21 : X0 + m * STEP + 5 + Math.ceil(r / 5) * 21; };
 const X0 = 250, STEP = 152, PW = 136, PH = 150, SLOTS = 10, DAYS = 30;
+// QA phase 0 (16 Dec): the marker glides on the fill front (kit calFront); the day cells still fill one whole day at a time
+const markX = (fill: number, v: number) => calFront(X0, STEP, fill * v * DAYS, 0, Math.floor(v * DAYS + 1e-6), X0 - 14);
 const ROWS = [
   {y: 330, v: 3.4, label: 'freeze computing power and staff', val: 'about 3 months'},
   {y: 650, v: 7.9, label: 'wait 3 months before using each new model to build the next', val: 'about 8 months'},
@@ -55,7 +55,7 @@ export const Pacing: React.FC = () => {
         }
       }
       // the fastest takeoff: a cool marker pushed right by the days
-      const mx = days > 0 ? frontX(days) : X0 - 14, pulse = 0.75 + 0.25 * Math.sin(t * 3.2 + i);
+      const mx = markX(fill[i], r.v), pulse = 0.75 + 0.25 * Math.sin(t * 3.2 + i);
       ctx.globalAlpha = smooth(u01(t, AT, AT + 0.5)) * pulse; ctx.strokeStyle = C.machine_cool; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(mx, r.y - 16); ctx.lineTo(mx, r.y + PH + 16); ctx.stroke();
       ctx.fillStyle = C.machine_cool; ctx.beginPath(); ctx.moveTo(mx - 9, r.y - 26); ctx.lineTo(mx + 9, r.y - 26); ctx.lineTo(mx, r.y - 14); ctx.fill();
@@ -70,7 +70,7 @@ export const Pacing: React.FC = () => {
     <Head t="How much later the fastest takeoffs arrive" sub="economic model (Anthropic Institute, Dec 2026) · one page = one month" />
     {Array.from({length: SLOTS}, (_, m) => ROWS.map((r, i) => <div key={`${m}-${i}`} style={{position: 'absolute', left: X0 + m * STEP, top: r.y + 3, width: PW, textAlign: 'center',
       fontFamily: F_MACHINE, fontSize: 24, color: Math.floor(fill[i] * r.v * DAYS) > m * DAYS ? WHITE : MIST, opacity: a(AT + 0.15 + 0.07 * m + 0.35 * i) * 0.9 * (Math.floor(fill[i] * r.v * DAYS) > m * DAYS ? 1 : 1 - 0.75 * a(i ? c.eight : c.three, 0.3))}}>month {m + 1}</div>))}
-    {ROWS.map((r, i) => { const days = Math.floor(fill[i] * r.v * DAYS); const mx = days > 0 ? frontX(days) : X0 - 14;
+    {ROWS.map((r, i) => { const mx = markX(fill[i], r.v);
       return <React.Fragment key={i}>
         <Lab x={X0} y={r.y - 82} t={r.label} size={34} o={a(i ? c.wait - 0.1 : c.freeze - 0.1)} />
         <Lab x={mx} y={r.y + PH + 22} t="the fastest takeoffs" size={24} mono c={C.machine_cool} o={a(AT + 0.4)} center />
