@@ -451,3 +451,4 @@
 12:29:40 queued zz_FILM_v6 (score + OPENING v18)
 12:29:44 start zz_FILM_v6
 12:40:52 hourly: disk 6.8 GB, removed film v3/v4 outputs (master + proxies; v5 and the v4 manifest kept)
+12:45:18 queued a10_SECTION-B_v19 (go-well split cue fix; v11 name was a slip)

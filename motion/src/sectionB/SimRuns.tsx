@@ -48,7 +48,7 @@ export const makeDots = () => {
 // the ringed run flies on "carry" and lands as the SIMULATION tag on "mark".
 export type GridCues = {sort: number; go: number; well: number; dont: number; fly: number; land: number};
 export const gridCues = (): GridCues => {
-  const go = cue('L19', 'forecasts', 1, true) + 0.2;
+  const go = cue('L19', 'expert forecasts', 1, true) + 0.2;   // 15 Dec: L19 now also says "whose forecasts" earlier; anchor to the phrase
   return {sort: cue('L19', 'dates'), go, well: cue('L19', 'on screen'), dont: go + 0.6, fly: cue('L19', 'carry'), land: cue('L19', 'mark', 1, true) - 0.25};
 };
 
