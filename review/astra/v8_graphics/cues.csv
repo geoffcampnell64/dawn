@@ -795,3 +795,31 @@ R12-02,R12_bursts1,P7,238.08333333333334,2.667,64,11.292,0.1,"tick 21 of 23: cha
 R12-02,R12_bursts1,P7,238.20833333333334,2.792,67,11.417,0.1,"tick 22 of 23: change of picture; gain 0.225 (linear, on the reference tick's level)",astra,burst_tick_v1,y
 R12-02,R12_bursts1,P7,238.375,2.958,71,11.583,0.1,"tick 23 of 23: change of picture; gain 0.22 (linear, on the reference tick's level)",astra,burst_tick_v1,y
 R12-02,R12_bursts1,P7,238.625,3.208,77,11.833,0.0,the coin (238.625): its own Astra Foley; nothing at or after this frame,text lands (leave silent),-,y
+R13-01,R13_z11_1,P4,236.875,0.0,0,2.0,3.79,"SHOT the target bay: a vast, clean hall of laser beam tubes, the target chamber and platforms; the camera pushes in slowly and steadily the whole shot [real-time footage, slow push]",astra,-,y
+R13-02,R13_z11_1,P4,245.583,0.0,0,8.792,0.92,"the dark vessel: inner wall tiles and the central column, a faint glow",astra,-,y
+R13-02,R13_z11_1,P4,246.503,0.92,22,9.711,0.42,"breakdown: the plasma forms in a few bright, ragged flashes (picture changes at 0.92, 0.96, 1.00, 1.17, 1.33)",astra,-,y
+R13-02,R13_z11_1,P4,246.913,1.33,32,10.121,5.08,"the plasma ring burns steadily, pink-violet and cyan, slowly brightening; the camera does not move",astra,-,y
+R13-02,R13_z11_1,P4,247.483,1.9,46,10.691,1.4,thermometer overlay rises to 150 million C (graphic over the footage),text lands (leave silent),-,y
+R13-02,R13_z11_1,P4,248.783,3.2,77,11.991,0.4,the Sun's core mark at 15 lands (graphic over the footage),text lands (leave silent),-,y
+R13-02,R13_z11_1,P4,252.003,6.42,154,15.211,0.0,cut to the AI-steered tokamak render (segment end),text lands (leave silent),-,y
+R13-03,R13_z11_1,P4,120.167,0.0,0,18.209,1.667,"SHOT a real GM sodium-ion battery cell (photo, held dead) [still photo]",astra,-,y
+R13-03,R13_z11_1,P4,121.834,1.667,40,19.876,4.542,"SHOT a battery storage yard (photo, held dead) [still photo]",astra,-,y
+R13-04,R13_z11_1,P4,180.625,0.0,0,27.417,1.875,"SHOT a pilotless helicopter stringing lines over a valley, the clip played in reverse [generated clip]: rotor sound must not betray the reversal (a steady, distant rotor; no spot sounds that only make sense forwards)",astra,-,y
+R13-05,R13_z11_1,P6,207.833,0.0,0,32.292,4.5,"SHOT a mobile rock crusher at work in a quarry, dust rising [real-time footage]",astra,-,y
+R13-05,R13_z11_1,P6,208.133,0.3,7,32.591,6.6,"grind ladder and its readout (6 m2 up to 484 m2 and beyond) over the footage (graphic, unchanged timing)",text lands (leave silent),-,y
+R13-05,R13_z11_1,P6,212.333,4.5,108,36.791,2.708,"SHOT rock dust poured through gloved hands, close [real-time footage]",astra,-,y
+R13-06,R13_z11_1,P4,53.03,0.488,12,42.988,1.6,CO2 chart: the shared trunk draws with the race [re-timed in v8: sync to this picture],astra,chart_draw,y
+R13-06,R13_z11_1,P4,57.01,4.468,107,46.968,2.8,the good branch draws [re-timed in v8: sync to this picture],astra,chart_draw,y
+R13-06,R13_z11_1,P4,61.01,8.468,203,50.968,3.9,the bad branch runs on [re-timed in v8: sync to this picture],astra,chart_draw,y
+R13-06,R13_z11_1,P4,64.89,12.348,296,54.848,0.8,the bet: area between the futures shades [re-timed in v8: sync to this picture],astra,swell_low,y
+R13-06,R13_z11_1,P4,68.05,15.508,372,58.008,1.5,time axis zooms out to 2527 [re-timed in v8: sync to this picture],astra,air_whoosh_long,y
+R13-07,R13_z11_1,P4,127.73,0.48,12,63.605,1.0,today's 30 dots fill the cell [re-timed in v8: sync to this picture],astra,dots_flurry,y
+R13-07,R13_z11_1,P4,128.83,1.58,38,64.705,1.4,the mid-2030s fill the other 30 slots: twice the energy [re-timed in v8: sync to this picture],astra,dots_flurry,y
+R13-07,R13_z11_1,P4,129.03,1.78,43,64.905,1.5,the shift clock arc sweeps [re-timed in v8: sync to this picture],astra,chart_draw,y
+R13-08,R13_z11_1,P7,163.51,0.26,6,70.26,1.0,the Sun as a lens: rays drawn past the limb [re-timed in v8: sync to this picture],astra,chart_draw,y
+R13-08,R13_z11_1,P7,166.61,3.36,81,73.36,6.0,"camera zooms out 11,000x along the axis; rays bend to their focus [re-timed in v8: sync to this picture]",astra,air_whoosh_long,y
+R13-08,R13_z11_1,P7,174.85,11.6,278,81.6,0.6,the light comes into focus at 550 AU [re-timed in v8: sync to this picture],astra,dot_pop,y
+R13-08,R13_z11_1,P7,175.23,11.98,288,81.98,0.8,Einstein ring around the blocked Sun [re-timed in v8: sync to this picture],astra,swell_low,y
+R13-08,R13_z11_1,P7,176.77,13.52,324,83.52,0.8,the ring opens into the image frame [re-timed in v8: sync to this picture],astra,air_whoosh_soft,y
+R13-08,R13_z11_1,P7,177.27,14.02,336,84.02,1.9,the craft scans the planet image one pixel at a time [re-timed in v8: sync to this picture],astra,scan_sweep,y
+R13-08,R13_z11_1,P7,179.12,15.87,381,85.87,2.0,"sharper passes until continents, oceans and clouds show [re-timed in v8: sync to this picture]",astra,data_shimmer,y

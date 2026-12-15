@@ -127,6 +127,13 @@ BURSTS (zip after the B-roll zips; reel R12): the payoff bursts, voiced like the
   B2 rises (0.22 to 0.72) as the cuts quicken; B3 is the mirror, falling (0.72 to 0.22) as the cuts slow. Ticks may sit under speech.
 - Nothing else in these two segments: no air, no whoosh, no bed, no music.
 
+ZIP 11 (reel R13): the fusion footage as a Foley feature, and the shots that changed after zips 1-10 (all rendered from the current code)
+- R13-01 and R13-02 are FEATURES (the NIF target bay and real tokamak plasma): richer than B-roll, still under the voice. R13-03 to
+  R13-05 follow the B-ROLL AMBIENCE rules. R13-06 and R13-07 are re-cuts of the PART 1 graphics R04-15 and R04-17 whose moves were
+  smoothed in v8, and R13-08 re-cuts the sun-lens part of R06-11 (the planet now fitted into its ring): same sounds as in PART 1,
+  re-synced to this picture. Everything in zip 11 replaces earlier sound in the same windows. (Section times in the tables are the
+  v7 clock; in P7 after 78.673 s the v8 picture runs 2.29 s later, which the placement handles: just sync to the picture you see.)
+
 DELIVERY (strict)
 - Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned
   file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.
@@ -151,6 +158,7 @@ DELIVERY (strict)
     R10_broll2: R10_broll2_part1.wav, R10_broll2_part2.wav, R10_broll2_part3.wav, R10_broll2_part4.wav   (reel 310.2 s, 22 segments)
     R11_broll3: R11_broll3_part1.wav, R11_broll3_part2.wav, R11_broll3_part3.wav, R11_broll3_part4.wav   (reel 277.9 s, 18 segments)
     R12_bursts1: R12_bursts1_part1.wav   (reel 12.8 s, 2 segments)
+    R13_z11_1: R13_z11_1_part1.wav   (reel 91.0 s, 8 segments)
 
 CHECKS BEFORE YOU RETURN (report the numbers)
 - every voiced event within 1 frame of its picture event; no sound in any 2-pop leader or more than 0.5 s into a black tail; no clicks,
@@ -2289,5 +2297,101 @@ REEL R12_bursts1  (bursts: 12.8 s, 2 segments, 1 parts)   BURSTS (reference: bur
     f0067 /   2.79 s  (0.1 s)  tick 22 of 23: change of picture; gain 0.225 (linear, on the reference tick's level)
     f0071 /   2.96 s  (0.1 s)  tick 23 of 23: change of picture; gain 0.22 (linear, on the reference tick's level)
     f0077 /   3.21 s  (0.0 s)  the coin (238.625): its own Astra Foley; nothing at or after this frame  [LEAVE SILENT: text: silent by design]
+
+==================================================================================================================================
+REEL R13_z11_1  (z11_: 91.0 s, 8 segments, 1 parts)   ZIP 11 (replaces earlier sound in these windows)
+==================================================================================================================================
+
+  (picture rendered from the current v8 code: P4_5672.mp4)
+[R13-01] P4 236.88-240.67 s | film 00:28:50:14 (v7 position) | 3.79 s = 91 f | reel 2.00-5.79 s | R13_z11_1_part1.wav
+  Message: Fusion is the longer-term prize: the scale and seriousness of real fusion infrastructure.
+  Sound: A FEATURE, not a bed: the sound of the room itself, as if the camera's location sound were cleaned and slightly closer. A huge, quiet, clean hall: deep air handling, a steady low electrical hum of the laser and capacitor bays (felt more than heard, below 120 Hz plus a faint 2nd harmonic), very faint structural ticks of a big steel frame. The slow, steady push: no whoosh; let the room's air shift very subtly with it. Under the voice the whole shot: hum and air about -34 to -30 dBFS short-term, carved 1-4 kHz on words.
+  Narration: "Fusion is the longer -term prize. Its fuel comes from seawater"
+  Speech gaps (seg s): 1.87-2.56
+  Cues:
+    f0000 /   0.00 s  (3.8 s)  SHOT the target bay: a vast, clean hall of laser beam tubes, the target chamber and platforms; the camera pushes in slowly and steadily the whole shot [real-time footage, slow push]
+
+  (picture rendered from the current v8 code: P4_5890.mp4)
+[R13-02] P4 245.58-252.00 s | film 00:28:59:07 (v7 position) | 6.42 s = 154 f | reel 8.79-15.21 s | R13_z11_1_part1.wav
+  Message: Holding a plasma many times hotter than the Sun's core: real fusion plasma, seen from inside the machine.
+  Sound: A FEATURE: the shot that must feel physically real. 0-0.92 s, the dark vessel: near silence, the faintest electrical presence. 0.92-1.33 s, BREAKDOWN: as the plasma forms in a few ragged flashes, a short, low electrical thump-crackle that follows each flash (one main hit on the brightest flash at 1.33 s, peak at most -20 dBFS, short enough to sit under 'holding a plasma'). From 1.33 s, the steady plasma: a deep magnetic-coil and transformer hum (fundamental around 50-100 Hz with a few harmonics, a slow beating), with a soft electrical sizzle/hiss whose intensity follows the ring's brightness and grows slightly as it brightens; very subtle, irregular micro-crackles in the hiss so it lives. The camera is fixed: no movement sound. No sci-fi tones, no risers, no music. The thermometer graphic and the 15 mark are silent. Fade the plasma out over the last 4 frames at the cut (6.42 s).
+  Narration: "The hard parts are holding a plasma many times hotter than the sun's core and building walls that survive it. AI"
+  Speech gaps (seg s): 5.86-6.36
+  Cues:
+    f0000 /   0.00 s  (0.9 s)  the dark vessel: inner wall tiles and the central column, a faint glow
+    f0022 /   0.92 s  (0.4 s)  breakdown: the plasma forms in a few bright, ragged flashes (picture changes at 0.92, 0.96, 1.00, 1.17, 1.33)
+    f0032 /   1.33 s  (5.1 s)  the plasma ring burns steadily, pink-violet and cyan, slowly brightening; the camera does not move
+    f0046 /   1.90 s  (1.4 s)  thermometer overlay rises to 150 million C (graphic over the footage)  [LEAVE SILENT: text: silent by design]
+    f0077 /   3.20 s  (0.4 s)  the Sun's core mark at 15 lands (graphic over the footage)  [LEAVE SILENT: text: silent by design]
+    f0154 /   6.42 s  (0.0 s)  cut to the AI-steered tokamak render (segment end)  [LEAVE SILENT: text: silent by design]
+
+  (picture rendered from the current v8 code: P4_2877.mp4)
+[R13-03] P4 120.17-126.38 s | film 00:26:53:21 (v7 position) | 6.21 s = 149 f | reel 18.21-24.42 s | R13_z11_1_part1.wav
+  Message: Batteries: the sodium-ion cell, then storage at grid scale.
+  Sound: B-ROLL AMBIENCE rules: both shots are still photos held dead: a very faint bed or silence (your call; state it). If a bed: the cell, a near-silent clean lab room; the yard, a faint outdoor air with a distant inverter hum.
+  Narration: "Cheap sodium batteries, built from one of the most abundant elements on Earth, carry the power through the night. By"
+  Speech gaps (seg s): 0.93-1.45, 5.25-5.99
+  Cues:
+    f0000 /   0.00 s  (1.7 s)  SHOT a real GM sodium-ion battery cell (photo, held dead) [still photo]
+    f0040 /   1.67 s  (4.5 s)  SHOT a battery storage yard (photo, held dead) [still photo]
+
+  (picture rendered from the current v8 code: P4_4329.mp4)
+[R13-04] P4 180.62-182.50 s | film 00:27:54:08 (v7 position) | 1.88 s = 45 f | reel 27.42-29.29 s | R13_z11_1_part1.wav
+  Message: Lines strung by pilotless helicopters (generated clip, played reversed).
+  Sound: B-ROLL AMBIENCE rules: a generated clip, played in reverse: at most a faint, steady, distant rotor and wind, nothing that reveals the reversal (no spot sounds tied to direction). Or silence (your call; state it).
+  Narration: "Robots string the lines, and high"
+  Speech gaps (seg s): 1.09-1.72
+  Cues:
+    f0000 /   0.00 s  (1.9 s)  SHOT a pilotless helicopter stringing lines over a valley, the clip played in reverse [generated clip]: rotor sound must not betray the reversal (a steady, distant rotor; no spot sounds that only make sense forwards)
+
+  (picture rendered from the current v8 code: P6_4982.mp4)
+[R13-05] P6 207.83-215.04 s | film 00:38:18:11 (v7 position) | 7.21 s = 173 f | reel 32.29-39.50 s | R13_z11_1_part1.wav
+  Message: Grinding the rock: from crushed stone to dust, the surface area that makes the reaction fast.
+  Sound: B-ROLL AMBIENCE rules, real-time footage: the crusher, a quarry bed of a mobile crusher working at a distance (diesel and a steady stony grind, low, under the voice, about -36 dBFS), a few synced spots where stone clearly drops; cut at 4.5 s to the dust in gloved hands: close, soft, dry granular trickle synced to the dust falling, very quiet. The grind-ladder graphic and its readout: silent.
+  Narration: "The process is slow because a boulder exposes very little surface to the rain. Grind the same rock as fine as flour and spread"
+  Speech gaps (seg s): 4.01-4.71
+  Cues:
+    f0000 /   0.00 s  (4.5 s)  SHOT a mobile rock crusher at work in a quarry, dust rising [real-time footage]
+    f0007 /   0.30 s  (6.6 s)  grind ladder and its readout (6 m2 up to 484 m2 and beyond) over the footage (graphic, unchanged timing)  [LEAVE SILENT: text: silent by design]
+    f0108 /   4.50 s  (2.7 s)  SHOT rock dust poured through gloved hands, close [real-time footage]
+
+  (picture rendered from the current v8 code: P4_1255.mp4)
+[R13-06] P4 52.54-70.17 s | film 00:25:46:06 (v7 position) | 17.62 s = 423 f | reel 42.50-60.13 s | R13_z11_1_part1.wav
+  Message: The bet: the race's gas plants pay off only if the clean build-out is fast and large; otherwise the carbon stays.
+  Sound: Shared trunk drawing with the race: soft draw. The good branch: a soft, slightly brighter draw. The bad branch running on: a longer, duller, lower draw. The area between shading: a soft hush swell. Time axis zooming out to 2527: one long, slow, soft air move (centuries).
+  Narration: "gets built in the race will help clean up afterwards, and it only pays off if the clean build -out that follows is fast and very large. If it isn't, the natural gas power plants built for the race keep running for the 40 years they're designed to last, and the carbon from the take -off stays in the air for centuries."
+  Speech gaps (seg s): 2.32-2.80, 7.40-8.14, 16.86-17.62
+  Cues:
+    f0012 /   0.49 s  (1.6 s)  CO2 chart: the shared trunk draws with the race [re-timed in v8: sync to this picture]
+    f0107 /   4.47 s  (2.8 s)  the good branch draws [re-timed in v8: sync to this picture]
+    f0203 /   8.47 s  (3.9 s)  the bad branch runs on [re-timed in v8: sync to this picture]
+    f0296 /  12.35 s  (0.8 s)  the bet: area between the futures shades [re-timed in v8: sync to this picture]
+    f0372 /  15.51 s  (1.5 s)  time axis zooms out to 2527 [re-timed in v8: sync to this picture]
+
+  (picture rendered from the current v8 code: P4_3048.mp4)
+[R13-07] P4 127.25-131.12 s | film 00:27:00:23 (v7 position) | 3.88 s = 93 f | reel 63.13-67.00 s | R13_z11_1_part1.wav
+  Message: Batteries hold twice the energy by the mid-2030s.
+  Sound: Today's 30 dots filling the cell: a quick run of tiny taps; the other 30 slots filling: a second, equal run. The shift clock arc sweeping: a soft sweep.
+  Narration: "2030s, the best batteries hold twice as much energy per kilogram as today's,"
+  Speech gaps (seg s): none
+  Cues:
+    f0012 /   0.48 s  (1.0 s)  today's 30 dots fill the cell [re-timed in v8: sync to this picture]
+    f0038 /   1.58 s  (1.4 s)  the mid-2030s fill the other 30 slots: twice the energy [re-timed in v8: sync to this picture]
+    f0043 /   1.78 s  (1.5 s)  the shift clock arc sweeps [re-timed in v8: sync to this picture]
+
+  (picture rendered from the current v8 code: P7_3966.mp4)
+[R13-08] P7 163.25-183.25 s | film 00:41:54:12 (v7 position) | 20.00 s = 480 f | reel 70.00-90.00 s | R13_z11_1_part1.wav
+  Message: The Sun as a telescope; probes to every corner; then the physical-work crossover and CO2 drawdown over centuries.
+  Sound: Rays drawn past the limb: thin soft draws. Camera zooming out 11,000x along the axis: one long, slow air move under speech (soft). Light coming into focus at 550 AU: one soft, clear tonal focus (a gentle 'arrival'). Einstein ring: a faint ring shimmer. Ring opening into the image frame: soft air. The craft scanning the planet pixel by pixel: a fine scanning patter; sharper passes: the patter getting finer until continents show. Solar system plan view, planets moving on orbits: almost silent (a faint air). Sundiver whipping round the Sun: a quick soft swoosh. Pull out, probes heading out: soft air; the interstellar fleet lighting up past the heliopause: tiny bright taps. Physical-work lines drawing (warm people, cool machines): two draws; the machine line crossing: a tiny bloom. Gap band shutting and turning gold: a soft warm close. CO2 chart returning: soft settle; zoom out to 2300: soft air; drawdown range drawing: soft draw.
+  Narration: "Further out, the sun itself becomes a telescope. Its gravity bends passing light, and about 550 times farther from the sun than Earth is, that light comes into focus. A spacecraft parked there could photograph a planet around another star clearly enough to make out its continents, oceans and clouds. In"
+  Speech gaps (seg s): 2.71-3.55, 5.39-5.81, 10.97-11.97, 17.55-18.11, 19.03-19.91
+  Cues:
+    f0006 /   0.26 s  (1.0 s)  the Sun as a lens: rays drawn past the limb [re-timed in v8: sync to this picture]
+    f0081 /   3.36 s  (6.0 s)  camera zooms out 11,000x along the axis; rays bend to their focus [re-timed in v8: sync to this picture]
+    f0278 /  11.60 s  (0.6 s)  the light comes into focus at 550 AU [re-timed in v8: sync to this picture]
+    f0288 /  11.98 s  (0.8 s)  Einstein ring around the blocked Sun [re-timed in v8: sync to this picture]
+    f0324 /  13.52 s  (0.8 s)  the ring opens into the image frame [re-timed in v8: sync to this picture]
+    f0336 /  14.02 s  (1.9 s)  the craft scans the planet image one pixel at a time [re-timed in v8: sync to this picture]
+    f0381 /  15.87 s  (2.0 s)  sharper passes until continents, oceans and clouds show [re-timed in v8: sync to this picture]
 
 END OF MASTER PROMPT

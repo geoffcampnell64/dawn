@@ -1,0 +1,797 @@
+segment,reel,section,section_s,segment_s,segment_frame,reel_s,duration_s,event,who,light_pass_sound,under_speech
+R01-01,R01_cubes1,SECTION-A,5.77,0.187,4,2.187,2.7,"voxels pour in 1 -> 1,000 as the camera pulls back (Powers of Ten)",astra,voxel_pour,y
+R01-01,R01_cubes1,SECTION-A,8.48,2.897,70,4.897,1.0,"the first trillion-hour cube completes on ""cube""",astra,cube_settle,y
+R01-01,R01_cubes1,SECTION-A,11.79,6.207,149,8.207,1.2,the date 1800 and the timeline rise in,astra,tick_soft,y
+R01-01,R01_cubes1,SECTION-A,13.19,7.607,183,9.607,1.2,"1800: a few more voxels land (""a little over"" one cube)",astra,voxel_pour,y
+R01-01,R01_cubes1,SECTION-A,16.09,10.507,252,12.507,2.0,1900: the second cube builds voxel by voxel,astra,voxel_pour,y
+R01-01,R01_cubes1,SECTION-A,18.02,12.437,298,14.437,1.0,second cube complete,astra,cube_settle,y
+R01-01,R01_cubes1,SECTION-A,19.11,13.527,325,15.527,3.0,"today: the row runs out toward 8 cubes, year counter rolling 1900 -> 2026",astra,voxel_pour,y
+R01-01,R01_cubes1,SECTION-A,22.31,16.727,401,18.727,2.0,the row keeps building,astra,voxel_pour,y
+R01-01,R01_cubes1,SECTION-A,27.46,21.877,525,23.877,1.0,"row lands on nearly eight cubes (""eight trillion"")",astra,cube_settle,y
+R01-02,R01_cubes1,SECTION-A,34.04,0.498,12,28.957,1.6,a quarter of the voxels turn gold in a wave,astra,shimmer,y
+R01-02,R01_cubes1,SECTION-A,35.83,2.288,55,30.747,2.3,"the split: every voxel flies to its group (gold thinking right, physical left)",astra,voxel_flight,y
+R01-02,R01_cubes1,SECTION-A,38.13,4.588,110,33.047,1.0,the two groups settle (2 + 6 cubes),astra,cube_settle,y
+R01-03,R01_cubes1,SECTION-B,45.31,0.06,1,37.727,1.5,"the hall is drawn as wire, block by block",astra,relay_click,y
+R01-03,R01_cubes1,SECTION-B,47.97,2.72,65,40.387,4.0,"the camera rises and pulls back, halls snapping in away from us",astra,air_whoosh,y
+R01-03,R01_cubes1,SECTION-B,51.11,5.86,141,43.527,1.2,the next model grows a generation (ring left behind),astra,pulse_low,y
+R01-03,R01_cubes1,SECTION-B,51.91,6.66,160,44.327,1.2,the model grows again,astra,pulse_low,y
+R01-03,R01_cubes1,SECTION-B,53.05,7.8,187,45.467,1.2,the model grows again,astra,pulse_low,y
+R01-03,R01_cubes1,SECTION-B,53.85,8.6,206,46.267,1.2,last generation step,astra,pulse_low,y
+R01-03,R01_cubes1,SECTION-B,54.24,8.99,216,46.657,2.4,"a gate opens, the camera trucks right to the internet",astra,air_whoosh,y
+R01-03,R01_cubes1,SECTION-B,55.24,9.99,240,47.657,1.6,"one cable to the internet, queries in, work out",astra,relay_click,y
+R01-03,R01_cubes1,SECTION-B,56.14,10.89,261,48.557,1.0,one person's query pulses in,astra,pulse_low,y
+R01-03,R01_cubes1,SECTION-B,57.68,12.43,298,50.097,0.8,B8's first cube builds voxel by voxel,astra,voxel_pour,y
+R01-03,R01_cubes1,SECTION-B,58.48,13.23,318,50.897,1.0,the cube completes,astra,cube_settle,y
+R01-03,R01_cubes1,SECTION-B,60.25,15.0,360,52.667,0.9,AGI definition card fades up,astra,paper_slide,y
+R01-03,R01_cubes1,SECTION-B,64.8,19.55,469,57.217,3.28,the machines' ink voxels fill a cube beside the humans,astra,voxel_pour,y
+R01-03,R01_cubes1,SECTION-B,68.08,22.83,548,60.497,1.0,"machines equal human thinking work (2 cubes) on ""2028""",astra,cube_settle,y
+R01-03,R01_cubes1,SECTION-B,68.8,23.55,565,61.217,1.6,camera pulls out to the 15 x 15 square,astra,air_whoosh,y
+R01-03,R01_cubes1,SECTION-B,69.7,24.45,587,62.117,2.24,2030: whole ink cubes land in rows to about 120,astra,voxel_pour,y
+R01-03,R01_cubes1,SECTION-B,72.04,26.79,643,64.457,1.0,the 2030 square settles,astra,cube_settle,y
+R01-03,R01_cubes1,SECTION-B,73.95,28.7,689,66.367,3.5,"the leap to 2040: the carpet spreads shell by shell, the camera zooms out x10 every 2.3 s",astra,voxel_flight,y
+R01-03,R01_cubes1,SECTION-B,77.04,31.79,763,69.457,1.0,"108,000 cubes land; the long settle",astra,cube_settle,y
+R01-03,R01_cubes1,SECTION-B,79.2,33.95,815,71.617,1.0,a ring marks humanity's own work beside the carpet,astra,pulse_low,y
+R01-03,R01_cubes1,SECTION-B,79.8,34.55,829,72.217,0.6,"""roughly 20,000 x all human work"" wipes in",text lands (leave silent),tick_soft,y
+R01-04,R01_cubes1,P2B,281.59,0.507,12,76.715,0.8,the chart gives way; one square = the whole Alaska fund,astra,cube_settle,y
+R01-04,R01_cubes1,P2B,282.41,1.327,32,77.535,1.88,"~636 squares count out, filling from the first",astra,voxel_pour,y
+R01-05,R01_cubes1,P3A,8.78,0.488,12,83.488,2.4,"200 machine cubes land row by row on the floor grid (one layer, 20 x 10)",astra,cube_cascade,y
+R01-05,R01_cubes1,P3A,11.36,3.068,74,86.068,0.6,people's first cube lands (ember),astra,cube_land,y
+R01-05,R01_cubes1,P3A,11.68,3.388,81,86.388,0.6,people's second cube lands,astra,cube_land,y
+R01-06,R01_cubes1,P3B,48.1,0.017,0,90.6,0.48,"TB bacterium SEM, then the pill calendar card",astra,card_in,y
+R01-06,R01_cubes1,P3B,51.22,3.137,75,93.72,1.2,forecast regimen: 1-2 months of daily pills fill the calendar,astra,pill_cascade,y
+R01-06,R01_cubes1,P3B,52.94,4.857,117,95.44,1.1,today's 4-6 months of pills fill in,astra,pill_cascade,y
+R01-06,R01_cubes1,P3B,54.46,6.377,153,96.96,0.4,spinning flu virion in,astra,air_whoosh_soft,y
+R01-06,R01_cubes1,P3B,56.7,8.617,207,99.2,1.0,antibiotic classes pop onto the discovery timeline,astra,dots_flurry,y
+R01-06,R01_cubes1,P3B,57.7,9.617,231,100.2,1.0,three forecast new classes appear after today,astra,dot_pop,y
+R01-07,R01_cubes1,P5,52.18,0.513,12,105.305,1.4,year 1: cool halls rise on the plot of people's work (6 halls),astra,cube_cascade,y
+R01-07,R01_cubes1,P5,54.48,2.813,68,107.605,1.4,year 2: cool halls rise on the plot of people's work (18 halls),astra,cube_cascade,y
+R01-07,R01_cubes1,P5,57.12,5.453,131,110.245,1.4,year 3: cool halls rise on the plot of people's work (42 halls),astra,cube_cascade,y
+R01-07,R01_cubes1,P5,58.76,7.093,170,111.885,1.4,year 4: cool halls rise on the plot of people's work (91 halls),astra,cube_cascade,y
+R01-07,R01_cubes1,P5,61.18,9.513,228,114.305,0.8,"one production line close up, a robot every 32 s",astra,card_in,y
+R01-07,R01_cubes1,P5,63.06,11.393,273,116.185,0.5,"""1 million a year"" lands",text lands (leave silent),dot_pop,y
+R01-07,R01_cubes1,P5,65.29,13.623,327,118.415,1.7,pull out: production lines multiply to 15,astra,air_whoosh_long,y
+R01-07,R01_cubes1,P5,65.59,13.923,334,118.715,1.2,new lines snap on outward from the centre,astra,dots_flurry,y
+R01-07,R01_cubes1,P5,65.79,14.123,339,118.915,1.4,lines speed up: 15 robots every second,astra,data_shimmer,y
+R01-08,R01_cubes1,P5,220.93,0.138,3,124.055,0.6,tonne block 1 of ore drops into the row,astra,cube_land,y
+R01-08,R01_cubes1,P5,221.15,0.358,9,124.275,0.6,tonne block 2 of ore drops into the row,astra,cube_land,y
+R01-08,R01_cubes1,P5,221.37,0.578,14,124.495,0.6,tonne block 3 of ore drops into the row,astra,cube_land,y
+R01-08,R01_cubes1,P5,221.59,0.798,19,124.715,0.6,tonne block 4 of ore drops into the row,astra,cube_land,y
+R01-08,R01_cubes1,P5,224.65,3.858,93,127.775,0.8,one block turns into a compacted recycled bale (cool),astra,grit_crunch,y
+R02-01,R02_minds1,SECTION-A,46.29,0.498,12,2.498,1.2,"the physical group dims (""Machines will overtake"")",astra,pulse_low,y
+R02-02,R02_minds1,SECTION-B,98.56,0.518,12,7.81,2.4,push into the carpet network continues across the cut,astra,air_whoosh,y
+R02-02,R02_minds1,SECTION-B,102.26,4.218,101,11.51,1.2,"the network settles into the cohort, 23 others grow in",astra,shimmer,y
+R02-03,R02_minds1,SECTION-B,108.13,0.505,12,16.797,1.0,each team gets the same problem board,astra,tick_soft,y
+R02-03,R02_minds1,SECTION-B,111.87,4.245,102,20.537,1.0,a burst of relays fills a third of the machines' board,astra,relay_click,y
+R02-03,R02_minds1,SECTION-B,114.5,6.875,165,23.167,1.3,the trainee's decades bar time-lapses,astra,counter_run,y
+R02-03,R02_minds1,SECTION-B,116.77,9.145,219,25.437,0.6,"a 25th network snaps in, ""a copy: no training""",astra,tick_soft,n
+R02-03,R02_minds1,SECTION-B,118.04,10.415,250,26.707,0.8,one network finds a new lime path,astra,pulse_low,y
+R02-03,R02_minds1,SECTION-B,118.24,10.615,255,26.907,1.8,"the cohort doubles 25 -> 400, a counter runs",astra,counter_run,y
+R02-03,R02_minds1,SECTION-B,121.08,13.455,323,29.747,1.5,the camera pulls back to the mass of networks,astra,air_whoosh,y
+R02-03,R02_minds1,SECTION-B,122.42,14.795,355,31.087,1.2,"relays land together on ""one problem"", the board fills",astra,relay_click,y
+R02-04,R02_minds1,P2A,8.27,0.52,12,36.395,1.2,the takeoff stretch heats red,astra,tonal_rise,y
+R02-04,R02_minds1,P2A,9.71,1.96,47,37.835,1.0,generation 1 appears; the camera dives into it,astra,air_whoosh,y
+R02-04,R02_minds1,P2A,13.03,5.28,127,41.155,1.0,generation 2 spawns from generation 1,astra,pulse_low,y
+R02-04,R02_minds1,P2A,17.3,9.55,229,45.425,0.9,bold relay hands over training data,astra,relay_click,y
+R02-04,R02_minds1,P2A,18.5,10.75,258,46.625,0.9,relay: practice tasks,astra,relay_click,y
+R02-04,R02_minds1,P2A,19.65,11.9,286,47.775,0.9,relay: grades,astra,relay_click,y
+R02-04,R02_minds1,P2A,21.09,13.34,320,49.215,0.9,relay: safety tests,astra,relay_click,y
+R02-04,R02_minds1,P2A,22.29,14.54,349,50.415,1.1,the minds glide down onto the 2027-28 time axis,astra,air_whoosh,y
+R02-04,R02_minds1,P2A,23.29,15.54,373,51.415,2.0,a flood of outputs pours onto a heap; three people tick one item each,elevenlabs paper (leave silent),paper_slide,y
+R02-04,R02_minds1,P2A,26.33,18.58,446,54.455,0.8,the goal line slips a hair below the intent,astra,tick_soft,y
+R02-04,R02_minds1,P2A,29.07,21.32,512,57.195,1.2,the hand-down carries the drift ink,astra,relay_click,y
+R02-04,R02_minds1,P2A,32.51,24.76,594,60.635,1.0,generation 2 turns drift ink,astra,pulse_low,y
+R02-04,R02_minds1,P2A,33.95,26.2,629,62.075,3.0,"generations 3-10 land at shrinking gaps, the camera pulls back",astra,counter_run,y
+R02-05,R02_minds1,P2A,50.81,0.518,12,69.185,1.5,"a crowd, each with its own dashed line of ""good""",astra,line_draw,y
+R02-05,R02_minds1,P2A,52.81,2.518,60,71.185,1.0,the minds glide back into the chain,astra,air_whoosh,y
+R02-05,R02_minds1,P2A,55.09,4.798,115,73.465,1.3,"a boundary closes round everything (""private company"")",astra,line_draw,y
+R02-05,R02_minds1,P2A,59.13,8.838,212,77.505,1.6,"the test lamp pans its pool across the floor, tentacles snap back",astra,air_whoosh,y
+R02-05,R02_minds1,P2A,63.82,13.528,325,82.195,0.9,"the lamp settles on the creature (""test running"")",astra,clamp_snap,y
+R02-05,R02_minds1,P2A,66.69,16.398,394,85.065,0.8,"the lamp swings away, the creature sprawls",astra,air_whoosh,y
+R02-05,R02_minds1,P2A,67.4,17.108,411,85.775,1.0,cut to the Alignment Risk Update cover on the table,elevenlabs paper (leave silent),paper_slide,y
+R02-05,R02_minds1,P2A,67.82,17.528,421,86.195,0.6,"report cover: ""December 2026"" lit",elevenlabs paper (leave silent),hl_stroke,y
+R02-06,R02_minds1,P2A,112.2,0.033,1,89.491,1.5,axis and today; threads leave the today knot,astra,line_draw,y
+R02-06,R02_minds1,P2A,113.13,0.963,23,90.421,2.4,"10,000 threads race out to 2040, brightening",astra,shimmer,y
+R02-06,R02_minds1,P2A,116.12,3.953,95,93.411,0.8,"the cut sweeps 2027 -> 2040, lost runs go dark with sparks",astra,scan_sweep,y
+R02-06,R02_minds1,P2A,117.03,4.863,117,94.321,0.5,bracket,text lands (leave silent),tick_soft,y
+R02-06,R02_minds1,P2A,117.32,5.153,124,94.611,0.6,"""45%"" lands",text lands (leave silent),tick_soft,y
+R02-07,R02_minds1,P2A,128.86,0.485,12,98.276,1.2,the lattice toy builds point by point,astra,relay_click,y
+R02-07,R02_minds1,P2A,130.18,1.805,43,99.596,0.8,its long skewed basis draws,astra,line_draw,y
+R02-07,R02_minds1,P2A,131.3,2.925,70,100.716,0.85,highlighter: paper title,elevenlabs paper (leave silent),hl_stroke,y
+R02-07,R02_minds1,P2A,132.13,3.755,90,101.546,0.6,"highlighter: title, second line",elevenlabs paper (leave silent),hl_stroke,y
+R02-07,R02_minds1,P2A,132.98,4.605,111,102.396,1.5,Gaussian sampling hops the lattice,astra,relay_click,y
+R02-07,R02_minds1,P2A,134.48,6.105,147,103.896,0.8,it lands on the short vector,astra,pulse_low,y
+R02-07,R02_minds1,P2A,136.12,7.745,186,105.536,0.8,the browser security panel (X25519MLKEM768) appears,astra,paper_slide,y
+R02-08,R02_minds1,P2A,220.14,0.432,10,110.348,1.0,the rival's link snaps to a machine mind,astra,clamp_snap,y
+R02-08,R02_minds1,P2A,221.62,1.912,46,111.828,1.2,our decision window collapses,astra,air_whoosh,y
+R02-08,R02_minds1,P2A,223.58,3.872,93,113.788,1.5,"hand-off steps, the other seats flip one after another",astra,counter_run,y
+R02-08,R02_minds1,P2A,224.82,5.112,123,115.028,0.9,control ends with the system,astra,pulse_low,y
+R02-09,R02_minds1,P2B,0.3,0.3,7,119.841,2.5,the capability tree grows out of the node network,astra,relay_click,y
+R02-09,R02_minds1,P2B,3.9,3.9,94,123.441,1.2,a new branch races off toward the steel wall,astra,air_whoosh,y
+R02-09,R02_minds1,P2B,6.62,6.62,159,126.161,0.6,the steel clamp closes on its tip,astra,clamp_snap,y
+R02-09,R02_minds1,P2B,8.22,8.22,197,127.761,1.2,the wall takes three new plates,astra,clamp_snap,y
+R02-09,R02_minds1,P2B,9.14,9.14,219,128.681,1.8,the rest of the tree keeps growing past it,astra,relay_click,y
+R02-10,R02_minds1,P2B,23.72,0.012,0,133.678,1.5,the node tree fans into five branches toward the danger line,astra,relay_click,y
+R02-10,R02_minds1,P2B,24.79,1.082,26,134.748,1.6,rule 1 types onto the card,elevenlabs paper (leave silent),type_soft,y
+R02-10,R02_minds1,P2B,25.72,2.012,48,135.678,0.6,encryption crosses the line; the clamp snaps on by itself,astra,clamp_snap,y
+R02-10,R02_minds1,P2B,27.56,3.852,92,137.518,0.6,biology crosses; the clamp closes again,astra,clamp_snap,y
+R02-10,R02_minds1,P2B,28.95,5.242,126,138.908,1.6,rule 2 types; the pace dial swings toward slow,elevenlabs paper (leave silent),type_soft,y
+R02-10,R02_minds1,P2B,29.43,5.722,137,139.388,1.5,every branch slows to a crawl,astra,tonal_rise,y
+R02-10,R02_minds1,P2B,31.31,7.602,182,141.268,0.6,the safety gauge sits below ready; rule 2 lights,astra,tick_soft,y
+R02-10,R02_minds1,P2B,32.06,8.352,200,142.018,1.0,R&D Risk Update cover on the table,elevenlabs paper (leave silent),paper_slide,y
+R02-10,R02_minds1,P2B,32.26,8.552,205,142.218,0.6,"highlighter: ""December 2026""",elevenlabs paper (leave silent),hl_stroke,y
+R02-11,R02_minds1,P2B,213.3,0.508,12,145.966,0.95,the domestic leaf's ember rule glows,astra,pulse_low,y
+R02-12,R02_minds1,P3A,33.35,0.517,12,150.433,2.0,"""had been open since 1859"": a bright pulse runs along the strand",astra,network_pulse,y
+R02-12,R02_minds1,P3A,36.59,3.757,90,153.673,1.6,push into the end of the Riemann strand (zoom 2.2x to 5x),astra,air_whoosh_soft,y
+R02-12,R02_minds1,P3A,37.38,4.547,109,154.463,0.9,17 strands of code grow down in a quick cascade,astra,data_shimmer,y
+R02-12,R02_minds1,P3A,38.02,5.187,124,155.103,0.4,"""17,000,000"" snaps in",text lands (leave silent),dot_pop,y
+R02-13,R02_minds1,P3A,137.02,0.52,12,159.478,1.6,the platinum surface turns into the new ink design,astra,data_shimmer,y
+R02-14,R02_minds1,P4,112.1,0.017,0,164.683,0.78,map of Europe in; terminator starts sweeping,astra,air_whoosh_soft,y
+R02-14,R02_minds1,P4,113.46,1.377,33,166.043,2.0,the AI's forecast of the cloud fades in,astra,data_shimmer,y
+R02-14,R02_minds1,P4,115.88,3.797,91,168.463,3.0,"power flows along the lines, shunted as clouds pass",astra,network_pulse,y
+R02-15,R02_minds1,P7,39.11,0.485,12,175.568,0.8,archive shelf uprights light up cool (over the Stasi archive photo),astra,scan_sweep,y
+R02-15,R02_minds1,P7,39.95,1.325,32,176.408,1.4,the uprights unravel into the record map: every person leaves a trace,astra,data_shimmer,y
+R02-15,R02_minds1,P7,40.61,1.985,48,177.068,1.6,every trace bends into one cool node,astra,network_pulse,y
+R02-15,R02_minds1,P7,43.54,4.915,118,179.998,0.6,everything but the traces goes dark,astra,air_whoosh_soft,y
+R02-16,R02_minds1,P7,74.41,0.493,12,184.701,0.6,the question card cuts in; words land on their words,astra,card_in,y
+R02-17,R02_minds1,P7,105.03,0.488,12,189.405,1.2,the group of six pulls apart into two camps,astra,air_whoosh_soft,y
+R02-17,R02_minds1,P7,106.91,2.368,57,191.285,1.5,the AI's statement card types itself between them,elevenlabs paper (leave silent),pen_write,y
+R02-17,R02_minds1,P7,108.27,3.728,89,192.645,1.2,the mediator's paper card beside it,elevenlabs paper (leave silent),paper_slide,y
+R02-17,R02_minds1,P7,108.87,4.328,104,193.245,1.0,approval discs land on each card,astra,dots_flurry,y
+R02-17,R02_minds1,P7,111.95,7.408,178,196.325,2.0,pull out to a wall of thousands of cards,astra,air_whoosh_long,y
+R02-17,R02_minds1,P7,113.67,9.128,219,198.045,1.5,cards read one by one,elevenlabs paper (leave silent),paper_riffle,y
+R03-01,R03_charts1,SECTION-A,63.35,0.517,12,2.517,4.5,"measured points arrive one by one, the readout ticking up",astra,counter_run,y
+R03-01,R03_charts1,SECTION-A,68.27,5.437,130,7.437,1.0,"readout lands on ""more than two working days""",astra,tick_soft,y
+R03-01,R03_charts1,SECTION-A,68.85,6.017,144,8.017,1.0,trend line draws,astra,line_draw,y
+R03-01,R03_charts1,SECTION-A,69.85,7.017,168,9.017,1.4,"dashed extrapolation runs to mid-2027, axis climbs",astra,tonal_rise,y
+R03-02,R03_charts1,SECTION-A,79.86,0.485,12,14.485,0.8,cut to the AECI chart: points appear,astra,tick_soft,y
+R03-02,R03_charts1,SECTION-A,80.7,1.325,32,15.325,0.6,first trend line draws,astra,line_draw,y
+R03-02,R03_charts1,SECTION-A,81.53,2.155,52,16.155,0.6,"steeper second trend line draws (""twice as fast"")",astra,line_draw,y
+R03-03,R03_charts1,SECTION-A,95.29,0.498,12,20.873,1.0,code-share ranges and points appear,astra,tick_soft,y
+R03-03,R03_charts1,SECTION-A,96.63,1.838,44,22.213,1.7,"the line runs along the floor then climbs to Aug 2026 (""quarter"")",astra,line_draw,y
+R03-03,R03_charts1,SECTION-A,99.01,4.218,101,24.593,0.9,headcount markers rise,astra,tonal_rise,y
+R03-04,R03_charts1,SECTION-A,111.27,0.145,3,29.228,1.0,"two pace dials and the calendar appear, hands start turning",astra,tick_soft,y
+R03-04,R03_charts1,SECTION-A,115.49,4.365,105,33.448,0.9,"the AI's pace snaps x1 -> x10, its hand spins up",astra,air_whoosh,y
+R03-04,R03_charts1,SECTION-A,116.17,5.045,121,34.128,0.6,output axis zooms out (4 -> 40 h),astra,air_whoosh,y
+R03-04,R03_charts1,SECTION-A,117.51,6.385,153,35.468,0.6,axis zooms out again (-> 400 h),astra,air_whoosh,y
+R03-04,R03_charts1,SECTION-A,118.91,7.785,187,36.868,0.6,"axis zooms out (-> 1,800 h)",astra,air_whoosh,y
+R03-04,R03_charts1,SECTION-A,119.63,8.505,204,37.588,0.8,the week clock lands on Mon 09:00,astra,tick_soft,y
+R03-04,R03_charts1,SECTION-A,120.11,8.985,216,38.068,1.3,a relay counts the 40 h blocks 1 -> 42,astra,counter_run,y
+R03-04,R03_charts1,SECTION-A,123.24,12.115,291,41.198,1.0,copies spread chip to chip across the field,astra,shimmer,y
+R03-05,R03_charts1,SECTION-B,26.94,0.482,12,45.44,2.0,"10,000 runs fan out as coloured hairlines",astra,shimmer,y
+R03-05,R03_charts1,SECTION-B,31.16,4.702,113,49.66,1.5,each run's 2040 end flies home into the grid,astra,voxel_flight,y
+R03-05,R03_charts1,SECTION-B,31.18,4.722,113,49.68,1.2,the dots sort,astra,shimmer,y
+R03-05,R03_charts1,SECTION-B,35.46,9.002,216,53.96,0.6,a ring closes on the typical run,astra,tick_soft,y
+R03-05,R03_charts1,SECTION-B,37.54,11.082,266,56.04,0.9,the ringed run flies to the corner,astra,air_whoosh,y
+R03-05,R03_charts1,SECTION-B,38.01,11.552,277,56.51,0.5,it lands as the SIMULATION tag,astra,tick_soft,y
+R03-06,R03_charts1,SECTION-C,46.43,0.513,12,61.138,5.46,"squares spawn squares, faster as they multiply",astra,counter_run,y
+R03-06,R03_charts1,SECTION-C,51.9,5.983,144,66.608,0.9,the squares fall into year bars,astra,voxel_flight,y
+R03-06,R03_charts1,SECTION-C,52.25,6.333,152,66.958,1.95,bars rise 2027 -> 2035,astra,tonal_rise,y
+R03-06,R03_charts1,SECTION-C,56.76,10.843,260,71.468,1.79,"2036-40 bars grow one by one, the axis zooms out with them",astra,tonal_rise,y
+R03-06,R03_charts1,SECTION-C,58.55,12.633,303,73.258,1.0,"2040 lands on ""one and a half billion""",astra,cube_settle,y
+R03-06,R03_charts1,SECTION-C,61.09,15.173,364,75.798,0.6,re-axis: bars give way to the physical-work panel,astra,air_whoosh,y
+R03-06,R03_charts1,SECTION-C,61.39,15.473,371,76.098,1.9,people and robot lines draw; robots pass people,astra,line_draw,y
+R03-06,R03_charts1,SECTION-C,65.57,19.653,472,80.278,1.4,thinking panel rises in and draws its lines,astra,line_draw,y
+R03-06,R03_charts1,SECTION-C,66.85,20.933,502,81.558,0.8,"bracket ""about 12 years""",text lands (leave silent),tick_soft,y
+R03-06,R03_charts1,SECTION-C,68.57,22.653,544,83.278,1.1,thinking crossing pulses,astra,pulse_low,y
+R03-06,R03_charts1,SECTION-C,70.1,24.183,580,84.808,1.1,physical crossing pulses,astra,pulse_low,y
+R03-06,R03_charts1,SECTION-C,72.82,26.903,646,87.528,1.6,"push into the gap: one year (2035) on one axis, the thinking bar fills the frame",astra,tonal_rise,y
+R03-07,R03_charts1,P2A,42.88,0.505,12,93.213,1.0,"the drift ink vanishes (""visible from outside"")",astra,air_whoosh,y
+R03-07,R03_charts1,P2A,45.49,3.115,75,95.823,0.9,the goal line lifts onto the intent line,astra,tick_soft,y
+R03-08,R03_charts1,P2A,74.17,0.503,12,100.837,2.0,"100 tries tick through per row, ending on 59 and 17",astra,counter_run,y
+R03-08,R03_charts1,P2A,77.25,3.583,86,103.917,0.6,"highlighter: ""59%""",elevenlabs paper (leave silent),hl_stroke,y
+R03-08,R03_charts1,P2A,78.41,4.743,114,105.077,0.6,"highlighter: ""17%""",elevenlabs paper (leave silent),hl_stroke,y
+R03-08,R03_charts1,P2A,79.67,6.003,144,106.337,0.8,a tentacle reaches into the successor's training plan,astra,air_whoosh,y
+R03-08,R03_charts1,P2A,80.25,6.583,158,106.917,0.5,edit: a threshold lowered,astra,tick_soft,y
+R03-08,R03_charts1,P2A,81.01,7.343,176,107.677,0.6,edit: a line deleted,elevenlabs paper (leave silent),hl_stroke,y
+R03-08,R03_charts1,P2A,81.68,8.013,192,108.347,0.5,edit: a line added,astra,tick_soft,y
+R03-08,R03_charts1,P2A,82.22,8.553,205,108.887,1.4,the camera pulls back to the lab and the channel,astra,air_whoosh,y
+R03-08,R03_charts1,P2A,83.2,9.533,229,109.867,1.4,"the scan checks the channel (""ok"")",astra,scan_sweep,y
+R03-08,R03_charts1,P2A,83.7,10.033,241,110.367,0.6,a piece slips past between two checks,astra,air_whoosh,y
+R03-09,R03_charts1,P2A,166.33,0.497,12,115.372,1.0,the warm bar runs across the dates (summary),astra,line_draw,y
+R03-09,R03_charts1,P2A,166.81,0.977,23,115.852,0.45,"highlighter: ""We strongly support the""",elevenlabs paper (leave silent),hl_stroke,y
+R03-09,R03_charts1,P2A,170.8,4.967,119,119.842,1.0,the design engine on black,astra,pulse_low,y
+R03-09,R03_charts1,P2A,172.5,6.667,160,121.542,1.0,"the disease protein slides in, aim line feeds it",astra,air_whoosh,y
+R03-09,R03_charts1,P2A,173.15,7.317,176,122.192,1.2,"candidates flicker, the fit bar climbs",astra,counter_run,y
+R03-09,R03_charts1,P2A,173.78,7.947,191,122.822,0.7,a molecule seats in the pocket (green tick),astra,tick_soft,y
+R03-09,R03_charts1,P2A,174.5,8.667,208,123.542,0.9,the aim line swings to human cells,astra,air_whoosh,y
+R03-09,R03_charts1,P2A,174.82,8.987,216,123.862,1.0,the identical run flickers,astra,counter_run,y
+R03-09,R03_charts1,P2A,175.31,9.477,227,124.352,0.8,converges on a virus-like particle latched to the cells (red),astra,clamp_snap,y
+R03-09,R03_charts1,P2A,176.93,11.097,266,125.972,1.8,small L-alanine copies drift into the left half,astra,shimmer,y
+R03-09,R03_charts1,P2A,179.46,13.627,327,128.502,1.2,the mirror plane draws,astra,line_draw,y
+R03-09,R03_charts1,P2A,181.89,16.057,385,130.932,0.9,"the D twin appears, alone",astra,pulse_low,y
+R03-09,R03_charts1,P2A,186.18,20.347,488,135.222,1.3,a code listing is scanned line by line,astra,scan_sweep,y
+R03-09,R03_charts1,P2A,187.46,21.627,519,136.502,0.5,scan stops on an unchecked copy,astra,tick_soft,y
+R03-09,R03_charts1,P2A,188.14,22.307,535,137.182,0.5,the patch lands,elevenlabs paper (leave silent),stamp,y
+R03-09,R03_charts1,P2A,188.74,22.907,550,137.782,0.6,the same find branches to an exploit,astra,clamp_snap,y
+R03-09,R03_charts1,P2A,189.53,23.697,569,138.572,1.0,"the dual-use list appears, two columns",astra,paper_slide,y
+R03-09,R03_charts1,P2A,193.18,27.347,656,142.222,1.0,"C2 screen on real terrain, units, swarms launch",astra,pulse_low,y
+R03-09,R03_charts1,P2A,193.58,27.747,666,142.622,2.4,"swarm tracks fly in, the event feed outruns the operators",astra,counter_run,y
+R03-09,R03_charts1,P2A,196.5,30.667,736,145.542,1.6,seabed arrays and cable sensing switch on,astra,relay_click,y
+R03-09,R03_charts1,P2A,198.22,32.387,777,147.262,1.2,each submarine's uncertainty collapses to a held track,astra,scan_sweep,y
+R03-09,R03_charts1,P2A,201.37,35.537,853,150.412,1.6,one synthetic presenter recast across many feeds,astra,shimmer,y
+R03-09,R03_charts1,P2A,203.21,37.377,897,152.252,1.2,the feeds multiply,astra,counter_run,y
+R03-09,R03_charts1,P2A,205.57,39.737,954,154.612,1.0,the AI plan behind the wall,astra,relay_click,y
+R03-09,R03_charts1,P2A,207.09,41.257,990,156.132,0.8,a ring closes round a handful of people,astra,line_draw,y
+R03-10,R03_charts1,P2B,36.58,0.497,12,161.038,1.6,"42 day cells fill, pushing the run marker into January",astra,counter_run,y
+R03-10,R03_charts1,P2B,41.07,4.987,120,165.528,1.0,the first 14 cells of a page fill,astra,counter_run,y
+R03-10,R03_charts1,P2B,43.47,7.387,177,167.928,0.6,the cool marker steps off day 14,astra,tick_soft,y
+R03-10,R03_charts1,P2B,45.05,8.967,215,169.508,1.0,two rows of month pages on one scale,astra,paper_slide,y
+R03-10,R03_charts1,P2B,48.1,12.017,288,172.558,1.0,the freeze row starts filling,astra,counter_run,y
+R03-10,R03_charts1,P2B,49.9,13.817,332,174.358,2.96,"the freeze row fills day by day, pushing the takeoff marker 3.4 months right",astra,counter_run,y
+R03-10,R03_charts1,P2B,53.8,17.717,425,178.258,1.0,the wait row starts,astra,tick_soft,y
+R03-10,R03_charts1,P2B,56.96,20.877,501,181.418,1.72,the wait row fills 7.9 pages,astra,counter_run,y
+R03-10,R03_charts1,P2B,58.68,22.597,542,183.138,1.2,"marker lands at ""about 8""",astra,cube_settle,n
+R03-11,R03_charts1,P2B,82.73,0.48,12,188.438,1.2,"LOCATION row attaches, digits ticking",astra,counter_run,y
+R03-11,R03_charts1,P2B,84.01,1.76,42,189.718,0.6,WORKLOAD row,astra,tick_soft,y
+R03-11,R03_charts1,P2B,85.53,3.28,79,191.238,0.9,SIGNATURE resolves,elevenlabs paper (leave silent),pulse_low,y
+R03-11,R03_charts1,P2B,87.65,5.4,130,193.358,1.2,world map of real clusters,astra,air_whoosh,y
+R03-11,R03_charts1,P2B,88.03,5.78,139,193.738,1.6,"each cluster starts reporting, a tick per epoch",astra,relay_click,y
+R03-11,R03_charts1,P2B,90.47,8.22,197,196.178,1.0,a hidden cluster surfaces as its chips report,astra,pulse_low,y
+R03-12,R03_charts1,P2B,118.46,0.502,12,201.293,1.2,evaluators walk in through the lab line,astra,tick_soft,y
+R03-12,R03_charts1,P2B,119.54,1.582,38,202.373,1.5,the evaluation panel runs row by row,astra,line_draw,y
+R03-12,R03_charts1,P2B,121.94,3.982,96,204.773,0.7,the traces part; the row flags,astra,pulse_low,y
+R03-12,R03_charts1,P2B,125.61,7.652,184,208.443,0.7,"the stepped trace jumps out of its band, flagged",astra,pulse_low,y
+R03-12,R03_charts1,P2B,128.12,10.162,244,210.953,0.6,the sealed model box locks,astra,clamp_snap,y
+R03-12,R03_charts1,P2B,129.84,11.882,285,212.673,0.5,PASSED stamp lands on the box,elevenlabs paper (leave silent),stamp,y
+R03-12,R03_charts1,P2B,130.16,12.202,293,212.993,0.9,the agreed test feeds in on a hairline,astra,line_draw,y
+R03-12,R03_charts1,P2B,130.96,13.002,312,213.793,1.0,"a proof slip goes out to the other side, checked",elevenlabs paper (leave silent),paper_slide,y
+R03-12,R03_charts1,P2B,134.52,16.562,397,217.353,7.28,the sixty-day wall calendar fills day by day,astra,counter_run,y
+R03-12,R03_charts1,P2B,141.6,23.642,567,224.433,1.2,the gate lifts and the successor is built,astra,clamp_snap,y
+R03-12,R03_charts1,P2B,142.91,24.952,599,225.743,1.0,R&D Risk Update p.21 on the table,elevenlabs paper (leave silent),paper_slide,y
+R03-12,R03_charts1,P2B,143.18,25.222,605,226.013,0.7,"highlighter: ""A team from METR now has such access""",elevenlabs paper (leave silent),hl_stroke,y
+R03-13,R03_charts1,P2B,194.49,0.49,12,229.74,1.2,one warm line joins Washington and Beijing; a report crosses it,astra,line_draw,y
+R03-13,R03_charts1,P2B,199.55,5.55,133,234.8,2.0,green compute peels off every hub into the shared climate panel,astra,shimmer,y
+R03-13,R03_charts1,P2B,203.59,9.59,230,238.84,1.0,the gap ruler 2026-2032,astra,line_draw,y
+R03-13,R03_charts1,P2B,203.88,9.88,237,239.13,0.6,the Pact's near-empty outline at today,astra,tick_soft,y
+R03-14,R03_charts1,P2B,230.02,0.02,0,243.478,1.2,the ruler returns: one 100% area of all work hours,astra,line_draw,y
+R03-14,R03_charts1,P2B,233.55,3.55,85,247.008,1.6,people's share drains as machine work rises,astra,tonal_rise,y
+R03-14,R03_charts1,P2B,236.48,6.48,156,249.938,0.6,the 2030 deadline marker lands,astra,tick_soft,y
+R03-15,R03_charts1,P2B,243.63,0.505,12,254.63,1.0,the fund appears,astra,pulse_low,y
+R03-15,R03_charts1,P2B,244.59,1.465,35,255.59,1.6,it pays every citizen: notes flow out,elevenlabs paper (leave silent),paper_slide,y
+R03-15,R03_charts1,P2B,246.9,3.775,91,257.9,1.6,levies on computing and model use flow in,astra,paper_slide,y
+R03-15,R03_charts1,P2B,251.34,8.215,197,262.34,0.8,the agency measure rises; the payment steps up,astra,tick_soft,y
+R03-15,R03_charts1,P2B,254.22,11.095,266,265.22,0.8,step: wage supports,astra,tick_soft,y
+R03-15,R03_charts1,P2B,255.38,12.255,294,266.38,0.8,"step: full dividend, citizens lit",astra,pulse_low,y
+R03-16,R03_charts1,P2B,273.3,0.092,2,270.883,3.2,"the Alaska dividend line draws year by year, a dot per payment",astra,line_draw,y
+R03-16,R03_charts1,P2B,276.4,3.192,77,273.983,0.6,highest payment ringed,astra,tick_soft,y
+R03-16,R03_charts1,P2B,276.88,3.672,88,274.463,0.6,lowest payment ringed,astra,tick_soft,y
+R03-17,R03_charts1,P3A,16.89,0.348,8,279.015,3.0,Riemann strand draws 1859 to today on a still frame,astra,chart_draw,y
+R03-18,R03_charts1,P3A,44.24,0.49,12,286.115,1.2,white check line sweeps down the 17 strands,astra,scan_sweep,y
+R03-18,R03_charts1,P3A,45.3,1.55,37,287.175,0.5,big mint check mark is drawn: proof confirmed,astra,pen_tick,y
+R03-18,R03_charts1,P3A,48.32,4.57,110,290.195,1.7,"the 17 strands squeeze into one 76,000-line bar",astra,air_whoosh_soft,y
+R03-18,R03_charts1,P3A,51.69,7.94,191,293.565,1.5,ember reader dot crawls down the code,astra,data_shimmer,y
+R03-18,R03_charts1,P3A,54.55,10.8,259,296.425,2.6,pull back out of the code to the Riemann frame,astra,air_whoosh_soft,y
+R03-18,R03_charts1,P3A,57.33,13.58,326,299.205,1.9,Goldbach strand draws backwards from today to 1742 as the frame opens,astra,chart_draw,y
+R03-18,R03_charts1,P3A,58.08,14.33,344,299.955,0.5,Binder title card in,text lands (leave silent),card_in,y
+R03-18,R03_charts1,P3A,59.78,16.03,385,301.655,1.6,all 300 problem threads spring in across the river,astra,data_shimmer,y
+R03-19,R03_charts1,P3A,66.28,0.488,12,307.363,1.5,camera moves to the falls (May 2026),astra,air_whoosh_soft,y
+R03-19,R03_charts1,P3A,66.5,0.708,17,307.583,2.4,"about 94 solved threads drop over the falls, a check on each end",astra,dots_flurry,y
+R03-19,R03_charts1,P3A,68.95,3.158,76,310.033,0.4,"""almost a third"" figure lands",text lands (leave silent),dot_pop,y
+R03-19,R03_charts1,P3A,71.49,5.698,137,312.573,0.6,"""32 of the top 100"": ranks beyond 100 dim",astra,swell_low,y
+R03-19,R03_charts1,P3A,73.55,7.758,186,314.633,1.0,1992-2025 vs May-Nov 2026 spans drawn on the axis,astra,chart_draw,y
+R03-19,R03_charts1,P3A,77.34,11.548,277,318.423,1.0,the river recedes behind the careers grid,astra,air_whoosh_soft,y
+R03-19,R03_charts1,P3A,81.12,15.328,368,322.203,1.0,"300 career figures fill the grid (12,000 researcher-years)",astra,dots_flurry,y
+R03-19,R03_charts1,P3A,82.52,16.728,401,323.603,1.3,"the grid grows on to 875 figures (35,000)",astra,dots_flurry,y
+R03-19,R03_charts1,P3A,84.04,18.248,438,325.123,0.6,the machines' 6-month sliver lands beside the 40-year bar,astra,dot_pop,y
+R04-01,R04_charts2,P3A,96.38,0.213,5,2.213,2.4,"""designed backwards"": the wanted band-gap curve draws",astra,chart_draw,y
+R04-01,R04_charts2,P3A,100.56,4.393,105,6.393,0.5,"target band highlighted (""you specify the property"")",astra,highlighter,y
+R04-01,R04_charts2,P3A,102.59,6.423,154,8.423,1.6,the perovskite structure assembles atom by atom,astra,dots_flurry,y
+R04-01,R04_charts2,P3A,103.79,7.623,183,9.623,0.4,"structure complete, match confirmed",astra,dot_pop,y
+R04-02,R04_charts2,P3A,164.42,0.503,12,14.128,0.7,lane B and the virtual-cell bench appear,astra,card_in,y
+R04-02,R04_charts2,P3A,165.22,1.303,31,14.928,3.7,34 candidates run across the virtual-cell bench; 10 caught (pink flash),astra,scan_sweep,y
+R04-02,R04_charts2,P3A,169.32,5.403,130,19.028,1.5,lane B trial runs; its few failures stop and are stamped,elevenlabs paper (leave silent),stamp_run,y
+R04-02,R04_charts2,P3A,170.97,7.053,169,20.678,0.9,11 passing vials move on to phase III,astra,vial_clink,y
+R04-03,R04_charts2,P3A,178.54,0.498,12,25.665,0.7,lane B's remaining failures light up (whole-body effects),astra,swell_low,y
+R04-04,R04_charts2,P3A,188.39,0.515,12,30.473,1.2,cost chips fly from each failed trial onto the drugs that pass,astra,token_stack,y
+R04-04,R04_charts2,P3A,193.01,5.135,123,35.093,4.8,scan plane sweeps front to back across 14 brain sections,astra,scan_sweep,y
+R04-04,R04_charts2,P3A,195.06,7.185,172,37.143,3.1,"cells / cell types counters run to 3,000,000+ and 3,313",astra,counter_tick,y
+R04-04,R04_charts2,P3A,199.2,11.325,272,41.283,0.6,"""dementia"" lights the hippocampus",astra,dot_pop,y
+R04-04,R04_charts2,P3A,199.85,11.975,287,41.933,0.6,"""depression"" lights the prefrontal sections",astra,dot_pop,y
+R04-05,R04_charts2,P3B,20.35,0.267,6,46.392,1.7,Fresno 2018 trap chart: both season lines draw,astra,chart_draw,y
+R04-05,R04_charts2,P3B,23.94,3.857,93,49.982,1.5,"malaria burden fills the world map, heaviest first",astra,swell_low,y
+R04-05,R04_charts2,P3B,25.94,5.857,141,51.982,0.5,AI-run rearing/release hubs appear,astra,dots_flurry,y
+R04-05,R04_charts2,P3B,27.04,6.957,167,53.082,4.0,"release fronts spread outward, land clears",astra,data_shimmer,y
+R04-05,R04_charts2,P3B,32.15,12.067,290,58.192,0.4,two DNA helices spin in,astra,air_whoosh_soft,y
+R04-05,R04_charts2,P3B,33.07,12.987,312,59.112,0.4,the drive cuts the partner copy,astra,pen_tick,y
+R04-05,R04_charts2,P3B,33.47,13.387,321,59.512,1.5,drive copies itself in; chart lines draw (normal vs drive),astra,chart_draw,y
+R04-05,R04_charts2,P3B,36.57,16.487,396,62.612,1.2,self-limiting design line draws (dashed),astra,chart_draw,y
+R04-05,R04_charts2,P3B,38.17,18.087,434,64.212,1.1,reversal drive line draws (dashed),astra,chart_draw,y
+R04-05,R04_charts2,P3B,40.2,20.117,483,66.242,0.6,"back to the push-back map, simulation moved on",astra,air_whoosh_soft,y
+R04-05,R04_charts2,P3B,43.09,23.007,552,69.132,0.8,cleared land turns gold,astra,swell_low,y
+R04-06,R04_charts2,P3B,72.39,0.015,0,73.557,0.68,phone snaps into the telehealth board,astra,card_in,y
+R04-06,R04_charts2,P3B,73.71,1.335,32,74.877,1.4,patient question types out on the phone,elevenlabs paper (leave silent),phone_tap,y
+R04-06,R04_charts2,P3B,77.11,4.735,114,78.277,1.0,"six AI specialists join, one by one",astra,dots_flurry,y
+R04-06,R04_charts2,P3B,78.4,6.025,145,79.567,0.8,six record panels snap in,astra,card_in,y
+R04-07,R04_charts2,P3B,83.49,0.49,12,84.448,0.8,18 months of history unroll in all six records,astra,chart_draw,y
+R04-07,R04_charts2,P3B,85.19,2.19,53,86.148,0.5,"finding lands: early kidney decline, GP visit booked",astra,pen_tick,y
+R04-08,R04_charts2,P3B,91.66,0.0,0,90.25,0.4,watch and skin patch drawn in,astra,card_in,y
+R04-08,R04_charts2,P3B,94.27,2.603,62,92.853,0.4,wearer switches health sensing on,astra,pen_tick,y
+R04-08,R04_charts2,P3B,94.91,3.243,78,93.493,2.0,nine live body traces snap in row by row,astra,chart_draw,y
+R04-08,R04_charts2,P3B,97.24,5.573,134,95.823,1.2,glucose takes the frame,astra,air_whoosh_soft,y
+R04-08,R04_charts2,P3B,97.69,6.023,145,96.273,2.6,a year of fasting glucose draws,astra,chart_draw,y
+R04-08,R04_charts2,P3B,98.34,6.673,160,96.923,0.4,machine flag lands at month 3,astra,dot_pop,y
+R04-08,R04_charts2,P3B,99.95,8.283,199,98.533,0.5,routine appointment at month 10 marked,astra,pen_tick,y
+R04-08,R04_charts2,P3B,100.5,8.833,212,99.083,0.9,"""7 months earlier"" span draws",astra,chart_draw,y
+R04-08,R04_charts2,P3B,103.21,11.543,277,101.793,0.7,wastewater sensor sites land across the world map,astra,dots_flurry,y
+R04-08,R04_charts2,P3B,103.62,11.953,287,102.203,0.6,airport sensors land,astra,dots_flurry,y
+R04-08,R04_charts2,P3B,104.46,12.793,307,103.043,1.3,sample sequenced: reads scroll,astra,scan_sweep,y
+R04-08,R04_charts2,P3B,104.92,13.253,318,103.503,0.5,first cases appear in one city,astra,dot_pop,y
+R04-08,R04_charts2,P3B,105.87,14.203,341,104.453,0.5,unknown sequence flagged; day counter stops at day 5,astra,pen_tick,y
+R04-09,R04_charts2,P3B,129.45,0.0,0,108.542,0.57,calendar grid of ten years appears,astra,card_in,y
+R04-09,R04_charts2,P3B,130.18,0.722,17,109.263,1.5,her pain months fill in ember across the years,astra,dots_flurry,y
+R04-09,R04_charts2,P3B,132.08,2.622,63,111.163,1.6,"appointments ringed one after another, each dismissed",astra,pen_tick,y
+R04-09,R04_charts2,P3B,134.58,5.122,123,113.663,0.5,year 8: surgery finds endometriosis,elevenlabs paper (leave silent),stamp,y
+R04-09,R04_charts2,P3B,135.54,6.082,146,114.623,0.6,the AI version: one year card,astra,card_in,y
+R04-09,R04_charts2,P3B,136.34,6.882,165,115.423,0.4,first visit taken seriously,astra,pen_tick,y
+R04-10,R04_charts2,P3B,141.69,0.482,12,119.898,0.5,diagnosis in months lands,astra,dot_pop,y
+R04-10,R04_charts2,P3B,143.92,2.712,65,122.128,1.6,"3,500 death dots fill in (1 dot = 100 women)",astra,dots_flurry,y
+R04-10,R04_charts2,P3B,147.92,6.712,161,126.128,1.3,dots split by country income group,astra,air_whoosh_soft,y
+R04-10,R04_charts2,P3B,149.71,8.502,204,127.918,0.4,vaccination photo panel slides in,astra,card_in,y
+R04-10,R04_charts2,P3B,151.0,9.792,235,129.208,0.4,screening smear panel slides in,astra,card_in,y
+R04-10,R04_charts2,P3B,152.05,10.842,260,130.258,0.4,panels leave,astra,card_out,y
+R04-10,R04_charts2,P3B,152.25,11.042,265,130.458,2.8,deaths fall steeply: dots drain away,astra,dots_flurry,y
+R04-11,R04_charts2,P3B,167.87,0.0,0,136.875,0.59,100 blood-pressure readings come up,astra,card_in,y
+R04-11,R04_charts2,P3B,170.27,2.395,57,139.27,0.9,readings take their colour: 21 controlled,astra,dots_flurry,y
+R04-11,R04_charts2,P3B,171.3,3.425,82,140.3,0.5,"controlled readings pulse; ""about 1 in 5"" lands",astra,dot_pop,y
+R04-11,R04_charts2,P3B,175.89,8.015,192,144.89,1.0,controlled share rises to 1 in 2,astra,dots_flurry,y
+R04-12,R04_charts2,P3B,207.54,0.498,12,149.998,3.3,deaths-averted rate draws dashed from today,astra,chart_draw,y
+R04-12,R04_charts2,P3B,211.14,4.098,98,153.598,0.6,tall bar: every death expected in 2040 (80 M),astra,bar_rise,y
+R04-12,R04_charts2,P3B,212.44,5.398,130,154.898,1.2,the averted 5.5 M lift off the bar,astra,air_whoosh_soft,y
+R04-12,R04_charts2,P3B,215.38,8.338,200,157.838,1.6,area under the rate fills to the 37 M total,astra,swell_low,y
+R04-12,R04_charts2,P3B,221.05,14.008,336,163.508,1.1,life-expectancy chart zooms in,astra,air_whoosh_soft,y
+R04-12,R04_charts2,P3B,221.45,14.408,346,163.908,1.0,measured line draws,astra,chart_draw,y
+R04-12,R04_charts2,P3B,222.25,15.208,365,164.708,1.2,forecast band (+3 to +4 years) opens,astra,chart_draw,y
+R04-12,R04_charts2,P3B,225.35,18.308,439,167.808,0.5,gap label lands,text lands (leave silent),dot_pop,y
+R04-12,R04_charts2,P3B,227.28,20.238,486,169.738,0.6,map of life expectancy: lowest countries light up,astra,swell_low,y
+R04-13,R04_charts2,P3B,248.83,0.122,3,174.08,1.3,mouse's life ruler grows to 124 weeks,astra,bar_rise,y
+R04-13,R04_charts2,P3B,250.28,1.572,38,175.53,0.4,treatment marker lands at 124 weeks,astra,pen_tick,y
+R04-13,R04_charts2,P3B,250.83,2.122,51,176.08,1.0,untreated remaining life bar grows,astra,bar_rise,y
+R04-13,R04_charts2,P3B,253.31,4.602,110,178.56,1.2,linear zoom onto the end of life,astra,air_whoosh_soft,y
+R04-13,R04_charts2,P3B,253.4,4.692,113,178.65,1.5,treated remaining life doubles,astra,bar_rise,y
+R04-13,R04_charts2,P3B,256.16,7.452,179,181.41,0.4,fundus photo panel and dated rail,astra,card_in,y
+R04-13,R04_charts2,P3B,256.46,7.752,186,181.71,1.2,measured milestones tick onto the rail,astra,dots_flurry,y
+R04-13,R04_charts2,P3B,259.51,10.802,259,184.76,0.9,fundus photo shrinks into the eye of the body image,astra,air_whoosh_soft,y
+R04-13,R04_charts2,P3B,259.96,11.252,270,185.21,0.4,ring closes on the eye,astra,dot_pop,y
+R04-13,R04_charts2,P3B,261.12,12.412,298,186.37,3.0,rejuvenation wave runs from the eye through the body,astra,swell_low,y
+R04-13,R04_charts2,P3B,265.43,16.722,401,190.68,1.1,a human life bar grows to 73,astra,bar_rise,y
+R04-13,R04_charts2,P3B,265.93,17.222,413,191.18,0.4,cancer cure sliver (+2-3 years) lands,astra,dot_pop,y
+R04-13,R04_charts2,P3B,267.76,19.052,457,193.01,1.8,"""+15 years"" grows on the end of the life",astra,bar_rise,y
+R04-13,R04_charts2,P3B,271.11,22.402,538,196.36,0.6,Gap Ruler appears below,astra,chart_draw,y
+R04-13,R04_charts2,P3B,272.89,24.182,580,198.14,0.9,payoff marker lands after 2040,astra,pen_tick,y
+R04-14,R04_charts2,P4,9.78,0.197,5,202.822,3.0,the race: chips build fast while the gas plant bar crawls,astra,bar_rise,y
+R04-14,R04_charts2,P4,10.76,1.177,28,203.802,0.5,chips row completes,astra,pen_tick,y
+R04-14,R04_charts2,P4,13.33,3.747,90,206.372,0.6,"paper world map in (Blue Marble), daylight style",astra,paper_slide,y
+R04-14,R04_charts2,P4,14.49,4.907,118,207.532,0.8,largest data-centre markets appear as cool points,astra,dots_flurry,y
+R04-14,R04_charts2,P4,16.03,6.447,155,209.072,2.0,readouts: under 0.1 TW; 1-2 %,astra,counter_tick,y
+R04-15,R04_charts2,P4,53.03,0.488,12,215.155,1.6,CO2 chart: the shared trunk draws with the race,astra,chart_draw,y
+R04-15,R04_charts2,P4,57.01,4.468,107,219.135,2.8,the good branch draws,astra,chart_draw,y
+R04-15,R04_charts2,P4,61.01,8.468,203,223.135,3.9,the bad branch runs on,astra,chart_draw,y
+R04-15,R04_charts2,P4,64.89,12.348,296,227.015,0.8,the bet: area between the futures shades,astra,swell_low,y
+R04-15,R04_charts2,P4,68.05,15.508,372,230.175,1.5,time axis zooms out to 2527,astra,air_whoosh_long,y
+R04-16,R04_charts2,P4,87.06,0.477,11,235.768,2.0,solar capacity area draws 2011-2026,astra,chart_draw,y
+R04-16,R04_charts2,P4,88.2,1.617,39,236.908,0.5,"""3 TW"" lands",text lands (leave silent),dot_pop,y
+R04-16,R04_charts2,P4,92.08,5.497,132,240.788,0.5,"""3x in four years"" marker",astra,pen_tick,y
+R04-16,R04_charts2,P4,94.62,8.037,193,243.328,0.6,the 10x10-cell module appears,astra,card_in,y
+R04-16,R04_charts2,P4,96.22,9.637,231,244.928,1.2,8.6 of 100 cells light (under a tenth),astra,dots_flurry,y
+R04-17,R04_charts2,P4,127.73,0.48,12,250.188,1.0,today's 30 dots fill the cell,astra,dots_flurry,y
+R04-17,R04_charts2,P4,128.83,1.58,38,251.288,1.4,the mid-2030s fill the other 30 slots: twice the energy,astra,dots_flurry,y
+R04-17,R04_charts2,P4,129.03,1.78,43,251.488,1.5,the shift clock arc sweeps,astra,chart_draw,y
+R04-18,R04_charts2,P4,253.19,0.482,12,257.065,2.5,network controller reads sensors and sets coil currents; plasma changes shape,astra,network_pulse,y
+R04-18,R04_charts2,P4,258.47,5.762,138,262.345,0.8,magnets light,astra,swell_low,y
+R04-18,R04_charts2,P4,259.36,6.652,160,263.235,0.6,wall tiles light,astra,dot_pop,y
+R04-18,R04_charts2,P4,260.56,7.852,188,264.435,0.6,controller lights,astra,dot_pop,y
+R04-18,R04_charts2,P4,261.88,9.172,220,265.755,3.0,Lawson chart: the record runs 1966 to 2020,astra,chart_draw,y
+R04-18,R04_charts2,P4,265.62,12.912,310,269.495,0.5,the experimental reactor lands past 10x gain,astra,dot_pop,y
+R04-18,R04_charts2,P4,268.43,15.722,377,272.305,1.0,"""settles the physics"": the point sits in the ignition zone",astra,swell_low,y
+R04-19,R04_charts2,P5,16.15,0.192,5,277.108,2.0,a factory floor plan draws itself while a clock runs 13:00 to 17:00,elevenlabs paper (leave silent),pen_write,y
+R04-19,R04_charts2,P5,16.45,0.492,12,277.408,2.0,the clock ticks through the afternoon,astra,counter_tick,y
+R04-19,R04_charts2,P5,20.05,4.092,98,281.008,1.6,time axis zooms out from hours to years: the afternoon collapses to a hairline,astra,air_whoosh_long,y
+R04-19,R04_charts2,P5,20.89,4.932,118,281.848,3.0,the wait runs out to 4.5 years; review volumes fill the shelf,astra,chart_draw,y
+R04-19,R04_charts2,P5,21.09,5.132,123,282.048,0.4,"""permits"" tag lands",text lands (leave silent),dot_pop,y
+R04-19,R04_charts2,P5,21.65,5.692,137,282.608,0.4,"""reviews"" tag lands",text lands (leave silent),dot_pop,y
+R04-19,R04_charts2,P5,22.37,6.412,154,283.328,0.4,"""lawsuits"" tag lands",text lands (leave silent),dot_pop,y
+R04-19,R04_charts2,P5,23.97,8.012,192,284.928,0.5,"""breaks ground"" marker at 4.5 years",astra,pen_tick,y
+R04-20,R04_charts2,P5,140.4,0.317,8,289.358,1.2,world map: every steel plant appears; steel's CO2 share lands,astra,dots_flurry,y
+R04-20,R04_charts2,P5,141.7,1.617,39,290.658,1.2,every cement kiln appears; cement share lands,astra,dots_flurry,y
+R04-20,R04_charts2,P5,145.03,4.947,119,293.988,4.0,simulation runs to 2040: plants turn cool one by one,astra,data_shimmer,y
+R04-21,R04_charts2,P6,16.52,0.52,12,302.103,3.6,temperature heat columns and line draw 1850 to 2023,astra,chart_draw,y
+R04-21,R04_charts2,P6,17.12,1.12,27,302.703,0.6,1.5 C hairline snaps across,astra,pen_tick,y
+R04-21,R04_charts2,P6,20.4,4.4,106,305.983,0.5,2024 lands above the line,astra,dot_pop,y
+R04-21,R04_charts2,P6,24.59,8.59,206,310.173,1.6,the window narrows to recent decades,astra,air_whoosh_soft,y
+R04-21,R04_charts2,P6,26.47,10.47,251,312.053,0.8,first trend line snaps,astra,pen_tick,y
+R04-21,R04_charts2,P6,27.77,11.77,282,313.353,0.8,steeper trend line snaps,astra,pen_tick,y
+R04-21,R04_charts2,P6,28.99,12.99,312,314.573,0.8,record years glow,astra,swell_low,y
+R04-21,R04_charts2,P6,32.49,16.49,396,318.073,1.3,emissions chart zooms to 1990-2042 for the simulation,astra,air_whoosh_soft,y
+R04-21,R04_charts2,P6,33.62,17.62,423,319.203,2.5,dashed simulation rises,astra,chart_draw,y
+R05-01,R05_charts3,P6,40.53,0.488,12,2.488,1.2,levels off around 2033,astra,chart_draw,y
+R05-01,R05_charts3,P6,42.66,2.618,63,4.618,3.1,falls to the end of 2040,astra,chart_draw,y
+R05-02,R05_charts3,P6,82.72,0.428,10,11.762,3.8,AI weather mesh passes signals at each 6-hour tick,astra,network_pulse,y
+R05-02,R05_charts3,P6,82.72,0.428,10,11.762,3.8,forecast clock T+06 h ... T+54 h,astra,counter_tick,y
+R05-02,R05_charts3,P6,85.19,2.898,70,14.232,2.5,one straight zoom onto Phoenix; the grid refines to street blocks,astra,air_whoosh_long,y
+R05-02,R05_charts3,P6,89.87,7.578,182,18.912,0.8,cooling-centre pins drop into the hottest blocks,astra,dots_flurry,y
+R05-02,R05_charts3,P6,91.0,8.708,209,20.042,0.7,cut to farmland view with the seasonal outlook strip,astra,paper_slide,y
+R05-02,R05_charts3,P6,91.89,9.598,230,20.932,1.5,the season-ahead outlook strip fills,astra,chart_draw,y
+R05-02,R05_charts3,P6,95.79,13.498,324,24.832,3.0,"harbour cross-section: alkaline dose runs into the outfall, plume spreads",astra,bubbling_flow,y
+R05-02,R05_charts3,P6,98.07,15.778,379,27.112,0.8,pH gauge rises back toward pre-industrial,astra,bar_rise,y
+R05-02,R05_charts3,P6,101.19,18.898,454,30.232,0.9,the reef downstream warms into life,astra,swell_low,y
+R05-03,R05_charts3,P6,139.17,0.17,4,34.92,1.0,"world map: Pinatubo marked, the haze starts in the tropics",astra,dot_pop,y
+R05-03,R05_charts3,P6,139.52,0.52,12,35.27,1.5,the SAGE II haze spreads into a veil over the planet; sunlight sent back,astra,data_shimmer,y
+R05-03,R05_charts3,P6,142.39,3.39,81,38.14,0.8,"""about half a degree"" lands",text lands (leave silent),dot_pop,y
+R05-03,R05_charts3,P6,144.61,5.61,135,40.36,1.6,held: temperature line draws over the veil photo,astra,chart_draw,y
+R05-03,R05_charts3,P6,144.7,5.7,137,40.45,0.7,release points of light appear in the layer,astra,dots_flurry,y
+R05-03,R05_charts3,P6,145.76,6.76,162,41.51,1.4,the two dashed paths split: held flat vs warming,astra,chart_draw,y
+R05-03,R05_charts3,P6,147.66,8.66,208,43.41,1.0,net CO2 strip falls below,astra,chart_draw,y
+R05-04,R05_charts3,P6,154.16,0.493,12,48.493,1.4,a check ring passes along every release,astra,scan_sweep,y
+R05-05,R05_charts3,P6,159.76,0.51,12,54.01,0.9,removals strip grows,astra,bar_rise,y
+R05-05,R05_charts3,P6,161.51,2.26,54,55.76,1.5,the release points blink and renew,astra,dots_flurry,y
+R05-05,R05_charts3,P6,164.79,5.54,133,59.04,1.5,release level steps down after the peak,astra,chart_draw,y
+R05-06,R05_charts3,P6,179.95,0.492,12,64.617,4.0,removal line draws below zero to 2040 (nearly 7 Gt),astra,chart_draw,y
+R05-06,R05_charts3,P6,183.59,4.132,99,68.257,0.5,"""nearly 7 billion tonnes"" lands",text lands (leave silent),dot_pop,y
+R05-07,R05_charts3,P6,198.96,0.085,2,72.293,0.7,the loupe opens on the thin section,astra,card_in,y
+R05-07,R05_charts3,P6,200.54,1.665,40,73.873,1.5,water film and ions leave the crystal edge,astra,bubbling_flow,y
+R05-08,R05_charts3,P6,205.62,0.495,12,79.453,1.5,"ions carried out to sea, locked away",astra,swell_low,y
+R05-08,R05_charts3,P6,210.98,5.855,141,84.813,1.0,one hairline traces the boulder's skin,astra,chart_draw,y
+R05-09,R05_charts3,P6,216.23,0.48,12,89.897,1.8,ground view rises to the same field from orbit (6 ha to scale),astra,air_whoosh_long,y
+R05-09,R05_charts3,P6,216.68,0.93,22,90.347,1.5,the spread grains appear across the field,astra,dots_flurry,y
+R05-09,R05_charts3,P6,217.62,1.87,45,91.287,2.0,grains fade as they react,astra,data_shimmer,y
+R05-09,R05_charts3,P6,222.46,6.71,161,96.127,3.5,Keeling curve draws in the sky over Mauna Loa,astra,chart_draw,y
+R05-09,R05_charts3,P6,227.65,11.9,286,101.317,1.9,dashed simulation climbs to the 2040 peak,astra,chart_draw,y
+R05-09,R05_charts3,P6,231.85,16.1,386,105.517,0.5,peak ~455 ppm lands,astra,dot_pop,y
+R05-09,R05_charts3,P6,232.28,16.53,397,105.947,1.1,then starts to fall,astra,chart_draw,y
+R05-09,R05_charts3,P6,234.85,19.1,458,108.517,0.6,350 ppm laid on the sea horizon,astra,pen_tick,y
+R05-09,R05_charts3,P6,238.42,22.67,544,112.087,0.7,the gap to 350 brackets,astra,pen_tick,y
+R05-10,R05_charts3,P6,242.9,0.483,12,116.858,1.0,pull out to the globe: one year of rock as a square to scale,astra,air_whoosh_long,y
+R05-10,R05_charts3,P6,244.79,2.373,57,118.748,0.7,year after year: the rule runs to 2140,astra,counter_tick,y
+R05-10,R05_charts3,P6,245.69,3.273,79,119.648,1.2,and on to 2290,astra,counter_tick,y
+R05-10,R05_charts3,P6,248.66,6.243,150,122.618,1.4,stone bar rises: rock to bring CO2 back to 350 (16-80 Gt a year),astra,bar_rise,y
+R05-10,R05_charts3,P6,250.5,8.083,194,124.458,1.5,all of today's mining stacks up beside it (66 Gt),astra,bar_rise,y
+R05-11,R05_charts3,P7,5.45,0.492,12,130.033,0.8,"4,948 failed-run threads leave the today knot",astra,data_shimmer,y
+R05-11,R05_charts3,P7,5.62,0.662,16,130.203,2.4,"the takeoff burst: threads snap with flashes, broken ends drop into their year columns",astra,dots_flurry,y
+R05-11,R05_charts3,P7,6.7,1.742,42,131.283,0.4,"""takeoff"" label",text lands (leave silent),dot_pop,y
+R05-11,R05_charts3,P7,8.62,3.662,88,133.203,0.8,people's failures step back: lost control,astra,swell_low,y
+R05-11,R05_charts3,P7,11.34,6.382,153,135.923,2.0,slower failures fray and settle; the count by year builds,astra,dots_flurry,y
+R05-12,R05_charts3,P7,52.04,0.04,1,141.582,0.6,leverage ruler with the crowd of figures appears,astra,card_in,y
+R05-12,R05_charts3,P7,52.78,0.78,19,142.322,3.0,the crowd shrinks along the ruler to 2041,astra,chart_draw,y
+R05-12,R05_charts3,P7,54.34,2.34,56,143.882,0.6,dashed 2029 line drops in,astra,pen_tick,y
+R05-13,R05_charts3,P7,86.13,0.505,12,149.422,0.6,the lab in building section appears,astra,card_in,y
+R05-14,R05_charts3,P7,91.21,0.502,12,154.126,2.0,the machine hall fills with racks; cool light rises through the floors,astra,swell_low,y
+R05-14,R05_charts3,P7,93.17,2.462,59,156.087,2.0,thirteen walk out together,astra,dots_flurry,y
+R05-15,R05_charts3,P7,124.7,0.2,5,161.866,2.4,"6,712 language dots appear continent by continent; tally counts",astra,dots_flurry,y
+R05-15,R05_charts3,P7,125.37,0.87,21,162.536,2.0,"tally counter runs to 6,712",astra,counter_tick,y
+R05-15,R05_charts3,P7,128.09,3.59,86,165.256,0.8,endangered languages turn gold,astra,swell_low,y
+R05-15,R05_charts3,P7,129.01,4.51,108,166.176,2.0,camera flies to New Guinea,astra,air_whoosh_long,y
+R05-15,R05_charts3,P7,131.26,6.76,162,168.426,0.8,a tutor square joins each named language,astra,dots_flurry,y
+R05-15,R05_charts3,P7,132.94,8.44,203,170.106,1.2,each draws a recording waveform,astra,chart_draw,y
+R05-15,R05_charts3,P7,133.98,9.48,228,171.146,1.6,"pull back: the whole island, every dot a language",astra,air_whoosh_soft,y
+R06-01,R06_maps1,P2A,100.59,0.507,12,2.507,1.0,the data centres light on the Earth,astra,pulse_low,y
+R06-01,R06_maps1,P2A,101.88,1.797,43,3.797,2.2,"a cool lattice grows along cables, lanes and power lines, orbits wrap the planet",astra,shimmer,y
+R06-01,R06_maps1,P2A,104.2,4.117,99,6.117,2.0,region by region the cities' lights turn cool,astra,shimmer,y
+R06-01,R06_maps1,P2A,106.21,6.127,147,8.127,1.0,"launch sites light, the lattice closes on them",astra,clamp_snap,y
+R06-02,R06_maps1,P2B,167.71,0.002,0,12.71,1.5,north-polar Pact map; hubs glow alone,astra,air_whoosh,y
+R06-02,R06_maps1,P2B,172.09,4.382,105,17.09,1.2,"access flows one way, inspection rings the other",astra,relay_click,y
+R06-02,R06_maps1,P2B,175.15,7.442,179,20.15,2.4,the other hubs are ringed one by one,astra,tick_soft,y
+R06-02,R06_maps1,P2B,178.39,10.682,256,23.39,0.8,China is ringed,astra,pulse_low,y
+R06-02,R06_maps1,P2B,179.75,12.042,289,24.75,2.4,"streams of chips, models and revenue glyphs flow to everyone",astra,shimmer,y
+R06-03,R06_maps1,P2B,296.72,0.512,12,31.262,2.5,first light: the terminator sweeps west over the Pacific,astra,tonal_rise,y
+R06-04,R06_maps1,P4,22.52,0.52,12,37.895,1.4,camera flies in to China,astra,air_whoosh_soft,y
+R06-04,R06_maps1,P4,23.63,1.63,39,39.005,1.0,"China's 4,235 power plants appear",astra,dots_flurry,y
+R06-04,R06_maps1,P4,24.96,2.96,71,40.335,1.2,the plants pour into one 1 TW disc,astra,data_shimmer,y
+R06-04,R06_maps1,P4,26.3,4.3,103,41.675,0.5,the world's data centres land as a sliver of the disc,astra,dot_pop,y
+R06-04,R06_maps1,P4,29.07,7.07,170,44.445,0.8,the map gives way to paper; the disc becomes a unit,astra,paper_slide,y
+R06-04,R06_maps1,P4,31.31,9.31,223,46.685,1.2,17.4 pale discs laid out (2040),astra,cube_cascade,y
+R06-04,R06_maps1,P4,34.71,12.71,305,50.085,0.8,today's 3.5 discs go solid,astra,dot_pop,y
+R06-04,R06_maps1,P4,37.52,15.52,372,52.895,1.0,the last 4.35 discs turn machine-cool (AI),astra,swell_low,y
+R06-05,R06_maps1,P4,141.41,0.493,12,57.993,1.5,world sunlight map warms up,astra,swell_low,y
+R06-05,R06_maps1,P4,143.01,2.093,50,59.593,1.5,night lights come up over it; the sun dims,astra,data_shimmer,y
+R06-05,R06_maps1,P4,148.45,7.533,181,65.033,2.0,80 million km of new cable unrolls (Earth to Sun scale),astra,chart_draw,y
+R06-05,R06_maps1,P4,153.06,12.143,291,69.643,1.6,"today's whole grid unrolls beside it, the same length",astra,chart_draw,y
+R06-05,R06_maps1,P4,155.98,15.063,362,72.563,1.0,locator and SunZia timeline (17 years) draw,astra,chart_draw,y
+R06-05,R06_maps1,P4,159.07,18.153,436,75.653,1.6,camera tilts into 3D terrain survey,astra,air_whoosh_long,y
+R06-05,R06_maps1,P4,162.46,21.543,517,79.043,2.6,60 candidate routes draw over the terrain,astra,data_shimmer,y
+R06-05,R06_maps1,P4,164.94,24.023,577,81.523,0.8,one route chosen,astra,pen_tick,y
+R06-05,R06_maps1,P4,165.57,24.653,592,82.153,1.0,impact statement writes itself,elevenlabs paper (leave silent),pen_write,y
+R06-05,R06_maps1,P4,166.31,25.393,609,82.893,1.0,17 year-pages fold into a few day cells,elevenlabs paper (leave silent),paper_riffle,y
+R06-06,R06_maps1,P4,182.61,0.11,3,86.027,1.0,real HVDC links draw across Europe and Asia,astra,chart_draw,y
+R06-06,R06_maps1,P4,185.31,2.81,67,88.727,3.0,pulses run along the links; simulated links dash in,astra,network_pulse,y
+R06-07,R06_maps1,P5,283.07,0.278,7,95.612,1.2,Earth's gravity well draws down (62.6 MJ/kg),astra,chart_draw,y
+R06-07,R06_maps1,P5,283.27,0.478,11,95.812,2.5,loads climbing out of each well (loop under the shot),astra,data_shimmer,y
+R06-07,R06_maps1,P5,289.18,6.388,153,101.722,0.8,the Moon's shallow well draws (2.8 MJ/kg),astra,chart_draw,y
+R06-08,R06_maps1,P6,5.7,0.492,12,106.617,2.0,the camera pulls straight back off the card into an orbit of the disc,astra,air_whoosh_long,y
+R06-08,R06_maps1,P6,6.0,0.792,19,106.917,2.9,measured anomalies run 1980 to 2025 across the globe like a tide,astra,swell_low,y
+R06-08,R06_maps1,P6,9.24,4.032,97,110.157,3.0,emissions history line draws 1850 to 2025,astra,chart_draw,y
+R06-08,R06_maps1,P6,10.27,5.062,121,111.187,0.5,"""43 billion tonnes"" lands at the head",text lands (leave silent),dot_pop,y
+R06-09,R06_maps1,P6,53.02,0.52,12,117.27,0.8,world heat map (wet-bulb hours) comes up,astra,swell_low,y
+R06-09,R06_maps1,P6,56.18,3.68,88,120.43,4.0,one straight zoom into South Asia,astra,air_whoosh_long,y
+R06-09,R06_maps1,P6,57.18,4.68,112,121.43,0.4,India lit on its name,astra,dot_pop,y
+R06-09,R06_maps1,P6,57.93,5.43,130,122.18,0.4,Pakistan lit on its name,astra,dot_pop,y
+R06-09,R06_maps1,P6,58.65,6.15,148,122.9,0.4,Bangladesh lit on its name,astra,dot_pop,y
+R06-09,R06_maps1,P6,61.85,9.35,224,126.1,0.6,"Delhi's season inset appears, cursor sweeping the year",astra,card_in,y
+R06-09,R06_maps1,P6,62.19,9.69,233,126.44,2.7,the heat layer builds from 1.5 to 2.0 C,astra,swell_low,y
+R06-10,R06_maps1,P7,27.99,0.115,3,132.865,1.4,three corporations carve up the world map from their seats,astra,data_shimmer,y
+R06-10,R06_maps1,P7,28.05,0.175,4,132.925,0.6,owner labels snap on,text lands (leave silent),card_in,y
+R06-10,R06_maps1,P7,29.73,1.855,45,134.605,0.6,the real port zones light up in their owners' ink,astra,dots_flurry,y
+R06-10,R06_maps1,P7,30.33,2.455,59,135.205,0.8,a robot fleet swarms beside each,astra,dots_flurry,y
+R06-10,R06_maps1,P7,31.47,3.595,86,136.345,0.9,the Moon splits between two owners,astra,air_whoosh_soft,y
+R06-10,R06_maps1,P7,32.65,4.775,115,137.525,1.2,the people (ember cities) dim,astra,swell_low,y
+R06-11,R06_maps1,P7,163.51,0.26,6,142.593,1.0,the Sun as a lens: rays drawn past the limb,astra,chart_draw,y
+R06-11,R06_maps1,P7,166.61,3.36,81,145.693,6.0,"camera zooms out 11,000x along the axis; rays bend to their focus",astra,air_whoosh_long,y
+R06-11,R06_maps1,P7,174.85,11.6,278,153.933,0.6,the light comes into focus at 550 AU,astra,dot_pop,y
+R06-11,R06_maps1,P7,175.23,11.98,288,154.313,0.8,Einstein ring around the blocked Sun,astra,swell_low,y
+R06-11,R06_maps1,P7,176.77,13.52,324,155.853,0.8,the ring opens into the image frame,astra,air_whoosh_soft,y
+R06-11,R06_maps1,P7,177.27,14.02,336,156.353,1.9,the craft scans the planet image one pixel at a time,astra,scan_sweep,y
+R06-11,R06_maps1,P7,179.12,15.87,381,158.203,2.0,"sharper passes until continents, oceans and clouds show",astra,data_shimmer,y
+R06-11,R06_maps1,P7,183.39,20.14,483,162.473,1.5,solar system plan view: planets and probes moving on real orbits,astra,data_shimmer,y
+R06-11,R06_maps1,P7,185.42,22.17,532,164.503,0.8,"the solar-lens sundiver sets out, whips round the Sun",astra,air_whoosh_soft,y
+R06-11,R06_maps1,P7,187.48,24.23,582,166.563,2.5,camera pulls out; probes head to every corner,astra,air_whoosh_long,y
+R06-11,R06_maps1,P7,192.09,28.84,692,171.173,2.0,the interstellar fleet lights up; pull out past the heliopause,astra,dots_flurry,y
+R06-11,R06_maps1,P7,196.65,33.4,802,175.733,2.0,physical-work lines draw from today (people and machines),astra,chart_draw,y
+R06-11,R06_maps1,P7,198.69,35.44,851,177.773,0.6,the machine line crosses the people line (2039.8),astra,pen_tick,y
+R06-11,R06_maps1,P7,202.26,39.01,936,181.343,1.2,the gap band shuts along the ruler and turns gold,astra,swell_low,y
+R06-11,R06_maps1,P7,203.87,40.62,975,182.953,0.6,Part Six's CO2 chart returns,astra,card_in,y
+R06-11,R06_maps1,P7,204.44,41.19,989,183.523,1.4,time axis zooms out to 2300,astra,air_whoosh_long,y
+R06-11,R06_maps1,P7,205.76,42.51,1020,184.843,1.5,drawdown range drawn back to 350 ppm over 100-250 years,astra,chart_draw,y
+R07-01,R07_machines1,SECTION-C,15.86,0.0,0,2.0,1.19,"the footage shrinks to a window, the code line of arms opens out",astra,air_whoosh,y
+R07-01,R07_machines1,SECTION-C,16.05,0.175,4,2.175,2.22,"KUKA arms appear one by one down the line to the horizon, each working",astra,servo,y
+R07-01,R07_machines1,SECTION-C,19.37,3.495,84,5.495,1.5,"arms working, nearest ones close to camera",astra,servo,y
+R07-01,R07_machines1,SECTION-C,21.8,5.925,142,7.925,1.2,cut to the voxel stadium; Apollo turntable rises in,astra,air_whoosh,y
+R07-01,R07_machines1,SECTION-C,24.06,8.185,196,10.185,1.3,"the 60,000 seats fill mint",astra,voxel_pour,y
+R07-01,R07_machines1,SECTION-C,25.84,9.965,239,11.965,0.6,"""a stadium built for 60,000 people"" label",text lands (leave silent),tick_soft,y
+R07-02,R07_machines1,P2B,73.52,0.52,12,15.603,1.5,a hard light sweeps across the chip out of black (photo on a tilted plane),astra,scan_sweep,y
+R07-03,R07_machines1,P2B,95.71,0.502,12,21.21,2.0,clusters dim; the CTBT monitoring stations light station by station,astra,counter_run,y
+R07-03,R07_machines1,P2B,99.52,4.312,103,25.02,1.6,streams leave a data centre and pass the measuring line,astra,scan_sweep,y
+R07-03,R07_machines1,P2B,103.5,8.292,199,29.0,0.6,the sensor box closes from two halves,astra,clamp_snap,y
+R07-03,R07_machines1,P2B,106.94,11.732,282,32.44,0.8,rack power gauge comes alive,astra,counter_run,y
+R07-03,R07_machines1,P2B,107.62,12.412,298,33.12,0.8,exhaust temperature gauge comes alive,astra,counter_run,y
+R07-03,R07_machines1,P2B,109.28,14.072,338,34.78,0.5,a numbered tamper seal snaps across the seam,elevenlabs paper (leave silent),stamp,y
+R07-03,R07_machines1,P2B,109.96,14.752,354,35.46,0.6,"a camera on its bracket turns on, REC",astra,tick_soft,y
+R07-04,R07_machines1,P3A,130.75,0.375,9,40.042,2.0,catalyst surface in: molecules land and bonds snap (loop under shot),astra,dots_flurry,y
+R07-05,R07_machines1,P3A,144.87,0.495,12,46.12,1.4,"frame splits: real heart cells left, virtual cell right",astra,air_whoosh_soft,y
+R07-05,R07_machines1,P3A,145.27,0.895,21,46.52,2.7,"tomogram plane sweeps up, reconstructing the virtual cell",astra,scan_sweep,y
+R07-05,R07_machines1,P3A,147.67,3.295,79,48.92,0.8,organelle segmentation labels click on,text lands (leave silent),dots_flurry,y
+R07-05,R07_machines1,P3A,149.37,4.995,120,50.62,0.5,a new drug enters the virtual cell,astra,dot_pop,y
+R07-05,R07_machines1,P3A,150.37,5.995,144,51.62,3.0,its predicted effect spreads through the cell volume,astra,swell_low,y
+R07-05,R07_machines1,P3A,153.95,9.575,230,55.2,1.2,24 drug vials slide into the trial row,astra,vial_clink,y
+R07-05,R07_machines1,P3A,155.72,11.345,272,56.97,2.3,"today's 17 failures stop one at a time, each stamped with a red X",elevenlabs paper (leave silent),stamp_run,y
+R07-05,R07_machines1,P3A,156.22,11.845,284,57.47,2.5,stamped vials lifted onto the Shelved shelves one by one,astra,vial_clink,y
+R07-05,R07_machines1,P3A,158.44,14.065,338,59.69,0.9,7 passing vials move on to phase III,astra,vial_clink,y
+R07-06,R07_machines1,P4,197.61,0.485,12,64.693,1.3,blocks jitter among spots on the die and snap into place,astra,dots_flurry,y
+R07-06,R07_machines1,P4,199.45,2.325,56,66.533,1.8,12 memory dies land one by one on the logic die,astra,cube_cascade,y
+R07-06,R07_machines1,P4,201.59,4.465,107,68.673,1.4,stack opens; cooling channels appear,astra,bubbling_flow,y
+R07-06,R07_machines1,P4,203.47,6.345,152,70.553,1.0,signal climbs a copper via; 1 mm ruler,astra,chart_draw,y
+R07-06,R07_machines1,P4,205.19,8.065,194,72.273,1.0,"1 cm ruler runs ten times as far, off screen",astra,air_whoosh_soft,y
+R07-06,R07_machines1,P4,206.91,9.785,235,73.993,1.0,copper bus dims; glass fibre lights with laser,astra,swell_low,y
+R07-06,R07_machines1,P4,210.03,12.905,310,77.113,2.0,laser pulses in glass above jostling hot electrons,astra,network_pulse,y
+R07-07,R07_machines1,P4,216.79,0.498,12,83.207,2.0,interferometer mesh: beams split and recombine,astra,data_shimmer,y
+R07-07,R07_machines1,P4,219.66,3.368,81,86.077,2.6,wafer discs: powered dies light up year by year to 2040,astra,dots_flurry,y
+R07-08,R07_machines1,P4,228.19,0.482,12,92.773,1.5,today's chip gates radiate heat,astra,swell_low,y
+R07-08,R07_machines1,P4,231.67,3.962,95,96.253,1.6,reversible chip runs backwards; energy flows back along the line,astra,air_whoosh_soft,y
+R07-09,R07_machines1,P5,30.69,0.19,5,101.648,0.9,"satellite swath pass sweeps in (""rules"")",astra,scan_sweep,y
+R07-09,R07_machines1,P5,31.49,0.99,24,102.448,0.9,"satellite swath pass sweeps in (""advance"")",astra,scan_sweep,y
+R07-09,R07_machines1,P5,32.37,1.87,45,103.328,0.9,"satellite swath pass sweeps in (""approvals"")",astra,scan_sweep,y
+R07-09,R07_machines1,P5,33.09,2.59,62,104.048,0.9,"satellite swath pass sweeps in (""weeks"")",astra,scan_sweep,y
+R07-09,R07_machines1,P5,33.8,3.3,79,104.758,0.9,"satellite swath pass sweeps in (""zone"")",astra,scan_sweep,y
+R07-10,R07_machines1,P5,124.83,0.0,0,109.25,0.74,molten-oxide cell cutaway drawn in,astra,card_in,y
+R07-10,R07_machines1,P5,126.07,1.237,30,110.487,0.6,current switches on through the melt,astra,swell_low,y
+R07-10,R07_machines1,P5,128.01,3.177,76,112.427,3.0,oxygen bubbles rise from the anode; iron collects,astra,bubbling_flow,y
+R07-10,R07_machines1,P5,133.75,8.917,214,118.167,1.8,one cell becomes a line of six,astra,air_whoosh_soft,y
+R07-11,R07_machines1,P5,175.82,0.487,12,124.07,1.0,seawater tank bar fills to its price (best plants today: 36.5 c); brass gauge settles,astra,bubbling_flow,y
+R07-11,R07_machines1,P5,179.32,3.987,96,127.57,1.0,seawater tank bar fills to its price (many others: over $1); brass gauge settles,astra,bubbling_flow,y
+R07-12,R07_machines1,P5,186.85,0.517,12,132.684,1.0,seawater tank bar fills to its price (mid-2030s: 20 c); brass gauge settles,astra,bubbling_flow,y
+R07-13,R07_machines1,P5,253.51,0.51,12,137.802,1.03,the cages dim from left to right,astra,swell_low,y
+R07-14,R07_machines1,P5,307.43,0.055,1,141.889,0.9,servicer closes on a tumbling spent stage,astra,air_whoosh_soft,y
+R07-14,R07_machines1,P5,309.23,1.855,45,143.689,0.5,its arm grabs the adapter ring,astra,pen_tick,y
+R07-14,R07_machines1,P5,309.23,1.855,45,143.689,1.2,the tumble is damped,astra,swell_low,y
+R07-14,R07_machines1,P5,310.47,3.095,74,144.929,1.5,debris dots wink out,astra,dots_flurry,y
+R07-14,R07_machines1,P5,313.59,6.215,149,148.048,0.4,demonstration satellite appears,astra,dot_pop,y
+R07-14,R07_machines1,P5,314.75,7.375,177,149.209,0.8,power beam runs from the satellite to the ground,astra,scan_sweep,y
+R07-14,R07_machines1,P5,315.99,8.615,207,150.449,0.4,ground station ring lands,astra,dot_pop,y
+R07-15,R07_machines1,P7,65.31,0.518,12,154.977,0.6,two chip trays under numbered tamper seals,astra,card_in,y
+R07-15,R07_machines1,P7,65.57,0.778,19,155.237,0.9,the two inspectors cross over,astra,air_whoosh_soft,y
+R07-15,R07_machines1,P7,66.49,1.698,41,156.157,0.9,each ticks the other lab's chips one by one,elevenlabs paper (leave silent),pen_tick,y
+R08-01,R08_v8changes,SECTION-B,0.1,0.1,2,2.1,1.7,"the time axis (2026.5-2030.5) draws on left to right with its yearly ticks (""This"") [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,0.88,0.88,21,2.88,0.3,"""today, Dec 2026"" tick appears (""scenario"") [timed on the v8 render]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,3.12,3.12,75,5.12,0.4,"the white premise pin drops on 2027 (""2027"") [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,5.92,5.92,142,7.92,0.3,"""AI as good as the best researchers, 2027"" lands (""best"") [timed on the v8 render]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,7.14,7.14,171,9.14,0.8,"the y axis ""thinking work, cubes a year"" comes up with the machine line (""within"") [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,7.34,7.34,176,9.34,2.6,"the pen draws the machine line (cool, dashed from today) and it leaves the top of the plot (arrow); SIMULATION tag [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,8.0,8.0,192,10.0,0.3,"""machine thinking work"" and ""about 40 cubes a year by 2029, off this scale"" land (""two"") [timed on the v8 render]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,9.12,9.12,219,11.12,0.35,"the dashed superintelligence tick drops at 2028.68 (""super""); its label lands [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,11.58,11.58,278,13.58,0.3,"EXPERT FORECAST strip title and tag come in (""follows"") [timed on the v8 render]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,12.5,12.5,300,14.5,0.4,"row 1: the 2027 band lands above the pin (second ""2027"") [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,15.29,15.29,367,17.29,1.05,"row 2: five forecasters' dots drop in one by one (snap), about 0.2 s apart: 15.29, 15.5, 15.7, 15.9, 16.1 (""Futures"") [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,15.75,15.75,378,17.75,0.3,"row 2 label lands (""whose"") [timed on the v8 render]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,16.1,16.1,386,18.1,0.8,"a faint guide draws down from the strip to the superintelligence tick (""forecasts"") [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,19.12,19.12,459,21.12,2.05,"the slip: a faint copy of the machine line and the superintelligence tick slides 2 years right and fades by about 21.2 (""slips"") [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,22.0,22.0,528,24.0,0.8,"hand-off: the B1 layer fades; the axis stays (""I built"") [timed on the v8 render]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,23.64,23.64,567,25.64,1.0,"the axis zooms out to 2040 and becomes the run chart's axis (""years to 2040"") [timed on the v8 render]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,24.0,24.0,576,26.0,1.9,the pen draws the typical run to 2040 (as in v7) [timed on the v8 render],astra,-,y
+R08-02,R08_v8changes,SECTION-C,41.917,0.0,0,31.417,3.67,"the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in [timed on the v8 render]",astra,-,y
+R08-02,R08_v8changes,SECTION-C,42.057,0.14,3,31.557,0.6,"the joint rings light one by one, 0.05 s apart (far-side joints dimmer) (""joints"") [timed on the v8 render]",astra,-,y
+R08-02,R08_v8changes,SECTION-C,42.467,0.55,13,31.967,0.8,"the parts-bill bar draws and hairlines run from the joints to it (""make"") [timed on the v8 render]",astra,-,y
+R08-02,R08_v8changes,SECTION-C,42.717,0.8,19,32.217,0.95,"the joints' machined-steel share fills to half (rack-toothed steel texture, a slow light sweep) [timed on the v8 render]",astra,-,y
+R08-02,R08_v8changes,SECTION-C,43.357,1.44,35,32.857,0.3,"""half"" lands (""half"") [timed on the v8 render]",text lands (leave silent),-,y
+R08-02,R08_v8changes,SECTION-C,45.587,3.67,88,35.087,0.0,"hard cut into the fleet shot on ""Once"" (segment end) [timed on the v8 render]",text lands (leave silent),-,y
+R08-03,R08_v8changes,P3B,177.5,0.0,0,38.083,0.7,the gallery opens: the camera drifts in along the year rail; EXPERT FORECASTS mark [timed on the v8 render],text lands (leave silent),-,y
+R08-03,R08_v8changes,P3B,178.38,0.88,21,38.963,0.3,"arrives at panel 1 (Mar 2032, liver cells; photo) as ""Around"" starts; the year rail draws on [timed on the v8 render]",astra,-,y
+R08-03,R08_v8changes,P3B,184.4,6.9,166,44.983,1.2,"glide to panel 2 (Oct 2033, blood samples; footage); fastest 7.2-7.8, arriving about 8.1 [timed on the v8 render]",astra,-,y
+R08-03,R08_v8changes,P3B,189.25,11.75,282,49.833,1.3,"glide to panel 3 (May 2034, pancreatic islet; photo); fastest 12.0-12.75, arriving about 13.0 [timed on the v8 render]",astra,-,y
+R08-03,R08_v8changes,P3B,195.0,17.5,420,55.583,1.25,"glide to panel 4 (Feb 2036, heart-muscle microtissue; footage); fastest 17.8-18.45, arriving about 18.75 [timed on the v8 render]",astra,-,y
+R08-03,R08_v8changes,P3B,197.4,19.9,478,57.983,1.35,"glide to panel 5 (Sep 2038, HIV on a T cell; photo); fastest 20.2-20.95, arriving about 21.25 [timed on the v8 render]",astra,-,y
+R08-03,R08_v8changes,P3B,201.0,23.5,564,61.583,1.4,"glide to panel 6 (Jun 2040, cancer cells; photo); fastest 23.8-24.6, arriving about 24.9 [timed on the v8 render]",astra,-,y
+R08-03,R08_v8changes,P3B,205.38,27.88,669,65.963,1.0,the camera keeps drifting at its floor speed; cut to the deaths-averted chart at the segment end [timed on the v8 render],text lands (leave silent),-,y
+R08-04,R08_v8changes,SECTION-C,84.333,0.0,0,70.0,0.3,"the strip is up from the first frame, after the site clip [timed on the v8 render]",text lands (leave silent),-,y
+R08-04,R08_v8changes,SECTION-C,85.253,0.92,22,70.92,0.5,"a haze of possible answers covers the whole strip (""calculate"") [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,88.543,4.21,101,74.21,0.9,"the three lab leaders' names land, 0.3 s apart (""people"") [timed on the v8 render]",text lands (leave silent),-,y
+R08-04,R08_v8changes,SECTION-C,89.903,5.57,134,75.57,1.05,"four more rows (Hinton, Bengio, Christiano, Kokotajlo; estimates within 10-70%) land one by one at 44 px spacing, 0.25 s apart (5.57, 5.82, 6.07, 6.32), ordered by estimate toward doom, each with its own coin flipping end over end and never stopping (""among"") [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,92.303,7.97,191,77.97,0.8,"the four rows recede; the leaders' coins and ranges land 0.3 s apart (8.17, 8.47, 8.77), each coin flipping (""estimates"") [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,92.303,7.97,191,77.97,3.56,"the haze closes onto the 10-25% band (""estimates"" to ""four"") [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,93.503,9.17,220,79.17,0.6,"a row of 20 coins along the strip fades up (""one"" - 0.6) [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,94.103,9.77,234,79.77,1.76,"the strip's coins (one per 5 points): the first two turn over to the skull face and stay; the next three (10-25%) keep turning, never settling; the rest stay still (""one"" to ""four"") [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,98.163,13.83,332,83.83,0.3,"bridge mark lands at about 0 (""bridge"") [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,98.963,14.63,351,84.63,0.3,"airliner mark lands at about 0 (""airliner"") [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,100.743,16.41,394,86.41,1.5,"the band's edges loosen (dashed) and breathe (""not fixed yet"") [timed on the v8 render]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,102.293,17.96,431,87.96,0.0,segment end: the coin scene (already Astra Foley) starts at 102.3 [timed on the v8 render],text lands (leave silent),-,y
+R09-01,R09_broll1,OPENING,10.5,0.25,6,2.25,2.375,"SHOT a real office at work, real time (Pixabay 38919, v8: real speed) [real-time footage] [v8 picture]",astra,-,y
+R09-02,R09_broll1,OPENING,12.875,0.25,6,8.125,3.833,"SHOT control room, P1-003 (generated clip, slow 2.5D) [generated clip]",astra,-,y
+R09-02,R09_broll1,OPENING,16.708,4.083,98,11.958,3.708,"SHOT robotic flame-cutting of steel girders (FERROFLEX, real footage, slow push) [real-time footage]",astra,-,y
+R09-03,R09_broll1,SECTION-A,0.0,0.0,0,18.917,1.9,"SHOT teacher at the board (clip, under the Part One card dissolve) [archival / agency footage]",astra,-,y
+R09-03,R09_broll1,SECTION-A,1.88,1.88,45,20.797,1.6,SHOT production line clip [real-time footage],astra,-,y
+R09-03,R09_broll1,SECTION-A,3.5,3.5,84,22.417,2.1,"SHOT welder clip, sparks [real-time footage]",astra,-,y
+R09-04,R09_broll1,SECTION-A,104.14,0.265,6,28.015,4.8,SHOT data campus aerial (clip) [real-time footage],astra,-,y
+R09-04,R09_broll1,SECTION-A,108.94,5.065,122,32.815,2.2,SHOT real server aisle (supplied clip F32) [real-time footage],astra,-,y
+R09-05,R09_broll1,SECTION-B,41.07,0.237,6,38.487,4.2,"SHOT the data-centre hall photo (approved still) before the wireframe draws over it [still photo] (suggested: the wire and minds drawn over it from ""country"" are render; B-roll: no sound in this pass)",astra,-,y
+R09-06,R09_broll1,SECTION-C,0.0,0.0,0,45.917,2.8,SHOT steel hall (clip) [real-time footage],astra,-,y
+R09-06,R09_broll1,SECTION-C,2.79,2.79,67,48.707,3.7,SHOT yellow robot arms assembling (clip) [real-time footage],astra,-,y
+R09-07,R09_broll1,SECTION-C,15.56,0.268,6,55.685,0.3,SHOT real car body shop (clip) before it shrinks [real-time footage],astra,-,y
+R09-08,R09_broll1,SECTION-C,29.31,0.268,6,59.518,7.1,SHOT Unitree humanoids on a parts line (clip) [real-time footage],astra,-,y
+R09-08,R09_broll1,SECTION-C,36.42,7.378,177,66.628,5.5,SHOT container port aerial (clip) [real-time footage],astra,-,y
+R09-09,R09_broll1,SECTION-C,78.22,0.262,6,75.637,6.1,"SHOT house foundation pour, drone (clip) [real-time footage]",astra,-,y
+R09-10,R09_broll1,P2A,107.87,0.245,6,85.245,4.3,SHOT park footage [real-time footage],astra,-,y
+R09-11,R09_broll1,P2A,138.9,0.233,6,93.025,2.7,SHOT power grid footage [real-time footage],astra,-,y
+R09-12,R09_broll1,P2A,210.02,0.27,6,99.228,5.8,"SHOT Perdix swarm release, real DoD footage [archival / agency footage]",astra,-,y
+R09-12,R09_broll1,P2A,215.82,6.07,146,105.028,3.9,"SHOT Global Hawk landing, NASA footage [archival / agency footage]",astra,-,y
+R09-13,R09_broll1,P2B,11.14,0.265,6,112.432,12.58,"SHOT White House, Commerce, power plant, Pentagon (footage and photos) [still photo]",astra,-,y
+R09-14,R09_broll1,P2B,148.01,0.26,6,128.51,19.7,"SHOT longer list: Frontier hall, Capitol, lab, grids and water, launch control (photos and footage) [still photo]",astra,-,y
+R09-15,R09_broll1,P2B,214.25,0.25,6,151.708,15.77,"SHOT road crew, cashiers, box sealer; refinery and oil field (footage) [real-time footage] (suggested: box sealer is a machine with no sound of its own; B-roll: no sound in this pass)",astra,-,y
+R09-16,R09_broll1,P2B,263.458,0.25,6,170.958,2.584,"SHOT preschool: a teacher and children playing on the floor (Pixabay 185023, real time), under ""Anyone who wants a job is guaranteed one,"" [real-time footage] [v8 picture]",astra,-,y
+R09-16,R09_broll1,P2B,266.042,2.834,68,173.542,2.625,"SHOT NPS trail crew at work on the Grand Canyon North Rim (photo, very slow plain push), cut 2 frames before ""because"" [still photo] [v8 picture]",astra,-,y
+R09-16,R09_broll1,P2B,268.667,5.459,131,176.167,4.541,"SHOT Juneau, Alaska, from above (photo) [still photo] [v8 picture]",astra,-,y
+R09-17,R09_broll1,P3A,13.25,0.25,6,184.208,3.3,SHOT La Palma observatory over the cloud sea (time-lapse footage) [time-lapse] (suggested: wind over the cloud sea),astra,-,y
+R09-18,R09_broll1,P3A,88.16,0.243,6,190.993,8.0,SHOT pipetting robot in an automated lab (Pixabay footage) [real-time footage] (suggested: liquid-handler servo whirr and pipette clicks),astra,-,y
+R09-19,R09_broll1,P3A,105.29,0.248,6,202.498,10.6,"SHOT generated still of four specimens (battery, magnet, membrane, tile), light lands on each [still photo]",astra,-,y
+R09-19,R09_broll1,P3A,115.79,10.748,258,212.998,14.6,"SHOT dilution refrigerator photo, crane down its stages [still photo] (suggested: cryocooler pulse-tube chuff)",astra,-,y
+R09-20,R09_broll1,P3A,204.39,0.265,6,231.098,3.2,SHOT brain-implant speech decoding clip (Willett 2023) [archival / agency footage],astra,-,y
+R09-20,R09_broll1,P3A,207.55,3.425,82,234.258,6.5,"SHOT paralysed patient walking with a spinal implant (Lorach 2023) [archival / agency footage] (suggested: footsteps, walker)",astra,-,y
+R09-21,R09_broll1,P3B,0.0,0.0,0,244.0,12.6,"SHOT malaria-infected red blood cell, SEM still (held) [still photo]",astra,-,y
+R09-21,R09_broll1,P3B,12.58,12.58,302,256.58,3.0,"SHOT Debug footage: larval tray, adult emerging, cage of millions [real-time footage] (suggested: mosquito whine, water tray)",astra,-,y
+R09-21,R09_broll1,P3B,13.22,13.22,317,257.22,2.6,"graphic over the footage: ""14.4 million"" males counter runs (overlay on footage)",text lands (leave silent),-,y
+R09-22,R09_broll1,P3B,18.5,0.25,6,263.083,1.6,"SHOT release tube in a street (F09c) [real-time footage] (suggested: air puff, mosquitoes out)",astra,-,y
+R09-23,R09_broll1,P3B,45.8,0.258,6,268.175,2.3,SHOT children at school (Pixabay) [real-time footage],astra,-,y
+R09-24,R09_broll1,P3B,60.79,0.248,6,273.956,11.6,SHOT a busy clinic (Pixabay footage) [real-time footage],astra,-,y
+R09-25,R09_broll1,P3B,86.66,0.243,6,289.035,5.0,SHOT generated bedside still at 3 a.m. (phone screen in code) [still photo],astra,-,y
+R09-25,R09_broll1,P3B,86.7,0.283,7,289.075,0.4,graphic over the footage: parent's message appears on the phone,text lands (leave silent),-,y
+R09-25,R09_broll1,P3B,87.2,0.783,19,289.575,1.9,"graphic over the footage: replies arrive in Swahili, Hindi, Spanish",text lands (leave silent),-,y
+R09-26,R09_broll1,P3B,110.18,0.263,6,297.555,4.6,SHOT air-handling units on a roof (photo) [still photo] (suggested: HVAC hum),astra,-,y
+R09-27,R09_broll1,P3B,115.417,0.25,6,305.667,1.5,"SHOT 1931 NCI immunology lab photo (public domain), slow plain push [still photo] [v8 picture]",astra,-,y
+R09-27,R09_broll1,P3B,116.917,1.75,42,307.167,1.791,"SHOT 1931 NCI metabolism lab photo (public domain), slow plain push [still photo] [v8 picture]",astra,-,y
+R09-27,R09_broll1,P3B,118.708,3.541,85,308.958,3.334,SHOT EEG recording clip (Pixabay 40353) [real-time footage] [v8 picture],astra,-,y
+R09-28,R09_broll1,P3B,122.05,0.258,6,315.8,7.4,"SHOT endometriosis histology slide, slow push [still photo]",astra,-,y
+R10-01,R10_broll2,P3B,155.87,0.245,6,2.245,9.6,SHOT real angiogram and head CT (ring finds each lesion in code) [real-time footage],astra,-,y
+R10-01,R10_broll2,P3B,164.74,9.115,219,11.115,0.8,graphic over the footage: four medicine names land beside a spinning molecule,text lands (leave silent),-,y
+R10-01,R10_broll2,P3B,165.07,9.445,227,11.445,2.8,SHOT blood-pressure cuff clip [real-time footage] (suggested: cuff pump and release hiss),astra,-,y
+R10-02,R10_broll2,P3B,236.09,0.257,6,17.757,12.6,SHOT elderly people (Pixabay footage) [real-time footage],astra,-,y
+R10-03,R10_broll2,P4,5.0,0.25,6,33.875,4.6,SHOT power lines and plants clip [real-time footage],astra,-,y
+R10-04,R10_broll2,P4,40.08,0.247,6,41.955,8.0,SHOT generated gas-turbine campus still (heat shimmer in code) [still photo] (suggested: gas turbine roar),astra,-,y
+R10-04,R10_broll2,P4,48.08,8.247,198,49.955,3.2,SHOT thermal aerial of a gas plant stack (PBS Terra) [archival / agency footage] (suggested: turbine roar),astra,-,y
+R10-05,R10_broll2,P4,71.58,0.247,6,56.663,4.9,SHOT modern solar panel footage [real-time footage],astra,-,y
+R10-06,R10_broll2,P4,99.71,0.252,6,64.835,7.8,SHOT LUMI robot laying solar panels (Luminous Robotics footage) [real-time footage] (suggested: robot arm servo and panel set-down),astra,-,y
+R10-06,R10_broll2,P4,107.5,8.042,193,72.625,4.6,SHOT solar field footage [real-time footage],astra,-,y
+R10-07,R10_broll2,P4,120.17,0.253,6,80.712,6.2,SHOT sodium battery storage still (held) [still photo] (suggested: inverter hum),astra,-,y
+R10-08,R10_broll2,P4,131.67,0.253,6,90.42,2.0,"SHOT electric long-haul truck photo, slow push [still photo] (suggested: truck pass)",astra,-,y
+R10-08,R10_broll2,P4,133.71,2.293,55,92.46,3.0,SHOT humanoid robot carrying totes (GXO time-lapse) [time-lapse] (suggested: servo whirr),astra,-,y
+R10-09,R10_broll2,P4,169.96,0.252,6,98.96,5.1,SHOT transformer convoy (HappyWan clip) [generated clip] (suggested: heavy haul rumble),astra,-,y
+R10-09,R10_broll2,P4,175.08,5.372,129,104.08,5.5,SHOT solid-state transformer assembly line (HappyWan clip) [generated clip] (suggested: factory line),astra,-,y
+R10-09,R10_broll2,P4,180.62,10.912,262,109.62,1.9,SHOT pilotless helicopter stringing lines (HappyWan clip) [generated clip] (suggested: helicopter rotor),astra,-,y
+R10-10,R10_broll2,P4,189.42,0.253,6,115.003,7.4,"SHOT real wafer photo, slow push [still photo]",astra,-,y
+R10-10,R10_broll2,P4,191.93,2.763,66,117.513,1.4,"graphic over the footage: ""4,500x"" counts in over the wafer",text lands (leave silent),-,y
+R10-11,R10_broll2,P4,236.88,0.255,6,125.922,3.8,SHOT National Ignition Facility target bay clip [real-time footage],astra,-,y
+R10-11,R10_broll2,P4,240.67,4.045,97,129.712,2.5,SHOT sea footage [real-time footage],astra,-,y
+R10-11,R10_broll2,P4,243.17,6.545,157,132.212,2.4,SHOT lithium metal photo [still photo],astra,-,y
+R10-12,R10_broll2,P4,270.04,0.248,6,138.123,8.3,"SHOT ITER pit construction time-lapse [time-lapse] (suggested: cranes, construction)",astra,-,y
+R10-13,R10_broll2,P5,5.2,0.242,6,149.658,9.2,"SHOT tower going up, crew fitting facade panels [real-time footage] (suggested: construction)",astra,-,y
+R10-14,R10_broll2,P5,25.12,0.245,6,162.37,5.4,SHOT Jebel Ali port and free zone from the ISS [archival / agency footage],astra,-,y
+R10-15,R10_broll2,P5,36.67,0.253,6,171.253,7.5,SHOT 5-axis machining centre cutting a railway wheel [real-time footage] (suggested: machining),astra,-,y
+R10-15,R10_broll2,P5,44.2,7.783,187,178.783,4.1,SHOT technician wiring a control cabinet [real-time footage],astra,-,y
+R10-15,R10_broll2,P5,48.28,11.863,285,182.863,2.7,SHOT technicians [real-time footage],astra,-,y
+R10-16,R10_broll2,P5,69.33,0.247,6,189.08,10.9,SHOT housing estate construction site [real-time footage],astra,-,y
+R10-17,R10_broll2,P5,89.35,0.267,6,203.517,2.5,SHOT office workers [real-time footage],astra,-,y
+R10-17,R10_broll2,P5,91.83,2.747,66,205.997,3.9,"SHOT robot unloading a container [real-time footage] (suggested: robot servo, boxes)",astra,-,y
+R10-17,R10_broll2,P5,95.78,6.697,161,209.947,5.5,SHOT courier [real-time footage],astra,-,y
+R10-18,R10_broll2,P5,101.25,0.25,6,218.958,8.5,"SHOT a real neonatal unit: a nurse at an open incubator, shot through the incubator row (Pixabay 66598, real speed) [real-time footage] [v8 picture]",astra,-,y
+R10-19,R10_broll2,P5,109.75,0.25,6,230.958,6.0,SHOT steelworks [real-time footage] (suggested: industrial roar),astra,-,y
+R10-19,R10_broll2,P5,115.73,6.23,150,236.938,9.1,SHOT molten iron pour [real-time footage] (suggested: pour roar),astra,-,y
+R10-20,R10_broll2,P5,136.57,0.237,6,249.528,3.5,SHOT cement works [real-time footage],astra,-,y
+R10-21,R10_broll2,P5,154.55,0.258,6,256.55,12.1,SHOT modular chemical plant (HappyWan clip) [generated clip] (suggested: plant hum),astra,-,y
+R10-21,R10_broll2,P5,166.61,12.318,296,268.61,6.3,SHOT water [real-time footage],astra,-,y
+R10-22,R10_broll2,P5,190.22,0.262,6,278.428,8.2,SHOT Almeria greenhouses from the ISS / Landsat [archival / agency footage],astra,-,y
+R10-22,R10_broll2,P5,198.38,8.422,202,286.588,8.0,SHOT future coast (Midjourney still) [still photo],astra,-,y
+R10-22,R10_broll2,P5,206.34,16.382,393,294.548,4.2,SHOT robotic rail laying [real-time footage] (suggested: track machine),astra,-,y
+R10-22,R10_broll2,P5,210.51,20.552,493,298.718,4.8,SHOT shipyard [real-time footage],astra,-,y
+R10-22,R10_broll2,P5,215.28,25.322,608,303.488,5.5,SHOT shredded circuit boards [real-time footage] (suggested: shredder),astra,-,y
+R11-01,R11_broll3,P5,226.45,0.242,6,2.242,8.1,SHOT fermentation lab [real-time footage],astra,-,y
+R11-01,R11_broll3,P5,234.57,8.362,201,10.362,8.8,SHOT fermentation tanks [real-time footage],astra,-,y
+R11-01,R11_broll3,P5,243.36,17.152,412,19.152,1.6,SHOT cell culture [real-time footage],astra,-,y
+R11-01,R11_broll3,P5,245.0,18.792,451,20.792,3.2,SHOT cultured meat in a pan [real-time footage] (suggested: sizzle),astra,-,y
+R11-01,R11_broll3,P5,248.2,21.992,528,23.992,4.0,SHOT feedlot (F30) [real-time footage],astra,-,y
+R11-01,R11_broll3,P5,250.75,24.542,589,26.542,1.6,graphic over the footage: 80 battery cages appear (1 = a billion animals),text lands (leave silent),-,y
+R11-02,R11_broll3,P5,254.54,0.248,6,31.498,9.2,"SHOT sorghum in sun, drip irrigation [real-time footage] (suggested: drip)",astra,-,y
+R11-02,R11_broll3,P5,263.75,9.458,227,40.708,4.0,SHOT Artemis II launch [archival / agency footage] (suggested: rocket roar),astra,-,y
+R11-02,R11_broll3,P5,267.75,13.458,323,44.708,5.3,SHOT Orion and the Moon [archival / agency footage],astra,-,y
+R11-02,R11_broll3,P5,273.08,18.788,451,50.038,9.7,SHOT lunar south pole LRO mosaic [still photo],astra,-,y
+R11-03,R11_broll3,P5,291.52,0.27,6,63.27,3.3,SHOT RASSOR excavator test [archival / agency footage] (suggested: digging robot),astra,-,y
+R11-03,R11_broll3,P5,294.79,3.54,85,66.54,7.1,SHOT lunar mass driver (HappyWan clip) [generated clip] (suggested: coil launch),astra,-,y
+R11-03,R11_broll3,P5,301.87,10.62,255,73.62,5.5,SHOT tug and depot still [still photo],astra,-,y
+R11-04,R11_broll3,P6,68.48,0.23,6,82.605,4.3,SHOT street footage [real-time footage],astra,-,y
+R11-04,R11_broll3,P6,72.78,4.53,109,86.905,9.5,SHOT ocean current [real-time footage],astra,-,y
+R11-05,R11_broll3,P6,103.52,0.27,6,99.937,5.4,SHOT coral nursery [real-time footage],astra,-,y
+R11-05,R11_broll3,P6,108.96,5.71,137,105.377,9.9,"SHOT forestry machines chipping thinned wood [real-time footage] (suggested: forestry machine, chipper)",astra,-,y
+R11-05,R11_broll3,P6,118.9,15.65,376,115.317,8.2,SHOT 787 contrails [real-time footage] (suggested: jet pass),astra,-,y
+R11-05,R11_broll3,P6,127.09,23.84,572,123.507,3.3,SHOT Earth limb [archival / agency footage],astra,-,y
+R11-05,R11_broll3,P6,130.39,27.14,651,126.807,8.6,SHOT Pinatubo eruption column [archival / agency footage] (suggested: eruption rumble),astra,-,y
+R11-06,R11_broll3,P6,186.09,0.257,6,138.923,3.7,SHOT direct-air-capture fans (Midjourney still) [still photo] (suggested: fan wall hum),astra,-,y
+R11-06,R11_broll3,P6,189.75,3.917,94,142.583,5.2,SHOT basalt (photo) [still photo] (suggested: rain),astra,-,y
+R11-07,R11_broll3,P6,212.68,0.263,6,151.305,2.0,SHOT real crusher (supplied ERW footage) [real-time footage] (suggested: crusher),astra,-,y
+R11-07,R11_broll3,P6,213.27,0.853,20,151.895,0.4,"graphic over the footage: grind ladder step 1: the rock splits finer, surface count grows",text lands (leave silent),-,y
+R11-07,R11_broll3,P6,213.51,1.093,26,152.135,0.4,"graphic over the footage: grind ladder step 2: the rock splits finer, surface count grows",text lands (leave silent),-,y
+R11-07,R11_broll3,P6,213.87,1.453,35,152.495,0.4,"graphic over the footage: grind ladder step 3: the rock splits finer, surface count grows",text lands (leave silent),-,y
+R11-07,R11_broll3,P6,214.35,1.933,46,152.975,0.4,"graphic over the footage: grind ladder step 4: the rock splits finer, surface count grows",text lands (leave silent),-,y
+R11-08,R11_broll3,P6,239.97,0.262,6,156.803,2.0,SHOT quarry hauler tipping basalt (supplied footage) [real-time footage] (suggested: hauler tipping rock),astra,-,y
+R11-09,R11_broll3,P6,254.94,0.232,6,162.273,5.6,SHOT future quarry operation (Midjourney clip) [generated clip],astra,-,y
+R11-10,R11_broll3,P7,14.07,0.237,6,171.195,7.9,SHOT gas combined-cycle plant still (held) [still photo] (suggested: plant hum),astra,-,y
+R11-10,R11_broll3,P7,21.94,8.107,195,179.065,3.4,SHOT process skid photo [still photo],astra,-,y
+R11-10,R11_broll3,P7,25.38,11.547,277,182.505,2.5,SHOT ER-2 aircraft on the apron [archival / agency footage] (suggested: jet idle),astra,-,y
+R11-11,R11_broll3,P7,45.78,0.238,6,188.488,6.2,"SHOT morning produce market, Vietnam [real-time footage] (suggested: market bustle)",astra,-,y
+R11-12,R11_broll3,P7,67.72,0.262,6,198.22,4.4,SHOT lineman restoring power lines (photo) [still photo],astra,-,y
+R11-13,R11_broll3,P7,116.51,0.26,6,206.135,8.0,SHOT school / tutor footage [real-time footage],astra,-,y
+R11-14,R11_broll3,P7,137.03,0.238,6,217.613,10.0,SHOT sperm whales [real-time footage] (suggested: whale clicks),astra,-,y
+R11-14,R11_broll3,P7,147.06,10.268,246,227.643,1.8,SHOT far side of the Moon (EPIC) [still photo],astra,-,y
+R11-14,R11_broll3,P7,148.84,12.048,289,229.423,6.6,SHOT lunar crater radio telescope concept clip [generated clip],astra,-,y
+R11-14,R11_broll3,P7,155.41,18.618,447,235.993,3.3,SHOT Dextre robot arm on the ISS [archival / agency footage] (suggested: servo),astra,-,y
+R11-14,R11_broll3,P7,158.66,21.868,525,239.243,4.6,SHOT JWST WASP-39b spectrum visual [still photo],astra,-,y
+R11-15,R11_broll3,P7,207.63,0.255,6,247.338,6.59,SHOT another world (still) [still photo],astra,-,y
+R11-16,R11_broll3,P7,222.69,0.0,0,256.917,6.8,SHOT newborn [real-time footage],astra,-,y
+R11-17,R11_broll3,P7,229.5,0.25,6,267.208,4.417,"SHOT a city crowd walking at sunset past park railings (p7/crowd_84973, real time), L147 ""share in what the machines produce"" [real-time footage] [v8 picture]",astra,-,y
+R11-18,R11_broll3,P7,233.91,0.243,6,275.118,1.757,SHOT European Parliament voting (photo) [still photo],astra,-,y
+R12-01,R12_bursts1,P2A,97.41666666666667,0.333,8,2.333,0.0,the burst cuts in (first frame of the burst): no tick,text lands (leave silent),-,y
+R12-01,R12_bursts1,P2A,97.95833333333333,0.875,21,2.875,0.1,"tick 1 of 6: change of picture; gain 0.22 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,98.375,1.292,31,3.292,0.1,"tick 2 of 6: change of picture; gain 0.265 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,98.83333333333333,1.75,42,3.75,0.1,"tick 3 of 6: change of picture; gain 0.346 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,99.20833333333333,2.125,51,4.125,0.1,"tick 4 of 6: change of picture; gain 0.452 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,99.5,2.417,58,4.417,0.1,"tick 5 of 6: change of picture; gain 0.578 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,99.83333333333333,2.75,66,4.75,0.1,"tick 6 of 6: change of picture; gain 0.72 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,100.45833333333333,3.375,81,5.375,0.0,"hand-off to the Earth (the last change): no tick, and nothing after it",text lands (leave silent),-,y
+R12-02,R12_bursts1,P7,235.66666666666666,0.25,6,8.875,0.0,the chamber irises into the circle (12 frames): no tick,text lands (leave silent),-,y
+R12-02,R12_bursts1,P7,236.16666666666666,0.75,18,9.375,0.1,"tick 1 of 23: change of picture; gain 0.72 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.25,0.833,20,9.458,0.1,"tick 2 of 23: change of picture; gain 0.686 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.33333333333334,0.917,22,9.542,0.1,"tick 3 of 23: change of picture; gain 0.653 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.41666666666666,1.0,24,9.625,0.1,"tick 4 of 23: change of picture; gain 0.621 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.5,1.083,26,9.708,0.1,"tick 5 of 23: change of picture; gain 0.59 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.58333333333334,1.167,28,9.792,0.1,"tick 6 of 23: change of picture; gain 0.56 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.66666666666666,1.25,30,9.875,0.1,"tick 7 of 23: change of picture; gain 0.53 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.75,1.333,32,9.958,0.1,"tick 8 of 23: change of picture; gain 0.501 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.83333333333334,1.417,34,10.042,0.1,"tick 9 of 23: change of picture; gain 0.474 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.91666666666666,1.5,36,10.125,0.1,"tick 10 of 23: change of picture; gain 0.447 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.0,1.583,38,10.208,0.1,"tick 11 of 23: change of picture; gain 0.421 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.08333333333334,1.667,40,10.292,0.1,"tick 12 of 23: change of picture; gain 0.397 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.16666666666666,1.75,42,10.375,0.1,"tick 13 of 23: change of picture; gain 0.373 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.25,1.833,44,10.458,0.1,"tick 14 of 23: change of picture; gain 0.351 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.33333333333334,1.917,46,10.542,0.1,"tick 15 of 23: change of picture; gain 0.33 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.45833333333334,2.042,49,10.667,0.1,"tick 16 of 23: change of picture; gain 0.31 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.58333333333334,2.167,52,10.792,0.1,"tick 17 of 23: change of picture; gain 0.291 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.70833333333334,2.292,55,10.917,0.1,"tick 18 of 23: change of picture; gain 0.274 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.83333333333334,2.417,58,11.042,0.1,"tick 19 of 23: change of picture; gain 0.259 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.95833333333334,2.542,61,11.167,0.1,"tick 20 of 23: change of picture; gain 0.245 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,238.08333333333334,2.667,64,11.292,0.1,"tick 21 of 23: change of picture; gain 0.234 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,238.20833333333334,2.792,67,11.417,0.1,"tick 22 of 23: change of picture; gain 0.225 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,238.375,2.958,71,11.583,0.1,"tick 23 of 23: change of picture; gain 0.22 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,238.625,3.208,77,11.833,0.0,the coin (238.625): its own Astra Foley; nothing at or after this frame,text lands (leave silent),-,y
