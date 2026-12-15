@@ -48,3 +48,4 @@ Standing rules: footage credits go in the description (docs/description_credits.
   music ducks only under the graphics stem (slow, shallow); light pass mutes every row Astra voices plus the 33 text-landing ticks; P7 placement uses
   review/v8/p7_vo_shift.json; the dawn close (P7 214-222.7) stays music-only; contrast_check before delivery.
 - Catastrophe burst: 6 ticks, no tick on the cut-in (my call; matches the cold-open rule). Room tone under code-built scenes: yes (Geoff, 16 Dec).
+- Anthropic "Evidence from scaling agents" (15 Dec 2026): Geoff approved on-screen changes 1-4 (43,000 agents bar on A13; L41 "over 10 workweeks to read"; A13 caption "restated by the Anthropic Institute"; checks on A12b and the staff numbers), fix the staff numbers, and add a paper shot of the report. L27 unchanged.
