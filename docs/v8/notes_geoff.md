@@ -17,3 +17,6 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Earlier note (Geoff, 15 Dec): "I don't want any more Astra generated clips unless absolutely necessary" is now superseded for motion graphics: Astra does all graph / motion-graphics Foley in v8.
 - Section C, L31 "The joints alone make up roughly half of what a humanoid costs": "upgrade the shot we have of the humanoid robot and maybe have it very gently spin ... starts at like a left 3/4 shot and rotates to a right 3/4 shot." (Blender re-render of the Apollo with tracked joint positions; tools/blender/apollo_turn.py)
 - Bottom-left credits may have "a little bit of a gray background ... I still want it to be subtle" (done: faint dark plate).
+
+- Paper fixes 1-6 of docs/v8/paper_survey.md approved: "I'm also happy for you to fully act on the paper stuff." (Geoff, 15 Dec)
+- AI Futures / AI 2027 chart (Section B): align it with the film's data using the closest honest framing, readable, relevant (Geoff, 15 Dec); proposal in docs/v8/ai2027_chart.md first.
