@@ -1,0 +1,517 @@
+part,segment,event,material,source_frame,selected_frame,motion_pixels,onset_sample_in_part,onset_ms_from_selected_frame_isolated_after_EQ
+R01_cubes1_part1.wav,R01-01,"voxels pour in 1 -> 1,000 as the camera pulls back (Powers of Ten)",pour,4,4,216,104007,0.146
+R01_cubes1_part1.wav,R01-01,"the first trillion-hour cube completes on ""cube""",block,70,70,4145,236019,0.396
+R01_cubes1_part1.wav,R01-01,"1800: a few more voxels land (""a little over"" one cube)",pour,183,183,583,462008,0.167
+R01_cubes1_part1.wav,R01-01,1900: the second cube builds voxel by voxel,pour,252,252,1217,600008,0.167
+R01_cubes1_part1.wav,R01-01,second cube complete,block,298,298,664,692022,0.458
+R01_cubes1_part1.wav,R01-01,"today: the row runs out toward 8 cubes, year counter rolling 1900 -> 2026",pour,325,325,535,746006,0.125
+R01_cubes1_part1.wav,R01-01,the row keeps building,pour,401,401,1588,898006,0.125
+R01_cubes1_part1.wav,R01-01,"row lands on nearly eight cubes (""eight trillion"")",block,525,525,153,1146014,0.292
+R01_cubes1_part1.wav,R01-02,a quarter of the voxels turn gold in a wave,gold,12,12,24,1390011,0.229
+R01_cubes1_part1.wav,R01-02,"the split: every voxel flies to its group (gold thinking right, physical left)",split,55,55,961,1476709,14.771
+R01_cubes1_part1.wav,R01-02,the two groups settle (2 + 6 cubes),pair,110,110,185,1586016,0.333
+R01_cubes1_part1.wav,R01-03,"the hall is drawn as wire, block by block",hall,1,1,122,1810007,0.146
+R01_cubes1_part1.wav,R01-03,"the camera rises and pulls back, halls snapping in away from us",air,65,65,1404,1938862,17.958
+R01_cubes1_part1.wav,R01-03,the next model grows a generation (ring left behind),gen1,141,141,8934,2090120,2.5
+R01_cubes1_part1.wav,R01-03,the model grows again,gen2,160,160,1020,2128119,2.479
+R01_cubes1_part1.wav,R01-03,the model grows again,gen3,187,187,483,2182118,2.458
+R01_cubes1_part1.wav,R01-03,last generation step,gen4,206,206,348,2220076,1.583
+R01_cubes1_part1.wav,R01-03,"a gate opens, the camera trucks right to the internet",air,216,216,231,2240874,18.208
+R01_cubes1_part1.wav,R01-03,"one cable to the internet, queries in, work out",hops,240,240,9512,2288008,0.167
+R01_cubes1_part1.wav,R01-03,one person's query pulses in,query,261,261,7053,2330009,0.188
+R01_cubes1_part1.wav,R01-03,B8's first cube builds voxel by voxel,coolpour,298,298,491,2404007,0.146
+R01_cubes1_part1.wav,R01-03,the cube completes,cool,318,318,648,2444010,0.208
+R01_cubes1_part1.wav,R01-03,the machines' ink voxels fill a cube beside the humans,coolpour,469,469,102,2746009,0.188
+R01_cubes1_part1.wav,R01-03,"machines equal human thinking work (2 cubes) on ""2028""",cool,548,548,157,2904017,0.354
+R01_cubes1_part1.wav,R01-03,camera pulls out to the 15 x 15 square,air,565,565,152,2938835,17.396
+R01_cubes1_part1.wav,R01-03,2030: whole ink cubes land in rows to about 120,rows8,587,587,1292,2982020,0.417
+R01_cubes1_part1.wav,R01-03,the 2030 square settles,cool,643,643,3279,3094014,0.292
+R01_cubes1_part1.wav,R01-03,"the leap to 2040: the carpet spreads shell by shell, the camera zooms out x10 every 2.3 s",avalanche,689,689,756,3186006,0.125
+R01_cubes1_part1.wav,R01-03,"108,000 cubes land; the long settle",huge,763,763,1117,3334028,0.583
+R01_cubes1_part1.wav,R01-03,a ring marks humanity's own work beside the carpet,pulse,815,815,33,3438044,0.917
+R01_cubes1_part1.wav,R01-04,the chart gives way; one square = the whole Alaska fund,tile,12,14,163,3686011,0.229
+R01_cubes1_part1.wav,R01-04,"~636 squares count out, filling from the first",tiles65,32,34,16,3726016,0.333
+R01_cubes1_part1.wav,R01-05,"200 machine cubes land row by row on the floor grid (one layer, 20 x 10)",rows20,12,12,247,4008020,0.417
+R01_cubes1_part1.wav,R01-05,people's first cube lands (ember),block,74,74,190,4132015,0.312
+R01_cubes1_part1.wav,R01-05,people's second cube lands,block,81,81,136,4146016,0.333
+R01_cubes1_part2.wav,R01-06,forecast regimen: 1-2 months of daily pills fill the calendar,pills36,75,75,6861,246008,0.167
+R01_cubes1_part2.wav,R01-06,today's 4-6 months of pills fill in,pills93,117,117,45,330010,0.208
+R01_cubes1_part2.wav,R01-06,spinning flu virion in,air,153,153,14839,402370,7.708
+R01_cubes1_part2.wav,R01-06,antibiotic classes pop onto the discovery timeline,taps12,207,207,811,510008,0.167
+R01_cubes1_part2.wav,R01-06,three forecast new classes appear after today,glass3,231,231,11,558010,0.208
+R01_cubes1_part2.wav,R01-07,year 1: cool halls rise on the plot of people's work (6 halls),books6,12,12,340,802029,0.604
+R01_cubes1_part2.wav,R01-07,year 2: cool halls rise on the plot of people's work (18 halls),books18,68,68,39,914017,0.354
+R01_cubes1_part2.wav,R01-07,year 3: cool halls rise on the plot of people's work (42 halls),books42,131,131,67,1040023,0.479
+R01_cubes1_part2.wav,R01-07,year 4: cool halls rise on the plot of people's work (91 halls),books91,170,170,118,1118025,0.521
+R01_cubes1_part2.wav,R01-07,"one production line close up, a robot every 32 s",robots,228,228,773,1234346,7.208
+R01_cubes1_part2.wav,R01-07,pull out: production lines multiply to 15,air,327,327,56,1432698,14.542
+R01_cubes1_part2.wav,R01-07,new lines snap on outward from the centre,chips18,334,334,83,1446006,0.125
+R01_cubes1_part2.wav,R01-07,lines speed up: 15 robots every second,chips40,339,339,354,1456006,0.125
+R01_cubes1_part2.wav,R01-08,tonne block 1 of ore drops into the row,rock,3,3,1408,1702015,0.312
+R01_cubes1_part2.wav,R01-08,tonne block 2 of ore drops into the row,rock,9,9,1565,1714017,0.354
+R01_cubes1_part2.wav,R01-08,tonne block 3 of ore drops into the row,rock,14,14,1534,1724016,0.333
+R01_cubes1_part2.wav,R01-08,tonne block 4 of ore drops into the row,rock,19,19,675,1734024,0.5
+R01_cubes1_part2.wav,R01-08,one block turns into a compacted recycled bale (cool),crush,93,93,126,1882008,0.167
+R02_minds1_part1.wav,R02-02,push into the carpet network continues across the cut,vast,12,12,90,374023,0.479
+R02_minds1_part1.wav,R02-02,"the network settles into the cohort, 23 others grow in",chorus24,101,101,1743,552140,2.917
+R02_minds1_part1.wav,R02-03,each team gets the same problem board,tick,12,12,319,806006,0.125
+R02_minds1_part1.wav,R02-03,a burst of relays fills a third of the machines' board,hops,102,102,389,986010,0.208
+R02_minds1_part1.wav,R02-03,the trainee's decades bar time-lapses,ticks7,165,165,353,1112007,0.146
+R02_minds1_part1.wav,R02-03,"a 25th network snaps in, ""a copy: no training""",join,219,219,309,1220127,2.646
+R02_minds1_part1.wav,R02-03,one network finds a new lime path,gen4,250,250,294,1282109,2.271
+R02_minds1_part1.wav,R02-03,"the cohort doubles 25 -> 400, a counter runs",swarm,255,255,804,1292029,0.604
+R02_minds1_part1.wav,R02-03,the camera pulls back to the mass of networks,far,323,323,861,1428011,0.229
+R02_minds1_part1.wav,R02-03,"relays land together on ""one problem"", the board fills",unison,355,355,7165,1492014,0.292
+R02_minds1_part1.wav,R02-04,the takeoff stretch heats red,warm,12,14,36,1750647,13.479
+R02_minds1_part1.wav,R02-04,generation 1 appears; the camera dives into it,mindair,47,48,14,1818124,2.583
+R02_minds1_part1.wav,R02-04,generation 2 spawns from generation 1,second,127,127,163,1976135,2.812
+R02_minds1_part1.wav,R02-04,bold relay hands over training data,hops,229,229,500,2180011,0.229
+R02_minds1_part1.wav,R02-04,relay: practice tasks,hops,258,258,583,2238008,0.167
+R02_minds1_part1.wav,R02-04,relay: grades,hops,286,287,163,2296012,0.25
+R02_minds1_part1.wav,R02-04,relay: safety tests,hops,320,320,1357,2362008,0.167
+R02_minds1_part1.wav,R02-04,the minds glide down onto the 2027-28 time axis,two,349,349,381,2420120,2.5
+R02_minds1_part1.wav,R02-04,the goal line slips a hair below the intent,sour,446,446,954,2614017,0.354
+R02_minds1_part1.wav,R02-04,the hand-down carries the drift ink,drift,512,512,196,2746123,2.562
+R02_minds1_part1.wav,R02-04,generation 2 turns drift ink,drift,594,595,48,2912091,1.896
+R02_minds1_part1.wav,R02-04,"generations 3-10 land at shrinking gaps, the camera pulls back",gens,629,629,1004,2980097,2.021
+R02_minds1_part1.wav,R02-05,"a crowd, each with its own dashed line of ""good""",taps13,12,12,86,3320009,0.188
+R02_minds1_part1.wav,R02-05,the minds glide back into the chain,chain,60,60,109,3416145,3.021
+R02_minds1_part1.wav,R02-05,"a boundary closes round everything (""private company"")",close,115,115,363,3526160,3.333
+R02_minds1_part1.wav,R02-05,"the test lamp pans its pool across the floor, tentacles snap back",yoke,212,212,3149,3720079,1.646
+R02_minds1_part1.wav,R02-05,"the lamp settles on the creature (""test running"")",latch,325,325,4225,3946007,0.146
+R02_minds1_part1.wav,R02-05,"the lamp swings away, the creature sprawls",swing,394,394,883,4084067,1.396
+R02_minds1_part2.wav,R02-06,axis and today; threads leave the today knot,fine,1,1,54,98201,4.188
+R02_minds1_part2.wav,R02-06,"10,000 threads race out to 2040, brightening",shine,23,23,420,142008,0.167
+R02_minds1_part2.wav,R02-06,"the cut sweeps 2027 -> 2040, lost runs go dark with sparks",crackle,95,95,144,286011,0.229
+R02_minds1_part2.wav,R02-07,its long skewed basis draws,fine,43,43,8340,582131,2.729
+R02_minds1_part2.wav,R02-07,Gaussian sampling hops the lattice,hops,111,116,6,728012,0.25
+R02_minds1_part2.wav,R02-07,it lands on the short vector,glass,147,147,5571,790009,0.188
+R02_minds1_part2.wav,R02-08,the rival's link snaps to a machine mind,lockmind,10,10,30,1098011,0.229
+R02_minds1_part2.wav,R02-08,our decision window collapses,air,46,46,321,1170655,13.646
+R02_minds1_part2.wav,R02-08,"hand-off steps, the other seats flip one after another",flips9,93,93,349,1264011,0.229
+R02_minds1_part2.wav,R02-08,control ends with the system,last,123,123,620,1324035,0.729
+R02_minds1_part2.wav,R02-09,the capability tree grows out of the node network,tree,7,7,27,1554016,0.333
+R02_minds1_part2.wav,R02-09,a new branch races off toward the steel wall,air,94,94,128,1728763,15.896
+R02_minds1_part2.wav,R02-09,the steel clamp closes on its tip,latch,159,159,148,1858006,0.125
+R02_minds1_part2.wav,R02-09,the wall takes three new plates,plates3,197,197,76,1934013,0.271
+R02_minds1_part2.wav,R02-09,the rest of the tree keeps growing past it,tree,219,219,80,1978015,0.312
+R02_minds1_part2.wav,R02-10,the node tree fans into five branches toward the danger line,tree,0,1,61,2220010,0.208
+R02_minds1_part2.wav,R02-10,encryption crosses the line; the clamp snaps on by itself,latch,48,48,189,2314010,0.208
+R02_minds1_part2.wav,R02-10,biology crosses; the clamp closes again,latch,92,92,64,2402010,0.208
+R02_minds1_part2.wav,R02-10,every branch slows to a crawl,slow,137,137,9,2492008,0.167
+R02_minds1_part2.wav,R02-10,the safety gauge sits below ready; rule 2 lights,brass,182,182,22,2582009,0.188
+R02_minds1_part2.wav,R02-12,"""had been open since 1859"": a bright pulse runs along the strand",fine,12,22,61,3042190,3.958
+R02_minds1_part2.wav,R02-12,push into the end of the Riemann strand (zoom 2.2x to 5x),air,90,90,359,3178707,14.729
+R02_minds1_part2.wav,R02-12,17 strands of code grow down in a quick cascade,chips17,109,109,738,3216007,0.146
+R02_minds1_part2.wav,R02-13,the platinum surface turns into the new ink design,shine,12,12,335,3456012,0.25
+R02_minds1_part2.wav,R02-14,map of Europe in; terminator starts sweeping,air,0,1,297,3708470,9.792
+R02_minds1_part2.wav,R02-14,the AI's forecast of the cloud fades in,hush,33,33,186,3772709,14.771
+R02_minds1_part2.wav,R02-14,"power flows along the lines, shunted as clouds pass",current,91,91,311,3888012,0.25
+R02_minds1_part2.wav,R02-15,archive shelf uprights light up cool (over the Stasi archive photo),shine,12,12,257,4230010,0.208
+R02_minds1_part2.wav,R02-15,the uprights unravel into the record map: every person leaves a trace,draw,32,32,9725,4270120,2.5
+R02_minds1_part2.wav,R02-15,every trace bends into one cool node,converge,48,48,9164,4302023,0.479
+R02_minds1_part3.wav,R02-17,the group of six pulls apart into two camps,split,12,12,728,346493,10.271
+R02_minds1_part3.wav,R02-17,approval discs land on each card,taps6,104,104,30,530008,0.167
+R02_minds1_part3.wav,R02-17,pull out to a wall of thousands of cards,far,178,178,9,678013,0.271
+R03_charts1_part1.wav,R03-01,"measured points arrive one by one, the readout ticking up",points,12,13,70,122007,0.146
+R03_charts1_part1.wav,R03-01,"readout lands on ""more than two working days""",strong,130,130,30,356008,0.167
+R03_charts1_part1.wav,R03-01,trend line draws,draw,144,144,61,384154,3.208
+R03_charts1_part1.wav,R03-01,"dashed extrapolation runs to mid-2027, axis climbs",warm,168,168,236,432669,13.938
+R03_charts1_part1.wav,R03-02,cut to the AECI chart: points appear,taps6,12,15,5,702008,0.167
+R03_charts1_part1.wav,R03-02,first trend line draws,draw,32,32,4,736181,3.771
+R03_charts1_part1.wav,R03-02,"steeper second trend line draws (""twice as fast"")",fine,52,52,47,776150,3.125
+R03_charts1_part1.wav,R03-03,code-share ranges and points appear,taps5,12,19,8,1016012,0.25
+R03_charts1_part1.wav,R03-03,"the line runs along the floor then climbs to Aug 2026 (""quarter"")",draw,44,45,4,1068127,2.646
+R03_charts1_part1.wav,R03-03,headcount markers rise,warm,101,101,55,1180568,11.833
+R03_charts1_part1.wav,R03-04,"two pace dials and the calendar appear, hands start turning",ticks3,3,3,108,1402007,0.146
+R03_charts1_part1.wav,R03-04,"the AI's pace snaps x1 -> x10, its hand spins up",spin,105,105,222,1606007,0.146
+R03_charts1_part1.wav,R03-04,output axis zooms out (4 -> 40 h),air,121,121,1074,1638548,11.417
+R03_charts1_part1.wav,R03-04,axis zooms out again (-> 400 h),air,153,153,1084,1702428,8.917
+R03_charts1_part1.wav,R03-04,"axis zooms out (-> 1,800 h)",air,187,187,1212,1770587,12.229
+R03_charts1_part1.wav,R03-04,the week clock lands on Mon 09:00,tick,204,204,942,1804006,0.125
+R03_charts1_part1.wav,R03-04,a relay counts the 40 h blocks 1 -> 42,counts42,216,216,1000,1828007,0.146
+R03_charts1_part1.wav,R03-04,copies spread chip to chip across the field,fade,291,291,5606,1978034,0.708
+R03_charts1_part1.wav,R03-05,"10,000 runs fan out as coloured hairlines",shine,12,12,181,2182010,0.208
+R03_charts1_part1.wav,R03-05,each run's 2040 end flies home into the grid,tiles42,113,113,135,2384015,0.312
+R03_charts1_part1.wav,R03-05,a ring closes on the typical run,click,216,216,4,2590007,0.146
+R03_charts1_part1.wav,R03-05,the ringed run flies to the corner,air,266,266,11,2690452,9.417
+R03_charts1_part1.wav,R03-05,it lands as the SIMULATION tag,tick,277,280,5,2718006,0.125
+R03_charts1_part1.wav,R03-06,"squares spawn squares, faster as they multiply",tiles165,12,16,13,2942013,0.271
+R03_charts1_part1.wav,R03-06,the squares fall into year bars,rows15,144,144,2076,3198019,0.396
+R03_charts1_part1.wav,R03-06,bars rise 2027 -> 2035,bars9,152,152,6574,3214343,7.146
+R03_charts1_part1.wav,R03-06,"2036-40 bars grow one by one, the axis zooms out with them",bars5,260,261,94,3432481,10.021
+R03_charts1_part1.wav,R03-06,"2040 lands on ""one and a half billion""",cool,303,303,488,3516016,0.333
+R03_charts1_part1.wav,R03-06,re-axis: bars give way to the physical-work panel,air,364,365,819,3640429,8.938
+R03_charts1_part1.wav,R03-06,people and robot lines draw; robots pass people,both,371,371,1571,3652239,4.979
+R03_charts1_part1.wav,R03-06,thinking panel rises in and draws its lines,both,472,474,7,3858153,3.188
+R03_charts1_part1.wav,R03-06,thinking crossing pulses,pulse,544,544,13,3998040,0.833
+R03_charts1_part1.wav,R03-06,physical crossing pulses,pulse,580,581,22,4072038,0.792
+R03_charts1_part1.wav,R03-06,"push into the gap: one year (2035) on one axis, the thinking bar fills the frame",warm,646,646,8418,4202650,13.542
+R03_charts1_part2.wav,R03-07,"the drift ink vanishes (""visible from outside"")",resolve,12,12,13,120353,7.354
+R03_charts1_part2.wav,R03-07,the goal line lifts onto the intent line,glass,75,75,531,246007,0.146
+R03_charts1_part2.wav,R03-08,"100 tries tick through per row, ending on 59 and 17",tries,12,12,118,486009,0.188
+R03_charts1_part2.wav,R03-08,a tentacle reaches into the successor's training plan,organic,144,144,1807,750139,2.896
+R03_charts1_part2.wav,R03-08,edit: a threshold lowered,tick,158,158,531,778006,0.125
+R03_charts1_part2.wav,R03-08,edit: a line added,tick,192,192,948,846007,0.146
+R03_charts1_part2.wav,R03-08,the camera pulls back to the lab and the channel,air,205,205,1555,872680,14.167
+R03_charts1_part2.wav,R03-08,"the scan checks the channel (""ok"")",scan,229,229,2371,920770,16.042
+R03_charts1_part2.wav,R03-08,a piece slips past between two checks,hush,241,241,447,944551,11.479
+R03_charts1_part2.wav,R03-09,the warm bar runs across the dates (summary),draw,12,12,449,1184143,2.979
+R03_charts1_part2.wav,R03-09,the design engine on black,mind,119,119,616,1398082,1.708
+R03_charts1_part2.wav,R03-09,"the disease protein slides in, aim line feeds it",air,160,160,306,1480580,12.083
+R03_charts1_part2.wav,R03-09,"candidates flicker, the fit bar climbs",chips24,176,176,1093,1512007,0.146
+R03_charts1_part2.wav,R03-09,a molecule seats in the pocket (green tick),click,191,191,97,1542007,0.146
+R03_charts1_part2.wav,R03-09,the aim line swings to human cells,air,208,208,612,1576556,11.583
+R03_charts1_part2.wav,R03-09,the identical run flickers,chips21,216,216,97,1592007,0.146
+R03_charts1_part2.wav,R03-09,converges on a virus-like particle latched to the cells (red),tile,227,227,74,1614010,0.208
+R03_charts1_part2.wav,R03-09,small L-alanine copies drift into the left half,air,266,266,259,1692715,14.896
+R03_charts1_part2.wav,R03-09,the mirror plane draws,fine,327,327,320,1814152,3.167
+R03_charts1_part2.wav,R03-09,"the D twin appears, alone",bloom,385,385,397,1930086,1.792
+R03_charts1_part2.wav,R03-09,a code listing is scanned line by line,scan,488,488,18,2136572,11.917
+R03_charts1_part2.wav,R03-09,scan stops on an unchecked copy,click,519,519,9,2198004,0.083
+R03_charts1_part2.wav,R03-09,the same find branches to an exploit,click,550,550,105,2260005,0.104
+R03_charts1_part2.wav,R03-09,"C2 screen on real terrain, units, swarms launch",chips21,656,656,591,2472010,0.208
+R03_charts1_part2.wav,R03-09,"swarm tracks fly in, the event feed outruns the operators",counts45,666,666,1092,2492008,0.167
+R03_charts1_part2.wav,R03-09,seabed arrays and cable sensing switch on,pings,736,736,14,2632043,0.896
+R03_charts1_part2.wav,R03-09,each submarine's uncertainty collapses to a held track,air,777,777,2713,2714616,12.833
+R03_charts1_part2.wav,R03-09,one synthetic presenter recast across many feeds,shine,853,855,27,2870013,0.271
+R03_charts1_part2.wav,R03-09,the feeds multiply,shine,897,897,1994,2954012,0.25
+R03_charts1_part2.wav,R03-09,the AI plan behind the wall,behind,954,954,3879,3068016,0.333
+R03_charts1_part2.wav,R03-09,a ring closes round a handful of people,click,990,990,46,3140007,0.146
+R03_charts1_part3.wav,R03-10,"42 day cells fill, pushing the run marker into January",ticks42,12,12,132,120007,0.146
+R03_charts1_part3.wav,R03-10,the first 14 cells of a page fill,slide14,120,121,85,338009,0.188
+R03_charts1_part3.wav,R03-10,the cool marker steps off day 14,glass,177,177,67,450011,0.229
+R03_charts1_part3.wav,R03-10,two rows of month pages on one scale,tile,215,215,26370,526011,0.229
+R03_charts1_part3.wav,R03-10,the freeze row starts filling,tick,288,288,165,672008,0.167
+R03_charts1_part3.wav,R03-10,"the freeze row fills day by day, pushing the takeoff marker 3.4 months right",slide4,332,332,501,760008,0.167
+R03_charts1_part3.wav,R03-10,the wait row starts,tick,425,425,235,946005,0.104
+R03_charts1_part3.wav,R03-10,the wait row fills 7.9 pages,ticks8,501,501,192,1098005,0.104
+R03_charts1_part3.wav,R03-10,"marker lands at ""about 8""",block,542,543,4,1182012,0.25
+R03_charts1_part3.wav,R03-11,"LOCATION row attaches, digits ticking",counts16,12,12,273,1436010,0.208
+R03_charts1_part3.wav,R03-11,WORKLOAD row,tick,42,42,168,1496007,0.146
+R03_charts1_part3.wav,R03-11,world map of real clusters,air,130,130,17853,1672588,12.25
+R03_charts1_part3.wav,R03-11,"each cluster starts reporting, a tick per epoch",glass5,139,140,16,1692008,0.167
+R03_charts1_part3.wav,R03-11,a hidden cluster surfaces as its chips report,bloom,197,197,79,1806079,1.646
+R03_charts1_part3.wav,R03-12,evaluators walk in through the lab line,taps5,12,12,13,2052006,0.125
+R03_charts1_part3.wav,R03-12,the evaluation panel runs row by row,scan,38,38,101,2104678,14.125
+R03_charts1_part3.wav,R03-12,the traces part; the row flags,double,96,96,4,2220006,0.125
+R03_charts1_part3.wav,R03-12,"the stepped trace jumps out of its band, flagged",click,184,184,38,2396007,0.146
+R03_charts1_part3.wav,R03-12,the sealed model box locks,latch,244,244,237,2516007,0.146
+R03_charts1_part3.wav,R03-12,the agreed test feeds in on a hairline,fine,293,292,4,2612207,4.312
+R03_charts1_part3.wav,R03-12,the sixty-day wall calendar fills day by day,days60,397,397,43,2822010,0.208
+R03_charts1_part3.wav,R03-12,the gate lifts and the successor is built,lift,567,568,123,3164629,13.104
+R03_charts1_part3.wav,R03-13,one warm line joins Washington and Beijing; a report crosses it,draw,12,12,74,3418143,2.979
+R03_charts1_part3.wav,R03-13,green compute peels off every hub into the shared climate panel,shine,133,133,364,3660012,0.25
+R03_charts1_part3.wav,R03-13,the gap ruler 2026-2032,draw,230,230,22834,3854156,3.25
+R03_charts1_part3.wav,R03-13,the Pact's near-empty outline at today,tick,237,237,55,3868006,0.125
+R03_charts1_part3.wav,R03-14,the ruler returns: one 100% area of all work hours,tile,0,1,549,4078008,0.167
+R03_charts1_part3.wav,R03-14,people's share drains as machine work rises,cross,85,85,34,4246828,17.25
+R03_charts1_part3.wav,R03-14,the 2030 deadline marker lands,tick,156,156,37,4388007,0.146
+R03_charts1_part4.wav,R03-15,the fund appears,pulse,12,13,98,122046,0.958
+R03_charts1_part4.wav,R03-15,levies on computing and model use flow in,hush,91,91,106,278569,11.854
+R03_charts1_part4.wav,R03-15,the agency measure rises; the payment steps up,tick,197,197,404,490009,0.188
+R03_charts1_part4.wav,R03-15,step: wage supports,tick,266,266,280,628006,0.125
+R03_charts1_part4.wav,R03-15,"step: full dividend, citizens lit",gold,294,294,273,684015,0.312
+R03_charts1_part4.wav,R03-16,"the Alaska dividend line draws year by year, a dot per payment",dates42,2,4,16,904008,0.167
+R03_charts1_part4.wav,R03-16,highest payment ringed,click,77,77,87,1050008,0.167
+R03_charts1_part4.wav,R03-16,lowest payment ringed,click,88,87,99,1070006,0.125
+R03_charts1_part4.wav,R03-17,Riemann strand draws 1859 to today on a still frame,draw,8,8,531,1290194,4.042
+R03_charts1_part4.wav,R03-18,white check line sweeps down the 17 strands,scan,12,12,162,1632593,12.354
+R03_charts1_part4.wav,R03-18,big mint check mark is drawn: proof confirmed,confirm,37,37,1058,1682122,2.542
+R03_charts1_part4.wav,R03-18,"the 17 strands squeeze into one 76,000-line bar",air,110,110,2205,1828932,19.417
+R03_charts1_part4.wav,R03-18,pull back out of the code to the Riemann frame,air,259,259,136,2126897,18.688
+R03_charts1_part4.wav,R03-18,Goldbach strand draws backwards from today to 1742 as the frame opens,draw,326,326,1038,2260178,3.708
+R03_charts1_part4.wav,R03-18,all 300 problem threads spring in across the river,shine,385,385,680,2378012,0.25
+R03_charts1_part4.wav,R03-19,camera moves to the falls (May 2026),air,12,12,306,2652683,14.229
+R03_charts1_part4.wav,R03-19,"about 94 solved threads drop over the falls, a check on each end",tiles94,17,17,1593,2662018,0.375
+R03_charts1_part4.wav,R03-19,"""32 of the top 100"": ranks beyond 100 dim",hush,137,137,366,2902544,11.333
+R03_charts1_part4.wav,R03-19,1992-2025 vs May-Nov 2026 spans drawn on the axis,draw,186,186,2909,3000121,2.521
+R03_charts1_part4.wav,R03-19,the river recedes behind the careers grid,air,277,277,448,3182640,13.333
+R03_charts1_part4.wav,R03-19,"300 career figures fill the grid (12,000 researcher-years)",taps24,368,368,52,3364010,0.208
+R03_charts1_part4.wav,R03-19,"the grid grows on to 875 figures (35,000)",taps43,401,402,95,3432010,0.208
+R03_charts1_part4.wav,R03-19,the machines' 6-month sliver lands beside the 40-year bar,glass,438,438,100,3504008,0.167
+R04_charts2_part1.wav,R04-01,"""designed backwards"": the wanted band-gap curve draws",draw,5,15,20,126272,5.667
+R04_charts2_part1.wav,R04-01,"target band highlighted (""you specify the property"")",warm,105,104,17,304490,10.208
+R04_charts2_part1.wav,R04-01,the perovskite structure assembles atom by atom,glass32,154,154,9,404014,0.292
+R04_charts2_part1.wav,R04-01,"structure complete, match confirmed",glass,183,183,822,462007,0.146
+R04_charts2_part1.wav,R04-02,lane B and the virtual-cell bench appear,air,12,12,906,678544,11.333
+R04_charts2_part1.wav,R04-02,34 candidates run across the virtual-cell bench; 10 caught (pink flash),vials34,31,31,56,716008,0.167
+R04_charts2_part1.wav,R04-02,11 passing vials move on to phase III,vials11,169,169,153,992009,0.188
+R04_charts2_part1.wav,R04-04,cost chips fly from each failed trial onto the drugs that pass,tiles30,12,12,147,1462013,0.271
+R04_charts2_part1.wav,R04-04,scan plane sweeps front to back across 14 brain sections,sections14,123,124,2071,1686009,0.188
+R04_charts2_part1.wav,R04-04,"cells / cell types counters run to 3,000,000+ and 3,313",counts36,172,172,890,1782006,0.125
+R04_charts2_part1.wav,R04-04,"""dementia"" lights the hippocampus",pulse,272,272,187,1982041,0.854
+R04_charts2_part1.wav,R04-04,"""depression"" lights the prefrontal sections",pulse,287,287,73,2012041,0.854
+R04_charts2_part1.wav,R04-05,Fresno 2018 trap chart: both season lines draw,both,6,6,678,2226157,3.271
+R04_charts2_part1.wav,R04-05,"malaria burden fills the world map, heaviest first",warm,93,93,165,2400695,14.479
+R04_charts2_part1.wav,R04-05,AI-run rearing/release hubs appear,taps5,141,141,10,2496009,0.188
+R04_charts2_part1.wav,R04-05,"release fronts spread outward, land clears",hush,167,167,378,2549094,22.792
+R04_charts2_part1.wav,R04-05,two DNA helices spin in,air,290,290,26676,2794558,11.625
+R04_charts2_part1.wav,R04-05,the drive cuts the partner copy,click,312,312,748,2838007,0.146
+R04_charts2_part1.wav,R04-05,drive copies itself in; chart lines draw (normal vs drive),fine,321,321,1020,2856235,4.896
+R04_charts2_part1.wav,R04-05,self-limiting design line draws (dashed),draw,396,396,473,3006247,5.146
+R04_charts2_part1.wav,R04-05,reversal drive line draws (dashed),draw,434,434,589,3082170,3.542
+R04_charts2_part1.wav,R04-05,"back to the push-back map, simulation moved on",air,483,483,26288,3180491,10.229
+R04_charts2_part1.wav,R04-05,cleared land turns gold,gold,552,552,60,3318009,0.188
+R04_charts2_part1.wav,R04-06,phone snaps into the telehealth board,click,0,1,836,3532004,0.083
+R04_charts2_part1.wav,R04-06,"six AI specialists join, one by one",glass6,114,114,10,3758011,0.229
+R04_charts2_part1.wav,R04-06,six record panels snap in,taps6,145,146,61,3822006,0.125
+R04_charts2_part1.wav,R04-07,18 months of history unroll in all six records,draw,12,12,2475,4054152,3.167
+R04_charts2_part1.wav,R04-07,"finding lands: early kidney decline, GP visit booked",tick,53,53,866,4136008,0.167
+R04_charts2_part2.wav,R04-08,wearer switches health sensing on,click,62,62,37,220005,0.104
+R04_charts2_part2.wav,R04-08,nine live body traces snap in row by row,taps9,78,79,29,254012,0.25
+R04_charts2_part2.wav,R04-08,glucose takes the frame,air,134,134,717,364551,11.479
+R04_charts2_part2.wav,R04-08,a year of fasting glucose draws,draw,145,145,658,386222,4.625
+R04_charts2_part2.wav,R04-08,machine flag lands at month 3,glass,160,160,16,416011,0.229
+R04_charts2_part2.wav,R04-08,routine appointment at month 10 marked,tick,199,199,16,494006,0.125
+R04_charts2_part2.wav,R04-08,"""7 months earlier"" span draws",draw,212,212,67,520152,3.167
+R04_charts2_part2.wav,R04-08,wastewater sensor sites land across the world map,taps7,277,278,9,652007,0.146
+R04_charts2_part2.wav,R04-08,airport sensors land,taps4,287,287,8,670011,0.229
+R04_charts2_part2.wav,R04-08,sample sequenced: reads scroll,chips27,307,307,8,710006,0.125
+R04_charts2_part2.wav,R04-08,first cases appear in one city,tick,318,318,617,732006,0.125
+R04_charts2_part2.wav,R04-08,unknown sequence flagged; day counter stops at day 5,strong,341,341,58,778010,0.208
+R04_charts2_part2.wav,R04-09,calendar grid of ten years appears,tile,0,1,2497,976013,0.271
+R04_charts2_part2.wav,R04-09,her pain months fill in ember across the years,taps16,17,17,22,1008009,0.188
+R04_charts2_part2.wav,R04-09,"appointments ringed one after another, each dismissed",ticks5,63,63,10,1100006,0.125
+R04_charts2_part2.wav,R04-09,the AI version: one year card,air,146,147,1764,1268452,9.417
+R04_charts2_part2.wav,R04-09,first visit taken seriously,strong,165,166,53,1306009,0.188
+R04_charts2_part2.wav,R04-10,diagnosis in months lands,tick,12,12,754,1520006,0.125
+R04_charts2_part2.wav,R04-10,"3,500 death dots fill in (1 dot = 100 women)",taps15,65,66,562,1628010,0.208
+R04_charts2_part2.wav,R04-10,dots split by country income group,split,161,161,4,1818687,14.312
+R04_charts2_part2.wav,R04-10,vaccination photo panel slides in,air,204,204,324,1904461,9.604
+R04_charts2_part2.wav,R04-10,screening smear panel slides in,air,235,235,4,1966444,9.25
+R04_charts2_part2.wav,R04-10,panels leave,air,260,260,112,2016509,10.604
+R04_charts2_part2.wav,R04-10,deaths fall steeply: dots drain away,slow,265,265,15243,2026009,0.188
+R04_charts2_part2.wav,R04-11,100 blood-pressure readings come up,taps28,0,1,5533,2336009,0.188
+R04_charts2_part2.wav,R04-11,readings take their colour: 21 controlled,gold,57,57,143,2448010,0.208
+R04_charts2_part2.wav,R04-11,"controlled readings pulse; ""about 1 in 5"" lands",pulse,82,81,766,2496041,0.854
+R04_charts2_part2.wav,R04-11,controlled share rises to 1 in 2,warm,192,192,4,2718586,12.208
+R04_charts2_part2.wav,R04-12,deaths-averted rate draws dashed from today,draw,12,11,12,2962212,4.417
+R04_charts2_part2.wav,R04-12,tall bar: every death expected in 2040 (80 M),warm,98,99,1289,3138555,11.562
+R04_charts2_part2.wav,R04-12,the averted 5.5 M lift off the bar,air,130,131,13,3202538,11.208
+R04_charts2_part2.wav,R04-12,area under the rate fills to the 37 M total,warm,200,202,262,3344688,14.333
+R04_charts2_part2.wav,R04-12,life-expectancy chart zooms in,air,336,336,589,3612541,11.271
+R04_charts2_part2.wav,R04-12,measured line draws,draw,346,346,970,3632203,4.229
+R04_charts2_part2.wav,R04-12,forecast band (+3 to +4 years) opens,hush,365,366,11,3672696,14.5
+R04_charts2_part2.wav,R04-12,map of life expectancy: lowest countries light up,gold,486,486,823,3912010,0.208
+R04_charts2_part3.wav,R04-13,mouse's life ruler grows to 124 weeks,draw,3,3,5,102113,2.354
+R04_charts2_part3.wav,R04-13,treatment marker lands at 124 weeks,tick,38,38,6,172007,0.146
+R04_charts2_part3.wav,R04-13,untreated remaining life bar grows,draw,51,51,4,198121,2.521
+R04_charts2_part3.wav,R04-13,linear zoom onto the end of life,air,110,111,91,318575,11.979
+R04_charts2_part3.wav,R04-13,treated remaining life doubles,fine,113,113,314,322150,3.125
+R04_charts2_part3.wav,R04-13,measured milestones tick onto the rail,ticks5,186,186,110,468010,0.208
+R04_charts2_part3.wav,R04-13,fundus photo shrinks into the eye of the body image,air,259,259,30,614568,11.833
+R04_charts2_part3.wav,R04-13,ring closes on the eye,click,270,270,660,636005,0.104
+R04_charts2_part3.wav,R04-13,rejuvenation wave runs from the eye through the body,warm,298,298,95,692966,20.125
+R04_charts2_part3.wav,R04-13,a human life bar grows to 73,draw,401,402,20,900160,3.333
+R04_charts2_part3.wav,R04-13,cancer cure sliver (+2-3 years) lands,tick,413,413,275,922006,0.125
+R04_charts2_part3.wav,R04-13,"""+15 years"" grows on the end of the life",draw,457,458,5,1012159,3.312
+R04_charts2_part3.wav,R04-13,Gap Ruler appears below,tile,538,538,97,1172010,0.208
+R04_charts2_part3.wav,R04-13,payoff marker lands after 2040,tick,580,581,11,1258007,0.146
+R04_charts2_part3.wav,R04-14,the race: chips build fast while the gas plant bar crawls,race,5,6,164,1484007,0.146
+R04_charts2_part3.wav,R04-14,chips row completes,tick,28,28,228,1528009,0.188
+R04_charts2_part3.wav,R04-14,"paper world map in (Blue Marble), daylight style",tile,90,90,16940,1652008,0.167
+R04_charts2_part3.wav,R04-14,largest data-centre markets appear as cool points,glass7,118,118,8,1708009,0.188
+R04_charts2_part3.wav,R04-14,readouts: under 0.1 TW; 1-2 %,ticks2,155,155,596,1782008,0.167
+R04_charts2_part3.wav,R04-15,CO2 chart: the shared trunk draws with the race,draw,12,20,90,2090173,3.604
+R04_charts2_part3.wav,R04-15,the good branch draws,fine,107,108,84,2266219,4.562
+R04_charts2_part3.wav,R04-15,the bet: area between the futures shades,hush,296,296,90,2642549,11.438
+R04_charts2_part3.wav,R04-15,time axis zooms out to 2527,air,372,373,650,2796666,13.875
+R04_charts2_part3.wav,R04-16,solar capacity area draws 2011-2026,draw,11,15,4,3070213,4.438
+R04_charts2_part3.wav,R04-16,"""3x in four years"" marker",tick,132,133,148,3306010,0.208
+R04_charts2_part3.wav,R04-16,the 10x10-cell module appears,tile,193,194,645,3428009,0.188
+R04_charts2_part3.wav,R04-16,8.6 of 100 cells light (under a tenth),glass9,231,232,4,3504009,0.188
+R04_charts2_part3.wav,R04-17,today's 30 dots fill the cell,taps30,12,12,33,3756009,0.188
+R04_charts2_part3.wav,R04-17,the mid-2030s fill the other 30 slots: twice the energy,taps30,38,36,7,3804009,0.188
+R04_charts2_part3.wav,R04-17,the shift clock arc sweeps,scan,43,43,17,3818786,16.375
+R04_charts2_part4.wav,R04-18,network controller reads sensors and sets coil currents; plasma changes shape,current,12,12,733,120010,0.208
+R04_charts2_part4.wav,R04-18,magnets light,hum,138,138,1166,372668,13.917
+R04_charts2_part4.wav,R04-18,wall tiles light,tile,160,160,808,416014,0.292
+R04_charts2_part4.wav,R04-18,controller lights,click,188,188,241,472006,0.125
+R04_charts2_part4.wav,R04-18,Lawson chart: the record runs 1966 to 2020,dates12,220,220,13,536006,0.125
+R04_charts2_part4.wav,R04-18,the experimental reactor lands past 10x gain,block,310,310,24,716017,0.354
+R04_charts2_part4.wav,R04-18,"""settles the physics"": the point sits in the ignition zone",warm,377,378,108,852805,16.771
+R04_charts2_part4.wav,R04-19,the clock ticks through the afternoon,ticks12,12,12,133,1096007,0.146
+R04_charts2_part4.wav,R04-19,time axis zooms out from hours to years: the afternoon collapses to a hairline,air,98,98,79,1268736,15.333
+R04_charts2_part4.wav,R04-19,the wait runs out to 4.5 years; review volumes fill the shelf,books9,118,118,401,1308017,0.354
+R04_charts2_part4.wav,R04-19,"""breaks ground"" marker at 4.5 years",tick,192,192,36,1456010,0.208
+R04_charts2_part4.wav,R04-20,world map: every steel plant appears; steel's CO2 share lands,tiles37,8,8,4048,1670015,0.312
+R04_charts2_part4.wav,R04-20,every cement kiln appears; cement share lands,tiles41,39,39,10,1732012,0.25
+R04_charts2_part4.wav,R04-20,simulation runs to 2040: plants turn cool one by one,glass12,119,119,29,1892012,0.25
+R04_charts2_part4.wav,R04-21,temperature heat columns and line draw 1850 to 2023,heat,12,12,182,2281368,28.5
+R04_charts2_part4.wav,R04-21,1.5 C hairline snaps across,click,27,27,15,2310005,0.104
+R04_charts2_part4.wav,R04-21,2024 lands above the line,tick,106,106,231,2468005,0.104
+R04_charts2_part4.wav,R04-21,the window narrows to recent decades,air,206,207,115,2670733,15.271
+R04_charts2_part4.wav,R04-21,first trend line snaps,click,251,252,10,2760006,0.125
+R04_charts2_part4.wav,R04-21,steeper trend line snaps,glass,282,283,5,2822010,0.208
+R04_charts2_part4.wav,R04-21,record years glow,gold,312,312,8,2880008,0.167
+R04_charts2_part4.wav,R04-21,emissions chart zooms to 1990-2042 for the simulation,air,396,396,127,3048590,12.292
+R04_charts2_part4.wav,R04-21,dashed simulation rises,draw,423,423,1238,3102187,3.896
+R05_charts3_part1.wav,R05-01,levels off around 2033,draw,12,14,11,124146,3.042
+R05_charts3_part1.wav,R05-01,falls to the end of 2040,down,63,64,45,225040,21.667
+R05_charts3_part1.wav,R05-02,AI weather mesh passes signals at each 6-hour tick,pings,10,10,1030,564037,0.771
+R05_charts3_part1.wav,R05-02,one straight zoom onto Phoenix; the grid refines to street blocks,far,70,70,2025,684013,0.271
+R05_charts3_part1.wav,R05-02,cooling-centre pins drop into the hottest blocks,pins6,182,182,371,908009,0.188
+R05_charts3_part1.wav,R05-02,cut to farmland view with the seasonal outlook strip,tile,209,209,217,962010,0.208
+R05_charts3_part1.wav,R05-02,the season-ahead outlook strip fills,warm,230,230,1035,1004768,16.0
+R05_charts3_part1.wav,R05-02,"harbour cross-section: alkaline dose runs into the outfall, plume spreads",water,324,325,5,1194020,0.417
+R05_charts3_part1.wav,R05-02,pH gauge rises back toward pre-industrial,needle,379,379,430,1302158,3.292
+R05_charts3_part1.wav,R05-02,the reef downstream warms into life,gold,454,454,1334,1452009,0.188
+R05_charts3_part1.wav,R05-03,"world map: Pinatubo marked, the haze starts in the tropics",tick,4,4,2890,1676007,0.146
+R05_charts3_part1.wav,R05-03,the SAGE II haze spreads into a veil over the planet; sunlight sent back,hush,12,12,122,1692786,16.375
+R05_charts3_part1.wav,R05-03,held: temperature line draws over the veil photo,draw,135,135,14,1938202,4.208
+R05_charts3_part1.wav,R05-03,release points of light appear in the layer,glass5,137,137,15,1942012,0.25
+R05_charts3_part1.wav,R05-03,the two dashed paths split: held flat vs warming,both,162,162,12,1992123,2.562
+R05_charts3_part1.wav,R05-03,net CO2 strip falls below,draw,208,208,45,2084138,2.875
+R05_charts3_part1.wav,R05-04,a check ring passes along every release,sections9,12,14,6,2332010,0.208
+R05_charts3_part1.wav,R05-05,removals strip grows,draw,12,15,4,2598166,3.458
+R05_charts3_part1.wav,R05-05,the release points blink and renew,taps5,54,55,43,2678011,0.229
+R05_charts3_part1.wav,R05-05,release level steps down after the peak,down,133,136,33,2840729,15.188
+R05_charts3_part1.wav,R05-06,removal line draws below zero to 2040 (nearly 7 Gt),draw,12,13,67,3104131,2.729
+R05_charts3_part1.wav,R05-07,the loupe opens on the thin section,bloom,2,2,9260,3470082,1.708
+R05_charts3_part1.wav,R05-07,water film and ions leave the crystal edge,fizz,40,40,13943,3546024,0.5
+R05_charts3_part1.wav,R05-08,"ions carried out to sea, locked away",water,12,12,17,3814017,0.354
+R05_charts3_part1.wav,R05-08,one hairline traces the boulder's skin,fine,141,141,1575,4072194,4.042
+R05_charts3_part2.wav,R05-09,ground view rises to the same field from orbit (6 ha to scale),air,12,12,475,121027,21.396
+R05_charts3_part2.wav,R05-09,the spread grains appear across the field,tiles34,22,22,3379,140014,0.292
+R05_charts3_part2.wav,R05-09,grains fade as they react,slow,45,47,6,190008,0.167
+R05_charts3_part2.wav,R05-09,Keeling curve draws in the sky over Mauna Loa,draw,161,164,3,424261,5.438
+R05_charts3_part2.wav,R05-09,dashed simulation climbs to the 2040 peak,fine,286,293,6,682206,4.292
+R05_charts3_part2.wav,R05-09,peak ~455 ppm lands,tick,386,389,44,874008,0.167
+R05_charts3_part2.wav,R05-09,then starts to fall,down,397,397,29,890643,13.396
+R05_charts3_part2.wav,R05-09,350 ppm laid on the sea horizon,fine,458,459,16,1014168,3.5
+R05_charts3_part2.wav,R05-09,the gap to 350 brackets,draw,544,545,6,1186168,3.5
+R05_charts3_part2.wav,R05-10,pull out to the globe: one year of rock as a square to scale,air,12,12,19895,1414569,11.854
+R05_charts3_part2.wav,R05-10,year after year: the rule runs to 2140,ticks9,57,57,829,1504006,0.125
+R05_charts3_part2.wav,R05-10,and on to 2290,ticks16,79,79,888,1548008,0.167
+R05_charts3_part2.wav,R05-10,stone bar rises: rock to bring CO2 back to 350 (16-80 Gt a year),grind,150,151,18,1692156,3.25
+R05_charts3_part2.wav,R05-10,all of today's mining stacks up beside it (66 Gt),grind,194,195,59,1780180,3.75
+R05_charts3_part2.wav,R05-11,"4,948 failed-run threads leave the today knot",shine,12,12,8563,2046010,0.208
+R05_charts3_part2.wav,R05-11,"the takeoff burst: threads snap with flashes, broken ends drop into their year columns",crackle,16,16,9000,2054006,0.125
+R05_charts3_part2.wav,R05-11,people's failures step back: lost control,pulse,88,88,655,2198038,0.792
+R05_charts3_part2.wav,R05-11,slower failures fray and settle; the count by year builds,taps9,153,153,353,2328007,0.146
+R05_charts3_part2.wav,R05-12,the crowd shrinks along the ruler to 2041,hush,19,17,192,2633012,21.083
+R05_charts3_part2.wav,R05-12,dashed 2029 line drops in,tick,56,56,79,2710010,0.208
+R05_charts3_part2.wav,R05-14,the machine hall fills with racks; cool light rises through the floors,fine,12,12,513,3202145,3.021
+R05_charts3_part2.wav,R05-14,thirteen walk out together,taps13,59,59,667,3296010,0.208
+R05_charts3_part2.wav,R05-15,"6,712 language dots appear continent by continent; tally counts",tiles65,5,5,1513,3574013,0.271
+R05_charts3_part2.wav,R05-15,"tally counter runs to 6,712",counts25,21,21,180,3606009,0.188
+R05_charts3_part2.wav,R05-15,endangered languages turn gold,gold,86,86,68,3736010,0.208
+R05_charts3_part2.wav,R05-15,camera flies to New Guinea,air,108,108,8918,3780602,12.542
+R05_charts3_part2.wav,R05-15,a tutor square joins each named language,taps8,162,162,97,3888010,0.208
+R05_charts3_part2.wav,R05-15,each draws a recording waveform,fine,203,203,146,3970179,3.729
+R05_charts3_part2.wav,R05-15,"pull back: the whole island, every dot a language",air,228,228,947,4020665,13.854
+R06_maps1_part1.wav,R06-01,the data centres light on the Earth,mind,12,10,28,116104,2.167
+R06_maps1_part1.wav,R06-01,"a cool lattice grows along cables, lanes and power lines, orbits wrap the planet",planet,43,43,413,182043,0.896
+R06_maps1_part1.wav,R06-01,region by region the cities' lights turn cool,globe,99,99,96,294028,0.583
+R06_maps1_part1.wav,R06-01,"launch sites light, the lattice closes on them",latch,147,147,31,390007,0.146
+R06_maps1_part1.wav,R06-02,north-polar Pact map; hubs glow alone,tile,0,2,5,614014,0.292
+R06_maps1_part1.wav,R06-02,"access flows one way, inspection rings the other",rings4,105,107,4,824005,0.104
+R06_maps1_part1.wav,R06-02,the other hubs are ringed one by one,rings5,179,179,117,968007,0.146
+R06_maps1_part1.wav,R06-02,China is ringed,click,256,256,131,1122006,0.125
+R06_maps1_part1.wav,R06-02,"streams of chips, models and revenue glyphs flow to everyone",shine,289,289,111,1188013,0.271
+R06_maps1_part1.wav,R06-03,first light: the terminator sweeps west over the Pacific,heat,12,12,18839,1500879,18.312
+R06_maps1_part1.wav,R06-04,camera flies in to China,air,12,12,7188,1818682,14.208
+R06_maps1_part1.wav,R06-04,"China's 4,235 power plants appear",tiles72,39,39,12095,1872018,0.375
+R06_maps1_part1.wav,R06-04,the plants pour into one 1 TW disc,gather,71,71,2018,1936011,0.229
+R06_maps1_part1.wav,R06-04,the world's data centres land as a sliver of the disc,glass,103,104,56,2002011,0.229
+R06_maps1_part1.wav,R06-04,17.4 pale discs laid out (2040),discs18,223,223,112,2240015,0.312
+R06_maps1_part1.wav,R06-04,today's 3.5 discs go solid,warm,305,305,33,2404419,8.729
+R06_maps1_part1.wav,R06-04,the last 4.35 discs turn machine-cool (AI),shine,372,372,55,2538012,0.25
+R06_maps1_part1.wav,R06-05,world sunlight map warms up,warm,12,12,167,2784632,13.167
+R06_maps1_part1.wav,R06-05,night lights come up over it; the sun dims,shine,50,50,56,2860012,0.25
+R06_maps1_part1.wav,R06-05,80 million km of new cable unrolls (Earth to Sun scale),draw,181,184,194,3128122,2.542
+R06_maps1_part1.wav,R06-05,"today's whole grid unrolls beside it, the same length",draw,291,294,6,3348147,3.062
+R06_maps1_part1.wav,R06-05,locator and SunZia timeline (17 years) draw,draw,362,362,26620,3484156,3.25
+R06_maps1_part1.wav,R06-05,camera tilts into 3D terrain survey,air,436,438,33,3636743,15.479
+R06_maps1_part1.wav,R06-05,60 candidate routes draw over the terrain,fine,517,517,4816,3794202,4.208
+R06_maps1_part1.wav,R06-05,one route chosen,strong,577,577,684,3914008,0.167
+R06_maps1_part1.wav,R06-06,real HVDC links draw across Europe and Asia,fine,3,4,6,4132210,4.375
+R06_maps1_part1.wav,R06-06,pulses run along the links; simulated links dash in,current,67,67,66,4258011,0.229
+R06_maps1_part2.wav,R06-07,Earth's gravity well draws down (62.6 MJ/kg),grind,7,7,971,110108,2.25
+R06_maps1_part2.wav,R06-07,loads climbing out of each well (loop under the shot),yokequiet,11,11,848,118149,3.104
+R06_maps1_part2.wav,R06-07,the Moon's shallow well draws (2.8 MJ/kg),draw,153,153,85,402145,3.021
+R06_maps1_part2.wav,R06-08,the camera pulls straight back off the card into an orbit of the disc,air,12,12,5481,638712,14.833
+R06_maps1_part2.wav,R06-08,measured anomalies run 1980 to 2025 across the globe like a tide,warm,19,19,2969,652769,16.021
+R06_maps1_part2.wav,R06-08,emissions history line draws 1850 to 2025,draw,97,97,82,808260,5.417
+R06_maps1_part2.wav,R06-09,world heat map (wet-bulb hours) comes up,warm,12,12,494,1148633,13.188
+R06_maps1_part2.wav,R06-09,one straight zoom into South Asia,air,88,90,177,1304880,18.333
+R06_maps1_part2.wav,R06-09,India lit on its name,tick,112,112,4599,1348007,0.146
+R06_maps1_part2.wav,R06-09,Pakistan lit on its name,tick,130,130,4295,1384006,0.125
+R06_maps1_part2.wav,R06-09,Bangladesh lit on its name,tick,148,148,4415,1420010,0.208
+R06_maps1_part2.wav,R06-09,"Delhi's season inset appears, cursor sweeping the year",scan,224,226,22,1576468,9.75
+R06_maps1_part2.wav,R06-09,the heat layer builds from 1.5 to 2.0 C,warm,233,233,175,1590776,16.167
+R06_maps1_part2.wav,R06-10,three corporations carve up the world map from their seats,draw,3,4,10,1900209,4.354
+R06_maps1_part2.wav,R06-10,the real port zones light up in their owners' ink,taps6,45,46,55,1984012,0.25
+R06_maps1_part2.wav,R06-10,a robot fleet swarms beside each,chips17,59,59,69,2010006,0.125
+R06_maps1_part2.wav,R06-10,the Moon splits between two owners,split,86,86,593,2064725,15.104
+R06_maps1_part2.wav,R06-10,the people (ember cities) dim,down,115,124,188,2140519,10.812
+R06_maps1_part2.wav,R06-11,the Sun as a lens: rays drawn past the limb,fine,6,10,85,2372171,3.562
+R06_maps1_part2.wav,R06-11,"camera zooms out 11,000x along the axis; rays bend to their focus",air,81,81,521,2515209,25.188
+R06_maps1_part2.wav,R06-11,the light comes into focus at 550 AU,bloom,278,276,8,2904067,1.396
+R06_maps1_part2.wav,R06-11,Einstein ring around the blocked Sun,shine,288,288,359,2928012,0.25
+R06_maps1_part2.wav,R06-11,the ring opens into the image frame,air,324,324,275,3000455,9.479
+R06_maps1_part2.wav,R06-11,the craft scans the planet image one pixel at a time,chips37,336,336,1755,3024007,0.146
+R06_maps1_part2.wav,R06-11,"sharper passes until continents, oceans and clouds show",chips58,381,381,26,3114006,0.125
+R06_maps1_part2.wav,R06-11,"the solar-lens sundiver sets out, whips round the Sun",air,532,532,1729,3416474,9.875
+R06_maps1_part2.wav,R06-11,camera pulls out; probes head to every corner,air,582,582,67,3516599,12.479
+R06_maps1_part2.wav,R06-11,the interstellar fleet lights up; pull out past the heliopause,glass12,692,692,9,3736013,0.271
+R06_maps1_part2.wav,R06-11,physical-work lines draw from today (people and machines),both,802,803,4,3958223,4.646
+R06_maps1_part2.wav,R06-11,the machine line crosses the people line (2039.8),bloom,851,851,398,4054075,1.562
+R06_maps1_part2.wav,R06-11,the gap band shuts along the ruler and turns gold,down,936,938,4,4228539,11.229
+R06_maps1_part2.wav,R06-11,Part Six's CO2 chart returns,tile,975,973,6,4298008,0.167
+R06_maps1_part2.wav,R06-11,time axis zooms out to 2300,air,989,989,280,4330698,14.542
+R06_maps1_part2.wav,R06-11,drawdown range drawn back to 350 ppm over 100-250 years,draw,1020,1020,189,4392169,3.521
+R07_machines1_part1.wav,R07-01,"the footage shrinks to a window, the code line of arms opens out",air,0,10,18433,116387,8.062
+R07_machines1_part1.wav,R07-01,"KUKA arms appear one by one down the line to the horizon, each working",arms,4,16,8335,128445,9.271
+R07_machines1_part1.wav,R07-01,"arms working, nearest ones close to camera",arms,84,84,39,264415,8.646
+R07_machines1_part1.wav,R07-01,cut to the voxel stadium; Apollo turntable rises in,air,142,142,16892,380641,13.354
+R07_machines1_part1.wav,R07-01,"the 60,000 seats fill mint",tiles68,196,196,91,488015,0.312
+R07_machines1_part1.wav,R07-02,a hard light sweeps across the chip out of black (photo on a tilted plane),fine,12,12,17755,748174,3.625
+R07_machines1_part1.wav,R07-03,clusters dim; the CTBT monitoring stations light station by station,taps7,12,12,38,1018007,0.146
+R07_machines1_part1.wav,R07-03,streams leave a data centre and pass the measuring line,flow,103,103,611,1200598,12.458
+R07_machines1_part1.wav,R07-03,the sensor box closes from two halves,latch,199,199,80,1392006,0.125
+R07_machines1_part1.wav,R07-03,rack power gauge comes alive,needle,282,282,167,1558157,3.271
+R07_machines1_part1.wav,R07-03,exhaust temperature gauge comes alive,needle,298,298,133,1590122,2.542
+R07_machines1_part1.wav,R07-03,"a camera on its bracket turns on, REC",camera,354,354,10,1702006,0.125
+R07_machines1_part1.wav,R07-04,catalyst surface in: molecules land and bonds snap (loop under shot),glass8,9,9,25848,1922007,0.146
+R07_machines1_part1.wav,R07-05,"frame splits: real heart cells left, virtual cell right",split,12,12,2816,2214852,17.75
+R07_machines1_part1.wav,R07-05,"tomogram plane sweeps up, reconstructing the virtual cell",scan,21,21,21846,2232936,19.5
+R07_machines1_part1.wav,R07-05,a new drug enters the virtual cell,drip,120,120,67,2430013,0.271
+R07_machines1_part1.wav,R07-05,its predicted effect spreads through the cell volume,hush,144,144,8883,2479091,22.729
+R07_machines1_part1.wav,R07-05,24 drug vials slide into the trial row,vials24,230,230,50,2650013,0.271
+R07_machines1_part1.wav,R07-05,stamped vials lifted onto the Shelved shelves one by one,vials17,284,284,56,2758010,0.208
+R07_machines1_part1.wav,R07-05,7 passing vials move on to phase III,vials7,338,338,525,2866007,0.146
+R07_machines1_part1.wav,R07-06,blocks jitter among spots on the die and snap into place,silicon,12,12,662,3106012,0.25
+R07_machines1_part1.wav,R07-06,12 memory dies land one by one on the logic die,discs12,56,56,509,3194012,0.25
+R07_machines1_part1.wav,R07-06,stack opens; cooling channels appear,coolant,107,107,2861,3296018,0.375
+R07_machines1_part1.wav,R07-06,signal climbs a copper via; 1 mm ruler,chips14,152,152,56,3386008,0.167
+R07_machines1_part1.wav,R07-06,"1 cm ruler runs ten times as far, off screen",air,194,194,6,3470630,13.125
+R07_machines1_part1.wav,R07-06,copper bus dims; glass fibre lights with laser,bloom,235,235,141,3552089,1.854
+R07_machines1_part1.wav,R07-06,laser pulses in glass above jostling hot electrons,laser,310,310,403,3702006,0.125
+R07_machines1_part1.wav,R07-07,interferometer mesh: beams split and recombine,shine,12,12,109,3994012,0.25
+R07_machines1_part1.wav,R07-07,wafer discs: powered dies light up year by year to 2040,glass12,81,81,46,4132010,0.208
+R07_machines1_part2.wav,R07-08,today's chip gates radiate heat,hush,12,12,86,120651,13.562
+R07_machines1_part2.wav,R07-08,reversible chip runs backwards; energy flows back along the line,warm,95,95,134,286896,18.667
+R07_machines1_part2.wav,R07-09,"satellite swath pass sweeps in (""rules"")",air,5,5,39,546568,11.833
+R07_machines1_part2.wav,R07-09,"satellite swath pass sweeps in (""advance"")",air,24,24,585,584622,12.958
+R07_machines1_part2.wav,R07-09,"satellite swath pass sweeps in (""approvals"")",air,45,45,29,626581,12.104
+R07_machines1_part2.wav,R07-09,"satellite swath pass sweeps in (""weeks"")",air,62,62,595,660504,10.5
+R07_machines1_part2.wav,R07-09,"satellite swath pass sweeps in (""zone"")",air,79,79,659,694634,13.208
+R07_machines1_part2.wav,R07-10,molten-oxide cell cutaway drawn in,draw,0,1,35,912124,2.583
+R07_machines1_part2.wav,R07-10,current switches on through the melt,hum,30,30,33,970521,10.854
+R07_machines1_part2.wav,R07-10,oxygen bubbles rise from the anode; iron collects,bubbles,76,76,68,1062016,0.333
+R07_machines1_part2.wav,R07-10,one cell becomes a line of six,motor,214,214,267,1338680,14.167
+R07_machines1_part2.wav,R07-11,seawater tank bar fills to its price (best plants today: 36.5 c); brass gauge settles,tank,12,12,103,1622019,0.396
+R07_machines1_part2.wav,R07-11,seawater tank bar fills to its price (many others: over $1); brass gauge settles,tank,96,96,297,1790016,0.333
+R07_machines1_part2.wav,R07-12,seawater tank bar fills to its price (mid-2030s: 20 c); brass gauge settles,shorttank,12,12,98,2034014,0.292
+R07_machines1_part2.wav,R07-13,the cages dim from left to right,down,12,13,10,2282618,12.875
+R07_machines1_part2.wav,R07-14,servicer closes on a tumbling spent stage,hush,1,1,357,2476608,12.667
+R07_machines1_part2.wav,R07-14,its arm grabs the adapter ring,latch,45,45,228,2564008,0.167
+R07_machines1_part2.wav,R07-14,the tumble is damped,settle,45,45,228,2564124,2.583
+R07_machines1_part2.wav,R07-14,debris dots wink out,chips10,74,77,6,2628006,0.125
+R07_machines1_part2.wav,R07-14,demonstration satellite appears,tile,149,149,28,2772009,0.188
+R07_machines1_part2.wav,R07-14,power beam runs from the satellite to the ground,hum,177,177,30,2828670,13.958
+R07_machines1_part2.wav,R07-14,ground station ring lands,tick,207,207,20,2888007,0.146
+R07_machines1_part2.wav,R07-15,two chip trays under numbered tamper seals,tile,12,12,26416,3104013,0.271
+R07_machines1_part2.wav,R07-15,the two inspectors cross over,split,19,19,3164,3118680,14.167

@@ -1,7 +1,7 @@
 import json, glob, os, html
 R = '/home/user/Dawn/review/v8'
 SHOTS = [
- ('1', 'P7 · L147 · 4.4 s', 'The people whose work the machines take over share in what the machines produce.', '1A', 'Run the wide take at about 0.8x, or cut from women eating to the wide hall inside the slot.'),
+ ('1', 'P7 · L147 · 4.4 s · new options', 'The people whose work the machines take over share in what the machines produce.', '1bA', 'You rejected the langar takes, so these are new ideas. 1bA shows farmers carrying home machine-harvested rice. 1bB is the most literal but needs blurring for Kubota marks and a hoodie print. 1bF is the Lumière workers leaving the factory in 1895; only a frame is here, and the film has to be fetched on the PC.'),
  ('2', 'P3B · L79, first half · 3.3 s', "Women were under-studied for most of modern medicine's history,", '2A', 'A 1931 lab for "most of modern medicine\'s history"; with 4A it makes a then-and-now pair.'),
  ('4', 'P3B · L79, second half · 3.3 s', 'and the conditions that mainly affect them were under-funded.', '4A', 'Avoid about 9 s in the source, where she glances at the camera. 2C is the same clip, if you want one image across both halves.'),
  ('3', 'P2B · L59 · 5.2 s', 'Anyone who wants a job is guaranteed one, because work gives people more than an income.', '3A', 'Real time, real crew, 27 s usable.'),
@@ -9,18 +9,21 @@ SHOTS = [
  ('6', 'Cold open · L1 · 2.4 s, real time', "By late 2028, machines will likely be doing more of the world's thinking work…", '6A', 'The closest match to the current office clip, at real speed.'),
 ]
 esc = html.escape
+GEOFF = {'2': {'2A', '2B'}, '4': {'4B'}, '3': {'3B'}, '5': {'5B'}, '6': {'6B'}}
 cards = []
 for n, where, line, pick, note in SHOTS:
     cs = []
-    for f in sorted(glob.glob(f'{R}/candidates/{n}/*.json')):
+    for f in sorted(glob.glob(f'{R}/candidates/{"1b" if n == "1" else n}/*.json')):
         j = json.load(open(f)); c = j['candidate']
-        if j['kind'] == 'video':
+        if j['kind'] == 'video' and j.get('file'):
             media = f'<video src="m/{c}.mp4" poster="m/{c}_poster.jpg" muted loop playsinline controls preload="metadata"></video>'
             dur = f"{(j.get('out_s') or 0) - (j.get('in_s') or 0):.1f} s usable"
         else:
             media = f'<img src="m/{c}.jpg" alt="{esc(j["title"])}" loading="lazy">'
-            dur = 'photo'
-        cs.append(f'''<figure class="{'pick' if c == pick else ''}">{media}<figcaption><b>{c}</b>{' <span class="tag">my pick</span>' if c == pick else ''}
+            dur = 'photo' if j['kind'] != 'video' else 'frame only (video to fetch on the PC)'
+        chosen = c in GEOFF[n] if n in GEOFF else c == pick
+        lab = 'your pick · wired in' if n in GEOFF else 'my pick'
+        cs.append(f'''<figure class="{'pick' if chosen else ''}">{media}<figcaption><b>{c}</b>{f' <span class="tag">{lab}</span>' if chosen else ''}
 <span class="t">{esc(j['title'])}</span><span class="m">{esc(j['kind'])} · {dur} · {esc(j.get('licence',''))}</span>
 <span class="a">{esc(j.get('attribution') or j.get('author',''))}</span></figcaption></figure>''')
     cards.append(f'''<section class="band" id="shot-{n}"><div class="head"><h2>Shot {n}</h2><p class="w">{esc(where)}</p></div>
@@ -58,7 +61,7 @@ figcaption b{{font-size:18px}}.tag{{color:var(--bg);background:var(--acc);border
 .t{{font-weight:600}}.m,.a{{color:var(--dim)}}
 </style></head><body>
 <header class="band"><h1>v8 B-roll options</h1>
-<p class="lead">Documentary replacements for the five stock-feel shots and the cold-open office. Each shot shows the frame in v7 now, the words it plays under, and the candidates; the gold one is my pick. Videos play muted, trimmed to their usable span.</p>
+<p class="lead">Documentary replacements for the five stock-feel shots and the cold-open office. Each shot shows the frame in v7 now, the words it plays under, and the candidates; shots 2 to 6 show your picks (now wired into the film); shot 1 has six new options, with my pick in gold. Videos play muted, trimmed to their usable span.</p>
 <nav>{nav}</nav></header>
 {''.join(cards)}
 </body></html>'''

@@ -1,0 +1,74 @@
+segment,frame,cue,reason
+R01-01,149,the date 1800 and the timeline rise in,editorial omission or covered by adjacent cue
+R01-03,360,AGI definition card fades up,editorial omission or covered by adjacent cue
+R01-03,829,"""roughly 20,000 x all human work"" wipes in",text lands (leave silent)
+R01-06,0,"TB bacterium SEM, then the pill calendar card",editorial omission or covered by adjacent cue
+R01-07,273,"""1 million a year"" lands",text lands (leave silent)
+R02-01,12,"the physical group dims (""Machines will overtake"")",editorial omission or covered by adjacent cue
+R02-04,373,a flood of outputs pours onto a heap; three people tick one item each,elevenlabs paper (leave silent)
+R02-05,411,cut to the Alignment Risk Update cover on the table,elevenlabs paper (leave silent)
+R02-05,421,"report cover: ""December 2026"" lit",elevenlabs paper (leave silent)
+R02-06,117,bracket,text lands (leave silent)
+R02-06,124,"""45%"" lands",text lands (leave silent)
+R02-07,12,the lattice toy builds point by point,editorial omission or covered by adjacent cue
+R02-07,70,highlighter: paper title,elevenlabs paper (leave silent)
+R02-07,90,"highlighter: title, second line",elevenlabs paper (leave silent)
+R02-07,186,the browser security panel (X25519MLKEM768) appears,editorial omission or covered by adjacent cue
+R02-10,26,rule 1 types onto the card,elevenlabs paper (leave silent)
+R02-10,126,rule 2 types; the pace dial swings toward slow,elevenlabs paper (leave silent)
+R02-10,200,R&D Risk Update cover on the table,elevenlabs paper (leave silent)
+R02-10,205,"highlighter: ""December 2026""",elevenlabs paper (leave silent)
+R02-11,12,the domestic leaf's ember rule glows,editorial omission or covered by adjacent cue
+R02-12,124,"""17,000,000"" snaps in",text lands (leave silent)
+R02-15,118,everything but the traces goes dark,editorial omission or covered by adjacent cue
+R02-16,12,the question card cuts in; words land on their words,editorial omission or covered by adjacent cue
+R02-17,57,the AI's statement card types itself between them,elevenlabs paper (leave silent)
+R02-17,89,the mediator's paper card beside it,elevenlabs paper (leave silent)
+R02-17,219,cards read one by one,elevenlabs paper (leave silent)
+R03-05,113,the dots sort,editorial omission or covered by adjacent cue
+R03-06,502,"bracket ""about 12 years""",text lands (leave silent)
+R03-08,86,"highlighter: ""59%""",elevenlabs paper (leave silent)
+R03-08,114,"highlighter: ""17%""",elevenlabs paper (leave silent)
+R03-08,176,edit: a line deleted,elevenlabs paper (leave silent)
+R03-09,23,"highlighter: ""We strongly support the""",elevenlabs paper (leave silent)
+R03-09,535,the patch lands,elevenlabs paper (leave silent)
+R03-09,569,"the dual-use list appears, two columns",editorial omission or covered by adjacent cue
+R03-11,79,SIGNATURE resolves,elevenlabs paper (leave silent)
+R03-12,285,PASSED stamp lands on the box,elevenlabs paper (leave silent)
+R03-12,312,"a proof slip goes out to the other side, checked",elevenlabs paper (leave silent)
+R03-12,599,R&D Risk Update p.21 on the table,elevenlabs paper (leave silent)
+R03-12,605,"highlighter: ""A team from METR now has such access""",elevenlabs paper (leave silent)
+R03-15,35,it pays every citizen: notes flow out,elevenlabs paper (leave silent)
+R03-18,191,ember reader dot crawls down the code,editorial omission or covered by adjacent cue
+R03-18,344,Binder title card in,text lands (leave silent)
+R03-19,76,"""almost a third"" figure lands",text lands (leave silent)
+R04-02,130,lane B trial runs; its few failures stop and are stamped,elevenlabs paper (leave silent)
+R04-03,12,lane B's remaining failures light up (whole-body effects),editorial omission or covered by adjacent cue
+R04-06,32,patient question types out on the phone,elevenlabs paper (leave silent)
+R04-08,0,watch and skin patch drawn in,editorial omission or covered by adjacent cue
+R04-09,123,year 8: surgery finds endometriosis,elevenlabs paper (leave silent)
+R04-12,439,gap label lands,text lands (leave silent)
+R04-13,179,fundus photo panel and dated rail,editorial omission or covered by adjacent cue
+R04-15,203,the bad branch runs on,editorial omission or covered by adjacent cue
+R04-16,39,"""3 TW"" lands",text lands (leave silent)
+R04-19,5,a factory floor plan draws itself while a clock runs 13:00 to 17:00,elevenlabs paper (leave silent)
+R04-19,123,"""permits"" tag lands",text lands (leave silent)
+R04-19,137,"""reviews"" tag lands",text lands (leave silent)
+R04-19,154,"""lawsuits"" tag lands",text lands (leave silent)
+R05-02,10,forecast clock T+06 h ... T+54 h,editorial omission or covered by adjacent cue
+R05-03,81,"""about half a degree"" lands",text lands (leave silent)
+R05-06,99,"""nearly 7 billion tonnes"" lands",text lands (leave silent)
+R05-11,42,"""takeoff"" label",text lands (leave silent)
+R05-12,1,leverage ruler with the crowd of figures appears,editorial omission or covered by adjacent cue
+R05-13,12,the lab in building section appears,editorial omission or covered by adjacent cue
+R06-04,170,the map gives way to paper; the disc becomes a unit,editorial omission or covered by adjacent cue
+R06-05,592,impact statement writes itself,elevenlabs paper (leave silent)
+R06-05,609,17 year-pages fold into a few day cells,elevenlabs paper (leave silent)
+R06-08,121,"""43 billion tonnes"" lands at the head",text lands (leave silent)
+R06-10,4,owner labels snap on,text lands (leave silent)
+R06-11,483,solar system plan view: planets and probes moving on real orbits,editorial omission or covered by adjacent cue
+R07-01,239,"""a stadium built for 60,000 people"" label",text lands (leave silent)
+R07-03,338,a numbered tamper seal snaps across the seam,elevenlabs paper (leave silent)
+R07-05,79,organelle segmentation labels click on,text lands (leave silent)
+R07-05,272,"today's 17 failures stop one at a time, each stamped with a red X",elevenlabs paper (leave silent)
+R07-15,41,each ticks the other lab's chips one by one,elevenlabs paper (leave silent)

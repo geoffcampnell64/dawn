@@ -1,0 +1,19 @@
+{
+ "title": "La Sortie de l'usine Lumière à Lyon (Workers Leaving the Lumière Factory), 1895",
+ "source_url": "https://commons.wikimedia.org/wiki/File:La_Sortie_de_l%27Usine_Lumi%C3%A8re_%C3%A0_Lyon_I_1895.webm",
+ "licence": "Public domain (PD-1923, PD-France)",
+ "author": "Louis Lumière",
+ "attribution": "Louis Lumière, 1895 (public domain), via Wikimedia Commons",
+ "notes": "The first film ever shown: factory workers streaming out of the Lumière works in Lyon, 1895. 1364x1024 scan of the Lumière Blu-ray restoration, 38 s, B&W, 4:3 (crop or pillarbox for 16:9). Reading: the people whose work the machines took over, walking out into the light; film history as a bookend. The video could NOT be downloaded here (upload.wikimedia.org returned HTTP 429 for an hour); fetch on the PC: https://upload.wikimedia.org/wikipedia/commons/0/09/La_Sortie_de_l%27Usine_Lumi%C3%A8re_%C3%A0_Lyon_I_1895.webm . Frame shown is the 1280 px seek thumbnail at 15 s. Commons treats the restoration as public domain (PD-1923, PD-France).",
+ "shot": "1b",
+ "candidate": "1bF",
+ "kind": "video",
+ "file": null,
+ "in_s": 2.0,
+ "out_s": 30.0,
+ "reference_frame_1920": "1bF_frame_src.jpg",
+ "usable_seconds": 28.0,
+ "width": 1364,
+ "height": 1024,
+ "duration_s": 38
+}

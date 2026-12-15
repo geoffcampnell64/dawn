@@ -76,3 +76,27 @@ Narration (approx.): "...late@10.24 twenty@10.48 twenty-eight,@10.8 machines@11.
 | **6D** video (backup) | NASA Mission Control Houston on the Artemis I launch night: controllers at consoles, the flight director standing behind. 12 s (source 42.3-54.4 s). | Real operations, calm and real time. | Public domain. NASA/JSC. jsc2022m000284 |
 
 **Recommendation: 6A.** It is the nearest real-time match to the current shot. 6B is second. 6D is the control-room backup. A second NASA backup, not saved: jsc2021m000184 (Artemis I FCR simulation B-roll), wide room 143.5-164.3 s.
+
+## 1b · P7 ~229.5-233.9 s (4.4 s) · L147, new search (1A-1C rejected)
+Narration (section time): "The@229.63 people@229.83 whose@230.07 work@230.27 the@230.47 machines@230.59 take@231.11 over@231.47 share@231.79 in@232.23 what@232.35 the@232.51 machines@232.67 produce.@233.27"
+
+| | What it is | Why documentary | Licence · credit |
+|---|---|---|---|
+| **1bA** video | Farmers ride a tracked carrier piled with sacks of machine-harvested rice across a golden paddy in the Mekong Delta. 1920x1080, 14 s, real time, high and slow. | A real harvest day: the machines bring in the crop and the people carry it home. No logos, faces tiny. | Pixabay Content License. Pixabay 42085, MingMedia |
+| **1bB** video | A worker fills a sack straight from a rice combine's grain spout (10.4-14.8 s). 4K handheld. | The most literal reading, and real. Caveat: Kubota marks on the machine and a BEATS hoodie print; the hopper text needs a soft blur. | Pixabay Content License. Pixabay 257168, Richpq |
+| **1bC** video | A packed food street under red lanterns in Beijing: families strolling, stalls heaped with food. 1920x1080 (an older, slightly soft camera), use 10-22.5 s. | Everyday abundance, locked off, nobody performing. Earlier in the clip children pass close to the lens. | Pixabay Content License. Pixabay 134438, mrpixel000 |
+| **1bD** video | An evening crowd walks along a park railing toward a low sun in Moscow, end of the working day. 4K, 9 s, flare. | Real people at ease, in silhouette. The hopeful finale tone, less literal. | Pixabay Content License. Pixabay 84973, alexborodai |
+| **1bE** video | A Seoul night-market stall cook serving a busy crowd under neon. 4K, 8 s. | Real and abundant, but busy signage and a jacket print need a look. | Pixabay Content License. Pixabay 24602, RafterJr72 |
+| **1bF** video | "Workers Leaving the Lumière Factory", 1895: the first film ever shown. Workers stream out of the factory gates in Lyon. 1364x1024 restoration, B&W, 4:3, 38 s. | Archival, the first documentary. A bold bookend: the people whose work the machines take over walk out into the light. **Not downloaded here** (HTTP 429). The PC fetch URL is in 1bF.json; the frame is a 1280 px seek thumbnail. | Public domain (PD-1923, PD-France). Louis Lumière, via Wikimedia Commons |
+
+**Recommendation: 1bA.** It is real people carrying home the plenty a machine harvest brought in, which fits "share in what the machines produce" without symbols. It is clean (no logos) and calm. 1bD is the gentler, tonal alternative. 1bF is the bold archival option.
+Not found: on this network no usable real communal-meal or goods-distribution footage turned up. Commons search was almost entirely throttled this session, and Pixabay's shared-meal and food-bank results are staged.
+
+## Wired into the film (15 Dec, Geoff's picks)
+- **2A then 2B:** P3B `p3b/nci_immunology_1931.jpg`, then `p3b/nci_metabolism_1931.jpg`, hard cut on "most of". Both use the kit's plain `Push` (1.02 to 1.06).
+- **4B:** P3B `p3b/eeg_40353.mp4`, source 11.8-15.5 s at real speed. The monitor's XP taskbar and its bezel/title bar (NEC and MultiSync marks, and a patient's name in the title) are soft-blurred. A 90 % crop takes off the right-hand Philips/Windows monitor.
+- **3B:** P2B `p2b/trail_crew_gcc.jpg`, plain `Push`, 0.03, no parallax.
+- **5B:** P5 `p5/nicu_66598.mp4`.
+- **6B:** OPENING `open/office_38919.mp4`, fps=24, real speed, cold-open grade.
+- **Media and credits:** media is made by `tools/edit/v8_doc_media.sh`; credits are in `docs/description_credits.md`.
+- **Check sheet:** `wired_sheet.jpg`.

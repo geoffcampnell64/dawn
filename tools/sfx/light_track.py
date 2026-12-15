@@ -37,9 +37,16 @@ def load(sid):
 n = skipped = 0
 HL = ROOT / 'sfx/light/highlighter_strokes.csv'   # v8 (Geoff): one highlighter sound per stroke, synced to the code's own stroke timing
 HL_IDS = {'hl_stroke', 'highlighter'}            # the old generic highlighter rows give way to the synced strokes
+# v8: --mute CSV (section, event, light_pass_sound, ...; e.g. the Astra events table filtered to the rows Astra now voices) skips
+# those spotting rows, so Astra's motion-graphics Foley and the ElevenLabs light pass never double up
+MUTE = set()
+if '--mute' in a:
+    for r in csv.DictReader(open(a[a.index('--mute') + 1])): MUTE.add((r['section'].strip(), r['event'].strip(), r['light_pass_sound'].strip()))
+muted = 0
 for f in sorted(glob.glob(str(ROOT / 'sfx/light/spotting_*.csv'))):
     for r in csv.DictReader(open(f)):
         if HL.exists() and r['sound_id'].strip() in HL_IDS: continue
+        if (r['section'].strip(), r['event'].strip(), r['sound_id'].strip()) in MUTE: muted += 1; continue
         sec, ts = r['section'].strip(), float(r['time_s'])
         if sec not in starts: skipped += 1; continue
         if 'force' not in r.get('note', '') and any(sec == s and lo <= ts <= hi for s, lo, hi in KEEP_OUT): print('skip (Foley/keep-out)', sec, ts, r['sound_id']); skipped += 1; continue
@@ -63,4 +70,4 @@ if HL.exists():
         i = int(round((starts[sec] + ts) * SR)); buf[i:i + len(y)] += y[:len(buf) - i]; n += 1
 buf = buf[:int(round(FILM * SR))]
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', out], input=buf.tobytes(), check=True)
-print(f'{n} sounds placed, {skipped} skipped ->', out)
+print(f'{n} sounds placed, {skipped} skipped, {muted} muted (Astra) ->', out)
