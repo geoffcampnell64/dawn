@@ -24,7 +24,7 @@ exactly 2.0 s before the segment's first frame), the segment, then 1.0 s black. 
 import csv, json, re, subprocess, sys, zipfile
 from pathlib import Path
 ROOT = Path('/home/user/Dawn'); OUT = ROOT / 'review/astra/v8_graphics'; OUT.mkdir(parents=True, exist_ok=True)
-SCR = Path('/tmp/claude-0/s/986688174226/scratchpad/v8g'); SCR.mkdir(parents=True, exist_ok=True)
+SCR = Path('/tmp/claude-0/s/986688174226/scratchpad/astra_v8g_cache'); SCR.mkdir(parents=True, exist_ok=True)
 MANIFEST = ROOT / 'renders/FILM/manifest_20261215_1421.txt'
 FILM = ROOT / 'renders/FILM/Dawn_20261215_1421_720p.mp4'
 FPS, LEAD, TAIL = 24, 2.0, 1.0
