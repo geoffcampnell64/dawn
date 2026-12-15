@@ -1,0 +1,19 @@
+V8 • Chapter cards and overlays • Uploads 12 and 13
+
+Use the two WAVs at their original part starts. Both are stereo 48 kHz 24-bit PCM. Reference audio, voices and sync beeps were used only for review. The WAVs contain generated effects only.
+
+R14 • 2,456,000 samples per channel • 51.166667 s • 14,736,044 bytes
+Peak −30.00 dBFS. Estimated 4× true peak −29.99 dBTP.
+The six cards use fresh noise excitation with the same low, padded body, soft air and 258–283 ms attack. All arrivals begin at frame 0 and are silent from frame 17 until the exit. P2 exits at frame 96, P3–P7 at frame 84. Each exhale loses upper frequencies as the warm colour falls. The brightness envelope is constrained to keep cooling when the incoming image brightens. No tone or hold layer. P1 was outside the supplied reel.
+
+R15 • 1,448,000 samples per channel • 30.166667 s • 8,688,044 bytes
+Peak −22.50 dBFS. Estimated 4× true peak −22.49 dBTP.
+01  Counter, 32 accelerating wooden taps across frames 6–68. Scan starts on 83. Six small clicks move across the screen with the box outlines. No added cut sounds.
+02  One short cushioned pop per phone bubble. The parent and replies first show at frames 6, 18, 41 and 64. The last pop fades within the remaining three frames.
+03  Wafer readout, 20 accelerating wooden taps from the first changing digit at frame 9 through 44. Both counter tap counts represent the pace of change.
+04  Real-time aerial street and crossing. Quiet rolling traffic, passing tyres and diffuse crowd texture, no words. Six-frame silent handles and five-frame fades. The ruler draws at frame 8 and the cursor begins moving at 155. The other three segments already have location sound elsewhere.
+
+Checks
+All ten leaders and tails and the six chapter holds contain zero nonzero samples. Both lengths match the frame spans exactly. No clipping. Each of the 28 isolated layers had a unique waveform hash. Each tap uses fresh excitation. The CSV measures isolated onsets at −80 dBFS relative to selected frames. Largest delay 13.3 ms, under one 41.67 ms frame. This measures placement against visual anchors. Individual ticks within counter runs follow an accelerating curve. Narration timings shape midrange attenuation. I reviewed muxed picture samples and listened through all ten segments, then adjusted the board contact, traffic and phone levels and rechecked those sounds. No unintended clicks heard.
+
+To render again, put the scripts in a folder beside the two extracted v8_graphics_part12 and v8_graphics_part13 folders. With Python, NumPy, SciPy, Pillow and FFmpeg installed, run python frames.py and python design.py in that folder. The MP4s created locally are for review.
