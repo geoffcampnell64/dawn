@@ -5,11 +5,13 @@ BAN = {"piano", "drum kit", "vocals", "guitar", "synthwave", "EDM"}
 bad = 0; total = 0.0
 for f in sorted(glob.glob('music/plans/score/*.json')):
     p = json.load(open(f)); ch = p['composition_plan']['chunks']; err = []
-    s = SP.get(p['cue'])
-    if not s: err.append('cue not in spotting_v3')
-    else:
-        if abs(float(s['start_s']) - p['start_s']) > 0.05 or abs(float(s['end_s']) - p['end_s']) > 0.05: err.append('times differ from spotting_v3')
-    want = (p['end_s'] - p['start_s'] + p.get('tail_s', 0)) * 1000
+    # a plan shared by several cues ("P4-S+P4-1") lists each cue's span in "segments"; one cue = one segment
+    segs = p.get('segments') or [{'cue': p['cue'], 'start_s': p['start_s'], 'end_s': p['end_s'], 'tail_s': p.get('tail_s', 0)}]
+    for g in segs:
+        s = SP.get(g['cue'])
+        if not s: err.append(f"cue {g['cue']} not in spotting_v3")
+        elif abs(float(s['start_s']) - g['start_s']) > 0.05 or abs(float(s['end_s']) - g['end_s']) > 0.05: err.append(f"{g['cue']} times differ from spotting_v3")
+    want = sum((g['end_s'] - g['start_s'] + g.get('tail_s', 0)) * 1000 for g in segs)
     got = sum(c['duration_ms'] for c in ch)
     if abs(want - got) > 50: err.append(f'duration {got} vs {want:.0f} ms')
     if len(ch) > 30: err.append('too many chunks')
