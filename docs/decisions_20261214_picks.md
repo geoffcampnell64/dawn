@@ -52,3 +52,4 @@ Still open on the page: the ending, the chart fixes as a whole, the text edits, 
 - Cold-open L2: Geoff picked take A (D1a) -> vo/P1/coldopen/L02.mp3 (old 'lands well' take kept as L02_lands-well.mp3); OpeningFull L2V.inTime 7.04.
 - Oak Ridge (P2B Weights/Hall): Geoff 15 Dec 'remove the light shine' -> plain linear push 1.00->1.04 only.
 - Alaska dividend (P2B Pfd): Geoff 15 Dec picked A, gold (warm fill, engraved lines, no medallion) = pfdLook default.
+- Sun-lens reconstructed planet = the MJ eyeball ocean world (Geoff 15 Dec 'yes'); motion/public/p7/sgl_planet.png built from gen/mj/batch4/P7-023_exoplanet_preview.webp (eye centred, disc + limb + amber rim); rebuild from the full-res MJ file when Geoff sends it.

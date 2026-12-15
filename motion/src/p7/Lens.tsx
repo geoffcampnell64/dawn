@@ -167,7 +167,7 @@ export const RingExo: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={80} t="From ~650 AU: the planet's light, bent into a ring round the Sun" size={32} o={fade(t, at, at + 0.4) * (1 - fade(t, C.photo - 0.4, C.photo))} />
     <Lab x={CX} y={CY + RF + 22} t="the image plane, ~1 km across · the craft records one pixel per position, over months" size={19} mono c={MIST} center
       o={fade(t, C.photo + 0.1, C.photo + 0.5) * (1 - fade(t, C.cont - 0.2, C.cont + 0.3))} />
-    <Caption t="Simulation, illustrative (after Turyshev & Toth 2020, NASA NIAC solar-gravitational-lens studies: an Earth-like planet 30 parsecs away, its image ~1 km across the image plane, scanned over months and deconvolved) · the planet is drawn in code, not a real world"
+    <Caption t="Simulation, illustrative (after Turyshev & Toth 2020, NASA NIAC solar-gravitational-lens studies: an Earth-like planet 30 parsecs away, its image ~1 km across the image plane, scanned over months and deconvolved) · the planet is an illustration (the ocean world shown next), not a real one"
       o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />
   </AbsoluteFill>;
 };
