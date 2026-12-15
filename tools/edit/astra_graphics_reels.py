@@ -661,7 +661,7 @@ def build_segment(s):
            f"anullsrc=r=48000:cl=stereo,atrim=0:{TAIL}[at];[beep][ref][at]concat=n=3:v=0:a=1[a]")
     run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{seek:.5f}', '-an', '-i', str(src), '-vn', '-i', str(narr),
          '-filter_complex', fv + ';' + fa_, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22' if small else '14',
-         *(['-c:a', 'aac', '-b:a', '160k'] if small else ['-c:a', 'pcm_s16le']), str(out)])
+         '-c:a', 'pcm_s16le', str(out)])
     return out
 
 def build(batch='PART1', only=None):
@@ -680,7 +680,7 @@ def build(batch='PART1', only=None):
         lst = SCR / f"{r['id']}.txt"; lst.write_text(''.join(f"file '{f}'\n" for f in files))
         tmp = SCR / f"{r['id']}.tmp.mp4"
         for attempt in range(3):            # write, verify the length, then move into place (a truncated file was seen once)
-            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '33' if batch == 'ROOM' else '31' if batch in ('BROLL', 'Z11', 'Z13') else '27',
+            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '30' if batch == 'ROOM' else '31' if batch in ('BROLL', 'Z11', 'Z13') else '27',
                  '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(tmp)])
             d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(tmp)], capture_output=True, text=True).stdout.strip()
             if d and abs(float(d) - r['length_s']) < 0.1: break
