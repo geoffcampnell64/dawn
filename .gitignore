@@ -122,3 +122,6 @@ review/astra/crescendo_in/*.mp4
 review/astra/mech_in/**/*.wav
 review/astra/mech_in/**/*.mp4
 review/music/stems/*.wav
+review/v8/candidates/**/*.mp4
+review/v8/candidates/**/*.mov
+review/v8/candidates/**/*.webm
