@@ -90,11 +90,14 @@ const groupCam = (pages: FPage[], g: FGroup, base: Cam, region: Region): Cam & {
 
 export type Focus = {cam: Cam; f: number; w: number[]; lift: number; liftG?: FGroup};
 /** the focused camera at t: the base camera blended toward the active groups' cameras by their weights */
-export const focusAt = (pages: FPage[], gs: FGroup[], base: Cam, t: number, region: Region = FULL): Focus => {
+// baseAt (v8 QA, SECTION-A F16/F17/F19/F21): when the shot's base camera itself moves (a glide to the next page), a group's own camera must not
+// chase it: groupCam is computed from the base at the end of the group's sweep (t1), so it is constant in time (the old live-base version
+// slid into the region clamp mid-glide and the camera lost 80 % of its speed in one frame; a clamp to [t0, t1] left a kink at t0). Without baseAt the behaviour is unchanged.
+export const focusAt = (pages: FPage[], gs: FGroup[], base: Cam, t: number, region: Region = FULL, baseAt?: (t: number) => Cam): Focus => {
   const w = weights(gs, t), f = Math.min(1, w.reduce((a, b) => a + b, 0));
   if (f <= 0) return {cam: base, f: 0, w, lift: 0};
   let x = 0, y = 0, lk = 0, sw = 0;
-  gs.forEach((g, i) => { if (w[i] <= 0) return; const c = groupCam(pages, g, base, region); x += c.x * w[i]; y += c.y * w[i]; lk += Math.log(c.k) * w[i]; sw += w[i]; });
+  gs.forEach((g, i) => { if (w[i] <= 0) return; const c = groupCam(pages, g, baseAt ? baseAt(g.t1) : base, region); x += c.x * w[i]; y += c.y * w[i]; lk += Math.log(c.k) * w[i]; sw += w[i]; });
   x /= sw; y /= sw; const kf = Math.exp(lk / sw);
   // blend in screen terms: k geometric, centre linear (small moves; the line stays put while it grows)
   const k = Math.exp(Math.log(base.k) * (1 - f) + Math.log(kf) * f);

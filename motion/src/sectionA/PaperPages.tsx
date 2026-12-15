@@ -59,7 +59,7 @@ const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
   // 14 Dec (D3): the gentle punch-in + dim/blur with each highlight, and the lift-out on the lines the film most needs remembered (lib/paperFocus)
   const fp: FPage[] = beat.pages.map((p) => ({x: p.x, y: p.y, w: p.w, rot: p.rot, pw: PW, ph: PH}));
   const gs = React.useMemo(() => groupLines(fp, beat.pages.flatMap((p, i) => (p.hl ?? []).map((h) => ({page: i, ...h}))), FULL, beat.lifts ?? [], durationInFrames / FPS, 0), [beat, durationInFrames]);   // eslint-disable-line
-  const fo = beat.cam ? focusAt(fp, gs, camAt(beat.cam, s), s) : undefined;
+  const fo = beat.cam ? focusAt(fp, gs, camAt(beat.cam, s), s, FULL, (q) => camAt(beat.cam!, q)) : undefined;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     {fo && <TableDim fo={fo} />}
     <AbsoluteFill style={fo ? camTransform(fo.cam) : {transform: `translate(${beat.drift[0] * u}px, ${beat.drift[1] * u}px) scale(${k})`, transformOrigin: `${beat.origin[0]}px ${beat.origin[1]}px`}}>
