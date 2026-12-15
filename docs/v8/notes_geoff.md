@@ -27,3 +27,11 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Odds graphic (Section C, L33-L35): add Daniel Kokotajlo and other high-estimate forecasters to show the gulf toward doom, more coins flipping, coins slightly more real (Geoff, 15 Dec).
 - Astra: all superintelligence node-graph scenes share one sound identity that scales with the count on screen; never step on the singularity shot (Geoff, 15 Dec).
 - I. J. Good card: the word SINGULARITY in big title type on "singularity" (Geoff, 15 Dec): done (sectionA/GoodCard.tsx).
+
+## B-roll picks (Geoff, 15 Dec, from the v8 B-roll options page)
+- Shot 1 (P7 L147): none of 1A–1C; needs better options (new search running).
+- Shot 2 (P3B L79, first half): 2A and 2B (both: 2A then 2B).
+- Shot 3 (P2B L59): 3B (trail crew photo, still or very slow push).
+- Shot 4 (P3B L79, second half): 4B (crop or blur the Philips badge and Windows desktop).
+- Shot 5 (P5 L109): 5B (neonatal nurse).
+- Shot 6 (cold open L1): 6B (office staff at laptops, real time).
