@@ -34,8 +34,8 @@ const GAP = 1150, PW = 1000, PH = 560, Y0 = 100;            // rail + dates end 
 const VMIN = 40, VPK = 650, LEAD = 0.55;                                // px/s at each card (never 0); the drift-in from the left (x GAP)
 const PAUSE = [0.2, 0.2, 0.1, -0.3, 0.55, 0.5];               // each card's pause centre, s after its word (v03): evens the gaps
 /** the camera's rail position (px) at v03 time s; s0 = the shot's first frame. Speed = VMIN + one raised-cosine bump per gap. */
-export const camX = (s: number, s0: number) => {
-  const C = PANELS.map((p, i) => p.t + PAUSE[i]);
+export const camX = (s: number, s0: number, map: (x: number) => number = (x) => x) => {
+  const C = PANELS.map((p, i) => map(p.t + PAUSE[i]));
   const a0 = Math.min(s0, C[0] - 0.5), lead = Math.min(GAP * LEAD, (VPK + VMIN) / 2 * (C[0] - a0));   // the drift-in never outruns VPK
   const keys: [number, number][] = [[a0, -lead], ...C.map((c, i) => [c, i * GAP] as [number, number])];
   if (s >= keys[keys.length - 1][0]) return keys[keys.length - 1][1] + VMIN * (s - keys[keys.length - 1][0]);
@@ -52,8 +52,11 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
   // raised-cosine bump per gap, so the speed is smooth (C1, zero acceleration at each card) and slows to a near-pause over every card.
   // The pause centres sit a little after each card's word (PAUSE) so the short gaps (2.5 s at "hearts"/"HIV") are evened out and the
   // peak stays at or under ~28 px/frame at 1080p. Before the first card it eases in from the left; after the last it keeps drifting.
-  const cx = camX(s, at);
+  // 15 Dec (Geoff: "still jittery"): the camera now runs on LIVE time (the frame clock). It ran on useS() = toOld(live), whose
+  // piecewise-linear warp changes speed in steps at every pacing knot (and holds through inserted pauses): that was the jitter.
+  // The card times are mapped to live once (toNew), so the path itself is one smooth curve in frame time.
   const t = useLive(), ar = wl('L83', 'Around');
+  const cx = camX(t, toNew(at), toNew);
   // L83 re-paced (14 Dec, D4 A): "Expert forecasts, read against this timeline, then give a string of firsts." is cut from the audio,
   // so nothing here is cued to those words any more: the rail draws on from the shot's first frame into "Around", and the
   // EXPERT FORECASTS mark is up from the line's start. The opening title (and its "read against this film's timeline") is removed:
