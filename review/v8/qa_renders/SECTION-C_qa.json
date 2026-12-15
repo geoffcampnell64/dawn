@@ -1,0 +1,204 @@
+{
+ "section": "SECTION-C",
+ "video": "renders/P1/SECTION-C_v13.mp4",
+ "stats": {
+  "frames": 2657,
+  "fps": 24.0,
+  "video_s": 110.708,
+  "audio_s": 110.699,
+  "cuts": [
+   66,
+   155,
+   269,
+   522,
+   702,
+   873,
+   1009,
+   1104,
+   1747,
+   1876,
+   2023
+  ],
+  "median_diff": 0.27498456835746765
+ },
+ "n_flags": 16,
+ "n_allowed": 0,
+ "flags": [
+  {
+   "type": "audio_level_jump",
+   "label": "level_jump",
+   "frame": 79,
+   "start_s": 3.3,
+   "end_s": 3.4,
+   "detail": "-16 dB in 100 ms (-17 -> -32 dBFS sustained)",
+   "id": "SECTION-C_F01",
+   "allowed": null,
+   "strip": "SECTION-C_F01_level_jump.jpg"
+  },
+  {
+   "type": "jerk",
+   "label": "motion_jump",
+   "frame": 177,
+   "start_s": 7.375,
+   "end_s": 7.417,
+   "detail": "3.0 px/frame vs local median 0.5",
+   "id": "SECTION-C_F02",
+   "allowed": null,
+   "strip": "SECTION-C_F02_motion_jump.jpg"
+  },
+  {
+   "type": "audio_level_jump",
+   "label": "level_jump",
+   "frame": 264,
+   "start_s": 11.0,
+   "end_s": 11.1,
+   "detail": "-17 dB in 100 ms (-20 -> -36 dBFS sustained)",
+   "id": "SECTION-C_F03",
+   "allowed": null,
+   "strip": "SECTION-C_F03_level_jump.jpg"
+  },
+  {
+   "type": "stutter",
+   "label": "stutter_alternating",
+   "frame": 379,
+   "start_s": 15.792,
+   "end_s": 17.917,
+   "detail": "period 1.5 frames, regularity 75%, 5 holds over 2.12s",
+   "id": "SECTION-C_F04",
+   "allowed": null,
+   "strip": "SECTION-C_F04_stutter_alternating.jpg"
+  },
+  {
+   "type": "jerk",
+   "label": "motion_jump",
+   "frame": 386,
+   "start_s": 16.083,
+   "end_s": 16.125,
+   "detail": "2.2 px/frame vs local median 0.0",
+   "id": "SECTION-C_F05",
+   "allowed": null,
+   "strip": "SECTION-C_F05_motion_jump.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 841,
+   "start_s": 35.083,
+   "end_s": 36.427,
+   "detail": "1.34s digital silence",
+   "id": "SECTION-C_F06",
+   "allowed": null,
+   "strip": "SECTION-C_F06_dropout.jpg"
+  },
+  {
+   "type": "jerk",
+   "label": "motion_jump",
+   "frame": 1255,
+   "start_s": 52.292,
+   "end_s": 52.333,
+   "detail": "3.0 px/frame vs local median 0.0",
+   "id": "SECTION-C_F07",
+   "allowed": null,
+   "strip": "SECTION-C_F07_motion_jump.jpg"
+  },
+  {
+   "type": "jerk",
+   "label": "motion_jump",
+   "frame": 1366,
+   "start_s": 56.917,
+   "end_s": 56.958,
+   "detail": "9.0 px/frame vs local median 0.0",
+   "id": "SECTION-C_F08",
+   "allowed": null,
+   "strip": "SECTION-C_F08_motion_jump.jpg"
+  },
+  {
+   "type": "jerk",
+   "label": "motion_jump",
+   "frame": 1383,
+   "start_s": 57.625,
+   "end_s": 57.667,
+   "detail": "11.0 px/frame vs local median 0.0",
+   "id": "SECTION-C_F09",
+   "allowed": null,
+   "strip": "SECTION-C_F09_motion_jump.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 1517,
+   "start_s": 63.226,
+   "end_s": 65.06,
+   "detail": "1.83s digital silence",
+   "id": "SECTION-C_F10",
+   "allowed": null,
+   "strip": "SECTION-C_F10_dropout.jpg"
+  },
+  {
+   "type": "audio_level_jump",
+   "label": "level_jump",
+   "frame": 1609,
+   "start_s": 67.05,
+   "end_s": 67.15,
+   "detail": "+11 dB in 100 ms (-35 -> -20 dBFS sustained)",
+   "id": "SECTION-C_F11",
+   "allowed": null,
+   "strip": "SECTION-C_F11_level_jump.jpg"
+  },
+  {
+   "type": "audio_level_jump",
+   "label": "level_jump",
+   "frame": 1656,
+   "start_s": 69.0,
+   "end_s": 69.1,
+   "detail": "-20 dB in 100 ms (-19 -> -34 dBFS sustained)",
+   "id": "SECTION-C_F12",
+   "allowed": null,
+   "strip": "SECTION-C_F12_level_jump.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 1990,
+   "start_s": 82.923,
+   "end_s": 84.339,
+   "detail": "1.42s digital silence",
+   "id": "SECTION-C_F13",
+   "allowed": null,
+   "strip": "SECTION-C_F13_dropout.jpg"
+  },
+  {
+   "type": "audio_level_jump",
+   "label": "level_jump",
+   "frame": 2127,
+   "start_s": 88.65,
+   "end_s": 88.75,
+   "detail": "+12 dB in 100 ms (-32 -> -18 dBFS sustained)",
+   "id": "SECTION-C_F14",
+   "allowed": null,
+   "strip": "SECTION-C_F14_level_jump.jpg"
+  },
+  {
+   "type": "audio_level_jump",
+   "label": "level_jump",
+   "frame": 2178,
+   "start_s": 90.75,
+   "end_s": 90.85,
+   "detail": "-18 dB in 100 ms (-20 -> -34 dBFS sustained)",
+   "id": "SECTION-C_F15",
+   "allowed": null,
+   "strip": "SECTION-C_F15_level_jump.jpg"
+  },
+  {
+   "type": "jerk",
+   "label": "motion_jump",
+   "frame": 2600,
+   "start_s": 108.333,
+   "end_s": 108.375,
+   "detail": "2.2 px/frame vs local median 0.0",
+   "id": "SECTION-C_F16",
+   "allowed": null,
+   "strip": "SECTION-C_F16_motion_jump.jpg"
+  }
+ ]
+}
