@@ -1,0 +1,6 @@
+[
+ ["gfx", "P4", 247.0, 251.5, -6, "R13-02 (Z11) plasma thermometer: contrast FAIL 4.7 dB in the 15 Dec dry run"],
+ ["broll", "P5", 109.5, 125.0833, -3, "R10-19 molten iron pour / steelworks bed (whole segment): FAIL 6.7 dB at P5 120.5-122.6"],
+ ["broll", "P5", 166.9, 169.1, -3, "R10-21 modular chemical plant bed: FAIL 3.3 dB"],
+ ["gfx", "P6", 208.5, 210.7, -3, "R05-08 + R13-05 (Z11) crusher and grind ladder: FAIL 8.1 dB"]
+]

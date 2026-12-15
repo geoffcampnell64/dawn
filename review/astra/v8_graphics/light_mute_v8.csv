@@ -30,6 +30,18 @@ SECTION-A,"axis zooms out (-> 1,800 h)",air_whoosh,118.91,astra
 SECTION-A,the week clock lands on Mon 09:00,tick_soft,119.63,astra
 SECTION-A,a relay counts the 40 h blocks 1 -> 42,counter_run,120.11,astra
 SECTION-A,copies spread chip to chip across the field,shimmer,123.24,astra
+SECTION-B,the film ruler draws across (2026-2042),line_draw,0.1,v8-part2
+SECTION-B,a pin drops on 2027,tick_soft,3.11,v8-part2
+SECTION-B,a small mind arrives above the pin,pulse_low,4.47,v8-part2
+SECTION-B,"a person arrives beside it, the same height",tick_soft,5.91,v8-part2
+SECTION-B,a soft band sweeps in over 2028-29,air_whoosh,7.47,v8-part2
+SECTION-B,the mind grows until it towers over the person,tonal_rise,8.63,v8-part2
+SECTION-B,Anthropic economists' bar draws,line_draw,10.22,v8-part2
+SECTION-B,AI Futures forecasters' band draws,line_draw,15.03,v8-part2
+SECTION-B,AI Impacts survey curve draws,line_draw,17.03,v8-part2
+SECTION-B,ghost copy slides three years right,paper_slide,18.96,v8-part2
+SECTION-B,"the ruler drops and becomes the time axis, y axis rises",air_whoosh,22.49,v8-part2
+SECTION-B,the pen draws the typical run to 2040,line_draw,22.99,v8-part2
 SECTION-B,"10,000 runs fan out as coloured hairlines",shimmer,26.94,astra
 SECTION-B,each run's 2040 end flies home into the grid,voxel_flight,31.16,astra
 SECTION-B,the dots sort,shimmer,31.18,astra
@@ -75,6 +87,9 @@ SECTION-C,"arms working, nearest ones close to camera",servo,19.37,astra
 SECTION-C,cut to the voxel stadium; Apollo turntable rises in,air_whoosh,21.8,astra
 SECTION-C,"the 60,000 seats fill mint",voxel_pour,24.06,astra
 SECTION-C,"""a stadium built for 60,000 people"" label",tick_soft,25.84,silent-text
+SECTION-C,the humanoid's joint rings light,tick_soft,42.13,v8-part2
+SECTION-C,the parts-bill bar draws,line_draw,42.79,v8-part2
+SECTION-C,the joints' machined-steel share fills to half,tonal_rise,43.04,v8-part2
 SECTION-C,"squares spawn squares, faster as they multiply",counter_run,46.43,astra
 SECTION-C,the squares fall into year bars,voxel_flight,51.9,astra
 SECTION-C,bars rise 2027 -> 2035,tonal_rise,52.25,astra
@@ -87,6 +102,13 @@ SECTION-C,"bracket ""about 12 years""",tick_soft,66.85,silent-text
 SECTION-C,thinking crossing pulses,pulse_low,68.57,astra
 SECTION-C,physical crossing pulses,pulse_low,70.1,astra
 SECTION-C,"push into the gap: one year (2035) on one axis, the thinking bar fills the frame",tonal_rise,72.82,astra
+SECTION-C,a haze of possible answers covers the odds strip,shimmer,85.2,v8-part2
+SECTION-C,lab leaders' names land,tick_soft,88.51,v8-part2
+SECTION-C,their marks land on the strip,tick_soft,92.51,v8-part2
+SECTION-C,the haze closes onto 10-25%,air_whoosh,94.39,v8-part2
+SECTION-C,bridge mark lands at ~0,tick_soft,98.51,v8-part2
+SECTION-C,airliner mark lands at ~0,tick_soft,99.11,v8-part2
+SECTION-C,"band edges loosen and breathe (""not fixed yet"")",pulse_low,100.9,v8-part2
 P2A,"""2027"" lands on the year line",tick_soft,6.83,silent-text
 P2A,the takeoff stretch heats red,tonal_rise,8.27,astra
 P2A,generation 1 appears; the camera dives into it,air_whoosh,9.71,astra
@@ -321,6 +343,13 @@ P3B,100 blood-pressure readings come up,card_in,167.87,astra
 P3B,readings take their colour: 21 controlled,dots_flurry,170.27,astra
 P3B,"controlled readings pulse; ""about 1 in 5"" lands",dot_pop,171.3,astra
 P3B,controlled share rises to 1 in 2,dots_flurry,175.89,astra
+P3B,camera arrives at panel 1 (Mar 2032 cholesterol); year tag lands,card_in,178.19,v8-part2
+P3B,the year rail draws on,chart_draw,178.39,v8-part2
+P3B,camera arrives at panel 2 (Oct 2033 Alzheimer blood test); year tag lands,card_in,184.11,v8-part2
+P3B,camera arrives at panel 3 (May 2034 insulin cells); year tag lands,card_in,189.09,v8-part2
+P3B,camera arrives at panel 4 (Feb 2036 hearts regrown); year tag lands,card_in,194.71,v8-part2
+P3B,camera arrives at panel 5 (Sep 2038 HIV cure); year tag lands,card_in,197.52,v8-part2
+P3B,camera arrives at panel 6 (Jun 2040 cancer drugs); year tag lands,card_in,200.87,v8-part2
 P3B,deaths-averted rate draws dashed from today,chart_draw,207.54,astra
 P3B,tall bar: every death expected in 2040 (80 M),bar_rise,211.14,astra
 P3B,the averted 5.5 M lift off the bar,air_whoosh_soft,212.44,astra

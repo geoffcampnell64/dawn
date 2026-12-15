@@ -14,7 +14,8 @@ a = sys.argv[1:]; man, out = a[0], a[1]
 BASE = float(a[a.index('--base') + 1]) if '--base' in a else -12.0
 UNDER = float(a[a.index('--under') + 1]) if '--under' in a else -4.0
 KEEP_OUT = [('OPENING', 22.0, 1e9), ('COIN-END', 0, 1e9), ('SECTION-A', 123.0, 1e9), ('SECTION-C', 5.0, 12.25), ('SECTION-C', 100.8, 1e9),
-            ('P2B', 303.2, 1e9), ('P3B', 274.7, 1e9), ('P4', 75.0, 87.6), ('P7', 237.1, 1e9)]
+            ('P2B', 303.2, 1e9), ('P3B', 274.7, 1e9), ('P4', 75.0, 87.6), ('P7', 239.39, 1e9)]
+# P7 keep-out on the v8 clock (15 Dec): the spotting moved to v8 (L137 re-record, +2.291667 s after 78.673), so the v7 237.1 is now 239.39
 starts, durs, t = {}, {}, 0.0
 for line in open(man):
     p = line.split()
