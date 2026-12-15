@@ -25,13 +25,13 @@ C = [
 ('P1-B1','SECTION-B',45.31,125.72,'curious pulse',3,'enters on the image, cool pad from silence','fast pulse stops dead at 125.72; the section tail is room tone',[],'new',
  'cool bed (sub, low-passed pad, high shimmer), synth stage 1, solo cello for the CROSSING, low strings',
  'Awe at a country of geniuses, then the film\'s first crossover heard as the CROSSING: the sine climbs past the cello on "pass"; the biggest numbers land on one held note, and copies get a fast clock that the next section answers with a slow one.',
- [(45.31,'"country of geniuses": cool pad and shimmer'),(60.30,'"AGI": held chord, no movement'),(64.60,'"In the simulation": CROSSING starts, slow long notes'),(66.37,'"pass": the sine passes the cello'),(69.70,'"By the start of": one layer added'),(74.90,'"By twenty forty": one more layer'),(79.07,'"twenty thousand times": all out but one held high note'),(99.86,'"Even those numbers understate": pad returns, sine doubled at the octave'),(118.04,'"Every new copy starts": sine pulse in sixteenths, the fast clock')]),
+ [(45.31,'"country of geniuses": cool pad and shimmer'),(60.30,'"AGI": held chord, no movement'),(64.60,'"In the simulation": CROSSING starts, slow long notes'),(66.37,'"pass": the sine passes the cello'),(69.70,'"By the start of": a build, one layer every two bars'),(79.07,'"twenty thousand times": all out but one held high note'),(99.86,'"Even those numbers understate": pad returns, sine doubled at the octave'),(118.04,'"Every new copy starts": sine pulse in sixteenths, the fast clock')]),
 ('P1-C1','SECTION-C',1.40,82.94,'momentum',3,'held bed enters on "slower"','held chord releases on "for." (82.54), decays by 82.94',[],'new',
  'held low horn and organ pedal D (Foley bed), then pizzicato and sine pulse in half-time, low strings; at 65.05 warm strings and cool pad in one chord',
  'Physical work gets a slower clock: still under the actuator, then half the earlier pulse rate; the two colours sound together for the first time on "two crossovers", the film\'s frame.',
  [(1.40,'"slower clock": held low horn and organ D, no pulse'),(6.5,'actuator Foley 6.5-11.25: bed holds still, no event'),(13.75,'"At the end of": pizzicato and sine in half-time (the slower clock)'),(36.42,'"For the next few years": ostinato grows'),(46.03,'"Once robots are building": the ostinato doubles back on itself'),(59.09,'"billion,": peak, then release'),(65.05,'"So there are two crossovers": warm strings and cool pad in one held chord'),(82.54,'"for.": the chord releases')]),
-('P1-C2','SECTION-C',100.14,110.708,'hold',1,'one held chord fades in on "Those odds"','decays with the coin Foley tail at the section end',[],'new',
- 'held D chord on strings and organ flute stops, no vibrato, no transients (COIN HOLD)',
+('P1-C2','SECTION-C',100.14,110.708,'hold',1,'one held chord fades in on "Those odds"','decays with the coin Foley tail at the section end',[],'chunk of P1-C1',
+ 'COIN HOLD: held D chord on strings and organ flute stops, no vibrato, no transients',
  'The odds land bare, then hope re-enters with "not fixed yet" and the coin carries the line; the music sits 8-12 dB under the coin.',
  [(100.14,'"Those odds are not fixed yet": held D chord'),(102.3,'coin Foley 102.3-110.7: bed holds, no event')]),
 # ---------------- Part Two ----------------
@@ -62,12 +62,12 @@ C = [
 ('P2-B2','P2B',60.36,166.60,'curious pulse',3,'the bass moves for the first time on L49','thins to one held tone from 148.21, decays by 166.60',[],'new',
  'horns (DAWN rising on horn choir), string quartet, MACHINE cell on pizzicato in human time, sub; 84 BPM 4/4',
  'The Pact is heard as the first way out: the pedal lets go; the machine cell now plays at a human pace on plucked strings; the mechanism gets precise, clear figures.',
- [(60.36,'"What would make the takeoff safe": the bass moves (pedal lets go)'),(64.60,'"Pact.": DAWN rises on horns, peaks in the gap at 72.72'),(73.99,'"rests on verification": pizzicato MACHINE cell, quartet'),(87.79,'"If every advanced chip": texture change'),(112.58,'"The second requirement": horn chord, new figure'),(148.21,'"a longer list": thins to one held tone')]),
+ [(60.36,'"What would make the takeoff safe": the bass moves (pedal lets go)'),(64.60,'"Pact.": DAWN rises on horns, peaks in the gap at 72.72'),(73.99,'"rests on verification": pizzicato MACHINE cell, quartet'),(87.79,'"If every advanced chip": texture change'),(112.58,'"The second requirement": horn chord, new figure'),(127.96,'"A lab can already prove": figure moves up a register'),(148.21,'"a longer list": thins to one held tone')]),
 ('P2-B3','P2B',210.50,296.99,'weight',3,'low strings from silence','deceptive cadence on "supposition", decays by 296.99',[],'new',
  'low strings, string quartet, horns from 239.47; 3/4, 84 BPM; D major, B minor at the end',
  'The domestic half is about people, so it is warm and in a human 3/4; Alaska opens it up; the build under "Suppose" lands on an unexpected minor chord, hope held honest.',
- [(210.50,'"The domestic half": low strings, 3/4'),(222.19,'"intelligence curse": darker, cellos low'),(239.47,'"The package": horns enter, D major'),(270.87,'"Since nineteen eighty-two, Alaska": wider, the lift'),(286.58,'"Suppose all of that": chorale builds'),(294.74,'"That\'s an enormous supposition": lands on B minor')]),
-('P2-B4','P2B',303.27,312.417,'hold',1,'fades in on "within a few years"','with the coin Foley tail at the section end',[],'new',
+ [(210.50,'"The domestic half": low strings, 3/4'),(222.19,'"intelligence curse": darker, cellos low'),(239.47,'"The package": horns enter, D major'),(256.64,'"An independent statistical agency": quartet alone, lighter'),(270.87,'"Since nineteen eighty-two, Alaska": wider, the lift'),(286.58,'"Suppose all of that": chorale builds'),(294.74,'"That\'s an enormous supposition": lands on B minor')]),
+('P2-B4','P2B',303.27,312.417,'hold',1,'fades in on "within a few years"','with the coin Foley tail at the section end',[],'chunk of P2-B3',
  'held D chord, Lydian colour: violin harmonics and organ flute, no transients (COIN HOLD)',
  'Hope begins quietly under the coin as the film turns to the run that goes well; 8-12 dB under the coin, no event on its ring.',
  [(303.27,'"within a few years": bed fades in'),(304.7,'coin Foley 304.7-312.4: bed holds')]),
@@ -79,7 +79,7 @@ C = [
 ('P3-A1','P3A',5.77,55.69,'wonder',3,'floating pad under L65','thins to one note on "Alpöge", out by 55.69',[],'new',
  'free time: synth stage 3 wavetable pad, violin harmonics, low organ; FM bell notes in line gaps only',
  'Free time where the subject is open-ended mathematics; the music thins to a single note when the mathematician admits he is still absorbing the proof.',
- [(5.77,'"In the run this film follows": free-time pad'),(36.34,'"The proof runs to": pad brightens'),(46.35,'"Five days later": second wave'),(51.69,'"Alpöge says": one held note')]),
+ [(5.77,'"In the run this film follows": free-time pad'),(15.71,'"It has already started": a second, higher pad layer'),(36.34,'"The proof runs to": pad brightens'),(46.35,'"Five days later": second wave'),(51.69,'"Alpöge says": one held note')]),
 ('P3-A2','P3A',56.88,140.74,'wonder',3,'harp arpeggio from silence','composed decay on "depends on." (140.74)',[],'new',
  'harp arpeggio in 6/8 at 72, organ swell, strings; from 86.56 MACHINE cell softened into a stage 3 FM arpeggio, low-passed',
  'The tally of falling problems is felt (a note added each bar), then discovery machines work at a human pace: brisk curiosity, not threat.',
@@ -145,7 +145,7 @@ C = [
 ('P5-3','P5',206.57,262.26,'curious pulse',2,'light sequence on "Robots lay"','crossfades into the Moon at 264.04',[],'new',
  'light stage 4 sequence and vibraphone, pizzicato, high violin harmonics',
  'A montage of plenty moves item to item without weight.',
- [(206.57,'"high-speed rail": light pulse'),(215.49,'"Old phones": new figure'),(226.61,'"Food changes too": warmer colour')]),
+ [(206.57,'"high-speed rail": light pulse'),(215.49,'"Old phones": new figure'),(226.61,'"Food changes too": warmer colour'),(243.53,'"Meat grown from animal cells": thins to vibraphone and harmonics')]),
 ('P5-4','P5',264.04,316.55,'wonder',4,'free time, horn','decays by the section end',[],'new',
  'free time: horn (DAWN for space), strings, organ; stage 4 sequence softly from 283.02; D Lydian',
  'Frontier wonder: the Moon as a place where machines and people build.',
@@ -218,8 +218,8 @@ tot = sum(plen.values()); mus = sum(v[0] for v in parts.values())
 for p in plen: print(f'{p:10s} cues {parts[p][1]:2d} len {plen[p]:7.1f} music {parts[p][0]:6.1f} {100*parts[p][0]/plen[p]:5.1f}%')
 print(f'film {tot:.1f} s, music {mus:.1f} s = {100*mus/tot:.1f}%')
 # generation: new cues = net placed length + 1 bar head + 2 bars tail (about 6 s) + 1 bar handle per sync turn (about 2 s)
-gen = sum(net(c) + 6 + 2 * len(c[12]) for c in C if c[9] == 'new')
-print('new cues', sum(1 for c in C if c[9] == 'new'), 'generate (s)', round(gen), 'min', round(gen / 60, 1))
+gen = sum(net(c) + 6 + 2 * len(c[12]) for c in C if c[9] == 'new') + sum(net(c) + 2 for c in C if c[9].startswith('chunk'))
+print('generations for cues', sum(1 for c in C if c[9] == 'new'), 'generate (s)', round(gen), 'min', round(gen / 60, 1))
 print('motif stings', sum(1 for c in C if c[9] == 'motif'), 'reuse', sum(1 for c in C if c[9] == 'reuse'))
 if len(sys.argv) > 1:
     o = []
