@@ -16,6 +16,10 @@ export const CREDIT = {left: 56, bottom: 36, bg: 'rgba(14,14,14,0.55)', pad: '3p
   shadow: '0 1px 2px rgba(0,0,0,0.8), 0 0 8px rgba(0,0,0,0.45)'};
 // the kept data and paper source lines: same faint small type, in place
 export const SOURCE_TYPE = {fontFamily: F_MACHINE, fontSize: 16, opacity: CREDIT.opacity, textShadow: CREDIT.shadow};
+// v8 (Geoff 15 Dec, paper survey B03/B17 leftovers): a source line that has to sit over a white page gets the bottom-left credit's
+// faint dark plate. Over white the credit's own plate (55 % times the 60 % line opacity) reads as light grey under light type, so
+// here the plate's alpha is its own (not times the text's) and the type stays at SOURCE_TYPE's 60 %. `a` = 0-1 (the caller's fade).
+export const SOURCE_PLATE = (a: number): React.CSSProperties => ({background: `rgba(14,12,10,${(0.74 * a).toFixed(3)})`, padding: CREDIT.pad, borderRadius: CREDIT.radius});
 // sources arrive at 60 % and recede to 45 % 3.5-4.5 s after they first appear (E1, gentler now that they start faint)
 export const SOURCE_RECEDE = (sec: number) => 1 - 0.25 * (sec <= 3.5 ? 0 : sec >= 4.5 ? 1 : (sec - 3.5) * (sec - 3.5) * (3 - 2 * (sec - 3.5)));
 

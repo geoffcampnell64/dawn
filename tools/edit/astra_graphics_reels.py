@@ -107,6 +107,73 @@ V8_CHANGED = [
                  (17.96, 0.0, 'segment end: the coin scene (already Astra Foley) starts at 102.3', 'text')]),
 ]
 
+# ---------------------------------------------------------------- B-ROLL AMBIENCE pass (Geoff, 15 Dec): every real-footage shot
+# Shots = the spotting's broll rows (+ the cold open's three footage shots before its Foley segment at 23.6 s). Picture: the v7 film,
+# except the shots that changed in v8 (rendered from the current code at 960x540 into review/astra/v8_graphics/spans/).
+BROLL_EXCLUDE = {**{k: v for k, v in EXCLUDE.items() if k != 'OPENING'}, 'OPENING': [(23.6, 1e9, 'cold open Foley segment (designed) from 23.6')],
+                 'P7': [(238.6, 1e9, 'Astra coin'), (235.667, 238.6, 'reversed burst (BURSTS pass)'), (214.22, 222.69, 'the close: the dawn render, music only')]}
+BROLL_EXTRA = [('OPENING', 10.5, 2.375, 'a real office at work, real time (Pixabay 38919, v8: real speed)', 'real-time footage'),
+               ('OPENING', 12.875, 3.833, 'control room, P1-003 (generated clip, slow 2.5D)', 'generated clip'),
+               ('OPENING', 16.708, 3.708, 'robotic flame-cutting of steel girders (FERROFLEX, real footage, slow push)', 'real-time footage')]
+# v8 picture changes inside B-roll rows: (section, v7 row time) -> the v8 shots [(start, end, description, kind)] (cuts measured on the span renders)
+BROLL_V8 = {
+    ('P3B', 115.42): [(115.417, 116.917, '1931 NCI immunology lab photo (public domain), slow plain push', 'still photo'),
+                      (116.917, 118.708, '1931 NCI metabolism lab photo (public domain), slow plain push', 'still photo'),
+                      (118.708, 122.042, 'EEG recording clip (Pixabay 40353)', 'real-time footage')],
+    ('P5', 101.26): [(101.26, 109.76, 'a real neonatal unit: a nurse at an open incubator, shot through the incubator row (Pixabay 66598, real speed)', 'real-time footage')],
+}
+BROLL_KIND = [(r'photo|\bstill\b|mosaic|\bSEM\b|histology|slide, slow push|EPIC|spectrum visual', 'still photo'),
+              (r'time-lapse', 'time-lapse'), (r'HappyWan|Midjourney clip|concept clip|generated', 'generated clip'),
+              (r'NASA|DoD|ISS|LRO|Landsat|PBS|Willett|Lorach|Pinatubo|Artemis|Orion|RASSOR|Dextre|ER-2|archival|Earth limb', 'archival / agency footage')]
+def broll_kind(text):
+    for rx, k in BROLL_KIND:
+        if re.search(rx, text, re.I): return k
+    return 'real-time footage'
+BROLL_PENDING = []   # (section, a, b): spans waiting for a go (none now)
+
+def broll_segments(ev):
+    shots = []
+    for e in ev:
+        if e['cls'] != 'broll' and not (e['cls'] == 'v8-part2' and False): continue
+        sec, t, d = e['section'], e['t'], e['d']
+        v8 = BROLL_V8.get((sec, round(t, 2)))
+        if v8: shots += [dict(section=sec, t=a, d=b - a, event=x, kind=k, v8=True, hint='') for a, b, x, k in v8]; continue
+        hint = e['note'].split(';', 1)[1].strip() if ';' in e['note'] else ''
+        hint = '' if hint.startswith('B-roll') or hint == '—' else hint
+        shots.append(dict(section=sec, t=t, d=d, event=e['event'], kind=broll_kind(e['event']), v8=False, hint=hint))
+    shots += [dict(section=a, t=b, d=c, event=x, kind=k, v8=a == 'OPENING' and b == 10.5, hint='') for a, b, c, x, k in BROLL_EXTRA]
+    out = []
+    for sec in SECS:
+        E = sorted([x for x in shots if x['section'] == sec], key=lambda x: x['t'])
+        cur = None
+        for x in E:
+            a, b = x['t'], x['t'] + x['d']
+            for ea, eb, _ in BROLL_EXCLUDE.get(sec, []):           # clip each shot to the allowed time
+                if ea <= a < eb: a = eb
+                if ea < b <= eb or (a < ea < b): b = min(b, ea)
+            if b - a < 0.3: continue
+            x['t'], x['d'] = round(a, 4), round(b - a, 4)
+            a0 = max(0.0, a - 0.25); b0 = min(SECS[sec]['dur'], b + 0.25)
+            for ea, eb, _ in BROLL_EXCLUDE.get(sec, []):
+                if ea < b0 <= eb + 0.25 and ea >= b - 1e-6: b0 = min(b0, ea)
+                if eb > a0 and eb <= a + 1e-6: a0 = max(a0, eb)
+            if cur and a0 - cur['b'] < 1.5: cur['b'] = max(cur['b'], b0); cur['shots'].append(x)
+            else: cur = dict(section=sec, a=a0, b=b0, shots=[x]); out.append(cur)
+    for sg in out:
+        sg['a'] = round(round(sg['a'] * FPS) / FPS, 4); sg['b'] = round(round(sg['b'] * FPS) / FPS, 4)
+        sg['ev'] = [dict(section=sg['section'], t=x['t'], d=x['d'], event=f"SHOT {x['event']} [{x['kind']}]" + (f" (suggested: {x['hint']})" if x['hint'] else '')
+                         + (' [v8 picture]' if x['v8'] else ''), light_sid='-', under_speech='y', note='broll', cls='astra', world='broll') for x in sg['shots']]
+        sg['el'] = [dict(section=sg['section'], t=e['t'], d=e['d'], event='graphic over the footage: ' + e['event'], light_sid='-', under_speech='y', note='',
+                         cls='silent-text', world='broll') for e in ev if e['section'] == sg['section'] and e['cls'] == 'broll-overlay' and sg['a'] <= e['t'] < sg['b']]
+        sg['world'] = 'broll'
+    return out
+
+# ---------------------------------------------------------------- BURSTS pass: the payoff bursts B2 and B3 (docs/v8/payoffs_plan.md)
+# Tick times = every change of picture inside the burst, measured on the span renders of the current code (no tick on the first frame;
+# B2: none on the last change, the hand-off to the Earth; B3: none on the iris; the coin's Foley starts at 238.625). Gains as the plan.
+BURSTS = [dict(section='P2A', a=2330 / FPS, b=2417 / FPS, label='B2 catastrophe burst (P2-010a, Catastrophe.tsx SHOTS; hand-off to the Earth at 100.417)', ticks=[], gain='rising'),
+          dict(section='P7', a=5650 / FPS, b=5727 / FPS, label='B3 reversed burst at the close (P7-027a, Close.tsx IRIS, HOLDS_REV, COIN_AT)', ticks=[], gain='falling')]
+
 # ---------------------------------------------------------------- classification
 EL_IDS = {'paper_slide', 'hl_stroke', 'highlighter', 'stamp', 'stamp_run', 'pen_sign', 'pen_write', 'paper_riffle', 'type_soft', 'phone_tap'}
 # graphics that borrowed a paper sound id in the light pass but are motion graphics, not paper handling (section, time)
@@ -233,6 +300,28 @@ def plan():
         sg = dict(section=w['section'], a=w['a'], b=w['b'], ev=[e for e in evs if e['cls'] == 'astra'], el=[e for e in evs if e['cls'] != 'astra'],
                   world=w['world'], label=w['label'], render=w['render'], reel=cur['reel'], pop=cur['len'])
         cur['len'] += LEAD + (w['b'] - w['a']) + TAIL; cur['segs'].append(sg); S.append(sg)
+    # B-ROLL AMBIENCE (batch BROLL) and the payoff BURSTS (batch BURSTS): reels in film order
+    def add(segs, base, batch):
+        cur, n = None, 0
+        for sg in segs:
+            L = LEAD + (sg['b'] - sg['a']) + TAIL
+            if cur is None or cur['len'] + L > REEL_MAX_S:
+                n += 1; cur = dict(reel=f'{base}{n}', world=base, len=0.0, segs=[], batch=batch); reels.append(cur)
+            sg['reel'] = cur['reel']; sg['pop'] = cur['len']; cur['len'] += L; cur['segs'].append(sg); S.append(sg)
+    add(broll_segments(ev), 'broll', 'BROLL')
+    bs = []
+    for bu in BURSTS:
+        n = len(bu['ticks'])
+        gains = [round(0.22 + 0.5 * (i / max(1, n - 1)) ** 1.5, 3) for i in range(n)]
+        if bu['gain'] == 'falling': gains = gains[::-1]
+        evs = [dict(section=bu['section'], t=t, d=0.1, event=f"tick {i + 1} of {n}: change of picture; gain {g} (linear, on the reference tick's level)",
+                    light_sid='burst_tick_v1', under_speech='y', note='burst', cls='astra', world='bursts') for i, (t, g) in enumerate(zip(bu['ticks'], gains))]
+        evs += [dict(section=bu['section'], t=t, d=0.0, event=x, light_sid='-', under_speech='y', note='burst', cls='silent-text', world='bursts') for t, x in bu.get('silent', [])]
+        bs.append(dict(section=bu['section'], a=bu['a'], b=bu['b'], ev=[e for e in evs if e['cls'] == 'astra'], el=[e for e in evs if e['cls'] != 'astra'], world='bursts', label=bu['label']))
+    add(bs, 'bursts', 'BURSTS')
+    for sg in S:                              # picture: a span render of the current code when one covers the segment
+        sp = span_for(sg['section'], sg['a'], sg['b'])
+        if sp and 'render' not in sg: sg['render'] = sp[1].relative_to(ROOT).as_posix()
     # number reels R01.. and segments <reel>-<k>; parts of <= PART_MAX_S for the returned audio
     for i, r in enumerate(reels, 1):
         r['id'] = f'R{i:02d}_{r["reel"]}'
@@ -262,14 +351,14 @@ def plan():
                     ss = max(0.0, e['t'] - s['a'])
                     wr.writerow([s['id'], r['id'], s['section'], e['t'], round(ss, 3), int(round(ss * FPS)), round(s['pop'] + LEAD + ss, 3), e['d'], e['event'],
                                  {'astra': 'astra', 'el-paper': 'elevenlabs paper (leave silent)', 'silent-text': 'text lands (leave silent)'}[e['cls']]
-                                 + (' (time to confirm on v8)' if r['batch'] == 'PART2' else ''),
+                                 + (' (time to confirm on v8)' if r['batch'] == 'PART2' and r['id'].endswith('v8changes') and False else ''),
                                  e['light_sid'], e['under_speech']])
     with open(OUT / 'events_all.csv', 'w', newline='') as fh:
         wr = csv.writer(fh); wr.writerow(['section', 'section_s', 'duration_s', 'event', 'class', 'world', 'light_pass_sound', 'note'])
         for e in ev: wr.writerow([e['section'], e['t'], e['d'], e['event'], e['cls'], e['world'], e['light_sid'], e['note']])
     json.dump([dict(id=r['id'], batch=r['batch'], world=r['world'], length_s=round(r['len'], 3), parts=r['parts'], segments=[s['id'] for s in r['segs']]) for r in reels],
               open(OUT / 'reels.json', 'w'), indent=1)
-    for b in ('PART1', 'PART2'):
+    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS'):
         R = [r for r in reels if r['batch'] == b]; SS = [s for r in R for s in r['segs']]
         print(b, len(R), 'reels,', len(SS), 'segments,', round(sum(s['b'] - s['a'] for s in SS), 1), 's of picture,', round(sum(r['len'] for r in R), 1), 's of reel')
     for r in reels: print(r['id'], r['batch'], len(r['segs']), 'segments', round(r['len'], 1), 's', r['parts'], 'parts')
@@ -314,12 +403,24 @@ FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
 def tc(t):
     f = int(round(t * FPS)); return f'{f // (3600 * FPS):02d}\\:{f // (60 * FPS) % 60:02d}\\:{f // FPS % 60:02d}\\:{f % FPS:02d}'
 
+SPAN_DIR = OUT / 'spans'   # <SECTION>_<first frame>.mp4: spans rendered from the current code (Remotion, 960x540, muted)
+def span_for(sec, a, b):
+    best = None
+    for f in sorted(SPAN_DIR.glob(f'{sec}_*.mp4')):
+        try: f0 = int(f.stem.rsplit('_', 1)[1])
+        except ValueError: continue
+        n = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(f)],
+                               capture_output=True, text=True).stdout.strip().strip(',') or 0)
+        if f0 / FPS <= a + 1e-3 and (f0 + n) / FPS >= b - 1e-3: best = (f0 / FPS, f)
+    return best
+
 PICTURE = {}   # section -> a different picture file (a section render, section-local time), from --picture SECTION=path
 
 def build_segment(s):
     sec = s['section']; a, b = float(s['section_in_s']), float(s['section_out_s']); D = b - a; N = int(s['length_frames'])
-    fa = float(s['film_in_s']); pic = PICTURE.get(sec)
-    out = SCR / f"{s['segment']}_p1_{sec}_{int(round(a * FPS))}_{N}{'_' + Path(pic).stem if pic else ''}.mov"
+    fa = float(s['film_in_s']); pic = PICTURE.get(sec); sp = span_for(sec, a, b)
+    if sp: pic = None
+    out = SCR / f"{s['segment']}_p1_{sec}_{int(round(a * FPS))}_{N}{'_' + Path(pic).stem if pic else ''}{'_span' if sp else ''}.mov"
     if out.exists() and out.stat().st_size > 0: return out
     dt = lambda x, y, size, text: (f"drawtext=fontfile={FONT}:fontsize={size}:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=4:"
                                    f"x={x}:y={y}:text='{text}'")
@@ -327,6 +428,7 @@ def build_segment(s):
     # section given with --picture, that render at the section-local time (PART 2: the v8 section renders).
     # burnt in: segment id and section (top left), segment frame / seconds and film (or section) timecode (bottom left)
     src, seek, clock = (ROOT / pic, a, f"{sec} %{{pts\\:hms\\:{a:.4f}}}") if pic else (FILM, fa, f"film %{{pts\\:hms\\:{fa:.4f}}}")
+    if sp: src, seek, clock = sp[1], a - sp[0], f"{sec} v8 %{{pts\\:hms\\:{a:.4f}}}"
     burn = ','.join([dt(8, 8, 20, f"{s['segment']}  {sec}  {a:.2f}-{b:.2f}s"),
                      dt(8, 'h-32', 20, f"seg f%{{eif\\:n\\:d\\:3}}  %{{pts\\:flt}}s   {clock}")])
     fv = (f"color=black:s={W}x{H}:r={FPS}:d={LEAD}[lead];[lead]drawbox=x=0:y=0:w={W}:h={H}:color=white:t=fill:enable='eq(n,0)',"
@@ -351,10 +453,10 @@ def build(batch='PART1', only=None):
         if r['batch'] != batch or (only and not r['id'].startswith(only)): continue
         mine = [s for s in segs if s['reel'] == r['id']]
         if batch == 'PART2':
-            need = sorted({s['section'] for s in mine} - set(PICTURE))
+            need = sorted({s['section'] for s in mine if not span_for(s['section'], float(s['section_in_s']), float(s['section_out_s']))} - set(PICTURE))
             if need: raise SystemExit(f"PART 2 is cut from the v8 section renders only: give --picture for {', '.join(need)} "
                                       f"(e.g. {' '.join(f'--picture {s}=' + next(x['picture'] for x in mine if x['section'] == s) for s in need)})")
-            for sec in {s['section'] for s in mine}:
+            for sec in {s['section'] for s in mine} & set(PICTURE):
                 if not (ROOT / PICTURE[sec]).exists(): raise SystemExit(f'missing render {PICTURE[sec]}')
         files = [build_segment(s) for s in mine]
         lst = SCR / f"{r['id']}.txt"; lst.write_text(''.join(f"file '{f}'\n" for f in files))
