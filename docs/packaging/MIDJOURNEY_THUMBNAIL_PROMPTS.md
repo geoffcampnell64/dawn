@@ -68,6 +68,35 @@ Variation:
 scientific camera photograph from inside a tokamak fusion reactor during a plasma pulse, a wide-angle view along the inside of the doughnut-shaped chamber curving away to the right, a translucent glowing ring of vivid pink and violet plasma floating in the middle of the chamber and following its curve, brightest along its outer edge and where it meets the divertor at the floor, its light washing the neat rows of grey tungsten wall tiles and round diagnostic ports in soft pink and lavender, the left third of the frame is softly lit tiled wall, no people, like fast visible-light camera footage from the MAST Upgrade spherical tokamak, slight sensor noise, rich saturated natural colour --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, logos, watermark, lightning, sparks, fire, flames, energy beams, portal, people, glowing blue circuitry
 ```
 
+## G. Two futures, one coin (15 Dec)
+
+The idea: one city from one hillside at one moment, split down the middle. One half shows the run that goes well, and the other shows the run that goes badly. Our Blender coin hangs in mid-flip over the seam.
+
+How it is built (Midjourney makes the two plates; the seam and the coin are done in code and Blender):
+1. Geoff makes plate G1 (the good city) from the prompt below. Pick the grid image with the clearest skyline and a horizon at about 40 % height.
+2. Make G2 from G1 in Midjourney's editor: Retexture with the G2 prompt, so the buildings, horizon and camera stay identical. If retexture drifts, use Vary Region on the right half instead.
+3. Claude aligns and grades both plates, then joins them with a soft vertical blend about 120 px wide at the centre. The coin covers the join, so there is no hard line.
+4. Claude renders the film's coin in Blender. It is the same model, never regenerated, shot from a new camera angle that matches the plate's lens and height. The coin is about 45 % of the frame height, turned to three-quarters, mid-flip, with motion blur on the rim only. It has a warm key light from the good side and a cold rim light from the bad side, so each half lights its own side of the coin.
+5. Type goes in Archivo, and we test the image at 168 px on dark and light YouTube.
+
+G1, the good side:
+
+```
+documentary landscape photograph at sunrise from a hillside park above a Mediterranean city of pale mid-rise buildings that runs down to a calm sea, solar panels on many flat roofs glinting gold, lines of green trees along the wide avenues, a light-rail train crossing a bridge, rooftop gardens, clear clean air so the far hills are crisp, the low sun from the left lays warm golden light across the city and long soft shadows, a few small figures walking on the park path in the foreground seen from behind, the horizon at about 40 percent of the frame height, open clear sky graded from pale gold to soft blue, rich saturated natural colour, 35mm lens at standing height, deep focus, large-format documentary photograph --ar 16:9 --style raw --s 100 --chaos 10 --no text, letters, words, numbers, logo, watermark, signage, screens, faces, coin, sun disc, lens flare, light rays, futuristic buildings, flying cars, drones, glowing structures
+```
+
+G2, the bad side (Retexture on G1, same composition):
+
+```
+the same documentary landscape photograph of the same Mediterranean city from the same hillside park at the same moment, but the city has gone dark and quiet, every window unlit, the solar roofs dull and grey under dust, the avenues empty of traffic, the light-rail train stopped on the bridge, the trees thin and brown, a thick flat brown-grey haze lies over the city and hides the far hills, the sky a cold overcast steel grey, flat cold light with no shadows, the park path empty, desaturated cold colour, large-format documentary photograph --ar 16:9 --style raw --s 100 --no text, letters, words, numbers, logo, watermark, signage, fire, flames, explosions, ruins, rubble, smoke plumes, skulls, robots, red sky, apocalyptic, zombies, faces, coin
+```
+
+Notes:
+- The bad side is shown as the absence of good: dark windows, stopped trains and haze, with no fire or ruins. It reads as catastrophe at phone size without becoming disaster-movie clickbait, and it matches the film's tone.
+- I picked the city because it is the one subject that reads as "everyone's world" in a single glance. Farmland reads as climate, and a factory reads as industry.
+- Rejected ideas: putting the two worlds on the coin's faces or in its reflection, because they are too small to read at 168 px, and a bridge or road fork, which Geoff found too on the nose.
+- Which side is good: warm on the left suits reading order. The type then sits over the grey right half, where white type reads best. Confirm this once we see the plates.
+
 ## F. Still in the air, a solar farm at dawn (coin added in code)
 
 Prompt:

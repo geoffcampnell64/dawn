@@ -42,7 +42,7 @@ for f in sorted(glob.glob(str(ROOT / 'sfx/light/spotting_*.csv'))):
         if HL.exists() and r['sound_id'].strip() in HL_IDS: continue
         sec, ts = r['section'].strip(), float(r['time_s'])
         if sec not in starts: skipped += 1; continue
-        if any(sec == s and lo <= ts <= hi for s, lo, hi in KEEP_OUT): print('skip (Foley/keep-out)', sec, ts, r['sound_id']); skipped += 1; continue
+        if 'force' not in r.get('note', '') and any(sec == s and lo <= ts <= hi for s, lo, hi in KEEP_OUT): print('skip (Foley/keep-out)', sec, ts, r['sound_id']); skipped += 1; continue
         x = load(r['sound_id'].strip())
         if x is None: print('skip (no sound)', r['sound_id']); skipped += 1; continue
         dur = float(r.get('duration_s') or 0) or len(x) / SR

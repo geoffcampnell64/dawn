@@ -177,7 +177,7 @@ export const RulerSet: React.FC<{T: number; xp: (y: number) => number; ty: numbe
       <KT o={todayA} x={xp(TODAY) - 10} y={ty - 38} t={TODAY_TAG} size={20} c={STEEL} mono anchor="end" />
       <KT o={pinLabA} x={xp(PIN) - 14} y={yC(5) - 9} t="AI as good as the" size={30} anchor="end" />
       <KT o={pinLabA} x={xp(PIN) - 14} y={yC(5) + 25} t="best researchers · 2027" size={30} anchor="end" />
-      <KT o={on(c.machLab)} x={xE + 20} y={yC(7.55)} t="machines" size={30} c={COOL} />
+      <KT o={on(c.machLab)} x={xE + 20} y={yC(7.55)} t="machine thinking work" size={30} c={COOL} />
       <KT o={machLabA} x={xE + 20} y={yC(7.55) + 32} t="about 40 cubes a year by 2029, off this scale" size={22} c={COOL} mono />
       <KT o={siLabA} x={xSI + 14} y={siTop + 26} t="superintelligence · late 2028" size={30} />
       <KT o={titleA} x={xL} y={TITLE_Y} t="AI Futures Project forecasters, Nov 2026" size={34} c={AIF} />

@@ -52,6 +52,7 @@ SECTION-A,118.91,0.60,"axis zooms out (-> 1,800 h)",air_whoosh,-14,y,render; tri
 SECTION-A,119.63,0.80,the week clock lands on Mon 09:00,tick_soft,-10,y,render
 SECTION-A,120.11,1.30,a relay counts the 40 h blocks 1 -> 42,counter_run,-10,y,render
 SECTION-A,123.24,1.00,copies spread chip to chip across the field,shimmer,-14,y,render; must end before 124.5 (crescendo); trim to 1.0 s
+SECTION-A,151.13,1.60,SINGULARITY handwritten in marker on the Good page (GoodCard.tsx; write-on starts 151.21 s),marker_write,-12,y,"render; force: Geoff 15 Dec, placed inside the keep-out on his say-so"
 SECTION-B,0.10,1.50,the film ruler draws across (2026-2042),line_draw,-10,y,render
 SECTION-B,3.11,0.60,a pin drops on 2027,tick_soft,-6,y,render
 SECTION-B,4.47,1.00,a small mind arrives above the pin,pulse_low,-14,y,render
