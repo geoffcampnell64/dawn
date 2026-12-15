@@ -266,31 +266,39 @@ def build(only=None):
              '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(OUT / f"{r['id']}.mp4")])
         print(OUT / f"{r['id']}.mp4", round((OUT / f"{r['id']}.mp4").stat().st_size / 1e6, 2), 'MB', flush=True)
 
-def zips(max_mb=150.0):
-    """Self-contained zips: PROMPT/README + all CSVs in every zip, reels packed in order until a zip would pass max_mb."""
+# passes: one Astra session each, grouped by sound world and kept to about 400 s of reel (a session's worth of work and video context)
+PASSES = [['cubes', 'machines'], ['minds', 'maps'], ['charts1'], ['charts2'], ['charts3']]
+
+def zips():
+    """Self-contained zips, one per pass: the MASTER PROMPT, RUN_THIS_PART.txt, all CSVs and the word timings, and that pass's reels."""
     reels = json.load(open(OUT / 'reels.json'))
     common = [OUT / n for n in ('MASTER_PROMPT.txt', 'segments.csv', 'cues.csv', 'narration_words.json', 'reels.json')]
-    groups, cur, size = [], [], 0.0
-    for r in reels:
-        f = OUT / f"{r['id']}.mp4"; mb = f.stat().st_size / 1e6
-        if cur and size + mb > max_mb: groups.append(cur); cur, size = [], 0.0
-        cur.append(f); size += mb
-    if cur: groups.append(cur)
+    groups = []
+    for keys in PASSES:
+        g = [r for r in reels if any(r['id'].split('_', 1)[1] == k or re.fullmatch(k + r'\d+', r['id'].split('_', 1)[1]) for k in keys)]
+        if g: groups.append(g)
+    left = [r for r in reels if not any(r in g for g in groups)]
+    if left: groups.append(left)
     for z in ROOT.glob('review/astra/v8_graphics_part*.zip'): z.unlink()
     for i, g in enumerate(groups, 1):
-        zp = ROOT / f'review/astra/v8_graphics_part{i}.zip'
+        zp = ROOT / f'review/astra/v8_graphics_part{i}.zip'; top = f'v8_graphics_part{i}'
+        parts = [f"{r['id']}_part{p}.wav" for r in g for p in range(1, r['parts'] + 1)]
+        (SCR / 'RUN_THIS_PART.txt').write_text(
+            f"Pass {i} of {len(groups)} of the v8 motion-graphics Foley.\n"
+            f"Follow MASTER_PROMPT.txt in this folder for these reels ONLY: {', '.join(r['id'] for r in g)} "
+            f"({sum(r['length_s'] for r in g):.1f} s of reel, {sum(len(r['segments']) for r in g)} segments).\n"
+            f"The CSVs and the prompt cover every reel of the film; ignore the rows and sections for reels that are not in this zip.\n"
+            f"Return exactly these files (48 kHz stereo WAV, each under 30 MB): {', '.join(parts)}\n"
+            f"The reels' audio is the narration only (low) plus the 2-pop beeps: no music and no sound effects are in it. Never return the narration or beeps.\n")
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_STORED) as z:
-            for f in common: z.write(f, f'v8_graphics_part{i}/{f.name}')
-            (SCR / 'RUN_THIS_PART.txt').write_text(
-                f"This is pass {i} of {len(groups)}. Follow MASTER_PROMPT.txt in this folder for these reels only: {', '.join(f.stem for f in g)}.\n"
-                f"The CSVs list every reel of the film; ignore rows for reels that are not in this zip.\n")
-            z.write(SCR / 'RUN_THIS_PART.txt', f'v8_graphics_part{i}/RUN_THIS_PART.txt')
-            for f in g: z.write(f, f'v8_graphics_part{i}/{f.name}')
-        print(zp, round(zp.stat().st_size / 1e6, 2), 'MB', [f.stem for f in g])
+            z.write(SCR / 'RUN_THIS_PART.txt', f'{top}/RUN_THIS_PART.txt')
+            for f in common: z.write(f, f'{top}/{f.name}')
+            for r in g: z.write(OUT / f"{r['id']}.mp4", f"{top}/{r['id']}.mp4")
+        print(zp.name, round(zp.stat().st_size / 1e6, 2), 'MB', [r['id'] for r in g], round(sum(r['length_s'] for r in g), 1), 's', len(parts), 'parts')
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'plan': plan()
     elif cmd == 'words': words()
     elif cmd == 'build': build(sys.argv[2] if len(sys.argv) > 2 else None)
-    elif cmd == 'zip': zips(float(sys.argv[2]) if len(sys.argv) > 2 else 150.0)
+    elif cmd == 'zip': zips()
