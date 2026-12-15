@@ -1,0 +1,31 @@
+{
+ "job": {
+  "shot": "P4-018",
+  "endpoint": "alibaba/happy-wan/prime/image-to-video",
+  "tag": "hwprime_sst_line",
+  "est_usd": 0.2,
+  "input": {
+   "start_image_url": "@file:gen/mj/batch4/P4-018_sst_line_2000.webp",
+   "duration": 8,
+   "resolution": "1080p",
+   "aspect_ratio": "16:9",
+   "audio": false,
+   "prompt": "Documentary footage at normal speed, one continuous shot inside a power electronics factory. The technician in the blue smock works steadily inside the open cabinet with the tool on the articulated arm, small natural hand movements, tightening a fitting. The roller conveyor carries the cabinets very slowly toward the camera. Further down the line the other technicians keep working at their stations with small movements; the tower lights stay lit. Camera: completely static, no zoom, no shake, no cuts. The cabinets, circuit boards, copper parts, coolant hoses, racks, floor lines and ceiling stay rigid and unchanged; no new people appear; hands keep five fingers and hold the tool."
+  }
+ },
+ "result": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab67888/skh33fXGjD15S4AYd8V7H_KvPVPiPX.mp4",
+   "content_type": "video/mp4",
+   "file_name": "skh33fXGjD15S4AYd8V7H_KvPVPiPX.mp4",
+   "file_size": 17315690,
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "duration": 8.041667,
+   "num_frames": 193
+  },
+  "duration": 8.041667
+ },
+ "secs": 554.0
+}

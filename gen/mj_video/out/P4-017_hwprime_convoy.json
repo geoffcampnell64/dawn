@@ -1,0 +1,31 @@
+{
+ "job": {
+  "shot": "P4-017",
+  "endpoint": "alibaba/happy-wan/prime/image-to-video",
+  "tag": "hwprime_convoy",
+  "est_usd": 0.125,
+  "input": {
+   "start_image_url": "@file:gen/mj/batch4/P4-017_transformer_preview.webp",
+   "duration": 5,
+   "resolution": "1080p",
+   "aspect_ratio": "16:9",
+   "audio": false,
+   "prompt": "Documentary footage at normal speed, one continuous shot at blue hour. The heavy-haul convoy creeps slowly forward toward the right side of the frame at walking pace: the tractor at the right keeps facing right and drives forward, the many trailer wheels turn slowly, the pushing tractor at the far left follows. The amber roof beacons and the police car's blue lights flash. The escort crew in orange hi-vis keep walking beside the convoy toward the right at the same slow pace, staying beside it, never under it. Light drizzle; the wet road reflects the lights. Camera: completely static, no zoom, no shake, no cuts. The transformer tank, the chains, the road, the hedges and the trees stay rigid and unchanged; nothing reverses or turns around; no new vehicles or people appear."
+  }
+ },
+ "result": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab67886/0Lbgtue_fGFplTmpgcs45_XSd303ar.mp4",
+   "content_type": "video/mp4",
+   "file_name": "0Lbgtue_fGFplTmpgcs45_XSd303ar.mp4",
+   "file_size": 15391827,
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "duration": 5.041667,
+   "num_frames": 121
+  },
+  "duration": 5.041667
+ },
+ "secs": 534.0
+}

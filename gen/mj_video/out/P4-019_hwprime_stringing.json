@@ -1,0 +1,31 @@
+{
+ "job": {
+  "shot": "P4-019",
+  "endpoint": "alibaba/happy-wan/prime/image-to-video",
+  "tag": "hwprime_stringing",
+  "est_usd": 0.125,
+  "input": {
+   "start_image_url": "@file:gen/mj/batch4/P4-019_stringing_2000.webp",
+   "duration": 5,
+   "resolution": "1080p",
+   "aspect_ratio": "16:9",
+   "audio": false,
+   "prompt": "Documentary telephoto footage at normal speed, one continuous shot. The uncrewed helicopter flies slowly and level toward the right, toward the tower, its two rotors spinning fast and its tail propeller turning, pulling the orange pilot rope so it slides through the yellow stringing blocks. The small line robot on the conductors creeps slowly along the wires toward the tower on its wheels. A faint haze over the hills. Camera: locked-off telephoto, completely static, no zoom, no shake, no cuts. The lattice tower, insulator strings, yellow blocks, conductors and hills stay rigid and unchanged; no people appear; no drones appear."
+  }
+ },
+ "result": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab67884/o7VuYKwgWOBrllTXsbdsD_bGj3Xr4v.mp4",
+   "content_type": "video/mp4",
+   "file_name": "o7VuYKwgWOBrllTXsbdsD_bGj3Xr4v.mp4",
+   "file_size": 8757880,
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "duration": 5.041667,
+   "num_frames": 121
+  },
+  "duration": 5.041667
+ },
+ "secs": 513.2
+}

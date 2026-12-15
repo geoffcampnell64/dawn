@@ -1,0 +1,31 @@
+{
+ "job": {
+  "shot": "P5-031",
+  "endpoint": "alibaba/happy-wan/prime/image-to-video",
+  "tag": "hwprime_tug",
+  "est_usd": 0.2,
+  "input": {
+   "start_image_url": "@file:gen/mj/batch4/P5-031_tug_v2_2000.webp",
+   "duration": 8,
+   "resolution": "1080p",
+   "aspect_ratio": "16:9",
+   "audio": false,
+   "prompt": "Real orbital footage at normal speed, one continuous shot, like a camera on a spacecraft. The jointed robotic arm at the right moves slowly and smoothly, lowering the boxy cargo module a little toward the tug. The tug and the propellant depot at the lower left stay docked and drift together almost imperceptibly. Earth's clouds slide very slowly across the ocean below. Hard single sunlight; the gold insulation glints slightly as the angle changes. Camera: static, no zoom, no shake, no cuts. The tug's truss, tanks, engine bell and solar arrays stay rigid and unchanged; no engine fires; no stars; no new objects appear."
+  }
+ },
+ "result": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab67899/UCmkFOfD4tdFjMniqRL7i_sCZ63hpp.mp4",
+   "content_type": "video/mp4",
+   "file_name": "UCmkFOfD4tdFjMniqRL7i_sCZ63hpp.mp4",
+   "file_size": 16312587,
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "duration": 8.041667,
+   "num_frames": 193
+  },
+  "duration": 8.041667
+ },
+ "secs": 725.6
+}

@@ -102,13 +102,14 @@ export const SHOTS: Shot[] = [
   // "A single new line can take a decade to approve. Superintelligence goes after the slow parts ... take years."
   {id: '016', at: B.single, end: B.from, el: () => <Route />},
   // "From around 2030, the giant custom-built transformers that take years to arrive"
-  // Geoff's Midjourney V9 stills, batch 4 (15 Dec): 017 transformer convoy, 018 solid-state line, 019 pilotless stringing
-  {id: '017', at: B.from, end: B.are, el: () => <Push img="p4/mj_transformer.jpg" k0={1.0} k1={1.03} origin="70% 60%" linear />},
+  // Geoff's Midjourney V9 stills, batch 4 (15 Dec), brought to life with HappyWan Prime (Geoff's yes, 15 Dec; gen/mj_video): 017 convoy,
+  // 018 solid-state line, 019 pilotless stringing (from 1.5 s: the helicopter mid-pull)
+  {id: '017', at: B.from, end: B.are, el: () => <Clip src="p4/mjv_convoy.mp4" push={0} />},
   // "are replaced by solid-state versions, built from power electronics on ordinary assembly lines."
-  {id: '018', at: B.are, end: B.robots, el: () => <><Push img="p4/mj_sst_line.jpg" k0={1.0} k1={1.03} origin="62% 50%" linear />{/* Geoff's Midjourney V9 still, batch 4 §2 */}
+  {id: '018', at: B.are, end: B.robots, el: () => <><Clip src="p4/mjv_sst_line.mp4" push={0} />{/* Geoff's Midjourney V9 still, batch 4 §2 */}
     <SimTag at={cue('L97', 'replaced')} busy /></>},
   // "Robots string the lines,"
-  {id: '019', at: B.robots, end: B.hv, el: () => <><Push img="p4/mj_stringing.jpg" k0={1.0} k1={1.02} origin="45% 45%" linear />{/* Geoff's Midjourney V9 still, batch 4 §3 v2 (pilotless helicopter, line robot) */}
+  {id: '019', at: B.robots, end: B.hv, el: () => <><Clip src="p4/mjv_stringing.mp4" from={1.5} push={0} />{/* Geoff's Midjourney V9 still, batch 4 §3 v2 (pilotless helicopter, line robot) */}
     <SimTag at={cue('L97', 'Robots')} busy /></>},
   // "and high-voltage cables over land and under the sea join national grids into continental supergrids."
   {id: '020', at: B.hv, end: B.l99, el: () => <Supergrid />},

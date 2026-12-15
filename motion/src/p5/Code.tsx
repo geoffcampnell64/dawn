@@ -224,7 +224,7 @@ export const Orbit: React.FC<{at: number}> = ({at}) => {
 };
 
 // a generated still held on screen: a slow linear push only (no depth map, no parallax)
-const HeldPush: React.FC<{img: string; k1?: number; origin?: string}> = ({img, k1 = 1.03, origin = '50% 50%'}) => {
+export const HeldPush: React.FC<{img: string; k1?: number; origin?: string}> = ({img, k1 = 1.03, origin = '50% 50%'}) => {
   const f = useCurrentFrame(), {durationInFrames: n} = useVideoConfig(), k = 1 + (k1 - 1) * f / Math.max(1, n - 1);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}><Img src={staticFile(img)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`, transformOrigin: origin}} /></AbsoluteFill>;
 };
@@ -233,7 +233,7 @@ export const Tug: React.FC<{at: number; desc: string}> = ({desc}) => {
   return <AbsoluteFill>
     {/* Geoff's Midjourney V9 still, batch 4 §4 v2 (15 Dec): a reusable tug (engine, tanks, arm with cargo) plugged into a depot. Held with a
         slow linear push; void desc (the placeholder's text). v2 still (15 Dec, 2000 px): depot lower-left, arm from the right, top-left black space. */}
-    <HeldPush img="p5/mj_tug.jpg" k1={1.035} origin="55% 55%" />{void desc}
+    <OffthreadVideo src={staticFile('p5/mjv_tug.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />{void desc}{/* HappyWan Prime from the v2 still (Geoff, 15 Dec) */}
   </AbsoluteFill>;
 };
 void Label; void EMB; void HEAT; void MIST;
