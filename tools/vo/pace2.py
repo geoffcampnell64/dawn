@@ -178,11 +178,14 @@ class Take:
         i, j = max(rr, key=lambda z: z[1] - z[0])
         return float(self.Et[m[i]]) - 0.005, float(self.Et[m[j - 1]]) + 0.005
 
-    def is_breath(self, br):
-        """an inhalation, not a consonant: >= 100 ms, peak <= -34 dB and median <= -38 dB (10 ms level, 200 Hz high-passed).
-        Word-final /sh/ /s/ /dz/ and aspirated /t/ look breath-like to the frame detector but are 15-20 dB louder."""
+    def is_breath(self, br, loose=False):
+        """an inhalation, not a consonant: >= 80 ms, peak <= -34 dB and median <= -38 dB (10 ms level, 200 Hz high-passed).
+        Word-final /sh/ /s/ /dz/ and aspirated /t/ look breath-like to the frame detector but are 15-20 dB louder.
+        At a line end (nothing follows) a breath separated from the last word may peak at -32 dB and must have median <= -40."""
         m = (self.Et >= br[0]) & (self.Et <= br[1])
-        return br[1] - br[0] >= 0.10 and m.any() and self.El[m].max() <= -34 and float(np.median(self.El[m])) <= -38
+        if not (br[1] - br[0] >= 0.08 and m.any()): return False
+        pk, md = self.El[m].max(), float(np.median(self.El[m]))
+        return (pk <= -34 and md <= -38) or (loose and pk <= -32 and md <= -40)
 
     def clear(self, t0, t1, skip=None):
         """True if nothing in [t0, t1] (except the breath `skip`) is above -42 dB: a stretch that may be replaced by tone"""
@@ -449,7 +452,8 @@ def repace_line(x, W, key, drop_tail_breath):
     if drop_tail_breath and tail_from is not None:
         F = tk.F
         br = [tk.trim((F['t'][i] - 0.0125, F['t'][j - 1] + 0.0125)) for i, j in runs(F['breathy'] & (F['t'] > tail_from), 12, 2)]
-        br = [z for z in br if tk.is_breath(z)][:1]
+        sep = lambda z: z[0] >= tail_from + 0.03 or glued_dip(tk, tail_from, z[0])[1] < RULES['quiet_db']   # not the word's own tail
+        br = [z for z in br if tk.is_breath(z, loose=True) and sep(z)][:1]
         cand = [u for u in tk.cuts(tail_from, end) if br and u < br[0][0]]
         tier = None
         if br and not cand:

@@ -8,7 +8,8 @@ Per Part, before (vo/) and after (vo_staging/):
                 sound (source level > -45 dB at the cut) + short sound bursts (< 80 ms, > -40 dB) that an edit left stranded
                 (a splice within 250 ms after the burst). Bursts with no edit near them are the takes' own (plosive releases).
   trailing      s5 rule (inhalations only: peak <= -34 dB, median <= -38 dB): a breath whose gap to the next sound is > 200 ms and longer than its gap to the previous speech
-                (titles, copied unchanged, not counted after).
+                (titles, copied unchanged, not counted after). A breath-like sound < 160 ms starting < 45 ms after the word is
+                the word's own release (/t/, /s/, /sh/), counted apart as word_final_release.
   pauses        sentence / clause pauses (acoustic, breath included) and the line gaps.
   clicks        sample step (max |x[n]-x[n-1]|) within +-10 ms of every edit, dBFS; s5's whole-file click count.
   room tone     digital-zero runs >= 5 ms inside a line; raw (un-filtered) level step across every splice made in a pause.
@@ -73,18 +74,21 @@ def stats(x, splices=()):
     def inhale(e):   # pace2's rule: word-final /sh/ /s/ /dz/ and aspirated /t/ look breath-like to s5 but are 15-20 dB louder
         m = (Et >= e['t0']) & (Et <= e['t1'])
         return m.any() and El[m].max() <= -34 and float(np.median(El[m])) <= -38
+    rel = []
     for e in [e for e in ev if inhale(e)]:
         aft = F['t'][(F['t'] > e['t1']) & sm0]; bef = F['t'][(F['t'] < e['t0']) & sm]   # next sound of any length: a short
         # first syllable ("a-" of "approves") is the onset the breath leads, though s5's 80 ms speech runs skip it
         ga = float(aft[0] - e['t1']) if len(aft) else 9.0; gb = float(e['t0'] - bef[-1]) if len(bef) else 9.0
-        if ga > 0.2 and gb < ga: trail.append((round(e['t0'], 3), round(gb, 3), round(ga, 3)))
+        if ga > 0.2 and gb < ga:
+            if gb < 0.045 and e['t1'] - e['t0'] < 0.16: rel.append((round(e['t0'], 3), round(gb, 3), round(ga, 3)))   # word-final release/fricative
+            else: trail.append((round(e['t0'], 3), round(gb, 3), round(ga, 3)))
     d = np.abs(np.diff(x)); env = np.convolve(np.abs(x), np.ones(441) / 441, 'same')
     clicks = int(((d > 0.02) & (env[1:] < 0.01)).sum())
     z = np.abs(x) < 2 ** -20; zr = [(i, j) for i, j in C.runs(z[int(0.02 * SR):-int(0.02 * SR)], int(0.005 * SR), 0)]
     sp = np.where(sm)[0]
     head = float(F['t'][sp[0]] - 0.0125) if len(sp) else 0.0; tail = float(len(x) / SR - F['t'][sp[-1]] - 0.0125) if len(sp) else 0.0
     sp_on = [float(F['t'][i]) - 0.0125 for i, j in C.runs(sm, 1, 0)]
-    return dict(F=F, sm=sm, sp_on=sp_on, bursts=bursts, made=made, trail=trail, clicks=clicks, zero_runs=len(zr), head=head, tail=tail)
+    return dict(F=F, sm=sm, sp_on=sp_on, rel=rel, bursts=bursts, made=made, trail=trail, clicks=clicks, zero_runs=len(zr), head=head, tail=tail)
 
 
 def pauses(x, W):
@@ -169,6 +173,8 @@ def part(P):
             if r.get('tier') and not r['action'].startswith(('kept', 'breath glued to the word before: untouched')): ev(r['t'], f"relaxed edit ({r['tier']})", f"{r['after']} / {r['before']}: {r['action']}")
             if 'untouched' in r['action'] and (r['kind'] == 'sentence' or r['old'] > 0.25):
                 ev(r['t'], 'not edited', f"{r['kind']} {r['after']} / {r['before']} {int(r['old']*1000)} ms: {r['action']}")
+        M['word_final_release'] = M.get('word_final_release', dict(before=0, after=0))
+        M['word_final_release']['before'] += len(sb['rel']); M['word_final_release']['after'] += len(sa['rel'])
         for t0, gb, ga in ([] if title else sa['trail']):
             m = [w for w in Wn.get(lid, []) if w[1] < t0]
             ev(t0, 'trailing breath', f"after '{m[-1][0] if m else '^'}': {int(gb*1000)} ms after speech, {int(ga*1000)} ms before the next")
