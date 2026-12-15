@@ -466,3 +466,4 @@
 15:16:37 done  zz_FILM_v7
 15:44:28 hourly: disk 4.2 GB; removed music_v7 (18 dB, superseded), v5/v6 960 proxies, scratch test WAVs
 16:40 hourly: disk low; removed v7-era 0711/1229 720p films, OPENING v17, SECTION-B v17, unpicked candidate 3C, scratch renders
+17:53 hourly: runner up, no new failures; disk 3.7 GB free (no stale bundles or chunks; v7 master kept until v8 renders start, per Geoff)
