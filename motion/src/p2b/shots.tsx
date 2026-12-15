@@ -58,7 +58,7 @@ export const SHOTS: Shot[] = [
   {id: 'P2-039 oil (curse)', a: ws(199.415 + D49 + D55), b: ws(207.315 + D49 + D55), C: () => <Pumpjack cut={cue('L57', 'after') - 0.12 - ws(199.415 + D49 + D55)} />},   // batch 4: refinery -> oil field, cut on "after"
   {id: 'P2-040 ruler 2030', a: ws(207.315 + D49 + D55), b: ws(216.215 + D49 + D55), C: () => <Ruler stage="laws" at={ws(207.315 + D49 + D55)} />},
   {id: 'P2-041 dividend', a: ws(216.215 + D49 + D55), b: ws(240.615 + D49 + D55), C: Dividend},
-  {id: 'P2-043 civic work', a: ws(240.615 + D49 + D55), b: ws(245.865 + D49 + D55), C: Trail},
+  {id: 'P2-043 civic work', a: ws(240.615 + D49 + D55), b: ws(245.865 + D49 + D55), C: () => <Trail cut={cue('L59', 'because') - 2 / 24 - ws(240.615 + D49 + D55)} />},   // v8: preschool -> trail crew just before "because"
   {id: 'P2-044 alaska', a: ws(245.865 + D49 + D55), b: ws(250.015 + D49 + D55), C: Juneau},
   {id: 'P2-045 pfd', a: ws(250.015 + D49 + D55), b: ws(261.915 + D49 + D55), C: Pfd},
   // 11 Dec (2) L61 re-take ("…follows one of the simulated runs where they do, and where the luck holds as well."): its two inner cuts

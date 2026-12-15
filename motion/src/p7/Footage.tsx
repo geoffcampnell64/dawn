@@ -172,14 +172,12 @@ export const Baby: React.FC<{at: number}> = ({at}) => {
   </AbsoluteFill>;
 };
 
-// ---------- P7-026 "The people whose work the machines take over share in what the machines produce.": three generations at one
-// outdoor table (Pixabay 172667, Eaktas06). Was the cold open's flame-cutting take (audit R8: Geoff, no reuse at all) ----------
-export const Meal: React.FC<{at: number}> = ({at}) => {
-  const t = useT(at);
-  return <AbsoluteFill><Clip src="p7/meal_s24.mp4" push={0} origin="50% 55%" /><CapShade />
-    <Caption t="Three generations at one table (Pixabay 172667, Eaktas06)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
-  </AbsoluteFill>;
-};
+// ---------- P7-026 "The people whose work the machines take over share in what the machines produce." v8 documentary swap (Geoff 15 Dec,
+// docs/v8/stock_feel_survey.md #1; was a staged family table, Pixabay 172667): an evening crowd walking home toward a low sun (Pixabay
+// 84973, alexborodai; real speed, P7's warm grade; tools/edit/v8_doc_media.sh). Geoff also picked the Seoul night-market stall
+// (Pixabay 24602) from "share" on, but that clip is a time-lapse full of readable brands, so it is not wired (review/v8/candidates/README.md);
+// this shot holds the whole slot until a real-time second half is chosen. Credit in the description. ----------
+export const Meal: React.FC<{at: number}> = () => <AbsoluteFill><Clip src="p7/crowd_84973.mp4" push={0} /></AbsoluteFill>;
 
 // ---------- P7-027 "We are still the ones deciding what comes next" (v12; was "Humanity is still the one deciding") (the chamber; src set when the footage is in) ----------
 export const Chamber: React.FC<{at: number; src: string; credit: string; still?: boolean}> = ({at, src, credit, still}) => {

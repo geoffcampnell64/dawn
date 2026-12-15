@@ -95,8 +95,9 @@ Not found: on this network no usable real communal-meal or goods-distribution fo
 ## Wired into the film (15 Dec, Geoff's picks)
 - **2A then 2B:** P3B `p3b/nci_immunology_1931.jpg`, then `p3b/nci_metabolism_1931.jpg`, hard cut on "most of". Both use the kit's plain `Push` (1.02 to 1.06).
 - **4B:** P3B `p3b/eeg_40353.mp4`, source 11.8-15.5 s at real speed. The monitor's XP taskbar and its bezel/title bar (NEC and MultiSync marks, and a patient's name in the title) are soft-blurred. A 90 % crop takes off the right-hand Philips/Windows monitor.
-- **3B:** P2B `p2b/trail_crew_gcc.jpg`, plain `Push`, 0.03, no parallax.
+- **3:** P2B. The original preschool clip (`p2b/civic_care_s24.mp4`, unchanged from v7) runs to two frames before "because", then a hard cut to 3B `p2b/trail_crew_gcc.jpg` (plain `Push` 0.03, no parallax) for the rest of the slot.
 - **5B:** P5 `p5/nicu_66598.mp4`.
+- **1bD:** P7 `p7/crowd_84973.mp4`, source 2.0-7.2 s, real speed, P7's warm grade, over the whole L147 slot. **1bE is not wired.** On a frame-by-frame check it is a time-lapse: people jump between frames and the signs change every frame. At full size it is also full of readable brands (innisfree, lalavla, Han's Deli, Lens Me, a 'Saint Laurent Paris' parody jacket print, a Uniqlo bag). No clean real-time span exists, so a real-time second half from "share" still needs choosing.
 - **6B:** OPENING `open/office_38919.mp4`, fps=24, real speed, cold-open grade.
 - **Media and credits:** media is made by `tools/edit/v8_doc_media.sh`; credits are in `docs/description_credits.md`.
 - **Check sheet:** `wired_sheet.jpg`.

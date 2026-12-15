@@ -189,7 +189,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 ## Clip-reuse fixes (11 Dec, audit S1/R8/R10/R12; replace Pixabay 44887 and 41825 by LadislavBur and the P7 flame-cut rhyme)
 - Apartment blocks going up under tower cranes: Pixabay video 4150 by MixailMixail | Pixabay Content License | https://pixabay.com/videos/id-4150/ (Part Five L107)
 - A morning produce market, Vietnam: Pixabay video 42932 by MingMedia | Pixabay Content License | https://pixabay.com/videos/id-42932/ (Part Seven L137)
-- Three generations at one outdoor table: Pixabay video 172667 by Eaktas06 | Pixabay Content License | https://pixabay.com/videos/id-172667/ (Part Seven L147)
 - A stainless process skid: Pixabay photo 2147446 by Bru-nO | Pixabay Content License | https://pixabay.com/photos/industry-metal-stainless-steel-2147446/ (Part Seven L135)
 - Articulated hauler tipping crushed basalt in a quarry (F02b, the 22.6-27.4 s shot), Part Six L133 · supplied footage, source TBC
 
@@ -344,9 +343,11 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Apptronik Apollo 3D model: "Apptronik Apollo Description (MJCF)", MuJoCo Menagerie (Google DeepMind / Apptronik), Apache License 2.0 · https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo (rendered in Blender as a turntable; pose and materials ours)
 
 
-## 15 Dec: v8 documentary swaps (Geoff note 1; replaces Pixabay 49816, 94427, 185023, 229071 and the F35 office time-lapse)
+## 15 Dec: v8 documentary swaps (Geoff note 1; replaces Pixabay 49816, 94427, 229071, 172667 and the F35 office time-lapse)
 - Cold open, L1 "thinking work": office staff at work · Pixabay video 38919 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-38919/
-- Part Two, L59 "Anyone who wants a job is guaranteed one": trail crew at work on Bright Angel Point Trail, Grand Canyon North Rim, May 2025 · Grand Canyon Conservancy / L. Cisneros, public domain (Public Domain Mark), via Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Trail_Crew_Working_on_Bright_Angel_Point_Trail_-_54551877430.jpg
+- Part Two, L59 "... because work gives people more than an income" (second half): trail crew at work on Bright Angel Point Trail, Grand Canyon North Rim, May 2025 · Grand Canyon Conservancy / L. Cisneros, public domain (Public Domain Mark), via Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Trail_Crew_Working_on_Bright_Angel_Point_Trail_-_54551877430.jpg
 - Part Three, L79 "Women were under-studied ...": Immunology Laboratory and Metabolism Branch at the Central Cancer Research Labs, 1931 · National Cancer Institute (NCI Visuals Online #1866, #1864), public domain, via Wikimedia Commons
 - Part Three, L79 "... under-funded": a clinician reviews EEG maps in a hospital · Pixabay video 40353 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-40353/
 - Part Five, L109 "the dividend and the job guarantee": a nurse at the incubators of a neonatal unit · Pixabay video 66598 by AlexKopeykin | Pixabay Content License | https://pixabay.com/videos/id-66598/
+- Part Two, L59 "Anyone who wants a job is guaranteed one" (first half, restored 15 Dec): a preschool teacher at work with children · Pixabay video 185023 by u_1hbl77nf3n | Pixabay Content License | https://pixabay.com/videos/id-185023/
+- Part Seven, L147 "The people whose work the machines take over share in what the machines produce": an evening crowd walking home at golden hour · Pixabay video 84973 by alexborodai | Pixabay Content License | https://pixabay.com/videos/id-84973/

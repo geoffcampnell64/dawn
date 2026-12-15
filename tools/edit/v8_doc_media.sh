@@ -36,3 +36,8 @@ for src, dst, w in [('2/2A_Immunology_Laboratory_at_the_Central_Can.jpg', 'p3b/n
     if w: im = im.resize((w, round(w * im.size[1] / im.size[0])), Image.LANCZOS)
     im.save(P + dst, quality=93); print(dst, im.size)
 EOF
+
+# #1 P7 L147 (Geoff's second pick for shot 1): Pixabay 84973 (alexborodai), evening crowd at golden hour, source 2.0-7.2 s, real speed,
+# P7's grade (tools/edit/reuse_fix_media.py: WARM + POST). The night-market half (Pixabay 24602) is not made: it is a time-lapse full of brands.
+ffmpeg -v error -y -ss 2.0 -t 5.2 -i "$C/1b/1bD_Evening_crowd_walking_home_at_golden_hou.mp4" -an \
+  -vf "fps=24,$FIT,colorbalance=rm=0.04:gm=0.01:bm=-0.04,$POST" "${ENC[@]}" $P/p7/crowd_84973.mp4
