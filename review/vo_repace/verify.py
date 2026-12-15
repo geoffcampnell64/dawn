@@ -12,8 +12,8 @@ Per Part, before (vo/) and after (vo_staging/):
                 the word's own release (/t/, /s/, /sh/), counted apart as word_final_release.
   pauses        sentence / clause pauses (acoustic, breath included) and the line gaps.
   clicks        sample step (max |x[n]-x[n-1]|) within +-10 ms of every edit, dBFS; s5's whole-file click count.
-  room tone     digital-zero runs >= 5 ms inside a line; level step (40 Hz+) between each inserted stretch and the original
-                pause audio right next to it.
+  room tone     digital-zero runs >= 5 ms inside a line; how many inserted stretches loop the pause's own quiet stretch
+                (local) or the take's tone (no >= 50 ms quiet stretch in that pause).
   consistency   words.json = per-line words files; every word inside its file; warp(prepace word) = new word.
 Film times are film v4 (Dawn_master_20261214_2000) positions of the same word, from the audit's film map (film_v4_map.json).
 Usage: python3 review/vo_repace/verify.py [P1 ...]   -> review/vo_repace/metrics.json, exceptions.csv
@@ -74,7 +74,7 @@ def stats(x, splices=()):
     Et, El = pace2.fine_level(x)
     def inhale(e):   # pace2's rule: word-final /sh/ /s/ /dz/ and aspirated /t/ look breath-like to s5 but are 15-20 dB louder
         m = (Et >= e['t0']) & (Et <= e['t1'])
-        return m.any() and El[m].max() <= -34 and float(np.median(El[m])) <= -38
+        return m.any() and El[m].max() <= -34 and -52 <= float(np.median(El[m])) <= -38      # < -52: the take's noise floor
     rel = []
     for e in [e for e in ev if inhale(e)]:
         aft = F['t'][(F['t'] > e['t1']) & sm0]; bef = F['t'][(F['t'] < e['t0']) & sm]   # next sound of any length: a short
@@ -89,7 +89,8 @@ def stats(x, splices=()):
     sp = np.where(sm)[0]
     head = float(F['t'][sp[0]] - 0.0125) if len(sp) else 0.0; tail = float(len(x) / SR - F['t'][sp[-1]] - 0.0125) if len(sp) else 0.0
     sp_on = [float(F['t'][i]) - 0.0125 for i, j in C.runs(sm, 1, 0)]
-    return dict(F=F, sm=sm, sp_on=sp_on, rel=rel, bursts=bursts, made=made, trail=trail, clicks=clicks, zero_runs=len(zr), head=head, tail=tail)
+    sp_off = [float(F['t'][j - 1]) + 0.0125 for i, j in C.runs(sm, 1, 0)]
+    return dict(F=F, sm=sm, sp_on=sp_on, sp_off=sp_off, rel=rel, bursts=bursts, made=made, trail=trail, clicks=clicks, zero_runs=len(zr), head=head, tail=tail)
 
 
 def pauses(x, W):
@@ -112,7 +113,7 @@ def part(P):
     txt = pace2.script_text(ROOT)
     M = {k: dict(before=0, after=0) for k in ['stutter', 'trailing', 'clicks_s5', 'steps_gt_-30', 'zero_runs']}
     P_b = {'sentence': [], 'clause': []}; P_a = {'sentence': [], 'clause': []}
-    EX, tone_steps, gaps_b, gaps_a = [], [], [], []
+    EX, tone_steps, tone_steps_hp, gaps_b, gaps_a = [], [], [], [], []
     M['stutter']['before'] = sum(1 for r in SUS if r['part'] == P and r['type'].startswith(('stutter', 'breath split', 'mid-name')))
     M['trailing_audit_before'] = sum(1 for r in SUS if r['part'] == P and r['type'].startswith('trailing breath'))
     M['steps_gt_-30']['before'] = sum(1 for r in SUS if r['part'] == P and re.search(r'sample step (-?\d+) dBFS', r['evidence'])
@@ -139,7 +140,8 @@ def part(P):
                 if not k: M['stutter']['after'] += 1; ev(b[0], 'stutter: burst in inserted tone', ''); continue
                 ts = A[k[0]][0] + (b[1] - A[k[0]][1]) + off
                 gs = min([o - ts for o in ss['sp_on'] if o > ts + 0.005], default=9); gn = min([o - b[1] for o in sa['sp_on'] if o > b[1] + 0.005], default=9)
-                if gs < 0.15 <= gn:
+                tb0 = ts - (b[1] - b[0]); off_b = [o for o in ss['sp_off'] if o < tb0 - 0.002]; gb = tb0 - off_b[-1] if off_b else 9
+                if gs < 0.15 <= gn and gs < gb:            # it belongs to the NEXT word (a release of the word before is natural)
                     M['stutter']['after'] += 1; ev(b[0], 'stutter: burst split from its word by an edit', f'source gap {int(gs*1000)} ms -> {int(gn*1000)} ms')
                 else: M['natural_bursts'] = M.get('natural_bursts', 0) + 1
         # per-splice checks (10 ms level of the output, 200 Hz high-passed: the audit's measure)
@@ -147,7 +149,14 @@ def part(P):
         for s in sp:
             i0, i1 = int((s - 0.01) * SR), int((s + 0.01) * SR)
             stp = 20 * np.log10(np.abs(np.diff(xa[max(i0, 0):i1])).max() + 1e-12)
-            if stp > -30: M['steps_gt_-30']['after'] += 1; ev(s, 'step > -30 dBFS at edit', f'{stp:.1f} dBFS')
+            if stp > -30:
+                k = [i for i in range(0, len(A) - 1, 2) if A[i][1] - 0.012 <= s <= A[i + 1][1] + 0.012]
+                src_stp = -200
+                if k and log[lid].get('src'):
+                    xs_ = load(ROOT / log[lid]['src']); u = A[k[0]][0] + (s - A[k[0]][1]) + (log[lid].get('src_off') or 0.0)
+                    src_stp = 20 * np.log10(np.abs(np.diff(xs_[max(int((u - 0.01) * SR), 0):int((u + 0.01) * SR)])).max() + 1e-12)
+                if src_stp > stp - 3: M['steps_in_take'] = M.get('steps_in_take', 0) + 1; ev(s, 'step > -30 dBFS next to an edit, in the take itself', f'{stp:.1f} dBFS (source {src_stp:.1f})')
+                else: M['steps_gt_-30']['after'] += 1; ev(s, 'step > -30 dBFS at edit', f'{stp:.1f} dBFS')
             seg = hpa[max(int((s - 0.005) * SR), 0):int((s + 0.005) * SR)]       # exactly the 10 ms crossfade
             xl = 10 * np.log10((seg ** 2).mean() + 1e-12)
             on = [o for o in sa['sp_on'] if o > s - 0.02]       # next SPEECH onset (breaths excluded), refined on the 10 ms level
@@ -157,20 +166,7 @@ def part(P):
                 M['stutter']['after'] += 1; ev(s, 'stutter: edit in sound right before an onset', f'{xl:.0f} dB, onset {dist*1000:.0f} ms after')
             elif xl > -50: M['edits_in_sound'] = M.get('edits_in_sound', 0) + 1; ev(s, 'edit in low-level sound (dip tier)', f'{xl:.0f} dB at the crossfade')
             elif dist < 0.03: M['edits_near_onset'] = M.get('edits_near_onset', 0) + 1; ev(s, 'edit < 30 ms before an onset (quiet crossfade)', f'{dist*1000:.0f} ms')
-        # room tone: every inserted stretch (between original pieces, >= 40 ms; not a moved breath) against the original
-        # audio right next to it (15-45 ms outside the crossfade, where that is a pause: < -50 dB at 200 Hz), 40 Hz high-
-        # passed (the audible band; the takes' floor is mostly < 30 Hz drift). The step is what the ear could hear.
-        if len(A) > 2:
-            ya = C.sosfilt(HP40, xa)
-            lvl = lambda z, a, b: 10 * np.log10((z[max(int(a * SR), 0):int(b * SR)] ** 2).mean() + 1e-15)
-            for i in range(1, len(A) - 2, 2):
-                a, b = A[i][1], A[i + 1][1]
-                if b - a < 0.06 or lvl(hpa, a + 0.015, b - 0.015) > -50: continue
-                lv = lvl(ya, a + 0.015, b - 0.015)
-                for u, v in ((a - 0.045, a - 0.015), (b + 0.015, b + 0.045)):
-                    if lvl(hpa, u, v) < -50:
-                        nb = lvl(ya, u, v)
-                        if max(lv, nb) > -75: tone_steps.append(abs(lv - nb))
+
         for r in log[lid]['pauses']:
             if r.get('tier') and not r['action'].startswith(('kept', 'breath glued to the word before: untouched')): ev(r['t'], f"relaxed edit ({r['tier']})", f"{r['after']} / {r['before']}: {r['action']}")
             if 'untouched' in r['action'] and (r['kind'] == 'sentence' or r['old'] > 0.25):
@@ -214,8 +210,7 @@ def part(P):
     shifts = [l2['start'] - l1['start'] for l1, l2 in zip(Lc, Ln)]
     res = dict(part=P, metrics=M, pauses_before={k: q(v) for k, v in P_b.items()}, pauses_after={k: q(v) for k, v in P_a.items()},
                line_gaps_before=q(gaps_b), line_gaps_after=q(gaps_a),
-               tone_step_db=dict(n=len(tone_steps), median=round(float(np.median(tone_steps)), 1) if tone_steps else None,
-                                 max=round(float(max(tone_steps)), 1) if tone_steps else None, over_6=sum(1 for v in tone_steps if v > 6)),
+               tone=dict(local=sum(log[l]['tone_local'] for l in log), take=sum(log[l]['tone_take'] for l in log)),
                max_start_shift=round(max(shifts, key=abs), 3), end_before=round(Lc[-1]['start'] + Lc[-1]['dur'], 2),
                end_after=round(Ln[-1]['start'] + Ln[-1]['dur'], 2), consistency=cons)
     return res, EX

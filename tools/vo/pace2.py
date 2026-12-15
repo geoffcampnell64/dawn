@@ -483,7 +483,7 @@ def repace_line(x, W, key, drop_tail_breath):
     B.o(B.pos, end)
     y, o_, n_, splices = B.render()
     src_lev = [tk.level(u) for pc in B.pcs if pc[0] == 'o' for u in (pc[1], pc[2]) if 0.01 < u < end - 0.01]
-    return dict(y=y, o=o_, n=n_, recs=recs, moved=moved, head=head, tk=tk, splices=splices, src_lev=src_lev,
+    return dict(y=y, o=o_, n=n_, recs=recs, pcs=B.pcs, moved=moved, head=head, tk=tk, splices=splices, src_lev=src_lev,
                 carry_lost=carry is not None)
 
 
@@ -675,7 +675,8 @@ def part(root, P, out_root):
         if a > mono[-1][0] and b >= mono[-1][1]: mono.append((a, b))
     json.dump([list(p) for p in mono], open(out / 'warp.json', 'w'))
     for ln, row in zip(lines, rows):
-        row.update(src=ln.get('src'), src_off=ln.get('src_off'), note=ln['note'], anchors=[[round(float(a), 4), round(float(b), 4)] for a, b in zip(ln['o'], ln['n'])], pauses=ln['recs'], splices=ln['splices'], src_cut_levels_db=[round(v, 1) for v in ln['src_lev']],
+        tl = [pc for pc in (ln['tk'].pcs if False else ln.get('pcs', [])) if pc[0] == 't']
+        row.update(tone_local=sum(1 for pc in tl if pc[2] is not None), tone_take=sum(1 for pc in tl if pc[2] is None), src=ln.get('src'), src_off=ln.get('src_off'), note=ln['note'], anchors=[[round(float(a), 4), round(float(b), 4)] for a, b in zip(ln['o'], ln['n'])], pauses=ln['recs'], splices=ln['splices'], src_cut_levels_db=[round(v, 1) for v in ln['src_lev']],
                    carry_lost=ln.get('carry_lost', False))
         log['lines'].append(row)
     log['warp_points'] = len(mono); log['warp_dropped'] = len(pts) - len(mono)
