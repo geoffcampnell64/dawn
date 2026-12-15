@@ -56,3 +56,4 @@ Still open on the page: the ending, the chart fixes as a whole, the text edits, 
 - 15 Dec (Geoff): basalt loupe NOT held over the river shot (HOLD_FULL_LOOP = false: river-to-sea shot kept, ~3 s of the turn); actuator part labels KEPT (LABELS = true); paper highlights that don't pass the phone check accepted (the narration reads them); languages map OK (key 44 % Ethnologue, dots Glottolog, caption says so).
 - 15 Dec: Astra coin Foley (5 segments) back from Geoff -> sfx/foley_v5; mixed into the film at assembly (tools/edit/foley_track.py, assemble_film_v3.sh v3.3, before loudnorm). Film v5 gets it.
 - 15 Dec: Astra crescendo (Section A, 42.375 s) back -> sfx/foley_v5/crescendo.wav, mixed at assembly at SECTION-A + 124.5 s.
+- 15 Dec: Astra mechanical Foley back (panel 10.083 s, actuator 4.75 s) -> sfx/foley_v5/mech_*.wav, mixed at assembly (P4 +76.5 s, SECTION-C +6.5 s). All three Astra runs in for v5.

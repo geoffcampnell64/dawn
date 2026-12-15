@@ -119,3 +119,5 @@ review/astra/astra_run3_mechanical/
 review/astra/crescendo_in/*.wav
 review/astra/crescendo_in/*.flac
 review/astra/crescendo_in/*.mp4
+review/astra/mech_in/**/*.wav
+review/astra/mech_in/**/*.mp4

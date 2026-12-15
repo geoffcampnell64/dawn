@@ -1,0 +1,86 @@
+segment,part,sound,landmark,frame,cue_s,reel_s,measured_s,offset_ms,event_peak_dBFS,stem
+1,eva_front,travel,release,0,0.0,2.0,4.2e-05,0.041667,-44.96,slides
+1,cells,travel,release,0,0.0,2.0,4.2e-05,0.041667,-34.96,slides
+1,eva_back,travel,release,0,0.0,2.0,8.3e-05,0.083333,-46.96,slides
+1,backsheet,travel,release,0,0.0,2.0,6.3e-05,0.0625,-35.96,slides
+1,jbox,travel,release,0,0.0,2.0,8.3e-05,0.083333,-38.96,slides
+1,glass,travel,release,0,0.0,2.0,2.1e-05,0.020833,-26.96,slides
+1,assembly,turning air,start,0,0,2.0,0,0,-61.96,air
+1,eva_front,travel,fastest,1,0.041667,2.041667,0.039563,-2.104167,-44.96,slides
+1,cells,travel,fastest,1,0.041667,2.041667,0.039813,-1.854167,-34.96,slides
+1,eva_back,travel,fastest,1,0.041667,2.041667,0.037979,-3.6875,-46.96,slides
+1,backsheet,travel,fastest,1,0.041667,2.041667,0.037625,-4.041667,-35.96,slides
+1,glass,travel,fastest,1,0.041667,2.041667,0.040771,-0.895833,-26.96,slides
+1,glass,glass clears lip,peak,1,0.041667,2.041667,0.043917,2.25,-24.96,ticks
+1,cells,cell edge,peak,2,0.083333,2.083333,0.083625,0.291667,-37.56,ticks
+1,jbox,travel,fastest,3,0.125,2.125,0.12475,-0.25,-38.96,slides
+1,cells,cell edge,peak,4,0.166667,2.166667,0.166958,0.291667,-39.16,ticks
+1,cells,cell edge,peak,7,0.291667,2.291667,0.292646,0.979167,-41.56,ticks
+1,eva_front,travel,settle,20,0.833333,2.833333,0.832438,-0.895833,-44.96,slides
+1,glass,travel,settle,20,0.833333,2.833333,0.83275,-0.583333,-26.96,slides
+1,cells,travel,settle,24,1.0,3.0,0.999271,-0.729167,-34.96,slides
+1,eva_back,travel,settle,28,1.166667,3.166667,1.165333,-1.333333,-46.96,slides
+1,backsheet,travel,settle,28,1.166667,3.166667,1.165854,-0.8125,-35.96,slides
+1,jbox,travel,settle,32,1.333333,3.333333,1.332417,-0.916667,-38.96,slides
+1,jbox,plastic stop,peak,32,1.333333,3.333333,1.334167,0.833333,-23.96,ticks
+2,cell,travel,release,0,0.0,15.083333,0.000167,0.166667,-32.72,slides
+2,assembly,turning air,start,0,0,15.083333,0,0,-55.72,air
+2,out,travel,release,7,0.291667,15.375,0.291917,0.25,-35.72,slides
+2,cover,travel,release,7,0.291667,15.375,0.292125,0.458333,-32.72,slides
+2,screws,thread release,peak,7,0.291667,15.375,0.292063,0.395833,-37.85,ticks
+2,cover,lip unseats,peak,7,0.291667,15.375,0.292042,0.375,-26.72,ticks
+2,pcb,travel,release,8,0.333333,15.416667,0.334271,0.9375,-40.72,slides
+2,fs,travel,release,9,0.375,15.458333,0.3755,0.5,-36.72,slides
+2,screws,thread release,peak,9,0.375,15.458333,0.375437,0.4375,-35.9,ticks
+2,out,roller contact,peak,9,0.375,15.458333,0.375667,0.666667,-34.72,ticks
+2,cs,travel,release,10,0.416667,15.5,0.417021,0.354167,-38.72,slides
+2,enc,travel,release,10,0.416667,15.5,0.417,0.333333,-39.72,slides
+2,rotor,travel,release,11,0.458333,15.541667,0.458792,0.458333,-32.72,slides
+2,wg,travel,release,12,0.5,15.583333,0.500646,0.645833,-36.72,slides
+2,screws,thread release,peak,12,0.5,15.583333,0.500917,0.916667,-38.7,ticks
+2,stator,travel,release,13,0.541667,15.625,0.542125,0.458333,-34.72,slides
+2,screws,thread release,peak,16,0.666667,15.75,0.667562,0.895833,-37.85,ticks
+2,out,roller contact,peak,18,0.75,15.833333,0.751062,1.0625,-32.72,ticks
+2,cover,travel,fastest,21,0.875,15.958333,0.872708,-2.291667,-32.72,slides
+2,screws,thread release,peak,21,0.875,15.958333,0.87575,0.75,-34.64,ticks
+2,pcb,travel,fastest,22,0.916667,16.0,0.91775,1.083333,-40.72,slides
+2,enc,travel,fastest,23,0.958333,16.041667,0.957792,-0.541667,-39.72,slides
+2,enc,encoder edge,peak,23,0.958333,16.041667,0.958625,0.291667,-28.72,ticks
+2,cell,travel,fastest,24,1.0,16.083333,1.010583,10.583333,-32.72,slides
+2,rotor,travel,fastest,25,1.041667,16.125,1.043583,1.916667,-32.72,slides
+2,rotor,magnetic breakaway,peak,25,1.041667,16.125,1.043333,1.666667,-14.72,ticks
+2,stator,travel,fastest,26,1.083333,16.166667,1.085979,2.645833,-34.72,slides
+2,out,travel,fastest,27,1.125,16.208333,1.119125,-5.875,-35.72,slides
+2,screws,thread release,peak,27,1.125,16.208333,1.125583,0.583333,-37.29,ticks
+2,out,roller contact,peak,27,1.125,16.208333,1.125833,0.833333,-26.72,ticks
+2,out,roller contact,peak,30,1.25,16.333333,1.250333,0.333333,-32.72,ticks
+2,fs,travel,fastest,31,1.291667,16.375,1.296875,5.208333,-36.72,slides
+2,fs,tooth release,peak,31,1.291667,16.375,1.292125,0.458333,-24.72,ticks
+2,fs,tooth release,peak,31.264,1.302667,16.386,1.304292,1.625,-25.64,ticks
+2,fs,tooth release,peak,31.48,1.311667,16.395,1.312146,0.479167,-26.56,ticks
+2,fs,tooth release,peak,31.672,1.319667,16.403,1.320125,0.458333,-27.48,ticks
+2,fs,tooth release,peak,31.84,1.326667,16.41,1.326917,0.25,-28.4,ticks
+2,cs,travel,fastest,32,1.333333,16.416667,1.329896,-3.4375,-38.72,slides
+2,fs,tooth release,peak,32.032,1.334667,16.418,1.335667,1.0,-29.32,ticks
+2,fs,tooth release,peak,32.272,1.344667,16.428,1.345125,0.458333,-30.24,ticks
+2,fs,tooth release,peak,32.584,1.357667,16.441,1.358208,0.541667,-31.16,ticks
+2,fs,tooth release,peak,32.992,1.374667,16.458,1.37575,1.083333,-32.08,ticks
+2,wg,travel,fastest,33,1.375,16.458333,1.370292,-4.708333,-36.72,slides
+2,out,roller contact,peak,37,1.541667,16.625,1.541979,0.3125,-34.72,ticks
+2,wg,travel,settle,45,1.875,16.958333,1.874354,-0.645833,-36.72,slides
+2,wg,wave generator stop,peak,45,1.875,16.958333,1.875813,0.8125,-31.72,ticks
+2,stator,travel,settle,46,1.916667,17.0,1.915812,-0.854167,-34.72,slides
+2,rotor,travel,settle,48,2.0,17.083333,1.999,-1.0,-32.72,slides
+2,out,roller contact,peak,48,2.0,17.083333,2.000333,0.333333,-36.72,ticks
+2,cs,travel,settle,49,2.041667,17.125,2.040979,-0.6875,-38.72,slides
+2,enc,travel,settle,49,2.041667,17.125,2.040688,-0.979167,-39.72,slides
+2,cell,travel,settle,50,2.083333,17.166667,2.0825,-0.833333,-32.72,slides
+2,cover,travel,settle,50,2.083333,17.166667,2.0825,-0.833333,-32.72,slides
+2,pcb,travel,settle,50,2.083333,17.166667,2.0825,-0.833333,-40.72,slides
+2,cell,battery seat,peak,50,2.083333,17.166667,2.084271,0.9375,-18.72,ticks
+2,fs,travel,settle,61,2.541667,17.625,2.540833,-0.833333,-36.72,slides
+2,fs,spline settles,peak,61,2.541667,17.625,2.541958,0.291667,-34.72,ticks
+2,out,roller contact,peak,64,2.666667,17.75,2.666979,0.3125,-39.72,ticks
+2,out,roller contact,peak,87,3.625,18.708333,3.625188,0.1875,-42.72,ticks
+2,out,travel,settle,108,4.5,19.583333,4.499083,-0.916667,-35.72,slides
+2,out,roller contact,peak,108,4.5,19.583333,4.500312,0.3125,-38.72,ticks
