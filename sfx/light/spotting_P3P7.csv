@@ -160,7 +160,6 @@ P3B,265.93,0.4,cancer cure sliver (+2-3 years) lands,dot_pop,-9,y,render
 P3B,267.76,1.8,"""+15 years"" grows on the end of the life",bar_rise,-9,y,render; long under speech: keep it soft (auto -9)
 P3B,271.11,0.6,Gap Ruler appears below,chart_draw,-12,y,render
 P3B,272.89,0.9,payoff marker lands after 2040,pen_tick,-6,y,render
-P3B,274.31,0.6,"chart clears to its axis, which slides toward the Part Four ruler",card_out,-12,y,render; ends before the coin Foley at 276.2
 P4,5.00,4.6,power lines and plants clip,-,,y,broll; —
 P4,9.78,3.0,the race: chips build fast while the gas plant bar crawls,bar_rise,-9,y,render
 P4,10.76,0.5,chips row completes,pen_tick,-12,y,render
@@ -490,7 +489,7 @@ P7,203.87,0.6,Part Six's CO2 chart returns,card_in,-12,y,render
 P7,204.44,1.4,time axis zooms out to 2300,air_whoosh_long,-9,y,render
 P7,205.76,1.5,drawdown range drawn back to 350 ppm over 100-250 years,chart_draw,-9,y,render
 P7,207.63,6.6,another world (still),-,,y,broll; —
-P7,214.22,8.5,"P1-002's night side: dawn sweeps across the lights (render, left quiet on purpose)",-,,y,broll; —
+P7,214.22,8.5,P1-002's night side: the dawn sweeps across the lights,-,,y,render; left silent on purpose: the close (music only); sound plan gives night Earth only a low airy tone
 P7,222.69,6.8,newborn,-,,y,broll; —
 P7,229.52,4.4,shared meal,-,,y,broll; —
 P7,233.91,1.8,European Parliament voting (photo),-,,y,broll; —
