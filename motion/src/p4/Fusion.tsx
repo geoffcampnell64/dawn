@@ -14,10 +14,11 @@ import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remoti
 import * as THREE from 'three';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {INKS} from '../abstract/Neural';
-import {Clip, FPS, H, RECEDE, SRC_Y, STEEL, SimTag, Source, W, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
+import {Clip, FPS, H, SRC_Y, STEEL, SimTag, Source, W, cue, fade, hash, lerp, smooth, snap, u01, useT} from './kit';
 import {F12_PLASMA} from './supplied';
+import {SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 
-const Src: React.FC<{t: string; hold?: boolean}> = ({t, hold = false}) => <g opacity={hold ? 1 : RECEDE(useCurrentFrame() / FPS)}><Tag x={110} y={SRC_Y} t={t} size={17} c={K.mist} mono /></g>;   // E1: recedes
+const Src: React.FC<{t: string; hold?: boolean}> = ({t, hold = false}) => <g opacity={SOURCE_TYPE.opacity * (hold ? 1 : SOURCE_RECEDE(useCurrentFrame() / FPS))}><Tag x={110} y={SRC_Y} t={t} size={SOURCE_TYPE.fontSize} c={K.mist} mono /></g>;   // E1: recedes; v8: faint small type (lib/Credit)
 
 export const Hot: React.FC = () => {
   const s = useT(), tP = cue('L101', 'many'), tS = cue('L101', "Sun's");
@@ -39,7 +40,8 @@ export const Hot: React.FC = () => {
         <Tag x={x - 130} y={yv(15) + 9} t="the Sun's core: ~15" size={28} anchor="end" c="#FFFFFF" />
         <Tag x={x - 130} y={(yv(15) + yv(150)) / 2} t="×10" size={48} anchor="end" c="#FFFFFF" /></g>
     </g></Svg>
-    <Source t={`${F12_PLASMA.caption} · Sun's core ≈ 15 million °C (NASA) · tokamak plasmas ≈ 150 million °C (ITER Organization)`} plate />
+    {/* v8 credits (audit H14): the picture label (F12_PLASMA.caption) dropped; the data stays */}
+    <Source t="Sun's core ≈ 15 million °C (NASA) · tokamak plasmas ≈ 150 million °C (ITER Organization)" plate />
   </AbsoluteFill>;
 };
 

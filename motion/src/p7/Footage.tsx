@@ -12,7 +12,7 @@ import {CapShade, Caption, Clip, FPS, H, Lab, Label, Push, Shade, Still25, W, WH
 export const Gas: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Still25 src="p7/gas.jpg" push={0} drift={[0, 0]} aspect={4 / 3} />{/* visual tells G2: held dead */}<CapShade />
-    <Caption t="A natural-gas combined-cycle power plant (Wikimedia Commons, 'A view from a natural gas combined cycle power plant', CC BY-SA 4.0)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
+    {/* v8 credits (audit K1): the Commons photo credit removed (it is in the description) */}
   </AbsoluteFill>;
 };
 
@@ -30,7 +30,7 @@ export const Units: React.FC<{at: number}> = ({at}) => {
 export const Er2: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Clip src="p7/er2.mp4" push={0} origin="45% 55%" /><CapShade />
-    <Caption t="NASA ER-2 high-altitude aircraft on the apron, NASA Armstrong, Palmdale (AFRC2023-13906, public domain)" o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} plate />
+    <Caption credit t="NASA" o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} />{/* v8 credits (audit K2): trimmed, bottom-left */}
   </AbsoluteFill>;
 };
 
@@ -49,7 +49,7 @@ export const Market: React.FC<{at: number}> = ({at}) => {
 export const Grid: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Still25 src="p7/lineman.jpg" push={0.07} drift={[0.02, -0.006]} /><CapShade />
-    <Caption t="A WAPA lineman restoring power lines in Puerto Rico after Hurricane Maria, 2017 (US Department of Energy, public domain)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
+    <Caption credit t="US Department of Energy" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />{/* v8 credits (audit K4): trimmed, bottom-left */}
   </AbsoluteFill>;
 };
 
@@ -93,8 +93,9 @@ export const Whale: React.FC<{at: number}> = ({at}) => {
         return x < W - 100 ? <line key={i} x1={x} x2={x} y1={800 - 40 * Math.exp(-age * 3)} y2={800 + 40 * Math.exp(-age * 3) + 6} stroke={WHITE} strokeWidth={3} opacity={0.55 + 0.45 * Math.exp(-age * 2)} /> : null; })}
       <line x1={110} x2={W - 100} y1={803} y2={803} stroke={WHITE} strokeOpacity={0.25 * fade(t, clicks - 0.3, clicks)} />
     </svg>
-    <Caption t={t < eyeEnd ? 'A sperm whale, with its own sound: its clicks (David Trescot, Wikimedia Commons, CC BY-SA 3.0) · decoding: Project CETI (Sharma et al. 2024)'
-      : 'A sperm whale and her calf, Dominica · coda type: Gero et al. 2016'} o={fade(t, at + 0.2, at + 0.7)} since={t < eyeEnd ? t - at - 0.2 : t - eyeEnd} plate />
+    {/* v8 credits (audit K8, K9): the footage credits are in the description; the papers stay */}
+    <Caption t={t < eyeEnd ? 'decoding: Project CETI (Sharma et al. 2024)'
+      : 'coda type: Gero et al. 2016'} o={fade(t, at + 0.2, at + 0.7)} since={t < eyeEnd ? t - at - 0.2 : t - eyeEnd} plate />
   </AbsoluteFill>;
 };
 
@@ -104,7 +105,7 @@ export const EpicMoon: React.FC<{at: number}> = ({at}) => {
   const u = easeInOut(u01(t, at, at + 5));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <Img src={staticFile('p7/epic_moon.jpg')} style={{position: 'absolute', width: 1440, height: 1440, left: 960 - 720 + lerp(40, -20, u), top: 540 - 720 + lerp(10, -10, u), transform: `scale(${lerp(0.9, 1.0, u)})`}} />
-    <Caption t="The far side of the Moon crossing the Earth, NASA/NOAA DSCOVR EPIC, 16 July 2015 (public domain)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
+    <Caption credit t="NASA / NOAA DSCOVR" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />{/* v8 credits (audit K10): trimmed, bottom-left */}
   </AbsoluteFill>;
 };
 
@@ -114,13 +115,14 @@ export const EpicMoon: React.FC<{at: number}> = ({at}) => {
 // wide crater, F21 41.3-47.7 s (motion/public/p7/lcrt_take.mp4, fps=24, the P6 true-black grade; docs/sources_P7.md): the wires
 // fan out across the crater under "shielded from Earth's radio noise", and the wire-mesh dish rises out of the crater under
 // "listen for the era before the first stars" (~F21 45.5 s). The "CONCEPT" tag holds throughout, so the telescope never reads as built.
-const LCRT_CREDIT = 'Concept animation: NASA/JPL-Caltech · Lunar Crater Radio Telescope (LCRT), a NASA Innovative Advanced Concepts study; not yet built';
+// v8 credits (audit K11): trimmed, bottom-left; the "concept" disclosure stays
+const LCRT_CREDIT = 'Concept animation: NASA/JPL-Caltech · not yet built';
 const Concept: React.FC<{o: number}> = ({o}) => <Lab x={110} y={124} t="CONCEPT · Lunar Crater Radio Telescope (NASA/JPL)" size={24} mono c="#E8DCCB" o={o} shadow />;
 export const Lcrt: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Clip src="p7/lcrt_take_s24.mp4" push={0} origin="50% 56%" />{/* 6.42 s take, 6.70 s shot: no held last frame */}<CapShade />
     <Concept o={fade(t, at + 0.1, at + 0.5)} />
-    <Caption t={LCRT_CREDIT} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} plate />
+    <Caption credit t={LCRT_CREDIT} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} />
   </AbsoluteFill>;
 };
 
@@ -128,7 +130,7 @@ export const Lcrt: React.FC<{at: number}> = ({at}) => {
 export const Dextre: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Still25 src="p7/dextre.jpg" push={0} drift={[0, 0]} aspect={1.5} />{/* visual tells G2: held dead */}<CapShade />
-    <Caption t="Canadarm2 and Dextre, the station's robot arm and hand, above Cambodia at night, NASA ISS (iss073e0695937, 2025, public domain)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
+    <Caption credit t="NASA / ISS" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />{/* v8 credits (audit K12): trimmed, bottom-left */}
   </AbsoluteFill>;
 };
 
@@ -136,7 +138,7 @@ export const Dextre: React.FC<{at: number}> = ({at}) => {
 export const Wasp: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill><Clip src="p7/wasp_s24.mp4" push={0.03} origin="70% 40%" />{/* 5.0 s clip, 5.11 s shot */}
-    <Caption t="JWST transmission spectrum of the exoplanet WASP-39b: water and carbon dioxide (NASA/ESA/CSA, STScI; Espinoza et al., Nature 2024; NASA SVS 14947)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} plate />
+    <Caption credit t="NASA/ESA/CSA, STScI · Espinoza et al., Nature 2024" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />{/* v8 credits (audit K13): trimmed, bottom-left */}
   </AbsoluteFill>;
 };
 
@@ -183,6 +185,6 @@ export const Meal: React.FC<{at: number}> = ({at}) => {
 export const Chamber: React.FC<{at: number; src: string; credit: string; still?: boolean}> = ({at, src, credit, still}) => {
   const t = useT(at);
   return <AbsoluteFill>{still ? <Still25 src={src} push={0.05} drift={[0.015, 0.003]} aspect={1.5} /> : <Clip src={src} push={0} />}<CapShade />
-    <Caption t={credit} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} plate />
+    <Caption credit t={credit} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} />{/* v8 credits: a picture credit, bottom-left */}
   </AbsoluteFill>;
 };

@@ -323,3 +323,26 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Part Six, L127 heat forecasts (P6-009): coded explainer; model mesh after GraphCast (Lam et al., Science 2023); coastlines Natural Earth via world-atlas; the Phoenix street grid is drawn, not mapped.
 - Part Six, L131 thin section (P6-020b): F04 basalt thin section under crossed polars, the whole 12 s · Geoff's supplied clip.
 - Part Seven, L141 languages key: endangered share, Ethnologue (SIL International), about 44 % of living languages; dots Glottolog 5.4 AES (CC BY 4.0).
+
+## v8 on-screen credits (15 Dec, Geoff's note 2, option B: picture credits moved off screen or trimmed to the agency name)
+- Part One, the I. J. Good quotation card: I. J. Good, "Speculations Concerning the First Ultraintelligent Machine", Advances in Computers 6 (1965)
+- Part Two A, drone swarm: Perdix swarm demonstration, China Lake, 25 Oct 2016: US DoD (DVIDS 103983712), public domain
+- Part Two A, uncrewed aircraft landing: NASA AV-6 Global Hawk: NASA (ARC-20130816-AAV3521), public domain
+- Part Two B, L47: US Department of Commerce, Herbert C. Hoover Building, Washington: Tony Webster, CC BY 2.0, via Wikimedia Commons
+- Part Two B, L47: The Pentagon, 15 May 2023: DoD photo, US Air Force Staff Sgt. John Wright
+- Part Two B, chip: NVIDIA H100: 极客湾 Geekerwan, CC BY 3.0, via Wikimedia Commons
+- Part Two B, L53 "securing model weights": Frontier supercomputer: Oak Ridge National Laboratory, CC BY 2.0, via Wikimedia Commons
+- Part Two B, L53 "protecting whistleblowers": California State Capitol, Sacramento: Andre m, CC BY-SA 3.0, via Wikimedia Commons
+- Part Two B, L53 "nuclear launch decisions": Missile launch control centre, Minot AFB, 2 Nov 2012: DoD photo, Erin A. Kirk-Cuomo, public domain
+- Part Two B, L59 Alaska: Downtown Juneau, Alaska from the Goldbelt Tram: Cullen328, CC BY-SA 4.0, via Wikimedia Commons
+- Part Three A, quantum computing: Dilution refrigerator: UCL London Centre for Nanotechnology, CC BY 2.0
+- Part Three A, brain-computer interfaces: Willett et al. 2023, Nature, Supplementary Video 1, CC BY 4.0; Lorach et al. 2023, Nature, Supplementary Video, CC BY 4.0
+- Part Three B, L75 malaria: Red blood cell infected with malaria parasites, SEM: NIAID, public domain
+- Part Three B, tuberculosis: Mycobacterium tuberculosis, SEM: CDC PHIL / Janice Carr, public domain
+- Part Three B, cervical cancer: Vaccination in Odisha, India: DFID, CC BY-SA 2.0, via Wikimedia Commons
+- Part Three B, L83 firsts: Human liver tissue, H&E: Mikael Häggström, CC0, via Wikimedia Commons; Human pancreatic islet: Afferent, CC BY-SA 3.0, via Wikimedia Commons; HIV on an H9 T cell: NIH, public domain; Cancer cells: Dr. Cecil Fox, National Cancer Institute, public domain
+- Part Seven, gas power plant: A view from a natural gas combined cycle power plant: [author per the Commons page, to confirm], CC BY-SA 4.0, via Wikimedia Commons
+- Part Seven, high-altitude aircraft: NASA ER-2, NASA Armstrong (AFRC2023-13906), public domain
+- Part Seven, grid repair: WAPA lineman, Puerto Rico 2017: US Department of Energy, public domain
+- Part Seven, telescopes and the far side: Far side of the Moon crossing the Earth, 16 Jul 2015: NASA/NOAA DSCOVR EPIC, public domain; Canadarm2 and Dextre: NASA, iss073e0695937, public domain; WASP-39b spectrum: NASA/ESA/CSA, STScI, NASA SVS 14947
+- Part Seven, the chamber votes: European Parliament plenary vote, Strasbourg, Sept 2024: © European Union 2024, Source: EP, CC BY 2.0, via Wikimedia Commons

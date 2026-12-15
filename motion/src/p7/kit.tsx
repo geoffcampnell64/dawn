@@ -10,6 +10,7 @@ import wordsJson from '../../../vo/P7/words.json';
 import W7pts from '../../../vo/P7/warp.json';
 import {makeWarp} from '../lib/warp';
 import {onScreen} from '../credits';
+import {Credit, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
@@ -76,10 +77,12 @@ export const cueAfter = (L: string, ws: string[], t0: number, fallback: number, 
 // text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
 // first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
 export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
-export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110, hold = false, since, plate = false}) => {
-  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(since ?? f / FPS, plate);
-  return <div style={{position: 'absolute', left, top, maxWidth: 1640, fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o * k,
-    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>;
+// v8 credits (option B, 15 Dec): same faint small type as lib/Credit (60 %, receding to 45 %), no box; `credit` = a picture
+// credit (photo, footage, agency): bottom-left in lib/Credit.
+export const Caption: React.FC<{t: string; o?: number; c?: string; top?: number; left?: number; hold?: boolean; since?: number; plate?: boolean; credit?: boolean}> = ({t, o = 1, c = '#C9C2B6', top = 180, left = 110, hold = false, since, credit = false}) => {
+  const f = useCurrentFrame(), k = hold ? 1 : SOURCE_RECEDE(since ?? f / FPS);
+  if (credit) return <Credit t={t} o={o} since={since} />;
+  return <div style={{position: 'absolute', left, top, maxWidth: 1640, ...SOURCE_TYPE, lineHeight: 1.35, color: c, opacity: SOURCE_TYPE.opacity * o * k}}>{onScreen(t)}</div>;
 };
 // a direct label on footage (narrator voice). G9: top-left, where the titles sit (x 110, y 64); `y` kept for old calls, ignored
 export const Label: React.FC<{t: string; o?: number; y?: number; size?: number}> = ({t, o = 1, size = 40}) => (

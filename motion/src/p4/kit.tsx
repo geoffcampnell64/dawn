@@ -8,6 +8,7 @@ import {Parallax} from '../parallax/Parallax';
 import P4_WORDS from '../../../vo/P4/words.json';
 import P4_LINES from '../../../vo/P4/lines.json';
 import {onScreen} from '../credits';
+import {Credit, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 import {SimTag as SimTagLib} from '../lib/SimTag';
 import {EMBER, lut} from '../lib/thermal';
 
@@ -49,18 +50,21 @@ export const useT2 = () => twos(useCurrentFrame() / FPS) + React.useContext(Shot
 // text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
 // first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
 export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
-export const Source: React.FC<{t: string; c?: string; hold?: boolean; since?: number; plate?: boolean}> = ({t, c = '#C9C2B6', hold = false, since, plate = false}) => {
-  const f = useCurrentFrame(), s = since ?? f / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s, plate));
-  return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1700, fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: c, opacity: 0.9 * o,
-    textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>{onScreen(t)}</div>;
+// v8 credits (option B, 15 Dec): same faint small type as lib/Credit (60 %, receding to 45 %), no box; `credit` = a picture
+// credit (photo, footage, agency): bottom-left in lib/Credit.
+export const Source: React.FC<{t: string; c?: string; hold?: boolean; since?: number; plate?: boolean; credit?: boolean}> = ({t, c = '#C9C2B6', hold = false, since, credit = false}) => {
+  const f = useCurrentFrame(), s = since ?? f / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : SOURCE_RECEDE(s));
+  if (credit) return <Credit t={t} since={since} />;
+  return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1700, ...SOURCE_TYPE, lineHeight: 1.35, color: c, opacity: SOURCE_TYPE.opacity * o}}>{onScreen(t)}</div>;
 };
 // 14 Dec labels audit (Geoff's D14): the big explainer Label and its bottom gradient are gone from Part Four (every one repeated the
 // narration). What is kept is real context the picture and narration do not give (where it is, what it is): a small line in the
 // source-caption style, top-left, landing on its word and leaving before `until`. No backdrop (a text shadow only).
+// v8 (audit N1): the text runs through onScreen(), so "generated still" can never reach the screen.
 export const Context: React.FC<{at: number; t: string; until?: number}> = ({at, t, until = 1e9}) => {
   const s = useT(), o = fade(s, at - 0.1, at + 0.35) * (1 - fade(s, until - 0.4, until));
   return <div style={{position: 'absolute', left: 64, top: 40, maxWidth: 1500, fontFamily: F_MACHINE, fontSize: 22, lineHeight: 1.35, color: '#E2DCD3', opacity: 0.95 * o,
-    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.6)'}}>{t}</div>;
+    textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.6)'}}>{onScreen(t)}</div>;
 };
 
 // real footage (already trimmed and graded to the look by ffmpeg): slow push, optional slow drift

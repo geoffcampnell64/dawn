@@ -10,6 +10,7 @@ import {F_MACHINE, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {cueIn} from './spoken';
 import {onScreen} from '../credits';
+import {Credit, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 
 export {INKS};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -58,10 +59,15 @@ export const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: u
 // text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
 // first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
 export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(lin(sec, 3.5, 4.5));
-export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o: o0 = 1, y = 34, under = false, top = false, maxW, hold = false, since, plate = false}) => { const f = useCurrentFrame(), o = o0 * (hold ? 1 : RECEDE(since ?? f / FPS, plate)); return (
-  <div style={under ? {position: 'absolute', right: 56, top: 82, maxWidth: maxW ?? 1100, textAlign: 'right', padding: '3px 8px', background: 'rgba(0,0,0,0.72)', borderRadius: 3, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
-    : top ? {position: 'absolute', left: 110, top: 184, maxWidth: maxW ?? W - 174, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
-    : {position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>); };
+// v8 credits (option B, 15 Dec): same faint small type as lib/Credit (60 %, receding to 45 %), no box; `credit` = a picture
+// credit (photo, footage, agency): bottom-left in lib/Credit.
+// The `under` line keeps its place top-right but loses its grey box (rgba 0.72).
+export const Caption: React.FC<{t: string; o?: number; y?: number; under?: boolean; top?: boolean; maxW?: number; hold?: boolean; since?: number; plate?: boolean; credit?: boolean}> = ({t, o: o0 = 1, y = 34, under = false, top = false, maxW, hold = false, since, credit = false}) => { const f = useCurrentFrame(), o = SOURCE_TYPE.opacity * o0 * (hold ? 1 : SOURCE_RECEDE(since ?? f / FPS));
+  if (credit) return <Credit t={t} o={o0} since={since} />;
+  return (
+  <div style={under ? {position: 'absolute', right: 56, top: 82, maxWidth: maxW ?? 1100, textAlign: 'right', ...SOURCE_TYPE, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
+    : top ? {position: 'absolute', left: 110, top: 184, maxWidth: maxW ?? W - 174, ...SOURCE_TYPE, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}
+    : {position: 'absolute', left: 64, bottom: y, maxWidth: W - 128, ...SOURCE_TYPE, lineHeight: 1.35, color: MIST, opacity: o, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>); };
 
 // ---- the living ink web: nodes scattered in a region (rects), drifting, snapping each epoch; links form and break ----
 export type LiveWeb = {x: Float32Array; y: Float32Array; c: Uint8Array; ph: Float32Array; cl: Int32Array; nb: Int32Array; n: number};

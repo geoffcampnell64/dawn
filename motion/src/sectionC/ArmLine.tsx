@@ -22,6 +22,8 @@ import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {cue, useT} from '../sectionB/kit';
 import {fk, poseAt} from './armRig';
 import {CamP, EMBER, H2CAM, HUM, MINT, MIST, STEEL_L, WHITE, YELLOW, camOf, floorGrid, humStadium} from './stadium';
+import {onScreen} from '../credits';
+import {SOURCE_TYPE} from '../lib/Credit';
 
 const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -40,8 +42,9 @@ const L: React.FC<{x: number; y: number; t: React.ReactNode; a: number; size?: n
       fontFamily: mono ? F_MACHINE : F_NARRATOR, fontWeight: mono ? 400 : 300, fontStretch: mono ? undefined : '125%', fontSize: size, color: c, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{t}</div>;
 // QA 12 Dec (G9): the source line is the third line of the title block, top-left (was bottom-left, in the subtitle band); it wraps
 // before the footage window (x >= 1190) and the stadium's labels
+// v8 credits (option B, 15 Dec): same place, the faint small type of lib/Credit (60 %, soft shadow), through onScreen()
 const Cap: React.FC<{t: string; a?: number}> = ({t, a = 1}) =>
-  <div style={{position: 'absolute', left: 110, top: 184, maxWidth: 1040, opacity: a, fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: MIST, whiteSpace: 'pre-wrap'}}>{t}</div>;
+  <div style={{position: 'absolute', left: 110, top: 184, maxWidth: 1040, ...SOURCE_TYPE, opacity: SOURCE_TYPE.opacity * a, lineHeight: 1.35, color: MIST, whiteSpace: 'pre-wrap'}}>{onScreen(t)}</div>;
 const Lead: React.FC<{pts: [number, number][]; a: number; dot?: string}> = ({pts, a, dot}) => a <= 0 ? null :
   <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: a}}>
     <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke="rgba(245,230,222,0.35)" strokeWidth={1.5} />
@@ -186,7 +189,7 @@ export const ArmLine: React.FC<{t0: number}> = ({t0}) => {
       <OffthreadVideo src={staticFile('sectionC/c04_line.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.08) saturate(0.82) brightness(0.8)'}} />
     </div>
     <L x={1190} y={492} t="a real line · car body welding" a={fadeIn(T, c5 + 1.2)} size={20} mono c={STEEL_L} />
-    <Cap t={'IFR World Robotics 2026: 5.08 million industrial robots in operation (end 2025) · 5.08 M × 3 m = 15,240 km (spacing and stations illustrative) · KUKA KR 10 R1420 (recoloured) · footage: car body shop'} a={fadeIn(T, c5 + 1.2, 0.5)} />
+    <Cap t={'IFR World Robotics 2026: 5.08 million industrial robots in operation (end 2025) · 5.08 M × 3 m = 15,240 km (spacing and stations illustrative) · KUKA KR 10 R1420 (recoloured)'} a={fadeIn(T, c5 + 1.2, 0.5)} />
   </AbsoluteFill>;
 };
 

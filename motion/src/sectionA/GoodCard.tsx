@@ -10,7 +10,7 @@
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
 import '@fontsource-variable/newsreader/opsz.css';
-import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
+import {easeInOut, FPS} from '../lib/theme';
 import {HandHighlight} from '../lib/handHighlight';
 import {compClock} from './warpA';
 
@@ -49,7 +49,6 @@ export const GoodCard: React.FC = () => {
   const a = PAGE.rot * Math.PI / 180, dx = c.x - PW / 2, dy = c.y - PH / 2;        // the camera's page point on the stage, with the page's tilt
   const sx = PAGE.x + PW / 2 + dx * Math.cos(a) - dy * Math.sin(a), sy = PAGE.y + PH / 2 + dx * Math.sin(a) + dy * Math.cos(a);
   const hl = (Math.floor(s * FPS / 2 + 1e-6) * 2 / FPS - HL0) / (HL1 - HL0);   // C4: the sweep on twos
-  const capO = clamp01((s - 0.2) / 0.5);
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translate(${960 - sx * c.k}px, ${540 - sy * c.k}px) scale(${c.k})`, transformOrigin: '0 0'}}>
       <div style={{position: 'absolute', left: PAGE.x, top: PAGE.y, width: PW, height: PH, transform: `rotate(${PAGE.rot}deg)`, background: '#F1ECE0',
@@ -77,8 +76,7 @@ export const GoodCard: React.FC = () => {
       </div>
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
-    <div style={{position: 'absolute', left: 52, top: 30, padding: '7px 12px', background: 'rgba(0,0,0,0.78)', borderRadius: 3, fontFamily: F_MACHINE, fontSize: 19,
-      lineHeight: 1.35, color: '#C9C2B6', opacity: capO}}>
-      QUOTATION CARD · typeset, not a facsimile · I. J. Good, Advances in Computers 6 (1965), p. 33</div>
+    {/* v8 credits (audit A7): the grey source chip is cut; the card's own typeset footer cites Good (1965), and the full citation is in
+        the description */}
   </AbsoluteFill>;
 };

@@ -18,6 +18,7 @@ import dots from './europe_dots_v2.json';
 import terr from './terrain.json';
 import routes from './routes.json';
 import {DAY, DayTitle, EMB, H, HEAT, SOL, SRC_Y, SimTag, W, cue, fade, hash, lerp, smooth, snap, twos, u01, useT} from './kit';
+import {SOURCE_TYPE} from '../lib/Credit';
 
 const borders = mesh(countries50 as never, (countries50 as never as {objects: {countries: never}}).objects.countries) as never;
 const land = feature(countries50 as never, (countries50 as never as {objects: {land?: never; countries: never}}).objects.countries) as never;
@@ -153,7 +154,7 @@ export const Forecast: React.FC = () => {
     </Svg>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(36,54,74,0.82) 0px, rgba(36,54,74,0.6) 200px, rgba(36,54,74,0) 280px)'}} />
     <DayTitle t="Balancing the grid" sub="Europe, one day · illustrative network" c="#FFFFFF" c2="#E6EDF4" />
-    <Svg><Tag x={110} y={SRC_Y} t="Map: Natural Earth · demand texture: NASA night lights · network, solar farms and weather illustrative · flows: DC power-flow solution" size={17} c="#EDF2F7" mono /></Svg>
+    <Svg><g opacity={SOURCE_TYPE.opacity}><Tag x={110} y={SRC_Y} t="Map: Natural Earth · demand texture: NASA night lights · network, solar farms and weather illustrative · flows: DC power-flow solution" size={SOURCE_TYPE.fontSize} c="#EDF2F7" mono /></g></Svg>
   </AbsoluteFill>;
 };
 
@@ -286,7 +287,7 @@ export const Route: React.FC = () => {
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${DAY.paper} 0px, ${DAY.paper} 222px, rgba(239,234,224,0) 236px)`}} />
     <DayTitle t="A new power line" sub={tilt > 0.5 ? 'SunZia country, New Mexico to Arizona · 3D, heights ×7' : 'SunZia, New Mexico to Arizona · terrain from SRTM'} />
     <SimTag at={C.super} light />
-    <Svg><Tag x={110} y={SRC_Y} t="Terrain: SRTM (AWS Terrain Tiles) · SunZia: proposed 2006 (BLM), construction 2023 · candidate routes: least-cost paths over the real slopes · AI survey: simulation" size={17} c={DAY.mute} mono /></Svg>
+    <Svg><g opacity={SOURCE_TYPE.opacity}><Tag x={110} y={SRC_Y} t="Terrain: SRTM (AWS Terrain Tiles) · SunZia: proposed 2006 (BLM), construction 2023 · candidate routes: least-cost paths over the real slopes · AI survey: simulation" size={SOURCE_TYPE.fontSize} c={DAY.mute} mono /></g></Svg>
   </AbsoluteFill>;
 };
 // the locator: the US-Mexico border region, Arizona and New Mexico outlined, the shot's frame boxed
@@ -358,7 +359,7 @@ export const Supergrid: React.FC = () => {
   </Svg>
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${DAY.paper} 0px, ${DAY.paper} 215px, rgba(239,234,224,0) 250px)`}} />
     <DayTitle t="Continental supergrids" sub="Europe and Asia" />
-    <Svg><Tag x={110} y={SRC_Y} t="Map: Natural Earth · in service: European interconnectors, China's and India's ultra-high-voltage DC lines · endpoints approximate · dashed: illustrative routes" size={17} c={DAY.mute} mono /></Svg>
+    <Svg><g opacity={SOURCE_TYPE.opacity}><Tag x={110} y={SRC_Y} t="Map: Natural Earth · in service: European interconnectors, China's and India's ultra-high-voltage DC lines · endpoints approximate · dashed: illustrative routes" size={SOURCE_TYPE.fontSize} c={DAY.mute} mono /></g></Svg>
     <SimTag at={C.join} light />
   </AbsoluteFill>;
 };

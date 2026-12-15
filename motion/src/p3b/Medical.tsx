@@ -104,7 +104,9 @@ export const BodyReal: React.FC<{opt: 'a' | 'b' | 'c'}> = ({opt}) => {
     </svg>
     <Head t="" sub="measured solid · forecast dashed" o={fade(s, 240.2, 240.6) * (1 - photo)} />
     <ForecastTag at={245.0} />   {/* whole-body trials are an expert forecast (decisions_20261214_text.md §3) */}
-    <Source t={`Fundus photograph: National Eye Institute, NIH, public domain · ${m.src} · the reset: illustrative`} under />
+    {/* v8 credits (audit G32): the agency picture credit bottom-left; the note stays (BodyParts3D is in the description) */}
+    <Source t="the reset: illustrative" under />
+    <Source credit t="Fundus: National Eye Institute" />
   </AbsoluteFill>;
 };
 
@@ -142,6 +144,6 @@ export const HeartStrokeReal: React.FC = () => {
       opacity: cO * mark}}>brain starved<br />of blood</div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 818, textAlign: 'center', opacity: tot, fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '125%', fontSize: 40, color: PAPER}}>
       16 million a year together: the biggest killers<span style={{fontFamily: F_MACHINE, fontSize: 22, color: EMBER, opacity: bp}}>{'   ·   much of it from high blood pressure'}</span></div>
-    <Source t="Real patient images, credits in the description · deaths: WHO Global Health Estimates 2021" />
+    <Source t="deaths: WHO Global Health Estimates 2021" />{/* v8 credits (audit G20): the pointer dropped */}
   </AbsoluteFill>;
 };

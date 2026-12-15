@@ -2,7 +2,9 @@
 // video description (docs/description_credits.md). NASA/agency and data sources stay on screen.
 // Geoff, 11 Dec: "generated still" never appears on screen.
 // A caption is split on " · " / newlines; any segment that mentions Pixabay is dropped (its description too).
+// v8 (Geoff, 15 Dec): photo and footage licence credits go to the description too. Safety net: any segment naming Wikimedia
+// Commons, "photo:" or Flickr is dropped, so they cannot come back. Not "CC BY" alone: data sources carry it (Epoch AI, Glottolog).
 export const onScreen = (t: unknown): string => {
   if (typeof t !== 'string') return t as string;
-  return t.split(/\s+·\s+|\n/).filter((p) => !/pixabay|supplied footage|generated (still|image|plate)/i.test(p)).join(' · ').trim();
+  return t.split(/\s+·\s+|\n/).filter((p) => !/pixabay|supplied footage|generated (still|image|plate)|wikimedia commons|\bphoto:|flickr/i.test(p)).join(' · ').trim();
 };

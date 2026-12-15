@@ -40,7 +40,7 @@ const SHOTS: Shot[] = [
   // L75 "Malaria kills around six hundred thousand people a year. A single-dose cure arrives around 2030 ... a vaccine ... ninety percent"
   {at: 0, end: 12.1, el: () => <><Still25 img="p3b/rbc_sem.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}
     <SimTag at={3.95} />
-    <Source t="Red blood cell infected with malaria parasites, scanning electron micrograph · NIAID, public domain" plate /></>},
+    <Source credit t="NIAID" />{/* v8 credits (audit G1): trimmed to the agency, bottom-left */}</>},
   // "Projects like Debug ... raise mosquitoes by the million, sort out the males with machine vision ... shrinks with every generation."
   {at: 12.1, end: 22.7, el: (at) => <Sorting at={at} />},
   // "Aimed at the mosquitoes that carry malaria and run by AI from rearing to release, the method pushes the disease back one region at a time."
@@ -59,7 +59,7 @@ const SHOTS: Shot[] = [
   {at: 55.05, end: 58.75, el: () => <Antibiotics />},
   // L77 "Ordinary care changes even more. The world is short around eleven million health workers ..."
   {at: 58.75, end: TELE_AT, el: () => <><Clip src="p3b/clinic_s24.mp4" from={0} push={0} />{/* 0.95 -> 0.93: the paced shot (11.37 s) outlasted the 10.72 s source */}
-    <Source t="A busy clinic · Pixabay video 83596 (tomalauphi)" plate /></>},
+    {/* v8 credits (audit G9): descriptor removed; Pixabay 83596 is in the description */}</>},
   // "By 2030, anyone with a phone also has access to advanced telehealth ... remember every detail of a person's history." Options A+B
   // combined (docs/telehealth_options.md, Chosen: A+B): the literature at scale + six records, each normal, a kidney drift across them
   {at: TELE_AT, end: NIGHT_AT, el: (at) => <Telehealth at={at} />},
@@ -70,14 +70,14 @@ const SHOTS: Shot[] = [
   // "Sensors that read the genetic material in sewage and airport air around the world spot a never-before-seen virus or bacterium within a week"
   {at: WEAR_END, end: 101.0, el: (at) => <><Outbreak at={at} />{/* review #56: illustration, no tag */}</>},
   // "Buildings clean their air the way cities have treated their water for a century."
-  {at: 101.0, end: 105.6, el: () => <><Still25 img="p3b/air.jpg" push={0.08} drift={[0.014, 0.006]} /><Source t="Air-handling units on a building roof · hpgruesen, Pixabay" plate /></>},
+  {at: 101.0, end: 105.6, el: () => <><Still25 img="p3b/air.jpg" push={0.08} drift={[0.014, 0.006]} />{/* v8 credits (audit G13): removed */}</>},
   // L79 "Women were under-studied ... under-funded." (Review 6: less time on the consultation clip)
   // 14 Dec notes (item 14): two clips, cut on "and the conditions": the first (49816) shows a pregnant patient, a weak fit for the line,
   // so the second half is a different real consultation (Pixabay 94427: a woman and her doctor), graded to the first (conform 25 -> 24)
   {at: 105.6, end: WOMEN_CUT, el: () => <><Clip src="p3b/women_s24.mp4" from={0} push={0} />
-    <Source t="A gynaecology consultation · Pixabay video 49816 (Hassas_Arts)" plate /></>},
+    {/* v8 credits (audit G14): removed */}</>},
   {at: WOMEN_CUT, end: 112.2, el: () => <><Clip src="p3b/women2_s24.mp4" from={0} push={0} />
-    <Source t="A consultation · Pixabay video 94427 (faizanhanif1414)" plate /></>},
+    {/* v8 credits (audit G15): removed */}</>},
   // "Endometriosis affects roughly one in ten women of reproductive age, often with severe pain, and in many countries" (imaging)
   {at: 112.2, end: 119.6, el: () => <EndoScan />},
   // "... it still takes seven to ten years to diagnose ... that wait falls to months."
@@ -100,7 +100,7 @@ const SHOTS: Shot[] = [
   // "Where it is lowest, the gain is several times that, because people there still die young of diseases we already know how to beat." (G13)
   {at: 212.6, end: 220.5, el: () => <Lowest />},
   // L87 "Ageing is the longer project. Curing cancer outright would add only two or three years ..." (kept, Review 6)
-  {at: 220.5, end: 233.1, el: () => <><Clip src="p3b/elderly_s24.mp4" from={0} push={0} /><Source t="Pixabay video 6096" plate /></>},
+  {at: 220.5, end: 233.1, el: () => <><Clip src="p3b/elderly_s24.mp4" from={0} push={0} />{/* v8 credits (audit N8): dead Pixabay string removed */}</>},
   // "In very old mice, a gene therapy that resets cells to a younger state has already doubled their remaining lifespan."
   {at: 233.1, end: 240.1, el: (at) => <Mice at={at} />},
   // "Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow ..."

@@ -13,7 +13,8 @@ import {Frame} from '../cardout/CoinLead';
 import {getInputProps} from 'remotion';
 import {J3} from '../cardout/variant';
 
-const shade = <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.62) 100%)'}} />;   // G9: labels and captions now at the top
+// v8 credits (option B, 15 Dec): the top `shade` gradient, which existed only for these captions, is gone with their grey boxes.
+// Photo credits left the screen for the description; agency credits (DoD) sit bottom-left (Caption `credit`); sources stay in place.
 const fadeIn = (f: number, a = 6, d = 10) => smooth((f - a) / d);
 
 // a real photo with depth: slow push and a small lateral drift (near layers slide over far ones)
@@ -39,8 +40,8 @@ export const Commerce: React.FC = () => {
   const f = useCurrentFrame();
   // N31 (review 5): the 2.5D move tore the flat facade (the depth map has the lamp post and lanterns as near layers, so the
   // stone behind them smeared as they slid). A flat wall has no parallax to give: a plain slow push, centred on the door.
-  return <AbsoluteFill><Push src="commerce" push={0.035} origin="52% 62%" />{shade}
-    <Caption shade t="US Department of Commerce, Washington (photo: Tony Webster, CC BY 2.0) · its Bureau of Industry and Security runs US export controls, including on advanced AI chips" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
+  void f;   // v8 credits (audit E2): the photo credit and its context line removed; Tony Webster (CC BY 2.0) is in the description
+  return <AbsoluteFill><Push src="commerce" push={0.035} origin="52% 62%" /></AbsoluteFill>;
 };
 export const Plant: React.FC = () => {
   const f = useCurrentFrame();
@@ -49,18 +50,20 @@ export const Plant: React.FC = () => {
 };
 export const Pentagon: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Still src="pentagon" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}{shade}
-    <Caption shade t="The Pentagon, 15 May 2023 (DoD photo, Staff Sgt. John Wright) · CDAO frontier-AI awards to four labs, July 2025" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
+  return <AbsoluteFill><Still src="pentagon" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}
+    {/* v8 credits (audit E3): trimmed, bottom-left; the full DoD credit is in the description */}
+    <Caption credit t="DoD photo · CDAO awards, July 2025" o={fadeIn(f, 2)} /></AbsoluteFill>;
 };
 
 // ---------- L53: the longer list (each item lights in a running list, top right) ----------
 // 14 Dec labels audit: the running list (top right, on its own dark box) and the big item labels are removed: they repeated the
-// narration word for word. The credit captions stay, on the top shade (no shade where there is no caption).
-const Item: React.FC<{k: number; label: string; cap: string; children: React.ReactNode; labelAt?: number}> = ({cap, children}) => {
+// narration word for word. v8 credits: a source `cap` stays in place (no box, no shade); `credit` sends it bottom-left.
+const Item: React.FC<{k: number; label: string; cap: string; credit?: boolean; children: React.ReactNode; labelAt?: number}> = ({cap, credit, children}) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill>{children}{cap && shade}{cap && <Caption shade maxW={1150} t={cap} o={fadeIn(f, 2)} plate />}</AbsoluteFill>;
+  return <AbsoluteFill>{children}{cap && <Caption credit={credit} maxW={1150} t={cap} o={fadeIn(f, 2)} plate />}</AbsoluteFill>;
 };
-export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="Frontier supercomputer hall, Oak Ridge National Laboratory (ORNL, CC BY 2.0)">
+// v8 credits (audit E11): the ORNL photo credit removed (in the description)
+export const Weights: React.FC = () => <Item k={0} label="securing model weights" labelAt={4.1} cap="">
   <Hall /></Item>;
 
 // 14 Dec note 8 (D7, then Geoff 15 Dec: "remove the light shine"): the Frontier hall without the depth-map 2.5D (its displacement
@@ -73,13 +76,13 @@ const Hall: React.FC = () => {
     </AbsoluteFill>
   </AbsoluteFill>;
 };
-export const Whistle: React.FC = () => <Item k={1} label="protecting whistleblowers" cap="California State Capitol, Sacramento (photo: Andre m, CC BY-SA 3.0) · California's SB 53 (2025) protects whistleblowers at frontier AI labs">
+export const Whistle: React.FC = () => <Item k={1} label="protecting whistleblowers" cap="California SB 53 (2025)">{/* v8 credits (audit E12): photo credit to the description */}
   <Still src="capitol" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}</Item>;
-export const Dna: React.FC = () => <Item k={2} label="screening every order for synthetic DNA" cap="Lab work with pipette racks · US framework for nucleic-acid synthesis screening (OSTP, 2024)">
+export const Dna: React.FC = () => <Item k={2} label="screening every order for synthetic DNA" cap="OSTP nucleic-acid synthesis screening framework (2024)">{/* v8 credits (audit E13) */}
   <Clip src="p2b/lab.mp4" push={0} /></Item>;
 export const Water: React.FC = () => <Item k={3} label="grids and water systems that can't be hijacked" cap="">{/* caption cut (text audit: it describes the picture) */}
   <Clip src="p2b/water.mp4" push={0} /></Item>;
-export const Launch: React.FC = () => <Item k={4} label="nuclear launch decisions in human hands" cap="Missile launch control centre, Minot Air Force Base, 2012 (DoD photo) · US-China leaders' statement on human control, Nov 2024">
+export const Launch: React.FC = () => <Item k={4} label="nuclear launch decisions in human hands" credit cap="DoD photo · US–China leaders' statement, Nov 2024">{/* v8 credits (audit E14): trimmed, bottom-left */}
   <Still src="launch" push={0.06} drift={[0.03, 0.004]} /></Item>;
 
 // ---------- L57: the work that gave people leverage: three NEW clips (no Part One reuse, audit R4-R6 / N13) ----------
@@ -111,8 +114,8 @@ export const Pumpjack: React.FC<{cut: number}> = ({cut}) => {
     <Sequence durationInFrames={c}><Clip src="p2b/oil_refinery_s24.mp4" push={0} origin="35% 55%" /></Sequence>
     <Sequence from={c} durationInFrames={durationInFrames - c}><Clip src="p2b/oil_field_s24.mp4" push={0} /></Sequence>
     {/* 14 Dec labels audit: both big labels and the oil-field caption removed; the refinery credit stays until the cut */}
-    {s < cut && shade}
-    {s < cut && <Caption shade t="An oil refinery · 'The Intelligence Curse', L. Drago and R. Laine (2025)" o={fadeIn(f, 2)} since={s} plate />}</AbsoluteFill>;
+    {/* v8 credits (audit E17): the clip descriptor dropped; the paper stays */}
+    {s < cut && <Caption t="'The Intelligence Curse', Drago and Laine (2025)" o={fadeIn(f, 2)} since={s} plate />}</AbsoluteFill>;
 };
 
 // ---------- L59: a guaranteed job; Alaska ----------
@@ -124,8 +127,8 @@ export const Trail: React.FC = () => {
 };
 export const Juneau: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Still src="juneau" push={0.07} drift={[0.03, 0.01]} />{shade}
-    <Caption shade t="Juneau, Alaska (photo: Cullen328, CC BY-SA 4.0)" o={fadeIn(f, 2)} plate /></AbsoluteFill>;
+  void f;   // v8 credits (audit E18): the photo credit removed; Cullen328 (CC BY-SA 4.0) is in the description
+  return <AbsoluteFill><Still src="juneau" push={0.07} drift={[0.03, 0.01]} /></AbsoluteFill>;
 };
 
 // ---------- P2-049: the coin, in first sunrise light; it never lands; its rim becomes Part Three's limb ----------

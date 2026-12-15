@@ -9,6 +9,7 @@ import {Parallax} from '../parallax/Parallax';
 import linesJson from '../../../vo/P5/lines.json';
 import wordsJson from '../../../vo/P5/words.json';
 import {onScreen} from '../credits';
+import {Credit, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 
 export {FPS, W, H, F_MACHINE, F_NARRATOR};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -64,10 +65,13 @@ export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      //
 // text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
 // first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
 export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
-export const Caption: React.FC<{t: string; o?: number; c?: string; tr?: boolean; top?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#D8D2CA', tr = false, top, hold = false, since, plate = false}) => {
-  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(since ?? f / FPS, plate);
+// v8 credits (option B, 15 Dec): same faint small type as lib/Credit (60 %, receding to 45 %), no box; `credit` = a picture
+// credit (photo, footage, agency): bottom-left in lib/Credit.
+export const Caption: React.FC<{t: string; o?: number; c?: string; tr?: boolean; top?: number; hold?: boolean; since?: number; plate?: boolean; credit?: boolean}> = ({t, o = 1, c = '#D8D2CA', tr = false, top, hold = false, since, credit = false}) => {
+  const f = useCurrentFrame(), k = hold ? 1 : SOURCE_RECEDE(since ?? f / FPS);
+  if (credit) return <Credit t={t} o={o} since={since} />;
   return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: 760, textAlign: 'right'} : {left: 110, top: top ?? 178, maxWidth: 1640}),
-    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.92 * o * k, textShadow: '0 1px 3px rgba(0,0,0,0.9)'} as React.CSSProperties}>{onScreen(t)}</div>;
+    ...SOURCE_TYPE, lineHeight: 1.35, color: c, opacity: SOURCE_TYPE.opacity * o * k} as React.CSSProperties}>{onScreen(t)}</div>;
 };
 // a soft shade so type reads on footage (no glow): darkens the top, where the labels sit (G9), and the bottom, where subtitles sit
 export const Floor: React.FC<{o?: number; from?: number}> = ({o = 1, from = 58}) => <>

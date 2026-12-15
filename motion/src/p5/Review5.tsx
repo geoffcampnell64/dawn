@@ -60,7 +60,7 @@ export const Zone: React.FC<P> = ({at}) => {
     {/* 14 Dec labels audit: the two place pins and "special economic zones" are removed; "today: Jebel Ali, Dubai" is kept (context) */}
     <div style={{position: 'absolute', left: 110, top: 70, opacity: fade(s, tZ - 0.15, tZ + 0.25), fontFamily: '"Archivo Variable", sans-serif', fontWeight: 300,
       fontStretch: '125%', fontSize: 34, color: WHITE, textShadow: '0 2px 10px rgba(0,0,0,0.85)'}}>today: Jebel Ali, Dubai</div>
-    <Caption t="Jebel Ali port and free zone from the International Space Station, 10 June 2025 (NASA iss073e0247372)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate top={124} />
+    <Caption credit t="NASA / ISS" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} />{/* v8 credits (audit I2): trimmed, bottom-left */}
   </F>;
 };
 // 14 Dec: the future zone = Geoff's Midjourney V9 still (assets/mj_v9/sez_satellite.png, Lanczos to 2400 px: public/p5/sez_mosaic.jpg),

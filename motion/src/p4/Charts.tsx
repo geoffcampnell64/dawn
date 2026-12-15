@@ -10,9 +10,11 @@ import lawson from './lawson.json';
 import price from './price.json';
 import sim from './sim.json';
 import panelLayers from './solar_panel_layers.json';
-import {DAY, DayTitle, FPS, HEAT, RECEDE, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, settle, smooth, snap, u01, useT} from './kit';
+import {DAY, DayTitle, FPS, HEAT, SOL, SRC_Y, SimTag, SolarGrad, cue, cueEnd, fade, hash, lerp, sector, settle, smooth, snap, u01, useT} from './kit';
+import {SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 
-const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean; since?: number}> = ({t, c = DAY.mute, size = 17, hold = false, since}) => { const f = useCurrentFrame(); return <g opacity={hold ? 1 : RECEDE(since ?? f / FPS)}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>; };   // E1: recedes (`since`: seconds since the line appeared)
+// v8 credits (option B, 15 Dec): chart footers stay under the title, in the faint small type of lib/Credit (16 px, 60 % receding to 45 %)
+const Src: React.FC<{t: string; c?: string; size?: number; hold?: boolean; since?: number}> = ({t, c = DAY.mute, size = SOURCE_TYPE.fontSize, hold = false, since}) => { const f = useCurrentFrame(); return <g opacity={SOURCE_TYPE.opacity * (hold ? 1 : SOURCE_RECEDE(since ?? f / FPS))}><Tag x={110} y={SRC_Y} t={t} size={size} c={c} mono /></g>; };   // E1: recedes (`since`: seconds since the line appeared)
 const pathOf = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
 const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
 

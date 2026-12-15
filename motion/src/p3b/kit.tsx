@@ -4,6 +4,7 @@ import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFr
 import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {Parallax} from '../parallax/Parallax';
 import {onScreen} from '../credits';
+import {Credit, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 import {toNew, toOld} from './time';
 import {SimTag as LibSimTag} from '../lib/SimTag';
 import {ForecastTag as LibForecastTag} from '../lib/ForecastTag';
@@ -67,10 +68,13 @@ export const Push: React.FC<{img: string; k0?: number; k1?: number; origin?: str
 // text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
 // first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
 export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
-export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean; hold?: boolean; since?: number; plate?: boolean}> = ({t, dark, top = 88, w = 640, under, hold = false, since, plate = false}) => {
-  const f = useCurrentFrame(), s = since ?? f / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : RECEDE(s, plate));
-  return <div style={{position: 'absolute', ...(under ? {left: 112, top: 168, maxWidth: 1100, textAlign: 'left'} : {right: 64, top, maxWidth: w, textAlign: 'right'}), fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * 0.9,
-    textShadow: dark ? undefined : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
+// v8 credits (option B, 15 Dec): same faint small type as lib/Credit (60 %, receding to 45 %), no box; `credit` = a picture
+// credit (photo, footage, agency): bottom-left in lib/Credit.
+export const Source: React.FC<{t: string; dark?: boolean; top?: number; w?: number; under?: boolean; hold?: boolean; since?: number; plate?: boolean; credit?: boolean}> = ({t, dark, top = 88, w = 640, under, hold = false, since, credit = false}) => {
+  const f = useCurrentFrame(), s = since ?? f / FPS, o = fade(s, 0.3, 0.9) * (hold ? 1 : SOURCE_RECEDE(s));
+  if (credit) return <Credit t={t} since={since} />;
+  return <div style={{position: 'absolute', ...(under ? {left: 112, top: 168, maxWidth: 1100, textAlign: 'left'} : {right: 64, top, maxWidth: w, textAlign: 'right'}), ...SOURCE_TYPE, lineHeight: 1.35, color: dark ? MIST : '#D8D2CA', opacity: o * SOURCE_TYPE.opacity,
+    textShadow: dark ? undefined : SOURCE_TYPE.textShadow}}>{onScreen(t)}</div>;
 };
 
 // a number line that lands on its word (narrator face, lower left, over a soft floor so it reads on footage)

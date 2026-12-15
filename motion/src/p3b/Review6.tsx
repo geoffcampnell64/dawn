@@ -31,7 +31,8 @@ const COOL = '#9FE8FF', STEEL = '#AFB7C2';
 // Commons, reusable licence; credit on screen and in docs/description_credits.md). A slow push only. The short definition stays (Geoff);
 // the scan callouts and the "1 in 10 women" card are gone (labels audit: REMOVE). A soft shade top-left keeps the definition legible on
 // the bright pink slide.
-export const ENDO = {img: 'p3b/endo_he.jpg', credit: 'Endometriosis in the wall of a fallopian tube, micrograph, H&E stain · Ed Uthman, CC BY 2.0 · prevalence: WHO fact sheet, endometriosis'};
+// v8 credits (audit G16): the photo credit (Ed Uthman, CC BY 2.0) is in the description only; the source stays
+export const ENDO = {img: 'p3b/endo_he.jpg', credit: 'prevalence: WHO fact sheet'};
 export const EndoScan: React.FC = () => {
   const s = useS(), k = 1.0 + 0.05 * smooth(u01(s, 112.2, 119.6));
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
@@ -84,7 +85,8 @@ export const Cervical: React.FC = () => {
       <Img src={staticFile('p3b/vaccination.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + 0.04 * u01(s, 139.6, 142.4)})`}} /></div>
     <Cyto s={s} o={fade(s, 140.95, 141.2) * (1 - fade(s, 142.2, 142.45))} />
     <SimTag at={142.4} />
-    <Source t={away > 0.5 ? 'Pap smear drawn in code · vaccination, Odisha, India · DFID, CC BY-SA 2.0' : 'Deaths: WHO cervical cancer fact sheet (2022: ~350,000, 94% in low- and middle-income countries) · the fall: simulation'} since={away > 0.5 ? s - 139.8 : s > 142.35 ? s - 142.35 : undefined} plate={away > 0.5} />
+    {/* v8 credits (audit G19): the vaccination photo credit (DFID, CC BY-SA 2.0) is in the description only */}
+    <Source t={away > 0.5 ? '' : 'Deaths: WHO cervical cancer fact sheet (2022: ~350,000, 94% in low- and middle-income countries) · the fall: simulation'} since={away > 0.5 ? s - 139.8 : s > 142.35 ? s - 142.35 : undefined} plate={away > 0.5} />
   </AbsoluteFill>;
 };
 const Cyto: React.FC<{s: number; o: number}> = ({s, o}) => {

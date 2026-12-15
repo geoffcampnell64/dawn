@@ -9,6 +9,7 @@ import metr from '../data/metr.json';
 import {F_MACHINE, F_NARRATOR, FPS, H, W} from '../lib/theme';
 import {INKS} from '../abstract/Neural';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
+import {SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const snap = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
@@ -19,9 +20,9 @@ const EMBER = ['#3a0f08', '#6d241c', '#ae2e1f', '#de531e', '#e46c26'];
 // G9 (Review 6): source lines sit under the chart title (third line of the title block), never in the subtitle band
 // visual tells E1 (14 Dec): read once, then recede to 45 % (charts) 3.5-4.5 s after the lines FIRST appear (`since`, default the
 // shot's clock); `hold` opts out
-const RECEDE = (sec: number) => 1 - 0.55 * (sec <= 3.5 ? 0 : sec >= 4.5 ? 1 : (sec - 3.5) * (sec - 3.5) * (3 - 2 * (sec - 3.5)));
+// v8 credits (option B, 15 Dec): kept in place, the faint type of lib/Credit (60 %, receding to 45 %)
 const Caption: React.FC<{lines: string[]; hold?: boolean; since?: number}> = ({lines, hold = false, since}) => {
-  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(since ?? f / FPS);
+  const f = useCurrentFrame(), k = SOURCE_TYPE.opacity * (hold ? 1 : SOURCE_RECEDE(since ?? f / FPS));
   return <g opacity={k}>{lines.map((t, i) => <Tag key={i} x={110} y={194 + i * 22} t={t} size={16} c={K.mist} mono />)}</g>;
 };
 

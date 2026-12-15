@@ -237,7 +237,7 @@ export const SpreadField: React.FC<{at: number}> = ({at}) => {
     <Lab x={110} y={64} t="the same boulder, ground and spread: 6 hectares" size={36} shadow o={fade(s, C.same + 0.2, C.runs) * (s < C.crops - 0.15 ? 1 : 0)} />
     <Label t="it reacts within a few years" o={fade(s, C.few - 0.3, C.few + 0.2) * (1 - fade(s, C.crops - 0.4, C.crops))} size={32} top={152} />
     <Label t="and the crops get the minerals" o={fade(s, C.crops - 0.1, C.crops + 0.3)} size={32} y={120} />
-    <Caption t="Farmland beside Calcite quarry, Rogers City, Michigan, from the ISS, May 2006 (NASA ISS013-E-14843) · square to scale, ≈ 6 m per pixel" o={rise * (s < C.crops - 0.15 ? 1 : 0)} since={s - C.same + 0.45} plate top={206} />
+    <Caption credit t="NASA / ISS · square to scale" o={rise * (s < C.crops - 0.15 ? 1 : 0)} since={s - C.same + 0.45} />{/* v8 credits (audit J13): trimmed, bottom-left */}
   </AbsoluteFill>;
 };
 

@@ -8,6 +8,7 @@ import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {H, SRC_Y, STEEL, SimTag, W, cue, drawHeat, fade, hash, lerp, smooth, u01, useT} from './kit';
+import {SOURCE_TYPE} from '../lib/Credit';
 
 const COOL = '#3FA7C9', COOL_G = '#A6CFDD';
 export const REV_CUE = {further: cue('L99', 'Further'), reversible: cue('L99', 'reversible'), chip: cue('L99', 'chip'), run: cue('L99', 'run'), backwards: cue('L99', 'backwards'),
@@ -57,7 +58,7 @@ export const Reversible: React.FC = () => {
     </Svg>
     {/* 14 Dec labels audit: the title and the three callouts are removed; the physics source stays. "after 2040, speculative" -> SIMULATION */}
     <SimTag at={C.further} busy />
-    <Svg><Tag x={110} y={SRC_Y} t="Landauer's limit: erasing a bit costs at least kT·ln2 of heat; reversible logic avoids erasure (Landauer 1961; Bennett 1973) · drawing illustrative" size={17} c={K.mist} mono /></Svg>
+    <Svg><g opacity={SOURCE_TYPE.opacity}><Tag x={110} y={SRC_Y} t="Landauer's limit: erasing a bit costs at least kT·ln2 of heat; reversible logic avoids erasure (Landauer 1961; Bennett 1973) · drawing illustrative" size={SOURCE_TYPE.fontSize} c={K.mist} mono /></g></Svg>
   </AbsoluteFill>;
 };
 export {STEEL};

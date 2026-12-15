@@ -118,7 +118,6 @@ export const RecordMap: React.FC<{at: number}> = ({at}) => {
     {canvas}
     <div style={{position: 'absolute', left: 110, top: 136, fontFamily: '"IBM Plex Mono", monospace', fontSize: 22, color: '#E8DCCB', opacity: credit,
       textShadow: '0 1px 3px rgba(0,0,0,0.95)'}}>Stasi archive, Berlin</div>
-    <Caption t="The Stasi Records Archive, Berlin-Lichtenberg: the files of East Germany's secret police (Maximilian Schönherr, Wikimedia Commons, CC BY-SA 4.0; a view from his 360° photograph)"
-      o={credit} since={t - at - 0.2} plate />
+    {/* v8 credits (audit K3): the photo credit removed (Schönherr is in the description); the context label above stays */}
   </AbsoluteFill>;
 };

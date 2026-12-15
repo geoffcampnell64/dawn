@@ -8,6 +8,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {FPS, L, wo} from './timing';
 import brainSecs from './brain_sections.json';
 import {onScreen} from '../credits';
+import {Credit, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 import {ForecastTag} from '../lib/ForecastTag';
 import {LABEL_INK, NZ, drawCell, proj} from './vcell';
 
@@ -32,12 +33,13 @@ const Txt: React.FC<{x: number; y: number; size: number; o: number; c?: string; 
 // G9 (QA 12 Dec): top-right, right-aligned (as P3B's kit Source), never in the subtitle band; `top`/`w` per shot where a title runs wide
 // visual tells E1 (14 Dec): read once, then recede 3.5-4.5 s after the line FIRST appears (`since`: shot seconds when it does), to 45 %
 // over charts and black grounds, 60 % over footage and photo plates (`plate`)
-const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * (sec <= 3.5 ? 0 : sec >= 4.5 ? 1 : (sec - 3.5) * (sec - 3.5) * (3 - 2 * (sec - 3.5)));
-const Source: React.FC<{children: React.ReactNode; o?: number; top?: number; w?: number; since?: number; hold?: boolean; plate?: boolean}> = ({children, o = 1, top = 88, w = 640, since = 0, hold = false, plate = false}) => {
-  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(f / FPS - since, plate);
+// v8 credits (option B, 15 Dec): same faint small type as lib/Credit (60 %, receding to 45 %), no box; `credit` = a picture credit
+// (the papers' own supplementary videos): bottom-left in lib/Credit
+const Source: React.FC<{children: React.ReactNode; o?: number; top?: number; w?: number; since?: number; hold?: boolean; plate?: boolean; credit?: boolean}> = ({children, o = 1, top = 88, w = 640, since = 0, hold = false, credit = false}) => {
+  const f = useCurrentFrame(), k = hold ? 1 : SOURCE_RECEDE(f / FPS - since);
+  if (credit && typeof children === 'string') return <Credit t={children} o={o} since={f / FPS - since} />;
   return o <= 0 ? null :
-  <div style={{position: 'absolute', right: 64, top, maxWidth: w, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: '#D8D2CA', opacity: o * 0.9 * k,
-    textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{typeof children === 'string' ? onScreen(children) : children}</div>;
+  <div style={{position: 'absolute', right: 64, top, maxWidth: w, textAlign: 'right', ...SOURCE_TYPE, lineHeight: 1.35, color: '#D8D2CA', opacity: o * SOURCE_TYPE.opacity * k}}>{typeof children === 'string' ? onScreen(children) : children}</div>;
 };
 const useCanvas = (draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -52,7 +54,7 @@ export const Lab: React.FC = () => {
     <AbsoluteFill style={{transform: `scale(${1.04 + 0.06 * u})`, transformOrigin: '55% 60%'}}>
       <OffthreadVideo src={staticFile('p3a/clips/lab_liquid_handler.mp4')} muted startFrom={12} />
     </AbsoluteFill>
-    <Source plate>A pipetting robot runs assays in an automated lab · Pixabay 76395 (lumosajans)</Source>
+    {/* v8 credits (audit F2): the clip's descriptor line removed; Pixabay 76395 is in the description */}
   </AbsoluteFill>;
 };
 
@@ -159,7 +161,7 @@ export const Specimens: React.FC = () => {
         <Txt x={X} y={846 + (i % 2) * 40} size={24} o={o} mono w={560} align="center">{it.l}</Txt>
       </React.Fragment>;
     })}
-    <Source o={ramp(t, w69(18.6), w69(19.4))} since={w69(18.6) - SHOTS.spec[0]} plate>Generated still (objects only): Li-ion cell, ferrite magnet, reverse-osmosis membrane, tungsten test tile · not a forecast of these exact materials</Source>
+    {/* v8 credits (audit N2): the line removed; with "Generated still" filtered it read as an orphan */}
   </AbsoluteFill>;
 };
 
@@ -180,7 +182,7 @@ export const Quantum: React.FC = () => {
     <Txt x={110} y={90} size={96} o={ramp(t, w69(29.2), w69(29.9))}>2029</Txt>
     {/* 14 Dec labels audit: the narration's words removed (REMOVE); the forecast status moves to the EXPERT FORECAST mark */}
     <ForecastTag at={Math.max(0, w69(29.2) - SHOTS.quantum[0])} />
-    <Source plate>A dilution refrigerator, the cryostat a superconducting quantum computer runs in · UCL London Centre for Nanotechnology · CC BY 2.0</Source>
+    {/* v8 credits (audit F4): photo credit removed; UCL London Centre for Nanotechnology (CC BY 2.0) is in the description */}
   </AbsoluteFill>;
 };
 
@@ -537,7 +539,8 @@ export const Brain: React.FC = () => {
     {/* "in the 2030s: routine · forecast" removed (labels audit): the forecast is marked by the EXPERT FORECAST tag on its words */}
     {walk && routine > 0 && <ForecastTag at={Math.max(0, w73(18.6) - SHOTS.brain[0])} />}
     <Source o={mapOn ? 1 : 0}>Brain: MNI ICBM152 template (McConnell Brain Imaging Centre), coronal sections · counts: Siletti et al., Science 2023 · cell-type colours illustrative</Source>
-    <Source o={speech ? 1 : 0} since={CUT_SPEECH} plate>Willett et al., A high-performance speech neuroprosthesis, Nature 2023 · Supplementary Video 1 · CC BY 4.0</Source>
-    <Source o={walk ? 1 : 0} since={CUT_WALK} plate>Lorach et al., Walking naturally after spinal cord injury using a brain–spine interface, Nature 2023 · Supplementary Video 2 · CC BY 4.0</Source>
+    {/* v8 credits (audit F7, F8): trimmed to the paper, bottom-left; the supplementary-video credits are in the description */}
+    <Source o={speech ? 1 : 0} since={CUT_SPEECH} credit>Willett et al., Nature 2023</Source>
+    <Source o={walk ? 1 : 0} since={CUT_WALK} credit>Lorach et al., Nature 2023</Source>
   </AbsoluteFill>;
 };

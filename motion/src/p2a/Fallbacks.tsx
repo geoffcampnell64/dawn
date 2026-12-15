@@ -95,7 +95,8 @@ export const Autonomy: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   return <AbsoluteFill>
     <Clip src="p2a/perdix.mp4" push={0} origin="50% 50%" />
-    <Caption shade o={u01(t, at + 0.6, at + 1.1)} since={t - at - 0.6} plate t="US DoD Directive 3000.09 (2023): autonomous weapon systems must allow 'appropriate levels of human judgment over the use of force' · footage: Perdix autonomous drone swarm test, China Lake, 2016 (US DoD)" />
+    {/* v8 credits (audit D13): trimmed, bottom-left; the full Perdix credit (DVIDS 103983712) is in the description */}
+    <Caption credit o={u01(t, at + 0.6, at + 1.1)} since={t - at - 0.6} t="DoD Directive 3000.09 (2023) · footage: US DoD" />
   </AbsoluteFill>;
 };
 
@@ -105,7 +106,8 @@ export const Uncrewed: React.FC<{at: number}> = ({at}) => {
   const t = at + useCurrentFrame() / FPS;
   return <AbsoluteFill>
     <Clip src="p2a/drone.mp4" push={0} origin="50% 55%" />
-    <Caption shade o={u01(t, at + 0.3, at + 0.8)} since={t - at - 0.3} plate t="An uncrewed Global Hawk lands with no one aboard · NASA, Wallops, 2013" />
+    {/* v8 credits (audit D14): trimmed to the agency, bottom-left; ARC-20130816-AAV3521 is in the description */}
+    <Caption credit o={u01(t, at + 0.3, at + 0.8)} since={t - at - 0.3} t="NASA" />
   </AbsoluteFill>;
 };
 

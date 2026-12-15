@@ -4,7 +4,9 @@
 import React from 'react';
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ChartAeci} from './Charts';
-import {easeInOut, F_MACHINE, FPS} from '../lib/theme';
+import {easeInOut, FPS} from '../lib/theme';
+import {onScreen} from '../credits';
+import {SOURCE_TYPE} from '../lib/Credit';
 import {HandHighlight, hlTwos} from '../lib/handHighlight';
 import {compClock} from './warpA';
 import {FLift, FPage, FGroup, Focus, FocusPage, FULL, LiftOut, TableDim, camTransform, focusAt, groupLines} from '../lib/paperFocus';
@@ -65,8 +67,9 @@ const PaperPages: React.FC<{beat: Beat}> = ({beat}) => {
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
     {fo && <LiftOut pages={fp} fo={fo} />}
-    {beat.source && <div style={{position: 'absolute', left: 52, top: 30, padding: '7px 12px', background: 'rgba(0,0,0,0.78)', borderRadius: 3,
-      fontFamily: F_MACHINE, fontSize: 19, lineHeight: 1.35, color: '#C9C2B6', opacity: Math.max(0, Math.min(1, (s - 0.3) / 0.6))}}>{beat.source}</div>}
+    {/* v8 credits (option B, 15 Dec): the paper source keeps its place but loses the grey chip (rgba 0.78): faint small type, soft shadow */}
+    {beat.source && <div style={{position: 'absolute', left: 52, top: 30, ...SOURCE_TYPE, lineHeight: 1.35, color: '#C9C2B6',
+      opacity: SOURCE_TYPE.opacity * Math.max(0, Math.min(1, (s - 0.3) / 0.6))}}>{onScreen(beat.source)}</div>}
   </AbsoluteFill>;
 };
 

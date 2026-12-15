@@ -55,7 +55,7 @@ export const SHOTS: Shot[] = [
   // 14 Dec labels audit: the label is removed; its context line is rewritten as a disclosure, so it no longer implies the picture IS
   // xAI's Colossus (Geoff's D14)
   {id: '004', at: B.l93, end: B.stack, el: () => <><GasCampus />
-    <Context at={cue('L93', 'data')} t="generated still · campuses like xAI's Colossus (Memphis) and Stargate (Abilene, Texas)" until={B.stack - 0.1} /></>},
+    <Context at={cue('L93', 'data')} t="campuses like xAI's Colossus (Memphis) and Stargate (Abilene, Texas)" until={B.stack - 0.1} /></>},
   // "and much of the American build-out is doing exactly that." 14 Dec: Geoff's supplied clip F31 (PBS Terra; credit in the description
   // only), the thermal-camera aerial of a data centre's gas power plant, its exhaust stack glowing hot (3.5 s of the 4.67 s thermal part;
   // the daylight stack after the source's cut is not needed). Conformed 23.976 -> 24 fps (tools/edit/supplied_14dec_media.py).

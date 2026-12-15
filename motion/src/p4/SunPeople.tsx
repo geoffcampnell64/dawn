@@ -6,6 +6,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {Svg, Tag} from '../charts/ChartKit';
 import {DAY, DayTitle, SRC_Y, cue, fade, lerp, useT, useU} from './kit';
+import {SOURCE_TYPE} from '../lib/Credit';
 
 const MW = 1400, MH = 700, X = 260, Y = 222;                                    // plate carree, whole world, bottom at y = 922
 const ll = (lon: number, lat: number): [number, number] => [X + (lon + 180) / 360 * MW, Y + (90 - lat) / 180 * MH];
@@ -32,7 +33,7 @@ export const SunPeople: React.FC = () => {
     {/* the ramp's key (one sequential warm hue), top-right */}
     <div style={{position: 'absolute', right: 110, top: 104, width: 300, height: 12, background: 'linear-gradient(90deg, #5C6876, #96927F, #D6BE78, #F6CE5C, #FAA834, #EC6E26)', opacity: 1 - 0.6 * lights}} />
     <Svg><g opacity={1 - 0.6 * lights}><Tag x={W_ - 410} y={140} t="less sun" size={17} c={DAY.mute} mono /><Tag x={W_ - 110} y={140} t="more sun" size={17} c={DAY.mute} anchor="end" mono /></g>
-      <Tag x={110} y={SRC_Y} t="Global Solar Atlas 2.0, World Bank / ESMAP / Solargis (CC BY 4.0), re-projected and recoloured · lights: NASA Black Marble" size={17} c={DAY.mute} mono /></Svg>
+      <g opacity={SOURCE_TYPE.opacity}><Tag x={110} y={SRC_Y} t="Global Solar Atlas 2.0, World Bank / ESMAP / Solargis (CC BY 4.0), re-projected and recoloured · lights: NASA Black Marble" size={SOURCE_TYPE.fontSize} c={DAY.mute} mono /></g></Svg>
   </AbsoluteFill>;
 };
 const W_ = 1920;

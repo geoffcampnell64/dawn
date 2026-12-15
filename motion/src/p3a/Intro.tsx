@@ -224,14 +224,12 @@ export const ThinkingWork: React.FC<{at: number; variant?: IntroVariant}> = ({at
 // time-lapse, Pixabay 29342 by Pentapfel); a slow push. It dissolves in over ThinkingWork and holds to the River.
 export const Observatory: React.FC = () => {
   const f = useCurrentFrame(), t = SCI_IN + f / FPS, u = (t - SCI_IN) / (RIV_IN + RIV_X - SCI_IN);
-  const o = rp(t, SCI_IN, SCI_IN + SCI_X), cap = rp(t, SCI_IN + 0.3, SCI_IN + 0.8);
+  const o = rp(t, SCI_IN, SCI_IN + SCI_X);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden', opacity: o}}>
     <AbsoluteFill style={{transform: `scale(${1.03 + 0.04 * u})`, transformOrigin: '30% 62%'}}>
       <OffthreadVideo src={staticFile('p3a/clips/observatory_lapalma.mp4')} muted />
     </AbsoluteFill>
-    {/* G9 (QA 12 Dec): credit top-right like P3B's kit Source, out of the subtitle band */}
-    <div style={{position: 'absolute', right: 64, top: 88, maxWidth: 640, textAlign: 'right', fontFamily: F_MACHINE, fontSize: 17, lineHeight: 1.35, color: '#D8D2CA', opacity: cap * 0.9, textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>
-      Roque de los Muchachos Observatory, La Palma · Pixabay 29342 (Pentapfel)
-    </div>
+    {/* v8 credits (audit F1): the hand-written credit div is gone (it skipped onScreen() and put a Pixabay credit on screen);
+        Pixabay 29342 (Pentapfel) is in the description */}
   </AbsoluteFill>;
 };

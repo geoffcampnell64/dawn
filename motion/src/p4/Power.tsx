@@ -24,6 +24,7 @@ import {Svg, Tag} from '../charts/ChartKit';
 import china from './china_plants.json';
 import sim from './sim.json';
 import {DAY, DayTitle, H, SRC_Y, SimTag, W, cue, fade, hash, lerp, sector, smooth, snap, u01, useT} from './kit';
+import {SOURCE_TYPE} from '../lib/Credit';
 
 const PL = china as [number, number, number][];                          // lon, lat, MW (largest first)
 const END = (sim as number[][])[(sim as number[][]).length - 1];         // [2040.75, world TW, AI TW, compute x]
@@ -200,7 +201,7 @@ export const Power: React.FC = () => {
       <g opacity={labAI}>
         <Tag x={lastX + UR} y={uy(17) + UR + 56} t="AI: about a quarter" size={34} anchor="end" c={DAY.coolD} />
       </g>
-      <Tag x={110} y={SRC_Y} t={src} size={17} c={DAY.mute} mono />
+      <g opacity={SOURCE_TYPE.opacity}><Tag x={110} y={SRC_Y} t={src} size={SOURCE_TYPE.fontSize} c={DAY.mute} mono /></g>
     </Svg>
     <DayTitle t={title[0]} sub={title[1]} />
     <SimTag at={C.by} light />

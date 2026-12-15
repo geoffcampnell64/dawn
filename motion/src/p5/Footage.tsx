@@ -18,7 +18,7 @@ const F: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill s
 // 14 Dec labels audit: the label (it repeated the narration) is removed; the NASA credit goes on screen
 export const Technicians: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Still25 img="p5/technicians.jpg" push={0.07} drift={[0.02, 0.004]} /><Floor />
-    <Caption t="Technicians at a ring-welding fixture, NASA Michoud Assembly Facility, Aug 2026 (NASA)" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate />
+    <Caption credit t="NASA" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} />{/* v8 credits (audit I3): trimmed, bottom-left */}
     </F>; };
 
 // L107 "housing and infrastructure cost thirty to fifty percent less … renting and owning": (batch 3, Geoff: a building going up must
@@ -65,10 +65,10 @@ export const Water: React.FC<P> = ({at}) => { const s = useT(at);
 // L113 Spain at sixty cents, then the coastlines (NASA: astronaut photo, then Landsat 2023)
 export const AlmeriaIss: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Still25 img="p5/almeria_iss.jpg" push={0} drift={[0, 0]} />{/* visual tells G2: held dead */}<Floor />
-    <Caption t="Almería from the International Space Station, Feb 2004 (NASA ISS008-E-14686) · 60 ¢: about €0.45-0.53/m³ (University of Almería; Carboneras plant)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate /></F>; };
+    <Caption credit t="NASA / ISS · 60 ¢: University of Almería" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} />{/* v8 credits (audit I10): trimmed, bottom-left */}</F>; };
 export const Almeria: React.FC<P> = ({at}) => { const s = useT(at), tL = cue('L113', 'lined');
   return <F><Still25 img="p5/almeria_eo.jpg" push={0.1} drift={[0.01, 0.006]} /><Floor />
-    <Caption t="Almería, Landsat 9, 24 May 2022 (NASA Earth Observatory)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate />
+    {/* v8 credits (audit I11): the sub-second Landsat credit removed (it is in the description) */}
     <SimTag at={Math.max(0, tL - at - 0.2)} busy /></F>; };
 
 // P5-021c (15 Dec, Geoff's Midjourney V9 still, batch 4 §6): the FUTURE coastline lined with greenhouses (satellite view), from
@@ -113,10 +113,10 @@ export const Crops: React.FC<P> = () => <F><Clip src="p5/crops_heat.mp4" push={0
 // L119 (NASA footage: the credit on screen, in the film's credit style)
 export const Launch: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/launch_s24.mp4" push={0} /><Floor />
-    <Caption t="Artemis II launch, Kennedy Space Center, 1 April 2026 (NASA)" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate /></F>; };
+    <Caption credit t="NASA" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} />{/* v8 credits (audit I14) */}</F>; };
 export const Orion: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/orion.mp4" push={0} origin="65% 50%" /><Floor />
-    <Caption t="Orion and the Moon, Artemis II flight day 6, April 2026 (NASA)" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate tr top={64} />{/* top-right: the spacecraft fills the left */}</F>; };
+    <Caption credit t="NASA" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} />{/* v8 credits (audit I15): bottom-left */}</F>; };
 export const Rassor: React.FC<P> = ({at}) => { const s = useT(at);
   return <F><Clip src="p5/rassor.mp4" push={0} /><Floor />
-    <Caption t="RASSOR regolith excavator in a test bin, Kennedy Space Center (NASA)" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate /></F>; };
+    <Caption credit t="NASA" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} />{/* v8 credits (audit I18) */}</F>; };

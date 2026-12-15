@@ -166,7 +166,8 @@ export const SouthPole: React.FC<{at: number}> = ({at}) => {
     <Still25 img="p5/south_pole.jpg" push={0.08} drift={[0.015, 0.004]} />
     <Floor o={0.8} />
     {/* 14 Dec labels audit: the pole marker and the two base labels are removed (the narration says them); the sources stay, with the LRO credit */}
-    <Caption t="The Moon's south pole, LRO mosaic (NASA/GSFC/Arizona State University) · NASA Moon Base plans; CNSA statement on the ILRS" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} plate />
+    {/* v8 credits (audit I16): trimmed, bottom-left */}
+    <Caption credit t="LRO: NASA/GSFC/ASU · NASA Moon Base plans; CNSA ILRS statement" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} />
   </AbsoluteFill>;
 };
 

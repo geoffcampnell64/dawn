@@ -59,7 +59,7 @@ const L137_ROWS: Shot[] = (() => {
     return {id: r.id, a: r.a, b, C}; });
 })();
 const PreBurst: React.FC<{at: number}> = ({at}) => <Chamber at={at} src="p7/vote.jpg" still
-  credit="Members of the European Parliament voting, Strasbourg, September 2024 (European Parliament, Wikimedia Commons, CC BY 2.0)" />;
+  credit="" />;   // v8 credits (audit K19): the Commons photo credit removed (it is in the description)
 
 export const SHOTS: Shot[] = [
   {id: 'P7-001 card', a: 0, b: CARD_END, C: Card},                 // exit: cool-down + micro-descent (cardout/CardExit), on top of P7-002

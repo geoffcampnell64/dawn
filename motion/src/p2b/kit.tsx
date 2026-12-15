@@ -14,6 +14,7 @@ import {INKS, buildMind, drawMind} from '../abstract/Neural';
 import {useLayoutEffect, useRef} from 'react';
 import {H as HH, W as WW} from '../lib/theme';
 import {onScreen} from '../credits';
+import {Credit, SOURCE_RECEDE, SOURCE_TYPE} from '../lib/Credit';
 
 export const P2B_AT = (linesJson as {lines: {line: string; start: number}[]}).lines.find((l) => l.line === 'L47')!.start;   // 229.627 (12 Dec paced; 221.883 before)
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -47,12 +48,14 @@ export const useT2 = (at: number) => at + twos(useCurrentFrame() / FPS);      //
 // APPEARS drops to 45 % over charts and black grounds, 60 % over footage and photo plates (`plate`), so the held frame carries two
 // text tiers, not four (it stays legible). The clock is the shot's (its Sequence's) unless `since` gives the seconds since the line
 // first appeared (a line that fades in or is mounted mid-shot passes it), so it never arrives receded. `hold` opts out.
+// v8 credits (option B, 15 Dec): no grey box (`shade` is ignored); same faint small type as lib/Credit (60 %, receding to 45 %);
+// `credit` = a picture credit (photo, footage, agency): bottom-left in lib/Credit.
 export const RECEDE = (sec: number, plate = false) => 1 - (plate ? 0.4 : 0.55) * smooth(u01(sec, 3.5, 4.5));
-export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean; since?: number; plate?: boolean}> = ({t, o = 1, c = '#C9C2B6', shade = false, tr = false, top, maxW, hold = false, since, plate = false}) => {
-  const f = useCurrentFrame(), k = hold ? 1 : RECEDE(since ?? f / FPS, plate);
+export const Caption: React.FC<{t: string; o?: number; c?: string; shade?: boolean; tr?: boolean; top?: number; maxW?: number; hold?: boolean; since?: number; plate?: boolean; credit?: boolean}> = ({t, o = 1, c = '#C9C2B6', tr = false, top, maxW, hold = false, since, credit = false}) => {
+  const f = useCurrentFrame(), k = hold ? 1 : SOURCE_RECEDE(since ?? f / FPS);
+  if (credit) return <Credit t={t} o={o} since={since} />;
   return <div style={{position: 'absolute', ...(tr ? {right: 64, top: top ?? 92, maxWidth: maxW ?? 760, textAlign: 'right'} : {left: 110, top: top ?? 172, maxWidth: maxW ?? 1700, textAlign: 'left'}),
-    fontFamily: F_MACHINE, fontSize: 18, lineHeight: 1.35, color: c, opacity: 0.9 * o * k,
-    padding: shade ? '6px 10px' : 0, background: shade ? 'rgba(0,0,0,0.55)' : 'transparent', textShadow: shade ? 'none' : '0 1px 3px rgba(0,0,0,0.9)'}}>{onScreen(t)}</div>;
+    ...SOURCE_TYPE, lineHeight: 1.35, color: c, opacity: SOURCE_TYPE.opacity * o * k}}>{onScreen(t)}</div>;
 };
 // a direct label on footage (narrator voice). G9: top-left, where the chart titles sit (x 110, y 64); `y` kept for old calls
 export const Label: React.FC<{t: string; o?: number; y?: number}> = ({t, o = 1}) => (

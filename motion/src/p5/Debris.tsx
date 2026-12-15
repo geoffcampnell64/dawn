@@ -76,6 +76,7 @@ export const Debris: React.FC<{at: number}> = ({at}) => {
     </Svg>
     <Floor />
     {/* 14 Dec labels audit: the panel labels and the shared line are removed (they repeated the narration) */}
-    <Caption t="Ground-laser debris removal: NASA OTPS study (Colvin & Locke, 2024) · laser: NASA Goddard Laser Ranging Facility (NASA)" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} />
+    {/* v8 credits (audit I19): trimmed, bottom-left */}
+    <Caption credit t="NASA OTPS (Colvin & Locke, 2024) · laser: NASA Goddard" o={fade(s, at + 0.3, at + 0.9)} since={s - at - 0.3} />
   </AbsoluteFill>;
 };

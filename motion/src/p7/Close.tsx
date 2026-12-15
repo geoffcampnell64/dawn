@@ -22,7 +22,7 @@ export const Dawn: React.FC<{at: number}> = ({at}) => {
   const t = useT(at);
   return <AbsoluteFill>
     <Earth lat={28} lon={22} alt={0.32} pitch={38} heading={10} decl={-20} sunLon={150} dLon={4} dSun={-58} grade={0} dawn={1.4} lights={1} />
-    <Caption t="NASA Blue Marble and Black Marble (city lights) · the dawn line computed for December" o={fade(t, at + 0.4, at + 1.0)} since={t - at - 0.4} />
+    <Caption credit t="NASA Blue Marble and Black Marble · the dawn line computed for December" o={fade(t, at + 0.4, at + 1.0)} since={t - at - 0.4} />{/* v8 credits (audit K18): bottom-left */}
   </AbsoluteFill>;
 };
 

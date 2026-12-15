@@ -52,7 +52,7 @@ export const Limb: React.FC<{at: number}> = ({at}) => {
   // 14 Dec labels audit: the label is removed; the missing NASA credit goes on screen (film credit style)
   const s = useT(at);
   return <AbsoluteFill><Push src="p6/limb_sun.jpg" k0={1.04} k1={1.13} origin="55% 52%" dx={-30} /><Shade />
-    <Caption t="Earth's limb at sunset from the Space Shuttle, STS-52, 1992 (NASA sts052-15-007)" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} plate /></AbsoluteFill>;
+    <Caption credit t="NASA" o={fade(s, at + 0.2, at + 0.7)} since={s - at - 0.2} />{/* v8 credits (audit J9): trimmed, bottom-left */}</AbsoluteFill>;
 };
 
 // ---------- P6-014 / 015 L129 Pinatubo (v06, Review 5 N68: show WHY it cooled the planet) ----------

@@ -10,15 +10,18 @@ import {F_MACHINE, F_NARRATOR, FPS, H, W, easeInOut} from '../lib/theme';
 import {EMBER, MIST, PAPER, fade, snap, useLive, useS} from './kit';
 import {toNew, wl} from './time';
 import {onScreen} from '../credits';
+import {Credit, SOURCE_TYPE} from '../lib/Credit';
 
 type P = {t: number; src: string; vid?: boolean; from?: number; rate?: number; on?: number; off?: number; len?: number; year?: string; label: string; src2: string; cr?: string; fit?: string};
+// v8 credits (audit G22-G27): `cr` keeps only the agency credits (bottom-left, lib/Credit); the photo and Pixabay credits are in the
+// description, and the line top-left keeps only "dates: expert forecasts ..." for the whole gallery
 export const PANELS: P[] = [
-  {t: 165.0, src: 'p3b/f_liver.jpg', year: 'Mar 2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works', cr: 'Human liver tissue, H&E stain · Mikael Häggström, Wikimedia Commons, CC0'},
-  {t: 171.0, src: 'p3b/f_blood_s24.mp4', vid: true, from: 0, rate: 1, on: 161.6, off: 178.1, len: 18.0833, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples', cr: 'Blood samples in a clinic · Pixabay video 143379 (Amorn_mimi)'},
-  {t: 176.1, src: 'p3b/f_islet.jpg', year: 'May 2034', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet', cr: 'Human pancreatic islet, stained · Afferent, Wikimedia Commons, CC BY-SA 3.0'},
-  {t: 181.7, src: 'p3b/f_heart_s24.mp4', vid: true, from: 0, rate: 1, on: 174.3, off: 185.95, len: 13.1667, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab', cr: 'Beating cardiomyocyte microtissue · Pixabay video 17799 (ChristianZ001)'},
-  {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'Sep 2038', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'HIV particles (yellow) on a human H9 T cell, scanning electron micrograph · NIH, public domain'},
-  {t: 187.5, src: 'p3b/f_cancer.jpg', year: 'Jun 2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'Cancer cells · Dr. Cecil Fox, National Cancer Institute, public domain'},
+  {t: 165.0, src: 'p3b/f_liver.jpg', year: 'Mar 2032', label: 'one gene edit lowers cholesterol for life', src2: 'liver cells, where the edited gene works'},
+  {t: 171.0, src: 'p3b/f_blood_s24.mp4', vid: true, from: 0, rate: 1, on: 161.6, off: 178.1, len: 18.0833, year: 'Oct 2033', label: "Alzheimer's caught by a blood test, years before symptoms", src2: 'blood samples'},
+  {t: 176.1, src: 'p3b/f_islet.jpg', year: 'May 2034', label: 'lab-grown insulin cells, no immune-suppressing drugs', src2: 'human pancreatic islet'},
+  {t: 181.7, src: 'p3b/f_heart_s24.mp4', vid: true, from: 0, rate: 1, on: 174.3, off: 185.95, len: 13.1667, year: 'Feb 2036', label: 'damaged hearts regrown', src2: 'beating heart-muscle microtissue grown in a lab'},
+  {t: 184.2, src: 'p3b/f_hiv.jpg', year: 'Sep 2038', label: 'a functional cure for HIV', src2: 'HIV on a T cell', cr: 'NIH'},
+  {t: 187.5, src: 'p3b/f_cancer.jpg', year: 'Jun 2040', label: 'drugs that stop cancer before it becomes a tumour', src2: 'cancer cells', cr: 'National Cancer Institute'},
 ];
 // a footage panel plays only while it can be on screen: p.on .. p.off (v03 seconds: the panel's first and last visible moment on the
 // camera path), timed in LIVE seconds so the paced VO (12 Dec) cannot make it run past its end. p.rate is slowed just enough to
@@ -87,7 +90,9 @@ export const Firsts: React.FC<{at: number; credits?: string}> = ({at, credits}) 
     {/* the panel captions ("one gene edit lowers cholesterol for life" / "liver cells, where the edited gene works" ...) are removed:
         labels audit REMOVE (they repeat the narration); the dates on the rail and the credit line stay */}
     {(() => { let i = 0; while (i < PANELS.length - 1 && s >= PANELS[i + 1].t - 0.7) i++;
-      return <div style={{position: 'absolute', left: 112, top: 52, maxWidth: 1300, fontFamily: F_MACHINE, fontSize: 17, color: MIST}}>{onScreen(credits ?? `${PANELS[i].cr ?? ''} · dates: expert forecasts, read against this film's timeline`)}</div>; })()}
+      return <>
+        <div style={{position: 'absolute', left: 112, top: 52, maxWidth: 1300, ...SOURCE_TYPE, color: MIST}}>{onScreen(credits ?? "dates: expert forecasts, read against this film's timeline")}</div>
+        {PANELS[i].cr && <Credit t={PANELS[i].cr!} since={s - (PANELS[i].t - 0.7)} />}</>; })()}
     {/* held note (not the SIMULATION tag: these dates are external forecasts) */}
     <div style={{position: 'absolute', right: 64, top: 50, textAlign: 'right', opacity: note, fontFamily: F_MACHINE}}>
       <div style={{fontSize: 20, letterSpacing: '0.18em', color: 'rgba(230,225,216,0.85)'}}>EXPERT FORECASTS</div>
