@@ -39,10 +39,13 @@ SECTION-A,89.79,1.15,"highlighter: ""sooner ... expected""",el-paper,charts,hl_s
 SECTION-A,91.04,1.0,the sentence lifts off as a slip,el-paper,,air_whoosh,"render; the gentle lift: use the take's soft start, trimmed"
 SECTION-A,91.24,1.1,camera moves to p.15,el-paper,,air_whoosh,render
 SECTION-A,92.49,0.8,"highlighter: ""seems likely to be substantially AI-driven""",el-paper,charts,hl_stroke,render
-SECTION-A,95.29,1.0,code-share ranges and points appear,astra,charts,tick_soft,render
-SECTION-A,96.63,1.7,"the line runs along the floor then climbs to Aug 2026 (""quarter"")",astra,charts,line_draw,render
-SECTION-A,99.01,0.9,headcount markers rise,astra,charts,tonal_rise,render; trim to 0.9 s
-SECTION-A,104.14,4.8,data campus aerial (clip),broll,charts,-,broll; B-roll: no sound in this pass
+SECTION-A,95.0,1.0,cut to the Anthropic Institute report page on the table (typeset; title and date),el-paper,charts,paper_slide,render
+SECTION-A,97.63,0.9,"highlighter: ""In August, Claude led 26% of our AI R&D,""",el-paper,charts,hl_stroke,render
+SECTION-A,99.95,0.6,"highlighter: ""up from under 1% in February.""",el-paper,charts,hl_stroke,render
+SECTION-A,100.75,0.8,"cut to the chart: the line runs along the floor and climbs to Aug 2026 (""none at the start"")",astra,charts,line_draw,render
+SECTION-A,101.39,0.75,staff bars rise (Feb / Sep 2026),astra,charts,tonal_rise,render; trim to 0.75 s
+SECTION-A,102.03,0.9,"the agents' bar rises (about 43,000) as the bar scale zooms out (""twenty-six"")",astra,charts,tonal_rise,render; cool: the machine side of the same gesture
+SECTION-A,105.67,3.27,data campus aerial (clip),broll,charts,-,broll; B-roll: no sound in this pass
 SECTION-A,108.94,2.2,real server aisle (supplied clip F32),broll,charts,-,broll; B-roll: no sound in this pass
 SECTION-A,111.27,1.0,"two pace dials and the calendar appear, hands start turning",astra,charts,tick_soft,render
 SECTION-A,115.49,0.9,"the AI's pace snaps x1 -> x10, its hand spins up",astra,,air_whoosh,render

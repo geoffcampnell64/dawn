@@ -1106,3 +1106,10 @@ R21-05,R21_room5,P7,222.708,0.0,0,488.833,6.782,"FOOTAGE: a B-roll bed plays her
 R21-05,R21_room5,P7,222.708,0.0,0,488.833,1.0,fade IN over 1.0 s from nothing (an exclusion ends here),text lands (leave silent),-,y
 R21-05,R21_room5,P7,229.5,6.792,163,495.625,6.167,"FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)",astra,-,y
 R21-05,R21_room5,P7,234.667,11.959,287,500.792,1.0,fade OUT to nothing over 1.0 s (an exclusion starts at the segment end),text lands (leave silent),-,y
+R22-01,R22_a13_1,SECTION-A,95.0,0.0,0,2.0,5.75,"the typeset report page (""Evidence from scaling agents at Anthropic""): paper slide and highlighter are ElevenLabs",text lands (leave silent),-,y
+R22-01,R22_a13_1,SECTION-A,100.75,5.75,138,7.75,1.0,"cut to the A13 chart: the line climbs from under 1 % (Feb 2026) to 26 % (Aug 2026), points riding it",astra,-,y
+R22-01,R22_a13_1,SECTION-A,101.39,6.39,153,8.39,0.3,"staff bar 1 lands (about 2,900)",astra,-,y
+R22-01,R22_a13_1,SECTION-A,101.69,6.69,161,8.69,0.3,"staff bar 2 lands (about 5,300)",astra,-,y
+R22-01,R22_a13_1,SECTION-A,102.03,7.03,169,9.03,0.9,"the cool ""about 43,000 agents"" bar rises, packed with machine minds, while the scale zooms out",astra,-,y
+R22-01,R22_a13_1,SECTION-A,102.93,7.93,190,9.93,2.74,hold: the minds in the agents bar shimmer,text lands (leave silent),-,y
+R22-02,R22_a13_1,SECTION-A,105.667,0.0,0,15.667,3.29,"SHOT a data-centre campus from the air: long halls, cooling plant, a road [real-time footage]",astra,-,y

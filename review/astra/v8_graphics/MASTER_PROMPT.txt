@@ -170,6 +170,9 @@ ZIP 14 onward (reels R17-R21): ROOM TONE, a faint continuous floor under the cod
 - Picture: 480x270 (room tone needs no frame sync; the cuts and zones are in the cue list). Delivery as usual, but 16-bit WAV:
   every ROOM part is at most 150 s (150 s of 48 kHz stereo 16-bit = 28.8 MB).
 
+ZIP 19 (reel R22): SECTION-A 95.0-108.96 rebuilt (a new typeset report page, the A13 chart rebuilt, the campus clip trimmed)
+- It REPLACES the earlier sound in these windows (the old A13 chart and the campus bed). Rendered from the current code; times measured.
+
 DELIVERY (strict)
 - Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned
   file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.
@@ -204,6 +207,7 @@ DELIVERY (strict)
     R19_room3: R19_room3_part1.wav, R19_room3_part2.wav, R19_room3_part3.wav, R19_room3_part4.wav   (reel 472.3 s, 4 segments)
     R20_room4: R20_room4_part1.wav, R20_room4_part2.wav, R20_room4_part3.wav, R20_room4_part4.wav, R20_room4_part5.wav   (reel 525.3 s, 5 segments)
     R21_room5: R21_room5_part1.wav, R21_room5_part2.wav, R21_room5_part3.wav, R21_room5_part4.wav, R21_room5_part5.wav   (reel 502.8 s, 5 segments)
+    R22_a13_1: R22_a13_1_part1.wav   (reel 20.0 s, 2 segments)
 
 CHECKS BEFORE YOU RETURN (report the numbers)
 - every voiced event within 1 frame of its picture event; no sound in any 2-pop leader or more than 0.5 s into a black tail; no clicks,
@@ -3009,5 +3013,32 @@ REEL R21_room5  (room: 502.8 s, 5 segments, 5 parts)   ROOM TONE (16-bit returns
     f0000 /   0.00 s  (1.0 s)  fade IN over 1.0 s from nothing (an exclusion ends here)  [LEAVE SILENT: text: silent by design]
     f0163 /   6.79 s  (6.2 s)  FOOTAGE: a B-roll bed plays here; NO room tone (cross-fade out at the cut in, back in at the cut out)
     f0287 /  11.96 s  (1.0 s)  fade OUT to nothing over 1.0 s (an exclusion starts at the segment end)  [LEAVE SILENT: text: silent by design]
+
+==================================================================================================================================
+REEL R22_a13_1  (a13_: 20.0 s, 2 segments, 1 parts)   ZIP 19 (replaces earlier sound in these windows)
+==================================================================================================================================
+
+  (picture rendered from the current v8 code: SECTION-A_2276.mp4)
+[R22-01] SECTION-A 95.00-105.67 s | film 00:02:23:23 (v7 position) | 10.67 s = 256 f | reel 2.00-12.67 s | R22_a13_1_part1.wav
+  Message: AI now does a large share of Anthropic's own research work: the evidence on paper, then the chart: Claude's share climbs, the staff grow a little, and about 43,000 agents dwarf them.
+  Sound: 0-5.75 s, the typeset report page: NO Astra sound (paper and highlighter are ElevenLabs). From the cut to the chart (5.75 s), PART 1's chart language: the line climbing (soft cool glass-rod draw, rising gently, 1.0 s), two warm wooden settles for the staff bars (6.39, 6.69: human work), then the agents bar: the MINDS identity, a fast-thickening grain cloud of the glass voice rising with the bar while the scale zooms out (one soft air move under it), 7.03-7.93; then the hold: silent (the minds only sit there). Under the voice; the agents bar may be the clearest moment (about -22 dBFS peak).
+  Narration: "Anthropic says its AI, Claude, now leads about a quarter of its research work, up from almost none at the start of 2026. AI research happens almost entirely"
+  Speech gaps (seg s): 1.68-2.20, 7.36-8.76
+  Cues:
+    f0000 /   0.00 s  (5.8 s)  the typeset report page ("Evidence from scaling agents at Anthropic"): paper slide and highlighter are ElevenLabs  [LEAVE SILENT: text: silent by design]
+    f0138 /   5.75 s  (1.0 s)  cut to the A13 chart: the line climbs from under 1 % (Feb 2026) to 26 % (Aug 2026), points riding it
+    f0153 /   6.39 s  (0.3 s)  staff bar 1 lands (about 2,900)
+    f0161 /   6.69 s  (0.3 s)  staff bar 2 lands (about 5,300)
+    f0169 /   7.03 s  (0.9 s)  the cool "about 43,000 agents" bar rises, packed with machine minds, while the scale zooms out
+    f0190 /   7.93 s  (2.7 s)  hold: the minds in the agents bar shimmer  [LEAVE SILENT: text: silent by design]
+
+  (picture rendered from the current v8 code: SECTION-A_2276.mp4)
+[R22-02] SECTION-A 105.67-108.96 s | film 00:02:34:15 (v7 position) | 3.29 s = 79 f | reel 15.67-18.96 s | R22_a13_1_part1.wav
+  Message: AI research happens in data centres like this one.
+  Sound: B-ROLL AMBIENCE rules: a real aerial of a data-centre campus: a distant, steady cooling-plant and air-handler roar with wind, low and quiet under the voice; the clip now starts later (it was trimmed at its head).
+  Narration: "entirely on computers, in data centers full of chips"
+  Speech gaps (seg s): 1.27-2.01
+  Cues:
+    f0000 /   0.00 s  (3.3 s)  SHOT a data-centre campus from the air: long halls, cooling plant, a road [real-time footage]
 
 END OF MASTER PROMPT

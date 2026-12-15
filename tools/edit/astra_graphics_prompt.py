@@ -252,6 +252,17 @@ Z11_NOTES = {
     "close, soft, dry granular trickle synced to the dust falling, very quiet. The grind-ladder graphic and its readout: silent."),
 }
 
+Z19_NOTES = {
+ 95.0: ("AI now does a large share of Anthropic's own research work: the evidence on paper, then the chart: Claude's share climbs, the staff grow a little, and about 43,000 agents dwarf them.",
+        "0-5.75 s, the typeset report page: NO Astra sound (paper and highlighter are ElevenLabs). From the cut to the chart (5.75 s), PART 1's chart "
+        "language: the line climbing (soft cool glass-rod draw, rising gently, 1.0 s), two warm wooden settles for the staff bars (6.39, 6.69: human "
+        "work), then the agents bar: the MINDS identity, a fast-thickening grain cloud of the glass voice rising with the bar while the scale zooms "
+        "out (one soft air move under it), 7.03-7.93; then the hold: silent (the minds only sit there). Under the voice; the agents bar may be the "
+        "clearest moment (about -22 dBFS peak)."),
+ 105.67: ("AI research happens in data centres like this one.", "B-ROLL AMBIENCE rules: a real aerial of a data-centre campus: a distant, steady cooling-plant and air-handler roar with "
+          "wind, low and quiet under the voice; the clip now starts later (it was trimmed at its head)."),
+}
+
 LEAVE_SILENT = {'elevenlabs paper (leave silent)': 'ElevenLabs paper/pen/stamp sound already', 'text lands (leave silent)': 'text: silent by design'}
 
 def note_for(sec, a):
@@ -457,6 +468,9 @@ def main():
     w('- Picture: 480x270 (room tone needs no frame sync; the cuts and zones are in the cue list). Delivery as usual, but 16-bit WAV:')
     w('  every ROOM part is at most 150 s (150 s of 48 kHz stereo 16-bit = 28.8 MB).')
     w('')
+    w('ZIP 19 (reel R22): SECTION-A 95.0-108.96 rebuilt (a new typeset report page, the A13 chart rebuilt, the campus clip trimmed)')
+    w('- It REPLACES the earlier sound in these windows (the old A13 chart and the campus bed). Rendered from the current code; times measured.')
+    w('')
     w('DELIVERY (strict)')
     w('- Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned')
     w('  file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.')
@@ -489,7 +503,7 @@ def main():
           + {'PART2': '   PART 2 (zip 6): rendered from the current v8 code; cue times measured on that picture', 'BROLL': '   B-ROLL AMBIENCE',
              'BURSTS': '   BURSTS (reference: burst_tick_v1.mp3)', 'Z11': '   ZIP 11 (replaces earlier sound in these windows)',
              'Z12': '   ZIP 12: CHAPTER IDENTITY', 'Z13': '   ZIP 13: GRAPHICS OVER FOOTAGE', 'ROOM': '   ROOM TONE (16-bit returns)',
-             'Z12B': '   ZIP 14: the Part One card, CHAPTER IDENTITY (match R14_reference_card_P2A.wav)'}.get(r['batch'], ''))
+             'Z12B': '   ZIP 14: the Part One card, CHAPTER IDENTITY (match R14_reference_card_P2A.wav)', 'Z19': '   ZIP 19 (replaces earlier sound in these windows)'}.get(r['batch'], ''))
         w('=' * 130)
         for s in [x for x in S if x['reel'] == r['id']]:
             n = note_for(s['section'], float(s['section_in_s'])) if s['batch'] in ('PART1', 'PART2') else None
@@ -511,6 +525,8 @@ def main():
                      'scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft '
                      'draw and slide), small and quiet, on top of the footage\'s own sound. Where the cue list has a SHOT line, also give that footage a '
                      'B-ROLL AMBIENCE bed (it has none yet).')
+            if s['batch'] == 'Z19':
+                n = Z19_NOTES[round(float(s['section_in_s']), 2)]
             if s['batch'] == 'ROOM':
                 n = ('The floor of the film: the scene never drops to digital silence between the footage beds.',
                      'ROOM TONE rules: render this section\'s room tone as one continuous signal and slice it here; follow the zones in the cue list; '
@@ -566,6 +582,8 @@ def main():
                      'scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft '
                      'draw and slide), small and quiet, on top of the footage\'s own sound. Where the cue list has a SHOT line, also give that footage a '
                      'B-ROLL AMBIENCE bed (it has none yet).')
+            if s['batch'] == 'Z19':
+                n = Z19_NOTES[round(float(s['section_in_s']), 2)]
             if s['batch'] == 'ROOM':
                 n = ('The floor of the film: the scene never drops to digital silence between the footage beds.',
                      'ROOM TONE rules: render this section\'s room tone as one continuous signal and slice it here; follow the zones in the cue list; '

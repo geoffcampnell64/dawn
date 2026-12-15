@@ -88,7 +88,7 @@ for i, r in enumerate(rows):
         k = int(0.004 * SR); seg[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]      # 4 ms de-click at the head
     lead = x[max(0, i0 - int(2.0 * SR)):max(0, i0 - int(0.1 * SR))]          # the 2-pop lead, beep frame included
     lead_db = 20 * np.log10(np.abs(lead).max() + 1e-9) if len(lead) else -999
-    if r.get('batch') not in SUPERSEDING or r.get('batch') == 'Z11':
+    if r.get('batch') != 'ROOM' and (r.get('batch') not in SUPERSEDING or r.get('batch') == 'Z11'):   # room tone is its own floor layer
         for ssec, wa, wb, sb in SUPER:
             if ssec != sec or sb == r.get('batch'): continue
             i0w, i1w = int(round((wa - a_in) * SR)), int(round((wb - a_in) * SR))

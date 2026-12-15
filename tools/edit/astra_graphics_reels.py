@@ -254,7 +254,18 @@ Z12B = [dict(section='OPENING', a=1050 / FPS, b=1174 / FPS, world='chapter', kin
                      (1.35, 2.15, 'hold (the score plays the card\'s tone)', 'text'),
                      (3.5, 1.25, 'the card\'s exit: the heat cools and fades'),
                      (4.75, 0.42, 'dissolve into the classroom footage of SECTION-A (its B-roll bed takes over there)', 'text')])]
-EXTRA = [('Z12', 'chapter', Z12, 'z12'), ('Z13', 'overlay', Z13, 'z13'), ('Z12B', 'chapterb', Z12B, 'z12')]
+# Z19 (zip 19): SECTION-A 95.000-108.958 rebuilt (a new typeset paper page, the A13 chart rebuilt, the campus clip trimmed at its head).
+# Supersedes the old R03-03 and the campus part of R09-03 inside its windows (astra_graphics_track.py, like Z11). Cuts measured on the
+# span render (spans/z19); chart times from the code (coordinator, 15 Dec).
+Z19 = [dict(section='SECTION-A', a=2280 / FPS, b=2536 / FPS, world='charts', kind='recut', label='SECTION-A A12-A13 rebuilt: the typeset Anthropic report page (paper: ElevenLabs), then the A13 chart: Claude\'s share of the work, the staff bars and the new cool "about 43,000 agents" bar',
+             events=[(0.0, 5.75, 'the typeset report page ("Evidence from scaling agents at Anthropic"): paper slide and highlighter are ElevenLabs', 'text'),
+                     (5.75, 1.0, 'cut to the A13 chart: the line climbs from under 1 % (Feb 2026) to 26 % (Aug 2026), points riding it'),
+                     (6.39, 0.3, 'staff bar 1 lands (about 2,900)'), (6.69, 0.3, 'staff bar 2 lands (about 5,300)'),
+                     (7.03, 0.9, 'the cool "about 43,000 agents" bar rises, packed with machine minds, while the scale zooms out'),
+                     (7.93, 2.74, 'hold: the minds in the agents bar shimmer', 'text')]),
+       dict(section='SECTION-A', a=2536 / FPS, b=2615 / FPS, world='broll', kind='broll', label='SECTION-A data-campus aerial (clip), now trimmed at its head (B-roll bed re-cut)',
+             events=[(0.0, 3.29, 'SHOT a data-centre campus from the air: long halls, cooling plant, a road [real-time footage]')])]
+EXTRA = [('Z12', 'chapter', Z12, 'z12'), ('Z13', 'overlay', Z13, 'z13'), ('Z12B', 'chapterb', Z12B, 'z12'), ('Z19', 'a13_', Z19, 'z19')]
 
 # ---------------------------------------------------------------- ZIP 14+: ROOM TONE (Geoff said yes, 15 Dec)
 # A faint, neutral room presence under the code-built scenes so cuts from footage beds to graphics never drop to digital silence. Whole
@@ -504,7 +515,7 @@ def plan():
             zs.append(dict(render=zf[-1].relative_to(ROOT).as_posix() if zf else None, section=z['section'], a=round(z['a'], 4), b=round(z['b'], 4), ev=[e for e in evs if e['cls'] == 'astra'],
                            el=[e for e in evs if e['cls'] != 'astra'], world=z['world'], label=z['label'], kind=z['kind'], recut_of=z.get('recut_of', '')))
         add(zs, 'z11_', 'Z11')
-    for bname, base, specs, sdir in EXTRA:       # Z12, Z13: added to the earlier passes, never superseding them
+    def extra(bname, base, specs, sdir):
         zs = []
         for z in specs:
             zf = sorted((SPAN_DIR / sdir).glob(f"{z['section']}_*.mp4"), key=lambda f: int(f.stem.rsplit('_', 1)[1]))
@@ -515,7 +526,9 @@ def plan():
             zs.append(dict(render=zf[-1].relative_to(ROOT).as_posix() if zf else None, section=z['section'], a=round(fa_, 4), b=round(fb_, 4),
                            ev=[e for e in evs if e['cls'] == 'astra'], el=[e for e in evs if e['cls'] != 'astra'], world=z['world'], label=z['label'], kind=z['kind']))
         add(zs, base, bname)
+    for x in EXTRA[:3]: extra(*x)                 # Z12, Z13, Z12B: added to the earlier passes
     if ROOM_READY: add(room_segments(), 'room', 'ROOM', ROOM_REEL_S)
+    for x in EXTRA[3:]: extra(*x)                 # Z19 (after the room reels, so their ids stay as sent): supersedes, like Z11
     for sg in S:                              # picture: a span render of the current code when one covers the segment
         sp = span_for(sg['section'], sg['a'], sg['b'])
         if sp and 'render' not in sg or (sp and sg.get('render', '').startswith('renders/')): sg['render'] = sp[1].relative_to(ROOT).as_posix()
@@ -571,7 +584,7 @@ def plan():
         json.dump(fr + nr, open(OUT / 'reels.json', 'w'), indent=1)
         reels = [r for r in reels if r['batch'] not in keep]; S = [s for s in S if s.get('reel') in {r['reel'] for r in reels}]
         print('zips 1-10 frozen from', FROZEN.name, '+', len(nr), 'new reels')
-    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS', 'Z11', 'Z12', 'Z13', 'Z12B', 'ROOM'):
+    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS', 'Z11', 'Z12', 'Z13', 'Z12B', 'ROOM', 'Z19'):
         R = [r for r in reels if r['batch'] == b]; SS = [s for r in R for s in r['segs']]
         print(b, len(R), 'reels,', len(SS), 'segments,', round(sum(s['b'] - s['a'] for s in SS), 1), 's of picture,', round(sum(r['len'] for r in R), 1), 's of reel')
     for r in reels: print(r['id'], r['batch'], len(r['segs']), 'segments', round(r['len'], 1), 's', r['parts'], 'parts')
@@ -680,7 +693,7 @@ def build(batch='PART1', only=None):
         lst = SCR / f"{r['id']}.txt"; lst.write_text(''.join(f"file '{f}'\n" for f in files))
         tmp = SCR / f"{r['id']}.tmp.mp4"
         for attempt in range(3):            # write, verify the length, then move into place (a truncated file was seen once)
-            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '30' if batch == 'ROOM' else '31' if batch in ('BROLL', 'Z11', 'Z13') else '27',
+            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '30' if batch == 'ROOM' else '31' if batch in ('BROLL', 'Z11', 'Z13', 'Z19') else '27',
                  '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(tmp)])
             d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(tmp)], capture_output=True, text=True).stdout.strip()
             if d and abs(float(d) - r['length_s']) < 0.1: break
@@ -715,13 +728,13 @@ def zips(batch='PART1'):
     elif batch == 'ROOM':
         rr_ = [r for r in reels if r['batch'] == 'ROOM']; cb = [r for r in reels if r['batch'] == 'Z12B']
         todo = [(nb + 4 + i, (cb if i == 0 else []) + [r]) for i, r in enumerate(rr_)]
-    else: todo = [(nb + {'Z11': 1, 'Z12': 2, 'Z13': 3}[batch], [r for r in reels if r['batch'] == batch])]
+    else: todo = [(nb + {'Z11': 1, 'Z12': 2, 'Z13': 3, 'Z19': 9}[batch], [r for r in reels if r['batch'] == batch])]
     n_all = max(nb + 1, todo[-1][0])
     for i, g in todo:
         zp = ROOT / f'review/astra/v8_graphics_part{i}.zip'; top = f'v8_graphics_part{i}'
         parts = [f"{r['id']}_part{p}.wav" for r in g for p in range(1, r['parts'] + 1)]
         (SCR / 'RUN_THIS_PART.txt').write_text(
-            f"Zip {i} of {n_all} of the v8 Astra Foley ({dict(PART1='PART 1: motion graphics', PART2='PART 2: the motion graphics that changed in v8, rendered from the current code', BROLL='B-ROLL AMBIENCE: quiet documentary sound under the real footage', BURSTS='BURSTS: the payoff burst ticks; the reference tick burst_tick_v1.mp3 is in this folder', Z11='ZIP 11: the fusion footage as a Foley feature, and the shots that changed after zips 1-10', Z12='ZIP 12: CHAPTER IDENTITY, one sound for every Part card', Z13='ZIP 13: GRAPHICS OVER FOOTAGE, and the rush-hour footage no pass covered', ROOM='ROOM TONE: a faint, continuous floor under the code-built scenes (return 16-bit WAVs)')[batch]}).\n"
+            f"Zip {i} of {n_all} of the v8 Astra Foley ({dict(PART1='PART 1: motion graphics', PART2='PART 2: the motion graphics that changed in v8, rendered from the current code', BROLL='B-ROLL AMBIENCE: quiet documentary sound under the real footage', BURSTS='BURSTS: the payoff burst ticks; the reference tick burst_tick_v1.mp3 is in this folder', Z11='ZIP 11: the fusion footage as a Foley feature, and the shots that changed after zips 1-10', Z12='ZIP 12: CHAPTER IDENTITY, one sound for every Part card', Z13='ZIP 13: GRAPHICS OVER FOOTAGE, and the rush-hour footage no pass covered', ROOM='ROOM TONE: a faint, continuous floor under the code-built scenes (return 16-bit WAVs)', Z19='ZIP 19: SECTION-A 95.0-108.96 rebuilt (the A13 chart re-cut and the campus clip)')[batch]}).\n"
             f"Follow MASTER_PROMPT.txt in this folder for these reels ONLY: {', '.join(r['id'] for r in g)} "
             f"({sum(r['length_s'] for r in g):.1f} s of reel, {sum(len(r['segments']) for r in g)} segments).\n"
             f"The CSVs and the prompt cover every reel of the film; ignore the rows and sections for reels that are not in this zip.\n"
@@ -744,7 +757,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     while '--picture' in a:                    # --picture SECTION=path (repeatable): cut that section from this render instead
         i = a.index('--picture'); k, v = a[i + 1].split('=', 1); PICTURE[k] = v; del a[i:i + 2]
-    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS', 'z11': 'Z11', 'z12': 'Z12', 'z13': 'Z13', 'room': 'ROOM', 'z12b': 'Z12B'}
+    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS', 'z11': 'Z11', 'z12': 'Z12', 'z13': 'Z13', 'room': 'ROOM', 'z12b': 'Z12B', 'z19': 'Z19'}
     cmd = a[0]; batch = next((B[x] for x in a[1:] if x in B), 'PART1'); rest = [x for x in a[1:] if x not in B]
     if cmd == 'plan': plan()
     elif cmd == 'words': words()
