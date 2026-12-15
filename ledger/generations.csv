@@ -285,4 +285,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-a,77,y,"vo/P1/coldopen/takes/L02_d1a.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take a of 3"
 2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-b,77,n,"vo/P1/coldopen/takes/L02_d1b.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take b of 3"
 2026-12-14,VO-L2,elevenlabs,eleven_v4,d1a-take-c,77,n,"vo/P1/coldopen/takes/L02_d1c.mp3 (Geoff D1 A: ""...and it lands in our favour.""), take c of 3"
-2026-12-15,P7-019b,fal,bria/fibo-edit-1.5/expand,sgl_eyeball_expand,~$0.04,test
+2026-12-15,P7-019b,fal,bria/fibo-edit-1.5/expand,sgl_eyeball_expand,~$0.04,y (Sun-lens planet, whole disc)
