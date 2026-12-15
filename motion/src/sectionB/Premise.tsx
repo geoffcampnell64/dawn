@@ -1,3 +1,8 @@
+// v8 (Geoff 15 Dec): B1 is the simulation against the AI Futures Project's Q3.5 forecast (RulerSet.tsx; docs/v8/ai2027_chart.md).
+//  The L19 window is 2026.5-2030.5 now (X0_19/X1_19/PL19), zooming out to the run chart's 2026.6-2040.5 on "years to 2040"
+//  exactly as before (same zk, same hand-off). B1 carries its own source line (credits.ts SRC_B1) from "within" and shows the
+//  SIMULATION tag (from "within") and the EXPERT FORECAST tag (from "follows") while it is on screen; both leave with the B1
+//  layer and come back at "this mark" / "this one" as before.
 // v15 (14 Dec, M2 narration + "the ruler is set"): L19 and L21 are ONE line now (vo/P1, 14 Dec take; L21 removed). B1 is
 //  sectionB/RulerSet.tsx (B1_RULER = true): the film's ruler, one pin, one band, a mind beside a person, the forecasts as
 //  cumulative bands, the slip; its ruler becomes this chart's time axis at "I built a simulation". The v14 ladder/calendar below
@@ -45,7 +50,8 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {F_MACHINE, F_NARRATOR, H} from '../lib/theme';
 import {SimTag} from '../lib/SimTag';
 import {ForecastTag} from '../lib/ForecastTag';
-import {RulerSet} from './RulerSet';
+import {RulerSet, rulerCues} from './RulerSet';
+import {SRC_B1} from '../credits';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {cue, hash, lin, lineStart, smooth, snap, useCanvas, useT} from './kit';
 import {CLIMB, CURVE, TODAY_TAG} from '../charts/curves';
@@ -57,9 +63,9 @@ export const B1_RULER = true;                                            // v15 
 const STEEL = '#AFB7C2', MISTC = '#A8895C', INK_W = CURVE.compute.ink;
 const SRC = {aif: '#A07AF6', espai: '#1FA6B8', anth: '#DC7F45'};          // forecast sources (validated, dark)
 const SIM_DASH = [14, 9];
-const PR = 1800, PT = 250, Y0 = 840, TY0 = B1_RULER ? 810 : 812, X0 = 2026.6;
-// with B1_RULER the L19 x mapping IS the Part card ruler's (type/HeatFrames Ruler: 2026-2042 over x 160-1760, y 810)
-const PL19 = B1_RULER ? 220 : 640, PL21 = 200, X1_19 = B1_RULER ? 2042.4 : 2044.6, X1_21 = 2040.5;
+const PR = 1800, PT = 250, Y0 = 840, TY0 = B1_RULER ? 810 : 812, X0_21 = 2026.6;
+// v8: with B1_RULER the L19 window is 2026.5-2030.5 over x 200-1800 (400 px a year; RulerSet), at the Part card ruler's y 810
+const PL19 = B1_RULER ? 200 : 640, PL21 = 200, X1_19 = B1_RULER ? 2030.5 : 2044.6, X1_21 = 2040.5, X0_19 = B1_RULER ? 2026.5 : X0_21;
 const LANE = [400, 572, 744];                                             // lane baselines: researcher · AGI · superintelligence (L19)
 const HMAX = 100;                                                         // forecast height above a baseline
 const TODAY = 2026 + 11.5 / 12;
@@ -130,7 +136,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const drop = smooth(lin(T, cL21, cL21 + 1.4));
   const zk = smooth(lin(T, cL21, c2040 + 0.15));
   const TY = TY0 + (Y0 - TY0) * drop;
-  const PL = PL19 + (PL21 - PL19) * zk, x1 = X1_19 + (X1_21 - X1_19) * zk;
+  const PL = PL19 + (PL21 - PL19) * zk, x1 = X1_19 + (X1_21 - X1_19) * zk, X0 = X0_19 + (X0_21 - X0_19) * zk;
   const xp = (x: number) => PL + ((x - X0) / (x1 - X0)) * (PR - PL);
   const pen = T < cL21 + 0.5 ? 2027 : 2027 + 13 * smooth(lin(T, cL21 + 0.5, c2040 + 0.3));
   const yMax = Math.max(6, val(pen) / 0.62);
@@ -163,6 +169,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const simAt = gc.land - t0;
 
   const dots = useMemo(makeDots, []);
+  const rc = useMemo(rulerCues, []), b1Out = 1 - smooth(lin(T, cL21 - 0.5, cL21 + 0.3));   // v8: B1 (RulerSet) cues and fade
   const canvas = useCanvas((ctx) => {
     // 1. the forecasts (L19), each ABOVE its lane's baseline: AI Futures ridgelines, the ESPAI cumulative ramp, the Anthropic bar
     ctx.save(); ctx.beginPath(); ctx.rect(xp(TODAY), 0, PR - xp(TODAY), H); ctx.clip();
@@ -263,8 +270,10 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
   const tagA = smooth(lin(zk, 0.3, 0.8)) * mo;
   const KT: React.FC<{x: number; y: number; t: string; size?: number; c?: string; anchor?: 'start' | 'end' | 'middle'; mono?: boolean; o?: number}> = ({o = 1, ...p}) =>
     <g opacity={o} stroke="#000" strokeWidth={6} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Tag {...p} /></g>;
+  const b1Cap = B1_RULER && T < cL21 + 0.3 ? snap(lin(T, rc.pen, rc.pen + 0.3)) * b1Out : 0;      // v8: B1's own source line
   const cap = T >= cM + 0.7 ? 'simulation (v5): the Pact’s policies, 10,000 runs · one dot = one run, coloured by outcome to 2040 · size = its AI computing power in 2040 · ring: the typical run that goes well (run 4316)'
     : T >= cL21 + 0.5 ? 'simulation (v5): AI computing power, × today (104 million H100-equivalents, 2027 Q1) · hairlines: all 10,000 runs of the Pact’s policies, coloured by outcome · dashed: the typical run that goes well (run 4316) · linear axes'
+    : b1Cap > 0 ? SRC_B1
     : !B1_RULER && T >= c27 - 0.2 ? 'white: this film’s premise · AI 2027 scenario, AI Futures Project (ai-2027.com, milestone table) · AI Impacts survey of 1,580 AI researchers (Dec 2024, pub. Sep 2026) · Anthropic economists (Dec 2026) · linear calendar' : '';
   const shift = 2 * slide;
   const premMark = (o: number, dx: number) => <g opacity={o}>
@@ -345,7 +354,7 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
           <KT x={xp(2028) + 8} y={Y0 - 74} t="2028–29 · superintelligence" size={20} mono />
         </g>}
       </Svg>
-      {B1_RULER && T < cL21 + 1.2 && <RulerSet T={T} xp={xp} ty={TY} out={1 - smooth(lin(T, cL21 - 0.5, cL21 + 0.3))} rulerO={1 - smooth(lin(T, cL21 + 0.2, cL21 + 1.0))} />}
+      {B1_RULER && T < cL21 + 1.2 && <RulerSet T={T} xp={xp} ty={TY} out={b1Out} rulerO={1 - smooth(lin(T, cL21 + 0.2, cL21 + 1.0))} />}
       {logoA > 0.01 && <Img src={staticFile('logos/aifutures_white.svg')} style={{position: 'absolute', left: PR - 360, top: LANE[0] - HMAX - 86, width: 72, height: 72, opacity: logoA}} />}
       <AbsoluteFill>{canvas}</AbsoluteFill>
       <Svg>
@@ -369,8 +378,10 @@ export const Premise: React.FC<{t0: number}> = ({t0}) => {
       <div style={{fontFamily: F_MACHINE, fontSize: 30 - 12 * lift, color: K.mist, marginTop: 14 - 10 * lift, opacity: subA}}>built on one assumption about timing</div>
     </div>}
     <div style={{opacity: morph}}><Title t="Ten thousand runs" sub="one set of policy choices · one dot = one simulated future, coloured by how it went" /></div>
-    {cap && <div style={{position: 'absolute', left: morph > 0.5 ? 110 : 64, top: morph > 0.5 ? 196 : 22, right: 360, fontFamily: F_MACHINE, fontSize: 16, lineHeight: 1.35, color: MISTC}}>{cap}</div>}
+    {cap && <div style={{position: 'absolute', left: morph > 0.5 ? 110 : 64, top: morph > 0.5 ? 196 : 22, right: 360, fontFamily: F_MACHINE, fontSize: b1Cap > 0 ? 17 : 16, lineHeight: 1.35, color: MISTC, opacity: b1Cap > 0 ? b1Cap : 1}}>{cap}</div>}
     <TagFlight T={T} t0={t0} gc={gc} dots={dots} push={push} />
+    {B1_RULER && T < cL21 + 0.3 && <div style={{position: 'absolute', inset: 0, opacity: b1Out}}>   {/* v8: B1's own marks, leave with B1 */}
+      <SimTag at={rc.pen - t0} /><ForecastTag at={rc.strip - t0} top={84} /></div>}
     <SimTag at={simAt} />
     <ForecastTag at={cThisOne - t0} top={84} />
   </AbsoluteFill>;

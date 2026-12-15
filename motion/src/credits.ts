@@ -8,3 +8,8 @@ export const onScreen = (t: unknown): string => {
   if (typeof t !== 'string') return t as string;
   return t.split(/\s+·\s+|\n/).filter((p) => !/pixabay|supplied footage|generated (still|image|plate)|wikimedia commons|\bphoto:|flickr/i.test(p)).join(' · ').trim();
 };
+
+// v8 (Geoff 15 Dec): on-screen data sources that several files share. B1 (sectionB/RulerSet.tsx, L19): the film's simulation
+// against the AI Futures Project's Q3.5 forecasts (motion/src/data/aif_q35_2026.json: every figure, its URL and date).
+export const SRC_AIF_Q35 = 'AI Futures Project, “Q3.5 Timelines Update”, 10 Nov 2026';
+export const SRC_B1 = `simulation: the film’s model, typical run that goes well (run 4316) · forecasts: ${SRC_AIF_Q35}, each author’s all-things-considered median, assuming no further deliberate slowdown · linear axes`;

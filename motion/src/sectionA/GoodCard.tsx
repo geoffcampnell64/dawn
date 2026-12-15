@@ -82,10 +82,10 @@ export const GoodCard: React.FC = () => {
     {(() => {
       const u = Math.max(0, Math.min(1, (s - SING0) / (SING1 - SING0))), e = u * u * (3 - 2 * u);
       if (u <= 0) return null;
-      return <><AbsoluteFill style={{background: `rgba(6,5,4,${0.62 * e})`}} />
-        <AbsoluteFill style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <div style={{fontFamily: F_NARRATOR, fontWeight: 800, fontStretch: '125%', fontVariationSettings: '"wdth" 125', fontSize: 150, letterSpacing: '0.04em',
-            color: '#F2EEE6', opacity: e, transform: `scale(${0.97 + 0.03 * e + 0.012 * Math.max(0, s - SING1)})`, textShadow: '0 4px 30px rgba(0,0,0,0.6)'}}>SINGULARITY</div>
+      return <>{/* no dim: the page stays readable; the word sits in ink under the passage (Geoff) */}
+        <AbsoluteFill style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 770}}>   {/* below the highlighted line (Geoff) */}
+          <div style={{fontFamily: F_NARRATOR, fontWeight: 800, fontStretch: '125%', fontVariationSettings: '"wdth" 125', fontSize: 118, letterSpacing: '0.04em',
+            color: '#1C1813', opacity: 0.92 * e, transform: `scale(${0.97 + 0.03 * e + 0.012 * Math.max(0, s - SING1)})`, textShadow: '0 0 24px rgba(242,238,230,0.5)'}}>SINGULARITY</div>
         </AbsoluteFill></>;
     })()}
     {/* v8 credits (audit A7): the grey source chip is cut; the card's own typeset footer cites Good (1965), and the full citation is in

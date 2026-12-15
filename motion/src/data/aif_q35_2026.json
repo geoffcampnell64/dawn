@@ -1,0 +1,61 @@
+{
+  "source": "AI Futures Project, \"Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All\", posted 10 Nov 2026",
+  "url": "https://www.lesswrong.com/posts/f9PajMLmBYzmWzyDv",
+  "url_blog": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+  "date": "2026-11-10",
+  "read": "2026-12-15, through the LessWrong API (graphql, post f9PajMLmBYzmWzyDv, postedAt 2026-11-10T16:30:09Z); the blog original and Datawrapper are blocked from this network",
+  "used_in": "motion/src/sectionB/RulerSet.tsx (B1, L19; docs/v8/ai2027_chart.md)",
+  "condition": "all-things-considered forecasts, conditional on no further deliberate slowdown. Post, summary: \"(assuming no substantial deliberate slowdown)\"; table note: \"conditional on people not 'pacing the frontier' ... any more in the future than in the recent past\"",
+  "definitions": {
+    "SAR": "Superhuman AI Researcher: roughly the point at which a company would rather fire all their human researchers and rely solely on automated AI researchers than have a team of the best human researchers in the world with no AIs (post, intro). On screen: \"AI as good as the best researchers\".",
+    "TED-AI": "Top-Expert-Dominating AI: AIs that are better than top human experts at virtually all tasks; \"AIs that can automate all white-collar work\" (post, summary). On screen: \"AI that can do all white-collar work\". A capability bar, not a count of hours: never labelled as the thinking crossover."
+  },
+  "sar": {
+    "headline": "Now, all of us forecast that Superhuman AI Researcher (SAR) will likely arrive at some point in 2027 (assuming no substantial deliberate slowdown).",
+    "headline_where": "post, opening summary",
+    "authors": 6,
+    "authors_note": "the six forecasters with sections under \"All-things-considered forecasts\": Eli, Brendan, Daniel, Lukas, Thomas, Romeo",
+    "medians": [
+      {"who": "Daniel", "median": "May 2027", "t": 2027.375, "where": "Daniel's forecast: \"let's say May 2027 for SAR median\""},
+      {"who": "Eli", "median": "Aug 2027", "t": 2027.625, "where": "Eli's forecast: \"I'm at a SAR median of August 2027, and a TED-AI median of September 2028\""},
+      {"who": "Romeo", "median": "Aug 2027", "t": 2027.625, "where": "Romeo's forecast: his AIFM variation, \"medians Aug 2027 and Sep 2028\", which he runs with as his all-things-considered view"},
+      {"who": "Lukas", "median": "late-ish 2027 (no month)", "t": null, "where": "Lukas's forecast: \"my median should be sometime late-ish next year\""},
+      {"who": "Brendan", "median": null, "t": null, "where": "UNCONFIRMED: not stated in the post's text; only in the Datawrapper forecast table"},
+      {"who": "Thomas", "median": null, "t": null, "where": "UNCONFIRMED: not stated in the post's text; only in the Datawrapper forecast table"}
+    ],
+    "model_filtered_median": {"median": "Feb 2027", "where": "\"When conditioned on 1.7x Nov 2026 AI-attributed acceleration, the AIFM predicts a SAR median of Feb 2027\" (model output, not an author's forecast; not on screen)"},
+    "on_screen": "a band over 2027 (2027.0-2028.0): \"AI as good as the best researchers · all six: likely in 2027\""
+  },
+  "ted_ai": {
+    "headline": "We also predict a 35-65% chance that Top-Expert-Dominating AI (TED-AI), AIs that can automate all white-collar work, will arrive before 2028.",
+    "medians_where": "Appendix \"How our views have changed over time\", chart caption: \"Daniel Sep 2027 (from late 2028), Eli Sep 2028 (from mid-2032), Brendan Apr 2028 (from early 2031), Thomas Apr 2028 (from early 2032), Romeo Sep 2028 (from early 2035)\"",
+    "medians": [
+      {"who": "Daniel", "median": "Sep 2027", "t": 2027.708},
+      {"who": "Brendan", "median": "Apr 2028", "t": 2028.292},
+      {"who": "Thomas", "median": "Apr 2028", "t": 2028.292},
+      {"who": "Eli", "median": "Sep 2028", "t": 2028.708, "also": "Eli's forecast: \"a TED-AI median of September 2028\""},
+      {"who": "Romeo", "median": "Sep 2028", "t": 2028.708, "also": "Romeo's forecast: \"I expect TED-AI Sep 2028 (Aug 2027–Jul 2037) with ~38% by EO2027\""}
+    ],
+    "lukas": "\"median of TED-AI in 2028, though probably early 2028\" (no month; not a dot on screen)",
+    "romeo_80pct": "Aug 2027 to Jul 2037",
+    "t_note": "t = the middle of the named month (Sep = year + 8.5/12, Apr = year + 3.5/12)",
+    "on_screen": "five dots, one per median: Sep 2027 · Apr 2028 x2 · Sep 2028 x2; \"AI that can do all white-collar work\", \"Sep 2027 – Sep 2028 · one dot = one forecaster's median\""
+  },
+  "gaps": [
+    "The post's forecast table (Datawrapper https://datawrapper.dwcdn.net/e6bKu/8/, embedded on LessWrong as iframe widget bp6oWXcW2ZzRdzwRJ) could not be opened: datawrapper.dwcdn.net is refused by this session's network (tried again 15 Dec 2026). Brendan's and Thomas's SAR medians and every author's percentiles (p10/p90) are therefore NOT confirmed and NOT used.",
+    "The only stated range is Romeo's 80% range for TED-AI (Aug 2027 to Jul 2037); it is recorded here, not drawn.",
+    "The SAR row on screen uses only the text's own claim (all of us ... likely in 2027), not per-author dots."
+  ],
+  "simulation": {
+    "source": "the film's model v5, the Pact's typical run that goes well (run 4316); docs/wargame_review/V5_RESULTS.md, data/wargame_labour_by_year.csv = motion/src/data/labour.json",
+    "series": "thinking work in cubes a year (1 cube = 1 trillion hours), yearly values interpolated log-linear for machines and linear for people (as sectionC/Fleet.tsx)",
+    "people_2027": 2.056,
+    "machines_2027": 0.006476,
+    "machines_2028": 0.9583,
+    "machines_2029": 40.52,
+    "thinking_crossover": 2028.2,
+    "thinking_crossover_note": "2028.21 from the yearly series (lib/series THINK_X = 2028.2; V5_RESULTS: 2028.17)",
+    "superintelligence": 2028.68,
+    "superintelligence_where": "docs/wargame_review/V5_RESULTS.md, typical runs table, Pact good (run 4316): SI year 2028.68"
+  }
+}
