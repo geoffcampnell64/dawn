@@ -479,3 +479,5 @@
 21:20:55 start b03_SECTION-B_v20
 22:40 runner was down after a session restart; b03 SECTION-B v20 re-queued, runner restarted
 22:40:20 start b03_SECTION-B_v20
+22:52:20 done  b03_SECTION-B_v20
+22:52:20 start b02b_SECTION-A_v19
