@@ -1,0 +1,25 @@
+V8 • R16–R21 • Parts 14–18
+Extract all nine archives into the same folder. Each WAV starts at the scheduled pop position, with a silent two-second leader and a silent one-second tail per segment. Preserve them for placement. The tracks contain only the card effects or room air. All 24 files use 48 kHz stereo PCM at 16 bits, including R16 as requested in the part 14 run sheet.
+
+Part One
+The visible limb begins brightening near frame 12. I placed the felt bloom there, six frames before the nominal cue. The exit starts at frame 83 as the image cools, one frame before the cue, and clears by frame 110 as the classroom becomes visible. First crossings of −80 dBFS were about 8 ms after each chosen onset. Peaks are −30 and −34 dBFS. The hold is silent. The synthesis uses the R14 design with fresh noise and a shorter cooling envelope.
+
+Room
+One continuous stereo noise field per section, sliced after synthesis. No generator restart at segment boundaries. The timing sheet lists each room change at its supplied cut frame (zero placement offset against that list). I used 8-frame linear ramps at footage cuts, one second for shade changes and the listed exclusions. Very short graphic inserts reverse the ramp from its current value. Mixed images use the neutral blend. R17-03 inside R17 part 2 and all of R21 part 5 are intentionally silent. R17 part 2 also contains R17-02.
+The broad midrange dip deepens by about 7.5 dB during words. Smoothed word windows keep the room steady through brief pauses. I spot-checked picture and audio on the reference mixes, compared the chapter sounds and auditioned the air separately at raised gain. The checks below cover all sections. They use full active one-second windows and an averaged Welch spectrum on the left channel. The final column is the largest bin above its 21-bin local median from roughly 88 Hz to 12 kHz, in dB.
+
+Section   Low RMS dBFS   High RMS dBFS   Spectral excess dB
+SECTION-A -48.326 -47.682 0.58
+SECTION-B -48.334 -47.87 0.52
+SECTION-C -48.401 -47.84 0.75
+P2A -48.457 -47.772 0.56
+P2B -48.42 -47.743 0.36
+P3A -48.444 -47.75 0.57
+P3B -48.425 -47.786 0.47
+P4 -48.393 -47.784 0.38
+P5 -48.436 -47.716 0.65
+P6 -48.509 -47.784 0.61
+P7 -48.436 -47.778 0.54
+
+Rebuild
+Copy the source scripts beside the five extracted v8_graphics_partNN directories. Run python look.py, python render.py and python check.py in that order. Requires Python, NumPy, SciPy, Pillow and FFmpeg. The optional bash mux command makes internal review copies with guide audio. Only the files under out are production WAVs.
