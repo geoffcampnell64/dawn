@@ -23,11 +23,12 @@ passes), sfx/light spotting (ElevenLabs light pass), music/spotting_v3.csv and a
 | Mute the light pass's ticks on text landings (33) | Astra was briefed "text is silent"; the light pass still ticks them: two languages | recommend (placement) |
 | B-roll stem about -3 dB | B-roll beds measure p90 -35 dBFS against the graphics' -40: beds should sit under the graphics | recommend (mix, then contrast_check) |
 | Paper-scene camera moves to Astra air (4 moves) | The last ElevenLabs whooshes in the film; one air family | proposed (after the paper-readability rework) |
-| Room tone under code-built scenes | Cuts from footage beds to graphics drop to digital silence | proposed (needs a listen: silence is a tool) |
+| Room tone under code-built scenes | Cuts from footage beds to graphics drop to digital silence | **built** (Geoff: yes), zips 14-18, ROOM stem |
+| Part One card chapter sound | R14 did not include it (Astra's note); all seven cards should match | **built**, zip 14 (reel R16, with the R14 reference) |
 | Space shots: instrument and telemetry Foley | Real space is silent; only where an instrument is on screen (Dextre, lunar excavator) | proposed, low priority |
 | R02-07 lattice re-do | Thinnest PART 1 return: 3 of 5 cues voiced (the lattice build and browser panel omitted) | proposed (only if it sounds thin in the mix) |
 | The dawn close (P7 214-222.7) | The film's quietest emotional beat; the score carries it | keep music only (recommend) |
-| B2 burst: a 7th tick on the cut in | The payoffs plan had 7; the package follows "no tick on the first frame" | Geoff's call |
+| B2 burst: a 7th tick on the cut in | The payoffs plan had 7; the package follows "no tick on the first frame" | decided: stays 6 (cold-open rule) |
 
 Upload order for the new zips: 11, 12, 13 (each a separate Astra session; the WAV names are in each zip's RUN_THIS_PART.txt and below).
 
@@ -61,7 +62,7 @@ Upload order for the new zips: 11, 12, 13 (each a separate Astra session; the WA
    (P7, real servo), the RASSOR excavator (P5), the solar-lens craft's pixel scan (graphics, already voiced). Proposed, low priority.
 6. **The dawn close (P7 214.2-222.7): keep it music only.** It is the film's emotional landing; any Foley there would be the first thing
    the ear finds and would compete with the score's resolution. The newborn, meal and parliament footage after it has its B-roll beds.
-7. **Room tone under code-built scenes (proposed).** Footage now has beds, graphics have sparse Foley over digital silence, so a cut from a
+7. **Room tone under code-built scenes (built, zips 14-18; Geoff said yes).** Footage now has beds, graphics have sparse Foley over digital silence, so a cut from a
    bed into a graphic drops to nothing. One neutral, near-inaudible room tone (Astra makes one 60 s loop; placement lays it at about
    -62 dBFS under graphics, crossfaded at cuts) would join them. It changes the film's dynamics, and silence is part of the house style, so
    it needs Geoff's listen first.
