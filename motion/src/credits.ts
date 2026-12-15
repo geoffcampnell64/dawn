@@ -13,3 +13,7 @@ export const onScreen = (t: unknown): string => {
 // against the AI Futures Project's Q3.5 forecasts (motion/src/data/aif_q35_2026.json: every figure, its URL and date).
 export const SRC_AIF_Q35 = 'AI Futures Project, “Q3.5 Timelines Update”, 10 Nov 2026';
 export const SRC_B1 = `simulation: the film’s model, typical run that goes well (run 4316) · forecasts: ${SRC_AIF_Q35}, each author’s all-things-considered median, assuming no further deliberate slowdown · linear axes`;
+// v8 (Geoff 15 Dec): The Anthropic Institute's report of 15 Dec 2026 (PDF assets/papers/anthropic_scaling_agents_20261215.pdf, text
+// docs/research/anthropic_scaling_agents_report.txt; https://www.anthropic.com/institute/scaling-agents). Used by the A13 paper page
+// and chart (sectionA/InstitutePage.tsx, Charts.tsx ChartShare) and P2-009b READ (p2a/Dec26.tsx).
+export const SRC_SCALING_AGENTS = 'The Anthropic Institute, “Evidence from scaling agents at Anthropic”, 15 Dec 2026';

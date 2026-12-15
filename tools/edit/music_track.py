@@ -18,7 +18,8 @@ places, levels, carves and fades them, as an editor would). r3 mix design with G
   - --shift FILE ({"P7": [[78.673, 2.291667]]}, a re-recorded line): every cue start, stinger, duck, lift, ride, Foley window and
     mute placed at or after a shift point in that section moves by its length; a cue that spans the point plays on, longer, unsplit.
     The manifest must already carry the section's new length (and audio on the new clock, for the carve and the rider).
-Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18] [--stingers music/stingers_v8.json] [--shift FILE]
+  - --gains REPORT.txt: reuse each cue's final gain from an earlier build's report (skips the gain search; same result, faster).
+Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18] [--stingers music/stingers_v8.json] [--shift FILE] [--gains REPORT.txt]
 CUES.json: [{"cue": "P2-1", "section": "P2A", "start_s": 0.0, "file": "music/score/P2-1_v2.mp3", "offset_s": 0.0,
              "dur_s": 61.3, "fade_in": 0.3, "fade_out": 1.5}, ...]  (section-local start; offset_s = where in the file to begin)
 """
@@ -30,6 +31,7 @@ ROOT = Path('/home/user/Dawn'); SR = 48000
 a = sys.argv[1:]; man, cues_f, out = a[0], a[1], a[2]
 TARGET = float(a[a.index('--target') + 1]) if '--target' in a else 18.0
 STINGERS = a[a.index('--stingers') + 1] if '--stingers' in a else None
+PREV = {m.group(1): float(m.group(2)) for m in re.finditer(r'^(\S+)\s+\S+\s+at film .*?gain\s+([-+0-9.]+) dB', open(a[a.index('--gains') + 1]).read(), re.M)} if '--gains' in a else {}
 SHIFT = json.load(open(a[a.index('--shift') + 1])) if '--shift' in a else {}
 def sh(sec, t):
     """Section-local time t on the new clock (after the --shift points of that section)."""
@@ -37,7 +39,7 @@ def sh(sec, t):
 FOLEY_GAP = 10.0
 CARVE_RATIO, CARVE_ATTACK, CARVE_RELEASE = 2, 300, 2500          # v8b gentle carve (was 4:1, 150 / 900 ms)
 RIDE_ATTACK, RIDE_RELEASE, RIDE_HOLD, RIDE_LOOK = 1.0, 3.5, 2.0, 1.5   # v8b slow rider (was 0.3 s / 2.5 s, no hold, 0.8 s look-ahead)
-GAP_TOL, GAP_MAX, GAP_IN, GAP_OUT = 1.0, 10.0, 0.4, 1.5             # v8b gap ride
+GAP_TOL, GAP_MAX, GAP_BOOST, GAP_IN, GAP_OUT = 1.0, 10.0, 6.0, 0.4, 1.5   # v8b gap ride: cuts up to 10 dB, lifts up to 6 dB
 DRY_UNDER = 3.0                                                   # v8b: a gap stinger in a dry span sits at voice - TARGET - DRY_UNDER
 LEVEL_K, LEVEL_CUT, LEVEL_BOOST, LEVEL_WIN, LEVEL_SMOOTH = 0.8, 6.0, 3.0, 2.0, 1.5   # v8b slow leveller on each cue
 MUTE = [('SECTION-A', 123.0, None), ('COIN-END', 0.0, None), ('OPENING', 0.0, None)]
@@ -139,7 +141,7 @@ def contrast(voice_wav, bed_wav):
     return (float(m.group(1)) if m else None), r
 
 buf = np.zeros((int(round(FILM * SR)) + SR, 2), np.float32)
-report = []; GAINS = {}; SHARED = set(); EDGES = []   # EDGES: cue entries and exits (film s)   # gain_group -> gain (pieces of one cue share one level)
+report = []; GAINS = {}; SHARED = set(); EDGES = []; STINGS = []   # EDGES: cue entries and exits (film s)   # gain_group -> gain (pieces of one cue share one level)
 for c in json.load(open(cues_f)):
     sec = c['section']
     if SHIFT.get(sec):                                   # --shift: move the cue, or let a cue that spans the point play on, longer
@@ -153,6 +155,7 @@ for c in json.load(open(cues_f)):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s0), '-t', str(dur), '-i', str(ROOT / files[sec]), '-vn', '-ac', '2', '-ar', str(SR), str(voice)], check=True)
     lo, hi, gain, med, rep = -36.0, 24.0, -10.0, None, ''
     grp = c.get('gain_group')
+    if c['cue'] in PREV and grp not in GAINS: GAINS[grp] = PREV[c['cue']]; SHARED.add(grp)   # --gains: the earlier build's final gain
     if grp in GAINS:
         gain = GAINS[grp]; bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav'); med, rep = contrast(voice, tmp / 'b.wav')
     for _ in range(0 if grp in GAINS else 9):
@@ -172,6 +175,7 @@ for c in json.load(open(cues_f)):
     if cut: med, rep = contrast(voice, tmp / 'b.wav')
     x = pcm(tmp / 'b.wav'); i = int(round((starts[sec] + s0) * SR))
     buf[i:i + len(x)] += x[:len(buf) - i]; EDGES += [starts[sec] + s0, starts[sec] + s0 + len(x) / SR]
+    if len(x) / SR < 8.0: STINGS.append((starts[sec] + s0, starts[sec] + s0 + len(x) / SR + 1.0))   # a card sting: its own shape is the point
     fails = re.search(r'FAIL \(over 2 s under [0-9.]+ dB\): (\d+)', rep or '')
     report.append(f"{c['cue']:10s} {sec:10s} at film {starts[sec] + s0:8.2f} s  gain {gain:+6.1f} dB  median {med if med is not None else float('nan'):5.1f} dB  fails {fails.group(1) if fails else '-'}  rider {cut:4.1f} dB")
     print(report[-1], flush=True)
@@ -288,7 +292,7 @@ if STINGERS: report += ['--- stingers ' + STINGERS] + stingers(STINGERS)
 def gap_ride():
     """v8b: ride the music bus through every sentence end so it neither lifts nor drops when he stops (a fader, nothing more)."""
     sys.path.insert(0, str(ROOT / 'tools/music/spot')); import timing
-    keep_out = [(e - 1.5, e + 1.5) for e in EDGES] + [(starts[sc] + a0 - 1, starts[sc] + (b0 if b0 is not None else durs[sc]) + 1) for sc, a0, b0 in MUTE if sc in starts]
+    keep_out = [(e - 1.5, e + 1.5) for e in EDGES] + STINGS + [(starts[sc] + a0 - 1, starts[sc] + (b0 if b0 is not None else durs[sc]) + 1) for sc, a0, b0 in MUTE if sc in starts]
     for sc, off, wav in FOLEY:
         f = ROOT / 'sfx/foley_v5' / wav
         if sc in starts and f.exists(): keep_out.append((starts[sc] + off - 1, starts[sc] + off + len(pcm(f)) / SR + 1))
@@ -304,14 +308,15 @@ def gap_ride():
         c = np.concatenate([[0.0], np.cumsum((buf.astype(np.float64) ** 2).mean(1))])
         ctr = np.arange(0, len(buf), h); lo_, hi_ = np.clip(ctr - w // 2, 0, len(buf)), np.clip(ctr + w // 2, 0, len(buf))
         L = 10 * np.log10((c[hi_] - c[lo_]) / np.maximum(hi_ - lo_, 1) + 1e-12); del c
-        G = np.zeros(len(L)); tf = np.arange(len(L)) * 0.05; moved = 0
+        G = np.zeros(len(L)); W = np.zeros(len(L)); tf = np.arange(len(L)) * 0.05; moved = 0
         for te in ends:
             i0, i1, i2 = int(round((te - 1) / 0.05)), int(round(te / 0.05)), int(round((te + 1) / 0.05))
             b_, a_ = L[i0:i1].mean(), L[i1:i2].mean()
             if min(b_, a_) < -60 or abs(a_ - b_) <= GAP_TOL: continue
-            corr = float(np.clip(-(a_ - b_ - np.sign(a_ - b_) * GAP_TOL * 0.5), -GAP_MAX, GAP_MAX)); moved += 1
+            corr = float(np.clip(-(a_ - b_ - np.sign(a_ - b_) * GAP_TOL * 0.5), -GAP_MAX, GAP_BOOST)); moved += 1
             bump = np.interp(tf, [te - GAP_IN, te, te + 1.0, te + 1.0 + GAP_OUT], [0, 1, 1, 0], left=0, right=0)
-            G += corr * (0.5 - 0.5 * np.cos(np.pi * bump))
+            wgt = 0.5 - 0.5 * np.cos(np.pi * bump); G += corr * wgt; W += wgt
+        G = np.clip(G / np.maximum(W, 1.0), -GAP_MAX, GAP_BOOST)   # overlapping rides are blended, never stacked
         if not moved: break
         n_rode = max(n_rode, moved)
         for j0 in range(0, len(buf), 60 * SR):                   # apply in 60 s blocks (memory)

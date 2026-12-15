@@ -56,7 +56,8 @@ def load(name):
 
 rows = list(csv.DictReader(open(SEGS)))
 # zip 11 supersedes: inside any Z11 segment's window (section-local), every other segment's audio is muted (20 ms fades)
-SUPER = [(r['section'], float(r['section_in_s']), float(r['section_out_s'])) for r in rows if r.get('batch') == 'Z11']
+SUPERSEDING = ('Z11', 'Z19')          # re-cuts: inside their windows every other segment's audio is muted
+SUPER = [(r['section'], float(r['section_in_s']), float(r['section_out_s']), r['batch']) for r in rows if r.get('batch') in SUPERSEDING]
 if '--batch' in args: rows = [r for r in rows if r.get('batch', 'PART1') in opt('--batch', '').split(',')]   # e.g. PART1,PART2,BURSTS or BROLL
 # measured picture offsets (frames) of built reels against their source: +k = the reel shows source frame i+k at its frame i (the reel
 # builder's seek dropped the first frame), so a sound synced to the reel belongs k frames later on the film
@@ -87,9 +88,9 @@ for i, r in enumerate(rows):
         k = int(0.004 * SR); seg[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]      # 4 ms de-click at the head
     lead = x[max(0, i0 - int(2.0 * SR)):max(0, i0 - int(0.1 * SR))]          # the 2-pop lead, beep frame included
     lead_db = 20 * np.log10(np.abs(lead).max() + 1e-9) if len(lead) else -999
-    if r.get('batch') != 'Z11':
-        for ssec, wa, wb in SUPER:
-            if ssec != sec: continue
+    if r.get('batch') not in SUPERSEDING or r.get('batch') == 'Z11':
+        for ssec, wa, wb, sb in SUPER:
+            if ssec != sec or sb == r.get('batch'): continue
             i0w, i1w = int(round((wa - a_in) * SR)), int(round((wb - a_in) * SR))
             lo, hi = max(0, i0w), min(len(seg), i1w)
             if lo < hi:
