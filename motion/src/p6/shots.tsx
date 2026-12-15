@@ -51,13 +51,13 @@ export const SHOTS: Shot[] = [
   // (the loupe then shows the first ~3 s of the turn).
   ...(HOLD_FULL_LOOP ? [
     {id: 'P6-020b into the stone (full 12 s turn)', a: W6(191.18), b: STONE_END, C: () => <IntoStone at={W6(191.18)} end={STONE_END} />},
-    {id: 'P6-022a boulder', a: STONE_END, b: W6(209.00), C: at(STONE_END, Boulder)},
+    // 15 Dec (Geoff): the boulder clip is cut; the crusher and the rock dust in hands (P6-022b) run from the end of the turn instead
   ] : [
     {id: 'P6-020b into the stone', a: W6(191.18), b: W6(198.45), C: () => <IntoStone at={W6(191.18)} end={W6(198.45)} />},
     {id: 'P6-021 river to sea', a: W6(198.45), b: W6(204.30), C: at(W6(198.45), DeltaIons)},
     {id: 'P6-022a boulder', a: W6(204.30), b: W6(209.00), C: at(W6(204.30), Boulder)},
   ]),
-  {id: 'P6-022b crusher', a: W6(209.00), b: W6(211.35), C: at(W6(209.00), Crush)},
+  {id: 'P6-022b crusher', a: HOLD_FULL_LOOP ? STONE_END : W6(209.00), b: W6(211.35), C: at(HOLD_FULL_LOOP ? STONE_END : W6(209.00), Crush)},
   {id: 'P6-023 spread -> field', a: W6(211.35), b: W6(217.84), C: at(W6(211.35), SpreadField)},
   // L133 re-take (path B wording): cut on "In the simulation", "It means", "That is", "and a civilisation"
   {id: 'P6-024 ppm', a: W6(217.84), b: W6(235.04), C: at(W6(217.84), Ppm)},

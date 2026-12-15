@@ -1,6 +1,6 @@
 // P6-006 (L125, 45.13 -> 60.88): where humid heat passes what an adult body can cool by sweating.
 // v06 (Review 5 N67, G7): the heat-field map: the whole South Asia region in context (Arabia to Indochina, the Himalaya to Sri
-// Lanka), land as the cool indigo body (look D, DOG11), the sea a dusty slate ground, the heat burning into the land with a soft glow.
+// Lanka), land as the cool indigo body (look D, DOG11), the sea a dusty slate ground, the heat burning into the land with a soft glow (v8: no longer; see below).
 // No world zoom, no black-on-black; the three countries are lit on their names. Kong et al. 2026 (Zenodo
 // 19898481): annual hours beyond the middle-aged limit, mean of 15 CMIP6 models, at 1.5 and 2.0 °C of global warming (the
 // published layers; no interpolation). World -> a push into India, Pakistan and Bangladesh only (each lit on its name); the layer
@@ -11,6 +11,10 @@
 // the fixed point of the two views, scale eased in log space), then the slow push holds. Restyled: a dark ocean, land a dark neutral,
 // thin coastlines (world-atlas land-50m) with faint borders, the published classes in their own warm ramp (the PNGs' colours), a
 // clean key. The labels audit removes "India · Pakistan · Bangladesh" and the population line (the narration says them).
+// v8 (Geoff 15 Dec: "remove the flames motif but keep the vibe"): the blurred glow under the classes and the fire ramp (dark red ->
+// orange -> pale yellow) read as flames. Now: no blur, the same published classes recoloured 1:1 into one calm rose-red ramp that only
+// gets lighter with more hours (tools/edit/heat_calm_pngs.py -> *_calm.png), crisp edges, and one slow, shallow breath in the heat
+// layer's strength (6.5 s period, +-4 %) so the field stays alive without any flicker.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, staticFile} from 'remotion';
 import {geoEquirectangular, geoPath} from 'd3-geo';
@@ -18,7 +22,7 @@ import {feature} from 'topojson-client';
 import countries50 from 'world-atlas/countries-50m.json';
 import land50 from 'world-atlas/land-50m.json';
 import climate from './data/climate.json';
-import {Caption, F_MACHINE, HEAT, Lab, MIST, W, W6, H, WHITE, cue, fade, lerp, smooth, u01, useT} from './kit';
+import {Caption, F_MACHINE, Lab, MIST, W, W6, H, WHITE, cue, fade, lerp, smooth, u01, useT} from './kit';
 
 const proj = geoEquirectangular().scale(1800 / Math.PI).translate([1800, 900]);    // map space: x = (lon + 180) * 10, y = (90 - lat) * 10
 const gp = geoPath(proj);
@@ -29,7 +33,8 @@ const D_ALL = FC.features.map((f) => gp(f as never) ?? '').join('');
 const D_LAND = gp(feature(land50 as any, (land50 as any).objects.land) as never) ?? '';
 const ID = {india: '356', pakistan: '586', bangladesh: '050'};
 const dOf = (id: string) => gp(FC.features.find((f) => f.id === id) as never) ?? '';
-const CLASSES: [string, string][] = [['1-50', '#8C2A1F'], ['50-200', '#CD3313'], ['200-500', '#E46C26'], ['500+', '#F5D3A0']];
+const CLASSES: [string, string][] = [['1-50', '#7A3238'], ['50-200', '#A83C3E'], ['200-500', '#D45E52'], ['500+', '#F2A08C']];   // = tools/edit/heat_calm_pngs.py
+const INK = '#D45E52';   // the inset's season line, the 200-500 class
 const DELHI = {lon: 77.2, lat: 28.6};
 const mx = (lon: number) => (lon + 180) * 10, my = (lat: number) => (90 - lat) * 10;
 
@@ -53,9 +58,10 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
   const b20 = smooth(u01(s, C.approach - 0.3, C.stop + 0.3));            // 1.5 -> 2.0 °C
   const only3 = fade(s, C.india, C.bang + 0.4);                          // the neighbours ease back a little (still readable)
   const sw = 1 / k;
-  const Layer: React.FC<{x: '1p5' | '2p0'; o: number; glow?: boolean}> = ({x, o, glow}) => <g opacity={o} filter={glow ? 'url(#hglow)' : undefined}>
-    <g clipPath="url(#land)"><image href={staticFile(`p6/kong/world_${x}.png`)} x={0} y={0} width={3600} height={1800} preserveAspectRatio="none" />
-      <image href={staticFile(`p6/kong/sasia_${x}.png`)} x={mx(55)} y={my(45)} width={500} height={450} preserveAspectRatio="none" /></g>
+  const breath = 0.96 + 0.04 * Math.cos((2 * Math.PI * (s - at)) / 6.5);   // slow and shallow: a breath, never a flicker
+  const Layer: React.FC<{x: '1p5' | '2p0'; o: number}> = ({x, o}) => <g opacity={o}>
+    <g clipPath="url(#land)"><image href={staticFile(`p6/kong/world_${x}_calm.png`)} x={0} y={0} width={3600} height={1800} preserveAspectRatio="none" />
+      <image href={staticFile(`p6/kong/sasia_${x}_calm.png`)} x={mx(55)} y={my(45)} width={500} height={450} preserveAspectRatio="none" /></g>
   </g>;
   // Delhi's season (expected hours a day beyond the limit), the cursor sweeping the year
   const dh = (climate.delhi as Record<string, number[]>)[b20 > 0.5 ? '2.0' : '1.5'];
@@ -67,17 +73,15 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       <defs><clipPath id="land"><path d={D_ALL} /></clipPath>
-        <radialGradient id="sea" cx="58%" cy="45%" r="75%"><stop offset="0%" stopColor="#0B1119" /><stop offset="100%" stopColor="#05080C" /></radialGradient>
-        <filter id="hglow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2" /></filter></defs>
+        <radialGradient id="sea" cx="58%" cy="45%" r="75%"><stop offset="0%" stopColor="#0B1119" /><stop offset="100%" stopColor="#05080C" /></radialGradient></defs>
       <rect x={0} y={0} width={W} height={H} fill="url(#sea)" />
       <g transform={`translate(${tx},${ty}) scale(${k})`}>
         {/* land: a dark neutral body; the three countries a shade lighter once named */}
         <path d={D_LAND} fill="#1C2026" />
         {D3.map((d, i) => <path key={i} d={d} fill="#272C34" opacity={lit[i]} />)}
-        {/* the heat: a soft glow under the crisp classes (heat-field look) */}
-        <g opacity={1 - 0.3 * only3}><Layer x="1p5" o={(1 - b20) * 0.9} glow /><Layer x="2p0" o={b20 * 0.9} glow /></g>
-        <g opacity={0.88 - 0.3 * only3}><Layer x="1p5" o={1 - b20} /><Layer x="2p0" o={b20} /></g>
-        <g clipPath="url(#three)">{/* the three countries at full strength */}
+        {/* the heat: steady, crisp class fields (v8: the blurred glow under them is gone), breathing slowly */}
+        <g opacity={(1 - 0.3 * only3) * breath}><Layer x="1p5" o={1 - b20} /><Layer x="2p0" o={b20} /></g>
+        <g clipPath="url(#three)" opacity={breath}>{/* the three countries at full strength */}
           <Layer x="1p5" o={(1 - b20) * only3} /><Layer x="2p0" o={b20 * only3} /></g>
         <path d={D_ALL} fill="none" stroke="#8E97A8" strokeOpacity={0.18} strokeWidth={0.5 * sw} />{/* borders, faint */}
         <path d={D_LAND} fill="none" stroke="#B9C1CE" strokeOpacity={0.7} strokeWidth={0.75 * sw} />{/* coastlines, thin */}
@@ -90,7 +94,7 @@ export const Heat: React.FC<{at: number}> = ({at}) => {
       {/* the season inset */}
       <g opacity={insetO}>
         <rect x={ix - 20} y={iy - 70} width={IW + 40} height={IH + 120} fill="rgba(6,9,13,0.86)" />
-        <path d={ip} fill="none" stroke={HEAT.hot} strokeWidth={2} />
+        <path d={ip} fill="none" stroke={INK} strokeWidth={2} />
         <line x1={ix} x2={ix + IW} y1={iy + IH} y2={iy + IH} stroke={MIST} strokeOpacity={0.6} />
         <line x1={ix + (day / 364) * IW} x2={ix + (day / 364) * IW} y1={iy} y2={iy + IH} stroke={WHITE} strokeOpacity={0.8} />
         <circle cx={ix + (day / 364) * IW} cy={iy + IH - (dh[day] / dmax) * IH} r={4} fill={WHITE} />
