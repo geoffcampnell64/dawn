@@ -39,3 +39,4 @@ Standing rules: footage credits go in the description (docs/description_credits.
 ## Disk (Geoff, 15 Dec)
 - Approved: delete renders/FILM/Dawn_master_20261215_1421.mp4 (v7 master, 2.5 GB) once the v8 section renders start. Keep the v7 720p (Astra PART 1 reels were cut from it).
 - Shot 1 (P7 L147): 1bD (evening crowd toward the sun) then 1bE (Seoul night-market stall), cut on "share" (Geoff, 15 Dec).
+- Shot 3 (P2B L59): first half the original preschool clip, cut on "because" to 3B trail crew for the second half (Geoff, 15 Dec).
