@@ -114,3 +114,5 @@ review/actuator/media/*.mov
 review/build_p4p6/build.diff
 review/astra/coin_foley_in/stems/*.wav
 review/astra/coin_foley_in/*.wav
+review/astra/astra_run2_crescendo/
+review/astra/astra_run3_mechanical/
