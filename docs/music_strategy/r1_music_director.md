@@ -72,6 +72,8 @@ Part signatures, so each chapter has its own colour (and the score stays novel o
 | Six, Home | "weather": sustained strings, low organ, airy pads | 66, 3/4 | D minor colour to D major at L133 | sparse, warm |
 | Ending | recap of Two's cold air, then the opener's palette, warmer | free, then the opener's tempo | D | near silent, then full, then out |
 
+How it stays novel for 44 minutes: no two adjacent Parts share a tempo, metre or signature colour; every motif return is transformed (instrument, mode or ending changed); and cadences vary by meaning. Novelty is always tied to a change in the argument, never added for its own sake. The arranger's catalogue (r1_novelty.md) can slot into these Part colours.
+
 ## 4. Dynamics map
 
 Levels: 0 silence or room tone, 1 single tone, 2 sparse, 3 moving bed, 4 full under voice (still ducked), 5 full in a gap or card. Times are Part-local (vo lines.json).
@@ -80,7 +82,8 @@ Levels: 0 silence or room tone, 1 single tone, 2 sparse, 3 moving bed, 4 full un
 |---|---|---|
 | Cold open (done) | 2 to 5 | existing score |
 | Part One L19 to L27 | 2 to 3 | explanation; clear charts |
-| Section A crescendo | 0 | Astra Foley owns it |
+| Section A crescendo (out 123.0 to section end) | 0 | Astra Foley owns it |
+| Section C actuator explode, coin (out 5.0 to 12.25, 100.8 to 111.7) | 0 | Foley owns them |
 | L29 to L33 | 3 | physical work, slower clock |
 | L35 "the odds" | 1 | a fact that must land |
 | P2 card, L39 | 5, then 1 to 4, then 0 to 3 | see section 6 |
@@ -94,7 +97,7 @@ Levels: 0 silence or room tone, 1 single tone, 2 sparse, 3 moving bed, 4 full un
 | Ending L135 | 1 to 2 | recap of failure |
 | L137 to L139 | 0 | the call to act, voice alone |
 | L141 to L143 | 3 | richness, whales, telescope |
-| L145 to L147 | 3 to 5, out before COIN-END | the circle closes |
+| L145 to L147 | 3 to 5, resolved on "deciding what comes next" (236.2), out by 237.1 | the circle closes; the coin and "the coin is still in the air" then play on voice and Foley alone |
 
 Overall: music under about 64% of the film, quietest in Part Two A and the call to act, fullest in Four and Five, warmest at the end.
 
@@ -107,7 +110,26 @@ Overall: music under about 64% of the film, quietest in Part Two A and the call 
 | Crossfade through silence | between cues of different tempo: fade out, 0.5 to 1.5 s gap, enter | no tempo clash |
 | Riser into a turn | the 1.6 s topic-turn gap holds a short rise, released on the next line | marks a new idea |
 | Part card | 1 s of silence, then the Dawn stinger in the new Part's colour after the spoken title, the new cue entering under its decay | each chapter opens like a page |
-| Sound-design moments | music out 1 to 2 s before, back 1 s after | Foley lands clean |
+| Foley windows | the cue's own composed ending, decayed 1.5 s before the window; a fresh entry at least 1 s after (section 5a) | the coin and the explodes punctuate the argument |
+
+### 5a. Shaping cues around the Foley clearance windows
+
+Rules (from the brief's window table): the music is fully out from each window's start to its end, finishes at least 1.5 s before the Foley run-up, and re-enters at least 1 s after the tail. How the score does that:
+- **Composed endings, not editor fades.** The cue before a window is generated with a last section that resolves and decays ("the texture thins to one held D and dies away"), timed so the decay ends at the window start. A fade over a busy bed sounds like a mistake; a composed ending sounds like a full stop. *Serves:* the coin reads as punctuation, not an interruption.
+- **No pedal carried across a window,** and no riser into one: the Foley builds its own run-up.
+- **Fresh entry after.** The next cue starts soft and new (a single tone or the Part's signature colour), so the window works as a chapter break. *Serves:* the viewer hears that the argument has moved on.
+
+| Window (section-local) | Before | After |
+|---|---|---|
+| SECTION-A 123.0 to end | Part One's build resolves by 123.0; the Foley crescendo carries the energy the music started | Section B enters on its own, soft |
+| SECTION-C 5.0 to 12.25 (actuator) | silence from the section start | enters at 12.25 with the Machine cell on struck metal, a preview of Part Five |
+| SECTION-C 100.8 to 111.7 (coin) | Part One's last cue ends on an open half cadence by 100.8 | nothing until any music after 111.7 |
+| P2B 303.2 to 313.4 (coin) | the Pact cue's cadence lands and decays by 303.2 | soft re-entry only if narration continues |
+| P3B 274.7 to 285.8 (coin) | the medicine cue decays by 274.7 | soft re-entry only if narration continues |
+| P4 75.0 to 87.6 (solar explode) | gas drone ends by about 73.5 | ostinato from 87.6 (see section 6) |
+| P7 237.1 to 249.1 (coin) | the ending cue resolves on "deciding what comes next" (236.2), gone by 237.1 | none; COIN-END is Foley only |
+
+Note: the P7 window means the ending resolves about 10 s before L147's last word, not on it as music_plan_v5 says. Voice and coin Foley carry "the coin is still in the air ... use our voice in time" alone, which I think is stronger. Carrying music through it would need a designed hand-over and Geoff's approval.
 
 ## 6. Examples
 
@@ -154,9 +176,9 @@ Generation 2, 24 s, unmetered: sections "a single sub-bass D fading to near sile
 | Time | Sentence | Music | Serves |
 |---|---|---|---|
 | 40.0 | "The early build-out is dirty" | grinding low drone, the risk rub, slow | the cost of the race |
-| 72.0 | "solar leads it" | the drone cuts; a bright tick and synth bass enter, 112 BPM 7/8 | the turn to the clean build |
-| 76.5 to 86.6 | mechanical explode | music holds one sub note; Foley leads | room for the sound design |
-| 86.6 | "three terawatts" | full ostinato: low brass, struck steel, D Mixolydian | momentum |
+| about 69 | end of L93, "stays in the air for centuries" | the drone's composed ending decays to nothing by 73.5 | the dirty build is left hanging |
+| 72.0 to 87.6 | "solar leads it", the panel explode (Foley 76.5 to 86.6) | no music: voice, then the explode Foley | the explode itself is the turn from dirty to clean |
+| 87.6 | "three terawatts" | fresh entry: synth bass and tick, 112 BPM 7/8, building in two bars to the full ostinato: low brass, struck steel, D Mixolydian | momentum starts with the clean build |
 | 99.3 | "once robots take over the installation" | lift to A, density up | growth speeds up |
 | 120.1 to 135.4 | batteries, the night | strings take over, back to D, release | the day's power carried into the night |
 
