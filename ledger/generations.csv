@@ -347,3 +347,47 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,P1-3,elevenlabs-api,music_v2_5,P1-3.json (103 s),no cost header,pending
 2026-12-15,P1-4,elevenlabs-api,music_v2_5,P1-4.json (83 s),no cost header,pending
 2026-12-15,P2-6,elevenlabs-api,music_v2_5,P2-6.json (90 s),no cost header,pending
+2026-12-15,SFX-tick_soft,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.5 s),6,pending
+2026-12-15,SFX-air_whoosh,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-paper_slide,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.2 s),13,pending
+2026-12-15,SFX-hl_stroke,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.8 s),9,pending
+2026-12-15,SFX-pulse_low,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.2 s),13,pending
+2026-12-15,SFX-line_draw,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.0 s),22,pending
+2026-12-15,SFX-counter_run,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.0 s),22,pending
+2026-12-15,SFX-relay_click,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.0 s),11,pending
+2026-12-15,SFX-shimmer,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.5 s),28,pending
+2026-12-15,SFX-clamp_snap,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.6 s),7,pending
+2026-12-15,SFX-cube_settle,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-tonal_rise,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.5 s),28,pending
+2026-12-15,SFX-voxel_pour,elevenlabs-api,eleven_text_to_sound_v3,light foley (3.0 s),33,pending
+2026-12-15,SFX-stamp,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.5 s),6,pending
+2026-12-15,SFX-scan_sweep,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-voxel_flight,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.5 s),28,pending
+2026-12-15,SFX-servo,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-type_soft,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.0 s),22,pending
+2026-12-15,SFX-pen_sign,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.2 s),13,pending
+2026-12-15,SFX-cube_land,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.0 s),11,pending
+2026-12-15,SFX-cube_cascade,elevenlabs-api,eleven_text_to_sound_v3,light foley (3.0 s),33,pending
+2026-12-15,SFX-paper_riffle,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-highlighter,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.0 s),11,pending
+2026-12-15,SFX-pen_tick,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.5 s),6,pending
+2026-12-15,SFX-pen_write,elevenlabs-api,eleven_text_to_sound_v3,light foley (3.0 s),33,pending
+2026-12-15,SFX-chart_draw,elevenlabs-api,eleven_text_to_sound_v3,light foley (3.0 s),33,pending
+2026-12-15,SFX-bar_rise,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-swell_low,elevenlabs-api,eleven_text_to_sound_v3,light foley (3.0 s),33,pending
+2026-12-15,SFX-counter_tick,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.5 s),28,pending
+2026-12-15,SFX-dots_flurry,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.0 s),22,pending
+2026-12-15,SFX-dot_pop,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.5 s),6,pending
+2026-12-15,SFX-air_whoosh_soft,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-air_whoosh_long,elevenlabs-api,eleven_text_to_sound_v3,light foley (4.0 s),44,pending
+2026-12-15,SFX-card_in,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.8 s),9,pending
+2026-12-15,SFX-card_out,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.8 s),9,pending
+2026-12-15,SFX-data_shimmer,elevenlabs-api,eleven_text_to_sound_v3,light foley (3.0 s),33,pending
+2026-12-15,SFX-network_pulse,elevenlabs-api,eleven_text_to_sound_v3,light foley (3.0 s),33,pending
+2026-12-15,SFX-stamp_run,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.5 s),28,pending
+2026-12-15,SFX-vial_clink,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.0 s),22,pending
+2026-12-15,SFX-pill_cascade,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-token_stack,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-bubbling_flow,elevenlabs-api,eleven_text_to_sound_v3,light foley (4.0 s),44,pending
+2026-12-15,SFX-phone_tap,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.5 s),17,pending
+2026-12-15,SFX-grit_crunch,elevenlabs-api,eleven_text_to_sound_v3,light foley (0.6 s),7,pending
