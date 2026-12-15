@@ -1,0 +1,101 @@
+"""Build the film-length music track from the score cues (mixing only: every sound is an ElevenLabs file; this script only
+places, levels, carves and fades them, as an editor would). r3 mix design with Geoff's 18 dB:
+  - per cue: a slow rider narrows the cue's own loudness range (loudnorm LRA 7, then a 1 s / 2.5 s compressor);
+  - one fixed gain per cue, chosen so the median under-speech contrast (tools/edit/contrast_check.py) is TARGET dB;
+  - the carve: while he speaks, the 1-4 kHz band of the music ducks harder (sidechain from the section's own audio);
+  - Foley features: inside each Foley window the music is held at least FOLEY_GAP dB under the Foley's level;
+  - no music in the Section A crescendo (123.0 s to the section end), in COIN-END, or in OPENING (it has its own score).
+Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18]
+CUES.json: [{"cue": "P2-1", "section": "P2A", "start_s": 0.0, "file": "music/score/P2-1_v2.mp3", "offset_s": 0.0,
+             "dur_s": 61.3, "fade_in": 0.3, "fade_out": 1.5}, ...]  (section-local start; offset_s = where in the file to begin)
+"""
+import json, re, subprocess, sys, tempfile
+from pathlib import Path
+import numpy as np
+
+ROOT = Path('/home/user/Dawn'); SR = 48000
+a = sys.argv[1:]; man, cues_f, out = a[0], a[1], a[2]
+TARGET = float(a[a.index('--target') + 1]) if '--target' in a else 18.0
+FOLEY_GAP = 10.0
+MUTE = [('SECTION-A', 123.0, None), ('COIN-END', 0.0, None), ('OPENING', 0.0, None)]
+sys.path.insert(0, str(ROOT / 'tools/edit'))
+FOLEY = [('SECTION-C', 156 / 24, 'mech_actuator.wav'), ('P4', 1836 / 24, 'mech_panel.wav'), ('SECTION-C', 102.3, 'seg2_c12.wav'),
+         ('P2B', 7312 / 24, 'seg3_p2b.wav'), ('P3B', 6629 / 24, 'seg4_p3b.wav'), ('P7', 5727 / 24, 'seg5_p7.wav')]
+
+starts, files, durs, t = {}, {}, {}, 0.0
+for line in open(man):
+    p = line.split()
+    if len(p) == 3 and re.fullmatch(r'[A-Z0-9-]+', p[0]):
+        try: d = float(p[2])
+        except ValueError: continue
+        starts[p[0]], files[p[0]], durs[p[0]] = t, p[1], d; t += d
+FILM = t
+tmp = Path(tempfile.mkdtemp())
+
+def pcm(path, ss=None, dur=None):
+    cmd = ['ffmpeg', '-v', 'error'] + (['-ss', str(ss)] if ss is not None else []) + (['-t', str(dur)] if dur else []) + \
+          ['-i', str(path), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-']
+    return np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32).reshape(-1, 2).copy()
+
+def bed(voice_wav, music, off, dur, gain, fi, fo, path):
+    g = (f"[1:a]atrim={off}:{off + dur},asetpts=N/SR/TB,aresample={SR},aformat=channel_layouts=stereo,"
+         f"loudnorm=I=-24:LRA=7:TP=-3,acompressor=threshold=0.1:ratio=3:attack=1000:release=2500:knee=6,volume={gain}dB,asplit=3[m1][m2][m3];"
+         f"[m1]lowpass=f=1000:p=2,lowpass=f=1000:p=2[lo];[m2]highpass=f=1000:p=2,highpass=f=1000:p=2,lowpass=f=4000:p=2,lowpass=f=4000:p=2[mid];"
+         f"[m3]highpass=f=4000:p=2,highpass=f=4000:p=2[hi];"
+         f"[mid][0:a]sidechaincompress=threshold=0.02:ratio=20:attack=150:release=900:makeup=1:knee=6[midd];"
+         f"[lo][hi]amix=inputs=2:normalize=0[lh];[lh][midd]amix=inputs=2:normalize=0,afade=t=in:d={fi},afade=t=out:st={max(0, dur - fo)}:d={fo}[o]")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voice_wav), '-i', str(music), '-filter_complex', g, '-map', '[o]',
+                    '-t', str(dur), str(path)], check=True)
+
+def contrast(voice_wav, bed_wav):
+    r = subprocess.run(['python3', '-I', str(ROOT / 'tools/edit/contrast_check.py'), str(voice_wav), str(bed_wav)], capture_output=True, text=True).stdout
+    m = re.search(r'median ([-0-9.]+) dB', r)
+    return (float(m.group(1)) if m else None), r
+
+buf = np.zeros((int(round(FILM * SR)) + SR, 2), np.float32)
+report = []
+for c in json.load(open(cues_f)):
+    sec = c['section']
+    if sec not in starts: print('skip (section not in manifest)', c['cue']); continue
+    music = ROOT / c['file']
+    if not music.exists(): print('skip (no file)', c['cue'], music); continue
+    s0, dur = c['start_s'], min(c['dur_s'], durs[sec] - c['start_s'])
+    voice = tmp / f"v_{c['cue']}.wav"
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s0), '-t', str(dur), '-i', str(ROOT / files[sec]), '-vn', '-ac', '2', '-ar', str(SR), str(voice)], check=True)
+    lo, hi, gain, med, rep = -36.0, 12.0, -10.0, None, ''
+    for _ in range(9):
+        gain = (lo + hi) / 2; bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav')
+        med, rep = contrast(voice, tmp / 'b.wav')
+        if med is None: gain = -14.0; bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav'); break
+        if abs(med - TARGET) < 0.4: break
+        lo, hi = (gain, hi) if med > TARGET else (lo, gain)
+    x = pcm(tmp / 'b.wav'); i = int(round((starts[sec] + s0) * SR))
+    buf[i:i + len(x)] += x[:len(buf) - i]
+    fails = re.search(r'FAIL \(over 2 s under [0-9.]+ dB\): (\d+)', rep or '')
+    report.append(f"{c['cue']:10s} {sec:10s} at film {starts[sec] + s0:8.2f} s  gain {gain:+6.1f} dB  median {med if med is not None else float('nan'):5.1f} dB  fails {fails.group(1) if fails else '-'}")
+    print(report[-1], flush=True)
+
+def window_rms_db(x):
+    return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+# Foley features: hold the music at least FOLEY_GAP dB under the Foley (one fixed gain per window, so nothing moves on a hit)
+for sec, off, wav in FOLEY:
+    f = ROOT / 'sfx/foley_v5' / wav
+    if sec not in starts or not f.exists(): continue
+    fx = pcm(f); i0 = int(round((starts[sec] + off) * SR)); i1 = min(len(buf), i0 + len(fx))
+    seg = buf[i0:i1]
+    if not len(seg) or not np.any(seg): continue
+    over = window_rms_db(seg) - (window_rms_db(fx[:i1 - i0]) - FOLEY_GAP)
+    if over > 0:
+        k = 10 ** (-over / 20); r = int(0.5 * SR); env = np.ones(i1 - i0, np.float32) * k
+        env[:r] = np.linspace(1, k, r); env[-r:] = np.linspace(k, 1, r)
+        a0, a1 = max(0, i0 - 0), i1
+        buf[a0:a1] *= env[:, None]
+        print(f'Foley {wav}: music down {over:.1f} dB in its window')
+for sec, s, e in MUTE:
+    if sec not in starts: continue
+    i0 = int(round((starts[sec] + s) * SR)); i1 = int(round((starts[sec] + (e if e is not None else durs[sec])) * SR))
+    buf[i0:i1] = 0
+buf = buf[:int(round(FILM * SR))]
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', out], input=buf.tobytes(), check=True)
+Path(out).with_suffix('.txt').write_text('\n'.join(report) + '\n')
+print(out, round(FILM, 3), 's')
