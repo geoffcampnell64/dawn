@@ -404,3 +404,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,S3 ST-RISK-LAND,elevenlabs-api,music_v2_5,music/plans/stingers/ST-RISK-LAND.json (10 s),142,y,estimate at 850 credits/min (API sent no cost header); music/stingers/ST-RISK-LAND_v1.mp3; v8 payoff stinger
 2026-12-15,S4 ST-DAWN-ANSWER,elevenlabs-api,music_v2_5,music/plans/stingers/ST-DAWN-ANSWER.json (12 s),170,y,estimate at 850 credits/min (API sent no cost header); music/stingers/ST-DAWN-ANSWER_v1.mp3; v8 payoff stinger
 2026-12-15,S5 ST-HUMAN,elevenlabs-api,music_v2_5,music/plans/stingers/ST-HUMAN.json (12 s),170,y,estimate at 850 credits/min (API sent no cost header); music/stingers/ST-HUMAN_v1.mp3; v8 payoff stinger
+2026-12-15,P7-003,fal,alibaba/happy-wan/prime/image-to-video,hwprime_gas,~$0.2,failed

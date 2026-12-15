@@ -81,12 +81,17 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
 };
 
 // ======================= write: a letter; the question written out on its words (as the old P7-008 card), held to the cut
-const Q = ['What', 'is', 'your', 'plan', 'for', 'sharing', 'the', 'gains', 'from', 'AI', 'before', '2030?'];
-const QCUE = ['what', 'is', 'your', 'plan', 'for', 'sharing', 'the', 'gains', 'from', 'AI', 'before', 'twenty'];   // found one after another from "question"
+// v8 (Geoff 15 Dec, letter option 3 + the gains): the letter asks about control as well as the gains. The narration still says
+// "what is your plan for sharing the gains from AI before 2030?": the words it says are written on their words; the added words
+// (null cue) are written evenly between the said words either side of them.
+const Q = ['What', 'is', 'your', 'plan', 'for', 'keeping', 'AI', 'under', 'human', 'control,', 'and', 'for', 'sharing', 'its', 'gains', 'before', '2030?'];
+const QCUE: (string | null)[] = ['what', 'is', 'your', 'plan', 'for', null, null, null, null, null, null, null, 'sharing', null, 'gains', 'before', 'twenty'];
 // Part seconds of each word of the question: on its words when the take says the question; otherwise written out evenly over the shot
 const qTimes = (at: number, end: number) => { const said = hasCue('L137', 'question') && hasCue('L137', 'gains');
   let t0 = said ? cueAny('L137', ['question'], at) : at;
-  return QCUE.map((w, i) => { const even = lerp(at + 0.6, end - 1.2, i / (Q.length - 1)); if (!said) return even; const c = cueAfter('L137', [w], t0 + 0.01, even); t0 = c; return c; }); };
+  const raw = QCUE.map((w, i) => { const even = lerp(at + 0.6, end - 1.2, i / (Q.length - 1)); if (!said || w === null) return said ? NaN : even; const c = cueAfter('L137', [w], t0 + 0.01, even); t0 = c; return c; });
+  return raw.map((v, i) => { if (!Number.isNaN(v)) return v; let a = i - 1; while (a >= 0 && Number.isNaN(raw[a])) a--; let b = i + 1; while (b < raw.length && Number.isNaN(raw[b])) b++;
+    const ta = a >= 0 ? raw[a] : at, tb = b < raw.length ? raw[b] : ta + 1; return lerp(ta, tb, (i - a) / (b - a)); }); };
 export const Letter: React.FC<{at: number; end: number}> = ({at, end}) => {
   const t = useT(at);
   const times = useMemo(() => qTimes(at, end), [at, end]);

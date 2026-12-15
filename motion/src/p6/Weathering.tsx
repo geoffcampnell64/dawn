@@ -159,14 +159,15 @@ export const Crush: React.FC<{at: number}> = ({at}) => {
   const g = n === 0 ? 0 : snap(u01(s, T[i] - 0.05, T[i] + 0.25));
   const val = n === 0 ? 6 : lerp(i === 0 ? 6 : RUNGS[i - 1].a, RUNGS[i].a, g);
   const x0 = 160, x1 = 1700, y = 800, X = (k: number) => lerp(x0, x1, k / 4);   // G9 (QA 12 Dec): the scale lifted out of the subtitle band (was 905)
-  // 15 Dec (Geoff: no boulder; the grinding and the dust in hands held longer): the crusher runs from the end of the thin-section
-  // turn (under "very little surface to the rain. Grind"), and the dust cuts in on "the same rock" (Grind + 0.25 s), so each clip
-  // holds about 2 s (crusher 3.25 s and dust 2.17 s available)
-  const CUT = Math.round((T[0] + 0.25 - at) * FPS);
+  // 15 Dec (Geoff: no boulder; the grinding and the dust in hands held longer): in the live cut (HOLD_FULL_LOOP false) this shot now
+  // starts where the boulder did, on "The process is slow ...". The crusher (F02b 27.40-31.52 s, the whole take, at 0.91x with gentle
+  // frame blending) runs to the tail of "rain.", 0.4 s before "Grind"; then the gloved hands and the rock dust (F02b 49.70-52.50 s, real
+  // speed) hold to the end. Clips re-cut by tools/edit/v8_doc_media.sh (FIT + POST, 24 fps, as tools/edit/p6_erw_media.py).
+  const CUT = Math.round((T[0] - 0.4 - at) * FPS);
   return <AbsoluteFill style={{background: '#000'}}>
-    {/* supplied ERW footage: a mobile crusher in a basalt quarry, then (on "fine") rock dust running through gloved hands */}
-    <Sequence durationInFrames={CUT}><Clip src="p6/erw_crusher_s24.mp4" push={0} /></Sequence>
-    <Sequence from={CUT}><Clip src="p6/erw_flour_s24.mp4" push={0} /></Sequence>
+    {/* supplied ERW footage: a mobile crusher in a basalt quarry, then (just before "Grind") rock dust running through gloved hands */}
+    <Sequence durationInFrames={CUT}><Clip src="p6/erw_crusher_v8.mp4" push={0} /></Sequence>
+    <Sequence from={CUT}><Clip src="p6/erw_flour_v8.mp4" push={0} /></Sequence>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.8) 100%)'}} />
     <div style={{position: 'absolute', left: 110, top: 250}}>
       <div style={{fontFamily: F_MACHINE, fontSize: 22, color: MIST}}>{n === 0 ? 'one 1 m³ block of rock' : 'the same 1 m³ of rock, crushed'}</div>

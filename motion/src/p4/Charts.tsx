@@ -362,7 +362,9 @@ export const WhKg: React.FC = () => {
   const cx0 = 520, cy0 = 270, cw = 380, chh = 560, cols = 6, rows = 10, px = (cw - 90) / (cols - 1), py = (chh - 110) / (rows - 1);
   const dots: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const i = r * cols + c, today = r % 2 === 0, k = today ? Math.floor(i / 2) : 30 + Math.floor(i / 2);
+    // v8 (stutter): k = the dot's rank in its own group, 0-29 (was floor(i / 2) over the whole grid, which skipped 3 numbers per row, so
+    // the fill ran in bursts of 3 dots with 2-4 frame holds between rows)
+    const i = r * cols + c, today = r % 2 === 0, k = today ? (r / 2) * cols + c : 30 + ((r - 1) / 2) * cols + c;
     // v8 (stutter): each dot grows in as the count passes it (was: popped whole, so as the count's ease slowed the last dots
     // arrived as isolated pops 2-4 frames apart); the fill now ends exactly when the ease does
     const g = Math.max(0, Math.min(1, today ? a * 30 - k : b * 30 - (k - 30)));

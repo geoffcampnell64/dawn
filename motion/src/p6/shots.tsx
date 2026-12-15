@@ -12,7 +12,7 @@ import {PactCooling, Termination} from './Code';
 import {Basalt, Contrails, Forest, Limb, Ocean, Pinatubo, Street, Coral, Dac} from './Footage';
 import {Haze} from './Haze';
 import {Oae} from './Oae';
-import {Boulder, Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, SpreadField} from './Weathering';
+import {Crush, DeltaIons, FutureSlot, IntoStone, MiningBars, PullOut, SpreadField} from './Weathering';
 
 type Shot = {id: string; a: number; b: number; C: React.FC};
 const Todo = (label: string): React.FC => () => <AbsoluteFill style={{background: '#000', color: '#777', fontFamily: F_MACHINE, fontSize: 30, alignItems: 'center', justifyContent: 'center'}}>{label}</AbsoluteFill>;
@@ -55,9 +55,9 @@ export const SHOTS: Shot[] = [
   ] : [
     {id: 'P6-020b into the stone', a: W6(191.18), b: W6(198.45), C: () => <IntoStone at={W6(191.18)} end={W6(198.45)} />},
     {id: 'P6-021 river to sea', a: W6(198.45), b: W6(204.30), C: at(W6(198.45), DeltaIons)},
-    {id: 'P6-022a boulder', a: W6(204.30), b: W6(209.00), C: at(W6(204.30), Boulder)},
+    // 15 Dec (Geoff): the boulder clip (P6-022a, W6(204.30)-W6(209.00)) is cut; the crusher and the dust in hands start here instead
   ]),
-  {id: 'P6-022b crusher', a: HOLD_FULL_LOOP ? STONE_END : W6(209.00), b: W6(211.35), C: at(HOLD_FULL_LOOP ? STONE_END : W6(209.00), Crush)},
+  {id: 'P6-022b crusher', a: HOLD_FULL_LOOP ? STONE_END : W6(204.30), b: W6(211.35), C: at(HOLD_FULL_LOOP ? STONE_END : W6(204.30), Crush)},
   {id: 'P6-023 spread -> field', a: W6(211.35), b: W6(217.84), C: at(W6(211.35), SpreadField)},
   // L133 re-take (path B wording): cut on "In the simulation", "It means", "That is", "and a civilisation"
   {id: 'P6-024 ppm', a: W6(217.84), b: W6(235.04), C: at(W6(217.84), Ppm)},

@@ -27,6 +27,7 @@ STINGERS = a[a.index('--stingers') + 1] if '--stingers' in a else None
 FOLEY_GAP = 10.0
 CARVE_RATIO, CARVE_ATTACK, CARVE_RELEASE = 2, 300, 2500          # v8b gentle carve (was 4:1, 150 / 900 ms)
 RIDE_ATTACK, RIDE_RELEASE, RIDE_HOLD, RIDE_LOOK = 1.0, 3.5, 2.0, 1.5   # v8b slow rider (was 0.3 s / 2.5 s, no hold, 0.8 s look-ahead)
+DRY_UNDER = 3.0                                                   # v8b: a gap stinger in a dry span sits at voice - TARGET - DRY_UNDER
 LEVEL_K, LEVEL_CUT, LEVEL_BOOST, LEVEL_WIN, LEVEL_SMOOTH = 0.8, 6.0, 3.0, 2.0, 1.5   # v8b slow leveller on each cue
 MUTE = [('SECTION-A', 123.0, None), ('COIN-END', 0.0, None), ('OPENING', 0.0, None)]
 sys.path.insert(0, str(ROOT / 'tools/edit'))
@@ -52,7 +53,9 @@ def leveller(x):
     """Slow leveller (a fader that follows the cue's own 2 s loudness): pulls swells and pull-backs towards the cue's median level.
     Near-silent passages (written stops, more than 30 dB under the cue's loudest moment) are left alone."""
     h, w = int(0.05 * SR), int(0.4 * SR)
-    L = 10 * np.log10(np.convolve((x.astype(np.float64) ** 2).mean(1), np.ones(w) / w, 'same')[::h] + 1e-12)
+    c = np.concatenate([[0.0], np.cumsum((x.astype(np.float64) ** 2).mean(1))])     # 400 ms mean power every 50 ms (moving sum)
+    ctr = np.arange(0, len(x), h); lo_, hi_ = np.clip(ctr - w // 2, 0, len(x)), np.clip(ctr + w // 2, 0, len(x))
+    L = 10 * np.log10((c[hi_] - c[lo_]) / np.maximum(hi_ - lo_, 1) + 1e-12)
     valid = (L > L.max() - 30) & (L > -70)
     if valid.sum() < 20: return x
     R = float(np.median(L[valid])); k = int(LEVEL_WIN / 0.05)
@@ -179,11 +182,12 @@ def voice_ref(sec, t):
     return float(np.median(V[(V[:, 0] > ref - 10) & (V[:, 1] > -70), 1]))
 
 def bed_level(sec, t):
-    """The music bus's own level around t (median momentary loudness over t-2..t+2), or None where there is no music."""
-    i0, i1 = int(round(film_t(sec, t - 2) * SR)), int(round(film_t(sec, t + 2) * SR)); f = tmp / 'bedl.wav'
+    """The bed's typical level around t: median momentary loudness of the music bus over t-8..t+8 where it plays (above -60 LUFS),
+    so a written pause in the cue right at the stinger does not count as the bed; None where under 2 s of it plays (a dry span)."""
+    i0, i1 = max(0, int(round(film_t(sec, t - 8) * SR))), int(round(film_t(sec, t + 8) * SR)); f = tmp / 'bedl.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', str(f)], input=buf[i0:i1].tobytes(), check=True)
-    M = ebur(f)[4:, 0]; M = M[M > -70]
-    return float(np.median(M)) if len(M) > 5 else None
+    M = ebur(f)[4:, 0]; M = M[M > -60]
+    return float(np.median(M)) if len(M) >= 20 else None
 
 def apply_env(path, times, dbs):
     """Multiply a rendered stinger by a gain curve in dB (piecewise linear through (time, dB) points): a fader, nothing more."""
@@ -219,7 +223,7 @@ def stingers(spec_f):
             M = ebur(path)[:, 0]
             if mode == 'gap':                             # v8b blended: starts under the last words, sits in the bed, peaks at most over_bed_db above it
                 bl = BEDL[s['id']]; dry = bl is None
-                if dry: bl = vref - TARGET                    # no bed (a dry span): the approved bed level
+                if dry: bl = vref - TARGET - DRY_UNDER        # no bed (a dry span): where the cues sit under speech (target, less the rider's usual cut)
                 cap = bl + s.get('over_bed_db', 3.0)
                 tt = (np.arange(len(M)) + 1) * 0.1 - 0.2      # momentary frame centres
                 valid = (M > M.max() - 30) & (tt >= fi) & (tt <= dur - fo)

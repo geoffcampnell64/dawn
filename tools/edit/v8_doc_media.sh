@@ -41,3 +41,10 @@ EOF
 # P7's grade (tools/edit/reuse_fix_media.py: WARM + POST). The night-market half (Pixabay 24602) is not made: it is a time-lapse full of brands.
 ffmpeg -v error -y -ss 2.0 -t 5.2 -i "$C/1b/1bD_Evening_crowd_walking_home_at_golden_hou.mp4" -an \
   -vf "fps=24,$FIT,colorbalance=rm=0.04:gm=0.01:bm=-0.04,$POST" "${ENC[@]}" $P/p7/crowd_84973.mp4
+
+# P6-022b (Geoff 15 Dec: no boulder; the grinding and the dust in hands held longer). Source: Geoff's supplied F02b ERW explainer
+# (3840x2160, 25 fps). The crusher take is 27.36-31.56 s (scene cuts); 27.40-31.52 s slowed to 0.91x with gentle frame blending
+# (framerate, not motion interpolation) = 109 frames. The hands shot starts at 48.32 s; 49.70-52.50 s (lift and pour) at real speed.
+F02B=assets/broll/incoming_geoff_11dec/F02b_erw_explainer_long.mp4
+ffmpeg -v error -y -ss 27.40 -t 4.12 -i $F02B -an -vf "setpts=(PTS-STARTPTS)*1.0945,framerate=fps=24,$FIT,$POST" "${ENC[@]}" $P/p6/erw_crusher_v8.mp4
+ffmpeg -v error -y -ss 49.70 -t 2.80 -i $F02B -an -vf "fps=24,$FIT,$POST" "${ENC[@]}" $P/p6/erw_flour_v8.mp4

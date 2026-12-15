@@ -241,9 +241,10 @@ export const Temp: React.FC<{at: number; accel?: boolean}> = ({at, accel = false
         const r = (o: number, blur?: boolean) => <g opacity={o} filter={blur ? 'url(#tpGlow)' : undefined}>{cols.map(({x, v, c}) =>
           <rect key={x} x={xp(x - 0.5)} y={Math.min(yp(0), yp(v))} width={xp(x + 0.5) - xp(x - 0.5) + 0.6} height={Math.abs(yp(v) - yp(0))} fill={c} />)}</g>;
         const hot = cols.filter(({v}) => v > 0.7);
-        return <>{r(0.85, true)}{r(0.55)}
-          <g filter="url(#tpHaze)" opacity={0.55} style={{mixBlendMode: 'screen'}} transform="translate(0 -26)">{hot.map(({x, v, c}) =>
-            <rect key={x} x={xp(x - 0.5)} y={yp(v) - 10} width={xp(x + 0.5) - xp(x - 0.5)} height={Math.max(0, yp(0.7) - yp(v)) + 10} fill={c} />)}</g></>; })()}</g>
+        // v8 (Geoff 15 Dec: "a literal flame motif"): the rising, noise-wobbled haze above the hot years is cut; the thermal-image
+        // columns and their soft glow keep the heat. (tpHaze is left defined but unused.)
+        void hot;
+        return <>{r(0.85, true)}{r(0.55)}</>; })()}</g>
       <g clipPath="url(#tp)">
       <line x1={P.l} x2={P.l + (P.r - P.l) * hair} y1={yp(1.5)} y2={yp(1.5)} stroke={WHITE} strokeWidth={1.6} />
       {pts.length > 1 && <path d={path(pts, xp, yp)} fill="none" stroke={HEAT.hot} strokeWidth={3} strokeLinejoin="round" />}
