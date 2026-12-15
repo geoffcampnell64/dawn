@@ -1,0 +1,63 @@
+# Midjourney V9 thumbnail prompts, round 2 (15 Dec)
+
+Render these first: A, B, C (ranked). F is the coin option: the image is an empty plate and I composite the Blender coin in code.
+Settings as written; personalization off; Thinking mode on. One grid each, then vary (subtle) the best twice; at most four grids a concept.
+Before upscaling: no text or logos anywhere, no faces, people small and from behind, straight lines straight, one sun direction, the left third calm for the type. Shrink to 168 px and squint: if it doesn't read in one second, skip it.
+Then upscale with the 4K upscaler and send me the image. I crop to 3840 x 2160, grade it to the film, set the type in Archivo and make phone-size mockups on dark and light YouTube for the test.
+
+## A. Robots build robots, a robot factory at sunrise
+
+Prompt:
+
+```
+documentary photograph inside a vast new robot factory at sunrise, in the foreground right of centre a large white six-axis industrial robot arm bolted to the concrete floor lowers a freshly machined grey robot forearm casting onto a half-built robot arm standing on a steel assembly fixture, robots building robots, behind it identical assembly cells recede in a long straight row down the hall, each with white robot arms at work inside low yellow mesh safety fences, the far end of the hall is a wall of tall open doors where the low rising sun lays long bright stripes of warm golden light across the polished pale grey floor, the robots lit by cool white overhead LED light with a crisp warm rim of sunrise on their edges, one engineer small in the middle distance standing outside a safety fence in the warm light, seen from behind in silhouette, the left third of the frame is a calm out-of-focus pale concrete wall and floor in soft cool shade, rich saturated natural colour, 35mm lens at waist height, the far hall softly out of focus, large-format documentary photograph --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, numbers, logo, brand, watermark, signage, screens, humanoid robots, robot faces, faces, sparks, welding, glowing parts, light rays, fog, haze, carts, people inside the fence
+```
+
+Variation:
+
+```
+documentary photograph inside a bright modern factory at sunrise where white industrial robot arms on long floor tracks build timber-frame house wall panels, in the foreground right of centre a large white robot arm places a pale wooden stud into a long wall panel lying flat on a steel assembly table, a finished stack of panels with window openings beside it, more robot stations recede down a long straight hall to tall open doors where the low rising sun spills warm golden light across the floor and makes the fresh wood glow honey gold, the robots lit by cool white overhead light, one worker small in the distance in the warm light, seen from behind, the left third of the frame is a calm out-of-focus pale wall in soft shade, rich saturated natural colour, 35mm lens at waist height, large-format documentary photograph --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, numbers, logo, brand, watermark, signage, screens, humanoid robots, faces, sparks, light rays, fog, haze, people inside the robot area
+```
+
+## B. The desert blooms, greenhouses and desalination on a desert coast
+
+Prompt:
+
+```
+aerial documentary photograph at sunrise of a desert coastline coming to life, a wide belt of modern glass greenhouses filled with lush bright green crops runs along the shore from the middle of the frame to the right, their ridged clear roofs catching the low golden sun in long glinting rows, on the shore beside them a seawater desalination plant of white rectangular halls, round white tanks and a field of solar panels, a calm turquoise sea along the right edge with soft lines of surf, the left third of the frame is untouched bare ochre sand dunes in warm side light with gentle ripples and long shadows, a sharp clean edge where the green begins and the bare sand ends, the sun just out of frame to the right over the sea, a clear sky at the top graded from pale gold at the horizon to soft blue, rich saturated natural colour, oblique aerial view from about 300 metres, 35mm lens, crisp detail like a high-end drone photograph of the greenhouses of Almería --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, numbers, logo, watermark, signage, people, domes, glowing structures, futuristic buildings, skyscrapers, artificial islands, clouds over the land, haze, fog
+```
+
+Variation:
+
+```
+top-down aerial photograph at sunrise of a desert coast, a bold diagonal line from the lower middle to the upper right splits the frame, to the left of the line untouched bare ochre sand dunes with long morning shadows and wind ripples, to the right of the line a dense regular grid of glass greenhouses full of vivid green crops with thin pale access roads between them, gold glints on the roofs, a white seawater desalination plant with round tanks at the upper right on the edge of a turquoise sea, the left half of the frame is calm sand texture only, rich saturated natural colour, crisp detail like a drone photograph looking straight down --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, numbers, logo, watermark, map labels, grid lines, people, domes, glowing structures, clouds, haze
+```
+
+## C. Building a star, a fusion plant under construction
+
+Prompt:
+
+```
+documentary photograph inside the assembly hall of a fusion power plant under construction at dawn, a colossal ring of tall D-shaped superconducting magnet coils in polished stainless steel cases stands in a circle around a dark doughnut-shaped vacuum vessel, filling the centre and right of the frame and rising out of the top of the frame, copper busbars and neat bundles of silver cryogenic pipes at its base, scaffolding with orange handrails on one side, a tall roller door open on the right to the dawn lays a long patch of warm golden sunlight across the pale concrete floor and up the lower edge of the steel, the rest of the machine lit by cool white high-bay lights, one engineer in a white hard hat and coveralls stands small at the foot of the machine in the warm light, seen from behind, an overhead crane parked high with nothing hanging from it, the left third of the frame is a calm pale grey hall wall in soft cool shade, rich saturated natural colour, 24mm lens at eye level looking slightly up, sense of enormous scale, large-format documentary photograph like construction photographs of the ITER tokamak --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, numbers, logo, watermark, signage, glowing plasma, sparks, light rays, fog, haze, suspended loads, people under loads, faces, robots, sci-fi reactor
+```
+
+Variation:
+
+```
+scientific camera photograph from inside a tokamak fusion reactor during a plasma pulse, a wide-angle view along the inside of the doughnut-shaped chamber curving away to the right, a translucent glowing ring of vivid pink and violet plasma floating in the middle of the chamber and following its curve, brightest along its outer edge and where it meets the divertor at the floor, its light washing the neat rows of grey tungsten wall tiles and round diagnostic ports in soft pink and lavender, the left third of the frame is softly lit tiled wall, no people, like fast visible-light camera footage from the MAST Upgrade spherical tokamak, slight sensor noise, rich saturated natural colour --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, logos, watermark, lightning, sparks, fire, flames, energy beams, portal, people, glowing blue circuitry
+```
+
+## F. Still in the air, a solar farm at dawn (coin added in code)
+
+Prompt:
+
+```
+documentary landscape photograph of a vast desert solar farm at sunrise, endless straight rows of solar panels on single-axis trackers run from the foreground to a flat horizon low in the frame, every panel tilted toward the camera and the rising sun behind it, their dark blue glass mirroring the warm gold of the dawn and their aluminium frames glinting, long shadows stretching away from the camera, a high-voltage transmission line on steel lattice towers crossing the far distance, the sky ahead clear with a soft pink band just above the horizon over deep clear blue at the top, the upper half of the frame is open empty sky, the left third is calm sky over the panel rows, warm light on the sand between the rows, rich saturated natural colour, 35mm lens at chest height, deep focus, quiet and still --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, logo, watermark, coin, moon, sun disc, planets, lens flare, clouds, birds, people, wind turbines
+```
+
+Variation:
+
+```
+documentary landscape photograph of a vast desert solar farm at the moment before sunrise, looking toward the dawn, endless straight rows of solar trackers run toward a flat horizon low in the frame, their dark edges catching thin lines of gold light, a bright band of warm amber and gold glowing along the horizon where the sun is about to rise at the right of centre, the sky graded from gold at the horizon to deep clear blue at the top, a high-voltage line on lattice towers in silhouette in the distance, the upper half of the frame is open empty sky, the left third is calm sky, rich saturated natural colour, 35mm lens at chest height, deep focus, quiet and still --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, logo, watermark, coin, moon, sun disc, planets, lens flare, clouds, birds, people, wind turbines
+```
+
