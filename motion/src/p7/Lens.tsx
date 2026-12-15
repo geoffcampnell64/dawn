@@ -8,7 +8,7 @@
 //             usable beyond ~650 AU, where the rays clear the corona (Turyshev & Toth 2020; NASA NIAC Phase I-III).
 //             One camera, no fixed screen point: along the axis the scale is linear and the same for every ray in each frame, and
 //             zooms out (17,200 -> 1.57 px per AU, 11,000x, over ~6 s, geometric in time so each decade takes as long). Across the
-//             axis the scale stays where the Sun's radius is 80 px: at the start the picture is isotropic (true shape, the bend
+//             axis (superseded 15 Dec: one isotropic scale, see SolarLens) the scale stays where the Sun's radius is 80 px: at the start the picture is isotropic (true shape, the bend
 //             invisible, as it is), and as the camera pulls out the cross-axis stretch grows (shown live, bottom left), which is the
 //             only way a 1.75-arcsec bend can be seen at all. Straight lines stay straight under the stretch, so each ray is still
 //             its true straight path to its true focus, and the Sun is drawn as what it becomes: a lens 160 px tall, a hair wide.
@@ -43,7 +43,11 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
   const C = useMemo(() => LENS_TIMES(at), [at]);
   const z = drift(u01(t, C.z0, C.z1));
   const s = Math.exp(lerp(Math.log(S0), Math.log(S1), z));             // px per AU along the axis, this frame
-  const stretch = S0 / s;                                                // cross-axis exaggeration, this frame
+  // 15 Dec (Geoff: "the sun flattens to a line, we need to zoom out properly"): ONE isotropic scale per frame. The Sun keeps its
+  // true round shape and shrinks with the zoom (never below a 4 px dot); only the rays' distance from the axis is held at HMIN x b
+  // once the true one would be smaller, so their (true) focus points stay visible: "angles exaggerated", said on screen.
+  const HMIN = 46, sunR = R_SUN * s, hpx = Math.max(sunR, HMIN);
+  const stretch = hpx / sunR;                                            // how much the rays' spread is exaggerated, this frame
   const X = (au: number) => SX + au * s;
   const rays = smooth(u01(twos(t), at + 0.3, C.bends + 0.4));
   const lit = fade(t, C.focus - 1.2, C.focus);                           // the focal line lights on "comes into focus"
@@ -54,7 +58,7 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
     // the rays: parallel from the far-away star system on the left, past the Sun at b, then straight to the focus 547 b^2 AU out and on
     const reach = rays * (W + 200);
     BS.forEach(([b, al]) => [-1, 1].forEach((sg) => {
-      const y0 = SY + sg * RPX * b, fx = X(F1 * b * b);
+      const y0 = SY + sg * hpx * b, fx = X(F1 * b * b);
       ctx.strokeStyle = HEAT.crest; ctx.lineWidth = b < 1.09 ? 1.2 : 1.6; ctx.globalAlpha = al * (b < 1.09 ? 0.75 : 1);
       ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(Math.min(SX, reach), y0);
       if (reach > SX) { const ex = Math.min(reach, W + 50), ey = y0 + (SY - y0) * (ex - SX) / (fx - SX); ctx.lineTo(ex, ey); }
@@ -68,12 +72,11 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
       const g = ctx.createRadialGradient(b, SY, 0, b, SY, 26); g.addColorStop(0, 'rgba(255,233,190,0.9)'); g.addColorStop(1, 'rgba(255,233,190,0)');
       ctx.fillStyle = g; ctx.fillRect(b - 26, SY - 26, 52, 52); ctx.globalAlpha = 1;
     }
-    // the Sun: an ellipse in this frame's scales (a disc at the start, a tall thin lens once the camera has pulled out)
-    const rx = Math.max(R_SUN * s, 1.6);
-    ctx.save(); ctx.translate(SX, SY); ctx.scale(Math.max(rx / RPX, 0.06), 1);
-    const g = ctx.createRadialGradient(0, 0, RPX * 0.3, 0, 0, RPX * 2.4); g.addColorStop(0, 'rgba(255,236,200,0.85)'); g.addColorStop(0.45, 'rgba(255,200,120,0.28)'); g.addColorStop(1, 'rgba(255,170,80,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, RPX * 2.4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-    ctx.fillStyle = '#FFE9C4'; ctx.beginPath(); ctx.ellipse(SX, SY, rx, RPX, 0, 0, Math.PI * 2); ctx.fill();
+    // the Sun: always round, at its true size in this frame's (isotropic) scale, at least a 4 px dot with its glow
+    const rS = Math.max(sunR, 4), gR = Math.max(rS * 2.4, 18);
+    const g = ctx.createRadialGradient(SX, SY, rS * 0.3, SX, SY, gR); g.addColorStop(0, 'rgba(255,236,200,0.85)'); g.addColorStop(0.45, 'rgba(255,200,120,0.28)'); g.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(SX, SY, gR, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFE9C4'; ctx.beginPath(); ctx.arc(SX, SY, rS, 0, Math.PI * 2); ctx.fill();
     // the craft, parked on the focal line
     if (craft > 0) { const cx = X(CRAFT_AU); ctx.globalAlpha = craft; ctx.fillStyle = '#DDE4EC'; ctx.fillRect(cx - 7, SY - 30, 14, 14);
       ctx.strokeStyle = '#DDE4EC'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, SY - 16); ctx.lineTo(cx, SY - 6); ctx.stroke(); ctx.globalAlpha = 1; }
@@ -91,7 +94,7 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
     <div style={{opacity: o0}}>{ticks}<Lab x={W - 40} y={RY + 36} t="AU from the Sun" size={17} mono c={MIST} right /></div>
     {LANDMARKS.map(([au, n]) => { const x = X(au); const o = fade(x, SX + 40, SX + 110) * fade(x, W - 40, W - 260);
       return o > 0.01 ? <Lab key={n} x={x + 6} y={RY - 44} t={n} size={18} mono c={STEEL} o={o * o0} /> : null; })}
-    <Lab x={SX - 40} y={RY + 60} t={stretch < 1.5 ? 'to scale' : `along the axis to scale · across it stretched ×${Math.round(stretch).toLocaleString('en-GB')} so the bend shows`}
+    <Lab x={SX - 40} y={RY + 60} t={stretch < 1.5 ? 'to scale' : 'distances to scale · the rays\u2019 spread exaggerated so the bend shows'}
       size={18} mono c={MIST} o={o0} />
     <Caption t="Solar gravitational lens: light passing the Sun is bent by 4GM/c²b (1.75 arcseconds at its edge) and meets the axis 547 AU × (b/R☉)² away · a focal line from ~547 AU, usable beyond ~650 AU, clear of the corona (Turyshev & Toth, NASA NIAC) · Voyager 1: NASA/JPL"
       o={o0} since={t - at - 0.3} />
