@@ -1,0 +1,19 @@
+segment,name,event,reel_s,segment_s,segment_frame
+1,open,coin edge-on,2.5,0.5,12
+1,open,coin edge-on,2.875,0.875,21
+1,open,coin edge-on,3.542,1.542,37
+1,open,coin edge-on,3.792,1.792,43
+1,open,coin edge-on,4.833,2.833,68
+1,open,coin edge-on,5.042,3.042,73
+1,open,coin edge-on,5.542,3.542,85
+1,open,coin edge-on,8.125,6.125,147
+1,open,coin edge-on,10.292,8.292,199
+2,c12,coin edge-on,17.025,0.625,15
+2,c12,coin edge-on,18.442,2.042,49
+2,c12,coin edge-on,23.025,6.625,159
+2,c12,coin edge-on,23.442,7.042,169
+2,c12,coin edge-on,23.9,7.5,180
+3,p2b,coin edge-on,29.017,1.208,29
+3,p2b,coin edge-on,34.433,6.625,159
+4,p3b,coin edge-on,40.433,1.875,45
+4,p3b,coin edge-on,45.475,6.917,166
