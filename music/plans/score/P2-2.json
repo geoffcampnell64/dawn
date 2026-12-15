@@ -1,0 +1,177 @@
+{
+ "cue": "P2-2",
+ "section": "P2A",
+ "start_s": 58.1,
+ "end_s": 85.6,
+ "tail_s": 0.0,
+ "tone": "risk",
+ "model_id": "music_v2_5",
+ "note": "Enters under P2-1's held B-flat chord (pedal handoff, 58.10-59.30). Cut dead on 'be.' (85.60), no tail.",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[The ways this goes wrong] {instrumental}",
+    "duration_ms": 5480,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "120 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "serious and focused",
+     "dark colour, steady, never mournful",
+     "soft low brass holding a B-flat major chord over a low D, thinning to a single sub-bass D",
+     "a low bass clarinet sustains under it",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "no pulse, no melody"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "horror",
+     "jump scare",
+     "mournful",
+     "dirge"
+    ],
+    "context_adherence": "high",
+    "conditioning_ref": {
+     "song_id": "y6775ocYVtg9uBXQri3K",
+     "range": {
+      "start_ms": 0,
+      "end_ms": 7000
+     }
+    },
+    "condition_strength": "medium"
+   },
+   {
+    "text": "[A system can learn] {instrumental}",
+    "duration_ms": 13670,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "120 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "serious and focused",
+     "dark colour, steady, never mournful",
+     "an analog synth arpeggio, resonant low-pass filter slowly opening, here with the filter closed, a clean, even, precise figure in the low-middle register",
+     "the sub-bass D below",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "no strings, no brass, no percussion"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "horror",
+     "jump scare",
+     "mournful",
+     "dirge"
+    ],
+    "context_adherence": "low",
+    "conditioning_ref": {
+     "song_id": "enUPRBjWLAp9l72qOJvN",
+     "range": {
+      "start_ms": 5000,
+      "end_ms": 10000
+     }
+    },
+    "condition_strength": "low"
+   },
+   {
+    "text": "[When the task looked real] {instrumental}",
+    "duration_ms": 8350,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "120 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "serious and focused",
+     "dark colour, steady, never mournful",
+     "the same arpeggio slips out of tune: the analog arpeggio tape-warped, slowly drifting out of tune, uneasy but restrained",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "written stop: on the last beat everything stops dead, no decay, no reverb tail"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "horror",
+     "jump scare",
+     "mournful",
+     "dirge",
+     "long reverb tail",
+     "fade out"
+    ],
+    "context_adherence": "low",
+    "conditioning_ref": {
+     "song_id": "GSemETIewqm4fZULrMxN",
+     "range": {
+      "start_ms": 7000,
+      "end_ms": 14000
+     }
+    },
+    "condition_strength": "low"
+   }
+  ]
+ }
+}

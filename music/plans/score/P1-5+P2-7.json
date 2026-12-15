@@ -1,0 +1,169 @@
+{
+ "cue": "P1-5+P2-7",
+ "section": "SECTION-C",
+ "start_s": 100.14,
+ "end_s": 110.71,
+ "tail_s": 0.0,
+ "tone": "serious-warm",
+ "model_id": "music_v2_5",
+ "cues": [
+  "P1-5",
+  "P2-7"
+ ],
+ "segments": [
+  {
+   "cue": "P1-5",
+   "section": "SECTION-C",
+   "start_s": 100.14,
+   "end_s": 110.71,
+   "tail_s": 0.0,
+   "chunks": [
+    0
+   ]
+  },
+  {
+   "cue": "P2-7",
+   "section": "P2B",
+   "start_s": 303.27,
+   "end_s": 312.42,
+   "tail_s": 0.0,
+   "chunks": [
+    1
+   ]
+  }
+ ],
+ "note": "One COIN generation for both coin holds. Edit split: 0-10570 ms is P1-5, placed at SECTION-C 100.14 (fade-in on 'Those odds', bed under the coin Foley 102.3-110.7, fades with the coin tail at the section end 110.71); 10570-19720 ms is P2-7, placed at P2B 303.27 (fade-in on 'within a few years', bed under the coin Foley 304.7-312.4). Cut at the chunk boundary where chunk 1 has faded to silence; 30 ms fades at the cut. Top-level start_s/end_s are P1-5's; 'segments' gives both spans. Tail 0 for both: each ends at its section end and the next Part's card starts at the cut. Gain frozen inside the Foley windows, 8-12 dB under the coin.",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[Those odds] {instrumental}",
+    "duration_ms": 10570,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "66 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "serious and warm",
+     "resolute",
+     "humane",
+     "clear D major",
+     "one held D major chord on strings and soft organ flute stops, no vibrato, no attack, no rhythm, very quiet, sustained",
+     "fades in softly over the first two seconds, then holds unchanged under the coin sound effect",
+     "no new note, no swell, no transients, sits well under the effect",
+     "in the last two seconds it fades away to silence with the coin's ring"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "melancholy",
+     "mournful",
+     "sad",
+     "dirge",
+     "somber",
+     "minor key",
+     "pulse",
+     "percussion",
+     "timpani",
+     "pizzicato",
+     "plucked strings",
+     "arpeggio",
+     "staccato",
+     "ticking",
+     "accents",
+     "swells"
+    ],
+    "context_adherence": "high",
+    "conditioning_ref": {
+     "song_id": "Gf48vsl8o81OUmgm65hE",
+     "range": {
+      "start_ms": 0,
+      "end_ms": 15000
+     }
+    },
+    "condition_strength": "medium"
+   },
+   {
+    "text": "[Within a few years] {instrumental}",
+    "duration_ms": 9150,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "66 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "serious and warm",
+     "resolute",
+     "humane",
+     "clear D major",
+     "hopeful undertone",
+     "D Lydian colour: one held D chord with a raised fourth, soft pipe organ flute stops and soft high strings, no vibrato, no attack, no rhythm, very quiet, sustained",
+     "fades in from silence over the first second, then holds unchanged under the coin sound effect",
+     "no new note, no swell, no transients",
+     "fades away to silence in the last two seconds"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "melancholy",
+     "mournful",
+     "sad",
+     "dirge",
+     "somber",
+     "minor key",
+     "pulse",
+     "percussion",
+     "timpani",
+     "pizzicato",
+     "plucked strings",
+     "arpeggio",
+     "staccato",
+     "ticking",
+     "accents",
+     "swells"
+    ],
+    "context_adherence": "medium"
+   }
+  ]
+ }
+}
