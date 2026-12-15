@@ -21,3 +21,6 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Paper fixes 1-6 of docs/v8/paper_survey.md approved: "I'm also happy for you to fully act on the paper stuff." (Geoff, 15 Dec)
 - AI Futures / AI 2027 chart (Section B): align it with the film's data using the closest honest framing, readable, relevant (Geoff, 15 Dec); proposal in docs/v8/ai2027_chart.md first.
 - Payoff moments (Geoff, 15 Dec): every image burst gets the cold open's burst treatment, and the major payoff moments (catastrophe lands etc.) get a key musical moment that underscores without overshadowing; review everything and plan it for v8 (docs/v8/payoffs_plan.md).
+- Medical slideshow v8b approved: "The new slideshow is great." (Geoff, 15 Dec)
+- AI Futures chart: build it and show a rendered preview before it goes in (Geoff, 15 Dec).
+- Astra send-off must include the v8-corrected graphics (AI Futures chart, Apollo cost-share shot, medical slideshow): PART 1 (unchanged shots, v7 picture) now, PART 2 (changed shots) from the v8 section renders.
