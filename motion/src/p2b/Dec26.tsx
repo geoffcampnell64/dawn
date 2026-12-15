@@ -73,8 +73,9 @@ export const Delay: React.FC = () => {
   const a = (x: number, d = 0.4) => smooth(u01(t, x, x + d));
   const done1 = a(c.weeks + 0.35, 0.3), done2 = a(c.days + 0.2, 0.3);
   const F20 = camOn(P20, 212, 690, 70, 470), F21 = camOn(P21, 212, 1290, 70, 470), FC = camOn(CV, 212, 1100, 160, 520);
-  // 14 Dec (D3 lift-out, one of the four lines the film most needs remembered): the human choice that buys time
-  return <PaperTable t={t} shade={panel} shadeAt={0.53} lifts={[{page: 1, y: 753, text: 'delay this training run by at least six weeks', hold: 1.3}]}
+  // v8 (Geoff 15 Dec, paper survey B18): the 14 Dec lift-out of "delay this training run by at least six weeks" is gone (it rose after
+  // the narrator had moved on to "fourteen days"); the highlight and the calendar carry it
+  return <PaperTable t={t} shade={panel} shadeAt={0.53}
     pages={[
       {src: 'p2b/paper_rnd_dec26_p01.png', ph: L, ...CV, hl: [{x: 212, y: 1091, w: 1056, h: 184, t: c.dec, d: 0.55}]},
       {src: 'p2b/paper_rnd_dec26_p20.png', ph: L, ...P20, hl: [
@@ -85,7 +86,9 @@ export const Delay: React.FC = () => {
       {src: 'p2b/paper_rnd_dec26_p21.png', ph: L, ...P21, hl: [
         {x: 912, y: 1289, w: 674, h: 41, t: toP21 + 0.65, d: 0.55},           // for the first 14 days after training each model
         {x: 835, y: 1336, w: 741, h: 41, t: c.using - 0.1, d: 0.7}, {x: 212, y: 1384, w: 818, h: 41, t: c.using + 0.6, d: 0.6}]}]}   // we will not apply that model … future frontier AI models.
-    cam={[{t: AT, ...FC, k: 1.0}, {t: onP20 - 0.55, ...FC, k: 1.0}, {t: onP20, ...F20, k: KD}, {t: toP21, ...F20, k: KD}, {t: toP21 + 0.6, ...F21, k: KD}, {t: AT + 30, ...F21, k: KD}]}>
+    // v8 (Geoff 15 Dec, paper survey B17): the cover holds 0.45 s longer (the glide to p.20 now runs onP20 - 0.1 -> onP20 + 0.45; the first
+    // p.20 stroke, on "delayed", still lands after the camera)
+    cam={[{t: AT, ...FC, k: 1.0}, {t: onP20 - 0.1, ...FC, k: 1.0}, {t: onP20 + 0.45, ...F20, k: KD}, {t: toP21, ...F20, k: KD}, {t: toP21 + 0.6, ...F21, k: KD}, {t: AT + 30, ...F21, k: KD}]}>
     {canvas}
     {['Nov 2026', 'Dec 2026', 'Jan 2027'].map((m, i) => <Lab key={m} x={X0 + i * STEP + PW / 2} y={R1 + 3} t={m} size={22} mono center c={i === 0 || START1 + fill1 > i * 30 ? WHITE : MIST} o={panel} />)}
     <Lab x={frontX(X0, START1 + fill1)} y={R1 + PH + 22} t={fill1 > 0 ? 'now: January 2027' : 'planned: November 2026'} size={22} mono c={C.machine_cool} o={panel} center />
@@ -110,8 +113,11 @@ export const Metr: React.FC = () => {
   const FM = {x: P21M.x + 212 * (1100 / 1800) + (960 - 70) / KM, y: P21M.y + 980 * (1100 / 1800) + (540 - 470) / KM};
   return <PaperTable t={t} shade={panel} shadeAt={0.53}
     pages={[{src: 'p2b/paper_rnd_dec26_p21.png', ph: L, ...P21M, hl: [
-      {x: 1521, y: 956, w: 20, h: 41, t: c.team - 0.1, d: 0.12}, {x: 212, y: 1003, w: 574, h: 41, t: c.team, d: 0.75},       // A / team from METR now has such access
-      {x: 212, y: 956, w: 1300, h: 41, t: c.inside - 0.1, d: 0.85}]}]}                                                       // and systems roughly comparable … would have.
+      // v8 (Geoff 15 Dec, paper survey B19): the lone 20 px "A" at the end of the line above is no longer lit (it joined two lines into one
+      // group too wide for any punch), so "team from METR now has such access" is one group with a gentle punch; the second stroke is
+      // trimmed to the spoken words "roughly comparable to that which an employee" (x 405-1113, pdftotext -bbox of p.21; was 212-1512)
+      {x: 212, y: 1003, w: 574, h: 41, t: c.team, d: 0.75},                                                                // team from METR now has such access
+      {x: 405, y: 956, w: 708, h: 41, t: c.inside - 0.1, d: 0.85}]}]}                                                       // roughly comparable to that which an employee
     cam={[{t: METR_AT, x: FM.x - 4, y: FM.y, k: KM}, {t: METR_AT + 6, x: FM.x + 4, y: FM.y, k: KM}]}>
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: panel}}>
       {/* the lab's line (steel), the sealed model inside */}

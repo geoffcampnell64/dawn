@@ -114,7 +114,7 @@ export const readCues = () => ({anth: pcue('L41', 'Anthropic', 2), read: pcue('L
 const P11 = {x: 0, y: 0, w: 1200, rot: -0.9}, s11 = P11.w / 1800;
 const RK = 1.02, RX = P11.x + 212 * s11 + (960 - 70) / RK, RY = P11.y + 1021 * s11 + 70 / RK;
 const BOX = {x: 1110, y: 215, w: 700, h: 430};
-export const ReadLittle: React.FC<{at: number}> = ({at}) => {
+export const ReadLittle: React.FC<{at: number; dur?: number}> = ({at, dur}) => {
   const f = useCurrentFrame(), t = at + f / FPS;
   const c = useMemo(readCues, []);
   const ref = useRef<HTMLCanvasElement>(null);
@@ -142,7 +142,9 @@ export const ReadLittle: React.FC<{at: number}> = ({at}) => {
     ctx.restore();
   }, [f]); // eslint-disable-line
   // 14 Dec (D3 lift-out, one of the four lines the film most needs remembered): the people in charge cannot watch the work
-  return <PaperTable t={t} shade={panel} shadeAt={0.52} lifts={[{page: 0, y: 1021, text: 'we read very little of our total internal traffic ourselves', hold: 1.6}]}
+  // v8 (Geoff 15 Dec, paper survey B11): the one lift-out the film keeps (the line is ~20 px on the page, too small for a phone). It now
+  // rises with the sweep (`early`) and holds to the hard cut on "Some" (`end` = the shot's end) instead of fading half-way into it
+  return <PaperTable t={t} shade={panel} shadeAt={0.52} end={dur !== undefined ? at + dur : undefined} lifts={[{page: 0, y: 1021, text: 'we read very little of our total internal traffic ourselves', hold: 1.6, early: true}]}
     pages={[{src: 'p2a/paper_align_dec26_p11.png', ph: L, ...P11, hl: [{x: 622, y: 1021, w: 897, h: 41, t: c.read - 0.1, d: 0.9}]}]}
     cam={[{t: at, x: RX - 6, y: RY, k: RK}, {t: at + 8, x: RX + 6, y: RY, k: RK}]}>
     <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />

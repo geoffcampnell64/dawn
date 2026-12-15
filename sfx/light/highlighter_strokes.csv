@@ -1,55 +1,54 @@
 section,start_s,dur_s,film_s,text,px
-OPENING,20.917,0.800,20.917,"Advanced AI according to 1,580 researchers: uncertain, unsafe, and (title l.1)",1699
-OPENING,21.557,0.800,21.557,sooner than we thought (title l.2),645
+OPENING,20.917,0.800,20.917,"Advanced AI according to 1,580 researchers: uncertain, unsafe, and (title l.1)",1242
+OPENING,21.557,0.800,21.557,sooner than we thought (title l.2),458
 SECTION-A,53.280,1.259,102.239,Measuring AI Ability to (METR title l.1),1104
 SECTION-A,54.439,1.200,103.398,Complete Long Software Tasks (METR title l.2),1579
-SECTION-A,60.589,1.100,109.548,The post-2023 doubling-time is 131 days (METR TH1.1 post),1511
-SECTION-A,75.092,0.450,124.050,Independent Assessment (METR report title l.1),1497
-SECTION-A,75.542,0.450,124.500,of AI R&D Acceleration at (title l.2),1476
-SECTION-A,75.992,0.503,124.950,Anthropic in October 2026 (title l.3),1571
-SECTION-A,77.201,0.550,126.159,"November 5, 2026 (METR report date)",716
-SECTION-A,84.299,0.600,133.257,"December 2026 (cover title, AI R&D Risk Update)",648
-SECTION-A,84.999,0.400,133.957,"December 10, 2026 (cover date)",561
-SECTION-A,86.149,0.750,135.107,we have crossed this threshold (p.17),1112
-SECTION-A,89.799,0.600,138.757,sooner—and with less generally capable (p.17),825
+SECTION-A,60.589,1.100,109.548,The post-2023 doubling-time is 131 days (METR TH1.1 post),1007
+SECTION-A,75.092,0.450,124.050,Independent Assessment (METR report title l.1),1285
+SECTION-A,75.542,0.450,124.500,of AI R&D Acceleration at (title l.2),1255
+SECTION-A,75.992,0.503,124.950,Anthropic in October 2026 (title l.3),1336
+SECTION-A,77.201,0.550,126.159,"November 5, 2026 (METR report date)",306
+SECTION-A,84.299,0.600,133.257,"December 2026 (cover title, AI R&D Risk Update)",598
+SECTION-A,84.999,0.400,133.957,"December 10, 2026 (cover date)",246
+SECTION-A,86.879,0.750,135.837,we have crossed this threshold (p.17),780
+SECTION-A,89.799,0.600,138.757,sooner—and with less generally capable (p.17),823
 SECTION-A,90.399,0.450,139.357,AIs—than we had expected. (p.17),581
-SECTION-A,92.499,0.800,141.457,the acceleration we observe in late 2026 seems likely to be substantially (p.15),1439
+SECTION-A,92.499,0.800,141.457,the acceleration we observe in late 2026 seems likely to be substantially (p.15),1457
 SECTION-A,93.299,0.250,142.257,"AI-driven, (p.15)",222
 SECTION-A,146.884,1.250,195.842,"“intelligence explosion,” (I. J. Good, 1965, p. 33; typeset card)",560
 P2A,67.837,0.550,522.503,December 2026 (Alignment Risk Update cover),680
-P2A,72.907,0.500,527.573,"with a leaked answer, (p.34)",563
-P2A,75.067,0.250,529.733,59% (p.34),139
-P2A,75.307,0.250,529.973,17% (p.34),121
-P2A,76.817,0.600,531.483,"more realistic deployment-like variants, (p.34)",660
+P2A,72.907,0.500,527.573,"with a leaked answer, (p.34)",381
+P2A,75.067,0.250,529.733,59% (p.34),92
+P2A,75.307,0.250,529.973,17% (p.34),81
+P2A,76.817,0.600,531.483,"more realistic deployment-like variants, (p.34)",654
 P2A,77.627,0.500,532.293,less realistic evaluation-like ones). (p.34),560
-P2A,94.298,0.900,548.965,and we read very little of our total internal traffic ourselves. (p.11),873
-P2A,128.016,0.700,582.683,November 2026 (lattice paper date),388
-P2A,131.314,0.850,585.981,Galactic quasi-polynomial quantum algorithms (title l.1),1329
+P2A,94.298,0.900,548.965,and we read very little of our total internal traffic ourselves. (p.11),871
+P2A,128.016,0.700,582.683,November 2026 (lattice paper date),218
+P2A,131.314,0.850,585.981,Galactic quasi-polynomial quantum algorithms (title l.1),1326
 P2A,132.144,0.600,586.811,for integral and module lattices (title l.2),897
-P2A,141.773,0.450,596.440,"December 2, 2026 (ONCD/NSA/CISA statement date)",509
-P2A,142.763,0.500,597.430,NATIONAL SECURITY AGENCY,1024
-P2A,143.807,0.700,598.474,OFFICE OF THE NATIONAL CYBER DIRECTOR,1313
-P2A,145.647,0.900,600.314,CYBERSECURITY AND INFRASTRUCTURE SECURITY AGENCY,1787
-P2A,148.615,0.900,603.282,do not present an immediate and widespread threat to that,1084
-P2A,149.515,0.350,604.182,cryptography.,273
+P2A,141.773,0.450,596.440,"December 2, 2026 (ONCD/NSA/CISA statement date)",206
+P2A,142.763,0.500,597.430,NATIONAL SECURITY AGENCY,395
+P2A,143.807,0.700,598.474,OFFICE OF THE NATIONAL CYBER DIRECTOR,574
+P2A,145.647,0.900,600.314,CYBERSECURITY AND INFRASTRUCTURE SECURITY AGENCY,782
+P2A,148.615,0.900,603.282,do not present an immediate and widespread threat to that,1077
+P2A,149.515,0.350,604.182,cryptography.,272
 P2A,152.167,2.700,606.834,"NSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the (NSA release)",1488
 P2A,154.967,0.700,609.634,transition to post-quantum cryptography (PQC). (NSA release),663
-P2A,160.538,0.600,615.205,"Anthropic and OpenAI (labs statement, 5 Dec)",572
-P2A,162.218,0.250,616.885,We have (labs statement),246
-P2A,162.468,0.600,617.135,"restricted access to these findings, (labs statement)",895
-P2A,164.844,0.500,619.511,"Amazon, Anthropic, Apple, Cloudflare, (companies statement)",1012
-P2A,165.344,0.550,620.011,"Google, Meta, Microsoft, OpenAI, and Oracle: (companies statement)",1176
-P2A,166.824,0.450,621.491,We strongly support the (companies statement),649
+P2A,160.538,0.600,615.205,"Anthropic and OpenAI (labs statement, 5 Dec)",229
+P2A,162.218,0.250,616.885,We have (labs statement),155
+P2A,162.468,0.600,617.135,"restricted access to these findings, (labs statement)",596
+P2A,164.844,0.500,619.511,"Amazon, Anthropic, Apple, Cloudflare, (companies statement)",401
+P2A,165.344,0.550,620.011,"Google, Meta, Microsoft, OpenAI, and Oracle: (companies statement)",443
+P2A,166.824,0.450,621.491,We strongly support the (companies statement),244
 P2B,32.242,0.550,713.492,December 2026 (AI R&D Risk Update cover),655
-P2B,34.563,0.550,715.813,delay this training run (p.20),456
-P2B,36.363,0.500,717.613,"by at least six weeks, (p.20)",441
-P2B,37.373,0.300,718.623,from November (p.20),181
-P2B,37.673,0.400,718.923,"2026 to January 2027, (p.20)",227
+P2B,34.563,0.550,715.813,delay this training run (p.20),367
+P2B,36.363,0.500,717.613,"by at least six weeks, (p.20)",349
+P2B,37.373,0.300,718.623,from November (p.20),177
+P2B,37.673,0.400,718.923,"2026 to January 2027, (p.20)",228
 P2B,38.223,0.400,719.473,strengthen the security (p.20),249
 P2B,38.623,0.500,719.873,measures protecting its model weights (p.20),403
 P2B,41.416,0.550,722.666,for the first 14 days after training each model (p.21),464
 P2B,42.156,0.700,723.406,we will not apply that model to research aimed at (p.21),509
 P2B,42.856,0.600,724.106,improving the capabilities of future frontier AI models. (p.21),561
-P2B,143.087,0.120,824.337,"A (end of line, p.21)",24
-P2B,143.187,0.750,824.437,team from METR now has such access (p.21),397
-P2B,144.967,0.850,826.217,and systems roughly comparable to that which an employee assessing risk would have. (p.21),888
+P2B,143.187,0.750,824.437,team from METR now has such access (p.21),628
+P2B,144.967,0.850,826.217,roughly comparable to that which an employee (p.21),779

@@ -8,10 +8,10 @@ import {HandHighlight, hlTwos} from '../lib/handHighlight';
 import {Caption, EMB, MIST, W43, WHITE, smooth, snap, u01} from './kit';   // 12 Dec pacing: every Part time here (pre-11 Dec take) goes through W43
 import {F_MACHINE} from '../lib/theme';
 import {LatticeToy, ToyKind} from './LatticeToy';
-import {FPage, FGroup, Focus, FocusPage, LiftOut, Region, TableDim, camTransform, focusAt, groupLines} from '../lib/paperFocus';
+import {FPage, FGroup, Focus, FocusPage, LiftOut, NOPUNCH, Region, TableDim, camTransform, focusAt, groupLines, pageToTable} from '../lib/paperFocus';
 
 const PW = 1800;
-type Hl = {x: number; y: number; w: number; h: number; t: number; d: number};   // page px (1800-wide page); Part time it starts, sweep (s)
+type Hl = {x: number; y: number; w: number; h: number; t: number; d: number; xh?: number};   // page px (1800-wide page); Part time it starts, sweep (s); xh: NOPUNCH = light in place (v8, Geoff 15 Dec, paper survey G2)
 type Page = {src: string; ph: number; x: number; y: number; w: number; rot: number; hl?: Hl[]};
 type Cam = {t: number; x: number; y: number; k: number};                         // Part time: centre (x, y) at scale k
 type Cap = {t0: number; t1: number; s: string};
@@ -35,6 +35,8 @@ const camAt = (cam: Cam[], t: number) => {
   const a = cam[i], b = cam[i + 1], u = easeInOut(u01(t, a.t, b.t));
   return {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, k: a.k + (b.k - a.k) * u};
 };
+// v8 (Geoff 15 Dec, paper survey B12-B16): a camera keyframe that puts page point (px, py) at screen (sx, sy) at scale k
+const frameOn = (p: FPage, px: number, py: number, sx: number, sy: number, k: number) => { const c = pageToTable(p, px, py); return {x: c.x - (sx - 960) / k, y: c.y - (sy - 540) / k, k}; };
 // ---- batch 4: the episode's timeline (one fast sequence): a dated ruler across a dark band at the top of both paper shots.
 // Each document drops onto its date as it lands in the narration; a warm bar runs from the first to the latest date.
 // Dates: the lattice papers' repository was published 30 Nov 2026 (github.com/anthropics/formal-math, commit "Add lattices:
@@ -107,19 +109,27 @@ const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra
 // v06 boxes: measured from the page image's own ink (row/column projection), not pdftotext (the v05 boxes sat ~25 px low and short).
 const L = 2329, P1X = 420, P1Y = 40, P1W = 980, OX = 1760, OY = 360, TOY_S = 0.6;
 export const LATTICE_CUES = {pts: W43(107.98), basis: W43(109.3), sample: W43(112.1), found: W43(113.6), note: W43(114.05)};
+// v8 (Geoff 15 Dec, paper survey B12): the settle (from 106.93) frames the page head (title, "Anthropic", "November 2026": page y
+// 346-586) at k 1.6 (was 1.2, title ~16 px cap), so the title reads from the settle and the date lights in place (NOPUNCH; its punch
+// cropped the title). k 1.6 is the most that keeps the page's right edge (~x 1290) off the toy model's dark table; the title's own
+// punch (131.3) still grows it to ~2.5. The toy stays where v7 had it on screen (it rode the old k-1.2 camera; now screen-fixed).
+const LAT_P1: FPage = {x: P1X, y: P1Y, w: P1W, rot: 1.2, pw: PW, ph: L};
+const LAT_K = 1.6, LAT_F = frameOn(LAT_P1, 899, 466, 510, 560, LAT_K), LAT_F2 = frameOn(LAT_P1, 899, 462, 514, 560, LAT_K);
+const LAT_CAM: Cam[] = [{t: W43(98.93), x: 760, y: 620, k: 0.62}, {t: W43(105.13), x: 1060, y: 470, k: 0.8}, {t: W43(106.93), ...LAT_F}, {t: W43(115.3), ...LAT_F2}];
+const TOY_SX = (1698 - 1276) * 1.2 + 960, TOY_SY = (282 - 348) * 1.2 + 540;     // the toy's v7 screen position (table 1698, 282 under the k-1.2 framing)
 export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: number}> = ({at, toy = 'B', tOverride}) => <Table at={at} tOverride={tOverride} band region={[70, 260, 1400, 860]}
   pages={[
     {src: 'p2a/paper_lattice_4.png', ph: L, x: -40, y: 330, w: 760, rot: -6},
     {src: 'p2a/paper_lattice_3.png', ph: L, x: 140, y: -150, w: 760, rot: -3.5},
     {src: 'p2a/paper_lattice_2.png', ph: L, x: 300, y: 160, w: 780, rot: 4},
     {src: 'p2a/paper_lattice_p1.png', ph: L, x: P1X, y: P1Y, w: P1W, rot: 1.2, hl: [
-      {x: 782, y: 561, w: 234, h: 25, t: W43(107.26), d: 0.7},                 // November 2026
+      {x: 782, y: 561, w: 234, h: 25, t: W43(107.26), d: 0.7, xh: NOPUNCH},    // November 2026 (v8, survey B12: lights in place)
       {x: 412, y: 346, w: 974, h: 44, t: W43(110.42), d: 0.85},                // Galactic quasi-polynomial quantum algorithms
       {x: 573, y: 407, w: 651, h: 44, t: W43(111.25), d: 0.6}]}]}            // for integral and module lattices
-  extra={(t) => toy === 'B'
-    ? <g transform={`translate(1698 282) scale(${TOY_S})`}><LatticeToy t={t} ox={0} oy={0} kind={toy} cue={LATTICE_CUES} ls={1 / (TOY_S * 1.2)} /></g>   // B (11 Dec pick); batch 4: under the timeline band, labels stacked below at 20 px
-    : <LatticeToy t={t} ox={OX} oy={OY} kind={toy} cue={LATTICE_CUES} />}
-  cam={[{t: W43(98.93), x: 760, y: 620, k: 0.62}, {t: W43(105.13), x: 1060, y: 470, k: 0.8}, {t: W43(106.93), x: 1276, y: 348, k: 1.2}, {t: W43(115.3), x: 1290, y: 352, k: 1.2}]}
+  extra={(t) => { if (toy !== 'B') return <LatticeToy t={t} ox={OX} oy={OY} kind={toy} cue={LATTICE_CUES} />;
+    const c = camAt(LAT_CAM, t);   // v8 (survey B12): counter the camera so the toy keeps its v7 screen place and size (TOY_S at k 1.2)
+    return <g transform={`translate(${c.x + (TOY_SX - 960) / c.k} ${c.y + (TOY_SY - 540) / c.k}) scale(${TOY_S * 1.2 / c.k})`}><LatticeToy t={t} ox={0} oy={0} kind={toy} cue={LATTICE_CUES} ls={1 / (TOY_S * 1.2)} /></g>; }}   // B (11 Dec pick); batch 4: under the timeline band, labels stacked below at 20 px
+  cam={LAT_CAM}
   caps={[{t0: W43(99.73), t1: W43(115.3), s: 'Anthropic · four papers on lattice problems, dated November 2026, posted 30 Nov · github.com/anthropics/formal-math · the attacks are theoretical ("not practical for the parameter sets of ML-KEM") · lattice: illustrative'}]}
 />;
 
@@ -134,14 +144,21 @@ export const PaperLattice: React.FC<{at: number; toy?: ToyKind; tOverride?: numb
 const GW = 900, GK = GW / PW, GX0 = 0, GY0 = 0;
 const NW = 860, NK = NW / PW, NX = 990, NY = 70;
 const LW = 820, LK = LW / PW, LX = 1950, LY = 60, RW = 820, RK = RW / PW, RX = 2870, RY = 120;
+// v8 (Geoff 15 Dec, paper survey B13, B15, B16): each document lands with its title and date in one frame and the strokes there light
+// in place (NOPUNCH; the header and name punches cropped the titles out or never showed them):
+//   B13 the government statement: the header block, date and title (page y 147-605) at k 1.5 (was 1.62, centred on the header);
+//   B15 the labs' statement: title (y ~300-420), "Dec 5, 2026" (~735) and "Anthropic and OpenAI" (1026) at k 1.45, then down to
+//       "restricted access" as before (that stroke keeps the gentle punch);
+//   B16 the companies' statement: title, "Dec 2, 2026", the nine names (976-1066) and "We strongly support" (1116) at k 1.4.
+const WH1: FPage = {x: GX0, y: GY0, w: GW, rot: -0.8, pw: PW, ph: L}, LABS: FPage = {x: LX, y: LY, w: LW, rot: -1.5, pw: PW, ph: 2900}, COS: FPage = {x: RX, y: RY, w: RW, rot: 2, pw: PW, ph: 1629};
 export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at} band
   pages={[
     {src: 'p2a/paper_wh_dec2_p2.png', ph: L, x: GX0 + 60, y: GY0 + 120, w: GW, rot: 3},
     {src: 'p2a/paper_wh_dec2_p1.png', ph: L, x: GX0, y: GY0, w: GW, rot: -0.8, hl: [
-      {x: 212, y: 386, w: 259, h: 39, t: W43(120.98), d: 0.45},                // December 2, 2026
-      {x: 212, y: 194, w: 511, h: 39, t: W43(121.9), d: 0.5},                 // NATIONAL SECURITY AGENCY
-      {x: 212, y: 147, w: 749, h: 39, t: W43(122.7), d: 0.7},                 // OFFICE OF THE NATIONAL CYBER DIRECTOR
-      {x: 212, y: 241, w: 1027, h: 39, t: W43(124.54), d: 0.9},                // CYBERSECURITY AND INFRASTRUCTURE SECURITY AGENCY
+      {x: 212, y: 386, w: 259, h: 39, t: W43(120.98), d: 0.45, xh: NOPUNCH},   // December 2, 2026                                   (v8, survey B13:
+      {x: 212, y: 194, w: 511, h: 39, t: W43(121.9), d: 0.5, xh: NOPUNCH},    // NATIONAL SECURITY AGENCY                            the header and
+      {x: 212, y: 147, w: 749, h: 39, t: W43(122.7), d: 0.7, xh: NOPUNCH},    // OFFICE OF THE NATIONAL CYBER DIRECTOR               date light in
+      {x: 212, y: 241, w: 1027, h: 39, t: W43(124.54), d: 0.9, xh: NOPUNCH},   // CYBERSECURITY AND INFRASTRUCTURE SECURITY AGENCY    place)
       {x: 747, y: 1871, w: 817, h: 39, t: W43(127.5), d: 0.9}, {x: 212, y: 1918, w: 194, h: 39, t: W43(128.4), d: 0.35},   // do not present an immediate and widespread threat …
     ]},
     // NSA press release, 2 Dec (nsa.gov, captured by the sourcing pass): "NSA advises National Security Systems (NSS) owners,
@@ -149,17 +166,17 @@ export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at} 
     {src: 'p2a/paper_nsa_dec2.png', ph: 1707, x: NX, y: NY, w: NW, rot: 1.2, hl: [
       {x: 349, y: 566, w: 1314, h: 33, t: W43(131.1), d: 2.7}, {x: 90, y: 607, w: 577, h: 33, t: W43(133.9), d: 0.7}]},
     {src: 'p2a/paper_labs_dec5.png', ph: 2900, x: LX, y: LY, w: LW, rot: -1.5, hl: [
-      {x: 364, y: 1026, w: 330, h: 40, t: W43(139.26), d: 0.6},                // "Anthropic and OpenAI"
+      {x: 364, y: 1026, w: 330, h: 40, t: W43(139.26), d: 0.6, xh: NOPUNCH},   // "Anthropic and OpenAI" (v8, survey B15: in place, the title stays in frame)
       {x: 1174, y: 2535, w: 129, h: 40, t: W43(140.94), d: 0.25}, {x: 364, y: 2585, w: 512, h: 40, t: W43(141.19), d: 0.6}]},   // We have restricted access to these findings
     {src: 'p2a/paper_companies_dec2.png', ph: 1629, x: RX, y: RY, w: RW, rot: 2, hl: [
-      {x: 710, y: 976, w: 581, h: 40, t: W43(143.8), d: 0.5}, {x: 364, y: 1026, w: 678, h: 40, t: W43(144.3), d: 0.55},        // the nine companies (once the camera lands)
-      {x: 364, y: 1116, w: 367, h: 40, t: W43(145.78), d: 0.45}]}]}                                                       // We strongly support the
-  cam={[{t: W43(120.83), x: GX0 + 450, y: GY0 + 175, k: 1.62}, {t: W43(125.43), x: GX0 + 455, y: GY0 + 185, k: 1.62},
+      {x: 710, y: 976, w: 581, h: 40, t: W43(143.8), d: 0.5, xh: NOPUNCH}, {x: 364, y: 1026, w: 678, h: 40, t: W43(144.3), d: 0.55, xh: NOPUNCH},   // the nine companies (once the camera lands)
+      {x: 364, y: 1116, w: 367, h: 40, t: W43(145.78), d: 0.45, xh: NOPUNCH}]}]}                                          // We strongly support the (v8, survey B16: all three in place)
+  cam={[{t: W43(120.83), ...frameOn(WH1, 900, 376, 960, 560, 1.5)}, {t: W43(125.43), ...frameOn(WH1, 910, 384, 960, 560, 1.5)},   // v8 (survey B13)
     {t: W43(127.13), x: GX0 + 455, y: GY0 + 960, k: 1.62}, {t: W43(129.53), x: GX0 + 458, y: GY0 + 975, k: 1.62},
     {t: W43(130.83), x: NX + 430, y: NY + 560 * NK, k: 1.55}, {t: W43(135.53), x: NX + 435, y: NY + 575 * NK, k: 1.55},
-    {t: W43(137.53), x: LX + 400, y: LY + 1026 * LK, k: 1.55}, {t: W43(140.2), x: LX + 405, y: LY + 1026 * LK + 10, k: 1.55},
+    {t: W43(137.53), ...frameOn(LABS, 900, 683, 960, 560, 1.45)}, {t: W43(140.2), ...frameOn(LABS, 905, 690, 960, 560, 1.45)},   // v8 (survey B15)
     {t: W43(140.9), x: LX + 410, y: LY + 2560 * LK - 60, k: 1.55}, {t: W43(143.2), x: LX + 412, y: LY + 2560 * LK - 64, k: 1.55},  // N23: 'restricted access' held 1.4 s
-    {t: W43(143.75), x: RX + 420, y: RY + 1040 * RK + 20, k: 1.55}, {t: W43(147.45), x: RX + 424, y: RY + 1060 * RK + 20, k: 1.55}]}   // 'We strongly support' held 1.2 s
+    {t: W43(143.75), ...frameOn(COS, 900, 730, 960, 560, 1.4)}, {t: W43(147.45), ...frameOn(COS, 905, 738, 960, 560, 1.4)}]}   // 'We strongly support' held 1.2 s; v8 (survey B16): one framing, title to "We strongly support"
   caps={[{t0: W43(121.03), t1: W43(129.93), s: 'Joint statement by ONCD, NSA and CISA, 2 Dec 2026 (whitehouse.gov)'},
     {t0: W43(130.53), t1: W43(136.13), s: 'NSA press release, 2 Dec 2026 (nsa.gov)'},
     {t0: W43(136.53), t1: W43(143.3), s: 'The NSA request was reported by The New York Times (Dec 2026) · the labs\' joint statement, anthropic.com, 5 Dec 2026'},
