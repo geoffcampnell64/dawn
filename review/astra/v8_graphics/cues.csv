@@ -588,46 +588,210 @@ R07-14,R07_machines1,P5,315.99,8.615,207,150.449,0.4,ground station ring lands,a
 R07-15,R07_machines1,P7,65.31,0.518,12,154.977,0.6,two chip trays under numbered tamper seals,astra,card_in,y
 R07-15,R07_machines1,P7,65.57,0.778,19,155.237,0.9,the two inspectors cross over,astra,air_whoosh_soft,y
 R07-15,R07_machines1,P7,66.49,1.698,41,156.157,0.9,each ticks the other lab's chips one by one,elevenlabs paper (leave silent),pen_tick,y
-R08-01,R08_v8changes,SECTION-B,0.1,0.1,2,2.1,1.7,"the time axis (2026.5-2030.5) draws on left to right with its yearly ticks (""This"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,0.88,0.88,21,2.88,0.3,"""today, Dec 2026"" tick appears (""scenario"") [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,3.0,3.0,72,5.0,0.4,"the white premise pin drops on 2027 (""2027"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,5.76,5.76,138,7.76,0.3,"""AI as good as the best researchers, 2027"" lands (""best"") [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,7.14,7.14,171,9.14,0.8,"the y axis ""thinking work, cubes a year"" comes up with the machine line (""within"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,7.34,7.34,176,9.34,2.6,"the pen draws the machine line (cool, dashed from today) and it leaves the top of the plot (arrow); SIMULATION tag [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,8.0,8.0,192,10.0,0.3,"""machine thinking work"" and ""about 40 cubes a year by 2029, off this scale"" land (""two"") [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,8.96,8.96,215,10.96,0.35,"the dashed superintelligence tick drops at 2028.68 (""super""); its label lands [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,11.32,11.32,272,13.32,0.3,"EXPERT FORECAST strip title and tag come in (""follows"") [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,12.1,12.1,290,14.1,0.4,"row 1: the 2027 band lands above the pin (second ""2027"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,14.8,14.8,355,16.8,1.05,"row 2: five forecasters' dots drop in one by one (snap), 0.2 s apart: 14.8, 15.0, 15.2, 15.4, 15.6 (""Futures"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,15.68,15.68,376,17.68,0.3,"row 2 label lands (""whose"") [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,16.14,16.14,387,18.14,0.8,"a faint guide draws down from the strip to the superintelligence tick (""forecasts"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,18.84,18.84,452,20.84,2.2,"the slip: a faint copy of the machine line and the superintelligence tick slides 2 years right and fades by about 21.6 (""slips"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,22.44,22.44,539,24.44,0.8,"hand-off: the B1 layer fades; the axis stays (""I built"") [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,23.64,23.64,567,25.64,1.0,"the axis zooms out to 2040 and becomes the run chart's axis (""years to 2040"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-01,R08_v8changes,SECTION-B,24.0,24.0,576,26.0,1.9,the pen draws the typical run to 2040 (as in v7) [time to confirm on v8],astra (time to confirm on v8),-,y
-R08-02,R08_v8changes,SECTION-C,41.917,0.0,0,31.417,3.67,"the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-02,R08_v8changes,SECTION-C,42.057,0.14,3,31.557,0.6,"the joint rings light one by one, 0.05 s apart (far-side joints dimmer) (""joints"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-02,R08_v8changes,SECTION-C,42.467,0.55,13,31.967,0.8,"the parts-bill bar draws and hairlines run from the joints to it (""make"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-02,R08_v8changes,SECTION-C,42.717,0.8,19,32.217,0.95,"the joints' machined-steel share fills to half (rack-toothed steel texture, a slow light sweep) [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-02,R08_v8changes,SECTION-C,43.357,1.44,35,32.857,0.3,"""half"" lands (""half"") [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-02,R08_v8changes,SECTION-C,45.587,3.67,88,35.087,0.0,"hard cut into the fleet shot on ""Once"" (segment end) [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-03,R08_v8changes,P3B,177.5,0.0,0,38.083,0.7,the gallery opens: the camera drifts in along the year rail; EXPERT FORECASTS mark [time to confirm on v8],text lands (leave silent) (time to confirm on v8),-,y
-R08-03,R08_v8changes,P3B,178.18,0.68,16,38.763,0.6,"arrives at panel 1 (Mar 2032, liver cells; photo) as ""Around"" starts; the year rail draws on [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-03,R08_v8changes,P3B,183.86,6.36,153,44.443,1.15,"glide to panel 2 (Oct 2033, blood samples; footage), arriving 7.51 [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-03,R08_v8changes,P3B,188.68,11.18,268,49.263,1.15,"glide to panel 3 (May 2034, pancreatic islet; photo), arriving 12.33 [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-03,R08_v8changes,P3B,194.5,17.0,408,55.083,1.15,"glide to panel 4 (Feb 2036, heart-muscle microtissue; footage), arriving 18.15 [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-03,R08_v8changes,P3B,196.76,19.26,462,57.343,1.15,"glide to panel 5 (Sep 2038, HIV on a T cell; photo), arriving 20.41 [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-03,R08_v8changes,P3B,200.86,23.36,561,61.443,1.15,"glide to panel 6 (Jun 2040, cancer cells; photo), arriving 24.51 [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-03,R08_v8changes,P3B,205.38,27.88,669,65.963,1.0,the camera keeps drifting at its floor speed; cut to the deaths-averted chart at the segment end [time to confirm on v8],text lands (leave silent) (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,84.333,0.0,0,70.0,0.3,"the strip is up from the first frame, after the site clip [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,84.903,0.57,14,70.57,0.5,"a haze of possible answers covers the whole strip (""calculate"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,88.443,4.11,99,74.11,0.9,"the three lab leaders' names land, 0.3 s apart (""people"") [time to confirm on v8]",text lands (leave silent) (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,89.903,5.57,134,75.57,1.05,"four more rows (Hinton, Bengio, Christiano, Kokotajlo; estimates within 10-70%) land one by one at 44 px spacing, 0.25 s apart (5.57, 5.82, 6.07, 6.32), ordered by estimate toward doom, each with its own coin flipping end over end and never stopping (""among"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,92.303,7.97,191,77.97,0.8,"the four rows recede; the leaders' coins and ranges land 0.3 s apart (8.17, 8.47, 8.77), each coin flipping (""estimates"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,92.303,7.97,191,77.97,3.56,"the haze closes onto the 10-25% band (""estimates"" to ""four"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,93.503,9.17,220,79.17,0.6,"a row of 20 coins along the strip fades up (""one"" - 0.6) [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,94.103,9.77,234,79.77,1.76,"the strip's coins (one per 5 points): the first two turn over to the skull face and stay; the next three (10-25%) keep turning, never settling; the rest stay still (""one"" to ""four"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,98.163,13.83,332,83.83,0.3,"bridge mark lands at about 0 (""bridge"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,98.963,14.63,351,84.63,0.3,"airliner mark lands at about 0 (""airliner"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,100.743,16.41,394,86.41,1.5,"the band's edges loosen (dashed) and breathe (""not fixed yet"") [time to confirm on v8]",astra (time to confirm on v8),-,y
-R08-04,R08_v8changes,SECTION-C,102.293,17.96,431,87.96,0.0,segment end: the coin scene (already Astra Foley) starts at 102.3 [time to confirm on v8],text lands (leave silent) (time to confirm on v8),-,y
+R08-01,R08_v8changes,SECTION-B,0.1,0.1,2,2.1,1.7,"the time axis (2026.5-2030.5) draws on left to right with its yearly ticks (""This"") [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,0.88,0.88,21,2.88,0.3,"""today, Dec 2026"" tick appears (""scenario"") [time to confirm on v8]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,3.0,3.0,72,5.0,0.4,"the white premise pin drops on 2027 (""2027"") [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,5.76,5.76,138,7.76,0.3,"""AI as good as the best researchers, 2027"" lands (""best"") [time to confirm on v8]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,7.14,7.14,171,9.14,0.8,"the y axis ""thinking work, cubes a year"" comes up with the machine line (""within"") [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,7.34,7.34,176,9.34,2.6,"the pen draws the machine line (cool, dashed from today) and it leaves the top of the plot (arrow); SIMULATION tag [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,8.0,8.0,192,10.0,0.3,"""machine thinking work"" and ""about 40 cubes a year by 2029, off this scale"" land (""two"") [time to confirm on v8]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,8.96,8.96,215,10.96,0.35,"the dashed superintelligence tick drops at 2028.68 (""super""); its label lands [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,11.32,11.32,272,13.32,0.3,"EXPERT FORECAST strip title and tag come in (""follows"") [time to confirm on v8]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,12.1,12.1,290,14.1,0.4,"row 1: the 2027 band lands above the pin (second ""2027"") [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,14.8,14.8,355,16.8,1.05,"row 2: five forecasters' dots drop in one by one (snap), 0.2 s apart: 14.8, 15.0, 15.2, 15.4, 15.6 (""Futures"") [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,15.68,15.68,376,17.68,0.3,"row 2 label lands (""whose"") [time to confirm on v8]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,16.14,16.14,387,18.14,0.8,"a faint guide draws down from the strip to the superintelligence tick (""forecasts"") [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,18.84,18.84,452,20.84,2.2,"the slip: a faint copy of the machine line and the superintelligence tick slides 2 years right and fades by about 21.6 (""slips"") [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,22.44,22.44,539,24.44,0.8,"hand-off: the B1 layer fades; the axis stays (""I built"") [time to confirm on v8]",text lands (leave silent),-,y
+R08-01,R08_v8changes,SECTION-B,23.64,23.64,567,25.64,1.0,"the axis zooms out to 2040 and becomes the run chart's axis (""years to 2040"") [time to confirm on v8]",astra,-,y
+R08-01,R08_v8changes,SECTION-B,24.0,24.0,576,26.0,1.9,the pen draws the typical run to 2040 (as in v7) [time to confirm on v8],astra,-,y
+R08-02,R08_v8changes,SECTION-C,41.917,0.0,0,31.417,3.67,"the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in [time to confirm on v8]",astra,-,y
+R08-02,R08_v8changes,SECTION-C,42.057,0.14,3,31.557,0.6,"the joint rings light one by one, 0.05 s apart (far-side joints dimmer) (""joints"") [time to confirm on v8]",astra,-,y
+R08-02,R08_v8changes,SECTION-C,42.467,0.55,13,31.967,0.8,"the parts-bill bar draws and hairlines run from the joints to it (""make"") [time to confirm on v8]",astra,-,y
+R08-02,R08_v8changes,SECTION-C,42.717,0.8,19,32.217,0.95,"the joints' machined-steel share fills to half (rack-toothed steel texture, a slow light sweep) [time to confirm on v8]",astra,-,y
+R08-02,R08_v8changes,SECTION-C,43.357,1.44,35,32.857,0.3,"""half"" lands (""half"") [time to confirm on v8]",text lands (leave silent),-,y
+R08-02,R08_v8changes,SECTION-C,45.587,3.67,88,35.087,0.0,"hard cut into the fleet shot on ""Once"" (segment end) [time to confirm on v8]",text lands (leave silent),-,y
+R08-03,R08_v8changes,P3B,177.5,0.0,0,38.083,0.7,the gallery opens: the camera drifts in along the year rail; EXPERT FORECASTS mark [time to confirm on v8],text lands (leave silent),-,y
+R08-03,R08_v8changes,P3B,178.18,0.68,16,38.763,0.6,"arrives at panel 1 (Mar 2032, liver cells; photo) as ""Around"" starts; the year rail draws on [time to confirm on v8]",astra,-,y
+R08-03,R08_v8changes,P3B,183.86,6.36,153,44.443,1.15,"glide to panel 2 (Oct 2033, blood samples; footage), arriving 7.51 [time to confirm on v8]",astra,-,y
+R08-03,R08_v8changes,P3B,188.68,11.18,268,49.263,1.15,"glide to panel 3 (May 2034, pancreatic islet; photo), arriving 12.33 [time to confirm on v8]",astra,-,y
+R08-03,R08_v8changes,P3B,194.5,17.0,408,55.083,1.15,"glide to panel 4 (Feb 2036, heart-muscle microtissue; footage), arriving 18.15 [time to confirm on v8]",astra,-,y
+R08-03,R08_v8changes,P3B,196.76,19.26,462,57.343,1.15,"glide to panel 5 (Sep 2038, HIV on a T cell; photo), arriving 20.41 [time to confirm on v8]",astra,-,y
+R08-03,R08_v8changes,P3B,200.86,23.36,561,61.443,1.15,"glide to panel 6 (Jun 2040, cancer cells; photo), arriving 24.51 [time to confirm on v8]",astra,-,y
+R08-03,R08_v8changes,P3B,205.38,27.88,669,65.963,1.0,the camera keeps drifting at its floor speed; cut to the deaths-averted chart at the segment end [time to confirm on v8],text lands (leave silent),-,y
+R08-04,R08_v8changes,SECTION-C,84.333,0.0,0,70.0,0.3,"the strip is up from the first frame, after the site clip [time to confirm on v8]",text lands (leave silent),-,y
+R08-04,R08_v8changes,SECTION-C,84.903,0.57,14,70.57,0.5,"a haze of possible answers covers the whole strip (""calculate"") [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,88.443,4.11,99,74.11,0.9,"the three lab leaders' names land, 0.3 s apart (""people"") [time to confirm on v8]",text lands (leave silent),-,y
+R08-04,R08_v8changes,SECTION-C,89.903,5.57,134,75.57,1.05,"four more rows (Hinton, Bengio, Christiano, Kokotajlo; estimates within 10-70%) land one by one at 44 px spacing, 0.25 s apart (5.57, 5.82, 6.07, 6.32), ordered by estimate toward doom, each with its own coin flipping end over end and never stopping (""among"") [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,92.303,7.97,191,77.97,0.8,"the four rows recede; the leaders' coins and ranges land 0.3 s apart (8.17, 8.47, 8.77), each coin flipping (""estimates"") [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,92.303,7.97,191,77.97,3.56,"the haze closes onto the 10-25% band (""estimates"" to ""four"") [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,93.503,9.17,220,79.17,0.6,"a row of 20 coins along the strip fades up (""one"" - 0.6) [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,94.103,9.77,234,79.77,1.76,"the strip's coins (one per 5 points): the first two turn over to the skull face and stay; the next three (10-25%) keep turning, never settling; the rest stay still (""one"" to ""four"") [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,98.163,13.83,332,83.83,0.3,"bridge mark lands at about 0 (""bridge"") [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,98.963,14.63,351,84.63,0.3,"airliner mark lands at about 0 (""airliner"") [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,100.743,16.41,394,86.41,1.5,"the band's edges loosen (dashed) and breathe (""not fixed yet"") [time to confirm on v8]",astra,-,y
+R08-04,R08_v8changes,SECTION-C,102.293,17.96,431,87.96,0.0,segment end: the coin scene (already Astra Foley) starts at 102.3 [time to confirm on v8],text lands (leave silent),-,y
+R09-01,R09_broll1,OPENING,10.5,0.25,6,2.25,2.375,"SHOT a real office at work, real time (Pixabay 38919, v8: real speed) [real-time footage] [v8 picture]",astra,-,y
+R09-02,R09_broll1,OPENING,12.875,0.25,6,8.125,3.833,"SHOT control room, P1-003 (generated clip, slow 2.5D) [generated clip]",astra,-,y
+R09-02,R09_broll1,OPENING,16.708,4.083,98,11.958,3.708,"SHOT robotic flame-cutting of steel girders (FERROFLEX, real footage, slow push) [real-time footage]",astra,-,y
+R09-03,R09_broll1,SECTION-A,0.0,0.0,0,18.917,1.9,"SHOT teacher at the board (clip, under the Part One card dissolve) [archival / agency footage]",astra,-,y
+R09-03,R09_broll1,SECTION-A,1.88,1.88,45,20.797,1.6,SHOT production line clip [real-time footage],astra,-,y
+R09-03,R09_broll1,SECTION-A,3.5,3.5,84,22.417,2.1,"SHOT welder clip, sparks [real-time footage]",astra,-,y
+R09-04,R09_broll1,SECTION-A,104.14,0.265,6,28.015,4.8,SHOT data campus aerial (clip) [real-time footage],astra,-,y
+R09-04,R09_broll1,SECTION-A,108.94,5.065,122,32.815,2.2,SHOT real server aisle (supplied clip F32) [real-time footage],astra,-,y
+R09-05,R09_broll1,SECTION-B,41.07,0.237,6,38.487,4.2,"SHOT the data-centre hall photo (approved still) before the wireframe draws over it [still photo] (suggested: the wire and minds drawn over it from ""country"" are render; B-roll: no sound in this pass)",astra,-,y
+R09-06,R09_broll1,SECTION-C,0.0,0.0,0,45.917,2.8,SHOT steel hall (clip) [real-time footage],astra,-,y
+R09-06,R09_broll1,SECTION-C,2.79,2.79,67,48.707,3.7,SHOT yellow robot arms assembling (clip) [real-time footage],astra,-,y
+R09-07,R09_broll1,SECTION-C,15.56,0.268,6,55.685,0.3,SHOT real car body shop (clip) before it shrinks [real-time footage],astra,-,y
+R09-08,R09_broll1,SECTION-C,29.31,0.268,6,59.518,7.1,SHOT Unitree humanoids on a parts line (clip) [real-time footage],astra,-,y
+R09-08,R09_broll1,SECTION-C,36.42,7.378,177,66.628,5.5,SHOT container port aerial (clip) [real-time footage],astra,-,y
+R09-09,R09_broll1,SECTION-C,78.22,0.262,6,75.637,6.1,"SHOT house foundation pour, drone (clip) [real-time footage]",astra,-,y
+R09-10,R09_broll1,P2A,107.87,0.245,6,85.245,4.3,SHOT park footage [real-time footage],astra,-,y
+R09-11,R09_broll1,P2A,138.9,0.233,6,93.025,2.7,SHOT power grid footage [real-time footage],astra,-,y
+R09-12,R09_broll1,P2A,210.02,0.27,6,99.228,5.8,"SHOT Perdix swarm release, real DoD footage [archival / agency footage]",astra,-,y
+R09-12,R09_broll1,P2A,215.82,6.07,146,105.028,3.9,"SHOT Global Hawk landing, NASA footage [archival / agency footage]",astra,-,y
+R09-13,R09_broll1,P2B,11.14,0.265,6,112.432,12.58,"SHOT White House, Commerce, power plant, Pentagon (footage and photos) [still photo]",astra,-,y
+R09-14,R09_broll1,P2B,148.01,0.26,6,128.51,19.7,"SHOT longer list: Frontier hall, Capitol, lab, grids and water, launch control (photos and footage) [still photo]",astra,-,y
+R09-15,R09_broll1,P2B,214.25,0.25,6,151.708,15.77,"SHOT road crew, cashiers, box sealer; refinery and oil field (footage) [real-time footage] (suggested: box sealer is a machine with no sound of its own; B-roll: no sound in this pass)",astra,-,y
+R09-16,R09_broll1,P2B,263.458,0.25,6,170.958,2.584,"SHOT preschool: a teacher and children playing on the floor (Pixabay 185023, real time), under ""Anyone who wants a job is guaranteed one,"" [real-time footage] [v8 picture]",astra,-,y
+R09-16,R09_broll1,P2B,266.042,2.834,68,173.542,2.625,"SHOT NPS trail crew at work on the Grand Canyon North Rim (photo, very slow plain push), cut 2 frames before ""because"" [still photo] [v8 picture]",astra,-,y
+R09-16,R09_broll1,P2B,268.667,5.459,131,176.167,4.541,"SHOT Juneau, Alaska, from above (photo) [still photo] [v8 picture]",astra,-,y
+R09-17,R09_broll1,P3A,13.25,0.25,6,184.208,3.3,SHOT La Palma observatory over the cloud sea (time-lapse footage) [time-lapse] (suggested: wind over the cloud sea),astra,-,y
+R09-18,R09_broll1,P3A,88.16,0.243,6,190.993,8.0,SHOT pipetting robot in an automated lab (Pixabay footage) [real-time footage] (suggested: liquid-handler servo whirr and pipette clicks),astra,-,y
+R09-19,R09_broll1,P3A,105.29,0.248,6,202.498,10.6,"SHOT generated still of four specimens (battery, magnet, membrane, tile), light lands on each [still photo]",astra,-,y
+R09-19,R09_broll1,P3A,115.79,10.748,258,212.998,14.6,"SHOT dilution refrigerator photo, crane down its stages [still photo] (suggested: cryocooler pulse-tube chuff)",astra,-,y
+R09-20,R09_broll1,P3A,204.39,0.265,6,231.098,3.2,SHOT brain-implant speech decoding clip (Willett 2023) [archival / agency footage],astra,-,y
+R09-20,R09_broll1,P3A,207.55,3.425,82,234.258,6.5,"SHOT paralysed patient walking with a spinal implant (Lorach 2023) [archival / agency footage] (suggested: footsteps, walker)",astra,-,y
+R09-21,R09_broll1,P3B,0.0,0.0,0,244.0,12.6,"SHOT malaria-infected red blood cell, SEM still (held) [still photo]",astra,-,y
+R09-21,R09_broll1,P3B,12.58,12.58,302,256.58,3.0,"SHOT Debug footage: larval tray, adult emerging, cage of millions [real-time footage] (suggested: mosquito whine, water tray)",astra,-,y
+R09-21,R09_broll1,P3B,13.22,13.22,317,257.22,2.6,"graphic over the footage: ""14.4 million"" males counter runs (overlay on footage)",text lands (leave silent),-,y
+R09-22,R09_broll1,P3B,18.5,0.25,6,263.083,1.6,"SHOT release tube in a street (F09c) [real-time footage] (suggested: air puff, mosquitoes out)",astra,-,y
+R09-23,R09_broll1,P3B,45.8,0.258,6,268.175,2.3,SHOT children at school (Pixabay) [real-time footage],astra,-,y
+R09-24,R09_broll1,P3B,60.79,0.248,6,273.956,11.6,SHOT a busy clinic (Pixabay footage) [real-time footage],astra,-,y
+R09-25,R09_broll1,P3B,86.66,0.243,6,289.035,5.0,SHOT generated bedside still at 3 a.m. (phone screen in code) [still photo],astra,-,y
+R09-25,R09_broll1,P3B,86.7,0.283,7,289.075,0.4,graphic over the footage: parent's message appears on the phone,text lands (leave silent),-,y
+R09-25,R09_broll1,P3B,87.2,0.783,19,289.575,1.9,"graphic over the footage: replies arrive in Swahili, Hindi, Spanish",text lands (leave silent),-,y
+R09-26,R09_broll1,P3B,110.18,0.263,6,297.555,4.6,SHOT air-handling units on a roof (photo) [still photo] (suggested: HVAC hum),astra,-,y
+R09-27,R09_broll1,P3B,115.417,0.25,6,305.667,1.5,"SHOT 1931 NCI immunology lab photo (public domain), slow plain push [still photo] [v8 picture]",astra,-,y
+R09-27,R09_broll1,P3B,116.917,1.75,42,307.167,1.791,"SHOT 1931 NCI metabolism lab photo (public domain), slow plain push [still photo] [v8 picture]",astra,-,y
+R09-27,R09_broll1,P3B,118.708,3.541,85,308.958,3.334,SHOT EEG recording clip (Pixabay 40353) [real-time footage] [v8 picture],astra,-,y
+R09-28,R09_broll1,P3B,122.05,0.258,6,315.8,7.4,"SHOT endometriosis histology slide, slow push [still photo]",astra,-,y
+R10-01,R10_broll2,P3B,155.87,0.245,6,2.245,9.6,SHOT real angiogram and head CT (ring finds each lesion in code) [real-time footage],astra,-,y
+R10-01,R10_broll2,P3B,164.74,9.115,219,11.115,0.8,graphic over the footage: four medicine names land beside a spinning molecule,text lands (leave silent),-,y
+R10-01,R10_broll2,P3B,165.07,9.445,227,11.445,2.8,SHOT blood-pressure cuff clip [real-time footage] (suggested: cuff pump and release hiss),astra,-,y
+R10-02,R10_broll2,P3B,236.09,0.257,6,17.757,12.6,SHOT elderly people (Pixabay footage) [real-time footage],astra,-,y
+R10-03,R10_broll2,P4,5.0,0.25,6,33.875,4.6,SHOT power lines and plants clip [real-time footage],astra,-,y
+R10-04,R10_broll2,P4,40.08,0.247,6,41.955,8.0,SHOT generated gas-turbine campus still (heat shimmer in code) [still photo] (suggested: gas turbine roar),astra,-,y
+R10-04,R10_broll2,P4,48.08,8.247,198,49.955,3.2,SHOT thermal aerial of a gas plant stack (PBS Terra) [archival / agency footage] (suggested: turbine roar),astra,-,y
+R10-05,R10_broll2,P4,71.58,0.247,6,56.663,4.9,SHOT modern solar panel footage [real-time footage],astra,-,y
+R10-06,R10_broll2,P4,99.71,0.252,6,64.835,7.8,SHOT LUMI robot laying solar panels (Luminous Robotics footage) [real-time footage] (suggested: robot arm servo and panel set-down),astra,-,y
+R10-06,R10_broll2,P4,107.5,8.042,193,72.625,4.6,SHOT solar field footage [real-time footage],astra,-,y
+R10-07,R10_broll2,P4,120.17,0.253,6,80.712,6.2,SHOT sodium battery storage still (held) [still photo] (suggested: inverter hum),astra,-,y
+R10-08,R10_broll2,P4,131.67,0.253,6,90.42,2.0,"SHOT electric long-haul truck photo, slow push [still photo] (suggested: truck pass)",astra,-,y
+R10-08,R10_broll2,P4,133.71,2.293,55,92.46,3.0,SHOT humanoid robot carrying totes (GXO time-lapse) [time-lapse] (suggested: servo whirr),astra,-,y
+R10-09,R10_broll2,P4,169.96,0.252,6,98.96,5.1,SHOT transformer convoy (HappyWan clip) [generated clip] (suggested: heavy haul rumble),astra,-,y
+R10-09,R10_broll2,P4,175.08,5.372,129,104.08,5.5,SHOT solid-state transformer assembly line (HappyWan clip) [generated clip] (suggested: factory line),astra,-,y
+R10-09,R10_broll2,P4,180.62,10.912,262,109.62,1.9,SHOT pilotless helicopter stringing lines (HappyWan clip) [generated clip] (suggested: helicopter rotor),astra,-,y
+R10-10,R10_broll2,P4,189.42,0.253,6,115.003,7.4,"SHOT real wafer photo, slow push [still photo]",astra,-,y
+R10-10,R10_broll2,P4,191.93,2.763,66,117.513,1.4,"graphic over the footage: ""4,500x"" counts in over the wafer",text lands (leave silent),-,y
+R10-11,R10_broll2,P4,236.88,0.255,6,125.922,3.8,SHOT National Ignition Facility target bay clip [real-time footage],astra,-,y
+R10-11,R10_broll2,P4,240.67,4.045,97,129.712,2.5,SHOT sea footage [real-time footage],astra,-,y
+R10-11,R10_broll2,P4,243.17,6.545,157,132.212,2.4,SHOT lithium metal photo [still photo],astra,-,y
+R10-12,R10_broll2,P4,270.04,0.248,6,138.123,8.3,"SHOT ITER pit construction time-lapse [time-lapse] (suggested: cranes, construction)",astra,-,y
+R10-13,R10_broll2,P5,5.2,0.242,6,149.658,9.2,"SHOT tower going up, crew fitting facade panels [real-time footage] (suggested: construction)",astra,-,y
+R10-14,R10_broll2,P5,25.12,0.245,6,162.37,5.4,SHOT Jebel Ali port and free zone from the ISS [archival / agency footage],astra,-,y
+R10-15,R10_broll2,P5,36.67,0.253,6,171.253,7.5,SHOT 5-axis machining centre cutting a railway wheel [real-time footage] (suggested: machining),astra,-,y
+R10-15,R10_broll2,P5,44.2,7.783,187,178.783,4.1,SHOT technician wiring a control cabinet [real-time footage],astra,-,y
+R10-15,R10_broll2,P5,48.28,11.863,285,182.863,2.7,SHOT technicians [real-time footage],astra,-,y
+R10-16,R10_broll2,P5,69.33,0.247,6,189.08,10.9,SHOT housing estate construction site [real-time footage],astra,-,y
+R10-17,R10_broll2,P5,89.35,0.267,6,203.517,2.5,SHOT office workers [real-time footage],astra,-,y
+R10-17,R10_broll2,P5,91.83,2.747,66,205.997,3.9,"SHOT robot unloading a container [real-time footage] (suggested: robot servo, boxes)",astra,-,y
+R10-17,R10_broll2,P5,95.78,6.697,161,209.947,5.5,SHOT courier [real-time footage],astra,-,y
+R10-18,R10_broll2,P5,101.25,0.25,6,218.958,8.5,"SHOT a real neonatal unit: a nurse at an open incubator, shot through the incubator row (Pixabay 66598, real speed) [real-time footage] [v8 picture]",astra,-,y
+R10-19,R10_broll2,P5,109.75,0.25,6,230.958,6.0,SHOT steelworks [real-time footage] (suggested: industrial roar),astra,-,y
+R10-19,R10_broll2,P5,115.73,6.23,150,236.938,9.1,SHOT molten iron pour [real-time footage] (suggested: pour roar),astra,-,y
+R10-20,R10_broll2,P5,136.57,0.237,6,249.528,3.5,SHOT cement works [real-time footage],astra,-,y
+R10-21,R10_broll2,P5,154.55,0.258,6,256.55,12.1,SHOT modular chemical plant (HappyWan clip) [generated clip] (suggested: plant hum),astra,-,y
+R10-21,R10_broll2,P5,166.61,12.318,296,268.61,6.3,SHOT water [real-time footage],astra,-,y
+R10-22,R10_broll2,P5,190.22,0.262,6,278.428,8.2,SHOT Almeria greenhouses from the ISS / Landsat [archival / agency footage],astra,-,y
+R10-22,R10_broll2,P5,198.38,8.422,202,286.588,8.0,SHOT future coast (Midjourney still) [still photo],astra,-,y
+R10-22,R10_broll2,P5,206.34,16.382,393,294.548,4.2,SHOT robotic rail laying [real-time footage] (suggested: track machine),astra,-,y
+R10-22,R10_broll2,P5,210.51,20.552,493,298.718,4.8,SHOT shipyard [real-time footage],astra,-,y
+R10-22,R10_broll2,P5,215.28,25.322,608,303.488,5.5,SHOT shredded circuit boards [real-time footage] (suggested: shredder),astra,-,y
+R11-01,R11_broll3,P5,226.45,0.242,6,2.242,8.1,SHOT fermentation lab [real-time footage],astra,-,y
+R11-01,R11_broll3,P5,234.57,8.362,201,10.362,8.8,SHOT fermentation tanks [real-time footage],astra,-,y
+R11-01,R11_broll3,P5,243.36,17.152,412,19.152,1.6,SHOT cell culture [real-time footage],astra,-,y
+R11-01,R11_broll3,P5,245.0,18.792,451,20.792,3.2,SHOT cultured meat in a pan [real-time footage] (suggested: sizzle),astra,-,y
+R11-01,R11_broll3,P5,248.2,21.992,528,23.992,4.0,SHOT feedlot (F30) [real-time footage],astra,-,y
+R11-01,R11_broll3,P5,250.75,24.542,589,26.542,1.6,graphic over the footage: 80 battery cages appear (1 = a billion animals),text lands (leave silent),-,y
+R11-02,R11_broll3,P5,254.54,0.248,6,31.498,9.2,"SHOT sorghum in sun, drip irrigation [real-time footage] (suggested: drip)",astra,-,y
+R11-02,R11_broll3,P5,263.75,9.458,227,40.708,4.0,SHOT Artemis II launch [archival / agency footage] (suggested: rocket roar),astra,-,y
+R11-02,R11_broll3,P5,267.75,13.458,323,44.708,5.3,SHOT Orion and the Moon [archival / agency footage],astra,-,y
+R11-02,R11_broll3,P5,273.08,18.788,451,50.038,9.7,SHOT lunar south pole LRO mosaic [still photo],astra,-,y
+R11-03,R11_broll3,P5,291.52,0.27,6,63.27,3.3,SHOT RASSOR excavator test [archival / agency footage] (suggested: digging robot),astra,-,y
+R11-03,R11_broll3,P5,294.79,3.54,85,66.54,7.1,SHOT lunar mass driver (HappyWan clip) [generated clip] (suggested: coil launch),astra,-,y
+R11-03,R11_broll3,P5,301.87,10.62,255,73.62,5.5,SHOT tug and depot still [still photo],astra,-,y
+R11-04,R11_broll3,P6,68.48,0.23,6,82.605,4.3,SHOT street footage [real-time footage],astra,-,y
+R11-04,R11_broll3,P6,72.78,4.53,109,86.905,9.5,SHOT ocean current [real-time footage],astra,-,y
+R11-05,R11_broll3,P6,103.52,0.27,6,99.937,5.4,SHOT coral nursery [real-time footage],astra,-,y
+R11-05,R11_broll3,P6,108.96,5.71,137,105.377,9.9,"SHOT forestry machines chipping thinned wood [real-time footage] (suggested: forestry machine, chipper)",astra,-,y
+R11-05,R11_broll3,P6,118.9,15.65,376,115.317,8.2,SHOT 787 contrails [real-time footage] (suggested: jet pass),astra,-,y
+R11-05,R11_broll3,P6,127.09,23.84,572,123.507,3.3,SHOT Earth limb [archival / agency footage],astra,-,y
+R11-05,R11_broll3,P6,130.39,27.14,651,126.807,8.6,SHOT Pinatubo eruption column [archival / agency footage] (suggested: eruption rumble),astra,-,y
+R11-06,R11_broll3,P6,186.09,0.257,6,138.923,3.7,SHOT direct-air-capture fans (Midjourney still) [still photo] (suggested: fan wall hum),astra,-,y
+R11-06,R11_broll3,P6,189.75,3.917,94,142.583,5.2,SHOT basalt (photo) [still photo] (suggested: rain),astra,-,y
+R11-07,R11_broll3,P6,212.68,0.263,6,151.305,2.0,SHOT real crusher (supplied ERW footage) [real-time footage] (suggested: crusher),astra,-,y
+R11-07,R11_broll3,P6,213.27,0.853,20,151.895,0.4,"graphic over the footage: grind ladder step 1: the rock splits finer, surface count grows",text lands (leave silent),-,y
+R11-07,R11_broll3,P6,213.51,1.093,26,152.135,0.4,"graphic over the footage: grind ladder step 2: the rock splits finer, surface count grows",text lands (leave silent),-,y
+R11-07,R11_broll3,P6,213.87,1.453,35,152.495,0.4,"graphic over the footage: grind ladder step 3: the rock splits finer, surface count grows",text lands (leave silent),-,y
+R11-07,R11_broll3,P6,214.35,1.933,46,152.975,0.4,"graphic over the footage: grind ladder step 4: the rock splits finer, surface count grows",text lands (leave silent),-,y
+R11-08,R11_broll3,P6,239.97,0.262,6,156.803,2.0,SHOT quarry hauler tipping basalt (supplied footage) [real-time footage] (suggested: hauler tipping rock),astra,-,y
+R11-09,R11_broll3,P6,254.94,0.232,6,162.273,5.6,SHOT future quarry operation (Midjourney clip) [generated clip],astra,-,y
+R11-10,R11_broll3,P7,14.07,0.237,6,171.195,7.9,SHOT gas combined-cycle plant still (held) [still photo] (suggested: plant hum),astra,-,y
+R11-10,R11_broll3,P7,21.94,8.107,195,179.065,3.4,SHOT process skid photo [still photo],astra,-,y
+R11-10,R11_broll3,P7,25.38,11.547,277,182.505,2.5,SHOT ER-2 aircraft on the apron [archival / agency footage] (suggested: jet idle),astra,-,y
+R11-11,R11_broll3,P7,45.78,0.238,6,188.488,6.2,"SHOT morning produce market, Vietnam [real-time footage] (suggested: market bustle)",astra,-,y
+R11-12,R11_broll3,P7,67.72,0.262,6,198.22,4.4,SHOT lineman restoring power lines (photo) [still photo],astra,-,y
+R11-13,R11_broll3,P7,116.51,0.26,6,206.135,8.0,SHOT school / tutor footage [real-time footage],astra,-,y
+R11-14,R11_broll3,P7,137.03,0.238,6,217.613,10.0,SHOT sperm whales [real-time footage] (suggested: whale clicks),astra,-,y
+R11-14,R11_broll3,P7,147.06,10.268,246,227.643,1.8,SHOT far side of the Moon (EPIC) [still photo],astra,-,y
+R11-14,R11_broll3,P7,148.84,12.048,289,229.423,6.6,SHOT lunar crater radio telescope concept clip [generated clip],astra,-,y
+R11-14,R11_broll3,P7,155.41,18.618,447,235.993,3.3,SHOT Dextre robot arm on the ISS [archival / agency footage] (suggested: servo),astra,-,y
+R11-14,R11_broll3,P7,158.66,21.868,525,239.243,4.6,SHOT JWST WASP-39b spectrum visual [still photo],astra,-,y
+R11-15,R11_broll3,P7,207.63,0.255,6,247.338,6.59,SHOT another world (still) [still photo],astra,-,y
+R11-16,R11_broll3,P7,222.69,0.0,0,256.917,6.8,SHOT newborn [real-time footage],astra,-,y
+R11-17,R11_broll3,P7,229.5,0.25,6,267.208,4.417,"SHOT a city crowd walking at sunset past park railings (p7/crowd_84973, real time), L147 ""share in what the machines produce"" [real-time footage] [v8 picture]",astra,-,y
+R11-18,R11_broll3,P7,233.91,0.243,6,275.118,1.757,SHOT European Parliament voting (photo) [still photo],astra,-,y
+R12-01,R12_bursts1,P2A,97.41666666666667,0.333,8,2.333,0.0,the burst cuts in (first frame of the burst): no tick,text lands (leave silent),-,y
+R12-01,R12_bursts1,P2A,97.95833333333333,0.875,21,2.875,0.1,"tick 1 of 6: change of picture; gain 0.22 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,98.375,1.292,31,3.292,0.1,"tick 2 of 6: change of picture; gain 0.265 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,98.83333333333333,1.75,42,3.75,0.1,"tick 3 of 6: change of picture; gain 0.346 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,99.20833333333333,2.125,51,4.125,0.1,"tick 4 of 6: change of picture; gain 0.452 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,99.5,2.417,58,4.417,0.1,"tick 5 of 6: change of picture; gain 0.578 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,99.83333333333333,2.75,66,4.75,0.1,"tick 6 of 6: change of picture; gain 0.72 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-01,R12_bursts1,P2A,100.45833333333333,3.375,81,5.375,0.0,"hand-off to the Earth (the last change): no tick, and nothing after it",text lands (leave silent),-,y
+R12-02,R12_bursts1,P7,235.66666666666666,0.25,6,8.875,0.0,the chamber irises into the circle (12 frames): no tick,text lands (leave silent),-,y
+R12-02,R12_bursts1,P7,236.16666666666666,0.75,18,9.375,0.1,"tick 1 of 23: change of picture; gain 0.72 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.25,0.833,20,9.458,0.1,"tick 2 of 23: change of picture; gain 0.686 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.33333333333334,0.917,22,9.542,0.1,"tick 3 of 23: change of picture; gain 0.653 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.41666666666666,1.0,24,9.625,0.1,"tick 4 of 23: change of picture; gain 0.621 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.5,1.083,26,9.708,0.1,"tick 5 of 23: change of picture; gain 0.59 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.58333333333334,1.167,28,9.792,0.1,"tick 6 of 23: change of picture; gain 0.56 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.66666666666666,1.25,30,9.875,0.1,"tick 7 of 23: change of picture; gain 0.53 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.75,1.333,32,9.958,0.1,"tick 8 of 23: change of picture; gain 0.501 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.83333333333334,1.417,34,10.042,0.1,"tick 9 of 23: change of picture; gain 0.474 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,236.91666666666666,1.5,36,10.125,0.1,"tick 10 of 23: change of picture; gain 0.447 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.0,1.583,38,10.208,0.1,"tick 11 of 23: change of picture; gain 0.421 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.08333333333334,1.667,40,10.292,0.1,"tick 12 of 23: change of picture; gain 0.397 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.16666666666666,1.75,42,10.375,0.1,"tick 13 of 23: change of picture; gain 0.373 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.25,1.833,44,10.458,0.1,"tick 14 of 23: change of picture; gain 0.351 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.33333333333334,1.917,46,10.542,0.1,"tick 15 of 23: change of picture; gain 0.33 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.45833333333334,2.042,49,10.667,0.1,"tick 16 of 23: change of picture; gain 0.31 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.58333333333334,2.167,52,10.792,0.1,"tick 17 of 23: change of picture; gain 0.291 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.70833333333334,2.292,55,10.917,0.1,"tick 18 of 23: change of picture; gain 0.274 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.83333333333334,2.417,58,11.042,0.1,"tick 19 of 23: change of picture; gain 0.259 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,237.95833333333334,2.542,61,11.167,0.1,"tick 20 of 23: change of picture; gain 0.245 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,238.08333333333334,2.667,64,11.292,0.1,"tick 21 of 23: change of picture; gain 0.234 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,238.20833333333334,2.792,67,11.417,0.1,"tick 22 of 23: change of picture; gain 0.225 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,238.375,2.958,71,11.583,0.1,"tick 23 of 23: change of picture; gain 0.22 (linear, on the reference tick's level)",astra,burst_tick_v1,y
+R12-02,R12_bursts1,P7,238.625,3.208,77,11.833,0.0,the coin (238.625): its own Astra Foley; nothing at or after this frame,text lands (leave silent),-,y

@@ -111,6 +111,7 @@ V8_CHANGED = [
 # Shots = the spotting's broll rows (+ the cold open's three footage shots before its Foley segment at 23.6 s). Picture: the v7 film,
 # except the shots that changed in v8 (rendered from the current code at 960x540 into review/astra/v8_graphics/spans/).
 BROLL_EXCLUDE = {**{k: v for k, v in EXCLUDE.items() if k != 'OPENING'}, 'OPENING': [(23.6, 1e9, 'cold open Foley segment (designed) from 23.6')],
+                 'P2A': [(97.0, 100.42, 'catastrophe burst (BURSTS pass)')],
                  'P7': [(238.6, 1e9, 'Astra coin'), (235.667, 238.6, 'reversed burst (BURSTS pass)'), (214.22, 222.69, 'the close: the dawn render, music only')]}
 BROLL_EXTRA = [('OPENING', 10.5, 2.375, 'a real office at work, real time (Pixabay 38919, v8: real speed)', 'real-time footage'),
                ('OPENING', 12.875, 3.833, 'control room, P1-003 (generated clip, slow 2.5D)', 'generated clip'),
@@ -120,7 +121,11 @@ BROLL_V8 = {
     ('P3B', 115.42): [(115.417, 116.917, '1931 NCI immunology lab photo (public domain), slow plain push', 'still photo'),
                       (116.917, 118.708, '1931 NCI metabolism lab photo (public domain), slow plain push', 'still photo'),
                       (118.708, 122.042, 'EEG recording clip (Pixabay 40353)', 'real-time footage')],
-    ('P5', 101.26): [(101.26, 109.76, 'a real neonatal unit: a nurse at an open incubator, shot through the incubator row (Pixabay 66598, real speed)', 'real-time footage')],
+    ('P2B', 263.45): [(263.458, 266.042, 'preschool: a teacher and children playing on the floor (Pixabay 185023, real time), under "Anyone who wants a job is guaranteed one,"', 'real-time footage'),
+                      (266.042, 268.667, 'NPS trail crew at work on the Grand Canyon North Rim (photo, very slow plain push), cut 2 frames before "because"', 'still photo'),
+                      (268.667, 273.208, 'Juneau, Alaska, from above (photo)', 'still photo')],
+    ('P7', 229.52): [(229.5, 233.917, 'a city crowd walking at sunset past park railings (p7/crowd_84973, real time), L147 "share in what the machines produce"', 'real-time footage')],
+    ('P5', 101.26): [(101.25, 109.75, 'a real neonatal unit: a nurse at an open incubator, shot through the incubator row (Pixabay 66598, real speed)', 'real-time footage')],
 }
 BROLL_KIND = [(r'photo|\bstill\b|mosaic|\bSEM\b|histology|slide, slow push|EPIC|spectrum visual', 'still photo'),
               (r'time-lapse', 'time-lapse'), (r'HappyWan|Midjourney clip|concept clip|generated', 'generated clip'),
@@ -157,7 +162,7 @@ def broll_segments(ev):
             for ea, eb, _ in BROLL_EXCLUDE.get(sec, []):
                 if ea < b0 <= eb + 0.25 and ea >= b - 1e-6: b0 = min(b0, ea)
                 if eb > a0 and eb <= a + 1e-6: a0 = max(a0, eb)
-            if cur and a0 - cur['b'] < 1.5: cur['b'] = max(cur['b'], b0); cur['shots'].append(x)
+            if cur and a0 - cur['b'] < 1.5 and x['v8'] == cur['shots'][-1]['v8']: cur['b'] = max(cur['b'], b0); cur['shots'].append(x)   # v8 shots: own segment (own picture)
             else: cur = dict(section=sec, a=a0, b=b0, shots=[x]); out.append(cur)
     for sg in out:
         sg['a'] = round(round(sg['a'] * FPS) / FPS, 4); sg['b'] = round(round(sg['b'] * FPS) / FPS, 4)
@@ -171,8 +176,12 @@ def broll_segments(ev):
 # ---------------------------------------------------------------- BURSTS pass: the payoff bursts B2 and B3 (docs/v8/payoffs_plan.md)
 # Tick times = every change of picture inside the burst, measured on the span renders of the current code (no tick on the first frame;
 # B2: none on the last change, the hand-off to the Earth; B3: none on the iris; the coin's Foley starts at 238.625). Gains as the plan.
-BURSTS = [dict(section='P2A', a=2330 / FPS, b=2417 / FPS, label='B2 catastrophe burst (P2-010a, Catastrophe.tsx SHOTS; hand-off to the Earth at 100.417)', ticks=[], gain='rising'),
-          dict(section='P7', a=5650 / FPS, b=5727 / FPS, label='B3 reversed burst at the close (P7-027a, Close.tsx IRIS, HOLDS_REV, COIN_AT)', ticks=[], gain='falling')]
+BURSTS = [dict(section='P2A', a=2330 / FPS, b=2417 / FPS, label='B2 catastrophe burst (P2-010a, Catastrophe.tsx SHOTS; hand-off to the Earth at 100.458)', gain='rising',
+               ticks=[f / FPS for f in (2351, 2361, 2372, 2381, 2388, 2396)],
+               silent=[(2338 / FPS, 'the burst cuts in (first frame of the burst): no tick'), (2411 / FPS, 'hand-off to the Earth (the last change): no tick, and nothing after it')]),
+          dict(section='P7', a=5650 / FPS, b=5727 / FPS, label='B3 reversed burst at the close (P7-027a, Close.tsx IRIS 12 f, HOLDS_REV, COIN_AT 238.625)', gain='falling',
+               ticks=[f / FPS for f in list(range(5668, 5697, 2)) + [5699, 5702, 5705, 5708, 5711, 5714, 5717, 5721]],
+               silent=[(5656 / FPS, 'the chamber irises into the circle (12 frames): no tick'), (5727 / FPS, 'the coin (238.625): its own Astra Foley; nothing at or after this frame')])]
 
 # ---------------------------------------------------------------- classification
 EL_IDS = {'paper_slide', 'hl_stroke', 'highlighter', 'stamp', 'stamp_run', 'pen_sign', 'pen_write', 'paper_riffle', 'type_soft', 'phone_tap'}
@@ -321,7 +330,7 @@ def plan():
     add(bs, 'bursts', 'BURSTS')
     for sg in S:                              # picture: a span render of the current code when one covers the segment
         sp = span_for(sg['section'], sg['a'], sg['b'])
-        if sp and 'render' not in sg: sg['render'] = sp[1].relative_to(ROOT).as_posix()
+        if sp: sg['render'] = sp[1].relative_to(ROOT).as_posix()
     # number reels R01.. and segments <reel>-<k>; parts of <= PART_MAX_S for the returned audio
     for i, r in enumerate(reels, 1):
         r['id'] = f'R{i:02d}_{r["reel"]}'
@@ -484,17 +493,20 @@ def zips(batch='PART1'):
     groups = [g for g in groups if g]
     left = [r for r in p1 if not any(r in g for g in groups)]
     if left: groups.append(left)
+    br = [[r] for r in reels if r['batch'] == 'BROLL']
+    n2 = len(groups) + 1; n7 = n2 + 1; nb = n7 + len(br)
     if batch == 'PART1':
         todo = list(enumerate(groups, 1))
         for z in ROOT.glob('review/astra/v8_graphics_part[1-5].zip'): z.unlink()
-    else:
-        todo = [(len(groups) + 1, [r for r in reels if r['batch'] == 'PART2'])]
-    n_all = len(groups) + 1
+    elif batch == 'PART2': todo = [(n2, [r for r in reels if r['batch'] == 'PART2'])]
+    elif batch == 'BROLL': todo = [(n7 + i, g) for i, g in enumerate(br)]
+    else: todo = [(nb, [r for r in reels if r['batch'] == 'BURSTS'])]
+    n_all = nb
     for i, g in todo:
         zp = ROOT / f'review/astra/v8_graphics_part{i}.zip'; top = f'v8_graphics_part{i}'
         parts = [f"{r['id']}_part{p}.wav" for r in g for p in range(1, r['parts'] + 1)]
         (SCR / 'RUN_THIS_PART.txt').write_text(
-            f"Zip {i} of {n_all} of the v8 motion-graphics Foley ({'PART 2: the shots that changed in v8, cut from the v8 renders' if batch == 'PART2' else 'PART 1'}).\n"
+            f"Zip {i} of {n_all} of the v8 Astra Foley ({dict(PART1='PART 1: motion graphics', PART2='PART 2: the motion graphics that changed in v8, rendered from the current code', BROLL='B-ROLL AMBIENCE: quiet documentary sound under the real footage', BURSTS='BURSTS: the payoff burst ticks; the reference tick burst_tick_v1.mp3 is in this folder')[batch]}).\n"
             f"Follow MASTER_PROMPT.txt in this folder for these reels ONLY: {', '.join(r['id'] for r in g)} "
             f"({sum(r['length_s'] for r in g):.1f} s of reel, {sum(len(r['segments']) for r in g)} segments).\n"
             f"The CSVs and the prompt cover every reel of the film; ignore the rows and sections for reels that are not in this zip.\n"
@@ -504,6 +516,7 @@ def zips(batch='PART1'):
             z.write(SCR / 'RUN_THIS_PART.txt', f'{top}/RUN_THIS_PART.txt')
             for f in common: z.write(f, f'{top}/{f.name}')
             for r in g: z.write(OUT / f"{r['id']}.mp4", f"{top}/{r['id']}.mp4")
+            if batch == 'BURSTS': z.write(ROOT / 'sfx/burst_tick_v1.mp3', f'{top}/burst_tick_v1.mp3')
         if zp.stat().st_size > 25e6: print('WARNING: over 25 MB:', zp.name)
         print(zp.name, round(zp.stat().st_size / 1e6, 2), 'MB', [r['id'] for r in g], round(sum(r['length_s'] for r in g), 1), 's', len(parts), 'audio files')
 
@@ -511,7 +524,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     while '--picture' in a:                    # --picture SECTION=path (repeatable): cut that section from this render instead
         i = a.index('--picture'); k, v = a[i + 1].split('=', 1); PICTURE[k] = v; del a[i:i + 2]
-    cmd = a[0]; batch = 'PART2' if 'part2' in a[1:] else 'PART1'; rest = [x for x in a[1:] if x not in ('part1', 'part2')]
+    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS'}
+    cmd = a[0]; batch = next((B[x] for x in a[1:] if x in B), 'PART1'); rest = [x for x in a[1:] if x not in B]
     if cmd == 'plan': plan()
     elif cmd == 'words': words()
     elif cmd == 'build': build(batch, rest[0] if rest else None)

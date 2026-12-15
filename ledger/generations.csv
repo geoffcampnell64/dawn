@@ -399,3 +399,8 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,SFX-hl_sweep_18,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.8 s),20,pending
 2026-12-15,SFX-hl_sweep_26,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.6 s),29,pending
 2026-12-15,SFX-marker_write,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.6 s),18,pending
+2026-12-15,ST-CROSS-1,elevenlabs-api,music_v2_5,ST-CROSS-1.json (12 s),no cost header,pending
+2026-12-15,ST-RISK-A,elevenlabs-api,music_v2_5,ST-RISK-A.json (13 s),no cost header,pending
+2026-12-15,ST-RISK-LAND,elevenlabs-api,music_v2_5,ST-RISK-LAND.json (10 s),no cost header,pending
+2026-12-15,ST-DAWN-ANSWER,elevenlabs-api,music_v2_5,ST-DAWN-ANSWER.json (12 s),no cost header,pending
+2026-12-15,ST-HUMAN,elevenlabs-api,music_v2_5,ST-HUMAN.json (12 s),no cost header,pending
