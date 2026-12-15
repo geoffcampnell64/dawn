@@ -472,3 +472,4 @@
 19:41 hourly: runner up, queue empty, no new failures; disk 3.3 GB free (no stale bundles or chunks)
 20:40 hourly: runner checked, queue empty, no new failures
 21:11 v8: 12 section jobs queued (b01-b12); v7 master deleted (Geoff OK'd at render start); FILM_v8 job stays staged until the music arc is final
+21:11:28 start b01_OPENING_v19
