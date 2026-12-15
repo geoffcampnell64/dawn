@@ -35,12 +35,22 @@ const VidPanel: React.FC<{p: P; at: number; s: number}> = ({p, at}) => {
 };
 const GAP = 1150, PW = 1000, PH = 560, Y0 = 100;            // rail + dates end above y 880 (G9)
 const VMIN = 40, VPK = 650, LEAD = 0.55;                                // px/s at each card (never 0); the drift-in from the left (x GAP)
-const PAUSE = [0.2, 0.2, 0.1, -0.3, 0.55, 0.5];               // each card's pause centre, s after its word (v03): evens the gaps
-/** the camera's rail position (px) at v03 time s; s0 = the shot's first frame. Speed = VMIN + one raised-cosine bump per gap. */
+/** the camera's rail position (px) at v03 time s; s0 = the shot's first frame.
+ * v8 (Geoff, 15 Dec: "by the time we finish talking about something, it's already fully slid basically off the screen ... it's in
+ * frame for almost the entire time we're talking about it"): each card is centred from just before its word (ARRIVE) until the
+ * camera has to leave for the next one, drifting at VMIN (never a dead stop); the move to the next card happens only in the last
+ * MOVE s before that card's word (shorter where the gap is short), on the same raised-cosine speed bump as before. */
+const ARRIVE = 0.35, MOVE = 2.2, MOVE_MIN = 1.5;
 export const camX = (s: number, s0: number, map: (x: number) => number = (x) => x) => {
-  const C = PANELS.map((p, i) => map(p.t + PAUSE[i]));
-  const a0 = Math.min(s0, C[0] - 0.5), lead = Math.min(GAP * LEAD, (VPK + VMIN) / 2 * (C[0] - a0));   // the drift-in never outruns VPK
-  const keys: [number, number][] = [[a0, -lead], ...C.map((c, i) => [c, i * GAP] as [number, number])];
+  const A = PANELS.map((p) => map(p.t - ARRIVE));
+  const keys: [number, number][] = [];
+  A.forEach((a, i) => {
+    const next = A[i + 1], mv = next === undefined ? 0 : Math.max(MOVE_MIN, Math.min(MOVE, 0.55 * (next - a)));
+    const leave = next === undefined ? a + 4 : next - mv, H = leave - a;
+    keys.push([a, i * GAP - VMIN * H / 2], [leave, i * GAP + VMIN * H / 2]);
+  });
+  const a0 = Math.min(s0, A[0] - 0.5), lead = Math.min(GAP * LEAD, (VPK + VMIN) / 2 * (A[0] - a0));   // the drift-in from the left
+  keys.unshift([a0, keys[0][1] - lead]);
   if (s >= keys[keys.length - 1][0]) return keys[keys.length - 1][1] + VMIN * (s - keys[keys.length - 1][0]);
   if (s <= keys[0][0]) return keys[0][1] - VMIN * (keys[0][0] - s);
   let k = 0; while (s > keys[k + 1][0]) k++;
