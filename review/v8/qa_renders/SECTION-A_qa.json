@@ -1,6 +1,6 @@
 {
  "section": "SECTION-A",
- "video": "renders/P1/SECTION-A_v18.mp4",
+ "video": "renders/P1/SECTION-A_v19.mp4",
  "stats": {
   "frames": 4005,
   "fps": 24.0,
@@ -27,9 +27,9 @@
    3671,
    3914
   ],
-  "median_diff": 0.43410491943359375
+  "median_diff": 0.3243827223777771
  },
- "n_flags": 26,
+ "n_flags": 25,
  "n_allowed": 8,
  "flags": [
   {
@@ -144,14 +144,14 @@
   },
   {
    "type": "stutter",
-   "label": "stutter_alternating",
-   "frame": 1250,
-   "start_s": 52.083,
-   "end_s": 54.083,
-   "detail": "period 2.5 frames, regularity 0%, 3 holds over 2.00s",
+   "label": "stutter_dup_frames",
+   "frame": 1360,
+   "start_s": 56.667,
+   "end_s": 58.667,
+   "detail": "period 16.0 frames, regularity 0%, 3 holds over 2.00s",
    "id": "SECTION-A_F11",
    "allowed": null,
-   "strip": "SECTION-A_F11_stutter_alternating.jpg"
+   "strip": "SECTION-A_F11_stutter_dup_frames.jpg"
   },
   {
    "type": "jerk",
@@ -189,9 +189,9 @@
   {
    "type": "stutter",
    "label": "stutter_alternating",
-   "frame": 2053,
-   "start_s": 85.542,
-   "end_s": 87.583,
+   "frame": 2052,
+   "start_s": 85.5,
+   "end_s": 87.542,
    "detail": "period 1.0 frames, regularity 67%, 4 holds over 2.04s",
    "id": "SECTION-A_F15",
    "allowed": null,
@@ -200,9 +200,9 @@
   {
    "type": "jerk",
    "label": "motion_jump",
-   "frame": 2071,
-   "start_s": 86.292,
-   "end_s": 86.333,
+   "frame": 2070,
+   "start_s": 86.25,
+   "end_s": 86.292,
    "detail": "5.0 px/frame vs local median 1.4",
    "id": "SECTION-A_F16",
    "allowed": null,
@@ -211,24 +211,24 @@
   {
    "type": "jerk",
    "label": "motion_jump",
-   "frame": 2086,
-   "start_s": 86.917,
-   "end_s": 86.958,
-   "detail": "7.2 px/frame vs local median 1.4",
+   "frame": 2085,
+   "start_s": 86.875,
+   "end_s": 86.917,
+   "detail": "5.0 px/frame vs local median 0.0",
    "id": "SECTION-A_F17",
    "allowed": null,
    "strip": "SECTION-A_F17_motion_jump.jpg"
   },
   {
-   "type": "stutter",
-   "label": "stutter_alternating",
-   "frame": 2126,
-   "start_s": 88.583,
-   "end_s": 90.625,
-   "detail": "period 2.0 frames, regularity 100%, 4 holds over 2.04s",
+   "type": "freeze",
+   "label": "freeze",
+   "frame": 2099,
+   "start_s": 87.458,
+   "end_s": 88.75,
+   "detail": "32 identical frames (1.33s) in moving shot",
    "id": "SECTION-A_F18",
    "allowed": null,
-   "strip": "SECTION-A_F18_stutter_alternating.jpg"
+   "strip": "SECTION-A_F18_freeze.jpg"
   },
   {
    "type": "jerk",
@@ -244,24 +244,13 @@
   {
    "type": "freeze",
    "label": "freeze",
-   "frame": 2173,
-   "start_s": 90.542,
-   "end_s": 91.25,
-   "detail": "18 identical frames (0.75s) in moving shot",
+   "frame": 2169,
+   "start_s": 90.375,
+   "end_s": 91.5,
+   "detail": "28 identical frames (1.17s) in moving shot",
    "id": "SECTION-A_F20",
    "allowed": null,
    "strip": "SECTION-A_F20_freeze.jpg"
-  },
-  {
-   "type": "jerk",
-   "label": "motion_jump",
-   "frame": 2198,
-   "start_s": 91.583,
-   "end_s": 91.625,
-   "detail": "11.0 px/frame vs local median 3.6",
-   "id": "SECTION-A_F21",
-   "allowed": null,
-   "strip": "SECTION-A_F21_motion_jump.jpg"
   },
   {
    "type": "audio_dropout",
@@ -270,9 +259,9 @@
    "start_s": 94.34,
    "end_s": 94.783,
    "detail": "0.44s digital silence",
-   "id": "SECTION-A_F22",
+   "id": "SECTION-A_F21",
    "allowed": null,
-   "strip": "SECTION-A_F22_dropout.jpg"
+   "strip": "SECTION-A_F21_dropout.jpg"
   },
   {
    "type": "audio_level_jump",
@@ -281,9 +270,9 @@
    "start_s": 97.75,
    "end_s": 97.85,
    "detail": "-16 dB in 100 ms (-22 -> -36 dBFS sustained)",
-   "id": "SECTION-A_F23",
+   "id": "SECTION-A_F22",
    "allowed": null,
-   "strip": "SECTION-A_F23_level_jump.jpg"
+   "strip": "SECTION-A_F22_level_jump.jpg"
   },
   {
    "type": "audio_dropout",
@@ -292,9 +281,9 @@
    "start_s": 102.78,
    "end_s": 104.125,
    "detail": "1.34s digital silence",
-   "id": "SECTION-A_F24",
+   "id": "SECTION-A_F23",
    "allowed": null,
-   "strip": "SECTION-A_F24_dropout.jpg"
+   "strip": "SECTION-A_F23_dropout.jpg"
   },
   {
    "type": "audio_dropout",
@@ -303,9 +292,9 @@
    "start_s": 110.713,
    "end_s": 111.074,
    "detail": "0.36s digital silence",
-   "id": "SECTION-A_F25",
+   "id": "SECTION-A_F24",
    "allowed": null,
-   "strip": "SECTION-A_F25_dropout.jpg"
+   "strip": "SECTION-A_F24_dropout.jpg"
   },
   {
    "type": "stutter",
@@ -314,9 +303,9 @@
    "start_s": 123.875,
    "end_s": 127.167,
    "detail": "period 1.5 frames, regularity 100%, 23 holds over 3.29s",
-   "id": "SECTION-A_F26",
+   "id": "SECTION-A_F25",
    "allowed": "designed crescendo",
-   "strip": "SECTION-A_F26_stutter_alternating.jpg"
+   "strip": "SECTION-A_F25_stutter_alternating.jpg"
   },
   {
    "type": "jerk",
@@ -325,9 +314,9 @@
    "start_s": 124.375,
    "end_s": 124.417,
    "detail": "14.9 px/frame vs local median 0.0",
-   "id": "SECTION-A_F27",
+   "id": "SECTION-A_F26",
    "allowed": null,
-   "strip": "SECTION-A_F27_motion_jump.jpg"
+   "strip": "SECTION-A_F26_motion_jump.jpg"
   },
   {
    "type": "audio_dropout",
@@ -336,9 +325,9 @@
    "start_s": 125.831,
    "end_s": 127.217,
    "detail": "1.39s digital silence",
-   "id": "SECTION-A_F28",
+   "id": "SECTION-A_F27",
    "allowed": "designed crescendo",
-   "strip": "SECTION-A_F28_dropout.jpg"
+   "strip": "SECTION-A_F27_dropout.jpg"
   },
   {
    "type": "jerk",
@@ -347,9 +336,9 @@
    "start_s": 139.417,
    "end_s": 139.458,
    "detail": "11.4 px/frame vs local median 0.5",
-   "id": "SECTION-A_F29",
+   "id": "SECTION-A_F28",
    "allowed": "designed crescendo",
-   "strip": "SECTION-A_F29_motion_jump.jpg"
+   "strip": "SECTION-A_F28_motion_jump.jpg"
   },
   {
    "type": "stutter",
@@ -358,9 +347,9 @@
    "start_s": 148.958,
    "end_s": 151.5,
    "detail": "period 14.5 frames, regularity 0%, 5 holds over 2.54s",
-   "id": "SECTION-A_F30",
+   "id": "SECTION-A_F29",
    "allowed": "designed crescendo",
-   "strip": "SECTION-A_F30_stutter_dup_frames.jpg"
+   "strip": "SECTION-A_F29_stutter_dup_frames.jpg"
   },
   {
    "type": "audio_dropout",
@@ -369,9 +358,9 @@
    "start_s": 152.58,
    "end_s": 152.964,
    "detail": "0.38s digital silence",
-   "id": "SECTION-A_F31",
+   "id": "SECTION-A_F30",
    "allowed": "designed crescendo",
-   "strip": "SECTION-A_F31_dropout.jpg"
+   "strip": "SECTION-A_F30_dropout.jpg"
   },
   {
    "type": "jerk",
@@ -380,9 +369,9 @@
    "start_s": 156.333,
    "end_s": 156.375,
    "detail": "5.0 px/frame vs local median 0.0",
-   "id": "SECTION-A_F32",
+   "id": "SECTION-A_F31",
    "allowed": "designed crescendo",
-   "strip": "SECTION-A_F32_motion_jump.jpg"
+   "strip": "SECTION-A_F31_motion_jump.jpg"
   },
   {
    "type": "jerk",
@@ -391,9 +380,9 @@
    "start_s": 157.5,
    "end_s": 157.542,
    "detail": "8.0 px/frame vs local median 2.1",
-   "id": "SECTION-A_F33",
+   "id": "SECTION-A_F32",
    "allowed": "designed crescendo",
-   "strip": "SECTION-A_F33_motion_jump.jpg"
+   "strip": "SECTION-A_F32_motion_jump.jpg"
   },
   {
    "type": "jerk",
@@ -402,9 +391,9 @@
    "start_s": 158.042,
    "end_s": 158.083,
    "detail": "3.0 px/frame vs local median 0.0",
-   "id": "SECTION-A_F34",
+   "id": "SECTION-A_F33",
    "allowed": "designed crescendo",
-   "strip": "SECTION-A_F34_motion_jump.jpg"
+   "strip": "SECTION-A_F33_motion_jump.jpg"
   }
  ]
 }
