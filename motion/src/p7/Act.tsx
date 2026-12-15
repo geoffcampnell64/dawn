@@ -49,7 +49,7 @@ const Steps: React.FC<{on: 'inform' | 'vote' | 'write'; o: number}> = ({on, o}) 
 );
 
 // ======================= inform: a representative's public record, read row by row (a pen-tip cursor; each row's stance marked)
-const ROWS: [string, string][] = [['Treaty: rivals verify each other\'s AI chips', 'for'], ['Permitting and grid reform', 'undecided'], ['Sharing the gains from AI before 2030', 'no plan stated']];
+const ROWS: [string, string][] = [['Treaty: rivals verify each other\'s AI chips', 'for'], ['Permitting and grid reform', 'undecided'], ['Keeping AI under human control', 'no plan stated'], ['Sharing the gains from AI before 2030', 'no plan stated']];   // v8: control row added (Geoff, 15 Dec)
 export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
   const t = useT(at);
   const span = Math.max(1.6, end - at);
@@ -67,7 +67,7 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
             <div style={{fontFamily: F_MACHINE, fontSize: 20, color: '#7A6656', marginTop: 4}}>public record · votes and statements</div></div>
         </div>
         {ROWS.map(([q, a], i) => { const r = row(i), shown = fade(t, r, r + 0.3), read = t >= r + 0.15;
-          return <div key={q} style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 48px', height: 128, borderBottom: '1px solid #D8CABA',
+          return <div key={q} style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 48px', height: ROWS.length > 3 ? 104 : 128, borderBottom: '1px solid #D8CABA',
             background: i === cur ? 'rgba(228,108,38,0.10)' : 'transparent'}}>
             <div style={{fontFamily: F_NARRATOR, fontWeight: 300, fontStretch: '112%', fontSize: 34, color: INK}}>{q}</div>
             <div style={{fontFamily: F_MACHINE, fontSize: 26, color: a === 'for' ? '#2E6B3A' : EMB.red, opacity: read ? shown : 0, border: `2px solid currentColor`, padding: '4px 14px', borderRadius: 4}}>{a}</div>
