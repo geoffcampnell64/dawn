@@ -243,5 +243,10 @@
   "id": "hl_sweep_26",
   "prompt": "A single chisel-tip highlighter pen drawn steadily across a sheet of paper on a wooden desk: soft felt-tip drag with a faint squeak, one continuous stroke from start to finish, close-miked, dry, no room sound, clean silence after. The stroke lasts about 2.6 seconds.",
   "duration_s": 2.6
+ },
+ {
+  "id": "marker_write",
+  "prompt": "A fat black permanent marker writing one word in quick capital letters on a sheet of paper lying on a desk: short squeaky felt-tip strokes, eleven letters in about one second, close-miked, dry room, clean silence after.",
+  "duration_s": 1.6
  }
 ]

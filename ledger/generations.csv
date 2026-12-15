@@ -398,3 +398,4 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-15,SFX-hl_sweep_12,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.2 s),13,pending
 2026-12-15,SFX-hl_sweep_18,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.8 s),20,pending
 2026-12-15,SFX-hl_sweep_26,elevenlabs-api,eleven_text_to_sound_v3,light foley (2.6 s),29,pending
+2026-12-15,SFX-marker_write,elevenlabs-api,eleven_text_to_sound_v3,light foley (1.6 s),18,pending

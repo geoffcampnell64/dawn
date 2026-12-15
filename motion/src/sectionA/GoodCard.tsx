@@ -10,12 +10,13 @@
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
 import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource/permanent-marker/400.css';
 import {easeInOut, F_NARRATOR, FPS} from '../lib/theme';
 import {HandHighlight} from '../lib/handHighlight';
 import {compClock} from './warpA';
 
 const fontWait = delayRender('newsreader roman');
-Promise.all(['400 32px "Newsreader Variable"', '600 32px "Newsreader Variable"', 'italic 400 32px "Newsreader Variable"'].map((f) => document.fonts.load(f)))
+Promise.all(['400 32px "Newsreader Variable"', '600 32px "Newsreader Variable"', 'italic 400 32px "Newsreader Variable"', '400 80px "Permanent Marker"'].map((f) => document.fonts.load(f)))
   .then(() => continueRender(fontWait), () => continueRender(fontWait));
 
 const SERIF = '"Newsreader Variable", Georgia, serif';
@@ -27,8 +28,8 @@ const wG = compClock('A18-good');
 const CAM: Cam[] = [
   {t: 0, x: 575, y: 300, k: 1.30}, {t: wG(2.6), x: 575, y: 330, k: 1.38},       // the title and byline: "1965 ... I. J. Good"
   {t: wG(3.9), x: 575, y: 905, k: 1.62}, {t: wG(6.4), x: 575, y: 915, k: 1.70},     // down to the passage before "intelligence"
-  {t: wG(8.6), x: 575, y: 990, k: 1.66}, {t: wG(10.3), x: 575, y: 1000, k: 1.70},  // "the last invention", under "singularity"
-];
+  {t: wG(7.6), x: 575, y: 995, k: 1.60}, {t: wG(8.8), x: 575, y: 1030, k: 1.50}, {t: wG(10.3), x: 575, y: 1032, k: 1.52},  // ease back so the
+];                                                                                  // whole passage and the word under it fit above y 880
 const HL0 = wG(4.30), HL1 = wG(4.30 + 1.25);
 // v8 (Geoff 15 Dec: "when we have the paper about the singularity, could we render the word singularity in big text on theme"):
 // on "singularity" the page dims and the word is set large in the film's title type (Archivo, wide, heavy), held to the cut.
@@ -74,20 +75,23 @@ export const GoodCard: React.FC = () => {
           there would then unquestionably be an <Hl p={hl}>“intelligence explosion,”</Hl> and the intelligence of man would be left far behind.
           Thus the first ultraintelligent machine is the last invention that man need ever make, provided that the machine is docile enough to
           tell us how to keep it under control.</div>
+        {/* v8 (Geoff 15 Dec): SINGULARITY handwritten on the page in black marker under the passage, from its left margin, written on
+            letter by letter as the narrator says it (each letter wiped in left to right with a soft pen edge; a little rotation, size and
+            baseline wobble per letter so it reads as a hand, not a font); ink on the paper (multiply), no dim, the page stays readable */}
+        <div style={{position: 'absolute', left: 112, top: 1150, display: 'flex', alignItems: 'baseline', fontFamily: '"Permanent Marker", cursive',
+          fontSize: 92, lineHeight: 1, color: '#15120E', mixBlendMode: 'multiply', filter: 'blur(0.35px)', transform: 'rotate(-1.8deg)', transformOrigin: '0 50%'}}>
+          {'SINGULARITY'.split('').map((ch, i) => {
+            const t0 = SING0 + i * 0.085, w = clamp01((s - t0) / 0.13), m = -30 + w * 160;   // pen position across the letter, %
+            const r = Math.sin(i * 12.9898 + 4.1) * 43758.5453, j1 = r - Math.floor(r), j2 = (r * 7.31) - Math.floor(r * 7.31);
+            return <span key={i} style={{display: 'inline-block', marginRight: -2 + j1 * 3, opacity: w > 0 ? 0.9 : 0,
+              transform: `translateY(${(j2 - 0.5) * 7}px) rotate(${(j1 - 0.5) * 5}deg) scale(${0.95 + j2 * 0.1})`,
+              WebkitMaskImage: `linear-gradient(100deg, #000 ${m - 18}%, transparent ${m}%)`, maskImage: `linear-gradient(100deg, #000 ${m - 18}%, transparent ${m}%)`}}>{ch}</span>;
+          })}</div>
         <div style={{position: 'absolute', left: 120, right: 120, bottom: 86, borderTop: '1px solid #8A8476', paddingTop: 14, fontSize: 19, color: '#5A554B', textAlign: 'center'}}>
           I. J. Good, “Speculations Concerning the First Ultraintelligent Machine,” <i>Advances in Computers</i> 6 (1965), pp. 31–88</div>
       </div>
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
-    {(() => {
-      const u = Math.max(0, Math.min(1, (s - SING0) / (SING1 - SING0))), e = u * u * (3 - 2 * u);
-      if (u <= 0) return null;
-      return <>{/* no dim: the page stays readable; the word sits in ink under the passage (Geoff) */}
-        <AbsoluteFill style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 770}}>   {/* below the highlighted line (Geoff) */}
-          <div style={{fontFamily: F_NARRATOR, fontWeight: 800, fontStretch: '125%', fontVariationSettings: '"wdth" 125', fontSize: 118, letterSpacing: '0.04em',
-            color: '#1C1813', opacity: 0.92 * e, transform: `scale(${0.97 + 0.03 * e + 0.012 * Math.max(0, s - SING1)})`, textShadow: '0 0 24px rgba(242,238,230,0.5)'}}>SINGULARITY</div>
-        </AbsoluteFill></>;
-    })()}
     {/* v8 credits (audit A7): the grey source chip is cut; the card's own typeset footer cites Good (1965), and the full citation is in
         the description */}
   </AbsoluteFill>;

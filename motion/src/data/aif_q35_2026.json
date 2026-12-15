@@ -55,6 +55,7 @@
     "machines_2029": 40.52,
     "thinking_crossover": 2028.2,
     "thinking_crossover_note": "2028.21 from the yearly series (lib/series THINK_X = 2028.2; V5_RESULTS: 2028.17)",
+    "b1_shows": "v8b (Geoff 15 Dec): B1 shows only the machine line, the 2027 pin and superintelligence; the people line and the thinking crossover are NOT shown in B1 (narrated at L25)",
     "superintelligence": 2028.68,
     "superintelligence_where": "docs/wargame_review/V5_RESULTS.md, typical runs table, Pact good (run 4316): SI year 2028.68"
   }

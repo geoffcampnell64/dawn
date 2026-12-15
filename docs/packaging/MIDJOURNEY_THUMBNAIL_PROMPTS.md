@@ -5,6 +5,27 @@ Settings as written; personalization off; Thinking mode on. One grid each, then 
 Before upscaling: no text or logos anywhere, no faces, people small and from behind, straight lines straight, one sun direction, the left third calm for the type. Shrink to 168 px and squint: if it doesn't read in one second, skip it.
 Then upscale with the 4K upscaler and send me the image. I crop to 3840 x 2160, grade it to the film, set the type in Archivo and make phone-size mockups on dark and light YouTube for the test.
 
+## A2. Robots build the solar age: humanoids and arms in a giant solar panel factory (15 Dec, replaces A)
+
+Reality brief:
+1. Operation: crystalline solar module assembly, as on the big module lines in Dalton, Georgia (Qcells) or Perrysburg, Ohio (First Solar).
+2. Equipment: long roller conveyors carry the panels; floor-bolted six-axis arms with vacuum suction cups lift glass sheets and finished panels, each arm inside a low yellow mesh fence.
+3. Work: two humanoids carry a finished panel between them onto a steel rack, the way two people carry a 25 kg panel today. Humanoids work only at the open line side, never inside an arm's fence. One engineer stands small, outside the fences.
+4. Objects: panels, glass sheets, conveyors, steel racks, fences and a truss roof with skylights. No carts, screens, signs or sparks.
+5. Reference: factory tour photos of those two plants (long blue lines under skylights).
+
+Prompt:
+
+```
+documentary photograph inside a colossal solar panel factory at sunrise, a hall so long that its far end fades into soft distance, three long straight assembly lines run from the foreground deep into the distance under a high white steel truss roof with rows of skylights, hundreds of new solar panels with deep blue cells and silver aluminium frames ride glass-side up on roller conveyors, in the foreground right of centre two slim white and graphite humanoid robots carry one finished solar panel between them toward a tall steel rack of finished panels, seen from behind and the side, smooth featureless dark visor heads, steady careful hands on the panel frame, beside them a large orange six-axis industrial robot arm bolted to the floor inside a low yellow mesh safety fence lifts a sheet of solar glass with vacuum suction cups onto the conveyor, the same pairs of humanoids and orange arms repeat down every line into the distance, the low rising sun through a wall of tall windows on the right lays long warm golden stripes across the pale grey floor and glints off the blue panels, cool white light inside, the left third of the frame is a calm out-of-focus stack of finished blue panels in soft cool shade, rich saturated natural colour, 24mm lens at chest height, deep one-point perspective, sense of enormous scale, large-format documentary photograph --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, numbers, logo, brand, watermark, signage, screens, faces, robot faces, eyes, sparks, welding, glowing parts, light rays, fog, haze, people inside the fence, carts, broken glass
+```
+
+Variation (the scale shot, from a mezzanine):
+
+```
+elevated documentary photograph from a high mezzanine looking down the length of a colossal solar panel factory at sunrise, six long straight assembly lines run side by side from the foreground to a far wall a few hundred metres away, each line a river of deep blue solar panels with silver frames on roller conveyors, along every line orange six-axis industrial robot arms inside low yellow mesh safety fences lift glass and panels with suction cups, and slim white humanoid robots work in pairs at the open line side carrying finished panels onto tall steel racks, seen from above and behind, small against the hall, a high white steel truss roof with long skylights, the low rising sun through tall windows on the right throws long warm golden stripes diagonally across the lines and makes the blue panels glint, cool white light inside, the left third of the frame is calm soft-focus roof truss and shade, rich saturated natural colour, 35mm lens, deep focus, sense of enormous scale, large-format documentary photograph --ar 16:9 --style raw --s 100 --chaos 15 --no text, letters, words, numbers, logo, brand, watermark, signage, screens, faces, robot faces, sparks, welding, glowing parts, light rays, fog, haze, people inside the fence, carts, curved lines
+```
+
 ## A. Robots build robots, a robot factory at sunrise
 
 Prompt:
