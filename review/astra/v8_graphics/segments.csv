@@ -191,9 +191,9 @@ R14-01,Z12,review/astra/v8_graphics/spans/z12/P2A_0.mp4,R14_chapter1,R14_chapter
 R14-02,Z12,review/astra/v8_graphics/spans/z12/P3A_0.mp4,R14_chapter1,R14_chapter1.mp4,1,R14_chapter1_part1.wav,0.0,chapter,P3A,0.0,6.5,993.6667,1000.1667,6.5,156,9.5,11.5,18.0,2,1
 R14-03,Z12,review/astra/v8_graphics/spans/z12/P4_0.mp4,R14_chapter1,R14_chapter1.mp4,1,R14_chapter1_part1.wav,0.0,chapter,P4,0.0,5.0,1493.7083,1498.7083,5.0,120,19.0,21.0,26.0,2,1
 R14-04,Z12,review/astra/v8_graphics/spans/z12/P5_0.mp4,R14_chapter1,R14_chapter1.mp4,1,R14_chapter1_part1.wav,0.0,chapter,P5,0.0,5.0,1772.0417,1777.0417,5.0,120,27.0,29.0,34.0,2,1
-R14-05,Z12,review/astra/v8_graphics/spans/z12/P6_0.mp4,R14_chapter1,R14_chapter1.mp4,1,R14_chapter1_part1.wav,0.0,chapter,P6,0.0,5.2,2090.625,2095.825,5.2,125,35.0,37.0,42.2,2,1
-R14-06,Z12,review/astra/v8_graphics/spans/z12/P7_0.mp4,R14_chapter1,R14_chapter1.mp4,1,R14_chapter1_part1.wav,0.0,chapter,P7,0.0,4.9583,2351.25,2356.2083,4.9583,119,43.2,45.2,50.1583,2,1
-R15-01,Z13,review/astra/v8_graphics/spans/z13/P3B_307.mp4,R15_overlay1,R15_overlay1.mp4,1,R15_overlay1_part1.wav,0.0,overlay,P3B,13.0,17.4,1221.875,1226.275,4.4,106,0.0,2.0,6.4,3,3
-R15-02,Z13,review/astra/v8_graphics/spans/z13/P3B_2071.mp4,R15_overlay1,R15_overlay1.mp4,1,R15_overlay1_part1.wav,0.0,overlay,P3B,86.5,89.3,1295.375,1298.175,2.8,67,7.4,9.4,12.2,2,0
-R15-03,Z13,review/astra/v8_graphics/spans/z13/P4_4596.mp4,R15_overlay1,R15_overlay1.mp4,1,R15_overlay1_part1.wav,0.0,overlay,P4,191.7,193.6,1685.4083,1687.3083,1.9,46,13.2,15.2,17.1,1,0
-R15-04,Z13,review/astra/v8_graphics/spans/z13/P5_1920.mp4,R15_overlay1,R15_overlay1.mp4,1,R15_overlay1_part1.wav,0.0,overlay,P5,80.25,89.3333,1852.2917,1861.375,9.0833,218,18.1,20.1,29.1833,3,0
+R14-05,Z12,review/astra/v8_graphics/spans/z12/P6_0.mp4,R14_chapter1,R14_chapter1.mp4,1,R14_chapter1_part1.wav,0.0,chapter,P6,0.0,5.2083,2090.625,2095.8333,5.2083,125,35.0,37.0,42.2083,2,1
+R14-06,Z12,review/astra/v8_graphics/spans/z12/P7_0.mp4,R14_chapter1,R14_chapter1.mp4,1,R14_chapter1_part1.wav,0.0,chapter,P7,0.0,4.9583,2351.25,2356.2083,4.9583,119,43.2083,45.2083,50.1666,2,1
+R15-01,Z13,review/astra/v8_graphics/spans/z13/P3B_307.mp4,R15_overlay1,R15_overlay1.mp4,1,R15_overlay1_part1.wav,0.0,overlay,P3B,13.0,17.4167,1221.875,1226.2917,4.4167,106,0.0,2.0,6.4167,3,3
+R15-02,Z13,review/astra/v8_graphics/spans/z13/P3B_2071.mp4,R15_overlay1,R15_overlay1.mp4,1,R15_overlay1_part1.wav,0.0,overlay,P3B,86.5,89.2917,1295.375,1298.1667,2.7917,67,7.4167,9.4167,12.2084,2,0
+R15-03,Z13,review/astra/v8_graphics/spans/z13/P4_4596.mp4,R15_overlay1,R15_overlay1.mp4,1,R15_overlay1_part1.wav,0.0,overlay,P4,191.7083,193.5833,1685.4166,1687.2916,1.875,45,13.2084,15.2084,17.0834,1,0
+R15-04,Z13,review/astra/v8_graphics/spans/z13/P5_1920.mp4,R15_overlay1,R15_overlay1.mp4,1,R15_overlay1_part1.wav,0.0,overlay,P5,80.25,89.3333,1852.2917,1861.375,9.0833,218,18.0834,20.0834,29.1667,3,0

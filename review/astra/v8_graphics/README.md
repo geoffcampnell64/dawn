@@ -64,6 +64,9 @@ segment, and every reel is 960x540 H.264 (CRF 27, animation tune; B-roll reels C
 | `v8_graphics_part8.zip` | 19.8 MB | R10_broll2 | 310 | 4 |
 | `v8_graphics_part9.zip` | 18.8 MB | R11_broll3 | 278 | 4 |
 | `v8_graphics_part10.zip` | 1.9 MB | R12_bursts1 | 13 | 1 |
+| `v8_graphics_part11.zip` | 3.7 MB | R13_z11_1 | 91 | 1 |
+| `v8_graphics_part12.zip` | 2.0 MB | R14_chapter1 | 51 | 1 |
+| `v8_graphics_part13.zip` | 2.7 MB | R15_overlay1 | 30 | 1 |
 
 | Reel | World | Segments | Length | File | Return files |
 |---|---|---|---|---|---|
@@ -79,21 +82,24 @@ segment, and every reel is 960x540 H.264 (CRF 27, animation tune; B-roll reels C
 | R10_broll2 | broll | 22 | 310.2 s | 19.2 MB | `R10_broll2_part1.wav`, `R10_broll2_part2.wav`, `R10_broll2_part3.wav`, `R10_broll2_part4.wav` |
 | R11_broll3 | broll | 18 | 277.9 s | 18.2 MB | `R11_broll3_part1.wav`, `R11_broll3_part2.wav`, `R11_broll3_part3.wav`, `R11_broll3_part4.wav` |
 | R12_bursts1 | bursts | 2 | 12.8 s | 1.4 MB | `R12_bursts1_part1.wav` |
+| R13_z11_1 | z11_ | 8 | 91.0 s | 3.1 MB | `R13_z11_1_part1.wav` |
+| R14_chapter1 | chapter | 6 | 51.2 s | 1.4 MB | `R14_chapter1_part1.wav` |
+| R15_overlay1 | overlay | 4 | 30.2 s | 2.1 MB | `R15_overlay1_part1.wav` |
 
 ## 3. Usage estimate against the plan (ChatGPT Plus, GPT-6.3 Astra)
 
-- Work: 10 passes (one per zip), **one task each**, plus at most one short follow-up per pass if a file comes back wrong:
-  **10-20 messages/tasks in all**. Each pass is a long code-execution task, so plan for **two passes per 5-hour
-  window**: about 5 windows (two to three days). The weekly cap is the real limit: if the Usage page shows the weekly
+- Work: 13 passes (one per zip), **one task each**, plus at most one short follow-up per pass if a file comes back wrong:
+  **13-26 messages/tasks in all**. Each pass is a long code-execution task, so plan for **two passes per 5-hour
+  window**: about 7 windows (two to three days). The weekly cap is the real limit: if the Usage page shows the weekly
   meter above half after four passes, space the rest over the week. Zip 10 (bursts) is tiny and can share a window with anything.
-- Video: 2515 s of reel in all, at most about 400 s per pass (about 130-160K tokens a pass at 1 frame/s).
-- Uploads: 10 zips (largest 23.2 MB, all under 25 MB; 512 MB allowed). Return: 33 WAVs of at most 27.4 MB
-  (24-bit; 95 s at 48 kHz stereo), about 724 MB in all, each under Claude Code's 30 MB upload limit.
+- Video: 2687 s of reel in all, at most about 400 s per pass (about 130-160K tokens a pass at 1 frame/s).
+- Uploads: 13 zips (largest 23.2 MB, all under 25 MB; 512 MB allowed). Return: 36 WAVs of at most 27.4 MB
+  (24-bit; 95 s at 48 kHz stereo), about 774 MB in all, each under Claude Code's 30 MB upload limit.
 - Metering per second of video or per generation, and a monthly allowance, could not be confirmed and do not appear to exist for
   ChatGPT plans (usage is message/task based).
 
 ## 4. How to run it
-1. For each zip, in order 1 to 10: a new Astra 6.3 session (Codex or Work, code execution, high reasoning). Attach the zip and send:
+1. For each zip, in order 1 to 13: a new Astra 6.3 session (Codex or Work, code execution, high reasoning). Attach the zip and send:
    "Unzip the attached file and follow MASTER_PROMPT.txt inside it exactly, for the reels named in RUN_THIS_PART.txt; the files it
    names are in the same folder." Download the WAVs it returns (names in RUN_THIS_PART.txt) into one folder, e.g.
    `review/astra/v8_graphics_in/`.
@@ -135,6 +141,19 @@ segment, and every reel is 960x540 H.264 (CRF 27, animation tune; B-roll reels C
   The reference tick `sfx/burst_tick_v1.mp3` is in the zip; Astra matches its identity, each tick slightly different. The plan listed
   7 B2 ticks (with one on the cut in); this package follows the later rule "no tick on the first frame". When the burst WAV comes back,
   mute the light pass's air_whoosh_soft at P7 235.67.
+
+## 6b. Zips 11-13 and the P7 re-recording (15 Dec, later)
+- Zip 11 (R13): the NIF target bay and the tokamak plasma as Foley features; the v8 changes after zips 1-10 (P4 sodium cell and yard,
+  reversed helicopter, P6 crusher and dust, P4 Bet and WhKg re-cuts after their moves were eased, the P7 sun-lens re-fit). Inside its
+  windows it REPLACES all earlier sound (astra_graphics_track.py mutes the other segments there, 20 ms fades).
+- Zip 12 (R14): chapter identity for the six Part cards. Zip 13 (R15): graphics over footage, and the P5 rush-hour street no pass covered.
+  Both ADD to the earlier passes. The full sound-coverage inventory and the proposals are in review/astra/INVENTORY_v8.md.
+- P7 was re-recorded (L137): the v8 picture runs +2.291667 s after P7 78.673. Every table here stays on the v7 clock; place ALL audio
+  (returned or not) with `--shift review/v8/p7_vo_shift.json`. Zip 11's P7 span was rendered from the shifted code and is cut with
+  that shift, so it lines up the same way.
+- Zips 1-10 are frozen as sent (`frozen_zip1_10/`): `plan` keeps their rows and only adds new batches (the light-pass spotting has since
+  moved to the v8 P7 clock). Spans for zips 11-13 are in `spans/z11`, `spans/z12`, `spans/z13`.
+- Placement: `--batch PART1,PART2,BURSTS,Z11,Z12,Z13` for the graphics and features stem, `--batch BROLL` for the beds.
 
 ## 7. Notes and open points
 - PART 2 (zip 6, rendered from the current code): SECTION-B 0-26.4 (L19 AI Futures chart, v8b: no people line or crossover, the y axis comes with the machine
@@ -183,6 +202,7 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R03-06 | 1 | SECTION-C | 45.92-75.00 | 06:29:21 | 29.1 s | 11/1 | Robots building robot factories: the fleet grows with itself (30 million by 2035, 1.5 billion by 2040); two crossovers about 12 years apart. |
 | R09-09 | L | SECTION-C | 77.96-84.58 | 07:01:22 | 6.6 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R08-04 | 2 | SECTION-C | 84.33-102.29 | 07:08:07 | 18.0 s | 9/3 | Nobody can calculate the odds; even the most optimistic lab leaders say 1 in 10 to 1 in 4, and others who have given a number put it far higher (up to 70%); we would not accept that for a bridge or an airliner; the odds are not fixed yet. |
+| R14-01 | 2 | P2A | 0.00-6.50 | 07:34:16 | 6.5 s | 2/1 | A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure. |
 | R02-04 | 1 | P2A | 7.75-37.54 | 07:42:10 | 29.8 s | 12/1 | The takeoff: each model trains the next; the old model hands over data, tasks, grades and safety tests; a drift slips in and is inherited. |
 | R03-07 | 1 | P2A | 42.38-47.00 | 08:17:01 | 4.6 s | 2/0 | Alignment that is visible from outside: the drift vanishes, the goal line lifts onto the intent. |
 | R02-05 | 1 | P2A | 50.29-68.08 | 08:24:23 | 17.8 s | 6/2 | Whose 'good'? A crowd of differing goals; a private company; a system that behaves only while tested. |
@@ -215,6 +235,7 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R03-16 | 1 | P2B | 273.21-278.08 | 15:54:11 | 4.9 s | 3/0 | Alaska's dividend: a yearly share of oil wealth through booms and busts. |
 | R01-04 | 1 | P2B | 281.08-284.88 | 16:02:08 | 3.8 s | 2/0 | A fund far larger than Alaska's: one square is the whole Alaska fund, then ~636 squares count out. |
 | R06-03 | 1 | P2B | 296.21-299.83 | 16:17:11 | 3.6 s | 1/0 | First light over the Pacific (into the coin). |
+| R14-02 | 2 | P3A | 0.00-6.50 | 16:33:16 | 6.5 s | 2/1 | A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure. |
 | R01-05 | 1 | P3A | 8.29-12.88 | 16:41:23 | 4.6 s | 3/0 | By 2030 machines do far more thinking work than all people: 200 cool machine cubes vs the people's two warm cubes. |
 | R09-17 | L | P3A | 13.00-16.79 | 16:46:16 | 3.8 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R03-17 | 1 | P3A | 16.54-20.50 | 16:50:05 | 4.0 s | 1/0 | Mathematics, where a proof can be checked: the Riemann strand from 1859 to today. |
@@ -232,6 +253,7 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R04-04 | 1 | P3A | 187.88-201.04 | 19:41:13 | 13.2 s | 5/0 | Every approved drug carries the cost of the failures; the brain gets a cell map. |
 | R09-20 | L | P3A | 204.12-214.29 | 19:57:19 | 10.2 s | 2/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R09-21 | L | P3B | 0.00-15.83 | 20:08:21 | 15.8 s | 2/1 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R15-01 | 3 | P3B | 13.00-17.42 | 20:21:21 | 4.4 s | 3/3 | Information arriving over real footage: the graphic is the message, the footage is the place. |
 | R09-22 | L | P3B | 18.25-20.33 | 20:27:03 | 2.1 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R04-05 | 1 | P3B | 20.08-44.50 | 20:28:23 | 24.4 s | 11/0 | Pushing malaria back region by region with AI-run sterile-insect releases; gene drives only with designs that limit or reverse themselves. |
 | R09-23 | L | P3B | 45.54-48.33 | 20:54:10 | 2.8 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
@@ -240,6 +262,7 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R04-06 | 1 | P3B | 72.38-79.79 | 21:21:06 | 7.4 s | 3/1 | Telehealth: anyone with a phone gets a team of specialists. |
 | R04-07 | 1 | P3B | 83.00-86.29 | 21:31:21 | 3.3 s | 2/0 | Specialists that remember every detail find early kidney decline. |
 | R09-25 | L | P3B | 86.42-91.92 | 21:35:07 | 5.5 s | 1/2 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R15-02 | 3 | P3B | 86.50-89.29 | 21:35:09 | 2.8 s | 2/0 | Information arriving over real footage: the graphic is the message, the footage is the place. |
 | R04-08 | 1 | P3B | 91.67-106.96 | 21:40:13 | 15.3 s | 13/0 | Continuous sensing flags trouble months early; sewage and airport sensors catch a new virus in days. |
 | R09-26 | L | P3B | 109.92-115.04 | 21:58:19 | 5.1 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R09-27 | L | P3B | 115.17-122.29 | 22:04:01 | 7.1 s | 3/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
@@ -252,28 +275,37 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R04-12 | 1 | P3B | 207.04-228.50 | 23:35:22 | 21.5 s | 8/1 | 37 million deaths averted; 5.5 million a year by 2040; life expectancy three to four years higher. |
 | R10-02 | L | P3B | 235.83-248.96 | 24:04:17 | 13.1 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R04-13 | 1 | P3B | 248.71-274.38 | 24:17:14 | 25.7 s | 15/0 | Ageing slowed: mice's remaining life doubled; eye trials, whole-body rejuvenation; +15 years. |
+| R14-03 | 2 | P4 | 0.00-5.00 | 24:53:17 | 5.0 s | 2/1 | A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure. |
 | R10-03 | L | P4 | 4.75-9.83 | 24:58:11 | 5.1 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R04-14 | 1 | P4 | 9.58-18.62 | 25:03:07 | 9.0 s | 5/0 | Chips are built faster than power plants: data centres today draw under 0.1 TW, 1-2% of electricity. |
 | R06-04 | 1 | P4 | 22.00-39.12 | 25:15:17 | 17.1 s | 8/0 | Scale of electricity: a terawatt is China's whole power system; by 2040 the world uses about 17 TW, a quarter for AI. |
 | R10-04 | L | P4 | 39.83-51.54 | 25:33:13 | 11.7 s | 2/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R04-15 | 1 | P4 | 52.54-70.17 | 25:46:06 | 17.6 s | 5/0 | The bet: the race's gas plants pay off only if the clean build-out is fast and large; otherwise the carbon stays. |
+| R13-06 | 1 | P4 | 52.54-70.17 | 25:46:06 | 17.6 s | 5/0 | The bet: the race's gas plants pay off only if the clean build-out is fast and large; otherwise the carbon stays. |
 | R10-05 | L | P4 | 71.33-76.50 | 26:05:01 | 5.2 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R04-16 | 1 | P4 | 86.58-98.00 | 26:20:07 | 11.4 s | 4/1 | Solar passed 3 TW, tripling in four years, yet under a tenth of electricity. |
 | R10-06 | L | P4 | 99.46-112.33 | 26:33:04 | 12.9 s | 2/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R02-14 | 1 | P4 | 112.08-119.50 | 26:45:19 | 7.4 s | 3/0 | AI balancing the grid hour by hour against weather and demand. |
 | R10-07 | L | P4 | 119.92-126.62 | 26:53:15 | 6.7 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R13-03 | 1 | P4 | 120.17-126.38 | 26:53:21 | 6.2 s | 2/0 | Batteries: the sodium-ion cell, then storage at grid scale. |
 | R04-17 | 1 | P4 | 127.25-131.12 | 27:00:23 | 3.9 s | 3/0 | Batteries hold twice the energy by the mid-2030s. |
+| R13-07 | 1 | P4 | 127.25-131.12 | 27:00:23 | 3.9 s | 3/0 | Batteries hold twice the energy by the mid-2030s. |
 | R10-08 | L | P4 | 131.42-136.96 | 27:05:03 | 5.5 s | 2/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R06-05 | 1 | P4 | 140.92-166.33 | 27:14:15 | 25.4 s | 8/2 | Sun and people are far apart: 80 million km of new lines, as much as today's whole grid; a line takes a decade to approve; AI routes it. |
 | R10-09 | L | P4 | 169.71-182.75 | 27:43:10 | 13.0 s | 3/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R13-04 | 1 | P4 | 180.62-182.50 | 27:54:08 | 1.9 s | 1/0 | Lines strung by pilotless helicopters (generated clip, played reversed). |
 | R06-06 | 1 | P4 | 182.50-188.92 | 27:56:05 | 6.4 s | 2/0 | Continental supergrids. |
 | R10-10 | L | P4 | 189.17-197.08 | 28:02:21 | 7.9 s | 1/1 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R15-03 | 3 | P4 | 191.71-193.58 | 28:05:10 | 1.9 s | 1/0 | Information arriving over real footage: the graphic is the message, the footage is the place. |
 | R07-06 | 1 | P4 | 197.12-212.62 | 28:10:20 | 15.5 s | 7/0 | Chips designed by AI, stacked in 3D with coolant; light replaces copper. |
 | R07-07 | 1 | P4 | 216.29-222.88 | 28:30:00 | 6.6 s | 2/0 | Optical arithmetic; computing that fits by 2040. |
 | R07-08 | 1 | P4 | 227.71-233.88 | 28:41:10 | 6.2 s | 2/0 | Reversible computing recovers the energy today's chips throw away. |
 | R10-11 | L | P4 | 236.62-245.83 | 28:50:08 | 9.2 s | 3/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R13-01 | 1 | P4 | 236.88-240.67 | 28:50:14 | 3.8 s | 1/0 | Fusion is the longer-term prize: the scale and seriousness of real fusion infrastructure. |
+| R13-02 | 1 | P4 | 245.58-252.00 | 28:59:07 | 6.4 s | 3/3 | Holding a plasma many times hotter than the Sun's core: real fusion plasma, seen from inside the machine. |
 | R04-18 | 1 | P4 | 252.71-270.04 | 29:06:10 | 17.3 s | 7/0 | Superintelligence steers the plasma and designs magnets, materials and controls; a reactor passes 10x gain. |
 | R10-12 | L | P4 | 269.79-278.33 | 29:23:12 | 8.5 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R14-04 | 2 | P5 | 0.00-5.00 | 29:32:01 | 5.0 s | 2/1 | A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure. |
 | R10-13 | L | P5 | 4.96-14.67 | 29:37:00 | 9.7 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R04-19 | 1 | P5 | 15.96-25.08 | 29:48:00 | 9.1 s | 4/4 | Design takes an afternoon; permits take five years. |
 | R10-14 | L | P5 | 24.88-30.75 | 29:56:22 | 5.9 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
@@ -281,6 +313,7 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R10-15 | L | P5 | 36.42-51.25 | 30:08:11 | 14.8 s | 3/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R01-07 | 1 | P5 | 51.67-67.79 | 30:23:17 | 16.1 s | 8/1 | Machines building machines: the robot-built halls multiply year by year on the plot of people's work; humanoid production goes from a robot every 32 s to 15 a second. |
 | R10-16 | L | P5 | 69.08-80.50 | 30:41:03 | 11.4 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R15-04 | 3 | P5 | 80.25-89.33 | 30:52:07 | 9.1 s | 3/0 | Information arriving over real footage: the graphic is the message, the footage is the place. |
 | R10-17 | L | P5 | 89.08-101.54 | 31:01:03 | 12.5 s | 3/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R10-18 | L | P5 | 101.00-110.00 | 31:13:01 | 9.0 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R10-19 | L | P5 | 109.50-125.08 | 31:21:13 | 15.6 s | 2/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
@@ -298,6 +331,7 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R06-07 | 1 | P5 | 282.79-290.58 | 34:14:20 | 7.8 s | 3/0 | Lifting a tonne from the Moon takes a fraction of the energy from Earth. |
 | R11-03 | L | P5 | 291.25-307.62 | 34:23:07 | 16.4 s | 3/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R07-14 | 1 | P5 | 307.38-317.00 | 34:39:10 | 9.6 s | 7/0 | Robots and lasers clear debris; a satellite beams solar power to the ground. |
+| R14-05 | 2 | P6 | 0.00-5.21 | 34:50:15 | 5.2 s | 2/1 | A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure. |
 | R06-08 | 1 | P6 | 5.21-12.83 | 34:55:20 | 7.6 s | 3/1 | A planet in crisis: warming anomalies like a tide; 43 billion tonnes of CO2. |
 | R04-21 | 1 | P6 | 16.00-36.71 | 35:06:15 | 20.7 s | 9/0 | Warming past 1.5 C is nearly certain; it is accelerating; in the simulation emissions keep rising. |
 | R05-01 | 1 | P6 | 40.04-46.38 | 35:30:16 | 6.3 s | 2/0 | Emissions level off around 2033 and fall as clean power takes over. |
@@ -312,11 +346,13 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R11-06 | L | P6 | 185.83-195.21 | 37:56:11 | 9.4 s | 2/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R05-07 | 1 | P6 | 198.88-202.62 | 38:09:12 | 3.8 s | 2/0 | Rock weathering: water dissolves basalt and carries the carbon away. |
 | R05-08 | 1 | P6 | 205.12-212.58 | 38:15:18 | 7.5 s | 2/0 | The carbon is locked away for tens of thousands of years; a boulder exposes little surface. |
+| R13-05 | 1 | P6 | 207.83-215.04 | 38:18:11 | 7.2 s | 2/1 | Grinding the rock: from crushed stone to dust, the surface area that makes the reaction fast. |
 | R11-07 | L | P6 | 212.42-214.92 | 38:23:01 | 2.5 s | 1/4 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R05-09 | 1 | P6 | 215.75-239.71 | 38:26:09 | 24.0 s | 9/0 | Spread on fields, it reacts in years and feeds crops; CO2 peaks at ~455 ppm in 2040 and starts to fall; 350 is far below. |
 | R11-08 | L | P6 | 239.71-242.21 | 38:50:08 | 2.5 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R05-10 | 1 | P6 | 242.42-252.58 | 38:53:01 | 10.2 s | 5/0 | Bringing CO2 back to 350 needs rock for 100-250 years, an industry as big as all mining today. |
 | R11-09 | L | P6 | 254.71-260.62 | 39:05:08 | 5.9 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
+| R14-06 | 2 | P7 | 0.00-4.96 | 39:11:06 | 5.0 s | 2/1 | A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure. |
 | R05-11 | 1 | P7 | 4.96-13.96 | 39:16:05 | 9.0 s | 4/1 | Failure modes: most runs failed during takeoff; slower failures built up over years. |
 | R11-10 | L | P7 | 13.83-28.12 | 39:25:02 | 14.3 s | 3/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R06-10 | 1 | P7 | 27.88-34.46 | 39:39:03 | 6.6 s | 5/1 | A few megacorporations own the zones, the fleets and the Moon; everyone else loses leverage. |
@@ -333,6 +369,7 @@ Film times are v7 (manifest 20261215_1421). Full narration, message and sound pe
 | R05-15 | 1 | P7 | 124.50-136.17 | 41:15:18 | 11.7 s | 7/0 | Languages: more than four in ten are endangered; tutors and recordings while the elders are alive. |
 | R11-14 | L | P7 | 136.79-163.50 | 41:28:01 | 26.7 s | 5/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R06-11 | 1 | P7 | 163.25-207.62 | 41:54:12 | 44.4 s | 17/0 | The Sun as a telescope; probes to every corner; then the physical-work crossover and CO2 drawdown over centuries. |
+| R13-08 | 1 | P7 | 163.25-183.25 | 41:54:12 | 20.0 s | 7/0 | The Sun as a telescope; probes to every corner; then the physical-work crossover and CO2 drawdown over centuries. |
 | R11-15 | L | P7 | 207.38-214.21 | 42:38:15 | 6.8 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R11-16 | L | P7 | 222.71-229.75 | 42:53:23 | 7.0 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
 | R11-17 | L | P7 | 229.25-234.17 | 43:00:12 | 4.9 s | 1/0 | Real footage: the place itself, heard quietly, so it feels documented, not staged. |
