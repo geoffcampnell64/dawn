@@ -20,7 +20,7 @@ Geoff: "I'm not saying there can be no music around the Foley. The Foley just ha
 Rules:
 - **Crescendo (SECTION-A 124.5 to the section end): no music at all**, from 123.0 to the section end, and the cue before it ends cleanly (no music leaking into the run-up).
 - **Coin, actuator and solar panel: music may play around and under them, but the Foley is the feature.** Inside each window the music thins to a sustained bed (no pulse, ticks, plucks or other transients that compete with the Foley's clicks and rings), sits clearly under the Foley (about 8-12 dB below it), makes no new musical event on a Foley hit, and may set the moment up before and answer it after (complement, not compete). The Foley stays audible and in sync with the picture.
-- COIN-END (the final coin scene): no music.
+- COIN-END (the final scene: the Haldane quote over the coin rolling and landing, 14.25 s): Foley only, no music (Geoff, confirmed twice).
 | Moment | Section | Foley (section-local s) | Music |
 |---|---|---|---|
 | Coin flip (cold open) | OPENING | 23.6-35.0 | existing score, keep |
