@@ -134,6 +134,18 @@ ZIP 11 (reel R13): the fusion footage as a Foley feature, and the shots that cha
   re-synced to this picture. Everything in zip 11 replaces earlier sound in the same windows. (Section times in the tables are the
   v7 clock; in P7 after 78.673 s the v8 picture runs 2.29 s later, which the placement handles: just sync to the picture you see.)
 
+ZIP 12 (reel R14): CHAPTER IDENTITY, one sound for every Part card
+- Every Part opens on the same card (the Earth's limb in heat vision, the Part title, the film ruler). Give the card one physical,
+  NON-TONAL sound identity, the same in all six: ARRIVAL as the card fades up out of black: a very soft, deep presence bloom, like a large
+  heavy board set down gently on felt in a big quiet room (body below 150 Hz, a soft air top, slow attack 0.2-0.4 s, about -30 dBFS);
+  HOLD: nothing (the score plays the card's tone; never add a pitch); EXIT (the heat cools, the frame drifts down a touch): a slow, soft
+  exhale of cooling air, its brightness falling with the colour, about -34 dBFS, gone by the segment end. Under the voice if he speaks.
+
+ZIP 13 (reel R15): GRAPHICS OVER FOOTAGE (these overlays were left silent so far) and the P5 rush-hour footage that no pass covered
+- The overlays are motion graphics: voice them in the same language and level as PART 1, small and dry, on top of the footage. The
+  footage under R15-01 to R15-03 already has a B-roll bed from zips 7-9 (do not add another); R15-04 has none: give it a quiet B-ROLL
+  AMBIENCE bed (a city street from above: traffic, a crossing, distant voices with no intelligible words) under the ruler's sounds.
+
 DELIVERY (strict)
 - Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned
   file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.
@@ -159,6 +171,8 @@ DELIVERY (strict)
     R11_broll3: R11_broll3_part1.wav, R11_broll3_part2.wav, R11_broll3_part3.wav, R11_broll3_part4.wav   (reel 277.9 s, 18 segments)
     R12_bursts1: R12_bursts1_part1.wav   (reel 12.8 s, 2 segments)
     R13_z11_1: R13_z11_1_part1.wav   (reel 91.0 s, 8 segments)
+    R14_chapter1: R14_chapter1_part1.wav   (reel 51.2 s, 6 segments)
+    R15_overlay1: R15_overlay1_part1.wav   (reel 30.2 s, 4 segments)
 
 CHECKS BEFORE YOU RETURN (report the numbers)
 - every voiced event within 1 frame of its picture event; no sound in any 2-pop leader or more than 0.5 s into a black tail; no clicks,
@@ -2393,5 +2407,123 @@ REEL R13_z11_1  (z11_: 91.0 s, 8 segments, 1 parts)   ZIP 11 (replaces earlier s
     f0324 /  13.52 s  (0.8 s)  the ring opens into the image frame [re-timed in v8: sync to this picture]
     f0336 /  14.02 s  (1.9 s)  the craft scans the planet image one pixel at a time [re-timed in v8: sync to this picture]
     f0381 /  15.87 s  (2.0 s)  sharper passes until continents, oceans and clouds show [re-timed in v8: sync to this picture]
+
+==================================================================================================================================
+REEL R14_chapter1  (chapter: 51.2 s, 6 segments, 1 parts)   ZIP 12: CHAPTER IDENTITY
+==================================================================================================================================
+
+  (picture rendered from the current v8 code: P2A_0.mp4)
+[R14-01] P2A 0.00-6.50 s | film 00:07:34:16 (v7 position) | 6.50 s = 156 f | reel 2.00-8.50 s | R14_chapter1_part1.wav
+  Message: A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure.
+  Sound: CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music's card tone owns it), the cooling exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).
+  Narration: "Part 2. The take -off and the pact. It's"
+  Speech gaps (seg s): 0.00-0.68, 1.60-2.24, 3.38-6.38
+  Cues:
+    f0000 /   0.00 s  (0.7 s)  the card fades up out of black: the Earth's limb in heat vision, the title and the ruler
+    f0017 /   0.70 s  (3.3 s)  hold (the music plays the card's tone)  [LEAVE SILENT: text: silent by design]
+    f0096 /   4.00 s  (2.5 s)  the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot
+
+  (picture rendered from the current v8 code: P3A_0.mp4)
+[R14-02] P3A 0.00-6.50 s | film 00:16:33:16 (v7 position) | 6.50 s = 156 f | reel 11.50-18.00 s | R14_chapter1_part1.wav
+  Message: A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure.
+  Sound: CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music's card tone owns it), the cooling exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).
+  Narration: "In the run this film"
+  Speech gaps (seg s): 0.00-4.94
+  Cues:
+    f0000 /   0.00 s  (0.7 s)  the card fades up out of black: the Earth's limb in heat vision, the title and the ruler
+    f0017 /   0.70 s  (2.8 s)  hold (the music plays the card's tone)  [LEAVE SILENT: text: silent by design]
+    f0084 /   3.50 s  (3.0 s)  the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot
+
+  (picture rendered from the current v8 code: P4_0.mp4)
+[R14-03] P4 0.00-5.00 s | film 00:24:53:17 (v7 position) | 5.00 s = 120 f | reel 21.00-26.00 s | R14_chapter1_part1.wav
+  Message: A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure.
+  Sound: CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music's card tone owns it), the cooling exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).
+  Narration: "Part 4, the engine."
+  Speech gaps (seg s): 0.00-0.62, 1.64-2.34, 2.62-5.00
+  Cues:
+    f0000 /   0.00 s  (0.7 s)  the card fades up out of black: the Earth's limb in heat vision, the title and the ruler
+    f0017 /   0.70 s  (2.8 s)  hold (the music plays the card's tone)  [LEAVE SILENT: text: silent by design]
+    f0084 /   3.50 s  (1.5 s)  the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot
+
+  (picture rendered from the current v8 code: P5_0.mp4)
+[R14-04] P5 0.00-5.00 s | film 00:29:32:01 (v7 position) | 5.00 s = 120 f | reel 29.00-34.00 s | R14_chapter1_part1.wav
+  Message: A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure.
+  Sound: CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music's card tone owns it), the cooling exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).
+  Narration: "Part 5 – The Hands Through"
+  Speech gaps (seg s): 2.86-4.98
+  Cues:
+    f0000 /   0.00 s  (0.7 s)  the card fades up out of black: the Earth's limb in heat vision, the title and the ruler
+    f0017 /   0.70 s  (2.8 s)  hold (the music plays the card's tone)  [LEAVE SILENT: text: silent by design]
+    f0084 /   3.50 s  (1.5 s)  the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot
+
+  (picture rendered from the current v8 code: P6_0.mp4)
+[R14-05] P6 0.00-5.20 s | film 00:34:50:15 (v7 position) | 5.20 s = 125 f | reel 37.00-42.20 s | R14_chapter1_part1.wav
+  Message: A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure.
+  Sound: CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music's card tone owns it), the cooling exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).
+  Narration: "Part 6 – The Home"
+  Speech gaps (seg s): 2.74-5.20
+  Cues:
+    f0000 /   0.00 s  (0.7 s)  the card fades up out of black: the Earth's limb in heat vision, the title and the ruler
+    f0017 /   0.70 s  (2.8 s)  hold (the music plays the card's tone)  [LEAVE SILENT: text: silent by design]
+    f0084 /   3.50 s  (1.7 s)  the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot
+
+  (picture rendered from the current v8 code: P7_0.mp4)
+[R14-06] P7 0.00-4.96 s | film 00:39:11:06 (v7 position) | 4.96 s = 119 f | reel 45.20-50.16 s | R14_chapter1_part1.wav
+  Message: A new Part begins: the film's chapter marker. The same moment seven times, so the viewer feels the structure.
+  Sound: CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music's card tone owns it), the cooling exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).
+  Narration: "The runs that went badly in the simulation"
+  Speech gaps (seg s): 0.00-3.12
+  Cues:
+    f0000 /   0.00 s  (0.7 s)  the card fades up out of black: the Earth's limb in heat vision, the title and the ruler
+    f0017 /   0.70 s  (2.8 s)  hold (the music plays the card's tone)  [LEAVE SILENT: text: silent by design]
+    f0084 /   3.50 s  (1.5 s)  the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot
+
+==================================================================================================================================
+REEL R15_overlay1  (overlay: 30.2 s, 4 segments, 1 parts)   ZIP 13: GRAPHICS OVER FOOTAGE
+==================================================================================================================================
+
+  (picture rendered from the current v8 code: P3B_307.mp4)
+[R15-01] P3B 13.00-17.40 s | film 00:20:21:21 (v7 position) | 4.40 s = 106 f | reel 2.00-6.40 s | R15_overlay1_part1.wav
+  Message: Information arriving over real footage: the graphic is the message, the footage is the place.
+  Sound: GRAPHICS OVER FOOTAGE rules: voice the overlay's moves in the graphics language of PART 1 (counters: abacus-like wooden ticks; scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft draw and slide), small and quiet, on top of the footage's own sound. Where the cue list has a SHOT line, also give that footage a B-ROLL AMBIENCE bed (it has none yet).
+  Narration: "like debug have shown you can raise mosquitoes by the million, sort out the males with machine"
+  Speech gaps (seg s): 2.76-3.28
+  Cues:
+    f0005 /   0.22 s  (2.6 s)  the "14.4 million" males counter runs over the footage
+    f0022 /   0.92 s  (0.0 s)  cut (footage: B-roll bed already covers it)  [LEAVE SILENT: text: silent by design]
+    f0056 /   2.33 s  (0.0 s)  cut  [LEAVE SILENT: text: silent by design]
+    f0080 /   3.33 s  (0.0 s)  cut  [LEAVE SILENT: text: silent by design]
+    f0082 /   3.42 s  (0.7 s)  a machine-vision scan line crosses the cage
+    f0083 /   3.47 s  (0.8 s)  detection boxes snap onto each mosquito, male/female flags
+
+  (picture rendered from the current v8 code: P3B_2071.mp4)
+[R15-02] P3B 86.50-89.30 s | film 00:21:35:09 (v7 position) | 2.80 s = 67 f | reel 9.40-12.20 s | R15_overlay1_part1.wav
+  Message: Information arriving over real footage: the graphic is the message, the footage is the place.
+  Sound: GRAPHICS OVER FOOTAGE rules: voice the overlay's moves in the graphics language of PART 1 (counters: abacus-like wooden ticks; scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft draw and slide), small and quiet, on top of the footage's own sound. Where the cue list has a SHOT line, also give that footage a B-ROLL AMBIENCE bed (it has none yet).
+  Narration: "there at three in the morning, in any language when a child's"
+  Speech gaps (seg s): none
+  Cues:
+    f0005 /   0.20 s  (0.4 s)  the parent's message appears on the phone
+    f0017 /   0.70 s  (1.9 s)  replies arrive in Swahili, Hindi, Spanish: three arrivals
+
+  (picture rendered from the current v8 code: P4_4596.mp4)
+[R15-03] P4 191.70-193.60 s | film 00:28:05:10 (v7 position) | 1.90 s = 46 f | reel 15.20-17.10 s | R15_overlay1_part1.wav
+  Message: Information arriving over real footage: the graphic is the message, the footage is the place.
+  Sound: GRAPHICS OVER FOOTAGE rules: voice the overlay's moves in the graphics language of PART 1 (counters: abacus-like wooden ticks; scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft draw and slide), small and quiet, on top of the footage's own sound. Where the cue list has a SHOT line, also give that footage a B-ROLL AMBIENCE bed (it has none yet).
+  Narration: "four and a half thousand times as"
+  Speech gaps (seg s): none
+  Cues:
+    f0006 /   0.23 s  (1.4 s)  the "4,500x" figure counts in over the wafer
+
+  (picture rendered from the current v8 code: P5_1920.mp4)
+[R15-04] P5 80.25-89.33 s | film 00:30:52:07 (v7 position) | 9.08 s = 218 f | reel 20.10-29.18 s | R15_overlay1_part1.wav
+  Message: Information arriving over real footage: the graphic is the message, the footage is the place.
+  Sound: GRAPHICS OVER FOOTAGE rules: voice the overlay's moves in the graphics language of PART 1 (counters: abacus-like wooden ticks; scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft draw and slide), small and quiet, on top of the footage's own sound. Where the cue list has a SHOT line, also give that footage a B-ROLL AMBIENCE bed (it has none yet).
+  Narration: "Even in the runs that go well, the years between the two crossovers are hard on people who work for a living. From about 2029, machines take on much"
+  Speech gaps (seg s): 1.59-2.09, 5.53-6.41, 7.63-8.11
+  Cues:
+    f0000 /   0.00 s  (9.1 s)  SHOT a busy city crossing at rush hour seen from above: cars, a cyclist, crowds crossing [real-time footage]
+    f0007 /   0.30 s  (0.7 s)  the Gap Ruler fades in over the footage
+    f0154 /   6.42 s  (1.2 s)  the ruler's cursor slides to 2029
 
 END OF MASTER PROMPT

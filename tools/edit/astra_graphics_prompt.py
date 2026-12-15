@@ -421,6 +421,18 @@ def main():
     w('  re-synced to this picture. Everything in zip 11 replaces earlier sound in the same windows. (Section times in the tables are the')
     w('  v7 clock; in P7 after 78.673 s the v8 picture runs 2.29 s later, which the placement handles: just sync to the picture you see.)')
     w('')
+    w('ZIP 12 (reel R14): CHAPTER IDENTITY, one sound for every Part card')
+    w('- Every Part opens on the same card (the Earth\'s limb in heat vision, the Part title, the film ruler). Give the card one physical,')
+    w('  NON-TONAL sound identity, the same in all six: ARRIVAL as the card fades up out of black: a very soft, deep presence bloom, like a large')
+    w('  heavy board set down gently on felt in a big quiet room (body below 150 Hz, a soft air top, slow attack 0.2-0.4 s, about -30 dBFS);')
+    w('  HOLD: nothing (the score plays the card\'s tone; never add a pitch); EXIT (the heat cools, the frame drifts down a touch): a slow, soft')
+    w('  exhale of cooling air, its brightness falling with the colour, about -34 dBFS, gone by the segment end. Under the voice if he speaks.')
+    w('')
+    w('ZIP 13 (reel R15): GRAPHICS OVER FOOTAGE (these overlays were left silent so far) and the P5 rush-hour footage that no pass covered')
+    w('- The overlays are motion graphics: voice them in the same language and level as PART 1, small and dry, on top of the footage. The')
+    w('  footage under R15-01 to R15-03 already has a B-roll bed from zips 7-9 (do not add another); R15-04 has none: give it a quiet B-ROLL')
+    w('  AMBIENCE bed (a city street from above: traffic, a crossing, distant voices with no intelligible words) under the ruler\'s sounds.')
+    w('')
     w('DELIVERY (strict)')
     w('- Return ONE WAV PER REEL PART: 48 kHz, stereo, 24-bit PCM, sound only (no narration, no beeps, no music, no voice). EVERY returned')
     w('  file must be under 30 MB, because the person uploads them to Claude Code, whose upload limit is 30 MB per file.')
@@ -450,7 +462,8 @@ def main():
         w('=' * 130)
         w(f"REEL {r['id']}  ({r['world']}: {r['length_s']:.1f} s, {len(r['segments'])} segments, {r['parts']} parts)"
           + {'PART2': '   PART 2 (zip 6): rendered from the current v8 code; cue times measured on that picture', 'BROLL': '   B-ROLL AMBIENCE',
-             'BURSTS': '   BURSTS (reference: burst_tick_v1.mp3)', 'Z11': '   ZIP 11 (replaces earlier sound in these windows)'}.get(r['batch'], ''))
+             'BURSTS': '   BURSTS (reference: burst_tick_v1.mp3)', 'Z11': '   ZIP 11 (replaces earlier sound in these windows)',
+             'Z12': '   ZIP 12: CHAPTER IDENTITY', 'Z13': '   ZIP 13: GRAPHICS OVER FOOTAGE'}.get(r['batch'], ''))
         w('=' * 130)
         for s in [x for x in S if x['reel'] == r['id']]:
             n = note_for(s['section'], float(s['section_in_s'])) if s['batch'] in ('PART1', 'PART2') else None
@@ -462,6 +475,16 @@ def main():
             if s['batch'] == 'Z11':
                 sid_k = (s['section'], round(float(s['section_in_s']), 2))
                 n = Z11_NOTES.get(sid_k) or note_for(s['section'], float(s['section_in_s']))
+            if s['batch'] == 'Z12':
+                n = ('A new Part begins: the film\'s chapter marker. The same moment seven times, so the viewer feels the structure.',
+                     'CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music\'s card tone owns it), the cooling '
+                     'exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).')
+            if s['batch'] == 'Z13':
+                n = ('Information arriving over real footage: the graphic is the message, the footage is the place.',
+                     'GRAPHICS OVER FOOTAGE rules: voice the overlay\'s moves in the graphics language of PART 1 (counters: abacus-like wooden ticks; '
+                     'scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft '
+                     'draw and slide), small and quiet, on top of the footage\'s own sound. Where the cue list has a SHOT line, also give that footage a '
+                     'B-ROLL AMBIENCE bed (it has none yet).')
             if s['batch'] == 'BURSTS':
                 n = ('The circle burst: ' + ('the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.'
                      if s['section'] == 'P2A' else 'the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.'),
@@ -503,6 +526,16 @@ def main():
             if s['batch'] == 'Z11':
                 sid_k = (s['section'], round(float(s['section_in_s']), 2))
                 n = Z11_NOTES.get(sid_k) or note_for(s['section'], float(s['section_in_s']))
+            if s['batch'] == 'Z12':
+                n = ('A new Part begins: the film\'s chapter marker. The same moment seven times, so the viewer feels the structure.',
+                     'CHAPTER IDENTITY rules: the arrival bloom as the card fades up, nothing in the hold (the music\'s card tone owns it), the cooling '
+                     'exhale on the exit. Identical in every Part card (same synthesis, tiny natural variation).')
+            if s['batch'] == 'Z13':
+                n = ('Information arriving over real footage: the graphic is the message, the footage is the place.',
+                     'GRAPHICS OVER FOOTAGE rules: voice the overlay\'s moves in the graphics language of PART 1 (counters: abacus-like wooden ticks; '
+                     'scan lines: a thin soft sweep; boxes snapping: tiny cool clicks; messages arriving: one soft pop each; rulers and cursors: a soft '
+                     'draw and slide), small and quiet, on top of the footage\'s own sound. Where the cue list has a SHOT line, also give that footage a '
+                     'B-ROLL AMBIENCE bed (it has none yet).')
             if s['batch'] == 'BURSTS':
                 n = ('The circle burst: ' + ('the worst outcomes flash past ("Some of these paths end in catastrophe."), the cuts quickening into the hand-off to the Earth.'
                      if s['section'] == 'P2A' else 'the opening burst run backwards, from the Sun to the coin, the cuts slowing into the coin that is still in the air.'),

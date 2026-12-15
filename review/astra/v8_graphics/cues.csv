@@ -823,3 +823,33 @@ R13-08,R13_z11_1,P7,175.23,11.98,288,81.98,0.8,Einstein ring around the blocked 
 R13-08,R13_z11_1,P7,176.77,13.52,324,83.52,0.8,the ring opens into the image frame [re-timed in v8: sync to this picture],astra,air_whoosh_soft,y
 R13-08,R13_z11_1,P7,177.27,14.02,336,84.02,1.9,the craft scans the planet image one pixel at a time [re-timed in v8: sync to this picture],astra,scan_sweep,y
 R13-08,R13_z11_1,P7,179.12,15.87,381,85.87,2.0,"sharper passes until continents, oceans and clouds show [re-timed in v8: sync to this picture]",astra,data_shimmer,y
+R14-01,R14_chapter1,P2A,0.0,0.0,0,2.0,0.7,"the card fades up out of black: the Earth's limb in heat vision, the title and the ruler",astra,-,y
+R14-01,R14_chapter1,P2A,0.7,0.7,17,2.7,3.3,hold (the music plays the card's tone),text lands (leave silent),-,y
+R14-01,R14_chapter1,P2A,4.0,4.0,96,6.0,2.5,the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot,astra,-,y
+R14-02,R14_chapter1,P3A,0.0,0.0,0,11.5,0.7,"the card fades up out of black: the Earth's limb in heat vision, the title and the ruler",astra,-,y
+R14-02,R14_chapter1,P3A,0.7,0.7,17,12.2,2.8,hold (the music plays the card's tone),text lands (leave silent),-,y
+R14-02,R14_chapter1,P3A,3.5,3.5,84,15.0,3.0,the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot,astra,-,y
+R14-03,R14_chapter1,P4,0.0,0.0,0,21.0,0.7,"the card fades up out of black: the Earth's limb in heat vision, the title and the ruler",astra,-,y
+R14-03,R14_chapter1,P4,0.7,0.7,17,21.7,2.8,hold (the music plays the card's tone),text lands (leave silent),-,y
+R14-03,R14_chapter1,P4,3.5,3.5,84,24.5,1.5,the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot,astra,-,y
+R14-04,R14_chapter1,P5,0.0,0.0,0,29.0,0.7,"the card fades up out of black: the Earth's limb in heat vision, the title and the ruler",astra,-,y
+R14-04,R14_chapter1,P5,0.7,0.7,17,29.7,2.8,hold (the music plays the card's tone),text lands (leave silent),-,y
+R14-04,R14_chapter1,P5,3.5,3.5,84,32.5,1.5,the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot,astra,-,y
+R14-05,R14_chapter1,P6,0.0,0.0,0,37.0,0.7,"the card fades up out of black: the Earth's limb in heat vision, the title and the ruler",astra,-,y
+R14-05,R14_chapter1,P6,0.7,0.7,17,37.7,2.8,hold (the music plays the card's tone),text lands (leave silent),-,y
+R14-05,R14_chapter1,P6,3.5,3.5,84,40.5,1.7000000000000002,the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot,astra,-,y
+R14-06,R14_chapter1,P7,0.0,0.0,0,45.2,0.7,"the card fades up out of black: the Earth's limb in heat vision, the title and the ruler",astra,-,y
+R14-06,R14_chapter1,P7,0.7,0.7,17,45.9,2.8,hold (the music plays the card's tone),text lands (leave silent),-,y
+R14-06,R14_chapter1,P7,3.5,3.5,84,48.7,1.458333333333333,the card's exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot,astra,-,y
+R15-01,R15_overlay1,P3B,13.22,0.22,5,2.22,2.6,"the ""14.4 million"" males counter runs over the footage",astra,-,y
+R15-01,R15_overlay1,P3B,13.92,0.92,22,2.92,0.0,cut (footage: B-roll bed already covers it),text lands (leave silent),-,y
+R15-01,R15_overlay1,P3B,15.33,2.33,56,4.33,0.0,cut,text lands (leave silent),-,y
+R15-01,R15_overlay1,P3B,16.33,3.33,80,5.33,0.0,cut,text lands (leave silent),-,y
+R15-01,R15_overlay1,P3B,16.42,3.42,82,5.42,0.7,a machine-vision scan line crosses the cage,astra,-,y
+R15-01,R15_overlay1,P3B,16.47,3.47,83,5.47,0.8,"detection boxes snap onto each mosquito, male/female flags",astra,-,y
+R15-02,R15_overlay1,P3B,86.7,0.2,5,9.6,0.4,the parent's message appears on the phone,astra,-,y
+R15-02,R15_overlay1,P3B,87.2,0.7,17,10.1,1.9,"replies arrive in Swahili, Hindi, Spanish: three arrivals",astra,-,y
+R15-03,R15_overlay1,P4,191.93,0.23,6,15.43,1.4,"the ""4,500x"" figure counts in over the wafer",astra,-,y
+R15-04,R15_overlay1,P5,80.25,0.0,0,20.1,9.08,"SHOT a busy city crossing at rush hour seen from above: cars, a cyclist, crowds crossing [real-time footage]",astra,-,y
+R15-04,R15_overlay1,P5,80.55,0.3,7,20.4,0.7,the Gap Ruler fades in over the footage,astra,-,y
+R15-04,R15_overlay1,P5,86.67,6.42,154,26.52,1.2,the ruler's cursor slides to 2029,astra,-,y

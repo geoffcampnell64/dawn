@@ -224,6 +224,31 @@ Z11 = [   # times measured on the span renders of the current code (cuts by fram
          label='P7 re-cut of the sun-lens part of R06-11 (Lens.tsx): the planet image now re-fitted into the Einstein ring'),
 ]
 FROZEN = OUT / 'frozen_zip1_10'   # segments/cues/reels as sent in zips 1-10: never re-planned (the spotting has moved on since)
+# ---------------------------------------------------------------- ZIP 12 / 13 (the director's inventory, review/astra/INVENTORY_v8.md)
+# Z12 CHAPTER IDENTITY: one sound for every Part card (arrival, hold, exit). Z13 GRAPHICS OVER FOOTAGE: the overlays that move (until now
+# silent: "nothing over B-roll") and the rush-hour footage under the P5 Gap Ruler, which no pass covered. Both ADD to earlier passes
+# (no supersede). Windows measured on span renders of the current code (spans/z12, spans/z13).
+CARD = lambda sec, b, exit_at, title: dict(section=sec, a=0.0, b=b, world='chapter', kind='card', label=f'{sec} Part card: "{title}" (Earth limb in heat vision, title, the film ruler)',
+    events=[(0.0, 0.7, 'the card fades up out of black: the Earth\'s limb in heat vision, the title and the ruler'),
+            (0.7, exit_at - 0.7, 'hold (the music plays the card\'s tone)', 'text'),
+            (exit_at, b - exit_at, 'the card\'s exit: the heat cools and the frame drifts down a touch (cool-down and micro-descent) into the next shot')])
+Z12 = [CARD('P2A', 6.5, 4.0, 'Part Two: The Takeoff and the Pact'), CARD('P3A', 6.5, 3.5, 'Part Three: The Mind'), CARD('P4', 5.0, 3.5, 'Part Four: The Engine'),
+       CARD('P5', 5.0, 3.5, 'Part Five: The Hands'), CARD('P6', 5.2, 3.5, 'Part Six: The Home'), CARD('P7', 119 / FPS, 3.5, 'Part Seven: The Ending')]
+Z13 = [
+    dict(section='P3B', a=13.0, b=17.4, world='overlay', kind='overlay', label='P3B L75 Debug footage (mosquito trays and cages) with its machine-vision overlay',
+         events=[(0.22, 2.6, 'the "14.4 million" males counter runs over the footage'), (0.92, 0.0, 'cut (footage: B-roll bed already covers it)', 'text'),
+                 (2.33, 0.0, 'cut', 'text'), (3.33, 0.0, 'cut', 'text'),
+                 (3.42, 0.7, 'a machine-vision scan line crosses the cage'), (3.47, 0.8, 'detection boxes snap onto each mosquito, male/female flags')]),
+    dict(section='P3B', a=86.5, b=89.3, world='overlay', kind='overlay', label='P3B bedside still at 3 a.m.: messages arrive on the phone (screen in code)',
+         events=[(0.2, 0.4, "the parent's message appears on the phone"), (0.7, 1.9, 'replies arrive in Swahili, Hindi, Spanish: three arrivals')]),
+    dict(section='P4', a=191.7, b=193.6, world='overlay', kind='overlay', label='P4 real wafer photo, slow push, with "4,500x" counting in over it',
+         events=[(0.23, 1.4, 'the "4,500x" figure counts in over the wafer')]),
+    dict(section='P5', a=1926 / FPS, b=2144 / FPS, world='overlay', kind='overlay+broll', label='P5 L111 rush-hour street (real footage, no sound in any pass until now) with the Gap Ruler over it',
+         events=[(0.0, 9.08, 'SHOT a busy city crossing at rush hour seen from above: cars, a cyclist, crowds crossing [real-time footage]'),
+                 (0.3, 0.7, 'the Gap Ruler fades in over the footage'), (6.42, 1.2, 'the ruler\'s cursor slides to 2029')]),
+]
+EXTRA = [('Z12', 'chapter', Z12, 'z12'), ('Z13', 'overlay', Z13, 'z13')]
+
 VO_SHIFT = ROOT / 'review/v8/p7_vo_shift.json'   # {"P7": [[from_s, shift_s]]}: v8 picture = v7 section time + shift after from_s
 def pic_shift(sec, a):
     if not VO_SHIFT.exists(): return 0.0
@@ -392,6 +417,16 @@ def plan():
             zs.append(dict(render=zf[-1].relative_to(ROOT).as_posix() if zf else None, section=z['section'], a=round(z['a'], 4), b=round(z['b'], 4), ev=[e for e in evs if e['cls'] == 'astra'],
                            el=[e for e in evs if e['cls'] != 'astra'], world=z['world'], label=z['label'], kind=z['kind'], recut_of=z.get('recut_of', '')))
         add(zs, 'z11_', 'Z11')
+    for bname, base, specs, sdir in EXTRA:       # Z12, Z13: added to the earlier passes, never superseding them
+        zs = []
+        for z in specs:
+            zf = sorted((SPAN_DIR / sdir).glob(f"{z['section']}_*.mp4"), key=lambda f: int(f.stem.rsplit('_', 1)[1]))
+            zf = [f for f in zf if int(f.stem.rsplit('_', 1)[1]) / FPS <= z['a'] + pic_shift(z['section'], z['a']) + 1e-3]
+            evs = [dict(section=z['section'], t=round(z['a'] + x[0], 3), d=x[1], event=x[2], light_sid='-', under_speech='y', note=bname.lower(),
+                        cls='silent-text' if len(x) > 3 else 'astra', world=z['world']) for x in z['events']]
+            zs.append(dict(render=zf[-1].relative_to(ROOT).as_posix() if zf else None, section=z['section'], a=round(z['a'], 4), b=round(z['b'], 4),
+                           ev=[e for e in evs if e['cls'] == 'astra'], el=[e for e in evs if e['cls'] != 'astra'], world=z['world'], label=z['label'], kind=z['kind']))
+        add(zs, base, bname)
     for sg in S:                              # picture: a span render of the current code when one covers the segment
         sp = span_for(sg['section'], sg['a'], sg['b'])
         if sp and 'render' not in sg or (sp and sg.get('render', '').startswith('renders/')): sg['render'] = sp[1].relative_to(ROOT).as_posix()
@@ -446,7 +481,7 @@ def plan():
         json.dump(fr + nr, open(OUT / 'reels.json', 'w'), indent=1)
         reels = [r for r in reels if r['batch'] not in keep]; S = [s for s in S if s.get('reel') in {r['reel'] for r in reels}]
         print('zips 1-10 frozen from', FROZEN.name, '+', len(nr), 'new reels')
-    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS', 'Z11'):
+    for b in ('PART1', 'PART2', 'BROLL', 'BURSTS', 'Z11', 'Z12', 'Z13'):
         R = [r for r in reels if r['batch'] == b]; SS = [s for r in R for s in r['segs']]
         print(b, len(R), 'reels,', len(SS), 'segments,', round(sum(s['b'] - s['a'] for s in SS), 1), 's of picture,', round(sum(r['len'] for r in R), 1), 's of reel')
     for r in reels: print(r['id'], r['batch'], len(r['segs']), 'segments', round(r['len'], 1), 's', r['parts'], 'parts')
@@ -507,7 +542,7 @@ PICTURE = {}   # section -> a different picture file (a section render, section-
 def build_segment(s):
     sec = s['section']; a, b = float(s['section_in_s']), float(s['section_out_s']); D = b - a; N = int(s['length_frames'])
     fa = float(s['film_in_s']); pic = PICTURE.get(sec); sp = span_for(sec, a, b)
-    if s.get('picture', '').startswith('review/astra/v8_graphics/spans/z11/'):
+    if re.match(r'review/astra/v8_graphics/spans/z1\d/', s.get('picture', '')):
         zf = ROOT / s['picture']; sp = (int(zf.stem.rsplit('_', 1)[1]) / FPS - pic_shift(sec, a), zf)   # z11 spans are v8 renders
     if sp: pic = None
     out = SCR / f"{s['segment']}_p1_{sec}_{int(round(a * FPS))}_{N}{'_' + Path(pic).stem if pic else ''}{'_span3' if sp else '_h'}.mov"
@@ -553,7 +588,7 @@ def build(batch='PART1', only=None):
         lst = SCR / f"{r['id']}.txt"; lst.write_text(''.join(f"file '{f}'\n" for f in files))
         tmp = SCR / f"{r['id']}.tmp.mp4"
         for attempt in range(3):            # write, verify the length, then move into place (a truncated file was seen once)
-            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '31' if batch in ('BROLL', 'Z11') else '27',
+            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c:v', 'libx264', '-preset', 'slow', '-crf', '31' if batch in ('BROLL', 'Z11', 'Z13') else '27',
                  '-tune', 'animation', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-ac', '2', '-movflags', '+faststart', str(tmp)])
             d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(tmp)], capture_output=True, text=True).stdout.strip()
             if d and abs(float(d) - r['length_s']) < 0.1: break
@@ -583,13 +618,13 @@ def zips(batch='PART1'):
     elif batch == 'PART2': todo = [(n2, [r for r in reels if r['batch'] == 'PART2'])]
     elif batch == 'BROLL': todo = [(n7 + i, g) for i, g in enumerate(br)]
     elif batch == 'BURSTS': todo = [(nb, [r for r in reels if r['batch'] == 'BURSTS'])]
-    else: todo = [(nb + 1, [r for r in reels if r['batch'] == batch])]
+    else: todo = [(nb + {'Z11': 1, 'Z12': 2, 'Z13': 3}[batch], [r for r in reels if r['batch'] == batch])]
     n_all = max(nb + 1, todo[-1][0])
     for i, g in todo:
         zp = ROOT / f'review/astra/v8_graphics_part{i}.zip'; top = f'v8_graphics_part{i}'
         parts = [f"{r['id']}_part{p}.wav" for r in g for p in range(1, r['parts'] + 1)]
         (SCR / 'RUN_THIS_PART.txt').write_text(
-            f"Zip {i} of {n_all} of the v8 Astra Foley ({dict(PART1='PART 1: motion graphics', PART2='PART 2: the motion graphics that changed in v8, rendered from the current code', BROLL='B-ROLL AMBIENCE: quiet documentary sound under the real footage', BURSTS='BURSTS: the payoff burst ticks; the reference tick burst_tick_v1.mp3 is in this folder', Z11='ZIP 11: the fusion footage as a Foley feature, and the shots that changed after zips 1-10')[batch]}).\n"
+            f"Zip {i} of {n_all} of the v8 Astra Foley ({dict(PART1='PART 1: motion graphics', PART2='PART 2: the motion graphics that changed in v8, rendered from the current code', BROLL='B-ROLL AMBIENCE: quiet documentary sound under the real footage', BURSTS='BURSTS: the payoff burst ticks; the reference tick burst_tick_v1.mp3 is in this folder', Z11='ZIP 11: the fusion footage as a Foley feature, and the shots that changed after zips 1-10', Z12='ZIP 12: CHAPTER IDENTITY, one sound for every Part card', Z13='ZIP 13: GRAPHICS OVER FOOTAGE, and the rush-hour footage no pass covered')[batch]}).\n"
             f"Follow MASTER_PROMPT.txt in this folder for these reels ONLY: {', '.join(r['id'] for r in g)} "
             f"({sum(r['length_s'] for r in g):.1f} s of reel, {sum(len(r['segments']) for r in g)} segments).\n"
             f"The CSVs and the prompt cover every reel of the film; ignore the rows and sections for reels that are not in this zip.\n"
@@ -607,7 +642,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     while '--picture' in a:                    # --picture SECTION=path (repeatable): cut that section from this render instead
         i = a.index('--picture'); k, v = a[i + 1].split('=', 1); PICTURE[k] = v; del a[i:i + 2]
-    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS', 'z11': 'Z11'}
+    B = {'part1': 'PART1', 'part2': 'PART2', 'broll': 'BROLL', 'bursts': 'BURSTS', 'z11': 'Z11', 'z12': 'Z12', 'z13': 'Z13'}
     cmd = a[0]; batch = next((B[x] for x in a[1:] if x in B), 'PART1'); rest = [x for x in a[1:] if x not in B]
     if cmd == 'plan': plan()
     elif cmd == 'words': words()
