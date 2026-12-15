@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-09",
+ "role": "Part Two B: the Pact",
+ "labels": [
+  [
+   "A",
+   "chamber string quartet in gentle counterpoint that settles into agreement, then a soft horn choir"
+  ],
+  [
+   "B",
+   "a low brass chorale with pipe organ, solemn"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "84 BPM",
+     "chamber string quartet in gentle counterpoint that settles into agreement, then a soft horn choir"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a low brass chorale with pipe organ"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "84 BPM",
+     "a low brass chorale with pipe organ, solemn"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "chamber string quartet in gentle counterpoint that settles into agreement"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

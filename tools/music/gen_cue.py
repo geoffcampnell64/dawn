@@ -13,8 +13,9 @@ URL = 'https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192'
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 spec = json.loads(src.read_text())
 plan = spec['composition_plan']
-total = sum(s['duration_ms'] for s in plan['sections'])
-print(f"{spec['cue']}: {len(plan['sections'])} sections, {total / 1000:.1f} s -> {out}")
+parts = plan.get('sections') or plan.get('chunks')
+total = sum(s['duration_ms'] for s in parts)
+print(f"{spec['cue']}: {len(parts)} sections, {total / 1000:.1f} s -> {out}")
 if '--go' not in sys.argv:
     print(json.dumps(plan, indent=1)); sys.exit(0)
 
@@ -26,7 +27,7 @@ with urllib.request.urlopen(req, timeout=600) as r:
     hdrs = dict(r.headers)
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_bytes(data)
-out.with_suffix('.json').write_text(json.dumps({'plan': str(src), 'model_id': model, 'song_id': hdrs.get('song-id'), 'headers': hdrs}, indent=1))
+out.with_suffix('.json').write_text(json.dumps({'plan': str(src), 'model_id': model, 'song_id': hdrs.get('Song-Id') or hdrs.get('song-id'), 'headers': hdrs}, indent=1))
 with open(ROOT / 'ledger/generations.csv', 'a', newline='') as f:
     csv.writer(f).writerow([datetime.date.today().isoformat(), spec['cue'], 'elevenlabs-api', model,
                             f'{src.name} ({total / 1000:.0f} s)', cost or 'no cost header', 'pending'])

@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-10",
+ "role": "Part Three: the Mind",
+ "labels": [
+  [
+   "A",
+   "harp and an FM synth arpeggio over high violin harmonics, D Lydian, 6/8, luminous and curious"
+  ],
+  [
+   "B",
+   "celesta with harp, D Lydian, 6/8, sparkling"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "72 BPM",
+     "harp and an FM synth arpeggio over high violin harmonics, D Lydian, 6/8, luminous and curious"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "celesta with harp"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "72 BPM",
+     "celesta with harp, D Lydian, 6/8, sparkling"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "harp and an FM synth arpeggio over high violin harmonics"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-01",
+ "role": "Coin motif",
+ "labels": [
+  [
+   "A",
+   "a rising four-note motif on a glassy analog synth with a French horn an octave below, over a soft pipe organ chord"
+  ],
+  [
+   "B",
+   "the same rising four-note motif on a solo French horn over a soft string pad"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "72 BPM",
+     "a rising four-note motif on a glassy analog synth with a French horn an octave below, over a soft pipe organ chord"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "the same rising four-note motif on a solo French horn over a soft string pad"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "72 BPM",
+     "the same rising four-note motif on a solo French horn over a soft string pad"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a rising four-note motif on a glassy analog synth with a French horn an octave below"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

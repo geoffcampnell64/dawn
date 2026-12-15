@@ -1,0 +1,131 @@
+{
+ "cue": "AUD-02",
+ "role": "Synth ladder I",
+ "labels": [
+  [
+   "A",
+   "stage one: a single pure sine-wave synth pulse against warm pizzicato strings, very simple and clean"
+  ],
+  [
+   "B",
+   "stage two: a moving analog synth arpeggio with a resonant filter slowly opening"
+  ],
+  [
+   "C",
+   "stage three: FM synth bell tones over a sweeping wavetable synth pad"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "96 BPM",
+     "stage one: a single pure sine-wave synth pulse against warm pizzicato strings, very simple and clean"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "96 BPM",
+     "stage two: a moving analog synth arpeggio with a resonant filter slowly opening"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance"
+    ],
+    "context_adherence": "low"
+   },
+   {
+    "text": "[C] {instrumental}",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "96 BPM",
+     "stage three: FM synth bell tones over a sweeping wavetable synth pad"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

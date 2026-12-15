@@ -1,0 +1,51 @@
+{
+ "cue": "AUD-14",
+ "role": "Ending",
+ "labels": [
+  [
+   "A",
+   "warm open strings, soft pipe organ, a glassy analog synth figure, cellos and one French horn, hopeful, resolving"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 15000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "72 BPM",
+     "warm open strings, soft pipe organ, a glassy analog synth figure, cellos and one French horn, hopeful, resolving"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance"
+    ],
+    "context_adherence": "high"
+   }
+  ]
+ }
+}

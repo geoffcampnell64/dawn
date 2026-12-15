@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-11",
+ "role": "Part Four: the Engine",
+ "labels": [
+  [
+   "A",
+   "a modular synth sequence in 5/4 with tuba and bass trombone and a timpani roll, driving"
+  ],
+  [
+   "B",
+   "spiccato low strings with timpani, driving"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "112 BPM",
+     "a modular synth sequence in 5/4 with tuba and bass trombone and a timpani roll, driving"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "spiccato low strings with timpani"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "112 BPM",
+     "spiccato low strings with timpani, driving"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a modular synth sequence in 5/4 with tuba and bass trombone and a timpani roll"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

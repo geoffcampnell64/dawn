@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-05",
+ "role": "Risk",
+ "labels": [
+  [
+   "A",
+   "low double basses holding D against E-flat, two sub-bass synth tones beating slowly, no melody, tense"
+  ],
+  [
+   "B",
+   "a close low cluster of bass clarinet and contrabassoon, uneasy, no melody"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "60 BPM",
+     "low double basses holding D against E-flat, two sub-bass synth tones beating slowly, no melody, tense"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a close low cluster of bass clarinet and contrabassoon"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "60 BPM",
+     "a close low cluster of bass clarinet and contrabassoon, uneasy, no melody"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "low double basses holding D against E-flat"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "cue": "AUD-03",
+ "role": "Synth ladder II",
+ "labels": [
+  [
+   "A",
+   "stage four: a granular synth cloud with two synth sequences in canon, intricate and self-similar"
+  ],
+  [
+   "B",
+   "a degraded synth figure: tape-warped, wobbling pitch, lightly bit-crushed, unstable"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "92 BPM",
+     "stage four: a granular synth cloud with two synth sequences in canon, intricate and self-similar"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "92 BPM",
+     "a degraded synth figure: tape-warped, wobbling pitch, lightly bit-crushed, unstable"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

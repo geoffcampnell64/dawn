@@ -1,0 +1,51 @@
+{
+ "cue": "AUD-06",
+ "role": "Bed, warm",
+ "labels": [
+  [
+   "A",
+   "a quiet bed of non-vibrato cellos and basses with a pipe organ pedal note and very soft high violin harmonics"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 15000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "60 BPM",
+     "a quiet bed of non-vibrato cellos and basses with a pipe organ pedal note and very soft high violin harmonics"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance"
+    ],
+    "context_adherence": "high"
+   }
+  ]
+ }
+}

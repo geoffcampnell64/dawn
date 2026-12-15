@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-07",
+ "role": "Bed, cool",
+ "labels": [
+  [
+   "A",
+   "a quiet bed of sub-bass and a low-passed analog synth pad with faint high shimmer"
+  ],
+  [
+   "B",
+   "a quiet granular synth cloud holding one chord"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "60 BPM",
+     "a quiet bed of sub-bass and a low-passed analog synth pad with faint high shimmer"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a quiet granular synth cloud holding one chord"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 8000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "60 BPM",
+     "a quiet granular synth cloud holding one chord"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a quiet bed of sub-bass and a low-passed analog synth pad with faint high shimmer"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

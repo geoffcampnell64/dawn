@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-08",
+ "role": "Part Two A: the takeoff",
+ "labels": [
+  [
+   "A",
+   "sul ponticello string tremolo and a low bass clarinet over a sub-bass pulse, cold and candid"
+  ],
+  [
+   "B",
+   "bowed vibraphone and a bowed cymbal over a sub-bass pulse, cold and metallic"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "120 BPM",
+     "sul ponticello string tremolo and a low bass clarinet over a sub-bass pulse, cold and candid"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "bowed vibraphone and a bowed cymbal over a sub-bass pulse"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "120 BPM",
+     "bowed vibraphone and a bowed cymbal over a sub-bass pulse, cold and metallic"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "sul ponticello string tremolo and a low bass clarinet over a sub-bass pulse"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

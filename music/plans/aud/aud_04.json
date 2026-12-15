@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-04",
+ "role": "Human motif",
+ "labels": [
+  [
+   "A",
+   "a cello section in unison plays a sighing phrase falling and lifting, over soft pipe organ flute stops"
+  ],
+  [
+   "B",
+   "the same sighing phrase played by cellos with a warm analog synth in unison, human and machine together"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "66 BPM",
+     "a cello section in unison plays a sighing phrase falling and lifting, over soft pipe organ flute stops"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "the same sighing phrase played by cellos with a warm analog synth in unison"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "66 BPM",
+     "the same sighing phrase played by cellos with a warm analog synth in unison, human and machine together"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a cello section in unison plays a sighing phrase falling and lifting"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}

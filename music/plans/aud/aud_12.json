@@ -1,0 +1,93 @@
+{
+ "cue": "AUD-12",
+ "role": "Part Five: the Hands",
+ "labels": [
+  [
+   "A",
+   "a synth sequence doubled by vibraphone with the motor off and pizzicato strings in canon, one anvil hit in a rest"
+  ],
+  [
+   "B",
+   "a cimbalom ostinato, rhythmic and bright"
+  ]
+ ],
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[A] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "120 BPM",
+     "a synth sequence doubled by vibraphone with the motor off and pizzicato strings in canon, one anvil hit in a rest"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a cimbalom ostinato"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[B] {instrumental}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "high fidelity",
+     "clean, spacious mix",
+     "120 BPM",
+     "a cimbalom ostinato, rhythmic and bright"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "a synth sequence doubled by vibraphone with the motor off and pizzicato strings in canon"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ }
+}
