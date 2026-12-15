@@ -1,0 +1,23 @@
+{
+ "plan": "music/plans/score/P2-6.json",
+ "model_id": "music_v2_5",
+ "song_id": "tRI4mofktFRcyOxlvUNn",
+ "headers": {
+  "Connection": "close",
+  "Content-Length": "2170506",
+  "Access-Control-Allow-Headers": "*",
+  "Access-Control-Allow-Methods": "POST, PATCH, OPTIONS, DELETE, GET, PUT",
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Max-Age": "600",
+  "Alt-Svc": "h3=\":443\"; ma=2592000",
+  "Content-Type": "audio/mpeg",
+  "Date": "Tue, 15 Dec 2026 12:22:33 GMT",
+  "Server": "uvicorn",
+  "Song-Id": "tRI4mofktFRcyOxlvUNn",
+  "Strict-Transport-Security": "max-age=1800;",
+  "Vary": "Accept-Language",
+  "Via": "1.1 google",
+  "X-Region": "us-central1",
+  "X-Trace-Id": "1f0e0372458051444cf4d9d2774f85b8"
+ }
+}

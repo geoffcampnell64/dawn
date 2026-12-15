@@ -53,7 +53,7 @@ def contrast(voice_wav, bed_wav):
     return (float(m.group(1)) if m else None), r
 
 buf = np.zeros((int(round(FILM * SR)) + SR, 2), np.float32)
-report = []
+report = []; GAINS = {}   # gain_group -> gain (pieces of one cue share one level)
 for c in json.load(open(cues_f)):
     sec = c['section']
     if sec not in starts: print('skip (section not in manifest)', c['cue']); continue
@@ -63,12 +63,16 @@ for c in json.load(open(cues_f)):
     voice = tmp / f"v_{c['cue']}.wav"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s0), '-t', str(dur), '-i', str(ROOT / files[sec]), '-vn', '-ac', '2', '-ar', str(SR), str(voice)], check=True)
     lo, hi, gain, med, rep = -36.0, 12.0, -10.0, None, ''
-    for _ in range(9):
+    grp = c.get('gain_group')
+    if grp in GAINS:
+        gain = GAINS[grp]; bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav'); med, rep = contrast(voice, tmp / 'b.wav')
+    for _ in range(0 if grp in GAINS else 9):
         gain = (lo + hi) / 2; bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav')
         med, rep = contrast(voice, tmp / 'b.wav')
         if med is None: gain = -14.0; bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav'); break
         if abs(med - TARGET) < 0.4: break
         lo, hi = (gain, hi) if med > TARGET else (lo, gain)
+    if grp and grp not in GAINS: GAINS[grp] = gain
     x = pcm(tmp / 'b.wav'); i = int(round((starts[sec] + s0) * SR))
     buf[i:i + len(x)] += x[:len(buf) - i]
     fails = re.search(r'FAIL \(over 2 s under [0-9.]+ dB\): (\d+)', rep or '')
