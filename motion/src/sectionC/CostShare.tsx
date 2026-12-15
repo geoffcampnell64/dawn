@@ -1,23 +1,25 @@
 // C7a (L31 "The joints alone make up roughly half of what a humanoid costs."): its own shot (Geoff review 5, N6: it felt tucked
-// in, and the smooth morph into "robots building robots" implied a link that does not exist). One humanoid (the C4 Apollo
-// render, front frame, held) with its joints marked; on "joints" the joint rings light (mint = machine), on "make up" a parts-bill
-// bar draws and hairlines run from the joints to it, and the joints' share fills to roughly half on "half" (estimates 40-60%).
-// Held through "costs", then a hard cut to Fleet (b).
+// in, and the smooth morph into "robots building robots" implied a link that does not exist). One humanoid with its joints marked;
+// on "joints" the joint rings light (mint = machine), on "make up" a parts-bill bar draws and hairlines run from the joints to it,
+// and the joints' share fills to roughly half on "half" (estimates 40-60%). Held through "costs", then a hard cut to Fleet (b).
+// 15 Dec (Geoff: "very gently spin ... left 3/4 to right 3/4"): the held c4_hum frame is replaced by a Blender turntable of the
+// Apptronik Apollo (tools/blender/apollo_turn.py: MuJoCo Menagerie model, -45 -> +45 deg, ease in/out over the shot's 95 frames
+// + 12 handles), played frame by frame (motion/public/sectionC/apollo_turn/####.png, full frame, transparent); the rings and
+// hairlines ride the joint centres the script projects every frame (apollo_turn_joints.json). Joints on the far side of the
+// body dim a little.
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {K, Svg, Tag, Title} from '../charts/ChartKit';
 import {Caption, INKS, cue, hash, lin, smooth, snap, useCanvas, useT} from '../sectionB/kit';
+import turn from './apollo_turn_joints.json';
 
 const ROBOT = INKS[5];
-// Apollo front frame (motion/public/sectionC/c4_hum/0001.png, 512 px): joint centres in source px, marked approximately
-const JOINTS: [number, number][] = [
-  [257, 95],                                   // neck
-  [195, 120], [313, 120], [178, 198], [337, 198], [175, 245], [342, 245],   // shoulders, elbows, wrists
-  [257, 205],                                  // waist
-  [230, 248], [285, 248], [222, 355], [292, 355], [217, 440], [292, 440],   // hips, knees, ankles
-];
-const S = 1.6, CX = 440, TOP = 215;           // shown at 1.6x (clear of the title); source x 257 -> screen CX; source y 28 (head top) -> TOP
-const sx = (x: number) => CX + (x - 257) * S, sy = (y: number) => TOP + (y - 28) * S;
+// the turntable (tools/blender/apollo_turn.py): render px of each joint centre per frame, [x, y, depth behind the turn axis (m)]
+// for neck, shoulders, elbows, wrists, waist, hips, knees, ankles; the turn axis is at screen x CX
+const TRACK = turn.track as unknown as Record<string, [number, number, number][]>;
+const NJ = turn.joints.length, CX = 440;
+const turnFrame = (f: number) => Math.min(turn.frames_total, Math.max(1, f + 1));
+const far = (z: number) => Math.min(1, Math.max(0, (z - 0.01) / 0.05));      // 0 near side .. 1 well behind the body
 const BAR = {x: 880, y: 500, w: 880, h: 120};
 
 // 14 Dec note 4 (D6): the joints' share is MACHINED STEEL (why joints are expensive: precision manufacturing), not the machine-
@@ -55,6 +57,7 @@ const steelTexture = (w: number, h: number) => {
 
 export const CostShare: React.FC<{t0: number}> = ({t0}) => {
   const T = useT(t0);
+  const fi = turnFrame(useCurrentFrame()), J = TRACK[String(fi)];
   const cJ = cue('L31', 'joints'), cMake = cue('L31', 'make'), cHalf = cue('L31', 'half'), cCost = cue('L31', 'costs', 1, true);
   const push = 1 + 0.025 * lin(T, t0, cCost + 1.2);                       // slow push, tokens: ~6 % / 10 s
   const jA = (i: number) => snap((T - cJ - i * 0.05) / 0.25);
@@ -78,20 +81,20 @@ export const CostShare: React.FC<{t0: number}> = ({t0}) => {
     if (d > 0) {
       ctx.strokeStyle = ROBOT; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.45;
       ctx.beginPath();
-      JOINTS.forEach(([x, y], i) => { const X = sx(x) * push + (1 - push) * CX, Y = sy(y) * push + (1 - push) * 540;
-        const ex = BAR.x, ey = BAR.y + 12 + (i / (JOINTS.length - 1)) * (BAR.h - 24);
+      J.forEach(([x, y], i) => { const X = x * push + (1 - push) * CX, Y = y * push + (1 - push) * 540;
+        const ex = BAR.x, ey = BAR.y + 12 + (i / (NJ - 1)) * (BAR.h - 24);
         ctx.moveTo(X, Y); ctx.lineTo(X + (ex - X) * d, Y + (ey - Y) * d); });
       ctx.stroke(); ctx.globalAlpha = 1;
     }
-  }, [T]);
+  }, [T, fi]);
   const pulse = 0.5 + 0.5 * Math.sin(T * 3.1);
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: `${CX}px 540px`}}>
-      <Img src={staticFile('sectionC/c4_hum/0001.png')} style={{position: 'absolute', left: CX - 257 * S, top: TOP - 28 * S, width: 512 * S, height: 512 * S}} />
+      <Img src={staticFile(`sectionC/apollo_turn/${String(fi).padStart(4, '0')}.png`)} style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
       <Svg>
-        {JOINTS.map(([x, y], i) => { const a = jA(i); return a > 0 && <g key={i} opacity={a}>
-          <circle cx={sx(x)} cy={sy(y)} r={11 + 2 * pulse} fill="none" stroke={ROBOT} strokeWidth={3} />
-          <circle cx={sx(x)} cy={sy(y)} r={3.5} fill={ROBOT} />
+        {J.map(([x, y, z], i) => { const a = jA(i) * (1 - 0.45 * far(z)); return a > 0 && <g key={i} opacity={a}>
+          <circle cx={x} cy={y} r={11 + 2 * pulse} fill="none" stroke={ROBOT} strokeWidth={3} />
+          <circle cx={x} cy={y} r={3.5} fill={ROBOT} />
         </g>; })}
       </Svg>
     </AbsoluteFill>

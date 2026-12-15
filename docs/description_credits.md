@@ -346,3 +346,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 - Part Seven, grid repair: WAPA lineman, Puerto Rico 2017: US Department of Energy, public domain
 - Part Seven, telescopes and the far side: Far side of the Moon crossing the Earth, 16 Jul 2015: NASA/NOAA DSCOVR EPIC, public domain; Canadarm2 and Dextre: NASA, iss073e0695937, public domain; WASP-39b spectrum: NASA/ESA/CSA, STScI, NASA SVS 14947
 - Part Seven, the chamber votes: European Parliament plenary vote, Strasbourg, Sept 2024: © European Union 2024, Source: EP, CC BY 2.0, via Wikimedia Commons
+
+## 15 Dec: Part One C7a humanoid turntable (L31 "The joints alone make up roughly half of what a humanoid costs.")
+- Apptronik Apollo 3D model: "Apptronik Apollo Description (MJCF)", MuJoCo Menagerie (Google DeepMind / Apptronik), Apache License 2.0 · https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo (rendered in Blender as a turntable; pose and materials ours)

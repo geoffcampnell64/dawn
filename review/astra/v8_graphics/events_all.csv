@@ -292,7 +292,7 @@ P2B,103.5,0.6,the sensor box closes from two halves,astra,machines,clamp_snap,re
 P2B,106.94,0.8,rack power gauge comes alive,astra,machines,counter_run,render
 P2B,107.62,0.8,exhaust temperature gauge comes alive,astra,machines,counter_run,render
 P2B,109.28,0.5,a numbered tamper seal snaps across the seam,el-paper,charts,stamp,render
-P2B,109.96,0.6,"a camera on its bracket turns on, REC",silent-text,machines,tick_soft,render
+P2B,109.96,0.6,"a camera on its bracket turns on, REC",astra,machines,tick_soft,render
 P2B,118.46,1.2,evaluators walk in through the lab line,astra,charts,tick_soft,render
 P2B,119.54,1.5,the evaluation panel runs row by row,astra,charts,line_draw,render
 P2B,121.94,0.7,the traces part; the row flags,astra,minds,pulse_low,render

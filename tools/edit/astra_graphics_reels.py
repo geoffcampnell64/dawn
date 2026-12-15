@@ -53,7 +53,7 @@ PAPER_RX = re.compile(r'on the table|camera moves to p\.|camera to p\.|time hori
                       r'lifts? off (the page|as a slip)|drops onto its date|highlighter|charter|clause|ballot|letter|signature|'
                       r'ticks?: |the four domestic clauses|record \(paper\)|the x goes in the box|ticks the other', re.I)
 # words and numbers landing on screen: silent by design (the voice carries them; a tick on every label would be busy)
-TEXT_RX = re.compile(r'^"[^"]+"( figure)? (lands|snaps in|wipes in|counts in)|^"[^"]+" share meter|\blabels?\b|tags? lands?|\bbracket\b|'
+TEXT_RX = re.compile(r'^"[^"]+"( figure)? (lands|snaps in|wipes in|counts in)|^"[^"]+" share meter|\blabels?\b|tags? lands?|^bracket|bracket (snaps|runs|")|'
                      r'title card in|names land|gap label|lands at the head|record marked|^bracket', re.I)
 OVER_BROLL_RX = re.compile(r'overlay on broll|overlay on footage|label over broll|move on photo', re.I)
 WORLDS = {
@@ -134,7 +134,7 @@ def segments(ev):
                 cur = dict(section=sec, a=a, b=b, ev=[e]); out.append(cur)
     for s in out:                            # paper/EL events that fall inside a segment are listed so Astra leaves them silent
         s['a'] = round(round(s['a'] * FPS) / FPS, 4); s['b'] = round(round(s['b'] * FPS) / FPS, 4)
-        s['el'] = [e for e in ev if e['section'] == s['section'] and e['cls'] == 'el-paper' and s['a'] <= e['t'] < s['b']]
+        s['el'] = [e for e in ev if e['section'] == s['section'] and e['cls'] in ('el-paper', 'silent-text') and s['a'] <= e['t'] < s['b']]
         c = {}
         for e in s['ev']:
             if e['world']: c[e['world']] = c.get(e['world'], 0) + 1
@@ -182,7 +182,8 @@ def plan():
                 for e in sorted(s['ev'] + s['el'], key=lambda e: e['t']):
                     ss = max(0.0, e['t'] - s['a'])
                     wr.writerow([s['id'], r['id'], s['section'], e['t'], round(ss, 3), int(round(ss * FPS)), round(s['pop'] + LEAD + ss, 3), e['d'], e['event'],
-                                 'astra' if e['cls'] == 'astra' else 'elevenlabs (leave silent)', e['light_sid'], e['under_speech']])
+                                 {'astra': 'astra', 'el-paper': 'elevenlabs paper (leave silent)', 'silent-text': 'text lands (leave silent)'}[e['cls']],
+                                 e['light_sid'], e['under_speech']])
     with open(OUT / 'events_all.csv', 'w', newline='') as fh:
         wr = csv.writer(fh); wr.writerow(['section', 'section_s', 'duration_s', 'event', 'class', 'world', 'light_pass_sound', 'note'])
         for e in ev: wr.writerow([e['section'], e['t'], e['d'], e['event'], e['cls'], e['world'], e['light_sid'], e['note']])
@@ -229,26 +230,26 @@ def tc(t):
     f = int(round(t * FPS)); return f'{f // (3600 * FPS):02d}\\:{f // (60 * FPS) % 60:02d}\\:{f // FPS % 60:02d}\\:{f % FPS:02d}'
 
 def build_segment(s):
-    sec = s['section']; a, b = float(s['section_in_s']), float(s['section_out_s']); D = b - a
+    sec = s['section']; a, b = float(s['section_in_s']), float(s['section_out_s']); D = b - a; N = int(s['length_frames'])
     fa = float(s['film_in_s']); out = SCR / f"{s['segment']}.mov"
     if out.exists() and out.stat().st_size > 0: return out
-    # picture: the film v7 720p (audio stripped), cut by frame, scaled; burnt in: id + film timecode + segment time
-    txt = (f"drawtext=fontfile={FONT}:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=4:x=8:y=8:"
-           f"text='{s['segment']}  {sec}':,"
-           f"drawtext=fontfile={FONT}:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=4:x=8:y=h-30:"
-           f"text='film %{{pts\\:hms\\:{fa:.4f}}}  seg %{{eif\\:n\\:d}}f  %{{pts\\:flt}}s'")
+    dt = lambda x, y, size, text: (f"drawtext=fontfile={FONT}:fontsize={size}:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=4:"
+                                   f"x={x}:y={y}:text='{text}'")
+    # picture: the film v7 720p with its audio stripped (-an), accurate seek to the segment's first frame, N frames, scaled;
+    # burnt in: segment id and section (top left), segment frame / seconds and film timecode (bottom left)
+    burn = ','.join([dt(8, 8, 20, f"{s['segment']}  {sec}  {a:.2f}-{b:.2f}s"),
+                     dt(8, 'h-32', 20, f"seg f%{{eif\\:n\\:d\\:3}}  %{{pts\\:flt}}s   film %{{pts\\:hms\\:{fa:.4f}}}")])
     fv = (f"color=black:s={W}x{H}:r={FPS}:d={LEAD}[lead];[lead]drawbox=x=0:y=0:w={W}:h={H}:color=white:t=fill:enable='lt(t,{1/FPS:.5f})',"
-          f"drawtext=fontfile={FONT}:fontsize=28:fontcolor=white:x=(w-tw)/2:y=(h-th)/2:text='{s['segment']}  (2-pop)':enable='gte(t,{1/FPS:.5f})'[pop];"
-          f"[0:v]trim=start_frame={int(round(fa * FPS))}:end_frame={int(round(fa * FPS)) + int(s['length_frames'])},setpts=PTS-STARTPTS,"
-          f"scale={W}:{H}:flags=bicubic,fps={FPS},{txt}[seg];color=black:s={W}x{H}:r={FPS}:d={TAIL}[tail];[pop][seg][tail]concat=n=3:v=1:a=0,format=yuv420p[v]")
+          + dt('(w-tw)/2', '(h-th)/2', 30, f"{s['segment']}  2-pop") + f":enable='gte(t,{1/FPS:.5f})'[pop];"
+          f"[0:v]trim=end_frame={N},setpts=PTS-STARTPTS,scale={W}:{H}:flags=bicubic,fps={FPS},{burn}[seg];"
+          f"color=black:s={W}x{H}:r={FPS}:d={TAIL}[tail];[pop][seg][tail]concat=n=3:v=1:a=0,format=yuv420p[v]")
     g = 10 ** (VO_GAIN_DB / 20)
+    # audio: the 2-pop beep, then the narration ONLY (the section render's own track, which is narration alone), low; then silence
     fa_ = (f"sine=f=1000:d={1/FPS:.5f}:sample_rate=48000,volume=0.5,aformat=channel_layouts=stereo,apad=whole_dur={LEAD}[beep];"
            f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={g:.4f},apad=whole_dur={D},atrim=0:{D}[ref];"
            f"anullsrc=r=48000:cl=stereo,atrim=0:{TAIL}[at];[beep][ref][at]concat=n=3:v=0:a=1[a]")
-    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{max(0, fa - 5):.3f}', '-copyts', '-start_at_zero', '-an', '-i', str(FILM), '-i', str(SECS[sec]['file']),
-         '-filter_complex', fv.replace(f'trim=start_frame={int(round(fa * FPS))}', f'trim=start_frame={int(round(fa * FPS)) - int(round(max(0, fa - 5) * FPS))}')
-         .replace(f':end_frame={int(round(fa * FPS)) + int(s["length_frames"])}', f':end_frame={int(round(fa * FPS)) - int(round(max(0, fa - 5) * FPS)) + int(s["length_frames"])}')
-         + ';' + fa_, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-c:a', 'pcm_s16le', str(out)])
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{fa:.5f}', '-an', '-i', str(FILM), '-vn', '-i', str(SECS[sec]['file']),
+         '-filter_complex', fv + ';' + fa_, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-c:a', 'pcm_s16le', str(out)])
     return out
 
 def build(only=None):
