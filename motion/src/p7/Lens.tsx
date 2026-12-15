@@ -18,7 +18,7 @@
 //             30 pc: Turyshev & Toth 2020), and the craft builds it one pixel per position, scanning across it over months;
 //             the passes then sharpen (more positions, the blur of the lens's point-spread deconvolved) until continents, oceans
 //             and clouds show. The planet: code-drawn (tools/edit/p7_exoplanet.py), an Earth-like world that is not Earth, its disc
-//             centred in the frame at 0.8 of the frame's radius. Simulation, captioned as illustrative.
+//             centred in the frame, filling it to a 14 px margin (v8). Simulation, captioned as illustrative.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {Caption, HEAT, Lab, MIST, STEEL, W, cueAfter, cueAny, drift, fade, hash, lerp, smooth, twos, u01, useCanvas, useT} from './kit';

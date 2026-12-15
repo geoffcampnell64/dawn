@@ -1,9 +1,13 @@
 """Build the film-length music track from the score cues (mixing only: every sound is an ElevenLabs file; this script only
 places, levels, carves and fades them, as an editor would). r3 mix design with Geoff's 18 dB:
-  - per cue: a slow rider narrows the cue's own loudness range (loudnorm LRA 7, then a 1 s / 2.5 s compressor);
-  - a safety rider pulls the music down only where it would come within 12 dB of the voice (1 s / 2.5 s, max 10 dB);
+  - per cue: a slow rider narrows the cue's own loudness range (loudnorm LRA 7, then a 1 s / 2.5 s compressor), then (v8b, Geoff
+    15 Dec "blended, no dramatic changes in volume, especially at the end of a sentence") the slow leveller pulls the cue's own
+    swells and pull-backs towards its median level (2 s window, LEVEL_K of the difference, at most -6/+3 dB, 1.5 s smoothing);
+  - a safety rider pulls the music down only where it would come within 12 dB of the voice (v8b: holds through line gaps of up to
+    RIDE_HOLD s, 1 s attack with 1.5 s look-ahead, RIDE_RELEASE s release; max 10 dB);
   - one fixed gain per cue, chosen so the median under-speech contrast (tools/edit/contrast_check.py) is TARGET dB;
-  - the carve: while he speaks, the 1-4 kHz band of the music ducks harder (sidechain from the section's own audio; 4:1 since 15 Dec, Geoff: music too quiet at 20:1);
+  - the carve: while he speaks, the 1-4 kHz band of the music ducks harder (sidechain from the section's own audio; 4:1 since 15 Dec, Geoff: music too quiet at 20:1;
+    v8b: CARVE_RATIO:1 with a CARVE_RELEASE ms release, so it holds through line gaps and nothing pumps up when he stops);
   - Foley features: inside each Foley window the music is held at least FOLEY_GAP dB under the Foley's level;
   - no music in the Section A crescendo (123.0 s to the section end), in COIN-END, or in OPENING (it has its own score).
   - --stingers (v8 payoffs plan 4.3): after the cues, before the Foley hold and the mutes: bed ducks, the stingers ("gap", "under",
@@ -21,6 +25,9 @@ a = sys.argv[1:]; man, cues_f, out = a[0], a[1], a[2]
 TARGET = float(a[a.index('--target') + 1]) if '--target' in a else 18.0
 STINGERS = a[a.index('--stingers') + 1] if '--stingers' in a else None
 FOLEY_GAP = 10.0
+CARVE_RATIO, CARVE_ATTACK, CARVE_RELEASE = 2, 300, 2500          # v8b gentle carve (was 4:1, 150 / 900 ms)
+RIDE_ATTACK, RIDE_RELEASE, RIDE_HOLD, RIDE_LOOK = 1.0, 3.5, 2.0, 1.5   # v8b slow rider (was 0.3 s / 2.5 s, no hold, 0.8 s look-ahead)
+LEVEL_K, LEVEL_CUT, LEVEL_BOOST, LEVEL_WIN, LEVEL_SMOOTH = 0.8, 6.0, 3.0, 2.0, 1.5   # v8b slow leveller on each cue
 MUTE = [('SECTION-A', 123.0, None), ('COIN-END', 0.0, None), ('OPENING', 0.0, None)]
 sys.path.insert(0, str(ROOT / 'tools/edit'))
 FOLEY = [('SECTION-C', 156 / 24, 'mech_actuator.wav'), ('P4', 1836 / 24, 'mech_panel.wav'), ('SECTION-C', 102.3, 'seg2_c12.wav'),
@@ -41,15 +48,45 @@ def pcm(path, ss=None, dur=None):
           ['-i', str(path), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32).reshape(-1, 2).copy()
 
+def leveller(x):
+    """Slow leveller (a fader that follows the cue's own 2 s loudness): pulls swells and pull-backs towards the cue's median level.
+    Near-silent passages (written stops, more than 30 dB under the cue's loudest moment) are left alone."""
+    h, w = int(0.05 * SR), int(0.4 * SR)
+    L = 10 * np.log10(np.convolve((x.astype(np.float64) ** 2).mean(1), np.ones(w) / w, 'same')[::h] + 1e-12)
+    valid = (L > L.max() - 30) & (L > -70)
+    if valid.sum() < 20: return x
+    R = float(np.median(L[valid])); k = int(LEVEL_WIN / 0.05)
+    num, den = np.convolve(np.where(valid, L, 0.0), np.ones(k), 'same'), np.convolve(valid.astype(float), np.ones(k), 'same')
+    ok = den > 0.3 * k
+    g = np.where(ok, np.clip(LEVEL_K * (R - num / np.maximum(den, 1)), -LEVEL_CUT, LEVEL_BOOST), 0.0)
+    k2 = int(LEVEL_SMOOTH / 0.05); g = np.convolve(g, np.ones(k2) / k2, 'same')
+    return x * (10 ** (np.interp(np.arange(len(x)) / SR, np.arange(len(g)) * 0.05, g) / 20)).astype(np.float32)[:, None]
+
+PREP = {}
+def prep(music, off, dur, level):
+    """The cue's own processing, independent of gain and voice (cached): trim, loudnorm + compressor + leveller (level=True), or
+    the bare trim (level=False: a stinger's own shape is kept)."""
+    key = (str(music), round(off, 4), round(dur, 4), level)
+    if key not in PREP:
+        lv = ",loudnorm=I=-24:LRA=7:TP=-3,acompressor=threshold=0.1:ratio=3:attack=1000:release=2500:knee=6" if level else ""
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(music), '-filter_complex',
+                              f"[0:a]atrim={off}:{off + dur},asetpts=N/SR/TB,aresample={SR},aformat=channel_layouts=stereo{lv}[o]",
+                              '-map', '[o]', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+        if level: x = leveller(x)
+        f = tmp / f'prep_{len(PREP)}.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', str(f)], input=x.tobytes(), check=True)
+        PREP[key] = f
+    return PREP[key]
+
 def bed(voice_wav, music, off, dur, gain, fi, fo, path, level=True):
-    lv = "loudnorm=I=-24:LRA=7:TP=-3,acompressor=threshold=0.1:ratio=3:attack=1000:release=2500:knee=6," if level else ""   # level=False: a stinger's own shape is kept
-    g = (f"[1:a]atrim={off}:{off + dur},asetpts=N/SR/TB,aresample={SR},aformat=channel_layouts=stereo,"
-         f"{lv}volume={gain}dB,asplit=3[m1][m2][m3];"
+    m = prep(music, off, dur, level)
+    g = (f"[1:a]volume={gain}dB,asplit=3[m1][m2][m3];"
          f"[m1]lowpass=f=1000:p=2,lowpass=f=1000:p=2[lo];[m2]highpass=f=1000:p=2,highpass=f=1000:p=2,lowpass=f=4000:p=2,lowpass=f=4000:p=2[mid];"
          f"[m3]highpass=f=4000:p=2,highpass=f=4000:p=2[hi];"
-         f"[mid][0:a]sidechaincompress=threshold=0.02:ratio=4:attack=150:release=900:makeup=1:knee=6[midd];"
+         f"[mid][0:a]sidechaincompress=threshold=0.02:ratio={CARVE_RATIO}:attack={CARVE_ATTACK}:release={CARVE_RELEASE}:makeup=1:knee=6[midd];"
          f"[lo][hi]amix=inputs=2:normalize=0[lh];[lh][midd]amix=inputs=2:normalize=0,afade=t=in:d={fi},afade=t=out:st={max(0, dur - fo)}:d={fo}[o]")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voice_wav), '-i', str(music), '-filter_complex', g, '-map', '[o]',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voice_wav), '-i', str(m), '-filter_complex', g, '-map', '[o]',
                     '-t', str(dur), str(path)], check=True)
 
 def ebur(path):
@@ -60,7 +97,8 @@ def ebur(path):
 RIDE_FLOOR, RIDE_MAX = 12.0, 10.0
 def ride(voice_wav, bed_wav):
     """The safety rider (r3 strategy): where the music would come within RIDE_FLOOR dB of the voice while he speaks, pull it down
-    smoothly (1 s attack, 2.5 s release, at most RIDE_MAX dB); elsewhere the music is untouched. Returns the deepest cut in dB."""
+    smoothly (v8b: the cut is held through gaps of up to RIDE_HOLD s, RIDE_ATTACK s attack with RIDE_LOOK s look-ahead, RIDE_RELEASE s
+    release, at most RIDE_MAX dB), so the music does not come up in a line gap; elsewhere it is untouched. Returns the deepest cut in dB."""
     V, B = ebur(voice_wav), ebur(bed_wav)
     n = min(len(V), len(B))
     if n == 0: return 0.0
@@ -68,10 +106,10 @@ def ride(voice_wav, bed_wav):
     loud = np.sort(V[V[:, 0] > -70, 0]); ref = loud[int(len(loud) * 0.9)] if len(loud) else -20
     speak = (V[:, 0] > ref - 10) & (V[:, 1] > -70)
     deficit = np.where(speak, np.clip(RIDE_FLOOR - (V[:, 1] - B[:, 0]), 0, RIDE_MAX), 0.0)
-    g = np.zeros(n); a, r = 1 - np.exp(-0.1 / 0.3), 1 - np.exp(-0.1 / 2.5)   # 100 ms frames; reaches the cut within about 1 s
-    look = np.maximum.accumulate(deficit[::-1])[::-1]  # placeholder for shape
+    g = np.zeros(n); a, r = 1 - np.exp(-0.1 / RIDE_ATTACK), 1 - np.exp(-0.1 / RIDE_RELEASE)   # 100 ms frames
+    hb, la = int(RIDE_HOLD / 0.1), int(RIDE_LOOK / 0.1)
     for i in range(n):
-        tgt = max(deficit[i:i + 8].max(), 0)            # look ahead 0.8 s so the dip is in place before the loud spot
+        tgt = max(deficit[max(0, i - hb):i + la].max(), 0)   # hold the cut through a line gap; look ahead so the dip is in place
         g[i] = (g[i - 1] if i else 0) + ((a if tgt > (g[i - 1] if i else 0) else r) * (tgt - (g[i - 1] if i else 0)))
     if g.max() < 0.3: return 0.0
     x = pcm(bed_wav); t = np.arange(len(x)) / SR
@@ -140,6 +178,13 @@ def voice_ref(sec, t):
     V = ebur(v); loud = np.sort(V[V[:, 0] > -70, 0]); ref = loud[int(len(loud) * 0.9)]
     return float(np.median(V[(V[:, 0] > ref - 10) & (V[:, 1] > -70), 1]))
 
+def bed_level(sec, t):
+    """The music bus's own level around t (median momentary loudness over t-2..t+2), or None where there is no music."""
+    i0, i1 = int(round(film_t(sec, t - 2) * SR)), int(round(film_t(sec, t + 2) * SR)); f = tmp / 'bedl.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', str(f)], input=buf[i0:i1].tobytes(), check=True)
+    M = ebur(f)[4:, 0]; M = M[M > -70]
+    return float(np.median(M)) if len(M) > 5 else None
+
 def apply_env(path, times, dbs):
     """Multiply a rendered stinger by a gain curve in dB (piecewise linear through (time, dB) points): a fader, nothing more."""
     x = pcm(path); t = np.arange(len(x)) / SR
@@ -151,8 +196,9 @@ def stingers(spec_f):
     live = [s for s in S.get('stingers', []) if s.get('mode', 'off') != 'off' and s['section'] in starts]
     for s in S.get('stingers', []):
         if s not in live: print(f"stinger {s['id']}: not placed ({s.get('why_off', 'off')})")
-    for s in live:                                       # 1. bed ducks first, so the stinger itself is not ducked
-        if s.get('duck'): bus_gain(s['section'], s['duck'][0], s['duck'][1], s['duck_bed_db'], s.get('duck_ramp', 0.3), f"bed duck for {s['id']}")
+    BEDL = {s['id']: bed_level(s['section'], s['at_s']) for s in live if s['mode'] == 'gap'}   # the bed's own level, before any duck
+    for s in live:                                       # 1. bed ducks first, so the stinger itself is not ducked (v8b: slow ramps)
+        if s.get('duck'): bus_gain(s['section'], s['duck'][0], s['duck'][1], s['duck_bed_db'], s.get('duck_ramp', 1.0), f"bed duck for {s['id']}")
     for s in live:                                       # 2. the stingers
         sec, at, dur, off = s['section'], s['at_s'], s['dur_s'], s['in_s']
         asset = ROOT / s['asset']; fi, fo = s.get('fade_in', 0.05), s.get('fade_out', 1.0)
@@ -171,17 +217,28 @@ def stingers(spec_f):
             vref = voice_ref(sec, at)
             bed(voice, asset, off, dur, 0.0, fi, fo, path, level=False)
             M = ebur(path)[:, 0]
-            if mode == 'gap':
-                gain = vref + s.get('peak_db', -8.0) - M.max()
+            if mode == 'gap':                             # v8b blended: starts under the last words, sits in the bed, peaks at most over_bed_db above it
+                bl = BEDL[s['id']]; dry = bl is None
+                if dry: bl = vref - TARGET                    # no bed (a dry span): the approved bed level
+                cap = bl + s.get('over_bed_db', 3.0)
+                tt = (np.arange(len(M)) + 1) * 0.1 - 0.2      # momentary frame centres
+                valid = (M > M.max() - 30) & (tt >= fi) & (tt <= dur - fo)
+                gain = bl - float(np.median(M[valid]))        # the stinger's median at the bed level
+                Lg = M + gain                                 # slow fader: peaks down to the cap, quiet passages up to bed - 3 (at most +6)
+                f = np.clip(cap - Lg, -12, 0) + np.where(valid, np.clip((bl - 3) - Lg, 0, 6), 0.0)
+                f = np.array([f[max(0, i - 4):i + 5].min() for i in range(len(f))])
+                f = np.convolve(f, np.ones(8) / 8, 'same')
                 bed(voice, asset, off, dur, gain, fi, fo, path, level=False)
-                tn = s['next_s'] - at; tail = 0.0             # the tail: at least 15 dB under the voice from 0.3 s after the next word
+                apply_env(path, np.concatenate([[0], tt, [dur + 1]]), np.concatenate([[f[0]], f, [f[-1]]]))
+                tn = s['next_s'] - at; tail = 0.0             # under the next words: at most the approved bed level, reached over 1 s
                 for _ in range(4):
-                    M = ebur(path)[:, 0]; tt = (np.arange(len(M)) + 1) * 0.1   # momentary frame ends; window = the 0.4 s before
-                    over = M[tt - 0.4 >= tn + 0.3].max(initial=-120) - (vref - 15.0)
+                    M2 = ebur(path)[:, 0]; t2 = (np.arange(len(M2)) + 1) * 0.1
+                    over = M2[t2 - 0.4 >= tn + 1.0].max(initial=-120) - (vref - TARGET)
                     if over <= 0: break
-                    tail += over + 0.3; apply_env(path, [0, tn, tn + 0.3, dur + 1], [0, 0, -(over + 0.3), -(over + 0.3)])
+                    tail += over + 0.3; apply_env(path, [0, tn, tn + 1.0, dur + 1], [0, 0, -(over + 0.3), -(over + 0.3)])
                 cut = ride(voice, path)
-                note = f"vref {vref:.1f} LUFS, peak {vref + s.get('peak_db', -8.0):.1f}, tail -{tail:.1f} dB from {s['next_s'] + 0.3:.2f}"
+                note = (f"vref {vref:.1f} LUFS, bed {bl:.1f}{' (dry: voice - target)' if dry else ''}, cap {cap:.1f}, fader {f.min():+.1f}..{f.max():+.1f} dB, "
+                        f"tail -{tail:.1f} dB from {s['next_s']:.2f}")
             else:                                         # swell: held part at to_db under the voice, fader from from_db at the rise; gain frozen, hard stop
                 tr, th = s['rise_s'] - at, s['hold_s'] - at
                 tt = (np.arange(len(M)) + 1) * 0.1; held = M[(tt - 0.4 >= th) & (tt <= dur)]
