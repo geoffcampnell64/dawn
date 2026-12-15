@@ -1,0 +1,126 @@
+file,segment,shot and source type,in_frame,out_exclusive,treatment,RMS dBFS,peak dBFS,spots and segment frames
+R09_broll1_part1.wav,R09-01,"a real office at work, real time (Pixabay 38919, v8: real speed) [real-time footage] [v8 picture]",6,63,office,-39.61,-27.22,
+R09_broll1_part1.wav,R09-02,"control room, P1-003 (generated clip, slow 2.5D) [generated clip]",6,98,control,-44.5,-31.0,
+R09_broll1_part1.wav,R09-02,"robotic flame-cutting of steel girders (FERROFLEX, real footage, slow push) [real-time footage]",98,187,torch,-37.84,-27.04,torch f101
+R09_broll1_part1.wav,R09-03,"teacher at the board (clip, under the Part One card dissolve) [archival / agency footage]",6,45,class,-44.5,-31.48,
+R09_broll1_part1.wav,R09-03,production line clip [real-time footage],45,84,hall,-38.51,-27.3,
+R09_broll1_part1.wav,R09-03,"welder clip, sparks [real-time footage]",84,134,weld,-37.74,-27.04,arc f86
+R09_broll1_part1.wav,R09-04,data campus aerial (clip) [real-time footage],6,122,campus,-38.52,-27.05,
+R09_broll1_part1.wav,R09-04,real server aisle (supplied clip F32) [real-time footage],122,174,server,-38.51,-27.3,
+R09_broll1_part1.wav,R09-05,"the data-centre hall photo (approved still) before the wireframe draws over it [still photo] (suggested: the wire and minds drawn over it from ""country"" are render; B-roll: no sound in this pass)",6,106,silence,,,
+R09_broll1_part1.wav,R09-06,steel hall (clip) [real-time footage],6,67,hall,-38.51,-27.13,
+R09_broll1_part1.wav,R09-06,yellow robot arms assembling (clip) [real-time footage],67,150,robot,-37.95,-27.09,"servo f83, servo f124"
+R09_broll1_part1.wav,R09-07,real car body shop (clip) before it shrinks [real-time footage],6,14,silence,,,
+R09_broll1_part1.wav,R09-08,Unitree humanoids on a parts line (clip) [real-time footage],6,177,robot,-38.11,-27.08,"servo f69, tile f108, servo f123"
+R09_broll1_part1.wav,R09-08,container port aerial (clip) [real-time footage],177,309,port,-38.51,-27.08,
+R09_broll1_part1.wav,R09-09,"house foundation pour, drone (clip) [real-time footage]",6,153,site,-38.52,-27.04,
+R09_broll1_part1.wav,R09-10,park footage [real-time footage],6,109,park,-39.61,-27.16,
+R09_broll1_part2.wav,R09-11,power grid footage [real-time footage],6,70,grid,-38.51,-27.07,
+R09_broll1_part2.wav,R09-12,"Perdix swarm release, real DoD footage [archival / agency footage]",6,146,jet,-44.5,-28.49,
+R09_broll1_part2.wav,R09-12,"Global Hawk landing, NASA footage [archival / agency footage]",146,239,jet,-44.5,-30.42,
+R09_broll1_part2.wav,R09-13,"White House, Commerce, power plant, Pentagon (footage and photos) [still photo]",6,308,silence,,,
+R09_broll1_part2.wav,R09-14,"longer list: Frontier hall, Capitol, lab, grids and water, launch control (photos and footage) [still photo]",6,479,silence,,,
+R09_broll1_part2.wav,R09-15,"road crew, cashiers, box sealer; refinery and oil field (footage) [real-time footage] (suggested: box sealer is a machine with no sound of its own; B-roll: no sound in this pass)",6,65,site,-38.35,-27.06,grind f43
+R09_broll1_part2.wav,R09-15,"road crew, cashiers, box sealer; refinery and oil field (footage) [real-time footage] (suggested: box sealer is a machine with no sound of its own; B-roll: no sound in this pass)",65,112,market,-38.52,-27.1,
+R09_broll1_part2.wav,R09-15,"road crew, cashiers, box sealer; refinery and oil field (footage) [real-time footage] (suggested: box sealer is a machine with no sound of its own; B-roll: no sound in this pass)",112,190,hall,-37.85,-27.1,roller f119
+R09_broll1_part2.wav,R09-15,"road crew, cashiers, box sealer; refinery and oil field (footage) [real-time footage] (suggested: box sealer is a machine with no sound of its own; B-roll: no sound in this pass)",190,264,plant,-38.5,-27.43,
+R09_broll1_part2.wav,R09-15,"road crew, cashiers, box sealer; refinery and oil field (footage) [real-time footage] (suggested: box sealer is a machine with no sound of its own; B-roll: no sound in this pass)",264,384,field,-39.62,-27.05,
+R09_broll1_part2.wav,R09-16,"preschool: a teacher and children playing on the floor (Pixabay 185023, real time), under ""Anyone who wants a job is guaranteed one,"" [real-time footage] [v8 picture]",6,68,class,-39.6,-27.27,
+R09_broll1_part2.wav,R09-16,"NPS trail crew at work on the Grand Canyon North Rim (photo, very slow plain push), cut 2 frames before ""because"" [still photo] [v8 picture]",68,131,field,-44.5,-30.73,
+R09_broll1_part2.wav,R09-16,"Juneau, Alaska, from above (photo) [still photo] [v8 picture]",131,240,silence,,,
+R09_broll1_part3.wav,R09-17,La Palma observatory over the cloud sea (time-lapse footage) [time-lapse] (suggested: wind over the cloud sea),6,85,field,-44.5,-31.53,
+R09_broll1_part3.wav,R09-18,pipetting robot in an automated lab (Pixabay footage) [real-time footage] (suggested: liquid-handler servo whirr and pipette clicks),6,198,lab,-39.14,-27.08,"servo f34, click f48, click f91, servo f132, click f160, servo f181"
+R09_broll1_part3.wav,R09-19,"generated still of four specimens (battery, magnet, membrane, tile), light lands on each [still photo]",6,258,silence,,,
+R09_broll1_part3.wav,R09-19,"dilution refrigerator photo, crane down its stages [still photo] (suggested: cryocooler pulse-tube chuff)",258,608,cooling,-44.5,-29.76,
+R09_broll1_part3.wav,R09-20,brain-implant speech decoding clip (Willett 2023) [archival / agency footage],6,82,ward,-44.5,-31.15,
+R09_broll1_part3.wav,R09-20,"paralysed patient walking with a spinal implant (Lorach 2023) [archival / agency footage] (suggested: footsteps, walker)",82,238,ward,-44.5,-30.48,
+R09_broll1_part3.wav,R09-21,"malaria-infected red blood cell, SEM still (held) [still photo]",6,302,silence,,,
+R09_broll1_part3.wav,R09-21,"Debug footage: larval tray, adult emerging, cage of millions [real-time footage] (suggested: mosquito whine, water tray)",302,374,insects,-38.51,-27.14,
+R09_broll1_part3.wav,R09-22,"release tube in a street (F09c) [real-time footage] (suggested: air puff, mosquitoes out)",6,44,street,-38.18,-27.04,hush f27
+R09_broll1_part3.wav,R09-23,children at school (Pixabay) [real-time footage],6,61,class,-39.61,-27.13,
+R09_broll1_part4.wav,R09-24,a busy clinic (Pixabay footage) [real-time footage],6,284,clinic,-39.6,-27.18,
+R09_broll1_part4.wav,R09-25,generated bedside still at 3 a.m. (phone screen in code) [still photo],6,126,room,-44.5,-29.57,
+R09_broll1_part4.wav,R09-26,air-handling units on a roof (photo) [still photo] (suggested: HVAC hum),6,117,server,-44.5,-31.37,
+R09_broll1_part4.wav,R09-27,"1931 NCI immunology lab photo (public domain), slow plain push [still photo] [v8 picture]",6,42,silence,,,
+R09_broll1_part4.wav,R09-27,"1931 NCI metabolism lab photo (public domain), slow plain push [still photo] [v8 picture]",42,85,silence,,,
+R09_broll1_part4.wav,R09-27,EEG recording clip (Pixabay 40353) [real-time footage] [v8 picture],85,165,ward,-39.6,-27.29,
+R09_broll1_part4.wav,R09-28,"endometriosis histology slide, slow push [still photo]",6,184,silence,,,
+R10_broll2_part1.wav,R10-01,real angiogram and head CT (ring finds each lesion in code) [real-time footage],6,227,ward,-39.6,-27.25,
+R10_broll2_part1.wav,R10-01,blood-pressure cuff clip [real-time footage] (suggested: cuff pump and release hiss),227,294,cuff,-37.58,-27.07,"motor f236, hush f274"
+R10_broll2_part1.wav,R10-02,elderly people (Pixabay footage) [real-time footage],6,309,park,-39.6,-27.09,
+R10_broll2_part1.wav,R10-03,power lines and plants clip [real-time footage],6,116,plant,-38.51,-27.16,
+R10_broll2_part1.wav,R10-04,generated gas-turbine campus still (heat shimmer in code) [still photo] (suggested: gas turbine roar),6,198,plant,-44.5,-29.49,
+R10_broll2_part1.wav,R10-04,thermal aerial of a gas plant stack (PBS Terra) [archival / agency footage] (suggested: turbine roar),198,275,plant,-44.5,-32.25,
+R10_broll2_part1.wav,R10-05,modern solar panel footage [real-time footage],6,118,field,-39.61,-27.2,
+R10_broll2_part1.wav,R10-06,LUMI robot laying solar panels (Luminous Robotics footage) [real-time footage] (suggested: robot arm servo and panel set-down),6,193,solar,-37.94,-27.07,"servo f36, servo f77, servo f110, tile f129, servo f148"
+R10_broll2_part1.wav,R10-06,solar field footage [real-time footage],193,303,field,-39.61,-27.1,
+R10_broll2_part1.wav,R10-07,sodium battery storage still (held) [still photo] (suggested: inverter hum),6,155,cooling,-44.5,-31.42,
+R10_broll2_part2.wav,R10-08,"electric long-haul truck photo, slow push [still photo] (suggested: truck pass)",6,54,silence,,,
+R10_broll2_part2.wav,R10-08,humanoid robot carrying totes (GXO time-lapse) [time-lapse] (suggested: servo whirr),55,127,hall,-44.5,-31.15,
+R10_broll2_part2.wav,R10-09,transformer convoy (HappyWan clip) [generated clip] (suggested: heavy haul rumble),6,128,truck,-44.5,-31.89,
+R10_broll2_part2.wav,R10-09,solid-state transformer assembly line (HappyWan clip) [generated clip] (suggested: factory line),129,261,hall,-44.5,-31.71,
+R10_broll2_part2.wav,R10-09,pilotless helicopter stringing lines (HappyWan clip) [generated clip] (suggested: helicopter rotor),262,307,rotor,-44.5,-31.86,
+R10_broll2_part2.wav,R10-10,"real wafer photo, slow push [still photo]",6,184,silence,,,
+R10_broll2_part2.wav,R10-11,National Ignition Facility target bay clip [real-time footage],6,97,hall,-38.51,-27.2,
+R10_broll2_part2.wav,R10-11,sea footage [real-time footage],97,157,sea,-38.51,-27.1,
+R10_broll2_part2.wav,R10-11,lithium metal photo [still photo],157,215,silence,,,
+R10_broll2_part2.wav,R10-12,"ITER pit construction time-lapse [time-lapse] (suggested: cranes, construction)",6,199,site,-44.5,-31.23,
+R10_broll2_part2.wav,R10-13,"tower going up, crew fitting facade panels [real-time footage] (suggested: construction)",6,227,site,-38.5,-27.2,
+R10_broll2_part2.wav,R10-14,Jebel Ali port and free zone from the ISS [archival / agency footage],6,135,silence,,,
+R10_broll2_part3.wav,R10-15,5-axis machining centre cutting a railway wheel [real-time footage] (suggested: machining),6,186,mill,-37.63,-27.06,"cut f30, cut f135"
+R10_broll2_part3.wav,R10-15,technician wiring a control cabinet [real-time footage],187,285,workshop,-38.51,-27.09,
+R10_broll2_part3.wav,R10-15,technicians [real-time footage],285,350,hall,-38.51,-27.31,
+R10_broll2_part3.wav,R10-16,housing estate construction site [real-time footage],6,268,site,-38.51,-27.1,
+R10_broll2_part3.wav,R10-17,office workers [real-time footage],6,66,office,-39.6,-27.68,
+R10_broll2_part3.wav,R10-17,"robot unloading a container [real-time footage] (suggested: robot servo, boxes)",66,160,robot,-37.93,-27.06,"servo f84, organic f124, tile f145"
+R10_broll2_part3.wav,R10-17,courier [real-time footage],161,293,street,-38.12,-27.04,wheel f171
+R10_broll2_part3.wav,R10-18,"a real neonatal unit: a nurse at an open incubator, shot through the incubator row (Pixabay 66598, real speed) [real-time footage] [v8 picture]",6,210,ward,-39.6,-27.23,
+R10_broll2_part3.wav,R10-19,steelworks [real-time footage] (suggested: industrial roar),6,150,plant,-44.5,-31.55,
+R10_broll2_part3.wav,R10-19,molten iron pour [real-time footage] (suggested: pour roar),150,368,melt,-37.12,-27.05,pour f154
+R10_broll2_part3.wav,R10-20,cement works [real-time footage],6,90,silence,,,
+R10_broll2_part4.wav,R10-21,modular chemical plant (HappyWan clip) [generated clip] (suggested: plant hum),6,296,plant,-44.5,-31.02,
+R10_broll2_part4.wav,R10-21,water [real-time footage],296,447,pump,-37.69,-27.06,pump f302
+R10_broll2_part4.wav,R10-22,Almeria greenhouses from the ISS / Landsat [archival / agency footage],6,202,silence,,,
+R10_broll2_part4.wav,R10-22,future coast (Midjourney still) [still photo],202,393,silence,,,
+R10_broll2_part4.wav,R10-22,robotic rail laying [real-time footage] (suggested: track machine),393,493,rail,-37.55,-27.04,roller f398
+R10_broll2_part4.wav,R10-22,shipyard [real-time footage],493,608,port,-44.5,-31.97,
+R10_broll2_part4.wav,R10-22,shredded circuit boards [real-time footage] (suggested: shredder),608,740,scrap,-38.51,-27.07,
+R11_broll3_part1.wav,R11-01,fermentation lab [real-time footage],6,200,lab,-39.24,-27.16,"organic f39, organic f113"
+R11_broll3_part1.wav,R11-01,fermentation tanks [real-time footage],201,412,cooling,-38.51,-27.12,
+R11_broll3_part1.wav,R11-01,cell culture [real-time footage],412,450,lab,-39.59,-27.85,glass f419
+R11_broll3_part1.wav,R11-01,cultured meat in a pan [real-time footage] (suggested: sizzle),451,528,pan,-37.76,-27.03,sizzle f453
+R11_broll3_part1.wav,R11-01,feedlot (F30) [real-time footage],528,624,field,-39.6,-27.38,
+R11_broll3_part1.wav,R11-02,"sorghum in sun, drip irrigation [real-time footage] (suggested: drip)",6,227,field,-39.61,-27.1,
+R11_broll3_part1.wav,R11-02,Artemis II launch [archival / agency footage] (suggested: rocket roar),227,323,jet,-44.5,-29.35,
+R11_broll3_part1.wav,R11-02,Orion and the Moon [archival / agency footage],323,450,silence,,,
+R11_broll3_part1.wav,R11-02,lunar south pole LRO mosaic [still photo],451,684,silence,,,
+R11_broll3_part1.wav,R11-03,RASSOR excavator test [archival / agency footage] (suggested: digging robot),6,85,truck,-44.5,-30.25,
+R11_broll3_part1.wav,R11-03,lunar mass driver (HappyWan clip) [generated clip] (suggested: coil launch),85,255,silence,,,
+R11_broll3_part1.wav,R11-03,tug and depot still [still photo],255,387,silence,,,
+R11_broll3_part2.wav,R11-04,street footage [real-time footage],6,109,street,-38.51,-27.09,
+R11_broll3_part2.wav,R11-04,ocean current [real-time footage],109,337,sea,-44.5,-30.41,
+R11_broll3_part2.wav,R11-05,coral nursery [real-time footage],6,136,deep,-39.61,-27.25,
+R11_broll3_part2.wav,R11-05,"forestry machines chipping thinned wood [real-time footage] (suggested: forestry machine, chipper)",137,375,chipper,-37.89,-27.04,"grind f149, grind f268"
+R11_broll3_part2.wav,R11-05,787 contrails [real-time footage] (suggested: jet pass),376,572,jet,-44.5,-30.12,
+R11_broll3_part2.wav,R11-05,Earth limb [archival / agency footage],572,651,silence,,,
+R11_broll3_part2.wav,R11-05,Pinatubo eruption column [archival / agency footage] (suggested: eruption rumble),651,858,silence,,,
+R11_broll3_part2.wav,R11-06,direct-air-capture fans (Midjourney still) [still photo] (suggested: fan wall hum),6,94,server,-44.5,-32.18,
+R11_broll3_part2.wav,R11-06,basalt (photo) [still photo] (suggested: rain),94,219,silence,,,
+R11_broll3_part2.wav,R11-07,real crusher (supplied ERW footage) [real-time footage] (suggested: crusher),6,54,crusher,-37.87,-27.09,stones f9
+R11_broll3_part2.wav,R11-08,quarry hauler tipping basalt (supplied footage) [real-time footage] (suggested: hauler tipping rock),6,54,truck,-37.88,-27.1,stones f15
+R11_broll3_part2.wav,R11-09,future quarry operation (Midjourney clip) [generated clip],6,136,site,-44.5,-31.06,
+R11_broll3_part3.wav,R11-10,gas combined-cycle plant still (held) [still photo] (suggested: plant hum),6,195,plant,-44.5,-31.35,
+R11_broll3_part3.wav,R11-10,process skid photo [still photo],195,276,cooling,-44.5,-31.34,
+R11_broll3_part3.wav,R11-10,ER-2 aircraft on the apron [archival / agency footage] (suggested: jet idle),277,337,jet,-44.5,-30.35,
+R11_broll3_part3.wav,R11-11,"morning produce market, Vietnam [real-time footage] (suggested: market bustle)",6,155,market,-38.52,-27.04,
+R11_broll3_part3.wav,R11-12,lineman restoring power lines (photo) [still photo],6,112,field,-44.5,-29.0,
+R11_broll3_part3.wav,R11-13,school / tutor footage [real-time footage],6,198,class,-39.6,-27.19,
+R11_broll3_part3.wav,R11-14,sperm whales [real-time footage] (suggested: whale clicks),6,246,deep,-39.61,-27.08,echo f123
+R11_broll3_part3.wav,R11-14,far side of the Moon (EPIC) [still photo],246,289,silence,,,
+R11_broll3_part3.wav,R11-14,lunar crater radio telescope concept clip [generated clip],289,447,silence,,,
+R11_broll3_part3.wav,R11-14,Dextre robot arm on the ISS [archival / agency footage] (suggested: servo),447,525,silence,,,
+R11_broll3_part3.wav,R11-14,JWST WASP-39b spectrum visual [still photo],525,635,silence,,,
+R11_broll3_part3.wav,R11-15,another world (still) [still photo],6,158,silence,,,
+R11_broll3_part4.wav,R11-16,newborn [real-time footage],6,163,room,-39.6,-27.45,
+R11_broll3_part4.wav,R11-17,"a city crowd walking at sunset past park railings (p7/crowd_84973, real time), L147 ""share in what the machines produce"" [real-time footage] [v8 picture]",6,112,crowd,-38.52,-27.04,
+R11_broll3_part4.wav,R11-18,European Parliament voting (photo) [still photo],6,42,silence,,,

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thumbnail and title options</title>
+<meta name="claude:search" content="A review board of twelve YouTube thumbnail options and twelve title options for a long video essay about AI and the future, built from the film's own coin, frames and type. Shows the thumbnails large, at phone size, and paired with titles, with a top-three shortlist. Dark contact-sheet style, like a packaging pitch deck.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0d0c;--ink:#efe9df;--dim:#9b948a;--line:#2a2724;--acc:#e8b04a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px);border-top:1px solid var(--line)}
+header.band{border:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;font-stretch:112%;font-weight:800}
+h2{font-size:26px;margin:0 0 16px;font-stretch:112%;font-weight:800}
+p{max-width:72ch;margin:0 0 10px}.dim{color:var(--dim)}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;max-width:1500px}
+.top figure{margin:0;background:#171513;border:1px solid var(--acc);border-radius:6px;overflow:hidden}
+.top b{display:block;font-size:20px;line-height:1.25;margin-bottom:6px}
+img{display:block;width:100%;height:auto}
+figcaption{padding:12px 14px 14px;font-size:15px}
+.n{color:var(--acc);font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;max-width:1500px}
+.grid figure{margin:0;background:#171513;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:1500px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+td.t{font-weight:700;font-size:16px;min-width:18em}
+.flags li{margin-bottom:6px;max-width:80ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--dim)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><h1>Thumbnails and titles from what we already have</h1>
+<p>Twelve thumbnails made only from the film's own material: our Blender coin (new still angles, same model), frames from our renders, and Archivo. Nothing generated. Every one was checked at 168 px on dark and light YouTube. Below: the top three pairings, all twelve, the phone test, and twelve titles.</p></header>
+
+<section class="band"><h2>Top three pairings</h2><div class="top" id="top"></div>
+<p class="dim" style="margin-top:14px">For YouTube Test &amp; Compare: title 1 with thumbnails t05, t01 and t07.</p></section>
+
+<section class="band"><h2>All twelve thumbnails</h2><div class="grid" id="all"></div></section>
+
+<section class="band"><h2>Phone test (168 px, dark and light feed)</h2><img src="phone_sheet.jpg" alt="All twelve thumbnails at phone size on dark and light rows" style="max-width:1500px"></section>
+
+<section class="band"><h2>Twelve titles</h2><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Title</th><th>Chars</th><th>Why</th><th>Pairs with</th></tr></thead><tbody id="titles"></tbody></table></div></section>
+
+<section class="band"><h2>Flags</h2><ul class="flags">
+<li>A big gold coin can read as crypto; worth watching in the test (t01, t04, t05).</li>
+<li>t06 is a schematic of the film's numbers, not a data plot. "1 IN 4" is the top of the lab leaders' range. t08 rounds "around 2040" to 2040.</li>
+<li>No title uses an exact run count ("thousands"), because the film's ten thousand per policy set and the brief's about 4,000 still disagree.</li>
+<li>t06 shows machines passing people in 2028, which the film says at L25; it is a thumbnail, so it can lead with the film's biggest claim.</li>
+</ul></section>
+<script>{
+const T=[['t01','GOOD SIDE UP','Huge gold heads face'],['t02','WHICH SIDE UP?','One coin split: skull half, gold half'],['t03','STILL IN THE AIR','Coin mid-air over Earth’s blue limb'],['t04','IF IT LANDS HEADS','Coin landed heads up, warm horizon'],['t05','UP TO 1 IN 4','Three gold heads coins, one dark skull'],['t06','2028','The crossover: people flat, machines steep'],['t07','100× BY 2030','Tiny people block beside the huge machine slab'],['t08','MINDS 2028 HANDS 2040','Typographic poster with a timeline'],['t09','WE STILL DECIDE','Earth at dawn from the close'],['t10','BUILDING A STAR','Tokamak plasma'],['t11','ROBOTS MAKING ROBOTS','Humanoid arms assembling a motor'],['t12','HEADS · TAILS','Earth split warm and cold, coin over the seam']];
+const TI=[['T1','I Ran Our AI Future Thousands of Times. Here’s the Good One.',60,'Round-2 panel winner. First-person and concrete, with a clear payoff.','t05'],
+['T2','I Simulated AI to 2040: Brains Come 12 Years Before Brawn',57,'Panel #2. The gap between the two crossovers as a simulation result, in plain words.','t07'],
+['T3','AI Could Go Either Way. I Simulated the Way It Goes Well.',57,'Panel #3. Opens with the risk (the coin flip, said plainly), then the promise.','t01'],
+['T4','I Simulated the Next 15 Years of AI. Here’s the Good Version',60,'Panel #4. "The next fifteen years" and "the version that goes well" are the film’s own words.','t10'],
+['T5','Humanity’s Coin Flip: How AI Could Go Right by 2040',51,'Keeps your phrase but gives it a subject and an outcome.','t04'],
+['T6','By 2028, AI Will Likely Out-Think Us All. Then What?',52,'The film’s first line with its own hedge, then an open question the film answers.','t03'],
+['T7','AI Will Likely Out-Think Us 12 Years Before It Out-Builds Us',60,'The gap as the hook, with the film’s hedge added.','t06'],
+['T8','The 12 Years Between AI That Thinks and AI That Builds',54,'"This film lives in the gap between them" as a title.','t08'],
+['T9','AI Will Design Faster Than We Can Build. What Happens Then?',59,'From "we can design far more than we can build".','t11'],
+['T10','How AI Could Go Right: One Simulated Future, 2027–2040',54,'The plainest, most documentary title: method, scope and dates.','t09'],
+['T11','AI’s Two Futures, and How We Get the Good One',45,'Short; names both the risk and the agency.','t12'],
+['T12','Humanity’s Coin Flip: The Next 15 Years of AI',45,'Your coin concept with the subject made clear; strongest beside a coin thumbnail.','t02']];
+const TOP=[[1,'t05','I Ran Our AI Future Thousands of Times. Here’s the Good One.','The thumbnail adds the stakes the title lacks: the film’s own odds and the coin, in one glance.'],
+[2,'t01','AI Could Go Either Way. I Simulated the Way It Goes Well.','The coin flip in plain words, and the coin itself in the image. The most striking single image.'],
+[3,'t07','I Simulated AI to 2040: Brains Come 12 Years Before Brawn','Sells the scale of the change, not a mood: the film’s most surprising early fact.']];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('top').innerHTML=TOP.map(([n,t,ti,w])=>`<figure><img src="${t}.jpg" alt="${e(t)}"><figcaption><span class="n">#${n} · ${t}</span><b>${e(ti)}</b>${e(w)}</figcaption></figure>`).join('');
+document.getElementById('all').innerHTML=T.map(([t,txt,d])=>`<figure><img src="${t}.jpg" alt="${e(txt)}" loading="lazy"><figcaption><span class="n">${t}</span> · ${e(txt)}<br><span class="dim">${e(d)}</span></figcaption></figure>`).join('');
+document.getElementById('titles').innerHTML=TI.map(([n,t,c,w,p])=>`<tr><td>${n}</td><td class="t">${e(t)}</td><td>${c}</td><td>${e(w)}</td><td>${p}</td></tr>`).join('');
+}</script>
+</body></html>

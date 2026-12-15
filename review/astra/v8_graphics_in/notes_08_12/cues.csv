@@ -1,0 +1,57 @@
+file,segment,event,material,selected segment frame,isolated onset ms from selected frame at -80 dBFS,peak dBFS,pitch ratio
+R08_v8changes_part1.wav,R08-01,"the time axis (2026.5-2030.5) draws on left to right with its yearly ticks (""This"") [timed on the v8 render]",draw,3,2.65,-27.0,
+R08_v8changes_part1.wav,R08-01,"the white premise pin drops on 2027 (""2027"") [timed on the v8 render]",pin,75,0.04,-21.0,
+R08_v8changes_part1.wav,R08-01,"the pen draws the machine line (cool, dashed from today) and it leaves the top of the plot (arrow); SIMULATION tag [timed on the v8 render]",fine,176,1.88,-27.0,
+R08_v8changes_part1.wav,R08-01,"the dashed superintelligence tick drops at 2028.68 (""super""); its label lands [timed on the v8 render]",marker,219,0.06,-24.0,
+R08_v8changes_part1.wav,R08-01,"row 1: the 2027 band lands above the pin (second ""2027"") [timed on the v8 render]",tile,301,0.15,-21.0,
+R08_v8changes_part1.wav,R08-01,"row 2: five forecasters' dots drop in one by one (snap), about 0.2 s apart: 15.29, 15.5, 15.7, 15.9, 16.1 (""Futures"") [timed on the v8 render]",forecast,367,0.02,-24.0,
+R08_v8changes_part1.wav,R08-01,"the slip: a faint copy of the machine line and the superintelligence tick slides 2 years right and fades by about 21.2 (""slips"") [timed on the v8 render]",slip,460,12.0,-29.0,
+R08_v8changes_part1.wav,R08-01,"the axis zooms out to 2040 and becomes the run chart's axis (""years to 2040"") [timed on the v8 render]",zoom,567,7.48,-29.0,
+R08_v8changes_part1.wav,R08-01,the pen draws the typical run to 2040 (as in v7) [timed on the v8 render],draw,576,2.31,-27.0,
+R08_v8changes_part1.wav,R08-02,"the Apollo humanoid on black turns slowly from left 3/4 to right 3/4 (-45 to +45 deg, eased in and out over the shot), slow push in [timed on the v8 render]",turn,4,18.69,-37.0,
+R08_v8changes_part1.wav,R08-02,"the joint rings light one by one, 0.05 s apart (far-side joints dimmer) (""joints"") [timed on the v8 render]",rings,6,0.04,-26.0,
+R08_v8changes_part1.wav,R08-02,"the parts-bill bar draws and hairlines run from the joints to it (""make"") [timed on the v8 render]",fine,13,2.17,-27.0,
+R08_v8changes_part1.wav,R08-02,"the joints' machined-steel share fills to half (rack-toothed steel texture, a slow light sweep) [timed on the v8 render]",rack,19,1.81,-28.0,
+R08_v8changes_part1.wav,R08-03,"arrives at panel 1 (Mar 2032, liver cells; photo) as ""Around"" starts; the year rail draws on [timed on the v8 render]",rail,21,2.54,-32.0,
+R08_v8changes_part1.wav,R08-03,"glide to panel 2 (Oct 2033, blood samples; footage); fastest 7.2-7.8, arriving about 8.1 [timed on the v8 render]",glide,166,16.06,-38.0,
+R08_v8changes_part1.wav,R08-03,"glide to panel 3 (May 2034, pancreatic islet; photo); fastest 12.0-12.75, arriving about 13.0 [timed on the v8 render]",glide,282,12.85,-38.0,
+R08_v8changes_part1.wav,R08-03,"glide to panel 4 (Feb 2036, heart-muscle microtissue; footage); fastest 17.8-18.45, arriving about 18.75 [timed on the v8 render]",glide,420,16.5,-38.0,
+R08_v8changes_part1.wav,R08-03,"glide to panel 5 (Sep 2038, HIV on a T cell; photo); fastest 20.2-20.95, arriving about 21.25 [timed on the v8 render]",glide,478,14.33,-38.0,
+R08_v8changes_part1.wav,R08-03,"glide to panel 6 (Jun 2040, cancer cells; photo); fastest 23.8-24.6, arriving about 24.9 [timed on the v8 render]",glide,564,17.21,-38.0,
+R08_v8changes_part1.wav,R08-04,"a haze of possible answers covers the whole strip (""calculate"") [timed on the v8 render]",haze,23,7.96,-32.0,
+R08_v8changes_part1.wav,R08-04,"four more rows (Hinton, Bengio, Christiano, Kokotajlo; estimates within 10-70%) land one by one at 44 px spacing, 0.25 s apart (5.57, 5.82, 6.07, 6.32), ordered by estimate toward doom, each with its own coin flipping end over end and never stopping (""among"") [timed on the v8 render]",four,134,0.08,-32.0,
+R08_v8changes_part1.wav,R08-04,"the four rows recede; the leaders' coins and ranges land 0.3 s apart (8.17, 8.47, 8.77), each coin flipping (""estimates"") [timed on the v8 render]",three,196,0.06,-32.0,
+R08_v8changes_part1.wav,R08-04,"the haze closes onto the 10-25% band (""estimates"" to ""four"") [timed on the v8 render]",narrow,191,16.9,-32.0,
+R08_v8changes_part1.wav,R08-04,"the strip's coins (one per 5 points): the first two turn over to the skull face and stay; the next three (10-25%) keep turning, never settling; the rest stay still (""one"" to ""four"") [timed on the v8 render]",flips,234,3.29,-32.0,
+R08_v8changes_part1.wav,R08-04,"bridge mark lands at about 0 (""bridge"") [timed on the v8 render]",bridge,332,0.04,-21.0,
+R08_v8changes_part1.wav,R08-04,"airliner mark lands at about 0 (""airliner"") [timed on the v8 render]",plane,351,0.04,-21.0,
+R08_v8changes_part1.wav,R08-04,"the band's edges loosen (dashed) and breathe (""not fixed yet"") [timed on the v8 render]",breath,394,11.02,-34.0,
+R12_bursts1_part1.wav,R12-01,"tick 1 of 6: change of picture; gain 0.22 (linear, on the reference tick's level)",resynthesized tick,21,0.042,-32.12,1.00779
+R12_bursts1_part1.wav,R12-01,"tick 2 of 6: change of picture; gain 0.265 (linear, on the reference tick's level)",resynthesized tick,31,0.042,-30.5,0.99337
+R12_bursts1_part1.wav,R12-01,"tick 3 of 6: change of picture; gain 0.346 (linear, on the reference tick's level)",resynthesized tick,42,0.042,-28.18,0.99054
+R12_bursts1_part1.wav,R12-01,"tick 4 of 6: change of picture; gain 0.452 (linear, on the reference tick's level)",resynthesized tick,51,0.021,-25.86,1.01189
+R12_bursts1_part1.wav,R12-01,"tick 5 of 6: change of picture; gain 0.578 (linear, on the reference tick's level)",resynthesized tick,58,0.021,-23.72,1.00652
+R12_bursts1_part1.wav,R12-01,"tick 6 of 6: change of picture; gain 0.72 (linear, on the reference tick's level)",resynthesized tick,66,0.021,-21.82,1.00305
+R12_bursts1_part1.wav,R12-02,"tick 1 of 23: change of picture; gain 0.72 (linear, on the reference tick's level)",resynthesized tick,18,0.062,-21.82,0.98609
+R12_bursts1_part1.wav,R12-02,"tick 2 of 23: change of picture; gain 0.686 (linear, on the reference tick's level)",resynthesized tick,20,0.042,-22.24,1.00517
+R12_bursts1_part1.wav,R12-02,"tick 3 of 23: change of picture; gain 0.653 (linear, on the reference tick's level)",resynthesized tick,22,0.021,-22.67,1.0056
+R12_bursts1_part1.wav,R12-02,"tick 4 of 23: change of picture; gain 0.621 (linear, on the reference tick's level)",resynthesized tick,24,0.042,-23.1,1.01035
+R12_bursts1_part1.wav,R12-02,"tick 5 of 23: change of picture; gain 0.59 (linear, on the reference tick's level)",resynthesized tick,26,0.042,-23.55,0.99918
+R12_bursts1_part1.wav,R12-02,"tick 6 of 23: change of picture; gain 0.56 (linear, on the reference tick's level)",resynthesized tick,28,0.042,-24.0,1.00667
+R12_bursts1_part1.wav,R12-02,"tick 7 of 23: change of picture; gain 0.53 (linear, on the reference tick's level)",resynthesized tick,30,0.042,-24.48,1.00399
+R12_bursts1_part1.wav,R12-02,"tick 8 of 23: change of picture; gain 0.501 (linear, on the reference tick's level)",resynthesized tick,32,0.062,-24.97,1.00367
+R12_bursts1_part1.wav,R12-02,"tick 9 of 23: change of picture; gain 0.474 (linear, on the reference tick's level)",resynthesized tick,34,0.062,-25.45,0.99722
+R12_bursts1_part1.wav,R12-02,"tick 10 of 23: change of picture; gain 0.447 (linear, on the reference tick's level)",resynthesized tick,36,0.042,-25.96,0.98572
+R12_bursts1_part1.wav,R12-02,"tick 11 of 23: change of picture; gain 0.421 (linear, on the reference tick's level)",resynthesized tick,38,0.042,-26.48,1.01144
+R12_bursts1_part1.wav,R12-02,"tick 12 of 23: change of picture; gain 0.397 (linear, on the reference tick's level)",resynthesized tick,40,0.042,-26.99,0.99886
+R12_bursts1_part1.wav,R12-02,"tick 13 of 23: change of picture; gain 0.373 (linear, on the reference tick's level)",resynthesized tick,42,0.062,-27.53,1.01475
+R12_bursts1_part1.wav,R12-02,"tick 14 of 23: change of picture; gain 0.351 (linear, on the reference tick's level)",resynthesized tick,44,0.042,-28.06,0.99717
+R12_bursts1_part1.wav,R12-02,"tick 15 of 23: change of picture; gain 0.33 (linear, on the reference tick's level)",resynthesized tick,46,0.042,-28.59,0.99477
+R12_bursts1_part1.wav,R12-02,"tick 16 of 23: change of picture; gain 0.31 (linear, on the reference tick's level)",resynthesized tick,49,0.042,-29.14,1.00243
+R12_bursts1_part1.wav,R12-02,"tick 17 of 23: change of picture; gain 0.291 (linear, on the reference tick's level)",resynthesized tick,52,0.062,-29.69,1.00981
+R12_bursts1_part1.wav,R12-02,"tick 18 of 23: change of picture; gain 0.274 (linear, on the reference tick's level)",resynthesized tick,55,0.042,-30.21,1.00685
+R12_bursts1_part1.wav,R12-02,"tick 19 of 23: change of picture; gain 0.259 (linear, on the reference tick's level)",resynthesized tick,58,0.042,-30.7,0.99661
+R12_bursts1_part1.wav,R12-02,"tick 20 of 23: change of picture; gain 0.245 (linear, on the reference tick's level)",resynthesized tick,61,0.083,-31.18,0.99359
+R12_bursts1_part1.wav,R12-02,"tick 21 of 23: change of picture; gain 0.234 (linear, on the reference tick's level)",resynthesized tick,64,0.042,-31.58,0.985
+R12_bursts1_part1.wav,R12-02,"tick 22 of 23: change of picture; gain 0.225 (linear, on the reference tick's level)",resynthesized tick,67,0.062,-31.92,1.00431
+R12_bursts1_part1.wav,R12-02,"tick 23 of 23: change of picture; gain 0.22 (linear, on the reference tick's level)",resynthesized tick,71,0.042,-32.12,0.99767
