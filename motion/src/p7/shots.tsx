@@ -12,8 +12,10 @@ import {Drift, Leverage, Zones} from './Code';
 import {Common, Lab139, Treaty} from './Civic';
 import {Failures} from './Failures';
 import {Languages} from './Languages';
-import {Co2, GapCloses, Probes, RingExo, SolarLens} from './Space';
-import {Control, RecordMap} from './Watch';
+import {Co2, GapCloses} from './Space';
+import {RingExo, SolarLens} from './Lens';
+import {Probes} from './Probes';
+import {RecordMap} from './Watch';
 import {ACT, Ballot, Inform, Letter, QuestionCard} from './Act';
 import {BurstRev, BURST_REV_FRAMES, CoinClose, Dawn} from './Close';
 import {Baby, Chamber, Dextre, Er2, EpicMoon, ExoLimb, Gas, Grid, Market, Meal, Lcrt, School, Units, Wasp, Whale} from './Footage';
@@ -36,7 +38,6 @@ export const COIN_AT = cue('L147', 'coin') - 0.11;      // the coin arrives on "
 export const BURST_AT = COIN_AT - BURST_REV_FRAMES / FPS;
 // batch 4 cues
 const LEV_AT = cue('L137', 'and') - 0.24;                                          // "and that leverage shrinks"
-const CONTROL_AT = cue('L135', 'government') - 0.3;                               // the control room from "a government that seized"
 // L139-L147 shifted with the 11 Dec (3) L137 and L143 re-takes: every cut from here on hangs on its line's words (same leads as v07)
 const COMMON_AT = lineStart('L141') - 0.35, SCHOOL_AT = cue('L141', 'Every') - 0.13, LANG_AT = cue('L141', 'More') - 0.35;
 const WHALE_AT = lineStart('L143') - 0.19, MOON_AT = cue('L143', 'On') - 0.16, LCRT_AT = cue('L143', 'shielded') - 0.06;
@@ -67,8 +68,7 @@ export const SHOTS: Shot[] = [
   {id: 'P7-005a units', a: W7(21.8), b: W7(25.15), C: at(W7(21.8), Units)},                     // batch 4: ~1 s longer, a slow drift
   {id: 'P7-005b ER-2', a: W7(25.15), b: W7(27.64), C: at(W7(25.15), Er2)},
   {id: 'P7-006 owners', a: W7(27.64), b: W7(35.36), C: at(W7(27.64), Zones)},
-  {id: 'P7-006a record', a: W7(35.36), b: CONTROL_AT, C: at(W7(35.36), RecordMap)},
-  {id: 'P7-006b control room', a: CONTROL_AT, b: W7(45.35), C: at(CONTROL_AT, Control)},
+  {id: 'P7-006a archive -> the record', a: W7(35.36), b: W7(45.35), C: at(W7(35.36), RecordMap)},   // 14 Dec notes #12: the Stasi archive into the record (one shot; the control room is gone)
   {id: 'P7-007 market', a: W7(45.35), b: LEV_AT, C: at(W7(45.35), Market)},
   {id: 'P7-007a leverage', a: LEV_AT, b: L137_ROWS[0].a, C: at(LEV_AT, Leverage)},
   ...L137_ROWS,

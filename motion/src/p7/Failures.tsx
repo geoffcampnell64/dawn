@@ -179,10 +179,7 @@ export const Failures: React.FC<{at: number}> = ({at}) => {
           {mono(PL - 26, BASE - C27[0] * PILE_S / 2 + 22, 'control', COOL, 1, 24, 'end')}
         </g>
         {mono(PL - 26, BASE - (C27[0] + C27[1] / 2) * PILE_S + 6, 'war · seizure', WARM, fade(t, C.slower, C.slower + 0.4), 18, 'end')}
-        <text x={xp(2034.6)} y={BASE - 150} fill={WHITE} fontFamily={F_NARRATOR} fontWeight={300} fontSize={36}
-          style={{fontStretch: '125%'}} opacity={fade(t, C.slower, C.slower + 0.4)}>the slower failures</text>
-        <text x={xp(2034.6)} y={BASE - 106} fill={MIST} fontFamily={F_NARRATOR} fontWeight={300} fontSize={30}
-          style={{fontStretch: '125%'}} opacity={fade(t, C.years - 0.1, C.years + 0.3)}>over years</text>
+        {/* 14 Dec notes (D14): "the slower failures / over years" repeated the narration: removed */}
       </svg>
     </AbsoluteFill>
     <div style={{position: 'absolute', left: 110, top: 40, opacity: fade(t, at + 0.3, at + 1.0)}}>

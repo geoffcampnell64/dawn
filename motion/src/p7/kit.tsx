@@ -101,6 +101,9 @@ export const Lab: React.FC<{x: number; y: number; t: string; o?: number; size?: 
 );
 // bottom shade so captions read on footage
 // G9: darkens the top too, where the labels and source lines now sit
+// 14 Dec notes (labels audit, D14): where a shot's narrated labels were removed and only a source line / tag remains, CapShade
+// replaces Shade: the top band only, lighter (the bottom half of Shade served labels that no longer exist)
+export const CapShade: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.24) 15%, rgba(0,0,0,0) 26%)'}} />;
 export const Shade: React.FC = () => <><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,0.5) 100%)'}} />
   <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 14%, rgba(0,0,0,0) 28%)'}} /></>;
 

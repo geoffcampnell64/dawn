@@ -75,7 +75,6 @@ export const Inform: React.FC<{at: number; end: number}> = ({at, end}) => {
       <div style={{position: 'absolute', left: 1440 + 8 * Math.sin(t * 5), top: 406 + 128 * cur, width: 0, height: 0,
         borderLeft: '14px solid transparent', borderRight: '14px solid transparent', borderTop: `40px solid ${EMB.hot}`, transform: 'rotate(-35deg)', opacity: fade(t, at + 0.2, at + 0.5)}} />
     </AbsoluteFill>
-    <Lab x={110} y={80} t="Your representative's record" size={38} o={fade(t, at, at + 0.4)} />
     <Steps on="inform" o={fade(t, at + 0.1, at + 0.5)} />
     <Caption t="Illustrative: a representative's public record (no real person)" top={186} o={fade(t, at + 0.2, at + 0.6)} since={t - at - 0.2} />
   </AbsoluteFill>;

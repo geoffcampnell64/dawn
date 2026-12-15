@@ -203,9 +203,8 @@ export const Zones: React.FC<{at: number}> = ({at}) => {
   const lab = (o: number) => { const p = proj(CORP[o].lab)!; return <div key={o} style={{position: 'absolute', left: p[0], top: p[1], transform: 'translate(-50%, -50%)', fontFamily: F_MACHINE, fontSize: 24,
     color: '#F4F4F0', background: 'rgba(10,16,24,0.86)', border: `3px solid ${CORP[o].ink}`, padding: '3px 12px', borderRadius: 4, opacity: fade(t, C.mega - 0.2, C.mega + 0.4) * (1 - 0.4 * fade(t, C.zones, C.zones + 0.4))}}>{CORP[o].name}</div>; };
   return <AbsoluteFill>{canvas}
-    <Head t="A few megacorporations" sub="illustrative · three owners divide the build-out" o={fade(t, at, at + 0.5)} />
+    {/* 14 Dec notes (D14): the title and "the Moon" repeated the narration: removed; the Illustrative source line stays */}
     {[0, 1, 2].map(lab)}
-    <Lab x={1700} y={540} t="the Moon" size={22} mono c={MIST} center o={fade(t, C.moon - 0.8, C.moon - 0.3)} />
     {/* review #110: the two shares of the Moon carry their owners' letters (A: the lower-left half, C: the upper-right half, as split) */}
     <Lab x={1677} y={428} t="A" size={30} mono c={WHITE} center o={fade(t, C.moon, C.moon + 0.5)} />
     <Lab x={1723} y={338} t="C" size={30} mono c={WHITE} center o={fade(t, C.moon, C.moon + 0.5)} />
@@ -284,8 +283,7 @@ export const Leverage: React.FC<{at: number}> = ({at}) => {
     <Head t="People's leverage" sub="the economy still runs on their work · illustrative" o={fade(t, at, at + 0.5)} />
     {[2026, 2030, 2035, 2040].map((y) => <Lab key={y} x={rx(y)} y={RY + 30} t={String(y)} size={20} mono c={MIST} center o={fade(t, at, at + 0.4)} />)}
     <Lab x={rx(TODAY)} y={RY - 318} t="Dec 2026 · today" size={20} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
-    <Lab x={rx(2029) + 14} y={RY - 300} t="2029: shrinks every year after" size={22} mono c={WHITE} o={fade(t, C.after, C.nine + 0.2)} />
-    <Lab x={rx(TODAY)} y={RY + 160} t="laws written before 2030" size={34} o={Math.max(kb > 0 ? 0.85 * Math.min(1, kb * 3) : 0, fade(t, C.laws - 0.1, C.written))} />{/* review #111: the bracket is labelled on its entrance */}
+    {/* 14 Dec notes (D14): "2029: shrinks every year after" and "laws written before 2030" repeated the narration: removed */}
     <Caption t="Illustrative: leverage shrinks from 2029, as machines take over much of the office work, and again as they pass people in physical work (around 2040) · 2030: the Pact's domestic laws" o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} />
   </AbsoluteFill>;
 };

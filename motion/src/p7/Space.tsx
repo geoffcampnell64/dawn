@@ -1,224 +1,15 @@
-// P7 code shots, part 2 (L143-L145), batch 4: the Sun as a lens at its real scales (one zoom), the ring that resolves into an
-// exoplanet, probes across the solar system and the interstellar probe, the physical-work crossover closing the gap, and the CO2
+// P7 code shots, part 2 (L145): the physical-work crossover closing the gap, and the CO2
 // chart zooming out in time to the century-scale drawdown.
 import React, {useMemo} from 'react';
-import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
+import {AbsoluteFill, staticFile} from 'remotion';
 import {easeInOut} from '../lib/theme';
 import climate from './data/climate.json';
 import {SimTag} from '../lib/SimTag';
 import {THINK_LABEL, THINK_X as THINK_SHARED} from '../lib/series';
 import labourData from '../data/labour.json';
-import {Caption, EMB, F_MACHINE, H, HEAT, Head, Lab, MIST, STEEL, TODAY, W, WHITE, cue, cueAfter, cueAny, fade, hash, lerp, smooth, snap, twos, u01, useCanvas, useT} from './kit';
+import {Caption, EMB, F_MACHINE, H, HEAT, Head, Lab, MIST, TODAY, W, WHITE, cue, cueAny, fade, lerp, smooth, twos, u01, useCanvas, useT} from './kit';
 
-// ======================= P7-018/019a · L143 "Further out, the Sun's own gravity bends light. About five hundred and fifty times farther
-// from the Sun than Earth is, that bending brings a distant star system into focus." (pending re-take: "the Sun itself becomes a
-// telescope. Its gravity bends passing light, and about 550 times farther ... that light comes into focus"; every beat is found by its
-// words, so either take times itself.) Batch 4 (Geoff): the Sun itself, at the scales involved, in ONE continuous shot:
-//   close  the Sun as a disc; light from a star system far behind it (left) passes its limb and bends toward the axis
-//   zoom   "About 550 times farther": the camera pulls out (each frame a linear scale; the scale bar says how far), Earth's orbit,
-//          Jupiter's, Neptune's and Voyager 1 come in under the focal point, which stays put on screen: it is 550 AU out
-//   focus  the rays meet on the axis (the focal line runs on beyond); a spacecraft parks on it
-// Bend angles are exaggerated (the real bend is 1.75 arcseconds): the convergence point is drawn where it really is at the end of the
-// zoom (550 AU) and held there on screen while the scale shrinks under it. Sources: Turyshev & Toth (NASA NIAC); Voyager 1 NASA/JPL.
-const SX = 250, SY = 520, R_SUN = 0.00465;                           // Sun's radius in AU
-const S0 = 15000, S1 = 2.0;                                          // px per AU: close (Sun r = 70 px) -> end (550 AU = 1100 px)
-const ORBITS: [string, number][] = [["Earth's orbit · 1 AU", 1], ['Jupiter · 5 AU', 5.2], ['Neptune · 30 AU', 30.1]];
-const niceBar = (s: number) => { for (const L of [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]) if (L * s >= 110) return L; return 200; };
-export const SolarLens: React.FC<{at: number}> = ({at}) => {
-  const t = useT(at);
-  const C = useMemo(() => {
-    const bends = cueAny('L143', ['bends', 'bend'], at + 2.3), about = cueAfter('L143', ['about'], at + 2, bends + 1.4);
-    const fifty = cueAfter('L143', ['fifty'], about, about + 1.0), earth = cueAfter('L143', ['earth'], fifty, fifty + 1.6);
-    const focus = cueAfter('L143', ['focus'], earth, earth + 3.2, true), scope = cueAfter('L143', ['telescope'], at - 0.5, -1);
-    return {bends, about, fifty, earth, focus, scope, lightIn: cueAfter('L143', ['bending', 'light'], earth, earth + 0.7)};
-  }, [at]);
-  const z = easeInOut(u01(t, C.about - 0.15, C.earth + 0.5));
-  const s = Math.exp(lerp(Math.log(S0), Math.log(S1), z));
-  const xAU = (au: number) => SX + au * s;
-  const rSun = Math.max(R_SUN * s, 7);
-  const rays = smooth(u01(twos(t), at + 0.4, C.bends + 0.5));         // light drawn in from the left (C4, 14 Dec: on twos; the zoom stays on ones)
-  const conv = fade(t, C.lightIn - 0.2, C.focus);                        // the focal line lights
-  const craft = fade(t, C.focus - 0.8, C.focus);
-  const F_END = 547 * S1;                                                // the b = 1 focus, px from the Sun at the end (held on screen)
-  const canvas = useCanvas((ctx) => {
-    // orbits (to scale) come in as the camera pulls out
-    ORBITS.forEach(([, au]) => { const r = au * s; if (r > 4000 || r < 3) return; ctx.strokeStyle = 'rgba(175,183,194,0.45)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(SX, SY, r, 0, Math.PI * 2); ctx.stroke(); });
-    // the Kuiper belt, 30-50 AU, a faint band
-    if (50 * s < 5000) { ctx.fillStyle = 'rgba(175,183,194,0.07)'; ctx.beginPath(); ctx.arc(SX, SY, 50 * s, 0, Math.PI * 2); ctx.arc(SX, SY, 30 * s, 0, Math.PI * 2, true); ctx.fill(); }
-    // the axis: from the distant star system (off left) through the Sun and out
-    ctx.strokeStyle = 'rgba(245,230,222,0.25)'; ctx.lineWidth = 1; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(0, SY); ctx.lineTo(W, SY); ctx.stroke(); ctx.setLineDash([]);
-    // the rays: parallel from the left, past the limb (impact b solar radii), bent toward the axis; drawn up to the axis then on, crossing
-    const rDraw = Math.max(R_SUN * s, 26);
-    [1.0, 1.12, 1.26, 1.45].forEach((b, i) => [-1, 1].forEach((sg) => {
-      const y0 = SY + sg * rDraw * b, fx = SX + Math.min(547 * b * b * s, F_END * b * b);
-      const reach = rays * (W + 400);
-      ctx.strokeStyle = HEAT.crest; ctx.globalAlpha = 0.75 - i * 0.12; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(Math.min(SX, reach), y0);
-      if (reach > SX) { const u = Math.min(1, (reach - SX) / (fx - SX + 300)), ex = SX + (fx - SX + 300) * u, ey = y0 + (SY - y0) * ((ex - SX) / (fx - SX)); ctx.lineTo(ex, ey); }
-      ctx.stroke(); ctx.globalAlpha = 1;
-    }));
-    // the focal line: from the b = 1 focus outward
-    if (conv > 0) { const fx = SX + Math.min(547 * s, F_END); ctx.fillStyle = HEAT.crest; ctx.globalAlpha = conv; ctx.fillRect(fx, SY - 3, (W - fx) * conv, 6);
-      ctx.beginPath(); ctx.arc(fx, SY, 9 + 5 * Math.sin(t * 4), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
-    // the Sun
-    const g = ctx.createRadialGradient(SX, SY, rSun * 0.2, SX, SY, rSun * 2.6); g.addColorStop(0, 'rgba(255,236,200,0.9)'); g.addColorStop(0.4, 'rgba(255,200,120,0.35)'); g.addColorStop(1, 'rgba(255,170,80,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(SX, SY, rSun * 2.6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FFE9C4'; ctx.beginPath(); ctx.arc(SX, SY, rSun, 0, Math.PI * 2); ctx.fill();
-    // Earth (a point on its orbit), Voyager 1 (~170 AU, on its own heading: drawn above the axis)
-    const ex = xAU(Math.cos(-0.5)), ey = SY + Math.sin(-0.5) * s; if (s * 1 > 30 && s < 4000) { ctx.fillStyle = '#6FA8DC'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill(); }
-    const vx = SX + Math.cos(-0.42) * 170 * s, vy = SY + Math.sin(-0.42) * 170 * s;
-    if (vx < W) { ctx.fillStyle = WHITE; ctx.fillRect(vx - 5, vy - 5, 10, 10); }
-    // the spacecraft, parked on the focal line (~650 AU)
-    if (craft > 0) { const cx = SX + Math.min(650 * s, 650 * S1), cy = SY; ctx.globalAlpha = craft; ctx.fillStyle = '#DDE4EC'; ctx.fillRect(cx - 9, cy - 9, 18, 18);
-      ctx.strokeStyle = '#DDE4EC'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx - 20, cy, 16, Math.PI * 0.6, Math.PI * 1.4); ctx.stroke(); ctx.globalAlpha = 1; }
-  }, [t]);
-  // labels
-  const orbitLab = ORBITS.map(([n, au]) => { const r = au * s, o = fade(r, 60, 140) * (1 - fade(r, 1300, 1700));
-    return o > 0.01 ? <Lab key={n} x={SX + r + 10} y={SY + 22} t={n} size={20} mono c={STEEL} o={o} /> : null; });
-  const vx = SX + Math.cos(-0.42) * 170 * s, vy = SY + Math.sin(-0.42) * 170 * s;
-  const bar = niceBar(s);
-  const fx = SX + Math.min(547 * s, F_END);
-  return <AbsoluteFill style={{background: '#000'}}>{canvas}
-    <Head t={C.scope > 0 && C.scope < C.bends ? 'The Sun as a telescope' : 'The Sun bends light'} sub="to scale, zooming out · bend angles exaggerated" o={1} />{/* C2 (14 Dec): there at the cut */}
-    <Lab x={SX} y={SY + Math.max(R_SUN * s, 7) + 30} t="the Sun" size={22} mono c={MIST} center o={fade(t, at + 0.2, at + 0.6)} />
-    <Lab x={40} y={SY - 150} t="light from a distant star system, far behind the Sun" size={20} mono c={HEAT.crest} o={fade(t, at + 0.5, at + 1.0) * (1 - fade(t, C.about, C.about + 0.5))} />
-    <Lab x={SX + 100} y={SY + 120} t="gravity bends the light that grazes the Sun" size={30} o={fade(t, C.bends - 0.2, C.bends + 0.3) * (1 - fade(t, C.about, C.about + 0.4))} />
-    {orbitLab}
-    {vx < W - 300 && <Lab x={vx + 14} y={vy - 30} t="Voyager 1 · ~170 AU, the farthest probe" size={20} mono c={WHITE} o={fade(vx, W - 100, W - 300)} />}
-    <Lab x={fx} y={SY - 110} t="550 times farther than Earth" size={40} center o={fade(t, C.earth - 0.3, C.earth + 0.3)} />
-    <Lab x={fx} y={SY - 60} t="focal line begins · ~550 AU" size={20} mono c={HEAT.crest} center o={fade(t, C.earth, C.earth + 0.4)} />
-    <Lab x={SX + Math.min(650 * s, 650 * S1)} y={SY + 34} t="a spacecraft parked here" size={22} mono c="#DDE4EC" center o={craft} />
-    {/* the scale bar: what one stretch of screen is, right now */}
-    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><g opacity={fade(t, at + 0.3, at + 0.8)}>
-      <line x1={110} x2={110 + bar * s} y1={780} y2={780} stroke={WHITE} strokeWidth={2} /><line x1={110} x2={110} y1={772} y2={788} stroke={WHITE} strokeWidth={2} /><line x1={110 + bar * s} x2={110 + bar * s} y1={772} y2={788} stroke={WHITE} strokeWidth={2} /></g></svg>
-    <Lab x={110} y={800} t={`${bar < 1 ? bar.toFixed(bar < 0.01 ? 3 : 2) : bar} AU${bar === 1 ? ' = the Sun to Earth' : ''}`} size={20} mono c={MIST} o={fade(t, at + 0.3, at + 0.8)} />
-    <Caption t="Solar gravitational lens: focal line from ~547 AU (Turyshev & Toth, NASA NIAC) · distances to scale; bend angles exaggerated (the real bend at the Sun's edge is 1.75 arcseconds) · Voyager 1: NASA/JPL" o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} />
-  </AbsoluteFill>;
-};
-
-// ======================= P7-019b · "A spacecraft parked there would see a planet around another star clearly enough to make out its
-// continents, oceans and clouds." Simulation, captioned: the planet's light arrives as a thin ring round the Sun (the Einstein ring);
-// rebuilt pass by pass, it resolves into a planet around another star. Batch 4 (Geoff): an EXOPLANET, not our Earth: NASA's artist's
-// concept of Kepler-186f (the first Earth-size planet found in another star's habitable zone), its red-dwarf star in frame.
-export const RingExo: React.FC<{at: number}> = ({at}) => {
-  const t = useT(at);
-  const C = useMemo(() => {
-    const see = cueAfter('L143', ['photograph', 'see'], at - 0.5, at + 1.6), planet = cueAfter('L143', ['planet'], see, see + 0.4);
-    const clearly = cueAfter('L143', ['clearly'], planet, planet + 1.4), cont = cueAfter('L143', ['continents'], clearly, clearly + 1.3);
-    const clouds = cueAfter('L143', ['clouds'], cont, cont + 1.6, true);
-    return {see, planet, clearly, cont, clouds};
-  }, [at]);
-  const [img, setImg] = React.useState<HTMLImageElement | null>(null);
-  const [handle] = React.useState(() => delayRender('exoplanet'));
-  React.useEffect(() => { const i = new Image(); i.onload = () => { setImg(i); continueRender(handle); }; i.src = staticFile('p7/exo_kepler186f.jpg'); }, [handle]);
-  const ring = 1 - fade(t, C.planet, C.clearly);
-  const passes = [96, 64, 40, 24, 14, 8, 4, 2, 1];
-  const pi = Math.min(passes.length - 1, Math.floor(u01(t, C.planet, C.clouds) * passes.length));
-  const block = passes[pi];
-  const CY = 575, PW = 1120, PH = 630, px = 960 - PW / 2, py = CY - PH / 2;   // QA 12 Dec: was 1280 x 720 centred at 560, under the two-line source
-  const k = lerp(1, 1.05, u01(t, C.planet, C.clouds + 1.5));
-  const canvas = useCanvas((ctx) => {
-    if (!img) return;
-    const disc = fade(t, C.planet - 0.2, C.planet + 0.4);
-    if (disc > 0) {
-      const nw = Math.max(2, Math.round(PW / block)), nh = Math.max(2, Math.round(PH / block));
-      const off = new OffscreenCanvas(nw, nh); const o = off.getContext('2d')!; o.drawImage(img, 0, 0, nw, nh);
-      ctx.save(); ctx.globalAlpha = disc; ctx.imageSmoothingEnabled = block <= 1;
-      ctx.translate(960, CY); ctx.scale(k, k); ctx.drawImage(off, -PW / 2, -PH / 2, PW, PH); ctx.restore();
-      ctx.strokeStyle = 'rgba(245,230,222,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(px, py, PW, PH);
-    }
-    if (ring > 0) {
-      ctx.save(); ctx.globalAlpha = ring;
-      for (let a = 0; a < 720; a++) { const th = (a / 720) * Math.PI * 2, w = 3 + 2.5 * (0.5 + 0.5 * Math.sin(th * 3 + t * 0.8)) * (0.6 + 0.4 * hash(a, Math.floor(t * 6)));
-        const rr = 300 + 6 * Math.sin(th * 2 + t * 0.3);
-        ctx.fillStyle = th % 1.3 < 0.65 ? '#F2E2C8' : '#D8C3A0'; ctx.fillRect(960 + Math.cos(th) * rr - w / 2, CY + Math.sin(th) * rr - w / 2, w, w); }
-      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(960, CY, 60, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,233,196,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(960, CY, 60, 0, Math.PI * 2); ctx.stroke();   // the Sun, blocked
-      ctx.restore();
-    }
-  }, [t, block, img]);
-  return <AbsoluteFill style={{background: '#000'}}>{canvas}
-    <Lab x={110} y={80} t="from 550 AU: one planet's light, bent into a ring round the Sun" size={34} o={fade(t, at, at + 0.5) * ring} />
-    <Lab x={110} y={80} t="rebuilt: a planet around another star" size={34} o={fade(t, C.clearly - 0.2, C.clearly + 0.3) * (1 - fade(t, C.cont - 0.3, C.cont))} />
-    <Lab x={110} y={80} t="continents, oceans, clouds" size={34} o={fade(t, C.cont - 0.2, C.cont + 0.3)} />
-    <Lab x={1620} y={92} t={`reconstruction pass ${pi + 1} of ${passes.length}`} size={20} mono c={MIST} right o={fade(t, C.planet, C.planet + 0.3) * (1 - fade(t, C.clouds, C.clouds + 0.5))} />
-    <Caption t="Simulation, illustrative (after the NASA NIAC solar-gravitational-lens studies) · the planet: artist's concept of Kepler-186f, an Earth-size planet in its star's habitable zone (NASA Ames/SETI Institute/JPL-Caltech, T. Pyle; public domain)" o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />
-  </AbsoluteFill>;
-};
-
-// ======================= P7-020 · L143 "In this version, the first test mission sets out in the late 2030s. By 2040, probes are heading to
-// every corner of the solar system, and dozens more are bound for interstellar space." (11 Dec (3) take.) Batch 4 (Geoff):
-// the solar system from above, to scale (one linear scale; the camera pulls out): the solar-lens test mission leaves on "test mission";
-// on "probes" probes head out to the outer planets, their moons, the asteroids and the Kuiper belt; on "dozens" dozens more run out in
-// every direction past the Kuiper belt and the heliopause, where Voyager 1 and 2 already are (so nothing here is "the first").
-// Expert forecasts and mission plans (NASA, ESA, JHU APL studies), not the film's simulation: no SIMULATION tag. Positions illustrative.
-const PSX = 820, PSY = 650;
-const PLANETS: [string, number, number, string][] = [['Earth', 1, 0.3, '#6FA8DC'], ['Mars', 1.52, 2.2, '#C9744A'], ['Jupiter', 5.2, -0.9, '#D8B98E'], ['Saturn', 9.5, 2.6, '#E3CF9E'],
-  ['Uranus', 19.2, -2.3, '#9FD3D8'], ['Neptune', 30.1, 1.2, '#6F8FD8']];
-// probe: label, target (AU, angle), launch stagger (0..1)
-const PROBES: [string, number, number, number][] = [['Europa Clipper · Jupiter, 2030', 5.2, -0.9, 0.0], ['JUICE · Jupiter\'s moons, 2031', 5.2, -0.75, 0.12],
-  ['Dragonfly · Titan, 2034', 9.5, 2.6, 0.25], ['Psyche · asteroid belt, 2029', 2.9, 1.0, 0.06], ['Lucy · Trojan asteroids', 5.2, 0.15, 0.18],
-  ['Uranus orbiter · planned', 19.2, -2.3, 0.38], ['New Horizons · Kuiper belt', 62, 0.6, 0.5]];
-const NAMED_PROBES = [0, 2, 5, 6];
-const FLEET = Array.from({length: 30}, (_, i) => (i / 30) * Math.PI * 2 + (hash(i, 77) - 0.5) * 0.18);   // dozens of headings, all round
-const VOYAGERS: [string, number, number][] = [['Voyager 1', 170, -0.2], ['Voyager 2', 143, 2.95]];   // ~AU in Dec 2026, headings illustrative
-export const Probes: React.FC<{at: number; end: number}> = ({at, end}) => {
-  const t = useT(at);
-  const C = useMemo(() => {
-    const test = cueAny('L143', ['test'], -1), many = cueAfter('L143', ['probes', 'heading', 'before'], at - 0.5, at + 2);
-    const fleet = cueAfter('L143', ['dozens', 'fleet', 'interstellar'], many, end - 3);
-    return {test, many, fleet, by: cueAfter('L143', ['By', 'before'], at, many - 1)};
-  }, [at, end]);
-  // two pulls out: to Neptune's orbit for "every corner" (13 px/AU), then past the heliopause for "interstellar" (2.4 px/AU)
-  const z1 = easeInOut(u01(t, C.many - 0.5, C.many + 1.4)), z2 = easeInOut(u01(t, C.fleet - 0.4, C.fleet + 1.0));
-  const s = Math.exp(lerp(Math.log(48), Math.log(13), z1) + (Math.log(2.4) - Math.log(13)) * z2);
-  const pos = (au: number, a: number): [number, number] => [PSX + Math.cos(a) * au * s, PSY + Math.sin(a) * au * s];
-  const ip = smooth(u01(t, C.fleet - 0.2, end + 1.2));                 // dozens of probes, 2 AU -> ~190 AU
-  const vo = fade(t, C.fleet - 0.6, C.fleet);
-  const canvas = useCanvas((ctx) => {
-    PLANETS.forEach(([, au]) => { ctx.strokeStyle = 'rgba(175,183,194,0.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(PSX, PSY, au * s, 0, Math.PI * 2); ctx.stroke(); });
-    ctx.fillStyle = 'rgba(175,183,194,0.10)'; ctx.beginPath(); ctx.arc(PSX, PSY, 3.3 * s, 0, Math.PI * 2); ctx.arc(PSX, PSY, 2.1 * s, 0, Math.PI * 2, true); ctx.fill();
-    ctx.fillStyle = 'rgba(175,183,194,0.08)'; ctx.beginPath(); ctx.arc(PSX, PSY, 50 * s, 0, Math.PI * 2); ctx.arc(PSX, PSY, 30 * s, 0, Math.PI * 2, true); ctx.fill();
-    ctx.strokeStyle = 'rgba(245,211,160,0.5)'; ctx.setLineDash([8, 10]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(PSX, PSY, 120 * s, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#FFE9C4'; ctx.beginPath(); ctx.arc(PSX, PSY, 8, 0, Math.PI * 2); ctx.fill();
-    PLANETS.forEach(([, au, a, c]) => { const [x, y] = pos(au, a); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, au < 2 ? 4 : 6, 0, Math.PI * 2); ctx.fill(); });
-    const e = pos(1, 0.3);
-    PROBES.forEach(([, au, a, d]) => {
-      const u = smooth(u01(t, C.many + d * 1.2, C.many + d * 1.2 + 2.4)); if (u <= 0) return;
-      const tx = pos(au, a), mx = (e[0] + tx[0]) / 2 + Math.sin(a + 1.2) * au * s * 0.25, my = (e[1] + tx[1]) / 2 - Math.cos(a + 1.2) * au * s * 0.25;
-      const bz = (v: number): [number, number] => [(1 - v) ** 2 * e[0] + 2 * (1 - v) * v * mx + v * v * tx[0], (1 - v) ** 2 * e[1] + 2 * (1 - v) * v * my + v * v * tx[1]];
-      ctx.strokeStyle = COOL_P; ctx.lineWidth = 1.4; ctx.setLineDash([5, 6]); ctx.beginPath();
-      for (let q = 0; q <= 30; q++) { const [x, y] = bz((q / 30) * u); if (q) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-      ctx.stroke(); ctx.setLineDash([]);
-      const [x, y] = bz(u); ctx.fillStyle = COOL_HI_P; ctx.fillRect(x - 5, y - 5, 10, 10);
-    });
-    // the solar-lens test mission: out along the lens axis, from "test mission"
-    if (C.test > 0) { const u = smooth(u01(t, C.test - 0.2, C.test + 6)); const r = lerp(1, 40, u), [x, y] = pos(r, 2.75);
-      ctx.strokeStyle = HEAT.crest; ctx.lineWidth = 1.4; ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = HEAT.crest; ctx.fillRect(x - 5, y - 5, 10, 10); }
-    // Voyager 1 and 2: already beyond the heliopause
-    ctx.globalAlpha = vo; VOYAGERS.forEach(([, au, a]) => { const [x, y] = pos(au, a); ctx.strokeStyle = 'rgba(245,230,222,0.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PSX, PSY); ctx.lineTo(x, y); ctx.stroke();
-      ctx.fillStyle = '#C9C2B6'; ctx.fillRect(x - 5, y - 5, 10, 10); }); ctx.globalAlpha = 1;
-    // the fleet of faster ones: straight out, staggered
-    // dozens more: each a point with a short streak behind it (its motion), out past the heliopause
-    if (ip > 0) FLEET.forEach((a, i) => { const d = hash(i, 78) * 0.35, v = u01(ip, d, 1), r = lerp(2, 150 + 25 * hash(i, 79), v); if (v <= 0) return; const [x, y] = pos(r, a), [x0, y0] = pos(Math.max(2, r * 0.8), a);
-      const g = ctx.createLinearGradient(x0, y0, x, y); g.addColorStop(0, 'rgba(245,230,222,0)'); g.addColorStop(1, 'rgba(245,230,222,0.8)');
-      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke();
-      ctx.fillStyle = WHITE; ctx.fillRect(x - 4, y - 4, 8, 8); });
-  }, [t]);
-  return <AbsoluteFill style={{background: '#000'}}>{canvas}
-    <Head t={C.test > 0 && t < C.by - 0.2 ? 'First test mission · late 2030s' : 'By 2040'} sub="expert forecasts: mission plans and studies (NASA, ESA, JHU APL) · orbits to scale, positions illustrative" o={fade(t, at, at + 0.5)} />
-    {PROBES.map(([n, au, a, d], i) => { if (!NAMED_PROBES.includes(i)) return null; const [x, y] = pos(au, a); const o = fade(t, C.many + d * 1.2 + 1.8, C.many + d * 1.2 + 2.3) * (1 - fade(t, C.fleet - 0.4, C.fleet));
-      return x < W - 80 && y > 260 && y < 860 ? <Lab key={n} x={x + 12} y={y + 8} t={n} size={18} mono c={COOL_HI_P} o={o} shadow /> : null; })}
-    {C.test > 0 && <Lab x={pos(8, 2.75)[0] - 40} y={pos(8, 2.75)[1] + 20} t="solar-lens test mission" size={20} mono c={HEAT.crest} o={fade(t, C.test, C.test + 0.4) * (1 - fade(t, C.many, C.many + 0.4))} />}
-    <Lab x={110} y={200} t="probes to every corner of the solar system" size={30} o={fade(t, C.many + 0.3, C.many + 0.9) * (1 - fade(t, C.fleet - 0.3, C.fleet))} />
-    <Lab x={110} y={200} t="dozens more, bound for interstellar space" size={30} o={fade(t, C.fleet, C.fleet + 0.4)} />
-    {VOYAGERS.map(([n, au, a]) => { const [x, y] = pos(au, a); return x > 100 && x < W - 200 && y > 260 && y < 860 ? <Lab key={n} x={x + 12} y={y - 26} t={`${n} · already there`} size={18} mono c="#C9C2B6" o={vo} shadow /> : null; })}
-    <Lab x={PSX + 120 * s * 0.74 + 12} y={PSY + 120 * s * 0.67} t="heliopause · ~120 AU: interstellar space begins" size={18} mono c={HEAT.crest} o={fade(t, C.fleet - 0.4, C.fleet + 0.2)} shadow />
-    <Caption t="Europa Clipper (2030), JUICE (2031), Psyche (2029), Lucy, Dragonfly (Titan, 2034), Uranus Orbiter (planned), New Horizons · interstellar probes: JHU APL study for NASA · solar-lens test mission: NASA JPL study · Voyagers: Dec 2026" top={250} o={fade(t, at + 0.3, at + 0.8)} since={t - at - 0.3} />
-  </AbsoluteFill>;
-};
-const COOL_P = '#3FA7C9', COOL_HI_P = '#A6CFDD';
+// P7-018 SolarLens and P7-019b RingExo: ./Lens.tsx; P7-020 Probes: ./Probes.tsx (14 Dec notes #13, real optics and orbits).
 
 // ======================= P7-021 · L145 "Around 2040, machines pass people in physical work too, and the gap this film has lived in closes."
 // Batch 4 (Geoff; dataviz pass): the timeline showed nothing. Now the actual data, one linear axis: physical work per year, people
@@ -286,7 +77,7 @@ export const GapCloses: React.FC<{at: number}> = ({at}) => {
     <Lab x={xp(2034)} y={yp(3.4)} t="the gap" size={30} c="#F08A6A" center o={fade(t, at + 1.0, at + 1.6) * (1 - close)} />
     <Lab x={xp(THINK_X)} y={RY + 22} t={`thinking work passed · ${THINK_LABEL}`} size={20} mono c={MIST} center o={fade(t, at + 0.5, at + 1.0)} />
     <Lab x={xp(PHYS_X) - 10} y={RY + 22} t="physical · around 2040" size={20} mono c={WHITE} right o={crossed} />
-    <Lab x={xp(PHYS_X) - 26} y={yp(lerpY('human_physical_Thr', PHYS_X)) - 80} t="machines pass people" size={32} right o={fade(t, C.pass, C.pass + 0.4) * (1 - fade(t, C.closes - 0.4, C.closes))} />
+    {/* 14 Dec notes (D14): "machines pass people" repeated the narration: removed */}
     {/* "the gap closes": cut (text audit: narration echo) */}
     <Caption t={`This film's simulation (typical run that goes well, not a forecast): physical work done by people and by machines, trillion hours a year · machines passed people in thinking work in 2028 and pass them in physical work in ${PHYS_X.toFixed(1)}`} top={190} o={fade(t, at + 0.2, at + 0.7)} since={t - at - 0.2} />
   </AbsoluteFill>;

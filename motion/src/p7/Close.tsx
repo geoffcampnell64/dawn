@@ -71,7 +71,7 @@ export const CoinClose: React.FC<{at: number}> = ({at}) => {
     </AbsoluteFill>}
     <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', ...wide(250), fontSize: 30, letterSpacing: '0.62em', paddingLeft: '0.62em', color: '#C9CDD2', opacity: a}}>THE DAWN OF THE</div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 382, textAlign: 'center', ...wide(300), fontSize: 82, letterSpacing: '0.16em', paddingLeft: '0.16em', color: '#F5E6DE', opacity: b}}>SUPERINTELLIGENCE ERA</div>
-    <Caption t="NASA ISS photograph iss061e123823, orbital sunrise over the limb" o={fade(t, making + 0.6, making + 1.4) * 0.8} since={t - making - 0.6} plate />
+    {/* 14 Dec notes #14: no credit over the title; the plate is credited in the description (docs/description_credits.md) */}
   </AbsoluteFill>;
 };
 
