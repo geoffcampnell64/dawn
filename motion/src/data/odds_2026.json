@@ -4,39 +4,146 @@
   "researched": "2026-12-15, web search; Wikipedia 'P(doom)' table (https://en.wikipedia.org/wiki/P(doom), read 2026-12-15) used as an index only, every figure checked against the statement or its first report. Several outlets (nytimes, futurism, shortform, ifanyonebuildsit) are blocked from this network; where so, the report quoted is named.",
   "caveat": "The outcomes differ (extinction, catastrophe, loss of control) and so do the horizons. They are personal judgements, not calculations: the narration's 'Nobody can calculate the odds' stands. The chart says 'estimated chance of disaster' and the footer gives each outcome.",
   "leaders": [
-    {"who": "Dario Amodei", "role": "CEO, Anthropic", "lo": 10, "hi": 25, "when": "Oct 2023", "outcome": "something goes catastrophically wrong", "source": "The Logan Bartlett Show, Oct 2023 (as reported)", "note": "already on screen since v07"},
-    {"who": "Elon Musk", "role": "CEO, xAI", "lo": 10, "hi": 20, "when": "Mar 2024", "outcome": "AI destroys humanity", "source": "Abundance Summit, Mar 2024", "url": "https://www.businessinsider.com/elon-musk-20-percent-chance-ai-destroys-humanity-2024-3"},
-    {"who": "Dario Amodei", "role": "CEO, Anthropic", "lo": 25, "hi": 25, "when": "Sep 2025", "outcome": "things go really, really badly", "source": "Axios AI+ Summit, 17 Sep 2025", "url": "https://www.axios.com/2025/09/17/anthropic-dario-amodei-p-doom-25-percent"}
+    {
+      "who": "Dario Amodei",
+      "role": "CEO, Anthropic",
+      "lo": 10,
+      "hi": 25,
+      "when": "Oct 2023",
+      "outcome": "something goes catastrophically wrong",
+      "source": "The Logan Bartlett Show, Oct 2023 (as reported)",
+      "note": "already on screen since v07"
+    },
+    {
+      "who": "Elon Musk",
+      "role": "CEO, xAI",
+      "lo": 10,
+      "hi": 20,
+      "when": "Mar 2024",
+      "outcome": "AI destroys humanity",
+      "source": "Abundance Summit, Mar 2024",
+      "url": "https://www.businessinsider.com/elon-musk-20-percent-chance-ai-destroys-humanity-2024-3"
+    },
+    {
+      "who": "Dario Amodei",
+      "role": "CEO, Anthropic",
+      "lo": 25,
+      "hi": 25,
+      "when": "Sep 2025",
+      "outcome": "things go really, really badly",
+      "source": "Axios AI+ Summit, 17 Sep 2025",
+      "url": "https://www.axios.com/2025/09/17/anthropic-dario-amodei-p-doom-25-percent"
+    }
   ],
   "others": [
-    {"who": "AI researchers, survey median", "lo": 5, "hi": 5, "when": "2023", "outcome": "human extinction or similarly permanent and severe disempowerment (median of 2,778 authors at top AI venues)",
-     "source": "Grace et al., 'Thousands of AI Authors on the Future of AI', AI Impacts survey fielded Oct 2023, arXiv 4 Jan 2024; JAIR 84 (Oct 2025)", "url": "https://arxiv.org/abs/2401.02843"},
-    {"who": "Geoffrey Hinton", "lo": 10, "hi": 20, "when": "Dec 2024", "outcome": "AI leads to human extinction within the next three decades",
-     "source": "BBC Radio 4 Today, 27 Dec 2024 (as reported, e.g. Irish Examiner/Guardian); repeated on CBS, Apr 2025 ('takes control from humans', 10-20 %)", "url": "https://www.irishexaminer.com/world/arid-41544136.html", "url2": "https://www.cbsnews.com/news/godfather-of-ai-geoffrey-hinton-ai-warning/",
-     "note": "METR Q&A, Jun 2024: 10-20 % all things considered (his own independent impression higher). No newer number found."},
-    {"who": "Yoshua Bengio", "lo": 20, "hi": 20, "when": "Jul 2023", "outcome": "a catastrophic outcome",
-     "source": "ABC News (Australia), 'What's your p(doom)?', 15 Jul 2023", "url": "https://www.abc.net.au/news/2023-07-15/whats-your-pdoom-ai-researchers-worry-catastrophe/102591340",
-     "note": "no newer figure found (May 2026 coverage gives timelines, no percentage); he stresses that even 1 % is unacceptable"},
-    {"who": "Paul Christiano", "lo": 46, "hi": 46, "when": "Apr 2023", "outcome": "humanity has somehow irreversibly messed up our future within 10 years of building powerful AI",
-     "source": "Paul Christiano, 'My views on “doom”', LessWrong, 27 Apr 2023", "url": "https://www.lesswrong.com/posts/xWMqsvHapP3nwdSW8/my-views-on-doom",
-     "note": "same post: AI takeover 22 %; most humans die within 10 years of powerful AI 20 %. The 46 % is his overall 'doom' figure; reported as '50 %' (The Independent, 3 May 2023)."},
-    {"who": "Jan Leike", "lo": 10, "hi": 90, "when": "2023", "outcome": "p(doom), a range: 'more than 10 % and less than 90 %', no precise figure",
-     "source": "as reported by Fast Company, 'P(doom) is AI's latest apocalypse metric', 2023", "url": "https://www.fastcompany.com/90994526/pdoom-explained-how-to-calculate-your-score-on-ai-apocalypse-metric",
-     "note": "then co-lead of OpenAI Superalignment, now at Anthropic. No newer figure found."},
-    {"who": "Daniel Kokotajlo", "lo": 70, "hi": 70, "when": "Jul 2026", "outcome": "advanced AI destroys or catastrophically harms humanity ('goes horribly wrong'); extinction is one part of it",
-     "source": "The New York Times (Kevin Roose), 4 Jun 2024; repeated on The Diary of a CEO, 13 Jul 2026", "url": "https://www.nzherald.co.nz/business/openai-insiders-warn-of-a-reckless-race-for-dominance/LHWQXEJBNVC2LAWIM25SIGRRRY", "url_note": "NYT reprint; the 70 % figure confirmed through the reports quoting it (e.g. Yahoo/Futurism, Jun 2024)",
-     "url2": "https://www.blackcountryradio.co.uk/podcasts/the-diary-of-a-ceo-with-steven-bartlett/episode/openai-whistleblower-finally-speaks-ai-has-a-70-chance-of-going-horribly-wrong/",
-     "note": "former OpenAI, AI Futures Project (AI 2027). An Apr 2025 talk is listed at 70-80 % (Wikipedia); the most recent statement found is 70 %."},
-    {"who": "Max Tegmark", "lo": 90, "hi": 90, "when": "May 2025", "outcome": "an all-powerful AI escapes human control (his 'Compton constant')",
-     "source": "The Guardian (Dan Milmo), 10 May 2025; his X post 'My P(Doom) estimate', 30 Apr 2025 ('>90 %')", "url": "https://www.theguardian.com/technology/2025/may/10/ai-firms-urged-to-calculate-existential-threat-amid-fears-it-could-escape-human-control",
-     "url2": "https://x.com/tegmark/status/1917580821101437280"},
-    {"who": "Roman Yampolskiy", "lo": 99.9, "hi": 99.9, "when": "Jun 2024", "outcome": "AI wipes out humanity within the next 100 years",
-     "source": "Lex Fridman Podcast #431, 2 Jun 2024 (as reported, Business Insider)", "url": "https://www.businessinsider.com/ai-researcher-roman-yampolskiy-lex-fridman-human-extinction-prediction-2024-6",
-     "note": "elsewhere 99.999999 % (TweakTown, Apr 2024); repeated 99.9 % in 2026 interviews. On a linear axis both sit at the right end."}
+    {
+      "who": "AI researchers, survey median",
+      "lo": 5,
+      "hi": 5,
+      "when": "2023",
+      "outcome": "human extinction or similarly permanent and severe disempowerment (median of 2,778 authors at top AI venues)",
+      "source": "Grace et al., 'Thousands of AI Authors on the Future of AI', AI Impacts survey fielded Oct 2023, arXiv 4 Jan 2024; JAIR 84 (Oct 2025)",
+      "url": "https://arxiv.org/abs/2401.02843",
+      "shown": false,
+      "not_shown_reason": "outside 10-70 % (Geoff, 15 Dec 2026: \"use the odds between 10 and 70%\")"
+    },
+    {
+      "who": "Geoffrey Hinton",
+      "lo": 10,
+      "hi": 20,
+      "when": "Dec 2024",
+      "outcome": "AI leads to human extinction within the next three decades",
+      "source": "BBC Radio 4 Today, 27 Dec 2024 (as reported, e.g. Irish Examiner/Guardian); repeated on CBS, Apr 2025 ('takes control from humans', 10-20 %)",
+      "url": "https://www.irishexaminer.com/world/arid-41544136.html",
+      "url2": "https://www.cbsnews.com/news/godfather-of-ai-geoffrey-hinton-ai-warning/",
+      "note": "METR Q&A, Jun 2024: 10-20 % all things considered (his own independent impression higher). No newer number found.",
+      "shown": true
+    },
+    {
+      "who": "Yoshua Bengio",
+      "lo": 20,
+      "hi": 20,
+      "when": "Jul 2023",
+      "outcome": "a catastrophic outcome",
+      "source": "ABC News (Australia), 'What's your p(doom)?', 15 Jul 2023",
+      "url": "https://www.abc.net.au/news/2023-07-15/whats-your-pdoom-ai-researchers-worry-catastrophe/102591340",
+      "note": "no newer figure found (May 2026 coverage gives timelines, no percentage); he stresses that even 1 % is unacceptable",
+      "shown": true
+    },
+    {
+      "who": "Paul Christiano",
+      "lo": 46,
+      "hi": 46,
+      "when": "Apr 2023",
+      "outcome": "humanity has somehow irreversibly messed up our future within 10 years of building powerful AI",
+      "source": "Paul Christiano, 'My views on “doom”', LessWrong, 27 Apr 2023",
+      "url": "https://www.lesswrong.com/posts/xWMqsvHapP3nwdSW8/my-views-on-doom",
+      "note": "same post: AI takeover 22 %; most humans die within 10 years of powerful AI 20 %. The 46 % is his overall 'doom' figure; reported as '50 %' (The Independent, 3 May 2023).",
+      "shown": true
+    },
+    {
+      "who": "Jan Leike",
+      "lo": 10,
+      "hi": 90,
+      "when": "2023",
+      "outcome": "p(doom), a range: 'more than 10 % and less than 90 %', no precise figure",
+      "source": "as reported by Fast Company, 'P(doom) is AI's latest apocalypse metric', 2023",
+      "url": "https://www.fastcompany.com/90994526/pdoom-explained-how-to-calculate-your-score-on-ai-apocalypse-metric",
+      "note": "then co-lead of OpenAI Superalignment, now at Anthropic. No newer figure found.",
+      "shown": false,
+      "not_shown_reason": "outside 10-70 % (Geoff, 15 Dec 2026: \"use the odds between 10 and 70%\")"
+    },
+    {
+      "who": "Daniel Kokotajlo",
+      "lo": 70,
+      "hi": 70,
+      "when": "Jul 2026",
+      "outcome": "advanced AI destroys or catastrophically harms humanity ('goes horribly wrong'); extinction is one part of it",
+      "source": "The New York Times (Kevin Roose), 4 Jun 2024; repeated on The Diary of a CEO, 13 Jul 2026",
+      "url": "https://www.nzherald.co.nz/business/openai-insiders-warn-of-a-reckless-race-for-dominance/LHWQXEJBNVC2LAWIM25SIGRRRY",
+      "url_note": "NYT reprint; the 70 % figure confirmed through the reports quoting it (e.g. Yahoo/Futurism, Jun 2024)",
+      "url2": "https://www.blackcountryradio.co.uk/podcasts/the-diary-of-a-ceo-with-steven-bartlett/episode/openai-whistleblower-finally-speaks-ai-has-a-70-chance-of-going-horribly-wrong/",
+      "note": "former OpenAI, AI Futures Project (AI 2027). An Apr 2025 talk is listed at 70-80 % (Wikipedia); the most recent statement found is 70 %.",
+      "shown": true
+    },
+    {
+      "who": "Max Tegmark",
+      "lo": 90,
+      "hi": 90,
+      "when": "May 2025",
+      "outcome": "an all-powerful AI escapes human control (his 'Compton constant')",
+      "source": "The Guardian (Dan Milmo), 10 May 2025; his X post 'My P(Doom) estimate', 30 Apr 2025 ('>90 %')",
+      "url": "https://www.theguardian.com/technology/2025/may/10/ai-firms-urged-to-calculate-existential-threat-amid-fears-it-could-escape-human-control",
+      "url2": "https://x.com/tegmark/status/1917580821101437280",
+      "shown": false,
+      "not_shown_reason": "outside 10-70 % (Geoff, 15 Dec 2026: \"use the odds between 10 and 70%\")"
+    },
+    {
+      "who": "Roman Yampolskiy",
+      "lo": 99.9,
+      "hi": 99.9,
+      "when": "Jun 2024",
+      "outcome": "AI wipes out humanity within the next 100 years",
+      "source": "Lex Fridman Podcast #431, 2 Jun 2024 (as reported, Business Insider)",
+      "url": "https://www.businessinsider.com/ai-researcher-roman-yampolskiy-lex-fridman-human-extinction-prediction-2024-6",
+      "note": "elsewhere 99.999999 % (TweakTown, Apr 2024); repeated 99.9 % in 2026 interviews. On a linear axis both sit at the right end.",
+      "shown": false,
+      "not_shown_reason": "outside 10-70 % (Geoff, 15 Dec 2026: \"use the odds between 10 and 70%\")"
+    }
   ],
   "dropped": [
-    {"who": "Eliezer Yudkowsky", "why": "no number of his own found: he argues against stating a p(doom) (LessWrong, 'Yudkowsky on Don't use p(doom)'); '>95 %' appears only secondhand (Fast Company list). On screen: 'Yudkowsky has given no figure'."},
-    {"who": "Sam Altman", "why": "no number: Sep 2026 he said he did not know how such an estimate could be made and called a 10 % risk unacceptable (Fortune, 12 Sep 2026, https://fortune.com/2026/09/12/sam-altman-interview-ai-doomsday-safety-models-control-ipo-2027/)"},
-    {"who": "Demis Hassabis", "why": "no number ('non-zero', 2024)"}
-  ]
+    {
+      "who": "Eliezer Yudkowsky",
+      "why": "no number of his own found: he argues against stating a p(doom) (LessWrong, 'Yudkowsky on Don't use p(doom)'); '>95 %' appears only secondhand (Fast Company list). On screen: 'Yudkowsky has given no figure'."
+    },
+    {
+      "who": "Sam Altman",
+      "why": "no number: Sep 2026 he said he did not know how such an estimate could be made and called a 10 % risk unacceptable (Fortune, 12 Sep 2026, https://fortune.com/2026/09/12/sam-altman-interview-ai-doomsday-safety-models-control-ipo-2027/)"
+    },
+    {
+      "who": "Demis Hassabis",
+      "why": "no number ('non-zero', 2024)"
+    }
+  ],
+  "shown_rule": "Geoff, 15 Dec 2026: \"use the odds between 10 and 70%\": only others whose whole stated range lies within 10-70 % are drawn (shown: true); the rest stay here as research, marked shown: false."
 }

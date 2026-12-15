@@ -10,7 +10,7 @@
 // v8 (Geoff, 15 Dec: "include people like Daniel Kokotajlo ... the more dramatic predictions so that we can have the gulf ... further
 // into the doom side and have more coins flipping? And can we make those coins look a little bit more real? Just slightly."):
 // - on "among the most optimistic" the others who have given a number land below the leaders, one row each, ordered by estimate
-//   (AI researchers' survey median 5 % ... Yampolskiy 99.9 %): the staircase toward doom is the gulf the narration implies. Each
+//   (v8b: Hinton 10-20 % ... Kokotajlo 70 %, see below): the staircase toward doom is the gulf the narration implies. Each
 //   person is ONE coin, flipping, at the middle of their stated range (the range drawn as a line with end marks, as the leaders').
 //   On "estimates" they recede so the leaders' 1-in-10 to 1-in-4 leads again. Every figure, its framing and source:
 //   motion/src/data/odds_2026.json; the outcomes and sources are on screen in a faint footer (SOURCE_TYPE).
@@ -32,8 +32,11 @@ type Est = {who: string; role?: string; when: string; lo: number; hi: number};
 const label = (m: Est) => (m.role ? `${m.who}, ${m.role.replace(/^CEO, /, '')}` : m.who);
 const range = (m: Est) => m.lo === m.hi ? `${m.lo}%` : `${m.lo}–${m.hi}%`;
 const LEAD = (odds.leaders as Est[]).map((m, i) => ({...m, y: Y0 + 114 + 36 * i}));
-const OTHER_Y0 = LEAD[2].y + 128, OTHER_DY = 32;
-const OTHERS = (odds.others as Est[]).slice().sort((a, b) => (a.lo + a.hi) - (b.lo + b.hi)).map((m, i) => ({...m, y: OTHER_Y0 + OTHER_DY * i}));
+// Geoff (15 Dec, later): "use the odds between 10 and 70%": only the others whose stated range lies within 10-70 % are drawn
+// (shown: true in odds_2026.json: Hinton, Bengio, Christiano, Kokotajlo); the survey median, Leike, Tegmark and Yampolskiy stay in the
+// data file as research, marked not shown. Four rows now, spaced wider.
+const OTHER_Y0 = LEAD[2].y + 142, OTHER_DY = 44;
+const OTHERS = (odds.others as (Est & {shown: boolean})[]).filter((m) => m.shown).slice().sort((a, b) => (a.lo + a.hi) - (b.lo + b.hi)).map((m, i) => ({...m, y: OTHER_Y0 + OTHER_DY * i}));
 const BRIDGE_Y = LEAD[2].y + 42;
 
 // ---- the coin sprites: frame i = theta 90 + 7.5 i deg (heads square at 0, tails at 24); seen from 14 deg above, heads shows for
@@ -83,7 +86,7 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
   }, [T]);
   const nameA = (i: number) => snap((T - cPeople - i * 0.3) / 0.3), valA = (i: number) => snap((T - cEst - 0.2 - i * 0.3) / 0.3);
   // the others: one row each on "among the most optimistic", climbing toward doom; they recede on "estimates" (the leaders lead)
-  const othA = (i: number) => snap((T - cAmong - i * 0.16) / 0.3);
+  const othA = (i: number) => snap((T - cAmong - i * 0.25) / 0.3);
   const recede = 1 - 0.45 * smooth(lin(T, cEst, cEst + 0.8));
   const spinOf = (k: number, since: number) => { const u = Math.max(0, T - since);        // degrees: eases up to its own rate
     return (u < 0.6 ? u * u / 1.2 : u - 0.3) * (150 + 140 * hash(k, 3)) + (k % 2 ? 180 : 0); };
@@ -98,11 +101,9 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
     const gap = (m.hi > m.lo ? 20 : rowCoinR + 12), w = txt.length * size * 0.6;
     return xp(m.hi) + gap + w < 1890 ? {x: xp(m.hi) + gap, anchor: 'start' as const} : {x: xp(m.lo) - gap, anchor: 'end' as const};
   };
-  const othersSrc = 'others: Grace et al., AI Impacts survey of 2,778 AI authors (2024), median, extinction or similarly severe disempowerment · '
-    + 'Hinton: extinction within 30 years, BBC Today, Dec 2024 · Bengio: a catastrophic outcome, ABC News, Jul 2023 · '
-    + 'Christiano: future irreversibly messed up within 10 years of powerful AI, LessWrong, Apr 2023 · Leike: a range, 2023, as reported by Fast Company · '
-    + 'Kokotajlo: AI goes horribly wrong, NYT Jun 2024, The Diary of a CEO Jul 2026 · Tegmark: superintelligence escapes human control, Guardian, May 2025 · '
-    + 'Yampolskiy: extinction within 100 years, Lex Fridman Podcast, Jun 2024 · Yudkowsky has given no figure';
+  const othersSrc = 'others: Hinton: extinction within 30 years, BBC Today, Dec 2024 · Bengio: a catastrophic outcome, ABC News, Jul 2023 · '
+    + 'Christiano: future irreversibly messed up within 10 years of powerful AI, LessWrong, Apr 2023 · '
+    + 'Kokotajlo: AI goes horribly wrong, NYT Jun 2024, The Diary of a CEO Jul 2026 · Yudkowsky has given no figure';
   const othSrcA = othA(0);
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
@@ -125,14 +126,14 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
           </text>
         </g>; })}
       {OTHERS.some((_, i) => othA(i) > 0) && <g opacity={othA(0) * recede}>
-        <Tag x={L} y={OTHER_Y0 - 32} t="others who have given a number, by estimate" size={18} c={K.mist} mono />
+        <Tag x={L} y={OTHER_Y0 - 32} t="others who have given a number from 10 to 70 %, by estimate" size={18} c={K.mist} mono />
         {/* the gulf: from the leaders' 1 in 4 out to the highest estimate */}
         <line x1={xp(25)} x2={xp(25)} y1={LEAD[2].y + 26} y2={OTHERS[OTHERS.length - 1].y + 16} stroke={K.mist} strokeWidth={1} strokeDasharray="2 6" opacity={0.7} />
       </g>}
-      {OTHERS.map((m, i) => { const a = othA(i); if (a <= 0) return null; const txt = `${m.who} · ${m.when} · ${range(m)}`, pl = place(m, txt, 21);
+      {OTHERS.map((m, i) => { const a = othA(i); if (a <= 0) return null; const txt = `${m.who} · ${m.when} · ${range(m)}`, pl = place(m, txt, 22);
         return <g key={m.who} opacity={recede}>
           {rowMarks(m, a, 2)}
-          <text x={pl.x} y={m.y + 7} fontSize={21} fill={K.white} fontFamily={F_NARRATOR} fontWeight={300} style={{fontStretch: '125%'}} opacity={a} textAnchor={pl.anchor}>{txt}</text>
+          <text x={pl.x} y={m.y + 8} fontSize={22} fill={K.white} fontFamily={F_NARRATOR} fontWeight={300} style={{fontStretch: '125%'}} opacity={a} textAnchor={pl.anchor}>{txt}</text>
         </g>; })}
       {band > 0.98 && <g><Tag x={xp(10)} y={Y0 - 58} t="1 in 10" size={30} anchor="middle" /><Tag x={xp(25)} y={Y0 - 58} t="1 in 4" size={30} anchor="middle" /></g>}
       {br > 0 && <g opacity={br}><line x1={xp(0)} x2={xp(0)} y1={Y0} y2={BRIDGE_Y} stroke={K.white} strokeWidth={1} strokeDasharray="3 5" opacity={0.6} />
@@ -150,10 +151,10 @@ export const OddsStrip: React.FC<{t0: number}> = ({t0}) => {
     {LEAD.map((m, i) => { const v = valA(i); return v > 0 && <AbsoluteFill key={`lc${i}`} style={{opacity: v}}>
       <Coin x={xp((m.lo + m.hi) / 2)} y={m.y} r={rowCoinR} phi={spinOf(20 + i, cEst + 0.2 + i * 0.3)} /></AbsoluteFill>; })}
     {OTHERS.map((m, i) => { const a = othA(i); return a > 0 && <AbsoluteFill key={`oc${i}`} style={{opacity: a * (0.35 + 0.65 * recede)}}>
-      <Coin x={xp((m.lo + m.hi) / 2)} y={m.y} r={rowCoinR} phi={spinOf(30 + i, cAmong + i * 0.16)} /></AbsoluteFill>; })}
+      <Coin x={xp((m.lo + m.hi) / 2)} y={m.y} r={rowCoinR} phi={spinOf(30 + i, cAmong + i * 0.25)} /></AbsoluteFill>; })}
     <Title t="The odds" sub="lab leaders and others who have given a number · linear axis" />
     <Caption top t={'Amodei: Logan Bartlett Show, Oct 2023 (as reported); Axios AI+ Summit, Sep 2025 · Musk: Abundance Summit, Mar 2024 · Hassabis and Altman have given no figure\nbridge: Eurocode EN 1990 target reliability β = 3.8 over 50 years ≈ 7×10⁻⁵ · airliner: IATA Safety Report 2024, fatality risk 0.06 per million flights'} />
-    {othSrcA > 0 && <div style={{position: 'absolute', left: 110, top: OTHERS[OTHERS.length - 1].y + 30, maxWidth: 1700, ...SOURCE_TYPE, lineHeight: 1.35, color: MIST,
+    {othSrcA > 0 && <div style={{position: 'absolute', left: 110, top: OTHERS[OTHERS.length - 1].y + 40, maxWidth: 1700, ...SOURCE_TYPE, lineHeight: 1.35, color: MIST,
       whiteSpace: 'pre-wrap', opacity: SOURCE_TYPE.opacity * othSrcA * SOURCE_RECEDE(T - cAmong)}}>{othersSrc}</div>}
   </AbsoluteFill>;
 };
