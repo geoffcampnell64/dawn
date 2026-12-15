@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/. | 14 Dec re-paced (tools/vo/pace2.py): acoustic pauses from prepace/ (sentence 450-750 ms, +150 after a number, cap 900; clause 200-420; line gap 1.1-1.5 s, +0.5 at turns), breaths lead, 10 ms crossfades, room tone; P1 L19 = 14 Dec take (prepace/L19_d2.mp3); P3 L83 first sentence cut.",
  "lines": [
   {
    "line": "L103",
@@ -14,56 +14,56 @@
    "line": "L105",
    "file": "L105.mp3",
    "start": 5.929,
-   "dur": 30.589,
+   "dur": 29.701,
    "holds": {}
   },
   {
    "line": "L107",
    "file": "L107.mp3",
-   "start": 37.519,
-   "dur": 44.643,
+   "start": 36.854,
+   "dur": 41.927,
    "holds": {}
   },
   {
    "line": "L109",
    "file": "L109.mp3",
-   "start": 83.762,
-   "dur": 29.257,
+   "start": 80.519,
+   "dur": 28.16,
    "holds": {}
   },
   {
    "line": "L111",
    "file": "L111.mp3",
-   "start": 114.019,
-   "dur": 58.175,
+   "start": 109.884,
+   "dur": 55.745,
    "holds": {}
   },
   {
    "line": "L113",
    "file": "L113.mp3",
-   "start": 173.194,
-   "dur": 40.594,
+   "start": 166.769,
+   "dur": 38.609,
    "holds": {}
   },
   {
    "line": "L115",
    "file": "L115.mp3",
-   "start": 214.788,
-   "dur": 18.678,
+   "start": 206.574,
+   "dur": 18.86,
    "holds": {}
   },
   {
    "line": "L117",
    "file": "L117.mp3",
-   "start": 234.466,
-   "dur": 36.571,
+   "start": 226.609,
+   "dur": 35.683,
    "holds": {}
   },
   {
    "line": "L119",
    "file": "L119.mp3",
-   "start": 272.637,
-   "dur": 53.447,
+   "start": 264.044,
+   "dur": 52.532,
    "holds": {}
   }
  ]

@@ -1,0 +1,143 @@
+{
+ "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
+ "model": "eleven_v4",
+ "note": "TTS text = script text, except METR spoken as 'Meter' and years written out as words | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/. | 14 Dec (M2): L19 is the merged L19+L21 line (new take, paced), L21 removed; L3 re-recorded (L5 start unchanged); vo/P1/prepace updated to match.",
+ "lines": [
+  {
+   "line": "L1",
+   "file": "L01.mp3",
+   "credits": 412,
+   "start": 10.0,
+   "dur": 21.708,
+   "holds": {}
+  },
+  {
+   "line": "L3",
+   "file": "L03.mp3",
+   "credits": 26,
+   "start": 32.108,
+   "dur": 3.709,
+   "holds": {}
+  },
+  {
+   "line": "L5",
+   "file": "L05.mp3",
+   "credits": 480,
+   "start": 48.312,
+   "dur": 41.848,
+   "holds": {}
+  },
+  {
+   "line": "L7",
+   "file": "L07.mp3",
+   "credits": 384,
+   "start": 91.16,
+   "dur": 25.626,
+   "holds": {}
+  },
+  {
+   "line": "L9",
+   "file": "L09.mp3",
+   "credits": 368,
+   "start": 117.786,
+   "dur": 30.407,
+   "holds": {}
+  },
+  {
+   "line": "L11",
+   "file": "L11.mp3",
+   "credits": 352,
+   "start": 149.193,
+   "dur": 21.891,
+   "holds": {}
+  },
+  {
+   "line": "L13",
+   "file": "L13.mp3",
+   "credits": 509,
+   "start": 172.083,
+   "dur": 40.255,
+   "holds": {}
+  },
+  {
+   "line": "L15",
+   "file": "L15.mp3",
+   "credits": 38,
+   "start": 214.038,
+   "dur": 2.586,
+   "holds": {}
+  },
+  {
+   "line": "L17",
+   "file": "L17.mp3",
+   "credits": 29,
+   "start": 217.725,
+   "dur": 2.586,
+   "holds": {}
+  },
+  {
+   "line": "L19",
+   "file": "L19.mp3",
+   "credits": 269,
+   "start": 220.711,
+   "dur": 40.072,
+   "holds": {}
+  },
+  {
+   "line": "L23",
+   "file": "L23.mp3",
+   "credits": 295,
+   "start": 261.782,
+   "dur": 23.301,
+   "holds": {}
+  },
+  {
+   "line": "L25",
+   "file": "L25.mp3",
+   "credits": 249,
+   "start": 286.084,
+   "dur": 35.709,
+   "holds": {}
+  },
+  {
+   "line": "L27",
+   "file": "L27.mp3",
+   "credits": 460,
+   "start": 322.793,
+   "dur": 26.358,
+   "holds": {}
+  },
+  {
+   "line": "L29",
+   "file": "L29.mp3",
+   "credits": 584,
+   "start": 350.751,
+   "dur": 34.638,
+   "holds": {}
+  },
+  {
+   "line": "L31",
+   "file": "L31.mp3",
+   "credits": 202,
+   "start": 386.389,
+   "dur": 28.003,
+   "holds": {}
+  },
+  {
+   "line": "L33",
+   "file": "L33.mp3",
+   "credits": 129,
+   "start": 415.992,
+   "dur": 18.625,
+   "holds": {}
+  },
+  {
+   "line": "L35",
+   "file": "L35.mp3",
+   "credits": 379,
+   "start": 435.617,
+   "dur": 26.697,
+   "holds": {}
+  }
+ ]
+}

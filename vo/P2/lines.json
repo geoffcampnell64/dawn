@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/. | 14 Dec re-paced (tools/vo/pace2.py): acoustic pauses from prepace/ (sentence 450-750 ms, +150 after a number, cap 900; clause 200-420; line gap 1.1-1.5 s, +0.5 at turns), breaths lead, 10 ms crossfades, room tone; P1 L19 = 14 Dec take (prepace/L19_d2.mp3); P3 L83 first sentence cut.",
  "lines": [
   {
    "line": "L37",
@@ -14,91 +14,91 @@
    "line": "L39",
    "file": "L39.mp3",
    "start": 6.426,
-   "dur": 52.767,
+   "dur": 51.722,
    "holds": {}
   },
   {
    "line": "L41",
    "file": "L41.mp3",
-   "start": 60.193,
-   "dur": 60.473,
+   "start": 59.301,
+   "dur": 59.011,
    "holds": {}
   },
   {
    "line": "L43",
    "file": "L43.mp3",
-   "start": 121.667,
-   "dur": 49.189,
+   "start": 119.536,
+   "dur": 48.3,
    "holds": {}
   },
   {
    "line": "L45",
    "file": "L45.mp3",
-   "start": 171.855,
-   "dur": 41.169,
+   "start": 169.041,
+   "dur": 40.568,
    "holds": {}
   },
   {
    "line": "L46",
    "file": "L46.mp3",
-   "start": 214.024,
-   "dur": 14.602,
+   "start": 210.866,
+   "dur": 14.472,
    "holds": {}
   },
   {
    "line": "L47",
    "file": "L47.mp3",
-   "start": 229.627,
-   "dur": 60.369,
+   "start": 226.601,
+   "dur": 58.619,
    "holds": {}
   },
   {
    "line": "L49",
    "file": "L49.mp3",
-   "start": 291.596,
-   "dur": 12.199,
+   "start": 286.816,
+   "dur": 12.539,
    "holds": {}
   },
   {
    "line": "L51",
    "file": "L51.mp3",
-   "start": 304.795,
-   "dur": 38.949,
+   "start": 300.591,
+   "dur": 37.46,
    "holds": {}
   },
   {
    "line": "L53",
    "file": "L53.mp3",
-   "start": 344.743,
-   "dur": 56.033,
+   "start": 339.186,
+   "dur": 54.047,
    "holds": {}
   },
   {
    "line": "L55",
    "file": "L55.mp3",
-   "start": 401.776,
-   "dur": 42.371,
+   "start": 394.571,
+   "dur": 40.777,
    "holds": {}
   },
   {
    "line": "L57",
    "file": "L57.mp3",
-   "start": 445.747,
-   "dur": 28.526,
+   "start": 437.096,
+   "dur": 27.794,
    "holds": {}
   },
   {
    "line": "L59",
    "file": "L59.mp3",
-   "start": 475.272,
-   "dur": 47.308,
+   "start": 466.071,
+   "dur": 45.401,
    "holds": {}
   },
   {
    "line": "L61",
    "file": "L61.mp3",
-   "start": 524.18,
-   "dur": 24.372,
+   "start": 513.176,
+   "dur": 23.824,
    "holds": {}
   }
  ]

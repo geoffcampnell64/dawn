@@ -1,7 +1,7 @@
 {
  "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
  "model": "eleven_v4",
- "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/. | 14 Dec re-paced (tools/vo/pace2.py): acoustic pauses from prepace/ (sentence 450-750 ms, +150 after a number, cap 900; clause 200-420; line gap 1.1-1.5 s, +0.5 at turns), breaths lead, 10 ms crossfades, room tone; P1 L19 = 14 Dec take (prepace/L19_d2.mp3); P3 L83 first sentence cut.",
  "lines": [
   {
    "line": "L89",
@@ -14,42 +14,42 @@
    "line": "L91",
    "file": "L91.mp3",
    "start": 5.694,
-   "dur": 34.011,
+   "dur": 33.384,
    "holds": {}
   },
   {
    "line": "L93",
    "file": "L93.mp3",
-   "start": 40.706,
-   "dur": 30.198,
+   "start": 40.249,
+   "dur": 29.78,
    "holds": {}
   },
   {
    "line": "L95",
    "file": "L95.mp3",
-   "start": 72.503,
-   "dur": 67.971,
+   "start": 71.744,
+   "dur": 63.974,
    "holds": {}
   },
   {
    "line": "L97",
    "file": "L97.mp3",
-   "start": 141.474,
-   "dur": 53.211,
+   "start": 136.889,
+   "dur": 51.409,
    "holds": {}
   },
   {
    "line": "L99",
    "file": "L99.mp3",
-   "start": 195.685,
-   "dur": 47.151,
+   "start": 189.614,
+   "dur": 45.74,
    "holds": {}
   },
   {
    "line": "L101",
    "file": "L101.mp3",
-   "start": 244.436,
-   "dur": 40.072,
+   "start": 236.849,
+   "dur": 39.497,
    "holds": {}
   }
  ]

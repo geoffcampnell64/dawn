@@ -406,3 +406,5 @@
 20:42:32 done  zz_FILM_v4
 21:40:33 hourly check: machine restarted ~21:20, queue empty, runner restarted
 02:41:56 hourly check: machine restarted ~02:40, queue empty, runner restarted
+03:11:25 queued film v5 set (9w0..9x0, 9y0 coin plate, 9y1 P2B, zz_FILM_v5) after the VO swap (Geoff: go)
+03:11:38 start 9w0_OPENING_v17

@@ -1,0 +1,105 @@
+{
+ "voice": "Nikita (FFWn2gkdfM9NuC7y9yVZ)",
+ "model": "eleven_v4",
+ "note": "Gap 0.7 s between lines (2.5 s after the Part title). Holds may be added in the edit. | 12 Dec paced (tools/vo/pace_all.py): sentence pauses 0.3/0.55 s, 1.0 s between lines, 1.6 s before topic turns; originals in prepace/.",
+ "lines": [
+  {
+   "line": "L37",
+   "file": "L37.mp3",
+   "start": 1.0,
+   "dur": 2.926,
+   "holds": {}
+  },
+  {
+   "line": "L39",
+   "file": "L39.mp3",
+   "start": 6.426,
+   "dur": 52.767,
+   "holds": {}
+  },
+  {
+   "line": "L41",
+   "file": "L41.mp3",
+   "start": 60.193,
+   "dur": 60.473,
+   "holds": {}
+  },
+  {
+   "line": "L43",
+   "file": "L43.mp3",
+   "start": 121.667,
+   "dur": 49.189,
+   "holds": {}
+  },
+  {
+   "line": "L45",
+   "file": "L45.mp3",
+   "start": 171.855,
+   "dur": 41.169,
+   "holds": {}
+  },
+  {
+   "line": "L46",
+   "file": "L46.mp3",
+   "start": 214.024,
+   "dur": 14.602,
+   "holds": {}
+  },
+  {
+   "line": "L47",
+   "file": "L47.mp3",
+   "start": 229.627,
+   "dur": 60.369,
+   "holds": {}
+  },
+  {
+   "line": "L49",
+   "file": "L49.mp3",
+   "start": 291.596,
+   "dur": 12.199,
+   "holds": {}
+  },
+  {
+   "line": "L51",
+   "file": "L51.mp3",
+   "start": 304.795,
+   "dur": 38.949,
+   "holds": {}
+  },
+  {
+   "line": "L53",
+   "file": "L53.mp3",
+   "start": 344.743,
+   "dur": 56.033,
+   "holds": {}
+  },
+  {
+   "line": "L55",
+   "file": "L55.mp3",
+   "start": 401.776,
+   "dur": 42.371,
+   "holds": {}
+  },
+  {
+   "line": "L57",
+   "file": "L57.mp3",
+   "start": 445.747,
+   "dur": 28.526,
+   "holds": {}
+  },
+  {
+   "line": "L59",
+   "file": "L59.mp3",
+   "start": 475.272,
+   "dur": 47.308,
+   "holds": {}
+  },
+  {
+   "line": "L61",
+   "file": "L61.mp3",
+   "start": 524.18,
+   "dur": 24.372,
+   "holds": {}
+  }
+ ]
+}

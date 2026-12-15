@@ -1,0 +1,3402 @@
+{
+ "part": "P7",
+ "lines": [
+  {
+   "line": "L135",
+   "cur_start": 3.5,
+   "new_start": 3.5,
+   "shift": 0.0,
+   "cur_dur": 42.344,
+   "new_dur": 41.408,
+   "acoustic_gap_before": null,
+   "fixed": true,
+   "lead_breath": null,
+   "tone_local": 10,
+   "tone_take": 2,
+   "src": "vo/P7/prepace/L135.mp3",
+   "src_off": 0.0,
+   "note": "",
+   "anchors": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     7.0191,
+     7.019
+    ],
+    [
+     7.029,
+     7.0341
+    ],
+    [
+     9.8227,
+     9.8277
+    ],
+    [
+     10.2268,
+     10.4913
+    ],
+    [
+     12.8658,
+     13.1303
+    ],
+    [
+     13.2225,
+     13.3055
+    ],
+    [
+     15.4324,
+     15.5155
+    ],
+    [
+     15.4324,
+     15.5406
+    ],
+    [
+     15.7093,
+     15.8174
+    ],
+    [
+     15.7118,
+     15.8518
+    ],
+    [
+     21.0971,
+     21.237
+    ],
+    [
+     21.2093,
+     21.4432
+    ],
+    [
+     23.5216,
+     23.7554
+    ],
+    [
+     23.9132,
+     24.1835
+    ],
+    [
+     28.2982,
+     28.5685
+    ],
+    [
+     28.3381,
+     28.6732
+    ],
+    [
+     28.4928,
+     28.8278
+    ],
+    [
+     28.6374,
+     28.9078
+    ],
+    [
+     31.0844,
+     31.3547
+    ],
+    [
+     31.7005,
+     31.8288
+    ],
+    [
+     36.2875,
+     36.4159
+    ],
+    [
+     36.3998,
+     36.6185
+    ],
+    [
+     36.4971,
+     36.7158
+    ],
+    [
+     36.6717,
+     36.8
+    ],
+    [
+     41.28,
+     41.4084
+    ]
+   ],
+   "pauses": [
+    {
+     "k": 7,
+     "after": "simulation",
+     "before": "mostly",
+     "kind": "none",
+     "t": 1.745,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 11,
+     "after": "the",
+     "before": "takeoff,",
+     "kind": "none",
+     "t": 3.135,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.155
+    },
+    {
+     "k": 12,
+     "after": "takeoff,",
+     "before": "when",
+     "kind": "clause",
+     "t": 3.595,
+     "old": 0.345,
+     "breath": true,
+     "synthetic": false,
+     "action": "kept",
+     "tier": "relaxed",
+     "new": 0.345
+    },
+    {
+     "k": 20,
+     "after": "nobody",
+     "before": "could",
+     "kind": "none",
+     "t": 6.555,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.075
+    },
+    {
+     "k": 21,
+     "after": "could",
+     "before": "check.",
+     "kind": "none",
+     "t": 6.705,
+     "old": 0.145,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.145
+    },
+    {
+     "k": 22,
+     "after": "check.",
+     "before": "The",
+     "kind": "sentence",
+     "t": 7.005,
+     "old": 0.615,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.62
+    },
+    {
+     "k": 25,
+     "after": "failures",
+     "before": "build",
+     "kind": "none",
+     "t": 8.605,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.055
+    },
+    {
+     "k": 27,
+     "after": "up",
+     "before": "over",
+     "kind": "none",
+     "t": 8.925,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 29,
+     "after": "years.",
+     "before": "Natural",
+     "kind": "sentence",
+     "t": 9.795,
+     "old": 0.465,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.724
+    },
+    {
+     "k": 31,
+     "after": "gas",
+     "before": "power",
+     "kind": "none",
+     "t": 10.845,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.115
+    },
+    {
+     "k": 33,
+     "after": "plants",
+     "before": "built",
+     "kind": "none",
+     "t": 11.485,
+     "old": 0.065,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.065
+    },
+    {
+     "k": 37,
+     "after": "race",
+     "before": "keep",
+     "kind": "none",
+     "t": 12.235,
+     "old": 0.125,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.125
+    },
+    {
+     "k": 39,
+     "after": "running,",
+     "before": "the",
+     "kind": "clause",
+     "t": 12.835,
+     "old": 0.425,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.244
+    },
+    {
+     "k": 42,
+     "after": "falls",
+     "before": "behind",
+     "kind": "none",
+     "t": 14.075,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    },
+    {
+     "k": 47,
+     "after": "disappear,",
+     "before": "and",
+     "kind": "clause",
+     "t": 15.425,
+     "old": 0.295,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "tier": "relaxed",
+     "new": 0.352
+    },
+    {
+     "k": 50,
+     "after": "climate",
+     "before": "share",
+     "kind": "none",
+     "t": 16.275,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 52,
+     "after": "of",
+     "before": "computing",
+     "kind": "none",
+     "t": 16.585,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.085
+    },
+    {
+     "k": 55,
+     "after": "gets",
+     "before": "paid",
+     "kind": "none",
+     "t": 17.805,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.095
+    },
+    {
+     "k": 56,
+     "after": "paid",
+     "before": "for.",
+     "kind": "none",
+     "t": 18.065,
+     "old": 0.105,
+     "breath": true,
+     "synthetic": false,
+     "action": "breath glued to the word before: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 57,
+     "after": "for.",
+     "before": "A",
+     "kind": "sentence",
+     "t": 18.325,
+     "old": 0.615,
+     "breath": true,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.615
+    },
+    {
+     "k": 65,
+     "after": "thing,",
+     "before": "or",
+     "kind": "clause",
+     "t": 21.075,
+     "old": 0.175,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.269
+    },
+    {
+     "k": 70,
+     "after": "stop",
+     "before": "in",
+     "kind": "none",
+     "t": 22.875,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.115
+    },
+    {
+     "k": 73,
+     "after": "war.",
+     "before": "A",
+     "kind": "sentence",
+     "t": 23.505,
+     "old": 0.605,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.641
+    },
+    {
+     "k": 78,
+     "after": "up",
+     "before": "owning",
+     "kind": "none",
+     "t": 25.645,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 81,
+     "after": "zones,",
+     "before": "the",
+     "kind": "clause",
+     "t": 26.695,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 84,
+     "after": "fleets",
+     "before": "and",
+     "kind": "none",
+     "t": 27.565,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.055
+    },
+    {
+     "k": 87,
+     "after": "Moon,",
+     "before": "and",
+     "kind": "clause",
+     "t": 28.285,
+     "old": 0.385,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.385
+    },
+    {
+     "k": 93,
+     "after": "leverage",
+     "before": "to",
+     "kind": "none",
+     "t": 30.285,
+     "old": 0.345,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.345
+    },
+    {
+     "k": 95,
+     "after": "change",
+     "before": "that.",
+     "kind": "none",
+     "t": 30.815,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.095
+    },
+    {
+     "k": 96,
+     "after": "that.",
+     "before": "Their",
+     "kind": "sentence",
+     "t": 31.065,
+     "old": 0.845,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.703
+    },
+    {
+     "k": 99,
+     "after": "would",
+     "before": "also",
+     "kind": "none",
+     "t": 32.675,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.045
+    },
+    {
+     "k": 102,
+     "after": "a",
+     "before": "record",
+     "kind": "none",
+     "t": 33.465,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.085
+    },
+    {
+     "k": 104,
+     "after": "of",
+     "before": "what",
+     "kind": "none",
+     "t": 33.765,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 106,
+     "after": "nearly",
+     "before": "everyone",
+     "kind": "none",
+     "t": 34.255,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.075
+    },
+    {
+     "k": 113,
+     "after": "go,",
+     "before": "and",
+     "kind": "clause",
+     "t": 36.265,
+     "old": 0.435,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.435
+    },
+    {
+     "k": 118,
+     "after": "seized",
+     "before": "that",
+     "kind": "none",
+     "t": 37.805,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    },
+    {
+     "k": 119,
+     "after": "that",
+     "before": "record",
+     "kind": "none",
+     "t": 38.115,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.095
+    },
+    {
+     "k": 120,
+     "after": "record",
+     "before": "would",
+     "kind": "none",
+     "t": 38.395,
+     "old": 0.165,
+     "breath": true,
+     "synthetic": false,
+     "action": "breath glued to the word before: untouched",
+     "new": 0.165
+    },
+    {
+     "k": 127,
+     "after": "a",
+     "before": "digital",
+     "kind": "none",
+     "t": 40.125,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.155
+    }
+   ],
+   "splices": [
+    7.014,
+    7.0391,
+    9.8227,
+    10.4963,
+    13.1253,
+    13.3105,
+    15.5105,
+    15.5456,
+    15.8124,
+    15.8568,
+    21.232,
+    21.4482,
+    23.7504,
+    24.1885,
+    28.5635,
+    28.6782,
+    28.8228,
+    28.9128,
+    31.3497,
+    31.8338,
+    36.4109,
+    36.6235,
+    36.7108,
+    36.805
+   ],
+   "src_cut_levels_db": [
+    -58.8,
+    -59.5,
+    -61.3,
+    -69.1,
+    -61.4,
+    -65.0,
+    -52.4,
+    -52.4,
+    -65.1,
+    -68.1,
+    -54.1,
+    -65.6,
+    -64.9,
+    -57.9,
+    -55.0,
+    -56.6,
+    -51.4,
+    -57.7,
+    -59.2,
+    -59.9,
+    -62.9,
+    -51.0,
+    -52.9,
+    -54.3
+   ],
+   "carry_lost": false
+  },
+  {
+   "line": "L137",
+   "cur_start": 46.844,
+   "new_start": 46.095,
+   "shift": -0.749,
+   "cur_dur": 39.941,
+   "new_dur": 38.709,
+   "acoustic_gap_before": 1.5,
+   "fixed": false,
+   "lead_breath": null,
+   "tone_local": 7,
+   "tone_take": 0,
+   "src": "vo/P7/prepace/L137.mp3",
+   "src_off": 0.0,
+   "note": "",
+   "anchors": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.8916,
+     5.8916
+    ],
+    [
+     6.1386,
+     5.9066
+    ],
+    [
+     9.5159,
+     9.2839
+    ],
+    [
+     9.9973,
+     9.9744
+    ],
+    [
+     12.8383,
+     12.8154
+    ],
+    [
+     13.2225,
+     13.2671
+    ],
+    [
+     16.298,
+     16.3426
+    ],
+    [
+     16.6771,
+     16.9441
+    ],
+    [
+     25.2426,
+     25.5096
+    ],
+    [
+     25.5968,
+     26.1101
+    ],
+    [
+     27.7619,
+     28.2752
+    ],
+    [
+     28.1984,
+     28.444
+    ],
+    [
+     32.2542,
+     32.4998
+    ],
+    [
+     32.7057,
+     33.2547
+    ],
+    [
+     38.16,
+     38.709
+    ]
+   ],
+   "pauses": [
+    {
+     "k": 4,
+     "after": "over",
+     "before": "all",
+     "kind": "none",
+     "t": 1.895,
+     "old": 0.125,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.125
+    },
+    {
+     "k": 9,
+     "after": "now,",
+     "before": "because",
+     "kind": "clause",
+     "t": 3.045,
+     "old": 0.305,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.305
+    },
+    {
+     "k": 14,
+     "after": "runs",
+     "before": "on",
+     "kind": "none",
+     "t": 4.895,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    },
+    {
+     "k": 17,
+     "after": "work,",
+     "before": "and",
+     "kind": "clause",
+     "t": 5.755,
+     "old": 0.545,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.313
+    },
+    {
+     "k": 21,
+     "after": "shrinks",
+     "before": "every",
+     "kind": "none",
+     "t": 7.515,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.095
+    },
+    {
+     "k": 26,
+     "after": "twenty-nine.",
+     "before": "The",
+     "kind": "sentence",
+     "t": 9.495,
+     "old": 0.535,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.744
+    },
+    {
+     "k": 32,
+     "after": "voice",
+     "before": "is",
+     "kind": "none",
+     "t": 11.325,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.055
+    },
+    {
+     "k": 33,
+     "after": "is",
+     "before": "before",
+     "kind": "none",
+     "t": 11.505,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.045
+    },
+    {
+     "k": 37,
+     "after": "are",
+     "before": "written.",
+     "kind": "none",
+     "t": 12.625,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 38,
+     "after": "written.",
+     "before": "Start",
+     "kind": "sentence",
+     "t": 12.815,
+     "old": 0.455,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.523
+    },
+    {
+     "k": 43,
+     "after": "the",
+     "before": "people",
+     "kind": "none",
+     "t": 14.535,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.075
+    },
+    {
+     "k": 47,
+     "after": "you",
+     "before": "stand.",
+     "kind": "none",
+     "t": 15.855,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 48,
+     "after": "stand.",
+     "before": "Then",
+     "kind": "sentence",
+     "t": 16.235,
+     "old": 0.475,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.697
+    },
+    {
+     "k": 53,
+     "after": "who",
+     "before": "back",
+     "kind": "none",
+     "t": 18.245,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.075
+    },
+    {
+     "k": 58,
+     "after": "let",
+     "before": "rivals",
+     "kind": "none",
+     "t": 19.455,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    },
+    {
+     "k": 59,
+     "after": "rivals",
+     "before": "check",
+     "kind": "none",
+     "t": 19.915,
+     "old": 0.125,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.125
+    },
+    {
+     "k": 62,
+     "after": "other's",
+     "before": "chips,",
+     "kind": "none",
+     "t": 20.705,
+     "old": 0.145,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.145
+    },
+    {
+     "k": 63,
+     "after": "chips,",
+     "before": "and",
+     "kind": "clause",
+     "t": 21.165,
+     "old": 0.345,
+     "breath": true,
+     "synthetic": false,
+     "action": "kept",
+     "tier": "relaxed",
+     "new": 0.345
+    },
+    {
+     "k": 69,
+     "after": "reforms",
+     "before": "that",
+     "kind": "none",
+     "t": 23.175,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 72,
+     "after": "the",
+     "before": "clean",
+     "kind": "none",
+     "t": 23.545,
+     "old": 0.165,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.165
+    },
+    {
+     "k": 75,
+     "after": "move",
+     "before": "fast.",
+     "kind": "none",
+     "t": 25.005,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    },
+    {
+     "k": 76,
+     "after": "fast.",
+     "before": "You",
+     "kind": "sentence",
+     "t": 25.165,
+     "old": 0.465,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.711
+    },
+    {
+     "k": 84,
+     "after": "one",
+     "before": "question:",
+     "kind": "none",
+     "t": 27.445,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.155
+    },
+    {
+     "k": 85,
+     "after": "question:",
+     "before": "what",
+     "kind": "clause",
+     "t": 27.685,
+     "old": 0.545,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.277
+    },
+    {
+     "k": 95,
+     "after": "AI",
+     "before": "before",
+     "kind": "none",
+     "t": 30.945,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 96,
+     "after": "before",
+     "before": "twenty",
+     "kind": "none",
+     "t": 31.465,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.075
+    },
+    {
+     "k": 98,
+     "after": "thirty?",
+     "before": "Then",
+     "kind": "sentence",
+     "t": 32.235,
+     "old": 0.505,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.808
+    },
+    {
+     "k": 99,
+     "after": "Then",
+     "before": "talk",
+     "kind": "none",
+     "t": 33.085,
+     "old": 0.125,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.125
+    },
+    {
+     "k": 104,
+     "after": "the",
+     "before": "people",
+     "kind": "none",
+     "t": 34.075,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.085
+    },
+    {
+     "k": 105,
+     "after": "people",
+     "before": "closest",
+     "kind": "none",
+     "t": 34.385,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.155
+    },
+    {
+     "k": 108,
+     "after": "you,",
+     "before": "because",
+     "kind": "clause",
+     "t": 35.215,
+     "old": 0.335,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.335
+    },
+    {
+     "k": 115,
+     "after": "heard",
+     "before": "any",
+     "kind": "none",
+     "t": 37.105,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.115
+    }
+   ],
+   "splices": [
+    5.8866,
+    5.9116,
+    9.2789,
+    9.9794,
+    12.8104,
+    13.2721,
+    16.3376,
+    16.9491,
+    25.5046,
+    26.1151,
+    28.2702,
+    28.449,
+    32.4948,
+    33.2597
+   ],
+   "src_cut_levels_db": [
+    -61.5,
+    -55.7,
+    -64.3,
+    -74.7,
+    -59.8,
+    -72.2,
+    -59.9,
+    -94.6,
+    -64.8,
+    -95.8,
+    -63.2,
+    -94.2,
+    -52.1,
+    -100.6
+   ],
+   "carry_lost": false
+  },
+  {
+   "line": "L139",
+   "cur_start": 87.786,
+   "new_start": 86.09,
+   "shift": -1.696,
+   "cur_dur": 9.482,
+   "new_dur": 9.24,
+   "acoustic_gap_before": 1.5,
+   "fixed": false,
+   "lead_breath": null,
+   "tone_local": 1,
+   "tone_take": 0,
+   "src": "vo/P7/prepace/L139.mp3",
+   "src_off": 0.0,
+   "note": "",
+   "anchors": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.9343,
+     6.9342
+    ],
+    [
+     7.1937,
+     6.9933
+    ],
+    [
+     9.44,
+     9.2397
+    ]
+   ],
+   "pauses": [
+    {
+     "k": 6,
+     "after": "lab,",
+     "before": "use",
+     "kind": "clause",
+     "t": 1.465,
+     "old": 0.225,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.225
+    },
+    {
+     "k": 12,
+     "after": "exist,",
+     "before": "and",
+     "kind": "clause",
+     "t": 3.925,
+     "old": 0.425,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.425
+    },
+    {
+     "k": 19,
+     "after": "past",
+     "before": "what",
+     "kind": "none",
+     "t": 5.875,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 24,
+     "after": "safe,",
+     "before": "leave",
+     "kind": "clause",
+     "t": 6.785,
+     "old": 0.435,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.235
+    },
+    {
+     "k": 25,
+     "after": "leave",
+     "before": "publicly",
+     "kind": "none",
+     "t": 7.545,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 26,
+     "after": "publicly",
+     "before": "and",
+     "kind": "none",
+     "t": 8.185,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.155
+    },
+    {
+     "k": 28,
+     "after": "with",
+     "before": "colleagues.",
+     "kind": "none",
+     "t": 8.725,
+     "old": 0.135,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.135
+    }
+   ],
+   "splices": [
+    6.9292,
+    6.9983
+   ],
+   "src_cut_levels_db": [
+    -69.5,
+    -73.8
+   ],
+   "carry_lost": false
+  },
+  {
+   "line": "L141",
+   "cur_start": 98.868,
+   "new_start": 97.125,
+   "shift": -1.743,
+   "cur_dur": 41.404,
+   "new_dur": 39.14,
+   "acoustic_gap_before": 2.0,
+   "fixed": false,
+   "lead_breath": null,
+   "tone_local": 7,
+   "tone_take": 3,
+   "src": "vo/P7/prepace/L141.mp3",
+   "src_off": 0.0,
+   "note": "",
+   "anchors": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.9937,
+     4.9937
+    ],
+    [
+     5.4975,
+     5.4439
+    ],
+    [
+     10.4513,
+     10.3976
+    ],
+    [
+     10.5835,
+     10.5044
+    ],
+    [
+     10.8129,
+     10.7338
+    ],
+    [
+     10.8204,
+     10.7668
+    ],
+    [
+     18.7025,
+     18.6489
+    ],
+    [
+     19.1914,
+     19.4239
+    ],
+    [
+     22.6111,
+     22.8436
+    ],
+    [
+     22.6485,
+     22.8586
+    ],
+    [
+     24.2299,
+     24.44
+    ],
+    [
+     24.5218,
+     24.5551
+    ],
+    [
+     27.0111,
+     27.0444
+    ],
+    [
+     27.5399,
+     27.6647
+    ],
+    [
+     31.3263,
+     31.4511
+    ],
+    [
+     31.7678,
+     32.1878
+    ],
+    [
+     34.8807,
+     35.3007
+    ],
+    [
+     34.9855,
+     35.3157
+    ],
+    [
+     38.4776,
+     38.8078
+    ]
+   ],
+   "pauses": [
+    {
+     "k": 3,
+     "after": "that,",
+     "before": "superintelligence",
+     "kind": "clause",
+     "t": 1.245,
+     "old": 0.225,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.225
+    },
+    {
+     "k": 13,
+     "after": "life",
+     "before": "richer.",
+     "kind": "none",
+     "t": 4.775,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 14,
+     "after": "richer.",
+     "before": "A",
+     "kind": "sentence",
+     "t": 4.955,
+     "old": 0.725,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.671
+    },
+    {
+     "k": 22,
+     "after": "AI",
+     "before": "could",
+     "kind": "none",
+     "t": 8.085,
+     "old": 0.065,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.065
+    },
+    {
+     "k": 26,
+     "after": "divided",
+     "before": "group",
+     "kind": "none",
+     "t": 9.015,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 28,
+     "after": "find",
+     "before": "common",
+     "kind": "none",
+     "t": 9.655,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.085
+    },
+    {
+     "k": 30,
+     "after": "ground,",
+     "before": "writing",
+     "kind": "clause",
+     "t": 10.415,
+     "old": 0.415,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "tier": "relaxed",
+     "new": 0.415
+    },
+    {
+     "k": 35,
+     "after": "liked",
+     "before": "better",
+     "kind": "none",
+     "t": 12.165,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.095
+    },
+    {
+     "k": 36,
+     "after": "better",
+     "before": "than",
+     "kind": "none",
+     "t": 12.635,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.105
+    },
+    {
+     "k": 42,
+     "after": "wrote.",
+     "before": "Tools",
+     "kind": "sentence",
+     "t": 14.255,
+     "old": 0.735,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.735
+    },
+    {
+     "k": 45,
+     "after": "that",
+     "before": "could",
+     "kind": "none",
+     "t": 15.735,
+     "old": 0.165,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.165
+    },
+    {
+     "k": 51,
+     "after": "of",
+     "before": "people",
+     "kind": "none",
+     "t": 17.485,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 55,
+     "after": "one.",
+     "before": "Every",
+     "kind": "sentence",
+     "t": 18.685,
+     "old": 0.535,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.821
+    },
+    {
+     "k": 63,
+     "after": "knows",
+     "before": "exactly",
+     "kind": "none",
+     "t": 21.085,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 67,
+     "after": "understand",
+     "before": "and",
+     "kind": "none",
+     "t": 22.575,
+     "old": 0.305,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.283
+    },
+    {
+     "k": 73,
+     "after": "next,",
+     "before": "and",
+     "kind": "clause",
+     "t": 24.175,
+     "old": 0.405,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.228
+    },
+    {
+     "k": 75,
+     "after": "translation",
+     "before": "disappears",
+     "kind": "none",
+     "t": 25.375,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.075
+    },
+    {
+     "k": 78,
+     "after": "the",
+     "before": "conversation.",
+     "kind": "none",
+     "t": 26.785,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 79,
+     "after": "conversation.",
+     "before": "More",
+     "kind": "sentence",
+     "t": 26.995,
+     "old": 0.575,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.666
+    },
+    {
+     "k": 92,
+     "after": "endangered.",
+     "before": "The",
+     "kind": "sentence",
+     "t": 31.255,
+     "old": 0.545,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.84
+    },
+    {
+     "k": 98,
+     "after": "communities",
+     "before": "build",
+     "kind": "none",
+     "t": 33.615,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.055
+    },
+    {
+     "k": 99,
+     "after": "build",
+     "before": "tutors",
+     "kind": "none",
+     "t": 33.835,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.155
+    },
+    {
+     "k": 103,
+     "after": "own",
+     "before": "and",
+     "kind": "none",
+     "t": 34.855,
+     "old": 0.325,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.235
+    },
+    {
+     "k": 107,
+     "after": "stories",
+     "before": "while",
+     "kind": "none",
+     "t": 36.345,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 109,
+     "after": "the",
+     "before": "elders",
+     "kind": "none",
+     "t": 36.625,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 111,
+     "after": "who",
+     "before": "carry",
+     "kind": "none",
+     "t": 37.165,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.115
+    },
+    {
+     "k": 113,
+     "after": "them",
+     "before": "are",
+     "kind": "none",
+     "t": 37.685,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.085
+    },
+    {
+     "k": 116,
+     "after": "alive.",
+     "before": "$",
+     "kind": "line end",
+     "t": 38.557,
+     "old": 0.355,
+     "new": 0.355,
+     "breath": true,
+     "synthetic": false,
+     "action": "trailing breath removed, moved to lead L143"
+    }
+   ],
+   "splices": [
+    4.9887,
+    5.4489,
+    10.3926,
+    10.5094,
+    10.7288,
+    10.7718,
+    18.6439,
+    19.4289,
+    22.8386,
+    22.8636,
+    24.435,
+    24.5601,
+    27.0394,
+    27.6697,
+    31.4461,
+    32.1928,
+    35.2957,
+    35.3207,
+    38.8028
+   ],
+   "src_cut_levels_db": [
+    -53.8,
+    -53.4,
+    -60.4,
+    -53.2,
+    -65.0,
+    -66.2,
+    -61.9,
+    -55.3,
+    -58.0,
+    -52.2,
+    -67.2,
+    -54.6,
+    -62.9,
+    -99.8,
+    -61.0,
+    -70.8,
+    -61.8,
+    -52.8,
+    -50.6
+   ],
+   "carry_lost": false
+  },
+  {
+   "line": "L143",
+   "cur_start": 141.272,
+   "new_start": 137.22,
+   "shift": -4.052,
+   "cur_dur": 59.376,
+   "new_dur": 57.588,
+   "acoustic_gap_before": 1.5,
+   "fixed": false,
+   "lead_breath": 0.13,
+   "tone_local": 12,
+   "tone_take": 2,
+   "src": "vo/P7/prepace/L143.mp3",
+   "src_off": 0.0,
+   "note": "",
+   "anchors": [
+    [
+     0.0,
+     0.1298
+    ],
+    [
+     9.1343,
+     9.264
+    ],
+    [
+     9.9574,
+     9.9622
+    ],
+    [
+     13.3422,
+     13.347
+    ],
+    [
+     13.3896,
+     13.3623
+    ],
+    [
+     13.5717,
+     13.5444
+    ],
+    [
+     13.6889,
+     13.5594
+    ],
+    [
+     23.6288,
+     23.4993
+    ],
+    [
+     23.8059,
+     23.5143
+    ],
+    [
+     25.9236,
+     25.632
+    ],
+    [
+     26.7218,
+     26.1337
+    ],
+    [
+     29.5977,
+     29.0097
+    ],
+    [
+     30.0866,
+     29.5853
+    ],
+    [
+     35.9259,
+     35.4245
+    ],
+    [
+     35.9633,
+     35.4395
+    ],
+    [
+     36.098,
+     35.5742
+    ],
+    [
+     36.2327,
+     35.6594
+    ],
+    [
+     37.8615,
+     37.2882
+    ],
+    [
+     38.4027,
+     38.0102
+    ],
+    [
+     44.3816,
+     43.9892
+    ],
+    [
+     44.459,
+     44.155
+    ],
+    [
+     45.7835,
+     45.4795
+    ],
+    [
+     46.3996,
+     46.0364
+    ],
+    [
+     50.3655,
+     50.0024
+    ],
+    [
+     50.8619,
+     50.7641
+    ],
+    [
+     51.8073,
+     51.7095
+    ],
+    [
+     51.8447,
+     51.8
+    ],
+    [
+     51.9744,
+     51.9297
+    ],
+    [
+     52.0367,
+     51.9447
+    ],
+    [
+     57.68,
+     57.588
+    ]
+   ],
+   "pauses": [
+    {
+     "k": 1,
+     "after": "are",
+     "before": "already",
+     "kind": "none",
+     "t": 0.875,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    },
+    {
+     "k": 6,
+     "after": "decode",
+     "before": "the",
+     "kind": "none",
+     "t": 2.725,
+     "old": 0.015,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.015
+    },
+    {
+     "k": 7,
+     "after": "the",
+     "before": "clicks",
+     "kind": "none",
+     "t": 2.835,
+     "old": 0.125,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.125
+    },
+    {
+     "k": 11,
+     "after": "whales,",
+     "before": "and",
+     "kind": "clause",
+     "t": 4.205,
+     "old": 0.375,
+     "breath": true,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.375
+    },
+    {
+     "k": 15,
+     "after": "lifetimes",
+     "before": "we",
+     "kind": "none",
+     "t": 5.785,
+     "old": 0.245,
+     "breath": true,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.245
+    },
+    {
+     "k": 21,
+     "after": "intelligent",
+     "before": "species",
+     "kind": "none",
+     "t": 7.945,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.055
+    },
+    {
+     "k": 23,
+     "after": "has",
+     "before": "been",
+     "kind": "none",
+     "t": 8.495,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    },
+    {
+     "k": 25,
+     "after": "saying.",
+     "before": "On",
+     "kind": "sentence",
+     "t": 9.115,
+     "old": 0.875,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.75
+    },
+    {
+     "k": 32,
+     "after": "Moon,",
+     "before": "shielded",
+     "kind": "clause",
+     "t": 11.315,
+     "old": 0.315,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.315
+    },
+    {
+     "k": 33,
+     "after": "shielded",
+     "before": "from",
+     "kind": "none",
+     "t": 12.065,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 37,
+     "after": "noise,",
+     "before": "a",
+     "kind": "clause",
+     "t": 13.325,
+     "old": 0.625,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.327
+    },
+    {
+     "k": 39,
+     "after": "telescope",
+     "before": "is",
+     "kind": "none",
+     "t": 14.375,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.095
+    },
+    {
+     "k": 46,
+     "after": "era",
+     "before": "before",
+     "kind": "none",
+     "t": 15.935,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.055
+    },
+    {
+     "k": 51,
+     "after": "formed.",
+     "before": "Robots",
+     "kind": "sentence",
+     "t": 17.735,
+     "old": 0.715,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.715
+    },
+    {
+     "k": 56,
+     "after": "orbit",
+     "before": "large",
+     "kind": "none",
+     "t": 20.425,
+     "old": 0.065,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.065
+    },
+    {
+     "k": 63,
+     "after": "of",
+     "before": "planets",
+     "kind": "none",
+     "t": 22.035,
+     "old": 0.235,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.235
+    },
+    {
+     "k": 65,
+     "after": "around",
+     "before": "other",
+     "kind": "none",
+     "t": 22.865,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 67,
+     "after": "stars",
+     "before": "and",
+     "kind": "none",
+     "t": 23.615,
+     "old": 0.285,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.123
+    },
+    {
+     "k": 68,
+     "after": "and",
+     "before": "look",
+     "kind": "none",
+     "t": 24.155,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 71,
+     "after": "the",
+     "before": "chemistry",
+     "kind": "none",
+     "t": 24.705,
+     "old": 0.175,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.175
+    },
+    {
+     "k": 72,
+     "after": "chemistry",
+     "before": "of",
+     "kind": "none",
+     "t": 25.025,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.155
+    },
+    {
+     "k": 74,
+     "after": "life.",
+     "before": "Further",
+     "kind": "sentence",
+     "t": 25.905,
+     "old": 0.855,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.559
+    },
+    {
+     "k": 76,
+     "after": "out,",
+     "before": "the",
+     "kind": "clause",
+     "t": 27.335,
+     "old": 0.295,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.295
+    },
+    {
+     "k": 79,
+     "after": "itself",
+     "before": "becomes",
+     "kind": "none",
+     "t": 28.595,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 82,
+     "after": "telescope.",
+     "before": "Its",
+     "kind": "sentence",
+     "t": 29.495,
+     "old": 0.625,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.712
+    },
+    {
+     "k": 83,
+     "after": "Its",
+     "before": "gravity",
+     "kind": "none",
+     "t": 30.275,
+     "old": 0.065,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.065
+    },
+    {
+     "k": 84,
+     "after": "gravity",
+     "before": "bends",
+     "kind": "none",
+     "t": 30.865,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.075
+    },
+    {
+     "k": 85,
+     "after": "bends",
+     "before": "passing",
+     "kind": "none",
+     "t": 31.325,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 87,
+     "after": "light,",
+     "before": "and",
+     "kind": "clause",
+     "t": 32.045,
+     "old": 0.425,
+     "breath": true,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.425
+    },
+    {
+     "k": 101,
+     "after": "is,",
+     "before": "that",
+     "kind": "clause",
+     "t": 35.905,
+     "old": 0.355,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.283
+    },
+    {
+     "k": 103,
+     "after": "light",
+     "before": "comes",
+     "kind": "none",
+     "t": 36.695,
+     "old": 0.215,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.215
+    },
+    {
+     "k": 106,
+     "after": "focus.",
+     "before": "A",
+     "kind": "sentence",
+     "t": 37.835,
+     "old": 0.605,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.786
+    },
+    {
+     "k": 107,
+     "after": "A",
+     "before": "spacecraft",
+     "kind": "none",
+     "t": 38.625,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 108,
+     "after": "spacecraft",
+     "before": "parked",
+     "kind": "none",
+     "t": 39.195,
+     "old": 0.135,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.135
+    },
+    {
+     "k": 109,
+     "after": "parked",
+     "before": "there",
+     "kind": "none",
+     "t": 39.535,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.095
+    },
+    {
+     "k": 110,
+     "after": "there",
+     "before": "could",
+     "kind": "none",
+     "t": 39.835,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.155
+    },
+    {
+     "k": 113,
+     "after": "a",
+     "before": "planet",
+     "kind": "none",
+     "t": 40.755,
+     "old": 0.125,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.125
+    },
+    {
+     "k": 114,
+     "after": "planet",
+     "before": "around",
+     "kind": "none",
+     "t": 41.095,
+     "old": 0.065,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.065
+    },
+    {
+     "k": 117,
+     "after": "star",
+     "before": "clearly",
+     "kind": "none",
+     "t": 42.185,
+     "old": 0.245,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.245
+    },
+    {
+     "k": 119,
+     "after": "enough",
+     "before": "to",
+     "kind": "none",
+     "t": 43.035,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.095
+    },
+    {
+     "k": 123,
+     "after": "its",
+     "before": "continents,",
+     "kind": "none",
+     "t": 43.685,
+     "old": 0.155,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.155
+    },
+    {
+     "k": 124,
+     "after": "continents,",
+     "before": "oceans",
+     "kind": "clause",
+     "t": 44.355,
+     "old": 0.145,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.234
+    },
+    {
+     "k": 125,
+     "after": "oceans",
+     "before": "and",
+     "kind": "none",
+     "t": 44.995,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.055
+    },
+    {
+     "k": 126,
+     "after": "and",
+     "before": "clouds.",
+     "kind": "none",
+     "t": 45.195,
+     "old": 0.135,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.135
+    },
+    {
+     "k": 127,
+     "after": "clouds.",
+     "before": "In",
+     "kind": "sentence",
+     "t": 45.765,
+     "old": 0.665,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.606
+    },
+    {
+     "k": 130,
+     "after": "version,",
+     "before": "the",
+     "kind": "clause",
+     "t": 47.115,
+     "old": 0.295,
+     "breath": true,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.295
+    },
+    {
+     "k": 132,
+     "after": "first",
+     "before": "test",
+     "kind": "none",
+     "t": 47.845,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 133,
+     "after": "test",
+     "before": "mission",
+     "kind": "none",
+     "t": 48.225,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 136,
+     "after": "out",
+     "before": "in",
+     "kind": "none",
+     "t": 48.975,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.075
+    },
+    {
+     "k": 139,
+     "after": "late",
+     "before": "twenty",
+     "kind": "none",
+     "t": 49.455,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 141,
+     "after": "thirties.",
+     "before": "By",
+     "kind": "sentence",
+     "t": 50.345,
+     "old": 0.545,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.81
+    },
+    {
+     "k": 144,
+     "after": "forty,",
+     "before": "probes",
+     "kind": "clause",
+     "t": 51.785,
+     "old": 0.355,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.355
+    },
+    {
+     "k": 148,
+     "after": "to",
+     "before": "every",
+     "kind": "none",
+     "t": 52.905,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.105
+    },
+    {
+     "k": 151,
+     "after": "of",
+     "before": "the",
+     "kind": "none",
+     "t": 53.795,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.055
+    },
+    {
+     "k": 154,
+     "after": "system,",
+     "before": "and",
+     "kind": "clause",
+     "t": 54.595,
+     "old": 0.305,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.305
+    },
+    {
+     "k": 155,
+     "after": "and",
+     "before": "dozens",
+     "kind": "none",
+     "t": 55.065,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.085
+    },
+    {
+     "k": 158,
+     "after": "are",
+     "before": "bound",
+     "kind": "none",
+     "t": 55.985,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 160,
+     "after": "for",
+     "before": "interstellar",
+     "kind": "none",
+     "t": 56.405,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    }
+   ],
+   "splices": [
+    9.258995918367347,
+    9.967195918367347,
+    13.341995918367346,
+    13.367295918367347,
+    13.539395918367346,
+    13.564395918367346,
+    23.494295918367346,
+    23.519295918367348,
+    25.626995918367346,
+    26.138695918367347,
+    29.004695918367347,
+    29.590295918367346,
+    35.41949591836735,
+    35.44449591836735,
+    35.56919591836735,
+    35.66439591836735,
+    37.28319591836735,
+    38.01529591836735,
+    43.98419591836735,
+    44.15999591836735,
+    45.47449591836735,
+    46.04139591836735,
+    49.99739591836735,
+    50.76909591836735,
+    51.70449591836735,
+    51.80499591836735,
+    51.92469591836735,
+    51.94969591836735
+   ],
+   "src_cut_levels_db": [
+    -61.3,
+    -90.6,
+    -67.5,
+    -53.6,
+    -51.9,
+    -66.6,
+    -66.7,
+    -53.2,
+    -50.1,
+    -96.4,
+    -65.2,
+    -86.9,
+    -65.3,
+    -55.6,
+    -52.1,
+    -69.8,
+    -59.2,
+    -97.0,
+    -70.8,
+    -65.7,
+    -59.6,
+    -95.7,
+    -63.9,
+    -105.9,
+    -57.8,
+    -53.7,
+    -51.0,
+    -68.0
+   ],
+   "carry_lost": false
+  },
+  {
+   "line": "L145",
+   "cur_start": 202.249,
+   "new_start": 196.645,
+   "shift": -5.604,
+   "cur_dur": 16.953,
+   "new_dur": 16.472,
+   "acoustic_gap_before": 2.0,
+   "fixed": false,
+   "lead_breath": null,
+   "tone_local": 3,
+   "tone_take": 1,
+   "src": "vo/P7/prepace/L145.mp3",
+   "src_off": 0.0,
+   "note": "",
+   "anchors": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.8014,
+     3.8014
+    ],
+    [
+     3.8862,
+     3.8582
+    ],
+    [
+     4.2154,
+     4.1875
+    ],
+    [
+     4.2204,
+     4.2204
+    ],
+    [
+     6.5252,
+     6.5252
+    ],
+    [
+     6.8744,
+     7.1056
+    ],
+    [
+     13.4894,
+     13.7206
+    ],
+    [
+     13.664,
+     13.7356
+    ],
+    [
+     16.4,
+     16.4717
+    ]
+   ],
+   "pauses": [
+    {
+     "k": 2,
+     "after": "forty,",
+     "before": "machines",
+     "kind": "clause",
+     "t": 1.245,
+     "old": 0.225,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.225
+    },
+    {
+     "k": 4,
+     "after": "pass",
+     "before": "people",
+     "kind": "none",
+     "t": 2.195,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 8,
+     "after": "work",
+     "before": "too,",
+     "kind": "none",
+     "t": 3.335,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 9,
+     "after": "too,",
+     "before": "and",
+     "kind": "clause",
+     "t": 3.785,
+     "old": 0.445,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "tier": "relaxed",
+     "new": 0.445
+    },
+    {
+     "k": 16,
+     "after": "lived",
+     "before": "in",
+     "kind": "none",
+     "t": 5.515,
+     "old": 0.055,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.055
+    },
+    {
+     "k": 17,
+     "after": "in",
+     "before": "closes.",
+     "kind": "none",
+     "t": 5.805,
+     "old": 0.225,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.225
+    },
+    {
+     "k": 18,
+     "after": "closes.",
+     "before": "The",
+     "kind": "sentence",
+     "t": 6.495,
+     "old": 0.575,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "tier": "relaxed",
+     "new": 0.806
+    },
+    {
+     "k": 26,
+     "after": "brought",
+     "before": "all",
+     "kind": "none",
+     "t": 9.135,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.085
+    },
+    {
+     "k": 30,
+     "after": "down,",
+     "before": "and",
+     "kind": "clause",
+     "t": 10.145,
+     "old": 0.405,
+     "breath": true,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.405
+    },
+    {
+     "k": 33,
+     "after": "telescope",
+     "before": "that",
+     "kind": "none",
+     "t": 11.285,
+     "old": 0.075,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.075
+    },
+    {
+     "k": 39,
+     "after": "world's",
+     "before": "oceans",
+     "kind": "none",
+     "t": 13.115,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.115
+    },
+    {
+     "k": 40,
+     "after": "oceans",
+     "before": "can",
+     "kind": "none",
+     "t": 13.465,
+     "old": 0.265,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.105
+    },
+    {
+     "k": 45,
+     "after": "followed",
+     "before": "by",
+     "kind": "none",
+     "t": 14.765,
+     "old": 0.015,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.015
+    },
+    {
+     "k": 47,
+     "after": "a",
+     "before": "probe",
+     "kind": "none",
+     "t": 14.995,
+     "old": 0.165,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.165
+    },
+    {
+     "k": 49,
+     "after": "that",
+     "before": "goes",
+     "kind": "none",
+     "t": 15.595,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.115
+    },
+    {
+     "k": 50,
+     "after": "goes",
+     "before": "there.",
+     "kind": "none",
+     "t": 15.995,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    }
+   ],
+   "splices": [
+    3.7964,
+    3.8632,
+    4.1825,
+    4.2254,
+    6.5202,
+    7.1106,
+    13.7156,
+    13.7406
+   ],
+   "src_cut_levels_db": [
+    -55.4,
+    -53.9,
+    -64.4,
+    -64.1,
+    -59.1,
+    -57.8,
+    -61.0,
+    -55.8
+   ],
+   "carry_lost": false
+  },
+  {
+   "line": "L147",
+   "cur_start": 220.202,
+   "new_start": 214.39,
+   "shift": -5.812,
+   "cur_dur": 33.672,
+   "new_dur": 31.718,
+   "acoustic_gap_before": 1.5,
+   "fixed": false,
+   "lead_breath": null,
+   "tone_local": 8,
+   "tone_take": 1,
+   "src": "vo/P7/prepace/L147.mp3",
+   "src_off": 0.0,
+   "note": "",
+   "anchors": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.1556,
+     4.1556
+    ],
+    [
+     4.5422,
+     4.3292
+    ],
+    [
+     6.0862,
+     5.8732
+    ],
+    [
+     6.6923,
+     6.6042
+    ],
+    [
+     11.863,
+     11.775
+    ],
+    [
+     11.9179,
+     11.79
+    ],
+    [
+     14.6293,
+     14.5013
+    ],
+    [
+     15.1132,
+     15.1487
+    ],
+    [
+     19.1515,
+     19.1871
+    ],
+    [
+     19.5481,
+     19.4374
+    ],
+    [
+     22.3243,
+     22.2136
+    ],
+    [
+     22.6934,
+     22.653
+    ],
+    [
+     23.8608,
+     23.8203
+    ],
+    [
+     23.9905,
+     24.0156
+    ],
+    [
+     25.522,
+     25.5471
+    ],
+    [
+     25.981,
+     26.1241
+    ],
+    [
+     29.3383,
+     29.4815
+    ],
+    [
+     29.6501,
+     29.5283
+    ],
+    [
+     31.84,
+     31.7182
+    ]
+   ],
+   "pauses": [
+    {
+     "k": 3,
+     "after": "film",
+     "before": "because",
+     "kind": "none",
+     "t": 0.945,
+     "old": 0.105,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.105
+    },
+    {
+     "k": 8,
+     "after": "love",
+     "before": "will",
+     "kind": "none",
+     "t": 2.175,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.115
+    },
+    {
+     "k": 15,
+     "after": "years,",
+     "before": "and",
+     "kind": "clause",
+     "t": 4.115,
+     "old": 0.455,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.242
+    },
+    {
+     "k": 22,
+     "after": "love.",
+     "before": "In",
+     "kind": "sentence",
+     "t": 5.965,
+     "old": 0.765,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.89
+    },
+    {
+     "k": 28,
+     "after": "well,",
+     "before": "a",
+     "kind": "clause",
+     "t": 8.035,
+     "old": 0.325,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.325
+    },
+    {
+     "k": 30,
+     "after": "child",
+     "before": "born",
+     "kind": "none",
+     "t": 8.875,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 36,
+     "after": "the",
+     "before": "poorest",
+     "kind": "none",
+     "t": 10.555,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.085
+    },
+    {
+     "k": 37,
+     "after": "poorest",
+     "before": "parts",
+     "kind": "none",
+     "t": 11.025,
+     "old": 0.035,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.035
+    },
+    {
+     "k": 41,
+     "after": "world",
+     "before": "can",
+     "kind": "none",
+     "t": 11.845,
+     "old": 0.285,
+     "breath": true,
+     "synthetic": false,
+     "action": "retimed, breath leads",
+     "new": 0.245
+    },
+    {
+     "k": 43,
+     "after": "expect",
+     "before": "a",
+     "kind": "none",
+     "t": 12.525,
+     "old": 0.065,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.065
+    },
+    {
+     "k": 47,
+     "after": "life",
+     "before": "than",
+     "kind": "none",
+     "t": 13.785,
+     "old": 0.025,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.025
+    },
+    {
+     "k": 49,
+     "after": "their",
+     "before": "parents.",
+     "kind": "none",
+     "t": 14.055,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.095
+    },
+    {
+     "k": 50,
+     "after": "parents.",
+     "before": "The",
+     "kind": "sentence",
+     "t": 14.615,
+     "old": 0.525,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.688
+    },
+    {
+     "k": 58,
+     "after": "over",
+     "before": "share",
+     "kind": "none",
+     "t": 17.135,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.115
+    },
+    {
+     "k": 63,
+     "after": "machines",
+     "before": "produce.",
+     "kind": "none",
+     "t": 18.515,
+     "old": 0.115,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.115
+    },
+    {
+     "k": 64,
+     "after": "produce.",
+     "before": "We",
+     "kind": "sentence",
+     "t": 18.935,
+     "old": 0.645,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.499
+    },
+    {
+     "k": 66,
+     "after": "are",
+     "before": "still",
+     "kind": "none",
+     "t": 20.285,
+     "old": 0.045,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.045
+    },
+    {
+     "k": 73,
+     "after": "next.",
+     "before": "None",
+     "kind": "sentence",
+     "t": 22.245,
+     "old": 0.485,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.555
+    },
+    {
+     "k": 78,
+     "after": "guaranteed,",
+     "before": "and",
+     "kind": "clause",
+     "t": 23.825,
+     "old": 0.195,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.261
+    },
+    {
+     "k": 80,
+     "after": "the",
+     "before": "coin",
+     "kind": "none",
+     "t": 24.215,
+     "old": 0.065,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.065
+    },
+    {
+     "k": 86,
+     "after": "air.",
+     "before": "It",
+     "kind": "sentence",
+     "t": 25.495,
+     "old": 0.525,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.643
+    },
+    {
+     "k": 89,
+     "after": "well",
+     "before": "only",
+     "kind": "none",
+     "t": 26.745,
+     "old": 0.135,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.135
+    },
+    {
+     "k": 98,
+     "after": "in",
+     "before": "time,",
+     "kind": "none",
+     "t": 29.325,
+     "old": 0.365,
+     "breath": false,
+     "synthetic": false,
+     "action": "retimed",
+     "new": 0.1
+    },
+    {
+     "k": 102,
+     "after": "the",
+     "before": "people",
+     "kind": "none",
+     "t": 30.465,
+     "old": 0.095,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.095
+    },
+    {
+     "k": 103,
+     "after": "people",
+     "before": "closest",
+     "kind": "none",
+     "t": 30.775,
+     "old": 0.145,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.145
+    },
+    {
+     "k": 104,
+     "after": "closest",
+     "before": "to",
+     "kind": "none",
+     "t": 31.265,
+     "old": 0.085,
+     "breath": false,
+     "synthetic": false,
+     "action": "no quiet point: untouched",
+     "new": 0.085
+    },
+    {
+     "k": 105,
+     "after": "to",
+     "before": "us.",
+     "kind": "none",
+     "t": 31.485,
+     "old": 0.065,
+     "breath": false,
+     "synthetic": false,
+     "action": "kept",
+     "new": 0.065
+    }
+   ],
+   "splices": [
+    4.1506,
+    4.3342,
+    5.8682,
+    6.6092,
+    11.77,
+    11.795,
+    14.4963,
+    15.1537,
+    19.1821,
+    19.4424,
+    22.2086,
+    22.658,
+    23.8153,
+    24.0206,
+    25.5421,
+    26.1291,
+    29.4765,
+    29.5333
+   ],
+   "src_cut_levels_db": [
+    -55.8,
+    -71.9,
+    -51.9,
+    -68.9,
+    -63.2,
+    -52.4,
+    -59.1,
+    -112.1,
+    -60.5,
+    -106.2,
+    -53.5,
+    -67.8,
+    -51.5,
+    -67.7,
+    -57.3,
+    -114.6,
+    -53.1,
+    -70.0
+   ],
+   "carry_lost": false
+  }
+ ],
+ "warp_points": 1518,
+ "warp_dropped": 47
+}
