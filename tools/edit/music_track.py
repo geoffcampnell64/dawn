@@ -3,7 +3,7 @@ places, levels, carves and fades them, as an editor would). r3 mix design with G
   - per cue: a slow rider narrows the cue's own loudness range (loudnorm LRA 7, then a 1 s / 2.5 s compressor);
   - a safety rider pulls the music down only where it would come within 12 dB of the voice (1 s / 2.5 s, max 10 dB);
   - one fixed gain per cue, chosen so the median under-speech contrast (tools/edit/contrast_check.py) is TARGET dB;
-  - the carve: while he speaks, the 1-4 kHz band of the music ducks harder (sidechain from the section's own audio);
+  - the carve: while he speaks, the 1-4 kHz band of the music ducks harder (sidechain from the section's own audio; 4:1 since 15 Dec, Geoff: music too quiet at 20:1);
   - Foley features: inside each Foley window the music is held at least FOLEY_GAP dB under the Foley's level;
   - no music in the Section A crescendo (123.0 s to the section end), in COIN-END, or in OPENING (it has its own score).
 Usage: python3 -I tools/edit/music_track.py MANIFEST CUES.json OUT.wav [--target 18]
@@ -43,7 +43,7 @@ def bed(voice_wav, music, off, dur, gain, fi, fo, path):
          f"loudnorm=I=-24:LRA=7:TP=-3,acompressor=threshold=0.1:ratio=3:attack=1000:release=2500:knee=6,volume={gain}dB,asplit=3[m1][m2][m3];"
          f"[m1]lowpass=f=1000:p=2,lowpass=f=1000:p=2[lo];[m2]highpass=f=1000:p=2,highpass=f=1000:p=2,lowpass=f=4000:p=2,lowpass=f=4000:p=2[mid];"
          f"[m3]highpass=f=4000:p=2,highpass=f=4000:p=2[hi];"
-         f"[mid][0:a]sidechaincompress=threshold=0.02:ratio=20:attack=150:release=900:makeup=1:knee=6[midd];"
+         f"[mid][0:a]sidechaincompress=threshold=0.02:ratio=4:attack=150:release=900:makeup=1:knee=6[midd];"
          f"[lo][hi]amix=inputs=2:normalize=0[lh];[lh][midd]amix=inputs=2:normalize=0,afade=t=in:d={fi},afade=t=out:st={max(0, dur - fo)}:d={fo}[o]")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voice_wav), '-i', str(music), '-filter_complex', g, '-map', '[o]',
                     '-t', str(dur), str(path)], check=True)

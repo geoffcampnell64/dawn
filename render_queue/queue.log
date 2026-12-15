@@ -456,3 +456,7 @@
 13:45:35 start a10_SECTION-B_v19
 13:48:39 queued zz_FILM_v7 (corrected score + light Foley + SECTION-B v19)
 13:50:13 hourly: disk 7.7 GB, removed section renders older than the newest two per section
+13:57:44 done  a10_SECTION-B_v19
+13:57:44 start zz_FILM_v7
+13:59:19 FAIL  zz_FILM_v7
+13:59:31 stopped zz_FILM_v7 on purpose: Geoff wants the music louder (rebuild at 15 dB, gentler carve); v7 re-queued after the music rebuild
