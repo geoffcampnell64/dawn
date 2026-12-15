@@ -1,0 +1,176 @@
+{
+ "cue": "P7-1",
+ "section": "P7",
+ "start_s": 0.0,
+ "end_s": 43.79,
+ "tail_s": 1.0,
+ "tone": "risk",
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[Ending card: three notes, no fourth] {instrumental}",
+    "duration_ms": 3500,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "120 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "serious",
+     "focused",
+     "dark colour allowed, never mournful",
+     "the rising four-note motif's first three notes only, on a warm analog synth over a soft pipe organ chord; the fourth note never comes, the question left open",
+     "in the clear, moderately quiet",
+     "no pulse, no percussion, no timpani"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "horror",
+     "jump scare",
+     "mournful",
+     "dirge"
+    ],
+    "context_adherence": "high",
+    "conditioning_ref": {
+     "song_id": "wzEq5Gc0RshPlaRCflKM",
+     "range": {
+      "start_ms": 7000,
+      "end_ms": 14000
+     }
+    },
+    "condition_strength": "medium"
+   },
+   {
+    "text": "[The runs that went badly: degraded cell] {instrumental}",
+    "duration_ms": 24430,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "120 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "serious",
+     "focused",
+     "dark colour allowed, never mournful",
+     "a degraded synth figure alone: the analog arpeggio from the takeoff returns tape-warped, wobbling in pitch, lightly bit-crushed, unstable, low in register",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "no strings, no melody"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "horror",
+     "jump scare",
+     "mournful",
+     "dirge"
+    ],
+    "context_adherence": "low",
+    "conditioning_ref": {
+     "song_id": "sk70XaQnZGzv2XSntKK7",
+     "range": {
+      "start_ms": 25560,
+      "end_ms": 32560
+     }
+    },
+    "condition_strength": "low"
+   },
+   {
+    "text": "[A few megacorporations: RISK low] {instrumental}",
+    "duration_ms": 16860,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "120 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "serious",
+     "focused",
+     "dark colour allowed, never mournful",
+     "a semitone rub, D against E-flat, in double basses and cellos in their middle register, with a thin, very high glassy synth pair a semitone apart beating slowly above, no melody",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "the texture continues unchanged to the very end, no fade, no cadence"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "horror",
+     "jump scare",
+     "mournful",
+     "dirge"
+    ],
+    "context_adherence": "low",
+    "conditioning_ref": {
+     "song_id": "mllXhsq0X9CujDmiR4NH",
+     "range": {
+      "start_ms": 0,
+      "end_ms": 7000
+     }
+    },
+    "condition_strength": "low"
+   }
+  ]
+ },
+ "note": "Conditioned on the pilot P2-1 v1 (song sk70XaQnZGzv2XSntKK7, its drift span 25.56-32.56 s) for the degraded cell, so the bad runs rhyme with the takeoff. Hard cut at 43.79, before 'digital dictatorship': the 1.0 s tail keeps the texture running through the cut point and is discarded. Hands over to P7-2 (bright) at 95.33."
+}

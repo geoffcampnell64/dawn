@@ -1,0 +1,383 @@
+{
+ "cue": "P5-S+P5-1",
+ "section": "P5",
+ "start_s": 36.85,
+ "end_s": 78.75,
+ "tail_s": 1.55,
+ "tone": "bright",
+ "model_id": "music_v2_5",
+ "cues": [
+  "P5-S",
+  "P5-1"
+ ],
+ "segments": [
+  {
+   "cue": "P5-S",
+   "start_s": 0.0,
+   "end_s": 5.93,
+   "tail_s": 1.0,
+   "chunks": [
+    0,
+    1
+   ]
+  },
+  {
+   "cue": "P5-1",
+   "start_s": 36.85,
+   "end_s": 78.75,
+   "tail_s": 1.55,
+   "chunks": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[Part Five card: DAWN in diminution] {instrumental}",
+    "duration_ms": 3480,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "130 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "warm",
+     "purposeful",
+     "hopeful undertone",
+     "curious",
+     "clear major key",
+     "the rising four-note motif played quickly in diminution on vibraphone with the motor off, doubled by a clean bright synth sequence, repeating as a mechanical ostinato",
+     "mid-high register, light and clear, moderately quiet under a short spoken title",
+     "no strings, no brass, no bass pulse, no percussion"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "melancholy",
+     "mournful",
+     "sad",
+     "dirge",
+     "somber",
+     "minor key"
+    ],
+    "context_adherence": "high",
+    "conditioning_ref": {
+     "song_id": "wzEq5Gc0RshPlaRCflKM",
+     "range": {
+      "start_ms": 7000,
+      "end_ms": 14000
+     }
+    },
+    "condition_strength": "medium"
+   },
+   {
+    "text": "[The figure loops, one anvil strike] {instrumental}",
+    "duration_ms": 3450,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "130 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "warm",
+     "purposeful",
+     "hopeful undertone",
+     "curious",
+     "clear major key",
+     "the vibraphone and synth ostinato loops once more in the clear, with one single ringing anvil strike at the very start",
+     "the anvil rings out within about a second and a half, the loop stops, then everything decays to silence",
+     "no other percussion, no bass, no strings, nothing after the decay"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "melancholy",
+     "mournful",
+     "sad",
+     "dirge",
+     "somber",
+     "minor key"
+    ],
+    "context_adherence": "medium",
+    "conditioning_ref": {
+     "song_id": "uHBtOvidsC3MN7LRO92e",
+     "range": {
+      "start_ms": 0,
+      "end_ms": 7000
+     }
+    },
+    "condition_strength": "low"
+   },
+   {
+    "text": "[One voice] {instrumental}",
+    "duration_ms": 5840,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "130 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "warm",
+     "purposeful",
+     "hopeful undertone",
+     "curious",
+     "clear major key",
+     "a new start: a single clean synth sequence voice alone, a soft steady repeating figure low in register, precise and curious",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "no strings, no brass, no vibraphone yet"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "melancholy",
+     "mournful",
+     "sad",
+     "dirge",
+     "somber",
+     "minor key"
+    ],
+    "context_adherence": "low",
+    "conditioning_ref": {
+     "song_id": "uHBtOvidsC3MN7LRO92e",
+     "range": {
+      "start_ms": 0,
+      "end_ms": 7000
+     }
+    },
+    "condition_strength": "medium"
+   },
+   {
+    "text": "[A copy of itself] {instrumental}",
+    "duration_ms": 8330,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "130 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "warm",
+     "purposeful",
+     "hopeful undertone",
+     "curious",
+     "clear major key",
+     "the vibraphone with the motor off copies the synth sequence one bar later: two voices in canon, light, precise, soft textures rather than events",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "no brass, no melody"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "melancholy",
+     "mournful",
+     "sad",
+     "dirge",
+     "somber",
+     "minor key"
+    ],
+    "context_adherence": "medium",
+    "conditioning_ref": {
+     "song_id": "GSemETIewqm4fZULrMxN",
+     "range": {
+      "start_ms": 0,
+      "end_ms": 7000
+     }
+    },
+    "condition_strength": "low"
+   },
+   {
+    "text": "[The copy does the same: four voices] {instrumental}",
+    "duration_ms": 18490,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "130 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "warm",
+     "purposeful",
+     "hopeful undertone",
+     "curious",
+     "clear major key",
+     "the figure copies itself again: four interlocking voices in canon (two synth sequences, vibraphone, soft spiccato low strings), self-similar and growing gently, purposeful momentum",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "no brass, no melody, no accents"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "melancholy",
+     "mournful",
+     "sad",
+     "dirge",
+     "somber",
+     "minor key"
+    ],
+    "context_adherence": "medium",
+    "conditioning_ref": {
+     "song_id": "GSemETIewqm4fZULrMxN",
+     "range": {
+      "start_ms": 0,
+      "end_ms": 7000
+     }
+    },
+    "condition_strength": "low"
+   },
+   {
+    "text": "[Owning a home: warm strings] {instrumental}",
+    "duration_ms": 10790,
+    "positive_styles": [
+     "instrumental",
+     "cinematic documentary underscore",
+     "key of D",
+     "130 BPM",
+     "high fidelity",
+     "restrained, mixed to leave room for a narrator",
+     "warm",
+     "purposeful",
+     "hopeful undertone",
+     "curious",
+     "clear major key",
+     "the canon falls away and warm sustained strings take over in D major, a broad, generous, hopeful progression, the melody only in the low cellos",
+     "very quiet, low register and a faint airy shimmer high above, nothing in the middle register, no attacks",
+     "resolves warmly on the tonic, then a written decay to silence in the last second and a half",
+     "no sequence, no vibraphone, no percussion"
+    ],
+    "negative_styles": [
+     "piano",
+     "electric piano",
+     "rhodes",
+     "keys",
+     "drum kit",
+     "drums",
+     "hi-hats",
+     "snare",
+     "vocals",
+     "choir",
+     "singing",
+     "guitar",
+     "synthwave",
+     "retro 80s",
+     "outrun",
+     "chiptune",
+     "EDM",
+     "dubstep",
+     "supersaw",
+     "trance",
+     "trailer braams",
+     "melancholy",
+     "mournful",
+     "sad",
+     "dirge",
+     "somber",
+     "minor key"
+    ],
+    "context_adherence": "low"
+   }
+  ]
+ },
+ "note": "One generation for two cues (P5-S is a chunk of P5-1, placed separately). Edit split: take 0.00-6.93 s (chunks 0-1) is P5-S, placed at P5 0.00 from the cut: DAWN in diminution under the title, the loop and one anvil strike at 3.48 in the card gap, rung out by 5.0; the editor fades it over 6.2-6.5 (spotting: faded by 6.5), so nothing rings under L105 after 6.5. Take 6.93 s to the end (chunks 2-5, 43.45 s) is P5-1, placed so take 6.93 s = P5 36.85; written decay after 'owning.' (78.75), gone by 80.30, before L109. HD10 (+2.5 s after 69.47) is not applied; if Geoff approves it, the 'four voices' chunk grows by 2.5 s. Top-level start_s/end_s/tail_s are P5-1's; 'segments' gives both cues' spans."
+}
