@@ -354,3 +354,6 @@ CC BY / CC BY-SA images (Wikimedia Commons, Flickr, Openverse) are credited here
 
 ## 15 Dec: v8 picture fixes (Part Four)
 - Part Four, L95 "Cheap sodium batteries," (P4-012a): a GM sodium-ion cell · still from General Motors' press video, "Why sodium-ion batteries will reshape grid-scale energy storage" (Kurt Kelty), news.gm.com, 9 June 2026 · Geoff's supplied screenshot (g03) | https://news.gm.com/home.detail.html/Pages/news/us/en/2026/jun/0609-sodium-ion-batteries-grid-scale-energy-storage.html | © General Motors, press material, licence to confirm (GM media terms not yet read; editorial / fair use) · upscaled with Real-ESRGAN (realesr-general-x4v3, 15 Dec; the full-resolution original was not found)
+
+## 15 Dec: The Anthropic Institute report (Part One A13 paper page + chart; Part Two P2-009b)
+- The Anthropic Institute (Zhengdong Wang, with research direction from Marina Favaro and Jack Clark), "Evidence from scaling agents at Anthropic", 15 Dec 2026 (page typeset from pp. 1 and 3 at A13, L9; agents running at any one time and the employee trend at A13, pp. 3-4; "over 10 workweeks to read", p. 20, at P2-009b, L41) · https://www.anthropic.com/institute/scaling-agents
