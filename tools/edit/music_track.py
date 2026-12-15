@@ -103,8 +103,9 @@ for c in json.load(open(cues_f)):
         lo, hi = (gain, hi) if med > TARGET else (lo, gain)
     if grp and grp not in GAINS: GAINS[grp] = gain
     cut = ride(voice, tmp / 'b.wav')
-    if cut > 6.0 and grp not in SHARED:   # a written peak needs more than 6 dB of riding: bring the whole cue down instead
-        gain -= cut - 6.0; GAINS[grp] = gain
+    tries = 0
+    while cut > 6.0 and grp not in SHARED and tries < 4:   # a written peak needs more than 6 dB of riding: bring the whole cue down
+        gain -= cut - 5.0; GAINS[grp] = gain; tries += 1
         bed(voice, music, c.get('offset_s', 0.0), dur, gain, c.get('fade_in', 0.3), c.get('fade_out', 1.5), tmp / 'b.wav')
         cut = ride(voice, tmp / 'b.wav')
     SHARED.add(grp)
