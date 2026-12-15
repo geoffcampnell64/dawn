@@ -43,3 +43,4 @@ Standing rules: footage credits go in the description (docs/description_credits.
 - Shot 1: 1bD for the whole slot (Geoff, 15 Dec).
 - Bursts (P2A catastrophe, P7 reversed close): voiced by Astra, modelled on the cold-open burst tick (Geoff, 15 Dec).
 - Holds: none (my call, Geoff unsure what they were; they would shift timing after Astra). Apollo caption: "approximately" dropped (Geoff). Paper leftovers B03/B17: being fixed.
+- Wet-bulb line (L125): no change; no cooling-centre shot (Geoff, 15 Dec). The heat map loses its flame motif, keeping the mood.
