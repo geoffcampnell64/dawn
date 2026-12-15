@@ -1,0 +1,11 @@
+Good morning, Geoff. Here is where everything stands.
+
+The film. Version five finished overnight and is in the chat. It now has the three real photos you asked for. The electric truck is a Volvo F H Electric long-haul tractor. The lithium is a sharp close-up of crystalline lithium metal. The drip irrigation is a real crop row with the drip line running through it. All three are from Wikimedia Commons and credited in the description file. All the Foley from Astra is in. There is no music in this version yet.
+
+The music plan, in short. The score follows the argument, not the cuts. Each idea in the narration gets its own short piece, and the music changes when the argument turns. It goes silent for the hardest claims. The synth is the voice of the machines, and it grows richer as the machines grow more capable, from a single pure tone in Part One to a warm synth playing the human tune with the cellos at the end. Warm acoustic instruments carry the human side. Each Part gets its own sound. Your Foley stays the feature: the crescendo has no music at all, the coin and the exploded views get a thin held bed, and the final quote and coin scene is Foley only. The ending echoes the opener's own music.
+
+Your voice stays clear. While you speak, the music drops and gets out of the way of your consonants. Between lines it comes back to full size. We aim for the accessibility target of twenty decibels under your voice, but it is a target, not a hard rule. Only long stretches under ten decibels are blocked.
+
+What I need from you. One. Listen to the audition reel. It is about six minutes, with a spoken title before every clip. Mark each of the fourteen as A, B, C, or neither, in the audition list file. Two. Tell me your ElevenLabs balance, so I know the real cost per minute. Three. Say whether the celesta counts as a piano.
+
+Then I generate the full score, about twenty-seven minutes of music, around twenty-five thousand credits, and mix it into the film. That takes a few hours after your picks.
