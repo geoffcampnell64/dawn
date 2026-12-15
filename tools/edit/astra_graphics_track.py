@@ -10,6 +10,7 @@ MANIFEST the film manifest the stem is for (renders/FILM/manifest_*.txt): sectio
          placed at its section's start + section_in_s, so the stem follows the sections even if their order or lengths change.
          A section whose INTERNAL timing changed needs a --shift JSON {"SECTION": seconds, ...} (or {"SECTION": [[from_s, shift_s], ...]}
          for a shift that starts part-way in), or a new Astra pass for the shots that moved.
+Zip 11 (batch Z11) supersedes: inside each Z11 segment's window every other segment's audio is muted, with 20 ms fades.
 --batch  only these batches (comma list: PART1, PART2, BROLL, BURSTS), e.g. one stem for the graphics and bursts, one for the B-roll beds.
 --tail   seconds of ring-out kept after each segment's last frame (faded out), never into the next segment, an excluded Astra
          window or the end of the section (default 0.5; the reel gives Astra 1.0 s of black after each segment).
@@ -54,6 +55,8 @@ def load(name):
     cache[name] = np.frombuffer(raw, np.float32).reshape(-1, 2); return cache[name]
 
 rows = list(csv.DictReader(open(SEGS)))
+# zip 11 supersedes: inside any Z11 segment's window (section-local), every other segment's audio is muted (20 ms fades)
+SUPER = [(r['section'], float(r['section_in_s']), float(r['section_out_s'])) for r in rows if r.get('batch') == 'Z11']
 if '--batch' in args: rows = [r for r in rows if r.get('batch', 'PART1') in opt('--batch', '').split(',')]   # e.g. PART1,PART2,BURSTS or BROLL
 # measured picture offsets (frames) of built reels against their source: +k = the reel shows source frame i+k at its frame i (the reel
 # builder's seek dropped the first frame), so a sound synced to the reel belongs k frames later on the film
@@ -83,6 +86,16 @@ for i, r in enumerate(rows):
     k = int(0.004 * SR); seg[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]      # 4 ms de-click at the head
     lead = x[max(0, i0 - int(2.0 * SR)):max(0, i0 - int(0.1 * SR))]          # the 2-pop lead, beep frame included
     lead_db = 20 * np.log10(np.abs(lead).max() + 1e-9) if len(lead) else -999
+    if r.get('batch') != 'Z11':
+        for ssec, wa, wb in SUPER:
+            if ssec != sec: continue
+            i0w, i1w = int(round((wa - a_in) * SR)), int(round((wb - a_in) * SR))
+            lo, hi = max(0, i0w), min(len(seg), i1w)
+            if lo < hi:
+                env = np.ones(len(seg), np.float32); env[lo:hi] = 0; f = int(0.02 * SR)
+                if lo > 0: env[max(0, lo - f):lo] = np.linspace(1, 0, lo - max(0, lo - f))
+                if hi < len(seg): env[hi:hi + f] = np.linspace(0, 1, len(env[hi:hi + f]))
+                seg *= env[:, None]
     at = starts[sec][0] + a_in + shift(sec, a_in) + OFF.get(r['segment'], 0) / 24; j = int(round(at * SR))
     buf[j:j + len(seg)] += GAIN * seg[:max(0, len(buf) - j)]
     pk = 20 * np.log10(np.abs(seg).max() + 1e-9)

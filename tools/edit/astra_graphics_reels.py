@@ -183,6 +183,32 @@ BURSTS = [dict(section='P2A', a=2330 / FPS, b=2417 / FPS, label='B2 catastrophe 
                ticks=[f / FPS for f in list(range(5668, 5697, 2)) + [5699, 5702, 5705, 5708, 5711, 5714, 5717, 5721]],
                silent=[(5656 / FPS, 'the chamber irises into the circle (12 frames): no tick'), (5727 / FPS, 'the coin (238.625): its own Astra Foley; nothing at or after this frame')])]
 
+# ---------------------------------------------------------------- ZIP 11 (Geoff 15 Dec; built only on the coordinator's go)
+# (1) the fusion footage as a proper Foley feature (it was B-roll ambience or nothing); (2) the shots another agent is changing now,
+# re-rendered from the code. Placement prefers Z11: inside a Z11 window every earlier segment's audio is muted (tools/edit/
+# astra_graphics_track.py). Times are v7 estimates from the code's cues and the word timings; on the go they are measured on the span
+# renders (cuts) and written here before `plan`.
+Z11_READY = False
+Z11 = [
+    dict(section='P4', a=236.58, b=240.46, world='fusion', kind='feature',
+         label='P4-026a, L101 "Fusion is the longer-term prize.": the National Ignition Facility target bay (real footage, F13 NIF, a slow camera push)',
+         events=[(0.0, 3.88, 'the target bay: a vast, clean hall of laser beam tubes, the target chamber and platforms; the camera pushes in slowly and steadily the whole shot'),
+                 (3.88, 0.0, 'cut to the sea (segment end)', 'text')]),
+    dict(section='P4', a=245.60, b=251.80, world='fusion', kind='feature',
+         label='P4-028, L101 "The hard parts are holding a plasma many times hotter than the Sun\'s core": plasma in a tokamak (real footage, F12, fixed in-vessel camera)',
+         events=[(0.0, 0.9, 'the dark vessel: inner wall tiles and the central column, a faint glow'),
+                 (0.92, 0.45, 'breakdown: the plasma forms in a few bright, ragged flashes (source frames 22-32)'),
+                 (1.4, 4.8, 'the plasma ring burns steadily, pink-violet and cyan, slowly brightening; the camera does not move'),
+                 (1.99, 1.4, 'thermometer overlay rises to 150 million C (graphic over the footage)', 'text'),
+                 (3.19, 0.4, "the Sun's core mark at 15 lands (graphic over the footage)", 'text'),
+                 (6.20, 0.0, 'cut to the AI-steered tokamak render (segment end)', 'text')]),
+    # (2) on the go, from the other agent's changes (windows measured on the new renders):
+    # P4 sodium battery slot (v7 B-roll 120.17-126.37): now a second shot first, then a cut to the battery site -> B-roll brief per shot
+    # P4 helicopter stringing lines (v7 B-roll 180.62-182.52): the clip now plays reversed -> B-roll brief (real-time look; spots follow the reversed motion)
+    # P7 sun-lens planet re-fitted into its ring (inside PART 1 R06-11, P7 163.25-207.63): about P7 174.6-181.3 -> graphics Foley, MINDS-free,
+    #    same sound as R06-11 (focus, ring, ring opening into the frame, pixel scan)
+]
+
 # ---------------------------------------------------------------- classification
 EL_IDS = {'paper_slide', 'hl_stroke', 'highlighter', 'stamp', 'stamp_run', 'pen_sign', 'pen_write', 'paper_riffle', 'type_soft', 'phone_tap'}
 # graphics that borrowed a paper sound id in the light pass but are motion graphics, not paper handling (section, time)
