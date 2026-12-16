@@ -23,7 +23,7 @@ CLIPS = {
     'p4/sup_iter_pit_s75': ('F11_iter_vv_sector_pit.mp4', True, 0.1, 19.65, 'crop=1800:1012:0:34,setpts=PTS/1.7625,fps=24'),
     # FC16 L115 "robotic shipyards turn out cargo ships powered by small nuclear reactors" (4.8 s shot): one shot of the
     # compilation (cuts at 112.44 / 117.20): a bow hull block lowered into the building dock; 25 -> 24 fps retime = 4.86 s
-    'p5/sup_hull': ('F17_container_ship_construction.mp4', True, 112.50, 4.66, 'setpts=PTS*25/24,fps=24'),
+    'p5/sup_hull': ('F17_container_ship_construction.mp4', True, 112.50, 4.66, 'setpts=(PTS-STARTPTS)*25/24,fps=24'),
     # FC15 L115 "Robots lay high-speed rail at thousands of kilometres a year" (3.9 s shot): F16 (ETF track-laying film, logo-cropped
     # copy), the uncaptioned top-down shot (cuts 118.52 / 124.68) of a walking spider excavator guiding a long welded rail onto new
     # sleepers. Only 118.53-121.88 is used (after it the drone pulls back and the maker's name and logo on the cab come into view),
