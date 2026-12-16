@@ -495,3 +495,6 @@
 00:53:54 start b07_P3A_v15
 00:58 session start: runner was down, restarted; re-queued b07_P3A_v15.sh
 00:58:41 start b07_P3A_v15
+01:07:08 done  b07_P3A_v15
+01:07:08 start b08_P3B_v12
+01:07 b13_P2B_v14 queued: QA F21 fix (Dividend label + fund on 'national'), 3-chunk splice into v13

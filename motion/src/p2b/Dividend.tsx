@@ -25,7 +25,7 @@ const note = (ctx: CanvasRenderingContext2D, x: number, y: number, a: number, ti
 
 export const Dividend: React.FC = () => {
   const t = useT(AT);
-  const c = useMemo(() => ({fund: cue('L59', 'dividend'), pays: cue('L59', 'pays'), start: cue('L59', 'start', 2), lev: cue('L59', 'Levies'), comp: cue('L59', 'computing'),
+  const c = useMemo(() => ({nat: cue('L59', 'national'), fund: cue('L59', 'dividend'), pays: cue('L59', 'pays'), start: cue('L59', 'start', 2), lev: cue('L59', 'Levies'), comp: cue('L59', 'computing'),
     use: cue('L59', 'use'), step: cue('L59', 'step'), work: cue('L59', 'work'), wage: cue('L59', 'wage'), full: cue('L59', 'full'), agency: cue('L59', 'independent'),
     trig: cue('L59', 'triggers'), fight: cue('L59', 'fight')}), []);
   const nodes = useMemo(() => SRC.map((b, k) => { const r = rng(300 + k); return Array.from({length: 60}, () => ({x: b.x + r() * b.w, y: b.y + r() * b.h, c: 1 + Math.floor(r() * 6), ph: r() * 9})); }), []);
@@ -34,7 +34,8 @@ export const Dividend: React.FC = () => {
   const TH = [0.12, 0.36, 0.62, 0.88];
   const tx = (x: number) => CH.l + (CH.r - CH.l) * Math.max(0, Math.min(1, (x - (c.work - 0.6)) / (M_END - (c.work - 0.6))));
   const level = (x: number) => 1 + TH.filter((h) => m(x) >= h).length;       // 1 = from the start, 5 = full dividend
-  const fundOn = smooth(u01(t, c.fund, c.fund + 0.5)), payOn = smooth(u01(t, c.pays, c.pays + 0.6));
+  const fundOn = smooth(u01(t, c.nat - 0.1, c.nat + 0.5))   // v8 QA F21: on "national" (was "dividend"), so the opening is not empty
+  , payOn = smooth(u01(t, c.pays, c.pays + 0.6));
   const levOn = [smooth(u01(t, c.comp, c.comp + 0.5)), smooth(u01(t, c.use, c.use + 0.5))];
   const chartOn = smooth(u01(t, c.step - 0.2, c.step + 0.4)), agency = smooth(u01(t, c.agency, c.agency + 0.5));
   const lv = level(t);
@@ -90,6 +91,7 @@ export const Dividend: React.FC = () => {
   const x2 = useMemo(() => { let x = c.work - 0.6; while (m(x) < TH[1] && x < AT + 30) x += 0.05; return tx(x); }, []);   // eslint-disable-line
   return <AbsoluteFill style={{background: '#000'}}>
     {canvas}
+    <Head t="A national AI dividend fund" sub="proposal, illustrative" o={a(AT + 0.6, 0.6)} />   {/* v8 QA F21: the promised label; fills the empty first 4 s */}
     <Lab x={CH.l - 20} y={CH.b - (CH.b - CH.t) / 5 - 20} t="payment per person" size={20} mono c={MIST} right o={chartOn} />
     <Lab x={CH.r + 40} y={CH.b - 34} t="as work changes →" size={20} mono c={MIST} right o={chartOn} />
   </AbsoluteFill>;
