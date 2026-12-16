@@ -39,8 +39,8 @@ sc.render.resolution_x = sc.render.resolution_y = PX; sc.render.resolution_perce
 sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'; sc.render.image_settings.file_format = 'PNG'
 sc.render.use_motion_blur = False
 sc.cycles.samples = 8 if TEST else int(opt('--samples', '24'))
-out = os.path.join(ROOT, 'renders', 'coin', 'COIN-FLIP48_test' if TEST else 'COIN-FLIP48'); os.makedirs(out, exist_ok=True)
-frames = [int(v) for v in opt('--tf', '0,6,12,24').split(',')] if TEST else range(N)
+out = opt('--out', os.path.join(ROOT, 'renders', 'coin', 'COIN-FLIP48_test' if TEST else 'COIN-FLIP48')); os.makedirs(out, exist_ok=True)   # --out: another folder (16 Dec thumbnail toss)
+frames = [int(v) for v in opt('--tf', '0,6,12,24').split(',')] if TEST else ([int(v) for v in opt('--only', '').split(',')] if '--only' in args else range(N))
 if bpy.app.background:
     for i in frames:
         coin.rotation_euler = (math.radians(90 + 360 * i / N), 0, 0)
