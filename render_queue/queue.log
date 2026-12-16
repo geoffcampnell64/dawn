@@ -487,3 +487,5 @@
 23:40:23 start b04_SECTION-C_v13
 23:47:28 done  b04_SECTION-C_v13
 23:47:28 start b05_P2A_v14
+00:32 runner down after another container restart; P2A v14 re-queued (chunks reused), runner restarted
+00:32:59 start b05_P2A_v14
