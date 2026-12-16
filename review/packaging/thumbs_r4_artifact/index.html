@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dawn thumbnails, round 4</title>
+<title>Dawn thumbnails, round 5</title>
 <meta name="claude:search" content="A review page of YouTube thumbnail options for a documentary about the next fifteen years of AI. Four thumbnails show a gold coin flipping from a skull side to a hand-and-sphere side over a sunrise, in front of two colour-graded photo collages of bad and good futures, each in a different modern typeface. It also lists title options and the images still missing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -25,13 +25,18 @@ ol li,ul li{margin:6px 0}
 footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
 </style></head><body>
 <header><div class="w">
-<h1>The coin lands heads at dawn</h1>
-<p>Round 4: one real coin toss from tails to heads, over two graded collages: the worst case on the left in dark pre-dawn violet and ember, and the best case on the right in warm dawn gold. The Earth's limb and sunrise sit beneath it, with modern type that stays clean.</p>
-<div class="hero"><img src="v10a_sora.jpg" alt="Thumbnail: THE DAWN OF THE SUPERINTELLIGENCE ERA in Sora, a coin flipping from a skull face to a gold hand-and-sphere face over a sunrise, with a dark bomb-and-jets collage on the left and a warm baby-and-classroom collage on the right"></div>
+<h1>The coin lands heads over a planet at dawn</h1>
+<p>Round 5: cut-out subjects instead of squares. On the left, Ivy Mike fills the frame, with the film's jets cut out across it and a real coronavirus micrograph (NIAID). On the right are the Unitree humanoid at work over its parts tray, the solar-install robot holding a panel, the engineer in the rocket nozzle from the burst, fusion glow, medicine, and the baby. A band of dark space sits above a real-looking planet limb.</p>
+<div class="hero"><img src="r5_a_sora.jpg" alt="Round 5 thumbnail in Sora: the coin flips from skulls to the gold hand over a planet at sunrise, with Ivy Mike, jets and a virus on the left, and a humanoid robot, solar robot and rocket engineer on the right"></div>
 <p class="pick" style="color:#ffd8a0">Launch pick: A (Sora). It reads cleanly at phone size, and the type feels current without being techy.</p>
 </div></header>
 <main class="w">
-<h2>Four typefaces, same picture</h2>
+<h2>Round 5: four typefaces</h2>
+<div class="grid" id="r5"></div>
+<div class="phone" style="margin-top:18px"><img src="r5_phone.jpg" alt="Round 5 at phone size"></div>
+<h2>Still to fix in round 5</h2>
+<ul><li>The humanoid's blue parts tray sits under the landing coin; I'll grade it warmer or move it clear.</li><li>The jets are too dark under the title band and need lifting.</li><li>The baby is barely visible behind the title.</li></ul>
+<h2>Round 4: four typefaces, same picture</h2>
 <div class="grid" id="opts"></div>
 <h2>At phone size</h2>
 <div class="phone"><img src="phone.jpg" alt="The four options at 168 px wide on a dark feed"></div>
@@ -54,8 +59,9 @@ const opts=[['v10a_sora','A. Sora','Geometric and calm. A light, widely spaced f
 ['v10b_grotesk','B. Space Grotesk','Engineered and tight, with gold above. The most technical of the four, which suits a simulation film.'],
 ['v10c_outfit','C. Outfit','SUPER in light type against INTELLIGENCE in heavy type, so the word reads as two ideas.'],
 ['v10d_unbounded','D. Unbounded','Wide and confident, with ERA set heavy on its own line. The boldest at a distance.']];
+const r5=[['r5_a_sora','A. Sora','Launch pick.'],['r5_b_grotesk','B. Space Grotesk',''],['r5_c_outfit','C. Outfit',''],['r5_d_unbounded','D. Unbounded','']];
 const old=[['tf2_toss_rising','Toss rising (round 3)','The same toss climbing off the Earth, with no collage.'],['t15_her_2040','Her world 2040 (round 3)','No coin, a face and a date. Worth testing against A later.']];
 const f=a=>a.map(([s,t,d])=>`<figure><img src="${s}.jpg" alt="${t}"><figcaption><b>${t}</b><br>${d}</figcaption></figure>`).join('');
-document.getElementById('opts').innerHTML=f(opts);document.getElementById('old').innerHTML=f(old);
+document.getElementById('r5').innerHTML=f(r5);document.getElementById('opts').innerHTML=f(opts);document.getElementById('old').innerHTML=f(old);
 }</script>
 </body></html>

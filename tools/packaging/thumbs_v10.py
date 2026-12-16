@@ -15,7 +15,7 @@ CSS = f"""<style>
 @font-face {{ font-family: Unb; src: url('file://{FN}/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2'); font-weight: 700; }}
 @font-face {{ font-family: Unb; src: url('file://{FN}/@fontsource/unbounded/files/unbounded-latin-300-normal.woff2'); font-weight: 300; }}
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-body {{ width: 1280px; height: 720px; overflow: hidden; background: #000 url('{img('collage_a.png')}') center / cover; color: {CREAM}; }}
+body {{ width: 1280px; height: 720px; overflow: hidden; background: #000 url('{img(__import__('os').environ.get('BG', 'collage_a.png'))}') center / cover; color: {CREAM}; }}
 .abs {{ position: absolute; }} .c {{ left: 0; right: 0; text-align: center; }}
 .lit {{ background: linear-gradient(180deg, #FFFFFF 0%, #FFF4DE 45%, {GOLD} 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
         filter: drop-shadow(0 3px 0 rgba(0,0,0,.35)) drop-shadow(0 10px 28px rgba(0,0,0,.65)); }}
@@ -23,7 +23,7 @@ body {{ width: 1280px; height: 720px; overflow: hidden; background: #000 url('{i
 .rule {{ height: 1.5px; background: linear-gradient(90deg, transparent, rgba(255,214,160,.85), transparent); }}
 </style>"""
 
-def toss(x0=120, y0=540, x1=1070, y1=470, apex=350, s0=132, s1=176):
+def toss(x0=int(__import__('os').environ.get('TX0', 120)), y0=540, x1=int(__import__('os').environ.get('TX1', 1070)), y1=470, apex=350, s0=132, s1=176):
     """Seven real frames of one half turn along one arc: tails (left, over the bad collage) to heads (right, over the good)."""
     frames = [12, 14, 16, 18, 20, 22, 24]; n = len(frames)
     sizes = [s0 + (s1 - s0) * (k / (n - 1)) for k in range(n)]
