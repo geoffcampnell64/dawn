@@ -114,4 +114,59 @@ Status key: KEEP = keep the sound, remove its hiss in the mix · REDO / NEW = As
 | 2-35 | "nuclear launch decisions in human hands" | REDO | Murmured military talk in the background |
 | 2-36 | "access for the exchange of verification" | REDO | GOOD exchange: information and value passing back and forth, scaled to the activity |
 
-Open questions for Geoff: none yet; the batch-2 notes continue from 14:26.
+
+## Batch 2: 14:26 to 25:02 (Geoff, 16 Dec)
+Not Astra:
+- ME picture: the trail-work shot (2-45, "work gives people more than an income") is too low quality. Upscale it with careful 2.5D motion (hair and fine detail are risky) OR replace it with a better real shot. Claude to propose.
+- EL / mix: the music swell under the globe shot (2-48, "Suppose all of that gets built") comes in oddly a second after the shot starts. Re-time or regenerate.
+- Mix: the globe shot (2-48) gets no sound effects at all: music only (remove the drawing sound).
+- Mix: KEEP-checks for white noise: catalyst atoms (3-05), tuberculosis / flu / antibiotics (3-19), eye disease and rejuvenation trial (3-34).
+- Question for Geoff: primes on the number line (3-01): "can we not have tones": read as NO tones on the prime drops. Confirm.
+
+| Shot | At | Status | Brief |
+|---|---|---|---|
+| 2-36 | "opened a channel for reporting AI incidents" | NEW | Diplomats on the phone, mumbled ("wah wah"), unintelligible; fades out as the narration moves on |
+| 2-36 | "before superintelligence arrives" graph (simplified nodes) | REDO | A very gentle NODE; GOOD pure-tone dots, bops and boops for the activity |
+| 2-38 | "Ordinary people have always had leverage", construction site | NEW | Construction site, in time with the activity (no hiss) |
+| 2-39 | grocery store | NEW | Grocery store sounds |
+| 2-40 | "as machines take over that work", label printer | NEW | A small label-printer sound |
+| 2-43 | people's share of all work 2026-2032 | REDO | The house graph sounds: pure tone, following the lines |
+| 2-43 | AI dividend fund | REDO | Money flowing into and out of the coffers, scaling with the line graph below |
+| 2-43 | "levies on computing and on the use of AI models" | REDO | A very gentle background NODE beep-boop |
+| 2-44 | "Anyone who wants a job is guaranteed one" | NEW | Daycare / elementary school, first shot |
+| 2-46/2-47 | Alaska oil dividend | REDO | GOOD money sound, tracking the data |
+| 2-47 | "a resource far larger" cube drop | REDO | Money (GOOD or neutral) in time with the 636 cubes dropping, building with them |
+| 2-47 | signatures landing on the Pact | KEEP | The whole scene's sound |
+| 3-01 | the mine / big cube area | REDO | BIG (not the biggest) for every cube landing, then for the many more |
+| 3-01 | math: primes along the number line | REDO | No tones on the prime drops (to confirm); everything else pure tone, not pen or charcoal |
+| 3-01 | "17 million lines to 76,000" | REDO | A condensing sound as it collapses |
+| 3-01 | second half of the math | KEEP | |
+| 3-02 | "laboratories where robots run experiments", micropipette | REDO | Pipette actuation, zips and clicks in time |
+| 3-03 | "materials can be designed backwards" | REDO | As the graph rises, a pure tone like light rising; the crystal builds with crystal "tink tink" |
+| 3-04 | "quantum computers that correct their own errors" | NEW | A quantum version of SERVER running in the background |
+| 3-05 | catalyst atoms | KEEP | Check for white noise |
+| 3-06 | "predictive virtual cell" | REDO | Remove the white noise and whooshing: regenerate the scene |
+| 3-07 | drug candidates in mid-stage trials | KEEP | |
+| 3-08/3-09 | brain scan, brain implant, walking again | KEEP | |
+| 3-11 to 3-13 | Debug, mosquitoes on screen | REDO | An annoying mosquito whine, scaled to how close and how many |
+| 3-14 | population graph up then down | REDO | Pure-tone graph, not drawing |
+| 3-15/3-16 | gene drive / mosquitoes pushed back | REDO | House graph sounds following the trend. Claude to propose the push-back sound: suggestion = the mosquito whine thinning and falling in pitch as the area recedes, each cleared patch a soft GOOD tone |
+| 3-19 | tuberculosis, flu, antibiotics | KEEP | Check for white noise |
+| 3-20 | doctor in China | REDO | A gentle, quiet clinic murmur, matched to the little activity on screen |
+| 3-21/3-22 | telehealth | REDO | Message "bing-bong" only when the phone shows activity; graphs land with a medical PLUCK variant; follow each graph as it is focused |
+| 3-22 | "read the whole medical literature" | REDO | Pages rustling, far more as it zooms out |
+| 3-23 | "sensors ... measuring sewage and air" | REDO | A data-stream motif, plus PLUCK on each dot |
+| 3-24 | "Buildings clean their air" | REDO | An air-handling system running (hum / air allowed here) |
+| 3-25/3-26 | doctor at the screen | REDO | Very gentle equipment beeps and boops |
+| 3-28/3-29 | endometriosis timeline | REDO | Keep the idea, more pure tone; when the final square lights up (now shorter), a happy "bing" |
+| 3-29 | cervical cancer | REDO | Generic pure-tone dots; vaccination, screening, treatment; the deaths shrinking through the 2030s: a dot-disappearing sound |
+| 3-30 | heart disease and stroke line | REDO | A heartbeat heard through a stethoscope, in the background |
+| 3-30 | "Affordable medicines we already have" | REDO | No sound effects |
+| 3-31 | "under control for only about one person in five" | REDO | Neutral-good beep-boops as those dots land; "now one in two": happier, the rest land |
+| 3-32 | deaths averted graph | REDO | House graph sounds, pure tone |
+| 3-33 | "Ageing is the longer project" | REDO | A park; an older couple talking, unintelligible murmur |
+| 3-34 | gene therapy in mice, life extension | REDO | House graph sounds, medical variant |
+| 3-34 | eye disease and whole-body rejuvenation trial | KEEP | Check for white noise |
+| 4-01 | after the Engine card, power lines | NEW | Electrical hum under the power lines (allowed) |
+
+Next: batch 3 from 25:02.
