@@ -22,12 +22,12 @@ FONTS = [('sora', 'Sora', '@fontsource-variable/sora/files/sora-latin-wght-norma
 def toss():
     """Seven real frames of one half turn on an arc centred on x = 640: tails at the left end, heads at the right end, both
     large and low (near); the mid-turn frames small and high (far)."""
-    frames = [12, 14, 16, 18, 20, 22, 24]; n = len(frames); big, small = 182, 98
+    frames = [12, 14, 16, 18, 20, 22, 24]; n = len(frames); big, small = 165, 88
     sizes = [small + (big - small) * abs(2 * k / (n - 1) - 1) ** 1.6 for k in range(n)]
     gaps = [0] + [0.5 * (sizes[k - 1] + sizes[k]) * 0.92 for k in range(1, n)]
     cum = [sum(gaps[:k + 1]) for k in range(n)]; span = cum[-1]; x0 = 640 - span / 2; out = []
     for k, fr in enumerate(frames):
-        u = cum[k] / span; x = x0 + cum[k]; y = (1 - u) ** 2 * 505 + 2 * (1 - u) * u * 300 + u ** 2 * 505; s = sizes[k]
+        u = cum[k] / span; x = x0 + cum[k]; y = (1 - u) ** 2 * 500 + 2 * (1 - u) * u * 310 + u ** 2 * 500; s = sizes[k]
         glow = 'rgba(150,175,255,.4)' if fr < 18 else 'rgba(255,190,110,.6)'
         out.append(f'<img class="abs" src="{img(f"toss_{fr}_g.png")}" style="left:{x - s / 2:.0f}px; top:{y - s / 2:.0f}px; width:{s:.0f}px; '
                    f'filter: drop-shadow(0 0 16px {glow}) drop-shadow(0 12px 20px rgba(0,0,0,.75));">')

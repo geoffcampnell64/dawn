@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dawn thumbnails, round 6</title>
+<title>Dawn thumbnails, round 7</title>
 <meta name="claude:search" content="A review page of YouTube thumbnail options for a documentary about the next fifteen years of AI. Four thumbnails show a gold coin flipping from a skull side to a hand-and-sphere side over a sunrise, in front of two colour-graded photo collages of bad and good futures, each in a different modern typeface. It also lists title options and the images still missing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -26,11 +26,14 @@ footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
 </style></head><body>
 <header><div class="w">
 <h1>The coin lands heads over a planet at dawn</h1>
-<p>Round 6: the coin toss is centred, small at the top of its arc and large at both ends. On the left, the CDC virus is top left, Ivy Mike is in the middle and the jets are low. On the right, the two robots are at work, with the engineer in the rocket nozzle and the fusion glow. Every image is graded but keeps some of its own colour, and the vertical gradient falls smoothly into space above the planet. Ten typefaces are below.</p>
-<div class="hero"><img src="r6_sora.jpg" alt="Round 5 thumbnail in Sora: the coin flips from skulls to the gold hand over a planet at sunrise, with Ivy Mike, jets and a virus on the left, and a humanoid robot, solar robot and rocket engineer on the right"></div>
+<p>Round 7: the top is black so the type stands out, and the colour builds toward the bottom like a real sunrise, with warm air along the planet's edge. On the right: the Unitree humanoid assembling the motor (no tray), the Luminous LUMI robot lifting a panel (a side-on press photo from its Goorambat solar farm deployment), the engineer in the rocket nozzle, and a brighter fusion plasma behind him. The coin toss is centred.</p>
+<div class="hero"><img src="r7_sora.jpg" alt="Round 5 thumbnail in Sora: the coin flips from skulls to the gold hand over a planet at sunrise, with Ivy Mike, jets and a virus on the left, and a humanoid robot, solar robot and rocket engineer on the right"></div>
 <p class="pick" style="color:#ffd8a0">Launch pick: A (Sora). It reads cleanly at phone size, and the type feels current without being techy.</p>
 </div></header>
 <main class="w">
+<h2>Round 7: ten typefaces</h2>
+<div class="grid" id="r7"></div>
+<p>The LUMI image is a Luminous Robotics press photo (published by create digital). The film already credits a Luminous clip, but a thumbnail is promotion, so ask Luminous before launch or swap back to the frame from the film.</p>
 <h2>Round 6: ten typefaces</h2>
 <div class="grid" id="r6"></div>
 <h2>Round 5: four typefaces</h2>
@@ -63,8 +66,9 @@ const opts=[['v10a_sora','A. Sora','Geometric and calm. A light, widely spaced f
 ['v10d_unbounded','D. Unbounded','Wide and confident, with ERA set heavy on its own line. The boldest at a distance.']];
 const r5=[['r5_a_sora','A. Sora','Launch pick.'],['r5_b_grotesk','B. Space Grotesk',''],['r5_c_outfit','C. Outfit',''],['r5_d_unbounded','D. Unbounded','']];
 const r6=['sora','spacegrotesk','outfit','unbounded','syne','lexend','jakarta','manrope','urbanist','redhat'].map((k,i)=>['r6_'+k,['Sora','Space Grotesk','Outfit','Unbounded','Syne','Lexend','Plus Jakarta Sans','Manrope','Urbanist','Red Hat Display'][i],'']);
+const r7=['sora','spacegrotesk','outfit','unbounded','syne','lexend','jakarta','manrope','urbanist','redhat'].map((k,i)=>['r7_'+k,['Sora','Space Grotesk','Outfit','Unbounded','Syne','Lexend','Plus Jakarta Sans','Manrope','Urbanist','Red Hat Display'][i],'']);
 const old=[['tf2_toss_rising','Toss rising (round 3)','The same toss climbing off the Earth, with no collage.'],['t15_her_2040','Her world 2040 (round 3)','No coin, a face and a date. Worth testing against A later.']];
 const f=a=>a.map(([s,t,d])=>`<figure><img src="${s}.jpg" alt="${t}"><figcaption><b>${t}</b><br>${d}</figcaption></figure>`).join('');
-document.getElementById('r6').innerHTML=f(r6);document.getElementById('r5').innerHTML=f(r5);document.getElementById('opts').innerHTML=f(opts);document.getElementById('old').innerHTML=f(old);
+document.getElementById('r7').innerHTML=f(r7);document.getElementById('r6').innerHTML=f(r6);document.getElementById('r5').innerHTML=f(r5);document.getElementById('opts').innerHTML=f(opts);document.getElementById('old').innerHTML=f(old);
 }</script>
 </body></html>
