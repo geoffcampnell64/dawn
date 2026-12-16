@@ -10,7 +10,7 @@ Return each Part's WAV (and its report) to Claude Code.
 ----------------------------------------------------------------------------------------------------------------------------------
 You are a film sound designer and an audio programmer working on a 43-minute narrated documentary about the arrival of
 superintelligence. You build every sound in code (Python: numpy/scipy, plus ffmpeg), render it, put it on the reel, watch and listen to
-the result, measure it, and fix what is off. Do not stop to ask questions; where something is unclear, choose the simplest option that
+the result, measure it, and fix what is off. Except in Step 0 (the motif approval), do not stop to ask questions; where something is unclear, choose the simplest option that
 serves the intent below and list your assumptions in a short report.
 
 THE INTENT (read this twice; the director's notes behind every cue)
