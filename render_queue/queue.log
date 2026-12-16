@@ -530,3 +530,6 @@
 03:45 P2B v14 salvaged the same way (re-derived + re-encoded; SSIM vs v13 0.999 outside the fix); FILM_v8 master switched to x265 medium crf 20 (Geoff, after the encoder benchmark)
 03:51 P4 v18 salvaged (re-derived + re-encoded, v17 audio)
 03:52 b18_P7_v15 queued: QA F19 Lens ruler step cross-fade, chunk 3840-4319 spliced + re-timed
+03:54:34 done  b16_P3B_v13
+03:54:34 start b17_P5_v17
+03:56 QA of repaired sections: P2B v14 F21 black 113 -> 18 frames (designed fade-in), P3A v16 F05 label jump gone, P4 v18 F32 dup holds gone; no new flags

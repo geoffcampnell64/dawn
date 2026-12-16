@@ -1,0 +1,227 @@
+{
+ "section": "P3Av",
+ "video": "renders/P3/P3A_v16.mp4",
+ "stats": {
+  "frames": 5165,
+  "fps": 24.0,
+  "video_s": 215.208,
+  "audio_s": 215.189,
+  "cuts": [
+   2115,
+   2306,
+   2526,
+   2778,
+   3137,
+   3409,
+   3423,
+   3443,
+   3691,
+   4625,
+   4904,
+   4980
+  ],
+  "median_diff": 0.25848764181137085
+ },
+ "n_flags": 18,
+ "n_allowed": 0,
+ "flags": [
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 76,
+   "start_s": 3.201,
+   "end_s": 5.812,
+   "detail": "2.61s digital silence",
+   "id": "P3Av_F01",
+   "allowed": null,
+   "strip": "P3Av_F01_dropout.jpg"
+  },
+  {
+   "type": "black",
+   "label": "black_frames",
+   "frame": 138,
+   "start_s": 5.75,
+   "end_s": 6.167,
+   "detail": "11 frames, luma 0.1",
+   "id": "P3Av_F02",
+   "allowed": null,
+   "strip": "P3Av_F02_black_frames.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 305,
+   "start_s": 12.712,
+   "end_s": 13.053,
+   "detail": "0.34s digital silence",
+   "id": "P3Av_F03",
+   "allowed": null,
+   "strip": "P3Av_F03_dropout.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 365,
+   "start_s": 15.216,
+   "end_s": 15.466,
+   "detail": "0.25s digital silence",
+   "id": "P3Av_F04",
+   "allowed": null,
+   "strip": "P3Av_F04_dropout.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 485,
+   "start_s": 20.243,
+   "end_s": 20.622,
+   "detail": "0.38s digital silence",
+   "id": "P3Av_F05",
+   "allowed": null,
+   "strip": "P3Av_F05_dropout.jpg"
+  },
+  {
+   "type": "stutter",
+   "label": "stutter_alternating",
+   "frame": 871,
+   "start_s": 36.292,
+   "end_s": 38.875,
+   "detail": "period 2.0 frames, regularity 62%, 9 holds over 2.58s",
+   "id": "P3Av_F06",
+   "allowed": null,
+   "strip": "P3Av_F06_stutter_alternating.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 1095,
+   "start_s": 45.657,
+   "end_s": 46.034,
+   "detail": "0.38s digital silence",
+   "id": "P3Av_F07",
+   "allowed": null,
+   "strip": "P3Av_F07_dropout.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 1333,
+   "start_s": 55.544,
+   "end_s": 56.904,
+   "detail": "1.36s digital silence",
+   "id": "P3Av_F08",
+   "allowed": null,
+   "strip": "P3Av_F08_dropout.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 1581,
+   "start_s": 65.878,
+   "end_s": 66.247,
+   "detail": "0.37s digital silence",
+   "id": "P3Av_F09",
+   "allowed": null,
+   "strip": "P3Av_F09_dropout.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 2048,
+   "start_s": 85.362,
+   "end_s": 86.582,
+   "detail": "1.22s digital silence",
+   "id": "P3Av_F10",
+   "allowed": null,
+   "strip": "P3Av_F10_dropout.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 2767,
+   "start_s": 115.321,
+   "end_s": 115.771,
+   "detail": "0.45s digital silence",
+   "id": "P3Av_F11",
+   "allowed": null,
+   "strip": "P3Av_F11_dropout.jpg"
+  },
+  {
+   "type": "stutter",
+   "label": "stutter_alternating",
+   "frame": 2779,
+   "start_s": 115.792,
+   "end_s": 117.792,
+   "detail": "period 1.5 frames, regularity 100%, 3 holds over 2.00s",
+   "id": "P3Av_F12",
+   "allowed": null,
+   "strip": "P3Av_F12_stutter_alternating.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 3376,
+   "start_s": 140.698,
+   "end_s": 142.073,
+   "detail": "1.38s digital silence",
+   "id": "P3Av_F13",
+   "allowed": null,
+   "strip": "P3Av_F13_dropout.jpg"
+  },
+  {
+   "type": "stutter",
+   "label": "stutter_dup_frames",
+   "frame": 3444,
+   "start_s": 143.5,
+   "end_s": 153.792,
+   "detail": "period 4.0 frames, regularity 50%, 39 holds over 10.29s",
+   "id": "P3Av_F14",
+   "allowed": null,
+   "strip": "P3Av_F14_stutter_dup_frames.jpg"
+  },
+  {
+   "type": "jerk",
+   "label": "motion_jump",
+   "frame": 3700,
+   "start_s": 154.167,
+   "end_s": 154.208,
+   "detail": "7.0 px/frame vs local median 0.0",
+   "id": "P3Av_F15",
+   "allowed": null,
+   "strip": "P3Av_F15_motion_jump.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 3929,
+   "start_s": 163.716,
+   "end_s": 164.2,
+   "detail": "0.48s digital silence",
+   "id": "P3Av_F16",
+   "allowed": null,
+   "strip": "P3Av_F16_dropout.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 4436,
+   "start_s": 184.875,
+   "end_s": 185.242,
+   "detail": "0.37s digital silence",
+   "id": "P3Av_F17",
+   "allowed": null,
+   "strip": "P3Av_F17_dropout.jpg"
+  },
+  {
+   "type": "audio_dropout",
+   "label": "dropout",
+   "frame": 4595,
+   "start_s": 191.479,
+   "end_s": 192.763,
+   "detail": "1.28s digital silence",
+   "id": "P3Av_F18",
+   "allowed": null,
+   "strip": "P3Av_F18_dropout.jpg"
+  }
+ ]
+}
