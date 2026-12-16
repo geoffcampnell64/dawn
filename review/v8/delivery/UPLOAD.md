@@ -5,8 +5,8 @@
 |---|---|
 | Video | Dawn_v8_final.mp4 (join the 5 parts, see the join command), 43:36, 1080p HEVC 10-bit, -14.3 LUFS |
 | Subtitles | Dawn_v8_en.srt (upload as **English**, type "Subtitles", not auto-sync) |
-| Thumbnail (launch) | tt1_dawnlight.jpg (1280x720) |
-| Thumbnails to A/B later | t15_her_2040.jpg, tt4_editorial.jpg |
+| Thumbnail (launch) | Dawn_thumbnail_1920x1080.jpg (upload this; 0.6 MB). Master: Dawn_thumbnail_MASTER_3840x2160.png. Small: Dawn_thumbnail_1280x720.jpg |
+| Thumbnails to A/B later | tt1_dawnlight.jpg, t15_her_2040.jpg, tt4_editorial.jpg |
 
 ## Title (launch)
 I Ran Our AI Future Thousands of Times. Here's the Good One.
