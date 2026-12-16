@@ -524,3 +524,6 @@
 03:18:19 start b14_P3A_v16
 03:19:59 FAIL  b14_P3A_v16
 03:19:59 start b15_P4_v18
+03:35 b14_P3A_v16 salvaged: splice timestamps broken (mixed time bases); picture re-derived from the bitstream and re-encoded (tools/ops/retime_reencode.sh), SSIM vs v15 0.994-0.9999
+03:43:04 FAIL  b15_P4_v18
+03:43:04 start b16_P3B_v13

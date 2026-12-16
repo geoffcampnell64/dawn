@@ -42,6 +42,7 @@ cd $ROOT
 bash $ROOT/render_queue/cpu_gate.sh
 echo "file '$W/seg2.mp4'" >> $W/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i $W/list.txt -c copy $PIC
+bash $ROOT/tools/ops/retime_reencode.sh $PIC $PIC.rt.mp4 $NF && mv $PIC.rt.mp4 $PIC   # splice repair (mixed time bases)
 N=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of default=nw=1:nk=1 $PIC)
 [ "$N" = "$NF" ] || { echo "picture has $N frames, expected $NF"; exit 1; }
 bash $ROOT/render_queue/cpu_gate.sh
