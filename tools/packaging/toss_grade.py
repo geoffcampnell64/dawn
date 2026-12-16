@@ -32,11 +32,19 @@ def spotlight(img, CX=.525, CY=.52, RX=.165, RY=.235, dim=.72, mix=.7):
     bone = S_ * np.array([238, 244, 252]) + (1 - S_) * np.array([6, 8, 14])
     o = rgb * (dim + (1 - dim) * m); o = o * (1 - m * mix) + bone * m * mix; o = np.where(rim, rgb, o)
     return Image.fromarray(np.concatenate([np.clip(o, 0, 255), a], -1).astype(np.uint8))
+HERO = pathlib.Path(__file__).resolve().parents[2] / 'renders' / 'coin' / 'skull_hero' / 'skull_hero_final.png'
+def hero_skull():
+    """Geoff picked the re-render (16 Dec, option g: the film's raking key plus a tight spot on the centre skull). Gradient-mapping it
+    to dark steel dulled it, so it is used nearly as rendered: a slight cool tint only, to sit with the other steel frames."""
+    im = Image.open(HERO).convert('RGBA'); im = im.crop(im.getbbox()); im.thumbnail((900, 900), Image.LANCZOS)
+    A = np.asarray(im, np.float32); A[..., :3] *= np.array([.94, .97, 1.0], np.float32)
+    Image.fromarray(A.clip(0, 255).astype(np.uint8)).save(out / 'toss_12_g.png'); print('toss_12 (hero render)')
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 cg.SRC, cg.OUT = out, out
 for i in range(12, 25):
     shutil.copy(src / f'{i}.png', out / f'toss_{i}.png')
     # tilted faces catch less of the key, so they get a gentler curve than the square ones
-    if i == 12: grade_skull(i)                                  # face-on tails: skull grade + centre-skull spotlight
+    if i == 12 and HERO.exists(): hero_skull()                   # face-on tails: the dedicated Blender render (tools/coin/coin_skull_hero.py)
+    elif i == 12: grade_skull(i)                                # fallback: skull grade + centre-skull spotlight
     elif i < 18: cg.grade(f'toss_{i}', cg.STEEL_BRIGHT, False, 0.95)   # tilted tails keep the earlier grade (the skull grade turns them near-black)
     else: cg.grade(f'toss_{i}', cg.GOLD, i == 24, 1.12 if i in (18, 19, 24) else 1.45)

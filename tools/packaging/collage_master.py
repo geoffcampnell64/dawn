@@ -39,15 +39,22 @@ def matte(p, lift=90):
 
 # ---------- the two large backgrounds, meeting in a soft diagonal ----------
 left = np.zeros((H, W, 3), np.float32); right = np.zeros((H, W, 3), np.float32)
-mk = np.asarray(cover(Image.open(P / 'bad_hbomb.jpg').convert('RGB'), k(820), k(560), .5, .35), np.float32)
-left[k(160):k(720), :k(820)] = grade(mk, BAD, .3) * 1.05
+# master 3 (Geoff, 16 Dec): Ivy Mike's cap had sat right behind the second (black) coin. Two layouts, both making it obvious:
+#   LAYOUT=B: the virus moves left, off the edge; the cap sits up between the virus and the coins.  LAYOUT=A: the cap and the virus swap.
+LAYOUT = os.environ.get('LAYOUT', 'B')
+MS, MX, MY = (0.70, -191, 52) if LAYOUT == 'B' else (0.70, -321, 112)      # scale; top-left of the plate (design px): the cap's centre lands at
+                                                                            # (270, 330) for B, (140, 390) for A (cap at 0.515, 0.415 of the photo)
+_mi = Image.open(P / 'bad_hbomb.jpg').convert('RGB'); _mi = _mi.resize((k(_mi.width * MS), k(_mi.height * MS)), Image.LANCZOS)
+mk = grade(np.asarray(_mi, np.float32), BAD, .45) * 1.2                     # a little more of its own colour and light than v7 (.3, 1.05)
+_x0, _y0 = k(MX), k(MY); _sx0, _sy0 = max(0, -_x0), max(0, -_y0); _w = min(W - max(0, _x0), mk.shape[1] - _sx0); _h = min(H - max(0, _y0), mk.shape[0] - _sy0)
+left[max(0, _y0):max(0, _y0) + _h, max(0, _x0):max(0, _x0) + _w] = mk[_sy0:_sy0 + _h, _sx0:_sx0 + _w]
 sf = np.asarray(cover(Image.open(P / 'good_solarfield.png').convert('RGB'), k(820), k(520), .5, .6), np.float32)
 sf = np.asarray(Image.fromarray(sf.astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6 * K)), np.float32)
 right[k(200):k(720), k(460):k(1280)] = grade(sf, GOOD, .3) * .78
 seam = 640 + (yy - 360) * -0.3; m = np.clip((xx - (seam - 160)) / 320, 0, 1); m = m * m * (3 - 2 * m)
 img = left * (1 - m[..., None]) + right * m[..., None]
 # v7: the plates' own top edges (y 160 left, 200 right) now sit inside the glow dome, so feather them out
-_fl = np.clip((yy - 160) / 140, 0, 1) ** 1.5; _fr = np.clip((yy - 200) / 140, 0, 1) ** 1.5
+_fl = np.clip((yy - max(MY, 0)) / 140, 0, 1) ** 1.5; _fr = np.clip((yy - 200) / 140, 0, 1) ** 1.5
 img = left * ((1 - m) * _fl)[..., None] + right * (m * _fr)[..., None]
 # the fusion reactor from inside (burst x_tokamak): graded like the rest, but the plasma keeps its own pink in proportion to its
 # brightness; a wide gaussian mask (no edge anywhere) blends it into the solar farm
@@ -59,7 +66,7 @@ gy, gx = (np.mgrid[0:k(FH_), 0:k(FW_)].astype(np.float32) + .5) / K
 fm = np.exp(-(((gx - FW_ / 2) / (FW_ * .34)) ** 2 + ((gy - FH_ / 2) / (FH_ * .36)) ** 2) ** 1.15)[..., None] * .95
 _s = (slice(k(FY_), k(FY_) + k(FH_)), slice(k(FX_), k(FX_) + k(FW_))); img[_s] = img[_s] * (1 - fm) + tkg * fm
 # ---------- cut-outs ----------
-vir = scaled(P / 'virus_cdc.png', w=205); img = over(img, vir, 70, 300, BAD, KEEP + .15, (255, 120, 70))
+vir = scaled(P / 'virus_cdc.png', w=215); img = over(img, vir, *((-45, 300) if LAYOUT == 'B' else (205, 238)), BAD, KEEP + .15, (255, 120, 70))
 # jets: a ready-made cut-out F-35A (Commons, "F-35A without background.png", US Air Force photo, public domain) flown as a pair, climbing;
 # the alpha is pulled in by a pixel to drop its light fringe
 f35 = np.asarray(Image.open(CUT.parent / 'cut2' / 'f35a_commons.png').convert('RGBA')).copy()
@@ -83,7 +90,7 @@ _ha[..., 3] = (_ha[..., 3] * np.clip(_hy / .22, 0, 1) ** 1.3).astype(np.uint8); 
 img = over(img, hum, 1030, 330, GOOD, KEEP, (255, 190, 120))
 sol = Image.open(CUT.parent / 'cut2' / 'lumi21_crop2.png').convert('RGBA'); sa = np.asarray(sol).copy()
 n_, lab_, st_, _ = cv2.connectedComponentsWithStats((sa[..., 3] > 40).astype(np.uint8)); big = 1 + int(np.argmax(st_[1:, 4])); sa = main_only(sa, lab_, big)   # robot + panel, not the worker
-sol = Image.fromarray(sa); sol = sol.crop(sol.getbbox()); sol = sol.resize((k(330), int(sol.height * k(330) / sol.width)), Image.LANCZOS); img = over(img, sol, 960, 480, GOOD, KEEP + .1, (255, 200, 140))
+sol = Image.fromarray(sa); sol = sol.crop(sol.getbbox()); sol = sol.resize((k(300), int(sol.height * k(300) / sol.width)), Image.LANCZOS); img = over(img, sol, 1060, 470, GOOD, KEEP + .1, (255, 200, 140))   # master 3: right and smaller, so the panel clears the gold coin
 
 # ---------- the band: black above, images from just under the title down to the planet ----------
 # v7: the top edge is no longer flat. It follows the shape of the glow around a sunrise: an elliptical dome centred on the sun,
