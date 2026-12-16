@@ -121,7 +121,6 @@ Not Astra:
 - EL / mix: the music swell under the globe shot (2-48, "Suppose all of that gets built") comes in oddly a second after the shot starts. Re-time or regenerate.
 - Mix: the globe shot (2-48) gets no sound effects at all: music only (remove the drawing sound).
 - Mix: KEEP-checks for white noise: catalyst atoms (3-05), tuberculosis / flu / antibiotics (3-19), eye disease and rejuvenation trial (3-34).
-- Question for Geoff: primes on the number line (3-01): "can we not have tones": read as NO tones on the prime drops. Confirm.
 
 | Shot | At | Status | Brief |
 |---|---|---|---|
@@ -138,7 +137,7 @@ Not Astra:
 | 2-47 | "a resource far larger" cube drop | REDO | Money (GOOD or neutral) in time with the 636 cubes dropping, building with them |
 | 2-47 | signatures landing on the Pact | KEEP | The whole scene's sound |
 | 3-01 | the mine / big cube area | REDO | BIG (not the biggest) for every cube landing, then for the many more |
-| 3-01 | math: primes along the number line | REDO | No tones on the prime drops (to confirm); everything else pure tone, not pen or charcoal |
+| 3-01 | math: primes along the number line | REDO | Pure-tone PLUCK on each prime as it drops (Geoff confirmed); everything else pure tone, not pen or charcoal |
 | 3-01 | "17 million lines to 76,000" | REDO | A condensing sound as it collapses |
 | 3-01 | second half of the math | KEEP | |
 | 3-02 | "laboratories where robots run experiments", micropipette | REDO | Pipette actuation, zips and clicks in time |
