@@ -1,0 +1,110 @@
+# YouTube upload package: Dawn v8 (16 Dec 2026)
+
+## Files
+| What | File |
+|---|---|
+| Video | Dawn_v8_final.mp4 (join the 5 parts, see the join command), 43:36, 1080p HEVC 10-bit, -14.3 LUFS |
+| Subtitles | Dawn_v8_en.srt (upload as **English**, type "Subtitles", not auto-sync) |
+| Thumbnail (launch) | tt1_dawnlight.jpg (1280x720) |
+| Thumbnails to A/B later | t15_her_2040.jpg, tt4_editorial.jpg |
+
+## Title (launch)
+I Ran Our AI Future Thousands of Times. Here's the Good One.
+
+A/B later (Test & Compare tests thumbnails; titles can be swapped by hand after a week):
+- Humanity's Coin Flip: How AI Could Go Right by 2040
+- AI Could Go Either Way. I Simulated the Way It Goes Well.
+
+Why this pair: the thumbnail already says what era we are in (the film's own title card), so the title does the other job:
+method (a simulation, run many times) and payoff (the good outcome). No word repeats between them.
+
+## Description (paste as is, then add the credits block)
+By late 2028, machines will likely be doing more of the world's thinking work than every person on Earth combined. A decade or so after that, they will be doing more of its physical work as well.
+
+This film follows one simulated future, 2027 to 2040, where people use their voice in time and the coin lands in our favour: what it takes, what it builds, and what could still go wrong.
+
+Chapters
+0:00 Cold open
+0:44 Part One: The Two Crossovers
+7:34 Part Two: The Takeoff and the Pact
+16:33 Part Three: The Mind
+24:53 Part Four: The Engine
+29:32 Part Five: The Hands
+34:50 Part Six: The Home
+39:11 Part Seven: The Ending
+
+The future shown is a simulation; measured history and expert forecasts are marked as such on screen.
+
+CREDITS
+
+CC BY 2.0
+Silicon Wafer – Rob Bulmahn
+Olivine basalt, Keeler – James St. John
+Dept of Commerce building – Tony Webster
+Frontier supercomputer – Oak Ridge National Laboratory
+Dilution refrigerator – UCL London Centre for Nanotechnology
+Endometriosis histology – Ed Uthman
+Coronary angiogram – Todt et al., BMC Cardiovasc Disord 2012
+European Parliament vote – © European Union 2024, Source: EP
+
+CC BY 3.0
+NVIDIA H100 – Geekerwan
+The Fourth Industrial Revolution (documentary) – World Economic Forum
+CC BY 4.0
+Willett et al. 2023 and Lorach et al. 2023 supplementary videos – Nature
+WRI Global Power Plant Database; Global Solar Atlas (World Bank/ESMAP/Solargis); McCarten et al. 2021 iron and steel plants; Glottolog 5.4; ESR NZ wastewater sites
+
+CC BY-SA 2.0 / 2.1 JP
+Vaccination in Odisha – DFID
+BodyParts3D – DBCLS (2.1 JP)
+CC BY-SA 3.0
+Sperm whale eye retraction – David Trescot
+Reverse osmosis plant – James Grellier
+California State Capitol – Andre m
+Pancreatic islet – Afferent
+CC BY-SA 4.0
+Juneau – Cullen328
+Brain CT – Lucien Monfils
+Volvo FH Electric – Matti Blume
+Crystalline lithium – AdvancedTinkering
+Chinese cabbage drip irrigation – Josef Schlaghecken
+Stasi Archive – Maximilian Schönherr
+Layered Human Anatomy – Alexis Parrón
+CC BY-NC 4.0: WastewaterSCAN (Stanford, Emory, Verily)
+CC0: Häggström liver histology; Tkachenko et al. cement plants
+Apache 2.0: MuJoCo Menagerie Apollo model (Google DeepMind/Apptronik); MediaPipe face model (Google)
+
+Additional footage: Pixabay contributors (Pixabay Content License). Public domain / US government works: NASA, NOAA, USGS, CDC, NIH/NIAID/NEI/NCI, US DoD, US DOE, WAPA. Supplied clips used as commentary: Unitree, Luminous Robotics, GXO/Agility, GM, PBS Terra, ETF and others.
+
+Sources: METR, AI R&D Acceleration at Anthropic assessment, Nov 2026
+Anthropic Institute, Evidence from scaling agents at Anthropic, Dec 2026
+Kaplan, Measuring model capabilities for pacing the frontier, 2026
+I. J. Good, Speculations Concerning the First Ultraintelligent Machine, 1965
+Wurzel and Hsu, Physics of Plasmas 2022
+Lazard LCOE; IEA; IRENA; Ember; Our World in Data
+Joos et al. 2013 (IPCC carbon-cycle response)
+Lam et al., Science 2023 (GraphCast)
+Gero, Whitehead and Rendell 2016; Project CETI, Nature Communications 2024
+Haldane, Possible Worlds, 1927
+
+Full credits and sources: https://github.com/geoffcampnell64/dawn/blob/main/docs/description_credits.md
+
+## Settings
+- Category: Education. Language: English. Caption certification: none needed.
+- Upload the .srt under Subtitles > Add language > English > Upload file > With timing.
+- Chapters: the timestamps above create them automatically (first must be 0:00).
+- Test & Compare: after launch, test tt1_dawnlight vs t15_her_2040 vs tt4_editorial.
+
+## Subtitles: what is different from YouTube's auto captions
+- The text is your locked script, not speech recognition, so names, terms and spelling are exactly yours (METR, AI 2027, I. J. Good).
+- Timing comes from the real narration, word by word (local Whisper pass, joined to the script), so captions land on the voice.
+- Numbers read as digits (3.6 billion, 40 hours, 10,000 times): quicker to read than spelled-out numbers.
+- At most 2 lines of 42 characters, broken at clause boundaries and never after "the", "of", "to" and similar.
+- Each caption stays up until the next one when the pause is short, so there is more reading time and no flicker.
+- The title and Part One card the narrator reads in the cold open are captioned too.
+- A single quiet music mark where there is a long stretch with no speech.
+
+## Still to check by hand (credits)
+See credits_check.md: the Part Seven gas-plant photo (CC BY-SA 4.0) has no author recorded, several of your supplied
+clips (F09, F11, F12, F13, F17, F18, F22, F32, F36, F37, the feedlot clip) have no source noted, and the WastewaterSCAN data is
+CC BY-NC 4.0 (non-commercial), which may not suit a monetised video.

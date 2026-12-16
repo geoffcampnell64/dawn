@@ -12,7 +12,7 @@ for i, m in enumerate(man):
 flt.append(''.join(f'[a{i}]' for i in range(len(man))) + f'concat=n={len(man)}:v=0:a=1[o]')
 if not wav.exists(): subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(flt), '-map', '[o]', str(wav)], check=True)
 from faster_whisper import WhisperModel
-model = WhisperModel('base.en', device='cpu', compute_type='int8', cpu_threads=2)
+model = WhisperModel(__import__('os').environ.get('WMODEL', 'base.en'), device='cpu', compute_type='int8', cpu_threads=3)
 import wave, numpy as np
 wf = wave.open(str(wav)); pcm = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768
 segs, _ = model.transcribe(pcm, word_timestamps=True, beam_size=5, vad_filter=False, condition_on_previous_text=False)

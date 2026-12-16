@@ -4,8 +4,8 @@ L37: 86% of words matched
 L67: 84% of words matched
 L105: 84% of words matched
 L133: 84% of words matched
-cues 725, lines kept 76/76, max chars/s 72.1, cues over 20 cps: 82
+cues 725, lines kept 76/76, max chars/s 30.7, cues over 20 cps: 83
 unmatched spoken words (whisper, not in script): 25 runs
   spoken not in script @ 39.2s: The Dawn of the SuperIntelligence era. Part 1, the two crossovers.
   spoken not in script @ 1075.9s: 35 ,000 researcher years
-squeezed runs (whisper skipped words): 36
+squeezed runs (whisper skipped words): 0

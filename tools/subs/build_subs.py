@@ -61,6 +61,35 @@ for ln, idx in by_line.items():
 idx_all = [i for i in range(len(stoks)) if stoks[i][0] in keep]
 known = [i for i in idx_all if tim[i]]
 FAST = []
+# distrust lone anchors that squeeze a run of skipped words: whisper sometimes drops a passage and stamps the next word it does
+# hear early or late. While a run of unmatched words would have to be read faster than 22 characters a second, the nearest
+# isolated matched word (no matched neighbour on its far side) is released and the run widens, up to 4 times per run.
+pos = {i: n for n, i in enumerate(idx_all)}
+def runs():
+    out, j = [], 0
+    while j < len(idx_all):
+        if tim[idx_all[j]]: j += 1; continue
+        k = j
+        while k < len(idx_all) and not tim[idx_all[k]]: k += 1
+        out.append((j, k)); j = k
+    return out
+for _ in range(400):
+    changed = False
+    for j, k in runs():
+        if j == 0 or k >= len(idx_all): continue
+        t1, t2 = tim[idx_all[j - 1]][1], tim[idx_all[k]][0]
+        chars = sum(len(stoks[idx_all[x]][1]) + 1 for x in range(j, k))
+        if chars / max(0.05, t2 - t1) <= 22: continue
+        # release the anchor on the side whose own neighbour is unmatched (an isolated match), after first, then before
+        for a in (k, j - 1):
+            nb = a + 1 if a == k else a - 1
+            if 0 <= nb < len(idx_all) and not tim[idx_all[nb]] or (0 <= nb < len(idx_all) and a == k and k + 1 < len(idx_all) and tim[idx_all[k + 1]] and abs(tim[idx_all[k + 1]][0] - tim[idx_all[k]][0]) > 2.5):
+                tim[idx_all[a]] = None; changed = True; break
+        else:
+            tim[idx_all[k]] = None; changed = True
+        break
+    if not changed: break
+known = [i for i in idx_all if tim[i]]
 # runs of unmatched words (whisper skipped or misheard them) share the gap between their matched neighbours by length
 j = 0
 while j < len(idx_all):
@@ -122,7 +151,7 @@ def digits(tokens):
             nxt = re.sub(r'[^a-z]', '', tokens[j][0].lower()) if j < len(tokens) else ''
             last = tokens[j - 1][0]; trail = re.search(r'[,.;:!?\'"’)]*$', last).group(0)
             if v >= 10 or dec or nxt in UNITWORDS:
-                s = f'{v:,}' if v >= 10000 else str(v)
+                s = f'{v:,}' if v >= 1000 else str(v)
                 out.append((s + dec + trail, tokens[i][1], tokens[j - 1][2])); i = j; continue
         out.append(tokens[i]); i += 1
     # "per cent" / "percent" after a digit -> %
