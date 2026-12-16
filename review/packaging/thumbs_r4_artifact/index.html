@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawn thumbnails, round 4</title>
+<meta name="claude:search" content="A review page of YouTube thumbnail options for a documentary about the next fifteen years of AI. Four thumbnails show a gold coin flipping from a skull side to a hand-and-sphere side over a sunrise, in front of two colour-graded photo collages of bad and good futures, each in a different modern typeface. It also lists title options and the images still missing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#0d0a10);--ink:light-dark(#1b1420,#f3ebe0);--mut:light-dark(#6b5d66,#b3a5ad);--acc:#e0893a;--card:light-dark(#fff,#18121c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:radial-gradient(120% 140% at 60% 120%,#ff9a4a 0%,#7a2a46 38%,#120a1a 72%);color:#fbf3e4;padding:28px 16px 34px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font:700 clamp(32px,5vw,50px)/1.05 Sora,sans-serif;margin:0 0 10px}
+h2{font:700 26px/1.15 Sora,sans-serif;margin:34px 0 12px}
+p{max-width:70ch}
+.hero img{width:100%;border-radius:10px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45);margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+figure{margin:0;background:var(--card);border-radius:10px;overflow:hidden}
+figure img{width:100%;display:block}
+figcaption{padding:12px 14px 16px;font-size:15px}
+figcaption b{font-family:Sora,sans-serif}
+.phone{background:#0f0f0f;border-radius:10px;padding:10px}.phone img{width:100%;display:block}
+ol li,ul li{margin:6px 0}
+.pick{color:var(--acc);font-weight:600}
+footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
+</style></head><body>
+<header><div class="w">
+<h1>The coin lands heads at dawn</h1>
+<p>Round 4: one real coin toss from tails to heads, over two graded collages: the worst case on the left in dark pre-dawn violet and ember, and the best case on the right in warm dawn gold. The Earth's limb and sunrise sit beneath it, with modern type that stays clean.</p>
+<div class="hero"><img src="v10a_sora.jpg" alt="Thumbnail: THE DAWN OF THE SUPERINTELLIGENCE ERA in Sora, a coin flipping from a skull face to a gold hand-and-sphere face over a sunrise, with a dark bomb-and-jets collage on the left and a warm baby-and-classroom collage on the right"></div>
+<p class="pick" style="color:#ffd8a0">Launch pick: A (Sora). It reads cleanly at phone size, and the type feels current without being techy.</p>
+</div></header>
+<main class="w">
+<h2>Four typefaces, same picture</h2>
+<div class="grid" id="opts"></div>
+<h2>At phone size</h2>
+<div class="phone"><img src="phone.jpg" alt="The four options at 168 px wide on a dark feed"></div>
+<h2>Title</h2>
+<ol>
+<li><b>I Ran Our AI Future Thousands of Times. Here's the Good One.</b> Launch title. The thumbnail names the era, the title gives the method and the payoff.</li>
+<li>Humanity's Coin Flip: How AI Could Go Right by 2040</li>
+<li>AI Could Go Either Way. I Simulated the Way It Goes Well.</li>
+</ol>
+<h2>What would make the collages stronger</h2>
+<p>The bad side has the bomb but no image that says "AI went wrong". The good side has people but no image of a better world. Eight Midjourney prompts to fill these gaps are in <code>review/packaging/thumb_collage_prompts.md</code>:</p>
+<ul><li>Worst case: a machine takeover (an ember-lit data hall), war from the air, a surveillance state, and work gone.</li>
+<li>Best case: a better city at sunrise, medicine that works, children's future, and time back.</li></ul>
+<h2>Earlier options still in play</h2>
+<div class="grid" id="old"></div>
+<footer>Everything here comes from the film: section frames, Geoff's Midjourney solar still, and the coin model rendered in Blender. The typefaces are Sora, Space Grotesk, Outfit and Unbounded, all under the SIL Open Font License.</footer>
+</main>
+<script>{
+const opts=[['v10a_sora','A. Sora','Geometric and calm. A light, widely spaced frame around one heavy word lit from below by the dawn.'],
+['v10b_grotesk','B. Space Grotesk','Engineered and tight, with gold above. The most technical of the four, which suits a simulation film.'],
+['v10c_outfit','C. Outfit','SUPER in light type against INTELLIGENCE in heavy type, so the word reads as two ideas.'],
+['v10d_unbounded','D. Unbounded','Wide and confident, with ERA set heavy on its own line. The boldest at a distance.']];
+const old=[['tf2_toss_rising','Toss rising (round 3)','The same toss climbing off the Earth, with no collage.'],['t15_her_2040','Her world 2040 (round 3)','No coin, a face and a date. Worth testing against A later.']];
+const f=a=>a.map(([s,t,d])=>`<figure><img src="${s}.jpg" alt="${t}"><figcaption><b>${t}</b><br>${d}</figcaption></figure>`).join('');
+document.getElementById('opts').innerHTML=f(opts);document.getElementById('old').innerHTML=f(old);
+}</script>
+</body></html>
