@@ -30,6 +30,11 @@ const BS: [number, number][] = [[1.0, 0.55], [1.04, 0.6], [1.09, 0.95], [1.15, 0
 const CRAFT_AU = 650;
 const LANDMARKS: [number, string][] = [[1, "Earth's orbit · 1 AU"], [30.1, 'Neptune · 30 AU'], [173, 'Voyager 1 · ~173 AU, the farthest probe']];
 const STEPS = [0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200];
+// v8 QA F19: the tick step no longer switches in one frame. When a finer step drops below 150 px the coarser one takes over
+// with a cross-fade: the finer ticks fade out as their spacing shrinks 150 -> 100 px while the coarser ticks fade in.
+const rulerSteps = (s: number) => { const i = STEPS.findIndex((v) => v * s >= 150); const step = i < 0 ? 200 : STEPS[i];
+  const fine = i > 0 ? STEPS[i - 1] : 0, fineA = fine ? smooth(u01(fine * s, 100, 150)) : 0; return {step, fine, fineA, coarseA: 1 - fineA}; };
+const tickLabel = (k: number, st: number) => (st >= 1 ? (k * st).toLocaleString('en-GB') : (k * st).toFixed((String(st).split('.')[1] || '').length));
 const fmtAU = (v: number) => (v >= 1 ? v.toLocaleString('en-GB') : v.toFixed(v < 0.01 ? 3 : v < 0.1 ? 2 : 1));
 export const LENS_TIMES = (at: number) => {
   const scope = cueAfter('L143', ['telescope'], at - 0.5, at + 2.4, true);
@@ -81,14 +86,17 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
     if (craft > 0) { const cx = X(CRAFT_AU); ctx.globalAlpha = craft; ctx.fillStyle = '#DDE4EC'; ctx.fillRect(cx - 7, SY - 30, 14, 14);
       ctx.strokeStyle = '#DDE4EC'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, SY - 16); ctx.lineTo(cx, SY - 6); ctx.stroke(); ctx.globalAlpha = 1; }
     // the ruler: distance from the Sun along the axis, linear in every frame
-    const RY = 760, step = STEPS.find((v) => v * s >= 150) ?? 200;
+    const RY = 760, rs = rulerSteps(s);
     ctx.strokeStyle = 'rgba(245,230,222,0.55)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(SX, RY); ctx.lineTo(W - 40, RY); ctx.stroke();
-    for (let k = 0; SX + k * step * s < W - 40; k++) { const x = SX + k * step * s; ctx.beginPath(); ctx.moveTo(x, RY - 6); ctx.lineTo(x, RY + 6); ctx.stroke(); }
+    ([[rs.step, rs.coarseA], [rs.fine, rs.fineA]] as const).forEach(([st, al]) => { if (!st || al <= 0.005) return; ctx.globalAlpha = al;
+      for (let k = 0; SX + k * st * s < W - 40; k++) { const x = SX + k * st * s; ctx.beginPath(); ctx.moveTo(x, RY - 6); ctx.lineTo(x, RY + 6); ctx.stroke(); } });
+    ctx.globalAlpha = 1;
     LANDMARKS.forEach(([au]) => { const x = X(au); if (x < SX + 30 || x > W - 40) return; ctx.strokeStyle = STEEL; ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.moveTo(x, RY - 18); ctx.lineTo(x, RY); ctx.stroke(); ctx.globalAlpha = 1; });
   }, [t]);
-  const RY = 760, step = STEPS.find((v) => v * s >= 150) ?? 200;
+  const RY = 760, rs = rulerSteps(s);
   const ticks: React.ReactNode[] = [];
-  for (let k = 1; SX + k * step * s < W - 90; k++) ticks.push(<Lab key={k} x={SX + k * step * s} y={RY + 12} t={step >= 1 ? (k * step).toLocaleString('en-GB') : (k * step).toFixed((String(step).split('.')[1] || '').length)} size={17} mono c={MIST} center />);
+  ([[rs.step, rs.coarseA, 'c'], [rs.fine, rs.fineA, 'f']] as const).forEach(([st, al, tag]) => { if (!st || al <= 0.005) return;
+    for (let k = 1; SX + k * st * s < W - 90; k++) ticks.push(<Lab key={tag + k} x={SX + k * st * s} y={RY + 12} t={tickLabel(k, st)} size={17} mono c={MIST} center o={al} />); });
   const o0 = fade(t, at + 0.3, at + 0.8);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}
     <div style={{opacity: o0}}>{ticks}<Lab x={W - 40} y={RY + 36} t="AU from the Sun" size={17} mono c={MIST} right /></div>
