@@ -361,7 +361,7 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   // ---- the intro: one strand at a time, with plain labels under its start and the people who made progress on it
   const block = (th: Th, name: string, nameOn: number, posedOn: number, countOn: number) => {
     const o = introOn; if (o <= 0 || nameOn <= 0) return;
-    const [ya, yb] = span(th, t), x = X(Math.max(th.year!, Math.min(ya, TE))), y = SY(FLAT_Y.get(th)!), sx = SX(x);
+    const [ya, yb] = span(th, t), x = X(ya === Infinity ? th.year! : Math.max(th.year!, Math.min(ya, TE))), y = SY(FLAT_Y.get(th)!), sx = SX(x);
     ctx.fillStyle = rgba(PAPER, o * nameOn * 0.5); ctx.fillRect(sx - 0.5, y + 12, 1, 22);
     text(ctx, name, sx - 2, y + 70, TY.body, PAPER, o * nameOn, {w: 600});
     text(ctx, `posed ${th.year}`, sx - 2, y + 108, TY.label, STEEL_L, o * posedOn, {mono: true});
