@@ -1,0 +1,194 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 540
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Alignment, MarginL, MarginR, MarginV, BorderStyle, Outline, Shadow
+Style: Top,DejaVu Sans,20,&H00FFFF00,&H00000000,&H80000000,1,7,12,12,10,3,1,0
+Style: Sub,DejaVu Sans,18,&H00FFFFFF,&H00000000,&H80000000,0,2,40,40,14,3,1,0
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.00,0:01:45.87,Top,,0,0,0,,3-01
+Dialogue: 0,0:01:45.87,0:01:53.83,Top,,0,0,0,,3-02
+Dialogue: 0,0:01:53.83,0:02:13.50,Top,,0,0,0,,3-03
+Dialogue: 0,0:02:13.50,0:02:28.46,Top,,0,0,0,,3-04
+Dialogue: 0,0:02:28.46,0:02:39.79,Top,,0,0,0,,3-05
+Dialogue: 0,0:02:39.79,0:02:51.54,Top,,0,0,0,,3-06
+Dialogue: 0,0:02:51.54,0:03:42.08,Top,,0,0,0,,3-07
+Dialogue: 0,0:03:42.08,0:03:45.25,Top,,0,0,0,,3-08
+Dialogue: 0,0:03:45.25,0:03:52.92,Top,,0,0,0,,3-09
+Dialogue: 0,0:03:52.92,0:04:05.50,Top,,0,0,0,,3-10
+Dialogue: 0,0:04:05.50,0:04:08.25,Top,,0,0,0,,3-11
+Dialogue: 0,0:04:08.25,0:04:11.42,Top,,0,0,0,,3-12
+Dialogue: 0,0:04:11.42,0:04:13.00,Top,,0,0,0,,3-13
+Dialogue: 0,0:04:13.00,0:04:16.50,Top,,0,0,0,,3-14
+Dialogue: 0,0:04:16.50,0:04:25.08,Top,,0,0,0,,3-15
+Dialogue: 0,0:04:25.08,0:04:33.12,Top,,0,0,0,,3-16
+Dialogue: 0,0:04:33.12,0:04:38.71,Top,,0,0,0,,3-17
+Dialogue: 0,0:04:38.71,0:04:41.00,Top,,0,0,0,,3-18
+Dialogue: 0,0:04:41.00,0:04:53.71,Top,,0,0,0,,3-19
+Dialogue: 0,0:04:53.71,0:05:05.25,Top,,0,0,0,,3-20
+Dialogue: 0,0:05:05.25,0:05:19.58,Top,,0,0,0,,3-21
+Dialogue: 0,0:05:19.58,0:05:24.33,Top,,0,0,0,,3-22
+Dialogue: 0,0:05:24.33,0:05:43.08,Top,,0,0,0,,3-23
+Dialogue: 0,0:05:43.08,0:05:48.33,Top,,0,0,0,,3-24
+Dialogue: 0,0:05:48.33,0:05:49.83,Top,,0,0,0,,3-25
+Dialogue: 0,0:05:49.83,0:05:51.62,Top,,0,0,0,,3-26
+Dialogue: 0,0:05:51.62,0:05:54.96,Top,,0,0,0,,3-27
+Dialogue: 0,0:05:54.96,0:06:02.29,Top,,0,0,0,,3-28
+Dialogue: 0,0:06:02.29,0:06:38.00,Top,,0,0,0,,3-29
+Dialogue: 0,0:06:38.00,0:06:40.79,Top,,0,0,0,,3-30
+Dialogue: 0,0:06:40.79,0:07:40.08,Top,,0,0,0,,3-31
+Dialogue: 0,0:07:40.08,0:07:49.00,Top,,0,0,0,,3-32
+Dialogue: 0,0:07:49.00,0:08:01.62,Top,,0,0,0,,3-33
+Dialogue: 0,0:08:01.62,0:08:47.33,Top,,0,0,0,,3-34
+Dialogue: 0,0:00:00.04,0:00:02.06,Sub,,0,0,0,,That’s an enormous supposition.
+Dialogue: 0,0:00:02.14,0:00:06.38,Sub,,0,0,0,,China would have to decide that a guaranteed share beats a race it might win,
+Dialogue: 0,0:00:06.46,0:00:09.88,Sub,,0,0,0,,and every one of these laws would have to pass within a few years.
+Dialogue: 0,0:00:09.96,0:00:13.72,Sub,,0,0,0,,The rest of this film follows one of the simulated runs where they do,
+Dialogue: 0,0:00:13.80,0:00:16.16,Sub,,0,0,0,,and where the luck holds as well.
+Dialogue: 0,0:00:18.28,0:00:21.28,Sub,,0,0,0,,Part Three. The Mind.
+Dialogue: 0,0:00:22.52,0:00:28.14,Sub,,0,0,0,,In the run this film follows, by 2030 machines do far more thinking work
+Dialogue: 0,0:00:28.22,0:00:30.70,Sub,,0,0,0,,than all the people on Earth combined.
+Dialogue: 0,0:00:30.78,0:00:33.26,Sub,,0,0,0,,Science is where that shows first.
+Dialogue: 0,0:00:33.34,0:00:36.88,Sub,,0,0,0,,It has already started in mathematics, where a proof can be checked without
+Dialogue: 0,0:00:36.96,0:00:38.34,Sub,,0,0,0,,a laboratory.
+Dialogue: 0,0:00:38.42,0:00:42.72,Sub,,0,0,0,,In November 2026 Levent Alpöge, a mathematician at Anthropic,
+Dialogue: 0,0:00:42.80,0:00:47.12,Sub,,0,0,0,,released a proof of the Riemann hypothesis, written with Claude.
+Dialogue: 0,0:00:47.20,0:00:50.56,Sub,,0,0,0,,The question, about how prime numbers are spread along the number line,
+Dialogue: 0,0:00:50.64,0:00:53.88,Sub,,0,0,0,,had been open since 1859.
+Dialogue: 0,0:00:53.96,0:00:57.14,Sub,,0,0,0,,The proof runs to 17 million lines of Lean,
+Dialogue: 0,0:00:57.22,0:00:59.58,Sub,,0,0,0,,a language for proofs that a computer can check,
+Dialogue: 0,0:00:59.66,0:01:03.72,Sub,,0,0,0,,and the groups behind Lean and its maths library confirmed it within a day.
+Dialogue: 0,0:01:03.80,0:01:08.42,Sub,,0,0,0,,5 days later, another team rewrote it in 76,000 lines.
+Dialogue: 0,0:01:08.50,0:01:13.88,Sub,,0,0,0,,Alpöge says he is still working to absorb the mathematics it draws on.
+Dialogue: 0,0:01:14.60,0:01:18.72,Sub,,0,0,0,,The researcher Damon Binder tracks the 300 most-studied open problems
+Dialogue: 0,0:01:18.80,0:01:23.82,Sub,,0,0,0,,in mathematics, and in a normal year about 1% of them get solved.
+Dialogue: 0,0:01:23.90,0:01:28.34,Sub,,0,0,0,,Since May 2026, almost a third of them have fallen.
+Dialogue: 0,0:01:28.42,0:01:30.84,Sub,,0,0,0,,That includes 32 of the top hundred,
+Dialogue: 0,0:01:30.92,0:01:34.68,Sub,,0,0,0,,more than the previous three decades managed combined.
+Dialogue: 0,0:01:34.76,0:01:38.30,Sub,,0,0,0,,Binder estimates the problems solved would have taken human mathematicians
+Dialogue: 0,0:01:38.38,0:01:44.10,Sub,,0,0,0,,between 47,000 researcher-years of work.
+Dialogue: 0,0:01:44.18,0:01:45.92,Sub,,0,0,0,,Most science can’t be done on paper,
+Dialogue: 0,0:01:46.00,0:01:50.84,Sub,,0,0,0,,so next come laboratories where robots run experiments around the clock
+Dialogue: 0,0:01:50.92,0:01:53.76,Sub,,0,0,0,,and an AI decides what to try next.
+Dialogue: 0,0:01:53.84,0:01:58.10,Sub,,0,0,0,,By around 2030, materials can be designed backwards.
+Dialogue: 0,0:01:58.18,0:02:02.84,Sub,,0,0,0,,You specify the property you want and the AI works out a structure that has it.
+Dialogue: 0,0:02:02.92,0:02:05.94,Sub,,0,0,0,,The early targets include batteries that store more energy,
+Dialogue: 0,0:02:06.02,0:02:10.32,Sub,,0,0,0,,magnets without rare earths, membranes that filter water cheaply and alloys
+Dialogue: 0,0:02:10.40,0:02:13.38,Sub,,0,0,0,,that keep their strength inside a fusion reactor.
+Dialogue: 0,0:02:13.46,0:02:17.90,Sub,,0,0,0,,In 2029 come the first quantum computers that correct their own errors well
+Dialogue: 0,0:02:17.98,0:02:20.58,Sub,,0,0,0,,enough to run long calculations.
+Dialogue: 0,0:02:20.66,0:02:25.02,Sub,,0,0,0,,Machines 10 times larger follow, and their first job is simulating the chemistry
+Dialogue: 0,0:02:25.10,0:02:28.08,Sub,,0,0,0,,and materials that ordinary computers can’t.
+Dialogue: 0,0:02:28.16,0:02:31.44,Sub,,0,0,0,,Among the first results are AI-designed catalysts,
+Dialogue: 0,0:02:31.52,0:02:34.26,Sub,,0,0,0,,the materials that make chemical reactions go faster,
+Dialogue: 0,0:02:34.34,0:02:37.74,Sub,,0,0,0,,which start replacing the platinum and other rare metals that industry depends
+Dialogue: 0,0:02:37.82,0:02:39.32,Sub,,0,0,0,,on.
+Dialogue: 0,0:02:39.40,0:02:44.98,Sub,,0,0,0,,Biology gets its version in the early 2030s with a predictive virtual cell,
+Dialogue: 0,0:02:45.06,0:02:49.26,Sub,,0,0,0,,a simulation accurate enough to show what a drug will do inside a living cell
+Dialogue: 0,0:02:49.34,0:02:51.42,Sub,,0,0,0,,before anyone makes it.
+Dialogue: 0,0:02:51.50,0:02:55.26,Sub,,0,0,0,,Today fewer than three in 10 drugs that reach the middle stage of clinical
+Dialogue: 0,0:02:55.34,0:02:57.02,Sub,,0,0,0,,trials succeed.
+Dialogue: 0,0:02:57.10,0:03:00.62,Sub,,0,0,0,,Most fail because the drug doesn’t do what its designers expected inside
+Dialogue: 0,0:03:00.70,0:03:01.88,Sub,,0,0,0,,the body.
+Dialogue: 0,0:03:01.96,0:03:04.76,Sub,,0,0,0,,A virtual cell catches most of those failures on a computer,
+Dialogue: 0,0:03:04.84,0:03:10.00,Sub,,0,0,0,,before a single patient is dosed, and the success rate rises to about 45%.
+Dialogue: 0,0:03:10.08,0:03:14.50,Sub,,0,0,0,,That means about half again as many new medicines come out of the same number
+Dialogue: 0,0:03:14.58,0:03:15.98,Sub,,0,0,0,,of trials.
+Dialogue: 0,0:03:16.06,0:03:19.96,Sub,,0,0,0,,It rises no further because some drugs fail on effects that only show up across
+Dialogue: 0,0:03:20.04,0:03:22.94,Sub,,0,0,0,,a whole body, such as an immune reaction.
+Dialogue: 0,0:03:23.02,0:03:25.14,Sub,,0,0,0,,Fewer failed trials means cheaper medicine,
+Dialogue: 0,0:03:25.22,0:03:29.62,Sub,,0,0,0,,because every approved drug carries the cost of the ones that failed.
+Dialogue: 0,0:03:30.44,0:03:32.82,Sub,,0,0,0,,The brain gets a map of its own.
+Dialogue: 0,0:03:32.90,0:03:35.36,Sub,,0,0,0,,Every cell type in the human brain is catalogued,
+Dialogue: 0,0:03:35.44,0:03:39.06,Sub,,0,0,0,,which gives researchers working on dementia and depression a much deeper
+Dialogue: 0,0:03:39.14,0:03:41.94,Sub,,0,0,0,,understanding of the organ they’re trying to repair.
+Dialogue: 0,0:03:42.02,0:03:46.03,Sub,,0,0,0,,Brain implants that restore lost speech, and ones that have let a few paralysed
+Dialogue: 0,0:03:46.12,0:03:48.64,Sub,,0,0,0,,people walk again, already exist.
+Dialogue: 0,0:03:48.72,0:03:51.40,Sub,,0,0,0,,In the 2030s they become routine.
+Dialogue: 0,0:03:52.76,0:03:56.84,Sub,,0,0,0,,Malaria kills around 600,000 people a year.
+Dialogue: 0,0:03:56.92,0:04:01.44,Sub,,0,0,0,,A single-dose cure arrives around 2030, and, on current forecasts,
+Dialogue: 0,0:04:01.52,0:04:05.30,Sub,,0,0,0,,a vaccine that’s about 90% effective a few years later.
+Dialogue: 0,0:04:05.38,0:04:09.14,Sub,,0,0,0,,Projects like Debug have shown you can raise mosquitoes by the million,
+Dialogue: 0,0:04:09.22,0:04:12.52,Sub,,0,0,0,,sort out the males with machine vision and release males that produce no
+Dialogue: 0,0:04:12.60,0:04:16.42,Sub,,0,0,0,,offspring, so the population shrinks with every generation.
+Dialogue: 0,0:04:16.50,0:04:20.30,Sub,,0,0,0,,Aimed at the mosquitoes that carry malaria and run by AI from rearing
+Dialogue: 0,0:04:20.38,0:04:24.98,Sub,,0,0,0,,to release, the method pushes the disease back one region at a time.
+Dialogue: 0,0:04:25.06,0:04:28.62,Sub,,0,0,0,,Gene drives, which spread a trait through a whole wild population,
+Dialogue: 0,0:04:28.70,0:04:33.18,Sub,,0,0,0,,wait until designs that limit themselves or can be reversed have been proven.
+Dialogue: 0,0:04:33.26,0:04:35.60,Sub,,0,0,0,,Because most of those deaths are of small children,
+Dialogue: 0,0:04:35.68,0:04:39.52,Sub,,0,0,0,,every region cleared shows up within a few years as more children reaching
+Dialogue: 0,0:04:39.60,0:04:40.90,Sub,,0,0,0,,school age.
+Dialogue: 0,0:04:40.98,0:04:45.38,Sub,,0,0,0,,Tuberculosis follows in the early 2030s, with a cure that takes one or 2 months
+Dialogue: 0,0:04:45.46,0:04:50.06,Sub,,0,0,0,,instead of four to six, followed by a universal flu vaccine and the first new
+Dialogue: 0,0:04:50.14,0:04:52.74,Sub,,0,0,0,,classes of antibiotics in decades.
+Dialogue: 0,0:04:53.80,0:04:56.56,Sub,,0,0,0,,Ordinary care changes even more.
+Dialogue: 0,0:04:56.64,0:04:59.26,Sub,,0,0,0,,The world is short around 11 million health workers,
+Dialogue: 0,0:04:59.34,0:05:03.26,Sub,,0,0,0,,so most people get a few rushed minutes with a doctor who has a waiting room
+Dialogue: 0,0:05:03.34,0:05:04.94,Sub,,0,0,0,,full of other patients.
+Dialogue: 0,0:05:05.02,0:05:09.82,Sub,,0,0,0,,By 2030, anyone with a phone also has access to advanced telehealth,
+Dialogue: 0,0:05:09.90,0:05:14.00,Sub,,0,0,0,,something like a team of world-class specialists with unlimited time.
+Dialogue: 0,0:05:14.08,0:05:17.26,Sub,,0,0,0,,They’ve read the whole medical literature and remember every detail
+Dialogue: 0,0:05:17.34,0:05:18.90,Sub,,0,0,0,,of a person’s history.
+Dialogue: 0,0:05:18.98,0:05:21.88,Sub,,0,0,0,,They’re also there at three in the morning, in any language,
+Dialogue: 0,0:05:21.96,0:05:24.16,Sub,,0,0,0,,when a child’s fever won’t come down.
+Dialogue: 0,0:05:24.24,0:05:28.46,Sub,,0,0,0,,By the mid-2030s, anyone who wants one can wear a small sensor that tracks
+Dialogue: 0,0:05:28.54,0:05:32.26,Sub,,0,0,0,,their health continuously and flags trouble months before it would have shown up
+Dialogue: 0,0:05:32.34,0:05:33.62,Sub,,0,0,0,,at an appointment.
+Dialogue: 0,0:05:33.70,0:05:37.40,Sub,,0,0,0,,Sensors that read the genetic material in sewage and airport air around
+Dialogue: 0,0:05:37.48,0:05:41.80,Sub,,0,0,0,,the world spot a never-before-seen virus or bacterium within a week of the first
+Dialogue: 0,0:05:41.88,0:05:42.92,Sub,,0,0,0,,cases.
+Dialogue: 0,0:05:43.00,0:05:47.86,Sub,,0,0,0,,Buildings clean their air the way cities have treated their water for a century.
+Dialogue: 0,0:05:47.94,0:05:51.64,Sub,,0,0,0,,Women were under-studied for most of modern medicine’s history,
+Dialogue: 0,0:05:51.72,0:05:55.00,Sub,,0,0,0,,and the conditions that mainly affect them were under-funded.
+Dialogue: 0,0:05:55.08,0:05:58.72,Sub,,0,0,0,,Endometriosis affects roughly one in 10 women of reproductive age,
+Dialogue: 0,0:05:58.80,0:06:03.22,Sub,,0,0,0,,often with severe pain, and in many countries it still takes seven to 10 years
+Dialogue: 0,0:06:03.30,0:06:04.78,Sub,,0,0,0,,to diagnose.
+Dialogue: 0,0:06:04.86,0:06:08.30,Sub,,0,0,0,,Through those years they’re often told the pain is normal.
+Dialogue: 0,0:06:08.38,0:06:11.20,Sub,,0,0,0,,With an AI that takes those symptoms seriously at the first visit,
+Dialogue: 0,0:06:11.28,0:06:16.52,Sub,,0,0,0,,and biological models built on women’s own data, that wait falls to months.
+Dialogue: 0,0:06:16.60,0:06:20.62,Sub,,0,0,0,,Cervical cancer kills around 350,000 women a year,
+Dialogue: 0,0:06:20.70,0:06:23.48,Sub,,0,0,0,,nearly all in poorer countries, and with vaccination,
+Dialogue: 0,0:06:23.56,0:06:28.30,Sub,,0,0,0,,screening and treatment those deaths fall steeply through the 2030s.
+Dialogue: 0,0:06:28.38,0:06:31.32,Sub,,0,0,0,,Heart disease and stroke are the biggest killers,
+Dialogue: 0,0:06:31.40,0:06:36.08,Sub,,0,0,0,,taking about 16 million lives a year, and much of that traces back to high blood
+Dialogue: 0,0:06:36.16,0:06:37.14,Sub,,0,0,0,,pressure.
+Dialogue: 0,0:06:37.22,0:06:40.82,Sub,,0,0,0,,Affordable medicines we already have could control it.
+Dialogue: 0,0:06:40.90,0:06:45.08,Sub,,0,0,0,,Today it is under control for only about one person in five.
+Dialogue: 0,0:06:45.16,0:06:49.32,Sub,,0,0,0,,By the mid-2030s, better care systems get it under control for half the people
+Dialogue: 0,0:06:49.40,0:06:51.20,Sub,,0,0,0,,who have it.
+Dialogue: 0,0:06:51.28,0:06:55.96,Sub,,0,0,0,,Around 2032 a single gene edit lowers a person’s cholesterol for the rest
+Dialogue: 0,0:06:56.04,0:06:57.34,Sub,,0,0,0,,of their life.
+Dialogue: 0,0:06:57.42,0:07:01.14,Sub,,0,0,0,,Alzheimer’s is caught by a blood test years before the first symptom and stopped
+Dialogue: 0,0:07:01.22,0:07:02.20,Sub,,0,0,0,,there.
+Dialogue: 0,0:07:02.28,0:07:06.26,Sub,,0,0,0,,People with type one diabetes receive lab-grown insulin cells that need no
+Dialogue: 0,0:07:06.34,0:07:10.54,Sub,,0,0,0,,immune-suppressing drugs, and damaged hearts are regrown.
+Dialogue: 0,0:07:10.62,0:07:13.70,Sub,,0,0,0,,HIV gets a functional cure in the late 2030s,
+Dialogue: 0,0:07:13.78,0:07:19.56,Sub,,0,0,0,,and by 2040 there are drugs that stop cancer before it becomes a tumour.
+Dialogue: 0,0:07:19.64,0:07:24.16,Sub,,0,0,0,,Adding up those forecasts, by the end of 2040 about five and a half million
+Dialogue: 0,0:07:24.24,0:07:27.70,Sub,,0,0,0,,people a year who would otherwise have died are alive,
+Dialogue: 0,0:07:27.78,0:07:32.42,Sub,,0,0,0,,and over the whole period something like 37 million deaths are averted.
+Dialogue: 0,0:07:32.50,0:07:36.38,Sub,,0,0,0,,Global life expectancy is three to 4 years higher than today,
+Dialogue: 0,0:07:36.46,0:07:39.84,Sub,,0,0,0,,about a year more than the world was already on course for.
+Dialogue: 0,0:07:39.92,0:07:43.00,Sub,,0,0,0,,Where it is lowest, the gain is several times that,
+Dialogue: 0,0:07:43.08,0:07:47.82,Sub,,0,0,0,,because people there still die young of diseases we already know how to beat.
+Dialogue: 0,0:07:47.90,0:07:51.04,Sub,,0,0,0,,Ageing is the longer project.
+Dialogue: 0,0:07:51.12,0:07:55.78,Sub,,0,0,0,,Curing cancer outright would add only two or 3 years to average life expectancy,
+Dialogue: 0,0:07:55.86,0:07:57.84,Sub,,0,0,0,,because people then die of something else,
+Dialogue: 0,0:07:57.92,0:08:01.42,Sub,,0,0,0,,so the larger gains come from slowing ageing itself.
+Dialogue: 0,0:08:01.50,0:08:06.26,Sub,,0,0,0,,In very old mice, a gene therapy that resets cells to a younger state has
+Dialogue: 0,0:08:06.34,0:08:08.88,Sub,,0,0,0,,already doubled their remaining lifespan.
+Dialogue: 0,0:08:08.96,0:08:13.74,Sub,,0,0,0,,Therapies like it entered human trials in 2026, starting with eye disease,
+Dialogue: 0,0:08:13.82,0:08:17.90,Sub,,0,0,0,,and whole-body rejuvenation trials follow in the mid-2030s.
+Dialogue: 0,0:08:17.98,0:08:22.60,Sub,,0,0,0,,Slowing human ageing by a quarter would add something like 15 years of life,
+Dialogue: 0,0:08:22.68,0:08:26.46,Sub,,0,0,0,,most of them healthy, though for most people alive today that payoff arrives
+Dialogue: 0,0:08:26.54,0:08:28.98,Sub,,0,0,0,,after 2040.
+Dialogue: 0,0:08:29.06,0:08:31.98,Sub,,0,0,0,,None of these cures arrives on its own.
+Dialogue: 0,0:08:32.06,0:08:36.22,Sub,,0,0,0,,They come in the runs where the agreements were made before 2030.
+Dialogue: 0,0:08:38.76,0:08:40.02,Sub,,0,0,0,,Part Four.
+Dialogue: 0,0:08:40.10,0:08:41.30,Sub,,0,0,0,,The Engine.
+Dialogue: 0,0:08:43.04,0:08:47.28,Sub,,0,0,0,,Through the 2030s, the limit on AI is electricity,
+Dialogue: 0,0:00:00.00,0:00:02.00,Top,,0,0,0,,Part Three · 2-pop at 0.000 s · picture starts at 2.000 s

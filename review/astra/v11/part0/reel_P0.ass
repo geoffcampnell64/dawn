@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 540
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Alignment, MarginL, MarginR, MarginV, BorderStyle, Outline, Shadow
+Style: Top,DejaVu Sans,20,&H00FFFF00,&H00000000,&H80000000,1,7,12,12,10,3,1,0
+Style: Sub,DejaVu Sans,18,&H00FFFFFF,&H00000000,&H80000000,0,2,40,40,14,3,1,0
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.00,0:00:12.50,Top,,0,0,0,,0-01
+Dialogue: 0,0:00:12.50,0:00:14.88,Top,,0,0,0,,0-02
+Dialogue: 0,0:00:14.88,0:00:18.71,Top,,0,0,0,,0-03
+Dialogue: 0,0:00:18.71,0:00:22.42,Top,,0,0,0,,0-04
+Dialogue: 0,0:00:22.42,0:00:26.08,Top,,0,0,0,,0-05
+Dialogue: 0,0:00:26.08,0:00:37.21,Top,,0,0,0,,0-06
+Dialogue: 0,0:00:37.21,0:00:38.88,Top,,0,0,0,,0-07
+Dialogue: 0,0:00:38.88,0:00:40.54,Top,,0,0,0,,0-08
+Dialogue: 0,0:00:10.18,0:00:14.96,Sub,,0,0,0,,By late 2028, machines will likely be doing more of the world’s thinking work
+Dialogue: 0,0:00:15.04,0:00:17.82,Sub,,0,0,0,,than every person on Earth combined.
+Dialogue: 0,0:00:17.90,0:00:22.36,Sub,,0,0,0,,A decade or so after that, they will be doing more of its physical work as well.
+Dialogue: 0,0:00:22.44,0:00:25.46,Sub,,0,0,0,,Several of the researchers who have studied this the longest put the chance
+Dialogue: 0,0:00:25.54,0:00:28.52,Sub,,0,0,0,,of it going badly wrong at around a coin flip.
+Dialogue: 0,0:00:28.60,0:00:33.54,Sub,,0,0,0,,Will we still have a say in which way it lands, once it reaches our own lives?
+Dialogue: 0,0:00:33.62,0:00:36.62,Sub,,0,0,0,,This film follows the version where people use their voice in time,
+Dialogue: 0,0:00:36.70,0:00:39.04,Sub,,0,0,0,,and it lands in our favour.
+Dialogue: 0,0:00:00.00,0:00:02.00,Top,,0,0,0,,Cold open · 2-pop at 0.000 s · picture starts at 2.000 s

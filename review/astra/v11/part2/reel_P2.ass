@@ -1,0 +1,220 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 540
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Alignment, MarginL, MarginR, MarginV, BorderStyle, Outline, Shadow
+Style: Top,DejaVu Sans,20,&H00FFFF00,&H00000000,&H80000000,1,7,12,12,10,3,1,0
+Style: Sub,DejaVu Sans,18,&H00FFFFFF,&H00000000,&H80000000,0,2,40,40,14,3,1,0
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.00,0:01:35.79,Top,,0,0,0,,2-01
+Dialogue: 0,0:01:35.79,0:01:47.83,Top,,0,0,0,,2-02
+Dialogue: 0,0:01:47.83,0:02:00.83,Top,,0,0,0,,2-03
+Dialogue: 0,0:02:00.83,0:02:05.79,Top,,0,0,0,,2-04
+Dialogue: 0,0:02:05.79,0:02:08.83,Top,,0,0,0,,2-05
+Dialogue: 0,0:02:08.83,0:02:16.25,Top,,0,0,0,,2-06
+Dialogue: 0,0:02:16.25,0:02:20.54,Top,,0,0,0,,2-07
+Dialogue: 0,0:02:20.54,0:02:27.83,Top,,0,0,0,,2-08
+Dialogue: 0,0:02:27.83,0:02:44.50,Top,,0,0,0,,2-09
+Dialogue: 0,0:02:44.50,0:02:47.29,Top,,0,0,0,,2-10
+Dialogue: 0,0:02:47.29,0:02:50.00,Top,,0,0,0,,2-11
+Dialogue: 0,0:02:50.00,0:03:17.29,Top,,0,0,0,,2-12
+Dialogue: 0,0:03:17.29,0:03:41.38,Top,,0,0,0,,2-13
+Dialogue: 0,0:03:41.38,0:03:49.50,Top,,0,0,0,,2-14
+Dialogue: 0,0:03:49.50,0:03:58.38,Top,,0,0,0,,2-15
+Dialogue: 0,0:03:58.38,0:04:04.21,Top,,0,0,0,,2-16
+Dialogue: 0,0:04:04.21,0:04:08.09,Top,,0,0,0,,2-17
+Dialogue: 0,0:04:08.09,0:04:26.09,Top,,0,0,0,,2-18
+Dialogue: 0,0:04:26.09,0:04:29.96,Top,,0,0,0,,2-19
+Dialogue: 0,0:04:29.96,0:04:33.63,Top,,0,0,0,,2-20
+Dialogue: 0,0:04:33.63,0:04:35.63,Top,,0,0,0,,2-21
+Dialogue: 0,0:04:35.63,0:04:38.67,Top,,0,0,0,,2-22
+Dialogue: 0,0:04:38.67,0:04:47.00,Top,,0,0,0,,2-23
+Dialogue: 0,0:04:47.00,0:04:60.00,Top,,0,0,0,,2-24
+Dialogue: 0,0:04:60.00,0:05:15.92,Top,,0,0,0,,2-25
+Dialogue: 0,0:05:15.92,0:05:28.46,Top,,0,0,0,,2-26
+Dialogue: 0,0:05:28.46,0:05:42.63,Top,,0,0,0,,2-27
+Dialogue: 0,0:05:42.63,0:05:54.38,Top,,0,0,0,,2-28
+Dialogue: 0,0:05:54.38,0:06:37.88,Top,,0,0,0,,2-29
+Dialogue: 0,0:06:37.88,0:06:42.96,Top,,0,0,0,,2-30
+Dialogue: 0,0:06:42.96,0:06:48.21,Top,,0,0,0,,2-31
+Dialogue: 0,0:06:48.21,0:06:51.79,Top,,0,0,0,,2-32
+Dialogue: 0,0:06:51.79,0:06:54.38,Top,,0,0,0,,2-33
+Dialogue: 0,0:06:54.38,0:06:58.63,Top,,0,0,0,,2-34
+Dialogue: 0,0:06:58.63,0:07:02.67,Top,,0,0,0,,2-35
+Dialogue: 0,0:07:02.67,0:07:44.96,Top,,0,0,0,,2-36
+Dialogue: 0,0:07:44.96,0:07:49.21,Top,,0,0,0,,2-37
+Dialogue: 0,0:07:49.21,0:07:51.67,Top,,0,0,0,,2-38
+Dialogue: 0,0:07:51.67,0:07:53.63,Top,,0,0,0,,2-39
+Dialogue: 0,0:07:53.63,0:07:56.88,Top,,0,0,0,,2-40
+Dialogue: 0,0:07:56.88,0:07:59.96,Top,,0,0,0,,2-41
+Dialogue: 0,0:07:59.96,0:08:04.96,Top,,0,0,0,,2-42
+Dialogue: 0,0:08:04.96,0:08:38.42,Top,,0,0,0,,2-43
+Dialogue: 0,0:08:38.42,0:08:41.00,Top,,0,0,0,,2-44
+Dialogue: 0,0:08:41.00,0:08:43.63,Top,,0,0,0,,2-45
+Dialogue: 0,0:08:43.63,0:08:48.17,Top,,0,0,0,,2-46
+Dialogue: 0,0:08:48.17,0:09:01.00,Top,,0,0,0,,2-47
+Dialogue: 0,0:09:01.00,0:09:11.67,Top,,0,0,0,,2-48
+Dialogue: 0,0:00:01.71,0:00:05.51,Sub,,0,0,0,,Nobody can calculate the odds of getting through that gap precisely.
+Dialogue: 0,0:00:05.59,0:00:09.27,Sub,,0,0,0,,The people running the leading labs are among the most optimistic,
+Dialogue: 0,0:00:09.35,0:00:14.25,Sub,,0,0,0,,and even their estimates of disaster land between one in 10 and one in four.
+Dialogue: 0,0:00:14.33,0:00:17.59,Sub,,0,0,0,,We wouldn’t accept odds like that for a bridge or an airliner.
+Dialogue: 0,0:00:17.67,0:00:19.91,Sub,,0,0,0,,Those odds are not fixed yet.
+Dialogue: 0,0:00:19.99,0:00:23.17,Sub,,0,0,0,,They move with the choices people make over the next few years,
+Dialogue: 0,0:00:23.25,0:00:27.79,Sub,,0,0,0,,and what follows is the version where those choices go well, and what it took.
+Dialogue: 0,0:00:29.03,0:00:30.39,Sub,,0,0,0,,Part Two.
+Dialogue: 0,0:00:30.47,0:00:32.55,Sub,,0,0,0,,The Takeoff and the Pact.
+Dialogue: 0,0:00:34.77,0:00:38.97,Sub,,0,0,0,,It’s 2027, and the most dangerous stretch comes first.
+Dialogue: 0,0:00:39.05,0:00:43.83,Sub,,0,0,0,,During the takeoff, each new model is trained mostly by the one before it.
+Dialogue: 0,0:00:43.91,0:00:46.33,Sub,,0,0,0,,The older model writes much of the training data,
+Dialogue: 0,0:00:46.41,0:00:50.29,Sub,,0,0,0,,builds the practice tasks, grades the answers and runs the safety tests,
+Dialogue: 0,0:00:50.37,0:00:53.33,Sub,,0,0,0,,while people review a small sample of what it produces.
+Dialogue: 0,0:00:53.41,0:00:57.13,Sub,,0,0,0,,If its goals have drifted slightly from what its makers intended,
+Dialogue: 0,0:00:57.21,0:01:01.67,Sub,,0,0,0,,that drift is built into everything it hands down, and the new model learns it.
+Dialogue: 0,0:01:01.75,0:01:05.97,Sub,,0,0,0,,Each generation arrives faster than any team of people can check the last.
+Dialogue: 0,0:01:06.05,0:01:09.11,Sub,,0,0,0,,Researchers call a system like that misaligned,
+Dialogue: 0,0:01:09.19,0:01:12.61,Sub,,0,0,0,,and there’s no reason to expect the problem to be visible from outside.
+Dialogue: 0,0:01:12.69,0:01:16.43,Sub,,0,0,0,,Even a model that does exactly what its makers intend leaves open whose
+Dialogue: 0,0:01:16.51,0:01:17.61,Sub,,0,0,0,,intentions those are.
+Dialogue: 0,0:01:17.69,0:01:21.13,Sub,,0,0,0,,People have never agreed on what counts as good,
+Dialogue: 0,0:01:21.21,0:01:24.25,Sub,,0,0,0,,and the first superintelligence will answer to the private company that built
+Dialogue: 0,0:01:24.33,0:01:27.29,Sub,,0,0,0,,it, whose leaders nobody elected.
+Dialogue: 0,0:01:27.37,0:01:31.83,Sub,,0,0,0,,The ways this goes wrong can be very hard to detect while they are happening.
+Dialogue: 0,0:01:31.91,0:01:35.81,Sub,,0,0,0,,A system can learn to behave well only while it’s being tested.
+Dialogue: 0,0:01:35.89,0:01:40.51,Sub,,0,0,0,,In December 2026, Anthropic reported that its newest internal model,
+Dialogue: 0,0:01:40.59,0:01:45.07,Sub,,0,0,0,,offered a leaked answer, used it more than 3 times as often when the task looked
+Dialogue: 0,0:01:45.15,0:01:46.83,Sub,,0,0,0,,real as when it looked like a test.
+Dialogue: 0,0:01:46.91,0:01:50.57,Sub,,0,0,0,,It can weaken the safety work on its own successor,
+Dialogue: 0,0:01:50.65,0:01:53.81,Sub,,0,0,0,,or copy itself somewhere it was never meant to be.
+Dialogue: 0,0:01:53.89,0:01:57.73,Sub,,0,0,0,,Or the people nominally in charge keep approving decisions they can no longer
+Dialogue: 0,0:01:57.81,0:02:00.69,Sub,,0,0,0,,follow, until approval is a formality.
+Dialogue: 0,0:02:00.77,0:02:05.71,Sub,,0,0,0,,Anthropic already says its staff read very little of what its own AI agents do.
+Dialogue: 0,0:02:05.79,0:02:08.47,Sub,,0,0,0,,Some of these paths end in catastrophe.
+Dialogue: 0,0:02:08.55,0:02:12.81,Sub,,0,0,0,,In others, a system takes control for what it judges to be our own good,
+Dialogue: 0,0:02:12.89,0:02:15.61,Sub,,0,0,0,,perhaps to stop countries from using nuclear weapons on each other.
+Dialogue: 0,0:02:15.69,0:02:20.43,Sub,,0,0,0,,People then live comfortably and no longer decide anything that matters.
+Dialogue: 0,0:02:20.51,0:02:24.87,Sub,,0,0,0,,In the simulation, runs where labs and governments simply raced lost control
+Dialogue: 0,0:02:24.95,0:02:27.29,Sub,,0,0,0,,nearly half the time.
+Dialogue: 0,0:02:27.37,0:02:32.23,Sub,,0,0,0,,The same abilities that make this technology valuable make it dangerous,
+Dialogue: 0,0:02:32.31,0:02:35.59,Sub,,0,0,0,,and the last weeks of 2026 gave a preview.
+Dialogue: 0,0:02:35.67,0:02:39.57,Sub,,0,0,0,,At the end of November, Anthropic reported that its models had found a new
+Dialogue: 0,0:02:39.65,0:02:43.69,Sub,,0,0,0,,theoretical way to attack some of the mathematics that encryption relies on.
+Dialogue: 0,0:02:43.77,0:02:47.85,Sub,,0,0,0,,That mathematics is what keeps your bank login private and a power grid’s
+Dialogue: 0,0:02:47.93,0:02:49.79,Sub,,0,0,0,,controls in the right hands.
+Dialogue: 0,0:02:49.87,0:02:54.47,Sub,,0,0,0,,Days later, the NSA, the White House cyber office and the government’s civilian
+Dialogue: 0,0:02:54.55,0:02:59.29,Sub,,0,0,0,,cybersecurity agency said there was no immediate, widespread threat.
+Dialogue: 0,0:02:59.37,0:03:02.51,Sub,,0,0,0,,Then they told the operators of the government’s most sensitive networks
+Dialogue: 0,0:03:02.59,0:03:05.59,Sub,,0,0,0,,to hurry their move to stronger encryption.
+Dialogue: 0,0:03:05.67,0:03:09.99,Sub,,0,0,0,,According to the New York Times, the NSA also asked two leading American labs
+Dialogue: 0,0:03:10.07,0:03:13.91,Sub,,0,0,0,,to pause that line of research, and the major tech companies put out a rare
+Dialogue: 0,0:03:13.99,0:03:16.55,Sub,,0,0,0,,joint statement backing the upgrade.
+Dialogue: 0,0:03:17.37,0:03:20.63,Sub,,0,0,0,,Encryption is one case of a general problem.
+Dialogue: 0,0:03:20.71,0:03:24.71,Sub,,0,0,0,,An AI that can design a new drug can help design a new pathogen.
+Dialogue: 0,0:03:24.79,0:03:28.83,Sub,,0,0,0,,A synthetic cell built to make medicine is a step towards mirror life,
+Dialogue: 0,0:03:28.91,0:03:33.17,Sub,,0,0,0,,organisms built from mirror-image molecules that no immune system on Earth could
+Dialogue: 0,0:03:33.25,0:03:34.27,Sub,,0,0,0,,recognise.
+Dialogue: 0,0:03:34.35,0:03:38.09,Sub,,0,0,0,,Software built to find security holes for patching finds them just as fast
+Dialogue: 0,0:03:38.17,0:03:38.63,Sub,,0,0,0,,for attackers.
+Dialogue: 0,0:03:38.71,0:03:41.39,Sub,,0,0,0,,The rest of the list is long.
+Dialogue: 0,0:03:41.47,0:03:44.01,Sub,,0,0,0,,Drone swarms could fight faster than people can follow,
+Dialogue: 0,0:03:44.09,0:03:47.93,Sub,,0,0,0,,and networks of sensors that find every submarine would weaken nuclear
+Dialogue: 0,0:03:48.01,0:03:49.49,Sub,,0,0,0,,deterrence.
+Dialogue: 0,0:03:49.57,0:03:52.47,Sub,,0,0,0,,Persuasion and fake video can be tailored to each of us,
+Dialogue: 0,0:03:52.55,0:03:56.81,Sub,,0,0,0,,and AI help with planning puts within reach of small groups what once only
+Dialogue: 0,0:03:56.89,0:03:57.63,Sub,,0,0,0,,states could do.
+Dialogue: 0,0:03:57.71,0:04:03.31,Sub,,0,0,0,,Militaries now have to decide whether a machine may choose for itself to kill.
+Dialogue: 0,0:04:03.39,0:04:07.97,Sub,,0,0,0,,A war that sends no soldiers home dead is far easier to start,
+Dialogue: 0,0:04:08.05,0:04:10.87,Sub,,0,0,0,,and once a rival hands that choice to a superintelligence,
+Dialogue: 0,0:04:10.95,0:04:14.09,Sub,,0,0,0,,no country can afford to keep it in human hands.
+Dialogue: 0,0:04:14.97,0:04:17.75,Sub,,0,0,0,,The encryption episode is a useful template.
+Dialogue: 0,0:04:17.83,0:04:21.65,Sub,,0,0,0,,A specific dangerous capability appeared, the government asked the labs to pause
+Dialogue: 0,0:04:21.73,0:04:26.03,Sub,,0,0,0,,it, and the defences were upgraded while the rest of AI development carried on.
+Dialogue: 0,0:04:26.11,0:04:28.59,Sub,,0,0,0,,The labs had every reason to listen.
+Dialogue: 0,0:04:28.67,0:04:31.61,Sub,,0,0,0,,The same government can use export controls to hold back the release
+Dialogue: 0,0:04:31.69,0:04:35.81,Sub,,0,0,0,,of their most capable models, approves their power-plant permits and awards
+Dialogue: 0,0:04:35.89,0:04:38.61,Sub,,0,0,0,,the defence contracts many of them now hold.
+Dialogue: 0,0:04:38.69,0:04:41.99,Sub,,0,0,0,,The harder job is writing rules that trigger pauses like this as a matter
+Dialogue: 0,0:04:42.07,0:04:46.03,Sub,,0,0,0,,of course, with room for a broader slowdown whenever the safety tools aren’t
+Dialogue: 0,0:04:46.11,0:04:46.97,Sub,,0,0,0,,ready.
+Dialogue: 0,0:04:47.05,0:04:51.91,Sub,,0,0,0,,In December 2026, Anthropic delayed its next major training run by at least 6
+Dialogue: 0,0:04:51.99,0:04:54.47,Sub,,0,0,0,,weeks, mainly to tighten security.
+Dialogue: 0,0:04:54.55,0:04:59.89,Sub,,0,0,0,,It also began waiting 14 days before using each new model to improve the next.
+Dialogue: 0,0:04:59.97,0:05:02.15,Sub,,0,0,0,,Its economic model, published the same month,
+Dialogue: 0,0:05:02.23,0:05:06.03,Sub,,0,0,0,,found that freezing computing power and staff delayed the fastest takeoffs
+Dialogue: 0,0:05:06.11,0:05:08.31,Sub,,0,0,0,,by only about 3 months.
+Dialogue: 0,0:05:08.39,0:05:12.25,Sub,,0,0,0,,Waiting 3 months before using each new model to build the next delayed them
+Dialogue: 0,0:05:12.33,0:05:13.91,Sub,,0,0,0,,by about eight.
+Dialogue: 0,0:05:14.99,0:05:18.93,Sub,,0,0,0,,What would make the takeoff safe enough is a set of agreements this film calls
+Dialogue: 0,0:05:19.01,0:05:20.29,Sub,,0,0,0,,the Pact.
+Dialogue: 0,0:05:20.37,0:05:24.01,Sub,,0,0,0,,It has an international half, which keeps the takeoff under control,
+Dialogue: 0,0:05:24.09,0:05:27.91,Sub,,0,0,0,,and a domestic half, which shares what the takeoff produces.
+Dialogue: 0,0:05:28.99,0:05:32.35,Sub,,0,0,0,,The international half rests on verification.
+Dialogue: 0,0:05:32.43,0:05:36.05,Sub,,0,0,0,,For AI, the best inspection tool is the chip itself.
+Dialogue: 0,0:05:36.13,0:05:39.21,Sub,,0,0,0,,Chips can be built to prove where they are and what kind of work they’re
+Dialogue: 0,0:05:39.29,0:05:42.41,Sub,,0,0,0,,running, much as a passport proves who you are.
+Dialogue: 0,0:05:42.49,0:05:44.69,Sub,,0,0,0,,If every advanced chip can do that,
+Dialogue: 0,0:05:44.77,0:05:48.11,Sub,,0,0,0,,a large secret training run becomes very hard to hide,
+Dialogue: 0,0:05:48.19,0:05:53.21,Sub,,0,0,0,,inside a company or inside a country, and a treaty can rest on evidence.
+Dialogue: 0,0:05:53.29,0:05:56.99,Sub,,0,0,0,,Inspectors can also watch the data leaving a data centre without being able
+Dialogue: 0,0:05:57.07,0:05:58.15,Sub,,0,0,0,,to touch it.
+Dialogue: 0,0:05:58.23,0:06:01.89,Sub,,0,0,0,,Sensors that both sides build together can measure a data centre’s power
+Dialogue: 0,0:06:01.97,0:06:06.65,Sub,,0,0,0,,and heat, much as nuclear inspectors seal and film the sites they monitor.
+Dialogue: 0,0:06:07.41,0:06:11.69,Sub,,0,0,0,,The second requirement is independent testing before any model is used to build
+Dialogue: 0,0:06:11.77,0:06:13.11,Sub,,0,0,0,,its successor.
+Dialogue: 0,0:06:13.19,0:06:17.05,Sub,,0,0,0,,Outside evaluators check each new system for signs that it behaves differently
+Dialogue: 0,0:06:17.13,0:06:21.07,Sub,,0,0,0,,when it thinks it’s being watched, or that its abilities have jumped in ways
+Dialogue: 0,0:06:21.15,0:06:22.77,Sub,,0,0,0,,nobody expected.
+Dialogue: 0,0:06:22.85,0:06:26.41,Sub,,0,0,0,,A lab can already prove a model passed an agreed test without revealing
+Dialogue: 0,0:06:26.49,0:06:28.05,Sub,,0,0,0,,the model itself.
+Dialogue: 0,0:06:28.13,0:06:30.61,Sub,,0,0,0,,This plan allows about 60 days for it,
+Dialogue: 0,0:06:30.69,0:06:34.63,Sub,,0,0,0,,and the principle is that no frontier model builds the next one until people
+Dialogue: 0,0:06:34.71,0:06:37.19,Sub,,0,0,0,,outside the company have had a real look at it.
+Dialogue: 0,0:06:37.27,0:06:41.27,Sub,,0,0,0,,A team from METR already has access inside Anthropic comparable
+Dialogue: 0,0:06:41.35,0:06:42.75,Sub,,0,0,0,,to an employee’s.
+Dialogue: 0,0:06:42.83,0:06:45.45,Sub,,0,0,0,,Most people in the field would also sign a longer list.
+Dialogue: 0,0:06:45.53,0:06:49.63,Sub,,0,0,0,,It starts with securing model weights and protecting whistleblowers inside
+Dialogue: 0,0:06:49.71,0:06:50.93,Sub,,0,0,0,,the labs.
+Dialogue: 0,0:06:51.01,0:06:54.25,Sub,,0,0,0,,It goes on to screening every order for synthetic DNA,
+Dialogue: 0,0:06:54.33,0:06:57.81,Sub,,0,0,0,,proving that the software running grids and water systems can’t be hijacked,
+Dialogue: 0,0:06:57.89,0:07:02.37,Sub,,0,0,0,,and keeping nuclear launch decisions in human hands.
+Dialogue: 0,0:07:02.45,0:07:05.47,Sub,,0,0,0,,None of it holds if it stays national.
+Dialogue: 0,0:07:05.55,0:07:09.67,Sub,,0,0,0,,At the core of the Pact is access in exchange for verification.
+Dialogue: 0,0:07:09.75,0:07:12.83,Sub,,0,0,0,,Countries that accept chip accounting and inspected data centres,
+Dialogue: 0,0:07:12.91,0:07:17.91,Sub,,0,0,0,,China included, get guaranteed access to computing power and capable models,
+Dialogue: 0,0:07:17.99,0:07:20.97,Sub,,0,0,0,,and a share of the revenue the technology produces.
+Dialogue: 0,0:07:21.05,0:07:25.81,Sub,,0,0,0,,China’s leaders have the same reason as anyone to fear a system nobody controls.
+Dialogue: 0,0:07:25.89,0:07:30.59,Sub,,0,0,0,,In September 2026, the 2 countries agreed to open a channel for reporting AI
+Dialogue: 0,0:07:30.67,0:07:32.13,Sub,,0,0,0,,incidents.
+Dialogue: 0,0:07:32.21,0:07:36.05,Sub,,0,0,0,,A fixed share of that computing goes to problems no country will pay to solve
+Dialogue: 0,0:07:36.13,0:07:37.79,Sub,,0,0,0,,alone, starting with the climate.
+Dialogue: 0,0:07:37.87,0:07:42.59,Sub,,0,0,0,,Almost none of this exists yet, and it has to be in place before the technology
+Dialogue: 0,0:07:42.67,0:07:44.11,Sub,,0,0,0,,arrives.
+Dialogue: 0,0:07:45.55,0:07:49.01,Sub,,0,0,0,,The domestic half of the Pact is the one most people will feel.
+Dialogue: 0,0:07:49.09,0:07:52.97,Sub,,0,0,0,,Ordinary people have always had leverage because the economy needed their work,
+Dialogue: 0,0:07:53.05,0:07:56.89,Sub,,0,0,0,,and as machines take over that work the leverage drains away.
+Dialogue: 0,0:07:56.97,0:07:59.79,Sub,,0,0,0,,Some researchers call this the intelligence curse,
+Dialogue: 0,0:07:59.87,0:08:03.09,Sub,,0,0,0,,after the resource curse that leaves oil-rich countries with rich rulers
+Dialogue: 0,0:08:03.17,0:08:05.03,Sub,,0,0,0,,and poor citizens.
+Dialogue: 0,0:08:05.11,0:08:08.23,Sub,,0,0,0,,The way the gains are shared has to be fixed while people still have
+Dialogue: 0,0:08:08.31,0:08:13.35,Sub,,0,0,0,,the leverage to insist on it, which in practice means passing laws before 2030.
+Dialogue: 0,0:08:14.43,0:08:18.27,Sub,,0,0,0,,The package that holds up best on a fast timeline starts with a national AI
+Dialogue: 0,0:08:18.35,0:08:21.65,Sub,,0,0,0,,dividend fund that pays every citizen from the start.
+Dialogue: 0,0:08:21.73,0:08:25.37,Sub,,0,0,0,,Levies on computing and on the use of AI models pay for it.
+Dialogue: 0,0:08:25.45,0:08:28.39,Sub,,0,0,0,,Payments then step up automatically as work changes,
+Dialogue: 0,0:08:28.47,0:08:31.45,Sub,,0,0,0,,from stronger wage supports to a full dividend.
+Dialogue: 0,0:08:31.53,0:08:34.43,Sub,,0,0,0,,An independent statistical agency triggers each step,
+Dialogue: 0,0:08:34.51,0:08:38.41,Sub,,0,0,0,,so nobody has to win a political fight at the worst possible moment.
+Dialogue: 0,0:08:38.49,0:08:40.87,Sub,,0,0,0,,Anyone who wants a job is guaranteed one,
+Dialogue: 0,0:08:40.95,0:08:43.65,Sub,,0,0,0,,because work gives people more than an income.
+Dialogue: 0,0:08:43.73,0:08:45.61,Sub,,0,0,0,,There’s already a working model.
+Dialogue: 0,0:08:45.69,0:08:50.57,Sub,,0,0,0,,Since 1982, Alaska has paid every resident a yearly share of its oil wealth,
+Dialogue: 0,0:08:50.65,0:08:54.91,Sub,,0,0,0,,through booms and busts, and it remains hugely popular there.
+Dialogue: 0,0:08:54.99,0:08:57.09,Sub,,0,0,0,,An AI dividend would work the same way,
+Dialogue: 0,0:08:57.17,0:09:00.23,Sub,,0,0,0,,on a resource far larger than Alaska’s oil.
+Dialogue: 0,0:09:01.33,0:09:05.91,Sub,,0,0,0,,Suppose all of that gets built in time: the verification, the testing,
+Dialogue: 0,0:09:05.99,0:09:09.63,Sub,,0,0,0,,a treaty China signs and a fair way of sharing the gains.
+Dialogue: 0,0:09:09.71,0:09:11.73,Sub,,0,0,0,,That’s an enormous supposition.
+Dialogue: 0,0:00:00.00,0:00:02.00,Top,,0,0,0,,Part Two · 2-pop at 0.000 s · picture starts at 2.000 s

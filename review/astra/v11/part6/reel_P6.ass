@@ -1,0 +1,111 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 540
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Alignment, MarginL, MarginR, MarginV, BorderStyle, Outline, Shadow
+Style: Top,DejaVu Sans,20,&H00FFFF00,&H00000000,&H80000000,1,7,12,12,10,3,1,0
+Style: Sub,DejaVu Sans,18,&H00FFFFFF,&H00000000,&H80000000,0,2,40,40,14,3,1,0
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.00,0:01:16.91,Top,,0,0,0,,6-01
+Dialogue: 0,0:01:16.91,0:01:21.25,Top,,0,0,0,,6-02
+Dialogue: 0,0:01:21.25,0:01:30.79,Top,,0,0,0,,6-03
+Dialogue: 0,0:01:30.79,0:01:52.00,Top,,0,0,0,,6-04
+Dialogue: 0,0:01:52.00,0:01:57.41,Top,,0,0,0,,6-05
+Dialogue: 0,0:01:57.41,0:02:07.37,Top,,0,0,0,,6-06
+Dialogue: 0,0:02:07.37,0:02:15.54,Top,,0,0,0,,6-07
+Dialogue: 0,0:02:15.54,0:02:18.83,Top,,0,0,0,,6-08
+Dialogue: 0,0:02:18.83,0:02:27.41,Top,,0,0,0,,6-09
+Dialogue: 0,0:02:27.41,0:02:31.87,Top,,0,0,0,,6-10
+Dialogue: 0,0:02:31.87,0:02:56.54,Top,,0,0,0,,6-11
+Dialogue: 0,0:02:56.54,0:03:04.16,Top,,0,0,0,,6-12
+Dialogue: 0,0:03:04.16,0:03:14.54,Top,,0,0,0,,6-13
+Dialogue: 0,0:03:14.54,0:03:18.21,Top,,0,0,0,,6-14
+Dialogue: 0,0:03:18.21,0:03:23.29,Top,,0,0,0,,6-15
+Dialogue: 0,0:03:23.29,0:03:30.41,Top,,0,0,0,,6-16
+Dialogue: 0,0:03:30.41,0:03:36.29,Top,,0,0,0,,6-17
+Dialogue: 0,0:03:36.29,0:03:40.79,Top,,0,0,0,,6-18
+Dialogue: 0,0:03:40.79,0:03:43.50,Top,,0,0,0,,6-19
+Dialogue: 0,0:03:43.50,0:03:50.41,Top,,0,0,0,,6-20
+Dialogue: 0,0:03:50.41,0:04:08.41,Top,,0,0,0,,6-21
+Dialogue: 0,0:04:08.41,0:04:10.58,Top,,0,0,0,,6-22
+Dialogue: 0,0:04:10.58,0:04:23.41,Top,,0,0,0,,6-23
+Dialogue: 0,0:04:23.41,0:04:29.08,Top,,0,0,0,,6-24
+Dialogue: 0,0:00:01.05,0:00:06.83,Sub,,0,0,0,,launches, and by 2040 a demonstration satellite beams solar power to the ground.
+Dialogue: 0,0:00:09.01,0:00:10.83,Sub,,0,0,0,,Part Six.
+Dialogue: 0,0:00:10.91,0:00:12.11,Sub,,0,0,0,,The Home.
+Dialogue: 0,0:00:13.71,0:00:17.19,Sub,,0,0,0,,All of this happens on a planet in crisis.
+Dialogue: 0,0:00:17.27,0:00:22.17,Sub,,0,0,0,,Humanity now puts about 43 billion tonnes of carbon dioxide into the air every
+Dialogue: 0,0:00:22.25,0:00:24.85,Sub,,0,0,0,,year, more than ever before.
+Dialogue: 0,0:00:24.93,0:00:28.61,Sub,,0,0,0,,Overshooting one and a half degrees of warming is now almost certain,
+Dialogue: 0,0:00:28.69,0:00:32.25,Sub,,0,0,0,,and 2024 was the first calendar year above it.
+Dialogue: 0,0:00:32.33,0:00:35.51,Sub,,0,0,0,,The climate scientist James Hansen has argued for years that warming
+Dialogue: 0,0:00:35.59,0:00:39.27,Sub,,0,0,0,,is accelerating, and the record heat of recent years has made him hard
+Dialogue: 0,0:00:39.35,0:00:40.57,Sub,,0,0,0,,to dismiss.
+Dialogue: 0,0:00:40.65,0:00:45.27,Sub,,0,0,0,,In the simulation, emissions keep rising for several years, as cheap energy,
+Dialogue: 0,0:00:45.35,0:00:48.69,Sub,,0,0,0,,new data centres and new factories pull demand up.
+Dialogue: 0,0:00:48.77,0:00:53.75,Sub,,0,0,0,,They level off around 2033, then fall as clean power from robot-built factories
+Dialogue: 0,0:00:53.83,0:00:54.45,Sub,,0,0,0,,takes over.
+Dialogue: 0,0:00:54.53,0:00:59.45,Sub,,0,0,0,,By the end of 2040, net emissions have fallen to about a third of what we emit
+Dialogue: 0,0:00:59.53,0:01:00.73,Sub,,0,0,0,,now.
+Dialogue: 0,0:01:01.47,0:01:05.13,Sub,,0,0,0,,Most of the danger falls on people who did little to cause it.
+Dialogue: 0,0:01:05.21,0:01:10.05,Sub,,0,0,0,,Across India, Pakistan and Bangladesh, home to nearly 2 billion people,
+Dialogue: 0,0:01:10.13,0:01:13.77,Sub,,0,0,0,,heat waves are approaching the point where heat and humidity together stop
+Dialogue: 0,0:01:13.85,0:01:17.05,Sub,,0,0,0,,the human body from cooling itself by sweating.
+Dialogue: 0,0:01:17.13,0:01:21.11,Sub,,0,0,0,,Anyone without somewhere cool to go is then in danger within hours.
+Dialogue: 0,0:01:21.19,0:01:24.81,Sub,,0,0,0,,In the North Atlantic, the current that carries warm water north and shapes
+Dialogue: 0,0:01:24.89,0:01:29.59,Sub,,0,0,0,,the climate of Europe and eastern North America may already be weakening.
+Dialogue: 0,0:01:30.79,0:01:34.51,Sub,,0,0,0,,Superintelligence helps first with knowing what’s coming.
+Dialogue: 0,0:01:34.59,0:01:36.87,Sub,,0,0,0,,Heat forecasts go down to the neighbourhood,
+Dialogue: 0,0:01:36.95,0:01:39.37,Sub,,0,0,0,,so cities know where to open cooling centres,
+Dialogue: 0,0:01:39.45,0:01:42.71,Sub,,0,0,0,,and farmers get seasonal forecasts months ahead.
+Dialogue: 0,0:01:42.79,0:01:47.37,Sub,,0,0,0,,In the 2030s, measured additions of alkaline minerals start reversing ocean
+Dialogue: 0,0:01:47.45,0:01:51.91,Sub,,0,0,0,,acidification along coastlines, protecting reefs and fisheries.
+Dialogue: 0,0:01:51.99,0:01:55.83,Sub,,0,0,0,,Coral bred to survive hotter water is grown in nurseries and replanted
+Dialogue: 0,0:01:55.91,0:01:57.65,Sub,,0,0,0,,on damaged reefs.
+Dialogue: 0,0:01:57.73,0:02:02.17,Sub,,0,0,0,,Robotic forestry crews restore and manage around 10 million hectares of forest
+Dialogue: 0,0:02:02.25,0:02:06.73,Sub,,0,0,0,,a year, thinning and clearing them so they’re far less likely to burn.
+Dialogue: 0,0:02:07.55,0:02:11.05,Sub,,0,0,0,,The hardest decision is whether to cool the planet directly.
+Dialogue: 0,0:02:11.13,0:02:15.09,Sub,,0,0,0,,Stratospheric aerosol injection releases fine particles high in the atmosphere
+Dialogue: 0,0:02:15.17,0:02:18.77,Sub,,0,0,0,,to reflect a small fraction of sunlight back into space.
+Dialogue: 0,0:02:18.85,0:02:22.79,Sub,,0,0,0,,Mount Pinatubo did the same by accident in 1991.
+Dialogue: 0,0:02:22.87,0:02:27.37,Sub,,0,0,0,,It sent about 15 million tonnes of sulfur dioxide into the stratosphere,
+Dialogue: 0,0:02:27.45,0:02:30.77,Sub,,0,0,0,,where it became a haze that circled the globe and cooled the planet by about
+Dialogue: 0,0:02:30.85,0:02:31.77,Sub,,0,0,0,,half a degree.
+Dialogue: 0,0:02:31.85,0:02:34.09,Sub,,0,0,0,,In this version it’s used at full scale,
+Dialogue: 0,0:02:34.17,0:02:37.27,Sub,,0,0,0,,enough to stop the rise in temperature while emissions come down.
+Dialogue: 0,0:02:37.35,0:02:41.77,Sub,,0,0,0,,Superintelligent climate models map its side effects on rainfall and the ozone
+Dialogue: 0,0:02:41.85,0:02:44.47,Sub,,0,0,0,,layer, and every release is monitored.
+Dialogue: 0,0:02:44.55,0:02:47.91,Sub,,0,0,0,,With the rise halted, the heat stops getting worse while emissions fall
+Dialogue: 0,0:02:47.99,0:02:49.79,Sub,,0,0,0,,and removals grow.
+Dialogue: 0,0:02:49.87,0:02:52.55,Sub,,0,0,0,,The particles fall out of the sky within a year or two,
+Dialogue: 0,0:02:52.63,0:02:56.49,Sub,,0,0,0,,so releases are scaled down step by step as carbon dioxide falls.
+Dialogue: 0,0:02:56.57,0:03:00.03,Sub,,0,0,0,,It runs under the Pact, so no single country sets the planet’s temperature
+Dialogue: 0,0:03:00.11,0:03:03.03,Sub,,0,0,0,,for everyone else or can switch it off.
+Dialogue: 0,0:03:04.09,0:03:07.69,Sub,,0,0,0,,None of that removes the carbon dioxide already in the air.
+Dialogue: 0,0:03:07.77,0:03:12.65,Sub,,0,0,0,,By 2040 the world in the simulation is removing nearly 7 billion tonnes of it
+Dialogue: 0,0:03:12.73,0:03:13.79,Sub,,0,0,0,,a year.
+Dialogue: 0,0:03:13.87,0:03:18.07,Sub,,0,0,0,,Some is pulled straight out of the air by long walls of giant fans,
+Dialogue: 0,0:03:18.15,0:03:21.27,Sub,,0,0,0,,and the largest share comes from speeding up the way the planet has always
+Dialogue: 0,0:03:21.35,0:03:22.91,Sub,,0,0,0,,cleaned its own air.
+Dialogue: 0,0:03:22.99,0:03:26.45,Sub,,0,0,0,,Rain absorbs carbon dioxide and turns slightly acidic,
+Dialogue: 0,0:03:26.53,0:03:30.31,Sub,,0,0,0,,and when it falls on rocks like basalt it slowly dissolves them.
+Dialogue: 0,0:03:30.39,0:03:32.69,Sub,,0,0,0,,The carbon washes down rivers to the sea,
+Dialogue: 0,0:03:32.77,0:03:36.21,Sub,,0,0,0,,where it stays locked away for tens of thousands of years.
+Dialogue: 0,0:03:36.29,0:03:40.91,Sub,,0,0,0,,The process is slow because a boulder exposes very little surface to the rain.
+Dialogue: 0,0:03:40.99,0:03:44.49,Sub,,0,0,0,,Grind the same rock as fine as flour and spread it on farmland,
+Dialogue: 0,0:03:44.57,0:03:47.01,Sub,,0,0,0,,and the same reaction runs in a few years,
+Dialogue: 0,0:03:47.09,0:03:50.09,Sub,,0,0,0,,while the crops get minerals they thrive on.
+Dialogue: 0,0:03:50.17,0:03:53.47,Sub,,0,0,0,,In the simulation, together with falling emissions,
+Dialogue: 0,0:03:53.55,0:03:58.26,Sub,,0,0,0,,that’s enough for the concentration of carbon dioxide to peak at around 455
+Dialogue: 0,0:03:58.35,0:04:01.57,Sub,,0,0,0,,parts per million in 2040, and then start to fall.
+Dialogue: 0,0:04:01.65,0:04:08.53,Sub,,0,0,0,,Bringing it back to 350, where it was in the late 1980s, is far harder.
+Dialogue: 0,0:04:08.61,0:04:12.69,Sub,,0,0,0,,It means grinding and spreading tens of billions of tonnes of rock a year
+Dialogue: 0,0:04:12.77,0:04:16.49,Sub,,0,0,0,,for a hundred to 250 years.
+Dialogue: 0,0:04:16.57,0:04:21.19,Sub,,0,0,0,,That is an industry comparable in size to all the mining humanity does today,
+Dialogue: 0,0:04:21.27,0:04:25.49,Sub,,0,0,0,,and a civilisation with superintelligence and robot-built industry is the first
+Dialogue: 0,0:04:25.57,0:04:27.63,Sub,,0,0,0,,one able to attempt it.
+Dialogue: 0,0:00:00.00,0:00:02.00,Top,,0,0,0,,Part Six · 2-pop at 0.000 s · picture starts at 2.000 s

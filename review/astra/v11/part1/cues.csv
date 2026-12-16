@@ -1,0 +1,29 @@
+reel_in_s,reel_out_s,film_in,film_out,shots,who,moment,brief
+2.00,14.29,0:38.54,0:50.83,0-06 to 1-01,SILENT,"coin flip, Part One card",Keep (silent)
+14.29,15.92,0:50.83,0:52.46,1-02,FOLEY,"""adults go to work""","Classroom: grade 1-2 children, gentle (no whistle at the start). Sewing: a real sewing machine, close. Welding: keep"
+15.92,63.13,0:52.46,1:39.67,1-03,ASTRA,the trillion cubes,"BLOCK. Small blocks one by one, slow at first, then accelerating into a rush; each full cube lands as BIG. The same sounds every time. The yellow dots appear as small blocks at a steady (not accelerating) pace. Read: the counting should feel physical and satisfying, like work piling up"
+63.13,85.71,1:39.67,2:02.25,1-04 to 1-05,ASTRA,METR: how long a task AI can finish alone,A quiet NODE bed under the graph; each data point a pure PLUCK (not highlighter-like); the line climbs with an exponential whoop
+85.71,107.42,2:02.25,2:23.96,1-06 to 1-08,ASTRA,Anthropic's capability index,"A new motif for these lines: each line a rising pure-tone sweep whose pitch follows the line, landing on a clean tick. Read: distinct from METR's points, so the two charts don't sound alike"
+107.42,118.08,2:23.96,2:34.62,1-09 to 1-10,ASTRA,Claude's share of the work at Anthropic,"SERVER that starts slow and speeds up as the bar grows (fast, never frantic)"
+118.08,123.58,2:34.62,2:40.12,1-11 to 1-12,ASTRA,data centre,SERVER at a steady pace (no fans)
+123.58,154.92,2:40.12,3:11.46,1-13,FOLEY+ASTRA,"one AI researcher, one week","ASTRA: the CLOCK speeding up with the hand, and keep the ZIP on the yellow line; the paper stacking is Foley. (Full brief: A clock ticking that speeds up as the hand spins faster; finished work stacking up (PAPER stacks). Keep the existing zip on the yellow zigzag line)"
+123.58,154.92,2:40.12,3:11.46,1-13,ASTRA,"""as many copies as the chips can run""","From the centre node outward: a shimmer plus SERVER, spreading with the copies"
+154.92,179.29,3:11.46,3:35.83,1-14 to 1-16,ASTRA,the crescendo scene,NODE on each individual instance. The crescendo itself: keep
+179.29,220.38,3:35.83,4:16.92,1-17,ASTRA,AI 2027 premise graph,"A clean drawing tone for the line, an exponential whoop on the rise, PLUCK for each pin, a light slide when the graph slides"
+179.29,220.38,3:35.83,4:16.92,1-17,ASTRA,"""I built a simulation""","The same whoop draw, then many lines branching off at once: a diffuse spray of soft drawing tones. Read: one path becomes thousands"
+179.29,220.38,3:35.83,4:16.92,1-17,ASTRA,"10,000 runs grid","Thousands of tiny pure ticks, like small balls dropping onto glass: pleasing, never noisy"
+220.38,307.42,4:16.92,5:43.96,1-18,ASTRA,"""a country of geniuses in a data centre""","Opens on SERVER. NODE as the nodes appear, scaled to their number and motion. GROW each time the central circle grows"
+220.38,307.42,4:16.92,5:43.96,1-18,ASTRA,the cube built on the internet,"BLOCK as it builds; a clean ""connected"" sound as it links to the internet"
+220.38,307.42,4:16.92,5:43.96,1-18,ASTRA,"cubes, 2028 to 2040","Small blocks forming big ones; once zoomed out, BIG only, thousands landing; the full stack lands as BIGGEST; then NODE over it, following the nodes"
+220.38,307.42,4:16.92,5:43.96,1-18,FOLEY+ASTRA,professionals vs 24 AI copies,"ASTRA: the AI side only (right): NODE scaled to the count, PLUCK per output dot, NODE speeding up per doubling, the held CHORD when done; the people side (left: papers, pens) is Foley. (Full brief: People on the **left** of the stereo field: papers passed, pens scribbling. AIs on the **right**: NODE, scaled to how many. Both dip a little when work starts; each output dot a PLUCK. With each doubling, NODE speeds up. When the task completes: one pure, satisfying chord held for as long as the finished square holds)"
+307.42,310.21,5:43.96,5:46.75,1-19,FOLEY,"""physical work runs on a slower clock""","A fabrication shop: welding, light hammering, a crane moving"
+310.21,318.67,5:46.75,5:55.21,1-20 to 1-21,FOLEY,robot arms; the actuator taken apart,"Motors and actuators working, parts coming together; the teardown as quick actuator zips and ticks, in sync with the animation"
+318.67,336.71,5:55.21,6:13.25,1-22,SILENT,the power those factories run on,Nothing significant
+318.67,336.71,5:55.21,6:13.25,1-22,FOLEY,5 million industrial robots,"Arms actuating and small welding zips; on the zoom-out to the long line, idle actuators only, following the nearest arms"
+336.71,343.84,6:13.25,6:20.38,1-23,ASTRA,"humanoid, then the stadium","A humanoid sound distinct from the arms (softer and lighter). The stadium starts with a few sporadic ones, then more and more layered as it fills"
+343.84,349.50,6:20.38,6:26.04,1-24,FOLEY,Unitree assembling the motor,"Actuator Foley; the part drops in with a satisfying, real landing"
+343.84,349.50,6:20.38,6:26.04,1-24,FOLEY,port,"A working port, pleasant (cranes, containers), with no rumble bed"
+349.50,385.63,6:26.04,7:02.17,1-25,SILENT,robot joints; factories building factories,Keep (silent)
+385.63,391.75,7:02.17,7:08.29,1-26,ASTRA,"""robots have just started doing more physical work""","A clean drawing tone tracking the rise, with an exponential whoop"
+385.63,391.75,7:02.17,7:08.29,1-26,ASTRA,"2035, a year in the gap","NODE, following the visuals"
+385.63,391.75,7:02.17,7:08.29,1-26,FOLEY,foundation,"Concrete truck, pump truck, concrete work; at the end, the excavator rolling"

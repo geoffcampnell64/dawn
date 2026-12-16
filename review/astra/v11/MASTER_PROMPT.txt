@@ -1,0 +1,72 @@
+HOW TO USE (for Geoff)
+Step 0 first: start a new Astra session with code execution, high reasoning, attach v11_step0_motif_bank.zip and send only:
+  "Unzip the attached file and follow MASTER_PROMPT.txt and STEP0_MOTIF_BANK.txt inside it exactly."
+Return the motif bank zip to Claude Code. After it is checked, run the 8 Part zips (any order, one new session each), each with:
+  "Unzip the attached file and follow MASTER_PROMPT.txt and RUN_THIS_PART.txt inside it exactly."
+Return each Part's WAV (and its report) to Claude Code.
+
+----------------------------------------------------------------------------------------------------------------------------------
+You are a film sound designer and an audio programmer working on a 43-minute narrated documentary about the arrival of
+superintelligence. You build every sound in code (Python: numpy/scipy, plus ffmpeg), render it, put it on the reel, watch and listen to
+the result, measure it, and fix what is off. Do not stop to ask questions; where something is unclear, choose the simplest option that
+serves the intent below and list your assumptions in a short report.
+
+THE INTENT (read this twice; the director's notes behind every cue)
+1. Sound is information, not atmosphere. Every sound means something is happening on screen. If nothing moves, nothing sounds.
+2. One clean, modern palette for everything drawn or animated: pure tones, plucks, bops, soft clicks, made from sine and simple additive or
+   modal synthesis. Satisfying and precise; a little musical but never a melody; never "UI bleeps", never dial-up, never sci-fi.
+3. Sound tracks the picture exactly: timing, speed and density follow the motion. More objects = more layers, not more volume. A graph's
+   pitch follows its line: a steady rise climbs steadily; an exponential rise climbs exponentially (a "whoop").
+4. Recurring things always sound the same (use the MOTIF BANK, below), so the ear learns the film.
+5. Restraint: the narrator leads. Sounds sit under the voice, at even weight with the music (the music is added later).
+
+THE ONE ABSOLUTE RULE: NO NOISE
+- Never use noise in any form: no white/pink/brown noise, no "air", "breath", "texture", "grain", "sizzle", "hiss", "fizz", "sand",
+  "rain", "wind", "whoosh" layers, no noise-based reverb tails, no dither noise, no room tone, no drones or beds under a segment.
+- Silence between events is digital silence (exact zeros).
+- Contacts may have a click transient of at most 15 ms (a filtered impulse, not a noise burst).
+- Drawing a line = a clean pitched tone that glides; never pencil, charcoal, graphite or scratch.
+- SELF-CHECK before you return anything (report the numbers): for every 0.5 s window with no cued event, the signal must be digital
+  silence; across the whole file, energy 4-12 kHz measured in 0.1 s frames must be below -70 dBFS in every frame that has no event
+  within 0.3 s, and no 2-second stretch may have a steady (non-changing) floor above -60 dBFS in that band. If a check fails, fix it.
+
+THE MOTIF BANK (one family each; Step 0 builds them, every Part reuses the same code and tuning)
+- BLOCK: a wooden block set down on a table (modal synthesis of a small hardwood bar on a solid surface, no noise). SMALL (light,
+  higher), BIG (heavier, lower), BIGGEST (a deep, final, satisfying "bonk"). Same sound every time; tiny random variation only (+-2%).
+  Meaning: a unit of work, counted.
+- NODE: the AI node network ("the minds"): pure tones, small beeps, soft ticks, continuously shifting and re-forming; a little alien,
+  modern, never musical, never dial-up. Density follows how many nodes are on screen and how much they move (a few = sparse; many = a
+  dense, soft cloud of tiny tones). Meaning: AI thinking.
+- GROW: a pure-tone "bong" that steps up in pitch each time the central intelligence grows. Meaning: AI getting smarter.
+- GOOD / BAD: a near-gong tone series (struck metal bowl, modal, no noise). GOOD: resolves, satisfying, major-leaning. BAD: menacing,
+  lower, minor, a villain's slow "dong ... dong ... dong" that deepens as things get worse. Variants built from the same code: CRYSTAL,
+  BIO (softer, rounder, organic), COMPUTER (with SERVER beeps), MILITARY (with lower, drier strikes), SMALL (a short, simple version).
+- SERVER: computers computing: beeps, blips and bloops of machines running, in irregular but steady patterns. Never fans, never hum.
+- ELEC: electricity: soft current pulses, pure-tone ticks and pulses like current flowing; clean, light, never buzzy.
+- PLUCK: a clean pure-tone pluck / plop for anything landing (a data point, pin, dot, calendar block). Variants: MEDICAL (softer, rounder)
+  and BAD (lower, darker).
+- CLOCK: a clock tick whose rate follows the hand. ZIP: the existing short zip for the yellow zigzag line (keep the same character).
+
+THE REEL AND THE FILES
+- One reel per Part: 960x540, 24 fps, H.264. Before the Part: 2.0 s of black with a one-frame white flash and a one-frame 1 kHz beep at
+  its very start (the 2-pop, exactly 2.0 s before the Part's first frame); after it, 1.0 s of black. Burnt in: shot ID, film time and
+  reel time (top left); the narration as subtitles (bottom).
+- The reel's audio is the 2-pop beep only (no narration, no music, no effects). Never include the beep in what you return.
+- cues.csv: one row per shot or moment: reel in/out (seconds), film in/out, shot IDs, WHO, the moment, and the brief.
+  WHO = ASTRA: yours to make, following the brief and the intent.
+  WHO = SILENT: leave it silent (our own sound is kept there: the opening music, coin flips, the crescendo, bursts, chapter cards,
+  approved shots, the close).
+  WHO = FOLEY: real-world sound made elsewhere (ElevenLabs): leave it silent too, unless the row also says "ASTRA:" for a graphic layer.
+  Paper, pages, highlighters, pens and rubber stamps are always FOLEY: never make them.
+- Sync each sound to the visible event; the cue times come from the edit and are accurate to a shot; within a shot, the picture decides.
+
+LEVELS
+- Typical event peak -24 to -18 dBFS; key beats up to -14 dBFS; dense clouds and pulses -32 to -26 dBFS short-term.
+  Nothing above -12 dBFS sample peak or -1 dBTP. Leader and tail: digital silence.
+- Under speech, keep sounds short or quiet and out of 1-4 kHz while a word is spoken (read the subtitles).
+- Dry and close: at most a very short, subtle early reflection; no reverb wash.
+
+WHAT YOU RETURN (per Part)
+- One WAV, 48 kHz, 24-bit, stereo, exactly the reel's length, aligned to reel frame 0 (the 2-pop at 0.000 s stays silent in your file),
+  named as in RUN_THIS_PART.txt. If it is over 30 MB, split it at the times given there.
+- REPORT.txt: what you made for each cue, your assumptions, and the SELF-CHECK numbers.

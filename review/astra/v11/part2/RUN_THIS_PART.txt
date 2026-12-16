@@ -1,0 +1,4 @@
+Part Two: reel_P2.mp4, 552.670 s (549.7 s of picture, film 7:08.29 to 16:17.96).
+cues.csv: 56 rows. Import motifs.py (the approved motif bank, in this folder) and reuse it; do not change it.
+Return: P2_astra.wav (48 kHz, 24-bit, stereo, exactly 552.670 s, aligned to reel frame 0) and REPORT.txt.
+If the WAV is over 30 MB, split it at whole seconds into P2_astra_part1.wav, _part2.wav ... and list the split times in REPORT.txt.

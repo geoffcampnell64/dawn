@@ -1,0 +1,147 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 540
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Alignment, MarginL, MarginR, MarginV, BorderStyle, Outline, Shadow
+Style: Top,DejaVu Sans,20,&H00FFFF00,&H00000000,&H80000000,1,7,12,12,10,3,1,0
+Style: Sub,DejaVu Sans,18,&H00FFFFFF,&H00000000,&H80000000,0,2,40,40,14,3,1,0
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.00,0:00:14.29,Top,,0,0,0,,1-01
+Dialogue: 0,0:00:14.29,0:00:15.92,Top,,0,0,0,,1-02
+Dialogue: 0,0:00:15.92,0:01:03.13,Top,,0,0,0,,1-03
+Dialogue: 0,0:01:03.13,0:01:15.58,Top,,0,0,0,,1-04
+Dialogue: 0,0:01:15.58,0:01:25.71,Top,,0,0,0,,1-05
+Dialogue: 0,0:01:25.71,0:01:32.29,Top,,0,0,0,,1-06
+Dialogue: 0,0:01:32.29,0:01:36.46,Top,,0,0,0,,1-07
+Dialogue: 0,0:01:36.46,0:01:47.42,Top,,0,0,0,,1-08
+Dialogue: 0,0:01:47.42,0:01:53.17,Top,,0,0,0,,1-09
+Dialogue: 0,0:01:53.17,0:01:58.08,Top,,0,0,0,,1-10
+Dialogue: 0,0:01:58.08,0:02:01.38,Top,,0,0,0,,1-11
+Dialogue: 0,0:02:01.38,0:02:03.58,Top,,0,0,0,,1-12
+Dialogue: 0,0:02:03.58,0:02:34.92,Top,,0,0,0,,1-13
+Dialogue: 0,0:02:34.92,0:02:45.42,Top,,0,0,0,,1-14
+Dialogue: 0,0:02:45.42,0:02:55.54,Top,,0,0,0,,1-15
+Dialogue: 0,0:02:55.54,0:02:59.29,Top,,0,0,0,,1-16
+Dialogue: 0,0:02:59.29,0:03:40.38,Top,,0,0,0,,1-17
+Dialogue: 0,0:03:40.38,0:05:07.42,Top,,0,0,0,,1-18
+Dialogue: 0,0:05:07.42,0:05:10.21,Top,,0,0,0,,1-19
+Dialogue: 0,0:05:10.21,0:05:13.92,Top,,0,0,0,,1-20
+Dialogue: 0,0:05:13.92,0:05:18.67,Top,,0,0,0,,1-21
+Dialogue: 0,0:05:18.67,0:05:36.71,Top,,0,0,0,,1-22
+Dialogue: 0,0:05:36.71,0:05:43.84,Top,,0,0,0,,1-23
+Dialogue: 0,0:05:43.84,0:05:49.50,Top,,0,0,0,,1-24
+Dialogue: 0,0:05:49.50,0:06:25.63,Top,,0,0,0,,1-25
+Dialogue: 0,0:06:25.63,0:06:31.75,Top,,0,0,0,,1-26
+Dialogue: 0,0:00:02.62,0:00:05.90,Sub,,0,0,0,,The Dawn of the Superintelligence Era.
+Dialogue: 0,0:00:08.04,0:00:09.20,Sub,,0,0,0,,Part One.
+Dialogue: 0,0:00:09.28,0:00:11.08,Sub,,0,0,0,,The Two Crossovers.
+Dialogue: 0,0:00:12.42,0:00:16.90,Sub,,0,0,0,,In an ordinary week, most of the world’s adults go to work.
+Dialogue: 0,0:00:16.98,0:00:21.88,Sub,,0,0,0,,Count that work in hours, and picture each trillion of them as a cube.
+Dialogue: 0,0:00:21.96,0:00:26.06,Sub,,0,0,0,,A rough estimate puts the world’s working year in 1800 at a little over
+Dialogue: 0,0:00:26.14,0:00:27.74,Sub,,0,0,0,,a trillion hours.
+Dialogue: 0,0:00:27.82,0:00:31.06,Sub,,0,0,0,,By 1900, the estimate is about 2 trillion.
+Dialogue: 0,0:00:31.14,0:00:37.76,Sub,,0,0,0,,Today about 3.6 billion people work, on average a little over 40 hours a week.
+Dialogue: 0,0:00:37.84,0:00:41.76,Sub,,0,0,0,,Over a year, that comes to nearly 8 trillion hours.
+Dialogue: 0,0:00:42.60,0:00:45.10,Sub,,0,0,0,,The total has grown because there are more of us.
+Dialogue: 0,0:00:45.18,0:00:49.82,Sub,,0,0,0,,About a quarter of it is mainly thinking, the work of teachers, nurses,
+Dialogue: 0,0:00:49.90,0:00:51.72,Sub,,0,0,0,,office workers and managers.
+Dialogue: 0,0:00:51.80,0:00:55.70,Sub,,0,0,0,,The rest is physical or done in person, in fields and factories,
+Dialogue: 0,0:00:55.78,0:00:57.74,Sub,,0,0,0,,kitchens and care homes.
+Dialogue: 0,0:00:58.60,0:01:03.16,Sub,,0,0,0,,Machines will overtake people at thinking work first, and quickly.
+Dialogue: 0,0:01:03.24,0:01:04.58,Sub,,0,0,0,,The clearest evidence is a measurement.
+Dialogue: 0,0:01:04.66,0:01:09.84,Sub,,0,0,0,,METR, a research group that tests how long a task an AI system can finish
+Dialogue: 0,0:01:09.92,0:01:15.34,Sub,,0,0,0,,on its own, finds that the length of those tasks doubles about every 4 months.
+Dialogue: 0,0:01:15.42,0:01:18.34,Sub,,0,0,0,,A few years ago that meant tasks of a few minutes;
+Dialogue: 0,0:01:18.42,0:01:23.86,Sub,,0,0,0,,now it means more than two working days, and on this curve it soon means weeks.
+Dialogue: 0,0:01:25.36,0:01:29.12,Sub,,0,0,0,,AI has also started to speed up its own development.
+Dialogue: 0,0:01:29.20,0:01:33.98,Sub,,0,0,0,,In November 2026, METR reported that Anthropic’s models were improving about
+Dialogue: 0,0:01:34.06,0:01:36.06,Sub,,0,0,0,,twice as fast as before.
+Dialogue: 0,0:01:36.14,0:01:40.56,Sub,,0,0,0,,In December, Anthropic said it had crossed its own threshold for AI that speeds
+Dialogue: 0,0:01:40.64,0:01:45.88,Sub,,0,0,0,,up AI research, sooner than it expected, and that AI is now likely a large part
+Dialogue: 0,0:01:45.96,0:01:47.22,Sub,,0,0,0,,of the reason.
+Dialogue: 0,0:01:47.30,0:01:52.20,Sub,,0,0,0,,Anthropic says its AI, Claude, now leads about a quarter of its research work,
+Dialogue: 0,0:01:52.28,0:01:55.60,Sub,,0,0,0,,up from almost none at the start of 2026.
+Dialogue: 0,0:01:56.34,0:01:59.96,Sub,,0,0,0,,AI research happens almost entirely on computers,
+Dialogue: 0,0:02:00.04,0:02:03.42,Sub,,0,0,0,,in data centres full of chips that already exist.
+Dialogue: 0,0:02:03.50,0:02:07.00,Sub,,0,0,0,,Once an AI system can do that research as well as the best people,
+Dialogue: 0,0:02:07.08,0:02:10.34,Sub,,0,0,0,,it works about 10 times faster than they do and never stops.
+Dialogue: 0,0:02:10.42,0:02:14.72,Sub,,0,0,0,,That comes to roughly 40 times a person’s working week.
+Dialogue: 0,0:02:14.80,0:02:18.74,Sub,,0,0,0,,Now imagine you could hire as many copies as your chips can run.
+Dialogue: 0,0:02:19.44,0:02:22.04,Sub,,0,0,0,,Each generation then improves the next one,
+Dialogue: 0,0:02:22.12,0:02:25.74,Sub,,0,0,0,,and each improvement makes the following one easier to find.
+Dialogue: 0,0:02:25.82,0:02:30.36,Sub,,0,0,0,,Say a system spends a month finding a way to make training twice as efficient.
+Dialogue: 0,0:02:30.44,0:02:33.76,Sub,,0,0,0,,It hands that trick to its successor, which finds the next one in a couple
+Dialogue: 0,0:02:33.84,0:02:34.72,Sub,,0,0,0,,of weeks.
+Dialogue: 0,0:02:34.80,0:02:37.48,Sub,,0,0,0,,In 1965 the mathematician I. J.
+Dialogue: 0,0:02:37.56,0:02:41.38,Sub,,0,0,0,,Good called a loop like this an intelligence explosion.
+Dialogue: 0,0:02:41.46,0:02:45.34,Sub,,0,0,0,,It is the idea behind what most people now call the singularity.
+Dialogue: 0,0:02:45.42,0:02:49.28,Sub,,0,0,0,,Its first stage needs no new hardware, only better software,
+Dialogue: 0,0:02:49.36,0:02:52.88,Sub,,0,0,0,,so it runs until it reaches the limits of the existing chips.
+Dialogue: 0,0:02:52.96,0:02:57.00,Sub,,0,0,0,,From then on, progress is held back by the physical world of chips and power
+Dialogue: 0,0:02:57.08,0:02:58.28,Sub,,0,0,0,,plants.
+Dialogue: 0,0:02:58.98,0:03:01.10,Sub,,0,0,0,,This film is a scenario.
+Dialogue: 0,0:03:01.18,0:03:05.70,Sub,,0,0,0,,It assumes that in 2027 an AI can do the work of the best researchers,
+Dialogue: 0,0:03:05.78,0:03:09.88,Sub,,0,0,0,,and that within a year or two it becomes a superintelligence.
+Dialogue: 0,0:03:09.96,0:03:15.34,Sub,,0,0,0,,That timing follows AI 2027, a scenario from the AI Futures Project whose
+Dialogue: 0,0:03:15.42,0:03:18.92,Sub,,0,0,0,,forecasts have mostly held so far, and if it slips,
+Dialogue: 0,0:03:19.00,0:03:21.54,Sub,,0,0,0,,most of what follows still happens later.
+Dialogue: 0,0:03:21.62,0:03:24.42,Sub,,0,0,0,,I built a simulation of the years to 2040,
+Dialogue: 0,0:03:24.50,0:03:27.12,Sub,,0,0,0,,ran each set of policy choices 10,000 times,
+Dialogue: 0,0:03:27.20,0:03:30.14,Sub,,0,0,0,,and follow one typical run that goes well.
+Dialogue: 0,0:03:30.22,0:03:34.30,Sub,,0,0,0,,Dates for science, medicine and space come from expert forecasts.
+Dialogue: 0,0:03:34.38,0:03:38.66,Sub,,0,0,0,,On screen, the simulation’s numbers carry this mark and the forecasts carry
+Dialogue: 0,0:03:38.74,0:03:40.26,Sub,,0,0,0,,this one.
+Dialogue: 0,0:03:40.34,0:03:44.76,Sub,,0,0,0,,Dario Amodei, who runs Anthropic, describes where this leads as a country
+Dialogue: 0,0:03:44.84,0:03:47.26,Sub,,0,0,0,,of geniuses in a data centre.
+Dialogue: 0,0:03:47.34,0:03:51.60,Sub,,0,0,0,,For the first year or two, almost all of that country works inside the labs,
+Dialogue: 0,0:03:51.68,0:03:53.32,Sub,,0,0,0,,building the next model.
+Dialogue: 0,0:03:53.40,0:03:57.00,Sub,,0,0,0,,That changes once these systems can do a skilled professional’s job from start
+Dialogue: 0,0:03:57.08,0:03:58.08,Sub,,0,0,0,,to finish.
+Dialogue: 0,0:03:58.16,0:04:02.68,Sub,,0,0,0,,Many people call that point AGI, artificial general intelligence.
+Dialogue: 0,0:04:03.46,0:04:08.72,Sub,,0,0,0,,In the simulation, machines pass people in thinking work in 2028.
+Dialogue: 0,0:04:08.80,0:04:13.98,Sub,,0,0,0,,By the start of 2030 they do about 200 trillion hours of it a year.
+Dialogue: 0,0:04:14.06,0:04:18.08,Sub,,0,0,0,,By 2040 that has grown more than 800 times.
+Dialogue: 0,0:04:18.16,0:04:23.04,Sub,,0,0,0,,That is roughly 20,000 times all the work humanity does that year.
+Dialogue: 0,0:04:23.12,0:04:26.64,Sub,,0,0,0,,Doing that much with people would take more than 80 trillion of them working
+Dialogue: 0,0:04:26.72,0:04:30.94,Sub,,0,0,0,,full time, about 9,000 for every person alive.
+Dialogue: 0,0:04:31.02,0:04:35.56,Sub,,0,0,0,,By then almost any task done at a desk can be done by a machine faster and more
+Dialogue: 0,0:04:35.64,0:04:38.70,Sub,,0,0,0,,cheaply than by the person doing it now.
+Dialogue: 0,0:04:38.78,0:04:41.02,Sub,,0,0,0,,Even those numbers understate the change,
+Dialogue: 0,0:04:41.10,0:04:45.16,Sub,,0,0,0,,because counting in hours treats a superintelligence as a very large crowd
+Dialogue: 0,0:04:45.24,0:04:47.34,Sub,,0,0,0,,of ordinary professionals.
+Dialogue: 0,0:04:47.42,0:04:49.70,Sub,,0,0,0,,Once these systems think better than we do,
+Dialogue: 0,0:04:49.78,0:04:53.48,Sub,,0,0,0,,an hour of their work is worth far more than an hour of ours.
+Dialogue: 0,0:04:53.56,0:04:56.92,Sub,,0,0,0,,They skip the decades of training a person needs.
+Dialogue: 0,0:04:57.00,0:05:00.26,Sub,,0,0,0,,Every new copy starts with everything the last one learned,
+Dialogue: 0,0:05:00.34,0:05:04.14,Sub,,0,0,0,,and millions of them can work on one problem without the friction that slows any
+Dialogue: 0,0:05:04.22,0:05:07.10,Sub,,0,0,0,,human organisation.
+Dialogue: 0,0:05:07.18,0:05:10.08,Sub,,0,0,0,,Physical work runs on a slower clock.
+Dialogue: 0,0:05:10.16,0:05:13.90,Sub,,0,0,0,,Every robot has to be built, and so does everything behind it:
+Dialogue: 0,0:05:13.98,0:05:18.56,Sub,,0,0,0,,the motors, gearboxes, batteries, and sensors, the factories that make them,
+Dialogue: 0,0:05:18.64,0:05:21.06,Sub,,0,0,0,,and the power those factories run on.
+Dialogue: 0,0:05:21.14,0:05:25.90,Sub,,0,0,0,,At the end of 2026 more than 5 million industrial robots are at work,
+Dialogue: 0,0:05:25.98,0:05:29.12,Sub,,0,0,0,,nearly all of them robot arms on production lines.
+Dialogue: 0,0:05:29.20,0:05:34.08,Sub,,0,0,0,,Humanoids are the newest arrivals, with about 60,000 shipped in 2026,
+Dialogue: 0,0:05:34.16,0:05:36.66,Sub,,0,0,0,,almost all by Chinese companies.
+Dialogue: 0,0:05:36.74,0:05:39.84,Sub,,0,0,0,,They matter because they can work anywhere built for people,
+Dialogue: 0,0:05:39.92,0:05:43.30,Sub,,0,0,0,,including the factories that make more robots.
+Dialogue: 0,0:05:43.38,0:05:46.62,Sub,,0,0,0,,For the next few years those supply chains set the pace,
+Dialogue: 0,0:05:46.70,0:05:49.36,Sub,,0,0,0,,and they take years to expand.
+Dialogue: 0,0:05:49.44,0:05:53.08,Sub,,0,0,0,,The joints alone make up roughly half of what a humanoid costs.
+Dialogue: 0,0:05:53.16,0:05:56.16,Sub,,0,0,0,,Once robots are building most of the robot factories,
+Dialogue: 0,0:05:56.24,0:05:59.18,Sub,,0,0,0,,the number made each year grows with the fleet itself.
+Dialogue: 0,0:05:59.26,0:06:03.78,Sub,,0,0,0,,In the simulation the fleet reaches about 30 million by 2035.
+Dialogue: 0,0:06:03.86,0:06:06.92,Sub,,0,0,0,,By 2040 it is nearly one and a half billion,
+Dialogue: 0,0:06:07.00,0:06:11.14,Sub,,0,0,0,,and robots have just begun to do more physical work than people.
+Dialogue: 0,0:06:12.34,0:06:16.72,Sub,,0,0,0,,So there are two crossovers, about 12 years apart: thinking work first,
+Dialogue: 0,0:06:16.80,0:06:19.76,Sub,,0,0,0,,and physical work around 2040.
+Dialogue: 0,0:06:19.84,0:06:22.32,Sub,,0,0,0,,This film lives in the gap between them,
+Dialogue: 0,0:06:22.40,0:06:25.48,Sub,,0,0,0,,when we can design far more than we can build.
+Dialogue: 0,0:06:25.56,0:06:28.82,Sub,,0,0,0,,The decisions that matter in those years are about what gets built first,
+Dialogue: 0,0:06:28.90,0:06:31.38,Sub,,0,0,0,,and who it’s for.
+Dialogue: 0,0:06:31.46,0:06:35.26,Sub,,0,0,0,,Nobody can calculate the odds of getting through that gap precisely.
+Dialogue: 0,0:00:00.00,0:00:02.00,Top,,0,0,0,,Part One · 2-pop at 0.000 s · picture starts at 2.000 s

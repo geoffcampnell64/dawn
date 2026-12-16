@@ -1,0 +1,6 @@
+reel_in_s,reel_out_s,film_in,film_out,shots,who,moment,brief
+12.50,14.88,0:10.50,0:12.88,0-02,FOLEY,"""By late 2028""","A quiet office: gentle, sparse activity (a chair, a keyboard, a page). Read: an ordinary working day, barely there"
+14.88,18.71,0:12.88,0:16.71,0-03,FOLEY,"""every person on Earth combined""","Muffled harbour through a closed window: a low, distant port rumble, plus a quiet office"
+18.71,22.42,0:16.71,0:20.42,0-04,SILENT,plasma cutter,Keep (silent)
+22.42,26.08,0:20.42,0:24.08,0-05,FOLEY,the researchers' paper,HIGHLIGHT and paper handling synced to the strokes; quieter than before
+26.08,40.54,0:24.08,0:38.54,0-06 to 1-01,SILENT,"coin flip, Part One card",Keep (silent)

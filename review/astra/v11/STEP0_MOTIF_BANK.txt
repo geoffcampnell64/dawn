@@ -1,0 +1,26 @@
+STEP 0: BUILD THE MOTIF BANK (no reel in this step)
+
+Build every motif in MASTER_PROMPT.txt as reusable code (motifs.py: one function per motif and variant, with fixed parameters and a fixed
+random seed), and render a demo of each, so the director can approve the sounds before the 8 Parts are scored.
+
+Return one zip, v11_motif_bank.zip, containing:
+1. motifs.py: the code, documented; every function takes (duration or count, density, pitch curve where relevant, seed) and returns
+   stereo float32 at 48 kHz. This file will be given to every later session, which must import it and not change it.
+2. One demo WAV per motif (48 kHz, 24-bit, stereo, each under 10 s), named:
+   BLOCK_small_slow_to_fast.wav   (20 small blocks, accelerating from 2 per second to 30 per second, then one BIG)
+   BLOCK_big_many.wav             (40 BIG blocks landing as a distant dense patter, then one BIGGEST)
+   NODE_sparse.wav  NODE_dense.wav  NODE_accelerating.wav   (a few nodes; hundreds; density doubling every 1.5 s, 4 times)
+   GROW_steps.wav                 (5 bongs stepping up)
+   GOOD_series.wav  BAD_series.wav  BAD_deepening.wav
+   GOOD_crystal.wav BAD_crystal.wav GOOD_bio.wav BAD_bio.wav GOOD_computer.wav BAD_computer.wav GOOD_military.wav BAD_military.wav
+   GOOD_small.wav
+   SERVER_steady.wav  SERVER_slow_to_fast.wav
+   ELEC_pulses.wav  ELEC_line_linear_rise.wav  ELEC_line_exponential_rise.wav
+   PLUCK.wav  PLUCK_medical.wav  PLUCK_bad.wav  PLUCK_many_balls.wav   (10,000 tiny ticks like small balls dropping on glass, 4 s)
+   LINE_linear_rise.wav  LINE_exponential_whoop.wav  LINE_falling.wav  LINES_branching.wav   (one line becoming thousands)
+   CLOCK_speeding_up.wav  CONDENSE.wav   (many things collapsing into few)  CHORD_done.wav   (a pure, satisfying held chord, 4 s)
+   SHIELD_chink.wav  SLOWDOWN_wah.wav   (everything winding down into slow motion)
+3. REPORT.txt: one line per motif (what it is made of), and the SELF-CHECK numbers for every demo (no noise; silence is exact zeros).
+
+The sounds must follow THE INTENT and THE ONE ABSOLUTE RULE in MASTER_PROMPT.txt. Pure, clean, satisfying, modern; never noisy, never
+scratchy, never dial-up or sci-fi.

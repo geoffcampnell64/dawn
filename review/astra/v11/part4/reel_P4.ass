@@ -1,0 +1,119 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 960
+PlayResY: 540
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Alignment, MarginL, MarginR, MarginV, BorderStyle, Outline, Shadow
+Style: Top,DejaVu Sans,20,&H00FFFF00,&H00000000,&H80000000,1,7,12,12,10,3,1,0
+Style: Sub,DejaVu Sans,18,&H00FFFFFF,&H00000000,&H80000000,0,2,40,40,14,3,1,0
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.00,0:00:32.50,Top,,0,0,0,,4-01
+Dialogue: 0,0:00:32.50,0:00:40.50,Top,,0,0,0,,4-02
+Dialogue: 0,0:00:40.50,0:00:43.75,Top,,0,0,0,,4-03
+Dialogue: 0,0:00:43.75,0:01:04.00,Top,,0,0,0,,4-04
+Dialogue: 0,0:01:04.00,0:01:08.92,Top,,0,0,0,,4-05
+Dialogue: 0,0:01:08.92,0:01:32.13,Top,,0,0,0,,4-06
+Dialogue: 0,0:01:32.13,0:01:39.92,Top,,0,0,0,,4-07
+Dialogue: 0,0:01:39.92,0:01:44.50,Top,,0,0,0,,4-08
+Dialogue: 0,0:01:44.50,0:01:52.59,Top,,0,0,0,,4-09
+Dialogue: 0,0:01:52.59,0:01:54.25,Top,,0,0,0,,4-10
+Dialogue: 0,0:01:54.25,0:01:58.79,Top,,0,0,0,,4-11
+Dialogue: 0,0:01:58.79,0:02:04.09,Top,,0,0,0,,4-12
+Dialogue: 0,0:02:04.09,0:02:06.13,Top,,0,0,0,,4-13
+Dialogue: 0,0:02:06.13,0:02:09.13,Top,,0,0,0,,4-14
+Dialogue: 0,0:02:09.13,0:02:18.04,Top,,0,0,0,,4-15
+Dialogue: 0,0:02:18.04,0:02:28.42,Top,,0,0,0,,4-16
+Dialogue: 0,0:02:28.42,0:02:42.38,Top,,0,0,0,,4-17
+Dialogue: 0,0:02:42.38,0:02:47.50,Top,,0,0,0,,4-18
+Dialogue: 0,0:02:47.50,0:02:53.04,Top,,0,0,0,,4-19
+Dialogue: 0,0:02:53.04,0:02:54.92,Top,,0,0,0,,4-20
+Dialogue: 0,0:02:54.92,0:03:01.83,Top,,0,0,0,,4-21
+Dialogue: 0,0:03:01.83,0:03:31.92,Top,,0,0,0,,4-22
+Dialogue: 0,0:03:31.92,0:03:38.09,Top,,0,0,0,,4-23
+Dialogue: 0,0:03:38.09,0:03:49.29,Top,,0,0,0,,4-24
+Dialogue: 0,0:03:49.29,0:03:53.09,Top,,0,0,0,,4-25
+Dialogue: 0,0:03:53.09,0:03:55.59,Top,,0,0,0,,4-26
+Dialogue: 0,0:03:55.59,0:03:58.00,Top,,0,0,0,,4-27
+Dialogue: 0,0:03:58.00,0:04:04.42,Top,,0,0,0,,4-28
+Dialogue: 0,0:04:04.42,0:04:14.50,Top,,0,0,0,,4-29
+Dialogue: 0,0:04:14.50,0:04:22.46,Top,,0,0,0,,4-30
+Dialogue: 0,0:04:22.46,0:04:30.75,Top,,0,0,0,,4-31
+Dialogue: 0,0:00:02.03,0:00:05.47,Sub,,0,0,0,,because chips can be built faster than the power plants to run them.
+Dialogue: 0,0:00:05.55,0:00:09.65,Sub,,0,0,0,,Today the world’s data centres draw well under a tenth of a terawatt,
+Dialogue: 0,0:00:09.73,0:00:13.55,Sub,,0,0,0,,between one and 2% of the electricity humanity generates.
+Dialogue: 0,0:00:13.63,0:00:17.91,Sub,,0,0,0,,A terawatt is about the average output of China’s whole power system,
+Dialogue: 0,0:00:17.99,0:00:19.63,Sub,,0,0,0,,the largest in the world.
+Dialogue: 0,0:00:19.71,0:00:22.43,Sub,,0,0,0,,By the end of 2040, in the simulation,
+Dialogue: 0,0:00:22.51,0:00:26.21,Sub,,0,0,0,,the world uses about 17 terawatts of electricity.
+Dialogue: 0,0:00:26.29,0:00:29.31,Sub,,0,0,0,,That is more than 4 times what it uses now.
+Dialogue: 0,0:00:29.39,0:00:31.77,Sub,,0,0,0,,About a quarter of it goes to AI.
+Dialogue: 0,0:00:32.63,0:00:35.05,Sub,,0,0,0,,The early build-out is dirty.
+Dialogue: 0,0:00:35.13,0:00:39.29,Sub,,0,0,0,,The fastest way to power a data centre today is to burn natural gas in turbines
+Dialogue: 0,0:00:39.37,0:00:43.73,Sub,,0,0,0,,beside it, and much of the American build-out is doing exactly that.
+Dialogue: 0,0:00:43.81,0:00:47.89,Sub,,0,0,0,,The bet is that what gets built in the race will help clean up afterwards,
+Dialogue: 0,0:00:47.97,0:00:52.89,Sub,,0,0,0,,and it only pays off if the clean build-out that follows is fast and very large.
+Dialogue: 0,0:00:52.97,0:00:56.55,Sub,,0,0,0,,If it isn’t, the natural gas power plants built for the race keep running
+Dialogue: 0,0:00:56.63,0:00:58.93,Sub,,0,0,0,,for the 40 years they’re designed to last,
+Dialogue: 0,0:00:59.01,0:01:03.15,Sub,,0,0,0,,and the carbon from the takeoff stays in the air for centuries.
+Dialogue: 0,0:01:03.23,0:01:08.87,Sub,,0,0,0,,In this version the clean build-out comes fast, and solar leads it.
+Dialogue: 0,0:01:08.95,0:01:10.89,Sub,,0,0,0,,A solar panel is a factory product,
+Dialogue: 0,0:01:10.97,0:01:14.15,Sub,,0,0,0,,so rising production has made panels steadily cheaper,
+Dialogue: 0,0:01:14.23,0:01:18.87,Sub,,0,0,0,,and in sunny places they now make the cheapest electricity there has ever been.
+Dialogue: 0,0:01:18.95,0:01:23.71,Sub,,0,0,0,,The world’s solar fleet passed 3 terawatts of capacity in early 2026,
+Dialogue: 0,0:01:23.79,0:01:26.03,Sub,,0,0,0,,about 3 times what it was 4 years earlier.
+Dialogue: 0,0:01:26.11,0:01:32.09,Sub,,0,0,0,,Even so, it supplied under a tenth of the world’s electricity in 2025.
+Dialogue: 0,0:01:32.17,0:01:35.45,Sub,,0,0,0,,In the simulation, once robots take over the installation,
+Dialogue: 0,0:01:35.53,0:01:39.67,Sub,,0,0,0,,the amount built each year grows more than tenfold by 2040.
+Dialogue: 0,0:01:39.75,0:01:42.95,Sub,,0,0,0,,Solar becomes the world’s largest source of electricity,
+Dialogue: 0,0:01:43.03,0:01:44.39,Sub,,0,0,0,,supplying nearly half of it.
+Dialogue: 0,0:01:44.47,0:01:47.75,Sub,,0,0,0,,Hour by hour, AI forecasts weather and demand,
+Dialogue: 0,0:01:47.83,0:01:51.59,Sub,,0,0,0,,and it balances that much sunshine against millions of loads every second.
+Dialogue: 0,0:01:51.67,0:01:56.51,Sub,,0,0,0,,Cheap sodium batteries, built from one of the most abundant elements on Earth,
+Dialogue: 0,0:01:56.59,0:01:58.49,Sub,,0,0,0,,carry the power through the night.
+Dialogue: 0,0:01:58.57,0:02:02.91,Sub,,0,0,0,,By the mid-2030s the best batteries hold twice as much energy per kilogram
+Dialogue: 0,0:02:02.99,0:02:07.33,Sub,,0,0,0,,as today’s, enough for electric long-haul trucks and robots that work a full
+Dialogue: 0,0:02:07.41,0:02:08.97,Sub,,0,0,0,,shift.
+Dialogue: 0,0:02:09.05,0:02:13.47,Sub,,0,0,0,,The grid costs almost as much as the panels and takes far longer to build,
+Dialogue: 0,0:02:13.55,0:02:16.49,Sub,,0,0,0,,because the sunniest land is rarely where people live.
+Dialogue: 0,0:02:16.57,0:02:20.03,Sub,,0,0,0,,The International Energy Agency estimates that meeting today’s climate targets
+Dialogue: 0,0:02:20.11,0:02:25.37,Sub,,0,0,0,,means adding or replacing about 80 million kilometres of power lines by 2040,
+Dialogue: 0,0:02:25.45,0:02:28.33,Sub,,0,0,0,,as much as the entire grid that exists now.
+Dialogue: 0,0:02:28.41,0:02:31.45,Sub,,0,0,0,,A single new line can take a decade to approve.
+Dialogue: 0,0:02:31.53,0:02:34.63,Sub,,0,0,0,,Superintelligence goes after the slow parts.
+Dialogue: 0,0:02:34.71,0:02:37.67,Sub,,0,0,0,,It can survey and route a 0 kilometres of line in a week,
+Dialogue: 0,0:02:37.75,0:02:42.09,Sub,,0,0,0,,and prepare in days the environmental reviews that now take years.
+Dialogue: 0,0:02:42.17,0:02:46.93,Sub,,0,0,0,,From around 2030, the giant custom-built transformers that take years to arrive
+Dialogue: 0,0:02:47.01,0:02:49.47,Sub,,0,0,0,,are replaced by solid-state versions,
+Dialogue: 0,0:02:49.55,0:02:52.81,Sub,,0,0,0,,built from power electronics on ordinary assembly lines.
+Dialogue: 0,0:02:52.89,0:02:57.21,Sub,,0,0,0,,Robots string the lines, and high-voltage cables over land and under the sea
+Dialogue: 0,0:02:57.29,0:03:01.49,Sub,,0,0,0,,join national grids into continental supergrids.
+Dialogue: 0,0:03:01.57,0:03:06.51,Sub,,0,0,0,,By the end of 2040 there’s roughly four and a half 0 times as much computing
+Dialogue: 0,0:03:06.59,0:03:09.07,Sub,,0,0,0,,power in the world as there is today.
+Dialogue: 0,0:03:09.15,0:03:13.35,Sub,,0,0,0,,AI helps lay out chips, and chips are stacked into three-dimensional blocks
+Dialogue: 0,0:03:13.43,0:03:15.05,Sub,,0,0,0,,with coolant running through them,
+Dialogue: 0,0:03:15.13,0:03:18.45,Sub,,0,0,0,,so data travels millimetres instead of centimetres.
+Dialogue: 0,0:03:18.53,0:03:21.19,Sub,,0,0,0,,Light replaces copper between chips,
+Dialogue: 0,0:03:21.27,0:03:24.97,Sub,,0,0,0,,because sending data as laser pulses through glass wastes far less energy
+Dialogue: 0,0:03:25.05,0:03:27.31,Sub,,0,0,0,,than pushing electrons through metal.
+Dialogue: 0,0:03:27.39,0:03:31.99,Sub,,0,0,0,,By the early 2030s some processors do their arithmetic optically.
+Dialogue: 0,0:03:32.07,0:03:36.29,Sub,,0,0,0,,Better design and photonics are how that much computing fits into AI’s share
+Dialogue: 0,0:03:36.37,0:03:37.97,Sub,,0,0,0,,of the world’s power.
+Dialogue: 0,0:03:38.05,0:03:41.87,Sub,,0,0,0,,Further out, after 2040, is the reversible computer,
+Dialogue: 0,0:03:41.95,0:03:46.15,Sub,,0,0,0,,a chip whose calculations can run backwards to recover the energy today’s chips
+Dialogue: 0,0:03:46.23,0:03:49.09,Sub,,0,0,0,,throw away as heat.
+Dialogue: 0,0:03:49.17,0:03:52.03,Sub,,0,0,0,,Fusion is the longer-term prize.
+Dialogue: 0,0:03:52.11,0:03:54.71,Sub,,0,0,0,,Its fuel comes from seawater and lithium,
+Dialogue: 0,0:03:54.79,0:03:58.07,Sub,,0,0,0,,and it produces no carbon and very little long-lived waste.
+Dialogue: 0,0:03:58.15,0:04:01.63,Sub,,0,0,0,,The hard parts are holding a plasma many times hotter than the Sun’s core
+Dialogue: 0,0:04:01.71,0:04:04.33,Sub,,0,0,0,,and building walls that survive it.
+Dialogue: 0,0:04:04.41,0:04:07.85,Sub,,0,0,0,,AI already steers plasma in experimental reactors,
+Dialogue: 0,0:04:07.93,0:04:11.57,Sub,,0,0,0,,and in this version superintelligence also designs the magnets,
+Dialogue: 0,0:04:11.65,0:04:14.45,Sub,,0,0,0,,the materials and the control systems.
+Dialogue: 0,0:04:14.53,0:04:19.11,Sub,,0,0,0,,In the early 2030s an experimental reactor releases more than 10 times the power
+Dialogue: 0,0:04:19.19,0:04:22.29,Sub,,0,0,0,,used to heat its plasma, which settles the physics.
+Dialogue: 0,0:04:22.37,0:04:25.95,Sub,,0,0,0,,By 2040 the first fusion power plants are under construction,
+Dialogue: 0,0:04:26.03,0:04:29.21,Sub,,0,0,0,,and in the 2040s they start feeding the grid.
+Dialogue: 0,0:00:00.00,0:00:02.00,Top,,0,0,0,,Part Four · 2-pop at 0.000 s · picture starts at 2.000 s
