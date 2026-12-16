@@ -184,7 +184,7 @@ New motif: ELEC = an electrical version of the pure-tone family, pleasant to lis
 | 4-17 | "a single new line can take a decade to approve" | REDO | PAPER (approvals, stamps), slow |
 | 4-18 to 4-21 | transformers, robots stringing lines | REDO | Electrical hum allowed on transformers; robot actuators on the line-stringing |
 | 4-23/4-24 | photonics, reversible computing | REDO | SERVER (quiet) with clean pure-tone light pulses |
-| 4-25 to 4-31 | fusion | REDO | Plasma: a clean, powerful low tone (no hiss, no whoosh); graphs ELEC; AI steering plasma = NODE + GOOD; reactor footage: Foley of what is visible, no hiss |
+| 4-25 to 4-31 | fusion | REDO | Plasma: a deep, rhythmic, pulsing warble ("bwah-bwah-bwah"), smooth and powerful, NOT electrical static or crackle (Geoff); no hiss, no whoosh. Graphs ELEC; AI steering plasma = NODE + GOOD; reactor footage: Foley of what is visible |
 | 5-01 to 5-02 | Part Five, "design a better factory" | REDO | NODE then BLOCK-like assembly ticks as the factory forms |
 | 5-03 to 5-05 | special zones at deepwater ports | REDO | Port Foley (as 1-24); approvals in weeks = PAPER stamp, quick |
 | 5-06 to 5-08 | factory cell copies itself | REDO | Robot actuators building; each copy lands with BIG; capacity growth as an exponential whoop |
@@ -194,7 +194,7 @@ New motif: ELEC = an electrical version of the pure-tone family, pleasant to lis
 | 5-21 to 5-24 | drinking water, desalination, farms | REDO | Water: clean flowing water (allowed), not a noise bed; drip irrigation drips |
 | 5-25 to 5-28 | rail, shipyards, phone recycling | REDO | Robot rail laying, shipyard welding, phones stripped: small clicks and parts sorted |
 | 5-29 to 5-36 | food: fermentation tanks, cultivated meat, crops | REDO | Tanks: gentle liquid; lab: SERVER-light beeps; crops: no bed |
-| 5-37 to 5-44 | Moon: Artemis, base, launchers, tugs, debris lasers | REDO | Space is silent: sound only for instruments and machines on screen (excavator, launcher), ELEC pulses for the launcher and lasers |
+| 5-37 to 5-44 | Moon: Artemis, base, launchers, tugs, debris lasers | REDO | The film convention for space (Apollo footage, First Man): indistinct radio and mission-control chatter, the short Quindar beeps that open and close each Apollo transmission, suit breathing where a person is on screen; machines heard through contact (muffled, low), never as open-air sound: the excavator, the launcher thump, the tug thrusters as a felt low pulse; ELEC pulses on the launcher and lasers. Launch footage (Artemis II): the roar heard from a distance |
 | 6-01 to 6-03 | climate: heat, the Atlantic current | REDO | House graph sounds; a slowing current = a slowing tone |
 | 6-04 to 6-06 | knowing what is happening, coral, forestry | REDO | NODE gentle; coral: soft water; forestry robots: actuators |
 | 6-07 to 6-12 | solar geoengineering, Pinatubo, the haze | REDO | Somber and careful; the aerosol spread as a slow widening tone; runs under the Pact = GOOD |
@@ -212,3 +212,14 @@ New motif: ELEC = an electrical version of the pure-tone family, pleasant to lis
 - The close (7-22 to 7-27): music only, then the Coin End as is.
 - Balance: effects and music at even weight under the narration (the reference clips set the exact numbers).
 - Trail-work shot (2-45): replace it with a better free real shot of people doing meaningful work (picture fix, before Astra).
+
+## Picture fixes: DONE (16 Dec) -> renders/FILM/Dawn_v11_picture.mp4 (62,783 frames, decode clean, no full re-encode)
+V10's AV1 copied bit for bit except four chunks (keyframe to keyframe), re-encoded with the film's own settings (SVT-AV1 1.7, preset 6,
+1000 kb/s VBR, 10-bit, 161-frame GOP); pieces cut by exact frame count, joined as raw AV1 (OBU) and re-timestamped by frame number.
+| Fix | Film | Frames | Source |
+|---|---|---|---|
+| Paper glide (2-12) | 597.000-610.417 s | 14328-14649 | P2A re-rendered (motion/src/p2a/Papers.tsx: NOPUNCH on the two "do not present" strokes) |
+| Trail work (2-45) | chunk 945.875-952.500 s, shot 947.29-949.92 | 22701-22859 (shot 22735-22797) | Geoff's CCC trail video at 119.0 s (two crew clearing brush), 1.08x left-anchored zoom crops out the CCC logo, 3% push; neighbours from the master |
+| Steel (5-16) | 1884.875-1898.292 s, shot 1887.79-1896.83 | 45237-45558 (shot 45307-45523) | Geoff's steel video at 439.0 s (the furnace tapping, caption-free 435-455.9 s), 3% push; neighbours from the master |
+Checks: every copied stretch identical to V10 (0.00); joins 0.26-0.33 (invisible); the decode is clean.
+Credits needed from Geoff: the source and licence of the CCC trail video (California Conservation Corps) and of the steel video. The old trail credit (Grand Canyon Conservancy / L. Cisneros) comes out.

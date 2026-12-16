@@ -159,7 +159,7 @@ export const PaperStatements: React.FC<{at: number}> = ({at}) => <Table at={at} 
       {x: 212, y: 194, w: 511, h: 39, t: W43(121.9), d: 0.5, xh: NOPUNCH},    // NATIONAL SECURITY AGENCY                            the header and
       {x: 212, y: 147, w: 749, h: 39, t: W43(122.7), d: 0.7, xh: NOPUNCH},    // OFFICE OF THE NATIONAL CYBER DIRECTOR               date light in
       {x: 212, y: 241, w: 1027, h: 39, t: W43(124.54), d: 0.9, xh: NOPUNCH},   // CYBERSECURITY AND INFRASTRUCTURE SECURITY AGENCY    place)
-      {x: 747, y: 1871, w: 817, h: 39, t: W43(127.5), d: 0.9}, {x: 212, y: 1918, w: 194, h: 39, t: W43(128.4), d: 0.35},   // do not present an immediate and widespread threat …
+      {x: 747, y: 1871, w: 817, h: 39, t: W43(127.5), d: 0.9, xh: NOPUNCH}, {x: 212, y: 1918, w: 194, h: 39, t: W43(128.4), d: 0.35, xh: NOPUNCH},   // do not present an immediate and widespread threat … (V11, Geoff 16 Dec: light in place; the punch-in's release collided with the glide to the NSA page, 10:04-10:07)
     ]},
     // NSA press release, 2 Dec (nsa.gov, captured by the sourcing pass): "NSA advises National Security Systems (NSS) owners,
     // operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC)." from "operators"
