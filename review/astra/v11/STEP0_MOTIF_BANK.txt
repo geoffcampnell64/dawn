@@ -1,4 +1,11 @@
-STEP 0: BUILD THE MOTIF BANK (no reel in this step)
+STEP 0: BUILD THE MOTIF BANK, THEN GET THE DIRECTOR'S APPROVAL (no reel in this step)
+
+This step is a conversation with the director. Unlike the scoring steps, here you DO stop and ask:
+1. Build and render every demo below.
+2. Present them for approval: give the director each demo WAV to play, with one line on what it is and what it means in the film,
+   grouped by motif. Then ask him to approve or reject each motif, with notes.
+3. Revise every rejected motif following his notes, re-render, and present only the revised ones again. Repeat until he approves all.
+4. Only then build and return v11_motif_bank.zip.
 
 Build every motif in MASTER_PROMPT.txt as reusable code (motifs.py: one function per motif and variant, with fixed parameters and a fixed
 random seed), and render a demo of each, so the director can approve the sounds before the 8 Parts are scored.

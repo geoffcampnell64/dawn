@@ -1,7 +1,9 @@
 HOW TO USE (for Geoff)
 Step 0 first: start a new Astra session with code execution, high reasoning, attach v11_step0_motif_bank.zip and send only:
   "Unzip the attached file and follow MASTER_PROMPT.txt and STEP0_MOTIF_BANK.txt inside it exactly."
-Return the motif bank zip to Claude Code. After it is checked, run the 8 Part zips (any order, one new session each), each with:
+Astra will play you every motif and ask you to approve or reject each one; it revises until you approve them all, then returns the
+motif bank zip. Send it to Claude Code: Claude checks every motif for noise and builds a listening page so you can approve the final
+bank once more. Only then run the 8 Part zips (any order, one new session each), each with:
   "Unzip the attached file and follow MASTER_PROMPT.txt and RUN_THIS_PART.txt inside it exactly."
 Return each Part's WAV (and its report) to Claude Code.
 
