@@ -131,3 +131,4 @@ sfx/foley_v8/*.flac
 motion/sheet/
 renders/FILM/v8_split/
 review/v8/subs/narration_16k.wav
+review/v8/subs/whisper_words_pass1.json
