@@ -10,7 +10,7 @@ tokamak pit as the big reactor, the Unitree humanoid assembling a motor, the Lum
 rocket nozzle as a quiet detail at the edge. The sun breaks over the limb at the centre: a hot core, short rays, a horizontal
 flare, the orange air layer hugging the limb with a thin blue layer above it, the glow fading along the limb away from the sun.
 Usage: python3 -I tools/packaging/collage_v5.py PLATES_DIR CUT_DIR OUT.png"""
-import sys, pathlib, numpy as np, cv2
+import os, sys, pathlib, numpy as np, cv2
 from PIL import Image, ImageFilter, ImageDraw
 P, CUT, OUT = (pathlib.Path(a) for a in sys.argv[1:4]); W, H = 1280, 720
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -52,6 +52,9 @@ sf = np.asarray(Image.fromarray(sf.astype(np.uint8)).filter(ImageFilter.Gaussian
 right[200:720, 460:1280] = grade(sf, GOOD, .3) * .78
 seam = 640 + (yy - H / 2) * -0.3; m = np.clip((xx - (seam - 160)) / 320, 0, 1); m = m * m * (3 - 2 * m)
 img = left * (1 - m[..., None]) + right * m[..., None]
+# v7: the plates' own top edges (y 160 left, 200 right) now sit inside the glow dome, so feather them out
+_fl = np.clip((yy - 160) / 140, 0, 1) ** 1.5; _fr = np.clip((yy - 200) / 140, 0, 1) ** 1.5
+img = left * ((1 - m) * _fl)[..., None] + right * (m * _fr)[..., None]
 # the fusion reactor from inside (burst x_tokamak): graded like the rest, but the plasma keeps its own pink in proportion to its
 # brightness; a wide gaussian mask (no edge anywhere) blends it into the solar farm
 FW_, FH_ = 520, 420; FX_, FY_ = 700, 165                            # v7: up and right, clear of the coins
@@ -79,9 +82,15 @@ img = over(img, hum, 1030, 330, GOOD, KEEP, (255, 190, 120))
 sol = Image.open(CUT.parent / 'cut2' / 'lumi21_crop2.png').convert('RGBA'); sa = np.asarray(sol).copy()
 n_, lab_, st_, _ = cv2.connectedComponentsWithStats((sa[..., 3] > 40).astype(np.uint8)); big = 1 + int(np.argmax(st_[1:, 4])); sa[..., 3] = np.where(lab_ == big, sa[..., 3], 0)   # robot + panel, not the worker
 sol = Image.fromarray(sa); sol = sol.crop(sol.getbbox()); sol = sol.resize((330, int(sol.height * 330 / sol.width)), Image.LANCZOS); img = over(img, sol, 960, 480, GOOD, KEEP + .1, (255, 200, 140))
-noz = scaled(CUT / 'good_x_nozzle.png', h=125); img = over(img, noz, 1150, 262, GOOD, KEEP, (255, 190, 120), op=.55)   # a quiet detail at the edge
+noz = scaled(CUT / 'good_x_nozzle.png', h=125); _na = np.asarray(noz).copy(); _h, _w = _na.shape[:2]      # v7: soft vignette, no box edge
+_gy, _gx = np.mgrid[0:_h, 0:_w]; _na[..., 3] = (_na[..., 3] * np.clip(np.exp(-(((_gx - _w / 2) / (_w * .42)) ** 2 + ((_gy - _h / 2) / (_h * .45)) ** 2) ** 1.5) * 1.3, 0, 1)).astype(np.uint8)
+img = over(img, Image.fromarray(_na), 1150, 262, GOOD, KEEP, (255, 190, 120), op=.55)   # a quiet detail at the edge
 # ---------- the band: black above, images from just under the title down to the planet ----------
-band = np.clip((yy - 245) / 170, 0, 1); band = (band * band * (3 - 2 * band))[..., None]
+# v7: the top edge is no longer flat. It follows the shape of the glow around a sunrise: an elliptical dome centred on the sun,
+# highest above the sun and falling away to the sides, with a long, soft falloff (no visible line)
+_ex, _ey = float(os.environ.get('RX', 1150)), float(os.environ.get('RY', 290)); _sx, _sy = 640, float(os.environ.get('APEX', 470))
+_e = np.sqrt(((xx - _sx) / _ex) ** 2 + (np.clip(_sy - yy, 0, None) / _ey) ** 2)
+band = np.clip((1.0 - _e) / (1.0 - float(os.environ.get('E0', .5))), 0, 1); band = (band * band * (3 - 2 * band))[..., None]
 img = img * band
 # ---------- planet and a sunrise as photographed from orbit ----------
 TILT = np.radians(3.0)                                              # the horizon tilts a little, as in ISS frames
