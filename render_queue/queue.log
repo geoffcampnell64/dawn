@@ -540,3 +540,6 @@
 04:08:16 done  b18_P7_v15
 04:18:16 start b19_P7_v16
 04:18 P5 v17 passes (frames ok; shipyard holds 18 -> 3, the clip's own still moments). P7 v15 showed overlapping '1'/'1.0' ruler labels mid cross-fade: fixed, b19_P7_v16 queued
+04:22:59 done  b19_P7_v16
+04:29 P7 v16 passes (ruler labels clean). Superseded section versions deleted. zz_FILM_v8 queued: x265 medium crf 20 master
+04:29:59 start zz_FILM_v8
