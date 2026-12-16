@@ -63,6 +63,31 @@ THUMBS = {
 """,
 }
 
+
+# --- t13 variants (Geoff, 16 Dec): the coin about twice the size, and both faces visible without the split.
+TITLE = f"""
+<div class="bg" style="background-image:url('{img('dawn_clean.png')}'); background-size: 135%; background-position: 50% 100%; top:70px; bottom:-70px;"></div>
+<div class="t" style="left:0; right:0; top:34px; text-align:center; font-size:42px; font-stretch:125%; font-weight:700; letter-spacing:.32em;">
+  The <span style="color:{GOLD}">Dawn</span> of the</div>
+<div class="t" style="left:0; right:0; top:88px; text-align:center; font-size:116px; font-stretch:78%;">Superintelligence</div>
+<div class="t" style="left:0; right:0; top:196px; text-align:center; font-size:104px; font-stretch:125%; letter-spacing:.18em;">Era</div>
+"""
+TAILS = "filter: grayscale(1) brightness(.42) contrast(1.5) sepia(.35) drop-shadow(0 0 18px rgba(140,170,255,.28));"
+HEADS = "filter: sepia(.9) saturate(1.5) hue-rotate(-6deg) brightness(1.02) contrast(1.15) drop-shadow(0 0 30px rgba(255,190,90,.8)) drop-shadow(0 0 80px rgba(255,150,60,.5));"
+THUMBS['t13b_title_flip_arc'] = TITLE + f"""
+<img src="{img('b_tails_face_on.png')}" style="position:absolute; left:250px; top:470px; width:120px; opacity:.85; {TAILS}">
+<img src="{img('e_edge_on_midflip.png')}" style="position:absolute; left:410px; top:418px; width:150px; opacity:.9; {HEADS}">
+<img src="{img('a_heads_face_on.png')}" style="position:absolute; left:545px; top:300px; width:240px; {HEADS}">
+"""
+THUMBS['t13c_title_two_faces'] = TITLE + f"""
+<img src="{img('g_tails_45.png')}" style="position:absolute; left:360px; top:318px; width:190px; {TAILS}">
+<img src="{img('g_heads_45.png')}" style="position:absolute; left:730px; top:318px; width:190px; {HEADS}">
+"""
+THUMBS['t13d_title_tails_behind'] = TITLE + f"""
+<img src="{img('d_tails_three_quarter.png')}" style="position:absolute; left:470px; top:320px; width:210px; opacity:.9; {TAILS}">
+<img src="{img('c_heads_three_quarter.png')}" style="position:absolute; left:610px; top:290px; width:240px; {HEADS}">
+"""
+
 for name, body in THUMBS.items():
     (OUT / f'{name}.html').write_text(f"<html><head>{BASE}</head><body>{body}</body></html>")
 # screenshots: node tools/packaging/shoot.js OUT_DIR (Playwright, 1280x720)

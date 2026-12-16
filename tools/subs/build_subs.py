@@ -22,7 +22,21 @@ stoks = []   # (line, display token, normalized)
 for ln, text in lines:
     for t in text.split():
         stoks.append((ln, t, norm(t)))
-wtoks = [norm(w['w']) for w in W]
+# whisper spelling vs the script: digits back to words (1 -> one), and split compounds merged back (super intelligence)
+NW = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen',
+      'sixteen','seventeen','eighteen','nineteen','twenty']
+vocab = {t[2] for t in stoks}
+W2 = []
+for w in W:
+    n = norm(w['w'])
+    if n.isdigit() and int(n) <= 20 and n not in vocab: n = NW[int(n)]
+    if W2 and (W2[-1]['n'] + n) in vocab and W2[-1]['n'] not in vocab | {'super'} - {'super'} and True:
+        pass
+    if W2 and (W2[-1]['n'] + n) in vocab and (W2[-1]['n'] not in vocab or n not in vocab):
+        W2[-1] = {'w': W2[-1]['w'] + w['w'], 'n': W2[-1]['n'] + n, 's': W2[-1]['s'], 'e': w['e']}; continue
+    W2.append({'w': w['w'], 'n': n, 's': w['s'], 'e': w['e']})
+W = W2
+wtoks = [w['n'] for w in W]
 sm = difflib.SequenceMatcher(None, [t[2] for t in stoks], wtoks, autojunk=False)
 tim = [None] * len(stoks)
 for a, b, n in sm.get_matching_blocks():
@@ -34,17 +48,33 @@ for i, (ln, _, _) in enumerate(stoks): by_line.setdefault(ln, []).append(i)
 report = []
 for ln, idx in by_line.items():
     r = sum(tim[i] is not None for i in idx) / len(idx)
+    if r < 0.4:   # spoken out of script order (the title and Part One card are read in the cold open): match the line alone
+        lm = difflib.SequenceMatcher(None, [stoks[i][2] for i in idx], wtoks, autojunk=False)
+        blocks = [bl for bl in lm.get_matching_blocks() if bl.size]
+        if blocks and sum(bl.size for bl in blocks) / len(idx) >= 0.6:
+            for bl in blocks:
+                for k in range(bl.size): tim[idx[bl.a + k]] = (W[bl.b + k]['s'], W[bl.b + k]['e'])
+            r = sum(tim[i] is not None for i in idx) / len(idx); report.append(f'{ln}: matched out of order at {W[blocks[0].b]["s"]:.1f}s')
     if r >= 0.4: keep.add(ln)
     if r < 0.9: report.append(f'{ln}: {r:.0%} of words matched' + ('' if r >= 0.4 else ' -> dropped (not spoken)'))
 # fill unmatched words inside kept lines by interpolation
 idx_all = [i for i in range(len(stoks)) if stoks[i][0] in keep]
 known = [i for i in idx_all if tim[i]]
-for j, i in enumerate(idx_all):
-    if tim[i]: continue
-    prev = max((k for k in known if k < i), default=None); nxt = min((k for k in known if k > i), default=None)
-    s = tim[prev][1] if prev is not None else tim[nxt][0] - 0.3
-    e = tim[nxt][0] if nxt is not None else s + 0.3
-    tim[i] = (s, max(s + 0.05, min(e, s + 0.4)))
+FAST = []
+# runs of unmatched words (whisper skipped or misheard them) share the gap between their matched neighbours by length
+j = 0
+while j < len(idx_all):
+    if tim[idx_all[j]]: j += 1; continue
+    k = j
+    while k < len(idx_all) and not tim[idx_all[k]]: k += 1
+    t1 = tim[idx_all[j - 1]][1] if j > 0 else (tim[idx_all[k]][0] - 0.4 * (k - j) if k < len(idx_all) else 0)
+    t2 = tim[idx_all[k]][0] if k < len(idx_all) else t1 + 0.35 * (k - j)
+    t2 = max(t2, t1 + 0.1 * (k - j))
+    L = [len(stoks[idx_all[x]][1]) + 1 for x in range(j, k)]; tot = sum(L); acc = 0
+    if tot / max(0.05, t2 - t1) > 22: FAST.append((round(t1 - 3, 2), round(t2 + 3, 2)))
+    for x, l in zip(range(j, k), L):
+        tim[idx_all[x]] = (t1 + (t2 - t1) * acc / tot, t1 + (t2 - t1) * (acc + l) / tot); acc += l
+    j = k
 
 # ---- digits for spoken numbers -----------------------------------------------------------------------------------------------
 UNITS = {'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
@@ -110,6 +140,14 @@ def digits(tokens):
 MAXC, MAXD, MIND, GAP = 42, 6.5, 1.2, 2 / 24
 NOBREAK_AFTER = {'a', 'an', 'the', 'of', 'to', 'in', 'on', 'at', 'for', 'by', 'with', 'from', 'and', 'or', 'but', 'its', 'their',
                  'our', 'his', 'her', 'my', 'your', 'this', 'that', 'these', 'those', 'into', 'than', 'as', 'is', 'are', 'was', 'be'}
+# lines read out of script order move as a whole; words inside a line keep the script order
+groups = {}
+for i in idx_all: groups.setdefault(stoks[i][0], []).append(i)
+med = lambda g: sorted(tim[i][0] for i in g)[len(g) // 2]
+idx_all = [i for g in sorted(groups.values(), key=med) for i in g]
+last = 0.0
+for i in idx_all:
+    a, b = tim[i]; a = max(a, last); b = max(b, a + 0.05); tim[i] = (a, b); last = a
 toks = [(stoks[i][1].replace("'", '’'), tim[i][0], tim[i][1]) for i in idx_all]
 toks = digits(toks)
 
@@ -138,7 +176,11 @@ for k, t in enumerate(toks):
         cut = max((i for i in range(1, len(cur)) if re.search(r'[,;:]$', cur[i - 1][0])), default=None)
         if cut and cut >= len(cur) // 2:
             rest = cur[cut:]; cur = cur[:cut]; flush(); cur = rest
-        else: flush()
+        else:
+            back = []
+            while len(cur) > 2 and re.sub(r'[^a-z’]', '', cur[-1][0].lower()) in NOBREAK_AFTER and not re.search(r'[,;:]$', cur[-1][0]):
+                back.insert(0, cur.pop())
+            flush(); cur = back
     cur.append(t)
     if re.search(r'[.!?]["’]?$', t[0]): flush()
     elif k + 1 < len(toks) and toks[k + 1][1] - t[2] > 1.0: flush()   # a pause ends the cue
@@ -154,7 +196,9 @@ out = []
 for i, c in enumerate(cues):
     s, e = c[0][1], c[-1][2] + 0.35
     nxt = cues[i + 1][0][1] if i + 1 < len(cues) else FILM_END
-    e = max(e, s + MIND); e = min(e, nxt - GAP, s + MAXD + 1.0)
+    if nxt - c[-1][2] < 1.5: e = nxt - GAP                    # short pause: hold until the next cue (more reading time)
+    else: e = c[-1][2] + 0.8
+    e = max(e, s + MIND); e = min(e, nxt - GAP, s + MAXD + 1.5); e = max(e, s + 0.4)
     out.append([s, e, split_lines(c)])
 # music-only stretches
 final = []
@@ -176,4 +220,5 @@ report += [f'cues {len(final)}, lines kept {len(keep)}/{len(by_line)}, max chars
 for tag, a1, a2, b1, b2 in sm.get_opcodes():
     if tag in ('insert', 'replace') and b2 - b1 >= 4:
         report.append(f'  spoken not in script @ {W[b1]["s"]:.1f}s: ' + ' '.join(W[k]['w'] for k in range(b1, b2))[:160])
+json.dump(FAST, open(OUT / 'fast_windows.json', 'w')); report.append(f'squeezed runs (whisper skipped words): {len(FAST)}')
 (OUT / 'report.txt').write_text('\n'.join(report)); print('\n'.join(report[-25:]))
