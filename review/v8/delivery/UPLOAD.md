@@ -9,14 +9,14 @@
 | Thumbnails to A/B later | tt1_dawnlight.jpg, t15_her_2040.jpg, tt4_editorial.jpg |
 
 ## Title (launch)
-I Ran Our AI Future Thousands of Times. Here's the Good One.
+I Ran Our AI Future 10,000 Times. Here's the One Worth Fighting For
 
-A/B later (Test & Compare tests thumbnails; titles can be swapped by hand after a week):
-- Humanity's Coin Flip: How AI Could Go Right by 2040
-- AI Could Go Either Way. I Simulated the Way It Goes Well.
+A/B later (titles can be swapped by hand after a week):
+- Humanity Is Flipping a Coin on AI. Here's How It Lands Heads
+- Even AI's Optimists Put the Risk of Disaster at 1 in 10
 
-Why this pair: the thumbnail already says what era we are in (the film's own title card), so the title does the other job:
-method (a simulation, run many times) and payoff (the good outcome). No word repeats between them.
+Why: the thumbnail already names the era and shows the coin, so the title says what was done (10,000 runs of the
+simulation per strategy, N_RUNS in data/wargame/v5) and why it matters. The full list is on the review page.
 
 ## Description (paste as is, then add the credits block)
 By late 2028, machines will likely be doing more of the world's thinking work than every person on Earth combined. A decade or so after that, they will be doing more of its physical work as well.
