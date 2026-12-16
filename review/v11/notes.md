@@ -34,7 +34,7 @@ Status key: KEEP = keep the sound, remove its hiss in the mix · REDO / NEW = As
 | Shot | At | Status | Brief |
 |---|---|---|---|
 | 0-02 | "By late 2028" | NEW | Gentle office background |
-| 0-03 | "every person on Earth combined" | NEW | Port hum through a closed window, quiet office work; cubes stack with BLOCK (see 1-03 rules) |
+| 0-03 | "every person on Earth combined" | NEW | Port hum through a closed window, quiet office work |
 | 0-04 | plasma cutter | KEEP | |
 | 0-05 | "Several of the researchers" | REDO | HIGHLIGHT + paper shuffle synced to the strokes; quieter than now |
 | 0-06 | coin flip | KEEP | |
@@ -168,4 +168,47 @@ Not Astra:
 | 3-34 | eye disease and whole-body rejuvenation trial | KEEP | Check for white noise |
 | 4-01 | after the Engine card, power lines | NEW | Electrical hum under the power lines (allowed) |
 
-Next: batch 3 from 25:02.
+## Batch 3: 25:02 to the end (Geoff, 16 Dec: "apply everything I've said to the rest; assume every Astra shot is bad, especially graphs and animations; B-roll matters less")
+Claude's draft from the rules above. Every graphics or animation sound is REDO under the house rules, and ALL B-roll is REDO too (Geoff, quiz). Any shot in the whole film Geoff did not mark KEEP is REDO.
+New motif: ELEC = an electrical version of the pure-tone family, pleasant to listen to (not buzzy): used on every electricity graph.
+
+| Shot | At | Status | Brief |
+|---|---|---|---|
+| 4-01 | "chips can be built faster than the power plants" | REDO | One computer beep or boop per chip as it lands (one each, not a stream); a different, distinct sound for each power plant |
+| 4-01, 4-15, 4-16, 4-22 and every electricity graph | electricity graphs | REDO | ELEC: lines draw with an ELEC tone that follows the shape (linear / exponential rules), points land as ELEC plucks |
+| 4-02 to 4-04 | the dirty early build-out: gas turbines, coal | REDO | Foley of what is on screen only (a turbine only if one is visibly running); no hiss, fans or steam |
+| 4-05/4-06 | solar price graph | REDO | House graph: the falling price as a falling pure tone, points as PLUCK |
+| 4-07/4-08 | robots installing solar (LUMI), solar fields | REDO | LUMI actuators and the panel set down (as 1-24); fields: no bed |
+| 4-09 | AI forecasting weather and demand | REDO | NODE, gentle, with ELEC |
+| 4-10 to 4-14 | sodium batteries, trucks | REDO | Batteries: ELEC charge-up tones; trucks: real truck Foley, no hiss |
+| 4-17 | "a single new line can take a decade to approve" | REDO | PAPER (approvals, stamps), slow |
+| 4-18 to 4-21 | transformers, robots stringing lines | REDO | Electrical hum allowed on transformers; robot actuators on the line-stringing |
+| 4-23/4-24 | photonics, reversible computing | REDO | SERVER (quiet) with clean pure-tone light pulses |
+| 4-25 to 4-31 | fusion | REDO | Plasma: a clean, powerful low tone (no hiss, no whoosh); graphs ELEC; AI steering plasma = NODE + GOOD; reactor footage: Foley of what is visible, no hiss |
+| 5-01 to 5-02 | Part Five, "design a better factory" | REDO | NODE then BLOCK-like assembly ticks as the factory forms |
+| 5-03 to 5-05 | special zones at deepwater ports | REDO | Port Foley (as 1-24); approvals in weeks = PAPER stamp, quick |
+| 5-06 to 5-08 | factory cell copies itself | REDO | Robot actuators building; each copy lands with BIG; capacity growth as an exponential whoop |
+| 5-09 | housing and infrastructure costs fall | REDO | House graph, a falling tone |
+| 5-10 to 5-14 | the hard years, mortgages, competing for work | REDO | Somber, sparse; people murmuring (unintelligible), no bed |
+| 5-15 to 5-20 | steel, molten oxide electrolysis, cement, modular chemical plants | REDO | Industrial Foley in time with the footage (no steam, no hiss): molten pour, electrode ELEC hum, modules locking into place with BIG |
+| 5-21 to 5-24 | drinking water, desalination, farms | REDO | Water: clean flowing water (allowed), not a noise bed; drip irrigation drips |
+| 5-25 to 5-28 | rail, shipyards, phone recycling | REDO | Robot rail laying, shipyard welding, phones stripped: small clicks and parts sorted |
+| 5-29 to 5-36 | food: fermentation tanks, cultivated meat, crops | REDO | Tanks: gentle liquid; lab: SERVER-light beeps; crops: no bed |
+| 5-37 to 5-44 | Moon: Artemis, base, launchers, tugs, debris lasers | REDO | Space is silent: sound only for instruments and machines on screen (excavator, launcher), ELEC pulses for the launcher and lasers |
+| 6-01 to 6-03 | climate: heat, the Atlantic current | REDO | House graph sounds; a slowing current = a slowing tone |
+| 6-04 to 6-06 | knowing what is happening, coral, forestry | REDO | NODE gentle; coral: soft water; forestry robots: actuators |
+| 6-07 to 6-12 | solar geoengineering, Pinatubo, the haze | REDO | Somber and careful; the aerosol spread as a slow widening tone; runs under the Pact = GOOD |
+| 6-13 to 6-24 | carbon removal, rock weathering, ppm graph | REDO | Fans on the air-capture walls allowed (they are on screen); rain, rivers, sea: real but clean; rock ground fine: a grinding then fine sifting; ppm graph: the peak then fall as a tone that turns down |
+| 7-01 to 7-06 | the runs that went badly | REDO | BAD in all its variants: gas plants running on, the chemical plant, the war, megacorporations owning everything (BAD + money), the record of everyone (SERVER turned BAD) |
+| 7-07 to 7-13 | what you can do | REDO | Very sparse; PAPER for writing to representatives; GOOD plucks on the list |
+| 7-14 to 7-21 | tutors, languages, whales, the far-side telescope, orbital telescopes, the Sun as a lens | REDO | Gentle wonder: whale clicks (real), telescope instruments, pure tones; music leads |
+| 7-22 to 7-27 | the close | KEEP music | Music only, no effects (the film's quietest beat), then the Coin End as is |
+
+## Decisions (quiz, 16 Dec)
+- ELEC = soft current pulses: pure-tone ticks and pulses like current flowing, pitch following the line; clean, light, never buzzy.
+- Bursts: the earlier ElevenLabs burst ticks (sfx/burst_tick_v*), placed by code. Not Astra.
+- Music: no new music. Re-edit the existing score: calmer passages under the cubes (1-03) and the encryption stretch (2-09 to 2-12); fix the globe swell timing (2-48).
+- Astra: one muted video per Part (8 files), the same master prompt, a cue sheet per Part. Keeper windows marked "leave silent".
+- The close (7-22 to 7-27): music only, then the Coin End as is.
+- Balance: effects and music at even weight under the narration (the reference clips set the exact numbers).
+- Trail-work shot (2-45): replace it with a better free real shot of people doing meaningful work (picture fix, before Astra).
