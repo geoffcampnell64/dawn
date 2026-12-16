@@ -507,3 +507,5 @@
 01:41:25 start b09_P4_v17
 01:41 hourly: disk was 107 MB free; merged orphaned P3B chunks (src hash changed by the QA fixes) into the live dir, removed stale temp bundles, old section versions and scratch; 8.9 GB free
 01:42 b08_P3B_v12 FAIL was mine (deleted its live bundle during the disk cleanup); chunks kept under the current src hash, job re-queued
+01:57:07 done  b09_P4_v17
+01:57:07 start b08_P3B_v12
