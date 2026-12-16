@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dawn thumbnails, round 5</title>
+<title>Dawn thumbnails, round 6</title>
 <meta name="claude:search" content="A review page of YouTube thumbnail options for a documentary about the next fifteen years of AI. Four thumbnails show a gold coin flipping from a skull side to a hand-and-sphere side over a sunrise, in front of two colour-graded photo collages of bad and good futures, each in a different modern typeface. It also lists title options and the images still missing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -26,11 +26,13 @@ footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
 </style></head><body>
 <header><div class="w">
 <h1>The coin lands heads over a planet at dawn</h1>
-<p>Round 5: cut-out subjects instead of squares. On the left, Ivy Mike fills the frame, with the film's jets cut out across it and a real coronavirus micrograph (NIAID). On the right are the Unitree humanoid at work over its parts tray, the solar-install robot holding a panel, the engineer in the rocket nozzle from the burst, fusion glow, medicine, and the baby. A band of dark space sits above a real-looking planet limb.</p>
-<div class="hero"><img src="r5_a_sora.jpg" alt="Round 5 thumbnail in Sora: the coin flips from skulls to the gold hand over a planet at sunrise, with Ivy Mike, jets and a virus on the left, and a humanoid robot, solar robot and rocket engineer on the right"></div>
+<p>Round 6: the coin toss is centred, small at the top of its arc and large at both ends. On the left, the CDC virus is top left, Ivy Mike is in the middle and the jets are low. On the right, the two robots are at work, with the engineer in the rocket nozzle and the fusion glow. Every image is graded but keeps some of its own colour, and the vertical gradient falls smoothly into space above the planet. Ten typefaces are below.</p>
+<div class="hero"><img src="r6_sora.jpg" alt="Round 5 thumbnail in Sora: the coin flips from skulls to the gold hand over a planet at sunrise, with Ivy Mike, jets and a virus on the left, and a humanoid robot, solar robot and rocket engineer on the right"></div>
 <p class="pick" style="color:#ffd8a0">Launch pick: A (Sora). It reads cleanly at phone size, and the type feels current without being techy.</p>
 </div></header>
 <main class="w">
+<h2>Round 6: ten typefaces</h2>
+<div class="grid" id="r6"></div>
 <h2>Round 5: four typefaces</h2>
 <div class="grid" id="r5"></div>
 <div class="phone" style="margin-top:18px"><img src="r5_phone.jpg" alt="Round 5 at phone size"></div>
@@ -60,8 +62,9 @@ const opts=[['v10a_sora','A. Sora','Geometric and calm. A light, widely spaced f
 ['v10c_outfit','C. Outfit','SUPER in light type against INTELLIGENCE in heavy type, so the word reads as two ideas.'],
 ['v10d_unbounded','D. Unbounded','Wide and confident, with ERA set heavy on its own line. The boldest at a distance.']];
 const r5=[['r5_a_sora','A. Sora','Launch pick.'],['r5_b_grotesk','B. Space Grotesk',''],['r5_c_outfit','C. Outfit',''],['r5_d_unbounded','D. Unbounded','']];
+const r6=['sora','spacegrotesk','outfit','unbounded','syne','lexend','jakarta','manrope','urbanist','redhat'].map((k,i)=>['r6_'+k,['Sora','Space Grotesk','Outfit','Unbounded','Syne','Lexend','Plus Jakarta Sans','Manrope','Urbanist','Red Hat Display'][i],'']);
 const old=[['tf2_toss_rising','Toss rising (round 3)','The same toss climbing off the Earth, with no collage.'],['t15_her_2040','Her world 2040 (round 3)','No coin, a face and a date. Worth testing against A later.']];
 const f=a=>a.map(([s,t,d])=>`<figure><img src="${s}.jpg" alt="${t}"><figcaption><b>${t}</b><br>${d}</figcaption></figure>`).join('');
-document.getElementById('r5').innerHTML=f(r5);document.getElementById('opts').innerHTML=f(opts);document.getElementById('old').innerHTML=f(old);
+document.getElementById('r6').innerHTML=f(r6);document.getElementById('r5').innerHTML=f(r5);document.getElementById('opts').innerHTML=f(opts);document.getElementById('old').innerHTML=f(old);
 }</script>
 </body></html>
