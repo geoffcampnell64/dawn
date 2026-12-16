@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash /home/user/Dawn/tools/ops/ensure_runner.sh", "timeout": 30 }
+        ]
+      }
+    ]
+  }
+}
