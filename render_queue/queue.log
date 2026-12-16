@@ -491,3 +491,7 @@
 00:32:59 start b05_P2A_v14
 00:35:06 done  b05_P2A_v14
 00:35:06 start b06_P2B_v13
+00:53:54 done  b06_P2B_v13
+00:53:54 start b07_P3A_v15
+00:58 session start: runner was down, restarted; re-queued b07_P3A_v15.sh
+00:58:41 start b07_P3A_v15
