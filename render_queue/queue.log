@@ -503,3 +503,6 @@
 01:22:35 start b08_P3B_v12
 01:33 session start: runner was down, restarted; re-queued b08_P3B_v12.sh
 01:33:27 start b08_P3B_v12
+01:41:25 FAIL  b08_P3B_v12
+01:41:25 start b09_P4_v17
+01:41 hourly: disk was 107 MB free; merged orphaned P3B chunks (src hash changed by the QA fixes) into the live dir, removed stale temp bundles, old section versions and scratch; 8.9 GB free
