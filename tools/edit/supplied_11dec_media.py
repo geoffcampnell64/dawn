@@ -19,6 +19,8 @@ CLIPS = {
     # FC08 L101 "By twenty forty the first fusion power plants are under construction" (8.28 s shot): the whole ITER sector
     # time-lapse sped 2.35x (19.65 s -> 8.36 s) so the sector visibly lands; the dark lens-edge pillar at right cropped off
     'p4/sup_iter_pit': ('F11_iter_vv_sector_pit.mp4', True, 0.1, 19.65, 'crop=1800:1012:0:34,setpts=PTS/2.35,fps=24'),
+    # 16 Dec v8 QA P4_F32: the same cut pre-slowed to 0.75 (PTS/(2.35*0.75)) so shots.tsx plays it at rate 1 with no repeated frames
+    'p4/sup_iter_pit_s75': ('F11_iter_vv_sector_pit.mp4', True, 0.1, 19.65, 'crop=1800:1012:0:34,setpts=PTS/1.7625,fps=24'),
     # FC16 L115 "robotic shipyards turn out cargo ships powered by small nuclear reactors" (4.8 s shot): one shot of the
     # compilation (cuts at 112.44 / 117.20): a bow hull block lowered into the building dock; 25 -> 24 fps retime = 4.86 s
     'p5/sup_hull': ('F17_container_ship_construction.mp4', True, 112.50, 4.66, 'setpts=PTS*25/24,fps=24'),

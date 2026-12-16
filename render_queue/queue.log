@@ -509,3 +509,4 @@
 01:42 b08_P3B_v12 FAIL was mine (deleted its live bundle during the disk cleanup); chunks kept under the current src hash, job re-queued
 01:57:07 done  b09_P4_v17
 01:57:07 start b08_P3B_v12
+02:12 b15_P4_v18 queued: QA F32 ITER pit pre-slowed clip, last chunk spliced onto v17 (src edited while P3B in flight: if P3B is re-queued, move its chunks to the new hash dir)

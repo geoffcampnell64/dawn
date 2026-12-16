@@ -15,7 +15,7 @@ export const F13_NIF: Supplied = {src: 'p4/sup_nif_s24.mp4', from: 0, rate: 1, c
 
 // FC08, P4-031, L101 "By twenty forty the first fusion power plants are under construction": ITER, a vacuum-vessel sector lowered
 // into the tokamak pit (F11, time-lapse, sped up 2.35x in the media pass).
-export const F11_ITER_PIT: Supplied = {src: 'p4/sup_iter_pit.mp4', from: 0, rate: 1,
+export const F11_ITER_PIT: Supplied = {src: 'p4/sup_iter_pit_s75.mp4', from: 0, rate: 1,
   caption: 'ITER, Saint-Paul-lès-Durance, France: a vacuum-vessel sector lowered into the tokamak pit · time-lapse'};
 
 // 14 Dec notes (P4-013t, P4-027): real photos from Wikimedia Commons (credits in docs/description_credits.md, Part Four, 14 Dec notes),

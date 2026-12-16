@@ -145,10 +145,10 @@ export const SHOTS: Shot[] = [
   // "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid." (+2 s tail; ITER)
   // Match cut into Part Five (12 Dec, docs/match_cuts_20261212.md; was a hard cut to the card): in the 2 s after the last word the
   // pit goes over to the cards' heat vision and dissolves into the Part Five card's frame 0 (cardout/HeatLead). The label leaves first.
-  // The time-lapse plays at 0.75 so its scene jump (source frame 151, 6.3 s) never shows (at 1.0 it fell ~2 s before the cut).
+  // The time-lapse plays at 0.75 (pre-slowed in sup_iter_pit_s75, v8 QA F32: no repeated frames) so its scene jump (source frame 151, 6.3 s) never shows (at 1.0 it fell ~2 s before the cut).
   {id: '031', at: B.plants, end: P4_END, el: () => <>
     {J5 === 'heat'
-      ? <HeatLead part={5}><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0.1} origin="40% 50%" /></HeatLead>
-      : <Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={0.75} push={0} origin="40% 50%" />}
+      ? <HeatLead part={5}><Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={1} push={0.1} origin="40% 50%" /></HeatLead>
+      : <Clip src={F11_ITER_PIT.src} from={F11_ITER_PIT.from} rate={1} push={0} origin="40% 50%" />}
     <Fade until={J5 === 'heat' ? P4_END - 2.0 : 1e9}><SimTag at={B.plants + 0.3} busy /><Source t={F11_ITER_PIT.caption} plate /></Fade></>},
 ];
