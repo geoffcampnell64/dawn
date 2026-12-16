@@ -8,7 +8,9 @@ import sys, pathlib
 import numpy as np
 from PIL import Image, ImageFilter, ImageDraw
 
-SRC, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
+SRC = OUT = None
+if __name__ == '__main__':
+    SRC, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 GOLD = [(0.00, (40, 22, 8)), (0.30, (118, 72, 24)), (0.58, (205, 150, 62)), (0.80, (240, 204, 128)), (1.00, (255, 244, 214))]
 STEEL = [(0.00, (4, 5, 9)), (0.40, (22, 26, 36)), (0.70, (62, 70, 88)), (0.90, (118, 128, 148)), (1.00, (176, 186, 204))]
 
@@ -47,6 +49,7 @@ def grade(name, stops, glint, gamma=1.12):
         img = Image.alpha_composite(img, white)
     img.save(OUT / f'{name}_g.png'); print(name)
 
-for n in ['a_heads_face_on', 'c_heads_three_quarter', 'g_heads_45']: grade(n, GOLD, True)
-for n in ['e_edge_on_midflip']: grade(n, GOLD, False)
-for n in ['b_tails_face_on', 'd_tails_three_quarter', 'g_tails_45']: grade(n, STEEL, False, 2.1)
+if __name__ == '__main__':
+    for n in ['a_heads_face_on', 'c_heads_three_quarter', 'g_heads_45']: grade(n, GOLD, True)
+    for n in ['e_edge_on_midflip']: grade(n, GOLD, False)
+    for n in ['b_tails_face_on', 'd_tails_three_quarter', 'g_tails_45']: grade(n, STEEL, False, 2.1)
