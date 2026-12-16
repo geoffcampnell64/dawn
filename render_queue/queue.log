@@ -557,3 +557,4 @@
 19:18:34 start c04_v10_hiss
 19:26:18 FAIL  c04_v10_hiss
 2026-12-16T19:34:13Z c04_v10_hiss: built; final check corrected (band test before encoding + codec control) and PASSED; moved to done
+19:40 session start: runner was down, restarted
