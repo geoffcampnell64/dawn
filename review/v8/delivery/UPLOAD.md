@@ -3,7 +3,7 @@
 ## Files
 | What | File |
 |---|---|
-| Video | Dawn_v8_final.mp4 (join the 5 parts, see the join command), 43:36, 1080p HEVC 10-bit, -14.3 LUFS |
+| Video | Dawn_v10.mp4 (one file, 315 MiB), 43:36, 1080p AV1, -14.4 LUFS; room tone and B-roll hiss removed |
 | Subtitles | Dawn_v8_en.srt (upload as **English**, type "Subtitles", not auto-sync) |
 | Thumbnail (launch) | Dawn_thumbnail_1920x1080.jpg (upload this; 0.6 MB). Master: Dawn_thumbnail_MASTER_3840x2160.png. Small: Dawn_thumbnail_1280x720.jpg |
 | Thumbnails to A/B later | tt1_dawnlight.jpg, t15_her_2040.jpg, tt4_editorial.jpg |
@@ -19,10 +19,20 @@ comparing click-through rate over equal 7-day windows.
 Why: the thumbnail already names the era and shows the coin. A says what was done (10,000 runs of the simulation per strategy,
 N_RUNS in data/wargame/v5) and promises the good outcome; B names the coin the thumbnail shows. Both are under 70 characters.
 
-## Description (paste as is, then add the credits block)
-By late 2028, machines will likely be doing more of the world's thinking work than every person on Earth combined. A decade or so after that, they will be doing more of its physical work as well.
+## Description (paste everything in the box below; YouTube's limit is 5,000 characters)
+By late 2028, machines will likely be doing more of the world's thinking work than every person on Earth combined. A decade or so after that, they will be doing more of its physical work as well. Several of the researchers who have studied this the longest put the chance of it going badly wrong at around a coin flip.
 
-This film follows one simulated future, 2027 to 2040, where people use their voice in time and the coin lands in our favour: what it takes, what it builds, and what could still go wrong.
+This film is a scenario. I built a simulation of the years from 2027 to 2040, ran each set of policy choices 10,000 times, and follow one typical run that goes well: what it takes, what it builds, and what could still go wrong.
+
+The timing follows AI 2027, a scenario from the AI Futures Project. If it slips, most of what follows still happens later. Dates for science, medicine and space come from expert forecasts. On screen, the simulation's numbers and the forecasts each carry their own mark.
+
+What you can do
+Ordinary people have leverage over all of this right now, because the economy still runs on their work. That leverage shrinks every year after 2029.
+- Learn where the people who represent you stand.
+- Vote for candidates who back treaties that let rivals check each other's chips, and the permitting and grid reforms that let the clean build-out move fast.
+- Write to them with one question: what is your plan for keeping AI under human control, and for sharing its gains before 2030?
+- Talk about it with the people closest to you. Many of them haven't heard any of this yet.
+If you work at a frontier lab, use the whistleblower protections that exist.
 
 Chapters
 0:00 Cold open
@@ -34,7 +44,7 @@ Chapters
 34:50 Part Six: The Home
 39:11 Part Seven: The Ending
 
-The future shown is a simulation; measured history and expert forecasts are marked as such on screen.
+The simulation: its model, assumptions, sources and code are public at https://github.com/geoffcampnell64/dawn/tree/main/data/wargame/v5
 
 CREDITS
 
@@ -76,6 +86,7 @@ CC0: Häggström liver histology; Tkachenko et al. cement plants
 Apache 2.0: MuJoCo Menagerie Apollo model (Google DeepMind/Apptronik); MediaPipe face model (Google)
 
 Additional footage: Pixabay contributors (Pixabay Content License). Public domain / US government works: NASA, NOAA, USGS, CDC, NIH/NIAID/NEI/NCI, US DoD, US DOE, WAPA. Supplied clips used as commentary: Unitree, Luminous Robotics, GXO/Agility, GM, PBS Terra, ETF and others.
+Thumbnail: Ivy Mike (US DOE), F-35A (US Air Force, via Wikimedia Commons), SARS-CoV-2 illustration (CDC), all public domain; LUMI robot (Luminous Robotics).
 
 Sources: METR, AI R&D Acceleration at Anthropic assessment, Nov 2026
 Anthropic Institute, Evidence from scaling agents at Anthropic, Dec 2026
@@ -94,7 +105,7 @@ Full credits and sources: https://github.com/geoffcampnell64/dawn/blob/main/docs
 - Category: Education. Language: English. Caption certification: none needed.
 - Upload the .srt under Subtitles > Add language > English > Upload file > With timing.
 - Chapters: the timestamps above create them automatically (first must be 0:00).
-- Test & Compare: after launch, test tt1_dawnlight vs t15_her_2040 vs tt4_editorial.
+- Thumbnail: upload the master 3 layout you pick (Dawn_thumbnail_MASTER3_layoutA/B.png, or its 1920x1080 JPG). Titles: A/B test as above.
 
 ## Subtitles: what is different from YouTube's auto captions
 - The text is your locked script, not speech recognition, so names, terms and spelling are exactly yours (METR, AI 2027, I. J. Good).

@@ -553,3 +553,7 @@
 17:14:11 start c03_v9_noroom
 17:20:04 done  c03_v9_noroom
 2026-12-16T18:52:55Z hourly check: runner was down, restarted (no jobs queued)
+19:18 session start: runner was down, restarted
+19:18:34 start c04_v10_hiss
+19:26:18 FAIL  c04_v10_hiss
+2026-12-16T19:34:13Z c04_v10_hiss: built; final check corrected (band test before encoding + codec control) and PASSED; moved to done
