@@ -73,12 +73,7 @@ def main_only(rgba, lab_, big):
     the component test does not see) cannot leave a box edge once graded and rim-lit."""
     m = cv2.dilate((lab_ == big).astype(np.uint8) * 255, np.ones((9, 9), np.uint8)); m = cv2.GaussianBlur(m, (0, 0), 3).astype(np.float32) / 255
     rgba[..., 3] = (rgba[..., 3] * m).astype(np.uint8); return rgba
-# the nozzle engineer first, small and just above the humanoid, so the robot stands in front of him (master: he had sat
-# half-transparent over the robot's body)
-noz = scaled(CUT / 'good_x_nozzle.png', h=105); _na = np.asarray(noz).copy(); _h, _w = _na.shape[:2]
-_n, _lb, _st, _ = cv2.connectedComponentsWithStats((_na[..., 3] > 40).astype(np.uint8)); _na = main_only(_na, _lb, 1 + int(np.argmax(_st[1:, 4])))   # drop loose matte specks      # v7: soft vignette, no box edge
-_gy, _gx = np.mgrid[0:_h, 0:_w]; _na[..., 3] = (_na[..., 3] * np.clip(np.exp(-(((_gx - _w / 2) / (_w * .42)) ** 2 + ((_gy - _h / 2) / (_h * .45)) ** 2) ** 1.5) * 1.3, 0, 1)).astype(np.uint8)
-img = over(img, Image.fromarray(_na), 1178, 244, GOOD, KEEP, (255, 190, 120), op=.75)   # a quiet detail at the edge
+# master 2 (Geoff, 16 Dec): the engineer in the rocket nozzle is removed
 hum = np.asarray(Image.open(CUT.parent / 'cut2' / 'uni_m5.png').convert('RGBA')).copy()
 n_, lab_, st_, _ = cv2.connectedComponentsWithStats((hum[..., 3] > 40).astype(np.uint8))          # keep the robot, drop stray parts
 big = 1 + int(np.argmax(st_[1:, 4])); hum = main_only(hum, lab_, big)

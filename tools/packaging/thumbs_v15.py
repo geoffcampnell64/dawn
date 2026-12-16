@@ -23,7 +23,7 @@ FONTS = [('sora', 'Sora', '@fontsource-variable/sora/files/sora-latin-wght-norma
 def toss():
     """Seven real frames of one half turn on an arc centred on x = 640: tails at the left end, heads at the right end, both
     large and low (near); the mid-turn frames small and high (far)."""
-    frames = [12, 14, 16, 18, 20, 22, 24]; n = len(frames); big, small = 165, 88
+    frames = [12, 14, 16, 18, 20, 22, 24]; n = len(frames); big, small = 180, 90                       # master 2: end coins a little larger (was 165)
     sizes = [small + (big - small) * abs(2 * k / (n - 1) - 1) ** 1.6 for k in range(n)]
     gaps = [0] + [0.5 * (sizes[k - 1] + sizes[k]) * 0.92 for k in range(1, n)]
     cum = [sum(gaps[:k + 1]) for k in range(n)]; span = cum[-1]; x0 = 640 - span / 2; out = []

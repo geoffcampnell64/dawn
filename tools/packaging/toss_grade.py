@@ -6,10 +6,25 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import coin_grade as cg
 # a brighter steel than the film stills: the skulls must read at phone size (Geoff, 16 Dec)
 cg.STEEL_BRIGHT = [(0.00, (8, 10, 18)), (0.30, (40, 46, 62)), (0.60, (110, 120, 142)), (0.85, (186, 196, 214)), (1.00, (236, 242, 250))]
+import numpy as np, cv2
+from PIL import Image
+def grade_skull(i):
+    """Tails frames, final master (Geoff, 16 Dec: "it doesn't quite read as skulls"). The edge-scale unsharp mask turned the
+    overlapping skulls into busy texture at thumbnail size. Instead: smooth away the brushed-metal lines (bilateral), lift relief at
+    the scale of a whole skull (domes bright, sockets and gaps dark), an S-curve, and dim the outer skulls so the middle ones lead."""
+    im = Image.open(out / f'toss_{i}.png').convert('RGBA'); im = im.crop(im.getbbox()); im.thumbnail((900, 900), Image.LANCZOS)
+    a = np.asarray(im.getchannel('A')); L = np.asarray(im.convert('L'), np.uint8)
+    d = cv2.bilateralFilter(L, 9, 40, 9).astype(np.float32) / 255
+    rel = d + 2.0 * (d - cv2.GaussianBlur(d, (0, 0), 14)); s = 1 / (1 + np.exp(-(rel - .55) * 12))
+    h, w = d.shape; yy, xx = np.mgrid[0:h, 0:w]; r = np.hypot((xx - w / 2) / (w / 2), (yy - h / 2) / (h / 2))
+    s = s * np.where(r < .86, 1 - .45 * np.clip((r - .35) / .5, 0, 1) ** 1.5, 1.0)
+    m = a > 128; lo, hi = np.percentile(s[m], [2, 99.5]); s = np.clip((s - lo) / (hi - lo), 0, 1)
+    rgb = cg.gmap(s, cg.STEEL_BRIGHT); o = Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).convert('RGBA'); o.putalpha(Image.fromarray(a))
+    o.save(out / f'toss_{i}_g.png'); print(f'toss_{i} (skull grade)')
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 cg.SRC, cg.OUT = out, out
 for i in range(12, 25):
     shutil.copy(src / f'{i}.png', out / f'toss_{i}.png')
     # tilted faces catch less of the key, so they get a gentler curve than the square ones
-    if i < 18: cg.grade(f'toss_{i}', cg.STEEL_BRIGHT, False, 1.25 if i == 12 else 0.95)
+    if i < 18: grade_skull(i)
     else: cg.grade(f'toss_{i}', cg.GOLD, i == 24, 1.12 if i in (18, 19, 24) else 1.45)
