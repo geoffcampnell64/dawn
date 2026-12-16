@@ -1,0 +1,1696 @@
+[
+{
+"id": "0-01",
+"t0": 0.0,
+"t1": 10.5,
+"mid": 5.25,
+"text": ""
+},
+{
+"id": "0-02",
+"t0": 10.5,
+"t1": 12.88,
+"mid": 11.69,
+"text": "By late 2028, machines will likely be doing more of the world\u2019s thinking work"
+},
+{
+"id": "0-03",
+"t0": 12.88,
+"t1": 16.71,
+"mid": 14.79,
+"text": "than every person on Earth combined."
+},
+{
+"id": "0-04",
+"t0": 16.71,
+"t1": 20.42,
+"mid": 18.56,
+"text": "A decade or so after that, they will be doing more of its physical work as well."
+},
+{
+"id": "0-05",
+"t0": 20.42,
+"t1": 24.08,
+"mid": 22.25,
+"text": "Several of the researchers who have studied this the longest put the chance"
+},
+{
+"id": "0-06",
+"t0": 24.08,
+"t1": 35.21,
+"mid": 29.65,
+"text": "of it going badly wrong at around a coin flip. Will we still have a say in which way it lands, once it reaches our own lives? This film follows the version where people use their voice in time,"
+},
+{
+"id": "0-07",
+"t0": 35.21,
+"t1": 36.88,
+"mid": 36.04,
+"text": "and it lands in our favour."
+},
+{
+"id": "0-08",
+"t0": 36.88,
+"t1": 38.54,
+"mid": 37.71,
+"text": ""
+},
+{
+"id": "1-01",
+"t0": 38.54,
+"t1": 50.83,
+"mid": 44.69,
+"text": "The Dawn of the Superintelligence Era. Part One. The Two Crossovers."
+},
+{
+"id": "1-02",
+"t0": 50.83,
+"t1": 52.46,
+"mid": 51.65,
+"text": "In an ordinary week, most of the world\u2019s adults go to work."
+},
+{
+"id": "1-03",
+"t0": 52.46,
+"t1": 99.67,
+"mid": 76.06,
+"text": "Count that work in hours, and picture each trillion of them as a cube. A rough estimate puts the world\u2019s working year in 1800 at a little over a trillion hours. By 1900, the estimate is about 2 trillion. Today about 3.6 billion people work, on average a little over 40 hours a week. Over a year, that comes to nearly 8 trillion hours. The total has grown because there are more of us. About a quarter of it is mainly thinking, the work of teachers, nurses, office workers and managers. The rest is physical or done in person, in fields and factories, kitchens and care homes. Machines will overtake people at thinking work first, and quickly."
+},
+{
+"id": "1-04",
+"t0": 99.67,
+"t1": 112.12,
+"mid": 105.9,
+"text": "The clearest evidence is a measurement. METR, a research group that tests how long a task an AI system can finish on its own, finds that the length of those tasks doubles about every 4 months."
+},
+{
+"id": "1-05",
+"t0": 112.12,
+"t1": 122.25,
+"mid": 117.19,
+"text": "A few years ago that meant tasks of a few minutes; now it means more than two working days, and on this curve it soon means weeks."
+},
+{
+"id": "1-06",
+"t0": 122.25,
+"t1": 128.83,
+"mid": 125.54,
+"text": "AI has also started to speed up its own development. In November 2026, METR reported that Anthropic\u2019s models were improving about"
+},
+{
+"id": "1-07",
+"t0": 128.83,
+"t1": 133.0,
+"mid": 130.92,
+"text": "twice as fast as before."
+},
+{
+"id": "1-08",
+"t0": 133.0,
+"t1": 143.96,
+"mid": 138.48,
+"text": "In December, Anthropic said it had crossed its own threshold for AI that speeds up AI research, sooner than it expected, and that AI is now likely a large part of the reason."
+},
+{
+"id": "1-09",
+"t0": 143.96,
+"t1": 149.71,
+"mid": 146.83,
+"text": "Anthropic says its AI, Claude, now leads about a quarter of its research work,"
+},
+{
+"id": "1-10",
+"t0": 149.71,
+"t1": 154.62,
+"mid": 152.17,
+"text": "up from almost none at the start of 2026."
+},
+{
+"id": "1-11",
+"t0": 154.62,
+"t1": 157.92,
+"mid": 156.27,
+"text": "AI research happens almost entirely on computers,"
+},
+{
+"id": "1-12",
+"t0": 157.92,
+"t1": 160.12,
+"mid": 159.02,
+"text": "in data centres full of chips that already exist."
+},
+{
+"id": "1-13",
+"t0": 160.12,
+"t1": 191.46,
+"mid": 175.79,
+"text": "Once an AI system can do that research as well as the best people, it works about 10 times faster than they do and never stops. That comes to roughly 40 times a person\u2019s working week. Now imagine you could hire as many copies as your chips can run. Each generation then improves the next one, and each improvement makes the following one easier to find. Say a system spends a month finding a way to make training twice as efficient. It hands that trick to its successor, which finds the next one in a couple of weeks."
+},
+{
+"id": "1-14",
+"t0": 191.46,
+"t1": 201.96,
+"mid": 196.71,
+"text": "In 1965 the mathematician I. J. Good called a loop like this an intelligence explosion. It is the idea behind what most people now call the singularity."
+},
+{
+"id": "1-15",
+"t0": 201.96,
+"t1": 212.08,
+"mid": 207.02,
+"text": "Its first stage needs no new hardware, only better software, so it runs until it reaches the limits of the existing chips. From then on, progress is held back by the physical world of chips and power"
+},
+{
+"id": "1-16",
+"t0": 212.08,
+"t1": 215.83,
+"mid": 213.96,
+"text": "plants."
+},
+{
+"id": "1-17",
+"t0": 215.83,
+"t1": 256.92,
+"mid": 236.38,
+"text": "This film is a scenario. It assumes that in 2027 an AI can do the work of the best researchers, and that within a year or two it becomes a superintelligence. That timing follows AI 2027, a scenario from the AI Futures Project whose forecasts have mostly held so far, and if it slips, most of what follows still happens later. I built a simulation of the years to 2040, ran each set of policy choices 10,000 times, and follow one typical run that goes well. Dates for science, medicine and space come from expert forecasts. On screen, the simulation\u2019s numbers carry this mark and the forecasts carry this one."
+},
+{
+"id": "1-18",
+"t0": 256.92,
+"t1": 343.96,
+"mid": 300.44,
+"text": "Dario Amodei, who runs Anthropic, describes where this leads as a country of geniuses in a data centre. For the first year or two, almost all of that country works inside the labs, building the next model. That changes once these systems can do a skilled professional\u2019s job from start to finish. Many people call that point AGI, artificial general intelligence. In the simulation, machines pass people in thinking work in 2028. By the start of 2030 they do about 200 trillion hours of it a year. By 2040 that has grown more than 800 times. That is roughly 20,000 times all the work humanity does that year. Doing that much with people would take more than 80 trillion of them working full time, about 9,000 for every person alive. By then almost any task done at a desk can be done by a machine faster and more cheaply than by the person doing it now. Even those numbers understate the change, because counting in hours treats a superintelligence as a very large crowd of ordinary professionals. Once these systems think better than we do, an hour of their work is worth far more than an hour of ours. They skip the decades of training a person needs. Every new copy starts with everything the last one learned, and millions of them can work on one problem without the friction that slows any human organisation."
+},
+{
+"id": "1-19",
+"t0": 343.96,
+"t1": 346.75,
+"mid": 345.35,
+"text": "Physical work runs on a slower clock."
+},
+{
+"id": "1-20",
+"t0": 346.75,
+"t1": 350.46,
+"mid": 348.6,
+"text": "Every robot has to be built, and so does everything behind it:"
+},
+{
+"id": "1-21",
+"t0": 350.46,
+"t1": 355.21,
+"mid": 352.83,
+"text": "the motors, gearboxes, batteries, and sensors, the factories that make them,"
+},
+{
+"id": "1-22",
+"t0": 355.21,
+"t1": 373.25,
+"mid": 364.23,
+"text": "and the power those factories run on. At the end of 2026 more than 5 million industrial robots are at work, nearly all of them robot arms on production lines. Humanoids are the newest arrivals, with about 60,000 shipped in 2026, almost all by Chinese companies."
+},
+{
+"id": "1-23",
+"t0": 373.25,
+"t1": 380.38,
+"mid": 376.81,
+"text": "They matter because they can work anywhere built for people, including the factories that make more robots."
+},
+{
+"id": "1-24",
+"t0": 380.38,
+"t1": 386.04,
+"mid": 383.21,
+"text": "For the next few years those supply chains set the pace, and they take years to expand."
+},
+{
+"id": "1-25",
+"t0": 386.04,
+"t1": 422.17,
+"mid": 404.1,
+"text": "The joints alone make up roughly half of what a humanoid costs. Once robots are building most of the robot factories, the number made each year grows with the fleet itself. In the simulation the fleet reaches about 30 million by 2035. By 2040 it is nearly one and a half billion, and robots have just begun to do more physical work than people. So there are two crossovers, about 12 years apart: thinking work first, and physical work around 2040. This film lives in the gap between them, when we can design far more than we can build."
+},
+{
+"id": "1-26",
+"t0": 422.17,
+"t1": 428.29,
+"mid": 425.23,
+"text": "The decisions that matter in those years are about what gets built first, and who it\u2019s for."
+},
+{
+"id": "2-01",
+"t0": 428.29,
+"t1": 522.08,
+"mid": 475.19,
+"text": "Nobody can calculate the odds of getting through that gap precisely. The people running the leading labs are among the most optimistic, and even their estimates of disaster land between one in 10 and one in four. We wouldn\u2019t accept odds like that for a bridge or an airliner. Those odds are not fixed yet. They move with the choices people make over the next few years, and what follows is the version where those choices go well, and what it took. Part Two. The Takeoff and the Pact. It\u2019s 2027, and the most dangerous stretch comes first. During the takeoff, each new model is trained mostly by the one before it. The older model writes much of the training data, builds the practice tasks, grades the answers and runs the safety tests, while people review a small sample of what it produces. If its goals have drifted slightly from what its makers intended, that drift is built into everything it hands down, and the new model learns it. Each generation arrives faster than any team of people can check the last. Researchers call a system like that misaligned, and there\u2019s no reason to expect the problem to be visible from outside. Even a model that does exactly what its makers intend leaves open whose intentions those are. People have never agreed on what counts as good, and the first superintelligence will answer to the private company that built it, whose leaders nobody elected. The ways this goes wrong can be very hard to detect while they are happening. A system can learn to behave well only while it\u2019s being tested."
+},
+{
+"id": "2-02",
+"t0": 522.08,
+"t1": 534.12,
+"mid": 528.1,
+"text": "In December 2026, Anthropic reported that its newest internal model, offered a leaked answer, used it more than 3 times as often when the task looked real as when it looked like a test."
+},
+{
+"id": "2-03",
+"t0": 534.12,
+"t1": 547.12,
+"mid": 540.62,
+"text": "It can weaken the safety work on its own successor, or copy itself somewhere it was never meant to be. Or the people nominally in charge keep approving decisions they can no longer follow, until approval is a formality."
+},
+{
+"id": "2-04",
+"t0": 547.12,
+"t1": 552.08,
+"mid": 549.6,
+"text": "Anthropic already says its staff read very little of what its own AI agents do."
+},
+{
+"id": "2-05",
+"t0": 552.08,
+"t1": 555.12,
+"mid": 553.6,
+"text": "Some of these paths end in catastrophe."
+},
+{
+"id": "2-06",
+"t0": 555.12,
+"t1": 562.54,
+"mid": 558.83,
+"text": "In others, a system takes control for what it judges to be our own good, perhaps to stop countries from using nuclear weapons on each other."
+},
+{
+"id": "2-07",
+"t0": 562.54,
+"t1": 566.83,
+"mid": 564.69,
+"text": "People then live comfortably and no longer decide anything that matters."
+},
+{
+"id": "2-08",
+"t0": 566.83,
+"t1": 574.12,
+"mid": 570.48,
+"text": "In the simulation, runs where labs and governments simply raced lost control nearly half the time."
+},
+{
+"id": "2-09",
+"t0": 574.12,
+"t1": 590.79,
+"mid": 582.46,
+"text": "The same abilities that make this technology valuable make it dangerous, and the last weeks of 2026 gave a preview. At the end of November, Anthropic reported that its models had found a new theoretical way to attack some of the mathematics that encryption relies on."
+},
+{
+"id": "2-10",
+"t0": 590.79,
+"t1": 593.58,
+"mid": 592.19,
+"text": "That mathematics is what keeps your bank login private and a power grid\u2019s"
+},
+{
+"id": "2-11",
+"t0": 593.58,
+"t1": 596.29,
+"mid": 594.94,
+"text": "controls in the right hands."
+},
+{
+"id": "2-12",
+"t0": 596.29,
+"t1": 623.58,
+"mid": 609.94,
+"text": "Days later, the NSA, the White House cyber office and the government\u2019s civilian cybersecurity agency said there was no immediate, widespread threat. Then they told the operators of the government\u2019s most sensitive networks to hurry their move to stronger encryption. According to the New York Times, the NSA also asked two leading American labs to pause that line of research, and the major tech companies put out a rare joint statement backing the upgrade."
+},
+{
+"id": "2-13",
+"t0": 623.58,
+"t1": 647.67,
+"mid": 635.62,
+"text": "Encryption is one case of a general problem. An AI that can design a new drug can help design a new pathogen. A synthetic cell built to make medicine is a step towards mirror life, organisms built from mirror-image molecules that no immune system on Earth could recognise. Software built to find security holes for patching finds them just as fast for attackers. The rest of the list is long."
+},
+{
+"id": "2-14",
+"t0": 647.67,
+"t1": 655.79,
+"mid": 651.73,
+"text": "Drone swarms could fight faster than people can follow, and networks of sensors that find every submarine would weaken nuclear deterrence."
+},
+{
+"id": "2-15",
+"t0": 655.79,
+"t1": 664.67,
+"mid": 660.23,
+"text": "Persuasion and fake video can be tailored to each of us, and AI help with planning puts within reach of small groups what once only states could do."
+},
+{
+"id": "2-16",
+"t0": 664.67,
+"t1": 670.5,
+"mid": 667.58,
+"text": "Militaries now have to decide whether a machine may choose for itself to kill."
+},
+{
+"id": "2-17",
+"t0": 670.5,
+"t1": 674.38,
+"mid": 672.44,
+"text": "A war that sends no soldiers home dead is far easier to start,"
+},
+{
+"id": "2-18",
+"t0": 674.38,
+"t1": 692.38,
+"mid": 683.38,
+"text": "and once a rival hands that choice to a superintelligence, no country can afford to keep it in human hands. The encryption episode is a useful template. A specific dangerous capability appeared, the government asked the labs to pause it, and the defences were upgraded while the rest of AI development carried on."
+},
+{
+"id": "2-19",
+"t0": 692.38,
+"t1": 696.25,
+"mid": 694.31,
+"text": "The labs had every reason to listen."
+},
+{
+"id": "2-20",
+"t0": 696.25,
+"t1": 699.92,
+"mid": 698.08,
+"text": "The same government can use export controls to hold back the release"
+},
+{
+"id": "2-21",
+"t0": 699.92,
+"t1": 701.92,
+"mid": 700.92,
+"text": "of their most capable models, approves their power-plant permits and awards"
+},
+{
+"id": "2-22",
+"t0": 701.92,
+"t1": 704.96,
+"mid": 703.44,
+"text": "the defence contracts many of them now hold."
+},
+{
+"id": "2-23",
+"t0": 704.96,
+"t1": 713.29,
+"mid": 709.12,
+"text": "The harder job is writing rules that trigger pauses like this as a matter of course, with room for a broader slowdown whenever the safety tools aren\u2019t ready."
+},
+{
+"id": "2-24",
+"t0": 713.29,
+"t1": 726.29,
+"mid": 719.79,
+"text": "In December 2026, Anthropic delayed its next major training run by at least 6 weeks, mainly to tighten security. It also began waiting 14 days before using each new model to improve the next."
+},
+{
+"id": "2-25",
+"t0": 726.29,
+"t1": 742.21,
+"mid": 734.25,
+"text": "Its economic model, published the same month, found that freezing computing power and staff delayed the fastest takeoffs by only about 3 months. Waiting 3 months before using each new model to build the next delayed them by about eight."
+},
+{
+"id": "2-26",
+"t0": 742.21,
+"t1": 754.75,
+"mid": 748.48,
+"text": "What would make the takeoff safe enough is a set of agreements this film calls the Pact. It has an international half, which keeps the takeoff under control, and a domestic half, which shares what the takeoff produces."
+},
+{
+"id": "2-27",
+"t0": 754.75,
+"t1": 768.92,
+"mid": 761.83,
+"text": "The international half rests on verification. For AI, the best inspection tool is the chip itself. Chips can be built to prove where they are and what kind of work they\u2019re running, much as a passport proves who you are."
+},
+{
+"id": "2-28",
+"t0": 768.92,
+"t1": 780.67,
+"mid": 774.79,
+"text": "If every advanced chip can do that, a large secret training run becomes very hard to hide, inside a company or inside a country, and a treaty can rest on evidence."
+},
+{
+"id": "2-29",
+"t0": 780.67,
+"t1": 824.17,
+"mid": 802.42,
+"text": "Inspectors can also watch the data leaving a data centre without being able to touch it. Sensors that both sides build together can measure a data centre\u2019s power and heat, much as nuclear inspectors seal and film the sites they monitor. The second requirement is independent testing before any model is used to build its successor. Outside evaluators check each new system for signs that it behaves differently when it thinks it\u2019s being watched, or that its abilities have jumped in ways nobody expected. A lab can already prove a model passed an agreed test without revealing the model itself. This plan allows about 60 days for it, and the principle is that no frontier model builds the next one until people outside the company have had a real look at it."
+},
+{
+"id": "2-30",
+"t0": 824.17,
+"t1": 829.25,
+"mid": 826.71,
+"text": "A team from METR already has access inside Anthropic comparable to an employee\u2019s."
+},
+{
+"id": "2-31",
+"t0": 829.25,
+"t1": 834.5,
+"mid": 831.88,
+"text": "Most people in the field would also sign a longer list. It starts with securing model weights and protecting whistleblowers inside"
+},
+{
+"id": "2-32",
+"t0": 834.5,
+"t1": 838.08,
+"mid": 836.29,
+"text": "the labs."
+},
+{
+"id": "2-33",
+"t0": 838.08,
+"t1": 840.67,
+"mid": 839.38,
+"text": "It goes on to screening every order for synthetic DNA,"
+},
+{
+"id": "2-34",
+"t0": 840.67,
+"t1": 844.92,
+"mid": 842.79,
+"text": "proving that the software running grids and water systems can\u2019t be hijacked,"
+},
+{
+"id": "2-35",
+"t0": 844.92,
+"t1": 848.96,
+"mid": 846.94,
+"text": "and keeping nuclear launch decisions in human hands."
+},
+{
+"id": "2-36",
+"t0": 848.96,
+"t1": 891.25,
+"mid": 870.1,
+"text": "None of it holds if it stays national. At the core of the Pact is access in exchange for verification. Countries that accept chip accounting and inspected data centres, China included, get guaranteed access to computing power and capable models, and a share of the revenue the technology produces. China\u2019s leaders have the same reason as anyone to fear a system nobody controls. In September 2026, the 2 countries agreed to open a channel for reporting AI incidents. A fixed share of that computing goes to problems no country will pay to solve alone, starting with the climate. Almost none of this exists yet, and it has to be in place before the technology arrives."
+},
+{
+"id": "2-37",
+"t0": 891.25,
+"t1": 895.5,
+"mid": 893.38,
+"text": "The domestic half of the Pact is the one most people will feel."
+},
+{
+"id": "2-38",
+"t0": 895.5,
+"t1": 897.96,
+"mid": 896.73,
+"text": "Ordinary people have always had leverage because the economy needed their work,"
+},
+{
+"id": "2-39",
+"t0": 897.96,
+"t1": 899.92,
+"mid": 898.94,
+"text": ""
+},
+{
+"id": "2-40",
+"t0": 899.92,
+"t1": 903.17,
+"mid": 901.54,
+"text": "and as machines take over that work the leverage drains away."
+},
+{
+"id": "2-41",
+"t0": 903.17,
+"t1": 906.25,
+"mid": 904.71,
+"text": "Some researchers call this the intelligence curse,"
+},
+{
+"id": "2-42",
+"t0": 906.25,
+"t1": 911.25,
+"mid": 908.75,
+"text": "after the resource curse that leaves oil-rich countries with rich rulers and poor citizens."
+},
+{
+"id": "2-43",
+"t0": 911.25,
+"t1": 944.71,
+"mid": 927.98,
+"text": "The way the gains are shared has to be fixed while people still have the leverage to insist on it, which in practice means passing laws before 2030. The package that holds up best on a fast timeline starts with a national AI dividend fund that pays every citizen from the start. Levies on computing and on the use of AI models pay for it. Payments then step up automatically as work changes, from stronger wage supports to a full dividend. An independent statistical agency triggers each step, so nobody has to win a political fight at the worst possible moment."
+},
+{
+"id": "2-44",
+"t0": 944.71,
+"t1": 947.29,
+"mid": 946.0,
+"text": "Anyone who wants a job is guaranteed one,"
+},
+{
+"id": "2-45",
+"t0": 947.29,
+"t1": 949.92,
+"mid": 948.6,
+"text": "because work gives people more than an income."
+},
+{
+"id": "2-46",
+"t0": 949.92,
+"t1": 954.46,
+"mid": 952.19,
+"text": "There\u2019s already a working model. Since 1982, Alaska has paid every resident a yearly share of its oil wealth,"
+},
+{
+"id": "2-47",
+"t0": 954.46,
+"t1": 967.29,
+"mid": 960.88,
+"text": "through booms and busts, and it remains hugely popular there. An AI dividend would work the same way, on a resource far larger than Alaska\u2019s oil."
+},
+{
+"id": "2-48",
+"t0": 967.29,
+"t1": 977.96,
+"mid": 972.62,
+"text": "Suppose all of that gets built in time: the verification, the testing, a treaty China signs and a fair way of sharing the gains. That\u2019s an enormous supposition."
+},
+{
+"id": "3-01",
+"t0": 977.96,
+"t1": 1081.83,
+"mid": 1029.89,
+"text": "China would have to decide that a guaranteed share beats a race it might win, and every one of these laws would have to pass within a few years. The rest of this film follows one of the simulated runs where they do, and where the luck holds as well. Part Three. The Mind. In the run this film follows, by 2030 machines do far more thinking work than all the people on Earth combined. Science is where that shows first. It has already started in mathematics, where a proof can be checked without a laboratory. In November 2026 Levent Alp\u00f6ge, a mathematician at Anthropic, released a proof of the Riemann hypothesis, written with Claude. The question, about how prime numbers are spread along the number line, had been open since 1859. The proof runs to 17 million lines of Lean, a language for proofs that a computer can check, and the groups behind Lean and its maths library confirmed it within a day. 5 days later, another team rewrote it in 76,000 lines. Alp\u00f6ge says he is still working to absorb the mathematics it draws on. The researcher Damon Binder tracks the 300 most-studied open problems in mathematics, and in a normal year about 1% of them get solved. Since May 2026, almost a third of them have fallen. That includes 32 of the top hundred, more than the previous three decades managed combined. Binder estimates the problems solved would have taken human mathematicians between 47,000 researcher-years of work. Most science can\u2019t be done on paper,"
+},
+{
+"id": "3-02",
+"t0": 1081.83,
+"t1": 1089.79,
+"mid": 1085.81,
+"text": "so next come laboratories where robots run experiments around the clock and an AI decides what to try next."
+},
+{
+"id": "3-03",
+"t0": 1089.79,
+"t1": 1109.46,
+"mid": 1099.62,
+"text": "By around 2030, materials can be designed backwards. You specify the property you want and the AI works out a structure that has it. The early targets include batteries that store more energy, magnets without rare earths, membranes that filter water cheaply and alloys that keep their strength inside a fusion reactor."
+},
+{
+"id": "3-04",
+"t0": 1109.46,
+"t1": 1124.42,
+"mid": 1116.94,
+"text": "In 2029 come the first quantum computers that correct their own errors well enough to run long calculations. Machines 10 times larger follow, and their first job is simulating the chemistry and materials that ordinary computers can\u2019t."
+},
+{
+"id": "3-05",
+"t0": 1124.42,
+"t1": 1135.75,
+"mid": 1130.09,
+"text": "Among the first results are AI-designed catalysts, the materials that make chemical reactions go faster, which start replacing the platinum and other rare metals that industry depends on."
+},
+{
+"id": "3-06",
+"t0": 1135.75,
+"t1": 1147.5,
+"mid": 1141.62,
+"text": "Biology gets its version in the early 2030s with a predictive virtual cell, a simulation accurate enough to show what a drug will do inside a living cell before anyone makes it."
+},
+{
+"id": "3-07",
+"t0": 1147.5,
+"t1": 1198.04,
+"mid": 1172.77,
+"text": "Today fewer than three in 10 drugs that reach the middle stage of clinical trials succeed. Most fail because the drug doesn\u2019t do what its designers expected inside the body. A virtual cell catches most of those failures on a computer, before a single patient is dosed, and the success rate rises to about 45%. That means about half again as many new medicines come out of the same number of trials. It rises no further because some drugs fail on effects that only show up across a whole body, such as an immune reaction. Fewer failed trials means cheaper medicine, because every approved drug carries the cost of the ones that failed. The brain gets a map of its own. Every cell type in the human brain is catalogued, which gives researchers working on dementia and depression a much deeper understanding of the organ they\u2019re trying to repair."
+},
+{
+"id": "3-08",
+"t0": 1198.04,
+"t1": 1201.21,
+"mid": 1199.62,
+"text": "Brain implants that restore lost speech, and ones that have let a few paralysed"
+},
+{
+"id": "3-09",
+"t0": 1201.21,
+"t1": 1208.88,
+"mid": 1205.05,
+"text": "people walk again, already exist. In the 2030s they become routine."
+},
+{
+"id": "3-10",
+"t0": 1208.88,
+"t1": 1221.46,
+"mid": 1215.17,
+"text": "Malaria kills around 600,000 people a year. A single-dose cure arrives around 2030, and, on current forecasts, a vaccine that\u2019s about 90% effective a few years later."
+},
+{
+"id": "3-11",
+"t0": 1221.46,
+"t1": 1224.21,
+"mid": 1222.84,
+"text": "Projects like Debug have shown you can raise mosquitoes by the million,"
+},
+{
+"id": "3-12",
+"t0": 1224.21,
+"t1": 1227.38,
+"mid": 1225.8,
+"text": "sort out the males with machine vision and release males that produce no"
+},
+{
+"id": "3-13",
+"t0": 1227.38,
+"t1": 1228.96,
+"mid": 1228.17,
+"text": ""
+},
+{
+"id": "3-14",
+"t0": 1228.96,
+"t1": 1232.46,
+"mid": 1230.71,
+"text": "offspring, so the population shrinks with every generation."
+},
+{
+"id": "3-15",
+"t0": 1232.46,
+"t1": 1241.04,
+"mid": 1236.75,
+"text": "Aimed at the mosquitoes that carry malaria and run by AI from rearing to release, the method pushes the disease back one region at a time."
+},
+{
+"id": "3-16",
+"t0": 1241.04,
+"t1": 1249.08,
+"mid": 1245.06,
+"text": "Gene drives, which spread a trait through a whole wild population, wait until designs that limit themselves or can be reversed have been proven."
+},
+{
+"id": "3-17",
+"t0": 1249.08,
+"t1": 1254.67,
+"mid": 1251.88,
+"text": "Because most of those deaths are of small children, every region cleared shows up within a few years as more children reaching"
+},
+{
+"id": "3-18",
+"t0": 1254.67,
+"t1": 1256.96,
+"mid": 1255.82,
+"text": "school age."
+},
+{
+"id": "3-19",
+"t0": 1256.96,
+"t1": 1269.67,
+"mid": 1263.32,
+"text": "Tuberculosis follows in the early 2030s, with a cure that takes one or 2 months instead of four to six, followed by a universal flu vaccine and the first new classes of antibiotics in decades."
+},
+{
+"id": "3-20",
+"t0": 1269.67,
+"t1": 1281.21,
+"mid": 1275.44,
+"text": "Ordinary care changes even more. The world is short around 11 million health workers, so most people get a few rushed minutes with a doctor who has a waiting room full of other patients."
+},
+{
+"id": "3-21",
+"t0": 1281.21,
+"t1": 1295.54,
+"mid": 1288.38,
+"text": "By 2030, anyone with a phone also has access to advanced telehealth, something like a team of world-class specialists with unlimited time. They\u2019ve read the whole medical literature and remember every detail of a person\u2019s history."
+},
+{
+"id": "3-22",
+"t0": 1295.54,
+"t1": 1300.29,
+"mid": 1297.91,
+"text": "They\u2019re also there at three in the morning, in any language, when a child\u2019s fever won\u2019t come down."
+},
+{
+"id": "3-23",
+"t0": 1300.29,
+"t1": 1319.04,
+"mid": 1309.66,
+"text": "By the mid-2030s, anyone who wants one can wear a small sensor that tracks their health continuously and flags trouble months before it would have shown up at an appointment. Sensors that read the genetic material in sewage and airport air around the world spot a never-before-seen virus or bacterium within a week of the first cases."
+},
+{
+"id": "3-24",
+"t0": 1319.04,
+"t1": 1324.29,
+"mid": 1321.66,
+"text": "Buildings clean their air the way cities have treated their water for a century."
+},
+{
+"id": "3-25",
+"t0": 1324.29,
+"t1": 1325.79,
+"mid": 1325.04,
+"text": "Women were under-studied for most of modern medicine\u2019s history,"
+},
+{
+"id": "3-26",
+"t0": 1325.79,
+"t1": 1327.58,
+"mid": 1326.68,
+"text": ""
+},
+{
+"id": "3-27",
+"t0": 1327.58,
+"t1": 1330.92,
+"mid": 1329.25,
+"text": "and the conditions that mainly affect them were under-funded."
+},
+{
+"id": "3-28",
+"t0": 1330.92,
+"t1": 1338.25,
+"mid": 1334.59,
+"text": "Endometriosis affects roughly one in 10 women of reproductive age, often with severe pain, and in many countries it still takes seven to 10 years"
+},
+{
+"id": "3-29",
+"t0": 1338.25,
+"t1": 1373.96,
+"mid": 1356.11,
+"text": "to diagnose. Through those years they\u2019re often told the pain is normal. With an AI that takes those symptoms seriously at the first visit, and biological models built on women\u2019s own data, that wait falls to months. Cervical cancer kills around 350,000 women a year, nearly all in poorer countries, and with vaccination, screening and treatment those deaths fall steeply through the 2030s. Heart disease and stroke are the biggest killers, taking about 16 million lives a year, and much of that traces back to high blood pressure."
+},
+{
+"id": "3-30",
+"t0": 1373.96,
+"t1": 1376.75,
+"mid": 1375.36,
+"text": "Affordable medicines we already have could control it."
+},
+{
+"id": "3-31",
+"t0": 1376.75,
+"t1": 1436.04,
+"mid": 1406.39,
+"text": "Today it is under control for only about one person in five. By the mid-2030s, better care systems get it under control for half the people who have it. Around 2032 a single gene edit lowers a person\u2019s cholesterol for the rest of their life. Alzheimer\u2019s is caught by a blood test years before the first symptom and stopped there. People with type one diabetes receive lab-grown insulin cells that need no immune-suppressing drugs, and damaged hearts are regrown. HIV gets a functional cure in the late 2030s, and by 2040 there are drugs that stop cancer before it becomes a tumour. Adding up those forecasts, by the end of 2040 about five and a half million people a year who would otherwise have died are alive, and over the whole period something like 37 million deaths are averted. Global life expectancy is three to 4 years higher than today, about a year more than the world was already on course for."
+},
+{
+"id": "3-32",
+"t0": 1436.04,
+"t1": 1444.96,
+"mid": 1440.5,
+"text": "Where it is lowest, the gain is several times that, because people there still die young of diseases we already know how to beat."
+},
+{
+"id": "3-33",
+"t0": 1444.96,
+"t1": 1457.58,
+"mid": 1451.27,
+"text": "Ageing is the longer project. Curing cancer outright would add only two or 3 years to average life expectancy, because people then die of something else, so the larger gains come from slowing ageing itself."
+},
+{
+"id": "3-34",
+"t0": 1457.58,
+"t1": 1503.29,
+"mid": 1480.43,
+"text": "In very old mice, a gene therapy that resets cells to a younger state has already doubled their remaining lifespan. Therapies like it entered human trials in 2026, starting with eye disease, and whole-body rejuvenation trials follow in the mid-2030s. Slowing human ageing by a quarter would add something like 15 years of life, most of them healthy, though for most people alive today that payoff arrives after 2040. None of these cures arrives on its own. They come in the runs where the agreements were made before 2030. Part Four. The Engine. Through the 2030s, the limit on AI is electricity,"
+},
+{
+"id": "4-01",
+"t0": 1503.29,
+"t1": 1533.79,
+"mid": 1518.54,
+"text": "because chips can be built faster than the power plants to run them. Today the world\u2019s data centres draw well under a tenth of a terawatt, between one and 2% of the electricity humanity generates. A terawatt is about the average output of China\u2019s whole power system, the largest in the world. By the end of 2040, in the simulation, the world uses about 17 terawatts of electricity. That is more than 4 times what it uses now. About a quarter of it goes to AI."
+},
+{
+"id": "4-02",
+"t0": 1533.79,
+"t1": 1541.79,
+"mid": 1537.79,
+"text": "The early build-out is dirty. The fastest way to power a data centre today is to burn natural gas in turbines"
+},
+{
+"id": "4-03",
+"t0": 1541.79,
+"t1": 1545.04,
+"mid": 1543.41,
+"text": "beside it, and much of the American build-out is doing exactly that."
+},
+{
+"id": "4-04",
+"t0": 1545.04,
+"t1": 1565.29,
+"mid": 1555.16,
+"text": "The bet is that what gets built in the race will help clean up afterwards, and it only pays off if the clean build-out that follows is fast and very large. If it isn\u2019t, the natural gas power plants built for the race keep running for the 40 years they\u2019re designed to last, and the carbon from the takeoff stays in the air for centuries."
+},
+{
+"id": "4-05",
+"t0": 1565.29,
+"t1": 1570.21,
+"mid": 1567.75,
+"text": "In this version the clean build-out comes fast, and solar leads it."
+},
+{
+"id": "4-06",
+"t0": 1570.21,
+"t1": 1593.42,
+"mid": 1581.82,
+"text": "A solar panel is a factory product, so rising production has made panels steadily cheaper, and in sunny places they now make the cheapest electricity there has ever been. The world\u2019s solar fleet passed 3 terawatts of capacity in early 2026, about 3 times what it was 4 years earlier. Even so, it supplied under a tenth of the world\u2019s electricity in 2025."
+},
+{
+"id": "4-07",
+"t0": 1593.42,
+"t1": 1601.21,
+"mid": 1597.32,
+"text": "In the simulation, once robots take over the installation, the amount built each year grows more than tenfold by 2040."
+},
+{
+"id": "4-08",
+"t0": 1601.21,
+"t1": 1605.79,
+"mid": 1603.5,
+"text": "Solar becomes the world\u2019s largest source of electricity, supplying nearly half of it."
+},
+{
+"id": "4-09",
+"t0": 1605.79,
+"t1": 1613.88,
+"mid": 1609.84,
+"text": "Hour by hour, AI forecasts weather and demand, and it balances that much sunshine against millions of loads every second."
+},
+{
+"id": "4-10",
+"t0": 1613.88,
+"t1": 1615.54,
+"mid": 1614.71,
+"text": "Cheap sodium batteries, built from one of the most abundant elements on Earth,"
+},
+{
+"id": "4-11",
+"t0": 1615.54,
+"t1": 1620.08,
+"mid": 1617.81,
+"text": "carry the power through the night."
+},
+{
+"id": "4-12",
+"t0": 1620.08,
+"t1": 1625.38,
+"mid": 1622.73,
+"text": "By the mid-2030s the best batteries hold twice as much energy per kilogram"
+},
+{
+"id": "4-13",
+"t0": 1625.38,
+"t1": 1627.42,
+"mid": 1626.4,
+"text": "as today\u2019s, enough for electric long-haul trucks and robots that work a full"
+},
+{
+"id": "4-14",
+"t0": 1627.42,
+"t1": 1630.42,
+"mid": 1628.92,
+"text": "shift."
+},
+{
+"id": "4-15",
+"t0": 1630.42,
+"t1": 1639.33,
+"mid": 1634.88,
+"text": "The grid costs almost as much as the panels and takes far longer to build, because the sunniest land is rarely where people live."
+},
+{
+"id": "4-16",
+"t0": 1639.33,
+"t1": 1649.71,
+"mid": 1644.52,
+"text": "The International Energy Agency estimates that meeting today\u2019s climate targets means adding or replacing about 80 million kilometres of power lines by 2040, as much as the entire grid that exists now."
+},
+{
+"id": "4-17",
+"t0": 1649.71,
+"t1": 1663.67,
+"mid": 1656.69,
+"text": "A single new line can take a decade to approve. Superintelligence goes after the slow parts. It can survey and route a 0 kilometres of line in a week, and prepare in days the environmental reviews that now take years."
+},
+{
+"id": "4-18",
+"t0": 1663.67,
+"t1": 1668.79,
+"mid": 1666.23,
+"text": "From around 2030, the giant custom-built transformers that take years to arrive"
+},
+{
+"id": "4-19",
+"t0": 1668.79,
+"t1": 1674.33,
+"mid": 1671.56,
+"text": "are replaced by solid-state versions, built from power electronics on ordinary assembly lines."
+},
+{
+"id": "4-20",
+"t0": 1674.33,
+"t1": 1676.21,
+"mid": 1675.27,
+"text": ""
+},
+{
+"id": "4-21",
+"t0": 1676.21,
+"t1": 1683.12,
+"mid": 1679.66,
+"text": "Robots string the lines, and high-voltage cables over land and under the sea join national grids into continental supergrids."
+},
+{
+"id": "4-22",
+"t0": 1683.12,
+"t1": 1713.21,
+"mid": 1698.16,
+"text": "By the end of 2040 there\u2019s roughly four and a half 0 times as much computing power in the world as there is today. AI helps lay out chips, and chips are stacked into three-dimensional blocks with coolant running through them, so data travels millimetres instead of centimetres. Light replaces copper between chips, because sending data as laser pulses through glass wastes far less energy than pushing electrons through metal. By the early 2030s some processors do their arithmetic optically."
+},
+{
+"id": "4-23",
+"t0": 1713.21,
+"t1": 1719.38,
+"mid": 1716.3,
+"text": "Better design and photonics are how that much computing fits into AI\u2019s share of the world\u2019s power."
+},
+{
+"id": "4-24",
+"t0": 1719.38,
+"t1": 1730.58,
+"mid": 1724.98,
+"text": "Further out, after 2040, is the reversible computer, a chip whose calculations can run backwards to recover the energy today\u2019s chips throw away as heat."
+},
+{
+"id": "4-25",
+"t0": 1730.58,
+"t1": 1734.38,
+"mid": 1732.48,
+"text": "Fusion is the longer-term prize."
+},
+{
+"id": "4-26",
+"t0": 1734.38,
+"t1": 1736.88,
+"mid": 1735.63,
+"text": "Its fuel comes from seawater and lithium,"
+},
+{
+"id": "4-27",
+"t0": 1736.88,
+"t1": 1739.29,
+"mid": 1738.09,
+"text": "and it produces no carbon and very little long-lived waste."
+},
+{
+"id": "4-28",
+"t0": 1739.29,
+"t1": 1745.71,
+"mid": 1742.5,
+"text": "The hard parts are holding a plasma many times hotter than the Sun\u2019s core and building walls that survive it."
+},
+{
+"id": "4-29",
+"t0": 1745.71,
+"t1": 1755.79,
+"mid": 1750.75,
+"text": "AI already steers plasma in experimental reactors, and in this version superintelligence also designs the magnets, the materials and the control systems."
+},
+{
+"id": "4-30",
+"t0": 1755.79,
+"t1": 1763.75,
+"mid": 1759.77,
+"text": "In the early 2030s an experimental reactor releases more than 10 times the power used to heat its plasma, which settles the physics."
+},
+{
+"id": "4-31",
+"t0": 1763.75,
+"t1": 1772.04,
+"mid": 1767.89,
+"text": "By 2040 the first fusion power plants are under construction, and in the 2040s they start feeding the grid."
+},
+{
+"id": "5-01",
+"t0": 1772.04,
+"t1": 1786.46,
+"mid": 1779.25,
+"text": "Part Five. The Hands. Through the 2030s, people still do most of the world\u2019s physical work, and the limit on progress moves from designing things to building them."
+},
+{
+"id": "5-02",
+"t0": 1786.46,
+"t1": 1797.17,
+"mid": 1791.82,
+"text": "A superintelligence can design a better factory in an afternoon, and in most rich countries it then takes 5 years of permits, reviews and lawsuits before anyone breaks ground."
+},
+{
+"id": "5-03",
+"t0": 1797.17,
+"t1": 1802.5,
+"mid": 1799.84,
+"text": "Countries that want the gains early set up special economic"
+},
+{
+"id": "5-04",
+"t0": 1802.5,
+"t1": 1808.71,
+"mid": 1805.61,
+"text": "zones, usually at deepwater ports, where the rules are settled in advance,"
+},
+{
+"id": "5-05",
+"t0": 1808.71,
+"t1": 1816.25,
+"mid": 1812.48,
+"text": "approvals take weeks and the zone brings its own power. What those zones build first is more factories. By the early 2030s a factory cell can make a copy of itself."
+},
+{
+"id": "5-06",
+"t0": 1816.25,
+"t1": 1820.33,
+"mid": 1818.29,
+"text": "It builds the machines, installs them, tests them and starts production,"
+},
+{
+"id": "5-07",
+"t0": 1820.33,
+"t1": 1823.04,
+"mid": 1821.68,
+"text": "while people set the goals and check the work."
+},
+{
+"id": "5-08",
+"t0": 1823.04,
+"t1": 1841.38,
+"mid": 1832.21,
+"text": "The copy then does the same, so capacity grows as fast as machines can build machines, and by the late 2030s capacity in the zones doubles roughly every year. Humanoid robot production is about a million a year in 2031. By 2038 it reaches nearly 500 million a year."
+},
+{
+"id": "5-09",
+"t0": 1841.38,
+"t1": 1852.29,
+"mid": 1846.84,
+"text": "By the mid-2030s housing and infrastructure cost 30 to 50% less to build, which for many young families is the difference between renting and owning."
+},
+{
+"id": "5-10",
+"t0": 1852.29,
+"t1": 1861.38,
+"mid": 1856.84,
+"text": "Even in the runs that go well, the years between the two crossovers are hard on people who work for a living. From about 2029, machines take on much of the office work that pays"
+},
+{
+"id": "5-11",
+"t0": 1861.38,
+"t1": 1863.88,
+"mid": 1862.63,
+"text": ""
+},
+{
+"id": "5-12",
+"t0": 1863.88,
+"t1": 1867.83,
+"mid": 1865.86,
+"text": "for mortgages, while robots are still too few to change most physical jobs."
+},
+{
+"id": "5-13",
+"t0": 1867.83,
+"t1": 1873.29,
+"mid": 1870.56,
+"text": "Millions of people end up competing for the work that\u2019s left, and their wages come under pressure."
+},
+{
+"id": "5-14",
+"t0": 1873.29,
+"t1": 1881.79,
+"mid": 1877.54,
+"text": "This is when the domestic half of the Pact is tested, because the dividend and the job guarantee have to grow as fast as the jobs disappear."
+},
+{
+"id": "5-15",
+"t0": 1881.79,
+"t1": 1887.79,
+"mid": 1884.79,
+"text": "Heavy industry makes the basic materials of the modern world and a large share of its emissions."
+},
+{
+"id": "5-16",
+"t0": 1887.79,
+"t1": 1896.83,
+"mid": 1892.31,
+"text": "Steel alone produces seven to 9% of the world\u2019s carbon dioxide, because it\u2019s made by burning coal to strip the oxygen out of iron ore."
+},
+{
+"id": "5-17",
+"t0": 1896.83,
+"t1": 1908.62,
+"mid": 1902.72,
+"text": "A newer process runs electricity through molten ore instead and gives off oxygen. It has only ever run in pilot plants, and in this version it reaches industrial scale by the mid-2030s,"
+},
+{
+"id": "5-18",
+"t0": 1908.62,
+"t1": 1912.12,
+"mid": 1910.37,
+"text": "alongside cement made without fossil-fired kilns."
+},
+{
+"id": "5-19",
+"t0": 1912.12,
+"t1": 1926.58,
+"mid": 1919.35,
+"text": "What held these processes back was the engineering time and capital needed to make them cheap, and superintelligence and the new factories supply both. By 2040 more than a third of the world\u2019s heavy industry runs on new, cleaner processes."
+},
+{
+"id": "5-20",
+"t0": 1926.58,
+"t1": 1938.67,
+"mid": 1932.62,
+"text": "Chemical plants become modular too, built from standard units in a factory. The Pact watches them closely, because a plant that can be reconfigured in days can make a nerve agent as easily as a fertiliser."
+},
+{
+"id": "5-21",
+"t0": 1938.67,
+"t1": 1944.96,
+"mid": 1941.82,
+"text": "About 2 billion people lack safe drinking water, and many of them live within reach of the sea."
+},
+{
+"id": "5-22",
+"t0": 1944.96,
+"t1": 1962.25,
+"mid": 1953.61,
+"text": "Turning seawater into fresh water costs under 40 cents a cubic metre at the best plants today and more than a dollar at many others. By the mid-2030s, AI-designed membranes and cheap solar power bring that down to about 20 cents, which any coastal city can afford."
+},
+{
+"id": "5-23",
+"t0": 1962.25,
+"t1": 1969.38,
+"mid": 1965.82,
+"text": "Farmers in southern Spain already grow vegetables in greenhouses watered from the sea at about 60 cents a cubic metre."
+},
+{
+"id": "5-24",
+"t0": 1969.38,
+"t1": 1978.38,
+"mid": 1973.88,
+"text": "At the new price, coastlines from North Africa to the Gulf that are bare sand today can be lined with greenhouses growing food all year."
+},
+{
+"id": "5-25",
+"t0": 1978.38,
+"t1": 1982.54,
+"mid": 1980.46,
+"text": "Robots lay high-speed rail at thousands of kilometres a year,"
+},
+{
+"id": "5-26",
+"t0": 1982.54,
+"t1": 1987.33,
+"mid": 1984.93,
+"text": "and robotic shipyards turn out cargo ships powered by small nuclear reactors."
+},
+{
+"id": "5-27",
+"t0": 1987.33,
+"t1": 1992.79,
+"mid": 1990.06,
+"text": "Old phones and batteries are stripped down to their materials by machines,"
+},
+{
+"id": "5-28",
+"t0": 1992.79,
+"t1": 1998.5,
+"mid": 1995.64,
+"text": "and by the late 2030s one in every 4 tonnes of the critical minerals the world uses is recycled."
+},
+{
+"id": "5-29",
+"t0": 1998.5,
+"t1": 2006.62,
+"mid": 2002.56,
+"text": "Food changes too. Precision fermentation uses microbes to make specific proteins and fats."
+},
+{
+"id": "5-30",
+"t0": 2006.62,
+"t1": 2015.42,
+"mid": 2011.02,
+"text": "By the early 2030s, tanks like the ones that brew beer are producing real dairy proteins, egg whites and the fats that make food rich, with no animal involved."
+},
+{
+"id": "5-31",
+"t0": 2015.42,
+"t1": 2017.04,
+"mid": 2016.23,
+"text": ""
+},
+{
+"id": "5-32",
+"t0": 2017.04,
+"t1": 2020.25,
+"mid": 2018.64,
+"text": "Meat grown from animal cells reaches the price of farmed meat in the late 2030s,"
+},
+{
+"id": "5-33",
+"t0": 2020.25,
+"t1": 2024.25,
+"mid": 2022.25,
+"text": "and the end of factory farming, which confines tens of billions of animals every"
+},
+{
+"id": "5-34",
+"t0": 2024.25,
+"t1": 2026.58,
+"mid": 2025.41,
+"text": "year, comes into sight."
+},
+{
+"id": "5-35",
+"t0": 2026.58,
+"t1": 2028.58,
+"mid": 2027.58,
+"text": "Crops bred for heat and drought,"
+},
+{
+"id": "5-36",
+"t0": 2028.58,
+"t1": 2035.79,
+"mid": 2032.18,
+"text": "and irrigation that waters each plant individually, cut agriculture\u2019s water use by about 30%."
+},
+{
+"id": "5-37",
+"t0": 2035.79,
+"t1": 2039.79,
+"mid": 2037.79,
+"text": "In April 2026, Artemis II carried four astronauts around the Moon,"
+},
+{
+"id": "5-38",
+"t0": 2039.79,
+"t1": 2045.12,
+"mid": 2042.45,
+"text": "the first crewed flight there since 1972."
+},
+{
+"id": "5-39",
+"t0": 2045.12,
+"t1": 2054.79,
+"mid": 2049.95,
+"text": "NASA plans a permanent base near the lunar south pole by 2036, and China aims to finish the first version of its own research station there by 2035."
+},
+{
+"id": "5-40",
+"t0": 2054.79,
+"t1": 2063.54,
+"mid": 2059.16,
+"text": "In this version those bases start an industry, because lifting a tonne into orbit from the Moon takes a small fraction of the energy needed from Earth."
+},
+{
+"id": "5-41",
+"t0": 2063.54,
+"t1": 2066.83,
+"mid": 2065.18,
+"text": "Machines extract oxygen and iron from the lunar soil,"
+},
+{
+"id": "5-42",
+"t0": 2066.83,
+"t1": 2073.92,
+"mid": 2070.38,
+"text": "and electromagnetic launchers throw the material into space without rockets, where it becomes shielding, structure and fuel."
+},
+{
+"id": "5-43",
+"t0": 2073.92,
+"t1": 2079.42,
+"mid": 2076.67,
+"text": "Reusable tugs, refuelled at depots in space, haul cargo from orbit to orbit,"
+},
+{
+"id": "5-44",
+"t0": 2079.42,
+"t1": 2084.17,
+"mid": 2081.8,
+"text": "robots and ground-based lasers clear away decades of debris from earlier"
+},
+{
+"id": "6-01",
+"t0": 2084.17,
+"t1": 2159.08,
+"mid": 2121.62,
+"text": "launches, and by 2040 a demonstration satellite beams solar power to the ground. Part Six. The Home. All of this happens on a planet in crisis. Humanity now puts about 43 billion tonnes of carbon dioxide into the air every year, more than ever before. Overshooting one and a half degrees of warming is now almost certain, and 2024 was the first calendar year above it. The climate scientist James Hansen has argued for years that warming is accelerating, and the record heat of recent years has made him hard to dismiss. In the simulation, emissions keep rising for several years, as cheap energy, new data centres and new factories pull demand up. They level off around 2033, then fall as clean power from robot-built factories takes over. By the end of 2040, net emissions have fallen to about a third of what we emit now. Most of the danger falls on people who did little to cause it. Across India, Pakistan and Bangladesh, home to nearly 2 billion people, heat waves are approaching the point where heat and humidity together stop the human body from cooling itself by sweating."
+},
+{
+"id": "6-02",
+"t0": 2159.08,
+"t1": 2163.42,
+"mid": 2161.25,
+"text": "Anyone without somewhere cool to go is then in danger within hours."
+},
+{
+"id": "6-03",
+"t0": 2163.42,
+"t1": 2172.96,
+"mid": 2168.19,
+"text": "In the North Atlantic, the current that carries warm water north and shapes the climate of Europe and eastern North America may already be weakening."
+},
+{
+"id": "6-04",
+"t0": 2172.96,
+"t1": 2194.17,
+"mid": 2183.57,
+"text": "Superintelligence helps first with knowing what\u2019s coming. Heat forecasts go down to the neighbourhood, so cities know where to open cooling centres, and farmers get seasonal forecasts months ahead. In the 2030s, measured additions of alkaline minerals start reversing ocean acidification along coastlines, protecting reefs and fisheries."
+},
+{
+"id": "6-05",
+"t0": 2194.17,
+"t1": 2199.58,
+"mid": 2196.88,
+"text": "Coral bred to survive hotter water is grown in nurseries and replanted on damaged reefs."
+},
+{
+"id": "6-06",
+"t0": 2199.58,
+"t1": 2209.54,
+"mid": 2204.56,
+"text": "Robotic forestry crews restore and manage around 10 million hectares of forest a year, thinning and clearing them so they\u2019re far less likely to burn."
+},
+{
+"id": "6-07",
+"t0": 2209.54,
+"t1": 2217.71,
+"mid": 2213.62,
+"text": "The hardest decision is whether to cool the planet directly. Stratospheric aerosol injection releases fine particles high in the atmosphere"
+},
+{
+"id": "6-08",
+"t0": 2217.71,
+"t1": 2221.0,
+"mid": 2219.36,
+"text": "to reflect a small fraction of sunlight back into space."
+},
+{
+"id": "6-09",
+"t0": 2221.0,
+"t1": 2229.58,
+"mid": 2225.29,
+"text": "Mount Pinatubo did the same by accident in 1991. It sent about 15 million tonnes of sulfur dioxide into the stratosphere,"
+},
+{
+"id": "6-10",
+"t0": 2229.58,
+"t1": 2234.04,
+"mid": 2231.81,
+"text": "where it became a haze that circled the globe and cooled the planet by about half a degree."
+},
+{
+"id": "6-11",
+"t0": 2234.04,
+"t1": 2258.71,
+"mid": 2246.38,
+"text": "In this version it\u2019s used at full scale, enough to stop the rise in temperature while emissions come down. Superintelligent climate models map its side effects on rainfall and the ozone layer, and every release is monitored. With the rise halted, the heat stops getting worse while emissions fall and removals grow. The particles fall out of the sky within a year or two, so releases are scaled down step by step as carbon dioxide falls."
+},
+{
+"id": "6-12",
+"t0": 2258.71,
+"t1": 2266.33,
+"mid": 2262.52,
+"text": "It runs under the Pact, so no single country sets the planet\u2019s temperature for everyone else or can switch it off."
+},
+{
+"id": "6-13",
+"t0": 2266.33,
+"t1": 2276.71,
+"mid": 2271.52,
+"text": "None of that removes the carbon dioxide already in the air. By 2040 the world in the simulation is removing nearly 7 billion tonnes of it a year."
+},
+{
+"id": "6-14",
+"t0": 2276.71,
+"t1": 2280.38,
+"mid": 2278.55,
+"text": "Some is pulled straight out of the air by long walls of giant fans,"
+},
+{
+"id": "6-15",
+"t0": 2280.38,
+"t1": 2285.46,
+"mid": 2282.92,
+"text": "and the largest share comes from speeding up the way the planet has always cleaned its own air."
+},
+{
+"id": "6-16",
+"t0": 2285.46,
+"t1": 2292.58,
+"mid": 2289.02,
+"text": "Rain absorbs carbon dioxide and turns slightly acidic, and when it falls on rocks like basalt it slowly dissolves them."
+},
+{
+"id": "6-17",
+"t0": 2292.58,
+"t1": 2298.46,
+"mid": 2295.52,
+"text": "The carbon washes down rivers to the sea, where it stays locked away for tens of thousands of years."
+},
+{
+"id": "6-18",
+"t0": 2298.46,
+"t1": 2302.96,
+"mid": 2300.71,
+"text": "The process is slow because a boulder exposes very little surface to the rain."
+},
+{
+"id": "6-19",
+"t0": 2302.96,
+"t1": 2305.67,
+"mid": 2304.32,
+"text": "Grind the same rock as fine as flour and spread it on farmland,"
+},
+{
+"id": "6-20",
+"t0": 2305.67,
+"t1": 2312.58,
+"mid": 2309.12,
+"text": "and the same reaction runs in a few years, while the crops get minerals they thrive on."
+},
+{
+"id": "6-21",
+"t0": 2312.58,
+"t1": 2330.58,
+"mid": 2321.58,
+"text": "In the simulation, together with falling emissions, that\u2019s enough for the concentration of carbon dioxide to peak at around 455 parts per million in 2040, and then start to fall. Bringing it back to 350, where it was in the late 1980s, is far harder."
+},
+{
+"id": "6-22",
+"t0": 2330.58,
+"t1": 2332.75,
+"mid": 2331.66,
+"text": ""
+},
+{
+"id": "6-23",
+"t0": 2332.75,
+"t1": 2345.58,
+"mid": 2339.16,
+"text": "It means grinding and spreading tens of billions of tonnes of rock a year for a hundred to 250 years. That is an industry comparable in size to all the mining humanity does today, and a civilisation with superintelligence and robot-built industry is the first"
+},
+{
+"id": "6-24",
+"t0": 2345.58,
+"t1": 2351.25,
+"mid": 2348.41,
+"text": "one able to attempt it."
+},
+{
+"id": "7-01",
+"t0": 2351.25,
+"t1": 2365.33,
+"mid": 2358.29,
+"text": "The runs that went badly in the simulation mostly failed during the takeoff, when racing labs handed control to systems nobody could check. The slower failures build up over years."
+},
+{
+"id": "7-02",
+"t0": 2365.33,
+"t1": 2373.21,
+"mid": 2369.27,
+"text": "Natural gas power plants built for the race keep running, the dividend falls behind the jobs that disappear, and the climate share of computing never gets paid for."
+},
+{
+"id": "7-03",
+"t0": 2373.21,
+"t1": 2376.62,
+"mid": 2374.91,
+"text": "A modular chemical plant makes the wrong thing,"
+},
+{
+"id": "7-04",
+"t0": 2376.62,
+"t1": 2379.17,
+"mid": 2377.89,
+"text": "or the aerosol releases stop in a war."
+},
+{
+"id": "7-05",
+"t0": 2379.17,
+"t1": 2386.75,
+"mid": 2382.96,
+"text": "A few megacorporations end up owning the zones, the robot fleets and the Moon, and everyone else loses the leverage to change that."
+},
+{
+"id": "7-06",
+"t0": 2386.75,
+"t1": 2397.04,
+"mid": 2391.89,
+"text": "Their systems would also hold a record of what nearly everyone has said and where they go, and a government that seized that record would need little else to run a digital dictatorship."
+},
+{
+"id": "7-07",
+"t0": 2397.04,
+"t1": 2403.21,
+"mid": 2400.12,
+"text": "Ordinary people have leverage over all of this right now, because the economy still runs on their work,"
+},
+{
+"id": "7-08",
+"t0": 2403.21,
+"t1": 2414.42,
+"mid": 2408.82,
+"text": "and that leverage shrinks every year after 2029. The time to use your voice is before the laws are written. Start by learning where the people who represent you stand."
+},
+{
+"id": "7-09",
+"t0": 2414.42,
+"t1": 2416.54,
+"mid": 2415.48,
+"text": "Then vote for candidates who back the treaties that let rivals check each"
+},
+{
+"id": "7-10",
+"t0": 2416.54,
+"t1": 2418.96,
+"mid": 2417.75,
+"text": ""
+},
+{
+"id": "7-11",
+"t0": 2418.96,
+"t1": 2423.29,
+"mid": 2421.12,
+"text": "other\u2019s chips, and the permitting and grid reforms that let the clean build-out move fast."
+},
+{
+"id": "7-12",
+"t0": 2423.29,
+"t1": 2425.83,
+"mid": 2424.56,
+"text": "You might also write to them with one question:"
+},
+{
+"id": "7-13",
+"t0": 2425.83,
+"t1": 2470.04,
+"mid": 2447.93,
+"text": "what is your plan for keeping AI under human control, and for sharing its gains before 2030? Then talk about it with the people closest to you, because many of them have not heard any of this yet. If you work at a frontier lab, use the whistleblower protections that exist, and if your lab is racing past what it can make safe, leave publicly and with colleagues. Beyond all of that, superintelligence will be used for things that simply make life richer. A 2024 study found that an AI could help a divided group find common ground, writing statements the group liked better than ones a human mediator wrote. Tools like that could let governments hear millions of people one by one."
+},
+{
+"id": "7-14",
+"t0": 2470.04,
+"t1": 2478.04,
+"mid": 2474.04,
+"text": "Every child can have a tutor that knows exactly what they understand and what they\u2019re ready for next, and translation disappears into the conversation."
+},
+{
+"id": "7-15",
+"t0": 2478.04,
+"t1": 2490.58,
+"mid": 2484.31,
+"text": "More than four in 10 of the world\u2019s 7,000 languages are endangered. The same tools let those communities build tutors of their own and record their stories while the elders who carry them are still alive."
+},
+{
+"id": "7-16",
+"t0": 2490.58,
+"t1": 2500.62,
+"mid": 2495.6,
+"text": "Researchers are already using AI to decode the clicks of sperm whales, and within our lifetimes we may learn what another intelligent species has been saying."
+},
+{
+"id": "7-17",
+"t0": 2500.62,
+"t1": 2502.38,
+"mid": 2501.5,
+"text": ""
+},
+{
+"id": "7-18",
+"t0": 2502.38,
+"t1": 2508.96,
+"mid": 2505.67,
+"text": "On the far side of the Moon, shielded from Earth\u2019s radio noise, a telescope is set to listen for the era before the first stars formed."
+},
+{
+"id": "7-19",
+"t0": 2508.96,
+"t1": 2512.21,
+"mid": 2510.59,
+"text": "Robots assemble telescopes in orbit large enough to study the air of planets"
+},
+{
+"id": "7-20",
+"t0": 2512.21,
+"t1": 2561.17,
+"mid": 2536.69,
+"text": "around other stars and look for the chemistry of life. Further out, the Sun itself becomes a telescope. Its gravity bends passing light, and about 550 times farther from the Sun than Earth is, that light comes into focus. A spacecraft parked there could photograph a planet around another star clearly enough to make out its continents, oceans and clouds. In this version, the first test mission sets out in the late 2030s. By 2040, probes are heading to every corner of the solar system, and dozens more are bound for interstellar space. Around 2040, machines pass people in physical work too, and the gap this film has lived in closes. The carbon we\u2019ve started removing can be brought all the way down,"
+},
+{
+"id": "7-21",
+"t0": 2561.17,
+"t1": 2567.75,
+"mid": 2564.46,
+"text": "and a telescope that first shows us another world\u2019s oceans can one day be followed by a probe that goes there."
+},
+{
+"id": "7-22",
+"t0": 2567.75,
+"t1": 2576.25,
+"mid": 2572.0,
+"text": "I made this film because the people I love will live through the next 15 years, and so will the people you love."
+},
+{
+"id": "7-23",
+"t0": 2576.25,
+"t1": 2583.04,
+"mid": 2579.64,
+"text": "In the version that goes well, a child born in 2026 in the poorest parts of the world can expect a far longer life than their parents."
+},
+{
+"id": "7-24",
+"t0": 2583.04,
+"t1": 2587.46,
+"mid": 2585.25,
+"text": "The people whose work the machines take over share in what the machines produce."
+},
+{
+"id": "7-25",
+"t0": 2587.46,
+"t1": 2589.79,
+"mid": 2588.62,
+"text": "We are still the ones deciding what comes next."
+},
+{
+"id": "7-26",
+"t0": 2589.79,
+"t1": 2591.38,
+"mid": 2590.59,
+"text": ""
+},
+{
+"id": "7-27",
+"t0": 2591.38,
+"t1": 2615.98,
+"mid": 2603.68,
+"text": "None of it is guaranteed, and the coin is still in the air. It lands well only if enough of us use our voice in time, starting with the people closest to us. \u266a"
+}
+]
