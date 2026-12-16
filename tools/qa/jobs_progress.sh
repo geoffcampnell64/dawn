@@ -1,14 +1,14 @@
 #!/bin/bash
-# One-line progress of the side jobs (16 Dec): the under-400 MB AV1 copy and the thumbnail coin-toss render.
+# One-line progress of the side jobs (16 Dec): the under-400 MB AV1 copy (chunked queue job c01) and the coin-toss render (c02).
 cd /home/user/Dawn
-P=$(pgrep -f libsvtav1 | head -1)
-if [ -n "$P" ]; then
-  for fd in /proc/$P/fd/*; do t=$(readlink $fd); case $t in *Dawn_master*) pos=$(awk '/pos/{print $2}' /proc/$P/fdinfo/$(basename $fd)); pct=$((pos*100/$(stat -Lc%s $fd)));; esac; done
-  el=$(ps -o etimes= -p $P | tr -d ' '); sz=$(( $(stat -c%s renders/FILM/_Dawn_v8_small_av1.mkv 2>/dev/null || echo 0) / 1048576 ))
-  echo "AV1 small copy: ${pct}% (${sz} MB so far, $((el/60)) min in)"
+W=renders/_chunks/AV1_small; done_c=$(ls $W/v_??.mkv 2>/dev/null | wc -l)
+if [ -f renders/FILM/Dawn_v8_small_av1.mp4 ] && [ ! -d $W ]; then echo "AV1 small copy: done, $(( $(stat -c%s renders/FILM/Dawn_v8_small_av1.mp4) / 1048576 )) MB"
 else
-  [ -f renders/FILM/Dawn_v8_small_av1.mp4 ] && echo "AV1 small copy: done, $(( $(stat -c%s renders/FILM/_Dawn_v8_small_av1.mkv 2>/dev/null || echo 0) / 1048576 )) MB" || echo "AV1 small copy: not running"
+  cur=0; P=$(pgrep -f libsvtav1 | head -1)
+  if [ -n "$P" ]; then f=$(ls -t $W/*.part.mkv 2>/dev/null | head -1); el=$(ps -o etimes= -p $P | tr -d ' '); cur=$(python3 -c "print(min(0.99, $el/480))"); fi
+  python3 -c "print(f'AV1 small copy: {($done_c + $cur) / 12 * 100:.0f}% ({$done_c}/12 chunks done)')"
 fi
-B=$(pgrep -f "coin_sprites.py" | head -1); n=$(ls renders/coin/TOSS_thumb/*.png 2>/dev/null | wc -l)
-st=$( [ -n "$B" ] && ps -o stat= -p $B | grep -q T && echo paused || { [ -n "$B" ] && echo rendering || echo stopped; } )
+n=$(ls renders/coin/TOSS_thumb/*.png 2>/dev/null | wc -l)
+st=$(ls render_queue/running_c02* >/dev/null 2>&1 && echo rendering || { ls render_queue/jobs/c02* >/dev/null 2>&1 && echo "queued (after the AV1 copy)" || echo "not queued"; })
 echo "Coin toss render: $n/13 frames ($((n*100/13))%), $st"
+tail -1 render_queue/queue.log
