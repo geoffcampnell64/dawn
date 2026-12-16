@@ -95,8 +95,16 @@ export const SolarLens: React.FC<{at: number}> = ({at}) => {
   }, [t]);
   const RY = 760, rs = rulerSteps(s);
   const ticks: React.ReactNode[] = [];
-  ([[rs.step, rs.coarseA, 'c'], [rs.fine, rs.fineA, 'f']] as const).forEach(([st, al, tag]) => { if (!st || al <= 0.005) return;
-    for (let k = 1; SX + k * st * s < W - 90; k++) ticks.push(<Lab key={tag + k} x={SX + k * st * s} y={RY + 12} t={tickLabel(k, st)} size={17} mono c={MIST} center o={al} />); });
+  // where a coarse and a fine tick coincide (1.0 on both 0.2 and 0.5 steps) one label stays at full strength (the fine one while it
+  // is visible) so the two never overlap as "1" over "1.0"
+  const isMult = (x: number, st: number) => Math.abs(x / st - Math.round(x / st)) < 1e-6;
+  const fineOn = rs.fine > 0 && rs.fineA > 0.005;
+  ([[rs.step, rs.coarseA, 'c'], [rs.fine, rs.fineA, 'f']] as const).forEach(([st, al, tag]) => { if (!st || (tag === 'f' && !fineOn)) return;
+    for (let k = 1; SX + k * st * s < W - 90; k++) { const v = k * st;
+      const both = tag === 'c' ? fineOn && isMult(v, rs.fine) : isMult(v, rs.step);
+      if (tag === 'c' && both) continue;
+      const o = tag === 'f' && both ? 1 : al; if (o <= 0.005) continue;
+      ticks.push(<Lab key={tag + k} x={SX + v * s} y={RY + 12} t={tickLabel(k, st)} size={17} mono c={MIST} center o={o} />); } });
   const o0 = fade(t, at + 0.3, at + 0.8);
   return <AbsoluteFill style={{background: '#000'}}>{canvas}
     <div style={{opacity: o0}}>{ticks}<Lab x={W - 40} y={RY + 36} t="AU from the Sun" size={17} mono c={MIST} right /></div>

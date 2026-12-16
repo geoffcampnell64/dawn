@@ -535,3 +535,8 @@
 03:56 QA of repaired sections: P2B v14 F21 black 113 -> 18 frames (designed fade-in), P3A v16 F05 label jump gone, P4 v18 F32 dup holds gone; no new flags
 04:02 P3B v13 re-timed (splice ts repair, v12 audio)
 04:03 P3B v13 QA: F10 flash gone; remaining blacks are the designed fade-ups
+04:04:29 done  b17_P5_v17
+04:04:29 start b18_P7_v15
+04:08:16 done  b18_P7_v15
+04:18:16 start b19_P7_v16
+04:18 P5 v17 passes (frames ok; shipyard holds 18 -> 3, the clip's own still moments). P7 v15 showed overlapping '1'/'1.0' ruler labels mid cross-fade: fixed, b19_P7_v16 queued
