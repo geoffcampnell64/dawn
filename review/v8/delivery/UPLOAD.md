@@ -8,15 +8,16 @@
 | Thumbnail (launch) | Dawn_thumbnail_1920x1080.jpg (upload this; 0.6 MB). Master: Dawn_thumbnail_MASTER_3840x2160.png. Small: Dawn_thumbnail_1280x720.jpg |
 | Thumbnails to A/B later | tt1_dawnlight.jpg, t15_her_2040.jpg, tt4_editorial.jpg |
 
-## Title (launch)
-I Ran Our AI Future 10,000 Times. Here's the One Worth Fighting For
+## Title: A/B test (YouTube Test & Compare, titles)
+A: I Simulated Our AI Future 10,000 Times. This Is the One Where We Win
+B: Humanity Is Flipping a Coin on AI. Here's How It Lands Heads
 
-A/B later (titles can be swapped by hand after a week):
-- Humanity Is Flipping a Coin on AI. Here's How It Lands Heads
-- Even AI's Optimists Put the Risk of Disaster at 1 in 10
+How: in YouTube Studio, open the video > Details > Title > "A/B testing" (Test & Compare), enter both titles, and let it run
+until it reports a winner. If title testing is not offered on the channel yet, launch with A and swap to B by hand after a week,
+comparing click-through rate over equal 7-day windows.
 
-Why: the thumbnail already names the era and shows the coin, so the title says what was done (10,000 runs of the
-simulation per strategy, N_RUNS in data/wargame/v5) and why it matters. The full list is on the review page.
+Why: the thumbnail already names the era and shows the coin. A says what was done (10,000 runs of the simulation per strategy,
+N_RUNS in data/wargame/v5) and promises the good outcome; B names the coin the thumbnail shows. Both are under 70 characters.
 
 ## Description (paste as is, then add the credits block)
 By late 2028, machines will likely be doing more of the world's thinking work than every person on Earth combined. A decade or so after that, they will be doing more of its physical work as well.
