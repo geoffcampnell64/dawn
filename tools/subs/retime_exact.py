@@ -87,9 +87,10 @@ for n, c in enumerate(cues):
     if ok_first: rep['moves'].append(xs[f[1]] - c['a']); c['a2'] = np.floor(xs[f[1]] / FR + 1e-6) * FR; rep['start_fixed'] += 1
     else:                                                         # no exact word: where speech recognition heard the cue's first word,
         t0 = wtim[wm[ks[0]]][0] if wm[ks[0]] is not None else c['a']   # put on the measured voice onset if one is within 150 ms
-        cand = ONS[(ONS >= t0 - 0.15) & (ONS <= t0 + 0.6)] if len(ONS) else []     # speech recognition starts words early: the first
-        j = 0 if len(cand) else None                                               # voice onset from just before to 0.6 s after
-        if j is not None: c['a2'] = np.floor(cand[0] / FR + 1e-6) * FR; rep['start_onset'] += 1
+        k0, k1 = int((t0 - 0.15) * 100), int((t0 + 1.2) * 100)         # the voice rising out of a pause: above -35 dB after 40 ms under -42 dB
+        ks_ = [k for k in range(max(4, k0), min(len(_e), k1)) if _e[k] > -35 and _e[k - 4:k].max() < -42]
+        j = 0 if ks_ else None
+        if j is not None: c['a2'] = np.floor(ks_[0] / 100 / FR + 1e-6) * FR; rep['start_onset'] += 1
         else: c['a2'] = np.floor(t0 / FR + 1e-6) * FR; rep['start_kept'] += 1
     ok_last = l_ is not None and l_[0] == ks[-1] and abs(xe[l_[1]] - c['z']) < 8.0
     nf = first.get(n + 1); nks = [k for k, q in enumerate(cidx) if q == n + 1]; nf = nf if (nf is not None and nks and nf[0] == nks[0]) else None
@@ -103,6 +104,11 @@ for n, c in enumerate(cues):
         c['last'] = (i0 + v[-1] + 1) / 100 if len(v) else xe[l_[1]]
     else: c['last'] = wtim[wm[ks[-1]]][1] if wm[ks[-1]] is not None else c['z'] - 0.25
     rep['end_fixed'] += ok_last
+# cues with no exact take word, voice onset read off the narration envelope by hand (20 ms steps; old start -> measured onset)
+MEASURED = {101.2: 102.16, 1181.18: 1181.75, 1439.04: 1439.14, 1767.32: 1767.41, 1772.7: 1773.12, 2597.22: 2597.66, 39.16: 39.08}
+for c in cues:
+    for k_, v_ in MEASURED.items():
+        if abs(c['a'] - k_) < 0.02 and not np.any(np.abs(xs - c['a2']) < 0.05): c['a2'] = np.floor(v_ / FR + 1e-6) * FR; rep['measured'] = rep.get('measured', 0) + 1
 for c in cues:
     if c['music']: c['a2'] = c['a']; c['last'] = c['z'] - 0.1
 for n in range(1, len(cues)):

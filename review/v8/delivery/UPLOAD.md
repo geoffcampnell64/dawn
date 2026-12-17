@@ -4,7 +4,7 @@
 | What | File |
 |---|---|
 | Video | renders/FILM/Dawn_v12.mp4 (one file, 316 MiB), 43:36, 1080p AV1, -15.1 LUFS; V12: Geoff's 59 V11 notes fixed (review/v12/checks.json 84/84) |
-| Subtitles | Dawn_v8_en.srt (upload as **English**, type "Subtitles", not auto-sync) |
+| Subtitles | Dawn_v12_en.srt (upload as **English**, type "Subtitles", "With timing"; every cue re-timed to the final V12 soundtrack, 17 Dec) |
 | Thumbnail (launch) | Master 3 layout B (Geoff, 17 Dec): Dawn_thumbnail_1920x1080.jpg (upload this; 0.45 MB). Master: Dawn_thumbnail_MASTER_3840x2160.png. Small: Dawn_thumbnail_1280x720.jpg |
 | Thumbnails to A/B later | tt1_dawnlight.jpg, t15_her_2040.jpg, tt4_editorial.jpg |
 
