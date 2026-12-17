@@ -3,7 +3,7 @@
 ## Files
 | What | File |
 |---|---|
-| Video | Dawn_v10.mp4 (one file, 315 MiB), 43:36, 1080p AV1, -14.4 LUFS; room tone and B-roll hiss removed |
+| Video | Dawn_v11.mp4 (one file, 315 MiB), 43:36, 1080p AV1, -14.8 LUFS; V11: fixed picture, a fresh mix (sound design on animated scenes only) |
 | Subtitles | Dawn_v8_en.srt (upload as **English**, type "Subtitles", not auto-sync) |
 | Thumbnail (launch) | Dawn_thumbnail_1920x1080.jpg (upload this; 0.6 MB). Master: Dawn_thumbnail_MASTER_3840x2160.png. Small: Dawn_thumbnail_1280x720.jpg |
 | Thumbnails to A/B later | tt1_dawnlight.jpg, t15_her_2040.jpg, tt4_editorial.jpg |

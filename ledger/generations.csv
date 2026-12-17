@@ -498,3 +498,8 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-17,SFX-7-12_letter,elevenlabs-api,eleven_text_to_sound_v3,v11 foley (5 s),55,pending
 2026-12-17,SFX-7-16_whale_clicks,elevenlabs-api,eleven_text_to_sound_v3,v11 foley (6 s),66,pending
 2026-12-17,SFX-7-19_telescope_dome,elevenlabs-api,eleven_text_to_sound_v3,v11 foley (6 s),66,pending
+2026-12-17,SFX-HL_05b_1,elevenlabs-api,eleven_text_to_sound_v3,v11 foley redo (0.6 s),7,pending
+2026-12-17,SFX-HL_05b_2,elevenlabs-api,eleven_text_to_sound_v3,v11 foley redo (0.6 s),7,pending
+2026-12-17,SFX-HL_05b_3,elevenlabs-api,eleven_text_to_sound_v3,v11 foley redo (0.6 s),7,pending
+2026-12-17,SFX-2-14_drones_v2,elevenlabs-api,eleven_text_to_sound_v3,v11 foley redo (4.0 s),44,pending
+2026-12-17,SFX-4-25_fusion_v2,elevenlabs-api,eleven_text_to_sound_v3,v11 foley redo (10.0 s),110,pending

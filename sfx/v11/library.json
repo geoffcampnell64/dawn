@@ -453,5 +453,30 @@
   "id": "7-19_telescope_dome",
   "prompt": "An observatory telescope dome motor turning, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
   "duration_s": 6
+ },
+ {
+  "id": "HL_05b_1",
+  "prompt": "A quick, short highlighter marker flick across printed paper, soft felt tip, quiet, one short stroke, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.6
+ },
+ {
+  "id": "HL_05b_2",
+  "prompt": "A quick, short highlighter marker flick across printed paper, soft felt tip, quiet, one short stroke, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.6
+ },
+ {
+  "id": "HL_05b_3",
+  "prompt": "A quick, short highlighter marker flick across printed paper, soft felt tip, quiet, one short stroke, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.6
+ },
+ {
+  "id": "2-14_drones_v2",
+  "prompt": "A swarm of many small military drones sweeping across from left to right, the buzzing building in density as more join, then passing, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4.0
+ },
+ {
+  "id": "4-25_fusion_v2",
+  "prompt": "Inside an operating tokamak fusion reactor: a deep, immensely powerful pulsing plasma hum, superconducting magnets energising, rhythmic electrical surges of huge energy, no crackle, no static, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10.0
  }
 ]
