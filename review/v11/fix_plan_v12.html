@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dawn V12: the fix plan</title><style>:root{--bg:#faf7f2;--ink:#1d1a16;--mut:#6b6359;--line:#e4ddd2;--acc:#8a4f10}@media (prefers-color-scheme:dark){:root{--bg:#14120e;--ink:#eee8de;--mut:#a39a8c;--line:#302c26;--acc:#f2c27a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}.w{max-width:1150px;margin:0 auto;padding:26px 20px 80px}h1{font-size:26px}h2{font-size:19px;margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut)}td:first-child{font-weight:600}strong{color:var(--acc)}</style></head><body><div class="w"><h1>V12: the fix plan (Geoff's 50 notes on V11)</h1>
+<p>Every note has a number, the cause, the fix, and the check that proves it is fixed. Nothing is marked done until its check passes; the
+final page shows every check's result. Routes: <strong>MIX</strong> (Claude, from the layers), <strong>EL</strong> (ElevenLabs, generated), <strong>ASTRA</strong> (Astra's
+approved motif bank, placed frame-exactly, or a targeted Astra regeneration), <strong>MUSIC</strong> (the score), <strong>PIC</strong> (picture re-render + splice).</p>
+<h2>Causes found before fixing (measured)</h2>
+<ul>
+<li><strong>The limiter pumps</strong> at a few loud moments (3-5 dB at the held chord ~4:58 and the motor ~5:53): that is the "music dip". Fix: tame
+  those peaks before the limiter. Check: limiter gain reduction under 1 dB everywhere.</li>
+<li><strong>Music covers only 74% of the film</strong>, with 33 gaps of 4 s or more (the intelligence curse, doctors, heart disease, the park, the
+  Engine and Hands openings ...). Fix: fill every gap. Check: music under 95%+ of the film, no gap over 2 s except where you asked.</li>
+<li><strong>"Keep" shots lost their sound</strong>: when V11 went to Astra, the shots you approved (robot joints, factories building factories, the
+  tentacle, the signatures, maths second half, catalyst, drug candidates, TB/flu/antibiotics, rejuvenation) became silent instead of
+  keeping their V10 sound. Fix: restore their V10 sound, hiss-free. Check: each window has sound, hiss floor below -70 dB.</li>
+<li><strong>The end burst is 2.3 s late</strong>: its tick times were on the old Part Seven clock (the narration moved +2.29 s in v8). Fix: apply the
+  shift. Check: each tick within 1 frame of its picture change.</li>
+</ul>
+<h2>The 50 notes</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Note</th>
+<th>Route</th>
+<th>Fix</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cubes intro music tense, should be casual and curious</td>
+<td>MUSIC</td>
+<td>New curious cue (see decision A)</td>
+<td>Listen + cue in place</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gap between the cubes cue and the next</td>
+<td>MUSIC</td>
+<td>Bridge so cues meet or crossfade</td>
+<td>No gap over 2 s, 1:34-1:39</td>
+</tr>
+<tr>
+<td>3</td>
+<td>More music under the film overall</td>
+<td>MUSIC</td>
+<td>Fill all 33 gaps</td>
+<td>Coverage 95%+</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Music dips under silent shots (the motor)</td>
+<td>MIX</td>
+<td>Peaks tamed before the limiter</td>
+<td>GR &lt; 1 dB at 5:50</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Music dips around the held chord</td>
+<td>MIX</td>
+<td>Same</td>
+<td>GR &lt; 1 dB at 4:58</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The chord starts frames after the square completes</td>
+<td>ASTRA</td>
+<td>Place the 4 s chord on the exact completion frame (from the picture); mute Astra's late chord</td>
+<td>Onset within 1 frame</td>
+</tr>
+<tr>
+<td>7</td>
+<td>THX section: remove the node sound, crescendo a bit quieter</td>
+<td>MIX</td>
+<td>Mute Astra 1-14 to 1-16; crescendo -2 dB</td>
+<td>Window silent; level -2 dB</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cube sounds don't land with the cubes (esp. the teal cubes)</td>
+<td>ASTRA</td>
+<td>Every landing frame read from the picture; blocks placed on them</td>
+<td>Each block within 1 frame of a landing</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Professionals passing papers and writing: missing</td>
+<td>EL</td>
+<td>Papers passed hand to hand + pens scribbling, panned left</td>
+<td>Present, left-panned</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Nothing under the humanoid joint-cost talk</td>
+<td>ASTRA</td>
+<td>Sound for the joints graphic (keep-shot restore + new cues)</td>
+<td>Window has sound</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Nothing under factories building factories / the bar graph</td>
+<td>MIX+ASTRA</td>
+<td>Restore V10 sound; bar graph cues</td>
+<td>Window has sound</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Two crossovers: 2nd should follow the yellow line, much shorter</td>
+<td>ASTRA</td>
+<td>2nd crossover re-timed to the yellow line, short</td>
+<td>Starts/ends with the yellow line</td>
+</tr>
+<tr>
+<td>13</td>
+<td>"Wub wub" under the odds (bridge, airliner)</td>
+<td>MIX+EL</td>
+<td>Remove that sound; coins flipping through the air (no landing)</td>
+<td>Wub gone; flips present</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Papers pouring out ("small sample of what it produces")</td>
+<td>EL</td>
+<td>Papers pouring</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Alignment / misalignment sounds mistimed or missing</td>
+<td>ASTRA</td>
+<td>Re-placed on each generation's frame</td>
+<td>Each within 1 frame</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Music under the tentacle: down, ease into the next cue</td>
+<td>MUSIC</td>
+<td>-4 dB there, crossfade out</td>
+<td>Level and crossfade measured</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Approval work scene: silent, needs paper</td>
+<td>EL</td>
+<td>Slow paperwork: pages, stamps</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>18</td>
+<td>"Staff read very little": random sound effects</td>
+<td>MIX</td>
+<td>Remove them</td>
+<td>Window silent</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Strings of the bad-scenario burst should continue into the next scene and the park</td>
+<td>MUSIC</td>
+<td>Extend that cue through the park</td>
+<td>Continuous to the end of the park</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Labs and governments that raced: remove the sound effects</td>
+<td>MIX</td>
+<td>Mute</td>
+<td>Window silent</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Encryption music: needs to be curious</td>
+<td>MUSIC</td>
+<td>Curious cue (decision A)</td>
+<td>In place</td>
+</tr>
+<tr>
+<td>22</td>
+<td>The lattice is drawn on top of the paper; should be under</td>
+<td>PIC</td>
+<td>Fix the layer order in P2A, re-render that stretch, splice</td>
+<td>Frame check: lattice under the paper</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Military murmur: delete</td>
+<td>MIX</td>
+<td>Delete</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Every calendar moment needs a sound (Anthropic 6 weeks; 14 days; freeze compute; 8 months; 60 days; TB 1-2 months; TB 4-6)</td>
+<td>ASTRA</td>
+<td>Each block landing gets a PLUCK on its frame</td>
+<td>One sound per landing, within 1 frame</td>
+</tr>
+<tr>
+<td>25</td>
+<td>GPU shot: random beeps, remove</td>
+<td>MIX</td>
+<td>Mute</td>
+<td>Window silent</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Data leaving the data centre: a data stream</td>
+<td>EL</td>
+<td>A data-stream sound</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Music drops to zero at "the intelligence curse"</td>
+<td>MUSIC</td>
+<td>Fill</td>
+<td>Music present</td>
+</tr>
+<tr>
+<td>28</td>
+<td>China and the race: music suddenly loud</td>
+<td>MUSIC</td>
+<td>Level ride / cue balance</td>
+<td>Within 2 dB of its neighbours</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Maths/science music repetitive, string plucks annoying</td>
+<td>MUSIC</td>
+<td>Replace (decision A)</td>
+<td>In place</td>
+</tr>
+<tr>
+<td>30</td>
+<td>12,000 and 35,000 years of work: no sound</td>
+<td>ASTRA</td>
+<td>Sound for both counters/blocks</td>
+<td>Present on frame</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Predictive virtual cell: sound too repetitive</td>
+<td>ASTRA</td>
+<td>A different, varied sound</td>
+<td>Present, not a loop</td>
+</tr>
+<tr>
+<td>32</td>
+<td>The old drug-candidate sound was not reused</td>
+<td>MIX</td>
+<td>Restore V10's</td>
+<td>Present, hiss-free</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Balance the music layer to one level</td>
+<td>MUSIC</td>
+<td>Every cue to the same short-term loudness</td>
+<td>All cues within 2 LU</td>
+</tr>
+<tr>
+<td>34</td>
+<td>"h h h" under "malaria kills ..."</td>
+<td>MIX</td>
+<td>Find the layer, remove it</td>
+<td>Gone (spectrum check)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Mosquito graph: remove sounds (keep the map)</td>
+<td>MIX</td>
+<td>Mute the graph only</td>
+<td>Graph silent, map kept</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Music is pensive strings throughout: more curious</td>
+<td>MUSIC</td>
+<td>Decision A</td>
+<td>-</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Music goes to zero at the doctors ("short of health workers")</td>
+<td>MUSIC</td>
+<td>Fill</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>38</td>
+<td>No music under heart attack and stroke</td>
+<td>MUSIC</td>
+<td>Fill</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Mice vs humans bars: the longer bar's sound should last longer and go higher</td>
+<td>ASTRA</td>
+<td>Two sounds, the second longer and higher</td>
+<td>Measured length and pitch</td>
+</tr>
+<tr>
+<td>40</td>
+<td>No music at the start of the Engine: should match the chapter's opening music</td>
+<td>MUSIC</td>
+<td>Fill with the chapter-opening theme</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>41</td>
+<td>"The early build-out is dirty": music cuts in hard and upbeat</td>
+<td>MUSIC</td>
+<td>Start it much earlier, faded in, or a calmer cue</td>
+<td>Fade-in measured</td>
+</tr>
+<tr>
+<td>42</td>
+<td>No music under the old couple in the park</td>
+<td>MUSIC</td>
+<td>Fill</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>43</td>
+<td>No sound over whole-body rejuvenation</td>
+<td>MIX</td>
+<td>Restore V10's</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>44</td>
+<td>~26:08: music swells on the solar panel</td>
+<td>MUSIC</td>
+<td>Level ride</td>
+<td>No swell over 2 dB</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Laser sound for the optical computing part</td>
+<td>ASTRA/EL</td>
+<td>A laser pulse sound on the photonics graphic</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>46</td>
+<td>A designed sound for reversible computing</td>
+<td>ASTRA</td>
+<td>Designed sound</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>47</td>
+<td>The Hands opening: a very loud tone</td>
+<td>MIX</td>
+<td>Remove / lower</td>
+<td>Within event levels</td>
+</tr>
+<tr>
+<td>48</td>
+<td>No music at the start of the Hands</td>
+<td>MUSIC</td>
+<td>Fill</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Machine capacity for physical work: block sounds</td>
+<td>ASTRA</td>
+<td>BLOCK on each block</td>
+<td>Within 1 frame</td>
+</tr>
+<tr>
+<td>50</td>
+<td>The humanoid production-line shot may have sound</td>
+<td>EL</td>
+<td>Allowed exception: production-line Foley</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>51</td>
+<td>City shot murmur: delete</td>
+<td>MIX</td>
+<td>Delete</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>52</td>
+<td>World's heavy industry: the earlier sound was better</td>
+<td>MIX</td>
+<td>Restore V10's (hiss-free)</td>
+<td>Present, floor below -70 dB</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Space music is perfect</td>
+<td>-</td>
+<td>Untouched</td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Home section: the woodwind cue sucks</td>
+<td>MUSIC</td>
+<td>Replace (decision A)</td>
+<td>In place</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Weather forecasting: a different sound (ElevenLabs)</td>
+<td>EL</td>
+<td>New sound</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>56</td>
+<td>No sound effect under alkaline minerals</td>
+<td>MIX</td>
+<td>Mute</td>
+<td>Window silent</td>
+</tr>
+<tr>
+<td>57</td>
+<td>"Superintelligent climate models": the narration sticks on "super"</td>
+<td>EL</td>
+<td>Re-record that line in the film's voice, same length</td>
+<td>Length matches; no stall</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Second carbon-dioxide-per-year appearance: remove sounds</td>
+<td>MIX</td>
+<td>Mute</td>
+<td>Window silent</td>
+</tr>
+<tr>
+<td>59</td>
+<td>The end burst is mistimed (over the voting scene)</td>
+<td>MIX</td>
+<td>+2.29 s clock fix</td>
+<td>Ticks within 1 frame</td>
+</tr>
+</tbody>
+</table>
+<h2>Decisions needed</h2>
+<ul>
+<li><strong>A. Music.</strong> A fully new, more curious score would cost about 37,000 credits (ElevenLabs music runs about 850 per minute; you have
+  about 27,000). Options: new curious cues only where you named problems plus the gaps (about 15 minutes of music, about 13,000
+  credits), or the whole score in two passes (needs more credits).</li>
+<li><strong>B. How Astra's fixes are made.</strong> Astra's approved motif bank is code (motifs.py). I can run that code here and place each sound on
+  the exact frame read from the picture: frame-exact, no new Astra session. Or send Astra a targeted report and wait for a regeneration.</li>
+</ul></div></body></html>
