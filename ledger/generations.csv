@@ -503,3 +503,36 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-17,SFX-HL_05b_3,elevenlabs-api,eleven_text_to_sound_v3,v11 foley redo (0.6 s),7,pending
 2026-12-17,SFX-2-14_drones_v2,elevenlabs-api,eleven_text_to_sound_v3,v11 foley redo (4.0 s),44,pending
 2026-12-17,SFX-4-25_fusion_v2,elevenlabs-api,eleven_text_to_sound_v3,v11 foley redo (10.0 s),110,pending
+2026-12-17,S01_cubes,elevenlabs-api,music_v2_5,S01_cubes.json (55 s),no cost header,pending
+2026-12-17,S02_scenario,elevenlabs-api,music_v2_5,S02_scenario.json (27 s),no cost header,pending
+2026-12-17,S03_odds,elevenlabs-api,music_v2_5,S03_odds.json (16 s),no cost header,pending
+2026-12-17,S04_burst_park,elevenlabs-api,music_v2_5,S04_burst_park.json (40 s),no cost header,pending
+2026-12-17,S05_encryption,elevenlabs-api,music_v2_5,S05_encryption.json (113 s),no cost header,pending
+2026-12-17,SFX-V12_papers_passed,elevenlabs-api,eleven_text_to_sound_v3,v12 foley (10.0 s),110,pending
+2026-12-17,SFX-V12_coins_flipping,elevenlabs-api,eleven_text_to_sound_v3,v12 foley (6.0 s),66,pending
+2026-12-17,S06_pause,elevenlabs-api,music_v2_5,S06_pause.json (32 s),no cost header,pending
+2026-12-17,SFX-V12_papers_pouring,elevenlabs-api,eleven_text_to_sound_v3,v12 foley (5.0 s),55,pending
+2026-12-17,SFX-V12_approval_paper,elevenlabs-api,eleven_text_to_sound_v3,v12 foley (10.0 s),110,pending
+2026-12-17,S07_pact_curse,elevenlabs-api,music_v2_5,S07_pact_curse.json (70 s),no cost header,pending
+2026-12-17,SFX-V12_data_stream,elevenlabs-api,eleven_text_to_sound_v3,v12 foley (8.0 s),88,pending
+2026-12-17,SFX-V12_humanoid_line,elevenlabs-api,eleven_text_to_sound_v3,v12 foley (7.0 s),77,pending
+2026-12-17,SFX-V12_weather_forecast,elevenlabs-api,eleven_text_to_sound_v3,v12 foley (8.0 s),88,pending
+2026-12-17,S08_mind,elevenlabs-api,music_v2_5,S08_mind.json (185 s),no cost header,pending
+2026-12-17,VO-L127a,elevenlabs-api,eleven_v4,L127 first sentence re-record (stuck on Super),25,pending
+2026-12-17,S09_malaria,elevenlabs-api,music_v2_5,S09_malaria.json (13 s),no cost header,pending
+2026-12-17,S10_doctors,elevenlabs-api,music_v2_5,S10_doctors.json (18 s),no cost header,pending
+2026-12-17,S11_heart,elevenlabs-api,music_v2_5,S11_heart.json (30 s),no cost header,pending
+2026-12-17,S12_ageing,elevenlabs-api,music_v2_5,S12_ageing.json (36 s),no cost header,pending
+2026-12-17,S13_p3_end,elevenlabs-api,music_v2_5,S13_p3_end.json (12 s),no cost header,pending
+2026-12-17,S14_engine_open,elevenlabs-api,music_v2_5,S14_engine_open.json (38 s),no cost header,pending
+2026-12-17,S15_solar,elevenlabs-api,music_v2_5,S15_solar.json (32 s),no cost header,pending
+2026-12-17,S16_grid_bridge,elevenlabs-api,music_v2_5,S16_grid_bridge.json (11 s),no cost header,pending
+2026-12-17,S17_photonics,elevenlabs-api,music_v2_5,S17_photonics.json (49 s),no cost header,pending
+2026-12-17,S18_p4_end,elevenlabs-api,music_v2_5,S18_p4_end.json (23 s),no cost header,pending
+2026-12-17,S19_hands_open,elevenlabs-api,music_v2_5,S19_hands_open.json (36 s),no cost header,pending
+2026-12-17,S20_hard_years,elevenlabs-api,music_v2_5,S20_hard_years.json (36 s),no cost header,pending
+2026-12-17,S21_bridge,elevenlabs-api,music_v2_5,S21_bridge.json (12 s),no cost header,pending
+2026-12-17,S22_home_a,elevenlabs-api,music_v2_5,S22_home_a.json (136 s),no cost header,pending
+2026-12-17,S23_home_b,elevenlabs-api,music_v2_5,S23_home_b.json (138 s),no cost header,pending
+2026-12-17,S24_action,elevenlabs-api,music_v2_5,S24_action.json (59 s),no cost header,pending
+2026-12-17,SFX-V12_laser_photonics,elevenlabs-api,eleven_text_to_sound_v3,V12 laser (4.0 s),44,pending

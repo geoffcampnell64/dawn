@@ -89,8 +89,9 @@ const Table: React.FC<{at: number; pages: Page[]; cam: Cam[]; caps: Cap[]; extra
   const base = camAt(cam, t), fo = focusAt(fp, gs, base, t, region);
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 60% 35%, #2a2420 0%, #14110f 55%, #090807 100%)', overflow: 'hidden'}}>
     <TableDim fo={fo} />
-    <AbsoluteFill style={camTransform(fo.cam)}>{pages.map((p, i) => <PageEl key={i} p={p} t={t} focus={{i, pages: fp, gs, fo, camK: fo.cam.k}} />)}</AbsoluteFill>
+    {/* V12 (Geoff, note 22): the lattice toy is drawn UNDER the papers, so a page passing over it hides it */}
     {extra && <AbsoluteFill style={camTransform(base)}><svg width={4000} height={3000} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{extra(t)}</svg></AbsoluteFill>}
+    <AbsoluteFill style={camTransform(fo.cam)}>{pages.map((p, i) => <PageEl key={i} p={p} t={t} focus={{i, pages: fp, gs, fo, camK: fo.cam.k}} />)}</AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(100deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 38%, rgba(255,236,210,0.06) 75%, rgba(255,236,210,0.10) 100%)'}} />
     {band && <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgb(10,9,8) 0px, rgb(10,9,8) 200px, rgba(10,9,8,0) 238px)', bottom: 'auto', height: 240}} />}
     <LiftOut pages={fp} fo={fo} hl="255,238,0" region={region} />

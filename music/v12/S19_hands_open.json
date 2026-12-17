@@ -1,0 +1,23 @@
+{
+ "plan": "music/plans/v12/S19_hands_open.json",
+ "model_id": "music_v2_5",
+ "song_id": "WkjQRzixNFUmLCLhKIA5",
+ "headers": {
+  "Connection": "close",
+  "Content-Length": "853307",
+  "Access-Control-Allow-Headers": "*",
+  "Access-Control-Allow-Methods": "POST, PATCH, OPTIONS, DELETE, GET, PUT",
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Max-Age": "600",
+  "Alt-Svc": "h3=\":443\"; ma=2592000",
+  "Content-Type": "audio/mpeg",
+  "Date": "Thu, 17 Dec 2026 03:30:47 GMT",
+  "Server": "uvicorn",
+  "Song-Id": "WkjQRzixNFUmLCLhKIA5",
+  "Strict-Transport-Security": "max-age=1800;",
+  "Vary": "Accept-Language",
+  "Via": "1.1 google",
+  "X-Region": "us-central1",
+  "X-Trace-Id": "422710b19d4695bd37f9ba515adca085"
+ }
+}

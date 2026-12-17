@@ -19,7 +19,7 @@ approved motif bank, placed frame-exactly, or a targeted Astra regeneration), **
 |---|---|---|---|---|
 | 1 | Cubes intro music tense, should be casual and curious | MUSIC | New curious cue (see decision A) | Listen + cue in place |
 | 2 | Gap between the cubes cue and the next | MUSIC | Bridge so cues meet or crossfade | No gap over 2 s, 1:34-1:39 |
-| 3 | More music under the film overall | MUSIC | Fill all 33 gaps | Coverage 95%+ |
+| 3 | Music under essentially the whole film (Geoff, 17 Dec) | MUSIC | Fill every gap | Coverage about 100% (the Opening keeps its own score) |
 | 4 | Music dips under silent shots (the motor) | MIX | Peaks tamed before the limiter | GR < 1 dB at 5:50 |
 | 5 | Music dips around the held chord | MIX | Same | GR < 1 dB at 4:58 |
 | 6 | The chord starts frames after the square completes | ASTRA | Place the 4 s chord on the exact completion frame (from the picture); mute Astra's late chord | Onset within 1 frame |

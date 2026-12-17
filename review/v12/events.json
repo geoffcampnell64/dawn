@@ -1,0 +1,2827 @@
+{
+ "events": [
+  {
+   "t": 54.583,
+   "frame": 1310,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 54.667,
+   "frame": 1312,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 54.917,
+   "frame": 1318,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 55.167,
+   "frame": 1324,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 55.458,
+   "frame": 1331,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 55.583,
+   "frame": 1334,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 55.833,
+   "frame": 1340,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 56.042,
+   "frame": 1345,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 56.208,
+   "frame": 1349,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 56.667,
+   "frame": 1360,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 56.833,
+   "frame": 1364,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 56.917,
+   "frame": 1366,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 57.25,
+   "frame": 1374,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 57.375,
+   "frame": 1377,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 57.542,
+   "frame": 1381,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 62.833,
+   "frame": 1508,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 63.083,
+   "frame": 1514,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 63.167,
+   "frame": 1516,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 63.25,
+   "frame": 1518,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 63.417,
+   "frame": 1522,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 63.583,
+   "frame": 1526,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 63.833,
+   "frame": 1532,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 63.958,
+   "frame": 1535,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 64.083,
+   "frame": 1538,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 64.25,
+   "frame": 1542,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 64.375,
+   "frame": 1545,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 64.542,
+   "frame": 1549,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 64.792,
+   "frame": 1555,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 64.917,
+   "frame": 1558,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 65.042,
+   "frame": 1561,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 65.167,
+   "frame": 1564,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 65.292,
+   "frame": 1567,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 65.667,
+   "frame": 1576,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 65.792,
+   "frame": 1579,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 65.917,
+   "frame": 1582,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 66.083,
+   "frame": 1586,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 66.167,
+   "frame": 1588,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 68.583,
+   "frame": 1646,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 68.667,
+   "frame": 1648,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 68.875,
+   "frame": 1653,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 69.083,
+   "frame": 1658,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 69.25,
+   "frame": 1662,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 69.458,
+   "frame": 1667,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 69.542,
+   "frame": 1669,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 69.708,
+   "frame": 1673,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 69.875,
+   "frame": 1677,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 69.958,
+   "frame": 1679,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 70.167,
+   "frame": 1684,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 70.375,
+   "frame": 1689,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 70.458,
+   "frame": 1691,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 70.583,
+   "frame": 1694,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 70.708,
+   "frame": 1697,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 70.875,
+   "frame": 1701,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 71.083,
+   "frame": 1706,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 71.292,
+   "frame": 1711,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 71.417,
+   "frame": 1714,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 71.875,
+   "frame": 1725,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 71.958,
+   "frame": 1727,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 72.125,
+   "frame": 1731,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 72.208,
+   "frame": 1733,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 72.292,
+   "frame": 1735,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 72.625,
+   "frame": 1743,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 72.792,
+   "frame": 1747,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 72.875,
+   "frame": 1749,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 72.958,
+   "frame": 1751,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.042,
+   "frame": 1753,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.125,
+   "frame": 1755,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.208,
+   "frame": 1757,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.292,
+   "frame": 1759,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.375,
+   "frame": 1761,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.458,
+   "frame": 1763,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.542,
+   "frame": 1765,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.667,
+   "frame": 1768,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.75,
+   "frame": 1770,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.833,
+   "frame": 1772,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 73.958,
+   "frame": 1775,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 74.083,
+   "frame": 1778,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 74.208,
+   "frame": 1781,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 74.333,
+   "frame": 1784,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 74.458,
+   "frame": 1787,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 74.625,
+   "frame": 1791,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 74.75,
+   "frame": 1794,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 74.958,
+   "frame": 1799,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 75.125,
+   "frame": 1803,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 75.333,
+   "frame": 1808,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 75.708,
+   "frame": 1817,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 76.208,
+   "frame": 1829,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 57.875,
+   "frame": 1389,
+   "sound": "BLOCK big (a cube completes)",
+   "len": 0.54
+  },
+  {
+   "t": 66.292,
+   "frame": 1591,
+   "sound": "BLOCK big (a cube completes)",
+   "len": 0.54
+  },
+  {
+   "t": 68.417,
+   "frame": 1642,
+   "sound": "BLOCK big (a cube completes)",
+   "len": 0.54
+  },
+  {
+   "t": 70.25,
+   "frame": 1686,
+   "sound": "BLOCK big (a cube completes)",
+   "len": 0.54
+  },
+  {
+   "t": 70.958,
+   "frame": 1703,
+   "sound": "BLOCK big (a cube completes)",
+   "len": 0.54
+  },
+  {
+   "t": 71.625,
+   "frame": 1719,
+   "sound": "BLOCK big (a cube completes)",
+   "len": 0.54
+  },
+  {
+   "t": 72.417,
+   "frame": 1738,
+   "sound": "BLOCK big (a cube completes)",
+   "len": 0.54
+  },
+  {
+   "t": 76.292,
+   "frame": 1831,
+   "sound": "BLOCK big (a cube completes)",
+   "len": 0.54
+  },
+  {
+   "t": 83.0,
+   "frame": 1992,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 83.125,
+   "frame": 1995,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 83.25,
+   "frame": 1998,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 83.375,
+   "frame": 2001,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 83.5,
+   "frame": 2004,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 83.625,
+   "frame": 2007,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 83.75,
+   "frame": 2010,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 83.875,
+   "frame": 2013,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 84.0,
+   "frame": 2016,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 84.125,
+   "frame": 2019,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 84.25,
+   "frame": 2022,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 84.375,
+   "frame": 2025,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 84.5,
+   "frame": 2028,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 84.625,
+   "frame": 2031,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 84.75,
+   "frame": 2034,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 84.875,
+   "frame": 2037,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 85.0,
+   "frame": 2040,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 85.125,
+   "frame": 2043,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 85.25,
+   "frame": 2046,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 85.5,
+   "frame": 2052,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 85.708,
+   "frame": 2057,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 85.875,
+   "frame": 2061,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 86.292,
+   "frame": 2071,
+   "sound": "BLOCK small (yellow dot)",
+   "len": 0.44
+  },
+  {
+   "t": 86.458,
+   "frame": 2075,
+   "sound": "BLOCK big (yellow block)",
+   "len": 0.54
+  },
+  {
+   "t": 280.417,
+   "frame": 6730,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 280.958,
+   "frame": 6743,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 281.042,
+   "frame": 6745,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 281.167,
+   "frame": 6748,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 281.333,
+   "frame": 6752,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 281.667,
+   "frame": 6760,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 281.917,
+   "frame": 6766,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 282.125,
+   "frame": 6771,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 282.333,
+   "frame": 6776,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 282.5,
+   "frame": 6780,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 282.708,
+   "frame": 6785,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 282.875,
+   "frame": 6789,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 283.083,
+   "frame": 6794,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 283.167,
+   "frame": 6796,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 283.417,
+   "frame": 6802,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 283.833,
+   "frame": 6812,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 284.292,
+   "frame": 6823,
+   "sound": "BLOCK small",
+   "len": 0.44
+  },
+  {
+   "t": 285.958,
+   "frame": 6863,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.0,
+   "frame": 6864,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.041,
+   "frame": 6865,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.083,
+   "frame": 6866,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.125,
+   "frame": 6867,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.166,
+   "frame": 6868,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.208,
+   "frame": 6869,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.25,
+   "frame": 6870,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.291,
+   "frame": 6871,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.333,
+   "frame": 6872,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.375,
+   "frame": 6873,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.416,
+   "frame": 6874,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.458,
+   "frame": 6875,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.5,
+   "frame": 6876,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.541,
+   "frame": 6877,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.583,
+   "frame": 6878,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.625,
+   "frame": 6879,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.666,
+   "frame": 6880,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.708,
+   "frame": 6881,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.75,
+   "frame": 6882,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.791,
+   "frame": 6883,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.833,
+   "frame": 6884,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.875,
+   "frame": 6885,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.916,
+   "frame": 6886,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 286.958,
+   "frame": 6887,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.0,
+   "frame": 6888,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.041,
+   "frame": 6889,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.083,
+   "frame": 6890,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.125,
+   "frame": 6891,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.166,
+   "frame": 6892,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.208,
+   "frame": 6893,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.25,
+   "frame": 6894,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.291,
+   "frame": 6895,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.333,
+   "frame": 6896,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.375,
+   "frame": 6897,
+   "sound": "BLOCK small (rush)",
+   "len": 0.44
+  },
+  {
+   "t": 287.417,
+   "frame": 6898,
+   "sound": "BLOCK big",
+   "len": 0.54
+  },
+  {
+   "t": 289.917,
+   "frame": 6958,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 290.292,
+   "frame": 6967,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 290.917,
+   "frame": 6982,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 291.125,
+   "frame": 6987,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 291.333,
+   "frame": 6992,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 291.5,
+   "frame": 6996,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 291.667,
+   "frame": 7000,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 291.792,
+   "frame": 7003,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 291.958,
+   "frame": 7007,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 292.083,
+   "frame": 7010,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 292.25,
+   "frame": 7014,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 292.458,
+   "frame": 7019,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 292.75,
+   "frame": 7026,
+   "sound": "BLOCK big (patter)",
+   "len": 0.54
+  },
+  {
+   "t": 292.958,
+   "frame": 7031,
+   "sound": "BLOCK biggest (the full stack)",
+   "len": 0.94
+  },
+  {
+   "t": 338.708,
+   "frame": 8129,
+   "sound": "CHORD (4 s original) on the completion frame",
+   "len": 3.95
+  },
+  {
+   "t": 409.792,
+   "frame": 9835,
+   "sound": "LINE exponential whoop 0.45 s (yellow line 409.792-409.958)",
+   "len": 0.41
+  },
+  {
+   "t": 488.667,
+   "frame": 11728,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.44
+  },
+  {
+   "t": 488.792,
+   "frame": 11731,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.44
+  },
+  {
+   "t": 489.042,
+   "frame": 11737,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.45
+  },
+  {
+   "t": 489.25,
+   "frame": 11742,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.45
+  },
+  {
+   "t": 489.417,
+   "frame": 11746,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.45
+  },
+  {
+   "t": 489.542,
+   "frame": 11749,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.46
+  },
+  {
+   "t": 489.667,
+   "frame": 11752,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.46
+  },
+  {
+   "t": 490.0,
+   "frame": 11760,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.46
+  },
+  {
+   "t": 490.125,
+   "frame": 11763,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.47
+  },
+  {
+   "t": 490.292,
+   "frame": 11767,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.47
+  },
+  {
+   "t": 490.5,
+   "frame": 11772,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.47
+  },
+  {
+   "t": 490.625,
+   "frame": 11775,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.48
+  },
+  {
+   "t": 490.875,
+   "frame": 11781,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.48
+  },
+  {
+   "t": 491.083,
+   "frame": 11786,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.49
+  },
+  {
+   "t": 491.208,
+   "frame": 11789,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.49
+  },
+  {
+   "t": 491.375,
+   "frame": 11793,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.49
+  },
+  {
+   "t": 491.583,
+   "frame": 11798,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.5
+  },
+  {
+   "t": 491.708,
+   "frame": 11801,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.5
+  },
+  {
+   "t": 491.958,
+   "frame": 11807,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.5
+  },
+  {
+   "t": 492.083,
+   "frame": 11810,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.51
+  },
+  {
+   "t": 492.208,
+   "frame": 11813,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.51
+  },
+  {
+   "t": 492.333,
+   "frame": 11816,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.52
+  },
+  {
+   "t": 492.542,
+   "frame": 11821,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.52
+  },
+  {
+   "t": 492.75,
+   "frame": 11826,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.52
+  },
+  {
+   "t": 493.0,
+   "frame": 11832,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.53
+  },
+  {
+   "t": 493.292,
+   "frame": 11839,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.53
+  },
+  {
+   "t": 493.417,
+   "frame": 11842,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.54
+  },
+  {
+   "t": 493.75,
+   "frame": 11850,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.54
+  },
+  {
+   "t": 494.042,
+   "frame": 11857,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.54
+  },
+  {
+   "t": 494.292,
+   "frame": 11863,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.55
+  },
+  {
+   "t": 494.583,
+   "frame": 11870,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.55
+  },
+  {
+   "t": 494.792,
+   "frame": 11875,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.56
+  },
+  {
+   "t": 495.083,
+   "frame": 11882,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.56
+  },
+  {
+   "t": 495.375,
+   "frame": 11889,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.57
+  },
+  {
+   "t": 495.792,
+   "frame": 11899,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.57
+  },
+  {
+   "t": 496.167,
+   "frame": 11908,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.57
+  },
+  {
+   "t": 496.375,
+   "frame": 11913,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.58
+  },
+  {
+   "t": 496.625,
+   "frame": 11919,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.58
+  },
+  {
+   "t": 496.958,
+   "frame": 11927,
+   "sound": "PLUCK bad (a generation lands, deepening)",
+   "len": 0.59
+  },
+  {
+   "t": 497.708,
+   "frame": 11945,
+   "sound": "GOOD small (brought back into alignment)",
+   "len": 1.54
+  },
+  {
+   "t": 717.75,
+   "frame": 17226,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 717.833,
+   "frame": 17228,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 717.917,
+   "frame": 17230,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.042,
+   "frame": 17233,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.167,
+   "frame": 17236,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.25,
+   "frame": 17238,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.333,
+   "frame": 17240,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.417,
+   "frame": 17242,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.5,
+   "frame": 17244,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.583,
+   "frame": 17246,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.667,
+   "frame": 17248,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.75,
+   "frame": 17250,
+   "sound": "PLUCK (calendar cell, 6 weeks (Anthropic delay))",
+   "len": 0.39
+  },
+  {
+   "t": 718.833,
+   "frame": 17252,
+   "sound": "PLUCK bright (page complete, 6 weeks (Anthropic delay))",
+   "len": 0.26
+  },
+  {
+   "t": 721.542,
+   "frame": 17317,
+   "sound": "PLUCK (calendar cell, 14 days)",
+   "len": 0.39
+  },
+  {
+   "t": 721.833,
+   "frame": 17324,
+   "sound": "PLUCK (calendar cell, 14 days)",
+   "len": 0.39
+  },
+  {
+   "t": 722.417,
+   "frame": 17338,
+   "sound": "PLUCK (calendar cell, 14 days)",
+   "len": 0.39
+  },
+  {
+   "t": 722.542,
+   "frame": 17341,
+   "sound": "PLUCK (calendar cell, 14 days)",
+   "len": 0.39
+  },
+  {
+   "t": 722.708,
+   "frame": 17345,
+   "sound": "PLUCK (calendar cell, 14 days)",
+   "len": 0.39
+  },
+  {
+   "t": 722.792,
+   "frame": 17347,
+   "sound": "PLUCK (calendar cell, 14 days)",
+   "len": 0.39
+  },
+  {
+   "t": 722.917,
+   "frame": 17350,
+   "sound": "PLUCK bright (page complete, 14 days)",
+   "len": 0.26
+  },
+  {
+   "t": 731.208,
+   "frame": 17549,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.291,
+   "frame": 17551,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.375,
+   "frame": 17553,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.458,
+   "frame": 17555,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.541,
+   "frame": 17557,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.625,
+   "frame": 17559,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.708,
+   "frame": 17561,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.791,
+   "frame": 17563,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.874,
+   "frame": 17565,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 731.958,
+   "frame": 17567,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.041,
+   "frame": 17569,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.124,
+   "frame": 17571,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.208,
+   "frame": 17573,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.291,
+   "frame": 17575,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.374,
+   "frame": 17577,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.457,
+   "frame": 17579,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.541,
+   "frame": 17581,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.624,
+   "frame": 17583,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.707,
+   "frame": 17585,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.791,
+   "frame": 17587,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.874,
+   "frame": 17589,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 732.957,
+   "frame": 17591,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 733.041,
+   "frame": 17593,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 733.124,
+   "frame": 17595,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 733.207,
+   "frame": 17597,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 733.29,
+   "frame": 17599,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 733.374,
+   "frame": 17601,
+   "sound": "PLUCK (calendar cell, freeze compute (about 3 months))",
+   "len": 0.39
+  },
+  {
+   "t": 733.457,
+   "frame": 17603,
+   "sound": "PLUCK bright (page complete, freeze compute (about 3 months))",
+   "len": 0.26
+  },
+  {
+   "t": 736.583,
+   "frame": 17678,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 736.668,
+   "frame": 17680,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 736.752,
+   "frame": 17682,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 736.837,
+   "frame": 17684,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 736.921,
+   "frame": 17686,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.006,
+   "frame": 17688,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.091,
+   "frame": 17690,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.175,
+   "frame": 17692,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.26,
+   "frame": 17694,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.345,
+   "frame": 17696,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.429,
+   "frame": 17698,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.514,
+   "frame": 17700,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.598,
+   "frame": 17702,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.683,
+   "frame": 17704,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.768,
+   "frame": 17706,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.852,
+   "frame": 17708,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 737.937,
+   "frame": 17710,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.021,
+   "frame": 17713,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.106,
+   "frame": 17715,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.191,
+   "frame": 17717,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.275,
+   "frame": 17719,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.36,
+   "frame": 17721,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.445,
+   "frame": 17723,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.529,
+   "frame": 17725,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.614,
+   "frame": 17727,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.698,
+   "frame": 17729,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.783,
+   "frame": 17731,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.868,
+   "frame": 17733,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 738.952,
+   "frame": 17735,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 739.037,
+   "frame": 17737,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 739.121,
+   "frame": 17739,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 739.206,
+   "frame": 17741,
+   "sound": "PLUCK (calendar cell, 8 months delay)",
+   "len": 0.39
+  },
+  {
+   "t": 739.291,
+   "frame": 17743,
+   "sound": "PLUCK bright (page complete, 8 months delay)",
+   "len": 0.26
+  },
+  {
+   "t": 815.833,
+   "frame": 19580,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 815.917,
+   "frame": 19582,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 816.042,
+   "frame": 19585,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 816.167,
+   "frame": 19588,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 816.417,
+   "frame": 19594,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 816.542,
+   "frame": 19597,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 816.75,
+   "frame": 19602,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 817.0,
+   "frame": 19608,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 817.25,
+   "frame": 19614,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 817.375,
+   "frame": 19617,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 817.5,
+   "frame": 19620,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 817.625,
+   "frame": 19623,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 817.833,
+   "frame": 19628,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 817.958,
+   "frame": 19631,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 818.208,
+   "frame": 19637,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 818.458,
+   "frame": 19643,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 818.583,
+   "frame": 19646,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 818.792,
+   "frame": 19651,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 818.917,
+   "frame": 19654,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 819.167,
+   "frame": 19660,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 819.417,
+   "frame": 19666,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 819.625,
+   "frame": 19671,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 819.75,
+   "frame": 19674,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 819.875,
+   "frame": 19677,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 820.0,
+   "frame": 19680,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 820.125,
+   "frame": 19683,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 820.375,
+   "frame": 19689,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 820.458,
+   "frame": 19691,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 820.833,
+   "frame": 19700,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 820.958,
+   "frame": 19703,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 821.083,
+   "frame": 19706,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 821.208,
+   "frame": 19709,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 821.417,
+   "frame": 19714,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 821.542,
+   "frame": 19717,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 821.667,
+   "frame": 19720,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 821.792,
+   "frame": 19723,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 822.042,
+   "frame": 19729,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 822.167,
+   "frame": 19732,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 822.375,
+   "frame": 19737,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 822.5,
+   "frame": 19740,
+   "sound": "PLUCK (calendar cell, 60 days)",
+   "len": 0.39
+  },
+  {
+   "t": 822.75,
+   "frame": 19746,
+   "sound": "PLUCK bright (page complete, 60 days)",
+   "len": 0.26
+  },
+  {
+   "t": 1259.875,
+   "frame": 30237,
+   "sound": "PLUCK (calendar cell, TB 1-2 months (early 2030s))",
+   "len": 0.33
+  },
+  {
+   "t": 1259.958,
+   "frame": 30239,
+   "sound": "PLUCK (calendar cell, TB 1-2 months (early 2030s))",
+   "len": 0.33
+  },
+  {
+   "t": 1260.167,
+   "frame": 30244,
+   "sound": "PLUCK (calendar cell, TB 1-2 months (early 2030s))",
+   "len": 0.33
+  },
+  {
+   "t": 1260.625,
+   "frame": 30255,
+   "sound": "PLUCK bright (page complete, TB 1-2 months (early 2030s))",
+   "len": 0.22
+  },
+  {
+   "t": 1260.042,
+   "frame": 30241,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1261.792,
+   "frame": 30283,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1261.875,
+   "frame": 30285,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1261.958,
+   "frame": 30287,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1262.042,
+   "frame": 30289,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1262.125,
+   "frame": 30291,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1262.208,
+   "frame": 30293,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1262.292,
+   "frame": 30295,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1262.375,
+   "frame": 30297,
+   "sound": "PLUCK (calendar cell, TB 4-6 months (today))",
+   "len": 0.39
+  },
+  {
+   "t": 1262.458,
+   "frame": 30299,
+   "sound": "PLUCK bright (page complete, TB 4-6 months (today))",
+   "len": 0.26
+  },
+  {
+   "t": 1075.0,
+   "frame": 25800,
+   "sound": "LINE rise (12,000 bar grows 1075.000-1075.875)",
+   "len": 0.86
+  },
+  {
+   "t": 1075.875,
+   "frame": 25821,
+   "sound": "BLOCK big (12,000)",
+   "len": 0.54
+  },
+  {
+   "t": 1076.708,
+   "frame": 25841,
+   "sound": "LINE rise (bar to 35,000, 1076.708-1077.375)",
+   "len": 0.66
+  },
+  {
+   "t": 1077.375,
+   "frame": 25857,
+   "sound": "BLOCK biggest (35,000)",
+   "len": 0.94
+  },
+  {
+   "t": 1136.083,
+   "frame": 27266,
+   "sound": "PLUCK medical (+7 st, varied)",
+   "len": 0.29
+  },
+  {
+   "t": 1136.333,
+   "frame": 27272,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1136.792,
+   "frame": 27283,
+   "sound": "PLUCK medical (+9 st, varied)",
+   "len": 0.26
+  },
+  {
+   "t": 1137.042,
+   "frame": 27289,
+   "sound": "PLUCK medical (-5 st, varied)",
+   "len": 0.59
+  },
+  {
+   "t": 1137.542,
+   "frame": 27301,
+   "sound": "PLUCK medical (+2 st, varied)",
+   "len": 0.39
+  },
+  {
+   "t": 1137.833,
+   "frame": 27308,
+   "sound": "PLUCK medical (+7 st, varied)",
+   "len": 0.29
+  },
+  {
+   "t": 1138.083,
+   "frame": 27314,
+   "sound": "PLUCK medical (+9 st, varied)",
+   "len": 0.26
+  },
+  {
+   "t": 1138.333,
+   "frame": 27320,
+   "sound": "PLUCK medical (-3 st, varied)",
+   "len": 0.52
+  },
+  {
+   "t": 1138.917,
+   "frame": 27334,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1139.5,
+   "frame": 27348,
+   "sound": "PLUCK medical (+2 st, varied)",
+   "len": 0.39
+  },
+  {
+   "t": 1139.792,
+   "frame": 27355,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1140.083,
+   "frame": 27362,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1140.333,
+   "frame": 27368,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1140.833,
+   "frame": 27380,
+   "sound": "PLUCK medical (+2 st, varied)",
+   "len": 0.39
+  },
+  {
+   "t": 1141.083,
+   "frame": 27386,
+   "sound": "PLUCK medical (+2 st, varied)",
+   "len": 0.39
+  },
+  {
+   "t": 1141.375,
+   "frame": 27393,
+   "sound": "PLUCK medical (+9 st, varied)",
+   "len": 0.26
+  },
+  {
+   "t": 1141.667,
+   "frame": 27400,
+   "sound": "PLUCK medical (+4 st, varied)",
+   "len": 0.35
+  },
+  {
+   "t": 1142.042,
+   "frame": 27409,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1142.417,
+   "frame": 27418,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1142.875,
+   "frame": 27429,
+   "sound": "PLUCK medical (-5 st, varied)",
+   "len": 0.59
+  },
+  {
+   "t": 1143.208,
+   "frame": 27437,
+   "sound": "PLUCK medical (+4 st, varied)",
+   "len": 0.35
+  },
+  {
+   "t": 1143.667,
+   "frame": 27448,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1144.625,
+   "frame": 27471,
+   "sound": "PLUCK medical (-5 st, varied)",
+   "len": 0.59
+  },
+  {
+   "t": 1144.958,
+   "frame": 27479,
+   "sound": "PLUCK medical (+4 st, varied)",
+   "len": 0.35
+  },
+  {
+   "t": 1145.417,
+   "frame": 27490,
+   "sound": "PLUCK medical (+9 st, varied)",
+   "len": 0.26
+  },
+  {
+   "t": 1145.792,
+   "frame": 27499,
+   "sound": "PLUCK medical (+9 st, varied)",
+   "len": 0.26
+  },
+  {
+   "t": 1146.167,
+   "frame": 27508,
+   "sound": "PLUCK medical (+4 st, varied)",
+   "len": 0.35
+  },
+  {
+   "t": 1146.5,
+   "frame": 27516,
+   "sound": "PLUCK medical (+9 st, varied)",
+   "len": 0.26
+  },
+  {
+   "t": 1146.917,
+   "frame": 27526,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1147.375,
+   "frame": 27537,
+   "sound": "PLUCK medical (-1 st, varied)",
+   "len": 0.47
+  },
+  {
+   "t": 1459.333,
+   "frame": 35024,
+   "sound": "LINE rise 3.3 s, 180-300 Hz (top bar 1459.333-1462.625)",
+   "len": 3.48
+  },
+  {
+   "t": 1459.333,
+   "frame": 35024,
+   "sound": "LINE rise 4.0 s, 180-360 Hz (longer bar 1459.333-1463.375)",
+   "len": 4.23
+  },
+  {
+   "t": 1720.542,
+   "frame": 41293,
+   "sound": "ZIP (the beam switches on)",
+   "len": 0.77
+  },
+  {
+   "t": 1723.792,
+   "frame": 41371,
+   "sound": "ELEC pulses (the beam glows, 1723.792-1726.667)",
+   "len": 2.94
+  },
+  {
+   "t": 1824.25,
+   "frame": 43782,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1824.333,
+   "frame": 43784,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1824.417,
+   "frame": 43786,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1824.5,
+   "frame": 43788,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1824.583,
+   "frame": 43790,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1824.708,
+   "frame": 43793,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1824.833,
+   "frame": 43796,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1824.917,
+   "frame": 43798,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1825.0,
+   "frame": 43800,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1825.083,
+   "frame": 43802,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1825.167,
+   "frame": 43804,
+   "sound": "BLOCK big (the stack lands)",
+   "len": 0.54
+  },
+  {
+   "t": 1826.542,
+   "frame": 43837,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1826.625,
+   "frame": 43839,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1826.708,
+   "frame": 43841,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1826.792,
+   "frame": 43843,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1826.875,
+   "frame": 43845,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1827.0,
+   "frame": 43848,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1827.083,
+   "frame": 43850,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1827.167,
+   "frame": 43852,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1827.292,
+   "frame": 43855,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1827.375,
+   "frame": 43857,
+   "sound": "BLOCK big (the stack lands)",
+   "len": 0.54
+  },
+  {
+   "t": 1829.167,
+   "frame": 43900,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.25,
+   "frame": 43902,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.334,
+   "frame": 43904,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.417,
+   "frame": 43906,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.5,
+   "frame": 43908,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.584,
+   "frame": 43910,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.667,
+   "frame": 43912,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.75,
+   "frame": 43914,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.834,
+   "frame": 43916,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1829.917,
+   "frame": 43918,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1830.0,
+   "frame": 43920,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1830.042,
+   "frame": 43921,
+   "sound": "BLOCK big (the stack lands)",
+   "len": 0.54
+  },
+  {
+   "t": 1830.833,
+   "frame": 43940,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1830.916,
+   "frame": 43942,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.0,
+   "frame": 43944,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.083,
+   "frame": 43946,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.166,
+   "frame": 43948,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.25,
+   "frame": 43950,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.333,
+   "frame": 43952,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.416,
+   "frame": 43954,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.5,
+   "frame": 43956,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.583,
+   "frame": 43958,
+   "sound": "BLOCK small (a block lands)",
+   "len": 0.44
+  },
+  {
+   "t": 1831.666,
+   "frame": 43960,
+   "sound": "BLOCK big (the stack lands)",
+   "len": 0.54
+  }
+ ],
+ "mutes": [
+  {
+   "a": 54.3,
+   "b": 87.0,
+   "why": "note 8: cube blocks re-placed on the picture",
+   "layers": [
+    "astra"
+   ]
+  },
+  {
+   "a": 280.0,
+   "b": 293.4,
+   "why": "note 8: teal cubes re-placed on the picture",
+   "layers": [
+    "astra"
+   ]
+  },
+  {
+   "a": 338.6,
+   "b": 343.95,
+   "why": "note 6: Astra's chord started 1.3 s late (340.0)",
+   "layers": [
+    "astra"
+   ]
+  },
+  {
+   "a": 409.4,
+   "b": 412.0,
+   "why": "note 12: second crossover shortened to the yellow line",
+   "layers": [
+    "astra"
+   ]
+  },
+  {
+   "a": 486.5,
+   "b": 500.5,
+   "why": "note 15: generations re-placed (Astra stopped at 493.5; landings ran to 497)",
+   "layers": [
+    "astra"
+   ]
+  },
+  {
+   "a": 717.35,
+   "b": 719.733,
+   "why": "note 24: calendar \"6 weeks (Anthropic delay)\"",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 721.142,
+   "b": 723.817,
+   "why": "note 24: calendar \"14 days\"",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 730.808,
+   "b": 734.3571,
+   "why": "note 24: calendar \"freeze compute (about 3 months)\"",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 736.183,
+   "b": 740.1906923076923,
+   "why": "note 24: calendar \"8 months delay\"",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 815.433,
+   "b": 823.65,
+   "why": "note 24: calendar \"60 days\"",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 1259.475,
+   "b": 1261.525,
+   "why": "note 24: calendar \"TB 1-2 months (early 2030s)\"",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 1259.6419999999998,
+   "b": 1263.3580000000002,
+   "why": "note 24: calendar \"TB 4-6 months (today)\"",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 1074.5,
+   "b": 1078.3,
+   "why": "note 30: the two red bars",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 1135.6,
+   "b": 1147.6,
+   "why": "note 31: virtual cell made varied",
+   "layers": [
+    "astra"
+   ]
+  },
+  {
+   "a": 1459.0,
+   "b": 1464.3,
+   "why": "note 39: the two bars",
+   "layers": [
+    "astra",
+    "gfx"
+   ]
+  },
+  {
+   "a": 1719.4,
+   "b": 1730.6,
+   "why": "note 46: reversible computer, designed sound",
+   "layers": [
+    "astra"
+   ]
+  },
+  {
+   "a": 1823.5,
+   "b": 1833.5,
+   "why": "note 49: capacity blocks",
+   "layers": [
+    "astra"
+   ]
+  }
+ ]
+}

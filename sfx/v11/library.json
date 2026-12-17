@@ -478,5 +478,45 @@
   "id": "4-25_fusion_v2",
   "prompt": "Inside an operating tokamak fusion reactor: a deep, immensely powerful pulsing plasma hum, superconducting magnets energising, rhythmic electrical surges of huge energy, no crackle, no static, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
   "duration_s": 10.0
+ },
+ {
+  "id": "V12_papers_passed",
+  "prompt": "Office workers passing sheets of paper hand to hand across a table and writing quickly with pens, steady busy paperwork, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10.0
+ },
+ {
+  "id": "V12_coins_flipping",
+  "prompt": "Several coins flipping and spinning through the air, metallic shimmer and whirr, no landing, no impact, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6.0
+ },
+ {
+  "id": "V12_papers_pouring",
+  "prompt": "A torrent of paper pages pouring out and piling up, a continuous rush of sheets, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 5.0
+ },
+ {
+  "id": "V12_approval_paper",
+  "prompt": "Slow bureaucratic paperwork: pages turned, forms stamped with a rubber stamp, files closed, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10.0
+ },
+ {
+  "id": "V12_data_stream",
+  "prompt": "A fast digital data stream: rapid soft electronic chirps and pulses flowing past, clean and modern, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8.0
+ },
+ {
+  "id": "V12_humanoid_line",
+  "prompt": "A humanoid robot production line: servo motors, robot joints being fitted, torque tools, clean factory Foley, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 7.0
+ },
+ {
+  "id": "V12_weather_forecast",
+  "prompt": "A calm computational weather forecast sound: soft data ticks, gentle sweeping tones, a modern weather radar ping, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8.0
+ },
+ {
+  "id": "V12_laser_photonics",
+  "prompt": "A clean soft laser pulse travelling along an optical fibre: a smooth bright shimmering tone that glides and sparkles, gentle, precise, modern, no zap, no gunshot, no sci-fi blaster, no hum, no noise",
+  "duration_s": 4.0
  }
 ]

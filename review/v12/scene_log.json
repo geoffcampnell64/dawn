@@ -1,0 +1,114 @@
+[
+ {
+  "sound": "2-14_drones_v2",
+  "t": 647.67,
+  "len": 4.0,
+  "level_db": -34,
+  "pan": 0,
+  "note": "kept"
+ },
+ {
+  "sound": "2-36_diplomats_phone",
+  "t": 872.18,
+  "len": 8.0,
+  "level_db": -38,
+  "pan": 0,
+  "note": "kept"
+ },
+ {
+  "sound": "3-30_heartbeat",
+  "t": 1373.96,
+  "len": 3.0,
+  "level_db": -36,
+  "pan": 0,
+  "note": "kept"
+ },
+ {
+  "sound": "7-12_letter",
+  "t": 2423.38,
+  "len": 5.0,
+  "level_db": -36,
+  "pan": 0,
+  "note": "kept"
+ },
+ {
+  "sound": "4-25_fusion_v2",
+  "t": 1730.58,
+  "len": 10.0,
+  "level_db": -34,
+  "pan": 0,
+  "note": "kept"
+ },
+ {
+  "sound": "V12_papers_passed",
+  "t": 318.0,
+  "len": 10.0,
+  "level_db": -36,
+  "pan": -0.75,
+  "note": "9: professionals passing papers and writing (left side)"
+ },
+ {
+  "sound": "V12_papers_passed",
+  "t": 327.0,
+  "len": 10.0,
+  "level_db": -38,
+  "pan": -0.75,
+  "note": "9: (continued)"
+ },
+ {
+  "sound": "V12_humanoid_line",
+  "t": 373.4,
+  "len": 7.0,
+  "level_db": -36,
+  "pan": 0,
+  "note": "50: humanoid production line"
+ },
+ {
+  "sound": "V12_coins_flipping",
+  "t": 438.3,
+  "len": 6.0,
+  "level_db": -34,
+  "pan": 0,
+  "note": "13: coins flipping through the air (no landing)"
+ },
+ {
+  "sound": "V12_papers_pouring",
+  "t": 477.9,
+  "len": 5.0,
+  "level_db": -34,
+  "pan": 0,
+  "note": "14: papers pouring out (\"a small sample of what it produces\")"
+ },
+ {
+  "sound": "V12_data_stream",
+  "t": 780.9,
+  "len": 8.0,
+  "level_db": -36,
+  "pan": 0,
+  "note": "26: data leaving the data centre"
+ },
+ {
+  "sound": "V12_weather_forecast",
+  "t": 1606.0,
+  "len": 8.0,
+  "level_db": -36,
+  "pan": 0,
+  "note": "55: weather forecasting"
+ },
+ {
+  "sound": "V12_approval_paper",
+  "t": 1652.5,
+  "len": 10.0,
+  "level_db": -36,
+  "pan": 0,
+  "note": "17: approval work (slow paperwork, pages, stamps)"
+ },
+ {
+  "sound": "V12_laser_photonics",
+  "t": 1709.8,
+  "len": 4.0,
+  "level_db": -34,
+  "pan": 0,
+  "note": "45: laser for optical computing"
+ }
+]
