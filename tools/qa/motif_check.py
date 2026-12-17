@@ -3,7 +3,7 @@
 pure tones near 0). Usage: python3 -I tools/qa/motif_check.py DIR OUT.json"""
 import sys, json, glob, os, subprocess, numpy as np
 D, OUT = sys.argv[1], sys.argv[2]; SR = 48000; res = {}
-for f in sorted(glob.glob(os.path.join(D, '*.wav'))):
+for f in sorted(glob.glob(os.path.join(D, '*.wav')) + glob.glob(os.path.join(D, '*.mp3'))):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32); n = 4096; hop = 4800; w = np.hanning(n); fr = np.fft.rfftfreq(n, 1 / SR); b = (fr >= 4000) & (fr <= 12000)
     k = (len(x) - n) // hop

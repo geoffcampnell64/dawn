@@ -1,0 +1,730 @@
+{
+ "0-02_office.mp3": {
+  "dur": 3.0,
+  "peak_db": -2.700000047683716,
+  "zeros": 0.0,
+  "hf_floor_db": -79.0,
+  "hf_median_db": -64.7,
+  "hf_flatness": 0.436
+ },
+ "0-03_port_window.mp3": {
+  "dur": 4.0,
+  "peak_db": -8.600000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -68.7,
+  "hf_median_db": -67.2,
+  "hf_flatness": 0.381
+ },
+ "1-02_classroom.mp3": {
+  "dur": 2.0,
+  "peak_db": -18.5,
+  "zeros": 0.0,
+  "hf_floor_db": -68.9,
+  "hf_median_db": -60.9,
+  "hf_flatness": 0.197
+ },
+ "1-02_sewing.mp3": {
+  "dur": 2.0,
+  "peak_db": 1.899999976158142,
+  "zeros": 0.0,
+  "hf_floor_db": -53.9,
+  "hf_median_db": -34.6,
+  "hf_flatness": 0.326
+ },
+ "1-19_fab_shop.mp3": {
+  "dur": 3.0,
+  "peak_db": -12.199999809265137,
+  "zeros": 0.0,
+  "hf_floor_db": -59.5,
+  "hf_median_db": -44.0,
+  "hf_flatness": 0.416
+ },
+ "1-20_robot_arms.mp3": {
+  "dur": 9.0,
+  "peak_db": -17.5,
+  "zeros": 0.0,
+  "hf_floor_db": -57.8,
+  "hf_median_db": -51.7,
+  "hf_flatness": 0.164
+ },
+ "1-22_idle_arms.mp3": {
+  "dur": 9.0,
+  "peak_db": -5.699999809265137,
+  "zeros": 0.0,
+  "hf_floor_db": -21.8,
+  "hf_median_db": -21.0,
+  "hf_flatness": 0.136
+ },
+ "1-22_spot_welding.mp3": {
+  "dur": 9.0,
+  "peak_db": -1.7999999523162842,
+  "zeros": 0.0,
+  "hf_floor_db": -25.5,
+  "hf_median_db": -22.9,
+  "hf_flatness": 0.429
+ },
+ "1-24_humanoid_motor.mp3": {
+  "dur": 6.0,
+  "peak_db": 2.200000047683716,
+  "zeros": 0.0,
+  "hf_floor_db": -92.4,
+  "hf_median_db": -52.6,
+  "hf_flatness": 0.17
+ },
+ "1-24_port.mp3": {
+  "dur": 6.0,
+  "peak_db": 2.4000000953674316,
+  "zeros": 0.0,
+  "hf_floor_db": -63.3,
+  "hf_median_db": -61.3,
+  "hf_flatness": 0.269
+ },
+ "1-26_concrete.mp3": {
+  "dur": 6.0,
+  "peak_db": 1.5,
+  "zeros": 0.0,
+  "hf_floor_db": -44.9,
+  "hf_median_db": -31.7,
+  "hf_flatness": 0.235
+ },
+ "2-07_park.mp3": {
+  "dur": 5.0,
+  "peak_db": -25.0,
+  "zeros": 0.0,
+  "hf_floor_db": -71.6,
+  "hf_median_db": -68.4,
+  "hf_flatness": 0.361
+ },
+ "2-11_substation.mp3": {
+  "dur": 3.0,
+  "peak_db": -21.899999618530273,
+  "zeros": 0.0,
+  "hf_floor_db": -64.7,
+  "hf_median_db": -64.3,
+  "hf_flatness": 0.54
+ },
+ "2-14_drones.mp3": {
+  "dur": 6.0,
+  "peak_db": -0.8999999761581421,
+  "zeros": 0.0,
+  "hf_floor_db": -56.7,
+  "hf_median_db": -48.0,
+  "hf_flatness": 0.378
+ },
+ "2-16_global_hawk.mp3": {
+  "dur": 3.0,
+  "peak_db": 2.5,
+  "zeros": 0.0,
+  "hf_floor_db": -28.3,
+  "hf_median_db": -28.0,
+  "hf_flatness": 0.148
+ },
+ "2-16_hq.mp3": {
+  "dur": 20.0,
+  "peak_db": -27.299999237060547,
+  "zeros": 0.0,
+  "hf_floor_db": -77.2,
+  "hf_median_db": -72.6,
+  "hf_flatness": 0.329
+ },
+ "2-16_jets.mp3": {
+  "dur": 4.0,
+  "peak_db": -23.399999618530273,
+  "zeros": 0.0,
+  "hf_floor_db": -92.2,
+  "hf_median_db": -90.4,
+  "hf_flatness": 0.143
+ },
+ "2-34_water_plant.mp3": {
+  "dur": 4.0,
+  "peak_db": -2.5999999046325684,
+  "zeros": 0.0,
+  "hf_floor_db": -28.5,
+  "hf_median_db": -27.0,
+  "hf_flatness": 0.445
+ },
+ "2-35_military_radio.mp3": {
+  "dur": 4.0,
+  "peak_db": -14.100000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -69.5,
+  "hf_median_db": -62.4,
+  "hf_flatness": 0.01
+ },
+ "2-36_diplomats_phone.mp3": {
+  "dur": 8.0,
+  "peak_db": -23.0,
+  "zeros": 0.0,
+  "hf_floor_db": -81.4,
+  "hf_median_db": -80.8,
+  "hf_flatness": 0.514
+ },
+ "2-38_construction.mp3": {
+  "dur": 3.0,
+  "peak_db": -3.0,
+  "zeros": 0.0,
+  "hf_floor_db": -44.6,
+  "hf_median_db": -31.2,
+  "hf_flatness": 0.185
+ },
+ "2-39_grocery.mp3": {
+  "dur": 2.0,
+  "peak_db": -5.900000095367432,
+  "zeros": 0.0,
+  "hf_floor_db": -70.6,
+  "hf_median_db": -66.5,
+  "hf_flatness": 0.473
+ },
+ "2-40_label_printer.mp3": {
+  "dur": 3.0,
+  "peak_db": -10.0,
+  "zeros": 0.0,
+  "hf_floor_db": -54.3,
+  "hf_median_db": -53.2,
+  "hf_flatness": 0.222
+ },
+ "2-44_daycare.mp3": {
+  "dur": 3.0,
+  "peak_db": -17.700000762939453,
+  "zeros": 0.0,
+  "hf_floor_db": -79.7,
+  "hf_median_db": -61.2,
+  "hf_flatness": 0.198
+ },
+ "2-45_trail_crew.mp3": {
+  "dur": 3.0,
+  "peak_db": -8.399999618530273,
+  "zeros": 0.0,
+  "hf_floor_db": -78.1,
+  "hf_median_db": -50.5,
+  "hf_flatness": 0.417
+ },
+ "3-02_micropipette.mp3": {
+  "dur": 8.0,
+  "peak_db": -11.300000190734863,
+  "zeros": 0.0,
+  "hf_floor_db": -56.5,
+  "hf_median_db": -55.8,
+  "hf_flatness": 0.418
+ },
+ "3-11_mosquitoes.mp3": {
+  "dur": 8.0,
+  "peak_db": -25.899999618530273,
+  "zeros": 0.0,
+  "hf_floor_db": -66.9,
+  "hf_median_db": -63.2,
+  "hf_flatness": 0.4
+ },
+ "3-20_clinic.mp3": {
+  "dur": 10.0,
+  "peak_db": -22.700000762939453,
+  "zeros": 0.0,
+  "hf_floor_db": -74.3,
+  "hf_median_db": -70.8,
+  "hf_flatness": 0.491
+ },
+ "3-24_air_handling.mp3": {
+  "dur": 5.0,
+  "peak_db": -28.600000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -74.5,
+  "hf_median_db": -73.5,
+  "hf_flatness": 0.373
+ },
+ "3-30_heartbeat.mp3": {
+  "dur": 3.0,
+  "peak_db": 1.7000000476837158,
+  "zeros": 0.0,
+  "hf_floor_db": -94.6,
+  "hf_median_db": -93.5,
+  "hf_flatness": 0.197
+ },
+ "3-33_park_couple.mp3": {
+  "dur": 10.0,
+  "peak_db": -26.0,
+  "zeros": 0.0,
+  "hf_floor_db": -79.0,
+  "hf_median_db": -77.5,
+  "hf_flatness": 0.484
+ },
+ "4-01_power_lines.mp3": {
+  "dur": 5.0,
+  "peak_db": -24.0,
+  "zeros": 0.0,
+  "hf_floor_db": -70.5,
+  "hf_median_db": -69.7,
+  "hf_flatness": 0.514
+ },
+ "4-02_gas_coal.mp3": {
+  "dur": 10.0,
+  "peak_db": 2.4000000953674316,
+  "zeros": 0.0,
+  "hf_floor_db": -34.6,
+  "hf_median_db": -33.9,
+  "hf_flatness": 0.353
+ },
+ "4-07_solar_robot.mp3": {
+  "dur": 8.0,
+  "peak_db": 1.7999999523162842,
+  "zeros": 0.0,
+  "hf_floor_db": -75.3,
+  "hf_median_db": -74.4,
+  "hf_flatness": 0.513
+ },
+ "4-10_electric_truck.mp3": {
+  "dur": 6.0,
+  "peak_db": 0.4000000059604645,
+  "zeros": 0.0,
+  "hf_floor_db": -74.5,
+  "hf_median_db": -56.7,
+  "hf_flatness": 0.291
+ },
+ "4-18_transformer_lines.mp3": {
+  "dur": 10.0,
+  "peak_db": -0.4000000059604645,
+  "zeros": 0.0,
+  "hf_floor_db": -68.0,
+  "hf_median_db": -32.4,
+  "hf_flatness": 0.347
+ },
+ "4-25_fusion_facility.mp3": {
+  "dur": 10.0,
+  "peak_db": -21.100000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -54.2,
+  "hf_median_db": -52.3,
+  "hf_flatness": 0.366
+ },
+ "5-03_port_stamps.mp3": {
+  "dur": 8.0,
+  "peak_db": 2.0999999046325684,
+  "zeros": 0.0,
+  "hf_floor_db": -74.3,
+  "hf_median_db": -61.4,
+  "hf_flatness": 0.439
+ },
+ "5-06_robot_factory.mp3": {
+  "dur": 10.0,
+  "peak_db": -4.900000095367432,
+  "zeros": 0.0,
+  "hf_floor_db": -68.0,
+  "hf_median_db": -23.4,
+  "hf_flatness": 0.362
+ },
+ "5-10_worried_crowd.mp3": {
+  "dur": 10.0,
+  "peak_db": -27.700000762939453,
+  "zeros": 0.0,
+  "hf_floor_db": -82.0,
+  "hf_median_db": -73.6,
+  "hf_flatness": 0.322
+ },
+ "5-15_modules_lock.mp3": {
+  "dur": 6.0,
+  "peak_db": 2.5,
+  "zeros": 0.0,
+  "hf_floor_db": -71.5,
+  "hf_median_db": -70.0,
+  "hf_flatness": 0.484
+ },
+ "5-15_molten_steel.mp3": {
+  "dur": 9.0,
+  "peak_db": -17.5,
+  "zeros": 0.0,
+  "hf_floor_db": -54.9,
+  "hf_median_db": -47.7,
+  "hf_flatness": 0.459
+ },
+ "5-21_water_drip.mp3": {
+  "dur": 8.0,
+  "peak_db": -23.0,
+  "zeros": 0.0,
+  "hf_floor_db": -59.9,
+  "hf_median_db": -56.2,
+  "hf_flatness": 0.468
+ },
+ "5-25_rail_ship_phones.mp3": {
+  "dur": 10.0,
+  "peak_db": -23.799999237060547,
+  "zeros": 0.0,
+  "hf_floor_db": -53.4,
+  "hf_median_db": -51.7,
+  "hf_flatness": 0.327
+ },
+ "5-29_fermentation.mp3": {
+  "dur": 6.0,
+  "peak_db": -23.799999237060547,
+  "zeros": 0.0,
+  "hf_floor_db": -84.4,
+  "hf_median_db": -74.2,
+  "hf_flatness": 0.424
+ },
+ "5-37_apollo_radio.mp3": {
+  "dur": 15.0,
+  "peak_db": -1.0,
+  "zeros": 0.0,
+  "hf_floor_db": -89.9,
+  "hf_median_db": -87.8,
+  "hf_flatness": 0.148
+ },
+ "5-37_distant_launch.mp3": {
+  "dur": 6.0,
+  "peak_db": 2.0,
+  "zeros": 0.0,
+  "hf_floor_db": -90.7,
+  "hf_median_db": -87.5,
+  "hf_flatness": 0.126
+ },
+ "5-41_lunar_excavator.mp3": {
+  "dur": 6.0,
+  "peak_db": -16.700000762939453,
+  "zeros": 0.0,
+  "hf_floor_db": -60.3,
+  "hf_median_db": -57.4,
+  "hf_flatness": 0.199
+ },
+ "6-04_reef_forestry.mp3": {
+  "dur": 8.0,
+  "peak_db": -12.699999809265137,
+  "zeros": 0.0,
+  "hf_floor_db": -76.1,
+  "hf_median_db": -46.9,
+  "hf_flatness": 0.392
+ },
+ "6-14_air_capture_fans.mp3": {
+  "dur": 4.0,
+  "peak_db": -21.299999237060547,
+  "zeros": 0.0,
+  "hf_floor_db": -64.8,
+  "hf_median_db": -64.0,
+  "hf_flatness": 0.198
+ },
+ "6-16_rain_rock.mp3": {
+  "dur": 4.0,
+  "peak_db": -23.299999237060547,
+  "zeros": 0.0,
+  "hf_floor_db": -55.1,
+  "hf_median_db": -54.1,
+  "hf_flatness": 0.363
+ },
+ "6-17_river.mp3": {
+  "dur": 4.0,
+  "peak_db": -22.399999618530273,
+  "zeros": 0.0,
+  "hf_floor_db": -58.3,
+  "hf_median_db": -57.5,
+  "hf_flatness": 0.417
+ },
+ "6-17_waves.mp3": {
+  "dur": 4.0,
+  "peak_db": -15.300000190734863,
+  "zeros": 0.0,
+  "hf_floor_db": -56.5,
+  "hf_median_db": -47.0,
+  "hf_flatness": 0.36
+ },
+ "6-19_rock_grinding.mp3": {
+  "dur": 4.0,
+  "peak_db": -23.5,
+  "zeros": 0.0,
+  "hf_floor_db": -66.1,
+  "hf_median_db": -50.0,
+  "hf_flatness": 0.357
+ },
+ "7-12_letter.mp3": {
+  "dur": 5.0,
+  "peak_db": -25.799999237060547,
+  "zeros": 0.0,
+  "hf_floor_db": -81.5,
+  "hf_median_db": -62.0,
+  "hf_flatness": 0.337
+ },
+ "7-16_whale_clicks.mp3": {
+  "dur": 6.0,
+  "peak_db": -21.399999618530273,
+  "zeros": 0.0,
+  "hf_floor_db": -67.0,
+  "hf_median_db": -66.3,
+  "hf_flatness": 0.547
+ },
+ "7-19_telescope_dome.mp3": {
+  "dur": 6.0,
+  "peak_db": -23.200000762939453,
+  "zeros": 0.0,
+  "hf_floor_db": -59.3,
+  "hf_median_db": -57.9,
+  "hf_flatness": 0.203
+ },
+ "HL_05_1.mp3": {
+  "dur": 0.48,
+  "peak_db": 0.30000001192092896,
+  "zeros": 0.0,
+  "hf_floor_db": -44.0,
+  "hf_median_db": -15.4,
+  "hf_flatness": 0.163
+ },
+ "HL_05_2.mp3": {
+  "dur": 0.48,
+  "peak_db": -2.4000000953674316,
+  "zeros": 0.0,
+  "hf_floor_db": -57.0,
+  "hf_median_db": -24.8,
+  "hf_flatness": 0.432
+ },
+ "HL_05_3.mp3": {
+  "dur": 0.48,
+  "peak_db": -2.200000047683716,
+  "zeros": 0.0,
+  "hf_floor_db": -33.6,
+  "hf_median_db": -18.0,
+  "hf_flatness": 0.163
+ },
+ "HL_09_1.mp3": {
+  "dur": 0.88,
+  "peak_db": 1.2000000476837158,
+  "zeros": 0.0,
+  "hf_floor_db": -41.1,
+  "hf_median_db": -16.4,
+  "hf_flatness": 0.226
+ },
+ "HL_09_2.mp3": {
+  "dur": 0.88,
+  "peak_db": -1.600000023841858,
+  "zeros": 0.0,
+  "hf_floor_db": -31.1,
+  "hf_median_db": -20.9,
+  "hf_flatness": 0.298
+ },
+ "HL_09_3.mp3": {
+  "dur": 0.88,
+  "peak_db": 0.4000000059604645,
+  "zeros": 0.0,
+  "hf_floor_db": -37.8,
+  "hf_median_db": -15.0,
+  "hf_flatness": 0.112
+ },
+ "HL_15_1.mp3": {
+  "dur": 1.48,
+  "peak_db": 1.600000023841858,
+  "zeros": 0.0,
+  "hf_floor_db": -38.3,
+  "hf_median_db": -18.8,
+  "hf_flatness": 0.116
+ },
+ "HL_15_2.mp3": {
+  "dur": 1.48,
+  "peak_db": 2.200000047683716,
+  "zeros": 0.0,
+  "hf_floor_db": -50.8,
+  "hf_median_db": -17.8,
+  "hf_flatness": 0.107
+ },
+ "HL_15_3.mp3": {
+  "dur": 1.48,
+  "peak_db": 1.0,
+  "zeros": 0.0,
+  "hf_floor_db": -66.4,
+  "hf_median_db": -19.2,
+  "hf_flatness": 0.239
+ },
+ "HL_25_1.mp3": {
+  "dur": 2.48,
+  "peak_db": 2.299999952316284,
+  "zeros": 0.0,
+  "hf_floor_db": -77.6,
+  "hf_median_db": -29.6,
+  "hf_flatness": 0.215
+ },
+ "HL_25_2.mp3": {
+  "dur": 2.48,
+  "peak_db": 1.7000000476837158,
+  "zeros": 0.0,
+  "hf_floor_db": -81.9,
+  "hf_median_db": -23.7,
+  "hf_flatness": 0.177
+ },
+ "HL_25_3.mp3": {
+  "dur": 2.48,
+  "peak_db": 1.2999999523162842,
+  "zeros": 0.0,
+  "hf_floor_db": -66.9,
+  "hf_median_db": -16.5,
+  "hf_flatness": 0.142
+ },
+ "PEN_1.mp3": {
+  "dur": 1.48,
+  "peak_db": -11.600000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -63.2,
+  "hf_median_db": -61.5,
+  "hf_flatness": 0.51
+ },
+ "PEN_2.mp3": {
+  "dur": 1.48,
+  "peak_db": -8.699999809265137,
+  "zeros": 0.0,
+  "hf_floor_db": -78.0,
+  "hf_median_db": -64.7,
+  "hf_flatness": 0.402
+ },
+ "PEN_3.mp3": {
+  "dur": 1.48,
+  "peak_db": -19.200000762939453,
+  "zeros": 0.0,
+  "hf_floor_db": -69.0,
+  "hf_median_db": -61.2,
+  "hf_flatness": 0.419
+ },
+ "PG_drop_1.mp3": {
+  "dur": 0.8,
+  "peak_db": -19.299999237060547,
+  "zeros": 0.0,
+  "hf_floor_db": -78.6,
+  "hf_median_db": -61.1,
+  "hf_flatness": 0.33
+ },
+ "PG_drop_2.mp3": {
+  "dur": 0.8,
+  "peak_db": -15.899999618530273,
+  "zeros": 0.0,
+  "hf_floor_db": -63.6,
+  "hf_median_db": -58.7,
+  "hf_flatness": 0.369
+ },
+ "PG_drop_3.mp3": {
+  "dur": 0.8,
+  "peak_db": -17.600000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -59.7,
+  "hf_median_db": -54.0,
+  "hf_flatness": 0.37
+ },
+ "PG_lift_1.mp3": {
+  "dur": 0.8,
+  "peak_db": -10.300000190734863,
+  "zeros": 0.0,
+  "hf_floor_db": -61.1,
+  "hf_median_db": -51.3,
+  "hf_flatness": 0.2
+ },
+ "PG_lift_2.mp3": {
+  "dur": 0.8,
+  "peak_db": -10.800000190734863,
+  "zeros": 0.0,
+  "hf_floor_db": -71.3,
+  "hf_median_db": -51.1,
+  "hf_flatness": 0.27
+ },
+ "PG_lift_3.mp3": {
+  "dur": 0.8,
+  "peak_db": -18.600000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -58.1,
+  "hf_median_db": -48.7,
+  "hf_flatness": 0.191
+ },
+ "PG_many_1.mp3": {
+  "dur": 4.0,
+  "peak_db": -12.100000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -88.0,
+  "hf_median_db": -58.6,
+  "hf_flatness": 0.33
+ },
+ "PG_many_2.mp3": {
+  "dur": 4.0,
+  "peak_db": -6.900000095367432,
+  "zeros": 0.0,
+  "hf_floor_db": -81.2,
+  "hf_median_db": -58.3,
+  "hf_flatness": 0.429
+ },
+ "PG_shuffle_1.mp3": {
+  "dur": 2.0,
+  "peak_db": -25.600000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -79.6,
+  "hf_median_db": -61.2,
+  "hf_flatness": 0.291
+ },
+ "PG_shuffle_2.mp3": {
+  "dur": 2.0,
+  "peak_db": -17.700000762939453,
+  "zeros": 0.0,
+  "hf_floor_db": -76.8,
+  "hf_median_db": -58.5,
+  "hf_flatness": 0.28
+ },
+ "PG_shuffle_3.mp3": {
+  "dur": 2.0,
+  "peak_db": -20.700000762939453,
+  "zeros": 0.0,
+  "hf_floor_db": -91.2,
+  "hf_median_db": -64.1,
+  "hf_flatness": 0.27
+ },
+ "PG_slide_1.mp3": {
+  "dur": 1.0,
+  "peak_db": -27.299999237060547,
+  "zeros": 0.0,
+  "hf_floor_db": -68.5,
+  "hf_median_db": -46.1,
+  "hf_flatness": 0.338
+ },
+ "PG_slide_2.mp3": {
+  "dur": 1.0,
+  "peak_db": -20.5,
+  "zeros": 0.0,
+  "hf_floor_db": -59.7,
+  "hf_median_db": -40.5,
+  "hf_flatness": 0.38
+ },
+ "PG_slide_3.mp3": {
+  "dur": 1.0,
+  "peak_db": -22.600000381469727,
+  "zeros": 0.0,
+  "hf_floor_db": -66.5,
+  "hf_median_db": -45.4,
+  "hf_flatness": 0.364
+ },
+ "PG_stack_1.mp3": {
+  "dur": 1.0,
+  "peak_db": 2.4000000953674316,
+  "zeros": 0.0,
+  "hf_floor_db": -86.3,
+  "hf_median_db": -85.5,
+  "hf_flatness": 0.407
+ },
+ "PG_stack_2.mp3": {
+  "dur": 1.0,
+  "peak_db": -1.2999999523162842,
+  "zeros": 0.0,
+  "hf_floor_db": -87.4,
+  "hf_median_db": -86.5,
+  "hf_flatness": 0.339
+ },
+ "STAMP_1.mp3": {
+  "dur": 0.6,
+  "peak_db": -2.4000000953674316,
+  "zeros": 0.0,
+  "hf_floor_db": -82.7,
+  "hf_median_db": -62.6,
+  "hf_flatness": 0.31
+ },
+ "STAMP_2.mp3": {
+  "dur": 0.6,
+  "peak_db": 1.5,
+  "zeros": 0.0,
+  "hf_floor_db": -82.2,
+  "hf_median_db": -51.9,
+  "hf_flatness": 0.276
+ },
+ "STAMP_3.mp3": {
+  "dur": 0.6,
+  "peak_db": -2.0,
+  "zeros": 0.0,
+  "hf_floor_db": -78.4,
+  "hf_median_db": -74.9,
+  "hf_flatness": 0.381
+ }
+}

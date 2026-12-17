@@ -1,0 +1,457 @@
+[
+ {
+  "id": "HL_05_1",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.5
+ },
+ {
+  "id": "HL_05_2",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.5
+ },
+ {
+  "id": "HL_05_3",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.5
+ },
+ {
+  "id": "HL_09_1",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.9
+ },
+ {
+  "id": "HL_09_2",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.9
+ },
+ {
+  "id": "HL_09_3",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.9
+ },
+ {
+  "id": "HL_15_1",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "HL_15_2",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "HL_15_3",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "HL_25_1",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2.5
+ },
+ {
+  "id": "HL_25_2",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2.5
+ },
+ {
+  "id": "HL_25_3",
+  "prompt": "A highlighter marker drawn across printed paper in one smooth stroke, soft felt tip, quiet, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2.5
+ },
+ {
+  "id": "PG_slide_1",
+  "prompt": "A single sheet of paper slid across a wooden desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.0
+ },
+ {
+  "id": "PG_slide_2",
+  "prompt": "A single sheet of paper slid across a wooden desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.0
+ },
+ {
+  "id": "PG_slide_3",
+  "prompt": "A single sheet of paper slid across a wooden desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.0
+ },
+ {
+  "id": "PG_lift_1",
+  "prompt": "A sheet of paper picked up from a desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "PG_lift_2",
+  "prompt": "A sheet of paper picked up from a desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "PG_lift_3",
+  "prompt": "A sheet of paper picked up from a desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "PG_drop_1",
+  "prompt": "A sheet of paper dropped flat onto a stack of paper, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "PG_drop_2",
+  "prompt": "A sheet of paper dropped flat onto a stack of paper, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "PG_drop_3",
+  "prompt": "A sheet of paper dropped flat onto a stack of paper, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.8
+ },
+ {
+  "id": "PG_stack_1",
+  "prompt": "A small stack of pages tapped square on a wooden desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.0
+ },
+ {
+  "id": "PG_stack_2",
+  "prompt": "A small stack of pages tapped square on a wooden desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.0
+ },
+ {
+  "id": "PG_shuffle_1",
+  "prompt": "A few pages shuffled and leafed through, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2.0
+ },
+ {
+  "id": "PG_shuffle_2",
+  "prompt": "A few pages shuffled and leafed through, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2.0
+ },
+ {
+  "id": "PG_shuffle_3",
+  "prompt": "A few pages shuffled and leafed through, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2.0
+ },
+ {
+  "id": "PG_many_1",
+  "prompt": "Many pages rustling at once, a large pile of documents being handled, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4.0
+ },
+ {
+  "id": "PG_many_2",
+  "prompt": "Many pages rustling at once, a large pile of documents being handled, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4.0
+ },
+ {
+  "id": "PEN_1",
+  "prompt": "A ballpoint pen writing quickly on paper, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "PEN_2",
+  "prompt": "A ballpoint pen writing quickly on paper, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "PEN_3",
+  "prompt": "A ballpoint pen writing quickly on paper, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 1.5
+ },
+ {
+  "id": "STAMP_1",
+  "prompt": "A rubber stamp pressed firmly onto paper on a wooden desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.6
+ },
+ {
+  "id": "STAMP_2",
+  "prompt": "A rubber stamp pressed firmly onto paper on a wooden desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.6
+ },
+ {
+  "id": "STAMP_3",
+  "prompt": "A rubber stamp pressed firmly onto paper on a wooden desk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 0.6
+ },
+ {
+  "id": "0-02_office",
+  "prompt": "A quiet modern office: a chair creaks, a keyboard taps briefly, a page turns; sparse, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "0-03_port_window",
+  "prompt": "A busy container port heard faintly through a closed office window: a low distant crane hum and a container clank, and a quiet office, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "1-02_classroom",
+  "prompt": "A grade one classroom: young children chattering gently, a teacher's calm voice, unintelligible, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2
+ },
+ {
+  "id": "1-02_sewing",
+  "prompt": "An industrial sewing machine running fast, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2
+ },
+ {
+  "id": "1-19_fab_shop",
+  "prompt": "A fabrication workshop: a welding arc crackle, light hammering on steel, an overhead crane moving, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "1-20_robot_arms",
+  "prompt": "Industrial robot arms: servo motors whirring and stopping, parts clicking together, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 9
+ },
+ {
+  "id": "1-22_spot_welding",
+  "prompt": "A car factory welding line: robot arms actuating with short spot-welding zaps, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 9
+ },
+ {
+  "id": "1-22_idle_arms",
+  "prompt": "A long line of industrial robot arms moving between positions, servo whirrs only, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 9
+ },
+ {
+  "id": "1-24_humanoid_motor",
+  "prompt": "A small humanoid robot assembling a motor: servo motors, then a metal part dropped into place with a satisfying clunk, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "1-24_port",
+  "prompt": "A working container port: gantry cranes moving, containers set down, a distant ship horn, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "1-26_concrete",
+  "prompt": "A construction site: a concrete mixer truck turning, a concrete pump running, then an excavator rolling, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "2-07_park",
+  "prompt": "A city park: birds, a few people walking past talking quietly, unintelligible, flat and uneventful, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 5
+ },
+ {
+  "id": "2-11_substation",
+  "prompt": "An electrical substation: a steady transformer hum, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "2-14_drones",
+  "prompt": "A swarm of small quadcopter drones flying past, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "2-16_jets",
+  "prompt": "Fighter jets passing at a great distance, far away, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "2-16_global_hawk",
+  "prompt": "A Global Hawk surveillance drone landing on a runway, a small turbojet whine, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "2-16_hq",
+  "prompt": "A military headquarters: officers talking quietly over each other, unintelligible planning murmur, getting tenser, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 20
+ },
+ {
+  "id": "2-34_water_plant",
+  "prompt": "A water treatment plant: water flowing through channels, pumps running, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "2-35_military_radio",
+  "prompt": "Muffled military radio talk in the background, unintelligible, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "2-36_diplomats_phone",
+  "prompt": "Diplomats on a phone call heard through a handset, muffled, unintelligible, calm, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8
+ },
+ {
+  "id": "2-38_construction",
+  "prompt": "A construction site: workers, a hammer, a saw, a reversing truck, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "2-39_grocery",
+  "prompt": "A grocery store: a checkout scanner beeping, a cart rolling, quiet shoppers, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 2
+ },
+ {
+  "id": "2-40_label_printer",
+  "prompt": "A small label printer printing and cutting a label, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "2-44_daycare",
+  "prompt": "A daycare: young children playing and laughing gently, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "2-45_trail_crew",
+  "prompt": "A trail crew clearing brush: loppers cutting branches, branches dragged over dirt, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "3-02_micropipette",
+  "prompt": "A laboratory robot micropipette: motor actuation, clicks as tips are picked up and liquid is dispensed, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8
+ },
+ {
+  "id": "3-11_mosquitoes",
+  "prompt": "Mosquitoes buzzing close to the ear, annoying, several, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8
+ },
+ {
+  "id": "3-20_clinic",
+  "prompt": "A quiet clinic waiting room: a nurse's soft voice, footsteps, a door; sparse, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10
+ },
+ {
+  "id": "3-24_air_handling",
+  "prompt": "A building air-handling system running steadily, soft, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 5
+ },
+ {
+  "id": "3-30_heartbeat",
+  "prompt": "A slow, steady heartbeat heard through a stethoscope, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 3
+ },
+ {
+  "id": "3-33_park_couple",
+  "prompt": "A park: an older couple talking quietly, unintelligible, birds, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10
+ },
+ {
+  "id": "4-01_power_lines",
+  "prompt": "High-voltage power lines humming, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 5
+ },
+ {
+  "id": "4-02_gas_coal",
+  "prompt": "A gas turbine power plant running, then a coal conveyor and machinery, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10
+ },
+ {
+  "id": "4-07_solar_robot",
+  "prompt": "A solar installation robot: actuators lifting a solar panel and setting it down on a metal frame, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8
+ },
+ {
+  "id": "4-10_electric_truck",
+  "prompt": "A heavy electric truck driving past: electric motor whine, tyres on asphalt, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "4-18_transformer_lines",
+  "prompt": "A large power transformer humming, then robots stringing high-voltage line: winches and actuators, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10
+ },
+ {
+  "id": "4-25_fusion_facility",
+  "prompt": "A fusion research facility: machinery, vacuum pumps clicking, technicians' footsteps, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10
+ },
+ {
+  "id": "5-03_port_stamps",
+  "prompt": "A deepwater port with cranes moving, plus quick rubber stamps on paperwork, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8
+ },
+ {
+  "id": "5-06_robot_factory",
+  "prompt": "A robotic factory: robot arms assembling machines, servo whirrs, parts clamped, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10
+ },
+ {
+  "id": "5-10_worried_crowd",
+  "prompt": "A crowd of people talking quietly and worried, unintelligible, sparse, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10
+ },
+ {
+  "id": "5-15_molten_steel",
+  "prompt": "Molten steel poured from a furnace: a deep rumble and sparks crackling, no steam, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 9
+ },
+ {
+  "id": "5-15_modules_lock",
+  "prompt": "Modular plant sections locking into place: heavy metal clamps and bolts, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "5-21_water_drip",
+  "prompt": "Clean water flowing, then drip irrigation dripping on soil, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8
+ },
+ {
+  "id": "5-25_rail_ship_phones",
+  "prompt": "Robots laying rail track, a shipyard welding, small electronics being taken apart and sorted, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 10
+ },
+ {
+  "id": "5-29_fermentation",
+  "prompt": "Stainless steel fermentation tanks: gentle liquid sloshing, valves clicking, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "5-37_apollo_radio",
+  "prompt": "Apollo mission radio: indistinct radio chatter with short Quindar beeps, an astronaut breathing in a space suit, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 15
+ },
+ {
+  "id": "5-37_distant_launch",
+  "prompt": "A rocket launch roar heard from far away, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "5-41_lunar_excavator",
+  "prompt": "A lunar excavator digging heard through contact: low, muffled machinery, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "6-04_reef_forestry",
+  "prompt": "Gentle underwater reef water movement, then forestry robots cutting and moving logs, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 8
+ },
+ {
+  "id": "6-14_air_capture_fans",
+  "prompt": "Direct air capture fans running, large industrial fans, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "6-16_rain_rock",
+  "prompt": "Rain falling on rock, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "6-17_river",
+  "prompt": "A river flowing, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "6-17_waves",
+  "prompt": "Waves on a beach, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "6-19_rock_grinding",
+  "prompt": "Rock being ground into fine powder by industrial machinery, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 4
+ },
+ {
+  "id": "7-12_letter",
+  "prompt": "Writing a letter with a pen on paper, then an envelope sealed, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 5
+ },
+ {
+  "id": "7-16_whale_clicks",
+  "prompt": "Sperm whale clicks underwater, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ },
+ {
+  "id": "7-19_telescope_dome",
+  "prompt": "An observatory telescope dome motor turning, close-miked, clean, dry, no music, no background noise, no room tone, no hiss.",
+  "duration_s": 6
+ }
+]

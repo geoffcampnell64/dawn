@@ -6,9 +6,11 @@ import csv, datetime, json, pathlib, sys, time, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 URL = 'https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_192'
-lib = json.loads((ROOT / 'sfx/light/library.json').read_text())
-want = [a for a in sys.argv[1:] if not a.startswith('--')]
-out = ROOT / 'sfx/light/lib'; out.mkdir(parents=True, exist_ok=True)
+args = sys.argv[1:]; opt = lambda k, d: args[args.index(k) + 1] if k in args else d   # V11: --lib LIB.json --out DIR --tag TAG
+libf = ROOT / opt('--lib', 'sfx/light/library.json'); tag = opt('--tag', 'light foley')
+lib = json.loads(libf.read_text())
+want = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or args[i - 1] not in ('--lib', '--out', '--tag'))]
+out = ROOT / opt('--out', 'sfx/light/lib'); out.mkdir(parents=True, exist_ok=True)
 for s in lib:
     if want and s['id'] not in want: continue
     f = out / f"{s['id']}.mp3"
@@ -21,5 +23,5 @@ for s in lib:
     f.write_bytes(data)
     with open(ROOT / 'ledger/generations.csv', 'a', newline='') as fh:
         csv.writer(fh).writerow([datetime.date.today().isoformat(), f"SFX-{s['id']}", 'elevenlabs-api', 'eleven_text_to_sound_v3',
-                                 f"light foley ({s['duration_s']} s)", cost or 'no cost header', 'pending'])
+                                 f"{tag} ({s['duration_s']} s)", cost or 'no cost header', 'pending'])
     print('saved', f, len(data), flush=True); time.sleep(1)
