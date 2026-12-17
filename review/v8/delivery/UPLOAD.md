@@ -24,7 +24,13 @@ By late 2028, machines will likely be doing more of the world's thinking work th
 
 This film follows one typical run of my simulation where it goes well, from 2027 to 2040. I ran each set of policy choices ten thousand times.
 
-Ordinary people still have leverage, because the economy runs on their work. Ask the people who represent you one question: what is your plan for keeping AI under human control, and for sharing its gains before 2030?
+What you can do
+Ordinary people have leverage over all of this right now, because the economy still runs on their work. That leverage shrinks every year after 2029.
+- Learn where the people who represent you stand.
+- Vote for candidates who back treaties that let rivals check each other's chips, and the permitting and grid reforms that let the clean build-out move fast.
+- Write to them with one question: what is your plan for keeping AI under human control, and for sharing its gains before 2030?
+- Talk about it with the people closest to you. Many of them haven't heard any of this yet.
+If you work at a frontier lab, use the whistleblower protections that exist.
 
 Chapters
 0:00 Cold open
