@@ -97,27 +97,38 @@ for p in plans:
 # (Geoff's), the space cue's own rests (Geoff: "perfect"), the Coin End.
 NOFILL = [(0, 49.0), (173.0, 216.0), (2034.3, 2090.6), (2591.0, FILM)]
 w = SR // 2; k = N // w; on = 10 * np.log10((mus[:k * w].astype(np.float64) ** 2).reshape(k, w, 2).mean((1, 2)) + 1e-12) > -60
+lev = 10 * np.log10((mus[:k * w].astype(np.float64) ** 2).reshape(k, w, 2).mean((1, 2)) + 1e-12)
 FILLS = []; i = 0
 while i < k:
     if on[i]: i += 1; continue
     j = i
     while j < k and not on[j]: j += 1
     a, b = i * 0.5, j * 0.5; i = j
-    if b - a < 1.0 or any(a < y and b > x for x, y in NOFILL): continue
-    L = b - a + 2.0; src = a - 1.5 - L                                        # the bars before the tail's fade
-    seg = mus[T(src):T(src) + T(L)].copy()
-    if len(seg) < T(L) or db(seg) < -55: continue
-    seg = fade(seg, 1.0, 1.0); seg *= 10 ** ((db(mus[T(src - 4):T(src)]) - db(seg)) / 20) if db(mus[T(src - 4):T(src)]) > -55 else 1.0
-    i0 = T(a - 1.0); mus[i0:i0 + len(seg)] += seg; FILLS.append(dict(a=round(a, 2), b=round(b, 2), from_s=round(src, 2)))
+    for x, y in NOFILL:                                                          # clip the hole to the parts that may be filled
+        if a < y and b > x: a, b = (a, x) if a < x else (y, b) if b > y else (b, b)
+    if b - a < 1.0: continue
+    # the tail: walk back from the hole while the level is falling (the cue's ending decay); the fill replaces that decay too
+    d = int(a * 2); ref = np.median(lev[max(0, d - 20):d]) if d > 4 else -40
+    while d > 0 and lev[d - 1] < ref - 4 and (a - d * 0.5) < 6: d -= 1
+    d = d * 0.5; Lf = b - d + 2.5; src = d - Lf                                  # the full bars before the decay
+    seg = mus[T(src):T(src) + T(Lf)].copy()
+    if src < 0 or len(seg) < T(Lf) or db(seg) < -55: continue
+    xi, xo = T(1.5), T(1.0); e_new = np.ones(len(seg), np.float32); e_new[:xi] = np.linspace(0, 1, xi); e_new[-xo:] = np.linspace(1, 0, xo)
+    i0 = T(d - 1.5); cur = mus[i0:i0 + len(seg)]
+    mus[i0:i0 + len(seg)] = cur * (1 - e_new)[:, None] + seg * e_new[:, None]
+    FILLS.append(dict(a=round(a, 2), b=round(b, 2), from_s=round(src, 2), decay_from=round(d, 2)))
 print(f'music holes filled: {len(FILLS)}', ' '.join(f"{f['a']:.1f}-{f['b']:.1f}" for f in FILLS))
 # One level for the music layer (note 33; also 28 China, 44 solar swell, 47 the Hands tone): a slow leveler, 3 s windows.
-w = SR // 2; k = N // w; blk = (mus[:k * w].astype(np.float64) ** 2).reshape(k, w, 2).mean((1, 2))
-st = 10 * np.log10(np.convolve(blk, np.ones(6) / 6, 'same') + 1e-12)
-active = st > -50; target = float(np.median(st[active])); print(f'music target {target:.1f} dB (3 s RMS)')
-g = np.where(st > target - 12, np.clip(target - st, -22, 3), 0.0)
-g = np.convolve(g, np.ones(5) / 5, 'same')                                      # 2.5 s smoothing
-genv = np.repeat(10 ** (g / 20), w).astype(np.float32); genv = np.pad(genv, (0, N - len(genv)), constant_values=1)
-mus *= genv[:, None]; del genv
+target = None
+for _pass in range(3):                                                           # three passes: each brings passages closer to one level
+    w = SR // 2; k = N // w; blk = (mus[:k * w].astype(np.float64) ** 2).reshape(k, w, 2).mean((1, 2))
+    st = 10 * np.log10(np.convolve(blk, np.ones(6) / 6, 'same') + 1e-12)
+    if target is None: target = float(np.median(st[st > -50])); print(f'music target {target:.1f} dB (3 s RMS)')
+    g = np.where(st > target - 12, np.clip(target - st, -22, 4), 0.0)
+    g = np.convolve(g, np.ones(3) / 3, 'same')                                  # 1.5 s smoothing
+    genv = np.repeat(10 ** (g / 20), w).astype(np.float32); genv = np.pad(genv, (0, N - len(genv)), constant_values=1)
+    genv[T(2034.3):T(2086.0)] = 1.0                                             # note 53: the space cue is perfect: untouched
+    mus *= genv[:, None]; del genv
 gainwin(mus, S('2-02'), E('2-02') + 2.0, 10 ** (-4 / 20), 1.5)                   # note 16: under the tentacle, easing into the next cue
 save(mus, 'V12_music.flac')
 json.dump(dict(cues=MUSLOG, fills=FILLS, target_db=target), open(ROOT / 'review' / 'v12' / 'music_log.json', 'w'), indent=1); del mus

@@ -1,0 +1,506 @@
+[
+ {
+  "note": "5",
+  "check": "limiter gain reduction under 1 dB (held chord, 4:54-5:02)",
+  "measured": "max 0.00 dB",
+  "ok": true
+ },
+ {
+  "note": "4",
+  "check": "limiter gain reduction under 1 dB (animated motor, 5:46-5:58)",
+  "measured": "max 0.00 dB",
+  "ok": true
+ },
+ {
+  "note": "5",
+  "check": "limiter gain reduction under 1 dB (completed square, 5:36-5:46)",
+  "measured": "max 0.00 dB",
+  "ok": true
+ },
+ {
+  "note": "4/5",
+  "check": "limiter, whole film",
+  "measured": ">1 dB in 0.00% of 0.25 s windows (V11: about 10%); max 0.3 dB",
+  "ok": true
+ },
+ {
+  "note": "3",
+  "check": "music under the film (outside the Opening, the crescendo and the Coin End)",
+  "measured": "99.5% of seconds (V11: 74%)",
+  "ok": true
+ },
+ {
+  "note": "3",
+  "check": "no music gap over 2 s (space cue rests excepted, Geoff: perfect)",
+  "measured": "none",
+  "ok": true
+ },
+ {
+  "note": "2",
+  "check": "music present: cubes cue into the next, 1:34-1:40",
+  "measured": "100% of seconds, quietest second -42 dB",
+  "ok": true
+ },
+ {
+  "note": "27",
+  "check": "music present: \"the intelligence curse\"",
+  "measured": "100% of seconds, quietest second -48 dB",
+  "ok": true
+ },
+ {
+  "note": "37",
+  "check": "music present: the doctors",
+  "measured": "100% of seconds, quietest second -41 dB",
+  "ok": true
+ },
+ {
+  "note": "38",
+  "check": "music present: heart attack and stroke",
+  "measured": "100% of seconds, quietest second -41 dB",
+  "ok": true
+ },
+ {
+  "note": "40",
+  "check": "music present: start of the Engine",
+  "measured": "100% of seconds, quietest second -40 dB",
+  "ok": true
+ },
+ {
+  "note": "42",
+  "check": "music present: the old couple in the park",
+  "measured": "100% of seconds, quietest second -39 dB",
+  "ok": true
+ },
+ {
+  "note": "48",
+  "check": "music present: start of the Hands",
+  "measured": "100% of seconds, quietest second -40 dB",
+  "ok": true
+ },
+ {
+  "note": "19",
+  "check": "music present: burst strings through to the park",
+  "measured": "100% of seconds, quietest second -50 dB",
+  "ok": true
+ },
+ {
+  "note": "1",
+  "check": "new cue S01_cubes in place",
+  "measured": "47.00-101.75 s",
+  "ok": true
+ },
+ {
+  "note": "21",
+  "check": "new cue S05_encryption in place",
+  "measured": "572.25-685.25 s",
+  "ok": true
+ },
+ {
+  "note": "29",
+  "check": "new cue S08_mind in place",
+  "measured": "975.25-1160.25 s",
+  "ok": true
+ },
+ {
+  "note": "54",
+  "check": "new cue S22_home_a in place",
+  "measured": "2086.00-2222.00 s",
+  "ok": true
+ },
+ {
+  "note": "54",
+  "check": "new cue S23_home_b in place",
+  "measured": "2218.00-2356.25 s",
+  "ok": true
+ },
+ {
+  "note": "40",
+  "check": "new cue S14_engine_open in place",
+  "measured": "1498.25-1536.00 s",
+  "ok": true
+ },
+ {
+  "note": "19",
+  "check": "new cue S04_burst_park in place",
+  "measured": "536.25-576.25 s",
+  "ok": true
+ },
+ {
+  "note": "36",
+  "check": "curious palette (mallets, arpeggio; no plucks, woodwind, pensive strings)",
+  "measured": "24 new cues placed",
+  "ok": true
+ },
+ {
+  "note": "33",
+  "check": "one music level: 3 s loudness of playing passages",
+  "measured": "median -38.8 dB, 90% within 0.5 dB",
+  "ok": true
+ },
+ {
+  "note": "28",
+  "check": "China and the race not louder than its neighbours",
+  "measured": "-38.8 vs -38.8 / -38.8 dB",
+  "ok": true
+ },
+ {
+  "note": "44",
+  "check": "no swell on the solar panel (26:00-26:20)",
+  "measured": "max -38.1 dB vs median -38.8",
+  "ok": true
+ },
+ {
+  "note": "47",
+  "check": "the Hands opening tone at the score level",
+  "measured": "-37.1 dB (V11 -21.1; target -38.8)",
+  "ok": true
+ },
+ {
+  "note": "16",
+  "check": "tentacle: music down 4 dB",
+  "measured": "-4.1 dB vs V11 (after the leveler)",
+  "ok": true
+ },
+ {
+  "note": "41",
+  "check": "\"the early build-out is dirty\": no hard cut-in",
+  "measured": "largest 0.5 s rise 4.0 dB",
+  "ok": true
+ },
+ {
+  "note": "53",
+  "check": "space music untouched",
+  "measured": "+0.00 dB vs V11",
+  "ok": true
+ },
+ {
+  "note": "7",
+  "check": "silent: no node sound in the THX section",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "13",
+  "check": "silent: the wub gone (Astra)",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "18",
+  "check": "silent: \"staff read very little\"",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "20",
+  "check": "silent: labs and governments that raced",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "25",
+  "check": "silent: GPU shot",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "35",
+  "check": "silent: mosquito graph",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "56",
+  "check": "silent: alkaline minerals",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "58",
+  "check": "silent: second CO2 per year chart",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "23",
+  "check": "silent: military murmur",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "51",
+  "check": "silent: city murmur",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "7",
+  "check": "crescendo 2 dB quieter",
+  "measured": "-2.0 dB",
+  "ok": true
+ },
+ {
+  "note": "8/24/..",
+  "check": "all 446 frame-exact events sound on their frame",
+  "measured": "178 measurable on their own: worst onset error 5 ms (1 frame = 42 ms); 0 of all silent",
+  "ok": true
+ },
+ {
+  "note": "6",
+  "check": "events: CHORD",
+  "measured": "1 placed, 338.708-338.708 s",
+  "ok": true
+ },
+ {
+  "note": "8",
+  "check": "events: BLOCK",
+  "measured": "232 placed, 54.583-1831.666 s",
+  "ok": true
+ },
+ {
+  "note": "12",
+  "check": "events: whoop",
+  "measured": "1 placed, 409.792-409.792 s",
+  "ok": true
+ },
+ {
+  "note": "15",
+  "check": "events: generation",
+  "measured": "39 placed, 488.667-496.958 s",
+  "ok": true
+ },
+ {
+  "note": "15",
+  "check": "events: GOOD small",
+  "measured": "1 placed, 497.708-497.708 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "events: calendar",
+  "measured": "129 placed, 717.750-1262.375 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "events: page complete",
+  "measured": "7 placed, 718.833-1262.458 s",
+  "ok": true
+ },
+ {
+  "note": "30",
+  "check": "events: 12,000",
+  "measured": "2 placed, 1075.000-1075.875 s",
+  "ok": true
+ },
+ {
+  "note": "30",
+  "check": "events: 35,000",
+  "measured": "2 placed, 1076.708-1077.375 s",
+  "ok": true
+ },
+ {
+  "note": "31",
+  "check": "events: medical",
+  "measured": "30 placed, 1136.083-1147.375 s",
+  "ok": true
+ },
+ {
+  "note": "39",
+  "check": "events: bar",
+  "measured": "4 placed, 1075.000-1459.333 s",
+  "ok": true
+ },
+ {
+  "note": "46",
+  "check": "events: beam",
+  "measured": "2 placed, 1720.542-1723.792 s",
+  "ok": true
+ },
+ {
+  "note": "49",
+  "check": "events: lands",
+  "measured": "83 placed, 488.667-1831.666 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "calendar \"6 weeks\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 6)",
+  "measured": "13 plucks, 717.75-718.83 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "calendar \"14 days\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 2)",
+  "measured": "7 plucks, 721.54-722.92 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "calendar \"freeze compute\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 3)",
+  "measured": "28 plucks, 731.21-733.46 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "calendar \"8 months\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 8)",
+  "measured": "33 plucks, 736.58-739.29 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "calendar \"60 days\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 2)",
+  "measured": "41 plucks, 815.83-822.75 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "calendar \"TB 1-2\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 2)",
+  "measured": "4 plucks, 1259.88-1260.62 s",
+  "ok": true
+ },
+ {
+  "note": "24",
+  "check": "calendar \"TB 4-6\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 4)",
+  "measured": "10 plucks, 1260.04-1262.46 s",
+  "ok": true
+ },
+ {
+  "note": "6",
+  "check": "chord onset on the completed square (frame 8129, 338.708 s)",
+  "measured": "338.703 s",
+  "ok": true
+ },
+ {
+  "note": "39",
+  "check": "mice vs humans: the longer bar sounds longer and higher",
+  "measured": "3.48 s; 4.23 s",
+  "ok": true
+ },
+ {
+  "note": "31",
+  "check": "virtual cell varied (not one repeated sound)",
+  "measured": "7 different pitches over 30 hits",
+  "ok": true
+ },
+ {
+  "note": "9",
+  "check": "present: professionals passing papers and writing (left side)",
+  "measured": "-42 dB at 318.00 s, left +8.8 dB over right",
+  "ok": true
+ },
+ {
+  "note": "9",
+  "check": "present: (continued)",
+  "measured": "-44 dB at 327.00 s, left +8.8 dB over right",
+  "ok": true
+ },
+ {
+  "note": "50",
+  "check": "present: humanoid production line",
+  "measured": "-41 dB at 373.40 s",
+  "ok": true
+ },
+ {
+  "note": "13",
+  "check": "present: coins flipping through the air (no landing)",
+  "measured": "-49 dB at 438.30 s",
+  "ok": true
+ },
+ {
+  "note": "14",
+  "check": "present: papers pouring out (\"a small sample of what it produces\")",
+  "measured": "-42 dB at 477.90 s",
+  "ok": true
+ },
+ {
+  "note": "26",
+  "check": "present: data leaving the data centre",
+  "measured": "-59 dB at 780.90 s",
+  "ok": true
+ },
+ {
+  "note": "55",
+  "check": "present: weather forecasting",
+  "measured": "-52 dB at 1606.00 s",
+  "ok": true
+ },
+ {
+  "note": "17",
+  "check": "present: approval work (slow paperwork, pages, stamps)",
+  "measured": "-46 dB at 1652.50 s",
+  "ok": true
+ },
+ {
+  "note": "45",
+  "check": "present: laser for optical computing",
+  "measured": "-47 dB at 1709.80 s",
+  "ok": true
+ },
+ {
+  "note": "10",
+  "check": "sound restored: humanoid joints, factories building factories",
+  "measured": "V12 sounds in 100% of the seconds V10 did (14 s)",
+  "ok": true
+ },
+ {
+  "note": "11",
+  "check": "sound restored: factories bar graph",
+  "measured": "V12 sounds in 100% of the seconds V10 did (4 s)",
+  "ok": true
+ },
+ {
+  "note": "32",
+  "check": "sound restored: drug candidates",
+  "measured": "V12 sounds in 100% of the seconds V10 did (21 s)",
+  "ok": true
+ },
+ {
+  "note": "43",
+  "check": "sound restored: eye disease, whole-body rejuvenation",
+  "measured": "V12 sounds in 100% of the seconds V10 did (16 s)",
+  "ok": true
+ },
+ {
+  "note": "52",
+  "check": "sound restored: the world's heavy industry (footage: an allowed exception)",
+  "measured": "V12 sounds in 100% of the seconds V10 did (27 s)",
+  "ok": true
+ },
+ {
+  "note": "52",
+  "check": "heavy industry hiss-free (5 kHz+ floor, quietest 10% of 50 ms windows)",
+  "measured": "-180 dB",
+  "ok": true
+ },
+ {
+  "note": "34",
+  "check": "the flutter after \"...a year.\" gone",
+  "measured": "-140 dB",
+  "ok": true
+ },
+ {
+  "note": "57",
+  "check": "climate line re-recorded (no stall on \"super\"); ends before the next words",
+  "measured": "speech 2172.95-2176.00 s, next words 2176.68+",
+  "ok": true
+ },
+ {
+  "note": "59",
+  "check": "end burst moved +2.29 s onto its picture",
+  "measured": "first tick 2587.40 s (V11) -> 2589.70 s",
+  "ok": true
+ },
+ {
+  "note": "22",
+  "check": "lattice drawn under the paper (Papers.tsx layer order), re-rendered and spliced",
+  "measured": "62,783 frames, decodes clean; frames outside 583.583-597.000 s identical to V11 (diff 0.00); inside, the page now covers the lattice (still below)",
+  "ok": true
+ },
+ {
+  "note": "59",
+  "check": "each end-burst tick on a picture change",
+  "measured": "23 ticks 2589.707-2591.915 s; nearest picture changes 2589.708, 2589.792, 2589.875 ... 2591.917 s: all within 2 ms",
+  "ok": true
+ }
+]

@@ -1,0 +1,2 @@
+[{"note": "22", "check": "lattice drawn under the paper (Papers.tsx layer order), re-rendered and spliced", "measured": "62,783 frames, decodes clean; frames outside 583.583-597.000 s identical to V11 (diff 0.00); inside, the page now covers the lattice (still below)", "ok": true},
+ {"note": "59", "check": "each end-burst tick on a picture change", "measured": "23 ticks 2589.707-2591.915 s; nearest picture changes 2589.708, 2589.792, 2589.875 ... 2591.917 s: all within 2 ms", "ok": true}]

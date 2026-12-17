@@ -1,0 +1,1604 @@
+[
+ {
+  "n": "1",
+  "note": "Cubes intro music tense, should be casual and curious",
+  "route": "MUSIC",
+  "fix": "New curious cue (see decision A)",
+  "check": "Listen + cue in place",
+  "clips": [
+   {
+    "a": 52,
+    "b": 64,
+    "v11": "clips/n1_0_v11.mp3",
+    "v12": "clips/n1_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n1.jpg",
+  "checks": [
+   {
+    "note": "1",
+    "check": "new cue S01_cubes in place",
+    "measured": "47.00-101.75 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "2",
+  "note": "Gap between the cubes cue and the next",
+  "route": "MUSIC",
+  "fix": "Bridge so cues meet or crossfade",
+  "check": "No gap over 2 s, 1:34-1:39",
+  "clips": [
+   {
+    "a": 92,
+    "b": 104,
+    "v11": "clips/n2_0_v11.mp3",
+    "v12": "clips/n2_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n2.jpg",
+  "checks": [
+   {
+    "note": "2",
+    "check": "music present: cubes cue into the next, 1:34-1:40",
+    "measured": "100% of seconds, quietest second -42 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "3",
+  "note": "Music under essentially the whole film (Geoff, 17 Dec)",
+  "route": "MUSIC",
+  "fix": "Fill every gap",
+  "check": "Coverage about 100% (the Opening keeps its own score)",
+  "clips": [
+   {
+    "a": 338,
+    "b": 349,
+    "v11": "clips/n3_0_v11.mp3",
+    "v12": "clips/n3_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n3.jpg",
+  "checks": [
+   {
+    "note": "3",
+    "check": "music under the film (outside the Opening, the crescendo and the Coin End)",
+    "measured": "99.5% of seconds (V11: 74%)",
+    "ok": true
+   },
+   {
+    "note": "3",
+    "check": "no music gap over 2 s (space cue rests excepted, Geoff: perfect)",
+    "measured": "none",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "4",
+  "note": "Music dips under silent shots (the motor)",
+  "route": "MIX",
+  "fix": "Peaks tamed before the limiter",
+  "check": "GR < 1 dB at 5:50",
+  "clips": [
+   {
+    "a": 346,
+    "b": 358,
+    "v11": "clips/n4_0_v11.mp3",
+    "v12": "clips/n4_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n4.jpg",
+  "checks": [
+   {
+    "note": "4",
+    "check": "limiter gain reduction under 1 dB (animated motor, 5:46-5:58)",
+    "measured": "max 0.00 dB",
+    "ok": true
+   },
+   {
+    "note": "4/5",
+    "check": "limiter, whole film",
+    "measured": ">1 dB in 0.00% of 0.25 s windows (V11: about 10%); max 0.3 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "5",
+  "note": "Music dips around the held chord",
+  "route": "MIX",
+  "fix": "Same",
+  "check": "GR < 1 dB at 4:58",
+  "clips": [
+   {
+    "a": 292,
+    "b": 304,
+    "v11": "clips/n5_0_v11.mp3",
+    "v12": "clips/n5_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n5.jpg",
+  "checks": [
+   {
+    "note": "5",
+    "check": "limiter gain reduction under 1 dB (held chord, 4:54-5:02)",
+    "measured": "max 0.00 dB",
+    "ok": true
+   },
+   {
+    "note": "5",
+    "check": "limiter gain reduction under 1 dB (completed square, 5:36-5:46)",
+    "measured": "max 0.00 dB",
+    "ok": true
+   },
+   {
+    "note": "4/5",
+    "check": "limiter, whole film",
+    "measured": ">1 dB in 0.00% of 0.25 s windows (V11: about 10%); max 0.3 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "6",
+  "note": "The chord starts frames after the square completes",
+  "route": "ASTRA",
+  "fix": "Place the 4 s chord on the exact completion frame (from the picture); mute Astra's late chord",
+  "check": "Onset within 1 frame",
+  "clips": [
+   {
+    "a": 335,
+    "b": 345,
+    "v11": "clips/n6_0_v11.mp3",
+    "v12": "clips/n6_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n6.jpg",
+  "checks": [
+   {
+    "note": "6",
+    "check": "events: CHORD",
+    "measured": "1 placed, 338.708-338.708 s",
+    "ok": true
+   },
+   {
+    "note": "6",
+    "check": "chord onset on the completed square (frame 8129, 338.708 s)",
+    "measured": "338.703 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "7",
+  "note": "THX section: remove the node sound, crescendo a bit quieter",
+  "route": "MIX",
+  "fix": "Mute Astra 1-14 to 1-16; crescendo -2 dB",
+  "check": "Window silent; level -2 dB",
+  "clips": [
+   {
+    "a": 192,
+    "b": 204,
+    "v11": "clips/n7_0_v11.mp3",
+    "v12": "clips/n7_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n7.jpg",
+  "checks": [
+   {
+    "note": "7",
+    "check": "silent: no node sound in the THX section",
+    "measured": "-140 dB",
+    "ok": true
+   },
+   {
+    "note": "7",
+    "check": "crescendo 2 dB quieter",
+    "measured": "-2.0 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "8",
+  "note": "Cube sounds don't land with the cubes (esp. the teal cubes)",
+  "route": "ASTRA",
+  "fix": "Every landing frame read from the picture; blocks placed on them",
+  "check": "Each block within 1 frame of a landing",
+  "clips": [
+   {
+    "a": 54,
+    "b": 66,
+    "v11": "clips/n8_0_v11.mp3",
+    "v12": "clips/n8_0_v12.mp3"
+   },
+   {
+    "a": 283,
+    "b": 295,
+    "v11": "clips/n8_1_v11.mp3",
+    "v12": "clips/n8_1_v12.mp3"
+   }
+  ],
+  "still": "stills/n8.jpg",
+  "checks": [
+   {
+    "note": "8/24/..",
+    "check": "all 446 frame-exact events sound on their frame",
+    "measured": "178 measurable on their own: worst onset error 5 ms (1 frame = 42 ms); 0 of all silent",
+    "ok": true
+   },
+   {
+    "note": "8",
+    "check": "events: BLOCK",
+    "measured": "232 placed, 54.583-1831.666 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "9",
+  "note": "Professionals passing papers and writing: missing",
+  "route": "EL",
+  "fix": "Papers passed hand to hand + pens scribbling, panned left",
+  "check": "Present, left-panned",
+  "clips": [
+   {
+    "a": 318,
+    "b": 330,
+    "v11": "clips/n9_0_v11.mp3",
+    "v12": "clips/n9_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n9.jpg",
+  "checks": [
+   {
+    "note": "9",
+    "check": "present: professionals passing papers and writing (left side)",
+    "measured": "-42 dB at 318.00 s, left +8.8 dB over right",
+    "ok": true
+   },
+   {
+    "note": "9",
+    "check": "present: (continued)",
+    "measured": "-44 dB at 327.00 s, left +8.8 dB over right",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "10",
+  "note": "Nothing under the humanoid joint-cost talk",
+  "route": "ASTRA",
+  "fix": "Sound for the joints graphic (keep-shot restore + new cues)",
+  "check": "Window has sound",
+  "clips": [
+   {
+    "a": 384,
+    "b": 396,
+    "v11": "clips/n10_0_v11.mp3",
+    "v12": "clips/n10_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n10.jpg",
+  "checks": [
+   {
+    "note": "10",
+    "check": "sound restored: humanoid joints, factories building factories",
+    "measured": "V12 sounds in 100% of the seconds V10 did (14 s)",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "11",
+  "note": "Nothing under factories building factories / the bar graph",
+  "route": "MIX+ASTRA",
+  "fix": "Restore V10 sound; bar graph cues",
+  "check": "Window has sound",
+  "clips": [
+   {
+    "a": 396,
+    "b": 418,
+    "v11": "clips/n11_0_v11.mp3",
+    "v12": "clips/n11_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n11.jpg",
+  "checks": [
+   {
+    "note": "11",
+    "check": "sound restored: factories bar graph",
+    "measured": "V12 sounds in 100% of the seconds V10 did (4 s)",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "12",
+  "note": "Two crossovers: 2nd should follow the yellow line, much shorter",
+  "route": "ASTRA",
+  "fix": "2nd crossover re-timed to the yellow line, short",
+  "check": "Starts/ends with the yellow line",
+  "clips": [
+   {
+    "a": 403,
+    "b": 413,
+    "v11": "clips/n12_0_v11.mp3",
+    "v12": "clips/n12_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n12.jpg",
+  "checks": [
+   {
+    "note": "12",
+    "check": "events: whoop",
+    "measured": "1 placed, 409.792-409.792 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "13",
+  "note": "\"Wub wub\" under the odds (bridge, airliner)",
+  "route": "MIX+EL",
+  "fix": "Remove that sound; coins flipping through the air (no landing)",
+  "check": "Wub gone; flips present",
+  "clips": [
+   {
+    "a": 436,
+    "b": 447,
+    "v11": "clips/n13_0_v11.mp3",
+    "v12": "clips/n13_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n13.jpg",
+  "checks": [
+   {
+    "note": "13",
+    "check": "silent: the wub gone (Astra)",
+    "measured": "-140 dB",
+    "ok": true
+   },
+   {
+    "note": "13",
+    "check": "present: coins flipping through the air (no landing)",
+    "measured": "-49 dB at 438.30 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "14",
+  "note": "Papers pouring out (\"small sample of what it produces\")",
+  "route": "EL",
+  "fix": "Papers pouring",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 475,
+    "b": 485,
+    "v11": "clips/n14_0_v11.mp3",
+    "v12": "clips/n14_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n14.jpg",
+  "checks": [
+   {
+    "note": "14",
+    "check": "present: papers pouring out (\"a small sample of what it produces\")",
+    "measured": "-42 dB at 477.90 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "15",
+  "note": "Alignment / misalignment sounds mistimed or missing",
+  "route": "ASTRA",
+  "fix": "Re-placed on each generation's frame",
+  "check": "Each within 1 frame",
+  "clips": [
+   {
+    "a": 486,
+    "b": 500,
+    "v11": "clips/n15_0_v11.mp3",
+    "v12": "clips/n15_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n15.jpg",
+  "checks": [
+   {
+    "note": "15",
+    "check": "events: generation",
+    "measured": "39 placed, 488.667-496.958 s",
+    "ok": true
+   },
+   {
+    "note": "15",
+    "check": "events: GOOD small",
+    "measured": "1 placed, 497.708-497.708 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "16",
+  "note": "Music under the tentacle: down, ease into the next cue",
+  "route": "MUSIC",
+  "fix": "-4 dB there, crossfade out",
+  "check": "Level and crossfade measured",
+  "clips": [
+   {
+    "a": 522,
+    "b": 538,
+    "v11": "clips/n16_0_v11.mp3",
+    "v12": "clips/n16_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n16.jpg",
+  "checks": [
+   {
+    "note": "16",
+    "check": "tentacle: music down 4 dB",
+    "measured": "-4.1 dB vs V11 (after the leveler)",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "17",
+  "note": "Approval work scene: silent, needs paper",
+  "route": "EL",
+  "fix": "Slow paperwork: pages, stamps",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1650,
+    "b": 1662,
+    "v11": "clips/n17_0_v11.mp3",
+    "v12": "clips/n17_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n17.jpg",
+  "checks": [
+   {
+    "note": "17",
+    "check": "present: approval work (slow paperwork, pages, stamps)",
+    "measured": "-46 dB at 1652.50 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "18",
+  "note": "\"Staff read very little\": random sound effects",
+  "route": "MIX",
+  "fix": "Remove them",
+  "check": "Window silent",
+  "clips": [
+   {
+    "a": 545,
+    "b": 553,
+    "v11": "clips/n18_0_v11.mp3",
+    "v12": "clips/n18_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n18.jpg",
+  "checks": [
+   {
+    "note": "18",
+    "check": "silent: \"staff read very little\"",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "19",
+  "note": "Strings of the bad-scenario burst should continue into the next scene and the park",
+  "route": "MUSIC",
+  "fix": "Extend that cue through the park",
+  "check": "Continuous to the end of the park",
+  "clips": [
+   {
+    "a": 562,
+    "b": 577,
+    "v11": "clips/n19_0_v11.mp3",
+    "v12": "clips/n19_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n19.jpg",
+  "checks": [
+   {
+    "note": "19",
+    "check": "music present: burst strings through to the park",
+    "measured": "100% of seconds, quietest second -50 dB",
+    "ok": true
+   },
+   {
+    "note": "19",
+    "check": "new cue S04_burst_park in place",
+    "measured": "536.25-576.25 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "20",
+  "note": "Labs and governments that raced: remove the sound effects",
+  "route": "MIX",
+  "fix": "Mute",
+  "check": "Window silent",
+  "clips": [
+   {
+    "a": 565,
+    "b": 575,
+    "v11": "clips/n20_0_v11.mp3",
+    "v12": "clips/n20_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n20.jpg",
+  "checks": [
+   {
+    "note": "20",
+    "check": "silent: labs and governments that raced",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "21",
+  "note": "Encryption music: needs to be curious",
+  "route": "MUSIC",
+  "fix": "Curious cue (decision A)",
+  "check": "In place",
+  "clips": [
+   {
+    "a": 600,
+    "b": 612,
+    "v11": "clips/n21_0_v11.mp3",
+    "v12": "clips/n21_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n21.jpg",
+  "checks": [
+   {
+    "note": "21",
+    "check": "new cue S05_encryption in place",
+    "measured": "572.25-685.25 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "22",
+  "note": "The lattice is drawn on top of the paper; should be under",
+  "route": "PIC",
+  "fix": "Fix the layer order in P2A, re-render that stretch, splice",
+  "check": "Frame check: lattice under the paper",
+  "clips": [
+   {
+    "a": 583.6,
+    "b": 591,
+    "v11": "clips/n22_0_v11.mp3",
+    "v12": "clips/n22_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n22.jpg",
+  "checks": [
+   {
+    "note": "22",
+    "check": "lattice drawn under the paper (Papers.tsx layer order), re-rendered and spliced",
+    "measured": "62,783 frames, decodes clean; frames outside 583.583-597.000 s identical to V11 (diff 0.00); inside, the page now covers the lattice (still below)",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "23",
+  "note": "Military murmur: delete",
+  "route": "MIX",
+  "fix": "Delete",
+  "check": "Absent",
+  "clips": [
+   {
+    "a": 663,
+    "b": 672,
+    "v11": "clips/n23_0_v11.mp3",
+    "v12": "clips/n23_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n23.jpg",
+  "checks": [
+   {
+    "note": "23",
+    "check": "silent: military murmur",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "24",
+  "note": "Every calendar moment needs a sound (Anthropic 6 weeks; 14 days; freeze compute; 8 months; 60 days; TB 1-2 months; TB 4-6)",
+  "route": "ASTRA",
+  "fix": "Each block landing gets a PLUCK on its frame",
+  "check": "One sound per landing, within 1 frame",
+  "clips": [
+   {
+    "a": 716,
+    "b": 724,
+    "v11": "clips/n24_0_v11.mp3",
+    "v12": "clips/n24_0_v12.mp3"
+   },
+   {
+    "a": 730,
+    "b": 741,
+    "v11": "clips/n24_1_v11.mp3",
+    "v12": "clips/n24_1_v12.mp3"
+   },
+   {
+    "a": 814,
+    "b": 824,
+    "v11": "clips/n24_2_v11.mp3",
+    "v12": "clips/n24_2_v12.mp3"
+   },
+   {
+    "a": 1259,
+    "b": 1264,
+    "v11": "clips/n24_3_v11.mp3",
+    "v12": "clips/n24_3_v12.mp3"
+   }
+  ],
+  "still": "stills/n24.jpg",
+  "checks": [
+   {
+    "note": "8/24/..",
+    "check": "all 446 frame-exact events sound on their frame",
+    "measured": "178 measurable on their own: worst onset error 5 ms (1 frame = 42 ms); 0 of all silent",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "events: calendar",
+    "measured": "129 placed, 717.750-1262.375 s",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "events: page complete",
+    "measured": "7 placed, 718.833-1262.458 s",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "calendar \"6 weeks\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 6)",
+    "measured": "13 plucks, 717.75-718.83 s",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "calendar \"14 days\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 2)",
+    "measured": "7 plucks, 721.54-722.92 s",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "calendar \"freeze compute\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 3)",
+    "measured": "28 plucks, 731.21-733.46 s",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "calendar \"8 months\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 8)",
+    "measured": "33 plucks, 736.58-739.29 s",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "calendar \"60 days\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 2)",
+    "measured": "41 plucks, 815.83-822.75 s",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "calendar \"TB 1-2\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 2)",
+    "measured": "4 plucks, 1259.88-1260.62 s",
+    "ok": true
+   },
+   {
+    "note": "24",
+    "check": "calendar \"TB 4-6\": plucks as its cells fill + a bright one at the end (at least one per block on screen: 4)",
+    "measured": "10 plucks, 1260.04-1262.46 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "25",
+  "note": "GPU shot: random beeps, remove",
+  "route": "MIX",
+  "fix": "Mute",
+  "check": "Window silent",
+  "clips": [
+   {
+    "a": 754,
+    "b": 766,
+    "v11": "clips/n25_0_v11.mp3",
+    "v12": "clips/n25_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n25.jpg",
+  "checks": [
+   {
+    "note": "25",
+    "check": "silent: GPU shot",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "26",
+  "note": "Data leaving the data centre: a data stream",
+  "route": "EL",
+  "fix": "A data-stream sound",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 779,
+    "b": 789,
+    "v11": "clips/n26_0_v11.mp3",
+    "v12": "clips/n26_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n26.jpg",
+  "checks": [
+   {
+    "note": "26",
+    "check": "present: data leaving the data centre",
+    "measured": "-59 dB at 780.90 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "27",
+  "note": "Music drops to zero at \"the intelligence curse\"",
+  "route": "MUSIC",
+  "fix": "Fill",
+  "check": "Music present",
+  "clips": [
+   {
+    "a": 900,
+    "b": 912,
+    "v11": "clips/n27_0_v11.mp3",
+    "v12": "clips/n27_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n27.jpg",
+  "checks": [
+   {
+    "note": "27",
+    "check": "music present: \"the intelligence curse\"",
+    "measured": "100% of seconds, quietest second -48 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "28",
+  "note": "China and the race: music suddenly loud",
+  "route": "MUSIC",
+  "fix": "Level ride / cue balance",
+  "check": "Within 2 dB of its neighbours",
+  "clips": [
+   {
+    "a": 975,
+    "b": 988,
+    "v11": "clips/n28_0_v11.mp3",
+    "v12": "clips/n28_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n28.jpg",
+  "checks": [
+   {
+    "note": "28",
+    "check": "China and the race not louder than its neighbours",
+    "measured": "-38.8 vs -38.8 / -38.8 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "29",
+  "note": "Maths/science music repetitive, string plucks annoying",
+  "route": "MUSIC",
+  "fix": "Replace (decision A)",
+  "check": "In place",
+  "clips": [
+   {
+    "a": 1020,
+    "b": 1032,
+    "v11": "clips/n29_0_v11.mp3",
+    "v12": "clips/n29_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n29.jpg",
+  "checks": [
+   {
+    "note": "29",
+    "check": "new cue S08_mind in place",
+    "measured": "975.25-1160.25 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "30",
+  "note": "12,000 and 35,000 years of work: no sound",
+  "route": "ASTRA",
+  "fix": "Sound for both counters/blocks",
+  "check": "Present on frame",
+  "clips": [
+   {
+    "a": 1073,
+    "b": 1080,
+    "v11": "clips/n30_0_v11.mp3",
+    "v12": "clips/n30_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n30.jpg",
+  "checks": [
+   {
+    "note": "30",
+    "check": "events: 12,000",
+    "measured": "2 placed, 1075.000-1075.875 s",
+    "ok": true
+   },
+   {
+    "note": "30",
+    "check": "events: 35,000",
+    "measured": "2 placed, 1076.708-1077.375 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "31",
+  "note": "Predictive virtual cell: sound too repetitive",
+  "route": "ASTRA",
+  "fix": "A different, varied sound",
+  "check": "Present, not a loop",
+  "clips": [
+   {
+    "a": 1136,
+    "b": 1147,
+    "v11": "clips/n31_0_v11.mp3",
+    "v12": "clips/n31_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n31.jpg",
+  "checks": [
+   {
+    "note": "31",
+    "check": "events: medical",
+    "measured": "30 placed, 1136.083-1147.375 s",
+    "ok": true
+   },
+   {
+    "note": "31",
+    "check": "virtual cell varied (not one repeated sound)",
+    "measured": "7 different pitches over 30 hits",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "32",
+  "note": "The old drug-candidate sound was not reused",
+  "route": "MIX",
+  "fix": "Restore V10's",
+  "check": "Present, hiss-free",
+  "clips": [
+   {
+    "a": 1160,
+    "b": 1172,
+    "v11": "clips/n32_0_v11.mp3",
+    "v12": "clips/n32_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n32.jpg",
+  "checks": [
+   {
+    "note": "32",
+    "check": "sound restored: drug candidates",
+    "measured": "V12 sounds in 100% of the seconds V10 did (21 s)",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "33",
+  "note": "Balance the music layer to one level",
+  "route": "MUSIC",
+  "fix": "Every cue to the same short-term loudness",
+  "check": "All cues within 2 LU",
+  "clips": [
+   {
+    "a": 1500,
+    "b": 1512,
+    "v11": "clips/n33_0_v11.mp3",
+    "v12": "clips/n33_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n33.jpg",
+  "checks": [
+   {
+    "note": "33",
+    "check": "one music level: 3 s loudness of playing passages",
+    "measured": "median -38.8 dB, 90% within 0.5 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "34",
+  "note": "\"h h h\" under \"malaria kills ...\"",
+  "route": "MIX",
+  "fix": "Find the layer, remove it",
+  "check": "Gone (spectrum check)",
+  "clips": [
+   {
+    "a": 1207.5,
+    "b": 1214,
+    "v11": "clips/n34_0_v11.mp3",
+    "v12": "clips/n34_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n34.jpg",
+  "checks": [
+   {
+    "note": "34",
+    "check": "the flutter after \"...a year.\" gone",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "35",
+  "note": "Mosquito graph: remove sounds (keep the map)",
+  "route": "MIX",
+  "fix": "Mute the graph only",
+  "check": "Graph silent, map kept",
+  "clips": [
+   {
+    "a": 1227,
+    "b": 1240,
+    "v11": "clips/n35_0_v11.mp3",
+    "v12": "clips/n35_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n35.jpg",
+  "checks": [
+   {
+    "note": "35",
+    "check": "silent: mosquito graph",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "36",
+  "note": "Music is pensive strings throughout: more curious",
+  "route": "MUSIC",
+  "fix": "Decision A",
+  "check": "-",
+  "clips": [
+   {
+    "a": 1095,
+    "b": 1107,
+    "v11": "clips/n36_0_v11.mp3",
+    "v12": "clips/n36_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n36.jpg",
+  "checks": [
+   {
+    "note": "36",
+    "check": "curious palette (mallets, arpeggio; no plucks, woodwind, pensive strings)",
+    "measured": "24 new cues placed",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "37",
+  "note": "Music goes to zero at the doctors (\"short of health workers\")",
+  "route": "MUSIC",
+  "fix": "Fill",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1269,
+    "b": 1281,
+    "v11": "clips/n37_0_v11.mp3",
+    "v12": "clips/n37_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n37.jpg",
+  "checks": [
+   {
+    "note": "37",
+    "check": "music present: the doctors",
+    "measured": "100% of seconds, quietest second -41 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "38",
+  "note": "No music under heart attack and stroke",
+  "route": "MUSIC",
+  "fix": "Fill",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1362,
+    "b": 1374,
+    "v11": "clips/n38_0_v11.mp3",
+    "v12": "clips/n38_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n38.jpg",
+  "checks": [
+   {
+    "note": "38",
+    "check": "music present: heart attack and stroke",
+    "measured": "100% of seconds, quietest second -41 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "39",
+  "note": "Mice vs humans bars: the longer bar's sound should last longer and go higher",
+  "route": "ASTRA",
+  "fix": "Two sounds, the second longer and higher",
+  "check": "Measured length and pitch",
+  "clips": [
+   {
+    "a": 1458,
+    "b": 1465,
+    "v11": "clips/n39_0_v11.mp3",
+    "v12": "clips/n39_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n39.jpg",
+  "checks": [
+   {
+    "note": "39",
+    "check": "events: bar",
+    "measured": "4 placed, 1075.000-1459.333 s",
+    "ok": true
+   },
+   {
+    "note": "39",
+    "check": "mice vs humans: the longer bar sounds longer and higher",
+    "measured": "3.48 s; 4.23 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "40",
+  "note": "No music at the start of the Engine: should match the chapter's opening music",
+  "route": "MUSIC",
+  "fix": "Fill with the chapter-opening theme",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1500,
+    "b": 1512,
+    "v11": "clips/n40_0_v11.mp3",
+    "v12": "clips/n40_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n40.jpg",
+  "checks": [
+   {
+    "note": "40",
+    "check": "music present: start of the Engine",
+    "measured": "100% of seconds, quietest second -40 dB",
+    "ok": true
+   },
+   {
+    "note": "40",
+    "check": "new cue S14_engine_open in place",
+    "measured": "1498.25-1536.00 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "41",
+  "note": "\"The early build-out is dirty\": music cuts in hard and upbeat",
+  "route": "MUSIC",
+  "fix": "Start it much earlier, faded in, or a calmer cue",
+  "check": "Fade-in measured",
+  "clips": [
+   {
+    "a": 1528,
+    "b": 1540,
+    "v11": "clips/n41_0_v11.mp3",
+    "v12": "clips/n41_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n41.jpg",
+  "checks": [
+   {
+    "note": "41",
+    "check": "\"the early build-out is dirty\": no hard cut-in",
+    "measured": "largest 0.5 s rise 4.0 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "42",
+  "note": "No music under the old couple in the park",
+  "route": "MUSIC",
+  "fix": "Fill",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1445,
+    "b": 1457,
+    "v11": "clips/n42_0_v11.mp3",
+    "v12": "clips/n42_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n42.jpg",
+  "checks": [
+   {
+    "note": "42",
+    "check": "music present: the old couple in the park",
+    "measured": "100% of seconds, quietest second -39 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "43",
+  "note": "No sound over whole-body rejuvenation",
+  "route": "MIX",
+  "fix": "Restore V10's",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1466,
+    "b": 1478,
+    "v11": "clips/n43_0_v11.mp3",
+    "v12": "clips/n43_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n43.jpg",
+  "checks": [
+   {
+    "note": "43",
+    "check": "sound restored: eye disease, whole-body rejuvenation",
+    "measured": "V12 sounds in 100% of the seconds V10 did (16 s)",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "44",
+  "note": "~26:08: music swells on the solar panel",
+  "route": "MUSIC",
+  "fix": "Level ride",
+  "check": "No swell over 2 dB",
+  "clips": [
+   {
+    "a": 1562,
+    "b": 1574,
+    "v11": "clips/n44_0_v11.mp3",
+    "v12": "clips/n44_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n44.jpg",
+  "checks": [
+   {
+    "note": "44",
+    "check": "no swell on the solar panel (26:00-26:20)",
+    "measured": "max -38.1 dB vs median -38.8",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "45",
+  "note": "Laser sound for the optical computing part",
+  "route": "ASTRA/EL",
+  "fix": "A laser pulse sound on the photonics graphic",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1708,
+    "b": 1716,
+    "v11": "clips/n45_0_v11.mp3",
+    "v12": "clips/n45_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n45.jpg",
+  "checks": [
+   {
+    "note": "45",
+    "check": "present: laser for optical computing",
+    "measured": "-47 dB at 1709.80 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "46",
+  "note": "A designed sound for reversible computing",
+  "route": "ASTRA",
+  "fix": "Designed sound",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1719.5,
+    "b": 1729,
+    "v11": "clips/n46_0_v11.mp3",
+    "v12": "clips/n46_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n46.jpg",
+  "checks": [
+   {
+    "note": "46",
+    "check": "events: beam",
+    "measured": "2 placed, 1720.542-1723.792 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "47",
+  "note": "The Hands opening: a very loud tone",
+  "route": "MIX",
+  "fix": "Remove / lower",
+  "check": "Within event levels",
+  "clips": [
+   {
+    "a": 1771,
+    "b": 1780,
+    "v11": "clips/n47_0_v11.mp3",
+    "v12": "clips/n47_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n47.jpg",
+  "checks": [
+   {
+    "note": "47",
+    "check": "the Hands opening tone at the score level",
+    "measured": "-37.1 dB (V11 -21.1; target -38.8)",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "48",
+  "note": "No music at the start of the Hands",
+  "route": "MUSIC",
+  "fix": "Fill",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1778,
+    "b": 1790,
+    "v11": "clips/n48_0_v11.mp3",
+    "v12": "clips/n48_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n48.jpg",
+  "checks": [
+   {
+    "note": "48",
+    "check": "music present: start of the Hands",
+    "measured": "100% of seconds, quietest second -40 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "49",
+  "note": "Machine capacity for physical work: block sounds",
+  "route": "ASTRA",
+  "fix": "BLOCK on each block",
+  "check": "Within 1 frame",
+  "clips": [
+   {
+    "a": 1823,
+    "b": 1833,
+    "v11": "clips/n49_0_v11.mp3",
+    "v12": "clips/n49_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n49.jpg",
+  "checks": [
+   {
+    "note": "49",
+    "check": "events: lands",
+    "measured": "83 placed, 488.667-1831.666 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "50",
+  "note": "The humanoid production-line shot may have sound",
+  "route": "EL",
+  "fix": "Allowed exception: production-line Foley",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 372,
+    "b": 381,
+    "v11": "clips/n50_0_v11.mp3",
+    "v12": "clips/n50_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n50.jpg",
+  "checks": [
+   {
+    "note": "50",
+    "check": "present: humanoid production line",
+    "measured": "-41 dB at 373.40 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "51",
+  "note": "City shot murmur: delete",
+  "route": "MIX",
+  "fix": "Delete",
+  "check": "Absent",
+  "clips": [
+   {
+    "a": 1851,
+    "b": 1862,
+    "v11": "clips/n51_0_v11.mp3",
+    "v12": "clips/n51_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n51.jpg",
+  "checks": [
+   {
+    "note": "51",
+    "check": "silent: city murmur",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "52",
+  "note": "World's heavy industry: the earlier sound was better",
+  "route": "MIX",
+  "fix": "Restore V10's (hiss-free)",
+  "check": "Present, floor below -70 dB",
+  "clips": [
+   {
+    "a": 1882,
+    "b": 1894,
+    "v11": "clips/n52_0_v11.mp3",
+    "v12": "clips/n52_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n52.jpg",
+  "checks": [
+   {
+    "note": "52",
+    "check": "sound restored: the world's heavy industry (footage: an allowed exception)",
+    "measured": "V12 sounds in 100% of the seconds V10 did (27 s)",
+    "ok": true
+   },
+   {
+    "note": "52",
+    "check": "heavy industry hiss-free (5 kHz+ floor, quietest 10% of 50 ms windows)",
+    "measured": "-180 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "53",
+  "note": "Space music is perfect",
+  "route": "-",
+  "fix": "Untouched",
+  "check": "Unchanged",
+  "clips": [
+   {
+    "a": 2040,
+    "b": 2052,
+    "v11": "clips/n53_0_v11.mp3",
+    "v12": "clips/n53_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n53.jpg",
+  "checks": [
+   {
+    "note": "53",
+    "check": "space music untouched",
+    "measured": "+0.00 dB vs V11",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "54",
+  "note": "Home section: the woodwind cue sucks",
+  "route": "MUSIC",
+  "fix": "Replace (decision A)",
+  "check": "In place",
+  "clips": [
+   {
+    "a": 2100,
+    "b": 2112,
+    "v11": "clips/n54_0_v11.mp3",
+    "v12": "clips/n54_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n54.jpg",
+  "checks": [
+   {
+    "note": "54",
+    "check": "new cue S22_home_a in place",
+    "measured": "2086.00-2222.00 s",
+    "ok": true
+   },
+   {
+    "note": "54",
+    "check": "new cue S23_home_b in place",
+    "measured": "2218.00-2356.25 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "55",
+  "note": "Weather forecasting: a different sound (ElevenLabs)",
+  "route": "EL",
+  "fix": "New sound",
+  "check": "Present",
+  "clips": [
+   {
+    "a": 1605,
+    "b": 1614,
+    "v11": "clips/n55_0_v11.mp3",
+    "v12": "clips/n55_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n55.jpg",
+  "checks": [
+   {
+    "note": "55",
+    "check": "present: weather forecasting",
+    "measured": "-52 dB at 1606.00 s",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "56",
+  "note": "No sound effect under alkaline minerals",
+  "route": "MIX",
+  "fix": "Mute",
+  "check": "Window silent",
+  "clips": [
+   {
+    "a": 2184,
+    "b": 2194,
+    "v11": "clips/n56_0_v11.mp3",
+    "v12": "clips/n56_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n56.jpg",
+  "checks": [
+   {
+    "note": "56",
+    "check": "silent: alkaline minerals",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "57",
+  "note": "\"Superintelligent climate models\": the narration sticks on \"super\"",
+  "route": "EL",
+  "fix": "Re-record that line in the film's voice, same length",
+  "check": "Length matches; no stall",
+  "clips": [
+   {
+    "a": 2172,
+    "b": 2178,
+    "v11": "clips/n57_0_v11.mp3",
+    "v12": "clips/n57_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n57.jpg",
+  "checks": [
+   {
+    "note": "57",
+    "check": "climate line re-recorded (no stall on \"super\"); ends before the next words",
+    "measured": "speech 2172.95-2176.00 s, next words 2176.68+",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "58",
+  "note": "Second carbon-dioxide-per-year appearance: remove sounds",
+  "route": "MIX",
+  "fix": "Mute",
+  "check": "Window silent",
+  "clips": [
+   {
+    "a": 2266,
+    "b": 2277,
+    "v11": "clips/n58_0_v11.mp3",
+    "v12": "clips/n58_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n58.jpg",
+  "checks": [
+   {
+    "note": "58",
+    "check": "silent: second CO2 per year chart",
+    "measured": "-140 dB",
+    "ok": true
+   }
+  ]
+ },
+ {
+  "n": "59",
+  "note": "The end burst is mistimed (over the voting scene)",
+  "route": "MIX",
+  "fix": "+2.29 s clock fix",
+  "check": "Ticks within 1 frame",
+  "clips": [
+   {
+    "a": 2586,
+    "b": 2594,
+    "v11": "clips/n59_0_v11.mp3",
+    "v12": "clips/n59_0_v12.mp3"
+   }
+  ],
+  "still": "stills/n59.jpg",
+  "checks": [
+   {
+    "note": "59",
+    "check": "end burst moved +2.29 s onto its picture",
+    "measured": "first tick 2587.40 s (V11) -> 2589.70 s",
+    "ok": true
+   },
+   {
+    "note": "59",
+    "check": "each end-burst tick on a picture change",
+    "measured": "23 ticks 2589.707-2591.915 s; nearest picture changes 2589.708, 2589.792, 2589.875 ... 2591.917 s: all within 2 ms",
+    "ok": true
+   }
+  ]
+ }
+]
