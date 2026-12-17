@@ -72,10 +72,19 @@ def silence(buf, layer):
 # ---------- SEC ----------
 sec = full(V11 / 'V11_sec.flac')
 gainwin(sec, 1212.12, 1212.86, 0.0, 0.02)                                     # note 34: the flutter in the pause after "...a year."
-old = sec[T(2172.75):T(2176.45)].copy(); take = load(ROOT / 'vo' / 'P6' / 'takes' / 'L127a_v12.mp3')
-spk = lambda x: x[np.abs(x).max(1) > 10 ** (-40 / 20)]
-take *= rms(spk(old)) / rms(spk(take)); sec[T(2172.75):T(2176.45)] = 0
-put(sec, fade(take, 0.01, 0.05), 2172.80)                                     # note 57: 3.47 s take; the old line ran 2173.12-2176.2
+# note 57: "Superintelligent climate models ..." (37:19, L129). The take in the film (vo/P6/L129.mp3) stalls inside the word: "Su-",
+# half a second of nothing, "-perintelligent" (the take's own alignment gives the word 1.35 s). The earlier take of the same line
+# (vo/P6/prepace/L129.mp3) is the same recording from "climate" on (correlation 0.999) and says the word cleanly, so that word is
+# put in, ending exactly where the film's "climate" starts; everything else stays where it was. (V12's first pass re-recorded the
+# 36:13 line by mistake; that line was never stuck and is back to its original take.)
+OFF_FILM, OFF_GOOD = 2209.724, 2209.459                                        # film time = take time + offset (measured)
+good = load(ROOT / 'vo' / 'P6' / 'prepace' / 'L129.mp3')
+cl_film = 31.495 + OFF_FILM                                                     # "climate" in the film: 2241.219
+ref = sec[T(cl_film):T(cl_film + 1.5)]; gref = good[T(31.76):T(31.76 + 1.5)]; good *= rms(ref) / rms(gref)
+word = good[T(30.85):T(31.76)].copy(); word = fade(word, 0.01, 0.0)
+z0 = 2239.27                                                                    # the dip after "...come down." (measured, 20 ms envelope)
+r_ = T(0.01); sec[T(z0) - r_:T(z0)] *= np.linspace(1, 0, r_)[:, None]; sec[T(z0):T(cl_film)] = 0   # the stalled word out
+sec[T(cl_film) - len(word):T(cl_film)] = word                                   # the clean word, ending on "climate"
 save(sec, 'V12_sec.flac'); del sec
 
 # ---------- MUSIC ----------

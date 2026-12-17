@@ -536,3 +536,5 @@ date,shot_id,tool,model,prompt_id,credits,kept,notes
 2026-12-17,S23_home_b,elevenlabs-api,music_v2_5,S23_home_b.json (138 s),no cost header,pending
 2026-12-17,S24_action,elevenlabs-api,music_v2_5,S24_action.json (59 s),no cost header,pending
 2026-12-17,SFX-V12_laser_photonics,elevenlabs-api,eleven_text_to_sound_v3,V12 laser (4.0 s),44,pending
+2026-12-17,S05_dualuse,elevenlabs-api,music_v2_5,S05_dualuse.json (122 s),no cost header,pending
+2026-12-17,S05_dualuse_mid,elevenlabs-api,music_v2_5,S05_dualuse_mid.json (122 s),no cost header,pending
