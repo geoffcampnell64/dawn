@@ -1,15 +1,15 @@
 reel_in_s,reel_out_s,film_in,film_out,shots,who,moment,brief
-2.00,32.50,25:03.29,25:33.79,4-01,FOLEY+ASTRA,"Part Four card, power lines",ASTRA: nothing (the card is kept; the hum is Foley). (Full brief: Card: keep. Power lines: an electrical hum (allowed))
+2.00,32.50,25:03.29,25:33.79,4-01,ASTRA,"Part Four card, power lines",ASTRA: nothing (the card is kept; the hum is Foley). (Full brief: Card: keep. Power lines: an electrical hum (allowed))
 2.00,32.50,25:03.29,25:33.79,4-01,ASTRA,chips faster than power plants,"One computer beep per chip as it lands; a distinct, heavier sound for each power plant"
 2.00,211.92,25:03.29,28:33.21,4-01 to 4-22,ASTRA,every electricity graph,ELEC: lines drawn with a soft current tone following the shape; points land as ELEC pulses
-32.50,64.00,25:33.79,26:05.29,4-02 to 4-04,FOLEY,the dirty early build-out,"Gas turbines and coal: only what is visibly running, close and clean; no steam or hiss"
+32.50,64.00,25:33.79,26:05.29,4-02 to 4-04,SILENT,the dirty early build-out,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Gas turbines and coal: only what is visibly running, close and clean; no steam or hiss"
 64.00,92.13,26:05.29,26:33.42,4-05 to 4-06,ASTRA,the solar price,A falling pure tone as the price falls; PLUCK on the points
-92.13,104.50,26:33.42,26:45.79,4-07 to 4-08,FOLEY,robots installing solar; solar fields,LUMI actuators and the panel set down; the fields: nothing
+92.13,104.50,26:33.42,26:45.79,4-07 to 4-08,SILENT,robots installing solar; solar fields,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). LUMI actuators and the panel set down; the fields: nothing"
 104.50,112.59,26:45.79,26:53.88,4-09,ASTRA,AI forecasting weather and demand,A gentle NODE with ELEC
-112.59,129.13,26:53.88,27:10.42,4-10 to 4-14,FOLEY,"sodium batteries, trucks",Batteries: ELEC charging pulses; trucks: real truck Foley
+112.59,129.13,26:53.88,27:10.42,4-10 to 4-14,SILENT,"sodium batteries, trucks","Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Batteries: ELEC charging pulses; trucks: real truck Foley"
 129.13,148.42,27:10.42,27:29.71,4-15 to 4-16,ASTRA,the grid's cost,ELEC graph
-148.42,162.38,27:29.71,27:43.67,4-17,FOLEY,a decade to approve a line,"Slow PAPER: approvals, stamps"
-162.38,181.83,27:43.67,28:03.12,4-18 to 4-21,FOLEY,transformers; robots stringing lines,Transformer hum (allowed); robot actuators on the line work
+148.42,162.38,27:29.71,27:43.67,4-17,SILENT,a decade to approve a line,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Slow PAPER: approvals, stamps"
+162.38,181.83,27:43.67,28:03.12,4-18 to 4-21,SILENT,transformers; robots stringing lines,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Transformer hum (allowed); robot actuators on the line work"
 181.83,211.92,28:03.12,28:33.21,4-22,ASTRA,2040 capacity,"ELEC graph, an exponential whoop"
 211.92,229.29,28:33.21,28:50.58,4-23 to 4-24,ASTRA,"photonics, reversible computing",Quiet SERVER with clean pure-tone light pulses
-229.29,270.75,28:50.58,29:32.04,4-25 to 4-31,FOLEY+ASTRA,fusion,"ASTRA: the plasma warble, the ELEC graphs, NODE and GOOD on the AI steering; footage Foley is made elsewhere. (Full brief: Plasma: a deep, rhythmic, pulsing warble (""bwah-bwah""), smooth and powerful, not static or crackle. Graphs: ELEC. AI steering plasma: NODE and GOOD. Reactor footage: what is visible)"
+229.29,270.75,28:50.58,29:32.04,4-25 to 4-31,ASTRA,fusion,"ASTRA: the plasma warble, the ELEC graphs, NODE and GOOD on the AI steering; footage Foley is made elsewhere. (Full brief: Plasma: a deep, rhythmic, pulsing warble (""bwah-bwah""), smooth and powerful, not static or crackle. Graphs: ELEC. AI steering plasma: NODE and GOOD. Reactor footage: what is visible)"

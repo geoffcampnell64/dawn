@@ -22,6 +22,10 @@ THE INTENT (read this twice; the director's notes behind every cue)
 4. Recurring things always sound the same (use the MOTIF BANK, below), so the ear learns the film.
 5. Restraint: the narrator leads. Sounds sit under the voice, at even weight with the music (the music is added later).
 
+REAL FOOTAGE GETS NO SOUND (director, 17 Dec)
+- Only animated or drawn picture gets sound: charts, maps, cubes, networks, diagrams, renders, paper scenes. Whenever the picture is
+  real camera footage (B-roll), even inside a row marked ASTRA, make nothing: the film plays music and narration only there.
+
 THE ONE ABSOLUTE RULE: NO NOISE
 - Never use noise in any form: no white/pink/brown noise, no "air", "breath", "texture", "grain", "sizzle", "hiss", "fizz", "sand",
   "rain", "wind", "whoosh" layers, no noise-based reverb tails, no dither noise, no room tone, no drones or beds under a segment.

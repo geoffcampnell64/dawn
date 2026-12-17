@@ -1,20 +1,20 @@
 reel_in_s,reel_out_s,film_in,film_out,shots,who,moment,brief
 2.00,95.79,7:08.29,8:42.08,2-01,ASTRA,the odds chart,"""The sound of statistics"": pure tones ticking through the probabilities; the coins flipping as very soft whooshes; every drop a PLUCK"
-2.00,95.79,7:08.29,8:42.08,2-01,FOLEY+ASTRA,the number / date line,ASTRA: PLUCK on the line and NODE scaled to the activity; the papers dropping are Foley. (Full brief: PLUCK on the line; NODE scaled to the activity; papers falling out of the nodes: paper dropping and stacking)
+2.00,95.79,7:08.29,8:42.08,2-01,ASTRA,the number / date line,ASTRA: PLUCK on the line and NODE scaled to the activity; the papers dropping are Foley. (Full brief: PLUCK on the line; NODE scaled to the activity; papers falling out of the nodes: paper dropping and stacking)
 2.00,95.79,7:08.29,8:42.08,2-01,ASTRA,misalignment passed on through generations,"BAD, deepening step by step as it accelerates away from alignment"
 2.00,95.79,7:08.29,8:42.08,2-01,ASTRA,brought back into alignment,A small GOOD series
 2.00,95.79,7:08.29,8:42.08,2-01,ASTRA,"""never decided what counts as good""","Many variants of the tone at once, all slightly different. Read: so many ways it could go"
 2.00,95.79,7:08.29,8:42.08,2-01,ASTRA,"the box: ""belongs to the private company""","Ambiguous: BAD's colour, but restrained, with the NODE work still audible inside. Read: power with unknown intentions"
 95.79,107.83,8:42.08,8:54.12,2-02,SILENT,the tentacle,Keep (silent)
 107.83,120.83,8:54.12,9:07.12,2-03,ASTRA,it weakens the safety work,"BAD on each variable it touches; escaping to the other server: sneaky, spy-like, still BAD"
-107.83,120.83,8:54.12,9:07.12,2-03,FOLEY,the people nominally in charge,"PAPER: stacking, scribbling, rubber stamps, accelerating with the rate of incoming papers. Read: overwhelmed"
+107.83,120.83,8:54.12,9:07.12,2-03,SILENT,the people nominally in charge,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). PAPER: stacking, scribbling, rubber stamps, accelerating with the rate of incoming papers. Read: overwhelmed"
 120.83,125.79,9:07.12,9:12.08,2-04,ASTRA,staff read very little,"Information pouring in fast, more than anyone could read"
 128.83,136.25,9:15.12,9:22.54,2-06,ASTRA,"it takes control ""for our good""","BAD, coordinated rather than random, on each line, graph and node as it arrives"
-136.25,140.54,9:22.54,9:26.83,2-07,FOLEY,park,"Nature and people milling about: flat, apathetic, neither happy nor sad"
+136.25,140.54,9:22.54,9:26.83,2-07,SILENT,park,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Nature and people milling about: flat, apathetic, neither happy nor sad"
 140.54,147.83,9:26.83,9:34.12,2-08,ASTRA,labs racing; failed half the time,"A clean drawing tone; on ""failed nearly half the time"", a sharp, clean cut: unsatisfying"
 147.83,197.29,9:34.12,10:23.58,2-09 to 2-12,ASTRA,the lattice,Crystal plucks and tones
 164.50,167.29,9:50.79,9:53.58,2-10,ASTRA,your bank login,Small computer beeps
-167.29,170.00,9:53.58,9:56.29,2-11,FOLEY,power grid controls,A real electrical substation hum (no noise)
+167.29,170.00,9:53.58,9:56.29,2-11,SILENT,power grid controls,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). A real electrical substation hum (no noise)"
 197.29,221.38,10:23.58,10:47.67,2-13,ASTRA,"designing a drug, then a pathogen","NODE, then GOOD for the drug, BAD for the pathogen"
 197.29,221.38,10:23.58,10:47.67,2-13,ASTRA,mirror life,"A crystal or biological GOOD for the normal molecule, BAD for the mirror one"
 197.29,221.38,10:23.58,10:47.67,2-13,ASTRA,"finding vulnerabilities, attacks",Computer GOOD and BAD on each find
@@ -22,14 +22,14 @@ reel_in_s,reel_out_s,film_in,film_out,shots,who,moment,brief
 221.38,229.50,10:47.67,10:55.79,2-14,ASTRA,drone swarms,"Drones (hum allowed), in sync with the movement"
 221.38,229.50,10:47.67,10:55.79,2-14,ASTRA,sensors that find every submarine,Sonar pings
 229.50,238.38,10:55.79,11:04.67,2-15,ASTRA,persuasion and fake video,"One fake talking head: a garbled synthetic voice, then more layered in as more heads appear; heads landing as BAD plucks"
-238.38,244.21,11:04.67,11:10.50,2-16,FOLEY,jets; Global Hawk landing,"Distant fighter jets (telephoto, far away); the Global Hawk closer, a smaller turbojet"
-238.38,266.09,11:04.67,11:32.38,2-16 to 2-18,FOLEY,militaries deciding,"A headquarters planning murmur (unintelligible) that turns more somber and BAD, accelerating with the events on screen, with a cue on every significant event"
+238.38,244.21,11:04.67,11:10.50,2-16,SILENT,jets; Global Hawk landing,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Distant fighter jets (telephoto, far away); the Global Hawk closer, a smaller turbojet"
+238.38,266.09,11:04.67,11:32.38,2-16 to 2-18,SILENT,militaries deciding,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). A headquarters planning murmur (unintelligible) that turns more somber and BAD, accelerating with the events on screen, with a cue on every significant event"
 266.09,278.67,11:32.38,11:44.96,2-19 to 2-22,ASTRA,the labs listen,GOOD and BAD where alignment and misalignment show
 278.67,287.00,11:44.96,11:53.29,2-23,ASTRA,the tree of abilities,"A crystal GOOD ""dunk"" as it grows, in time. The encryption arm grows in crystal BAD. ""Pause it"": a small shield ""chink"" as the blocker drops; the same for the wall. ""The rest carried on"": AI activity clearly ticking on in the background"
 278.67,287.00,11:44.96,11:53.29,2-23,ASTRA,writing rules that trigger pauses,"The same AI activity, in time"
 287.00,300.00,11:53.29,12:06.29,2-24,ASTRA,"the needle swings left, everything slows","Everything winding down into slow motion: a ""wah"" pitching down"
 287.00,315.92,11:53.29,12:22.21,2-24 to 2-25,ASTRA,the calendar blocks,"Small, satisfying pure tones"
-315.92,328.46,12:22.21,12:34.75,2-26,FOLEY,pages stacking under the Pact,PAPER shuffling
+315.92,328.46,12:22.21,12:34.75,2-26,SILENT,pages stacking under the Pact,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). PAPER shuffling"
 328.46,342.63,12:34.75,12:48.92,2-27,ASTRA,the AI chip,Faint SERVER
 342.63,354.38,12:48.92,13:00.67,2-28,ASTRA,world map: a secret training run,"A larger SERVER, in time with each run; dots dropping on ""treaties can rest on evidence"" as GOOD"
 354.38,397.88,13:00.67,13:44.17,2-29,ASTRA,data leaving a data centre,SERVER and a stream of data rushing past
@@ -37,21 +37,21 @@ reel_in_s,reel_out_s,film_in,film_out,shots,who,moment,brief
 354.38,397.88,13:00.67,13:44.17,2-29,ASTRA,the two needles,Each needle carries a sound of its machine's effort
 354.38,402.96,13:00.67,13:49.25,2-29 to 2-30,ASTRA,outside evaluators; the sine wave,"GOOD as a long tone rising and falling with the wave; when it breaks off, BAD ""whooping"""
 397.88,402.96,13:44.17,13:49.25,2-30,ASTRA,abilities jumping (yellow line),"A rising tone on each tick up, leaping on the unexpected jumps"
-397.88,402.96,13:44.17,13:49.25,2-30,FOLEY,"""passed""",A rubber stamp
+397.88,402.96,13:44.17,13:49.25,2-30,SILENT,"""passed""","Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). A rubber stamp"
 402.96,411.79,13:49.25,13:58.08,2-31 to 2-32,ASTRA,Oak Ridge computers,SERVER beeps
 411.79,414.38,13:58.08,14:00.67,2-33,SILENT,synthetic DNA,Nothing
-414.38,418.63,14:00.67,14:04.92,2-34,FOLEY,grids and water systems,A real water-treatment plant
-418.63,422.67,14:04.92,14:08.96,2-35,FOLEY,nuclear launch decisions,A murmur of military talk in the background
-422.67,464.96,14:08.96,14:51.25,2-36,FOLEY,"""a channel for reporting AI incidents""","Diplomats on the phone, muffled and unintelligible, fading out as the narration moves on"
+414.38,418.63,14:00.67,14:04.92,2-34,SILENT,grids and water systems,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). A real water-treatment plant"
+418.63,422.67,14:04.92,14:08.96,2-35,SILENT,nuclear launch decisions,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). A murmur of military talk in the background"
+422.67,464.96,14:08.96,14:51.25,2-36,SILENT,"""a channel for reporting AI incidents""","Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Diplomats on the phone, muffled and unintelligible, fading out as the narration moves on"
 422.67,464.96,14:08.96,14:51.25,2-36,ASTRA,"""before superintelligence arrives"" graph",A very gentle NODE; GOOD pure-tone dots for the activity
-469.21,471.67,14:55.50,14:57.96,2-38,FOLEY,ordinary people's leverage,"A construction site, in sync with the activity"
-471.67,473.63,14:57.96,14:59.92,2-39,FOLEY,grocery store,Grocery store sounds
-473.63,476.88,14:59.92,15:03.17,2-40,FOLEY,the label printer,A small label-printer whirr and cut
+469.21,471.67,14:55.50,14:57.96,2-38,SILENT,ordinary people's leverage,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). A construction site, in sync with the activity"
+471.67,473.63,14:57.96,14:59.92,2-39,SILENT,grocery store,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Grocery store sounds"
+473.63,476.88,14:59.92,15:03.17,2-40,SILENT,the label printer,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). A small label-printer whirr and cut"
 484.96,518.42,15:11.25,15:44.71,2-43,ASTRA,people's share of work 2026-2032,"Graph sounds, pure tone, following the lines"
 484.96,518.42,15:11.25,15:44.71,2-43,ASTRA,the AI dividend fund,"Money flowing in and out (coins and soft chimes), scaling with the line below"
 484.96,518.42,15:11.25,15:44.71,2-43,ASTRA,levies on computing and AI,A very gentle NODE in the background
-518.42,521.00,15:44.71,15:47.29,2-44,FOLEY,a guaranteed job,Daycare / elementary school
-521.00,523.63,15:47.29,15:49.92,2-45,FOLEY,trail work (new shot),"Brush cutting, loppers, branches dragged"
+518.42,521.00,15:44.71,15:47.29,2-44,SILENT,a guaranteed job,"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Daycare / elementary school"
+521.00,523.63,15:47.29,15:49.92,2-45,SILENT,trail work (new shot),"Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). Brush cutting, loppers, branches dragged"
 523.63,541.00,15:49.92,16:07.29,2-46 to 2-47,ASTRA,"Alaska dividend; ""a resource far larger""","GOOD money tracking the data; money with the 636 cubes dropping, building as they land"
 528.17,541.00,15:54.46,16:07.29,2-47,SILENT,signatures on the Pact,Keep (silent)
 541.00,551.67,16:07.29,16:17.96,2-48,SILENT,the globe,Nothing (music only)

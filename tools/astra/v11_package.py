@@ -43,6 +43,8 @@ for line in open(ROOT / 'review' / 'v11' / 'astra_brief.md'):
     elif mix: who, brief = 'FOLEY+ASTRA', f'ASTRA: {mix}. (Full brief: {brief})'
     elif any(k.strip('| ') in moment or (k.startswith('|') and moment.strip() == k.strip('| ')) for k in FOLEY): who = 'FOLEY'
     else: who = 'ASTRA'
+    if who == 'FOLEY': who, brief = 'SILENT', 'Real footage: no sound (Geoff, 17 Dec: B-roll gets no audio, only animated scenes). ' + brief
+    elif who == 'FOLEY+ASTRA': who = 'ASTRA'   # only its graphic layer; any footage in it stays silent
     rows.append(dict(t0=r[0], t1=r[1], shots=r[2], who=who, moment=moment, brief=brief))
 ts = lambda s: sum(float(a) * k for a, k in zip(s.replace(',', '.').split(':'), [3600, 60, 1]))
 cues = [(ts(a), ts(c), re.sub(r'\s+', ' ', t).strip()) for a, c, t in re.findall(r'(\d\d:\d\d:\d\d,\d+) --> (\d\d:\d\d:\d\d,\d+)\n(.*?)(?:\n\n|\Z)',
@@ -70,7 +72,10 @@ for p in range(8):
     (d / 'RUN_THIS_PART.txt').write_text(f'{NAMES[p]}: reel_P{p}.mp4, {reel:.3f} s ({b - a:.1f} s of picture, film {mmss(a)} to {mmss(b)}).\n'
         f'cues.csv: {n} rows. Import motifs.py (the approved motif bank, in this folder) and reuse it; do not change it.\n'
         f'Return: P{p}_astra.wav (48 kHz, 24-bit, stereo, exactly {reel:.3f} s, aligned to reel frame 0) and REPORT.txt.\n'
-        f'If the WAV is over 30 MB, split it at whole seconds into P{p}_astra_part1.wav, _part2.wav ... and list the split times in REPORT.txt.\n')
+        f'If the WAV is over 30 MB, split it at whole seconds into P{p}_astra_part1.wav, _part2.wav ... and list the split times in REPORT.txt.\n'
+        'MOTIF BANK (approved by the director): motifs.py and MOTIF_REPORT.txt are in this folder; import motifs.py unchanged (default seed 11).\n'
+        'For the held "task done" chord (Part One, 1-18: while the finished square holds), use CHORD_original_4s.wav as given; elsewhere\n'
+        'CHORD_done() from motifs.py.\n')
     vf = (f"[0:v]trim=start={a:.4f}:end={b:.4f},setpts=PTS-STARTPTS,scale=960:540:flags=bicubic,format=yuv420p,"
           f"tpad=start_duration={LEAD}:stop_duration={TAIL}:color=black,drawbox=x=0:y=0:w=iw:h=ih:color=white:t=fill:enable='eq(n\\,0)',"
           f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6:x=w-tw-12:y=10:"
