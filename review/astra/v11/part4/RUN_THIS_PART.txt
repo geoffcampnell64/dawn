@@ -2,3 +2,6 @@ Part Four: reel_P4.mp4, 271.750 s (268.8 s of picture, film 25:03.29 to 29:32.04
 cues.csv: 14 rows. Import motifs.py (the approved motif bank, in this folder) and reuse it; do not change it.
 Return: P4_astra.wav (48 kHz, 24-bit, stereo, exactly 271.750 s, aligned to reel frame 0) and REPORT.txt.
 If the WAV is over 30 MB, split it at whole seconds into P4_astra_part1.wav, _part2.wav ... and list the split times in REPORT.txt.
+MOTIF BANK (approved by the director): motifs.py and MOTIF_REPORT.txt are in this folder; import motifs.py unchanged (default seed 11).
+For the held "task done" chord (Part One, 1-18: while the finished square holds), use CHORD_original_4s.wav as given; elsewhere
+CHORD_done() from motifs.py.
