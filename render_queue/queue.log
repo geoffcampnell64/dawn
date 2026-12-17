@@ -568,3 +568,15 @@
 02:04:49 FAIL  c06_v11_final
 02:05:09 start c06_v11_final
 02:10:09 done  c06_v11_final
+03:51:50 start c07_v12_mix
+03:55:35 done  c07_v12_mix
+03:55:35 start c08_v12_lattice
+04:00:54 done  c08_v12_lattice
+04:01:14 start c09_v12_mix_b
+04:05:05 done  c09_v12_mix_b
+04:05:05 start c10_v12_mix_c
+04:08:53 done  c10_v12_mix_c
+04:11:13 start c11_v12_mix_d
+04:15:11 done  c11_v12_mix_d
+04:21:11 start c12_v12_final
+04:26:06 done  c12_v12_final
