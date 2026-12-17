@@ -580,3 +580,7 @@
 04:15:11 done  c11_v12_mix_d
 04:21:11 start c12_v12_final
 04:26:06 done  c12_v12_final
+05:16:47 start c13_v12_fix57
+05:21:50 FAIL  c13_v12_fix57
+05:21:50 start c14_v12_dualuse
+05:31:07 done  c14_v12_dualuse

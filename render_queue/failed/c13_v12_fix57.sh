@@ -1,5 +1,5 @@
 #!/bin/bash
-# V12: note 57 corrected + dual-use middle-ground cue (Geoff, 17 Dec).
+# V12 fix (Geoff note 57, corrected): the stalled word in "Superintelligent climate models" (L129, 37:19) replaced; 36:13 back to its original take.
 # Dawn V12 audio (Geoff's 50 notes on V11): frame-exact events, the V12 layers, voice margins, B-roll mute, the tamed master, the limiter.
 set -euo pipefail
 cd /home/user/Dawn
