@@ -1,9 +1,9 @@
-# YouTube upload package: Dawn v8 (16 Dec 2026)
+# YouTube upload package: Dawn V12 (17 Dec 2026)
 
 ## Files
 | What | File |
 |---|---|
-| Video | Dawn_v11.mp4 (one file, 315 MiB), 43:36, 1080p AV1, -14.8 LUFS; V11: fixed picture, a fresh mix (sound design on animated scenes only) |
+| Video | renders/FILM/Dawn_v12.mp4 (one file, 316 MiB), 43:36, 1080p AV1, -15.1 LUFS; V12: Geoff's 59 V11 notes fixed (review/v12/checks.json 84/84) |
 | Subtitles | Dawn_v8_en.srt (upload as **English**, type "Subtitles", not auto-sync) |
 | Thumbnail (launch) | Dawn_thumbnail_1920x1080.jpg (upload this; 0.6 MB). Master: Dawn_thumbnail_MASTER_3840x2160.png. Small: Dawn_thumbnail_1280x720.jpg |
 | Thumbnails to A/B later | tt1_dawnlight.jpg, t15_her_2040.jpg, tt4_editorial.jpg |
@@ -19,7 +19,7 @@ comparing click-through rate over equal 7-day windows.
 Why: the thumbnail already names the era and shows the coin. A says what was done (10,000 runs of the simulation per strategy,
 N_RUNS in data/wargame/v5) and promises the good outcome; B names the coin the thumbnail shows. Both are under 70 characters.
 
-## Description (paste everything in the box below; YouTube's limit is 5,000 characters)
+## Description (also in description.txt; paste it whole; YouTube's limit is 5,000 characters)
 By late 2028, machines will likely be doing more of the world's thinking work than every person on Earth combined. A decade or so after that, they will be doing more of its physical work as well. Several of the researchers who have studied this the longest put the chance of it going badly wrong at around a coin flip.
 
 This film is a scenario. I built a simulation of the years from 2027 to 2040, ran each set of policy choices 10,000 times, and follow one typical run that goes well: what it takes, what it builds, and what could still go wrong.
